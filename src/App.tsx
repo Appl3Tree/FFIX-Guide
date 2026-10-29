@@ -1406,6 +1406,7 @@ function Walkthrough({ profile, search, onClearSearch, onNavigate, onToggleObjec
 }) {
   const [activeArc, setActiveArc] = useState(arcs[0].id);
   const [expandedChapterId, setExpandedChapterId] = useState<string | null>("disc-1.alexandria");
+  const arcTabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const query = search.trim().toLowerCase();
   const visibleAreas = useMemo(() => guideAreas.filter((area) => {
     if (area.arcId !== activeArc) return false;
@@ -1433,9 +1434,39 @@ function Walkthrough({ profile, search, onClearSearch, onNavigate, onToggleObjec
       <PageHeading eyebrow="STORY ROUTE" title="Walkthrough" lead={`${authoredChapterCount} of ${guideAreas.length} chapters have partial source-linked walkthrough instructions; route and version verification remain in progress.`} />
       <div className="research-banner"><CircleHelp size={17} /><p><strong>Coverage is explicit.</strong> All {authoredChapterCount} chapter headings have partial walkthrough content; source disagreements and unfinished route checks are labeled in place.</p><span>{authoredChapterCount} / {guideAreas.length} authored</span></div>
       <div className="arc-tabs" role="tablist" aria-label="Story disc">
-        {arcs.map((arc) => <button key={arc.id} role="tab" aria-selected={activeArc === arc.id} className={activeArc === arc.id ? "is-active" : ""} onClick={() => setActiveArc(arc.id)}>{arc.label}<span>{arc.areas.length.toString().padStart(2, "0")}</span></button>)}
+        {arcs.map((arc, index) => <button
+          key={arc.id}
+          id={`story-disc-tab-${arc.id}`}
+          ref={(element) => { arcTabRefs.current[index] = element; }}
+          type="button"
+          role="tab"
+          aria-selected={activeArc === arc.id}
+          aria-controls="story-disc-panel"
+          tabIndex={activeArc === arc.id ? 0 : -1}
+          className={activeArc === arc.id ? "is-active" : ""}
+          onClick={() => setActiveArc(arc.id)}
+          onKeyDown={(event) => {
+            const nextIndex = event.key === "ArrowRight" || event.key === "ArrowDown"
+              ? (index + 1) % arcs.length
+              : event.key === "ArrowLeft" || event.key === "ArrowUp"
+                ? (index - 1 + arcs.length) % arcs.length
+                : event.key === "Home" ? 0
+                  : event.key === "End" ? arcs.length - 1
+                    : null;
+            if (nextIndex === null) return;
+            event.preventDefault();
+            setActiveArc(arcs[nextIndex].id);
+            arcTabRefs.current[nextIndex]?.focus();
+          }}
+        >{arc.label}<span>{arc.areas.length.toString().padStart(2, "0")}</span></button>)}
       </div>
-      <section className="chapter-list" aria-label={`${arcs.find((arc) => arc.id === activeArc)?.label} chapter inventory`}>
+      <section
+        id="story-disc-panel"
+        className="chapter-list"
+        role="tabpanel"
+        aria-labelledby={`story-disc-tab-${activeArc}`}
+        aria-label={`${arcs.find((arc) => arc.id === activeArc)?.label} chapter inventory`}
+      >
         {visibleAreas.map((area, index) => {
           const chapter = walkthroughChapterContent(area.id);
           const isExpanded = Boolean(chapter && expandedChapterId === area.id);

@@ -52,6 +52,32 @@ try {
       if (overflow) failureCount += 1;
       if (!layout.reducedMotion || layout.scrollBehavior !== "auto") failureCount += 1;
 
+      if (route === "walkthrough" && width === 1440) {
+        const tabs = page.getByRole("tablist", { name: "Story disc" }).getByRole("tab");
+        const tabStructure = await tabs.evaluateAll((elements) => ({
+          count: elements.length,
+          selectedCount: elements.filter((element) => element.getAttribute("aria-selected") === "true").length,
+          tabStopCount: elements.filter((element) => element.tabIndex === 0).length,
+          controlsOnePanel: elements.every((element) => element.getAttribute("aria-controls") === "story-disc-panel"),
+        }));
+        await tabs.first().focus();
+        await page.keyboard.press("ArrowRight");
+        const arrowRight = await tabs.nth(1).getAttribute("aria-selected") === "true" && await tabs.nth(1).evaluate((element) => element === element.ownerDocument.activeElement);
+        await page.keyboard.press("End");
+        const end = await tabs.nth(3).getAttribute("aria-selected") === "true" && await tabs.nth(3).evaluate((element) => element === element.ownerDocument.activeElement);
+        await page.keyboard.press("ArrowLeft");
+        const arrowLeft = await tabs.nth(2).getAttribute("aria-selected") === "true" && await tabs.nth(2).evaluate((element) => element === element.ownerDocument.activeElement);
+        await page.keyboard.press("Home");
+        const home = await tabs.first().getAttribute("aria-selected") === "true" && await tabs.first().evaluate((element) => element === element.ownerDocument.activeElement);
+        await page.keyboard.press("Tab");
+        const tabEntersPanel = await page.evaluate("document.activeElement?.closest('[role=tabpanel]') !== null");
+        const keyboard = { ...tabStructure, arrowRight, arrowLeft, home, end, tabEntersPanel };
+        const keyboardFailures = tabStructure.count !== 4 || tabStructure.selectedCount !== 1 || tabStructure.tabStopCount !== 1 ||
+          !tabStructure.controlsOnePanel || !arrowRight || !arrowLeft || !home || !end || !tabEntersPanel;
+        if (keyboardFailures) failureCount += 1;
+        console.log(JSON.stringify({ route, width, keyboard }));
+      }
+
       if (axeWidths.has(width)) {
         const results = await new AxeBuilder({ page })
           .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa", "best-practice"])
