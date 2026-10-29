@@ -118,7 +118,7 @@ export const synthesisRecipes: SynthesisRecipe[] = [
     shopName: "Synthesis Expert's Shop (Daguerreo)",
     cost: { currency: "gil", amount: 1800 },
     sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "jegged-synthesis", "ffexodus-synthesis"],
-    notes: "Needle Fork + Barbut produces Barette for 1,800 Gil at Daguerreo; source tables also list this recipe at Black Cat in Black Mage Village during Discs II–III. The earlier Black Cat route now has its own item-path entry; Ipsen's Castle and Hot & Cold sources are modeled separately.",
+    notes: "Needle Fork + Barbut produces Barette for 1,800 Gil. Source tables list this recipe at post-attack Lindblum, Black Cat in Black Mage Village during Discs II–III, Alexandria's main synthesist, its separate alley synthesist, the wandering synthesist in Alexandria in Ashes, Treno, later Lindblum, and Daguerreo; the catalog records separate paths for each named seller. Ipsen's Castle and Hot & Cold sources are modeled separately.",
   },
   {
     id: "synthesis-recipe.feather-boots",
