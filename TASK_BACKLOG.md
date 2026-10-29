@@ -606,9 +606,10 @@ Alexandria North Street count review: added Kyokugen's Japanese town map, which 
 ### B10 — Implement Firebase authentication and synchronization
 
 - **Priority:** Required for full cross-device functionality
-- **Status:** Blocked until Codex has authored and locally tested the implementation contract
+- **Status:** In progress — implementation contract authored; client, rules, and tests remain
 - **Owner:** Codex, then user for Firebase account configuration
-- **Next work:** Define provider, Firebase initialization/config contract, profile ownership schema, rules/indexes, migrations, offline queue, merge/conflict review, emulator tests, and secrets/environment handling. Update [USER_SETUP_CHECKLIST.md](USER_SETUP_CHECKLIST.md) before asking for any account-side action.
+- **Milestone (2026-10-28):** Authored [the Firebase sync contract](docs/FIREBASE_SYNC_CONTRACT.md) and a local three-way reconciliation core in `src/domain/sync.ts`. It selects Google Authentication, optional local-only configuration, the owner-only `users/{uid}/guides/FFIX-Guide` document, versioned migrations, a 400 KiB client cap, UID-scoped conflict handling, and localStorage-backed offline recovery. Tests cover independent edits, true/false conflicts, profile edit/delete races, same-value edits, and field-level merges. `npm test` passes 161/161; lint, build/typecheck/data audit, and whitespace checks pass (0 audit errors, 189 coverage warnings). Reference-guide patterns were checked; the FFTA/FFVIII checked-key union is explicitly excluded. Firebase Auth/Firestore client code, Rules, emulator tests, and UI are still unimplemented, so all account-owner setup remains blocked.
+- **Next work:** Implement the optional Firebase initializer and Google auth UI, Firestore envelope and strict rules, migration/reconciliation/outbox, and local plus emulator tests. Keep [USER_SETUP_CHECKLIST.md](USER_SETUP_CHECKLIST.md) blocked until those checks pass; do not request account-side action yet.
 - **Completion evidence:** Emulator security/migration/sync tests, offline and conflict scenarios, and production-origin authentication/multi-device smoke tests pass; no credentials are committed.
 - **Dependencies:** B09 and a stable profile schema. User steps remain in the setup checklist and must not be requested one at a time.
 
