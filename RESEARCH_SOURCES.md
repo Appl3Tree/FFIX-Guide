@@ -1,14 +1,14 @@
 # Research sources and method
 
-Last updated: 2026-10-28
+Last updated: 2026-10-29
 
 ## Method
 
 The project records the claim, source, relevant section, version/platform, access date, verification state, and known conflict for each fact. Walkthroughs are used for scope discovery and fact checking, not copied prose. Critical deadlines and missable consequences require corroboration. Where references disagree, the conflict stays open until evidence resolves it.
 
-The implementation remains incomplete. All 44 chapters are partially authored and source-linked through Necron and the ending on Disc IV. The 476-source register and walkthrough do not establish that the game's content has been comprehensively researched.
+The implementation remains incomplete. All 44 chapters are partially authored and source-linked through Necron and the ending on Disc IV. The 478-source register and walkthrough do not establish that the game's content has been comprehensively researched.
 
-Current shop comparisons (2026-10-28): the post-Cleyra Linen Cuirass sale remains `window-unverified`: GameFAQs Shops lists it for 800 Gil at Disc II Lindblum, while RPGClassics and Final Fantasy Wiki omit it from their post-attack/Disc II shop tables. Neoseeker's indexed Lindblum page lists it in the general Dragoos' Armory table but omits it from the separate Disc II shop table; direct retrieval returned 403, so keep this as indirect table evidence. For Coral Ring, DrSlice, RPGClassics, Gamer Guides, and Final Fantasy Wiki list the 1,200-Gil Disc II Treno recipe, while GameFAQs Shops omits it from that table. For Glass Armlet, Neoseeker's search-indexed Lindblum and Treno tables list Disc II and omit Disc III–IV stock, but both pages returned 403 during direct retrieval. None of these source-table differences proves stock presence or absence; direct menu and release verification remains open.
+Current shop comparisons (2026-10-29): the post-Cleyra Linen Cuirass sale remains `window-unverified`: GameFAQs Shops lists it for 800 Gil at Disc II Lindblum, while RPGClassics and Final Fantasy Wiki omit it from their post-attack/Disc II shop tables. Neoseeker's indexed Lindblum page lists it in the general Dragoos' Armory table but omits it from the separate Disc II shop table; direct retrieval returned 403, so keep this as indirect table evidence. For Coral Ring, DrSlice, RPGClassics, Gamer Guides, and Final Fantasy Wiki list the 1,200-Gil Disc II Treno recipe, while GameFAQs Shops omits it from that table. For Glass Armlet, NYUSUKE's Japanese item-completion list confirms an Alexandria seller at 250 Gil without dating it; it supports item/price recovery only. Neoseeker's search-indexed Lindblum and Treno tables list Disc II and omit Disc III–IV stock, but both pages returned 403 during direct retrieval. None of these source-table differences proves stock presence or absence; direct menu and release verification remains open.
 
 ## FFIX references inspected
 
@@ -21,6 +21,7 @@ Current shop comparisons (2026-10-28): the post-Cleyra Linen Cuirass sale remain
 | [DrSlice Mimic enemy reference](https://www.drslice.com/games/ff9/enemy/104) | Independent Burmecia Mimic location, steals, and win items | Lists Ether, Hi-Potion, and Phoenix Down as win items and Hi-Potion/Antidote as steals; it does not provide rates. |
 | [DrSlice FFIX shop index](https://drslice.com/games/ff9/shop) | Kumool's Mogshop chapter placement | Classifies the Ipsen's Castle shop as Disk 3. The index does not show its product inventory, so use it to support shop timing/location only; it does not resolve Coronet stock or Disc IV availability. |
 | [DrSlice Alexandria Shopkeeper Outside the Inn armory](https://www.drslice.com/games/ff9/shop/36?d=&o=buy) | Disc III Alexandria Glass Armlet stock and price | Lists Glass Armlet for 250 Gil and identifies the location as Alexandria (Disk 3), independently supporting the seller route and price. The exact stock-change trigger and platform/build behavior remain unverified. |
+| [NYUSUKE arm-gear item-completion list](https://nyusuke.com/game/ff9/ff9itemArm.html) | Glass Armlet item and Alexandria price cross-check | Lists the Lindblum Castle Guest Room pickup and Alexandria purchase for 250 Gil, but does not date the sale or identify a platform/build. Supports item/price recovery only, not the Disc III–IV stock window. |
 | [DrSlice Dragoos's Armory (Disk 3)](https://www.drslice.com/games/ff9/shop/14) | Disc III Lindblum Glass Armlet candidate cross-check | Identifies the location as Lindblum (Disk 3) but does not list Glass Armlet; this conflicts with older positive Lindblum listings. The omission does not prove the sale is absent or establish release/build behavior. |
 | [DrSlice Knight's Residence Armory](https://www.drslice.com/games/ff9/shop/21?d=&o=buy) | Disc III Treno Glass Armlet candidate cross-check | Identifies the location as Treno (Disk 3) but does not list Glass Armlet; this conflicts with older positive Treno listings. The omission does not prove the sale is absent or establish release/build behavior. |
 | [Neoseeker Treno shop tables](https://finalfantasy.neoseeker.com/wiki/Treno) | Glass Armlet Disc II/III Treno comparison | Search-indexed text lists Glass Armlet for 250 Gil in the Disc II table and omits it from Disc III–IV. Direct retrieval returned 403 during review, so this is table-only counterevidence; omission does not prove unavailable stock. |
@@ -764,6 +765,11 @@ Item-target quantity semantics check (2026-10-25): [GameFAQs' Items reference](h
 
 - [The older _ATadeo_ GameFAQs walkthrough](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/9801) lists Glass Armlet for 250 Gil in its Disc III Alexandria and Treno equipment lists. Its Lindblum Disc III list omits the item.
 - Treno's positive listing adds a source conflict against the newer GameFAQs Shops table and older GameFAQs Items/Equipment references, which list Treno only on Disc II. Jegged also lists both Disc III city sales; GameFAQs, RPGClassics, and Final Fantasy Wiki later Treno tables omit Glass Armlet. The Treno and Lindblum paths remain `window-unverified`: published lists do not confirm in-game access or the exact stock window, and Lindblum's omission does not prove absence. Alexandria remains the documented Disc III–IV recovery shop.
+
+## Glass Armlet Alexandria recovery cross-check (2026-10-29)
+
+- [NYUSUKE's Japanese arm-gear item-completion list](https://nyusuke.com/game/ff9/ff9itemArm.html) identifies the Glass Armlet's Lindblum Castle Guest Room pickup and separately says it can be purchased in Alexandria for 250 Gil. The page does not date the Alexandria sale or identify a platform/build.
+- The source is linked to the item record and Alexandria recovery path as item/price corroboration only. GameFAQs' Disc III–IV Alexandria table, _ATadeo_'s Disc III walkthrough listing, and DrSlice's Alexandria (Disk 3) table provide the explicit timing evidence. NYUSUKE does not resolve whether the disputed Disc III Treno/Lindblum candidate sales exist; both remain `window-unverified` pending direct stock evidence.
 
 ## Glass Armlet Treno Armory Disc II cross-check (2026-10-28)
 

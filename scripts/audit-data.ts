@@ -5412,6 +5412,7 @@ if (
 }
 const glassArmletAtadeoSource = sources.find((source) => source.id === "gamefaqs-walkthrough-9801");
 const glassArmletDrSliceAlexandriaSource = sources.find((source) => source.id === "drslice-alexandria-armory");
+const glassArmletNyusukeSource = sources.find((source) => source.id === "nyusuke-arm-gear");
 const glassArmletDrSliceLindblumDisc3Source = sources.find((source) => source.id === "drslice-lindblum-disc3-armory");
 const glassArmletDrSliceTrenoDisc3Source = sources.find((source) => source.id === "drslice-treno-disc3-armory");
 const glassArmletNeoseekerLindblumSource = sources.find((source) => source.id === "neoseeker-lindblum-shops");
@@ -5425,7 +5426,12 @@ if (
   !glassArmletAlexandriaPath?.sourceIds.includes("gamefaqs-walkthrough-9801") ||
   !glassArmletAlexandriaPath.conditions.includes("explicitly lists Glass Armlet for 250 Gil in Alexandria's Disc III equipment stock") ||
   !glassArmletAlexandriaPath.sourceIds.includes("drslice-alexandria-armory") ||
-  !glassArmletAlexandriaPath.conditions.includes("DrSlice independently lists the item for 250 Gil") ||
+  !glassArmletAlexandriaPath.conditions.includes("DrSlice independently labels its 250-Gil listing Alexandria (Disk 3)") ||
+  !glassArmletAlexandriaPath.sourceIds.includes("nyusuke-arm-gear") ||
+  !glassArmletAlexandriaPath.conditions.includes("NYUSUKE's Japanese arm-gear list also says the item can be bought in Alexandria for 250 Gil but gives no disc") ||
+  !glassArmletNyusukeSource?.url.includes("nyusuke.com/game/ff9/ff9itemArm.html") ||
+  !glassArmletNyusukeSource.notes.includes("does not date the Alexandria purchase") ||
+  !glassArmletNyusukeSource.notes.includes("item/price cross-check only") ||
   !glassArmletDrSliceAlexandriaSource?.url.includes("/shop/36") ||
   !glassArmletDrSliceAlexandriaSource.notes.includes("Alexandria (Disk 3)") ||
   !glassArmletDrSliceAlexandriaSource.notes.includes("does not identify the stock-change trigger") ||
@@ -5445,12 +5451,13 @@ if (
   !glassArmletNeoseekerLindblumSource.notes.includes("returned 403") ||
   !gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("gamefaqs-walkthrough-9801") ||
   !gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("drslice-alexandria-armory") ||
+  !gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("nyusuke-arm-gear") ||
   !gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("drslice-lindblum-disc3-armory") ||
   !gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("drslice-treno-disc3-armory") ||
   !gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("neoseeker-lindblum-shops") ||
   !gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("neoseeker-treno-shops")
 ) {
-  errors.push("The older _ATadeo_ walkthrough and DrSlice Alexandria table must support only their documented Disc III seller listings without resolving the unverified city candidates.");
+  errors.push("The older _ATadeo_ walkthrough and DrSlice Alexandria table must support their dated Disc III seller listings, while NYUSUKE adds item/price-only Alexandria evidence without resolving the unverified city candidates.");
 }
 if (
   !glassArmletDisc3TrenoSection?.sourceIds.includes("gamefaqs-item-locations-54996") ||

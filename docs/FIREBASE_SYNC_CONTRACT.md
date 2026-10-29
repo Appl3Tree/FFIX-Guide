@@ -1,6 +1,6 @@
 # Firebase authentication and progress sync contract
 
-Status: B10 implementation contract, authored 2026-10-28. The client, security rules, emulator suite, and basic browser sync smoke are implemented and passing. Account setup remains blocked until conflict/offline recovery scenarios pass locally; production authentication and multi-device behavior require owner configuration and verification.
+Status: B10 implementation contract, authored 2026-10-28 and updated 2026-10-29. The client, security rules, emulator suite, basic browser sync, and same-browser offline/reconnect smoke are implemented and passing. Account setup remains blocked until conflict recovery passes locally; production authentication and multi-device behavior require owner configuration and verification.
 
 ## Product decisions
 
@@ -104,7 +104,7 @@ The conflict UI must show the affected profile/objective and the local/cloud val
 3. App tests cover no-config local mode, incomplete-config local mode, Google popup/redirect handling, initial local/cloud choice, browser reload, offline edit/reconnect, sign-out/account switch, and export/restore.
 4. `npm run lint`, `npm test`, `npm run build`, and `git diff --check` pass. Emulator tests run against the checked-in `firestore.rules`, with no live account or production writes.
 
-The Rules Emulator tests and basic browser smoke (Google sign-in, first empty-account write, progress sync after reload, sign-out, second-UID first-link choice, and explicit cloud copy) pass. The conflict UI, offline/reconnect behavior, and remaining browser accessibility/device scenarios are still open. Only after those local checks pass may setup checklist tasks 3–6 become **Ready for User**. Production authentication and second-device acceptance remain owner-dependent afterward.
+The Rules Emulator tests and browser smoke (Google sign-in, first empty-account write, progress sync after reload, sign-out, second-UID first-link choice, and explicit cloud copy) pass. An objective mark made offline remained locally saved, displayed a pending state, synced when connectivity returned, and remained after reload. This verifies one browser origin against the emulator account; it does not verify conflict resolution, a second physical device, or production authentication. Remaining browser accessibility/device scenarios are still open. Only after the remaining local checks pass may setup checklist tasks 3–6 become **Ready for User**. Production authentication and second-device acceptance remain owner-dependent afterward.
 
 ## References
 

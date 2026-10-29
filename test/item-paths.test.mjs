@@ -2653,6 +2653,7 @@ test("Atla, Treno, Black Mage Village, and Esto Gaza shop paths link to their wa
   const trenoGlassArmletCandidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.card-tournament.glass-armlet-treno-candidate");
   const lindblumGlassArmletCandidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.aerial-exploration.glass-armlet-lindblum-candidate");
   const alexandriaGlassArmletPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.the-home-front.glass-armlet-alexandria-shop");
+  const nyusukeArmGear = sources.find((source) => source.id === "nyusuke-arm-gear");
   const drsliceTrenoArmory = sources.find((source) => source.id === "drslice-treno-armory");
   const drsliceAlexandriaArmory = sources.find((source) => source.id === "drslice-alexandria-armory");
   const drsliceLindblumDisc3Armory = sources.find((source) => source.id === "drslice-lindblum-disc3-armory");
@@ -2671,7 +2672,11 @@ test("Atla, Treno, Black Mage Village, and Esto Gaza shop paths link to their wa
   assert.match(neoseekerTrenoShops?.notes ?? "", /returned 403/);
   assert.match(drsliceTrenoArmory?.notes ?? "", /Treno \(Disk 2\)/);
   assert.ok(alexandriaGlassArmletPath?.sourceIds.includes("drslice-alexandria-armory"));
-  assert.match(alexandriaGlassArmletPath?.conditions ?? "", /DrSlice independently lists the item for 250 Gil.*Alexandria \(Disk 3\)/);
+  assert.match(alexandriaGlassArmletPath?.conditions ?? "", /DrSlice independently labels its 250-Gil listing Alexandria \(Disk 3\)/);
+  assert.ok(alexandriaGlassArmletPath?.sourceIds.includes("nyusuke-arm-gear"));
+  assert.match(alexandriaGlassArmletPath?.conditions ?? "", /NYUSUKE's Japanese arm-gear list also says the item can be bought in Alexandria for 250 Gil but gives no disc/);
+  assert.match(nyusukeArmGear?.url ?? "", /nyusuke\.com\/game\/ff9\/ff9itemArm\.html/);
+  assert.match(nyusukeArmGear?.notes ?? "", /Glass Armlet.*Alexandria for 250 Gil.*does not date the Alexandria purchase/);
   assert.equal(lindblumGlassArmletCandidate?.availability, "window-unverified");
   assert.ok(lindblumGlassArmletCandidate?.sourceIds.includes("drslice-lindblum-disc3-armory"));
   assert.ok(lindblumGlassArmletCandidate?.sourceIds.includes("neoseeker-lindblum-shops"));
@@ -2688,6 +2693,7 @@ test("Atla, Treno, Black Mage Village, and Esto Gaza shop paths link to their wa
   assert.ok(drsliceTrenoDisc3Armory?.url.includes("/shop/21"));
   assert.match(drsliceTrenoDisc3Armory?.notes ?? "", /Treno \(Disk 3\).*does not list Glass Armlet/);
   assert.ok(gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("drslice-alexandria-armory"));
+  assert.ok(gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("nyusuke-arm-gear"));
   assert.ok(gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("drslice-lindblum-disc3-armory"));
   assert.ok(gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("drslice-treno-disc3-armory"));
   assert.ok(gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("neoseeker-treno-shops"));

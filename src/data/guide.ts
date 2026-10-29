@@ -1295,6 +1295,14 @@ export const sources = [
     notes: "Lists Glass Armlet for 250 Gil in this armory and identifies the location in the footer as Alexandria (Disk 3). This independently supports the Disc III Alexandria seller route and price; it does not identify the stock-change trigger or establish behavior across platforms/builds.",
   },
   {
+    id: "nyusuke-arm-gear",
+    title: "アイテムコンプリート[腕防具] — FF9 item-completion guide: arm gear",
+    publisher: "NYUSUKE",
+    url: "https://nyusuke.com/game/ff9/ff9itemArm.html",
+    accessed: "2026-10-29",
+    notes: "The Japanese arm-gear table lists Glass Armlet as a Lindblum Castle guest-room pickup (Disc 2) and says it can be bought in Alexandria for 250 Gil. It does not date the Alexandria purchase, identify a platform/build, or give a stock-change trigger. Use it as an item/price cross-check only; the separate Disc III–IV seller window remains supported by sources that explicitly date it.",
+  },
+  {
     id: "drslice-lindblum-disc3-armory",
     title: "Dragoos's Armory (Disk 3) — Final Fantasy IX shop table",
     publisher: "DrSlice",
