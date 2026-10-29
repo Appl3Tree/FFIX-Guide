@@ -321,7 +321,15 @@ export const sources = [
     publisher: "Nintendo / Square Enix",
     url: "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/FINAL-FANTASY-IX-1438973.html",
     accessed: "2026-10-22",
-    notes: "Official listing confirms Switch release and booster features. It does not establish whether any separate achievement checklist exists.",
+    notes: "Official listing confirms the Switch release and booster features but does not identify an achievement service. This omission is not treated as evidence of absence; the no-platform-set classification is supported by the explicit Switch review and cross-platform achievement overview.",
+  },
+  {
+    id: "noisypixel-ffix-switch-review",
+    title: "Final Fantasy IX Switch Review — A Timeless Adventure On The Go",
+    publisher: "Noisy Pixel",
+    url: "https://noisypixel.net/final-fantasy-ix-switch-review/",
+    accessed: "2026-10-29",
+    notes: "The 2019 Switch-release review explicitly says the Switch version has no trophy or achievement system and notes that the Festival of the Hunt win does not trigger an achievement. This supports excluding a platform-level Switch catalog; it is not a direct current-build UI test and does not establish hidden internal tracking behavior.",
   },
   {
     id: "apple-app-store",
@@ -969,7 +977,7 @@ export const sources = [
     publisher: "Jegged",
     url: "https://jegged.com/Games/Final-Fantasy-IX/Achievements-and-Trophies/",
     accessed: "2026-10-23",
-    notes: "Lists the opening sword-fight thresholds, Vivi's Festival of the Hunt requirement, Cleyra's evacuation achievement, and Treasure Hunter rank criteria.",
+    notes: "Lists the opening sword-fight thresholds, Vivi's Festival of the Hunt requirement, Cleyra's evacuation achievement, and Treasure Hunter rank criteria. Its platform overview says Xbox and Steam have achievements, PlayStation has trophies, and Nintendo versions have neither; this cross-checks the Switch-specific Noisy Pixel review without proving current-build behavior or hidden internal tracking.",
   },
   {
     id: "jegged-treasure-hunter",
@@ -9894,7 +9902,7 @@ export const achievementSourceCounts = {
   steam: { count: 85, sourceId: "steam-achievements", state: "partial" as const },
   ps4: { count: 52, sourceId: "playstationtrophies-FFIX-list", state: "partial" as const },
   xbox: { count: 51, sourceId: "xboxachievements-FFIX-list", state: "partial" as const },
-  switch: { count: null, sourceId: "nintendo-switch-store", state: "planned" as const },
+  switch: { count: 0, sourceId: "noisypixel-ffix-switch-review", state: "partial" as const },
   ios: { count: 83, sourceId: "ios-game-center-achievements", state: "partial" as const },
   android: { count: 85, sourceId: "android-google-play-achievements", state: "partial" as const },
 };

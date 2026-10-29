@@ -11928,6 +11928,10 @@ for (const [platform, countRecord] of Object.entries(achievementSourceCounts)) {
   if (!countRecord.sourceId || !sourceIds.has(countRecord.sourceId)) {
     errors.push(`${platform} achievement coverage has no valid source record.`);
   }
+  if (platform === "switch" && countRecord.count === 0) {
+    warnings.push("The Switch no-platform-achievement finding is source-reported; direct current-build verification remains open.");
+    continue;
+  }
   if (countRecord.count !== null && countRecord.state !== "verified") {
     warnings.push(`${platform} achievement count is source-checked, but criteria and walkthrough mappings are not fully verified.`);
   }

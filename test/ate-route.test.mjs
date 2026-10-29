@@ -7,7 +7,7 @@ import {
   movieCriticExclusiveGroupId,
   movieCriticTarget,
 } from "../src/data/ates.ts";
-import { missables, objectives, sources } from "../src/data/guide.ts";
+import { achievementSourceCounts, missables, objectives, sources } from "../src/data/guide.ts";
 import { ateObjectiveDependencies, guideChapterSequence, objectiveAccessDependencies, objectiveDependencies } from "../src/data/progression.ts";
 import { walkthroughChapters } from "../src/data/walkthrough.ts";
 
@@ -15,6 +15,16 @@ const eventByObjective = new Map(activeTimeEvents.map((event) => [event.objectiv
 const objectiveById = new Map(objectives.map((objective) => [objective.id, objective]));
 const chapterOrder = new Map(guideChapterSequence.map((chapterId, index) => [chapterId, index]));
 const branchEvents = movieCriticEligibleEvents.filter((event) => event.exclusiveGroupId === movieCriticExclusiveGroupId);
+
+test("Switch is reported without a platform achievement catalog and stays excluded", () => {
+  assert.equal(achievementSourceCounts.switch.count, 0);
+  assert.equal(achievementSourceCounts.switch.state, "partial");
+  assert.equal(Object.hasOwn(achievementCatalogs, "switch"), false);
+  for (const sourceId of ["noisypixel-ffix-switch-review", "jegged-achievements"]) {
+    assert.ok(sources.some((source) => source.id === sourceId), `missing Switch achievement source ${sourceId}`);
+  }
+  assert.match(sources.find((source) => source.id === "noisypixel-ffix-switch-review")?.notes ?? "", /no trophy or achievement system/);
+});
 
 test("each supported Movie Critic catalog has an ordered 79-view single-save route", () => {
   assert.equal(movieCriticEligibleEvents.length, 80);
