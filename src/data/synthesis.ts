@@ -421,7 +421,7 @@ export const synthesisRecipes: SynthesisRecipe[] = [
     shopName: "Black Cat Synthesis Shop (Disc IV)",
     cost: { currency: "gil", amount: 300 },
     sourceIds: [...disc4BlackCatRecipeSources, "ffexodus-synthesis"],
-    notes: "The recipe combines Dagger + Mage Masher for 300 Gil at Black Cat on Disc IV and is also listed at Black Cat in Black Mage Village during Discs II–III. GameFAQs, RPGClassics, and Final Fantasy Exodus agree on the ingredients and price; the earlier seller has its own item-path entry.",
+    notes: "The recipe combines Dagger + Mage Masher for 300 Gil at Black Cat on Disc IV and is also listed at Torres' initial Lindblum shop on Disc I and Black Cat in Black Mage Village during Discs II–III. GameFAQs, RPGClassics, and Final Fantasy Exodus agree on the ingredients and price; each seller window has its own item-path entry.",
   },
   {
     id: "synthesis-recipe.the-ogre",
@@ -432,7 +432,7 @@ export const synthesisRecipes: SynthesisRecipe[] = [
     shopName: "Black Cat Synthesis Shop (Disc IV)",
     cost: { currency: "gil", amount: 700 },
     sourceIds: [...disc4BlackCatRecipeSources, "ffexodus-synthesis"],
-    notes: "The recipe combines two Mage Mashers for 700 Gil at Black Cat on Disc IV and is also listed at Black Cat in Black Mage Village during Discs II–III. GameFAQs, RPGClassics, and Final Fantasy Exodus agree on the ingredients and price; the earlier seller has its own item-path entry.",
+    notes: "The recipe combines two Mage Mashers for 700 Gil at Black Cat on Disc IV and is also listed at Torres' initial Lindblum shop on Disc I and Black Cat in Black Mage Village during Discs II–III. GameFAQs, RPGClassics, and Final Fantasy Exodus agree on the ingredients and price; each seller window has its own item-path entry.",
   },
   {
     id: "synthesis-recipe.exploda",

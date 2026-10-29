@@ -12004,6 +12004,40 @@ if (!/GameFAQs Shops lists 1,000 Gil.*RPGClassics lists 2,000/.test(laterLindblu
   !/GameFAQs Items recipe table gives 5,000 Gil/.test(laterLindblumSynthesisPaths.find((path) => path.itemId === "game-item.extension")?.conditions ?? "")) {
   errors.push("Lindblum Rune Tooth, Magician Robe, and Extension paths must preserve their published price conflicts and the need to check displayed costs.");
 }
+const initialLindblumSynthesisObjectiveId = "disc-1.lindblum.initial-synthesis";
+const initialLindblumSynthesisExpected = [
+  ["game-item.butterfly-sword", "synthesis-recipe.butterfly-sword", 300],
+  ["game-item.the-ogre", "synthesis-recipe.the-ogre", 700],
+  ["game-item.cotton-robe", "synthesis-recipe.cotton-robe", 1000],
+  ["game-item.desert-boots", "synthesis-recipe.desert-boots", 300],
+  ["game-item.yellow-scarf", "synthesis-recipe.yellow-scarf", 400],
+  ["game-item.glass-buckle", "synthesis-recipe.glass-buckle", 500],
+];
+const initialLindblumSynthesisPaths = itemAcquisitionPaths.filter((path) => path.shopId === "lindblum.synthesis-shop.disc-1");
+const initialLindblumSynthesisObjective = objectives.find((objective) => objective.id === initialLindblumSynthesisObjectiveId);
+const initialLindblumSynthesisStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-1.lindblum")
+  ?.sections.flatMap((section) => section.steps)
+  .find((step) => step.id === "lindblum-shop-square");
+if (initialLindblumSynthesisPaths.length !== initialLindblumSynthesisExpected.length ||
+  new Set(initialLindblumSynthesisPaths.map((path) => path.itemId)).size !== initialLindblumSynthesisExpected.length ||
+  !initialLindblumSynthesisObjective?.chapterIds.includes("disc-1.lindblum") ||
+  !["gamefaqs-shops-71891", "rpgclassics-synthesis"].every((sourceId) => initialLindblumSynthesisObjective.sourceIds.includes(sourceId)) ||
+  !initialLindblumSynthesisStep?.objectiveIds?.includes(initialLindblumSynthesisObjectiveId) ||
+  !initialLindblumSynthesisStep.detail?.includes("six initial synthesis recipes") ||
+  !initialLindblumSynthesisStep.detail.includes("GameFAQs Items lists Cotton Robe at 2,000 Gil")) {
+  errors.push("Torres' initial Lindblum synthesis inventory must crosswalk all six source-listed recipes to repeatable item paths, a shared objective, and the walkthrough's Cotton Robe price caveat.");
+}
+for (const [itemId, recipeId, cost] of initialLindblumSynthesisExpected) {
+  const path = initialLindblumSynthesisPaths.find((entry) => entry.itemId === itemId);
+  const recipe = synthesisRecipes.find((entry) => entry.id === recipeId);
+  if (path?.method !== "synthesis" || path.chapterId !== "disc-1.lindblum" || path.availability !== "repeatable" ||
+    path.recipeId !== recipeId || path.cost?.amount !== cost ||
+    !path.walkthroughObjectiveIds?.includes(initialLindblumSynthesisObjectiveId) ||
+    !["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis"].every((sourceId) => path.sourceIds.includes(sourceId)) ||
+    recipe?.resultItemId !== itemId || recipe.cost.amount !== cost) {
+    errors.push(`Torres' initial Lindblum synthesis path for ${itemId} must retain its recipe, cost, objective, and source provenance.`);
+  }
+}
 for (const item of gameItems) {
   if (!acquisitionCounts.has(item.id)) errors.push(`Game item ${item.id} has no acquisition paths.`);
 }

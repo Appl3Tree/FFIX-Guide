@@ -4260,6 +4260,15 @@ const objectiveRecords: GameObjective[] = [
     verification: "partial",
   },
   {
+    id: "disc-1.lindblum.initial-synthesis",
+    title: "Review the initial Lindblum Synthesis Shop recipes",
+    category: "collection",
+    sourceIds: ["gamefaqs-shops-71891", "rpgclassics-synthesis"],
+    chapterIds: ["disc-1.lindblum"],
+    profileIds: ["comprehensive", "custom", "perfect"],
+    verification: "partial",
+  },
+  {
     id: "disc-1.lindblum.pre-cleyra-stock",
     title: "Review Dragoos' pre-Cleyra weapon stock",
     category: "collection",

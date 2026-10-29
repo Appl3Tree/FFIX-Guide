@@ -5714,3 +5714,60 @@ test("later Lindblum synthesis paths crosswalk all 25 GameFAQs Shops and RPGClas
   assert.match(shopPaths.find((path) => path.itemId === "game-item.magician-robe")?.conditions ?? "", /GameFAQs Items recipe table gives 4,000 Gil/);
   assert.match(shopPaths.find((path) => path.itemId === "game-item.extension")?.conditions ?? "", /GameFAQs Items recipe table gives 5,000 Gil/);
 });
+
+test("initial Lindblum synthesis paths crosswalk all six GameFAQs Shops and RPGClassics recipes", () => {
+  const shopId = "lindblum.synthesis-shop.disc-1";
+  const objectiveId = "disc-1.lindblum.initial-synthesis";
+  const expected = [
+    ["game-item.butterfly-sword", "synthesis-recipe.butterfly-sword", 300],
+    ["game-item.the-ogre", "synthesis-recipe.the-ogre", 700],
+    ["game-item.cotton-robe", "synthesis-recipe.cotton-robe", 1000],
+    ["game-item.desert-boots", "synthesis-recipe.desert-boots", 300],
+    ["game-item.yellow-scarf", "synthesis-recipe.yellow-scarf", 400],
+    ["game-item.glass-buckle", "synthesis-recipe.glass-buckle", 500],
+  ];
+  const shopPaths = itemAcquisitionPaths.filter((path) => path.shopId === shopId);
+  const objective = objectives.find((entry) => entry.id === objectiveId);
+  const lindblumChapter = walkthroughChapters.find((entry) => entry.areaId === "disc-1.lindblum");
+  const shopStep = lindblumChapter?.sections.flatMap((section) => section.steps)
+    .find((step) => step.id === "lindblum-shop-square");
+
+  assert.equal(shopPaths.length, expected.length);
+  assert.equal(new Set(shopPaths.map((path) => path.itemId)).size, expected.length);
+  assert.ok(objective?.chapterIds.includes("disc-1.lindblum"));
+  assert.ok(objective?.sourceIds.includes("gamefaqs-shops-71891"));
+  assert.ok(objective?.sourceIds.includes("rpgclassics-synthesis"));
+  assert.ok(shopStep?.objectiveIds?.includes(objectiveId));
+  assert.match(shopStep?.detail ?? "", /six initial synthesis recipes/);
+  assert.match(shopStep?.detail ?? "", /GameFAQs Items lists Cotton Robe at 2,000 Gil/);
+
+  for (const [itemId, recipeId, cost] of expected) {
+    const path = shopPaths.find((entry) => entry.itemId === itemId);
+    const recipe = synthesisRecipes.find((entry) => entry.id === recipeId);
+    assert.ok(path, `${itemId} has an initial Lindblum synthesis path`);
+    assert.equal(path?.method, "synthesis");
+    assert.equal(path?.chapterId, "disc-1.lindblum");
+    assert.equal(path?.availability, "repeatable");
+    assert.equal(path?.recipeId, recipeId);
+    assert.equal(path?.cost?.amount, cost);
+    assert.ok(path?.walkthroughObjectiveIds?.includes(objectiveId));
+    assert.ok(path?.sourceIds.includes("gamefaqs-items-71891"));
+    assert.ok(path?.sourceIds.includes("gamefaqs-shops-71891"));
+    assert.ok(path?.sourceIds.includes("rpgclassics-synthesis"));
+    assert.equal(recipe?.resultItemId, itemId);
+    assert.equal(recipe?.cost.amount, cost);
+  }
+
+  assert.deepEqual(
+    synthesisRecipes.find((recipe) => recipe.id === "synthesis-recipe.butterfly-sword")?.ingredients,
+    [
+      { itemId: "game-item.dagger", quantity: 1 },
+      { itemId: "game-item.mage-masher", quantity: 1 },
+    ],
+  );
+  assert.deepEqual(
+    synthesisRecipes.find((recipe) => recipe.id === "synthesis-recipe.the-ogre")?.ingredients,
+    [{ itemId: "game-item.mage-masher", quantity: 2 }],
+  );
+  assert.match(shopPaths.find((path) => path.itemId === "game-item.cotton-robe")?.conditions ?? "", /GameFAQs Items table lists 2,000 Gil/);
+});

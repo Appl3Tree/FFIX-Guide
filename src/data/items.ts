@@ -846,7 +846,7 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     shopName: "Torres' Synthesis Shop (Lindblum, Disc I)",
     cost: { currency: "gil", amount: 500 },
     conditions: "Use one Glass Armlet and one Leather Wrist for 500 Gil. This is the earliest listed synthesis source for Glass Buckle.",
-    walkthroughObjectiveIds: ["disc-1.lindblum.first-visit-pickups"],
+    walkthroughObjectiveIds: ["disc-1.lindblum.initial-synthesis"],
     sourceIds: glassBuckleReferenceSources,
   },
   {
@@ -1432,6 +1432,7 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     shopName: "Torres' Synthesis Shop (Lindblum, Disc I)",
     cost: { currency: "gil", amount: 1000 },
     conditions: "Synthesize one Cotton Robe from Wrist + Steepled Hat for 1,000 Gil. GameFAQs Shops, the older GameFAQs Shop Lists, and RPGClassics agree; the GameFAQs Items table lists 2,000 Gil for the recipe.",
+    walkthroughObjectiveIds: ["disc-1.lindblum.initial-synthesis"],
     sourceIds: cottonRobeSynthesisSources,
   },
   {
@@ -1658,6 +1659,7 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     shopName: "Torres' Synthesis Shop (Lindblum, Disc I)",
     cost: { currency: "gil", amount: 400 },
     conditions: "Synthesize Feather Hat + Steepled Hat for 400 Gil in the Disc I Lindblum shop.",
+    walkthroughObjectiveIds: ["disc-1.lindblum.initial-synthesis"],
     sourceIds: yellowScarfReferenceSources,
   },
   {
@@ -2851,6 +2853,36 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
 ];
 
 const synthesisCoverageGapPaths: ItemAcquisitionPath[] = [
+  {
+    id: "item-path.disc-1.lindblum.butterfly-sword-synthesis",
+    itemId: "game-item.butterfly-sword",
+    chapterId: "disc-1.lindblum",
+    method: "synthesis",
+    quantity: 1,
+    availability: "repeatable",
+    recipeId: "synthesis-recipe.butterfly-sword",
+    shopId: "lindblum.synthesis-shop.disc-1",
+    shopName: "Torres' Synthesis Shop (Lindblum, Disc I)",
+    cost: { currency: "gil", amount: 300 },
+    conditions: "Synthesize Dagger + Mage Masher for 300 Gil at Torres' initial Lindblum shop.",
+    walkthroughObjectiveIds: ["disc-1.lindblum.initial-synthesis"],
+    sourceIds: [...disc4BlackCatRecipeSources, "ffexodus-synthesis"],
+  },
+  {
+    id: "item-path.disc-1.lindblum.the-ogre-synthesis",
+    itemId: "game-item.the-ogre",
+    chapterId: "disc-1.lindblum",
+    method: "synthesis",
+    quantity: 1,
+    availability: "repeatable",
+    recipeId: "synthesis-recipe.the-ogre",
+    shopId: "lindblum.synthesis-shop.disc-1",
+    shopName: "Torres' Synthesis Shop (Lindblum, Disc I)",
+    cost: { currency: "gil", amount: 700 },
+    conditions: "Synthesize two Mage Mashers for 700 Gil at Torres' initial Lindblum shop.",
+    walkthroughObjectiveIds: ["disc-1.lindblum.initial-synthesis"],
+    sourceIds: [...disc4BlackCatRecipeSources, "ffexodus-synthesis"],
+  },
   {
     id: "item-path.disc-2.outer-continent.butterfly-sword-black-mage-village-synthesis",
     itemId: "game-item.butterfly-sword",
@@ -14190,6 +14222,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = [
     shopName: "Torres' Synthesis Shop (Lindblum, Disc I)",
     conditions: "Synthesize Desert Boots from Leather Hat + Leather Shirt for 300 Gil. Both ingredients have sourced starting or purchase paths.",
     cost: { currency: "gil", amount: 300 },
+    walkthroughObjectiveIds: ["disc-1.lindblum.initial-synthesis"],
     sourceIds: desertBootsReferenceSources,
   },
   {

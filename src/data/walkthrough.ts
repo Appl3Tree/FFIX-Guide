@@ -996,8 +996,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "lindblum-shop-square",
             kind: "optional",
             text: "The three shops are in the northeast shopping square: Dragoo's weapon shop, Alice's item shop, and Lindblum's synthesis shop. Take the Silver Gloves from the bench at the back of the synthesis shop. Check the current inventory and Ability menu before replacing equipment; save enough Gil for healing stock and later purchases.",
-            detail: "GameFAQs lists the initial Lindblum weapon stock, including Bronze Gloves for 480 Gil, until Cleyra is completed. Buy them here if you want this shop copy; Dali has a documented Disc III purchase if you miss it. You can defer most other shopping until after the Festival, when the shops are convenient from the castle. The Cotton Robe synthesis trick is an optional money route if you brought spare Wrists from Dali; it is not required for story progression.",
-            objectiveIds: ["disc-1.lindblum.bronze-gloves-shop"],
+            detail: "GameFAQs Shops and RPGClassics list six initial synthesis recipes here: Butterfly Sword (Dagger + Mage Masher, 300 Gil), The Ogre (two Mage Mashers, 700), Cotton Robe (Wrist + Steepled Hat, 1,000), Desert Boots (Leather Hat + Leather Shirt, 300), Yellow Scarf (Feather Hat + Steepled Hat, 400), and Glass Buckle (Glass Armlet + Leather Wrist, 500). GameFAQs Items lists Cotton Robe at 2,000 Gil, so check the displayed cost. The Cotton Robe synthesis trick is an optional money route if you brought spare Wrists from Dali; it is not required for story progression. GameFAQs lists the initial Lindblum weapon stock, including Bronze Gloves for 480 Gil, until Cleyra is completed; Dali has a documented Disc III purchase if you miss it. You can defer most other shopping until after the Festival, when the shops are convenient from the castle.",
+            objectiveIds: ["disc-1.lindblum.bronze-gloves-shop", "disc-1.lindblum.initial-synthesis"],
           },
           {
             id: "lindblum-vivis-shopping-ate",
