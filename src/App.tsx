@@ -606,11 +606,11 @@ function App() {
             <div className="search-wrap">
               <label className="searchbox">
                 <Search size={16} aria-hidden="true" />
-                <input ref={searchInput} value={search} onFocus={() => setSearchOpen(true)} onChange={(event) => { setSearch(event.target.value); setSearchOpen(true); }} placeholder="Search this guide" aria-label="Search this guide" aria-controls="guide-search-results" aria-expanded={searchOpen && search.length > 0} />
+                <input ref={searchInput} value={search} onFocus={() => setSearchOpen(true)} onChange={(event) => { setSearch(event.target.value); setSearchOpen(true); }} placeholder="Search this guide" aria-label="Search this guide" aria-controls={searchOpen && search.trim() ? "guide-search-results" : undefined} />
                 <kbd>⌘ K</kbd>
               </label>
-              {searchOpen && search.trim() && <div className="search-results" id="guide-search-results" role="listbox" aria-label="Guide search results">
-                {searchResults.length > 0 ? searchResults.map((result, index) => <button key={`${result.view}.${result.label}.${index}`} role="option" aria-selected="false" onMouseDown={(event) => event.preventDefault()} onClick={() => { navigate(result.view); setSearch(result.view === "walkthrough" ? search : ""); }}><strong>{result.label}</strong><span>{result.context}</span></button>) : <p>No matching guide records yet.</p>}
+              {searchOpen && search.trim() && <div className="search-results" id="guide-search-results" role="region" aria-label="Guide search results" aria-live="polite">
+                {searchResults.length > 0 ? searchResults.map((result, index) => <button key={`${result.view}.${result.label}.${index}`} onMouseDown={(event) => event.preventDefault()} onClick={() => { navigate(result.view); setSearch(result.view === "walkthrough" ? search : ""); }}><strong>{result.label}</strong><span>{result.context}</span></button>) : <p>No matching guide records yet.</p>}
               </div>}
             </div>
             <label className="profile-select-label">
@@ -670,6 +670,7 @@ function App() {
             onOpenChapter={openChapter}
             onNavigate={navigate}
           />}
+          <input ref={importInput} className="sr-only" type="file" accept="application/json,.json" aria-label="Restore progress backup" tabIndex={-1} onChange={importProgress} />
         </main>
       </div>
       {pendingGateReview && <GateReviewDialog
@@ -684,7 +685,6 @@ function App() {
         onCancel={() => setPendingAteChoice(null)}
         onConfirm={(objectiveId) => completeAteGroup(pendingAteChoice.groupObjectiveId, objectiveId)}
       />}
-      <input ref={importInput} className="sr-only" type="file" accept="application/json,.json" aria-label="Restore progress backup" onChange={importProgress} />
     </div>
   );
 }
@@ -1444,8 +1444,8 @@ function Walkthrough({ profile, search, onClearSearch, onNavigate, onToggleObjec
               <span className="chapter-number">{String(index + 1).padStart(2, "0")}</span>
               <div className="chapter-row-copy">
                 {chapter
-                  ? <button className="chapter-title-button" aria-expanded={isExpanded} aria-controls={`chapter-content-${area.id}`} onClick={() => setExpandedChapterId(isExpanded ? null : area.id)}><strong>{area.title}</strong><span>{isExpanded ? "Hide chapter instructions" : "Open chapter instructions"}</span></button>
-                  : <><strong>{area.title}</strong><span>Chapter instructions pending source review</span></>}
+                  ? <h2 className="chapter-title-heading"><button className="chapter-title-button" aria-expanded={isExpanded} aria-controls={`chapter-content-${area.id}`} onClick={() => setExpandedChapterId(isExpanded ? null : area.id)}><strong>{area.title}</strong><span>{isExpanded ? "Hide chapter instructions" : "Open chapter instructions"}</span></button></h2>
+                  : <><h2 className="chapter-title-heading"><strong>{area.title}</strong></h2><span>Chapter instructions pending source review</span></>}
                 {areaWarnings.length > 0 && <button className="chapter-warning-link" onClick={() => onNavigate("missables")}>
                   <ShieldAlert size={13} aria-hidden="true" /> {areaWarnings.length} cutoff warning{areaWarnings.length === 1 ? "" : "s"}
                 </button>}
