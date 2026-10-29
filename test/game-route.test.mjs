@@ -110,6 +110,25 @@ test("Terra entry preparation keeps party advice separate from the Excalibur II 
   assert.ok(section.steps.some((step) => step.id === "portal-to-terra-entry" && step.objectiveIds?.includes("disc-3.portal-to-another-world.party-and-gate")));
 });
 
+test("the Iifa Tree return checkpoint preserves party setup and disputed Mistodon repeat behavior", () => {
+  const section = walkthroughChapters
+    .find((chapter) => chapter.areaId === "disc-2.battle-of-iifa-tree")
+    ?.sections.find((entry) => entry.id === "battle-iifa-return-route");
+  const guidance = section?.preparationGuidance;
+
+  assert.ok(guidance);
+  assert.equal(guidance.suggestedLevelRange, undefined);
+  assert.equal(guidance.confidence, "partial");
+  assert.match(guidance.levelRationale, /no numeric party-level target.*enemy stat/i);
+  assert.match(guidance.difficultyAssessment, /no shared difficulty rating/i);
+  assert.match(guidance.optionalGrinding, /GameFAQs suggests.*EliteGrindLab says.*Direct repeatability is unverified/i);
+  assert.match(guidance.optionalGrinding, /PlayStation Excalibur II route.*timer plan/i);
+  assert.match(guidance.setupAdvice, /Dagger leaves during the sequence.*Insomniac/i);
+  assert.match(guidance.setupAdvice, /Angel's Snack.*Quina.*Mistodon \[A\]/i);
+  assert.ok(guidance.sourceIds.includes("gamefaqs-wrapping-up-disc-2-79143"));
+  assert.ok(guidance.sourceIds.every((sourceId) => section.sourceIds.includes(sourceId)));
+});
+
 test("Pandemonium preparation covers the consecutive fixed party splits without inventing a level target", () => {
   const section = walkthroughChapters
     .find((chapter) => chapter.areaId === "disc-3.portal-to-another-world")

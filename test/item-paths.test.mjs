@@ -1251,6 +1251,7 @@ test("Rebirth Ring records its acquisition sources and synthesis ingredients", (
   const oreRedemptionPath = orePaths.find((path) => path.id === "item-path.disc-1.exploring-lindblum-kingdom.ore-hot-cold-redemption");
   const oreExtractionPath = orePaths.find((path) => path.id === "item-path.disc-3.aerial-exploration.ore-jewel-extraction");
   const ramuhPeridot = peridotPaths.find((path) => path.id === "item-path.disc-2.pinnacle-rocks.ramuh-peridot");
+  const blackCatPeridot = peridotPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.peridot-black-mage-village-synthesis");
   const chocographPeridots = peridotPaths.find((path) => path.id === "item-path.disc-2.outer-continent.peridot-abandoned-beach");
   const alexandriaPeridot = peridotPaths.find((path) => path.id === "item-path.disc-3.on-the-high-seas.peridot-alexandria-harbor");
   const startingLinenCuirass = linenCuirassPaths.find((path) => path.method === "starting-equipment");
@@ -1274,7 +1275,10 @@ test("Rebirth Ring records its acquisition sources and synthesis ingredients", (
   assert.ok(oreExtractionPath?.conditions?.includes("Jewel"));
   assert.equal(oreExtractionPath?.method, "ability-extract");
   assert.ok(ramuhPeridot?.walkthroughObjectiveIds?.includes("disc-2.pinnacle-rocks.ramuh"));
-  assert.equal(peridotPaths.length, 18);
+  assert.equal(blackCatPeridot?.recipeId, "synthesis-recipe.peridot");
+  assert.equal(blackCatPeridot?.availability, "repeatable");
+  assert.ok(blackCatPeridot?.sourceIds.includes("gamefaqs-shops-71891"));
+  assert.equal(peridotPaths.length, 19);
   assert.equal(orePaths.length, 52);
   for (const id of [
     "item-path.disc-2.battle-of-iifa-tree.mistodon-upper-pair-ore-common-steal",
@@ -1381,7 +1385,7 @@ test("Peridot enemy routes record their source, repeatability, and conditional w
     }
   }
 
-  assert.equal(itemAcquisitionPaths.filter((path) => path.itemId === "game-item.peridot").length, 18);
+  assert.equal(itemAcquisitionPaths.filter((path) => path.itemId === "game-item.peridot").length, 19);
   assert.ok(objectives.some((objective) => objective.id === "disc-4.memoria.tiamat-achievement"));
 });
 

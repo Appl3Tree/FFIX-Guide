@@ -2996,6 +2996,23 @@ if (!terraPartyPreparation || terraPartyPreparation.suggestedLevelRange !== unde
   errors.push("Terra party-entry guidance must preserve its optional party recommendations and separate Excalibur II encounter/EXP budget.");
 }
 
+const iifaTreePreparationSection = walkthroughChapters
+  .find((chapter) => chapter.areaId === "disc-2.battle-of-iifa-tree")
+  ?.sections.find((section) => section.id === "battle-iifa-return-route");
+const iifaTreePreparation = iifaTreePreparationSection?.preparationGuidance;
+if (!iifaTreePreparation || iifaTreePreparation.suggestedLevelRange !== undefined ||
+  !iifaTreePreparation.levelRationale.includes("no numeric party-level target") ||
+  !iifaTreePreparation.levelRationale.includes("enemy stat") ||
+  !iifaTreePreparation.difficultyAssessment?.includes("no shared difficulty rating") ||
+  !iifaTreePreparation.optionalGrinding.includes("Direct repeatability is unverified") ||
+  !iifaTreePreparation.optionalGrinding.includes("PlayStation Excalibur II route") ||
+  !iifaTreePreparation.setupAdvice.includes("Dagger leaves during the sequence") ||
+  !iifaTreePreparation.setupAdvice.includes("Insomniac") ||
+  !iifaTreePreparation.setupAdvice.includes("Angel's Snack") ||
+  !["gamefaqs-battle-iifa-tree-71891", "gamefaqs-wrapping-up-disc-2-79143", "jegged-iifa-tree-revisited", "elitegrindlab-iifa-tree-revisited"].every((sourceId) => iifaTreePreparation.sourceIds.includes(sourceId))) {
+  errors.push("The Iifa Tree return checkpoint must preserve its source-backed party/status guidance, uncertain Mistodon repeat behavior, and separate Excalibur II plan.");
+}
+
 for (const area of guideAreas) {
   if (area.state !== "planned" && !walkthroughAreaIds.has(area.id)) {
     errors.push(`Area ${area.id} has a non-planned coverage state but no walkthrough content.`);
