@@ -39,6 +39,25 @@ test("each supported Movie Critic catalog has an ordered 79-view single-save rou
     "Treno's Movie Critic route follows the four-source safe screen order",
   );
 
+  const trenoUnexpectedVisitor = eventByObjective.get("ate.treno-unexpected-visitor");
+  const trenoAteWarning = missables.find((entry) => entry.id === "missable.disc-2.treno.ates");
+  const trenoChapter = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.treno");
+  const trenoAteRoute = trenoChapter?.sections.find((section) => section.id === "treno-ate-route");
+  const trenoFirstSixStep = trenoAteRoute?.steps.find((step) => step.id === "treno-six-screen-ates");
+  const trenoCrimeStep = trenoChapter?.sections.flatMap((section) => section.steps)
+    .find((step) => step.id === "treno-crime-and-punishment-ate");
+  const ffExtremeTrenoSource = sources.find((source) => source.id === "ffextreme-treno");
+  const eliteGrindTrenoSource = sources.find((source) => source.id === "elitegrindlab-treno");
+  assert.ok(trenoUnexpectedVisitor?.sourceIds.includes("ffextreme-treno"));
+  assert.ok(ffExtremeTrenoSource?.notes.includes("forced if still unseen before continuing north"));
+  assert.ok(trenoUnexpectedVisitor?.note?.includes("indirect, unverified fallback report"));
+  assert.ok(eliteGrindTrenoSource?.notes.includes("does not identify that guide"));
+  assert.ok(trenoAteWarning?.sourceIds.includes("ffextreme-treno"));
+  assert.ok(trenoAteWarning?.recovery.includes("not verified rescue guarantees"));
+  assert.ok(trenoFirstSixStep?.detail.includes("GameFAQs 79143 and FFExtreme say Unexpected Visitor is forced"));
+  assert.ok(trenoCrimeStep?.text.includes("If you have already descended"));
+  assert.ok(trenoCrimeStep?.detail.includes("before proceeding through the dungeon"));
+
   const daliEvents = movieCriticEligibleEvents.filter((event) => event.chapterId === "disc-1.village-of-dali");
   assert.deepEqual(
     daliEvents.map((event) => event.objectiveId),

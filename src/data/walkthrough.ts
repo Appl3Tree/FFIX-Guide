@@ -1691,7 +1691,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "treno-six-screen-ates",
             kind: "cutoff",
             text: "Follow Dagger's path in order: go west for Pursuit, descend the stairs for Confusion, head south for Ambition, return to the entrance and take the right-hand stairs for Meeting Place, then go north one screen for Unexpected Visitor. Do not enter the Auction House or stop for city pickups before the route reaches Unexpected Visitor.",
-            detail: "GameFAQs, Jegged, Gamer Guides, and EliteGrindLab agree on this screen route. GameFAQs 71891 says entering the Auction House closes unviewed ATEs except Unexpected Visitor and Crime and Punishment. A second GameFAQs route says Unexpected Visitor is forced before the player reaches the north end of a screen if it remains unseen; EliteGrindLab also reports a possible tower-return trigger, but the latest fallback point is unverified. A TrueAchievements checklist appears to place Unexpected Visitor before Ambition, so this walkthrough preserves the four-source order. Keep the outside-Treno save until all seven are checked.",
+            detail: "GameFAQs, Jegged, Gamer Guides, and EliteGrindLab agree on this screen route. GameFAQs 71891 says entering the Auction House closes unviewed ATEs except Unexpected Visitor and Crime and Punishment. GameFAQs 79143 and FFExtreme say Unexpected Visitor is forced on the northward route if it remains unseen. EliteGrindLab's synthesis relays an unnamed guide's additional tower-return fallback for the sixth ATE; because that guide is not identified and the trigger is not directly verified, do not deliberately defer the safe north-screen viewing. A TrueAchievements checklist appears to place Unexpected Visitor before Ambition, so this walkthrough preserves the four-source order. Keep the outside-Treno save until all seven are checked.",
           },
           {
             id: "treno-power-belt-intercept",
@@ -1741,7 +1741,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
       {
         id: "treno-supersoft-and-exit",
         title: "Doctor Tot's tower — Supersoft and the final ATE",
-        summary: "Resolve the Treno story scenes, collect the west-walkway dagger, then see Crime and Punishment before descending to Gargan Roo.",
+        summary: "Resolve the Treno story scenes, collect the west-walkway dagger, then see Crime and Punishment before continuing through Gargan Roo.",
         sourceIds: ["gamefaqs-treno-71891", "gamefaqs-treno-auction-71891", "gamefaqs-items-71891", "jegged-treno", "gamerguides-treno", "elitegrindlab-treno"],
         steps: [
           {
@@ -1767,8 +1767,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "treno-crime-and-punishment-ate",
             kind: "cutoff",
-            text: "After Doctor Tot opens the hatch, climb back up through the tower and leave it to trigger Crime and Punishment. Confirm all seven Treno ATEs are checked before returning to the hatch and descending into Gargan Roo.",
-            detail: "GameFAQs, Jegged, Gamer Guides, and EliteGrindLab place this scene after Doctor Tot opens the Gargan Roo hatch and before the party descends. Climb out of the tower, confirm Crime and Punishment, then return to the hatch. Leaving Treno through the hatch without viewing it closes this scene window.",
+            text: "After Doctor Tot opens the hatch, leave the tower into Treno to trigger Crime and Punishment before continuing through Gargan Roo. If you have already descended, climb back up and exit the tower, then return to the hatch. Confirm all seven Treno ATEs before proceeding.",
+            detail: "GameFAQs and Gamer Guides have Steiner leave the tower immediately after the hatch opens, before entering Gargan Roo. Jegged also documents descending the opened ladder once, climbing back up, and exiting the tower for Crime and Punishment before descending to continue. This keeps the checkpoint after the hatch opens and before proceeding through the dungeon; it is not limited to the first descent. Exact live trigger behavior and release parity remain unverified.",
             objectiveIds: ["disc-2.treno.ates"],
           },
         ],

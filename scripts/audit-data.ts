@@ -376,30 +376,34 @@ if (
   trenoFirstSixCutoff?.certainty !== "conservative" ||
   !trenoFirstSixCutoff.title.includes("first-six") ||
   !trenoFirstSixCutoff.trigger.includes("Unexpected Visitor") ||
-  !trenoFirstSixCutoff.trigger.includes("latest fallback point is unverified") ||
+  !trenoFirstSixCutoff.trigger.includes("underlying guide is not identified") ||
   trenoFirstSixCutoff.missableIds.length !== 1 ||
   trenoFirstSixCutoff.missableIds[0] !== trenoAteWarning?.id ||
-  !["gamefaqs-treno-71891", "gamefaqs-treno-79143", "jegged-treno", "gamerguides-treno", "elitegrindlab-treno", "trueachievements-treno-ate-walkthrough"].every((sourceId) => trenoFirstSixCutoff.sourceIds.includes(sourceId)) ||
+  !["gamefaqs-treno-71891", "gamefaqs-treno-79143", "ffextreme-treno", "jegged-treno", "gamerguides-treno", "elitegrindlab-treno", "trueachievements-treno-ate-walkthrough"].every((sourceId) => trenoFirstSixCutoff.sourceIds.includes(sourceId)) ||
   trenoFinalAteCutoff?.certainty !== "source-supported" ||
   !trenoFinalAteCutoff.trigger.includes("After Doctor Tot opens") ||
-  !trenoFinalAteCutoff.trigger.includes("before descending") ||
+  !trenoFinalAteCutoff.trigger.includes("before continuing through Gargan Roo") ||
+  !trenoFinalAteCutoff.trigger.includes("descending once, climbing back up") ||
   trenoFinalAteCutoff.missableIds.length !== 1 ||
   trenoFinalAteCutoff.missableIds[0] !== trenoAteWarning?.id ||
   !["gamefaqs-treno-71891", "jegged-treno", "gamerguides-treno", "elitegrindlab-treno"].every((sourceId) => trenoFinalAteCutoff.sourceIds.includes(sourceId)) ||
   !trenoAteWarning?.deadline.includes("first six") ||
-  !trenoAteWarning.deadline.includes("After Doctor Tot opens") ||
+  !trenoAteWarning.deadline.includes("before continuing through Gargan Roo") ||
   !trenoAteWarning.action.includes("Treno Tradition, Pursuit, Confusion, Ambition, Meeting Place, and Unexpected Visitor") ||
   !trenoAteWarning.action.includes("Crime and Punishment") ||
-  !trenoAteWarning.note?.includes("GameFAQs 71891 specifically exempts Unexpected Visitor and Crime and Punishment") ||
-  !trenoAteWarning.note.includes("GameFAQs 79143 says Unexpected Visitor is forced before proceeding north") ||
-  !trenoAteWarning.recovery.includes("forced before reaching the north end of a screen") ||
-  !trenoAteWarning.note.includes("only Crime and Punishment's after-hatch, before-descent timing") ||
-  !trenoFirstSixStep?.detail.includes("latest fallback point is unverified") ||
+  !trenoAteWarning.note?.includes("GameFAQs 71891 exempts Unexpected Visitor and Crime and Punishment") ||
+  !trenoAteWarning.note.includes("GameFAQs 79143 and FFExtreme report an early forced northward prompt") ||
+  !trenoAteWarning.note.includes("underlying guide is not identified") ||
+  !trenoAteWarning.recovery.includes("not verified rescue guarantees") ||
+  !trenoAteWarning.recovery.includes("Jegged documents returning up the opened ladder") ||
+  !trenoFirstSixStep?.detail.includes("GameFAQs 79143 and FFExtreme say Unexpected Visitor is forced") ||
+  !trenoFirstSixStep.detail.includes("unnamed guide's additional tower-return fallback") ||
   trenoCrimeStep?.kind !== "cutoff" ||
   !trenoCrimeStep.text.includes("After Doctor Tot opens the hatch") ||
-  !trenoCrimeStep.detail.includes("before the party descends")
+  !trenoCrimeStep.text.includes("If you have already descended") ||
+  !trenoCrimeStep.detail.includes("before proceeding through the dungeon")
 ) {
-  errors.push("Treno's first-six ATE safe route and source-supported Crime and Punishment hatch window must remain separate, with the Unexpected Visitor fallback uncertainty preserved.");
+  errors.push("Treno's first-six ATE safe route, separately reported Unexpected Visitor fallbacks, and source-supported Crime and Punishment exit options must remain explicit.");
 }
 
 const aftermathSomethingWashedAshore = activeTimeEvents.find((event) => event.objectiveId === "ate.lindblum-something-washed-ashore");
