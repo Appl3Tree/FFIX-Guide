@@ -12,6 +12,8 @@ Current shop comparisons (2026-10-29): the post-Cleyra Linen Cuirass sale remain
 
 Synthesis coverage comparison (2026-10-29): GameFAQs Shops and RPGClassics list four Daguerreo recipes absent from the structured recipe records: Extension from Lamia's Tiara + Multina Racket (3,500 Gil), Magician Robe from Mage Staff + Magician Cloak (3,000 Gil), Promist Ring from Chimera Armlet + Ruby (6,000 Gil), and Thief Gloves from Sargatanas + Mythril Armlet (50,000 Gil). GameFAQs Items gives alternate values of 5,000, 4,000, 4,500, and 25,000 Gil, respectively. The catalog records both readings and uses the matching shop/synthesis tables for route costs pending in-game verification. GameFAQs Items lists Need 4/5/10/3 for these results; its Magician Robe footnote separately recommends six copies for a party plus synthesis. Mage Staff was also absent as a structured ingredient record; the item and its initial Vivi copy, shops, Ipsen's Castle chest, Need 2, and Fire claim are now recorded. The Extension Hot & Cold listing does not specify its point threshold or reward repeatability, so its route remains conditional.
 
+Synthesis seller comparison (2026-10-29): GameFAQs Shops and RPGClassics list all six Ore-based summon-jewel formulas at Daguerreo and at the Disc IV Black Cat synthesis shop. Lapis Lazuli (Ore + Dead Pepper, 400 Gil) appears at Disc IV Black Cat and Hades, but not in the Daguerreo table. Added source-linked paths for five previously missing Daguerreo sellers and all seven Disc IV Black Cat gem recipes; Peridot's existing Daguerreo path was retained. The two shop references agree on the formula and cost; direct gameplay and release/build verification remain open.
+
 ## FFIX references inspected
 
 | Source | Use | Notes |
