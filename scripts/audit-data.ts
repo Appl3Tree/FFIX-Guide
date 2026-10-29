@@ -610,6 +610,7 @@ const arrPeeGeeZDaliSource = sources.find((source) => source.id === "arrpeegeez-
 const gamerGuidesDaliSource = sources.find((source) => source.id === "gamerguides-dali");
 const steamAteGuideDaliSource = sources.find((source) => source.id === "steam-community-ate-guide");
 const ffuniverseDaliSource = sources.find((source) => source.id === "ffuniverse-ff9-guide");
+const trueSteamAchievementsDaliSource = sources.find((source) => source.id === "truesteamachievements-dali-ate-walkthrough");
 const daliCatEye2Event = activeTimeEvents.find((event) => event.objectiveId === "ate.dali-cats-eye-2");
 if (
   !daliDaggerTriesHarderEvent?.trigger.includes("returning from the eastern field") ||
@@ -617,6 +618,9 @@ if (
   !daliDaggerTriesHarderEvent.sourceIds.includes("trueachievements-dali-ate-walkthrough") ||
   !daliDaggerTriesHarderEvent.sourceIds.includes("steam-community-ate-guide") ||
   !daliDaggerTriesHarderEvent.sourceIds.includes("ffuniverse-ff9-guide") ||
+  !daliDaggerTriesHarderEvent.sourceIds.includes("truesteamachievements-dali-ate-walkthrough") ||
+  !daliDaggerTriesHarderEvent.trigger.includes("TrueSteamAchievements' search-indexed Steam route checks again after Vivi, visiting the farm, and returning to town") ||
+  !daliDaggerTriesHarderEvent.trigger.includes("its direct page returned HTTP 402") ||
   !daliDaggerTriesHarderEvent.trigger.includes("FFUniverse's Swedish Disc I route reports the ATE upon entering the Windmill before its route proceeds to Vivi") ||
   !daliDaggerTriesHarderEvent.trigger.includes("not establishing the game's unlock flag") ||
   !daliDaggerTriesHarderEvent.trigger.includes("Steam ATE checklist reports other patterns") ||
@@ -629,15 +633,20 @@ if (
   !daliAteWarning.action.includes("Steam ATE guide also reports area-transition and Inn-window routes") ||
   !daliAteWarning.sourceIds.includes("steam-community-ate-guide") ||
   !daliAteWarning.action.includes("enter the Windmill and check there before speaking with Vivi") ||
+  !daliAteWarning.action.includes("cross right to the farm, speak with the old woman, and return to town to check again") ||
   !daliAteWarning.sourceIds.includes("ffuniverse-ff9-guide") ||
+  !daliAteWarning.sourceIds.includes("truesteamachievements-dali-ate-walkthrough") ||
   !daliAteRouteStep?.detail?.includes("indirect evidence") ||
   !daliAteRouteStep.detail.includes("do not settle the exact unlock trigger") ||
   !daliAteRouteSection?.sourceIds.includes("rpgclassics-dali-walkthrough") ||
   !daliAteRouteSection.sourceIds.includes("arrpeegeez-dali-walkthrough") ||
   !daliAteRouteSection.sourceIds.includes("steam-community-ate-guide") ||
   !daliAteRouteSection.sourceIds.includes("ffuniverse-ff9-guide") ||
+  !daliAteRouteSection.sourceIds.includes("truesteamachievements-dali-ate-walkthrough") ||
   !daliAteWindmillCheckStep?.text.includes("Enter the Windmill and check for the ATE there before speaking to Vivi") ||
   !daliAteRouteStep?.detail.includes("does not establish the game's unlock flag") ||
+  !daliAteRouteStep?.text.includes("Visit the farm to the right, speak with the old woman, and return to town") ||
+  !daliAteRouteStep?.detail.includes("TrueSteamAchievements' search-indexed Steam route checks after speaking with Vivi, visiting the farm, and returning to town") ||
   rpgClassicsDaliSource?.url !== "https://shrines.rpgclassics.com/psx/ffix/dali.shtml" ||
   arrPeeGeeZDaliSource?.url !== "https://www.arrpeegeez.com/2016/04/final-fantasy-ix-walkthrough-part-four.html" ||
   !rpgClassicsDaliSource?.notes.includes("not treated as the game's exact unlock condition") ||
@@ -647,6 +656,8 @@ if (
   !daliDaggerTriesHarderEvent.trigger.includes("Gamer Guides says that after speaking with Vivi the ATE may already have appeared or may appear then") ||
   !steamAteGuideDaliSource?.notes.includes("three possible trigger routes") ||
   !ffuniverseDaliSource?.notes.includes("Its Swedish Disc I Dali route says that after Cat's Eye Dagger Tries Harder appears when entering the Windmill") ||
+  trueSteamAchievementsDaliSource?.url !== "https://truesteamachievements.com/game/FINAL-FANTASY-IX/walkthrough/3" ||
+  !trueSteamAchievementsDaliSource?.notes.includes("Direct page access returned HTTP 402") ||
   !steamAteGuideDaliSource.notes.includes("explore enough areas") ||
   !daliAteRouteStep?.text.includes("Steam ATE guide also reports area-transition and Inn-window trigger routes") ||
   !daliAteRouteStep.detail.includes("does not verify one game-state condition") ||
