@@ -280,8 +280,8 @@ export const synthesisRecipes: SynthesisRecipe[] = [
     shopId: "lindblum.synthesis-shop.disc-1",
     shopName: "Torres' Synthesis Shop (Lindblum, Disc I)",
     cost: { currency: "gil", amount: 1000 },
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-shop-lists-9772", "rpgclassics-synthesis"],
-    notes: "Wrist + Steepled Hat makes Cotton Robe. GameFAQs Shops, the older GameFAQs Shop Lists, and RPGClassics list the recipe for 1,000 Gil at the documented shops; the GameFAQs Items table lists 2,000 Gil. The item is also a two-copy Chocograph #2 reward, and Daguerreo appears in the detailed shop tables even though the Items table's location list omits it.",
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-shop-lists-9772", "rpgclassics-synthesis", "finalfantasywiki-cotton-robe", "ffexodus-synthesis"],
+    notes: "Wrist + Steepled Hat makes Cotton Robe. GameFAQs Shops, the older GameFAQs Shop Lists, RPGClassics, and Final Fantasy Exodus list the recipe for 1,000 Gil; the GameFAQs Items table lists 2,000 Gil. Final Fantasy Wiki and the item-location tables limit the Black Mage Village synthesis listing to Discs II–III/before the Shimmering Island portal, and the detailed Disc IV shop tables omit Cotton Robe. Keep Disc IV stock window-unverified until checked in game. The item is also a two-copy Chocograph #2 reward, and Daguerreo appears in the detailed shop tables even though the Items table's location list omits it.",
   },
   {
     id: "synthesis-recipe.yellow-scarf",

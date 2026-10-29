@@ -452,6 +452,8 @@ const cottonRobeReferenceSources = [
   "jegged-chocographs",
   "rpgclassics-synthesis",
   "jegged-synthesis",
+  "finalfantasywiki-cotton-robe",
+  "ffexodus-synthesis",
 ];
 const cottonRobeSynthesisSources = [...cottonRobeReferenceSources, "gamefaqs-shop-lists-9772"];
 const gluttonsRobeReferenceSources = [
@@ -1536,7 +1538,7 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     shopId: "black-mage-village.synthesis-shop.disc-4",
     shopName: "Black Cat Synthesis Shop (Disc IV)",
     cost: { currency: "gil", amount: 1000 },
-    conditions: "GameFAQs Items, Xenomic, and Neoseeker list Black Mage Village synthesis stock for Discs II–III; the detailed GameFAQs Shops and RPGClassics Disc IV Black Cat tables omit Cotton Robe. Treat Disc IV stock as unverified and check the menu. If available, Wrist + Steepled Hat costs 1,000 Gil; the older GameFAQs Shop Lists supports that price but does not establish Disc IV timing, while the GameFAQs Items table lists a conflicting 2,000-Gil value.",
+    conditions: "GameFAQs Items, Xenomic, Neoseeker, and Final Fantasy Wiki list Black Mage Village synthesis stock for Discs II–III; Final Fantasy Wiki says this stock is before the Shimmering Island portal. The Disc IV shop tables in GameFAQs Shops, RPGClassics, and Final Fantasy Exodus omit Cotton Robe while listing other Black Cat stock. Treat Disc IV availability as unverified and check the menu. If available, Wrist + Steepled Hat costs 1,000 Gil; the older GameFAQs Shop Lists, RPGClassics, and Final Fantasy Exodus support that price, while the GameFAQs Items table lists a conflicting 2,000-Gil value.",
     walkthroughObjectiveIds: ["disc-4.return-to-gaia.updated-shops"],
     sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-locations-54996", "neoseeker-item-locations-182566", "gamefaqs-shops-71891", "gamefaqs-shop-lists-9772", "rpgclassics-synthesis"],
   },

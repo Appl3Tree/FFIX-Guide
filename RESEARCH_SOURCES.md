@@ -18,6 +18,8 @@ Daguerreo synthesis-table reconciliation (2026-10-29): GameFAQs Shops and RPGCla
 
 Gold Choker seller reconciliation (2026-10-29): GameFAQs Shops and RPGClassics list Linen Cuirass + Soft for 1,300 Gil at Disc II Treno, post-Cleyra Lindblum, Black Mage Village (Discs II–III), Alexandria, later Treno/Lindblum, and Disc IV Black Cat. Jegged also lists Black Mage Village, Lindblum, Treno, Alexandria, and Daguerreo (Disc III). Because the detailed GameFAQs Shops, RPGClassics, and GameFAQs Items tables omit Daguerreo, retain that positive Jegged-only seller as `window-unverified` pending a menu check. Separately, GameFAQs Items, Xenomic, and Neoseeker label Black Mage Village Cotton Robe synthesis for Discs II–III, while detailed Disc IV shop tables omit it; keep that Disc IV route unverified. Table omissions do not prove in-game absence.
 
+Cotton Robe Disc IV window review (2026-10-29): Final Fantasy Wiki lists Black Mage Village synthesis on Discs II–III and says that the stock changes toward endgame, including removal of Steepled Hat; its detailed availability entry says the Black Mage Village recipe is before the Shimmering Island portal. Final Fantasy Exodus provides shop tables by disc and location, listing Cotton Robe in Disc I Lindblum, Disc II Treno/Lindblum/Black Mage Village, and Disc III Alexandria/Treno/Lindblum/Alexandria-in-Ashes/Daguerreo, but omitting it from the Disc IV Black Cat table while listing that shop's continuing and new recipes. These sources add counterevidence to the Disc IV candidate, but a table omission does not verify the in-game menu or prove absence. Keep the route `window-unverified` until displayed stock is checked.
+
 ## FFIX references inspected
 
 | Source | Use | Notes |

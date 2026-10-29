@@ -3972,6 +3972,22 @@ export const sources = [
     notes: "Independent recipe reference listing Peridot from Ore + Soft, Anklet from Gold Choker + Peridot, Gold Choker from Linen Cuirass + Soft at Black Mage Village, Lindblum, Treno, Alexandria, and Daguerreo (Disc III), Rebirth Ring from Diamond + Anklet for 7,000 Gil at Daguerreo, Grand Armor from Mythril Sword + Mythril Armor at the Black Mage Village Disc IV synthesis shop, and Battle Boots from Feather Boots + Wing Edge at Daguerreo. Cross-checks recipe locations and costs against other synthesis and equipment references. It also confirms Gauntlets from Mythril Gloves + Dragon Wrist for 8,000 Gil at Black Mage Village on Disc IV. It also lists Masamune from Zorlin Shape + Orichalcon at Black Mage Village on Disc IV.",
   },
   {
+    id: "finalfantasywiki-cotton-robe",
+    title: "Cotton Robe (Final Fantasy IX)",
+    publisher: "Final Fantasy Wiki (Fandom)",
+    url: "https://finalfantasy.fandom.com/wiki/Cotton_Robe_(Final_Fantasy_IX)",
+    accessed: "2026-10-29",
+    notes: "Secondary item reference lists Cotton Robe synthesis at Lindblum, Treno, Black Mage Village (Discs II–III/before entering the Shimmering Island portal), Alexandria, and Daguerreo for 1,000 Gil. It also says Black Mage Village changes its wares toward endgame, including the removal of Steepled Hat. This supports the documented earlier BMV window but does not directly verify the Disc IV synthesis menu.",
+  },
+  {
+    id: "ffexodus-synthesis",
+    title: "Final Fantasy 9 — Synthesis",
+    publisher: "Final Fantasy Exodus",
+    url: "https://www.ffexodus.com/ff9/synthesis.php",
+    accessed: "2026-10-29",
+    notes: "Disc-by-disc synthesis tables list Cotton Robe from Wrist + Steepled Hat for 1,000 Gil in the Disc I Lindblum, Disc II Treno/Lindblum/Black Mage Village, and Disc III Alexandria/Treno/Lindblum/Alexandria-in-Ashes/Daguerreo inventories. Its Disc IV Black Cat table omits Cotton Robe while listing old and new stock, providing counterevidence to the unverified candidate but not direct menu verification.",
+  },
+  {
     id: "elitegrindlab-synthesis",
     title: "Final Fantasy IX Synthesis — completionist reference",
     publisher: "EliteGrindLab",
