@@ -1,10 +1,63 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createDefaultLibrary, deleteProfile, mergeMarks, normalizeLibrary, renameProfile, setMark, setWarningAcknowledgement } from "../src/domain/progress.ts";
+import { createDefaultLibrary, deleteProfile, mergeMarks, normalizeLibrary, objectiveAppliesToProfile, renameProfile, setMark, setWarningAcknowledgement } from "../src/domain/progress.ts";
 import { formatClock, parseClock } from "../src/data/excalibur2.ts";
+import { objectiveCategories } from "../src/data/guide.ts";
 
 test("the initial profile has a stable ID independent of list position", () => {
-  assert.equal(createDefaultLibrary(10).profiles[0].id, "profile.default");
+  const profile = createDefaultLibrary(10).profiles[0];
+  assert.equal(profile.id, "profile.default");
+  assert.deepEqual(profile.customCategories, [...objectiveCategories]);
+});
+
+test("custom completion categories filter custom goals and leave other goal profiles unchanged", () => {
+  const library = createDefaultLibrary(10);
+  const custom = { ...library.profiles[0], goal: "custom", customCategories: ["collection"] };
+  const collectionObjective = { category: "collection", profileIds: ["comprehensive", "custom"] };
+  const sharedAteObjective = {
+    category: "side-content",
+    additionalCategories: ["achievement"],
+    additionalCategoryPlatforms: { achievement: ["steam", "ps4", "xbox", "android"] },
+    profileIds: ["comprehensive", "custom"],
+  };
+  const achievementObjective = { category: "achievement", achievementPlatforms: ["steam"], profileIds: ["custom"] };
+  const storyObjective = { category: "story", profileIds: ["comprehensive", "custom"] };
+  const excludedGoalObjective = { category: "collection", profileIds: ["comprehensive"] };
+
+  assert.equal(objectiveAppliesToProfile(collectionObjective, custom), true);
+  assert.equal(objectiveAppliesToProfile(sharedAteObjective, { ...custom, platform: "steam", customCategories: ["achievement"] }), true);
+  assert.equal(objectiveAppliesToProfile(sharedAteObjective, { ...custom, platform: "ios", customCategories: ["achievement"] }), false);
+  assert.equal(objectiveAppliesToProfile(sharedAteObjective, { ...custom, platform: "ios", customCategories: ["side-content"] }), true);
+  assert.equal(objectiveAppliesToProfile(sharedAteObjective, { ...custom, customCategories: ["side-content"] }), true);
+  assert.equal(objectiveAppliesToProfile(sharedAteObjective, { ...custom, customCategories: ["collection"] }), false);
+  assert.equal(objectiveAppliesToProfile(achievementObjective, { ...custom, platform: "steam", customCategories: ["achievement"] }), true);
+  assert.equal(objectiveAppliesToProfile(achievementObjective, { ...custom, platform: "ps4", customCategories: ["achievement"] }), false);
+  assert.equal(objectiveAppliesToProfile(achievementObjective, { ...custom, customCategories: ["achievement"] }), false);
+  assert.equal(objectiveAppliesToProfile(storyObjective, custom), false);
+  assert.equal(objectiveAppliesToProfile(excludedGoalObjective, custom), false);
+  assert.equal(objectiveAppliesToProfile(storyObjective, { ...custom, goal: "comprehensive" }), true);
+});
+
+test("category normalization migrates legacy profiles and preserves selected or empty subsets", () => {
+  const library = createDefaultLibrary(10);
+  const legacy = normalizeLibrary({
+    ...library,
+    schemaVersion: 3,
+    profiles: [{ ...library.profiles[0], customCategories: undefined }],
+  });
+  assert.deepEqual(legacy.profiles[0].customCategories, [...objectiveCategories]);
+
+  const selected = normalizeLibrary({
+    ...library,
+    profiles: [{ ...library.profiles[0], goal: "custom", customCategories: ["side-content", "story", "story", "unknown"] }],
+  });
+  assert.deepEqual(selected.profiles[0].customCategories, ["story", "side-content"]);
+
+  const empty = normalizeLibrary({
+    ...library,
+    profiles: [{ ...library.profiles[0], goal: "custom", customCategories: [] }],
+  });
+  assert.deepEqual(empty.profiles[0].customCategories, []);
 });
 
 test("renaming a playthrough preserves its progress and trims the name", () => {

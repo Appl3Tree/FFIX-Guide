@@ -90,7 +90,7 @@ test("independent profile settings and checkpoint edits merge by stable field", 
   const base = createDefaultLibrary(1);
   const local = {
     ...base,
-    profiles: [{ ...base.profiles[0], goal: "achievements" }],
+    profiles: [{ ...base.profiles[0], goal: "achievements", customCategories: ["story", "collection"] }],
   };
   const cloud = {
     ...base,
@@ -100,7 +100,29 @@ test("independent profile settings and checkpoint edits merge by stable field", 
   const result = reconcileLibraries(base, local, cloud);
   assert.deepEqual(result.conflicts, []);
   assert.equal(result.library.profiles[0].goal, "achievements");
+  assert.deepEqual(result.library.profiles[0].customCategories, ["story", "collection"]);
   assert.deepEqual(result.library.profiles[0].routeCheckpointTimes, { "alexandria-steeple": 505 });
+});
+
+test("concurrent custom category changes require explicit conflict resolution", () => {
+  const base = createDefaultLibrary(1);
+  const local = {
+    ...base,
+    profiles: [{ ...base.profiles[0], goal: "custom", customCategories: ["story", "collection"] }],
+  };
+  const cloud = {
+    ...base,
+    profiles: [{ ...base.profiles[0], goal: "custom", customCategories: ["story", "side-content"] }],
+  };
+
+  const preview = reconcileLibraries(base, local, cloud);
+  assert.deepEqual(preview.conflicts.map((conflict) => conflict.path), [
+    ["profiles", base.profiles[0].id, "customCategories"],
+  ]);
+  const resolved = resolveProgressConflicts(preview.library, preview.conflicts, {
+    [progressConflictKey(preview.conflicts[0].path)]: "cloud",
+  });
+  assert.deepEqual(resolved.profiles[0].customCategories, ["story", "side-content"]);
 });
 
 test("first-link merge does not ask about profile creation or summary timestamps", () => {

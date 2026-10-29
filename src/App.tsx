@@ -48,6 +48,7 @@ import {
   guideAreas,
   missables,
   objectives,
+  objectiveCategories,
   referenceInventory,
   sideContentInventory,
   sources,
@@ -55,6 +56,7 @@ import {
   type GoalProfile,
   type MissableClassification,
   type MissableRecord,
+  type ObjectiveCategory,
   type PlatformChoice,
   type RouteChoice,
   type WalkthroughStepKind,
@@ -66,6 +68,7 @@ import {
   readLibrary,
   STORAGE_KEY,
   deleteProfile,
+  objectiveAppliesToProfile,
   renameProfile,
   setMark,
   setWarningAcknowledgement,
@@ -95,6 +98,17 @@ const goalLabels: Record<GoalProfile, string> = {
   perfect: "Advanced Perfect Game",
   custom: "Custom Completion",
 };
+
+const objectiveCategoryDetails: Record<ObjectiveCategory, { label: string; description: string }> = {
+  story: { label: "Story and required encounters", description: "Main progression, required bosses, and story milestones." },
+  exploration: { label: "Exploration", description: "Area routes, pickup sweeps, and discoveries." },
+  collection: { label: "Collections", description: "Items, equipment, and counted sets." },
+  "side-content": { label: "Side content", description: "Optional quests, minigames, and events." },
+  achievement: { label: "Achievements", description: "Platform achievement and trophy objectives." },
+  advanced: { label: "Advanced challenges", description: "Excalibur II and perfect-save objectives." },
+};
+
+const objectiveCategoryOptions = objectiveCategories.map((id) => ({ id, ...objectiveCategoryDetails[id] }));
 
 const routeLabels: Record<RouteChoice, string> = {
   standard: "Standard route",
@@ -162,16 +176,6 @@ function walkthroughSearchText(areaId: string) {
   ])].join(" ").toLowerCase();
 }
 
-function objectiveAppliesToProfile(objective: (typeof objectives)[number], profile: PlaythroughProfile) {
-  const goalApplies = !objective.profileIds || objective.profileIds.includes(profile.goal);
-  // Achievement platform tags constrain the achievement goal; they do not
-  // remove otherwise valid game objectives from comprehensive/custom goals.
-  const platformApplies = profile.goal !== "achievements"
-    || !objective.achievementPlatforms
-    || objective.achievementPlatforms.includes(profile.platform);
-  return goalApplies && platformApplies;
-}
-
 function achievementGuideAreas(achievement: AchievementRecord) {
   const linkedChapterIds = [
     ...(achievement.guideChapterIds ?? []),
@@ -195,6 +199,11 @@ function platformOptions(current: PlatformChoice) {
   );
 }
 
+function objectiveIdAppliesToProfile(objectiveId: string, profile: PlaythroughProfile) {
+  const objective = objectives.find((item) => item.id === objectiveId);
+  return !objective || objectiveAppliesToProfile(objective, profile);
+}
+
 function missableAppliesToProfile(record: (typeof missables)[number], profile: PlaythroughProfile) {
   const objective = objectives.find((item) => item.id === record.objectiveId);
   const objectiveApplies = !objective || objectiveAppliesToProfile(objective, profile);
@@ -203,13 +212,21 @@ function missableAppliesToProfile(record: (typeof missables)[number], profile: P
 }
 
 function objectiveIsComplete(profile: PlaythroughProfile, objectiveId: string) {
-  if (profile.marks[objectiveId]?.complete === true) return true;
-  const groupedEvents = activeTimeEvents.filter((event) => event.groupObjectiveId === objectiveId);
-  return groupedEvents.length > 0 && ateGroupIsComplete(profile, objectiveId);
+  const groupedEvents = activeTimeEvents.filter((event) => {
+    if (event.groupObjectiveId !== objectiveId) return false;
+    const objective = objectives.find((item) => item.id === event.objectiveId);
+    return !objective || objectiveAppliesToProfile(objective, profile);
+  });
+  if (groupedEvents.length > 0) return ateGroupIsComplete(profile, objectiveId);
+  return profile.marks[objectiveId]?.complete === true;
 }
 
 function ateGroupIsComplete(profile: PlaythroughProfile, objectiveId: string) {
-  const groupedEvents = activeTimeEvents.filter((event) => event.groupObjectiveId === objectiveId);
+  const groupedEvents = activeTimeEvents.filter((event) => {
+    if (event.groupObjectiveId !== objectiveId) return false;
+    const objective = objectives.find((item) => item.id === event.objectiveId);
+    return !objective || objectiveAppliesToProfile(objective, profile);
+  });
   if (groupedEvents.length === 0) return false;
   const checkedExclusiveGroups = new Set<string>();
   return groupedEvents.every((event) => {
@@ -262,6 +279,7 @@ function makeProfile(name: string, now = Date.now()): PlaythroughProfile {
     id,
     name: normalizedName || "New playthrough",
     goal: "comprehensive",
+    customCategories: [...objectiveCategories],
     route: "standard",
     platform: "unselected",
     currentAreaId: null,
@@ -359,6 +377,23 @@ function App() {
     updateProfile({ goal, route });
   };
 
+  const toggleCustomCategory = (category: ObjectiveCategory) => {
+    setLibrary((current) => ({
+      ...current,
+      profiles: current.profiles.map((profile) => {
+        if (profile.id !== current.selectedProfileId) return profile;
+        const selected = new Set(profile.customCategories);
+        if (selected.has(category)) selected.delete(category);
+        else selected.add(category);
+        return {
+          ...profile,
+          customCategories: objectiveCategories.filter((candidate) => selected.has(candidate)),
+          updatedAt: Date.now(),
+        };
+      }),
+    }));
+  };
+
   const requestCurrentAreaChange = (targetAreaId: string | null) => {
     const currentAreaId = activeProfile.currentAreaId;
     if (!targetAreaId || !currentAreaId) {
@@ -453,7 +488,11 @@ function App() {
   };
 
   const toggleObjective = (id: string) => {
-    const groupedEvents = activeTimeEvents.filter((event) => event.groupObjectiveId === id);
+    const groupedEvents = activeTimeEvents.filter((event) => {
+      if (event.groupObjectiveId !== id) return false;
+      const objective = objectives.find((item) => item.id === event.objectiveId);
+      return !objective || objectiveAppliesToProfile(objective, activeProfile);
+    });
     const event = activeTimeEvents.find((item) => item.objectiveId === id);
     if (groupedEvents.length > 0 && !objectiveIsComplete(activeProfile, id)) {
       const choiceEvents = groupedEvents.filter((candidate) => candidate.exclusiveGroupId);
@@ -602,6 +641,7 @@ function App() {
             onRenameProfile={renameActiveProfile}
             onDeleteProfile={deleteActiveProfile}
             onGoalChange={updateGoal}
+            onToggleCustomCategory={toggleCustomCategory}
             onRouteChange={(route) => updateProfile({ route })}
             onPlatformChange={(platform) => updateProfile({ platform })}
             onCurrentAreaChange={requestCurrentAreaChange}
@@ -762,6 +802,7 @@ function Overview({
   onRenameProfile,
   onDeleteProfile,
   onGoalChange,
+  onToggleCustomCategory,
   onRouteChange,
   onPlatformChange,
   onCurrentAreaChange,
@@ -785,6 +826,7 @@ function Overview({
   onRenameProfile: (name: string) => void;
   onDeleteProfile: () => void;
   onGoalChange: (goal: GoalProfile) => void;
+  onToggleCustomCategory: (category: ObjectiveCategory) => void;
   onRouteChange: (route: RouteChoice) => void;
   onPlatformChange: (platform: PlatformChoice) => void;
   onCurrentAreaChange: (areaId: string | null) => void;
@@ -803,6 +845,10 @@ function Overview({
   const nextMissable = warningOrder.flatMap((state) => warningCandidates.filter((record) => missableProgressState(record, profile) === state))[0];
   const nextMissableAcknowledged = nextMissable ? warningIsAcknowledged(nextMissable, profile) : false;
   const nextMissableState = nextMissable ? missableProgressState(nextMissable, profile) : null;
+  const noCustomCategories = profile.goal === "custom" && profile.customCategories.length === 0;
+  const customObjectiveCount = profile.goal === "custom"
+    ? objectives.filter((objective) => objectiveAppliesToProfile(objective, profile)).length
+    : 0;
   const [clockInput, setClockInput] = useState(profile.playtimeSeconds === null ? "" : formatClock(profile.playtimeSeconds));
   const [profileNameDraft, setProfileNameDraft] = useState(profile.name);
 
@@ -846,6 +892,25 @@ function Overview({
           <select id="platform-choice" value={profile.platform} onChange={(event) => onPlatformChange(event.target.value as PlatformChoice)}>
             {platformOptions(profile.platform).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
           </select>
+          {profile.goal === "custom" && <fieldset className="custom-goal-categories" aria-describedby="custom-goal-help custom-goal-count">
+            <legend>Categories included in this profile</legend>
+            <p id="custom-goal-help">Selected categories control this profile's checklist objectives and missable warnings. Walkthrough instructions remain available. Shared objectives stay included when any of their categories is selected. The count covers currently indexed objectives; guide coverage is still partial.</p>
+            <div className="custom-category-grid">
+              {objectiveCategoryOptions.map((category) => <label className="custom-category-option" key={category.id}>
+                <input
+                  type="checkbox"
+                  checked={profile.customCategories.includes(category.id)}
+                  onChange={() => onToggleCustomCategory(category.id)}
+                />
+                <span><strong>{category.label}</strong><small>{category.description}</small></span>
+              </label>)}
+            </div>
+            <p id="custom-goal-count" className="custom-goal-count" aria-live="polite" aria-atomic="true">
+              {profile.customCategories.length} of {objectiveCategories.length} categories selected · {customObjectiveCount} currently indexed objective{customObjectiveCount === 1 ? "" : "s"} included.
+            </p>
+            {profile.customCategories.includes("achievement") && profile.platform === "unselected" && <p className="custom-goal-platform-note" role="status">Choose a game version above to include platform-specific achievement criteria. Until then, those criteria and Movie Critic-only scene tracking are excluded. {profile.customCategories.includes("side-content") ? "ATE scenes remain included through Side Content." : "Select Side Content to track ATE scenes independently."}</p>}
+            {noCustomCategories && <p className="custom-goal-empty" role="status">No categories are selected, so this profile has no applicable checklist objectives or missable warnings.</p>}
+          </fieldset>}
         </div>
       </section>
 
@@ -893,9 +958,11 @@ function Overview({
         </section>
 
         <aside className={`risk-panel ${nextMissable?.severity === "critical" && nextMissableState === "actionable" ? "risk-active" : ""}`} aria-labelledby="risk-heading">
-          <div className="risk-header"><span className="risk-icon"><AlertTriangle size={17} /></span><span className="eyebrow">{!nextMissable ? "PROFILE CHECK" : nextMissableAcknowledged ? "ACKNOWLEDGED · STILL UNMARKED" : nextMissableState === "missed" ? "UNMARKED PAST CUTOFF" : nextMissableState === "recoverable" ? "RECOVERABLE LATER" : nextMissableState === "unplaced" ? "WARNING TIMING NEEDS RESEARCH" : nextMissableState === "actionable" ? "CURRENT WARNING WINDOW" : profile.currentAreaId === null ? "SET CURRENT AREA" : "UPCOMING WINDOW"}</span></div>
-          <h2 id="risk-heading">{nextMissable?.title ?? "No unmarked missable objective."}</h2>
-          <p>{nextMissable
+          <div className="risk-header"><span className="risk-icon"><AlertTriangle size={17} /></span><span className="eyebrow">{noCustomCategories ? "CUSTOM GOAL HAS NO CATEGORIES" : !nextMissable ? "PROFILE CHECK" : nextMissableAcknowledged ? "ACKNOWLEDGED · STILL UNMARKED" : nextMissableState === "missed" ? "UNMARKED PAST CUTOFF" : nextMissableState === "recoverable" ? "RECOVERABLE LATER" : nextMissableState === "unplaced" ? "WARNING TIMING NEEDS RESEARCH" : nextMissableState === "actionable" ? "CURRENT WARNING WINDOW" : profile.currentAreaId === null ? "SET CURRENT AREA" : "UPCOMING WINDOW"}</span></div>
+          <h2 id="risk-heading">{nextMissable?.title ?? (noCustomCategories ? "Choose categories for this custom goal." : "No unmarked missable objective.")}</h2>
+          <p>{noCustomCategories
+            ? "Select one or more categories in the setup panel to see matching objectives and missable warnings."
+            : nextMissable
             ? nextMissableAcknowledged
               ? "You acknowledged this warning, but the objective is still unmarked. Acknowledgement does not count as completion; review the recovery details or mark the objective complete."
               : profile.currentAreaId === null
@@ -903,7 +970,7 @@ function Overview({
                 : nextMissableState === "unplaced"
                   ? "This warning is not linked to a cutoff chapter yet. Review its details and the walkthrough before relying on route timing."
                   : `${nextMissable.deadline} ${nextMissable.action}`
-            : "Every applicable missable objective is marked complete. The content inventory is still being expanded."}</p>
+              : "Every applicable missable objective is marked complete. The content inventory is still being expanded."}</p>
           {nextMissable && <div className="risk-actions">
             <button className="acknowledge-warning-button" type="button" aria-pressed={nextMissableAcknowledged} onClick={() => onAcknowledgeWarning(nextMissable.id)}>{nextMissableAcknowledged ? "Clear acknowledgement" : "Acknowledge warning"}</button>
             <label className="objective-check">
@@ -912,7 +979,7 @@ function Overview({
             <span>Mark this objective complete</span>
             </label>
           </div>}
-          <button className="risk-link" onClick={() => onNavigate("missables")}>Review {pendingMissableRecords.length} applicable missable objective{pendingMissableRecords.length === 1 ? "" : "s"} <span aria-hidden="true">→</span></button>
+          {!noCustomCategories && <button className="risk-link" onClick={() => onNavigate("missables")}>Review {pendingMissableRecords.length} applicable missable objective{pendingMissableRecords.length === 1 ? "" : "s"} <span aria-hidden="true">→</span></button>}
         </aside>
       </div>
 
@@ -1056,22 +1123,33 @@ function AteTracker({ profile, onToggle, onOpenChapter }: {
 }) {
   const [query, setQuery] = useState("");
   const normalizedQuery = query.trim().toLowerCase();
-  const visibleEvents = activeTimeEvents.filter((event) => {
+  const objectiveIdApplies = (objectiveId: string) => objectiveIdAppliesToProfile(objectiveId, profile);
+  const applicableEvents = activeTimeEvents.filter((event) => objectiveIdApplies(event.objectiveId));
+  const visibleEvents = applicableEvents.filter((event) => {
     const objective = objectives.find((item) => item.id === event.objectiveId);
     const applies = !objective || objectiveAppliesToProfile(objective, profile);
     const matches = !normalizedQuery || `${event.title} ${event.location} ${event.trigger} ${event.note ?? ""}`.toLowerCase().includes(normalizedQuery);
     return applies && matches;
   });
   const markedCount = movieCriticEligibleEvents.filter((event) => profile.marks[event.objectiveId]?.complete === true).length;
-  const markedDependencyCount = ateObjectiveDependencies.filter((dependency) => objectiveIsComplete(profile, dependency.prerequisiteObjectiveId)).length;
+  const applicableAteObjectiveDependencies = ateObjectiveDependencies.filter((dependency) =>
+    objectiveIdApplies(dependency.prerequisiteObjectiveId) && objectiveIdApplies(dependency.dependentObjectiveId),
+  );
+  const markedDependencyCount = applicableAteObjectiveDependencies.filter((dependency) => objectiveIsComplete(profile, dependency.prerequisiteObjectiveId)).length;
   const hasMovieCriticAchievement = ["steam", "ps4", "xbox", "android"].includes(profile.platform);
+  const customAchievementExcluded = profile.goal === "custom" && !profile.customCategories.includes("achievement");
+  const customSideContentExcluded = profile.goal === "custom" && !profile.customCategories.includes("side-content");
   const accessObjectiveGroups = [...new Set(objectiveAccessDependencies.map((dependency) => dependency.dependentObjectiveId))]
     .map((objectiveId) => ({
       objective: objectives.find((objective) => objective.id === objectiveId),
-      dependencies: objectiveAccessDependencies.filter((dependency) => dependency.dependentObjectiveId === objectiveId),
+      dependencies: objectiveAccessDependencies.filter((dependency) => dependency.dependentObjectiveId === objectiveId
+        && objectiveIdApplies(dependency.prerequisiteObjectiveId)
+        && objectiveIdApplies(dependency.dependentObjectiveId)),
     }))
-    .filter((group): group is { objective: (typeof objectives)[number]; dependencies: typeof objectiveAccessDependencies } => Boolean(group.objective));
-  const legacyGroupIds = [...new Set(activeTimeEvents.map((event) => event.groupObjectiveId))]
+    .filter((group): group is { objective: (typeof objectives)[number]; dependencies: typeof objectiveAccessDependencies } =>
+      group.objective !== undefined && objectiveIdApplies(group.objective.id) && group.dependencies.length > 0,
+    );
+  const legacyGroupIds = [...new Set(applicableEvents.map((event) => event.groupObjectiveId))]
     .filter((groupId) => profile.marks[groupId]?.complete === true && !ateGroupIsComplete(profile, groupId));
   const ateSourceRecords = [...new Set(activeTimeEvents.flatMap((event) => event.sourceIds))]
     .map((sourceId) => sources.find((source) => source.id === sourceId))
@@ -1079,16 +1157,20 @@ function AteTracker({ profile, onToggle, onOpenChapter }: {
 
   return <>
     <PageHeading eyebrow="SIDE CONTENT · SCENE INDEX" title="Active Time Events" lead="Track each named ATE and its trigger in story order. For platforms with Movie Critic, 80 eligible scenes and one mutually exclusive Treno branch leave 79 scenes achievable on one save; the iOS Game Center catalog does not list Movie Critic." />
-    {hasMovieCriticAchievement
+    {customAchievementExcluded
+      ? <section className="ate-progress-panel" aria-label="Achievement category excluded">
+          <div><span className="eyebrow">CUSTOM COMPLETION · CATEGORY EXCLUDED</span><strong>Achievement objectives are outside this profile's goal.</strong><small>{customSideContentExcluded ? "Side Content is not selected, so individual ATE scenes are hidden. Add Side Content on Overview to include that checklist." : "Side-content ATE scene objectives remain listed below."} The platform achievement catalog remains available separately.</small></div>
+        </section>
+      : hasMovieCriticAchievement
       ? <section className="ate-progress-panel" aria-label="Movie Critic event progress">
           <div><span className="eyebrow">MOVIE CRITIC · STEAM / PS4 / XBOX / ANDROID</span><strong>{markedCount} / {movieCriticTarget} target scenes marked</strong><small>{markedCount >= movieCriticTarget ? "The single-save target is reached." : `${Math.max(0, movieCriticTarget - markedCount)} more eligible scene${movieCriticTarget - markedCount === 1 ? "" : "s"} to reach the target.`}</small></div>
           <div className="ate-progress-meter" role="progressbar" aria-label="Movie Critic target scenes marked" aria-valuemin={0} aria-valuemax={movieCriticTarget} aria-valuenow={Math.min(markedCount, movieCriticTarget)}><span style={{ width: `${Math.min(100, markedCount / movieCriticTarget * 100)}%` }} /></div>
         </section>
       : <section className="ate-progress-panel" aria-label="Movie Critic platform availability">
-          <div><span className="eyebrow">MOVIE CRITIC · PLATFORM STATUS</span><strong>{profile.platform === "ios" ? "Not listed for iOS Game Center" : `No confirmed Movie Critic catalog for ${platformLabels[profile.platform]}`}</strong><small>The ATE scene checklist remains available for general completion tracking.</small></div>
+          <div><span className="eyebrow">MOVIE CRITIC · PLATFORM STATUS</span><strong>{profile.platform === "ios" ? "Not listed for iOS Game Center" : `No confirmed Movie Critic catalog for ${platformLabels[profile.platform]}`}</strong><small>{customSideContentExcluded ? "Side Content is not selected, so this profile hides individual ATE scene tracking. Add Side Content on Overview to include that checklist." : "The ATE scene checklist remains available for general completion tracking."}</small></div>
         </section>}
-    {ateObjectiveDependencies.length > 0 && <section className="ate-dependency-summary" aria-label="Tracked ATE prerequisite links">
-      <div><span className="eyebrow">DOCUMENTED ATE ORDER</span><strong>{markedDependencyCount} / {ateObjectiveDependencies.length} linked prerequisite objectives marked</strong></div>
+    {applicableAteObjectiveDependencies.length > 0 && <section className="ate-dependency-summary" aria-label="Tracked ATE prerequisite links">
+      <div><span className="eyebrow">DOCUMENTED ATE ORDER</span><strong>{markedDependencyCount} / {applicableAteObjectiveDependencies.length} linked prerequisite objectives marked</strong></div>
       <p>These links describe earlier tracked objectives. They do not predict whether an ATE prompt is currently available; trigger timing is still being verified.</p>
     </section>}
     {accessObjectiveGroups.length > 0 && <section className="ate-access-dependencies" aria-label="Tracked access prerequisites for optional objectives">
@@ -1146,8 +1228,8 @@ function AteTracker({ profile, onToggle, onOpenChapter }: {
                       </fieldset>;
                     }
                     const done = profile.marks[event.objectiveId]?.complete === true;
-                    const prerequisites = unmetObjectivePrerequisites(event.objectiveId, ateObjectiveDependencies, (id) => objectiveIsComplete(profile, id));
-                    const allPrerequisites = ateObjectiveDependencies.filter((dependency) => dependency.dependentObjectiveId === event.objectiveId);
+                    const prerequisites = unmetObjectivePrerequisites(event.objectiveId, applicableAteObjectiveDependencies, (id) => objectiveIsComplete(profile, id));
+                    const allPrerequisites = applicableAteObjectiveDependencies.filter((dependency) => dependency.dependentObjectiveId === event.objectiveId);
                     return <label className={`ate-event-row ${done ? "is-complete" : ""}`} key={event.objectiveId}>
                       <input type="checkbox" checked={done} onChange={() => onToggle(event.objectiveId)} />
                       <span className="ate-event-copy"><strong>{event.title}</strong><small>{event.location} · {event.trigger}</small>{allPrerequisites.length > 0 && <small className="ate-prerequisite-note"><strong>Prerequisites {prerequisites.length > 0 ? "not all marked" : "marked"}:</strong> {allPrerequisites.map((dependency) => {
@@ -1166,7 +1248,7 @@ function AteTracker({ profile, onToggle, onOpenChapter }: {
           })}
         </section>;
       })}
-      {visibleEvents.length === 0 && <div className="empty-state">No ATE names or trigger notes match “{query}”.</div>}
+      {visibleEvents.length === 0 && <div className="empty-state">No ATE records match this profile's selected categories and search.</div>}
     </div>
     <div className="source-footnote"><span>Source status</span><span>Scene names and route anchors use a chronological community checklist, cross-checked against Movie Critic achievement/trophy guides.</span><small>Some screen-order and version-specific triggers remain partial and are flagged beside their scene.</small><div className="ate-source-links">{ateSourceRecords.map((source) => <a href={source.url} target="_blank" rel="noreferrer" key={source.id}>{source.publisher}: {source.title} <ExternalLink size={11} aria-hidden="true" /></a>)}</div></div>
   </>;
@@ -1398,14 +1480,15 @@ function Walkthrough({ profile, search, onClearSearch, onNavigate, onToggleObjec
                         {step.detail && <p className="walkthrough-step-detail">{step.detail}</p>}
                         {linkedObjectives.map((objective) => {
                           if (!objective) return null;
-                          const prerequisites = questPrerequisiteDependencies.filter((dependency) => dependency.dependentObjectiveId === objective.id);
+                          const prerequisites = questPrerequisiteDependencies.filter((dependency) => dependency.dependentObjectiveId === objective.id
+                            && objectiveIdAppliesToProfile(dependency.prerequisiteObjectiveId, profile));
                           const objectiveControl = <label className="chapter-objective">
                             <input type="checkbox" checked={objectiveIsComplete(profile, objective.id)} onChange={() => onToggleObjective(objective.id)} />
                             <span className="custom-check" aria-hidden="true"><Check size={13} /></span>
                             <span>{objective.title}</span>
                           </label>;
                           if (prerequisites.length === 0) return <div key={objective.id}>{objectiveControl}</div>;
-                          const unmetPrerequisites = unmetObjectivePrerequisites(objective.id, questPrerequisiteDependencies, (id) => objectiveIsComplete(profile, id));
+                          const unmetPrerequisites = unmetObjectivePrerequisites(objective.id, prerequisites, (id) => objectiveIsComplete(profile, id));
                           const markedCount = prerequisites.length - unmetPrerequisites.length;
                           const remainingTitles = unmetPrerequisites.map((dependency) => objectives.find((item) => item.id === dependency.prerequisiteObjectiveId)?.title ?? dependency.prerequisiteObjectiveId);
                           const isFriendlyYan = objective.id === "disc-3.aerial-exploration.friendly-yan";
@@ -1479,9 +1562,9 @@ function Missables({ profile, onToggle, onAcknowledgeWarning }: { profile: Playt
             {!done && <button className="missable-acknowledgement" type="button" aria-pressed={acknowledged} onClick={() => onAcknowledgeWarning(record.id)}>{acknowledged ? "Clear warning acknowledgement" : "I reviewed this warning"}</button>}
           </article>;
         })}
-        {records.length === 0 && <div className="empty-state">No researched missable objectives are assigned to this profile yet.</div>}
+        {records.length === 0 && <div className="empty-state">No researched missable objectives match this profile's selected goal, route, platform, and categories.</div>}
       </section>
-      {excludedRecords.length > 0 && <details className="excluded-missables"><summary>{excludedRecords.length} warning records excluded by this profile</summary><p>These records are outside the selected goal, route, or platform. They do not count as missing progress for this profile.</p><ul>{excludedRecords.map((record) => <li key={record.id}><strong>{record.title}</strong><span>{record.classification.map((classification) => missableClassificationLabels[classification]).join(" · ")}</span></li>)}</ul></details>}
+      {excludedRecords.length > 0 && <details className="excluded-missables"><summary>{excludedRecords.length} warning records excluded by this profile</summary><p>These records are outside the selected goal, route, platform, or custom categories. They do not count as missing progress for this profile.</p><ul>{excludedRecords.map((record) => <li key={record.id}><strong>{record.title}</strong><span>{record.classification.map((classification) => missableClassificationLabels[classification]).join(" · ")}</span></li>)}</ul></details>}
       <section className="classification-guide">
         <div className="eyebrow">CLASSIFICATION RULE</div>
         <p><strong>Permanent loss</strong> means no normal acquisition path remains on this save. A missed opportunity with a later shop, synthesis, or encounter source will be labeled separately.</p>
@@ -1530,6 +1613,7 @@ function Achievements({ profile, platform, onPlatformChange, onToggle, onOpenCha
   return (
     <>
       <PageHeading eyebrow="PLATFORM GOALS" title="Achievements" lead="View platform criteria, follow walkthrough pointers, and mark recorded unlocks. Trigger details and full missability remain under research; mobile catalogs are tracked separately because iOS and Android differ." />
+      {profile.goal === "custom" && !profile.customCategories.includes("achievement") && <p className="method-note">The platform catalog remains available for reference, but achievement objectives are excluded from this Custom Completion profile.</p>}
       <div className="achievement-toolbar"><label className="field-label" htmlFor="achievement-platform">Selected platform</label><select id="achievement-platform" value={platform} onChange={(event) => onPlatformChange(event.target.value as PlatformChoice)}>{platformOptions(platform).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select><span className="coverage-status">{activeCatalog ? `${activeCompleted} / ${activeCatalog.records.length} marked unlocked · guide links for ${activeMapped}` : "No catalog is confirmed for this platform"}</span></div>
       <section className="achievement-source-list" aria-label="Achievement source coverage">
         <div className="achievement-source-row"><span className="platform-monogram">PS1</span><div className="achievement-source-copy"><strong>Original PlayStation</strong><span>No platform trophy or achievement checklist applies to the original release; game completion objectives are tracked separately.</span></div><span className="status-label"><span className="state-dot verified" /> No platform set</span><span className="source-unavailable">—</span></div>
@@ -1699,7 +1783,7 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
               .filter((record): record is MissableRecord => Boolean(record));
             const linkedObjectives = [...new Set([...enemy.routeObjectiveIds, ...enemy.blueMagic.flatMap((entry) => entry.objectiveIds)])]
               .map((objectiveId) => objectives.find((objective) => objective.id === objectiveId))
-              .filter((objective): objective is (typeof objectives)[number] => Boolean(objective));
+              .filter((objective): objective is (typeof objectives)[number] => objective !== undefined && objectiveAppliesToProfile(objective, profile));
 
             return <details className="enemy-record" key={enemy.id}>
               <summary className="enemy-record-summary">

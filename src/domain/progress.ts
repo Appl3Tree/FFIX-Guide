@@ -1,6 +1,6 @@
-import type { GoalProfile, PlatformChoice, RouteChoice } from "../data/guide.ts";
+import { objectiveCategories, type GameObjective, type GoalProfile, type ObjectiveCategory, type PlatformChoice, type RouteChoice } from "../data/guide.ts";
 
-export const LIBRARY_SCHEMA_VERSION = 3;
+export const LIBRARY_SCHEMA_VERSION = 4;
 export const STORAGE_KEY = "FFIX-Guide.progress";
 
 export type ProgressMark = {
@@ -14,6 +14,7 @@ export type PlaythroughProfile = {
   id: string;
   name: string;
   goal: GoalProfile;
+  customCategories: ObjectiveCategory[];
   route: RouteChoice;
   platform: PlatformChoice;
   currentAreaId: string | null;
@@ -43,6 +44,7 @@ export function createDefaultLibrary(now = Date.now()): ProgressLibrary {
     id: "profile.default",
     name: "First playthrough",
     goal: "comprehensive",
+    customCategories: [...objectiveCategories],
     route: "standard",
     platform: "unselected",
     currentAreaId: null,
@@ -92,6 +94,12 @@ function normalizeMark(value: unknown): ProgressMark | null {
   };
 }
 
+function normalizeCustomCategories(value: unknown): ObjectiveCategory[] {
+  if (!Array.isArray(value)) return [...objectiveCategories];
+  const selected = new Set(value.filter(isObjectiveCategory));
+  return objectiveCategories.filter((category) => selected.has(category));
+}
+
 export function normalizeLibrary(value: unknown): ProgressLibrary {
   const fallback = createDefaultLibrary();
   if (!isRecord(value) || !Array.isArray(value.profiles)) return fallback;
@@ -111,6 +119,7 @@ export function normalizeLibrary(value: unknown): ProgressLibrary {
         }))
       : {};
     const goal = isGoal(raw.goal) ? raw.goal : "comprehensive";
+    const customCategories = normalizeCustomCategories(raw.customCategories);
     const route = isRoute(raw.route) ? raw.route : "standard";
     const platform = isPlatform(raw.platform) ? raw.platform : "unselected";
     const routeCheckpointTimes = isRecord(raw.routeCheckpointTimes)
@@ -126,6 +135,7 @@ export function normalizeLibrary(value: unknown): ProgressLibrary {
       id: raw.id,
       name: raw.name,
       goal,
+      customCategories,
       route,
       platform,
       currentAreaId: typeof raw.currentAreaId === "string" ? raw.currentAreaId : null,
@@ -211,6 +221,32 @@ export function readLibrary(): ProgressLibrary {
 
 export function isGoal(value: unknown): value is GoalProfile {
   return value === "comprehensive" || value === "achievements" || value === "excalibur-ii" || value === "perfect" || value === "custom";
+}
+
+export function isObjectiveCategory(value: unknown): value is ObjectiveCategory {
+  return typeof value === "string" && objectiveCategories.some((category) => category === value);
+}
+
+export function objectiveAppliesToProfile(
+  objective: Pick<GameObjective, "category" | "additionalCategories" | "additionalCategoryPlatforms" | "profileIds" | "achievementPlatforms">,
+  profile: Pick<PlaythroughProfile, "goal" | "platform" | "customCategories">,
+) {
+  const goalApplies = !objective.profileIds || objective.profileIds.includes(profile.goal);
+  const objectiveCategoryIds = [objective.category, ...(objective.additionalCategories ?? [])];
+  const categoryApplies = profile.goal !== "custom" || objectiveCategoryIds.some((category) => {
+    if (!profile.customCategories.includes(category)) return false;
+    const platformScope = category === objective.category
+      ? objective.achievementPlatforms ?? objective.additionalCategoryPlatforms?.[category]
+      : objective.additionalCategoryPlatforms?.[category];
+    return !platformScope || platformScope.includes(profile.platform);
+  });
+  // Achievement platform tags constrain the achievement goal and the matching
+  // Custom Completion category. They do not remove otherwise valid objectives
+  // from comprehensive profiles.
+  const platformApplies = profile.goal !== "achievements"
+    || !objective.achievementPlatforms
+    || objective.achievementPlatforms.includes(profile.platform);
+  return goalApplies && categoryApplies && platformApplies;
 }
 
 export function isRoute(value: unknown): value is RouteChoice {

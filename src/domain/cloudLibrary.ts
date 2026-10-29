@@ -1,4 +1,5 @@
-import { isGoal, isPlatform, isRoute, LIBRARY_SCHEMA_VERSION, normalizeLibrary, type ProgressLibrary } from "./progress.ts";
+import { isGoal, isObjectiveCategory, isPlatform, isRoute, LIBRARY_SCHEMA_VERSION, normalizeLibrary, type ProgressLibrary } from "./progress.ts";
+import { objectiveCategories } from "../data/guide.ts";
 import { CloudProgressError } from "./cloudErrors.ts";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -43,7 +44,7 @@ export function validateProgressLibrary(value: unknown): ProgressLibrary {
   const profileIds = new Set<string>();
   for (const [index, profile] of value.profiles.entries()) {
     if (!isRecord(profile) || !hasOnlyKeys(profile, [
-      "id", "name", "goal", "route", "platform", "currentAreaId", "playtimeSeconds",
+      "id", "name", "goal", "customCategories", "route", "platform", "currentAreaId", "playtimeSeconds",
       "routeCheckpointTimes", "acknowledgedWarnings", "marks", "createdAt", "updatedAt",
     ])) {
       throw new CloudProgressError(`Profile ${index + 1} contains invalid fields.`, "invalid-data");
@@ -53,6 +54,12 @@ export function validateProgressLibrary(value: unknown): ProgressLibrary {
       || (profile.createdAt !== undefined && (typeof profile.createdAt !== "number" || !Number.isFinite(profile.createdAt)))
       || (profile.updatedAt !== undefined && (typeof profile.updatedAt !== "number" || !Number.isFinite(profile.updatedAt)))
       || (profile.goal !== undefined && !isGoal(profile.goal))
+      || (profile.customCategories !== undefined && (
+        !Array.isArray(profile.customCategories)
+        || profile.customCategories.length > objectiveCategories.length
+        || new Set(profile.customCategories).size !== profile.customCategories.length
+        || profile.customCategories.some((category) => !isObjectiveCategory(category))
+      ))
       || (profile.route !== undefined && !isRoute(profile.route))
       || (profile.platform !== undefined && !isPlatform(profile.platform))
       || (profile.currentAreaId !== null && profile.currentAreaId !== undefined && typeof profile.currentAreaId !== "string")

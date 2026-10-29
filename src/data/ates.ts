@@ -1,3 +1,5 @@
+import type { PlatformChoice } from "./guide.ts";
+
 export type ActiveTimeEvent = {
   id: string;
   objectiveId: string;
@@ -166,6 +168,10 @@ export const activeTimeEventObjectives = activeTimeEvents
     id: event.objectiveId,
     title: `View ATE: ${event.title}`,
     category: "side-content" as const,
+    ...(event.countsTowardMovieCritic ? { additionalCategories: ["achievement" as const] } : {}),
+    ...(event.countsTowardMovieCritic ? {
+      additionalCategoryPlatforms: { achievement: ["steam", "ps4", "xbox", "android"] as PlatformChoice[] },
+    } : {}),
     sourceIds: event.sourceIds,
     chapterIds: [event.chapterId],
     verification: "partial" as const,

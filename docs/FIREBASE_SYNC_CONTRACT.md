@@ -46,7 +46,7 @@ type CloudProgressV1 = {
   revision: number;             // starts at 1; incremented in a transaction
   updatedAt: Timestamp;         // server timestamp
   writerDeviceId: string;       // local library's stable device ID
-  library: ProgressLibrary;     // validated local schema, initially version 3
+  library: ProgressLibrary;     // validated local schema, currently version 4
 };
 ```
 
@@ -64,13 +64,15 @@ Keep this single document only while its UTF-8 JSON representation is below 400 
 - require a server timestamp and a valid initial revision or a one-step revision increment on update;
 - contain no wildcard allow rule that grants other users or unauthenticated clients access.
 
-The application validates every nested profile, mark, warning acknowledgement, route split, ID, and schema version both before upload and after download. Firestore Rules provide the account boundary and envelope checks; client validation is not a substitute for Rules. Malformed or future-version cloud data is preserved remotely, not overwritten, and reported as a sync issue until a migration exists.
+The application validates every nested profile, mark, warning acknowledgement, category selection, route split, ID, and schema version both before upload and after download. Firestore Rules provide the account boundary and envelope checks; client validation is not a substitute for Rules. Malformed or future-version cloud data is preserved remotely, not overwritten, and reported as a sync issue until a migration exists.
 
 ## Schema migration
 
-- Keep the local library migration in `normalizeLibrary`; schema versions 1–3 continue to normalize into the current local shape. Add explicit migrations before changing profile fields or mark semantics.
+- Library schema version 4 adds the profile-level customCategories selection. Versions 1–3 normalize without that field to the full six-category default, preserving the existing scope if a player later selects Custom Completion. Version 4 preserves a validated subset, including an explicitly empty selection.
+- Keep the local library migration in normalizeLibrary; schema versions 1–4 normalize into the current local shape. Add explicit migrations before changing profile fields or mark semantics.
 - Treat `syncSchemaVersion` separately from `ProgressLibrary.schemaVersion`. The cloud v1 envelope carries the current local library shape and a revision. A future envelope change must add a migration from every supported previous sync version.
 - Decode and validate a complete cloud envelope before replacing local state. A failed migration or invalid record leaves the local copy untouched and disables writes for that account until resolved.
+- Treat customCategories as one profile setting during reconciliation. Concurrent edits to that selection are an explicit conflict; never union category lists implicitly.
 - JSON export/import remains a supported backup and migration path. Cloud sync never removes the export/restore controls.
 - Per-user sync metadata, including the last common acknowledged snapshot and cloud revision, is stored under a UID-scoped localStorage key. It is never uploaded as user content. No device may use another UID's baseline.
 

@@ -1,5 +1,5 @@
 import { androidAchievements, iosAchievements, ps4Trophies, steamAchievements, xboxAchievements } from "./achievements.ts";
-import { activeTimeEventObjectives } from "./ates.ts";
+import { activeTimeEventObjectives, activeTimeEvents } from "./ates.ts";
 import { chocoboBeachLocations, chocoboBeachObjectiveId } from "./chocobo.ts";
 import { ragtimeMouseFinalRewardObjectiveId, ragtimeMouseQuestions, ragtimeQuestionSourceIds } from "./ragtimeMouse.ts";
 
@@ -110,13 +110,16 @@ export type WalkthroughChapter = {
   sections: WalkthroughSection[];
 };
 
-export type ObjectiveCategory =
-  | "story"
-  | "exploration"
-  | "collection"
-  | "side-content"
-  | "achievement"
-  | "advanced";
+export const objectiveCategories = [
+  "story",
+  "exploration",
+  "collection",
+  "side-content",
+  "achievement",
+  "advanced",
+] as const;
+
+export type ObjectiveCategory = (typeof objectiveCategories)[number];
 
 export type GoalProfile = "comprehensive" | "achievements" | "excalibur-ii" | "perfect" | "custom";
 export type RouteChoice = "standard" | "excalibur-ii" | "advanced-perfect";
@@ -137,6 +140,8 @@ export type GameObjective = {
   id: string;
   title: string;
   category: ObjectiveCategory;
+  additionalCategories?: ObjectiveCategory[];
+  additionalCategoryPlatforms?: Partial<Record<ObjectiveCategory, PlatformChoice[]>>;
   sourceIds: string[];
   chapterIds?: string[];
   achievementPlatforms?: PlatformChoice[];
@@ -4028,7 +4033,7 @@ const memoriaNeroCheckpointTriggers = [
   { number: 18, trigger: "after defeating Deathguise" },
 ] as const;
 
-export const objectives: GameObjective[] = [
+const objectiveRecords: GameObjective[] = [
   {
     id: "advanced.excalibur-ii.acquire",
     title: "Acquire Excalibur II in Memoria",
@@ -7596,6 +7601,11 @@ export const objectives: GameObjective[] = [
   })),
   ...activeTimeEventObjectives,
 ];
+
+const activeTimeEventGroupIds = new Set(activeTimeEvents.map((event) => event.groupObjectiveId));
+export const objectives = objectiveRecords.map((objective) => activeTimeEventGroupIds.has(objective.id) && objective.category !== "side-content"
+  ? { ...objective, additionalCategories: [...new Set<ObjectiveCategory>([...(objective.additionalCategories ?? []), "side-content"])] }
+  : objective);
 
 export const missables: MissableRecord[] = [
   {

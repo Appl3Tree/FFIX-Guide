@@ -144,6 +144,19 @@ h1, h2, p { margin-top: 0; }
 .field-label { color: #818c89; font-size: 10px; }
 .setup-controls .field-label { color: #bdc7c1; }
 .setup-controls select, .achievement-toolbar select { min-width: 0; height: 34px; padding: 0 10px; color: #e3e9e2; border: 1px solid rgba(226,230,220,.2); border-radius: 3px; background: #182b33; font-size: 11px; }
+.custom-goal-categories { grid-column: 1 / -1; min-width: 0; margin: 6px 0 0; padding: 11px; border: 1px solid rgba(226,230,220,.22); border-radius: 3px; }
+.custom-goal-categories legend { padding: 0 6px; color: #f0eee5; font-size: 11px; font-weight: 600; }
+.custom-goal-categories > p { margin: 0 0 9px; color: #b6c2bd; font-size: 10px; line-height: 1.55; }
+.custom-category-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.custom-category-option { min-width: 0; min-height: 48px; display: flex; align-items: flex-start; gap: 8px; padding: 8px; border: 1px solid rgba(226,230,220,.14); border-radius: 3px; background: rgba(14,29,35,.42); cursor: pointer; }
+.custom-category-option:focus-within { outline: 2px solid #d2b77b; outline-offset: 2px; }
+.custom-category-option input { width: 16px; height: 16px; flex: 0 0 16px; margin: 2px 0 0; accent-color: #d2b77b; }
+.custom-category-option > span { min-width: 0; display: grid; gap: 3px; }
+.custom-category-option strong { color: #f0eee5; font-size: 10px; font-weight: 600; }
+.custom-category-option small { color: #bac4bf; font-size: 9px; line-height: 1.4; }
+.custom-goal-categories > .custom-goal-count { margin: 10px 0 0; color: #e3d6b4; font-size: 10px; }
+.custom-goal-categories > .custom-goal-empty { margin: 5px 0 0; color: #f0d9a2; font-size: 10px; }
+.custom-goal-categories > .custom-goal-platform-note { margin: 5px 0 0; color: #f0d9a2; font-size: 10px; line-height: 1.45; }
 .overview-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(265px, .83fr); gap: 20px; margin-bottom: 33px; }
 .work-panel { min-width: 0; border: 1px solid #e4e3dc; border-radius: 4px; background: #fbfaf7; }
 .current-run { padding: 19px 20px 0; }
@@ -792,6 +805,7 @@ h1, h2, p { margin-top: 0; }
   .profile-tools-actions { min-width: 0; width: 100%; justify-items: start; }
   .profile-maintenance { max-width: none; }
   .profile-retention-note { text-align: left; }
+  .custom-category-grid { grid-template-columns: 1fr; }
   .new-profile-form { max-width: none; }
   .research-banner { align-items: flex-start; }
   .research-banner > span { display: none; }

@@ -4,6 +4,7 @@ import { Timestamp } from "firebase/firestore";
 import { createDefaultLibrary } from "../src/domain/progress.ts";
 import { CLOUD_DOCUMENT_SOFT_LIMIT_BYTES, measureCloudProgressBytes, parseCloudProgress, validateProgressLibrary } from "../src/domain/cloudProgress.ts";
 import { evaluateFirebaseConfig, requiredFirebaseConfigKeys } from "../src/lib/firebaseConfig.ts";
+import { objectiveCategories } from "../src/data/guide.ts";
 
 test("Firebase config stays local-only when absent or partial and accepts the four required values", () => {
   assert.deepEqual(evaluateFirebaseConfig({}), {
@@ -25,6 +26,31 @@ test("Firebase config stays local-only when absent or partial and accepts the fo
 test("cloud library validation accepts the current profile schema", () => {
   const library = createDefaultLibrary(100);
   assert.deepEqual(validateProgressLibrary(library), library);
+});
+
+test("cloud library validation preserves custom categories and rejects malformed category scopes", () => {
+  const library = createDefaultLibrary(100);
+  const custom = {
+    ...library,
+    profiles: [{ ...library.profiles[0], goal: "custom", customCategories: ["story", "collection"] }],
+  };
+  assert.deepEqual(validateProgressLibrary(custom).profiles[0].customCategories, ["story", "collection"]);
+
+  assert.throws(() => validateProgressLibrary({
+    ...library,
+    profiles: [{ ...library.profiles[0], customCategories: ["unknown-category"] }],
+  }), /invalid values/);
+  assert.throws(() => validateProgressLibrary({
+    ...library,
+    profiles: [{ ...library.profiles[0], customCategories: ["story", "story"] }],
+  }), /invalid values/);
+
+  const legacy = {
+    ...library,
+    schemaVersion: 3,
+    profiles: [{ ...library.profiles[0], customCategories: undefined }],
+  };
+  assert.deepEqual(validateProgressLibrary(legacy).profiles[0].customCategories, [...objectiveCategories]);
 });
 
 test("cloud library validation keeps supported legacy defaults but rejects future schemas", () => {

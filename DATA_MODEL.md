@@ -1,6 +1,6 @@
 # Data model
 
-Last updated: 2026-10-27
+Last updated: 2026-10-29
 
 ## Content records
 
@@ -9,7 +9,7 @@ The data layer is normalized around stable domain IDs and explicit relationships
 - **Source** — publisher, URL, section or claim, platform/version, access date, verification status, conflict note.
 - **Chapter/area** — explicit ID, disc-era grouping, title, source-ordered guide-sequence predecessor/successor, separately researched game route conditions, walkthrough blocks, and source links.
 - **Walkthrough content** — a chapter `areaId`, overview, optional route note, ordered sections, and source-linked steps. Each step has a stable local ID, instruction kind, original text, optional detail, and zero or more shared objective IDs. A section's source IDs apply to its authored steps; disagreements stay in the copy and source notes until resolved.
-- **Objective** — stable ID, category, prerequisites, associated chapter, rewards, platform constraints, and availability state.
+- **Objective** — stable ID, primary category, optional additional categories and their platform constraints, prerequisites, associated chapter, rewards, and availability state.
 - **Active Time Event** — stable scene ID and progress-objective ID, chapter and chapter-group objective, location, route trigger, prerequisites, achievement eligibility, optional exclusive-choice group, and source IDs. Tutorials reuse separate non-achievement objective IDs; each eligible scene has its own objective so the ATE tracker and chapter checklist can share progress.
 - **Item** — stable item ID, name, category, source records, and coverage status. One item can have multiple independently identified acquisition paths.
 - **Item acquisition path** — stable path ID, item ID, chapter, method, quantity, availability window, conditions, verified cost, optional synthesis recipe link, optional `enemyId`, exact `enemyLootSlot`, and `encounterIds`, walkthrough objective links, and source IDs. Alternative sources remain separate paths so a one-time chest is not confused with a later replacement. Encounter-specific slots preserve steal/drop chance and KO conditions; they do not imply guaranteed yields or completion objectives.
@@ -64,13 +64,15 @@ GameClue's Japanese iPhone/Android/PS1 armlet table lists Glass Armlet at Lindbl
 
 ## Profile schema
 
-The local library uses schema version 3, a stable per-browser `deviceId`, profile list, and selected profile ID. Each profile stores its goal, route, selected product/platform, current story area, manually entered game clock, saved Excalibur II route splits, sparse objective marks, and warning acknowledgements. Normalization adds empty checkpoint and acknowledgement maps to older backups. The Excalibur II timer compares the manual clock with the selected source checkpoint and keeps actual splits separate from target data. Platform choices distinguish the original PlayStation, Steam, PS4 release, Xbox One/Series/Windows app, Switch, iOS/iPadOS, and Android; early broad PlayStation/mobile values remain readable when restoring foundation backups.
+The local library uses schema version 4, a stable per-browser `deviceId`, profile list, and selected profile ID. Each profile stores its goal, route, selected product/platform, custom category subset, current story area, manually entered game clock, saved Excalibur II route splits, sparse objective marks, and warning acknowledgements. New profiles and older profiles without `customCategories` default to all six categories (`story`, `exploration`, `collection`, `side-content`, `achievement`, and `advanced`); an explicitly empty subset is preserved. The Excalibur II timer compares the manual clock with the selected source checkpoint and keeps actual splits separate from target data. Platform choices distinguish the original PlayStation, Steam, PS4 release, Xbox One/Series/Windows app, Switch, iOS/iPadOS, and Android; early broad PlayStation/mobile values remain readable when restoring foundation backups.
+
+Custom Completion filters checklist objectives and missable warnings by the selected categories. An objective is included when any selected category matches its primary or additional categories. Additional category platform constraints let shared ATE objectives appear under Achievement only for platforms that list Movie Critic, while Side Content can still include those scenes independently. The ATE scene index and objective controls use the same profile applicability rules; platform achievement catalogs remain available as references when that category is excluded.
 
 Achievement sets are keyed to the product build and service: Steam achievements, PlayStation trophies, Xbox achievements, and mobile in-app or account-linked achievements must not be assumed to share a single list. Steam's 85 visible names and criteria now have stable local objective IDs and manual unlock marks; those IDs are not claimed to be Steam's internal API names. All 85 Steam entries have guide pointers, while some cumulative criteria only have general notes; trigger verification, complete missability review, and the per-entry PS4/Xbox catalogs remain open. The Switch listing remains unresolved until checked in-game. Record product features and achievement service evidence separately from audited criteria and walkthrough triggers.
 
-Objective marks include `complete`, `updatedAt`, `deviceId`, and per-objective `revision`. An unchecked action is stored as `complete: false` rather than deleting the key, so a future sync can preserve an intentional uncheck. Equal-version ties need a deterministic policy, and clock skew must be considered before shipping Firestore synchronization.
+Objective marks include `complete`, `updatedAt`, `deviceId`, and per-objective `revision`. An unchecked action is stored as `complete: false` rather than deleting the key, so synchronization preserves an intentional uncheck. The merge process uses deterministic tie-breaking and explicit concurrent-edit review; see [the Firebase sync contract](docs/FIREBASE_SYNC_CONTRACT.md) for its policy.
 
-The app currently persists to `localStorage` and supports JSON export/restore. Firebase Auth/Firestore sync is planned, not implemented.
+The app persists to `localStorage`, supports JSON export/restore, and can optionally sync through Firebase Authentication and Firestore when configured. Local-only mode remains the default; see [the Firebase sync contract](docs/FIREBASE_SYNC_CONTRACT.md).
 
 ## Availability and completion
 

@@ -1,4 +1,4 @@
-import { achievementSourceCounts, arcs, guideAreas, missables, objectives, sources } from "../src/data/guide.ts";
+import { achievementSourceCounts, arcs, guideAreas, missables, objectives, objectiveCategories, sources } from "../src/data/guide.ts";
 import { androidAchievements, iosAchievements, ps4Trophies, steamAchievements, xboxAchievements } from "../src/data/achievements.ts";
 import { excalibur2Checkpoints } from "../src/data/excalibur2.ts";
 import { activeTimeEvents, movieCriticEligibleEvents, movieCriticExclusiveGroupId, movieCriticTarget } from "../src/data/ates.ts";
@@ -2859,6 +2859,17 @@ if (androidMovieCritic && activeTimeEvents.some((event) => !event.sourceIds.incl
 for (const objective of objectives) {
   if (!objective.title.trim()) errors.push(`Objective ${objective.id} is missing a title.`);
   if (objective.sourceIds.length === 0) errors.push(`Objective ${objective.id} has no provenance.`);
+  const additionalCategories = objective.additionalCategories ?? [];
+  if (new Set(additionalCategories).size !== additionalCategories.length || additionalCategories.includes(objective.category)
+    || additionalCategories.some((category) => !objectiveCategories.includes(category))) {
+    errors.push(`Objective ${objective.id} has duplicate or invalid additional categories.`);
+  }
+  for (const [category, platforms] of Object.entries(objective.additionalCategoryPlatforms ?? {})) {
+    if (!objectiveCategories.some((candidate) => candidate === category) || !Array.isArray(platforms)
+      || platforms.length === 0 || new Set(platforms).size !== platforms.length) {
+      errors.push(`Objective ${objective.id} has an invalid category platform scope.`);
+    }
+  }
   if (objective.category === "achievement" && (!objective.achievementPlatforms || objective.achievementPlatforms.length === 0)) {
     errors.push(`Achievement objective ${objective.id} must name its supported platforms.`);
   }
@@ -2867,6 +2878,27 @@ for (const objective of objectives) {
   }
   for (const chapterId of objective.chapterIds ?? []) {
     if (!areaIds.has(chapterId)) errors.push(`Objective ${objective.id} references unknown chapter ${chapterId}.`);
+  }
+}
+
+for (const event of activeTimeEvents) {
+  const objective = objectivesById.get(event.objectiveId);
+  if (!objective) continue;
+  if (event.countsTowardMovieCritic && (objective.category !== "side-content" || !objective.additionalCategories?.includes("achievement"))) {
+    errors.push(`Movie Critic scene ${event.objectiveId} must be available to both side-content and achievement profiles.`);
+  }
+  if (event.countsTowardMovieCritic) {
+    const scopedPlatforms = objective.additionalCategoryPlatforms?.achievement ?? [];
+    const expectedPlatforms = ["android", "ps4", "steam", "xbox"];
+    if (JSON.stringify([...scopedPlatforms].sort()) !== JSON.stringify(expectedPlatforms)) {
+      errors.push(`Movie Critic scene ${event.objectiveId} has an invalid achievement-category platform scope.`);
+    }
+  }
+}
+for (const groupId of new Set(activeTimeEvents.map((event) => event.groupObjectiveId))) {
+  const objective = objectivesById.get(groupId);
+  if (objective && objective.category !== "side-content" && !objective.additionalCategories?.includes("side-content")) {
+    errors.push(`ATE group objective ${groupId} must be available to side-content profiles.`);
   }
 }
 
