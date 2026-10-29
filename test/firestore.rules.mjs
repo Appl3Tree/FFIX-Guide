@@ -24,6 +24,7 @@ test("Firestore rules isolate each user's FFIX guide document and validate the s
   const ownerRef = doc(ownerDb, path);
 
   const library = createDefaultLibrary(100);
+  assert.equal(library.schemaVersion, 4, "Firestore rules must allow the current local library schema");
   const envelope = (revision = 1, value = library) => ({
     syncSchemaVersion: 1,
     revision,

@@ -1,6 +1,6 @@
 # Firebase authentication and progress sync contract
 
-Status: B10 implementation contract, authored 2026-10-28 and updated 2026-10-29. The client, security rules, emulator suite, basic browser sync, and same-browser offline/reconnect smoke are implemented and passing. Account setup remains blocked until conflict recovery passes locally; production authentication and multi-device behavior require owner configuration and verification.
+Status: B10 implementation contract, authored 2026-10-28 and updated 2026-10-29. The client, security rules, emulator suite, basic browser sync, same-browser offline/reconnect recovery, and same-account two-origin conflict flow pass locally. The Rules explicitly allow the current progress schema 4. Checklist task 3 is ready for owner Firebase project setup; tasks 4–6 depend on it. Production authentication and physical multi-device behavior require owner configuration and verification.
 
 ## Product decisions
 
@@ -106,7 +106,7 @@ The conflict UI must show the affected profile/objective and the local/cloud val
 3. App tests cover no-config local mode, incomplete-config local mode, Google popup/redirect handling, initial local/cloud choice, browser reload, offline edit/reconnect, sign-out/account switch, and export/restore.
 4. `npm run lint`, `npm test`, `npm run build`, and `git diff --check` pass. Emulator tests run against the checked-in `firestore.rules`, with no live account or production writes.
 
-The Rules Emulator tests and browser smoke (Google sign-in, first empty-account write, progress sync after reload, sign-out, second-UID first-link choice, and explicit cloud copy) pass. An objective mark made offline remained locally saved, displayed a pending state, synced when connectivity returned, and remained after reload. This verifies one browser origin against the emulator account; it does not verify conflict resolution, a second physical device, or production authentication. Remaining browser accessibility/device scenarios are still open. Only after the remaining local checks pass may setup checklist tasks 3–6 become **Ready for User**. Production authentication and second-device acceptance remain owner-dependent afterward.
+The Rules Emulator tests and browser smoke cover Google sign-in, first empty-account write, reload, sign-out, second-UID first-link choice, explicit cloud copy, and offline recovery. The same-account two-origin smoke also verified an explicit profile-name conflict choice and convergence after selecting Cloud. `npm test` passes 182/182; lint, typecheck/data audit (0 errors; 190 coverage warnings), production build, and `git diff --check` pass. This uses only the demo emulator and a synthetic account; it does not verify production authentication or a second physical device. Browser accessibility and responsive-layout scenarios remain open. The core local integration prerequisites for checklist task 3 are complete; tasks 4–6 stay blocked until their Firebase project and deployment dependencies are satisfied.
 
 ## References
 

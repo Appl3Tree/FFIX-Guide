@@ -12,7 +12,7 @@ service cloud.firestore {
         && library.keys().hasOnly(['schemaVersion', 'deviceId', 'profiles', 'selectedProfileId'])
         && library.schemaVersion is int
         && library.schemaVersion >= 1
-        && library.schemaVersion <= 3
+        && library.schemaVersion <= 4
         && library.deviceId is string
         && library.deviceId.size() > 0
         && library.deviceId.size() <= 120
