@@ -1604,14 +1604,24 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
           <div>
             <div className="eyebrow">BESTIARY · PARTIAL COVERAGE</div>
             <h2 id="enemy-reference-heading">Enemy, boss, and friendly encounters</h2>
-            <p>{enemyRecords.length} enemy records · {enemyEncounters.length} encounter groups ({encounterKindCounts.fixed} fixed, {encounterKindCounts.boss} boss, {encounterKindCounts["random-pool"]} random pools) · {enemyCatalogCoverage.note}</p>
+            <p>{enemyRecords.length} enemy records · {enemyEncounters.length} encounter groups ({encounterKindCounts.fixed} fixed, {encounterKindCounts.boss} boss, {encounterKindCounts["random-pool"]} random pools).</p>
+            <details className="enemy-reference-scope">
+              <summary>Research coverage and verification limits</summary>
+              <p>{enemyCatalogCoverage.note}</p>
+            </details>
           </div>
-          <div className="enemy-reference-actions">
-            {enemyCatalogCoverage.chapterIds.map((chapterId) => {
-              const area = guideAreas.find((chapter) => chapter.id === chapterId);
-              return <button className="secondary-button" type="button" key={chapterId} onClick={() => onOpenChapter(chapterId)}>Open {area?.title ?? "walkthrough"} <span aria-hidden="true">→</span></button>;
-            })}
-          </div>
+          <label className="enemy-reference-open">
+            <span className="sr-only">Open a walkthrough chapter with enemy reference coverage</span>
+            <select defaultValue="" aria-label="Open a covered walkthrough chapter" onChange={(event) => {
+              if (event.currentTarget.value) onOpenChapter(event.currentTarget.value);
+            }}>
+              <option value="" disabled>Open a covered chapter…</option>
+              {enemyCatalogCoverage.chapterIds.map((chapterId) => {
+                const area = guideAreas.find((chapter) => chapter.id === chapterId);
+                return <option key={chapterId} value={chapterId}>{area?.title ?? "Walkthrough"}</option>;
+              })}
+            </select>
+          </label>
         </div>
         <div className="enemy-reference-toolbar">
           <label className="enemy-search-label">
