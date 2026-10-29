@@ -192,8 +192,8 @@ export const sources = [
     title: "FFIX Excalibur II Perfect Game Guide by Atomos199",
     publisher: "GameFAQs",
     url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/41181",
-    accessed: "2026-10-25",
-    notes: "Original PlayStation NTSC route; gives a perfect-save itinerary with a target Excalibur II pickup time of 11:13:07 and 46:53 source-reported buffer on baseline stat paths. Its Disc I Alexandria section says Mosh can miss Kupo's 50-jump letter and that the Disc IV Mognet Central dialogue cannot display received letters; it does not settle Disc III reread availability. Path C and Combined have tighter detours; PAL and modern-release timer behavior still require separate verification.",
+    accessed: "2026-10-29",
+    notes: "Original PlayStation NTSC route; gives a perfect-save itinerary with a target Excalibur II pickup time of 11:13:07 and 46:53 source-reported buffer on baseline stat paths. Its Disc III D3-05 checkpoint reaches the correct sinkhole at 08:16:48 with zero encounters; the next D3-06 segment assigns Steiner, Eiko, and Amarant to Zidane's Oeilvert party and gives a route-specific setup. Its Disc I Alexandria section says Mosh can miss Kupo's 50-jump letter and that the Disc IV Mognet Central dialogue cannot display received letters; it does not settle Disc III reread availability. Path C and Combined have tighter detours; PAL and modern-release timer behavior still require separate verification.",
   },
   {
     id: "gamefaqs-memoria-79143",

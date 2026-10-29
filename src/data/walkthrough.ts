@@ -4490,7 +4490,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
   {
     areaId: "disc-3.picking-up-the-trail",
     overview: "Return to Black Mage Village for No. 288's directions, then follow the trail to the eastern desert. The sinkhole without sand rising starts a temporary story lock-in and leads to a two-party assignment for the Desert Palace and Oeilvert. Finish any optional travel you want first and plan the two rosters before entering.",
-    timedRouteNote: "The EII D3-05 target reaches the correct no-sand sinkhole at 08:16:48, reports zero random encounters, and sends Steiner, Eiko, and Amarant to Oeilvert. The optional tenth Promist Ring auction route costs +21:00 before this checkpoint; it is outside the baseline split. The sinkhole removes free world-map movement temporarily, but the inspected sources do not establish permanent loss at this gate. Zidane's Oeilvert team cannot use magic, while the Desert Palace group can.",
+    timedRouteNote: "The PlayStation Excalibur II D3-05 checkpoint reaches the correct no-sand sinkhole at 08:16:48 with zero encounters. In the following D3-06 segment, the source assigns Steiner, Eiko, and Amarant to Zidane's Oeilvert party. The optional tenth Promist Ring auction route costs +21:00 before the checkpoint; it is outside the baseline split. The sinkhole temporarily removes free world-map movement, but the inspected sources do not establish permanent loss at this gate. Zidane's Oeilvert team cannot use magic, while the Desert Palace group can.",
     sections: [
       {
         id: "trail-black-mage-village",
@@ -4539,7 +4539,15 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "trail-sinkhole-and-party-split",
         title: "Choose the correct sinkhole and prepare both teams",
         summary: "The sinkhole with no sand rising advances the story and leads to a selection of three characters to join Zidane.",
-        sourceIds: ["gamefaqs-picking-up-trail-71891", "jegged-desert-palace"],
+        sourceIds: ["gamefaqs-picking-up-trail-71891", "jegged-desert-palace", "gamefaqs-perfect-game-41181"],
+        preparationGuidance: {
+          levelRationale: "Neither reviewed standard-route guide gives a numeric party-level target for these dungeons. GameFAQs makes its roster advice conditional on character growth; do not infer a party target from an enemy's listed level.",
+          difficultyAssessment: "GameFAQs describes the Desert Palace team as facing the tougher dungeon and says character growth affects the split; Jegged recommends balanced teams. These are qualitative source judgments, not a shared difficulty rating.",
+          optionalGrinding: "The reviewed standard-route guides do not prescribe a dedicated grind before the split. The PlayStation Excalibur II route reaches the sinkhole with zero encounters and uses its own roster and time/EXP plan; follow that route instead of adding fights.",
+          setupAdvice: "Before entering, finish any world-map detours you want and move unique Add-Ons or gear to the characters who will use them; free exploration is paused for this story sequence. For a standard run, favor physical options in Zidane's magic-sealed Oeilvert party and keep Vivi, Eiko, and preferably Quina for the Desert Palace, where magic is available and Quina's LV5 Death clears regular enemies but not Valia Pira. GameFAQs recommends placing Dagger with Zidane because her concentration problem still makes her unreliable. Equip Locomotion and Insomniac on learned users before departure. The separate Excalibur II route assigns Steiner, Eiko, and Amarant with Zidane, so do not carry the standard-role recommendation into that timed roster.",
+          confidence: "partial",
+          sourceIds: ["gamefaqs-picking-up-trail-71891", "jegged-desert-palace", "gamefaqs-perfect-game-41181"],
+        },
         steps: [
           {
             id: "trail-enter-correct-sinkhole",
