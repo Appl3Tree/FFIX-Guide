@@ -3116,13 +3116,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "madain-sari-first-visit-ates",
         title: "Fountain and Eidolon Wall — five first-visit ATEs",
         summary: "Follow the Fountain → Eidolon Wall → Fountain route and keep Eiko's kitchen closed to Zidane until all five scenes have played.",
-        sourceIds: ["gamefaqs-madain-sari-71891", "gamefaqs-story-minigames-71891", "jegged-madain-sari", "gamerguides-madain-sari", "rpgclassics-madain-sari", "gamerguides-movie-critic-guide"],
+        sourceIds: ["gamefaqs-madain-sari-71891", "gamefaqs-story-minigames-71891", "jegged-madain-sari", "gamerguides-madain-sari", "rpgclassics-madain-sari", "arrpeegeez-madain-sari", "gamerguides-movie-critic-guide", "steam-community-ate-guide"],
         steps: [
           {
             id: "madain-sari-libra-and-dagger-ate",
             kind: "pickup",
             text: "Circle behind the fountain and collect the Libra Stellazzio. Head north toward the Eidolon Wall entrance to trigger Dagger's Feelings, then speak with Moco; Quina's splashdown scene plays. Walk back left to the fountain plaza, where Eiko's Feelings begins.",
-            detail: "GameFAQs, Gamer Guides, and RPGClassics support the Vivi → Dagger → Eiko trigger route; Jegged places Eiko's Feelings earlier in its prose. Use the fountain-to-wall-to-fountain route and confirm each named scene appears.",
+            detail: "GameFAQs, Gamer Guides, RPGClassics, and the Steam checklist support the Vivi → Dagger → Eiko trigger route; Jegged and ArrPeeGeeZ place Eiko's Feelings earlier in their prose. Use the fountain-to-wall-to-fountain route and confirm each named scene appears. The live unlock order is not verified.",
             objectiveIds: ["disc-2.madain-sari.treasure-sweep", "disc-2.madain-sari.libra-stellazzio"],
           },
           {
@@ -3156,7 +3156,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "madain-sari-ate-cutoff-check",
             kind: "cutoff",
             text: "Before entering the kitchen as Zidane or agreeing to the overnight rest, confirm Vivi's Feelings, Dagger's Feelings, Eiko's Feelings, Eiko's Kitchen, and Eiko's Kitchen 2 are all viewed.",
-            detail: "GameFAQs, Gamer Guides, and RPGClassics support Vivi → Dagger → Eiko; Jegged gives a different order. The five scenes do not replay later. The source-reconciled route is encoded, while its live trigger order and release parity remain unverified.",
+            detail: "GameFAQs, Gamer Guides, RPGClassics, and the Steam checklist support Vivi → Dagger → Eiko; Jegged and ArrPeeGeeZ give a different order. The five scenes do not replay later. The recommended route is encoded, while its live trigger order and release parity remain unverified.",
             objectiveIds: ["disc-2.madain-sari.ates"],
           },
         ],

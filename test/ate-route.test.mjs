@@ -32,6 +32,20 @@ test("each supported Movie Critic catalog has an ordered 79-view single-save rou
   assert.equal(clownsEvent?.note, undefined, "the Madain Sari cooking uncertainty belongs to I Forgot!");
   assert.ok(steamAteGuideSource?.notes.includes("labels that possibility unconfirmed and gives no trigger condition"));
 
+  const madainDaggerEvent = eventByObjective.get("ate.madain-daggers-feelings");
+  const madainEikoEvent = eventByObjective.get("ate.madain-eikos-feelings");
+  const madainAteWarning = missables.find((entry) => entry.id === "missable.disc-2.madain-sari.ates");
+  const madainAteStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.madain-sari")
+    ?.sections.find((section) => section.id === "madain-sari-first-visit-ates")
+    ?.steps.find((step) => step.id === "madain-sari-libra-and-dagger-ate");
+  const arrPeeGeeZMadainSource = sources.find((source) => source.id === "arrpeegeez-madain-sari");
+  assert.ok(madainDaggerEvent?.note?.includes("Jegged and ArrPeeGeeZ place Eiko's Feelings earlier"));
+  assert.ok(madainEikoEvent?.note?.includes("Jegged and ArrPeeGeeZ place Eiko's Feelings earlier"));
+  assert.ok(madainDaggerEvent?.sourceIds.includes("arrpeegeez-madain-sari"));
+  assert.ok(madainAteWarning?.sourceIds.includes("arrpeegeez-madain-sari"));
+  assert.ok(madainAteStep?.detail.includes("Jegged and ArrPeeGeeZ place Eiko's Feelings earlier"));
+  assert.ok(arrPeeGeeZMadainSource?.notes.includes("before Dagger's Feelings during later exploration"));
+
   assert.deepEqual(
     movieCriticEligibleEvents
       .filter((event) => event.chapterId === "disc-2.treno")

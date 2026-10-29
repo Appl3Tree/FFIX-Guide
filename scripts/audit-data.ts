@@ -656,6 +656,24 @@ if (
 ) {
   errors.push("The uncertain Madain Sari cooking-to-I Forgot! report must stay source-linked to I Forgot! and not be attributed to Clowns On A Dark Night.");
 }
+
+const madainDaggerFeelings = activeTimeEvents.find((event) => event.objectiveId === "ate.madain-daggers-feelings");
+const madainEikoFeelings = activeTimeEvents.find((event) => event.objectiveId === "ate.madain-eikos-feelings");
+const madainAteWarning = missablesById.get("missable.disc-2.madain-sari.ates");
+const madainAteStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.madain-sari")
+  ?.sections.find((section) => section.id === "madain-sari-first-visit-ates")
+  ?.steps.find((step) => step.id === "madain-sari-libra-and-dagger-ate");
+const arrPeeGeeZMadainSource = sources.find((source) => source.id === "arrpeegeez-madain-sari");
+if (
+  !madainDaggerFeelings?.note?.includes("Jegged and ArrPeeGeeZ place Eiko's Feelings earlier") ||
+  !madainEikoFeelings?.note?.includes("Jegged and ArrPeeGeeZ place Eiko's Feelings earlier") ||
+  !madainDaggerFeelings.sourceIds.includes("arrpeegeez-madain-sari") ||
+  !madainAteWarning?.sourceIds.includes("arrpeegeez-madain-sari") ||
+  !madainAteStep?.detail.includes("Jegged and ArrPeeGeeZ place Eiko's Feelings earlier") ||
+  !arrPeeGeeZMadainSource?.notes.includes("before Dagger's Feelings during later exploration")
+) {
+  errors.push("Madain Sari's ATE-order conflict must preserve ArrPeeGeeZ's Eiko-before-Dagger route alongside the recommended sequence.");
+}
 if (guideChapterSequence.length !== 44) errors.push(`Guide navigation sequence has ${guideChapterSequence.length} chapters; expected 44.`);
 if (guideChapterSequence.join("|") !== guideAreas.map((area) => area.id).join("|")) errors.push("Guide navigation sequence order does not match the source-ordered chapter inventory used by progression checks.");
 if (guideSequenceEdges.length !== Math.max(guideChapterSequence.length - 1, 0)) errors.push("Guide navigation sequence must have exactly one edge between each adjacent chapter pair.");
