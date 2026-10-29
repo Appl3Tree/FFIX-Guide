@@ -643,6 +643,19 @@ if (
 ) {
   errors.push("Dali's Dagger Tries Harder route must preserve the alternate source timing, conservative checks, and the indexed-source access limit.");
 }
+
+const iForgotAte = activeTimeEvents.find((event) => event.objectiveId === "ate.alexandria-i-forgot");
+const clownsAte = activeTimeEvents.find((event) => event.objectiveId === "ate.alexandria-clowns-on-a-dark-night");
+const steamAteGuideSource = sources.find((source) => source.id === "steam-community-ate-guide");
+if (
+  !iForgotAte?.note?.includes("Madain Sari cooking choices may affect this later scene") ||
+  !iForgotAte.note.includes("gives no trigger condition") ||
+  !iForgotAte.sourceIds.includes("steam-community-ate-guide") ||
+  clownsAte?.note?.includes("Madain Sari cooking choices") ||
+  !steamAteGuideSource?.notes.includes("labels that possibility unconfirmed and gives no trigger condition")
+) {
+  errors.push("The uncertain Madain Sari cooking-to-I Forgot! report must stay source-linked to I Forgot! and not be attributed to Clowns On A Dark Night.");
+}
 if (guideChapterSequence.length !== 44) errors.push(`Guide navigation sequence has ${guideChapterSequence.length} chapters; expected 44.`);
 if (guideChapterSequence.join("|") !== guideAreas.map((area) => area.id).join("|")) errors.push("Guide navigation sequence order does not match the source-ordered chapter inventory used by progression checks.");
 if (guideSequenceEdges.length !== Math.max(guideChapterSequence.length - 1, 0)) errors.push("Guide navigation sequence must have exactly one edge between each adjacent chapter pair.");

@@ -23,6 +23,15 @@ test("each supported Movie Critic catalog has an ordered 79-view single-save rou
   assert.equal(objectiveAccessDependencies.length, 9);
   assert.equal(objectiveDependencies.length, 111);
 
+  const iForgotEvent = eventByObjective.get("ate.alexandria-i-forgot");
+  const clownsEvent = eventByObjective.get("ate.alexandria-clowns-on-a-dark-night");
+  const steamAteGuideSource = sources.find((source) => source.id === "steam-community-ate-guide");
+  assert.ok(iForgotEvent?.note?.includes("Madain Sari cooking choices may affect this later scene"));
+  assert.ok(iForgotEvent?.note?.includes("gives no trigger condition"));
+  assert.ok(iForgotEvent?.sourceIds.includes("steam-community-ate-guide"));
+  assert.equal(clownsEvent?.note, undefined, "the Madain Sari cooking uncertainty belongs to I Forgot!");
+  assert.ok(steamAteGuideSource?.notes.includes("labels that possibility unconfirmed and gives no trigger condition"));
+
   assert.deepEqual(
     movieCriticEligibleEvents
       .filter((event) => event.chapterId === "disc-2.treno")

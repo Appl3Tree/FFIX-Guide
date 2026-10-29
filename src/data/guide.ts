@@ -276,7 +276,7 @@ export const sources = [
     publisher: "Steam Community Guide",
     url: "https://steamcommunity.com/sharedfiles/filedetails/?id=665189459",
     accessed: "2026-10-24",
-    notes: "Player-authored chronological checklist used to seed the 83 named ATE records and route anchors. For Dali's Dagger Tries Harder, it reports three possible trigger routes: enter the Field and then three more areas; after viewing Dagger Tries, visit three areas and inspect the Inn interior from the upper window; or explore enough areas. It also says Queen Brahne's Steiner follows Dagger Tries Harder, the Weapon Shop conversation, and Cat's Eye. These are alternate community-guide routes, not a verified game-state trigger. The guide itself flags uncertain triggers and version timing; achievement eligibility is cross-checked against the PS4 and Xbox Movie Critic references.",
+    notes: "Player-authored chronological checklist used to seed the 83 named ATE records and route anchors. For Dali's Dagger Tries Harder, it reports three possible trigger routes: enter the Field and then three more areas; after viewing Dagger Tries, visit three areas and inspect the Inn interior from the upper window; or explore enough areas. It also says Queen Brahne's Steiner follows Dagger Tries Harder, the Weapon Shop conversation, and Cat's Eye. For Madain Sari, it says the cooking choices may affect the later I Forgot! scene, but labels that possibility unconfirmed and gives no trigger condition. These are player-authored observations, not verified game-state triggers. The guide itself flags uncertain triggers and version timing; achievement eligibility is cross-checked against the PS4 and Xbox Movie Critic references.",
   },
   {
     id: "gamefaqs-achievements-71891",
