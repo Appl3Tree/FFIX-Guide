@@ -154,6 +154,36 @@ export function normalizeLibrary(value: unknown): ProgressLibrary {
   return { schemaVersion: LIBRARY_SCHEMA_VERSION, deviceId, profiles, selectedProfileId };
 }
 
+export function parseProgressBackup(value: unknown): ProgressLibrary | null {
+  if (!isRecord(value)
+    || typeof value.schemaVersion !== "number"
+    || !Number.isInteger(value.schemaVersion)
+    || value.schemaVersion < 1
+    || value.schemaVersion > LIBRARY_SCHEMA_VERSION
+    || typeof value.deviceId !== "string"
+    || !value.deviceId.trim()
+    || typeof value.selectedProfileId !== "string"
+    || !Array.isArray(value.profiles)
+    || value.profiles.length === 0) return null;
+
+  const profileIds = new Set<string>();
+  for (const raw of value.profiles) {
+    if (!isRecord(raw)
+      || typeof raw.id !== "string"
+      || !raw.id.trim()
+      || typeof raw.name !== "string"
+      || !raw.name.trim()
+      || raw.name.trim().length > 40
+      || !isRecord(raw.marks)
+      || profileIds.has(raw.id)) return null;
+    profileIds.add(raw.id);
+  }
+  if (!profileIds.has(value.selectedProfileId)) return null;
+
+  const library = normalizeLibrary(value);
+  return library.profiles.length === value.profiles.length ? library : null;
+}
+
 export function setMark(profile: PlaythroughProfile, objectiveId: string, complete: boolean, deviceId: string, now = Date.now()): PlaythroughProfile {
   const previous = profile.marks[objectiveId];
   return {

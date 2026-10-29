@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createDefaultLibrary, deleteProfile, mergeMarks, normalizeLibrary, objectiveAppliesToProfile, renameProfile, setMark, setWarningAcknowledgement } from "../src/domain/progress.ts";
+import { createDefaultLibrary, deleteProfile, mergeMarks, normalizeLibrary, objectiveAppliesToProfile, parseProgressBackup, renameProfile, setMark, setWarningAcknowledgement } from "../src/domain/progress.ts";
 import { formatClock, parseClock } from "../src/data/excalibur2.ts";
 import { objectiveCategories } from "../src/data/guide.ts";
 
@@ -100,6 +100,23 @@ test("normalization preserves valid marks and ignores malformed profiles", () =>
   const parsed = normalizeLibrary({ ...source, profiles: [profile, { id: "invalid" }] });
   assert.equal(parsed.profiles.length, 1);
   assert.equal(parsed.profiles[0].marks["story.alexandria.opening"].complete, true);
+});
+
+test("backup parsing accepts current and supported legacy exports", () => {
+  const source = createDefaultLibrary(10);
+  assert.deepEqual(parseProgressBackup(source), source);
+  assert.deepEqual(parseProgressBackup({ ...source, schemaVersion: 1 }), { ...source, schemaVersion: 4 });
+});
+
+test("backup parsing rejects malformed or unsupported files before restoration", () => {
+  const source = createDefaultLibrary(10);
+  const profile = source.profiles[0];
+  assert.equal(parseProgressBackup({}), null);
+  assert.equal(parseProgressBackup({ ...source, profiles: [] }), null);
+  assert.equal(parseProgressBackup({ ...source, profiles: [{ id: profile.id, name: profile.name }] }), null);
+  assert.equal(parseProgressBackup({ ...source, profiles: [profile, profile] }), null);
+  assert.equal(parseProgressBackup({ ...source, selectedProfileId: "missing-profile" }), null);
+  assert.equal(parseProgressBackup({ ...source, schemaVersion: source.schemaVersion + 1 }), null);
 });
 
 test("normalization preserves precise and legacy platform choices", () => {

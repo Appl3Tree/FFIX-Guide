@@ -64,7 +64,7 @@ import {
 import { walkthroughChapters } from "./data/walkthrough";
 import { CloudSyncControl } from "./components/CloudSyncControl.tsx";
 import {
-  normalizeLibrary,
+  parseProgressBackup,
   readLibrary,
   STORAGE_KEY,
   deleteProfile,
@@ -573,8 +573,11 @@ function App() {
     if (!file) return;
     try {
       const parsed = JSON.parse(await file.text());
-      const restored = normalizeLibrary(parsed);
-      if (!restored.profiles.length) throw new Error("The backup contains no playthrough profiles.");
+      const restored = parseProgressBackup(parsed);
+      if (!restored) {
+        setProfileMessage("This file is not a valid FFIX Guide backup or uses a newer backup version.");
+        return;
+      }
       setLibrary(restored);
       setProfileMessage(`Restored ${restored.profiles.length} playthrough profile${restored.profiles.length === 1 ? "" : "s"}.`);
     } catch {
