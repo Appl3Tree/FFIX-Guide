@@ -603,17 +603,22 @@ const daliAteRouteStep = walkthroughChapters.find((chapter) => chapter.areaId ==
   ?.sections.find((section) => section.id === "village-road-and-windmill")?.steps.find((step) => step.id === "dali-town-ate-followup");
 const daliAteRouteSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-1.village-of-dali")
   ?.sections.find((section) => section.id === "village-road-and-windmill");
+const daliAteWindmillCheckStep = daliAteRouteSection?.steps.find((step) => step.id === "dali-cat-eye-and-road-gil");
 const trueAchievementsDaliAteSource = sources.find((source) => source.id === "trueachievements-dali-ate-walkthrough");
 const rpgClassicsDaliSource = sources.find((source) => source.id === "rpgclassics-dali-walkthrough");
 const arrPeeGeeZDaliSource = sources.find((source) => source.id === "arrpeegeez-dali-walkthrough");
 const gamerGuidesDaliSource = sources.find((source) => source.id === "gamerguides-dali");
 const steamAteGuideDaliSource = sources.find((source) => source.id === "steam-community-ate-guide");
+const ffuniverseDaliSource = sources.find((source) => source.id === "ffuniverse-ff9-guide");
 const daliCatEye2Event = activeTimeEvents.find((event) => event.objectiveId === "ate.dali-cats-eye-2");
 if (
   !daliDaggerTriesHarderEvent?.trigger.includes("returning from the eastern field") ||
   !daliDaggerTriesHarderEvent.trigger.includes("Exact trigger timing remains unverified") ||
   !daliDaggerTriesHarderEvent.sourceIds.includes("trueachievements-dali-ate-walkthrough") ||
   !daliDaggerTriesHarderEvent.sourceIds.includes("steam-community-ate-guide") ||
+  !daliDaggerTriesHarderEvent.sourceIds.includes("ffuniverse-ff9-guide") ||
+  !daliDaggerTriesHarderEvent.trigger.includes("FFUniverse's Swedish Disc I route reports the ATE upon entering the Windmill before its route proceeds to Vivi") ||
+  !daliDaggerTriesHarderEvent.trigger.includes("not establishing the game's unlock flag") ||
   !daliDaggerTriesHarderEvent.trigger.includes("Steam ATE checklist reports other patterns") ||
   !["rpgclassics-dali-walkthrough", "arrpeegeez-dali-walkthrough"].every((sourceId) => daliDaggerTriesHarderEvent.sourceIds.includes(sourceId)) ||
   !["rpgclassics-dali-walkthrough", "arrpeegeez-dali-walkthrough"].every((sourceId) => daliCatEye2Event?.sourceIds.includes(sourceId)) ||
@@ -623,11 +628,16 @@ if (
   !daliAteWarning.action.includes("return to the inn to check for Dagger Tries Harder") ||
   !daliAteWarning.action.includes("Steam ATE guide also reports area-transition and Inn-window routes") ||
   !daliAteWarning.sourceIds.includes("steam-community-ate-guide") ||
+  !daliAteWarning.action.includes("enter the Windmill and check there before speaking with Vivi") ||
+  !daliAteWarning.sourceIds.includes("ffuniverse-ff9-guide") ||
   !daliAteRouteStep?.detail?.includes("indirect evidence") ||
   !daliAteRouteStep.detail.includes("do not settle the exact unlock trigger") ||
   !daliAteRouteSection?.sourceIds.includes("rpgclassics-dali-walkthrough") ||
   !daliAteRouteSection.sourceIds.includes("arrpeegeez-dali-walkthrough") ||
   !daliAteRouteSection.sourceIds.includes("steam-community-ate-guide") ||
+  !daliAteRouteSection.sourceIds.includes("ffuniverse-ff9-guide") ||
+  !daliAteWindmillCheckStep?.text.includes("Enter the Windmill and check for the ATE there before speaking to Vivi") ||
+  !daliAteRouteStep?.detail.includes("does not establish the game's unlock flag") ||
   rpgClassicsDaliSource?.url !== "https://shrines.rpgclassics.com/psx/ffix/dali.shtml" ||
   arrPeeGeeZDaliSource?.url !== "https://www.arrpeegeez.com/2016/04/final-fantasy-ix-walkthrough-part-four.html" ||
   !rpgClassicsDaliSource?.notes.includes("not treated as the game's exact unlock condition") ||
@@ -636,6 +646,7 @@ if (
   !gamerGuidesDaliSource.notes.includes("enter and leave a building to make the prompt appear") ||
   !daliDaggerTriesHarderEvent.trigger.includes("Gamer Guides says that after speaking with Vivi the ATE may already have appeared or may appear then") ||
   !steamAteGuideDaliSource?.notes.includes("three possible trigger routes") ||
+  !ffuniverseDaliSource?.notes.includes("Its Swedish Disc I Dali route says that after Cat's Eye Dagger Tries Harder appears when entering the Windmill") ||
   !steamAteGuideDaliSource.notes.includes("explore enough areas") ||
   !daliAteRouteStep?.text.includes("Steam ATE guide also reports area-transition and Inn-window trigger routes") ||
   !daliAteRouteStep.detail.includes("does not verify one game-state condition") ||
