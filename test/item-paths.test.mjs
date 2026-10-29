@@ -5602,3 +5602,39 @@ test("Rod links Garnet's starting copy, shop and chest sources, Coral Ring synth
     assert.ok(path.sourceIds.every((sourceId) => sources.some((source) => source.id === sourceId)));
   }
 });
+
+test("Cour89's Daguerreo tables add modern-guide counterevidence without resolving Disc IV Tiger Fangs stock", () => {
+  const source = sources.find((entry) => entry.id === "cour89-daguerreo-shops");
+  const item = gameItems.find((entry) => entry.id === "game-item.tiger-fangs");
+  const disc3Path = itemAcquisitionPaths.find((entry) => entry.id === "item-path.disc-3-stock.daguerreo.tiger-fangs");
+  const disc4Path = itemAcquisitionPaths.find((entry) => entry.id === "item-path.disc-4.return-to-gaia.tiger-fangs-daguerreo-candidate");
+  const shopObjective = objectives.find((entry) => entry.id === "disc-4.return-to-gaia.updated-shops");
+  const finalStockObjective = objectives.find((entry) => entry.id === "disc-3.preparing-to-leave.final-stock-ability-review");
+  const deathguiseWarning = missables.find((entry) => entry.id === "missable.disc-4.memoria.deathguise-steals");
+  const finalStockWarning = missables.find((entry) => entry.id === "missable.disc-3.preparing-to-leave.final-stock-ability-review");
+  const gaiaChapter = walkthroughChapters.find((entry) => entry.areaId === "disc-4.return-to-gaia");
+  const shopSection = gaiaChapter?.sections.find((entry) => entry.steps.some((step) => step.id === "gaia-return-shop-stock"));
+  const shopStep = shopSection?.steps.find((entry) => entry.id === "gaia-return-shop-stock");
+
+  assert.equal(source?.url, "https://cour89.com/ff9/shops/daguerreo.php");
+  assert.match(source?.notes ?? "", /Disc III.*13,500 Gil.*Disc IV.*omits Tiger Fangs/);
+  assert.match(source?.notes ?? "", /PS4, Switch, Xbox One, Steam, iOS, and Android/);
+  assert.match(source?.notes ?? "", /does not compare behavior by release or build/);
+  assert.match(source?.notes ?? "", /not proof that the item is unavailable in game/);
+  assert.equal(disc3Path?.availability, "limited-window");
+  assert.equal(disc3Path?.cost?.amount, 13500);
+  assert.ok(disc3Path?.sourceIds.includes("cour89-daguerreo-shops"));
+  assert.equal(disc4Path?.availability, "window-unverified");
+  assert.ok(disc4Path?.sourceIds.includes("cavesofnarshe-ff9-disc-4-map"));
+  assert.ok(disc4Path?.sourceIds.includes("cour89-daguerreo-shops"));
+  assert.match(disc4Path?.conditions ?? "", /Cour89's Disc III table lists the item at 13,500 Gil, then its Disc IV table lists changed stock without Tiger Fangs/);
+  assert.ok(item?.sourceIds.includes("cour89-daguerreo-shops"));
+  assert.ok(shopObjective?.sourceIds.includes("cour89-daguerreo-shops"));
+  assert.ok(finalStockObjective?.sourceIds.includes("cour89-daguerreo-shops"));
+  assert.ok(finalStockWarning?.sourceIds.includes("cour89-daguerreo-shops"));
+  assert.match(finalStockWarning?.consequence ?? "", /Cour89 lists Tiger Fangs in its Disc III table but omits it from the changed Disc IV table/);
+  assert.match(finalStockWarning?.nextAvailability ?? "", /Cour89's Disc III\/IV tables list and omit it respectively/);
+  assert.ok(deathguiseWarning?.sourceIds.includes("cour89-daguerreo-shops"));
+  assert.match(shopStep?.detail ?? "", /Cour89 lists it for 13,500 on Disc III but omits it from its changed Disc IV table/);
+  assert.match(shopStep?.detail ?? "", /without verifying stock separately by build/);
+});

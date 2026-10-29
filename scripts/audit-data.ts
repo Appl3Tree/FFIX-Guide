@@ -3027,6 +3027,7 @@ const tigerFangsShopPath = itemAcquisitionPaths.find((path) => path.id === "item
 const tigerFangsDisc4CandidatePath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.tiger-fangs-daguerreo-candidate");
 const ffwikiTigerFangsSource = sources.find((source) => source.id === "ffwiki-tiger-fangs");
 const jinsokuTigerFangsSource = sources.find((source) => source.id === "jinsoku-limited-items");
+const cour89DaguerreoShopsSource = sources.find((source) => source.id === "cour89-daguerreo-shops");
 const tigerFangsItem = gameItems.find((item) => item.id === "game-item.tiger-fangs");
 const tigerFangsAbilityClaims = equipmentAbilityClaims.filter((claim) => claim.itemId === "game-item.tiger-fangs");
 const hadesElixirDropPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.memoria.hades-elixir-drop");
@@ -3041,7 +3042,9 @@ if (!deathguiseWarning?.classification.includes("missable-opportunity") ||
   !deathguiseWarning.nextAvailability?.includes("Treno on Disc IV for 4,000 Gil") ||
   !deathguiseWarning.nextAvailability.includes("only if both materials remain") ||
   !deathguiseWarning.nextAvailability.includes("Caves of Narshe lists a Disc IV Daguerreo Tiger Fangs purchase") ||
-  !deathguiseWarning.nextAvailability.includes("Final Fantasy Wiki and Jinsoku support a Disc III limited purchase") ||
+  !deathguiseWarning.nextAvailability.includes("Final Fantasy Wiki and Jinsoku support the Disc III limited purchase") ||
+  !deathguiseWarning.nextAvailability.includes("Cour89's Disc III/IV tables list and omit it respectively") ||
+  !deathguiseWarning.nextAvailability.includes("does not verify stock separately by build") ||
   !deathguiseWarning.nextAvailability.includes("retain the Disc III copy if Duel Claws matters") ||
   !deathguiseWarning.sourceIds.includes("ffwiki-tiger-fangs") ||
   !deathguiseWarning.sourceIds.includes("jinsoku-limited-items") ||
@@ -3051,11 +3054,16 @@ if (!deathguiseWarning?.classification.includes("missable-opportunity") ||
   !jinsokuTigerFangsSource?.url.endsWith("/ff9/item/warning_item.html") ||
   !jinsokuTigerFangsSource.notes.includes("does not give a price, identify a game build") ||
   !jinsokuTigerFangsSource.notes.includes("without resolving Caves of Narshe's conflicting Disc IV map listing") ||
-  !["cavesofnarshe-ff9-disc-4-map", "gamefaqs-shops-71891", "rpgclassics-shops"].every((sourceId) => deathguiseWarning.sourceIds.includes(sourceId)) ||
+  !cour89DaguerreoShopsSource?.url.endsWith("/ff9/shops/daguerreo.php") ||
+  !cour89DaguerreoShopsSource.notes.includes("Disc III Daguerreo weapon table lists Tiger Fangs for 13,500 Gil") ||
+  !cour89DaguerreoShopsSource.notes.includes("Disc IV table lists the changed weapon stock but omits Tiger Fangs") ||
+  !cour89DaguerreoShopsSource.notes.includes("does not compare behavior by release or build") ||
+  !cour89DaguerreoShopsSource.notes.includes("not proof that the item is unavailable in game") ||
+  !["cavesofnarshe-ff9-disc-4-map", "cour89-daguerreo-shops", "gamefaqs-shops-71891", "rpgclassics-shops"].every((sourceId) => deathguiseWarning.sourceIds.includes(sourceId)) ||
   !deathguiseStealObjective ||
-  !["gamefaqs-shops-71891", "gamefaqs-chocobo-hot-cold-71891", "rpgclassics-synthesis", "rpgclassics-addons", "cavesofnarshe-ff9-disc-4-map", "rpgclassics-shops", "ffwiki-tiger-fangs", "jinsoku-limited-items"].every((sourceId) => deathguiseStealObjective.sourceIds.includes(sourceId)) ||
+  !["gamefaqs-shops-71891", "gamefaqs-chocobo-hot-cold-71891", "rpgclassics-synthesis", "rpgclassics-addons", "cavesofnarshe-ff9-disc-4-map", "cour89-daguerreo-shops", "rpgclassics-shops", "ffwiki-tiger-fangs", "jinsoku-limited-items"].every((sourceId) => deathguiseStealObjective.sourceIds.includes(sourceId)) ||
   !updatedShopsObjective ||
-  !["gamefaqs-shops-71891", "rpgclassics-shops", "cavesofnarshe-ff9-disc-4-map", "jinsoku-limited-items"].every((sourceId) => updatedShopsObjective.sourceIds.includes(sourceId)) ||
+  !["gamefaqs-shops-71891", "rpgclassics-shops", "cavesofnarshe-ff9-disc-4-map", "cour89-daguerreo-shops", "jinsoku-limited-items"].every((sourceId) => updatedShopsObjective.sourceIds.includes(sourceId)) ||
   !updatedShopsObjective.sourceIds.includes("ffwiki-tiger-fangs") ||
   !blackBeltRecipe || blackBeltRecipe.resultItemId !== "game-item.black-belt" ||
   blackBeltRecipe.cost.amount !== 4000 || blackBeltRecipe.shopId !== "treno.synthesis-shop.disc-3-4" ||
@@ -3081,18 +3089,22 @@ if (!deathguiseWarning?.classification.includes("missable-opportunity") ||
   !tigerFangsShopPath?.walkthroughObjectiveIds?.includes("disc-4.memoria.deathguise-steals") ||
   !tigerFangsShopPath.sourceIds.includes("ffwiki-tiger-fangs") ||
   !tigerFangsShopPath.sourceIds.includes("jinsoku-limited-items") ||
+  !tigerFangsShopPath.sourceIds.includes("cour89-daguerreo-shops") ||
   !tigerFangsShopPath.sourceIds.includes("drslice-daguerreo-armory") ||
   !tigerFangsShopPath.conditions.includes("DrSlice independently lists the 13,500-Gil item in Daguerreo's Disk 3 inventory") ||
   !tigerFangsDisc4CandidatePath || tigerFangsDisc4CandidatePath.itemId !== "game-item.tiger-fangs" ||
   tigerFangsDisc4CandidatePath.chapterId !== "disc-4.return-to-gaia" || tigerFangsDisc4CandidatePath.method !== "shop" ||
   tigerFangsDisc4CandidatePath.availability !== "window-unverified" || tigerFangsDisc4CandidatePath.cost?.amount !== 13500 ||
   !tigerFangsDisc4CandidatePath.sourceIds.includes("cavesofnarshe-ff9-disc-4-map") ||
+  !tigerFangsDisc4CandidatePath.sourceIds.includes("cour89-daguerreo-shops") ||
   !tigerFangsDisc4CandidatePath.sourceIds.includes("gamefaqs-shops-71891") ||
   !tigerFangsDisc4CandidatePath.sourceIds.includes("rpgclassics-shops") ||
   !tigerFangsDisc4CandidatePath.sourceIds.includes("ffwiki-tiger-fangs") ||
   !tigerFangsDisc4CandidatePath.sourceIds.includes("jinsoku-limited-items") ||
   !tigerFangsDisc4CandidatePath.sourceIds.includes("drslice-daguerreo-armory") ||
   !tigerFangsDisc4CandidatePath.conditions.includes("DrSlice lists a 13,500-Gil Tiger Fangs in Daguerreo's Disk 3 inventory") ||
+  !tigerFangsDisc4CandidatePath.conditions.includes("Cour89's Disc III table lists the item at 13,500 Gil, then its Disc IV table lists changed stock without Tiger Fangs") ||
+  !tigerFangsDisc4CandidatePath.conditions.includes("does not verify this stock behavior by release/build") ||
   !tigerFangsDisc4CandidatePath.conditions.includes("does not establish Disc IV stock") ||
   !tigerFangsDisc4CandidatePath.walkthroughObjectiveIds?.includes("disc-4.return-to-gaia.updated-shops") ||
   !tigerFangsDisc4CandidatePath.walkthroughObjectiveIds.includes("disc-4.memoria.deathguise-steals") ||
@@ -3100,9 +3112,10 @@ if (!deathguiseWarning?.classification.includes("missable-opportunity") ||
   !necronElixirStealPath?.walkthroughObjectiveIds?.includes("disc-4.memoria.deathguise-steals") ||
   !deathguiseWalkthroughStep?.detail?.includes("Hades's drop table") ||
   !deathguiseWalkthroughStep.detail.includes("8,100 Gil total") ||
-  !deathguiseWalkthroughStep.detail.includes("Caves of Narshe lists a Disc IV purchase while GameFAQs/RPGClassics omit it") ||
+  !deathguiseWalkthroughStep.detail.includes("Caves of Narshe lists a Disc IV purchase, while Cour89 lists it only in its Disc III table and omits it from its changed Disc IV table") ||
   !deathguiseWalkthroughStep.detail.includes("Final Fantasy Wiki's indexed item page describes the 13,500-Gil Daguerreo Tiger Fangs purchase as missable before Shimmering Island") ||
   !deathguiseWalkthroughStep.detail.includes("Jinsoku's Japanese limited-item list independently places it at Daguerreo on Disc III") ||
+  !deathguiseWalkthroughSection?.sourceIds.includes("cour89-daguerreo-shops") ||
   !deathguiseWalkthroughSection?.sourceIds.includes("jinsoku-limited-items") ||
   !deathguiseWalkthroughStep.detail.includes("retain the Disc III copy if Duel Claws matters until confirmed")) {
   errors.push("Deathguise's one-time steals must distinguish item-type recovery, source-linked Disc IV Black Belt synthesis, and the conditional Duel Claws ingredient route, including the disputed Tiger Fangs Disc IV candidate.");
@@ -10156,11 +10169,17 @@ if (
   !finalStockAbilityWarning.note.includes("post-transition and version-specific ability-source audit remains partial") ||
   !finalStockAbilityWarning.note.includes("Final Fantasy Wiki's indexed entry lists Revive/Counter and calls the pre-Shimmering Island purchase missable") ||
   !finalStockAbilityWarning.note.includes("Jinsoku independently lists the Disc III Daguerreo seller under limited items") ||
+  !finalStockAbilityWarning.consequence.includes("Cour89 lists Tiger Fangs in its Disc III table but omits it from the changed Disc IV table") ||
+  !finalStockAbilityWarning.nextAvailability.includes("Cour89's Disc III/IV tables list and omit it respectively") ||
+  !finalStockAbilityWarning.nextAvailability.includes("without verifying stock separately by build") ||
+  !finalStockAbilityWarning.note.includes("compatibility banner is not per-build stock verification") ||
+  !finalStockAbilityWarning.sourceIds.includes("cour89-daguerreo-shops") ||
   !finalStockAbilityWarning.sourceIds.includes(finalStockTigerFangsSource) ||
   !finalStockAbilityWarning.sourceIds.includes(finalStockTigerFangsWindowSource) ||
   !finalStockAbilitySources.every((sourceId) => finalStockAbilityWarning.sourceIds.includes(sourceId)) ||
   !finalStockAbilityObjective || !finalStockAbilityObjective.sourceIds.includes(finalStockTigerFangsSource) ||
   !finalStockAbilityObjective.sourceIds.includes(finalStockTigerFangsWindowSource) ||
+  !finalStockAbilityObjective.sourceIds.includes("cour89-daguerreo-shops") ||
   !finalStockAbilitySources.every((sourceId) => finalStockAbilityObjective.sourceIds.includes(sourceId)) ||
   finalStockAbilityItems.some((item) => !item || !finalStockAbilitySources.every((sourceId) => item.sourceIds.includes(sourceId))) ||
   !tigerFangsItem?.sourceIds.includes(finalStockTigerFangsSource) ||
@@ -11583,10 +11602,13 @@ if (!powerBeltTrenoWarning?.classification.includes("conditional") ||
   errors.push("Power Belt recovery must retain its source-linked Disc IV recipe and the Chain Mail inventory condition.");
 }
 if (!gaiaShopWalkthroughStep?.detail?.includes("Caves of Narshe's Disc IV map lists Tiger Fangs at Daguerreo for 13,500 Gil") ||
-  !gaiaShopWalkthroughStep.detail.includes("GameFAQs and RPGClassics omit it from their Disc IV shop tables") ||
-  !gaiaShopWalkthroughStep.detail.includes("Final Fantasy Wiki's indexed item page says the 13,500-Gil Daguerreo purchase ends before Shimmering Island") ||
+  !gaiaShopWalkthroughStep.detail.includes("Cour89 lists it for 13,500 on Disc III but omits it from its changed Disc IV table") ||
+  !gaiaShopWalkthroughStep.detail.includes("compatibility banner names modern releases without verifying stock separately by build") ||
+  !gaiaShopWalkthroughStep.detail.includes("GameFAQs/RPGClassics also omit it from their Disc IV shop tables") ||
+  !gaiaShopWalkthroughSection?.sourceIds.includes("cour89-daguerreo-shops") ||
+  !gaiaShopWalkthroughStep.detail.includes("Final Fantasy Wiki's indexed item page says the purchase ends before Shimmering Island") ||
   !gaiaShopWalkthroughSection?.sourceIds.includes("ffwiki-tiger-fangs") ||
-  !gaiaShopWalkthroughStep.detail.includes("inspect the displayed stock and price before relying on it")) {
+  !gaiaShopWalkthroughStep.detail.includes("Inspect the displayed stock and price before relying on the candidate")) {
   errors.push("The Disc IV return walkthrough must present Tiger Fangs as an unverified stock candidate with the opposing shop-table evidence.");
 }
 if (!tiamatGrandHelmWarning?.nextAvailability?.includes("retained Chain Mail") ||
