@@ -56,6 +56,27 @@ export function createDefaultLibrary(now = Date.now()): ProgressLibrary {
   return { schemaVersion: LIBRARY_SCHEMA_VERSION, deviceId, profiles: [profile], selectedProfileId: profile.id };
 }
 
+export function renameProfile(library: ProgressLibrary, profileId: string, name: string, now = Date.now()): ProgressLibrary {
+  const normalizedName = name.trim().slice(0, 40);
+  if (!normalizedName || !library.profiles.some((profile) => profile.id === profileId)) return library;
+  return {
+    ...library,
+    profiles: library.profiles.map((profile) => profile.id === profileId
+      ? { ...profile, name: normalizedName, updatedAt: now }
+      : profile),
+  };
+}
+
+export function deleteProfile(library: ProgressLibrary, profileId: string): ProgressLibrary {
+  if (library.profiles.length <= 1 || !library.profiles.some((profile) => profile.id === profileId)) return library;
+  const deletedIndex = library.profiles.findIndex((profile) => profile.id === profileId);
+  const profiles = library.profiles.filter((profile) => profile.id !== profileId);
+  const selectedProfileId = profiles.some((profile) => profile.id === library.selectedProfileId)
+    ? library.selectedProfileId
+    : profiles[Math.min(deletedIndex, profiles.length - 1)].id;
+  return { ...library, profiles, selectedProfileId };
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }

@@ -1,10 +1,44 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createDefaultLibrary, mergeMarks, normalizeLibrary, setMark, setWarningAcknowledgement } from "../src/domain/progress.ts";
+import { createDefaultLibrary, deleteProfile, mergeMarks, normalizeLibrary, renameProfile, setMark, setWarningAcknowledgement } from "../src/domain/progress.ts";
 import { formatClock, parseClock } from "../src/data/excalibur2.ts";
 
 test("the initial profile has a stable ID independent of list position", () => {
   assert.equal(createDefaultLibrary(10).profiles[0].id, "profile.default");
+});
+
+test("renaming a playthrough preserves its progress and trims the name", () => {
+  const library = createDefaultLibrary(10);
+  const markedProfile = setMark(library.profiles[0], "story.alexandria", true, library.deviceId, 11);
+  const renamed = renameProfile({ ...library, profiles: [markedProfile] }, markedProfile.id, "  Reunion run  ", 12);
+  assert.equal(renamed.profiles[0].name, "Reunion run");
+  assert.equal(renamed.profiles[0].updatedAt, 12);
+  assert.equal(renamed.profiles[0].marks["story.alexandria"].complete, true);
+  assert.equal(renamed.profiles[0].id, markedProfile.id);
+});
+
+test("renaming rejects blank or missing profiles and caps profile names", () => {
+  const library = createDefaultLibrary(10);
+  assert.equal(renameProfile(library, library.profiles[0].id, "  "), library);
+  assert.equal(renameProfile(library, "missing", "Other"), library);
+  const renamed = renameProfile(library, library.profiles[0].id, "x".repeat(45), 12);
+  assert.equal(renamed.profiles[0].name, "x".repeat(40));
+});
+
+test("deleting the active profile selects its next neighbor and preserves other profiles", () => {
+  const library = createDefaultLibrary(10);
+  const second = { ...library.profiles[0], id: "profile.second", name: "Second playthrough" };
+  const third = { ...library.profiles[0], id: "profile.third", name: "Third playthrough" };
+  const withProfiles = { ...library, profiles: [library.profiles[0], second, third], selectedProfileId: second.id };
+  const deleted = deleteProfile(withProfiles, second.id);
+  assert.deepEqual(deleted.profiles.map((profile) => profile.id), [library.profiles[0].id, third.id]);
+  assert.equal(deleted.selectedProfileId, third.id);
+});
+
+test("deleting the last profile or an unknown profile is a no-op", () => {
+  const library = createDefaultLibrary(10);
+  assert.equal(deleteProfile(library, library.profiles[0].id), library);
+  assert.equal(deleteProfile(library, "missing"), library);
 });
 
 test("normalization preserves valid marks and ignores malformed profiles", () => {

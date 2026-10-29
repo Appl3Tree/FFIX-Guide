@@ -65,6 +65,8 @@ import {
   normalizeLibrary,
   readLibrary,
   STORAGE_KEY,
+  deleteProfile,
+  renameProfile,
   setMark,
   setWarningAcknowledgement,
   toggleMark,
@@ -427,6 +429,29 @@ function App() {
     setProfileMessage(`Created “${nextProfile.name}”.`);
   };
 
+  const renameActiveProfile = (name: string) => {
+    const nextLibrary = renameProfile(library, activeProfile.id, name);
+    if (nextLibrary === library) {
+      setProfileMessage("Enter a profile name of 1–40 characters.");
+      return;
+    }
+    setLibrary(nextLibrary);
+    setProfileMessage(`Renamed profile to “${name.trim().slice(0, 40)}”.`);
+  };
+
+  const deleteActiveProfile = () => {
+    if (library.profiles.length <= 1) {
+      setProfileMessage("At least one playthrough profile must remain.");
+      return;
+    }
+    const confirmed = window.confirm(`Delete “${activeProfile.name}” and all progress saved in that profile? This cannot be undone.`);
+    if (!confirmed) return;
+    const nextLibrary = deleteProfile(library, activeProfile.id);
+    if (nextLibrary === library) return;
+    setLibrary(nextLibrary);
+    setProfileMessage(`Deleted “${activeProfile.name}”.`);
+  };
+
   const toggleObjective = (id: string) => {
     const groupedEvents = activeTimeEvents.filter((event) => event.groupObjectiveId === id);
     const event = activeTimeEvents.find((item) => item.objectiveId === id);
@@ -574,6 +599,8 @@ function App() {
             onNameChange={setProfileName}
             onProfileChange={(selectedProfileId) => setLibrary((current) => ({ ...current, selectedProfileId }))}
             onAddProfile={addProfile}
+            onRenameProfile={renameActiveProfile}
+            onDeleteProfile={deleteActiveProfile}
             onGoalChange={updateGoal}
             onRouteChange={(route) => updateProfile({ route })}
             onPlatformChange={(platform) => updateProfile({ platform })}
@@ -732,6 +759,8 @@ function Overview({
   onNameChange,
   onProfileChange,
   onAddProfile,
+  onRenameProfile,
+  onDeleteProfile,
   onGoalChange,
   onRouteChange,
   onPlatformChange,
@@ -753,6 +782,8 @@ function Overview({
   onNameChange: (value: string) => void;
   onProfileChange: (id: string) => void;
   onAddProfile: () => void;
+  onRenameProfile: (name: string) => void;
+  onDeleteProfile: () => void;
   onGoalChange: (goal: GoalProfile) => void;
   onRouteChange: (route: RouteChoice) => void;
   onPlatformChange: (platform: PlatformChoice) => void;
@@ -773,10 +804,15 @@ function Overview({
   const nextMissableAcknowledged = nextMissable ? warningIsAcknowledged(nextMissable, profile) : false;
   const nextMissableState = nextMissable ? missableProgressState(nextMissable, profile) : null;
   const [clockInput, setClockInput] = useState(profile.playtimeSeconds === null ? "" : formatClock(profile.playtimeSeconds));
+  const [profileNameDraft, setProfileNameDraft] = useState(profile.name);
 
   useEffect(() => {
     setClockInput(profile.playtimeSeconds === null ? "" : formatClock(profile.playtimeSeconds));
   }, [profile.playtimeSeconds]);
+
+  useEffect(() => {
+    setProfileNameDraft(profile.name);
+  }, [profile.id, profile.name]);
   return (
     <>
       <div className="page-heading page-heading-spread">
@@ -904,6 +940,15 @@ function Overview({
       <section className="profile-tools" aria-labelledby="profiles-title">
         <div className="profile-tools-copy"><div className="eyebrow">PLAYTHROUGH PROFILES</div><h2 id="profiles-title">Keep separate saves apart.</h2><p>{profileCount} profile{profileCount === 1 ? "" : "s"} on this device. Sign in from the header to sync across devices when Firebase is configured.</p></div>
         <div className="profile-tools-actions">
+          <div className="profile-maintenance">
+            <form className="rename-profile-form" onSubmit={(event) => { event.preventDefault(); onRenameProfile(profileNameDraft); }}>
+              <label className="sr-only" htmlFor="active-profile-name">Active profile name</label>
+              <input id="active-profile-name" aria-label="Active profile name" value={profileNameDraft} onChange={(event) => setProfileNameDraft(event.target.value)} maxLength={40} />
+              <button type="submit" aria-label="Rename active profile" disabled={!profileNameDraft.trim() || profileNameDraft.trim() === profile.name}>Rename</button>
+            </form>
+            <button className="delete-profile-button" type="button" onClick={onDeleteProfile} disabled={profileCount <= 1}>Delete profile</button>
+          </div>
+          {profileCount <= 1 && <small className="profile-retention-note">At least one profile must remain.</small>}
           <form className="new-profile-form" onSubmit={(event) => { event.preventDefault(); onAddProfile(); }}>
             <label className="sr-only" htmlFor="new-profile-name">New playthrough name</label>
             <input id="new-profile-name" value={profileName} onChange={(event) => onNameChange(event.target.value)} placeholder="Name a new playthrough" maxLength={40} />
