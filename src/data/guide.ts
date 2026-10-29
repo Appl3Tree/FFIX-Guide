@@ -2993,7 +2993,7 @@ export const sources = [
     publisher: "GameFAQs",
     url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/treno-auction-house",
     accessed: "2026-10-25",
-    notes: "Item-pool cross-check for Treno's auction, including Fairy Earrings (first available Disc II, repeatable, no special condition), Pearl Rouge (first available Disc II, repeatable, no special condition, approximately 17,100 Gil), the once-only Disc IV Ribbon offer, and Dark Matter's Odin summon. Auction prices vary with bidding, so the walkthrough does not store Pearl Rouge's approximate price as a fixed Gil cost.",
+    notes: "Item-pool cross-check for Treno's auction, including Magician Robe (Disc II, repeatable, approximately 7,700 Gil), Fairy Earrings (Disc II, repeatable), Pearl Rouge (Disc II, repeatable, approximately 17,100 Gil), Promist Ring (after the Card Tournament, repeatable only when none are in inventory), Thief Gloves (after the Card Tournament, once only), the once-only Disc IV Ribbon offer, and Dark Matter's Odin summon. Auction prices vary with bidding, so the walkthrough does not store estimates as fixed Gil costs.",
   },
   {
     id: "jegged-treno-auction",
@@ -4884,9 +4884,9 @@ const objectiveRecords: GameObjective[] = [
   },
   {
     id: "disc-2.treno.fairy-earrings-auction",
-    title: "Review the repeatable Fairy Earrings auction offer after the party reunites",
+    title: "Review the repeatable Fairy Earrings and Magician Robe auction offers",
     category: "collection",
-    sourceIds: ["gamefaqs-treno-71891", "gamefaqs-treno-auction-71891", "gamefaqs-items-71891"],
+    sourceIds: ["gamefaqs-treno-71891", "gamefaqs-treno-auction-71891", "gamefaqs-items-71891", "jegged-treno-auction"],
     chapterIds: ["disc-2.treno"],
     profileIds: ["comprehensive", "custom"],
     verification: "partial",

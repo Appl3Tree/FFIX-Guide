@@ -1753,8 +1753,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "treno-fairy-earrings-auction",
             kind: "optional",
-            text: "After the party reunites, return to the Auction House before leaving Treno and check its Disc II offers. Fairy Earrings and Madain's Ring are repeatable options; Reflect Ring is a one-time listing if it fits your goal. If you pass on Reflect Ring, Black Mage Village or later shops can synthesize it, and Hades carries a separate steal.",
-            detail: "GameFAQs lists Reflect Ring as a non-repeatable Disc II offer at an estimated 15,000 Gil, while Madain's Ring is repeatable at an estimated 8,700 Gil. These are source estimates, not fixed auction prices. Jegged also marks Reflect Ring as obtainable only once at the auction. Missing that listing does not remove Reflect Ring from item-type recovery; Fairy Earrings remains obtainable from Fossil Roo, later auction offers, and synthesis.",
+            text: "After the party reunites, return to the Auction House before leaving Treno and check its Disc II offers. Fairy Earrings, Madain's Ring, and Magician Robe are repeatable options; Reflect Ring is a one-time listing if it fits your goal. If you pass on Reflect Ring, Black Mage Village or later shops can synthesize it, and Hades carries a separate steal.",
+            detail: "GameFAQs lists Magician Robe as a repeatable offer from Disc II at an estimated 7,700 Gil, so it can be deferred to Chocograph #10 or later synthesis if the bid is too high. The estimate is not a fixed auction price. GameFAQs lists Reflect Ring as a non-repeatable Disc II offer at an estimated 15,000 Gil, while Madain's Ring is repeatable at an estimated 8,700 Gil. Jegged also marks Reflect Ring as obtainable only once at the auction. Missing that listing does not remove Reflect Ring from item-type recovery; Fairy Earrings remains obtainable from Fossil Roo, later auction offers, and synthesis.",
             objectiveIds: ["disc-2.treno.fairy-earrings-auction", "disc-2.reflect-ring", "disc-2.madain-ring"],
           },
           {
