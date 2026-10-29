@@ -3013,6 +3013,24 @@ if (!iifaTreePreparation || iifaTreePreparation.suggestedLevelRange !== undefine
   errors.push("The Iifa Tree return checkpoint must preserve its source-backed party/status guidance, uncertain Mistodon repeat behavior, and separate Excalibur II plan.");
 }
 
+const alexandriaRescuePreparationSection = walkthroughChapters
+  .find((chapter) => chapter.areaId === "disc-2.return-to-alexandria")
+  ?.sections.find((section) => section.id === "return-alexandria-cage-and-timer");
+const alexandriaRescuePreparation = alexandriaRescuePreparationSection?.preparationGuidance;
+if (!alexandriaRescuePreparation || alexandriaRescuePreparation.suggestedLevelRange !== undefined ||
+  !alexandriaRescuePreparation.levelRationale.includes("no normal-party numeric level target") ||
+  !alexandriaRescuePreparation.levelRationale.includes("enemy stats") ||
+  !alexandriaRescuePreparation.difficultyAssessment?.includes("subjective and battle-specific") ||
+  !alexandriaRescuePreparation.optionalGrinding.includes("before the rescue clock starts") ||
+  !alexandriaRescuePreparation.optionalGrinding.includes("D2-07/D2-08 time targets") ||
+  !alexandriaRescuePreparation.optionalGrinding.includes("zero-random-encounter budget") ||
+  !alexandriaRescuePreparation.setupAdvice.includes("30:00 rescue timer") ||
+  !alexandriaRescuePreparation.setupAdvice.includes("whichever clown just received power") ||
+  !alexandriaRescuePreparation.setupAdvice.includes("Freya's Add-on") ||
+  !["gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamefaqs-boss-guide-31490", "gamefaqs-perfect-game-41181"].every((sourceId) => alexandriaRescuePreparation.sourceIds.includes(sourceId))) {
+  errors.push("The Alexandria rescue checkpoint must distinguish optional pre-timer grinding from timed and Excalibur II guidance while preserving the sourced party and boss setup.");
+}
+
 for (const area of guideAreas) {
   if (area.state !== "planned" && !walkthroughAreaIds.has(area.id)) {
     errors.push(`Area ${area.id} has a non-planned coverage state but no walkthrough content.`);

@@ -129,6 +129,26 @@ test("the Iifa Tree return checkpoint preserves party setup and disputed Mistodo
   assert.ok(guidance.sourceIds.every((sourceId) => section.sourceIds.includes(sourceId)));
 });
 
+test("Alexandria's rescue preparation separates optional pre-timer leveling from timed routes", () => {
+  const section = walkthroughChapters
+    .find((chapter) => chapter.areaId === "disc-2.return-to-alexandria")
+    ?.sections.find((entry) => entry.id === "return-alexandria-cage-and-timer");
+  const guidance = section?.preparationGuidance;
+
+  assert.ok(guidance);
+  assert.equal(guidance.suggestedLevelRange, undefined);
+  assert.equal(guidance.confidence, "partial");
+  assert.match(guidance.levelRationale, /no normal-party numeric level target.*enemy stats/i);
+  assert.match(guidance.difficultyAssessment, /subjective and battle-specific/i);
+  assert.match(guidance.optionalGrinding, /optional Steiner leveling.*before the rescue clock starts/i);
+  assert.match(guidance.optionalGrinding, /30:00 rescue clock runs through Zorn and Thorn/i);
+  assert.match(guidance.optionalGrinding, /D2-07\/D2-08 time targets and zero-random-encounter budget/i);
+  assert.match(guidance.setupAdvice, /30:00 rescue timer.*cast Slow.*whichever clown just received power/i);
+  assert.match(guidance.setupAdvice, /Freya's Add-on.*tenth turn/i);
+  assert.ok(guidance.sourceIds.includes("gamefaqs-perfect-game-41181"));
+  assert.ok(guidance.sourceIds.every((sourceId) => section.sourceIds.includes(sourceId)));
+});
+
 test("Pandemonium preparation covers the consecutive fixed party splits without inventing a level target", () => {
   const section = walkthroughChapters
     .find((chapter) => chapter.areaId === "disc-3.portal-to-another-world")

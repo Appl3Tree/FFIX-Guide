@@ -2087,7 +2087,15 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "return-alexandria-cage-and-timer",
         title: "Alexandria Castle — cage escape and timed route",
         summary: "Remove Marcus's useful equipment before he leaves, then follow the shortest route to Dagger.",
-        sourceIds: ["gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "gamefaqs-boss-guide-31490", "jegged-treasure-hunter", "gamefaqs-chocobo-hot-cold-ysf-9771"],
+        sourceIds: ["gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "gamefaqs-boss-guide-31490", "gamefaqs-perfect-game-41181", "jegged-treasure-hunter", "gamefaqs-chocobo-hot-cold-ysf-9771"],
+        preparationGuidance: {
+          levelRationale: "The reviewed route sources set no normal-party numeric level target; Zorn and Thorn's Level 16 and Beatrix's Level 19 are enemy stats, not party recommendations. The older Boss Guide's optional Steiner leveling loop does not establish a required level.",
+          difficultyAssessment: "The 2004 GameFAQs Boss Guide calls Zorn and Thorn Easy, but that label is subjective and battle-specific. The rescue sources give no shared difficulty rating; the countdown, Zorn and Thorn's lack of an active healer, and Beatrix's limited steal window drive preparation.",
+          optionalGrinding: "Jegged and the 2004 GameFAQs Boss Guide describe optional Steiner leveling against repeatedly appearing guards before the rescue clock starts; this is not a normal party-level recommendation. The 30:00 rescue clock runs through Zorn and Thorn, so do not grind after it starts. For the separate PlayStation Excalibur II perfect-game route, follow its D2-07/D2-08 time targets and zero-random-encounter budget rather than this optional leveling plan; postpone optional Tantarian to the later Disc III window.",
+          setupAdvice: "Before Marcus leaves, take his useful equipment and replace his weapon with a common Broadsword or Iron Sword; re-equip Steiner as needed. When Steiner rejoins Zidane, Vivi, and Freya, check all four before moving out under the 30:00 rescue timer. At Zorn and Thorn, cast Slow and have a physical attacker strike whichever clown just received power to interrupt its attack; prioritize Zidane's Uncommon Stardust Rod steal before ending the fight. After rescuing Dagger, strip Freya's Add-on before the third Beatrix battle. Use Slow and keep the party alive while Zidane attempts the three steals; the scripted battle ends when Beatrix reaches 0 HP or takes her tenth turn.",
+          confidence: "partial",
+          sourceIds: ["gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamefaqs-boss-guide-31490", "gamefaqs-perfect-game-41181"],
+        },
         steps: [
           {
             id: "return-alexandria-cage",
