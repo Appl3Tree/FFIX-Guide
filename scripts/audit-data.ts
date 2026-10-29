@@ -379,31 +379,35 @@ if (
   !trenoFirstSixCutoff.trigger.includes("underlying guide is not identified") ||
   trenoFirstSixCutoff.missableIds.length !== 1 ||
   trenoFirstSixCutoff.missableIds[0] !== trenoAteWarning?.id ||
-  !["gamefaqs-treno-71891", "gamefaqs-treno-79143", "ffextreme-treno", "jegged-treno", "gamerguides-treno", "elitegrindlab-treno", "trueachievements-treno-ate-walkthrough"].every((sourceId) => trenoFirstSixCutoff.sourceIds.includes(sourceId)) ||
+  !["gamefaqs-treno-71891", "gamefaqs-treno-79143", "ffextreme-treno", "jegged-treno", "gamerguides-treno", "elitegrindlab-treno", "trueachievements-treno-ate-walkthrough", "trophieshunter-movie-critic"].every((sourceId) => trenoFirstSixCutoff.sourceIds.includes(sourceId)) ||
   trenoFinalAteCutoff?.certainty !== "source-supported" ||
   !trenoFinalAteCutoff.trigger.includes("After Doctor Tot opens") ||
   !trenoFinalAteCutoff.trigger.includes("before continuing through Gargan Roo") ||
   !trenoFinalAteCutoff.trigger.includes("descending once, climbing back up") ||
   trenoFinalAteCutoff.missableIds.length !== 1 ||
   trenoFinalAteCutoff.missableIds[0] !== trenoAteWarning?.id ||
-  !["gamefaqs-treno-71891", "jegged-treno", "gamerguides-treno", "elitegrindlab-treno"].every((sourceId) => trenoFinalAteCutoff.sourceIds.includes(sourceId)) ||
+  !["gamefaqs-treno-71891", "jegged-treno", "gamerguides-treno", "elitegrindlab-treno", "trophieshunter-movie-critic"].every((sourceId) => trenoFinalAteCutoff.sourceIds.includes(sourceId)) ||
   !trenoAteWarning?.deadline.includes("first six") ||
   !trenoAteWarning.deadline.includes("before continuing through Gargan Roo") ||
   !trenoAteWarning.action.includes("Treno Tradition, Pursuit, Confusion, Ambition, Meeting Place, and Unexpected Visitor") ||
   !trenoAteWarning.action.includes("Crime and Punishment") ||
   !trenoAteWarning.note?.includes("GameFAQs 71891 exempts Unexpected Visitor and Crime and Punishment") ||
   !trenoAteWarning.note.includes("GameFAQs 79143 and FFExtreme report an early forced northward prompt") ||
+  !trenoAteWarning.note.includes("Trophies Hunter checklist repeats it") ||
+  !trenoAteWarning.note.includes("neither the mirror nor other inspected routes confirms that fallback") ||
   !trenoAteWarning.note.includes("underlying guide is not identified") ||
   !trenoAteWarning.recovery.includes("not verified rescue guarantees") ||
   !trenoAteWarning.recovery.includes("Jegged documents returning up the opened ladder") ||
   !trenoFirstSixStep?.detail.includes("GameFAQs 79143 and FFExtreme say Unexpected Visitor is forced") ||
+  !trenoFirstSixStep.detail.includes("one Trophies Hunter guide variant says it starts automatically") ||
+  !trenoFirstSixStep.detail.includes("no accessed route verifies that fallback") ||
   !trenoFirstSixStep.detail.includes("unnamed guide's additional tower-return fallback") ||
   trenoCrimeStep?.kind !== "cutoff" ||
   !trenoCrimeStep.text.includes("After Doctor Tot opens the hatch") ||
   !trenoCrimeStep.text.includes("If you have already descended") ||
   !trenoCrimeStep.detail.includes("before proceeding through the dungeon")
 ) {
-  errors.push("Treno's first-six ATE safe route, separately reported Unexpected Visitor fallbacks, and source-supported Crime and Punishment exit options must remain explicit.");
+  errors.push("Treno's first-six ATE route, conflicting Trophies Hunter guide variants, unverified tower-return fallback, and Crime and Punishment exit options must remain explicit.");
 }
 
 const aftermathSomethingWashedAshore = activeTimeEvents.find((event) => event.objectiveId === "ate.lindblum-something-washed-ashore");
