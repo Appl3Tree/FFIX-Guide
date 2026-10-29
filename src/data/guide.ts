@@ -3985,7 +3985,7 @@ export const sources = [
     publisher: "Final Fantasy Exodus",
     url: "https://www.ffexodus.com/ff9/synthesis.php",
     accessed: "2026-10-29",
-    notes: "Disc-by-disc synthesis tables list Cotton Robe from Wrist + Steepled Hat for 1,000 Gil in the Disc I Lindblum, Disc II Treno/Lindblum/Black Mage Village, and Disc III Alexandria/Treno/Lindblum/Alexandria-in-Ashes/Daguerreo inventories. Its Disc IV Black Cat table omits Cotton Robe while listing old and new stock, providing counterevidence to the unverified candidate but not direct menu verification.",
+    notes: "Disc-by-disc synthesis tables list the Disc II Black Cat recipes Butterfly Sword (300 Gil), The Ogre (700 Gil), Exploda (1,000 Gil), Rune Tooth (2,000 Gil), Barette (1,800 Gil), and Extension (3,500 Gil), with ingredients. GameFAQs Shops lists Rune Tooth at Black Cat for 1,000 Gil, so its cost remains source-conflicted. The tables also list Cotton Robe from Wrist + Steepled Hat for 1,000 Gil in the Disc I Lindblum, Disc II Treno/Lindblum/Black Mage Village, and Disc III Alexandria/Treno/Lindblum/Alexandria-in-Ashes/Daguerreo inventories. Its Disc IV Black Cat table omits Cotton Robe while listing old and new stock, providing counterevidence to the unverified candidate but not direct menu verification.",
   },
   {
     id: "elitegrindlab-synthesis",
