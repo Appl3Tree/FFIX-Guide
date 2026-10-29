@@ -4262,7 +4262,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "high-seas-lindblum-return",
         title: "Lindblum — collect the deferred Gil and shop stock",
         summary: "Return to the Theater District now that Give Me My Money has had its chance to trigger aboard the Blue Narciss.",
-        sourceIds: ["gamefaqs-on-the-high-seas-71891", "gamefaqs-the-aftermath-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "jegged-rackets", "jegged-blue-narciss"],
+        sourceIds: ["gamefaqs-on-the-high-seas-71891", "gamefaqs-the-aftermath-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "jegged-rackets", "jegged-blue-narciss"],
         steps: [
           {
             id: "high-seas-tantalus-gil",
@@ -4275,8 +4275,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "high-seas-lindblum-stock",
             kind: "optional",
             text: "Check the Lindblum Weapon Shop for the Magic Racket, Cypress Pile, Chimera Armlet, Dark Hat, Mantra Band, and Gold Helm. Revisit the Synthesis Shop for recipes or supplies you want before sailing again; it can repeat Madain's Ring and Reflect Ring if their ingredients and Gil are available.",
-            detail: "GameFAQs lists Magic Racket for 1,350 Gil in the Disc III–IV combined shop; Jegged also lists the Disc III Lindblum seller. Lindblum is the documented late recovery route if you skip the Oeilvert or Desert Palace Mogshops. Madain's Ring costs 3,000 Gil from Bone Wrist + Stardust Rod, and Reflect Ring costs 7,000 Gil from Anklet + Madain's Ring. Compare current gear before buying duplicates; Magic Racket's optional Need 3 and end-inventory #3 figures are targets, not story requirements.",
-            objectiveIds: ["disc-3.magic-racket", "disc-2.reflect-ring", "disc-2.madain-ring"],
+            detail: "GameFAQs Shops and RPGClassics list 25 recipes in Lindblum's later synthesis stock, including The Ogre, Exploda, Rune Tooth, Silk Robe, Magician Robe, Cachusha, Extension, Anklet, and Black Belt. Rune Tooth is cost-conflicted: GameFAQs Shops lists 1,000 Gil here, while RPGClassics lists 2,000; check the displayed price. The tables report availability, not verified stock for every modern build. GameFAQs lists Magic Racket for 1,350 Gil in the Disc III–IV combined shop; Jegged also lists the Disc III Lindblum seller. Lindblum is the documented late recovery route if you skip the Oeilvert or Desert Palace Mogshops. Madain's Ring costs 3,000 Gil from Bone Wrist + Stardust Rod, and Reflect Ring costs 7,000 Gil from Anklet + Madain's Ring. Compare current gear before buying duplicates; Magic Racket's optional Need 3 and end-inventory #3 figures are targets, not story requirements.",
+            objectiveIds: ["disc-3.magic-racket", "disc-3.on-the-high-seas.lindblum-synthesis", "disc-2.reflect-ring", "disc-2.madain-ring"],
           },
         ],
       },

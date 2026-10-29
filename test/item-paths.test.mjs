@@ -1221,8 +1221,9 @@ test("Rebirth Ring records its acquisition sources and synthesis ingredients", (
   assert.ok(diamondPaths.some((path) => path.id === "item-path.disc-3.aerial-exploration.diamond-sea-at-dusk"));
   assert.ok(diamondPaths.some((path) => path.id === "item-path.disc-3.aerial-exploration.diamond-friendly-garuda"));
   assert.ok(diamondPaths.some((path) => path.id === "item-path.disc-3.portal-to-another-world.stiltzkin-diamond"));
-  assert.equal(ankletPaths.length, 5);
+  assert.equal(ankletPaths.length, 6);
   assert.ok(ankletPaths.some((path) => path.id === "item-path.disc-3.desert-palace.anklet-fire-chamber"));
+  assert.ok(ankletPaths.some((path) => path.id === "item-path.disc-3.on-the-high-seas.anklet-lindblum-synthesis"));
   const hotAndColdAnklet = ankletPaths.find((path) => path.id === "item-path.disc-1.exploring-lindblum-kingdom.anklet-hot-cold");
   assert.equal(hotAndColdAnklet?.availability, "repeatable");
   assert.ok(hotAndColdAnklet?.conditions?.includes("16 digging points"));
@@ -1721,6 +1722,7 @@ test("Silk Robe has its frog reward, synthesis recovery, and sourced ingredients
     "item-path.disc-2.outer-continent.silk-robe-black-mage-village-synthesis",
     "item-path.disc-3.the-home-front.silk-robe-alexandria-synthesis",
     "item-path.disc-3.aerial-exploration.silk-robe-daguerreo-synthesis",
+    "item-path.disc-3.on-the-high-seas.silk-robe-lindblum-synthesis",
   ];
   const frogReward = silkRobePaths.find((path) => path.id === "item-path.disc-1.exploring-lindblum-kingdom.silk-robe-nine-frogs");
   const synthesisPaths = expectedSynthesisIds.map((id) => silkRobePaths.find((path) => path.id === id));
@@ -1729,7 +1731,7 @@ test("Silk Robe has its frog reward, synthesis recovery, and sourced ingredients
   const recipe = synthesisRecipes.find((entry) => entry.id === "synthesis-recipe.silk-robe");
 
   assert.equal(gameItems.find((item) => item.id === "game-item.silk-shirt")?.name, "Silk Shirt");
-  assert.equal(silkRobePaths.length, 7);
+  assert.equal(silkRobePaths.length, 8);
   assert.equal(frogReward?.method, "quest-reward");
   assert.equal(frogReward?.availability, "single-use");
   assert.match(frogReward?.conditions ?? "", /nine frogs/i);
@@ -5641,4 +5643,74 @@ test("Cour89's Daguerreo tables add modern-guide counterevidence without resolvi
   assert.ok(deathguiseWarning?.sourceIds.includes("cour89-daguerreo-shops"));
   assert.match(shopStep?.detail ?? "", /Cour89 lists it for 13,500 on Disc III but omits it from its changed Disc IV table/);
   assert.match(shopStep?.detail ?? "", /without verifying stock separately by build/);
+});
+
+test("later Lindblum synthesis paths crosswalk all 25 GameFAQs Shops and RPGClassics recipes", () => {
+  const shopId = "lindblum.synthesis-shop.disc-3-4";
+  const objectiveId = "disc-3.on-the-high-seas.lindblum-synthesis";
+  const expected = [
+    ["game-item.the-ogre", "synthesis-recipe.the-ogre", 700],
+    ["game-item.exploda", "synthesis-recipe.exploda", 1000],
+    ["game-item.rune-tooth", "synthesis-recipe.rune-tooth", 2000],
+    ["game-item.angel-bless", "synthesis-recipe.angel-bless", 9000],
+    ["game-item.cotton-robe", "synthesis-recipe.cotton-robe", 1000],
+    ["game-item.silk-robe", "synthesis-recipe.silk-robe", 2000],
+    ["game-item.magician-robe", "synthesis-recipe.magician-robe", 3000],
+    ["game-item.desert-boots", "synthesis-recipe.desert-boots", 300],
+    ["game-item.yellow-scarf", "synthesis-recipe.yellow-scarf", 400],
+    ["game-item.glass-buckle", "synthesis-recipe.glass-buckle", 500],
+    ["game-item.germinas-boots", "synthesis-recipe.germinas-boots", 900],
+    ["game-item.cachusha", "synthesis-recipe.cachusha", 1000],
+    ["game-item.coral-ring", "synthesis-recipe.coral-ring", 1200],
+    ["game-item.gold-choker", "synthesis-recipe.gold-choker", 1300],
+    ["game-item.magician-shoes", "synthesis-recipe.magician-shoes", 1500],
+    ["game-item.barette", "synthesis-recipe.barette", 1800],
+    ["game-item.power-belt", "synthesis-recipe.power-belt", 2000],
+    ["game-item.madain-ring", "synthesis-recipe.madain-ring", 3000],
+    ["game-item.fairy-earrings", "synthesis-recipe.fairy-earrings", 3200],
+    ["game-item.extension", "synthesis-recipe.extension", 3500],
+    ["game-item.reflect-ring", "synthesis-recipe.reflect-ring", 7000],
+    ["game-item.anklet", "synthesis-recipe.anklet", 4000],
+    ["game-item.feather-boots", "synthesis-recipe.feather-boots", 4000],
+    ["game-item.black-belt", "synthesis-recipe.black-belt", 4000],
+    ["game-item.pearl-rouge", "synthesis-recipe.pearl-rouge", 5000],
+  ];
+  const shopPaths = itemAcquisitionPaths.filter((path) => path.shopId === shopId);
+  const objective = objectives.find((entry) => entry.id === objectiveId);
+  const highSeasChapter = walkthroughChapters.find((entry) => entry.areaId === "disc-3.on-the-high-seas");
+  const lindblumStep = highSeasChapter?.sections.flatMap((section) => section.steps)
+    .find((step) => step.id === "high-seas-lindblum-stock");
+
+  assert.equal(shopPaths.length, expected.length);
+  assert.equal(new Set(shopPaths.map((path) => path.itemId)).size, expected.length);
+  assert.ok(objective);
+  assert.ok(objective?.chapterIds.includes("disc-3.on-the-high-seas"));
+  assert.ok(objective?.sourceIds.includes("gamefaqs-shops-71891"));
+  assert.ok(objective?.sourceIds.includes("rpgclassics-synthesis"));
+  assert.ok(lindblumStep?.objectiveIds?.includes(objectiveId));
+  assert.match(lindblumStep?.detail ?? "", /25 recipes/);
+  assert.match(lindblumStep?.detail ?? "", /Rune Tooth is cost-conflicted/);
+
+  for (const [itemId, recipeId, cost] of expected) {
+    const path = shopPaths.find((entry) => entry.itemId === itemId);
+    const recipe = synthesisRecipes.find((entry) => entry.id === recipeId);
+    assert.ok(path, `${itemId} has a later Lindblum synthesis path`);
+    assert.ok(gameItems.some((item) => item.id === itemId), `${itemId} is cataloged`);
+    assert.equal(path?.method, "synthesis");
+    assert.equal(path?.availability, itemId === "game-item.gold-choker" ? "conditional" : "repeatable");
+    assert.equal(path?.recipeId, recipeId);
+    assert.equal(path?.cost?.amount, cost);
+    assert.ok(path?.walkthroughObjectiveIds?.includes(objectiveId));
+    assert.ok(path?.sourceIds.includes("gamefaqs-items-71891"));
+    assert.ok(path?.sourceIds.includes("gamefaqs-shops-71891"));
+    assert.ok(path?.sourceIds.includes("rpgclassics-synthesis"));
+    assert.equal(recipe?.resultItemId, itemId);
+    for (const ingredient of recipe?.ingredients ?? []) {
+      assert.ok(gameItems.some((item) => item.id === ingredient.itemId), `${recipeId} ingredient ${ingredient.itemId} is cataloged`);
+    }
+  }
+
+  assert.match(shopPaths.find((path) => path.itemId === "game-item.rune-tooth")?.conditions ?? "", /GameFAQs Shops lists 1,000 Gil.*RPGClassics lists 2,000/);
+  assert.match(shopPaths.find((path) => path.itemId === "game-item.magician-robe")?.conditions ?? "", /GameFAQs Items recipe table gives 4,000 Gil/);
+  assert.match(shopPaths.find((path) => path.itemId === "game-item.extension")?.conditions ?? "", /GameFAQs Items recipe table gives 5,000 Gil/);
 });

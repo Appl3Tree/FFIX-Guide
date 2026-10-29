@@ -11946,6 +11946,64 @@ if (!gameItems.some((item) => item.id === "game-item.rod" && ["gamefaqs-items-71
   !["Cure", "Panacea", "Protect"].every((abilityName) => rodAbilityNames.includes(abilityName))) {
   errors.push("Rod must link its Garnet, Dali/Lindblum, and Ipsen sources to the Coral Ring recipe, optional quantity targets, and three listed abilities.");
 }
+const laterLindblumSynthesisObjectiveId = "disc-3.on-the-high-seas.lindblum-synthesis";
+const laterLindblumSynthesisExpected = [
+  ["game-item.the-ogre", "synthesis-recipe.the-ogre", 700],
+  ["game-item.exploda", "synthesis-recipe.exploda", 1000],
+  ["game-item.rune-tooth", "synthesis-recipe.rune-tooth", 2000],
+  ["game-item.angel-bless", "synthesis-recipe.angel-bless", 9000],
+  ["game-item.cotton-robe", "synthesis-recipe.cotton-robe", 1000],
+  ["game-item.silk-robe", "synthesis-recipe.silk-robe", 2000],
+  ["game-item.magician-robe", "synthesis-recipe.magician-robe", 3000],
+  ["game-item.desert-boots", "synthesis-recipe.desert-boots", 300],
+  ["game-item.yellow-scarf", "synthesis-recipe.yellow-scarf", 400],
+  ["game-item.glass-buckle", "synthesis-recipe.glass-buckle", 500],
+  ["game-item.germinas-boots", "synthesis-recipe.germinas-boots", 900],
+  ["game-item.cachusha", "synthesis-recipe.cachusha", 1000],
+  ["game-item.coral-ring", "synthesis-recipe.coral-ring", 1200],
+  ["game-item.gold-choker", "synthesis-recipe.gold-choker", 1300],
+  ["game-item.magician-shoes", "synthesis-recipe.magician-shoes", 1500],
+  ["game-item.barette", "synthesis-recipe.barette", 1800],
+  ["game-item.power-belt", "synthesis-recipe.power-belt", 2000],
+  ["game-item.madain-ring", "synthesis-recipe.madain-ring", 3000],
+  ["game-item.fairy-earrings", "synthesis-recipe.fairy-earrings", 3200],
+  ["game-item.extension", "synthesis-recipe.extension", 3500],
+  ["game-item.reflect-ring", "synthesis-recipe.reflect-ring", 7000],
+  ["game-item.anklet", "synthesis-recipe.anklet", 4000],
+  ["game-item.feather-boots", "synthesis-recipe.feather-boots", 4000],
+  ["game-item.black-belt", "synthesis-recipe.black-belt", 4000],
+  ["game-item.pearl-rouge", "synthesis-recipe.pearl-rouge", 5000],
+];
+const laterLindblumSynthesisPaths = itemAcquisitionPaths.filter((path) => path.shopId === "lindblum.synthesis-shop.disc-3-4");
+const laterLindblumSynthesisObjective = objectives.find((objective) => objective.id === laterLindblumSynthesisObjectiveId);
+const laterLindblumSynthesisStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.on-the-high-seas")
+  ?.sections.flatMap((section) => section.steps)
+  .find((step) => step.id === "high-seas-lindblum-stock");
+if (laterLindblumSynthesisPaths.length !== laterLindblumSynthesisExpected.length ||
+  new Set(laterLindblumSynthesisPaths.map((path) => path.itemId)).size !== laterLindblumSynthesisExpected.length ||
+  !laterLindblumSynthesisObjective?.chapterIds.includes("disc-3.on-the-high-seas") ||
+  !["gamefaqs-shops-71891", "rpgclassics-synthesis"].every((sourceId) => laterLindblumSynthesisObjective.sourceIds.includes(sourceId)) ||
+  !laterLindblumSynthesisStep?.objectiveIds?.includes(laterLindblumSynthesisObjectiveId) ||
+  !laterLindblumSynthesisStep.detail?.includes("25 recipes") ||
+  !laterLindblumSynthesisStep.detail.includes("Rune Tooth is cost-conflicted")) {
+  errors.push("Wayne's later Lindblum synthesis inventory must crosswalk all 25 source-listed recipes to a repeatable item path, shared walkthrough objective, and source provenance.");
+}
+for (const [itemId, recipeId, cost] of laterLindblumSynthesisExpected) {
+  const path = laterLindblumSynthesisPaths.find((entry) => entry.itemId === itemId);
+  const recipe = synthesisRecipes.find((entry) => entry.id === recipeId);
+  const expectedAvailability = itemId === "game-item.gold-choker" ? "conditional" : "repeatable";
+  if (path?.method !== "synthesis" || path.availability !== expectedAvailability || path.recipeId !== recipeId ||
+    path.cost?.amount !== cost || !path.walkthroughObjectiveIds?.includes(laterLindblumSynthesisObjectiveId) ||
+    !["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis"].every((sourceId) => path.sourceIds.includes(sourceId)) ||
+    recipe?.resultItemId !== itemId) {
+    errors.push(`Wayne's later Lindblum source path for ${itemId} must retain its recipe, cost, objective, and both synthesis/shop sources.`);
+  }
+}
+if (!/GameFAQs Shops lists 1,000 Gil.*RPGClassics lists 2,000/.test(laterLindblumSynthesisPaths.find((path) => path.itemId === "game-item.rune-tooth")?.conditions ?? "") ||
+  !/GameFAQs Items recipe table gives 4,000 Gil/.test(laterLindblumSynthesisPaths.find((path) => path.itemId === "game-item.magician-robe")?.conditions ?? "") ||
+  !/GameFAQs Items recipe table gives 5,000 Gil/.test(laterLindblumSynthesisPaths.find((path) => path.itemId === "game-item.extension")?.conditions ?? "")) {
+  errors.push("Lindblum Rune Tooth, Magician Robe, and Extension paths must preserve their published price conflicts and the need to check displayed costs.");
+}
 for (const item of gameItems) {
   if (!acquisitionCounts.has(item.id)) errors.push(`Game item ${item.id} has no acquisition paths.`);
 }

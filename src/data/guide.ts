@@ -6036,6 +6036,15 @@ const objectiveRecords: GameObjective[] = [
     verification: "partial",
   },
   {
+    id: "disc-3.on-the-high-seas.lindblum-synthesis",
+    title: "Review the later Lindblum Synthesis Shop recipes for desired gear",
+    category: "collection",
+    sourceIds: ["gamefaqs-shops-71891", "rpgclassics-synthesis"],
+    chapterIds: ["disc-3.on-the-high-seas"],
+    profileIds: ["comprehensive", "custom", "perfect"],
+    verification: "partial",
+  },
+  {
     id: "disc-3.on-the-high-seas.alexandria-ruins",
     title: "Sweep the accessible Alexandria ruins and collect its card",
     category: "exploration",
