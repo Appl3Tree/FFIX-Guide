@@ -16,6 +16,8 @@ Synthesis seller comparison (2026-10-29): GameFAQs Shops and RPGClassics list al
 
 Daguerreo synthesis-table reconciliation (2026-10-29): GameFAQs Shops and RPGClassics each list 32 Daguerreo recipe results. Before the latest route pass, the structured acquisition-path catalog covered 29 distinct results and lacked seller paths for Angel Bless, Sargatanas, and Black Belt. Added the Disc III paths using the source-matching ingredients and costs; the tables agree on all three formulas and prices. The recipes now link to the Daguerreo sweep and stock objectives; direct gameplay and release/build verification remain open.
 
+Disc IV Black Cat synthesis reconciliation (2026-10-29): GameFAQs Shops and RPGClassics both list Gold Choker (Linen Cuirass + Soft) for 1,300 Gil in their Disc IV tables. Their detailed tables omit Cotton Robe; GameFAQs Items, Xenomic, and Neoseeker explicitly label the Black Mage Village Cotton Robe synthesis as Discs II–III. Keep the Disc IV route `window-unverified` until the shop is checked, and do not infer in-game absence from table omissions alone.
+
 ## FFIX references inspected
 
 | Source | Use | Notes |
