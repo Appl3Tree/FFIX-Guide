@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createDefaultLibrary, setMark } from "../src/domain/progress.ts";
-import { reconcileLibraries } from "../src/domain/sync.ts";
+import { progressConflictKey, reconcileLibraries, resolveProgressConflicts } from "../src/domain/sync.ts";
 
 function withMarks(marks) {
   const library = createDefaultLibrary(1);
@@ -46,6 +46,11 @@ test("a concurrent check and uncheck is an explicit atomic conflict", () => {
   assert.equal(result.conflicts[0].local.value.complete, false);
   assert.equal(result.conflicts[0].cloud.value.complete, true);
   assert.equal(result.library.profiles[0].marks["sidequest.mognet"].complete, false);
+
+  const key = progressConflictKey(result.conflicts[0].path);
+  assert.throws(() => resolveProgressConflicts(result.library, result.conflicts, {}), /Resolve every progress conflict/);
+  const resolved = resolveProgressConflicts(result.library, result.conflicts, { [key]: "cloud" });
+  assert.equal(resolved.profiles[0].marks["sidequest.mognet"].complete, true);
 });
 
 test("a profile removal conflicts with a concurrent edit", () => {
@@ -96,4 +101,18 @@ test("independent profile settings and checkpoint edits merge by stable field", 
   assert.deepEqual(result.conflicts, []);
   assert.equal(result.library.profiles[0].goal, "achievements");
   assert.deepEqual(result.library.profiles[0].routeCheckpointTimes, { "alexandria-steeple": 505 });
+});
+
+test("first-link merge does not ask about profile creation or summary timestamps", () => {
+  const local = createDefaultLibrary(1);
+  const cloud = {
+    ...createDefaultLibrary(2),
+    profiles: [{ ...createDefaultLibrary(2).profiles[0], updatedAt: 5 }],
+  };
+  const base = { ...local, profiles: [] };
+
+  const result = reconcileLibraries(base, local, cloud);
+  assert.deepEqual(result.conflicts, []);
+  assert.equal(result.library.profiles[0].createdAt, 1);
+  assert.equal(result.library.profiles[0].updatedAt, 5);
 });

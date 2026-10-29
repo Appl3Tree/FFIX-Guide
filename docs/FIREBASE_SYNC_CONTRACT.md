@@ -1,6 +1,6 @@
 # Firebase authentication and progress sync contract
 
-Status: implementation contract for B10, authored 2026-10-28. Firebase account setup remains blocked until the client, security rules, emulator checks, and local sync scenarios are implemented and pass.
+Status: B10 implementation contract, authored 2026-10-28. The client, security rules, emulator suite, and basic browser sync smoke are implemented and passing. Account setup remains blocked until conflict/offline recovery scenarios pass locally; production authentication and multi-device behavior require owner configuration and verification.
 
 ## Product decisions
 
@@ -27,6 +27,8 @@ Use these Vite variables from `.env.example`:
 The required variables must all be non-empty before enabling Firebase. A partial config is a local-only configuration error, not a reason to crash. These web-app values are public client configuration; never place a service-account key, private OAuth secret, or Admin SDK credential in the browser bundle, repository, or `.env.local`. Restrict the API key by API and allowed domains in the Firebase/Google Cloud console.
 
 Firebase initializes one app, one Auth instance, and one Firestore instance. Use Firebase Auth's persisted browser session, provide an explicit sign-out action, and subscribe to `onAuthStateChanged`. Use no Analytics or Storage SDK in this scope. The sign-in implementation must handle popup cancellation/blocking and redirect return without losing the intended local library.
+
+For local integration checks, `.env.emulator` contains only fake `demo-ffix-guide` config. It is loaded by `npm run dev:emulator`; the client connects to `127.0.0.1:9099` and `127.0.0.1:8080` only in Vite's `emulator` mode with `VITE_USE_FIREBASE_EMULATORS=true`. Run `firebase emulators:start --only auth,firestore --project demo-ffix-guide` in one terminal, then `npm run dev:emulator` in another. `npm run test:rules` starts the Firestore Rules Emulator tests separately. The Firebase CLI used by this project requires JDK 21 or newer. Default development and production builds do not load `.env.emulator`.
 
 ## Firestore ownership and document
 
@@ -57,7 +59,8 @@ Keep this single document only while its UTF-8 JSON representation is below 400 
 - deny all access by default;
 - allow reads and writes only when `request.auth != null`, `request.auth.uid == userId`, and `guideSlug == 'FFIX-Guide'`;
 - allow only the exact envelope keys and types for schema version 1;
-- bound document collections/maps and string fields where Rules can inspect them; reject unknown top-level fields and invalid or oversized profile payloads;
+- bound profile count and string fields that Rules can inspect; reject unknown top-level fields, unsupported schema versions, and invalid revisions;
+- rely on the client's 400 KiB serialized-size cap plus Firestore's document limit; Rules cannot iterate arbitrary profile arrays or dynamic mark maps, so the app must validate every nested field before upload and after download;
 - require a server timestamp and a valid initial revision or a one-step revision increment on update;
 - contain no wildcard allow rule that grants other users or unauthenticated clients access.
 
@@ -84,7 +87,7 @@ Each UID-scoped local sync record stores the last common library snapshot (`base
 7. A first-time sign-in without a same-UID base is not a three-way merge. If local and cloud differ, show explicit choices to use this browser, use cloud, or review a per-field merge. Do not infer ownership of a browser library from the currently signed-in account.
 8. After a user resolves conflicts, validate the result, save locally first, then transactionally write the resolved full library. Only after the server acknowledges that revision may the client advance its saved base.
 
-The conflict UI must show the affected profile/objective and the local/cloud values; it must not preselect a destructive choice. “Merge non-conflicting changes” is acceptable only if every same-field disagreement remains individually reviewable. Profile `updatedAt` is summary metadata and may take the maximum value when both devices changed different fields. A failed/offline transaction retains the local copy and unresolved queue; it never falls back to a blind `setDoc` overwrite.
+The conflict UI must show the affected profile/objective and the local/cloud values; it must not preselect a destructive choice. “Merge non-conflicting changes” is acceptable only if every same-field disagreement remains individually reviewable. Profile `updatedAt` is summary metadata and may take the maximum value when both devices changed different fields; `createdAt` may take the earliest timestamp when the same stable profile ID was created on both devices. A failed/offline transaction retains the local copy and unresolved queue; it never falls back to a blind `setDoc` overwrite.
 
 ## Offline and account-switch behavior
 
@@ -97,11 +100,11 @@ The conflict UI must show the affected profile/objective and the local/cloud val
 ## Required local verification before owner setup
 
 1. Unit tests cover v1 envelope validation, local schema migrations, deterministic three-way reconciliation, explicit conflicts for true-vs-false mark edits, profile add/remove/edit races, same-value concurrent edits, account isolation, size rejection, and offline retry without loss.
-2. Firebase Emulator Suite Rules tests allow the owner to read/write a valid FFIX document; reject unauthenticated access, a different UID, another guide slug, malformed envelope/schema, bad revisions, and oversized/unknown fields.
+2. Firebase Emulator Suite Rules tests allow the owner to read/write a valid FFIX document; reject unauthenticated access, a different UID, another guide slug, malformed envelopes, unknown fields, invalid revisions, and unsupported profile counts. Unit tests separately reject malformed nested profiles and cloud payloads above 400 KiB.
 3. App tests cover no-config local mode, incomplete-config local mode, Google popup/redirect handling, initial local/cloud choice, browser reload, offline edit/reconnect, sign-out/account switch, and export/restore.
 4. `npm run lint`, `npm test`, `npm run build`, and `git diff --check` pass. Emulator tests run against the checked-in `firestore.rules`, with no live account or production writes.
 
-Only after this implementation and verification pass may setup checklist tasks 3–6 become **Ready for User**. Production authentication and second-device acceptance remain owner-dependent afterward.
+The Rules Emulator tests and basic browser smoke (Google sign-in, first empty-account write, progress sync after reload, sign-out, second-UID first-link choice, and explicit cloud copy) pass. The conflict UI, offline/reconnect behavior, and remaining browser accessibility/device scenarios are still open. Only after those local checks pass may setup checklist tasks 3–6 become **Ready for User**. Production authentication and second-device acceptance remain owner-dependent afterward.
 
 ## References
 

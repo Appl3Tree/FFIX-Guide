@@ -18,6 +18,12 @@ export type ProgressReconciliation = {
   conflicts: ProgressSyncConflict[];
 };
 
+export type ProgressConflictChoice = "local" | "cloud";
+
+export function progressConflictKey(path: string[]) {
+  return JSON.stringify(path);
+}
+
 const MISSING = Symbol("missing");
 type MergeValue = unknown | typeof MISSING;
 
@@ -47,6 +53,41 @@ export function reconcileLibraries(
   return { library, conflicts };
 }
 
+/** Apply an explicit local/cloud choice for every detected conflict. */
+export function resolveProgressConflicts(
+  preview: ProgressLibrary,
+  conflicts: ProgressSyncConflict[],
+  choices: Record<string, ProgressConflictChoice>,
+): ProgressLibrary {
+  const root: Record<string, unknown> = {
+    ...preview,
+    profiles: Object.fromEntries(preview.profiles.map((profile) => [profile.id, profile])),
+  };
+
+  for (const conflict of conflicts) {
+    const choice = choices[progressConflictKey(conflict.path)];
+    if (!choice) throw new Error("Resolve every progress conflict before continuing.");
+    const selected = choice === "local" ? conflict.local : conflict.cloud;
+    setPathValue(root, conflict.path, selected);
+  }
+
+  const profiles = isRecord(root.profiles) ? Object.values(root.profiles) as ProgressLibrary["profiles"] : [];
+  return normalizeLibrary({ ...root, profiles });
+}
+
+function setPathValue(root: Record<string, unknown>, path: string[], branch: BranchValue) {
+  if (path.length === 0) throw new Error("A progress conflict must include a field path.");
+  let parent = root;
+  for (const segment of path.slice(0, -1)) {
+    const current = parent[segment];
+    if (!isRecord(current)) parent[segment] = {};
+    parent = parent[segment] as Record<string, unknown>;
+  }
+  const key = path[path.length - 1];
+  if (!branch.exists) delete parent[key];
+  else parent[key] = cloneValue(branch.value);
+}
+
 function mergeValue(
   base: MergeValue,
   local: MergeValue,
@@ -70,6 +111,9 @@ function mergeValue(
   // This timestamp summarizes the profile; it is not a separate progress choice.
   if (path.at(-1) === "updatedAt" && typeof local === "number" && typeof cloud === "number") {
     return Math.max(local, cloud);
+  }
+  if (path.at(-1) === "createdAt" && typeof local === "number" && typeof cloud === "number") {
+    return Math.min(local, cloud);
   }
 
   const baseRecord = isRecord(base) ? base : null;

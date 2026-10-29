@@ -3,5 +3,9 @@ dist/
 .env
 .env.*
 !.env.example
+!.env.emulator
 coverage/
 *.tsbuildinfo
+firebase-debug.log
+firestore-debug.log
+ui-debug.log

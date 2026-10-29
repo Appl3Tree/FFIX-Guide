@@ -60,6 +60,7 @@ import {
   type WalkthroughStepKind,
 } from "./data/guide";
 import { walkthroughChapters } from "./data/walkthrough";
+import { CloudSyncControl } from "./components/CloudSyncControl.tsx";
 import {
   normalizeLibrary,
   readLibrary,
@@ -71,6 +72,7 @@ import {
   type ProgressLibrary,
 } from "./domain/progress";
 import { unmetObjectivePrerequisites } from "./domain/progression";
+import { useCloudSync } from "./hooks/useCloudSync.ts";
 
 type View = "overview" | "route" | "walkthrough" | "ates" | "missables" | "achievements" | "reference";
 
@@ -272,6 +274,7 @@ function makeProfile(name: string, now = Date.now()): PlaythroughProfile {
 
 function App() {
   const [library, setLibrary] = useState<ProgressLibrary>(() => readLibrary());
+  const sync = useCloudSync(library, setLibrary);
   const [view, setView] = useState<View>(() => readView());
   const [search, setSearch] = useState("");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
@@ -556,6 +559,7 @@ function App() {
               </select>
               <ChevronDown size={15} aria-hidden="true" />
             </label>
+            <CloudSyncControl sync={sync} />
           </div>
         </header>
 
@@ -898,7 +902,7 @@ function Overview({
       </section>
 
       <section className="profile-tools" aria-labelledby="profiles-title">
-        <div className="profile-tools-copy"><div className="eyebrow">LOCAL PROFILES</div><h2 id="profiles-title">Keep separate saves apart.</h2><p>{profileCount} profile{profileCount === 1 ? "" : "s"} on this device. Cloud sign-in will be added after sync rules and data migration are ready.</p></div>
+        <div className="profile-tools-copy"><div className="eyebrow">PLAYTHROUGH PROFILES</div><h2 id="profiles-title">Keep separate saves apart.</h2><p>{profileCount} profile{profileCount === 1 ? "" : "s"} on this device. Sign in from the header to sync across devices when Firebase is configured.</p></div>
         <div className="profile-tools-actions">
           <form className="new-profile-form" onSubmit={(event) => { event.preventDefault(); onAddProfile(); }}>
             <label className="sr-only" htmlFor="new-profile-name">New playthrough name</label>
@@ -1733,7 +1737,7 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
       </section>
       <section className="data-principles">
         <div><div className="eyebrow">CONTENT RELATIONSHIPS</div><h2>One objective, one progress ID.</h2><p>Walkthrough checklists and global reference trackers will point to the same stable objective IDs. Updating chapter text will not reset saved progress.</p></div>
-        <div className="profile-backup-panel"><div className="backup-heading"><Archive size={17} /><div><strong>Progress backup</strong><span>{profileCount} local profile{profileCount === 1 ? "" : "s"} · cloud sync not configured</span></div></div><div className="backup-actions"><button className="secondary-button" onClick={onExport}><ArrowDownToLine size={15} /> Export all</button><button className="secondary-button" onClick={onImport}><ArrowUpFromLine size={15} /> Restore backup</button></div><span className="sr-only" aria-live="polite">{profileMessage}</span></div>
+        <div className="profile-backup-panel"><div className="backup-heading"><Archive size={17} /><div><strong>Progress backup</strong><span>{profileCount} profile{profileCount === 1 ? "" : "s"} · local export available</span></div></div><div className="backup-actions"><button className="secondary-button" onClick={onExport}><ArrowDownToLine size={15} /> Export all</button><button className="secondary-button" onClick={onImport}><ArrowUpFromLine size={15} /> Restore backup</button></div><span className="sr-only" aria-live="polite">{profileMessage}</span></div>
       </section>
       <div className="inventory-strip"><strong>Side-content inventory seed</strong><span>{sideContentInventory.length} activity headings identified for later verification.</span></div>
     </>

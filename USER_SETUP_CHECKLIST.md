@@ -2,7 +2,7 @@
 
 Last updated: 2026-10-28
 
-Latest Codex update: Authored the Firebase sync contract in `docs/FIREBASE_SYNC_CONTRACT.md` and added a three-way reconciliation core with tests for independent changes, uncheck conflicts, profile edit/delete races, and same-value edits. `npm test` passes 161/161; lint, typecheck, data audit, production build, and `git diff --check` pass (0 audit errors, 189 coverage warnings). Firebase Auth/Firestore UI, Rules, emulator tests, and app-level offline/reload scenarios remain unfinished, so Firebase tasks 3–6 stay blocked and no owner action is requested. The larger guide goal remains active.
+Latest Codex update: Implemented optional, lazy-loaded Firebase initialization; Google sign-in; an owner-only Firestore document path and Rules; cloud envelope validation; transactional revision checks; local-first retry; and explicit first-link/conflict resolution. Local validation passes: 168 unit tests, lint, TypeScript/data audit/production build, whitespace checks, and 5/5 Firestore Rules Emulator tests. Browser smoke verified emulator sign-in, cloud initialization, progress sync across reload, sign-out, a second UID's explicit first-link choice, and cloud copy. Conflict-resolution and offline/reconnect browser scenarios remain unverified; no live Firebase project or account was used. Firebase tasks 3–6 remain blocked, and no owner action is requested. The larger guide goal remains active.
 Previous Codex update: Added Trophies Hunter's accessible Movie Critic mirror as a Treno ATE source. It contains a safe-order checklist, an embedded TrueAchievements route with the Unexpected Visitor/Ambition swap, and a translated checklist that describes an early Auction House trigger and Crime and Punishment after the tower return. These are conflicting guide variants, not release verification; they do not identify EliteGrindLab's unnamed sixth-ATE tower-return fallback. The conservative route remains unchanged. Lint and production build pass (typecheck; data audit 0 errors and 189 coverage warnings); tests were not run. Scope: 44 chapters, 143 missables, 871 objectives, 477 sources, and 103 cutoff windows. Bundle: 2,743.59 kB JavaScript (667.22 kB gzip), 61.15 kB CSS (12.92 kB gzip). Direct gameplay/release and browser verification remain open; no Actions or account-owner setup action was needed.
 Previous Codex update: Dali ATE route evidence: FFUniverse's Swedish Disc I route reports Dagger Tries Harder when entering the Windmill before speaking with Vivi; the indexed TrueSteamAchievements Steam route checks after Vivi and the farm return. These reports do not verify the unlock flag. The route checks the Inn return, Windmill, and post-Vivi/farm-return windows, keeping the Weapon Shop closed until the ATE appears. Tests were not run; lint and production build pass with 0 audit errors and 189 coverage warnings. Scope: 44 chapters, 143 missables, 871 objectives, 476 sources, and 103 cutoff windows. No account-owner setup action changed.
 Previous Codex update: Madain Sari ATE-order review — Expanded the Madain Sari ATE-order dispute with ArrPeeGeeZ, which places Eiko's Feelings before Dagger's Feelings like Jegged. GameFAQs, Gamer Guides, RPGClassics, and the Steam checklist support the encoded Vivi → Dagger → Eiko route. Updated event notes, missable warning, walkthrough, source register, regression test, and audit guard; live trigger order remains unverified. Tests passed 156/156; lint, typecheck, audit (0 errors; 189 coverage warnings), build, and whitespace checks passed. Scope: 44 chapters, 143 missables, 871 objectives, 475 sources, and 103 cutoff windows. No account-owner setup action changed.
@@ -289,7 +289,7 @@ The preceding B01 cutoff slice links all 133 missable warnings to 85 cutoff wind
 
 **Priority:** Required for full cross-device functionality  
 **Status:** Blocked until Codex finishes and locally tests the Firebase integration  
-**Purpose:** The app does not yet initialize Firebase or use the blank values in `.env.example`. The integration contract is recorded in [FIREBASE_SYNC_CONTRACT.md](docs/FIREBASE_SYNC_CONTRACT.md); creating a project before the client and emulator-tested rules are ready would leave an unused project and may require rework.
+**Purpose:** The app initializes Firebase only when the four required values are present; the checked-in template is blank, so the current build stays local-only. The integration contract is recorded in [FIREBASE_SYNC_CONTRACT.md](docs/FIREBASE_SYNC_CONTRACT.md). The Rules Emulator and basic Auth/sync browser smoke checks pass; setup remains blocked until Codex verifies conflict resolution and offline recovery locally.
 
 ### Exact instructions when unblocked
 
@@ -300,15 +300,15 @@ The preceding B01 cutoff slice links all 133 missable warnings to 85 cutoff wind
 5. Firebase Authentication and Firestore are the only planned services. Analytics and Storage are not used by this guide.
 
 **Required values:** `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, and `VITE_FIREBASE_APP_ID`. `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID`, and `VITE_FIREBASE_MEASUREMENT_ID` are optional; Storage and Analytics are not initialized. Values come from the web app config; do not invent them or send them to Codex. These browser config values are not service-account credentials.
-**Depends on:** Codex's locally tested Firebase initialization, sync schema, reconciliation, and emulator-tested rules.
+**Depends on:** Codex's locally tested Firebase initialization, sync schema, reconciliation, emulator-tested Rules, conflict resolution, and offline recovery.
 **Verification:** Codex confirms local development initializes the intended Firebase project and local plus emulator suites pass without exposing credentials.
-**Codex follow-up:** Record the required `.env.local` keys and complete integration before changing this task to **Ready for User**. Firebase setup guidance: [Add Firebase to a JavaScript project](https://firebase.google.com/docs/web/setup).
+**Codex follow-up:** Complete conflict-resolution and offline recovery checks before changing this task to **Ready for User**. The `.env.local` keys are documented above. Firebase setup guidance: [Add Firebase to a JavaScript project](https://firebase.google.com/docs/web/setup).
 
 ## 4. Enable Authentication and authorized domains
 
 **Priority:** Required for cross-device sync  
-**Status:** Blocked until Codex's Google sign-in flow is implemented and locally verified
-**Purpose:** Users need an account to access their own cloud-synced profiles. The implementation contract selects Google as the only initial provider; the app does not yet have a sign-in interface.
+**Status:** Blocked pending Task 3 and deployed-origin authentication verification
+**Purpose:** Users need an account to access their own cloud-synced profiles. The implementation selects Google as the only initial provider and exposes sign-in only when the required Firebase configuration is present.
 
 ### Exact instructions when unblocked
 
@@ -325,7 +325,7 @@ The preceding B01 cutoff slice links all 133 missable warnings to 85 cutoff wind
 ## 5. Create Firestore and apply security rules/indexes
 
 **Priority:** Required for cross-device sync  
-**Status:** Blocked until Codex has authored and emulator-tested the schema and rules
+**Status:** Blocked pending Task 3 and production Rules verification
 **Purpose:** The app must synchronize private user data without allowing unauthenticated access or cross-user reads and writes.
 
 ### Exact instructions when unblocked
@@ -338,7 +338,7 @@ The preceding B01 cutoff slice links all 133 missable warnings to 85 cutoff wind
 
 **Required values:** Database region and rules contents will be selected or authored by Codex and recorded here before this becomes **Ready for User**. The initial path is `users/{uid}/guides/FFIX-Guide`. Never use `allow read, write: if true` in production.
 **Depends on:** Task 3 and Codex's tested `firestore.rules` and schema.
-**Verification:** Emulator tests prove owner-only reads/writes, deny unauthenticated access, deny cross-user access, reject malformed/oversized data, and allow valid same-user sync. Codex then verifies a production smoke test. See Firebase's [Firestore Rules testing guide](https://firebase.google.com/docs/firestore/security/test-rules-emulator).  
+**Verification:** Emulator tests prove owner-only reads/writes, deny unauthenticated access, deny cross-user access, reject malformed envelopes, unknown fields, invalid revisions, and unsupported profile counts, and allow valid same-user sync. Client tests separately reject malformed nested profiles and progress above the 400 KiB cap. Codex then verifies a production smoke test. See Firebase's [Firestore Rules testing guide](https://firebase.google.com/docs/firestore/security/test-rules-emulator).
 **Codex follow-up:** Confirm deployed rules and indexes match the tested source, and check the Firebase console for errors.
 
 ## 6. Configure production web-app values in GitHub Actions

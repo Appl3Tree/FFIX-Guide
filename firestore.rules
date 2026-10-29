@@ -1,0 +1,55 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owns(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function validLibrary(library) {
+      return library is map
+        && library.keys().hasAll(['schemaVersion', 'deviceId', 'profiles', 'selectedProfileId'])
+        && library.keys().hasOnly(['schemaVersion', 'deviceId', 'profiles', 'selectedProfileId'])
+        && library.schemaVersion is int
+        && library.schemaVersion >= 1
+        && library.schemaVersion <= 3
+        && library.deviceId is string
+        && library.deviceId.size() > 0
+        && library.deviceId.size() <= 120
+        && library.profiles is list
+        && library.profiles.size() > 0
+        && library.profiles.size() <= 100
+        && library.selectedProfileId is string
+        && library.selectedProfileId.size() > 0
+        && library.selectedProfileId.size() <= 180;
+    }
+
+    function validEnvelope() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['syncSchemaVersion', 'revision', 'updatedAt', 'writerDeviceId', 'library'])
+        && data.keys().hasOnly(['syncSchemaVersion', 'revision', 'updatedAt', 'writerDeviceId', 'library'])
+        && data.syncSchemaVersion == 1
+        && data.revision is int
+        && data.revision > 0
+        && data.updatedAt == request.time
+        && data.writerDeviceId is string
+        && data.writerDeviceId.size() > 0
+        && data.writerDeviceId.size() <= 120
+        && validLibrary(data.library)
+        && data.writerDeviceId == data.library.deviceId;
+    }
+
+    match /users/{userId}/guides/{guideId} {
+      allow read: if owns(userId) && guideId == 'FFIX-Guide';
+      allow create: if owns(userId)
+        && guideId == 'FFIX-Guide'
+        && validEnvelope()
+        && request.resource.data.revision == 1;
+      allow update: if owns(userId)
+        && guideId == 'FFIX-Guide'
+        && validEnvelope()
+        && request.resource.data.revision == resource.data.revision + 1;
+      allow delete: if false;
+    }
+  }
+}
