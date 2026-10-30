@@ -94,6 +94,11 @@ for (const [character, abilityName, magicStones, apToMaster] of [
   }
 }
 const objectiveIds = new Set(objectives.map((objective) => objective.id));
+for (const entry of supportAbilityMastery) {
+  if (!entry.id.startsWith("support-mastery.") || objectiveIds.has(entry.id) || entry.id.length > 180) {
+    errors.push(`Support mastery progress ID ${entry.id} must use its reserved, collision-free namespace.`);
+  }
+}
 const gameItemIds = new Set(gameItems.map((item) => item.id));
 const synthesisRecipeIds = new Set(synthesisRecipes.map((recipe) => recipe.id));
 const areaIds = new Set(guideAreas.map((area) => area.id));

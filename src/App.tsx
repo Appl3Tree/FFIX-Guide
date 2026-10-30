@@ -1971,7 +1971,7 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
         <div className="equipment-ability-index-heading">
           <div className="eyebrow">CHARACTER MASTERY · EQUIPMENT SOURCES · PARTIAL COVERAGE</div>
           <h2 id="equipment-ability-index-heading">Ability reference</h2>
-          <p>{abilityReferenceIndex.length} ability names, including {supportAbilityMastery.length} character-specific support mastery entries for {new Set(supportAbilityMastery.map((entry) => entry.character)).size} characters. The current item catalog records {equipmentAbilityClaims.length} equipment ability claims across {new Set(equipmentAbilityClaims.map((claim) => claim.itemId)).size} items; gear-source coverage remains partial.</p>
+          <p>{abilityReferenceIndex.length} ability names, including {supportAbilityMastery.length} character-specific support mastery entries across {new Set(supportAbilityMastery.map((entry) => entry.abilityName)).size} support abilities. Learned marks save to the active profile. The current item catalog records {equipmentAbilityClaims.length} partial equipment ability claims across {new Set(equipmentAbilityClaims.map((claim) => claim.itemId)).size} items.</p>
         </div>
         <label className="equipment-ability-search">
           <Search size={15} aria-hidden="true" />
@@ -1979,9 +1979,11 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
           <input value={abilityQuery} onChange={(event) => setAbilityQuery(event.target.value)} placeholder="Search ability, character, or equipment" />
         </label>
         <div className="equipment-ability-index-list">
-          {filteredEquipmentAbilityIndex.map((ability) => <details className="equipment-ability-entry" key={ability.name}>
+          {filteredEquipmentAbilityIndex.map((ability) => {
+            const learnedCount = ability.mastery.filter((entry) => profile.marks[entry.id]?.complete === true).length;
+            return <details className="equipment-ability-entry" key={ability.name}>
             <summary>
-              <span className="equipment-ability-name"><strong>{ability.name}</strong><small>{ability.mastery.length > 0 ? `${ability.mastery.length} character${ability.mastery.length === 1 ? "" : "s"} · ` : ""}{ability.equipment.length > 0 ? `${ability.equipment.length} equipment ${ability.equipment.length === 1 ? "source" : "sources"}` : "no equipment source recorded"}</small></span>
+              <span className="equipment-ability-name"><strong>{ability.name}</strong><small>{ability.mastery.length > 0 ? `${ability.mastery.length} character${ability.mastery.length === 1 ? "" : "s"} · ${learnedCount}/${ability.mastery.length} learned · ` : ""}{ability.equipment.length > 0 ? `${ability.equipment.length} equipment ${ability.equipment.length === 1 ? "source" : "sources"}` : "no equipment source recorded"}</small></span>
               <ChevronDown className="enemy-record-chevron" size={16} aria-hidden="true" />
             </summary>
             {ability.mastery.length > 0 && <section className="equipment-ability-mastery" aria-label={`${ability.name} character mastery requirements`}>
@@ -1993,9 +1995,23 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
                 })}
               </div>
               <table className="equipment-ability-mastery-table">
-                <caption className="sr-only">Magic Stone and AP requirements to master {ability.name} by character</caption>
-                <thead><tr><th scope="col">Character</th><th scope="col">Magic Stones</th><th scope="col">AP to master</th></tr></thead>
-                <tbody>{ability.mastery.map((entry) => <tr key={entry.id}><th scope="row">{entry.character}</th><td>{entry.magicStones}</td><td>{entry.apToMaster}</td></tr>)}</tbody>
+                <caption className="sr-only">Magic Stone and AP requirements and learned state for {ability.name} by character</caption>
+                <thead><tr><th scope="col">Character</th><th scope="col">Magic Stones</th><th scope="col">AP to master</th><th scope="col">Progress</th></tr></thead>
+                <tbody>{ability.mastery.map((entry) => {
+                  const learned = profile.marks[entry.id]?.complete === true;
+                  return <tr key={entry.id}>
+                    <th scope="row">{entry.character}</th>
+                    <td>{entry.magicStones}</td>
+                    <td>{entry.apToMaster}</td>
+                    <td><button
+                      type="button"
+                      className={`ability-learning-toggle ${learned ? "is-learned" : ""}`}
+                      aria-pressed={learned}
+                      aria-label={`Mark ${ability.name} as ${learned ? "not learned" : "learned"} for ${entry.character}`}
+                      onClick={() => onToggleObjective(entry.id)}
+                    >{learned ? "Learned" : "Mark learned"}</button></td>
+                  </tr>;
+                })}</tbody>
               </table>
             </section>}
             {ability.equipment.length > 0 ? <ul className="equipment-ability-items">
@@ -2016,10 +2032,11 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
                 </div>
               </li>)}
             </ul> : <p className="equipment-ability-index-note">No equipment learning source is represented in the current item catalog for this ability.</p>}
-          </details>)}
+          </details>;
+          })}
           {filteredEquipmentAbilityIndex.length === 0 && <p className="empty-state">No ability, character, or equipment name matches that search.</p>}
         </div>
-        <p className="equipment-ability-index-note">Support ability Magic Stone and AP values are transcribed from GameFAQs’ original PlayStation character tables. This is reference information, not save progress: owning an item does not mark an ability mastered, and ability learning is not tracked here yet. Equipment sources remain partial, and release-specific behavior is unverified.</p>
+        <p className="equipment-ability-index-note">Support ability Magic Stone and AP values are transcribed from GameFAQs’ original PlayStation character tables. Learned marks are saved per profile and are player-reported; owning or equipping gear does not mark mastery. Tracking currently covers the 63 support abilities listed here. Equipment sources, current/later availability, recommended next abilities, and release-specific behavior remain incomplete.</p>
       </section>
       <section className="blue-magic-index" aria-labelledby="blue-magic-index-heading">
         <div className="blue-magic-index-heading">
