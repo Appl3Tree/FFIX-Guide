@@ -83,6 +83,25 @@ test("Cleyra's Antlion checkpoint shows sourced preparation without inventing a 
   assert.ok(section.steps.some((step) => step.id === "cleyra-prepare-antlion"));
 });
 
+test("Gizamaluke's checkpoint separates standard preparation from challenge and low-EXP routes", () => {
+  const section = walkthroughChapters
+    .find((chapter) => chapter.areaId === "disc-1.journey-to-burmecia")
+    ?.sections.find((entry) => entry.id === "journey-grotto-boss");
+  const guidance = section?.preparationGuidance;
+
+  assert.ok(guidance);
+  assert.equal(guidance.suggestedLevelRange, undefined);
+  assert.match(guidance.levelRationale, /Level 16 is the boss stat/);
+  assert.match(guidance.levelRationale, /only for that challenge/);
+  assert.match(guidance.optionalGrinding, /no numeric grind target/);
+  assert.match(guidance.optionalGrinding, /separate PlayStation Excalibur II route/);
+  assert.match(guidance.setupAdvice, /Dagger is absent/);
+  assert.match(guidance.setupAdvice, /Echo Screens/);
+  assert.match(guidance.setupAdvice, /fully heal the boss if it fails/);
+  assert.ok(guidance.sourceIds.every((sourceId) => section.sourceIds.includes(sourceId)));
+  assert.ok(section.steps.some((step) => step.id === "journey-gizamaluke-preparation"));
+});
+
 test("Alexandria's forced Mistodon sequence has partial chapter-level preparation without a guessed party level", () => {
   const section = walkthroughChapters
     .find((chapter) => chapter.areaId === "disc-3.trouble-on-the-home-front")

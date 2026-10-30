@@ -5990,13 +5990,23 @@ for (const [enemyId, method, slotName, itemId, pathSuffix] of grottoRegularLootE
 const gizamalukePreparation = gizamalukeRecord?.preparationGuidance;
 const gizamalukePrepSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-1.journey-to-burmecia")?.sections.find((section) => section.id === "journey-grotto-boss");
 const gizamalukePrepStep = gizamalukePrepSection?.steps.find((step) => step.id === "journey-gizamaluke-preparation");
+const gizamalukeChapterPreparation = gizamalukePrepSection?.preparationGuidance;
 if (!gizamalukePreparation || gizamalukePreparation.suggestedLevelRange !== undefined ||
   !gizamalukePreparation.levelRationale.includes("not a party target") ||
   !gizamalukePreparation.levelRationale.includes("challenge route") ||
   !gizamalukePreparation.sourceIds.includes("gamefaqs-single-character-27398") ||
   !gizamalukePrepSection?.sourceIds.includes("gamefaqs-single-character-27398") ||
-  !gizamalukePrepStep?.detail?.includes("route-specific")) {
-  errors.push("Gizamaluke preparation must keep its Level 16 enemy stat separate from the challenge-only Lv. 15 target and mirror that caveat in the route.");
+  !gizamalukePrepStep?.detail?.includes("route-specific") ||
+  !gizamalukeChapterPreparation || gizamalukeChapterPreparation.suggestedLevelRange !== undefined ||
+  !gizamalukeChapterPreparation.levelRationale.includes("Level 16 is the boss stat") ||
+  !gizamalukeChapterPreparation.levelRationale.includes("only for that challenge") ||
+  !gizamalukeChapterPreparation.optionalGrinding.includes("no numeric grind target") ||
+  !gizamalukeChapterPreparation.optionalGrinding.includes("separate PlayStation Excalibur II route") ||
+  !gizamalukeChapterPreparation.setupAdvice.includes("Dagger is absent") ||
+  !gizamalukeChapterPreparation.setupAdvice.includes("Echo Screens") ||
+  !gizamalukeChapterPreparation.setupAdvice.includes("Tent tactic") ||
+  !["gamefaqs-journey-to-burmecia-71891", "jegged-gizamaluke", "gamefaqs-grotto-south-gate-79143", "gamefaqs-single-character-27398", "gamefaqs-enemy-list-71891", "gamefaqs-abilities-71891", "rpgclassics-gizamaluke", "vgr-no-spoiler-walkthrough", "gamefaqs-perfect-game-41181", "cavesofnarshe-gizamaluke", "ffonline-gizamaluke-boss"].every((sourceId) => gizamalukeChapterPreparation.sourceIds.includes(sourceId) && gizamalukePrepSection.sourceIds.includes(sourceId))) {
+  errors.push("Gizamaluke's bestiary and chapter preparation must keep its Level 16 enemy stat separate from the challenge-only Lv. 15 target, preserve the optional low-EXP route, and link the setup guidance to its sources.");
 }
 const hilgigarsPrepRecord = enemyRecords.find((enemy) => enemy.id === "enemy.hilgigars");
 const hilgigarsPreparation = hilgigarsPrepRecord?.preparationGuidance;
