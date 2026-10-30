@@ -6,6 +6,7 @@ import { ateObjectiveDependencies, gameRouteCoverage, gameRouteCutoffs, gameRout
 import { findObjectiveDependencyCycles } from "../src/domain/progression.ts";
 import { chocoboBeachLocations, chocoboBeachObjectiveId, chocoboBeachObjectiveIds } from "../src/data/chocobo.ts";
 import { equipmentAbilityClaims, gameItems, itemAcquisitionPaths, itemCatalogCoverage, sourceInventoryTargets } from "../src/data/items.ts";
+import { equipmentAbilityChapterIds } from "../src/data/equipmentAbilityChapters.ts";
 import { synthesisRecipes } from "../src/data/synthesis.ts";
 import { walkthroughChapters } from "../src/data/walkthrough.ts";
 import { enemyCatalogCoverage, enemyEncounters, enemyRecords } from "../src/data/enemies.ts";
@@ -10084,6 +10085,26 @@ for (const claim of equipmentAbilityClaims) {
   for (const sourceId of claim.sourceIds) {
     if (!sourceIds.has(sourceId)) errors.push(`Equipment ability claim ${claim.id} references unknown source ${sourceId}.`);
   }
+}
+const equipmentAbilityItemIds = new Set(equipmentAbilityClaims.map((claim) => claim.itemId));
+const equipmentAbilityChapterOrder = new Map(guideAreas.map((chapter, index) => [chapter.id, index] as const));
+const expectedEquipmentAbilityChapters = new Map<string, Set<string>>();
+for (const path of itemAcquisitionPaths) {
+  if (!equipmentAbilityItemIds.has(path.itemId)) continue;
+  const chapterIds = expectedEquipmentAbilityChapters.get(path.itemId) ?? new Set<string>();
+  chapterIds.add(path.chapterId);
+  expectedEquipmentAbilityChapters.set(path.itemId, chapterIds);
+}
+for (const itemId of equipmentAbilityItemIds) {
+  const expectedChapterIds = [...(expectedEquipmentAbilityChapters.get(itemId) ?? [])].sort((left, right) =>
+    (equipmentAbilityChapterOrder.get(left) ?? Number.MAX_SAFE_INTEGER) - (equipmentAbilityChapterOrder.get(right) ?? Number.MAX_SAFE_INTEGER));
+  const indexedChapterIds = equipmentAbilityChapterIds[itemId];
+  if (!indexedChapterIds || JSON.stringify(indexedChapterIds) !== JSON.stringify(expectedChapterIds)) {
+    errors.push(`Equipment ability chapter index for ${itemId} must match its item acquisition paths.`);
+  }
+}
+for (const itemId of Object.keys(equipmentAbilityChapterIds)) {
+  if (!equipmentAbilityItemIds.has(itemId)) errors.push(`Equipment ability chapter index references ${itemId} without an ability claim.`);
 }
 const daguerreoAbilityWarning = missablesById.get("missable.disc-3.aerial-exploration.daguerreo-unique-abilities");
 const runeBladeDisc3Path = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3-stock.daguerreo.rune-blade");

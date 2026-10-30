@@ -21,6 +21,7 @@ import {
   X,
 } from "lucide-react";
 import { androidAchievements, iosAchievements, ps4Trophies, steamAchievements, xboxAchievements, type AchievementRecord } from "./data/achievements";
+import { equipmentAbilityChapterIds } from "./data/equipmentAbilityChapters";
 import {
   excalibur2Checkpoints,
   EXCALIBUR_II_CUTOFF_SECONDS,
@@ -30,7 +31,7 @@ import {
 } from "./data/excalibur2";
 import { activeTimeEvents, movieCriticEligibleEvents, movieCriticTarget } from "./data/ates";
 import { enemyCatalogCoverage, enemyEncounters, enemyRecords, type EnemyFact, type EnemyRecord } from "./data/enemies";
-import { gameItems } from "./data/items";
+import { equipmentAbilityClaims, gameItems } from "./data/items";
 import {
   ateObjectiveDependencies,
   gameRouteCoverage,
@@ -1734,6 +1735,7 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
   onNavigate: (view: View) => void;
 }) {
   const [enemyQuery, setEnemyQuery] = useState("");
+  const [abilityQuery, setAbilityQuery] = useState("");
   const [enemyKindFilter, setEnemyKindFilter] = useState<"all" | EnemyRecord["kind"]>("all");
   const encounterKindCounts = enemyEncounters.reduce((counts, encounter) => ({ ...counts, [encounter.kind]: counts[encounter.kind] + 1 }), { fixed: 0, boss: 0, "random-pool": 0 });
   const filteredEnemies = enemyRecords.filter((enemy) => {
@@ -1777,6 +1779,32 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
         .sort((left, right) => (chapterOrder.get(left.enemy.chapterId) ?? Number.MAX_SAFE_INTEGER) - (chapterOrder.get(right.enemy.chapterId) ?? Number.MAX_SAFE_INTEGER) || left.enemy.name.localeCompare(right.enemy.name)),
     })).sort((left, right) => left.name.localeCompare(right.name));
   }, []);
+  const equipmentAbilityIndex = useMemo(() => {
+    const itemById = new globalThis.Map(gameItems.map((item) => [item.id, item] as const));
+    const byAbility = new globalThis.Map<string, globalThis.Map<string, { item: (typeof gameItems)[number]; sourceIds: Set<string> }>>();
+    for (const claim of equipmentAbilityClaims) {
+      const item = itemById.get(claim.itemId);
+      if (!item) continue;
+      const equipment = byAbility.get(claim.abilityName) ?? new globalThis.Map<string, { item: (typeof gameItems)[number]; sourceIds: Set<string> }>();
+      const entry = equipment.get(item.id) ?? { item, sourceIds: new Set<string>() };
+      claim.sourceIds.forEach((sourceId) => entry.sourceIds.add(sourceId));
+      equipment.set(item.id, entry);
+      byAbility.set(claim.abilityName, equipment);
+    }
+    return [...byAbility.entries()].map(([name, equipment]) => ({
+      name,
+      equipment: [...equipment.values()].map(({ item, sourceIds }) => ({
+        item,
+        sourceIds: [...sourceIds],
+        chapterIds: equipmentAbilityChapterIds[item.id] ?? [],
+      })).sort((left, right) => left.item.name.localeCompare(right.item.name)),
+    })).sort((left, right) => left.name.localeCompare(right.name));
+  }, []);
+  const normalizedAbilityQuery = abilityQuery.trim().toLowerCase();
+  const filteredEquipmentAbilityIndex = normalizedAbilityQuery
+    ? equipmentAbilityIndex.filter((ability) => ability.name.toLowerCase().includes(normalizedAbilityQuery) ||
+      ability.equipment.some(({ item }) => item.name.toLowerCase().includes(normalizedAbilityQuery)))
+    : equipmentAbilityIndex;
 
   return (
     <>
@@ -1921,6 +1949,46 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
         </div>
         <p className="enemy-coverage-footnote">This bestiary is partial. Expand a dossier to review its source scope, loot, encounter links, and any unresolved differences. Other areas and release-by-release parity remain to be researched.</p>
       </section>
+      <section className="equipment-ability-index" aria-labelledby="equipment-ability-index-heading">
+        <div className="equipment-ability-index-heading">
+          <div className="eyebrow">EQUIPMENT · LEARNING SOURCES · PARTIAL COVERAGE</div>
+          <h2 id="equipment-ability-index-heading">Equipment ability index</h2>
+          <p>{equipmentAbilityIndex.length} distinct ability names across {equipmentAbilityClaims.length} source-linked claims and {new Set(equipmentAbilityClaims.map((claim) => claim.itemId)).size} equipment items. Search or expand an ability to review its currently recorded equipment sources, acquisition chapters, and citations.</p>
+        </div>
+        <label className="equipment-ability-search">
+          <Search size={15} aria-hidden="true" />
+          <span className="sr-only">Search ability or equipment</span>
+          <input value={abilityQuery} onChange={(event) => setAbilityQuery(event.target.value)} placeholder="Search ability or equipment" />
+        </label>
+        <div className="equipment-ability-index-list">
+          {filteredEquipmentAbilityIndex.map((ability) => <details className="equipment-ability-entry" key={ability.name}>
+            <summary>
+              <span className="equipment-ability-name"><strong>{ability.name}</strong><small>{`${ability.equipment.length} equipment ${ability.equipment.length === 1 ? "source" : "sources"}`}</small></span>
+              <ChevronDown className="enemy-record-chevron" size={16} aria-hidden="true" />
+            </summary>
+            <ul className="equipment-ability-items">
+              {ability.equipment.map(({ item, sourceIds, chapterIds }) => <li className="equipment-ability-item" key={item.id}>
+                <strong>{item.name}</strong>
+                {chapterIds.length > 0 && <div className="equipment-ability-chapters">
+                  <span>Acquisition chapters</span>
+                  {chapterIds.map((chapterId) => {
+                    const chapter = guideAreas.find((area) => area.id === chapterId);
+                    return chapter ? <button type="button" className="inline-link" key={chapterId} onClick={() => onOpenChapter(chapter.id)}>{chapter.title}</button> : null;
+                  })}
+                </div>}
+                <div className="equipment-ability-sources">
+                  {sourceIds.map((sourceId) => {
+                    const source = sources.find((entry) => entry.id === sourceId);
+                    return source ? <a href={source.url} key={sourceId} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={10} aria-hidden="true" /></a> : null;
+                  })}
+                </div>
+              </li>)}
+            </ul>
+          </details>)}
+          {filteredEquipmentAbilityIndex.length === 0 && <p className="empty-state">No equipment ability claims match that search.</p>}
+        </div>
+        <p className="equipment-ability-index-note">This index reflects the equipment ability claims currently in the guide. Character eligibility, AP costs and mastery, full learning sources, and release-specific behavior are not yet complete; these entries are references, not progress controls.</p>
+      </section>
       <section className="blue-magic-index" aria-labelledby="blue-magic-index-heading">
         <div className="blue-magic-index-heading">
           <div>
@@ -1932,7 +2000,7 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
         <div className="blue-magic-index-list">
           {blueMagicIndex.map((spell) => <details className="blue-magic-spell" key={spell.name}>
             <summary>
-              <span className="blue-magic-spell-name"><strong>{spell.name}</strong><small>{spell.teachers.length} teacher record{spell.teachers.length === 1 ? "" : "s"}</small></span>
+              <span className="blue-magic-spell-name"><strong>{spell.name}</strong><small>{`${spell.teachers.length} teacher ${spell.teachers.length === 1 ? "record" : "records"}`}</small></span>
               <ChevronDown className="enemy-record-chevron" size={16} aria-hidden="true" />
             </summary>
             <ul className="blue-magic-teachers">

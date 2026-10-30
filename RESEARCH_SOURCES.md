@@ -536,6 +536,8 @@ The route graph now links all 143 missable records to 103 cutoff windows, includ
 
 ## Ability and Blue Magic coverage (2026-10-30)
 
+GameFAQs' [Abilities reference](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/abilities) presents ability access, Magic Stone costs, and equipment learning sources as separate fields. The current item database holds 263 equipment ability claims across 137 items and 125 distinct ability names. The new Reference index groups those existing claims by ability, links each item to recorded acquisition chapters, and provides the claim citations. This is a navigational view over partial records; it does not imply complete character eligibility, AP/mastery requirements, all learning methods, or release-specific behavior.
+
 [GameFAQs' Abilities reference](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/abilities) describes Quina's Eat command as the learning route for Blue Magic and lists source enemies for the skills. The current enemy records represent 24 distinct Blue Magic spell names across 81 source-linked teacher records; each spell has at least one existing walkthrough objective. The Reference view aggregates those records and links teachers back to their chapters. This is a location/reference index, not a proof that every teacher or encounter remains available on every release. The item database currently has 263 equipment-ability claims; complete learnable-ability, AP/mastery, summon, and release-availability coverage remains open.
 
 ## Platform and achievement evidence matrix
