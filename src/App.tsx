@@ -1715,6 +1715,7 @@ const partialReferenceSections = new Set([
   "Bosses",
   "Items and equipment",
   "Abilities and equipment sources",
+  "Blue Magic",
   "Synthesis",
   "Treasures and field pickups",
   "ATEs",
@@ -1758,6 +1759,24 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
     ].join(" ").toLowerCase();
     return relatedText.includes(query);
   });
+  const blueMagicIndex = useMemo(() => {
+    const bySpell = new globalThis.Map<string, Map<string, { enemy: EnemyRecord; sourceIds: Set<string> }>>();
+    for (const enemy of enemyRecords) {
+      for (const skill of enemy.blueMagic) {
+        const teachers = bySpell.get(skill.name) ?? new globalThis.Map<string, { enemy: EnemyRecord; sourceIds: Set<string> }>();
+        const teacher = teachers.get(enemy.id) ?? { enemy, sourceIds: new Set<string>() };
+        skill.sourceIds.forEach((sourceId) => teacher.sourceIds.add(sourceId));
+        teachers.set(enemy.id, teacher);
+        bySpell.set(skill.name, teachers);
+      }
+    }
+    const chapterOrder = new globalThis.Map(guideAreas.map((chapter, index) => [chapter.id, index] as const));
+    return [...bySpell.entries()].map(([name, teachers]) => ({
+      name,
+      teachers: [...teachers.values()].map(({ enemy, sourceIds }) => ({ enemy, sourceIds: [...sourceIds] }))
+        .sort((left, right) => (chapterOrder.get(left.enemy.chapterId) ?? Number.MAX_SAFE_INTEGER) - (chapterOrder.get(right.enemy.chapterId) ?? Number.MAX_SAFE_INTEGER) || left.enemy.name.localeCompare(right.enemy.name)),
+    })).sort((left, right) => left.name.localeCompare(right.name));
+  }, []);
 
   return (
     <>
@@ -1901,6 +1920,41 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
           {filteredEnemies.length === 0 && <p className="empty-state">No enemy records match those filters.</p>}
         </div>
         <p className="enemy-coverage-footnote">This bestiary is partial. Expand a dossier to review its source scope, loot, encounter links, and any unresolved differences. Other areas and release-by-release parity remain to be researched.</p>
+      </section>
+      <section className="blue-magic-index" aria-labelledby="blue-magic-index-heading">
+        <div className="blue-magic-index-heading">
+          <div>
+            <div className="eyebrow">QUINA · BLUE MAGIC · PARTIAL COVERAGE</div>
+            <h2 id="blue-magic-index-heading">Blue Magic spell index</h2>
+            <p>{blueMagicIndex.length} distinct spells across {blueMagicIndex.reduce((total, spell) => total + spell.teachers.length, 0)} source-linked enemy records. Expand a spell to review its known teachers, open the walkthrough chapter, and follow the enemy-level citations.</p>
+          </div>
+        </div>
+        <div className="blue-magic-index-list">
+          {blueMagicIndex.map((spell) => <details className="blue-magic-spell" key={spell.name}>
+            <summary>
+              <span className="blue-magic-spell-name"><strong>{spell.name}</strong><small>{spell.teachers.length} teacher record{spell.teachers.length === 1 ? "" : "s"}</small></span>
+              <ChevronDown className="enemy-record-chevron" size={16} aria-hidden="true" />
+            </summary>
+            <ul className="blue-magic-teachers">
+              {spell.teachers.map(({ enemy, sourceIds }) => {
+                const chapter = guideAreas.find((area) => area.id === enemy.chapterId);
+                return <li className="blue-magic-teacher" key={enemy.id}>
+                  <div className="blue-magic-teacher-heading">
+                    <span><strong>{enemy.name}</strong><small>{chapter?.title ?? "Chapter not assigned"}</small></span>
+                    {chapter && <button type="button" className="inline-link" onClick={() => onOpenChapter(chapter.id)}>Open chapter</button>}
+                  </div>
+                  <div className="blue-magic-teacher-sources">
+                    {sourceIds.map((sourceId) => {
+                      const source = sources.find((item) => item.id === sourceId);
+                      return source ? <a href={source.url} key={sourceId} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={10} aria-hidden="true" /></a> : null;
+                    })}
+                  </div>
+                </li>;
+              })}
+            </ul>
+          </details>)}
+        </div>
+        <p className="blue-magic-index-note">Quina learns a listed skill by successfully using Eat on a teacher. This index groups the enemy records already in the reference; it does not prove each encounter is available on every release. Use the linked chapter checklist to track each route opportunity, and check the source notes where teacher or access claims differ.</p>
       </section>
       <section className="reference-coverage" aria-label="Reference database inventory">
         {referenceInventory.map((item, index) => {

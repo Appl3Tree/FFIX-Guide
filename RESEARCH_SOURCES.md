@@ -534,6 +534,10 @@ The route graph now links all 143 missable records to 103 cutoff windows, includ
 
 [GameFAQs' Abilities table](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/abilities) and [RPGClassics' ability table](https://shrines.rpgclassics.com/psx/ffix/abilities.shtml) independently list Freya's Luna only on Trident and Six Dragons only on Heavy Lance, and Steiner's Power Break only on Diamond Sword and Magic Break only on Flame Saber. GameFAQs' item, route, and shop references document the Oeilvert and Desert Palace Mogshop stock, the Oeilvert Planetarium Diamond Sword chest, and the relevant Esto Gaza stock. These support the final documented Disc III learning opportunities in the reviewed original PlayStation source set. The full post-transition, direct-game, and version-specific ability-source audit remains partial, so these catalog listings do not establish permanent ability loss across releases.
 
+## Ability and Blue Magic coverage (2026-10-30)
+
+[GameFAQs' Abilities reference](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/abilities) describes Quina's Eat command as the learning route for Blue Magic and lists source enemies for the skills. The current enemy records represent 24 distinct Blue Magic spell names across 81 source-linked teacher records; each spell has at least one existing walkthrough objective. The Reference view aggregates those records and links teachers back to their chapters. This is a location/reference index, not a proof that every teacher or encounter remains available on every release. The item database currently has 263 equipment-ability claims; complete learnable-ability, AP/mastery, summon, and release-availability coverage remains open.
+
 ## Platform and achievement evidence matrix
 
 | Product/build | Verified platform support | Achievement evidence as of 2026-10-26 | Unresolved |
