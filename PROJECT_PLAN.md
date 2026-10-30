@@ -1,10 +1,12 @@
 # Project plan
 
-Last updated: 2026-10-29
+Last updated: 2026-10-30
 
 The target remains the full, source-verified FFIX guide in the project brief. A working interface, a heading inventory, or a few authored chapters do not count as complete coverage.
 
 See [TASK_BACKLOG.md](TASK_BACKLOG.md) for the ordered, evidence-based work queue, [CONTENT_COVERAGE.md](CONTENT_COVERAGE.md) for subsystem completion evidence, and [USER_SETUP_CHECKLIST.md](USER_SETUP_CHECKLIST.md) for consolidated account-owner actions.
+
+**B01 Kupo Nut rejoin source scope (2026-10-30):** Added Final Fantasy Extreme's indexed Fossile Roo walkthrough text to corroborate returning through Gizamaluke's Grotto to the world map and continuing toward Qu's Marsh after Moguta's Elixir exchange. Its page requires a verification challenge on direct retrieval, and it does not establish Dragon's Gate availability; that detail remains supported by GameFAQs' Disc II walkthrough alone. Updated the source registry, route edge, data audit, and regression coverage. Validation passes: tests 185/185, lint, typecheck/build, data audit (0 errors; 190 coverage warnings), and `git diff --check`; scope is 44 chapters, 143 missables, 873 objectives, and 483 sources. Full guide research, gameplay/release verification, and owner review remain open.
 
 **B05 Lindblum synthesis crosswalk (2026-10-29):** Cross-checked the initial six Disc I Lindblum recipes and all 25 later Lindblum recipes against GameFAQs Shops and RPGClassics. Added the missing Disc I Butterfly Sword and The Ogre paths, tied all six initial outputs to a shared Lindblum shop objective, and linked the objective to the walkthrough. Cotton Robe retains the 1,000-vs-2,000-Gil GameFAQs table discrepancy. The later shop has all 25 source-listed paths; Rune Tooth remains cost-conflicted (1,000 vs 2,000 Gil), and Magician Robe and Extension retain separate GameFAQs Items price differences. Tests pass 184/184; lint, typecheck, data audit (0 errors, 190 coverage warnings), production build, and `git diff --check` pass. Scope: 44 chapters, 873 objectives, 482 sources, 249 items, 1,658 paths, 64 recipes, 140 inventory targets, and 263 ability claims. Vite's large-chunk advisory and direct shop/build verification remain open.
 

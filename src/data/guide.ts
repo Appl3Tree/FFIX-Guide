@@ -716,6 +716,14 @@ export const sources = [
     notes: "Original PlayStation route for Quina's return, Frog Catching, Kupo Nut detours, Chocograph #5, Lani, Fossil Roo's chests and Mognet, mining rewards, and the one-way Gargant exit. Its Lani boss table lists Level 19, 5,709 HP, 4,802 MP, and Common Ether, Uncommon Gladius, and Semi-Rare Coral Sword steals; the 5,709 HP is kept beside the older Boss Guide's 5,708 claim. It explicitly documents the Disc II Moguta delivery for an Elixir and directs the party back to Dragon's Gate, which remains open, before proceeding to Qu's Marsh; it directly supports the optional return and rejoin. It explicitly labels the terminal ivy-room switch No. 3 before the lower-right exit and says prior Fossil Roo areas cannot be revisited after the ride. The item sweep includes the post-Lani Elixir, Fairy Earrings, Ether chest, Lamia's Tiara, and Survival Vest; other item references document later replacement sources. Frog-pool advice differs from the guide's breeding-pair recommendation; the conflict is retained.",
   },
   {
+    id: "ffextreme-fossil-roo",
+    title: "Fossile Roo — Disc II walkthrough",
+    publisher: "Final Fantasy Extreme",
+    url: "https://ffextreme.com/ff9/walkthrough-fossile-roo/",
+    accessed: "2026-10-30",
+    notes: "The search-indexed walkthrough text describes delivering the optional Kupo Nut to Moguta for an Elixir, traveling through Gizamaluke's Grotto back to the world map, and then approaching Qu's Marsh. Direct retrieval returned a verification challenge, so these details are recorded from indexed text. It independently supports the Grotto-to-world-map continuation, but does not establish that Dragon's Gate remains open.",
+  },
+  {
     id: "gamefaqs-outer-continent-71891",
     title: "Outer Continent — Disc II walkthrough",
     publisher: "GameFAQs",

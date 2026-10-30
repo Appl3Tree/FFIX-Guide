@@ -52,6 +52,18 @@ test("the researched story route simulates through the ending and all optional p
   }
 });
 
+test("the Disc II Kupo Nut rejoin separates Dragon's Gate evidence from the world-map return", () => {
+  const rejoin = gameRouteEdges.find((edge) => edge.id === "detour.journey-to-outer-continent-kupo-nut-rejoin");
+  const gamefaqs = sources.find((source) => source.id === "gamefaqs-journey-to-outer-continent-71891");
+  const ffextreme = sources.find((source) => source.id === "ffextreme-fossil-roo");
+
+  assert.deepEqual(rejoin.sourceIds, ["gamefaqs-journey-to-outer-continent-71891", "ffextreme-fossil-roo"]);
+  assert.match(rejoin.summary, /GameFAQs specifically says Dragon's Gate remains open/);
+  assert.match(gamefaqs.notes, /back to Dragon's Gate, which remains open/);
+  assert.match(ffextreme.notes, /back to the world map.*approaching Qu's Marsh/);
+  assert.match(ffextreme.notes, /does not establish that Dragon's Gate remains open/);
+});
+
 test("Alexandria's forced Mistodon sequence has partial chapter-level preparation without a guessed party level", () => {
   const section = walkthroughChapters
     .find((chapter) => chapter.areaId === "disc-3.trouble-on-the-home-front")

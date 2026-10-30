@@ -1255,8 +1255,8 @@ export const gameRouteEdges: GameRouteEdge[] = [
     fromChapterId: "disc-1.journey-to-burmecia",
     toChapterId: "disc-2.journey-to-outer-continent",
     relationship: "rejoin",
-    summary: "After Moguta's optional Kupo Nut delivery, return to Dragon's Gate, which remains open, and resume the required route to Qu's Marsh and Fossil Roo.",
-    sourceIds: ["gamefaqs-journey-to-outer-continent-71891"],
+    summary: "After Moguta's optional Kupo Nut delivery, travel through Gizamaluke's Grotto back to the world map and continue to Qu's Marsh and Fossil Roo; GameFAQs specifically says Dragon's Gate remains open.",
+    sourceIds: ["gamefaqs-journey-to-outer-continent-71891", "ffextreme-fossil-roo"],
   },
 ];
 
