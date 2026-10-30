@@ -4481,6 +4481,8 @@ const plantBrainStealsObjective = objectivesById.get(plantBrainStealsObjectiveId
 const plantBrainStealsWarning = missablesById.get("missable.disc-1.evil-forest.plant-brain-steals");
 const plantBrainStealsEncounter = enemyEncounters.find((encounter) => encounter.id === "encounter.evil-forest.plant-brain");
 const plantBrainStealsRecord = enemyRecords.find((enemy) => enemy.id === "enemy.plant-brain");
+const plantBrainPrepSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-1.evil-forest")?.sections.find((section) => section.id === "plant-brain");
+const plantBrainChapterPreparation = plantBrainPrepSection?.preparationGuidance;
 const plantBrainStealExpectations = [
   {
     slot: "common",
@@ -4518,6 +4520,18 @@ if (!plantBrainStealsObjective || !plantBrainStealsWarning || plantBrainStealsWa
   !plantBrainStealsWarning.note?.includes("GameFAQs and Gamer Guides label the Iron Helm steal Uncommon") ||
   !plantBrainStealsWarning.note.includes("Jegged labels it Rare and reports 6% per connected attempt")) {
   errors.push("Plant Brain's Eye Drops and Iron Helm steals must link to their exact chance-based slots, encounter, objective, warning, and sources while preserving the Uncommon/Rare conflict.");
+}
+if (!plantBrainChapterPreparation ||
+  plantBrainChapterPreparation.suggestedLevelRange?.min !== 3 || plantBrainChapterPreparation.suggestedLevelRange.max !== 5 ||
+  !plantBrainChapterPreparation.levelRationale.includes("not a tested minimum or requirement") ||
+  !plantBrainChapterPreparation.levelRationale.includes("specific to that challenge route") ||
+  !plantBrainChapterPreparation.optionalGrinding.includes("not needed for story progress") ||
+  !plantBrainChapterPreparation.optionalGrinding.includes("Excalibur II route targets zero random encounters") ||
+  !plantBrainChapterPreparation.setupAdvice.includes("Blank joins during it") ||
+  !plantBrainChapterPreparation.setupAdvice.includes("Eye Drops ready for Pollen's Darkness") ||
+  !plantBrainChapterPreparation.setupAdvice.includes("no exact Blank join threshold") ||
+  !["gamefaqs-evil-forest-71891", "jegged-evil-forest", "vgkami-evil-forest", "gamefaqs-no-equipment-29826", "gamefaqs-perfect-game-41181"].every((sourceId) => plantBrainChapterPreparation.sourceIds.includes(sourceId) && plantBrainPrepSection.sourceIds.includes(sourceId))) {
+  errors.push("Plant Brain's chapter preparation must keep its optional level advice and Excalibur II encounter plan source-scoped, describe the forced party handoff, and retain source provenance.");
 }
 const earlyBossDropExpectations = [
   {

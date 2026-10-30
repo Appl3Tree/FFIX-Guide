@@ -398,7 +398,15 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "plant-brain",
         title: "Plant Brain — steal window and boss preparation",
         summary: "Prepare at Monty's spring before approaching Garnet. Fire is effective; Thunder is the main threat, and Pollen can blind physical attackers.",
-        sourceIds: ["gamefaqs-evil-forest-71891", "jegged-evil-forest", "vgkami-evil-forest"],
+        sourceIds: ["gamefaqs-evil-forest-71891", "jegged-evil-forest", "vgkami-evil-forest", "gamefaqs-no-equipment-29826", "gamefaqs-perfect-game-41181"],
+        preparationGuidance: {
+          suggestedLevelRange: { min: 3, max: 5 },
+          levelRationale: "Optional comfort range summarized from secondary recommendations: VGKAMI suggests level 3, Jegged lists level 3–4, and a PlayStation no-equipment challenge guide suggests level 4–5. These are route recommendations, not a tested minimum or requirement; the 4–5 suggestion is specific to that challenge route.",
+          optionalGrinding: "Monty's spring restores HP and MP for free, so a short grind is available if the fight feels risky. It is not needed for story progress. The original PlayStation Excalibur II route targets zero random encounters and has its own EXP plan; follow that route instead of adding unbudgeted fights.",
+          setupAdvice: "Use the last spring to heal fully and save, then equip the party: Zidane, Steiner, and Vivi start the fight, and Blank joins during it. Use Vivi's Fire and Steiner's Fire Sword against Plant Brain's weakness. Keep Eye Drops ready for Pollen's Darkness and consider Silk Shirts or Rubber Helm against Thunder. Zidane can attempt the one-time Eye Drops and Iron Helm steals; no exact Blank join threshold is established.",
+          confidence: "partial",
+          sourceIds: ["gamefaqs-evil-forest-71891", "jegged-evil-forest", "vgkami-evil-forest", "gamefaqs-no-equipment-29826", "gamefaqs-perfect-game-41181"],
+        },
         steps: [
           {
             id: "plant-brain-steal-window",

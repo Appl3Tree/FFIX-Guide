@@ -102,6 +102,25 @@ test("Gizamaluke's checkpoint separates standard preparation from challenge and 
   assert.ok(section.steps.some((step) => step.id === "journey-gizamaluke-preparation"));
 });
 
+test("Plant Brain's checkpoint keeps optional leveling and its forced party handoff explicit", () => {
+  const section = walkthroughChapters
+    .find((chapter) => chapter.areaId === "disc-1.evil-forest")
+    ?.sections.find((entry) => entry.id === "plant-brain");
+  const guidance = section?.preparationGuidance;
+
+  assert.ok(guidance);
+  assert.deepEqual(guidance.suggestedLevelRange, { min: 3, max: 5 });
+  assert.match(guidance.levelRationale, /not a tested minimum or requirement/);
+  assert.match(guidance.levelRationale, /specific to that challenge route/);
+  assert.match(guidance.optionalGrinding, /not needed for story progress/);
+  assert.match(guidance.optionalGrinding, /Excalibur II route targets zero random encounters/);
+  assert.match(guidance.setupAdvice, /Blank joins during it/);
+  assert.match(guidance.setupAdvice, /Eye Drops ready for Pollen's Darkness/);
+  assert.match(guidance.setupAdvice, /no exact Blank join threshold/);
+  assert.ok(guidance.sourceIds.every((sourceId) => section.sourceIds.includes(sourceId)));
+  assert.ok(section.steps.some((step) => step.id === "plant-brain-strategy"));
+});
+
 test("Alexandria's forced Mistodon sequence has partial chapter-level preparation without a guessed party level", () => {
   const section = walkthroughChapters
     .find((chapter) => chapter.areaId === "disc-3.trouble-on-the-home-front")
