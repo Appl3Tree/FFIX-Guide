@@ -2,7 +2,7 @@
 
 Last updated: 2026-10-30
 
-Latest B06 equipment ability index — Reference now groups 125 ability names from 263 sourced equipment claims across 137 items, with acquisition chapter links and claim citations. Character eligibility, Magic Stone/AP costs, complete learnable-ability coverage, and direct release/game behavior remain open.
+Latest B06 support mastery reference — Reference now includes all eight source-listed playable-character Support Ability tables: 252 character/ability entries with Magic Stone and AP-to-master values. Search works by ability, character, or equipment; current equipment coverage remains 263 partial claims across 137 items. Lint and production build/typecheck/data audit pass with 0 errors and 190 partial-coverage warnings across 484 sources. This is not a learned/unlearned tracker, and complete action-ability access, learning sources, browser review, and direct release/game behavior remain open.
 
 Latest B07 Plant Brain preparation — Added structured setup at the Evil Forest boss checkpoint. The level 3–5 range is optional and source-scoped, the PlayStation no-equipment challenge benchmark stays distinct, and the Excalibur II encounter plan is kept separate. The panel covers the forced party opening and handoff, Fire, Thunder protection, Pollen's Darkness, and steals. Tests pass 188/188; lint, build/typecheck, data audit (0 errors; 190 coverage warnings), and `git diff --check` pass. Guide scope remains 44 chapters, 143 missables, 873 objectives, and 483 sources; wider route and release verification remain open.
 

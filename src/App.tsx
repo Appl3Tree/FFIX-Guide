@@ -21,6 +21,7 @@ import {
   X,
 } from "lucide-react";
 import { androidAchievements, iosAchievements, ps4Trophies, steamAchievements, xboxAchievements, type AchievementRecord } from "./data/achievements";
+import { supportAbilityMastery } from "./data/abilityMastery";
 import { equipmentAbilityChapterIds } from "./data/equipmentAbilityChapters";
 import {
   excalibur2Checkpoints,
@@ -1800,11 +1801,28 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
       })).sort((left, right) => left.item.name.localeCompare(right.item.name)),
     })).sort((left, right) => left.name.localeCompare(right.name));
   }, []);
+  const abilityReferenceIndex = useMemo(() => {
+    const references = new globalThis.Map(equipmentAbilityIndex.map((ability) => [ability.name, {
+      ...ability,
+      mastery: [] as typeof supportAbilityMastery,
+    }] as const));
+    for (const mastery of supportAbilityMastery) {
+      const ability = references.get(mastery.abilityName) ?? {
+        name: mastery.abilityName,
+        equipment: [] as typeof equipmentAbilityIndex[number]["equipment"],
+        mastery: [] as typeof supportAbilityMastery,
+      };
+      ability.mastery.push(mastery);
+      references.set(mastery.abilityName, ability);
+    }
+    return [...references.values()].sort((left, right) => left.name.localeCompare(right.name));
+  }, [equipmentAbilityIndex]);
   const normalizedAbilityQuery = abilityQuery.trim().toLowerCase();
   const filteredEquipmentAbilityIndex = normalizedAbilityQuery
-    ? equipmentAbilityIndex.filter((ability) => ability.name.toLowerCase().includes(normalizedAbilityQuery) ||
+    ? abilityReferenceIndex.filter((ability) => ability.name.toLowerCase().includes(normalizedAbilityQuery) ||
+      ability.mastery.some(({ character }) => character.toLowerCase().includes(normalizedAbilityQuery)) ||
       ability.equipment.some(({ item }) => item.name.toLowerCase().includes(normalizedAbilityQuery)))
-    : equipmentAbilityIndex;
+    : abilityReferenceIndex;
 
   return (
     <>
@@ -1951,22 +1969,36 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
       </section>
       <section className="equipment-ability-index" aria-labelledby="equipment-ability-index-heading">
         <div className="equipment-ability-index-heading">
-          <div className="eyebrow">EQUIPMENT · LEARNING SOURCES · PARTIAL COVERAGE</div>
-          <h2 id="equipment-ability-index-heading">Equipment ability index</h2>
-          <p>{equipmentAbilityIndex.length} distinct ability names across {equipmentAbilityClaims.length} source-linked claims and {new Set(equipmentAbilityClaims.map((claim) => claim.itemId)).size} equipment items. Search or expand an ability to review its currently recorded equipment sources, acquisition chapters, and citations.</p>
+          <div className="eyebrow">CHARACTER MASTERY · EQUIPMENT SOURCES · PARTIAL COVERAGE</div>
+          <h2 id="equipment-ability-index-heading">Ability reference</h2>
+          <p>{abilityReferenceIndex.length} ability names, including {supportAbilityMastery.length} character-specific support mastery entries for {new Set(supportAbilityMastery.map((entry) => entry.character)).size} characters. The current item catalog records {equipmentAbilityClaims.length} equipment ability claims across {new Set(equipmentAbilityClaims.map((claim) => claim.itemId)).size} items; gear-source coverage remains partial.</p>
         </div>
         <label className="equipment-ability-search">
           <Search size={15} aria-hidden="true" />
-          <span className="sr-only">Search ability or equipment</span>
-          <input value={abilityQuery} onChange={(event) => setAbilityQuery(event.target.value)} placeholder="Search ability or equipment" />
+          <span className="sr-only">Search ability, character, or equipment</span>
+          <input value={abilityQuery} onChange={(event) => setAbilityQuery(event.target.value)} placeholder="Search ability, character, or equipment" />
         </label>
         <div className="equipment-ability-index-list">
           {filteredEquipmentAbilityIndex.map((ability) => <details className="equipment-ability-entry" key={ability.name}>
             <summary>
-              <span className="equipment-ability-name"><strong>{ability.name}</strong><small>{`${ability.equipment.length} equipment ${ability.equipment.length === 1 ? "source" : "sources"}`}</small></span>
+              <span className="equipment-ability-name"><strong>{ability.name}</strong><small>{ability.mastery.length > 0 ? `${ability.mastery.length} character${ability.mastery.length === 1 ? "" : "s"} · ` : ""}{ability.equipment.length > 0 ? `${ability.equipment.length} equipment ${ability.equipment.length === 1 ? "source" : "sources"}` : "no equipment source recorded"}</small></span>
               <ChevronDown className="enemy-record-chevron" size={16} aria-hidden="true" />
             </summary>
-            <ul className="equipment-ability-items">
+            {ability.mastery.length > 0 && <section className="equipment-ability-mastery" aria-label={`${ability.name} character mastery requirements`}>
+              <div className="equipment-ability-subheading">
+                <h3>Support mastery</h3>
+                {ability.mastery[0]?.sourceIds.map((sourceId) => {
+                  const source = sources.find((entry) => entry.id === sourceId);
+                  return source ? <a key={sourceId} href={source.url} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={10} aria-hidden="true" /></a> : null;
+                })}
+              </div>
+              <table className="equipment-ability-mastery-table">
+                <caption className="sr-only">Magic Stone and AP requirements to master {ability.name} by character</caption>
+                <thead><tr><th scope="col">Character</th><th scope="col">Magic Stones</th><th scope="col">AP to master</th></tr></thead>
+                <tbody>{ability.mastery.map((entry) => <tr key={entry.id}><th scope="row">{entry.character}</th><td>{entry.magicStones}</td><td>{entry.apToMaster}</td></tr>)}</tbody>
+              </table>
+            </section>}
+            {ability.equipment.length > 0 ? <ul className="equipment-ability-items">
               {ability.equipment.map(({ item, sourceIds, chapterIds }) => <li className="equipment-ability-item" key={item.id}>
                 <strong>{item.name}</strong>
                 {chapterIds.length > 0 && <div className="equipment-ability-chapters">
@@ -1983,11 +2015,11 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
                   })}
                 </div>
               </li>)}
-            </ul>
+            </ul> : <p className="equipment-ability-index-note">No equipment learning source is represented in the current item catalog for this ability.</p>}
           </details>)}
-          {filteredEquipmentAbilityIndex.length === 0 && <p className="empty-state">No equipment ability claims match that search.</p>}
+          {filteredEquipmentAbilityIndex.length === 0 && <p className="empty-state">No ability, character, or equipment name matches that search.</p>}
         </div>
-        <p className="equipment-ability-index-note">This index reflects the equipment ability claims currently in the guide. Character eligibility, AP costs and mastery, full learning sources, and release-specific behavior are not yet complete; these entries are references, not progress controls.</p>
+        <p className="equipment-ability-index-note">Support ability Magic Stone and AP values are transcribed from GameFAQs’ original PlayStation character tables. This is reference information, not save progress: owning an item does not mark an ability mastered, and ability learning is not tracked here yet. Equipment sources remain partial, and release-specific behavior is unverified.</p>
       </section>
       <section className="blue-magic-index" aria-labelledby="blue-magic-index-heading">
         <div className="blue-magic-index-heading">

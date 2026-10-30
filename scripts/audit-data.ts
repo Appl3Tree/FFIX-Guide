@@ -7,6 +7,7 @@ import { findObjectiveDependencyCycles } from "../src/domain/progression.ts";
 import { chocoboBeachLocations, chocoboBeachObjectiveId, chocoboBeachObjectiveIds } from "../src/data/chocobo.ts";
 import { equipmentAbilityClaims, gameItems, itemAcquisitionPaths, itemCatalogCoverage, sourceInventoryTargets } from "../src/data/items.ts";
 import { equipmentAbilityChapterIds } from "../src/data/equipmentAbilityChapters.ts";
+import { supportAbilityMastery } from "../src/data/abilityMastery.ts";
 import { synthesisRecipes } from "../src/data/synthesis.ts";
 import { walkthroughChapters } from "../src/data/walkthrough.ts";
 import { enemyCatalogCoverage, enemyEncounters, enemyRecords } from "../src/data/enemies.ts";
@@ -31,6 +32,8 @@ checkUnique("item acquisition path", itemAcquisitionPaths.map((path) => path.id)
 checkUnique("synthesis recipe", synthesisRecipes.map((recipe) => recipe.id));
 checkUnique("source inventory target", sourceInventoryTargets.map((target) => target.id));
 checkUnique("equipment ability claim", equipmentAbilityClaims.map((claim) => claim.id));
+checkUnique("support ability mastery", supportAbilityMastery.map((entry) => entry.id));
+checkUnique("character/support ability pair", supportAbilityMastery.map((entry) => `${entry.character}:${entry.abilityName}`));
 checkUnique("Steam achievement", steamAchievements.map((achievement) => achievement.id));
 checkUnique("PS4 trophy", ps4Trophies.map((achievement) => achievement.id));
 checkUnique("Xbox achievement", xboxAchievements.map((achievement) => achievement.id));
@@ -55,6 +58,41 @@ checkUnique("Ragtime Mouse question", ragtimeMouseQuestions.map((question) => qu
 checkUnique("Ragtime Mouse objective", ragtimeMouseQuestions.map((question) => question.objectiveId));
 
 const sourceIds = new Set(sources.map((source) => source.id));
+const supportMasteryExpectedCounts = new Map([
+  ["Zidane", 40], ["Vivi", 24], ["Steiner", 36], ["Dagger", 24],
+  ["Freya", 40], ["Quina", 24], ["Eiko", 24], ["Amarant", 40],
+]);
+const supportMasteryCounts = new Map<string, number>();
+for (const entry of supportAbilityMastery) {
+  supportMasteryCounts.set(entry.character, (supportMasteryCounts.get(entry.character) ?? 0) + 1);
+  if (!Number.isInteger(entry.magicStones) || entry.magicStones <= 0 || !Number.isInteger(entry.apToMaster) || entry.apToMaster <= 0) {
+    errors.push(`Support mastery ${entry.id} must have positive whole-number Magic Stone and AP costs.`);
+  }
+  if (!entry.sourceIds.length || entry.sourceIds.some((sourceId) => !sourceIds.has(sourceId))) {
+    errors.push(`Support mastery ${entry.id} must link to a registered source.`);
+  }
+}
+if (supportAbilityMastery.length !== 252 || supportMasteryCounts.size !== supportMasteryExpectedCounts.size) {
+  errors.push("Support ability mastery must include the eight complete character tables (252 entries total).");
+}
+for (const [character, expectedCount] of supportMasteryExpectedCounts) {
+  if (supportMasteryCounts.get(character) !== expectedCount) {
+    errors.push(`${character}'s support ability mastery table must include ${expectedCount} source-listed entries.`);
+  }
+}
+for (const [character, abilityName, magicStones, apToMaster] of [
+  ["Zidane", "Auto-Life", 12, 130],
+  ["Steiner", "Auto-Regen", 10, 75],
+  ["Freya", "High Tide", 8, 20],
+  ["Quina", "High Tide", 8, 250],
+  ["Eiko", "Boost", 12, 150],
+  ["Amarant", "Counter", 8, 240],
+] as const) {
+  const entry = supportAbilityMastery.find((mastery) => mastery.character === character && mastery.abilityName === abilityName);
+  if (entry?.magicStones !== magicStones || entry.apToMaster !== apToMaster) {
+    errors.push(`${character}'s ${abilityName} Magic Stone/AP values must match the linked character table.`);
+  }
+}
 const objectiveIds = new Set(objectives.map((objective) => objective.id));
 const gameItemIds = new Set(gameItems.map((item) => item.id));
 const synthesisRecipeIds = new Set(synthesisRecipes.map((recipe) => recipe.id));
@@ -12142,6 +12180,7 @@ console.log(`Objective dependencies: ${objectiveDependencies.length} total (${at
 console.log(`Route cutoffs: ${gameRouteCutoffs.length} windows link ${linkedRouteMissableIds.size}/${missables.length} missable warnings; ${missables.filter((record) => record.severity === "high" || record.severity === "critical").length} high/critical records are included.`);
 console.log(`Optional route connectivity: ${optionalRouteBranchesWithRejoin}/${optionalRouteBranches.length} branch edges reach their launch chapter or a forward required-story chapter.`);
 console.log(`Items: ${gameItems.length} partial item record(s), ${itemAcquisitionPaths.length} source-linked acquisition path(s) across ${itemCatalogCoverage.chapterIds.length} chapter slices; ${synthesisRecipes.length} synthesis recipe(s); ${sourceInventoryTargets.length} source inventory target(s), ${equipmentAbilityClaims.length} partial ability claim(s).`);
+console.log(`Support mastery: ${supportAbilityMastery.length} character-specific entries across ${new Set(supportAbilityMastery.map((entry) => entry.abilityName)).size} abilities.`);
 console.log(`Cleyra shops: ${cleyraShopPaths.length} priced stock path(s) for ${cleyraProductIds.length} unique products; ${cleyraProductsWithLaterPaths.length} have a later acquisition path.`);
 console.log(`Enemy reference: ${enemyRecords.length} partial record(s) across ${enemyCatalogCoverage.chapterIds.length} chapter slice(s), with ${enemyEncounters.length} encounter group(s).`);
 for (const warning of warnings) console.warn(`WARN: ${warning}`);

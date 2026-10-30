@@ -675,6 +675,16 @@ h1, h2, p { margin-top: 0; }
 .equipment-ability-name { min-width: 0; display: grid; gap: 3px; }
 .equipment-ability-name strong { color: #394741; font: 500 16px var(--serif); }
 .equipment-ability-name small { color: #788178; font-size: 9px; }
+.equipment-ability-mastery { padding: 9px 0 10px; border-top: 1px solid #edebe4; }
+.equipment-ability-subheading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-bottom: 5px; }
+.equipment-ability-subheading h3 { margin: 0; color: #52645a; font-size: 9px; font-weight: 650; }
+.equipment-ability-subheading a { display: inline-flex; align-items: center; gap: 3px; color: #637a6d; font-size: 8px; text-decoration: none; }
+.equipment-ability-subheading a:hover, .equipment-ability-subheading a:focus-visible { color: #3f6459; text-decoration: underline; }
+.equipment-ability-mastery-table { width: 100%; border-collapse: collapse; color: #59665e; font-size: 9px; }
+.equipment-ability-mastery-table th, .equipment-ability-mastery-table td { padding: 4px 5px; border-bottom: 1px solid #f0eee8; text-align: left; }
+.equipment-ability-mastery-table thead th { color: #899087; font-size: 8px; font-weight: 550; }
+.equipment-ability-mastery-table tbody th { font-weight: 550; }
+.equipment-ability-mastery-table td { font-variant-numeric: tabular-nums; }
 .equipment-ability-items { display: grid; gap: 0; margin: 0; padding: 0 5px 10px; list-style: none; }
 .equipment-ability-item { min-width: 0; padding: 9px 0; border-top: 1px solid #edebe4; }
 .equipment-ability-item > strong { color: #506157; font-size: 10px; font-weight: 650; }
