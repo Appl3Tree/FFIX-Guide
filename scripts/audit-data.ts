@@ -3604,6 +3604,7 @@ if (!antlionAnnoyntmentDrop || antlionAnnoyntmentDrop.itemId !== "game-item.anno
 const antlionPreparation = antlionRecord?.preparationGuidance;
 const antlionPreparationSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.cleyra")?.sections.find((section) => section.id === "cleyra-settlement-before-antlion");
 const antlionPreparationStep = antlionPreparationSection?.steps.find((step) => step.id === "cleyra-prepare-antlion");
+const antlionChapterPreparation = antlionPreparationSection?.preparationGuidance;
 if (!antlionEncounter || antlionEncounter.kind !== "boss" ||
   !antlionEncounter.formation.some((member) => member.enemyId === "enemy.antlion-cleyra" && member.quantity === 1) ||
   !antlionRecord || antlionRecord.kind !== "boss" || antlionRecord.stats.find((stat) => stat.field === "level")?.value !== 16 ||
@@ -3614,10 +3615,21 @@ if (!antlionEncounter || antlionEncounter.kind !== "boss" ||
   !antlionPreparation.setupAdvice.includes("Counter") || !antlionPreparation.setupAdvice.includes("White Wind") ||
   !antlionPreparation.setupAdvice.includes("Sandstorm") || !antlionPreparation.setupAdvice.includes("Vivi's Ice") ||
   !antlionPreparation.sourceIds.includes("gamefaqs-boss-guide-31490") || !antlionPreparation.sourceIds.includes("kamigame-antlion") ||
+  !antlionChapterPreparation || antlionChapterPreparation.suggestedLevelRange !== undefined ||
+  !antlionChapterPreparation.levelRationale.includes("Level 16 is an enemy stat") ||
+  !antlionChapterPreparation.levelRationale.includes("do not recommend a normal-party level range") ||
+  !antlionChapterPreparation.difficultyAssessment?.includes("subjective single-source rating") ||
+  !antlionChapterPreparation.optionalGrinding.includes("no numeric grind target") ||
+  !antlionChapterPreparation.optionalGrinding.includes("timed and low-EXP plan") ||
+  !antlionChapterPreparation.setupAdvice.includes("Dagger is absent") ||
+  !antlionChapterPreparation.setupAdvice.includes("Remove Counter") ||
+  !antlionChapterPreparation.setupAdvice.includes("heal promptly after Sandstorm") ||
+  !antlionChapterPreparation.setupAdvice.includes("Kamigame's Tent tactic is optional") ||
+  !["gamefaqs-cleyra-71891", "jegged-cleyra", "gamerguides-cleyra", "gamefaqs-boss-guide-31490", "kamigame-antlion", "gamefaqs-perfect-game-41181"].every((sourceId) => antlionChapterPreparation.sourceIds.includes(sourceId) && antlionPreparationSection.sourceIds.includes(sourceId)) ||
   !antlionPreparationSection?.sourceIds.includes("gamefaqs-boss-guide-31490") || !antlionPreparationSection.sourceIds.includes("kamigame-antlion") ||
   !antlionPreparationStep?.detail?.includes("Level 16 is Antlion's enemy stat") ||
   !antlionPreparationStep.detail.includes("Dagger is absent") || !antlionPreparationStep.detail.includes("Tough")) {
-  errors.push("Antlion preparation must keep Level 16 as an enemy stat, label the single-source Tough rating, and link the Cleyra route's source-backed recovery and counter advice.");
+  errors.push("Antlion bestiary and walkthrough preparation must keep Level 16 as an enemy stat, label the subjective Tough rating, preserve sourced setup advice, and separate the Excalibur II route.");
 }
 const cleyraBeatrixPreparation = enemyRecords.find((enemy) => enemy.id === "enemy.beatrix-cleyra")?.preparationGuidance;
 const cleyraBeatrixPreparationSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.cleyra")?.sections.find((section) => section.id === "cleyra-antlion-evacuation");

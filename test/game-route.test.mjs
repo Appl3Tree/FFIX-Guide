@@ -64,6 +64,25 @@ test("the Disc II Kupo Nut rejoin separates Dragon's Gate evidence from the worl
   assert.match(ffextreme.notes, /does not establish that Dragon's Gate remains open/);
 });
 
+test("Cleyra's Antlion checkpoint shows sourced preparation without inventing a party level", () => {
+  const section = walkthroughChapters
+    .find((chapter) => chapter.areaId === "disc-2.cleyra")
+    ?.sections.find((entry) => entry.id === "cleyra-settlement-before-antlion");
+  const guidance = section?.preparationGuidance;
+
+  assert.ok(guidance);
+  assert.equal(guidance.suggestedLevelRange, undefined);
+  assert.match(guidance.levelRationale, /Level 16 is an enemy stat/);
+  assert.match(guidance.difficultyAssessment, /subjective single-source rating/);
+  assert.match(guidance.optionalGrinding, /no numeric grind target/);
+  assert.match(guidance.optionalGrinding, /Excalibur II route has a separate timed and low-EXP plan/);
+  assert.match(guidance.setupAdvice, /Dagger is absent/);
+  assert.match(guidance.setupAdvice, /Remove Counter/);
+  assert.match(guidance.setupAdvice, /heal promptly after Sandstorm/);
+  assert.ok(guidance.sourceIds.every((sourceId) => section.sourceIds.includes(sourceId)));
+  assert.ok(section.steps.some((step) => step.id === "cleyra-prepare-antlion"));
+});
+
 test("Alexandria's forced Mistodon sequence has partial chapter-level preparation without a guessed party level", () => {
   const section = walkthroughChapters
     .find((chapter) => chapter.areaId === "disc-3.trouble-on-the-home-front")

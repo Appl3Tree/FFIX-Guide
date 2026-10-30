@@ -1,6 +1,10 @@
 # Content coverage
 
-Last updated: 2026-10-29
+Last updated: 2026-10-30
+
+Latest B07 Cleyra Antlion preparation — Added a structured preparation panel at the pre-boss settlement checkpoint. The guidance separates Antlion's Level 16 enemy stat from party level, keeps the subjective Tough rating source-scoped, gives sourced healing/status/counter advice, and separates the Excalibur II timed/low-EXP route. Tests pass 186/186; lint, build/typecheck, data audit (0 errors; 190 coverage warnings), and `git diff --check` pass. Current scope remains 44 chapters, 143 missables, 873 objectives, and 483 sources; broader content and release verification remain open.
+
+Latest B01 Kupo Nut rejoin source-scope update — Added Final Fantasy Extreme's indexed Fossile Roo walkthrough text for the return through Gizamaluke's Grotto to the world map and onward to Qu's Marsh. Direct page retrieval returned a verification challenge; the source does not establish Dragon's Gate availability, which remains attributed to GameFAQs. The rejoin edge, research register, audit, and regression check preserve this distinction. Tests pass 185/185; lint, build/typecheck, data audit (0 errors; 190 coverage warnings), and `git diff --check` pass. Current scope: 44 chapters, 143 missables, 873 objectives, and 483 sources; the broader content and release review remain open.
 
 Latest B05 Lindblum synthesis crosswalk — Cross-checked the six initial Disc I Lindblum recipes and all 25 later Lindblum recipes against GameFAQs Shops and RPGClassics. Added the missing Disc I Butterfly Sword and The Ogre seller paths and linked all six initial recipes to a shared objective and walkthrough step. A regression test and audit invariant protect products, costs, sources, and objective links. Cotton Robe retains the 1,000-vs-2,000-Gil GameFAQs table discrepancy; later Lindblum Rune Tooth, Magician Robe, and Extension retain their separate price differences. Tests pass 184/184; lint, build/typecheck, data audit (0 errors, 190 coverage warnings), and whitespace checks pass. Catalog: 249 items and 1,658 paths, 64 recipes, 140 inventory targets, 263 ability claims, 873 objectives, and 482 sources. Direct release and shop verification remain open; Vite's large-chunk advisory remains.
 
