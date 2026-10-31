@@ -3952,8 +3952,8 @@ export const sources = [
     title: "Final Fantasy IX Weapons Reference",
     publisher: "RPGClassics",
     url: "https://shrines.rpgclassics.com/psx/ffix/weapons.shtml",
-    accessed: "2026-10-26",
-    notes: "Independent original PlayStation weapon reference. Its Gladius entry lists Lani and the Black Mage Village, Madain Sari, Alexandria, Treno, Esto Gaza, Daguerreo, and Bran Bal sources at 2,300 Gil, with Annoy and Lucky Seven. Its Coral Sword entry lists the Lani steal, Treno and Lindblum shops, 4,000-Gil price, and Charge! ability. The Oak Staff entry also lists Ralvuimago and Soulcage steals, shops at Conde Petie, Black Mage Village, Alexandria, Treno, and Ipsen's Castle, Chocobo Hot & Cold, and Stop, Bio, and Drain. Its claw entries list Tiger Fangs at Daguerreo on Discs III/IV for 13,500 Gil and the Scissor Fangs/Tiger Fangs ability claims.",
+    accessed: "2026-10-30",
+    notes: "Independent original PlayStation weapon reference. Its Flame Saber, Heavy Lance, and Scissor Fangs entries list Esto Gaza as the acquisition location; it gives prices of 5,190, 4,700, and 8,000 Gil respectively and lists Magic Break, Six Dragons, Aura, and Counter. Its Gladius entry lists Lani and the Black Mage Village, Madain Sari, Alexandria, Treno, Esto Gaza, Daguerreo, and Bran Bal sources at 2,300 Gil, with Annoy and Lucky Seven. Its Coral Sword entry lists the Lani steal, Treno and Lindblum shops, 4,000-Gil price, and Charge! ability. The Oak Staff entry also lists Ralvuimago and Soulcage steals, shops at Conde Petie, Black Mage Village, Alexandria, Treno, and Ipsen's Castle, Chocobo Hot & Cold, and Stop, Bio, and Drain. Its claw entries list Tiger Fangs at Daguerreo on Discs III/IV for 13,500 Gil and the Scissor Fangs/Tiger Fangs ability claims.",
   },
   {
     id: "rpgclassics-addons",

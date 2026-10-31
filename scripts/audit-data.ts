@@ -10591,6 +10591,7 @@ if (
   errors.push("Mimoza and Mojito's seven limited-window Mogshop paths must link to the sourced final-stock checkpoint, preserve the Shimmering Island cutoff and prices, and keep Oeilvert's Gulug Stone access conflict visible.");
 }
 const finalStockAbilitySources = ["gamefaqs-abilities-71891", "rpgclassics-abilities"];
+const finalStockWeaponSource = "rpgclassics-weapons";
 const finalStockTigerFangsSource = "ffwiki-tiger-fangs";
 const finalStockTigerFangsWindowSource = "jinsoku-limited-items";
 const finalStockAbilityItems = ["game-item.trident", "game-item.diamond-sword", "game-item.flame-saber", "game-item.heavy-lance", "game-item.scissor-fangs", "game-item.tiger-fangs"]
@@ -10623,6 +10624,14 @@ const finalStockAbilityPaths = [
   { id: "item-path.disc-3-stock.daguerreo.tiger-fangs", itemId: "game-item.tiger-fangs" },
   { id: "item-path.disc-4.return-to-gaia.tiger-fangs-daguerreo-candidate", itemId: "game-item.tiger-fangs" },
 ].map(({ id, itemId }) => ({ id, itemId, path: itemAcquisitionPaths.find((candidate) => candidate.id === id) }));
+const finalStockWeaponRoutes = [
+  { id: "item-path.disc-3-stock.esto-gaza.flame-saber", itemId: "game-item.flame-saber" },
+  { id: "item-path.disc-3-stock.esto-gaza.heavy-lance", itemId: "game-item.heavy-lance" },
+  { id: "item-path.disc-3-stock.esto-gaza.scissor-fangs", itemId: "game-item.scissor-fangs" },
+].map(({ id, itemId }) => ({ id, itemId, item: gameItems.find((candidate) => candidate.id === itemId), path: itemAcquisitionPaths.find((candidate) => candidate.id === id) }));
+const finalStockWeaponAbilityClaims = equipmentAbilityClaims.filter(({ itemId }) =>
+  ["game-item.flame-saber", "game-item.heavy-lance", "game-item.scissor-fangs"].includes(itemId),
+);
 const finalStockAbilityWalkthrough = walkthroughChapters
   .find((chapter) => chapter.areaId === "disc-3.preparing-to-leave")
   ?.sections.find((section) => section.steps.some((step) => step.id === "preparing-leave-shop-inventory"));
@@ -10711,6 +10720,9 @@ if (
   !finalStockAbilityObjective.sourceIds.includes("cour89-daguerreo-shops") ||
   !finalStockAbilitySources.every((sourceId) => finalStockAbilityObjective.sourceIds.includes(sourceId)) ||
   finalStockAbilityItems.some((item) => !item || !finalStockAbilitySources.every((sourceId) => item.sourceIds.includes(sourceId))) ||
+  finalStockWeaponRoutes.some(({ item, itemId, path }) => !item || !item.sourceIds.includes(finalStockWeaponSource) ||
+    !path || path.itemId !== itemId || !path.sourceIds.includes(finalStockWeaponSource)) ||
+  finalStockWeaponAbilityClaims.length !== 4 || finalStockWeaponAbilityClaims.some((claim) => !claim.sourceIds.includes(finalStockWeaponSource)) ||
   !tigerFangsItem?.sourceIds.includes(finalStockTigerFangsSource) ||
   !tigerFangsItem.sourceIds.includes("drslice-daguerreo-armory") ||
   finalStockAbilityPaths.length !== 11 ||
@@ -10742,7 +10754,7 @@ if (
   !finalStockAbilityWarning.consequence.includes("those claw abilities have other listed equipment sources") ||
   !finalStockAbilityWalkthroughStep.detail.includes("alternate gear sources listed for those claw abilities")
 ) {
-  errors.push("The final-stock ability review must link both PlayStation ability catalogs to its warning, objective, six item records, eight claims, eleven source-linked paths, and the walkthrough checkpoint while distinguishing the four abilities without listed alternatives from the claw abilities with alternatives.");
+  errors.push("The final-stock ability review must link both PlayStation ability catalogs to its warning, objective, six item records, eight claims, eleven source-linked paths, and the walkthrough checkpoint; it must also link the RPGClassics weapon catalog to the three Esto Gaza weapon records and their four ability claims while distinguishing the four abilities without listed alternatives from the claw abilities with alternatives.");
 }
 if (
   !drsliceDaguerreoSource?.notes.includes("Lists 29 products and prices under Daguerreo (Disk 3)") ||
