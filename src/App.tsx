@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { androidAchievements, iosAchievements, ps4Trophies, steamAchievements, xboxAchievements, type AchievementRecord } from "./data/achievements";
 import { supportAbilityMastery } from "./data/abilityMastery";
+import { characterCommandReference } from "./data/characterCommands";
 import { equipmentAbilityChapterIds } from "./data/equipmentAbilityChapters";
 import {
   excalibur2Checkpoints,
@@ -2037,6 +2038,47 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
           {filteredEquipmentAbilityIndex.length === 0 && <p className="empty-state">No ability, character, or equipment name matches that search.</p>}
         </div>
         <p className="equipment-ability-index-note">Support ability Magic Stone and AP values are transcribed from GameFAQs’ original PlayStation character tables. Learned marks are saved per profile and are player-reported; owning or equipping gear does not mark mastery. Tracking currently covers the 63 support abilities listed here. Equipment sources, current/later availability, recommended next abilities, and release-specific behavior remain incomplete.</p>
+      </section>
+      <section className="character-command-index" aria-labelledby="character-command-index-heading">
+        <div className="character-command-index-heading">
+          <div className="eyebrow">CHARACTER COMMANDS · TRANCE · PLAYSTATION REFERENCE</div>
+          <h2 id="character-command-index-heading">Character commands and Trance</h2>
+          <p>{characterCommandReference.length} playable characters have their command sets and Trance behavior indexed. Zidane’s eight Dyne techniques also show their paired Skill, MP cost, and damage multiplier.</p>
+        </div>
+        <div className="character-command-index-list">
+          {characterCommandReference.map((entry) => (
+            <details className="character-command-entry" key={entry.id}>
+              <summary>
+                <span className="character-command-name"><strong>{entry.character}</strong><small>{entry.commands.join(" · ")} · Trance: {entry.trance.name}</small></span>
+                <ChevronDown className="enemy-record-chevron" size={16} aria-hidden="true" />
+              </summary>
+              <div className="character-command-detail">
+                <p><strong>Commands</strong><span>{entry.commands.join(" · ")}</span></p>
+                {entry.commandConditions && Object.entries(entry.commandConditions).map(([command, condition]) => (
+                  <p key={command}><strong>{command} condition</strong><span>{condition}</span></p>
+                ))}
+                {entry.additionalCommandUsers && Object.entries(entry.additionalCommandUsers).map(([command, characters]) => (
+                  <p key={command}><strong>{command}</strong><span>Also available to temporary characters: {characters.join(", ")}.</span></p>
+                ))}
+                <p><strong>Trance · {entry.trance.name}{entry.trance.replacesCommand ? ` replaces ${entry.trance.replacesCommand}` : ""}</strong><span>{entry.trance.effect}</span></p>
+                {entry.trance.techniques && <div className="character-trance-table-wrap"><table className="character-trance-table">
+                  <caption className="sr-only">Zidane's Dyne techniques, paired Skill abilities, MP costs, and effects</caption>
+                  <thead><tr><th scope="col">Dyne</th><th scope="col">Skill needed</th><th scope="col">MP</th><th scope="col">Effect</th></tr></thead>
+                  <tbody>{entry.trance.techniques.map((technique) => <tr key={technique.name}>
+                    <th scope="row">{technique.name}</th><td>{technique.requiresSkill}</td><td>{technique.mpCost}</td><td>{technique.effect}</td>
+                  </tr>)}</tbody>
+                </table></div>}
+                <div className="character-command-sources">
+                  {entry.sourceIds.map((sourceId) => {
+                    const source = sources.find((item) => item.id === sourceId);
+                    return source ? <a href={source.url} key={sourceId} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={10} aria-hidden="true" /></a> : null;
+                  })}
+                </div>
+              </div>
+            </details>
+          ))}
+        </div>
+        <p className="equipment-ability-index-note">This index documents command assignment and Trance behavior from the original PlayStation guide. The detailed action abilities, learned-from equipment, AP requirements, and version-specific behavior remain incomplete; the Steal note also preserves the guide’s three temporary users.</p>
       </section>
       <section className="blue-magic-index" aria-labelledby="blue-magic-index-heading">
         <div className="blue-magic-index-heading">

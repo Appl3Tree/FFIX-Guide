@@ -1,6 +1,6 @@
 # Data model
 
-Last updated: 2026-10-29
+Last updated: 2026-10-30
 
 ## Content records
 
@@ -11,6 +11,7 @@ The data layer is normalized around stable domain IDs and explicit relationships
 - **Walkthrough content** — a chapter `areaId`, overview, optional route note, ordered sections, and source-linked steps. Each step has a stable local ID, instruction kind, original text, optional detail, and zero or more shared objective IDs. A section's source IDs apply to its authored steps; disagreements stay in the copy and source notes until resolved.
 - **Objective** — stable ID, primary category, optional additional categories and their platform constraints, prerequisites, associated chapter, rewards, and availability state.
 - **Active Time Event** — stable scene ID and progress-objective ID, chapter and chapter-group objective, location, route trigger, prerequisites, achievement eligibility, optional exclusive-choice group, and source IDs. Tutorials reuse separate non-achievement objective IDs; each eligible scene has its own objective so the ATE tracker and chapter checklist can share progress.
+- **Character command and Trance reference** — stable playable-character ID, the character's two native command sets, command conditions, any documented temporary users of a shared command, Trance command transformation or effect, optional technique mappings, and source IDs. These static reference records describe original PlayStation character behavior; they are not learned-progress state or release-parity claims.
 - **Item** — stable item ID, name, category, source records, and coverage status. One item can have multiple independently identified acquisition paths.
 - **Item acquisition path** — stable path ID, item ID, chapter, method, quantity, availability window, conditions, verified cost, optional synthesis recipe link, optional `enemyId`, exact `enemyLootSlot`, and `encounterIds`, walkthrough objective links, and source IDs. Alternative sources remain separate paths so a one-time chest is not confused with a later replacement. Encounter-specific slots preserve steal/drop chance and KO conditions; they do not imply guaranteed yields or completion objectives.
   The opening Masked Man and later Crash Site Baku steals use separate `enemyId` and `encounterIds`; each path carries the exact loot slot and the combined enemy, encounter, and slot provenance.

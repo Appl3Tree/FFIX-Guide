@@ -703,6 +703,30 @@ h1, h2, p { margin-top: 0; }
 .equipment-ability-sources a { display: inline-flex; align-items: center; gap: 3px; color: #637a6d; font-size: 8px; line-height: 1.45; text-decoration: none; }
 .equipment-ability-sources a:hover, .equipment-ability-sources a:focus-visible { color: #3f6459; text-decoration: underline; }
 .equipment-ability-index-note { margin: 12px 0 0; color: #788178; font-size: 9px; line-height: 1.6; }
+.character-command-index { margin: 4px 0 34px; padding-top: 18px; border-top: 1px solid var(--hairline); }
+.character-command-index-heading h2 { margin: 6px 0 5px; color: #36433e; font: 500 23px var(--serif); }
+.character-command-index-heading p { max-width: 760px; margin: 0; color: #676f69; font-size: 10px; line-height: 1.65; }
+.character-command-index-list { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 15px; border-top: 1px solid var(--hairline); }
+.character-command-entry { min-width: 0; border-bottom: 1px solid var(--hairline); }
+.character-command-entry > summary { min-height: 55px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 4px; list-style: none; cursor: pointer; }
+.character-command-entry > summary::-webkit-details-marker { display: none; }
+.character-command-entry > summary::marker { content: ""; }
+.character-command-entry > summary:focus-visible { outline: 2px solid #a17f3d; outline-offset: 2px; }
+.character-command-entry[open] > summary .enemy-record-chevron { transform: rotate(180deg); }
+.character-command-name { min-width: 0; display: grid; gap: 3px; }
+.character-command-name strong { color: #394741; font: 500 16px var(--serif); }
+.character-command-name small { color: #788178; font-size: 9px; }
+.character-command-detail { display: grid; gap: 7px; padding: 10px 5px 12px; border-top: 1px solid #edebe4; }
+.character-command-detail p { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px; margin: 0; color: #59665e; font-size: 9px; line-height: 1.55; }
+.character-command-detail p strong { color: #52645a; font-weight: 650; }
+.character-trance-table-wrap { max-width: 100%; overflow-x: auto; }
+.character-trance-table { width: 100%; min-width: 520px; border-collapse: collapse; color: #59665e; font-size: 8px; }
+.character-trance-table th, .character-trance-table td { padding: 5px 6px; border-bottom: 1px solid #f0eee8; text-align: left; vertical-align: top; }
+.character-trance-table thead th { color: #899087; font-size: 8px; font-weight: 550; }
+.character-trance-table tbody th { color: #52645a; font-weight: 600; }
+.character-command-sources { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.character-command-sources a { display: inline-flex; align-items: center; gap: 3px; color: #637a6d; font-size: 8px; line-height: 1.45; text-decoration: none; }
+.character-command-sources a:hover, .character-command-sources a:focus-visible { color: #3f6459; text-decoration: underline; }
 .blue-magic-index { margin: 4px 0 34px; padding-top: 18px; border-top: 1px solid var(--hairline); }
 .blue-magic-index-heading h2 { margin: 6px 0 5px; color: #36433e; font: 500 23px var(--serif); }
 .blue-magic-index-heading p { max-width: 760px; margin: 0; color: #676f69; font-size: 10px; line-height: 1.65; }
@@ -808,6 +832,7 @@ h1, h2, p { margin-top: 0; }
   .enemy-reference-open { flex-basis: auto; }
   .enemy-reference-open select { min-height: 40px; }
   .rename-profile-form button, .delete-profile-button, .new-profile-form button, .profile-tools-actions .backup-actions .secondary-button { min-height: 40px; }
+  .character-command-detail p { grid-template-columns: 120px minmax(0, 1fr); }
 }
 
 @media (max-width: 560px) {
@@ -835,6 +860,7 @@ h1, h2, p { margin-top: 0; }
   .overview-profile-select select { max-width: 220px; padding-left: 0; text-align: left; }
   .page-heading h1 { font-size: 30px; }
   .route-map-summary { grid-template-columns: 1fr; gap: 6px; padding: 11px 12px; }
+  .character-command-detail p { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .game-route-section { padding: 14px 12px; }
   .game-route-heading { align-items: flex-start; flex-direction: column; gap: 5px; }
   .game-route-edge-topline { align-items: flex-start; flex-direction: column; gap: 6px; }

@@ -8,6 +8,7 @@ import { chocoboBeachLocations, chocoboBeachObjectiveId, chocoboBeachObjectiveId
 import { equipmentAbilityClaims, gameItems, itemAcquisitionPaths, itemCatalogCoverage, sourceInventoryTargets } from "../src/data/items.ts";
 import { equipmentAbilityChapterIds } from "../src/data/equipmentAbilityChapters.ts";
 import { supportAbilityMastery } from "../src/data/abilityMastery.ts";
+import { characterCommandReference } from "../src/data/characterCommands.ts";
 import { synthesisRecipes } from "../src/data/synthesis.ts";
 import { walkthroughChapters } from "../src/data/walkthrough.ts";
 import { enemyCatalogCoverage, enemyEncounters, enemyRecords } from "../src/data/enemies.ts";
@@ -34,6 +35,8 @@ checkUnique("source inventory target", sourceInventoryTargets.map((target) => ta
 checkUnique("equipment ability claim", equipmentAbilityClaims.map((claim) => claim.id));
 checkUnique("support ability mastery", supportAbilityMastery.map((entry) => entry.id));
 checkUnique("character/support ability pair", supportAbilityMastery.map((entry) => `${entry.character}:${entry.abilityName}`));
+checkUnique("character command reference", characterCommandReference.map((entry) => entry.id));
+checkUnique("character command owner", characterCommandReference.map((entry) => entry.character));
 checkUnique("Steam achievement", steamAchievements.map((achievement) => achievement.id));
 checkUnique("PS4 trophy", ps4Trophies.map((achievement) => achievement.id));
 checkUnique("Xbox achievement", xboxAchievements.map((achievement) => achievement.id));
@@ -58,6 +61,34 @@ checkUnique("Ragtime Mouse question", ragtimeMouseQuestions.map((question) => qu
 checkUnique("Ragtime Mouse objective", ragtimeMouseQuestions.map((question) => question.objectiveId));
 
 const sourceIds = new Set(sources.map((source) => source.id));
+const expectedCharacterCommands = new Map([
+  ["Zidane", "Steal,Skill"], ["Vivi", "Blk Mag,Focus"], ["Steiner", "Swd Art,Swd Mag"],
+  ["Dagger", "Summon,Wht Mag"], ["Freya", "Jump,Dragon"], ["Quina", "Eat,Blu Mag"],
+  ["Eiko", "Wht Mag,Summon"], ["Amarant", "Flair,Throw"],
+]);
+if (characterCommandReference.length !== expectedCharacterCommands.size || [...expectedCharacterCommands.keys()].some((name) => !characterCommandReference.some((entry) => entry.character === name))) {
+  errors.push("Character command reference must include each of the eight playable characters exactly once.");
+}
+for (const entry of characterCommandReference) {
+  if (entry.id !== `character-command.${entry.character.toLowerCase()}` || entry.commands.join(",") !== expectedCharacterCommands.get(entry.character) || new Set(entry.commands).size !== entry.commands.length || !entry.trance.name || !entry.trance.effect || !entry.sourceIds.length || entry.sourceIds.some((sourceId) => !sourceIds.has(sourceId))) {
+    errors.push(`${entry.character}'s command/Trance reference must have two unique commands, Trance notes, and registered sources.`);
+  }
+}
+const zidaneDyne = characterCommandReference.find((entry) => entry.character === "Zidane")?.trance.techniques ?? [];
+const expectedDyneRows = [
+  "Free Energy:Flee:10", "Tidal Flame:Detect:12", "Scoop Art:What's That?!:14", "Shift Break:Soul Blade:16",
+  "Stellar Circle 5:Annoy:24", "Meo Twister:Sacrifice:32", "Solution 9:Lucky Seven:48", "Grand Lethal:Thievery:60",
+];
+if (zidaneDyne.map((technique) => `${technique.name}:${technique.requiresSkill}:${technique.mpCost}`).join("|") !== expectedDyneRows.join("|") || zidaneDyne.some((technique) => !Number.isInteger(technique.mpCost) || technique.mpCost <= 0 || !technique.effect)) {
+  errors.push("Zidane's Dyne reference must include all eight sourced techniques with valid MP, Skill, and effect details.");
+}
+const zidaneCommands = characterCommandReference.find((entry) => entry.character === "Zidane");
+if (zidaneCommands?.additionalCommandUsers?.Steal?.join(",") !== "Marcus,Blank,Cinna" || !zidaneCommands.sourceIds.includes("gamefaqs-abilities-71891")) {
+  errors.push("Zidane's temporary Steal users must stay linked to the source that lists them.");
+}
+if (characterCommandReference.find((entry) => entry.character === "Steiner")?.commandConditions?.["Swd Mag"] !== "Available only while Vivi is in the active party.") {
+  errors.push("Steiner's Sword Magic command must retain its documented Vivi-party condition.");
+}
 const supportMasteryExpectedCounts = new Map([
   ["Zidane", 40], ["Vivi", 24], ["Steiner", 36], ["Dagger", 24],
   ["Freya", 40], ["Quina", 24], ["Eiko", 24], ["Amarant", 40],
