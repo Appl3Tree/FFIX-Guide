@@ -602,10 +602,165 @@ const eikoActionAbilityRows: Omit<ActionAbilityMastery, "id" | "character">[] = 
   },
 ];
 
+const viviActionApSources = ["rpgclassics-abilities", "icksmehl-ffix-action-abilities"];
+const viviActionDetailSources = ["gamefaqs-abilities-71891", "rpgclassics-abilities", "jegged-abilities-blk-mag"];
+
+const viviActionAbilityRows: Omit<ActionAbilityMastery, "id" | "character">[] = [
+  {
+    abilityName: "Fire", apToMaster: 25, mpCost: 6,
+    effect: "Deals Fire damage to one or multiple targets (14 base power).",
+    equipmentNames: ["Mage Staff", "Leather Hat"],
+    apSourceIds: [...viviActionApSources, "jegged-abilities-blk-mag"], detailSourceIds: viviActionDetailSources,
+    researchNote: "RPGClassics and icksmehl list 25 AP; Jegged lists 20 AP. The tracker keeps the two matching character-specific tables and preserves the disagreement pending direct verification.",
+  },
+  {
+    abilityName: "Fira", apToMaster: 50, mpCost: 12,
+    effect: "Deals Fire damage to one or multiple targets (29 base power).",
+    equipmentNames: ["Flame Staff", "Mage's Hat", "Power Belt", "Topaz"],
+    apSourceIds: viviActionApSources, detailSourceIds: viviActionDetailSources,
+  },
+  {
+    abilityName: "Firaga", apToMaster: 75, mpCost: 24,
+    effect: "Deals Fire damage to one or multiple targets (72 base power).",
+    equipmentNames: ["Octagon Rod"],
+    apSourceIds: viviActionApSources, detailSourceIds: viviActionDetailSources,
+  },
+  {
+    abilityName: "Sleep", apToMaster: 20, mpCost: 10,
+    effect: "Attempts to inflict Sleep on one or multiple targets with 50% base accuracy.",
+    equipmentNames: ["Flame Staff"],
+    apSourceIds: viviActionApSources, detailSourceIds: viviActionDetailSources,
+  },
+  {
+    abilityName: "Blizzard", apToMaster: 25, mpCost: 6,
+    effect: "Deals Ice damage to one or multiple targets (14 base power).",
+    equipmentNames: ["Leather Wrist"],
+    apSourceIds: viviActionApSources, detailSourceIds: viviActionDetailSources,
+  },
+  {
+    abilityName: "Blizzara", apToMaster: 50, mpCost: 12,
+    effect: "Deals Ice damage to one or multiple targets (29 base power).",
+    equipmentNames: ["Ice Staff", "Opal"],
+    apSourceIds: viviActionApSources, detailSourceIds: viviActionDetailSources,
+  },
+  {
+    abilityName: "Blizzaga", apToMaster: 85, mpCost: 24,
+    effect: "Deals Ice damage to one or multiple targets (72 base power).",
+    equipmentNames: ["Octagon Rod"],
+    apSourceIds: viviActionApSources, detailSourceIds: viviActionDetailSources,
+  },
+  {
+    abilityName: "Slow", apToMaster: 20, mpCost: 6,
+    effect: "Attempts to inflict Slow on one target with 60% base accuracy.",
+    equipmentNames: ["Ice Staff", "Magus Hat"],
+    apSourceIds: viviActionApSources, detailSourceIds: viviActionDetailSources,
+  },
+  {
+    abilityName: "Thunder", apToMaster: 25, mpCost: 6,
+    effect: "Deals Thunder damage to one or multiple targets (14 base power).",
+    equipmentNames: ["Silk Shirt", "Glass Buckle"],
+    apSourceIds: viviActionApSources, detailSourceIds: viviActionDetailSources,
+  },
+  {
+    abilityName: "Thundara", apToMaster: 50, mpCost: 12,
+    effect: "Deals Thunder damage to one or multiple targets (29 base power).",
+    equipmentNames: ["Lightning Staff", "Peridot"],
+    apSourceIds: viviActionApSources, detailSourceIds: viviActionDetailSources,
+  },
+  {
+    abilityName: "Thundaga", apToMaster: 80, mpCost: 24,
+    effect: "Deals Thunder damage to one or multiple targets (72 base power).",
+    equipmentNames: ["Octagon Rod"],
+    apSourceIds: [...viviActionApSources, "jegged-abilities-blk-mag"], detailSourceIds: viviActionDetailSources,
+    researchNote: "RPGClassics and icksmehl list 80 AP; Jegged lists 84 AP. The tracker keeps the two matching character-specific tables and preserves the disagreement pending direct verification.",
+  },
+  {
+    abilityName: "Stop", apToMaster: 25, mpCost: 8,
+    effect: "Attempts to inflict Stop on one target with 40% base accuracy.",
+    equipmentNames: ["Oak Staff"],
+    apSourceIds: viviActionApSources, detailSourceIds: viviActionDetailSources,
+    researchNote: "GameFAQs and RPGClassics list Oak Staff; Jegged lists Octagon Rod. The tracker follows the two matching character-specific tables pending direct verification.",
+  },
+  {
+    abilityName: "Poison", apToMaster: 35, mpCost: 8,
+    effect: "Attempts to inflict Poison on one or multiple targets with 60% base accuracy.",
+    equipmentNames: ["Lightning Staff"],
+    apSourceIds: [...viviActionApSources, "jegged-abilities-blk-mag"], detailSourceIds: viviActionDetailSources,
+    researchNote: "RPGClassics and icksmehl list 35 AP; Jegged lists 25 AP. The tracker keeps the two matching character-specific tables and preserves the disagreement pending direct verification.",
+  },
+  {
+    abilityName: "Bio", apToMaster: 40, mpCost: 18,
+    effect: "Deals non-elemental damage (42 base power) to one or multiple targets and has 20% base Poison accuracy.",
+    equipmentNames: ["Oak Staff"],
+    apSourceIds: viviActionApSources, detailSourceIds: viviActionDetailSources,
+  },
+  {
+    abilityName: "Osmose", apToMaster: 70, mpCost: 2,
+    effect: "Drains MP (15 base power) from one target and transfers it to Vivi; Undead targets reverse the effect.",
+    equipmentNames: ["High Mage Staff", "Gaia Gear"],
+    apSourceIds: viviActionApSources, detailSourceIds: viviActionDetailSources,
+  },
+  {
+    abilityName: "Drain", apToMaster: 60, mpCost: 14,
+    effect: "Drains HP (32 base power) from one target and transfers it to Vivi; Undead targets reverse the effect.",
+    equipmentNames: ["Oak Staff"],
+    apSourceIds: viviActionApSources, detailSourceIds: viviActionDetailSources,
+  },
+  {
+    abilityName: "Demi", apToMaster: 30, mpCost: 18,
+    effect: "Attempts to reduce a target's HP to one quarter of its maximum with 40% base accuracy; it fails against bosses.",
+    equipmentNames: ["Cypress Pile", "Black Belt", "Amethyst"],
+    apSourceIds: viviActionApSources, detailSourceIds: viviActionDetailSources,
+  },
+  {
+    abilityName: "Comet", apToMaster: 55, mpCost: 16,
+    effect: "Deals random, defense-ignoring non-elemental damage to one target; it has 66.4% base accuracy.",
+    equipmentNames: ["Cypress Pile"],
+    apSourceIds: viviActionApSources, detailSourceIds: viviActionDetailSources,
+  },
+  {
+    abilityName: "Death", apToMaster: 45, mpCost: 20,
+    effect: "Attempts to inflict KO on one target with 35% base accuracy; it heals Undead targets to full HP.",
+    equipmentNames: ["Black Hood"],
+    apSourceIds: viviActionApSources, detailSourceIds: viviActionDetailSources,
+  },
+  {
+    abilityName: "Break", apToMaster: 30, mpCost: 18,
+    effect: "Attempts to inflict Petrify on one target with 40% base accuracy.",
+    equipmentNames: ["Cypress Pile"],
+    apSourceIds: viviActionApSources, detailSourceIds: viviActionDetailSources,
+  },
+  {
+    abilityName: "Water", apToMaster: 55, mpCost: 22,
+    effect: "Deals Water damage to one or multiple targets (64 base power).",
+    equipmentNames: ["N-Kai Armlet"],
+    apSourceIds: viviActionApSources, detailSourceIds: viviActionDetailSources,
+  },
+  {
+    abilityName: "Meteor", apToMaster: 95, mpCost: 42,
+    effect: "Deals random, defense-ignoring non-elemental damage (88 base power) to all enemies; it sometimes misses, with miss chance rising against higher-Spirit targets.",
+    equipmentNames: ["High Mage Staff"],
+    apSourceIds: viviActionApSources, detailSourceIds: viviActionDetailSources,
+  },
+  {
+    abilityName: "Flare", apToMaster: 95, mpCost: 40,
+    effect: "Deals high non-elemental damage (119 base power) to one target.",
+    equipmentNames: ["Black Robe"],
+    apSourceIds: viviActionApSources, detailSourceIds: viviActionDetailSources,
+  },
+  {
+    abilityName: "Doomsday", apToMaster: 150, mpCost: 72,
+    effect: "Deals Shadow damage (112 base power) to all targets, including allies.",
+    equipmentNames: ["Mace of Zeus"],
+    apSourceIds: viviActionApSources, detailSourceIds: viviActionDetailSources,
+  },
+];
+
 const actionAbilityTables = [
   { character: "Zidane", rows: zidaneActionAbilityRows },
   { character: "Dagger", rows: daggerActionAbilityRows },
   { character: "Eiko", rows: eikoActionAbilityRows },
+  { character: "Vivi", rows: viviActionAbilityRows },
 ];
 
 export const actionAbilityMastery: ActionAbilityMastery[] = actionAbilityTables.flatMap(({ character, rows }) =>

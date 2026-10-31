@@ -4297,9 +4297,9 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "high-seas-lindblum-stock",
             kind: "optional",
-            text: "Check the Lindblum Weapon Shop for the Magic Racket, Cypress Pile, Chimera Armlet, Dark Hat, Mantra Band, and Gold Helm. Revisit the Synthesis Shop for recipes or supplies you want before sailing again; it can repeat Madain's Ring and Reflect Ring if their ingredients and Gil are available.",
+            text: "Check the Lindblum Weapon Shop for the Magic Racket, Cypress Pile, Chimera Armlet, Dark Hat, Mantra Band, and Gold Helm. Cypress Pile teaches Vivi Demi, Comet, and Break if he still needs any of them. Revisit the Synthesis Shop for recipes or supplies you want before sailing again; it can repeat Madain's Ring and Reflect Ring if their ingredients and Gil are available.",
             detail: "GameFAQs Shops and RPGClassics list 25 recipes in Lindblum's later synthesis stock, including The Ogre, Exploda, Rune Tooth, Silk Robe, Magician Robe, Cachusha, Extension, Anklet, and Black Belt. Rune Tooth is cost-conflicted: GameFAQs Shops lists 1,000 Gil here, while RPGClassics lists 2,000; check the displayed price. The tables report availability, not verified stock for every modern build. GameFAQs lists Magic Racket for 1,350 Gil in the Disc III–IV combined shop; Jegged also lists the Disc III Lindblum seller. Lindblum is the documented late recovery route if you skip the Oeilvert or Desert Palace Mogshops. Madain's Ring costs 3,000 Gil from Bone Wrist + Stardust Rod, and Reflect Ring costs 7,000 Gil from Anklet + Madain's Ring. Compare current gear before buying duplicates; Magic Racket's optional Need 3 and end-inventory #3 figures are targets, not story requirements.",
-            objectiveIds: ["disc-3.magic-racket", "disc-3.on-the-high-seas.lindblum-synthesis", "disc-2.reflect-ring", "disc-2.madain-ring"],
+            objectiveIds: ["disc-3.magic-racket", "disc-3.on-the-high-seas.lindblum-synthesis", "disc-3.on-the-high-seas.vivi-cypress-pile", "disc-2.reflect-ring", "disc-2.madain-ring"],
           },
         ],
       },
@@ -4713,9 +4713,9 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "oeilvert-shop-and-party-stock",
             kind: "optional",
-            text: "Speak to Mimoza and shop for the equipment and supplies your two teams need. Green Beret teaches Clear Headed, which prevents Confuse; consider enough copies for characters who may face Ark.",
+            text: "Speak to Mimoza and shop for the equipment and supplies your two teams need. Green Beret teaches Clear Headed, which prevents Confuse; consider enough copies for characters who may face Ark. Cypress Pile teaches Vivi Demi, Comet, and Break if he still needs them.",
             detail: "GameFAQs lists Mimoza's Mogshop on Disc III and places Oeilvert among the areas lost after travelling through Shimmering Island. EliteGrindLab instead marks taking the Gulug Stone as the ruin's point of no return; the sources do not settle when the exterior shop becomes unreachable. Buy what you need before entering and do not rely on a later return. This is a purchase-source cutoff, not a claim that every item type becomes unavailable; item records list later sources where documented. Oeilvert's exterior encounter is Ogre.",
-            objectiveIds: ["disc-3.magic-racket", "disc-3.preparing-to-leave.final-stock-ability-review"],
+            objectiveIds: ["disc-3.magic-racket", "disc-3.preparing-to-leave.final-stock-ability-review", "disc-3.on-the-high-seas.vivi-cypress-pile"],
           },
           {
             id: "oeilvert-mimoza-letter",
@@ -4885,9 +4885,9 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "desert-palace-mojito-letter-shop",
             kind: "optional",
-            text: "From the prison room, take the right-hand path to Mojito. Restock at his Mogshop, including the 1,350-Gil Magic Racket if it fits your collection goal, and use Mognet to accept his letter addressed to Mogsam before entering the palace maze.",
+            text: "From the prison room, take the right-hand path to Mojito. Restock at his Mogshop, including the 1,350-Gil Magic Racket if it fits your collection goal and Cypress Pile if Vivi still needs Demi, Comet, or Break. Use Mognet to accept his letter addressed to Mogsam before entering the palace maze.",
             detail: "GameFAQs says Mojito's Mogshop carries the same general inventory as Mimoza's Oeilvert shop, with Rising Sun added; its Magic Racket is 1,350 Gil. Lindblum has a later source if you skip this seller. The letter can be delivered to Mogsam in the library once the hidden room opens. If you are carrying a Kupo Nut, defer that delivery until the nut is turned in; Mojito's letter can still be delivered on a later return through the mountain passage.",
-            objectiveIds: ["disc-3.magic-racket", "disc-3.preparing-to-leave.final-stock-ability-review"],
+            objectiveIds: ["disc-3.magic-racket", "disc-3.preparing-to-leave.final-stock-ability-review", "disc-3.on-the-high-seas.vivi-cypress-pile"],
           },
         ],
       },
@@ -5090,9 +5090,9 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "lost-continent-esto-gaza-shop",
             kind: "optional",
-            text: "Use the hallway on the right to reach the newly restocked shop. Buy Vaccines for the upcoming boss and check the gear against your collection goal, including Magic Racket and Gladius (2,300 Gil) if you want these post-Desert Palace shop copies. If Vivi still needs Death and you have no Black Hood, buy one here; if you already hold one, equip it on Vivi until he learns the spell. Check Hamelin for Eiko if she still needs Jewel.",
+            text: "Use the hallway on the right to reach the newly restocked shop. Buy Vaccines for the upcoming boss and check the gear against your collection goal, including Magic Racket, Cypress Pile, and Gladius (2,300 Gil) if you want these post-Desert Palace shop copies. If Vivi still needs Death and you have no Black Hood, buy one here; if you already hold one, equip it on Vivi until he learns the spell. Check Hamelin for Eiko if she still needs Jewel.",
             detail: "GameFAQs lists Gladius for 2,300 Gil in this post-Desert Palace Esto Gaza stock; Daguerreo is another documented Disc III seller. This path tracks the Esto Gaza shop copy only. GameFAQs' advanced inventory route recommends totals of two Flame Sabers, Heavy Lances, Scissor Fangs, and Silver Forks (one Fork if the Frog Catching reward is already owned), plus three Diamond Gloves and Gold Armors. Treat those copy counts as inventory targets, not story requirements. The initial Mythril stock also lists Mythril Spear for 1,100 Gil; its shop entry is replaced after Desert Palace, and Kumool sells it later in Ipsen's Castle, so this is an optional extra source rather than a permanent-loss window. GameFAQs and RPGClassics list Hamelin as Jewel's only documented equipment source; buy and equip one for Eiko before the Shimmering Island cutoff if she still needs the ability. For Death, the Esto Gaza purchase is the last reviewed PS source for a new Black Hood, but retaining and equipping one lets Vivi continue learning afterward. Esto Gaza remains available during the next open-world chapter. Its earlier Mythril Sword window is tracked separately in On the High Seas. Esto Gaza also sells Mythril Rod for 560 Gil; Kumool's Ipsen's Castle Mogshop is a later 560-Gil source, so missing this stock does not permanently close item access. Mythril Rod teaches Life, Silence, and Shell to Dagger; its Need 2 and end-inventory #5 figures are optional source-specific targets.",
-            objectiveIds: ["disc-3.magic-racket", "disc-3.lost-continent.esto-gaza-stock", "disc-3.lost-continent.hamelin-jewel", "disc-3.desert-palace.black-hood-death", "disc-3.preparing-to-leave.final-stock-ability-review"],
+            objectiveIds: ["disc-3.magic-racket", "disc-3.on-the-high-seas.vivi-cypress-pile", "disc-3.lost-continent.esto-gaza-stock", "disc-3.lost-continent.hamelin-jewel", "disc-3.desert-palace.black-hood-death", "disc-3.preparing-to-leave.final-stock-ability-review"],
           },
           {
             id: "lost-continent-esto-gaza-octagon-rod",

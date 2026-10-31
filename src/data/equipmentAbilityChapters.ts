@@ -983,5 +983,46 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
   ],
   "game-item.tiger-racket": [
     "disc-3.on-the-high-seas"
+  ],
+  "game-item.cypress-pile": [
+    "disc-3.on-the-high-seas",
+    "disc-3.forgotten-continent",
+    "disc-3.desert-palace",
+    "disc-3.lost-continent"
+  ],
+  "game-item.mace-of-zeus": [
+    "disc-4.memoria"
+  ],
+  "game-item.leather-hat": [
+    "disc-1.evil-forest",
+    "disc-1.village-of-dali",
+    "disc-2.outer-continent"
+  ],
+  "game-item.mages-hat": [
+    "disc-2.cleyra",
+    "disc-2.return-to-lindblum"
+  ],
+  "game-item.ice-staff": [
+    "disc-1.journey-to-burmecia",
+    "disc-2.treno",
+    "disc-2.cleyra",
+    "disc-2.return-to-lindblum"
+  ],
+  "game-item.high-mage-staff": [
+    "disc-3.aerial-exploration",
+    "disc-4.return-to-gaia"
+  ],
+  "game-item.black-belt": [
+    "disc-2.treno",
+    "disc-2.magdalene-forest",
+    "disc-3.on-the-high-seas",
+    "disc-3.aerial-exploration",
+    "disc-4.return-to-gaia",
+    "disc-4.memoria"
+  ],
+  "game-item.black-robe": [
+    "disc-3.aerial-exploration",
+    "disc-4.return-to-gaia",
+    "disc-4.memoria"
   ]
 };

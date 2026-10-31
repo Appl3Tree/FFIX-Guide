@@ -150,6 +150,12 @@ const expectedActionAbilityValues = new Map([
   ["Eiko:Esuna", [80, 6]], ["Eiko:Shell", [20, 6]], ["Eiko:Protect", [20, 6]], ["Eiko:Haste", [30, 8]],
   ["Eiko:Silence", [25, 8]], ["Eiko:Mini", [35, 8]], ["Eiko:Reflect", [25, 6]], ["Eiko:Float", [25, 6]],
   ["Eiko:Dispel", [35, 16]], ["Eiko:Might", [25, 14]], ["Eiko:Jewel", [50, 4]], ["Eiko:Holy", [110, 36]],
+  ["Vivi:Fire", [25, 6]], ["Vivi:Fira", [50, 12]], ["Vivi:Firaga", [75, 24]], ["Vivi:Sleep", [20, 10]],
+  ["Vivi:Blizzard", [25, 6]], ["Vivi:Blizzara", [50, 12]], ["Vivi:Blizzaga", [85, 24]], ["Vivi:Slow", [20, 6]],
+  ["Vivi:Thunder", [25, 6]], ["Vivi:Thundara", [50, 12]], ["Vivi:Thundaga", [80, 24]], ["Vivi:Stop", [25, 8]],
+  ["Vivi:Poison", [35, 8]], ["Vivi:Bio", [40, 18]], ["Vivi:Osmose", [70, 2]], ["Vivi:Drain", [60, 14]],
+  ["Vivi:Demi", [30, 18]], ["Vivi:Comet", [55, 16]], ["Vivi:Death", [45, 20]], ["Vivi:Break", [30, 18]],
+  ["Vivi:Water", [55, 22]], ["Vivi:Meteor", [95, 42]], ["Vivi:Flare", [95, 40]], ["Vivi:Doomsday", [150, 72]],
 ]);
 const expectedDaggerLearningEquipment = new Map([
   ["Shiva", ["Opal"]], ["Ifrit", ["Topaz"]], ["Ramuh", ["Peridot"]], ["Atomos", ["Amethyst"]],
@@ -189,6 +195,19 @@ const expectedEikoLearningEquipment = new Map([
   ["Dispel", ["Tiger Racket", "Siren's Flute"]], ["Might", ["Priest's Racket", "Hamelin"]],
   ["Jewel", ["Hamelin"]], ["Holy", ["Angel's Flute", "White Robe"]],
 ]);
+const expectedViviLearningEquipment = new Map([
+  ["Fire", ["Mage Staff", "Leather Hat"]],
+  ["Fira", ["Flame Staff", "Mage's Hat", "Power Belt", "Topaz"]], ["Firaga", ["Octagon Rod"]],
+  ["Sleep", ["Flame Staff"]], ["Blizzard", ["Leather Wrist"]],
+  ["Blizzara", ["Ice Staff", "Opal"]], ["Blizzaga", ["Octagon Rod"]],
+  ["Slow", ["Ice Staff", "Magus Hat"]], ["Thunder", ["Silk Shirt", "Glass Buckle"]],
+  ["Thundara", ["Lightning Staff", "Peridot"]], ["Thundaga", ["Octagon Rod"]],
+  ["Stop", ["Oak Staff"]], ["Poison", ["Lightning Staff"]], ["Bio", ["Oak Staff"]],
+  ["Osmose", ["High Mage Staff", "Gaia Gear"]], ["Drain", ["Oak Staff"]],
+  ["Demi", ["Cypress Pile", "Black Belt", "Amethyst"]], ["Comet", ["Cypress Pile"]],
+  ["Death", ["Black Hood"]], ["Break", ["Cypress Pile"]], ["Water", ["N-Kai Armlet"]],
+  ["Meteor", ["High Mage Staff"]], ["Flare", ["Black Robe"]], ["Doomsday", ["Mace of Zeus"]],
+]);
 for (const entry of actionAbilityMastery) {
   if (!entry.character.trim() || !Number.isInteger(entry.apToMaster) || entry.apToMaster <= 0 ||
       (entry.mpCost !== null && (!Number.isInteger(entry.mpCost) || entry.mpCost < 0))) {
@@ -213,16 +232,21 @@ for (const entry of actionAbilityMastery) {
       JSON.stringify([...entry.equipmentNames].sort()) !== JSON.stringify([...expectedEikoEquipment].sort()))) {
     errors.push(`Eiko action mastery ${entry.abilityName} must retain its reviewed learning-equipment sources.`);
   }
+  const expectedViviEquipment = entry.character === "Vivi" ? expectedViviLearningEquipment.get(entry.abilityName) : undefined;
+  if (entry.character === "Vivi" && (!expectedViviEquipment ||
+      JSON.stringify([...entry.equipmentNames].sort()) !== JSON.stringify([...expectedViviEquipment].sort()))) {
+    errors.push(`Vivi action mastery ${entry.abilityName} must retain its reviewed learning-equipment sources.`);
+  }
   if (!entry.id.startsWith(`action-mastery.${entry.character.toLowerCase()}.`) || objectiveIds.has(entry.id) || entry.id.length > 180) {
     errors.push(`Action mastery progress ID ${entry.id} must use its reserved, collision-free namespace.`);
   }
 }
 if (actionAbilityMastery.length !== expectedActionAbilityValues.size ||
     [...expectedActionAbilityValues.keys()].some((key) => !actionAbilityMastery.some((entry) => `${entry.character}:${entry.abilityName}` === key))) {
-  errors.push("Action mastery must include the eight Zidane Skill, 24 Dagger, and 24 Eiko ability records.");
+  errors.push("Action mastery must include eight Zidane Skill abilities and 24 each for Dagger, Eiko, and Vivi.");
 }
 const gameItemIds = new Set(gameItems.map((item) => item.id));
-for (const entry of actionAbilityMastery.filter((mastery) => mastery.character === "Dagger" || mastery.character === "Eiko")) {
+for (const entry of actionAbilityMastery.filter((mastery) => ["Dagger", "Eiko", "Vivi"].includes(mastery.character))) {
   for (const equipmentName of entry.equipmentNames) {
     const item = gameItems.find((candidate) => candidate.name === equipmentName);
     if (!item || !equipmentAbilityClaims.some((claim) => claim.itemId === item.id && claim.abilityName === entry.abilityName)) {
