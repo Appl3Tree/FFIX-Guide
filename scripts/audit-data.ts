@@ -10435,6 +10435,57 @@ for (const claim of equipmentAbilityClaims) {
     if (!sourceIds.has(sourceId)) errors.push(`Equipment ability claim ${claim.id} references unknown source ${sourceId}.`);
   }
 }
+const newlyIndexedEquipmentAbilities: Record<string, string[]> = {
+  "game-item.robe-of-lords": ["Concentrate", "Reflect-Null"],
+  "game-item.leather-shirt": ["Protect Girls"],
+  "game-item.lapis-lazuli": ["Ability Up", "Accuracy+"],
+  "game-item.diamond": ["Body Temp", "Distract"],
+  "game-item.protect-ring": ["Half MP", "Long Reach", "Mag Elem Null"],
+  "game-item.chain-plate": ["Devil Killer", "HP+10%"],
+  "game-item.bandana": ["Insomniac", "Man Eater"],
+  "game-item.mythril-vest": ["Auto-Potion"],
+  "game-item.green-beret": ["Ability Up", "Clear Headed"],
+  "game-item.gold-armor": ["Stone Killer"],
+  "game-item.judo-uniform": ["Distract", "HP+10%"],
+  "game-item.diamond-gloves": ["Ability Up", "Jelly"],
+  "game-item.silver-fork": ["High Tide"],
+  "game-item.fork": ["High Tide"],
+  "game-item.egoists-armlet": ["Beast Killer", "Level Up"],
+  "game-item.power-wrist": ["Accuracy+"],
+  "game-item.kaiser-helm": ["Eye 4 Eye"],
+  "game-item.ninja-gear": ["Alert", "Eye 4 Eye", "Locomotion"],
+  "game-item.dragon-mail": ["High Jump"],
+  "game-item.holy-miter": ["Body Temp", "Insomniac"],
+  "game-item.dark-gear": ["Clear Headed", "Jelly"],
+  "game-item.genji-armor": ["Accuracy+", "Body Temp"],
+  "game-item.genji-gloves": ["High Tide"],
+  "game-item.twist-headband": ["Add Status", "Gamble Defense"],
+  "game-item.genji-helmet": ["HP+20%"],
+  "game-item.extension": ["Auto-Potion", "Level Up", "MP+10%"],
+  "game-item.magician-robe": ["Auto-Potion", "MP+10%"],
+  "game-item.promist-ring": ["Absorb MP", "Mag Elem Null", "Restore HP"],
+  "game-item.thief-gloves": ["Master Thief"],
+  "game-item.mythril-gloves": ["Bug Killer", "Man Eater"],
+  "game-item.thunder-gloves": ["Add Status", "Devil Killer"],
+  "game-item.mythril-helm": ["Antibody", "Insomniac"],
+  "game-item.barbut": ["Alert", "Dragon Killer"],
+  "game-item.bronze-vest": ["Jelly"],
+};
+for (const [itemId, abilityNames] of Object.entries(newlyIndexedEquipmentAbilities)) {
+  for (const abilityName of abilityNames) {
+    if (!equipmentAbilityClaims.some((claim) => claim.itemId === itemId && claim.abilityName === abilityName)) {
+      errors.push(`${itemId} needs its source-listed ${abilityName} equipment ability claim.`);
+    }
+  }
+}
+const ninjaGearLocomotionClaim = equipmentAbilityClaims.find((claim) => claim.id === "item-ability.ninja-gear.locomotion");
+if (
+  ninjaGearLocomotionClaim?.sourceIds.length !== 2 ||
+  !ninjaGearLocomotionClaim.sourceIds.includes("gamefaqs-items-71891") ||
+  !ninjaGearLocomotionClaim.sourceIds.includes("rpgclassics-abilities")
+) {
+  errors.push("Ninja Gear's Locomotion claim must retain the GameFAQs item and RPGClassics listings; GameFAQs' ability table omits it.");
+}
 const equipmentAbilityItemIds = new Set(equipmentAbilityClaims.map((claim) => claim.itemId));
 const equipmentAbilityChapterOrder = new Map(guideAreas.map((chapter, index) => [chapter.id, index] as const));
 const expectedEquipmentAbilityChapters = new Map<string, Set<string>>();

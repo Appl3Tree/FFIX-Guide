@@ -1097,5 +1097,173 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
   ],
   "game-item.rune-claws": [
     "disc-4.memoria"
+  ],
+  "game-item.robe-of-lords": [
+    "disc-4.memoria",
+    "disc-4.final-preparations"
+  ],
+  "game-item.leather-shirt": [
+    "disc-1.alexandria",
+    "disc-1.village-of-dali"
+  ],
+  "game-item.lapis-lazuli": [
+    "disc-3.the-home-front",
+    "disc-3.the-aftermath",
+    "disc-4.return-to-gaia",
+    "disc-4.memoria"
+  ],
+  "game-item.diamond": [
+    "disc-2.outer-continent",
+    "disc-3.aerial-exploration",
+    "disc-3.portal-to-another-world"
+  ],
+  "game-item.protect-ring": [
+    "disc-4.memoria"
+  ],
+  "game-item.chain-plate": [
+    "disc-1.burmecia",
+    "disc-2.treno",
+    "disc-2.journey-to-cleyra",
+    "disc-2.cleyra",
+    "disc-2.return-to-lindblum",
+    "disc-2.journey-to-outer-continent",
+    "disc-2.outer-continent",
+    "disc-3.picking-up-the-trail"
+  ],
+  "game-item.bandana": [
+    "disc-2.treno",
+    "disc-2.cleyra",
+    "disc-2.return-to-lindblum",
+    "disc-2.journey-to-outer-continent",
+    "disc-2.outer-continent",
+    "disc-3.picking-up-the-trail"
+  ],
+  "game-item.mythril-vest": [
+    "disc-2.cleyra",
+    "disc-2.pinnacle-rocks",
+    "disc-2.return-to-lindblum",
+    "disc-2.journey-to-outer-continent",
+    "disc-2.outer-continent",
+    "disc-3.picking-up-the-trail",
+    "disc-3.lost-continent"
+  ],
+  "game-item.green-beret": [
+    "disc-3.forgotten-continent",
+    "disc-3.desert-palace"
+  ],
+  "game-item.gold-armor": [
+    "disc-3.forgotten-continent",
+    "disc-3.desert-palace",
+    "disc-3.lost-continent"
+  ],
+  "game-item.judo-uniform": [
+    "disc-3.forgotten-continent",
+    "disc-3.desert-palace",
+    "disc-3.lost-continent"
+  ],
+  "game-item.diamond-gloves": [
+    "disc-2.outer-continent",
+    "disc-3.forgotten-continent",
+    "disc-3.desert-palace",
+    "disc-3.lost-continent"
+  ],
+  "game-item.silver-fork": [
+    "disc-2.return-to-alexandria",
+    "disc-2.journey-to-outer-continent",
+    "disc-3.lost-continent"
+  ],
+  "game-item.fork": [
+    "disc-1.lindblum",
+    "disc-1.exploring-lindblum-kingdom",
+    "disc-2.treno",
+    "disc-3.aerial-exploration",
+    "disc-3.ipsens-castle",
+    "disc-4.return-to-gaia"
+  ],
+  "game-item.egoists-armlet": [
+    "disc-3.the-aftermath",
+    "disc-3.aerial-exploration",
+    "disc-4.return-to-gaia"
+  ],
+  "game-item.power-wrist": [
+    "disc-4.return-to-gaia"
+  ],
+  "game-item.kaiser-helm": [
+    "disc-4.return-to-gaia"
+  ],
+  "game-item.ninja-gear": [
+    "disc-4.return-to-gaia"
+  ],
+  "game-item.dragon-mail": [
+    "disc-4.return-to-gaia"
+  ],
+  "game-item.holy-miter": [
+    "disc-3.portal-to-another-world",
+    "disc-4.return-to-gaia"
+  ],
+  "game-item.dark-gear": [
+    "disc-4.return-to-gaia"
+  ],
+  "game-item.genji-armor": [
+    "disc-3.aerial-exploration",
+    "disc-4.memoria"
+  ],
+  "game-item.genji-gloves": [
+    "disc-3.aerial-exploration",
+    "disc-4.memoria"
+  ],
+  "game-item.twist-headband": [
+    "disc-3.aerial-exploration",
+    "disc-4.return-to-gaia"
+  ],
+  "game-item.genji-helmet": [
+    "disc-3.aerial-exploration",
+    "disc-4.memoria"
+  ],
+  "game-item.extension": [
+    "disc-2.outer-continent",
+    "disc-3.on-the-high-seas",
+    "disc-3.aerial-exploration"
+  ],
+  "game-item.magician-robe": [
+    "disc-2.treno",
+    "disc-3.on-the-high-seas",
+    "disc-3.aerial-exploration"
+  ],
+  "game-item.promist-ring": [
+    "disc-3.on-the-high-seas",
+    "disc-3.desert-palace",
+    "disc-3.aerial-exploration"
+  ],
+  "game-item.thief-gloves": [
+    "disc-3.on-the-high-seas",
+    "disc-3.aerial-exploration"
+  ],
+  "game-item.mythril-gloves": [
+    "disc-1.lindblum",
+    "disc-1.journey-to-burmecia",
+    "disc-2.treno",
+    "disc-2.journey-to-cleyra",
+    "disc-2.cleyra",
+    "disc-2.return-to-lindblum",
+    "disc-4.return-to-gaia"
+  ],
+  "game-item.thunder-gloves": [
+    "disc-2.cleyra",
+    "disc-2.return-to-lindblum"
+  ],
+  "game-item.mythril-helm": [
+    "disc-2.cleyra",
+    "disc-2.return-to-lindblum"
+  ],
+  "game-item.barbut": [
+    "disc-2.treno",
+    "disc-2.journey-to-cleyra"
+  ],
+  "game-item.bronze-vest": [
+    "disc-1.lindblum",
+    "disc-1.journey-to-burmecia",
+    "disc-2.treno",
+    "disc-2.journey-to-cleyra"
   ]
 };

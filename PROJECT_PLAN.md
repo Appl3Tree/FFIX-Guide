@@ -2,6 +2,8 @@
 
 Last updated: 2026-10-30
 
+**Latest B06 equipment-ability coverage pass (2026-10-30):** Cross-checked the GameFAQs item and ability tables against RPGClassics' ability table. Added 60 source-linked ability claims across 34 previously unlinked catalog items and chapter indexes for each item's acquisition routes. GameFAQs' item list and RPGClassics list Ninja Gear's Locomotion, while GameFAQs' ability-centered table omits it. GameFAQs' “Genji Helm” and RPGClassics' “Genji Helmet” labels remain linked as a naming variant. Claims remain partial pending direct game and release verification.
+
 The target remains the full, source-verified FFIX guide in the project brief. A working interface, a heading inventory, or a few authored chapters do not count as complete coverage.
 
 See [TASK_BACKLOG.md](TASK_BACKLOG.md) for the ordered, evidence-based work queue, [CONTENT_COVERAGE.md](CONTENT_COVERAGE.md) for subsystem completion evidence, and [USER_SETUP_CHECKLIST.md](USER_SETUP_CHECKLIST.md) for consolidated account-owner actions.

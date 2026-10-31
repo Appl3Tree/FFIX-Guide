@@ -961,6 +961,10 @@ Item-target quantity correction (2026-10-30): GameFAQs' Need heading groups two 
 - The [PlayStation Excalibur II Perfect Game route](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/41181) labels Bran Bal Storage through Pandemonium Hall as D3-12, budgets zero random encounters, and separately identifies the three scripted fights as unavoidable EXP. Its character and battle plans vary by the selected stats path; these timed instructions are not generalized to a standard playthrough.
 - This checkpoint is partial route evidence. Direct gameplay, alternate release behavior, and a timed Excalibur II run remain unverified.
 
+## Equipment ability coverage cross-check (2026-10-30)
+
+- [GameFAQs Items](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/items) and [GameFAQs Abilities](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/abilities) were cross-checked against [RPGClassics Abilities](https://shrines.rpgclassics.com/psx/ffix/abilities.shtml). Added 60 claims for 34 catalog items that previously had no equipment-ability claims, with links to every modeled acquisition chapter. GameFAQs' item list and RPGClassics list Ninja Gear's Locomotion, while GameFAQs' ability-centered Locomotion row omits it; the claim cites both positive listings. GameFAQs calls the HP+20% source “Genji Helm,” while RPGClassics calls it “Genji Helmet”; the catalog keeps its Genji Helmet name and links both listings. Source tables remain partial evidence pending game and release verification.
+
 ## Tiger Fangs Disc IV shop-table cross-check (2026-10-29)
 
 - [Cour89's Daguerreo shop tables](https://cour89.com/ff9/shops/daguerreo.php) list Tiger Fangs for 13,500 Gil in Disc III and omit it from the changed Disc IV weapon stock. The site header advertises PS4, Switch, Xbox One, Steam, iOS, and Android compatibility, but the page does not compare the inventory by release or build.
