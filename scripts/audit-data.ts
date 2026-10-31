@@ -191,6 +191,14 @@ if (actionAbilityMastery.length !== expectedActionAbilityValues.size ||
   errors.push("Action mastery must include the eight Zidane Skill and 24 Dagger ability records.");
 }
 const gameItemIds = new Set(gameItems.map((item) => item.id));
+for (const entry of actionAbilityMastery.filter((mastery) => mastery.character === "Dagger")) {
+  for (const equipmentName of entry.equipmentNames) {
+    const item = gameItems.find((candidate) => candidate.name === equipmentName);
+    if (!item || !equipmentAbilityClaims.some((claim) => claim.itemId === item.id && claim.abilityName === entry.abilityName)) {
+      errors.push(`Dagger action mastery ${entry.abilityName} must link ${equipmentName} to an item ability claim.`);
+    }
+  }
+}
 const synthesisRecipeIds = new Set(synthesisRecipes.map((recipe) => recipe.id));
 const areaIds = new Set(guideAreas.map((area) => area.id));
 const walkthroughChapterIds = new Set(walkthroughChapters.map((chapter) => chapter.areaId));
@@ -10571,7 +10579,7 @@ if (
 const hamelinJewelWarning = missablesById.get("missable.disc-3.lost-continent.hamelin-jewel");
 const hamelinJewelObjective = objectives.find((objective) => objective.id === "disc-3.lost-continent.hamelin-jewel");
 const hamelinItem = gameItems.find((item) => item.id === "game-item.hamelin");
-const hamelinJewelClaims = equipmentAbilityClaims.filter((claim) => claim.itemId === "game-item.hamelin");
+const hamelinJewelClaims = equipmentAbilityClaims.filter((claim) => claim.itemId === "game-item.hamelin" && claim.abilityName === "Jewel");
 const hamelinJewelShopPaths = [
   itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3-stock.esto-gaza.hamelin"),
   itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3-stock.daguerreo.hamelin"),

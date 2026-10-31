@@ -876,5 +876,83 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
   "game-item.zorlin-shape": [
     "disc-3.aerial-exploration",
     "disc-3.portal-to-another-world"
+  ],
+  "game-item.aquamarine": [
+    "disc-2.battle-of-iifa-tree",
+    "disc-3.aerial-exploration",
+    "disc-4.return-to-gaia"
+  ],
+  "game-item.golems-flute": [
+    "disc-2.madain-sari",
+    "disc-3.ipsens-castle"
+  ],
+  "game-item.whale-whisker": [
+    "disc-3.aerial-exploration"
+  ],
+  "game-item.angels-flute": [
+    "disc-4.memoria"
+  ],
+  "game-item.opal": [
+    "disc-3.lost-continent",
+    "disc-3.aerial-exploration",
+    "disc-4.return-to-gaia",
+    "disc-4.memoria"
+  ],
+  "game-item.topaz": [
+    "disc-3.lost-continent",
+    "disc-3.aerial-exploration",
+    "disc-4.return-to-gaia",
+    "disc-4.memoria"
+  ],
+  "game-item.amethyst": [
+    "disc-3.aerial-exploration",
+    "disc-4.return-to-gaia",
+    "disc-4.memoria"
+  ],
+  "game-item.garnet": [
+    "disc-3.aerial-exploration",
+    "disc-4.return-to-gaia",
+    "disc-4.memoria"
+  ],
+  "game-item.magic-racket": [
+    "disc-3.on-the-high-seas",
+    "disc-3.forgotten-continent",
+    "disc-3.desert-palace",
+    "disc-3.lost-continent",
+    "disc-3.aerial-exploration"
+  ],
+  "game-item.silk-shirt": [
+    "disc-1.alexandria",
+    "disc-1.evil-forest",
+    "disc-1.ice-cavern",
+    "disc-1.village-of-dali",
+    "disc-2.treno",
+    "disc-2.return-to-lindblum",
+    "disc-2.outer-continent",
+    "disc-2.madain-sari"
+  ],
+  "game-item.wizard-rod": [
+    "disc-4.return-to-gaia",
+    "disc-4.memoria"
+  ],
+  "game-item.asuras-rod": [
+    "disc-3.lost-continent",
+    "disc-3.aerial-exploration"
+  ],
+  "game-item.magic-armlet": [
+    "disc-2.outer-continent",
+    "disc-2.madain-sari",
+    "disc-3.the-home-front",
+    "disc-3.on-the-high-seas",
+    "disc-3.aerial-exploration",
+    "disc-4.return-to-gaia"
+  ],
+  "game-item.feather-boots": [
+    "disc-3.the-home-front",
+    "disc-3.on-the-high-seas",
+    "disc-3.forgotten-continent",
+    "disc-3.aerial-exploration",
+    "disc-4.return-to-gaia",
+    "disc-4.memoria"
   ]
 };
