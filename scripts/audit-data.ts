@@ -132,13 +132,39 @@ for (const entry of supportAbilityMastery) {
     errors.push(`Support mastery progress ID ${entry.id} must use its reserved, collision-free namespace.`);
   }
 }
-const expectedZidaneActionAbilities = new Map([
-  ["Flee", [40, null]], ["Detect", [40, null]], ["What's That?!", [40, 2]],
-  ["Soul Blade", [35, 6]], ["Annoy", [50, 4]], ["Sacrifice", [55, 32]],
-  ["Lucky Seven", [85, 6]], ["Thievery", [100, 8]],
+const expectedActionAbilityValues = new Map([
+  ["Zidane:Flee", [40, null]], ["Zidane:Detect", [40, null]], ["Zidane:What's That?!", [40, 2]],
+  ["Zidane:Soul Blade", [35, 6]], ["Zidane:Annoy", [50, 4]], ["Zidane:Sacrifice", [55, 32]],
+  ["Zidane:Lucky Seven", [85, 6]], ["Zidane:Thievery", [100, 8]],
+  ["Dagger:Shiva", [20, 24]], ["Dagger:Ifrit", [35, 26]], ["Dagger:Ramuh", [30, 22]],
+  ["Dagger:Atomos", [30, 32]], ["Dagger:Odin", [30, 28]], ["Dagger:Leviathan", [40, 42]],
+  ["Dagger:Bahamut", [80, 56]], ["Dagger:Ark", [100, 80]], ["Dagger:Cure", [30, 6]],
+  ["Dagger:Cura", [50, 10]], ["Dagger:Curaga", [155, 22]], ["Dagger:Life", [30, 8]],
+  ["Dagger:Scan", [25, 4]], ["Dagger:Panacea", [15, 4]], ["Dagger:Stona", [25, 8]],
+  ["Dagger:Shell", [35, 6]], ["Dagger:Protect", [30, 6]], ["Dagger:Silence", [30, 8]],
+  ["Dagger:Mini", [40, 8]], ["Dagger:Reflect", [20, 6]], ["Dagger:Confuse", [35, 8]],
+  ["Dagger:Berserk", [30, 6]], ["Dagger:Blind", [40, 6]], ["Dagger:Float", [20, 6]],
+]);
+const expectedDaggerLearningEquipment = new Map([
+  ["Shiva", ["Opal"]], ["Ifrit", ["Topaz"]], ["Ramuh", ["Peridot"]], ["Atomos", ["Amethyst"]],
+  ["Odin", ["Dark Matter"]], ["Leviathan", ["Aquamarine"]], ["Bahamut", ["Garnet"]], ["Ark", ["Pumice"]],
+  ["Cure", ["Rod", "Magic Racket", "Silk Shirt"]],
+  ["Cura", ["Healing Rod", "Golem's Flute", "Barette"]],
+  ["Curaga", ["Wizard Rod", "Whale Whisker", "Hamelin", "Angel's Flute"]],
+  ["Life", ["Mythril Rod", "Healing Rod", "Whale Whisker", "Golem's Flute", "Rebirth Ring", "Cachusha"]],
+  ["Scan", ["Air Racket", "Desert Boots"]], ["Panacea", ["Rod", "Air Racket"]],
+  ["Stona", ["Multina Racket", "Lamia's Flute"]],
+  ["Shell", ["Multina Racket", "Mythril Racket", "Mythril Rod", "Wizard Rod", "Cotton Robe", "Gold Choker", "Moonstone"]],
+  ["Protect", ["Mythril Racket", "Rod", "Wizard Rod", "Steepled Hat", "Desert Boots"]],
+  ["Silence", ["Priest's Racket", "Mythril Rod", "Asura's Rod", "Lamia's Flute", "Magic Armlet"]],
+  ["Mini", ["Magic Racket", "Asura's Rod", "Feather Boots"]],
+  ["Reflect", ["Mythril Racket", "Stardust Rod", "Reflect Ring", "Ruby"]],
+  ["Confuse", ["Asura's Rod", "Lamia's Tiara"]], ["Berserk", ["Magic Racket"]],
+  ["Blind", ["Multina Racket", "Magician Shoes"]],
+  ["Float", ["Stardust Rod", "Lamia's Flute", "Lamia's Tiara", "Feather Boots"]],
 ]);
 for (const entry of actionAbilityMastery) {
-  if (entry.character !== "Zidane" || !Number.isInteger(entry.apToMaster) || entry.apToMaster <= 0 ||
+  if (!entry.character.trim() || !Number.isInteger(entry.apToMaster) || entry.apToMaster <= 0 ||
       (entry.mpCost !== null && (!Number.isInteger(entry.mpCost) || entry.mpCost < 0))) {
     errors.push(`Action mastery ${entry.id} must have a valid character, AP, and MP cost.`);
   }
@@ -147,17 +173,22 @@ for (const entry of actionAbilityMastery) {
       entry.equipmentNames.length === 0) {
     errors.push(`Action mastery ${entry.id} must link AP, detail, and equipment sources.`);
   }
-  const expected = expectedZidaneActionAbilities.get(entry.abilityName);
+  const expected = expectedActionAbilityValues.get(`${entry.character}:${entry.abilityName}`);
   if (!expected || expected[0] !== entry.apToMaster || expected[1] !== entry.mpCost) {
-    errors.push(`Action mastery ${entry.abilityName} must match its reviewed Zidane AP/MP reference values.`);
+    errors.push(`Action mastery ${entry.character}:${entry.abilityName} must match its reviewed AP/MP reference values.`);
   }
-  if (!entry.id.startsWith("action-mastery.zidane.") || objectiveIds.has(entry.id) || entry.id.length > 180) {
+  const expectedDaggerEquipment = entry.character === "Dagger" ? expectedDaggerLearningEquipment.get(entry.abilityName) : undefined;
+  if (entry.character === "Dagger" && (!expectedDaggerEquipment ||
+      JSON.stringify([...entry.equipmentNames].sort()) !== JSON.stringify([...expectedDaggerEquipment].sort()))) {
+    errors.push(`Dagger action mastery ${entry.abilityName} must retain its reviewed learning-equipment sources.`);
+  }
+  if (!entry.id.startsWith(`action-mastery.${entry.character.toLowerCase()}.`) || objectiveIds.has(entry.id) || entry.id.length > 180) {
     errors.push(`Action mastery progress ID ${entry.id} must use its reserved, collision-free namespace.`);
   }
 }
-if (actionAbilityMastery.length !== expectedZidaneActionAbilities.size ||
-    [...expectedZidaneActionAbilities.keys()].some((name) => !actionAbilityMastery.some((entry) => entry.abilityName === name))) {
-  errors.push("Zidane action mastery must include all eight source-listed Skill abilities.");
+if (actionAbilityMastery.length !== expectedActionAbilityValues.size ||
+    [...expectedActionAbilityValues.keys()].some((key) => !actionAbilityMastery.some((entry) => `${entry.character}:${entry.abilityName}` === key))) {
+  errors.push("Action mastery must include the eight Zidane Skill and 24 Dagger ability records.");
 }
 const gameItemIds = new Set(gameItems.map((item) => item.id));
 const synthesisRecipeIds = new Set(synthesisRecipes.map((recipe) => recipe.id));
@@ -12246,7 +12277,7 @@ console.log(`Route cutoffs: ${gameRouteCutoffs.length} windows link ${linkedRout
 console.log(`Optional route connectivity: ${optionalRouteBranchesWithRejoin}/${optionalRouteBranches.length} branch edges reach their launch chapter or a forward required-story chapter.`);
 console.log(`Items: ${gameItems.length} partial item record(s), ${itemAcquisitionPaths.length} source-linked acquisition path(s) across ${itemCatalogCoverage.chapterIds.length} chapter slices; ${synthesisRecipes.length} synthesis recipe(s); ${sourceInventoryTargets.length} source inventory target(s), ${equipmentAbilityClaims.length} partial ability claim(s).`);
 console.log(`Support mastery: ${supportAbilityMastery.length} character-specific entries across ${new Set(supportAbilityMastery.map((entry) => entry.abilityName)).size} abilities.`);
-console.log(`Action mastery: ${actionAbilityMastery.length} Zidane Skill entries across ${new Set(actionAbilityMastery.map((entry) => entry.abilityName)).size} abilities.`);
+console.log(`Action mastery: ${actionAbilityMastery.length} entries across ${new Set(actionAbilityMastery.map((entry) => entry.character)).size} characters.`);
 console.log(`Cleyra shops: ${cleyraShopPaths.length} priced stock path(s) for ${cleyraProductIds.length} unique products; ${cleyraProductsWithLaterPaths.length} have a later acquisition path.`);
 console.log(`Enemy reference: ${enemyRecords.length} partial record(s) across ${enemyCatalogCoverage.chapterIds.length} chapter slice(s), with ${enemyEncounters.length} encounter group(s).`);
 for (const warning of warnings) console.warn(`WARN: ${warning}`);

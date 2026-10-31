@@ -281,8 +281,175 @@ const zidaneActionAbilityRows: Omit<ActionAbilityMastery, "id" | "character">[] 
   },
 ];
 
-export const actionAbilityMastery: ActionAbilityMastery[] = zidaneActionAbilityRows.map((entry) => ({
-  ...entry,
-  id: `action-mastery.zidane.${entry.abilityName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`,
-  character: "Zidane",
-}));
+const daggerSummonCostNote = "GameFAQs lists these Summon MP costs at the end of the game and notes that Dagger's costs differ earlier. Offensive Summon power scales with the associated jewel count; Odin's KO chance depends on Ore and Dagger's stats, while Ark's power scales with Lapis Lazuli.";
+const daggerActionApSources = ["piggyback-ffix-sample-pages", "rpgclassics-abilities"];
+const daggerActionDetailSources = ["gamefaqs-abilities-71891", "rpgclassics-abilities"];
+
+const daggerActionAbilityRows: Omit<ActionAbilityMastery, "id" | "character">[] = [
+  {
+    abilityName: "Shiva", apToMaster: 20, mpCost: 24,
+    effect: "Deals Ice damage to all enemies.",
+    equipmentNames: ["Opal"],
+    apSourceIds: daggerActionApSources, detailSourceIds: daggerActionDetailSources,
+    researchNote: daggerSummonCostNote,
+  },
+  {
+    abilityName: "Ifrit", apToMaster: 35, mpCost: 26,
+    effect: "Deals Fire damage to all enemies.",
+    equipmentNames: ["Topaz"],
+    apSourceIds: daggerActionApSources, detailSourceIds: daggerActionDetailSources,
+    researchNote: daggerSummonCostNote,
+  },
+  {
+    abilityName: "Ramuh", apToMaster: 30, mpCost: 22,
+    effect: "Deals Thunder damage to all enemies.",
+    equipmentNames: ["Peridot"],
+    apSourceIds: daggerActionApSources, detailSourceIds: daggerActionDetailSources,
+    researchNote: daggerSummonCostNote,
+  },
+  {
+    abilityName: "Atomos", apToMaster: 30, mpCost: 32,
+    effect: "Deals 30% of each target's maximum HP, plus 1% per Amethyst in inventory; fails against bosses.",
+    equipmentNames: ["Amethyst"],
+    apSourceIds: daggerActionApSources, detailSourceIds: daggerActionDetailSources,
+    researchNote: daggerSummonCostNote,
+  },
+  {
+    abilityName: "Odin", apToMaster: 30, mpCost: 28,
+    effect: "Attempts to inflict KO on all enemies; the chance depends on Ore and Dagger's stats. Odin's Sword can add damage to targets that survive.",
+    equipmentNames: ["Dark Matter"],
+    apSourceIds: daggerActionApSources, detailSourceIds: daggerActionDetailSources,
+    researchNote: daggerSummonCostNote,
+  },
+  {
+    abilityName: "Leviathan", apToMaster: 40, mpCost: 42,
+    effect: "Deals Water damage to all enemies.",
+    equipmentNames: ["Aquamarine"],
+    apSourceIds: daggerActionApSources, detailSourceIds: daggerActionDetailSources,
+    researchNote: daggerSummonCostNote,
+  },
+  {
+    abilityName: "Bahamut", apToMaster: 80, mpCost: 56,
+    effect: "Deals non-elemental damage to all enemies.",
+    equipmentNames: ["Garnet"],
+    apSourceIds: daggerActionApSources, detailSourceIds: daggerActionDetailSources,
+    researchNote: daggerSummonCostNote,
+  },
+  {
+    abilityName: "Ark", apToMaster: 100, mpCost: 80,
+    effect: "Deals Shadow damage to all enemies.",
+    equipmentNames: ["Pumice"],
+    apSourceIds: daggerActionApSources, detailSourceIds: daggerActionDetailSources,
+    researchNote: daggerSummonCostNote,
+  },
+  {
+    abilityName: "Cure", apToMaster: 30, mpCost: 6,
+    effect: "Restores a small amount of HP to one or more targets and damages Undead targets.",
+    equipmentNames: ["Rod", "Magic Racket", "Silk Shirt"],
+    apSourceIds: daggerActionApSources, detailSourceIds: daggerActionDetailSources,
+  },
+  {
+    abilityName: "Cura", apToMaster: 50, mpCost: 10,
+    effect: "Restores a moderate amount of HP to one or more targets and damages Undead targets.",
+    equipmentNames: ["Healing Rod", "Golem's Flute", "Barette"],
+    apSourceIds: daggerActionApSources, detailSourceIds: daggerActionDetailSources,
+  },
+  {
+    abilityName: "Curaga", apToMaster: 155, mpCost: 22,
+    effect: "Restores a large amount of HP to one or more targets and damages Undead targets.",
+    equipmentNames: ["Wizard Rod", "Whale Whisker", "Hamelin", "Angel's Flute"],
+    apSourceIds: daggerActionApSources, detailSourceIds: daggerActionDetailSources,
+  },
+  {
+    abilityName: "Life", apToMaster: 30, mpCost: 8,
+    effect: "Revives one KO'd target; against Undead targets it reduces HP to single digits.",
+    equipmentNames: ["Mythril Rod", "Healing Rod", "Whale Whisker", "Golem's Flute", "Cachusha", "Rebirth Ring"],
+    apSourceIds: daggerActionApSources, detailSourceIds: daggerActionDetailSources,
+  },
+  {
+    abilityName: "Scan", apToMaster: 25, mpCost: 4,
+    effect: "Shows one target's HP, MP, and elemental weaknesses; it fails on many bosses.",
+    equipmentNames: ["Air Racket", "Desert Boots"],
+    apSourceIds: daggerActionApSources, detailSourceIds: daggerActionDetailSources,
+  },
+  {
+    abilityName: "Panacea", apToMaster: 15, mpCost: 4,
+    effect: "Removes Poison and Venom from one target.",
+    equipmentNames: ["Rod", "Air Racket"],
+    apSourceIds: daggerActionApSources, detailSourceIds: daggerActionDetailSources,
+  },
+  {
+    abilityName: "Stona", apToMaster: 25, mpCost: 8,
+    effect: "Removes Petrify and Gradual Petrify from one target.",
+    equipmentNames: ["Multina Racket", "Lamia's Flute"],
+    apSourceIds: daggerActionApSources, detailSourceIds: daggerActionDetailSources,
+  },
+  {
+    abilityName: "Shell", apToMaster: 35, mpCost: 6,
+    effect: "Applies Shell to one target, reducing damage from magic attacks.",
+    equipmentNames: ["Mythril Rod", "Multina Racket", "Mythril Racket", "Wizard Rod", "Cotton Robe", "Moonstone", "Gold Choker"],
+    apSourceIds: daggerActionApSources, detailSourceIds: daggerActionDetailSources,
+  },
+  {
+    abilityName: "Protect", apToMaster: 30, mpCost: 6,
+    effect: "Applies Protect to one target, reducing damage from physical attacks.",
+    equipmentNames: ["Rod", "Mythril Racket", "Wizard Rod", "Steepled Hat", "Desert Boots"],
+    apSourceIds: daggerActionApSources, detailSourceIds: daggerActionDetailSources,
+  },
+  {
+    abilityName: "Silence", apToMaster: 30, mpCost: 8,
+    effect: "Attempts to inflict Silence on one target with 50% base accuracy, preventing magic use.",
+    equipmentNames: ["Mythril Rod", "Asura's Rod", "Priest's Racket", "Lamia's Flute", "Magic Armlet"],
+    apSourceIds: daggerActionApSources, detailSourceIds: daggerActionDetailSources,
+  },
+  {
+    abilityName: "Mini", apToMaster: 40, mpCost: 8,
+    effect: "Attempts to inflict Mini on one target with 50% base accuracy.",
+    equipmentNames: ["Magic Racket", "Asura's Rod", "Feather Boots"],
+    apSourceIds: daggerActionApSources, detailSourceIds: daggerActionDetailSources,
+  },
+  {
+    abilityName: "Reflect", apToMaster: 20, mpCost: 6,
+    effect: "Applies Reflect to one target, sending magic attacks back at their caster.",
+    equipmentNames: ["Stardust Rod", "Mythril Racket", "Ruby", "Reflect Ring"],
+    apSourceIds: daggerActionApSources, detailSourceIds: daggerActionDetailSources,
+  },
+  {
+    abilityName: "Confuse", apToMaster: 35, mpCost: 8,
+    effect: "Attempts to inflict Confuse on one target with 50% base accuracy.",
+    equipmentNames: ["Asura's Rod", "Lamia's Tiara"],
+    apSourceIds: daggerActionApSources, detailSourceIds: daggerActionDetailSources,
+  },
+  {
+    abilityName: "Berserk", apToMaster: 30, mpCost: 6,
+    effect: "Attempts to inflict Berserk on one target with 50% base accuracy, making it attack uncontrollably.",
+    equipmentNames: ["Magic Racket"],
+    apSourceIds: daggerActionApSources, detailSourceIds: daggerActionDetailSources,
+  },
+  {
+    abilityName: "Blind", apToMaster: 40, mpCost: 6,
+    effect: "Attempts to inflict Darkness on one target with 75% base accuracy, reducing physical attack accuracy.",
+    equipmentNames: ["Multina Racket", "Magician Shoes"],
+    apSourceIds: daggerActionApSources, detailSourceIds: daggerActionDetailSources,
+  },
+  {
+    abilityName: "Float", apToMaster: 20, mpCost: 6,
+    effect: "Applies Float status to one target.",
+    equipmentNames: ["Stardust Rod", "Lamia's Flute", "Lamia's Tiara", "Feather Boots"],
+    apSourceIds: daggerActionApSources, detailSourceIds: daggerActionDetailSources,
+    researchNote: "GameFAQs lists Lamia's Flute for Float, while RPGClassics lists Lamia's Tiara; both source-listed entries remain visible pending direct verification.",
+  },
+];
+
+const actionAbilityTables = [
+  { character: "Zidane", rows: zidaneActionAbilityRows },
+  { character: "Dagger", rows: daggerActionAbilityRows },
+];
+
+export const actionAbilityMastery: ActionAbilityMastery[] = actionAbilityTables.flatMap(({ character, rows }) =>
+  rows.map((entry) => ({
+    ...entry,
+    id: `action-mastery.${character.toLowerCase()}.${entry.abilityName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`,
+    character,
+  })),
+);

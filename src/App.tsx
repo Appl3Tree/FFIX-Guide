@@ -1837,6 +1837,7 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
       ability.actionMastery.some(({ character }) => character.toLowerCase().includes(normalizedAbilityQuery)) ||
       ability.equipment.some(({ item }) => item.name.toLowerCase().includes(normalizedAbilityQuery)))
     : abilityReferenceIndex;
+  const catalogEquipmentNames = new Set(gameItems.map((item) => item.name));
 
   return (
     <>
@@ -1985,7 +1986,7 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
         <div className="equipment-ability-index-heading">
           <div className="eyebrow">CHARACTER MASTERY · EQUIPMENT SOURCES · PARTIAL COVERAGE</div>
           <h2 id="equipment-ability-index-heading">Ability reference</h2>
-          <p>{abilityReferenceIndex.length} ability names, including {supportAbilityMastery.length} support mastery entries and {actionAbilityMastery.length} Zidane action mastery entries. Learned marks save to the active profile. The current item catalog records {equipmentAbilityClaims.length} partial equipment ability claims across {new Set(equipmentAbilityClaims.map((claim) => claim.itemId)).size} items.</p>
+          <p>{abilityReferenceIndex.length} ability names, including {supportAbilityMastery.length} support mastery entries and {actionAbilityMastery.length} action mastery entries for Zidane and Dagger. Learned marks save to the active profile. The current item catalog records {equipmentAbilityClaims.length} partial equipment ability claims across {new Set(equipmentAbilityClaims.map((claim) => claim.itemId)).size} items.</p>
         </div>
         <label className="equipment-ability-search">
           <Search size={15} aria-hidden="true" />
@@ -1996,9 +1997,8 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
           {filteredEquipmentAbilityIndex.map((ability) => {
             const masteryEntries = [...ability.mastery, ...ability.actionMastery];
             const learnedCount = masteryEntries.filter((entry) => profile.marks[entry.id]?.complete === true).length;
-            const indexedEquipmentNames = new Set(ability.equipment.map(({ item }) => item.name));
             const actionEquipmentWithoutItemRecord = [...new Set(ability.actionMastery.flatMap((entry) => entry.equipmentNames))]
-              .filter((name) => !indexedEquipmentNames.has(name));
+              .filter((name) => !catalogEquipmentNames.has(name));
             return <details className="equipment-ability-entry" key={ability.name}>
             <summary>
               <span className="equipment-ability-name"><strong>{ability.name}</strong><small>{masteryEntries.length > 0 ? `${masteryEntries.length} mastery record${masteryEntries.length === 1 ? "" : "s"} · ${learnedCount}/${masteryEntries.length} learned · ` : ""}{ability.equipment.length > 0 ? `${ability.equipment.length} equipment ${ability.equipment.length === 1 ? "source" : "sources"}` : "no equipment source recorded"}</small></span>
@@ -2064,7 +2064,7 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
                 <p><strong>Listed learning equipment:</strong> {entry.equipmentNames.join(", ")}</p>
                 {entry.researchNote && <p className="equipment-ability-research-note">{entry.researchNote}</p>}
               </div>)}
-              {actionEquipmentWithoutItemRecord.length > 0 && <p className="equipment-ability-index-note">Not yet linked to item records: {actionEquipmentWithoutItemRecord.join(", ")}.</p>}
+              {actionEquipmentWithoutItemRecord.length > 0 && <p className="equipment-ability-index-note">Equipment not yet represented in the item catalog: {actionEquipmentWithoutItemRecord.join(", ")}.</p>}
             </section>}
             {ability.equipment.length > 0 ? <ul className="equipment-ability-items">
               {ability.equipment.map(({ item, sourceIds, chapterIds }) => <li className="equipment-ability-item" key={item.id}>
@@ -2088,7 +2088,7 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
           })}
           {filteredEquipmentAbilityIndex.length === 0 && <p className="empty-state">No ability, character, or equipment name matches that search.</p>}
         </div>
-        <p className="equipment-ability-index-note">Support ability Magic Stone and AP values are transcribed from GameFAQs’ original PlayStation character tables. The eight Zidane Skill abilities have AP, MP, effect, and equipment references; conflicting Lucky Seven AP and Annoy MP values remain visible. Learned marks are saved per profile and are player-reported; owning or equipping gear does not mark mastery. Other characters’ action abilities, equipment availability by route state, recommended next abilities, the full equipment catalog, and release-specific behavior remain incomplete.</p>
+        <p className="equipment-ability-index-note">Support ability Magic Stone and AP values are transcribed from GameFAQs’ original PlayStation character tables. Zidane’s eight Skill abilities and Dagger’s 24 Summon/White Magic abilities now have AP, MP, effect, and equipment references. Dagger’s listed Summon MP costs are endgame figures that vary earlier; the Float equipment-source conflict remains visible. Four of the 39 listed Dagger equipment names do not yet have item records, and 18 ability/equipment pairs are not linked as item ability claims. Learned marks are saved per profile and are player-reported; owning or equipping gear does not mark mastery. Other characters’ action abilities, equipment availability by route state, recommended next abilities, the full equipment catalog, and release-specific behavior remain incomplete.</p>
       </section>
       <section className="character-command-index" aria-labelledby="character-command-index-heading">
         <div className="character-command-index-heading">
