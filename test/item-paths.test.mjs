@@ -893,16 +893,16 @@ test("Memoria Deathguise item paths link all seven boss slots and preserve rate 
 
 test("item inventory targets preserve the source quantity they represent", () => {
   const target = (id) => sourceInventoryTargets.find((entry) => entry.id === id);
-  const steepledHatNeed = target("item-target.disc-4.final-preparations.steepled-hat");
-  const steepledHatEnd = target("item-target.disc-4.final-preparations.steepled-hat-end-inventory");
+  const steepledHatEndInventory = target("item-target.disc-4.final-preparations.steepled-hat-end-inventory-7");
+  const steepledHatBuy = target("item-target.disc-4.final-preparations.steepled-hat-buy-column-total-10");
   const airRacketPurchase = target("item-target.disc-2.treno.air-racket");
   const silverGlovesCheckpoint = target("item-target.disc-2.journey-to-treno.silver-gloves");
   const disc3CheckpointTargets = sourceInventoryTargets.filter((entry) => entry.id.startsWith("item-target.disc-3.preparing-to-leave."));
 
-  assert.equal(steepledHatNeed?.targetQuantity, 7);
-  assert.equal(steepledHatNeed?.basis, "route-need");
-  assert.equal(steepledHatEnd?.targetQuantity, 10);
-  assert.equal(steepledHatEnd?.basis, "end-inventory");
+  assert.equal(steepledHatEndInventory?.targetQuantity, 7);
+  assert.equal(steepledHatEndInventory?.basis, "end-inventory");
+  assert.equal(steepledHatBuy?.targetQuantity, 10);
+  assert.equal(steepledHatBuy?.basis, "buy-column-total");
   assert.equal(airRacketPurchase?.basis, "checkpoint-total");
   assert.match(airRacketPurchase?.interpretation ?? "", /at least five Air Rackets in inventory/);
   assert.equal(silverGlovesCheckpoint?.basis, "checkpoint-total");
@@ -910,8 +910,8 @@ test("item inventory targets preserve the source quantity they represent", () =>
   assert.ok(disc3CheckpointTargets.every((entry) => entry.basis === "checkpoint-total"));
   assert.ok(sourceInventoryTargets.every((entry) => entry.basis !== "end-inventory" || entry.id.includes("end-inventory")));
   assert.ok(sourceInventoryTargets.every((entry) => entry.basis !== "route-need" || /\bNeed \d+\b/.test(entry.interpretation)));
-  assert.ok(!sourceInventoryTargets.some((entry) => entry.basis === "buy-column-total"));
-  assert.ok(!sourceInventoryTargets.some((entry) => entry.id === "item-target.disc-4.final-preparations.steepled-hat-buy"));
+  assert.ok(sourceInventoryTargets.some((entry) => entry.basis === "buy-column-total"));
+  assert.ok(!sourceInventoryTargets.some((entry) => entry.id === "item-target.disc-4.final-preparations.steepled-hat-end-inventory-7-buy"));
 });
 
 test("Cleyra's Magician Shoes and rubbish-pit chests have separate item paths", () => {
@@ -2029,10 +2029,10 @@ test("Daguerreo Disc III stock paths preserve the complete cross-source inventor
   assert.ok(!magicRacketItem?.sourceIds.includes("drslice-daguerreo-armory"));
   assert.ok(magicRacketObjective?.chapterIds.includes("disc-3.on-the-high-seas"));
   assert.ok(magicRacketObjective?.chapterIds.includes("disc-4.final-preparations"));
-  assert.equal(magicRacketTargets.find((target) => target.id.endsWith("magic-racket-need-three"))?.targetQuantity, 3);
-  assert.equal(magicRacketTargets.find((target) => target.id.endsWith("magic-racket-need-three"))?.basis, "route-need");
-  assert.equal(magicRacketTargets.find((target) => target.id.endsWith("magic-racket-end-inventory"))?.targetQuantity, 3);
-  assert.equal(magicRacketTargets.find((target) => target.id.endsWith("magic-racket-end-inventory"))?.basis, "end-inventory");
+  assert.equal(magicRacketTargets.find((target) => target.id.endsWith("magic-racket-end-inventory-3"))?.targetQuantity, 3);
+  assert.equal(magicRacketTargets.find((target) => target.id.endsWith("magic-racket-end-inventory-3"))?.basis, "end-inventory");
+  assert.equal(magicRacketTargets.find((target) => target.id.endsWith("magic-racket-buy-column-total-3"))?.targetQuantity, 3);
+  assert.equal(magicRacketTargets.find((target) => target.id.endsWith("magic-racket-buy-column-total-3"))?.basis, "buy-column-total");
   assert.ok(jeggedRackets?.notes.includes("Protect where GameFAQs Items says Cure"));
   assert.ok(stockObjective?.sourceIds.includes("rpgclassics-shops"));
 });
@@ -2596,17 +2596,16 @@ test("Dragoos' pre-Cleyra stock paths link to the post-Festival purchase checkpo
   }
 
   const javelinStartingPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.lindblum.freya-starting-javelin");
-  const javelinNeedTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.javelin-need-two");
-  const javelinEndInventoryTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.javelin-end-inventory-one");
+  const javelinEndInventoryTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.javelin-end-inventory-2");
+  const javelinBuyTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.javelin-buy-column-total-1");
   const javelinDragonKillerClaim = equipmentAbilityClaims.find((claim) => claim.id === "item-ability.javelin.dragon-killer");
   assert.equal(javelinStartingPath?.itemId, "game-item.javelin");
   assert.equal(javelinStartingPath?.method, "starting-equipment");
-  assert.equal(javelinNeedTarget?.targetQuantity, 2);
-  assert.equal(javelinNeedTarget?.basis, "route-need");
-  assert.ok(javelinNeedTarget?.interpretation.includes("optional source-specific route-need target"));
-  assert.equal(javelinEndInventoryTarget?.targetQuantity, 1);
+  assert.equal(javelinEndInventoryTarget?.targetQuantity, 2);
   assert.equal(javelinEndInventoryTarget?.basis, "end-inventory");
-  assert.ok(javelinEndInventoryTarget?.interpretation.includes("distinct from Need 2"));
+  assert.equal(javelinBuyTarget?.targetQuantity, 1);
+  assert.equal(javelinBuyTarget?.basis, "buy-column-total");
+  assert.ok(javelinBuyTarget?.interpretation.includes("separate from end-inventory #2"));
   assert.equal(javelinDragonKillerClaim?.abilityName, "Dragon Killer");
   assert.equal(javelinDragonKillerClaim?.verification, "partial");
   assert.ok(javelinDragonKillerClaim?.sourceIds.includes("gamefaqs-abilities-71891"));
@@ -5389,8 +5388,8 @@ test("White Robe links the Sea at Dusk treasure, repeatable Daguerreo synthesis,
   assert.deepEqual(recipe?.ingredients.map((ingredient) => ingredient.itemId).sort(), ["game-item.gaia-gear", "game-item.jade-armlet"]);
   assert.ok(kujaPath?.walkthroughObjectiveIds?.includes("disc-3.white-robe"));
   assert.ok(objective?.chapterIds?.includes("disc-4.final-preparations"));
-  assert.equal(targets.find((entry) => entry.basis === "route-need")?.targetQuantity, 3);
-  assert.equal(targets.find((entry) => entry.basis === "end-inventory")?.targetQuantity, 1);
+  assert.equal(targets.find((entry) => entry.basis === "end-inventory")?.targetQuantity, 3);
+  assert.equal(targets.find((entry) => entry.basis === "buy-column-total")?.targetQuantity, 1);
   assert.deepEqual(abilities.map((entry) => entry.abilityName).sort(), ["Auto-Potion", "Holy", "Loudmouth"]);
   assert.ok(steps.find((step) => step.id === "high-seas-ocean-chocographs")?.text.includes("White Robe"));
   assert.ok(steps.find((step) => step.id === "aerial-daguerreo-rank-and-synthesis")?.detail?.includes("White Robe from Gaia Gear + Jade Armlet for 8,000 Gil"));
@@ -5464,10 +5463,10 @@ test("Reflect Ring and Madain's Ring link every listed recovery route, recipe, a
   assert.deepEqual(madainRecipe?.ingredients.map((ingredient) => ingredient.itemId).sort(), ["game-item.bone-wrist", "game-item.stardust-rod"]);
   assert.ok(reflectObjective?.chapterIds?.includes("disc-4.memoria"));
   assert.ok(madainObjective?.chapterIds?.includes("disc-3.forgotten-continent"));
-  assert.equal(reflectTargets.find((target) => target.basis === "route-need")?.targetQuantity, 9);
-  assert.equal(reflectTargets.find((target) => target.basis === "end-inventory")?.targetQuantity, 8);
-  assert.equal(madainTargets.find((target) => target.basis === "route-need")?.targetQuantity, 9);
-  assert.equal(madainTargets.find((target) => target.basis === "end-inventory")?.targetQuantity, 22);
+  assert.equal(reflectTargets.find((target) => target.basis === "end-inventory")?.targetQuantity, 9);
+  assert.equal(reflectTargets.find((target) => target.basis === "buy-column-total")?.targetQuantity, 8);
+  assert.equal(madainTargets.find((target) => target.basis === "end-inventory")?.targetQuantity, 9);
+  assert.equal(madainTargets.find((target) => target.basis === "buy-column-total")?.targetQuantity, 22);
   assert.deepEqual(reflectAbilities.map((claim) => claim.abilityName).sort(), ["Auto-Reflect", "Distract", "Reflect"]);
   assert.deepEqual(madainAbilities.map((claim) => claim.abilityName).sort(), ["Body Temp", "Chemist", "Guardian Mog"]);
 
@@ -5515,13 +5514,13 @@ test("Rosetta Ring links its Stellazzio, Friendly Yan, Mountain Crack, and Disc 
   assert.equal(recipe?.cost.amount, 24000);
   assert.deepEqual(recipe?.ingredients.map((ingredient) => ingredient.itemId).sort(), ["game-item.holy-lance", "game-item.madain-ring"]);
   assert.ok(objective?.chapterIds?.includes("disc-3.aerial-exploration"));
-  assert.equal(targets.find((target) => target.basis === "route-need")?.targetQuantity, 9);
-  assert.equal(targets.find((target) => target.basis === "end-inventory")?.targetQuantity, 13);
+  assert.equal(targets.find((target) => target.basis === "end-inventory")?.targetQuantity, 9);
+  assert.equal(targets.find((target) => target.basis === "buy-column-total")?.targetQuantity, 13);
   assert.deepEqual(abilities.map((claim) => claim.abilityName).sort(), ["Concentrate", "Level Up", "Reflectx2"]);
   assert.ok(steps.find((step) => step.id === "aerial-treno-stellazzio")?.objectiveIds?.includes("disc-3.aerial-exploration.rosetta-ring-stellazzio"));
   assert.ok(steps.find((step) => step.id === "aerial-friendly-yan-gift")?.text.includes("Rosetta Ring"));
   assert.ok(steps.find((step) => step.id === "gaia-return-shop-stock")?.detail?.includes("Rosetta Ring from Madain's Ring + Holy Lance (24,000)"));
-  assert.ok(steps.find((step) => step.id === "final-preparations-open-activities")?.detail?.includes("end-inventory #13"));
+  assert.ok(steps.find((step) => step.id === "final-preparations-open-activities")?.detail?.includes("Buy/Synth total 13"));
   for (const path of rosettaPaths) {
     assert.ok(path.sourceIds.every((sourceId) => sources.some((source) => source.id === sourceId)));
   }
@@ -5566,8 +5565,8 @@ test("Coral Ring keeps its Festival prize, synthesis recovery routes, abilities,
   assert.equal(recipe?.resultItemId, "game-item.coral-ring");
   assert.equal(recipe?.cost.amount, 1200);
   assert.deepEqual(recipe?.ingredients.map((ingredient) => ingredient.itemId).sort(), ["game-item.lightning-staff", "game-item.rod"]);
-  assert.equal(targets.find((target) => target.basis === "route-need")?.targetQuantity, 9);
-  assert.equal(targets.find((target) => target.basis === "end-inventory")?.targetQuantity, 8);
+  assert.equal(targets.find((target) => target.basis === "end-inventory")?.targetQuantity, 9);
+  assert.equal(targets.find((target) => target.basis === "buy-column-total")?.targetQuantity, 8);
   assert.deepEqual(abilities.map((claim) => claim.abilityName).sort(), ["Insomniac", "Lancer", "Man Eater"]);
   assert.ok(item?.sourceIds.includes("rpgclassics-synthesis"));
   assert.ok(["drslice-treno-synthesis-disc2", "ffwiki-treno", "gamerguides-treno"]
@@ -5601,8 +5600,8 @@ test("Rod links Garnet's starting copy, shop and chest sources, Coral Ring synth
   assert.equal(ipsenPath?.method, "chest");
   assert.ok(ipsenPath?.walkthroughObjectiveIds?.includes("disc-3.ipsens-castle.pickups"));
   assert.ok(coralRecipe?.ingredients.some((ingredient) => ingredient.itemId === "game-item.rod"));
-  assert.equal(targets.find((target) => target.basis === "route-need")?.targetQuantity, 2);
-  assert.equal(targets.find((target) => target.basis === "end-inventory")?.targetQuantity, 8);
+  assert.equal(targets.find((target) => target.basis === "end-inventory")?.targetQuantity, 2);
+  assert.equal(targets.find((target) => target.basis === "buy-column-total")?.targetQuantity, 8);
   assert.deepEqual(abilities.map((claim) => claim.abilityName).sort(), ["Cure", "Panacea", "Protect"]);
   for (const path of rodPaths) {
     assert.ok(path.sourceIds.every((sourceId) => sources.some((source) => source.id === sourceId)));

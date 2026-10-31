@@ -3010,8 +3010,8 @@ const hadesCatalogStep = walkthroughChapters
   .find((step) => step.id === "memoria-hades-synthesis-shop");
 const hadesCatalogObjective = objectivesById.get("disc-4.memoria.hades");
 const javelinStartingPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.lindblum.freya-starting-javelin");
-const javelinNeedTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.javelin-need-two");
-const javelinEndInventoryTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.javelin-end-inventory-one");
+const javelinEndInventoryTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.javelin-end-inventory-2");
+const javelinBuyTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.javelin-buy-column-total-1");
 const javelinDragonKillerClaim = equipmentAbilityClaims.find((claim) => claim.id === "item-ability.javelin.dragon-killer");
 if (
   hadesCatalogChecks.length !== 15
@@ -3027,14 +3027,14 @@ if (
   || javelinStartingPath?.itemId !== "game-item.javelin"
   || javelinStartingPath.method !== "starting-equipment"
   || javelinStartingPath.chapterId !== "disc-1.lindblum"
-  || javelinNeedTarget?.itemId !== "game-item.javelin"
-  || javelinNeedTarget.targetQuantity !== 2
-  || javelinNeedTarget.basis !== "route-need"
-  || !javelinNeedTarget.interpretation.includes("optional source-specific route-need target")
   || javelinEndInventoryTarget?.itemId !== "game-item.javelin"
-  || javelinEndInventoryTarget.targetQuantity !== 1
+  || javelinEndInventoryTarget.targetQuantity !== 2
   || javelinEndInventoryTarget.basis !== "end-inventory"
-  || !javelinEndInventoryTarget.interpretation.includes("distinct from Need 2")
+  || !javelinEndInventoryTarget.interpretation.includes("including equipped copies")
+  || javelinBuyTarget?.itemId !== "game-item.javelin"
+  || javelinBuyTarget.targetQuantity !== 1
+  || javelinBuyTarget.basis !== "buy-column-total"
+  || !javelinBuyTarget.interpretation.includes("separate from end-inventory #2")
   || javelinDragonKillerClaim?.itemId !== "game-item.javelin"
   || javelinDragonKillerClaim.abilityName !== "Dragon Killer"
   || javelinDragonKillerClaim.verification !== "partial"
@@ -3046,7 +3046,7 @@ if (
   || !javelinIpsenPath.sourceIds.includes("gamefaqs-items-71891")
   || !javelinIpsenPath.sourceIds.includes("gamefaqs-ipsens-castle-71891")
 ) {
-  errors.push("Hades's full fifteen-recipe stock, conditional item paths, Javelin's starting and Ipsen copies, source-specific Need 2 target, Dragon Killer claim, and unresolved shop-opening trigger must remain connected.");
+  errors.push("Hades's full fifteen-recipe stock, conditional item paths, Javelin's starting and Ipsen copies, end-inventory #2 and Buy/Synth 1 targets, Dragon Killer claim, and unresolved shop-opening trigger must remain connected.");
 }
 const deadPepperSourceIds = ["gamefaqs-items-71891", "gamefaqs-chocobo-hot-cold-71891", "rpgsite-ffix-chocobo-guide"];
 const deadPepperItem = gameItems.find((item) => item.id === "game-item.dead-pepper");
@@ -3381,8 +3381,8 @@ const blackBeltRecipe = synthesisRecipes.find((recipe) => recipe.id === "synthes
 const blackBeltSynthesisPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.black-belt-synthesis");
 const blackBeltStellazzioPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.treno.black-belt-stellazzio-reward");
 const blackBeltVillagePath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.magdalene-forest.black-belt-upper-item-shop");
-const blackBeltNeedTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.black-belt-need");
-const blackBeltEndInventoryTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.black-belt-end-inventory");
+const blackBeltEndInventoryTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.black-belt-end-inventory-9");
+const blackBeltBuyTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.black-belt-buy-column-total-6");
 const twistHeadbandDisc4Path = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4-shop.treno.armor-shop.twist-headband");
 const survivalVestDisc4Path = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4-shop.treno.armor-shop.survival-vest");
 const duelClawsRecipe = synthesisRecipes.find((recipe) => recipe.id === "synthesis-recipe.duel-claws");
@@ -3436,10 +3436,10 @@ if (!deathguiseWarning?.classification.includes("missable-opportunity") ||
   !blackBeltRecipe.ingredients.some((ingredient) => ingredient.itemId === "game-item.survival-vest") ||
   !blackBeltSynthesisPath || blackBeltSynthesisPath.recipeId !== "synthesis-recipe.black-belt" ||
   blackBeltSynthesisPath.cost?.amount !== 4000 || !blackBeltSynthesisPath.walkthroughObjectiveIds?.includes("disc-4.memoria.deathguise-steals") ||
-  !blackBeltNeedTarget || blackBeltNeedTarget.targetQuantity !== 9 || blackBeltNeedTarget.basis !== "route-need" ||
-  !blackBeltNeedTarget.sourceIds.includes("gamefaqs-items-71891") ||
-  !blackBeltEndInventoryTarget || blackBeltEndInventoryTarget.targetQuantity !== 6 || blackBeltEndInventoryTarget.basis !== "end-inventory" ||
+  !blackBeltEndInventoryTarget || blackBeltEndInventoryTarget.targetQuantity !== 9 || blackBeltEndInventoryTarget.basis !== "end-inventory" ||
   !blackBeltEndInventoryTarget.sourceIds.includes("gamefaqs-items-71891") ||
+  !blackBeltBuyTarget || blackBeltBuyTarget.targetQuantity !== 6 || blackBeltBuyTarget.basis !== "buy-column-total" ||
+  !blackBeltBuyTarget.sourceIds.includes("gamefaqs-items-71891") ||
   !twistHeadbandDisc4Path || twistHeadbandDisc4Path.cost?.amount !== 1200 ||
   !survivalVestDisc4Path || survivalVestDisc4Path.cost?.amount !== 2900 ||
   !blackBeltStellazzioPath?.walkthroughObjectiveIds?.includes("disc-4.memoria.deathguise-steals") ||
@@ -3531,7 +3531,7 @@ const aerialHeadgearInstruction = walkthroughChapters
   .find((chapter) => chapter.areaId === "disc-3.aerial-exploration")
   ?.sections.flatMap((section) => section.steps)
   .find((step) => step.id === "aerial-plan-route");
-const runningShoesNeedTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.running-shoes-need");
+const runningShoesEndInventoryTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.running-shoes-end-inventory-4");
 const hadesWalkthroughStep = walkthroughChapters
   .find((chapter) => chapter.areaId === "disc-4.memoria")
   ?.sections.flatMap((section) => section.steps)
@@ -3555,10 +3555,10 @@ if (!hadesRunningShoesWarning?.classification.includes("missable-opportunity") |
   !emeraldCleyraPath?.walkthroughObjectiveIds?.includes("disc-4.memoria.hades-steals") ||
   !emeraldNymphPath?.conditions?.includes("during Final Preparations") ||
   !emeraldOeilvertPath?.walkthroughObjectiveIds?.includes("disc-4.memoria.hades-steals") ||
-  !runningShoesNeedTarget || runningShoesNeedTarget.targetQuantity !== 4 || runningShoesNeedTarget.basis !== "route-need" ||
-  runningShoesNeedTarget.interpretation.includes("end-inventory #0") === false ||
-  sourceInventoryTargets.some((target) => target.id === "item-target.disc-4.final-preparations.running-shoes-end-inventory") ||
-  !hadesRunningShoesWarning.note?.includes("end-inventory #0") ||
+  !runningShoesEndInventoryTarget || runningShoesEndInventoryTarget.targetQuantity !== 4 || runningShoesEndInventoryTarget.basis !== "end-inventory" ||
+  !runningShoesEndInventoryTarget.interpretation.includes("Buy/Synth column is 0") ||
+  sourceInventoryTargets.some((target) => target.itemId === "game-item.running-shoes" && target.basis === "buy-column-total") ||
+  !hadesRunningShoesWarning.note?.includes("Buy/Synth column is 0") ||
   !hadesWalkthroughStep?.detail?.includes("its Items and Shops tables list a later Disc IV Black Mage Village recipe") ||
   !hadesWalkthroughStep.detail.includes("12,000 Gil")) {
   errors.push("Hades's Running Shoes warning must distinguish the one-time steal from the conditional Disc IV synthesis recovery, source-specific targets, and Emerald prerequisites.");
@@ -4527,8 +4527,8 @@ const primaVistaCinnaShopProducts = [
   { itemId: "game-item.eye-drops", price: 50 },
   { itemId: "game-item.tent", price: 800 },
 ];
-const bronzeGlovesNeedTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.bronze-gloves-need-three");
-const bronzeGlovesEndTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.bronze-gloves-end-inventory-one");
+const bronzeGlovesEndInventoryTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.bronze-gloves-end-inventory-3");
+const bronzeGlovesBuyTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.bronze-gloves-buy-column-total-1");
 if (
   !evilForestTreasureWarning?.classification.includes("recoverable-later") ||
   !evilForestTreasureWarning.consequence.includes("nine location-specific item copies") ||
@@ -4556,8 +4556,8 @@ if (
       !path.walkthroughObjectiveIds?.includes(evilForestTreasureObjectiveId) ||
       !["gamefaqs-evil-forest-71891", "jegged-evil-forest", "vgkami-evil-forest", "gamefaqs-shops-71891"].every((sourceId) => path.sourceIds.includes(sourceId));
   }) ||
-  bronzeGlovesNeedTarget?.itemId !== "game-item.bronze-gloves" || bronzeGlovesNeedTarget.targetQuantity !== 3 ||
-  bronzeGlovesEndTarget?.itemId !== "game-item.bronze-gloves" || bronzeGlovesEndTarget.targetQuantity !== 1 ||
+  bronzeGlovesEndInventoryTarget?.itemId !== "game-item.bronze-gloves" || bronzeGlovesEndInventoryTarget.targetQuantity !== 3 ||
+  bronzeGlovesBuyTarget?.itemId !== "game-item.bronze-gloves" || bronzeGlovesBuyTarget.targetQuantity !== 1 ||
   !equipmentAbilityClaims.some((claim) => claim.id === "item-ability.bronze-gloves.antibody" && claim.abilityName === "Antibody")
 ) {
   errors.push("Crash Site and Prima Vista must catalog all nine one-time item pickups, Cinna's five priced products, later item-type sources, Bronze Gloves' targets and ability, and sourced Treasure Hunter scoring guidance.");
@@ -9283,8 +9283,8 @@ const mythrilRodPathIds = [
   "item-path.disc-3.ipsens-castle.mythril-rod-kumool-mogshop",
 ];
 const mythrilRodPaths = mythrilRodPathIds.map((pathId) => itemAcquisitionPaths.find((path) => path.id === pathId));
-const mythrilRodNeedTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.mythril-rod-need-two");
-const mythrilRodEndTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.mythril-rod-end-inventory-five");
+const mythrilRodEndInventoryTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.mythril-rod-end-inventory-2");
+const mythrilRodBuyTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.mythril-rod-buy-column-total-5");
 const mythrilRodAbilityNames = equipmentAbilityClaims
   .filter((claim) => claim.itemId === "game-item.mythril-rod")
   .map((claim) => claim.abilityName)
@@ -9296,12 +9296,14 @@ if (
   || mythrilRodPaths[4]?.availability !== "repeatable"
   || !mythrilRodPaths[4]?.sourceIds.includes("rpgclassics-shops")
   || !mythrilRod?.sourceIds.includes("rpgclassics-abilities")
-  || !mythrilRodNeedTarget
-  || mythrilRodNeedTarget.targetQuantity !== 2
-  || !mythrilRodNeedTarget.interpretation.includes("optional source-specific")
-  || !mythrilRodEndTarget
-  || mythrilRodEndTarget.targetQuantity !== 5
-  || !mythrilRodEndTarget.interpretation.includes("distinct from Need 2")
+  || !mythrilRodEndInventoryTarget
+  || mythrilRodEndInventoryTarget.targetQuantity !== 2
+  || mythrilRodEndInventoryTarget.basis !== "end-inventory"
+  || !mythrilRodEndInventoryTarget.interpretation.includes("including equipped copies")
+  || !mythrilRodBuyTarget
+  || mythrilRodBuyTarget.targetQuantity !== 5
+  || mythrilRodBuyTarget.basis !== "buy-column-total"
+  || !mythrilRodBuyTarget.interpretation.includes("separate from end-inventory #2")
   || mythrilRodAbilityNames.join("|") !== "Life|Shell|Silence"
 ) {
   errors.push("Mythril Rod must retain all five 560-Gil source-backed shops, including the later Ipsen Mogshop source, the separate optional Need/end-inventory targets, and its Life/Silence/Shell claims.");
@@ -9414,18 +9416,21 @@ const ipsensInventoryTargets = [
   ["diamond-helm", 3, 3], ["power-vest", 7, 5], ["gaia-gear", 7, 10], ["shield-armor", 3, 0],
   ["demons-mail", 3, 1],
 ] as const;
-const ipsensTargetMismatch = ipsensInventoryTargets.some(([slug, need, endInventory]) => {
+const ipsensTargetMismatch = ipsensInventoryTargets.some(([slug, endInventory, buyTotal]) => {
   const itemId = `game-item.${slug}`;
   const targets = sourceInventoryTargets.filter((target) => target.itemId === itemId && target.chapterId === "disc-4.final-preparations");
-  const needTarget = targets.find((target) => target.targetQuantity === need && !target.id.includes("end-inventory"));
-  const endTarget = targets.find((target) => target.targetQuantity === endInventory && target.id.includes("end-inventory"));
-  return targets.length !== (endInventory === 0 ? 1 : 2)
-    || needTarget?.sourceIds.includes("gamefaqs-items-71891") !== true
-    || !needTarget.interpretation.includes("optional source-specific")
-    || !needTarget.interpretation.includes(`end-inventory #${endInventory}`)
-    || (endInventory > 0 && endTarget?.sourceIds.includes("gamefaqs-items-71891") !== true)
-    || (endInventory > 0 && !endTarget?.interpretation.includes(`end-inventory #${endInventory}`))
-    || (endInventory > 0 && !endTarget?.interpretation.includes("optional source-specific"));
+  const endInventoryTarget = targets.find((target) => target.basis === "end-inventory");
+  const buyTarget = targets.find((target) => target.basis === "buy-column-total");
+  return targets.length !== (buyTotal === 0 ? 1 : 2)
+    || endInventoryTarget?.targetQuantity !== endInventory
+    || endInventoryTarget?.sourceIds.includes("gamefaqs-items-71891") !== true
+    || !endInventoryTarget.interpretation.includes("optional source-specific")
+    || !endInventoryTarget.interpretation.includes(`end-inventory #${endInventory}`)
+    || (buyTotal > 0 && buyTarget?.targetQuantity !== buyTotal)
+    || (buyTotal > 0 && buyTarget?.sourceIds.includes("gamefaqs-items-71891") !== true)
+    || (buyTotal > 0 && !buyTarget?.interpretation.includes(`Buy/Synth column total ${buyTotal}`))
+    || (buyTotal > 0 && !buyTarget?.interpretation.includes(`separate from end-inventory #${endInventory}`))
+    || (buyTotal === 0 && !endInventoryTarget.interpretation.includes("Buy/Synth column is 0"));
 });
 const ipsensAbilityClaims = [
   ["mage-masher", "Flee"], ["mage-masher", "Detect"], ["iron-sword", "Minus Strike"],
@@ -9451,7 +9456,7 @@ const ipsensAbilityMismatch = ipsensAbilityClaims.some(([slug, abilityName]) => 
   && claim.sourceIds.includes("gamefaqs-abilities-71891")
 ));
 if (ipsensEquipmentStock.length !== 22 || ipsensEquipmentPaths.length !== 22 || ipsensDisc3And4EquipmentSlugs.size !== 21 || ipsensDisc3And4EquipmentMismatch || ipsensStockRouteMismatch || ipsensTargetMismatch || ipsensAbilityMismatch) {
-  errors.push("Ipsen's Castle equipment stock must retain 22 source-linked Mogshop routes, Disc III/IV evidence for the 21 GameFAQs Equipment List sellers, the N-Kai/Kains Armreif identity inference and Disc III table omission caveat, the unverified Coronet exception, GameFAQs/RPGClassics Poison Knuckles and stock-table differences, each Need count and positive end-inventory target except Rising Sun, zero-count end-inventory source notes, and the listed equipment abilities.");
+  errors.push("Ipsen's Castle equipment stock must retain 22 source-linked Mogshop routes, Disc III/IV evidence for the 21 GameFAQs Equipment List sellers, the N-Kai/Kains Armreif identity inference and Disc III table omission caveat, the unverified Coronet exception, GameFAQs/RPGClassics Poison Knuckles and stock-table differences, each positive end-inventory target and Buy/Synth total, zero-count Buy/Synth source notes, and the listed equipment abilities.");
 }
 const nKaiAcquisitionPathExpectations = [
   { id: "item-path.disc-3.desert-palace.n-kai-armlet-bloodstone", chapterId: "disc-3.desert-palace", method: "fixed-pickup", availability: "single-use", objectiveId: "disc-3.desert-palace.bloodstones" },
@@ -10109,6 +10114,35 @@ for (const target of sourceInventoryTargets) {
     if (!sourceIds.has(sourceId)) errors.push(`Inventory target ${target.id} references unknown source ${sourceId}.`);
   }
 }
+const gamefaqsPairedTargetExpectations = [
+  ["running-shoes", 4, 0], ["magic-racket", 3, 3], ["white-robe", 3, 1],
+  ["reflect-ring", 9, 8], ["madain-ring", 9, 22], ["rosetta-ring", 9, 13],
+  ["rod", 2, 8], ["coral-ring", 9, 8], ["steepled-hat", 7, 10], ["ice-brand", 2, 0],
+  ["partisan", 2, 1], ["stardust-rod", 2, 23], ["mythril-armor", 3, 4], ["mythril-armlet", 7, 7],
+  ["yellow-scarf", 9, 7], ["magus-hat", 6, 9], ["rubber-helm", 3, 6], ["cachusha", 4, 5],
+  ["priests-racket", 3, 3], ["rune-tooth", 2, 2], ["gauntlets", 3, 2], ["brave-suit", 3, 3],
+  ["adaman-vest", 7, 5], ["oak-staff", 2, 0], ["broadsword", 2, 0], ["bronze-gloves", 3, 1],
+  ["magician-cloak", 5, 4], ["poison-knuckles", 2, 1], ["mythril-rod", 2, 5], ["cats-claws", 2, 0],
+  ["circlet", 7, 7], ["golden-skullcap", 7, 7],
+] as const;
+const gamefaqsPairedTargetMismatch = gamefaqsPairedTargetExpectations.some(([slug, endInventory, buyTotal]) => {
+  const targets = sourceInventoryTargets.filter((target) =>
+    target.itemId === `game-item.${slug}` && target.chapterId === "disc-4.final-preparations");
+  const endInventoryTarget = targets.find((target) => target.basis === "end-inventory");
+  const buyTarget = targets.find((target) => target.basis === "buy-column-total");
+  return targets.length !== (buyTotal === 0 ? 1 : 2)
+    || endInventoryTarget?.targetQuantity !== endInventory
+    || endInventoryTarget?.sourceIds.includes("gamefaqs-items-71891") !== true
+    || !endInventoryTarget.interpretation.includes(`end-inventory #${endInventory}`)
+    || (buyTotal > 0 && buyTarget?.targetQuantity !== buyTotal)
+    || (buyTotal > 0 && buyTarget?.sourceIds.includes("gamefaqs-items-71891") !== true)
+    || (buyTotal > 0 && !buyTarget?.interpretation.includes(`Buy/Synth column total ${buyTotal}`))
+    || (buyTotal > 0 && !buyTarget?.interpretation.includes(`separate from end-inventory #${endInventory}`))
+    || (buyTotal === 0 && !endInventoryTarget.interpretation.includes("Buy/Synth column is 0"));
+});
+if (gamefaqsPairedTargetMismatch) {
+  errors.push("GameFAQs Items' paired Need columns must store the # value as end-inventory and the Buy/Synth value as a separate optional target, with zero values retained as source context.");
+}
 const disc3InventoryCheckpointTargets = sourceInventoryTargets.filter((target) => target.id.startsWith("item-target.disc-3.preparing-to-leave."));
 if (disc3InventoryCheckpointTargets.length !== 24 || disc3InventoryCheckpointTargets.some((target) => target.basis !== "checkpoint-total")) {
   errors.push("The 24 Disc III preparation inventory targets must remain source checkpoint totals, not route Need or end-inventory counts.");
@@ -10414,7 +10448,7 @@ const runeBladeDisc3Path = itemAcquisitionPaths.find((path) => path.id === "item
 const obeliskDisc3Path = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3-stock.daguerreo.obelisk");
 const kainsLanceItem = gameItems.find((item) => item.id === "game-item.kains-lance");
 const kainsLancePickup = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.memoria.kains-lance-hidden-pickup");
-const kainsLanceTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.kains-lance-need-one");
+const kainsLanceTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.kains-lance-end-inventory-1");
 const kainsLanceAbilities = equipmentAbilityClaims.filter((claim) => claim.itemId === "game-item.kains-lance");
 const battleBootsInitiative = equipmentAbilityClaims.find((claim) => claim.id === "item-ability.battle-boots.initiative");
 const battleBootsHadesPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.memoria.hades-battle-boots-steal");
@@ -10589,8 +10623,8 @@ const magicRacketRoutePaths = [
   itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3-stock.daguerreo.magic-racket"),
 ];
 const magicRacketObjective = objectives.find((objective) => objective.id === "disc-3.magic-racket");
-const magicRacketNeedTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.magic-racket-need-three");
-const magicRacketEndInventoryTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.magic-racket-end-inventory");
+const magicRacketEndInventoryTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.magic-racket-end-inventory-3");
+const magicRacketBuyTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.magic-racket-buy-column-total-3");
 const jeggedRacketsSource = sources.find((source) => source.id === "jegged-rackets");
 const daguerreoMagicRacketPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3-stock.daguerreo.magic-racket");
 if (
@@ -10675,8 +10709,8 @@ if (
   !magicRacketObjective?.sourceIds.includes("jegged-rackets") ||
   !magicRacketObjective.chapterIds.includes("disc-3.forgotten-continent") ||
   !magicRacketObjective.chapterIds.includes("disc-4.final-preparations") ||
-  magicRacketNeedTarget?.targetQuantity !== 3 || magicRacketNeedTarget.basis !== "route-need" ||
   magicRacketEndInventoryTarget?.targetQuantity !== 3 || magicRacketEndInventoryTarget.basis !== "end-inventory" ||
+  magicRacketBuyTarget?.targetQuantity !== 3 || magicRacketBuyTarget.basis !== "buy-column-total" ||
   !jeggedRacketsSource?.notes.includes("Protect where GameFAQs Items says Cure") ||
   !daguerreoMagicRacketPath || daguerreoMagicRacketPath.itemId !== "game-item.magic-racket" ||
   daguerreoMagicRacketPath.cost?.amount !== 1350 || daguerreoMagicRacketPath.availability !== "limited-window" ||
@@ -10814,7 +10848,7 @@ if (
   !summitEquipmentWarning.classification.includes("limited-quantity") ||
   !summitEquipmentWarning.consequence.includes("separates the consumables-only South (Dali) Gate item shop from Summit Station's equipment shop") ||
   !summitEquipmentWarning.recovery.includes("separate window-unverified candidate paths prompt an optional stock check") ||
-  !summitEquipmentWarning.note.includes("item table gives Need 3") ||
+  !summitEquipmentWarning.note.includes("item table gives end-inventory #3") ||
   !summitEquipmentWarning.sourceIds.includes("gamefaqs-shops-71891") ||
   !summitEquipmentWarning.sourceIds.includes("neoseeker-item-locations-182566") ||
   !summitEquipmentWarning.sourceIds.includes("cavesofnarshe-ff9-disc-3-map") ||
@@ -11256,18 +11290,17 @@ if (!steepledHatBmvPath || steepledHatBmvPath.shopId !== "black-mage-village.wea
   !steepledHatBmvPath.sourceIds.includes("gamefaqs-items-71891") || !steepledHatBmvPath.sourceIds.includes("gamefaqs-shops-71891")) {
   errors.push("Steepled Hat's Disc II–III Black Mage Village recovery must remain a source-linked 260-Gil shop path.");
 }
-const steepledHatNeedTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.steepled-hat");
-const steepledHatEndInventoryTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.steepled-hat-end-inventory");
-if (!steepledHatNeedTarget || steepledHatNeedTarget.targetQuantity !== 7 ||
-  steepledHatNeedTarget.basis !== "route-need" ||
-  !steepledHatNeedTarget.interpretation.includes("Need 7") ||
-  !steepledHatNeedTarget.interpretation.includes("end-inventory #10") ||
-  !steepledHatEndInventoryTarget || steepledHatEndInventoryTarget.targetQuantity !== 10 ||
+const steepledHatEndInventoryTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.steepled-hat-end-inventory-7");
+const steepledHatBuyTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.steepled-hat-buy-column-total-10");
+if (!steepledHatEndInventoryTarget || steepledHatEndInventoryTarget.targetQuantity !== 7 ||
   steepledHatEndInventoryTarget.basis !== "end-inventory" ||
+  !steepledHatEndInventoryTarget.interpretation.includes("end-inventory #7") ||
   !steepledHatEndInventoryTarget.interpretation.includes("including equipped copies") ||
-  !steepledHatEndInventoryTarget.interpretation.includes("not a purchase total") ||
-  sourceInventoryTargets.some((target) => target.id === "item-target.disc-4.final-preparations.steepled-hat-buy")) {
-  errors.push("Steepled Hat's GameFAQs Need 7 and end-inventory #10 must remain distinct; #10 is not a Buy total.");
+  !steepledHatBuyTarget || steepledHatBuyTarget.targetQuantity !== 10 ||
+  steepledHatBuyTarget.basis !== "buy-column-total" ||
+  !steepledHatBuyTarget.interpretation.includes("Buy/Synth column total 10") ||
+  sourceInventoryTargets.some((target) => target.id === "item-target.disc-4.final-preparations.steepled-hat-end-inventory-7-buy")) {
+  errors.push("Steepled Hat's GameFAQs end-inventory #7 and Buy/Synth column total 10 must remain distinct.");
 }
 for (const [targetId, expectedBasis] of [
   ["item-target.disc-2.treno.air-racket", "checkpoint-total"],
@@ -12092,7 +12125,7 @@ if (!malirisWarning?.classification.includes("recoverable-later") ||
   !malirisWarning.classification.includes("limited-quantity") ||
   !malirisWarning.nextAvailability?.includes("Daguerreo's Disc IV Weapon Shop sells Ultima Sword for 14,000 Gil") ||
   !malirisWarning.nextAvailability?.includes("Black Cat synthesizes Masamune from Zorlin Shape + Orichalcon for 16,000 Gil") ||
-  !malirisWarning.nextAvailability?.includes("Need 3 target conflicts with its two listed sources and end-inventory #2") ||
+  !malirisWarning.nextAvailability?.includes("GameFAQs Items table lists end-inventory #3 and Buy/Synth total 2 for Genji Armor") ||
   !["gamefaqs-shops-71891", "gamefaqs-chocobo-hot-cold-71891", "jegged-synthesis", "rpgclassics-armor"].every((sourceId) => malirisStealObjective?.sourceIds.includes(sourceId)) ||
   !genjiArmorChocographPath?.walkthroughObjectiveIds?.includes("disc-4.memoria.maliris-steals") ||
   !genjiArmorChocographPath.sourceIds.includes("gamefaqs-chocobo-hot-cold-71891") ||
@@ -12104,7 +12137,7 @@ if (!malirisWarning?.classification.includes("recoverable-later") ||
   !["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis"].every((sourceId) => masamuneDisc4SynthesisPath.sourceIds.includes(sourceId)) ||
   !masamuneDisc4SynthesisPath.walkthroughObjectiveIds?.includes("disc-4.memoria.maliris-steals") ||
   !malirisWalkthroughStep?.detail?.includes("Daguerreo sells Ultima Sword on Disc IV for 14,000 Gil") ||
-  !malirisWalkthroughStep.detail.includes("Genji Armor Need 3 but only two sources")) {
+  !malirisWalkthroughStep.detail.includes("GameFAQs Items lists end-inventory #3 and Buy/Synth total 2 for Genji Armor")) {
   errors.push("Maliris's one-time steals must be linked to the documented Chocograph, Daguerreo shop, and Disc IV Masamune synthesis routes, with the Genji Armor copy-count conflict preserved.");
 }
 const lichWarning = missablesById.get("missable.disc-4.memoria.lich-steals");
@@ -12122,7 +12155,7 @@ if (!lichWarning?.classification.includes("recoverable-later") ||
   !lichWarning.classification.includes("limited-quantity") ||
   !lichWarning.nextAvailability?.includes("Siren's Flute for 7,000 Gil") ||
   !lichWarning.nextAvailability.includes("Black Robe from Gaia Gear + N-Kai Armlet for 8,000 Gil") ||
-  !lichWarning.nextAvailability.includes("Genji Gloves Need 3") ||
+  !lichWarning.nextAvailability.includes("GameFAQs Items lists end-inventory #3 and Buy/Synth total 2 for Genji Gloves") ||
   !["gamefaqs-shops-71891", "gamefaqs-chocobo-hot-cold-71891", "rpgclassics-synthesis"].every((sourceId) => lichStealObjective?.sourceIds.includes(sourceId)) ||
   !genjiGlovesDivePath?.walkthroughObjectiveIds?.includes("disc-4.memoria.lich-steals") ||
   !blackRobeDivePath?.walkthroughObjectiveIds?.includes("disc-4.memoria.lich-steals") ||
@@ -12139,7 +12172,7 @@ if (!lichWarning?.classification.includes("recoverable-later") ||
   !blackRobeSynthesisPath.walkthroughObjectiveIds?.includes("disc-4.memoria.lich-steals") ||
   !lichWalkthroughStep?.detail?.includes("Siren's Flute on Disc IV for 7,000 Gil") ||
   !lichWalkthroughStep.detail.includes("Black Robe from Gaia Gear + N-Kai Armlet for 8,000 Gil") ||
-  !lichWalkthroughStep.detail.includes("Genji Gloves Need 3")) {
+  !lichWalkthroughStep.detail.includes("GameFAQs Items lists end-inventory #3 and Buy/Synth total 2 for Genji Gloves")) {
   errors.push("Lich's one-time steals must link the Dive Spot #1 copies, the Siren's Flute Disc IV shop, the Black Robe Disc IV synthesis route, and the unresolved Genji Gloves quantity target.");
 }
 const whiteRobeObjective = objectives.find((objective) => objective.id === "disc-3.white-robe");
@@ -12153,8 +12186,8 @@ const whiteRobeWalkthroughSteps = walkthroughChapters
   .flatMap((chapter) => chapter.sections.flatMap((section) => section.steps))
   .filter((step) => ["high-seas-ocean-chocographs", "aerial-daguerreo-rank-and-synthesis", "final-preparations-open-activities", "final-battle-kuja-steals"].includes(step.id));
 const whiteRobeWalkthroughStepIds = new Set(whiteRobeWalkthroughSteps.map((step) => step.id));
-const whiteRobeNeedTarget = whiteRobeTargets.find((target) => target.id === "item-target.disc-4.final-preparations.white-robe-need-three");
-const whiteRobeEndTarget = whiteRobeTargets.find((target) => target.id === "item-target.disc-4.final-preparations.white-robe-end-inventory");
+const whiteRobeEndInventoryTarget = whiteRobeTargets.find((target) => target.id === "item-target.disc-4.final-preparations.white-robe-end-inventory-3");
+const whiteRobeBuyTarget = whiteRobeTargets.find((target) => target.id === "item-target.disc-4.final-preparations.white-robe-buy-column-total-1");
 if (!whiteRobeObjective ||
   !["disc-3.on-the-high-seas", "disc-3.aerial-exploration", "disc-4.final-preparations", "disc-4.the-final-battle"].every((chapterId) => whiteRobeObjective.chapterIds?.includes(chapterId)) ||
   !whiteRobeRecipe || whiteRobeRecipe.resultItemId !== "game-item.white-robe" || whiteRobeRecipe.cost.amount !== 8000 ||
@@ -12168,13 +12201,13 @@ if (!whiteRobeObjective ||
   whiteRobeSynthesisPath.recipeId !== "synthesis-recipe.white-robe" || whiteRobeSynthesisPath.cost?.amount !== 8000 ||
   !whiteRobeSynthesisPath.walkthroughObjectiveIds?.includes("disc-3.white-robe") ||
   !whiteRobeKujaPath?.walkthroughObjectiveIds?.includes("disc-3.white-robe") ||
-  whiteRobeNeedTarget?.targetQuantity !== 3 || whiteRobeNeedTarget.basis !== "route-need" ||
-  whiteRobeEndTarget?.targetQuantity !== 1 || whiteRobeEndTarget.basis !== "end-inventory" ||
+  whiteRobeEndInventoryTarget?.targetQuantity !== 3 || whiteRobeEndInventoryTarget.basis !== "end-inventory" ||
+  whiteRobeBuyTarget?.targetQuantity !== 1 || whiteRobeBuyTarget.basis !== "buy-column-total" ||
   !["Auto-Potion", "Holy", "Loudmouth"].every((abilityName) => whiteRobeAbilities.includes(abilityName)) ||
   !whiteRobeWalkthroughStepIds.has("high-seas-ocean-chocographs") ||
   !whiteRobeWalkthroughSteps.find((step) => step.id === "high-seas-ocean-chocographs")?.text.includes("White Robe") ||
   !whiteRobeWalkthroughSteps.find((step) => step.id === "aerial-daguerreo-rank-and-synthesis")?.detail?.includes("White Robe from Gaia Gear + Jade Armlet for 8,000 Gil") ||
-  !whiteRobeWalkthroughSteps.find((step) => step.id === "final-preparations-open-activities")?.detail?.includes("Need 3") ||
+  !whiteRobeWalkthroughSteps.find((step) => step.id === "final-preparations-open-activities")?.detail?.includes("end-inventory #3") ||
   !whiteRobeWalkthroughSteps.find((step) => step.id === "final-battle-kuja-steals")?.detail?.includes("Daguerreo synthesis routes")) {
   errors.push("White Robe must link the Sea at Dusk treasure, repeatable Daguerreo synthesis, Trance Kuja steal, source-specific inventory targets, abilities, and walkthrough checkpoints.");
 }
@@ -12229,10 +12262,10 @@ if (!gameItems.some((item) => item.id === "game-item.madain-ring" && item.name =
   !madainRingPaths.some((path) => path.id === "item-path.disc-2.journey-to-outer-continent.madain-ring-fossil-roo-digging" && path.walkthroughObjectiveIds?.includes("disc-2.journey-to-outer-continent.one-ring")) ||
   !madainRingPaths.some((path) => path.id === "item-path.disc-3.forgotten-continent.madain-ring-near-landing-mountain-crack" && path.conditions?.includes("#2") && path.conditions?.includes("#3")) ||
   !reflectRingPaths.some((path) => path.id === "item-path.disc-4.memoria.hades-reflect-ring-steal" && path.walkthroughObjectiveIds?.includes("disc-2.reflect-ring")) ||
-  reflectRingTargets.find((target) => target.basis === "route-need")?.targetQuantity !== 9 ||
-  reflectRingTargets.find((target) => target.basis === "end-inventory")?.targetQuantity !== 8 ||
-  madainRingTargets.find((target) => target.basis === "route-need")?.targetQuantity !== 9 ||
-  madainRingTargets.find((target) => target.basis === "end-inventory")?.targetQuantity !== 22 ||
+  reflectRingTargets.find((target) => target.basis === "end-inventory")?.targetQuantity !== 9 ||
+  reflectRingTargets.find((target) => target.basis === "buy-column-total")?.targetQuantity !== 8 ||
+  madainRingTargets.find((target) => target.basis === "end-inventory")?.targetQuantity !== 9 ||
+  madainRingTargets.find((target) => target.basis === "buy-column-total")?.targetQuantity !== 22 ||
   !["Auto-Reflect", "Distract", "Reflect"].every((abilityName) => reflectRingAbilityNames.includes(abilityName)) ||
   !["Body Temp", "Chemist", "Guardian Mog"].every((abilityName) => madainRingAbilityNames.includes(abilityName)) ||
   !trenoRingAuctionStep?.objectiveIds?.includes("disc-2.reflect-ring") ||
@@ -12266,14 +12299,14 @@ if (!gameItems.some((item) => item.id === "game-item.rosetta-ring" &&
   rosettaRingRecipe.shopId !== "black-mage-village.synthesis-shop.disc-4" ||
   !["game-item.holy-lance", "game-item.madain-ring"].every((itemId) => rosettaRingRecipe.ingredients.some((ingredient) => ingredient.itemId === itemId)) ||
   rosettaRingSynthesisPath?.availability !== "repeatable" || rosettaRingSynthesisPath.cost?.amount !== 24000 ||
-  rosettaRingTargets.find((target) => target.basis === "route-need")?.targetQuantity !== 9 ||
-  rosettaRingTargets.find((target) => target.basis === "end-inventory")?.targetQuantity !== 13 ||
+  rosettaRingTargets.find((target) => target.basis === "end-inventory")?.targetQuantity !== 9 ||
+  rosettaRingTargets.find((target) => target.basis === "buy-column-total")?.targetQuantity !== 13 ||
   !["Concentrate", "Level Up", "Reflectx2"].every((abilityName) => rosettaRingAbilityNames.includes(abilityName)) ||
   !rosettaRingStellazzioStep?.objectiveIds?.includes("disc-3.aerial-exploration.rosetta-ring-stellazzio") ||
   !rosettaRingStellazzioStep?.text.includes("Rosetta Ring") ||
   !rosettaRingFriendlyYanStep?.objectiveIds?.includes("disc-3.aerial-exploration.friendly-yan") ||
   !rosettaRingShopStep?.detail?.includes("Rosetta Ring from Madain's Ring + Holy Lance (24,000)") ||
-  !rosettaRingFinalPrepStep?.detail?.includes("end-inventory #13")) {
+  !rosettaRingFinalPrepStep?.detail?.includes("Buy/Synth total 13")) {
   errors.push("Rosetta Ring must link its Mountain Crack, Stellazzio, Friendly Yan, and Disc IV synthesis routes, preserve the Friendly Yan drop/gift distinction, and record its targets, abilities, and walkthrough checkpoints.");
 }
 const coralRingPaths = itemAcquisitionPaths.filter((path) => path.itemId === "game-item.coral-ring");
@@ -12307,8 +12340,8 @@ if (!gameItems.some((item) => item.id === "game-item.coral-ring" &&
   !coralRingTrenoPath?.conditions?.includes("GameFAQs Shops omits Coral Ring from its Disc II Treno list") ||
   !coralRingTrenoPath?.conditions?.includes("source-table difference") ||
   coralRingTrenoLaterPath?.availability !== "repeatable" ||
-  coralRingTargets.find((target) => target.basis === "route-need")?.targetQuantity !== 9 ||
-  coralRingTargets.find((target) => target.basis === "end-inventory")?.targetQuantity !== 8 ||
+  coralRingTargets.find((target) => target.basis === "end-inventory")?.targetQuantity !== 9 ||
+  coralRingTargets.find((target) => target.basis === "buy-column-total")?.targetQuantity !== 8 ||
   !["Insomniac", "Lancer", "Man Eater"].every((abilityName) => coralRingAbilityNames.includes(abilityName)) ||
   !coralRingShopStep?.detail?.includes("Lightning Staff + Rod for 1,200 Gil") ||
   !coralRingShopSection?.sourceIds?.includes("rpgclassics-synthesis") ||
@@ -12319,16 +12352,16 @@ if (!gameItems.some((item) => item.id === "game-item.coral-ring" &&
 }
 const rodPaths = itemAcquisitionPaths.filter((path) => path.itemId === "game-item.rod");
 const rodDaliPath = rodPaths.find((path) => path.id === "item-path.disc-1.village-of-dali.rod-shop");
-const rodNeedTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.rod-need-two");
-const rodEndInventoryTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.rod-end-inventory-eight");
+const rodEndInventoryTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.rod-end-inventory-2");
+const rodBuyTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.rod-buy-column-total-8");
 const rodAbilityNames = equipmentAbilityClaims.filter((claim) => claim.itemId === "game-item.rod").map((claim) => claim.abilityName);
 if (!gameItems.some((item) => item.id === "game-item.rod" && ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-abilities-71891", "gamefaqs-ipsens-castle-71891"].every((sourceId) => item.sourceIds.includes(sourceId))) ||
   rodPaths.length !== 4 ||
   !rodPaths.some((path) => path.method === "starting-equipment" && path.chapterId === "disc-1.alexandria") ||
   rodDaliPath?.chapterId !== "disc-1.village-of-dali" || rodDaliPath.cost?.amount !== 260 ||
   !rodPaths.some((path) => path.method === "chest" && path.chapterId === "disc-3.ipsens-castle" && path.walkthroughObjectiveIds?.includes("disc-3.ipsens-castle.pickups")) ||
-  rodNeedTarget?.targetQuantity !== 2 || rodNeedTarget.basis !== "route-need" ||
-  rodEndInventoryTarget?.targetQuantity !== 8 || rodEndInventoryTarget.basis !== "end-inventory" ||
+  rodEndInventoryTarget?.targetQuantity !== 2 || rodEndInventoryTarget.basis !== "end-inventory" ||
+  rodBuyTarget?.targetQuantity !== 8 || rodBuyTarget.basis !== "buy-column-total" ||
   !["Cure", "Panacea", "Protect"].every((abilityName) => rodAbilityNames.includes(abilityName))) {
   errors.push("Rod must link its Garnet, Dali/Lindblum, and Ipsen sources to the Coral Ring recipe, optional quantity targets, and three listed abilities.");
 }
