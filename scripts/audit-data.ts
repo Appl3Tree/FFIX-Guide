@@ -12291,21 +12291,28 @@ const goldChokerRecipe = synthesisRecipes.find((recipe) => recipe.id === "synthe
 const goldChokerDaguerreoPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.aerial-exploration.daguerreo-gold-choker-synthesis");
 const goldChokerBlackCatPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.gold-choker-synthesis");
 const goldChokerSource = sources.find((source) => source.id === "gamefaqs-equipment-33383");
+const goldChokerFfwikiSource = sources.find((source) => source.id === "ffwiki-synthesis");
 const goldChokerDaguerreoSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.aerial-exploration")
   ?.sections.find((section) => section.steps.some((step) => step.id === "aerial-daguerreo-rank-and-synthesis"));
 const goldChokerDaguerreoStep = goldChokerDaguerreoSection?.steps.find((step) => step.id === "aerial-daguerreo-rank-and-synthesis");
 if (!goldChokerItem?.sourceIds.includes("gamefaqs-equipment-33383") ||
+  !goldChokerItem.sourceIds.includes("ffwiki-synthesis") ||
   !goldChokerRecipe?.sourceIds.includes("gamefaqs-equipment-33383") ||
+  !goldChokerRecipe.sourceIds.includes("ffwiki-synthesis") ||
   !goldChokerDaguerreoPath || goldChokerDaguerreoPath.availability !== "window-unverified" ||
   goldChokerDaguerreoPath.cost?.amount !== 1300 ||
-  !["jegged-synthesis", "gamefaqs-equipment-33383"].every((sourceId) => goldChokerDaguerreoPath.sourceIds.includes(sourceId)) ||
-  !goldChokerDaguerreoPath.conditions?.includes("Check displayed stock before relying on this candidate") ||
+  !["jegged-synthesis", "ffwiki-synthesis", "gamefaqs-item-locations-54996", "gamefaqs-equipment-33383"].every((sourceId) => goldChokerDaguerreoPath.sourceIds.includes(sourceId)) ||
+  !goldChokerDaguerreoPath.conditions?.includes("check displayed stock before relying on it") ||
   !goldChokerBlackCatPath?.conditions?.includes("only lists Black Mage Village on Discs II–III") ||
   !goldChokerSource?.notes?.includes("For Gold Choker") ||
   !goldChokerSource?.notes?.includes("it omits Daguerreo") ||
+  !goldChokerFfwikiSource?.notes?.includes("Daguerreo (Disc III)") ||
+  !goldChokerFfwikiSource?.notes?.includes("point of no return") ||
   !goldChokerDaguerreoSection?.sourceIds.includes("gamefaqs-equipment-33383") ||
-  !goldChokerDaguerreoStep?.detail?.includes("Treat the Daguerreo listing as a window-unverified candidate")) {
-  errors.push("Gold Choker must preserve the dated GameFAQs Equipment seller windows, the Jegged-only Daguerreo candidate and live-stock caveat across its item, recipe, route, and walkthrough links.");
+  !goldChokerDaguerreoSection?.sourceIds.includes("ffwiki-synthesis") ||
+  !goldChokerDaguerreoStep?.detail?.includes("Jegged and Final Fantasy Wiki list Gold Choker") ||
+  !goldChokerDaguerreoStep?.detail?.includes("Keep the candidate window-unverified")) {
+  errors.push("Gold Choker must link the FFWiki and Jegged Disc III seller claims plus the undated GameFAQs item-location listing to its item, recipe, route, and walkthrough, while preserving the conflicting table omissions and live-stock caveat.");
 }
 const reflectRingPaths = itemAcquisitionPaths.filter((path) => path.itemId === "game-item.reflect-ring");
 const madainRingPaths = itemAcquisitionPaths.filter((path) => path.itemId === "game-item.madain-ring");
