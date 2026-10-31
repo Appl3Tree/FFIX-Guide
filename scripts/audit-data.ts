@@ -7504,6 +7504,17 @@ if (
 ) {
   errors.push("Magician Shoes' first modeled Lindblum synthesis must stay on the post-Cleyra return, cite both timing labels and the Disc II shop table, and avoid inferring pre-Cleyra availability.");
 }
+const cottonRobeDisc4Path = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.cotton-robe-synthesis");
+const cottonRobeItem = gameItems.find((item) => item.id === "game-item.cotton-robe");
+if (
+  !cottonRobeDisc4Path || cottonRobeDisc4Path.availability !== "window-unverified" || cottonRobeDisc4Path.cost?.amount !== 1000 ||
+  !cottonRobeDisc4Path.conditions?.includes("older GameFAQs Equipment List also lists Black Mage Village for Discs II–III but not Disc IV") ||
+  !cottonRobeDisc4Path.conditions.includes("Item + Ability FAQ lists this recipe at Daguerreo, Lindblum, and Treno on Disc IV but omits Black Mage Village") ||
+  !cottonRobeDisc4Path.sourceIds.includes("gamefaqs-equipment-33383") || !cottonRobeDisc4Path.sourceIds.includes("gamefaqs-item-ability-10332") ||
+  !cottonRobeItem?.sourceIds.includes("gamefaqs-equipment-33383") || !cottonRobeItem.sourceIds.includes("gamefaqs-item-ability-10332")
+) {
+  errors.push("Cotton Robe's Disc IV Black Mage Village candidate must retain both conflicting GameFAQs item references and remain window-unverified until menu evidence exists.");
+}
 for (const itemId of zornThornItemIds) {
   if (!itemAcquisitionPaths.some((path) => path.itemId === itemId && path.method === "steal" && path.chapterId === "disc-2.return-to-alexandria")) {
     errors.push(`Zorn and Thorn recovery for ${itemId} needs its one-time boss steal path.`);
