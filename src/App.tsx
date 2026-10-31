@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { androidAchievements, iosAchievements, ps4Trophies, steamAchievements, xboxAchievements, type AchievementRecord } from "./data/achievements";
 import { actionAbilityMastery, supportAbilityMastery } from "./data/abilityMastery";
+import { blueMagicMastery } from "./data/blueMagicMastery";
 import { characterCommandReference } from "./data/characterCommands";
 import { equipmentAbilityChapterIds } from "./data/equipmentAbilityChapters";
 import {
@@ -1807,6 +1808,7 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
       ...ability,
       mastery: [] as typeof supportAbilityMastery,
       actionMastery: [] as typeof actionAbilityMastery,
+      blueMagicMastery: [] as typeof blueMagicMastery,
     }] as const));
     for (const mastery of supportAbilityMastery) {
       const ability = references.get(mastery.abilityName) ?? {
@@ -1814,6 +1816,7 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
         equipment: [] as typeof equipmentAbilityIndex[number]["equipment"],
         mastery: [] as typeof supportAbilityMastery,
         actionMastery: [] as typeof actionAbilityMastery,
+        blueMagicMastery: [] as typeof blueMagicMastery,
       };
       ability.mastery.push(mastery);
       references.set(mastery.abilityName, ability);
@@ -1824,8 +1827,20 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
         equipment: [] as typeof equipmentAbilityIndex[number]["equipment"],
         mastery: [] as typeof supportAbilityMastery,
         actionMastery: [] as typeof actionAbilityMastery,
+        blueMagicMastery: [] as typeof blueMagicMastery,
       };
       ability.actionMastery.push(mastery);
+      references.set(mastery.abilityName, ability);
+    }
+    for (const mastery of blueMagicMastery) {
+      const ability = references.get(mastery.abilityName) ?? {
+        name: mastery.abilityName,
+        equipment: [] as typeof equipmentAbilityIndex[number]["equipment"],
+        mastery: [] as typeof supportAbilityMastery,
+        actionMastery: [] as typeof actionAbilityMastery,
+        blueMagicMastery: [] as typeof blueMagicMastery,
+      };
+      ability.blueMagicMastery.push(mastery);
       references.set(mastery.abilityName, ability);
     }
     return [...references.values()].sort((left, right) => left.name.localeCompare(right.name));
@@ -1835,6 +1850,8 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
     ? abilityReferenceIndex.filter((ability) => ability.name.toLowerCase().includes(normalizedAbilityQuery) ||
       ability.mastery.some(({ character }) => character.toLowerCase().includes(normalizedAbilityQuery)) ||
       ability.actionMastery.some(({ character }) => character.toLowerCase().includes(normalizedAbilityQuery)) ||
+      ability.blueMagicMastery.some(({ character, teachers }) => character.toLowerCase().includes(normalizedAbilityQuery) ||
+        teachers.some(({ enemyName }) => enemyName.toLowerCase().includes(normalizedAbilityQuery))) ||
       ability.equipment.some(({ item }) => item.name.toLowerCase().includes(normalizedAbilityQuery)))
     : abilityReferenceIndex;
   const catalogEquipmentNames = new Set(gameItems.map((item) => item.name));
@@ -1986,7 +2003,7 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
         <div className="equipment-ability-index-heading">
           <div className="eyebrow">CHARACTER MASTERY · EQUIPMENT SOURCES · PARTIAL COVERAGE</div>
           <h2 id="equipment-ability-index-heading">Ability reference</h2>
-          <p>{abilityReferenceIndex.length} ability names, including {supportAbilityMastery.length} support mastery entries and {actionAbilityMastery.length} action mastery entries across {new Set(actionAbilityMastery.map(({ character }) => character)).size} characters. Learned marks save to the active profile. The current item catalog records {equipmentAbilityClaims.length} partial equipment ability claims across {new Set(equipmentAbilityClaims.map((claim) => claim.itemId)).size} items.</p>
+          <p>{abilityReferenceIndex.length} ability names, including {supportAbilityMastery.length} support mastery entries, {actionAbilityMastery.length} equipment-learned action entries across {new Set(actionAbilityMastery.map(({ character }) => character)).size} characters, and {blueMagicMastery.length} Quina Blue Magic entries. Learned marks save to the active profile. The current item catalog records {equipmentAbilityClaims.length} partial equipment ability claims across {new Set(equipmentAbilityClaims.map((claim) => claim.itemId)).size} items.</p>
         </div>
         <label className="equipment-ability-search">
           <Search size={15} aria-hidden="true" />
@@ -2065,6 +2082,47 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
                 {entry.researchNote && <p className="equipment-ability-research-note">{entry.researchNote}</p>}
               </div>)}
               {actionEquipmentWithoutItemRecord.length > 0 && <p className="equipment-ability-index-note">Equipment not yet represented in the item catalog: {actionEquipmentWithoutItemRecord.join(", ")}.</p>}
+            </section>}
+            {ability.blueMagicMastery.length > 0 && <section className="equipment-ability-mastery" aria-label={`${ability.name} Quina Blue Magic progress`}>
+              <div className="equipment-ability-subheading">
+                <h3>Quina Blue Magic</h3>
+                {ability.blueMagicMastery.flatMap((entry) => entry.sourceIds).filter((sourceId, index, all) => all.indexOf(sourceId) === index).map((sourceId) => {
+                  const source = sources.find((entry) => entry.id === sourceId);
+                  return source ? <a key={sourceId} href={source.url} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={10} aria-hidden="true" /></a> : null;
+                })}
+              </div>
+              <p className="equipment-ability-index-note">Learn spells by using Eat when an enemy is at 25% HP or less; Trance Cook works at 50% HP or less. The teacher list links to encounters currently modeled in the guide.</p>
+              <table className="equipment-ability-mastery-table">
+                <caption className="sr-only">MP cost and learned state for Quina's {ability.name} Blue Magic</caption>
+                <thead><tr><th scope="col">Character</th><th scope="col">MP cost</th><th scope="col">Progress</th></tr></thead>
+                <tbody>{ability.blueMagicMastery.map((entry) => {
+                  const learned = profile.marks[entry.id]?.complete === true;
+                  return <tr key={entry.id}>
+                    <th scope="row">{entry.character}</th>
+                    <td>{entry.mpCost}</td>
+                    <td><button
+                      type="button"
+                      className={`ability-learning-toggle ${learned ? "is-learned" : ""}`}
+                      aria-pressed={learned}
+                      aria-label={`Mark ${ability.name} as ${learned ? "not learned" : "learned"} for Quina`}
+                      onClick={() => onToggleObjective(entry.id)}
+                    >{learned ? "Learned" : "Mark learned"}</button></td>
+                  </tr>;
+                })}</tbody>
+              </table>
+              {ability.blueMagicMastery.map((entry) => <div className="equipment-ability-action-detail" key={`${entry.id}.detail`}>
+                <p>{entry.effect}</p>
+                {entry.teachers.length > 0 && <div className="equipment-ability-chapters">
+                  <span>Enemy teachers in the guide</span>
+                  {entry.teachers.map((teacher) => {
+                    const chapter = guideAreas.find((area) => area.id === teacher.chapterId);
+                    return chapter
+                      ? <button type="button" className="inline-link" key={`${teacher.enemyName}.${teacher.chapterId}`} onClick={() => onOpenChapter(chapter.id)}>{teacher.enemyName} · {chapter.title}</button>
+                      : <span key={`${teacher.enemyName}.${teacher.chapterId}`}>{teacher.enemyName}</span>;
+                  })}
+                </div>}
+                {entry.researchNote && <p className="equipment-ability-research-note">{entry.researchNote}</p>}
+              </div>)}
             </section>}
             {ability.equipment.length > 0 ? <ul className="equipment-ability-items">
               {ability.equipment.map(({ item, sourceIds, chapterIds }) => <li className="equipment-ability-item" key={item.id}>

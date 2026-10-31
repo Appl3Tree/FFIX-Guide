@@ -8,6 +8,7 @@ import { chocoboBeachLocations, chocoboBeachObjectiveId, chocoboBeachObjectiveId
 import { equipmentAbilityClaims, gameItems, itemAcquisitionPaths, itemCatalogCoverage, sourceInventoryTargets } from "../src/data/items.ts";
 import { equipmentAbilityChapterIds } from "../src/data/equipmentAbilityChapters.ts";
 import { actionAbilityMastery, supportAbilityMastery } from "../src/data/abilityMastery.ts";
+import { blueMagicMastery } from "../src/data/blueMagicMastery.ts";
 import { characterCommandReference } from "../src/data/characterCommands.ts";
 import { synthesisRecipes } from "../src/data/synthesis.ts";
 import { walkthroughChapters } from "../src/data/walkthrough.ts";
@@ -37,6 +38,8 @@ checkUnique("support ability mastery", supportAbilityMastery.map((entry) => entr
 checkUnique("character/support ability pair", supportAbilityMastery.map((entry) => `${entry.character}:${entry.abilityName}`));
 checkUnique("action ability mastery", actionAbilityMastery.map((entry) => entry.id));
 checkUnique("character/action ability pair", actionAbilityMastery.map((entry) => `${entry.character}:${entry.abilityName}`));
+checkUnique("Blue Magic mastery", blueMagicMastery.map((entry) => entry.id));
+checkUnique("Blue Magic mastery name", blueMagicMastery.map((entry) => entry.abilityName));
 checkUnique("character command reference", characterCommandReference.map((entry) => entry.id));
 checkUnique("character command owner", characterCommandReference.map((entry) => entry.character));
 checkUnique("Steam achievement", steamAchievements.map((achievement) => achievement.id));
@@ -130,6 +133,7 @@ for (const [character, abilityName, magicStones, apToMaster] of [
   }
 }
 const objectiveIds = new Set(objectives.map((objective) => objective.id));
+const areaIds = new Set(guideAreas.map((area) => area.id));
 for (const entry of supportAbilityMastery) {
   if (!entry.id.startsWith("support-mastery.") || objectiveIds.has(entry.id) || entry.id.length > 180) {
     errors.push(`Support mastery progress ID ${entry.id} must use its reserved, collision-free namespace.`);
@@ -235,6 +239,14 @@ const expectedFreyaLearningEquipment = new Map([
   ["Cherry Blossom", ["Obelisk", "Kain's Lance"]],
   ["Dragon's Crest", ["Holy Lance", "Kain's Lance"]],
 ]);
+const expectedBlueMagicMpCosts = new Map([
+  ["Goblin Punch", 4], ["LV5 Death", 20], ["LV4 Holy", 22], ["LV3 Def-less", 12],
+  ["Doom", 12], ["Roulette", 18], ["Aqua Breath", 14], ["Mighty Guard", 64],
+  ["Matra Magic", 8], ["Bad Breath", 16], ["Limit Glove", 10], ["1,000 Needles", 8],
+  ["Pumpkin Head", 12], ["Night", 14], ["Twister", 22], ["Earth Shake", 20],
+  ["Angel's Snack", 4], ["Frog Drop", 10], ["White Wind", 14], ["Vanish", 8],
+  ["Frost", 8], ["Mustard Bomb", 10], ["Magic Hammer", 2], ["Auto-Life", 14],
+]);
 for (const entry of actionAbilityMastery) {
   if (!entry.character.trim() || !Number.isInteger(entry.apToMaster) || entry.apToMaster <= 0 ||
       (entry.mpCost !== null && (!Number.isInteger(entry.mpCost) || entry.mpCost < 0))) {
@@ -282,6 +294,26 @@ if (actionAbilityMastery.length !== expectedActionAbilityValues.size ||
     [...expectedActionAbilityValues.keys()].some((key) => !actionAbilityMastery.some((entry) => `${entry.character}:${entry.abilityName}` === key))) {
   errors.push("Action mastery must include eight Zidane Skill abilities, 24 each for Dagger, Eiko, and Vivi, 12 Steiner Sword Arts, and eight Freya Dragon abilities.");
 }
+for (const entry of blueMagicMastery) {
+  if (entry.character !== "Quina" || !Number.isInteger(entry.mpCost) || entry.mpCost < 0 || !entry.effect.trim() ||
+      !entry.sourceIds.length || entry.sourceIds.some((sourceId) => !sourceIds.has(sourceId)) || entry.teachers.length === 0) {
+    errors.push(`Quina Blue Magic ${entry.abilityName} must include a valid MP cost, effect, registered sources, and a modeled teacher.`);
+  }
+  if (expectedBlueMagicMpCosts.get(entry.abilityName) !== entry.mpCost ||
+      entry.id !== `blue-magic-mastery.quina.${entry.abilityName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}` ||
+      objectiveIds.has(entry.id)) {
+    errors.push(`Quina Blue Magic ${entry.abilityName} must keep its reviewed MP cost and collision-free progress ID.`);
+  }
+  for (const teacher of entry.teachers) {
+    if (!areaIds.has(teacher.chapterId) || teacher.objectiveIds.some((objectiveId) => !objectiveIds.has(objectiveId))) {
+      errors.push(`Quina Blue Magic ${entry.abilityName} teacher ${teacher.enemyName} must link to a guide chapter and valid route objectives.`);
+    }
+  }
+}
+if (blueMagicMastery.length !== expectedBlueMagicMpCosts.size ||
+    [...expectedBlueMagicMpCosts.keys()].some((name) => !blueMagicMastery.some((entry) => entry.abilityName === name))) {
+  errors.push("Quina's Blue Magic tracker must include all 24 spells with their reviewed MP costs.");
+}
 const gameItemIds = new Set(gameItems.map((item) => item.id));
 for (const entry of actionAbilityMastery.filter((mastery) => ["Dagger", "Eiko", "Vivi", "Steiner", "Freya"].includes(mastery.character))) {
   for (const equipmentName of entry.equipmentNames) {
@@ -292,7 +324,6 @@ for (const entry of actionAbilityMastery.filter((mastery) => ["Dagger", "Eiko", 
   }
 }
 const synthesisRecipeIds = new Set(synthesisRecipes.map((recipe) => recipe.id));
-const areaIds = new Set(guideAreas.map((area) => area.id));
 const walkthroughChapterIds = new Set(walkthroughChapters.map((chapter) => chapter.areaId));
 const gameRouteEdgesById = new Map(gameRouteEdges.map((edge) => [edge.id, edge]));
 const missablesById = new Map(missables.map((missable) => [missable.id, missable]));
@@ -12378,6 +12409,7 @@ console.log(`Optional route connectivity: ${optionalRouteBranchesWithRejoin}/${o
 console.log(`Items: ${gameItems.length} partial item record(s), ${itemAcquisitionPaths.length} source-linked acquisition path(s) across ${itemCatalogCoverage.chapterIds.length} chapter slices; ${synthesisRecipes.length} synthesis recipe(s); ${sourceInventoryTargets.length} source inventory target(s), ${equipmentAbilityClaims.length} partial ability claim(s).`);
 console.log(`Support mastery: ${supportAbilityMastery.length} character-specific entries across ${new Set(supportAbilityMastery.map((entry) => entry.abilityName)).size} abilities.`);
 console.log(`Action mastery: ${actionAbilityMastery.length} entries across ${new Set(actionAbilityMastery.map((entry) => entry.character)).size} characters.`);
+console.log(`Quina Blue Magic: ${blueMagicMastery.length} spells with ${blueMagicMastery.reduce((total, entry) => total + entry.teachers.length, 0)} modeled teacher/location links.`);
 console.log(`Cleyra shops: ${cleyraShopPaths.length} priced stock path(s) for ${cleyraProductIds.length} unique products; ${cleyraProductsWithLaterPaths.length} have a later acquisition path.`);
 console.log(`Enemy reference: ${enemyRecords.length} partial record(s) across ${enemyCatalogCoverage.chapterIds.length} chapter slice(s), with ${enemyEncounters.length} encounter group(s).`);
 for (const warning of warnings) console.warn(`WARN: ${warning}`);
