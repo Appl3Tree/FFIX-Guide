@@ -224,8 +224,8 @@ export const synthesisRecipes: SynthesisRecipe[] = [
     shopId: "treno.synthesis-shop",
     shopName: "Treno Synthesis Shop",
     cost: { currency: "gil", amount: 1300 },
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "jegged-synthesis"],
-    notes: "GameFAQs Shops and RPGClassics list Linen Cuirass + Soft for 1,300 Gil at Disc II Treno and post-Cleyra Lindblum, Black Mage Village on Discs II–III, Alexandria, later Treno and Lindblum, and Disc IV Black Cat. Jegged also lists Black Mage Village, Lindblum, Treno, Alexandria, and Daguerreo (Disc III); GameFAQs Items, GameFAQs Shops, and RPGClassics do not list Daguerreo, so that seller remains window-unverified. The recipe itself is conditional on retaining both ingredients.",
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-synthesis", "jegged-synthesis"],
+    notes: "GameFAQs Shops and RPGClassics list Linen Cuirass + Soft for 1,300 Gil at Disc II Treno and post-Cleyra Lindblum, Black Mage Village on Discs II–III, Alexandria, later Treno and Lindblum, and Disc IV Black Cat. The GameFAQs Equipment List independently lists Treno and Lindblum on Discs II–IV, Black Mage Village on Discs II–III, and Alexandria on Discs III–IV, but omits Daguerreo. Jegged also lists Black Mage Village, Lindblum, Treno, Alexandria, and Daguerreo (Disc III); GameFAQs Items, GameFAQs Shops, and RPGClassics do not list Daguerreo, so that positive seller remains window-unverified. The recipe itself is conditional on retaining both ingredients.",
   },
   {
     id: "synthesis-recipe.silk-robe",

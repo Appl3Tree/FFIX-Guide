@@ -12178,6 +12178,27 @@ if (!whiteRobeObjective ||
   !whiteRobeWalkthroughSteps.find((step) => step.id === "final-battle-kuja-steals")?.detail?.includes("Daguerreo synthesis routes")) {
   errors.push("White Robe must link the Sea at Dusk treasure, repeatable Daguerreo synthesis, Trance Kuja steal, source-specific inventory targets, abilities, and walkthrough checkpoints.");
 }
+const goldChokerItem = gameItems.find((item) => item.id === "game-item.gold-choker");
+const goldChokerRecipe = synthesisRecipes.find((recipe) => recipe.id === "synthesis-recipe.gold-choker");
+const goldChokerDaguerreoPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.aerial-exploration.daguerreo-gold-choker-synthesis");
+const goldChokerBlackCatPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.gold-choker-synthesis");
+const goldChokerSource = sources.find((source) => source.id === "gamefaqs-equipment-33383");
+const goldChokerDaguerreoSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.aerial-exploration")
+  ?.sections.find((section) => section.steps.some((step) => step.id === "aerial-daguerreo-rank-and-synthesis"));
+const goldChokerDaguerreoStep = goldChokerDaguerreoSection?.steps.find((step) => step.id === "aerial-daguerreo-rank-and-synthesis");
+if (!goldChokerItem?.sourceIds.includes("gamefaqs-equipment-33383") ||
+  !goldChokerRecipe?.sourceIds.includes("gamefaqs-equipment-33383") ||
+  !goldChokerDaguerreoPath || goldChokerDaguerreoPath.availability !== "window-unverified" ||
+  goldChokerDaguerreoPath.cost?.amount !== 1300 ||
+  !["jegged-synthesis", "gamefaqs-equipment-33383"].every((sourceId) => goldChokerDaguerreoPath.sourceIds.includes(sourceId)) ||
+  !goldChokerDaguerreoPath.conditions?.includes("Check displayed stock before relying on this candidate") ||
+  !goldChokerBlackCatPath?.conditions?.includes("only lists Black Mage Village on Discs II–III") ||
+  !goldChokerSource?.notes?.includes("For Gold Choker") ||
+  !goldChokerSource?.notes?.includes("it omits Daguerreo") ||
+  !goldChokerDaguerreoSection?.sourceIds.includes("gamefaqs-equipment-33383") ||
+  !goldChokerDaguerreoStep?.detail?.includes("Treat the Daguerreo listing as a window-unverified candidate")) {
+  errors.push("Gold Choker must preserve the dated GameFAQs Equipment seller windows, the Jegged-only Daguerreo candidate and live-stock caveat across its item, recipe, route, and walkthrough links.");
+}
 const reflectRingPaths = itemAcquisitionPaths.filter((path) => path.itemId === "game-item.reflect-ring");
 const madainRingPaths = itemAcquisitionPaths.filter((path) => path.itemId === "game-item.madain-ring");
 const reflectRingObjective = objectives.find((objective) => objective.id === "disc-2.reflect-ring");
