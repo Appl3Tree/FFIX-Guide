@@ -144,6 +144,12 @@ const expectedActionAbilityValues = new Map([
   ["Dagger:Shell", [35, 6]], ["Dagger:Protect", [30, 6]], ["Dagger:Silence", [30, 8]],
   ["Dagger:Mini", [40, 8]], ["Dagger:Reflect", [20, 6]], ["Dagger:Confuse", [35, 8]],
   ["Dagger:Berserk", [30, 6]], ["Dagger:Blind", [40, 6]], ["Dagger:Float", [20, 6]],
+  ["Eiko:Carbuncle", [35, 24]], ["Eiko:Fenrir", [55, 30]], ["Eiko:Phoenix", [40, 32]], ["Eiko:Madeen", [120, 54]],
+  ["Eiko:Cure", [20, 6]], ["Eiko:Cura", [40, 10]], ["Eiko:Curaga", [80, 22]], ["Eiko:Regen", [25, 14]],
+  ["Eiko:Life", [35, 8]], ["Eiko:Full-Life", [90, 24]], ["Eiko:Panacea", [15, 4]], ["Eiko:Stona", [25, 8]],
+  ["Eiko:Esuna", [80, 6]], ["Eiko:Shell", [20, 6]], ["Eiko:Protect", [20, 6]], ["Eiko:Haste", [30, 8]],
+  ["Eiko:Silence", [25, 8]], ["Eiko:Mini", [35, 8]], ["Eiko:Reflect", [25, 6]], ["Eiko:Float", [25, 6]],
+  ["Eiko:Dispel", [35, 16]], ["Eiko:Might", [25, 14]], ["Eiko:Jewel", [50, 4]], ["Eiko:Holy", [110, 36]],
 ]);
 const expectedDaggerLearningEquipment = new Map([
   ["Shiva", ["Opal"]], ["Ifrit", ["Topaz"]], ["Ramuh", ["Peridot"]], ["Atomos", ["Amethyst"]],
@@ -162,6 +168,26 @@ const expectedDaggerLearningEquipment = new Map([
   ["Confuse", ["Asura's Rod", "Lamia's Tiara"]], ["Berserk", ["Magic Racket"]],
   ["Blind", ["Multina Racket", "Magician Shoes"]],
   ["Float", ["Stardust Rod", "Lamia's Flute", "Lamia's Tiara", "Feather Boots"]],
+]);
+const expectedEikoLearningEquipment = new Map([
+  ["Carbuncle", ["Ruby"]], ["Fenrir", ["Sapphire"]], ["Phoenix", ["Phoenix Pinion"]], ["Madeen", ["Ribbon"]],
+  ["Cure", ["Rod", "Magic Racket", "Silk Shirt"]],
+  ["Cura", ["Healing Rod", "Golem's Flute", "Barette"]],
+  ["Curaga", ["Wizard Rod", "Whale Whisker", "Hamelin", "Angel's Flute"]],
+  ["Regen", ["Fairy Flute", "Fairy Earrings"]],
+  ["Life", ["Mythril Rod", "Healing Rod", "Whale Whisker", "Golem's Flute", "Rebirth Ring", "Cachusha"]],
+  ["Full-Life", ["Siren's Flute", "Light Robe"]], ["Panacea", ["Rod", "Air Racket"]],
+  ["Stona", ["Multina Racket", "Lamia's Flute"]],
+  ["Esuna", ["Fairy Flute", "Siren's Flute", "Angel's Flute", "Rubber Suit"]],
+  ["Shell", ["Multina Racket", "Mythril Racket", "Mythril Rod", "Wizard Rod", "Cotton Robe", "Gold Choker", "Moonstone"]],
+  ["Protect", ["Mythril Racket", "Rod", "Wizard Rod", "Steepled Hat", "Desert Boots"]],
+  ["Haste", ["Fairy Flute", "Running Shoes", "Emerald"]],
+  ["Silence", ["Priest's Racket", "Mythril Rod", "Asura's Rod", "Lamia's Flute", "Magic Armlet"]],
+  ["Mini", ["Magic Racket", "Asura's Rod", "Feather Boots"]],
+  ["Reflect", ["Mythril Racket", "Stardust Rod", "Reflect Ring", "Ruby"]],
+  ["Float", ["Stardust Rod", "Lamia's Flute", "Lamia's Tiara", "Feather Boots"]],
+  ["Dispel", ["Tiger Racket", "Siren's Flute"]], ["Might", ["Priest's Racket", "Hamelin"]],
+  ["Jewel", ["Hamelin"]], ["Holy", ["Angel's Flute", "White Robe"]],
 ]);
 for (const entry of actionAbilityMastery) {
   if (!entry.character.trim() || !Number.isInteger(entry.apToMaster) || entry.apToMaster <= 0 ||
@@ -182,20 +208,25 @@ for (const entry of actionAbilityMastery) {
       JSON.stringify([...entry.equipmentNames].sort()) !== JSON.stringify([...expectedDaggerEquipment].sort()))) {
     errors.push(`Dagger action mastery ${entry.abilityName} must retain its reviewed learning-equipment sources.`);
   }
+  const expectedEikoEquipment = entry.character === "Eiko" ? expectedEikoLearningEquipment.get(entry.abilityName) : undefined;
+  if (entry.character === "Eiko" && (!expectedEikoEquipment ||
+      JSON.stringify([...entry.equipmentNames].sort()) !== JSON.stringify([...expectedEikoEquipment].sort()))) {
+    errors.push(`Eiko action mastery ${entry.abilityName} must retain its reviewed learning-equipment sources.`);
+  }
   if (!entry.id.startsWith(`action-mastery.${entry.character.toLowerCase()}.`) || objectiveIds.has(entry.id) || entry.id.length > 180) {
     errors.push(`Action mastery progress ID ${entry.id} must use its reserved, collision-free namespace.`);
   }
 }
 if (actionAbilityMastery.length !== expectedActionAbilityValues.size ||
     [...expectedActionAbilityValues.keys()].some((key) => !actionAbilityMastery.some((entry) => `${entry.character}:${entry.abilityName}` === key))) {
-  errors.push("Action mastery must include the eight Zidane Skill and 24 Dagger ability records.");
+  errors.push("Action mastery must include the eight Zidane Skill, 24 Dagger, and 24 Eiko ability records.");
 }
 const gameItemIds = new Set(gameItems.map((item) => item.id));
-for (const entry of actionAbilityMastery.filter((mastery) => mastery.character === "Dagger")) {
+for (const entry of actionAbilityMastery.filter((mastery) => mastery.character === "Dagger" || mastery.character === "Eiko")) {
   for (const equipmentName of entry.equipmentNames) {
     const item = gameItems.find((candidate) => candidate.name === equipmentName);
     if (!item || !equipmentAbilityClaims.some((claim) => claim.itemId === item.id && claim.abilityName === entry.abilityName)) {
-      errors.push(`Dagger action mastery ${entry.abilityName} must link ${equipmentName} to an item ability claim.`);
+      errors.push(`${entry.character} action mastery ${entry.abilityName} must link ${equipmentName} to an item ability claim.`);
     }
   }
 }

@@ -954,5 +954,34 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-3.aerial-exploration",
     "disc-4.return-to-gaia",
     "disc-4.memoria"
+  ],
+  "game-item.sapphire": [
+    "disc-2.conde-petie-mountain-path",
+    "disc-3.aerial-exploration",
+    "disc-4.return-to-gaia",
+    "disc-4.memoria"
+  ],
+  "game-item.fairy-flute": [
+    "disc-2.conde-petie-mountain-path",
+    "disc-3.forgotten-continent",
+    "disc-3.desert-palace"
+  ],
+  "game-item.sirens-flute": [
+    "disc-4.return-to-gaia",
+    "disc-4.memoria"
+  ],
+  "game-item.running-shoes": [
+    "disc-2.return-to-alexandria",
+    "disc-3.aerial-exploration",
+    "disc-4.return-to-gaia",
+    "disc-4.memoria"
+  ],
+  "game-item.emerald": [
+    "disc-2.cleyra",
+    "disc-2.journey-to-iifa-tree",
+    "disc-3.forgotten-continent"
+  ],
+  "game-item.tiger-racket": [
+    "disc-3.on-the-high-seas"
   ]
 };

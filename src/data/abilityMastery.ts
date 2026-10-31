@@ -441,9 +441,171 @@ const daggerActionAbilityRows: Omit<ActionAbilityMastery, "id" | "character">[] 
   },
 ];
 
+const eikoActionApSources = ["rpgclassics-abilities", "icksmehl-ffix-action-abilities"];
+const eikoActionDetailSources = ["gamefaqs-abilities-71891", "rpgclassics-abilities"];
+const eikoApVarianceNote = "RPGClassics and the German-language icksmehl Eiko table agree on this character-specific AP value. Gamer Guides lists a different AP figure for this spell on its Eiko page; the source disagreement remains visible, and direct game/release verification is open.";
+
+const eikoActionAbilityRows: Omit<ActionAbilityMastery, "id" | "character">[] = [
+  {
+    abilityName: "Carbuncle", apToMaster: 35, mpCost: 24,
+    effect: "Summons Carbuncle to give the party Reflect by default; Emerald changes it to Haste, Moonstone to Shell, and Diamond to Vanish. A long animation also adds Protect.",
+    equipmentNames: ["Ruby"],
+    apSourceIds: [...eikoActionApSources, "gamefaqs-eiko-abilities-9428"], detailSourceIds: eikoActionDetailSources,
+  },
+  {
+    abilityName: "Fenrir", apToMaster: 55, mpCost: 30,
+    effect: "Deals Earth damage to all enemies; equipping Maiden's Prayer changes the attack to Wind damage.",
+    equipmentNames: ["Sapphire"],
+    apSourceIds: [...eikoActionApSources, "gamefaqs-eiko-abilities-9428"], detailSourceIds: eikoActionDetailSources,
+  },
+  {
+    abilityName: "Phoenix", apToMaster: 40, mpCost: 32,
+    effect: "Deals Fire damage to all enemies and revives KO'd allies. If the whole party is KO'd while Eiko is present, Phoenix may trigger as a free final attack; the chance increases with Phoenix Pinions in inventory.",
+    equipmentNames: ["Phoenix Pinion"],
+    apSourceIds: [...eikoActionApSources, "gamefaqs-eiko-abilities-9428"], detailSourceIds: eikoActionDetailSources,
+  },
+  {
+    abilityName: "Madeen", apToMaster: 120, mpCost: 54,
+    effect: "Deals Holy damage to all enemies.",
+    equipmentNames: ["Ribbon"],
+    apSourceIds: [...eikoActionApSources, "gamefaqs-eiko-abilities-9428"], detailSourceIds: eikoActionDetailSources,
+  },
+  {
+    abilityName: "Cure", apToMaster: 20, mpCost: 6,
+    effect: "Restores a small amount of HP to one or more targets and damages Undead targets.",
+    equipmentNames: ["Rod", "Magic Racket", "Silk Shirt"],
+    apSourceIds: [...eikoActionApSources, "gamerguides-eiko"], detailSourceIds: eikoActionDetailSources,
+    researchNote: eikoApVarianceNote,
+  },
+  {
+    abilityName: "Cura", apToMaster: 40, mpCost: 10,
+    effect: "Restores a moderate amount of HP to one or more targets and damages Undead targets.",
+    equipmentNames: ["Healing Rod", "Golem's Flute", "Barette"],
+    apSourceIds: [...eikoActionApSources, "gamefaqs-eiko-abilities-9428", "gamerguides-eiko"], detailSourceIds: eikoActionDetailSources,
+    researchNote: eikoApVarianceNote,
+  },
+  {
+    abilityName: "Curaga", apToMaster: 80, mpCost: 22,
+    effect: "Restores a very large amount of HP to one or more targets and damages Undead targets.",
+    equipmentNames: ["Wizard Rod", "Whale Whisker", "Hamelin", "Angel's Flute"],
+    apSourceIds: [...eikoActionApSources, "gamefaqs-eiko-abilities-9428", "gamerguides-eiko"], detailSourceIds: eikoActionDetailSources,
+    researchNote: eikoApVarianceNote,
+  },
+  {
+    abilityName: "Regen", apToMaster: 25, mpCost: 14,
+    effect: "Applies Regen to one target, gradually restoring HP.",
+    equipmentNames: ["Fairy Flute", "Fairy Earrings"],
+    apSourceIds: [...eikoActionApSources, "gamefaqs-eiko-abilities-9428"], detailSourceIds: eikoActionDetailSources,
+  },
+  {
+    abilityName: "Life", apToMaster: 35, mpCost: 8,
+    effect: "Revives one KO'd target; against Undead targets it reduces HP to single digits.",
+    equipmentNames: ["Mythril Rod", "Healing Rod", "Whale Whisker", "Golem's Flute", "Rebirth Ring", "Cachusha"],
+    apSourceIds: [...eikoActionApSources, "gamefaqs-eiko-abilities-9428", "gamerguides-eiko"], detailSourceIds: eikoActionDetailSources,
+    researchNote: eikoApVarianceNote,
+  },
+  {
+    abilityName: "Full-Life", apToMaster: 90, mpCost: 24,
+    effect: "Revives one KO'd target with full HP; it instantly KOs Undead targets.",
+    equipmentNames: ["Siren's Flute", "Light Robe"],
+    apSourceIds: [...eikoActionApSources, "gamefaqs-eiko-abilities-9428"], detailSourceIds: eikoActionDetailSources,
+  },
+  {
+    abilityName: "Panacea", apToMaster: 15, mpCost: 4,
+    effect: "Removes Poison and Venom from one target.",
+    equipmentNames: ["Rod", "Air Racket"],
+    apSourceIds: [...eikoActionApSources, "gamefaqs-eiko-abilities-9428"], detailSourceIds: eikoActionDetailSources,
+  },
+  {
+    abilityName: "Stona", apToMaster: 25, mpCost: 8,
+    effect: "Removes Petrify and Gradual Petrify from one target.",
+    equipmentNames: ["Multina Racket", "Lamia's Flute"],
+    apSourceIds: [...eikoActionApSources, "gamefaqs-eiko-abilities-9428"], detailSourceIds: eikoActionDetailSources,
+  },
+  {
+    abilityName: "Esuna", apToMaster: 80, mpCost: 6,
+    effect: "Removes most status ailments from one target, except KO, Doom, and Zombie.",
+    equipmentNames: ["Fairy Flute", "Siren's Flute", "Angel's Flute", "Rubber Suit"],
+    apSourceIds: [...eikoActionApSources, "gamefaqs-eiko-abilities-9428"], detailSourceIds: eikoActionDetailSources,
+  },
+  {
+    abilityName: "Shell", apToMaster: 20, mpCost: 6,
+    effect: "Applies Shell to one target, reducing damage from magic attacks.",
+    equipmentNames: ["Multina Racket", "Mythril Racket", "Mythril Rod", "Wizard Rod", "Cotton Robe", "Gold Choker", "Moonstone"],
+    apSourceIds: [...eikoActionApSources, "gamefaqs-eiko-abilities-9428", "gamerguides-eiko"], detailSourceIds: eikoActionDetailSources,
+    researchNote: eikoApVarianceNote,
+  },
+  {
+    abilityName: "Protect", apToMaster: 20, mpCost: 6,
+    effect: "Applies Protect to one target, reducing damage from physical attacks.",
+    equipmentNames: ["Mythril Racket", "Rod", "Wizard Rod", "Steepled Hat", "Desert Boots"],
+    apSourceIds: [...eikoActionApSources, "gamerguides-eiko"], detailSourceIds: eikoActionDetailSources,
+    researchNote: eikoApVarianceNote,
+  },
+  {
+    abilityName: "Haste", apToMaster: 30, mpCost: 8,
+    effect: "Applies Haste to one target, speeding up its ATB gauge.",
+    equipmentNames: ["Fairy Flute", "Running Shoes", "Emerald"],
+    apSourceIds: [...eikoActionApSources, "gamefaqs-eiko-abilities-9428"], detailSourceIds: eikoActionDetailSources,
+  },
+  {
+    abilityName: "Silence", apToMaster: 25, mpCost: 8,
+    effect: "Attempts to inflict Silence on one target with 50% base accuracy, preventing magic use.",
+    equipmentNames: ["Priest's Racket", "Mythril Rod", "Asura's Rod", "Lamia's Flute", "Magic Armlet"],
+    apSourceIds: [...eikoActionApSources, "gamerguides-eiko"], detailSourceIds: eikoActionDetailSources,
+    researchNote: eikoApVarianceNote,
+  },
+  {
+    abilityName: "Mini", apToMaster: 35, mpCost: 8,
+    effect: "Attempts to inflict Mini on one target with 50% base accuracy.",
+    equipmentNames: ["Magic Racket", "Asura's Rod", "Feather Boots"],
+    apSourceIds: [...eikoActionApSources, "gamerguides-eiko"], detailSourceIds: eikoActionDetailSources,
+    researchNote: eikoApVarianceNote,
+  },
+  {
+    abilityName: "Reflect", apToMaster: 25, mpCost: 6,
+    effect: "Applies Reflect to one target, sending magic attacks back at their caster.",
+    equipmentNames: ["Mythril Racket", "Stardust Rod", "Reflect Ring", "Ruby"],
+    apSourceIds: [...eikoActionApSources, "gamerguides-eiko"], detailSourceIds: eikoActionDetailSources,
+    researchNote: eikoApVarianceNote,
+  },
+  {
+    abilityName: "Float", apToMaster: 25, mpCost: 6,
+    effect: "Applies Float to one target, protecting it from Earth-element attacks and increasing its Wind vulnerability.",
+    equipmentNames: ["Stardust Rod", "Lamia's Flute", "Lamia's Tiara", "Feather Boots"],
+    apSourceIds: [...eikoActionApSources, "gamerguides-eiko"], detailSourceIds: eikoActionDetailSources,
+    researchNote: eikoApVarianceNote,
+  },
+  {
+    abilityName: "Dispel", apToMaster: 35, mpCost: 16,
+    effect: "Removes positive status effects from one target, including Shell, Protect, Haste, Reflect, Regen, Float, Vanish, and Auto-Life.",
+    equipmentNames: ["Tiger Racket", "Siren's Flute"],
+    apSourceIds: [...eikoActionApSources, "gamefaqs-eiko-abilities-9428"], detailSourceIds: eikoActionDetailSources,
+  },
+  {
+    abilityName: "Might", apToMaster: 25, mpCost: 14,
+    effect: "Raises one target's Strength by 25% for the battle, stacking up to the Strength cap.",
+    equipmentNames: ["Priest's Racket", "Hamelin"],
+    apSourceIds: [...eikoActionApSources, "gamerguides-eiko"], detailSourceIds: eikoActionDetailSources,
+  },
+  {
+    abilityName: "Jewel", apToMaster: 50, mpCost: 4,
+    effect: "Attempts to extract one Ore from an enemy; it has 50% base accuracy and can be used repeatedly on the same enemy.",
+    equipmentNames: ["Hamelin"],
+    apSourceIds: [...eikoActionApSources, "gamerguides-eiko"], detailSourceIds: eikoActionDetailSources,
+  },
+  {
+    abilityName: "Holy", apToMaster: 110, mpCost: 36,
+    effect: "Deals heavy Holy-elemental damage to one target.",
+    equipmentNames: ["Angel's Flute", "White Robe"],
+    apSourceIds: [...eikoActionApSources, "gamefaqs-eiko-abilities-9428"], detailSourceIds: eikoActionDetailSources,
+  },
+];
+
 const actionAbilityTables = [
   { character: "Zidane", rows: zidaneActionAbilityRows },
   { character: "Dagger", rows: daggerActionAbilityRows },
+  { character: "Eiko", rows: eikoActionAbilityRows },
 ];
 
 export const actionAbilityMastery: ActionAbilityMastery[] = actionAbilityTables.flatMap(({ character, rows }) =>

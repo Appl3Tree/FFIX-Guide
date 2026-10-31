@@ -3540,6 +3540,7 @@ export const gameItems: GameItem[] = [
   { id: "game-item.rubber-helm", name: "Rubber Helm", category: "equipment", sourceIds: rubberHelmReferenceSources, verification: "partial" },
   { id: "game-item.cachusha", name: "Cachusha", category: "equipment", sourceIds: cachushaReferenceSources, verification: "partial" },
   { id: "game-item.priests-racket", name: "Priest's Racket", category: "equipment", sourceIds: priestsRacketReferenceSources, verification: "partial" },
+  { id: "game-item.tiger-racket", name: "Tiger Racket", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "gamefaqs-on-the-high-seas-71891", "gamefaqs-chocobo-hot-cold-71891", "jegged-chocobo-dive-spots"], verification: "partial" },
   { id: "game-item.butterfly-sword", name: "Butterfly Sword", category: "equipment", sourceIds: disc4BlackCatRecipeSources, verification: "partial" },
   { id: "game-item.the-ogre", name: "The Ogre", category: "equipment", sourceIds: [...disc4BlackCatRecipeSources, "gamefaqs-pinnacle-rocks-71891", "jegged-pinnacle-rocks", "gamerguides-pinnacle-rocks", "rpgclassics-pinnacle-rocks"], verification: "partial" },
   { id: "game-item.exploda", name: "Exploda", category: "equipment", sourceIds: disc4BlackCatRecipeSources, verification: "partial" },
@@ -15601,6 +15602,17 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = [
     walkthroughObjectiveIds: ["disc-4.memoria.angel-flute"],
     sourceIds: ["gamefaqs-items-71891", "gamefaqs-memoria-71891", "rpgclassics-weapons", "cavesofnarshe-ff9-flutes"],
   },
+  {
+    id: "item-path.disc-3.on-the-high-seas.tiger-racket-quan-dwelling-dive-spot",
+    itemId: "game-item.tiger-racket",
+    chapterId: "disc-3.on-the-high-seas",
+    method: "fixed-pickup",
+    quantity: 1,
+    availability: "single-use",
+    conditions: "Use a Dead Pepper at Dive Spot #2 beneath Quan's Dwelling. Choco must have the Ocean ability; the cache also contains Ore, Topaz, and a Red Rose Card.",
+    walkthroughObjectiveIds: ["disc-3.on-the-high-seas.dive-spots"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-on-the-high-seas-71891", "gamefaqs-chocobo-hot-cold-71891", "jegged-chocobo-dive-spots"],
+  },
 ];
 
 const finalStockTargetInterpretation = "Source-specific total acquisition target from GameFAQs' Disc III pre-departure list. Count copies already owned and copies consumed in synthesis; this is not a universal minimum for every completion route.";
@@ -16262,6 +16274,14 @@ const itemInventoryTargetDrafts: ItemInventoryTargetDraft[] = [
     interpretation: "GameFAQs Items lists Need 1 for Angel Flute. Preserve this optional source-specific route target; the source uses Angel Flute while the guide's canonical equipment name is Angel's Flute. This is not a universal completion minimum.",
     sourceIds: ["gamefaqs-items-71891"],
   },
+  {
+    id: "item-target.disc-4.final-preparations.tiger-racket-need-one",
+    itemId: "game-item.tiger-racket",
+    chapterId: "disc-4.final-preparations",
+    targetQuantity: 1,
+    interpretation: "GameFAQs Items lists Need 1 for Tiger Racket. Keep this optional source-specific target separate from the single Dive Spot #2 copy; it is not a universal completion minimum.",
+    sourceIds: ["gamefaqs-items-71891"],
+  },
 ];
 
 export const sourceInventoryTargets: ItemInventoryTarget[] = itemInventoryTargetDrafts.map((target) => ({
@@ -16558,4 +16578,17 @@ export const equipmentAbilityClaims: EquipmentAbilityClaim[] = [
   { id: "item-ability.coral-ring.insomniac", itemId: "game-item.coral-ring", abilityName: "Insomniac", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891"] },
   { id: "item-ability.coral-ring.lancer", itemId: "game-item.coral-ring", abilityName: "Lancer", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891"] },
   { id: "item-ability.coral-ring.man-eater", itemId: "game-item.coral-ring", abilityName: "Man Eater", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891"] },
+  { id: "item-ability.sapphire.fenrir", itemId: "game-item.sapphire", abilityName: "Fenrir", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "icksmehl-ffix-action-abilities"] },
+  { id: "item-ability.fairy-flute.regen", itemId: "game-item.fairy-flute", abilityName: "Regen", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "icksmehl-ffix-action-abilities"] },
+  { id: "item-ability.sirens-flute.full-life", itemId: "game-item.sirens-flute", abilityName: "Full-Life", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "icksmehl-ffix-action-abilities"] },
+  { id: "item-ability.fairy-flute.esuna", itemId: "game-item.fairy-flute", abilityName: "Esuna", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "icksmehl-ffix-action-abilities"] },
+  { id: "item-ability.sirens-flute.esuna", itemId: "game-item.sirens-flute", abilityName: "Esuna", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "icksmehl-ffix-action-abilities"] },
+  { id: "item-ability.angels-flute.esuna", itemId: "game-item.angels-flute", abilityName: "Esuna", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "icksmehl-ffix-action-abilities"] },
+  { id: "item-ability.fairy-flute.haste", itemId: "game-item.fairy-flute", abilityName: "Haste", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "icksmehl-ffix-action-abilities"] },
+  { id: "item-ability.running-shoes.haste", itemId: "game-item.running-shoes", abilityName: "Haste", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "icksmehl-ffix-action-abilities"] },
+  { id: "item-ability.emerald.haste", itemId: "game-item.emerald", abilityName: "Haste", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "icksmehl-ffix-action-abilities"] },
+  { id: "item-ability.tiger-racket.dispel", itemId: "game-item.tiger-racket", abilityName: "Dispel", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "gamefaqs-on-the-high-seas-71891"] },
+  { id: "item-ability.sirens-flute.dispel", itemId: "game-item.sirens-flute", abilityName: "Dispel", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "icksmehl-ffix-action-abilities"] },
+  { id: "item-ability.hamelin.might", itemId: "game-item.hamelin", abilityName: "Might", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "icksmehl-ffix-action-abilities"] },
+  { id: "item-ability.angels-flute.holy", itemId: "game-item.angels-flute", abilityName: "Holy", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "icksmehl-ffix-action-abilities"] },
 ];
