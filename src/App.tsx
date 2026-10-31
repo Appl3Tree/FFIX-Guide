@@ -34,7 +34,7 @@ import {
 } from "./data/excalibur2";
 import { activeTimeEvents, movieCriticEligibleEvents, movieCriticTarget } from "./data/ates";
 import { enemyCatalogCoverage, enemyEncounters, enemyRecords, type EnemyFact, type EnemyRecord } from "./data/enemies";
-import { equipmentAbilityClaims, gameItems } from "./data/items";
+import { equipmentAbilityClaims, gameItems, itemAcquisitionPaths } from "./data/items";
 import {
   ateObjectiveDependencies,
   gameRouteCoverage,
@@ -152,6 +152,36 @@ const walkthroughStepLabels: Record<WalkthroughStepKind, string> = {
   cutoff: "Limited window",
   combat: "Battle",
   save: "Save / Mognet",
+};
+
+const acquisitionMethodLabels: Record<string, string> = {
+  "starting-inventory": "Starting inventory",
+  chest: "Chest",
+  "hidden-pickup": "Hidden pickup",
+  "fixed-pickup": "Pickup",
+  "moogle-shop": "Moogle shop",
+  shop: "Shop",
+  mogshop: "Mogshop",
+  "mognet-reward": "Mognet reward",
+  "quest-reward": "Quest reward",
+  "point-redemption": "Point reward",
+  steal: "Steal",
+  drop: "Drop",
+  "ability-extract": "Ability source",
+  chocograph: "Chocograph",
+  "item-exchange": "Item exchange",
+  auction: "Auction",
+  "starting-equipment": "Starting equipment",
+  synthesis: "Synthesis",
+};
+
+const acquisitionAvailabilityLabels: Record<string, string> = {
+  "single-use": "single-use source",
+  "one-time-encounter": "one-time encounter",
+  "limited-window": "limited window",
+  conditional: "conditional source",
+  repeatable: "repeatable source",
+  "window-unverified": "window unverified",
 };
 
 function walkthroughChapterContent(areaId: string) {
@@ -1741,6 +1771,30 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
   const [abilityQuery, setAbilityQuery] = useState("");
   const [enemyKindFilter, setEnemyKindFilter] = useState<"all" | EnemyRecord["kind"]>("all");
   const currentGuideIndex = guideChapterSequence.indexOf(profile.currentAreaId ?? "");
+  const modeledRouteDistances = useMemo(() => {
+    const distances = new globalThis.Map<string, number>();
+    const startChapterId = profile.currentAreaId;
+    if (!startChapterId || currentGuideIndex < 0) return distances;
+    const destinations = new globalThis.Map<string, string[]>();
+    for (const edge of gameRouteEdges) {
+      const outgoing = destinations.get(edge.fromChapterId) ?? [];
+      outgoing.push(edge.toChapterId);
+      destinations.set(edge.fromChapterId, outgoing);
+    }
+    const pending = [startChapterId];
+    distances.set(startChapterId, 0);
+    while (pending.length > 0) {
+      const chapterId = pending.shift();
+      if (!chapterId) continue;
+      const nextDistance = (distances.get(chapterId) ?? 0) + 1;
+      for (const nextChapterId of destinations.get(chapterId) ?? []) {
+        if (distances.has(nextChapterId)) continue;
+        distances.set(nextChapterId, nextDistance);
+        pending.push(nextChapterId);
+      }
+    }
+    return distances;
+  }, [currentGuideIndex, profile.currentAreaId]);
   const learningChapterPosition = (chapterId: string) => {
     const index = guideChapterSequence.indexOf(chapterId);
     if (index < 0) return "Guide position not mapped";
@@ -1866,11 +1920,19 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
   const catalogEquipmentNames = new Set(gameItems.map((item) => item.name));
   const nextAbilitySources = useMemo(() => {
     const itemByName = new globalThis.Map(gameItems.map((item) => [item.name, item] as const));
+    const pathsByItemId = new globalThis.Map<string, typeof itemAcquisitionPaths>();
+    for (const path of itemAcquisitionPaths) {
+      const paths = pathsByItemId.get(path.itemId) ?? [];
+      paths.push(path);
+      pathsByItemId.set(path.itemId, paths);
+    }
     const suggestions: Array<{
       entry: (typeof actionAbilityMastery)[number];
       itemName: string;
       chapterId: string;
       chapterIndex: number;
+      routeDistance: number | null;
+      acquisitionSummary: string;
     }> = [];
     for (const entry of actionAbilityMastery) {
       if (profile.marks[entry.id]?.complete === true) continue;
@@ -1879,15 +1941,29 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
         if (!item) return [];
         return (equipmentAbilityChapterIds[item.id] ?? []).flatMap((chapterId) => {
           const chapterIndex = guideChapterSequence.indexOf(chapterId);
-          if (chapterIndex < 0 || (currentGuideIndex >= 0 && chapterIndex < currentGuideIndex)) return [];
-          return [{ entry, itemName, chapterId, chapterIndex }];
+          const routeDistance = modeledRouteDistances.get(chapterId) ?? null;
+          if (chapterIndex < 0 || (currentGuideIndex >= 0 && chapterIndex < currentGuideIndex && routeDistance === null)) return [];
+          const sourcePaths = (pathsByItemId.get(item.id) ?? []).filter((path) => path.chapterId === chapterId);
+          const acquisitionSummary = [...new Set(sourcePaths.map((path) =>
+            `${acquisitionMethodLabels[path.method] ?? path.method} · ${acquisitionAvailabilityLabels[path.availability] ?? path.availability}`,
+          ))].slice(0, 3).join("; ") || "Acquisition details not indexed";
+          return [{ entry, itemName, chapterId, chapterIndex, routeDistance, acquisitionSummary }];
         });
-      }).sort((left, right) => left.chapterIndex - right.chapterIndex || left.itemName.localeCompare(right.itemName));
+      }).sort((left, right) =>
+        (left.routeDistance ?? Number.MAX_SAFE_INTEGER) - (right.routeDistance ?? Number.MAX_SAFE_INTEGER)
+        || left.chapterIndex - right.chapterIndex
+        || left.itemName.localeCompare(right.itemName),
+      );
       const earliestRoute = routes[0];
       if (earliestRoute) suggestions.push(earliestRoute);
     }
-    return suggestions.sort((left, right) => left.chapterIndex - right.chapterIndex || left.entry.apToMaster - right.entry.apToMaster || left.entry.character.localeCompare(right.entry.character)).slice(0, 5);
-  }, [currentGuideIndex, profile.marks]);
+    return suggestions.sort((left, right) =>
+      (left.routeDistance ?? Number.MAX_SAFE_INTEGER) - (right.routeDistance ?? Number.MAX_SAFE_INTEGER)
+      || left.chapterIndex - right.chapterIndex
+      || left.entry.apToMaster - right.entry.apToMaster
+      || left.entry.character.localeCompare(right.entry.character),
+    ).slice(0, 5);
+  }, [currentGuideIndex, modeledRouteDistances, profile.marks]);
 
   return (
     <>
@@ -2047,14 +2123,25 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
           ? `Learning chapters are labeled against ${guideAreas.find((area) => area.id === profile.currentAreaId)?.title ?? "the current area"} in guide order.`
           : "Set a current-area marker from Overview or Route Map to compare learning chapters with your guide progress."} These labels describe chapter order only; they do not confirm item ownership, branching access, or current in-game availability.</p>
         <section className="ability-next-sources" aria-labelledby="ability-next-sources-heading">
-          <div className="ability-next-sources-heading"><span className="eyebrow">UNLEARNED ACTION ABILITIES · PARTIAL ROUTE DATA</span><h3 id="ability-next-sources-heading">Next listed learning chapters</h3></div>
-          <p>Ordered by the first indexed learning-equipment chapter at or after the current guide marker. Suggestions do not account for party access, item ownership, AP already earned, optional branches, or release differences.</p>
+          <div className="ability-next-sources-heading"><span className="eyebrow">UNLEARNED ACTION ABILITIES · PARTIAL ROUTE DATA</span><h3 id="ability-next-sources-heading">Next equipment learning routes</h3></div>
+          <p>Ordered by links from the current-area marker in the modeled route map, then by guide order when a route link is not mapped. Acquisition labels come from the item paths. They do not establish ownership, party access, exact shop stock, or behavior on a particular release.</p>
           {nextAbilitySources.length > 0 ? <ol className="ability-next-source-list">
-            {nextAbilitySources.map(({ entry, itemName, chapterId }) => {
+            {nextAbilitySources.map(({ entry, itemName, chapterId, chapterIndex, routeDistance, acquisitionSummary }) => {
               const chapter = guideAreas.find((area) => area.id === chapterId);
+              const routePosition = currentGuideIndex < 0
+                ? "Guide-order listing"
+                : chapterId === profile.currentAreaId
+                  ? "Current area"
+                  : routeDistance !== null
+                    ? "Linked from current area in route map"
+                    : chapterIndex > currentGuideIndex
+                      ? "Later in guide order · route link not mapped"
+                      : "Earlier chapter · return link not mapped";
               return chapter ? <li key={entry.id}>
                 <strong>{entry.character} · {entry.abilityName}</strong>
                 <span>{entry.apToMaster} AP · {itemName}</span>
+                <span className="ability-source-position">{routePosition}</span>
+                <span className="ability-source-acquisition">{acquisitionSummary}</span>
                 <button type="button" className="inline-link" onClick={() => onOpenChapter(chapter.id)}>{chapter.title}</button>
               </li> : null;
             })}
@@ -2201,7 +2288,7 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
           })}
           {filteredEquipmentAbilityIndex.length === 0 && <p className="empty-state">No ability, character, or equipment name matches that search.</p>}
         </div>
-        <p className="equipment-ability-index-note">Support ability Magic Stone and AP values are transcribed from GameFAQs’ original PlayStation character tables. The action tracker covers the modeled abilities for all seven non-Quina characters, alongside all 24 modeled Quina Blue Magic spells. Dagger’s listed Summon MP costs are endgame figures that vary earlier; the Float equipment-source conflict remains visible. Item claims and acquisition chapters are shown where the catalog has them, but the equipment catalog remains partial. Learned marks are saved per profile and are player-reported; owning or equipping gear does not mark mastery. Route-state availability, recommended next abilities, complete acquisition coverage, and release-specific behavior remain open.</p>
+        <p className="equipment-ability-index-note">Support ability Magic Stone and AP values are transcribed from GameFAQs’ original PlayStation character tables. The action tracker covers the modeled abilities for all seven non-Quina characters, alongside all 24 modeled Quina Blue Magic spells. Dagger’s listed Summon MP costs are endgame figures that vary earlier; the Float equipment-source conflict remains visible. Item claims and acquisition chapters are shown where the catalog has them, but the equipment catalog remains partial. Learned marks are saved per profile and are player-reported; owning or equipping gear does not mark mastery. The next-route list uses the partial route graph and chapter order; full source availability, inventory ownership, goal-aware route planning, and release-specific behavior remain open.</p>
       </section>
       <section className="character-command-index" aria-labelledby="character-command-index-heading">
         <div className="character-command-index-heading">

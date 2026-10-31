@@ -714,6 +714,8 @@ h1, h2, p { margin-top: 0; }
 .ability-next-source-list li { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 7px 8px; border-left: 2px solid #b9c4b7; background: #f6f6f0; }
 .ability-next-source-list strong { color: #4c5c51; font-size: 8px; line-height: 1.35; }
 .ability-next-source-list span { color: #7b8379; font-size: 7px; line-height: 1.4; }
+.ability-next-source-list .ability-source-position { color: #536b59; font-weight: 600; }
+.ability-next-source-list .ability-source-acquisition { color: #888d83; }
 .ability-next-source-list .inline-link { font-size: 8px; text-align: left; }
 .equipment-ability-action-detail { padding: 7px 5px 0; color: #59665e; font-size: 9px; line-height: 1.55; }
 .equipment-ability-action-detail p { margin: 5px 0; }
