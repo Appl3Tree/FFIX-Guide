@@ -683,6 +683,66 @@ const steinerActionAbilityRows: Omit<ActionAbilityMastery, "id" | "character">[]
   },
 ];
 
+const freyaActionApSources = ["rpgclassics-abilities", "icksmehl-ffix-action-abilities", "jegged-abilities-dragon", "drslice-freya-abilities"];
+const freyaActionDetailSources = ["gamefaqs-abilities-71891", "rpgclassics-abilities", "icksmehl-ffix-action-abilities", "jegged-abilities-dragon", "drslice-freya-abilities"];
+
+const freyaActionAbilityRows: Omit<ActionAbilityMastery, "id" | "character">[] = [
+  {
+    abilityName: "Lancer", apToMaster: 20, mpCost: 10,
+    effect: "Deals 120% normal weapon damage to one enemy and restores one sixth of the damage dealt as Freya's MP.",
+    equipmentNames: ["Partisan", "Dragon Wrist", "Coral Ring"],
+    apSourceIds: freyaActionApSources, detailSourceIds: freyaActionDetailSources,
+  },
+  {
+    abilityName: "Reis's Wind", apToMaster: 40, mpCost: 12,
+    effect: "Applies Regen to all party members.",
+    equipmentNames: ["Mythril Spear", "Holy Lance", "Gold Helm", "Angel Earrings"],
+    apSourceIds: freyaActionApSources, detailSourceIds: freyaActionDetailSources,
+    researchNote: "RPGClassics, icksmehl, and Jegged list 40 AP; DrSlice lists 25. The tracker follows the three matching tables pending direct verification.",
+  },
+  {
+    abilityName: "Dragon Breath", apToMaster: 205, mpCost: 78,
+    effect: "Deals damage to all enemies equal to each target's maximum HP minus its current HP.",
+    equipmentNames: ["Dragon's Hair"],
+    apSourceIds: freyaActionApSources, detailSourceIds: freyaActionDetailSources,
+    researchNote: "GameFAQs describes damage as each target's missing HP. icksmehl's German reference instead describes a difference between the lowest and highest enemy HP values; the tracker follows GameFAQs pending direct verification.",
+  },
+  {
+    abilityName: "White Draw", apToMaster: 90, mpCost: 36,
+    effect: "Damages one enemy's MP and restores a small amount of MP to each party member.",
+    equipmentNames: ["Ice Lance", "Kain's Lance", "Emerald"],
+    apSourceIds: freyaActionApSources, detailSourceIds: freyaActionDetailSources,
+    researchNote: "RPGClassics, icksmehl, and Jegged list 90 AP; DrSlice lists 65. The tracker follows the three matching tables pending direct verification.",
+  },
+  {
+    abilityName: "Luna", apToMaster: 30, mpCost: 12,
+    effect: "Attempts to inflict Berserk on every target, including allies.",
+    equipmentNames: ["Trident"],
+    apSourceIds: freyaActionApSources, detailSourceIds: freyaActionDetailSources,
+  },
+  {
+    abilityName: "Six Dragons", apToMaster: 25, mpCost: 28,
+    effect: "Randomly restores or reduces each ally's HP and/or MP; outcomes can leave a gauge full or at 1.",
+    equipmentNames: ["Heavy Lance"],
+    apSourceIds: freyaActionApSources, detailSourceIds: freyaActionDetailSources,
+    researchNote: "Jegged lists Trident as a learning weapon; GameFAQs, RPGClassics, icksmehl, and DrSlice list Heavy Lance. The tracker follows the four matching tables and preserves Jegged's separate item claim.",
+  },
+  {
+    abilityName: "Cherry Blossom", apToMaster: 40, mpCost: 46,
+    effect: "Deals 150% normal weapon damage to one enemy.",
+    equipmentNames: ["Obelisk", "Kain's Lance"],
+    apSourceIds: freyaActionApSources, detailSourceIds: freyaActionDetailSources,
+    researchNote: "GameFAQs describes a 150% single-target weapon attack; RPGClassics and icksmehl describe non-elemental damage to all enemies. The tracker follows GameFAQs's detailed effect pending direct verification.",
+  },
+  {
+    abilityName: "Dragon's Crest", apToMaster: 45, mpCost: 16,
+    effect: "Deals damage equal to the square of the number of dragon-type enemies defeated, up to 9,999.",
+    equipmentNames: ["Holy Lance", "Kain's Lance"],
+    apSourceIds: freyaActionApSources, detailSourceIds: freyaActionDetailSources,
+    researchNote: "icksmehl states that dragon kills count even when Freya is not in battle; GameFAQs notes that 100 or more dragon kills can reach the 9,999 damage cap.",
+  },
+];
+
 const viviActionApSources = ["rpgclassics-abilities", "icksmehl-ffix-action-abilities"];
 const viviActionDetailSources = ["gamefaqs-abilities-71891", "rpgclassics-abilities", "jegged-abilities-blk-mag"];
 
@@ -843,6 +903,7 @@ const actionAbilityTables = [
   { character: "Eiko", rows: eikoActionAbilityRows },
   { character: "Vivi", rows: viviActionAbilityRows },
   { character: "Steiner", rows: steinerActionAbilityRows },
+  { character: "Freya", rows: freyaActionAbilityRows },
 ];
 
 export const actionAbilityMastery: ActionAbilityMastery[] = actionAbilityTables.flatMap(({ character, rows }) =>

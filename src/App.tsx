@@ -1986,7 +1986,7 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
         <div className="equipment-ability-index-heading">
           <div className="eyebrow">CHARACTER MASTERY · EQUIPMENT SOURCES · PARTIAL COVERAGE</div>
           <h2 id="equipment-ability-index-heading">Ability reference</h2>
-          <p>{abilityReferenceIndex.length} ability names, including {supportAbilityMastery.length} support mastery entries and {actionAbilityMastery.length} action mastery entries for Zidane and Dagger. Learned marks save to the active profile. The current item catalog records {equipmentAbilityClaims.length} partial equipment ability claims across {new Set(equipmentAbilityClaims.map((claim) => claim.itemId)).size} items.</p>
+          <p>{abilityReferenceIndex.length} ability names, including {supportAbilityMastery.length} support mastery entries and {actionAbilityMastery.length} action mastery entries across {new Set(actionAbilityMastery.map(({ character }) => character)).size} characters. Learned marks save to the active profile. The current item catalog records {equipmentAbilityClaims.length} partial equipment ability claims across {new Set(equipmentAbilityClaims.map((claim) => claim.itemId)).size} items.</p>
         </div>
         <label className="equipment-ability-search">
           <Search size={15} aria-hidden="true" />

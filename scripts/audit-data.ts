@@ -163,6 +163,9 @@ const expectedActionAbilityValues = new Map([
   ["Steiner:Power Break", [40, 8]], ["Steiner:Armor Break", [30, 4]], ["Steiner:Mental Break", [45, 8]],
   ["Steiner:Magic Break", [25, 4]], ["Steiner:Charge!", [30, 10]], ["Steiner:Thunder Slash", [30, 24]],
   ["Steiner:Stock Break", [35, 26]], ["Steiner:Climhazzard", [70, 32]], ["Steiner:Shock", [60, 46]],
+  ["Freya:Lancer", [20, 10]], ["Freya:Reis's Wind", [40, 12]], ["Freya:Dragon Breath", [205, 78]],
+  ["Freya:White Draw", [90, 36]], ["Freya:Luna", [30, 12]], ["Freya:Six Dragons", [25, 28]],
+  ["Freya:Cherry Blossom", [40, 46]], ["Freya:Dragon's Crest", [45, 16]],
 ]);
 const expectedDaggerLearningEquipment = new Map([
   ["Shiva", ["Opal"]], ["Ifrit", ["Topaz"]], ["Ramuh", ["Peridot"]], ["Atomos", ["Amethyst"]],
@@ -223,6 +226,15 @@ const expectedSteinerLearningEquipment = new Map([
   ["Stock Break", ["Ultima Sword", "Excalibur II"]], ["Climhazzard", ["Excalibur", "Excalibur II"]],
   ["Shock", ["Ragnarok"]],
 ]);
+const expectedFreyaLearningEquipment = new Map([
+  ["Lancer", ["Partisan", "Dragon Wrist", "Coral Ring"]],
+  ["Reis's Wind", ["Mythril Spear", "Holy Lance", "Gold Helm", "Angel Earrings"]],
+  ["Dragon Breath", ["Dragon's Hair"]],
+  ["White Draw", ["Ice Lance", "Kain's Lance", "Emerald"]],
+  ["Luna", ["Trident"]], ["Six Dragons", ["Heavy Lance"]],
+  ["Cherry Blossom", ["Obelisk", "Kain's Lance"]],
+  ["Dragon's Crest", ["Holy Lance", "Kain's Lance"]],
+]);
 for (const entry of actionAbilityMastery) {
   if (!entry.character.trim() || !Number.isInteger(entry.apToMaster) || entry.apToMaster <= 0 ||
       (entry.mpCost !== null && (!Number.isInteger(entry.mpCost) || entry.mpCost < 0))) {
@@ -257,16 +269,21 @@ for (const entry of actionAbilityMastery) {
       JSON.stringify([...entry.equipmentNames].sort()) !== JSON.stringify([...expectedSteinerEquipment].sort()))) {
     errors.push(`Steiner action mastery ${entry.abilityName} must retain its reviewed learning-equipment sources.`);
   }
+  const expectedFreyaEquipment = entry.character === "Freya" ? expectedFreyaLearningEquipment.get(entry.abilityName) : undefined;
+  if (entry.character === "Freya" && (!expectedFreyaEquipment ||
+      JSON.stringify([...entry.equipmentNames].sort()) !== JSON.stringify([...expectedFreyaEquipment].sort()))) {
+    errors.push(`Freya action mastery ${entry.abilityName} must retain its reviewed learning-equipment sources.`);
+  }
   if (!entry.id.startsWith(`action-mastery.${entry.character.toLowerCase()}.`) || objectiveIds.has(entry.id) || entry.id.length > 180) {
     errors.push(`Action mastery progress ID ${entry.id} must use its reserved, collision-free namespace.`);
   }
 }
 if (actionAbilityMastery.length !== expectedActionAbilityValues.size ||
     [...expectedActionAbilityValues.keys()].some((key) => !actionAbilityMastery.some((entry) => `${entry.character}:${entry.abilityName}` === key))) {
-  errors.push("Action mastery must include eight Zidane Skill abilities, 24 each for Dagger, Eiko, and Vivi, and 12 Steiner Sword Arts.");
+  errors.push("Action mastery must include eight Zidane Skill abilities, 24 each for Dagger, Eiko, and Vivi, 12 Steiner Sword Arts, and eight Freya Dragon abilities.");
 }
 const gameItemIds = new Set(gameItems.map((item) => item.id));
-for (const entry of actionAbilityMastery.filter((mastery) => ["Dagger", "Eiko", "Vivi", "Steiner"].includes(mastery.character))) {
+for (const entry of actionAbilityMastery.filter((mastery) => ["Dagger", "Eiko", "Vivi", "Steiner", "Freya"].includes(mastery.character))) {
   for (const equipmentName of entry.equipmentNames) {
     const item = gameItems.find((candidate) => candidate.name === equipmentName);
     if (!item || !equipmentAbilityClaims.some((claim) => claim.itemId === item.id && claim.abilityName === entry.abilityName)) {

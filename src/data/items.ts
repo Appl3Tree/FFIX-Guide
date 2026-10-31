@@ -3463,7 +3463,7 @@ export const gameItems: GameItem[] = [
   { id: "game-item.mage-staff", name: "Mage Staff", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "gamefaqs-ipsens-castle-71891", "jegged-ipsens-castle", "rpgclassics-shops"], verification: "partial" },
   { id: "game-item.mythril-claws", name: "Mythril Claws", category: "equipment", sourceIds: [...finalStockSources, "gamefaqs-ipsens-castle-71891", "rpgclassics-bestiary-t-z"], verification: "partial" },
   { id: "game-item.poison-knuckles", name: "Poison Knuckles", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-shop-lists-9772", "gamefaqs-equipment-33383", "gamefaqs-abilities-71891", "gamefaqs-return-to-madain-sari-71891", "jegged-return-to-madain-sari", "rpgclassics-bounty-hunters", "rpgclassics-weapons", "rpgclassics-shops", "ffwiki-shops", "elitegrindlab-madain-sari-eidolon-wall", "icksmehl-shops-disc-3", "icksmehl-shops-disc-4"], verification: "partial" },
-  { id: "game-item.trident", name: "Trident", category: "equipment", sourceIds: [...finalStockSources, "gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities"], verification: "partial" },
+  { id: "game-item.trident", name: "Trident", category: "equipment", sourceIds: [...finalStockSources, "gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "jegged-abilities-dragon"], verification: "partial" },
   { id: "game-item.green-beret", name: "Green Beret", category: "equipment", sourceIds: finalStockSources, verification: "partial" },
   { id: "game-item.gold-armor", name: "Gold Armor", category: "equipment", sourceIds: finalStockSources, verification: "partial" },
   { id: "game-item.judo-uniform", name: "Judo Uniform", category: "equipment", sourceIds: finalStockSources, verification: "partial" },
@@ -3597,6 +3597,8 @@ export const gameItems: GameItem[] = [
   { id: "game-item.excalibur", name: "Excalibur", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-magical-fingertip-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "rpgclassics-excalibur"], verification: "partial" },
   { id: "game-item.excalibur-ii", name: "Excalibur II", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-memoria-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "rpgclassics-excalibur"], verification: "partial" },
   { id: "game-item.ragnarok", name: "Ragnarok", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "rpgclassics-weapons"], verification: "partial" },
+  { id: "game-item.ice-lance", name: "Ice Lance", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-abilities-71891", "gamefaqs-item-locations-54996", "rpgclassics-weapons"], verification: "partial" },
+  { id: "game-item.dragons-hair", name: "Dragon's Hair", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "gamefaqs-item-locations-54996", "gamefaqs-chocobo-hot-cold-71891", "jegged-chocobo-mountain-cracks", "rpgclassics-weapons"], verification: "partial" },
 ];
 
 const atlaDisc2ShopProducts = [
@@ -7115,7 +7117,61 @@ const burmeciaArchPickupPaths: ItemAcquisitionPath[] = [
   },
 ];
 
+const freyaActionLearningEquipmentPaths: ItemAcquisitionPath[] = [
+  {
+    id: "item-path.disc-3.the-home-front.ice-lance-alexandria-shop",
+    itemId: "game-item.ice-lance",
+    chapterId: "disc-3.the-home-front",
+    method: "shop",
+    quantity: 1,
+    availability: "repeatable",
+    shopId: "alexandria.weapon-shop.disc-3-4",
+    shopName: "Alexandria Weapon Shop (Discs III–IV)",
+    cost: { currency: "gil", amount: 2430 },
+    conditions: "GameFAQs' Disc III–IV shop table lists Ice Lance for 2,430 Gil. During The Home Front it is identified as new stock; later copies remain purchasable from the listed final city shops.",
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-home-front-71891", "gamefaqs-item-locations-54996"],
+  },
+  {
+    id: "item-path.disc-3.aerial-exploration.ice-lance-treno-shop",
+    itemId: "game-item.ice-lance",
+    chapterId: "disc-3.aerial-exploration",
+    method: "shop",
+    quantity: 1,
+    availability: "repeatable",
+    shopId: "treno.weapon-shop.disc-3-4",
+    shopName: "Treno Weapon Shop (Discs III–IV)",
+    cost: { currency: "gil", amount: 2430 },
+    conditions: "Buy Ice Lance for 2,430 Gil from Treno's listed final weapon stock during Disc III or IV free exploration.",
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-item-locations-54996"],
+  },
+  {
+    id: "item-path.disc-3.aerial-exploration.ice-lance-lindblum-shop",
+    itemId: "game-item.ice-lance",
+    chapterId: "disc-3.aerial-exploration",
+    method: "shop",
+    quantity: 1,
+    availability: "repeatable",
+    shopId: "lindblum.weapon-shop.disc-3-4",
+    shopName: "Lindblum Weapon Shop (Discs III–IV)",
+    cost: { currency: "gil", amount: 2430 },
+    conditions: "Buy Ice Lance for 2,430 Gil from Lindblum's listed final weapon stock during Disc III or IV free exploration.",
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-item-locations-54996"],
+  },
+  {
+    id: "item-path.disc-3.forgotten-continent.dragons-hair-mountain-crack-2",
+    itemId: "game-item.dragons-hair",
+    chapterId: "disc-3.forgotten-continent",
+    method: "fixed-pickup",
+    quantity: 1,
+    availability: "single-use",
+    conditions: "Use a Dead Pepper on the southwestern Forgotten Continent crack nearest Oeilvert to receive Dragon's Hair. GameFAQs Items calls that reward Mountain Crack #2, while Jegged numbers the Forgotten Continent caches differently; follow the landmark and reward set rather than numbering alone.",
+    walkthroughObjectiveIds: ["disc-3.forgotten-continent.mountain-cracks"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-chocobo-hot-cold-71891", "jegged-chocobo-mountain-cracks", "gamefaqs-item-locations-54996", "rpgclassics-weapons"],
+  },
+];
+
 export const itemAcquisitionPaths: ItemAcquisitionPath[] = [
+  ...freyaActionLearningEquipmentPaths,
   ...disc3ShopPaths,
   ...synthesisCoverageGapPaths,
   ...elementalGemSynthesisShopPaths,
@@ -16438,6 +16494,30 @@ const itemInventoryTargetDrafts: ItemInventoryTargetDraft[] = [
     interpretation: "GameFAQs Items lists Need 1 for Excalibur II. Preserve this optional source-specific timed pickup target separately from the user's selected route profile; it is not a universal completion minimum.",
     sourceIds: ["gamefaqs-items-71891", "gamefaqs-memoria-71891"],
   },
+  {
+    id: "item-target.disc-4.final-preparations.ice-lance-need-two",
+    itemId: "game-item.ice-lance",
+    chapterId: "disc-4.final-preparations",
+    targetQuantity: 2,
+    interpretation: "GameFAQs Items lists Need 2 for Ice Lance. Preserve this optional source-specific route quantity; it is not a universal completion minimum.",
+    sourceIds: ["gamefaqs-items-71891"],
+  },
+  {
+    id: "item-target.disc-4.final-preparations.ice-lance-end-inventory-two",
+    itemId: "game-item.ice-lance",
+    chapterId: "disc-4.final-preparations",
+    targetQuantity: 2,
+    interpretation: "GameFAQs Items lists end-inventory #2 for Ice Lance. Track this optional collection target separately from Need 2; it is not a universal completion requirement.",
+    sourceIds: ["gamefaqs-items-71891"],
+  },
+  {
+    id: "item-target.disc-4.final-preparations.dragons-hair-need-one",
+    itemId: "game-item.dragons-hair",
+    chapterId: "disc-4.final-preparations",
+    targetQuantity: 1,
+    interpretation: "GameFAQs Items lists Need 1 for Dragon's Hair. Preserve this optional source-specific target for its single Mountain Crack #2 pickup; it is not a universal completion minimum.",
+    sourceIds: ["gamefaqs-items-71891"],
+  },
 ];
 
 export const sourceInventoryTargets: ItemInventoryTarget[] = itemInventoryTargetDrafts.map((target) => ({
@@ -16774,4 +16854,9 @@ export const equipmentAbilityClaims: EquipmentAbilityClaim[] = [
   { id: "item-ability.excalibur-ii.stock-break", itemId: "game-item.excalibur-ii", abilityName: "Stock Break", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "rpgclassics-excalibur"] },
   { id: "item-ability.excalibur.climhazzard", itemId: "game-item.excalibur", abilityName: "Climhazzard", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "rpgclassics-excalibur"] },
   { id: "item-ability.excalibur-ii.climhazzard", itemId: "game-item.excalibur-ii", abilityName: "Climhazzard", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "rpgclassics-excalibur"] },
+  { id: "item-ability.gold-helm.reis-wind", itemId: "game-item.gold-helm", abilityName: "Reis's Wind", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "jegged-abilities-dragon"] },
+  { id: "item-ability.emerald.white-draw", itemId: "game-item.emerald", abilityName: "White Draw", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "jegged-abilities-dragon"] },
+  { id: "item-ability.ice-lance.white-draw", itemId: "game-item.ice-lance", abilityName: "White Draw", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "gamefaqs-item-locations-54996", "rpgclassics-abilities", "jegged-abilities-dragon"] },
+  { id: "item-ability.dragons-hair.dragon-breath", itemId: "game-item.dragons-hair", abilityName: "Dragon Breath", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "gamefaqs-item-locations-54996", "rpgclassics-abilities", "jegged-abilities-dragon"] },
+  { id: "item-ability.trident.six-dragons", itemId: "game-item.trident", abilityName: "Six Dragons", verification: "partial", sourceIds: ["jegged-abilities-dragon"] },
 ];
