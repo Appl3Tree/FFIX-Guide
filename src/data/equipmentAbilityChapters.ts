@@ -1062,6 +1062,12 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-4.return-to-gaia",
     "disc-4.memoria"
   ],
+  "game-item.ultima-weapon": [
+    "disc-4.return-to-gaia"
+  ],
+  "game-item.the-tower": [
+    "disc-4.memoria"
+  ],
   "game-item.cats-claws": [
     "disc-2.return-to-madain-sari",
     "disc-3.the-home-front",

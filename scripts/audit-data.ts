@@ -140,7 +140,7 @@ for (const entry of supportAbilityMastery) {
   }
 }
 const expectedActionAbilityValues = new Map([
-  ["Zidane:Flee", [40, null]], ["Zidane:Detect", [40, null]], ["Zidane:What's That?!", [40, 2]],
+  ["Zidane:Flee", [40, null]], ["Zidane:Detect", [40, null]], ["Zidane:What's That!?", [40, 2]],
   ["Zidane:Soul Blade", [35, 6]], ["Zidane:Annoy", [50, 4]], ["Zidane:Sacrifice", [55, 32]],
   ["Zidane:Lucky Seven", [85, 6]], ["Zidane:Thievery", [100, 8]],
   ["Dagger:Shiva", [20, 24]], ["Dagger:Ifrit", [35, 26]], ["Dagger:Ramuh", [30, 22]],
@@ -191,6 +191,14 @@ const expectedDaggerLearningEquipment = new Map([
   ["Confuse", ["Asura's Rod", "Lamia's Tiara"]], ["Berserk", ["Magic Racket"]],
   ["Blind", ["Multina Racket", "Magician Shoes"]],
   ["Float", ["Stardust Rod", "Lamia's Flute", "Lamia's Tiara", "Feather Boots"]],
+]);
+const expectedZidaneLearningEquipment = new Map([
+  ["Flee", ["Dagger", "Mage Masher", "Zorlin Shape", "Ultima Weapon", "Germinas Boots"]],
+  ["Detect", ["Mage Masher", "Orichalcon"]], ["What's That!?", ["Butterfly Sword"]],
+  ["Soul Blade", ["The Ogre"]], ["Annoy", ["Gladius", "Sargatanas"]],
+  ["Sacrifice", ["Exploda", "Masamune"]],
+  ["Lucky Seven", ["Gladius", "Exploda", "Rune Tooth", "The Tower", "Thief Hat"]],
+  ["Thievery", ["Angel Bless", "The Tower"]],
 ]);
 const expectedEikoLearningEquipment = new Map([
   ["Carbuncle", ["Ruby"]], ["Fenrir", ["Sapphire"]], ["Phoenix", ["Phoenix Pinion"]], ["Madeen", ["Ribbon"]],
@@ -270,6 +278,11 @@ for (const entry of actionAbilityMastery) {
   if (!expected || expected[0] !== entry.apToMaster || expected[1] !== entry.mpCost) {
     errors.push(`Action mastery ${entry.character}:${entry.abilityName} must match its reviewed AP/MP reference values.`);
   }
+  const expectedZidaneEquipment = entry.character === "Zidane" ? expectedZidaneLearningEquipment.get(entry.abilityName) : undefined;
+  if (entry.character === "Zidane" && (!expectedZidaneEquipment ||
+      JSON.stringify([...entry.equipmentNames].sort()) !== JSON.stringify([...expectedZidaneEquipment].sort()))) {
+    errors.push(`Zidane action mastery ${entry.abilityName} must retain its reviewed learning-equipment sources.`);
+  }
   const expectedDaggerEquipment = entry.character === "Dagger" ? expectedDaggerLearningEquipment.get(entry.abilityName) : undefined;
   if (entry.character === "Dagger" && (!expectedDaggerEquipment ||
       JSON.stringify([...entry.equipmentNames].sort()) !== JSON.stringify([...expectedDaggerEquipment].sort()))) {
@@ -329,7 +342,7 @@ if (blueMagicMastery.length !== expectedBlueMagicMpCosts.size ||
   errors.push("Quina's Blue Magic tracker must include all 24 spells with their reviewed MP costs.");
 }
 const gameItemIds = new Set(gameItems.map((item) => item.id));
-for (const entry of actionAbilityMastery.filter((mastery) => ["Dagger", "Eiko", "Vivi", "Steiner", "Freya", "Amarant"].includes(mastery.character))) {
+for (const entry of actionAbilityMastery.filter((mastery) => ["Zidane", "Dagger", "Eiko", "Vivi", "Steiner", "Freya", "Amarant"].includes(mastery.character))) {
   for (const equipmentName of entry.equipmentNames) {
     const item = gameItems.find((candidate) => candidate.name === equipmentName);
     if (!item || !equipmentAbilityClaims.some((claim) => claim.itemId === item.id && claim.abilityName === entry.abilityName)) {

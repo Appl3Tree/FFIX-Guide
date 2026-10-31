@@ -3488,6 +3488,8 @@ export const gameItems: GameItem[] = [
   { id: "game-item.orichalcon", name: "Orichalcon", category: "equipment", sourceIds: [...disc4ShopSources, "gamefaqs-ipsens-castle-71891", "rpgclassics-bestiary-t-z"], verification: "partial" },
   { id: "game-item.defender", name: "Defender", category: "equipment", sourceIds: disc4ShopSources, verification: "partial" },
   { id: "game-item.ultima-sword", name: "Ultima Sword", category: "equipment", sourceIds: [...disc4ShopSources, "gamefaqs-items-71891", "gamefaqs-memoria-71891", "jegged-memoria-nova-dragon"], verification: "partial" },
+  { id: "game-item.ultima-weapon", name: "Ultima Weapon", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-return-to-gaia-71891", "gamefaqs-chocobo-hot-cold-71891", "jegged-chocobo-dive-spots", "gamefaqs-abilities-71891", "rpgclassics-abilities", "piggyback-ffix-sample-pages"], verification: "partial" },
+  { id: "game-item.the-tower", name: "The Tower", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-memoria-71891", "gamefaqs-abilities-71891", "gamefaqs-achievements-71891", "rpgclassics-abilities", "rpgclassics-memoria", "gamerguides-memoria-1-maliris", "piggyback-ffix-sample-pages"], verification: "partial" },
   { id: "game-item.holy-lance", name: "Holy Lance", category: "equipment", sourceIds: [...disc4ShopSources, ...oeilvertSources], verification: "partial" },
   { id: "game-item.avenger", name: "Avenger", category: "equipment", sourceIds: disc4ShopSources, verification: "partial" },
   { id: "game-item.kaiser-knuckles", name: "Kaiser Knuckles", category: "equipment", sourceIds: [...new Set([...disc4ShopSources, "gamefaqs-items-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-portal-to-another-world-71891", "gamefaqs-enemy-list-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "jegged-pandemonium", "jegged-abilities-flair"])], verification: "partial" },
@@ -7258,7 +7260,33 @@ const amarantActionLearningEquipmentPaths: ItemAcquisitionPath[] = [
   },
 ];
 
+const zidaneEndgameActionLearningEquipmentPaths: ItemAcquisitionPath[] = [
+  {
+    id: "item-path.disc-4.return-to-gaia.ultima-weapon-dive-spot-five",
+    itemId: "game-item.ultima-weapon",
+    chapterId: "disc-4.return-to-gaia",
+    method: "fixed-pickup",
+    quantity: 1,
+    availability: "single-use",
+    conditions: "Use a Dead Pepper at Dive Spot #5, the former Shimmering Island location, on the Disc IV return. Choco needs the Ocean ability; the cache includes one Ultima Weapon.",
+    walkthroughObjectiveIds: ["disc-3.on-the-high-seas.dive-spots"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-return-to-gaia-71891", "jegged-chocobo-dive-spots"],
+  },
+  {
+    id: "item-path.disc-4.memoria.the-tower-recollection-pickup",
+    itemId: "game-item.the-tower",
+    chapterId: "disc-4.memoria",
+    method: "fixed-pickup",
+    quantity: 1,
+    availability: "single-use",
+    conditions: "In Recollection, examine the small outcrop near the exit to collect The Tower. The pickup can be recovered during Final Preparations after Deathguise and before the final battle.",
+    walkthroughObjectiveIds: ["disc-4.memoria.fixed-weapons", "disc-4.memoria.the-tower"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-memoria-71891", "gamefaqs-final-preparations-71891", "gamerguides-memoria-1-maliris"],
+  },
+];
+
 export const itemAcquisitionPaths: ItemAcquisitionPath[] = [
+  ...zidaneEndgameActionLearningEquipmentPaths,
   ...amarantActionLearningEquipmentPaths,
   ...freyaActionLearningEquipmentPaths,
   ...disc3ShopPaths,
@@ -16623,6 +16651,22 @@ const itemInventoryTargetDrafts: ItemInventoryTargetDraft[] = [
     interpretation: "GameFAQs Items lists Need 1 for Rune Claws. Preserve this optional source-specific target for the single Memoria pickup; it is not a universal completion minimum.",
     sourceIds: ["gamefaqs-items-71891"],
   },
+  {
+    id: "item-target.disc-4.final-preparations.the-tower-need-one",
+    itemId: "game-item.the-tower",
+    chapterId: "disc-4.final-preparations",
+    targetQuantity: 1,
+    interpretation: "GameFAQs Items lists Need 1 for The Tower. Track the single Memoria pickup as an optional source-specific target; it is not a universal completion minimum.",
+    sourceIds: ["gamefaqs-items-71891"],
+  },
+  {
+    id: "item-target.disc-4.final-preparations.ultima-weapon-need-one",
+    itemId: "game-item.ultima-weapon",
+    chapterId: "disc-4.final-preparations",
+    targetQuantity: 1,
+    interpretation: "GameFAQs Items lists Need 1 for Ultima Weapon. Track the single Disc IV Dive Spot #5 reward as an optional source-specific target; it is not a universal completion minimum.",
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-chocobo-hot-cold-71891"],
+  },
 ];
 
 export const sourceInventoryTargets: ItemInventoryTarget[] = itemInventoryTargetDrafts.map((target) => ({
@@ -16965,6 +17009,9 @@ export const equipmentAbilityClaims: EquipmentAbilityClaim[] = [
   { id: "item-ability.dragons-hair.dragon-breath", itemId: "game-item.dragons-hair", abilityName: "Dragon Breath", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "gamefaqs-item-locations-54996", "rpgclassics-abilities", "jegged-abilities-dragon"] },
   { id: "item-ability.trident.six-dragons", itemId: "game-item.trident", abilityName: "Six Dragons", verification: "partial", sourceIds: ["jegged-abilities-dragon"] },
   { id: "item-ability.cats-claws.chakra", itemId: "game-item.cats-claws", abilityName: "Chakra", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "icksmehl-ffix-action-abilities", "jegged-abilities-flair"] },
+  { id: "item-ability.ultima-weapon.flee", itemId: "game-item.ultima-weapon", abilityName: "Flee", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "gamefaqs-return-to-gaia-71891", "rpgclassics-abilities", "piggyback-ffix-sample-pages"] },
+  { id: "item-ability.the-tower.lucky-seven", itemId: "game-item.the-tower", abilityName: "Lucky Seven", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "gamefaqs-memoria-71891", "rpgclassics-abilities", "piggyback-ffix-sample-pages"] },
+  { id: "item-ability.the-tower.thievery", itemId: "game-item.the-tower", abilityName: "Thievery", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "gamefaqs-memoria-71891", "rpgclassics-abilities", "piggyback-ffix-sample-pages"] },
   { id: "item-ability.leather-plate.chakra", itemId: "game-item.leather-plate", abilityName: "Chakra", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "icksmehl-ffix-action-abilities", "jegged-abilities-flair"] },
   { id: "item-ability.kaiser-knuckles.countdown", itemId: "game-item.kaiser-knuckles", abilityName: "Countdown", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "icksmehl-ffix-action-abilities", "jegged-abilities-flair"] },
   { id: "item-ability.kaiser-knuckles.curse", itemId: "game-item.kaiser-knuckles", abilityName: "Curse", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "icksmehl-ffix-action-abilities", "jegged-abilities-flair"] },

@@ -224,7 +224,7 @@ const zidaneActionAbilityRows: Omit<ActionAbilityMastery, "id" | "character">[] 
     detailSourceIds: ["gamefaqs-abilities-71891", "rpgclassics-abilities"],
   },
   {
-    abilityName: "What's That?!",
+    abilityName: "What's That!?",
     apToMaster: 40,
     mpCost: 2,
     effect: "On success, gives the party a back attack against the enemy party.",
