@@ -564,6 +564,14 @@ Vivi's 24 action-mastery rows cover his learnable Black Magic. [RPGClassics](htt
 
 These references document original PlayStation guide tables. Direct gameplay, modern-release behavior, and per-build learning equipment remain unverified.
 
+## Steiner Sword Art mastery and weapon routes (2026-10-30)
+
+Steiner's 12 learnable Sword Arts now have AP/MP/effect rows and equipment links. [RPGClassics](https://shrines.rpgclassics.com/psx/ffix/abilities.shtml) and [icksmehl](https://www.icksmehl.de/spiele/final-fantasy-9/abilities/action/) agree on the AP values. Red_Scarlet's [Japanese-to-English Steiner ability guide](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/9401) instead lists Stock Break at 25 AP, while those two tables list 35; the tracker follows the matching 35 AP tables pending direct verification. Current English [GameFAQs ability details](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/abilities) list Shock at 32 MP, while RPGClassics and Red_Scarlet list 46 MP; the tracker follows the latter two. GameFAQs' detailed Stock Break entry says it inherits the weapon element, whereas RPGClassics calls it non-elemental. GameFAQs also reports a PlayStation Thunder Slash bug; modern-release behavior remains unverified.
+
+GameFAQs documents Sword Magic as conditional on Steiner fighting with a battle-ready Vivi; the available spell commands follow Vivi's learned Black Magic and spells on currently equipped gear. Because Sword Magic has no separate AP mastery requirements, it stays in the command reference rather than the mastery progress rows.
+
+GameFAQs Items and the [Chocobo Hot & Cold guide](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/chocobo-hot-and-cold) list Ragnarok from Chocograph #21: Outer Island. GameFAQs Items and the [Magical Fingertip route](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/magical-fingertip) support Excalibur's Disc IV exchange, and the [Memoria route](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/memoria) and [RPGClassics Excalibur page](https://shrines.rpgclassics.com/psx/ffix/excalibur.shtml) support Excalibur II's under-12-hour pickup. The Need 1 values are preserved as optional source targets; they do not define a universal completion minimum. All 16 unique Sword Art learning items resolve to item records and their 19 ability pairs are linked. Direct game and modern-release verification remains open.
+
 ## Platform and achievement evidence matrix
 
 | Product/build | Verified platform support | Achievement evidence as of 2026-10-26 | Unresolved |

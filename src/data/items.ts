@@ -3594,6 +3594,9 @@ export const gameItems: GameItem[] = [
   { id: "game-item.n-kai-armlet", name: "N-Kai Armlet", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-shops", "gamefaqs-desert-palace-71891", "jegged-returning-desert-palace", "gamefaqs-chocobo-hot-cold-71891", "jegged-chocographs", "jegged-arm-gear", "icksmehl-armlets", "icksmehl-shops-disc-3", "icksmehl-shops-disc-4", "drslice-daguerreo-armory"], verification: "partial" },
   { id: "game-item.jade-armlet", name: "Jade Armlet", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "gamefaqs-return-to-gaia-71891", "rpgclassics-shops", "gamefaqs-chocobo-hot-cold-71891", "jegged-chocographs", "jegged-arm-gear", "gamerguides-chocograph-locations", "drslice-daguerreo-armory"], verification: "partial" },
   { id: "game-item.diamond-helm", name: "Diamond Helm", category: "equipment", sourceIds: ["gamefaqs-equipment-33383", "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "drslice-daguerreo-armory"], verification: "partial" },
+  { id: "game-item.excalibur", name: "Excalibur", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-magical-fingertip-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "rpgclassics-excalibur"], verification: "partial" },
+  { id: "game-item.excalibur-ii", name: "Excalibur II", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-memoria-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "rpgclassics-excalibur"], verification: "partial" },
+  { id: "game-item.ragnarok", name: "Ragnarok", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "rpgclassics-weapons"], verification: "partial" },
 ];
 
 const atlaDisc2ShopProducts = [
@@ -15693,6 +15696,39 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = [
     walkthroughObjectiveIds: ["disc-3.aerial-exploration.all-chocograph-treasures"],
     sourceIds: ["gamefaqs-items-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-on-the-high-seas-71891", "jegged-chocographs"],
   },
+  {
+    id: "item-path.disc-3.aerial-exploration.ragnarok-chocograph-21",
+    itemId: "game-item.ragnarok",
+    chapterId: "disc-3.aerial-exploration",
+    method: "chocograph",
+    quantity: 1,
+    availability: "single-use",
+    conditions: "Find Chocograph #21: Outer Island in the Air Garden, then dig up its treasure on Korua Island with the Sky Chocobo.",
+    walkthroughObjectiveIds: ["disc-3.aerial-exploration.all-chocograph-treasures"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-chocobo-hot-cold-71891", "rpgclassics-weapons"],
+  },
+  {
+    id: "item-path.disc-4.return-to-gaia.excalibur-magical-fingertip-reward",
+    itemId: "game-item.excalibur",
+    chapterId: "disc-4.return-to-gaia",
+    method: "quest-reward",
+    quantity: 1,
+    availability: "single-use",
+    conditions: "Complete the Magical Fingertip exchange: unlock and win the auction item after reselling Doga's Artifact, Une's Mirror, Griffin's Heart, and Rat Tail, then return it to Daguerreo's old man for Excalibur.",
+    walkthroughObjectiveIds: ["disc-4.return-to-gaia.magical-fingertip"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-magical-fingertip-71891", "rpgclassics-excalibur"],
+  },
+  {
+    id: "item-path.disc-4.memoria.excalibur-ii-timed-pickup",
+    itemId: "game-item.excalibur-ii",
+    chapterId: "disc-4.memoria",
+    method: "hidden-pickup",
+    quantity: 1,
+    availability: "limited-window",
+    conditions: "Reach Memoria's Gate to Space and pick up the sword before the in-game clock reaches 12 hours. GameFAQs places it by the doorway; RPGClassics describes the terrace's right corner.",
+    walkthroughObjectiveIds: ["advanced.excalibur-ii.acquire"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-memoria-71891", "rpgclassics-excalibur"],
+  },
 ];
 
 const finalStockTargetInterpretation = "Source-specific total acquisition target from GameFAQs' Disc III pre-departure list. Count copies already owned and copies consumed in synthesis; this is not a universal minimum for every completion route.";
@@ -16378,6 +16414,30 @@ const itemInventoryTargetDrafts: ItemInventoryTargetDraft[] = [
     interpretation: "GameFAQs Items lists Need 1 for Mace of Zeus. Track the one Memoria pickup as an optional source-specific target; the same item teaches Vivi Doomsday and awards The Ultimate Mace on supported achievement versions.",
     sourceIds: ["gamefaqs-items-71891", "gamefaqs-memoria-71891"],
   },
+  {
+    id: "item-target.disc-4.final-preparations.ragnarok-need-one",
+    itemId: "game-item.ragnarok",
+    chapterId: "disc-4.final-preparations",
+    targetQuantity: 1,
+    interpretation: "GameFAQs Items lists Need 1 for Ragnarok. Preserve this optional source-specific inventory target for the single Chocograph #21 copy; it is not a universal completion minimum.",
+    sourceIds: ["gamefaqs-items-71891"],
+  },
+  {
+    id: "item-target.disc-4.final-preparations.excalibur-need-one",
+    itemId: "game-item.excalibur",
+    chapterId: "disc-4.final-preparations",
+    targetQuantity: 1,
+    interpretation: "GameFAQs Items lists Need 1 for Excalibur. Preserve the optional source-specific Magical Fingertip reward target; it is not a universal completion minimum.",
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-magical-fingertip-71891"],
+  },
+  {
+    id: "item-target.disc-4.final-preparations.excalibur-ii-need-one",
+    itemId: "game-item.excalibur-ii",
+    chapterId: "disc-4.final-preparations",
+    targetQuantity: 1,
+    interpretation: "GameFAQs Items lists Need 1 for Excalibur II. Preserve this optional source-specific timed pickup target separately from the user's selected route profile; it is not a universal completion minimum.",
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-memoria-71891"],
+  },
 ];
 
 export const sourceInventoryTargets: ItemInventoryTarget[] = itemInventoryTargetDrafts.map((target) => ({
@@ -16703,4 +16763,15 @@ export const equipmentAbilityClaims: EquipmentAbilityClaim[] = [
   { id: "item-ability.high-mage-staff.meteor", itemId: "game-item.high-mage-staff", abilityName: "Meteor", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "icksmehl-ffix-action-abilities"] },
   { id: "item-ability.black-robe.flare", itemId: "game-item.black-robe", abilityName: "Flare", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "icksmehl-ffix-action-abilities"] },
   { id: "item-ability.mace-of-zeus.doomsday", itemId: "game-item.mace-of-zeus", abilityName: "Doomsday", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "gamefaqs-memoria-71891", "rpgclassics-abilities"] },
+  { id: "item-ability.blood-sword.darkside", itemId: "game-item.blood-sword", abilityName: "Darkside", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "icksmehl-ffix-action-abilities"] },
+  { id: "item-ability.excalibur-ii.minus-strike", itemId: "game-item.excalibur-ii", abilityName: "Minus Strike", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "rpgclassics-excalibur"] },
+  { id: "item-ability.mythril-sword.armor-break", itemId: "game-item.mythril-sword", abilityName: "Armor Break", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "gamefaqs-steiner-abilities-9401"] },
+  { id: "item-ability.gold-helm.mental-break", itemId: "game-item.gold-helm", abilityName: "Mental Break", verification: "partial", sourceIds: ["gamefaqs-items-71891", "rpgclassics-abilities", "gamefaqs-steiner-abilities-9401"] },
+  { id: "item-ability.aegis-gloves.charge", itemId: "game-item.aegis-gloves", abilityName: "Charge!", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "icksmehl-ffix-action-abilities"] },
+  { id: "item-ability.ragnarok.thunder-slash", itemId: "game-item.ragnarok", abilityName: "Thunder Slash", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "rpgclassics-weapons"] },
+  { id: "item-ability.ragnarok.shock", itemId: "game-item.ragnarok", abilityName: "Shock", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "rpgclassics-weapons", "gamefaqs-steiner-abilities-9401"] },
+  { id: "item-ability.ultima-sword.stock-break", itemId: "game-item.ultima-sword", abilityName: "Stock Break", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "icksmehl-ffix-action-abilities"] },
+  { id: "item-ability.excalibur-ii.stock-break", itemId: "game-item.excalibur-ii", abilityName: "Stock Break", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "rpgclassics-excalibur"] },
+  { id: "item-ability.excalibur.climhazzard", itemId: "game-item.excalibur", abilityName: "Climhazzard", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "rpgclassics-excalibur"] },
+  { id: "item-ability.excalibur-ii.climhazzard", itemId: "game-item.excalibur-ii", abilityName: "Climhazzard", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "rpgclassics-excalibur"] },
 ];

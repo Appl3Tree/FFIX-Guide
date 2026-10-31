@@ -88,8 +88,11 @@ const zidaneCommands = characterCommandReference.find((entry) => entry.character
 if (zidaneCommands?.additionalCommandUsers?.Steal?.join(",") !== "Marcus,Blank,Cinna" || !zidaneCommands.sourceIds.includes("gamefaqs-abilities-71891")) {
   errors.push("Zidane's temporary Steal users must stay linked to the source that lists them.");
 }
-if (characterCommandReference.find((entry) => entry.character === "Steiner")?.commandConditions?.["Swd Mag"] !== "Available only while Vivi is in the active party.") {
+if (characterCommandReference.find((entry) => entry.character === "Steiner")?.commandConditions?.["Swd Mag"] !== "Available only while Vivi is in the active party and not KO'd, Silenced, Sleeping, or under Mini.") {
   errors.push("Steiner's Sword Magic command must retain its documented Vivi-party condition.");
+}
+if (!characterCommandReference.find((entry) => entry.character === "Steiner")?.notes?.includes("no separate Steiner AP mastery requirements")) {
+  errors.push("Steiner's Sword Magic reference must distinguish conditional spell access from AP mastery.");
 }
 const supportMasteryExpectedCounts = new Map([
   ["Zidane", 40], ["Vivi", 24], ["Steiner", 36], ["Dagger", 24],
@@ -156,6 +159,10 @@ const expectedActionAbilityValues = new Map([
   ["Vivi:Poison", [35, 8]], ["Vivi:Bio", [40, 18]], ["Vivi:Osmose", [70, 2]], ["Vivi:Drain", [60, 14]],
   ["Vivi:Demi", [30, 18]], ["Vivi:Comet", [55, 16]], ["Vivi:Death", [45, 20]], ["Vivi:Break", [30, 18]],
   ["Vivi:Water", [55, 22]], ["Vivi:Meteor", [95, 42]], ["Vivi:Flare", [95, 40]], ["Vivi:Doomsday", [150, 72]],
+  ["Steiner:Darkside", [30, null]], ["Steiner:Minus Strike", [35, 8]], ["Steiner:Iai Strike", [40, 16]],
+  ["Steiner:Power Break", [40, 8]], ["Steiner:Armor Break", [30, 4]], ["Steiner:Mental Break", [45, 8]],
+  ["Steiner:Magic Break", [25, 4]], ["Steiner:Charge!", [30, 10]], ["Steiner:Thunder Slash", [30, 24]],
+  ["Steiner:Stock Break", [35, 26]], ["Steiner:Climhazzard", [70, 32]], ["Steiner:Shock", [60, 46]],
 ]);
 const expectedDaggerLearningEquipment = new Map([
   ["Shiva", ["Opal"]], ["Ifrit", ["Topaz"]], ["Ramuh", ["Peridot"]], ["Atomos", ["Amethyst"]],
@@ -208,6 +215,14 @@ const expectedViviLearningEquipment = new Map([
   ["Death", ["Black Hood"]], ["Break", ["Cypress Pile"]], ["Water", ["N-Kai Armlet"]],
   ["Meteor", ["High Mage Staff"]], ["Flare", ["Black Robe"]], ["Doomsday", ["Mace of Zeus"]],
 ]);
+const expectedSteinerLearningEquipment = new Map([
+  ["Darkside", ["Blood Sword"]], ["Minus Strike", ["Iron Sword", "Excalibur II", "Rubber Helm"]],
+  ["Iai Strike", ["Rune Blade"]], ["Power Break", ["Diamond Sword"]], ["Armor Break", ["Mythril Sword"]],
+  ["Mental Break", ["Ice Brand", "Gold Helm"]], ["Magic Break", ["Flame Saber"]],
+  ["Charge!", ["Coral Sword", "Aegis Gloves"]], ["Thunder Slash", ["Defender", "Ragnarok"]],
+  ["Stock Break", ["Ultima Sword", "Excalibur II"]], ["Climhazzard", ["Excalibur", "Excalibur II"]],
+  ["Shock", ["Ragnarok"]],
+]);
 for (const entry of actionAbilityMastery) {
   if (!entry.character.trim() || !Number.isInteger(entry.apToMaster) || entry.apToMaster <= 0 ||
       (entry.mpCost !== null && (!Number.isInteger(entry.mpCost) || entry.mpCost < 0))) {
@@ -237,16 +252,21 @@ for (const entry of actionAbilityMastery) {
       JSON.stringify([...entry.equipmentNames].sort()) !== JSON.stringify([...expectedViviEquipment].sort()))) {
     errors.push(`Vivi action mastery ${entry.abilityName} must retain its reviewed learning-equipment sources.`);
   }
+  const expectedSteinerEquipment = entry.character === "Steiner" ? expectedSteinerLearningEquipment.get(entry.abilityName) : undefined;
+  if (entry.character === "Steiner" && (!expectedSteinerEquipment ||
+      JSON.stringify([...entry.equipmentNames].sort()) !== JSON.stringify([...expectedSteinerEquipment].sort()))) {
+    errors.push(`Steiner action mastery ${entry.abilityName} must retain its reviewed learning-equipment sources.`);
+  }
   if (!entry.id.startsWith(`action-mastery.${entry.character.toLowerCase()}.`) || objectiveIds.has(entry.id) || entry.id.length > 180) {
     errors.push(`Action mastery progress ID ${entry.id} must use its reserved, collision-free namespace.`);
   }
 }
 if (actionAbilityMastery.length !== expectedActionAbilityValues.size ||
     [...expectedActionAbilityValues.keys()].some((key) => !actionAbilityMastery.some((entry) => `${entry.character}:${entry.abilityName}` === key))) {
-  errors.push("Action mastery must include eight Zidane Skill abilities and 24 each for Dagger, Eiko, and Vivi.");
+  errors.push("Action mastery must include eight Zidane Skill abilities, 24 each for Dagger, Eiko, and Vivi, and 12 Steiner Sword Arts.");
 }
 const gameItemIds = new Set(gameItems.map((item) => item.id));
-for (const entry of actionAbilityMastery.filter((mastery) => ["Dagger", "Eiko", "Vivi"].includes(mastery.character))) {
+for (const entry of actionAbilityMastery.filter((mastery) => ["Dagger", "Eiko", "Vivi", "Steiner"].includes(mastery.character))) {
   for (const equipmentName of entry.equipmentNames) {
     const item = gameItems.find((candidate) => candidate.name === equipmentName);
     if (!item || !equipmentAbilityClaims.some((claim) => claim.itemId === item.id && claim.abilityName === entry.abilityName)) {

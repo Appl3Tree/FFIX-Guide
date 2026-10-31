@@ -11,6 +11,7 @@ export type CharacterCommandReference = {
   commands: string[];
   commandConditions?: Record<string, string>;
   additionalCommandUsers?: Record<string, string[]>;
+  notes?: string;
   trance: {
     name: string;
     replacesCommand?: string;
@@ -60,7 +61,8 @@ export const characterCommandReference: CharacterCommandReference[] = [
     id: "character-command.steiner",
     character: "Steiner",
     commands: ["Swd Art", "Swd Mag"],
-    commandConditions: { "Swd Mag": "Available only while Vivi is in the active party." },
+    commandConditions: { "Swd Mag": "Available only while Vivi is in the active party and not KO'd, Silenced, Sleeping, or under Mini." },
+    notes: "Sword Magic's available spell commands follow Vivi's mastered Black Magic and the spells on his currently equipped items; they have no separate Steiner AP mastery requirements.",
     trance: {
       name: "Trance Attack",
       effect: "Adds no new command. Attack uses a 3× power multiplier instead of the usual 1.5× Trance multiplier; Blood Sword keeps the 1.5× multiplier.",

@@ -602,6 +602,87 @@ const eikoActionAbilityRows: Omit<ActionAbilityMastery, "id" | "character">[] = 
   },
 ];
 
+const steinerActionApSources = ["rpgclassics-abilities", "icksmehl-ffix-action-abilities"];
+const steinerActionDetailSources = ["gamefaqs-abilities-71891", "rpgclassics-abilities", "gamefaqs-steiner-abilities-9401", "icksmehl-ffix-action-abilities"];
+
+const steinerActionAbilityRows: Omit<ActionAbilityMastery, "id" | "character">[] = [
+  {
+    abilityName: "Darkside", apToMaster: 30, mpCost: null,
+    effect: "Deals Shadow-elemental damage without MP cost and consumes one eighth of Steiner's maximum HP.",
+    equipmentNames: ["Blood Sword"],
+    apSourceIds: steinerActionApSources, detailSourceIds: steinerActionDetailSources,
+  },
+  {
+    abilityName: "Minus Strike", apToMaster: 35, mpCost: 8,
+    effect: "Deals damage equal to Steiner's maximum HP minus his current HP.",
+    equipmentNames: ["Iron Sword", "Excalibur II", "Rubber Helm"],
+    apSourceIds: steinerActionApSources, detailSourceIds: steinerActionDetailSources,
+  },
+  {
+    abilityName: "Iai Strike", apToMaster: 40, mpCost: 16,
+    effect: "Attempts to inflict KO on one target with 30% base accuracy.",
+    equipmentNames: ["Rune Blade"],
+    apSourceIds: steinerActionApSources, detailSourceIds: steinerActionDetailSources,
+  },
+  {
+    abilityName: "Power Break", apToMaster: 40, mpCost: 8,
+    effect: "Attempts to reduce one enemy's Strength by 25% with 50% base accuracy; the effect can stack.",
+    equipmentNames: ["Diamond Sword"],
+    apSourceIds: steinerActionApSources, detailSourceIds: steinerActionDetailSources,
+  },
+  {
+    abilityName: "Armor Break", apToMaster: 30, mpCost: 4,
+    effect: "Attempts to halve one enemy's Defense with 50% base accuracy; the effect can stack.",
+    equipmentNames: ["Mythril Sword"],
+    apSourceIds: steinerActionApSources, detailSourceIds: steinerActionDetailSources,
+  },
+  {
+    abilityName: "Mental Break", apToMaster: 45, mpCost: 8,
+    effect: "Attempts to halve one enemy's Magic Defense with 50% base accuracy; the effect can stack.",
+    equipmentNames: ["Ice Brand", "Gold Helm"],
+    apSourceIds: steinerActionApSources, detailSourceIds: steinerActionDetailSources,
+  },
+  {
+    abilityName: "Magic Break", apToMaster: 25, mpCost: 4,
+    effect: "Attempts to reduce one enemy's Magic by 25% with 50% base accuracy; the effect can stack.",
+    equipmentNames: ["Flame Saber"],
+    apSourceIds: steinerActionApSources, detailSourceIds: steinerActionDetailSources,
+  },
+  {
+    abilityName: "Charge!", apToMaster: 30, mpCost: 10,
+    effect: "Makes all party members in critical HP use a standard physical attack.",
+    equipmentNames: ["Coral Sword", "Aegis Gloves"],
+    apSourceIds: steinerActionApSources, detailSourceIds: steinerActionDetailSources,
+  },
+  {
+    abilityName: "Thunder Slash", apToMaster: 30, mpCost: 24,
+    effect: "Intended to deal heavy Thunder-elemental damage to one enemy.",
+    equipmentNames: ["Defender", "Ragnarok"],
+    apSourceIds: steinerActionApSources, detailSourceIds: steinerActionDetailSources,
+    researchNote: "GameFAQs reports a PlayStation Thunder Slash bug that usually causes a miss and deals 19% of the target's maximum HP. Release-specific behavior has not been verified.",
+  },
+  {
+    abilityName: "Stock Break", apToMaster: 35, mpCost: 26,
+    effect: "Deals 1.5× weapon damage to all enemies and takes the equipped weapon's element.",
+    equipmentNames: ["Ultima Sword", "Excalibur II"],
+    apSourceIds: [...steinerActionApSources, "gamefaqs-steiner-abilities-9401"], detailSourceIds: steinerActionDetailSources,
+    researchNote: "RPGClassics and icksmehl list 35 AP; Red_Scarlet's Japanese-to-English translation lists 25. RPGClassics calls the attack non-elemental, while GameFAQs says it takes the equipped weapon's element. The tracker follows the matching AP tables and GameFAQs's detailed mechanic pending direct verification.",
+  },
+  {
+    abilityName: "Climhazzard", apToMaster: 70, mpCost: 32,
+    effect: "Deals 2× weapon power as magical non-elemental damage to all enemies; Shell and Mini halve the damage.",
+    equipmentNames: ["Excalibur", "Excalibur II"],
+    apSourceIds: steinerActionApSources, detailSourceIds: steinerActionDetailSources,
+  },
+  {
+    abilityName: "Shock", apToMaster: 60, mpCost: 46,
+    effect: "Deals extreme physical damage to one enemy using the equipped weapon's element.",
+    equipmentNames: ["Ragnarok"],
+    apSourceIds: steinerActionApSources, detailSourceIds: steinerActionDetailSources,
+    researchNote: "RPGClassics and Red_Scarlet's Japanese-to-English translation list a 46 MP cost; the current English GameFAQs ability table lists 32 MP. The tracker follows the two matching PlayStation ability tables pending direct verification.",
+  },
+];
+
 const viviActionApSources = ["rpgclassics-abilities", "icksmehl-ffix-action-abilities"];
 const viviActionDetailSources = ["gamefaqs-abilities-71891", "rpgclassics-abilities", "jegged-abilities-blk-mag"];
 
@@ -761,6 +842,7 @@ const actionAbilityTables = [
   { character: "Dagger", rows: daggerActionAbilityRows },
   { character: "Eiko", rows: eikoActionAbilityRows },
   { character: "Vivi", rows: viviActionAbilityRows },
+  { character: "Steiner", rows: steinerActionAbilityRows },
 ];
 
 export const actionAbilityMastery: ActionAbilityMastery[] = actionAbilityTables.flatMap(({ character, rows }) =>

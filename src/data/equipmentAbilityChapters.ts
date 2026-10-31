@@ -1024,5 +1024,35 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-3.aerial-exploration",
     "disc-4.return-to-gaia",
     "disc-4.memoria"
+  ],
+  "game-item.aegis-gloves": [
+    "disc-4.return-to-gaia"
+  ],
+  "game-item.blood-sword": [
+    "disc-2.treno",
+    "disc-4.memoria"
+  ],
+  "game-item.excalibur": [
+    "disc-4.return-to-gaia"
+  ],
+  "game-item.excalibur-ii": [
+    "disc-4.memoria"
+  ],
+  "game-item.gold-helm": [
+    "disc-2.cleyra",
+    "disc-3.card-tournament",
+    "disc-4.return-to-gaia"
+  ],
+  "game-item.mythril-sword": [
+    "disc-1.burmecia",
+    "disc-2.treno",
+    "disc-3.on-the-high-seas"
+  ],
+  "game-item.ragnarok": [
+    "disc-3.aerial-exploration"
+  ],
+  "game-item.ultima-sword": [
+    "disc-4.return-to-gaia",
+    "disc-4.memoria"
   ]
 };
