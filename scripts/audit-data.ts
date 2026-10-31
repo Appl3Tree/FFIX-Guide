@@ -2476,6 +2476,7 @@ const moisLetterObjective = objectivesById.get("disc-1.ice-cavern.mois-letter");
 const moisLetterCutoff = gameRouteCutoffs.find((cutoff) => cutoff.id === "cutoff.dali-cargo-ship.mois-letter");
 const moisLetterReturnEdge = gameRouteEdgesById.get("return.dali-to-ice-cavern");
 const moisLetterDiscIVSource = "gamefaqs-moogle-faq-23306";
+const moisLetterDiscIVChainSources = ["flactem-mognet", "gamerguides-mognet-central"];
 const moisLetterRecoverySources = ["cour89-ice-cavern", "game8-mognet-letter-list", "jinsoku-mognet-letter-list"];
 const moisLetterReturnSources = [
   "gamefaqs-ice-cavern-71891",
@@ -2492,11 +2493,13 @@ if (
   !moisLetterWarning?.deadline?.includes("before boarding the Cargo Ship from Dali") ||
   !moisLetterWarning.recovery?.includes("Cour89 independently says") ||
   !moisLetterWarning.recovery.includes("Game8 and Jinsoku") ||
-  !moisLetterWarning.consequence?.includes("That later chain does not establish whether the original Gumo letter can be recovered there") ||
-  !moisLetterWarning.nextAvailability?.includes("is a different Mognet step") ||
-  !moisLetterWarning.recovery.includes("it does not say the original Gumo letter can be recovered there") ||
-  !moisLetterWarning.note?.includes("whether it can recover this letter is unknown") ||
+  !moisLetterWarning.consequence?.includes("These sources do not establish whether the original Gumo letter can be recovered during the later encounter") ||
+  !moisLetterWarning.consequence.includes("Gamer Guides says earlier-disc letters have no bearing on the Disc IV repair quest") ||
+  !moisLetterWarning.nextAvailability?.includes("none confirms recovery of the original Gumo letter") ||
+  !moisLetterWarning.recovery.includes("These sources do not say the original Gumo letter can be recovered during that encounter") ||
+  !moisLetterWarning.note?.includes("without resolving whether the original letter can be recovered") ||
   !moisLetterWarning.sourceIds.includes(moisLetterDiscIVSource) ||
+  moisLetterDiscIVChainSources.some((sourceId) => !moisLetterWarning.sourceIds.includes(sourceId)) ||
   !moisLetterObjective?.sourceIds.includes(moisLetterDiscIVSource) ||
   moisLetterWarning.consequence.includes("later Mois visits do not provide this letter") ||
   moisLetterWarning.consequence.includes("available only during the Disc I route") ||
