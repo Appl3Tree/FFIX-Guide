@@ -1864,6 +1864,30 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
       ability.equipment.some(({ item }) => item.name.toLowerCase().includes(normalizedAbilityQuery)))
     : abilityReferenceIndex;
   const catalogEquipmentNames = new Set(gameItems.map((item) => item.name));
+  const nextAbilitySources = useMemo(() => {
+    const itemByName = new globalThis.Map(gameItems.map((item) => [item.name, item] as const));
+    const suggestions: Array<{
+      entry: (typeof actionAbilityMastery)[number];
+      itemName: string;
+      chapterId: string;
+      chapterIndex: number;
+    }> = [];
+    for (const entry of actionAbilityMastery) {
+      if (profile.marks[entry.id]?.complete === true) continue;
+      const routes = entry.equipmentNames.flatMap((itemName) => {
+        const item = itemByName.get(itemName);
+        if (!item) return [];
+        return (equipmentAbilityChapterIds[item.id] ?? []).flatMap((chapterId) => {
+          const chapterIndex = guideChapterSequence.indexOf(chapterId);
+          if (chapterIndex < 0 || (currentGuideIndex >= 0 && chapterIndex < currentGuideIndex)) return [];
+          return [{ entry, itemName, chapterId, chapterIndex }];
+        });
+      }).sort((left, right) => left.chapterIndex - right.chapterIndex || left.itemName.localeCompare(right.itemName));
+      const earliestRoute = routes[0];
+      if (earliestRoute) suggestions.push(earliestRoute);
+    }
+    return suggestions.sort((left, right) => left.chapterIndex - right.chapterIndex || left.entry.apToMaster - right.entry.apToMaster || left.entry.character.localeCompare(right.entry.character)).slice(0, 5);
+  }, [currentGuideIndex, profile.marks]);
 
   return (
     <>
@@ -2022,6 +2046,22 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
         <p className="equipment-ability-index-note equipment-ability-timeline-note">{profile.currentAreaId
           ? `Learning chapters are labeled against ${guideAreas.find((area) => area.id === profile.currentAreaId)?.title ?? "the current area"} in guide order.`
           : "Set a current-area marker from Overview or Route Map to compare learning chapters with your guide progress."} These labels describe chapter order only; they do not confirm item ownership, branching access, or current in-game availability.</p>
+        <section className="ability-next-sources" aria-labelledby="ability-next-sources-heading">
+          <div className="ability-next-sources-heading"><span className="eyebrow">UNLEARNED ACTION ABILITIES · PARTIAL ROUTE DATA</span><h3 id="ability-next-sources-heading">Next listed learning chapters</h3></div>
+          <p>Ordered by the first indexed learning-equipment chapter at or after the current guide marker. Suggestions do not account for party access, item ownership, AP already earned, optional branches, or release differences.</p>
+          {nextAbilitySources.length > 0 ? <ol className="ability-next-source-list">
+            {nextAbilitySources.map(({ entry, itemName, chapterId }) => {
+              const chapter = guideAreas.find((area) => area.id === chapterId);
+              return chapter ? <li key={entry.id}>
+                <strong>{entry.character} · {entry.abilityName}</strong>
+                <span>{entry.apToMaster} AP · {itemName}</span>
+                <button type="button" className="inline-link" onClick={() => onOpenChapter(chapter.id)}>{chapter.title}</button>
+              </li> : null;
+            })}
+          </ol> : <p>{currentGuideIndex < 0
+            ? "No unlearned action ability has an indexed learning chapter in the current data."
+            : "No unlearned action ability has an indexed learning chapter at or after this guide marker."} Earlier listed equipment may still be usable if you already have it.</p>}
+        </section>
         <div className="equipment-ability-index-list">
           {filteredEquipmentAbilityIndex.map((ability) => {
             const masteryEntries = [...ability.mastery, ...ability.actionMastery];

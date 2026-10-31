@@ -705,6 +705,16 @@ h1, h2, p { margin-top: 0; }
 .equipment-ability-sources a { display: inline-flex; align-items: center; gap: 3px; color: #637a6d; font-size: 8px; line-height: 1.45; text-decoration: none; }
 .equipment-ability-sources a:hover, .equipment-ability-sources a:focus-visible { color: #3f6459; text-decoration: underline; }
 .equipment-ability-index-note { margin: 12px 0 0; color: #788178; font-size: 9px; line-height: 1.6; }
+.ability-next-sources { margin: 14px 0; padding: 10px 0; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+.ability-next-sources-heading { display: flex; flex-direction: column; gap: 3px; }
+.ability-next-sources-heading .eyebrow { color: #819083; font-size: 8px; }
+.ability-next-sources-heading h3 { margin: 0; color: #45554b; font: 500 16px var(--serif); }
+.ability-next-sources > p { max-width: 800px; margin: 5px 0 9px; color: #788178; font-size: 8px; line-height: 1.55; }
+.ability-next-source-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; margin: 0; padding: 0; list-style: none; }
+.ability-next-source-list li { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 7px 8px; border-left: 2px solid #b9c4b7; background: #f6f6f0; }
+.ability-next-source-list strong { color: #4c5c51; font-size: 8px; line-height: 1.35; }
+.ability-next-source-list span { color: #7b8379; font-size: 7px; line-height: 1.4; }
+.ability-next-source-list .inline-link { font-size: 8px; text-align: left; }
 .equipment-ability-action-detail { padding: 7px 5px 0; color: #59665e; font-size: 9px; line-height: 1.55; }
 .equipment-ability-action-detail p { margin: 5px 0; }
 .equipment-ability-action-detail strong { color: #52645a; font-weight: 650; }
@@ -949,6 +959,7 @@ h1, h2, p { margin-top: 0; }
   .achievement-source-row > a { grid-column: 3; grid-row: 1; }
   .enemy-reference-toolbar { grid-template-columns: minmax(0, 1fr); }
   .equipment-ability-index-list { grid-template-columns: minmax(0, 1fr); }
+  .ability-next-source-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .blue-magic-index-list { grid-template-columns: minmax(0, 1fr); }
   .blue-magic-teacher-heading { align-items: flex-start; }
   .enemy-record-summary { grid-template-columns: 26px minmax(0, 1fr) 18px; gap: 7px; }
