@@ -1799,9 +1799,18 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
     const index = guideChapterSequence.indexOf(chapterId);
     if (index < 0) return "Guide position not mapped";
     if (currentGuideIndex < 0) return "Set current area to compare";
-    if (index < currentGuideIndex) return "Before current marker";
-    if (index === currentGuideIndex) return "Current marker";
-    return "After current marker";
+    if (chapterId === profile.currentAreaId) return "Current marker";
+    if (modeledRouteDistances.has(chapterId)) return "Linked in modeled route";
+    if (index < currentGuideIndex) return "Before marker · return link not mapped";
+    return "After marker · route link not mapped";
+  };
+  const routePositionLabel = (chapterId: string, chapterIndex: number, routeDistance: number | null) => {
+    if (currentGuideIndex < 0) return "Guide-order listing";
+    if (chapterId === profile.currentAreaId) return "Current area";
+    if (routeDistance !== null) return "Linked from current area in route map";
+    return chapterIndex > currentGuideIndex
+      ? "Later in guide order · route link not mapped"
+      : "Earlier chapter · return link not mapped";
   };
   const encounterKindCounts = enemyEncounters.reduce((counts, encounter) => ({ ...counts, [encounter.kind]: counts[encounter.kind] + 1 }), { fixed: 0, boss: 0, "random-pool": 0 });
   const filteredEnemies = enemyRecords.filter((enemy) => {
@@ -1918,7 +1927,18 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
       ability.equipment.some(({ item }) => item.name.toLowerCase().includes(normalizedAbilityQuery)))
     : abilityReferenceIndex;
   const catalogEquipmentNames = new Set(gameItems.map((item) => item.name));
-  const nextAbilitySources = useMemo(() => {
+  const nextLearningRoutes = useMemo(() => {
+    type LearningRouteSuggestion = {
+      entryId: string;
+      character: string;
+      abilityName: string;
+      learningKind: "Action ability" | "Quina Blue Magic";
+      chapterId: string;
+      chapterIndex: number;
+      routeDistance: number | null;
+      learningDetail: string;
+      sourceSummary: string;
+    };
     const itemByName = new globalThis.Map(gameItems.map((item) => [item.name, item] as const));
     const pathsByItemId = new globalThis.Map<string, typeof itemAcquisitionPaths>();
     for (const path of itemAcquisitionPaths) {
@@ -1926,42 +1946,74 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
       paths.push(path);
       pathsByItemId.set(path.itemId, paths);
     }
-    const suggestions: Array<{
-      entry: (typeof actionAbilityMastery)[number];
-      itemName: string;
-      chapterId: string;
-      chapterIndex: number;
-      routeDistance: number | null;
-      acquisitionSummary: string;
-    }> = [];
+    const suggestions: LearningRouteSuggestion[] = [];
+    const compareRoutes = (left: LearningRouteSuggestion, right: LearningRouteSuggestion) =>
+      (left.routeDistance ?? Number.MAX_SAFE_INTEGER) - (right.routeDistance ?? Number.MAX_SAFE_INTEGER)
+      || left.chapterIndex - right.chapterIndex
+      || left.abilityName.localeCompare(right.abilityName)
+      || left.learningDetail.localeCompare(right.learningDetail);
+    const isRelevantChapter = (chapterId: string, chapterIndex: number) =>
+      chapterIndex >= 0 && !(currentGuideIndex >= 0 && chapterIndex < currentGuideIndex && !modeledRouteDistances.has(chapterId));
+
     for (const entry of actionAbilityMastery) {
       if (profile.marks[entry.id]?.complete === true) continue;
-      const routes = entry.equipmentNames.flatMap((itemName) => {
+      const routes: LearningRouteSuggestion[] = [];
+      for (const itemName of entry.equipmentNames) {
         const item = itemByName.get(itemName);
-        if (!item) return [];
-        return (equipmentAbilityChapterIds[item.id] ?? []).flatMap((chapterId) => {
+        if (!item) continue;
+        for (const chapterId of equipmentAbilityChapterIds[item.id] ?? []) {
           const chapterIndex = guideChapterSequence.indexOf(chapterId);
+          if (!isRelevantChapter(chapterId, chapterIndex)) continue;
           const routeDistance = modeledRouteDistances.get(chapterId) ?? null;
-          if (chapterIndex < 0 || (currentGuideIndex >= 0 && chapterIndex < currentGuideIndex && routeDistance === null)) return [];
           const sourcePaths = (pathsByItemId.get(item.id) ?? []).filter((path) => path.chapterId === chapterId);
-          const acquisitionSummary = [...new Set(sourcePaths.map((path) =>
+          const sourceSummary = [...new Set(sourcePaths.map((path) =>
             `${acquisitionMethodLabels[path.method] ?? path.method} · ${acquisitionAvailabilityLabels[path.availability] ?? path.availability}`,
           ))].slice(0, 3).join("; ") || "Acquisition details not indexed";
-          return [{ entry, itemName, chapterId, chapterIndex, routeDistance, acquisitionSummary }];
-        });
-      }).sort((left, right) =>
-        (left.routeDistance ?? Number.MAX_SAFE_INTEGER) - (right.routeDistance ?? Number.MAX_SAFE_INTEGER)
-        || left.chapterIndex - right.chapterIndex
-        || left.itemName.localeCompare(right.itemName),
-      );
+          routes.push({
+            entryId: entry.id,
+            character: entry.character,
+            abilityName: entry.abilityName,
+            learningKind: "Action ability",
+            chapterId,
+            chapterIndex,
+            routeDistance,
+            learningDetail: `${entry.apToMaster} AP · ${itemName}`,
+            sourceSummary,
+          });
+        }
+      }
+      routes.sort(compareRoutes);
       const earliestRoute = routes[0];
       if (earliestRoute) suggestions.push(earliestRoute);
     }
+
+    for (const entry of blueMagicMastery) {
+      if (profile.marks[entry.id]?.complete === true) continue;
+      const routes: LearningRouteSuggestion[] = [];
+      for (const teacher of entry.teachers) {
+        const chapterIndex = guideChapterSequence.indexOf(teacher.chapterId);
+        if (!isRelevantChapter(teacher.chapterId, chapterIndex)) continue;
+        routes.push({
+          entryId: entry.id,
+          character: entry.character,
+          abilityName: entry.abilityName,
+          learningKind: "Quina Blue Magic",
+          chapterId: teacher.chapterId,
+          chapterIndex,
+          routeDistance: modeledRouteDistances.get(teacher.chapterId) ?? null,
+          learningDetail: `Eat at ≤25% HP · ${teacher.enemyName}`,
+          sourceSummary: "Enemy teacher · successful Eat required",
+        });
+      }
+      routes.sort(compareRoutes);
+      const earliestRoute = routes[0];
+      if (earliestRoute) suggestions.push(earliestRoute);
+    }
+
     return suggestions.sort((left, right) =>
-      (left.routeDistance ?? Number.MAX_SAFE_INTEGER) - (right.routeDistance ?? Number.MAX_SAFE_INTEGER)
-      || left.chapterIndex - right.chapterIndex
-      || left.entry.apToMaster - right.entry.apToMaster
-      || left.entry.character.localeCompare(right.entry.character),
+      compareRoutes(left, right)
+      || left.learningKind.localeCompare(right.learningKind)
+      || left.character.localeCompare(right.character),
     ).slice(0, 5);
   }, [currentGuideIndex, modeledRouteDistances, profile.marks]);
 
@@ -2120,34 +2172,27 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
           <input value={abilityQuery} onChange={(event) => setAbilityQuery(event.target.value)} placeholder="Search ability, character, or equipment" />
         </label>
         <p className="equipment-ability-index-note equipment-ability-timeline-note">{profile.currentAreaId
-          ? `Learning chapters are labeled against ${guideAreas.find((area) => area.id === profile.currentAreaId)?.title ?? "the current area"} in guide order.`
-          : "Set a current-area marker from Overview or Route Map to compare learning chapters with your guide progress."} These labels describe chapter order only; they do not confirm item ownership, branching access, or current in-game availability.</p>
+          ? `Learning chapters are compared with ${guideAreas.find((area) => area.id === profile.currentAreaId)?.title ?? "the current area"} using the partial route map and guide order.`
+          : "Set a current-area marker from Overview or Route Map to compare learning chapters with your guide progress."} A route-linked label means a directed route exists in the modeled graph; guide-order labels alone do not establish game access. None of these labels confirms item ownership or release-specific availability.</p>
         <section className="ability-next-sources" aria-labelledby="ability-next-sources-heading">
-          <div className="ability-next-sources-heading"><span className="eyebrow">UNLEARNED ACTION ABILITIES · PARTIAL ROUTE DATA</span><h3 id="ability-next-sources-heading">Next equipment learning routes</h3></div>
-          <p>Ordered by links from the current-area marker in the modeled route map, then by guide order when a route link is not mapped. Acquisition labels come from the item paths. They do not establish ownership, party access, exact shop stock, or behavior on a particular release.</p>
-          {nextAbilitySources.length > 0 ? <ol className="ability-next-source-list">
-            {nextAbilitySources.map(({ entry, itemName, chapterId, chapterIndex, routeDistance, acquisitionSummary }) => {
+          <div className="ability-next-sources-heading"><span className="eyebrow">UNLEARNED CHARACTER ABILITIES · PARTIAL ROUTE DATA</span><h3 id="ability-next-sources-heading">Next learning routes</h3></div>
+          <p>Suggestions cover equipment-learned action abilities and Quina's listed Blue Magic teachers. They rank links from the current-area marker in the modeled route map, then use guide order when a link is not mapped. Acquisition labels reflect the item paths; party access, exact shop stock, inventory, and release behavior still require separate checking.</p>
+          {nextLearningRoutes.length > 0 ? <ol className="ability-next-source-list">
+            {nextLearningRoutes.map(({ entryId, character, abilityName, learningKind, chapterId, chapterIndex, routeDistance, learningDetail, sourceSummary }) => {
               const chapter = guideAreas.find((area) => area.id === chapterId);
-              const routePosition = currentGuideIndex < 0
-                ? "Guide-order listing"
-                : chapterId === profile.currentAreaId
-                  ? "Current area"
-                  : routeDistance !== null
-                    ? "Linked from current area in route map"
-                    : chapterIndex > currentGuideIndex
-                      ? "Later in guide order · route link not mapped"
-                      : "Earlier chapter · return link not mapped";
-              return chapter ? <li key={entry.id}>
-                <strong>{entry.character} · {entry.abilityName}</strong>
-                <span>{entry.apToMaster} AP · {itemName}</span>
+              const routePosition = routePositionLabel(chapterId, chapterIndex, routeDistance);
+              return chapter ? <li key={entryId}>
+                <strong>{character} · {abilityName}</strong>
+                <span className="ability-source-kind">{learningKind}</span>
+                <span>{learningDetail}</span>
                 <span className="ability-source-position">{routePosition}</span>
-                <span className="ability-source-acquisition">{acquisitionSummary}</span>
+                <span className="ability-source-acquisition">{sourceSummary}</span>
                 <button type="button" className="inline-link" onClick={() => onOpenChapter(chapter.id)}>{chapter.title}</button>
               </li> : null;
             })}
           </ol> : <p>{currentGuideIndex < 0
-            ? "No unlearned action ability has an indexed learning chapter in the current data."
-            : "No unlearned action ability has an indexed learning chapter at or after this guide marker."} Earlier listed equipment may still be usable if you already have it.</p>}
+            ? "No unlearned action ability or Blue Magic teacher has a route indexed in the current data."
+            : "No unlearned action ability or Blue Magic teacher is linked from this marker or later in guide order."} Earlier items or encounters may still be usable if you already have access to them.</p>}
         </section>
         <div className="equipment-ability-index-list">
           {filteredEquipmentAbilityIndex.map((ability) => {
