@@ -830,6 +830,9 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-3.on-the-high-seas",
     "disc-4.return-to-gaia"
   ],
+  "game-item.thief-hat": [
+    "disc-4.return-to-gaia"
+  ],
   "game-item.the-ogre": [
     "disc-1.lindblum",
     "disc-2.pinnacle-rocks",

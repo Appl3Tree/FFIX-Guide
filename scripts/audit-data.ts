@@ -7,7 +7,7 @@ import { findObjectiveDependencyCycles } from "../src/domain/progression.ts";
 import { chocoboBeachLocations, chocoboBeachObjectiveId, chocoboBeachObjectiveIds } from "../src/data/chocobo.ts";
 import { equipmentAbilityClaims, gameItems, itemAcquisitionPaths, itemCatalogCoverage, sourceInventoryTargets } from "../src/data/items.ts";
 import { equipmentAbilityChapterIds } from "../src/data/equipmentAbilityChapters.ts";
-import { supportAbilityMastery } from "../src/data/abilityMastery.ts";
+import { actionAbilityMastery, supportAbilityMastery } from "../src/data/abilityMastery.ts";
 import { characterCommandReference } from "../src/data/characterCommands.ts";
 import { synthesisRecipes } from "../src/data/synthesis.ts";
 import { walkthroughChapters } from "../src/data/walkthrough.ts";
@@ -35,6 +35,8 @@ checkUnique("source inventory target", sourceInventoryTargets.map((target) => ta
 checkUnique("equipment ability claim", equipmentAbilityClaims.map((claim) => claim.id));
 checkUnique("support ability mastery", supportAbilityMastery.map((entry) => entry.id));
 checkUnique("character/support ability pair", supportAbilityMastery.map((entry) => `${entry.character}:${entry.abilityName}`));
+checkUnique("action ability mastery", actionAbilityMastery.map((entry) => entry.id));
+checkUnique("character/action ability pair", actionAbilityMastery.map((entry) => `${entry.character}:${entry.abilityName}`));
 checkUnique("character command reference", characterCommandReference.map((entry) => entry.id));
 checkUnique("character command owner", characterCommandReference.map((entry) => entry.character));
 checkUnique("Steam achievement", steamAchievements.map((achievement) => achievement.id));
@@ -129,6 +131,33 @@ for (const entry of supportAbilityMastery) {
   if (!entry.id.startsWith("support-mastery.") || objectiveIds.has(entry.id) || entry.id.length > 180) {
     errors.push(`Support mastery progress ID ${entry.id} must use its reserved, collision-free namespace.`);
   }
+}
+const expectedZidaneActionAbilities = new Map([
+  ["Flee", [40, null]], ["Detect", [40, null]], ["What's That?!", [40, 2]],
+  ["Soul Blade", [35, 6]], ["Annoy", [50, 4]], ["Sacrifice", [55, 32]],
+  ["Lucky Seven", [85, 6]], ["Thievery", [100, 8]],
+]);
+for (const entry of actionAbilityMastery) {
+  if (entry.character !== "Zidane" || !Number.isInteger(entry.apToMaster) || entry.apToMaster <= 0 ||
+      (entry.mpCost !== null && (!Number.isInteger(entry.mpCost) || entry.mpCost < 0))) {
+    errors.push(`Action mastery ${entry.id} must have a valid character, AP, and MP cost.`);
+  }
+  if (!entry.apSourceIds.length || entry.apSourceIds.some((sourceId) => !sourceIds.has(sourceId)) ||
+      !entry.detailSourceIds.length || entry.detailSourceIds.some((sourceId) => !sourceIds.has(sourceId)) ||
+      entry.equipmentNames.length === 0) {
+    errors.push(`Action mastery ${entry.id} must link AP, detail, and equipment sources.`);
+  }
+  const expected = expectedZidaneActionAbilities.get(entry.abilityName);
+  if (!expected || expected[0] !== entry.apToMaster || expected[1] !== entry.mpCost) {
+    errors.push(`Action mastery ${entry.abilityName} must match its reviewed Zidane AP/MP reference values.`);
+  }
+  if (!entry.id.startsWith("action-mastery.zidane.") || objectiveIds.has(entry.id) || entry.id.length > 180) {
+    errors.push(`Action mastery progress ID ${entry.id} must use its reserved, collision-free namespace.`);
+  }
+}
+if (actionAbilityMastery.length !== expectedZidaneActionAbilities.size ||
+    [...expectedZidaneActionAbilities.keys()].some((name) => !actionAbilityMastery.some((entry) => entry.abilityName === name))) {
+  errors.push("Zidane action mastery must include all eight source-listed Skill abilities.");
 }
 const gameItemIds = new Set(gameItems.map((item) => item.id));
 const synthesisRecipeIds = new Set(synthesisRecipes.map((recipe) => recipe.id));
@@ -12217,6 +12246,7 @@ console.log(`Route cutoffs: ${gameRouteCutoffs.length} windows link ${linkedRout
 console.log(`Optional route connectivity: ${optionalRouteBranchesWithRejoin}/${optionalRouteBranches.length} branch edges reach their launch chapter or a forward required-story chapter.`);
 console.log(`Items: ${gameItems.length} partial item record(s), ${itemAcquisitionPaths.length} source-linked acquisition path(s) across ${itemCatalogCoverage.chapterIds.length} chapter slices; ${synthesisRecipes.length} synthesis recipe(s); ${sourceInventoryTargets.length} source inventory target(s), ${equipmentAbilityClaims.length} partial ability claim(s).`);
 console.log(`Support mastery: ${supportAbilityMastery.length} character-specific entries across ${new Set(supportAbilityMastery.map((entry) => entry.abilityName)).size} abilities.`);
+console.log(`Action mastery: ${actionAbilityMastery.length} Zidane Skill entries across ${new Set(actionAbilityMastery.map((entry) => entry.abilityName)).size} abilities.`);
 console.log(`Cleyra shops: ${cleyraShopPaths.length} priced stock path(s) for ${cleyraProductIds.length} unique products; ${cleyraProductsWithLaterPaths.length} have a later acquisition path.`);
 console.log(`Enemy reference: ${enemyRecords.length} partial record(s) across ${enemyCatalogCoverage.chapterIds.length} chapter slice(s), with ${enemyEncounters.length} encounter group(s).`);
 for (const warning of warnings) console.warn(`WARN: ${warning}`);

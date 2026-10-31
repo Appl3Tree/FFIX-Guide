@@ -703,6 +703,10 @@ h1, h2, p { margin-top: 0; }
 .equipment-ability-sources a { display: inline-flex; align-items: center; gap: 3px; color: #637a6d; font-size: 8px; line-height: 1.45; text-decoration: none; }
 .equipment-ability-sources a:hover, .equipment-ability-sources a:focus-visible { color: #3f6459; text-decoration: underline; }
 .equipment-ability-index-note { margin: 12px 0 0; color: #788178; font-size: 9px; line-height: 1.6; }
+.equipment-ability-action-detail { padding: 7px 5px 0; color: #59665e; font-size: 9px; line-height: 1.55; }
+.equipment-ability-action-detail p { margin: 5px 0; }
+.equipment-ability-action-detail strong { color: #52645a; font-weight: 650; }
+.equipment-ability-action-detail .equipment-ability-research-note { padding: 7px 8px; color: #796044; border-left: 2px solid #c4a16c; background: #faf6ec; }
 .character-command-index { margin: 4px 0 34px; padding-top: 18px; border-top: 1px solid var(--hairline); }
 .character-command-index-heading h2 { margin: 6px 0 5px; color: #36433e; font: 500 23px var(--serif); }
 .character-command-index-heading p { max-width: 760px; margin: 0; color: #676f69; font-size: 10px; line-height: 1.65; }

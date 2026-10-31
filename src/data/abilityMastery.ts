@@ -190,3 +190,99 @@ export const supportAbilityMastery: SupportAbilityMastery[] = characterSupportTa
     sourceIds: [sourceId],
   })),
 );
+
+export type ActionAbilityMastery = {
+  id: string;
+  character: string;
+  abilityName: string;
+  apToMaster: number;
+  mpCost: number | null;
+  effect: string;
+  equipmentNames: string[];
+  apSourceIds: string[];
+  detailSourceIds: string[];
+  researchNote?: string;
+};
+
+const zidaneActionAbilityRows: Omit<ActionAbilityMastery, "id" | "character">[] = [
+  {
+    abilityName: "Flee",
+    apToMaster: 40,
+    mpCost: null,
+    effect: "Escapes from battle and costs a small amount of Gil; it succeeds unless the battle cannot be escaped.",
+    equipmentNames: ["Dagger", "Mage Masher", "Zorlin Shape", "Ultima Weapon", "Germinas Boots"],
+    apSourceIds: ["piggyback-ffix-sample-pages", "rpgclassics-abilities"],
+    detailSourceIds: ["gamefaqs-abilities-71891", "rpgclassics-abilities"],
+  },
+  {
+    abilityName: "Detect",
+    apToMaster: 40,
+    mpCost: null,
+    effect: "Shows the enemy's remaining stealable items.",
+    equipmentNames: ["Mage Masher", "Orichalcon"],
+    apSourceIds: ["piggyback-ffix-sample-pages", "rpgclassics-abilities"],
+    detailSourceIds: ["gamefaqs-abilities-71891", "rpgclassics-abilities"],
+  },
+  {
+    abilityName: "What's That?!",
+    apToMaster: 40,
+    mpCost: 2,
+    effect: "On success, gives the party a back attack against the enemy party.",
+    equipmentNames: ["Butterfly Sword"],
+    apSourceIds: ["piggyback-ffix-sample-pages", "rpgclassics-abilities"],
+    detailSourceIds: ["gamefaqs-abilities-71891", "rpgclassics-abilities"],
+  },
+  {
+    abilityName: "Soul Blade",
+    apToMaster: 35,
+    mpCost: 6,
+    effect: "Attempts to apply the equipped thief sword's Add Status effect to one enemy with perfect accuracy; it fails against immune targets and while Zidane has a dagger equipped.",
+    equipmentNames: ["The Ogre"],
+    apSourceIds: ["piggyback-ffix-sample-pages", "rpgclassics-abilities"],
+    detailSourceIds: ["gamefaqs-abilities-71891", "rpgclassics-abilities"],
+  },
+  {
+    abilityName: "Annoy",
+    apToMaster: 50,
+    mpCost: 4,
+    effect: "Attempts to inflict Trouble on one enemy.",
+    equipmentNames: ["Gladius", "Sargatanas"],
+    apSourceIds: ["piggyback-ffix-sample-pages", "rpgclassics-abilities"],
+    detailSourceIds: ["rpgclassics-abilities", "cavesofnarshe-ff9-thief-skills", "gamefaqs-abilities-71891"],
+    researchNote: "MP cost differs by source: RPGClassics and Caves of Narshe list 4 MP; GameFAQs lists 6 MP. This reference shows 4 MP, pending direct game verification.",
+  },
+  {
+    abilityName: "Sacrifice",
+    apToMaster: 55,
+    mpCost: 32,
+    effect: "Knocks Zidane out to restore HP and MP to the other party members.",
+    equipmentNames: ["Exploda", "Masamune"],
+    apSourceIds: ["piggyback-ffix-sample-pages", "rpgclassics-abilities"],
+    detailSourceIds: ["gamefaqs-abilities-71891", "rpgclassics-abilities"],
+  },
+  {
+    abilityName: "Lucky Seven",
+    apToMaster: 85,
+    mpCost: 6,
+    effect: "When Zidane's HP ends in 7, deals a randomly selected 7, 77, 777, or 7,777 damage to one enemy.",
+    equipmentNames: ["Gladius", "Exploda", "Rune Tooth", "The Tower", "Thief Hat"],
+    apSourceIds: ["piggyback-ffix-sample-pages", "rpgclassics-abilities", "almar-ffix-abilities"],
+    detailSourceIds: ["gamefaqs-abilities-71891", "rpgclassics-abilities"],
+    researchNote: "AP differs by source: Piggyback's official guide sample and RPGClassics list 85 AP; Almar's Guide lists 55 AP. This reference shows 85 AP, pending direct game verification.",
+  },
+  {
+    abilityName: "Thievery",
+    apToMaster: 100,
+    mpCost: 8,
+    effect: "Deals 1 physical damage per successful Steal across the save file, including steals made as Marcus, Blank, or Cinna; damage caps at 9,999.",
+    equipmentNames: ["Angel Bless", "The Tower"],
+    apSourceIds: ["piggyback-ffix-sample-pages", "rpgclassics-abilities"],
+    detailSourceIds: ["gamefaqs-abilities-71891", "rpgclassics-abilities"],
+  },
+];
+
+export const actionAbilityMastery: ActionAbilityMastery[] = zidaneActionAbilityRows.map((entry) => ({
+  ...entry,
+  id: `action-mastery.zidane.${entry.abilityName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`,
+  character: "Zidane",
+}));

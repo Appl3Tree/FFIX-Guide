@@ -16241,6 +16241,7 @@ export const equipmentAbilityClaims: EquipmentAbilityClaim[] = [
   { id: "item-ability.desert-boots.scan", itemId: "game-item.desert-boots", abilityName: "Scan", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891"] },
   { id: "item-ability.germinas-boots.alert", itemId: "game-item.germinas-boots", abilityName: "Alert", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891"] },
   { id: "item-ability.germinas-boots.flee", itemId: "game-item.germinas-boots", abilityName: "Flee", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891"] },
+  { id: "item-ability.thief-hat.lucky-seven", itemId: "game-item.thief-hat", abilityName: "Lucky Seven", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "piggyback-ffix-sample-pages"] },
   { id: "item-ability.germinas-boots.hp-10-percent", itemId: "game-item.germinas-boots", abilityName: "HP+10%", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891"] },
   { id: "item-ability.phoenix-pinion.phoenix", itemId: "game-item.phoenix-pinion", abilityName: "Phoenix", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "cavesofnarshe-ff9-items"] },
   { id: "item-ability.steepled-hat.protect", itemId: "game-item.steepled-hat", abilityName: "Protect", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891"] },

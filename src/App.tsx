@@ -21,7 +21,7 @@ import {
   X,
 } from "lucide-react";
 import { androidAchievements, iosAchievements, ps4Trophies, steamAchievements, xboxAchievements, type AchievementRecord } from "./data/achievements";
-import { supportAbilityMastery } from "./data/abilityMastery";
+import { actionAbilityMastery, supportAbilityMastery } from "./data/abilityMastery";
 import { characterCommandReference } from "./data/characterCommands";
 import { equipmentAbilityChapterIds } from "./data/equipmentAbilityChapters";
 import {
@@ -1806,14 +1806,26 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
     const references = new globalThis.Map(equipmentAbilityIndex.map((ability) => [ability.name, {
       ...ability,
       mastery: [] as typeof supportAbilityMastery,
+      actionMastery: [] as typeof actionAbilityMastery,
     }] as const));
     for (const mastery of supportAbilityMastery) {
       const ability = references.get(mastery.abilityName) ?? {
         name: mastery.abilityName,
         equipment: [] as typeof equipmentAbilityIndex[number]["equipment"],
         mastery: [] as typeof supportAbilityMastery,
+        actionMastery: [] as typeof actionAbilityMastery,
       };
       ability.mastery.push(mastery);
+      references.set(mastery.abilityName, ability);
+    }
+    for (const mastery of actionAbilityMastery) {
+      const ability = references.get(mastery.abilityName) ?? {
+        name: mastery.abilityName,
+        equipment: [] as typeof equipmentAbilityIndex[number]["equipment"],
+        mastery: [] as typeof supportAbilityMastery,
+        actionMastery: [] as typeof actionAbilityMastery,
+      };
+      ability.actionMastery.push(mastery);
       references.set(mastery.abilityName, ability);
     }
     return [...references.values()].sort((left, right) => left.name.localeCompare(right.name));
@@ -1822,6 +1834,7 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
   const filteredEquipmentAbilityIndex = normalizedAbilityQuery
     ? abilityReferenceIndex.filter((ability) => ability.name.toLowerCase().includes(normalizedAbilityQuery) ||
       ability.mastery.some(({ character }) => character.toLowerCase().includes(normalizedAbilityQuery)) ||
+      ability.actionMastery.some(({ character }) => character.toLowerCase().includes(normalizedAbilityQuery)) ||
       ability.equipment.some(({ item }) => item.name.toLowerCase().includes(normalizedAbilityQuery)))
     : abilityReferenceIndex;
 
@@ -1972,7 +1985,7 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
         <div className="equipment-ability-index-heading">
           <div className="eyebrow">CHARACTER MASTERY · EQUIPMENT SOURCES · PARTIAL COVERAGE</div>
           <h2 id="equipment-ability-index-heading">Ability reference</h2>
-          <p>{abilityReferenceIndex.length} ability names, including {supportAbilityMastery.length} character-specific support mastery entries across {new Set(supportAbilityMastery.map((entry) => entry.abilityName)).size} support abilities. Learned marks save to the active profile. The current item catalog records {equipmentAbilityClaims.length} partial equipment ability claims across {new Set(equipmentAbilityClaims.map((claim) => claim.itemId)).size} items.</p>
+          <p>{abilityReferenceIndex.length} ability names, including {supportAbilityMastery.length} support mastery entries and {actionAbilityMastery.length} Zidane action mastery entries. Learned marks save to the active profile. The current item catalog records {equipmentAbilityClaims.length} partial equipment ability claims across {new Set(equipmentAbilityClaims.map((claim) => claim.itemId)).size} items.</p>
         </div>
         <label className="equipment-ability-search">
           <Search size={15} aria-hidden="true" />
@@ -1981,10 +1994,14 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
         </label>
         <div className="equipment-ability-index-list">
           {filteredEquipmentAbilityIndex.map((ability) => {
-            const learnedCount = ability.mastery.filter((entry) => profile.marks[entry.id]?.complete === true).length;
+            const masteryEntries = [...ability.mastery, ...ability.actionMastery];
+            const learnedCount = masteryEntries.filter((entry) => profile.marks[entry.id]?.complete === true).length;
+            const indexedEquipmentNames = new Set(ability.equipment.map(({ item }) => item.name));
+            const actionEquipmentWithoutItemRecord = [...new Set(ability.actionMastery.flatMap((entry) => entry.equipmentNames))]
+              .filter((name) => !indexedEquipmentNames.has(name));
             return <details className="equipment-ability-entry" key={ability.name}>
             <summary>
-              <span className="equipment-ability-name"><strong>{ability.name}</strong><small>{ability.mastery.length > 0 ? `${ability.mastery.length} character${ability.mastery.length === 1 ? "" : "s"} · ${learnedCount}/${ability.mastery.length} learned · ` : ""}{ability.equipment.length > 0 ? `${ability.equipment.length} equipment ${ability.equipment.length === 1 ? "source" : "sources"}` : "no equipment source recorded"}</small></span>
+              <span className="equipment-ability-name"><strong>{ability.name}</strong><small>{masteryEntries.length > 0 ? `${masteryEntries.length} mastery record${masteryEntries.length === 1 ? "" : "s"} · ${learnedCount}/${masteryEntries.length} learned · ` : ""}{ability.equipment.length > 0 ? `${ability.equipment.length} equipment ${ability.equipment.length === 1 ? "source" : "sources"}` : "no equipment source recorded"}</small></span>
               <ChevronDown className="enemy-record-chevron" size={16} aria-hidden="true" />
             </summary>
             {ability.mastery.length > 0 && <section className="equipment-ability-mastery" aria-label={`${ability.name} character mastery requirements`}>
@@ -2015,6 +2032,40 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
                 })}</tbody>
               </table>
             </section>}
+            {ability.actionMastery.length > 0 && <section className="equipment-ability-mastery" aria-label={`${ability.name} action mastery requirements`}>
+              <div className="equipment-ability-subheading">
+                <h3>Action mastery</h3>
+                {[...new Set(ability.actionMastery.flatMap((entry) => [...entry.apSourceIds, ...entry.detailSourceIds]))].map((sourceId) => {
+                  const source = sources.find((entry) => entry.id === sourceId);
+                  return source ? <a key={sourceId} href={source.url} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={10} aria-hidden="true" /></a> : null;
+                })}
+              </div>
+              <table className="equipment-ability-mastery-table">
+                <caption className="sr-only">AP, MP cost, and learned state for {ability.name}</caption>
+                <thead><tr><th scope="col">Character</th><th scope="col">AP to master</th><th scope="col">MP cost</th><th scope="col">Progress</th></tr></thead>
+                <tbody>{ability.actionMastery.map((entry) => {
+                  const learned = profile.marks[entry.id]?.complete === true;
+                  return <tr key={entry.id}>
+                    <th scope="row">{entry.character}</th>
+                    <td>{entry.apToMaster}</td>
+                    <td>{entry.mpCost ?? "None"}</td>
+                    <td><button
+                      type="button"
+                      className={`ability-learning-toggle ${learned ? "is-learned" : ""}`}
+                      aria-pressed={learned}
+                      aria-label={`Mark ${ability.name} as ${learned ? "not learned" : "learned"} for ${entry.character}`}
+                      onClick={() => onToggleObjective(entry.id)}
+                    >{learned ? "Learned" : "Mark learned"}</button></td>
+                  </tr>;
+                })}</tbody>
+              </table>
+              {ability.actionMastery.map((entry) => <div className="equipment-ability-action-detail" key={`${entry.id}.detail`}>
+                <p>{entry.effect}</p>
+                <p><strong>Listed learning equipment:</strong> {entry.equipmentNames.join(", ")}</p>
+                {entry.researchNote && <p className="equipment-ability-research-note">{entry.researchNote}</p>}
+              </div>)}
+              {actionEquipmentWithoutItemRecord.length > 0 && <p className="equipment-ability-index-note">Not yet linked to item records: {actionEquipmentWithoutItemRecord.join(", ")}.</p>}
+            </section>}
             {ability.equipment.length > 0 ? <ul className="equipment-ability-items">
               {ability.equipment.map(({ item, sourceIds, chapterIds }) => <li className="equipment-ability-item" key={item.id}>
                 <strong>{item.name}</strong>
@@ -2037,7 +2088,7 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
           })}
           {filteredEquipmentAbilityIndex.length === 0 && <p className="empty-state">No ability, character, or equipment name matches that search.</p>}
         </div>
-        <p className="equipment-ability-index-note">Support ability Magic Stone and AP values are transcribed from GameFAQs’ original PlayStation character tables. Learned marks are saved per profile and are player-reported; owning or equipping gear does not mark mastery. Tracking currently covers the 63 support abilities listed here. Equipment sources, current/later availability, recommended next abilities, and release-specific behavior remain incomplete.</p>
+        <p className="equipment-ability-index-note">Support ability Magic Stone and AP values are transcribed from GameFAQs’ original PlayStation character tables. The eight Zidane Skill abilities have AP, MP, effect, and equipment references; conflicting Lucky Seven AP and Annoy MP values remain visible. Learned marks are saved per profile and are player-reported; owning or equipping gear does not mark mastery. Other characters’ action abilities, equipment availability by route state, recommended next abilities, the full equipment catalog, and release-specific behavior remain incomplete.</p>
       </section>
       <section className="character-command-index" aria-labelledby="character-command-index-heading">
         <div className="character-command-index-heading">
