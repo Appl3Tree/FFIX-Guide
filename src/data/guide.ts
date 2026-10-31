@@ -2052,6 +2052,14 @@ export const sources = [
     notes: "Freya's Dragon reference lists AP, MP, effects, and learning equipment. It agrees with RPGClassics and icksmehl on the reviewed AP values, but lists Trident for Six Dragons while GameFAQs, RPGClassics, and icksmehl list Heavy Lance. DrSlice separately lists lower AP for Reis's Wind (25 vs. 40) and White Draw (65 vs. 90). These source differences remain visible; direct game and release verification is open.",
   },
   {
+    id: "jegged-abilities-flair",
+    title: "Final Fantasy IX Abilities: Flair",
+    publisher: "Jegged",
+    url: "https://jegged.com/Games/Final-Fantasy-IX/Abilities/Flair.html",
+    accessed: "2026-10-30",
+    notes: "Amarant's Flair reference lists AP, MP, effects, and learning equipment for all eight skills. Its 40-AP Spare Change value conflicts with the 90 AP listed by RPGClassics and icksmehl; this source-specific difference remains visible pending direct gameplay and release verification.",
+  },
+  {
     id: "gamefaqs-characters-71891",
     title: "Characters — FFIX character and support ability tables",
     publisher: "GameFAQs",

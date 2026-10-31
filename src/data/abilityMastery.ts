@@ -897,6 +897,61 @@ const viviActionAbilityRows: Omit<ActionAbilityMastery, "id" | "character">[] = 
   },
 ];
 
+const amarantActionApSources = ["rpgclassics-abilities", "icksmehl-ffix-action-abilities", "jegged-abilities-flair"];
+const amarantActionDetailSources = ["gamefaqs-abilities-71891", "rpgclassics-abilities", "icksmehl-ffix-action-abilities", "jegged-abilities-flair"];
+
+const amarantActionAbilityRows: Omit<ActionAbilityMastery, "id" | "character">[] = [
+  {
+    abilityName: "Aura", apToMaster: 25, mpCost: 12,
+    effect: "Applies Regen and Auto-Life to one party member.",
+    equipmentNames: ["Scissor Fangs", "Duel Claws"],
+    apSourceIds: amarantActionApSources, detailSourceIds: amarantActionDetailSources,
+  },
+  {
+    abilityName: "Chakra", apToMaster: 30, mpCost: 4,
+    effect: "Restores 20% each of one party member's HP and MP; Power Up doubles both amounts.",
+    equipmentNames: ["Cat's Claws", "Leather Plate"],
+    apSourceIds: amarantActionApSources, detailSourceIds: amarantActionDetailSources,
+  },
+  {
+    abilityName: "Countdown", apToMaster: 40, mpCost: 16,
+    effect: "Attempts to inflict Doom on one enemy with 50% base accuracy.",
+    equipmentNames: ["Kaiser Knuckles"],
+    apSourceIds: amarantActionApSources, detailSourceIds: amarantActionDetailSources,
+  },
+  {
+    abilityName: "Curse", apToMaster: 20, mpCost: 12,
+    effect: "Makes one enemy weak to a random element; it can be used repeatedly.",
+    equipmentNames: ["Mythril Claws", "Kaiser Knuckles"],
+    apSourceIds: amarantActionApSources, detailSourceIds: amarantActionDetailSources,
+  },
+  {
+    abilityName: "Demi Shock", apToMaster: 50, mpCost: 20,
+    effect: "Damages one enemy for 20% of its maximum HP; it fails against bosses.",
+    equipmentNames: ["Rune Claws", "Avenger"],
+    apSourceIds: amarantActionApSources, detailSourceIds: amarantActionDetailSources,
+  },
+  {
+    abilityName: "No Mercy", apToMaster: 25, mpCost: 12,
+    effect: "Inflicts 1.5× normal weapon damage in the element of Amarant's equipped weapon.",
+    equipmentNames: ["Dragon's Claws", "Duel Claws"],
+    apSourceIds: amarantActionApSources, detailSourceIds: amarantActionDetailSources,
+  },
+  {
+    abilityName: "Revive", apToMaster: 35, mpCost: 20,
+    effect: "Revives one target from KO status.",
+    equipmentNames: ["Tiger Fangs", "Rune Claws", "Rebirth Ring"],
+    apSourceIds: amarantActionApSources, detailSourceIds: amarantActionDetailSources,
+  },
+  {
+    abilityName: "Spare Change", apToMaster: 90, mpCost: null,
+    effect: "Throws Gil at one enemy; the damage and Gil spent depend on Amarant's level and Spirit.",
+    equipmentNames: ["Poison Knuckles", "Rune Claws"],
+    apSourceIds: amarantActionApSources, detailSourceIds: amarantActionDetailSources,
+    researchNote: "RPGClassics and icksmehl list 90 AP; Jegged lists 40 AP. The tracker follows the matching 90-AP tables and retains Jegged's conflicting value pending direct verification.",
+  },
+];
+
 const actionAbilityTables = [
   { character: "Zidane", rows: zidaneActionAbilityRows },
   { character: "Dagger", rows: daggerActionAbilityRows },
@@ -904,6 +959,7 @@ const actionAbilityTables = [
   { character: "Vivi", rows: viviActionAbilityRows },
   { character: "Steiner", rows: steinerActionAbilityRows },
   { character: "Freya", rows: freyaActionAbilityRows },
+  { character: "Amarant", rows: amarantActionAbilityRows },
 ];
 
 export const actionAbilityMastery: ActionAbilityMastery[] = actionAbilityTables.flatMap(({ character, rows }) =>

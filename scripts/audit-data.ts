@@ -170,6 +170,9 @@ const expectedActionAbilityValues = new Map([
   ["Freya:Lancer", [20, 10]], ["Freya:Reis's Wind", [40, 12]], ["Freya:Dragon Breath", [205, 78]],
   ["Freya:White Draw", [90, 36]], ["Freya:Luna", [30, 12]], ["Freya:Six Dragons", [25, 28]],
   ["Freya:Cherry Blossom", [40, 46]], ["Freya:Dragon's Crest", [45, 16]],
+  ["Amarant:Aura", [25, 12]], ["Amarant:Chakra", [30, 4]], ["Amarant:Countdown", [40, 16]],
+  ["Amarant:Curse", [20, 12]], ["Amarant:Demi Shock", [50, 20]], ["Amarant:No Mercy", [25, 12]],
+  ["Amarant:Revive", [35, 20]], ["Amarant:Spare Change", [90, null]],
 ]);
 const expectedDaggerLearningEquipment = new Map([
   ["Shiva", ["Opal"]], ["Ifrit", ["Topaz"]], ["Ramuh", ["Peridot"]], ["Atomos", ["Amethyst"]],
@@ -239,6 +242,12 @@ const expectedFreyaLearningEquipment = new Map([
   ["Cherry Blossom", ["Obelisk", "Kain's Lance"]],
   ["Dragon's Crest", ["Holy Lance", "Kain's Lance"]],
 ]);
+const expectedAmarantLearningEquipment = new Map([
+  ["Aura", ["Scissor Fangs", "Duel Claws"]], ["Chakra", ["Cat's Claws", "Leather Plate"]],
+  ["Countdown", ["Kaiser Knuckles"]], ["Curse", ["Mythril Claws", "Kaiser Knuckles"]],
+  ["Demi Shock", ["Rune Claws", "Avenger"]], ["No Mercy", ["Dragon's Claws", "Duel Claws"]],
+  ["Revive", ["Tiger Fangs", "Rune Claws", "Rebirth Ring"]], ["Spare Change", ["Poison Knuckles", "Rune Claws"]],
+]);
 const expectedBlueMagicMpCosts = new Map([
   ["Goblin Punch", 4], ["LV5 Death", 20], ["LV4 Holy", 22], ["LV3 Def-less", 12],
   ["Doom", 12], ["Roulette", 18], ["Aqua Breath", 14], ["Mighty Guard", 64],
@@ -286,13 +295,18 @@ for (const entry of actionAbilityMastery) {
       JSON.stringify([...entry.equipmentNames].sort()) !== JSON.stringify([...expectedFreyaEquipment].sort()))) {
     errors.push(`Freya action mastery ${entry.abilityName} must retain its reviewed learning-equipment sources.`);
   }
+  const expectedAmarantEquipment = entry.character === "Amarant" ? expectedAmarantLearningEquipment.get(entry.abilityName) : undefined;
+  if (entry.character === "Amarant" && (!expectedAmarantEquipment ||
+      JSON.stringify([...entry.equipmentNames].sort()) !== JSON.stringify([...expectedAmarantEquipment].sort()))) {
+    errors.push(`Amarant action mastery ${entry.abilityName} must retain its reviewed learning-equipment sources.`);
+  }
   if (!entry.id.startsWith(`action-mastery.${entry.character.toLowerCase()}.`) || objectiveIds.has(entry.id) || entry.id.length > 180) {
     errors.push(`Action mastery progress ID ${entry.id} must use its reserved, collision-free namespace.`);
   }
 }
 if (actionAbilityMastery.length !== expectedActionAbilityValues.size ||
     [...expectedActionAbilityValues.keys()].some((key) => !actionAbilityMastery.some((entry) => `${entry.character}:${entry.abilityName}` === key))) {
-  errors.push("Action mastery must include eight Zidane Skill abilities, 24 each for Dagger, Eiko, and Vivi, 12 Steiner Sword Arts, and eight Freya Dragon abilities.");
+  errors.push("Action mastery must include eight Zidane Skill abilities, 24 each for Dagger, Eiko, and Vivi, 12 Steiner Sword Arts, and eight Dragon, Flair, and other character action abilities as modeled.");
 }
 for (const entry of blueMagicMastery) {
   if (entry.character !== "Quina" || !Number.isInteger(entry.mpCost) || entry.mpCost < 0 || !entry.effect.trim() ||
@@ -315,7 +329,7 @@ if (blueMagicMastery.length !== expectedBlueMagicMpCosts.size ||
   errors.push("Quina's Blue Magic tracker must include all 24 spells with their reviewed MP costs.");
 }
 const gameItemIds = new Set(gameItems.map((item) => item.id));
-for (const entry of actionAbilityMastery.filter((mastery) => ["Dagger", "Eiko", "Vivi", "Steiner", "Freya"].includes(mastery.character))) {
+for (const entry of actionAbilityMastery.filter((mastery) => ["Dagger", "Eiko", "Vivi", "Steiner", "Freya", "Amarant"].includes(mastery.character))) {
   for (const equipmentName of entry.equipmentNames) {
     const item = gameItems.find((candidate) => candidate.name === equipmentName);
     if (!item || !equipmentAbilityClaims.some((claim) => claim.itemId === item.id && claim.abilityName === entry.abilityName)) {

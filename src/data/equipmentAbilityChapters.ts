@@ -1061,5 +1061,35 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
   "game-item.ultima-sword": [
     "disc-4.return-to-gaia",
     "disc-4.memoria"
+  ],
+  "game-item.cats-claws": [
+    "disc-2.return-to-madain-sari",
+    "disc-3.the-home-front",
+    "disc-3.card-tournament",
+    "disc-3.ipsens-castle"
+  ],
+  "game-item.leather-plate": [
+    "disc-1.village-of-dali",
+    "disc-1.lindblum",
+    "disc-2.treno",
+    "disc-2.return-to-lindblum",
+    "disc-2.outer-continent",
+    "disc-3.picking-up-the-trail"
+  ],
+  "game-item.kaiser-knuckles": [
+    "disc-3.on-the-high-seas",
+    "disc-3.portal-to-another-world",
+    "disc-4.return-to-gaia"
+  ],
+  "game-item.mythril-claws": [
+    "disc-3.forgotten-continent",
+    "disc-3.desert-palace",
+    "disc-3.ipsens-castle"
+  ],
+  "game-item.dragons-claws": [
+    "disc-3.on-the-high-seas"
+  ],
+  "game-item.rune-claws": [
+    "disc-4.memoria"
   ]
 };
