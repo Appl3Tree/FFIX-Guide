@@ -699,6 +699,8 @@ h1, h2, p { margin-top: 0; }
 .equipment-ability-chapters { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 8px; margin-top: 5px; }
 .equipment-ability-chapters > span { flex-basis: 100%; color: #828a81; font-size: 8px; }
 .equipment-ability-chapters .inline-link { font-size: 8px; }
+.equipment-ability-chapter-route { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.equipment-ability-chapter-route small { color: #8a9289; font-size: 7px; line-height: 1.35; }
 .equipment-ability-sources { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 5px; }
 .equipment-ability-sources a { display: inline-flex; align-items: center; gap: 3px; color: #637a6d; font-size: 8px; line-height: 1.45; text-decoration: none; }
 .equipment-ability-sources a:hover, .equipment-ability-sources a:focus-visible { color: #3f6459; text-decoration: underline; }

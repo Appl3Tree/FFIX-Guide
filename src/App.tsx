@@ -1740,6 +1740,15 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
   const [enemyQuery, setEnemyQuery] = useState("");
   const [abilityQuery, setAbilityQuery] = useState("");
   const [enemyKindFilter, setEnemyKindFilter] = useState<"all" | EnemyRecord["kind"]>("all");
+  const currentGuideIndex = guideChapterSequence.indexOf(profile.currentAreaId ?? "");
+  const learningChapterPosition = (chapterId: string) => {
+    const index = guideChapterSequence.indexOf(chapterId);
+    if (index < 0) return "Guide position not mapped";
+    if (currentGuideIndex < 0) return "Set current area to compare";
+    if (index < currentGuideIndex) return "Before current marker";
+    if (index === currentGuideIndex) return "Current marker";
+    return "After current marker";
+  };
   const encounterKindCounts = enemyEncounters.reduce((counts, encounter) => ({ ...counts, [encounter.kind]: counts[encounter.kind] + 1 }), { fixed: 0, boss: 0, "random-pool": 0 });
   const filteredEnemies = enemyRecords.filter((enemy) => {
     if (enemyKindFilter !== "all" && enemy.kind !== enemyKindFilter) return false;
@@ -2010,6 +2019,9 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
           <span className="sr-only">Search ability, character, or equipment</span>
           <input value={abilityQuery} onChange={(event) => setAbilityQuery(event.target.value)} placeholder="Search ability, character, or equipment" />
         </label>
+        <p className="equipment-ability-index-note equipment-ability-timeline-note">{profile.currentAreaId
+          ? `Learning chapters are labeled against ${guideAreas.find((area) => area.id === profile.currentAreaId)?.title ?? "the current area"} in guide order.`
+          : "Set a current-area marker from Overview or Route Map to compare learning chapters with your guide progress."} These labels describe chapter order only; they do not confirm item ownership, branching access, or current in-game availability.</p>
         <div className="equipment-ability-index-list">
           {filteredEquipmentAbilityIndex.map((ability) => {
             const masteryEntries = [...ability.mastery, ...ability.actionMastery];
@@ -2131,7 +2143,10 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
                   <span>Acquisition chapters</span>
                   {chapterIds.map((chapterId) => {
                     const chapter = guideAreas.find((area) => area.id === chapterId);
-                    return chapter ? <button type="button" className="inline-link" key={chapterId} onClick={() => onOpenChapter(chapter.id)}>{chapter.title}</button> : null;
+                    return chapter ? <div className="equipment-ability-chapter-route" key={chapterId}>
+                      <button type="button" className="inline-link" onClick={() => onOpenChapter(chapter.id)}>{chapter.title}</button>
+                      <small>{learningChapterPosition(chapterId)}</small>
+                    </div> : null;
                   })}
                 </div>}
                 <div className="equipment-ability-sources">
