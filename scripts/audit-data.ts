@@ -335,6 +335,10 @@ for (const entry of blueMagicMastery) {
     if (!areaIds.has(teacher.chapterId) || teacher.objectiveIds.some((objectiveId) => !objectiveIds.has(objectiveId))) {
       errors.push(`Quina Blue Magic ${entry.abilityName} teacher ${teacher.enemyName} must link to a guide chapter and valid route objectives.`);
     }
+    const teacherRecord = enemyRecords.find((enemy) => enemy.name === teacher.enemyName && enemy.chapterId === teacher.chapterId);
+    if (!teacherRecord?.blueMagic.some((skill) => skill.name === entry.abilityName && skill.command === "Eat")) {
+      errors.push(`Quina Blue Magic ${entry.abilityName} teacher ${teacher.enemyName} must match an Eat record in the bestiary.`);
+    }
   }
 }
 if (blueMagicMastery.length !== expectedBlueMagicMpCosts.size ||
@@ -347,6 +351,14 @@ for (const entry of actionAbilityMastery.filter((mastery) => ["Zidane", "Dagger"
     const item = gameItems.find((candidate) => candidate.name === equipmentName);
     if (!item || !equipmentAbilityClaims.some((claim) => claim.itemId === item.id && claim.abilityName === entry.abilityName)) {
       errors.push(`${entry.character} action mastery ${entry.abilityName} must link ${equipmentName} to an item ability claim.`);
+      continue;
+    }
+    if (!itemAcquisitionPaths.some((path) => path.itemId === item.id)) {
+      errors.push(`${entry.character} action mastery ${entry.abilityName} learning item ${equipmentName} must have a source-linked acquisition path.`);
+    }
+    const chapterIds = equipmentAbilityChapterIds[item.id] ?? [];
+    if (chapterIds.length === 0 || !itemAcquisitionPaths.some((path) => path.itemId === item.id && chapterIds.includes(path.chapterId))) {
+      errors.push(`${entry.character} action mastery ${entry.abilityName} learning item ${equipmentName} must link an acquisition chapter.`);
     }
   }
 }
