@@ -5945,6 +5945,7 @@ const glassArmletDrSliceTrenoDisc3Source = sources.find((source) => source.id ==
 const glassArmletNeoseekerLindblumSource = sources.find((source) => source.id === "neoseeker-lindblum-shops");
 const glassArmletNeoseekerTrenoSource = sources.find((source) => source.id === "neoseeker-treno-shops");
 const glassArmletCour89TrenoSource = sources.find((source) => source.id === "cour89-treno-shops");
+const glassArmletCour89LindblumSource = sources.find((source) => source.id === "cour89-lindblum-shops");
 if (
   !glassArmletAtadeoSource?.notes.includes("Disc III Alexandria and Treno equipment lists include Glass Armlet for 250 Gil") ||
   !glassArmletAtadeoSource.notes.includes("Lindblum Disc III list omits the armlet") ||
@@ -5983,7 +5984,8 @@ if (
   !gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("drslice-lindblum-disc3-armory") ||
   !gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("drslice-treno-disc3-armory") ||
   !gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("neoseeker-lindblum-shops") ||
-  !gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("neoseeker-treno-shops")
+  !gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("neoseeker-treno-shops") ||
+  !gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("cour89-lindblum-shops")
 ) {
   errors.push("The older _ATadeo_ walkthrough and DrSlice Alexandria table must support their dated Disc III seller listings, while NYUSUKE adds item/price-only Alexandria evidence without resolving the unverified city candidates.");
 }
@@ -6025,6 +6027,29 @@ if (
   !glassArmletDisc3TrenoStockStep?.detail?.includes("table-only counterevidence, so keep the Disc III candidate unverified")
 ) {
   errors.push("Cour89's Treno stock tables must remain linked to the Disc II purchase and the unverified Disc III menu-check objective.");
+}
+const glassArmletDisc3LindblumStockObjective = objectivesById.get("disc-3.aerial-exploration.glass-armlet-lindblum-stock-check");
+const glassArmletDisc3LindblumStockStep = glassArmletDisc3LindblumSection?.steps.find((step) => step.id === "aerial-plan-route");
+if (
+  !glassArmletCour89LindblumSource?.notes.includes("Glass Armlet for 250 Gil in both the Disc I and Disc II inventories") ||
+  !glassArmletCour89LindblumSource.notes.includes("omit it from the combined Disc III–IV inventory") ||
+  !glassArmletCour89LindblumSource.notes.includes("does not verify the live menu") ||
+  !glassArmletPreCleyraPath?.sourceIds.includes("cour89-lindblum-shops") ||
+  !glassArmletDisc2LindblumPath?.sourceIds.includes("cour89-lindblum-shops") ||
+  !objectives.find((objective) => objective.id === "disc-2.return-to-lindblum.arm-gear-stock")?.sourceIds.includes("cour89-lindblum-shops") ||
+  !objectives.find((objective) => objective.id === "disc-2.return-to-lindblum.cleyra-recovery-shops")?.sourceIds.includes("cour89-lindblum-shops") ||
+  !glassArmletDisc3LindblumCandidate?.sourceIds.includes("cour89-lindblum-shops") ||
+  glassArmletDisc3LindblumCandidate?.availability !== "window-unverified" ||
+  !glassArmletDisc3LindblumCandidate?.walkthroughObjectiveIds?.includes("disc-3.aerial-exploration.glass-armlet-lindblum-stock-check") ||
+  !glassArmletDisc3LindblumCandidate?.conditions.includes("Cour89's current Lindblum table lists the 250-Gil armlet in both Disc I and Disc II but omits it from the combined Disc III–IV table") ||
+  !glassArmletDisc3LindblumStockObjective?.sourceIds.includes("cour89-lindblum-shops") ||
+  !glassArmletDisc3LindblumStockObjective?.chapterIds.includes("disc-3.aerial-exploration") ||
+  !glassArmletDisc3LindblumSection?.sourceIds.includes("cour89-lindblum-shops") ||
+  !glassArmletDisc3LindblumStockStep?.objectiveIds?.includes("disc-3.aerial-exploration.glass-armlet-lindblum-stock-check") ||
+  !glassArmletDisc3LindblumStockStep?.detail?.includes("Cour89's current Japanese Lindblum table lists the 250-Gil armlet in Disc I and Disc II") ||
+  !glassArmletDisc3LindblumStockStep?.detail?.includes("table-only counterevidence, so keep the Disc III candidate unverified")
+) {
+  errors.push("Cour89's Lindblum stock tables must remain linked to the earlier sales and unverified Disc III menu-check objective.");
 }
 const linenCuirassDisc2Candidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.linen-cuirass-disc-ii-candidate");
 const linenCuirassRecoveryObjective = objectivesById.get("disc-2.return-to-lindblum.cleyra-recovery-shops");

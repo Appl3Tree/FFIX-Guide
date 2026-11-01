@@ -2654,7 +2654,7 @@ test("Dragoos' pre-Cleyra stock paths link to the post-Festival purchase checkpo
   assert.ok(javelinDragonKillerClaim?.sourceIds.includes("gamefaqs-abilities-71891"));
 });
 
-test("Atla, Treno, Black Mage Village, and Esto Gaza shop paths link to their walkthrough stock checks", () => {
+test("Atla, Treno, Lindblum, Black Mage Village, and Esto Gaza shop paths link to their walkthrough stock checks", () => {
   const expected = [
     ["item-path.disc-1.burmecia.magus-hat-atla-shop", "game-item.magus-hat", "disc-1.burmecia", "mogshop", "burmecia.atla-mogshop", 400, "disc-1.burmecia.atla-mogshop-stock", "burmecia-atla-vault-mognet"],
     ["item-path.disc-1.burmecia.headgear-atla-mogshop", "game-item.headgear", "disc-1.burmecia", "mogshop", "burmecia.atla-mogshop", 330, "disc-1.burmecia.atla-mogshop-stock", "burmecia-atla-vault-mognet"],
@@ -2709,6 +2709,7 @@ test("Atla, Treno, Black Mage Village, and Esto Gaza shop paths link to their wa
   const neoseekerTrenoShops = sources.find((source) => source.id === "neoseeker-treno-shops");
   const neoseekerLindblumShops = sources.find((source) => source.id === "neoseeker-lindblum-shops");
   const cour89TrenoShops = sources.find((source) => source.id === "cour89-treno-shops");
+  const cour89LindblumShops = sources.find((source) => source.id === "cour89-lindblum-shops");
   assert.ok(trenoGlassArmletPath?.sourceIds.includes("drslice-treno-armory"));
   assert.ok(trenoGlassArmletCandidate?.sourceIds.includes("drslice-treno-armory"));
   assert.ok(trenoGlassArmletPath?.sourceIds.includes("neoseeker-treno-shops"));
@@ -2737,10 +2738,16 @@ test("Atla, Treno, Black Mage Village, and Esto Gaza shop paths link to their wa
   assert.equal(lindblumGlassArmletCandidate?.availability, "window-unverified");
   assert.ok(lindblumGlassArmletCandidate?.sourceIds.includes("drslice-lindblum-disc3-armory"));
   assert.ok(lindblumGlassArmletCandidate?.sourceIds.includes("neoseeker-lindblum-shops"));
+  assert.ok(lindblumGlassArmletCandidate?.sourceIds.includes("cour89-lindblum-shops"));
+  assert.ok(lindblumGlassArmletCandidate?.walkthroughObjectiveIds?.includes("disc-3.aerial-exploration.glass-armlet-lindblum-stock-check"));
   assert.match(lindblumGlassArmletCandidate?.conditions ?? "", /DrSlice's Disc III Dragoos's Armory table also omits it/);
   assert.match(lindblumGlassArmletCandidate?.conditions ?? "", /Neoseeker's search-indexed Lindblum page/);
+  assert.match(lindblumGlassArmletCandidate?.conditions ?? "", /Cour89's current Lindblum table lists the 250-Gil armlet in both Disc I and Disc II but omits it from the combined Disc III–IV table/);
+  assert.match(lindblumGlassArmletCandidate?.conditions ?? "", /does not establish release-specific inventory or live stock/);
   assert.match(neoseekerLindblumShops?.notes ?? "", /lists Glass Armlet.*Disc II.*omits it from the Disc III–IV/);
   assert.match(neoseekerLindblumShops?.notes ?? "", /returned 403/);
+  assert.match(cour89LindblumShops?.notes ?? "", /Glass Armlet for 250 Gil in both the Disc I and Disc II inventories.*omit it from the combined Disc III–IV inventory/);
+  assert.match(cour89LindblumShops?.notes ?? "", /does not verify the live menu/);
   assert.ok(trenoGlassArmletCandidate?.sourceIds.includes("drslice-treno-disc3-armory"));
   assert.match(trenoGlassArmletCandidate?.conditions ?? "", /DrSlice's Disc III Knight's Residence Armory list also omits it/);
   assert.ok(drsliceAlexandriaArmory?.url.includes("/shop/36"));
@@ -2756,11 +2763,14 @@ test("Atla, Treno, Black Mage Village, and Esto Gaza shop paths link to their wa
   assert.ok(gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("neoseeker-treno-shops"));
   assert.ok(gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("cour89-treno-shops"));
   assert.ok(gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("neoseeker-lindblum-shops"));
+  assert.ok(gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("cour89-lindblum-shops"));
   assert.match(getStep("disc-2.treno", "treno-mogrich-letter")?.detail ?? "", /DrSlice independently lists it in the Treno Armory and labels the location Treno \(Disk 2\)/);
   assert.match(getStep("disc-2.treno", "treno-mogrich-letter")?.detail ?? "", /Cour89's Japanese table likewise lists the 250-Gil Disc II purchase/);
   assert.match(getStep("disc-2.treno", "treno-mogrich-letter")?.detail ?? "", /distinct from the unresolved later Treno listing/);
   assert.match(getStep("disc-3.card-tournament", "card-tournament-queen-stella")?.detail ?? "", /DrSlice's Disc III Knight's Residence Armory omit the armlet/);
   assert.match(getStep("disc-3.aerial-exploration", "aerial-plan-route")?.detail ?? "", /DrSlice's Disc III Dragoos's Armory table also omits it/);
+  assert.match(getStep("disc-3.aerial-exploration", "aerial-plan-route")?.detail ?? "", /Cour89's current Japanese Lindblum table lists the 250-Gil armlet in Disc I and Disc II/);
+  assert.ok(getStep("disc-3.aerial-exploration", "aerial-plan-route")?.objectiveIds?.includes("disc-3.aerial-exploration.glass-armlet-lindblum-stock-check"));
   assert.match(getStep("disc-3.card-tournament", "card-tournament-queen-stella")?.detail ?? "", /Neoseeker's indexed Treno page.*table-only counterevidence/);
   assert.match(getStep("disc-3.card-tournament", "card-tournament-queen-stella")?.detail ?? "", /Cour89's Japanese shop table also lists the 250-Gil Disc II sale/);
   assert.ok(getStep("disc-3.card-tournament", "card-tournament-queen-stella")?.objectiveIds?.includes("disc-3.card-tournament.glass-armlet-treno-stock-check"));
@@ -2771,7 +2781,14 @@ test("Atla, Treno, Black Mage Village, and Esto Gaza shop paths link to their wa
   assert.ok(disc3GlassArmletObjective?.sourceIds.includes("cour89-treno-shops"));
   assert.ok(disc3GlassArmletObjective?.chapterIds.includes("disc-3.card-tournament"));
   assert.ok(objectives.find((objective) => objective.id === "disc-2.return-to-lindblum.arm-gear-stock")?.sourceIds.includes("neoseeker-lindblum-shops"));
+  assert.ok(objectives.find((objective) => objective.id === "disc-2.return-to-lindblum.arm-gear-stock")?.sourceIds.includes("cour89-lindblum-shops"));
   assert.match(getStep("disc-2.magdalene-forest", "black-mage-village-shop-check")?.detail ?? "", /Alexandria remains a later seller/);
+  const disc3LindblumGlassArmletObjective = objectives.find((objective) => objective.id === "disc-3.aerial-exploration.glass-armlet-lindblum-stock-check");
+  assert.ok(disc3LindblumGlassArmletObjective?.sourceIds.includes("cour89-lindblum-shops"));
+  assert.ok(disc3LindblumGlassArmletObjective?.chapterIds.includes("disc-3.aerial-exploration"));
+  assert.ok(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.lindblum.glass-armlet-shop")?.sourceIds.includes("cour89-lindblum-shops"));
+  assert.ok(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.glass-armlet-shop")?.sourceIds.includes("cour89-lindblum-shops"));
+  assert.match(getStep("disc-2.return-to-lindblum", "return-lindblum-shop-preparation")?.detail ?? "", /Cour89's current table likewise lists it for 250 Gil in Disc I and Disc II/);
 });
 
 test("post-Cleyra Linen Cuirass stock preserves the Lindblum source conflict", () => {
