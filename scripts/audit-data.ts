@@ -5918,6 +5918,7 @@ const linenCuirassDisc2Candidate = itemAcquisitionPaths.find((path) => path.id =
 const linenCuirassRecoveryObjective = objectivesById.get("disc-2.return-to-lindblum.cleyra-recovery-shops");
 const linenCuirassRecoverySection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.return-to-lindblum")?.sections.find((section) => section.id === "return-lindblum-business-district");
 const linenCuirassRecoveryStep = linenCuirassRecoverySection?.steps.find((step) => step.id === "return-lindblum-shop-preparation");
+const multinaRacketDisc2RecoveryPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.cleyra-recovery.multina-racket");
 if (
   !linenCuirassDisc2Candidate ||
   linenCuirassDisc2Candidate.availability !== "window-unverified" ||
@@ -5949,6 +5950,25 @@ if (
   !linenCuirassRecoveryObjective?.sourceIds.includes("neoseeker-lindblum-shops")
 ) {
   errors.push("The post-Cleyra Linen Cuirass candidate must preserve the positive GameFAQs listing against source-table omissions, link Caves of Narshe's Atla/Treno counterexamples, and leave the Lindblum shop window unresolved.");
+}
+if (
+  !multinaRacketDisc2RecoveryPath ||
+  multinaRacketDisc2RecoveryPath.availability !== "window-unverified" ||
+  multinaRacketDisc2RecoveryPath.cost?.amount !== 750 ||
+  !multinaRacketDisc2RecoveryPath.conditions.includes("GameFAQs Shops and RPGClassics list Multina Racket for 750 Gil, while Caves of Narshe's Disc II Lindblum listing gives 760 Gil") ||
+  !multinaRacketDisc2RecoveryPath.sourceIds.includes("rpgclassics-shops") ||
+  !multinaRacketDisc2RecoveryPath.sourceIds.includes("cavesofnarshe-ff9-disc-2-map") ||
+  !gameItems.find((item) => item.id === "game-item.multina-racket")?.sourceIds.includes("cavesofnarshe-ff9-disc-2-map") ||
+  !gameItems.find((item) => item.id === "game-item.multina-racket")?.sourceIds.includes("rpgclassics-shops") ||
+  !linenCuirassRecoveryObjective?.sourceIds.includes("rpgclassics-shops") ||
+  !linenCuirassRecoveryObjective?.sourceIds.includes("cavesofnarshe-ff9-disc-2-map") ||
+  !linenCuirassRecoverySection?.sourceIds.includes("rpgclassics-shops") ||
+  !linenCuirassRecoverySection?.sourceIds.includes("cavesofnarshe-ff9-disc-2-map") ||
+  !linenCuirassRecoveryStep?.detail?.includes("GameFAQs Shops and RPGClassics list Multina Racket for 750 Gil, while Caves of Narshe's Disc II Lindblum entry lists 760 Gil") ||
+  !sources.find((source) => source.id === "cavesofnarshe-ff9-disc-2-map")?.notes.includes("Its Lindblum listings price Multina Racket at 760 Gil, versus 750 Gil in GameFAQs Shops and RPGClassics Shops") ||
+  !sources.find((source) => source.id === "rpgclassics-shops")?.notes.includes("post-attack Disc II Lindblum Dragoos table lists Multina Racket for 750 Gil, matching GameFAQs Shops but differing from Caves of Narshe's 760-Gil Lindblum listing")
+) {
+  errors.push("The post-Cleyra Multina Racket path must retain the GameFAQs 750-Gil price while linking RPGClassics and Caves of Narshe's 760-Gil counterevidence.");
 }
 const leatherWristPreCleyraPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.lindblum.leather-wrist-shop");
 const leatherWristTrenoPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.treno.leather-wrist-shop");

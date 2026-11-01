@@ -4423,9 +4423,11 @@ const cleyraLaterRecoveryPaths: ItemAcquisitionPath[] = [
     shopId,
     shopName,
     cost: { currency: "gil" as const, amount: price },
-    conditions: `GameFAQs' PlayStation route directs the party to updated Lindblum shops after Cleyra, and its Disc II shop table lists ${itemName} for ${price.toLocaleString("en-US")} Gil. This recovers the item type, not the original Cleyra copy; newer-release stock has not been independently verified.`,
+    conditions: `GameFAQs' PlayStation route directs the party to updated Lindblum shops after Cleyra, and its Disc II shop table lists ${itemName} for ${price.toLocaleString("en-US")} Gil. This recovers the item type, not the original Cleyra copy; newer-release stock has not been independently verified.${slug === "multina-racket" ? " GameFAQs Shops and RPGClassics list Multina Racket for 750 Gil, while Caves of Narshe's Disc II Lindblum listing gives 760 Gil. This path uses the GameFAQs price and preserves the published price conflict; check the displayed price." : ""}`,
     walkthroughObjectiveIds: ["disc-2.return-to-lindblum.cleyra-recovery-shops"],
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891"],
+    sourceIds: slug === "multina-racket"
+      ? ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "rpgclassics-shops", "cavesofnarshe-ff9-disc-2-map"]
+      : ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891"],
   })),
   {
     id: "item-path.disc-2.return-to-lindblum.linen-cuirass-disc-ii-candidate",
