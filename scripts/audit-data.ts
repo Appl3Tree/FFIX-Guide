@@ -9531,6 +9531,9 @@ const ipsensStockRouteMismatch = ipsensEquipmentPaths.some(({ slug, item, paths 
   if (slug === "coronet") {
     return path.availability !== "window-unverified"
       || !path.conditions.includes("GameFAQs Shops and Final Fantasy Online")
+      || !path.conditions.includes("Moogle FAQ's Kumool inventory lists 21 products but omits Coronet")
+      || !path.conditions.includes("same FAQ lists Coronet at Moorock's Bran Bal Mogshop for 4,400 Gil")
+      || !path.sourceIds.includes("gamefaqs-moogle-faq-23306")
       || !path.conditions.includes("DrSlice classifies Kumool's Mogshop there as a Disc III shop")
       || !path.conditions.includes("do not establish exact stock timing or whether Coronet remains in stock on the Disc IV return")
       || !path.conditions.includes("icksmehl.de's Disc III/IV Ipsen tables")
@@ -9542,6 +9545,7 @@ const ipsensStockRouteMismatch = ipsensEquipmentPaths.some(({ slug, item, paths 
       || !path.sourceIds.includes("icksmehl-shops-disc-3")
       || !path.sourceIds.includes("icksmehl-shops-disc-4")
       || !item.sourceIds.includes("ffonline-ipsens-castle")
+      || !item.sourceIds.includes("gamefaqs-moogle-faq-23306")
       || !item.sourceIds.includes("ffwiki-shops")
       || !item.sourceIds.includes("gamefaqs-equipment-33383")
       || !item.sourceIds.includes("icksmehl-shops-disc-3")
@@ -9705,6 +9709,11 @@ const ipsensSupplyRouteMismatch = ipsensSupplyStock.some(([slug, expectedPrice])
 const icksmehlIpsenDisc3Source = sources.find((source) => source.id === "icksmehl-shops-disc-3");
 const icksmehlIpsenSource = sources.find((source) => source.id === "icksmehl-shops-disc-4");
 const icksmehlArmletsSource = sources.find((source) => source.id === "icksmehl-armlets");
+const ipsensKumoolObjective = objectivesById.get("disc-3.ipsens-castle.mognet");
+const ipsensKumoolSection = walkthroughChapters
+  .find((chapter) => chapter.areaId === "disc-3.ipsens-castle")
+  ?.sections.find((section) => section.id === "ipsens-entrance-and-kumool");
+const ipsensKumoolShopStep = ipsensKumoolSection?.steps.find((step) => step.id === "ipsens-kumool-mognet-shop");
 const ffwikiMagicTagSource = sources.find((source) => source.id === "ffwiki-magic-tag");
 if (
   ipsensEquipmentStock.length + ipsensSupplyStock.length !== 34
@@ -9714,6 +9723,12 @@ if (
   || !icksmehlIpsenDisc3Source?.notes.includes("Poison Knuckles for 5,000 Gil")
   || !icksmehlIpsenDisc3Source.notes.includes("Talisman for 150 Gil")
   || !icksmehlIpsenDisc3Source.notes.includes("omits Coronet and Kains Armreif")
+  || !sources.find((source) => source.id === "gamefaqs-moogle-faq-23306")?.notes.includes("general Mogshop list names Kumool's Ipsen shop and enumerates 21 equipment products but omits Coronet")
+  || !sources.find((source) => source.id === "gamefaqs-moogle-faq-23306")?.notes.includes("lists Coronet for 4,400 Gil at Moorock's Bran Bal shop")
+  || !ipsensKumoolObjective?.sourceIds.includes("gamefaqs-moogle-faq-23306")
+  || !ipsensKumoolSection?.sourceIds.includes("gamefaqs-moogle-faq-23306")
+  || !ipsensKumoolShopStep?.detail.includes("Moogle FAQ gives a general Kumool inventory of 21 products but also omits Coronet")
+  || !ipsensKumoolShopStep.detail.includes("Moorock's Bran Bal shop for 4,400 Gil")
   || !icksmehlIpsenSource?.notes.includes("21 equipment products")
   || !icksmehlIpsenSource.notes.includes("Kains Armreif")
   || !icksmehlIpsenSource.notes.includes("Disc III Ipsen table omits the Kains Armreif/N-Kai row")
@@ -10115,12 +10130,17 @@ if (
       !claim.sourceIds.includes("gamefaqs-abilities-71891");
   }) ||
   !moorockBranBalPaths.find((path) => path.itemId === "game-item.dagger")?.conditions?.includes("GameFAQs' Shops FAQ omits Dagger") ||
+  !moorockBranBalPaths.find((path) => path.itemId === "game-item.coronet")?.sourceIds.includes("gamefaqs-moogle-faq-23306") ||
+  !moorockPandemoniumPaths.find((path) => path.itemId === "game-item.coronet")?.sourceIds.includes("gamefaqs-moogle-faq-23306") ||
+  !moorockBranBalPaths.find((path) => path.itemId === "game-item.coronet")?.conditions.includes("Moogle FAQ lists Coronet for 4,400 Gil") ||
+  !moorockPandemoniumPaths.find((path) => path.itemId === "game-item.coronet")?.conditions.includes("same stock is available in Pandemonium") ||
   !moorockBranBalPaths.find((path) => path.itemId === "game-item.magic-tag")?.conditions?.includes("RPGClassics and EliteGrindLab omit it") ||
   !moorockBranBalPaths.find((path) => path.itemId === "game-item.zorlin-shape")?.conditions?.includes("2,300 Gil") ||
   !moorockPandemoniumPaths.find((path) => path.itemId === "game-item.zorlin-shape")?.conditions?.includes("final documented shop window") ||
   !branBalShopReviewStep?.detail.includes("32 products") ||
   !branBalShopReviewStep.detail.includes("Magic Tag but omits Dagger") ||
-  !["rpgclassics-shops", "elitegrindlab-bran-bal", "ffwiki-shops", "ff9-irodori-shops"].every((sourceId) => moorockShopObjective?.sourceIds.includes(sourceId)) ||
+  !["rpgclassics-shops", "elitegrindlab-bran-bal", "ffwiki-shops", "ff9-irodori-shops", "gamefaqs-moogle-faq-23306"].every((sourceId) => moorockShopObjective?.sourceIds.includes(sourceId)) ||
+  !branBalShopReviewStep?.detail.includes("Moogle FAQ lists Coronet for 4,400 Gil in this Bran Bal stock") ||
   !pandemoniumMoorockStep?.objectiveIds.includes("disc-3.portal-to-another-world.moorock-shop-review") ||
   !zorlinMoorockWarning?.classification.includes("permanently-missable") ||
   !zorlinMoorockWarning.deadline.includes("before continuing through the Maze") ||

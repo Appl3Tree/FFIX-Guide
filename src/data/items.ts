@@ -3559,7 +3559,7 @@ export const gameItems: GameItem[] = [
   { id: "game-item.lamias-tiara", name: "Lamia's Tiara", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-armor", "rpgclassics-addons", "rpgclassics-synthesis", ...fossilRooSources, ...disc4ShopSources, "drslice-daguerreo-armory"], verification: "partial" },
   { id: "game-item.survival-vest", name: "Survival Vest", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-armor", ...fossilRooSources, "gamefaqs-madain-sari-71891", "elitegrindlab-madain-sari", "gamefaqs-return-to-alexandria-71891"], verification: "partial" },
   { id: "game-item.golden-hairpin", name: "Golden Hairpin", category: "equipment", sourceIds: ["gamefaqs-equipment-33383", ...disc4ShopSources, ...mountGulugSources, "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "drslice-daguerreo-armory"], verification: "partial" },
-  { id: "game-item.coronet", name: "Coronet", category: "equipment", sourceIds: [...disc4ShopSources, "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-shops", "ffwiki-shops", "ffonline-ipsens-castle", "icksmehl-shops-disc-3", "icksmehl-shops-disc-4", "drslice-daguerreo-armory"], verification: "partial" },
+  { id: "game-item.coronet", name: "Coronet", category: "equipment", sourceIds: [...disc4ShopSources, "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-shops", "ffwiki-shops", "ffonline-ipsens-castle", "icksmehl-shops-disc-3", "icksmehl-shops-disc-4", "drslice-daguerreo-armory", "gamefaqs-moogle-faq-23306"], verification: "partial" },
   { id: "game-item.flash-hat", name: "Flash Hat", category: "equipment", sourceIds: disc4ShopSources, verification: "partial" },
   { id: "game-item.adaman-hat", name: "Adaman Hat", category: "equipment", sourceIds: disc4ShopSources, verification: "partial" },
   { id: "game-item.platinum-helm", name: "Platinum Helm", category: "equipment", sourceIds: disc4ShopSources, verification: "partial" },
@@ -4778,7 +4778,7 @@ const ipsensMogshopEquipmentPaths: ItemAcquisitionPath[] = ipsensMogshopEquipmen
   shopName: "Kumool's Mogshop (Ipsen's Castle)",
   cost: { currency: "gil", amount: price },
   conditions: slug === "coronet"
-    ? "GameFAQs Shops and Final Fantasy Online list Coronet for 4,400 Gil at Ipsen, and DrSlice classifies Kumool's Mogshop there as a Disc III shop. Together these support a Disc III seller-route candidate, but do not establish exact stock timing or whether Coronet remains in stock on the Disc IV return. The GameFAQs Equipment List, RPGClassics, Final Fantasy Wiki, and icksmehl.de's Disc III/IV Ipsen tables omit the Coronet row; these omissions do not prove absence. Keep the path window-unverified pending direct inventory evidence."
+    ? "GameFAQs Shops and Final Fantasy Online list Coronet for 4,400 Gil at Ipsen, and DrSlice classifies Kumool's Mogshop there as a Disc III shop. These sources support an Ipsen seller-route candidate but do not establish exact stock timing or whether Coronet remains in stock on the Disc IV return. The PlayStation Moogle FAQ's Kumool inventory lists 21 products but omits Coronet; it gives no disc label or explicit completeness statement. The same FAQ lists Coronet at Moorock's Bran Bal Mogshop for 4,400 Gil and says the same stock is available in Pandemonium, supporting a separate recovery route. The GameFAQs Equipment List, RPGClassics, Final Fantasy Wiki, and icksmehl.de's Disc III/IV Ipsen tables also omit Coronet; these omissions do not prove absence. Keep the Ipsen path window-unverified pending direct inventory evidence."
     : slug === "n-kai-armlet"
       ? "GameFAQs' Equipment List explicitly lists N-Kai Armlet at Kumool's Mogshop on Disc III/IV; its Shops and RPGClassics tables list the 3,000-Gil price. icksmehl.de's Disc IV inventory lists Kains Armreif, which likely corresponds to N-Kai Armlet: its separate equipment reference matches item number, price, stat bonuses, ability set, compatible characters, and acquisition locations. The icksmehl Disc III shop table omits that row, so this is a published-table difference, not proof that Disc III stock is unavailable. The Disc IV Mognet chain returns to Kumool. Direct release behavior remains unverified."
       : slug === "jade-armlet"
@@ -4786,7 +4786,7 @@ const ipsensMogshopEquipmentPaths: ItemAcquisitionPath[] = ipsensMogshopEquipmen
     : ipsensDisc3And4EquipmentProducts.has(slug)
       ? `GameFAQs' Equipment List explicitly lists ${itemName} at Kumool's Mogshop on Disc III/IV, and icksmehl.de independently lists it in the Disc IV inventory; GameFAQs Shops and RPGClassics support the ${price.toLocaleString("en-US")}-Gil price. Release-specific behavior remains unverified.`
     : `GameFAQs Shops and RPGClassics list ${itemName} for ${price.toLocaleString("en-US")} Gil at Kumool's Mogshop. Exact post-story shop access has not been independently verified.`,
-  sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-ipsens-castle-71891", "rpgclassics-shops", ...(ipsensDisc3And4EquipmentProducts.has(slug) ? ["gamefaqs-equipment-33383", "icksmehl-shops-disc-4"] : []), ...(slug === "n-kai-armlet" ? ["icksmehl-shops-disc-3", "icksmehl-armlets"] : []), ...(slug === "coronet" ? ["gamefaqs-equipment-33383", "ffwiki-shops", "ffonline-ipsens-castle", "icksmehl-shops-disc-3", "icksmehl-shops-disc-4", "drslice-ff9-shops"] : []), ...(slug === "n-kai-armlet" || slug === "jade-armlet" ? ["elitegrindlab-ipsens-castle"] : [])],
+  sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-ipsens-castle-71891", "rpgclassics-shops", ...(ipsensDisc3And4EquipmentProducts.has(slug) ? ["gamefaqs-equipment-33383", "icksmehl-shops-disc-4"] : []), ...(slug === "n-kai-armlet" ? ["icksmehl-shops-disc-3", "icksmehl-armlets"] : []), ...(slug === "coronet" ? ["gamefaqs-equipment-33383", "ffwiki-shops", "ffonline-ipsens-castle", "icksmehl-shops-disc-3", "icksmehl-shops-disc-4", "drslice-ff9-shops", "gamefaqs-moogle-faq-23306"] : []), ...(slug === "n-kai-armlet" || slug === "jade-armlet" ? ["elitegrindlab-ipsens-castle"] : [])],
 }));
 
 const ipsensMogshopSupplyProducts = [
@@ -6616,7 +6616,7 @@ const moorockProductSources = (product: MoorockProduct): string[] => {
   }
   if (product.sourceGroup === "magic-tag") return ["gamefaqs-shops-71891", "ffwiki-shops"];
   if (product.sourceGroup === "supply") return moorockCommonShopSources;
-  return [...moorockCommonShopSources, "ff9-irodori-shops"];
+  return [...moorockCommonShopSources, "ff9-irodori-shops", ...(product.slug === "coronet" ? ["gamefaqs-moogle-faq-23306"] : [])];
 };
 
 const moorockSourceConflict = (product: MoorockProduct): string | undefined => {
@@ -6642,6 +6642,9 @@ const makeMoorockMogshopPaths = (location: MoorockShopLocation): ItemAcquisition
     if (product.slug === "zorlin-shape") sourceIds.push("gamefaqs-items-71891", "game8-zorlin-shape");
     if (!isBranBal) sourceIds.push("gamefaqs-portal-to-another-world-71891");
     const conflict = moorockSourceConflict(product);
+    const coronetSourceNote = product.slug === "coronet"
+      ? "GameFAQs' Moogle FAQ lists Coronet for 4,400 Gil at Moorock's Bran Bal Mogshop and says the same stock is available in Pandemonium."
+      : undefined;
     return {
       id: "item-path.disc-3.portal-to-another-world." + product.slug + "-" + location + "-mogshop",
       itemId: product.itemId,
@@ -6651,7 +6654,7 @@ const makeMoorockMogshopPaths = (location: MoorockShopLocation): ItemAcquisition
       availability: "limited-window",
       shopId: isBranBal ? "bran-bal.mogshop" : "pandemonium.moorock",
       shopName: isBranBal ? "Moorock's Mogshop (Bran Bal)" : "Moorock's Mogshop (Pandemonium Hall)",
-      conditions: [locationNote, conflict].filter(Boolean).join(" "),
+      conditions: [locationNote, coronetSourceNote, conflict].filter(Boolean).join(" "),
       cost: { currency: "gil", amount: product.price },
       walkthroughObjectiveIds: ["disc-3.portal-to-another-world.moorock-shop-review"],
       sourceIds,
