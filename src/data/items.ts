@@ -2039,9 +2039,9 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     shopId: "dali.weapon-shop",
     shopName: "Dali Weapon Shop (Disc IV return)",
     cost: { currency: "gil", amount: 250 },
-    conditions: "Syumimania's PlayStation armor list names Dali as a Rubber Helm seller on Discs I–IV. GameFAQs Items and Xenomic's item-location guide list Dali as a seller without giving a disc range. Cour89 identifies the Disc IV Dali weapon-shop clerk as Part-Time Mary but does not list the inventory. GameFAQs Shops lists Rubber Helm in the opening Dali Weapon Shop table and gives no Disc IV Dali equipment listing; this omission does not settle the later seller claim. Treat this later seller window as unverified and check displayed stock in the active release.",
+    conditions: "Syumimania's PlayStation armor list names Dali as a Rubber Helm seller on Discs I–IV. GameFAQs Items and Xenomic's item-location guide list Dali as a seller without giving a disc range. Cour89 identifies the Disc IV Dali weapon-shop clerk as Part-Time Mary but does not list the inventory. GameFAQs Shops lists Rubber Helm in the opening Dali Weapon Shop table and gives no Disc IV Dali equipment listing. Caves of Narshe's Disc IV map lists no shops under Dali, counterevidence to Syumimania's later seller claim; neither table settles the live inventory. Treat this later seller window as unverified and check displayed stock in the active release.",
     walkthroughObjectiveIds: ["disc-4.return-to-gaia.dali-rubber-helm-stock"],
-    sourceIds: ["syumimania-armor-locations", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "cour89-dali-village", "gamefaqs-return-to-gaia-71891", "gamefaqs-shops-71891"],
+    sourceIds: ["syumimania-armor-locations", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "cour89-dali-village", "gamefaqs-return-to-gaia-71891", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-4-map"],
   },
   {
     id: "item-path.disc-1.journey-to-burmecia.rubber-helm-summit-station-shop",

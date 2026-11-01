@@ -6287,13 +6287,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "gaia-return-dali-aries",
         title: "Dali — recover Aries Stellazzio if needed",
         summary: "The Disc IV route can return to Dali for the Aries Stellazzio. Search the windmill's ground floor behind its central pillar/crank structure.",
-        sourceIds: ["gamefaqs-return-to-gaia-71891", "gamefaqs-stellazzio-71891", "gamerguides-stellazzios", "megane-kangaroo-disc4-burmecia-recovery", "syumimania-armor-locations", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "cour89-dali-village", "gamefaqs-shops-71891"],
+        sourceIds: ["gamefaqs-return-to-gaia-71891", "gamefaqs-stellazzio-71891", "gamerguides-stellazzios", "megane-kangaroo-disc4-burmecia-recovery", "syumimania-armor-locations", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "cour89-dali-village", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-4-map"],
         steps: [
           {
             id: "gaia-return-dali-rubber-helm-shop",
             kind: "optional",
             text: "If another Rubber Helm is useful, visit Dali's weapon shop and check its current inventory before leaving town.",
-            detail: "Syumimania's PlayStation armor list gives Dali's Rubber Helm price as 250 Gil and lists the seller on Discs I–IV. GameFAQs Items and Xenomic's item-location guide name Dali as a seller without giving a disc range. Cour89 identifies Part-Time Mary as the Disc IV shop clerk but does not list the inventory. GameFAQs Shops lists Rubber Helm in its opening Dali Weapon Shop table and has no Disc IV Dali equipment listing; that omission does not settle the later seller claim. Treat this Disc IV seller window as unverified and confirm displayed stock in the active release.",
+            detail: "Syumimania's PlayStation armor list gives Dali's Rubber Helm price as 250 Gil and lists the seller on Discs I–IV. GameFAQs Items and Xenomic's item-location guide name Dali as a seller without giving a disc range. Cour89 identifies Part-Time Mary as the Disc IV shop clerk but does not list the inventory. GameFAQs Shops lists Rubber Helm in its opening Dali Weapon Shop table; Caves of Narshe's Disc IV map lists Dali as having no shops. These are conflicting published tables, not direct inventory checks. Keep the Disc IV seller window unverified and confirm displayed stock in the active release.",
             objectiveIds: ["disc-4.return-to-gaia.dali-rubber-helm-stock"],
           },
           {

@@ -2481,7 +2481,7 @@ export const sources = [
     publisher: "Caves of Narshe",
     url: "https://www.cavesofnarshe.com/ff9/map.php?disc=4",
     accessed: "2026-10-26",
-    notes: "The Disc IV Daguerreo equipment list includes Tiger Fangs for 13,500 Gil, supporting a candidate return purchase. GameFAQs' Disc IV shop tables and RPGClassics' Disc IV shops omit it, while Jegged lists the Disc III purchase but provides no Disc IV shop table; this route remains window-unverified, so check the displayed stock before relying on it.",
+    notes: "The Disc IV Daguerreo equipment list includes Tiger Fangs for 13,500 Gil, supporting a candidate return purchase. Under Dali, the map says 'No Shops,' counterevidence to Syumimania's Rubber Helm seller listing for Discs I–IV; this does not establish whether an active release has Rubber Helm in Dali's menu. GameFAQs' Disc IV shop tables and RPGClassics' Disc IV shops omit Tiger Fangs, while Jegged lists the Disc III purchase but provides no Disc IV shop table; these conflicting tables leave the Daguerreo route window-unverified, so check displayed stock before relying on it.",
   },
   {
     id: "cour89-daguerreo-shops",
@@ -7289,7 +7289,7 @@ const objectiveRecords: GameObjective[] = [
     id: "disc-4.return-to-gaia.dali-rubber-helm-stock",
     title: "Check Dali's Disc IV Rubber Helm sale if another copy is needed",
     category: "collection",
-    sourceIds: ["syumimania-armor-locations", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "cour89-dali-village", "gamefaqs-return-to-gaia-71891", "gamefaqs-shops-71891"],
+    sourceIds: ["syumimania-armor-locations", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "cour89-dali-village", "gamefaqs-return-to-gaia-71891", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-4-map"],
     chapterIds: ["disc-4.return-to-gaia"],
     profileIds: ["comprehensive", "custom"],
     verification: "partial",
