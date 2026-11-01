@@ -2801,7 +2801,8 @@ test("post-Cleyra Linen Cuirass stock preserves the Lindblum source conflict", (
   const rpgClassics = sources.find((entry) => entry.id === "rpgclassics-shops");
   const ffwiki = sources.find((entry) => entry.id === "ffwiki-lindblum");
   const neoseeker = sources.find((entry) => entry.id === "neoseeker-lindblum-shops");
-  const requiredSources = ["gamefaqs-shops-71891", "gamefaqs-items-71891", "gamefaqs-return-to-lindblum-71891", "rpgclassics-shops", "ffwiki-lindblum", "neoseeker-lindblum-shops"];
+  const cour89 = sources.find((entry) => entry.id === "cour89-lindblum-shops");
+  const requiredSources = ["gamefaqs-shops-71891", "gamefaqs-items-71891", "gamefaqs-return-to-lindblum-71891", "rpgclassics-shops", "ffwiki-lindblum", "neoseeker-lindblum-shops", "cour89-lindblum-shops"];
 
   assert.ok(path);
   assert.equal(path?.itemId, "game-item.linen-cuirass");
@@ -2811,6 +2812,7 @@ test("post-Cleyra Linen Cuirass stock preserves the Lindblum source conflict", (
   assert.equal(path?.cost?.amount, 800);
   assert.match(path?.conditions ?? "", /GameFAQs' Disc II Shops table lists Linen Cuirass for 800 Gil/);
   assert.match(path?.conditions ?? "", /RPGClassics' post-attack Lindblum Dragoos table, Final Fantasy Wiki's Disc II Dragoos table, and FFUniverse's Swedish PlayStation guide's later post-Brahne Disc II Lindblum weapon table omit it/);
+  assert.match(path?.conditions ?? "", /Cour89's Japanese Lindblum table lists Linen Cuirass for 800 Gil in Disc I but omits it from the Disc II Dragoos inventory/);
   assert.match(path?.conditions ?? "", /buy only if the displayed stock confirms it/);
   assert.ok(path?.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.cleyra-recovery-shops"));
   assert.ok(requiredSources.every((sourceId) => path?.sourceIds.includes(sourceId)));
@@ -2822,6 +2824,9 @@ test("post-Cleyra Linen Cuirass stock preserves the Lindblum source conflict", (
   assert.match(path?.conditions ?? "", /Neoseeker's indexed Lindblum article lists Linen Cuirass.*separate Disc II Dragoos' Weapon Shop table/);
   assert.match(neoseeker?.notes ?? "", /lists Linen Cuirass for 800 Gil in the general Dragoos' Armory table but omits it from the separate Disc II/);
   assert.match(neoseeker?.notes ?? "", /returned 403/);
+  assert.match(cour89?.notes ?? "", /Disc I table also lists Linen Cuirass for 800 Gil, while the Disc II table omits it/);
+  assert.match(cour89?.notes ?? "", /omission does not prove absence/);
+  assert.match(step?.detail ?? "", /Cour89's Japanese Lindblum table lists the 800-Gil item in Disc I but omits it from the Disc II Dragoos inventory/);
   assert.match(step?.detail ?? "", /source-disputed, window-unverified candidate and buy only if it appears in the displayed stock/);
   for (const sourceId of path?.sourceIds ?? []) {
     assert.ok(sources.some((source) => source.id === sourceId), `${path?.id} references known source ${sourceId}`);

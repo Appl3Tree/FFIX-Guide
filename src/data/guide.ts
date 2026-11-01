@@ -1369,7 +1369,7 @@ export const sources = [
     publisher: "Cour89",
     url: "https://cour89.com/ff9/shops/lindbulm_town.php",
     accessed: "2026-11-01",
-    notes: "Cour89's compatibility header names PS4, Switch, Xbox One, Steam, iOS, and Android. Its Dragoos' tables list Glass Armlet for 250 Gil in both the Disc I and Disc II inventories, then omit it from the combined Disc III–IV inventory. This is published-table evidence only: the page does not separate stock by release/build and does not verify the live menu; omission does not prove absence. It adds counterevidence to the older positive Disc III Lindblum listings; keep that candidate unresolved.",
+    notes: "Cour89's compatibility header names PS4, Switch, Xbox One, Steam, iOS, and Android. Its Dragoos' tables list Glass Armlet for 250 Gil in both the Disc I and Disc II inventories, then omit it from the combined Disc III–IV inventory. This is published-table evidence only: the page does not separate stock by release/build and does not verify the live menu; omission does not prove absence. It adds counterevidence to the older positive Disc III Lindblum listings; keep that candidate unresolved. The Disc I table also lists Linen Cuirass for 800 Gil, while the Disc II table omits it; this adds table-based counterevidence to GameFAQs' positive post-Cleyra listing. Keep both disputed shop windows unresolved.",
   },
   {
     id: "gamefaqs-monster-list-20490",
