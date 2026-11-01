@@ -4212,6 +4212,14 @@ export const sources = [
     notes: "Disc-by-disc synthesis tables list the Disc II Black Cat recipes Butterfly Sword (300 Gil), The Ogre (700 Gil), Exploda (1,000 Gil), Rune Tooth (2,000 Gil), Barette (1,800 Gil), and Extension (3,500 Gil), with ingredients. Its Disc III tables also list Barette at Alexandria, Treno, Lindblum, and Alexandria in Ashes for 1,800 Gil. GameFAQs Shops lists Rune Tooth at Black Cat for 1,000 Gil, so its cost remains source-conflicted. The Disc II Treno table also lists Coral Ring from Lightning Staff + Rod for 1,200 Gil. The tables also list Cotton Robe from Wrist + Steepled Hat for 1,000 Gil in the Disc I Lindblum, Disc II Treno/Lindblum/Black Mage Village, and Disc III Alexandria/Treno/Lindblum/Alexandria-in-Ashes/Daguerreo inventories. Its Disc IV Black Cat table omits Cotton Robe while listing old and new stock, providing counterevidence to the unverified candidate but not direct menu verification.",
   },
   {
+    id: "ffmaster-synthesis",
+    title: "FF9 synthesis table",
+    publisher: "FFMASTER",
+    url: "https://www.ffmaster.jp/ff9/gousei.htm",
+    accessed: "2026-11-01",
+    notes: "Japanese disc-by-disc synthesis tables list Cotton Robe from Wrist + Steepled Hat for 1,000 Gil at Disc I Lindblum, Disc II Treno/Lindblum/Black Mage Village, and Disc III Alexandria/Treno, alongside a separate Black Mage Village (Disc IV) table. That Disc IV table enumerates the shop's recipes but omits Cotton Robe; this is specific table counterevidence, not proof of absent live stock.",
+  },
+  {
     id: "elitegrindlab-synthesis",
     title: "Final Fantasy IX Synthesis — completionist reference",
     publisher: "EliteGrindLab",
@@ -7256,7 +7264,7 @@ const objectiveRecords: GameObjective[] = [
     id: "disc-4.return-to-gaia.updated-shops",
     title: "Check Disc IV stock at Black Mage Village and Daguerreo",
     category: "collection",
-    sourceIds: ["gamefaqs-return-to-gaia-71891", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "neoseeker-item-locations-182566", "gamefaqs-item-ability-10332", "gamefaqs-synthesis-perfect-60379", "gamefaqs-equipment-33383", "gamefaqs-shops-71891", "rpgclassics-disc-4-walkthrough", "rpgclassics-shops", "rpgclassics-synthesis", "cavesofnarshe-ff9-disc-4-map", "cour89-daguerreo-shops", "ffwiki-tiger-fangs", "jinsoku-limited-items"],
+    sourceIds: ["gamefaqs-return-to-gaia-71891", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "neoseeker-item-locations-182566", "gamefaqs-item-ability-10332", "gamefaqs-synthesis-perfect-60379", "gamefaqs-equipment-33383", "gamefaqs-shops-71891", "rpgclassics-disc-4-walkthrough", "rpgclassics-shops", "rpgclassics-synthesis", "cavesofnarshe-ff9-disc-4-map", "cour89-daguerreo-shops", "ffwiki-tiger-fangs", "jinsoku-limited-items", "ffmaster-synthesis"],
     chapterIds: ["disc-4.return-to-gaia"],
     profileIds: ["comprehensive", "custom", "perfect"],
     verification: "partial",
