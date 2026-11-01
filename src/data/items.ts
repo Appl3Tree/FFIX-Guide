@@ -4400,7 +4400,6 @@ const cleyraLaterLindblumRecoveryInputs = [
   ["multina-racket", "Multina Racket", 750, "lindblum.weapon-shop.disc-2", "Dragoos' Weapon Shop (Disc II)"],
   ["flame-staff", "Flame Staff", 1100, "lindblum.weapon-shop.disc-2", "Dragoos' Weapon Shop (Disc II)"],
   ["ice-staff", "Ice Staff", 980, "lindblum.weapon-shop.disc-2", "Dragoos' Weapon Shop (Disc II)"],
-  ["needle-fork", "Needle Fork", 3100, "lindblum.weapon-shop.disc-2", "Dragoos' Weapon Shop (Disc II)"],
   ["mythril-gloves", "Mythril Gloves", 980, "lindblum.weapon-shop.disc-2", "Dragoos' Weapon Shop (Disc II)"],
   ["mythril-armlet", "Mythril Armlet", 500, "lindblum.weapon-shop.disc-2", "Dragoos' Weapon Shop (Disc II)"],
   ["thunder-gloves", "Thunder Gloves", 1200, "lindblum.weapon-shop.disc-2", "Dragoos' Weapon Shop (Disc II)"],

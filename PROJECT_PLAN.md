@@ -1,6 +1,7 @@
 # Project plan
 
 Last updated: 2026-11-01
+**Latest B02/B05 Needle Fork post-Cleyra recovery correction (2026-11-01):** The reviewed Disc II Lindblum shop tables omit Needle Fork. Removed that unsupported seller path and directed the route to Kumool's 3,100-Gil Ipsen Mogshop on Discs III/IV, supported by GameFAQs' Equipment List and icksmehl. Updated the Festival steal warning, Lindblum checklist, chapter index, source notes, and audit invariants. Lint and production build/typecheck/data audit pass with 0 audit errors and 190 coverage warnings across 44 chapters, 143 missables, 876 objectives, and 508 sources; catalog has 265 items and 1,691 paths. Vite reports its existing large-chunk advisory. Tests and direct game/release verification were not run.
 
 **Latest B02/B05 Multina Racket Lindblum price cross-check (2026-11-01):** GameFAQs Shops and RPGClassics list the post-attack Lindblum purchase at 750 Gil, while Caves of Narshe's Disc II map gives 760 Gil. The recovery path keeps the GameFAQs price, links the published price conflict through its source records and walkthrough checkpoint, and preserves the displayed-price check. Audit: 0 errors and 190 coverage warnings across 44 chapters, 143 missables, 876 objectives, and 508 sources; catalog: 265 partial items, 1,692 paths, 64 recipes, 176 targets, and 405 ability claims. Lint, typecheck, production build, and `git diff --check` pass. Tests and direct gameplay/release verification were not run.
 

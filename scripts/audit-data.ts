@@ -3981,7 +3981,7 @@ const cleyraRecoveryWalkthroughLinked = cleyraRecoveryWalkthroughChapter?.sectio
 );
 const cleyraLindblumRecoveryExpectations = [
   ["partisan", 1600], ["multina-racket", 750], ["flame-staff", 1100], ["ice-staff", 980],
-  ["needle-fork", 3100], ["mythril-gloves", 980], ["mythril-armlet", 500], ["thunder-gloves", 1200],
+  ["mythril-gloves", 980], ["mythril-armlet", 500], ["thunder-gloves", 1200],
   ["mages-hat", 600], ["mythril-helm", 1000], ["phoenix-down", 150], ["potion", 50],
   ["eye-drops", 50], ["annoyntment", 150],
 ] as const;
@@ -3999,7 +3999,28 @@ if (
       !path.conditions?.includes("newer-release stock has not been independently verified");
   })
 ) {
-  errors.push("All 14 post-Cleyra Lindblum item-type recoveries must remain source-linked, price-checked, scoped to the PS route, and connected to their walkthrough checkpoint.");
+  errors.push("All 13 post-Cleyra Lindblum item-type recoveries must remain source-linked, price-checked, scoped to the PS route, and connected to their walkthrough checkpoint.");
+}
+const needleForkDisc2LindblumRecovery = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.cleyra-recovery.needle-fork");
+const needleForkIpsenRecovery = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.ipsens-castle.cleyra-recovery.needle-fork-mogshop");
+const needleForkLindblumRecoveryStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.return-to-lindblum")?.sections.flatMap((section) => section.steps).find((step) => step.id === "return-lindblum-shop-preparation");
+if (
+  needleForkDisc2LindblumRecovery ||
+  needleForkIpsenRecovery?.itemId !== "game-item.needle-fork" ||
+  needleForkIpsenRecovery.chapterId !== "disc-3.ipsens-castle" ||
+  needleForkIpsenRecovery.availability !== "repeatable" ||
+  needleForkIpsenRecovery.cost?.amount !== 3100 ||
+  !needleForkIpsenRecovery.conditions.includes("GameFAQs' Equipment List explicitly lists Needle Fork at Kumool's Mogshop on Disc III/IV") ||
+  !needleForkIpsenRecovery.sourceIds.includes("gamefaqs-equipment-33383") ||
+  !needleForkIpsenRecovery.sourceIds.includes("icksmehl-shops-disc-4") ||
+  !needleForkLindblumRecoveryStep?.detail?.includes("Needle Fork is not listed in the reviewed post-Cleyra Lindblum tables") ||
+  !needleForkLindblumRecoveryStep.detail.includes("later 3,100-Gil sale at Kumool's Mogshop in Ipsen's Castle") ||
+  !sources.find((source) => source.id === "gamefaqs-shops-71891")?.notes.includes("omitting Needle Fork") ||
+  !sources.find((source) => source.id === "gamefaqs-items-71891")?.notes.includes("with no post-Cleyra Lindblum entry") ||
+  !sources.find((source) => source.id === "cavesofnarshe-ff9-disc-2-map")?.notes.includes("Disc II Lindblum listings also omit Needle Fork") ||
+  !sources.find((source) => source.id === "rpgclassics-shops")?.notes.includes("post-attack Disc II Lindblum Dragoos table omits Linen Cuirass and Needle Fork")
+) {
+  errors.push("Needle Fork must not be attributed to the post-Cleyra Lindblum stock; preserve the source-backed Ipsen recovery route and table caveats.");
 }
 const linenCuirassPostCleyraCandidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.linen-cuirass-disc-ii-candidate");
 if (
@@ -7485,9 +7506,14 @@ for (const { itemId, pathId, slot } of [
     [...expectedSourceIds].some((sourceId) => !path.sourceIds.includes(sourceId) || !sources.some((source) => source.id === sourceId))) {
     errors.push(`Zaghnol's ${itemId} steal must link its exact Hunt-only slot to the one-time encounter, objective, source conflict, and provenance.`);
   }
-  const recoveryPath = itemAcquisitionPaths.find((candidate) => candidate.id === `item-path.disc-2.return-to-lindblum.cleyra-recovery.${itemId.replace("game-item.", "")}`);
-  if (recoveryPath?.itemId !== itemId || recoveryPath.availability !== "window-unverified") {
-    errors.push(`Zaghnol's ${itemId} steal warning must have a later Lindblum item-type recovery route.`);
+  const recoveryPath = itemId === "game-item.needle-fork"
+    ? itemAcquisitionPaths.find((candidate) => candidate.id === "item-path.disc-3.ipsens-castle.cleyra-recovery.needle-fork-mogshop")
+    : itemAcquisitionPaths.find((candidate) => candidate.id === `item-path.disc-2.return-to-lindblum.cleyra-recovery.${itemId.replace("game-item.", "")}`);
+  const recoveryAvailabilityIsValid = itemId === "game-item.needle-fork"
+    ? recoveryPath?.availability === "repeatable" && recoveryPath.chapterId === "disc-3.ipsens-castle"
+    : recoveryPath?.availability === "window-unverified";
+  if (recoveryPath?.itemId !== itemId || !recoveryAvailabilityIsValid) {
+    errors.push(`Zaghnol's ${itemId} steal warning must have a later item-type recovery route.`);
   }
 }
 const iceBrandId = "game-item.ice-brand";

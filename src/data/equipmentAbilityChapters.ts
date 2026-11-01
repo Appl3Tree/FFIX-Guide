@@ -608,7 +608,6 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-2.treno",
     "disc-2.journey-to-cleyra",
     "disc-2.cleyra",
-    "disc-2.return-to-lindblum",
     "disc-3.ipsens-castle"
   ],
   "game-item.oak-staff": [
