@@ -12487,6 +12487,9 @@ const goldChokerSource = sources.find((source) => source.id === "gamefaqs-equipm
 const goldChokerFfwikiSource = sources.find((source) => source.id === "ffwiki-synthesis");
 const goldChokerXiamutSource = sources.find((source) => source.id === "gamefaqs-synthesis-xiamut-38565");
 const goldChokerVgkamiSource = sources.find((source) => source.id === "vgkami-synthesis");
+const goldChokerVriskeSource = sources.find((source) => source.id === "vriske-synthesis");
+const goldChokerFf9GuideSource = sources.find((source) => source.id === "ff9guide-eidolons");
+const goldChokerMeristationSource = sources.find((source) => source.id === "meristation-ff9-daguerreo-985845699");
 const goldChokerDaguerreoObjective = objectivesById.get("disc-3.aerial-exploration.daguerreo-stock");
 const goldChokerDaguerreoSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.aerial-exploration")
   ?.sections.find((section) => section.steps.some((step) => step.id === "aerial-daguerreo-rank-and-synthesis"));
@@ -12495,16 +12498,25 @@ if (!goldChokerItem?.sourceIds.includes("gamefaqs-equipment-33383") ||
   !goldChokerItem.sourceIds.includes("ffwiki-synthesis") ||
   !goldChokerItem.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
   !goldChokerItem.sourceIds.includes("vgkami-synthesis") ||
+  !goldChokerItem.sourceIds.includes("vriske-synthesis") ||
+  !goldChokerItem.sourceIds.includes("ff9guide-eidolons") ||
+  !goldChokerItem.sourceIds.includes("meristation-ff9-daguerreo-985845699") ||
   !goldChokerRecipe?.sourceIds.includes("gamefaqs-equipment-33383") ||
   !goldChokerRecipe.sourceIds.includes("ffwiki-synthesis") ||
   !goldChokerRecipe.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
   !goldChokerRecipe.sourceIds.includes("vgkami-synthesis") ||
+  !goldChokerRecipe.sourceIds.includes("vriske-synthesis") ||
+  !goldChokerRecipe.sourceIds.includes("ff9guide-eidolons") ||
+  !goldChokerRecipe.sourceIds.includes("meristation-ff9-daguerreo-985845699") ||
   !goldChokerDaguerreoPath || goldChokerDaguerreoPath.availability !== "window-unverified" ||
   goldChokerDaguerreoPath.cost?.amount !== 1300 ||
-  !["jegged-synthesis", "ffwiki-synthesis", "vgkami-synthesis", "gamefaqs-item-locations-54996", "gamefaqs-equipment-33383", "gamefaqs-synthesis-xiamut-38565"].every((sourceId) => goldChokerDaguerreoPath.sourceIds.includes(sourceId)) ||
+  !["jegged-synthesis", "ffwiki-synthesis", "vgkami-synthesis", "vriske-synthesis", "ff9guide-eidolons", "meristation-ff9-daguerreo-985845699", "gamefaqs-item-locations-54996", "gamefaqs-equipment-33383", "gamefaqs-synthesis-xiamut-38565"].every((sourceId) => goldChokerDaguerreoPath.sourceIds.includes(sourceId)) ||
   !goldChokerDaguerreoPath.conditions?.includes("check displayed stock before relying on it") ||
   !goldChokerDaguerreoObjective?.sourceIds.includes("vgkami-synthesis") ||
   !goldChokerDaguerreoObjective.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
+  !goldChokerDaguerreoObjective.sourceIds.includes("vriske-synthesis") ||
+  !goldChokerDaguerreoObjective.sourceIds.includes("ff9guide-eidolons") ||
+  !goldChokerDaguerreoObjective.sourceIds.includes("meristation-ff9-daguerreo-985845699") ||
   !goldChokerBlackCatPath?.conditions?.includes("only lists Black Mage Village on Discs II–III") ||
   !goldChokerSource?.notes?.includes("For Gold Choker") ||
   !goldChokerSource?.notes?.includes("it omits Daguerreo") ||
@@ -12512,11 +12524,19 @@ if (!goldChokerItem?.sourceIds.includes("gamefaqs-equipment-33383") ||
   !goldChokerFfwikiSource?.notes?.includes("point of no return") ||
   !goldChokerXiamutSource?.notes?.includes("detailed Daguerreo synthesis table omits Gold Choker") ||
   !goldChokerVgkamiSource?.notes?.includes("Daguerreo on Disc III") ||
+  !goldChokerVriskeSource?.notes?.includes("Daguerreo on Disc III") ||
+  !goldChokerFf9GuideSource?.notes?.includes("derivative repetition") ||
+  !goldChokerMeristationSource?.notes?.includes("without dating the stock to a disc") ||
   !goldChokerDaguerreoSection?.sourceIds.includes("gamefaqs-equipment-33383") ||
   !goldChokerDaguerreoSection?.sourceIds.includes("ffwiki-synthesis") ||
   !goldChokerDaguerreoSection?.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
   !goldChokerDaguerreoSection?.sourceIds.includes("vgkami-synthesis") ||
-  !goldChokerDaguerreoStep?.detail?.includes("Jegged, Final Fantasy Wiki, and VGKAMI list Gold Choker") ||
+  !goldChokerDaguerreoSection?.sourceIds.includes("vriske-synthesis") ||
+  !goldChokerDaguerreoSection?.sourceIds.includes("ff9guide-eidolons") ||
+  !goldChokerDaguerreoSection?.sourceIds.includes("meristation-ff9-daguerreo-985845699") ||
+  !goldChokerDaguerreoStep?.detail?.includes("Jegged, Final Fantasy Wiki, VGKAMI, and Vriske list Gold Choker") ||
+  !goldChokerDaguerreoStep?.detail?.includes("FF9Guide.info repeats the Wiki location") ||
+  !goldChokerDaguerreoStep?.detail?.includes("Meristation list Daguerreo without dating it") ||
   !goldChokerDaguerreoStep?.detail?.includes("Xiamut Daguerreo tables also omit it") ||
   !goldChokerDaguerreoStep?.detail?.includes("keep the candidate window-unverified")) {
   errors.push("Gold Choker must link its Disc III seller claims and counterevidence to the item, recipe, route, objective, and walkthrough, while preserving the unverified window and live-stock caveat.");
