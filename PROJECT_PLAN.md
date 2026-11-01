@@ -1,6 +1,8 @@
 # Project plan
 
-Last updated: 2026-10-30
+Last updated: 2026-11-01
+
+**Latest B02/B05 Disc II Dali Rubber Helm shop cross-check (2026-11-01):** Caves of Narshe's Disc II map lists Dali's Rubber Helm for 250 Gil, and Syumimania's PlayStation armor list names Dali as a seller on Discs I–IV. Added the optional Disc II return path and checklist objective, tied them to the Dali walkthrough, updated the Rubber Helm ability chapter index, and guarded the path/source/objective links in the data audit. Modern-release displayed stock remains unverified. Lint, typecheck, data audit, production build, and whitespace checks pass with 0 audit errors and 190 coverage warnings across 44 chapters, 143 missables, 875 objectives, and 498 sources. Catalog: 265 items, 1,690 acquisition paths, 64 recipes, 176 inventory targets, and 405 ability claims. Tests and direct gameplay/release verification were not run; Vite's large-chunk advisory remains.
 
 **Latest B01 Disc IV Mois letter-scope cross-check (2026-10-30):** Linked Flactem as an independent list of the Disc I Mois-to-Gumo letter and separate Disc IV Kumool-to-Mois-to-Noggy chain, and added Gamer Guides as a second source saying earlier-disc letters do not affect the Disc IV repair quest. Neither source establishes whether the original Gumo letter can be recovered during the later visit. Lint, typecheck, audit, production build, and whitespace checks pass with 0 audit errors and 190 coverage warnings; tests were not run. Vite's large-chunk advisory remains.
 

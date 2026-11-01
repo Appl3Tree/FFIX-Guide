@@ -1637,14 +1637,14 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "journey-treno-south-gate-and-dali",
         title: "Alexandria Station and South Gate — optional Dali return",
         summary: "The left branch returns to Dali; the right branch continues through South Gate toward Treno.",
-        sourceIds: ["gamefaqs-journey-to-treno-71891", "jegged-summit-station", "gamerguides-summit-station", "flactem-disc-2-south-gate-treno"],
+        sourceIds: ["gamefaqs-journey-to-treno-71891", "jegged-summit-station", "gamerguides-summit-station", "flactem-disc-2-south-gate-treno", "cavesofnarshe-ff9-disc-2-map", "syumimania-armor-locations"],
         steps: [
           {
             id: "journey-treno-dali-garden-elixir",
             kind: "optional",
-            text: "At Alexandria Station, Part-Time Worker Mary can sell supplies. If you want a Dali side trip, take the left fork and use the Gate Pass to enter the village. The old woman has left the garden, so open the chest she previously blocked for an Elixir; then return to the station and take the right fork toward South Gate.",
-            detail: "The garden chest is newly accessible on this visit and is not established as a permanent-loss item. Dali's later accessibility and the Elixir's complete replacement routes remain outside this chapter's current verification.",
-            objectiveIds: ["disc-2.journey-to-treno.dali-elixir"],
+            text: "At Alexandria Station, Part-Time Worker Mary can sell supplies. If you want a Dali side trip, take the left fork and use the Gate Pass to enter the village. Review the equipment shop for Rubber Helm (250 Gil) if needed, then open the garden chest the old woman previously blocked for an Elixir. Return to the station and take the right fork toward South Gate.",
+            detail: "Caves of Narshe's Disc II map lists Rubber Helm at Dali for 250 Gil, and Syumimania's PlayStation armor list includes Dali on Discs I–IV; check the displayed stock in the active release. The garden chest is newly accessible on this visit and is a separate pickup from the optional shop purchase.",
+            objectiveIds: ["disc-2.journey-to-treno.dali-elixir", "disc-2.journey-to-treno.dali-rubber-helm-stock"],
           },
           {
             id: "journey-treno-south-gate-pickup",

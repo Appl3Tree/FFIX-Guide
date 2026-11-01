@@ -1,6 +1,8 @@
 # Content coverage
 
-Last updated: 2026-10-30
+Last updated: 2026-11-01
+
+Latest B02/B05 Disc II Dali Rubber Helm shop cross-check (2026-11-01): Caves of Narshe lists the 250-Gil sale in its Disc II map; Syumimania's PlayStation armor list dates the Dali sale to Discs I–IV. The optional Gate Pass return now has a separate item-acquisition path and checklist objective linked to the guide step. The item ability chapter index and data audit cover the added chapter/source/objective. Modern-release displayed stock remains unverified. Lint, typecheck, data audit (0 errors; 190 coverage warnings), production build, and `git diff --check` pass. Audit covers 44 chapters, 143 missables, 875 objectives, and 498 sources; catalog has 265 items, 1,690 paths, 64 recipes, 176 targets, and 405 ability claims. Tests and gameplay/release checks were not run. Vite's large-chunk advisory remains.
 
 Latest B01 Disc IV Mois letter-scope cross-check (2026-10-30): Linked Flactem's separate Disc I Mois-to-Gumo and Disc IV Kumool-to-Mois-to-Noggy entries, plus Gamer Guides' statement that earlier-disc letters do not affect the Disc IV repair quest, to the Mois missable warning. These sources do not establish recovery of the original Gumo letter during the later visit, so that question remains unresolved. Lint, typecheck, data audit, production build, and whitespace checks pass with 0 audit errors and 190 coverage warnings; tests were not run. Vite's large-chunk advisory remains.
 

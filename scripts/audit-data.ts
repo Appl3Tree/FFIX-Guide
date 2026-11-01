@@ -4534,6 +4534,7 @@ const evilForestLaterRecoveryPaths = [
   ["item-path.disc-1.village-of-dali.phoenix-down-shop", "game-item.phoenix-down"],
   ["item-path.disc-1.village-of-dali.wrist-shop", "game-item.wrist"],
   ["item-path.disc-1.village-of-dali.rubber-helm-shop", "game-item.rubber-helm"],
+  ["item-path.disc-2.journey-to-treno.rubber-helm-dali-return-shop", "game-item.rubber-helm"],
 ];
 const primaVistaCinnaShopProducts = [
   { itemId: "game-item.potion", price: 50 },
@@ -11087,6 +11088,33 @@ if (
   !gamefaqsShopsSource?.notes.includes("the Summit stock is first-visit only")
 ) {
   errors.push("Summit Station's six limited-window shop paths must link to the sourced optional stock-review checkpoint, retain their listed prices, and distinguish this seller's closure from later item-type routes.");
+}
+const daliRubberHelmDisc1Path = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.village-of-dali.rubber-helm-shop");
+const daliRubberHelmDisc2Path = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.journey-to-treno.rubber-helm-dali-return-shop");
+const daliRubberHelmDisc2Objective = objectivesById.get("disc-2.journey-to-treno.dali-rubber-helm-stock");
+const daliRubberHelmDisc2Step = walkthroughChapters
+  .find((chapter) => chapter.areaId === "disc-2.journey-to-treno")
+  ?.sections.flatMap((section) => section.steps)
+  .find((step) => step.id === "journey-treno-dali-garden-elixir");
+const daliRubberHelmSourceIds = ["cavesofnarshe-ff9-disc-2-map", "syumimania-armor-locations"];
+if (
+  !daliRubberHelmDisc1Path || daliRubberHelmDisc1Path.availability !== "repeatable" ||
+  !daliRubberHelmDisc2Path || daliRubberHelmDisc2Path.itemId !== "game-item.rubber-helm" ||
+  daliRubberHelmDisc2Path.chapterId !== "disc-2.journey-to-treno" || daliRubberHelmDisc2Path.method !== "shop" ||
+  daliRubberHelmDisc2Path.availability !== "repeatable" || daliRubberHelmDisc2Path.shopId !== "dali.weapon-shop" ||
+  daliRubberHelmDisc2Path.cost?.currency !== "gil" || daliRubberHelmDisc2Path.cost.amount !== 250 ||
+  !daliRubberHelmDisc2Path.walkthroughObjectiveIds?.includes("disc-2.journey-to-treno.dali-rubber-helm-stock") ||
+  daliRubberHelmSourceIds.some((sourceId) => !daliRubberHelmDisc2Path.sourceIds.includes(sourceId)) ||
+  !daliRubberHelmDisc2Path.conditions?.includes("optional Gate Pass detour") ||
+  !daliRubberHelmDisc2Path.conditions?.includes("Check the displayed stock in the active release") ||
+  !daliRubberHelmDisc2Objective || daliRubberHelmDisc2Objective.category !== "collection" ||
+  !daliRubberHelmDisc2Objective.chapterIds?.includes("disc-2.journey-to-treno") ||
+  daliRubberHelmSourceIds.some((sourceId) => !daliRubberHelmDisc2Objective.sourceIds.includes(sourceId)) ||
+  !daliRubberHelmDisc2Step?.objectiveIds?.includes("disc-2.journey-to-treno.dali-rubber-helm-stock") ||
+  !daliRubberHelmDisc2Step?.text.includes("Rubber Helm (250 Gil)") ||
+  !daliRubberHelmDisc2Step.detail?.includes("check the displayed stock in the active release")
+) {
+  errors.push("Rubber Helm's Dali seller evidence must cover the initial and Disc II routes, preserve the 250-Gil price and optional-return link, and retain the active-release stock caveat.");
 }
 const southGateAcquisitionExpectations: [string, string, string, string, string][] = [
   ["item-path.disc-1.journey-to-burmecia.bohden-gate-multina-racket", "game-item.multina-racket", "disc-1.journey-to-burmecia", "single-use", "disc-1.journey-to-burmecia.south-gate-pickups"],

@@ -764,7 +764,8 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-1.evil-forest",
     "disc-1.village-of-dali",
     "disc-1.lindblum",
-    "disc-1.journey-to-burmecia"
+    "disc-1.journey-to-burmecia",
+    "disc-2.journey-to-treno"
   ],
   "game-item.rubber-suit": [
     "disc-3.breaking-the-seal",
