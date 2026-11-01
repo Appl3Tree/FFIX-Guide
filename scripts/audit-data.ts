@@ -4535,6 +4535,8 @@ const evilForestLaterRecoveryPaths = [
   ["item-path.disc-1.village-of-dali.wrist-shop", "game-item.wrist"],
   ["item-path.disc-1.village-of-dali.rubber-helm-shop", "game-item.rubber-helm"],
   ["item-path.disc-2.journey-to-treno.rubber-helm-dali-return-shop", "game-item.rubber-helm"],
+  ["item-path.disc-3.card-tournament.rubber-helm-dali-return-shop", "game-item.rubber-helm"],
+  ["item-path.disc-4.return-to-gaia.rubber-helm-dali-shop", "game-item.rubber-helm"],
 ];
 const primaVistaCinnaShopProducts = [
   { itemId: "game-item.potion", price: 50 },
@@ -11096,6 +11098,18 @@ const daliRubberHelmDisc2Step = walkthroughChapters
   .find((chapter) => chapter.areaId === "disc-2.journey-to-treno")
   ?.sections.flatMap((section) => section.steps)
   .find((step) => step.id === "journey-treno-dali-garden-elixir");
+const daliRubberHelmDisc3Path = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.card-tournament.rubber-helm-dali-return-shop");
+const daliRubberHelmDisc3Objective = objectivesById.get("disc-3.card-tournament.dali-detour");
+const daliRubberHelmDisc3Step = walkthroughChapters
+  .find((chapter) => chapter.areaId === "disc-3.card-tournament")
+  ?.sections.flatMap((section) => section.steps)
+  .find((step) => step.id === "card-tournament-dali-mayor-key");
+const daliRubberHelmDisc4Path = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.rubber-helm-dali-shop");
+const daliRubberHelmDisc4Objective = objectivesById.get("disc-4.return-to-gaia.dali-rubber-helm-stock");
+const daliRubberHelmDisc4Step = walkthroughChapters
+  .find((chapter) => chapter.areaId === "disc-4.return-to-gaia")
+  ?.sections.flatMap((section) => section.steps)
+  .find((step) => step.id === "gaia-return-dali-rubber-helm-shop");
 const daliRubberHelmSourceIds = ["cavesofnarshe-ff9-disc-2-map", "syumimania-armor-locations"];
 if (
   !daliRubberHelmDisc1Path || daliRubberHelmDisc1Path.availability !== "repeatable" ||
@@ -11112,9 +11126,37 @@ if (
   daliRubberHelmSourceIds.some((sourceId) => !daliRubberHelmDisc2Objective.sourceIds.includes(sourceId)) ||
   !daliRubberHelmDisc2Step?.objectiveIds?.includes("disc-2.journey-to-treno.dali-rubber-helm-stock") ||
   !daliRubberHelmDisc2Step?.text.includes("Rubber Helm (250 Gil)") ||
-  !daliRubberHelmDisc2Step.detail?.includes("check the displayed stock in the active release")
+  !daliRubberHelmDisc2Step.detail?.includes("check the displayed stock in the active release") ||
+  !daliRubberHelmDisc3Path || daliRubberHelmDisc3Path.itemId !== "game-item.rubber-helm" ||
+  daliRubberHelmDisc3Path.chapterId !== "disc-3.card-tournament" || daliRubberHelmDisc3Path.method !== "shop" ||
+  daliRubberHelmDisc3Path.availability !== "repeatable" || daliRubberHelmDisc3Path.shopId !== "dali.weapon-shop" ||
+  daliRubberHelmDisc3Path.cost?.currency !== "gil" || daliRubberHelmDisc3Path.cost.amount !== 250 ||
+  !daliRubberHelmDisc3Path.walkthroughObjectiveIds?.includes("disc-3.card-tournament.dali-detour") ||
+  !["syumimania-armor-locations", "gamefaqs-card-tournament-71891"].every((sourceId) => daliRubberHelmDisc3Path.sourceIds.includes(sourceId)) ||
+  !daliRubberHelmDisc3Path.conditions?.includes("Check the displayed stock in the active release") ||
+  !daliRubberHelmDisc3Objective || daliRubberHelmDisc3Objective.category !== "collection" ||
+  !daliRubberHelmDisc3Objective.chapterIds?.includes("disc-3.card-tournament") ||
+  !daliRubberHelmDisc3Objective.sourceIds.includes("syumimania-armor-locations") ||
+  !daliRubberHelmDisc3Step?.objectiveIds?.includes("disc-3.card-tournament.dali-detour") ||
+  !daliRubberHelmDisc3Step?.text.includes("Rubber Helm (250 Gil)") ||
+  !daliRubberHelmDisc3Step.detail?.includes("displayed stock in the active release") ||
+  !daliRubberHelmDisc4Path || daliRubberHelmDisc4Path.itemId !== "game-item.rubber-helm" ||
+  daliRubberHelmDisc4Path.chapterId !== "disc-4.return-to-gaia" || daliRubberHelmDisc4Path.method !== "shop" ||
+  daliRubberHelmDisc4Path.availability !== "repeatable" || daliRubberHelmDisc4Path.shopId !== "dali.weapon-shop" ||
+  daliRubberHelmDisc4Path.cost?.currency !== "gil" || daliRubberHelmDisc4Path.cost.amount !== 250 ||
+  !daliRubberHelmDisc4Path.walkthroughObjectiveIds?.includes("disc-4.return-to-gaia.dali-rubber-helm-stock") ||
+  !["syumimania-armor-locations", "cour89-dali-village"].every((sourceId) => daliRubberHelmDisc4Path.sourceIds.includes(sourceId)) ||
+  !daliRubberHelmDisc4Path.conditions?.includes("does not list the inventory") ||
+  !daliRubberHelmDisc4Path.conditions?.includes("check the displayed stock in the active release") ||
+  !daliRubberHelmDisc4Objective || daliRubberHelmDisc4Objective.category !== "collection" ||
+  !daliRubberHelmDisc4Objective.chapterIds?.includes("disc-4.return-to-gaia") ||
+  !["syumimania-armor-locations", "cour89-dali-village"].every((sourceId) => daliRubberHelmDisc4Objective.sourceIds.includes(sourceId)) ||
+  !daliRubberHelmDisc4Step?.objectiveIds?.includes("disc-4.return-to-gaia.dali-rubber-helm-stock") ||
+  !daliRubberHelmDisc4Step?.text.includes("another Rubber Helm") ||
+  !daliRubberHelmDisc4Step.detail?.includes("does not list the inventory") ||
+  !daliRubberHelmDisc4Step.detail.includes("confirm displayed stock in the active release")
 ) {
-  errors.push("Rubber Helm's Dali seller evidence must cover the initial and Disc II routes, preserve the 250-Gil price and optional-return link, and retain the active-release stock caveat.");
+  errors.push("Rubber Helm's Dali seller evidence must cover the Disc I–IV routes, preserve the 250-Gil price and route links, and retain the active-release stock caveat.");
 }
 const southGateAcquisitionExpectations: [string, string, string, string, string][] = [
   ["item-path.disc-1.journey-to-burmecia.bohden-gate-multina-racket", "game-item.multina-racket", "disc-1.journey-to-burmecia", "single-use", "disc-1.journey-to-burmecia.south-gate-pickups"],
