@@ -3989,12 +3989,15 @@ const cleyraRecoveryWalkthroughChapter = walkthroughChapters.find((chapter) => c
 const cleyraRecoveryWalkthroughLinked = cleyraRecoveryWalkthroughChapter?.sections.some((section) =>
   section.steps.some((step) => step.objectiveIds?.includes(cleyraRecoveryCheckpointId)),
 );
+const cleyraRecoveryWalkthroughStep = cleyraRecoveryWalkthroughChapter?.sections.flatMap((section) => section.steps)
+  .find((step) => step.id === "return-lindblum-shop-preparation");
 const cleyraLindblumRecoveryExpectations = [
   ["partisan", 1600], ["multina-racket", 750], ["flame-staff", 1100], ["ice-staff", 980],
   ["mythril-gloves", 980], ["mythril-armlet", 500], ["thunder-gloves", 1200],
   ["mages-hat", 600], ["mythril-helm", 1000], ["phoenix-down", 150], ["potion", 50],
   ["eye-drops", 50], ["annoyntment", 150],
 ] as const;
+const cleyraRecoveryTableSourceIds = ["cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops"] as const;
 if (
   !cleyraRecoveryObjective || cleyraRecoveryObjective.chapterIds[0] !== "disc-2.return-to-lindblum" ||
   !cleyraRecoveryObjective.sourceIds.includes("gamefaqs-return-to-lindblum-71891") ||
@@ -4002,14 +4005,29 @@ if (
   !cleyraRecoveryObjective.sourceIds.includes("gamefaqs-items-71891") || !cleyraRecoveryWalkthroughLinked ||
   cleyraLindblumRecoveryExpectations.some(([slug, price]) => {
     const path = itemAcquisitionPaths.find((candidate) => candidate.id === `item-path.disc-2.return-to-lindblum.cleyra-recovery.${slug}`);
+    const priceCrossCheck = slug === "multina-racket"
+      ? "RPGClassics lists Multina Racket for 750 Gil, matching GameFAQs; Caves of Narshe lists 760 Gil"
+      : `Both tables list this item for ${price.toLocaleString("en-US")} Gil, matching GameFAQs.`;
     return !path || path.itemId !== `game-item.${slug}` || path.chapterId !== "disc-2.return-to-lindblum" ||
       path.method !== "shop" || path.availability !== "window-unverified" || path.cost?.amount !== price ||
       !path.walkthroughObjectiveIds?.includes(cleyraRecoveryCheckpointId) ||
       !["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891"].every((sourceId) => path.sourceIds.includes(sourceId)) ||
+      !cleyraRecoveryTableSourceIds.every((sourceId) => path.sourceIds.includes(sourceId)) ||
+      !path.conditions?.includes("Caves of Narshe's Disc II map and RPGClassics' PlayStation shop tables also list this product in the post-attack Lindblum stock") ||
+      !path.conditions?.includes(priceCrossCheck) ||
+      !path.conditions?.includes("These are published table listings, not direct menu checks") ||
       !path.conditions?.includes("newer-release stock has not been independently verified");
-  })
+  }) ||
+  cleyraLindblumRecoveryExpectations.some(([slug]) => {
+    const item = gameItems.find((candidate) => candidate.id === `game-item.${slug}`);
+    return !item || !cleyraRecoveryTableSourceIds.every((sourceId) => item.sourceIds.includes(sourceId));
+  }) ||
+  cleyraRecoveryTableSourceIds.some((sourceId) => !cleyraRecoveryObjective.sourceIds.includes(sourceId)) ||
+  !cleyraRecoveryWalkthroughStep?.detail?.includes("Caves of Narshe's Disc II map and RPGClassics' PlayStation shop tables also list all 13 items in the post-attack Lindblum stock") ||
+  !sources.find((source) => source.id === "cavesofnarshe-ff9-disc-2-map")?.notes.includes("Its Disc II post-attack Lindblum tables also list all 13 Cleyra recovery products") ||
+  !sources.find((source) => source.id === "rpgclassics-shops")?.notes.includes("Its paired post-attack Lindblum Dragoos and Alice's Item Shop tables list all 13 item types used as Cleyra recovery routes")
 ) {
-  errors.push("All 13 post-Cleyra Lindblum item-type recoveries must remain source-linked, price-checked, scoped to the PS route, and connected to their walkthrough checkpoint.");
+  errors.push("All 13 post-Cleyra Lindblum item-type recoveries must retain GameFAQs, Caves of Narshe, and RPGClassics table evidence, source-linked item records, exact prices, PS route scope, unresolved live/release stock behavior, and the walkthrough checkpoint.");
 }
 const needleForkDisc2LindblumRecovery = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.cleyra-recovery.needle-fork");
 const needleForkIpsenRecovery = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.ipsens-castle.cleyra-recovery.needle-fork-mogshop");
@@ -6008,7 +6026,7 @@ if (
   !multinaRacketDisc2RecoveryPath ||
   multinaRacketDisc2RecoveryPath.availability !== "window-unverified" ||
   multinaRacketDisc2RecoveryPath.cost?.amount !== 750 ||
-  !multinaRacketDisc2RecoveryPath.conditions.includes("GameFAQs Shops and RPGClassics list Multina Racket for 750 Gil, while Caves of Narshe's Disc II Lindblum listing gives 760 Gil") ||
+  !multinaRacketDisc2RecoveryPath.conditions.includes("Caves of Narshe lists 760 Gil, so preserve this table price conflict and check the displayed price") ||
   !multinaRacketDisc2RecoveryPath.sourceIds.includes("rpgclassics-shops") ||
   !multinaRacketDisc2RecoveryPath.sourceIds.includes("cavesofnarshe-ff9-disc-2-map") ||
   !gameItems.find((item) => item.id === "game-item.multina-racket")?.sourceIds.includes("cavesofnarshe-ff9-disc-2-map") ||
