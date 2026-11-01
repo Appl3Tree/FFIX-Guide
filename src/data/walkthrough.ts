@@ -3926,7 +3926,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "card-tournament-dali-detour",
         title: "Dali detour — get the Mayor's Key and Burman Coffee",
         summary: "After the second match and its ATEs, leave Treno through South Gate and return to Dali before playing round three.",
-        sourceIds: ["gamefaqs-card-tournament-71891", "jegged-treno-tournament", "elitegrindlab-treno-tournament", "rpgclassics-treno-tournament", "flactem-disc-3-treno", "flactem-morrid-coffee", "gamerguides-rare-coffees", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-3-map", "syumimania-armor-locations"],
+        sourceIds: ["gamefaqs-card-tournament-71891", "jegged-treno-tournament", "elitegrindlab-treno-tournament", "rpgclassics-treno-tournament", "flactem-disc-3-treno", "flactem-morrid-coffee", "gamerguides-rare-coffees", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-3-map", "syumimania-armor-locations", "gamefaqs-items-71891", "gamefaqs-item-locations-54996"],
         steps: [
           {
             id: "card-tournament-return-to-quan",
@@ -3938,7 +3938,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "card-tournament-dali-mayor-key",
             kind: "cutoff",
             text: "Before leaving Dali, check the weapon shop for Rubber Helm (250 Gil) if another copy would help and Bronze Gloves (480 Gil) if you missed Lindblum's earlier shop copy. In the Mayor's House, search the desk for Mini-Brahne. Search the desk again until the Mayor's son falls asleep, then inspect the heater for Mayor's Key. In the windmill, climb the ladder for Cachusha and Elixir, unlock the back room, and take 30,000 Gil from the chest beside the chocobo pen.",
-            detail: "Syumimania's PlayStation armor list names Dali as a Rubber Helm seller on Discs I–IV. GameFAQs Shops lists the item in Dali's opening Weapon Shop table but does not document a Disc III restock; the omission does not prove the later sale is absent, so check displayed stock in the active release. Caves of Narshe's Disc III map lists Bronze Gloves in Dali's equipment stock, and GameFAQs routes this return after the tournament's second match. Inspect the 30,000-Gil chest a second time and choose to reach underneath it for Burman Coffee. This is the tournament-window pickup required for Morrid's Coffee quest and the Theater Ship Model reward.",
+            detail: "Syumimania's PlayStation armor list names Dali as a Rubber Helm seller on Discs I–IV. GameFAQs Items and Xenomic's item-location guide list Dali as a seller without giving a disc range. GameFAQs Shops lists the item in Dali's opening Weapon Shop table but does not document a Disc III restock; this omission does not prove the later sale is absent. Treat the Disc III seller window as unverified and check displayed stock in the active release. Caves of Narshe's Disc III map lists Bronze Gloves in Dali's equipment stock, and GameFAQs routes this return after the tournament's second match. Inspect the 30,000-Gil chest a second time and choose to reach underneath it for Burman Coffee. This is the tournament-window pickup required for Morrid's Coffee quest and the Theater Ship Model reward.",
             objectiveIds: ["disc-3.card-tournament.dali-detour"],
           },
           {
@@ -6287,13 +6287,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "gaia-return-dali-aries",
         title: "Dali — recover Aries Stellazzio if needed",
         summary: "The Disc IV route can return to Dali for the Aries Stellazzio. Search the windmill's ground floor behind its central pillar/crank structure.",
-        sourceIds: ["gamefaqs-return-to-gaia-71891", "gamefaqs-stellazzio-71891", "gamerguides-stellazzios", "megane-kangaroo-disc4-burmecia-recovery", "syumimania-armor-locations", "cour89-dali-village", "gamefaqs-shops-71891"],
+        sourceIds: ["gamefaqs-return-to-gaia-71891", "gamefaqs-stellazzio-71891", "gamerguides-stellazzios", "megane-kangaroo-disc4-burmecia-recovery", "syumimania-armor-locations", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "cour89-dali-village", "gamefaqs-shops-71891"],
         steps: [
           {
             id: "gaia-return-dali-rubber-helm-shop",
             kind: "optional",
             text: "If another Rubber Helm is useful, visit Dali's weapon shop and check its current inventory before leaving town.",
-            detail: "Syumimania's PlayStation armor list gives Dali's Rubber Helm price as 250 Gil and lists the seller on Discs I–IV. Cour89 identifies Part-Time Mary as the Disc IV shop clerk but does not list the inventory. GameFAQs Shops lists Rubber Helm in its opening Dali Weapon Shop table and has no Disc IV Dali equipment listing; that omission does not settle the later seller claim. Confirm displayed stock in the active release.",
+            detail: "Syumimania's PlayStation armor list gives Dali's Rubber Helm price as 250 Gil and lists the seller on Discs I–IV. GameFAQs Items and Xenomic's item-location guide name Dali as a seller without giving a disc range. Cour89 identifies Part-Time Mary as the Disc IV shop clerk but does not list the inventory. GameFAQs Shops lists Rubber Helm in its opening Dali Weapon Shop table and has no Disc IV Dali equipment listing; that omission does not settle the later seller claim. Treat this Disc IV seller window as unverified and confirm displayed stock in the active release.",
             objectiveIds: ["disc-4.return-to-gaia.dali-rubber-helm-stock"],
           },
           {
