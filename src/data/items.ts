@@ -531,6 +531,7 @@ const rubberHelmReferenceSources = [
   "elitegrindlab-evil-forest",
   "cavesofnarshe-ff9-disc-2-map",
   "syumimania-armor-locations",
+  "jinsoku-rubber-helm",
 ];
 const cachushaReferenceSources = [
   "gamefaqs-items-71891",
@@ -1994,7 +1995,7 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     shopId: "dali.weapon-shop",
     shopName: "Dali Weapon Shop",
     cost: { currency: "gil", amount: 250 },
-    conditions: "GameFAQs' PlayStation Equipment List and Syumimania's PlayStation armor list name Dali as a 250-Gil Rubber Helm seller on Discs I–IV; Caves of Narshe independently lists Disc II stock. Displayed stock in modern releases has not been checked.",
+    conditions: "GameFAQs' PlayStation Equipment List, Syumimania's armor list, and Jinsoku's original-PS1 headgear guide name Dali as a 250-Gil Rubber Helm seller on Discs I–IV; Caves of Narshe independently lists Disc II stock. Displayed stock in modern releases has not been checked.",
     sourceIds: rubberHelmReferenceSources,
   },
   {
@@ -2007,7 +2008,7 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     shopId: "dali.weapon-shop",
     shopName: "Dali Weapon Shop",
     cost: { currency: "gil", amount: 250 },
-    conditions: "GameFAQs' PlayStation Equipment List and Syumimania's armor list name Dali as a 250-Gil Rubber Helm seller on Discs I–IV; Caves of Narshe's Disc II map lists the item in Dali's equipment stock. Reach Dali by the optional Gate Pass detour after Black Waltz 3. Check the displayed stock in the active release.",
+    conditions: "GameFAQs' PlayStation Equipment List, Syumimania's armor list, and Jinsoku's original-PS1 headgear guide name Dali as a 250-Gil Rubber Helm seller on Discs I–IV; Caves of Narshe's Disc II map lists the item in Dali's equipment stock. Reach Dali by the optional Gate Pass detour after Black Waltz 3. Check the displayed stock in the active release.",
     walkthroughObjectiveIds: ["disc-2.journey-to-treno.dali-rubber-helm-stock"],
     sourceIds: [
       ...rubberHelmReferenceSources,
@@ -2026,9 +2027,9 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     shopId: "dali.weapon-shop",
     shopName: "Dali Weapon Shop (Disc III return)",
     cost: { currency: "gil", amount: 250 },
-    conditions: "GameFAQs' PlayStation Equipment List explicitly lists Dali as a Rubber Helm seller on Discs I–IV, and Caves of Narshe's search-indexed Disc III map lists the item for 250 Gil in Dali's equipment stock; the Caves page returned 403 on direct retrieval. GameFAQs Shops lists Rubber Helm in its opening Dali table but does not provide a later Dali equipment table, so that omission does not counter the disc-scoped listing. GameFAQs routes the party to Dali after the second card-tournament match. The PlayStation Disc III purchase is supported by two item/shop references; current-release stock remains unverified.",
+    conditions: "GameFAQs' PlayStation Equipment List, Syumimania's armor list, and Jinsoku's original-PS1 headgear guide list Dali as a Rubber Helm seller on Discs I–IV. Caves of Narshe's search-indexed Disc III map lists the item for 250 Gil in Dali's equipment stock; the Caves page returned 403 on direct retrieval. GameFAQs Shops lists Rubber Helm in its opening Dali table but does not provide a later Dali equipment table, so that omission does not counter the disc-scoped listings. GameFAQs routes the party to Dali after the second card-tournament match. The PlayStation Disc III purchase is source-supported; current-release stock remains unverified.",
     walkthroughObjectiveIds: ["disc-3.card-tournament.dali-detour"],
-    sourceIds: ["syumimania-armor-locations", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-card-tournament-71891", "jegged-treno-tournament", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "cavesofnarshe-ff9-disc-3-map"],
+    sourceIds: ["syumimania-armor-locations", "jinsoku-rubber-helm", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-card-tournament-71891", "jegged-treno-tournament", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "cavesofnarshe-ff9-disc-3-map"],
   },
   {
     id: "item-path.disc-4.return-to-gaia.rubber-helm-dali-shop",
@@ -2040,9 +2041,9 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     shopId: "dali.weapon-shop",
     shopName: "Dali Weapon Shop (Disc IV return)",
     cost: { currency: "gil", amount: 250 },
-    conditions: "GameFAQs' PlayStation Equipment List and Syumimania's armor list both name Dali as a Rubber Helm seller on Discs I–IV. Cour89 identifies the Disc IV Dali weapon-shop clerk as Part-Time Mary but does not list the inventory. GameFAQs Shops lists Rubber Helm in the opening Dali Weapon Shop table but gives no later Dali equipment inventory. Caves of Narshe's Disc IV map lists no shops under Dali, counterevidence to the two all-disc seller listings. Keep the Disc IV window unverified and confirm stock in the active release.",
+    conditions: "GameFAQs' PlayStation Equipment List, Syumimania's armor list, and Jinsoku's original-PS1 headgear guide all list Dali as a Rubber Helm seller on Discs I–IV. Cour89 identifies Part-Time Mary as the Disc IV clerk but does not list inventory. GameFAQs Shops publishes only the opening Dali table. RPGClassics lists Eve's Dali shop under Disc I but has no Disc IV Dali row; Caves of Narshe's Disc IV map says Dali has no shops. These table omissions counter the all-disc seller listings without proving the live shop is closed. Keep the Disc IV window unverified and confirm stock in the active release.",
     walkthroughObjectiveIds: ["disc-4.return-to-gaia.dali-rubber-helm-stock"],
-    sourceIds: ["syumimania-armor-locations", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "cour89-dali-village", "gamefaqs-return-to-gaia-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "cavesofnarshe-ff9-disc-4-map"],
+    sourceIds: ["syumimania-armor-locations", "jinsoku-rubber-helm", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "cour89-dali-village", "gamefaqs-return-to-gaia-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-shops", "cavesofnarshe-ff9-disc-4-map"],
   },
   {
     id: "item-path.disc-1.journey-to-burmecia.rubber-helm-summit-station-shop",

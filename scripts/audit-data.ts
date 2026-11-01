@@ -2080,7 +2080,7 @@ if (!bronzeGlovesLindblumPath || bronzeGlovesLindblumPath.itemId !== "game-item.
   !bronzeGlovesDaliDisc3Path.walkthroughObjectiveIds?.includes("disc-3.card-tournament.dali-detour") ||
   !bronzeGlovesDaliObjective?.sourceIds.includes("gamefaqs-equipment-33383") ||
   !bronzeGlovesDaliStep?.objectiveIds?.includes("disc-3.card-tournament.dali-detour") ||
-  !bronzeGlovesDaliStep?.text.includes("PlayStation Equipment List dates both Dali sellers") ||
+  !bronzeGlovesDaliStep?.text.includes("PlayStation equipment references date Dali's Rubber Helm seller through Disc IV") ||
   !bronzeGlovesDaliStep.detail?.includes("modern-release menu stock remains unverified")) {
   errors.push("Bronze Gloves must distinguish Lindblum's pre-Cleyra stock cutoff from the source-supported Disc III Dali seller and retain the modern-release caveat.");
 }
@@ -11363,37 +11363,41 @@ if (
   daliRubberHelmDisc3Path.availability !== "repeatable" || daliRubberHelmDisc3Path.shopId !== "dali.weapon-shop" ||
   daliRubberHelmDisc3Path.cost?.currency !== "gil" || daliRubberHelmDisc3Path.cost.amount !== 250 ||
   !daliRubberHelmDisc3Path.walkthroughObjectiveIds?.includes("disc-3.card-tournament.dali-detour") ||
-  !["syumimania-armor-locations", "gamefaqs-card-tournament-71891", "gamefaqs-equipment-33383", "cavesofnarshe-ff9-disc-3-map"].every((sourceId) => daliRubberHelmDisc3Path.sourceIds.includes(sourceId)) ||
+  !["syumimania-armor-locations", "jinsoku-rubber-helm", "gamefaqs-card-tournament-71891", "gamefaqs-equipment-33383", "cavesofnarshe-ff9-disc-3-map"].every((sourceId) => daliRubberHelmDisc3Path.sourceIds.includes(sourceId)) ||
   !daliRubberHelmDisc3Path.sourceIds.includes("gamefaqs-shops-71891") ||
-  !daliRubberHelmDisc3Path.conditions?.includes("explicitly lists Dali as a Rubber Helm seller on Discs I–IV") ||
+  !daliRubberHelmDisc3Path.conditions?.includes("list Dali as a Rubber Helm seller on Discs I–IV") ||
   !daliRubberHelmDisc3Path.conditions?.includes("current-release stock remains unverified") ||
   !daliRubberHelmDisc3Objective || daliRubberHelmDisc3Objective.category !== "collection" ||
   !daliRubberHelmDisc3Objective.chapterIds?.includes("disc-3.card-tournament") ||
   !daliRubberHelmDisc3Objective.sourceIds.includes("syumimania-armor-locations") ||
   !daliRubberHelmDisc3Objective.sourceIds.includes("gamefaqs-shops-71891") ||
   !daliRubberHelmDisc3Objective.sourceIds.includes("gamefaqs-equipment-33383") ||
+  !daliRubberHelmDisc3Objective.sourceIds.includes("jinsoku-rubber-helm") ||
   !daliRubberHelmDisc3Objective.sourceIds.includes("cavesofnarshe-ff9-disc-3-map") ||
   !daliRubberHelmDisc3Step?.objectiveIds?.includes("disc-3.card-tournament.dali-detour") ||
-  !daliRubberHelmDisc3Step?.text.includes("PlayStation Equipment List dates both Dali sellers") ||
-  !daliRubberHelmDisc3Step.detail?.includes("GameFAQs' PlayStation Equipment List dates Dali's 250-Gil Rubber Helm") ||
+  !daliRubberHelmDisc3Step?.text.includes("PlayStation equipment references date Dali's Rubber Helm seller through Disc IV") ||
+  !daliRubberHelmDisc3Step.detail?.includes("GameFAQs' PlayStation Equipment List and Jinsoku's headgear guide date Dali's Rubber Helm sale to Discs I–IV") ||
+  !daliRubberHelmDisc3Step.detail?.includes("Jinsoku's headgear guide date Dali's Rubber Helm sale to Discs I–IV") ||
   !daliRubberHelmDisc3Step.detail?.includes("modern-release menu stock remains unverified") ||
   !daliRubberHelmDisc4Path || daliRubberHelmDisc4Path.itemId !== "game-item.rubber-helm" ||
   daliRubberHelmDisc4Path.chapterId !== "disc-4.return-to-gaia" || daliRubberHelmDisc4Path.method !== "shop" ||
   daliRubberHelmDisc4Path.availability !== "window-unverified" || daliRubberHelmDisc4Path.shopId !== "dali.weapon-shop" ||
   daliRubberHelmDisc4Path.cost?.currency !== "gil" || daliRubberHelmDisc4Path.cost.amount !== 250 ||
   !daliRubberHelmDisc4Path.walkthroughObjectiveIds?.includes("disc-4.return-to-gaia.dali-rubber-helm-stock") ||
-  !["syumimania-armor-locations", "cour89-dali-village", "gamefaqs-equipment-33383", "cavesofnarshe-ff9-disc-4-map"].every((sourceId) => daliRubberHelmDisc4Path.sourceIds.includes(sourceId)) ||
+  !["syumimania-armor-locations", "jinsoku-rubber-helm", "cour89-dali-village", "gamefaqs-equipment-33383", "rpgclassics-shops", "cavesofnarshe-ff9-disc-4-map"].every((sourceId) => daliRubberHelmDisc4Path.sourceIds.includes(sourceId)) ||
   !daliRubberHelmDisc4Path.sourceIds.includes("gamefaqs-shops-71891") ||
-  !daliRubberHelmDisc4Path.conditions?.includes("does not list the inventory") ||
-  !daliRubberHelmDisc4Path.conditions?.includes("gives no later Dali equipment inventory") ||
-  !daliRubberHelmDisc4Path.conditions?.includes("counterevidence to the two all-disc seller listings") ||
+  !daliRubberHelmDisc4Path.conditions?.includes("does not list inventory") ||
+  !daliRubberHelmDisc4Path.conditions?.includes("GameFAQs Shops publishes only the opening Dali table") ||
+  !daliRubberHelmDisc4Path.conditions?.includes("These table omissions counter the all-disc seller listings") ||
+  !daliRubberHelmDisc4Path.conditions?.includes("RPGClassics lists Eve's Dali shop under Disc I") ||
   !daliRubberHelmDisc4Path.conditions?.includes("confirm stock in the active release") ||
   !daliRubberHelmDisc4Objective || daliRubberHelmDisc4Objective.category !== "collection" ||
   !daliRubberHelmDisc4Objective.chapterIds?.includes("disc-4.return-to-gaia") ||
-  !["syumimania-armor-locations", "cour89-dali-village", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "cavesofnarshe-ff9-disc-4-map"].every((sourceId) => daliRubberHelmDisc4Objective.sourceIds.includes(sourceId)) ||
+  !["syumimania-armor-locations", "jinsoku-rubber-helm", "cour89-dali-village", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-shops", "cavesofnarshe-ff9-disc-4-map"].every((sourceId) => daliRubberHelmDisc4Objective.sourceIds.includes(sourceId)) ||
   !daliRubberHelmDisc4Step?.objectiveIds?.includes("disc-4.return-to-gaia.dali-rubber-helm-stock") ||
   !daliRubberHelmDisc4Step?.text.includes("another Rubber Helm") ||
   !daliRubberHelmDisc4Step.detail?.includes("does not list inventory") ||
+  !daliRubberHelmDisc4Step.detail?.includes("RPGClassics lists Eve's Dali shop under Disc I but has no Disc IV Dali row") ||
   !daliRubberHelmDisc4Step.detail?.includes("Caves of Narshe's Disc IV map says Dali has no shops") ||
   !daliRubberHelmDisc4Step.detail.includes("Keep this Disc IV seller window unverified") ||
   !sources.find((source) => source.id === "gamefaqs-shops-71891")?.notes.includes("no later Dali equipment restock appears in the Disc III/IV shop tables")

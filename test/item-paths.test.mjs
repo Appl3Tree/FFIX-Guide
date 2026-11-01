@@ -12,6 +12,7 @@ test("Dali Disc III glove and helm purchases use the PlayStation disc listings w
   const rubberHelmDisc4 = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.rubber-helm-dali-shop");
   const tournamentObjective = objectives.find((objective) => objective.id === "disc-3.card-tournament.dali-detour");
   const equipmentList = sources.find((source) => source.id === "gamefaqs-equipment-33383");
+  const jinsokuHeadgear = sources.find((source) => source.id === "jinsoku-rubber-helm");
   const tournamentStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.card-tournament")
     ?.sections.flatMap((section) => section.steps)
     .find((step) => step.id === "card-tournament-dali-mayor-key");
@@ -19,6 +20,8 @@ test("Dali Disc III glove and helm purchases use the PlayStation disc listings w
   assert.equal(equipmentList?.accessed, "2026-11-01");
   assert.match(equipmentList?.notes ?? "", /Bronze Gloves entry lists Dali on Discs I–IV at 480 Gil/);
   assert.match(equipmentList?.notes ?? "", /Rubber Helm entry lists Dali on Discs I–IV at 250 Gil/);
+  assert.match(jinsokuHeadgear?.notes ?? "", /original PlayStation 1 release/);
+  assert.match(jinsokuHeadgear?.notes ?? "", /Dali Village as a Rubber Helm source on all four discs/);
   assert.equal(bronzeGlovesDisc3?.availability, "repeatable");
   assert.equal(bronzeGlovesDisc3?.cost?.amount, 480);
   assert.equal(rubberHelmDisc3?.availability, "repeatable");
@@ -29,12 +32,16 @@ test("Dali Disc III glove and helm purchases use the PlayStation disc listings w
     assert.ok(path?.walkthroughObjectiveIds?.includes("disc-3.card-tournament.dali-detour"));
   }
   assert.ok(tournamentObjective?.sourceIds.includes("gamefaqs-equipment-33383"));
+  assert.ok(tournamentObjective?.sourceIds.includes("jinsoku-rubber-helm"));
   assert.ok(tournamentStep?.objectiveIds?.includes("disc-3.card-tournament.dali-detour"));
   assert.match(tournamentStep?.detail ?? "", /modern-release menu stock remains unverified/);
   assert.equal(rubberHelmDisc4?.availability, "window-unverified");
-  assert.match(rubberHelmDisc4?.conditions ?? "", /counterevidence to the two all-disc seller listings/);
+  assert.match(rubberHelmDisc4?.conditions ?? "", /RPGClassics lists Eve's Dali shop under Disc I/);
+  assert.match(rubberHelmDisc4?.conditions ?? "", /These table omissions counter the all-disc seller listings/);
   assert.match(rubberHelmDisc4?.conditions ?? "", /confirm stock in the active release/);
   assert.ok(rubberHelmDisc4?.sourceIds.includes("cavesofnarshe-ff9-disc-4-map"));
+  assert.ok(rubberHelmDisc4?.sourceIds.includes("rpgclassics-shops"));
+  assert.ok(rubberHelmDisc4?.sourceIds.includes("jinsoku-rubber-helm"));
 });
 
 test("all one-time enemy loot paths link exact slots and encounters, preserving explicit conflicts", () => {
