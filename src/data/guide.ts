@@ -1985,7 +1985,7 @@ export const sources = [
     publisher: "Mr. Bít Tuốt",
     url: "https://mrbittuot.com/games/final-fantasy-ix/trang-bi/arm-gear/",
     accessed: "2026-11-01",
-    notes: "The search-indexed Vietnamese arm-gear guide's Glass Armlet row lists Lindblum (Disc 3) and Treno (Discs 2 and 3), alongside Burmecia, Alexandria, Black Mage Village (Discs 2 and 3), and Summit Station. Its indexed row gives no price or source attribution. Direct retrieval returned a cache miss, so record this as limited secondary evidence of a published location listing; it does not verify live shop stock, exact timing, or release behavior.",
+    notes: "The search-indexed Vietnamese arm-gear guide's Glass Armlet row lists Lindblum (Disc 3), Treno (Discs 2 and 3), Burmecia, Alexandria, Black Mage Village (Discs 2 and 3), and Summit Station. This is the same seller set and disc scope as Jegged's arm-gear entry, including the same disputed Disc III Lindblum and Treno listings. Neither page attributes the list to an upstream source, so independence is unknown and it is not counted as separate corroboration. The row gives no price or source attribution. Direct retrieval returned a cache miss; retain it only as a limited indexed location listing, not evidence of live shop stock, exact timing, or release behavior.",
   },
   {
     id: "ffdq-glass-armlet",

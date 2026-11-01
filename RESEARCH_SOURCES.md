@@ -892,7 +892,7 @@ Item-target quantity correction (2026-10-30): GameFAQs' Need heading groups two 
 
 - [NYUSUKE's Japanese arm-gear item-completion list](https://nyusuke.com/game/ff9/ff9itemArm.html) identifies the Glass Armlet's Lindblum Castle Guest Room pickup and separately says it can be purchased in Alexandria for 250 Gil. The page does not date the Alexandria sale or identify a platform/build.
 - The source is linked to the item record and Alexandria recovery path as item/price corroboration only. GameFAQs' Disc III–IV Alexandria table, _ATadeo_'s Disc III walkthrough listing, and DrSlice's Alexandria (Disk 3) table provide the explicit timing evidence. NYUSUKE does not resolve whether the disputed Disc III Treno/Lindblum candidate sales exist; both remain `window-unverified` pending direct stock evidence.
-- Mr. Bít Tuốt's indexed 2021 Vietnamese arm-gear guide lists Glass Armlet at Lindblum on Disc III and Treno on Discs II–III. The row has no price or source attribution, and direct retrieval returned a cache miss. It strengthens the record of published positive listings but does not verify stock or resolve the conflict with detailed city tables.
+- Mr. Bít Tuốt's indexed 2021 Vietnamese arm-gear guide lists the same Glass Armlet seller set and disc scopes as Jegged, including Lindblum on Disc III and Treno on Discs II–III. The row has no price or source attribution; the matching list may reflect a shared source or reuse, so independent lineage is unknown and it is not counted as separate corroboration. Direct retrieval returned a cache miss. It remains a limited published location listing and does not verify live stock or resolve the conflict with detailed city tables.
 
 ## Glass Armlet Treno Armory Disc II cross-check (2026-10-28)
 

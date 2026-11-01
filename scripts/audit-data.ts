@@ -5778,9 +5778,9 @@ for (const [path, chapterId, city] of [
     !path.sourceIds.includes("gameclue-armlets") ||
     !path.sourceIds.includes("ffdq-glass-armlet") ||
     !path.sourceIds.includes("mrbittuot-glass-armlet") ||
-    !path.conditions.includes("2021 Vietnamese arm-gear guide's indexed Glass Armlet entry") ||
-    !path.conditions.includes("no price or source attribution") ||
-    !path.conditions.includes("cache miss") ||
+    !path.conditions.includes(`Mr. Bít Tuốt's indexed Vietnamese row reports the same seller set and disputed Disc III ${city} listing as Jegged`) ||
+    !path.conditions.includes("source independence is unknown and it is not counted as separate corroboration") ||
+    !path.conditions.includes("page could not be retrieved") ||
     (city === "Treno" && (
       !path.sourceIds.includes("drslice-treno-armory") ||
       !/DrSlice independently labels its Treno Armory listing as Disk 2/i.test(path.conditions ?? "")
@@ -5834,11 +5834,12 @@ if (
   !glassArmletDisc3TrenoSection?.steps.find((step) => step.id === "card-tournament-queen-stella")?.detail?.includes("Neoseeker's indexed Treno page") ||
   !gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("ffdq-glass-armlet") ||
   !gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("mrbittuot-glass-armlet") ||
-  !sources.find((source) => source.id === "mrbittuot-glass-armlet")?.notes.includes("lists Lindblum (Disc 3) and Treno (Discs 2 and 3)") ||
+  !sources.find((source) => source.id === "mrbittuot-glass-armlet")?.notes.includes("same seller set and disc scope as Jegged's arm-gear entry") ||
+  !sources.find((source) => source.id === "mrbittuot-glass-armlet")?.notes.includes("it is not counted as separate corroboration") ||
   !sources.find((source) => source.id === "mrbittuot-glass-armlet")?.notes.includes("no price or source attribution") ||
   !sources.find((source) => source.id === "mrbittuot-glass-armlet")?.notes.includes("cache miss") ||
   !glassArmletDisc3TrenoSection?.sourceIds.includes("mrbittuot-glass-armlet") ||
-  !glassArmletDisc3TrenoSection?.steps.find((step) => step.id === "card-tournament-queen-stella")?.detail?.includes("A 2021 Vietnamese arm-gear guide's indexed Glass Armlet row also lists Treno on Discs II and III") ||
+  !glassArmletDisc3TrenoSection?.steps.find((step) => step.id === "card-tournament-queen-stella")?.detail?.includes("Mr. Bít Tuốt's indexed Vietnamese row gives the same seller set and Disc III Treno listing as Jegged") ||
   !sources.find((source) => source.id === "ffdq-glass-armlet")?.notes.includes("Lindblum (Discs I–II)") ||
   !sources.find((source) => source.id === "ffdq-glass-armlet")?.notes.includes("Treno (II)") ||
   !sources.find((source) => source.id === "ffdq-glass-armlet")?.notes.includes("does not identify a platform/build") ||
@@ -5860,7 +5861,7 @@ if (
   !walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.aerial-exploration")?.sections.find((section) => section.id === "aerial-lindblum-and-airship")?.sourceIds.includes("drslice-lindblum-disc3-armory") ||
   !walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.aerial-exploration")?.sections.find((section) => section.id === "aerial-lindblum-and-airship")?.sourceIds.includes("neoseeker-lindblum-shops") ||
   !glassArmletDisc3LindblumSection?.sourceIds.includes("mrbittuot-glass-armlet") ||
-  !glassArmletDisc3LindblumSection?.steps.find((step) => step.id === "aerial-plan-route")?.detail?.includes("A 2021 Vietnamese arm-gear guide's indexed Glass Armlet row also lists Lindblum on Disc III") ||
+  !glassArmletDisc3LindblumSection?.steps.find((step) => step.id === "aerial-plan-route")?.detail?.includes("Mr. Bít Tuốt's indexed Vietnamese row matches Jegged's seller set and Disc III Lindblum listing") ||
   !walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.aerial-exploration")?.sections.find((section) => section.id === "aerial-lindblum-and-airship")?.steps.find((step) => step.id === "aerial-plan-route")?.detail?.includes("DrSlice's Disc III Dragoos's Armory table also omits it") ||
   !walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.aerial-exploration")?.sections.find((section) => section.id === "aerial-lindblum-and-airship")?.steps.find((step) => step.id === "aerial-plan-route")?.detail?.includes("Neoseeker's indexed Lindblum Disc III–IV") ||
   !walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.aerial-exploration")?.sections.find((section) => section.id === "aerial-lindblum-and-airship")?.steps.find((step) => step.id === "aerial-plan-route")?.detail?.includes("These source differences do not prove Disc III stock is absent") ||
