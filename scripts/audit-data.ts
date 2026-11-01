@@ -11072,6 +11072,7 @@ const summitStationWalkthroughStep = walkthroughChapters
   ?.sections.flatMap((section) => section.steps)
   .find((step) => step.id === "journey-treno-shop-and-train");
 const cavesDisc3SouthGateSource = sources.find((source) => source.id === "cavesofnarshe-ff9-disc-3-map");
+const strategyWikiSummitStationSource = sources.find((source) => source.id === "strategywiki-summit-station");
 const cour89SouthGateSource = sources.find((source) => source.id === "cour89-south-gate");
 const cour89LimitedShopsSource = sources.find((source) => source.id === "cour89-limited-shops");
 const cour89SilverGlovesSource = sources.find((source) => source.id === "cour89-silver-gloves");
@@ -11242,6 +11243,32 @@ if (
   !gamefaqsShopsSource?.notes.includes("separates the consumables-only South (Dali) Gate item shop from Summit Station's equipment shop")
 ) {
   errors.push("The Summit Station inventory warning must preserve the safe checkpoint while linking Caves of Narshe's Disc III/item-page claims to both window-unverified candidate paths and the optional aerial counter check, without presenting later recovery as confirmed.");
+}
+if (
+  !strategyWikiSummitStationSource?.notes.includes("20-product Rest Stop Shop table") ||
+  !strategyWikiSummitStationSource.notes.includes("exactly matches Caves of Narshe's generic Disc III South Gate equipment table") ||
+  !strategyWikiSummitStationSource.notes.includes("direct retrieval returned 403") ||
+  !cavesDisc3SouthGateSource?.notes.includes("complete 20-product/price set") ||
+  !cavesDisc3SouthGateSource.notes.includes("retain the separate candidates as window-unverified") ||
+  !summitEquipmentWarning?.sourceIds.includes("strategywiki-summit-station") ||
+  !summitEquipmentWarning.note.includes("matches that generic Caves entry item-for-item and price-for-price across 20 products") ||
+  !summitEquipmentObjective?.sourceIds.includes("strategywiki-summit-station") ||
+  !summitSilverGlovesTarget?.sourceIds.includes("strategywiki-summit-station") ||
+  !summitIronHelmTarget?.sourceIds.includes("strategywiki-summit-station") ||
+  !summitSilverGlovesPath?.sourceIds.includes("strategywiki-summit-station") ||
+  !summitIronHelmPath?.sourceIds.includes("strategywiki-summit-station") ||
+  !southGateSilverGlovesCandidate?.conditions.includes("same 20 products and prices as Caves' generic Disc III South Gate table") ||
+  !southGateIronHelmCandidate?.conditions.includes("same 20 products and prices as Caves' generic Disc III South Gate table") ||
+  !southGateSilverGlovesCandidate?.sourceIds.includes("strategywiki-summit-station") ||
+  !southGateIronHelmCandidate?.sourceIds.includes("strategywiki-summit-station") ||
+  !southGateCandidateObjective?.sourceIds.includes("strategywiki-summit-station") ||
+  !summitStationWalkthroughStep?.detail.includes("matches the generic Caves table exactly across all 20 products and prices") ||
+  !southGateCandidateWalkthrough?.step.detail.includes("matches Caves' generic South Gate table item-for-item and price-for-price across 20 products") ||
+  !southGateCandidateWalkthrough.section.sourceIds.includes("strategywiki-summit-station") ||
+  !summitEquipmentCutoff?.sourceIds.includes("strategywiki-summit-station") ||
+  !summitEquipmentCutoff.trigger.includes("matches the Caves list exactly across 20 products and prices")
+) {
+  errors.push("The StrategyWiki/Caves South Gate table comparison must be source-linked across both candidate paths, their Summit checkpoint, inventory targets, cutoff, and walkthrough while retaining the Disc III window as unverified.");
 }
 const summitShopStockObjective = objectivesById.get("disc-2.journey-to-treno.station-shop-stock");
 const summitShopStockPathExpectations: [string, string, number, string][] = [
