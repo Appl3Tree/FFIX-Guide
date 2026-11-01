@@ -12552,8 +12552,11 @@ const coralRingTrenoSection = coralRingSections.find((section) => section.id ===
 const coralRingTrenoStep = coralRingSections.flatMap((section) => section.steps)
   .find((step) => step.id === "treno-mogrich-letter");
 const coralRingTrenoObjective = objectives.find((objective) => objective.id === "disc-2.treno.shop-stock-window");
+const coralRingCour89Source = sources.find((source) => source.id === "cour89-coral-ring");
+const coralRingKamigameSource = sources.find((source) => source.id === "kamigame-coral-ring");
+const coralRingExodusSource = sources.find((source) => source.id === "ffexodus-synthesis");
 if (!gameItems.some((item) => item.id === "game-item.coral-ring" &&
-    ["gamefaqs-hunt-minigame-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-abilities-71891", "rpgclassics-synthesis", "drslice-treno-synthesis-disc2", "ffwiki-treno", "gamerguides-treno"].every((sourceId) => item.sourceIds.includes(sourceId))) ||
+    ["gamefaqs-hunt-minigame-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-abilities-71891", "rpgclassics-synthesis", "drslice-treno-synthesis-disc2", "ffwiki-treno", "gamerguides-treno", "cour89-coral-ring", "kamigame-coral-ring", "ffexodus-synthesis"].every((sourceId) => item.sourceIds.includes(sourceId))) ||
   coralRingPaths.length !== 9 ||
   coralRingSynthesisPaths.length !== 8 ||
   !coralRingSynthesisPaths.every((path) => path.recipeId === "synthesis-recipe.coral-ring" && path.cost?.amount === 1200) ||
@@ -12562,10 +12565,12 @@ if (!gameItems.some((item) => item.id === "game-item.coral-ring" &&
   coralRingPostCleyraPath?.availability !== "repeatable" || coralRingPostCleyraPath.cost?.amount !== 1200 ||
   !coralRingPostCleyraPath.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.cleyra-recovery-shops") ||
   coralRingTrenoPath?.availability !== "repeatable" ||
-  !["drslice-treno-synthesis-disc2", "ffwiki-treno", "gamerguides-treno", "rpgclassics-synthesis", "gamefaqs-shops-71891"]
+  !["drslice-treno-synthesis-disc2", "ffwiki-treno", "gamerguides-treno", "rpgclassics-synthesis", "gamefaqs-shops-71891", "cour89-coral-ring", "kamigame-coral-ring", "ffexodus-synthesis"]
     .every((sourceId) => coralRingTrenoPath?.sourceIds.includes(sourceId)) ||
   !coralRingTrenoPath?.conditions?.includes("GameFAQs Shops omits Coral Ring from its Disc II Treno list") ||
   !coralRingTrenoPath?.conditions?.includes("source-table difference") ||
+  !coralRingTrenoPath?.conditions?.includes("Cour89 lists Treno on Discs II–IV, Kamigame places it in chapters 2–4") ||
+  !["cour89-coral-ring", "kamigame-coral-ring", "ffexodus-synthesis"].every((sourceId) => coralRingRecipe?.sourceIds.includes(sourceId)) ||
   coralRingTrenoLaterPath?.availability !== "repeatable" ||
   coralRingTargets.find((target) => target.basis === "end-inventory")?.targetQuantity !== 9 ||
   coralRingTargets.find((target) => target.basis === "buy-column-total")?.targetQuantity !== 8 ||
@@ -12573,8 +12578,13 @@ if (!gameItems.some((item) => item.id === "game-item.coral-ring" &&
   !coralRingShopStep?.detail?.includes("Lightning Staff + Rod for 1,200 Gil") ||
   !coralRingShopSection?.sourceIds?.includes("rpgclassics-synthesis") ||
   !coralRingTrenoSection?.sourceIds?.includes("drslice-treno-synthesis-disc2") ||
+  !["cour89-coral-ring", "kamigame-coral-ring", "ffexodus-synthesis"].every((sourceId) => coralRingTrenoSection?.sourceIds.includes(sourceId)) ||
   !coralRingTrenoStep?.detail?.includes("GameFAQs Shops omits Coral Ring from its Disc II Treno recipe table") ||
-  !coralRingTrenoObjective?.sourceIds.includes("ffwiki-treno")) {
+  !coralRingTrenoStep.detail.includes("Cour89 lists Treno on Discs II–IV, Kamigame places it in chapters 2–4, and FFExodus includes the recipe in its Disc II Treno table") ||
+  !["ffwiki-treno", "cour89-coral-ring", "kamigame-coral-ring", "ffexodus-synthesis"].every((sourceId) => coralRingTrenoObjective?.sourceIds.includes(sourceId)) ||
+  !coralRingCour89Source?.notes.includes("lists Treno on Discs II–IV") ||
+  !coralRingKamigameSource?.notes.includes("Treno among shops available in chapters 2–4") ||
+  !coralRingExodusSource?.notes.includes("Disc II Treno table also lists Coral Ring from Lightning Staff + Rod for 1,200 Gil")) {
   errors.push("Coral Ring must retain its Festival reward, priced synthesis routes and distinct later Treno path, document the Disc II Treno source-table difference, and preserve targets, abilities, and walkthrough/source links.");
 }
 const rodPaths = itemAcquisitionPaths.filter((path) => path.itemId === "game-item.rod");

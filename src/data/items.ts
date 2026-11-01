@@ -3388,7 +3388,7 @@ const daguerreoRecipeSellerPaths: ItemAcquisitionPath[] = [
 
 export const gameItems: GameItem[] = [
   { id: "game-item.autograph", name: "Autograph", category: "key-item", sourceIds: [...lindblumFirstVisitPickupSources, "gamefaqs-missables-71891", "gamefaqs-missables-21725"], verification: "partial" },
-  { id: "game-item.coral-ring", name: "Coral Ring", category: "equipment", sourceIds: [...lindblumFirstVisitPickupSources, "gamefaqs-hunt-minigame-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-abilities-71891", "rpgclassics-synthesis", "drslice-treno-synthesis-disc2", "ffwiki-treno", "gamerguides-treno"], verification: "partial" },
+  { id: "game-item.coral-ring", name: "Coral Ring", category: "equipment", sourceIds: [...lindblumFirstVisitPickupSources, "gamefaqs-hunt-minigame-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-abilities-71891", "rpgclassics-synthesis", "drslice-treno-synthesis-disc2", "ffwiki-treno", "gamerguides-treno", "cour89-coral-ring", "kamigame-coral-ring", "ffexodus-synthesis"], verification: "partial" },
   { id: "game-item.master-hunter", name: "Master Hunter", category: "key-item", sourceIds: [...lindblumFirstVisitPickupSources, "gamefaqs-hunt-minigame-71891"], verification: "partial" },
   { id: "game-item.mini-burmecia", name: "Mini-Burmecia", category: "key-item", sourceIds: lindblumFirstVisitPickupSources, verification: "partial" },
   { id: "game-item.moogle-suit", name: "Moogle Suit", category: "key-item", sourceIds: [...lindblumFirstVisitPickupSources, "gamefaqs-missables-71891", "gamefaqs-missables-21725"], verification: "partial" },
@@ -7095,9 +7095,9 @@ const coralRingAdditionalPaths: ItemAcquisitionPath[] = [
     shopName: "Treno Synthesis Shop (Disc II)",
     recipeId: "synthesis-recipe.coral-ring",
     cost: { currency: "gil", amount: 1200 },
-    conditions: "DrSlice's Treno Synth Shop table identifies its location as Treno (Disk 2) and lists Coral Ring from Lightning Staff + Rod for 1,200 Gil; RPGClassics, Gamer Guides, and Final Fantasy Wiki also document the Disc II Treno recipe. GameFAQs Shops omits Coral Ring from its Disc II Treno list but includes it on Disc III–IV. Preserve this as a source-table difference, not proof of absence. The synthesis is repeatable; actual menu stock and release-specific behavior remain unverified.",
+    conditions: "DrSlice's Treno Synth Shop table identifies its location as Treno (Disk 2) and lists Coral Ring from Lightning Staff + Rod for 1,200 Gil. Cour89 lists Treno on Discs II–IV, Kamigame places it in chapters 2–4, and FFExodus includes the recipe in its Disc II Treno table; RPGClassics, Gamer Guides, and Final Fantasy Wiki also document the Disc II route. GameFAQs Shops omits Coral Ring from its Disc II Treno list but includes it on Disc III–IV. Preserve this as a source-table difference, not proof of absence. The synthesis is repeatable; actual menu stock and release-specific behavior remain unverified.",
     walkthroughObjectiveIds: ["disc-2.treno.shop-stock-window"],
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "drslice-treno-synthesis-disc2", "ffwiki-treno", "gamerguides-treno"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "drslice-treno-synthesis-disc2", "ffwiki-treno", "gamerguides-treno", "cour89-coral-ring", "kamigame-coral-ring", "ffexodus-synthesis"],
   },
   {
     id: "item-path.disc-3.on-the-high-seas.coral-ring-treno-synthesis",
