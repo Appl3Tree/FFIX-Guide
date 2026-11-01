@@ -2025,9 +2025,9 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     shopId: "dali.weapon-shop",
     shopName: "Dali Weapon Shop (Disc III return)",
     cost: { currency: "gil", amount: 250 },
-    conditions: "Syumimania's PlayStation armor list names Dali as a Rubber Helm seller on Discs I–IV. GameFAQs Items and Xenomic's item-location guide list Dali as a seller without giving a disc range. GameFAQs Shops lists the item in its opening Dali Weapon Shop table but does not document a Disc III restock; this table omission does not prove the later sale is absent. GameFAQs routes the optional Dali return after the second card-tournament match. Treat this later seller window as unverified and check displayed stock in the active release.",
+    conditions: "Caves of Narshe's search-indexed Disc III map lists Rubber Helm for 250 Gil in Dali's equipment stock; its direct page fetch returned 403, so this is published-table evidence, not a live menu check. Syumimania's PlayStation armor list names Dali as a Rubber Helm seller on Discs I–IV. GameFAQs Items and Xenomic's item-location guide list Dali without a disc range, while GameFAQs Shops lists the item in its opening Dali Weapon Shop table but does not document a Disc III restock. The omission does not prove the later sale is absent. GameFAQs routes the optional Dali return after the second card-tournament match. Keep this seller window unverified and check displayed stock in the active release.",
     walkthroughObjectiveIds: ["disc-3.card-tournament.dali-detour"],
-    sourceIds: ["syumimania-armor-locations", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-card-tournament-71891", "jegged-treno-tournament", "gamefaqs-shops-71891"],
+    sourceIds: ["syumimania-armor-locations", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-card-tournament-71891", "jegged-treno-tournament", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-3-map"],
   },
   {
     id: "item-path.disc-4.return-to-gaia.rubber-helm-dali-shop",
