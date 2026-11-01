@@ -5757,6 +5757,32 @@ test("later Lindblum synthesis paths crosswalk all 25 GameFAQs Shops and RPGClas
   assert.match(shopPaths.find((path) => path.itemId === "game-item.extension")?.conditions ?? "", /GameFAQs Items recipe table gives 5,000 Gil/);
 });
 
+test("Disc IV Gold Choker recovery cross-check preserves the Daguerreo uncertainty", () => {
+  const goldChoker = gameItems.find((item) => item.id === "game-item.gold-choker");
+  const disc4Path = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.gold-choker-synthesis");
+  const daguerreoPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.aerial-exploration.daguerreo-gold-choker-synthesis");
+  const drSlice = sources.find((source) => source.id === "drslice-black-cat-synthesis-disc4");
+  const itemAbilityFaq = sources.find((source) => source.id === "gamefaqs-item-ability-10332");
+  const objective = objectives.find((entry) => entry.id === "disc-4.return-to-gaia.updated-shops");
+  const shopStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-4.return-to-gaia")
+    ?.sections.flatMap((section) => section.steps)
+    .find((step) => step.id === "gaia-return-shop-stock");
+
+  assert.ok(goldChoker?.sourceIds.includes("drslice-black-cat-synthesis-disc4"));
+  assert.equal(disc4Path?.availability, "conditional");
+  assert.equal(disc4Path?.cost?.amount, 1300);
+  for (const sourceId of ["gamefaqs-item-ability-10332", "rpgclassics-synthesis", "drslice-black-cat-synthesis-disc4"]) {
+    assert.ok(disc4Path?.sourceIds.includes(sourceId));
+  }
+  assert.match(disc4Path?.conditions ?? "", /conflicting published tables, not direct live-menu verification/);
+  assert.match(drSlice?.notes ?? "", /Black Cat Synth Shop \(Disk 4\).*Gold Choker for 1,300 Gil/);
+  assert.match(itemAbilityFaq?.notes ?? "", /Gold Choker.*Black Mage Village, Lindblum, and Treno on Disc IV/);
+  assert.ok(objective?.sourceIds.includes("drslice-black-cat-synthesis-disc4"));
+  assert.ok(shopStep?.detail?.includes("For Gold Choker, the GameFAQs Item + Ability FAQ, RPGClassics, and DrSlice"));
+  assert.equal(daguerreoPath?.availability, "window-unverified");
+  assert.match(daguerreoPath?.conditions ?? "", /check displayed stock before relying on it/);
+});
+
 test("initial Lindblum synthesis paths crosswalk all six GameFAQs Shops and RPGClassics recipes", () => {
   const shopId = "lindblum.synthesis-shop.disc-1";
   const objectiveId = "disc-1.lindblum.initial-synthesis";

@@ -2217,7 +2217,7 @@ export const sources = [
     publisher: "GameFAQs",
     url: "https://gamefaqs.gamespot.com/switch/248080-final-fantasy-ix/faqs/10332",
     accessed: "2026-10-25",
-    notes: "Independent item/ability cross-check for Disc IV Circlet and Golden Skullcap recipes, ability lists, and Gold Helm's 1,800-Gil Lindblum/Treno Disc IV stock. It lists Death among Black Hood's abilities and Black Hood as Vivi's Death source, cross-checking the ability claim for this Nintendo Switch FAQ. This is reference evidence, not live verification of every release or proof of every platform's item sources. It also lists Mythril Rod as Dagger's source for Life, Silence, and Shell. For Grand Helm, it lists Cross Helm + Power Belt at Black Mage Village on Disc IV and Power Belt synthesis from Glass Buckle + Chain Mail at Daguerreo, Lindblum, and Treno on Disc IV. Its Cotton Robe row lists Disc IV synthesis at Daguerreo, Lindblum, and Treno but omits Black Mage Village; this table does not verify the live menu.",
+    notes: "Independent item/ability cross-check for Disc IV Circlet and Golden Skullcap recipes, ability lists, and Gold Helm's 1,800-Gil Lindblum/Treno Disc IV stock. It lists Death among Black Hood's abilities and Black Hood as Vivi's Death source, cross-checking the ability claim for this Nintendo Switch FAQ. This is reference evidence, not live verification of every release or proof of every platform's item sources. It also lists Mythril Rod as Dagger's source for Life, Silence, and Shell. For Grand Helm, it lists Cross Helm + Power Belt at Black Mage Village on Disc IV and Power Belt synthesis from Glass Buckle + Chain Mail at Daguerreo, Lindblum, and Treno on Disc IV. It lists Gold Choker from Linen Cuirass + Soft for 1,300 Gil at Black Mage Village, Lindblum, and Treno on Disc IV. Its Cotton Robe row lists Disc IV synthesis at Daguerreo, Lindblum, and Treno but omits Black Mage Village; this table does not verify the live menu.",
   },
   {
     id: "ffwiki-synthesis",
@@ -3586,6 +3586,14 @@ export const sources = [
     url: "https://drslice.com/games/ff9/shop/50?d=1&o=name",
     accessed: "2026-10-28",
     notes: "The Treno Synth Shop table is labeled Location: Treno (Disk 2) and lists Coral Ring for 1,200 Gil from Lightning Staff + Rod. This directly supports the Disc II Treno recipe listing; in-game menu stock and release-specific behavior remain unchecked.",
+  },
+  {
+    id: "drslice-black-cat-synthesis-disc4",
+    title: "Black Cat Synth Shop (Disk 4)",
+    publisher: "DrSlice",
+    url: "https://www.drslice.com/games/ff9/shop/7",
+    accessed: "2026-11-01",
+    notes: "The page labels the shop Black Cat Synth Shop (Disk 4) and lists Gold Choker for 1,300 Gil from Linen Cuirass + Soft. This is a published Disc IV stock table, not direct verification of the live menu or release-specific behavior.",
   },
   {
     id: "drslice-daguerreo-armory",
@@ -7288,7 +7296,7 @@ const objectiveRecords: GameObjective[] = [
     id: "disc-4.return-to-gaia.updated-shops",
     title: "Check Disc IV stock at Black Mage Village and Daguerreo",
     category: "collection",
-    sourceIds: ["gamefaqs-return-to-gaia-71891", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "neoseeker-item-locations-182566", "gamefaqs-item-ability-10332", "gamefaqs-synthesis-perfect-60379", "gamefaqs-equipment-33383", "gamefaqs-shops-71891", "rpgclassics-disc-4-walkthrough", "rpgclassics-shops", "rpgclassics-synthesis", "cavesofnarshe-ff9-disc-4-map", "cour89-daguerreo-shops", "ffwiki-tiger-fangs", "jinsoku-limited-items", "ffmaster-synthesis", "jegged-fist-weapons"],
+    sourceIds: ["gamefaqs-return-to-gaia-71891", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "neoseeker-item-locations-182566", "gamefaqs-item-ability-10332", "gamefaqs-synthesis-perfect-60379", "gamefaqs-equipment-33383", "gamefaqs-shops-71891", "rpgclassics-disc-4-walkthrough", "rpgclassics-shops", "rpgclassics-synthesis", "drslice-black-cat-synthesis-disc4", "cavesofnarshe-ff9-disc-4-map", "cour89-daguerreo-shops", "ffwiki-tiger-fangs", "jinsoku-limited-items", "ffmaster-synthesis", "jegged-fist-weapons"],
     chapterIds: ["disc-4.return-to-gaia"],
     profileIds: ["comprehensive", "custom", "perfect"],
     verification: "partial",

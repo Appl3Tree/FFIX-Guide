@@ -12612,6 +12612,8 @@ const goldChokerRecipe = synthesisRecipes.find((recipe) => recipe.id === "synthe
 const goldChokerDaguerreoPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.aerial-exploration.daguerreo-gold-choker-synthesis");
 const goldChokerBlackCatPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.gold-choker-synthesis");
 const goldChokerSource = sources.find((source) => source.id === "gamefaqs-equipment-33383");
+const goldChokerItemAbilitySource = sources.find((source) => source.id === "gamefaqs-item-ability-10332");
+const goldChokerDrSliceSource = sources.find((source) => source.id === "drslice-black-cat-synthesis-disc4");
 const goldChokerFfwikiSource = sources.find((source) => source.id === "ffwiki-synthesis");
 const goldChokerXiamutSource = sources.find((source) => source.id === "gamefaqs-synthesis-xiamut-38565");
 const goldChokerVgkamiSource = sources.find((source) => source.id === "vgkami-synthesis");
@@ -12622,6 +12624,10 @@ const goldChokerDaguerreoObjective = objectivesById.get("disc-3.aerial-explorati
 const goldChokerDaguerreoSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.aerial-exploration")
   ?.sections.find((section) => section.steps.some((step) => step.id === "aerial-daguerreo-rank-and-synthesis"));
 const goldChokerDaguerreoStep = goldChokerDaguerreoSection?.steps.find((step) => step.id === "aerial-daguerreo-rank-and-synthesis");
+const goldChokerDisc4Objective = objectivesById.get("disc-4.return-to-gaia.updated-shops");
+const goldChokerDisc4Section = walkthroughChapters.find((chapter) => chapter.areaId === "disc-4.return-to-gaia")
+  ?.sections.find((section) => section.steps.some((step) => step.id === "gaia-return-shop-stock"));
+const goldChokerDisc4Step = goldChokerDisc4Section?.steps.find((step) => step.id === "gaia-return-shop-stock");
 if (!goldChokerItem?.sourceIds.includes("gamefaqs-equipment-33383") ||
   !goldChokerItem.sourceIds.includes("ffwiki-synthesis") ||
   !goldChokerItem.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
@@ -12646,6 +12652,14 @@ if (!goldChokerItem?.sourceIds.includes("gamefaqs-equipment-33383") ||
   !goldChokerDaguerreoObjective.sourceIds.includes("ff9guide-eidolons") ||
   !goldChokerDaguerreoObjective.sourceIds.includes("meristation-ff9-daguerreo-985845699") ||
   !goldChokerBlackCatPath?.conditions?.includes("only lists Black Mage Village on Discs II–III") ||
+  !["gamefaqs-item-ability-10332", "rpgclassics-synthesis", "drslice-black-cat-synthesis-disc4"].every((sourceId) => goldChokerBlackCatPath.sourceIds.includes(sourceId)) ||
+  !goldChokerBlackCatPath.conditions.includes("GameFAQs Item + Ability FAQ, RPGClassics, and DrSlice") ||
+  !goldChokerItemAbilitySource?.notes?.includes("Gold Choker from Linen Cuirass + Soft for 1,300 Gil at Black Mage Village, Lindblum, and Treno on Disc IV") ||
+  !goldChokerDrSliceSource?.notes?.includes("Black Cat Synth Shop (Disk 4)") ||
+  !goldChokerDrSliceSource.notes.includes("Gold Choker for 1,300 Gil from Linen Cuirass + Soft") ||
+  !goldChokerDisc4Objective?.sourceIds.includes("drslice-black-cat-synthesis-disc4") ||
+  !goldChokerDisc4Section?.sourceIds.includes("drslice-black-cat-synthesis-disc4") ||
+  !goldChokerDisc4Step?.detail?.includes("For Gold Choker, the GameFAQs Item + Ability FAQ, RPGClassics, and DrSlice list the Linen Cuirass + Soft recipe at Black Cat for 1,300 Gil") ||
   !goldChokerSource?.notes?.includes("For Gold Choker") ||
   !goldChokerSource?.notes?.includes("it omits Daguerreo") ||
   !goldChokerFfwikiSource?.notes?.includes("Daguerreo (Disc III)") ||
