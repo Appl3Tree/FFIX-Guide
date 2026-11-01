@@ -958,7 +958,7 @@ test("Soft has repeatable shop sources through the late game", () => {
     ["item-path.disc-3.on-the-high-seas.soft-alexandria-shop", "alexandria.item-shop.disc-3-4", "shop"],
   ];
 
-  assert.equal(softPaths.length, 20);
+  assert.equal(softPaths.length, 21);
   assert.ok(gameItems.find((item) => item.id === "game-item.soft")?.sourceIds.includes("gamefaqs-shops-71891"));
   for (const [pathId, shopId, method] of shops) {
     const path = softPaths.find((entry) => entry.id === pathId);
@@ -973,6 +973,11 @@ test("Soft has repeatable shop sources through the late game", () => {
 
   const blackMageVillage = softPaths.find((path) => path.id === shops[2][0]);
   assert.match(blackMageVillage?.conditions ?? "", /rest of the game/);
+  const dragonGate = softPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.dragon-gate-soft-shop");
+  assert.ok(dragonGate, "the Disc II Dragon's Gate supply route is cataloged");
+  assert.equal(dragonGate?.availability, "window-unverified");
+  assert.equal(dragonGate?.shopId, "lindblum.dragons-gate-merchant");
+  assert.equal(dragonGate?.cost?.amount, 100);
   const atlaReturn = softPaths.find((path) => path.id === "item-path.disc-2.journey-to-cleyra.atla-mogshop.soft");
   assert.equal(atlaReturn?.method, "mogshop");
   assert.equal(atlaReturn?.availability, "limited-window");
@@ -2482,7 +2487,7 @@ test("Cour89's time-limited shop table supports both Summit equipment cutoffs th
   assert.ok(summitSilverGloves?.sourceIds.includes("ffwiki-translations"));
   assert.equal(southGateIronHelm?.availability, "window-unverified");
   assert.ok(southGateIronHelm?.sourceIds.includes("cour89-limited-shops"));
-  assert.match(southGateIronHelm?.conditions ?? "", /does not map Caves' generic Disc III listing to an accessible counter/);
+  assert.match(southGateIronHelm?.conditions ?? "", /do not identify or disprove an accessible counter behind Caves' Disc III listing/);
   assert.equal(southGateSilverGloves?.availability, "window-unverified");
   assert.ok(southGateSilverGloves?.sourceIds.includes("cour89-limited-shops"));
   assert.ok(southGateSilverGloves?.sourceIds.includes("ffwiki-translations"));
@@ -2733,7 +2738,7 @@ test("post-Cleyra Linen Cuirass stock preserves the Lindblum source conflict", (
   assert.equal(path?.shopId, "lindblum.weapon-shop.disc-2");
   assert.equal(path?.cost?.amount, 800);
   assert.match(path?.conditions ?? "", /GameFAQs' Disc II Shops table lists Linen Cuirass for 800 Gil/);
-  assert.match(path?.conditions ?? "", /RPGClassics' post-attack Lindblum Dragoos table and Final Fantasy Wiki's Disc II Dragoos table omit it/);
+  assert.match(path?.conditions ?? "", /RPGClassics' post-attack Lindblum Dragoos table, Final Fantasy Wiki's Disc II Dragoos table, and FFUniverse's Swedish PlayStation guide's later post-Brahne Disc II Lindblum weapon table omit it/);
   assert.match(path?.conditions ?? "", /buy only if the displayed stock confirms it/);
   assert.ok(path?.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.cleyra-recovery-shops"));
   assert.ok(requiredSources.every((sourceId) => path?.sourceIds.includes(sourceId)));

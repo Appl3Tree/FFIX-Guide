@@ -856,7 +856,7 @@ Item-target quantity correction (2026-10-30): GameFAQs' Need heading groups two 
 ## Bronze Gloves Lindblum cutoff and Dali recovery (2026-10-26)
 
 - [GameFAQs Shops](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops) lists Bronze Gloves for 480 Gil in the initial Lindblum weapon stock and says the stock is available until Cleyra is completed. Its Disc II Lindblum weapon table omits them. This bounds the Lindblum purchase source without claiming the item type is lost.
-- [GameFAQs Card Tournament](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/card-tournament) routes the party back to Dali after the second match and directs them to the weapon shop. [Caves of Narshe's Disc III map](https://www.cavesofnarshe.com/ff9/map.php?disc=3) lists Bronze Gloves for 480 Gil in Dali's equipment stock, providing a later source. These are original PlayStation guide listings; direct-game and release-specific behavior remain unverified.
+- [GameFAQs Card Tournament](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/card-tournament) routes the party back to Dali after the second match and directs them to the weapon shop. Search-indexed text for [Caves of Narshe's Disc III map](https://www.cavesofnarshe.com/ff9/map.php?disc=3) lists Bronze Gloves for 480 Gil in Dali's equipment stock, but direct retrieval returned 403. This supports a published-table candidate rather than a live-stock confirmation; the Disc III route remains `window-unverified` until the menu is checked. GameFAQs Shops documents only Dali's opening equipment stock, and its omission of a later entry does not prove the sale is absent.
 
 ## Stardust Rod purchase price (2026-10-26)
 

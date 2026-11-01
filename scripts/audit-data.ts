@@ -2065,12 +2065,14 @@ if (!bronzeGlovesLindblumPath || bronzeGlovesLindblumPath.itemId !== "game-item.
   !bronzeGlovesShopObjective || !bronzeGlovesShopObjective.sourceIds.includes("gamefaqs-shops-71891") ||
   !bronzeGlovesDaliDisc3Path || bronzeGlovesDaliDisc3Path.itemId !== "game-item.bronze-gloves" ||
   bronzeGlovesDaliDisc3Path.chapterId !== "disc-3.card-tournament" ||
-  bronzeGlovesDaliDisc3Path.availability !== "repeatable" ||
+  bronzeGlovesDaliDisc3Path.availability !== "window-unverified" ||
   bronzeGlovesDaliDisc3Path.shopId !== "dali.weapon-shop" ||
   bronzeGlovesDaliDisc3Path.cost?.amount !== 480 ||
   !bronzeGlovesDaliDisc3Path.sourceIds.includes("cavesofnarshe-ff9-disc-3-map") ||
+  !bronzeGlovesDaliDisc3Path.conditions.includes("returned 403") ||
+  !bronzeGlovesDaliDisc3Path.conditions.includes("check the live menu") ||
   !bronzeGlovesDaliDisc3Path.walkthroughObjectiveIds?.includes("disc-3.card-tournament.dali-detour")) {
-  errors.push("Bronze Gloves must distinguish Lindblum's pre-Cleyra stock cutoff from the documented Disc III Dali recovery path.");
+  errors.push("Bronze Gloves must distinguish Lindblum's pre-Cleyra stock cutoff from the unverified, indexed Disc III Dali shop candidate.");
 }
 const gladiusDaguerreoPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.aerial-exploration.gladius-daguerreo-shop");
 const gladiusAlexandriaPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.the-home-front.gladius-alexandria-shop");
@@ -11093,7 +11095,7 @@ if (
   !summitEquipmentWarning ||
   !summitEquipmentWarning.classification.includes("limited-quantity") ||
   !summitEquipmentWarning.consequence.includes("separates the consumables-only South (Dali) Gate item shop from Summit Station's equipment shop") ||
-  !summitEquipmentWarning.recovery.includes("separate window-unverified candidate paths prompt an optional stock check") ||
+  !summitEquipmentWarning.recovery.includes("Separate window-unverified candidate paths prompt an optional stock check") ||
   !summitEquipmentWarning.note.includes("item table gives end-inventory #3") ||
   !summitEquipmentWarning.sourceIds.includes("gamefaqs-shops-71891") ||
   !summitEquipmentWarning.sourceIds.includes("neoseeker-item-locations-182566") ||
@@ -11219,7 +11221,7 @@ if (
   !ffdicIronHelmSource?.notes.includes("lists Plant Brain's steal, the Dali Underground pickup, and shop purchases at Lindblum (Disc I) and Summit Station only") ||
   !raplaArmorSource?.notes.includes("lists Escutcheon/Silver Gloves for 720 Gil and Iron Helm for 450 Gil") ||
   !raplaArmorSource.notes.includes("each sold at Lindblum (Disc I) and South Gate (Disc II)") ||
-  !summitEquipmentCutoff?.trigger.includes("keep those paths window-unverified") ||
+  !summitEquipmentCutoff?.trigger.includes("Keep those paths window-unverified") ||
   !summitEquipmentCutoff.sourceIds.includes("cavesofnarshe-ff9-disc-3-map") ||
   !summitEquipmentCutoff.sourceIds.includes("cavesofnarshe-ff9-silver-gloves") ||
   !summitEquipmentCutoff.sourceIds.includes("cavesofnarshe-ff9-iron-helm") ||
@@ -11348,40 +11350,42 @@ if (
   !daliRubberHelmDisc2Step.detail?.includes("check the displayed stock in the active release") ||
   !daliRubberHelmDisc3Path || daliRubberHelmDisc3Path.itemId !== "game-item.rubber-helm" ||
   daliRubberHelmDisc3Path.chapterId !== "disc-3.card-tournament" || daliRubberHelmDisc3Path.method !== "shop" ||
-  daliRubberHelmDisc3Path.availability !== "repeatable" || daliRubberHelmDisc3Path.shopId !== "dali.weapon-shop" ||
+  daliRubberHelmDisc3Path.availability !== "window-unverified" || daliRubberHelmDisc3Path.shopId !== "dali.weapon-shop" ||
   daliRubberHelmDisc3Path.cost?.currency !== "gil" || daliRubberHelmDisc3Path.cost.amount !== 250 ||
   !daliRubberHelmDisc3Path.walkthroughObjectiveIds?.includes("disc-3.card-tournament.dali-detour") ||
-  !["syumimania-armor-locations", "gamefaqs-card-tournament-71891"].every((sourceId) => daliRubberHelmDisc3Path.sourceIds.includes(sourceId)) ||
+  !["syumimania-armor-locations", "gamefaqs-card-tournament-71891", "cavesofnarshe-ff9-disc-3-map"].every((sourceId) => daliRubberHelmDisc3Path.sourceIds.includes(sourceId)) ||
   !daliRubberHelmDisc3Path.sourceIds.includes("gamefaqs-shops-71891") ||
-  !daliRubberHelmDisc3Path.conditions?.includes("does not document a Disc III Dali restock") ||
+  !daliRubberHelmDisc3Path.conditions?.includes("direct page fetch returned 403") ||
+  !daliRubberHelmDisc3Path.conditions?.includes("does not document a Disc III restock") ||
   !daliRubberHelmDisc3Path.conditions?.includes("does not prove the later sale is absent") ||
-  !daliRubberHelmDisc3Path.conditions?.includes("Check the displayed stock in the active release") ||
+  !daliRubberHelmDisc3Path.conditions?.includes("check displayed stock in the active release") ||
   !daliRubberHelmDisc3Objective || daliRubberHelmDisc3Objective.category !== "collection" ||
   !daliRubberHelmDisc3Objective.chapterIds?.includes("disc-3.card-tournament") ||
   !daliRubberHelmDisc3Objective.sourceIds.includes("syumimania-armor-locations") ||
   !daliRubberHelmDisc3Objective.sourceIds.includes("gamefaqs-shops-71891") ||
+  !daliRubberHelmDisc3Objective.sourceIds.includes("cavesofnarshe-ff9-disc-3-map") ||
   !daliRubberHelmDisc3Step?.objectiveIds?.includes("disc-3.card-tournament.dali-detour") ||
   !daliRubberHelmDisc3Step?.text.includes("Rubber Helm (250 Gil)") ||
-  !daliRubberHelmDisc3Step.detail?.includes("does not document a Disc III restock") ||
-  !daliRubberHelmDisc3Step.detail?.includes("displayed stock in the active release") ||
+  !daliRubberHelmDisc3Step.detail?.includes("returned 403") ||
+  !daliRubberHelmDisc3Step.detail?.includes("leave both live seller windows unverified") ||
   !daliRubberHelmDisc4Path || daliRubberHelmDisc4Path.itemId !== "game-item.rubber-helm" ||
   daliRubberHelmDisc4Path.chapterId !== "disc-4.return-to-gaia" || daliRubberHelmDisc4Path.method !== "shop" ||
-  daliRubberHelmDisc4Path.availability !== "repeatable" || daliRubberHelmDisc4Path.shopId !== "dali.weapon-shop" ||
+  daliRubberHelmDisc4Path.availability !== "window-unverified" || daliRubberHelmDisc4Path.shopId !== "dali.weapon-shop" ||
   daliRubberHelmDisc4Path.cost?.currency !== "gil" || daliRubberHelmDisc4Path.cost.amount !== 250 ||
   !daliRubberHelmDisc4Path.walkthroughObjectiveIds?.includes("disc-4.return-to-gaia.dali-rubber-helm-stock") ||
-  !["syumimania-armor-locations", "cour89-dali-village"].every((sourceId) => daliRubberHelmDisc4Path.sourceIds.includes(sourceId)) ||
+  !["syumimania-armor-locations", "cour89-dali-village", "cavesofnarshe-ff9-disc-4-map"].every((sourceId) => daliRubberHelmDisc4Path.sourceIds.includes(sourceId)) ||
   !daliRubberHelmDisc4Path.sourceIds.includes("gamefaqs-shops-71891") ||
   !daliRubberHelmDisc4Path.conditions?.includes("does not list the inventory") ||
   !daliRubberHelmDisc4Path.conditions?.includes("no Disc IV Dali equipment listing") ||
-  !daliRubberHelmDisc4Path.conditions?.includes("Check the displayed stock in the active release") ||
+  !daliRubberHelmDisc4Path.conditions?.includes("check displayed stock in the active release") ||
   !daliRubberHelmDisc4Objective || daliRubberHelmDisc4Objective.category !== "collection" ||
   !daliRubberHelmDisc4Objective.chapterIds?.includes("disc-4.return-to-gaia") ||
-  !["syumimania-armor-locations", "cour89-dali-village", "gamefaqs-shops-71891"].every((sourceId) => daliRubberHelmDisc4Objective.sourceIds.includes(sourceId)) ||
+  !["syumimania-armor-locations", "cour89-dali-village", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-4-map"].every((sourceId) => daliRubberHelmDisc4Objective.sourceIds.includes(sourceId)) ||
   !daliRubberHelmDisc4Step?.objectiveIds?.includes("disc-4.return-to-gaia.dali-rubber-helm-stock") ||
   !daliRubberHelmDisc4Step?.text.includes("another Rubber Helm") ||
   !daliRubberHelmDisc4Step.detail?.includes("does not list the inventory") ||
-  !daliRubberHelmDisc4Step.detail?.includes("no Disc IV Dali equipment listing") ||
-  !daliRubberHelmDisc4Step.detail.includes("Confirm displayed stock in the active release") ||
+  !daliRubberHelmDisc4Step.detail?.includes("lists Dali as having no shops") ||
+  !daliRubberHelmDisc4Step.detail.includes("confirm displayed stock in the active release") ||
   !sources.find((source) => source.id === "gamefaqs-shops-71891")?.notes.includes("no later Dali equipment restock appears in the Disc III/IV shop tables")
 ) {
   errors.push("Rubber Helm's Dali seller evidence must cover the Disc I–IV routes, preserve the 250-Gil price and route links, and retain the active-release stock caveat.");
