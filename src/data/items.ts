@@ -2022,9 +2022,9 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     shopId: "dali.weapon-shop",
     shopName: "Dali Weapon Shop (Disc III return)",
     cost: { currency: "gil", amount: 250 },
-    conditions: "Syumimania's PlayStation armor list names Dali as a Rubber Helm seller on Discs I–IV. GameFAQs routes the optional Dali return after the second card-tournament match. Check the displayed stock in the active release.",
+    conditions: "Syumimania's PlayStation armor list names Dali as a Rubber Helm seller on Discs I–IV. GameFAQs Shops lists Rubber Helm in the opening Dali Weapon Shop table but does not document a Disc III Dali restock; that table omission does not prove the later sale is absent. GameFAQs routes the optional Dali return after the second card-tournament match. Check the displayed stock in the active release.",
     walkthroughObjectiveIds: ["disc-3.card-tournament.dali-detour"],
-    sourceIds: ["syumimania-armor-locations", "gamefaqs-card-tournament-71891", "jegged-treno-tournament"],
+    sourceIds: ["syumimania-armor-locations", "gamefaqs-card-tournament-71891", "jegged-treno-tournament", "gamefaqs-shops-71891"],
   },
   {
     id: "item-path.disc-4.return-to-gaia.rubber-helm-dali-shop",
@@ -2036,9 +2036,9 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     shopId: "dali.weapon-shop",
     shopName: "Dali Weapon Shop (Disc IV return)",
     cost: { currency: "gil", amount: 250 },
-    conditions: "Syumimania's PlayStation armor list names Dali as a Rubber Helm seller on Discs I–IV. Cour89 identifies the Disc IV Dali weapon-shop clerk as Part-Time Mary but does not list the inventory; check the displayed stock in the active release.",
+    conditions: "Syumimania's PlayStation armor list names Dali as a Rubber Helm seller on Discs I–IV. Cour89 identifies the Disc IV Dali weapon-shop clerk as Part-Time Mary but does not list the inventory. GameFAQs Shops lists Rubber Helm in the opening Dali Weapon Shop table and gives no Disc IV Dali equipment listing; this omission does not settle the later seller claim. Check the displayed stock in the active release.",
     walkthroughObjectiveIds: ["disc-4.return-to-gaia.dali-rubber-helm-stock"],
-    sourceIds: ["syumimania-armor-locations", "cour89-dali-village", "gamefaqs-return-to-gaia-71891"],
+    sourceIds: ["syumimania-armor-locations", "cour89-dali-village", "gamefaqs-return-to-gaia-71891", "gamefaqs-shops-71891"],
   },
   {
     id: "item-path.disc-1.journey-to-burmecia.rubber-helm-summit-station-shop",

@@ -11151,12 +11151,17 @@ if (
   daliRubberHelmDisc3Path.cost?.currency !== "gil" || daliRubberHelmDisc3Path.cost.amount !== 250 ||
   !daliRubberHelmDisc3Path.walkthroughObjectiveIds?.includes("disc-3.card-tournament.dali-detour") ||
   !["syumimania-armor-locations", "gamefaqs-card-tournament-71891"].every((sourceId) => daliRubberHelmDisc3Path.sourceIds.includes(sourceId)) ||
+  !daliRubberHelmDisc3Path.sourceIds.includes("gamefaqs-shops-71891") ||
+  !daliRubberHelmDisc3Path.conditions?.includes("does not document a Disc III Dali restock") ||
+  !daliRubberHelmDisc3Path.conditions?.includes("does not prove the later sale is absent") ||
   !daliRubberHelmDisc3Path.conditions?.includes("Check the displayed stock in the active release") ||
   !daliRubberHelmDisc3Objective || daliRubberHelmDisc3Objective.category !== "collection" ||
   !daliRubberHelmDisc3Objective.chapterIds?.includes("disc-3.card-tournament") ||
   !daliRubberHelmDisc3Objective.sourceIds.includes("syumimania-armor-locations") ||
+  !daliRubberHelmDisc3Objective.sourceIds.includes("gamefaqs-shops-71891") ||
   !daliRubberHelmDisc3Step?.objectiveIds?.includes("disc-3.card-tournament.dali-detour") ||
   !daliRubberHelmDisc3Step?.text.includes("Rubber Helm (250 Gil)") ||
+  !daliRubberHelmDisc3Step.detail?.includes("does not document a Disc III restock") ||
   !daliRubberHelmDisc3Step.detail?.includes("displayed stock in the active release") ||
   !daliRubberHelmDisc4Path || daliRubberHelmDisc4Path.itemId !== "game-item.rubber-helm" ||
   daliRubberHelmDisc4Path.chapterId !== "disc-4.return-to-gaia" || daliRubberHelmDisc4Path.method !== "shop" ||
@@ -11164,15 +11169,19 @@ if (
   daliRubberHelmDisc4Path.cost?.currency !== "gil" || daliRubberHelmDisc4Path.cost.amount !== 250 ||
   !daliRubberHelmDisc4Path.walkthroughObjectiveIds?.includes("disc-4.return-to-gaia.dali-rubber-helm-stock") ||
   !["syumimania-armor-locations", "cour89-dali-village"].every((sourceId) => daliRubberHelmDisc4Path.sourceIds.includes(sourceId)) ||
+  !daliRubberHelmDisc4Path.sourceIds.includes("gamefaqs-shops-71891") ||
   !daliRubberHelmDisc4Path.conditions?.includes("does not list the inventory") ||
-  !daliRubberHelmDisc4Path.conditions?.includes("check the displayed stock in the active release") ||
+  !daliRubberHelmDisc4Path.conditions?.includes("no Disc IV Dali equipment listing") ||
+  !daliRubberHelmDisc4Path.conditions?.includes("Check the displayed stock in the active release") ||
   !daliRubberHelmDisc4Objective || daliRubberHelmDisc4Objective.category !== "collection" ||
   !daliRubberHelmDisc4Objective.chapterIds?.includes("disc-4.return-to-gaia") ||
-  !["syumimania-armor-locations", "cour89-dali-village"].every((sourceId) => daliRubberHelmDisc4Objective.sourceIds.includes(sourceId)) ||
+  !["syumimania-armor-locations", "cour89-dali-village", "gamefaqs-shops-71891"].every((sourceId) => daliRubberHelmDisc4Objective.sourceIds.includes(sourceId)) ||
   !daliRubberHelmDisc4Step?.objectiveIds?.includes("disc-4.return-to-gaia.dali-rubber-helm-stock") ||
   !daliRubberHelmDisc4Step?.text.includes("another Rubber Helm") ||
   !daliRubberHelmDisc4Step.detail?.includes("does not list the inventory") ||
-  !daliRubberHelmDisc4Step.detail.includes("confirm displayed stock in the active release")
+  !daliRubberHelmDisc4Step.detail?.includes("no Disc IV Dali equipment listing") ||
+  !daliRubberHelmDisc4Step.detail.includes("Confirm displayed stock in the active release") ||
+  !sources.find((source) => source.id === "gamefaqs-shops-71891")?.notes.includes("no later Dali equipment restock appears in the Disc III/IV shop tables")
 ) {
   errors.push("Rubber Helm's Dali seller evidence must cover the Disc I–IV routes, preserve the 250-Gil price and route links, and retain the active-release stock caveat.");
 }
