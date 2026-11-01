@@ -1980,6 +1980,14 @@ export const sources = [
     notes: "Japanese equipment reference scoped in its title to iPhone, Android, and PS1. The Glass Armlet row lists shop stock at Lindblum (Discs I–II) and Burmecia, plus the Lindblum Castle pickup and Eiko's initial equipment; it does not list the disputed later Treno or Lindblum sales. Other rows include Disc III–IV locations for later armlets, but the page labels these as main acquisition methods. Record the omission as a source-specific discrepancy, not proof that the candidate Disc III stock is unavailable or that the list is exhaustive; other release/build behavior remains unverified.",
   },
   {
+    id: "mrbittuot-glass-armlet",
+    title: "Arm Gear (Vòng tay và Găng tay) — Final Fantasy IX",
+    publisher: "Mr. Bít Tuốt",
+    url: "https://mrbittuot.com/games/final-fantasy-ix/trang-bi/arm-gear/",
+    accessed: "2026-11-01",
+    notes: "The search-indexed Vietnamese arm-gear guide's Glass Armlet row lists Lindblum (Disc 3) and Treno (Discs 2 and 3), alongside Burmecia, Alexandria, Black Mage Village (Discs 2 and 3), and Summit Station. Its indexed row gives no price or source attribution. Direct retrieval returned a cache miss, so record this as limited secondary evidence of a published location listing; it does not verify live shop stock, exact timing, or release behavior.",
+  },
+  {
     id: "ffdq-glass-armlet",
     title: "Arm Armor — FFIX complete guide (防具・腕)",
     publisher: "FFDQ.com",
