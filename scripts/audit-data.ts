@@ -3422,12 +3422,15 @@ if (!deathguiseWarning?.classification.includes("missable-opportunity") ||
   !deathguiseWarning.nextAvailability?.includes("Treno on Disc IV for 4,000 Gil") ||
   !deathguiseWarning.nextAvailability.includes("only if both materials remain") ||
   !deathguiseWarning.nextAvailability.includes("Caves of Narshe lists a Disc IV Daguerreo Tiger Fangs purchase") ||
-  !deathguiseWarning.nextAvailability.includes("Final Fantasy Wiki and Jinsoku support the Disc III limited purchase") ||
+  !deathguiseWarning.nextAvailability.includes("Jegged's Fist Weapons page lists the Disc III purchase but is not a Disc IV shop table") ||
+  !deathguiseWarning.nextAvailability.includes("Final Fantasy Wiki and Jinsoku also support the Disc III limited purchase") ||
   !deathguiseWarning.nextAvailability.includes("Cour89's Disc III/IV tables list and omit it respectively") ||
   !deathguiseWarning.nextAvailability.includes("does not verify stock separately by build") ||
   !deathguiseWarning.nextAvailability.includes("retain the Disc III copy if Duel Claws matters") ||
   !deathguiseWarning.sourceIds.includes("ffwiki-tiger-fangs") ||
   !deathguiseWarning.sourceIds.includes("jinsoku-limited-items") ||
+  !deathguiseWarning.sourceIds.includes("jegged-fist-weapons") ||
+  !sources.find((source) => source.id === "jegged-fist-weapons")?.notes.includes("not a Disc IV shop inventory table") ||
   !ffwikiTigerFangsSource?.url.includes("Tiger_Fangs_%28Final_Fantasy_IX%29") ||
   !ffwikiTigerFangsSource.notes.includes("could not be opened directly through the browser fetch") ||
   !ffwikiTigerFangsSource.notes.includes("does not resolve late stock") ||
@@ -3439,12 +3442,13 @@ if (!deathguiseWarning?.classification.includes("missable-opportunity") ||
   !cour89DaguerreoShopsSource.notes.includes("Disc IV table lists the changed weapon stock but omits Tiger Fangs") ||
   !cour89DaguerreoShopsSource.notes.includes("does not compare behavior by release or build") ||
   !cour89DaguerreoShopsSource.notes.includes("not proof that the item is unavailable in game") ||
-  !["cavesofnarshe-ff9-disc-4-map", "cour89-daguerreo-shops", "gamefaqs-shops-71891", "rpgclassics-shops"].every((sourceId) => deathguiseWarning.sourceIds.includes(sourceId)) ||
+  !["cavesofnarshe-ff9-disc-4-map", "cour89-daguerreo-shops", "gamefaqs-shops-71891", "rpgclassics-shops", "jegged-fist-weapons"].every((sourceId) => deathguiseWarning.sourceIds.includes(sourceId)) ||
   !deathguiseStealObjective ||
-  !["gamefaqs-shops-71891", "gamefaqs-chocobo-hot-cold-71891", "rpgclassics-synthesis", "rpgclassics-addons", "cavesofnarshe-ff9-disc-4-map", "cour89-daguerreo-shops", "rpgclassics-shops", "ffwiki-tiger-fangs", "jinsoku-limited-items"].every((sourceId) => deathguiseStealObjective.sourceIds.includes(sourceId)) ||
+  !["gamefaqs-shops-71891", "gamefaqs-chocobo-hot-cold-71891", "rpgclassics-synthesis", "rpgclassics-addons", "cavesofnarshe-ff9-disc-4-map", "cour89-daguerreo-shops", "rpgclassics-shops", "ffwiki-tiger-fangs", "jinsoku-limited-items", "jegged-fist-weapons"].every((sourceId) => deathguiseStealObjective.sourceIds.includes(sourceId)) ||
   !updatedShopsObjective ||
   !["gamefaqs-shops-71891", "rpgclassics-shops", "cavesofnarshe-ff9-disc-4-map", "cour89-daguerreo-shops", "jinsoku-limited-items"].every((sourceId) => updatedShopsObjective.sourceIds.includes(sourceId)) ||
   !updatedShopsObjective.sourceIds.includes("ffwiki-tiger-fangs") ||
+  !updatedShopsObjective.sourceIds.includes("jegged-fist-weapons") ||
   !blackBeltRecipe || blackBeltRecipe.resultItemId !== "game-item.black-belt" ||
   blackBeltRecipe.cost.amount !== 4000 || blackBeltRecipe.shopId !== "treno.synthesis-shop.disc-3-4" ||
   !blackBeltRecipe.ingredients.some((ingredient) => ingredient.itemId === "game-item.twist-headband") ||
@@ -3469,15 +3473,18 @@ if (!deathguiseWarning?.classification.includes("missable-opportunity") ||
   !tigerFangsShopPath?.walkthroughObjectiveIds?.includes("disc-4.memoria.deathguise-steals") ||
   !tigerFangsShopPath.sourceIds.includes("ffwiki-tiger-fangs") ||
   !tigerFangsShopPath.sourceIds.includes("jinsoku-limited-items") ||
+  !tigerFangsShopPath.sourceIds.includes("jegged-fist-weapons") ||
   !tigerFangsShopPath.sourceIds.includes("cour89-daguerreo-shops") ||
   !tigerFangsShopPath.sourceIds.includes("drslice-daguerreo-armory") ||
   !tigerFangsShopPath.conditions.includes("DrSlice and Cour89 independently list Tiger Fangs for 13,500 Gil") ||
+  !tigerFangsShopPath.conditions.includes("Jegged's Fist Weapons page also lists the Disc III purchase") ||
   !tigerFangsShopPath.sourceIds.includes("neoseeker-item-locations-182566") ||
   !tigerFangsShopPath.sourceIds.includes("kamigame-tiger-fangs") ||
   !tigerFangsDisc4CandidatePath || tigerFangsDisc4CandidatePath.itemId !== "game-item.tiger-fangs" ||
   tigerFangsDisc4CandidatePath.chapterId !== "disc-4.return-to-gaia" || tigerFangsDisc4CandidatePath.method !== "shop" ||
   tigerFangsDisc4CandidatePath.availability !== "window-unverified" || tigerFangsDisc4CandidatePath.cost?.amount !== 13500 ||
   !tigerFangsDisc4CandidatePath.sourceIds.includes("cavesofnarshe-ff9-disc-4-map") ||
+  !tigerFangsDisc4CandidatePath.sourceIds.includes("jegged-fist-weapons") ||
   !tigerFangsDisc4CandidatePath.sourceIds.includes("cour89-daguerreo-shops") ||
   !tigerFangsDisc4CandidatePath.sourceIds.includes("gamefaqs-shops-71891") ||
   !tigerFangsDisc4CandidatePath.sourceIds.includes("rpgclassics-shops") ||
@@ -3487,6 +3494,7 @@ if (!deathguiseWarning?.classification.includes("missable-opportunity") ||
   !tigerFangsDisc4CandidatePath.sourceIds.includes("neoseeker-item-locations-182566") ||
   !tigerFangsDisc4CandidatePath.sourceIds.includes("kamigame-tiger-fangs") ||
   !tigerFangsDisc4CandidatePath.conditions.includes("DrSlice lists a 13,500-Gil Tiger Fangs in Daguerreo's Disk 3 inventory") ||
+  !tigerFangsDisc4CandidatePath.conditions.includes("Jegged's Fist Weapons item page lists the Disc III purchase but is not a Disc IV inventory table") ||
   !tigerFangsDisc4CandidatePath.conditions.includes("Neoseeker's indexed item guide lists the 13,500-Gil purchase on Disc III") ||
   !tigerFangsDisc4CandidatePath.conditions.includes("Kamigame confirms Daguerreo and the same price without dating stock") ||
   !tigerFangsDisc4CandidatePath.conditions.includes("Cour89's Disc III table lists the item at 13,500 Gil, then its Disc IV table lists changed stock without Tiger Fangs") ||
@@ -3499,6 +3507,7 @@ if (!deathguiseWarning?.classification.includes("missable-opportunity") ||
   !deathguiseWalkthroughStep?.detail?.includes("Hades's drop table") ||
   !deathguiseWalkthroughStep.detail.includes("8,100 Gil total") ||
   !deathguiseWalkthroughStep.detail.includes("Caves of Narshe lists a Disc IV purchase, while Cour89 lists it only in its Disc III table and omits it from its changed Disc IV table") ||
+  !deathguiseWalkthroughStep.detail.includes("Jegged's Fist Weapons page also lists Disc III only, but is not a Disc IV shop inventory") ||
   !deathguiseWalkthroughStep.detail.includes("Final Fantasy Wiki's indexed item page describes the 13,500-Gil Daguerreo Tiger Fangs purchase as missable before Shimmering Island") ||
   !deathguiseWalkthroughStep.detail.includes("Jinsoku's Japanese limited-item list independently places it at Daguerreo on Disc III") ||
   !deathguiseWalkthroughStep.detail.includes("Neoseeker's indexed item guide also lists Disc III (direct fetch returned 403)") ||
@@ -3507,6 +3516,7 @@ if (!deathguiseWarning?.classification.includes("missable-opportunity") ||
   !deathguiseWalkthroughSection?.sourceIds.includes("jinsoku-limited-items") ||
   !deathguiseWalkthroughSection?.sourceIds.includes("neoseeker-item-locations-182566") ||
   !deathguiseWalkthroughSection?.sourceIds.includes("kamigame-tiger-fangs") ||
+  !deathguiseWalkthroughSection?.sourceIds.includes("jegged-fist-weapons") ||
   !deathguiseWalkthroughStep.detail.includes("retain the Disc III copy if Duel Claws matters until confirmed")) {
   errors.push("Deathguise's one-time steals must distinguish item-type recovery, source-linked Disc IV Black Belt synthesis, and the conditional Duel Claws ingredient route, including the disputed Tiger Fangs Disc IV candidate.");
 }
@@ -12368,12 +12378,14 @@ if (!powerBeltTrenoWarning?.classification.includes("conditional") ||
   errors.push("Power Belt recovery must retain its source-linked Disc IV recipe and the Chain Mail inventory condition.");
 }
 if (!gaiaShopWalkthroughStep?.detail?.includes("Caves of Narshe's Disc IV map lists Tiger Fangs at Daguerreo for 13,500 Gil") ||
+  !gaiaShopWalkthroughStep.detail.includes("Jegged's Fist Weapons page lists the Disc III purchase but does not provide a Disc IV inventory table") ||
   !gaiaShopWalkthroughStep.detail.includes("Cour89 lists it for 13,500 on Disc III but omits it from its changed Disc IV table") ||
   !gaiaShopWalkthroughStep.detail.includes("compatibility banner names modern releases without verifying stock separately by build") ||
   !gaiaShopWalkthroughStep.detail.includes("GameFAQs/RPGClassics also omit it from their Disc IV shop tables") ||
   !gaiaShopWalkthroughSection?.sourceIds.includes("cour89-daguerreo-shops") ||
   !gaiaShopWalkthroughStep.detail.includes("Final Fantasy Wiki's indexed item page says the purchase ends before Shimmering Island") ||
   !gaiaShopWalkthroughSection?.sourceIds.includes("ffwiki-tiger-fangs") ||
+  !gaiaShopWalkthroughSection?.sourceIds.includes("jegged-fist-weapons") ||
   !gaiaShopWalkthroughStep.detail.includes("Inspect the displayed stock and price before relying on the candidate")) {
   errors.push("The Disc IV return walkthrough must present Tiger Fangs as an unverified stock candidate with the opposing shop-table evidence.");
 }
