@@ -5741,6 +5741,8 @@ for (const [path, chapterId, city] of [
     !path.sourceIds.includes("jegged-arm-gear") ||
     !path.sourceIds.includes("rpgclassics-shops") ||
     !path.sourceIds.includes("ffwiki-shops") ||
+    !path.sourceIds.includes("ffwiki-armor") ||
+    !path.conditions.includes("Final Fantasy Wiki's indexed armor row") ||
     !path.sourceIds.includes("gameclue-armlets") ||
     !path.sourceIds.includes("ffdq-glass-armlet") ||
     (city === "Treno" && (
@@ -5798,7 +5800,10 @@ if (
   !sources.find((source) => source.id === "ffdq-glass-armlet")?.notes.includes("Lindblum (Discs I–II)") ||
   !sources.find((source) => source.id === "ffdq-glass-armlet")?.notes.includes("Treno (II)") ||
   !sources.find((source) => source.id === "ffdq-glass-armlet")?.notes.includes("does not identify a platform/build") ||
-  !sources.find((source) => source.id === "ffwiki-shops")?.notes.includes("For Glass Armlet, Final Fantasy Wiki lists earlier Lindblum and Disc II Treno stock")
+  !sources.find((source) => source.id === "ffwiki-shops")?.notes.includes("For Glass Armlet, Final Fantasy Wiki lists earlier Lindblum and Disc II Treno stock") ||
+  !gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("ffwiki-armor") ||
+  !sources.find((source) => source.id === "ffwiki-armor")?.notes.includes("Lindblum is not dated in this general equipment table") ||
+  !sources.find((source) => source.id === "ffwiki-armor")?.notes.includes("record the row as indirect secondary evidence")
 ) {
   errors.push("The Glass Armlet route and source register must preserve the Japanese FFDQ and Final Fantasy Wiki later-table omissions as corroboration, not proof of unavailable stock.");
 }
@@ -5809,12 +5814,14 @@ if (
   !walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.aerial-exploration")?.sections.find((section) => section.id === "aerial-lindblum-and-airship")?.sourceIds.includes("gameclue-armlets") ||
   !walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.aerial-exploration")?.sections.find((section) => section.id === "aerial-lindblum-and-airship")?.sourceIds.includes("ffdq-glass-armlet") ||
   !walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.aerial-exploration")?.sections.find((section) => section.id === "aerial-lindblum-and-airship")?.sourceIds.includes("gamefaqs-walkthrough-9801") ||
+  !walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.aerial-exploration")?.sections.find((section) => section.id === "aerial-lindblum-and-airship")?.sourceIds.includes("ffwiki-armor") ||
   !walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.aerial-exploration")?.sections.find((section) => section.id === "aerial-lindblum-and-airship")?.sourceIds.includes("drslice-lindblum-disc3-armory") ||
   !walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.aerial-exploration")?.sections.find((section) => section.id === "aerial-lindblum-and-airship")?.sourceIds.includes("neoseeker-lindblum-shops") ||
   !walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.aerial-exploration")?.sections.find((section) => section.id === "aerial-lindblum-and-airship")?.steps.find((step) => step.id === "aerial-plan-route")?.detail?.includes("DrSlice's Disc III Dragoos's Armory table also omits it") ||
   !walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.aerial-exploration")?.sections.find((section) => section.id === "aerial-lindblum-and-airship")?.steps.find((step) => step.id === "aerial-plan-route")?.detail?.includes("Neoseeker's indexed Lindblum Disc III–IV") ||
   !walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.aerial-exploration")?.sections.find((section) => section.id === "aerial-lindblum-and-airship")?.steps.find((step) => step.id === "aerial-plan-route")?.detail?.includes("These source differences do not prove Disc III stock is absent") ||
-  !walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.aerial-exploration")?.sections.find((section) => section.id === "aerial-lindblum-and-airship")?.steps.find((step) => step.id === "aerial-plan-route")?.detail?.includes("FFDQ.com's Japanese disc-indexed armlet table")
+  !walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.aerial-exploration")?.sections.find((section) => section.id === "aerial-lindblum-and-airship")?.steps.find((step) => step.id === "aerial-plan-route")?.detail?.includes("FFDQ.com's Japanese disc-indexed armlet table") ||
+  !walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.aerial-exploration")?.sections.find((section) => section.id === "aerial-lindblum-and-airship")?.steps.find((step) => step.id === "aerial-plan-route")?.detail?.includes("Final Fantasy Wiki's indexed armor row names Lindblum without a disc range")
 ) {
   errors.push("GameClue's scoped Glass Armlet listing must be linked to the Lindblum candidate and framed as a non-conclusive source omission.");
 }
@@ -5885,10 +5892,12 @@ if (
   !glassArmletDisc3TrenoSection?.sourceIds.includes("gamefaqs-item-locations-54996") ||
   !glassArmletDisc3TrenoSection?.sourceIds.includes("gamefaqs-shops-71891") ||
   !glassArmletDisc3TrenoSection?.sourceIds.includes("gamefaqs-walkthrough-9801") ||
+  !glassArmletDisc3TrenoSection?.sourceIds.includes("ffwiki-armor") ||
   !glassArmletDisc3TrenoSection?.sourceIds.includes("gameclue-armlets") ||
   !glassArmletDisc3TrenoSection?.sourceIds.includes("drslice-treno-disc3-armory") ||
   !glassArmletDisc3TrenoSection?.steps.find((step) => step.id === "card-tournament-queen-stella")?.detail?.includes("inspect Treno's displayed weapon stock") ||
   !glassArmletDisc3TrenoSection?.steps.find((step) => step.id === "card-tournament-queen-stella")?.detail?.includes("FFDQ.com's Japanese disc-indexed armlet table") ||
+  !glassArmletDisc3TrenoSection?.steps.find((step) => step.id === "card-tournament-queen-stella")?.detail?.includes("Final Fantasy Wiki's indexed armor row also names Treno only on Disc II") ||
   !glassArmletDisc3TrenoSection?.steps.find((step) => step.id === "card-tournament-queen-stella")?.detail?.includes("DrSlice's Disc III Knight's Residence Armory omit the armlet") ||
   !glassArmletDisc3TrenoSection?.steps.find((step) => step.id === "card-tournament-queen-stella")?.detail?.includes("older positive listing does not establish the in-game stock window") ||
   !glassArmletDisc3TrenoSection?.steps.find((step) => step.id === "card-tournament-queen-stella")?.detail?.includes("Buy only if it appears")

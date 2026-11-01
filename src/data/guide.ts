@@ -4036,6 +4036,14 @@ export const sources = [
     notes: "Its Bran Bal shop table lists both Dagger and Magic Tag among 32 products, while GameFAQs Shops lists Magic Tag but omits Dagger and RPGClassics/EliteGrindLab list Dagger but omit Magic Tag. It gives Zorlin Shape as 6,000 Gil; GameFAQs Shops lists 2,300, which conflicts with GameFAQs' item price and other shop/item references. Its Mythril Dagger price is 930 Gil, differing from the 950-Gil price corroborated by the remaining shop tables. Its Ipsen Mogshop table lists 21 equipment entries and omits Coronet, while a separate Disc IV Daguerreo list includes Coronet; the omission does not establish whether Kumool sells it or when. For Glass Armlet, Final Fantasy Wiki lists earlier Lindblum and Disc II Treno stock, then omits it from its Disc III/IV Lindblum and Treno shop tables. These published-table omissions corroborate the discrepancy with Jegged's later-city claims but do not prove the sales are unavailable in game.",
   },
   {
+    id: "ffwiki-armor",
+    title: "Final Fantasy IX armor",
+    publisher: "Final Fantasy Wiki (Fandom)",
+    url: "https://finalfantasy.fandom.com/wiki/Final_Fantasy_IX_armor",
+    accessed: "2026-11-01",
+    notes: "The indexed Glass Armlet acquisition row says Buy: Lindblum, Burmecia, Summit Station, Treno (Disc II), Black Mage Village (Discs II–III), and Alexandria. Lindblum is not dated in this general equipment table, so it does not independently establish a Disc III Lindblum sale; Treno is explicitly Disc II only. The dedicated shop page gives explicit Disc II and Disc III/IV Lindblum/Treno tables and omits the armlet from the later tables. This review relies on the search-indexed excerpt, not a direct page read or game-menu check, so record the row as indirect secondary evidence, not a stock-window confirmation.",
+  },
+  {
     id: "ffwiki-treno",
     title: "Treno — Final Fantasy IX city and shop tables",
     publisher: "Final Fantasy Wiki",
