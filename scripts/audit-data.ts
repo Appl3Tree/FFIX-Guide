@@ -3471,7 +3471,9 @@ if (!deathguiseWarning?.classification.includes("missable-opportunity") ||
   !tigerFangsShopPath.sourceIds.includes("jinsoku-limited-items") ||
   !tigerFangsShopPath.sourceIds.includes("cour89-daguerreo-shops") ||
   !tigerFangsShopPath.sourceIds.includes("drslice-daguerreo-armory") ||
-  !tigerFangsShopPath.conditions.includes("DrSlice independently lists the 13,500-Gil item in Daguerreo's Disk 3 inventory") ||
+  !tigerFangsShopPath.conditions.includes("DrSlice and Cour89 independently list Tiger Fangs for 13,500 Gil") ||
+  !tigerFangsShopPath.sourceIds.includes("neoseeker-item-locations-182566") ||
+  !tigerFangsShopPath.sourceIds.includes("kamigame-tiger-fangs") ||
   !tigerFangsDisc4CandidatePath || tigerFangsDisc4CandidatePath.itemId !== "game-item.tiger-fangs" ||
   tigerFangsDisc4CandidatePath.chapterId !== "disc-4.return-to-gaia" || tigerFangsDisc4CandidatePath.method !== "shop" ||
   tigerFangsDisc4CandidatePath.availability !== "window-unverified" || tigerFangsDisc4CandidatePath.cost?.amount !== 13500 ||
@@ -3482,10 +3484,14 @@ if (!deathguiseWarning?.classification.includes("missable-opportunity") ||
   !tigerFangsDisc4CandidatePath.sourceIds.includes("ffwiki-tiger-fangs") ||
   !tigerFangsDisc4CandidatePath.sourceIds.includes("jinsoku-limited-items") ||
   !tigerFangsDisc4CandidatePath.sourceIds.includes("drslice-daguerreo-armory") ||
+  !tigerFangsDisc4CandidatePath.sourceIds.includes("neoseeker-item-locations-182566") ||
+  !tigerFangsDisc4CandidatePath.sourceIds.includes("kamigame-tiger-fangs") ||
   !tigerFangsDisc4CandidatePath.conditions.includes("DrSlice lists a 13,500-Gil Tiger Fangs in Daguerreo's Disk 3 inventory") ||
+  !tigerFangsDisc4CandidatePath.conditions.includes("Neoseeker's indexed item guide lists the 13,500-Gil purchase on Disc III") ||
+  !tigerFangsDisc4CandidatePath.conditions.includes("Kamigame confirms Daguerreo and the same price without dating stock") ||
   !tigerFangsDisc4CandidatePath.conditions.includes("Cour89's Disc III table lists the item at 13,500 Gil, then its Disc IV table lists changed stock without Tiger Fangs") ||
   !tigerFangsDisc4CandidatePath.conditions.includes("does not verify this stock behavior by release/build") ||
-  !tigerFangsDisc4CandidatePath.conditions.includes("does not establish Disc IV stock") ||
+  !tigerFangsDisc4CandidatePath.conditions.includes("none resolves the positive Caves of Narshe Disc IV listing") ||
   !tigerFangsDisc4CandidatePath.walkthroughObjectiveIds?.includes("disc-4.return-to-gaia.updated-shops") ||
   !tigerFangsDisc4CandidatePath.walkthroughObjectiveIds.includes("disc-4.memoria.deathguise-steals") ||
   !hadesElixirDropPath?.walkthroughObjectiveIds?.includes("disc-4.memoria.deathguise-steals") ||
@@ -3495,8 +3501,12 @@ if (!deathguiseWarning?.classification.includes("missable-opportunity") ||
   !deathguiseWalkthroughStep.detail.includes("Caves of Narshe lists a Disc IV purchase, while Cour89 lists it only in its Disc III table and omits it from its changed Disc IV table") ||
   !deathguiseWalkthroughStep.detail.includes("Final Fantasy Wiki's indexed item page describes the 13,500-Gil Daguerreo Tiger Fangs purchase as missable before Shimmering Island") ||
   !deathguiseWalkthroughStep.detail.includes("Jinsoku's Japanese limited-item list independently places it at Daguerreo on Disc III") ||
+  !deathguiseWalkthroughStep.detail.includes("Neoseeker's indexed item guide also lists Disc III (direct fetch returned 403)") ||
+  !deathguiseWalkthroughStep.detail.includes("Kamigame lists Daguerreo at 13,500 Gil without a disc label") ||
   !deathguiseWalkthroughSection?.sourceIds.includes("cour89-daguerreo-shops") ||
   !deathguiseWalkthroughSection?.sourceIds.includes("jinsoku-limited-items") ||
+  !deathguiseWalkthroughSection?.sourceIds.includes("neoseeker-item-locations-182566") ||
+  !deathguiseWalkthroughSection?.sourceIds.includes("kamigame-tiger-fangs") ||
   !deathguiseWalkthroughStep.detail.includes("retain the Disc III copy if Duel Claws matters until confirmed")) {
   errors.push("Deathguise's one-time steals must distinguish item-type recovery, source-linked Disc IV Black Belt synthesis, and the conditional Duel Claws ingredient route, including the disputed Tiger Fangs Disc IV candidate.");
 }

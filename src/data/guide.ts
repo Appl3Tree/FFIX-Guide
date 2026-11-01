@@ -704,8 +704,8 @@ export const sources = [
     title: "Final Fantasy IX Item Location Guide v1.5 — Xenomic",
     publisher: "Neoseeker",
     url: "https://www.neoseeker.com/final-fantasy-ix/faqs/182566-item-location.html",
-    accessed: "2026-10-29",
-    notes: "Independent item-location reference for Silver Gloves and Iron Helm sources and abilities, plus the early Chain Mail and Air Racket routes. Its indexed Cotton Robe row lists Black Mage Village synthesis for Discs II–III, not Disc IV. Its source lists complement GameFAQs' item tables; final-stock claims still need direct game/version verification.",
+    accessed: "2026-11-01",
+    notes: "Independent item-location reference for Silver Gloves and Iron Helm sources and abilities, plus the early Chain Mail and Air Racket routes. Its indexed Tiger Fangs entry lists a 13,500-Gil Daguerreo purchase on Disc III and Revive/Counter; the page returned 403 on direct retrieval during review, so cite this as indexed evidence. Its indexed Cotton Robe row lists Black Mage Village synthesis for Discs II–III, not Disc IV. Its source lists complement GameFAQs' item tables; final-stock claims still need direct game/version verification.",
   },
   {
     id: "gamefaqs-journey-to-outer-continent-71891",
@@ -4090,6 +4090,14 @@ export const sources = [
     url: "https://kamigame.jp/FF9/page/140464462502045902.html",
     accessed: "2026-11-01",
     notes: "The Japanese item table lists a 1,200-Gil synthesis fee and Treno among shops available in chapters 2–4, alongside Lindblum (2–4), Black Mage Village (2–3), Alexandria (3–4), and Daguerreo (3–4). It does not identify a specific release build or verify live menu stock.",
+  },
+  {
+    id: "kamigame-tiger-fangs",
+    title: "〖FF9〗タイガーファングの入手方法と習得アビリティ",
+    publisher: "Kamigame",
+    url: "https://kamigame.jp/FF9/page/140359942174461258.html",
+    accessed: "2026-11-01",
+    notes: "The Japanese item page lists Daguerreo as the seller, a 13,500-Gil price, and Revive/Counter. It does not date the sale or verify Disc IV stock, so use it for item, seller, price, and ability corroboration only.",
   },
   {
     id: "ffwiki-tiger-fangs",
