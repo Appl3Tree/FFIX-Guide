@@ -360,7 +360,7 @@ const evilForestLootPathSources = (enemyId: string, method: "steal" | "drop", sl
 const gizamalukeDropSources = ["cavesofnarshe-gizamaluke", "ffonline-gizamaluke-boss", "jegged-gizamaluke"];
 const evilForestPickupSources = ["gamefaqs-evil-forest-71891", "jegged-evil-forest", "vgkami-evil-forest"];
 const primaVistaShopSources = [...evilForestPickupSources, "gamefaqs-shops-71891"];
-const bronzeGlovesReferenceSources = ["gamefaqs-items-71891", "gamefaqs-shops-71891", ...evilForestPickupSources];
+const bronzeGlovesReferenceSources = ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", ...evilForestPickupSources];
 const stellazzioReferenceSources = ["gamefaqs-stellazzio-71891", "gamerguides-stellazzios"];
 
 const germinasBootsReferenceSources = [
@@ -523,6 +523,7 @@ const iceStaffReferenceSources = [
 const rubberHelmReferenceSources = [
   "gamefaqs-items-71891",
   "gamefaqs-shops-71891",
+  "gamefaqs-equipment-33383",
   "gamefaqs-evil-forest-71891",
   "jegged-evil-forest",
   "vgkami-evil-forest",
@@ -1993,7 +1994,7 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     shopId: "dali.weapon-shop",
     shopName: "Dali Weapon Shop",
     cost: { currency: "gil", amount: 250 },
-    conditions: "Dali sells Rubber Helm for 250 Gil. Syumimania's PlayStation armor list names Dali on Discs I–IV, and Caves of Narshe independently lists its Disc II stock; displayed stock in modern releases has not been checked.",
+    conditions: "GameFAQs' PlayStation Equipment List and Syumimania's PlayStation armor list name Dali as a 250-Gil Rubber Helm seller on Discs I–IV; Caves of Narshe independently lists Disc II stock. Displayed stock in modern releases has not been checked.",
     sourceIds: rubberHelmReferenceSources,
   },
   {
@@ -2006,7 +2007,7 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     shopId: "dali.weapon-shop",
     shopName: "Dali Weapon Shop",
     cost: { currency: "gil", amount: 250 },
-    conditions: "Caves of Narshe's Disc II map lists Rubber Helm in Dali's equipment stock for 250 Gil; Syumimania's PlayStation armor list names Dali as a seller on Discs I–IV. Reach Dali by the optional Gate Pass detour after Black Waltz 3. Check the displayed stock in the active release.",
+    conditions: "GameFAQs' PlayStation Equipment List and Syumimania's armor list name Dali as a 250-Gil Rubber Helm seller on Discs I–IV; Caves of Narshe's Disc II map lists the item in Dali's equipment stock. Reach Dali by the optional Gate Pass detour after Black Waltz 3. Check the displayed stock in the active release.",
     walkthroughObjectiveIds: ["disc-2.journey-to-treno.dali-rubber-helm-stock"],
     sourceIds: [
       ...rubberHelmReferenceSources,
@@ -2021,13 +2022,13 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     chapterId: "disc-3.card-tournament",
     method: "shop",
     quantity: 1,
-    availability: "window-unverified",
+    availability: "repeatable",
     shopId: "dali.weapon-shop",
     shopName: "Dali Weapon Shop (Disc III return)",
     cost: { currency: "gil", amount: 250 },
-    conditions: "Caves of Narshe's search-indexed Disc III map lists Rubber Helm for 250 Gil in Dali's equipment stock; its direct page fetch returned 403, so this is published-table evidence, not a live menu check. Syumimania's PlayStation armor list names Dali as a Rubber Helm seller on Discs I–IV. GameFAQs Items and Xenomic's item-location guide list Dali without a disc range, while GameFAQs Shops lists the item in its opening Dali Weapon Shop table but does not document a Disc III restock. The omission does not prove the later sale is absent. GameFAQs routes the optional Dali return after the second card-tournament match. Keep this seller window unverified and check displayed stock in the active release.",
+    conditions: "GameFAQs' PlayStation Equipment List explicitly lists Dali as a Rubber Helm seller on Discs I–IV, and Caves of Narshe's search-indexed Disc III map lists the item for 250 Gil in Dali's equipment stock; the Caves page returned 403 on direct retrieval. GameFAQs Shops lists Rubber Helm in its opening Dali table but does not provide a later Dali equipment table, so that omission does not counter the disc-scoped listing. GameFAQs routes the party to Dali after the second card-tournament match. The PlayStation Disc III purchase is supported by two item/shop references; current-release stock remains unverified.",
     walkthroughObjectiveIds: ["disc-3.card-tournament.dali-detour"],
-    sourceIds: ["syumimania-armor-locations", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-card-tournament-71891", "jegged-treno-tournament", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-3-map"],
+    sourceIds: ["syumimania-armor-locations", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-card-tournament-71891", "jegged-treno-tournament", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "cavesofnarshe-ff9-disc-3-map"],
   },
   {
     id: "item-path.disc-4.return-to-gaia.rubber-helm-dali-shop",
@@ -2039,9 +2040,9 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     shopId: "dali.weapon-shop",
     shopName: "Dali Weapon Shop (Disc IV return)",
     cost: { currency: "gil", amount: 250 },
-    conditions: "Syumimania's PlayStation armor list names Dali as a Rubber Helm seller on Discs I–IV. GameFAQs Items and Xenomic's item-location guide list Dali as a seller without giving a disc range. Cour89 identifies the Disc IV Dali weapon-shop clerk as Part-Time Mary but does not list the inventory. GameFAQs Shops lists Rubber Helm in the opening Dali Weapon Shop table and gives no Disc IV Dali equipment listing. Caves of Narshe's Disc IV map lists no shops under Dali, counterevidence to Syumimania's later seller claim; neither table settles the live inventory. Treat this later seller window as unverified and check displayed stock in the active release.",
+    conditions: "GameFAQs' PlayStation Equipment List and Syumimania's armor list both name Dali as a Rubber Helm seller on Discs I–IV. Cour89 identifies the Disc IV Dali weapon-shop clerk as Part-Time Mary but does not list the inventory. GameFAQs Shops lists Rubber Helm in the opening Dali Weapon Shop table but gives no later Dali equipment inventory. Caves of Narshe's Disc IV map lists no shops under Dali, counterevidence to the two all-disc seller listings. Keep the Disc IV window unverified and confirm stock in the active release.",
     walkthroughObjectiveIds: ["disc-4.return-to-gaia.dali-rubber-helm-stock"],
-    sourceIds: ["syumimania-armor-locations", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "cour89-dali-village", "gamefaqs-return-to-gaia-71891", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-4-map"],
+    sourceIds: ["syumimania-armor-locations", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "cour89-dali-village", "gamefaqs-return-to-gaia-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "cavesofnarshe-ff9-disc-4-map"],
   },
   {
     id: "item-path.disc-1.journey-to-burmecia.rubber-helm-summit-station-shop",
@@ -5093,13 +5094,13 @@ const bronzeGlovesAcquisitionPaths: ItemAcquisitionPath[] = [
     chapterId: "disc-3.card-tournament",
     method: "shop",
     quantity: 1,
-    availability: "window-unverified",
+    availability: "repeatable",
     shopId: "dali.weapon-shop",
     shopName: "Dali Weapon Shop (Disc III return)",
     cost: { currency: "gil", amount: 480 },
-    conditions: "GameFAQs routes the party back to Dali after the second card-tournament match and directs them to its weapon shop. Caves of Narshe's search-indexed Disc III map lists Bronze Gloves there for 480 Gil, but direct retrieval returned 403 and GameFAQs Shops only publishes Dali's opening inventory. Treat this as a later-stock candidate, not verified recovery; check the live menu before relying on it.",
+    conditions: "GameFAQs' PlayStation Equipment List explicitly lists Bronze Gloves for 480 Gil at Dali on Discs I–IV. Caves of Narshe's search-indexed Disc III map also lists the item in Dali's equipment stock, though direct retrieval returned 403. GameFAQs routes the party back to Dali after the second card-tournament match. GameFAQs Shops provides only Dali's opening inventory table, which does not counter the disc-scoped item listing. The Disc III PlayStation recovery is source-supported; modern-release stock remains unverified.",
     walkthroughObjectiveIds: ["disc-3.card-tournament.dali-detour"],
-    sourceIds: ["gamefaqs-shops-71891", "gamefaqs-card-tournament-71891", "cavesofnarshe-ff9-disc-3-map"],
+    sourceIds: ["gamefaqs-shops-71891", "gamefaqs-card-tournament-71891", "gamefaqs-equipment-33383", "cavesofnarshe-ff9-disc-3-map"],
   },
   {
     id: "item-path.disc-1.lindblum.bronze-gloves-shop",
@@ -5111,7 +5112,7 @@ const bronzeGlovesAcquisitionPaths: ItemAcquisitionPath[] = [
     shopId: "lindblum.weapon-shop.pre-cleyra",
     shopName: "Dragoos' Weapon Shop (Lindblum, before Cleyra)",
     cost: { currency: "gil", amount: 480 },
-    conditions: "GameFAQs lists Bronze Gloves for 480 Gil in Lindblum's initial weapon stock and says that inventory lasts until Cleyra is completed. This closes the Lindblum shop copy; a later Dali sale is listed by Caves of Narshe but remains unverified in the active menu.",
+    conditions: "GameFAQs lists Bronze Gloves for 480 Gil in Lindblum's initial weapon stock and says that inventory lasts until Cleyra is completed. This closes the Lindblum shop copy; GameFAQs' PlayStation Equipment List dates the Dali seller through Disc IV, supporting later item recovery on the PlayStation route.",
     walkthroughObjectiveIds: ["disc-1.lindblum.bronze-gloves-shop"],
     sourceIds: bronzeGlovesReferenceSources,
   },

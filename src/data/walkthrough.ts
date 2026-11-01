@@ -985,7 +985,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "lindblum-business-district",
         title: "Business District — Inn, shops, and the first ATEs",
         summary: "View the Inn and street ATEs, collect the district's pickups, and reach the Air Cab to see Vivi's shopping event.",
-        sourceIds: ["gamefaqs-lindblum-71891", "jegged-lindblum", "gamerguides-lindblum", "gamefaqs-shops-71891"],
+        sourceIds: ["gamefaqs-lindblum-71891", "jegged-lindblum", "gamerguides-lindblum", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "cavesofnarshe-ff9-disc-3-map"],
         steps: [
           {
             id: "lindblum-inn-mognet-ate",
@@ -1004,7 +1004,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "lindblum-shop-square",
             kind: "optional",
             text: "The three shops are in the northeast shopping square: Dragoo's weapon shop, Alice's item shop, and Lindblum's synthesis shop. Take the Silver Gloves from the bench at the back of the synthesis shop. Check the current inventory and Ability menu before replacing equipment; save enough Gil for healing stock and later purchases.",
-            detail: "GameFAQs Shops and RPGClassics list six initial synthesis recipes here: Butterfly Sword (Dagger + Mage Masher, 300 Gil), The Ogre (two Mage Mashers, 700), Cotton Robe (Wrist + Steepled Hat, 1,000), Desert Boots (Leather Hat + Leather Shirt, 300), Yellow Scarf (Feather Hat + Steepled Hat, 400), and Glass Buckle (Glass Armlet + Leather Wrist, 500). GameFAQs Items lists Cotton Robe at 2,000 Gil, so check the displayed cost. The Cotton Robe synthesis trick is an optional money route if you brought spare Wrists from Dali; it is not required for story progression. GameFAQs lists the initial Lindblum weapon stock, including Bronze Gloves for 480 Gil, until Cleyra is completed. Caves of Narshe's indexed Disc III map lists Bronze Gloves in Dali for the same price, but its page returned 403; verify the live Dali menu before relying on that later-stock candidate. You can defer most other shopping until after the Festival, when the shops are convenient from the castle.",
+            detail: "GameFAQs Shops and RPGClassics list six initial synthesis recipes here: Butterfly Sword (Dagger + Mage Masher, 300 Gil), The Ogre (two Mage Mashers, 700), Cotton Robe (Wrist + Steepled Hat, 1,000), Desert Boots (Leather Hat + Leather Shirt, 300), Yellow Scarf (Feather Hat + Steepled Hat, 400), and Glass Buckle (Glass Armlet + Leather Wrist, 500). GameFAQs Items lists Cotton Robe at 2,000 Gil, so check the displayed cost. The Cotton Robe synthesis trick is an optional money route if you brought spare Wrists from Dali; it is not required for story progression. GameFAQs lists Lindblum's initial 480-Gil Bronze Gloves stock until Cleyra is completed. Its PlayStation Equipment List dates Dali's Bronze Gloves sale across Discs I–IV, supporting the tournament-return recovery; Caves of Narshe also lists Disc III stock, though direct page retrieval returned 403. Modern-release stock remains unverified. You can defer most other shopping until after the Festival, when the shops are convenient from the castle.",
             objectiveIds: ["disc-1.lindblum.bronze-gloves-shop", "disc-1.lindblum.initial-synthesis"],
           },
           {
@@ -3926,7 +3926,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "card-tournament-dali-detour",
         title: "Dali detour — get the Mayor's Key and Burman Coffee",
         summary: "After the second match and its ATEs, leave Treno through South Gate and return to Dali before playing round three.",
-        sourceIds: ["gamefaqs-card-tournament-71891", "jegged-treno-tournament", "elitegrindlab-treno-tournament", "rpgclassics-treno-tournament", "flactem-disc-3-treno", "flactem-morrid-coffee", "gamerguides-rare-coffees", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-3-map", "syumimania-armor-locations", "gamefaqs-items-71891", "gamefaqs-item-locations-54996"],
+        sourceIds: ["gamefaqs-card-tournament-71891", "jegged-treno-tournament", "elitegrindlab-treno-tournament", "rpgclassics-treno-tournament", "flactem-disc-3-treno", "flactem-morrid-coffee", "gamerguides-rare-coffees", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "cavesofnarshe-ff9-disc-3-map", "syumimania-armor-locations", "gamefaqs-items-71891", "gamefaqs-item-locations-54996"],
         steps: [
           {
             id: "card-tournament-return-to-quan",
@@ -3937,8 +3937,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "card-tournament-dali-mayor-key",
             kind: "cutoff",
-            text: "Before leaving Dali, review the displayed weapon-shop stock for Rubber Helm (250 Gil) if another copy would help and Bronze Gloves (480 Gil) if you missed Lindblum's earlier shop copy; verify either item is actually listed before relying on the Disc III sale. In the Mayor's House, search the desk for Mini-Brahne. Search the desk again until the Mayor's son falls asleep, then inspect the heater for Mayor's Key. In the windmill, climb the ladder for Cachusha and Elixir, unlock the back room, and take 30,000 Gil from the chest beside the chocobo pen.",
-            detail: "Caves of Narshe's search-indexed Disc III map lists Rubber Helm for 250 Gil and Bronze Gloves for 480 Gil in Dali's equipment stock; direct page retrieval returned 403, so check the live menu. Syumimania also names Dali on Discs I–IV, while GameFAQs Shops documents only the opening Dali Weapon Shop table. These published tables support Disc III candidates but leave both live seller windows unverified. GameFAQs routes this return after the tournament's second match. Inspect the 30,000-Gil chest a second time and choose to reach underneath it for Burman Coffee. This is the tournament-window pickup required for Morrid's Coffee quest and the Theater Ship Model reward.",
+            text: "Before leaving Dali, review the weapon-shop stock for Rubber Helm (250 Gil) if another copy would help and Bronze Gloves (480 Gil) if you missed Lindblum's earlier shop copy. The PlayStation Equipment List dates both Dali sellers to Discs I–IV, and the Disc III map lists their stock; confirm the displayed menu if your release differs. In the Mayor's House, search the desk for Mini-Brahne. Search the desk again until the Mayor's son falls asleep, then inspect the heater for Mayor's Key. In the windmill, climb the ladder for Cachusha and Elixir, unlock the back room, and take 30,000 Gil from the chest beside the chocobo pen.",
+            detail: "GameFAQs' PlayStation Equipment List dates Dali's 250-Gil Rubber Helm and 480-Gil Bronze Gloves purchases to Discs I–IV. Caves of Narshe's search-indexed Disc III map independently lists both in Dali equipment stock, though direct page retrieval returned 403. GameFAQs Shops lists Dali's opening inventory but has no later Dali stock table; that omission does not contradict the disc-scoped equipment list. These sources support the Disc III PlayStation purchases; modern-release menu stock remains unverified. GameFAQs routes this return after the tournament's second match. Inspect the 30,000-Gil chest a second time and choose to reach underneath it for Burman Coffee. This is the tournament-window pickup required for Morrid's Coffee quest and the Theater Ship Model reward.",
             objectiveIds: ["disc-3.card-tournament.dali-detour"],
           },
           {
@@ -6287,13 +6287,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "gaia-return-dali-aries",
         title: "Dali — recover Aries Stellazzio if needed",
         summary: "The Disc IV route can return to Dali for the Aries Stellazzio. Search the windmill's ground floor behind its central pillar/crank structure.",
-        sourceIds: ["gamefaqs-return-to-gaia-71891", "gamefaqs-stellazzio-71891", "gamerguides-stellazzios", "megane-kangaroo-disc4-burmecia-recovery", "syumimania-armor-locations", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "cour89-dali-village", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-4-map"],
+        sourceIds: ["gamefaqs-return-to-gaia-71891", "gamefaqs-stellazzio-71891", "gamerguides-stellazzios", "megane-kangaroo-disc4-burmecia-recovery", "syumimania-armor-locations", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "cour89-dali-village", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "cavesofnarshe-ff9-disc-4-map"],
         steps: [
           {
             id: "gaia-return-dali-rubber-helm-shop",
             kind: "optional",
             text: "If another Rubber Helm is useful, visit Dali's weapon shop and check its current inventory before leaving town.",
-            detail: "Syumimania's PlayStation armor list gives Dali's Rubber Helm price as 250 Gil and lists the seller on Discs I–IV. GameFAQs Items and Xenomic's item-location guide name Dali as a seller without giving a disc range. Cour89 identifies Part-Time Mary as the Disc IV shop clerk but does not list the inventory. GameFAQs Shops lists Rubber Helm in its opening Dali Weapon Shop table; Caves of Narshe's Disc IV map lists Dali as having no shops. These are conflicting published tables, not direct inventory checks. Keep the Disc IV seller window unverified and confirm displayed stock in the active release.",
+            detail: "GameFAQs' PlayStation Equipment List and Syumimania's armor list report Dali's 250-Gil Rubber Helm sale on Discs I–IV. Cour89 identifies Part-Time Mary as the Disc IV shop clerk but does not list inventory; GameFAQs Shops covers Dali's opening stock without a later Dali table. Caves of Narshe's Disc IV map says Dali has no shops, directly countering the two all-disc item lists. Keep this Disc IV seller window unverified and confirm displayed stock in the active release.",
             objectiveIds: ["disc-4.return-to-gaia.dali-rubber-helm-stock"],
           },
           {

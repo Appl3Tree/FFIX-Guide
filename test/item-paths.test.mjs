@@ -6,6 +6,37 @@ import { equipmentAbilityClaims, gameItems, itemAcquisitionPaths, itemCatalogCov
 import { synthesisRecipes } from "../src/data/synthesis.ts";
 import { walkthroughChapters } from "../src/data/walkthrough.ts";
 
+test("Dali Disc III glove and helm purchases use the PlayStation disc listings while Disc IV stays disputed", () => {
+  const bronzeGlovesDisc3 = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.card-tournament.bronze-gloves-dali-shop");
+  const rubberHelmDisc3 = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.card-tournament.rubber-helm-dali-return-shop");
+  const rubberHelmDisc4 = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.rubber-helm-dali-shop");
+  const tournamentObjective = objectives.find((objective) => objective.id === "disc-3.card-tournament.dali-detour");
+  const equipmentList = sources.find((source) => source.id === "gamefaqs-equipment-33383");
+  const tournamentStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.card-tournament")
+    ?.sections.flatMap((section) => section.steps)
+    .find((step) => step.id === "card-tournament-dali-mayor-key");
+
+  assert.equal(equipmentList?.accessed, "2026-11-01");
+  assert.match(equipmentList?.notes ?? "", /Bronze Gloves entry lists Dali on Discs I–IV at 480 Gil/);
+  assert.match(equipmentList?.notes ?? "", /Rubber Helm entry lists Dali on Discs I–IV at 250 Gil/);
+  assert.equal(bronzeGlovesDisc3?.availability, "repeatable");
+  assert.equal(bronzeGlovesDisc3?.cost?.amount, 480);
+  assert.equal(rubberHelmDisc3?.availability, "repeatable");
+  assert.equal(rubberHelmDisc3?.cost?.amount, 250);
+  for (const path of [bronzeGlovesDisc3, rubberHelmDisc3]) {
+    assert.ok(path?.sourceIds.includes("gamefaqs-equipment-33383"));
+    assert.match(path?.conditions ?? "", /modern-release stock remains unverified|current-release stock remains unverified/);
+    assert.ok(path?.walkthroughObjectiveIds?.includes("disc-3.card-tournament.dali-detour"));
+  }
+  assert.ok(tournamentObjective?.sourceIds.includes("gamefaqs-equipment-33383"));
+  assert.ok(tournamentStep?.objectiveIds?.includes("disc-3.card-tournament.dali-detour"));
+  assert.match(tournamentStep?.detail ?? "", /modern-release menu stock remains unverified/);
+  assert.equal(rubberHelmDisc4?.availability, "window-unverified");
+  assert.match(rubberHelmDisc4?.conditions ?? "", /counterevidence to the two all-disc seller listings/);
+  assert.match(rubberHelmDisc4?.conditions ?? "", /confirm stock in the active release/);
+  assert.ok(rubberHelmDisc4?.sourceIds.includes("cavesofnarshe-ff9-disc-4-map"));
+});
+
 test("all one-time enemy loot paths link exact slots and encounters, preserving explicit conflicts", () => {
   const oneTimeLootPaths = itemAcquisitionPaths.filter((path) =>
     (path.method === "steal" || path.method === "drop") && path.availability === "one-time-encounter",
