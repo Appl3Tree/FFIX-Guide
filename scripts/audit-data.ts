@@ -10935,6 +10935,9 @@ const cour89SilverGlovesSource = sources.find((source) => source.id === "cour89-
 const gamefaqsEquipmentTranslationSource = sources.find((source) => source.id === "gamefaqs-equipment-translation-8240");
 const ffwikiTranslationsSource = sources.find((source) => source.id === "ffwiki-translations");
 const gamefaqsShopsSource = sources.find((source) => source.id === "gamefaqs-shops-71891");
+const ffdicEscutcheonSource = sources.find((source) => source.id === "ffdic-escutcheon");
+const ffdicIronHelmSource = sources.find((source) => source.id === "ffdic-iron-helm");
+const raplaArmorSource = sources.find((source) => source.id === "rapla-ff9-armor");
 const atadeoSouthGateSource = sources.find((source) => source.id === "gamefaqs-walkthrough-9801");
 const gamefaqsSouthGateStationSource = sources.find((source) => source.id === "gamefaqs-south-gate-station-79143");
 const summitEquipmentCutoff = cutoffsById.get("cutoff.summit-station.equipment-stock");
@@ -10960,11 +10963,17 @@ if (
   !summitEquipmentWarning.sourceIds.includes("ffwiki-translations") ||
   !summitEquipmentWarning.sourceIds.includes("gamefaqs-walkthrough-9801") ||
   !summitEquipmentWarning.sourceIds.includes("gamefaqs-south-gate-station-79143") ||
+  !summitEquipmentWarning.sourceIds.includes("ffdic-escutcheon") ||
+  !summitEquipmentWarning.sourceIds.includes("ffdic-iron-helm") ||
+  !summitEquipmentWarning.sourceIds.includes("rapla-ff9-armor") ||
   !summitEquipmentObjective?.sourceIds.includes("cour89-south-gate") ||
   !summitEquipmentObjective.sourceIds.includes("cour89-limited-shops") ||
   !summitEquipmentObjective.sourceIds.includes("cour89-silver-gloves") ||
   !summitEquipmentObjective.sourceIds.includes("gamefaqs-equipment-translation-8240") ||
   !summitEquipmentObjective.sourceIds.includes("ffwiki-translations") ||
+  !summitEquipmentObjective.sourceIds.includes("ffdic-escutcheon") ||
+  !summitEquipmentObjective.sourceIds.includes("ffdic-iron-helm") ||
+  !summitEquipmentObjective.sourceIds.includes("rapla-ff9-armor") ||
   !summitSilverGlovesTarget || summitSilverGlovesTarget.targetQuantity !== 4 ||
   !summitIronHelmTarget || summitIronHelmTarget.targetQuantity !== 3 ||
   !summitSilverGlovesTarget.sourceIds.includes("cour89-limited-shops") ||
@@ -10972,11 +10981,16 @@ if (
   !summitSilverGlovesTarget.sourceIds.includes("gamefaqs-equipment-translation-8240") ||
   !summitSilverGlovesTarget.sourceIds.includes("ffwiki-translations") ||
   !summitSilverGlovesTarget.sourceIds.includes("cavesofnarshe-ff9-disc-3-map") ||
+  !summitSilverGlovesTarget.sourceIds.includes("ffdic-escutcheon") ||
+  !summitSilverGlovesTarget.sourceIds.includes("rapla-ff9-armor") ||
   !summitIronHelmTarget.sourceIds.includes("cavesofnarshe-ff9-disc-3-map") ||
-  !summitSilverGlovesPath?.notes?.includes("generic South Gate equipment-stock entry") ||
+  !summitIronHelmTarget.sourceIds.includes("ffdic-iron-helm") ||
+  !summitIronHelmTarget.sourceIds.includes("rapla-ff9-armor") ||
+  !summitSilverGlovesPath?.notes?.includes("Caves of Narshe's Disc III map and item-page listings") ||
   !summitSilverGlovesPath.notes.includes("does not map the Disc III listing to an accessible equipment counter") ||
   !summitSilverGlovesPath.notes.includes("not its full stock or any Disc III counter") ||
   !summitSilverGlovesPath.notes.includes("labels the Dali-side South Gate Citadel shop as consumables-only") ||
+  !summitSilverGlovesPath.notes.includes("FFDic lists the South Gate purchase on Disc II only") ||
   !summitSilverGlovesPath.sourceIds.includes("cavesofnarshe-ff9-silver-gloves") ||
   !summitSilverGlovesPath.sourceIds.includes("cour89-south-gate") ||
   !summitSilverGlovesPath.sourceIds.includes("cour89-limited-shops") ||
@@ -10985,39 +10999,43 @@ if (
   !summitSilverGlovesPath.sourceIds.includes("ffwiki-translations") ||
   !summitSilverGlovesPath.sourceIds.includes("gamefaqs-walkthrough-9801") ||
   !summitSilverGlovesPath.sourceIds.includes("gamefaqs-south-gate-station-79143") ||
+  !summitSilverGlovesPath.sourceIds.includes("ffdic-escutcheon") ||
+  !summitSilverGlovesPath.sourceIds.includes("rapla-ff9-armor") ||
   !summitIronHelmPath?.notes?.includes("generic South Gate equipment-stock entry") ||
   !summitIronHelmPath.notes.includes("does not map the Disc III listing to an accessible equipment counter") ||
   !summitIronHelmPath.notes.includes("not its full stock or any Disc III counter") ||
   !summitIronHelmPath.notes.includes("labels the Dali-side South Gate Citadel shop as consumables-only") ||
   !summitIronHelmPath.notes.includes("Cour89's time-limited shop table supports Iron Helm's Summit Station purchase cutoff") ||
+  !summitIronHelmPath.notes.includes("FFDic lists Iron Helm's shops as Lindblum (Disc I) and Summit Station only") ||
   !summitIronHelmPath.sourceIds.includes("cavesofnarshe-ff9-iron-helm") ||
   !summitIronHelmPath.sourceIds.includes("cour89-south-gate") ||
   !summitIronHelmPath.sourceIds.includes("cour89-limited-shops") ||
   !summitIronHelmPath.sourceIds.includes("gamefaqs-walkthrough-9801") ||
   !summitIronHelmPath.sourceIds.includes("gamefaqs-south-gate-station-79143") ||
+  !summitIronHelmPath.sourceIds.includes("ffdic-iron-helm") ||
+  !summitIronHelmPath.sourceIds.includes("rapla-ff9-armor") ||
   !southGateSilverGlovesCandidate || southGateSilverGlovesCandidate.itemId !== "game-item.silver-gloves" ||
   southGateSilverGlovesCandidate.chapterId !== "disc-3.aerial-exploration" ||
   southGateSilverGlovesCandidate.method !== "shop" || southGateSilverGlovesCandidate.availability !== "window-unverified" ||
   southGateSilverGlovesCandidate.cost?.amount !== 720 ||
   southGateSilverGlovesCandidate.shopId !== "south-gate.unmapped-equipment-counter.disc-3" ||
   !southGateSilverGlovesCandidate.conditions.includes("do not rely on it for the optional four-copy target") ||
+  !southGateSilverGlovesCandidate.conditions.includes("FFDic lists the South Gate purchase on Disc II only") ||
   !southGateSilverGlovesCandidate.walkthroughObjectiveIds.includes("disc-3.aerial-exploration.south-gate-equipment-candidate-check") ||
-  !["cavesofnarshe-ff9-silver-gloves", "cavesofnarshe-ff9-disc-3-map", "cour89-south-gate", "cour89-limited-shops", "cour89-silver-gloves", "gamefaqs-equipment-translation-8240", "ffwiki-translations", "gamefaqs-walkthrough-9801", "gamefaqs-south-gate-station-79143"].every((sourceId) => southGateSilverGlovesCandidate.sourceIds.includes(sourceId)) ||
-  !southGateSilverGlovesCandidate.conditions.includes("no Disc III route or timing") ||
-  !southGateSilverGlovesCandidate.conditions.includes("no complete stock or Disc III access evidence") ||
+  !["cavesofnarshe-ff9-silver-gloves", "cavesofnarshe-ff9-disc-3-map", "cour89-south-gate", "cour89-limited-shops", "cour89-silver-gloves", "gamefaqs-equipment-translation-8240", "ffwiki-translations", "gamefaqs-walkthrough-9801", "gamefaqs-south-gate-station-79143", "ffdic-escutcheon", "rapla-ff9-armor"].every((sourceId) => southGateSilverGlovesCandidate.sourceIds.includes(sourceId)) ||
   !southGateIronHelmCandidate || southGateIronHelmCandidate.itemId !== "game-item.iron-helm" ||
   southGateIronHelmCandidate.chapterId !== "disc-3.aerial-exploration" ||
   southGateIronHelmCandidate.method !== "shop" || southGateIronHelmCandidate.availability !== "window-unverified" ||
   southGateIronHelmCandidate.cost?.amount !== 450 ||
   southGateIronHelmCandidate.shopId !== "south-gate.unmapped-equipment-counter.disc-3" ||
   !southGateIronHelmCandidate.conditions.includes("do not rely on it for the optional three-copy target or Bright Eyes access") ||
+  !southGateIronHelmCandidate.conditions.includes("FFDic lists shops at Lindblum (Disc I) and Summit Station only") ||
   !southGateIronHelmCandidate.walkthroughObjectiveIds.includes("disc-3.aerial-exploration.south-gate-equipment-candidate-check") ||
-  !["cavesofnarshe-ff9-iron-helm", "cavesofnarshe-ff9-disc-3-map", "cour89-south-gate", "gamefaqs-walkthrough-9801", "gamefaqs-south-gate-station-79143"].every((sourceId) => southGateIronHelmCandidate.sourceIds.includes(sourceId)) ||
+  !["cavesofnarshe-ff9-iron-helm", "cavesofnarshe-ff9-disc-3-map", "cour89-south-gate", "gamefaqs-walkthrough-9801", "gamefaqs-south-gate-station-79143", "ffdic-iron-helm", "rapla-ff9-armor"].every((sourceId) => southGateIronHelmCandidate.sourceIds.includes(sourceId)) ||
   !southGateIronHelmCandidate.sourceIds.includes("cour89-limited-shops") ||
   !southGateIronHelmCandidate.conditions.includes("last purchase location before boarding the train") ||
-  !southGateIronHelmCandidate.conditions.includes("does not map Caves' generic Disc III listing to an accessible counter") ||
-  !southGateIronHelmCandidate.conditions.includes("no Disc III route or timing") ||
-  !southGateIronHelmCandidate.conditions.includes("no complete stock or Disc III access evidence") ||
+  !southGateIronHelmCandidate.conditions.includes("do not identify or disprove an accessible counter behind Caves' Disc III listing") ||
+  !southGateIronHelmCandidate.conditions.includes("These sources add counterevidence but do not identify or disprove an accessible counter") ||
   !southGateCandidateObjective?.sourceIds.includes("cavesofnarshe-ff9-silver-gloves") ||
   !southGateCandidateObjective.sourceIds.includes("cavesofnarshe-ff9-iron-helm") ||
   !southGateCandidateObjective.sourceIds.includes("cour89-south-gate") ||
@@ -11027,18 +11045,23 @@ if (
   !southGateCandidateObjective.sourceIds.includes("ffwiki-translations") ||
   !southGateCandidateObjective.sourceIds.includes("gamefaqs-walkthrough-9801") ||
   !southGateCandidateObjective.sourceIds.includes("gamefaqs-south-gate-station-79143") ||
+  !southGateCandidateObjective.sourceIds.includes("ffdic-escutcheon") ||
+  !southGateCandidateObjective.sourceIds.includes("ffdic-iron-helm") ||
+  !southGateCandidateObjective.sourceIds.includes("rapla-ff9-armor") ||
   !summitStationWalkthroughStep?.detail.includes("GameFAQs' missables list recommends four Silver Gloves") ||
   !summitStationWalkthroughStep.detail.includes("Cour89's limited-shop table lists Iron Helm and the Japanese エスカッション row as last purchases at Summit") ||
-  !summitStationWalkthroughStep.detail.includes("Caves of Narshe's Disc III map and its Silver Gloves and Iron Helm pages positively list the items") ||
+  !summitStationWalkthroughStep.detail.includes("Caves of Narshe's Disc III map and its Silver Gloves and Iron Helm pages positively list the items at South Gate on Discs I–III") ||
   !summitStationWalkthroughStep.detail.includes("lists only two recommended purchases rather than complete stock") ||
   !summitStationWalkthroughStep.detail.includes("consumables-only South Gate Citadel shop") ||
-  !summitStationWalkthroughStep.detail.includes("separate candidate paths stay window-unverified") ||
+  !summitStationWalkthroughStep.detail.includes("FFDic lists the Japanese Silver Gloves purchase at South Gate on Disc II only") ||
+  !summitStationWalkthroughStep.detail.includes("Keep those candidates window-unverified") ||
   !southGateCandidateWalkthrough?.step.text.includes("inspect any equipment counter you find") ||
-  !southGateCandidateWalkthrough.step.detail.includes("do not map a Disc III listing to an accessible counter") ||
+  !southGateCandidateWalkthrough.step.detail.includes("FFDic lists Silver Gloves' Japanese-name South Gate purchase on Disc II only") ||
+  !southGateCandidateWalkthrough.step.detail.includes("These tables counter Caves' generic Disc III listing") ||
   !southGateCandidateWalkthrough.step.detail.includes("lists Iron Helm and the Japanese エスカッション row as last purchases there before boarding") ||
   !southGateCandidateWalkthrough.step.objectiveIds.includes("disc-3.aerial-exploration.south-gate-equipment-candidate-check") ||
-  !["cavesofnarshe-ff9-disc-3-map", "cavesofnarshe-ff9-silver-gloves", "cavesofnarshe-ff9-iron-helm", "cour89-south-gate", "cour89-limited-shops", "cour89-silver-gloves", "gamefaqs-equipment-translation-8240", "ffwiki-translations", "gamefaqs-walkthrough-9801", "gamefaqs-south-gate-station-79143", "neoseeker-item-locations-182566"].every((sourceId) => southGateCandidateWalkthrough.section.sourceIds.includes(sourceId)) ||
-  !cavesDisc3SouthGateSource?.notes.includes("supports separate Disc III candidate paths") ||
+  !["cavesofnarshe-ff9-disc-3-map", "cavesofnarshe-ff9-silver-gloves", "cavesofnarshe-ff9-iron-helm", "cour89-south-gate", "cour89-limited-shops", "cour89-silver-gloves", "gamefaqs-equipment-translation-8240", "ffwiki-translations", "gamefaqs-walkthrough-9801", "gamefaqs-south-gate-station-79143", "neoseeker-item-locations-182566", "ffdic-escutcheon", "ffdic-iron-helm", "rapla-ff9-armor"].every((sourceId) => southGateCandidateWalkthrough.section.sourceIds.includes(sourceId)) ||
+  !cavesDisc3SouthGateSource?.notes.includes("retain the separate candidates as window-unverified") ||
   !cour89SouthGateSource?.url.includes("/ff9/maps/south_gate.php") ||
   !cour89SouthGateSource.notes.includes("does not list Silver Gloves or Iron Helm stock") ||
   !cour89LimitedShopsSource?.url.includes("/ff9/tips/goods.php") ||
@@ -11047,7 +11070,12 @@ if (
   !cour89SilverGlovesSource?.notes.includes("Lindblum pickup on Disc III–IV") ||
   !gamefaqsEquipmentTranslationSource?.notes.includes("Esukashon (Escutcheon)") ||
   !ffwikiTranslationsSource?.notes.includes("maps Japanese エスカッション") ||
-  !summitEquipmentCutoff?.trigger.includes("keep those separate paths window-unverified") ||
+  !ffdicEscutcheonSource?.notes.includes("lists its South Gate purchase on Disc II only") ||
+  !ffdicEscutcheonSource.notes.includes("distinguishes one delayed Disc III+ Lindblum synthesis-shop pickup") ||
+  !ffdicIronHelmSource?.notes.includes("lists Plant Brain's steal, the Dali Underground pickup, and shop purchases at Lindblum (Disc I) and Summit Station only") ||
+  !raplaArmorSource?.notes.includes("lists Escutcheon/Silver Gloves for 720 Gil and Iron Helm for 450 Gil") ||
+  !raplaArmorSource.notes.includes("each sold at Lindblum (Disc I) and South Gate (Disc II)") ||
+  !summitEquipmentCutoff?.trigger.includes("keep those paths window-unverified") ||
   !summitEquipmentCutoff.sourceIds.includes("cavesofnarshe-ff9-disc-3-map") ||
   !summitEquipmentCutoff.sourceIds.includes("cavesofnarshe-ff9-silver-gloves") ||
   !summitEquipmentCutoff.sourceIds.includes("cavesofnarshe-ff9-iron-helm") ||
@@ -11058,8 +11086,11 @@ if (
   !summitEquipmentCutoff.sourceIds.includes("ffwiki-translations") ||
   !summitEquipmentCutoff.sourceIds.includes("gamefaqs-walkthrough-9801") ||
   !summitEquipmentCutoff.sourceIds.includes("gamefaqs-south-gate-station-79143") ||
-  !summitEquipmentCutoff.trigger.includes("does not give a Disc III window") ||
+  !summitEquipmentCutoff.trigger.includes("These tables counter Caves of Narshe's positive generic Disc III South Gate listing") ||
   !summitEquipmentCutoff.trigger.includes("only two recommended purchases") ||
+  !summitEquipmentCutoff.sourceIds.includes("ffdic-escutcheon") ||
+  !summitEquipmentCutoff.sourceIds.includes("ffdic-iron-helm") ||
+  !summitEquipmentCutoff.sourceIds.includes("rapla-ff9-armor") ||
   !atadeoSouthGateSource?.notes.includes("South Gate Citadel table names a consumables-only Item Shop") ||
   !atadeoSouthGateSource.notes.includes("separate Summit Station (South Gate) table lists the equipment stock") ||
   !atadeoSouthGateSource.notes.includes("does not label this equipment stock as Disc III") ||
