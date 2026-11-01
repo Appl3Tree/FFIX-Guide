@@ -2390,7 +2390,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "return-lindblum-departure",
         title: "Dragon's Gate — automatic ATEs, Moonte, and departure",
         summary: "Trigger the departure scenes, finish the gate-side check, and leave when ready for the Outer Continent.",
-        sourceIds: ["gamefaqs-return-to-lindblum-71891", "jegged-return-to-lindblum", "gamerguides-return-to-lindblum", "rpgclassics-disc-2-walkthrough", "gamefaqs-kupo-nuts-71891", "gamefaqs-moogle-faq-23306"],
+        sourceIds: ["gamefaqs-return-to-lindblum-71891", "jegged-return-to-lindblum", "gamerguides-return-to-lindblum", "rpgclassics-disc-2-walkthrough", "gamefaqs-kupo-nuts-71891", "gamefaqs-moogle-faq-23306", "gamefaqs-items-71891", "gamefaqs-shops-71891"],
         steps: [
           {
             id: "return-lindblum-ready-to-leave",
@@ -2409,8 +2409,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "return-lindblum-moonte-bandana",
             kind: "pickup",
-            text: "At Dragon's Gate, use Mognet with Moonte to deliver Moodon's letter when your Kupo Nut inventory is clear. Open the hidden Bandana chest behind the platform; the gate merchant also sells Bandana for 500 Gil if you want another copy, and has the listed shop supplies.",
-            detail: "The Bandana chest is a separate free pickup from the Dragon's Gate Merchant's 500-Gil Bandana listing. If you did not perform the optional Moguta exchange, you can still complete the letter handoff; you may simply forgo the Kupo Nut reward because the inventory slot is occupied.",
+            text: "At Dragon's Gate, use Mognet with Moonte to deliver Moodon's letter when your Kupo Nut inventory is clear. Open the hidden Bandana chest behind the platform; the merchant also lists Adaman Vest for 1,600 Gil and Bandana for 500 Gil if you want either copy.",
+            detail: "The Bandana chest is a separate free pickup from the Dragon's Gate Merchant's 500-Gil Bandana listing. GameFAQs lists Adaman Vest for 1,600 Gil in the Disc II merchant table and says that after leaving Middle Lindblum, this is the only shop available until Disc III. The guide does not document later Dragon's Gate stock; keep this seller window unverified. Adaman Vest has other listed acquisition sources, so the Disc II purchase is optional. If you did not perform the optional Moguta exchange, you can still complete the letter handoff; you may simply forgo the Kupo Nut reward because the inventory slot is occupied.",
             objectiveIds: ["disc-2.return-to-lindblum.mognet-letters", "disc-2.return-to-lindblum.treasure-sweep", "disc-2.return-to-lindblum.optional-shop-stock"],
           },
           {

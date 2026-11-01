@@ -14848,8 +14848,9 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = [
     shopId: "lindblum.dragons-gate-merchant",
     shopName: "Dragon's Gate Merchant (Disc II)",
     cost: { currency: "gil", amount: 1600 },
-    conditions: "GameFAQs lists Adaman Vest for 1,600 Gil at the Dragon's Gate Merchant during Disc II; the later stock transition is not established.",
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "rpgclassics-armor", "rpgclassics-shops"],
+    conditions: "GameFAQs Items labels this seller Dragon's Gate Merchant (Disc II), and GameFAQs Shops lists Adaman Vest for 1,600 Gil in that Disc II table. The Shops guide says the Dragon's Gate Merchant is the only shop available after leaving Middle Lindblum until Disc III. This establishes the listed Disc II purchase/access context but does not document later stock for this item; keep the seller window unverified. Adaman Vest remains obtainable from other listed sources, so this is not an item-type deadline.",
+    walkthroughObjectiveIds: ["disc-2.return-to-lindblum.optional-shop-stock"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891"],
   },
   {
     id: "item-path.disc-2.journey-to-outer-continent.adaman-vest-fossil-roo-shop",
