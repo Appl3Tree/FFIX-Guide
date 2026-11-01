@@ -5944,6 +5944,7 @@ const glassArmletDrSliceLindblumDisc3Source = sources.find((source) => source.id
 const glassArmletDrSliceTrenoDisc3Source = sources.find((source) => source.id === "drslice-treno-disc3-armory");
 const glassArmletNeoseekerLindblumSource = sources.find((source) => source.id === "neoseeker-lindblum-shops");
 const glassArmletNeoseekerTrenoSource = sources.find((source) => source.id === "neoseeker-treno-shops");
+const glassArmletCour89TrenoSource = sources.find((source) => source.id === "cour89-treno-shops");
 if (
   !glassArmletAtadeoSource?.notes.includes("Disc III Alexandria and Treno equipment lists include Glass Armlet for 250 Gil") ||
   !glassArmletAtadeoSource.notes.includes("Lindblum Disc III list omits the armlet") ||
@@ -5994,6 +5995,7 @@ if (
   !glassArmletDisc3TrenoSection?.sourceIds.includes("gameclue-armlets") ||
   !glassArmletDisc3TrenoSection?.sourceIds.includes("drslice-treno-disc3-armory") ||
   !glassArmletDisc3TrenoSection?.sourceIds.includes("mrbittuot-glass-armlet") ||
+  !glassArmletDisc3TrenoSection?.sourceIds.includes("cour89-treno-shops") ||
   !glassArmletDisc3TrenoSection?.steps.find((step) => step.id === "card-tournament-queen-stella")?.detail?.includes("inspect Treno's displayed weapon stock") ||
   !glassArmletDisc3TrenoSection?.steps.find((step) => step.id === "card-tournament-queen-stella")?.detail?.includes("FFDQ.com's Japanese disc-indexed armlet table") ||
   !glassArmletDisc3TrenoSection?.steps.find((step) => step.id === "card-tournament-queen-stella")?.detail?.includes("Final Fantasy Wiki's indexed armor row also names Treno only on Disc II") ||
@@ -6002,6 +6004,27 @@ if (
   !glassArmletDisc3TrenoSection?.steps.find((step) => step.id === "card-tournament-queen-stella")?.detail?.includes("Buy only if it appears")
 ) {
   errors.push("The first Disc III Treno stop must expose the uncertain Glass Armlet stock check with its source links and caveat.");
+}
+const glassArmletDisc3TrenoStockObjective = objectivesById.get("disc-3.card-tournament.glass-armlet-treno-stock-check");
+const glassArmletDisc3TrenoStockStep = glassArmletDisc3TrenoSection?.steps.find((step) => step.id === "card-tournament-queen-stella");
+if (
+  !glassArmletCour89TrenoSource?.notes.includes("Glass Armlet for 250 Gil in the Disc II old-woman inventory") ||
+  !glassArmletCour89TrenoSource.notes.includes("omits it from the combined Disc III–IV old-woman table") ||
+  !glassArmletCour89TrenoSource.notes.includes("does not verify the live menu") ||
+  !glassArmletDisc2TrenoPath?.sourceIds.includes("cour89-treno-shops") ||
+  !glassArmletTrenoSection?.sourceIds.includes("cour89-treno-shops") ||
+  !glassArmletTrenoSection?.steps.find((step) => step.id === "treno-mogrich-letter")?.detail?.includes("Cour89's Japanese table likewise lists the 250-Gil Disc II purchase") ||
+  !glassArmletDisc3TrenoCandidate?.sourceIds.includes("cour89-treno-shops") ||
+  glassArmletDisc3TrenoCandidate?.availability !== "window-unverified" ||
+  !glassArmletDisc3TrenoCandidate?.walkthroughObjectiveIds?.includes("disc-3.card-tournament.glass-armlet-treno-stock-check") ||
+  !glassArmletDisc3TrenoStockObjective?.sourceIds.includes("cour89-treno-shops") ||
+  !glassArmletDisc3TrenoStockObjective?.chapterIds.includes("disc-3.card-tournament") ||
+  !glassArmletDisc3TrenoSection?.sourceIds.includes("cour89-treno-shops") ||
+  !glassArmletDisc3TrenoStockStep?.objectiveIds.includes("disc-3.card-tournament.glass-armlet-treno-stock-check") ||
+  !glassArmletDisc3TrenoStockStep?.detail?.includes("Cour89's Japanese shop table also lists the 250-Gil Disc II sale") ||
+  !glassArmletDisc3TrenoStockStep?.detail?.includes("table-only counterevidence, so keep the Disc III candidate unverified")
+) {
+  errors.push("Cour89's Treno stock tables must remain linked to the Disc II purchase and the unverified Disc III menu-check objective.");
 }
 const linenCuirassDisc2Candidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.linen-cuirass-disc-ii-candidate");
 const linenCuirassRecoveryObjective = objectivesById.get("disc-2.return-to-lindblum.cleyra-recovery-shops");
