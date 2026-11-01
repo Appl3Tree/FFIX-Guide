@@ -2329,7 +2329,7 @@ export const sources = [
     publisher: "Caves of Narshe",
     url: "https://www.cavesofnarshe.com/ff9/map.php?disc=2",
     accessed: "2026-11-01",
-    notes: "Independent Disc II route and shop cross-check. Its Burmecia list gives Atla's 16-product Disc II stock, including Phoenix Down (150 Gil), Glass Armlet (250), Steepled Hat (260), and Magus Hat (400); Flactem independently routes the party back to that Mogshop before Cleyra. Its Disc II map also lists Rubber Helm at Dali for 250 Gil. It lists the Magician Shoes recipe for 1,500 Gil from Germinas Boots + Bone Wrist in Black Mage Village, Glass Buckle from Glass Armlet + Leather Wrist for 500 Gil, and Power Belt from Glass Buckle + Chain Mail for 2,000 Gil; it does not establish the disputed early Lindblum Magician Shoes synthesis window. Its Disc II shop map lists Germinas Boots from Desert Boots + Fork for 900 Gil.",
+    notes: "Independent Disc II route and shop cross-check. Its Burmecia list gives Atla's 16-product Disc II stock, including Phoenix Down (150 Gil), Glass Armlet (250), Steepled Hat (260), and Magus Hat (400); Flactem independently routes the party back to that Mogshop before Cleyra. Its Disc II map also lists Rubber Helm at Dali for 250 Gil. For Linen Cuirass, the Disc II Lindblum listings omit the 800-Gil item while Atla and Treno list it for 800 Gil; this is shop-table counterevidence only and does not establish displayed Lindblum stock. It lists the Magician Shoes recipe for 1,500 Gil from Germinas Boots + Bone Wrist in Black Mage Village, Glass Buckle from Glass Armlet + Leather Wrist for 500 Gil, and Power Belt from Glass Buckle + Chain Mail for 2,000 Gil; it does not establish the disputed early Lindblum Magician Shoes synthesis window. Its Disc II shop map lists Germinas Boots from Desert Boots + Fork for 900 Gil.",
   },
   {
     id: "syumimania-armor-locations",
@@ -5871,7 +5871,7 @@ const objectiveRecords: GameObjective[] = [
     id: "disc-2.return-to-lindblum.cleyra-recovery-shops",
     title: "Check post-Cleyra Lindblum stock for missed item types",
     category: "collection",
-    sourceIds: ["gamefaqs-return-to-lindblum-71891", "gamefaqs-shops-71891", "gamefaqs-items-71891", "rpgclassics-shops", "ffwiki-lindblum", "neoseeker-lindblum-shops"],
+    sourceIds: ["gamefaqs-return-to-lindblum-71891", "gamefaqs-shops-71891", "gamefaqs-items-71891", "rpgclassics-shops", "ffwiki-lindblum", "neoseeker-lindblum-shops", "cavesofnarshe-ff9-disc-2-map"],
     chapterIds: ["disc-2.return-to-lindblum"],
     profileIds: ["comprehensive", "perfect", "custom"],
     verification: "partial",

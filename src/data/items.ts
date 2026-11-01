@@ -4437,9 +4437,9 @@ const cleyraLaterRecoveryPaths: ItemAcquisitionPath[] = [
     shopId: "lindblum.weapon-shop.disc-2",
     shopName: "Dragoos' Weapon Shop (Disc II; source conflict)",
     cost: { currency: "gil", amount: 800 },
-    conditions: "GameFAQs' Disc II Shops table lists Linen Cuirass for 800 Gil at Dragoos on the post-Cleyra Lindblum return. RPGClassics' post-attack Lindblum Dragoos table and Final Fantasy Wiki's Disc II Dragoos table omit it. Neoseeker's indexed Lindblum article lists Linen Cuirass for 800 Gil in its general Dragoos' Armory table but omits it from its separate Disc II Dragoos' Weapon Shop table; direct page retrieval returned 403. GameFAQs' Items table lists Lindblum only before Cleyra. Preserve this as a source-disputed, window-unverified candidate and buy only if the displayed stock confirms it. Newer-release stock is not independently verified.",
+    conditions: "GameFAQs' Disc II Shops table lists Linen Cuirass for 800 Gil at Dragoos on the post-Cleyra Lindblum return. RPGClassics' post-attack Lindblum Dragoos table and Final Fantasy Wiki's Disc II Dragoos table omit it. Caves of Narshe's Disc II Lindblum listings also omit it, while its Atla and Treno lists include the item for 800 Gil. These are shop-table differences, not proof of absent displayed stock. Neoseeker's indexed Lindblum article lists Linen Cuirass for 800 Gil in its general Dragoos' Armory table but omits it from its separate Disc II Dragoos' Weapon Shop table; direct page retrieval returned 403. GameFAQs' Items table lists Lindblum only before Cleyra. Preserve this as a source-disputed, window-unverified candidate and buy only if the displayed stock confirms it. Newer-release stock is not independently verified.",
     walkthroughObjectiveIds: ["disc-2.return-to-lindblum.cleyra-recovery-shops"],
-    sourceIds: ["gamefaqs-shops-71891", "gamefaqs-items-71891", "gamefaqs-return-to-lindblum-71891", "rpgclassics-shops", "ffwiki-lindblum", "neoseeker-lindblum-shops"],
+    sourceIds: ["gamefaqs-shops-71891", "gamefaqs-items-71891", "gamefaqs-return-to-lindblum-71891", "rpgclassics-shops", "ffwiki-lindblum", "neoseeker-lindblum-shops", "cavesofnarshe-ff9-disc-2-map"],
   },
   {
     id: "item-path.disc-3.card-tournament.cleyra-recovery.gold-helm-treno-shop",

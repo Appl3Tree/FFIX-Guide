@@ -5924,17 +5924,23 @@ if (
   linenCuirassDisc2Candidate.cost?.amount !== 800 ||
   !linenCuirassDisc2Candidate.conditions.includes("GameFAQs' Disc II Shops table lists Linen Cuirass for 800 Gil") ||
   !linenCuirassDisc2Candidate.conditions.includes("RPGClassics' post-attack Lindblum Dragoos table and Final Fantasy Wiki's Disc II Dragoos table omit it") ||
+  !linenCuirassDisc2Candidate.conditions.includes("Caves of Narshe's Disc II Lindblum listings also omit it, while its Atla and Treno lists include the item for 800 Gil") ||
   !linenCuirassDisc2Candidate.conditions.includes("buy only if the displayed stock confirms it") ||
   !linenCuirassDisc2Candidate.sourceIds.includes("rpgclassics-shops") ||
   !linenCuirassDisc2Candidate.sourceIds.includes("ffwiki-lindblum") ||
+  !linenCuirassDisc2Candidate.sourceIds.includes("cavesofnarshe-ff9-disc-2-map") ||
   !gameItems.find((item) => item.id === "game-item.linen-cuirass")?.sourceIds.includes("rpgclassics-shops") ||
   !gameItems.find((item) => item.id === "game-item.linen-cuirass")?.sourceIds.includes("ffwiki-lindblum") ||
   !linenCuirassRecoveryObjective?.sourceIds.includes("rpgclassics-shops") ||
   !linenCuirassRecoveryObjective?.sourceIds.includes("ffwiki-lindblum") ||
+  !linenCuirassRecoveryObjective?.sourceIds.includes("cavesofnarshe-ff9-disc-2-map") ||
   !linenCuirassRecoverySection?.sourceIds.includes("rpgclassics-shops") ||
   !linenCuirassRecoverySection?.sourceIds.includes("ffwiki-lindblum") ||
   !linenCuirassRecoverySection?.sourceIds.includes("neoseeker-lindblum-shops") ||
+  !linenCuirassRecoverySection?.sourceIds.includes("cavesofnarshe-ff9-disc-2-map") ||
   !linenCuirassRecoveryStep?.detail?.includes("source-disputed, window-unverified candidate and buy only if it appears in the displayed stock") ||
+  !linenCuirassRecoveryStep?.detail?.includes("Caves of Narshe's Disc II map also omits Linen Cuirass from its Lindblum listings while listing it for 800 Gil at Atla and Treno") ||
+  !sources.find((source) => source.id === "cavesofnarshe-ff9-disc-2-map")?.notes.includes("Disc II Lindblum listings omit the 800-Gil item while Atla and Treno list it for 800 Gil") ||
   !sources.find((source) => source.id === "rpgclassics-shops")?.notes.includes("post-attack Disc II Lindblum Dragoos table omits Linen Cuirass") ||
   !sources.find((source) => source.id === "ffwiki-lindblum")?.notes.includes("omits it from the Disc II Dragoos' Weapon Shop list") ||
   !sources.find((source) => source.id === "neoseeker-lindblum-shops")?.notes.includes("lists Linen Cuirass for 800 Gil in the general Dragoos' Armory table") ||
@@ -5942,7 +5948,7 @@ if (
   !gameItems.find((item) => item.id === "game-item.linen-cuirass")?.sourceIds.includes("neoseeker-lindblum-shops") ||
   !linenCuirassRecoveryObjective?.sourceIds.includes("neoseeker-lindblum-shops")
 ) {
-  errors.push("The post-Cleyra Linen Cuirass candidate must preserve GameFAQs' positive Lindblum stock listing against RPGClassics and Final Fantasy Wiki omissions, without resolving the shop window.");
+  errors.push("The post-Cleyra Linen Cuirass candidate must preserve the positive GameFAQs listing against source-table omissions, link Caves of Narshe's Atla/Treno counterexamples, and leave the Lindblum shop window unresolved.");
 }
 const leatherWristPreCleyraPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.lindblum.leather-wrist-shop");
 const leatherWristTrenoPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.treno.leather-wrist-shop");
