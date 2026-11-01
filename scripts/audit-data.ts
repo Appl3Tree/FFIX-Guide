@@ -7524,14 +7524,23 @@ if (
 }
 const cottonRobeDisc4Path = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.cotton-robe-synthesis");
 const cottonRobeItem = gameItems.find((item) => item.id === "game-item.cotton-robe");
+const cottonRobeRecipe = synthesisRecipes.find((recipe) => recipe.id === "synthesis-recipe.cotton-robe");
+const cottonRobeDisc4Objective = objectives.find((objective) => objective.id === "disc-4.return-to-gaia.updated-shops");
+const cottonRobeDisc4Section = walkthroughChapters.find((chapter) => chapter.areaId === "disc-4.return-to-gaia")?.sections.find((section) => section.id === "gaia-return-and-world-map");
+const cottonRobeDisc4Step = cottonRobeDisc4Section?.steps.find((step) => step.id === "gaia-return-shop-stock");
 if (
   !cottonRobeDisc4Path || cottonRobeDisc4Path.availability !== "window-unverified" || cottonRobeDisc4Path.cost?.amount !== 1000 ||
   !cottonRobeDisc4Path.conditions?.includes("older GameFAQs Equipment List also lists Black Mage Village for Discs II–III but not Disc IV") ||
   !cottonRobeDisc4Path.conditions.includes("Item + Ability FAQ lists this recipe at Daguerreo, Lindblum, and Treno on Disc IV but omits Black Mage Village") ||
-  !cottonRobeDisc4Path.sourceIds.includes("gamefaqs-equipment-33383") || !cottonRobeDisc4Path.sourceIds.includes("gamefaqs-item-ability-10332") ||
-  !cottonRobeItem?.sourceIds.includes("gamefaqs-equipment-33383") || !cottonRobeItem.sourceIds.includes("gamefaqs-item-ability-10332")
+  !cottonRobeDisc4Path.conditions.includes("Magicxgame's older original PlayStation FAQ reports that Cotton Robes can be synthesized and sold on Disc IV, but does not name the shop") ||
+  !cottonRobeDisc4Path.sourceIds.includes("gamefaqs-equipment-33383") || !cottonRobeDisc4Path.sourceIds.includes("gamefaqs-item-ability-10332") || !cottonRobeDisc4Path.sourceIds.includes("gamefaqs-synthesis-perfect-60379") ||
+  !cottonRobeItem?.sourceIds.includes("gamefaqs-equipment-33383") || !cottonRobeItem.sourceIds.includes("gamefaqs-item-ability-10332") || !cottonRobeItem.sourceIds.includes("gamefaqs-synthesis-perfect-60379") ||
+  !cottonRobeRecipe?.sourceIds.includes("gamefaqs-synthesis-perfect-60379") || !cottonRobeRecipe.notes?.includes("does not identify the seller") ||
+  !cottonRobeDisc4Objective?.sourceIds.includes("gamefaqs-synthesis-perfect-60379") ||
+  !cottonRobeDisc4Section?.sourceIds.includes("gamefaqs-synthesis-perfect-60379") ||
+  !cottonRobeDisc4Step?.detail?.includes("Magicxgame's older original PlayStation synthesis FAQ says Cotton Robes can be synthesized and sold on Disc IV, but does not identify the shop")
 ) {
-  errors.push("Cotton Robe's Disc IV Black Mage Village candidate must retain both conflicting GameFAQs item references and remain window-unverified until menu evidence exists.");
+  errors.push("Cotton Robe's Disc IV Black Cat candidate must link Magicxgame's general Disc IV report and scoped caveat through its item, recipe, path, objective, and walkthrough while retaining window-unverified status.");
 }
 for (const itemId of zornThornItemIds) {
   if (!itemAcquisitionPaths.some((path) => path.itemId === itemId && path.method === "steal" && path.chapterId === "disc-2.return-to-alexandria")) {

@@ -4156,6 +4156,14 @@ export const sources = [
     notes: "The 2004 revision explicitly corrects Grand Armor's ingredient to Mythril Armor, not Mythril Armlet. The corrected recipe agrees with current GameFAQs item data and independent synthesis references.",
   },
   {
+    id: "gamefaqs-synthesis-perfect-60379",
+    title: "Final Fantasy IX — Synthesis FAQ",
+    publisher: "GameFAQs (Magicxgame)",
+    url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/60379",
+    accessed: "2026-11-01",
+    notes: "Older original PlayStation perfect-inventory FAQ. It says all synthesis items are available on Disc IV and describes synthesizing and selling Cotton Robes on Disc IV for a 610-Gil profit, but does not identify the specific shop. Treat this as general Disc IV availability evidence, not confirmation of the Black Cat menu or current-release stock.",
+  },
+  {
     id: "gamefaqs-magical-fingertip-71891",
     title: "Magical Fingertip — FFIX sidequest guide",
     publisher: "GameFAQs",
@@ -7168,7 +7176,7 @@ const objectiveRecords: GameObjective[] = [
     id: "disc-4.return-to-gaia.updated-shops",
     title: "Check Disc IV stock at Black Mage Village and Daguerreo",
     category: "collection",
-    sourceIds: ["gamefaqs-return-to-gaia-71891", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "neoseeker-item-locations-182566", "gamefaqs-item-ability-10332", "gamefaqs-equipment-33383", "gamefaqs-shops-71891", "rpgclassics-disc-4-walkthrough", "rpgclassics-shops", "rpgclassics-synthesis", "cavesofnarshe-ff9-disc-4-map", "cour89-daguerreo-shops", "ffwiki-tiger-fangs", "jinsoku-limited-items"],
+    sourceIds: ["gamefaqs-return-to-gaia-71891", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "neoseeker-item-locations-182566", "gamefaqs-item-ability-10332", "gamefaqs-synthesis-perfect-60379", "gamefaqs-equipment-33383", "gamefaqs-shops-71891", "rpgclassics-disc-4-walkthrough", "rpgclassics-shops", "rpgclassics-synthesis", "cavesofnarshe-ff9-disc-4-map", "cour89-daguerreo-shops", "ffwiki-tiger-fangs", "jinsoku-limited-items"],
     chapterIds: ["disc-4.return-to-gaia"],
     profileIds: ["comprehensive", "custom", "perfect"],
     verification: "partial",
