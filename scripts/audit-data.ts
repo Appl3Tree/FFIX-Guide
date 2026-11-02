@@ -11279,6 +11279,7 @@ const summitStationWalkthroughStep = walkthroughChapters
   .find((step) => step.id === "journey-treno-shop-and-train");
 const cavesDisc3SouthGateSource = sources.find((source) => source.id === "cavesofnarshe-ff9-disc-3-map");
 const strategyWikiSummitStationSource = sources.find((source) => source.id === "strategywiki-summit-station");
+const drSliceSummitStationSource = sources.find((source) => source.id === "drslice-summit-station-shop");
 const cour89SouthGateSource = sources.find((source) => source.id === "cour89-south-gate");
 const cour89LimitedShopsSource = sources.find((source) => source.id === "cour89-limited-shops");
 const cour89SilverGlovesSource = sources.find((source) => source.id === "cour89-silver-gloves");
@@ -11454,27 +11455,43 @@ if (
   !strategyWikiSummitStationSource?.notes.includes("20-product Rest Stop Shop table") ||
   !strategyWikiSummitStationSource.notes.includes("exactly matches Caves of Narshe's generic Disc III South Gate equipment table") ||
   !strategyWikiSummitStationSource.notes.includes("direct retrieval returned 403") ||
+  !drSliceSummitStationSource?.url.includes("/games/ff9/shop/38?d=1") ||
+  !drSliceSummitStationSource.notes.includes("labels the location Disk 2") ||
+  !drSliceSummitStationSource.notes.includes("Silver Gloves (720 Gil) and Iron Helm (450 Gil)") ||
+  !drSliceSummitStationSource.notes.includes("does not rule out a separate accessible Disc III counter") ||
   !cavesDisc3SouthGateSource?.notes.includes("complete 20-product/price set") ||
+  !cavesDisc3SouthGateSource.notes.includes("DrSlice's directly readable Summit Station Shop table") ||
   !cavesDisc3SouthGateSource.notes.includes("retain the separate candidates as window-unverified") ||
   !summitEquipmentWarning?.sourceIds.includes("strategywiki-summit-station") ||
-  !summitEquipmentWarning.note.includes("matches that generic Caves entry item-for-item and price-for-price across 20 products") ||
+  !summitEquipmentWarning.note.includes("tables match that generic Caves entry item-for-item and price-for-price across 20 products") ||
   !summitEquipmentObjective?.sourceIds.includes("strategywiki-summit-station") ||
   !summitSilverGlovesTarget?.sourceIds.includes("strategywiki-summit-station") ||
   !summitIronHelmTarget?.sourceIds.includes("strategywiki-summit-station") ||
   !summitSilverGlovesPath?.sourceIds.includes("strategywiki-summit-station") ||
   !summitIronHelmPath?.sourceIds.includes("strategywiki-summit-station") ||
-  !southGateSilverGlovesCandidate?.conditions.includes("same 20 products and prices as Caves' generic Disc III South Gate table") ||
-  !southGateIronHelmCandidate?.conditions.includes("same 20 products and prices as Caves' generic Disc III South Gate table") ||
+  !southGateSilverGlovesCandidate?.conditions.includes("match Caves' generic Disc III South Gate table across all 20 products and prices") ||
+  !southGateIronHelmCandidate?.conditions.includes("match Caves' generic Disc III South Gate table across all 20 products and prices") ||
   !southGateSilverGlovesCandidate?.sourceIds.includes("strategywiki-summit-station") ||
   !southGateIronHelmCandidate?.sourceIds.includes("strategywiki-summit-station") ||
   !southGateCandidateObjective?.sourceIds.includes("strategywiki-summit-station") ||
-  !summitStationWalkthroughStep?.detail.includes("matches the generic Caves table exactly across all 20 products and prices") ||
-  !southGateCandidateWalkthrough?.step.detail.includes("matches Caves' generic South Gate table item-for-item and price-for-price across 20 products") ||
+  !summitStationWalkthroughStep?.detail.includes("StrategyWiki Summit Station Rest Stop and DrSlice Summit Station Shop tables match Caves' generic Disc III list across all 20 products and prices") ||
+  !southGateCandidateWalkthrough?.step.detail.includes("tables match Caves' generic South Gate table item-for-item and price-for-price across 20 products") ||
   !southGateCandidateWalkthrough.section.sourceIds.includes("strategywiki-summit-station") ||
   !summitEquipmentCutoff?.sourceIds.includes("strategywiki-summit-station") ||
-  !summitEquipmentCutoff.trigger.includes("matches the Caves list exactly across 20 products and prices")
+  !summitEquipmentCutoff.trigger.includes("DrSlice labels the location Summit Station (Disk 2)") ||
+  !summitEquipmentWarning.sourceIds.includes("drslice-summit-station-shop") ||
+  !summitEquipmentObjective?.sourceIds.includes("drslice-summit-station-shop") ||
+  !summitSilverGlovesPath?.sourceIds.includes("drslice-summit-station-shop") ||
+  !summitIronHelmPath?.sourceIds.includes("drslice-summit-station-shop") ||
+  !southGateSilverGlovesCandidate?.sourceIds.includes("drslice-summit-station-shop") ||
+  !southGateIronHelmCandidate?.sourceIds.includes("drslice-summit-station-shop") ||
+  !southGateCandidateObjective?.sourceIds.includes("drslice-summit-station-shop") ||
+  !summitEquipmentCutoff.sourceIds.includes("drslice-summit-station-shop") ||
+  !summitStationWalkthroughStep?.detail.includes("DrSlice labels the location Summit Station (Disk 2)") ||
+  !southGateCandidateWalkthrough?.step.detail.includes("DrSlice labels its list Summit Station (Disk 2)") ||
+  !southGateCandidateWalkthrough.section.sourceIds.includes("drslice-summit-station-shop")
 ) {
-  errors.push("The StrategyWiki/Caves South Gate table comparison must be source-linked across both candidate paths, their Summit checkpoint, inventory targets, cutoff, and walkthrough while retaining the Disc III window as unverified.");
+  errors.push("The StrategyWiki/DrSlice/Caves South Gate table comparison must be source-linked across both candidate paths, their Summit checkpoint, cutoff, and walkthrough while retaining the Disc III window as unverified.");
 }
 const summitShopStockObjective = objectivesById.get("disc-2.journey-to-treno.station-shop-stock");
 const summitShopStockPathExpectations: [string, string, number, string][] = [
