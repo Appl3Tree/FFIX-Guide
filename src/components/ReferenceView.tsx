@@ -1,0 +1,764 @@
+import { useMemo, useState } from "react";
+import { Archive, ArrowDownToLine, ArrowUpFromLine, Check, ChevronDown, ExternalLink, Search } from "lucide-react";
+import { PageHeading } from "./PageHeading";
+import { actionAbilityMastery, supportAbilityMastery } from "../data/abilityMastery";
+import { blueMagicMastery } from "../data/blueMagicMastery";
+import { characterCommandReference } from "../data/characterCommands";
+import { equipmentAbilityChapterIds } from "../data/equipmentAbilityChapters";
+import { enemyCatalogCoverage, enemyEncounters, enemyRecords, type EnemyFact, type EnemyRecord } from "../data/enemies";
+import { equipmentAbilityClaims, gameItems, itemAcquisitionPaths } from "../data/items";
+import { gameRouteEdges, guideChapterSequence } from "../data/progression";
+import { arcs, guideAreas, missables, objectives, referenceInventory, sideContentInventory, sources, type MissableRecord } from "../data/guide";
+import { objectiveAppliesToProfile, type PlaythroughProfile } from "../domain/progress";
+import type { AppView } from "../domain/navigation";
+
+const acquisitionMethodLabels: Record<string, string> = {
+  "starting-inventory": "Starting inventory",
+  chest: "Chest",
+  "hidden-pickup": "Hidden pickup",
+  "fixed-pickup": "Pickup",
+  "moogle-shop": "Moogle shop",
+  shop: "Shop",
+  mogshop: "Mogshop",
+  "mognet-reward": "Mognet reward",
+  "quest-reward": "Quest reward",
+  "point-redemption": "Point reward",
+  steal: "Steal",
+  drop: "Drop",
+  "ability-extract": "Ability source",
+  chocograph: "Chocograph",
+  "item-exchange": "Item exchange",
+  auction: "Auction",
+  "starting-equipment": "Starting equipment",
+  synthesis: "Synthesis",
+};
+
+const acquisitionAvailabilityLabels: Record<string, string> = {
+  "single-use": "single-use source",
+  "one-time-encounter": "one-time encounter",
+  "limited-window": "limited window",
+  conditional: "conditional source",
+  repeatable: "repeatable source",
+  "window-unverified": "window unverified",
+};
+
+function enemyChapterScope(areaId: string) {
+  const area = guideAreas.find((chapter) => chapter.id === areaId);
+  const arc = area ? arcs.find((entry) => entry.id === area.arcId) : undefined;
+  return area ? (arc?.label ?? "Story") + " · " + area.title : areaId;
+}
+
+function lootItemName(itemId: string | null, itemName?: string) {
+  if (itemId) return gameItems.find((item) => item.id === itemId)?.name ?? itemId;
+  return itemName ?? "Unrecorded";
+}
+const enemyFieldLabels = {
+  level: "Level",
+  HP: "HP",
+  MP: "MP",
+  EXP: "EXP",
+  AP: "AP",
+  Gil: "Gil",
+} as const;
+
+const enemyFactLabels: Record<EnemyFact["category"], string> = {
+  type: "Type",
+  "elemental-weakness": "Weak to",
+  "elemental-resistance": "Resists",
+  "status-vulnerability": "Status weaknesses",
+  attack: "Attack",
+};
+
+const partialReferenceSections = new Set([
+  "Enemies and variants",
+  "Bosses",
+  "Items and equipment",
+  "Abilities and equipment sources",
+  "Blue Magic",
+  "Synthesis",
+  "Treasures and field pickups",
+  "ATEs",
+  "Achievements",
+  "Locations and encounters",
+]);
+
+export function ReferenceView({ profile, profileCount, profileMessage, onExport, onImport, onToggleObjective, onOpenChapter, onNavigate, isObjectiveComplete }: {
+  profile: PlaythroughProfile;
+  profileCount: number;
+  profileMessage: string;
+  onExport: () => void;
+  onImport: () => void;
+  onToggleObjective: (id: string) => void;
+  onOpenChapter: (id: string) => void;
+  onNavigate: (view: AppView) => void;
+  isObjectiveComplete: (objectiveId: string) => boolean;
+}) {
+  const [enemyQuery, setEnemyQuery] = useState("");
+  const [abilityQuery, setAbilityQuery] = useState("");
+  const [enemyKindFilter, setEnemyKindFilter] = useState<"all" | EnemyRecord["kind"]>("all");
+  const currentGuideIndex = guideChapterSequence.indexOf(profile.currentAreaId ?? "");
+  const modeledRouteDistances = useMemo(() => {
+    const distances = new globalThis.Map<string, number>();
+    const startChapterId = profile.currentAreaId;
+    if (!startChapterId || currentGuideIndex < 0) return distances;
+    const destinations = new globalThis.Map<string, string[]>();
+    for (const edge of gameRouteEdges) {
+      const outgoing = destinations.get(edge.fromChapterId) ?? [];
+      outgoing.push(edge.toChapterId);
+      destinations.set(edge.fromChapterId, outgoing);
+    }
+    const pending = [startChapterId];
+    distances.set(startChapterId, 0);
+    while (pending.length > 0) {
+      const chapterId = pending.shift();
+      if (!chapterId) continue;
+      const nextDistance = (distances.get(chapterId) ?? 0) + 1;
+      for (const nextChapterId of destinations.get(chapterId) ?? []) {
+        if (distances.has(nextChapterId)) continue;
+        distances.set(nextChapterId, nextDistance);
+        pending.push(nextChapterId);
+      }
+    }
+    return distances;
+  }, [currentGuideIndex, profile.currentAreaId]);
+  const learningChapterPosition = (chapterId: string) => {
+    const index = guideChapterSequence.indexOf(chapterId);
+    if (index < 0) return "Guide position not mapped";
+    if (currentGuideIndex < 0) return "Set current area to compare";
+    if (chapterId === profile.currentAreaId) return "Current marker";
+    if (modeledRouteDistances.has(chapterId)) return "Linked in modeled route";
+    if (index < currentGuideIndex) return "Before marker · return link not mapped";
+    return "After marker · route link not mapped";
+  };
+  const routePositionLabel = (chapterId: string, chapterIndex: number, routeDistance: number | null) => {
+    if (currentGuideIndex < 0) return "Guide-order listing";
+    if (chapterId === profile.currentAreaId) return "Current area";
+    if (routeDistance !== null) return "Linked from current area in route map";
+    return chapterIndex > currentGuideIndex
+      ? "Later in guide order · route link not mapped"
+      : "Earlier chapter · return link not mapped";
+  };
+  const encounterKindCounts = enemyEncounters.reduce((counts, encounter) => ({ ...counts, [encounter.kind]: counts[encounter.kind] + 1 }), { fixed: 0, boss: 0, "random-pool": 0 });
+  const filteredEnemies = enemyRecords.filter((enemy) => {
+    if (enemyKindFilter !== "all" && enemy.kind !== enemyKindFilter) return false;
+    const query = enemyQuery.trim().toLowerCase();
+    if (!query) return true;
+    const relatedText = [
+      enemy.name,
+      ...enemy.facts.flatMap((fact) => [fact.label, fact.detail ?? ""]),
+      ...enemy.blueMagic.map((entry) => entry.name),
+      ...enemy.strategies.flatMap((strategy) => [strategy.title, strategy.detail]),
+      ...(enemy.preparationGuidance ? [
+        enemy.preparationGuidance.levelRationale,
+        ...(enemy.preparationGuidance.difficultyAssessment ? [enemy.preparationGuidance.difficultyAssessment] : []),
+        enemy.preparationGuidance.optionalGrinding,
+        enemy.preparationGuidance.setupAdvice,
+        ...(enemy.preparationGuidance.suggestedLevelRange ? [
+          `level ${enemy.preparationGuidance.suggestedLevelRange.min} ${enemy.preparationGuidance.suggestedLevelRange.max}`,
+        ] : []),
+      ] : []),
+      ...enemy.steals.map((entry) => lootItemName(entry.itemId, entry.itemName)),
+      ...enemy.drops.map((entry) => lootItemName(entry.itemId, entry.itemName)),
+    ].join(" ").toLowerCase();
+    return relatedText.includes(query);
+  });
+  const blueMagicIndex = useMemo(() => {
+    const bySpell = new globalThis.Map<string, Map<string, { enemy: EnemyRecord; sourceIds: Set<string> }>>();
+    for (const enemy of enemyRecords) {
+      for (const skill of enemy.blueMagic) {
+        const teachers = bySpell.get(skill.name) ?? new globalThis.Map<string, { enemy: EnemyRecord; sourceIds: Set<string> }>();
+        const teacher = teachers.get(enemy.id) ?? { enemy, sourceIds: new Set<string>() };
+        skill.sourceIds.forEach((sourceId) => teacher.sourceIds.add(sourceId));
+        teachers.set(enemy.id, teacher);
+        bySpell.set(skill.name, teachers);
+      }
+    }
+    const chapterOrder = new globalThis.Map(guideAreas.map((chapter, index) => [chapter.id, index] as const));
+    return [...bySpell.entries()].map(([name, teachers]) => ({
+      name,
+      teachers: [...teachers.values()].map(({ enemy, sourceIds }) => ({ enemy, sourceIds: [...sourceIds] }))
+        .sort((left, right) => (chapterOrder.get(left.enemy.chapterId) ?? Number.MAX_SAFE_INTEGER) - (chapterOrder.get(right.enemy.chapterId) ?? Number.MAX_SAFE_INTEGER) || left.enemy.name.localeCompare(right.enemy.name)),
+    })).sort((left, right) => left.name.localeCompare(right.name));
+  }, []);
+  const equipmentAbilityIndex = useMemo(() => {
+    const itemById = new globalThis.Map(gameItems.map((item) => [item.id, item] as const));
+    const byAbility = new globalThis.Map<string, globalThis.Map<string, { item: (typeof gameItems)[number]; sourceIds: Set<string> }>>();
+    for (const claim of equipmentAbilityClaims) {
+      const item = itemById.get(claim.itemId);
+      if (!item) continue;
+      const equipment = byAbility.get(claim.abilityName) ?? new globalThis.Map<string, { item: (typeof gameItems)[number]; sourceIds: Set<string> }>();
+      const entry = equipment.get(item.id) ?? { item, sourceIds: new Set<string>() };
+      claim.sourceIds.forEach((sourceId) => entry.sourceIds.add(sourceId));
+      equipment.set(item.id, entry);
+      byAbility.set(claim.abilityName, equipment);
+    }
+    return [...byAbility.entries()].map(([name, equipment]) => ({
+      name,
+      equipment: [...equipment.values()].map(({ item, sourceIds }) => ({
+        item,
+        sourceIds: [...sourceIds],
+        chapterIds: equipmentAbilityChapterIds[item.id] ?? [],
+      })).sort((left, right) => left.item.name.localeCompare(right.item.name)),
+    })).sort((left, right) => left.name.localeCompare(right.name));
+  }, []);
+  const abilityReferenceIndex = useMemo(() => {
+    const references = new globalThis.Map(equipmentAbilityIndex.map((ability) => [ability.name, {
+      ...ability,
+      mastery: [] as typeof supportAbilityMastery,
+      actionMastery: [] as typeof actionAbilityMastery,
+      blueMagicMastery: [] as typeof blueMagicMastery,
+    }] as const));
+    for (const mastery of supportAbilityMastery) {
+      const ability = references.get(mastery.abilityName) ?? {
+        name: mastery.abilityName,
+        equipment: [] as typeof equipmentAbilityIndex[number]["equipment"],
+        mastery: [] as typeof supportAbilityMastery,
+        actionMastery: [] as typeof actionAbilityMastery,
+        blueMagicMastery: [] as typeof blueMagicMastery,
+      };
+      ability.mastery.push(mastery);
+      references.set(mastery.abilityName, ability);
+    }
+    for (const mastery of actionAbilityMastery) {
+      const ability = references.get(mastery.abilityName) ?? {
+        name: mastery.abilityName,
+        equipment: [] as typeof equipmentAbilityIndex[number]["equipment"],
+        mastery: [] as typeof supportAbilityMastery,
+        actionMastery: [] as typeof actionAbilityMastery,
+        blueMagicMastery: [] as typeof blueMagicMastery,
+      };
+      ability.actionMastery.push(mastery);
+      references.set(mastery.abilityName, ability);
+    }
+    for (const mastery of blueMagicMastery) {
+      const ability = references.get(mastery.abilityName) ?? {
+        name: mastery.abilityName,
+        equipment: [] as typeof equipmentAbilityIndex[number]["equipment"],
+        mastery: [] as typeof supportAbilityMastery,
+        actionMastery: [] as typeof actionAbilityMastery,
+        blueMagicMastery: [] as typeof blueMagicMastery,
+      };
+      ability.blueMagicMastery.push(mastery);
+      references.set(mastery.abilityName, ability);
+    }
+    return [...references.values()].sort((left, right) => left.name.localeCompare(right.name));
+  }, [equipmentAbilityIndex]);
+  const normalizedAbilityQuery = abilityQuery.trim().toLowerCase();
+  const filteredEquipmentAbilityIndex = normalizedAbilityQuery
+    ? abilityReferenceIndex.filter((ability) => ability.name.toLowerCase().includes(normalizedAbilityQuery) ||
+      ability.mastery.some(({ character }) => character.toLowerCase().includes(normalizedAbilityQuery)) ||
+      ability.actionMastery.some(({ character }) => character.toLowerCase().includes(normalizedAbilityQuery)) ||
+      ability.blueMagicMastery.some(({ character, teachers }) => character.toLowerCase().includes(normalizedAbilityQuery) ||
+        teachers.some(({ enemyName }) => enemyName.toLowerCase().includes(normalizedAbilityQuery))) ||
+      ability.equipment.some(({ item }) => item.name.toLowerCase().includes(normalizedAbilityQuery)))
+    : abilityReferenceIndex;
+  const catalogEquipmentNames = new Set(gameItems.map((item) => item.name));
+  const nextLearningRoutes = useMemo(() => {
+    type LearningRouteSuggestion = {
+      entryId: string;
+      character: string;
+      abilityName: string;
+      learningKind: "Action ability" | "Quina Blue Magic";
+      chapterId: string;
+      chapterIndex: number;
+      routeDistance: number | null;
+      learningDetail: string;
+      sourceSummary: string;
+    };
+    const itemByName = new globalThis.Map(gameItems.map((item) => [item.name, item] as const));
+    const pathsByItemId = new globalThis.Map<string, typeof itemAcquisitionPaths>();
+    for (const path of itemAcquisitionPaths) {
+      const paths = pathsByItemId.get(path.itemId) ?? [];
+      paths.push(path);
+      pathsByItemId.set(path.itemId, paths);
+    }
+    const suggestions: LearningRouteSuggestion[] = [];
+    const compareRoutes = (left: LearningRouteSuggestion, right: LearningRouteSuggestion) =>
+      (left.routeDistance ?? Number.MAX_SAFE_INTEGER) - (right.routeDistance ?? Number.MAX_SAFE_INTEGER)
+      || left.chapterIndex - right.chapterIndex
+      || left.abilityName.localeCompare(right.abilityName)
+      || left.learningDetail.localeCompare(right.learningDetail);
+    const isRelevantChapter = (chapterId: string, chapterIndex: number) =>
+      chapterIndex >= 0 && !(currentGuideIndex >= 0 && chapterIndex < currentGuideIndex && !modeledRouteDistances.has(chapterId));
+
+    for (const entry of actionAbilityMastery) {
+      if (profile.marks[entry.id]?.complete === true) continue;
+      const routes: LearningRouteSuggestion[] = [];
+      for (const itemName of entry.equipmentNames) {
+        const item = itemByName.get(itemName);
+        if (!item) continue;
+        for (const chapterId of equipmentAbilityChapterIds[item.id] ?? []) {
+          const chapterIndex = guideChapterSequence.indexOf(chapterId);
+          if (!isRelevantChapter(chapterId, chapterIndex)) continue;
+          const routeDistance = modeledRouteDistances.get(chapterId) ?? null;
+          const sourcePaths = (pathsByItemId.get(item.id) ?? []).filter((path) => path.chapterId === chapterId);
+          const sourceSummary = [...new Set(sourcePaths.map((path) =>
+            `${acquisitionMethodLabels[path.method] ?? path.method} · ${acquisitionAvailabilityLabels[path.availability] ?? path.availability}`,
+          ))].slice(0, 3).join("; ") || "Acquisition details not indexed";
+          routes.push({
+            entryId: entry.id,
+            character: entry.character,
+            abilityName: entry.abilityName,
+            learningKind: "Action ability",
+            chapterId,
+            chapterIndex,
+            routeDistance,
+            learningDetail: `${entry.apToMaster} AP · ${itemName}`,
+            sourceSummary,
+          });
+        }
+      }
+      routes.sort(compareRoutes);
+      const earliestRoute = routes[0];
+      if (earliestRoute) suggestions.push(earliestRoute);
+    }
+
+    for (const entry of blueMagicMastery) {
+      if (profile.marks[entry.id]?.complete === true) continue;
+      const routes: LearningRouteSuggestion[] = [];
+      for (const teacher of entry.teachers) {
+        const chapterIndex = guideChapterSequence.indexOf(teacher.chapterId);
+        if (!isRelevantChapter(teacher.chapterId, chapterIndex)) continue;
+        routes.push({
+          entryId: entry.id,
+          character: entry.character,
+          abilityName: entry.abilityName,
+          learningKind: "Quina Blue Magic",
+          chapterId: teacher.chapterId,
+          chapterIndex,
+          routeDistance: modeledRouteDistances.get(teacher.chapterId) ?? null,
+          learningDetail: `Eat at ≤25% HP · ${teacher.enemyName}`,
+          sourceSummary: "Enemy teacher · successful Eat required",
+        });
+      }
+      routes.sort(compareRoutes);
+      const earliestRoute = routes[0];
+      if (earliestRoute) suggestions.push(earliestRoute);
+    }
+
+    return suggestions.sort((left, right) =>
+      compareRoutes(left, right)
+      || left.learningKind.localeCompare(right.learningKind)
+      || left.character.localeCompare(right.character),
+    ).slice(0, 5);
+  }, [currentGuideIndex, modeledRouteDistances, profile.marks]);
+
+  return (
+    <>
+      <PageHeading eyebrow="SYSTEMS & DATA" title="Reference" lead="Browse the source-linked combat and collection records now available." />
+      <section className="enemy-reference" aria-labelledby="enemy-reference-heading">
+        <div className="enemy-reference-heading">
+          <div>
+            <div className="eyebrow">BESTIARY · PARTIAL COVERAGE</div>
+            <h2 id="enemy-reference-heading">Enemy, boss, and friendly encounters</h2>
+            <p>{enemyRecords.length} enemy records · {enemyEncounters.length} encounter groups ({encounterKindCounts.fixed} fixed, {encounterKindCounts.boss} boss, {encounterKindCounts["random-pool"]} random pools).</p>
+            <details className="enemy-reference-scope">
+              <summary>Research coverage and verification limits</summary>
+              <p>{enemyCatalogCoverage.note}</p>
+            </details>
+          </div>
+          <label className="enemy-reference-open">
+            <span className="sr-only">Open a walkthrough chapter with enemy reference coverage</span>
+            <select defaultValue="" aria-label="Open a covered walkthrough chapter" onChange={(event) => {
+              if (event.currentTarget.value) onOpenChapter(event.currentTarget.value);
+            }}>
+              <option value="" disabled>Open a covered chapter…</option>
+              {enemyCatalogCoverage.chapterIds.map((chapterId) => {
+                const area = guideAreas.find((chapter) => chapter.id === chapterId);
+                return <option key={chapterId} value={chapterId}>{area?.title ?? "Walkthrough"}</option>;
+              })}
+            </select>
+          </label>
+        </div>
+        <div className="enemy-reference-toolbar">
+          <label className="enemy-search-label">
+            <Search size={15} aria-hidden="true" />
+            <span className="sr-only">Search enemy records</span>
+            <input type="search" value={enemyQuery} onChange={(event) => setEnemyQuery(event.target.value)} placeholder="Search names, items, attacks, or weaknesses" />
+          </label>
+          <label className="enemy-filter-label">
+            <span>Record type</span>
+            <select value={enemyKindFilter} onChange={(event) => setEnemyKindFilter(event.target.value as typeof enemyKindFilter)}>
+              <option value="all">All records</option>
+              <option value="ordinary">Ordinary enemy</option>
+              <option value="boss">Boss</option>
+              <option value="component">Boss component</option>
+              <option value="friendly">Friendly creature</option>
+            </select>
+          </label>
+        </div>
+        <div className="enemy-reference-list">
+          {filteredEnemies.map((enemy, index) => {
+            const statsByField = enemy.stats.reduce<Partial<Record<keyof typeof enemyFieldLabels, EnemyRecord["stats"]>>>(
+              (groups, claim) => ({ ...groups, [claim.field]: [...(groups[claim.field] ?? []), claim] }),
+              {},
+            );
+            const encounterTitles = enemy.encounterIds
+              .map((encounterId) => enemyEncounters.find((encounter) => encounter.id === encounterId))
+              .filter((encounter): encounter is (typeof enemyEncounters)[number] => Boolean(encounter));
+            const relatedMissables = enemy.missableIds
+              .map((missableId) => missables.find((record) => record.id === missableId))
+              .filter((record): record is MissableRecord => Boolean(record));
+            const linkedObjectives = [...new Set([...enemy.routeObjectiveIds, ...enemy.blueMagic.flatMap((entry) => entry.objectiveIds)])]
+              .map((objectiveId) => objectives.find((objective) => objective.id === objectiveId))
+              .filter((objective): objective is (typeof objectives)[number] => objective !== undefined && objectiveAppliesToProfile(objective, profile));
+
+            return <details className="enemy-record" key={enemy.id}>
+              <summary className="enemy-record-summary">
+                <span className="reference-index">{String(index + 1).padStart(2, "0")}</span>
+                <span className="enemy-record-name"><strong>{enemy.name}</strong><small>{enemy.kind === "friendly" ? "Friendly creature" : enemy.kind === "boss" ? "Story boss" : enemy.kind === "component" ? "Boss component" : encounterTitles.some((encounter) => encounter.kind === "random-pool") ? "Random encounter enemy" : "Fixed encounter enemy"} · {encounterTitles.length} linked {encounterTitles.length === 1 ? "encounter group" : "encounter groups"}</small></span>
+                <span className="enemy-record-scope">{enemyChapterScope(enemy.chapterId)}</span>
+                <ChevronDown className="enemy-record-chevron" size={16} aria-hidden="true" />
+              </summary>
+              <div className="enemy-record-body">
+                <p className="enemy-version-note">{enemy.versionScope}</p>
+                <div className="enemy-detail-grid">
+                  <section className="enemy-detail-section" aria-label={`${enemy.name} statistics`}>
+                    <h3>Statistics</h3>
+                    <dl className="enemy-stat-list">
+                      {Object.entries(enemyFieldLabels).map(([field, label]) => {
+                        const claims = statsByField[field as keyof typeof enemyFieldLabels] ?? [];
+                        if (claims.length === 0) return null;
+                        return <div key={field}><dt>{label}</dt><dd>{claims.map((claim) => <span className={claim.verification === "disputed" ? "enemy-stat-disputed" : ""} key={`${field}-${claim.value}`}>{claim.value.toLocaleString()}{claim.verification === "disputed" ? " · source difference" : ""}</span>)}</dd></div>;
+                      })}
+                    </dl>
+                  </section>
+                  <section className="enemy-detail-section" aria-label={`${enemy.name} steals and drops`}>
+                    <h3>Steal and drop tables</h3>
+                    <div className="enemy-loot-tables">
+                      {(["steals", "drops"] as const).map((tableName) => <div key={tableName}>
+                        <h4>{tableName === "steals" ? "Steals" : "Drops"}</h4>
+                        {enemy[tableName].length === 0 ? <p>No entries in the cited table.</p> : <dl>{enemy[tableName].map((entry) => <div key={`${tableName}-${entry.slot}`}>
+                          <dt>{entry.slot}</dt>
+                          <dd>{lootItemName(entry.itemId, entry.itemName)}{entry.note && <small>{entry.note}</small>}</dd>
+                        </div>)}</dl>}
+                      </div>)}
+                    </div>
+                  </section>
+                  <section className="enemy-detail-section enemy-combat-facts" aria-label={`${enemy.name} combat details`}>
+                    <h3>Combat details</h3>
+                    <dl>{enemy.facts.map((fact, factIndex) => <div key={`${fact.category}-${factIndex}`}>
+                      <dt>{enemyFactLabels[fact.category]}</dt>
+                      <dd><strong>{fact.label}</strong>{fact.detail && <small>{fact.detail}</small>}</dd>
+                    </div>)}</dl>
+                    {enemy.blueMagic.length > 0 && <div className="enemy-blue-magic">
+                      <h4>Blue Magic</h4>
+                      {enemy.blueMagic.map((entry) => <p key={entry.name}><strong>{entry.name}</strong> — Quina learns it with {entry.command}.</p>)}
+                    </div>}
+                  </section>
+                  <section className="enemy-detail-section" aria-label={`${enemy.name} route and preparation notes`}>
+                    <h3>Route and preparation</h3>
+                    {enemy.preparationGuidance && <div className="enemy-preparation-guidance">
+                      <h4>Optional preparation guidance</h4>
+                      <p>{enemy.preparationGuidance.suggestedLevelRange && <><strong>Optional level range:</strong> Lv. {enemy.preparationGuidance.suggestedLevelRange.min}–{enemy.preparationGuidance.suggestedLevelRange.max}. </>}{enemy.preparationGuidance.levelRationale}</p>
+                      {enemy.preparationGuidance.difficultyAssessment && <p><strong>Published difficulty:</strong> {enemy.preparationGuidance.difficultyAssessment}</p>}
+                      <p><strong>Grinding:</strong> {enemy.preparationGuidance.optionalGrinding}</p>
+                      <p><strong>Setup:</strong> {enemy.preparationGuidance.setupAdvice}</p>
+                      <p className="enemy-preparation-confidence"><strong>Evidence status:</strong> {enemy.preparationGuidance.confidence === "partial" ? "Partial; source and version coverage is limited, and guidance is not gameplay-tested." : "Disputed; compare the linked sources."}</p>
+                      <div className="enemy-preparation-sources"><span>Guidance sources</span>{enemy.preparationGuidance.sourceIds.map((sourceId) => {
+                        const source = sources.find((item) => item.id === sourceId);
+                        return source ? <a key={sourceId} href={source.url} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={10} aria-hidden="true" /></a> : null;
+                      })}</div>
+                    </div>}
+                    <ul className="enemy-strategies">{enemy.strategies.map((strategy) => <li key={strategy.title}><strong>{strategy.title}</strong><span>{strategy.detail}</span></li>)}</ul>
+                    {encounterTitles.length > 0 && <div className="enemy-encounter-list"><h4>Encounter locations</h4><ul>{encounterTitles.map((encounter) => <li key={encounter.id}>
+                      <strong>{encounter.kind === "random-pool" ? "Random encounter pool" : encounter.kind === "boss" ? "Story boss" : "Fixed encounter"}</strong>
+                      <span>{encounter.title}</span>
+                      <small>{encounter.location}</small>
+                      {encounter.sourceFormations && encounter.sourceFormations.length > 0 && <details className="enemy-source-formations">
+                        <summary>Source-listed formations · {encounter.sourceFormations.length} alternatives; rates not listed</summary>
+                        <ul>{encounter.sourceFormations.map((sourceFormation, formationIndex) => <li key={`${sourceFormation.terrain}-${formationIndex}`}>
+                          <strong>{sourceFormation.terrain}</strong>
+                          <span>{sourceFormation.members.map((member) => `${member.quantity}× ${enemyRecords.find((entry) => entry.id === member.enemyId)?.name ?? member.enemyId}`).join(" + ")}</span>
+                        </li>)}</ul>
+                      </details>}
+                    </li>)}</ul></div>}
+                    {enemy.notes.map((note) => <p className="enemy-conflict-note" key={note}>{note}</p>)}
+                    {relatedMissables.length > 0 && <div className="enemy-cutoff-links">
+                      {relatedMissables.map((record) => <p key={record.id}><strong>One-time window:</strong> {record.deadline} <button type="button" className="inline-link" onClick={() => onNavigate("missables")}>Review missable</button></p>)}
+                    </div>}
+                    {linkedObjectives.length > 0 && <div className="enemy-objectives">
+                      {linkedObjectives.map((objective) => <label className="chapter-objective enemy-objective" key={objective.id}>
+                        <input type="checkbox" checked={isObjectiveComplete(objective.id)} onChange={() => onToggleObjective(objective.id)} />
+                        <span className="custom-check"><Check size={12} /></span>
+                        <span>{objective.title}</span>
+                      </label>)}
+                    </div>}
+                  </section>
+                </div>
+                <div className="enemy-source-list"><span>Sources</span>{enemy.sourceIds.map((sourceId) => {
+                  const source = sources.find((item) => item.id === sourceId);
+                  return source ? <a key={sourceId} href={source.url} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={11} aria-hidden="true" /></a> : null;
+                })}</div>
+              </div>
+            </details>;
+          })}
+          {filteredEnemies.length === 0 && <p className="empty-state">No enemy records match those filters.</p>}
+        </div>
+        <p className="enemy-coverage-footnote">This bestiary is partial. Expand a dossier to review its source scope, loot, encounter links, and any unresolved differences. Other areas and release-by-release parity remain to be researched.</p>
+      </section>
+      <section className="equipment-ability-index" aria-labelledby="equipment-ability-index-heading">
+        <div className="equipment-ability-index-heading">
+          <div className="eyebrow">CHARACTER MASTERY · EQUIPMENT SOURCES · PARTIAL COVERAGE</div>
+          <h2 id="equipment-ability-index-heading">Ability reference</h2>
+          <p>{abilityReferenceIndex.length} ability names, including {supportAbilityMastery.length} support mastery entries, {actionAbilityMastery.length} equipment-learned action entries across {new Set(actionAbilityMastery.map(({ character }) => character)).size} characters, and {blueMagicMastery.length} Quina Blue Magic entries. Learned marks save to the active profile. The current item catalog records {equipmentAbilityClaims.length} partial equipment ability claims across {new Set(equipmentAbilityClaims.map((claim) => claim.itemId)).size} items.</p>
+        </div>
+        <label className="equipment-ability-search">
+          <Search size={15} aria-hidden="true" />
+          <span className="sr-only">Search ability, character, or equipment</span>
+          <input value={abilityQuery} onChange={(event) => setAbilityQuery(event.target.value)} placeholder="Search ability, character, or equipment" />
+        </label>
+        <p className="equipment-ability-index-note equipment-ability-timeline-note">{profile.currentAreaId
+          ? `Learning chapters are compared with ${guideAreas.find((area) => area.id === profile.currentAreaId)?.title ?? "the current area"} using the partial route map and guide order.`
+          : "Set a current-area marker from Overview or Route Map to compare learning chapters with your guide progress."} A route-linked label means a directed route exists in the modeled graph; guide-order labels alone do not establish game access. None of these labels confirms item ownership or release-specific availability.</p>
+        <section className="ability-next-sources" aria-labelledby="ability-next-sources-heading">
+          <div className="ability-next-sources-heading"><span className="eyebrow">UNLEARNED CHARACTER ABILITIES · PARTIAL ROUTE DATA</span><h3 id="ability-next-sources-heading">Next learning routes</h3></div>
+          <p>Suggestions cover equipment-learned action abilities and Quina's listed Blue Magic teachers. They rank links from the current-area marker in the modeled route map, then use guide order when a link is not mapped. Acquisition labels reflect the item paths; party access, exact shop stock, inventory, and release behavior still require separate checking.</p>
+          {nextLearningRoutes.length > 0 ? <ol className="ability-next-source-list">
+            {nextLearningRoutes.map(({ entryId, character, abilityName, learningKind, chapterId, chapterIndex, routeDistance, learningDetail, sourceSummary }) => {
+              const chapter = guideAreas.find((area) => area.id === chapterId);
+              const routePosition = routePositionLabel(chapterId, chapterIndex, routeDistance);
+              return chapter ? <li key={entryId}>
+                <strong>{character} · {abilityName}</strong>
+                <span className="ability-source-kind">{learningKind}</span>
+                <span>{learningDetail}</span>
+                <span className="ability-source-position">{routePosition}</span>
+                <span className="ability-source-acquisition">{sourceSummary}</span>
+                <button type="button" className="inline-link" onClick={() => onOpenChapter(chapter.id)}>{chapter.title}</button>
+              </li> : null;
+            })}
+          </ol> : <p>{currentGuideIndex < 0
+            ? "No unlearned action ability or Blue Magic teacher has a route indexed in the current data."
+            : "No unlearned action ability or Blue Magic teacher is linked from this marker or later in guide order."} Earlier items or encounters may still be usable if you already have access to them.</p>}
+        </section>
+        <div className="equipment-ability-index-list">
+          {filteredEquipmentAbilityIndex.map((ability) => {
+            const masteryEntries = [...ability.mastery, ...ability.actionMastery];
+            const learnedCount = masteryEntries.filter((entry) => profile.marks[entry.id]?.complete === true).length;
+            const actionEquipmentWithoutItemRecord = [...new Set(ability.actionMastery.flatMap((entry) => entry.equipmentNames))]
+              .filter((name) => !catalogEquipmentNames.has(name));
+            return <details className="equipment-ability-entry" key={ability.name}>
+            <summary>
+              <span className="equipment-ability-name"><strong>{ability.name}</strong><small>{masteryEntries.length > 0 ? `${masteryEntries.length} mastery record${masteryEntries.length === 1 ? "" : "s"} · ${learnedCount}/${masteryEntries.length} learned · ` : ""}{ability.equipment.length > 0 ? `${ability.equipment.length} equipment ${ability.equipment.length === 1 ? "source" : "sources"}` : "no equipment source recorded"}</small></span>
+              <ChevronDown className="enemy-record-chevron" size={16} aria-hidden="true" />
+            </summary>
+            {ability.mastery.length > 0 && <section className="equipment-ability-mastery" aria-label={`${ability.name} character mastery requirements`}>
+              <div className="equipment-ability-subheading">
+                <h3>Support mastery</h3>
+                {ability.mastery[0]?.sourceIds.map((sourceId) => {
+                  const source = sources.find((entry) => entry.id === sourceId);
+                  return source ? <a key={sourceId} href={source.url} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={10} aria-hidden="true" /></a> : null;
+                })}
+              </div>
+              <table className="equipment-ability-mastery-table">
+                <caption className="sr-only">Magic Stone and AP requirements and learned state for {ability.name} by character</caption>
+                <thead><tr><th scope="col">Character</th><th scope="col">Magic Stones</th><th scope="col">AP to master</th><th scope="col">Progress</th></tr></thead>
+                <tbody>{ability.mastery.map((entry) => {
+                  const learned = profile.marks[entry.id]?.complete === true;
+                  return <tr key={entry.id}>
+                    <th scope="row">{entry.character}</th>
+                    <td>{entry.magicStones}</td>
+                    <td>{entry.apToMaster}</td>
+                    <td><button
+                      type="button"
+                      className={`ability-learning-toggle ${learned ? "is-learned" : ""}`}
+                      aria-pressed={learned}
+                      aria-label={`Mark ${ability.name} as ${learned ? "not learned" : "learned"} for ${entry.character}`}
+                      onClick={() => onToggleObjective(entry.id)}
+                    >{learned ? "Learned" : "Mark learned"}</button></td>
+                  </tr>;
+                })}</tbody>
+              </table>
+            </section>}
+            {ability.actionMastery.length > 0 && <section className="equipment-ability-mastery" aria-label={`${ability.name} action mastery requirements`}>
+              <div className="equipment-ability-subheading">
+                <h3>Action mastery</h3>
+                {[...new Set(ability.actionMastery.flatMap((entry) => [...entry.apSourceIds, ...entry.detailSourceIds]))].map((sourceId) => {
+                  const source = sources.find((entry) => entry.id === sourceId);
+                  return source ? <a key={sourceId} href={source.url} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={10} aria-hidden="true" /></a> : null;
+                })}
+              </div>
+              <table className="equipment-ability-mastery-table">
+                <caption className="sr-only">AP, MP cost, and learned state for {ability.name}</caption>
+                <thead><tr><th scope="col">Character</th><th scope="col">AP to master</th><th scope="col">MP cost</th><th scope="col">Progress</th></tr></thead>
+                <tbody>{ability.actionMastery.map((entry) => {
+                  const learned = profile.marks[entry.id]?.complete === true;
+                  return <tr key={entry.id}>
+                    <th scope="row">{entry.character}</th>
+                    <td>{entry.apToMaster}</td>
+                    <td>{entry.mpCost ?? "None"}</td>
+                    <td><button
+                      type="button"
+                      className={`ability-learning-toggle ${learned ? "is-learned" : ""}`}
+                      aria-pressed={learned}
+                      aria-label={`Mark ${ability.name} as ${learned ? "not learned" : "learned"} for ${entry.character}`}
+                      onClick={() => onToggleObjective(entry.id)}
+                    >{learned ? "Learned" : "Mark learned"}</button></td>
+                  </tr>;
+                })}</tbody>
+              </table>
+              {ability.actionMastery.map((entry) => <div className="equipment-ability-action-detail" key={`${entry.id}.detail`}>
+                <p>{entry.effect}</p>
+                <p><strong>Listed learning equipment:</strong> {entry.equipmentNames.join(", ")}</p>
+                {entry.researchNote && <p className="equipment-ability-research-note">{entry.researchNote}</p>}
+              </div>)}
+              {actionEquipmentWithoutItemRecord.length > 0 && <p className="equipment-ability-index-note">Equipment not yet represented in the item catalog: {actionEquipmentWithoutItemRecord.join(", ")}.</p>}
+            </section>}
+            {ability.blueMagicMastery.length > 0 && <section className="equipment-ability-mastery" aria-label={`${ability.name} Quina Blue Magic progress`}>
+              <div className="equipment-ability-subheading">
+                <h3>Quina Blue Magic</h3>
+                {ability.blueMagicMastery.flatMap((entry) => entry.sourceIds).filter((sourceId, index, all) => all.indexOf(sourceId) === index).map((sourceId) => {
+                  const source = sources.find((entry) => entry.id === sourceId);
+                  return source ? <a key={sourceId} href={source.url} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={10} aria-hidden="true" /></a> : null;
+                })}
+              </div>
+              <p className="equipment-ability-index-note">Learn spells by using Eat when an enemy is at 25% HP or less; Trance Cook works at 50% HP or less. The teacher list links to encounters currently modeled in the guide.</p>
+              <table className="equipment-ability-mastery-table">
+                <caption className="sr-only">MP cost and learned state for Quina's {ability.name} Blue Magic</caption>
+                <thead><tr><th scope="col">Character</th><th scope="col">MP cost</th><th scope="col">Progress</th></tr></thead>
+                <tbody>{ability.blueMagicMastery.map((entry) => {
+                  const learned = profile.marks[entry.id]?.complete === true;
+                  return <tr key={entry.id}>
+                    <th scope="row">{entry.character}</th>
+                    <td>{entry.mpCost}</td>
+                    <td><button
+                      type="button"
+                      className={`ability-learning-toggle ${learned ? "is-learned" : ""}`}
+                      aria-pressed={learned}
+                      aria-label={`Mark ${ability.name} as ${learned ? "not learned" : "learned"} for Quina`}
+                      onClick={() => onToggleObjective(entry.id)}
+                    >{learned ? "Learned" : "Mark learned"}</button></td>
+                  </tr>;
+                })}</tbody>
+              </table>
+              {ability.blueMagicMastery.map((entry) => <div className="equipment-ability-action-detail" key={`${entry.id}.detail`}>
+                <p>{entry.effect}</p>
+                {entry.teachers.length > 0 && <div className="equipment-ability-chapters">
+                  <span>Enemy teachers in the guide</span>
+                  {entry.teachers.map((teacher) => {
+                    const chapter = guideAreas.find((area) => area.id === teacher.chapterId);
+                    return chapter
+                      ? <button type="button" className="inline-link" key={`${teacher.enemyName}.${teacher.chapterId}`} onClick={() => onOpenChapter(chapter.id)}>{teacher.enemyName} · {chapter.title}</button>
+                      : <span key={`${teacher.enemyName}.${teacher.chapterId}`}>{teacher.enemyName}</span>;
+                  })}
+                </div>}
+                {entry.researchNote && <p className="equipment-ability-research-note">{entry.researchNote}</p>}
+              </div>)}
+            </section>}
+            {ability.equipment.length > 0 ? <ul className="equipment-ability-items">
+              {ability.equipment.map(({ item, sourceIds, chapterIds }) => <li className="equipment-ability-item" key={item.id}>
+                <strong>{item.name}</strong>
+                {chapterIds.length > 0 && <div className="equipment-ability-chapters">
+                  <span>Acquisition chapters</span>
+                  {chapterIds.map((chapterId) => {
+                    const chapter = guideAreas.find((area) => area.id === chapterId);
+                    return chapter ? <div className="equipment-ability-chapter-route" key={chapterId}>
+                      <button type="button" className="inline-link" onClick={() => onOpenChapter(chapter.id)}>{chapter.title}</button>
+                      <small>{learningChapterPosition(chapterId)}</small>
+                    </div> : null;
+                  })}
+                </div>}
+                <div className="equipment-ability-sources">
+                  {sourceIds.map((sourceId) => {
+                    const source = sources.find((entry) => entry.id === sourceId);
+                    return source ? <a href={source.url} key={sourceId} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={10} aria-hidden="true" /></a> : null;
+                  })}
+                </div>
+              </li>)}
+            </ul> : <p className="equipment-ability-index-note">No equipment learning source is represented in the current item catalog for this ability.</p>}
+          </details>;
+          })}
+          {filteredEquipmentAbilityIndex.length === 0 && <p className="empty-state">No ability, character, or equipment name matches that search.</p>}
+        </div>
+        <p className="equipment-ability-index-note">Support ability Magic Stone and AP values are transcribed from GameFAQs’ original PlayStation character tables. The action tracker covers the modeled abilities for all seven non-Quina characters, alongside all 24 modeled Quina Blue Magic spells. Dagger’s listed Summon MP costs are endgame figures that vary earlier; the Float equipment-source conflict remains visible. Item claims and acquisition chapters are shown where the catalog has them, but the equipment catalog remains partial. Learned marks are saved per profile and are player-reported; owning or equipping gear does not mark mastery. The next-route list uses the partial route graph and chapter order; full source availability, inventory ownership, goal-aware route planning, and release-specific behavior remain open.</p>
+      </section>
+      <section className="character-command-index" aria-labelledby="character-command-index-heading">
+        <div className="character-command-index-heading">
+          <div className="eyebrow">CHARACTER COMMANDS · TRANCE · PLAYSTATION REFERENCE</div>
+          <h2 id="character-command-index-heading">Character commands and Trance</h2>
+          <p>{characterCommandReference.length} playable characters have their command sets and Trance behavior indexed. Zidane’s eight Dyne techniques also show their paired Skill, MP cost, and damage multiplier.</p>
+        </div>
+        <div className="character-command-index-list">
+          {characterCommandReference.map((entry) => (
+            <details className="character-command-entry" key={entry.id}>
+              <summary>
+                <span className="character-command-name"><strong>{entry.character}</strong><small>{entry.commands.join(" · ")} · Trance: {entry.trance.name}</small></span>
+                <ChevronDown className="enemy-record-chevron" size={16} aria-hidden="true" />
+              </summary>
+              <div className="character-command-detail">
+                <p><strong>Commands</strong><span>{entry.commands.join(" · ")}</span></p>
+                {entry.commandConditions && Object.entries(entry.commandConditions).map(([command, condition]) => (
+                  <p key={command}><strong>{command} condition</strong><span>{condition}</span></p>
+                ))}
+                {entry.additionalCommandUsers && Object.entries(entry.additionalCommandUsers).map(([command, characters]) => (
+                  <p key={command}><strong>{command}</strong><span>Also available to temporary characters: {characters.join(", ")}.</span></p>
+                ))}
+                <p><strong>Trance · {entry.trance.name}{entry.trance.replacesCommand ? ` replaces ${entry.trance.replacesCommand}` : ""}</strong><span>{entry.trance.effect}</span></p>
+                {entry.trance.techniques && <div className="character-trance-table-wrap"><table className="character-trance-table">
+                  <caption className="sr-only">Zidane's Dyne techniques, paired Skill abilities, MP costs, and effects</caption>
+                  <thead><tr><th scope="col">Dyne</th><th scope="col">Skill needed</th><th scope="col">MP</th><th scope="col">Effect</th></tr></thead>
+                  <tbody>{entry.trance.techniques.map((technique) => <tr key={technique.name}>
+                    <th scope="row">{technique.name}</th><td>{technique.requiresSkill}</td><td>{technique.mpCost}</td><td>{technique.effect}</td>
+                  </tr>)}</tbody>
+                </table></div>}
+                <div className="character-command-sources">
+                  {entry.sourceIds.map((sourceId) => {
+                    const source = sources.find((item) => item.id === sourceId);
+                    return source ? <a href={source.url} key={sourceId} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={10} aria-hidden="true" /></a> : null;
+                  })}
+                </div>
+              </div>
+            </details>
+          ))}
+        </div>
+        <p className="equipment-ability-index-note">This index documents command assignment and Trance behavior from the original PlayStation guide. The detailed action abilities, learned-from equipment, AP requirements, and version-specific behavior remain incomplete; the Steal note also preserves the guide’s three temporary users.</p>
+      </section>
+      <section className="blue-magic-index" aria-labelledby="blue-magic-index-heading">
+        <div className="blue-magic-index-heading">
+          <div>
+            <div className="eyebrow">QUINA · BLUE MAGIC · PARTIAL COVERAGE</div>
+            <h2 id="blue-magic-index-heading">Blue Magic spell index</h2>
+            <p>{blueMagicIndex.length} distinct spells across {blueMagicIndex.reduce((total, spell) => total + spell.teachers.length, 0)} source-linked enemy records. Expand a spell to review its known teachers, open the walkthrough chapter, and follow the enemy-level citations.</p>
+          </div>
+        </div>
+        <div className="blue-magic-index-list">
+          {blueMagicIndex.map((spell) => <details className="blue-magic-spell" key={spell.name}>
+            <summary>
+              <span className="blue-magic-spell-name"><strong>{spell.name}</strong><small>{`${spell.teachers.length} teacher ${spell.teachers.length === 1 ? "record" : "records"}`}</small></span>
+              <ChevronDown className="enemy-record-chevron" size={16} aria-hidden="true" />
+            </summary>
+            <ul className="blue-magic-teachers">
+              {spell.teachers.map(({ enemy, sourceIds }) => {
+                const chapter = guideAreas.find((area) => area.id === enemy.chapterId);
+                return <li className="blue-magic-teacher" key={enemy.id}>
+                  <div className="blue-magic-teacher-heading">
+                    <span><strong>{enemy.name}</strong><small>{chapter?.title ?? "Chapter not assigned"}</small></span>
+                    {chapter && <button type="button" className="inline-link" onClick={() => onOpenChapter(chapter.id)}>Open chapter</button>}
+                  </div>
+                  <div className="blue-magic-teacher-sources">
+                    {sourceIds.map((sourceId) => {
+                      const source = sources.find((item) => item.id === sourceId);
+                      return source ? <a href={source.url} key={sourceId} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={10} aria-hidden="true" /></a> : null;
+                    })}
+                  </div>
+                </li>;
+              })}
+            </ul>
+          </details>)}
+        </div>
+        <p className="blue-magic-index-note">Quina learns a listed skill by successfully using Eat on a teacher. This index groups the enemy records already in the reference; it does not prove each encounter is available on every release. Use the linked chapter checklist to track each route opportunity, and check the source notes where teacher or access claims differ.</p>
+      </section>
+      <section className="reference-coverage" aria-label="Reference database inventory">
+        {referenceInventory.map((item, index) => {
+          const partial = partialReferenceSections.has(item);
+          return <div key={item} className="reference-row"><span className="reference-index">{String(index + 1).padStart(2, "0")}</span><strong>{item}</strong><span className="status-label"><span className={`state-dot ${partial ? "partial" : "planned"}`} />{partial ? "Partial" : "Planned"}</span></div>;
+        })}
+      </section>
+      <section className="data-principles">
+        <div><div className="eyebrow">CONTENT RELATIONSHIPS</div><h2>One objective, one progress ID.</h2><p>Walkthrough checklists and global reference trackers will point to the same stable objective IDs. Updating chapter text will not reset saved progress.</p></div>
+        <div className="profile-backup-panel"><div className="backup-heading"><Archive size={17} /><div><strong>Progress backup</strong><span>{profileCount} profile{profileCount === 1 ? "" : "s"} · local export available</span></div></div><div className="backup-actions"><button className="secondary-button" onClick={onExport}><ArrowDownToLine size={15} /> Export all</button><button className="secondary-button" onClick={onImport}><ArrowUpFromLine size={15} /> Restore backup</button></div><span className="sr-only" aria-live="polite">{profileMessage}</span></div>
+      </section>
+      <div className="inventory-strip"><strong>Side-content inventory seed</strong><span>{sideContentInventory.length} activity headings identified for later verification.</span></div>
+    </>
+  );
+}
