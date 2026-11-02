@@ -33,6 +33,45 @@ test("Disc IV continent rosters match the source-listed member sets", () => {
   }
 });
 
+test("Disc I/II Mist Continent records all 22 Mst1 areas and separates Friendly Creature entries", () => {
+  const areaNames = [
+    "Gunitas Basin", "Melda Plains", "Nolrich Heights", "Lindblum Plateau", "Eunorus Plains", "Tuhandra Shores", "Lachenta Wetlands", "Nomarania Beach", "King Ed Plains", "Metalark Shores", "Makiki Beach", "Derek Beach", "Lanshake Island", "Suma Archipelago", "Deadly Cape", "Edgecry Coast", "Togull Beach", "Popos Heights", "Daines-horse Basin", "Vube Desert", "Eesistern Coast", "Bentini Heights",
+  ];
+  const pools = areaNames.map((area) => enemyEncounters.find((encounter) => encounter.id === `encounter.mist-continent-disc-1-2.${area.toLowerCase().replaceAll(" ", "-")}`));
+  const rosterFor = (area) => pools.find((pool) => pool?.id.endsWith(`.${area.toLowerCase().replaceAll(" ", "-")}`))?.formation.map((entry) => entry.enemyId).sort();
+  const burmeciaRoute = walkthroughChapters.find((chapter) => chapter.areaId === "disc-1.journey-to-burmecia");
+  const regionalLootStep = burmeciaRoute?.sections.find((section) => section.id === "journey-daines-horse-basin-detours")?.steps.find((step) => step.id === "journey-burmecia-region-enemy-loot");
+
+  assert.equal(pools.length, 22);
+  for (const pool of pools) {
+    assert.ok(pool, "each PAL [Mst1] area should have a Disc I/II encounter record");
+    assert.equal(pool.kind, "random-pool");
+    assert.ok(pool.sourceIds.includes("gamefaqs-monster-list-20490"));
+    assert.ok(pool.notes.some((note) => note.includes("[Mst1]") && note.includes("one battle formation") && note.includes("quantities")));
+    assert.ok(pool.formation.every((entry) => entry.quantity === null));
+    for (const member of pool.formation) {
+      assert.ok(enemyRecords.find((enemy) => enemy.id === member.enemyId)?.encounterIds.includes(pool.id), `${member.enemyId} lacks reciprocal link to ${pool.id}`);
+    }
+  }
+
+  assert.deepEqual(rosterFor("Gunitas Basin"), ["enemy.goblin", "enemy.mu", "enemy.python"]);
+  assert.deepEqual(rosterFor("Nolrich Heights"), ["enemy.carve-spider", "enemy.friendly-mu", "enemy.python"]);
+  assert.deepEqual(rosterFor("Eunorus Plains"), ["enemy.hedgehog-pie", "enemy.ladybird", "enemy.serpion", "enemy.vice"]);
+  assert.deepEqual(rosterFor("Togull Beach"), ["enemy.axe-beak", "enemy.bandersnatch", "enemy.gigan-octopus", "enemy.ironite", "enemy.lizard-man", "enemy.mandragora", "enemy.serpion", "enemy.whale-zombie"]);
+  assert.deepEqual(rosterFor("Popos Heights"), ["enemy.friendly-garuda", "enemy.garuda", "enemy.grand-dragon"]);
+  assert.deepEqual(rosterFor("Daines-horse Basin"), ["enemy.lizard-man", "enemy.skeleton", "enemy.yeti"]);
+  assert.deepEqual(rosterFor("Vube Desert"), ["enemy.lizard-man", "enemy.nymph", "enemy.sand-scorpion", "enemy.skeleton"]);
+  assert.deepEqual(rosterFor("Eesistern Coast"), ["enemy.lizard-man", "enemy.nymph", "enemy.sand-scorpion", "enemy.skeleton"]);
+  assert.deepEqual(rosterFor("Bentini Heights"), ["enemy.carve-spider", "enemy.friendly-ghost", "enemy.ghost", "enemy.mandragora", "enemy.trick-sparrow"]);
+  assert.ok(pools.every((pool) => !pool.formation.some((entry) => entry.enemyId === "enemy.friendly-ladybird")));
+  for (const enemyId of ["enemy.friendly-mu", "enemy.friendly-garuda", "enemy.friendly-ghost"]) {
+    assert.equal(enemyRecords.find((enemy) => enemy.id === enemyId)?.kind, "friendly");
+  }
+  assert.ok(regionalLootStep?.detail.includes("[Mst1]") && regionalLootStep.detail.includes("22 named Disc I/II"));
+  assert.ok(burmeciaRoute?.sections.find((section) => section.id === "journey-daines-horse-basin-detours")?.sourceIds.includes("gamefaqs-monster-list-20490"));
+  assert.ok(sources.find((entry) => entry.id === "gamefaqs-monster-list-20490")?.notes.includes("[Mst1]"));
+});
+
 test("Disc III Mist Continent records all 27 Mst2 areas and separates ordinary Garuda from the friendly quest form", () => {
   const areaNames = [
     "Gunitas Basin", "Melda Plains", "Nolrich Heights", "Byan Heights", "Lindblum Plateau", "Eunorus Plains", "Tuhandra Shores", "Lachenta Wetlands", "Nomarania Beach", "King Ed Plains", "Metalark Shores", "Makiki Beach", "Derek Beach", "Lanshake Island", "Suma Archipelago", "Deadly Cape", "Edgecry Coast", "Togull Beach", "Eleanor Coast", "Popos Heights", "Daines-horse Basin", "Vube Desert", "Eesistern Coast", "Bentini Heights", "Bohden Heights", "Zamo Basin", "Alexandria Plateau",

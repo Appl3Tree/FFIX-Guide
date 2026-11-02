@@ -9135,6 +9135,33 @@ if (
 const disc3MistAreaNames = [
   "Gunitas Basin", "Melda Plains", "Nolrich Heights", "Byan Heights", "Lindblum Plateau", "Eunorus Plains", "Tuhandra Shores", "Lachenta Wetlands", "Nomarania Beach", "King Ed Plains", "Metalark Shores", "Makiki Beach", "Derek Beach", "Lanshake Island", "Suma Archipelago", "Deadly Cape", "Edgecry Coast", "Togull Beach", "Eleanor Coast", "Popos Heights", "Daines-horse Basin", "Vube Desert", "Eesistern Coast", "Bentini Heights", "Bohden Heights", "Zamo Basin", "Alexandria Plateau",
 ];
+const disc12MistAreaNames = [
+  "Gunitas Basin", "Melda Plains", "Nolrich Heights", "Lindblum Plateau", "Eunorus Plains", "Tuhandra Shores", "Lachenta Wetlands", "Nomarania Beach", "King Ed Plains", "Metalark Shores", "Makiki Beach", "Derek Beach", "Lanshake Island", "Suma Archipelago", "Deadly Cape", "Edgecry Coast", "Togull Beach", "Popos Heights", "Daines-horse Basin", "Vube Desert", "Eesistern Coast", "Bentini Heights",
+];
+const disc12MistPools = disc12MistAreaNames.map((area) => enemyEncounters.find((encounter) => encounter.id === `encounter.mist-continent-disc-1-2.${area.toLowerCase().replaceAll(" ", "-")}`));
+const disc12MistRoster = (area: string) => disc12MistPools.find((encounter) => encounter?.id.endsWith(`.${area.toLowerCase().replaceAll(" ", "-")}`))?.formation.map((entry) => entry.enemyId).sort().join(",");
+if (
+  disc12MistPools.length !== 22
+  || disc12MistPools.some((encounter) => !encounter
+    || encounter.kind !== "random-pool"
+    || !encounter.sourceIds.includes("gamefaqs-monster-list-20490")
+    || !encounter.notes.some((note) => note.includes("[Mst1]") && note.includes("one battle formation") && note.includes("quantities"))
+    || encounter.formation.some((entry) => entry.quantity !== null))
+  || disc12MistPools.some((encounter) => encounter?.formation.some((entry) => !enemyRecords.find((enemy) => enemy.id === entry.enemyId)?.encounterIds.includes(encounter.id)))
+  || disc12MistRoster("Gunitas Basin") !== "enemy.goblin,enemy.mu,enemy.python"
+  || disc12MistRoster("Nolrich Heights") !== "enemy.carve-spider,enemy.friendly-mu,enemy.python"
+  || disc12MistRoster("Eunorus Plains") !== "enemy.hedgehog-pie,enemy.ladybird,enemy.serpion,enemy.vice"
+  || disc12MistRoster("Togull Beach") !== "enemy.axe-beak,enemy.bandersnatch,enemy.gigan-octopus,enemy.ironite,enemy.lizard-man,enemy.mandragora,enemy.serpion,enemy.whale-zombie"
+  || disc12MistRoster("Popos Heights") !== "enemy.friendly-garuda,enemy.garuda,enemy.grand-dragon"
+  || disc12MistRoster("Daines-horse Basin") !== "enemy.lizard-man,enemy.skeleton,enemy.yeti"
+  || disc12MistRoster("Vube Desert") !== "enemy.lizard-man,enemy.nymph,enemy.sand-scorpion,enemy.skeleton"
+  || disc12MistRoster("Eesistern Coast") !== "enemy.lizard-man,enemy.nymph,enemy.sand-scorpion,enemy.skeleton"
+  || disc12MistRoster("Bentini Heights") !== "enemy.carve-spider,enemy.friendly-ghost,enemy.ghost,enemy.mandragora,enemy.trick-sparrow"
+  || disc12MistPools.some((encounter) => encounter?.formation.some((entry) => entry.enemyId === "enemy.friendly-ladybird"))
+  || !sources.find((source) => source.id === "gamefaqs-monster-list-20490")?.notes.includes("[Mst1]")
+) {
+  errors.push("Disc I/II must inventory all 22 PAL [Mst1] Mist Continent areas with source-linked identity pools and distinct hostile/Friendly Creature forms.");
+}
 const disc3MistPools = disc3MistAreaNames.map((area) => enemyEncounters.find((encounter) => encounter.id === `encounter.mist-continent-disc-3.${area.toLowerCase().replaceAll(" ", "-")}`));
 const disc3PoposPool = disc3MistPools.find((encounter) => encounter?.id.endsWith(".popos-heights"));
 const disc3GunitasPool = disc3MistPools.find((encounter) => encounter?.id.endsWith(".gunitas-basin"));
