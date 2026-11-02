@@ -4110,6 +4110,49 @@ if (
 ) {
   errors.push("Xiamut's Disc II Partisan and Mythril Armor recovery entries must link their listed prices and locations while keeping exact later stock unverified.");
 }
+const xiamutLindblumRecoverySpecs = [
+  {
+    itemId: "game-item.ice-brand",
+    pathId: "item-path.disc-2.return-to-lindblum.ice-brand-shop",
+    price: 3780,
+    condition: "Xiamut's Disc II post-attack Lindblum Weapon/Armor table also lists it for 3,780 Gil",
+  },
+  {
+    itemId: "game-item.chain-plate",
+    pathId: "item-path.disc-2.return-to-lindblum.chain-plate-shop",
+    price: 810,
+    condition: "Xiamut's post-attack Disc II Weapon/Armor table also lists it for 810 Gil",
+  },
+  {
+    itemId: "game-item.lightning-staff",
+    pathId: "item-path.disc-2.return-to-lindblum.lightning-staff-shop",
+    price: 1200,
+    condition: "Xiamut's post-attack Disc II Weapon/Armor table also lists Lightning Staff for 1,200 Gil",
+  },
+  {
+    itemId: "game-item.stardust-rod",
+    pathId: "item-path.disc-2.return-to-lindblum.zorn-thorn.stardust-rod-lindblum-shop",
+    price: 750,
+    condition: "Xiamut's Disc II post-attack Lindblum Weapon/Armor table lists Stardust Rod for 760 Gil, while GameFAQs Shops lists this Lindblum route for 750 Gil",
+  },
+] as const;
+const xiamutLindblumRecoveryWalkthroughStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.return-to-lindblum")
+  ?.sections.flatMap((section) => section.steps).find((step) => step.id === "return-lindblum-shop-preparation");
+if (
+  xiamutLindblumRecoverySpecs.some((spec) => {
+    const path = itemAcquisitionPaths.find((candidate) => candidate.id === spec.pathId);
+    const item = gameItems.find((candidate) => candidate.id === spec.itemId);
+    return !path || path.chapterId !== "disc-2.return-to-lindblum" || path.method !== "shop" || path.availability !== "window-unverified" ||
+      path.cost?.amount !== spec.price || !path.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
+      !path.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.optional-shop-stock") || !path.conditions?.includes(spec.condition) ||
+      !item?.sourceIds.includes("gamefaqs-synthesis-xiamut-38565");
+  }) ||
+  !sources.find((source) => source.id === "gamefaqs-synthesis-xiamut-38565")?.notes.includes("Its Disc II post-attack Lindblum Weapon/Armor table lists Ice Brand for 3,780 Gil, Chain Plate for 810, and Lightning Staff for 1,200, matching GameFAQs Shops") ||
+  !xiamutLindblumRecoveryWalkthroughStep?.detail?.includes("The same post-attack Lindblum table lists Ice Brand for 3,780 Gil, Chain Plate for 810, and Lightning Staff for 1,200, matching GameFAQs Shops") ||
+  !xiamutLindblumRecoveryWalkthroughStep.detail.includes("Xiamut lists Stardust Rod for 760 Gil there versus 750 in GameFAQs Shops")
+) {
+  errors.push("Xiamut's post-attack Lindblum Ice Brand, Chain Plate, Lightning Staff, and Stardust Rod cross-checks must remain linked to their window-unverified catalog paths and walkthrough checkpoint.");
+}
 const xiamutDragonGateExpectedPrices: Array<[string, number]> = [
   ["game-item.ice-brand", 3780],
   ["game-item.partisan", 1600],

@@ -8,6 +8,10 @@ The project records the claim, source, relevant section, version/platform, acces
 
 The implementation remains incomplete. All 44 chapters are partially authored and source-linked through Necron and the ending on Disc IV. The 522-source register and walkthrough do not establish that the game's content has been comprehensively researched.
 
+## Disc II Lindblum recovery seller cross-check (2026-11-02)
+
+[Xiamut's older PlayStation FAQ](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/38565) labels the Lindblum Weapon/Armor Shop “Disc 2, after attack” and lists Ice Brand for 3,780 Gil, Chain Plate for 810, Lightning Staff for 1,200, and Stardust Rod for 760. The first three prices match [GameFAQs Shops](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops); its Lindblum Stardust Rod row is 750 Gil. These historical tables support seller and price cross-checks only; later live stock and newer-release behavior remain unverified.
+
 ## Conde Petie shop inventory and price cross-check (2026-11-02)
 
 [GameFAQs Shops](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops), [RPGClassics Shops](https://shrines.rpgclassics.com/psx/ffix/shops.shtml), and the [Caves of Narshe Disc II map](https://www.cavesofnarshe.com/ff9/map.php?disc=2) each list 14 Conde Petie weapon/armor products and eight Wendy Grocer supplies. The catalog now links all 22 product types to a Disc II shop path and an optional displayed-menu check. The new paths remain `window-unverified`; published shop tables do not verify active stock or modern-release behavior.

@@ -3477,7 +3477,7 @@ export const gameItems: GameItem[] = [
   { id: "game-item.javelin", name: "Javelin", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-abilities-71891", "gamefaqs-ipsens-castle-71891"], verification: "partial" },
   { id: "game-item.rod", name: "Rod", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-abilities-71891", "gamefaqs-ipsens-castle-71891"], verification: "partial" },
   { id: "game-item.mythril-spear", name: "Mythril Spear", category: "equipment", sourceIds: ["gamefaqs-equipment-33383", ...burmeciaSources, ...mythrilSpearReferenceSources, "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops"], verification: "partial" },
-  { id: "game-item.lightning-staff", name: "Lightning Staff", category: "equipment", sourceIds: [...burmeciaSources, ...lightningStaffReferenceSources], verification: "partial" },
+  { id: "game-item.lightning-staff", name: "Lightning Staff", category: "equipment", sourceIds: [...burmeciaSources, ...lightningStaffReferenceSources, "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.air-racket", name: "Air Racket", category: "equipment", sourceIds: airRacketReferenceSources, verification: "partial" },
   { id: "game-item.wrist", name: "Wrist", category: "equipment", sourceIds: wristReferenceSources, verification: "partial" },
   { id: "game-item.cotton-robe", name: "Cotton Robe", category: "equipment", sourceIds: [...cottonRobeSynthesisSources, "gamefaqs-equipment-33383", "gamefaqs-item-ability-10332", "gamefaqs-synthesis-perfect-60379"], verification: "partial" },
@@ -3501,9 +3501,9 @@ export const gameItems: GameItem[] = [
   { id: "game-item.dark-matter", name: "Dark Matter", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-ultimate-monster-71891", "gamefaqs-treno-auction-71891"], verification: "partial" },
   { id: "game-item.pumice", name: "Pumice", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-ultimate-monster-71891", "gamefaqs-master-synthesist-71891", "rpgclassics-memoria", "rpgclassics-synthesis", "elitegrindlab-synthesis"], verification: "partial" },
   { id: "game-item.tin-armor", name: "Tin Armor", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-master-synthesist-71891", "rpgclassics-memoria", "rpgclassics-synthesis", "elitegrindlab-synthesis"], verification: "partial" },
-  { id: "game-item.chain-plate", name: "Chain Plate", category: "equipment", sourceIds: [...burmeciaSources, "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "rpgclassics-armor", "gamefaqs-treno-71891", "gamefaqs-cleyra-71891", "gamefaqs-return-to-lindblum-71891", "gamefaqs-journey-to-outer-continent-71891", "gamefaqs-outer-continent-71891", "jegged-fossil-roo"], verification: "partial" },
+  { id: "game-item.chain-plate", name: "Chain Plate", category: "equipment", sourceIds: [...burmeciaSources, "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "rpgclassics-armor", "gamefaqs-treno-71891", "gamefaqs-cleyra-71891", "gamefaqs-return-to-lindblum-71891", "gamefaqs-journey-to-outer-continent-71891", "gamefaqs-outer-continent-71891", "jegged-fossil-roo", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.mythril-sword", name: "Mythril Sword", category: "equipment", sourceIds: [...burmeciaSources, "gamefaqs-item-locations-54996", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-on-the-high-seas-71891", "gamefaqs-missables-71891", "gamefaqs-missables-21725", "gamefaqs-perfect-game-41181", "jegged-blue-narciss"], verification: "partial" },
-  { id: "game-item.ice-brand", name: "Ice Brand", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-cleyra-71891", "jegged-cleyra", "gamerguides-cleyra", "elitegrindlab-cleyra", "gamefaqs-return-to-alexandria-71891", "gamefaqs-return-to-lindblum-71891", "gamefaqs-journey-to-outer-continent-71891"], verification: "partial" },
+  { id: "game-item.ice-brand", name: "Ice Brand", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-cleyra-71891", "jegged-cleyra", "gamerguides-cleyra", "elitegrindlab-cleyra", "gamefaqs-return-to-alexandria-71891", "gamefaqs-return-to-lindblum-71891", "gamefaqs-journey-to-outer-continent-71891", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.adaman-vest", name: "Adaman Vest", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-alexandria-71891", "gamefaqs-journey-to-outer-continent-71891", "gamefaqs-conde-petie-mountain-path-71891", "gamefaqs-outer-continent-71891", "gamefaqs-madain-sari-71891", "rpgclassics-armor", "rpgclassics-shops", "gamefaqs-abilities-71891"], verification: "partial" },
   { id: "game-item.oak-staff", name: "Oak Staff", category: "equipment", sourceIds: ["gamefaqs-equipment-33383", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-alexandria-71891", "gamefaqs-iifa-tree-71891", "gamefaqs-ipsens-castle-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-on-the-high-seas-71891", "gamefaqs-abilities-71891", "jegged-chocographs", "rpgclassics-weapons", "rpgclassics-shops", "rpgclassics-abilities"], verification: "partial" },
   { id: "game-item.mythril-armor", name: "Mythril Armor", category: "equipment", sourceIds: [...grandArmorSources, "gamefaqs-shops-71891", "gamefaqs-return-to-gaia-71891", "gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "rpgclassics-armor", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
@@ -4561,7 +4561,7 @@ const zornThornShopRecoveryPath = (route: {
   const isFossilRooShop = route.shopId === "fossil-roo.treasure-hunter-shop";
   const isStardustRod = route.itemSlug === "stardust-rod";
   const stardustRodPriceNote = isStardustRod
-    ? " Price discrepancy: GameFAQs Shops and Caves of Narshe's general rods reference list 750 Gil, while GameFAQs Items, the older GameFAQs Shop Lists, Xiamut's older PlayStation Dragon Gate table, and RPGClassics Shops list 760 Gil. Caves of Narshe's Disc II map lists Stardust Rod at Conde Petie for 1,100 Gil. This path uses the direct GameFAQs Shops-table price; inspect the displayed menu in the active release."
+    ? " Price discrepancy: GameFAQs Shops and Caves of Narshe's general rods reference list 750 Gil, while GameFAQs Items, the older GameFAQs Shop Lists, Xiamut's older PlayStation Dragon Gate table and post-attack Lindblum table, and RPGClassics Shops list 760 Gil. Caves of Narshe's Disc II map lists Stardust Rod at Conde Petie for 1,100 Gil. This path uses the direct GameFAQs Shops-table price; inspect the displayed menu in the active release."
     : "";
   return {
     id: route.id,
@@ -4608,7 +4608,7 @@ const zornThornShopRecoveryPaths: ItemAcquisitionPath[] = [
   zornThornShopRecoveryPath({ id: "item-path.disc-3.the-home-front.zorn-thorn.partisan-alexandria-shop", itemSlug: "partisan", itemName: "Partisan", chapterId: "disc-3.the-home-front", shopId: "alexandria.weapon-shop.disc-3-4", shopName: "Alexandria Weapon Shop (Discs III–IV)", price: 1600, availability: "repeatable", locationSourceIds: ["gamefaqs-home-front-71891"], details: "This is listed in Alexandria's final Disc III–IV shop stock." }),
   zornThornShopRecoveryPath({ id: "item-path.disc-3.card-tournament.zorn-thorn.partisan-treno-shop", itemSlug: "partisan", itemName: "Partisan", chapterId: "disc-3.card-tournament", shopId: "treno.weapon-shop.disc-3-4", shopName: "Treno Weapon Shop (Discs III–IV)", price: 1600, availability: "repeatable", locationSourceIds: ["gamefaqs-card-tournament-71891"], details: "This is listed in Treno's Disc III–IV shop stock." }),
   zornThornShopRecoveryPath({ id: "item-path.disc-3.on-the-high-seas.zorn-thorn.partisan-lindblum-shop", itemSlug: "partisan", itemName: "Partisan", chapterId: "disc-3.on-the-high-seas", shopId: "lindblum.weapon-shop.disc-3-4", shopName: "Lindblum Weapon/Item Shop (Discs III–IV)", price: 1600, availability: "repeatable", locationSourceIds: ["gamefaqs-on-the-high-seas-71891"], details: "This is listed in Lindblum's final Disc III–IV shop stock." }),
-  zornThornShopRecoveryPath({ id: "item-path.disc-2.return-to-lindblum.zorn-thorn.stardust-rod-lindblum-shop", itemSlug: "stardust-rod", itemName: "Stardust Rod", chapterId: "disc-2.return-to-lindblum", shopId: "lindblum.weapon-shop.disc-2", shopName: "Dragoos' Weapon Shop (Disc II)", price: 750, availability: "window-unverified", locationSourceIds: ["gamefaqs-return-to-lindblum-71891"], details: "This provides a later Disc II purchase source after the Alexandria battle; the exact restock behavior is not independently verified." }),
+  zornThornShopRecoveryPath({ id: "item-path.disc-2.return-to-lindblum.zorn-thorn.stardust-rod-lindblum-shop", itemSlug: "stardust-rod", itemName: "Stardust Rod", chapterId: "disc-2.return-to-lindblum", shopId: "lindblum.weapon-shop.disc-2", shopName: "Dragoos' Weapon Shop (Disc II)", price: 750, availability: "window-unverified", locationSourceIds: ["gamefaqs-return-to-lindblum-71891", "gamefaqs-synthesis-xiamut-38565"], details: "Xiamut's Disc II post-attack Lindblum Weapon/Armor table lists Stardust Rod for 760 Gil, while GameFAQs Shops lists this Lindblum route for 750 Gil; later stock and release behavior remain unverified.", walkthroughObjectiveIds: ["disc-2.return-to-lindblum.optional-shop-stock"] }),
   zornThornShopRecoveryPath({ id: "item-path.disc-2.return-to-lindblum.zorn-thorn.stardust-rod-dragon-gate-shop", itemSlug: "stardust-rod", itemName: "Stardust Rod", chapterId: "disc-2.return-to-lindblum", shopId: "lindblum.dragons-gate-merchant", shopName: "Dragon's Gate Merchant (Disc II)", price: 750, availability: "window-unverified", locationSourceIds: ["gamefaqs-return-to-lindblum-71891"], details: "This provides a later Disc II purchase source after the Alexandria battle; the exact restock behavior is not independently verified.", walkthroughObjectiveIds: ["disc-2.return-to-lindblum.optional-shop-stock"] }),
   zornThornShopRecoveryPath({ id: "item-path.disc-2.journey-to-outer-continent.zorn-thorn.stardust-rod-fossil-roo-shop", itemSlug: "stardust-rod", itemName: "Stardust Rod", chapterId: "disc-2.journey-to-outer-continent", shopId: "fossil-roo.treasure-hunter-shop", shopName: "Fossil Roo Treasure Hunter's Shop", price: 750, availability: "limited-window", locationSourceIds: ["gamefaqs-journey-to-outer-continent-71891"], details: "Buy during the Fossil Roo story visit; the inner shop closes with the one-way exit on the original PlayStation route." }),
   zornThornShopRecoveryPath({ id: "item-path.disc-2.outer-continent.zorn-thorn.stardust-rod-conde-petie-shop", itemSlug: "stardust-rod", itemName: "Stardust Rod", chapterId: "disc-2.outer-continent", shopId: "conde-petie.weapon-shop", shopName: "Thomas Goldpiler's Weapon Shop (Conde Petie)", price: 750, availability: "window-unverified", locationSourceIds: ["gamefaqs-outer-continent-71891", "gamefaqs-conde-petie-mountain-path-71891"], details: "This provides a later Disc II purchase source after the Alexandria battle; the exact restock behavior is not independently verified." }),
@@ -7880,8 +7880,9 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     shopId: "lindblum.weapon-shop.disc-2",
     shopName: "Dragoos' Weapon Shop (Disc II)",
     cost: { currency: "gil", amount: 3780 },
-    conditions: "GameFAQs lists Ice Brand in Lindblum's Disc II stock for 3,780 Gil. This is a later purchase source after the Cleyra and Alexandria encounter windows; the exact stock-change point is not established.",
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891"],
+    conditions: "GameFAQs lists Ice Brand in Lindblum's Disc II stock for 3,780 Gil. Xiamut's Disc II post-attack Lindblum Weapon/Armor table also lists it for 3,780 Gil. This is a later purchase source after the Cleyra and Alexandria encounter windows; exact later stock and release behavior remain unverified.",
+    walkthroughObjectiveIds: ["disc-2.return-to-lindblum.optional-shop-stock"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "gamefaqs-synthesis-xiamut-38565"],
   },
   {
     id: "item-path.disc-2.return-to-lindblum.dragon-gate-ice-brand-shop",
@@ -7988,9 +7989,10 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     availability: "window-unverified",
     shopId: "lindblum.weapon-shop.disc-2",
     shopName: "Dragoos' Weapon Shop (Disc II)",
-    conditions: "The item and shop references list Chain Plate for 810 Gil in Lindblum's Disc II stock; a later inventory-change point for this item is not established.",
+    conditions: "The item and shop references list Chain Plate for 810 Gil in Lindblum's Disc II stock; Xiamut's post-attack Disc II Weapon/Armor table also lists it for 810 Gil. A later inventory-change point and release behavior are not established.",
     cost: { currency: "gil", amount: 810 },
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891"],
+    walkthroughObjectiveIds: ["disc-2.return-to-lindblum.optional-shop-stock"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "gamefaqs-synthesis-xiamut-38565"],
   },
   {
     id: "item-path.disc-2.return-to-lindblum.dragon-gate-chain-plate-shop",
@@ -13935,8 +13937,9 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     shopId: "lindblum.weapon-shop.disc-2",
     shopName: "Dragoos' Weapon Shop (Disc II)",
     cost: { currency: "gil", amount: 1200 },
-    conditions: "Listed for 1,200 Gil in Lindblum's Disc II weapon stock. Later shop sources do not specify the exact cutoff for this entry; Black Mage Village and Alexandria provide later listed purchases.",
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891"],
+    conditions: "Listed for 1,200 Gil in Lindblum's Disc II weapon stock. Xiamut's post-attack Disc II Weapon/Armor table also lists Lightning Staff for 1,200 Gil. Later shop sources do not specify the exact cutoff for this entry; Black Mage Village and Alexandria provide later listed purchases.",
+    walkthroughObjectiveIds: ["disc-2.return-to-lindblum.optional-shop-stock"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "gamefaqs-synthesis-xiamut-38565"],
   },
   {
     id: "item-path.disc-2.outer-continent.conde-petie-lightning-staff-shop",
