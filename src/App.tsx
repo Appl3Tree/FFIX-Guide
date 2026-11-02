@@ -162,6 +162,7 @@ function walkthroughSearchText(areaId: string) {
     section.title,
     section.summary ?? "",
     ...(section.preparationGuidance ? [
+      section.preparationGuidance.suggestedLevelSubject ?? "",
       section.preparationGuidance.levelRationale,
       section.preparationGuidance.difficultyAssessment ?? "",
       section.preparationGuidance.optionalGrinding,
@@ -1496,7 +1497,7 @@ function Walkthrough({ profile, search, onClearSearch, onNavigate, onToggleObjec
                   <div className="walkthrough-section-heading"><h3 id={`section-${section.id}`}>{section.title}</h3>{section.summary && <p>{section.summary}</p>}</div>
                   {section.preparationGuidance && <div className="chapter-preparation-guidance enemy-preparation-guidance">
                     <h4>Story checkpoint preparation</h4>
-                    <p>{section.preparationGuidance.suggestedLevelRange && <><strong>Optional level range:</strong> Lv. {section.preparationGuidance.suggestedLevelRange.min}–{section.preparationGuidance.suggestedLevelRange.max}. </>}<strong>Party level:</strong> {section.preparationGuidance.levelRationale}</p>
+                    <p>{section.preparationGuidance.suggestedLevelRange && <><strong>Optional level range:</strong> Lv. {section.preparationGuidance.suggestedLevelRange.min}–{section.preparationGuidance.suggestedLevelRange.max}{section.preparationGuidance.suggestedLevelSubject ? ` for ${section.preparationGuidance.suggestedLevelSubject}` : ""}. </>}<strong>Party level:</strong> {section.preparationGuidance.levelRationale}</p>
                     {section.preparationGuidance.difficultyAssessment && <p><strong>Encounter profile:</strong> {section.preparationGuidance.difficultyAssessment}</p>}
                     <p><strong>Grinding:</strong> {section.preparationGuidance.optionalGrinding}</p>
                     <p><strong>Setup:</strong> {section.preparationGuidance.setupAdvice}</p>

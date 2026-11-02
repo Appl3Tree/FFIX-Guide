@@ -3252,6 +3252,9 @@ for (const chapter of walkthroughChapters) {
       if (levelRange && (!Number.isInteger(levelRange.min) || !Number.isInteger(levelRange.max) || levelRange.min < 1 || levelRange.max < levelRange.min)) {
         errors.push(`Walkthrough section ${section.id} has an invalid optional party-level range.`);
       }
+      if (guidance.suggestedLevelSubject !== undefined && (!levelRange || !guidance.suggestedLevelSubject.trim())) {
+        errors.push(`Walkthrough section ${section.id} has a level-range subject without a valid range.`);
+      }
       if (guidance.sourceIds.length === 0) errors.push(`Walkthrough section ${section.id} preparation guidance has no source provenance.`);
       for (const sourceId of guidance.sourceIds) {
         if (!sourceIds.has(sourceId)) errors.push(`Walkthrough section ${section.id} preparation guidance references unknown source ${sourceId}.`);
@@ -3270,6 +3273,22 @@ for (const chapter of walkthroughChapters) {
   const area = guideAreas.find((item) => item.id === chapter.areaId);
   if (area && area.state === "planned") errors.push(`Walkthrough chapter ${chapter.areaId} has content but its coverage state is still planned.`);
   if (area && area.state !== "verified") warnings.push(`Walkthrough chapter ${chapter.areaId} content is ${area.state}, not fully verified.`);
+}
+
+const iceCavernPreparationSection = walkthroughChapters
+  .find((chapter) => chapter.areaId === "disc-1.ice-cavern")
+  ?.sections.find((section) => section.id === "mois-and-mognet");
+const iceCavernPreparation = iceCavernPreparationSection?.preparationGuidance;
+if (!iceCavernPreparation || iceCavernPreparation.suggestedLevelRange?.min !== 4 ||
+  iceCavernPreparation.suggestedLevelRange?.max !== 5 || iceCavernPreparation.suggestedLevelSubject !== "Zidane only" ||
+  !iceCavernPreparation.levelRationale.includes("not a minimum") ||
+  !iceCavernPreparation.levelRationale.includes("lower levels can still win") ||
+  !iceCavernPreparation.optionalGrinding.includes("No reviewed source establishes a required level") ||
+  !iceCavernPreparation.setupAdvice.includes("half a Trance gauge") ||
+  !iceCavernPreparation.setupAdvice.includes("Black Waltz 1 first") ||
+  !["gamefaqs-ice-cavern-71891", "gamefaqs-ice-cavern-79143", "kamigame-ice-cavern-boss"].every((sourceId) =>
+    iceCavernPreparation.sourceIds.includes(sourceId) && iceCavernPreparationSection?.sourceIds.includes(sourceId))) {
+  errors.push("Ice Cavern preparation must scope the optional level range to Zidane and separate the PS1 Excalibur II route from standard advice.");
 }
 
 const alexandriaMistodonSection = walkthroughChapters
@@ -4455,14 +4474,18 @@ const sealionLevelRange = sealionPreparation?.suggestedLevelRange;
 const iceMoisAndMognetSection = walkthroughChapters
   .find((chapter) => chapter.areaId === "disc-1.ice-cavern")
   ?.sections.find((section) => section.id === "mois-and-mognet");
-const iceWaterfallPreparationStep = iceMoisAndMognetSection?.steps.find((step) => step.id === "ice-waterfall-path");
+const iceCavernRoutePreparation = iceMoisAndMognetSection?.preparationGuidance;
 if (!sealionPreparation || !sealionLevelRange || sealionLevelRange.min !== 4 || sealionLevelRange.max !== 5 ||
   !sealionPreparation.levelRationale.includes("do not establish a universal minimum") ||
   !sealionPreparation.sourceIds.includes("gamefaqs-ice-cavern-79143") ||
   !sealionPreparation.sourceIds.includes("kamigame-ice-cavern-boss") ||
-  !iceWaterfallPreparationStep?.detail?.includes("Lv. 4–5") ||
+  !iceCavernRoutePreparation || iceCavernRoutePreparation.suggestedLevelRange?.min !== 4 ||
+  iceCavernRoutePreparation.suggestedLevelRange?.max !== 5 ||
+  iceCavernRoutePreparation.suggestedLevelSubject !== "Zidane only" ||
+  !iceCavernRoutePreparation.levelRationale.includes("Lv. 4–5") ||
+  !iceCavernRoutePreparation.levelRationale.includes("lower levels can still win") ||
   !iceMoisAndMognetSection?.sourceIds.includes("kamigame-ice-cavern-boss")) {
-  errors.push("Sealion preparation must retain the optional Zidane Lv. 4–5 source comparison in both bestiary and pre-boss route guidance.");
+  errors.push("Sealion preparation must retain its optional Zidane Lv. 4–5 source comparison in both bestiary and the scoped pre-boss checkpoint.");
 }
 const iceCavernBossSteals = [
   { enemyId: "enemy.black-waltz-1", itemId: "game-item.remedy", slot: "common", pathId: "item-path.disc-1.ice-cavern.black-waltz-1-remedy-steal" },

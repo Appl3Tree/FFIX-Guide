@@ -86,6 +86,7 @@ export type WalkthroughStep = {
 
 export type ChapterPreparationGuidance = {
   suggestedLevelRange?: { min: number; max: number };
+  suggestedLevelSubject?: string;
   levelRationale: string;
   difficultyAssessment?: string;
   optionalGrinding: string;
@@ -1265,7 +1266,7 @@ export const sources = [
     publisher: "GameFAQs",
     url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/79143/ice-cavern",
     accessed: "2026-10-23",
-    notes: "Excalibur II route and timing context for the cavern and approach to Dali. Its post-boss Mois visit comes after the letter was already collected, so it is not independent evidence that a missed letter can be recovered. Kept separate from the standard completion route.",
+    notes: "Original PlayStation Excalibur II route and timing context for the cavern and approach to Dali. Recommends level 4 Zidane and level 3 support characters for the Sealion fight, while noting lower levels can still win; this is challenge-route advice, not a standard-playthrough minimum. Its post-boss Mois visit comes after the letter was already collected, so it is not independent evidence that a missed letter can be recovered.",
   },
   {
     id: "kamigame-ice-cavern-boss",

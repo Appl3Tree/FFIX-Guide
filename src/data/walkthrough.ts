@@ -560,9 +560,19 @@ export const walkthroughChapters: WalkthroughChapter[] = [
       },
       {
         id: "mois-and-mognet",
-        title: "Free Mois — Lesson 2 and the letter for Gumo",
+        title: "Free Mois — Lesson 2, Mognet, and solo-boss preparation",
         summary: "At the last fork before the waterfall, the left path leads to Mois. Free him before taking the right-hand route toward the boss.",
-        sourceIds: ["gamefaqs-ice-cavern-71891", "gamefaqs-moogle-faq-23306", "jegged-ice-cavern", "rpgclassics-ice-cavern", "steam-missable-content-guide-2988011418", "gamefaqs-ice-cavern-79143", "kamigame-ice-cavern-boss"],
+        sourceIds: ["gamefaqs-ice-cavern-71891", "gamefaqs-moogle-faq-23306", "jegged-ice-cavern", "rpgclassics-ice-cavern", "steam-missable-content-guide-2988011418", "gamefaqs-ice-cavern-79143", "kamigame-ice-cavern-boss", "gamerguides-ice-cavern"],
+        preparationGuidance: {
+          suggestedLevelRange: { min: 4, max: 5 },
+          suggestedLevelSubject: "Zidane only",
+          levelRationale: "Kamigame recommends Zidane at Lv. 5 or higher, while GameFAQs' original PlayStation Excalibur II route suggests Lv. 4 Zidane and Lv. 3 support characters and says lower levels can still win. Treat Lv. 4–5 as optional Zidane comfort guidance, not a minimum or a shared-platform target.",
+          difficultyAssessment: "Zidane fights alone against Black Waltz 1 and Sealion. Black Waltz 1 can heal Sealion and may summon another if Sealion falls first; Sealion's lamp signals when its more dangerous attacks arrive.",
+          optionalGrinding: "No reviewed source establishes a required level or grinding target. Kamigame's Lv. 5+ advice is optional; the PlayStation Excalibur II route has its own short encounter and EXP plan, and says lower levels can still succeed.",
+          setupAdvice: "Save with Mois and use a Tent if needed. Equip Zidane's best available weapon and armor, heal him, and bring Potions. If following Kamigame's strategy, begin with at least half a Trance gauge; steal selected items before the one-time fight ends, prioritizing Sealion's Mythril Dagger if Zidane still needs Bandit. Defeat Black Waltz 1 first, use Fire or Slow, and heal before HP falls below 100 as Kamigame advises.",
+          confidence: "partial",
+          sourceIds: ["gamefaqs-ice-cavern-71891", "jegged-ice-cavern", "gamefaqs-ice-cavern-79143", "kamigame-ice-cavern-boss", "gamerguides-ice-cavern"],
+        },
         steps: [
           {
             id: "ice-mois-ate",
@@ -582,7 +592,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "ice-waterfall-path",
             kind: "required",
             text: "Return to the fork and take the right-hand path toward the waterfall. Before following the scene onward, make sure Zidane is equipped with your strongest available weapon and armor and has enough HP for a solo battle.",
-            detail: "The story separates Zidane from the rest of the party for the upcoming fight. Mois is the safe save point immediately beforehand. Optional Zidane guidance spans Lv. 4–5: a Japanese boss guide recommends Lv. 5+, while the PlayStation Excalibur II route targets Lv. 4 Zidane and Lv. 3 support characters and says lower levels can still win. This is not a minimum. That timer route allows at most two or three quick fights; follow its EXP plan if selected.",
+            detail: "The story separates Zidane from the rest of the party for the upcoming fight. Mois is the last safe save point; the optional level range and the separate PlayStation Excalibur II plan are summarized in the preparation panel above.",
           },
         ],
       },
