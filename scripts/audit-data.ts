@@ -5407,14 +5407,24 @@ for (const [method, slotName, itemId, pathSuffix] of evilForestGoblinLootExpecta
 }
 const daliBossPrepSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-1.village-of-dali")?.sections.find((section) => section.id === "observatory-and-black-waltz-2");
 const daliBossPrepStep = daliBossPrepSection?.steps.find((step) => step.id === "dali-observatory-boss-prep");
+const daliBossPrepGuidance = daliBossPrepSection?.preparationGuidance;
 const blackWaltz2Preparation = blackWaltz2Record?.preparationGuidance;
 if (!blackWaltz2Preparation || blackWaltz2Preparation.suggestedLevelRange?.min !== 5 || blackWaltz2Preparation.suggestedLevelRange.max !== 6 ||
   !blackWaltz2Preparation.sourceIds.includes("kamigame-dali-black-waltz-2") ||
   !blackWaltz2Preparation.levelRationale.includes("not a minimum or cap") ||
+  !daliBossPrepGuidance || daliBossPrepGuidance.suggestedLevelRange?.min !== 5 ||
+  daliBossPrepGuidance.suggestedLevelRange?.max !== 6 ||
+  !daliBossPrepGuidance.levelRationale.includes("one Japanese source") ||
+  !daliBossPrepGuidance.levelRationale.includes("optional guidance") ||
+  !daliBossPrepGuidance.optionalGrinding.includes("No reviewed route requires extra grinding") ||
+  !daliBossPrepGuidance.setupAdvice.includes("Bird Killer") ||
+  !daliBossPrepGuidance.setupAdvice.includes("Fire-weak Silk Shirts") ||
+  !["gamefaqs-dali-71891", "kamigame-dali-black-waltz-2"].every((sourceId) =>
+    daliBossPrepGuidance.sourceIds.includes(sourceId) && daliBossPrepSection?.sourceIds.includes(sourceId)) ||
   !daliBossPrepSection?.sourceIds.includes("kamigame-dali-black-waltz-2") ||
-  !daliBossPrepStep?.text.includes("Lv. 5–6 or higher") || !daliBossPrepStep.text.includes("optional advice, not a verified minimum") ||
-  !daliBossPrepStep.detail?.includes("platform/build is not identified")) {
-  errors.push("Black Waltz 2 preparation must preserve the optional 5–6+ one-source recommendation and its build/platform limits in the route and bestiary.");
+  !daliBossPrepStep?.detail?.includes("optional Lv. 5–6+ HP suggestion") ||
+  !daliBossPrepStep.detail.includes("no grinding threshold is established")) {
+  errors.push("Black Waltz 2 preparation must preserve its optional 5–6+ one-source benchmark, route tactics, and build/platform limits in the chapter and bestiary.");
 }
 const summitStationWaltzEncounter = enemyEncounters.find((encounter) => encounter.id === "encounter.summit-station.black-waltz-3-rematch");
 const summitStationWaltzRecord = enemyRecords.find((enemy) => enemy.id === "enemy.black-waltz-3-rematch");

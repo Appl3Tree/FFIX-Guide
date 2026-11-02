@@ -833,6 +833,15 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         title: "Observatory to Cargo-Ship Loading Area — Black Waltz 2",
         summary: "Control shifts to Steiner at Observatory Mountain. Recheck the nearby pickups and Morrid's coffee request, then prepare for the four-character battle that triggers after the Observatory scenes.",
         sourceIds: ["gamefaqs-dali-71891", "jegged-dali", "gamerguides-dali", "kamigame-dali-black-waltz-2", "gamefaqs-optional-route-47344", "gamerguides-ice-cavern", "cavesofnarshe-dali-enemies", "elitegrindlab-dali"],
+        preparationGuidance: {
+          suggestedLevelRange: { min: 5, max: 6 },
+          levelRationale: "Kamigame suggests party Lv. 5–6 or higher as an HP buffer for Black Waltz 2's party-wide Fira. This is one Japanese source with no identified build or platform; the reviewed route guides do not set a standard party-level target. Treat it as optional guidance, not a required minimum or cap.",
+          difficultyAssessment: "This four-character fight has unusual party targeting: Dagger is ignored while another ally is alive, but if she is left alone Black Waltz 2 can put her to Sleep and end the fight. Fira arrives as a threshold attack, and Vivi's spells can draw stronger counters.",
+          optionalGrinding: "No reviewed route requires extra grinding or gives a fixed battle count. The Lv. 5–6+ suggestion is an optional HP benchmark; if following the PlayStation Excalibur II route, keep its encounter and EXP plan instead of adding unbudgeted fights.",
+          setupAdvice: "Before leaving Observatory Mountain, equip Steiner with strong available gear and Bird Killer if learned. Use Zidane to attempt the Steepled Hat and Leather Plate steals; the listed success rates vary by source. Have Dagger heal the other three with Cure, keep the male party members healthy before Fira, and use physical attacks or Steiner's Sword Magic if Vivi's Black Magic is drawing the stronger -ara counters. Avoid Fire-weak Silk Shirts on the men if possible.",
+          confidence: "partial",
+          sourceIds: ["gamefaqs-dali-71891", "jegged-dali", "gamerguides-dali", "kamigame-dali-black-waltz-2", "gamefaqs-optional-route-47344"],
+        },
         steps: [
           {
             id: "dali-observatory-recheck",
@@ -844,8 +853,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "dali-observatory-boss-prep",
             kind: "optional",
-            text: "Before leaving Observatory Mountain, equip Steiner with your strongest available gear and enable Bird Killer if he has learned it. Keep Tents, Potions, and other older equipment until their abilities are learned. One Japanese boss guide suggests party Lv. 5–6 or higher for an HP buffer; treat that as optional advice, not a verified minimum, and do not grind to a required level.",
-            detail: "The cited level suggestion comes from one source whose platform/build is not identified. The reviewed original PlayStation route guides list Black Waltz 2 at Lv. 6 but do not establish a normal-route party-level target. No fixed grind quota is supported.",
+            text: "Before leaving Observatory Mountain, equip Steiner with strong available gear and enable Bird Killer if he has learned it. Keep Tents, Potions, and older equipment until their abilities are learned.",
+            detail: "The optional Lv. 5–6+ HP suggestion and its source/build limits are summarized in the checkpoint preparation panel; no grinding threshold is established.",
           },
           {
             id: "dali-black-waltz-2-steals",
