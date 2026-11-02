@@ -4114,6 +4114,8 @@ if (
   !linenCuirassPostCleyraCandidate.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.cleyra-recovery-shops") ||
   !["gamefaqs-shops-71891", "gamefaqs-items-71891", "gamefaqs-return-to-lindblum-71891"].every((sourceId) => linenCuirassPostCleyraCandidate.sourceIds.includes(sourceId)) ||
   !linenCuirassPostCleyraCandidate.sourceIds.includes("neoseeker-lindblum-shops") ||
+  !linenCuirassPostCleyraCandidate.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
+  !linenCuirassPostCleyraCandidate.conditions.includes("The detailed Disc II post-attack Lindblum Weapon/Armor table in Xiamut's older PlayStation FAQ also omits Linen Cuirass") ||
   !linenCuirassPostCleyraCandidate.conditions.includes("Neoseeker's indexed Lindblum article lists Linen Cuirass") ||
   !linenCuirassPostCleyraCandidate.conditions.includes("Items table lists Lindblum only before Cleyra") ||
   !linenCuirassPostCleyraCandidate.conditions.includes("window-unverified candidate") ||
@@ -6123,16 +6125,19 @@ if (
   !linenCuirassRecoveryObjective?.sourceIds.includes("ffwiki-lindblum") ||
   !linenCuirassRecoveryObjective?.sourceIds.includes("cavesofnarshe-ff9-disc-2-map") ||
   !linenCuirassRecoveryObjective?.sourceIds.includes("ffuniverse-ff9-guide") ||
+  !linenCuirassRecoveryObjective?.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
   !linenCuirassRecoverySection?.sourceIds.includes("rpgclassics-shops") ||
   !linenCuirassRecoverySection?.sourceIds.includes("ffwiki-lindblum") ||
   !linenCuirassRecoverySection?.sourceIds.includes("neoseeker-lindblum-shops") ||
   !linenCuirassRecoverySection?.sourceIds.includes("cavesofnarshe-ff9-disc-2-map") ||
   !linenCuirassRecoverySection?.sourceIds.includes("ffuniverse-ff9-guide") ||
   !linenCuirassRecoverySection?.sourceIds.includes("cour89-lindblum-shops") ||
+  !linenCuirassRecoverySection?.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
   !linenCuirassRecoveryStep?.detail?.includes("source-disputed, window-unverified candidate and buy only if it appears in the displayed stock") ||
   !linenCuirassRecoveryStep?.detail?.includes("Caves of Narshe's Disc II map also omits Linen Cuirass from its Lindblum listings while listing it for 800 Gil at Atla and Treno") ||
   !linenCuirassRecoveryStep?.detail?.includes("FFUniverse's Swedish PlayStation guide lists Linen Cuirass in its first-visit Lindblum table, then omits it from its detailed post-Brahne Disc II weapon-shop table") ||
   !linenCuirassRecoveryStep?.detail?.includes("Cour89's Japanese Lindblum table lists the 800-Gil item in Disc I but omits it from the Disc II Dragoos inventory") ||
+  !linenCuirassRecoveryStep?.detail?.includes("Xiamut's detailed Disc II post-attack Lindblum Weapon/Armor table also omits Linen Cuirass while listing Partisan") ||
   !sources.find((source) => source.id === "cavesofnarshe-ff9-disc-2-map")?.notes.includes("Disc II Lindblum listings omit the 800-Gil item while Atla and Treno list it for 800 Gil") ||
   !sources.find((source) => source.id === "rpgclassics-shops")?.notes.includes("post-attack Disc II Lindblum Dragoos table omits Linen Cuirass") ||
   !sources.find((source) => source.id === "ffwiki-lindblum")?.notes.includes("omits it from the Disc II Dragoos' Weapon Shop list") ||
@@ -6140,7 +6145,9 @@ if (
   !sources.find((source) => source.id === "neoseeker-lindblum-shops")?.notes.includes("returned 403") ||
   !sources.find((source) => source.id === "ffuniverse-ff9-guide")?.notes.includes("later post-Brahne Disc II weapon-shop table omits Linen Cuirass") ||
   !sources.find((source) => source.id === "cour89-lindblum-shops")?.notes.includes("Disc I table also lists Linen Cuirass for 800 Gil, while the Disc II table omits it") ||
+  !sources.find((source) => source.id === "gamefaqs-synthesis-xiamut-38565")?.notes.includes("detailed Disc II post-attack Lindblum Weapon/Armor table omits Linen Cuirass") ||
   !gameItems.find((item) => item.id === "game-item.linen-cuirass")?.sourceIds.includes("neoseeker-lindblum-shops") ||
+  !gameItems.find((item) => item.id === "game-item.linen-cuirass")?.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
   !linenCuirassRecoveryObjective?.sourceIds.includes("neoseeker-lindblum-shops")
 ) {
   errors.push("The post-Cleyra Linen Cuirass candidate must preserve the positive GameFAQs listing against source-table omissions, link Caves of Narshe's Atla/Treno counterexamples, and leave the Lindblum shop window unresolved.");
