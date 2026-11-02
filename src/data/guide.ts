@@ -2413,6 +2413,14 @@ export const sources = [
     notes: "Cross-release Dali area guide. Its shop section identifies a weapon shop selling equipment and says Eve staffs it on Discs I–III while Part-Time Mary staffs it on Disc IV. It confirms the Disc IV counter remains staffed, but does not list Rubber Helm or other Disc IV inventory; pair it with the PlayStation-specific item list and check displayed stock in the active release.",
   },
   {
+    id: "gamefaqs-board-dali-rubber-helm-45662104",
+    title: "Where can I find an Air Racket and Rubber Helm in Disc 4?",
+    publisher: "GameFAQs PlayStation message board",
+    url: "https://gamefaqs.gamespot.com/boards/197338-final-fantasy-ix/45662104",
+    accessed: "2026-11-02",
+    notes: "An archived PlayStation-board thread asks where to find Rubber Helm in Disc IV; two replies point to Dali. This is anecdotal positive evidence against Caves of Narshe's Disc IV 'No Shops' map entry, but the replies give no price, build, or live-menu evidence. Preserve the Dali Disc IV purchase as window-unverified.",
+  },
+  {
     id: "cour89-limited-shops",
     title: "Limited-time shop items — Final Fantasy IX complete guide",
     publisher: "Cour89",
@@ -7364,7 +7372,7 @@ const objectiveRecords: GameObjective[] = [
     id: "disc-4.return-to-gaia.dali-rubber-helm-stock",
     title: "Check Dali's Disc IV Rubber Helm sale if another copy is needed",
     category: "collection",
-    sourceIds: ["syumimania-armor-locations", "jinsoku-rubber-helm", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "cour89-dali-village", "gamefaqs-return-to-gaia-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-shops", "cavesofnarshe-ff9-disc-4-map"],
+    sourceIds: ["syumimania-armor-locations", "jinsoku-rubber-helm", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "cour89-dali-village", "gamefaqs-board-dali-rubber-helm-45662104", "gamefaqs-return-to-gaia-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-shops", "cavesofnarshe-ff9-disc-4-map"],
     chapterIds: ["disc-4.return-to-gaia"],
     profileIds: ["comprehensive", "custom"],
     verification: "partial",
