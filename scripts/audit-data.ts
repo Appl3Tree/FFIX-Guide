@@ -4130,6 +4130,12 @@ const xiamutLindblumRecoverySpecs = [
     condition: "Xiamut's post-attack Disc II Weapon/Armor table also lists Lightning Staff for 1,200 Gil",
   },
   {
+    itemId: "game-item.leather-plate",
+    pathId: "item-path.disc-2.return-to-lindblum.leather-plate-shop",
+    price: 530,
+    condition: "Xiamut's older PlayStation FAQ explicitly lists the same price in its post-attack Disc II Lindblum Weapon/Armor table",
+  },
+  {
     itemId: "game-item.stardust-rod",
     pathId: "item-path.disc-2.return-to-lindblum.zorn-thorn.stardust-rod-lindblum-shop",
     price: 750,
@@ -4147,11 +4153,11 @@ if (
       !path.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.optional-shop-stock") || !path.conditions?.includes(spec.condition) ||
       !item?.sourceIds.includes("gamefaqs-synthesis-xiamut-38565");
   }) ||
-  !sources.find((source) => source.id === "gamefaqs-synthesis-xiamut-38565")?.notes.includes("Its Disc II post-attack Lindblum Weapon/Armor table lists Ice Brand for 3,780 Gil, Chain Plate for 810, and Lightning Staff for 1,200, matching GameFAQs Shops") ||
-  !xiamutLindblumRecoveryWalkthroughStep?.detail?.includes("The same post-attack Lindblum table lists Ice Brand for 3,780 Gil, Chain Plate for 810, and Lightning Staff for 1,200, matching GameFAQs Shops") ||
+  !sources.find((source) => source.id === "gamefaqs-synthesis-xiamut-38565")?.notes.includes("Its Disc II post-attack Lindblum Weapon/Armor table lists Ice Brand for 3,780 Gil, Chain Plate for 810, Lightning Staff for 1,200, and Leather Plate for 530, matching GameFAQs Shops") ||
+  !xiamutLindblumRecoveryWalkthroughStep?.detail?.includes("The same post-attack Lindblum table lists Ice Brand for 3,780 Gil, Chain Plate for 810, Lightning Staff for 1,200, and Leather Plate for 530, matching GameFAQs Shops") ||
   !xiamutLindblumRecoveryWalkthroughStep.detail.includes("Xiamut lists Stardust Rod for 760 Gil there versus 750 in GameFAQs Shops")
 ) {
-  errors.push("Xiamut's post-attack Lindblum Ice Brand, Chain Plate, Lightning Staff, and Stardust Rod cross-checks must remain linked to their window-unverified catalog paths and walkthrough checkpoint.");
+  errors.push("Xiamut's post-attack Lindblum Ice Brand, Chain Plate, Lightning Staff, Leather Plate, and Stardust Rod cross-checks must remain linked to their window-unverified catalog paths and walkthrough checkpoint.");
 }
 const xiamutDragonGateExpectedPrices: Array<[string, number]> = [
   ["game-item.ice-brand", 3780],
@@ -4191,8 +4197,10 @@ if (
   xiamutDragonGatePaths.length !== 21 || new Set(xiamutDragonGatePaths.map((path) => path.itemId)).size !== 21 ||
   xiamutDragonGateExpectedPrices.some(([itemId, price]) => {
     const path = xiamutDragonGatePathByItem.get(itemId);
+    const item = gameItems.find((candidate) => candidate.id === itemId);
     return !path || path.method !== "shop" || (path.availability !== "window-unverified" && path.availability !== "limited-window") || path.cost?.amount !== price ||
       !path.sourceIds.includes("gamefaqs-shops-71891") || !path.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
+      !item?.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
       !path.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.optional-shop-stock");
   }) ||
   !xiamutDragonGateStardust?.conditions.includes("GameFAQs Shops and Caves of Narshe's general rods reference list 750 Gil") ||
@@ -4209,7 +4217,7 @@ if (
   !xiamutDragonGateSource?.notes.includes("Its Dragon Gate table lists the same 21 product types as GameFAQs Shops") ||
   !xiamutDragonGateSource.notes.includes("Stardust Rod for 760 Gil") || !xiamutDragonGateSource.notes.includes("omits Remedy")
 ) {
-  errors.push("Xiamut's Dragon Gate crosswalk must link all 21 product paths, preserve the Stardust Rod and Mage's Hat price conflicts, and record Remedy's table omission without claiming absent live stock.");
+  errors.push("Xiamut's Dragon Gate crosswalk must link all 21 product item and path records, preserve the Stardust Rod and Mage's Hat price conflicts, and record Remedy's table omission without claiming absent live stock.");
 }
 const needleForkDisc2LindblumRecovery = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.cleyra-recovery.needle-fork");
 const needleForkIpsenRecovery = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.ipsens-castle.cleyra-recovery.needle-fork-mogshop");
