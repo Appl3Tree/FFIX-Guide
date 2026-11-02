@@ -10933,6 +10933,8 @@ const linkedLimitedShopSpecs = [
   { pathId: "item-path.disc-1.burmecia.headgear-atla-mogshop", itemId: "game-item.headgear", chapterId: "disc-1.burmecia", method: "mogshop", shopId: "burmecia.atla-mogshop", price: 330, objectiveId: "disc-1.burmecia.atla-mogshop-stock", stepId: "burmecia-atla-vault-mognet" },
   { pathId: "item-path.disc-2.treno.glass-armlet-shop", itemId: "game-item.glass-armlet", chapterId: "disc-2.treno", method: "shop", shopId: "treno.weapon-shop.disc-2", price: 250, objectiveId: "disc-2.treno.shop-stock-window", stepId: "treno-mogrich-letter" },
   { pathId: "item-path.disc-2.outer-continent.bone-wrist-black-mage-village-shop", itemId: "game-item.bone-wrist", chapterId: "disc-2.outer-continent", method: "shop", shopId: "black-mage-village.weapon-shop", price: 330, objectiveId: "disc-2.outer-continent.black-mage-village-bone-wrist-stock", stepId: "black-mage-village-shop-check", stepChapterId: "disc-2.magdalene-forest" },
+  { pathId: "item-path.disc-2.outer-continent.zorn-thorn.stardust-rod-black-mage-village-shop", itemId: "game-item.stardust-rod", chapterId: "disc-2.outer-continent", method: "shop", shopId: "black-mage-village.weapon-shop.disc-2-3", price: 750, objectiveId: "disc-2.outer-continent.black-mage-village-bone-wrist-stock", stepId: "black-mage-village-shop-check", stepChapterId: "disc-2.magdalene-forest" },
+  { pathId: "item-path.disc-2.outer-continent.zorn-thorn.mythril-armlet-black-mage-village-shop", itemId: "game-item.mythril-armlet", chapterId: "disc-2.outer-continent", method: "shop", shopId: "black-mage-village.weapon-shop.disc-2-3", price: 500, objectiveId: "disc-2.outer-continent.black-mage-village-bone-wrist-stock", stepId: "black-mage-village-shop-check", stepChapterId: "disc-2.magdalene-forest" },
   { pathId: "item-path.disc-3.lost-continent.gladius-esto-gaza-shop", itemId: "game-item.gladius", chapterId: "disc-3.lost-continent", method: "shop", shopId: "esto-gaza.weapon-shop.after-desert-palace", price: 2300, objectiveId: "disc-3.lost-continent.esto-gaza-stock", stepId: "lost-continent-esto-gaza-shop" },
 ];
 const linkedLimitedShopPaths = linkedLimitedShopSpecs.map(({ pathId }) => itemAcquisitionPaths.find((path) => path.id === pathId));
@@ -10953,6 +10955,7 @@ if (
   !blackMageVillageBoneWristObjective || blackMageVillageBoneWristObjective.category !== "collection" ||
   !blackMageVillageBoneWristObjective.chapterIds?.includes("disc-2.outer-continent") ||
   !blackMageVillageBoneWristObjective.sourceIds.includes("gamefaqs-shops-71891") ||
+  !blackMageVillageBoneWristObjective.sourceIds.includes("rpgclassics-shops") ||
   linkedLimitedShopPaths.some((path, index) => {
     const spec = linkedLimitedShopSpecs[index];
     return !path || path.itemId !== spec.itemId || path.chapterId !== spec.chapterId ||
@@ -10965,7 +10968,9 @@ if (
   !trenoGlassArmletStep?.detail?.includes("Glass Armlet at 250 Gil here") ||
   !trenoGlassArmletStep.detail.includes("DrSlice independently lists it in the Treno Armory") ||
   !trenoGlassArmletStep.detail.includes("later Treno listing") ||
-  !blackMageVillageBoneWristStep?.detail?.includes("GameFAQs lists Bone Wrist in this Weapon Shop on Discs II–III") ||
+  !blackMageVillageBoneWristStep?.detail?.includes("GameFAQs lists Bone Wrist, Stardust Rod, and Mythril Armlet in this Weapon Shop on Discs II–III") ||
+  !blackMageVillageBoneWristStep.text.includes("Stardust Rod (750 Gil in GameFAQs Shops; 760 Gil in GameFAQs Items and RPGClassics)") ||
+  !blackMageVillageBoneWristStep.detail.includes("RPGClassics also lists Stardust Rod and Mythril Armlet in its Disc II village stock") ||
   !blackMageVillageBoneWristStep.detail.includes("Alexandria remains a later seller") ||
   !estoGazaGladiusStep?.text.includes("Gladius (2,300 Gil)") ||
   !estoGazaGladiusStep.detail?.includes("post-Desert Palace Esto Gaza stock")

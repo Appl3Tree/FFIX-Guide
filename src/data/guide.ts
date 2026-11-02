@@ -5723,9 +5723,9 @@ const objectiveRecords: GameObjective[] = [
   },
   {
     id: "disc-2.outer-continent.black-mage-village-bone-wrist-stock",
-    title: "Review Black Mage Village's Disc II–III Bone Wrist stock",
+    title: "Check Black Mage Village's listed Disc II–III weapon stock before Disc IV",
     category: "collection",
-    sourceIds: ["gamefaqs-shops-71891", "gamefaqs-items-71891", "jegged-arm-gear", "cavesofnarshe-ff9-disc-2-map"],
+    sourceIds: ["gamefaqs-shops-71891", "gamefaqs-items-71891", "jegged-arm-gear", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops"],
     chapterIds: ["disc-2.outer-continent"],
     profileIds: ["comprehensive", "custom"],
     verification: "partial",
