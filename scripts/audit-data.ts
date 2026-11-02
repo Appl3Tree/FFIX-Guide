@@ -4108,6 +4108,62 @@ if (
 ) {
   errors.push("Xiamut's Disc II Partisan and Mythril Armor recovery entries must link their listed prices and locations while keeping exact later stock unverified.");
 }
+const xiamutDragonGateExpectedPrices: Array<[string, number]> = [
+  ["game-item.ice-brand", 3780],
+  ["game-item.partisan", 1600],
+  ["game-item.multina-racket", 750],
+  ["game-item.stardust-rod", 750],
+  ["game-item.mythril-armlet", 500],
+  ["game-item.thunder-gloves", 1200],
+  ["game-item.bandana", 500],
+  ["game-item.mages-hat", 1000],
+  ["game-item.mythril-helm", 1000],
+  ["game-item.chain-plate", 810],
+  ["game-item.mythril-vest", 1180],
+  ["game-item.adaman-vest", 1600],
+  ["game-item.mythril-armor", 1830],
+  ["game-item.potion", 50],
+  ["game-item.phoenix-down", 150],
+  ["game-item.antidote", 50],
+  ["game-item.eye-drops", 50],
+  ["game-item.echo-screen", 50],
+  ["game-item.soft", 100],
+  ["game-item.annoyntment", 150],
+  ["game-item.tent", 800],
+];
+const xiamutDragonGatePaths = itemAcquisitionPaths.filter((path) =>
+  path.chapterId === "disc-2.return-to-lindblum" && path.shopId === "lindblum.dragons-gate-merchant" && path.itemId !== "game-item.remedy",
+);
+const xiamutDragonGateRemedyPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.dragon-gate-remedy-shop-candidate");
+const xiamutDragonGateStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.return-to-lindblum")?.sections
+  .flatMap((section) => section.steps).find((step) => step.id === "return-lindblum-moonte-bandana");
+const xiamutDragonGateStockObjective = objectivesById.get("disc-2.return-to-lindblum.optional-shop-stock");
+const xiamutDragonGateSource = sources.find((source) => source.id === "gamefaqs-synthesis-xiamut-38565");
+const xiamutDragonGatePathByItem = new Map(xiamutDragonGatePaths.map((path) => [path.itemId, path]));
+const xiamutDragonGateStardust = xiamutDragonGatePathByItem.get("game-item.stardust-rod");
+const xiamutDragonGateMagesHat = xiamutDragonGatePathByItem.get("game-item.mages-hat");
+if (
+  xiamutDragonGatePaths.length !== 21 || new Set(xiamutDragonGatePaths.map((path) => path.itemId)).size !== 21 ||
+  xiamutDragonGateExpectedPrices.some(([itemId, price]) => {
+    const path = xiamutDragonGatePathByItem.get(itemId);
+    return !path || path.method !== "shop" || (path.availability !== "window-unverified" && path.availability !== "limited-window") || path.cost?.amount !== price ||
+      !path.sourceIds.includes("gamefaqs-shops-71891") || !path.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
+      !path.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.optional-shop-stock");
+  }) ||
+  !xiamutDragonGateStardust?.conditions.includes("Xiamut's older PlayStation Dragon Gate table lists Stardust Rod for 760 Gil, while GameFAQs Shops' Dragon Gate table lists 750 Gil") ||
+  !xiamutDragonGateMagesHat?.conditions.includes("Xiamut's older PlayStation Dragon Gate table also lists Mage's Hat for 600 Gil") ||
+  !xiamutDragonGateRemedyPath || xiamutDragonGateRemedyPath.availability !== "window-unverified" ||
+  !xiamutDragonGateRemedyPath.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
+  !xiamutDragonGateRemedyPath.conditions.includes("Xiamut's Dragon Gate table also omits Remedy") ||
+  !xiamutDragonGateStep?.detail?.includes("Xiamut's older PlayStation Dragon Gate table") ||
+  !xiamutDragonGateStep.detail.includes("Xiamut lists the same 21 products as the GameFAQs Shops gate table") ||
+  !xiamutDragonGateStep.detail.includes("GameFAQs Shops' and Xiamut's 21-product gate tables") ||
+  !xiamutDragonGateStockObjective?.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
+  !xiamutDragonGateSource?.notes.includes("Its Dragon Gate table lists the same 21 product types as GameFAQs Shops") ||
+  !xiamutDragonGateSource.notes.includes("Stardust Rod for 760 Gil") || !xiamutDragonGateSource.notes.includes("omits Remedy")
+) {
+  errors.push("Xiamut's Dragon Gate crosswalk must link all 21 product paths, preserve the Stardust Rod and Mage's Hat price conflicts, and record Remedy's table omission without claiming absent live stock.");
+}
 const needleForkDisc2LindblumRecovery = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.cleyra-recovery.needle-fork");
 const needleForkIpsenRecovery = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.ipsens-castle.cleyra-recovery.needle-fork-mogshop");
 const needleForkLindblumRecoveryStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.return-to-lindblum")?.sections.flatMap((section) => section.steps).find((step) => step.id === "return-lindblum-shop-preparation");
@@ -7777,7 +7833,7 @@ if (
     !path.sourceIds.includes("gamefaqs-shop-lists-9772") ||
     !path.sourceIds.includes("rpgclassics-shops") ||
     !path.conditions.includes("GameFAQs Shops and Caves of Narshe list 750 Gil") ||
-    !path.conditions.includes("GameFAQs Items, the older GameFAQs Shop Lists, and RPGClassics Shops list 760 Gil")
+    !path.conditions.includes("GameFAQs Items, the older GameFAQs Shop Lists, Xiamut's older PlayStation Dragon Gate table, and RPGClassics Shops list 760 Gil")
   )
 ) {
   errors.push("Stardust Rod shop paths must use the listed 750-Gil shop-table price while preserving both 760-Gil listings and their source links.");
@@ -10805,7 +10861,7 @@ if (
   !["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "rpgclassics-shops", "ffwiki-shops", "ffwiki-remedy-ix", "gamefaqs-walkthrough-9801"].every((sourceId) => returnLindblumRemedyPath.sourceIds.includes(sourceId)) ||
   !returnLindblumRemedyPath.sourceIds.every((sourceId) => returnLindblumShopObjective?.sourceIds.includes(sourceId)) ||
   !returnLindblumGateShopStep?.text.includes("optional Remedy at 300 Gil") ||
-  !returnLindblumGateShopStep.detail?.includes("GameFAQs Shops' 21-product gate table and older _ATadeo_'s post-attack gate list omit Remedy") ||
+  !returnLindblumGateShopStep.detail?.includes("GameFAQs Shops' and Xiamut's 21-product gate tables, and older _ATadeo_'s post-attack gate list, omit Remedy") ||
   !returnLindblumGateShopStep.detail?.includes("The Remedy path stays `window-unverified`")
 ) {
   errors.push("The Disc II Dragon's Gate Remedy path must retain its 300-Gil source conflict, displayed-stock caveat, evidence links, objective linkage, and window-unverified status.");

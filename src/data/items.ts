@@ -3635,7 +3635,7 @@ export const gameItems: GameItem[] = [
   { id: "game-item.rosetta-ring", name: "Rosetta Ring", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-ability-10332", "gamefaqs-chocobo-hot-cold-71891", "jegged-chocobo-mountain-cracks", "gamefaqs-stellazzio-71891", "gamefaqs-aerial-exploration-71891", "gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters", "gamefaqs-shops-71891", "rpgclassics-synthesis"], verification: "partial" },
   { id: "game-item.partisan", name: "Partisan", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.broadsword", name: "Broadsword", category: "equipment", sourceIds: [...new Set(["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-dali-71891", "gamefaqs-ipsens-castle-71891", "gamefaqs-abilities-71891", "jegged-dali", "jegged-ipsens-castle", ...prisonCageViviStealPathSources])], verification: "partial" },
-  { id: "game-item.stardust-rod", name: "Stardust Rod", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-shop-lists-9772", "gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "cavesofnarshe-ff9-rods", "rpgclassics-shops"], verification: "partial" },
+  { id: "game-item.stardust-rod", name: "Stardust Rod", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-shop-lists-9772", "gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "cavesofnarshe-ff9-rods", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.multina-racket", name: "Multina Racket", category: "equipment", sourceIds: [...southGateDisc1Sources, ...southGateDisc3Sources, "gamefaqs-equipment-33383", "gamefaqs-items-71891", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.flame-staff", name: "Flame Staff", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-equipment-33383", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.ice-staff", name: "Ice Staff", category: "equipment", sourceIds: [...iceStaffReferenceSources, "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
@@ -4560,7 +4560,7 @@ const zornThornShopRecoveryPath = (route: {
   const isFossilRooShop = route.shopId === "fossil-roo.treasure-hunter-shop";
   const isStardustRod = route.itemSlug === "stardust-rod";
   const stardustRodPriceNote = isStardustRod
-    ? " Price discrepancy: GameFAQs Shops and Caves of Narshe list 750 Gil, while GameFAQs Items, the older GameFAQs Shop Lists, and RPGClassics Shops list 760 Gil; this shop path uses the direct GameFAQs Shops-table price."
+    ? " Price discrepancy: GameFAQs Shops and Caves of Narshe list 750 Gil, while GameFAQs Items, the older GameFAQs Shop Lists, Xiamut's older PlayStation Dragon Gate table, and RPGClassics Shops list 760 Gil; this shop path uses the direct GameFAQs Shops-table price."
     : "";
   return {
     id: route.id,
@@ -7355,7 +7355,7 @@ const zidaneEndgameActionLearningEquipmentPaths: ItemAcquisitionPath[] = [
   },
 ];
 
-export const itemAcquisitionPaths: ItemAcquisitionPath[] = [
+export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...zidaneEndgameActionLearningEquipmentPaths,
   ...amarantActionLearningEquipmentPaths,
   ...freyaActionLearningEquipmentPaths,
@@ -15990,7 +15990,25 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = [
     walkthroughObjectiveIds: ["advanced.excalibur-ii.acquire"],
     sourceIds: ["gamefaqs-items-71891", "gamefaqs-memoria-71891", "rpgclassics-excalibur"],
   },
-];
+] as ItemAcquisitionPath[]).map((path) => {
+  const isDiscIIDragonGatePath =
+    path.chapterId === "disc-2.return-to-lindblum" && path.shopId === "lindblum.dragons-gate-merchant";
+  if (!isDiscIIDragonGatePath) return path;
+
+  const xiamutNote = path.itemId === "game-item.stardust-rod"
+    ? "Xiamut's older PlayStation Dragon Gate table lists Stardust Rod for 760 Gil, while GameFAQs Shops' Dragon Gate table lists 750 Gil. Retain the route's GameFAQs Shops-specific 750-Gil price and check the displayed price."
+    : path.itemId === "game-item.mages-hat"
+      ? "Xiamut's older PlayStation Dragon Gate table also lists Mage's Hat for 600 Gil, matching the separate GameFAQs Dragoos Disc II row; this conflicts with GameFAQs Shops' 1,000-Gil Dragon Gate row. Check the displayed merchant price."
+      : path.itemId === "game-item.remedy"
+        ? "Xiamut's Dragon Gate table also omits Remedy; this is another table omission, not proof of absent live stock."
+        : undefined;
+
+  return {
+    ...path,
+    ...(xiamutNote ? { conditions: `${path.conditions ?? ""} ${xiamutNote}`.trim() } : {}),
+    sourceIds: [...new Set([...path.sourceIds, "gamefaqs-synthesis-xiamut-38565"])],
+  };
+});
 
 type ItemInventoryTargetDraft = Omit<ItemInventoryTarget, "basis">;
 
