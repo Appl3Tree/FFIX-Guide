@@ -111,6 +111,7 @@ a { color: inherit; }
 .sync-dialog-actions .primary-button:disabled { cursor: not-allowed; opacity: .45; }
 .search-wrap { position: relative; }
 .searchbox { width: min(245px, 27vw); height: 33px; display: flex; align-items: center; gap: 8px; padding: 0 9px; color: #777f7d; border: 1px solid #e0dfd8; border-radius: 4px; background: #fbfaf6; }
+.searchbox:focus-within { outline: 3px solid #a17f3d; outline-offset: 3px; }
 .searchbox input { min-width: 0; flex: 1; color: var(--ink); border: 0; outline: none; background: transparent; font-size: 11px; }
 .searchbox input::placeholder { color: #9a9e99; }
 .searchbox kbd { padding: 2px 4px; color: #6f716d; border: 1px solid #e2e0d7; border-radius: 3px; font: 9px var(--mono); }
