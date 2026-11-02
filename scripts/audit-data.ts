@@ -9205,6 +9205,45 @@ if (
 ) {
   errors.push("Disc III must inventory all 27 PAL [Mst2] Mist Continent areas and preserve the hostile Garuda/Friendly Garuda distinction, source links, and recoverable Friendly Creature checklists.");
 }
+const disc4MistAreaNames = [
+  "Gunitas Basin", "Melda Plains", "Nolrich Heights", "Byan Heights", "Lindblum Plateau", "Eunorus Plains", "Tuhandra Shores", "Lachenta Wetlands", "Nomarania Beach", "King Ed Plains", "Metalark Shores", "Makiki Beach", "Derek Beach", "Lanshake Island", "Suma Archipelago", "Deadly Cape", "Edgecry Coast", "Togull Beach", "Eleanor Coast", "Popos Heights", "Daines-horse Basin", "Vube Desert", "Eesistern Coast", "Bentini Heights", "Bohden Heights", "Zamo Basin", "Alexandria Plateau",
+];
+const disc4MistPools = disc4MistAreaNames.map((area) => enemyEncounters.find((encounter) => encounter.id === `encounter.mist-continent-disc-4.${area.toLowerCase().replaceAll(" ", "-")}`));
+const disc4MistRoster = (area: string) => disc4MistPools.find((encounter) => encounter?.id.endsWith(`.${area.toLowerCase().replaceAll(" ", "-")}`))?.formation.map((entry) => entry.enemyId).sort().join(",");
+const disc4MistBroadPool = enemyEncounters.find((encounter) => encounter.id === "encounter.return-to-gaia.mist-continent-world-map");
+const disc4MistAreaHostileIds = [...new Set(disc4MistPools.flatMap((encounter) => encounter?.formation.filter((entry) => !entry.enemyId.startsWith("enemy.friendly-")).map((entry) => entry.enemyId) ?? []))].sort();
+const disc4MistBroadIds = disc4MistBroadPool?.formation.map((entry) => entry.enemyId).sort() ?? [];
+if (
+  disc4MistPools.length !== 27
+  || disc4MistPools.some((encounter) => !encounter
+    || encounter.kind !== "random-pool"
+    || encounter.chapterId !== "disc-4.return-to-gaia"
+    || !encounter.sourceIds.includes("gamefaqs-monster-list-20490")
+    || !encounter.notes.some((note) => note.includes("[Mst3]") && note.includes("one battle formation") && note.includes("quantities"))
+    || encounter.formation.some((entry) => entry.quantity !== null))
+  || disc4MistPools.some((encounter) => encounter?.formation.some((entry) => !enemyRecords.find((enemy) => enemy.id === entry.enemyId)?.encounterIds.includes(encounter.id)))
+  || disc4MistRoster("Gunitas Basin") !== "enemy.dracozombie,enemy.friendly-mu,enemy.goblin,enemy.malboro-pandemonium,enemy.mistodon-b,enemy.mu,enemy.python,enemy.worm-hydra,enemy.zombie"
+  || disc4MistRoster("Tuhandra Shores") !== "enemy.friendly-ladybird,enemy.gigan-octopus,enemy.hedgehog-pie,enemy.ladybird,enemy.malboro-pandemonium,enemy.mistodon-b,enemy.serpion,enemy.vice,enemy.whale-zombie"
+  || disc4MistRoster("Popos Heights") !== "enemy.friendly-garuda,enemy.garuda,enemy.grand-dragon"
+  || disc4MistRoster("Vube Desert") !== "enemy.friendly-nymph,enemy.lizard-man,enemy.malboro-pandemonium,enemy.mistodon-b,enemy.nymph,enemy.sand-scorpion,enemy.skeleton"
+  || disc4MistRoster("Bentini Heights") !== "enemy.carve-spider,enemy.dracozombie,enemy.friendly-ghost,enemy.ghost,enemy.mandragora,enemy.trick-sparrow"
+  || disc4MistRoster("Zamo Basin") !== "enemy.abomination,enemy.adamantoise,enemy.clipper,enemy.dracozombie,enemy.hedgehog-pie,enemy.malboro-pandemonium,enemy.mistodon-b,enemy.serpion,enemy.worm-hydra,enemy.zombie"
+  || disc4MistAreaHostileIds.length !== 32
+  || disc4MistAreaHostileIds.filter((enemyId) => !disc4MistBroadIds.includes(enemyId)).join(",") !== "enemy.abomination,enemy.nymph,enemy.zombie"
+  || disc4MistBroadIds.some((enemyId) => !disc4MistAreaHostileIds.includes(enemyId))
+  || !disc4MistBroadPool
+  || disc4MistBroadIds.length !== 29
+  || !disc4MistBroadPool.sourceIds.includes("gamefaqs-enemy-list-71891")
+  || !disc4MistBroadPool.sourceIds.includes("gamefaqs-monster-list-20490")
+  || !disc4MistBroadPool.notes.some((note) => note.includes("28 hostile Mist Continent identities") && note.includes("Garuda") && note.includes("29 unique identities"))
+  || !disc4MistBroadPool.notes.some((note) => note.includes("Abomination") && note.includes("Nymph") && note.includes("Zombie") && note.includes("32 hostile identities"))
+  || !disc4FriendlyStep?.detail.includes("[Mst3]")
+  || !disc4FriendlyStep.detail.includes("27 named Mist Continent areas")
+  || !sources.find((source) => source.id === "gamefaqs-monster-list-20490")?.notes.includes("[Mst3]")
+  || !enemyCatalogCoverage.note.includes("27 named area pools each for Disc III [Mst2] and Disc IV [Mst3]")
+) {
+  errors.push("Disc IV must inventory all 27 PAL [Mst3] Mist Continent areas with terrain-scoped identity pools, reciprocal enemy links, and its recoverable Friendly Creature route.");
+}
 const highSeasGimmeCatPool = enemyEncounters.find((encounter) => encounter.id === "encounter.on-the-high-seas.gimme-cat-island-grass");
 const disc4GimmeCatPool = enemyEncounters.find((encounter) => encounter.id === "encounter.return-to-gaia.sacrobless-gimme-cat");
 const gimmeCat = enemyRecords.find((enemy) => enemy.id === "enemy.gimme-cat");

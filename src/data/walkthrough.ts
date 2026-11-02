@@ -6343,7 +6343,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "gaia-return-friendly-creature-recheck",
             kind: "optional",
             text: "If an earlier Friendly Creature exchange remains unfinished, use the Disc IV Mist Continent routes to look again for Friendly Mu, Ghost, Ladybird, Yeti, Nymph, and Garuda. Give each its requested item if the exchange is still pending.",
-            detail: "The PAL Monster List's [Mst3] table retains all six friendly forms on Disc IV. They are separate non-hostile quest appearances, not additional combat versions; the route may recover an unclaimed exchange without repeating a completed reward.",
+            detail: "The PAL Monster List's [Mst3] table lists all six Friendly Creature forms on Disc IV and gives terrain-specific encounters for 27 named Mist Continent areas. The guide records an identity union for each area without source quantities or rates. Friendly forms are separate non-hostile quest appearances; this route can recover an unclaimed exchange without repeating a completed reward.",
             objectiveIds: [
               "disc-1.ice-cavern.mu-friendly-monster",
               "disc-2.journey-to-treno.friendly-ghost",

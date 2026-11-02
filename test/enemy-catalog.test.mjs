@@ -134,6 +134,62 @@ test("Disc III Mist Continent records all 27 Mst2 areas and separates ordinary G
   assert.ok(sources.find((entry) => entry.id === "rpgclassics-bestiary-c-g")?.notes.includes("6,583 HP"));
 });
 
+test("Disc IV Mist Continent records all 27 Mst3 areas and keeps hostile and Friendly Creature forms distinct", () => {
+  const areaNames = [
+    "Gunitas Basin", "Melda Plains", "Nolrich Heights", "Byan Heights", "Lindblum Plateau", "Eunorus Plains", "Tuhandra Shores", "Lachenta Wetlands", "Nomarania Beach", "King Ed Plains", "Metalark Shores", "Makiki Beach", "Derek Beach", "Lanshake Island", "Suma Archipelago", "Deadly Cape", "Edgecry Coast", "Togull Beach", "Eleanor Coast", "Popos Heights", "Daines-horse Basin", "Vube Desert", "Eesistern Coast", "Bentini Heights", "Bohden Heights", "Zamo Basin", "Alexandria Plateau",
+  ];
+  const pools = areaNames.map((area) => enemyEncounters.find((encounter) => encounter.id === `encounter.mist-continent-disc-4.${area.toLowerCase().replaceAll(" ", "-")}`));
+  const rosterFor = (area) => pools.find((pool) => pool?.id.endsWith(`.${area.toLowerCase().replaceAll(" ", "-")}`))?.formation.map((entry) => entry.enemyId).sort();
+  const broadMistPool = enemyEncounters.find((entry) => entry.id === "encounter.return-to-gaia.mist-continent-world-map");
+  const areaHostileIds = [...new Set(pools.flatMap((pool) => pool?.formation.filter((entry) => !entry.enemyId.startsWith("enemy.friendly-")).map((entry) => entry.enemyId) ?? []))].sort();
+  const broadMistIds = broadMistPool?.formation.map((entry) => entry.enemyId).sort() ?? [];
+  const friendlyStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-4.return-to-gaia")?.sections.find((section) => section.id === "gaia-return-world-map-sidequests")?.steps.find((step) => step.id === "gaia-return-friendly-creature-recheck");
+  const friendlyObjectiveByEnemy = {
+    "enemy.friendly-mu": "disc-1.ice-cavern.mu-friendly-monster",
+    "enemy.friendly-ghost": "disc-2.journey-to-treno.friendly-ghost",
+    "enemy.friendly-ladybird": "disc-2.outer-continent.friendly-ladybug",
+    "enemy.friendly-yeti": "disc-2.conde-petie-mountain-path.friendly-yeti",
+    "enemy.friendly-nymph": "disc-2.journey-to-iifa-tree.nymph",
+    "enemy.friendly-garuda": "disc-3.aerial-exploration.garuda",
+  };
+
+  assert.equal(pools.length, 27);
+  for (const pool of pools) {
+    assert.ok(pool, "each PAL [Mst3] area should have a Disc IV encounter record");
+    assert.equal(pool.kind, "random-pool");
+    assert.equal(pool.chapterId, "disc-4.return-to-gaia");
+    assert.ok(pool.sourceIds.includes("gamefaqs-monster-list-20490"));
+    assert.ok(pool.notes.some((note) => note.includes("[Mst3]") && note.includes("one battle formation") && note.includes("quantities")));
+    assert.ok(pool.formation.every((entry) => entry.quantity === null));
+    for (const member of pool.formation) {
+      assert.ok(enemyRecords.find((enemy) => enemy.id === member.enemyId)?.encounterIds.includes(pool.id), `${member.enemyId} lacks reciprocal link to ${pool.id}`);
+      if (friendlyObjectiveByEnemy[member.enemyId]) {
+        assert.ok(pool.objectiveIds.includes(friendlyObjectiveByEnemy[member.enemyId]), `${member.enemyId} lacks its recovery objective in ${pool.id}`);
+      }
+    }
+  }
+
+  assert.deepEqual(rosterFor("Gunitas Basin"), ["enemy.dracozombie", "enemy.friendly-mu", "enemy.goblin", "enemy.malboro-pandemonium", "enemy.mistodon-b", "enemy.mu", "enemy.python", "enemy.worm-hydra", "enemy.zombie"]);
+  assert.deepEqual(rosterFor("Tuhandra Shores"), ["enemy.friendly-ladybird", "enemy.gigan-octopus", "enemy.hedgehog-pie", "enemy.ladybird", "enemy.malboro-pandemonium", "enemy.mistodon-b", "enemy.serpion", "enemy.vice", "enemy.whale-zombie"]);
+  assert.deepEqual(rosterFor("Popos Heights"), ["enemy.friendly-garuda", "enemy.garuda", "enemy.grand-dragon"]);
+  assert.deepEqual(rosterFor("Vube Desert"), ["enemy.friendly-nymph", "enemy.lizard-man", "enemy.malboro-pandemonium", "enemy.mistodon-b", "enemy.nymph", "enemy.sand-scorpion", "enemy.skeleton"]);
+  assert.deepEqual(rosterFor("Bentini Heights"), ["enemy.carve-spider", "enemy.dracozombie", "enemy.friendly-ghost", "enemy.ghost", "enemy.mandragora", "enemy.trick-sparrow"]);
+  assert.deepEqual(rosterFor("Zamo Basin"), ["enemy.abomination", "enemy.adamantoise", "enemy.clipper", "enemy.dracozombie", "enemy.hedgehog-pie", "enemy.malboro-pandemonium", "enemy.mistodon-b", "enemy.serpion", "enemy.worm-hydra", "enemy.zombie"]);
+  assert.equal(areaHostileIds.length, 32);
+  assert.deepEqual(areaHostileIds.filter((enemyId) => !broadMistIds.includes(enemyId)), ["enemy.abomination", "enemy.nymph", "enemy.zombie"]);
+  assert.ok(broadMistIds.every((enemyId) => areaHostileIds.includes(enemyId)));
+  assert.equal(broadMistIds.length, 29);
+  assert.ok(broadMistPool?.sourceIds.includes("gamefaqs-enemy-list-71891") && broadMistPool.sourceIds.includes("gamefaqs-monster-list-20490"));
+  assert.ok(broadMistPool?.notes.some((note) => note.includes("28 hostile Mist Continent identities") && note.includes("Garuda") && note.includes("29 unique identities")));
+  assert.ok(broadMistPool?.notes.some((note) => note.includes("Abomination") && note.includes("Nymph") && note.includes("Zombie") && note.includes("32 hostile identities")));
+  assert.ok(pools.find((pool) => pool?.id.endsWith(".zamo-basin"))?.notes.some((note) => note.includes("Dracozomibe") && note.includes("established profile name")));
+  assert.ok(["King Ed Plains", "Derek Beach", "Deadly Cape"].every((area) => pools.find((pool) => pool?.id.endsWith(`.${area.toLowerCase().replaceAll(" ", "-")}`))?.notes.some((note) => note.includes("sunset grass"))));
+  assert.ok(friendlyStep?.detail.includes("[Mst3]") && friendlyStep.detail.includes("27 named Mist Continent areas"));
+  assert.ok(Object.values(friendlyObjectiveByEnemy).every((id) => friendlyStep?.objectiveIds.includes(id)));
+  assert.ok(sources.find((entry) => entry.id === "gamefaqs-monster-list-20490")?.notes.includes("[Mst3]"));
+  assert.ok(enemyCatalogCoverage.note.includes("27 named area pools each for Disc III [Mst2] and Disc IV [Mst3]"));
+});
+
 test("Disc IV's new enemy profiles keep source-backed stats and the distinct Mistodon version", () => {
   const expected = [
     ["enemy.bandersnatch", 14, 899, 464, 2, "rpgclassics-bestiary-a-c"],
