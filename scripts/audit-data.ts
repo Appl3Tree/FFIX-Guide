@@ -4048,7 +4048,7 @@ const cleyraLindblumRecoveryExpectations = [
   ["mages-hat", 600], ["mythril-helm", 1000], ["phoenix-down", 150], ["potion", 50],
   ["eye-drops", 50], ["annoyntment", 150],
 ] as const;
-const cleyraRecoveryTableSourceIds = ["cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops"] as const;
+const cleyraRecoveryTableSourceIds = ["cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565"] as const;
 if (
   !cleyraRecoveryObjective || cleyraRecoveryObjective.chapterIds[0] !== "disc-2.return-to-lindblum" ||
   !cleyraRecoveryObjective.sourceIds.includes("gamefaqs-return-to-lindblum-71891") ||
@@ -4066,7 +4066,7 @@ if (
       !cleyraRecoveryTableSourceIds.every((sourceId) => path.sourceIds.includes(sourceId)) ||
       !path.conditions?.includes("Caves of Narshe's Disc II map and RPGClassics' PlayStation shop tables also list this product in the post-attack Lindblum stock") ||
       !path.conditions?.includes(priceCrossCheck) ||
-      !path.conditions?.includes("These are published table listings, not direct menu checks") ||
+      !path.conditions?.includes("this is table evidence, not a direct menu check") ||
       (slug === "partisan" && (
         !path.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
         !path.conditions?.includes("Xiamut's older PlayStation FAQ explicitly labels the Dragoos' Lindblum Weapon/Armor Shop as Disc II, after attack")
@@ -4079,10 +4079,34 @@ if (
   }) ||
   cleyraRecoveryTableSourceIds.some((sourceId) => !cleyraRecoveryObjective.sourceIds.includes(sourceId)) ||
   !cleyraRecoveryWalkthroughStep?.detail?.includes("Caves of Narshe's Disc II map and RPGClassics' PlayStation shop tables also list all 13 items in the post-attack Lindblum stock") ||
+  !cleyraRecoveryWalkthroughStep?.detail?.includes("Across its Disc II Lindblum item and weapon/armor tables, Xiamut also lists all 13 Cleyra recovery item types at prices matching GameFAQs") ||
+  !cleyraRecoveryWalkthroughStep?.detail?.includes("It separately lists Mythril Armor for 1,830 Gil at post-attack Lindblum and Dragon Gate") ||
   !sources.find((source) => source.id === "cavesofnarshe-ff9-disc-2-map")?.notes.includes("Its Disc II post-attack Lindblum tables also list all 13 Cleyra recovery products") ||
-  !sources.find((source) => source.id === "rpgclassics-shops")?.notes.includes("Its paired post-attack Lindblum Dragoos and Alice's Item Shop tables list all 13 item types used as Cleyra recovery routes")
+  !sources.find((source) => source.id === "rpgclassics-shops")?.notes.includes("Its paired post-attack Lindblum Dragoos and Alice's Item Shop tables list all 13 item types used as Cleyra recovery routes") ||
+  !sources.find((source) => source.id === "gamefaqs-synthesis-xiamut-38565")?.notes.includes("lists all 13 Cleyra recovery item types at prices matching GameFAQs")
 ) {
-  errors.push("All 13 post-Cleyra Lindblum item-type recoveries must retain GameFAQs, Caves of Narshe, and RPGClassics table evidence, source-linked item records, exact prices, PS route scope, unresolved live/release stock behavior, and the walkthrough checkpoint.");
+  errors.push("All 13 post-Cleyra Lindblum item-type recoveries must retain GameFAQs, Caves of Narshe, RPGClassics, and Xiamut table evidence, source-linked item records, exact prices, PS route scope, unresolved live/release stock behavior, and the walkthrough checkpoint.");
+}
+const xiamutPartisanDragonGatePath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.zorn-thorn.partisan-dragon-gate-shop");
+const xiamutMythrilArmorLindblumPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.zorn-thorn.mythril-armor-lindblum-shop");
+const xiamutMythrilArmorDragonGatePath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.zorn-thorn.mythril-armor-dragon-gate-shop");
+if (
+  !xiamutPartisanDragonGatePath || xiamutPartisanDragonGatePath.availability !== "window-unverified" || xiamutPartisanDragonGatePath.cost?.amount !== 1600 ||
+  !xiamutPartisanDragonGatePath.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
+  !xiamutPartisanDragonGatePath.conditions.includes("Xiamut's Dragon Gate table also lists Partisan for 1,600 Gil") ||
+  !xiamutPartisanDragonGatePath.walkthroughObjectiveIds?.includes(cleyraRecoveryCheckpointId) ||
+  !xiamutMythrilArmorLindblumPath || xiamutMythrilArmorLindblumPath.availability !== "window-unverified" || xiamutMythrilArmorLindblumPath.cost?.amount !== 1830 ||
+  !xiamutMythrilArmorLindblumPath.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
+  !xiamutMythrilArmorLindblumPath.conditions.includes("Xiamut's Disc II post-attack Lindblum Weapon/Armor table lists Mythril Armor for 1,830 Gil") ||
+  !xiamutMythrilArmorLindblumPath.walkthroughObjectiveIds?.includes(cleyraRecoveryCheckpointId) ||
+  !xiamutMythrilArmorDragonGatePath || xiamutMythrilArmorDragonGatePath.availability !== "window-unverified" || xiamutMythrilArmorDragonGatePath.cost?.amount !== 1830 ||
+  !xiamutMythrilArmorDragonGatePath.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
+  !xiamutMythrilArmorDragonGatePath.conditions.includes("Xiamut's Dragon Gate table lists Mythril Armor for 1,830 Gil") ||
+  !xiamutMythrilArmorDragonGatePath.walkthroughObjectiveIds?.includes(cleyraRecoveryCheckpointId) ||
+  !gameItems.find((item) => item.id === "game-item.mythril-armor")?.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
+  !sources.find((source) => source.id === "gamefaqs-synthesis-xiamut-38565")?.notes.includes("The Lindblum Weapon/Armor table also lists Mythril Armor for 1,830 Gil, and its Dragon Gate table lists the same item and price")
+) {
+  errors.push("Xiamut's Disc II Partisan and Mythril Armor recovery entries must link their listed prices and locations while keeping exact later stock unverified.");
 }
 const needleForkDisc2LindblumRecovery = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.cleyra-recovery.needle-fork");
 const needleForkIpsenRecovery = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.ipsens-castle.cleyra-recovery.needle-fork-mogshop");
