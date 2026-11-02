@@ -3481,7 +3481,7 @@ export const gameItems: GameItem[] = [
   { id: "game-item.air-racket", name: "Air Racket", category: "equipment", sourceIds: airRacketReferenceSources, verification: "partial" },
   { id: "game-item.wrist", name: "Wrist", category: "equipment", sourceIds: wristReferenceSources, verification: "partial" },
   { id: "game-item.cotton-robe", name: "Cotton Robe", category: "equipment", sourceIds: [...cottonRobeSynthesisSources, "gamefaqs-equipment-33383", "gamefaqs-item-ability-10332", "gamefaqs-synthesis-perfect-60379"], verification: "partial" },
-  { id: "game-item.mythril-fork", name: "Mythril Fork", category: "equipment", sourceIds: mythrilForkReferenceSources, verification: "partial" },
+  { id: "game-item.mythril-fork", name: "Mythril Fork", category: "equipment", sourceIds: [...mythrilForkReferenceSources, "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.steepled-hat", name: "Steepled Hat", category: "equipment", sourceIds: [...new Set([...steepledHatSources, ...blackWaltz2StealSources])], verification: "partial" },
   { id: "game-item.silver-gloves", name: "Silver Gloves", category: "equipment", sourceIds: [...silverGlovesReferenceSources, "strategywiki-summit-station", "ffdic-escutcheon", "rapla-ff9-armor", "drslice-summit-station-shop"], verification: "partial" },
   { id: "game-item.iron-helm", name: "Iron Helm", category: "equipment", sourceIds: [...new Set([...ironHelmReferenceSources, ...daliUndergroundSources, ...plantBrainIronHelmStealSources, "strategywiki-summit-station", "ffdic-iron-helm", "rapla-ff9-armor"]), "drslice-summit-station-shop"], verification: "partial" },
@@ -3505,7 +3505,7 @@ export const gameItems: GameItem[] = [
   { id: "game-item.mythril-sword", name: "Mythril Sword", category: "equipment", sourceIds: [...burmeciaSources, "gamefaqs-item-locations-54996", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-on-the-high-seas-71891", "gamefaqs-missables-71891", "gamefaqs-missables-21725", "gamefaqs-perfect-game-41181", "jegged-blue-narciss"], verification: "partial" },
   { id: "game-item.ice-brand", name: "Ice Brand", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-cleyra-71891", "jegged-cleyra", "gamerguides-cleyra", "elitegrindlab-cleyra", "gamefaqs-return-to-alexandria-71891", "gamefaqs-return-to-lindblum-71891", "gamefaqs-journey-to-outer-continent-71891", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.adaman-vest", name: "Adaman Vest", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-alexandria-71891", "gamefaqs-journey-to-outer-continent-71891", "gamefaqs-conde-petie-mountain-path-71891", "gamefaqs-outer-continent-71891", "gamefaqs-madain-sari-71891", "rpgclassics-armor", "rpgclassics-shops", "gamefaqs-abilities-71891", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
-  { id: "game-item.oak-staff", name: "Oak Staff", category: "equipment", sourceIds: ["gamefaqs-equipment-33383", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-alexandria-71891", "gamefaqs-iifa-tree-71891", "gamefaqs-ipsens-castle-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-on-the-high-seas-71891", "gamefaqs-abilities-71891", "jegged-chocographs", "rpgclassics-weapons", "rpgclassics-shops", "rpgclassics-abilities"], verification: "partial" },
+  { id: "game-item.oak-staff", name: "Oak Staff", category: "equipment", sourceIds: ["gamefaqs-equipment-33383", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-alexandria-71891", "gamefaqs-iifa-tree-71891", "gamefaqs-ipsens-castle-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-on-the-high-seas-71891", "gamefaqs-abilities-71891", "jegged-chocographs", "rpgclassics-weapons", "rpgclassics-shops", "rpgclassics-abilities", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.mythril-armor", name: "Mythril Armor", category: "equipment", sourceIds: [...grandArmorSources, "gamefaqs-shops-71891", "gamefaqs-return-to-gaia-71891", "gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "rpgclassics-armor", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.grand-armor", name: "Grand Armor", category: "equipment", sourceIds: grandArmorSources, verification: "partial" },
   { id: "game-item.bandana", name: "Bandana", category: "equipment", sourceIds: [...finalStockSources, "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-cleyra-71891", "gamefaqs-return-to-lindblum-71891", "gamefaqs-journey-to-outer-continent-71891", "jegged-fossil-roo", "gamerguides-fossil-roo", "rpgclassics-fossil-roo", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
@@ -3519,7 +3519,7 @@ export const gameItems: GameItem[] = [
   { id: "game-item.magician-cloak", name: "Magician Cloak", category: "equipment", sourceIds: ["gamefaqs-iifa-tree-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565", "ffwiki-magician-cloak"], verification: "partial" },
   { id: "game-item.mage-staff", name: "Mage Staff", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "gamefaqs-ipsens-castle-71891", "jegged-ipsens-castle", "rpgclassics-shops"], verification: "partial" },
   { id: "game-item.mythril-claws", name: "Mythril Claws", category: "equipment", sourceIds: [...finalStockSources, "gamefaqs-ipsens-castle-71891", "rpgclassics-bestiary-t-z"], verification: "partial" },
-  { id: "game-item.poison-knuckles", name: "Poison Knuckles", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-shop-lists-9772", "gamefaqs-equipment-33383", "gamefaqs-abilities-71891", "gamefaqs-return-to-madain-sari-71891", "jegged-return-to-madain-sari", "rpgclassics-bounty-hunters", "rpgclassics-weapons", "rpgclassics-shops", "ffwiki-shops", "elitegrindlab-madain-sari-eidolon-wall", "icksmehl-shops-disc-3", "icksmehl-shops-disc-4"], verification: "partial" },
+  { id: "game-item.poison-knuckles", name: "Poison Knuckles", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-shop-lists-9772", "gamefaqs-equipment-33383", "gamefaqs-abilities-71891", "gamefaqs-return-to-madain-sari-71891", "jegged-return-to-madain-sari", "rpgclassics-bounty-hunters", "rpgclassics-weapons", "rpgclassics-shops", "ffwiki-shops", "elitegrindlab-madain-sari-eidolon-wall", "icksmehl-shops-disc-3", "icksmehl-shops-disc-4", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.trident", name: "Trident", category: "equipment", sourceIds: [...finalStockSources, "gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "jegged-abilities-dragon"], verification: "partial" },
   { id: "game-item.green-beret", name: "Green Beret", category: "equipment", sourceIds: finalStockSources, verification: "partial" },
   { id: "game-item.gold-armor", name: "Gold Armor", category: "equipment", sourceIds: finalStockSources, verification: "partial" },
@@ -3554,7 +3554,7 @@ export const gameItems: GameItem[] = [
   { id: "game-item.fork", name: "Fork", category: "equipment", sourceIds: [...forkReferenceSources, ...disc4ShopSources], verification: "partial" },
   { id: "game-item.bistro-fork", name: "Bistro Fork", category: "equipment", sourceIds: [...disc4ShopSources, "gamefaqs-frog-catching-71891", "game8-frog-catching"], verification: "partial" },
   { id: "game-item.rising-sun", name: "Rising Sun", category: "equipment", sourceIds: ["gamefaqs-equipment-33383", ...disc4ShopSources, ...oeilvertSources, "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "drslice-daguerreo-armory"], verification: "partial" },
-  { id: "game-item.magic-armlet", name: "Magic Armlet", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-armor", ...disc4ShopSources], verification: "partial" },
+  { id: "game-item.magic-armlet", name: "Magic Armlet", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-armor", ...disc4ShopSources, "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.fairy-earrings", name: "Fairy Earrings", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-shop-lists-9772", "rpgclassics-addons", "rpgclassics-synthesis", ...fossilRooSources], verification: "partial" },
   { id: "game-item.angel-earrings", name: "Angel Earrings", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-abilities-71891", "gamefaqs-trouble-on-home-front-71891", "gamefaqs-portal-to-another-world-71891", "jegged-trouble-on-home-front", "jegged-bran-bal", "jegged-add-ons", "jegged-synthesis", "gamerguides-four-shrines-terra", "rpgclassics-addons", "rpgclassics-abilities", "rpgclassics-bran-bal", "rpgclassics-synthesis", "elitegrindlab-synthesis"], verification: "partial" },
   { id: "game-item.egoists-armlet", name: "Egoist's Armlet", category: "equipment", sourceIds: [...disc4ShopSources, "gamefaqs-the-aftermath-71891", "jegged-the-aftermath", "gamerguides-the-aftermath", "flactem-disc-3-lindblum", "drslice-daguerreo-armory"], verification: "partial" },
@@ -3562,7 +3562,7 @@ export const gameItems: GameItem[] = [
   { id: "game-item.power-wrist", name: "Power Wrist", category: "equipment", sourceIds: disc4ShopSources, verification: "partial" },
   { id: "game-item.defense-gloves", name: "Defense Gloves", category: "equipment", sourceIds: [...disc4ShopSources, "drslice-daguerreo-armory"], verification: "partial" },
   { id: "game-item.aegis-gloves", name: "Aegis Gloves", category: "equipment", sourceIds: disc4ShopSources, verification: "partial" },
-  { id: "game-item.lamias-tiara", name: "Lamia's Tiara", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-armor", "rpgclassics-addons", "rpgclassics-synthesis", ...fossilRooSources, ...disc4ShopSources, "drslice-daguerreo-armory"], verification: "partial" },
+  { id: "game-item.lamias-tiara", name: "Lamia's Tiara", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-armor", "rpgclassics-addons", "rpgclassics-synthesis", ...fossilRooSources, ...disc4ShopSources, "drslice-daguerreo-armory", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.survival-vest", name: "Survival Vest", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-armor", ...fossilRooSources, "gamefaqs-madain-sari-71891", "elitegrindlab-madain-sari", "gamefaqs-return-to-alexandria-71891"], verification: "partial" },
   { id: "game-item.golden-hairpin", name: "Golden Hairpin", category: "equipment", sourceIds: ["gamefaqs-equipment-33383", ...disc4ShopSources, ...mountGulugSources, "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "drslice-daguerreo-armory"], verification: "partial" },
   { id: "game-item.coronet", name: "Coronet", category: "equipment", sourceIds: [...disc4ShopSources, "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-shops", "ffwiki-shops", "ffonline-ipsens-castle", "icksmehl-shops-disc-3", "icksmehl-shops-disc-4", "drslice-daguerreo-armory", "gamefaqs-moogle-faq-23306"], verification: "partial" },
@@ -16029,8 +16029,9 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
 ] as ItemAcquisitionPath[]).map((path) => {
   const isDiscIIDragonGatePath =
     path.chapterId === "disc-2.return-to-lindblum" && path.shopId === "lindblum.dragons-gate-merchant";
-  const isCondePetieShopPath = path.chapterId === "disc-2.outer-continent" &&
-    (path.shopId === "conde-petie.weapon-shop" || path.shopId === "conde-petie.item-shop");
+  const isCondePetieWeaponShopPath = path.chapterId === "disc-2.outer-continent" && path.shopId === "conde-petie.weapon-shop";
+  const isCondePetieItemShopPath = path.chapterId === "disc-2.outer-continent" && path.shopId === "conde-petie.item-shop";
+  const isCondePetieShopPath = isCondePetieWeaponShopPath || isCondePetieItemShopPath;
   if (!isDiscIIDragonGatePath && !isCondePetieShopPath) return path;
 
   const xiamutNote = path.itemId === "game-item.stardust-rod"
@@ -16050,14 +16051,16 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
       : path.itemId === "game-item.magician-cloak"
         ? " At Conde Petie, GameFAQs Shops, RPGClassics Shops, and the Caves of Narshe Disc II map list 1,850 Gil, while Xiamut lists 2,000 Gil."
         : "";
-  const condePetieSharedNote = isCondePetieShopPath
-    ? " Xiamut's older PlayStation FAQ lists 28 weapon/armor rows for Conde Petie, while GameFAQs Shops, RPGClassics Shops, and Caves of Narshe list 14; its additional rows are not independently corroborated as stock. Check the displayed menu in the active release."
-    : "";
+  const condePetieInventoryNote = isCondePetieWeaponShopPath
+    ? " This item is among the 14 Conde Petie weapon/armor products listed by GameFAQs Shops, RPGClassics Shops, and Caves of Narshe. Xiamut's older PlayStation FAQ lists 14 additional equipment rows that those tables do not corroborate. Check displayed weapon/armor stock in the active release."
+    : isCondePetieItemShopPath
+      ? " Xiamut's separate Conde Petie Item Shop table lists this among Wendy's eight supplies; the 14 additional rows in its Weapon/Armor table concern equipment, not supply stock. Check displayed item stock in the active release."
+      : "";
 
   return {
     ...path,
-    ...(xiamutNote || condePetiePriceNote || condePetieSharedNote
-      ? { conditions: `${path.conditions ?? ""}${xiamutNote ? ` ${xiamutNote}` : ""}${condePetiePriceNote}${condePetieSharedNote}`.trim() }
+    ...(xiamutNote || condePetiePriceNote || condePetieInventoryNote
+      ? { conditions: `${path.conditions ?? ""}${xiamutNote ? ` ${xiamutNote}` : ""}${condePetiePriceNote}${condePetieInventoryNote}`.trim() }
       : {}),
     ...(isCondePetieShopPath
       ? { walkthroughObjectiveIds: [...new Set([...(path.walkthroughObjectiveIds ?? []), "disc-2.outer-continent.conde-petie-shop-stock"])] }

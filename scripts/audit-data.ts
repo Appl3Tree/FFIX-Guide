@@ -7922,8 +7922,15 @@ if (condePetieShopPaths.length !== 22 || condePetieShopPathItems.size !== expect
     (condePetieNewShopItemIds.has(path.itemId) && path.availability !== "window-unverified") ||
     path.cost?.amount !== expectedCondePetieShopPrices.get(path.itemId) ||
     !path.walkthroughObjectiveIds?.includes(condePetieShopObjectiveId) ||
+    !gameItems.find((item) => item.id === path.itemId)?.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
     condePetieShopItemSources.some((sourceId) => !path.sourceIds.includes(sourceId)))) {
-  errors.push(`Conde Petie must map all 14 listed equipment products and eight supplies to sourced shop paths, keeping the twelve new routes window-unverified; found ${condePetieShopPaths.length}.`);
+  errors.push(`Conde Petie must map all 14 listed equipment products and eight supplies to sourced shop and item records, keeping the twelve new routes window-unverified; found ${condePetieShopPaths.length}.`);
+}
+const condePetieEquipmentPaths = condePetieShopPaths.filter((path) => path.shopId === "conde-petie.weapon-shop");
+const condePetieSupplyPaths = condePetieShopPaths.filter((path) => path.shopId === "conde-petie.item-shop");
+if (condePetieEquipmentPaths.some((path) => !path.conditions?.includes("This item is among the 14 Conde Petie weapon/armor products")) ||
+  condePetieSupplyPaths.some((path) => !path.conditions?.includes("Xiamut's separate Conde Petie Item Shop table lists this among Wendy's eight supplies"))) {
+  errors.push("Conde Petie path notes must distinguish the shared 14 equipment products, Xiamut's additional uncorroborated equipment rows, and its separate eight-supply table.");
 }
 if (!condePetieShopObjective || condePetieShopObjective.verification !== "partial" ||
   condePetieShopItemSources.some((sourceId) => !condePetieShopObjective.sourceIds.includes(sourceId)) ||
