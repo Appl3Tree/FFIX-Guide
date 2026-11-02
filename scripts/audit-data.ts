@@ -10693,6 +10693,25 @@ if (
 ) {
   errors.push("The five Disc II Lindblum and Dragon's Gate shop paths must link exact prices to the departure stock review, preserving the city lockout and separating Bandana's purchase from its chest pickup.");
 }
+const returnLindblumRemedyPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.dragon-gate-remedy-shop-candidate");
+if (
+  !returnLindblumRemedyPath ||
+  returnLindblumRemedyPath.itemId !== "game-item.remedy" ||
+  returnLindblumRemedyPath.chapterId !== "disc-2.return-to-lindblum" ||
+  returnLindblumRemedyPath.method !== "shop" ||
+  returnLindblumRemedyPath.availability !== "window-unverified" ||
+  returnLindblumRemedyPath.shopId !== "lindblum.dragons-gate-merchant" ||
+  returnLindblumRemedyPath.shopName !== "Dragon's Gate Merchant (Disc II; Remedy table conflict)" ||
+  returnLindblumRemedyPath.cost?.amount !== 300 ||
+  !returnLindblumRemedyPath.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.optional-shop-stock") ||
+  !["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "rpgclassics-shops", "ffwiki-shops", "ffwiki-remedy-ix", "gamefaqs-walkthrough-9801"].every((sourceId) => returnLindblumRemedyPath.sourceIds.includes(sourceId)) ||
+  !returnLindblumRemedyPath.sourceIds.every((sourceId) => returnLindblumShopObjective?.sourceIds.includes(sourceId)) ||
+  !returnLindblumGateShopStep?.text.includes("optional Remedy at 300 Gil") ||
+  !returnLindblumGateShopStep.detail?.includes("GameFAQs Shops' 21-product gate table and older _ATadeo_'s post-attack gate list omit Remedy") ||
+  !returnLindblumGateShopStep.detail?.includes("The Remedy path stays `window-unverified`")
+) {
+  errors.push("The Disc II Dragon's Gate Remedy path must retain its 300-Gil source conflict, displayed-stock caveat, evidence links, objective linkage, and window-unverified status.");
+}
 const linkedLimitedShopSpecs = [
   { pathId: "item-path.disc-1.burmecia.magus-hat-atla-shop", itemId: "game-item.magus-hat", chapterId: "disc-1.burmecia", method: "mogshop", shopId: "burmecia.atla-mogshop", price: 400, objectiveId: "disc-1.burmecia.atla-mogshop-stock", stepId: "burmecia-atla-vault-mognet" },
   { pathId: "item-path.disc-1.burmecia.headgear-atla-mogshop", itemId: "game-item.headgear", chapterId: "disc-1.burmecia", method: "mogshop", shopId: "burmecia.atla-mogshop", price: 330, objectiveId: "disc-1.burmecia.atla-mogshop-stock", stepId: "burmecia-atla-vault-mognet" },
