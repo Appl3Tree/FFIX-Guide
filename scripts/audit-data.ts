@@ -9914,7 +9914,16 @@ const ipsensSupplyRouteMismatch = ipsensSupplyStock.some(([slug, expectedPrice])
     || !item.sourceIds.includes("elitegrindlab-ipsens-castle")
     || (slug === "magic-tag" && (!item.sourceIds.includes("ffwiki-magic-tag") || !disc3Path.sourceIds.includes("icksmehl-shops-disc-3") || !disc3Path.sourceIds.includes("ffwiki-magic-tag") || !disc4Path.sourceIds.includes("icksmehl-shops-disc-3") || !disc4Path.sourceIds.includes("ffwiki-magic-tag")))
   ) return true;
-  if (slug === "remedy") return !disc3Path.conditions.includes("Disc III Ipsen table lists Remedy (Allheilmittel) for 300 Gil") || !disc4Path.conditions.includes("omits Allheilmittel (Remedy)") || !disc4Path.conditions.includes("remains unverified");
+  if (slug === "remedy") return !disc3Path.conditions.includes("Disc III Ipsen table list Remedy (Allheilmittel) for 300 Gil")
+    || !disc3Path.conditions.includes("general Ipsen tables in Final Fantasy Wiki and the PlayStation Moogle FAQ")
+    || !disc3Path.sourceIds.includes("ffwiki-shops")
+    || !disc3Path.sourceIds.includes("gamefaqs-moogle-faq-23306")
+    || !disc4Path.conditions.includes("none dates that listing to Disc IV")
+    || !disc4Path.conditions.includes("omits Allheilmittel (Remedy)")
+    || !disc4Path.conditions.includes("remains unverified")
+    || !disc4Path.sourceIds.includes("ffwiki-shops")
+    || !disc4Path.sourceIds.includes("gamefaqs-moogle-faq-23306")
+    || !item.sourceIds.includes("gamefaqs-moogle-faq-23306");
   if (slug === "magic-tag") return !disc3Path.conditions.includes("Disc III Ipsen table lists Talisman for 150 Gil") || !disc3Path.conditions.includes("Magic Tag for 100 Gil") || !disc4Path.conditions.includes("Disc III and Disc IV Ipsen inventory tables") || !disc4Path.conditions.includes("Talisman for 150 Gil") || !disc4Path.conditions.includes("Magic Tag for 100 Gil");
   if (ipsensDisc3OmittedSupplySlugs.has(slug)) return !disc3Path.conditions.includes("Disc III Ipsen table omits this product") || !disc3Path.conditions.includes("does not prove the item is unavailable in game");
   if (ipsensDisc3ListedSupplySlugs.has(slug)) return !disc3Path.conditions.includes("Disc III Ipsen table includes its corresponding German-language row at that price");
@@ -9928,6 +9937,11 @@ const ipsensKumoolSection = walkthroughChapters
   .find((chapter) => chapter.areaId === "disc-3.ipsens-castle")
   ?.sections.find((section) => section.id === "ipsens-entrance-and-kumool");
 const ipsensKumoolShopStep = ipsensKumoolSection?.steps.find((step) => step.id === "ipsens-kumool-mognet-shop");
+const ipsensMognetReturnObjective = objectivesById.get("disc-4.return-to-gaia.mognet-letter-24");
+const ipsensMognetReturnSection = walkthroughChapters
+  .find((chapter) => chapter.areaId === "disc-4.return-to-gaia")
+  ?.sections.find((section) => section.id === "gaia-return-mognet-central");
+const ipsensMognetReturnStep = ipsensMognetReturnSection?.steps.find((step) => step.id === "gaia-return-mognet-letter-24");
 const ffwikiMagicTagSource = sources.find((source) => source.id === "ffwiki-magic-tag");
 if (
   ipsensEquipmentStock.length + ipsensSupplyStock.length !== 34
@@ -9939,10 +9953,19 @@ if (
   || !icksmehlIpsenDisc3Source.notes.includes("omits Coronet and Kains Armreif")
   || !sources.find((source) => source.id === "gamefaqs-moogle-faq-23306")?.notes.includes("general Mogshop list names Kumool's Ipsen shop and enumerates 21 equipment products but omits Coronet")
   || !sources.find((source) => source.id === "gamefaqs-moogle-faq-23306")?.notes.includes("lists Coronet for 4,400 Gil at Moorock's Bran Bal shop")
+  || !sources.find((source) => source.id === "gamefaqs-moogle-faq-23306")?.notes.includes("general Kumool inventory also lists Remedy for 300 Gil, but does not date that stock to Disc IV")
+  || !sources.find((source) => source.id === "ffwiki-shops")?.notes.includes("indexed general Ipsen Mogshop table also lists Remedy for 300 Gil without a disc label")
   || !ipsensKumoolObjective?.sourceIds.includes("gamefaqs-moogle-faq-23306")
   || !ipsensKumoolSection?.sourceIds.includes("gamefaqs-moogle-faq-23306")
+  || !ipsensKumoolSection?.sourceIds.includes("ffwiki-shops")
   || !ipsensKumoolShopStep?.detail.includes("Moogle FAQ gives a general Kumool inventory of 21 products but also omits Coronet")
   || !ipsensKumoolShopStep.detail.includes("Moorock's Bran Bal shop for 4,400 Gil")
+  || !ipsensKumoolShopStep.detail.includes("general Ipsen tables in Final Fantasy Wiki and the PlayStation Moogle FAQ list Remedy for 300 Gil")
+  || !ipsensMognetReturnObjective?.sourceIds.includes("gamefaqs-moogle-faq-23306")
+  || !ipsensMognetReturnSection?.sourceIds.includes("gamefaqs-moogle-faq-23306")
+  || !ipsensMognetReturnSection?.sourceIds.includes("ffwiki-shops")
+  || !ipsensMognetReturnStep?.detail.includes("undated general Ipsen tables in Final Fantasy Wiki and the PlayStation Moogle FAQ list Remedy for 300 Gil")
+  || !ipsensMognetReturnStep.detail.includes("do not resolve whether Remedy remains in stock after the Mognet return")
   || !icksmehlIpsenSource?.notes.includes("21 equipment products")
   || !icksmehlIpsenSource.notes.includes("Kains Armreif")
   || !icksmehlIpsenSource.notes.includes("Disc III Ipsen table omits the Kains Armreif/N-Kai row")
