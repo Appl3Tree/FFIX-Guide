@@ -7,7 +7,7 @@ import { walkthroughChapters } from "../src/data/walkthrough.ts";
 const objectiveId = "disc-4.return-to-gaia.island-blue-magic";
 const sourceId = "gamefaqs-enemy-list-71891";
 const rosters = {
-  "encounter.return-to-gaia.mist-continent-world-map": ["enemy.adamantoise", "enemy.axe-beak", "enemy.bandersnatch", "enemy.bomb", "enemy.carve-spider", "enemy.clipper", "enemy.dracozombie", "enemy.ghost", "enemy.gigan-octopus", "enemy.goblin", "enemy.grand-dragon", "enemy.hedgehog-pie", "enemy.ironite", "enemy.ladybird", "enemy.lizard-man", "enemy.malboro-pandemonium", "enemy.mandragora", "enemy.mistodon-b", "enemy.mu", "enemy.python", "enemy.sand-scorpion", "enemy.serpion", "enemy.skeleton", "enemy.trick-sparrow", "enemy.worm-hydra", "enemy.vice", "enemy.whale-zombie", "enemy.yeti"],
+  "encounter.return-to-gaia.mist-continent-world-map": ["enemy.adamantoise", "enemy.axe-beak", "enemy.bandersnatch", "enemy.bomb", "enemy.carve-spider", "enemy.clipper", "enemy.dracozombie", "enemy.ghost", "enemy.garuda", "enemy.gigan-octopus", "enemy.goblin", "enemy.grand-dragon", "enemy.hedgehog-pie", "enemy.ironite", "enemy.ladybird", "enemy.lizard-man", "enemy.malboro-pandemonium", "enemy.mandragora", "enemy.mistodon-b", "enemy.mu", "enemy.python", "enemy.sand-scorpion", "enemy.serpion", "enemy.skeleton", "enemy.trick-sparrow", "enemy.worm-hydra", "enemy.vice", "enemy.whale-zombie", "enemy.yeti"],
   "encounter.return-to-gaia.outer-continent-world-map": ["enemy.blazer-beetle", "enemy.cactuar", "enemy.dracozombie", "enemy.gigan-octopus", "enemy.goblin-mage", "enemy.grand-dragon", "enemy.griffin", "enemy.hecteyes", "enemy.land-worm", "enemy.malboro-pandemonium", "enemy.mistodon-b", "enemy.ogre", "enemy.troll", "enemy.whale-zombie"],
   "encounter.return-to-gaia.lost-continent-world-map": ["enemy.dracozombie", "enemy.feather-circle", "enemy.gigan-octopus", "enemy.hecteyes", "enemy.malboro-pandemonium", "enemy.mistodon-b", "enemy.vepal-green", "enemy.whale-zombie"],
   "encounter.return-to-gaia.forgotten-continent-world-map": ["enemy.adamantoise", "enemy.armstrong", "enemy.cactuar", "enemy.dracozombie", "enemy.gigan-octopus", "enemy.gimme-cat", "enemy.grand-dragon", "enemy.hecteyes", "enemy.jabberwock", "enemy.malboro-pandemonium", "enemy.mistodon-b", "enemy.worm-hydra"],
@@ -31,6 +31,68 @@ test("Disc IV continent rosters match the source-listed member sets", () => {
       assert.ok(enemyRecords.find((enemy) => enemy.id === enemyId)?.encounterIds.includes(encounterId), `${enemyId} lacks reciprocal link to ${encounterId}`);
     }
   }
+});
+
+test("Disc III Mist Continent records all 27 Mst2 areas and separates ordinary Garuda from the friendly quest form", () => {
+  const areaNames = [
+    "Gunitas Basin", "Melda Plains", "Nolrich Heights", "Byan Heights", "Lindblum Plateau", "Eunorus Plains", "Tuhandra Shores", "Lachenta Wetlands", "Nomarania Beach", "King Ed Plains", "Metalark Shores", "Makiki Beach", "Derek Beach", "Lanshake Island", "Suma Archipelago", "Deadly Cape", "Edgecry Coast", "Togull Beach", "Eleanor Coast", "Popos Heights", "Daines-horse Basin", "Vube Desert", "Eesistern Coast", "Bentini Heights", "Bohden Heights", "Zamo Basin", "Alexandria Plateau",
+  ];
+  const pools = areaNames.map((area) => enemyEncounters.find((encounter) => encounter.id === `encounter.mist-continent-disc-3.${area.toLowerCase().replaceAll(" ", "-")}`));
+  const popos = pools.find((encounter) => encounter?.id.endsWith(".popos-heights"));
+  const gunitas = pools.find((encounter) => encounter?.id.endsWith(".gunitas-basin"));
+  const ordinary = enemyRecords.find((enemy) => enemy.id === "enemy.garuda");
+  const friendly = enemyRecords.find((enemy) => enemy.id === "enemy.friendly-garuda");
+  const aerial = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.aerial-exploration");
+  const recheckStep = aerial?.sections.find((section) => section.id === "aerial-grotto-and-ponds")?.steps.find((step) => step.id === "aerial-friendly-creature-recheck");
+  const returnToGaia = walkthroughChapters.find((chapter) => chapter.areaId === "disc-4.return-to-gaia");
+  const disc4Friendly = enemyEncounters.find((encounter) => encounter.id === "encounter.return-to-gaia.mist-continent-friendly-creatures");
+  const disc4Step = returnToGaia?.sections.find((section) => section.id === "gaia-return-world-map-sidequests")?.steps.find((step) => step.id === "gaia-return-friendly-creature-recheck");
+  const friendlyObjectives = [
+    "disc-1.ice-cavern.mu-friendly-monster",
+    "disc-2.journey-to-treno.friendly-ghost",
+    "disc-2.outer-continent.friendly-ladybug",
+    "disc-2.conde-petie-mountain-path.friendly-yeti",
+    "disc-2.journey-to-iifa-tree.nymph",
+    "disc-3.aerial-exploration.garuda",
+  ];
+
+  assert.equal(pools.length, 27);
+  for (const pool of pools) {
+    assert.ok(pool, "each PAL [Mst2] area should have a Disc III encounter record");
+    assert.equal(pool.kind, "random-pool");
+    assert.equal(pool.chapterId, "disc-3.aerial-exploration");
+    assert.ok(pool.sourceIds.includes("gamefaqs-monster-list-20490"));
+    assert.ok(pool.notes.some((note) => note.includes("[Mst2]") && note.includes("not a single battle formation") && note.includes("rates")));
+    assert.ok(pool.formation.every((entry) => entry.quantity === null));
+    for (const member of pool.formation) {
+      assert.ok(enemyRecords.find((enemy) => enemy.id === member.enemyId)?.encounterIds.includes(pool.id), `${member.enemyId} lacks reciprocal link to ${pool.id}`);
+    }
+  }
+
+  assert.deepEqual(gunitas?.formation.map((entry) => entry.enemyId).sort(), ["enemy.friendly-mu", "enemy.goblin", "enemy.python"].sort());
+  assert.deepEqual(popos?.formation.map((entry) => entry.enemyId).sort(), ["enemy.friendly-garuda", "enemy.garuda", "enemy.grand-dragon"].sort());
+  assert.equal(ordinary?.kind, "ordinary");
+  assert.equal(ordinary?.stats.find((entry) => entry.field === "HP")?.value, 3521);
+  assert.ok(ordinary?.blueMagic.some((entry) => entry.name === "White Wind" && entry.command === "Eat"));
+  assert.ok(ordinary?.encounterIds.includes(popos?.id ?? ""));
+  assert.equal(friendly?.kind, "friendly");
+  assert.equal(friendly?.stats.find((entry) => entry.field === "HP")?.value, 6583);
+  assert.equal(friendly?.stats.find((entry) => entry.field === "HP")?.verification, "single-source");
+  assert.ok(friendly?.routeObjectiveIds.includes("disc-3.aerial-exploration.garuda"));
+  assert.ok(recheckStep?.text.includes("Mu") && recheckStep.text.includes("Eunorus"));
+  assert.ok(friendlyObjectives.slice(0, 5).every((id) => recheckStep?.objectiveIds.includes(id)));
+  assert.deepEqual(disc4Friendly?.formation.map((entry) => entry.enemyId).sort(), [
+    "enemy.friendly-garuda", "enemy.friendly-ghost", "enemy.friendly-ladybird", "enemy.friendly-mu", "enemy.friendly-nymph", "enemy.friendly-yeti",
+  ].sort());
+  assert.ok(disc4Friendly?.sourceIds.includes("gamefaqs-monster-list-20490"));
+  assert.ok(friendlyObjectives.every((id) => disc4Step?.objectiveIds.includes(id)));
+  for (const id of friendlyObjectives) {
+    const objective = objectives.find((entry) => entry.id === id);
+    assert.ok(objective?.chapterIds.includes("disc-3.aerial-exploration"), `${id} should remain available in the Disc III review checkpoint`);
+    assert.ok(objective?.chapterIds.includes("disc-4.return-to-gaia"), `${id} should remain available in the Disc IV review checkpoint`);
+  }
+  assert.ok(sources.find((entry) => entry.id === "gamefaqs-monster-list-20490")?.notes.includes("[Mst2]"));
+  assert.ok(sources.find((entry) => entry.id === "rpgclassics-bestiary-c-g")?.notes.includes("6,583 HP"));
 });
 
 test("Disc IV's new enemy profiles keep source-backed stats and the distinct Mistodon version", () => {

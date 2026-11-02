@@ -9098,7 +9098,7 @@ if (
   errors.push("Madain Sari's Banyano Shores record must link the confirmed Blazer Beetle location, source evidence, partial roster limitation, and walkthrough context.");
 }
 const disc4WorldMapRosters: Record<string, string[]> = {
-  "encounter.return-to-gaia.mist-continent-world-map": ["enemy.adamantoise", "enemy.axe-beak", "enemy.bandersnatch", "enemy.bomb", "enemy.carve-spider", "enemy.clipper", "enemy.dracozombie", "enemy.ghost", "enemy.gigan-octopus", "enemy.goblin", "enemy.grand-dragon", "enemy.hedgehog-pie", "enemy.ironite", "enemy.ladybird", "enemy.lizard-man", "enemy.malboro-pandemonium", "enemy.mandragora", "enemy.mistodon-b", "enemy.mu", "enemy.python", "enemy.sand-scorpion", "enemy.serpion", "enemy.skeleton", "enemy.trick-sparrow", "enemy.worm-hydra", "enemy.vice", "enemy.whale-zombie", "enemy.yeti"],
+  "encounter.return-to-gaia.mist-continent-world-map": ["enemy.adamantoise", "enemy.axe-beak", "enemy.bandersnatch", "enemy.bomb", "enemy.carve-spider", "enemy.clipper", "enemy.dracozombie", "enemy.ghost", "enemy.garuda", "enemy.gigan-octopus", "enemy.goblin", "enemy.grand-dragon", "enemy.hedgehog-pie", "enemy.ironite", "enemy.ladybird", "enemy.lizard-man", "enemy.malboro-pandemonium", "enemy.mandragora", "enemy.mistodon-b", "enemy.mu", "enemy.python", "enemy.sand-scorpion", "enemy.serpion", "enemy.skeleton", "enemy.trick-sparrow", "enemy.worm-hydra", "enemy.vice", "enemy.whale-zombie", "enemy.yeti"],
   "encounter.return-to-gaia.outer-continent-world-map": ["enemy.blazer-beetle", "enemy.cactuar", "enemy.dracozombie", "enemy.gigan-octopus", "enemy.goblin-mage", "enemy.grand-dragon", "enemy.griffin", "enemy.hecteyes", "enemy.land-worm", "enemy.malboro-pandemonium", "enemy.mistodon-b", "enemy.ogre", "enemy.troll", "enemy.whale-zombie"],
   "encounter.return-to-gaia.lost-continent-world-map": ["enemy.dracozombie", "enemy.feather-circle", "enemy.gigan-octopus", "enemy.hecteyes", "enemy.malboro-pandemonium", "enemy.mistodon-b", "enemy.vepal-green", "enemy.whale-zombie"],
   "encounter.return-to-gaia.forgotten-continent-world-map": ["enemy.adamantoise", "enemy.armstrong", "enemy.cactuar", "enemy.dracozombie", "enemy.gigan-octopus", "enemy.gimme-cat", "enemy.grand-dragon", "enemy.hecteyes", "enemy.jabberwock", "enemy.malboro-pandemonium", "enemy.mistodon-b", "enemy.worm-hydra"],
@@ -9131,6 +9131,52 @@ if (
   || !["rpgclassics-bestiary-a-c", "rpgclassics-bestiary-c-g", "rpgclassics-kraken-bestiary", "rpgclassics-bestiary-t-z"].every((sourceId) => returnToGaiaWorldMap?.sourceIds.includes(sourceId) && objectivesById.get("disc-4.return-to-gaia.island-blue-magic")?.sourceIds.includes(sourceId) && sources.some((source) => source.id === sourceId))
 ) {
   errors.push("Disc IV must preserve all four source-listed continent rosters, link every enemy profile reciprocally, and connect them to the Blue Magic checklist with explicit location limits.");
+}
+const disc3MistAreaNames = [
+  "Gunitas Basin", "Melda Plains", "Nolrich Heights", "Byan Heights", "Lindblum Plateau", "Eunorus Plains", "Tuhandra Shores", "Lachenta Wetlands", "Nomarania Beach", "King Ed Plains", "Metalark Shores", "Makiki Beach", "Derek Beach", "Lanshake Island", "Suma Archipelago", "Deadly Cape", "Edgecry Coast", "Togull Beach", "Eleanor Coast", "Popos Heights", "Daines-horse Basin", "Vube Desert", "Eesistern Coast", "Bentini Heights", "Bohden Heights", "Zamo Basin", "Alexandria Plateau",
+];
+const disc3MistPools = disc3MistAreaNames.map((area) => enemyEncounters.find((encounter) => encounter.id === `encounter.mist-continent-disc-3.${area.toLowerCase().replaceAll(" ", "-")}`));
+const disc3PoposPool = disc3MistPools.find((encounter) => encounter?.id.endsWith(".popos-heights"));
+const disc3GunitasPool = disc3MistPools.find((encounter) => encounter?.id.endsWith(".gunitas-basin"));
+const disc3FriendlyStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.aerial-exploration")?.sections.find((section) => section.id === "aerial-grotto-and-ponds")?.steps.find((step) => step.id === "aerial-friendly-creature-recheck");
+const disc4FriendlyPool = enemyEncounters.find((encounter) => encounter.id === "encounter.return-to-gaia.mist-continent-friendly-creatures");
+const disc4FriendlyStep = returnToGaiaWorldMap?.steps.find((step) => step.id === "gaia-return-friendly-creature-recheck");
+const ordinaryGaruda = enemyRecords.find((enemy) => enemy.id === "enemy.garuda");
+const friendlyGaruda = enemyRecords.find((enemy) => enemy.id === "enemy.friendly-garuda");
+if (
+  disc3MistPools.length !== 27
+  || disc3MistPools.some((encounter) => !encounter
+    || encounter.kind !== "random-pool"
+    || encounter.chapterId !== "disc-3.aerial-exploration"
+    || !encounter.sourceIds.includes("gamefaqs-monster-list-20490")
+    || !encounter.notes.some((note) => note.includes("[Mst2]") && note.includes("not a single battle formation") && note.includes("rates"))
+    || encounter.formation.some((entry) => entry.quantity !== null))
+  || disc3MistPools.some((encounter) => encounter?.formation.some((entry) => !enemyRecords.find((enemy) => enemy.id === entry.enemyId)?.encounterIds.includes(encounter.id)))
+  || disc3GunitasPool?.formation.map((entry) => entry.enemyId).sort().join(",") !== "enemy.friendly-mu,enemy.goblin,enemy.python"
+  || disc3PoposPool?.formation.map((entry) => entry.enemyId).sort().join(",") !== "enemy.friendly-garuda,enemy.garuda,enemy.grand-dragon"
+  || !disc3FriendlyStep?.objectiveIds?.includes("disc-1.ice-cavern.mu-friendly-monster")
+  || !disc3FriendlyStep.objectiveIds?.includes("disc-2.outer-continent.friendly-ladybug")
+  || !disc3FriendlyStep.text.includes("Mu")
+  || !disc3FriendlyStep.text.includes("Eunorus")
+  || !disc4FriendlyPool
+  || disc4FriendlyPool.chapterId !== "disc-4.return-to-gaia"
+  || disc4FriendlyPool.formation.map((entry) => entry.enemyId).sort().join(",") !== "enemy.friendly-garuda,enemy.friendly-ghost,enemy.friendly-ladybird,enemy.friendly-mu,enemy.friendly-nymph,enemy.friendly-yeti"
+  || !disc4FriendlyPool.sourceIds.includes("gamefaqs-monster-list-20490")
+  || !disc4FriendlyStep?.objectiveIds?.includes("disc-3.aerial-exploration.garuda")
+  || !disc4FriendlyStep.text.includes("Friendly Mu")
+  || !ordinaryGaruda
+  || ordinaryGaruda.kind === "friendly"
+  || !ordinaryGaruda.stats.some((claim) => claim.field === "HP" && claim.value === 3521 && claim.verification === "cross-checked")
+  || !ordinaryGaruda.blueMagic.some((skill) => skill.name === "White Wind" && skill.command === "Eat")
+  || !ordinaryGaruda.encounterIds.includes(disc3PoposPool?.id ?? "")
+  || !friendlyGaruda
+  || friendlyGaruda.kind !== "friendly"
+  || !friendlyGaruda.stats.some((claim) => claim.field === "HP" && claim.value === 6583 && claim.verification === "single-source" && claim.sourceIds.includes("rpgclassics-bestiary-c-g"))
+  || !friendlyGaruda.routeObjectiveIds.includes("disc-3.aerial-exploration.garuda")
+  || !sources.find((source) => source.id === "gamefaqs-monster-list-20490")?.notes.includes("[Mst2]")
+  || !sources.find((source) => source.id === "rpgclassics-bestiary-c-g")?.notes.includes("6,583 HP")
+) {
+  errors.push("Disc III must inventory all 27 PAL [Mst2] Mist Continent areas and preserve the hostile Garuda/Friendly Garuda distinction, source links, and recoverable Friendly Creature checklists.");
 }
 const highSeasGimmeCatPool = enemyEncounters.find((encounter) => encounter.id === "encounter.on-the-high-seas.gimme-cat-island-grass");
 const disc4GimmeCatPool = enemyEncounters.find((encounter) => encounter.id === "encounter.return-to-gaia.sacrobless-gimme-cat");

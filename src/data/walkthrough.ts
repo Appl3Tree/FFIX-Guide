@@ -5332,7 +5332,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "aerial-grotto-and-ponds",
         title: "Gizamaluke's Grotto and the four Qu's Marsh ponds",
         summary: "Finish any optional Kupo Nut exchange and friendly-creature handoff, then catch frogs only to the milestone you want.",
-        sourceIds: ["gamefaqs-aerial-exploration-71891", "gamefaqs-kupo-nuts-71891", "gamefaqs-frog-catching-71891", "jegged-friendly-monsters"],
+        sourceIds: ["gamefaqs-aerial-exploration-71891", "gamefaqs-kupo-nuts-71891", "gamefaqs-frog-catching-71891", "gamefaqs-monster-list-20490", "gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters", "rpgclassics-bestiary-c-g"],
         steps: [
           {
             id: "aerial-moguta-kupo-nut",
@@ -5343,9 +5343,22 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "aerial-friendly-garuda",
             kind: "optional",
-            text: "Climb the vine near Moguta to Popos Heights and look for Friendly Garuda in the forest. Give it a Lapis Lazuli; it rewards 40 AP and a Diamond.",
-            detail: "Keep the Diamond for Friendly Yan on Vile Island. Avoid wandering across the exposed plains, where Grand Dragons can appear. A Gimme Cat encounter is not part of this quest and must not receive the Diamond.",
+            text: "Climb the vine near Moguta to Popos Heights and find Friendly Garuda in the forest. Give it a Lapis Lazuli; it rewards 40 AP and a Diamond. The ordinary Garuda in the same forest is a separate battle and can teach Quina White Wind with Eat.",
+            detail: "Keep the Diamond for Friendly Yan on Vile Island. The nearby mountain encounter is Grand Dragon, a different high-level enemy. A Gimme Cat encounter is not part of this quest and must not receive the Diamond.",
             objectiveIds: ["disc-3.aerial-exploration.garuda"],
+          },
+          {
+            id: "aerial-friendly-creature-recheck",
+            kind: "optional",
+            text: "If any earlier Friendly Creature exchange is still pending, revisit its Disc III location: Mu around Gunitas/Melda/Nolrich/Byan, Ladybird around Eunorus/Tuhandra/Nomarania, Yeti around Eleanor/Daines-horse, Nymph around Vube/Eesistern, or Ghost around Bentini/Bohden. Give each its requested item if you have not already done so.",
+            detail: "The PAL Monster List's [Mst2] terrain roster records these quest forms separately from their hostile battle counterparts. This is a recovery checkpoint for the existing friendly-creature objectives; it does not make a completed exchange repeatable or add a new quest requirement.",
+            objectiveIds: [
+              "disc-1.ice-cavern.mu-friendly-monster",
+              "disc-2.journey-to-treno.friendly-ghost",
+              "disc-2.outer-continent.friendly-ladybug",
+              "disc-2.conde-petie-mountain-path.friendly-yeti",
+              "disc-2.journey-to-iifa-tree.nymph",
+            ],
           },
           {
             id: "aerial-frog-catching",
@@ -6310,7 +6323,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "gaia-return-world-map-sidequests",
         title: "World map and Chocobo checks",
         summary: "Use the reopened map to finish late Chocobo rewards and the last Frog Catching milestone. Keep the breeding population intact while progressing toward 99 frogs. Track the 21 Chocobo beaches individually after the quest activates.",
-        sourceIds: ["gamefaqs-return-to-gaia-71891", "gamefaqs-frog-catching-71891", "gamefaqs-chocobo-hot-cold-71891", "jegged-chocographs", "jegged-chocobo-beaches", "jegged-chocobo-dive-spots", "jegged-chocobo-mountain-cracks", "gameclue-chocobo-beaches", "jegged-friendly-monsters", "gamefaqs-enemy-list-71891", "rpgclassics-bestiary-a-c", "rpgclassics-bestiary-c-g", "rpgclassics-kraken-bestiary", "rpgclassics-bestiary-t-z"],
+        sourceIds: ["gamefaqs-return-to-gaia-71891", "gamefaqs-frog-catching-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-monster-list-20490", "gamefaqs-friendly-creatures-71891", "jegged-chocographs", "jegged-chocobo-beaches", "jegged-chocobo-dive-spots", "jegged-chocobo-mountain-cracks", "gameclue-chocobo-beaches", "jegged-friendly-monsters", "gamefaqs-enemy-list-71891", "rpgclassics-bestiary-a-c", "rpgclassics-bestiary-c-g", "rpgclassics-kraken-bestiary", "rpgclassics-bestiary-t-z"],
         steps: [
           {
             id: "gaia-return-dive-spot-five",
@@ -6325,6 +6338,20 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             text: "Visit any accessible Qu's Marsh pond with Quina to continue Frog Catching. Leave a male and female frog (and the golden frog, if present); stop at 98 until ready. Before catching frog 99, save separately, heal, equip Water resistance and status support, set the party to the back row, give Zidane learned steal abilities, and prepare Quina's Magic Hammer.",
             detail: "The 99th catch automatically starts Quale at whichever pond, so prepare before catching it. The Disc IV placement is planned route timing, not a game restriction; the fight can trigger earlier. Quale absorbs Water and is weak to Lightning. Magic Hammer helps Quina drain its MP while Zidane steals; keep the breeding population for future frog growth if you are not making the final push.",
             objectiveIds: ["disc-4.return-to-gaia.frog-catching"],
+          },
+          {
+            id: "gaia-return-friendly-creature-recheck",
+            kind: "optional",
+            text: "If an earlier Friendly Creature exchange remains unfinished, use the Disc IV Mist Continent routes to look again for Friendly Mu, Ghost, Ladybird, Yeti, Nymph, and Garuda. Give each its requested item if the exchange is still pending.",
+            detail: "The PAL Monster List's [Mst3] table retains all six friendly forms on Disc IV. They are separate non-hostile quest appearances, not additional combat versions; the route may recover an unclaimed exchange without repeating a completed reward.",
+            objectiveIds: [
+              "disc-1.ice-cavern.mu-friendly-monster",
+              "disc-2.journey-to-treno.friendly-ghost",
+              "disc-2.outer-continent.friendly-ladybug",
+              "disc-2.conde-petie-mountain-path.friendly-yeti",
+              "disc-2.journey-to-iifa-tree.nymph",
+              "disc-3.aerial-exploration.garuda",
+            ],
           },
           {
             id: "gaia-return-friendly-yan",

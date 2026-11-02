@@ -89,6 +89,7 @@ const firstIifaTreeChapterId = "disc-2.iifa-tree";
 const battleIifaTreeChapterId = "disc-2.battle-of-iifa-tree";
 const returnMadainSariChapterId = "disc-2.return-to-madain-sari";
 const homeFrontChapterId = "disc-3.trouble-on-the-home-front";
+const aerialExplorationChapterId = "disc-3.aerial-exploration";
 const iifaTreeChapterId = "disc-4.second-battle-of-iifa-tree";
 const memoriaChapterId = "disc-4.memoria";
 const finalBattleChapterId = "disc-4.the-final-battle";
@@ -214,6 +215,19 @@ const goblinMageStatSources = [enemyListSourceId, "gamefaqs-monster-list-20490",
 const griffinStatSources = [enemyListSourceId, "gamefaqs-monster-list-20490", "jegged-world-map-griffin"];
 const worldMapZaghnolStatSources = [enemyListSourceId, "gamefaqs-monster-list-20490", "jegged-world-map-zaghnol"];
 const outerContinentFriendlySources = ["gamefaqs-monster-list-20490", "gamefaqs-friendly-creatures-71891", "gamefaqs-outer-continent-71891", "gamefaqs-magdalene-forest-71891", "flactem-friendly-monsters", "jegged-friendly-monsters"];
+const disc3MistContinentEncounterSources = ["gamefaqs-monster-list-20490"];
+const friendlyMuSources = ["gamefaqs-monster-list-20490", "gamefaqs-friendly-creatures-71891", "gamefaqs-walkthrough-71891", "flactem-friendly-monsters", "jegged-friendly-monsters"];
+const friendlyGhostSources = ["gamefaqs-monster-list-20490", "gamefaqs-friendly-creatures-71891", "gamefaqs-journey-to-treno-71891", "gamerguides-summit-station", "flactem-friendly-monsters", "jegged-friendly-monsters"];
+const friendlyGarudaSources = ["gamefaqs-monster-list-20490", "gamefaqs-friendly-creatures-71891", "gamefaqs-aerial-exploration-71891", "rpgclassics-bestiary-c-g", "flactem-friendly-monsters", "jegged-friendly-monsters"];
+const garudaSources = ["gamefaqs-monster-list-20490", "rpgclassics-bestiary-c-g", "gamefaqs-abilities-71891"];
+const friendlyCreatureObjectiveIdsByEnemyId: Record<string, string> = {
+  "enemy.friendly-mu": "disc-1.ice-cavern.mu-friendly-monster",
+  "enemy.friendly-ghost": "disc-2.journey-to-treno.friendly-ghost",
+  "enemy.friendly-ladybird": outerContinentFriendlyLadybugObjectiveId,
+  "enemy.friendly-yeti": mountainPathFriendlyYetiObjectiveId,
+  "enemy.friendly-nymph": pualeiFriendlyNymphObjectiveId,
+  "enemy.friendly-garuda": "disc-3.aerial-exploration.garuda",
+};
 const evilForestEnemySources = [enemyListSourceId, "gamefaqs-evil-forest-71891", "jegged-evil-forest"];
 const evilForestBossSources = [enemyListSourceId, "gamefaqs-evil-forest-71891", "jegged-evil-forest"];
 const prisonCageViviStealSources = [...evilForestBossSources, "opatil-steal-list"];
@@ -379,6 +393,34 @@ function disc4WorldMapStats(entries: [EnemyStatField, number][], bestiarySourceI
     ...crossCheckedStats(entries.filter(([field]) => field !== "AP"), [enemyListSourceId, bestiarySourceId]),
     ...enemyStats(entries.filter(([field]) => field === "AP")),
   ];
+}
+
+function disc3MistContinentEncounter(record: {
+  area: string;
+  terrain: string;
+  enemyIds: string[];
+  specialNote?: string;
+}): EnemyEncounter {
+  const enemyIds = [...new Set(record.enemyIds)];
+  return {
+    id: `encounter.mist-continent-disc-3.${record.area.toLowerCase().replaceAll(" ", "-")}`,
+    title: `${record.area} world-map encounters (Disc III)`,
+    chapterId: aerialExplorationChapterId,
+    location: `${record.area} — ${record.terrain} terrain`,
+    kind: "random-pool",
+    formation: enemyIds.map((enemyId) => ({ enemyId, quantity: null })),
+    sourceIds: disc3MistContinentEncounterSources,
+    objectiveIds: [...new Set(enemyIds.flatMap((enemyId) => {
+      const objectiveId = friendlyCreatureObjectiveIdsByEnemyId[enemyId];
+      return objectiveId ? [objectiveId] : [];
+    }))],
+    missableIds: [],
+    cutoffIds: [],
+    notes: [
+      "The PAL PlayStation Monster List's [Mst2] table provides terrain-specific alternatives; this entry consolidates the location's listed identities, not a single battle formation. Quantities and encounter rates are not represented here. Friendly Creature variants are non-hostile quest appearances and remain distinct from their combat forms.",
+      ...(record.specialNote ? [record.specialNote] : []),
+    ],
+  };
 }
 
 function chapterBoss(record: LocalEnemyInput, chapterId: string, sourceIds: string[], missableIds: string[] = [], cutoffIds: string[] = []): EnemyRecord {
@@ -1132,6 +1174,19 @@ const earlyDaliEncounters: EnemyEncounter[] = [
     notes: ["GameFAQs' walkthrough and Jegged group Mu, Python, and Carve Spider at Nolrich Heights, while GameFAQs' Enemy List places Mu and Python in its Gunitas Basin section and Carve Spider under Nolrich Heights; exact subregion labels therefore differ by source. The guides do not publish formation rates or exact combinations. Friendly Mu is a separate sidequest encounter, not part of the battle pool."],
   },
   {
+    id: "encounter.nolrich-heights.friendly-mu",
+    title: "Friendly Mu — first Nolrich Heights opportunity",
+    chapterId: iceCavernChapterId,
+    location: "Mist Continent world map near the Ice Cavern and Dali route",
+    kind: "random-pool",
+    formation: [{ enemyId: "enemy.friendly-mu", quantity: null }],
+    sourceIds: friendlyMuSources,
+    objectiveIds: [friendlyCreatureObjectiveIdsByEnemyId["enemy.friendly-mu"]],
+    missableIds: [],
+    cutoffIds: [],
+    notes: ["This optional, non-hostile quest encounter is separate from standard Mu battles. Give one Ore for a Potion and 10 AP; the first route opportunity is before entering Dali."],
+  },
+  {
     id: "encounter.dali-underground.random-pool",
     title: "Dali underground optional encounters",
     chapterId: daliChapterId,
@@ -1230,6 +1285,19 @@ const bentiniHeightsEncounters: EnemyEncounter[] = [
     missableIds: [],
     cutoffIds: [],
     notes: ["GameFAQs lists Mu, Mandragora, and Trick Sparrow for Bentini Heights; Jegged's broader Treno-area list also names Carve Spider and Ladybird. The friendly Ghost is a sidequest visitor, not a hostile random encounter. Exact formations and encounter rates are not published."],
+  },
+  {
+    id: "encounter.bentini-heights.friendly-ghost",
+    title: "Friendly Ghost — Bentini Heights",
+    chapterId: summitStationChapterId,
+    location: "Mist Continent world map near Treno",
+    kind: "random-pool",
+    formation: [{ enemyId: "enemy.friendly-ghost", quantity: null }],
+    sourceIds: friendlyGhostSources,
+    objectiveIds: [friendlyCreatureObjectiveIdsByEnemyId["enemy.friendly-ghost"]],
+    missableIds: [],
+    cutoffIds: [],
+    notes: ["This optional, non-hostile quest encounter is separate from the ordinary Ghost battle. Give one Ore for a Hi-Potion and 10 AP; the Disc III terrain table also lists it at Bentini and Bohden Heights."],
   },
 ];
 
@@ -2491,6 +2559,36 @@ const blairsurpassMarshEncounters: EnemyEncounter[] = [
   },
 ];
 
+const disc3MistContinentEncounters: EnemyEncounter[] = [
+  disc3MistContinentEncounter({ area: "Gunitas Basin", terrain: "grass, forest, and mountain", enemyIds: ["enemy.goblin", "enemy.python", "enemy.friendly-mu"] }),
+  disc3MistContinentEncounter({ area: "Melda Plains", terrain: "grass and mountain", enemyIds: ["enemy.goblin", "enemy.python", "enemy.friendly-mu"] }),
+  disc3MistContinentEncounter({ area: "Nolrich Heights", terrain: "mountain and forest", enemyIds: ["enemy.carve-spider", "enemy.python", "enemy.friendly-mu"] }),
+  disc3MistContinentEncounter({ area: "Byan Heights", terrain: "mountain and forest", enemyIds: ["enemy.carve-spider", "enemy.python", "enemy.friendly-mu"] }),
+  disc3MistContinentEncounter({ area: "Lindblum Plateau", terrain: "mountain and forest", enemyIds: ["enemy.axe-beak", "enemy.carve-spider", "enemy.bomb"] }),
+  disc3MistContinentEncounter({ area: "Eunorus Plains", terrain: "grass and forest", enemyIds: ["enemy.hedgehog-pie", "enemy.friendly-ladybird", "enemy.serpion", "enemy.vice"] }),
+  disc3MistContinentEncounter({ area: "Tuhandra Shores", terrain: "beach and grass", enemyIds: ["enemy.hedgehog-pie", "enemy.friendly-ladybird", "enemy.serpion", "enemy.vice"] }),
+  disc3MistContinentEncounter({ area: "Lachenta Wetlands", terrain: "marsh", enemyIds: ["enemy.clipper", "enemy.serpion"] }),
+  disc3MistContinentEncounter({ area: "Nomarania Beach", terrain: "beach and grass", enemyIds: ["enemy.hedgehog-pie", "enemy.friendly-ladybird", "enemy.serpion", "enemy.vice"] }),
+  disc3MistContinentEncounter({ area: "King Ed Plains", terrain: "grass and forest", enemyIds: ["enemy.ironite", "enemy.serpion", "enemy.vice", "enemy.mandragora"] }),
+  disc3MistContinentEncounter({ area: "Metalark Shores", terrain: "beach and grass", enemyIds: ["enemy.ironite", "enemy.serpion", "enemy.vice"] }),
+  disc3MistContinentEncounter({ area: "Makiki Beach", terrain: "beach and grass", enemyIds: ["enemy.ironite", "enemy.serpion", "enemy.vice"] }),
+  disc3MistContinentEncounter({ area: "Derek Beach", terrain: "beach and grass", enemyIds: ["enemy.ironite", "enemy.serpion", "enemy.vice"] }),
+  disc3MistContinentEncounter({ area: "Lanshake Island", terrain: "beach and grass", enemyIds: ["enemy.ironite", "enemy.serpion", "enemy.vice"] }),
+  disc3MistContinentEncounter({ area: "Suma Archipelago", terrain: "grass", enemyIds: ["enemy.ironite", "enemy.serpion", "enemy.vice"] }),
+  disc3MistContinentEncounter({ area: "Deadly Cape", terrain: "grass and forest", enemyIds: ["enemy.ironite", "enemy.serpion", "enemy.vice", "enemy.mandragora"] }),
+  disc3MistContinentEncounter({ area: "Edgecry Coast", terrain: "grass and forest", enemyIds: ["enemy.ironite", "enemy.serpion", "enemy.bandersnatch", "enemy.mandragora"] }),
+  disc3MistContinentEncounter({ area: "Togull Beach", terrain: "beach, grass, mountain, and forest", enemyIds: ["enemy.gigan-octopus", "enemy.whale-zombie", "enemy.ironite", "enemy.serpion", "enemy.axe-beak", "enemy.bandersnatch", "enemy.lizard-man", "enemy.mandragora"] }),
+  disc3MistContinentEncounter({ area: "Eleanor Coast", terrain: "grass and forest", enemyIds: ["enemy.axe-beak", "enemy.lizard-man", "enemy.friendly-yeti"] }),
+  disc3MistContinentEncounter({ area: "Popos Heights", terrain: "mountain and forest", enemyIds: ["enemy.grand-dragon", "enemy.garuda", "enemy.friendly-garuda"], specialNote: "The forest table lists ordinary Garuda and Friendly Garuda separately; the mountain Grand Dragon is a different, high-level encounter." }),
+  disc3MistContinentEncounter({ area: "Daines-horse Basin", terrain: "grass, dirt, and mountain", enemyIds: ["enemy.axe-beak", "enemy.lizard-man", "enemy.friendly-yeti"] }),
+  disc3MistContinentEncounter({ area: "Vube Desert", terrain: "grass, dirt, and sand", enemyIds: ["enemy.axe-beak", "enemy.hedgehog-pie", "enemy.lizard-man", "enemy.friendly-nymph", "enemy.vice", "enemy.sand-scorpion"] }),
+  disc3MistContinentEncounter({ area: "Eesistern Coast", terrain: "beach and grass", enemyIds: ["enemy.axe-beak", "enemy.sand-scorpion", "enemy.hedgehog-pie", "enemy.lizard-man", "enemy.friendly-nymph", "enemy.vice"] }),
+  disc3MistContinentEncounter({ area: "Bentini Heights", terrain: "grass, forest, and mountain", enemyIds: ["enemy.carve-spider", "enemy.friendly-ghost", "enemy.mandragora", "enemy.trick-sparrow"] }),
+  disc3MistContinentEncounter({ area: "Bohden Heights", terrain: "mountain and forest", enemyIds: ["enemy.carve-spider", "enemy.friendly-ghost", "enemy.mandragora", "enemy.trick-sparrow"] }),
+  disc3MistContinentEncounter({ area: "Zamo Basin", terrain: "grass (including night/sunset), forest, and marsh", enemyIds: ["enemy.hedgehog-pie", "enemy.vice", "enemy.ironite", "enemy.serpion", "enemy.bandersnatch", "enemy.mandragora", "enemy.adamantoise", "enemy.clipper"], specialNote: "The source separates a night/sunset grass roster from its daytime grass, forest, and marsh entries." }),
+  disc3MistContinentEncounter({ area: "Alexandria Plateau", terrain: "mountain and forest", enemyIds: ["enemy.axe-beak", "enemy.bandersnatch", "enemy.lizard-man", "enemy.bomb", "enemy.mandragora"] }),
+];
+
 const disc4WorldMapEncounters: EnemyEncounter[] = [
   {
     id: "encounter.return-to-gaia.mist-continent-world-map",
@@ -2507,6 +2605,7 @@ const disc4WorldMapEncounters: EnemyEncounter[] = [
       { enemyId: "enemy.clipper", quantity: null },
       { enemyId: "enemy.dracozombie", quantity: null },
       { enemyId: "enemy.ghost", quantity: null },
+      { enemyId: "enemy.garuda", quantity: null },
       { enemyId: "enemy.gigan-octopus", quantity: null },
       { enemyId: "enemy.goblin", quantity: null },
       { enemyId: "enemy.grand-dragon", quantity: null },
@@ -2533,9 +2632,29 @@ const disc4WorldMapEncounters: EnemyEncounter[] = [
     missableIds: [],
     cutoffIds: [],
     notes: [
-      "GameFAQs lists these 28 enemy identities under Mist Continent Enemies (Disc 4), including the distinct Mistodon [B] version. This is a continent-level roster, not a fixed formation or claim that every member shares one tile; exact tiles, formations, and encounter rates are not given.",
+      "GameFAQs lists these 29 hostile enemy identities under Mist Continent Enemies (Disc 4), including the distinct Mistodon [B] version and Garuda. This is a continent-level roster, not a fixed formation or claim that every member shares one tile; exact tiles, formations, and encounter rates are not given.",
       "GameFAQs says the earlier-area enemies generally appear in their prior regions. RPGClassics independently lists broad Disc IV locations for several members, but does not provide the exact Mist Continent tile/formation table.",
     ],
+  },
+  {
+    id: "encounter.return-to-gaia.mist-continent-friendly-creatures",
+    title: "Mist Continent — Disc IV Friendly Creature opportunities",
+    chapterId: returnToGaiaChapterId,
+    location: "Disc IV terrain entries on the Mist Continent; not one shared tile or battle",
+    kind: "random-pool",
+    formation: [
+      { enemyId: "enemy.friendly-mu", quantity: null },
+      { enemyId: "enemy.friendly-ghost", quantity: null },
+      { enemyId: "enemy.friendly-ladybird", quantity: null },
+      { enemyId: "enemy.friendly-yeti", quantity: null },
+      { enemyId: "enemy.friendly-nymph", quantity: null },
+      { enemyId: "enemy.friendly-garuda", quantity: null },
+    ],
+    sourceIds: ["gamefaqs-monster-list-20490", "gamefaqs-friendly-creatures-71891"],
+    objectiveIds: Object.values(friendlyCreatureObjectiveIdsByEnemyId),
+    missableIds: [],
+    cutoffIds: [],
+    notes: ["GameFAQs' [Mst3] Disc IV terrain table lists these friendly forms across the Mist Continent. This is a location index for optional non-hostile quest visitors, not a claim that they share one tile or battle; keep each creature's reward and required item on its separate profile."],
   },
   {
     id: "encounter.return-to-gaia.outer-continent-world-map",
@@ -3365,7 +3484,7 @@ const ozmaEncounters: EnemyEncounter[] = [
   },
 ];
 
-export const enemyEncounters: EnemyEncounter[] = [...alexandriaEncounters, ...evilForestEncounters, ...iceCavernEncounters, ...grottoEncounters, ...burmeciaEncounters, ...cleyraEncounters, ...returnToAlexandriaEncounters, ...tantarianEncounters, ...earlyDaliEncounters, ...cargoShipEncounters, ...trenoGriffinEncounters, ...summitStationEncounters, ...bentiniHeightsEncounters, ...garganRooEncounters, ...lindblumEncounters, ...lindblumRegionalEncounters, ...outerContinentEncounters, ...forgottenContinentFieldEncounters, ...mountainPathEncounters, ...pualeiPlainsEncounters, ...madainSariEncounters, ...desertPalaceEncounters, ...ipsensCastleEncounters, ...earthGuardianEncounters, ...pinnacleRocksEncounters, ...fossilRooEncounters, ...lanarMarshEncounters, ...blairsurpassMarshEncounters, ...disc4WorldMapEncounters, ...disc4IslandEncounters, ...lostContinentFeatherEncounters, ...deadForestEncounters, ...mountGulugEncounters, ...pandemoniumEncounters, ...firstIifaTreeEncounters, ...returnMadainSariEncounters, ...battleIifaTreeEncounters, ...iifaTreeEncounters, ...memoriaEncounters, ...ozmaEncounters, ...finalBattleEncounters];
+export const enemyEncounters: EnemyEncounter[] = [...alexandriaEncounters, ...evilForestEncounters, ...iceCavernEncounters, ...grottoEncounters, ...burmeciaEncounters, ...cleyraEncounters, ...returnToAlexandriaEncounters, ...tantarianEncounters, ...earlyDaliEncounters, ...cargoShipEncounters, ...trenoGriffinEncounters, ...summitStationEncounters, ...bentiniHeightsEncounters, ...garganRooEncounters, ...lindblumEncounters, ...lindblumRegionalEncounters, ...outerContinentEncounters, ...forgottenContinentFieldEncounters, ...mountainPathEncounters, ...pualeiPlainsEncounters, ...madainSariEncounters, ...desertPalaceEncounters, ...ipsensCastleEncounters, ...earthGuardianEncounters, ...pinnacleRocksEncounters, ...fossilRooEncounters, ...lanarMarshEncounters, ...blairsurpassMarshEncounters, ...disc3MistContinentEncounters, ...disc4WorldMapEncounters, ...disc4IslandEncounters, ...lostContinentFeatherEncounters, ...deadForestEncounters, ...mountGulugEncounters, ...pandemoniumEncounters, ...firstIifaTreeEncounters, ...returnMadainSariEncounters, ...battleIifaTreeEncounters, ...iifaTreeEncounters, ...memoriaEncounters, ...ozmaEncounters, ...finalBattleEncounters];
 
 const disc4WorldMapEnemyRecords: EnemyRecord[] = [
   disc4WorldMapEnemy({
@@ -7348,6 +7467,105 @@ for (const encounter of disc4WorldMapEncounters) {
   }
 }
 
+const disc3MistContinentEncounterIdsByEnemy = new Map<string, string[]>();
+for (const encounter of disc3MistContinentEncounters) {
+  for (const { enemyId } of encounter.formation) {
+    disc3MistContinentEncounterIdsByEnemy.set(enemyId, [...(disc3MistContinentEncounterIdsByEnemy.get(enemyId) ?? []), encounter.id]);
+  }
+}
+
+const disc3MistContinentEnemyRecords: EnemyRecord[] = [
+  chapterEnemy({
+    id: "enemy.garuda",
+    name: "Garuda",
+    encounterIds: [],
+    stats: crossCheckedStats([["level", 35], ["HP", 3521], ["MP", 1216], ["EXP", 6933], ["Gil", 1279]], ["gamefaqs-monster-list-20490", "rpgclassics-bestiary-c-g"]),
+    steals: [
+      sourcedLoot("common", "game-item.ore", garudaSources),
+      sourcedLoot("uncommon", "game-item.hi-potion", garudaSources),
+      sourcedLoot("semi-rare", "game-item.ether", garudaSources),
+      sourcedLoot("rare", "game-item.phoenix-pinion", garudaSources),
+    ],
+    drops: [
+      sourcedLoot("always", null, garudaSources, "Nothing"),
+      sourcedLoot("common", "game-item.ore", garudaSources),
+      sourcedLoot("uncommon", "game-item.phoenix-down", garudaSources),
+      sourcedLoot("rare", "game-item.ether", garudaSources),
+    ],
+    facts: [
+      sourcedFact("type", "Aerial", garudaSources),
+      sourcedFact("elemental-weakness", "Wind and Shadow", garudaSources),
+      sourcedFact("elemental-resistance", "Earth nullified; Holy damage halved", garudaSources),
+      sourcedFact("attack", "Firaga", garudaSources),
+      sourcedFact("attack", "Aerial Slash", garudaSources),
+      sourcedFact("attack", "Stop", garudaSources),
+      sourcedFact("attack", "Maelstrom", garudaSources, "Reduces one target's HP to 1–10."),
+    ],
+    blueMagic: [{ name: "White Wind", command: "Eat", sourceIds: garudaSources, objectiveIds: [] }],
+    strategies: [{ title: "Separate the hostile and Friendly Garuda entries", detail: "The ordinary Garuda is a battle and Quina's White Wind teacher. The nearby Friendly Creature is a separate non-hostile quest encounter that accepts a Lapis Lazuli for a Diamond and 40 AP.", sourceIds: garudaSources }],
+    routeObjectiveIds: [],
+    notes: [
+      "GameFAQs and RPGClassics agree on Level 35, 3,521 HP, 1,216 MP, 6,933 EXP, and 1,279 Gil. GameFAQs gives AP as a 2–3 range, which this single-value stat field does not represent.",
+      "The detailed GameFAQs [Mst2] and [Mst3] maps place hostile Garuda at Popos Heights. RPGClassics lists Esto Gaza and Oeilvert but omits Popos Heights; the location conflict remains source-specific.",
+      "GameFAQs lists a Gimme Cat card; this profile records item loot separately and does not convert the card into a drop slot. Friendly Garuda has its own record.",
+    ],
+  }, aerialExplorationChapterId, garudaSources),
+  {
+    ...chapterEnemy({
+      id: "enemy.friendly-mu",
+      name: "Friendly Mu",
+      encounterIds: ["encounter.nolrich-heights.friendly-mu"],
+      stats: sourcedStats([["level", 2], ["MP", 186], ["EXP", 0], ["AP", 10], ["Gil", 0]], ["gamefaqs-monster-list-20490"]),
+      steals: [],
+      drops: [],
+      facts: [],
+      blueMagic: [],
+      strategies: [{ title: "Give one Ore for its quest reward", detail: "The non-hostile Friendly Creature accepts one Ore and rewards a Potion and 10 AP. This interaction is separate from the ordinary Mu battle table.", sourceIds: friendlyMuSources }],
+      routeObjectiveIds: [friendlyCreatureObjectiveIdsByEnemyId["enemy.friendly-mu"]],
+      notes: ["The PAL Monster List gives Level 2, 186 MP, 10 AP, and no HP value. It lists the Friendly Mu at Nolrich Heights on Disc III; the original route places the first optional meeting between the Ice Cavern and Dali."],
+    }, iceCavernChapterId, friendlyMuSources),
+    kind: "friendly",
+    versionScope: "Original PlayStation Friendly Creature route data; release and region parity have not been audited.",
+  },
+  {
+    ...chapterEnemy({
+      id: "enemy.friendly-ghost",
+      name: "Friendly Ghost",
+      encounterIds: ["encounter.bentini-heights.friendly-ghost"],
+      stats: sourcedStats([["level", 8], ["MP", 293], ["EXP", 0], ["AP", 10], ["Gil", 0]], ["gamefaqs-monster-list-20490"]),
+      steals: [],
+      drops: [],
+      facts: [],
+      blueMagic: [],
+      strategies: [{ title: "Give one Ore for its quest reward", detail: "The non-hostile Friendly Creature accepts one Ore and rewards a Hi-Potion and 10 AP. This interaction is separate from the ordinary Ghost battle table.", sourceIds: friendlyGhostSources }],
+      routeObjectiveIds: [friendlyCreatureObjectiveIdsByEnemyId["enemy.friendly-ghost"]],
+      notes: ["The PAL Monster List gives Level 8, 293 MP, 10 AP, and no HP value. It lists the Friendly Ghost in Bentini Heights; the Disc III map also places it in Bohden Heights."],
+    }, summitStationChapterId, friendlyGhostSources),
+    kind: "friendly",
+    versionScope: "Original PlayStation Friendly Creature route data; release and region parity have not been audited.",
+  },
+  {
+    ...chapterEnemy({
+      id: "enemy.friendly-garuda",
+      name: "Friendly Garuda",
+      encounterIds: [],
+      stats: [
+        ...sourcedStats([["level", 42], ["MP", 1570], ["EXP", 0], ["AP", 40], ["Gil", 0]], ["gamefaqs-monster-list-20490"]),
+        ...sourcedStats([["HP", 6583]], ["rpgclassics-bestiary-c-g"]),
+      ],
+      steals: [],
+      drops: [],
+      facts: [],
+      blueMagic: [],
+      strategies: [{ title: "Give a Lapis Lazuli and keep the Diamond", detail: "Friendly Garuda rewards a Diamond and 40 AP for a Lapis Lazuli. Reserve the Diamond for Friendly Yan; do not confuse this exchange with the ordinary Garuda battle.", sourceIds: friendlyGarudaSources }],
+      routeObjectiveIds: [friendlyCreatureObjectiveIdsByEnemyId["enemy.friendly-garuda"]],
+      notes: ["The PAL Monster List gives Level 42, 1,570 MP, and 40 AP but prints HP as blank. RPGClassics supplies a single-source HP value of 6,583; no conflicting HP number was found."],
+    }, aerialExplorationChapterId, friendlyGarudaSources),
+    kind: "friendly",
+    versionScope: "Original PlayStation Friendly Creature route data; release and region parity have not been audited.",
+  },
+];
+
 const allEnemyRecords: EnemyRecord[] = [
   ...alexandriaEnemyRecords,
   ...evilForestEnemyRecords,
@@ -7727,6 +7945,7 @@ const allEnemyRecords: EnemyRecord[] = [
     ],
   },
   ...localEnemyRecords,
+  ...disc3MistContinentEnemyRecords,
   ...disc4WorldMapEnemyRecords,
   ...pandemoniumEnemyRecords,
   ...iifaTreeEnemyRecords,
@@ -7737,15 +7956,17 @@ const allEnemyRecords: EnemyRecord[] = [
 
 export const enemyRecords: EnemyRecord[] = allEnemyRecords.map((enemy) => {
   const disc4EncounterIds = disc4WorldMapEncounterIdsByEnemy.get(enemy.id) ?? [];
-  return disc4EncounterIds.length === 0
+  const disc3MistEncounterIds = disc3MistContinentEncounterIdsByEnemy.get(enemy.id) ?? [];
+  const additionalEncounterIds = [...disc3MistEncounterIds, ...disc4EncounterIds];
+  return additionalEncounterIds.length === 0
     ? enemy
-    : { ...enemy, encounterIds: [...new Set([...enemy.encounterIds, ...disc4EncounterIds])] };
+    : { ...enemy, encounterIds: [...new Set([...enemy.encounterIds, ...additionalEncounterIds])] };
 });
 
 export const enemyCatalogCoverage = {
   status: "partial" as const,
-  chapterIds: [alexandriaChapterId, evilForestChapterId, iceCavernChapterId, journeyToBurmeciaChapterId, burmeciaChapterId, cleyraChapterId, returnToAlexandriaChapterId, homeFrontChapterId, daliChapterId, cargoShipChapterId, trenoChapterId, summitStationChapterId, garganRooChapterId, lindblumChapterId, exploringLindblumChapterId, outerContinentChapterId, magdaleneForestChapterId, lanarMarshChapterId, forgottenContinentChapterId, mountainPathChapterId, pualeiPlainsChapterId, madainSariChapterId, desertPalaceChapterId, ipsensCastleChapterId, breakingSealChapterId, pinnacleRocksChapterId, fossilRooChapterId, firstIifaTreeChapterId, returnMadainSariChapterId, battleIifaTreeChapterId, returnToGaiaChapterId, mountGulugChapterId, pandemoniumChapterId, iifaTreeChapterId, memoriaChapterId, finalBattleChapterId, finalPreparationsChapterId],
-  enemyIds: [...alexandriaEnemyRecords.map((enemy) => enemy.id), ...evilForestEnemyRecords.map((enemy) => enemy.id), ...iceCavernEnemyRecords.map((enemy) => enemy.id), ...grottoEnemyRecords.map((enemy) => enemy.id), ...burmeciaEnemyRecords.map((enemy) => enemy.id), ...cleyraEnemyRecords.map((enemy) => enemy.id), ...garganRooEnemyRecords.map((enemy) => enemy.id), "enemy.zorn", "enemy.thorn", "enemy.beatrix-alexandria", "enemy.ralvuimago", "enemy.tantarian", ...earlyDaliEnemyRecords.map((enemy) => enemy.id), ...cargoShipEnemyRecords.map((enemy) => enemy.id), ...trenoGriffinEnemyRecords.map((enemy) => enemy.id), ...summitStationEnemyRecords.map((enemy) => enemy.id), ...lindblumEnemyRecords.map((enemy) => enemy.id), ...lindblumAreaEnemyRecords.map((enemy) => enemy.id), ...lanarMarshEnemyRecords.map((enemy) => enemy.id), ...outerContinentEnemyRecords.map((enemy) => enemy.id), ...forgottenContinentEnemyRecords.map((enemy) => enemy.id), ...mountainPathEnemyRecords.map((enemy) => enemy.id), ...pualeiPlainsFriendlyEnemyRecords.map((enemy) => enemy.id), ...gimmeCatEnemyRecords.map((enemy) => enemy.id), ...desertPalaceEnemyRecords.map((enemy) => enemy.id), ...ipsensCastleEnemyRecords.map((enemy) => enemy.id), ...earthGuardianEnemyRecords.map((enemy) => enemy.id), ...pinnacleRocksEnemyRecords.map((enemy) => enemy.id), ...fossilRooEnemyRecords.map((enemy) => enemy.id), ...firstIifaTreeEnemyRecords.map((enemy) => enemy.id), ...returnMadainSariEnemyRecords.map((enemy) => enemy.id), ...battleIifaTreeEnemyRecords.map((enemy) => enemy.id), "enemy.red-dragon", "enemy.meltigemini", ...localEnemyRecords.map((enemy) => enemy.id), ...disc4WorldMapEnemyRecords.map((enemy) => enemy.id), ...pandemoniumEnemyRecords.map((enemy) => enemy.id), ...iifaTreeEnemyRecords.map((enemy) => enemy.id), ...memoriaEnemyRecords.map((enemy) => enemy.id), ...finalBattleEnemyRecords.map((enemy) => enemy.id), ...ozmaEnemyRecords.map((enemy) => enemy.id)],
+  chapterIds: [alexandriaChapterId, evilForestChapterId, iceCavernChapterId, journeyToBurmeciaChapterId, burmeciaChapterId, cleyraChapterId, returnToAlexandriaChapterId, homeFrontChapterId, aerialExplorationChapterId, daliChapterId, cargoShipChapterId, trenoChapterId, summitStationChapterId, garganRooChapterId, lindblumChapterId, exploringLindblumChapterId, outerContinentChapterId, magdaleneForestChapterId, lanarMarshChapterId, forgottenContinentChapterId, mountainPathChapterId, pualeiPlainsChapterId, madainSariChapterId, desertPalaceChapterId, ipsensCastleChapterId, breakingSealChapterId, pinnacleRocksChapterId, fossilRooChapterId, firstIifaTreeChapterId, returnMadainSariChapterId, battleIifaTreeChapterId, returnToGaiaChapterId, mountGulugChapterId, pandemoniumChapterId, iifaTreeChapterId, memoriaChapterId, finalBattleChapterId, finalPreparationsChapterId],
+  enemyIds: [...alexandriaEnemyRecords.map((enemy) => enemy.id), ...evilForestEnemyRecords.map((enemy) => enemy.id), ...iceCavernEnemyRecords.map((enemy) => enemy.id), ...grottoEnemyRecords.map((enemy) => enemy.id), ...burmeciaEnemyRecords.map((enemy) => enemy.id), ...cleyraEnemyRecords.map((enemy) => enemy.id), ...garganRooEnemyRecords.map((enemy) => enemy.id), "enemy.zorn", "enemy.thorn", "enemy.beatrix-alexandria", "enemy.ralvuimago", "enemy.tantarian", ...earlyDaliEnemyRecords.map((enemy) => enemy.id), ...cargoShipEnemyRecords.map((enemy) => enemy.id), ...trenoGriffinEnemyRecords.map((enemy) => enemy.id), ...summitStationEnemyRecords.map((enemy) => enemy.id), ...lindblumEnemyRecords.map((enemy) => enemy.id), ...lindblumAreaEnemyRecords.map((enemy) => enemy.id), ...lanarMarshEnemyRecords.map((enemy) => enemy.id), ...outerContinentEnemyRecords.map((enemy) => enemy.id), ...forgottenContinentEnemyRecords.map((enemy) => enemy.id), ...mountainPathEnemyRecords.map((enemy) => enemy.id), ...pualeiPlainsFriendlyEnemyRecords.map((enemy) => enemy.id), ...gimmeCatEnemyRecords.map((enemy) => enemy.id), ...desertPalaceEnemyRecords.map((enemy) => enemy.id), ...ipsensCastleEnemyRecords.map((enemy) => enemy.id), ...earthGuardianEnemyRecords.map((enemy) => enemy.id), ...pinnacleRocksEnemyRecords.map((enemy) => enemy.id), ...fossilRooEnemyRecords.map((enemy) => enemy.id), ...firstIifaTreeEnemyRecords.map((enemy) => enemy.id), ...returnMadainSariEnemyRecords.map((enemy) => enemy.id), ...battleIifaTreeEnemyRecords.map((enemy) => enemy.id), "enemy.red-dragon", "enemy.meltigemini", ...localEnemyRecords.map((enemy) => enemy.id), ...disc3MistContinentEnemyRecords.map((enemy) => enemy.id), ...disc4WorldMapEnemyRecords.map((enemy) => enemy.id), ...pandemoniumEnemyRecords.map((enemy) => enemy.id), ...iifaTreeEnemyRecords.map((enemy) => enemy.id), ...memoriaEnemyRecords.map((enemy) => enemy.id), ...finalBattleEnemyRecords.map((enemy) => enemy.id), ...ozmaEnemyRecords.map((enemy) => enemy.id)],
   encounterIds: [...enemyEncounters.map((encounter) => encounter.id)],
-  note: "Partial enemy reference for the opening Alexandria Masked Man and Crash Site Baku; Treno's Disc II Knight's House arena Griffin, Evil Forest, Ice Cavern/Nolrich Heights, Gizamaluke's Grotto, Burmecia and its surrounding world-map region, Cleyra, the Alexandria rescue, both Tantarian library windows, Dali, Cargo Ship, Summit Station, Lindblum Plateau and lowlands, Qu's Marsh, Outer Continent and Magdalene Forest, Forgotten Continent field terrains, Conde Petie Mountain Path/Lucid Plains the Pualei Plains return route, Desert Palace, Ipsen's Castle, Pinnacle Rocks, Fossil Roo, both Disc II Iifa Tree visits, the return to Madain Sari, scoped Lost Continent Feather Circle and Lanar Island/Blairsurpass Plains Anemone opportunities, Return to Gaia (Quale, the four source-listed Disc IV continent rosters (Mist, Outer, Lost, and Forgotten) and the scoped Sacrobless Island Gimme Cat opportunity), Mount Gulug, Pandemonium, the Disc IV Iifa Tree battle, Memoria, Final Preparations, and the final battle. Evil Forest covers its source-listed trail pool, both Prison Cage rescue fights, the post-crash Baku battle, Plant Brain, and the three-Plant-Spider escape battle; the second Prison Cage HP disagreement remains explicit. Ice Cavern covers the three mist-jet enemy types and the combined Black Waltz 1/Sealion battle; the boss HP and levels are cross-checked, and the Sealion orb-phase spell disagreement is kept source-specific. Gizamaluke's Grotto covers Hornet, Lamia, Skeleton, Type A, two scripted Type A pairs, and Gizamaluke; the Dali Skeleton listing remains separately disputed, and the boss's three one-time steals link to the existing warning and later item recovery. Burmecia separates its Basilisk/Ironite/Magic Vice random pool, the three optional Mimic chest fights, the fixed Type A pair, Beatrix's one-time boss steals, and the wider Burmecia/Cleyra regional pool. Beatrix's level/HP/MP and scripted end condition remain disputed; Magic Vice's first steal slot and Type A's EXP/steal-table printings retain source conflicts. The regional pool includes the Daines-horse Basin Night opportunity and its separately listed Skeleton appearance without implying encounter rates. Cleyra adds five room-specific Trunk pools, a forced Sand Scorpion pit battle, three forced Soldier return fights, five fixed assault waves, Antlion, and Beatrix. Carrion Worm, Dragonfly, and Zuu link to Quina's existing Blue Magic objective; the Sand Golem table is explicitly for its Core, Soldier [A] is distinct from Alexandria's Soldier [B], and Beatrix's Cleyra MP disagreement remains source-marked. Both bosses connect their one-time steals to existing warnings, cutoffs, and item paths. The Alexandria rescue adds Beatrix's third boss battle with its source-listed Phoenix Down, Ice Brand, and Survival Vest steals and links the encounter to its existing cutoff. Tantarian now has separate Disc II timed and Disc III final-library encounters sharing one boss profile, steal table, guaranteed Running Shoes drop, Ramuh Card note, and defeat objective; the final library window links to its conditional missable warning and cutoff. Its Level 41/21,997 HP profile is cross-checked, open-book behavior and combat facts are recorded, and Jegged's steal probabilities are labeled per connected attempt. The return Gargan Roo ride adds Ralvuimago as a separate boss profile and encounter linked to its existing three-steal warning, cutoff, and item recovery paths; HP, Oak Staff tier, and Ether-drop count differences remain source-marked. Nolrich Heights is a separate world-map pool for Carve Spider, Mu, and Python; the adjacent Gunitas Basin pool additionally includes Goblin. Mu's Friendly Monster appearance remains separate from its combat data. Dali's optional underground pool distinguishes the door-triggered Ghost/Vice encounters from the disputed Skeleton listing and records the reported Skeleton + Vice/Ghost-only formations. Black Waltz 2 is a separate one-time boss encounter linked to its steal objective, cutoff, and recovery warning; its field location, Mini vulnerability, and four-Ether drop table preserve source-specific differences. Summit Station adds the Disc II Black Waltz 3 rematch as a distinct boss record and encounter, linked to its existing three-steal objective, warning, and cutoff. GameFAQs and Jegged cross-check Level 9 and 1,292 HP; StrategyWiki reports 1,300, while GameFAQs and Jegged differ on the Flame Staff steal-slot label. Freeze behavior and Dagger’s protected role are recorded. Cargo Ship now has its own first Black Waltz 3 profile and encounter, separate from the later rematch; its three steals link to the existing cutoff and recovery routes. GameFAQs lists no weakness while Caves of Narshe and EliteGrindLab list Wind, and the RPGClassics walkthrough says Silver Greaves where its bestiary and other guides say Silver Gloves. Release parity remains unverified. Bentini Heights now has a world-map encounter pool using the existing Carve Spider, Mu, Ladybird, and Mandragora records plus ordinary Trick Sparrow. GameFAQs lists Mu, Mandragora, and Trick Sparrow; Jegged's wider regional enemy list also names Carve Spider and Ladybird, and the friendly Ghost is kept separate from hostile encounters. Trick Sparrow's ordinary stats, loot, Wind weakness, Earth nullification, and Matra Magic teacher entry are modeled separately from the Festival variant; Quina is not in the immediate Summit Station party. Gargan Roo now separates its Crawler/Dragonfly random pool from the outbound Ralvurahva boss and connects the two steals to the existing warning, cutoff, and item recovery paths. The boss HP alternatives and steal-rate disagreement remain explicit, and the temporary party's Quina limitation is recorded. Lindblum separates Plateau mountain/forest pools, lowland enemies around Dragon's Gate and Chocobo Forest, and the first Qu's Marsh Axolotl/Gigan Toad [A] pool; the later Outer Continent marsh has its own Sahagin/Gigan Toad [B] pool, while Lanar Island and Blairsurpass Plains each have a scoped Anemone Bad Breath opportunity; full pond rosters and Gigan Toad variant placements remain unresolved. Outer Continent models dirt, grass, marsh, forest, and beach rosters across Donna Plains, Dyshnose Shores, Gegalrich Shores, Kognish Shores, and a separate Magdalene Forest world-map pool. Forgotten Continent keeps Blairsurpass Plains and Seaways Canyon terrain pools separate, including overworld Adamantoise and Friendly Jabberwock, with the shorter GameFAQs/Jegged roster differences and ordinary Jabberwock EXP disagreement retained. Friendly Ladybird is distinct from ordinary Ladybird; Cactuar level/AP, Goblin Mage AP, and Zaghnol MP/AP differences remain explicit. The Outer Continent world-map teachers and Dead Forest Myconid/Zemzelett teachers link to the shared Blue Magic objective; White Wind and Matra Magic remain available if missed in Cleyra. The Dead Forest field area is modeled separately, with Griffin, Myconid, and Zemzelett in its own pool; Myconid and Zemzelett link to the shared Mighty Guard and White Wind checklist. Conde Petie Mountain Path and Lucid Plains have separate random rosters, Hilgigars is linked to its existing one-fight steal warning and item routes, and the Lucid Plains Friendly Yeti remains distinct from the ordinary Yeti. The Pualei Plains return route has its own Blazer Beetle/Goblin Mage/Troll pool and a forest-only Friendly Nymph encounter for 3 Ore, 30 AP, and an Emerald; the friendly form remains separate from hostile Nymph. Quina leaves when the Mountain Path begins, so the local Eat entries are not available on that first traversal; alternate earlier teachers and uncertain re-entry are documented. Hilgigars' GameFAQs drop slots and Jegged's prose list remain in conflict. Pinnacle Rocks has a separate Sand Scorpion/Seeker Bat/Zaghnol [B] pool; the standard Zaghnol record is shared with the Outer Continent areas and distinct from the Festival opponent. Seeker Bat's Night Eat result is recorded, and the reported Caves of Narshe steal/drop transposition remains explicit. Fossil Roo adds Abomination, Feather Circle, and a shared Griffin/Seeker Bat area pool; Night and LV4 Holy/White Wind opportunities link to their existing checklists. The hostile Feather Circle's Water resistance conflict remains source-marked, and its ordinary form stays separate from Friendly Feather Circle. Lost Continent Feather Circle entries are scoped Blue Magic and friendly-creature opportunities, not a complete regional roster. The Disc II Iifa Tree first visit has separate Tree Roots and Inner Roots pools, fixed Zombie/Dracozombie descent fights, and Soulcage's one-time steals; Dracozombie and Zombie retain unresolved elemental-read conflicts, while Stroper and Dracozombie link to the existing LV5 Death objective. Return to Madain Sari adds Scarlet Hair's Zidane-only boss duel with HP/MP source conflicts and one-time Ether/Poison Knuckles steals. The next Iifa Tree return adds Mistodon [A] with a fixed upper-perch pair, Jegged's separately reported solo after Dagger leaves, and a downhill encounter pool whose random/story-wave status and repeat access remain disputed. Its sourced profile, steal/drop table, Sleep attack, and optional Angel's Snack Eat opportunity link to the return route and cutoff. Quale is a separate optional boss tied to the shared 99-frog objective, with its four Elixir drop slots, steals, and Gastro Fork quest reward recorded. The Festival uses Hunt-only Fang and Mu variants and a separate Zaghnol boss. Trick Sparrow reward/steal claims, Mu's elemental traits, and Zaghnol's event steals preserve their source conflicts. Mount Gulug covers its source-listed random enemy families, three fixed Red Dragon groups, and Meltigemini. Pandemonium distinguishes its random variants, Mover trio, three scripted party-split fights, and Silver Dragon/Garland/Kuja sequence. Nova Dragon's one-time fight includes the conditional Grand Armor steal. Memoria adds Hades, the four revived guardians, Deathguise, and Kraken's two tentacle components; their disputed HP, Hades shop trigger, right-tentacle steal, and move-side assignments remain explicit. Final Preparations adds Ozma with its Friendly Creatures-dependent reach and Shadow affinity. Trance Kuja's HP and Necron's steal tiers preserve source differences. Ipsen's Castle separates the initial, stairwell/lift, mural-room, and treasure-route pools from fixed Taharka. Cerberus, Gargoyle, and Veteran link Auto-Life, Mighty Guard, and Doom to Quina's checklist. Tonberry HP and Ice weakness, Veteran MP, and Taharka's stats/card/steal data retain source-level distinctions; the inspected GameFAQs and RPGClassics references agree on Taharka's 29,186 HP. The Earth Shrine's fixed Earth Guardian encounter now records its cross-checked stats, Earth Shake teacher entry, one-time Avenger/Rubber Suit steals, Atomos card, and guaranteed Phoenix Pinion. Other areas and release-by-release parity remain to be researched.",
+  note: "Partial enemy reference for the opening Alexandria Masked Man and Crash Site Baku; Treno's Disc II Knight's House arena Griffin, Evil Forest, Ice Cavern/Nolrich Heights, Gizamaluke's Grotto, Burmecia and its surrounding world-map region, Cleyra, the Alexandria rescue, both Tantarian library windows, Dali, Cargo Ship, Summit Station, Lindblum Plateau and lowlands, Qu's Marsh, Outer Continent and Magdalene Forest, Forgotten Continent field terrains, Conde Petie Mountain Path/Lucid Plains the Pualei Plains return route, Desert Palace, Ipsen's Castle, Pinnacle Rocks, Fossil Roo, both Disc II Iifa Tree visits, the return to Madain Sari, scoped Lost Continent Feather Circle and Lanar Island/Blairsurpass Plains Anemone opportunities, Return to Gaia (Quale, the four source-listed Disc IV continent rosters (Mist, Outer, Lost, and Forgotten) and the scoped Sacrobless Island Gimme Cat opportunity), Mount Gulug, Pandemonium, the Disc IV Iifa Tree battle, Memoria, Final Preparations, and the final battle. Evil Forest covers its source-listed trail pool, both Prison Cage rescue fights, the post-crash Baku battle, Plant Brain, and the three-Plant-Spider escape battle; the second Prison Cage HP disagreement remains explicit. Ice Cavern covers the three mist-jet enemy types and the combined Black Waltz 1/Sealion battle; the boss HP and levels are cross-checked, and the Sealion orb-phase spell disagreement is kept source-specific. Gizamaluke's Grotto covers Hornet, Lamia, Skeleton, Type A, two scripted Type A pairs, and Gizamaluke; the Dali Skeleton listing remains separately disputed, and the boss's three one-time steals link to the existing warning and later item recovery. Burmecia separates its Basilisk/Ironite/Magic Vice random pool, the three optional Mimic chest fights, the fixed Type A pair, Beatrix's one-time boss steals, and the wider Burmecia/Cleyra regional pool. Beatrix's level/HP/MP and scripted end condition remain disputed; Magic Vice's first steal slot and Type A's EXP/steal-table printings retain source conflicts. The regional pool includes the Daines-horse Basin Night opportunity and its separately listed Skeleton appearance without implying encounter rates. Cleyra adds five room-specific Trunk pools, a forced Sand Scorpion pit battle, three forced Soldier return fights, five fixed assault waves, Antlion, and Beatrix. Carrion Worm, Dragonfly, and Zuu link to Quina's existing Blue Magic objective; the Sand Golem table is explicitly for its Core, Soldier [A] is distinct from Alexandria's Soldier [B], and Beatrix's Cleyra MP disagreement remains source-marked. Both bosses connect their one-time steals to existing warnings, cutoffs, and item paths. The Alexandria rescue adds Beatrix's third boss battle with its source-listed Phoenix Down, Ice Brand, and Survival Vest steals and links the encounter to its existing cutoff. Tantarian now has separate Disc II timed and Disc III final-library encounters sharing one boss profile, steal table, guaranteed Running Shoes drop, Ramuh Card note, and defeat objective; the final library window links to its conditional missable warning and cutoff. Its Level 41/21,997 HP profile is cross-checked, open-book behavior and combat facts are recorded, and Jegged's steal probabilities are labeled per connected attempt. The return Gargan Roo ride adds Ralvuimago as a separate boss profile and encounter linked to its existing three-steal warning, cutoff, and item recovery paths; HP, Oak Staff tier, and Ether-drop count differences remain source-marked. Nolrich Heights is a separate world-map pool for Carve Spider, Mu, and Python; the adjacent Gunitas Basin pool additionally includes Goblin. Mu's Friendly Monster appearance remains separate from its combat data. Dali's optional underground pool distinguishes the door-triggered Ghost/Vice encounters from the disputed Skeleton listing and records the reported Skeleton + Vice/Ghost-only formations. Black Waltz 2 is a separate one-time boss encounter linked to its steal objective, cutoff, and recovery warning; its field location, Mini vulnerability, and four-Ether drop table preserve source-specific differences. Summit Station adds the Disc II Black Waltz 3 rematch as a distinct boss record and encounter, linked to its existing three-steal objective, warning, and cutoff. GameFAQs and Jegged cross-check Level 9 and 1,292 HP; StrategyWiki reports 1,300, while GameFAQs and Jegged differ on the Flame Staff steal-slot label. Freeze behavior and Dagger’s protected role are recorded. Cargo Ship now has its own first Black Waltz 3 profile and encounter, separate from the later rematch; its three steals link to the existing cutoff and recovery routes. GameFAQs lists no weakness while Caves of Narshe and EliteGrindLab list Wind, and the RPGClassics walkthrough says Silver Greaves where its bestiary and other guides say Silver Gloves. Release parity remains unverified. Bentini Heights now has a world-map encounter pool using the existing Carve Spider, Mu, Ladybird, and Mandragora records plus ordinary Trick Sparrow. GameFAQs lists Mu, Mandragora, and Trick Sparrow; Jegged's wider regional enemy list also names Carve Spider and Ladybird, and the friendly Ghost is kept separate from hostile encounters. Trick Sparrow's ordinary stats, loot, Wind weakness, Earth nullification, and Matra Magic teacher entry are modeled separately from the Festival variant; Quina is not in the immediate Summit Station party. Gargan Roo now separates its Crawler/Dragonfly random pool from the outbound Ralvurahva boss and connects the two steals to the existing warning, cutoff, and item recovery paths. The boss HP alternatives and steal-rate disagreement remain explicit, and the temporary party's Quina limitation is recorded. Lindblum separates Plateau mountain/forest pools, lowland enemies around Dragon's Gate and Chocobo Forest, and the first Qu's Marsh Axolotl/Gigan Toad [A] pool; the later Outer Continent marsh has its own Sahagin/Gigan Toad [B] pool, while Lanar Island and Blairsurpass Plains each have a scoped Anemone Bad Breath opportunity; full pond rosters and Gigan Toad variant placements remain unresolved. Outer Continent models dirt, grass, marsh, forest, and beach rosters across Donna Plains, Dyshnose Shores, Gegalrich Shores, Kognish Shores, and a separate Magdalene Forest world-map pool. Forgotten Continent keeps Blairsurpass Plains and Seaways Canyon terrain pools separate, including overworld Adamantoise and Friendly Jabberwock, with the shorter GameFAQs/Jegged roster differences and ordinary Jabberwock EXP disagreement retained. Friendly Ladybird is distinct from ordinary Ladybird; Cactuar level/AP, Goblin Mage AP, and Zaghnol MP/AP differences remain explicit. The Outer Continent world-map teachers and Dead Forest Myconid/Zemzelett teachers link to the shared Blue Magic objective; White Wind and Matra Magic remain available if missed in Cleyra. The Dead Forest field area is modeled separately, with Griffin, Myconid, and Zemzelett in its own pool; Myconid and Zemzelett link to the shared Mighty Guard and White Wind checklist. Conde Petie Mountain Path and Lucid Plains have separate random rosters, Hilgigars is linked to its existing one-fight steal warning and item routes, and the Lucid Plains Friendly Yeti remains distinct from the ordinary Yeti. The Pualei Plains return route has its own Blazer Beetle/Goblin Mage/Troll pool and a forest-only Friendly Nymph encounter for 3 Ore, 30 AP, and an Emerald; the friendly form remains separate from hostile Nymph. Quina leaves when the Mountain Path begins, so the local Eat entries are not available on that first traversal; alternate earlier teachers and uncertain re-entry are documented. Hilgigars' GameFAQs drop slots and Jegged's prose list remain in conflict. Pinnacle Rocks has a separate Sand Scorpion/Seeker Bat/Zaghnol [B] pool; the standard Zaghnol record is shared with the Outer Continent areas and distinct from the Festival opponent. Seeker Bat's Night Eat result is recorded, and the reported Caves of Narshe steal/drop transposition remains explicit. Fossil Roo adds Abomination, Feather Circle, and a shared Griffin/Seeker Bat area pool; Night and LV4 Holy/White Wind opportunities link to their existing checklists. The hostile Feather Circle's Water resistance conflict remains source-marked, and its ordinary form stays separate from Friendly Feather Circle. Lost Continent Feather Circle entries are scoped Blue Magic and friendly-creature opportunities, not a complete regional roster. The Disc II Iifa Tree first visit has separate Tree Roots and Inner Roots pools, fixed Zombie/Dracozombie descent fights, and Soulcage's one-time steals; Dracozombie and Zombie retain unresolved elemental-read conflicts, while Stroper and Dracozombie link to the existing LV5 Death objective. Return to Madain Sari adds Scarlet Hair's Zidane-only boss duel with HP/MP source conflicts and one-time Ether/Poison Knuckles steals. The next Iifa Tree return adds Mistodon [A] with a fixed upper-perch pair, Jegged's separately reported solo after Dagger leaves, and a downhill encounter pool whose random/story-wave status and repeat access remain disputed. Its sourced profile, steal/drop table, Sleep attack, and optional Angel's Snack Eat opportunity link to the return route and cutoff. Quale is a separate optional boss tied to the shared 99-frog objective, with its four Elixir drop slots, steals, and Gastro Fork quest reward recorded. The Festival uses Hunt-only Fang and Mu variants and a separate Zaghnol boss. Trick Sparrow reward/steal claims, Mu's elemental traits, and Zaghnol's event steals preserve their source conflicts. Mount Gulug covers its source-listed random enemy families, three fixed Red Dragon groups, and Meltigemini. Pandemonium distinguishes its random variants, Mover trio, three scripted party-split fights, and Silver Dragon/Garland/Kuja sequence. Nova Dragon's one-time fight includes the conditional Grand Armor steal. Memoria adds Hades, the four revived guardians, Deathguise, and Kraken's two tentacle components; their disputed HP, Hades shop trigger, right-tentacle steal, and move-side assignments remain explicit. Final Preparations adds Ozma with its Friendly Creatures-dependent reach and Shadow affinity. Trance Kuja's HP and Necron's steal tiers preserve source differences. Ipsen's Castle separates the initial, stairwell/lift, mural-room, and treasure-route pools from fixed Taharka. Cerberus, Gargoyle, and Veteran link Auto-Life, Mighty Guard, and Doom to Quina's checklist. Tonberry HP and Ice weakness, Veteran MP, and Taharka's stats/card/steal data retain source-level distinctions; the inspected GameFAQs and RPGClassics references agree on Taharka's 29,186 HP. The Earth Shrine's fixed Earth Guardian encounter now records its cross-checked stats, Earth Shake teacher entry, one-time Avenger/Rubber Suit steals, Atomos card, and guaranteed Phoenix Pinion. The PAL PlayStation [Mst2] table adds 27 named Disc III Mist Continent area pools using source-listed identity unions without inferring exact terrain formations, quantities, or rates. Hostile Garuda is modeled separately from Friendly Garuda, and the Disc IV Mist hostile roster includes Garuda while Friendly Creatures remain in their own quest pool. RPGClassics omits Popos Heights for the hostile form; Friendly Garuda's 6,583 HP is recorded as a single-source claim because GameFAQs leaves that field blank. Other areas and release-by-release parity remain to be researched.",
 };
