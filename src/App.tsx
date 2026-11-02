@@ -2135,7 +2135,18 @@ function Reference({ profile, profileCount, profileMessage, onExport, onImport, 
                       })}</div>
                     </div>}
                     <ul className="enemy-strategies">{enemy.strategies.map((strategy) => <li key={strategy.title}><strong>{strategy.title}</strong><span>{strategy.detail}</span></li>)}</ul>
-                    {encounterTitles.length > 0 && <div className="enemy-encounter-list"><h4>Encounter locations</h4><ul>{encounterTitles.map((encounter) => <li key={encounter.id}><strong>{encounter.kind === "random-pool" ? "Random encounter pool" : encounter.kind === "boss" ? "Story boss" : "Fixed encounter"}</strong><span>{encounter.title}</span><small>{encounter.location}</small></li>)}</ul></div>}
+                    {encounterTitles.length > 0 && <div className="enemy-encounter-list"><h4>Encounter locations</h4><ul>{encounterTitles.map((encounter) => <li key={encounter.id}>
+                      <strong>{encounter.kind === "random-pool" ? "Random encounter pool" : encounter.kind === "boss" ? "Story boss" : "Fixed encounter"}</strong>
+                      <span>{encounter.title}</span>
+                      <small>{encounter.location}</small>
+                      {encounter.sourceFormations && encounter.sourceFormations.length > 0 && <details className="enemy-source-formations">
+                        <summary>Source-listed formations · {encounter.sourceFormations.length} alternatives; rates not listed</summary>
+                        <ul>{encounter.sourceFormations.map((sourceFormation, formationIndex) => <li key={`${sourceFormation.terrain}-${formationIndex}`}>
+                          <strong>{sourceFormation.terrain}</strong>
+                          <span>{sourceFormation.members.map((member) => `${member.quantity}× ${enemyRecords.find((entry) => entry.id === member.enemyId)?.name ?? member.enemyId}`).join(" + ")}</span>
+                        </li>)}</ul>
+                      </details>}
+                    </li>)}</ul></div>}
                     {enemy.notes.map((note) => <p className="enemy-conflict-note" key={note}>{note}</p>)}
                     {relatedMissables.length > 0 && <div className="enemy-cutoff-links">
                       {relatedMissables.map((record) => <p key={record.id}><strong>One-time window:</strong> {record.deadline} <button type="button" className="inline-link" onClick={() => onNavigate("missables")}>Review missable</button></p>)}

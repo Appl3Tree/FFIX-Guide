@@ -1410,7 +1410,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "journey-burmecia-region-enemy-loot",
             kind: "optional",
             text: "If you want battle items, use the linked bestiary and item routes for Lizard Man, Nymph, Sand Scorpion, Skeleton, and Yeti when you meet them in the surrounding Burmecia/Cleyra world-map region. Try any desired steals before ending the battle; KO enemies if pursuing drops.",
-            detail: "GameFAQs lists Lizard Man, Nymph, Sand Scorpion, and Yeti under Burmecia Area Enemies and separately says Skeletons also occur in that region; the routes do not map every species to an exact world-map tile or formation. The PAL [Mst1] table also catalogs 22 named Disc I/II Mist Continent area pools, including terrain alternatives and separate Friendly Creature forms; these are reference rosters, not a route or access guarantee. Only an enemy's Always item drop is guaranteed on a KO victory; steals must succeed and other drops are conditional. This regional pool is distinct from Burmecia city's Basilisk, Ironite, and Magic Vice encounters. These optional loot chances are not completion objectives.",
+            detail: "GameFAQs lists Lizard Man, Nymph, Sand Scorpion, and Yeti under Burmecia Area Enemies and separately says Skeletons also occur in that region; the routes do not map every species to an exact world-map tile or formation. The PAL [Mst1] table catalogs 18 named Disc I/II Mist Continent areas with terrain-specific hostile formations and separate Friendly Creature forms; this is a reference list, not a route or access guarantee. Only an enemy's Always item drop is guaranteed on a KO victory; steals must succeed and other drops are conditional. This regional pool is distinct from Burmecia city's Basilisk, Ironite, and Magic Vice encounters. These optional loot chances are not completion objectives.",
           },
         ],
       },
@@ -6343,7 +6343,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "gaia-return-friendly-creature-recheck",
             kind: "optional",
             text: "If an earlier Friendly Creature exchange remains unfinished, use the Disc IV Mist Continent routes to look again for Friendly Mu, Ghost, Ladybird, Yeti, Nymph, and Garuda. Give each its requested item if the exchange is still pending.",
-            detail: "The PAL Monster List's [Mst3] table lists all six Friendly Creature forms on Disc IV and gives terrain-specific encounters for 27 named Mist Continent areas. The guide records an identity union for each area without source quantities or rates. Friendly forms are separate non-hostile quest appearances; this route can recover an unclaimed exchange without repeating a completed reward.",
+            detail: "The PAL Monster List's [Mst3] table lists all six Friendly Creature forms on Disc IV and gives terrain-specific encounters for 27 named Mist Continent areas. The guide records hostile formations and listed quantities by terrain; the source provides no encounter rates. Friendly forms are separate non-hostile quest appearances; this route can recover an unclaimed exchange without repeating a completed reward.",
             objectiveIds: [
               "disc-1.ice-cavern.mu-friendly-monster",
               "disc-2.journey-to-treno.friendly-ghost",

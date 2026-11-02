@@ -33,22 +33,25 @@ test("Disc IV continent rosters match the source-listed member sets", () => {
   }
 });
 
-test("Disc I/II Mist Continent records all 22 Mst1 areas and separates Friendly Creature entries", () => {
+test("Disc I/II Mist Continent records all 18 Mst1 areas, formations, and Friendly Creature entries", () => {
   const areaNames = [
-    "Gunitas Basin", "Melda Plains", "Nolrich Heights", "Lindblum Plateau", "Eunorus Plains", "Tuhandra Shores", "Lachenta Wetlands", "Nomarania Beach", "King Ed Plains", "Metalark Shores", "Makiki Beach", "Derek Beach", "Lanshake Island", "Suma Archipelago", "Deadly Cape", "Edgecry Coast", "Togull Beach", "Popos Heights", "Daines-horse Basin", "Vube Desert", "Eesistern Coast", "Bentini Heights",
+    "Gunitas Basin", "Melda Plains", "Nolrich Heights", "Lindblum Plateau", "Eunorus Plains", "Tuhandra Shores", "Lachenta Wetlands", "Nomarania Beach", "King Ed Plains", "Metalark Shores", "Makiki Beach", "Derek Beach", "Lanshake Island", "Popos Heights", "Daines-horse Basin", "Vube Desert", "Eesistern Coast", "Bentini Heights",
   ];
   const pools = areaNames.map((area) => enemyEncounters.find((encounter) => encounter.id === `encounter.mist-continent-disc-1-2.${area.toLowerCase().replaceAll(" ", "-")}`));
   const rosterFor = (area) => pools.find((pool) => pool?.id.endsWith(`.${area.toLowerCase().replaceAll(" ", "-")}`))?.formation.map((entry) => entry.enemyId).sort();
+  const hasSourceFormation = (pool, terrain, members) => pool?.sourceFormations?.some((entry) => entry.terrain === terrain && entry.members.map((member) => `${member.enemyId}:${member.quantity}`).sort().join(",") === [...members].sort().join(","));
   const burmeciaRoute = walkthroughChapters.find((chapter) => chapter.areaId === "disc-1.journey-to-burmecia");
   const regionalLootStep = burmeciaRoute?.sections.find((section) => section.id === "journey-daines-horse-basin-detours")?.steps.find((step) => step.id === "journey-burmecia-region-enemy-loot");
 
-  assert.equal(pools.length, 22);
+  assert.equal(pools.length, 18);
   for (const pool of pools) {
     assert.ok(pool, "each PAL [Mst1] area should have a Disc I/II encounter record");
     assert.equal(pool.kind, "random-pool");
     assert.ok(pool.sourceIds.includes("gamefaqs-monster-list-20490"));
-    assert.ok(pool.notes.some((note) => note.includes("[Mst1]") && note.includes("one battle formation") && note.includes("quantities")));
+    assert.ok(pool.notes.some((note) => note.includes("[Mst1]") && note.includes("quantities are recorded") && note.includes("rates are not provided")));
     assert.ok(pool.formation.every((entry) => entry.quantity === null));
+    assert.ok(pool.sourceFormations?.length > 0);
+    assert.ok(pool.sourceFormations.flatMap((entry) => entry.members).every((member) => member.quantity > 0 && !member.enemyId.startsWith("enemy.friendly-") && pool.formation.some((entry) => entry.enemyId === member.enemyId)));
     for (const member of pool.formation) {
       assert.ok(enemyRecords.find((enemy) => enemy.id === member.enemyId)?.encounterIds.includes(pool.id), `${member.enemyId} lacks reciprocal link to ${pool.id}`);
     }
@@ -57,7 +60,7 @@ test("Disc I/II Mist Continent records all 22 Mst1 areas and separates Friendly 
   assert.deepEqual(rosterFor("Gunitas Basin"), ["enemy.goblin", "enemy.mu", "enemy.python"]);
   assert.deepEqual(rosterFor("Nolrich Heights"), ["enemy.carve-spider", "enemy.friendly-mu", "enemy.python"]);
   assert.deepEqual(rosterFor("Eunorus Plains"), ["enemy.hedgehog-pie", "enemy.ladybird", "enemy.serpion", "enemy.vice"]);
-  assert.deepEqual(rosterFor("Togull Beach"), ["enemy.axe-beak", "enemy.bandersnatch", "enemy.gigan-octopus", "enemy.ironite", "enemy.lizard-man", "enemy.mandragora", "enemy.serpion", "enemy.whale-zombie"]);
+  assert.equal(rosterFor("Togull Beach"), undefined, "Togull Beach first appears in the source's [Mst2] Disc III table");
   assert.deepEqual(rosterFor("Popos Heights"), ["enemy.friendly-garuda", "enemy.garuda", "enemy.grand-dragon"]);
   assert.deepEqual(rosterFor("Daines-horse Basin"), ["enemy.lizard-man", "enemy.skeleton", "enemy.yeti"]);
   assert.deepEqual(rosterFor("Vube Desert"), ["enemy.lizard-man", "enemy.nymph", "enemy.sand-scorpion", "enemy.skeleton"]);
@@ -67,7 +70,9 @@ test("Disc I/II Mist Continent records all 22 Mst1 areas and separates Friendly 
   for (const enemyId of ["enemy.friendly-mu", "enemy.friendly-garuda", "enemy.friendly-ghost"]) {
     assert.equal(enemyRecords.find((enemy) => enemy.id === enemyId)?.kind, "friendly");
   }
-  assert.ok(regionalLootStep?.detail.includes("[Mst1]") && regionalLootStep.detail.includes("22 named Disc I/II"));
+  assert.ok(hasSourceFormation(pools.find((pool) => pool?.id.endsWith(".gunitas-basin")), "Grass", ["enemy.goblin:1", "enemy.python:1"]));
+  assert.ok(hasSourceFormation(pools.find((pool) => pool?.id.endsWith(".gunitas-basin")), "Forest", ["enemy.python:3"]));
+  assert.ok(regionalLootStep?.detail.includes("[Mst1]") && regionalLootStep.detail.includes("18 named Disc I/II"));
   assert.ok(burmeciaRoute?.sections.find((section) => section.id === "journey-daines-horse-basin-detours")?.sourceIds.includes("gamefaqs-monster-list-20490"));
   assert.ok(sources.find((entry) => entry.id === "gamefaqs-monster-list-20490")?.notes.includes("[Mst1]"));
 });
@@ -101,14 +106,20 @@ test("Disc III Mist Continent records all 27 Mst2 areas and separates ordinary G
     assert.equal(pool.kind, "random-pool");
     assert.equal(pool.chapterId, "disc-3.aerial-exploration");
     assert.ok(pool.sourceIds.includes("gamefaqs-monster-list-20490"));
-    assert.ok(pool.notes.some((note) => note.includes("[Mst2]") && note.includes("not a single battle formation") && note.includes("rates")));
+    assert.ok(pool.notes.some((note) => note.includes("[Mst2]") && note.includes("quantities are recorded") && note.includes("rates are not provided")));
     assert.ok(pool.formation.every((entry) => entry.quantity === null));
+    assert.ok(pool.sourceFormations?.length > 0);
+    assert.ok(pool.sourceFormations.flatMap((entry) => entry.members).every((member) => member.quantity > 0 && !member.enemyId.startsWith("enemy.friendly-") && pool.formation.some((entry) => entry.enemyId === member.enemyId)));
     for (const member of pool.formation) {
       assert.ok(enemyRecords.find((enemy) => enemy.id === member.enemyId)?.encounterIds.includes(pool.id), `${member.enemyId} lacks reciprocal link to ${pool.id}`);
     }
   }
 
   assert.deepEqual(gunitas?.formation.map((entry) => entry.enemyId).sort(), ["enemy.friendly-mu", "enemy.goblin", "enemy.python"].sort());
+  assert.equal(gunitas?.sourceFormations.filter((entry) => entry.terrain === "Grass").length, 3);
+  assert.ok(gunitas?.sourceFormations.filter((entry) => entry.terrain === "Grass").every((entry) => !entry.members.some((member) => member.enemyId === "enemy.friendly-mu")));
+  assert.ok(gunitas?.sourceFormations.some((entry) => entry.terrain === "Grass" && entry.members.length === 1 && entry.members[0].enemyId === "enemy.goblin" && entry.members[0].quantity === 2));
+  assert.ok(gunitas?.sourceFormations.some((entry) => entry.terrain === "Grass" && entry.members.length === 1 && entry.members[0].enemyId === "enemy.python" && entry.members[0].quantity === 3));
   assert.deepEqual(popos?.formation.map((entry) => entry.enemyId).sort(), ["enemy.friendly-garuda", "enemy.garuda", "enemy.grand-dragon"].sort());
   assert.equal(ordinary?.kind, "ordinary");
   assert.equal(ordinary?.stats.find((entry) => entry.field === "HP")?.value, 3521);
@@ -159,8 +170,10 @@ test("Disc IV Mist Continent records all 27 Mst3 areas and keeps hostile and Fri
     assert.equal(pool.kind, "random-pool");
     assert.equal(pool.chapterId, "disc-4.return-to-gaia");
     assert.ok(pool.sourceIds.includes("gamefaqs-monster-list-20490"));
-    assert.ok(pool.notes.some((note) => note.includes("[Mst3]") && note.includes("one battle formation") && note.includes("quantities")));
+    assert.ok(pool.notes.some((note) => note.includes("[Mst3]") && note.includes("quantities are recorded") && note.includes("rates are not provided")));
     assert.ok(pool.formation.every((entry) => entry.quantity === null));
+    assert.ok(pool.sourceFormations?.length > 0);
+    assert.ok(pool.sourceFormations.flatMap((entry) => entry.members).every((member) => member.quantity > 0 && !member.enemyId.startsWith("enemy.friendly-") && pool.formation.some((entry) => entry.enemyId === member.enemyId)));
     for (const member of pool.formation) {
       assert.ok(enemyRecords.find((enemy) => enemy.id === member.enemyId)?.encounterIds.includes(pool.id), `${member.enemyId} lacks reciprocal link to ${pool.id}`);
       if (friendlyObjectiveByEnemy[member.enemyId]) {
@@ -175,6 +188,10 @@ test("Disc IV Mist Continent records all 27 Mst3 areas and keeps hostile and Fri
   assert.deepEqual(rosterFor("Vube Desert"), ["enemy.friendly-nymph", "enemy.lizard-man", "enemy.malboro-pandemonium", "enemy.mistodon-b", "enemy.nymph", "enemy.sand-scorpion", "enemy.skeleton"]);
   assert.deepEqual(rosterFor("Bentini Heights"), ["enemy.carve-spider", "enemy.dracozombie", "enemy.friendly-ghost", "enemy.ghost", "enemy.mandragora", "enemy.trick-sparrow"]);
   assert.deepEqual(rosterFor("Zamo Basin"), ["enemy.abomination", "enemy.adamantoise", "enemy.clipper", "enemy.dracozombie", "enemy.hedgehog-pie", "enemy.malboro-pandemonium", "enemy.mistodon-b", "enemy.serpion", "enemy.worm-hydra", "enemy.zombie"]);
+  const gunitas = pools.find((pool) => pool?.id.endsWith(".gunitas-basin"));
+  assert.ok(gunitas?.sourceFormations.some((entry) => entry.terrain === "Grass" && entry.members.map((member) => `${member.enemyId}:${member.quantity}`).sort().join(",") === "enemy.goblin:1,enemy.python:1"));
+  assert.ok(gunitas?.sourceFormations.some((entry) => entry.terrain === "Grass" && entry.members.length === 1 && entry.members[0].enemyId === "enemy.mistodon-b" && entry.members[0].quantity === 2));
+  assert.ok(pools.find((pool) => pool?.id.endsWith(".alexandria-plateau"))?.notes.some((note) => note.includes("repeats the 1x Skeleton mountain row")));
   assert.equal(areaHostileIds.length, 32);
   assert.deepEqual(areaHostileIds.filter((enemyId) => !broadMistIds.includes(enemyId)), ["enemy.abomination", "enemy.nymph", "enemy.zombie"]);
   assert.ok(broadMistIds.every((enemyId) => areaHostileIds.includes(enemyId)));
