@@ -4152,7 +4152,7 @@ if (
       !path.sourceIds.includes("gamefaqs-shops-71891") || !path.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
       !path.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.optional-shop-stock");
   }) ||
-  !xiamutDragonGateStardust?.conditions.includes("GameFAQs Shops and Caves of Narshe list 750 Gil") ||
+  !xiamutDragonGateStardust?.conditions.includes("GameFAQs Shops and Caves of Narshe's general rods reference list 750 Gil") ||
   !xiamutDragonGateStardust?.conditions.includes("Xiamut's older PlayStation Dragon Gate table") ||
   !xiamutDragonGateStardust?.conditions.includes("760 Gil") ||
   !xiamutDragonGateMagesHat?.conditions.includes("Xiamut's older PlayStation Dragon Gate table also lists Mage's Hat for 600 Gil") ||
@@ -7834,13 +7834,70 @@ if (
     path.cost?.amount !== 750 ||
     !path.sourceIds.includes("gamefaqs-shops-71891") ||
     !path.sourceIds.includes("cavesofnarshe-ff9-rods") ||
+    !path.sourceIds.includes("cavesofnarshe-ff9-disc-2-map") ||
     !path.sourceIds.includes("gamefaqs-shop-lists-9772") ||
     !path.sourceIds.includes("rpgclassics-shops") ||
-    !path.conditions.includes("GameFAQs Shops and Caves of Narshe list 750 Gil") ||
-    !path.conditions.includes("GameFAQs Items, the older GameFAQs Shop Lists, Xiamut's older PlayStation Dragon Gate table, and RPGClassics Shops list 760 Gil")
+    !path.conditions.includes("GameFAQs Shops and Caves of Narshe's general rods reference list 750 Gil") ||
+    !path.conditions.includes("Caves of Narshe's Disc II map lists Stardust Rod at Conde Petie for 1,100 Gil")
   )
 ) {
-  errors.push("Stardust Rod shop paths must use the listed 750-Gil shop-table price while preserving both 760-Gil listings and their source links.");
+  errors.push("Stardust Rod shop paths must use the GameFAQs 750-Gil price and preserve the 760-Gil references plus the Conde Petie Disc II map's 1,100-Gil entry.");
+}
+const condePetieShopObjectiveId = "disc-2.outer-continent.conde-petie-shop-stock";
+const condePetieShopIds = new Set(["conde-petie.weapon-shop", "conde-petie.item-shop"]);
+const condePetieShopPaths = itemAcquisitionPaths.filter((path) => path.chapterId === "disc-2.outer-continent" && condePetieShopIds.has(path.shopId ?? ""));
+const expectedCondePetieShopPrices = new Map([
+  ["game-item.poison-knuckles", 5000], ["game-item.multina-racket", 750], ["game-item.stardust-rod", 750],
+  ["game-item.flame-staff", 1100], ["game-item.ice-staff", 980], ["game-item.lightning-staff", 1200],
+  ["game-item.oak-staff", 2400], ["game-item.mythril-fork", 4700], ["game-item.mythril-armlet", 500],
+  ["game-item.magic-armlet", 1000], ["game-item.lamias-tiara", 800], ["game-item.ritual-hat", 1000],
+  ["game-item.adaman-vest", 1600], ["game-item.magician-cloak", 1850], ["game-item.potion", 50],
+  ["game-item.phoenix-down", 150], ["game-item.echo-screen", 50], ["game-item.soft", 100],
+  ["game-item.antidote", 50], ["game-item.eye-drops", 50], ["game-item.annoyntment", 150], ["game-item.tent", 800],
+]);
+const condePetieNewShopItemIds = new Set([
+  "game-item.multina-racket", "game-item.ice-staff", "game-item.ritual-hat", "game-item.magician-cloak",
+  "game-item.potion", "game-item.phoenix-down", "game-item.echo-screen", "game-item.soft", "game-item.antidote",
+  "game-item.eye-drops", "game-item.annoyntment", "game-item.tent",
+]);
+const condePetieShopPathItems = new Set(condePetieShopPaths.map((path) => path.itemId));
+const condePetieShopItemSources = ["gamefaqs-shops-71891", "gamefaqs-synthesis-xiamut-38565", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops"];
+const condePetieShopObjective = objectives.find((objective) => objective.id === condePetieShopObjectiveId);
+const condePetieShopWalkthrough = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.outer-continent")
+  ?.sections.flatMap((section) => section.steps).find((step) => step.id === "conde-petie-shopping");
+if (condePetieShopPaths.length !== 22 || condePetieShopPathItems.size !== expectedCondePetieShopPrices.size ||
+  [...expectedCondePetieShopPrices.keys()].some((itemId) => !condePetieShopPathItems.has(itemId)) ||
+  condePetieShopPaths.some((path) => path.method !== "shop" ||
+    (condePetieNewShopItemIds.has(path.itemId) && path.availability !== "window-unverified") ||
+    path.cost?.amount !== expectedCondePetieShopPrices.get(path.itemId) ||
+    !path.walkthroughObjectiveIds?.includes(condePetieShopObjectiveId) ||
+    condePetieShopItemSources.some((sourceId) => !path.sourceIds.includes(sourceId)))) {
+  errors.push(`Conde Petie must map all 14 listed equipment products and eight supplies to sourced shop paths, keeping the twelve new routes window-unverified; found ${condePetieShopPaths.length}.`);
+}
+if (!condePetieShopObjective || condePetieShopObjective.verification !== "partial" ||
+  condePetieShopItemSources.some((sourceId) => !condePetieShopObjective.sourceIds.includes(sourceId)) ||
+  !condePetieShopWalkthrough?.objectiveIds?.includes(condePetieShopObjectiveId) ||
+  !condePetieShopWalkthrough.detail?.includes("28 weapon/armor entries") ||
+  !condePetieShopWalkthrough.detail?.includes("displayed stock and price") ||
+  !condePetieShopWalkthrough.detail?.includes("1,100 Gil") ||
+  !condePetieShopWalkthrough.detail?.includes("700 Gil") ||
+  !condePetieShopWalkthrough.detail?.includes("2,000 Gil")) {
+  errors.push("Conde Petie needs a partial-verification menu-check objective and walkthrough covering the 28-versus-14 source split and all three price conflicts.");
+}
+const condePetieShopConflictPhrases = [
+  ["game-item.multina-racket", "Xiamut lists 700 Gil"],
+  ["game-item.stardust-rod", "the Caves of Narshe Disc II map lists 1,100 Gil"],
+  ["game-item.magician-cloak", "Xiamut lists 2,000 Gil"],
+] as const;
+for (const [itemId, phrase] of condePetieShopConflictPhrases) {
+  const path = condePetieShopPaths.find((entry) => entry.itemId === itemId);
+  if (!path?.conditions?.includes(phrase)) errors.push(`Conde Petie ${itemId} must retain its published price conflict: ${phrase}.`);
+}
+const ritualHatItem = gameItems.find((item) => item.id === "game-item.ritual-hat" && item.category === "equipment");
+const ritualHatAbilities = equipmentAbilityClaims.filter((claim) => claim.itemId === "game-item.ritual-hat");
+if (!ritualHatItem || new Set(ritualHatAbilities.map((claim) => claim.abilityName)).size !== 3 ||
+  !["Counter", "Bright Eyes", "Undead Killer"].every((ability) => ritualHatAbilities.some((claim) => claim.abilityName === ability))) {
+  errors.push("Ritual Hat must exist as equipment and list Counter, Bright Eyes, and Undead Killer claims.");
 }
 const magicianShoesLindblumDisc2Path = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.magician-shoes-post-cleyra-synthesis");
 if (
@@ -8202,8 +8259,9 @@ if (!gameItemIds.has("game-item.magician-cloak") || !magicianCloakSteal || magic
   errors.push("Soulcage's Magician Cloak steal needs a catalog item, linked steal path, and registered equipment provenance.");
 }
 const magicianCloakShopPaths = itemAcquisitionPaths.filter((path) => path.itemId === "game-item.magician-cloak" && (path.method === "shop" || path.method === "mogshop"));
-if (magicianCloakShopPaths.length !== 4 || magicianCloakShopPaths.some((path) => path.cost?.currency !== "gil" || path.cost.amount !== 1850)) {
-  errors.push(`Magician Cloak recovery needs four later shop paths priced at 1,850 Gil; found ${magicianCloakShopPaths.length}.`);
+const magicianCloakLaterShopPaths = magicianCloakShopPaths.filter((path) => path.chapterId !== "disc-2.outer-continent");
+if (magicianCloakShopPaths.length !== 5 || magicianCloakLaterShopPaths.length !== 4 || magicianCloakShopPaths.some((path) => path.cost?.currency !== "gil" || path.cost.amount !== 1850)) {
+  errors.push(`Magician Cloak recovery needs its Conde Petie path plus four later 1,850-Gil shop paths; found ${magicianCloakShopPaths.length}.`);
 }
 if (!sourceInventoryTargets.some((target) => target.itemId === "game-item.magician-cloak" && target.targetQuantity === 5) ||
     !equipmentAbilityClaims.some((claim) => claim.itemId === "game-item.magician-cloak" && claim.abilityName === "Insomniac") ||

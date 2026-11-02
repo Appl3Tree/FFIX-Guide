@@ -498,6 +498,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-3.ipsens-castle"
   ],
   "game-item.magician-cloak": [
+    "disc-2.outer-continent",
     "disc-2.iifa-tree",
     "disc-2.return-to-madain-sari",
     "disc-3.the-home-front",
@@ -540,6 +541,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-1.journey-to-burmecia",
     "disc-2.cleyra",
     "disc-2.return-to-lindblum",
+    "disc-2.outer-continent",
     "disc-3.on-the-high-seas",
     "disc-3.ipsens-castle"
   ],
@@ -758,6 +760,9 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-3.on-the-high-seas",
     "disc-3.aerial-exploration",
     "disc-4.return-to-gaia"
+  ],
+  "game-item.ritual-hat": [
+    "disc-2.outer-continent"
   ],
   "game-item.rubber-helm": [
     "disc-1.evil-forest",
@@ -1015,7 +1020,8 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-1.journey-to-burmecia",
     "disc-2.treno",
     "disc-2.cleyra",
-    "disc-2.return-to-lindblum"
+    "disc-2.return-to-lindblum",
+    "disc-2.outer-continent"
   ],
   "game-item.high-mage-staff": [
     "disc-3.aerial-exploration",

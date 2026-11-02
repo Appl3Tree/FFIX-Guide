@@ -6,7 +6,15 @@ Last updated: 2026-11-02
 
 The project records the claim, source, relevant section, version/platform, access date, verification state, and known conflict for each fact. Walkthroughs are used for scope discovery and fact checking, not copied prose. Critical deadlines and missable consequences require corroboration. Where references disagree, the conflict stays open until evidence resolves it.
 
-The implementation remains incomplete. All 44 chapters are partially authored and source-linked through Necron and the ending on Disc IV. The 521-source register and walkthrough do not establish that the game's content has been comprehensively researched.
+The implementation remains incomplete. All 44 chapters are partially authored and source-linked through Necron and the ending on Disc IV. The 522-source register and walkthrough do not establish that the game's content has been comprehensively researched.
+
+## Conde Petie shop inventory and price cross-check (2026-11-02)
+
+[GameFAQs Shops](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops), [RPGClassics Shops](https://shrines.rpgclassics.com/psx/ffix/shops.shtml), and the [Caves of Narshe Disc II map](https://www.cavesofnarshe.com/ff9/map.php?disc=2) each list 14 Conde Petie weapon/armor products and eight Wendy Grocer supplies. The catalog now links all 22 product types to a Disc II shop path and an optional displayed-menu check. The new paths remain `window-unverified`; published shop tables do not verify active stock or modern-release behavior.
+
+[Xiamut's older PlayStation FAQ](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/38565) lists 28 weapon/armor entries for Conde Petie. Its additional 14 rows are not independently corroborated by the other three shop tables and are not modeled as confirmed stock. The shared tables list Multina Racket at 750 Gil, Stardust Rod at 750 in GameFAQs Shops, 760 in RPGClassics/Xiamut, and 1,100 in the Caves Disc II map, and Magician Cloak at 1,850 Gil; Xiamut instead lists 700, 760, and 2,000 respectively. Caves of Narshe's separate [general rods reference](https://www.cavesofnarshe.com/ff9/weapons.php?type=rod) says 750 Gil for Stardust Rod. Keep the table-specific values visible and ask players to check the displayed menu.
+
+[GameFAQs Items](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/items) and [RPGClassics Armor](https://shrines.rpgclassics.com/psx/ffix/armor.shtml) list Ritual Hat for Conde Petie and agree on its purchase value and ability claims. The item record now includes its Counter, Bright Eyes, and Undead Killer claims; these remain source-derived rather than directly verified in-game.
 
 Partisan Disc II Lindblum seller cross-check (2026-11-02): [Xiamut's older PlayStation FAQ/Walkthrough](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/38565) labels the Lindblum Weapon/Armor Shop as “Disc 2, after attack” and lists Partisan for 1,600 Gil. Its separate tables also list Partisan at Cleyra, Dragon Gate, Fossil Roo, Disc III Lindblum, and Treno. This corroborates the published Disc II post-Cleyra recovery entry and item price; it does not verify the live menu, later item-by-item restocks, or newer releases. The catalog links the source on the Partisan item and Cleyra/Disc II recovery paths while retaining `window-unverified` for live stock.
 

@@ -3516,7 +3516,7 @@ export const gameItems: GameItem[] = [
   { id: "game-item.healing-rod", name: "Healing Rod", category: "equipment", sourceIds: [...iifaTreeSources, "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "gamefaqs-shop-lists-9772", "gamefaqs-equipment-33383", "cavesofnarshe-ff9-rods", "rpgclassics-weapons", "rpgclassics-shops"], verification: "partial" },
   { id: "game-item.lamias-flute", name: "Lamia's Flute", category: "equipment", sourceIds: [...iifaTreeSources, "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "cavesofnarshe-ff9-flutes", "rpgclassics-weapons", "rpgclassics-shops"], verification: "partial" },
   { id: "game-item.brigandine", name: "Brigandine", category: "equipment", sourceIds: [...iifaTreeSources, "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "cavesofnarshe-ff9-brigandine", "rpgclassics-armor", "rpgclassics-shops"], verification: "partial" },
-  { id: "game-item.magician-cloak", name: "Magician Cloak", category: "equipment", sourceIds: ["gamefaqs-iifa-tree-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-shops", "ffwiki-magician-cloak"], verification: "partial" },
+  { id: "game-item.magician-cloak", name: "Magician Cloak", category: "equipment", sourceIds: ["gamefaqs-iifa-tree-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565", "ffwiki-magician-cloak"], verification: "partial" },
   { id: "game-item.mage-staff", name: "Mage Staff", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "gamefaqs-ipsens-castle-71891", "jegged-ipsens-castle", "rpgclassics-shops"], verification: "partial" },
   { id: "game-item.mythril-claws", name: "Mythril Claws", category: "equipment", sourceIds: [...finalStockSources, "gamefaqs-ipsens-castle-71891", "rpgclassics-bestiary-t-z"], verification: "partial" },
   { id: "game-item.poison-knuckles", name: "Poison Knuckles", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-shop-lists-9772", "gamefaqs-equipment-33383", "gamefaqs-abilities-71891", "gamefaqs-return-to-madain-sari-71891", "jegged-return-to-madain-sari", "rpgclassics-bounty-hunters", "rpgclassics-weapons", "rpgclassics-shops", "ffwiki-shops", "elitegrindlab-madain-sari-eidolon-wall", "icksmehl-shops-disc-3", "icksmehl-shops-disc-4"], verification: "partial" },
@@ -3633,9 +3633,10 @@ export const gameItems: GameItem[] = [
   { id: "game-item.mythril-rod", name: "Mythril Rod", category: "equipment", sourceIds: ["gamefaqs-equipment-33383", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-abilities-71891", "gamefaqs-item-ability-10332", "jegged-esto-gaza", "ffuniverse-ff9-guide", "rpgclassics-abilities", "rpgclassics-shops"], verification: "partial" },
   { id: "game-item.gold-helm", name: "Gold Helm", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "gamefaqs-cleyra-71891", "jegged-cleyra", "gamerguides-cleyra", "elitegrindlab-cleyra", "gamefaqs-item-ability-10332"], verification: "partial" },
   { id: "game-item.rosetta-ring", name: "Rosetta Ring", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-ability-10332", "gamefaqs-chocobo-hot-cold-71891", "jegged-chocobo-mountain-cracks", "gamefaqs-stellazzio-71891", "gamefaqs-aerial-exploration-71891", "gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters", "gamefaqs-shops-71891", "rpgclassics-synthesis"], verification: "partial" },
+  { id: "game-item.ritual-hat", name: "Ritual Hat", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "gamefaqs-abilities-71891", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-armor", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.partisan", name: "Partisan", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.broadsword", name: "Broadsword", category: "equipment", sourceIds: [...new Set(["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-dali-71891", "gamefaqs-ipsens-castle-71891", "gamefaqs-abilities-71891", "jegged-dali", "jegged-ipsens-castle", ...prisonCageViviStealPathSources])], verification: "partial" },
-  { id: "game-item.stardust-rod", name: "Stardust Rod", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-shop-lists-9772", "gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "cavesofnarshe-ff9-rods", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
+  { id: "game-item.stardust-rod", name: "Stardust Rod", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-shop-lists-9772", "gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "cavesofnarshe-ff9-rods", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.multina-racket", name: "Multina Racket", category: "equipment", sourceIds: [...southGateDisc1Sources, ...southGateDisc3Sources, "gamefaqs-equipment-33383", "gamefaqs-items-71891", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.flame-staff", name: "Flame Staff", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-equipment-33383", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.ice-staff", name: "Ice Staff", category: "equipment", sourceIds: [...iceStaffReferenceSources, "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
@@ -4560,7 +4561,7 @@ const zornThornShopRecoveryPath = (route: {
   const isFossilRooShop = route.shopId === "fossil-roo.treasure-hunter-shop";
   const isStardustRod = route.itemSlug === "stardust-rod";
   const stardustRodPriceNote = isStardustRod
-    ? " Price discrepancy: GameFAQs Shops and Caves of Narshe list 750 Gil, while GameFAQs Items, the older GameFAQs Shop Lists, Xiamut's older PlayStation Dragon Gate table, and RPGClassics Shops list 760 Gil; this shop path uses the direct GameFAQs Shops-table price."
+    ? " Price discrepancy: GameFAQs Shops and Caves of Narshe's general rods reference list 750 Gil, while GameFAQs Items, the older GameFAQs Shop Lists, Xiamut's older PlayStation Dragon Gate table, and RPGClassics Shops list 760 Gil. Caves of Narshe's Disc II map lists Stardust Rod at Conde Petie for 1,100 Gil. This path uses the direct GameFAQs Shops-table price; inspect the displayed menu in the active release."
     : "";
   return {
     id: route.id,
@@ -4583,7 +4584,7 @@ const zornThornShopRecoveryPath = (route: {
       "gamefaqs-items-71891",
       "gamefaqs-shops-71891",
       ...route.locationSourceIds,
-      ...(isStardustRod ? ["cavesofnarshe-ff9-rods", "gamefaqs-shop-lists-9772", "rpgclassics-shops"] : []),
+      ...(isStardustRod ? ["cavesofnarshe-ff9-rods", "cavesofnarshe-ff9-disc-2-map", "gamefaqs-shop-lists-9772", "rpgclassics-shops"] : []),
       ...(isFossilRooShop ? fossilRooShopAccessSourceIds : []),
     ],
   };
@@ -7355,7 +7356,38 @@ const zidaneEndgameActionLearningEquipmentPaths: ItemAcquisitionPath[] = [
   },
 ];
 
+const condePetieSupplementRows: { slug: string; itemName: string; shopKind: "weapon" | "item"; price: number }[] = [
+  { slug: "multina-racket", itemName: "Multina Racket", shopKind: "weapon", price: 750 },
+  { slug: "ice-staff", itemName: "Ice Staff", shopKind: "weapon", price: 980 },
+  { slug: "ritual-hat", itemName: "Ritual Hat", shopKind: "weapon", price: 1000 },
+  { slug: "magician-cloak", itemName: "Magician Cloak", shopKind: "weapon", price: 1850 },
+  { slug: "potion", itemName: "Potion", shopKind: "item", price: 50 },
+  { slug: "phoenix-down", itemName: "Phoenix Down", shopKind: "item", price: 150 },
+  { slug: "echo-screen", itemName: "Echo Screen", shopKind: "item", price: 50 },
+  { slug: "soft", itemName: "Soft", shopKind: "item", price: 100 },
+  { slug: "antidote", itemName: "Antidote", shopKind: "item", price: 50 },
+  { slug: "eye-drops", itemName: "Eye Drops", shopKind: "item", price: 50 },
+  { slug: "annoyntment", itemName: "Annoyntment", shopKind: "item", price: 150 },
+  { slug: "tent", itemName: "Tent", shopKind: "item", price: 800 },
+];
+
+const condePetieSupplementPaths: ItemAcquisitionPath[] = condePetieSupplementRows.map((row) => ({
+  id: `item-path.disc-2.outer-continent.conde-petie-${row.slug}-shop`,
+  itemId: `game-item.${row.slug}`,
+  chapterId: "disc-2.outer-continent",
+  method: "shop",
+  quantity: 1,
+  availability: "window-unverified",
+  shopId: row.shopKind === "weapon" ? "conde-petie.weapon-shop" : "conde-petie.item-shop",
+  shopName: row.shopKind === "weapon" ? "Thomas Goldpiler's Weapon Shop (Conde Petie)" : "Wendy Grocer's Item Shop (Conde Petie)",
+  cost: { currency: "gil", amount: row.price },
+  conditions: `Published shop tables list ${row.itemName} for ${row.price.toLocaleString("en-US")} Gil at Conde Petie. The displayed menu and later stock in the active release have not been checked.`,
+  walkthroughObjectiveIds: ["disc-2.outer-continent.conde-petie-shop-stock"],
+  sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-outer-continent-71891", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565"],
+}));
+
 export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
+  ...condePetieSupplementPaths,
   ...zidaneEndgameActionLearningEquipmentPaths,
   ...amarantActionLearningEquipmentPaths,
   ...freyaActionLearningEquipmentPaths,
@@ -15993,7 +16025,9 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
 ] as ItemAcquisitionPath[]).map((path) => {
   const isDiscIIDragonGatePath =
     path.chapterId === "disc-2.return-to-lindblum" && path.shopId === "lindblum.dragons-gate-merchant";
-  if (!isDiscIIDragonGatePath) return path;
+  const isCondePetieShopPath = path.chapterId === "disc-2.outer-continent" &&
+    (path.shopId === "conde-petie.weapon-shop" || path.shopId === "conde-petie.item-shop");
+  if (!isDiscIIDragonGatePath && !isCondePetieShopPath) return path;
 
   const xiamutNote = path.itemId === "game-item.stardust-rod"
     ? undefined
@@ -16003,10 +16037,32 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
         ? "Xiamut's Dragon Gate table also omits Remedy; this is another table omission, not proof of absent live stock."
         : undefined;
 
+  const condePetiePriceNote = !isCondePetieShopPath
+    ? ""
+    : path.itemId === "game-item.multina-racket"
+    ? " At Conde Petie, GameFAQs Shops, RPGClassics Shops, and the Caves of Narshe Disc II map list 750 Gil, while Xiamut lists 700 Gil."
+    : path.itemId === "game-item.stardust-rod"
+      ? " At Conde Petie, GameFAQs Shops lists 750 Gil, RPGClassics Shops and Xiamut list 760 Gil, and the Caves of Narshe Disc II map lists 1,100 Gil; Caves' general rods reference lists 750 Gil."
+      : path.itemId === "game-item.magician-cloak"
+        ? " At Conde Petie, GameFAQs Shops, RPGClassics Shops, and the Caves of Narshe Disc II map list 1,850 Gil, while Xiamut lists 2,000 Gil."
+        : "";
+  const condePetieSharedNote = isCondePetieShopPath
+    ? " Xiamut's older PlayStation FAQ lists 28 weapon/armor rows for Conde Petie, while GameFAQs Shops, RPGClassics Shops, and Caves of Narshe list 14; its additional rows are not independently corroborated as stock. Check the displayed menu in the active release."
+    : "";
+
   return {
     ...path,
-    ...(xiamutNote ? { conditions: `${path.conditions ?? ""} ${xiamutNote}`.trim() } : {}),
-    sourceIds: [...new Set([...path.sourceIds, "gamefaqs-synthesis-xiamut-38565"])],
+    ...(xiamutNote || condePetiePriceNote || condePetieSharedNote
+      ? { conditions: `${path.conditions ?? ""}${xiamutNote ? ` ${xiamutNote}` : ""}${condePetiePriceNote}${condePetieSharedNote}`.trim() }
+      : {}),
+    ...(isCondePetieShopPath
+      ? { walkthroughObjectiveIds: [...new Set([...(path.walkthroughObjectiveIds ?? []), "disc-2.outer-continent.conde-petie-shop-stock"])] }
+      : {}),
+    sourceIds: [...new Set([
+      ...path.sourceIds,
+      ...(isDiscIIDragonGatePath || isCondePetieShopPath ? ["gamefaqs-synthesis-xiamut-38565"] : []),
+      ...(isCondePetieShopPath ? ["cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-shops-71891", "gamefaqs-items-71891"] : []),
+    ])],
   };
 });
 
@@ -17857,4 +17913,7 @@ export const equipmentAbilityClaims: EquipmentAbilityClaim[] = [
   { id: "item-ability.barbut.alert", itemId: "game-item.barbut", abilityName: "Alert", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities"] },
   { id: "item-ability.barbut.dragon-killer", itemId: "game-item.barbut", abilityName: "Dragon Killer", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities"] },
   { id: "item-ability.bronze-vest.jelly", itemId: "game-item.bronze-vest", abilityName: "Jelly", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities"] },
+  { id: "item-ability.ritual-hat.counter", itemId: "game-item.ritual-hat", abilityName: "Counter", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-armor"] },
+  { id: "item-ability.ritual-hat.bright-eyes", itemId: "game-item.ritual-hat", abilityName: "Bright Eyes", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-armor"] },
+  { id: "item-ability.ritual-hat.undead-killer", itemId: "game-item.ritual-hat", abilityName: "Undead Killer", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-armor"] },
 ];
