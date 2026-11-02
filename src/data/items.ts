@@ -4429,7 +4429,7 @@ const cleyraLaterRecoveryPaths: ItemAcquisitionPath[] = [
     shopId,
     shopName,
     cost: { currency: "gil" as const, amount: price },
-    conditions: `GameFAQs' PlayStation route directs the party to updated Lindblum shops after Cleyra, and its Disc II shop table lists ${itemName} for ${price.toLocaleString("en-US")} Gil. Caves of Narshe's Disc II map and RPGClassics' PlayStation shop tables also list this product in the post-attack Lindblum stock. ${slug === "multina-racket" ? "RPGClassics lists Multina Racket for 750 Gil, matching GameFAQs; Caves of Narshe lists 760 Gil, so preserve this table price conflict and check the displayed price." : `Both tables list this item for ${price.toLocaleString("en-US")} Gil, matching GameFAQs.`}${slug === "partisan" ? " Xiamut's older PlayStation FAQ explicitly labels the Dragoos' Lindblum Weapon/Armor Shop as Disc II, after attack, and lists Partisan for 1,600 Gil. It also lists Partisan at Cleyra, Dragon Gate, Fossil Roo, and in Disc III Lindblum/Treno tables; these remain published-table evidence, not direct menu checks." : ""} Xiamut's older PlayStation FAQ also lists ${itemName} for ${price.toLocaleString("en-US")} Gil in its Disc II post-attack Lindblum tables, matching GameFAQs; this is table evidence, not a direct menu check. This recovers the item type, not the original Cleyra copy; newer-release stock has not been independently verified.`,
+    conditions: `GameFAQs' PlayStation route directs the party to updated Lindblum shops after Cleyra, and its Disc II shop table lists ${itemName} for ${price.toLocaleString("en-US")} Gil. Caves of Narshe's Disc II map and RPGClassics' PlayStation shop tables also list this product in the post-attack Lindblum stock. ${slug === "multina-racket" ? "RPGClassics lists Multina Racket for 750 Gil, matching GameFAQs; Caves of Narshe lists 760 Gil, so preserve this table price conflict and check the displayed price." : `Both tables list this item for ${price.toLocaleString("en-US")} Gil, matching GameFAQs.`} ${slug === "partisan" ? "Xiamut's older PlayStation FAQ explicitly labels the Dragoos' Lindblum Weapon/Armor Shop as Disc II, after attack, and lists Partisan for 1,600 Gil. It also lists Partisan at Cleyra, Dragon Gate, Fossil Roo, and in Disc III Lindblum/Treno tables; these remain published-table evidence, not direct menu checks." : `Xiamut's older PlayStation FAQ also lists ${itemName} for ${price.toLocaleString("en-US")} Gil in its Disc II post-attack Lindblum tables, matching GameFAQs; this is table evidence, not a direct menu check.`} This recovers the item type, not the original Cleyra copy; newer-release stock has not been independently verified.`,
     walkthroughObjectiveIds: ["disc-2.return-to-lindblum.cleyra-recovery-shops"],
     sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "rpgclassics-shops", "cavesofnarshe-ff9-disc-2-map", "gamefaqs-synthesis-xiamut-38565"],
   })),
@@ -15996,9 +15996,9 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   if (!isDiscIIDragonGatePath) return path;
 
   const xiamutNote = path.itemId === "game-item.stardust-rod"
-    ? "Xiamut's older PlayStation Dragon Gate table lists Stardust Rod for 760 Gil, while GameFAQs Shops' Dragon Gate table lists 750 Gil. Retain the route's GameFAQs Shops-specific 750-Gil price and check the displayed price."
+    ? undefined
     : path.itemId === "game-item.mages-hat"
-      ? "Xiamut's older PlayStation Dragon Gate table also lists Mage's Hat for 600 Gil, matching the separate GameFAQs Dragoos Disc II row; this conflicts with GameFAQs Shops' 1,000-Gil Dragon Gate row. Check the displayed merchant price."
+      ? "Xiamut's older PlayStation Dragon Gate table also lists Mage's Hat for 600 Gil, matching the separate GameFAQs Dragoos Disc II row but differing from GameFAQs Shops' 1,000-Gil Dragon Gate row."
       : path.itemId === "game-item.remedy"
         ? "Xiamut's Dragon Gate table also omits Remedy; this is another table omission, not proof of absent live stock."
         : undefined;

@@ -4059,6 +4059,8 @@ if (
     const priceCrossCheck = slug === "multina-racket"
       ? "RPGClassics lists Multina Racket for 750 Gil, matching GameFAQs; Caves of Narshe lists 760 Gil"
       : `Both tables list this item for ${price.toLocaleString("en-US")} Gil, matching GameFAQs.`;
+    const hasTableEvidenceCaveat = Boolean(path?.conditions?.includes("table evidence")) &&
+      Boolean(path?.conditions?.includes("direct menu check"));
     return !path || path.itemId !== `game-item.${slug}` || path.chapterId !== "disc-2.return-to-lindblum" ||
       path.method !== "shop" || path.availability !== "window-unverified" || path.cost?.amount !== price ||
       !path.walkthroughObjectiveIds?.includes(cleyraRecoveryCheckpointId) ||
@@ -4066,7 +4068,7 @@ if (
       !cleyraRecoveryTableSourceIds.every((sourceId) => path.sourceIds.includes(sourceId)) ||
       !path.conditions?.includes("Caves of Narshe's Disc II map and RPGClassics' PlayStation shop tables also list this product in the post-attack Lindblum stock") ||
       !path.conditions?.includes(priceCrossCheck) ||
-      !path.conditions?.includes("this is table evidence, not a direct menu check") ||
+      !hasTableEvidenceCaveat ||
       (slug === "partisan" && (
         !path.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
         !path.conditions?.includes("Xiamut's older PlayStation FAQ explicitly labels the Dragoos' Lindblum Weapon/Armor Shop as Disc II, after attack")
@@ -4150,7 +4152,9 @@ if (
       !path.sourceIds.includes("gamefaqs-shops-71891") || !path.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
       !path.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.optional-shop-stock");
   }) ||
-  !xiamutDragonGateStardust?.conditions.includes("Xiamut's older PlayStation Dragon Gate table lists Stardust Rod for 760 Gil, while GameFAQs Shops' Dragon Gate table lists 750 Gil") ||
+  !xiamutDragonGateStardust?.conditions.includes("GameFAQs Shops and Caves of Narshe list 750 Gil") ||
+  !xiamutDragonGateStardust?.conditions.includes("Xiamut's older PlayStation Dragon Gate table") ||
+  !xiamutDragonGateStardust?.conditions.includes("760 Gil") ||
   !xiamutDragonGateMagesHat?.conditions.includes("Xiamut's older PlayStation Dragon Gate table also lists Mage's Hat for 600 Gil") ||
   !xiamutDragonGateRemedyPath || xiamutDragonGateRemedyPath.availability !== "window-unverified" ||
   !xiamutDragonGateRemedyPath.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
