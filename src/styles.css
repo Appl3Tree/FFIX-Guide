@@ -674,7 +674,7 @@ h1, h2, p { margin-top: 0; }
 .equipment-ability-entry[open] > summary .enemy-record-chevron { transform: rotate(180deg); }
 .equipment-ability-name { min-width: 0; display: grid; gap: 3px; }
 .equipment-ability-name strong { color: #394741; font: 500 16px var(--serif); }
-.equipment-ability-name small { color: #788178; font-size: 9px; }
+.equipment-ability-name small { color: #626a62; font-size: 9px; }
 .equipment-ability-mastery { padding: 9px 0 10px; border-top: 1px solid #edebe4; }
 .equipment-ability-subheading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-bottom: 5px; }
 .equipment-ability-subheading h3 { margin: 0; color: #52645a; font-size: 9px; font-weight: 650; }
@@ -704,19 +704,19 @@ h1, h2, p { margin-top: 0; }
 .equipment-ability-sources { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 5px; }
 .equipment-ability-sources a { display: inline-flex; align-items: center; gap: 3px; color: #637a6d; font-size: 8px; line-height: 1.45; text-decoration: none; }
 .equipment-ability-sources a:hover, .equipment-ability-sources a:focus-visible { color: #3f6459; text-decoration: underline; }
-.equipment-ability-index-note { margin: 12px 0 0; color: #788178; font-size: 9px; line-height: 1.6; }
+.equipment-ability-index-note { margin: 12px 0 0; color: #626a62; font-size: 9px; line-height: 1.6; }
 .ability-next-sources { margin: 14px 0; padding: 10px 0; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
 .ability-next-sources-heading { display: flex; flex-direction: column; gap: 3px; }
-.ability-next-sources-heading .eyebrow { color: #819083; font-size: 8px; }
+.ability-next-sources-heading .eyebrow { color: #57675c; font-size: 9px; }
 .ability-next-sources-heading h3 { margin: 0; color: #45554b; font: 500 16px var(--serif); }
-.ability-next-sources > p { max-width: 800px; margin: 5px 0 9px; color: #788178; font-size: 8px; line-height: 1.55; }
+.ability-next-sources > p { max-width: 800px; margin: 5px 0 9px; color: #626a62; font-size: 10px; line-height: 1.55; }
 .ability-next-source-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; margin: 0; padding: 0; list-style: none; }
 .ability-next-source-list li { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 7px 8px; border-left: 2px solid #b9c4b7; background: #f6f6f0; }
-.ability-next-source-list strong { color: #4c5c51; font-size: 8px; line-height: 1.35; }
-.ability-next-source-list span { color: #7b8379; font-size: 7px; line-height: 1.4; }
-.ability-next-source-list .ability-source-kind { color: #788575; }
+.ability-next-source-list strong { color: #4c5c51; font-size: 9px; line-height: 1.4; }
+.ability-next-source-list span { color: #606b61; font-size: 9px; line-height: 1.45; }
+.ability-next-source-list .ability-source-kind { color: #606b61; }
 .ability-next-source-list .ability-source-position { color: #536b59; font-weight: 600; }
-.ability-next-source-list .ability-source-acquisition { color: #888d83; }
+.ability-next-source-list .ability-source-acquisition { color: #606b61; }
 .ability-next-source-list .inline-link { font-size: 8px; text-align: left; }
 .equipment-ability-action-detail { padding: 7px 5px 0; color: #59665e; font-size: 9px; line-height: 1.55; }
 .equipment-ability-action-detail p { margin: 5px 0; }
@@ -734,7 +734,7 @@ h1, h2, p { margin-top: 0; }
 .character-command-entry[open] > summary .enemy-record-chevron { transform: rotate(180deg); }
 .character-command-name { min-width: 0; display: grid; gap: 3px; }
 .character-command-name strong { color: #394741; font: 500 16px var(--serif); }
-.character-command-name small { color: #788178; font-size: 9px; }
+.character-command-name small { color: #626a62; font-size: 9px; }
 .character-command-detail { display: grid; gap: 7px; padding: 10px 5px 12px; border-top: 1px solid #edebe4; }
 .character-command-detail p { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px; margin: 0; color: #59665e; font-size: 9px; line-height: 1.55; }
 .character-command-detail p strong { color: #52645a; font-weight: 650; }
@@ -758,7 +758,7 @@ h1, h2, p { margin-top: 0; }
 .blue-magic-spell[open] > summary .enemy-record-chevron { transform: rotate(180deg); }
 .blue-magic-spell-name { min-width: 0; display: grid; gap: 3px; }
 .blue-magic-spell-name strong { color: #394741; font: 500 16px var(--serif); }
-.blue-magic-spell-name small { color: #788178; font-size: 9px; }
+.blue-magic-spell-name small { color: #626a62; font-size: 9px; }
 .blue-magic-teachers { display: grid; gap: 0; margin: 0; padding: 0 5px 10px; list-style: none; }
 .blue-magic-teacher { min-width: 0; padding: 9px 0; border-top: 1px solid #edebe4; }
 .blue-magic-teacher-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -769,7 +769,7 @@ h1, h2, p { margin-top: 0; }
 .blue-magic-teacher-sources { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 6px; }
 .blue-magic-teacher-sources a { display: inline-flex; align-items: center; gap: 3px; color: #637a6d; font-size: 8px; line-height: 1.45; text-decoration: none; }
 .blue-magic-teacher-sources a:hover, .blue-magic-teacher-sources a:focus-visible { color: #3f6459; text-decoration: underline; }
-.blue-magic-index-note { margin: 12px 0 0; color: #788178; font-size: 9px; line-height: 1.6; }
+.blue-magic-index-note { margin: 12px 0 0; color: #626a62; font-size: 9px; line-height: 1.6; }
 .enemy-strategies { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
 .enemy-strategies li { display: grid; gap: 3px; color: #56645d; font-size: 10px; line-height: 1.55; }
 .enemy-strategies li strong { color: #4b6258; font-weight: 600; }
@@ -858,6 +858,7 @@ h1, h2, p { margin-top: 0; }
   .enemy-reference-open { flex-basis: auto; }
   .enemy-reference-open select { min-height: 40px; }
   .rename-profile-form button, .delete-profile-button, .new-profile-form button, .profile-tools-actions .backup-actions .secondary-button { min-height: 40px; }
+  .ability-next-source-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .character-command-detail p { grid-template-columns: 120px minmax(0, 1fr); }
 }
 
