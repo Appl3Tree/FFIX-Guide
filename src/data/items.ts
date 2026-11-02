@@ -3633,7 +3633,7 @@ export const gameItems: GameItem[] = [
   { id: "game-item.mythril-rod", name: "Mythril Rod", category: "equipment", sourceIds: ["gamefaqs-equipment-33383", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-abilities-71891", "gamefaqs-item-ability-10332", "jegged-esto-gaza", "ffuniverse-ff9-guide", "rpgclassics-abilities", "rpgclassics-shops"], verification: "partial" },
   { id: "game-item.gold-helm", name: "Gold Helm", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "gamefaqs-cleyra-71891", "jegged-cleyra", "gamerguides-cleyra", "elitegrindlab-cleyra", "gamefaqs-item-ability-10332"], verification: "partial" },
   { id: "game-item.rosetta-ring", name: "Rosetta Ring", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-ability-10332", "gamefaqs-chocobo-hot-cold-71891", "jegged-chocobo-mountain-cracks", "gamefaqs-stellazzio-71891", "gamefaqs-aerial-exploration-71891", "gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters", "gamefaqs-shops-71891", "rpgclassics-synthesis"], verification: "partial" },
-  { id: "game-item.partisan", name: "Partisan", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops"], verification: "partial" },
+  { id: "game-item.partisan", name: "Partisan", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.broadsword", name: "Broadsword", category: "equipment", sourceIds: [...new Set(["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-dali-71891", "gamefaqs-ipsens-castle-71891", "gamefaqs-abilities-71891", "jegged-dali", "jegged-ipsens-castle", ...prisonCageViviStealPathSources])], verification: "partial" },
   { id: "game-item.stardust-rod", name: "Stardust Rod", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-shop-lists-9772", "gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "cavesofnarshe-ff9-rods", "rpgclassics-shops"], verification: "partial" },
   { id: "game-item.multina-racket", name: "Multina Racket", category: "equipment", sourceIds: [...southGateDisc1Sources, ...southGateDisc3Sources, "gamefaqs-equipment-33383", "gamefaqs-items-71891", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops"], verification: "partial" },
@@ -4396,10 +4396,10 @@ const cleyraShopStockPaths: ItemAcquisitionPath[] = cleyraShopStockInputs.map(([
     ? "cleyra.burmecian-soldier-dan.weapon-shop"
     : "cleyra.stair-maiden-nina.item-shop",
   shopName: `${shopName} (Cleyra)`,
-  conditions: `Listed for ${price.toLocaleString("en-US")} Gil in Cleyra's one-visit shop stock; this local purchase source closes with the settlement after the attack.`,
+  conditions: `Listed for ${price.toLocaleString("en-US")} Gil in Cleyra's one-visit shop stock; this local purchase source closes with the settlement after the attack.${slug === "partisan" ? " A separate older PlayStation guide by Xiamut also lists Partisan for 1,600 Gil in Cleyra's weapon/armor shop." : ""}`,
   cost: { currency: "gil", amount: price },
   walkthroughObjectiveIds: ["disc-2.cleyra.shop-stock"],
-  sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-cleyra-71891", "cavesofnarshe-ff9-disc-2-map", "elitegrindlab-cleyra"],
+  sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-cleyra-71891", "cavesofnarshe-ff9-disc-2-map", "elitegrindlab-cleyra", ...(slug === "partisan" ? ["gamefaqs-synthesis-xiamut-38565"] : [])],
 }));
 
 const cleyraLaterLindblumRecoveryInputs = [
@@ -4429,9 +4429,9 @@ const cleyraLaterRecoveryPaths: ItemAcquisitionPath[] = [
     shopId,
     shopName,
     cost: { currency: "gil" as const, amount: price },
-    conditions: `GameFAQs' PlayStation route directs the party to updated Lindblum shops after Cleyra, and its Disc II shop table lists ${itemName} for ${price.toLocaleString("en-US")} Gil. Caves of Narshe's Disc II map and RPGClassics' PlayStation shop tables also list this product in the post-attack Lindblum stock. ${slug === "multina-racket" ? "RPGClassics lists Multina Racket for 750 Gil, matching GameFAQs; Caves of Narshe lists 760 Gil, so preserve this table price conflict and check the displayed price." : `Both tables list this item for ${price.toLocaleString("en-US")} Gil, matching GameFAQs.`} These are published table listings, not direct menu checks. This recovers the item type, not the original Cleyra copy; newer-release stock has not been independently verified.`,
+    conditions: `GameFAQs' PlayStation route directs the party to updated Lindblum shops after Cleyra, and its Disc II shop table lists ${itemName} for ${price.toLocaleString("en-US")} Gil. Caves of Narshe's Disc II map and RPGClassics' PlayStation shop tables also list this product in the post-attack Lindblum stock. ${slug === "multina-racket" ? "RPGClassics lists Multina Racket for 750 Gil, matching GameFAQs; Caves of Narshe lists 760 Gil, so preserve this table price conflict and check the displayed price." : `Both tables list this item for ${price.toLocaleString("en-US")} Gil, matching GameFAQs.`}${slug === "partisan" ? " Xiamut's older PlayStation FAQ explicitly labels the Dragoos' Lindblum Weapon/Armor Shop as Disc II, after attack, and lists Partisan for 1,600 Gil. It also lists Partisan at Cleyra, Dragon Gate, Fossil Roo, and in Disc III Lindblum/Treno tables; these remain published-table evidence, not direct menu checks." : ""} These are published table listings, not direct menu checks. This recovers the item type, not the original Cleyra copy; newer-release stock has not been independently verified.`,
     walkthroughObjectiveIds: ["disc-2.return-to-lindblum.cleyra-recovery-shops"],
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "rpgclassics-shops", "cavesofnarshe-ff9-disc-2-map"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "rpgclassics-shops", "cavesofnarshe-ff9-disc-2-map", ...(slug === "partisan" ? ["gamefaqs-synthesis-xiamut-38565"] : [])],
   })),
   {
     id: "item-path.disc-2.return-to-lindblum.linen-cuirass-disc-ii-candidate",

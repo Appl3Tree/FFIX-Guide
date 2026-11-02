@@ -4302,11 +4302,11 @@ export const sources = [
   },
   {
     id: "gamefaqs-synthesis-xiamut-38565",
-    title: "Final Fantasy IX FAQ/Walkthrough — synthesis table",
+    title: "Final Fantasy IX FAQ/Walkthrough — shop and synthesis tables",
     publisher: "GameFAQs (Xiamut)",
     url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/38565",
-    accessed: "2026-10-24",
-    notes: "Older PlayStation FAQ whose synthesis table lists Glass Buckle from Glass Armlet + Leather Wrist for 500 Gil and Power Belt from Glass Buckle + Chain Mail for 2,000 Gil, matching the other recipe references. Its detailed Daguerreo synthesis table omits Gold Choker, although the guide lists Gold Choker for other cities; this is table counterevidence, not proof of in-game absence. Its separate Grand Armor formula lists Mythril Armlet + Mythril Sword; that ingredient claim conflicts with current item data and is retained only to document the recipe conflict.",
+    accessed: "2026-11-02",
+    notes: "Older PlayStation FAQ with shop tables. Its Disc II Lindblum Weapon/Armor Shop (after attack) lists Partisan for 1,600 Gil; separate tables also list Partisan at Cleyra, Dragon Gate, Fossil Roo, Disc III Lindblum, and Treno. These are historical seller tables, not live stock or modern-release verification. Its synthesis table lists Glass Buckle from Glass Armlet + Leather Wrist for 500 Gil and Power Belt from Glass Buckle + Chain Mail for 2,000 Gil, matching the other recipe references. The detailed Daguerreo synthesis table omits Gold Choker despite listings at other cities, which is table counterevidence, not proof of in-game absence. Its separate Grand Armor formula lists Mythril Armlet + Mythril Sword; that ingredient claim conflicts with current item data and is retained only to document the recipe conflict.",
   },
   {
     id: "gamefaqs-synthesis-correction-25681",
@@ -5976,7 +5976,7 @@ const objectiveRecords: GameObjective[] = [
     id: "disc-2.return-to-lindblum.cleyra-recovery-shops",
     title: "Check post-Cleyra Lindblum stock for missed item types",
     category: "collection",
-    sourceIds: ["gamefaqs-return-to-lindblum-71891", "gamefaqs-shops-71891", "gamefaqs-items-71891", "rpgclassics-shops", "ffwiki-lindblum", "neoseeker-lindblum-shops", "cour89-lindblum-shops", "cavesofnarshe-ff9-disc-2-map", "ffuniverse-ff9-guide"],
+    sourceIds: ["gamefaqs-return-to-lindblum-71891", "gamefaqs-shops-71891", "gamefaqs-items-71891", "rpgclassics-shops", "ffwiki-lindblum", "neoseeker-lindblum-shops", "cour89-lindblum-shops", "cavesofnarshe-ff9-disc-2-map", "ffuniverse-ff9-guide", "gamefaqs-synthesis-xiamut-38565"],
     chapterIds: ["disc-2.return-to-lindblum"],
     profileIds: ["comprehensive", "perfect", "custom"],
     verification: "partial",

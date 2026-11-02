@@ -3913,6 +3913,13 @@ for (const path of cleyraShopPaths) {
     errors.push(`Cleyra shop path ${path.id} must cite the shop stock reference.`);
   }
 }
+const cleyraPartisanShopPath = cleyraShopPaths.find((path) => path.id === "item-path.disc-2.cleyra.partisan-shop");
+if (
+  !cleyraPartisanShopPath?.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
+  !cleyraPartisanShopPath.conditions?.includes("A separate older PlayStation guide by Xiamut also lists Partisan for 1,600 Gil")
+) {
+  errors.push("Cleyra's Partisan shop path must retain Xiamut's source-linked 1,600-Gil cross-check.");
+}
 const cleyraProductsWithLaterPaths = cleyraProductIds.filter((itemId) =>
   itemAcquisitionPaths.some((path) =>
     path.itemId === itemId && guideAreas.findIndex((area) => area.id === path.chapterId) > cleyraChapterIndex,
@@ -4060,6 +4067,10 @@ if (
       !path.conditions?.includes("Caves of Narshe's Disc II map and RPGClassics' PlayStation shop tables also list this product in the post-attack Lindblum stock") ||
       !path.conditions?.includes(priceCrossCheck) ||
       !path.conditions?.includes("These are published table listings, not direct menu checks") ||
+      (slug === "partisan" && (
+        !path.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
+        !path.conditions?.includes("Xiamut's older PlayStation FAQ explicitly labels the Dragoos' Lindblum Weapon/Armor Shop as Disc II, after attack")
+      )) ||
       !path.conditions?.includes("newer-release stock has not been independently verified");
   }) ||
   cleyraLindblumRecoveryExpectations.some(([slug]) => {
