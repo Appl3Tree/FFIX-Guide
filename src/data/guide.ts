@@ -2045,6 +2045,14 @@ export const sources = [
     notes: "Japanese disc-indexed arm-gear table lists Glass Armlet for 250 Gil at Lindblum (Discs I–II), Burmecia (I–IV), Summit Station (II), Treno (II), Black Mage Village (II–III), and Alexandria (III–IV). The table does not list later Lindblum or Treno stock, adding an independent source-specific conflict with Jegged's Disc III city listings. It does not identify a platform/build or provide direct in-game stock observations, so the omissions do not prove the candidate sales are unavailable.",
   },
   {
+    id: "gorillawiki-treno-shops",
+    title: "トレノ — FF9攻略wiki",
+    publisher: "Gorilla Wiki",
+    url: "https://ff9.gorillawiki.jp/entry/90",
+    accessed: "2026-11-03",
+    notes: "The directly accessible Japanese Treno guide, last updated 2019-08-14, separates Disc II shop tables from Disc III–IV tables. It lists Glass Armlet for 250 Gil in Disc II but omits it from the later weapon-shop table. This is table-only counterevidence to the possible Disc III Treno sale; the page does not identify a platform/build or say its inventory list is exhaustive, so omission does not prove the item is absent from live stock.",
+  },
+  {
     id: "gamefaqs-abilities-71891",
     title: "Abilities — FFIX character and Blue Magic reference",
     publisher: "GameFAQs",
@@ -7347,7 +7355,7 @@ const objectiveRecords: GameObjective[] = [
     id: "disc-3.card-tournament.glass-armlet-treno-stock-check",
     title: "Inspect Treno's displayed stock for the disputed Glass Armlet sale",
     category: "collection",
-    sourceIds: ["gamefaqs-shops-71891", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-equipment-33383", "gamefaqs-walkthrough-9801", "jegged-arm-gear", "rpgclassics-shops", "ffwiki-shops", "ffwiki-armor", "gameclue-armlets", "ffdq-glass-armlet", "drslice-treno-disc3-armory", "neoseeker-treno-shops", "cour89-treno-shops", "mrbittuot-glass-armlet", "papastew-ff9-armor", "kamigame-glass-armlet", "rapla-ff9-armor"],
+    sourceIds: ["gamefaqs-shops-71891", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-equipment-33383", "gamefaqs-walkthrough-9801", "jegged-arm-gear", "rpgclassics-shops", "ffwiki-shops", "ffwiki-armor", "gameclue-armlets", "ffdq-glass-armlet", "drslice-treno-disc3-armory", "neoseeker-treno-shops", "cour89-treno-shops", "mrbittuot-glass-armlet", "papastew-ff9-armor", "kamigame-glass-armlet", "rapla-ff9-armor", "gorillawiki-treno-shops"],
     chapterIds: ["disc-3.card-tournament"],
     profileIds: ["perfect", "custom"],
     verification: "partial",

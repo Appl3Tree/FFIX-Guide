@@ -6077,6 +6077,10 @@ for (const [path, chapterId, city] of [
       !path.sourceIds.includes("papastew-ff9-armor") ||
       !path.conditions.includes("Papastew's accessible arm-gear table also lists Treno for Discs II–III but gives no price or source attribution; its lineage is unknown, so count it as another published listing rather than independent corroboration or live-menu/build evidence")
     )) ||
+    (city === "Treno" && (
+      !path.sourceIds.includes("gorillawiki-treno-shops") ||
+      !path.conditions.includes("Gorilla Wiki's directly accessible Treno guide lists Glass Armlet for 250 Gil in Disc II but omits it from its Disc III–IV table")
+    )) ||
     !path.conditions.includes(`Mr. Bít Tuốt's indexed Vietnamese row reports the same seller set and disputed Disc III ${city} listing as Jegged`) ||
     !path.conditions.includes("source independence is unknown and it is not counted as separate corroboration") ||
     !path.conditions.includes("page could not be retrieved") ||
@@ -6130,10 +6134,16 @@ if (
   !objectives.find((objective) => objective.id === "disc-2.return-to-lindblum.arm-gear-stock")?.sourceIds.includes("neoseeker-lindblum-shops") ||
   !glassArmletDisc3TrenoSection?.steps.find((step) => step.id === "card-tournament-queen-stella")?.detail?.includes("FFDQ.com's Japanese disc-indexed armlet table") ||
   !glassArmletDisc3TrenoSection?.sourceIds.includes("neoseeker-treno-shops") ||
+  !glassArmletDisc3TrenoSection?.sourceIds.includes("gorillawiki-treno-shops") ||
   !glassArmletDisc3TrenoSection?.steps.find((step) => step.id === "card-tournament-queen-stella")?.detail?.includes("Neoseeker's indexed Treno page") ||
+  !glassArmletDisc3TrenoSection?.steps.find((step) => step.id === "card-tournament-queen-stella")?.detail?.includes("Gorilla Wiki's 2019 Treno table lists the 250-Gil item in Disc II but omits it from the Disc III–IV table") ||
   !gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("ffdq-glass-armlet") ||
   !gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("mrbittuot-glass-armlet") ||
   !gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("papastew-ff9-armor") ||
+  !gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("gorillawiki-treno-shops") ||
+  !objectives.find((objective) => objective.id === "disc-3.card-tournament.glass-armlet-treno-stock-check")?.sourceIds.includes("gorillawiki-treno-shops") ||
+  !sources.find((source) => source.id === "gorillawiki-treno-shops")?.notes.includes("separates Disc II shop tables from Disc III–IV tables") ||
+  !sources.find((source) => source.id === "gorillawiki-treno-shops")?.notes.includes("omission does not prove the item is absent from live stock") ||
   !sources.find((source) => source.id === "papastew-ff9-armor")?.notes.includes("Treno (Discs II–III)") ||
   !sources.find((source) => source.id === "papastew-ff9-armor")?.notes.includes("source lineage is unknown") ||
   !sources.find((source) => source.id === "mrbittuot-glass-armlet")?.notes.includes("same seller set and disc scope as Jegged's arm-gear entry") ||
