@@ -2521,8 +2521,8 @@ export const sources = [
     title: "Daguerreo Shops and Synthesis — FF9 Complete Guide",
     publisher: "Cour89",
     url: "https://cour89.com/ff9/shops/daguerreo.php",
-    accessed: "2026-10-29",
-    notes: "Cour89's Disc III Daguerreo weapon table lists Tiger Fangs for 13,500 Gil; its Disc IV table lists the changed weapon stock but omits Tiger Fangs. The site's compatibility banner names PS4, Switch, Xbox One, Steam, iOS, and Android, but the page does not compare behavior by release or build. This is independent Disc IV table counterevidence to Caves of Narshe's positive listing, not proof that the item is unavailable in game.",
+    accessed: "2026-11-03",
+    notes: "Cour89's Disc III Daguerreo weapon table lists Tiger Fangs for 13,500 Gil; its Disc IV table lists the changed weapon stock but omits Tiger Fangs. Its general Daguerreo synthesis table lists several recipes, including Cotton Robe and Glutton's Robe, but omits Gold Choker; unlike the weapon/shop sections, this synthesis table is not labeled by disc, so its omission is undated table-only counterevidence. The site's compatibility banner names PS4, Switch, Xbox One, Steam, iOS, and Android, but the page does not compare behavior by release or build. These omissions do not prove that a recipe is unavailable in game. This is not proof that the item is unavailable in game."
   },
   {
     id: "cavesofnarshe-cleyra-walkthrough",
