@@ -11607,6 +11607,7 @@ const hamelinJewelShopPaths = [
 ];
 const hamelinTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-3.preparing-to-leave.hamelin");
 const hamelinAbilitySources = ["gamefaqs-abilities-71891", "rpgclassics-abilities"];
+const hamelinIndexedItemSource = "ffdic-hamelin";
 const hamelinWalkthroughSteps = [
   { chapterId: "disc-3.lost-continent", stepId: "lost-continent-esto-gaza-shop" },
   { chapterId: "disc-3.aerial-exploration", stepId: "aerial-daguerreo-weapon-shop" },
@@ -11626,21 +11627,27 @@ if (
   !hamelinJewelWarning.action.includes("two-copy target is an inventory-planning count") ||
   !hamelinJewelWarning.recovery.includes("direct cross-release testing is incomplete") ||
   !hamelinAbilitySources.every((sourceId) => hamelinJewelWarning.sourceIds.includes(sourceId)) ||
+  !hamelinJewelWarning.sourceIds.includes(hamelinIndexedItemSource) ||
   !hamelinJewelObjective || !hamelinAbilitySources.every((sourceId) => hamelinJewelObjective.sourceIds.includes(sourceId)) ||
+  !hamelinJewelObjective.sourceIds.includes(hamelinIndexedItemSource) ||
   !hamelinItem || !hamelinAbilitySources.every((sourceId) => hamelinItem.sourceIds.includes(sourceId)) ||
+  !hamelinItem.sourceIds.includes(hamelinIndexedItemSource) ||
   hamelinJewelClaims.length !== 1 || hamelinJewelClaims[0].abilityName !== "Jewel" ||
   !hamelinAbilitySources.every((sourceId) => hamelinJewelClaims[0].sourceIds.includes(sourceId)) ||
+  !hamelinJewelClaims[0].sourceIds.includes(hamelinIndexedItemSource) ||
   hamelinJewelShopPaths.some((path) => !path || path.itemId !== "game-item.hamelin" ||
     !path.conditions.includes("only equipment source") ||
     !path.notes?.includes("One copy is enough to teach Jewel") ||
-    !hamelinAbilitySources.every((sourceId) => path.sourceIds.includes(sourceId))) ||
+    !hamelinAbilitySources.every((sourceId) => path.sourceIds.includes(sourceId)) ||
+    !path.sourceIds.includes(hamelinIndexedItemSource)) ||
   !hamelinTarget || hamelinTarget.targetQuantity !== 2 || hamelinTarget.basis !== "checkpoint-total" ||
   !hamelinTarget.interpretation.includes("not a universal minimum") ||
   hamelinWalkthroughSteps.some(({ section, step }) => !section || !step ||
     !/only (documented )?equipment source/.test(step.detail) ||
-    !hamelinAbilitySources.every((sourceId) => section.sourceIds.includes(sourceId)))
+    !hamelinAbilitySources.every((sourceId) => section.sourceIds.includes(sourceId)) ||
+    !section.sourceIds.includes(hamelinIndexedItemSource))
 ) {
-  errors.push("The Hamelin/Jewel cutoff must link both PlayStation ability catalogs to its warning, objective, item claim, both Disc III shop paths, and walkthrough checkpoints while keeping GameFAQs' two-copy target optional and release behavior unverified.");
+  errors.push("The Hamelin/Jewel cutoff must link both PlayStation ability catalogs and FFDic's indexed item entry to its warning, objective, item claim, both Disc III shop paths, and walkthrough checkpoints while keeping GameFAQs' two-copy target optional and release behavior unverified.");
 }
 const summitEquipmentWarning = missablesById.get("missable.disc-2.journey-to-treno.summit-station-equipment-stock");
 const summitEquipmentObjective = objectivesById.get("disc-2.journey-to-treno.station-equipment-targets");

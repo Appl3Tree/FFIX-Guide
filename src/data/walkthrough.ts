@@ -5099,7 +5099,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "lost-continent-esto-gaza",
         title: "Esto Gaza — restocked equipment, Vaccine, and Mogrika's letter",
         summary: "Enter the central building for the story scene, then shop on the right and collect the hidden Wing Edge before continuing through the back of the settlement.",
-        sourceIds: ["gamefaqs-lost-continent-71891", "jegged-esto-gaza", "jegged-rackets", "gamerguides-mount-gulug", "gamefaqs-shops-71891", "elitegrindlab-missables", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-abilities-71891", "rpgclassics-abilities"],
+        sourceIds: ["gamefaqs-lost-continent-71891", "jegged-esto-gaza", "jegged-rackets", "gamerguides-mount-gulug", "gamefaqs-shops-71891", "elitegrindlab-missables", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-abilities-71891", "rpgclassics-abilities", "ffdic-hamelin"],
         steps: [
           {
             id: "lost-continent-esto-gaza-story",
@@ -5493,7 +5493,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "aerial-daguerreo",
         title: "Daguerreo — search the island, activate the lifts, and audit its shops",
         summary: "Explore the optional library city south of the Forgotten Continent. Its weapon-shop window matters for a high-completion inventory and selected equipment abilities.",
-        sourceIds: ["gamefaqs-aerial-exploration-71891", "jegged-lindblum-hilda-garde", "gamefaqs-daguerreo-71891", "jegged-daguerreo", "elitegrindlab-daguerreo", "gamefaqs-shops-71891", "gamefaqs-items-71891", "gamefaqs-equipment-33383", "gamefaqs-abilities-71891", "rpgclassics-abilities", "rpgclassics-shops", "jegged-treasure-hunter", "gamefaqs-chocobo-hot-cold-ysf-9771", "drslice-daguerreo-armory", "ffwiki-synthesis", "gamefaqs-item-locations-54996", "gamefaqs-synthesis-xiamut-38565", "vgkami-synthesis", "vriske-synthesis", "ff9guide-eidolons", "meristation-ff9-daguerreo-985845699", "cour89-daguerreo-shops", "neoseeker-item-locations-182566", "kamigame-tiger-fangs", "kamigame-gold-choker", "jegged-fist-weapons"],
+        sourceIds: ["gamefaqs-aerial-exploration-71891", "jegged-lindblum-hilda-garde", "gamefaqs-daguerreo-71891", "jegged-daguerreo", "elitegrindlab-daguerreo", "gamefaqs-shops-71891", "gamefaqs-items-71891", "gamefaqs-equipment-33383", "gamefaqs-abilities-71891", "rpgclassics-abilities", "rpgclassics-shops", "jegged-treasure-hunter", "gamefaqs-chocobo-hot-cold-ysf-9771", "drslice-daguerreo-armory", "ffwiki-synthesis", "gamefaqs-item-locations-54996", "gamefaqs-synthesis-xiamut-38565", "vgkami-synthesis", "vriske-synthesis", "ff9guide-eidolons", "meristation-ff9-daguerreo-985845699", "cour89-daguerreo-shops", "neoseeker-item-locations-182566", "kamigame-tiger-fangs", "kamigame-gold-choker", "jegged-fist-weapons", "ffdic-hamelin"],
         steps: [
           {
             id: "aerial-daguerreo-arrival",
@@ -5916,7 +5916,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "preparing-leave-shops",
         title: "Check the final Disc III shop stock and ability learning",
         summary: "Some shops disappear or change after the Shimmering Island transition. Buy only the copies and abilities that match your chosen completion goals.",
-        sourceIds: ["gamefaqs-preparing-to-leave-71891", "gamefaqs-shops-71891", "gamefaqs-items-71891", "gamefaqs-equipment-33383", "gamefaqs-abilities-71891", "rpgclassics-abilities", "rpgclassics-weapons", "rpgclassics-shops", "cavesofnarshe-ff9-claws", "cavesofnarshe-ff9-disc-4-map", "cour89-daguerreo-shops", "gamefaqs-aerial-exploration-71891", "gamefaqs-daguerreo-71891", "jegged-daguerreo", "elitegrindlab-daguerreo", "gamefaqs-item-locations-54996", "ffwiki-tiger-fangs", "jinsoku-limited-items", "neoseeker-item-locations-182566", "kamigame-tiger-fangs", "jegged-fist-weapons", "skasch-perfect-save-guide"],
+        sourceIds: ["gamefaqs-preparing-to-leave-71891", "gamefaqs-shops-71891", "gamefaqs-items-71891", "gamefaqs-equipment-33383", "gamefaqs-abilities-71891", "rpgclassics-abilities", "rpgclassics-weapons", "rpgclassics-shops", "cavesofnarshe-ff9-claws", "cavesofnarshe-ff9-disc-4-map", "cour89-daguerreo-shops", "gamefaqs-aerial-exploration-71891", "gamefaqs-daguerreo-71891", "jegged-daguerreo", "elitegrindlab-daguerreo", "gamefaqs-item-locations-54996", "ffwiki-tiger-fangs", "jinsoku-limited-items", "neoseeker-item-locations-182566", "kamigame-tiger-fangs", "jegged-fist-weapons", "skasch-perfect-save-guide", "ffdic-hamelin"],
         steps: [
           {
             id: "preparing-leave-octagon-rod",
