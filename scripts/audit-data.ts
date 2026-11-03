@@ -13360,6 +13360,7 @@ const goldChokerLindblumDisc3Objective = objectivesById.get("disc-3.on-the-high-
 const goldChokerDaguerreoSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.aerial-exploration")
   ?.sections.find((section) => section.steps.some((step) => step.id === "aerial-daguerreo-rank-and-synthesis"));
 const goldChokerDaguerreoStep = goldChokerDaguerreoSection?.steps.find((step) => step.id === "aerial-daguerreo-rank-and-synthesis");
+const goldChokerJinsokuStep = goldChokerDaguerreoSection?.steps.find((step) => step.id === "aerial-gold-choker-menu-check");
 const goldChokerDisc4Objective = objectivesById.get("disc-4.return-to-gaia.updated-shops");
 const goldChokerDisc4Section = walkthroughChapters.find((chapter) => chapter.areaId === "disc-4.return-to-gaia")
   ?.sections.find((section) => section.steps.some((step) => step.id === "gaia-return-shop-stock"));
@@ -13443,6 +13444,33 @@ if (!goldChokerItem?.sourceIds.includes("gamefaqs-equipment-33383") ||
   !goldChokerDaguerreoStep?.detail?.includes("Kamigame's 2025-updated Japanese item page lists Lindblum, Treno, Black Mage Village, and Alexandria with chapter ranges but omits Daguerreo") ||
   !goldChokerDaguerreoStep?.detail?.includes("keep the candidate window-unverified")) {
   errors.push("Gold Choker must link its Disc III seller claims and counterevidence to the item, recipe, route, objective, and walkthrough, while preserving the unverified window and live-stock caveat.");
+}
+const goldChokerJinsokuSource = sources.find((source) => source.id === "jinsoku-accessory-list");
+if (!goldChokerItem?.sourceIds.includes("jinsoku-accessory-list") ||
+  !goldChokerRecipe?.sourceIds.includes("jinsoku-accessory-list") ||
+  goldChokerKamigamePaths.some((path) => !path?.sourceIds.includes("jinsoku-accessory-list")) ||
+  !goldChokerJinsokuSource?.notes?.includes("original PlayStation's disc-change periods") ||
+  !goldChokerJinsokuSource.notes.includes("Black Mage Village on Discs II–IV") ||
+  !goldChokerJinsokuSource.notes.includes("lists Linen Cuirass + Gold Needle (Soft)") ||
+  !goldChokerJinsokuSource.notes.includes("gives no fee") ||
+  !goldChokerJinsokuSource.notes.includes("lists no Daguerreo seller") ||
+  goldChokerDaguerreoPath?.availability !== "window-unverified" ||
+  !goldChokerDaguerreoPath.conditions?.includes("Jinsoku's original PlayStation accessory table") ||
+  !goldChokerDaguerreoPath.conditions.includes("Kamigame's accessible table leaves the ingredients blank") ||
+  !goldChokerDaguerreoObjective?.sourceIds.includes("jinsoku-accessory-list") ||
+  !goldChokerDaguerreoSection?.sourceIds.includes("jinsoku-accessory-list") ||
+  !goldChokerTrenoObjective?.sourceIds.includes("jinsoku-accessory-list") ||
+  !goldChokerLindblumDisc2Objective?.sourceIds.includes("jinsoku-accessory-list") ||
+  !goldChokerLindblumDisc3Objective?.sourceIds.includes("jinsoku-accessory-list") ||
+  !goldChokerJinsokuStep?.text?.includes("inspect the displayed menu for Gold Choker") ||
+  !goldChokerJinsokuStep?.detail?.includes("Black Mage Village on Discs II–IV") ||
+  !goldChokerJinsokuStep?.detail?.includes("omits Daguerreo and gives no fee") ||
+  !goldChokerJinsokuStep?.detail?.includes("Keep the Daguerreo candidate window-unverified") ||
+  !goldChokerDisc4Objective?.sourceIds.includes("jinsoku-accessory-list") ||
+  !goldChokerDisc4Section?.sourceIds.includes("jinsoku-accessory-list") ||
+  !goldChokerBlackCatPath?.sourceIds.includes("jinsoku-accessory-list") ||
+  !goldChokerBlackCatPath.conditions?.includes("conflicts with the older GameFAQs Equipment List's Disc II–III range")) {
+  errors.push("Gold Choker must link Jinsoku's original PlayStation seller range across all eight routes and the menu-check walkthrough while keeping Daguerreo window-unverified.");
 }
 const reflectRingPaths = itemAcquisitionPaths.filter((path) => path.itemId === "game-item.reflect-ring");
 const madainRingPaths = itemAcquisitionPaths.filter((path) => path.itemId === "game-item.madain-ring");
