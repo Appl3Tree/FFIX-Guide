@@ -11979,34 +11979,41 @@ if (
   !daliRubberHelmDisc4Path.walkthroughObjectiveIds?.includes("disc-4.return-to-gaia.dali-rubber-helm-stock") ||
   !daliRubberHelmDisc4Path.sourceIds.includes("papastew-ff9-armor") ||
   !daliRubberHelmDisc4Item?.sourceIds.includes("papastew-ff9-armor") ||
-  !["syumimania-armor-locations", "jinsoku-rubber-helm", "cour89-dali-village", "ff9-kouryaku-disc4", "gamefaqs-board-dali-rubber-helm-45662104", "gamefaqs-equipment-33383", "rpgclassics-shops", "cavesofnarshe-ff9-disc-4-map"].every((sourceId) => daliRubberHelmDisc4Path.sourceIds.includes(sourceId)) ||
+  !["syumimania-armor-locations", "jinsoku-rubber-helm", "cour89-dali-village", "ff9-kouryaku-disc4", "gamefaqs-board-dali-rubber-helm-45662104", "gamefaqs-equipment-33383", "rpgclassics-shops", "cavesofnarshe-ff9-disc-4-map", "ffdic-dali-village", "rapla-ff9-shops"].every((sourceId) => daliRubberHelmDisc4Path.sourceIds.includes(sourceId)) ||
   !daliRubberHelmDisc4Path.sourceIds.includes("gamefaqs-shops-71891") ||
   !daliRubberHelmDisc4Path.conditions?.includes("does not list inventory") ||
   !daliRubberHelmDisc4Path.conditions?.includes("supports location access only") ||
   !daliRubberHelmDisc4Path.conditions?.includes("GameFAQs Shops publishes only the opening Dali table") ||
-  !daliRubberHelmDisc4Path.conditions?.includes("The forum replies add informal positive evidence") ||
-  !daliRubberHelmDisc4Path.conditions?.includes("neither verifies the live menu") ||
+  !daliRubberHelmDisc4Path.conditions?.includes("FFDic's Japanese Dali entry says Part-Time Mary and Jeff staff the weapon shop on Disc IV") ||
+  !daliRubberHelmDisc4Path.conditions?.includes("Rapla's Japanese shop guide labels Dali 'no change' and lists Rubber Helm for 250 Gil") ||
+  !daliRubberHelmDisc4Path.conditions?.includes("Caves of Narshe's Disc IV map explicitly says 'No Shops'") ||
   !daliRubberHelmDisc4Path.conditions?.includes("RPGClassics lists Eve's Dali shop under Disc I") ||
   !daliRubberHelmDisc4Path.conditions?.includes("treat it as general seller-location context, not proof of Disc IV stock") ||
-  !daliRubberHelmDisc4Path.conditions?.includes("confirm stock in the active release") ||
+  !daliRubberHelmDisc4Path.conditions?.includes("inspect current stock") ||
   !daliRubberHelmDisc4Objective || daliRubberHelmDisc4Objective.category !== "collection" ||
   !daliRubberHelmDisc4Objective.chapterIds?.includes("disc-4.return-to-gaia") ||
-  !["syumimania-armor-locations", "jinsoku-rubber-helm", "cour89-dali-village", "ff9-kouryaku-disc4", "gamefaqs-board-dali-rubber-helm-45662104", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-shops", "cavesofnarshe-ff9-disc-4-map"].every((sourceId) => daliRubberHelmDisc4Objective.sourceIds.includes(sourceId)) ||
+  !["syumimania-armor-locations", "jinsoku-rubber-helm", "cour89-dali-village", "ff9-kouryaku-disc4", "gamefaqs-board-dali-rubber-helm-45662104", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-shops", "cavesofnarshe-ff9-disc-4-map", "ffdic-dali-village", "rapla-ff9-shops"].every((sourceId) => daliRubberHelmDisc4Objective.sourceIds.includes(sourceId)) ||
   !daliRubberHelmDisc4Objective.sourceIds.includes("papastew-ff9-armor") ||
   !daliRubberHelmDisc4Section?.sourceIds.includes("papastew-ff9-armor") ||
+  !daliRubberHelmDisc4Section?.sourceIds.includes("ffdic-dali-village") ||
+  !daliRubberHelmDisc4Section?.sourceIds.includes("rapla-ff9-shops") ||
   !daliRubberHelmDisc4Step?.objectiveIds?.includes("disc-4.return-to-gaia.dali-rubber-helm-stock") ||
   !daliRubberHelmDisc4Step?.text.includes("another Rubber Helm") ||
-  !daliRubberHelmDisc4Step.detail?.includes("does not list inventory") ||
-  !daliRubberHelmDisc4Step.detail?.includes("Kouryaku.red's Disc IV route includes Dali among reachable locations and says shop inventories change") ||
-  !daliRubberHelmDisc4Step.detail?.includes("it names no shop or item; this supports city access only") ||
-  !daliRubberHelmDisc4Step.detail?.includes("Papastew's accessible armor list also names Rubber Helm at Dali and Summit Station, without disc timing or price") ||
+  !daliRubberHelmDisc4Step.detail?.includes("without listing inventory") ||
+  !daliRubberHelmDisc4Step.detail?.includes("Kouryaku.red's Disc IV route lists Dali as accessible and says shop inventories change") ||
+  !daliRubberHelmDisc4Step.detail?.includes("names no shop or item;") ||
+  !daliRubberHelmDisc4Step.detail?.includes("Papastew names Rubber Helm at Dali and Summit Station without disc timing or price") ||
   !daliRubberHelmDisc4Step.detail?.includes("RPGClassics lists Eve's Dali shop under Disc I but has no Disc IV Dali row") ||
-  !daliRubberHelmDisc4Step.detail?.includes("Caves of Narshe's Disc IV map says Dali has no shops") ||
+  !daliRubberHelmDisc4Step.detail?.includes("Caves of Narshe's Disc IV map still says Dali has no shops ('No Shops')") ||
+  !daliRubberHelmDisc4Step.detail?.includes("FFDic's Japanese Dali entry says Part-Time Mary and Jeff take over the weapon shop in Disc IV") ||
+  !daliRubberHelmDisc4Step.detail?.includes("Rapla's Japanese shop table marks Dali 'no change' and lists Rubber Helm for 250 Gil") ||
   !daliRubberHelmDisc4Step.detail?.includes("the replies are anecdotal") ||
   !daliRubberHelmDisc4Step.detail.includes("Keep this Disc IV seller window unverified") ||
   !sources.find((source) => source.id === "ff9-kouryaku-disc4")?.notes.includes("does not enumerate Dali's weapon shop or list Rubber Helm as a Disc IV seller") ||
   !sources.find((source) => source.id === "gamefaqs-board-dali-rubber-helm-45662104")?.notes.includes("two replies point to Dali") ||
   !sources.find((source) => source.id === "papastew-ff9-armor")?.notes.includes("Rubber Helm at Dali and Summit Station, without disc timing or price") ||
+  !sources.find((source) => source.id === "ffdic-dali-village")?.notes.includes("stock lineup remains unchanged across all discs") ||
+  !sources.find((source) => source.id === "rapla-ff9-shops")?.notes.includes("lists Rubber Helm (ラバーヘルム) for 250 Gil") ||
   !sources.find((source) => source.id === "gamefaqs-shops-71891")?.notes.includes("no later Dali equipment restock appears in the Disc III/IV shop tables")
 ) {
   errors.push("Rubber Helm's Dali seller evidence must cover the Disc I–IV routes, preserve the 250-Gil price and route links, and retain the active-release stock caveat.");
