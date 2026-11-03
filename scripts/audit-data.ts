@@ -4159,6 +4159,22 @@ if (
 ) {
   errors.push("Xiamut's post-attack Lindblum Ice Brand, Chain Plate, Lightning Staff, Leather Plate, and Stardust Rod cross-checks must remain linked to their window-unverified catalog paths and walkthrough checkpoint.");
 }
+const xiamutMageMasherLindblumPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.mage-masher-post-attack");
+if (
+  !xiamutMageMasherLindblumPath || xiamutMageMasherLindblumPath.itemId !== "game-item.mage-masher" ||
+  xiamutMageMasherLindblumPath.chapterId !== "disc-2.return-to-lindblum" || xiamutMageMasherLindblumPath.availability !== "window-unverified" ||
+  xiamutMageMasherLindblumPath.cost?.amount !== 500 ||
+  !["gamefaqs-shops-71891", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565", "gamefaqs-return-to-lindblum-71891"].every((sourceId) => xiamutMageMasherLindblumPath.sourceIds.includes(sourceId)) ||
+  !xiamutMageMasherLindblumPath.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.optional-shop-stock") ||
+  !xiamutMageMasherLindblumPath.conditions?.includes("Xiamut's older PlayStation FAQ lists 400 Gil in its Disc II post-attack Lindblum Weapon/Armor table") ||
+  !xiamutMageMasherLindblumPath.conditions.includes("but 500 Gil in its untimed Lindblum Weapon/Armor table") ||
+  !gameItems.find((item) => item.id === "game-item.mage-masher")?.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
+  !sources.find((source) => source.id === "gamefaqs-synthesis-xiamut-38565")?.notes.includes("Its Disc II post-attack Lindblum Weapon/Armor table lists Mage Masher for 400 Gil") ||
+  !walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.return-to-lindblum")?.sections.flatMap((section) => section.steps)
+    .find((step) => step.id === "return-lindblum-shop-preparation")?.detail?.includes("Xiamut lists Mage Masher for 400 Gil")
+) {
+  errors.push("The Mage Masher Lindblum post-attack candidate must preserve the 400/500-Gil source conflict, item/source provenance, optional stock checkpoint, and unverified window.");
+}
 const xiamutDragonGateExpectedPrices: Array<[string, number]> = [
   ["game-item.ice-brand", 3780],
   ["game-item.partisan", 1600],

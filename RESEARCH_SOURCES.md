@@ -1,6 +1,6 @@
 # Research sources and method
 
-Last updated: 2026-11-02
+Last updated: 2026-11-03
 
 ## Method
 
@@ -11,6 +11,10 @@ The implementation remains incomplete. All 44 chapters are partially authored an
 ## Disc II Lindblum recovery seller cross-check (2026-11-02)
 
 [Xiamut's older PlayStation FAQ](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/38565) labels the Lindblum Weapon/Armor Shop “Disc 2, after attack” and lists Ice Brand for 3,780 Gil, Chain Plate for 810, Lightning Staff for 1,200, and Stardust Rod for 760. The first three prices match [GameFAQs Shops](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops); its Lindblum Stardust Rod row is 750 Gil. These historical tables support seller and price cross-checks only; later live stock and newer-release behavior remain unverified.
+
+## Mage Masher Disc II Lindblum price conflict (2026-11-03)
+
+The post-attack [Xiamut PlayStation FAQ](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/38565) lists Mage Masher at 400 Gil, while its untimed Lindblum table lists 500 Gil. [GameFAQs Shops' Disc II table](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops) and [RPGClassics' post-attack Dragoos table](https://shrines.rpgclassics.com/psx/ffix/shops.shtml) also list 500 Gil. The catalog uses 500 Gil as the cross-listed figure and preserves Xiamut's internal conflict. The post-attack purchase remains `window-unverified`; other documented sellers remain available later, and no direct menu or release-specific stock check is established.
 
 ## Conde Petie shop inventory and price cross-check (2026-11-02)
 

@@ -487,6 +487,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-1.ice-cavern",
     "disc-1.village-of-dali",
     "disc-2.treno",
+    "disc-2.return-to-lindblum",
     "disc-3.aerial-exploration",
     "disc-3.ipsens-castle",
     "disc-3.portal-to-another-world"
