@@ -7976,7 +7976,7 @@ const condePetieNewShopItemIds = new Set([
   "game-item.eye-drops", "game-item.annoyntment", "game-item.tent",
 ]);
 const condePetieShopPathItems = new Set(condePetieShopPaths.map((path) => path.itemId));
-const condePetieShopItemSources = ["gamefaqs-shops-71891", "gamefaqs-synthesis-xiamut-38565", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops"];
+const condePetieShopItemSources = ["gamefaqs-shops-71891", "gamefaqs-synthesis-xiamut-38565", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "cour89-conde-petie-shops"];
 const condePetieShopObjective = objectives.find((objective) => objective.id === condePetieShopObjectiveId);
 const condePetieShopWalkthrough = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.outer-continent")
   ?.sections.flatMap((section) => section.steps).find((step) => step.id === "conde-petie-shopping");
@@ -8003,7 +8003,9 @@ if (!condePetieShopObjective || condePetieShopObjective.verification !== "partia
   !condePetieShopWalkthrough.detail?.includes("displayed stock and price") ||
   !condePetieShopWalkthrough.detail?.includes("1,100 Gil") ||
   !condePetieShopWalkthrough.detail?.includes("700 Gil") ||
-  !condePetieShopWalkthrough.detail?.includes("2,000 Gil")) {
+  !condePetieShopWalkthrough.detail?.includes("2,000 Gil") ||
+  !condePetieShopWalkthrough.detail?.includes("Cour89's compatibility header") ||
+  !condePetieShopWalkthrough.detail?.includes("RPGClassics, Xiamut, and Cour89")) {
   errors.push("Conde Petie needs a partial-verification menu-check objective and walkthrough covering the 28-versus-14 source split and all three price conflicts.");
 }
 const condePetieShopConflictPhrases = [

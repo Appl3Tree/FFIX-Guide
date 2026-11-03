@@ -16085,7 +16085,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     : path.itemId === "game-item.multina-racket"
     ? " At Conde Petie, GameFAQs Shops, RPGClassics Shops, and the Caves of Narshe Disc II map list 750 Gil, while Xiamut lists 700 Gil."
     : path.itemId === "game-item.stardust-rod"
-      ? " At Conde Petie, GameFAQs Shops lists 750 Gil, RPGClassics Shops and Xiamut list 760 Gil, and the Caves of Narshe Disc II map lists 1,100 Gil; Caves' general rods reference lists 750 Gil."
+      ? " At Conde Petie, GameFAQs Shops lists 750 Gil, RPGClassics Shops, Xiamut, and Cour89 list 760 Gil, and the Caves of Narshe Disc II map lists 1,100 Gil; Caves' general rods reference lists 750 Gil."
       : path.itemId === "game-item.magician-cloak"
         ? " At Conde Petie, GameFAQs Shops, RPGClassics Shops, and the Caves of Narshe Disc II map list 1,850 Gil, while Xiamut lists 2,000 Gil."
         : "";
@@ -16106,7 +16106,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     sourceIds: [...new Set([
       ...path.sourceIds,
       ...(isDiscIIDragonGatePath || isCondePetieShopPath ? ["gamefaqs-synthesis-xiamut-38565"] : []),
-      ...(isCondePetieShopPath ? ["cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-shops-71891", "gamefaqs-items-71891"] : []),
+      ...(isCondePetieShopPath ? ["cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-shops-71891", "gamefaqs-items-71891", "cour89-conde-petie-shops"] : []),
     ])],
   };
 });

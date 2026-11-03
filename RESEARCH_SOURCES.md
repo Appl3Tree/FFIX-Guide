@@ -6,7 +6,7 @@ Last updated: 2026-11-03
 
 The project records the claim, source, relevant section, version/platform, access date, verification state, and known conflict for each fact. Walkthroughs are used for scope discovery and fact checking, not copied prose. Critical deadlines and missable consequences require corroboration. Where references disagree, the conflict stays open until evidence resolves it.
 
-The implementation remains incomplete. All 44 chapters are partially authored and source-linked through Necron and the ending on Disc IV. The 528-source register and walkthrough do not establish that the game's content has been comprehensively researched.
+The implementation remains incomplete. All 44 chapters are partially authored and source-linked through Necron and the ending on Disc IV. The 529-source register and walkthrough do not establish that the game's content has been comprehensively researched.
 
 ## Disc II Lindblum recovery seller cross-check (2026-11-02)
 
@@ -27,6 +27,8 @@ The Disc II post-attack tables in [Xiamut's older PlayStation FAQ](https://gamef
 A provenance follow-through added Xiamut's FAQ to the five shared equipment item records that had lacked the link: Magic Armlet, Lamia's Tiara, Mythril Fork, Oak Staff, and Poison Knuckles. Their paths identify them as part of the common 14-product set. The extra 14 Xiamut rows are discussed only on weapon/armor paths; the separate item-shop note covers Wendy's eight supplies.
 
 [Xiamut's older PlayStation FAQ](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/38565) lists 28 weapon/armor entries for Conde Petie. Its additional 14 rows are not independently corroborated by the other three shop tables and are not modeled as confirmed stock. The shared tables list Multina Racket at 750 Gil, Stardust Rod at 750 in GameFAQs Shops, 760 in RPGClassics/Xiamut, and 1,100 in the Caves Disc II map, and Magician Cloak at 1,850 Gil; Xiamut instead lists 700, 760, and 2,000 respectively. Caves of Narshe's separate [general rods reference](https://www.cavesofnarshe.com/ff9/weapons.php?type=rod) says 750 Gil for Stardust Rod. Keep the table-specific values visible and ask players to check the displayed menu.
+
+Cour89's current [Conde Petie shop page](https://cour89.com/ff9/shops/conde_petie.php) has a compatibility header naming PS4, Switch, Xbox One, Steam, iOS, and Android, and its Japanese tables list the same 14 weapon/armor products and eight supplies as the shared tables. It lists Multina Racket at 750 Gil, Stardust Rod at 760, and Magician Cloak at 1,850. The compatibility header does not date the inventory or confirm stock separately by build; this adds published-table cross-checking only, so the 12 newly modeled routes remain `window-unverified` pending displayed-menu review.
 
 [GameFAQs Items](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/items) and [RPGClassics Armor](https://shrines.rpgclassics.com/psx/ffix/armor.shtml) list Ritual Hat for Conde Petie and agree on its purchase value and ability claims. The item record now includes its Counter, Bright Eyes, and Undead Killer claims; these remain source-derived rather than directly verified in-game.
 

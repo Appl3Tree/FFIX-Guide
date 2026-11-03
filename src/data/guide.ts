@@ -1381,6 +1381,14 @@ export const sources = [
     notes: "Cour89's compatibility header names PS4, Switch, Xbox One, Steam, iOS, and Android. Its Dragoos' tables list Glass Armlet for 250 Gil in both the Disc I and Disc II inventories, then omit it from the combined Disc III–IV inventory. This is published-table evidence only: the page does not separate stock by release/build and does not verify the live menu; omission does not prove absence. It adds counterevidence to the older positive Disc III Lindblum listings; keep that candidate unresolved. The Disc I table also lists Linen Cuirass for 800 Gil, while the Disc II table omits it; this adds table-based counterevidence to GameFAQs' positive post-Cleyra listing. Keep both disputed shop windows unresolved.",
   },
   {
+    id: "cour89-conde-petie-shops",
+    title: "Conde Petie Shops — FF9 Complete Guide",
+    publisher: "Cour89",
+    url: "https://cour89.com/ff9/shops/conde_petie.php",
+    accessed: "2026-11-03",
+    notes: "The compatibility header names PS4, Switch, Xbox One, Steam, iOS, and Android. Its Japanese shop tables list the same 14 weapon/armor products and eight supplies found in the shared Conde Petie tables. Cour89 lists Multina Racket for 750 Gil, Stardust Rod for 760, and Magician Cloak for 1,850. The page does not date its inventory to a disc or verify the live menu or stock separately by release/build; use it as published inventory and price evidence only, and keep the 12 newly modeled purchase paths window-unverified.",
+  },
+  {
     id: "gamefaqs-monster-list-20490",
     title: "Monster List — Revival_Flame",
     publisher: "GameFAQs",
@@ -5764,7 +5772,7 @@ const objectiveRecords: GameObjective[] = [
     id: "disc-2.outer-continent.conde-petie-shop-stock",
     title: "Check Conde Petie's displayed item and weapon shop stock and prices before leaving",
     category: "collection",
-    sourceIds: ["gamefaqs-shops-71891", "gamefaqs-items-71891", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565", "gamefaqs-outer-continent-71891", "jegged-conde-petie"],
+    sourceIds: ["gamefaqs-shops-71891", "gamefaqs-items-71891", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565", "cour89-conde-petie-shops", "gamefaqs-outer-continent-71891", "jegged-conde-petie"],
     chapterIds: ["disc-2.outer-continent"],
     profileIds: ["comprehensive", "custom", "perfect"],
     verification: "partial",

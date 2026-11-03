@@ -2750,7 +2750,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "conde-petie-pickups-and-mognet",
         title: "Conde Petie — pickups, Mognet, and equipment",
         summary: "Sweep the four listed town pickups, accept Mogmatt's letter for Suzuna, and shop for useful upgrades without overpaying for gear your current party cannot use.",
-        sourceIds: ["gamefaqs-outer-continent-71891", "jegged-conde-petie", "elitegrindlab-conde-petie", "gamefaqs-shops-71891", "gamefaqs-moogle-faq-23306"],
+        sourceIds: ["gamefaqs-outer-continent-71891", "jegged-conde-petie", "elitegrindlab-conde-petie", "gamefaqs-shops-71891", "gamefaqs-moogle-faq-23306", "cour89-conde-petie-shops"],
         steps: [
           {
             id: "conde-petie-pickups",
@@ -2769,7 +2769,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "conde-petie-shopping",
             kind: "optional",
             text: "Wendy Grocer sells Potion (50 Gil), Phoenix Down (150), Echo Screen (50), Soft (100), Antidote (50), Eye Drops (50), Annoyntment (150), and Tent (800). Thomas Goldpiler's weapon stall sells Poison Knuckles (5,000), Multina Racket (750), Stardust Rod (750), Flame Staff (1,100), Ice Staff (980), Lightning Staff (1,200), Oak Staff (2,400), Mythril Fork (4,700), Mythril Armlet (500), Magic Armlet (1,000), Lamia's Tiara (800), Ritual Hat (1,000), Adaman Vest (1,600), and Magician Cloak (1,850).",
-            detail: "Purchases are optional. Poison Knuckles are for Amarant, who has not joined yet, and are an expensive early buy. GameFAQs Shops, RPGClassics Shops, and Caves of Narshe list these 14 weapon/armor products and eight supplies; Xiamut's older PlayStation FAQ lists 28 weapon/armor entries. The extra Xiamut rows are not corroborated by those three tables and should not be treated as confirmed stock. Published prices also conflict: Xiamut lists Multina Racket at 700 Gil and Magician Cloak at 2,000 Gil; Stardust Rod is 750 Gil in GameFAQs Shops, 760 Gil in RPGClassics and Xiamut, and 1,100 Gil in Caves of Narshe's Disc II map, whose general rods reference says 750 Gil. Check the displayed stock and price in the active release. There is no synthesis shop in Conde Petie; that earlier route name refers to the Black Cat in the Black Mage Village.",
+            detail: "Purchases are optional. Poison Knuckles are for Amarant, who has not joined yet, and are an expensive early buy. GameFAQs Shops, RPGClassics Shops, Caves of Narshe, and Cour89 list these 14 weapon/armor products and eight supplies; Xiamut's older PlayStation FAQ lists 28 weapon/armor entries. The extra Xiamut rows are not corroborated by those four tables and should not be treated as confirmed stock. Published prices also conflict: Xiamut lists Multina Racket at 700 Gil and Magician Cloak at 2,000 Gil; Stardust Rod is 750 Gil in GameFAQs Shops, 760 Gil in RPGClassics, Xiamut, and Cour89, and 1,100 Gil in Caves of Narshe's Disc II map, whose general rods reference says 750 Gil. Cour89's compatibility header names PS4, Switch, Xbox One, Steam, iOS, and Android, but its table gives no stock timing or per-release menu confirmation. Check the displayed stock and price in the active release. There is no synthesis shop in Conde Petie; that earlier route name refers to the Black Cat in the Black Mage Village.",
             objectiveIds: ["disc-2.outer-continent.conde-petie-shop-stock"],
           },
         ],
