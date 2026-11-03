@@ -4438,7 +4438,7 @@ const objectiveRecords: GameObjective[] = [
     id: "disc-1.alexandria.jump-rope-king",
     title: "Earn the King of Jump Rope key item (1,000 consecutive jumps)",
     category: "side-content",
-    sourceIds: ["jegged-alexandria", "jegged-achievements", "vgkami-alexandria"],
+    sourceIds: ["jegged-alexandria", "jegged-achievements", "vgkami-alexandria", "gamefaqs-achievements-71891", "steam-achievements", "playstationtrophies-FFIX-list", "xboxachievements-FFIX-list", "ios-game-center-achievements", "android-google-play-achievements"],
     chapterIds: ["disc-1.alexandria"],
     profileIds: ["comprehensive", "custom"],
     verification: "partial",

@@ -102,13 +102,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "alexandria-side-activities",
         title: "Optional town activities",
         summary: "These are not required to reach the castle. Do them now if they are part of this profile's completion goals.",
-        sourceIds: ["gamefaqs-alexandria-71891", "gamefaqs-story-minigames-71891", "jegged-alexandria", "vgkami-alexandria"],
+        sourceIds: ["gamefaqs-alexandria-71891", "gamefaqs-story-minigames-71891", "gamefaqs-achievements-71891", "jegged-alexandria", "vgkami-alexandria", "steam-achievements", "playstationtrophies-FFIX-list", "xboxachievements-FFIX-list", "ios-game-center-achievements", "android-google-play-achievements"],
         steps: [
           {
             id: "jump-rope",
             kind: "optional",
             text: "The three girls beside the Ticket Booth start Jump Rope. Its rewards are 10 Gil at 20 jumps, Cactuar Card at 50, Genji Card at 100, Alexandria Card at 200, Tiger Racket Card at 300, and the King of Jump Rope key item at 1,000 consecutive jumps.",
-            detail: "The challenge returns later in Alexandria, so the 1,000-jump key item is not limited to this first visit. The timing is demanding; this guide's platform-by-platform achievement mapping is still in progress.",
+            detail: "The five supported achievement catalogs map this route to Skip to My Lou (100 jumps without tripping) and Hail to the King (1,000 jumps without tripping plus the King of Jump Rope key item). The same 1,000-jump run covers both criteria. The minigame returns later in Alexandria, so the key-item goal is not limited to this first visit. Achievement unlock behavior and later access have not been checked on every release.",
             objectiveIds: ["disc-1.alexandria.jump-rope-king"],
           },
           {
