@@ -8018,6 +8018,7 @@ const cottonRobeDisc4Path = itemAcquisitionPaths.find((path) => path.id === "ite
 const cottonRobeItem = gameItems.find((item) => item.id === "game-item.cotton-robe");
 const cottonRobeRecipe = synthesisRecipes.find((recipe) => recipe.id === "synthesis-recipe.cotton-robe");
 const cottonRobeFfmasterSource = sources.find((source) => source.id === "ffmaster-synthesis");
+const cottonRobeEliteGrindLabSource = sources.find((source) => source.id === "elitegrindlab-synthesis");
 const cottonRobeDisc4Objective = objectives.find((objective) => objective.id === "disc-4.return-to-gaia.updated-shops");
 const cottonRobeDisc4Section = walkthroughChapters.find((chapter) => chapter.areaId === "disc-4.return-to-gaia")?.sections.find((section) => section.id === "gaia-return-and-world-map");
 const cottonRobeDisc4Step = cottonRobeDisc4Section?.steps.find((step) => step.id === "gaia-return-shop-stock");
@@ -8027,6 +8028,8 @@ if (
   !cottonRobeDisc4Path.conditions.includes("Item + Ability FAQ lists this recipe at Daguerreo, Lindblum, and Treno on Disc IV but omits Black Mage Village") ||
   !cottonRobeDisc4Path.conditions.includes("Magicxgame's older original PlayStation FAQ reports that Cotton Robes can be synthesized and sold on Disc IV, but does not name the shop") ||
   !cottonRobeDisc4Path.conditions.includes("Detailed Disc IV Black Cat tables in GameFAQs Shops, RPGClassics, Final Fantasy Exodus, and FFMASTER omit Cotton Robe") ||
+  !cottonRobeDisc4Path.conditions.includes("EliteGrindLab says Black Cat restocks heavily on Disc IV") ||
+  !cottonRobeDisc4Path.sourceIds.includes("elitegrindlab-synthesis") ||
   !cottonRobeDisc4Path.sourceIds.includes("ffmaster-synthesis") ||
   !cottonRobeDisc4Path.sourceIds.includes("gamefaqs-equipment-33383") || !cottonRobeDisc4Path.sourceIds.includes("gamefaqs-item-ability-10332") || !cottonRobeDisc4Path.sourceIds.includes("gamefaqs-synthesis-perfect-60379") ||
   !cottonRobeItem?.sourceIds.includes("ffmaster-synthesis") ||
@@ -8035,15 +8038,19 @@ if (
   !cottonRobeRecipe?.sourceIds.includes("gamefaqs-synthesis-perfect-60379") || !cottonRobeRecipe.notes?.includes("does not identify the seller") ||
   !cottonRobeRecipe.notes?.includes("Disc IV shop tables in GameFAQs Shops, RPGClassics, Final Fantasy Exodus, and FFMASTER omit Cotton Robe") ||
   !cottonRobeFfmasterSource?.notes?.includes("That Disc IV table enumerates the shop's recipes but omits Cotton Robe") ||
+  !cottonRobeEliteGrindLabSource?.notes?.includes("limits its Black Cat table to recipes it presents as sold only there") ||
   !cottonRobeDisc4Objective?.sourceIds.includes("gamefaqs-synthesis-perfect-60379") ||
   !cottonRobeDisc4Objective.sourceIds.includes("ffmaster-synthesis") ||
+  !cottonRobeDisc4Objective.sourceIds.includes("elitegrindlab-synthesis") ||
   !cottonRobeDisc4Section?.sourceIds.includes("gamefaqs-synthesis-perfect-60379") ||
   !cottonRobeDisc4Section.sourceIds.includes("ffmaster-synthesis") ||
+  !cottonRobeDisc4Section.sourceIds.includes("elitegrindlab-synthesis") ||
   !cottonRobeDisc4Step?.text.includes("Cotton Robe's Disc IV Black Cat recipe remains source-disputed") ||
   !cottonRobeDisc4Step?.detail?.includes("FFMASTER’s Japanese disc-indexed table enumerates the Disc IV recipes") ||
+  !cottonRobeDisc4Step?.detail?.includes("EliteGrindLab says Black Cat restocks heavily on Disc IV but lists only recipes it presents as exclusive") ||
   !cottonRobeDisc4Step?.detail?.includes("Magicxgame's older original PlayStation synthesis FAQ says Cotton Robes can be synthesized and sold on Disc IV, but does not identify the shop")
 ) {
-  errors.push("Cotton Robe's Disc IV Black Cat candidate must link Magicxgame's general Disc IV report and scoped caveat through its item, recipe, path, objective, and walkthrough while retaining window-unverified status.");
+  errors.push("Cotton Robe's Disc IV Black Cat candidate must separate Magicxgame's general Disc IV report from EliteGrindLab's exclusive-list scope limit and retain window-unverified status.");
 }
 for (const itemId of zornThornItemIds) {
   if (!itemAcquisitionPaths.some((path) => path.itemId === itemId && path.method === "steal" && path.chapterId === "disc-2.return-to-alexandria")) {
