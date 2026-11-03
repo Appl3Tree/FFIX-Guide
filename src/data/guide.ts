@@ -2453,6 +2453,14 @@ export const sources = [
     notes: "The Japanese Dali village entry says Part-Time Mary and Jeff take over the weapon shop in Disc IV and that its stock lineup remains unchanged across all discs. It does not enumerate Rubber Helm or another item, give a price, or identify a modern-release build. Combined with item-specific Disc I–IV Rubber Helm listings, it strengthens a Disc IV Dali purchase candidate, but Caves of Narshe's Disc IV map says 'No Shops'; retain the displayed-stock check and window-unverified status.",
   },
   {
+    id: "ffdic-linen-cuirass",
+    title: "防具/〖リネンキュラッサ〗 — Final Fantasy IX item entry",
+    publisher: "Final Fantasy terminology and strategy wiki (FF用語辞典 Wiki*)",
+    url: "https://wikiwiki.jp/ffdic/%E9%98%B2%E5%85%B7/%E3%80%90%E3%83%AA%E3%83%8D%E3%83%B3%E3%82%AD%E3%83%A5%E3%83%A9%E3%83%83%E3%82%B5%E3%80%91",
+    accessed: "2026-11-03",
+    notes: "The search-indexed Japanese item entry gives an 800-Gil price and lists Lindblum (Disc I only), Burmecia, South Gate (Disc II only), and Treno (Disc II onward). Direct page retrieval returned a cache miss, so treat this as indexed secondary evidence. Its Lindblum timing counters GameFAQs Shops' positive Disc II row but does not prove absent live stock or modern-release behavior; keep the candidate window-unverified.",
+  },
+  {
     id: "rapla-ff9-shops",
     title: "Shop and synthesis tables — Final Fantasy IX",
     publisher: "彩りの大地 (Rapla)",
@@ -6057,7 +6065,7 @@ const objectiveRecords: GameObjective[] = [
     id: "disc-2.return-to-lindblum.cleyra-recovery-shops",
     title: "Check post-Cleyra Lindblum stock for missed item types",
     category: "collection",
-    sourceIds: ["gamefaqs-return-to-lindblum-71891", "gamefaqs-shops-71891", "gamefaqs-items-71891", "rpgclassics-shops", "ffwiki-lindblum", "neoseeker-lindblum-shops", "cour89-lindblum-shops", "cavesofnarshe-ff9-disc-2-map", "ffuniverse-ff9-guide", "gamefaqs-synthesis-xiamut-38565", "papastew-ff9-armor"],
+    sourceIds: ["gamefaqs-return-to-lindblum-71891", "gamefaqs-shops-71891", "gamefaqs-items-71891", "rpgclassics-shops", "ffwiki-lindblum", "neoseeker-lindblum-shops", "cour89-lindblum-shops", "cavesofnarshe-ff9-disc-2-map", "ffuniverse-ff9-guide", "gamefaqs-synthesis-xiamut-38565", "papastew-ff9-armor", "ffdic-linen-cuirass"],
     chapterIds: ["disc-2.return-to-lindblum"],
     profileIds: ["comprehensive", "perfect", "custom"],
     verification: "partial",

@@ -6305,6 +6305,8 @@ if (
   !linenCuirassDisc2Candidate.conditions.includes("RPGClassics' post-attack Lindblum Dragoos table, Final Fantasy Wiki's Disc II Dragoos table, and FFUniverse's Swedish PlayStation guide's later post-Brahne Disc II Lindblum weapon table omit it") ||
   !linenCuirassDisc2Candidate.conditions.includes("Caves of Narshe's Disc II Lindblum listings also omit it, while its Atla and Treno lists include the item for 800 Gil") ||
   !linenCuirassDisc2Candidate.conditions.includes("Cour89's Japanese Lindblum table lists Linen Cuirass for 800 Gil in Disc I but omits it from the Disc II Dragoos inventory") ||
+  !linenCuirassDisc2Candidate.conditions.includes("FFDic's Japanese item entry gives 800 Gil and lists Lindblum as Disc I only") ||
+  !linenCuirassDisc2Candidate.conditions.includes("direct retrieval returned a cache miss") ||
   !linenCuirassDisc2Candidate.conditions.includes("FFUniverse's Swedish PlayStation guide's later post-Brahne Disc II Lindblum weapon table omit it") ||
   !linenCuirassDisc2Candidate.conditions.includes("buy only if the displayed stock confirms it") ||
   !linenCuirassDisc2Candidate.sourceIds.includes("rpgclassics-shops") ||
@@ -6312,6 +6314,7 @@ if (
   !linenCuirassDisc2Candidate.sourceIds.includes("cavesofnarshe-ff9-disc-2-map") ||
   !linenCuirassDisc2Candidate.sourceIds.includes("ffuniverse-ff9-guide") ||
   !linenCuirassDisc2Candidate.sourceIds.includes("cour89-lindblum-shops") ||
+  !linenCuirassDisc2Candidate.sourceIds.includes("ffdic-linen-cuirass") ||
   !linenCuirassDisc2Candidate.sourceIds.includes("papastew-ff9-armor") ||
   !gameItems.find((item) => item.id === "game-item.linen-cuirass")?.sourceIds.includes("rpgclassics-shops") ||
   !gameItems.find((item) => item.id === "game-item.linen-cuirass")?.sourceIds.includes("ffwiki-lindblum") ||
@@ -6336,6 +6339,8 @@ if (
   !linenCuirassRecoveryStep?.detail?.includes("Caves of Narshe's Disc II map also omits Linen Cuirass from its Lindblum listings while listing it for 800 Gil at Atla and Treno") ||
   !linenCuirassRecoveryStep?.detail?.includes("FFUniverse's Swedish PlayStation guide lists Linen Cuirass in its first-visit Lindblum table, then omits it from its detailed post-Brahne Disc II weapon-shop table") ||
   !linenCuirassRecoveryStep?.detail?.includes("Cour89's Japanese Lindblum table lists the 800-Gil item in Disc I but omits it from the Disc II Dragoos inventory") ||
+  !linenCuirassRecoveryStep?.detail?.includes("FFDic's Japanese item entry is indexed as an 800-Gil sale at Lindblum (Disc I only)") ||
+  !linenCuirassRecoveryStep?.detail?.includes("direct retrieval returned a cache miss") ||
   !linenCuirassRecoveryStep?.detail?.includes("Xiamut's detailed Disc II post-attack Lindblum Weapon/Armor table also omits Linen Cuirass while listing Partisan") ||
   !linenCuirassRecoveryStep?.detail?.includes("Papastew's accessible heavy-armour table lists Linen Cuirass at Burmecia, Summit Station, Lindblum, and Treno without price or disc timing") ||
   !sources.find((source) => source.id === "cavesofnarshe-ff9-disc-2-map")?.notes.includes("Disc II Lindblum listings omit the 800-Gil item while Atla and Treno list it for 800 Gil") ||
@@ -6345,13 +6350,18 @@ if (
   !sources.find((source) => source.id === "neoseeker-lindblum-shops")?.notes.includes("returned 403") ||
   !sources.find((source) => source.id === "ffuniverse-ff9-guide")?.notes.includes("later post-Brahne Disc II weapon-shop table omits Linen Cuirass") ||
   !sources.find((source) => source.id === "cour89-lindblum-shops")?.notes.includes("Disc I table also lists Linen Cuirass for 800 Gil, while the Disc II table omits it") ||
+  !sources.find((source) => source.id === "ffdic-linen-cuirass")?.notes.includes("Lindblum (Disc I only), Burmecia, South Gate (Disc II only), and Treno (Disc II onward)") ||
+  !sources.find((source) => source.id === "ffdic-linen-cuirass")?.notes.includes("Direct page retrieval returned a cache miss") ||
   !sources.find((source) => source.id === "gamefaqs-synthesis-xiamut-38565")?.notes.includes("detailed Disc II post-attack Lindblum Weapon/Armor table omits Linen Cuirass") ||
   !sources.find((source) => source.id === "papastew-ff9-armor")?.notes.includes("The Linen Cuirass row lists Burmecia, Summit Station, Lindblum, and Treno but gives no price or disc timing") ||
   !gameItems.find((item) => item.id === "game-item.linen-cuirass")?.sourceIds.includes("neoseeker-lindblum-shops") ||
   !gameItems.find((item) => item.id === "game-item.linen-cuirass")?.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
-  !linenCuirassRecoveryObjective?.sourceIds.includes("neoseeker-lindblum-shops")
+  !gameItems.find((item) => item.id === "game-item.linen-cuirass")?.sourceIds.includes("ffdic-linen-cuirass") ||
+  !linenCuirassRecoveryObjective?.sourceIds.includes("neoseeker-lindblum-shops") ||
+  !linenCuirassRecoveryObjective?.sourceIds.includes("ffdic-linen-cuirass") ||
+  !linenCuirassRecoverySection?.sourceIds.includes("ffdic-linen-cuirass")
 ) {
-  errors.push("The post-Cleyra Linen Cuirass candidate must preserve the positive GameFAQs listing against source-table omissions, link Caves of Narshe's Atla/Treno counterexamples, and leave the Lindblum shop window unresolved.");
+  errors.push("The post-Cleyra Linen Cuirass candidate must preserve the positive GameFAQs listing against source-table omissions and FFDic's indexed Disc I-only timing, link the evidence, and leave the Lindblum shop window unresolved.");
 }
 if (
   !multinaRacketDisc2RecoveryPath ||
