@@ -6292,6 +6292,25 @@ if (
 ) {
   errors.push("Papastew's general Lindblum seller listing and Cour89's later-stock table omission must remain linked to the unverified Glass Armlet candidate.");
 }
+const kamigameGlassArmletSource = sources.find((source) => source.id === "kamigame-glass-armlet");
+if (
+  !kamigameGlassArmletSource?.notes.includes("search-indexed Japanese item page") ||
+  !kamigameGlassArmletSource.notes.includes("250-Gil purchase price") ||
+  !kamigameGlassArmletSource.notes.includes("does not establish Disc III stock") ||
+  !gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("kamigame-glass-armlet") ||
+  !glassArmletDisc3TrenoCandidate?.sourceIds.includes("kamigame-glass-armlet") ||
+  !glassArmletDisc3LindblumCandidate?.sourceIds.includes("kamigame-glass-armlet") ||
+  glassArmletDisc3TrenoCandidate?.availability !== "window-unverified" ||
+  glassArmletDisc3LindblumCandidate?.availability !== "window-unverified" ||
+  !glassArmletDisc3TrenoStockObjective?.sourceIds.includes("kamigame-glass-armlet") ||
+  !glassArmletDisc3LindblumStockObjective?.sourceIds.includes("kamigame-glass-armlet") ||
+  !glassArmletDisc3TrenoSection?.sourceIds.includes("kamigame-glass-armlet") ||
+  !glassArmletDisc3LindblumSection?.sourceIds.includes("kamigame-glass-armlet") ||
+  !glassArmletDisc3TrenoStockStep?.detail?.includes("Kamigame's search-indexed Japanese item page lists Treno and Lindblum at 250 Gil but gives no disc timing") ||
+  !glassArmletDisc3LindblumStockStep?.detail?.includes("Kamigame's search-indexed Japanese item page lists Lindblum and Treno at 250 Gil but gives no disc timing")
+) {
+  errors.push("Kamigame's general Glass Armlet seller listing must remain limited to its indexed 250-Gil location evidence and linked to both unverified Disc III checks.");
+}
 const linenCuirassDisc2Candidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.linen-cuirass-disc-ii-candidate");
 const linenCuirassRecoveryObjective = objectivesById.get("disc-2.return-to-lindblum.cleyra-recovery-shops");
 const linenCuirassRecoverySection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.return-to-lindblum")?.sections.find((section) => section.id === "return-lindblum-business-district");
