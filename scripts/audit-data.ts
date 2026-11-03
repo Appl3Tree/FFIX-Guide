@@ -6054,6 +6054,10 @@ for (const [path, chapterId, city] of [
     !path.sourceIds.includes("gameclue-armlets") ||
     !path.sourceIds.includes("ffdq-glass-armlet") ||
     !path.sourceIds.includes("mrbittuot-glass-armlet") ||
+    (city === "Treno" && (
+      !path.sourceIds.includes("papastew-ff9-armor") ||
+      !path.conditions.includes("Papastew's accessible arm-gear table also lists Treno for Discs II–III but gives no price or source attribution; its lineage is unknown, so count it as another published listing rather than independent corroboration or live-menu/build evidence")
+    )) ||
     !path.conditions.includes(`Mr. Bít Tuốt's indexed Vietnamese row reports the same seller set and disputed Disc III ${city} listing as Jegged`) ||
     !path.conditions.includes("source independence is unknown and it is not counted as separate corroboration") ||
     !path.conditions.includes("page could not be retrieved") ||
@@ -6110,12 +6114,17 @@ if (
   !glassArmletDisc3TrenoSection?.steps.find((step) => step.id === "card-tournament-queen-stella")?.detail?.includes("Neoseeker's indexed Treno page") ||
   !gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("ffdq-glass-armlet") ||
   !gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("mrbittuot-glass-armlet") ||
+  !gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("papastew-ff9-armor") ||
+  !sources.find((source) => source.id === "papastew-ff9-armor")?.notes.includes("Treno (Discs II–III)") ||
+  !sources.find((source) => source.id === "papastew-ff9-armor")?.notes.includes("source lineage is unknown") ||
   !sources.find((source) => source.id === "mrbittuot-glass-armlet")?.notes.includes("same seller set and disc scope as Jegged's arm-gear entry") ||
   !sources.find((source) => source.id === "mrbittuot-glass-armlet")?.notes.includes("it is not counted as separate corroboration") ||
   !sources.find((source) => source.id === "mrbittuot-glass-armlet")?.notes.includes("no price or source attribution") ||
   !sources.find((source) => source.id === "mrbittuot-glass-armlet")?.notes.includes("cache miss") ||
   !glassArmletDisc3TrenoSection?.sourceIds.includes("mrbittuot-glass-armlet") ||
+  !glassArmletDisc3TrenoSection?.sourceIds.includes("papastew-ff9-armor") ||
   !glassArmletDisc3TrenoSection?.steps.find((step) => step.id === "card-tournament-queen-stella")?.detail?.includes("Mr. Bít Tuốt's indexed Vietnamese row gives the same seller set and Disc III Treno listing as Jegged") ||
+  !glassArmletDisc3TrenoSection?.steps.find((step) => step.id === "card-tournament-queen-stella")?.detail?.includes("Papastew's accessible arm-gear list also labels Treno (Discs II–III), without a price or source attribution; its lineage is unknown") ||
   !sources.find((source) => source.id === "ffdq-glass-armlet")?.notes.includes("Lindblum (Discs I–II)") ||
   !sources.find((source) => source.id === "ffdq-glass-armlet")?.notes.includes("Treno (II)") ||
   !sources.find((source) => source.id === "ffdq-glass-armlet")?.notes.includes("does not identify a platform/build") ||
@@ -6242,6 +6251,7 @@ if (
   !glassArmletDisc3TrenoCandidate?.sourceIds.includes("cour89-treno-shops") ||
   glassArmletDisc3TrenoCandidate?.availability !== "window-unverified" ||
   !glassArmletDisc3TrenoCandidate?.walkthroughObjectiveIds?.includes("disc-3.card-tournament.glass-armlet-treno-stock-check") ||
+  !glassArmletDisc3TrenoStockObjective?.sourceIds.includes("papastew-ff9-armor") ||
   !glassArmletDisc3TrenoStockObjective?.sourceIds.includes("cour89-treno-shops") ||
   !glassArmletDisc3TrenoStockObjective?.chapterIds.includes("disc-3.card-tournament") ||
   !glassArmletDisc3TrenoSection?.sourceIds.includes("cour89-treno-shops") ||
