@@ -13597,6 +13597,16 @@ for (const [platform, countRecord] of Object.entries(achievementSourceCounts)) {
   if (!countRecord.sourceId || !sourceIds.has(countRecord.sourceId)) {
     errors.push(`${platform} achievement coverage has no valid source record.`);
   }
+  const serviceSourceId = "serviceSourceId" in countRecord ? countRecord.serviceSourceId : undefined;
+  const supportSourceId = "supportSourceId" in countRecord ? countRecord.supportSourceId : undefined;
+  for (const [kind, sourceId] of [["service", serviceSourceId], ["support", supportSourceId]] as const) {
+    if (sourceId && !sourceIds.has(sourceId)) {
+      errors.push(`${platform} achievement ${kind} evidence has no valid source record.`);
+    }
+  }
+  if ((platform === "ios" || platform === "android") && (!serviceSourceId || !supportSourceId)) {
+    errors.push(`${platform} achievement coverage must keep official service-listing and support evidence separate from the criteria source.`);
+  }
   if (platform === "switch" && countRecord.count === 0) {
     warnings.push("The Switch no-platform-achievement finding is source-reported; direct current-build verification remains open.");
     continue;

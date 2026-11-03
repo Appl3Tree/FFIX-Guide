@@ -234,7 +234,7 @@ export const sources = [
     publisher: "Exophase / Apple Game Center",
     url: "https://www.exophase.com/game/final-fantasy-ix-apple/achievements/",
     accessed: "2026-10-26",
-    notes: "The iOS-specific catalog reports 83 Game Center achievements. Compared with the 85-entry Steam and Android catalogs, it omits Backstabber and Movie Critic. Apple's App Store listing identifies Game Center for this app; the catalog is a secondary transcription, and direct device unlock testing remains open.",
+    notes: "The iOS-specific catalog reports 83 Game Center achievements. Compared with the 85-entry Steam and Android catalogs, it omits Backstabber and Movie Critic. Apple's App Store listing identifies Game Center, and Square Enix Support confirms Game Center achievements are supported on the iOS app; the exact catalog is a secondary transcription, and direct device sign-in/unlock testing remains open.",
   },
   {
     id: "android-google-play-achievements",
@@ -242,7 +242,7 @@ export const sources = [
     publisher: "Exophase / Google Play",
     url: "https://www.exophase.com/game/final-fantasy-ix-ww-android/achievements/",
     accessed: "2026-10-26",
-    notes: "The Android-specific catalog reports 85 Google Play achievements and includes Backstabber (receive 30 back attacks) and Movie Critic (view 79 Active Time Events). Its 85-record set matches the Steam list by criterion; Google's official store listing confirms the app advertises achievements. This is a secondary catalog transcription; direct device unlock testing remains open.",
+    notes: "The Android-specific catalog reports 85 Google Play achievements and includes Backstabber (receive 30 back attacks) and Movie Critic (view 79 Active Time Events). Its 85-record set matches the Steam list by criterion; the official Google Play listing advertises achievements and Square Enix Support confirms Google Play achievements are supported on the Android app. The current listing, updated 2025-12-21, says support for the latest Android version was added, lists Android 6.0 or later, and cautions that some newer-version devices may not work. The criteria remain a secondary catalog transcription; device-specific compatibility and direct sign-in/unlock behavior remain open.",
   },
   {
     id: "apple-app-store-game-center",
@@ -251,6 +251,14 @@ export const sources = [
     url: "https://apps.apple.com/jp/app/final-fantasy/id1041258902?platform=ipad",
     accessed: "2026-10-26",
     notes: "The official App Store listing labels Game Center and states that this game has achievements. The separate iOS achievement catalog is transcribed from Exophase and reports 83 entries; the App Store page does not publish the complete criteria list.",
+  },
+  {
+    id: "square-enix-mobile-achievement-support",
+    title: "[iOS][Android] Achievement feature support",
+    publisher: "SQUARE ENIX Support Center",
+    url: "https://support.eu.square-enix.com/faqarticle.php?c=0&id=9361&kid=83045&la=2&page=0&pv=20&ret=faq&sc=0&so=0",
+    accessed: "2026-11-03",
+    notes: "Square Enix states that FINAL FANTASY IX supports Game Center achievements on iOS and Google Play achievements on Android. This confirms service-level feature support only; it does not publish the itemized criteria or verify current account sign-in, synchronization, unlock triggers, or per-device/per-build behavior.",
   },
   {
     id: "steam-cleyra-achievement-walkthrough",
@@ -345,8 +353,8 @@ export const sources = [
     title: "FINAL FANTASY IX for Android — Google Play",
     publisher: "Google Play / Square Enix",
     url: "https://play.google.com/store/apps/details?id=com.square_enix.FFIXww.android_googleplay",
-    accessed: "2026-10-22",
-    notes: "Official listing mentions achievements and seven boosters. The Android achievement list is separately catalogued under Google Play by Exophase; see android-google-play-achievements for the 85-entry criteria transcription. Direct in-game sign-in and unlock behavior remain unverified.",
+    accessed: "2026-11-03",
+    notes: "The official listing mentions achievements, seven boosters, and autosave. It was updated 2025-12-21; the current description says support for the latest Android version was added, lists Android 6.0 or later, warns that some higher-version devices may not work, and says Android 6.0 or earlier stopped being supported after the update. Square Enix's support FAQ separately confirms Google Play achievement support; see android-google-play-achievements for the 85-entry secondary criteria transcription. These are listing/support claims, not device tests; exact build compatibility, account sign-in, and unlock behavior remain unverified.",
   },
   {
     id: "steam-pc-manual",
@@ -10352,6 +10360,6 @@ export const achievementSourceCounts = {
   ps4: { count: 52, sourceId: "playstationtrophies-FFIX-list", state: "partial" as const },
   xbox: { count: 51, sourceId: "xboxachievements-FFIX-list", state: "partial" as const },
   switch: { count: 0, sourceId: "noisypixel-ffix-switch-review", state: "partial" as const },
-  ios: { count: 83, sourceId: "ios-game-center-achievements", state: "partial" as const },
-  android: { count: 85, sourceId: "android-google-play-achievements", state: "partial" as const },
+  ios: { count: 83, sourceId: "ios-game-center-achievements", serviceSourceId: "apple-app-store-game-center", supportSourceId: "square-enix-mobile-achievement-support", state: "partial" as const },
+  android: { count: 85, sourceId: "android-google-play-achievements", serviceSourceId: "google-play-store", supportSourceId: "square-enix-mobile-achievement-support", state: "partial" as const },
 };

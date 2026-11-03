@@ -6,7 +6,7 @@ Last updated: 2026-11-03
 
 The project records the claim, source, relevant section, version/platform, access date, verification state, and known conflict for each fact. Walkthroughs are used for scope discovery and fact checking, not copied prose. Critical deadlines and missable consequences require corroboration. Where references disagree, the conflict stays open until evidence resolves it.
 
-The implementation remains incomplete. All 44 chapters are partially authored and source-linked through Necron and the ending on Disc IV. The 527-source register and walkthrough do not establish that the game's content has been comprehensively researched.
+The implementation remains incomplete. All 44 chapters are partially authored and source-linked through Necron and the ending on Disc IV. The 528-source register and walkthrough do not establish that the game's content has been comprehensively researched.
 
 ## Disc II Lindblum recovery seller cross-check (2026-11-02)
 
@@ -707,15 +707,21 @@ GameFAQs Items and the [Chocobo Hot & Cold guide](https://gamefaqs.gamespot.com/
 
 ## Platform and achievement evidence matrix
 
-| Product/build | Verified platform support | Achievement evidence as of 2026-10-26 | Unresolved |
+| Product/build | Verified platform support | Achievement evidence as of 2026-11-03 | Unresolved |
 | --- | --- | --- | --- |
 | Original PlayStation | 2000-era original release | No platform trophy/achievement checklist applies to the original console release. | Game-specific completion objectives and regional build differences remain separate research. |
 | Steam / Windows PC | Steam product listing and global list | Steam Community confirmed 85 achievements on 2026-10-30; its page exposes player-facing names and descriptions. The guide's 85 IDs are stable local checklist keys. | The public page does not expose FFIX's Steamworks API names. Valve documents API names separately from display names; exact native identifiers, walkthrough mapping, missability, and version-specific booster effects remain under review. |
 | PlayStation 4, playable on PS5 | PS4 release; PlayStation Store notes PS5 compatibility with possible feature omissions | PlayStationTrophies.org lists 52 trophies: 51 gameplay criteria plus the automatic Platinum. Those 51 match Xbox; official product page confirms trophy support. | Trigger and missability audits remain partial; test PS5 feature parity and booster/timer interactions. |
 | Xbox One / Xbox Series X|S / Windows app | Xbox product listing covers these targets and Play Anywhere/cloud saves | XboxAchievements.com lists 51 achievements worth 1,000 Gamerscore. Its gameplay criteria match the PS4 set; official Xbox listing confirms achievement support. | Trigger and missability audits remain partial; verify behavior across Xbox console and Windows app targets. |
 | Nintendo Switch | [Nintendo's product listing](https://www.nintendo.com/us/store/products/final-fantasy-ix-switch/) confirms the release and boosters; [Noisy Pixel's 2019 Switch review](https://noisypixel.net/final-fantasy-ix-switch-review/) explicitly says the version has no trophy/achievement system; [Jegged's platform overview](https://jegged.com/Games/Final-Fantasy-IX/Achievements-and-Trophies/) says Nintendo versions have neither. | Source-reported absence of a platform-level achievement/trophy set; the game remains playable and its side content is still tracked as game content. | Direct current-build UI verification and any hidden game-native tracking remain open; the store listing's omission alone is not evidence of absence. |
-| iOS / iPadOS | App Store listing; Japanese listing identifies Game Center | Exophase reports 83 Game Center entries, omitting Backstabber and Movie Critic from Steam's list. Official listing confirms the Game Center achievement surface. | Exact in-game sync/unlock behavior, direct device verification, triggers, and full missability remain open. |
-| Android | Google Play listing | Exophase reports 85 Google Play entries matching the Steam criteria; official listing confirms the app advertises achievements. | Direct sign-in/unlock behavior, triggers, and full missability remain open. |
+| iOS / iPadOS | App Store listing; Japanese listing identifies Game Center; Square Enix support confirms Game Center achievements | Exophase reports 83 Game Center entries, omitting Backstabber and Movie Critic from Steam's list. The official support answer confirms service support, not each criterion or successful unlocks. | Exact in-game sign-in/sync/unlock behavior, direct device verification, triggers, and full missability remain open. |
+| Android | Google Play listing; Square Enix support confirms Google Play achievements | Exophase reports 85 Google Play entries matching Steam by criterion. The official store currently advertises achievements, seven boosters, and autosave; its 2025-12-21 update notes latest-Android support and lists Android 6.0 or later, while warning that some newer-version devices may not work. | Per-device/per-build compatibility, direct sign-in/unlock behavior, triggers, and full missability remain open. Store and support statements are not device tests. |
+
+### Mobile achievement service and Android version notes
+
+[Square Enix Support](https://support.eu.square-enix.com/faqarticle.php?c=0&id=9361&kid=83045&la=2&page=0&pv=20&ret=faq&sc=0&so=0) explicitly confirms that the iOS app supports Game Center achievements and the Android app supports Google Play achievements. This is authoritative evidence of advertised service support, but it does not publish the criteria list or show that account sign-in, synchronization, or individual unlock triggers work on a current device/build.
+
+The [current Google Play listing](https://play.google.com/store/apps/details?id=com.square_enix.FFIXww.android_googleplay) advertises achievements, seven boosters, and autosave. The listing was updated on 2025-12-21; its description says support for the latest Android version was added, lists Android 6.0 or later, and warns that some devices on higher Android versions may still fail. Preserve that caveat as vendor guidance, not a compatibility test. [Exophase's Android catalog](https://www.exophase.com/game/final-fantasy-ix-ww-android/achievements/) remains the secondary source for the 85 itemized criteria; exact platform unlocks and device behavior are not verified.
 
 ### Steam achievement identifier boundary
 

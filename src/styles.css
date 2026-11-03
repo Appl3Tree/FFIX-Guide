@@ -560,12 +560,13 @@ h1, h2, p { margin-top: 0; }
 .achievement-toolbar select { width: 170px; height: 32px; color: #43544e; border-color: #dadbd2; background: #fbfaf6; }
 .achievement-toolbar .field-label { color: #686e6b; }
 .achievement-source-list { border-top: 1px solid var(--hairline); }
-.achievement-source-row { min-height: 75px; display: grid; grid-template-columns: 35px minmax(0, 1fr) 110px 20px; align-items: center; gap: 13px; padding: 11px 5px; border-bottom: 1px solid var(--hairline); }
+.achievement-source-row { min-height: 75px; display: grid; grid-template-columns: 35px minmax(0, 1fr) 110px auto; align-items: center; gap: 13px; padding: 11px 5px; border-bottom: 1px solid var(--hairline); }
 .platform-monogram { width: 30px; height: 30px; display: grid; place-items: center; color: #627068; border: 1px solid #d8dbd3; border-radius: 50%; background: #f4f4ee; font: 9px var(--mono); }
 .achievement-source-copy strong, .achievement-source-copy span { display: block; }
 .achievement-source-copy strong { margin-bottom: 4px; color: #475650; font-size: 11px; }
 .achievement-source-copy span { max-width: 630px; color: #666c68; font-size: 9px; line-height: 1.6; }
-.achievement-source-row > a { display: grid; place-items: center; color: #70867b; }
+.achievement-source-row > a, .achievement-source-links a { width: 24px; height: 24px; display: grid; place-items: center; color: #70867b; }
+.achievement-source-links { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
 .source-unavailable { color: #a3a69f; text-align: right; font-size: 9px; }
 .method-note { margin-top: 13px; color: #6a6e6a; font-size: 9px; }
 .achievement-catalog { margin-top: 27px; border-top: 1px solid var(--hairline); }
@@ -964,11 +965,12 @@ h1, h2, p { margin-top: 0; }
   .missable-check { margin-left: 0; }
   .achievement-toolbar { align-items: flex-start; flex-direction: column; gap: 7px; }
   .achievement-toolbar select { width: 100%; }
-  .achievement-source-row { grid-template-columns: 32px minmax(0, 1fr) 17px; gap: 9px; }
+  .achievement-source-row { grid-template-columns: 32px minmax(0, 1fr) 82px; gap: 9px; }
   .achievement-catalog-header { align-items: flex-start; flex-direction: column; gap: 10px; }
   .achievement-entry-state { display: none; }
   .achievement-source-row .status-label { grid-column: 2; }
   .achievement-source-row > a { grid-column: 3; grid-row: 1; }
+  .achievement-source-row .achievement-source-links { grid-column: 3; grid-row: 1; gap: 5px; }
   .enemy-reference-toolbar { grid-template-columns: minmax(0, 1fr); }
   .equipment-ability-index-list { grid-template-columns: minmax(0, 1fr); }
   .ability-next-source-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }

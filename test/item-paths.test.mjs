@@ -37,8 +37,9 @@ test("Dali Disc III glove and helm purchases use the PlayStation disc listings w
   assert.match(tournamentStep?.detail ?? "", /modern-release menu stock remains unverified/);
   assert.equal(rubberHelmDisc4?.availability, "window-unverified");
   assert.match(rubberHelmDisc4?.conditions ?? "", /RPGClassics lists Eve's Dali shop under Disc I/);
-  assert.match(rubberHelmDisc4?.conditions ?? "", /These table omissions counter the all-disc seller listings/);
-  assert.match(rubberHelmDisc4?.conditions ?? "", /confirm stock in the active release/);
+  assert.match(rubberHelmDisc4?.conditions ?? "", /FFDic's Japanese Dali entry says Part-Time Mary and Jeff staff the weapon shop on Disc IV/);
+  assert.match(rubberHelmDisc4?.conditions ?? "", /Caves of Narshe's Disc IV map explicitly says 'No Shops'/);
+  assert.match(rubberHelmDisc4?.conditions ?? "", /No source verifies the active release's displayed menu; keep the Disc IV window unverified and inspect current stock/);
   assert.ok(rubberHelmDisc4?.sourceIds.includes("cavesofnarshe-ff9-disc-4-map"));
   assert.ok(rubberHelmDisc4?.sourceIds.includes("rpgclassics-shops"));
   assert.ok(rubberHelmDisc4?.sourceIds.includes("jinsoku-rubber-helm"));
@@ -996,7 +997,7 @@ test("Soft has repeatable shop sources through the late game", () => {
     ["item-path.disc-3.on-the-high-seas.soft-alexandria-shop", "alexandria.item-shop.disc-3-4", "shop"],
   ];
 
-  assert.equal(softPaths.length, 21);
+  assert.equal(softPaths.length, 22);
   assert.ok(gameItems.find((item) => item.id === "game-item.soft")?.sourceIds.includes("gamefaqs-shops-71891"));
   for (const [pathId, shopId, method] of shops) {
     const path = softPaths.find((entry) => entry.id === pathId);
@@ -5832,7 +5833,7 @@ test("Disc IV Gold Choker recovery cross-check preserves the Daguerreo uncertain
   for (const sourceId of ["gamefaqs-item-ability-10332", "rpgclassics-synthesis", "drslice-black-cat-synthesis-disc4"]) {
     assert.ok(disc4Path?.sourceIds.includes(sourceId));
   }
-  assert.match(disc4Path?.conditions ?? "", /conflicting published tables, not direct live-menu verification/);
+  assert.match(disc4Path?.conditions ?? "", /These are published tables, not direct live-menu verification/);
   assert.match(drSlice?.notes ?? "", /Black Cat Synth Shop \(Disk 4\).*Gold Choker for 1,300 Gil/);
   assert.match(itemAbilityFaq?.notes ?? "", /Gold Choker.*Black Mage Village, Lindblum, and Treno on Disc IV/);
   assert.ok(objective?.sourceIds.includes("drslice-black-cat-synthesis-disc4"));
