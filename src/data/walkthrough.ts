@@ -6537,7 +6537,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "gaia-return-mognet-central",
         title: "Repair Mognet Central — complete the late letter chain",
         summary: "Disc IV allows a fresh letter route even if some earlier optional Mognet deliveries were skipped. The final Superslick exchange repairs the machine and awards a Protect Ring.",
-        sourceIds: ["gamefaqs-return-to-gaia-71891", "jegged-mognet-central", "gamefaqs-kupo-nuts-71891", "ff9-kouryaku-disc4", "megane-kangaroo-disc4-burmecia-recovery", "cour89-mognet-letters", "gamefaqs-ipsens-castle-71891", "elitegrindlab-ipsens-castle", "icksmehl-shops-disc-4", "ffwiki-magic-tag", "gamefaqs-moogle-faq-23306", "ffwiki-shops"],
+        sourceIds: ["gamefaqs-return-to-gaia-71891", "jegged-mognet-central", "gamefaqs-kupo-nuts-71891", "ff9-kouryaku-disc4", "megane-kangaroo-disc4-burmecia-recovery", "cour89-mognet-letters", "gamefaqs-ipsens-castle-71891", "elitegrindlab-ipsens-castle", "icksmehl-shops-disc-4", "ffwiki-magic-tag", "gamefaqs-moogle-faq-23306", "ffwiki-shops", "ffdic-mois"],
         steps: [
           {
             id: "gaia-return-burmecia-old-pickups",
@@ -6570,7 +6570,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "gaia-return-mognet-letter-25",
             kind: "optional",
             text: "At the Qu's Marsh entrance to Fossil Roo, bring Quina into the party, deliver Kumool's letter #25 to Mois, and collect letter #26 for Noggy.",
-            detail: "Mois's Mognet prompt requires Quina in the party. This is the Disc IV recipient location; the Ice Cavern is no longer the route stop.",
+            detail: "Mois's Mognet prompt requires Quina in the party. FFDic also places him at this Fossil Roo entrance from Disc IV onward, when Ice Cavern is inaccessible. This is the Disc IV recipient location; the Ice Cavern is no longer the route stop. FFDic does not say that the original Gumo letter is recovered here.",
             objectiveIds: ["disc-4.return-to-gaia.mognet-letter-25"],
           },
           {

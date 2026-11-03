@@ -2489,6 +2489,7 @@ const moisLetterCutoff = gameRouteCutoffs.find((cutoff) => cutoff.id === "cutoff
 const moisLetterReturnEdge = gameRouteEdgesById.get("return.dali-to-ice-cavern");
 const moisLetterDiscIVSource = "gamefaqs-moogle-faq-23306";
 const moisLetterDiscIVChainSources = ["flactem-mognet", "gamerguides-mognet-central"];
+const moisLetterDiscIVLocationSource = "ffdic-mois";
 const moisLetterRecoverySources = ["cour89-ice-cavern", "game8-mognet-letter-list", "jinsoku-mognet-letter-list"];
 const moisLetterReturnSources = [
   "gamefaqs-ice-cavern-71891",
@@ -2518,6 +2519,22 @@ if (
   moisLetterRecoverySources.some((sourceId) => !moisLetterWarning.sourceIds.includes(sourceId))
 ) {
   errors.push("Mois's letter warning must preserve the post-boss return and Disc I timing disagreement while distinguishing the separate Disc IV repair letter and unresolved recovery.");
+}
+const moisDiscIVLocationSourceRecord = sources.find((source) => source.id === moisLetterDiscIVLocationSource);
+const moisDiscIVLetterObjective = objectivesById.get("disc-4.return-to-gaia.mognet-letter-25");
+const moisDiscIVMognetRoute = gameRouteEdgesById.get("detour.ipsen-to-fossil-roo-mognet");
+if (
+  !moisDiscIVLocationSourceRecord?.notes.includes("Fossil Roo entrance") ||
+  !moisDiscIVLocationSourceRecord.notes.includes("Quina is required") ||
+  !moisDiscIVLocationSourceRecord.notes.includes("does not identify the Disc IV letter as the original Gumo letter") ||
+  !moisDiscIVLocationSourceRecord.notes.includes("Direct retrieval returned a cache miss") ||
+  !moisLetterWarning?.sourceIds.includes(moisLetterDiscIVLocationSource) ||
+  !moisDiscIVLetterObjective?.sourceIds.includes(moisLetterDiscIVLocationSource) ||
+  !moisDiscIVMognetRoute?.sourceIds.includes(moisLetterDiscIVLocationSource) ||
+  !moisLetterWarning.consequence?.includes("does not identify the original Gumo letter as recoverable there") ||
+  !moisLetterWarning.note?.includes("adds Disc IV Fossil Roo location and Quina access evidence")
+) {
+  errors.push("FFDic's indexed Mois entry must support the Disc IV Fossil Roo location and Quina requirement without being treated as proof that the original Gumo letter is recoverable.");
 }
 if (
   moisLetterCutoff?.edgeId !== "story.dali-to-cargo-ship" ||

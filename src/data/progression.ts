@@ -1032,7 +1032,7 @@ export const gameRouteEdges: GameRouteEdge[] = [
     toChapterId: "disc-2.journey-to-outer-continent",
     relationship: "optional-return",
     summary: "Bring letter #25 from Kumool to Mois at Fossil Roo's entrance in Qu's Marsh and collect #26 for Noggy at Daguerreo. Quina must be in the party to speak with Mois for this delivery.",
-    sourceIds: ["gamefaqs-return-to-gaia-71891", "jegged-mognet-central", "cour89-mognet-letters"],
+    sourceIds: ["gamefaqs-return-to-gaia-71891", "jegged-mognet-central", "cour89-mognet-letters", "ffdic-mois"],
   },
   {
     id: "detour.fossil-roo-to-daguerreo-mognet",
