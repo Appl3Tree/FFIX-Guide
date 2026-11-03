@@ -992,7 +992,7 @@ function Overview({
           {[
             { label: "Main story walkthrough", sub: `${authoredChapterCount} chapters have partial source-linked instructions; route, optional-content, and version verification remain in progress.`, status: `${authoredChapterCount} / ${guideAreas.length} partial`, view: "walkthrough" as View },
           { label: "Missable registry", sub: `${missables.length} source-linked records span all four discs; item-level recovery paths and remaining content classes are still under review.`, status: "Partial research", view: "missables" as View },
-            { label: "Achievements", sub: "Steam, PS4, and Xbox criteria have walkthrough pointers; trigger and missability verification remain in progress.", status: "Three catalogs · partial", view: "achievements" as View },
+            { label: "Achievements", sub: "Steam, PS4, Xbox, iOS Game Center, and Android Google Play criteria have chapter or objective pointers; trigger and missability verification remain in progress.", status: "Five catalogs · partial", view: "achievements" as View },
           ].map((item) => (
             <button className="coverage-row" key={item.label} onClick={() => onNavigate(item.view)}>
               <span className="coverage-mark"><span /></span>
