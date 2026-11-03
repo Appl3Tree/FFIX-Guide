@@ -6311,6 +6311,26 @@ if (
 ) {
   errors.push("Kamigame's general Glass Armlet seller listing must remain limited to its indexed 250-Gil location evidence and linked to both unverified Disc III checks.");
 }
+const raplaGlassArmletSource = sources.find((source) => source.id === "rapla-ff9-armor");
+if (
+  !raplaGlassArmletSource?.notes.includes("Glass Armlet row gives the 250-Gil item at Lindblum (Discs I–II)") ||
+  !raplaGlassArmletSource.notes.includes("Treno (Disc II)") ||
+  !raplaGlassArmletSource.notes.includes("Black Mage Village (Discs II–III)") ||
+  !raplaGlassArmletSource.notes.includes("numeric disc labels refer to original PlayStation periods") ||
+  !gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("rapla-ff9-armor") ||
+  !glassArmletDisc3LindblumCandidate?.sourceIds.includes("rapla-ff9-armor") ||
+  !glassArmletDisc3TrenoCandidate?.sourceIds.includes("rapla-ff9-armor") ||
+  !glassArmletDisc3LindblumCandidate?.conditions.includes("Rapla's Japanese armor table lists Lindblum for 250 Gil on Discs I–II only") ||
+  !glassArmletDisc3TrenoCandidate?.conditions.includes("Rapla's Japanese armor table lists Treno for 250 Gil on Disc II only") ||
+  !glassArmletDisc3LindblumStockObjective?.sourceIds.includes("rapla-ff9-armor") ||
+  !glassArmletDisc3TrenoStockObjective?.sourceIds.includes("rapla-ff9-armor") ||
+  !glassArmletDisc3LindblumSection?.sourceIds.includes("rapla-ff9-armor") ||
+  !glassArmletDisc3TrenoSection?.sourceIds.includes("rapla-ff9-armor") ||
+  !glassArmletDisc3LindblumStockStep?.detail?.includes("Rapla's Japanese armor table lists Lindblum for 250 Gil on Discs I–II only") ||
+  !glassArmletDisc3TrenoStockStep?.detail?.includes("Rapla's Japanese armor table lists Treno for 250 Gil on Disc II only")
+) {
+  errors.push("Rapla's Glass Armlet seller ranges must be linked to both Disc III candidates and preserve table-omission and live-menu caveats.");
+}
 const linenCuirassDisc2Candidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.linen-cuirass-disc-ii-candidate");
 const linenCuirassRecoveryObjective = objectivesById.get("disc-2.return-to-lindblum.cleyra-recovery-shops");
 const linenCuirassRecoverySection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.return-to-lindblum")?.sections.find((section) => section.id === "return-lindblum-business-district");
