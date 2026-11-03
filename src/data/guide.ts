@@ -2586,7 +2586,7 @@ export const sources = [
     publisher: "彩りの大地 (Rapla)",
     url: "https://rapla.cloudfree.jp/data/ff_09/item/grd.html",
     accessed: "2026-11-03",
-    notes: "The Japanese armor table lists Rubber Helm (250 Gil) at Dali on Discs I–IV. This is item-specific published seller-range evidence, but the page does not identify a platform/build or verify live menus; it is the same publisher as Rapla's separate Dali 'no change' shop table, not independent corroboration. The table also lists Escutcheon/Silver Gloves for 720 Gil and Iron Helm for 450 Gil, each sold at Lindblum (Disc I) and South Gate (Disc II); its entries also list the Plant Brain steal and Dali Underground pickup for Iron Helm. It does not list a Disc III South Gate equipment sale, adding source-table counterevidence to Caves of Narshe's positive generic Disc III listing without proving the sale absent in-game.",
+    notes: "The Japanese armor table lists Rubber Helm (250 Gil) at Dali on Discs I–IV. This is item-specific published seller-range evidence, but the page does not identify a platform/build or verify live menus; it is the same publisher as Rapla's separate Dali 'no change' shop table, not independent corroboration. Its Linen Cuirass entry gives an 800-Gil purchase price and lists Lindblum on Disc I only, Burmecia on Discs I–IV, South Gate on Disc II, and Treno on Discs II–IV. Rapla defines these disc labels as original PlayStation periods. This item-specific published table counters GameFAQs Shops' positive Disc II Lindblum row but does not prove absent live stock or modern-release behavior. The table also lists Escutcheon/Silver Gloves for 720 Gil and Iron Helm for 450 Gil, each sold at Lindblum (Disc I) and South Gate (Disc II); its entries also list the Plant Brain steal and Dali Underground pickup for Iron Helm. It does not list a Disc III South Gate equipment sale, adding source-table counterevidence to Caves of Narshe's positive generic Disc III listing without proving the sale absent in-game.",
   },
   {
     id: "cavesofnarshe-ff9-disc-4-map",
@@ -6089,7 +6089,7 @@ const objectiveRecords: GameObjective[] = [
     id: "disc-2.return-to-lindblum.cleyra-recovery-shops",
     title: "Check post-Cleyra Lindblum stock for missed item types",
     category: "collection",
-    sourceIds: ["gamefaqs-return-to-lindblum-71891", "gamefaqs-shops-71891", "gamefaqs-items-71891", "rpgclassics-shops", "ffwiki-lindblum", "neoseeker-lindblum-shops", "cour89-lindblum-shops", "cavesofnarshe-ff9-disc-2-map", "ffuniverse-ff9-guide", "gamefaqs-synthesis-xiamut-38565", "papastew-ff9-armor", "ffdic-linen-cuirass"],
+    sourceIds: ["gamefaqs-return-to-lindblum-71891", "gamefaqs-shops-71891", "gamefaqs-items-71891", "rpgclassics-shops", "ffwiki-lindblum", "neoseeker-lindblum-shops", "cour89-lindblum-shops", "cavesofnarshe-ff9-disc-2-map", "ffuniverse-ff9-guide", "gamefaqs-synthesis-xiamut-38565", "papastew-ff9-armor", "ffdic-linen-cuirass", "rapla-ff9-armor"],
     chapterIds: ["disc-2.return-to-lindblum"],
     profileIds: ["comprehensive", "perfect", "custom"],
     verification: "partial",
