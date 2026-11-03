@@ -1,4 +1,5 @@
 import type { WalkthroughChapter } from "./guide";
+import { cargoShipBlackWaltz3PreparationGuidance } from "./preparationGuidance.ts";
 import { chocoboBeachLocations, chocoboBeachObjectiveId } from "./chocobo.ts";
 import { ragtimeMouseQuestions, type RagtimeMouseQuestion } from "./ragtimeMouse.ts";
 
@@ -936,6 +937,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         title: "Cargo Ship Deck — Black Waltz 3",
         summary: "This one-time battle uses Zidane, Vivi, and Steiner while Dagger handles the ship. Vivi begins in Trance; use the opening to attack and steal before the boss's spell pressure builds.",
         sourceIds: ["gamefaqs-cargo-ship-71891", "jegged-cargo-ship", "cavesofnarshe-cargo-ship", "rpgclassics-bestiary-a-c", "elitegrindlab-cargo-ship"],
+        preparationGuidance: cargoShipBlackWaltz3PreparationGuidance,
         steps: [
           {
             id: "cargo-ship-boss-preparation",

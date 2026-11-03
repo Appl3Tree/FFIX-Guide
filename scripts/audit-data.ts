@@ -5650,9 +5650,11 @@ if (!cargoShipPreparation || cargoShipPreparation.suggestedLevelRange !== undefi
   !cargoShipPreparation.levelRationale.includes("not a party target") ||
   !cargoShipPreparation.sourceIds.includes("gamefaqs-cargo-ship-71891") || !cargoShipPreparation.sourceIds.includes("jegged-cargo-ship") ||
   cargoShipPreparation.sourceIds.includes("game-dog-cargo-ship") ||
+  cargoShipPrepSection?.preparationGuidance !== cargoShipPreparation ||
+  cargoShipPrepSection.preparationGuidance.sourceIds.some((sourceId) => !cargoShipPrepSection.sourceIds.includes(sourceId)) ||
   !cargoShipPrepStep?.detail?.includes("not a party target") ||
   !cargoShipPrepSection?.sourceIds.includes("gamefaqs-cargo-ship-71891")) {
-  errors.push("Cargo Ship Black Waltz 3 preparation must distinguish its Level 7 enemy stat from an unsupported party-level target and exclude conflicting Game Dog advice.");
+  errors.push("Cargo Ship Black Waltz 3 must share its source-linked preparation guidance between the bestiary and walkthrough, distinguish its Level 7 enemy stat from a party target, and exclude conflicting Game Dog advice.");
 }
 for (const [itemId, slot] of cargoShipWaltzSteals) {
   const lootSlot = cargoShipWaltzRecord?.steals.find((steal) => steal.itemId === itemId && steal.slot === slot);
