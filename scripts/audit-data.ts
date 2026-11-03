@@ -13383,6 +13383,8 @@ if (!whiteRobeObjective ||
 }
 const goldChokerItem = gameItems.find((item) => item.id === "game-item.gold-choker");
 const goldChokerRecipe = synthesisRecipes.find((recipe) => recipe.id === "synthesis-recipe.gold-choker");
+const goldChokerDisc2TrenoPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.treno.gold-choker-synthesis");
+const goldChokerDisc3TrenoPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.card-tournament.gold-choker-synthesis");
 const goldChokerDaguerreoPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.aerial-exploration.daguerreo-gold-choker-synthesis");
 const goldChokerBlackCatPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.gold-choker-synthesis");
 const goldChokerKamigamePathIds = [
@@ -13409,6 +13411,7 @@ const goldChokerMeristationSource = sources.find((source) => source.id === "meri
 const goldChokerCour89Source = sources.find((source) => source.id === "cour89-daguerreo-shops");
 const goldChokerDaguerreoObjective = objectivesById.get("disc-3.aerial-exploration.daguerreo-stock");
 const goldChokerTrenoObjective = objectivesById.get("disc-2.treno.shop-stock-window");
+const goldChokerDisc3TrenoObjective = objectivesById.get("disc-3.card-tournament.gold-choker-stock-check");
 const goldChokerLindblumDisc2Objective = objectivesById.get("disc-2.return-to-lindblum.optional-shop-stock");
 const goldChokerLindblumDisc3Objective = objectivesById.get("disc-3.on-the-high-seas.lindblum-synthesis");
 const goldChokerDaguerreoSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.aerial-exploration")
@@ -13419,6 +13422,13 @@ const goldChokerDisc4Objective = objectivesById.get("disc-4.return-to-gaia.updat
 const goldChokerDisc4Section = walkthroughChapters.find((chapter) => chapter.areaId === "disc-4.return-to-gaia")
   ?.sections.find((section) => section.steps.some((step) => step.id === "gaia-return-shop-stock"));
 const goldChokerDisc4Step = goldChokerDisc4Section?.steps.find((step) => step.id === "gaia-return-shop-stock");
+const goldChokerGorillaSource = sources.find((source) => source.id === "gorillawiki-treno-shops");
+const goldChokerDisc2TrenoSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.treno")
+  ?.sections.find((section) => section.steps.some((step) => step.id === "treno-mogrich-letter"));
+const goldChokerDisc2TrenoStep = goldChokerDisc2TrenoSection?.steps.find((step) => step.id === "treno-mogrich-letter");
+const goldChokerDisc3TrenoSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.card-tournament")
+  ?.sections.find((section) => section.steps.some((step) => step.id === "card-tournament-gold-choker-stock-check"));
+const goldChokerDisc3TrenoStep = goldChokerDisc3TrenoSection?.steps.find((step) => step.id === "card-tournament-gold-choker-stock-check");
 if (!goldChokerItem?.sourceIds.includes("gamefaqs-equipment-33383") ||
   !goldChokerItem.sourceIds.includes("kamigame-gold-choker") ||
   goldChokerKamigamePaths.length !== 8 ||
@@ -13525,6 +13535,29 @@ if (!goldChokerItem?.sourceIds.includes("jinsoku-accessory-list") ||
   !goldChokerBlackCatPath?.sourceIds.includes("jinsoku-accessory-list") ||
   !goldChokerBlackCatPath.conditions?.includes("conflicts with the older GameFAQs Equipment List's Disc II–III range")) {
   errors.push("Gold Choker must link Jinsoku's original PlayStation seller range across all eight routes and the menu-check walkthrough while keeping Daguerreo window-unverified.");
+}
+if (!goldChokerItem?.sourceIds.includes("gorillawiki-treno-shops") ||
+  !goldChokerRecipe?.sourceIds.includes("gorillawiki-treno-shops") ||
+  goldChokerDisc2TrenoPath?.availability !== "conditional" ||
+  !goldChokerDisc2TrenoPath.sourceIds.includes("gorillawiki-treno-shops") ||
+  !goldChokerDisc2TrenoPath.walkthroughObjectiveIds?.includes("disc-2.treno.shop-stock-window") ||
+  !goldChokerDisc2TrenoPath.conditions?.includes("Gorilla Wiki also lists Gold Choker for 1,300 Gil in its Disc II synthesis table") ||
+  !goldChokerTrenoObjective?.sourceIds.includes("gorillawiki-treno-shops") ||
+  !goldChokerDisc2TrenoSection?.sourceIds.includes("gorillawiki-treno-shops") ||
+  !goldChokerDisc2TrenoStep?.detail?.includes("Gorilla Wiki's 2019 Japanese Treno table also lists Gold Choker") ||
+  goldChokerDisc3TrenoPath?.availability !== "conditional" ||
+  !goldChokerDisc3TrenoPath.sourceIds.includes("gorillawiki-treno-shops") ||
+  !goldChokerDisc3TrenoPath.walkthroughObjectiveIds?.includes("disc-3.card-tournament.gold-choker-stock-check") ||
+  !goldChokerDisc3TrenoPath.conditions?.includes("both its Disc II and Disc III–IV synthesis tables") ||
+  !goldChokerDisc3TrenoObjective?.sourceIds.includes("gorillawiki-treno-shops") ||
+  !goldChokerDisc3TrenoSection?.sourceIds.includes("gorillawiki-treno-shops") ||
+  !goldChokerDisc3TrenoStep?.text?.includes("displayed synthesis menu") ||
+  !goldChokerDisc3TrenoStep?.detail?.includes("both its Disc II and Disc III–IV synthesis tables") ||
+  !goldChokerGorillaSource?.notes.includes("Both synthesis tables list Gold Choker for 1,300 Gil") ||
+  !goldChokerGorillaSource.notes.includes("Linen Cuirass + 金の針") ||
+  !goldChokerGorillaSource.notes.includes("does not identify a platform/build") ||
+  !goldChokerGorillaSource.notes.includes("not a live-menu observation")) {
+  errors.push("Gorilla Wiki's positive Gold Choker Treno entries must link to the item, recipe, Disc II and III–IV paths, stock objectives, and walkthrough menu checks, with platform and live-stock limits preserved.");
 }
 const reflectRingPaths = itemAcquisitionPaths.filter((path) => path.itemId === "game-item.reflect-ring");
 const madainRingPaths = itemAcquisitionPaths.filter((path) => path.itemId === "game-item.madain-ring");

@@ -2050,7 +2050,7 @@ export const sources = [
     publisher: "Gorilla Wiki",
     url: "https://ff9.gorillawiki.jp/entry/90",
     accessed: "2026-11-03",
-    notes: "The directly accessible Japanese Treno guide, last updated 2019-08-14, separates Disc II shop tables from Disc III–IV tables. It lists Glass Armlet for 250 Gil in Disc II but omits it from the later weapon-shop table. This is table-only counterevidence to the possible Disc III Treno sale; the page does not identify a platform/build or say its inventory list is exhaustive, so omission does not prove the item is absent from live stock.",
+    notes: "The directly accessible Japanese Treno guide, last updated 2019-08-14, separates Disc II shop tables from Disc III–IV tables. Both synthesis tables list Gold Choker for 1,300 Gil; the recipe text is Linen Cuirass + 金の針. The same page lists Glass Armlet for 250 Gil in Disc II but omits it from the later weapon-shop table. The page does not identify a platform/build or say its inventory list is exhaustive. Gold Choker is positive published table evidence, not a live-menu observation; the Glass Armlet omission does not prove the item is absent from live stock.",
   },
   {
     id: "gamefaqs-abilities-71891",
@@ -5389,7 +5389,7 @@ const objectiveRecords: GameObjective[] = [
     id: "disc-2.treno.shop-stock-window",
     title: "Review optional Treno Disc II shop stock before leaving",
     category: "advanced",
-    sourceIds: ["gamefaqs-shops-71891", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "drslice-treno-synthesis-disc2", "ffwiki-treno", "gamerguides-treno", "rpgclassics-synthesis", "neoseeker-treno-shops", "cour89-treno-shops", "cour89-coral-ring", "kamigame-coral-ring", "kamigame-gold-choker", "ffexodus-synthesis", "jinsoku-accessory-list"],
+    sourceIds: ["gamefaqs-shops-71891", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "drslice-treno-synthesis-disc2", "ffwiki-treno", "gamerguides-treno", "rpgclassics-synthesis", "neoseeker-treno-shops", "cour89-treno-shops", "cour89-coral-ring", "kamigame-coral-ring", "kamigame-gold-choker", "ffexodus-synthesis", "jinsoku-accessory-list", "gorillawiki-treno-shops"],
     chapterIds: ["disc-2.treno"],
     profileIds: ["perfect", "custom"],
     verification: "partial",
@@ -7358,6 +7358,15 @@ const objectiveRecords: GameObjective[] = [
     sourceIds: ["gamefaqs-shops-71891", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-equipment-33383", "gamefaqs-walkthrough-9801", "jegged-arm-gear", "rpgclassics-shops", "ffwiki-shops", "ffwiki-armor", "gameclue-armlets", "ffdq-glass-armlet", "drslice-treno-disc3-armory", "neoseeker-treno-shops", "cour89-treno-shops", "mrbittuot-glass-armlet", "papastew-ff9-armor", "kamigame-glass-armlet", "rapla-ff9-armor", "gorillawiki-treno-shops"],
     chapterIds: ["disc-3.card-tournament"],
     profileIds: ["perfect", "custom"],
+    verification: "partial",
+  },
+  {
+    id: "disc-3.card-tournament.gold-choker-stock-check",
+    title: "Check Treno's later synthesis menu for Gold Choker",
+    category: "collection",
+    sourceIds: ["gorillawiki-treno-shops", "gamefaqs-shops-71891", "rpgclassics-synthesis", "gamefaqs-equipment-33383", "jegged-synthesis"],
+    chapterIds: ["disc-3.card-tournament"],
+    profileIds: ["comprehensive", "custom", "perfect"],
     verification: "partial",
   },
   {
