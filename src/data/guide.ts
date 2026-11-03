@@ -2010,7 +2010,7 @@ export const sources = [
     publisher: "Papastew.co.uk",
     url: "https://www.papastew.co.uk/ff9armour",
     accessed: "2026-11-03",
-    notes: "The accessible English armor table lists Glass Armlet from Treno (Discs II–III), along with Lindblum (undated), Burmecia, Alexandria, Black Mage Village (Discs II–III), and Summit Station. It gives no price or platform/build and cites no upstream source. Its Treno timing agrees with Jegged's positive listing, but source lineage is unknown; retain it as a published range claim without counting it as independent corroboration or live-menu evidence.",
+    notes: "The accessible English armor table lists Glass Armlet from Treno (Discs II–III), along with Lindblum (undated), Burmecia, Alexandria, Black Mage Village (Discs II–III), and Summit Station. It also names Rubber Helm at Dali and Summit Station, without disc timing or price. It gives no platform/build and cites no upstream source. Its Glass Armlet Treno timing agrees with Jegged's positive listing, but source lineage is unknown; retain it as a published location/range claim without counting it as independent corroboration or live-menu evidence.",
   },
   {
     id: "ffdq-glass-armlet",
@@ -7389,7 +7389,7 @@ const objectiveRecords: GameObjective[] = [
     id: "disc-4.return-to-gaia.dali-rubber-helm-stock",
     title: "Check Dali's Disc IV Rubber Helm sale if another copy is needed",
     category: "collection",
-    sourceIds: ["syumimania-armor-locations", "jinsoku-rubber-helm", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "cour89-dali-village", "ff9-kouryaku-disc4", "gamefaqs-board-dali-rubber-helm-45662104", "gamefaqs-return-to-gaia-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-shops", "cavesofnarshe-ff9-disc-4-map"],
+    sourceIds: ["syumimania-armor-locations", "jinsoku-rubber-helm", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "cour89-dali-village", "ff9-kouryaku-disc4", "gamefaqs-board-dali-rubber-helm-45662104", "gamefaqs-return-to-gaia-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-shops", "cavesofnarshe-ff9-disc-4-map", "papastew-ff9-armor"],
     chapterIds: ["disc-4.return-to-gaia"],
     profileIds: ["comprehensive", "custom"],
     verification: "partial",
