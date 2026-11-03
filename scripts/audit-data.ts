@@ -11927,12 +11927,18 @@ const daliRubberHelmDisc2Step = walkthroughChapters
   .find((chapter) => chapter.areaId === "disc-2.journey-to-treno")
   ?.sections.flatMap((section) => section.steps)
   .find((step) => step.id === "journey-treno-dali-garden-elixir");
+const daliRubberHelmDisc2Section = walkthroughChapters
+  .find((chapter) => chapter.areaId === "disc-2.journey-to-treno")
+  ?.sections.find((section) => section.id === "journey-treno-south-gate-and-dali");
 const daliRubberHelmDisc3Path = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.card-tournament.rubber-helm-dali-return-shop");
 const daliRubberHelmDisc3Objective = objectivesById.get("disc-3.card-tournament.dali-detour");
 const daliRubberHelmDisc3Step = walkthroughChapters
   .find((chapter) => chapter.areaId === "disc-3.card-tournament")
   ?.sections.flatMap((section) => section.steps)
   .find((step) => step.id === "card-tournament-dali-mayor-key");
+const daliRubberHelmDisc3Section = walkthroughChapters
+  .find((chapter) => chapter.areaId === "disc-3.card-tournament")
+  ?.sections.find((section) => section.id === "card-tournament-dali-detour");
 const daliRubberHelmDisc4Path = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.rubber-helm-dali-shop");
 const daliRubberHelmDisc4Objective = objectivesById.get("disc-4.return-to-gaia.dali-rubber-helm-stock");
 const daliRubberHelmDisc4Item = gameItems.find((item) => item.id === "game-item.rubber-helm");
@@ -11943,7 +11949,7 @@ const daliRubberHelmDisc4Step = walkthroughChapters
   .find((chapter) => chapter.areaId === "disc-4.return-to-gaia")
   ?.sections.flatMap((section) => section.steps)
   .find((step) => step.id === "gaia-return-dali-rubber-helm-shop");
-const daliRubberHelmSourceIds = ["cavesofnarshe-ff9-disc-2-map", "syumimania-armor-locations"];
+const daliRubberHelmSourceIds = ["cavesofnarshe-ff9-disc-2-map", "syumimania-armor-locations", "cour89-rubber-helm"];
 if (
   !daliRubberHelmDisc1Path || daliRubberHelmDisc1Path.availability !== "repeatable" ||
   !daliRubberHelmDisc2Path || daliRubberHelmDisc2Path.itemId !== "game-item.rubber-helm" ||
@@ -11959,13 +11965,15 @@ if (
   daliRubberHelmSourceIds.some((sourceId) => !daliRubberHelmDisc2Objective.sourceIds.includes(sourceId)) ||
   !daliRubberHelmDisc2Step?.objectiveIds?.includes("disc-2.journey-to-treno.dali-rubber-helm-stock") ||
   !daliRubberHelmDisc2Step?.text.includes("Rubber Helm (250 Gil)") ||
+  !daliRubberHelmDisc2Step.detail?.includes("Cour89's cross-platform item page also lists Dali for 250 Gil") ||
+  !daliRubberHelmDisc2Section?.sourceIds.includes("cour89-rubber-helm") ||
   !daliRubberHelmDisc2Step.detail?.includes("check the displayed stock in the active release") ||
   !daliRubberHelmDisc3Path || daliRubberHelmDisc3Path.itemId !== "game-item.rubber-helm" ||
   daliRubberHelmDisc3Path.chapterId !== "disc-3.card-tournament" || daliRubberHelmDisc3Path.method !== "shop" ||
   daliRubberHelmDisc3Path.availability !== "repeatable" || daliRubberHelmDisc3Path.shopId !== "dali.weapon-shop" ||
   daliRubberHelmDisc3Path.cost?.currency !== "gil" || daliRubberHelmDisc3Path.cost.amount !== 250 ||
   !daliRubberHelmDisc3Path.walkthroughObjectiveIds?.includes("disc-3.card-tournament.dali-detour") ||
-  !["syumimania-armor-locations", "jinsoku-rubber-helm", "gamefaqs-card-tournament-71891", "gamefaqs-equipment-33383", "cavesofnarshe-ff9-disc-3-map"].every((sourceId) => daliRubberHelmDisc3Path.sourceIds.includes(sourceId)) ||
+  !["syumimania-armor-locations", "jinsoku-rubber-helm", "cour89-rubber-helm", "gamefaqs-card-tournament-71891", "gamefaqs-equipment-33383", "cavesofnarshe-ff9-disc-3-map"].every((sourceId) => daliRubberHelmDisc3Path.sourceIds.includes(sourceId)) ||
   !daliRubberHelmDisc3Path.sourceIds.includes("gamefaqs-shops-71891") ||
   !daliRubberHelmDisc3Path.conditions?.includes("list Dali as a Rubber Helm seller on Discs I–IV") ||
   !daliRubberHelmDisc3Path.conditions?.includes("current-release stock remains unverified") ||
@@ -11975,11 +11983,14 @@ if (
   !daliRubberHelmDisc3Objective.sourceIds.includes("gamefaqs-shops-71891") ||
   !daliRubberHelmDisc3Objective.sourceIds.includes("gamefaqs-equipment-33383") ||
   !daliRubberHelmDisc3Objective.sourceIds.includes("jinsoku-rubber-helm") ||
+  !daliRubberHelmDisc3Objective.sourceIds.includes("cour89-rubber-helm") ||
   !daliRubberHelmDisc3Objective.sourceIds.includes("cavesofnarshe-ff9-disc-3-map") ||
+  !daliRubberHelmDisc3Section?.sourceIds.includes("cour89-rubber-helm") ||
   !daliRubberHelmDisc3Step?.objectiveIds?.includes("disc-3.card-tournament.dali-detour") ||
   !daliRubberHelmDisc3Step?.text.includes("PlayStation equipment references date Dali's Rubber Helm seller through Disc IV") ||
   !daliRubberHelmDisc3Step.detail?.includes("GameFAQs' PlayStation Equipment List and Jinsoku's headgear guide date Dali's Rubber Helm sale to Discs I–IV") ||
   !daliRubberHelmDisc3Step.detail?.includes("Jinsoku's headgear guide date Dali's Rubber Helm sale to Discs I–IV") ||
+  !daliRubberHelmDisc3Step.detail?.includes("Cour89's cross-platform item page lists Dali for 250 Gil without disc timing") ||
   !daliRubberHelmDisc3Step.detail?.includes("modern-release menu stock remains unverified") ||
   !daliRubberHelmDisc4Path || daliRubberHelmDisc4Path.itemId !== "game-item.rubber-helm" ||
   daliRubberHelmDisc4Path.chapterId !== "disc-4.return-to-gaia" || daliRubberHelmDisc4Path.method !== "shop" ||
@@ -11987,12 +11998,15 @@ if (
   daliRubberHelmDisc4Path.cost?.currency !== "gil" || daliRubberHelmDisc4Path.cost.amount !== 250 ||
   !daliRubberHelmDisc4Path.walkthroughObjectiveIds?.includes("disc-4.return-to-gaia.dali-rubber-helm-stock") ||
   !daliRubberHelmDisc4Path.sourceIds.includes("papastew-ff9-armor") ||
+  !daliRubberHelmDisc4Path.sourceIds.includes("cour89-rubber-helm") ||
   !daliRubberHelmDisc4Item?.sourceIds.includes("papastew-ff9-armor") ||
+  !daliRubberHelmDisc4Item?.sourceIds.includes("cour89-rubber-helm") ||
   !["syumimania-armor-locations", "jinsoku-rubber-helm", "cour89-dali-village", "ff9-kouryaku-disc4", "gamefaqs-board-dali-rubber-helm-45662104", "gamefaqs-equipment-33383", "rpgclassics-shops", "cavesofnarshe-ff9-disc-4-map", "ffdic-dali-village", "rapla-ff9-shops"].every((sourceId) => daliRubberHelmDisc4Path.sourceIds.includes(sourceId)) ||
   !daliRubberHelmDisc4Path.sourceIds.includes("gamefaqs-shops-71891") ||
   !daliRubberHelmDisc4Path.conditions?.includes("does not list inventory") ||
   !daliRubberHelmDisc4Path.conditions?.includes("supports location access only") ||
   !daliRubberHelmDisc4Path.conditions?.includes("GameFAQs Shops publishes only the opening Dali table") ||
+  !daliRubberHelmDisc4Path.conditions?.includes("Cour89's compatible item page lists Dali and Summit Station for 250 Gil but gives no disc timing") ||
   !daliRubberHelmDisc4Path.conditions?.includes("FFDic's Japanese Dali entry says Part-Time Mary and Jeff staff the weapon shop on Disc IV") ||
   !daliRubberHelmDisc4Path.conditions?.includes("Rapla's Japanese shop guide labels Dali 'no change' and lists Rubber Helm for 250 Gil") ||
   !daliRubberHelmDisc4Path.conditions?.includes("Caves of Narshe's Disc IV map explicitly says 'No Shops'") ||
@@ -12001,9 +12015,10 @@ if (
   !daliRubberHelmDisc4Path.conditions?.includes("inspect current stock") ||
   !daliRubberHelmDisc4Objective || daliRubberHelmDisc4Objective.category !== "collection" ||
   !daliRubberHelmDisc4Objective.chapterIds?.includes("disc-4.return-to-gaia") ||
-  !["syumimania-armor-locations", "jinsoku-rubber-helm", "cour89-dali-village", "ff9-kouryaku-disc4", "gamefaqs-board-dali-rubber-helm-45662104", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-shops", "cavesofnarshe-ff9-disc-4-map", "ffdic-dali-village", "rapla-ff9-shops"].every((sourceId) => daliRubberHelmDisc4Objective.sourceIds.includes(sourceId)) ||
+  !["syumimania-armor-locations", "jinsoku-rubber-helm", "cour89-rubber-helm", "cour89-dali-village", "ff9-kouryaku-disc4", "gamefaqs-board-dali-rubber-helm-45662104", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-shops", "cavesofnarshe-ff9-disc-4-map", "ffdic-dali-village", "rapla-ff9-shops"].every((sourceId) => daliRubberHelmDisc4Objective.sourceIds.includes(sourceId)) ||
   !daliRubberHelmDisc4Objective.sourceIds.includes("papastew-ff9-armor") ||
   !daliRubberHelmDisc4Section?.sourceIds.includes("papastew-ff9-armor") ||
+  !daliRubberHelmDisc4Section?.sourceIds.includes("cour89-rubber-helm") ||
   !daliRubberHelmDisc4Section?.sourceIds.includes("ffdic-dali-village") ||
   !daliRubberHelmDisc4Section?.sourceIds.includes("rapla-ff9-shops") ||
   !daliRubberHelmDisc4Step?.objectiveIds?.includes("disc-4.return-to-gaia.dali-rubber-helm-stock") ||
@@ -12013,6 +12028,7 @@ if (
   !daliRubberHelmDisc4Step.detail?.includes("names no shop or item;") ||
   !daliRubberHelmDisc4Step.detail?.includes("Papastew names Rubber Helm at Dali and Summit Station without disc timing or price") ||
   !daliRubberHelmDisc4Step.detail?.includes("RPGClassics lists Eve's Dali shop under Disc I but has no Disc IV Dali row") ||
+  !daliRubberHelmDisc4Step.detail?.includes("Cour89's cross-platform item page also lists Dali and Summit Station for 250 Gil") ||
   !daliRubberHelmDisc4Step.detail?.includes("Caves of Narshe's Disc IV map still says Dali has no shops ('No Shops')") ||
   !daliRubberHelmDisc4Step.detail?.includes("FFDic's Japanese Dali entry says Part-Time Mary and Jeff take over the weapon shop in Disc IV") ||
   !daliRubberHelmDisc4Step.detail?.includes("Rapla's Japanese shop table marks Dali 'no change' and lists Rubber Helm for 250 Gil") ||
@@ -12021,6 +12037,7 @@ if (
   !sources.find((source) => source.id === "ff9-kouryaku-disc4")?.notes.includes("does not enumerate Dali's weapon shop or list Rubber Helm as a Disc IV seller") ||
   !sources.find((source) => source.id === "gamefaqs-board-dali-rubber-helm-45662104")?.notes.includes("two replies point to Dali") ||
   !sources.find((source) => source.id === "papastew-ff9-armor")?.notes.includes("Rubber Helm at Dali and Summit Station, without disc timing or price") ||
+  !sources.find((source) => source.id === "cour89-rubber-helm")?.notes.includes("does not date the Dali stock by disc") ||
   !sources.find((source) => source.id === "ffdic-dali-village")?.notes.includes("stock lineup remains unchanged across all discs") ||
   !sources.find((source) => source.id === "rapla-ff9-shops")?.notes.includes("lists Rubber Helm (ラバーヘルム) for 250 Gil") ||
   !sources.find((source) => source.id === "gamefaqs-shops-71891")?.notes.includes("no later Dali equipment restock appears in the Disc III/IV shop tables")

@@ -532,6 +532,7 @@ const rubberHelmReferenceSources = [
   "cavesofnarshe-ff9-disc-2-map",
   "syumimania-armor-locations",
   "jinsoku-rubber-helm",
+  "cour89-rubber-helm",
   "rapla-ff9-shops",
 ];
 const cachushaReferenceSources = [
@@ -1998,7 +1999,7 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     shopId: "dali.weapon-shop",
     shopName: "Dali Weapon Shop",
     cost: { currency: "gil", amount: 250 },
-    conditions: "GameFAQs' PlayStation Equipment List, Syumimania's armor list, and Jinsoku's original-PS1 headgear guide name Dali as a 250-Gil Rubber Helm seller on Discs I–IV; Caves of Narshe independently lists Disc II stock. Displayed stock in modern releases has not been checked.",
+    conditions: "GameFAQs' PlayStation Equipment List, Syumimania's armor list, and Jinsoku's original-PS1 headgear guide name Dali as a 250-Gil Rubber Helm seller on Discs I–IV; Caves of Narshe independently lists Disc II stock. Cour89's compatible item page also lists Dali for 250 Gil without dating the stock. Displayed stock in modern releases has not been checked.",
     sourceIds: rubberHelmReferenceSources,
   },
   {
@@ -2011,7 +2012,7 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     shopId: "dali.weapon-shop",
     shopName: "Dali Weapon Shop",
     cost: { currency: "gil", amount: 250 },
-    conditions: "GameFAQs' PlayStation Equipment List, Syumimania's armor list, and Jinsoku's original-PS1 headgear guide name Dali as a 250-Gil Rubber Helm seller on Discs I–IV; Caves of Narshe's Disc II map lists the item in Dali's equipment stock. Reach Dali by the optional Gate Pass detour after Black Waltz 3. Check the displayed stock in the active release.",
+    conditions: "GameFAQs' PlayStation Equipment List, Syumimania's armor list, and Jinsoku's original-PS1 headgear guide name Dali as a 250-Gil Rubber Helm seller on Discs I–IV; Caves of Narshe's Disc II map lists the item in Dali's equipment stock. Cour89's compatible item page also lists Dali for 250 Gil without dating the stock. Reach Dali by the optional Gate Pass detour after Black Waltz 3. Check the displayed stock in the active release.",
     walkthroughObjectiveIds: ["disc-2.journey-to-treno.dali-rubber-helm-stock"],
     sourceIds: [
       ...rubberHelmReferenceSources,
@@ -2030,9 +2031,9 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     shopId: "dali.weapon-shop",
     shopName: "Dali Weapon Shop (Disc III return)",
     cost: { currency: "gil", amount: 250 },
-    conditions: "GameFAQs' PlayStation Equipment List, Syumimania's armor list, and Jinsoku's original-PS1 headgear guide list Dali as a Rubber Helm seller on Discs I–IV. Caves of Narshe's search-indexed Disc III map lists the item for 250 Gil in Dali's equipment stock; the Caves page returned 403 on direct retrieval. GameFAQs Shops lists Rubber Helm in its opening Dali table but does not provide a later Dali equipment table, so that omission does not counter the disc-scoped listings. GameFAQs routes the party to Dali after the second card-tournament match. The PlayStation Disc III purchase is source-supported; current-release stock remains unverified.",
+    conditions: "GameFAQs' PlayStation Equipment List, Syumimania's armor list, and Jinsoku's original-PS1 headgear guide list Dali as a Rubber Helm seller on Discs I–IV. Caves of Narshe's search-indexed Disc III map lists the item for 250 Gil in Dali's equipment stock; the Caves page returned 403 on direct retrieval. Cour89's compatible item page also lists Dali for 250 Gil but gives no disc timing. GameFAQs Shops lists Rubber Helm in its opening Dali table but does not provide a later Dali equipment table, so that omission does not counter the disc-scoped listings. GameFAQs routes the party to Dali after the second card-tournament match. The PlayStation Disc III purchase is source-supported; current-release stock remains unverified.",
     walkthroughObjectiveIds: ["disc-3.card-tournament.dali-detour"],
-    sourceIds: ["syumimania-armor-locations", "jinsoku-rubber-helm", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-card-tournament-71891", "jegged-treno-tournament", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "cavesofnarshe-ff9-disc-3-map"],
+    sourceIds: ["syumimania-armor-locations", "jinsoku-rubber-helm", "cour89-rubber-helm", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-card-tournament-71891", "jegged-treno-tournament", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "cavesofnarshe-ff9-disc-3-map"],
   },
   {
     id: "item-path.disc-4.return-to-gaia.rubber-helm-dali-shop",
@@ -2044,9 +2045,9 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     shopId: "dali.weapon-shop",
     shopName: "Dali Weapon Shop (Disc IV return)",
     cost: { currency: "gil", amount: 250 },
-    conditions: "GameFAQs' PlayStation Equipment List, Syumimania's armor list, and Jinsoku's original-PS1 headgear guide all list Dali as a Rubber Helm seller on Discs I–IV. Cour89 identifies Part-Time Mary as the Disc IV clerk but does not list inventory. Kouryaku.red's Disc IV route lists Dali as accessible and says shop inventories change, but does not name the Dali weapon shop or Rubber Helm; that supports location access only. Papastew's accessible armor list also names Rubber Helm at Dali and Summit Station, without disc timing or price; treat it as general seller-location context, not proof of Disc IV stock. An archived GameFAQs PlayStation board thread answering a Disc IV question also points to Dali, but is anecdotal and gives no price, build, or live-menu evidence. GameFAQs Shops publishes only the opening Dali table. RPGClassics lists Eve's Dali shop under Disc I but has no Disc IV Dali row; that omission does not prove the shop is absent. FFDic's Japanese Dali entry says Part-Time Mary and Jeff staff the weapon shop on Disc IV and that the lineup remains unchanged across discs. Rapla's Japanese shop guide labels Dali 'no change' and lists Rubber Helm for 250 Gil, though it does not separately date that item table to Disc IV or identify a build. These published reports strengthen the original disc-era candidate, while Caves of Narshe's Disc IV map explicitly says 'No Shops'. No source verifies the active release's displayed menu; keep the Disc IV window unverified and inspect current stock.",
+    conditions: "GameFAQs' PlayStation Equipment List, Syumimania's armor list, and Jinsoku's original-PS1 headgear guide all list Dali as a Rubber Helm seller on Discs I–IV. Cour89's compatible item page lists Dali and Summit Station for 250 Gil but gives no disc timing or build-specific live-menu evidence, so it supports location and price only. Cour89's Dali map identifies Part-Time Mary as the Disc IV clerk but does not list inventory. Kouryaku.red's Disc IV route lists Dali as accessible and says shop inventories change, but does not name the Dali weapon shop or Rubber Helm; that supports location access only. Papastew's accessible armor list also names Rubber Helm at Dali and Summit Station, without disc timing or price; treat it as general seller-location context, not proof of Disc IV stock. An archived GameFAQs PlayStation board thread answering a Disc IV question also points to Dali, but is anecdotal and gives no price, build, or live-menu evidence. GameFAQs Shops publishes only the opening Dali table. RPGClassics lists Eve's Dali shop under Disc I but has no Disc IV Dali row; that omission does not prove the shop is absent. FFDic's Japanese Dali entry says Part-Time Mary and Jeff staff the weapon shop on Disc IV and that the lineup remains unchanged across discs. Rapla's Japanese shop guide labels Dali 'no change' and lists Rubber Helm for 250 Gil, though it does not separately date that item table to Disc IV or identify a build. These published reports strengthen the original disc-era candidate, while Caves of Narshe's Disc IV map explicitly says 'No Shops'. No source verifies the active release's displayed menu; keep the Disc IV window unverified and inspect current stock.",
     walkthroughObjectiveIds: ["disc-4.return-to-gaia.dali-rubber-helm-stock"],
-    sourceIds: ["syumimania-armor-locations", "jinsoku-rubber-helm", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "cour89-dali-village", "ff9-kouryaku-disc4", "gamefaqs-board-dali-rubber-helm-45662104", "gamefaqs-return-to-gaia-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-shops", "cavesofnarshe-ff9-disc-4-map", "papastew-ff9-armor", "ffdic-dali-village", "rapla-ff9-shops"],
+    sourceIds: ["syumimania-armor-locations", "jinsoku-rubber-helm", "cour89-rubber-helm", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "cour89-dali-village", "ff9-kouryaku-disc4", "gamefaqs-board-dali-rubber-helm-45662104", "gamefaqs-return-to-gaia-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-shops", "cavesofnarshe-ff9-disc-4-map", "papastew-ff9-armor", "ffdic-dali-village", "rapla-ff9-shops"],
   },
   {
     id: "item-path.disc-1.journey-to-burmecia.rubber-helm-summit-station-shop",
