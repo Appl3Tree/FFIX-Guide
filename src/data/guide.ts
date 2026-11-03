@@ -2469,6 +2469,14 @@ export const sources = [
     notes: "The search-indexed Japanese item entry gives an 800-Gil price and lists Lindblum (Disc I only), Burmecia, South Gate (Disc II only), and Treno (Disc II onward). Direct page retrieval returned a cache miss, so treat this as indexed secondary evidence. Its Lindblum timing counters GameFAQs Shops' positive Disc II row but does not prove absent live stock or modern-release behavior; keep the candidate window-unverified.",
   },
   {
+    id: "ffdic-cotton-robe",
+    title: "防具/〖木綿のローブ〗 — Final Fantasy IX item entry",
+    publisher: "Final Fantasy terminology and strategy wiki (FF用語辞典 Wiki*)",
+    url: "https://wikiwiki.jp/ffdic/%E9%98%B2%E5%85%B7/%E3%80%90%E6%9C%A8%E7%B6%BF%E3%81%AE%E3%83%AD%E3%83%BC%E3%83%96%E3%80%91",
+    accessed: "2026-11-03",
+    notes: "The directly accessible Japanese entry describes the Wrist + Steepled Hat recipe, says Black Mage Village synthesis becomes possible after the black mages return, and frames that route before the Disc III Shimmering Island transition. It also says Disc IV Steepled Hat stock is at Burmecia's Mogshop after Black Mage Village's weapon-shop lineup changes. This is item and ingredient-location context, not a Disc IV Black Cat recipe-table or live-menu claim; it does not settle whether that recipe remains available there.",
+  },
+  {
     id: "rapla-ff9-shops",
     title: "Shop and synthesis tables — Final Fantasy IX",
     publisher: "彩りの大地 (Rapla)",
@@ -7452,7 +7460,7 @@ const objectiveRecords: GameObjective[] = [
     id: "disc-4.return-to-gaia.updated-shops",
     title: "Check Disc IV stock at Black Mage Village and Daguerreo",
     category: "collection",
-    sourceIds: ["gamefaqs-return-to-gaia-71891", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "neoseeker-item-locations-182566", "gamefaqs-item-ability-10332", "gamefaqs-synthesis-perfect-60379", "gamefaqs-equipment-33383", "gamefaqs-shops-71891", "rpgclassics-disc-4-walkthrough", "rpgclassics-shops", "rpgclassics-synthesis", "drslice-black-cat-synthesis-disc4", "cavesofnarshe-ff9-disc-4-map", "cour89-daguerreo-shops", "ffwiki-tiger-fangs", "jinsoku-limited-items", "ffmaster-synthesis", "elitegrindlab-synthesis", "jegged-synthesis", "jegged-fist-weapons", "gamefaqs-daguerreo-71891", "skasch-perfect-save-guide", "kamigame-gold-choker", "ffwiki-armor", "ffwiki-synthesis"],
+    sourceIds: ["gamefaqs-return-to-gaia-71891", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "neoseeker-item-locations-182566", "gamefaqs-item-ability-10332", "gamefaqs-synthesis-perfect-60379", "gamefaqs-equipment-33383", "gamefaqs-shops-71891", "rpgclassics-disc-4-walkthrough", "rpgclassics-shops", "rpgclassics-synthesis", "drslice-black-cat-synthesis-disc4", "cavesofnarshe-ff9-disc-4-map", "cour89-daguerreo-shops", "ffwiki-tiger-fangs", "jinsoku-limited-items", "ffmaster-synthesis", "elitegrindlab-synthesis", "jegged-synthesis", "jegged-fist-weapons", "gamefaqs-daguerreo-71891", "skasch-perfect-save-guide", "kamigame-gold-choker", "ffwiki-armor", "ffwiki-synthesis", "ffdic-cotton-robe"],
     chapterIds: ["disc-4.return-to-gaia"],
     profileIds: ["comprehensive", "custom", "perfect"],
     verification: "partial",

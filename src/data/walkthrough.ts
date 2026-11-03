@@ -6296,7 +6296,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "gaia-return-and-world-map",
         title: "Return to Gaia — orient from the Invincible",
         summary: "The party returns near Black Mage Village. Gaia's Mist has changed, and the Iifa Tree's roots block some old routes, but the Invincible still opens a wide optional route across the world.",
-        sourceIds: ["gamefaqs-return-to-gaia-71891", "rpgclassics-disc-4-walkthrough", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "gamefaqs-item-ability-10332", "gamefaqs-synthesis-perfect-60379", "gamefaqs-abilities-71891", "rpgclassics-abilities", "rpgclassics-weapons", "rpgclassics-shops", "drslice-black-cat-synthesis-disc4", "cavesofnarshe-ff9-claws", "cavesofnarshe-ff9-disc-4-map", "cour89-daguerreo-shops", "ffwiki-tiger-fangs", "jinsoku-limited-items", "ffmaster-synthesis", "elitegrindlab-synthesis", "jegged-synthesis", "jegged-fist-weapons", "gamefaqs-daguerreo-71891", "skasch-perfect-save-guide", "kamigame-gold-choker", "ffwiki-armor", "ffwiki-synthesis"],
+        sourceIds: ["gamefaqs-return-to-gaia-71891", "rpgclassics-disc-4-walkthrough", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "gamefaqs-item-ability-10332", "gamefaqs-synthesis-perfect-60379", "gamefaqs-abilities-71891", "rpgclassics-abilities", "rpgclassics-weapons", "rpgclassics-shops", "drslice-black-cat-synthesis-disc4", "cavesofnarshe-ff9-claws", "cavesofnarshe-ff9-disc-4-map", "cour89-daguerreo-shops", "ffwiki-tiger-fangs", "jinsoku-limited-items", "ffmaster-synthesis", "elitegrindlab-synthesis", "jegged-synthesis", "jegged-fist-weapons", "gamefaqs-daguerreo-71891", "skasch-perfect-save-guide", "kamigame-gold-choker", "ffwiki-armor", "ffwiki-synthesis", "ffdic-cotton-robe"],
         steps: [
           {
             id: "gaia-return-arrival",
@@ -6309,6 +6309,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             kind: "optional",
             text: "Treat these earlier opportunities as closed: Morrid's Coffee quest, the Conde Petie Colored Stones, the Dali Oglop trade, and the Amdusias Weapon Shop stage in Treno.",
             detail: "The Disc IV Treno opponent is now Behemoth. This chapter records the prior cutoffs for context; the next available content is listed separately rather than presented as a recovery route.",
+          },
+          {
+            id: "gaia-return-cotton-robe-check",
+            kind: "optional",
+            text: "If you need a Cotton Robe or are planning the Gil trick, inspect Black Cat's Disc IV menu before treating its Wrist + Steepled Hat recipe as available.",
+            detail: "FFDic's Japanese item entry says Black Mage Village synthesis becomes possible after the black mages return and describes that route as lasting until the Disc III Shimmering Island transition. It also says that on Disc IV Steepled Hat is bought at Burmecia's Mogshop after Black Mage Village's weapon-shop lineup changes; that is ingredient-source context, not a claim about the Black Cat recipe menu. GameFAQs Equipment, Jegged, and multiple Disc IV synthesis tables omit Cotton Robe at Black Cat, while Final Fantasy Wiki's indexed armor row claims it is synthesized there on Disc IV and Magicxgame reports late-game Cotton Robe synthesis without naming a shop. These sources do not resolve live stock; keep the candidate window-unverified and check the displayed recipe.",
+            objectiveIds: ["disc-4.return-to-gaia.updated-shops"],
           },
           {
             id: "gaia-return-shop-stock",

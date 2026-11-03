@@ -8078,6 +8078,7 @@ const cottonRobeJeggedSource = sources.find((source) => source.id === "jegged-sy
 const cottonRobeDisc4Objective = objectives.find((objective) => objective.id === "disc-4.return-to-gaia.updated-shops");
 const cottonRobeDisc4Section = walkthroughChapters.find((chapter) => chapter.areaId === "disc-4.return-to-gaia")?.sections.find((section) => section.id === "gaia-return-and-world-map");
 const cottonRobeDisc4Step = cottonRobeDisc4Section?.steps.find((step) => step.id === "gaia-return-shop-stock");
+const cottonRobeMenuCheckStep = cottonRobeDisc4Section?.steps.find((step) => step.id === "gaia-return-cotton-robe-check");
 if (
   !cottonRobeDisc4Path || cottonRobeDisc4Path.availability !== "window-unverified" || cottonRobeDisc4Path.cost?.amount !== 1000 ||
   !cottonRobeDisc4Path.conditions?.includes("older GameFAQs Equipment List also lists Black Mage Village for Discs II–III but not Disc IV") ||
@@ -8138,6 +8139,24 @@ if (
   !cottonRobeDisc4Step?.detail?.includes("direct retrieval returned 402 Payment Required")
 ) {
   errors.push("Cotton Robe's Disc IV Black Cat candidate must distinguish source-table scope from live stock, retain its linked Disc IV evidence, and remain window-unverified.");
+}
+const ffdicCottonRobeSource = sources.find((source) => source.id === "ffdic-cotton-robe");
+const cottonRobeDisc2VillagePath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.outer-continent.cotton-robe-synthesis");
+if (
+  !ffdicCottonRobeSource?.notes.includes("Black Mage Village synthesis becomes possible after the black mages return") ||
+  !ffdicCottonRobeSource.notes.includes("Disc IV Steepled Hat stock is at Burmecia's Mogshop") ||
+  !cottonRobeDisc2VillagePath?.sourceIds.includes("ffdic-cotton-robe") ||
+  !cottonRobeDisc4Path?.sourceIds.includes("ffdic-cotton-robe") ||
+  !cottonRobeDisc4Path.notes?.includes("ingredient-source context") ||
+  !cottonRobeItem?.sourceIds.includes("ffdic-cotton-robe") ||
+  !cottonRobeRecipe?.sourceIds.includes("ffdic-cotton-robe") ||
+  !cottonRobeDisc4Objective?.sourceIds.includes("ffdic-cotton-robe") ||
+  !cottonRobeDisc4Section?.sourceIds.includes("ffdic-cotton-robe") ||
+  !cottonRobeMenuCheckStep?.text.includes("inspect Black Cat's Disc IV menu") ||
+  !cottonRobeMenuCheckStep?.detail?.includes("that is ingredient-source context, not a claim about the Black Cat recipe menu") ||
+  !cottonRobeMenuCheckStep?.detail?.includes("keep the candidate window-unverified")
+) {
+  errors.push("FFDic's Cotton Robe timing and Disc IV Steepled Hat evidence must be linked through the item, synthesis route, objective, and walkthrough without resolving the Black Cat menu conflict.");
 }
 for (const itemId of zornThornItemIds) {
   if (!itemAcquisitionPaths.some((path) => path.itemId === itemId && path.method === "steal" && path.chapterId === "disc-2.return-to-alexandria")) {
