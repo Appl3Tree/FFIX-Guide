@@ -19,7 +19,6 @@ import {
   Trophy,
   X,
 } from "lucide-react";
-import { androidAchievements, iosAchievements, ps4Trophies, steamAchievements, xboxAchievements, type AchievementRecord } from "./data/achievements";
 import {
   excalibur2Checkpoints,
   EXCALIBUR_II_CUTOFF_SECONDS,
@@ -40,7 +39,6 @@ import {
   storyPartySequences,
 } from "./data/progression";
 import {
-  achievementSourceCounts,
   arcs,
   guideAreas,
   missables,
@@ -56,9 +54,9 @@ import {
   type ObjectiveCategory,
   type PlatformChoice,
   type RouteChoice,
+  type WalkthroughChapter,
   type WalkthroughStepKind,
 } from "./data/guide";
-import { walkthroughChapters } from "./data/walkthrough";
 import { CloudSyncControl } from "./components/CloudSyncControl.tsx";
 import { PageHeading } from "./components/PageHeading";
 import type { AppView } from "./domain/navigation";
@@ -77,10 +75,12 @@ import {
 } from "./domain/progress";
 import { unmetObjectivePrerequisites } from "./domain/progression";
 import { useCloudSync } from "./hooks/useCloudSync.ts";
+import { platformLabels, platformOptions } from "./domain/platform";
 
 type View = AppView;
 
 const ReferenceView = lazy(() => import("./components/ReferenceView").then((module) => ({ default: module.ReferenceView })));
+const AchievementsView = lazy(() => import("./components/AchievementsView").then((module) => ({ default: module.AchievementsView })));
 
 const navItems: { id: View; label: string; icon: typeof Compass }[] = [
   { id: "overview", label: "Overview", icon: Compass },
@@ -117,19 +117,6 @@ const routeLabels: Record<RouteChoice, string> = {
   "advanced-perfect": "Advanced perfect-game route",
 };
 
-const platformLabels: Record<PlatformChoice, string> = {
-  unselected: "Choose platform",
-  ps1: "Original PlayStation",
-  steam: "Steam / PC",
-  ps4: "PlayStation 4 (also playable on PS5)",
-  xbox: "Xbox One / Series X|S / Windows app",
-  switch: "Nintendo Switch",
-  ios: "iOS / iPadOS",
-  android: "Android",
-  playstation: "Legacy PlayStation (version unspecified)",
-  mobile: "Legacy mobile (store unspecified)",
-};
-
 const missableClassificationLabels: Record<MissableClassification, string> = {
   "permanently-missable": "Permanent on this save",
   "missable-opportunity": "One-time opportunity",
@@ -151,12 +138,12 @@ const walkthroughStepLabels: Record<WalkthroughStepKind, string> = {
   save: "Save / Mognet",
 };
 
-function walkthroughChapterContent(areaId: string) {
-  return walkthroughChapters.find((chapter) => chapter.areaId === areaId);
+function walkthroughChapterContent(areaId: string, chapters: WalkthroughChapter[]) {
+  return chapters.find((chapter) => chapter.areaId === areaId);
 }
 
-function walkthroughSearchText(areaId: string) {
-  const content = walkthroughChapterContent(areaId);
+function walkthroughSearchText(areaId: string, chapters: WalkthroughChapter[]) {
+  const content = walkthroughChapterContent(areaId, chapters);
   if (!content) return "";
   return [content.overview, ...content.sections.flatMap((section) => [
     section.title,
@@ -172,28 +159,7 @@ function walkthroughSearchText(areaId: string) {
   ])].join(" ").toLowerCase();
 }
 
-function achievementGuideAreas(achievement: AchievementRecord) {
-  const linkedChapterIds = [
-    ...(achievement.guideChapterIds ?? []),
-    ...(achievement.guideObjectiveIds ?? []).flatMap((objectiveId) => objectives.find((objective) => objective.id === objectiveId)?.chapterIds ?? []),
-  ];
-  return [...new Set(linkedChapterIds)]
-    .map((chapterId) => guideAreas.find((area) => area.id === chapterId))
-    .filter((area): area is GuideArea => Boolean(area));
-}
-
-function achievementGuideMissables(achievement: AchievementRecord) {
-  const linkedObjectiveIds = new Set(achievement.guideObjectiveIds ?? []);
-  return missables.filter((record) => linkedObjectiveIds.has(record.objectiveId));
-}
-
-const authoredChapterCount = walkthroughChapters.length;
-
-function platformOptions(current: PlatformChoice) {
-  return Object.entries(platformLabels).filter(([value]) =>
-    (value !== "playstation" && value !== "mobile") || value === current,
-  );
-}
+const authoredChapterCount = guideAreas.length;
 
 function objectiveIdAppliesToProfile(objectiveId: string, profile: PlaythroughProfile) {
   const objective = objectives.find((item) => item.id === objectiveId);
@@ -293,6 +259,8 @@ function App() {
   const sync = useCloudSync(library, setLibrary);
   const [view, setView] = useState<View>(() => readView());
   const [search, setSearch] = useState("");
+  const [walkthroughChapters, setWalkthroughChapters] = useState<WalkthroughChapter[] | null>(null);
+  const [walkthroughLoadError, setWalkthroughLoadError] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [profileName, setProfileName] = useState("");
   const [profileMessage, setProfileMessage] = useState("");
@@ -303,19 +271,31 @@ function App() {
   const searchInput = useRef<HTMLInputElement>(null);
 
   const activeProfile = library.profiles.find((profile) => profile.id === library.selectedProfileId) ?? library.profiles[0];
+  const shouldLoadWalkthrough = view === "walkthrough" || search.trim().length > 0;
   const searchResults = useMemo(() => {
     const query = search.trim().toLowerCase();
     if (!query) return [];
     const matches = [
       ...guideAreas.map((item) => ({ label: item.title, context: "Walkthrough chapter", view: "walkthrough" as View })),
-      ...walkthroughChapters.flatMap((chapter) => chapter.sections.flatMap((section) => section.steps.map((step) => ({ label: step.text, context: section.title, view: "walkthrough" as View })))),
+      ...(walkthroughChapters?.flatMap((chapter) => chapter.sections.flatMap((section) => section.steps.map((step) => ({ label: step.text, context: section.title, view: "walkthrough" as View })))) ?? []),
       ...missables.map((item) => ({ label: item.title, context: "Missables", view: "missables" as View })),
       ...sideContentInventory.map((label) => ({ label, context: "Side content", view: "reference" as View })),
       ...referenceInventory.map((label) => ({ label, context: "Reference database", view: "reference" as View })),
       ...navItems.map((item) => ({ label: item.label, context: "Guide section", view: item.id })),
     ];
     return matches.filter((item) => item.label.toLowerCase().includes(query)).slice(0, 7);
-  }, [search]);
+  }, [search, walkthroughChapters]);
+
+  useEffect(() => {
+    if (!shouldLoadWalkthrough || walkthroughChapters || walkthroughLoadError) return;
+    let current = true;
+    import("./data/walkthrough").then(({ walkthroughChapters: chapters }) => {
+      if (current) setWalkthroughChapters(chapters);
+    }).catch(() => {
+      if (current) setWalkthroughLoadError(true);
+    });
+    return () => { current = false; };
+  }, [shouldLoadWalkthrough, walkthroughChapters, walkthroughLoadError]);
 
   useEffect(() => {
     try {
@@ -610,6 +590,8 @@ function App() {
               </label>
               {searchOpen && search.trim() && <div className="search-results" id="guide-search-results" role="region" aria-label="Guide search results" aria-live="polite">
                 {searchResults.length > 0 ? searchResults.map((result, index) => <button key={`${result.view}.${result.label}.${index}`} onMouseDown={(event) => event.preventDefault()} onClick={() => { navigate(result.view); setSearch(result.view === "walkthrough" ? search : ""); }}><strong>{result.label}</strong><span>{result.context}</span></button>) : <p>No matching guide records yet.</p>}
+                {!walkthroughChapters && !walkthroughLoadError && <p role="status">Loading detailed chapter search…</p>}
+                {walkthroughLoadError && <p role="status">Detailed chapter search could not load. Other guide sections remain searchable.</p>}
               </div>}
             </div>
             <label className="profile-select-label">
@@ -655,10 +637,12 @@ function App() {
             onImport={() => importInput.current?.click()}
           />}
           {view === "route" && <RouteMap profile={activeProfile} onOpenChapter={openChapter} onSetCurrentArea={requestCurrentAreaChange} />}
-          {view === "walkthrough" && <Walkthrough profile={activeProfile} search={search} onClearSearch={() => setSearch("")} onNavigate={navigate} onToggleObjective={toggleObjective} onSetCurrentArea={requestCurrentAreaChange} onAcknowledgeWarning={acknowledgeWarning} />}
+          {view === "walkthrough" && (walkthroughChapters
+            ? <Walkthrough chapters={walkthroughChapters} profile={activeProfile} search={search} onClearSearch={() => setSearch("")} onNavigate={navigate} onToggleObjective={toggleObjective} onSetCurrentArea={requestCurrentAreaChange} onAcknowledgeWarning={acknowledgeWarning} />
+            : <div role="status"><PageHeading eyebrow="STORY ROUTE" title="Walkthrough" lead={walkthroughLoadError ? "Chapter instructions could not be loaded. Reload the page to try again." : "Loading source-linked chapter instructions…"} /></div>)}
           {view === "ates" && <AteTracker profile={activeProfile} onToggle={toggleObjective} onOpenChapter={openChapter} />}
           {view === "missables" && <Missables profile={activeProfile} onToggle={toggleObjective} onAcknowledgeWarning={acknowledgeWarning} />}
-          {view === "achievements" && <Achievements profile={activeProfile} platform={activeProfile.platform} onPlatformChange={(platform) => updateProfile({ platform })} onToggle={toggleObjective} onOpenChapter={openChapter} onOpenAteTracker={() => navigate("ates")} />}
+          {view === "achievements" && <Suspense fallback={<div role="status"><PageHeading eyebrow="PLATFORM GOALS" title="Achievements" lead="Loading platform achievement criteria…" /></div>}><AchievementsView profile={activeProfile} platform={activeProfile.platform} onPlatformChange={(platform) => updateProfile({ platform })} onToggle={toggleObjective} onOpenChapter={openChapter} onOpenAteTracker={() => navigate("ates")} /></Suspense>}
           {view === "reference" && <Suspense fallback={<div role="status"><PageHeading eyebrow="SYSTEMS & DATA" title="Reference" lead="Loading reference data…" /></div>}><ReferenceView
             profile={activeProfile}
             profileCount={library.profiles.length}
@@ -1392,7 +1376,8 @@ function RouteMap({ profile, onOpenChapter, onSetCurrentArea }: {
   </>;
 }
 
-function Walkthrough({ profile, search, onClearSearch, onNavigate, onToggleObjective, onSetCurrentArea, onAcknowledgeWarning }: {
+function Walkthrough({ chapters, profile, search, onClearSearch, onNavigate, onToggleObjective, onSetCurrentArea, onAcknowledgeWarning }: {
+  chapters: WalkthroughChapter[];
   profile: PlaythroughProfile;
   search: string;
   onClearSearch: () => void;
@@ -1408,19 +1393,19 @@ function Walkthrough({ profile, search, onClearSearch, onNavigate, onToggleObjec
   const visibleAreas = useMemo(() => guideAreas.filter((area) => {
     if (area.arcId !== activeArc) return false;
     if (!query || area.title.toLowerCase().includes(query)) return true;
-    return walkthroughSearchText(area.id).includes(query);
-  }), [activeArc, query]);
+    return walkthroughSearchText(area.id, chapters).includes(query);
+  }), [activeArc, query, chapters]);
   const relevantPending = pendingMissables(profile).filter((record) => ["actionable", "available-later", "unplaced"].includes(missableProgressState(record, profile)));
 
   useEffect(() => {
     if (!query) return;
     const matchingArea = guideAreas.find((area) => area.title.toLowerCase() === query)
-      ?? guideAreas.find((area) => walkthroughSearchText(area.id).includes(query));
+      ?? guideAreas.find((area) => walkthroughSearchText(area.id, chapters).includes(query));
     if (matchingArea) {
       setActiveArc(matchingArea.arcId);
-      if (walkthroughChapterContent(matchingArea.id)) setExpandedChapterId(matchingArea.id);
+      if (walkthroughChapterContent(matchingArea.id, chapters)) setExpandedChapterId(matchingArea.id);
     }
-  }, [query]);
+  }, [query, chapters]);
 
   const contentStatus = (state: GuideArea["state"]) => state === "partial"
     ? "Partial · source-checked"
@@ -1465,7 +1450,7 @@ function Walkthrough({ profile, search, onClearSearch, onNavigate, onToggleObjec
         aria-label={`${arcs.find((arc) => arc.id === activeArc)?.label} chapter inventory`}
       >
         {visibleAreas.map((area, index) => {
-          const chapter = walkthroughChapterContent(area.id);
+          const chapter = walkthroughChapterContent(area.id, chapters);
           const isExpanded = Boolean(chapter && expandedChapterId === area.id);
           const storyArc = arcs.find((arc) => arc.id === area.arcId);
           const arcChapterIndex = storyArc?.areas.findIndex((chapterArea) => `${area.arcId}.${chapterArea.id}` === area.id) ?? index;
@@ -1604,91 +1589,5 @@ function Missables({ profile, onToggle, onAcknowledgeWarning }: { profile: Playt
     </>
   );
 }
-
-function Achievements({ profile, platform, onPlatformChange, onToggle, onOpenChapter, onOpenAteTracker }: {
-  profile: PlaythroughProfile;
-  platform: PlatformChoice;
-  onPlatformChange: (platform: PlatformChoice) => void;
-  onToggle: (id: string) => void;
-  onOpenChapter: (chapterId: string) => void;
-  onOpenAteTracker: () => void;
-}) {
-  const steam = achievementSourceCounts.steam;
-  const ps4 = achievementSourceCounts.ps4;
-  const xbox = achievementSourceCounts.xbox;
-  const ios = achievementSourceCounts.ios;
-  const android = achievementSourceCounts.android;
-  const activeCatalog = platform === "steam"
-    ? { id: "steam", label: "Steam", records: steamAchievements }
-    : platform === "ps4"
-      ? { id: "ps4", label: "PlayStation 4", records: ps4Trophies }
-      : platform === "xbox"
-        ? { id: "xbox", label: "Xbox", records: xboxAchievements }
-        : platform === "ios"
-          ? { id: "ios", label: "iOS / Game Center", records: iosAchievements }
-          : platform === "android"
-            ? { id: "android", label: "Android / Google Play", records: androidAchievements }
-            : null;
-  const activeCatalogDescription = platform === "steam"
-    ? "Names and criteria are transcribed from Steam's global list. Mark an achievement when Steam records it as unlocked; the guide cannot read Steam's unlock state."
-    : platform === "ps4"
-      ? "The 51 gameplay criteria match Xbox; Heroes of Gaia is the automatic Platinum trophy. Mark a trophy after PlayStation records it as earned."
-      : platform === "xbox"
-        ? "These 51 Xbox criteria match the PS4 gameplay trophy set. Mark an achievement after Xbox records it as unlocked."
-        : platform === "ios"
-          ? "The 83-entry iOS list is transcribed from a secondary Game Center catalog. Square Enix confirms Game Center achievement support; the list omits Backstabber and Movie Critic. Device sign-in and unlock behavior remain unverified."
-          : "The 85-entry Android list is transcribed from a secondary Google Play catalog and matches Steam by criterion. Square Enix confirms Google Play achievement support; device compatibility, sign-in, and unlock behavior remain unverified.";
-  const activeCompleted = activeCatalog?.records.filter((achievement) => profile.marks[achievement.objectiveId]?.complete === true).length ?? 0;
-  const activeMapped = activeCatalog?.records.filter((achievement) => achievementGuideAreas(achievement).length > 0).length ?? 0;
-  const catalogTitleId = activeCatalog ? `${activeCatalog.id}-catalog-title` : undefined;
-  return (
-    <>
-      <PageHeading eyebrow="PLATFORM GOALS" title="Achievements" lead="View platform criteria, follow walkthrough pointers, and mark recorded unlocks. Trigger details and full missability remain under research; mobile catalogs are tracked separately because iOS and Android differ." />
-      {profile.goal === "custom" && !profile.customCategories.includes("achievement") && <p className="method-note">The platform catalog remains available for reference, but achievement objectives are excluded from this Custom Completion profile.</p>}
-      <div className="achievement-toolbar"><label className="field-label" htmlFor="achievement-platform">Selected platform</label><select id="achievement-platform" value={platform} onChange={(event) => onPlatformChange(event.target.value as PlatformChoice)}>{platformOptions(platform).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select><span className="coverage-status">{activeCatalog ? `${activeCompleted} / ${activeCatalog.records.length} marked unlocked · guide links for ${activeMapped}` : "No catalog is confirmed for this platform"}</span></div>
-      <section className="achievement-source-list" aria-label="Achievement source coverage">
-        <div className="achievement-source-row"><span className="platform-monogram">PS1</span><div className="achievement-source-copy"><strong>Original PlayStation</strong><span>No platform trophy or achievement checklist applies to the original release; game completion objectives are tracked separately.</span></div><span className="status-label"><span className="state-dot verified" /> No platform set</span><span className="source-unavailable">—</span></div>
-        <div className="achievement-source-row"><span className="platform-monogram">PC</span><div className="achievement-source-copy"><strong>Steam</strong><span>All {steam.count} names and criteria are imported, with chapter or objective pointers for each. Trigger details and full missability remain under review.</span></div><span className="status-label"><span className="state-dot partial" /> Catalogued</span><a href={sources.find((source) => source.id === steam.sourceId)?.url} target="_blank" rel="noreferrer" aria-label="Open Steam achievement list"><ExternalLink size={15} /></a></div>
-        <div className="achievement-source-row"><span className="platform-monogram">PS</span><div className="achievement-source-copy"><strong>PlayStation 4 / PS5 compatibility</strong><span>All {ps4.count} trophies are catalogued: 51 gameplay criteria shared with Xbox plus the automatic Heroes of Gaia Platinum. Trigger and missability audits remain in progress; PS5 feature omissions may apply.</span></div><span className="status-label"><span className="state-dot partial" /> Catalogued</span><a href={sources.find((source) => source.id === ps4.sourceId)?.url} target="_blank" rel="noreferrer" aria-label="Open PlayStation trophy list"><ExternalLink size={15} /></a></div>
-        <div className="achievement-source-row"><span className="platform-monogram">XB</span><div className="achievement-source-copy"><strong>Xbox One / Series X|S / Windows app</strong><span>All {xbox.count} criteria are catalogued and match the PS4 gameplay trophy set. The list is worth 1,000 Gamerscore; trigger and missability audits remain in progress.</span></div><span className="status-label"><span className="state-dot partial" /> Catalogued</span><a href={sources.find((source) => source.id === xbox.sourceId)?.url} target="_blank" rel="noreferrer" aria-label="Open Xbox achievement list"><ExternalLink size={15} /></a></div>
-        <div className="achievement-source-row"><span className="platform-monogram">NS</span><div className="achievement-source-copy"><strong>Nintendo Switch</strong><span>The 2019 Switch review and <a href={sources.find((source) => source.id === "jegged-achievements")?.url} target="_blank" rel="noreferrer">Jegged's platform overview</a> report no platform-level trophy or achievement system. No Switch platform catalog is included; direct current-build verification remains open.</span></div><span className="status-label"><span className="state-dot partial" /> Source-reported</span><a href={sources.find((source) => source.id === "noisypixel-ffix-switch-review")?.url} target="_blank" rel="noreferrer" aria-label="Open Noisy Pixel Switch review"><ExternalLink size={15} /></a></div>
-        <div className="achievement-source-row"><span className="platform-monogram">iOS</span><div className="achievement-source-copy"><strong>iOS / iPadOS · Game Center</strong><span>{ios.count} criteria are catalogued; Square Enix confirms Game Center support. The list omits Backstabber and Movie Critic from the 85-entry Steam/Android sets. Unlock behavior remains unverified.</span></div><span className="status-label"><span className="state-dot partial" /> Catalogued</span><span className="achievement-source-links"><a href={sources.find((source) => source.id === ios.sourceId)?.url} target="_blank" rel="noreferrer" aria-label="Open iOS achievement criteria list"><ExternalLink size={15} /></a><a href={sources.find((source) => source.id === ios.serviceSourceId)?.url} target="_blank" rel="noreferrer" aria-label="Open official iOS Game Center listing"><ExternalLink size={15} /></a><a href={sources.find((source) => source.id === ios.supportSourceId)?.url} target="_blank" rel="noreferrer" aria-label="Open Square Enix mobile achievement support FAQ"><ExternalLink size={15} /></a></span></div>
-        <div className="achievement-source-row"><span className="platform-monogram">AOS</span><div className="achievement-source-copy"><strong>Android · Google Play</strong><span>{android.count} criteria are catalogued and match Steam by criterion; Square Enix confirms Google Play achievement support. Current store notes cover Android compatibility; unlock behavior remains unverified.</span></div><span className="status-label"><span className="state-dot partial" /> Catalogued</span><span className="achievement-source-links"><a href={sources.find((source) => source.id === android.sourceId)?.url} target="_blank" rel="noreferrer" aria-label="Open Android achievement criteria list"><ExternalLink size={15} /></a><a href={sources.find((source) => source.id === android.serviceSourceId)?.url} target="_blank" rel="noreferrer" aria-label="Open official Google Play listing"><ExternalLink size={15} /></a><a href={sources.find((source) => source.id === android.supportSourceId)?.url} target="_blank" rel="noreferrer" aria-label="Open Square Enix mobile achievement support FAQ"><ExternalLink size={15} /></a></span></div>
-      </section>
-      {activeCatalog && catalogTitleId ? <section className="achievement-catalog" aria-labelledby={catalogTitleId}>
-        <div className="achievement-catalog-header"><div><div className="eyebrow">{activeCatalog.label.toUpperCase()} · MANUAL TRACKER</div><h2 id={catalogTitleId}>All {activeCatalog.records.length} {platform === "ps4" ? "trophies" : "achievements"}</h2><p>{activeCatalogDescription} Walkthrough pointers cover {activeMapped} catalog entries; trigger detail and full missability remain under review.</p></div><span className="coverage-status">{activeCompleted} / {activeCatalog.records.length} marked unlocked</span></div>
-        <div className="achievement-catalog-list" aria-label={`${activeCatalog.label} achievement criteria`}>
-          {activeCatalog.records.map((achievement) => {
-            const done = profile.marks[achievement.objectiveId]?.complete === true;
-            const linkedAreas = achievementGuideAreas(achievement);
-            const linkedMissables = achievementGuideMissables(achievement);
-            const linkedSources = (achievement.guideSourceIds ?? []).map((sourceId) => sources.find((source) => source.id === sourceId)).filter((source): source is (typeof sources)[number] => Boolean(source));
-            const isMovieCritic = achievement.id === "movie-critic" || ("parityId" in achievement && achievement.parityId === "movie-critic");
-            const ateMarkedCount = isMovieCritic ? movieCriticEligibleEvents.filter((event) => profile.marks[event.objectiveId]?.complete === true).length : 0;
-            const controlId = `${activeCatalog.id}-achievement-${achievement.id}`;
-            const chapterLink = (area: GuideArea) => <button type="button" key={area.id} onClick={() => onOpenChapter(area.id)} aria-label={`Open ${area.title} walkthrough`}><BookOpen size={12} aria-hidden="true" /> {area.title}</button>;
-            return <div className={`achievement-entry ${done ? "achievement-entry-done" : ""}`} key={achievement.id}>
-              <label className="achievement-entry-control" htmlFor={controlId}>
-                <input id={controlId} type="checkbox" checked={done} onChange={() => onToggle(achievement.objectiveId)} aria-label={`${done ? "Unmark" : "Mark"} ${achievement.name} unlocked`} />
-                <span className="custom-check" aria-hidden="true"><Check size={12} /></span>
-              </label>
-              <label className="achievement-entry-copy" htmlFor={controlId}><strong>{achievement.name}</strong><small>{achievement.criteria}</small></label>
-              <span className="achievement-entry-state">{done ? "Unlocked" : "Not marked"}</span>
-              {linkedAreas.length === 1 && <div className="achievement-guide-links">{chapterLink(linkedAreas[0])}</div>}
-              {linkedAreas.length > 1 && <details className="achievement-guide-links"><summary>Guide sections · {linkedAreas.length}</summary><div>{linkedAreas.map(chapterLink)}</div></details>}
-              {(achievement.guideNote || linkedMissables.length > 0 || isMovieCritic) && <div className="achievement-guide-context">
-                {isMovieCritic && <p className="achievement-ate-progress"><span><strong>ATE scenes marked:</strong> {Math.min(ateMarkedCount, movieCriticTarget)} / {movieCriticTarget}</span><button className="text-action" type="button" onClick={onOpenAteTracker}><Clapperboard size={12} aria-hidden="true" /> Open ATE Tracker</button></p>}
-                {achievement.guideNote && <p>{achievement.guideNote}{linkedSources.map((source) => <a href={source.url} target="_blank" rel="noreferrer" aria-label={`Open source: ${source.title}`} key={source.id}><ExternalLink size={11} aria-hidden="true" /></a>)}</p>}
-                {linkedMissables.length === 1 && <p className="achievement-missable-note"><AlertTriangle size={12} aria-hidden="true" /><span><strong>Missable cutoff:</strong> {linkedMissables[0].deadline}</span></p>}
-                {linkedMissables.length > 1 && <details className="achievement-missable-list"><summary><AlertTriangle size={12} aria-hidden="true" /> Missable windows · {linkedMissables.length}</summary><ul>{linkedMissables.map((record) => <li key={record.id}><strong>{record.title}:</strong> {record.deadline}</li>)}</ul></details>}
-              </div>}
-            </div>;
-          })}
-        </div>
-      </section> : <p className="method-note">Platform counts checked 3 Nov 2026. Square Enix confirms iOS Game Center and Android Google Play achievement support; the itemized mobile criteria come from secondary service catalogs. Google's current Android listing records a device-compatibility caveat despite adding latest-Android support; no device/build was tested. The Nintendo Switch release is reported to have no platform-level achievement/trophy system, but its current game build has not been checked directly.</p>}
-    </>
-  );
-}
-
 
 export { App };
