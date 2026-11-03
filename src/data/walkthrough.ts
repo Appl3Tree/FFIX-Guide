@@ -4006,6 +4006,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             objectiveIds: ["disc-3.card-tournament.gold-choker-stock-check"],
           },
           {
+            id: "card-tournament-linen-cuirass-stock-check",
+            kind: "optional",
+            text: "If you still need Linen Cuirass, inspect Treno's displayed armor stock for the 800-Gil item and buy it only if it appears.",
+            detail: "Gorilla Wiki's Japanese Treno guide, last updated 2019-08-14, lists Linen Cuirass for 800 Gil in both its Disc II and Disc III–IV equipment tables. Rapla's Japanese armor table also lists Treno on Discs II–IV and says its disc labels refer to original PlayStation periods. Gorilla Wiki does not identify a platform/build or report live-menu observations, so confirm the displayed stock and price in your release.",
+            objectiveIds: ["disc-3.card-tournament.linen-cuirass-stock-check"],
+          },
+          {
             id: "card-tournament-auction-dark-matter",
             kind: "optional",
             text: "Check the Auction House for Dark Matter if you want to teach Dagger the Odin summon, and review the other current items before leaving. Prices depend on the bidding, so keep enough Gil for the Dali and upcoming shop routes.",

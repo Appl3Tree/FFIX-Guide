@@ -13559,6 +13559,29 @@ if (!goldChokerItem?.sourceIds.includes("gorillawiki-treno-shops") ||
   !goldChokerGorillaSource.notes.includes("not a live-menu observation")) {
   errors.push("Gorilla Wiki's positive Gold Choker Treno entries must link to the item, recipe, Disc II and III–IV paths, stock objectives, and walkthrough menu checks, with platform and live-stock limits preserved.");
 }
+const linenCuirassItem = gameItems.find((item) => item.id === "game-item.linen-cuirass");
+const linenCuirassTrenoPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.treno.linen-cuirass-shop");
+const linenCuirassDisc2TrenoObjective = objectivesById.get("disc-2.treno.shop-stock-window");
+const linenCuirassDisc3TrenoObjective = objectivesById.get("disc-3.card-tournament.linen-cuirass-stock-check");
+const linenCuirassDisc3TrenoSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.card-tournament")
+  ?.sections.find((section) => section.steps.some((step) => step.id === "card-tournament-linen-cuirass-stock-check"));
+const linenCuirassDisc3TrenoStep = linenCuirassDisc3TrenoSection?.steps.find((step) => step.id === "card-tournament-linen-cuirass-stock-check");
+if (!linenCuirassItem?.sourceIds.includes("gorillawiki-treno-shops") ||
+  linenCuirassTrenoPath?.availability !== "repeatable" ||
+  linenCuirassTrenoPath.cost?.amount !== 800 ||
+  !linenCuirassTrenoPath.sourceIds.includes("gorillawiki-treno-shops") ||
+  !linenCuirassTrenoPath.walkthroughObjectiveIds?.includes("disc-2.treno.shop-stock-window") ||
+  !linenCuirassTrenoPath.walkthroughObjectiveIds?.includes("disc-3.card-tournament.linen-cuirass-stock-check") ||
+  !linenCuirassTrenoPath.conditions?.includes("Gorilla Wiki's Japanese Treno guide also lists it for 800 Gil in both disc tables") ||
+  !linenCuirassDisc2TrenoObjective?.sourceIds.includes("gorillawiki-treno-shops") ||
+  !linenCuirassDisc3TrenoObjective?.sourceIds.includes("gorillawiki-treno-shops") ||
+  !linenCuirassDisc3TrenoSection?.sourceIds.includes("gorillawiki-treno-shops") ||
+  !linenCuirassDisc3TrenoStep?.text?.includes("inspect Treno's displayed armor stock") ||
+  !linenCuirassDisc3TrenoStep?.detail?.includes("both its Disc II and Disc III–IV equipment tables") ||
+  !linenCuirassDisc3TrenoStep?.detail?.includes("does not identify a platform/build") ||
+  !goldChokerGorillaSource?.notes.includes("Its Disc II and Disc III–IV equipment tables also list Linen Cuirass for 800 Gil")) {
+  errors.push("Gorilla Wiki's Disc II and III–IV Linen Cuirass listings must link to the item, seller route, stock objectives, and walkthrough check with platform and live-menu limits preserved.");
+}
 const reflectRingPaths = itemAcquisitionPaths.filter((path) => path.itemId === "game-item.reflect-ring");
 const madainRingPaths = itemAcquisitionPaths.filter((path) => path.itemId === "game-item.madain-ring");
 const reflectRingObjective = objectives.find((objective) => objective.id === "disc-2.reflect-ring");
