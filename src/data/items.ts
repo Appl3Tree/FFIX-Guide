@@ -3466,7 +3466,7 @@ export const gameItems: GameItem[] = [
   { id: "game-item.opal", name: "Opal", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-enemy-list-71891", "rpgclassics-synthesis"], verification: "partial" },
   { id: "game-item.topaz", name: "Topaz", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-enemy-list-71891", "rpgclassics-synthesis"], verification: "partial" },
   { id: "game-item.linen-cuirass", name: "Linen Cuirass", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "cavesofnarshe-ff9-disc-2-map", "gamefaqs-cargo-ship-71891", "jegged-cargo-ship", "rpgclassics-bestiary-a-c", "rpgclassics-shops", "ffwiki-lindblum", "neoseeker-lindblum-shops", "elitegrindlab-cargo-ship", "ffuniverse-ff9-guide", "cour89-lindblum-shops", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
-  { id: "game-item.gold-choker", name: "Gold Choker", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "gamefaqs-item-ability-10332", "gamefaqs-equipment-33383", "gamefaqs-synthesis-xiamut-38565", "rpgclassics-synthesis", "drslice-black-cat-synthesis-disc4", "jegged-synthesis", "ffwiki-synthesis", "vgkami-synthesis", "vriske-synthesis", "ff9guide-eidolons", "meristation-ff9-daguerreo-985845699", "cour89-daguerreo-shops"], verification: "partial" },
+  { id: "game-item.gold-choker", name: "Gold Choker", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "gamefaqs-item-ability-10332", "gamefaqs-equipment-33383", "gamefaqs-synthesis-xiamut-38565", "rpgclassics-synthesis", "drslice-black-cat-synthesis-disc4", "jegged-synthesis", "ffwiki-synthesis", "vgkami-synthesis", "vriske-synthesis", "ff9guide-eidolons", "meristation-ff9-daguerreo-985845699", "cour89-daguerreo-shops", "kamigame-gold-choker"], verification: "partial" },
   { id: "game-item.ore", name: "Ore", category: "consumable", sourceIds: ["gamefaqs-items-71891", "gamefaqs-enemy-list-71891", "gamefaqs-chocobo-hot-cold-71891", ...lindblumFirstVisitPickupSources, "rpgclassics-synthesis", "jegged-synthesis", "gamefaqs-the-aftermath-71891"], verification: "partial" },
   { id: "game-item.anklet", name: "Anklet", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-desert-palace-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-treno-auction-71891", "jegged-returning-desert-palace", "rpgclassics-synthesis", "jegged-synthesis"], verification: "partial" },
   { id: "game-item.rebirth-ring", name: "Rebirth Ring", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-abilities-71891", "gamefaqs-card-tournament-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-aerial-exploration-71891", "gamefaqs-the-final-battle-71891", "gamefaqs-missables-21725", "jegged-treno-tournament", "jegged-chocographs", "jegged-kuja-necron-final-showdown", "rpgclassics-synthesis", "jegged-synthesis", "elitegrindlab-synthesis"], verification: "partial" },
@@ -9373,7 +9373,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     shopName: "Treno Synthesis Shop (Disc II)",
     conditions: "Requires one Linen Cuirass, one Soft, and 1,300 Gil. GameFAQs Shops, RPGClassics, Jegged, and the GameFAQs Equipment List list this Disc II recipe.",
     cost: { currency: "gil", amount: 1300 },
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-synthesis", "jegged-synthesis"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-synthesis", "jegged-synthesis", "kamigame-gold-choker"],
   },
   {
     id: "item-path.disc-2.return-to-lindblum.gold-choker-synthesis",
@@ -9388,7 +9388,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     conditions: "Requires one Linen Cuirass, one Soft, and 1,300 Gil. GameFAQs Shops, RPGClassics, and the GameFAQs Equipment List list Gold Choker in the post-Cleyra Lindblum synthesis stock.",
     cost: { currency: "gil", amount: 1300 },
     walkthroughObjectiveIds: ["disc-2.return-to-lindblum.optional-shop-stock"],
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-synthesis", "jegged-synthesis"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-synthesis", "jegged-synthesis", "kamigame-gold-choker"],
   },
   {
     id: "item-path.disc-2.outer-continent.gold-choker-synthesis",
@@ -9402,7 +9402,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     shopName: "Black Cat Synthesis Shop (Discs II–III)",
     conditions: "Requires one Linen Cuirass, one Soft, and 1,300 Gil. GameFAQs Items, GameFAQs Shops, RPGClassics, Jegged, and the GameFAQs Equipment List list Black Mage Village as a Gold Choker synthesis location on Discs II–III.",
     cost: { currency: "gil", amount: 1300 },
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-locations-54996", "neoseeker-item-locations-182566", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-synthesis", "jegged-synthesis"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-locations-54996", "neoseeker-item-locations-182566", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-synthesis", "jegged-synthesis", "kamigame-gold-choker"],
   },
   {
     id: "item-path.disc-3.the-home-front.gold-choker-synthesis",
@@ -9416,7 +9416,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     shopName: "Alexandria Synthesis Shop (Discs III–IV)",
     conditions: "Requires one Linen Cuirass, one Soft, and 1,300 Gil. GameFAQs Shops, RPGClassics, and the GameFAQs Equipment List list this recipe at Alexandria on Discs III–IV.",
     cost: { currency: "gil", amount: 1300 },
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-synthesis", "jegged-synthesis"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-synthesis", "jegged-synthesis", "kamigame-gold-choker"],
   },
   {
     id: "item-path.disc-3.card-tournament.gold-choker-synthesis",
@@ -9430,7 +9430,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     shopName: "Treno Synthesis Shop (Discs III–IV)",
     conditions: "Requires one Linen Cuirass, one Soft, and 1,300 Gil. GameFAQs Shops, RPGClassics, and the GameFAQs Equipment List list the recipe in Treno's later synthesis inventory; Jegged also lists Treno as a synthesis location.",
     cost: { currency: "gil", amount: 1300 },
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-synthesis", "jegged-synthesis"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-synthesis", "jegged-synthesis", "kamigame-gold-choker"],
   },
   {
     id: "item-path.disc-3.on-the-high-seas.gold-choker-synthesis",
@@ -9445,7 +9445,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     conditions: "Requires one Linen Cuirass, one Soft, and 1,300 Gil. GameFAQs Shops, RPGClassics, and the GameFAQs Equipment List list the recipe in Lindblum's later synthesis inventory; Jegged lists Lindblum from Disc II onward.",
     cost: { currency: "gil", amount: 1300 },
     walkthroughObjectiveIds: ["disc-3.on-the-high-seas.lindblum-synthesis"],
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-synthesis", "jegged-synthesis"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-synthesis", "jegged-synthesis", "kamigame-gold-choker"],
   },
   {
     id: "item-path.disc-3.aerial-exploration.daguerreo-gold-choker-synthesis",
@@ -9457,10 +9457,10 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     availability: "window-unverified",
     shopId: "daguerreo.synthesis-expert",
     shopName: "Synthesis Expert's Shop (Daguerreo)",
-    conditions: "Requires one Linen Cuirass, one Soft, and 1,300 Gil if the recipe is stocked. Jegged, Final Fantasy Wiki, VGKAMI, and Vriske list Daguerreo as a Disc III seller; FF9Guide.info repeats the Wiki location and explicitly attributes its synthesis locations to that list. The older GameFAQs Item Location Guide and Meristation list Daguerreo without a disc label. The dated GameFAQs Equipment List and detailed GameFAQs Shops, RPGClassics, and Xiamut Daguerreo tables omit the recipe. Cour89's general Daguerreo synthesis table also omits Gold Choker, but does not label its stock by disc; this adds undated table-only counterevidence. Keep this as a window-unverified candidate and check displayed stock before relying on it.",
+    conditions: "Requires one Linen Cuirass, one Soft, and 1,300 Gil if the recipe is stocked. Jegged, Final Fantasy Wiki, VGKAMI, and Vriske list Daguerreo as a Disc III seller; FF9Guide.info repeats the Wiki location and explicitly attributes its synthesis locations to that list. The older GameFAQs Item Location Guide and Meristation list Daguerreo without a disc label. The dated GameFAQs Equipment List and detailed GameFAQs Shops, RPGClassics, and Xiamut Daguerreo tables omit the recipe. Cour89's general Daguerreo synthesis table also omits Gold Choker, but does not label its stock by disc; this adds undated table-only counterevidence. Kamigame's 2025-updated Japanese item page lists Lindblum, Treno, Black Mage Village, and Alexandria with chapter ranges but omits Daguerreo; this adds table-only counterevidence without proving the recipe is absent. Its accessible table leaves the ingredients blank and does not identify a build. Keep this as a window-unverified candidate and check displayed stock before relying on it.",
     cost: { currency: "gil", amount: 1300 },
     walkthroughObjectiveIds: ["disc-3.aerial-exploration.daguerreo-stock"],
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "gamefaqs-synthesis-xiamut-38565", "rpgclassics-synthesis", "jegged-synthesis", "ffwiki-synthesis", "vgkami-synthesis", "vriske-synthesis", "ff9guide-eidolons", "meristation-ff9-daguerreo-985845699", "cour89-daguerreo-shops"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "gamefaqs-synthesis-xiamut-38565", "rpgclassics-synthesis", "jegged-synthesis", "ffwiki-synthesis", "vgkami-synthesis", "vriske-synthesis", "ff9guide-eidolons", "meristation-ff9-daguerreo-985845699", "cour89-daguerreo-shops", "kamigame-gold-choker"],
   },
   {
     id: "item-path.disc-4.return-to-gaia.gold-choker-synthesis",
@@ -9473,9 +9473,9 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     shopId: "black-mage-village.synthesis-shop.disc-4",
     shopName: "Black Cat Synthesis Shop (Disc IV)",
     cost: { currency: "gil", amount: 1300 },
-    conditions: "Requires one Linen Cuirass, one Soft, and 1,300 Gil. GameFAQs Shops, the GameFAQs Item + Ability FAQ, RPGClassics, and DrSlice list this recipe in Disc IV Black Cat stock; the older GameFAQs Equipment List only lists Black Mage Village on Discs II–III. These are conflicting published tables, not direct live-menu verification.",
+    conditions: "Requires one Linen Cuirass, one Soft, and 1,300 Gil. GameFAQs Shops, the GameFAQs Item + Ability FAQ, RPGClassics, and DrSlice list this recipe in Disc IV Black Cat stock; the older GameFAQs Equipment List only lists Black Mage Village on Discs II–III. Kamigame's 2025-updated Japanese item page also lists Black Mage Village in chapters 2–4 and a 1,300-Gil fee, but leaves the ingredients blank and identifies no build. These are published tables, not direct live-menu verification.",
     walkthroughObjectiveIds: ["disc-4.return-to-gaia.updated-shops"],
-    sourceIds: ["gamefaqs-shops-71891", "gamefaqs-item-ability-10332", "gamefaqs-equipment-33383", "rpgclassics-synthesis", "drslice-black-cat-synthesis-disc4"],
+    sourceIds: ["gamefaqs-shops-71891", "gamefaqs-item-ability-10332", "gamefaqs-equipment-33383", "rpgclassics-synthesis", "drslice-black-cat-synthesis-disc4", "kamigame-gold-choker"],
   },
   {
     id: "item-path.disc-2.treno.bandana-shop",

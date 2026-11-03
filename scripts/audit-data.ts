@@ -13206,7 +13206,19 @@ const goldChokerItem = gameItems.find((item) => item.id === "game-item.gold-chok
 const goldChokerRecipe = synthesisRecipes.find((recipe) => recipe.id === "synthesis-recipe.gold-choker");
 const goldChokerDaguerreoPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.aerial-exploration.daguerreo-gold-choker-synthesis");
 const goldChokerBlackCatPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.gold-choker-synthesis");
+const goldChokerKamigamePathIds = [
+  "item-path.disc-2.treno.gold-choker-synthesis",
+  "item-path.disc-2.return-to-lindblum.gold-choker-synthesis",
+  "item-path.disc-2.outer-continent.gold-choker-synthesis",
+  "item-path.disc-3.the-home-front.gold-choker-synthesis",
+  "item-path.disc-3.card-tournament.gold-choker-synthesis",
+  "item-path.disc-3.on-the-high-seas.gold-choker-synthesis",
+  "item-path.disc-3.aerial-exploration.daguerreo-gold-choker-synthesis",
+  "item-path.disc-4.return-to-gaia.gold-choker-synthesis",
+];
+const goldChokerKamigamePaths = goldChokerKamigamePathIds.map((pathId) => itemAcquisitionPaths.find((path) => path.id === pathId));
 const goldChokerSource = sources.find((source) => source.id === "gamefaqs-equipment-33383");
+const goldChokerKamigameSource = sources.find((source) => source.id === "kamigame-gold-choker");
 const goldChokerItemAbilitySource = sources.find((source) => source.id === "gamefaqs-item-ability-10332");
 const goldChokerDrSliceSource = sources.find((source) => source.id === "drslice-black-cat-synthesis-disc4");
 const goldChokerFfwikiSource = sources.find((source) => source.id === "ffwiki-synthesis");
@@ -13217,6 +13229,9 @@ const goldChokerFf9GuideSource = sources.find((source) => source.id === "ff9guid
 const goldChokerMeristationSource = sources.find((source) => source.id === "meristation-ff9-daguerreo-985845699");
 const goldChokerCour89Source = sources.find((source) => source.id === "cour89-daguerreo-shops");
 const goldChokerDaguerreoObjective = objectivesById.get("disc-3.aerial-exploration.daguerreo-stock");
+const goldChokerTrenoObjective = objectivesById.get("disc-2.treno.shop-stock-window");
+const goldChokerLindblumDisc2Objective = objectivesById.get("disc-2.return-to-lindblum.optional-shop-stock");
+const goldChokerLindblumDisc3Objective = objectivesById.get("disc-3.on-the-high-seas.lindblum-synthesis");
 const goldChokerDaguerreoSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.aerial-exploration")
   ?.sections.find((section) => section.steps.some((step) => step.id === "aerial-daguerreo-rank-and-synthesis"));
 const goldChokerDaguerreoStep = goldChokerDaguerreoSection?.steps.find((step) => step.id === "aerial-daguerreo-rank-and-synthesis");
@@ -13225,6 +13240,9 @@ const goldChokerDisc4Section = walkthroughChapters.find((chapter) => chapter.are
   ?.sections.find((section) => section.steps.some((step) => step.id === "gaia-return-shop-stock"));
 const goldChokerDisc4Step = goldChokerDisc4Section?.steps.find((step) => step.id === "gaia-return-shop-stock");
 if (!goldChokerItem?.sourceIds.includes("gamefaqs-equipment-33383") ||
+  !goldChokerItem.sourceIds.includes("kamigame-gold-choker") ||
+  goldChokerKamigamePaths.length !== 8 ||
+  goldChokerKamigamePaths.some((path) => !path?.sourceIds.includes("kamigame-gold-choker")) ||
   !goldChokerItem.sourceIds.includes("ffwiki-synthesis") ||
   !goldChokerItem.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
   !goldChokerItem.sourceIds.includes("vgkami-synthesis") ||
@@ -13244,12 +13262,18 @@ if (!goldChokerItem?.sourceIds.includes("gamefaqs-equipment-33383") ||
   goldChokerDaguerreoPath.cost?.amount !== 1300 ||
   !["jegged-synthesis", "ffwiki-synthesis", "vgkami-synthesis", "vriske-synthesis", "ff9guide-eidolons", "meristation-ff9-daguerreo-985845699", "cour89-daguerreo-shops", "gamefaqs-item-locations-54996", "gamefaqs-equipment-33383", "gamefaqs-synthesis-xiamut-38565"].every((sourceId) => goldChokerDaguerreoPath.sourceIds.includes(sourceId)) ||
   !goldChokerDaguerreoPath.conditions?.includes("check displayed stock before relying on it") ||
+  !goldChokerDaguerreoPath.conditions.includes("Kamigame's 2025-updated Japanese item page") ||
+  !goldChokerDaguerreoPath.conditions.includes("omits Daguerreo") ||
   !goldChokerDaguerreoObjective?.sourceIds.includes("vgkami-synthesis") ||
   !goldChokerDaguerreoObjective.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
   !goldChokerDaguerreoObjective.sourceIds.includes("vriske-synthesis") ||
   !goldChokerDaguerreoObjective.sourceIds.includes("ff9guide-eidolons") ||
   !goldChokerDaguerreoObjective.sourceIds.includes("meristation-ff9-daguerreo-985845699") ||
   !goldChokerDaguerreoObjective.sourceIds.includes("cour89-daguerreo-shops") ||
+  !goldChokerDaguerreoObjective.sourceIds.includes("kamigame-gold-choker") ||
+  !goldChokerTrenoObjective?.sourceIds.includes("kamigame-gold-choker") ||
+  !goldChokerLindblumDisc2Objective?.sourceIds.includes("kamigame-gold-choker") ||
+  !goldChokerLindblumDisc3Objective?.sourceIds.includes("kamigame-gold-choker") ||
   !goldChokerBlackCatPath?.conditions?.includes("only lists Black Mage Village on Discs II–III") ||
   !["gamefaqs-item-ability-10332", "rpgclassics-synthesis", "drslice-black-cat-synthesis-disc4"].every((sourceId) => goldChokerBlackCatPath.sourceIds.includes(sourceId)) ||
   !goldChokerBlackCatPath.conditions.includes("GameFAQs Item + Ability FAQ, RPGClassics, and DrSlice") ||
@@ -13257,8 +13281,11 @@ if (!goldChokerItem?.sourceIds.includes("gamefaqs-equipment-33383") ||
   !goldChokerDrSliceSource?.notes?.includes("Black Cat Synth Shop (Disk 4)") ||
   !goldChokerDrSliceSource.notes.includes("Gold Choker for 1,300 Gil from Linen Cuirass + Soft") ||
   !goldChokerDisc4Objective?.sourceIds.includes("drslice-black-cat-synthesis-disc4") ||
+  !goldChokerDisc4Objective?.sourceIds.includes("kamigame-gold-choker") ||
   !goldChokerDisc4Section?.sourceIds.includes("drslice-black-cat-synthesis-disc4") ||
+  !goldChokerDisc4Section?.sourceIds.includes("kamigame-gold-choker") ||
   !goldChokerDisc4Step?.detail?.includes("For Gold Choker, the GameFAQs Item + Ability FAQ, RPGClassics, and DrSlice list the Linen Cuirass + Soft recipe at Black Cat for 1,300 Gil") ||
+  !goldChokerDisc4Step?.detail?.includes("Kamigame's 2025-updated Japanese item page also lists Black Mage Village in chapters 2–4 and a 1,300-Gil fee") ||
   !goldChokerSource?.notes?.includes("For Gold Choker") ||
   !goldChokerSource?.notes?.includes("it omits Daguerreo") ||
   !goldChokerFfwikiSource?.notes?.includes("Daguerreo (Disc III)") ||
@@ -13270,6 +13297,10 @@ if (!goldChokerItem?.sourceIds.includes("gamefaqs-equipment-33383") ||
   !goldChokerMeristationSource?.notes?.includes("without dating the stock to a disc") ||
   !goldChokerCour89Source?.notes?.includes("general Daguerreo synthesis table lists several recipes") ||
   !goldChokerCour89Source.notes.includes("omits Gold Choker") ||
+  !goldChokerKamigameSource?.notes?.includes("1,300-Gil synthesis fee") ||
+  !goldChokerKamigameSource.notes.includes("Alexandria in chapters 3–4") ||
+  !goldChokerKamigameSource.notes.includes("It does not list Daguerreo") ||
+  !goldChokerKamigameSource.notes.includes("accessible table leaves recipe ingredients blank") ||
   !goldChokerDaguerreoSection?.sourceIds.includes("gamefaqs-equipment-33383") ||
   !goldChokerDaguerreoSection?.sourceIds.includes("ffwiki-synthesis") ||
   !goldChokerDaguerreoSection?.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
@@ -13278,11 +13309,13 @@ if (!goldChokerItem?.sourceIds.includes("gamefaqs-equipment-33383") ||
   !goldChokerDaguerreoSection?.sourceIds.includes("ff9guide-eidolons") ||
   !goldChokerDaguerreoSection?.sourceIds.includes("meristation-ff9-daguerreo-985845699") ||
   !goldChokerDaguerreoSection?.sourceIds.includes("cour89-daguerreo-shops") ||
+  !goldChokerDaguerreoSection?.sourceIds.includes("kamigame-gold-choker") ||
   !goldChokerDaguerreoStep?.detail?.includes("Jegged, Final Fantasy Wiki, VGKAMI, and Vriske list Gold Choker") ||
   !goldChokerDaguerreoStep?.detail?.includes("FF9Guide.info repeats the Wiki location") ||
   !goldChokerDaguerreoStep?.detail?.includes("Meristation list Daguerreo without dating it") ||
   !goldChokerDaguerreoStep?.detail?.includes("Xiamut Daguerreo tables also omit it") ||
   !goldChokerDaguerreoStep?.detail?.includes("Cour89's general Daguerreo synthesis table also omits the recipe without labeling stock by disc") ||
+  !goldChokerDaguerreoStep?.detail?.includes("Kamigame's 2025-updated Japanese item page lists Lindblum, Treno, Black Mage Village, and Alexandria with chapter ranges but omits Daguerreo") ||
   !goldChokerDaguerreoStep?.detail?.includes("keep the candidate window-unverified")) {
   errors.push("Gold Choker must link its Disc III seller claims and counterevidence to the item, recipe, route, objective, and walkthrough, while preserving the unverified window and live-stock caveat.");
 }
