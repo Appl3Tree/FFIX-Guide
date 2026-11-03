@@ -3,7 +3,7 @@ import {
   disc3MistContinentFormationSpecs,
   disc4MistContinentFormationSpecs,
 } from "./mist-continent-formations.ts";
-import { cargoShipBlackWaltz3PreparationGuidance } from "./preparationGuidance.ts";
+import { cargoShipBlackWaltz3PreparationGuidance, necronPreparationGuidance } from "./preparationGuidance.ts";
 
 export type EnemyStatField = "level" | "HP" | "MP" | "EXP" | "AP" | "Gil";
 export type EnemyTableSlot = "always" | "common" | "uncommon" | "semi-rare" | "rare";
@@ -4957,14 +4957,7 @@ const finalBattleEnemyRecords: EnemyRecord[] = [
       { title: "Protect against status effects and major elements", detail: "Grand Cross can inflict many status effects. Prepare status defenses and protect against Fire, Ice, Lightning, and Holy before leaving the party menu after Kuja.", sourceIds: ["gamefaqs-the-final-battle-71891", "jegged-kuja-necron-final-showdown"] },
       { title: "Check the four Elixir steal tiers", detail: "GameFAQs lists Elixir in all four steal slots. Jegged lists a single Common Elixir slot with its own probability; the discrepancy is recorded rather than collapsed.", sourceIds: ["gamefaqs-the-final-battle-71891", "jegged-kuja-necron-final-showdown"] },
     ],
-    preparationGuidance: {
-      levelRationale: "Level 69 and 54,100 HP are Necron enemy stats; Level 69 is not a party-level target.",
-      difficultyAssessment: "Grand Cross can inflict a broad range of status effects and sharply lower HP; the route warns to heal promptly because Neutron Ring follows it.",
-      optionalGrinding: "No reviewed source sets a Necron party-level target. Use the party menu after Kuja for the final status, equipment, and healer setup instead of relying on a return to save.",
-      setupAdvice: "Before confirming the party after Kuja, equip the best available status protection and Fire, Ice, Lightning, and Holy resistance. Bring Dagger or Eiko as a ready healer, plus group recovery such as Quina's Angel's Snack if available; keep Remedies and a Magic Tag handy because Magic Tag cures Zombie. Auto-Haste and Auto-Regen are optional. Use Wind or Holy attacks and Slow when helpful, then restore HP and cure statuses immediately after Grand Cross.",
-      confidence: "partial",
-      sourceIds: finalBattleEnemySources,
-    },
+    preparationGuidance: necronPreparationGuidance,
     routeObjectiveIds: ["disc-4.the-final-battle.necron-steals"],
     notes: ["The steal tables disagree: GameFAQs lists Elixir in Common, Uncommon, Semi-Rare, and Rare slots; Jegged lists one Common Elixir steal at 70%. Both source claims remain visible."],
   }, finalBattleChapterId, finalBattleEnemySources, ["missable.disc-4.the-final-battle.necron-steals"], ["cutoff.final-battle.necron-steals"]),

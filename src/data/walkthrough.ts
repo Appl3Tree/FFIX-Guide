@@ -1,5 +1,5 @@
 import type { WalkthroughChapter } from "./guide";
-import { cargoShipBlackWaltz3PreparationGuidance } from "./preparationGuidance.ts";
+import { cargoShipBlackWaltz3PreparationGuidance, necronPreparationGuidance } from "./preparationGuidance.ts";
 import { chocoboBeachLocations, chocoboBeachObjectiveId } from "./chocobo.ts";
 import { ragtimeMouseQuestions, type RagtimeMouseQuestion } from "./ragtimeMouse.ts";
 
@@ -7161,13 +7161,14 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "final-battle-necron-preparation",
         title: "Hill of Despair — choose the Necron party and abilities",
         summary: "After the scene, set a defensive party before exiting the menu; that action starts Necron immediately.",
-        sourceIds: ["gamefaqs-the-final-battle-71891", "jegged-kuja-necron-final-showdown"],
+        sourceIds: ["gamefaqs-necron-walkthrough-9496", "gamefaqs-the-final-battle-71891", "jegged-kuja-necron-final-showdown", "rpgclassics-memoria"],
+        preparationGuidance: necronPreparationGuidance,
         steps: [
           {
             id: "final-battle-necron-loadout",
             kind: "save",
             text: "Choose your four for the last battle and equip the strongest status protection available. Add Fire, Ice, Lightning, and Holy resistance, Auto-Haste/Auto-Regen where available, and a healer plus group recovery such as Quina's Angel's Snack.",
-            detail: "Level 69 is Necron's enemy stat, not a party target. A defensive party with Eiko and Quina is useful if they have their healing abilities; fill the remaining slots with your prepared attackers. Keep Remedies, Magic Tags, Phoenix Down, and healing items available. Zombie is not cured by Remedy, Esuna, or Angel's Snack; use a Magic Tag. Leaving this menu starts Necron.",
+            detail: "Level 69 is Necron's enemy stat. One older PlayStation walkthrough says Lv. 60+ should suffice, but that single-source benchmark is not a verified minimum. A defensive party with healing and status recovery is useful; the selected roster depends on which abilities you learned. Keep Remedies, Magic Tags, Phoenix Down, and healing items available. Zombie is not cured by Remedy, Esuna, or Angel's Snack; use a Magic Tag. Leaving this menu starts Necron.",
           },
         ],
       },

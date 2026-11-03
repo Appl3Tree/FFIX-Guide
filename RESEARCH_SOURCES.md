@@ -6,7 +6,14 @@ Last updated: 2026-11-03
 
 The project records the claim, source, relevant section, version/platform, access date, verification state, and known conflict for each fact. Walkthroughs are used for scope discovery and fact checking, not copied prose. Critical deadlines and missable consequences require corroboration. Where references disagree, the conflict stays open until evidence resolves it.
 
-The implementation remains incomplete. All 44 chapters are partially authored and source-linked through Necron and the ending on Disc IV. The 536-source register and walkthrough do not establish that the game's content has been comprehensively researched.
+The implementation remains incomplete. All 44 chapters are partially authored and source-linked through Necron and the ending on Disc IV. The 537-source register and walkthrough do not establish that the game's content has been comprehensively researched.
+
+## Necron party-level and final-preparation evidence (2026-11-03)
+
+- An [older PlayStation GameFAQs walkthrough](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/9496) lists Necron at Level 69 and says Level 60+ should suffice. This is one source's benchmark, not a tested minimum, and it does not define a cross-version target.
+- The later [GameFAQs final-battle route](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/the-final-battle) also lists Necron at Level 69 but emphasizes status protection, Fire/Ice/Lightning/Holy resistance, post-Kuja party selection, Angel's Snack, and rapid recovery after Grand Cross. It supplies no numeric party-level recommendation.
+- [Jegged's final showdown](https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-4/45-Kuja-and-Necron-Final-Showdown.html) confirms one last party-change opportunity after Kuja, the Level 69 enemy stat, status-focused preparation, and a ready Dagger or Eiko healer. It gives no numeric party target.
+- [RPGClassics' PlayStation Memoria walkthrough](https://shrines.rpgclassics.com/psx/ffix/memoria.shtml) covers the post-Kuja party menu, status defenses, consumable use, and Necron tactics. The guide keeps the Lv. 60+ claim source-scoped and leaves the recommended level optional.
 
 ## Disc II Lindblum recovery seller cross-check (2026-11-02)
 

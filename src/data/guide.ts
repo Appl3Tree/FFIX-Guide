@@ -4002,7 +4002,7 @@ export const sources = [
     publisher: "RPGClassics",
     url: "https://shrines.rpgclassics.com/psx/ffix/memoria.shtml",
     accessed: "2026-10-27",
-    notes: "Independent original PlayStation check for Memoria's five hidden weapons, five card phantoms, Quina Blue Magic teachers, Hades's hidden location and steal list, four guardian battles, and Deathguise. It confirms an entrance icon returns the party to the Invincible but does not address GameFAQs' forced party reformation or Zidane-outside condition. Its Hades section says he asks for two Pumice Pieces before opening the synthesis shop, unlike GameFAQs' after-victory trigger; direct-game verification remains open. Used to cross-check room directions and mechanics rather than to assert modern achievement parity.",
+    notes: "Independent original PlayStation check for Memoria's five hidden weapons, five card phantoms, Quina Blue Magic teachers, Hades's hidden location and steal list, four guardian battles, and Deathguise. It confirms an entrance icon returns the party to the Invincible but does not address GameFAQs' forced party reformation or Zidane-outside condition. Its final pages also cover Crystal World party setup and post-Kuja Necron preparation, including status defenses, item use, and Bahamut/Eidolons. Its Hades section says he asks for two Pumice Pieces before opening the synthesis shop, unlike GameFAQs' after-victory trigger; direct-game verification remains open. Used to cross-check room directions and mechanics rather than to assert modern achievement parity.",
   },
   {
     id: "rpgclassics-kraken-bestiary",
@@ -4099,6 +4099,14 @@ export const sources = [
     url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/the-final-battle",
     accessed: "2026-10-24",
     notes: "Original PlayStation route for Trance Kuja and Necron, their steal tables, mechanics, elemental/status preparation, the final sequence, and the All's Well that Ends Well achievement criterion. Boss HP is omitted because secondary sources disagree.",
+  },
+  {
+    id: "gamefaqs-necron-walkthrough-9496",
+    title: "Guide and Walkthrough (Part 1 of 2) — Necron section",
+    publisher: "GameFAQs",
+    url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/9496",
+    accessed: "2026-11-03",
+    notes: "Older PlayStation walkthrough with a Necron Level 69 stat and a single-source Lv. 60+ sufficient benchmark that does not define a verified minimum. It also covers the post-Kuja equipment menu, status recovery, and Quina's Angel's Snack.",
   },
   {
     id: "jegged-kuja-necron-final-showdown",
