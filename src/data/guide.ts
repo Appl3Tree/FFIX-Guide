@@ -2050,7 +2050,7 @@ export const sources = [
     publisher: "Gorilla Wiki",
     url: "https://ff9.gorillawiki.jp/entry/90",
     accessed: "2026-11-03",
-    notes: "The directly accessible Japanese Treno guide, last updated 2019-08-14, separates Disc II shop tables from Disc III–IV tables. Both synthesis tables list Gold Choker for 1,300 Gil; the recipe text is Linen Cuirass + 金の針. Its Disc II and Disc III–IV equipment tables also list Linen Cuirass for 800 Gil. The same page lists Glass Armlet for 250 Gil in Disc II but omits it from the later weapon-shop table. The page does not identify a platform/build or say its inventory list is exhaustive. Gold Choker is positive published table evidence, not a live-menu observation; the Glass Armlet omission does not prove the item is absent from live stock.",
+    notes: "The directly accessible Japanese Treno guide, last updated 2019-08-14, separates Disc II shop tables from Disc III–IV tables. Both synthesis tables list Gold Choker for 1,300 Gil; the recipe text is Linen Cuirass + 金の針. Its Disc II and Disc III–IV equipment tables also list Linen Cuirass for 800 Gil, and the Disc III–IV table lists Cat's Claws for 4,000 Gil, matching GameFAQs Shops. The same page lists Glass Armlet for 250 Gil in Disc II but omits it from the later weapon-shop table. The page does not identify a platform/build or say its inventory list is exhaustive. Gold Choker is positive published table evidence, not a live-menu observation; the Glass Armlet omission does not prove the item is absent from live stock. The Cat's Claws row is likewise published table evidence, not a live-menu observation.",
   },
   {
     id: "gamefaqs-abilities-71891",
