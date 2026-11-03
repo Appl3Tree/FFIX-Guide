@@ -16,6 +16,10 @@ The implementation remains incomplete. All 44 chapters are partially authored an
 
 The post-attack [Xiamut PlayStation FAQ](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/38565) lists Mage Masher at 400 Gil, while its untimed Lindblum table lists 500 Gil. [GameFAQs Shops' Disc II table](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops) and [RPGClassics' post-attack Dragoos table](https://shrines.rpgclassics.com/psx/ffix/shops.shtml) also list 500 Gil. The catalog uses 500 Gil as the cross-listed figure and preserves Xiamut's internal conflict. The post-attack purchase remains `window-unverified`; other documented sellers remain available later, and no direct menu or release-specific stock check is established.
 
+## Additional shared Lindblum Dragoos stock (2026-11-03)
+
+The Disc II post-attack tables in [Xiamut's older PlayStation FAQ](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/38565), [GameFAQs Shops](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops), and [RPGClassics](https://shrines.rpgclassics.com/psx/ffix/shops.shtml) agree on Dagger (320 Gil), Mythril Dagger (950), Bronze Vest (670), and Mythril Vest (1,180). Added separate Disc II Dragoos paths and linked each source to its item record and equipment-ability chapter index. This is table evidence only; live stock, purchase timing, and newer-release behavior remain unverified, and these routes do not establish item-type cutoffs.
+
 ## Conde Petie shop inventory and price cross-check (2026-11-02)
 
 [GameFAQs Shops](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops), [RPGClassics Shops](https://shrines.rpgclassics.com/psx/ffix/shops.shtml), and the [Caves of Narshe Disc II map](https://www.cavesofnarshe.com/ff9/map.php?disc=2) each list 14 Conde Petie weapon/armor products and eight Wendy Grocer supplies. The catalog now links all 22 product types to a Disc II shop path and an optional displayed-menu check. The new paths remain `window-unverified`; published shop tables do not verify active stock or modern-release behavior.

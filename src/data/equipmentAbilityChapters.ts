@@ -175,6 +175,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
   "game-item.dagger": [
     "disc-1.alexandria",
     "disc-2.treno",
+    "disc-2.return-to-lindblum",
     "disc-3.portal-to-another-world"
   ],
   "game-item.dark-matter": [
@@ -570,6 +571,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-1.ice-cavern",
     "disc-1.lindblum",
     "disc-2.treno",
+    "disc-2.return-to-lindblum",
     "disc-2.outer-continent",
     "disc-3.aerial-exploration",
     "disc-3.portal-to-another-world"
@@ -1273,6 +1275,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-1.lindblum",
     "disc-1.journey-to-burmecia",
     "disc-2.treno",
-    "disc-2.journey-to-cleyra"
+    "disc-2.journey-to-cleyra",
+    "disc-2.return-to-lindblum"
   ]
 };

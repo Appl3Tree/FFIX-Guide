@@ -3511,7 +3511,7 @@ export const gameItems: GameItem[] = [
   { id: "game-item.bandana", name: "Bandana", category: "equipment", sourceIds: [...finalStockSources, "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-cleyra-71891", "gamefaqs-return-to-lindblum-71891", "gamefaqs-journey-to-outer-continent-71891", "jegged-fossil-roo", "gamerguides-fossil-roo", "rpgclassics-fossil-roo", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.leather-plate", name: "Leather Plate", category: "equipment", sourceIds: [...new Set([...finalStockSources, "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "gamefaqs-lindblum-71891", "gamefaqs-treno-71891", "gamefaqs-outer-continent-71891", "jegged-lindblum", ...blackWaltz2StealSources, "gamefaqs-synthesis-xiamut-38565"])], verification: "partial" },
   { id: "game-item.cats-claws", name: "Cat's Claws", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "gamefaqs-shops-71891", "gamefaqs-ipsens-castle-71891", "rpgclassics-weapons", "jegged-ipsens-castle", "jegged-abilities-flair"], verification: "partial" },
-  { id: "game-item.mythril-vest", name: "Mythril Vest", category: "equipment", sourceIds: [...finalStockSources, "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "gamefaqs-cleyra-71891", "gamefaqs-pinnacle-rocks-71891", "gamefaqs-journey-to-outer-continent-71891", "gamefaqs-lost-continent-71891", "gamefaqs-outer-continent-71891", "jegged-pinnacle-rocks", "jegged-esto-gaza", "cavesofnarshe-cleyra-walkthrough", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
+  { id: "game-item.mythril-vest", name: "Mythril Vest", category: "equipment", sourceIds: [...finalStockSources, "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "rpgclassics-shops", "gamefaqs-cleyra-71891", "gamefaqs-pinnacle-rocks-71891", "gamefaqs-journey-to-outer-continent-71891", "gamefaqs-lost-continent-71891", "gamefaqs-outer-continent-71891", "jegged-pinnacle-rocks", "jegged-esto-gaza", "cavesofnarshe-cleyra-walkthrough", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.fairy-flute", name: "Fairy Flute", category: "equipment", sourceIds: fairyFluteReferenceSources, verification: "partial" },
   { id: "game-item.healing-rod", name: "Healing Rod", category: "equipment", sourceIds: [...iifaTreeSources, "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "gamefaqs-shop-lists-9772", "gamefaqs-equipment-33383", "cavesofnarshe-ff9-rods", "rpgclassics-weapons", "rpgclassics-shops"], verification: "partial" },
   { id: "game-item.lamias-flute", name: "Lamia's Flute", category: "equipment", sourceIds: [...iifaTreeSources, "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "cavesofnarshe-ff9-flutes", "rpgclassics-weapons", "rpgclassics-shops"], verification: "partial" },
@@ -3610,9 +3610,9 @@ export const gameItems: GameItem[] = [
   { id: "game-item.bracer", name: "Bracer", category: "equipment", sourceIds: disc4BlackCatRecipeSources, verification: "partial" },
   { id: "game-item.rubber-suit", name: "Rubber Suit", category: "equipment", sourceIds: disc4BlackCatRecipeSources, verification: "partial" },
   { id: "game-item.light-robe", name: "Light Robe", category: "equipment", sourceIds: disc4BlackCatRecipeSources, verification: "partial" },
-  { id: "game-item.dagger", name: "Dagger", category: "equipment", sourceIds: disc4BlackCatRecipeSources, verification: "partial" },
+  { id: "game-item.dagger", name: "Dagger", category: "equipment", sourceIds: [...disc4BlackCatRecipeSources, "gamefaqs-shops-71891", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.mage-masher", name: "Mage Masher", category: "equipment", sourceIds: ["gamefaqs-equipment-33383", ...disc4BlackCatRecipeSources, "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "drslice-daguerreo-armory", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
-  { id: "game-item.mythril-dagger", name: "Mythril Dagger", category: "equipment", sourceIds: [...disc4BlackCatRecipeSources, "gamefaqs-items-71891", "gamefaqs-ice-cavern-71891", "gamefaqs-shops-71891", "jegged-ice-cavern", "rpgclassics-ice-cavern", "drslice-daguerreo-armory"], verification: "partial" },
+  { id: "game-item.mythril-dagger", name: "Mythril Dagger", category: "equipment", sourceIds: [...disc4BlackCatRecipeSources, "gamefaqs-items-71891", "gamefaqs-ice-cavern-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565", "jegged-ice-cavern", "rpgclassics-ice-cavern", "drslice-daguerreo-armory"], verification: "partial" },
   { id: "game-item.gladius", name: "Gladius", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-equipment-33383", "gamefaqs-shops-71891", "gamefaqs-abilities-71891", "rpgclassics-weapons", "cavesofnarshe-ff9-daggers", ...disc4BlackCatRecipeSources, "drslice-daguerreo-armory"], verification: "partial" },
   { id: "game-item.coral-sword", name: "Coral Sword", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-equipment-33383", "gamefaqs-shops-71891", "gamefaqs-abilities-71891", "rpgclassics-weapons", "cavesofnarshe-ff9-swords"], verification: "partial" },
   { id: "game-item.zorlin-shape", name: "Zorlin Shape", category: "equipment", sourceIds: [...disc4BlackCatRecipeSources, "drslice-daguerreo-armory"], verification: "partial" },
@@ -3650,7 +3650,7 @@ export const gameItems: GameItem[] = [
   { id: "game-item.headgear", name: "Headgear", category: "equipment", sourceIds: [...headgearReferenceSources, ...atlaDisc2ShopSources], verification: "partial" },
   { id: "game-item.barbut", name: "Barbut", category: "equipment", sourceIds: atlaDisc2ShopSources, verification: "partial" },
   { id: "game-item.barette", name: "Barette", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-abilities-71891", "gamefaqs-ipsens-castle-71891", "gamefaqs-chocobo-hot-cold-71891", "jegged-ipsens-castle", "jegged-add-ons", "rpgclassics-addons", "rpgclassics-synthesis", "ffexodus-synthesis"], verification: "partial" },
-  { id: "game-item.bronze-vest", name: "Bronze Vest", category: "equipment", sourceIds: [...atlaDisc2ShopSources, ...lindblumFirstVisitPickupSources, ...grottoHiddenEquipmentSources], verification: "partial" },
+  { id: "game-item.bronze-vest", name: "Bronze Vest", category: "equipment", sourceIds: [...new Set([...atlaDisc2ShopSources, ...lindblumFirstVisitPickupSources, ...grottoHiddenEquipmentSources, "gamefaqs-shops-71891", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565"])], verification: "partial" },
   { id: "game-item.iron-sword", name: "Iron Sword", category: "equipment", sourceIds: ["gamefaqs-equipment-33383", "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops"], verification: "partial" },
   { id: "game-item.n-kai-armlet", name: "N-Kai Armlet", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-shops", "gamefaqs-desert-palace-71891", "jegged-returning-desert-palace", "gamefaqs-chocobo-hot-cold-71891", "jegged-chocographs", "jegged-arm-gear", "icksmehl-armlets", "icksmehl-shops-disc-3", "icksmehl-shops-disc-4", "drslice-daguerreo-armory"], verification: "partial" },
   { id: "game-item.jade-armlet", name: "Jade Armlet", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "gamefaqs-return-to-gaia-71891", "rpgclassics-shops", "gamefaqs-chocobo-hot-cold-71891", "jegged-chocographs", "jegged-arm-gear", "gamerguides-chocograph-locations", "drslice-daguerreo-armory"], verification: "partial" },
@@ -4418,6 +4418,28 @@ const cleyraLaterLindblumRecoveryInputs = [
   ["eye-drops", "Eye Drops", 50, "lindblum.alice-item-shop.disc-2", "Alice's Item Shop (Disc II)"],
   ["annoyntment", "Annoyntment", 150, "lindblum.alice-item-shop.disc-2", "Alice's Item Shop (Disc II)"],
 ] as const;
+
+const lindblumPostAttackShopInputs: Array<[string, string, number]> = [
+  ["dagger", "Dagger", 320],
+  ["mythril-dagger", "Mythril Dagger", 950],
+  ["bronze-vest", "Bronze Vest", 670],
+  ["mythril-vest", "Mythril Vest", 1180],
+];
+
+const lindblumPostAttackShopPaths: ItemAcquisitionPath[] = lindblumPostAttackShopInputs.map(([slug, itemName, price]) => ({
+  id: `item-path.disc-2.return-to-lindblum.${slug}-post-attack`,
+  itemId: `game-item.${slug}`,
+  chapterId: "disc-2.return-to-lindblum",
+  method: "shop" as const,
+  quantity: 1,
+  availability: "window-unverified" as const,
+  shopId: "lindblum.weapon-shop.disc-2",
+  shopName: "Dragoos' Weapon Shop (Disc II)",
+  cost: { currency: "gil" as const, amount: price },
+  conditions: `GameFAQs Shops' Disc II Lindblum Dragoos table, RPGClassics' post-attack Dragoos table, and Xiamut's Disc II post-attack Lindblum Weapon/Armor table all list ${itemName} for ${price.toLocaleString("en-US")} Gil. This is a source-table cross-check, not direct menu verification; check displayed stock and price. Live stock, the purchase window, and newer-release behavior remain unverified, and this route does not establish an item-type cutoff.`,
+  walkthroughObjectiveIds: ["disc-2.return-to-lindblum.optional-shop-stock"],
+  sourceIds: ["gamefaqs-shops-71891", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565", "gamefaqs-return-to-lindblum-71891"],
+}));
 
 const cleyraLaterRecoveryPaths: ItemAcquisitionPath[] = [
   ...cleyraLaterLindblumRecoveryInputs.map(([slug, itemName, price, shopId, shopName]) => ({
@@ -7436,6 +7458,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...missingBranBalMoorockPaths,
   ...pandemoniumMoorockPaths,
   ...cleyraShopStockPaths,
+  ...lindblumPostAttackShopPaths,
   ...cleyraLaterRecoveryPaths,
   ...cleyraFixedPickupPaths,
   ...cleyraEvacuationRewardPaths,

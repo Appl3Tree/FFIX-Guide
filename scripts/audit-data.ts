@@ -4175,6 +4175,32 @@ if (
 ) {
   errors.push("The Mage Masher Lindblum post-attack candidate must preserve the 400/500-Gil source conflict, item/source provenance, optional stock checkpoint, and unverified window.");
 }
+const lindblumPostAttackSharedShopSpecs = [
+  { itemId: "game-item.dagger", pathId: "item-path.disc-2.return-to-lindblum.dagger-post-attack", name: "Dagger", price: 320 },
+  { itemId: "game-item.mythril-dagger", pathId: "item-path.disc-2.return-to-lindblum.mythril-dagger-post-attack", name: "Mythril Dagger", price: 950 },
+  { itemId: "game-item.bronze-vest", pathId: "item-path.disc-2.return-to-lindblum.bronze-vest-post-attack", name: "Bronze Vest", price: 670 },
+  { itemId: "game-item.mythril-vest", pathId: "item-path.disc-2.return-to-lindblum.mythril-vest-post-attack", name: "Mythril Vest", price: 1180 },
+] as const;
+const lindblumPostAttackSharedShopWalkthrough = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.return-to-lindblum")
+  ?.sections.flatMap((section) => section.steps).find((step) => step.id === "return-lindblum-shop-preparation");
+if (
+  lindblumPostAttackSharedShopSpecs.some((spec) => {
+    const path = itemAcquisitionPaths.find((candidate) => candidate.id === spec.pathId);
+    const item = gameItems.find((candidate) => candidate.id === spec.itemId);
+    const sharedSources = ["gamefaqs-shops-71891", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565"] as const;
+    return !path || path.itemId !== spec.itemId || path.chapterId !== "disc-2.return-to-lindblum" ||
+      path.method !== "shop" || path.availability !== "window-unverified" || path.cost?.amount !== spec.price ||
+      !sharedSources.every((sourceId) => path.sourceIds.includes(sourceId)) ||
+      !path.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.optional-shop-stock") ||
+      !path.conditions?.includes(`${spec.name} for ${spec.price.toLocaleString("en-US")} Gil`) ||
+      !path.conditions.includes("not direct menu verification") ||
+      !item || !sharedSources.every((sourceId) => item.sourceIds.includes(sourceId));
+  }) ||
+  !sources.find((source) => source.id === "gamefaqs-synthesis-xiamut-38565")?.notes.includes("The same three Disc II post-attack Lindblum tables list Dagger for 320 Gil, Mythril Dagger for 950 Gil, Bronze Vest for 670 Gil, and Mythril Vest for 1,180 Gil") ||
+  !lindblumPostAttackSharedShopWalkthrough?.detail?.includes("The same three Disc II post-attack Lindblum tables list Dagger for 320 Gil, Mythril Dagger for 950 Gil, Bronze Vest for 670 Gil, and Mythril Vest for 1,180 Gil")
+) {
+  errors.push("The shared-source Disc II post-attack Lindblum routes for Dagger, Mythril Dagger, Bronze Vest, and Mythril Vest must retain exact prices, item/source provenance, the optional stock checkpoint, and unverified live stock/window behavior.");
+}
 const xiamutDragonGateExpectedPrices: Array<[string, number]> = [
   ["game-item.ice-brand", 3780],
   ["game-item.partisan", 1600],
