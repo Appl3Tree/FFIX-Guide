@@ -2010,7 +2010,7 @@ export const sources = [
     publisher: "Papastew.co.uk",
     url: "https://www.papastew.co.uk/ff9armour",
     accessed: "2026-11-03",
-    notes: "The accessible English armor table lists Glass Armlet from Treno (Discs II–III), along with Lindblum (undated), Burmecia, Alexandria, Black Mage Village (Discs II–III), and Summit Station. It also names Rubber Helm at Dali and Summit Station, without disc timing or price. It gives no platform/build and cites no upstream source. Its Glass Armlet Treno timing agrees with Jegged's positive listing, but source lineage is unknown; retain it as a published location/range claim without counting it as independent corroboration or live-menu evidence.",
+    notes: "The accessible English armor table lists Glass Armlet from Treno (Discs II–III), along with Lindblum (undated), Burmecia, Alexandria, Black Mage Village (Discs II–III), and Summit Station. It also names Rubber Helm at Dali and Summit Station, without disc timing or price. The Linen Cuirass row lists Burmecia, Summit Station, Lindblum, and Treno but gives no price or disc timing; this is general seller-location context, not support for the Disc II post-Cleyra Lindblum window. It gives no platform/build and cites no upstream source. Its Glass Armlet Treno timing agrees with Jegged's positive listing, but source lineage is unknown; retain it as a published location/range claim without counting it as independent corroboration or live-menu evidence.",
   },
   {
     id: "ffdq-glass-armlet",
@@ -6009,7 +6009,7 @@ const objectiveRecords: GameObjective[] = [
     id: "disc-2.return-to-lindblum.cleyra-recovery-shops",
     title: "Check post-Cleyra Lindblum stock for missed item types",
     category: "collection",
-    sourceIds: ["gamefaqs-return-to-lindblum-71891", "gamefaqs-shops-71891", "gamefaqs-items-71891", "rpgclassics-shops", "ffwiki-lindblum", "neoseeker-lindblum-shops", "cour89-lindblum-shops", "cavesofnarshe-ff9-disc-2-map", "ffuniverse-ff9-guide", "gamefaqs-synthesis-xiamut-38565"],
+    sourceIds: ["gamefaqs-return-to-lindblum-71891", "gamefaqs-shops-71891", "gamefaqs-items-71891", "rpgclassics-shops", "ffwiki-lindblum", "neoseeker-lindblum-shops", "cour89-lindblum-shops", "cavesofnarshe-ff9-disc-2-map", "ffuniverse-ff9-guide", "gamefaqs-synthesis-xiamut-38565", "papastew-ff9-armor"],
     chapterIds: ["disc-2.return-to-lindblum"],
     profileIds: ["comprehensive", "perfect", "custom"],
     verification: "partial",

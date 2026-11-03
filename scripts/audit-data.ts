@@ -6304,15 +6304,18 @@ if (
   !linenCuirassDisc2Candidate.sourceIds.includes("cavesofnarshe-ff9-disc-2-map") ||
   !linenCuirassDisc2Candidate.sourceIds.includes("ffuniverse-ff9-guide") ||
   !linenCuirassDisc2Candidate.sourceIds.includes("cour89-lindblum-shops") ||
+  !linenCuirassDisc2Candidate.sourceIds.includes("papastew-ff9-armor") ||
   !gameItems.find((item) => item.id === "game-item.linen-cuirass")?.sourceIds.includes("rpgclassics-shops") ||
   !gameItems.find((item) => item.id === "game-item.linen-cuirass")?.sourceIds.includes("ffwiki-lindblum") ||
   !gameItems.find((item) => item.id === "game-item.linen-cuirass")?.sourceIds.includes("ffuniverse-ff9-guide") ||
   !gameItems.find((item) => item.id === "game-item.linen-cuirass")?.sourceIds.includes("cour89-lindblum-shops") ||
+  !gameItems.find((item) => item.id === "game-item.linen-cuirass")?.sourceIds.includes("papastew-ff9-armor") ||
   !linenCuirassRecoveryObjective?.sourceIds.includes("rpgclassics-shops") ||
   !linenCuirassRecoveryObjective?.sourceIds.includes("ffwiki-lindblum") ||
   !linenCuirassRecoveryObjective?.sourceIds.includes("cavesofnarshe-ff9-disc-2-map") ||
   !linenCuirassRecoveryObjective?.sourceIds.includes("ffuniverse-ff9-guide") ||
   !linenCuirassRecoveryObjective?.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
+  !linenCuirassRecoveryObjective?.sourceIds.includes("papastew-ff9-armor") ||
   !linenCuirassRecoverySection?.sourceIds.includes("rpgclassics-shops") ||
   !linenCuirassRecoverySection?.sourceIds.includes("ffwiki-lindblum") ||
   !linenCuirassRecoverySection?.sourceIds.includes("neoseeker-lindblum-shops") ||
@@ -6320,11 +6323,13 @@ if (
   !linenCuirassRecoverySection?.sourceIds.includes("ffuniverse-ff9-guide") ||
   !linenCuirassRecoverySection?.sourceIds.includes("cour89-lindblum-shops") ||
   !linenCuirassRecoverySection?.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
+  !linenCuirassRecoverySection?.sourceIds.includes("papastew-ff9-armor") ||
   !linenCuirassRecoveryStep?.detail?.includes("source-disputed, window-unverified candidate and buy only if it appears in the displayed stock") ||
   !linenCuirassRecoveryStep?.detail?.includes("Caves of Narshe's Disc II map also omits Linen Cuirass from its Lindblum listings while listing it for 800 Gil at Atla and Treno") ||
   !linenCuirassRecoveryStep?.detail?.includes("FFUniverse's Swedish PlayStation guide lists Linen Cuirass in its first-visit Lindblum table, then omits it from its detailed post-Brahne Disc II weapon-shop table") ||
   !linenCuirassRecoveryStep?.detail?.includes("Cour89's Japanese Lindblum table lists the 800-Gil item in Disc I but omits it from the Disc II Dragoos inventory") ||
   !linenCuirassRecoveryStep?.detail?.includes("Xiamut's detailed Disc II post-attack Lindblum Weapon/Armor table also omits Linen Cuirass while listing Partisan") ||
+  !linenCuirassRecoveryStep?.detail?.includes("Papastew's accessible heavy-armour table lists Linen Cuirass at Burmecia, Summit Station, Lindblum, and Treno without price or disc timing") ||
   !sources.find((source) => source.id === "cavesofnarshe-ff9-disc-2-map")?.notes.includes("Disc II Lindblum listings omit the 800-Gil item while Atla and Treno list it for 800 Gil") ||
   !sources.find((source) => source.id === "rpgclassics-shops")?.notes.includes("post-attack Disc II Lindblum Dragoos table omits Linen Cuirass") ||
   !sources.find((source) => source.id === "ffwiki-lindblum")?.notes.includes("omits it from the Disc II Dragoos' Weapon Shop list") ||
@@ -6333,6 +6338,7 @@ if (
   !sources.find((source) => source.id === "ffuniverse-ff9-guide")?.notes.includes("later post-Brahne Disc II weapon-shop table omits Linen Cuirass") ||
   !sources.find((source) => source.id === "cour89-lindblum-shops")?.notes.includes("Disc I table also lists Linen Cuirass for 800 Gil, while the Disc II table omits it") ||
   !sources.find((source) => source.id === "gamefaqs-synthesis-xiamut-38565")?.notes.includes("detailed Disc II post-attack Lindblum Weapon/Armor table omits Linen Cuirass") ||
+  !sources.find((source) => source.id === "papastew-ff9-armor")?.notes.includes("The Linen Cuirass row lists Burmecia, Summit Station, Lindblum, and Treno but gives no price or disc timing") ||
   !gameItems.find((item) => item.id === "game-item.linen-cuirass")?.sourceIds.includes("neoseeker-lindblum-shops") ||
   !gameItems.find((item) => item.id === "game-item.linen-cuirass")?.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
   !linenCuirassRecoveryObjective?.sourceIds.includes("neoseeker-lindblum-shops")
