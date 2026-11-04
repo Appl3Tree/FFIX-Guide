@@ -342,8 +342,10 @@ const repeatableEnemyLootPathSources = (
 const cactuarLootEncounterIds = [
   "encounter.outer-continent.dirt-pool",
   "encounter.forgotten-continent.blairsurpass-dirt-pool",
+  "encounter.forgotten-continent.pilkiras-island-dirt-pool",
   "encounter.forgotten-continent.seaways-dirt-pool",
   "encounter.forgotten-continent.seaways-sunrise-dirt-pool",
+  "encounter.forgotten-continent.gusty-valley-sunrise-dirt-pool",
   "encounter.return-to-gaia.outer-continent-world-map",
 ];
 const cactuarLootSources = [
@@ -362,6 +364,23 @@ const adamantoiseLootSources = [
   "gamefaqs-monster-list-20490",
   "rpgclassics-bestiary-a-c",
 ];
+const catoblepasLootEncounterIds = [
+  "encounter.forgotten-continent.yuanshao-peninsula-dirt-pool",
+  "encounter.forgotten-continent.yuanshao-peninsula-mountain-pool",
+  "encounter.forgotten-continent.hadris-basin-dirt-pool",
+  "encounter.forgotten-continent.blairsurpass-dirt-pool",
+  "encounter.forgotten-continent.blairsurpass-mountain-pool",
+  "encounter.forgotten-continent.pilkiras-island-dirt-pool",
+  "encounter.forgotten-continent.pilkiras-island-mountain-pool",
+  "encounter.forgotten-continent.seaways-dirt-pool",
+  "encounter.forgotten-continent.seaways-sunrise-dirt-pool",
+  "encounter.forgotten-continent.seaways-mountain-pool",
+  "encounter.forgotten-continent.gusty-valley-dirt-pool",
+  "encounter.forgotten-continent.gusty-valley-sunrise-dirt-pool",
+  "encounter.forgotten-continent.gusty-valley-mountain-pool",
+];
+const catoblepasLootSources = ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490"];
+const catoblepasStealLootSources = [...catoblepasLootSources, "opatil-steal-list"];
 const grottoRegularLootSources = [
   "gamefaqs-enemy-list-71891",
   "gamefaqs-journey-to-burmecia-71891",
@@ -6126,6 +6145,50 @@ const adamantoiseRepeatableLootPaths: ItemAcquisitionPath[] = [
   })),
 ];
 
+const catoblepasRepeatableLootSlots = {
+  steals: [
+    { slot: "common", itemId: "game-item.soft", reportedRate: "100%" },
+    { slot: "uncommon", itemId: "game-item.hi-potion", reportedRate: "25%" },
+    { slot: "semi-rare", itemId: "game-item.phoenix-pinion", reportedRate: "6.25%" },
+    { slot: "rare", itemId: "game-item.ether", reportedRate: "0.39%" },
+  ],
+  drops: [
+    { slot: "common", itemId: "game-item.soft", reportedRate: "96/256 (37.5%)" },
+    { slot: "uncommon", itemId: "game-item.hi-potion", reportedRate: "32/256 (12.5%)" },
+    { slot: "rare", itemId: "game-item.hi-potion", reportedRate: "1/256 (approximately 0.39%)" },
+  ],
+} as const;
+const catoblepasRepeatableLootPaths: ItemAcquisitionPath[] = [
+  ...catoblepasRepeatableLootSlots.steals.map((entry) => ({
+    id: `item-path.disc-3.forgotten-continent.catoblepas-${entry.itemId.replace("game-item.", "")}-${entry.slot}-steal`,
+    itemId: entry.itemId,
+    chapterId: "disc-3.forgotten-continent",
+    method: "steal" as const,
+    quantity: 1,
+    availability: "repeatable" as const,
+    conditions: `Catoblepas's ${entry.slot} steal slot lists this item in the repeatable Disc III Forgotten Continent terrain pools. Opa-Til reports ${entry.reportedRate} for this slot; GameFAQs explains that steal checks resolve Rare to Common after a connected Steal command. These are source-reported table rates, not current-release verified behavior.`,
+    notes: "GameFAQs supplies the slot label and item; Opa-Til independently lists the same ordered steal items and reports slot rates. Preserve the source scope and do not present them as measured modern-release odds.",
+    enemyId: "enemy.catoblepas",
+    enemyLootSlot: entry.slot,
+    encounterIds: catoblepasLootEncounterIds,
+    sourceIds: repeatableEnemyLootPathSources(catoblepasStealLootSources, "enemy.catoblepas", "steal", entry.slot, catoblepasLootEncounterIds),
+  })),
+  ...catoblepasRepeatableLootSlots.drops.map((entry) => ({
+    id: `item-path.disc-3.forgotten-continent.catoblepas-${entry.itemId.replace("game-item.", "")}-${entry.slot}-drop`,
+    itemId: entry.itemId,
+    chapterId: "disc-3.forgotten-continent",
+    method: "drop" as const,
+    quantity: 1,
+    availability: "repeatable" as const,
+    conditions: `On a KO victory, Catoblepas's ${entry.slot} drop slot can yield this item in the repeatable Disc III Forgotten Continent terrain pools; this drop is conditional and not guaranteed. GameFAQs reports the generic ${entry.slot} drop-slot rate as ${entry.reportedRate}; drops are not current-release verified.`,
+    notes: "GameFAQs says drops require a KO victory and checks conditional slots separately, so Catoblepas can award more than one drop, including two Hi-Potions from distinct slots. Its Always slot lists Nothing and is not an item path.",
+    enemyId: "enemy.catoblepas",
+    enemyLootSlot: entry.slot,
+    encounterIds: catoblepasLootEncounterIds,
+    sourceIds: repeatableEnemyLootPathSources(catoblepasLootSources, "enemy.catoblepas", "drop", entry.slot, catoblepasLootEncounterIds),
+  })),
+];
+
 const daliUndergroundLootSlots = [
   {
     enemyId: "enemy.ghost",
@@ -8026,6 +8089,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...gunitasBasinRegularLootPaths,
   ...cactuarRepeatableLootPaths,
   ...adamantoiseRepeatableLootPaths,
+  ...catoblepasRepeatableLootPaths,
   ...daliUndergroundRegularLootPaths,
   ...lindblumKingdomLootPaths,
   ...condePetieFieldLootPaths,

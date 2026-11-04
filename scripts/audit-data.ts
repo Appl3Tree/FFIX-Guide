@@ -6821,9 +6821,10 @@ for (const [pathId, itemId, method, slot] of blairsurpassAnemoneLootPaths) {
     errors.push(`Blairsurpass Plains Anemone item path ${pathId} must match its repeatable enemy-table loot slot.`);
   }
 }
-const cactuarLootEncounterIds = ["encounter.outer-continent.dirt-pool", "encounter.forgotten-continent.blairsurpass-dirt-pool", "encounter.forgotten-continent.seaways-dirt-pool", "encounter.forgotten-continent.seaways-sunrise-dirt-pool", "encounter.return-to-gaia.outer-continent-world-map"];
+const cactuarLootEncounterIds = ["encounter.outer-continent.dirt-pool", "encounter.forgotten-continent.blairsurpass-dirt-pool", "encounter.forgotten-continent.pilkiras-island-dirt-pool", "encounter.forgotten-continent.seaways-dirt-pool", "encounter.forgotten-continent.seaways-sunrise-dirt-pool", "encounter.forgotten-continent.gusty-valley-sunrise-dirt-pool", "encounter.return-to-gaia.outer-continent-world-map"];
 const adamantoiseLootEncounterIds = ["encounter.forgotten-continent.blairsurpass-marsh-pool", "encounter.forgotten-continent.seaways-sunrise-dirt-pool", "encounter.return-to-gaia.mist-continent-world-map", "encounter.return-to-gaia.forgotten-continent-world-map"];
-const cactuarAndAdamantoiseLootPaths = [
+const catoblepasLootEncounterIds = ["encounter.forgotten-continent.yuanshao-peninsula-dirt-pool", "encounter.forgotten-continent.yuanshao-peninsula-mountain-pool", "encounter.forgotten-continent.hadris-basin-dirt-pool", "encounter.forgotten-continent.blairsurpass-dirt-pool", "encounter.forgotten-continent.blairsurpass-mountain-pool", "encounter.forgotten-continent.pilkiras-island-dirt-pool", "encounter.forgotten-continent.pilkiras-island-mountain-pool", "encounter.forgotten-continent.seaways-dirt-pool", "encounter.forgotten-continent.seaways-sunrise-dirt-pool", "encounter.forgotten-continent.seaways-mountain-pool", "encounter.forgotten-continent.gusty-valley-dirt-pool", "encounter.forgotten-continent.gusty-valley-sunrise-dirt-pool", "encounter.forgotten-continent.gusty-valley-mountain-pool"];
+const cactuarAdamantoiseCatoblepasLootPaths = [
   { id: "item-path.disc-2.outer-continent.cactuar-phoenix-down-common-steal", itemId: "game-item.phoenix-down", enemyId: "enemy.cactuar", method: "steal", slot: "common", chapterId: "disc-2.outer-continent", encounterIds: cactuarLootEncounterIds },
   { id: "item-path.disc-2.outer-continent.cactuar-tent-uncommon-steal", itemId: "game-item.tent", enemyId: "enemy.cactuar", method: "steal", slot: "uncommon", chapterId: "disc-2.outer-continent", encounterIds: cactuarLootEncounterIds },
   { id: "item-path.disc-2.outer-continent.cactuar-ether-rare-steal", itemId: "game-item.ether", enemyId: "enemy.cactuar", method: "steal", slot: "rare", chapterId: "disc-2.outer-continent", encounterIds: cactuarLootEncounterIds },
@@ -6838,8 +6839,15 @@ const cactuarAndAdamantoiseLootPaths = [
   { id: "item-path.disc-3.forgotten-continent.adamantoise-hi-potion-common-drop", itemId: "game-item.hi-potion", enemyId: "enemy.adamantoise", method: "drop", slot: "common", chapterId: "disc-3.forgotten-continent", encounterIds: adamantoiseLootEncounterIds },
   { id: "item-path.disc-3.forgotten-continent.adamantoise-echo-screen-uncommon-drop", itemId: "game-item.echo-screen", enemyId: "enemy.adamantoise", method: "drop", slot: "uncommon", chapterId: "disc-3.forgotten-continent", encounterIds: adamantoiseLootEncounterIds },
   { id: "item-path.disc-3.forgotten-continent.adamantoise-ether-rare-drop", itemId: "game-item.ether", enemyId: "enemy.adamantoise", method: "drop", slot: "rare", chapterId: "disc-3.forgotten-continent", encounterIds: adamantoiseLootEncounterIds },
+  { id: "item-path.disc-3.forgotten-continent.catoblepas-soft-common-steal", itemId: "game-item.soft", enemyId: "enemy.catoblepas", method: "steal", slot: "common", chapterId: "disc-3.forgotten-continent", encounterIds: catoblepasLootEncounterIds },
+  { id: "item-path.disc-3.forgotten-continent.catoblepas-hi-potion-uncommon-steal", itemId: "game-item.hi-potion", enemyId: "enemy.catoblepas", method: "steal", slot: "uncommon", chapterId: "disc-3.forgotten-continent", encounterIds: catoblepasLootEncounterIds },
+  { id: "item-path.disc-3.forgotten-continent.catoblepas-phoenix-pinion-semi-rare-steal", itemId: "game-item.phoenix-pinion", enemyId: "enemy.catoblepas", method: "steal", slot: "semi-rare", chapterId: "disc-3.forgotten-continent", encounterIds: catoblepasLootEncounterIds },
+  { id: "item-path.disc-3.forgotten-continent.catoblepas-ether-rare-steal", itemId: "game-item.ether", enemyId: "enemy.catoblepas", method: "steal", slot: "rare", chapterId: "disc-3.forgotten-continent", encounterIds: catoblepasLootEncounterIds },
+  { id: "item-path.disc-3.forgotten-continent.catoblepas-soft-common-drop", itemId: "game-item.soft", enemyId: "enemy.catoblepas", method: "drop", slot: "common", chapterId: "disc-3.forgotten-continent", encounterIds: catoblepasLootEncounterIds },
+  { id: "item-path.disc-3.forgotten-continent.catoblepas-hi-potion-uncommon-drop", itemId: "game-item.hi-potion", enemyId: "enemy.catoblepas", method: "drop", slot: "uncommon", chapterId: "disc-3.forgotten-continent", encounterIds: catoblepasLootEncounterIds },
+  { id: "item-path.disc-3.forgotten-continent.catoblepas-hi-potion-rare-drop", itemId: "game-item.hi-potion", enemyId: "enemy.catoblepas", method: "drop", slot: "rare", chapterId: "disc-3.forgotten-continent", encounterIds: catoblepasLootEncounterIds },
 ] as const;
-for (const expected of cactuarAndAdamantoiseLootPaths) {
+for (const expected of cactuarAdamantoiseCatoblepasLootPaths) {
   const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
   const enemy = enemyRecords.find((entry) => entry.id === expected.enemyId);
   const encounterIds = expected.encounterIds;
@@ -7527,26 +7535,40 @@ if (outerContinentPools.length !== outerContinentPoolExpectations.length || oute
   errors.push("Outer Continent and Magdalene Forest must retain five terrain pools, separate world-map and Dead Forest pools, and source-backed rosters without inventing formation counts or encounter odds.");
 }
 const forgottenContinentPoolExpectations = [
+  { id: "encounter.forgotten-continent.yuanshao-peninsula-dirt-pool", roster: ["enemy.armstrong", "enemy.catoblepas", "enemy.jabberwock"] },
+  { id: "encounter.forgotten-continent.yuanshao-peninsula-mountain-pool", roster: ["enemy.armstrong", "enemy.catoblepas"] },
+  { id: "encounter.forgotten-continent.yuanshao-peninsula-grass-pool", roster: ["enemy.armstrong"] },
+  { id: "encounter.forgotten-continent.yuanshao-peninsula-forest-pool", roster: ["enemy.armstrong"] },
+  { id: "encounter.forgotten-continent.hadris-basin-dirt-pool", roster: ["enemy.armstrong", "enemy.catoblepas", "enemy.jabberwock"] },
+  { id: "encounter.forgotten-continent.hadris-basin-grass-pool", roster: ["enemy.armstrong"] },
   { id: "encounter.forgotten-continent.blairsurpass-dirt-pool", roster: ["enemy.armstrong", "enemy.cactuar", "enemy.catoblepas", "enemy.jabberwock"] },
   { id: "encounter.forgotten-continent.blairsurpass-mountain-pool", roster: ["enemy.armstrong", "enemy.catoblepas"] },
   { id: "encounter.forgotten-continent.blairsurpass-grass-pool", roster: ["enemy.armstrong"] },
   { id: "encounter.forgotten-continent.blairsurpass-forest-pool", roster: ["enemy.armstrong", "enemy.friendly-jabberwock"] },
   { id: "encounter.forgotten-continent.blairsurpass-marsh-pool", roster: ["enemy.adamantoise"] },
+  { id: "encounter.forgotten-continent.pilkiras-island-dirt-pool", roster: ["enemy.armstrong", "enemy.cactuar", "enemy.catoblepas", "enemy.jabberwock"] },
+  { id: "encounter.forgotten-continent.pilkiras-island-mountain-pool", roster: ["enemy.armstrong", "enemy.catoblepas"] },
+  { id: "encounter.forgotten-continent.pilkiras-island-forest-pool", roster: ["enemy.armstrong", "enemy.friendly-jabberwock"] },
   { id: "encounter.forgotten-continent.seaways-dirt-pool", roster: ["enemy.armstrong", "enemy.cactuar", "enemy.catoblepas", "enemy.jabberwock"] },
   { id: "encounter.forgotten-continent.seaways-sunrise-dirt-pool", roster: ["enemy.adamantoise", "enemy.armstrong", "enemy.cactuar", "enemy.catoblepas"] },
   { id: "encounter.forgotten-continent.seaways-mountain-pool", roster: ["enemy.armstrong", "enemy.catoblepas"] },
   { id: "encounter.forgotten-continent.seaways-grass-pool", roster: ["enemy.armstrong"] },
   { id: "encounter.forgotten-continent.seaways-sunrise-grass-pool", roster: ["enemy.armstrong", "enemy.friendly-jabberwock"] },
   { id: "encounter.forgotten-continent.seaways-forest-pool", roster: ["enemy.armstrong", "enemy.friendly-jabberwock"] },
+  { id: "encounter.forgotten-continent.gusty-valley-dirt-pool", roster: ["enemy.armstrong", "enemy.catoblepas"] },
+  { id: "encounter.forgotten-continent.gusty-valley-sunrise-dirt-pool", roster: ["enemy.armstrong", "enemy.cactuar", "enemy.catoblepas"] },
+  { id: "encounter.forgotten-continent.gusty-valley-mountain-pool", roster: ["enemy.armstrong", "enemy.catoblepas"] },
+  { id: "encounter.forgotten-continent.gusty-valley-grass-pool", roster: ["enemy.armstrong"] },
+  { id: "encounter.forgotten-continent.gusty-valley-forest-pool", roster: ["enemy.armstrong", "enemy.zaghnol-b"] },
 ];
 const forgottenContinentPools = forgottenContinentPoolExpectations.map(({ id }) => enemyEncounters.find((encounter) => encounter.id === id));
-if (forgottenContinentPools.some((pool, index) => {
+if (forgottenContinentPools.length !== 25 || enemyEncounters.filter((encounter) => encounter.id.startsWith("encounter.forgotten-continent.")).length !== 25 || forgottenContinentPools.some((pool, index) => {
   const expected = forgottenContinentPoolExpectations[index];
   return !pool || pool.kind !== "random-pool" || pool.chapterId !== "disc-3.forgotten-continent" ||
     !sameSortedValues(pool.formation.map((entry) => entry.enemyId), expected.roster) || pool.formation.some((entry) => entry.quantity !== null) ||
     !pool.sourceIds.includes("gamefaqs-monster-list-20490") || pool.missableIds.length !== 0 || pool.cutoffIds.length !== 0;
 })) {
-  errors.push("Forgotten Continent field pools must preserve the older terrain-specific Blairsurpass/Seaways rosters, remain repeatable, and avoid invented encounter rates.");
+  errors.push("Forgotten Continent field pools must preserve all 25 terrain-specific rosters across six named regions, remain repeatable, and avoid invented encounter rates.");
 }
 const forgottenContinentEnemyExpectations = [
   { id: "enemy.adamantoise", skill: "Earth Shake", objectiveId: "disc-3.forgotten-continent.earth-shake" },

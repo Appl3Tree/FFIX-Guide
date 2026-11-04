@@ -1031,7 +1031,7 @@ test("Soft has repeatable shop sources through the late game", () => {
     ["item-path.disc-3.on-the-high-seas.soft-alexandria-shop", "alexandria.item-shop.disc-3-4", "shop"],
   ];
 
-  assert.equal(softPaths.length, 24);
+  assert.equal(softPaths.length, 26);
   assert.ok(gameItems.find((item) => item.id === "game-item.soft")?.sourceIds.includes("gamefaqs-shops-71891"));
   for (const [pathId, shopId, method] of shops) {
     const path = softPaths.find((entry) => entry.id === pathId);
@@ -1922,7 +1922,7 @@ test("Phoenix Pinion and Gysahl Greens have source-backed acquisition and recipe
   const cavesItems = sources.find((source) => source.id === "cavesofnarshe-ff9-items");
   const cavesChocobo = sources.find((source) => source.id === "cavesofnarshe-ff9-chocobo-guide");
 
-  assert.equal(pinionPaths.length, 49);
+  assert.equal(pinionPaths.length, 50);
   assert.equal(pinionsById.get("item-path.disc-1.alexandria.phoenix-pinion-starting")?.method, "starting-inventory");
   assert.equal(fixedCleyra.length, 3);
   assert.ok(fixedCleyra.every((path) => path?.availability === "single-use"));
@@ -4743,9 +4743,18 @@ test("Burmecia/Cleyra world-map enemies have repeatable paths for all item-beari
   }
 });
 
-test("Cactuar and Adamantoise repeatable loot paths link their exact slots and documented encounter pools", () => {
-  const cactuarEncounterIds = ["encounter.outer-continent.dirt-pool", "encounter.forgotten-continent.blairsurpass-dirt-pool", "encounter.forgotten-continent.seaways-dirt-pool", "encounter.forgotten-continent.seaways-sunrise-dirt-pool", "encounter.return-to-gaia.outer-continent-world-map"];
+test("Cactuar, Adamantoise, and Catoblepas repeatable loot paths link exact slots and documented encounter pools", () => {
+  const cactuarEncounterIds = ["encounter.outer-continent.dirt-pool", "encounter.forgotten-continent.blairsurpass-dirt-pool", "encounter.forgotten-continent.pilkiras-island-dirt-pool", "encounter.forgotten-continent.seaways-dirt-pool", "encounter.forgotten-continent.seaways-sunrise-dirt-pool", "encounter.forgotten-continent.gusty-valley-sunrise-dirt-pool", "encounter.return-to-gaia.outer-continent-world-map"];
   const adamantoiseEncounterIds = ["encounter.forgotten-continent.blairsurpass-marsh-pool", "encounter.forgotten-continent.seaways-sunrise-dirt-pool", "encounter.return-to-gaia.mist-continent-world-map", "encounter.return-to-gaia.forgotten-continent-world-map"];
+  const catoblepasEncounterIds = [
+    "encounter.forgotten-continent.yuanshao-peninsula-dirt-pool", "encounter.forgotten-continent.yuanshao-peninsula-mountain-pool",
+    "encounter.forgotten-continent.hadris-basin-dirt-pool", "encounter.forgotten-continent.blairsurpass-dirt-pool",
+    "encounter.forgotten-continent.blairsurpass-mountain-pool", "encounter.forgotten-continent.pilkiras-island-dirt-pool",
+    "encounter.forgotten-continent.pilkiras-island-mountain-pool", "encounter.forgotten-continent.seaways-dirt-pool",
+    "encounter.forgotten-continent.seaways-sunrise-dirt-pool", "encounter.forgotten-continent.seaways-mountain-pool",
+    "encounter.forgotten-continent.gusty-valley-dirt-pool", "encounter.forgotten-continent.gusty-valley-sunrise-dirt-pool",
+    "encounter.forgotten-continent.gusty-valley-mountain-pool",
+  ];
   const expected = [
     ["enemy.cactuar", "steal", "common", "game-item.phoenix-down", "item-path.disc-2.outer-continent.cactuar-phoenix-down-common-steal", cactuarEncounterIds, ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "jegged-world-map-cactuar"]],
     ["enemy.cactuar", "steal", "uncommon", "game-item.tent", "item-path.disc-2.outer-continent.cactuar-tent-uncommon-steal", cactuarEncounterIds, ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "jegged-world-map-cactuar"]],
@@ -4761,9 +4770,16 @@ test("Cactuar and Adamantoise repeatable loot paths link their exact slots and d
     ["enemy.adamantoise", "drop", "common", "game-item.hi-potion", "item-path.disc-3.forgotten-continent.adamantoise-hi-potion-common-drop", adamantoiseEncounterIds, ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "rpgclassics-bestiary-a-c"]],
     ["enemy.adamantoise", "drop", "uncommon", "game-item.echo-screen", "item-path.disc-3.forgotten-continent.adamantoise-echo-screen-uncommon-drop", adamantoiseEncounterIds, ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "rpgclassics-bestiary-a-c"]],
     ["enemy.adamantoise", "drop", "rare", "game-item.ether", "item-path.disc-3.forgotten-continent.adamantoise-ether-rare-drop", adamantoiseEncounterIds, ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "rpgclassics-bestiary-a-c"]],
+    ["enemy.catoblepas", "steal", "common", "game-item.soft", "item-path.disc-3.forgotten-continent.catoblepas-soft-common-steal", catoblepasEncounterIds, ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "opatil-steal-list"]],
+    ["enemy.catoblepas", "steal", "uncommon", "game-item.hi-potion", "item-path.disc-3.forgotten-continent.catoblepas-hi-potion-uncommon-steal", catoblepasEncounterIds, ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "opatil-steal-list"]],
+    ["enemy.catoblepas", "steal", "semi-rare", "game-item.phoenix-pinion", "item-path.disc-3.forgotten-continent.catoblepas-phoenix-pinion-semi-rare-steal", catoblepasEncounterIds, ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "opatil-steal-list"]],
+    ["enemy.catoblepas", "steal", "rare", "game-item.ether", "item-path.disc-3.forgotten-continent.catoblepas-ether-rare-steal", catoblepasEncounterIds, ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "opatil-steal-list"]],
+    ["enemy.catoblepas", "drop", "common", "game-item.soft", "item-path.disc-3.forgotten-continent.catoblepas-soft-common-drop", catoblepasEncounterIds, ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490"]],
+    ["enemy.catoblepas", "drop", "uncommon", "game-item.hi-potion", "item-path.disc-3.forgotten-continent.catoblepas-hi-potion-uncommon-drop", catoblepasEncounterIds, ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490"]],
+    ["enemy.catoblepas", "drop", "rare", "game-item.hi-potion", "item-path.disc-3.forgotten-continent.catoblepas-hi-potion-rare-drop", catoblepasEncounterIds, ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490"]],
   ];
 
-  assert.equal(expected.length, 14);
+  assert.equal(expected.length, 21);
   for (const [enemyId, method, slotName, itemId, pathId, encounterIds, routeSources] of expected) {
     const enemy = enemyRecords.find((entry) => entry.id === enemyId);
     const path = itemAcquisitionPaths.find((entry) => entry.id === pathId);
@@ -4793,7 +4809,48 @@ test("Cactuar and Adamantoise repeatable loot paths link their exact slots and d
     }
     if (enemyId === "enemy.cactuar" && method === "steal") assert.match(path.conditions ?? "", /Jegged reports/);
     if (enemyId === "enemy.adamantoise" && method === "steal") assert.match(path.conditions ?? "", /No per-enemy rate is inferred/);
+    if (enemyId === "enemy.catoblepas" && method === "steal") assert.match(path.conditions ?? "", /Opa-Til reports/);
+    if (enemyId === "enemy.catoblepas" && method === "drop") assert.match(path.conditions ?? "", /generic .* drop-slot rate/);
     if (method === "drop" && slotName !== "always") assert.match(path.conditions ?? "", /conditional and not guaranteed/);
+  }
+
+  const forgottenPoolExpectations = [
+    ["encounter.forgotten-continent.yuanshao-peninsula-dirt-pool", ["enemy.armstrong", "enemy.catoblepas", "enemy.jabberwock"]],
+    ["encounter.forgotten-continent.yuanshao-peninsula-mountain-pool", ["enemy.armstrong", "enemy.catoblepas"]],
+    ["encounter.forgotten-continent.yuanshao-peninsula-grass-pool", ["enemy.armstrong"]],
+    ["encounter.forgotten-continent.yuanshao-peninsula-forest-pool", ["enemy.armstrong"]],
+    ["encounter.forgotten-continent.hadris-basin-dirt-pool", ["enemy.armstrong", "enemy.catoblepas", "enemy.jabberwock"]],
+    ["encounter.forgotten-continent.hadris-basin-grass-pool", ["enemy.armstrong"]],
+    ["encounter.forgotten-continent.blairsurpass-dirt-pool", ["enemy.armstrong", "enemy.cactuar", "enemy.catoblepas", "enemy.jabberwock"]],
+    ["encounter.forgotten-continent.blairsurpass-mountain-pool", ["enemy.armstrong", "enemy.catoblepas"]],
+    ["encounter.forgotten-continent.blairsurpass-grass-pool", ["enemy.armstrong"]],
+    ["encounter.forgotten-continent.blairsurpass-forest-pool", ["enemy.armstrong", "enemy.friendly-jabberwock"]],
+    ["encounter.forgotten-continent.blairsurpass-marsh-pool", ["enemy.adamantoise"]],
+    ["encounter.forgotten-continent.pilkiras-island-dirt-pool", ["enemy.armstrong", "enemy.cactuar", "enemy.catoblepas", "enemy.jabberwock"]],
+    ["encounter.forgotten-continent.pilkiras-island-mountain-pool", ["enemy.armstrong", "enemy.catoblepas"]],
+    ["encounter.forgotten-continent.pilkiras-island-forest-pool", ["enemy.armstrong", "enemy.friendly-jabberwock"]],
+    ["encounter.forgotten-continent.seaways-dirt-pool", ["enemy.armstrong", "enemy.cactuar", "enemy.catoblepas", "enemy.jabberwock"]],
+    ["encounter.forgotten-continent.seaways-sunrise-dirt-pool", ["enemy.adamantoise", "enemy.armstrong", "enemy.cactuar", "enemy.catoblepas"]],
+    ["encounter.forgotten-continent.seaways-mountain-pool", ["enemy.armstrong", "enemy.catoblepas"]],
+    ["encounter.forgotten-continent.seaways-grass-pool", ["enemy.armstrong"]],
+    ["encounter.forgotten-continent.seaways-sunrise-grass-pool", ["enemy.armstrong", "enemy.friendly-jabberwock"]],
+    ["encounter.forgotten-continent.seaways-forest-pool", ["enemy.armstrong", "enemy.friendly-jabberwock"]],
+    ["encounter.forgotten-continent.gusty-valley-dirt-pool", ["enemy.armstrong", "enemy.catoblepas"]],
+    ["encounter.forgotten-continent.gusty-valley-sunrise-dirt-pool", ["enemy.armstrong", "enemy.cactuar", "enemy.catoblepas"]],
+    ["encounter.forgotten-continent.gusty-valley-mountain-pool", ["enemy.armstrong", "enemy.catoblepas"]],
+    ["encounter.forgotten-continent.gusty-valley-grass-pool", ["enemy.armstrong"]],
+    ["encounter.forgotten-continent.gusty-valley-forest-pool", ["enemy.armstrong", "enemy.zaghnol-b"]],
+  ];
+  assert.equal(enemyEncounters.filter((entry) => entry.id.startsWith("encounter.forgotten-continent.")).length, 25);
+  for (const [encounterId, roster] of forgottenPoolExpectations) {
+    const encounter = enemyEncounters.find((entry) => entry.id === encounterId);
+    assert.ok(encounter, `${encounterId} exists`);
+    assert.equal(encounter.kind, "random-pool");
+    assert.equal(encounter.chapterId, "disc-3.forgotten-continent");
+    assert.deepEqual(encounter.formation.map((member) => member.enemyId).sort(), [...roster].sort());
+    assert.ok(encounter.formation.every((member) => member.quantity === null), `${encounterId} does not invent formation counts`);
+    assert.ok(encounter.sourceIds.includes("gamefaqs-monster-list-20490"));
+    for (const enemyId of roster) assert.ok(enemyRecords.find((entry) => entry.id === enemyId)?.encounterIds.includes(encounterId), `${enemyId} links ${encounterId}`);
   }
 });
 

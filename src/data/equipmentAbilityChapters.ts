@@ -698,6 +698,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-2.madain-sari",
     "disc-2.iifa-tree",
     "disc-3.the-home-front",
+    "disc-3.forgotten-continent",
     "disc-3.lost-continent",
     "disc-3.aerial-exploration",
     "disc-3.breaking-the-seal",
