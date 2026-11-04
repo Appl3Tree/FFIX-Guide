@@ -997,7 +997,7 @@ test("Soft has repeatable shop sources through the late game", () => {
     ["item-path.disc-3.on-the-high-seas.soft-alexandria-shop", "alexandria.item-shop.disc-3-4", "shop"],
   ];
 
-  assert.equal(softPaths.length, 22);
+  assert.equal(softPaths.length, 24);
   assert.ok(gameItems.find((item) => item.id === "game-item.soft")?.sourceIds.includes("gamefaqs-shops-71891"));
   for (const [pathId, shopId, method] of shops) {
     const path = softPaths.find((entry) => entry.id === pathId);
@@ -1020,6 +1020,21 @@ test("Soft has repeatable shop sources through the late game", () => {
   const atlaReturn = softPaths.find((path) => path.id === "item-path.disc-2.journey-to-cleyra.atla-mogshop.soft");
   assert.equal(atlaReturn?.method, "mogshop");
   assert.equal(atlaReturn?.availability, "limited-window");
+  const condePetie = softPaths.find((path) => path.id === "item-path.disc-2.outer-continent.conde-petie-soft-shop");
+  assert.equal(condePetie?.method, "shop");
+  assert.equal(condePetie?.shopId, "conde-petie.item-shop");
+  assert.equal(condePetie?.availability, "window-unverified");
+  assert.equal(condePetie?.cost?.amount, 100);
+  assert.ok(condePetie?.sourceIds.includes("cour89-conde-petie-shops"));
+  const cleyraShop = softPaths.find((path) => path.id === "item-path.disc-2.cleyra.soft-shop");
+  assert.equal(cleyraShop?.shopId, "cleyra.stair-maiden-nina.item-shop");
+  assert.equal(cleyraShop?.availability, "limited-window");
+  assert.equal(cleyraShop?.cost?.amount, 100);
+  const summitStation = softPaths.find((path) => path.id === "item-path.disc-2.journey-to-treno.summit-station-soft-shop");
+  assert.equal(summitStation?.shopId, "summit-station.weapon-shop");
+  assert.equal(summitStation?.availability, "limited-window");
+  assert.equal(summitStation?.cost?.amount, 100);
+  assert.ok(summitStation?.walkthroughObjectiveIds?.includes("disc-2.journey-to-treno.station-shop-stock"));
   assert.equal(softPaths.filter((path) => path.method === "chest" || path.method === "hidden-pickup").length, 2);
 });
 
@@ -1265,7 +1280,7 @@ test("Rebirth Ring records its acquisition sources and synthesis ingredients", (
   assert.ok(diamondPaths.some((path) => path.id === "item-path.disc-3.aerial-exploration.diamond-sea-at-dusk"));
   assert.ok(diamondPaths.some((path) => path.id === "item-path.disc-3.aerial-exploration.diamond-friendly-garuda"));
   assert.ok(diamondPaths.some((path) => path.id === "item-path.disc-3.portal-to-another-world.stiltzkin-diamond"));
-  assert.equal(ankletPaths.length, 6);
+  assert.equal(ankletPaths.length, 7);
   assert.ok(ankletPaths.some((path) => path.id === "item-path.disc-3.desert-palace.anklet-fire-chamber"));
   assert.ok(ankletPaths.some((path) => path.id === "item-path.disc-3.on-the-high-seas.anklet-lindblum-synthesis"));
   const hotAndColdAnklet = ankletPaths.find((path) => path.id === "item-path.disc-1.exploring-lindblum-kingdom.anklet-hot-cold");
@@ -1277,12 +1292,17 @@ test("Rebirth Ring records its acquisition sources and synthesis ingredients", (
   const ankletAuction = ankletPaths.find((path) => path.id === "item-path.disc-3.on-the-high-seas.anklet-treno-auction");
   const ankletAuctionDisc4 = ankletPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.anklet-treno-auction");
   const ankletSynthesis = ankletPaths.find((path) => path.id === "item-path.disc-3.aerial-exploration.anklet-daguerreo-synthesis");
+  const ankletTrenoSynthesis = ankletPaths.find((path) => path.id === "item-path.disc-3.card-tournament.anklet-treno-synthesis");
   const ankletRecipe = synthesisRecipes.find((entry) => entry.id === "synthesis-recipe.anklet");
   assert.equal(ankletAuction?.method, "auction");
   assert.equal(ankletAuction?.cost, undefined);
   assert.ok(ankletAuction?.conditions?.includes("no Anklet is in the inventory"));
   assert.equal(ankletAuctionDisc4?.chapterId, "disc-4.return-to-gaia");
   assert.equal(ankletSynthesis?.cost?.amount, 4000);
+  assert.equal(ankletTrenoSynthesis?.shopId, "treno.synthesis-shop.disc-3-4");
+  assert.equal(ankletTrenoSynthesis?.availability, "repeatable");
+  assert.equal(ankletTrenoSynthesis?.cost?.amount, 4000);
+  assert.ok(ankletTrenoSynthesis?.sourceIds.includes("gorillawiki-treno-shops"));
   assert.deepEqual(ankletRecipe?.ingredients, [
     { itemId: "game-item.gold-choker", quantity: 1 },
     { itemId: "game-item.peridot", quantity: 1 },
@@ -1333,8 +1353,13 @@ test("Rebirth Ring records its acquisition sources and synthesis ingredients", (
   assert.equal(chocographPeridots?.quantity, 12);
   assert.ok(alexandriaPeridot?.walkthroughObjectiveIds?.includes("disc-3.on-the-high-seas.alexandria-ruins"));
   assert.ok(startingLinenCuirass?.conditions?.includes("Freya joins the party"));
-  assert.equal(linenCuirassPaths.length, 6);
+  assert.equal(linenCuirassPaths.length, 7);
   assert.ok(linenCuirassPaths.some((path) => path.id === "item-path.disc-2.journey-to-cleyra.atla-mogshop.linen-cuirass"));
+  const summitLinenCuirass = linenCuirassPaths.find((path) => path.id === "item-path.disc-2.journey-to-treno.summit-station-linen-cuirass-shop");
+  assert.equal(summitLinenCuirass?.chapterId, "disc-2.journey-to-treno");
+  assert.equal(summitLinenCuirass?.availability, "limited-window");
+  assert.equal(summitLinenCuirass?.cost?.amount, 800);
+  assert.ok(summitLinenCuirass?.walkthroughObjectiveIds?.includes("disc-2.journey-to-treno.station-shop-stock"));
   assert.deepEqual(
     equipmentAbilityClaims
       .filter((claim) => ["game-item.anklet", "game-item.peridot", "game-item.gold-choker", "game-item.linen-cuirass"].includes(claim.itemId))
@@ -2452,11 +2477,25 @@ test("Summit Station's limited-window shop paths link to the optional stock chec
   const objectiveId = "disc-2.journey-to-treno.station-shop-stock";
   const expected = [
     ["item-path.disc-2.journey-to-treno.summit-station-air-racket-shop", "game-item.air-racket", 400, "disc-2.journey-to-treno"],
+    ["item-path.disc-2.journey-to-treno.mythril-rod-summit-station", "game-item.mythril-rod", 560, "disc-2.journey-to-treno"],
     ["item-path.disc-2.journey-to-treno.glass-armlet-summit-station-shop", "game-item.glass-armlet", 250, "disc-2.journey-to-treno"],
-    ["item-path.disc-2.journey-to-treno.headgear-summit-station-shop", "game-item.headgear", 330, "disc-2.journey-to-treno"],
+    ["item-path.disc-2.journey-to-treno.summit-station-silver-gloves-shop", "game-item.silver-gloves", 720, "disc-2.journey-to-treno"],
+    ["item-path.disc-2.journey-to-treno.summit-station-mythril-gloves-shop", "game-item.mythril-gloves", 980, "disc-2.journey-to-treno"],
     ["item-path.disc-2.journey-to-treno.steepled-hat-summit-station-shop", "game-item.steepled-hat", 260, "disc-2.journey-to-treno"],
-    ["item-path.disc-1.journey-to-burmecia.magus-hat-summit-station-shop", "game-item.magus-hat", 400, "disc-1.journey-to-burmecia"],
-    ["item-path.disc-1.journey-to-burmecia.rubber-helm-summit-station-shop", "game-item.rubber-helm", 250, "disc-1.journey-to-burmecia"],
+    ["item-path.disc-2.journey-to-treno.headgear-summit-station-shop", "game-item.headgear", 330, "disc-2.journey-to-treno"],
+    ["item-path.disc-2.journey-to-treno.magus-hat-summit-station-shop", "game-item.magus-hat", 400, "disc-2.journey-to-treno"],
+    ["item-path.disc-2.journey-to-treno.rubber-helm-summit-station-shop", "game-item.rubber-helm", 250, "disc-2.journey-to-treno"],
+    ["item-path.disc-2.journey-to-treno.summit-station-iron-helm-shop", "game-item.iron-helm", 450, "disc-2.journey-to-treno"],
+    ["item-path.disc-2.journey-to-treno.summit-station-barbut-shop", "game-item.barbut", 600, "disc-2.journey-to-treno"],
+    ["item-path.disc-2.journey-to-treno.summit-station-bronze-vest-shop", "game-item.bronze-vest", 670, "disc-2.journey-to-treno"],
+    ["item-path.disc-2.journey-to-treno.summit-station-linen-cuirass-shop", "game-item.linen-cuirass", 800, "disc-2.journey-to-treno"],
+    ["item-path.disc-2.journey-to-treno.summit-station-potion-shop", "game-item.potion", 50, "disc-2.journey-to-treno"],
+    ["item-path.disc-2.journey-to-treno.summit-station-phoenix-down-shop", "game-item.phoenix-down", 150, "disc-2.journey-to-treno"],
+    ["item-path.disc-2.journey-to-treno.summit-station-echo-screen-shop", "game-item.echo-screen", 50, "disc-2.journey-to-treno"],
+    ["item-path.disc-2.journey-to-treno.summit-station-soft-shop", "game-item.soft", 100, "disc-2.journey-to-treno"],
+    ["item-path.disc-2.journey-to-treno.summit-station-antidote-shop", "game-item.antidote", 50, "disc-2.journey-to-treno"],
+    ["item-path.disc-2.journey-to-treno.summit-station-eye-drops-shop", "game-item.eye-drops", 50, "disc-2.journey-to-treno"],
+    ["item-path.disc-2.journey-to-treno.summit-station-tent-shop", "game-item.tent", 800, "disc-2.journey-to-treno"],
   ];
   const stockObjective = objectives.find((objective) => objective.id === objectiveId);
   const stationShopStep = walkthroughChapters
@@ -2470,11 +2509,14 @@ test("Summit Station's limited-window shop paths link to the optional stock chec
   assert.ok(stockObjective?.profileIds?.includes("comprehensive"));
   assert.ok(["gamefaqs-shops-71891", "gamefaqs-journey-to-treno-71891", "cour89-air-racket"]
     .every((sourceId) => stockObjective?.sourceIds.includes(sourceId)));
+  assert.equal(expected.length, 20);
+  assert.equal(itemAcquisitionPaths.filter((path) => path.shopId === "summit-station.weapon-shop").length, 20);
   assert.ok(stationShopStep?.objectiveIds?.includes(objectiveId));
-  assert.match(stationShopStep?.text ?? "", /Air Racket \(400 Gil\), Glass Armlet \(250\), Steepled Hat \(260\), Headgear \(330\), Magus Hat \(400\), and Rubber Helm \(250\)/);
-  assert.match(stationShopStep?.detail ?? "", /closes only this seller's window/);
-  assert.match(stationShopStep?.detail ?? "", /this Summit copy counts toward that total/);
-  assert.match(stationShopStep?.detail ?? "", /one more copy is in Ipsen's Castle/);
+  assert.match(stationShopStep?.text ?? "", /Air Racket \(400 Gil\), Mythril Rod \(560\), Glass Armlet \(250\), Silver Gloves \(720\), Mythril Gloves \(980\), Steepled Hat \(260\), Headgear \(330\), Magus Hat \(400\), Rubber Helm \(250\), Iron Helm \(450\), Barbut \(600\), Bronze Vest \(670\), and Linen Cuirass \(800\); plus Potion \(50\), Phoenix Down \(150\), Echo Screen \(50\), Soft \(100\), Antidote \(50\), Eye Drops \(50\), and Tent \(800\)/);
+  assert.match(stationShopStep?.detail ?? "", /This closes the Summit seller window/);
+  assert.match(stationShopStep?.detail ?? "", /tracks later sellers separately/);
+  assert.match(stationShopStep?.detail ?? "", /count this Summit copy and buy only the shortfall/);
+  assert.match(stationShopStep?.detail ?? "", /One more copy is in Ipsen's Castle/);
   assert.match(shopsSource?.notes ?? "", /Summit stock is first-visit only/);
 
   for (const [pathId, itemId, price, chapterId] of expected) {

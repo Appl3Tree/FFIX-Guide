@@ -3414,7 +3414,7 @@ const drsliceCondePetieWeaponItemIds = new Set([
   "game-item.magician-cloak",
 ]);
 
-export const gameItems: GameItem[] = [
+export const gameItems: GameItem[] = ([
   { id: "game-item.autograph", name: "Autograph", category: "key-item", sourceIds: [...lindblumFirstVisitPickupSources, "gamefaqs-missables-71891", "gamefaqs-missables-21725"], verification: "partial" },
   { id: "game-item.coral-ring", name: "Coral Ring", category: "equipment", sourceIds: [...lindblumFirstVisitPickupSources, "gamefaqs-hunt-minigame-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-abilities-71891", "rpgclassics-synthesis", "drslice-treno-synthesis-disc2", "ffwiki-treno", "gamerguides-treno", "cour89-coral-ring", "kamigame-coral-ring", "ffexodus-synthesis", "gorillawiki-treno-shops"], verification: "partial" },
   { id: "game-item.master-hunter", name: "Master Hunter", category: "key-item", sourceIds: [...lindblumFirstVisitPickupSources, "gamefaqs-hunt-minigame-71891"], verification: "partial" },
@@ -3683,7 +3683,7 @@ export const gameItems: GameItem[] = [
   { id: "game-item.ragnarok", name: "Ragnarok", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "rpgclassics-weapons"], verification: "partial" },
   { id: "game-item.ice-lance", name: "Ice Lance", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-abilities-71891", "gamefaqs-item-locations-54996", "rpgclassics-weapons"], verification: "partial" },
   { id: "game-item.dragons-hair", name: "Dragon's Hair", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "gamefaqs-item-locations-54996", "gamefaqs-chocobo-hot-cold-71891", "jegged-chocobo-mountain-cracks", "rpgclassics-weapons"], verification: "partial" },
-].map((item) => drsliceCondePetieWeaponItemIds.has(item.id)
+] as GameItem[]).map((item) => drsliceCondePetieWeaponItemIds.has(item.id)
   ? { ...item, sourceIds: [...new Set([...item.sourceIds, "drslice-conde-petie-weapons"])] }
   : item);
 

@@ -13,6 +13,12 @@ const rosters = {
   "encounter.return-to-gaia.forgotten-continent-world-map": ["enemy.adamantoise", "enemy.armstrong", "enemy.cactuar", "enemy.dracozombie", "enemy.gigan-octopus", "enemy.gimme-cat", "enemy.grand-dragon", "enemy.hecteyes", "enemy.jabberwock", "enemy.malboro-pandemonium", "enemy.mistodon-b", "enemy.worm-hydra"],
 };
 
+test("enemy records list each source once", () => {
+  for (const enemy of enemyRecords) {
+    assert.equal(new Set(enemy.sourceIds).size, enemy.sourceIds.length, `${enemy.id} repeats a source link`);
+  }
+});
+
 test("Disc IV continent rosters match the source-listed member sets", () => {
   assert.equal(enemyCatalogCoverage.status, "partial");
 

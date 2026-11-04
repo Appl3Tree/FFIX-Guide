@@ -384,7 +384,7 @@ function chapterEnemy(record: LocalEnemyInput, chapterId: string, sourceIds: str
     versionScope: "PlayStation walkthrough data; parity with remastered releases has not been audited.",
     missableIds: [],
     cutoffIds: [],
-    sourceIds: [...sourceIds],
+    sourceIds: [...new Set(sourceIds)],
     coverage: "partial",
   };
 }

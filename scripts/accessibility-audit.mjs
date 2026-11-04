@@ -54,6 +54,7 @@ try {
 
       if (route === "walkthrough" && width === 1440) {
         const tabs = page.getByRole("tablist", { name: "Story disc" }).getByRole("tab");
+        await tabs.nth(3).waitFor({ state: "visible" });
         const tabStructure = await tabs.evaluateAll((elements) => ({
           count: elements.length,
           selectedCount: elements.filter((element) => element.getAttribute("aria-selected") === "true").length,

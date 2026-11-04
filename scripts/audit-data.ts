@@ -61,6 +61,7 @@ checkUnique("game route link", gameRouteEdges.map((edge) => `${edge.fromChapterI
 checkUnique("game route cutoff", gameRouteCutoffs.map((cutoff) => cutoff.id));
 checkUnique("story party sequence", storyPartySequences.map((sequence) => sequence.id));
 checkUnique("enemy", enemyRecords.map((enemy) => enemy.id));
+for (const enemy of enemyRecords) checkUnique(`enemy source link ${enemy.id}`, enemy.sourceIds);
 checkUnique("enemy encounter", enemyEncounters.map((encounter) => encounter.id));
 checkUnique("Ragtime Mouse question", ragtimeMouseQuestions.map((question) => question.id));
 checkUnique("Ragtime Mouse objective", ragtimeMouseQuestions.map((question) => question.objectiveId));
@@ -8153,7 +8154,7 @@ if (!condePetieShopObjective || condePetieShopObjective.verification !== "partia
   !condePetieShopWalkthrough.detail?.includes("DrSlice") ||
   !condePetieShopObjective.sourceIds.includes("drslice-conde-petie-weapons") ||
   !condePetieShopWalkthrough.detail?.includes("Cour89's compatibility header") ||
-  !condePetieShopWalkthrough.detail?.includes("RPGClassics, Xiamut, and Cour89")) {
+  !condePetieShopWalkthrough.detail?.includes("RPGClassics, Xiamut, Cour89, and DrSlice")) {
   errors.push("Conde Petie needs a partial-verification menu-check objective and walkthrough covering the 28-versus-14 source split and all three price conflicts.");
 }
 const condePetieShopConflictPhrases = [
