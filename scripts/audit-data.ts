@@ -937,6 +937,7 @@ for (const expected of confirmedAutomaticAteChecks) {
 if (activeTimeEvents.filter((event) => event.triggerMode === "automatic").length !== confirmedAutomaticAteChecks.length) {
   errors.push("Only the seven source-confirmed automatic ATEs may be marked automatic until more events are verified.");
 }
+const cardTournamentAteSourceIds = ["gamefaqs-card-tournament-71891", "jegged-treno-tournament", "gamerguides-treno-tournament"];
 const confirmedPlayerSelectedAteChecks = [
   { objectiveId: "ate.bran-bal-place-to-call-home", sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-bran-bal", "rpgclassics-bran-bal"] },
   { objectiveId: "ate.bran-bal-where-the-heart-is", sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-bran-bal", "rpgclassics-bran-bal"] },
@@ -948,6 +949,16 @@ const confirmedPlayerSelectedAteChecks = [
   { objectiveId: "ate.treno-confusion", sourceIds: ["gamefaqs-treno-71891", "jegged-treno", "gamerguides-treno"] },
   { objectiveId: "ate.treno-ambition", sourceIds: ["gamefaqs-treno-71891", "jegged-treno", "gamerguides-treno"] },
   { objectiveId: "ate.treno-meeting-place", sourceIds: ["gamefaqs-treno-71891", "jegged-treno", "gamerguides-treno"] },
+  { objectiveId: "ate.treno-eiko-talks-life", sourceIds: cardTournamentAteSourceIds },
+  { objectiveId: "ate.treno-how-he-ended-up-here", sourceIds: cardTournamentAteSourceIds },
+  { objectiveId: "ate.treno-hippos-prize", sourceIds: cardTournamentAteSourceIds },
+  { objectiveId: "ate.treno-memories-by-the-water", sourceIds: cardTournamentAteSourceIds },
+  { objectiveId: "ate.treno-city-people", sourceIds: cardTournamentAteSourceIds },
+  { objectiveId: "ate.treno-good-old-days", sourceIds: cardTournamentAteSourceIds },
+  { objectiveId: "ate.treno-lessons-of-life", sourceIds: cardTournamentAteSourceIds },
+  { objectiveId: "ate.treno-home-sweet-home", sourceIds: cardTournamentAteSourceIds },
+  { objectiveId: "ate.treno-hallucination", sourceIds: cardTournamentAteSourceIds },
+  { objectiveId: "ate.treno-premonition", sourceIds: cardTournamentAteSourceIds },
 ];
 for (const expected of confirmedPlayerSelectedAteChecks) {
   const event = activeTimeEvents.find((candidate) => candidate.objectiveId === expected.objectiveId);
@@ -956,7 +967,7 @@ for (const expected of confirmedPlayerSelectedAteChecks) {
   }
 }
 if (activeTimeEvents.filter((event) => event.triggerMode === "player-selected").length !== confirmedPlayerSelectedAteChecks.length) {
-  errors.push("Only the ten source-confirmed player-selected ATEs may be marked player-selected until more events are verified.");
+  errors.push("Only the twenty source-confirmed player-selected ATEs may be marked player-selected until more events are verified.");
 }
 const trenoUnexpectedVisitorEvent = activeTimeEvents.find((event) => event.objectiveId === "ate.treno-unexpected-visitor");
 if (trenoUnexpectedVisitorEvent?.triggerMode !== "unverified" || !trenoUnexpectedVisitorEvent.note?.includes("automatically on approaching the Auction House") || !trenoUnexpectedVisitorEvent.note?.includes("no accessed guide identifies that source")) {
