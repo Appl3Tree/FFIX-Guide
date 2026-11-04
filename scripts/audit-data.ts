@@ -10591,6 +10591,79 @@ if (
 ) {
   errors.push("Desert Palace needs its four sourced ordinary enemies and Eat teachers, a separate Valia Pira boss, and source-marked boss stat and loot disagreements.");
 }
+const ogreLootExpectations = [
+  ["steal", "common", "game-item.annoyntment", "annoyntment-common-steal"],
+  ["steal", "semi-rare", "game-item.phoenix-pinion", "phoenix-pinion-semi-rare-steal"],
+  ["steal", "rare", "game-item.ether", "ether-rare-steal"],
+  ["drop", "common", "game-item.hi-potion", "hi-potion-common-drop"],
+  ["drop", "uncommon", "game-item.phoenix-down", "phoenix-down-uncommon-drop"],
+] as const;
+const ogreLootEncounterIds = [
+  "encounter.desert-palace.random-pool",
+  "encounter.return-to-gaia.outer-continent-world-map",
+];
+const ogre = enemyRecords.find((enemy) => enemy.id === "enemy.ogre");
+const ogreLootEncounters = ogreLootEncounterIds.map((id) => enemyEncounters.find((encounter) => encounter.id === id));
+const desertPalaceOpeningSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.desert-palace")?.sections
+  .find((section) => section.id === "desert-palace-cid-and-mogshop");
+const desertPalaceOgreLootStep = desertPalaceOpeningSection?.steps.find((step) => step.id === "desert-palace-optional-ogre-loot");
+const ogreLootRequiredSourceIds = [
+  "gamefaqs-desert-palace-71891",
+  "jegged-returning-desert-palace",
+  "gamefaqs-enemy-list-71891",
+  "jegged-bestiary-ogre",
+];
+if (
+  !ogre
+  || !ogreLootEncounters.every((encounter) => encounter?.formation.some((entry) => entry.enemyId === "enemy.ogre"))
+  || ogreLootEncounterIds.some((id) => !ogre.encounterIds.includes(id))
+  || !ogre.sourceIds.includes("jegged-bestiary-ogre")
+  || !ogreLootEncounters[0]?.sourceIds.includes("gamefaqs-desert-palace-71891")
+  || !ogreLootEncounters[0]?.sourceIds.includes("jegged-returning-desert-palace")
+  || !ogreLootEncounters[1]?.sourceIds.includes("gamefaqs-enemy-list-71891")
+  || !desertPalaceOgreLootStep?.text.includes("Annoyntment (Common)")
+  || !desertPalaceOgreLootStep.text.includes("Phoenix Pinion (Semi-Rare)")
+  || !desertPalaceOgreLootStep.text.includes("Ether (Rare)")
+  || !desertPalaceOgreLootStep.text.includes("Hi-Potion (Common)")
+  || !desertPalaceOgreLootStep.text.includes("Phoenix Down (Uncommon)")
+  || !desertPalaceOgreLootStep.detail?.includes("calls Phoenix Pinion Rare and Ether Very Rare")
+  || !desertPalaceOgreLootStep.detail.includes("exact tiles or encounter rates")
+  || ogreLootRequiredSourceIds.some((sourceId) => !desertPalaceOpeningSection?.sourceIds.includes(sourceId))
+) {
+  errors.push("Ogre loot coverage must preserve its Desert Palace/Disc IV encounter scope, route sources, and source-specific rarity labels.");
+}
+for (const [method, slotName, itemId, pathSuffix] of ogreLootExpectations) {
+  const slots = method === "steal" ? ogre?.steals : ogre?.drops;
+  const lootSlot = slots?.find((entry) => entry.slot === slotName && entry.itemId === itemId);
+  const item = gameItems.find((entry) => entry.id === itemId);
+  const path = itemAcquisitionPaths.find((entry) => entry.id === "item-path.disc-3.desert-palace.ogre-" + pathSuffix);
+  const requiredProvenance = [...new Set([
+    ...(ogre?.sourceIds ?? []),
+    ...ogreLootEncounters.flatMap((encounter) => encounter?.sourceIds ?? []),
+    ...(lootSlot?.sourceIds ?? []),
+  ])];
+  if (
+    !lootSlot
+    || !path
+    || path.itemId !== itemId
+    || path.chapterId !== "disc-3.desert-palace"
+    || path.method !== method
+    || path.enemyId !== "enemy.ogre"
+    || path.enemyLootSlot !== slotName
+    || JSON.stringify(path.encounterIds) !== JSON.stringify(ogreLootEncounterIds)
+    || path.quantity !== 1
+    || path.availability !== "repeatable"
+    || path.walkthroughObjectiveIds?.length
+    || (method === "steal" && !path.conditions?.includes("attempt can fail"))
+    || (method === "drop" && (!path.conditions?.includes("normal KO victory") || !path.conditions?.includes("conditional")))
+    || !item?.sourceIds.includes("gamefaqs-enemy-list-71891")
+    || !item?.sourceIds.includes("jegged-bestiary-ogre")
+    || ogreLootRequiredSourceIds.some((sourceId) => !path.sourceIds.includes(sourceId))
+    || requiredProvenance.some((sourceId) => !path.sourceIds.includes(sourceId))
+  ) {
+    errors.push("Ogre " + method + " path " + pathSuffix + " must link its exact loot slot, both documented encounter opportunities, and complete source provenance.");
+  }
+}
 const valiaPiraPreparation = valiaPira?.preparationGuidance;
 const valiaPiraSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.desert-palace")?.sections.find((section) => section.id === "desert-palace-valia-pira-and-exit");
 const valiaPiraPreparationStep = valiaPiraSection?.steps.find((step) => step.id === "desert-palace-valia-pira-preparation");

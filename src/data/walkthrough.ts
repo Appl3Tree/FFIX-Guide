@@ -4937,7 +4937,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "desert-palace-cid-and-mogshop",
         title: "Prison cells — free the party with Cid",
         summary: "The story returns to the four characters who stayed behind. Cid's stealth and scale puzzles open the cells; the palace party then gets a chance to reset equipment and abilities.",
-        sourceIds: ["gamefaqs-desert-palace-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "jegged-desert-palace", "jegged-returning-desert-palace", "jegged-rackets", "flactem-desert-palace", "gamefaqs-story-minigames-71891"],
+        sourceIds: ["gamefaqs-desert-palace-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "jegged-desert-palace", "jegged-returning-desert-palace", "jegged-rackets", "jegged-bestiary-ogre", "gamefaqs-enemy-list-71891", "flactem-desert-palace", "gamefaqs-story-minigames-71891"],
         steps: [
           {
             id: "desert-palace-cid-hourglass-key",
@@ -4957,6 +4957,12 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             kind: "optional",
             text: "With the four Desert Palace characters active, equip your best current gear and set abilities before entering the maze. The roster is the group not sent with Zidane to Oeilvert, so adjust for the actual split rather than assuming a fixed four-person party.",
             detail: "The dungeon has Drakan, Grimlock, Ogre, and Torama encounters, and its puzzle can take time. If available, equip protection for Heat/Freeze and Sleep; consider Bird Killer for Valia Pira. Quina's LV5 Death can clear several ordinary enemies but does not work on every local target or on the boss.",
+          },
+          {
+            id: "desert-palace-optional-ogre-loot",
+            kind: "optional",
+            text: "When Ogre appears in the Desert Palace or later on the Disc IV Outer Continent, try to Steal Annoyntment (Common), Phoenix Pinion (Semi-Rare), or Ether (Rare) before winning. A normal KO can conditionally yield Hi-Potion (Common) or Phoenix Down (Uncommon).",
+            detail: "GameFAQs says Ogre appears especially in the dock area and also lists it on the Disc IV Outer Continent roster; neither source gives exact tiles or encounter rates. Jegged lists the same items but calls Phoenix Pinion Rare and Ether Very Rare, and reports its own chances. Keep those labels and rates source-specific; the two drop slots are conditional.",
           },
           {
             id: "desert-palace-mojito-letter-shop",

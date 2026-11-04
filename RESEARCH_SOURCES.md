@@ -6,7 +6,11 @@ Last updated: 2026-11-04
 
 The project records the claim, source, relevant section, version/platform, access date, verification state, and known conflict for each fact. Walkthroughs are used for scope discovery and fact checking, not copied prose. Critical deadlines and missable consequences require corroboration. Where references disagree, the conflict stays open until evidence resolves it.
 
-The implementation remains incomplete. All 44 chapters are partially authored and source-linked through Necron and the ending on Disc IV. The 540-source register and walkthrough do not establish that the game's content has been comprehensively researched.
+The implementation remains incomplete. All 44 chapters are partially authored and source-linked through Necron and the ending on Disc IV. The 542-source register and walkthrough do not establish that the game's content has been comprehensively researched.
+
+## Ogre repeatable loot crosswalk (2026-11-04)
+
+The [GameFAQs Enemy List](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/enemy-list) lists Ogre's Common Annoyntment, Semi-Rare Phoenix Pinion, and Rare Ether steals, plus Common Hi-Potion and Uncommon Phoenix Down drops. It says Ogre appears especially in the Desert Palace dock area and also lists it in the Disc IV Outer Continent roster; it does not give exact world-map tiles or encounter rates. The [Desert Palace walkthrough](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/desert-palace) and [Jegged's returning route](https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-3/33-Returning-to-Desert-Palace.html) supply the local route context. [Jegged's Ogre bestiary](https://mail.jegged.com/Games/Final-Fantasy-IX/Bestiary/Forgotten-Continent/Ogre.html) confirms the same item identities and reports 70.0%, 6.2%, and 0.4% after connected steals, plus 32.8% Hi-Potion and 12.5% Phoenix Down drops. Its Rare/Very Rare steal labels differ from GameFAQs' Semi-Rare/Rare labels, and its Hi-Potion chance differs from GameFAQs' general 96/256 Common-drop probability. Added five repeatable paths linked to the Desert Palace pool and Disc IV Outer Continent roster. The rates stay source-specific; no exact tiles, encounter frequencies, or release-specific behavior are inferred.
 
 ## Gigan Octopus and Whale Zombie repeatable loot crosswalk (2026-11-04)
 

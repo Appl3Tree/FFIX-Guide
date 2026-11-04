@@ -199,6 +199,7 @@ const friendlyYetiSources = ["gamefaqs-monster-list-20490", "gamefaqs-conde-peti
 const pualeiPlainsEncounterSources = ["gamefaqs-journey-to-iifa-tree-71891", "gamefaqs-conde-petie-mountain-path-71891", enemyListSourceId, "gamefaqs-monster-list-20490"];
 const pualeiFriendlyNymphSources = ["gamefaqs-journey-to-iifa-tree-71891", "gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters"];
 const desertPalaceEnemySources = ["gamefaqs-desert-palace-71891", "jegged-returning-desert-palace", enemyListSourceId, "gamefaqs-monster-list-20490", "gamefaqs-abilities-71891"];
+const ogreEnemySources = [...desertPalaceEnemySources, "jegged-bestiary-ogre"];
 const desertPalaceBossSources = ["gamefaqs-desert-palace-71891", "jegged-returning-desert-palace", "flactem-desert-palace", "elitegrindlab-desert-palace", "gamefaqs-monster-list-20490"];
 const valiaPiraPreparationSources = [...desertPalaceBossSources, "gamefaqs-boss-guide-31490"];
 const desertPalaceBossTableSources = ["gamefaqs-desert-palace-71891", "gamefaqs-monster-list-20490"];
@@ -2313,15 +2314,15 @@ const desertPalaceEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.desert-palace.random-pool"],
     stats: sourcedStats([["level", 29], ["HP", 3300], ["MP", 966], ["EXP", 5151], ["AP", 2], ["Gil", 1281]], [enemyListSourceId]),
     steals: [
-      sourcedLoot("common", "game-item.annoyntment", [enemyListSourceId]),
+      sourcedLoot("common", "game-item.annoyntment", [enemyListSourceId, "jegged-bestiary-ogre"]),
       sourcedLoot("uncommon", null, [enemyListSourceId], "Nothing"),
-      sourcedLoot("semi-rare", "game-item.phoenix-pinion", [enemyListSourceId]),
-      sourcedLoot("rare", "game-item.ether", [enemyListSourceId]),
+      sourcedLoot("semi-rare", "game-item.phoenix-pinion", [enemyListSourceId, "jegged-bestiary-ogre"]),
+      sourcedLoot("rare", "game-item.ether", [enemyListSourceId, "jegged-bestiary-ogre"]),
     ],
     drops: [
       sourcedLoot("always", null, [enemyListSourceId], "Nothing"),
-      sourcedLoot("common", "game-item.hi-potion", [enemyListSourceId]),
-      sourcedLoot("uncommon", "game-item.phoenix-down", [enemyListSourceId]),
+      sourcedLoot("common", "game-item.hi-potion", [enemyListSourceId, "jegged-bestiary-ogre"]),
+      sourcedLoot("uncommon", "game-item.phoenix-down", [enemyListSourceId, "jegged-bestiary-ogre"]),
       sourcedLoot("rare", null, [enemyListSourceId], "Nothing"),
     ],
     facts: [
@@ -2332,8 +2333,8 @@ const desertPalaceEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Matra Magic", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [desertPalaceBlueMagicObjectiveId] }],
     strategies: [{ title: "Eat Ogre for Matra Magic", detail: "If Quina needs Matra Magic, use Eat before defeating Ogre. It is level 29, so the palace guide's LV5 Death advice for the other level-30 enemies does not apply to Ogre.", sourceIds: desertPalaceEnemySources }],
     routeObjectiveIds: [desertPalaceBlueMagicObjectiveId],
-    notes: ["GameFAQs lists Ogre as especially common near the dock area; the encounter record does not infer a numerical rate."],
-  }, desertPalaceChapterId, desertPalaceEnemySources),
+    notes: ["GameFAQs says Ogre is encountered especially in the dock area; the encounter record does not infer a numerical rate.", "Jegged gives source-reported loot chances and calls Phoenix Pinion Rare and Ether Very Rare, while GameFAQs labels those slots Semi-Rare and Rare. Keep the published labels and rates source-specific; neither settles release-specific behavior."],
+  }, desertPalaceChapterId, ogreEnemySources),
   chapterEnemy({
     id: "enemy.torama",
     name: "Torama",

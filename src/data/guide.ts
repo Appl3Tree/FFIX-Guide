@@ -3502,6 +3502,14 @@ export const sources = [
     notes: "Independent route cross-check for Cid's two-part escape game, the party's equipment/setup, six bloodstones and their items, Mogsam's letter/save, Valia Pira, the Eiko equipment handoff, the Namingway Card pickup on the initial post-Oeilvert return, and the ladder exit to the Lost Continent. It explicitly returns the party to the world map after the ladder and says optional activities are available before Esto Gaza, pinpointing where the temporary sinkhole lock-in ends. It does not document later re-entry through the mountain hole or independently establish how long the card remains. Its local enemy list is Drakan, Grimlock, Ogre, and Torama; its Valia Pira page reports Level 36 and 12,119 HP, one below the two GameFAQs tables.",
   },
   {
+    id: "jegged-bestiary-ogre",
+    title: "Ogre — Final Fantasy IX Bestiary",
+    publisher: "Jegged",
+    url: "https://mail.jegged.com/Games/Final-Fantasy-IX/Bestiary/Forgotten-Continent/Ogre.html",
+    accessed: "2026-11-04",
+    notes: "Lists Annoyntment, Phoenix Pinion, and Ether as steals and Hi-Potion and Phoenix Down as drops, with source-reported chances of 70.0%, 6.2%, 0.4%, 32.8%, and 12.5%. The item identities match GameFAQs, but Jegged calls Phoenix Pinion Rare and Ether Very Rare where GameFAQs labels them Semi-Rare and Rare; Jegged's Hi-Potion chance also differs from GameFAQs' general Common-drop probability. Keep odds and labels source-specific, and do not infer platform/build behavior or encounter frequency from this bestiary page.",
+  },
+  {
     id: "flactem-desert-palace",
     title: "Disc III: Desert Palace",
     publisher: "Flactem Guides",

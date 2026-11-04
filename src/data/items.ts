@@ -339,6 +339,59 @@ const repeatableEnemyLootPathSources = (
   const encounterSourceIds = encounterIds.flatMap((id) => enemyEncounters.find((entry) => entry.id === id)?.sourceIds ?? []);
   return [...new Set([...routeSourceIds, ...encounterSourceIds, ...(lootSlot?.sourceIds ?? [])])];
 };
+const repeatableEnemyLootPathSourcesWithProfile = (
+  routeSourceIds: string[],
+  enemyId: string,
+  method: "steal" | "drop",
+  slotName: EnemyTableSlot,
+  encounterIds: string[],
+) => {
+  const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+  const lootSlot = (method === "steal" ? enemy?.steals : enemy?.drops)?.find((entry) => entry.slot === slotName);
+  const encounterSourceIds = encounterIds.flatMap((id) => enemyEncounters.find((entry) => entry.id === id)?.sourceIds ?? []);
+  return [...new Set([...routeSourceIds, ...(enemy?.sourceIds ?? []), ...encounterSourceIds, ...(lootSlot?.sourceIds ?? [])])];
+};
+const ogreLootEncounterIds = [
+  "encounter.desert-palace.random-pool",
+  "encounter.return-to-gaia.outer-continent-world-map",
+];
+const ogreLootSources = [
+  "gamefaqs-desert-palace-71891",
+  "jegged-returning-desert-palace",
+  "gamefaqs-enemy-list-71891",
+  "jegged-bestiary-ogre",
+];
+const ogreRepeatableLootSlots = [
+  { method: "steal", slot: "common", itemId: "game-item.annoyntment", itemName: "Annoyntment", suffix: "annoyntment-common-steal" },
+  { method: "steal", slot: "semi-rare", itemId: "game-item.phoenix-pinion", itemName: "Phoenix Pinion", suffix: "phoenix-pinion-semi-rare-steal" },
+  { method: "steal", slot: "rare", itemId: "game-item.ether", itemName: "Ether", suffix: "ether-rare-steal" },
+  { method: "drop", slot: "common", itemId: "game-item.hi-potion", itemName: "Hi-Potion", suffix: "hi-potion-common-drop" },
+  { method: "drop", slot: "uncommon", itemId: "game-item.phoenix-down", itemName: "Phoenix Down", suffix: "phoenix-down-uncommon-drop" },
+] as const;
+const ogreRepeatableLootPaths: ItemAcquisitionPath[] = ogreRepeatableLootSlots.map((entry) => ({
+  id: "item-path.disc-3.desert-palace.ogre-" + entry.suffix,
+  itemId: entry.itemId,
+  chapterId: "disc-3.desert-palace",
+  method: entry.method,
+  quantity: 1,
+  availability: "repeatable" as const,
+  conditions: entry.method === "steal"
+    ? "When Ogre appears in the repeatable Desert Palace area or on the Disc IV Outer Continent world map, attempt to Steal one " + entry.itemName + " from its " + entry.slot + " slot; the attempt can fail."
+    : "After a normal KO victory against Ogre in the repeatable Desert Palace area or on the Disc IV Outer Continent world map, its " + entry.slot + " drop slot can award one " + entry.itemName + "; this slot is conditional.",
+  notes: entry.method === "steal"
+    ? "GameFAQs supplies the slot tiers. Jegged reports 70.0% for Annoyntment, 6.2% for Phoenix Pinion, and 0.4% for Ether after a connected steal; it calls Phoenix Pinion Rare and Ether Very Rare, while GameFAQs labels them Semi-Rare and Rare. Keep the source-specific odds and labels distinct."
+    : "GameFAQs supplies the slot tiers; Jegged reports 32.8% for Hi-Potion and 12.5% for Phoenix Down. The Hi-Potion figure differs from GameFAQs' general 96/256 Common-drop probability. Keep these reported rates separate; no Ogre encounter frequency or release-specific odds are inferred.",
+  enemyId: "enemy.ogre",
+  enemyLootSlot: entry.slot,
+  encounterIds: ogreLootEncounterIds,
+  sourceIds: repeatableEnemyLootPathSourcesWithProfile(
+    ogreLootSources,
+    "enemy.ogre",
+    entry.method,
+    entry.slot,
+    ogreLootEncounterIds,
+  ),
+}));
 const crawlerLootEncounterIds = ["encounter.gargan-roo.random-pool"];
 const crawlerLootSources = ["gamefaqs-enemy-list-71891"];
 const crawlerRepeatableLootSlots = [
@@ -3831,11 +3884,11 @@ export const gameItems: GameItem[] = ([
   { id: "game-item.desert-boots", name: "Desert Boots", category: "equipment", sourceIds: [...desertBootsReferenceSources, ...burmeciaSources, "gorillawiki-treno-shops"], verification: "partial" },
   { id: "game-item.protection-bell", name: "Protection Bell", category: "key-item", sourceIds: burmeciaSources, verification: "partial" },
   { id: "game-item.moccha-coffee", name: "Moccha Coffee", category: "key-item", sourceIds: [...bohdenArchPickupSources, "rpgclassics-coffee"], verification: "partial" },
-  { id: "game-item.ether", name: "Ether", category: "consumable", sourceIds: [...bohdenArchPickupSources, ...lindblumFirstVisitPickupSources, "gamefaqs-chocobo-hot-cold-71891", "jegged-chocographs", ...evilForestPickupSources, ...daliUndergroundSources, "cavesofnarshe-dali-enemies", ...burmeciaSources, ...fossilRooSources, ...iifaTreeSources, "gamefaqs-stiltzkin-shopping-71891", "jegged-stiltzkin", ...mountGulugSources, ...tantarianSources, "gamefaqs-memoria-71891", "jegged-memoria-nova-dragon", "gamefaqs-the-final-battle-71891", "gamefaqs-monster-list-20490", "gamefaqs-enemy-list-71891", "jegged-kuja-necron-final-showdown", "gamefaqs-ice-cavern-71891", "jegged-ice-cavern", "gamefaqs-return-to-madain-sari-71891", "jegged-return-to-madain-sari", "rpgclassics-bounty-hunters", "elitegrindlab-madain-sari-eidolon-wall", "megane-kangaroo-disc4-burmecia-recovery", "gamefaqs-items-71891", "rpgclassics-synthesis"], verification: "partial" },
-  { id: "game-item.phoenix-down", name: "Phoenix Down", category: "consumable", sourceIds: [...earlyPinnacleRocksPickupSources, ...evilForestPickupSources, ...daliUndergroundSources, ...burmeciaSources, ...iifaTreeSources, ...ipsensMogshopReentrySources, "gamefaqs-items-71891", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-cleyra-71891", "jegged-cleyra", "gamerguides-cleyra", "elitegrindlab-cleyra", "gamefaqs-return-to-alexandria-71891", ...iceCavernBossDropSources, "gamefaqs-enemy-list-71891", "gamefaqs-memoria-71891", "jegged-memoria-nova-dragon", "megane-kangaroo-disc4-burmecia-recovery", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
+  { id: "game-item.ether", name: "Ether", category: "consumable", sourceIds: [...bohdenArchPickupSources, ...lindblumFirstVisitPickupSources, "gamefaqs-chocobo-hot-cold-71891", "jegged-chocographs", ...evilForestPickupSources, ...daliUndergroundSources, "cavesofnarshe-dali-enemies", ...burmeciaSources, ...fossilRooSources, ...iifaTreeSources, "gamefaqs-stiltzkin-shopping-71891", "jegged-stiltzkin", ...mountGulugSources, ...tantarianSources, "gamefaqs-memoria-71891", "jegged-memoria-nova-dragon", "gamefaqs-the-final-battle-71891", "gamefaqs-monster-list-20490", "gamefaqs-enemy-list-71891", "jegged-bestiary-ogre", "jegged-kuja-necron-final-showdown", "gamefaqs-ice-cavern-71891", "jegged-ice-cavern", "gamefaqs-return-to-madain-sari-71891", "jegged-return-to-madain-sari", "rpgclassics-bounty-hunters", "elitegrindlab-madain-sari-eidolon-wall", "megane-kangaroo-disc4-burmecia-recovery", "gamefaqs-items-71891", "rpgclassics-synthesis"], verification: "partial" },
+  { id: "game-item.phoenix-down", name: "Phoenix Down", category: "consumable", sourceIds: [...earlyPinnacleRocksPickupSources, ...evilForestPickupSources, ...daliUndergroundSources, ...burmeciaSources, ...iifaTreeSources, ...ipsensMogshopReentrySources, "gamefaqs-items-71891", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-cleyra-71891", "jegged-cleyra", "gamerguides-cleyra", "elitegrindlab-cleyra", "gamefaqs-return-to-alexandria-71891", ...iceCavernBossDropSources, "gamefaqs-enemy-list-71891", "jegged-bestiary-ogre", "gamefaqs-memoria-71891", "jegged-memoria-nova-dragon", "megane-kangaroo-disc4-burmecia-recovery", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.gysahl-greens", name: "Gysahl Greens", category: "consumable", sourceIds: gysahlGreensSources, verification: "partial" },
   { id: "game-item.dead-pepper", name: "Dead Pepper", category: "consumable", sourceIds: ["gamefaqs-items-71891", "gamefaqs-chocobo-hot-cold-71891", "rpgsite-ffix-chocobo-guide"], verification: "partial" },
-  { id: "game-item.phoenix-pinion", name: "Phoenix Pinion", category: "consumable", sourceIds: [...daliUndergroundSources, ...alexandriaSources, ...phoenixPinionSources, "gamefaqs-enemy-list-71891", "gamefaqs-memoria-71891", "jegged-memoria-nova-dragon", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-kupo-nuts-71891", "gamefaqs-stiltzkin-shopping-71891", "gamefaqs-cleyra-71891", "gamefaqs-treno-71891", "gamefaqs-outer-continent-71891", "gamefaqs-madain-sari-71891", "jegged-chocographs", "gamefaqs-items-71891", "rpgclassics-synthesis"], verification: "partial" },
+  { id: "game-item.phoenix-pinion", name: "Phoenix Pinion", category: "consumable", sourceIds: [...daliUndergroundSources, ...alexandriaSources, ...phoenixPinionSources, "gamefaqs-enemy-list-71891", "jegged-bestiary-ogre", "gamefaqs-memoria-71891", "jegged-memoria-nova-dragon", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-kupo-nuts-71891", "gamefaqs-stiltzkin-shopping-71891", "gamefaqs-cleyra-71891", "gamefaqs-treno-71891", "gamefaqs-outer-continent-71891", "gamefaqs-madain-sari-71891", "jegged-chocographs", "gamefaqs-items-71891", "rpgclassics-synthesis"], verification: "partial" },
   { id: "game-item.lapis-lazuli", name: "Lapis Lazuli", category: "equipment", sourceIds: [...alexandriaSources, "gamefaqs-items-71891", "rpgclassics-synthesis", "gamefaqs-the-aftermath-71891", "jegged-the-aftermath", "gamerguides-the-aftermath", "flactem-disc-3-lindblum"], verification: "partial" },
   { id: "game-item.aquamarine", name: "Aquamarine", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "gamefaqs-battle-iifa-tree-71891", "gamefaqs-daguerreo-71891", "gamefaqs-return-to-gaia-71891", "gamefaqs-chocobo-hot-cold-71891"], verification: "partial" },
   { id: "game-item.garnet", name: "Garnet", category: "equipment", sourceIds: ["gamefaqs-items-71891", "rpgclassics-synthesis"], verification: "partial" },
@@ -3877,7 +3930,7 @@ export const gameItems: GameItem[] = ([
   { id: "game-item.leather-wrist", name: "Leather Wrist", category: "equipment", sourceIds: [...new Set([...leatherWristReferenceSources, ...daliUndergroundSources, ...prisonCageViviStealPathSources])], verification: "partial" },
   { id: "game-item.kupo-nut", name: "Kupo Nut", category: "key-item", sourceIds: [...burmeciaSources, ...lindblumFirstVisitPickupSources, "gamefaqs-kupo-nuts-71891", "gamefaqs-moogle-faq-23306", ...mountGulugSources], verification: "partial" },
   { id: "game-item.holy-bell", name: "Holy Bell", category: "key-item", sourceIds: grottoHolyBellSources, verification: "partial" },
-  { id: "game-item.hi-potion", name: "Hi-Potion", category: "consumable", sourceIds: [...new Set([...earlyChocographTreasureSources, ...burmeciaSources, ...burmeciaArchPickupSources, ...observatoryMountainPickupSources, ...lindblumFirstVisitPickupSources, ...iifaTreeSources, ...ipsensMogshopReentrySources, "jegged-stiltzkin", ...oeilvertSources, ...iceCavernBossDropSources, "gamefaqs-enemy-list-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops"])], verification: "partial" },
+  { id: "game-item.hi-potion", name: "Hi-Potion", category: "consumable", sourceIds: [...new Set([...earlyChocographTreasureSources, ...burmeciaSources, ...burmeciaArchPickupSources, ...observatoryMountainPickupSources, ...lindblumFirstVisitPickupSources, ...iifaTreeSources, ...ipsensMogshopReentrySources, "jegged-stiltzkin", ...oeilvertSources, ...iceCavernBossDropSources, "gamefaqs-enemy-list-71891", "jegged-bestiary-ogre", "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops"])], verification: "partial" },
   { id: "game-item.shield-armor", name: "Shield Armor", category: "equipment", sourceIds: ["gamefaqs-equipment-33383", ...oeilvertSources, "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops"], verification: "partial" },
   { id: "game-item.power-vest", name: "Power Vest", category: "equipment", sourceIds: ["gamefaqs-equipment-33383", ...oeilvertSources, "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops"], verification: "partial" },
   { id: "game-item.feather-boots", name: "Feather Boots", category: "equipment", sourceIds: [...oeilvertSources, "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-on-the-high-seas-71891", "gamefaqs-treno-auction-71891", "gamefaqs-memoria-71891", "rpgclassics-memoria", "rpgclassics-synthesis", "jegged-synthesis", "gorillawiki-treno-shops"], verification: "partial" },
@@ -4031,7 +4084,7 @@ export const gameItems: GameItem[] = ([
   { id: "game-item.mages-hat", name: "Mage's Hat", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.mythril-helm", name: "Mythril Helm", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.eye-drops", name: "Eye Drops", category: "consumable", sourceIds: [...new Set([...daliUndergroundSources, ...evilForestPickupSources, ...ipsensMogshopReentrySources, "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "cavesofnarshe-ff9-disc-2-map", "gamefaqs-enemy-list-71891", "gamefaqs-ice-cavern-71891", "jegged-ice-cavern", ...plantBrainEyeDropsStealSources]), "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
-  { id: "game-item.annoyntment", name: "Annoyntment", category: "consumable", sourceIds: [...ipsensMogshopReentrySources, "gamefaqs-enemy-list-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "cavesofnarshe-ff9-disc-2-map", "gamefaqs-cleyra-71891", "jegged-cleyra", "gamerguides-cleyra", "elitegrindlab-cleyra", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
+  { id: "game-item.annoyntment", name: "Annoyntment", category: "consumable", sourceIds: [...ipsensMogshopReentrySources, "gamefaqs-enemy-list-71891", "jegged-bestiary-ogre", "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "cavesofnarshe-ff9-disc-2-map", "gamefaqs-cleyra-71891", "jegged-cleyra", "gamerguides-cleyra", "elitegrindlab-cleyra", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.headgear", name: "Headgear", category: "equipment", sourceIds: [...headgearReferenceSources, ...atlaDisc2ShopSources], verification: "partial" },
   { id: "game-item.barbut", name: "Barbut", category: "equipment", sourceIds: atlaDisc2ShopSources, verification: "partial" },
   { id: "game-item.barette", name: "Barette", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-abilities-71891", "gamefaqs-ipsens-castle-71891", "gamefaqs-chocobo-hot-cold-71891", "jegged-ipsens-castle", "jegged-add-ons", "rpgclassics-addons", "rpgclassics-synthesis", "ffexodus-synthesis", "gorillawiki-treno-shops"], verification: "partial" },
@@ -18291,6 +18344,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     encounterIds: anemoneLootEncounterIds,
     sourceIds: anemoneLootPathSources,
   },
+  ...ogreRepeatableLootPaths,
   {
     id: "item-path.disc-3.desert-palace.grimlock-ore-common-steal",
     itemId: "game-item.ore",
