@@ -934,6 +934,8 @@ const confirmedAutomaticAteChecks = [
   { objectiveId: "ate.lindblum-recovery", sourceIds: ["gamefaqs-lost-continent-71891"] },
   { objectiveId: "ate.mountain-path-nuptial-joy", sourceIds: ["gamefaqs-conde-petie-mountain-path-71891", "jegged-conde-petie-mountain-path", "gamerguides-movie-critic-guide"] },
   { objectiveId: "ate.madain-eikos-kitchen", sourceIds: ["gamefaqs-madain-sari-71891", "jegged-madain-sari", "gamerguides-madain-sari", "gamerguides-movie-critic-guide"] },
+  { objectiveId: "ate.alexandria-clowns-on-a-dark-night", sourceIds: ["gamerguides-movie-critic-guide", "steam-community-ate-guide"] },
+  { objectiveId: "ate.alexandria-friendship", sourceIds: ["gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamerguides-movie-critic-guide"] },
 ];
 for (const expected of confirmedAutomaticAteChecks) {
   const event = activeTimeEvents.find((candidate) => candidate.objectiveId === expected.objectiveId);
@@ -942,7 +944,7 @@ for (const expected of confirmedAutomaticAteChecks) {
   }
 }
 if (activeTimeEvents.filter((event) => event.triggerMode === "automatic").length !== confirmedAutomaticAteChecks.length) {
-  errors.push("Only the fourteen source-confirmed automatic ATEs may be marked automatic until more events are verified.");
+  errors.push("Only the sixteen source-confirmed automatic ATEs may be marked automatic until more events are verified.");
 }
 const cardTournamentAteSourceIds = ["gamefaqs-card-tournament-71891", "jegged-treno-tournament", "gamerguides-treno-tournament"];
 const confirmedPlayerSelectedAteChecks = [
@@ -1001,6 +1003,11 @@ const confirmedPlayerSelectedAteChecks = [
   { objectiveId: "ate.madain-vivis-feelings", sourceIds: ["gamefaqs-madain-sari-71891", "gamerguides-movie-critic-guide"] },
   { objectiveId: "ate.madain-daggers-feelings", sourceIds: ["gamefaqs-madain-sari-71891", "gamerguides-movie-critic-guide"] },
   { objectiveId: "ate.madain-eikos-kitchen-2", sourceIds: ["gamefaqs-madain-sari-71891", "gamerguides-movie-critic-guide"] },
+  { objectiveId: "ate.alexandria-its-so-big", sourceIds: ["gamefaqs-home-front-71891", "jegged-home-front", "gamerguides-movie-critic-guide", "steam-community-ate-guide"] },
+  { objectiveId: "ate.alexandria-long-time-no-see", sourceIds: ["gamefaqs-home-front-71891", "jegged-home-front", "gamerguides-movie-critic-guide", "steam-community-ate-guide"] },
+  { objectiveId: "ate.alexandria-to-fly-high", sourceIds: ["gamefaqs-home-front-71891", "jegged-home-front", "gamerguides-movie-critic-guide", "steam-community-ate-guide"] },
+  { objectiveId: "ate.alexandria-artemicion", sourceIds: ["gamefaqs-home-front-71891", "jegged-home-front", "gamerguides-movie-critic-guide", "steam-community-ate-guide"] },
+  { objectiveId: "ate.alexandria-i-forgot", sourceIds: ["gamefaqs-home-front-71891", "jegged-home-front", "gamerguides-movie-critic-guide", "steam-community-ate-guide"] },
 ];
 for (const expected of confirmedPlayerSelectedAteChecks) {
   const event = activeTimeEvents.find((candidate) => candidate.objectiveId === expected.objectiveId);
@@ -1009,7 +1016,7 @@ for (const expected of confirmedPlayerSelectedAteChecks) {
   }
 }
 if (activeTimeEvents.filter((event) => event.triggerMode === "player-selected").length !== confirmedPlayerSelectedAteChecks.length) {
-  errors.push("Only the fifty-five source-confirmed player-selected ATEs may be marked player-selected until more events are verified.");
+  errors.push("Only the sixty source-confirmed player-selected ATEs may be marked player-selected until more events are verified.");
 }
 const trenoUnexpectedVisitorEvent = activeTimeEvents.find((event) => event.objectiveId === "ate.treno-unexpected-visitor");
 if (trenoUnexpectedVisitorEvent?.triggerMode !== "unverified" || !trenoUnexpectedVisitorEvent.note?.includes("automatically on approaching the Auction House") || !trenoUnexpectedVisitorEvent.note?.includes("no accessed guide identifies that source")) {

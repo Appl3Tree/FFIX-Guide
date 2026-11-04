@@ -3872,7 +3872,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "home-front-zidane-ate-and-theater-gil",
             kind: "optional",
-            text: "When control returns to Zidane and Vivi, leave the pub to trigger I Forgot! Then visit Ruby's mini-theater and collect 2,680 Gil from the floor between the two tables.",
+            text: "When control returns to Zidane and Vivi, leave the Pub to make the I Forgot! prompt available and select it. Then visit Ruby's mini-theater and collect 2,680 Gil from the floor between the two tables.",
             detail: "This is the fifth of the six local ATEs; the fourth scene, Artemicion, belongs to Vivi's earlier phase. Do not confuse this reunion with the later Disc III return to Alexandria after the attack.",
           },
           {
