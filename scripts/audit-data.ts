@@ -13144,6 +13144,46 @@ for (const expected of pandemoniumShellDragonBLootExpectations) {
     errors.push(`Shell Dragon [B] path ${expected.id} must match its random-form loot slot, encounter, action window, and provenance.`);
   }
 }
+const pandemoniumMoverLootVariants = [
+  { slug: "left", enemyId: "enemy.mover-left" },
+  { slug: "middle", enemyId: "enemy.mover-middle" },
+  { slug: "right", enemyId: "enemy.mover-right" },
+] as const;
+const pandemoniumMoverLootExpectations = [
+  { itemId: "game-item.opal", method: "steal", slot: "common" },
+  { itemId: "game-item.vaccine", method: "steal", slot: "uncommon" },
+  { itemId: "game-item.tent", method: "steal", slot: "semi-rare" },
+  { itemId: "game-item.opal", method: "drop", slot: "always" },
+  { itemId: "game-item.phoenix-down", method: "drop", slot: "common" },
+  { itemId: "game-item.vaccine", method: "drop", slot: "uncommon" },
+  { itemId: "game-item.ether", method: "drop", slot: "rare" },
+] as const;
+const pandemoniumMoverLootPool = enemyEncounters.find((encounter) => encounter.id === "encounter.pandemonium.mover-trio");
+for (const variant of pandemoniumMoverLootVariants) {
+  const variantPaths = itemAcquisitionPaths.filter((path) => path.enemyId === variant.enemyId);
+  if (variantPaths.length !== pandemoniumMoverLootExpectations.length) {
+    errors.push(`Mover ${variant.slug} must have exactly seven repeatable paths for its item-bearing loot slots.`);
+  }
+  const enemy = enemyRecords.find((record) => record.id === variant.enemyId);
+  for (const expected of pandemoniumMoverLootExpectations) {
+    const lootTable = expected.method === "steal" ? enemy?.steals : enemy?.drops;
+    const slot = lootTable?.find((entry) => entry.slot === expected.slot);
+    const pathId = `item-path.disc-3.portal-to-another-world.mover-${variant.slug}-${expected.itemId.replace("game-item.", "")}-${expected.slot}-${expected.method}`;
+    const path = itemAcquisitionPaths.find((candidate) => candidate.id === pathId);
+    const requiredSources = new Set([...(pandemoniumMoverLootPool?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    const hasCorrectActionWindow = expected.method === "steal"
+      ? path?.conditions?.toLowerCase().includes("before defeating")
+      : path?.conditions?.includes("KO victory");
+    if (!slot || slot.itemId !== expected.itemId || !path || path.itemId !== expected.itemId || path.method !== expected.method ||
+      path.chapterId !== "disc-3.portal-to-another-world" || path.quantity !== 1 || path.availability !== "repeatable" ||
+      path.enemyId !== variant.enemyId || path.enemyLootSlot !== expected.slot ||
+      JSON.stringify(path.encounterIds) !== JSON.stringify(["encounter.pandemonium.mover-trio"]) || !hasCorrectActionWindow ||
+      !path.notes?.includes("each path remains attached to its own enemy record") ||
+      [...requiredSources].some((sourceId) => !path.sourceIds.includes(sourceId))) {
+      errors.push(`Mover ${variant.slug} path ${pathId} must match its enemy loot slot, trio pool, action window, and provenance.`);
+    }
+  }
+}
 const silverDragonRecord = enemyRecords.find((enemy) => enemy.id === "enemy.silver-dragon");
 const silverDragonPreparation = silverDragonRecord?.preparationGuidance;
 const silverDragonEncounter = enemyEncounters.find((encounter) => encounter.id === "encounter.pandemonium.silver-dragon");

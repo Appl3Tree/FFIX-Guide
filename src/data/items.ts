@@ -6147,6 +6147,52 @@ const pandemoniumShellDragonBLootPaths: ItemAcquisitionPath[] = pandemoniumShell
     pandemoniumShellDragonBLootEncounterIds,
   ),
 }));
+const pandemoniumMoverLootVariants = [
+  { slug: "left", enemyId: "enemy.mover-left", name: "Mover [Left]" },
+  { slug: "middle", enemyId: "enemy.mover-middle", name: "Mover [Middle]" },
+  { slug: "right", enemyId: "enemy.mover-right", name: "Mover [Right]" },
+] as const;
+const pandemoniumMoverLootSlots = [
+  { method: "steal", slot: "common", itemId: "game-item.opal", itemName: "Opal" },
+  { method: "steal", slot: "uncommon", itemId: "game-item.vaccine", itemName: "Vaccine" },
+  { method: "steal", slot: "semi-rare", itemId: "game-item.tent", itemName: "Tent" },
+  { method: "drop", slot: "always", itemId: "game-item.opal", itemName: "Opal" },
+  { method: "drop", slot: "common", itemId: "game-item.phoenix-down", itemName: "Phoenix Down" },
+  { method: "drop", slot: "uncommon", itemId: "game-item.vaccine", itemName: "Vaccine" },
+  { method: "drop", slot: "rare", itemId: "game-item.ether", itemName: "Ether" },
+] as const;
+const pandemoniumMoverLootEncounterIds = ["encounter.pandemonium.mover-trio"];
+const pandemoniumMoverLootSources = [
+  "gamefaqs-enemy-list-71891",
+  "gamefaqs-portal-to-another-world-71891",
+  "flactem-pandemonium",
+];
+const pandemoniumMoverLootPaths: ItemAcquisitionPath[] = pandemoniumMoverLootVariants.flatMap((variant) =>
+  pandemoniumMoverLootSlots.map((entry) => ({
+    id: `item-path.disc-3.portal-to-another-world.mover-${variant.slug}-${entry.itemId.replace("game-item.", "")}-${entry.slot}-${entry.method}`,
+    itemId: entry.itemId,
+    chapterId: "disc-3.portal-to-another-world",
+    method: entry.method,
+    quantity: 1,
+    availability: "repeatable" as const,
+    conditions: entry.method === "steal"
+      ? `Before defeating ${variant.name}, Steal one ${entry.itemName} from its ${entry.slot} slot; each attempt can fail, and no variant-specific steal rate is inferred.`
+      : entry.slot === "always"
+        ? `After a KO victory, ${variant.name}'s Always drop slot guarantees one ${entry.itemName}.`
+        : `After a KO victory, ${variant.name}'s ${entry.slot} drop slot can award one ${entry.itemName}; this is conditional, with no variant-specific drop rate inferred.`,
+    notes: "GameFAQs lists the three Mover variants with the same loot table; each path remains attached to its own enemy record and the shared Mover trio pool. Exact quantities and encounter rates are not specified.",
+    enemyId: variant.enemyId,
+    enemyLootSlot: entry.slot,
+    encounterIds: pandemoniumMoverLootEncounterIds,
+    sourceIds: repeatableEnemyLootPathSources(
+      pandemoniumMoverLootSources,
+      variant.enemyId,
+      entry.method,
+      entry.slot,
+      pandemoniumMoverLootEncounterIds,
+    ),
+  })),
+);
 const adamantoiseRepeatableLootSlots = {
   steals: [
     { slot: "common", itemId: "game-item.tent" },
@@ -8182,6 +8228,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...gunitasBasinRegularLootPaths,
   ...cactuarRepeatableLootPaths,
   ...pandemoniumShellDragonBLootPaths,
+  ...pandemoniumMoverLootPaths,
   ...adamantoiseRepeatableLootPaths,
   ...catoblepasRepeatableLootPaths,
   ...jabberwockRepeatableLootPaths,

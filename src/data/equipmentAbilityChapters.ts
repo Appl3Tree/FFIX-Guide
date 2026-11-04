@@ -933,6 +933,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
   "game-item.opal": [
     "disc-3.lost-continent",
     "disc-3.aerial-exploration",
+    "disc-3.portal-to-another-world",
     "disc-4.return-to-gaia",
     "disc-4.memoria"
   ],

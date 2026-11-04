@@ -8,6 +8,10 @@ The project records the claim, source, relevant section, version/platform, acces
 
 The implementation remains incomplete. All 44 chapters are partially authored and source-linked through Necron and the ending on Disc IV. The 540-source register and walkthrough do not establish that the game's content has been comprehensively researched.
 
+## Pandemonium Mover trio repeatable loot crosswalk (2026-11-04)
+
+The [GameFAQs Enemy List](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/enemy-list) describes three Mover variants with separate stats but the same table: Common Opal, Uncommon Vaccine, and Semi-Rare Tent steals; Always Opal, Common Phoenix Down, Uncommon Vaccine, and Rare Ether drops. The [Pandemonium walkthrough](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/portal-to-another-world) lists Mover as a repeatable area enemy. Added seven paths per variant, each linked to its specific enemy record and the shared trio encounter. The sources provide slot labels but no per-variant rates or exact encounter quantities; those remain unspecified.
+
 ## Shell Dragon [B] repeatable loot crosswalk (2026-11-04)
 
 The [GameFAQs Enemy List](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/enemy-list) gives Shell Dragon [B]'s Common Hi-Potion, Uncommon Vaccine, Semi-Rare Tent, and Rare Phoenix Pinion steals, plus Always Ore, Common Topaz, Uncommon Nothing, and Rare Ether drops. The [Pandemonium walkthrough](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/portal-to-another-world) lists the random Shell Dragon among the area's encounters and separately describes the fixed Shell Dragon story battle. Added seven paths for the item-bearing slots to the random encounter pool while retaining the fixed fight's own bestiary profile. The source supplies slot tiers but no per-enemy rates; conditional drop odds and current-release behavior remain unverified.
