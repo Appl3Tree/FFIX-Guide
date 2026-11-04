@@ -1390,6 +1390,14 @@ export const sources = [
     notes: "The compatibility header names PS4, Switch, Xbox One, Steam, iOS, and Android. Its Japanese shop tables list the same 14 weapon/armor products and eight supplies found in the shared Conde Petie tables. Cour89 lists Multina Racket for 750 Gil, Stardust Rod for 760, and Magician Cloak for 1,850. The page does not date its inventory to a disc or verify the live menu or stock separately by release/build; use it as published inventory and price evidence only, and keep the 12 newly modeled purchase paths window-unverified.",
   },
   {
+    id: "drslice-conde-petie-weapons",
+    title: "Goldpiler's Weapons Shop — Final Fantasy IX",
+    publisher: "DrSlice",
+    url: "https://www.drslice.com/games/ff9/shop/17",
+    accessed: "2026-11-03",
+    notes: "The directly accessible Goldpiler table labels its location Conde Petie (Disk 2) and lists 13 weapon/armor products. It omits Magic Armlet, which appears in the 14-product lists elsewhere; the page makes no completeness claim, so this omission does not show that Magic Armlet is absent. Its listed prices include Multina Racket (750 Gil), Stardust Rod (760), and Magician Cloak (1,850), matching some but not all other tables. The Disk 2 label dates this published table only; it does not establish later stock, live availability, or behavior on another release/build.",
+  },
+  {
     id: "gamefaqs-monster-list-20490",
     title: "Monster List — Revival_Flame",
     publisher: "GameFAQs",
@@ -5862,7 +5870,7 @@ const objectiveRecords: GameObjective[] = [
     id: "disc-2.outer-continent.conde-petie-shop-stock",
     title: "Check Conde Petie's displayed item and weapon shop stock and prices before leaving",
     category: "collection",
-    sourceIds: ["gamefaqs-shops-71891", "gamefaqs-items-71891", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565", "cour89-conde-petie-shops", "gamefaqs-outer-continent-71891", "jegged-conde-petie"],
+    sourceIds: ["gamefaqs-shops-71891", "gamefaqs-items-71891", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565", "cour89-conde-petie-shops", "drslice-conde-petie-weapons", "gamefaqs-outer-continent-71891", "jegged-conde-petie"],
     chapterIds: ["disc-2.outer-continent"],
     profileIds: ["comprehensive", "custom", "perfect"],
     verification: "partial",

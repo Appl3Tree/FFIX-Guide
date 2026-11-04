@@ -8105,6 +8105,13 @@ const condePetieNewShopItemIds = new Set([
 ]);
 const condePetieShopPathItems = new Set(condePetieShopPaths.map((path) => path.itemId));
 const condePetieShopItemSources = ["gamefaqs-shops-71891", "gamefaqs-synthesis-xiamut-38565", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "cour89-conde-petie-shops"];
+const condePetieDrSliceWeaponItemIds = new Set([
+  "game-item.poison-knuckles", "game-item.multina-racket", "game-item.stardust-rod", "game-item.flame-staff",
+  "game-item.ice-staff", "game-item.lightning-staff", "game-item.oak-staff", "game-item.mythril-fork",
+  "game-item.mythril-armlet", "game-item.lamias-tiara", "game-item.ritual-hat", "game-item.adaman-vest",
+  "game-item.magician-cloak",
+]);
+const condePetieDrSliceWeaponPaths = condePetieShopPaths.filter((path) => condePetieDrSliceWeaponItemIds.has(path.itemId));
 const condePetieShopObjective = objectives.find((objective) => objective.id === condePetieShopObjectiveId);
 const condePetieShopWalkthrough = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.outer-continent")
   ?.sections.flatMap((section) => section.steps).find((step) => step.id === "conde-petie-shopping");
@@ -8115,8 +8122,17 @@ if (condePetieShopPaths.length !== 22 || condePetieShopPathItems.size !== expect
     path.cost?.amount !== expectedCondePetieShopPrices.get(path.itemId) ||
     !path.walkthroughObjectiveIds?.includes(condePetieShopObjectiveId) ||
     !gameItems.find((item) => item.id === path.itemId)?.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
+    (condePetieDrSliceWeaponItemIds.has(path.itemId) &&
+      (!path.sourceIds.includes("drslice-conde-petie-weapons") || !gameItems.find((item) => item.id === path.itemId)?.sourceIds.includes("drslice-conde-petie-weapons"))) ||
     condePetieShopItemSources.some((sourceId) => !path.sourceIds.includes(sourceId)))) {
   errors.push(`Conde Petie must map all 14 listed equipment products and eight supplies to sourced shop and item records, keeping the twelve new routes window-unverified; found ${condePetieShopPaths.length}.`);
+}
+if (condePetieDrSliceWeaponItemIds.size !== 13 || condePetieDrSliceWeaponPaths.length !== 13 ||
+  condePetieDrSliceWeaponItemIds.has("game-item.magic-armlet") ||
+  condePetieDrSliceWeaponPaths.some((path) => path.shopId !== "conde-petie.weapon-shop" ||
+    !path.sourceIds.includes("drslice-conde-petie-weapons") ||
+    !gameItems.find((item) => item.id === path.itemId)?.sourceIds.includes("drslice-conde-petie-weapons"))) {
+  errors.push("DrSlice's Conde Petie Disc II table must link exactly its 13 listed weapon products to item and shop records, leaving its Magic Armlet omission scoped as omission-only evidence.");
 }
 const condePetieEquipmentPaths = condePetieShopPaths.filter((path) => path.shopId === "conde-petie.weapon-shop");
 const condePetieSupplyPaths = condePetieShopPaths.filter((path) => path.shopId === "conde-petie.item-shop");
@@ -8132,14 +8148,19 @@ if (!condePetieShopObjective || condePetieShopObjective.verification !== "partia
   !condePetieShopWalkthrough.detail?.includes("1,100 Gil") ||
   !condePetieShopWalkthrough.detail?.includes("700 Gil") ||
   !condePetieShopWalkthrough.detail?.includes("2,000 Gil") ||
+  !condePetieShopWalkthrough.detail?.includes("13 products") ||
+  !condePetieShopWalkthrough.detail?.includes("does not show that Magic Armlet is absent") ||
+  !condePetieShopWalkthrough.detail?.includes("DrSlice") ||
+  !condePetieShopObjective.sourceIds.includes("drslice-conde-petie-weapons") ||
   !condePetieShopWalkthrough.detail?.includes("Cour89's compatibility header") ||
   !condePetieShopWalkthrough.detail?.includes("RPGClassics, Xiamut, and Cour89")) {
   errors.push("Conde Petie needs a partial-verification menu-check objective and walkthrough covering the 28-versus-14 source split and all three price conflicts.");
 }
 const condePetieShopConflictPhrases = [
-  ["game-item.multina-racket", "Xiamut lists 700 Gil"],
+  ["game-item.multina-racket", "while Xiamut lists 700 Gil"],
   ["game-item.stardust-rod", "the Caves of Narshe Disc II map lists 1,100 Gil"],
-  ["game-item.magician-cloak", "Xiamut lists 2,000 Gil"],
+  ["game-item.stardust-rod", "and DrSlice list 760 Gil"],
+  ["game-item.magician-cloak", "while Xiamut lists 2,000 Gil"],
 ] as const;
 for (const [itemId, phrase] of condePetieShopConflictPhrases) {
   const path = condePetieShopPaths.find((entry) => entry.itemId === itemId);

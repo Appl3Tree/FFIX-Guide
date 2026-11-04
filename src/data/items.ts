@@ -3407,6 +3407,13 @@ const daguerreoRecipeSellerPaths: ItemAcquisitionPath[] = [
   },
 ];
 
+const drsliceCondePetieWeaponItemIds = new Set([
+  "game-item.poison-knuckles", "game-item.multina-racket", "game-item.stardust-rod", "game-item.flame-staff",
+  "game-item.ice-staff", "game-item.lightning-staff", "game-item.oak-staff", "game-item.mythril-fork",
+  "game-item.mythril-armlet", "game-item.lamias-tiara", "game-item.ritual-hat", "game-item.adaman-vest",
+  "game-item.magician-cloak",
+]);
+
 export const gameItems: GameItem[] = [
   { id: "game-item.autograph", name: "Autograph", category: "key-item", sourceIds: [...lindblumFirstVisitPickupSources, "gamefaqs-missables-71891", "gamefaqs-missables-21725"], verification: "partial" },
   { id: "game-item.coral-ring", name: "Coral Ring", category: "equipment", sourceIds: [...lindblumFirstVisitPickupSources, "gamefaqs-hunt-minigame-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-abilities-71891", "rpgclassics-synthesis", "drslice-treno-synthesis-disc2", "ffwiki-treno", "gamerguides-treno", "cour89-coral-ring", "kamigame-coral-ring", "ffexodus-synthesis", "gorillawiki-treno-shops"], verification: "partial" },
@@ -3676,7 +3683,9 @@ export const gameItems: GameItem[] = [
   { id: "game-item.ragnarok", name: "Ragnarok", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "rpgclassics-weapons"], verification: "partial" },
   { id: "game-item.ice-lance", name: "Ice Lance", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-abilities-71891", "gamefaqs-item-locations-54996", "rpgclassics-weapons"], verification: "partial" },
   { id: "game-item.dragons-hair", name: "Dragon's Hair", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "gamefaqs-item-locations-54996", "gamefaqs-chocobo-hot-cold-71891", "jegged-chocobo-mountain-cracks", "rpgclassics-weapons"], verification: "partial" },
-];
+].map((item) => drsliceCondePetieWeaponItemIds.has(item.id)
+  ? { ...item, sourceIds: [...new Set([...item.sourceIds, "drslice-conde-petie-weapons"])] }
+  : item);
 
 const atlaDisc2ShopProducts = [
   ["antidote", "Antidote", 50],
@@ -16598,11 +16607,11 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   const condePetiePriceNote = !isCondePetieShopPath
     ? ""
     : path.itemId === "game-item.multina-racket"
-    ? " At Conde Petie, GameFAQs Shops, RPGClassics Shops, and the Caves of Narshe Disc II map list 750 Gil, while Xiamut lists 700 Gil."
+    ? " At Conde Petie, GameFAQs Shops, RPGClassics Shops, the Caves of Narshe Disc II map, and DrSlice list 750 Gil, while Xiamut lists 700 Gil."
     : path.itemId === "game-item.stardust-rod"
-      ? " At Conde Petie, GameFAQs Shops lists 750 Gil, RPGClassics Shops, Xiamut, and Cour89 list 760 Gil, and the Caves of Narshe Disc II map lists 1,100 Gil; Caves' general rods reference lists 750 Gil."
+      ? " At Conde Petie, GameFAQs Shops lists 750 Gil; RPGClassics Shops, Xiamut, Cour89, and DrSlice list 760 Gil; and the Caves of Narshe Disc II map lists 1,100 Gil. Caves' general rods reference lists 750 Gil."
       : path.itemId === "game-item.magician-cloak"
-        ? " At Conde Petie, GameFAQs Shops, RPGClassics Shops, and the Caves of Narshe Disc II map list 1,850 Gil, while Xiamut lists 2,000 Gil."
+        ? " At Conde Petie, GameFAQs Shops, RPGClassics Shops, the Caves of Narshe Disc II map, and DrSlice list 1,850 Gil, while Xiamut lists 2,000 Gil."
         : "";
   const condePetieInventoryNote = isCondePetieWeaponShopPath
     ? " This item is among the 14 Conde Petie weapon/armor products listed by GameFAQs Shops, RPGClassics Shops, and Caves of Narshe. Xiamut's older PlayStation FAQ lists 14 additional equipment rows that those tables do not corroborate. Check displayed weapon/armor stock in the active release."
@@ -16622,6 +16631,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
       ...path.sourceIds,
       ...(isDiscIIDragonGatePath || isCondePetieShopPath ? ["gamefaqs-synthesis-xiamut-38565"] : []),
       ...(isCondePetieShopPath ? ["cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-shops-71891", "gamefaqs-items-71891", "cour89-conde-petie-shops"] : []),
+      ...(isCondePetieWeaponShopPath && drsliceCondePetieWeaponItemIds.has(path.itemId) ? ["drslice-conde-petie-weapons"] : []),
     ])],
   };
 });

@@ -6,7 +6,7 @@ Last updated: 2026-11-03
 
 The project records the claim, source, relevant section, version/platform, access date, verification state, and known conflict for each fact. Walkthroughs are used for scope discovery and fact checking, not copied prose. Critical deadlines and missable consequences require corroboration. Where references disagree, the conflict stays open until evidence resolves it.
 
-The implementation remains incomplete. All 44 chapters are partially authored and source-linked through Necron and the ending on Disc IV. The 538-source register and walkthrough do not establish that the game's content has been comprehensively researched.
+The implementation remains incomplete. All 44 chapters are partially authored and source-linked through Necron and the ending on Disc IV. The 540-source register and walkthrough do not establish that the game's content has been comprehensively researched.
 
 ## Dali equipment inventory discovery lead (2026-11-03)
 
@@ -59,7 +59,7 @@ The post-attack [Xiamut PlayStation FAQ](https://gamefaqs.gamespot.com/ps/197338
 
 The Disc II post-attack tables in [Xiamut's older PlayStation FAQ](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/38565), [GameFAQs Shops](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops), and [RPGClassics](https://shrines.rpgclassics.com/psx/ffix/shops.shtml) agree on Dagger (320 Gil), Mythril Dagger (950), Bronze Vest (670), and Mythril Vest (1,180). Added separate Disc II Dragoos paths and linked each source to its item record and equipment-ability chapter index. This is table evidence only; live stock, purchase timing, and newer-release behavior remain unverified, and these routes do not establish item-type cutoffs.
 
-## Conde Petie shop inventory and price cross-check (2026-11-02)
+## Conde Petie shop inventory and price cross-check (2026-11-03)
 
 [GameFAQs Shops](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops), [RPGClassics Shops](https://shrines.rpgclassics.com/psx/ffix/shops.shtml), and the [Caves of Narshe Disc II map](https://www.cavesofnarshe.com/ff9/map.php?disc=2) each list 14 Conde Petie weapon/armor products and eight Wendy Grocer supplies. The catalog now links all 22 product types to a Disc II shop path and an optional displayed-menu check. The new paths remain `window-unverified`; published shop tables do not verify active stock or modern-release behavior.
 
@@ -68,6 +68,8 @@ A provenance follow-through added Xiamut's FAQ to the five shared equipment item
 [Xiamut's older PlayStation FAQ](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/38565) lists 28 weapon/armor entries for Conde Petie. Its additional 14 rows are not independently corroborated by the other three shop tables and are not modeled as confirmed stock. The shared tables list Multina Racket at 750 Gil, Stardust Rod at 750 in GameFAQs Shops, 760 in RPGClassics/Xiamut, and 1,100 in the Caves Disc II map, and Magician Cloak at 1,850 Gil; Xiamut instead lists 700, 760, and 2,000 respectively. Caves of Narshe's separate [general rods reference](https://www.cavesofnarshe.com/ff9/weapons.php?type=rod) says 750 Gil for Stardust Rod. Keep the table-specific values visible and ask players to check the displayed menu.
 
 Cour89's current [Conde Petie shop page](https://cour89.com/ff9/shops/conde_petie.php) has a compatibility header naming PS4, Switch, Xbox One, Steam, iOS, and Android, and its Japanese tables list the same 14 weapon/armor products and eight supplies as the shared tables. It lists Multina Racket at 750 Gil, Stardust Rod at 760, and Magician Cloak at 1,850. The compatibility header does not date the inventory or confirm stock separately by build; this adds published-table cross-checking only, so the 12 newly modeled routes remain `window-unverified` pending displayed-menu review.
+
+[DrSlice's Goldpiler's Weapons Shop table](https://www.drslice.com/games/ff9/shop/17) directly lists 13 Conde Petie weapon/armor products and labels the table Conde Petie (Disk 2). It omits Magic Armlet, which appears in the 14-product lists above, but the page does not claim completeness; record the omission as a scope difference, not proof of absent stock. DrSlice lists Multina Racket at 750 Gil, Stardust Rod at 760, and Magician Cloak at 1,850, supporting those price rows. The table's Disk 2 label does not establish later stock, live availability, or behavior on any current release/build. The 12 newly modeled paths remain `window-unverified` until the active menu is checked.
 
 [GameFAQs Items](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/items) and [RPGClassics Armor](https://shrines.rpgclassics.com/psx/ffix/armor.shtml) list Ritual Hat for Conde Petie and agree on its purchase value and ability claims. The item record now includes its Counter, Bright Eyes, and Undead Killer claims; these remain source-derived rather than directly verified in-game.
 
