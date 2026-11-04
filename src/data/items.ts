@@ -381,6 +381,15 @@ const catoblepasLootEncounterIds = [
 ];
 const catoblepasLootSources = ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490"];
 const catoblepasStealLootSources = [...catoblepasLootSources, "opatil-steal-list"];
+const jabberwockLootEncounterIds = [
+  "encounter.forgotten-continent.yuanshao-peninsula-dirt-pool",
+  "encounter.forgotten-continent.hadris-basin-dirt-pool",
+  "encounter.forgotten-continent.blairsurpass-dirt-pool",
+  "encounter.forgotten-continent.pilkiras-island-dirt-pool",
+  "encounter.forgotten-continent.seaways-dirt-pool",
+  "encounter.return-to-gaia.forgotten-continent-world-map",
+];
+const jabberwockLootSources = ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490"];
 const grottoRegularLootSources = [
   "gamefaqs-enemy-list-71891",
   "gamefaqs-journey-to-burmecia-71891",
@@ -6189,6 +6198,51 @@ const catoblepasRepeatableLootPaths: ItemAcquisitionPath[] = [
   })),
 ];
 
+const jabberwockRepeatableLootSlots = {
+  steals: [
+    { slot: "common", itemId: "game-item.echo-screen" },
+    { slot: "uncommon", itemId: "game-item.hi-potion" },
+  ],
+  drops: [
+    { slot: "always", itemId: "game-item.potion" },
+    { slot: "common", itemId: "game-item.hi-potion", reportedRate: "96/256 (37.5%)" },
+    { slot: "uncommon", itemId: "game-item.phoenix-down", reportedRate: "32/256 (12.5%)" },
+    { slot: "rare", itemId: "game-item.echo-screen", reportedRate: "1/256 (approximately 0.39%)" },
+  ],
+} as const;
+const jabberwockRepeatableLootPaths: ItemAcquisitionPath[] = [
+  ...jabberwockRepeatableLootSlots.steals.map((entry) => ({
+    id: `item-path.disc-3.forgotten-continent.jabberwock-${entry.itemId.replace("game-item.", "")}-${entry.slot}-steal`,
+    itemId: entry.itemId,
+    chapterId: "disc-3.forgotten-continent",
+    method: "steal" as const,
+    quantity: 1,
+    availability: "repeatable" as const,
+    conditions: `Jabberwock's ${entry.slot} steal slot lists this item in the five documented Disc III Forgotten Continent dirt pools and the broad Disc IV Forgotten Continent roster. A steal can fail; GameFAQs gives no Jabberwock-specific rate, and the Disc IV source supplies no exact tile or formation.`,
+    notes: "GameFAQs lists the loot slot and both Disc III terrain and Disc IV continent roster membership. Friendly Jabberwock is a separate quest form with no combat loot table. Current-release behavior is unverified.",
+    enemyId: "enemy.jabberwock",
+    enemyLootSlot: entry.slot,
+    encounterIds: jabberwockLootEncounterIds,
+    sourceIds: repeatableEnemyLootPathSources(jabberwockLootSources, "enemy.jabberwock", "steal", entry.slot, jabberwockLootEncounterIds),
+  })),
+  ...jabberwockRepeatableLootSlots.drops.map((entry) => ({
+    id: `item-path.disc-3.forgotten-continent.jabberwock-${entry.itemId.replace("game-item.", "")}-${entry.slot}-drop`,
+    itemId: entry.itemId,
+    chapterId: "disc-3.forgotten-continent",
+    method: "drop" as const,
+    quantity: 1,
+    availability: "repeatable" as const,
+    conditions: entry.slot === "always"
+      ? "On a KO victory in a linked encounter, Jabberwock's Always drop slot yields a Potion; non-KO victories do not award drops."
+      : `On a KO victory, Jabberwock's ${entry.slot} drop slot can yield this item in a linked repeatable encounter; this drop is conditional and not guaranteed. GameFAQs reports the generic ${entry.slot} drop-slot rate as ${entry.reportedRate}.`,
+    notes: "GameFAQs says drops require a KO victory and checks conditional slots separately; more than one drop may be awarded. Rates are generic source-reported slot chances, not current-release verified behavior. The Friendly Jabberwock has no combat loot table.",
+    enemyId: "enemy.jabberwock",
+    enemyLootSlot: entry.slot,
+    encounterIds: jabberwockLootEncounterIds,
+    sourceIds: repeatableEnemyLootPathSources(jabberwockLootSources, "enemy.jabberwock", "drop", entry.slot, jabberwockLootEncounterIds),
+  })),
+];
+
 const daliUndergroundLootSlots = [
   {
     enemyId: "enemy.ghost",
@@ -8090,6 +8144,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...cactuarRepeatableLootPaths,
   ...adamantoiseRepeatableLootPaths,
   ...catoblepasRepeatableLootPaths,
+  ...jabberwockRepeatableLootPaths,
   ...daliUndergroundRegularLootPaths,
   ...lindblumKingdomLootPaths,
   ...condePetieFieldLootPaths,

@@ -7540,7 +7540,7 @@ const forgottenContinentEnemyRecords: EnemyRecord[] = [
     encounterIds: [
       "encounter.forgotten-continent.yuanshao-peninsula-dirt-pool", "encounter.forgotten-continent.hadris-basin-dirt-pool",
       "encounter.forgotten-continent.blairsurpass-dirt-pool", "encounter.forgotten-continent.pilkiras-island-dirt-pool",
-      "encounter.forgotten-continent.seaways-dirt-pool",
+      "encounter.forgotten-continent.seaways-dirt-pool", "encounter.return-to-gaia.forgotten-continent-world-map",
     ],
     stats: [
       ...crossCheckedStats([["level", 30], ["HP", 3442], ["MP", 1019], ["AP", 2], ["Gil", 1156]], [enemyListSourceId, "gamefaqs-monster-list-20490"]),
@@ -7570,7 +7570,7 @@ const forgottenContinentEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Limit Glove", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [forgottenContinentBlueMagicRecoveryObjectiveId] }],
     strategies: [{ title: "Watch its Float changes", detail: "Jabberwock can change the party's Float status; Earthquake and Aera become more or less dangerous depending on that state. Quina can learn Limit Glove with Eat when the enemy is at 1 HP.", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"] }],
     routeObjectiveIds: [forgottenContinentBlueMagicRecoveryObjectiveId],
-    notes: ["This is the hostile ordinary Jabberwock. The Friendly Jabberwock is a separate non-hostile Emerald exchange, gives 40 AP and a Moonstone, and has no combat loot table. GameFAQs' two Enemy List editions disagree on the ordinary Jabberwock's EXP: 4,675 versus 4,685."],
+    notes: ["This is the hostile ordinary Jabberwock. The Friendly Jabberwock is a separate non-hostile Emerald exchange, gives 40 AP and a Moonstone, and has no combat loot table. GameFAQs' two Enemy List editions disagree on the ordinary Jabberwock's EXP: 4,675 versus 4,685. The Disc IV Forgotten Continent roster is continent-level only; exact tiles, formations, and rates are not given."],
   }, forgottenContinentChapterId, forgottenContinentEnemySources),
   {
     id: "enemy.friendly-jabberwock",

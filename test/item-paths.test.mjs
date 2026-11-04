@@ -4743,7 +4743,7 @@ test("Burmecia/Cleyra world-map enemies have repeatable paths for all item-beari
   }
 });
 
-test("Cactuar, Adamantoise, and Catoblepas repeatable loot paths link exact slots and documented encounter pools", () => {
+test("Cactuar, Adamantoise, Catoblepas, and Jabberwock loot paths link exact slots and documented encounter pools", () => {
   const cactuarEncounterIds = ["encounter.outer-continent.dirt-pool", "encounter.forgotten-continent.blairsurpass-dirt-pool", "encounter.forgotten-continent.pilkiras-island-dirt-pool", "encounter.forgotten-continent.seaways-dirt-pool", "encounter.forgotten-continent.seaways-sunrise-dirt-pool", "encounter.forgotten-continent.gusty-valley-sunrise-dirt-pool", "encounter.return-to-gaia.outer-continent-world-map"];
   const adamantoiseEncounterIds = ["encounter.forgotten-continent.blairsurpass-marsh-pool", "encounter.forgotten-continent.seaways-sunrise-dirt-pool", "encounter.return-to-gaia.mist-continent-world-map", "encounter.return-to-gaia.forgotten-continent-world-map"];
   const catoblepasEncounterIds = [
@@ -4754,6 +4754,11 @@ test("Cactuar, Adamantoise, and Catoblepas repeatable loot paths link exact slot
     "encounter.forgotten-continent.seaways-sunrise-dirt-pool", "encounter.forgotten-continent.seaways-mountain-pool",
     "encounter.forgotten-continent.gusty-valley-dirt-pool", "encounter.forgotten-continent.gusty-valley-sunrise-dirt-pool",
     "encounter.forgotten-continent.gusty-valley-mountain-pool",
+  ];
+  const jabberwockEncounterIds = [
+    "encounter.forgotten-continent.yuanshao-peninsula-dirt-pool", "encounter.forgotten-continent.hadris-basin-dirt-pool",
+    "encounter.forgotten-continent.blairsurpass-dirt-pool", "encounter.forgotten-continent.pilkiras-island-dirt-pool",
+    "encounter.forgotten-continent.seaways-dirt-pool", "encounter.return-to-gaia.forgotten-continent-world-map",
   ];
   const expected = [
     ["enemy.cactuar", "steal", "common", "game-item.phoenix-down", "item-path.disc-2.outer-continent.cactuar-phoenix-down-common-steal", cactuarEncounterIds, ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "jegged-world-map-cactuar"]],
@@ -4777,9 +4782,15 @@ test("Cactuar, Adamantoise, and Catoblepas repeatable loot paths link exact slot
     ["enemy.catoblepas", "drop", "common", "game-item.soft", "item-path.disc-3.forgotten-continent.catoblepas-soft-common-drop", catoblepasEncounterIds, ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490"]],
     ["enemy.catoblepas", "drop", "uncommon", "game-item.hi-potion", "item-path.disc-3.forgotten-continent.catoblepas-hi-potion-uncommon-drop", catoblepasEncounterIds, ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490"]],
     ["enemy.catoblepas", "drop", "rare", "game-item.hi-potion", "item-path.disc-3.forgotten-continent.catoblepas-hi-potion-rare-drop", catoblepasEncounterIds, ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490"]],
+    ["enemy.jabberwock", "steal", "common", "game-item.echo-screen", "item-path.disc-3.forgotten-continent.jabberwock-echo-screen-common-steal", jabberwockEncounterIds, ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490"]],
+    ["enemy.jabberwock", "steal", "uncommon", "game-item.hi-potion", "item-path.disc-3.forgotten-continent.jabberwock-hi-potion-uncommon-steal", jabberwockEncounterIds, ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490"]],
+    ["enemy.jabberwock", "drop", "always", "game-item.potion", "item-path.disc-3.forgotten-continent.jabberwock-potion-always-drop", jabberwockEncounterIds, ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490"]],
+    ["enemy.jabberwock", "drop", "common", "game-item.hi-potion", "item-path.disc-3.forgotten-continent.jabberwock-hi-potion-common-drop", jabberwockEncounterIds, ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490"]],
+    ["enemy.jabberwock", "drop", "uncommon", "game-item.phoenix-down", "item-path.disc-3.forgotten-continent.jabberwock-phoenix-down-uncommon-drop", jabberwockEncounterIds, ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490"]],
+    ["enemy.jabberwock", "drop", "rare", "game-item.echo-screen", "item-path.disc-3.forgotten-continent.jabberwock-echo-screen-rare-drop", jabberwockEncounterIds, ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490"]],
   ];
 
-  assert.equal(expected.length, 21);
+  assert.equal(expected.length, 27);
   for (const [enemyId, method, slotName, itemId, pathId, encounterIds, routeSources] of expected) {
     const enemy = enemyRecords.find((entry) => entry.id === enemyId);
     const path = itemAcquisitionPaths.find((entry) => entry.id === pathId);
@@ -4842,6 +4853,9 @@ test("Cactuar, Adamantoise, and Catoblepas repeatable loot paths link exact slot
     ["encounter.forgotten-continent.gusty-valley-forest-pool", ["enemy.armstrong", "enemy.zaghnol-b"]],
   ];
   assert.equal(enemyEncounters.filter((entry) => entry.id.startsWith("encounter.forgotten-continent.")).length, 25);
+  const discIvForgottenPool = enemyEncounters.find((entry) => entry.id === "encounter.return-to-gaia.forgotten-continent-world-map");
+  assert.ok(discIvForgottenPool?.formation.some((member) => member.enemyId === "enemy.jabberwock"));
+  assert.ok(!discIvForgottenPool?.formation.some((member) => member.enemyId === "enemy.friendly-jabberwock"));
   for (const [encounterId, roster] of forgottenPoolExpectations) {
     const encounter = enemyEncounters.find((entry) => entry.id === encounterId);
     assert.ok(encounter, `${encounterId} exists`);
