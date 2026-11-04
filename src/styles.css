@@ -607,6 +607,22 @@ h1, h2, p { margin-top: 0; }
 .achievement-missable-list { color: #9a6737; }
 .achievement-missable-list summary { width: fit-content; display: flex; align-items: flex-start; gap: 4px; cursor: pointer; }
 .achievement-missable-list ul { display: grid; gap: 4px; margin: 5px 0 0; padding-left: 17px; }
+.achievement-status-checklist { border-top: 1px solid var(--hairline); padding-top: 5px; }
+.achievement-status-checklist > summary { width: fit-content; color: #50685d; cursor: pointer; font-weight: 600; }
+.achievement-status-checklist > summary:focus-visible, .achievement-status-checklist input:focus-visible { outline: 2px solid #a17f3d; outline-offset: 2px; }
+.achievement-status-instructions { margin: 6px 0 4px !important; color: #737b75; font-size: 10px; line-height: 1.45; }
+.achievement-status-group { margin-top: 8px; }
+.achievement-status-group h4 { margin: 0 0 4px; color: #59685f; font-size: 9px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.achievement-status-group ul { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.achievement-status-group li { border-top: 1px solid var(--hairline); }
+.achievement-status-group li > label { display: grid; grid-template-columns: 14px minmax(0, 1fr); align-items: start; gap: 7px; padding: 6px 2px; cursor: pointer; }
+.achievement-status-group li input { width: 14px; height: 14px; margin: 1px 0 0; accent-color: #50746b; }
+.achievement-status-group li label > span { min-width: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: 2px 6px; }
+.achievement-status-group li strong { color: #465650; font-size: 10px; font-weight: 650; }
+.achievement-status-group li small { min-width: 0; grid-column: 1 / -1; color: #737b75; font-size: 9px; line-height: 1.45; overflow-wrap: anywhere; }
+.achievement-status-group li .achievement-status-note { color: #8a683e; }
+.achievement-status-group li em { color: #805c2f; font-size: 8px; font-style: normal; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
+.achievement-status-done strong { color: #547267 !important; }
 .enemy-reference { margin: 4px 0 34px; padding-top: 18px; border-top: 1px solid var(--hairline); }
 .enemy-reference-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; }
 .enemy-reference-heading > div:first-child { min-width: 0; flex: 1 1 auto; }

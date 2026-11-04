@@ -1,5 +1,6 @@
 import { movieCriticEligibleEvents } from "./ates.ts";
 import { ragtimeMouseQuestions, ragtimeMouseFinalRewardObjectiveId } from "./ragtimeMouse.ts";
+import { aCleanBillStatusChecklist, type AchievementStatusChecklistItem } from "./statusAchievementChecklist.ts";
 
 export type SteamAchievement = {
   id: string;
@@ -11,6 +12,7 @@ export type SteamAchievement = {
   guideChapterIds?: string[];
   guideNote?: string;
   guideSourceIds?: string[];
+  guideChecklist?: AchievementStatusChecklistItem[];
 };
 
 export type PlatformAchievement = Omit<SteamAchievement, "sourceId"> & {
@@ -110,7 +112,7 @@ const steamAchievementSource = [
   { id: "let-the-bodies-hit-the-floor-iii", name: "Let the Bodies Hit the Floor III", criteria: "Defeat 10000 enemies." },
 ] as const;
 
-const steamAchievementGuideMap: Record<string, Pick<SteamAchievement, "guideObjectiveIds" | "guideChapterIds" | "guideNote" | "guideSourceIds">> = {
+const steamAchievementGuideMap: Record<string, Pick<SteamAchievement, "guideObjectiveIds" | "guideChapterIds" | "guideNote" | "guideSourceIds" | "guideChecklist">> = {
   "a-round-of-applause": { guideObjectiveIds: ["disc-1.alexandria.swordfight.applause"] },
   "getting-emotional": { guideObjectiveIds: ["disc-1.evil-forest.getting-emotional"] },
   "its-all-in-the-cards-i": { guideChapterIds: ["disc-1.alexandria", "disc-3.card-tournament"] },
@@ -328,8 +330,9 @@ const steamAchievementGuideMap: Record<string, Pick<SteamAchievement, "guideObje
   "a-clean-bill-of-health": {
     guideObjectiveIds: ["disc-1.journey-to-burmecia.vanish-blue-magic"],
     guideChapterIds: ["disc-1.journey-to-burmecia", "disc-4.final-preparations"],
-    guideNote: "Track one character across a single playthrough; every positive and negative status must reach that same character at some point, not all at once. A community tip flags Vanish as commonly missed: have Quina Eat a Hornet in Gizamaluke's Grotto, then cast Vanish on the character you are tracking. The full status-by-status checklist is still being audited; the Hornet tip is player-reported and release behavior remains unverified.",
-    guideSourceIds: ["gamefaqs-achievements-71891", "gamefaqs-abilities-71891", "gamefaqs-enemy-list-71891", "steam-community-clean-bill-health"],
+    guideNote: "For the published criterion, track one character across a single playthrough; each status must reach that character at some point, but they do not need to be active all at once. Use explicit actions instead of passive auto-status abilities and avoid Trance while collecting detrimental statuses; TrueAchievements reports these cautions, but neither has been release-verified. A user comment reports a mixed-character unlock, conflicting with the published wording, so follow the one-character rule as the safe route. The checklist includes 26 statuses named in achievement guides plus two candidate entries (Critical HP and KO) from general status references.",
+    guideSourceIds: ["gamefaqs-achievements-71891", "gamefaqs-status-effects-71891", "gamefaqs-abilities-71891", "gamefaqs-enemy-list-71891", "steam-community-clean-bill-health", "playstationtrophies-a-clean-bill-of-health", "trueachievements-a-clean-bill-of-health", "steam-pc-manual"],
+    guideChecklist: aCleanBillStatusChecklist,
   },
   "let-the-bodies-hit-the-floor-iii": {
     guideChapterIds: ["disc-4.final-preparations"],

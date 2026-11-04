@@ -97,6 +97,8 @@ export function AchievementsView({ profile, platform, onPlatformChange, onToggle
             const linkedAreas = achievementGuideAreas(achievement);
             const linkedMissables = achievementGuideMissables(achievement);
             const linkedSources = (achievement.guideSourceIds ?? []).map((sourceId) => sources.find((source) => source.id === sourceId)).filter((source): source is (typeof sources)[number] => Boolean(source));
+            const statusChecklist = achievement.guideChecklist ?? [];
+            const markedStatusCount = statusChecklist.filter((item) => profile.marks[item.id]?.complete === true).length;
             const isMovieCritic = achievement.id === "movie-critic" || ("parityId" in achievement && achievement.parityId === "movie-critic");
             const ateMarkedCount = isMovieCritic ? movieCriticEligibleEvents.filter((event) => profile.marks[event.objectiveId]?.complete === true).length : 0;
             const controlId = `${activeCatalog.id}-achievement-${achievement.id}`;
@@ -110,9 +112,29 @@ export function AchievementsView({ profile, platform, onPlatformChange, onToggle
               <span className="achievement-entry-state">{done ? "Unlocked" : "Not marked"}</span>
               {linkedAreas.length === 1 && <div className="achievement-guide-links">{chapterLink(linkedAreas[0])}</div>}
               {linkedAreas.length > 1 && <details className="achievement-guide-links"><summary>Guide sections · {linkedAreas.length}</summary><div>{linkedAreas.map(chapterLink)}</div></details>}
-              {(achievement.guideNote || linkedMissables.length > 0 || isMovieCritic) && <div className="achievement-guide-context">
+              {(achievement.guideNote || linkedMissables.length > 0 || isMovieCritic || statusChecklist.length > 0) && <div className="achievement-guide-context">
                 {isMovieCritic && <p className="achievement-ate-progress"><span><strong>ATE scenes marked:</strong> {Math.min(ateMarkedCount, movieCriticTarget)} / {movieCriticTarget}</span><button className="text-action" type="button" onClick={onOpenAteTracker}><Clapperboard size={12} aria-hidden="true" /> Open ATE Tracker</button></p>}
                 {achievement.guideNote && <p>{achievement.guideNote}{linkedSources.map((source) => <a href={source.url} target="_blank" rel="noreferrer" aria-label={`Open source: ${source.title}`} key={source.id}><ExternalLink size={11} aria-hidden="true" /></a>)}</p>}
+                {statusChecklist.length > 0 && <details className="achievement-status-checklist">
+                  <summary>Status checklist · {markedStatusCount} / {statusChecklist.length} marked</summary>
+                  <p className="achievement-status-instructions">Mark a status only after it appears on the same tracked character. The two candidate rows are listed in general status references but are omitted from the reviewed achievement-specific lists.</p>
+                  {(["beneficial", "detrimental"] as const).map((group) => {
+                    const groupItems = statusChecklist.filter((item) => item.group === group);
+                    return <section className="achievement-status-group" key={group} aria-label={`${group} status effects`}>
+                      <h4>{group === "beneficial" ? "Beneficial" : "Detrimental"} · {groupItems.length}</h4>
+                      <ul>{groupItems.map((item) => {
+                        const checked = profile.marks[item.id]?.complete === true;
+                        const controlId = `${activeCatalog.id}-status-${item.id}`;
+                        return <li className={checked ? "achievement-status-done" : ""} key={item.id}>
+                          <label htmlFor={controlId}>
+                            <input id={controlId} type="checkbox" checked={checked} onChange={() => onToggle(item.id)} />
+                            <span><strong>{item.status}</strong>{item.confidence === "candidate-status" && <em>Candidate</em>}<small>{item.method}</small>{item.note && <small className="achievement-status-note">{item.note}</small>}</span>
+                          </label>
+                        </li>;
+                      })}</ul>
+                    </section>;
+                  })}
+                </details>}
                 {linkedMissables.length === 1 && <p className="achievement-missable-note"><AlertTriangle size={12} aria-hidden="true" /><span><strong>Missable cutoff:</strong> {linkedMissables[0].deadline}</span></p>}
                 {linkedMissables.length > 1 && <details className="achievement-missable-list"><summary><AlertTriangle size={12} aria-hidden="true" /> Missable windows · {linkedMissables.length}</summary><ul>{linkedMissables.map((record) => <li key={record.id}><strong>{record.title}:</strong> {record.deadline}</li>)}</ul></details>}
               </div>}

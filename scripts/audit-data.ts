@@ -14,6 +14,7 @@ import { synthesisRecipes } from "../src/data/synthesis.ts";
 import { walkthroughChapters } from "../src/data/walkthrough.ts";
 import { enemyCatalogCoverage, enemyEncounters, enemyRecords } from "../src/data/enemies.ts";
 import { ragtimeMouseFinalRewardObjectiveId, ragtimeMouseQuestions, ragtimeQuestionSourceIds } from "../src/data/ragtimeMouse.ts";
+import { aCleanBillStatusChecklist } from "../src/data/statusAchievementChecklist.ts";
 
 const errors: string[] = [];
 const warnings: string[] = [];
@@ -3209,15 +3210,22 @@ const cleanBillVanishObjective = objectives.find((objective) => objective.id ===
 const cleanBillVanishStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-1.journey-to-burmecia")
   ?.sections.flatMap((section) => section.steps)
   .find((step) => step.id === "journey-grotto-vanish-blue-magic");
-const cleanBillAchievementSources = [
+const cleanBillObjectiveSources = [
   "gamefaqs-achievements-71891",
   "gamefaqs-abilities-71891",
   "gamefaqs-enemy-list-71891",
   "steam-community-clean-bill-health",
 ];
+const cleanBillAchievementSources = [
+  ...cleanBillObjectiveSources,
+  "gamefaqs-status-effects-71891",
+  "playstationtrophies-a-clean-bill-of-health",
+  "trueachievements-a-clean-bill-of-health",
+  "steam-pc-manual",
+];
 if (
   !cleanBillVanishObjective?.chapterIds.includes("disc-1.journey-to-burmecia") ||
-  !cleanBillAchievementSources.every((sourceId) => cleanBillVanishObjective.sourceIds.includes(sourceId)) ||
+  !cleanBillObjectiveSources.every((sourceId) => cleanBillVanishObjective.sourceIds.includes(sourceId)) ||
   !cleanBillVanishStep?.objectiveIds?.includes(cleanBillObjectiveId) ||
   !cleanBillVanishStep.text.includes("Quina") ||
   !cleanBillVanishStep.text.includes("Hornet") ||
@@ -3226,17 +3234,31 @@ if (
 ) {
   errors.push("A Clean Bill of Health must keep its source-linked Hornet/Vanish objective attached to the Gizamaluke's Grotto walkthrough step.");
 }
+const cleanBillStatusIds = aCleanBillStatusChecklist.map((item) => item.id);
+const cleanBillPositiveStatuses = aCleanBillStatusChecklist.filter((item) => item.group === "beneficial");
+const cleanBillNegativeStatuses = aCleanBillStatusChecklist.filter((item) => item.group === "detrimental");
+if (
+  cleanBillStatusIds.length !== 28 ||
+  new Set(cleanBillStatusIds).size !== cleanBillStatusIds.length ||
+  cleanBillPositiveStatuses.length !== 8 ||
+  cleanBillNegativeStatuses.length !== 20 ||
+  !["Critical HP", "KO"].every((name) => aCleanBillStatusChecklist.find((item) => item.status === name)?.confidence === "candidate-status") ||
+  aCleanBillStatusChecklist.some((item) => !item.sourceIds.length || !item.sourceIds.every((sourceId) => sourceIds.has(sourceId)))
+) {
+  errors.push("A Clean Bill of Health must preserve the 28-entry source-backed status list, its 8/20 split, candidate-status caveats, unique progress IDs, and registered provenance.");
+}
 for (const { platform, records } of achievementCatalogs) {
   const achievement = records.find((record) => record.id === "a-clean-bill-of-health");
   if (
     !achievement?.guideObjectiveIds?.includes(cleanBillObjectiveId) ||
     !achievement.guideChapterIds?.includes("disc-1.journey-to-burmecia") ||
     !achievement.guideNote?.includes("one character across a single playthrough") ||
-    !achievement.guideNote.includes("not all at once") ||
-    !achievement.guideNote.includes("cast Vanish on the character you are tracking") ||
-    !cleanBillAchievementSources.every((sourceId) => achievement.guideSourceIds?.includes(sourceId))
+    !achievement.guideNote.includes("do not need to be active all at once") ||
+    !achievement.guideNote.includes("Critical HP and KO") ||
+    !cleanBillAchievementSources.every((sourceId) => achievement.guideSourceIds?.includes(sourceId)) ||
+    JSON.stringify(achievement.guideChecklist?.map((item) => item.id)) !== JSON.stringify(cleanBillStatusIds)
   ) {
-    errors.push(`${platform} A Clean Bill of Health must link the cumulative one-character criterion to the early Vanish route and source chain.`);
+    errors.push(`${platform} A Clean Bill of Health must link the cumulative criterion to the early Vanish route, source chain, and complete status checklist.`);
   }
 }
 
