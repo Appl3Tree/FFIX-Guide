@@ -2978,8 +2978,8 @@ export const sources = [
     title: "Treno — Disc II walkthrough",
     publisher: "GameFAQs",
     url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/treno",
-    accessed: "2026-10-28",
-    notes: "Disc II first-visit route reference for the seven local ATEs, screen order, Power Belt, pickup sweep, Mogrich, Stellazzio, weapon-shop Griffin, and the Supersoft story transition. Its Air Racket alert sets five copies before proceeding, counts the Ipsen's Castle chest as the sixth copy, and explains the six-copy endgame target as three for Need plus three for synthesis. The Auction House first hosts a story scene; after the party reunites in Treno, it opens for Disc II bidding before Doctor Tot's tower. Its Gargan Roo section calls the field a strong optional grind, says Marcus's stat growth transfers to a character who has not joined while his level does not, and recommends KO'ing Dagger and Steiner to focus EXP on Marcus. This is a source-reported PlayStation glitch and has not been checked on other releases. This page does not document the later Hilda Garde III free-flight return to Treno; GameFAQs' Aerial Exploration and Jegged's Hilda Garde III route cover that Disc III stop.",
+    accessed: "2026-11-04",
+    notes: "Disc II first-visit route reference for the seven local ATEs, screen order, Power Belt, pickup sweep, Mogrich, Stellazzio, weapon-shop Griffin, and the Supersoft story transition. Its Air Racket alert sets five copies before proceeding, counts the Ipsen's Castle chest as the sixth copy, and explains the six-copy endgame target as three for Need plus three for synthesis. The Auction House first hosts a story scene; after the party reunites in Treno, it opens for Disc II bidding before Doctor Tot's tower. Its Gargan Roo section calls the field a strong optional grind, says Marcus's stat growth transfers to a character who has not joined while his level does not, and recommends KO'ing Dagger and Steiner to focus EXP on Marcus. This is a source-reported PlayStation glitch and has not been checked on other releases. This page does not document the later Hilda Garde III free-flight return to Treno; GameFAQs' Aerial Exploration and Jegged's Hilda Garde III route cover that Disc III stop. Its route explicitly instructs players to watch the first five Treno ATEs; Unexpected Visitor and Crime and Punishment have special/late handling, so their modes are not inferred here.",
   },
   {
     id: "gamefaqs-treno-79143",
@@ -3002,8 +3002,8 @@ export const sources = [
     title: "Dark City Treno — Disc II walkthrough",
     publisher: "Jegged",
     url: "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-2/12-Treno.html",
-    accessed: "2026-10-24",
-    notes: "Independent ATE route and item sweep; covers Power Belt capture, fountain Gemini, slum Yeti Card and Taurus, Mogrich, shop and synthesis stock, Griffin challenge reward, Mythril Dagger, Supersoft, and final Crime and Punishment ATE. Its route has Steiner descend the newly opened Gargan Roo ladder, climb back up, and leave Doctor Tot's Tower for the final ATE before descending to continue. For the Griffin it recommends Steiner with Blood Sword, Gold Choker, and Bird Killer; it says the setup can win in two or three hits even at lower levels and does not set a party-level requirement.",
+    accessed: "2026-11-04",
+    notes: "Independent ATE route and item sweep; covers Power Belt capture, fountain Gemini, slum Yeti Card and Taurus, Mogrich, shop and synthesis stock, Griffin challenge reward, Mythril Dagger, Supersoft, and final Crime and Punishment ATE. Its route has Steiner descend the newly opened Gargan Roo ladder, climb back up, and leave Doctor Tot's Tower for the final ATE before descending to continue. For the Griffin it recommends Steiner with Blood Sword, Gold Choker, and Bird Killer; it says the setup can win in two or three hits even at lower levels and does not set a party-level requirement. Its route calls the first five Treno events ATEs to activate/view and directs players to watch them; it separately says Crime and Punishment appears after exiting the tower.",
   },
   {
     id: "jegged-returning-treno-disc-3",
@@ -3018,8 +3018,8 @@ export const sources = [
     title: "Dark City Treno — Disc II walkthrough",
     publisher: "Gamer Guides",
     url: "https://www.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-2/dark-city-treno",
-    accessed: "2026-10-28",
-    notes: "Cross-check for the exact safe first-six ATE route: Tradition, Pursuit, Confusion, Ambition, Meeting Place, Unexpected Visitor. The guide warns that the Four-Armed Man can escape if not intercepted and directs players to leave Doctor Tot's Tower after the hatch opens for Crime and Punishment before taking the Gargan Roo hole. Its Disc II Treno walkthrough identifies Coral Ring as a new Synthesis Shop item made from Lightning Staff + Rod; it notes Rod is not sold in Treno.",
+    accessed: "2026-11-04",
+    notes: "Cross-check for the exact safe first-six ATE route: Tradition, Pursuit, Confusion, Ambition, Meeting Place, Unexpected Visitor. The guide warns that the Four-Armed Man can escape if not intercepted and directs players to leave Doctor Tot's Tower after the hatch opens for Crime and Punishment before taking the Gargan Roo hole. Its Disc II Treno walkthrough identifies Coral Ring as a new Synthesis Shop item made from Lightning Staff + Rod; it notes Rod is not sold in Treno. It directs players to view/watch the five early Treno ATEs in sequence; the later Unexpected Visitor and Crime and Punishment modes are kept separate pending clearer trigger evidence.",
   },
   {
     id: "elitegrindlab-treno",

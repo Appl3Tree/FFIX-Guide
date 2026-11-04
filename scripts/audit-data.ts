@@ -943,6 +943,11 @@ const confirmedPlayerSelectedAteChecks = [
   { objectiveId: "ate.bran-bal-came-into-this-world", sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-bran-bal", "rpgclassics-bran-bal"] },
   { objectiveId: "ate.bran-bal-the-truth", sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-bran-bal", "rpgclassics-bran-bal"] },
   { objectiveId: "ate.pandemonium-the-lift", sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium"] },
+  { objectiveId: "ate.treno-tradition", sourceIds: ["gamefaqs-treno-71891", "jegged-treno", "gamerguides-treno"] },
+  { objectiveId: "ate.treno-pursuit", sourceIds: ["gamefaqs-treno-71891", "jegged-treno", "gamerguides-treno"] },
+  { objectiveId: "ate.treno-confusion", sourceIds: ["gamefaqs-treno-71891", "jegged-treno", "gamerguides-treno"] },
+  { objectiveId: "ate.treno-ambition", sourceIds: ["gamefaqs-treno-71891", "jegged-treno", "gamerguides-treno"] },
+  { objectiveId: "ate.treno-meeting-place", sourceIds: ["gamefaqs-treno-71891", "jegged-treno", "gamerguides-treno"] },
 ];
 for (const expected of confirmedPlayerSelectedAteChecks) {
   const event = activeTimeEvents.find((candidate) => candidate.objectiveId === expected.objectiveId);
@@ -951,7 +956,7 @@ for (const expected of confirmedPlayerSelectedAteChecks) {
   }
 }
 if (activeTimeEvents.filter((event) => event.triggerMode === "player-selected").length !== confirmedPlayerSelectedAteChecks.length) {
-  errors.push("Only the five source-confirmed player-selected ATEs may be marked player-selected until more events are verified.");
+  errors.push("Only the ten source-confirmed player-selected ATEs may be marked player-selected until more events are verified.");
 }
 const trenoUnexpectedVisitorEvent = activeTimeEvents.find((event) => event.objectiveId === "ate.treno-unexpected-visitor");
 if (trenoUnexpectedVisitorEvent?.triggerMode !== "unverified" || !trenoUnexpectedVisitorEvent.note?.includes("automatically on approaching the Auction House") || !trenoUnexpectedVisitorEvent.note?.includes("no accessed guide identifies that source")) {
