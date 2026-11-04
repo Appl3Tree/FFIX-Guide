@@ -3487,7 +3487,7 @@ if (!iifaTreePreparation || iifaTreePreparation.suggestedLevelRange !== undefine
   !iifaTreePreparation.setupAdvice.includes("Dagger leaves during the sequence") ||
   !iifaTreePreparation.setupAdvice.includes("Insomniac") ||
   !iifaTreePreparation.setupAdvice.includes("Angel's Snack") ||
-  !["gamefaqs-battle-iifa-tree-71891", "gamefaqs-wrapping-up-disc-2-79143", "jegged-iifa-tree-revisited", "elitegrindlab-iifa-tree-revisited"].every((sourceId) => iifaTreePreparation.sourceIds.includes(sourceId))) {
+  !["gamefaqs-battle-iifa-tree-71891", "gamefaqs-wrapping-up-disc-2-79143", "jegged-iifa-tree-revisited", "gamerguides-iifa-tree-2", "elitegrindlab-iifa-tree-revisited"].every((sourceId) => iifaTreePreparation.sourceIds.includes(sourceId) && iifaTreePreparationSection?.sourceIds.includes(sourceId))) {
   errors.push("The Iifa Tree return checkpoint must preserve its source-backed party/status guidance, uncertain Mistodon repeat behavior, and separate Excalibur II plan.");
 }
 
@@ -10336,6 +10336,7 @@ if (
 }
 if (
   battleIifaMistodon?.name !== "Mistodon [A] (Disc II)" ||
+  battleIifaMistodon.preparationGuidance !== iifaTreePreparation ||
   !battleIifaMistodon.stats.some((claim) => claim.field === "HP" && claim.value === 1473 && claim.verification === "cross-checked") ||
   !battleIifaMistodon.stats.some((claim) => claim.field === "level" && claim.value === 19 && claim.verification === "cross-checked") ||
   !battleIifaMistodon.steals.some((slot) => slot.slot === "common" && slot.itemId === "game-item.ore") ||

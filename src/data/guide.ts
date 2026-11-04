@@ -3258,7 +3258,7 @@ export const sources = [
     title: "Battle of the Iifa Tree — Disc II walkthrough",
     publisher: "GameFAQs",
     url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/battle-of-the-iifa-tree",
-    accessed: "2026-10-24",
+    accessed: "2026-11-04",
     notes: "Original PlayStation route for the second Iifa Tree visit, party selection, Mistodon battles, Insomniac preparation, Mocchi's Stiltzkin letter, Aquamarine, and the Disc III transition. Its area roster names Dracozombie, Mistodon, Stroper, and Zombie. It reports that Mistodons continue to appear after leaving at the top of the root and returning; this may describe random downhill encounters rather than refighting the fixed pair/solo story battles, which EliteGrindLab says cannot be farmed.",
   },
   {
@@ -3274,7 +3274,7 @@ export const sources = [
     title: "Iifa Tree (Revisited) — Disc II walkthrough",
     publisher: "Jegged",
     url: "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-2/25-Iifa-Tree.html",
-    accessed: "2026-10-24",
+    accessed: "2026-11-04",
     notes: "Independent route cross-check for the later party selection, Dagger's departure, Mistodon waves and steal/drop table, Mocchi's letter, Aquamarine, and Disc II ending. It reports a solo Mistodon after Dagger leaves; the exact battle count is not repeated as a requirement. Its drop table labels Peridot Uncommon (37.5%) and Very Rare (0.4%) and Ether Rare (12.5%), differing from GameFAQs' Enemy List slot labels; preserve those tiers and rates as source-specific.",
   },
   {
@@ -3282,7 +3282,7 @@ export const sources = [
     title: "Iifa Tree (2) — Disc II walkthrough",
     publisher: "Gamer Guides",
     url: "https://www.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-2/iifa-tree-2",
-    accessed: "2026-10-23",
+    accessed: "2026-11-04",
     notes: "Independent route cross-check for Mountain Path access, party prompts, the scripted two-Mistodon fight, Mocchi's save/Mognet stop, additional Mistodon battles, and the Aquamarine at the end of Disc II.",
   },
   {
@@ -3354,7 +3354,7 @@ export const sources = [
     title: "The Iifa Tree, Revisited — route and source audit",
     publisher: "EliteGrindLab",
     url: "https://elitegrindlab.com/ff9/walkthrough/iifa-tree-revisited/",
-    accessed: "2026-10-23",
+    accessed: "2026-11-04",
     notes: "Completionist audit of the second visit's one fixed item, letter sequence, scripted undead waves, Dagger's forced party removal, and Disc II boundary. It says the scripted story waves cannot be refought or farmed. GameFAQs separately reports random downhill Mistodon encounters and re-entry spawns; whether those use the same loot table remains open.",
   },
   {

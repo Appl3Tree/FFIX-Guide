@@ -3,7 +3,7 @@ import {
   disc3MistContinentFormationSpecs,
   disc4MistContinentFormationSpecs,
 } from "./mist-continent-formations.ts";
-import { cargoShipBlackWaltz3PreparationGuidance, necronPreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance } from "./preparationGuidance.ts";
+import { battleIifaTreePreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, necronPreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance } from "./preparationGuidance.ts";
 
 export type EnemyStatField = "level" | "HP" | "MP" | "EXP" | "AP" | "Gil";
 export type EnemyTableSlot = "always" | "common" | "uncommon" | "semi-rare" | "rare";
@@ -4614,6 +4614,7 @@ const battleIifaTreeEnemyRecords: EnemyRecord[] = [
       ],
       blueMagic: [{ name: "Angel's Snack", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [battleIifaTreeAngelSnackObjectiveId] }],
       strategies: [{ title: "Prepare for Sleep and exploit its undead nature", detail: "Mist can put the party to Sleep, so equip Insomniac where available. Life or Phoenix Down defeats Mistodon quickly; use those only after any desired Hi-Potion/Ore steals or Quina's Angel's Snack Eat attempt. Conditional Peridot/Ether drops require a normal KO victory, so do not use an undead-kill shortcut if pursuing those drop slots.", sourceIds: battleIifaTreeEnemySources }],
+      preparationGuidance: battleIifaTreePreparationGuidance,
       routeObjectiveIds: [battleIifaTreeMistodonStealsObjectiveId, battleIifaTreeAngelSnackObjectiveId],
       notes: ["GameFAQs and Jegged agree on the Disc II variant's level and HP. GameFAQs distinguishes this level-19 Mistodon [A] from the stronger Disc IV Mistodon [B]. For drops, GameFAQs assigns Peridot to the Common and Rare slots and Ether to Uncommon; Jegged reports those same item identities at Uncommon Peridot, Rare Ether, and Very Rare Peridot, with differing source-reported rates. Preserve the slot labels and rates by source; none is release-verified. The fixed pair and solo fight are separate from the later random downhill encounters reported by GameFAQs; whether that pool repeats the same loot table after leaving and re-entering remains disputed, so the linked cutoff is not a conclusive permanent-loss claim."],
     }, battleIifaTreeChapterId, battleIifaTreeEnemySources),

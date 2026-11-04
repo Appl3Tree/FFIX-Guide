@@ -34,3 +34,12 @@ export const scarletHairPreparationGuidance: ChapterPreparationGuidance = {
   confidence: "disputed",
   sourceIds: ["gamefaqs-return-to-madain-sari-71891", "jegged-return-to-madain-sari", "gamerguides-revisiting-madain-sari", "rpgclassics-bounty-hunters", "elitegrindlab-madain-sari-eidolon-wall"],
 };
+
+export const battleIifaTreePreparationGuidance: ChapterPreparationGuidance = {
+  levelRationale: "The reviewed return-route guides give no numeric party-level target. Mistodon's Level 19 is an enemy stat, not a recommendation for the party.",
+  difficultyAssessment: "The sources give no shared difficulty rating; they emphasize Sleep prevention and Mistodon's undead weakness. Their reports differ on the number and repeatability of the downhill fights, so the full sequence remains only partially established.",
+  optionalGrinding: "No mandatory standard-route grind is documented. GameFAQs suggests leaving the upper root and returning to find more Mistodons, but EliteGrindLab says the scripted story waves cannot be refought or farmed; the Excalibur II route describes a separate downhill random-encounter pool. Direct repeatability is unverified, so do not depend on that loop. Follow the separate PlayStation Excalibur II route's encounter and timer plan instead of applying standard-route grinding advice.",
+  setupAdvice: "GameFAQs and Jegged recommend Zidane, Vivi, Eiko, and Amarant as an optional party, not a required lineup. Review the party at Iifa Tree entry, then make the final choice at the upper perch because Dagger leaves during the sequence. Equip Insomniac on active party members who have learned it to prevent Sleep. If pursuing Angel's Snack, include Quina in the final party and weaken Mistodon [A] for Eat before ending the encounter. Attempt desired Hi-Potion and Ore steals before using Life or another fast undead-kill tactic.",
+  confidence: "partial",
+  sourceIds: ["gamefaqs-battle-iifa-tree-71891", "gamefaqs-wrapping-up-disc-2-79143", "jegged-iifa-tree-revisited", "gamerguides-iifa-tree-2", "elitegrindlab-iifa-tree-revisited"],
+};
