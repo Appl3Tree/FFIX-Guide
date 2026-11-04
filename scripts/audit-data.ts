@@ -7025,6 +7025,25 @@ const featherCircleLootEncounterIds = [
   "encounter.lost-continent.feather-circle-teacher",
   "encounter.return-to-gaia.lost-continent-world-map",
 ];
+const giganOctopusLootEncounterIds = [
+  "encounter.outer-continent.disc-2-3-beach-pool",
+  "encounter.lost-continent.disc-3.beach-pool",
+  "encounter.mist-continent-disc-3.togull-beach",
+  "encounter.mist-continent-disc-4.tuhandra-shores",
+  "encounter.mist-continent-disc-4.nomarania-beach",
+  "encounter.mist-continent-disc-4.metalark-shores",
+  "encounter.mist-continent-disc-4.makiki-beach",
+  "encounter.mist-continent-disc-4.derek-beach",
+  "encounter.mist-continent-disc-4.lanshake-island",
+  "encounter.mist-continent-disc-4.togull-beach",
+  "encounter.mist-continent-disc-4.eesistern-coast",
+  "encounter.return-to-gaia.mist-continent-world-map",
+  "encounter.return-to-gaia.outer-continent-world-map",
+  "encounter.return-to-gaia.lost-continent-world-map",
+  "encounter.return-to-gaia.lost-continent-beach-pool",
+  "encounter.return-to-gaia.forgotten-continent-world-map",
+];
+const whaleZombieLootEncounterIds = giganOctopusLootEncounterIds.filter((id) => id !== "encounter.return-to-gaia.forgotten-continent-world-map");
 const vepalGreenLootEncounterIds = ["encounter.return-to-gaia.lost-continent-world-map"];
 const vepalRedLootEncounterIds = ["encounter.mount-gulug.common-pool"];
 const repeatableEnemyLootPaths = [
@@ -7128,6 +7147,15 @@ const repeatableEnemyLootPaths = [
   { id: "item-path.disc-2.journey-to-outer-continent.feather-circle-hi-potion-semi-rare-steal", itemId: "game-item.hi-potion", enemyId: "enemy.feather-circle", method: "steal", slot: "semi-rare", chapterId: "disc-2.journey-to-outer-continent", encounterIds: featherCircleLootEncounterIds },
   { id: "item-path.disc-2.journey-to-outer-continent.feather-circle-ether-rare-steal", itemId: "game-item.ether", enemyId: "enemy.feather-circle", method: "steal", slot: "rare", chapterId: "disc-2.journey-to-outer-continent", encounterIds: featherCircleLootEncounterIds },
   { id: "item-path.disc-2.journey-to-outer-continent.feather-circle-phoenix-down-uncommon-drop", itemId: "game-item.phoenix-down", enemyId: "enemy.feather-circle", method: "drop", slot: "uncommon", chapterId: "disc-2.journey-to-outer-continent", encounterIds: featherCircleLootEncounterIds },
+  { id: "item-path.disc-2.outer-continent.gigan-octopus-eye-drops-common-steal", itemId: "game-item.eye-drops", enemyId: "enemy.gigan-octopus", method: "steal", slot: "common", chapterId: "disc-2.outer-continent", encounterIds: giganOctopusLootEncounterIds },
+  { id: "item-path.disc-2.outer-continent.gigan-octopus-phoenix-down-uncommon-steal", itemId: "game-item.phoenix-down", enemyId: "enemy.gigan-octopus", method: "steal", slot: "uncommon", chapterId: "disc-2.outer-continent", encounterIds: giganOctopusLootEncounterIds },
+  { id: "item-path.disc-2.outer-continent.gigan-octopus-ether-rare-steal", itemId: "game-item.ether", enemyId: "enemy.gigan-octopus", method: "steal", slot: "rare", chapterId: "disc-2.outer-continent", encounterIds: giganOctopusLootEncounterIds },
+  { id: "item-path.disc-2.outer-continent.gigan-octopus-phoenix-down-common-drop", itemId: "game-item.phoenix-down", enemyId: "enemy.gigan-octopus", method: "drop", slot: "common", chapterId: "disc-2.outer-continent", encounterIds: giganOctopusLootEncounterIds },
+  { id: "item-path.disc-2.outer-continent.gigan-octopus-hi-potion-uncommon-drop", itemId: "game-item.hi-potion", enemyId: "enemy.gigan-octopus", method: "drop", slot: "uncommon", chapterId: "disc-2.outer-continent", encounterIds: giganOctopusLootEncounterIds },
+  { id: "item-path.disc-2.outer-continent.whale-zombie-antidote-common-steal", itemId: "game-item.antidote", enemyId: "enemy.whale-zombie", method: "steal", slot: "common", chapterId: "disc-2.outer-continent", encounterIds: whaleZombieLootEncounterIds },
+  { id: "item-path.disc-2.outer-continent.whale-zombie-magic-tag-uncommon-steal", itemId: "game-item.magic-tag", enemyId: "enemy.whale-zombie", method: "steal", slot: "uncommon", chapterId: "disc-2.outer-continent", encounterIds: whaleZombieLootEncounterIds },
+  { id: "item-path.disc-2.outer-continent.whale-zombie-hi-potion-common-drop", itemId: "game-item.hi-potion", enemyId: "enemy.whale-zombie", method: "drop", slot: "common", chapterId: "disc-2.outer-continent", encounterIds: whaleZombieLootEncounterIds },
+  { id: "item-path.disc-2.outer-continent.whale-zombie-ether-rare-drop", itemId: "game-item.ether", enemyId: "enemy.whale-zombie", method: "drop", slot: "rare", chapterId: "disc-2.outer-continent", encounterIds: whaleZombieLootEncounterIds },
 ] as const;
 if (itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.garuda").length !== 7) {
   errors.push("Garuda's repeatable loot crosswalk must include exactly its seven item-bearing steal and drop slots.");
@@ -7230,6 +7258,41 @@ if (featherCircleLootPaths.length !== 5 || featherCircleLootPaths.some((path) =>
   (path.method === "steal" ? !path.conditions?.includes("attempt to Steal") || !path.conditions.includes("can fail") :
     !path.conditions?.includes("normal KO victory") || !path.conditions.includes("conditional")))) {
   errors.push("Ordinary Feather Circle's repeatable loot crosswalk must include five item-bearing slots, all modeled hostile encounter scopes, conditional outcome guidance, and separate friendly-form provenance.");
+}
+const giganOctopusLootPaths = itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.gigan-octopus");
+if (giganOctopusLootPaths.length !== 5 || giganOctopusLootPaths.some((path) =>
+  !path.sourceIds.includes("gamefaqs-enemy-list-71891") ||
+  !path.sourceIds.includes("gamefaqs-monster-list-20490") ||
+  !path.sourceIds.includes("rpgclassics-bestiary-c-g") ||
+  (path.method === "steal" ? !path.conditions?.includes("attempt to Steal") || !path.conditions.includes("can fail") :
+    !path.conditions?.includes("normal KO victory") || !path.conditions.includes("conditional"))) ||
+  !giganOctopusLootPaths.some((path) => path.method === "drop" && path.notes?.includes("RPGClassics' unranked drop list instead names Phoenix Down and Ether")) ||
+  !giganOctopusLootPaths.some((path) => path.method === "drop" && path.notes?.includes("Uncommon Hi-Potion slot"))) {
+  errors.push("Gigan Octopus's repeatable loot crosswalk must include its five item-bearing slots, all scoped beach/continent encounters, conditional outcome guidance, and the GameFAQs/RPGClassics drop-table conflict.");
+}
+const whaleZombieLootPaths = itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.whale-zombie");
+if (whaleZombieLootPaths.length !== 4 || whaleZombieLootPaths.some((path) =>
+  !path.sourceIds.includes("gamefaqs-enemy-list-71891") ||
+  !path.sourceIds.includes("gamefaqs-monster-list-20490") ||
+  !path.sourceIds.includes("rpgclassics-bestiary-t-z") ||
+  (path.method === "steal" ? !path.conditions?.includes("attempt to Steal") || !path.conditions.includes("can fail") :
+    !path.conditions?.includes("normal KO victory") || !path.conditions.includes("conditional")))) {
+  errors.push("Whale Zombie's repeatable loot crosswalk must include its four item-bearing slots, all scoped beach/continent encounters, conditional outcome guidance, and source provenance.");
+}
+const giganWhaleBeachEncounterExpectations = [
+  { id: "encounter.outer-continent.disc-2-3-beach-pool", chapterId: "disc-2.outer-continent" },
+  { id: "encounter.lost-continent.disc-3.beach-pool", chapterId: "disc-3.lost-continent" },
+  { id: "encounter.return-to-gaia.lost-continent-beach-pool", chapterId: "disc-4.return-to-gaia" },
+];
+if (giganWhaleBeachEncounterExpectations.some(({ id, chapterId }) => {
+  const encounter = enemyEncounters.find((entry) => entry.id === id);
+  return !encounter || encounter.chapterId !== chapterId ||
+    [...encounter.formation.map((member) => member.enemyId)].sort().join("|") !== "enemy.gigan-octopus|enemy.whale-zombie" ||
+    encounter.formation.some((member) => member.quantity !== null) ||
+    !encounter.sourceIds.includes("gamefaqs-monster-list-20490") ||
+    !encounter.notes.some((note) => note.includes("separately"));
+})) {
+  errors.push("Gigan Octopus and Whale Zombie must retain separate, source-backed Disc II/III Outer and Disc III/IV Lost Continent beach opportunities without invented formations or rates.");
 }
 for (const expected of repeatableEnemyLootPaths) {
   const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
@@ -7912,6 +7975,7 @@ const outerContinentPoolExpectations = [
   { id: "encounter.outer-continent.marsh-pool", chapterId: "disc-2.outer-continent", roster: ["enemy.griffin", "enemy.zaghnol-b"] },
   { id: "encounter.outer-continent.forest-pool", chapterId: "disc-2.outer-continent", roster: ["enemy.griffin", "enemy.friendly-ladybird", "enemy.zaghnol-b"] },
   { id: "encounter.outer-continent.beach-pool", chapterId: "disc-2.outer-continent", roster: ["enemy.griffin", "enemy.zaghnol-b"] },
+  { id: "encounter.outer-continent.disc-2-3-beach-pool", chapterId: "disc-2.outer-continent", roster: ["enemy.gigan-octopus", "enemy.whale-zombie"] },
   { id: "encounter.magdalene-forest.outer-forest-pool", chapterId: "disc-2.magdalene-forest", roster: ["enemy.griffin", "enemy.friendly-ladybird", "enemy.zaghnol-b"] },
   { id: "encounter.magdalene-forest.dead-forest-pool", chapterId: "disc-2.magdalene-forest", roster: ["enemy.griffin", "enemy.myconid", "enemy.zemzelett"] },
 ];

@@ -1660,6 +1660,22 @@ const outerContinentEncounters: EnemyEncounter[] = [
     notes: ["The source lists a Griffin and/or Zaghnol formation on each named beach. No encounter rates are inferred."],
   },
   {
+    id: "encounter.outer-continent.disc-2-3-beach-pool",
+    title: "Outer Continent — Disc II/III Gigan Octopus and Whale Zombie beach opportunities",
+    chapterId: outerContinentChapterId,
+    location: "Beach terrain at Falstead Coast, Shengalasta Shores, and Commure Shores",
+    kind: "random-pool",
+    formation: [
+      { enemyId: "enemy.gigan-octopus", quantity: null },
+      { enemyId: "enemy.whale-zombie", quantity: null },
+    ],
+    sourceIds: ["gamefaqs-monster-list-20490", "rpgclassics-bestiary-c-g", "rpgclassics-bestiary-t-z"],
+    objectiveIds: [outerContinentBlueMagicObjectiveId],
+    missableIds: [],
+    cutoffIds: [],
+    notes: ["The GameFAQs Monster List [Out1] (Disc II/III) lists Gigan Octopus and Whale Zombie separately at the beach terrain of all three named shores. This is a scoped area roster, not a claim that they appear together in one formation; encounter rates are not published."],
+  },
+  {
     id: "encounter.magdalene-forest.outer-forest-pool",
     title: "Magdalene Forest — world-map forest encounters",
     chapterId: magdaleneForestChapterId,
@@ -3116,7 +3132,7 @@ const disc4IslandEncounters: EnemyEncounter[] = [
   },
 ];
 
-const lostContinentFeatherEncounters: EnemyEncounter[] = [
+const lostContinentScopedEncounters: EnemyEncounter[] = [
   {
     id: "encounter.lost-continent.feather-circle-teacher",
     title: "Feather Circle — Lost Continent Blue Magic opportunity",
@@ -3142,6 +3158,38 @@ const lostContinentFeatherEncounters: EnemyEncounter[] = [
     missableIds: [],
     cutoffIds: [],
     notes: ["This optional Friendly Creature asks for a Moonstone and rewards a Lapis Lazuli and 30 AP. It is a separate encounter identity from ordinary Feather Circle; appearance odds are not modeled."],
+  },
+  {
+    id: "encounter.lost-continent.disc-3.beach-pool",
+    title: "Lost Continent — Disc III Gigan Octopus and Whale Zombie beach opportunities",
+    chapterId: mountGulugChapterId,
+    location: "Beach terrain at Quelmiera Shores and Ryuki Shores",
+    kind: "random-pool",
+    formation: [
+      { enemyId: "enemy.gigan-octopus", quantity: null },
+      { enemyId: "enemy.whale-zombie", quantity: null },
+    ],
+    sourceIds: ["gamefaqs-monster-list-20490", "rpgclassics-bestiary-c-g", "rpgclassics-bestiary-t-z"],
+    objectiveIds: [lostContinentBlueMagicObjectiveId],
+    missableIds: [],
+    cutoffIds: [],
+    notes: ["The GameFAQs Monster List [Lst1] (Disc III) lists Gigan Octopus and Whale Zombie separately on the beaches at Quelmiera Shores and Ryuki Shores. This scoped area roster does not claim the two share a formation or tile; encounter rates are not published."],
+  },
+  {
+    id: "encounter.return-to-gaia.lost-continent-beach-pool",
+    title: "Lost Continent — Disc IV Gigan Octopus and Whale Zombie beach opportunities",
+    chapterId: returnToGaiaChapterId,
+    location: "Beach terrain at Quelmiera Shores and Ryuki Shores",
+    kind: "random-pool",
+    formation: [
+      { enemyId: "enemy.gigan-octopus", quantity: null },
+      { enemyId: "enemy.whale-zombie", quantity: null },
+    ],
+    sourceIds: ["gamefaqs-monster-list-20490", "gamefaqs-enemy-list-71891", "rpgclassics-bestiary-c-g", "rpgclassics-bestiary-t-z"],
+    objectiveIds: [disc4WorldMapBlueMagicObjectiveId],
+    missableIds: [],
+    cutoffIds: [],
+    notes: ["The GameFAQs Monster List [Lst2] (Disc IV) lists Gigan Octopus and Whale Zombie separately on the beaches at Quelmiera Shores and Ryuki Shores. This scoped area roster complements the continent-wide Disc IV enemy list; it does not claim that every listed enemy shares a formation or tile, and encounter rates are not published."],
   },
 ];
 
@@ -3841,7 +3889,7 @@ const ozmaEncounters: EnemyEncounter[] = [
   },
 ];
 
-export const enemyEncounters: EnemyEncounter[] = [...alexandriaEncounters, ...evilForestEncounters, ...iceCavernEncounters, ...grottoEncounters, ...burmeciaEncounters, ...cleyraEncounters, ...returnToAlexandriaEncounters, ...tantarianEncounters, ...earlyDaliEncounters, ...cargoShipEncounters, ...trenoGriffinEncounters, ...summitStationEncounters, ...bentiniHeightsEncounters, ...garganRooEncounters, ...lindblumEncounters, ...lindblumRegionalEncounters, ...outerContinentEncounters, ...forgottenContinentFieldEncounters, ...mountainPathEncounters, ...pualeiPlainsEncounters, ...madainSariEncounters, ...desertPalaceEncounters, ...ipsensCastleEncounters, ...earthGuardianEncounters, ...pinnacleRocksEncounters, ...fossilRooEncounters, ...lanarMarshEncounters, ...blairsurpassMarshEncounters, ...disc12MistContinentEncounters, ...disc3MistContinentEncounters, ...disc4MistContinentEncounters, ...disc4WorldMapEncounters, ...disc4IslandEncounters, ...lostContinentFeatherEncounters, ...deadForestEncounters, ...mountGulugEncounters, ...pandemoniumEncounters, ...firstIifaTreeEncounters, ...returnMadainSariEncounters, ...battleIifaTreeEncounters, ...iifaTreeEncounters, ...memoriaEncounters, ...ozmaEncounters, ...finalBattleEncounters];
+export const enemyEncounters: EnemyEncounter[] = [...alexandriaEncounters, ...evilForestEncounters, ...iceCavernEncounters, ...grottoEncounters, ...burmeciaEncounters, ...cleyraEncounters, ...returnToAlexandriaEncounters, ...tantarianEncounters, ...earlyDaliEncounters, ...cargoShipEncounters, ...trenoGriffinEncounters, ...summitStationEncounters, ...bentiniHeightsEncounters, ...garganRooEncounters, ...lindblumEncounters, ...lindblumRegionalEncounters, ...outerContinentEncounters, ...forgottenContinentFieldEncounters, ...mountainPathEncounters, ...pualeiPlainsEncounters, ...madainSariEncounters, ...desertPalaceEncounters, ...ipsensCastleEncounters, ...earthGuardianEncounters, ...pinnacleRocksEncounters, ...fossilRooEncounters, ...lanarMarshEncounters, ...blairsurpassMarshEncounters, ...disc12MistContinentEncounters, ...disc3MistContinentEncounters, ...disc4MistContinentEncounters, ...disc4WorldMapEncounters, ...disc4IslandEncounters, ...lostContinentScopedEncounters, ...deadForestEncounters, ...mountGulugEncounters, ...pandemoniumEncounters, ...firstIifaTreeEncounters, ...returnMadainSariEncounters, ...battleIifaTreeEncounters, ...iifaTreeEncounters, ...memoriaEncounters, ...ozmaEncounters, ...finalBattleEncounters];
 
 const disc4WorldMapEnemyRecords: EnemyRecord[] = [
   disc4WorldMapEnemy({
@@ -3866,7 +3914,7 @@ const disc4WorldMapEnemyRecords: EnemyRecord[] = [
   disc4WorldMapEnemy({
     id: "enemy.gigan-octopus",
     name: "Gigan Octopus",
-    encounterIds: [],
+    encounterIds: ["encounter.outer-continent.disc-2-3-beach-pool", "encounter.lost-continent.disc-3.beach-pool", "encounter.return-to-gaia.lost-continent-beach-pool"],
     stats: disc4WorldMapStats([["level", 31], ["HP", 3584], ["MP", 1044], ["EXP", 6096], ["AP", 3], ["Gil", 1840]], "rpgclassics-bestiary-c-g"),
     steals: [enemyLoot("common", "game-item.eye-drops"), enemyLoot("uncommon", "game-item.phoenix-down"), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", "game-item.ether")],
     drops: [enemyLoot("always", null, "Nothing"), enemyLoot("common", "game-item.phoenix-down"), enemyLoot("uncommon", "game-item.hi-potion"), enemyLoot("rare", null, "Nothing")],
@@ -3881,7 +3929,7 @@ const disc4WorldMapEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Mighty Guard", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [disc4WorldMapBlueMagicObjectiveId] }],
     strategies: [{ title: "Use Lightning and Wind", detail: "Both listed weaknesses exploit Gigan Octopus. Quina can learn Mighty Guard with Eat before the enemy is defeated.", sourceIds: [enemyListSourceId] }],
     routeObjectiveIds: [disc4WorldMapBlueMagicObjectiveId],
-    notes: ["RPGClassics gives the same core stats and lists all Mist Continent beaches on Disc IV. Its unranked drop list differs from GameFAQs' four-slot drop table; the profile preserves GameFAQs' explicit slots without inferring probabilities."],
+    notes: ["GameFAQs' [Out1], [Lst1], and [Lst2] terrain tables list Gigan Octopus at named Disc II/III Outer Continent and Disc III/IV Lost Continent beaches; the scoped beach encounters preserve those earlier opportunities alongside Disc IV world-map rosters. RPGClassics gives the same core stats and lists all Mist Continent beaches on Disc IV. Its unranked drop list differs from GameFAQs' four-slot drop table; the profile preserves GameFAQs' explicit slots without inferring probabilities."],
   }, "rpgclassics-bestiary-c-g"),
   disc4WorldMapEnemy({
     id: "enemy.grand-dragon",
@@ -3904,7 +3952,7 @@ const disc4WorldMapEnemyRecords: EnemyRecord[] = [
   disc4WorldMapEnemy({
     id: "enemy.whale-zombie",
     name: "Whale Zombie",
-    encounterIds: [],
+    encounterIds: ["encounter.outer-continent.disc-2-3-beach-pool", "encounter.lost-continent.disc-3.beach-pool", "encounter.return-to-gaia.lost-continent-beach-pool"],
     stats: disc4WorldMapStats([["level", 32], ["HP", 3730], ["MP", 1066], ["EXP", 6609], ["AP", 3], ["Gil", 1528]], "rpgclassics-bestiary-t-z"),
     steals: [enemyLoot("common", "game-item.antidote"), enemyLoot("uncommon", "game-item.magic-tag"), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", null, "Nothing")],
     drops: [enemyLoot("always", null, "Nothing"), enemyLoot("common", "game-item.hi-potion"), enemyLoot("uncommon", null, "Nothing"), enemyLoot("rare", "game-item.ether")],
@@ -3918,7 +3966,7 @@ const disc4WorldMapEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "LV5 Death", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [disc4WorldMapBlueMagicObjectiveId] }],
     strategies: [{ title: "Use curative damage and learn LV5 Death", detail: "Whale Zombie is Undead, so healing effects damage it. Quina can use Eat to learn LV5 Death; protect the party from its Death, Zombie, Venom, and Mini effects.", sourceIds: [enemyListSourceId] }],
     routeObjectiveIds: [disc4WorldMapBlueMagicObjectiveId],
-    notes: ["RPGClassics agrees on the core stats, steal/drop item identities, and LV5 Death; it lists broad world-beach locations across Discs III and IV rather than exact tiles or formations."],
+    notes: ["GameFAQs' [Out1], [Lst1], and [Lst2] terrain tables list Whale Zombie at named Disc II/III Outer Continent and Disc III/IV Lost Continent beaches; the scoped beach encounters preserve those earlier opportunities alongside Disc IV world-map rosters. RPGClassics agrees on the core stats, steal/drop item identities, and LV5 Death; it lists broad world-beach locations across Discs III and IV rather than exact tiles or formations."],
   }, "rpgclassics-bestiary-t-z"),
   disc4WorldMapEnemy({
     id: "enemy.hecteyes",
