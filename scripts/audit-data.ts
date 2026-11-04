@@ -7019,6 +7019,7 @@ const anemoneLootEncounterIds = [
   "encounter.blairsurpass.qus-marsh.anemone-opportunity",
 ];
 const grimlockLootEncounterIds = ["encounter.desert-palace.random-pool"];
+const zemzelettLootEncounterIds = ["encounter.magdalene-forest.dead-forest-pool"];
 const vepalGreenLootEncounterIds = ["encounter.return-to-gaia.lost-continent-world-map"];
 const vepalRedLootEncounterIds = ["encounter.mount-gulug.common-pool"];
 const repeatableEnemyLootPaths = [
@@ -7112,6 +7113,11 @@ const repeatableEnemyLootPaths = [
   { id: "item-path.disc-3.desert-palace.grimlock-ether-semi-rare-steal", itemId: "game-item.ether", enemyId: "enemy.grimlock", method: "steal", slot: "semi-rare", chapterId: "disc-3.desert-palace", encounterIds: grimlockLootEncounterIds },
   { id: "item-path.disc-3.desert-palace.grimlock-phoenix-down-common-drop", itemId: "game-item.phoenix-down", enemyId: "enemy.grimlock", method: "drop", slot: "common", chapterId: "disc-3.desert-palace", encounterIds: grimlockLootEncounterIds },
   { id: "item-path.disc-3.desert-palace.grimlock-ether-uncommon-drop", itemId: "game-item.ether", enemyId: "enemy.grimlock", method: "drop", slot: "uncommon", chapterId: "disc-3.desert-palace", encounterIds: grimlockLootEncounterIds },
+  { id: "item-path.disc-2.magdalene-forest.zemzelett-ore-common-steal", itemId: "game-item.ore", enemyId: "enemy.zemzelett", method: "steal", slot: "common", chapterId: "disc-2.magdalene-forest", encounterIds: zemzelettLootEncounterIds },
+  { id: "item-path.disc-2.magdalene-forest.zemzelett-hi-potion-uncommon-steal", itemId: "game-item.hi-potion", enemyId: "enemy.zemzelett", method: "steal", slot: "uncommon", chapterId: "disc-2.magdalene-forest", encounterIds: zemzelettLootEncounterIds },
+  { id: "item-path.disc-2.magdalene-forest.zemzelett-ether-rare-steal", itemId: "game-item.ether", enemyId: "enemy.zemzelett", method: "steal", slot: "rare", chapterId: "disc-2.magdalene-forest", encounterIds: zemzelettLootEncounterIds },
+  { id: "item-path.disc-2.magdalene-forest.zemzelett-hi-potion-common-drop", itemId: "game-item.hi-potion", enemyId: "enemy.zemzelett", method: "drop", slot: "common", chapterId: "disc-2.magdalene-forest", encounterIds: zemzelettLootEncounterIds },
+  { id: "item-path.disc-2.magdalene-forest.zemzelett-eye-drops-uncommon-drop", itemId: "game-item.eye-drops", enemyId: "enemy.zemzelett", method: "drop", slot: "uncommon", chapterId: "disc-2.magdalene-forest", encounterIds: zemzelettLootEncounterIds },
 ] as const;
 if (itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.garuda").length !== 7) {
   errors.push("Garuda's repeatable loot crosswalk must include exactly its seven item-bearing steal and drop slots.");
@@ -7196,6 +7202,15 @@ if (grimlockLootPaths.length !== 5 || grimlockLootPaths.some((path) =>
   (path.method === "steal" ? !path.conditions.includes("attempt to Steal") || !path.conditions.includes("can fail") :
     !path.conditions.includes("normal KO victory") || !path.conditions.includes("conditional")))) {
   errors.push("Grimlock's repeatable loot crosswalk must include the five physical red-top item slots, keep blue-top outcomes distinct, and retain RPGClassics provenance.");
+}
+const zemzelettLootPaths = itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.zemzelett");
+if (zemzelettLootPaths.length !== 5 || zemzelettLootPaths.some((path) =>
+  !path.sourceIds.includes("rpgclassics-bestiary-t-z") ||
+  !path.notes?.includes("without slot tiers") ||
+  !path.notes.includes("field-area pool, not the separate Magdalene Forest world map") ||
+  (path.method === "steal" ? !path.conditions?.includes("attempt to Steal") || !path.conditions.includes("can fail") :
+    !path.conditions?.includes("normal KO victory") || !path.conditions.includes("conditional")))) {
+  errors.push("Zemzelett's repeatable loot crosswalk must include its five item-bearing slots, the Dead Forest field-area pool, conditional outcome guidance, and RPGClassics provenance.");
 }
 for (const expected of repeatableEnemyLootPaths) {
   const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
