@@ -668,8 +668,8 @@ export const synthesisRecipes: SynthesisRecipe[] = [
     shopId: "black-mage-village.synthesis-shop.disc-4",
     shopName: "Black Cat Synthesis Shop (Disc IV)",
     cost: { currency: "gil", amount: 26000 },
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-shop-lists-9772", "rpgclassics-synthesis", "ffwiki-synthesis", "ffuniverse-ff9-guide"],
-    notes: "Mythril Vest + Mythril Rod makes Brave Suit for 26,000 Gil at Black Cat on Disc IV. The older GameFAQs Shop Lists, RPGClassics, Fandom, and FFUniverse agree; GameFAQs Shops lists 20,000 Gil. The GameFAQs Items table's 11,250-Gil figure is a sell value, not the synthesis cost.",
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-shop-lists-9772", "rpgclassics-synthesis", "ffwiki-synthesis", "ffuniverse-ff9-guide", "ffmaster-synthesis"],
+    notes: "Mythril Vest + Mythril Rod makes Brave Suit for 26,000 Gil at Black Cat on Disc IV. FFMASTER's Japanese Disc IV Black Mage Village table lists the same formula and price, corroborating the older GameFAQs Shop Lists, RPGClassics, Fandom, and FFUniverse; GameFAQs Shops lists 20,000 Gil. The GameFAQs Items table's 11,250-Gil figure is a sell value, not the synthesis cost. This remains published-table evidence; check the displayed price in game.",
   },
   {
     id: "synthesis-recipe.pearl-rouge",

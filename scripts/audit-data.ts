@@ -13164,11 +13164,30 @@ if (
   errors.push("Bandana must retain its source-linked hidden Dragon's Gate pickup as an earlier acquisition route.");
 }
 const braveSuitRecipe = synthesisRecipes.find((recipe) => recipe.id === "synthesis-recipe.brave-suit");
+const braveSuitPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.brave-suit-synthesis");
+const braveSuitItem = gameItems.find((item) => item.id === "game-item.brave-suit");
+const braveSuitUpdatedShopsObjective = objectives.find((objective) => objective.id === "disc-4.return-to-gaia.updated-shops");
+const braveSuitUpdatedShopsSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-4.return-to-gaia")
+  ?.sections.find((section) => section.id === "gaia-return-and-world-map");
+const braveSuitUpdatedShopsStep = braveSuitUpdatedShopsSection?.steps.find((step) => step.id === "gaia-return-shop-stock");
+const braveSuitFfmasterSource = sources.find((source) => source.id === "ffmaster-synthesis");
 if (
   !braveSuitRecipe?.ingredients.some((ingredient) => ingredient.itemId === "game-item.mythril-vest" && ingredient.quantity === 1) ||
-  !braveSuitRecipe.sourceIds.includes("gamefaqs-shops-71891")
+  braveSuitRecipe.cost?.amount !== 26000 ||
+  !braveSuitRecipe.sourceIds.includes("gamefaqs-shops-71891") ||
+  !braveSuitRecipe.sourceIds.includes("ffmaster-synthesis") ||
+  !braveSuitRecipe.notes?.includes("FFMASTER's Japanese Disc IV Black Mage Village table lists the same formula and price") ||
+  !braveSuitPath || braveSuitPath.cost?.amount !== 26000 ||
+  !braveSuitPath.conditions?.includes("FFMASTER's Japanese Disc IV table") ||
+  !braveSuitPath.sourceIds.includes("ffmaster-synthesis") ||
+  !braveSuitItem?.sourceIds.includes("ffmaster-synthesis") ||
+  !braveSuitUpdatedShopsObjective?.sourceIds.includes("ffmaster-synthesis") ||
+  !braveSuitUpdatedShopsSection?.sourceIds.includes("ffmaster-synthesis") ||
+  !braveSuitUpdatedShopsStep?.detail.includes("FFMASTER's Japanese Disc IV Black Mage Village table also lists the same ingredients for 26,000 Gil") ||
+  !braveSuitFfmasterSource?.notes.includes("Disc IV Black Mage Village table also lists Brave Suit from Mythril Vest + Mythril Rod for 26,000 Gil") ||
+  !braveSuitFfmasterSource.notes.includes("GameFAQs Shops' 20,000-Gil row")
 ) {
-  errors.push("The Disc IV Brave Suit recipe must preserve Mythril Vest as a sourced consumed ingredient.");
+  errors.push("The Disc IV Brave Suit recipe must retain the 26,000-Gil FFMASTER table cross-check across its item, path, recipe, Disc IV checkpoint, and audit while preserving GameFAQs Shops' 20,000-Gil price conflict.");
 }
 const legacyShopPriceCrossChecks = new Map<string, { itemId: string; price: number }>([
   ["synthesis-recipe.cotton-robe", { itemId: "game-item.cotton-robe", price: 1000 }],
