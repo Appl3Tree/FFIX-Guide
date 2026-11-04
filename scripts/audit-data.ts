@@ -937,6 +937,9 @@ const confirmedAutomaticAteChecks = [
   { objectiveId: "ate.alexandria-clowns-on-a-dark-night", sourceIds: ["gamerguides-movie-critic-guide", "steam-community-ate-guide"] },
   { objectiveId: "ate.alexandria-friendship", sourceIds: ["gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamerguides-movie-critic-guide"] },
   { objectiveId: "ate.lindblum-how-infuriating", sourceIds: ["gamefaqs-return-to-lindblum-71891", "jegged-return-to-lindblum", "gamerguides-return-to-lindblum", "gamerguides-movie-critic-guide", "steam-community-ate-guide"] },
+  { objectiveId: "disc-1.evil-forest.mogster-lesson-1", sourceIds: ["steam-cleyra-achievement-walkthrough"] },
+  { objectiveId: "disc-1.ice-cavern.mogster-lesson-2", sourceIds: ["steam-cleyra-achievement-walkthrough"] },
+  { objectiveId: "disc-1.lindblum.mogster-lesson-3", sourceIds: ["steam-cleyra-achievement-walkthrough"] },
 ];
 for (const expected of confirmedAutomaticAteChecks) {
   const event = activeTimeEvents.find((candidate) => candidate.objectiveId === expected.objectiveId);
@@ -945,7 +948,7 @@ for (const expected of confirmedAutomaticAteChecks) {
   }
 }
 if (activeTimeEvents.filter((event) => event.triggerMode === "automatic").length !== confirmedAutomaticAteChecks.length) {
-  errors.push("Only the seventeen source-confirmed automatic ATEs may be marked automatic until more events are verified.");
+  errors.push("Only the twenty source-confirmed automatic ATEs may be marked automatic until more events are verified.");
 }
 const cardTournamentAteSourceIds = ["gamefaqs-card-tournament-71891", "jegged-treno-tournament", "gamerguides-treno-tournament"];
 const confirmedPlayerSelectedAteChecks = [

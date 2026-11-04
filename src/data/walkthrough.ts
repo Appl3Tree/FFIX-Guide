@@ -452,7 +452,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "camp-ate-and-key-items",
             kind: "required",
-            text: "Continue through the petrification and campsite scenes. Blank gives Zidane the Continental Map; the camp sequence also adds the Silver Pendant. View and complete Teach Me, Mogster! Lesson 1, then accept the Moogle's Flute from Monty.",
+            text: "Continue through the petrification and campsite scenes. Blank gives Zidane the Continental Map and the camp sequence adds the Silver Pendant. Monty forces Teach Me, Mogster! Lesson 1 to play automatically; complete the tutorial and accept the Moogle's Flute.",
             detail: "Lesson 1 is a tutorial ATE and does not count toward the Movie Critic achievement. The Moogle's Flute lets you call a Moogle from the world map to save or use a Tent. Control varies by platform; use the on-screen prompt for the selected release.",
             objectiveIds: ["disc-1.evil-forest.movie-critic-ates", "disc-1.evil-forest.mogster-lesson-1"],
           },
@@ -578,7 +578,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "ice-mois-ate",
             kind: "required",
-            text: "Take the left fork and use Vivi to thaw the frozen Moogle. Teach Me, Mogster! Lesson 2 starts after Mois is freed; complete the tutorial before choosing Nothing to return to the field.",
+            text: "Take the left fork and use Vivi to thaw the frozen Moogle. Freeing Mois automatically starts the forced Teach Me, Mogster! Lesson 2 tutorial; complete it before choosing Nothing to return to the field.",
             detail: "This tutorial ATE is triggered by freeing Mois and is separate from the seven earlier Crash Site/Evil Forest events. Teach Me, Mogster! tutorials do not count toward Movie Critic on Steam, PS4, or Xbox.",
             objectiveIds: ["disc-1.ice-cavern.mogster-lesson-2"],
           },
@@ -1011,7 +1011,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "lindblum-inn-mognet-ate",
             kind: "save",
-            text: "At Moodon's Inn Moogle, save and check Mognet. View Teach Me, Mogster! Lesson 3 when offered, then take the hidden 163 Gil from the lower-left corner of the main floor. Exit the Inn and view Small-Town Knight in a Big City before walking north to the shopping square.",
+            text: "At Moodon's Inn Moogle, save and check Mognet. After the story scenes, Teach Me, Mogster! Lesson 3 plays automatically; complete the tutorial, then take the hidden 163 Gil from the lower-left corner of the main floor. Exit the Inn and view Small-Town Knight in a Big City before walking north to the shopping square.",
             detail: "The Inn ATE teaches synthesis basics and is the third tutorial scene; it does not count toward Movie Critic. Mognet has another letter for Zidane here; check it and keep the chain moving at later moogles.",
             objectiveIds: ["disc-1.lindblum.mogster-lesson-3"],
           },
@@ -1082,7 +1082,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "lindblum-ate-final-check",
             kind: "cutoff",
-            text: "After leaving the Tantalus Hideout and viewing Baku and His Crew, confirm all six local ATEs have played before returning to Lindblum Castle: Teach Me, Mogster! (synthesis); Small-Town Knight in a Big City; Vivi's Shopping; Steam Engine; What Can I Do?; and Baku and His Crew.",
+            text: "After leaving the Tantalus Hideout and viewing Baku and His Crew, confirm all six local ATEs have played before returning to Lindblum Castle, including the forced Teach Me, Mogster! synthesis tutorial; Small-Town Knight in a Big City; Vivi's Shopping; Steam Engine; What Can I Do?; and Baku and His Crew.",
             detail: "The scene prompts span the Inn, street, Air Cab station, Theater District, and Hideout entry/exit. Lesson 3 is a tutorial and does not count toward Movie Critic; the other five are eligible scenes. GameFAQs and Jegged send Zidane back to the station and Castle after Baku.",
             objectiveIds: ["disc-1.lindblum.movie-critic-ates"],
           },

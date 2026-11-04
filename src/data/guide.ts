@@ -266,8 +266,8 @@ export const sources = [
     title: "Final Fantasy IX — Achievement Walkthrough",
     publisher: "Steam Community Guide",
     url: "https://steamcommunity.com/sharedfiles/filedetails/?id=680623233",
-    accessed: "2026-10-25",
-    notes: "Secondary achievement route gives Right, Left, Right for the Cleyra evacuation and says the fourth observatory choice does not dictate the outcome. It lists seven survivor rewards, including Phoenix Pinion. The guide does not identify version-specific behavior; direct gameplay verification remains open.",
+    accessed: "2026-11-04",
+    notes: "Secondary achievement walkthrough gives Right, Left, Right for the Cleyra evacuation and says the fourth observatory choice does not dictate the outcome; it lists seven survivor rewards, including Phoenix Pinion. It also says Monty forces Lesson 1 onto the party at camp, calls Lesson 2 a forced ATE after freeing Mois, and identifies the Lindblum synthesis tutorial as a forced ATE. These descriptions support automatic playback for the three tutorials, which remain outside Movie Critic. Version-specific behavior remains open.",
   },
   {
     id: "finalfantasywiki-cleyra-evacuation",
@@ -1251,7 +1251,7 @@ export const sources = [
     publisher: "Gamer Guides",
     url: "https://www.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-1/the-evil-forest/",
     accessed: "2026-11-04",
-    notes: "Cross-check for ATE availability and conditions, Prison Cage survival, the crash-site Phoenix Down, the one-way forest route, Plant Brain's Common Eye Drops and Uncommon Iron Helm steal labels, and Movie Critic counting. Its Iron Helm label matches GameFAQs and conflicts with Jegged's Rare/6%-per-connected-attempt report. It states that 80 ATEs count, 79 must be viewed, and one is lost to a later choice; the tracker maps that maximum to 80 eligible entries with the mutually exclusive Treno branch pair. Direct game/release verification remains open. Its walkthrough explains that opening the ATE list shows current events, then directs the player to select Time To Escape, Girl Who Was Left Behind, My Little Baby (after Time To Escape), and Orchestra in the Forest. It describes the Mogster tutorials as forced and outside Movie Critic; that wording alone does not establish their trigger mode here.",
+    notes: "Cross-check for ATE availability and conditions, Prison Cage survival, the crash-site Phoenix Down, the one-way forest route, Plant Brain's Common Eye Drops and Uncommon Iron Helm steal labels, and Movie Critic counting. Its Iron Helm label matches GameFAQs and conflicts with Jegged's Rare/6%-per-connected-attempt report. It states that 80 ATEs count, 79 must be viewed, and one is lost to a later choice; the tracker maps that maximum to 80 eligible entries with the mutually exclusive Treno branch pair. Direct game/release verification remains open. Its walkthrough explains that opening the ATE list shows current events, then directs the player to select Time To Escape, Girl Who Was Left Behind, My Little Baby (after Time To Escape), and Orchestra in the Forest. It describes the Mogster tutorials as forced and outside Movie Critic; the Steam achievement walkthrough independently says Monty forces Lesson 1 onto the party and calls Lessons 2 and 3 forced ATEs, supporting automatic playback while release-specific behavior remains open.",
   },
   {
     id: "elitegrindlab-evil-forest",
