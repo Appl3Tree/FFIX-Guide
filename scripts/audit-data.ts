@@ -14568,6 +14568,53 @@ if (!silverPendantPath?.conditions?.includes("Jegged says Dagger carries it from
   !silverPendantStep.objectiveIds?.includes("disc-1.evil-forest.treasure-sweep")) {
   errors.push("The Silver Pendant path and Evil Forest walkthrough must preserve the reported starting-inventory versus escape-sequence timing conflict.");
 }
+const sideQuestKeyItemExpectedPaths = [
+  { itemId: "game-item.king-of-jump-rope", pathId: "item-path.disc-1.alexandria.king-of-jump-rope", chapterId: "disc-1.alexandria", method: "quest-reward", availability: "single-use", sourceIds: ["gamefaqs-jump-rope-71891", "gamefaqs-alexandria-71891", "jegged-alexandria-castle"], objectiveIds: ["disc-1.alexandria.jump-rope-king"] },
+  { itemId: "game-item.king-of-jump-rope", pathId: "item-path.disc-3.the-home-front.king-of-jump-rope-return", chapterId: "disc-3.the-home-front", method: "quest-reward", availability: "conditional", sourceIds: ["gamefaqs-jump-rope-71891", "gamefaqs-home-front-71891", "jegged-home-front"], objectiveIds: [] },
+  { itemId: "game-item.athlete-queen", pathId: "item-path.disc-3.the-home-front.athlete-queen-hippaul-level-80", chapterId: "disc-3.the-home-front", method: "quest-reward", availability: "single-use", sourceIds: ["gamefaqs-hippaul-racing-71891", "gamefaqs-home-front-71891", "jegged-home-front"], objectiveIds: ["disc-3.the-home-front.hippaul-racing"] },
+  { itemId: "game-item.mini-brahne", pathId: "item-path.disc-3.card-tournament.mini-brahne-dali-desk", chapterId: "disc-3.card-tournament", method: "hidden-pickup", availability: "limited-window", sourceIds: ["gamefaqs-card-tournament-71891", "jegged-treno-tournament"], objectiveIds: ["disc-3.card-tournament.dali-detour"] },
+  { itemId: "game-item.mini-prima-vista", pathId: "item-path.disc-3.preparing-to-leave.mini-prima-vista-morrid-reward", chapterId: "disc-3.preparing-to-leave", method: "quest-reward", availability: "conditional", sourceIds: ["gamefaqs-morrid-coffees-71891", "gamefaqs-preparing-to-leave-71891", "jegged-rare-coffees", "rpgclassics-coffee"], objectiveIds: ["disc-3.preparing-to-leave.morrid-coffees"] },
+  { itemId: "game-item.mini-cid", pathId: "item-path.disc-2.treno.mini-cid-auction", chapterId: "disc-2.treno", method: "auction", availability: "single-use", sourceIds: ["gamefaqs-treno-auction-71891", "jegged-treno-auction"], objectiveIds: ["disc-2.treno.fairy-earrings-auction"] },
+  ...(["dogas-artifact", "unes-mirror", "griffins-heart"] as const).map((slug) => ({
+    itemId: `game-item.${slug}`,
+    pathId: `item-path.disc-2.treno.${slug}-auction`,
+    chapterId: "disc-2.treno",
+    method: "auction",
+    availability: "conditional",
+    sourceIds: ["gamefaqs-treno-auction-71891", "jegged-treno-auction", "gamefaqs-magical-fingertip-71891"],
+    objectiveIds: ["disc-2.treno.fairy-earrings-auction", "disc-4.return-to-gaia.magical-fingertip"],
+  })),
+  { itemId: "game-item.rat-tail", pathId: "item-path.disc-3.on-the-high-seas.rat-tail-auction", chapterId: "disc-3.on-the-high-seas", method: "auction", availability: "conditional", sourceIds: ["gamefaqs-treno-auction-71891", "gamefaqs-on-the-high-seas-71891", "jegged-treno-auction", "gamefaqs-magical-fingertip-71891"], objectiveIds: ["disc-3.on-the-high-seas.auction-house", "disc-4.return-to-gaia.magical-fingertip"] },
+  { itemId: "game-item.magical-fingertip", pathId: "item-path.disc-4.return-to-gaia.magical-fingertip-auction", chapterId: "disc-4.return-to-gaia", method: "auction", availability: "single-use", sourceIds: ["gamefaqs-magical-fingertip-71891", "gamefaqs-treno-auction-71891", "jegged-treno-auction"], objectiveIds: ["disc-3.on-the-high-seas.auction-house", "disc-4.return-to-gaia.magical-fingertip"] },
+  { itemId: "game-item.superslick", pathId: "item-path.disc-4.return-to-gaia.superslick-ruby-mognet-reward", chapterId: "disc-4.return-to-gaia", method: "mognet-reward", availability: "single-use", sourceIds: ["jegged-mognet-central", "cour89-mognet-letters", "gamerguides-mognet-central"], objectiveIds: ["disc-4.return-to-gaia.mognet-central"] },
+  { itemId: "game-item.rank-s-medal", pathId: "item-path.disc-3.aerial-exploration.rank-s-medal-daguerreo", chapterId: "disc-3.aerial-exploration", method: "quest-reward", availability: "conditional", sourceIds: ["jegged-treasure-hunter", "gamefaqs-chocobo-hot-cold-ysf-9771", "gamefaqs-achievements-71891"], objectiveIds: ["disc-3.aerial-exploration.daguerreo-sweep"] },
+  { itemId: "game-item.strategy-guide", pathId: "item-path.disc-4.final-preparations.strategy-guide-ozma-reward", chapterId: "disc-4.final-preparations", method: "quest-reward", availability: "single-use", sourceIds: ["gamefaqs-ultimate-monster-71891", "cavesofnarshe-ozma", "rpgclassics-ozma"], objectiveIds: ["disc-4.final-preparations.ozma-rewards"] },
+] as const;
+for (const expected of sideQuestKeyItemExpectedPaths) {
+  const item = gameItems.find((candidate) => candidate.id === expected.itemId);
+  const path = itemAcquisitionPaths.find((candidate) => candidate.id === expected.pathId);
+  const requiredSources = ["jegged-key-items", "rpgclassics-key-items", ...expected.sourceIds];
+  if (!item || item.category !== "key-item" || !path || path.itemId !== expected.itemId ||
+    path.chapterId !== expected.chapterId || path.method !== expected.method || path.quantity !== 1 ||
+    path.availability !== expected.availability ||
+    !expected.objectiveIds.every((objectiveId) => path.walkthroughObjectiveIds?.includes(objectiveId)) ||
+    !requiredSources.every((sourceId) => sourceIds.has(sourceId) && item.sourceIds.includes(sourceId) && path.sourceIds.includes(sourceId))) {
+    errors.push(`Sidequest Key Item path ${expected.pathId} must retain its identity, route, availability, objective, and source links.`);
+  }
+}
+const keyItemAuctionOffers = [
+  "item-path.disc-2.treno.dogas-artifact-auction",
+  "item-path.disc-2.treno.unes-mirror-auction",
+  "item-path.disc-2.treno.griffins-heart-auction",
+  "item-path.disc-3.on-the-high-seas.rat-tail-auction",
+];
+if (keyItemAuctionOffers.some((pathId) => {
+  const path = itemAcquisitionPaths.find((candidate) => candidate.id === pathId);
+  return path?.availability !== "conditional" || !path.conditions?.includes("when none") && !path.conditions?.includes("when no copy");
+}) || !itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.treno.mini-cid-auction")?.conditions?.includes("one-time") ||
+  !itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.magical-fingertip-auction")?.conditions?.includes("After speaking to the old man")) {
+  errors.push("Treno's auction Key Item catalog must preserve Disc II/III repeat conditions, Mini-Cid's one-time offer, and Magical Fingertip's Excalibur prerequisites.");
+}
 const pinwheelExpectedPathIds = [
   "item-path.disc-1.exploring-lindblum-kingdom.pinwheel-hot-cold-digging",
   "item-path.disc-2.madain-sari.pinwheel-morrison-shop",

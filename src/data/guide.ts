@@ -3459,7 +3459,7 @@ export const sources = [
     publisher: "GameFAQs",
     url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/treno-auction-house",
     accessed: "2026-10-25",
-    notes: "Item-pool cross-check for Treno's auction, including Magician Robe (Disc II, repeatable, approximately 7,700 Gil), Fairy Earrings (Disc II, repeatable), Pearl Rouge (Disc II, repeatable, approximately 17,100 Gil), Promist Ring (after the Card Tournament, repeatable only when none are in inventory), Thief Gloves (after the Card Tournament, once only), the once-only Disc IV Ribbon offer, and Dark Matter's Odin summon. Auction prices vary with bidding, so the walkthrough does not store estimates as fixed Gil costs.",
+    notes: "Original PlayStation item-pool table for Treno's auction, including repeat flags, disc access, inventory conditions, and approximate prices. Its Key Item rows identify Griffin's Heart, Doga's Artifact, and Une's Mirror as repeatable from Disc II when none are carried; Mini-Cid as a one-time Disc II lot; Rat Tail as repeatable from Disc III when none is carried; and Magical Fingertip as a one-time Disc IV lot after the Excalibur prerequisites. It also lists Magician Robe, Fairy Earrings, Pearl Rouge, Promist Ring, Thief Gloves, the Disc IV Ribbon offer, and Dark Matter's Odin use. Bids vary, so listed estimates are not stored as fixed costs; exact release behavior remains unverified.",
   },
   {
     id: "jegged-treno-auction",
@@ -3467,7 +3467,7 @@ export const sources = [
     publisher: "Jegged",
     url: "https://jegged.com/Games/Final-Fantasy-IX/Side-Quests/Treno-Auction-House.html",
     accessed: "2026-10-28",
-    notes: "Independent auction item list and mechanics reference. It says the Reflect Ring can only be obtained once and lists Madain's Ring among the auction items; estimated/starting figures are not treated as fixed purchase prices because bids vary and GameFAQs publishes a different approximate Reflect Ring price.",
+    notes: "Independent auction item list and mechanics reference. It lists Griffin's Heart, Doga's Artifact, Une's Mirror, Rat Tail, Mini-Cid, and Magical Fingertip among the Key Items; the first four support the Treno resale/Excalibur chain, while Mini-Cid is a one-time lot. It says the auction list can be refreshed by leaving and re-entering, marks Reflect Ring as one-time, and lists Madain's Ring. Estimated/starting figures are not stored as fixed costs because bids vary; the guide does not identify a game build.",
   },
   {
     id: "jegged-treno-tournament",
@@ -5529,7 +5529,7 @@ const objectiveRecords: GameObjective[] = [
   },
   {
     id: "disc-2.treno.fairy-earrings-auction",
-    title: "Review the repeatable Fairy Earrings and Magician Robe auction offers",
+    title: "Review Treno's Disc II auction items, including Key Item lots",
     category: "collection",
     sourceIds: ["gamefaqs-treno-71891", "gamefaqs-treno-auction-71891", "gamefaqs-items-71891", "jegged-treno-auction"],
     chapterIds: ["disc-2.treno"],
