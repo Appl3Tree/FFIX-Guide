@@ -6587,6 +6587,41 @@ const landWormRepeatableLootPaths: ItemAcquisitionPath[] = landWormRepeatableLoo
     landWormLootEncounterIds,
   ),
 }));
+const hecteyesLootEncounterIds = [
+  "encounter.return-to-gaia.outer-continent-world-map",
+  "encounter.return-to-gaia.lost-continent-world-map",
+  "encounter.return-to-gaia.forgotten-continent-world-map",
+];
+const hecteyesRepeatableLootSlots = [
+  { method: "steal", slot: "common", itemId: "game-item.hi-potion", itemName: "Hi-Potion" },
+  { method: "steal", slot: "uncommon", itemId: "game-item.vaccine", itemName: "Vaccine" },
+  { method: "steal", slot: "semi-rare", itemId: "game-item.phoenix-pinion", itemName: "Phoenix Pinion" },
+  { method: "drop", slot: "common", itemId: "game-item.phoenix-down", itemName: "Phoenix Down" },
+  { method: "drop", slot: "uncommon", itemId: "game-item.vaccine", itemName: "Vaccine" },
+  { method: "drop", slot: "rare", itemId: "game-item.ether", itemName: "Ether" },
+] as const;
+const hecteyesRepeatableLootPaths: ItemAcquisitionPath[] = hecteyesRepeatableLootSlots.map((entry) => ({
+  id: `item-path.disc-4.return-to-gaia.hecteyes-${entry.itemId.replace("game-item.", "")}-${entry.slot}-${entry.method}`,
+  itemId: entry.itemId,
+  chapterId: "disc-4.return-to-gaia",
+  method: entry.method,
+  quantity: 1,
+  availability: "repeatable" as const,
+  conditions: entry.method === "steal"
+    ? `Before defeating Hecteyes, Steal one ${entry.itemName} from its ${entry.slot} slot in a listed Disc IV continent encounter; each attempt can fail, and no Hecteyes-specific rate is inferred.`
+    : `After a normal KO victory against Hecteyes, its ${entry.slot} drop slot can award one ${entry.itemName}; this is conditional, and no Hecteyes-specific rate is inferred.`,
+  notes: "GameFAQs lists Hecteyes in the Disc IV Outer, Lost, and Forgotten Continent rosters; RPGClassics says it appears at various Disc IV locations and corroborates the item identities without slot tiers. These are continent-level rosters, not exact tiles or fixed formations.",
+  enemyId: "enemy.hecteyes",
+  enemyLootSlot: entry.slot,
+  encounterIds: hecteyesLootEncounterIds,
+  sourceIds: repeatableEnemyLootPathSources(
+    ["rpgclassics-kraken-bestiary"],
+    "enemy.hecteyes",
+    entry.method,
+    entry.slot,
+    hecteyesLootEncounterIds,
+  ),
+}));
 
 const daliUndergroundLootSlots = [
   {
@@ -8513,6 +8548,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...armstrongRepeatableLootPaths,
   ...garudaRepeatableLootPaths,
   ...landWormRepeatableLootPaths,
+  ...hecteyesRepeatableLootPaths,
   ...daliUndergroundRegularLootPaths,
   ...lindblumKingdomLootPaths,
   ...condePetieFieldLootPaths,
