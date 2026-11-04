@@ -3170,6 +3170,40 @@ for (const { platform, records, expectedCount } of achievementCatalogs) {
   }
 }
 
+const treasureHunterObjective = objectives.find((objective) => objective.id === "disc-3.aerial-exploration.daguerreo-sweep");
+const treasureHunterWalkthroughStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.aerial-exploration")
+  ?.sections.flatMap((section) => section.steps)
+  .find((step) => step.id === "aerial-daguerreo-rank-and-synthesis");
+const treasureHunterAchievementSources = [
+  "jegged-treasure-hunter",
+  "gamefaqs-achievements-71891",
+  "gamefaqs-chocobo-hot-cold-ysf-9771",
+  "xboxachievements-FFIX-list",
+  "playstationtrophies-FFIX-list",
+];
+for (const { platform, records } of achievementCatalogs) {
+  const achievement = records.find((record) => record.id === "another-mans-treasure");
+  if (
+    !achievement ||
+    !achievement.criteria.includes("Rank S") ||
+    !achievement.guideObjectiveIds?.includes("disc-3.aerial-exploration.daguerreo-sweep") ||
+    !achievement.guideChapterIds?.includes("disc-3.aerial-exploration") ||
+    !achievement.guideNote?.includes("340 points") ||
+    !achievement.guideNote.includes("Hot & Cold digs and Stiltzkin purchases score zero") ||
+    !treasureHunterAchievementSources.every((sourceId) => achievement.guideSourceIds?.includes(sourceId))
+  ) {
+    errors.push(`${platform} Another Man's Treasure must link the Rank S criterion to Daguerreo, preserve the 340-point scoring guidance, and retain its source chain.`);
+  }
+}
+if (
+  !treasureHunterObjective?.chapterIds.includes("disc-3.aerial-exploration") ||
+  !treasureHunterWalkthroughStep?.objectiveIds?.includes("disc-3.aerial-exploration.daguerreo-sweep") ||
+  !treasureHunterWalkthroughStep.detail?.includes("Rank S requires 340 points") ||
+  !treasureHunterWalkthroughStep.detail.includes("Another Man's Treasure unlocks at Rank S")
+) {
+  errors.push("The Daguerreo Rank S achievement route must stay attached to its source-linked objective and walkthrough checkpoint.");
+}
+
 const ps4ParityIds = ps4Trophies.filter((record) => record.parityId !== "ps4-platinum").map((record) => record.parityId).sort();
 const xboxParityIds = xboxAchievements.map((record) => record.parityId).sort();
 const steamAchievementIds = new Set(steamAchievements.map((record) => record.id));

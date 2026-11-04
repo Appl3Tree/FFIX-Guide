@@ -140,6 +140,12 @@ const steamAchievementGuideMap: Record<string, Pick<SteamAchievement, "guideObje
   "sword-of-kings": { guideObjectiveIds: ["disc-4.return-to-gaia.magical-fingertip"] },
   "your-lucky-day": { guideObjectiveIds: ["disc-1.village-of-dali.your-lucky-day"] },
   "track-star": { guideChapterIds: ["disc-3.the-home-front"] },
+  "another-mans-treasure": {
+    guideObjectiveIds: ["disc-3.aerial-exploration.daguerreo-sweep"],
+    guideChapterIds: ["disc-3.aerial-exploration", "disc-4.final-preparations"],
+    guideNote: "Reach Rank S at 340 points: qualifying chests, searched field items, event-sequence items, and Treno Auction House key items are worth one point each; Chocobo world-map treasures are worth two. Hot & Cold digs and Stiltzkin purchases score zero. You do not need every treasure. Check the rank with the Four-Armed Man at Daguerreo; the achievement unlocks at Rank S. GameFAQs excludes Magical Fingertip and Pearl Rouge from the auction category, while Jegged does not name those exceptions.",
+    guideSourceIds: ["jegged-treasure-hunter", "gamefaqs-achievements-71891", "gamefaqs-chocobo-hot-cold-ysf-9771", "xboxachievements-FFIX-list", "playstationtrophies-FFIX-list"],
+  },
   "frog-wrangler": { guideObjectiveIds: ["disc-4.return-to-gaia.frog-catching"] },
   "hail-to-the-king": { guideObjectiveIds: ["disc-1.alexandria.jump-rope-king"] },
   "firin-mah-lazer": { guideObjectiveIds: ["disc-4.final-preparations.ozma-rewards"] },
@@ -158,7 +164,6 @@ const steamAchievementGuideMap: Record<string, Pick<SteamAchievement, "guideObje
   "back-online": { guideObjectiveIds: ["disc-4.return-to-gaia.mognet-central"] },
   "a-hunting-we-will-go": { guideObjectiveIds: ["disc-1.lindblum.festival-vivi-win"] },
   "taking-the-black": { guideChapterIds: ["disc-4.the-final-battle"] },
-  "another-mans-treasure": { guideChapterIds: ["disc-4.final-preparations"] },
   "driving-the-hard-bargain": { guideObjectiveIds: [
     "disc-1.burmecia.stiltzkin-1",
     "disc-2.cleyra.stiltzkin-2",
