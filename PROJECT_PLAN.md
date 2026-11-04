@@ -763,6 +763,8 @@ The next priority remains B02/B05: continue source-by-source review of remaining
 
 Cotton Robe source-scope note: [FFUniverse's Swedish guide](https://guide.ffuniverse.nu/images/ff9/ffuniverse-nu-ff9-guiden.pdf) lists the 1,000-Gil Wrist + Steepled Hat recipe at Black Mage Village in its Disc II table. Its Disc IV return section directs players to shop for some new stock and presents selected Disc IV lists; since it does not claim to show a complete carried-forward inventory, the omission does not settle the Disc IV Black Cat menu. Keep that candidate `window-unverified` pending a displayed-menu check.
 
+Gold Choker Daguerreo source follow-up: DrSlice's search-indexed Disk 3 synthesis table labels its shop Daguerro and omits Gold Choker; direct retrieval returned a cache miss. Recorded it as indirect, table-only counterevidence with a source-specific caveat, linked it to the item, recipe, candidate route, stock objective, walkthrough, research register, and audit, and retained `window-unverified`. The omission does not establish unavailable live stock or release/build behavior.
+
 The Cotton Robe review now includes FFDic's directly accessible Japanese item entry: Black Mage Village synthesis becomes possible after the mages return, with that route framed before the Disc III Shimmering Island transition. Its Disc IV Steepled Hat location is Burmecia's Mogshop; this does not settle whether Black Cat still lists the recipe.
 
 ### Research still outstanding

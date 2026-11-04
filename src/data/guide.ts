@@ -3734,6 +3734,14 @@ export const sources = [
     notes: "The page labels the shop Black Cat Synth Shop (Disk 4) and lists Gold Choker for 1,300 Gil from Linen Cuirass + Soft. The Disc IV recipe table also lists other recurring recipes but omits Cotton Robe, adding table-only counterevidence to the disputed candidate; omission does not prove absent live stock. This is a published Disc IV stock table, not direct verification of the live menu or release-specific behavior.",
   },
   {
+    id: "drslice-daguerreo-synthesis-disc3",
+    title: "Synthesis Expert's Synth Shop (Disk 3)",
+    publisher: "DrSlice",
+    url: "https://drslice.com/games/ff9/shop/40?d=1&o=sbuy",
+    accessed: "2026-11-03",
+    notes: "The search-indexed page labels the synthesis shop Daguerro (Disk 3) and displays its recipe table without Gold Choker (Linen Cuirass + Soft, 1,300 Gil). Direct retrieval returned a cache miss, so this is indirect, table-only counterevidence; it does not verify the live Disc III menu or prove the recipe is unavailable. The page does not identify release/build behavior.",
+  },
+  {
     id: "drslice-daguerreo-armory",
     title: "Daguerreo Weaponsmith's Armory (Disk 3)",
     publisher: "DrSlice",
@@ -7055,7 +7063,7 @@ const objectiveRecords: GameObjective[] = [
     id: "disc-3.aerial-exploration.daguerreo-stock",
     title: "Check final Disc III shop stock and learn any desired equipment abilities",
     category: "collection",
-    sourceIds: ["gamefaqs-aerial-exploration-71891", "gamefaqs-daguerreo-71891", "jegged-daguerreo", "elitegrindlab-daguerreo", "gamefaqs-shops-71891", "gamefaqs-items-71891", "gamefaqs-preparing-to-leave-71891", "gamefaqs-item-locations-54996", "gamefaqs-synthesis-xiamut-38565", "rpgclassics-shops", "drslice-daguerreo-armory", "cour89-daguerreo-shops", "ffwiki-synthesis", "vgkami-synthesis", "vriske-synthesis", "ff9guide-eidolons", "meristation-ff9-daguerreo-985845699", "jegged-fist-weapons", "kamigame-gold-choker", "jinsoku-accessory-list", "ffuniverse-ff9-guide"],
+    sourceIds: ["gamefaqs-aerial-exploration-71891", "gamefaqs-daguerreo-71891", "jegged-daguerreo", "elitegrindlab-daguerreo", "gamefaqs-shops-71891", "gamefaqs-items-71891", "gamefaqs-preparing-to-leave-71891", "gamefaqs-item-locations-54996", "gamefaqs-synthesis-xiamut-38565", "rpgclassics-shops", "drslice-daguerreo-armory", "drslice-daguerreo-synthesis-disc3", "cour89-daguerreo-shops", "ffwiki-synthesis", "vgkami-synthesis", "vriske-synthesis", "ff9guide-eidolons", "meristation-ff9-daguerreo-985845699", "jegged-fist-weapons", "kamigame-gold-choker", "jinsoku-accessory-list", "ffuniverse-ff9-guide"],
     chapterIds: ["disc-3.aerial-exploration", "disc-3.preparing-to-leave"],
     profileIds: ["comprehensive", "custom", "perfect"],
     verification: "partial",
