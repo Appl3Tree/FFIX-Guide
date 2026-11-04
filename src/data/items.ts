@@ -4410,6 +4410,8 @@ export const gameItems: GameItem[] = ([
   { id: "game-item.desert-boots", name: "Desert Boots", category: "equipment", sourceIds: [...desertBootsReferenceSources, ...burmeciaSources, "gorillawiki-treno-shops"], verification: "partial" },
   { id: "game-item.protection-bell", name: "Protection Bell", category: "key-item", sourceIds: burmeciaSources, verification: "partial" },
   { id: "game-item.moccha-coffee", name: "Moccha Coffee", category: "key-item", sourceIds: [...bohdenArchPickupSources, "rpgclassics-coffee"], verification: "partial" },
+  { id: "game-item.kirman-coffee", name: "Kirman Coffee", category: "key-item", sourceIds: ["gamefaqs-madain-sari-71891", "jegged-madain-sari", "gamerguides-madain-sari", "flactem-morrid-coffee", "gamerguides-rare-coffees", "rpgclassics-coffee"], verification: "partial" },
+  { id: "game-item.burman-coffee", name: "Burman Coffee", category: "key-item", sourceIds: ["gamefaqs-morrid-coffees-71891", "gamefaqs-card-tournament-71891", "jegged-rare-coffees", "jegged-treno-tournament", "rpgclassics-treno-tournament", "flactem-morrid-coffee", "flactem-disc-3-treno", "gamerguides-rare-coffees", "elitegrindlab-dali"], verification: "partial" },
   { id: "game-item.ether", name: "Ether", category: "consumable", sourceIds: [...bohdenArchPickupSources, ...lindblumFirstVisitPickupSources, "gamefaqs-chocobo-hot-cold-71891", "jegged-chocographs", ...evilForestPickupSources, ...daliUndergroundSources, "cavesofnarshe-dali-enemies", ...burmeciaSources, ...fossilRooSources, ...iifaTreeSources, "gamefaqs-stiltzkin-shopping-71891", "jegged-stiltzkin", ...mountGulugSources, ...tantarianSources, "gamefaqs-memoria-71891", "jegged-memoria-nova-dragon", "gamefaqs-the-final-battle-71891", "gamefaqs-monster-list-20490", "gamefaqs-enemy-list-71891", "jegged-bestiary-ogre", "jegged-kuja-necron-final-showdown", "gamefaqs-ice-cavern-71891", "jegged-ice-cavern", "gamefaqs-return-to-madain-sari-71891", "jegged-return-to-madain-sari", "rpgclassics-bounty-hunters", "elitegrindlab-madain-sari-eidolon-wall", "megane-kangaroo-disc4-burmecia-recovery", "gamefaqs-items-71891", "rpgclassics-synthesis"], verification: "partial" },
   { id: "game-item.phoenix-down", name: "Phoenix Down", category: "consumable", sourceIds: [...earlyPinnacleRocksPickupSources, ...evilForestPickupSources, ...daliUndergroundSources, ...burmeciaSources, ...iifaTreeSources, ...ipsensMogshopReentrySources, "gamefaqs-items-71891", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-cleyra-71891", "jegged-cleyra", "gamerguides-cleyra", "elitegrindlab-cleyra", "gamefaqs-return-to-alexandria-71891", ...iceCavernBossDropSources, "gamefaqs-enemy-list-71891", "jegged-bestiary-ogre", "gamefaqs-memoria-71891", "jegged-memoria-nova-dragon", "megane-kangaroo-disc4-burmecia-recovery", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.gysahl-greens", name: "Gysahl Greens", category: "consumable", sourceIds: gysahlGreensSources, verification: "partial" },
@@ -8658,6 +8660,33 @@ const bohdenArchItemPaths: ItemAcquisitionPath[] = [
   },
 ];
 
+const morridCoffeeItemPaths: ItemAcquisitionPath[] = [
+  {
+    id: "item-path.disc-2.madain-sari.kirman-coffee",
+    itemId: "game-item.kirman-coffee",
+    chapterId: "disc-2.madain-sari",
+    method: "hidden-pickup",
+    quantity: 1,
+    availability: "single-use",
+    conditions: "During the first Disc II visit to Madain Sari, search the left side of Eiko's kitchen among the supplies by the table and stairs for the Kirman Coffee Key Item. Keep it for Morrid's three-coffee quest.",
+    notes: "Flactem and Gamer Guides identify Burman, not Kirman, as the specifically time-sensitive coffee. The reviewed sources do not establish whether Kirman reappears on Madain Sari's second visit.",
+    walkthroughObjectiveIds: ["disc-2.madain-sari.kirman-coffee"],
+    sourceIds: ["gamefaqs-madain-sari-71891", "jegged-madain-sari", "gamerguides-madain-sari", "flactem-morrid-coffee", "gamerguides-rare-coffees", "rpgclassics-coffee"],
+  },
+  {
+    id: "item-path.disc-3.card-tournament.burman-coffee",
+    itemId: "game-item.burman-coffee",
+    chapterId: "disc-3.card-tournament",
+    method: "hidden-pickup",
+    quantity: 1,
+    availability: "conditional",
+    conditions: "During the Disc III Treno return, travel from South Gate to Dali and obtain Mayor's Key from the heater in the Mayor's House. Use it to open the windmill back room, claim the 30,000 Gil chest, then inspect it again and reach underneath for Burman Coffee. GameFAQs says the coffee remains obtainable any time after collecting the Key; other inspected coffee and route guides describe the pickup as tournament-only. Collect it on this detour before round three as the safe documented route, since later Dali access has not been independently verified.",
+    notes: "The Mayor's Key is the sourced missable condition. GameFAQs' Morrid's Coffees page says Burman can be collected any time after the Key; Flactem, Gamer Guides, and several route guides frame the pickup as limited to the Disc III tournament. The guide preserves this source conflict and does not claim a verified post-tournament recovery.",
+    walkthroughObjectiveIds: ["disc-3.card-tournament.dali-detour"],
+    sourceIds: ["gamefaqs-morrid-coffees-71891", "gamefaqs-card-tournament-71891", "jegged-rare-coffees", "jegged-treno-tournament", "rpgclassics-treno-tournament", "flactem-morrid-coffee", "flactem-disc-3-treno", "gamerguides-rare-coffees", "elitegrindlab-dali"],
+  },
+];
+
 const southGateItemPaths: ItemAcquisitionPath[] = [
   {
     id: "item-path.disc-1.journey-to-burmecia.bohden-gate-multina-racket",
@@ -9695,6 +9724,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...burmeciaMimicLootPaths,
   ...earlyDisc1ExplorationItemPaths,
   ...bohdenArchItemPaths,
+  ...morridCoffeeItemPaths,
   ...southGateItemPaths,
   {
     id: "item-path.disc-1.alexandria.masked-man-potion-steal",

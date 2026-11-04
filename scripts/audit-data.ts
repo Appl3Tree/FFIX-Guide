@@ -14435,6 +14435,47 @@ if (
 ) {
   errors.push("Bohden Arch must keep the Ether and Moccha Coffee pickups as separate source-linked item paths and checklist objectives at their documented locations.");
 }
+const morridCoffeeExpectations: [string, string, string, string, string, string[]][] = [
+  ["item-path.disc-1.exploring-lindblum-kingdom.bohden-arch-moccha-coffee", "game-item.moccha-coffee", "disc-1.exploring-lindblum-kingdom", "fixed-pickup", "disc-1.exploring-lindblum-kingdom.moccha-coffee", ["gamefaqs-exploring-lindblum-71891", "jegged-gizamaluke", "rpgclassics-coffee"]],
+  ["item-path.disc-2.madain-sari.kirman-coffee", "game-item.kirman-coffee", "disc-2.madain-sari", "hidden-pickup", "disc-2.madain-sari.kirman-coffee", ["gamefaqs-madain-sari-71891", "jegged-madain-sari", "rpgclassics-coffee"]],
+  ["item-path.disc-3.card-tournament.burman-coffee", "game-item.burman-coffee", "disc-3.card-tournament", "hidden-pickup", "disc-3.card-tournament.dali-detour", ["gamefaqs-morrid-coffees-71891", "gamefaqs-card-tournament-71891", "jegged-rare-coffees", "elitegrindlab-dali", "flactem-morrid-coffee", "gamerguides-rare-coffees"]],
+];
+const morridCoffeeAvailability = ["single-use", "single-use", "conditional"];
+const morridCoffeePaths = morridCoffeeExpectations.map(([pathId]) => itemAcquisitionPaths.find((path) => path.id === pathId));
+const morridCoffeeItemRecords = morridCoffeeExpectations.map(([, itemId]) => gameItems.find((item) => item.id === itemId));
+const morridCoffeeObjectives = morridCoffeeExpectations.map(([, , , , objectiveId]) => objectivesById.get(objectiveId));
+const morridCoffeeDaliWarning = missablesById.get("missable.disc-3.card-tournament.dali-detour");
+const morridCoffeeKirmanStep = walkthroughChapters
+  .find((chapter) => chapter.areaId === "disc-2.madain-sari")
+  ?.sections.flatMap((section) => section.steps)
+  .find((step) => step.id === "madain-sari-kirman-coffee");
+const morridCoffeeBurmanStep = walkthroughChapters
+  .find((chapter) => chapter.areaId === "disc-3.card-tournament")
+  ?.sections.flatMap((section) => section.steps)
+  .find((step) => step.id === "card-tournament-dali-mayor-key");
+const morridCoffeeSourceNotes = new Map(sources.map((source) => [source.id, source.notes]));
+if (
+  morridCoffeePaths.some((path) => !path) ||
+  morridCoffeePaths.some((path, index) => !path || path.itemId !== morridCoffeeExpectations[index][1] || path.chapterId !== morridCoffeeExpectations[index][2] || path.method !== morridCoffeeExpectations[index][3] || path.quantity !== 1 || path.availability !== morridCoffeeAvailability[index] || !path.walkthroughObjectiveIds?.includes(morridCoffeeExpectations[index][4]) || !morridCoffeeExpectations[index][5].every((sourceId) => path.sourceIds.includes(sourceId))) ||
+  morridCoffeeExpectations.flatMap(([, , , , , sourceIds]) => sourceIds).some((sourceId) => !sourceIds.has(sourceId)) ||
+  morridCoffeeItemRecords.some((item, index) => !item || item.name !== ["Moccha Coffee", "Kirman Coffee", "Burman Coffee"][index] || item.category !== "key-item" || !morridCoffeeExpectations[index][5].every((sourceId) => item.sourceIds.includes(sourceId))) ||
+  morridCoffeeObjectives.some((objective, index) => !objective || !morridCoffeeExpectations[index][5].every((sourceId) => objective.sourceIds.includes(sourceId))) ||
+  !morridCoffeePaths[1]?.conditions.includes("left side of Eiko's kitchen") ||
+  !morridCoffeePaths[2]?.conditions.includes("any time after collecting the Key") ||
+  !morridCoffeePaths[2]?.conditions.includes("later Dali access has not been independently verified") ||
+  !morridCoffeePaths[2]?.notes?.includes("tournament") ||
+  !morridCoffeeDaliWarning?.nextAvailability?.includes("any time thereafter") ||
+  !morridCoffeeDaliWarning?.nextAvailability?.includes("tournament-only") ||
+  !morridCoffeeDaliWarning?.recovery.includes("If the Key was missed") ||
+  !morridCoffeeKirmanStep?.objectiveIds.includes("disc-2.madain-sari.kirman-coffee") ||
+  !morridCoffeeBurmanStep?.objectiveIds.includes("disc-3.card-tournament.dali-detour") ||
+  !morridCoffeeBurmanStep?.detail.includes("any time after collecting Mayor's Key") ||
+  !morridCoffeeBurmanStep?.detail.includes("tournament-only") ||
+  !morridCoffeeSourceNotes.get("gamefaqs-morrid-coffees-71891")?.includes("any time thereafter") ||
+  !morridCoffeeSourceNotes.get("elitegrindlab-dali")?.includes("before the final round")
+) {
+  errors.push("Morrid's Coffee catalog must link all three named Key Items to their pickups and checklist objectives, and distinguish the missable Mayor's Key condition from conflicting Burman Coffee timing reports.");
+}
 const earlyExplorationAcquisitionExpectations: [string, string, number, "chocograph" | "chest", string, string[]][] = [
   ["item-path.disc-1.exploring-lindblum-kingdom.streamside-elixir", "game-item.elixir", 2, "chocograph", "disc-1.exploring-lindblum-kingdom.first-chocographs", ["gamefaqs-exploring-lindblum-71891", "gamefaqs-chocobo-hot-cold-71891", "jegged-chocographs"]],
   ["item-path.disc-1.exploring-lindblum-kingdom.streamside-hi-potion", "game-item.hi-potion", 3, "chocograph", "disc-1.exploring-lindblum-kingdom.first-chocographs", ["gamefaqs-exploring-lindblum-71891", "gamefaqs-chocobo-hot-cold-71891", "jegged-chocographs"]],
