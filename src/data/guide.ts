@@ -1758,6 +1758,14 @@ export const sources = [
     notes: "Lists a Lv. 6 recommendation but also reports Black Waltz 3 at about 650 HP, with Meteor, a time limit, and steal items that conflict with the cross-checked Cargo Ship record. Its party-level suggestion is excluded from guidance; the page does not identify a game build or platform.",
   },
   {
+    id: "game-dog-leveling-guide",
+    title: "Leveling efficiency — story level recommendations (Japanese)",
+    publisher: "Game Dog",
+    url: "https://game.konomi.app/ff9/guides/leveling",
+    accessed: "2026-11-04",
+    notes: "Gives a story-progression benchmark of party Lv. 25–28 for Hilgigars and says poison prevention is important. The page does not identify a platform/build or explain this target. Its poison warning conflicts with the reviewed GameFAQs and Jegged move lists, which name Hiphop/Knockdown, Earthquake, and Curaga without a poison attack. Retain the level range as an uncorroborated, source-specific outlier, not a validated minimum; translation and gameplay behavior remain unverified.",
+  },
+  {
     id: "jegged-cargo-ship",
     title: "Final Fantasy IX Walkthrough: The Cargo Ship to Lindblum",
     publisher: "Jegged",

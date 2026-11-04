@@ -8236,15 +8236,19 @@ const hilgigarsPrepSection = walkthroughChapters.find((chapter) => chapter.areaI
 const hilgigarsPrepStep = hilgigarsPrepSection?.steps.find((step) => step.id === "mountain-path-encounters-and-boss-prep");
 if (!hilgigarsPreparation || hilgigarsPreparation.suggestedLevelRange !== undefined ||
   !hilgigarsPreparation.levelRationale.includes("21 or higher") ||
-  !hilgigarsPreparation.levelRationale.includes("single-source") ||
+  !hilgigarsPreparation.levelRationale.includes("25–28") ||
+  !hilgigarsPreparation.levelRationale.includes("higher range is uncorroborated") ||
   !hilgigarsPreparation.levelRationale.includes("enemy's stat") ||
+  hilgigarsPreparation.confidence !== "disputed" ||
   !hilgigarsPreparation.sourceIds.includes("kamigame-hilgigars") ||
+  !hilgigarsPreparation.sourceIds.includes("game-dog-leveling-guide") ||
   !hilgigarsPreparation.sourceIds.includes("gamefaqs-conde-petie-mountain-path-71891") ||
   !hilgigarsPrepSection?.sourceIds.includes("kamigame-hilgigars") ||
-  !hilgigarsPrepStep?.text.includes("Lv. 21 or higher") ||
-  !hilgigarsPrepStep.detail?.includes("does not identify the platform or build") ||
+  !hilgigarsPrepSection.sourceIds.includes("game-dog-leveling-guide") ||
+  !hilgigarsPrepStep?.text.includes("Lv. 21+ or Lv. 25–28") ||
+  !hilgigarsPrepStep.detail?.includes("not supported by the reviewed GameFAQs/Jegged move lists") ||
   !hilgigarsPrepStep.detail.includes("Excalibur II")) {
-  errors.push("Hilgigars preparation must retain the optional, single-source Lv. 21+ benchmark, distinguish it from the enemy's Level 28 stat, and keep timed low-EXP routes separate.");
+  errors.push("Hilgigars preparation must preserve the disputed optional Lv. 21+ and Lv. 25–28 sources, distinguish them from its Level 28 enemy stat, flag the unsupported poison warning, and keep timed low-EXP routes separate.");
 }
 const burmeciaCityLootEncounterId = "encounter.burmecia.city-random-pool";
 const burmeciaCityPool = enemyEncounters.find((encounter) => encounter.id === burmeciaCityLootEncounterId);
