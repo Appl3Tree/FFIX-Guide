@@ -711,17 +711,22 @@ if (
   !trenoAteWarning.note.includes("neither the mirror nor other inspected routes confirms that fallback") ||
   !trenoAteWarning.note.includes("underlying guide is not identified") ||
   !trenoAteWarning.recovery.includes("not verified rescue guarantees") ||
+  !trenoAteWarning.recovery.includes("one Steam discussion report it is forced/automatic") ||
   !trenoAteWarning.recovery.includes("Jegged documents returning up the opened ladder") ||
-  !trenoFirstSixStep?.detail.includes("GameFAQs 79143 and FFExtreme say Unexpected Visitor is forced") ||
-  !trenoFirstSixStep.detail.includes("one Trophies Hunter guide variant says it starts automatically") ||
+  !trenoAteWarning.sourceIds.includes("steam-treno-ate-discussion") ||
+  !trenoAteWarning.sourceIds.includes("steam-community-ate-guide") ||
+  !trenoAteWarning.sourceIds.includes("rpgclassics-treno") ||
+  !trenoFirstSixStep?.detail.includes("GameFAQs 79143, FFExtreme, and a Steam discussion report that Unexpected Visitor is forced/automatic") ||
+  !trenoFirstSixStep.detail.includes("Jegged calls it optional") ||
   !trenoFirstSixStep.detail.includes("no accessed route verifies that fallback") ||
   !trenoFirstSixStep.detail.includes("unnamed guide's additional tower-return fallback") ||
   trenoCrimeStep?.kind !== "cutoff" ||
   !trenoCrimeStep.text.includes("After Doctor Tot opens the hatch") ||
   !trenoCrimeStep.text.includes("If you have already descended") ||
-  !trenoCrimeStep.detail.includes("before proceeding through the dungeon")
+  !trenoCrimeStep.detail.includes("RPGClassics calls it a hidden ATE") ||
+  !trenoCrimeStep.detail.includes("Exact playback mode and release parity remain unverified")
 ) {
-  errors.push("Treno's first-six ATE route, conflicting Trophies Hunter guide variants, unverified tower-return fallback, and Crime and Punishment exit options must remain explicit.");
+  errors.push("Treno's first-six route, conflicting Unexpected Visitor playback reports, unverified tower-return fallback, and Crime and Punishment mode uncertainty must remain explicit.");
 }
 
 const aftermathSomethingWashedAshore = activeTimeEvents.find((event) => event.objectiveId === "ate.lindblum-something-washed-ashore");
@@ -1024,8 +1029,17 @@ if (activeTimeEvents.filter((event) => event.triggerMode === "player-selected").
   errors.push("Only the sixty source-confirmed player-selected ATEs may be marked player-selected until more events are verified.");
 }
 const trenoUnexpectedVisitorEvent = activeTimeEvents.find((event) => event.objectiveId === "ate.treno-unexpected-visitor");
-if (trenoUnexpectedVisitorEvent?.triggerMode !== "unverified" || !trenoUnexpectedVisitorEvent.note?.includes("automatically on approaching the Auction House") || !trenoUnexpectedVisitorEvent.note?.includes("no accessed guide identifies that source")) {
-  errors.push("Unexpected Visitor's conflicting automatic-start reports must remain unverified instead of being generalized as its trigger mode.");
+const trenoCrimeAndPunishmentEvent = activeTimeEvents.find((event) => event.objectiveId === "ate.treno-crime-and-punishment");
+if (
+  trenoUnexpectedVisitorEvent?.triggerMode !== "unverified" ||
+  !trenoUnexpectedVisitorEvent.sourceIds.includes("steam-treno-ate-discussion") ||
+  !trenoUnexpectedVisitorEvent.note?.includes("keep triggerMode unverified pending direct prompt-color/playback confirmation") ||
+  trenoCrimeAndPunishmentEvent?.triggerMode !== "unverified" ||
+  !trenoCrimeAndPunishmentEvent.sourceIds.includes("rpgclassics-treno") ||
+  !trenoCrimeAndPunishmentEvent.sourceIds.includes("steam-community-ate-guide") ||
+  !trenoCrimeAndPunishmentEvent.note?.includes("blue/selectable prompt or gray/automatic playback")
+) {
+  errors.push("Unexpected Visitor and Crime and Punishment must retain their source-linked, unresolved Treno prompt modes until direct playback behavior is confirmed.");
 }
 const daliDaggerTriesHarderEvent = activeTimeEvents.find((event) => event.objectiveId === "ate.dali-dagger-tries-harder");
 const daliAteWarning = missables.find((missable) => missable.id === "missable.disc-1.village-of-dali.ates");

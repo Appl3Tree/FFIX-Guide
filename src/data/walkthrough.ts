@@ -1724,7 +1724,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "treno-ate-route",
         title: "First visit — follow the ATE route before exploring",
         summary: "The first six ATEs follow a safe screen route. Avoid the Auction House screen and city item sweep until all six are checked.",
-        sourceIds: ["gamefaqs-treno-71891", "gamefaqs-treno-79143", "jegged-treno", "gamerguides-treno", "elitegrindlab-treno", "trueachievements-treno-ate-walkthrough", "trophieshunter-movie-critic"],
+        sourceIds: ["gamefaqs-treno-71891", "gamefaqs-treno-79143", "jegged-treno", "gamerguides-treno", "elitegrindlab-treno", "trueachievements-treno-ate-walkthrough", "trophieshunter-movie-critic", "steam-treno-ate-discussion"],
         steps: [
           {
             id: "treno-save-and-tradition",
@@ -1736,7 +1736,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "treno-six-screen-ates",
             kind: "cutoff",
             text: "Follow Dagger's path in order: go west for Pursuit, descend the stairs for Confusion, head south for Ambition, return to the entrance and take the right-hand stairs for Meeting Place, then go north one screen for Unexpected Visitor. Do not enter the Auction House or stop for city pickups before the route reaches Unexpected Visitor.",
-            detail: "GameFAQs, Jegged, Gamer Guides, and EliteGrindLab agree on this screen route. GameFAQs 71891 says entering the Auction House closes unviewed ATEs except Unexpected Visitor and Crime and Punishment. GameFAQs 79143 and FFExtreme say Unexpected Visitor is forced on the northward route if it remains unseen; one Trophies Hunter guide variant says it starts automatically on approaching the Auction House. The mirror includes a checklist in the conservative order and a separate TrueAchievements procedure that puts Unexpected Visitor before Ambition, so this is a guide-order conflict, not proof of release differences. EliteGrindLab's synthesis relays an unnamed guide's additional tower-return fallback for the sixth ATE; the underlying guide is not identified and no accessed route verifies that fallback. Do not deliberately defer the safe north-screen viewing. Keep the outside-Treno save until all seven are checked.",
+            detail: "GameFAQs, Jegged, Gamer Guides, and EliteGrindLab agree on this screen route. GameFAQs 71891 says entering the Auction House closes unviewed ATEs except Unexpected Visitor and Crime and Punishment. GameFAQs 79143, FFExtreme, and a Steam discussion report that Unexpected Visitor is forced/automatic on the northward approach if still unseen; Jegged calls it optional and the safe routes tell players to activate or view it. The sources therefore disagree about its mode at the earlier prompt, so view it at the first opportunity and keep its mode unverified until direct prompt/playback behavior is confirmed. Trophies Hunter also includes a guide variant that puts Unexpected Visitor before Ambition; the mirror has conflicting order procedures, not proof of release differences. EliteGrindLab's synthesis relays an unnamed guide's additional tower-return fallback for the sixth ATE; the underlying guide is not identified and no accessed route verifies that fallback. Keep the outside-Treno save until all seven are checked.",
           },
           {
             id: "treno-power-belt-intercept",
@@ -1795,7 +1795,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "treno-supersoft-and-exit",
         title: "Doctor Tot's tower — Supersoft and the final ATE",
         summary: "Resolve the Treno story scenes, collect the west-walkway dagger, then see Crime and Punishment before continuing through Gargan Roo.",
-        sourceIds: ["gamefaqs-treno-71891", "gamefaqs-treno-auction-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "gorillawiki-treno-shops", "jegged-treno", "gamerguides-treno", "elitegrindlab-treno"],
+        sourceIds: ["gamefaqs-treno-71891", "gamefaqs-treno-auction-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "rpgclassics-treno", "gorillawiki-treno-shops", "jegged-treno", "gamerguides-treno", "elitegrindlab-treno", "steam-community-ate-guide"],
         steps: [
           {
             id: "treno-story-scenes",
@@ -1827,8 +1827,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "treno-crime-and-punishment-ate",
             kind: "cutoff",
-            text: "After Doctor Tot opens the hatch, leave the tower into Treno to trigger Crime and Punishment before continuing through Gargan Roo. If you have already descended, climb back up and exit the tower, then return to the hatch. Confirm all seven Treno ATEs before proceeding.",
-            detail: "GameFAQs and Gamer Guides have Steiner leave the tower immediately after the hatch opens, before entering Gargan Roo. Jegged and a Trophies Hunter guide variant also document descending the opened ladder once, climbing back up, and exiting the tower for Crime and Punishment before descending to continue. This keeps the checkpoint after the hatch opens and before proceeding through the dungeon; it is not limited to the first descent. Exact live trigger behavior and release parity remain unverified.",
+            text: "After Doctor Tot opens the hatch, leave the tower into Treno and check for Crime and Punishment before continuing through Gargan Roo. If you have already descended, climb back up and exit the tower, then return to the hatch. Confirm all seven Treno ATEs before proceeding.",
+            detail: "GameFAQs and Gamer Guides have Steiner leave the tower immediately after the hatch opens, before entering Gargan Roo. Jegged and a Trophies Hunter guide variant also document descending the opened ladder once, climbing back up, and exiting the tower for Crime and Punishment before descending to continue. RPGClassics calls it a hidden ATE that is available outside the tower, and the Steam ATE checklist says it may also trigger after entering Gargan Roo; neither source identifies whether it auto-plays or requires selection. This keeps the checkpoint after the hatch opens and before proceeding through the dungeon; it is not limited to the first descent. Exact playback mode and release parity remain unverified.",
             objectiveIds: ["disc-2.treno.ates"],
           },
         ],
