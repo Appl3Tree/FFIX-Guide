@@ -13185,9 +13185,10 @@ if (
   !braveSuitUpdatedShopsSection?.sourceIds.includes("ffmaster-synthesis") ||
   !braveSuitUpdatedShopsStep?.detail.includes("FFMASTER's Japanese Disc IV Black Mage Village table also lists the same ingredients for 26,000 Gil") ||
   !braveSuitUpdatedShopsStep?.detail.includes("FFMASTER's Japanese Disc IV table also lists Cachusha from Magus Hat + Rubber Helm (1,000 Gil) and Coral Ring from Lightning Staff + Rod (1,200 Gil)") ||
+  !braveSuitUpdatedShopsStep?.detail.includes("FFMASTER's Japanese Disc IV table also lists the two-Dagger formula for 2,000 Gil") ||
   !braveSuitFfmasterSource?.notes.includes("It lists Cachusha from Magus Hat + Rubber Helm for 1,000 Gil and Coral Ring from Lightning Staff + Rod for 1,200 Gil") ||
-  !braveSuitFfmasterSource?.notes.includes("The same table lists Brave Suit from Mythril Vest + Mythril Rod for 26,000 Gil") ||
-  !braveSuitFfmasterSource.notes.includes("GameFAQs Shops' 20,000-Gil row")
+  !braveSuitFfmasterSource?.notes.includes("The same table lists Brave Suit from Mythril Vest + Mythril Rod for 26,000 Gil and Rune Tooth from two Mythril Daggers for 2,000 Gil") ||
+  !braveSuitFfmasterSource.notes.includes("GameFAQs Shops' 20,000-Gil and 1,000-Gil rows")
 ) {
   errors.push("The Disc IV Brave Suit recipe must retain the 26,000-Gil FFMASTER table cross-check across its item, path, recipe, Disc IV checkpoint, and audit while preserving GameFAQs Shops' 20,000-Gil price conflict.");
 }
