@@ -8291,10 +8291,10 @@ const allEnemyRecords: EnemyRecord[] = [
       { field: "Gil", value: 5156, sourceIds: ["gamefaqs-lost-continent-71891"], verification: "single-source" },
     ],
     steals: [
-      { slot: "common", itemId: null, itemName: "Tent", sourceIds: ["gamefaqs-lost-continent-71891"], note: "Tent is not yet a normalized game-item record." },
-      { slot: "uncommon", itemId: "game-item.ether", sourceIds: ["gamefaqs-lost-continent-71891"] },
-      { slot: "semi-rare", itemId: "game-item.elixir", sourceIds: ["gamefaqs-lost-continent-71891"] },
-      { slot: "rare", itemId: "game-item.elixir", sourceIds: ["gamefaqs-lost-continent-71891"] },
+      sourcedLoot("common", "game-item.tent", ["gamefaqs-lost-continent-71891", "gamefaqs-enemy-list-71891", "rpgclassics-bestiary-n-s"]),
+      sourcedLoot("uncommon", "game-item.ether", ["gamefaqs-lost-continent-71891", "gamefaqs-enemy-list-71891", "rpgclassics-bestiary-n-s"]),
+      sourcedLoot("semi-rare", "game-item.elixir", ["gamefaqs-lost-continent-71891", "gamefaqs-enemy-list-71891", "rpgclassics-bestiary-n-s"]),
+      sourcedLoot("rare", "game-item.elixir", ["gamefaqs-lost-continent-71891", "gamefaqs-enemy-list-71891", "rpgclassics-bestiary-n-s"]),
     ],
     drops: [
       { slot: "always", itemId: "game-item.ether", sourceIds: ["gamefaqs-lost-continent-71891"] },
@@ -8322,12 +8322,12 @@ const allEnemyRecords: EnemyRecord[] = [
     routeObjectiveIds: [twisterObjectiveId, sweepObjectiveId],
     missableIds: [twisterMissableId, sweepMissableId],
     cutoffIds: [twisterCutoffId, storyExitCutoffId],
-    sourceIds: [...gulugSources, "gamefaqs-abilities-71891", "gamefaqs-memoria-71891"],
+    sourceIds: [...gulugSources, "gamefaqs-enemy-list-71891", "rpgclassics-bestiary-n-s", "gamefaqs-abilities-71891", "gamefaqs-memoria-71891"],
     coverage: "partial",
     notes: [
       "GameFAQs and Jegged describe a two-dragon ambush, the solo mineshaft fight, and a final pair. EliteGrindLab reports roughly five dragons across three ambushes while noting that its reviewed sources disagree on whether there are three or four encounter groups; the exact grouping remains unresolved.",
       "The EXP tables conflict: GameFAQs lists 23,377, while EliteGrindLab lists 22,377. Both values are preserved rather than selected.",
-      "GameFAQs lists Tent as the common steal. Tent is not yet normalized in the item catalog, so that row retains the source name instead of an item link.",
+      "GameFAQs assigns Tent, Ether, and two separate Elixir slots across the Common, Uncommon, Semi-Rare, and Rare steals. RPGClassics confirms those item identities without tier labels; the item catalog links each slot separately and does not infer steal odds.",
     ],
   },
   {

@@ -5306,7 +5306,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "lost-continent-gulug-first-red-dragons",
             kind: "combat",
             text: "On the return from the Gaia Gear path, fight the fixed pair of Red Dragons. If Quina still needs Twister, use Eat before defeating either dragon. Use Wind-reducing equipment or status abilities if available, and heal between attacks.",
-            detail: "Twister can hit the whole party and its damage varies. These Red Dragons are scripted, and this is the earlier opportunity. If Quina misses it, GameFAQs confirms another teacher in Memoria: use Eat on the revived Tiamat in Crystal World before Deathguise.",
+            detail: "Each Red Dragon has Common Tent, Uncommon Ether, Semi-Rare Elixir, and Rare Elixir steal slots; each attempt can fail, and the same one-time opportunities recur in the later solo fight and final pair. The item types have other sources, so these steals are optional extra copies. Twister can hit the whole party and its damage varies. If Quina misses it here, GameFAQs confirms another teacher in Memoria: use Eat on the revived Tiamat in Crystal World before Deathguise.",
             objectiveIds: ["disc-3.lost-continent.mount-gulug-blue-magic"],
           },
           {
@@ -5334,7 +5334,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "lost-continent-gulug-solo-dragon-elixir",
             kind: "combat",
             text: "Climb to the next building. A Red Dragon breaks through the wall; defeat it rather than fleeing, then open the chest at the end for an Elixir.",
-            detail: "This Elixir chest is tied to completing the solo dragon encounter. If Quina still needs Twister, this is another fixed Red Dragon opportunity.",
+            detail: "Before defeating it, Zidane can try the Red Dragon's four steal slots for Tent, Ether, and Elixirs. Each attempt can fail. This is another fixed Twister opportunity for Quina, and the Elixir chest appears only after winning the encounter.",
             objectiveIds: ["disc-3.lost-continent.mount-gulug-sweep", "disc-3.lost-continent.mount-gulug-blue-magic"],
           },
           {
@@ -5347,7 +5347,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "lost-continent-gulug-final-red-dragons",
             kind: "combat",
             text: "At the bottom of the well, fight the final pair of Red Dragons. If Quina is in the party and still needs Twister, use Eat before defeating them. After the battle, recover before entering the broken wall.",
-            detail: "This is the last fixed Red Dragon group in Mount Gulug. GameFAQs's Memoria walkthrough confirms that the revived Tiamat in Crystal World can also teach Twister before Deathguise, so missing this local opportunity does not make the skill unavailable.",
+            detail: "This is the last modeled fixed Red Dragon group in Mount Gulug and another opportunity to try the Common Tent, Uncommon Ether, and both Elixir steal slots before either dragon falls. The slot attempts can fail; no total number of encounter groups is inferred because sources count the sequence differently. GameFAQs's Memoria walkthrough confirms that the revived Tiamat in Crystal World can also teach Twister before Deathguise.",
             objectiveIds: ["disc-3.lost-continent.mount-gulug-blue-magic"],
           },
         ],

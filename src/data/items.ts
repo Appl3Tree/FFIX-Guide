@@ -1045,6 +1045,8 @@ const fossilRooShopAccessSourceIds = ["gamefaqs-fossil-roo-reentry-qa", "jegged-
 const oeilvertSources = ["gamefaqs-forgotten-continent-71891", "gamefaqs-items-71891", "jegged-oeilvert", "elitegrindlab-oeilvert"];
 const arkBossPathSources = [...new Set([...oeilvertSources, "gamefaqs-enemy-list-71891"])];
 const mountGulugSources = ["gamefaqs-lost-continent-71891", "gamefaqs-enemy-list-71891", "gamefaqs-items-71891", "jegged-mount-gulug", "gamerguides-mount-gulug", "elitegrindlab-mount-gulug"];
+const redDragonLootEncounterIds = ["encounter.mount-gulug.red-dragon-return-pair", "encounter.mount-gulug.red-dragon-mineshaft", "encounter.mount-gulug.red-dragon-lower-pair"];
+const redDragonLootPathSources = [...new Set([...mountGulugSources, "rpgclassics-bestiary-n-s"])];
 const tantarianSources = ["gamefaqs-return-to-alexandria-71891", "gamefaqs-trouble-on-home-front-71891", "gamefaqs-items-71891", "rpgclassics-bestiary-t-z", "jegged-return-to-alexandria-castle", "jegged-trouble-on-home-front", "gamerguides-alexandria-castle-2"];
 const tantarianEncounterLinkSources = [...new Set([...tantarianSources, "cavesofnarshe-tantarian", "gamefaqs-boss-guide-31490", "neoseeker-ffix-walkthrough-1816852", "squareenix-tantarian"])];
 const alexandriaBeatrixEncounterSources = ["gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "elitegrindlab-missables", "gamefaqs-boss-guide-31490"];
@@ -14952,8 +14954,64 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     conditions: "Each defeated fixed Red Dragon drops one Ether. Walkthroughs differ on whether the scripted sequence is counted as three or four encounters, so this path does not claim a total copy count.",
     enemyId: "enemy.red-dragon",
     enemyLootSlot: "always",
-    encounterIds: ["encounter.mount-gulug.red-dragon-return-pair", "encounter.mount-gulug.red-dragon-mineshaft", "encounter.mount-gulug.red-dragon-lower-pair"],
-    sourceIds: ["gamefaqs-lost-continent-71891", "gamefaqs-enemy-list-71891", "gamefaqs-items-71891", "jegged-mount-gulug", "elitegrindlab-mount-gulug"],
+    encounterIds: redDragonLootEncounterIds,
+    sourceIds: redDragonLootPathSources,
+  },
+  {
+    id: "item-path.disc-3.lost-continent.red-dragon-tent-common-steal",
+    itemId: "game-item.tent",
+    chapterId: "disc-3.lost-continent",
+    method: "steal",
+    quantity: 1,
+    availability: "one-time-encounter",
+    conditions: "Before defeating a fixed Red Dragon, attempt to Steal one Tent from its Common slot; the attempt can fail. The linked Mount Gulug groups are one-time encounters.",
+    notes: "GameFAQs assigns Tent to the Common slot; RPGClassics confirms Tent on Red Dragon's table without slot tiers. This path links the three modeled fixed groups without resolving source differences in how the sequence is counted; each dragon is a separate steal opportunity, and no odds are inferred.",
+    enemyId: "enemy.red-dragon",
+    enemyLootSlot: "common",
+    encounterIds: redDragonLootEncounterIds,
+    sourceIds: redDragonLootPathSources,
+  },
+  {
+    id: "item-path.disc-3.lost-continent.red-dragon-ether-uncommon-steal",
+    itemId: "game-item.ether",
+    chapterId: "disc-3.lost-continent",
+    method: "steal",
+    quantity: 1,
+    availability: "one-time-encounter",
+    conditions: "Before defeating a fixed Red Dragon, attempt to Steal one Ether from its Uncommon slot; the attempt can fail. The linked Mount Gulug groups are one-time encounters.",
+    notes: "GameFAQs assigns Ether to the Uncommon slot; RPGClassics confirms Ether on Red Dragon's table without slot tiers. This path links the three modeled fixed groups without resolving source differences in how the sequence is counted; each dragon is a separate steal opportunity, and no odds are inferred.",
+    enemyId: "enemy.red-dragon",
+    enemyLootSlot: "uncommon",
+    encounterIds: redDragonLootEncounterIds,
+    sourceIds: redDragonLootPathSources,
+  },
+  {
+    id: "item-path.disc-3.lost-continent.red-dragon-elixir-semi-rare-steal",
+    itemId: "game-item.elixir",
+    chapterId: "disc-3.lost-continent",
+    method: "steal",
+    quantity: 1,
+    availability: "one-time-encounter",
+    conditions: "Before defeating a fixed Red Dragon, attempt to Steal one Elixir from its Semi-Rare slot; the attempt can fail. The linked Mount Gulug groups are one-time encounters.",
+    notes: "GameFAQs assigns one Elixir to the Semi-Rare slot; RPGClassics confirms Elixir on Red Dragon's table without slot tiers. This is distinct from Red Dragon's Rare Elixir slot. Each dragon is a separate steal opportunity, and no odds are inferred.",
+    enemyId: "enemy.red-dragon",
+    enemyLootSlot: "semi-rare",
+    encounterIds: redDragonLootEncounterIds,
+    sourceIds: redDragonLootPathSources,
+  },
+  {
+    id: "item-path.disc-3.lost-continent.red-dragon-elixir-rare-steal",
+    itemId: "game-item.elixir",
+    chapterId: "disc-3.lost-continent",
+    method: "steal",
+    quantity: 1,
+    availability: "one-time-encounter",
+    conditions: "Before defeating a fixed Red Dragon, attempt to Steal one Elixir from its Rare slot; the attempt can fail. The linked Mount Gulug groups are one-time encounters.",
+    notes: "GameFAQs assigns one Elixir to the Rare slot; RPGClassics confirms Elixir on Red Dragon's table without slot tiers. This is distinct from Red Dragon's Semi-Rare Elixir slot. Each dragon is a separate steal opportunity, and no odds are inferred.",
+    enemyId: "enemy.red-dragon",
+    enemyLootSlot: "rare",
+    encounterIds: redDragonLootEncounterIds,
+    sourceIds: redDragonLootPathSources,
   },
   {
     id: "item-path.disc-3.lost-continent.grenade-ore-steal",

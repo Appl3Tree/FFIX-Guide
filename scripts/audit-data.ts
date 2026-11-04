@@ -14729,6 +14729,27 @@ if (!redDragonLootRecord || !redDragonEtherSlot || !redDragonEtherPath ||
     .some((sourceId) => !redDragonEtherPath.sourceIds.includes(sourceId))) {
   errors.push("Red Dragon's guaranteed Ether path must link its Always slot to each fixed Mount Gulug encounter without asserting the disputed total yield.");
 }
+const redDragonStealExpectations = [
+  { slot: "common", itemId: "game-item.tent", pathId: "item-path.disc-3.lost-continent.red-dragon-tent-common-steal" },
+  { slot: "uncommon", itemId: "game-item.ether", pathId: "item-path.disc-3.lost-continent.red-dragon-ether-uncommon-steal" },
+  { slot: "semi-rare", itemId: "game-item.elixir", pathId: "item-path.disc-3.lost-continent.red-dragon-elixir-semi-rare-steal" },
+  { slot: "rare", itemId: "game-item.elixir", pathId: "item-path.disc-3.lost-continent.red-dragon-elixir-rare-steal" },
+] as const;
+for (const expected of redDragonStealExpectations) {
+  const stealSlot = redDragonLootRecord?.steals.find((slot) => slot.slot === expected.slot && slot.itemId === expected.itemId);
+  const path = itemAcquisitionPaths.find((candidate) => candidate.id === expected.pathId);
+  if (!stealSlot || !path || path.itemId !== expected.itemId || path.method !== "steal" || path.enemyId !== "enemy.red-dragon" ||
+    path.enemyLootSlot !== expected.slot || path.availability !== "one-time-encounter" || path.quantity !== 1 ||
+    !sameSortedValues(path.encounterIds ?? [], redDragonLootEncounterIds) ||
+    !path.conditions.includes("Before defeating") || !path.conditions.includes("attempt can fail") ||
+    !path.notes?.includes("GameFAQs") || !path.notes.includes("RPGClassics") || !path.notes.includes("no odds are inferred") ||
+    redDragonLootEncounters.some((encounter) => !encounter || encounter.kind !== "fixed" ||
+      !encounter.formation.some((member) => member.enemyId === "enemy.red-dragon")) ||
+    [...new Set([...(stealSlot?.sourceIds ?? []), ...redDragonLootEncounters.flatMap((encounter) => encounter?.sourceIds ?? [])])]
+      .some((sourceId) => !path.sourceIds.includes(sourceId))) {
+    errors.push(`Red Dragon ${expected.slot} steal must link its exact item slot to all modeled fixed encounters with sourced, chance-based conditions.`);
+  }
+}
 if (!tantarianDisc2Encounter || tantarianDisc2Encounter.chapterId !== "disc-2.return-to-alexandria" ||
   !tantarianDisc2Encounter.notes.some((note) => note.includes("first of two")) ||
   !tantarianDisc3Encounter || tantarianDisc3Encounter.chapterId !== "disc-3.trouble-on-the-home-front" ||
