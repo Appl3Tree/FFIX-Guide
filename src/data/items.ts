@@ -327,6 +327,23 @@ const regionalRepeatableLootPathSources = (
   const encounter = enemyEncounters.find((entry) => entry.id === encounterId);
   return [...new Set([...routeSourceIds, ...(encounter?.sourceIds ?? []), ...(lootSlot?.sourceIds ?? [])])];
 };
+const cactuarLootEncounterIds = [
+  "encounter.outer-continent.dirt-pool",
+  "encounter.forgotten-continent.blairsurpass-dirt-pool",
+  "encounter.forgotten-continent.seaways-dirt-pool",
+  "encounter.forgotten-continent.seaways-sunrise-dirt-pool",
+];
+const cactuarLootSources = [
+  "gamefaqs-enemy-list-71891",
+  "gamefaqs-monster-list-20490",
+  "jegged-world-map-cactuar",
+];
+const cactuarLootPathSourceIds = (method: "steal" | "drop", slotName: EnemyTableSlot) => {
+  const enemy = enemyRecords.find((entry) => entry.id === "enemy.cactuar");
+  const slot = (method === "steal" ? enemy?.steals : enemy?.drops)?.find((entry) => entry.slot === slotName);
+  const encounters = cactuarLootEncounterIds.flatMap((id) => enemyEncounters.find((entry) => entry.id === id)?.sourceIds ?? []);
+  return [...new Set([...cactuarLootSources, ...encounters, ...(slot?.sourceIds ?? [])])];
+};
 const grottoRegularLootSources = [
   "gamefaqs-enemy-list-71891",
   "gamefaqs-journey-to-burmecia-71891",
@@ -5997,6 +6014,54 @@ const gunitasBasinRegularLootPaths: ItemAcquisitionPath[] = gunitasBasinRegularL
   })),
 ]);
 
+const cactuarRepeatableLootSlots = {
+  steals: [
+    { slot: "common", itemId: "game-item.phoenix-down", reportedRate: "70.0% per connected steal attempt" },
+    { slot: "uncommon", itemId: "game-item.tent", reportedRate: "23.3% per connected steal attempt" },
+    { slot: "rare", itemId: "game-item.ether", reportedRate: "0.4% per connected steal attempt" },
+  ],
+  drops: [
+    { slot: "always", itemId: "game-item.hi-potion", reportedRate: "guaranteed on a KO victory" },
+    { slot: "common", itemId: "game-item.phoenix-down", reportedRate: "32.7% in Jegged's Cactuar table" },
+    { slot: "uncommon", itemId: "game-item.tent", reportedRate: "12.5% in Jegged's Cactuar table" },
+    { slot: "rare", itemId: "game-item.ether", reportedRate: "0.4% in Jegged's Cactuar table" },
+  ],
+} as const;
+const cactuarRepeatableLootPaths: ItemAcquisitionPath[] = [
+  ...cactuarRepeatableLootSlots.steals.map((entry) => ({
+    id: `item-path.disc-2.outer-continent.cactuar-${entry.itemId.replace("game-item.", "")}-${entry.slot}-steal`,
+    itemId: entry.itemId,
+    chapterId: "disc-2.outer-continent",
+    method: "steal" as const,
+    quantity: 1,
+    availability: "repeatable" as const,
+    conditions: `Cactuar's ${entry.slot} steal slot lists this item in repeatable Outer Continent and Forgotten Continent dirt encounters. Jegged reports ${entry.reportedRate}; treat this as a source-reported rate, not release-verified behavior.`,
+    notes: "GameFAQs lists the item in this slot and describes its general steal-slot mechanics separately from Jegged's per-enemy percentages; the reports are retained without reconciliation. The semi-rare slot lists Nothing.",
+    enemyId: "enemy.cactuar",
+    enemyLootSlot: entry.slot,
+    encounterIds: cactuarLootEncounterIds,
+    sourceIds: cactuarLootPathSourceIds("steal", entry.slot),
+  })),
+  ...cactuarRepeatableLootSlots.drops.map((entry) => ({
+    id: `item-path.disc-2.outer-continent.cactuar-${entry.itemId.replace("game-item.", "")}-${entry.slot}-drop`,
+    itemId: entry.itemId,
+    chapterId: "disc-2.outer-continent",
+    method: "drop" as const,
+    quantity: 1,
+    availability: "repeatable" as const,
+    conditions: entry.slot === "always"
+      ? `On a KO victory, Cactuar's Always drop slot yields this item. ${entry.reportedRate}; non-KO victories award no drops.`
+      : `On a KO victory, Cactuar's ${entry.slot} drop slot can yield this item in repeatable Outer Continent and Forgotten Continent dirt encounters. Jegged reports ${entry.reportedRate}; GameFAQs' general drop-slot rates are 96/256 Common, 32/256 Uncommon, and 1/256 Rare. These are source claims, not release-verified behavior.`,
+    notes: entry.slot === "common"
+      ? "GameFAQs' general 96/256 Common rate differs from Jegged's 32.7% Cactuar-specific figure; preserve both reports without inferring the live rate. Multiple drop slots are checked separately."
+      : "Multiple drop slots are checked separately. Non-KO victories award no drops.",
+    enemyId: "enemy.cactuar",
+    enemyLootSlot: entry.slot,
+    encounterIds: cactuarLootEncounterIds,
+    sourceIds: cactuarLootPathSourceIds("drop", entry.slot),
+  })),
+];
+
 const daliUndergroundLootSlots = [
   {
     enemyId: "enemy.ghost",
@@ -7895,6 +7960,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...iceCavernRegularLootPaths,
   ...nolrichHeightsRegularLootPaths,
   ...gunitasBasinRegularLootPaths,
+  ...cactuarRepeatableLootPaths,
   ...daliUndergroundRegularLootPaths,
   ...lindblumKingdomLootPaths,
   ...condePetieFieldLootPaths,
