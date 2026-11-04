@@ -6032,8 +6032,42 @@ if (bentiniTrickSparrow?.stats.find((stat) => stat.field === "HP")?.value !== 19
   bentiniTrickSparrow?.steals.find((slot) => slot.slot === "common")?.itemId !== "game-item.ore" ||
   bentiniTrickSparrow?.drops.find((slot) => slot.slot === "uncommon")?.itemId !== "game-item.echo-screen" ||
   !bentiniTrickSparrow?.blueMagic.some((magic) => magic.name === "Matra Magic") ||
-  !bentiniTrickSparrow?.notes.some((note) => note.includes("Festival version") && note.includes("ordinary enemy table"))) {
+  !bentiniTrickSparrow?.notes.some((note) => note.includes("Festival version") && note.includes("ordinary table"))) {
   errors.push("Bentini Heights' ordinary Trick Sparrow profile must include its sourced stat/loot table and remain distinct from the Festival variant.");
+}
+const trickSparrowExpectedEncounterIds = [
+  "encounter.bentini-heights.world-map-pool",
+  "encounter.mist-continent-disc-1-2.bentini-heights",
+  "encounter.mist-continent-disc-3.bentini-heights",
+  "encounter.mist-continent-disc-3.bohden-heights",
+  "encounter.mist-continent-disc-4.bentini-heights",
+  "encounter.mist-continent-disc-4.bohden-heights",
+  "encounter.return-to-gaia.mist-continent-world-map",
+];
+const trickSparrowLootEncounters = trickSparrowExpectedEncounterIds.map((id) => enemyEncounters.find((encounter) => encounter.id === id));
+if (!bentiniTrickSparrow ||
+  JSON.stringify([...bentiniTrickSparrow.encounterIds].sort()) !== JSON.stringify([...trickSparrowExpectedEncounterIds].sort()) ||
+  trickSparrowLootEncounters.some((encounter) => !encounter || encounter.kind !== "random-pool" ||
+    !encounter.formation.some((member) => member.enemyId === "enemy.trick-sparrow"))) {
+  errors.push("Ordinary Trick Sparrow must link all seven modeled repeatable Bentini Heights and Mist Continent encounter pools.");
+}
+for (const expected of [
+  { method: "steal", slot: "common", itemId: "game-item.ore", pathId: "item-path.disc-2.journey-to-treno.trick-sparrow-ore-common-steal" },
+  { method: "drop", slot: "uncommon", itemId: "game-item.echo-screen", pathId: "item-path.disc-2.journey-to-treno.trick-sparrow-echo-screen-uncommon-drop" },
+] as const) {
+  const lootSlot = (expected.method === "steal" ? bentiniTrickSparrow?.steals : bentiniTrickSparrow?.drops)
+    ?.find((slot) => slot.slot === expected.slot && slot.itemId === expected.itemId);
+  const path = itemAcquisitionPaths.find((candidate) => candidate.id === expected.pathId);
+  if (!lootSlot || !path || path.itemId !== expected.itemId || path.method !== expected.method || path.enemyId !== "enemy.trick-sparrow" ||
+    path.enemyLootSlot !== expected.slot || path.availability !== "repeatable" ||
+    JSON.stringify([...(path.encounterIds ?? [])].sort()) !== JSON.stringify([...trickSparrowExpectedEncounterIds].sort()) ||
+    (expected.method === "steal" && !path.conditions?.includes("each attempt can fail")) ||
+    (expected.method === "drop" && (!path.conditions?.includes("normal KO victory") || !path.conditions.includes("conditional"))) ||
+    !path.notes?.includes("PAL Monster List") || !path.notes.includes("Festival Hunt variant is separate") ||
+    [...new Set([...(lootSlot?.sourceIds ?? []), ...trickSparrowLootEncounters.flatMap((encounter) => encounter?.sourceIds ?? [])])]
+      .some((sourceId) => !path.sourceIds.includes(sourceId))) {
+    errors.push(`Ordinary Trick Sparrow ${expected.method} slot ${expected.slot} must link to every repeatable pool with sourced, method-specific conditions.`);
+  }
 }
 const garganRooPool = enemyEncounters.find((encounter) => encounter.id === "encounter.gargan-roo.random-pool");
 const garganRooBossEncounter = enemyEncounters.find((encounter) => encounter.id === "encounter.gargan-roo.ralvurahva");
@@ -9022,6 +9056,20 @@ if (huntFang?.stats.find((stat) => stat.field === "HP")?.value !== 216 || huntFa
   !huntTrickSparrow?.stats.some((stat) => stat.field === "EXP" && stat.value === 0 && stat.verification === "disputed") ||
   !huntTrickSparrow?.notes.some((note) => note.includes("Caves of Narshe's Hunt row") && note.includes("no steals or drops"))) {
   errors.push("Hunt-only Fang/Mu stats and the Mu/Trick Sparrow source conflicts must remain represented as separate partial records.");
+}
+const huntTrickSparrowOreSlot = huntTrickSparrow?.steals.find((slot) => slot.slot === "common" && slot.itemId === "game-item.ore");
+const huntTrickSparrowOrePath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.lindblum.trick-sparrow-hunt-ore-steal");
+const huntTrickSparrowPool = enemyEncounters.find((encounter) => encounter.id === "encounter.lindblum.festival-random-pool");
+if (!huntTrickSparrowOreSlot || !huntTrickSparrowOrePath || !huntTrickSparrowPool ||
+  huntTrickSparrowOrePath.itemId !== "game-item.ore" || huntTrickSparrowOrePath.method !== "steal" ||
+  huntTrickSparrowOrePath.enemyId !== "enemy.trick-sparrow-hunt" || huntTrickSparrowOrePath.enemyLootSlot !== "common" ||
+  huntTrickSparrowOrePath.availability !== "conditional" ||
+  !sameSortedValues(huntTrickSparrowOrePath.encounterIds ?? [], ["encounter.lindblum.festival-random-pool"]) ||
+  !huntTrickSparrowOrePath.conditions?.includes("remains unresolved") || !huntTrickSparrowOrePath.conditions.includes("no item rewards") ||
+  !huntTrickSparrowOrePath.notes?.includes("not a confirmed steal") || huntTrickSparrowOrePath.walkthroughObjectiveIds?.length ||
+  [...new Set([...(huntTrickSparrowOreSlot.sourceIds ?? []), ...(huntTrickSparrowPool?.sourceIds ?? [])])]
+    .some((sourceId) => !huntTrickSparrowOrePath.sourceIds.includes(sourceId))) {
+  errors.push("Trick Sparrow (Hunt)'s disputed Ore path must remain conditional, source-linked, and separate from a completion objective.");
 }
 const zaghnolHuntEncounter = enemyEncounters.find((encounter) => encounter.id === "encounter.lindblum.festival-zaghnol");
 const zaghnolHunt = enemyRecords.find((enemy) => enemy.id === "enemy.zaghnol-hunt");

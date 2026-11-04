@@ -1047,6 +1047,21 @@ const arkBossPathSources = [...new Set([...oeilvertSources, "gamefaqs-enemy-list
 const mountGulugSources = ["gamefaqs-lost-continent-71891", "gamefaqs-enemy-list-71891", "gamefaqs-items-71891", "jegged-mount-gulug", "gamerguides-mount-gulug", "elitegrindlab-mount-gulug"];
 const redDragonLootEncounterIds = ["encounter.mount-gulug.red-dragon-return-pair", "encounter.mount-gulug.red-dragon-mineshaft", "encounter.mount-gulug.red-dragon-lower-pair"];
 const redDragonLootPathSources = [...new Set([...mountGulugSources, "rpgclassics-bestiary-n-s"])];
+const trickSparrowLootEncounterIds = enemyRecords.find((enemy) => enemy.id === "enemy.trick-sparrow")?.encounterIds ?? [];
+const trickSparrowLootPathSources = (method: "steal" | "drop", slot: EnemyTableSlot) => repeatableEnemyLootPathSources(
+  ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "gamefaqs-journey-to-treno-71891", "jegged-summit-station", "gamerguides-summit-station"],
+  "enemy.trick-sparrow",
+  method,
+  slot,
+  trickSparrowLootEncounterIds,
+);
+const trickSparrowHuntStealPathSources = repeatableEnemyLootPathSources(
+  ["gamefaqs-hunt-minigame-71891", "cavesofnarshe-hunt-enemies", "elitegrindlab-lindblum"],
+  "enemy.trick-sparrow-hunt",
+  "steal",
+  "common",
+  ["encounter.lindblum.festival-random-pool"],
+);
 const tantarianSources = ["gamefaqs-return-to-alexandria-71891", "gamefaqs-trouble-on-home-front-71891", "gamefaqs-items-71891", "rpgclassics-bestiary-t-z", "jegged-return-to-alexandria-castle", "jegged-trouble-on-home-front", "gamerguides-alexandria-castle-2"];
 const tantarianEncounterLinkSources = [...new Set([...tantarianSources, "cavesofnarshe-tantarian", "gamefaqs-boss-guide-31490", "neoseeker-ffix-walkthrough-1816852", "squareenix-tantarian"])];
 const alexandriaBeatrixEncounterSources = ["gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "elitegrindlab-missables", "gamefaqs-boss-guide-31490"];
@@ -3322,6 +3337,48 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     enemyLootSlot: "uncommon",
     encounterIds: ["encounter.lindblum.festival-zaghnol"],
     sourceIds: [...new Set(["gamefaqs-hunt-minigame-71891", "jegged-lindblum", "gamerguides-lindblum", "cavesofnarshe-hunt-enemies", "cavesofnarshe-hunt-walkthrough", ...zaghnolHuntEncounterSources])],
+  },
+  {
+    id: "item-path.disc-1.lindblum.trick-sparrow-hunt-ore-steal",
+    itemId: "game-item.ore",
+    chapterId: "disc-1.lindblum",
+    method: "steal",
+    quantity: 1,
+    availability: "conditional",
+    conditions: "Only if the Festival Trick Sparrow retains the Common Ore slot, Zidane can attempt the steal before the battle ends; the attempt can fail. GameFAQs' Enemy List and EliteGrindLab report Ore, while GameFAQs' Festival text says Hunt battles give no item rewards and Caves of Narshe lists no steal, so the opportunity remains unresolved.",
+    notes: "The ordinary Trick Sparrow path provides repeatable Ore. This disputed Festival route is not a confirmed steal or a completion requirement; no rates are inferred.",
+    enemyId: "enemy.trick-sparrow-hunt",
+    enemyLootSlot: "common",
+    encounterIds: ["encounter.lindblum.festival-random-pool"],
+    sourceIds: trickSparrowHuntStealPathSources,
+  },
+  {
+    id: "item-path.disc-2.journey-to-treno.trick-sparrow-ore-common-steal",
+    itemId: "game-item.ore",
+    chapterId: "disc-2.journey-to-treno",
+    method: "steal",
+    quantity: 1,
+    availability: "repeatable",
+    conditions: "Before the battle ends, attempt to Steal one Ore from the ordinary Trick Sparrow's Common slot; each attempt can fail. The enemy appears in seven modeled repeatable Mist Continent pools across Discs II–IV.",
+    notes: "GameFAQs assigns Ore to the Common steal slot. The path links the Bentini Heights encounter and the PAL Monster List's Disc III/IV terrain and world-map pools, without inferring encounter frequencies or steal odds. The Festival Hunt variant is separate.",
+    enemyId: "enemy.trick-sparrow",
+    enemyLootSlot: "common",
+    encounterIds: trickSparrowLootEncounterIds,
+    sourceIds: trickSparrowLootPathSources("steal", "common"),
+  },
+  {
+    id: "item-path.disc-2.journey-to-treno.trick-sparrow-echo-screen-uncommon-drop",
+    itemId: "game-item.echo-screen",
+    chapterId: "disc-2.journey-to-treno",
+    method: "drop",
+    quantity: 1,
+    availability: "repeatable",
+    conditions: "After a normal KO victory against ordinary Trick Sparrow, its Uncommon drop slot can award one Echo Screen; the slot is conditional. The enemy appears in seven modeled repeatable Mist Continent pools across Discs II–IV.",
+    notes: "GameFAQs assigns Echo Screen to the Uncommon drop slot. The path links the Bentini Heights encounter and the PAL Monster List's Disc III/IV terrain and world-map pools, without inferring encounter frequencies or drop odds. The Festival Hunt variant is separate.",
+    enemyId: "enemy.trick-sparrow",
+    enemyLootSlot: "uncommon",
+    encounterIds: trickSparrowLootEncounterIds,
+    sourceIds: trickSparrowLootPathSources("drop", "uncommon"),
   },
   {
     id: "item-path.disc-2.outer-continent.gladius-black-mage-village-shop",

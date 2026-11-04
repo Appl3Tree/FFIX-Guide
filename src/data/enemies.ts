@@ -335,6 +335,7 @@ const gizamalukeBossSources = [...grottoEnemySources, "cavesofnarshe-gizamaluke"
 const gizamalukePreparationSources = gizamalukeBossSources;
 const huntEnemySources = [enemyListSourceId, "gamefaqs-hunt-minigame-71891", "cavesofnarshe-hunt-enemies", "cavesofnarshe-hunt-walkthrough"];
 const huntLootSources = [enemyListSourceId, "cavesofnarshe-hunt-enemies"];
+const trickSparrowHuntStealSources = [enemyListSourceId, "gamefaqs-hunt-minigame-71891", "cavesofnarshe-hunt-enemies", "elitegrindlab-lindblum"];
 const zaghnolHuntSources = ["gamefaqs-hunt-minigame-71891", "gamefaqs-lindblum-71891", "jegged-lindblum", "gamerguides-lindblum", "cavesofnarshe-hunt-enemies", "cavesofnarshe-hunt-walkthrough"];
 const mountGulugEnemySources = [enemyListSourceId, "gamefaqs-lost-continent-71891", "jegged-mount-gulug", "gamefaqs-abilities-71891"];
 const pandemoniumEnemySources = [enemyListSourceId, "gamefaqs-portal-to-another-world-71891", "gamefaqs-pandemonium-79143", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium"];
@@ -6630,7 +6631,15 @@ const summitStationEnemyRecords: EnemyRecord[] = [
   chapterEnemy({
     id: "enemy.trick-sparrow",
     name: "Trick Sparrow",
-    encounterIds: ["encounter.bentini-heights.world-map-pool"],
+    encounterIds: [
+      "encounter.bentini-heights.world-map-pool",
+      "encounter.mist-continent-disc-1-2.bentini-heights",
+      "encounter.mist-continent-disc-3.bentini-heights",
+      "encounter.mist-continent-disc-3.bohden-heights",
+      "encounter.mist-continent-disc-4.bentini-heights",
+      "encounter.mist-continent-disc-4.bohden-heights",
+      "encounter.return-to-gaia.mist-continent-world-map",
+    ],
     stats: [
       { field: "level", value: 5, sourceIds: [enemyListSourceId], verification: "single-source" },
       { field: "HP", value: 191, sourceIds: [enemyListSourceId], verification: "single-source" },
@@ -6663,8 +6672,8 @@ const summitStationEnemyRecords: EnemyRecord[] = [
       { title: "Use Wind and watch for Drain", detail: "Wind exploits Trick Sparrow's listed weakness, while its Drain spell can recover HP. Quina can learn Matra Magic by eating it when she is in the party; she is not part of the immediate Summit Station team.", sourceIds: [enemyListSourceId, "gamefaqs-journey-to-treno-71891"] },
     ],
     routeObjectiveIds: [],
-    notes: ["GameFAQs describes Trick Sparrow as the same enemy across areas and says the Festival version differs only in drops. Its separate Hunt record preserves the event-specific reward and steal disagreement; this profile records the ordinary enemy table."],
-  }, summitStationChapterId, bentiniHeightsEnemySources),
+    notes: ["GameFAQs describes Trick Sparrow as the same enemy across areas and says the Festival version differs only in drops. Its ordinary table is linked to the Bentini Heights pool and the PAL Monster List's Disc III/IV terrain pools; the separate Hunt record preserves the event-specific reward and steal disagreement."],
+  }, summitStationChapterId, [...bentiniHeightsEnemySources, "gamefaqs-monster-list-20490"]),
 ];
 
 const garganRooEnemyRecords: EnemyRecord[] = [
@@ -6862,7 +6871,7 @@ const lindblumEnemyRecords: EnemyRecord[] = [
       { field: "Gil", value: 0, sourceIds: ["gamefaqs-hunt-minigame-71891"], verification: "disputed" },
     ],
     steals: [
-      { slot: "common", itemId: "game-item.ore", sourceIds: [enemyListSourceId], note: "GameFAQs says the Festival version is the same as the ordinary Trick Sparrow apart from drops; Caves of Narshe's Hunt entry lists no stolen items." },
+      { slot: "common", itemId: "game-item.ore", sourceIds: trickSparrowHuntStealSources, note: "GameFAQs' Enemy List carries over the ordinary Ore slot and EliteGrindLab reports one Ore steal; the GameFAQs Festival text says Hunt battles give no item rewards and Caves of Narshe lists no steals." },
       sourcedLoot("uncommon", null, huntLootSources, "Nothing"), sourcedLoot("semi-rare", null, huntLootSources, "Nothing"), sourcedLoot("rare", null, huntLootSources, "Nothing"),
     ],
     drops: [
@@ -6877,10 +6886,10 @@ const lindblumEnemyRecords: EnemyRecord[] = [
       sourcedFact("attack", "Drain", [enemyListSourceId], "Can drain roughly 50 HP from Zidane during the Festival."),
     ],
     blueMagic: [{ name: "Matra Magic", command: "Eat", sourceIds: [enemyListSourceId], objectiveIds: [] }],
-    strategies: [{ title: "Keep its points in context", detail: "Trick Sparrow is a weaker point source than Fang. GameFAQs says the Hunt version retains its ordinary stats but drops nothing; the Hunt guide and Caves of Narshe disagree over ordinary EXP/AP/Gil and whether its Ore steal remains available.", sourceIds: huntEnemySources }],
+    strategies: [{ title: "Keep its points in context", detail: "Trick Sparrow is a weaker point source than Fang. Sources disagree on its ordinary EXP/AP/Gil and whether the Common Ore steal applies during the Festival: EliteGrindLab reports one Ore, while GameFAQs' Festival text says Hunt battles give no item rewards and Caves of Narshe lists no steal.", sourceIds: [...huntEnemySources, "elitegrindlab-lindblum"] }],
     routeObjectiveIds: [],
-    notes: ["The normal Trick Sparrow table lists an Ore steal, 65 EXP, 1 AP, and 198 Gil. The Festival minigame reference says Hunt enemies award no EXP/AP/Gil/items, while Caves of Narshe's Hunt row repeats the normal EXP/AP/Gil but lists no steals or drops. This event-only record preserves the conflict instead of treating the base loot table as certain Hunt behavior."],
-  }, lindblumChapterId, huntEnemySources),
+    notes: ["The normal Trick Sparrow table lists an Ore steal, 65 EXP, 1 AP, and 198 Gil. The Festival minigame reference says Hunt enemies award no EXP/AP/Gil/items, while Caves of Narshe's Hunt row repeats the normal EXP/AP/Gil but lists no steals or drops. EliteGrindLab reports a single Ore steal for Trick Sparrow (Hunt). This event-only record preserves the conflict instead of treating the base loot table as certain Hunt behavior."],
+  }, lindblumChapterId, [...huntEnemySources, "elitegrindlab-lindblum"]),
   chapterBoss({
     id: "enemy.zaghnol-hunt",
     name: "Zaghnol (Festival of the Hunt)",

@@ -1747,7 +1747,7 @@ export const sources = [
     publisher: "EliteGrindLab",
     url: "https://www.elitegrindlab.com/ff9/walkthrough/lindblum/",
     accessed: "2026-10-25",
-    notes: "Completionist route review says the Autograph and Moogle Suit become unavailable the moment Zidane enters the Tantalus Hideout. It corroborates the detailed GameFAQs and Jegged routes while noting the broader Lindblum-departure wording in another missables FAQ. It also identifies Javelin as the single buy-now item in its Lindblum audit and says its last shop stock is before Cleyra; combine that with the Grotto-entry district lockout when describing the practical route cutoff.",
+    notes: "Completionist route review says the Autograph and Moogle Suit become unavailable the moment Zidane enters the Tantalus Hideout. It corroborates the detailed GameFAQs and Jegged routes while noting the broader Lindblum-departure wording in another missables FAQ. It also identifies Javelin as the single buy-now item in its Lindblum audit and says its last shop stock is before Cleyra; combine that with the Grotto-entry district lockout when describing the practical route cutoff. For the Festival, it reports that Trick Sparrow (Hunt) can be stolen from for one Ore, conflicting with GameFAQs' no-item-rewards prose and Caves of Narshe's no-steal table.",
   },
   {
     id: "gamefaqs-lindblum-71891",
@@ -1779,7 +1779,7 @@ export const sources = [
     publisher: "GameFAQs",
     url: "https://gamefaqs.gamespot.com/pc/184962-final-fantasy-ix/faqs/71891/storyline-mini-games",
     accessed: "2026-10-23",
-    notes: "Festival rules, winner outcomes, Zaghnol timing, stats and steals, and strategies for routing the mutually exclusive awards. It says the fight may seem tough but is not especially difficult (subjective route language), and recommends Zidane's Bandit and Beast Killer abilities where available. The Level 9 row is the enemy stat, not a party-level recommendation. Original game route; source is used alongside independent area guides.",
+    notes: "Festival rules, winner outcomes, Zaghnol timing, stats and steals, and strategies for routing the mutually exclusive awards. It says random Hunt battles award points rather than EXP/AP/Gil/item rewards; this conflicts with the separately listed Common Ore steal for Trick Sparrow (Hunt) in its Enemy List. It says the Zaghnol fight may seem tough but is not especially difficult (subjective route language), and recommends Zidane's Bandit and Beast Killer abilities where available. The Level 9 row is the enemy stat, not a party-level recommendation. Original game route; source is used alongside independent area guides.",
   },
   {
     id: "gamefaqs-shop-lists-9772",
@@ -1939,7 +1939,7 @@ export const sources = [
     publisher: "Caves of Narshe",
     url: "https://www.cavesofnarshe.com/ff9/enemies.php?type=hunt",
     accessed: "2026-10-25",
-    notes: "Hunt-specific stat rows for Fang, Mu, Trick Sparrow, and Zaghnol, including elemental and status traits and the event steal/drop tables. Its Zaghnol row gives Level 9 as the enemy stat and lists no stolen items, conflicting with GameFAQs and multiple route guides that recommend two steals; its status-resistance details also differ. Mu's elemental traits differ from GameFAQs.",
+    notes: "Hunt-specific stat rows for Fang, Mu, Trick Sparrow, and Zaghnol, including elemental and status traits and the event steal/drop tables. Its Trick Sparrow row repeats the normal EXP/AP/Gil but lists no steals or drops, conflicting with GameFAQs' Enemy List and EliteGrindLab's Common Ore steal reports. Its Zaghnol row gives Level 9 as the enemy stat and lists no stolen items, conflicting with GameFAQs and multiple route guides that recommend two steals; its status-resistance details also differ. Mu's elemental traits differ from GameFAQs.",
   },
   {
     id: "cavesofnarshe-hunt-walkthrough",
