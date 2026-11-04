@@ -702,6 +702,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-3.lost-continent",
     "disc-3.aerial-exploration",
     "disc-3.breaking-the-seal",
+    "disc-3.portal-to-another-world",
     "disc-4.return-to-gaia",
     "disc-4.memoria"
   ],
@@ -938,6 +939,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
   "game-item.topaz": [
     "disc-3.lost-continent",
     "disc-3.aerial-exploration",
+    "disc-3.portal-to-another-world",
     "disc-4.return-to-gaia",
     "disc-4.memoria"
   ],

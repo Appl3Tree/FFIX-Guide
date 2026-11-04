@@ -13115,6 +13115,35 @@ for (const value of [10921, 12500, 20921]) {
     errors.push(`Fixed Shell Dragon HP ${value} must remain a source-scoped disputed report.`);
   }
 }
+const pandemoniumShellDragonBLootExpectations = [
+  { id: "item-path.disc-3.portal-to-another-world.shell-dragon-b-hi-potion-common-steal", itemId: "game-item.hi-potion", method: "steal", slot: "common" },
+  { id: "item-path.disc-3.portal-to-another-world.shell-dragon-b-vaccine-uncommon-steal", itemId: "game-item.vaccine", method: "steal", slot: "uncommon" },
+  { id: "item-path.disc-3.portal-to-another-world.shell-dragon-b-tent-semi-rare-steal", itemId: "game-item.tent", method: "steal", slot: "semi-rare" },
+  { id: "item-path.disc-3.portal-to-another-world.shell-dragon-b-phoenix-pinion-rare-steal", itemId: "game-item.phoenix-pinion", method: "steal", slot: "rare" },
+  { id: "item-path.disc-3.portal-to-another-world.shell-dragon-b-ore-always-drop", itemId: "game-item.ore", method: "drop", slot: "always" },
+  { id: "item-path.disc-3.portal-to-another-world.shell-dragon-b-topaz-common-drop", itemId: "game-item.topaz", method: "drop", slot: "common" },
+  { id: "item-path.disc-3.portal-to-another-world.shell-dragon-b-ether-rare-drop", itemId: "game-item.ether", method: "drop", slot: "rare" },
+] as const;
+if (itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.shell-dragon-b").length !== pandemoniumShellDragonBLootExpectations.length) {
+  errors.push("Shell Dragon [B]'s repeatable loot crosswalk must include exactly its seven item-bearing slots.");
+}
+for (const expected of pandemoniumShellDragonBLootExpectations) {
+  const lootTable = expected.method === "steal" ? randomShellDragonRecord?.steals : randomShellDragonRecord?.drops;
+  const slot = lootTable?.find((entry) => entry.slot === expected.slot);
+  const path = itemAcquisitionPaths.find((candidate) => candidate.id === expected.id);
+  const requiredSources = new Set([...(pandemoniumRandomPool?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+  const hasCorrectActionWindow = expected.method === "steal"
+    ? path?.conditions?.toLowerCase().includes("before defeating")
+    : path?.conditions?.includes("KO victory");
+  if (!slot || slot.itemId !== expected.itemId || !path || path.itemId !== expected.itemId || path.method !== expected.method ||
+    path.chapterId !== "disc-3.portal-to-another-world" || path.quantity !== 1 || path.availability !== "repeatable" ||
+    path.enemyId !== "enemy.shell-dragon-b" || path.enemyLootSlot !== expected.slot ||
+    JSON.stringify(path.encounterIds) !== JSON.stringify(["encounter.pandemonium.random-pool"]) || !hasCorrectActionWindow ||
+    !path.notes?.includes("fixed Shell Dragon story fight has a separate profile") ||
+    [...requiredSources].some((sourceId) => !path.sourceIds.includes(sourceId))) {
+    errors.push(`Shell Dragon [B] path ${expected.id} must match its random-form loot slot, encounter, action window, and provenance.`);
+  }
+}
 const silverDragonRecord = enemyRecords.find((enemy) => enemy.id === "enemy.silver-dragon");
 const silverDragonPreparation = silverDragonRecord?.preparationGuidance;
 const silverDragonEncounter = enemyEncounters.find((encounter) => encounter.id === "encounter.pandemonium.silver-dragon");

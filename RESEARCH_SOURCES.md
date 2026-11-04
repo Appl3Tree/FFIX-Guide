@@ -8,6 +8,10 @@ The project records the claim, source, relevant section, version/platform, acces
 
 The implementation remains incomplete. All 44 chapters are partially authored and source-linked through Necron and the ending on Disc IV. The 540-source register and walkthrough do not establish that the game's content has been comprehensively researched.
 
+## Shell Dragon [B] repeatable loot crosswalk (2026-11-04)
+
+The [GameFAQs Enemy List](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/enemy-list) gives Shell Dragon [B]'s Common Hi-Potion, Uncommon Vaccine, Semi-Rare Tent, and Rare Phoenix Pinion steals, plus Always Ore, Common Topaz, Uncommon Nothing, and Rare Ether drops. The [Pandemonium walkthrough](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/portal-to-another-world) lists the random Shell Dragon among the area's encounters and separately describes the fixed Shell Dragon story battle. Added seven paths for the item-bearing slots to the random encounter pool while retaining the fixed fight's own bestiary profile. The source supplies slot tiers but no per-enemy rates; conditional drop odds and current-release behavior remain unverified.
+
 ## Stroper repeatable loot crosswalk (2026-11-04)
 
 The [GameFAQs Enemy List](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/enemy-list) lists Stroper's Common Soft, Uncommon Peridot, Semi-Rare Phoenix Down, and Rare Peridot steal slots, plus Always Nothing and the Common Peridot, Uncommon Phoenix Down, and Rare Peridot drop slots. The guide gives slot labels but no enemy-specific rates; the item paths preserve those labels without assigning per-enemy odds. GameFAQs' [Iifa Tree walkthrough](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/iifa-tree) lists Stroper in both Tree Roots and Inner Roots, so all seven paths link to those two repeatable pools. [Caves of Narshe's Peridot reference](https://www.cavesofnarshe.com/ff9/w_item.php?item=Peridot) independently lists Stroper as a Peridot win and steal source but does not identify individual slots. Encounter composition/rates and current-release behavior remain unverified.

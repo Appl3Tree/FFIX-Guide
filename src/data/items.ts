@@ -6108,6 +6108,45 @@ const cactuarRepeatableLootPaths: ItemAcquisitionPath[] = [
   })),
 ];
 
+const pandemoniumShellDragonBLootSlots = [
+  { method: "steal", slot: "common", itemId: "game-item.hi-potion", itemName: "Hi-Potion" },
+  { method: "steal", slot: "uncommon", itemId: "game-item.vaccine", itemName: "Vaccine" },
+  { method: "steal", slot: "semi-rare", itemId: "game-item.tent", itemName: "Tent" },
+  { method: "steal", slot: "rare", itemId: "game-item.phoenix-pinion", itemName: "Phoenix Pinion" },
+  { method: "drop", slot: "always", itemId: "game-item.ore", itemName: "Ore" },
+  { method: "drop", slot: "common", itemId: "game-item.topaz", itemName: "Topaz" },
+  { method: "drop", slot: "rare", itemId: "game-item.ether", itemName: "Ether" },
+] as const;
+const pandemoniumShellDragonBLootEncounterIds = ["encounter.pandemonium.random-pool"];
+const pandemoniumShellDragonBLootSources = [
+  "gamefaqs-enemy-list-71891",
+  "gamefaqs-portal-to-another-world-71891",
+  "flactem-pandemonium",
+];
+const pandemoniumShellDragonBLootPaths: ItemAcquisitionPath[] = pandemoniumShellDragonBLootSlots.map((entry) => ({
+  id: `item-path.disc-3.portal-to-another-world.shell-dragon-b-${entry.itemId.replace("game-item.", "")}-${entry.slot}-${entry.method}`,
+  itemId: entry.itemId,
+  chapterId: "disc-3.portal-to-another-world",
+  method: entry.method,
+  quantity: 1,
+  availability: "repeatable" as const,
+  conditions: entry.method === "steal"
+    ? `Before defeating Shell Dragon [B], Steal the item in its ${entry.slot} slot; each attempt can fail, and no enemy-specific steal rate is inferred.`
+    : entry.slot === "always"
+      ? `After a KO victory, Shell Dragon [B]'s Always drop slot guarantees one ${entry.itemName}.`
+      : `After a KO victory, Shell Dragon [B]'s ${entry.slot} drop slot can award one ${entry.itemName}; the slot is conditional and no enemy-specific drop rate is inferred.`,
+  notes: "This path is for the repeatable Shell Dragon [B] form in Pandemonium's random pool; the fixed Shell Dragon story fight has a separate profile.",
+  enemyId: "enemy.shell-dragon-b",
+  enemyLootSlot: entry.slot,
+  encounterIds: pandemoniumShellDragonBLootEncounterIds,
+  sourceIds: repeatableEnemyLootPathSources(
+    pandemoniumShellDragonBLootSources,
+    "enemy.shell-dragon-b",
+    entry.method,
+    entry.slot,
+    pandemoniumShellDragonBLootEncounterIds,
+  ),
+}));
 const adamantoiseRepeatableLootSlots = {
   steals: [
     { slot: "common", itemId: "game-item.tent" },
@@ -8142,6 +8181,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...nolrichHeightsRegularLootPaths,
   ...gunitasBasinRegularLootPaths,
   ...cactuarRepeatableLootPaths,
+  ...pandemoniumShellDragonBLootPaths,
   ...adamantoiseRepeatableLootPaths,
   ...catoblepasRepeatableLootPaths,
   ...jabberwockRepeatableLootPaths,
