@@ -6,7 +6,11 @@ Last updated: 2026-11-03
 
 The project records the claim, source, relevant section, version/platform, access date, verification state, and known conflict for each fact. Walkthroughs are used for scope discovery and fact checking, not copied prose. Critical deadlines and missable consequences require corroboration. Where references disagree, the conflict stays open until evidence resolves it.
 
-The implementation remains incomplete. All 44 chapters are partially authored and source-linked through Necron and the ending on Disc IV. The 537-source register and walkthrough do not establish that the game's content has been comprehensively researched.
+The implementation remains incomplete. All 44 chapters are partially authored and source-linked through Necron and the ending on Disc IV. The 538-source register and walkthrough do not establish that the game's content has been comprehensively researched.
+
+## Dali equipment inventory discovery lead (2026-11-03)
+
+[Quest Compendium's Dali page](https://questcompendium.com/guides/final-fantasy-ix/dali/) describes the initial village visit and lists an Eve's Armory inventory. Compared with the opening Dali table in [GameFAQs Shops](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops), it adds Steepled Hat and Bronze Vest and omits Wrist, Feather Hat, Bronze Helm, and Bronze Armor. Quest Compendium discloses that its guides are written with AI help; the list has no supporting citation, prices, disc/build timing, or completeness claim. Treat it as a discovery lead only. It does not establish a new acquisition route or resolve any later Dali stock window, including Disc IV Rubber Helm.
 
 ## Treno Item Shop stock tables (2026-11-03)
 

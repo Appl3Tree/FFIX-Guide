@@ -1629,6 +1629,14 @@ export const sources = [
     notes: "Completionist audit for the one-time underground factory, first-visit pickups, 11-item underground sweep, Skeleton encounter and its reported Skeleton + Vice/Ghost-only formations, Mognet letter, local ATE count, Black Waltz 2 location/stats, and return-trip items. It reports 100%/25% for Black Waltz 2's Steepled Hat/Leather Plate steals, differing from Jegged's 70%/23% per connected steal attempt. Its Skeleton report conflicts with GameFAQs and Caves of Narshe; it documents disagreements instead of treating every publisher's area labels as reliable.",
   },
   {
+    id: "questcompendium-dali",
+    title: "Dali — Final Fantasy IX: Missables & Loot",
+    publisher: "Quest Compendium",
+    url: "https://questcompendium.com/guides/final-fantasy-ix/dali/",
+    accessed: "2026-11-03",
+    notes: "The Dali page describes the initial village visit and lists Eve's Armory inventory, but gives no prices, disc/build timing, or completeness claim. Compared with GameFAQs Shops' opening Dali table, it adds Steepled Hat and Bronze Vest while omitting Wrist, Feather Hat, Bronze Helm, and Bronze Armor. The site discloses AI-assisted writing and provides no supporting citation for these shop entries; treat this list as a discovery lead only, not proof of stock, stock windows, or an acquisition route.",
+  },
+  {
     id: "cavesofnarshe-dali-walkthrough",
     title: "Dali and the Waltz walkthrough",
     publisher: "Caves of Narshe",

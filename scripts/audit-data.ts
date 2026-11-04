@@ -4777,6 +4777,21 @@ if (daliItemShopProducts.some(({ pathId, itemId, price }) => {
 })) {
   errors.push("Dali's five first-visit item-shop products must retain the cross-checked stock, prices, item links, and repeatable shop paths.");
 }
+const questCompendiumDaliSource = sources.find((source) => source.id === "questcompendium-dali");
+const daliEquipmentShopPaths = itemAcquisitionPaths.filter((path) =>
+  path.shopId === "dali.weapon-shop" || path.shopId === "dali.equipment-shop");
+const daliEquipmentItemIds = new Set(daliEquipmentShopPaths.map((path) => path.itemId));
+if (
+  !questCompendiumDaliSource ||
+  questCompendiumDaliSource.publisher !== "Quest Compendium" ||
+  !questCompendiumDaliSource.notes.includes("AI-assisted writing") ||
+  !questCompendiumDaliSource.notes.includes("no prices, disc/build timing, or completeness claim") ||
+  !questCompendiumDaliSource.notes.includes("discovery lead only") ||
+  daliEquipmentShopPaths.some((path) => path.sourceIds.includes("questcompendium-dali")) ||
+  gameItems.some((item) => daliEquipmentItemIds.has(item.id) && item.sourceIds.includes("questcompendium-dali"))
+) {
+  errors.push("Quest Compendium's AI-assisted Dali inventory must remain an uncited discovery lead, not source-backed Dali equipment stock or an acquisition path.");
+}
 const daliUndergroundObjectiveId = "disc-1.village-of-dali.underground-treasure-sweep";
 const daliUndergroundWarning = missablesById.get("missable.disc-1.village-of-dali.underground-treasures");
 const daliUndergroundExpectedPaths = [
