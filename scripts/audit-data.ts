@@ -13725,6 +13725,90 @@ if (!gameItems.some((item) => item.id === "game-item.rod" && ["gamefaqs-items-71
   !["Cure", "Panacea", "Protect"].every((abilityName) => rodAbilityNames.includes(abilityName))) {
   errors.push("Rod must link its Garnet, Dali/Lindblum, and Ipsen sources to the Coral Ring recipe, optional quantity targets, and three listed abilities.");
 }
+const laterTrenoSynthesisObjectiveId = "disc-3.card-tournament.treno-later-synthesis-review";
+const laterTrenoSynthesisExpected: Array<[string, string, number, string[]]> = [
+  ["game-item.barette", "synthesis-recipe.barette", 1800, ["game-item.needle-fork:1", "game-item.barbut:1"]],
+  ["game-item.reflect-ring", "synthesis-recipe.reflect-ring", 7000, ["game-item.anklet:1", "game-item.madain-ring:1"]],
+  ["game-item.madain-ring", "synthesis-recipe.madain-ring", 3000, ["game-item.bone-wrist:1", "game-item.stardust-rod:1"]],
+  ["game-item.coral-ring", "synthesis-recipe.coral-ring", 1200, ["game-item.lightning-staff:1", "game-item.rod:1"]],
+  ["game-item.gold-choker", "synthesis-recipe.gold-choker", 1300, ["game-item.linen-cuirass:1", "game-item.soft:1"]],
+  ["game-item.silk-robe", "synthesis-recipe.silk-robe", 2000, ["game-item.silk-shirt:1", "game-item.bandana:1"]],
+  ["game-item.fairy-earrings", "synthesis-recipe.fairy-earrings", 3200, ["game-item.magic-armlet:1", "game-item.soft:1"]],
+  ["game-item.magician-shoes", "synthesis-recipe.magician-shoes", 1500, ["game-item.germinas-boots:1", "game-item.bone-wrist:1"]],
+  ["game-item.feather-boots", "synthesis-recipe.feather-boots", 4000, ["game-item.magician-shoes:1", "game-item.phoenix-pinion:1"]],
+  ["game-item.power-belt", "synthesis-recipe.power-belt", 2000, ["game-item.glass-buckle:1", "game-item.chain-mail:1"]],
+  ["game-item.glass-buckle", "synthesis-recipe.glass-buckle", 500, ["game-item.glass-armlet:1", "game-item.leather-wrist:1"]],
+  ["game-item.cotton-robe", "synthesis-recipe.cotton-robe", 1000, ["game-item.wrist:1", "game-item.steepled-hat:1"]],
+  ["game-item.yellow-scarf", "synthesis-recipe.yellow-scarf", 400, ["game-item.feather-hat:1", "game-item.steepled-hat:1"]],
+  ["game-item.desert-boots", "synthesis-recipe.desert-boots", 300, ["game-item.leather-hat:1", "game-item.leather-shirt:1"]],
+  ["game-item.germinas-boots", "synthesis-recipe.germinas-boots", 900, ["game-item.desert-boots:1", "game-item.fork:1"]],
+  ["game-item.rune-tooth", "synthesis-recipe.rune-tooth", 2000, ["game-item.mythril-dagger:2"]],
+  ["game-item.the-ogre", "synthesis-recipe.the-ogre", 700, ["game-item.mage-masher:2"]],
+  ["game-item.exploda", "synthesis-recipe.exploda", 1000, ["game-item.mage-masher:1", "game-item.mythril-dagger:1"]],
+  ["game-item.angel-bless", "synthesis-recipe.angel-bless", 9000, ["game-item.mythril-dagger:1", "game-item.gladius:1"]],
+  ["game-item.magician-robe", "synthesis-recipe.magician-robe", 3000, ["game-item.mage-staff:1", "game-item.magician-cloak:1"]],
+  ["game-item.cachusha", "synthesis-recipe.cachusha", 1000, ["game-item.magus-hat:1", "game-item.rubber-helm:1"]],
+  ["game-item.extension", "synthesis-recipe.extension", 3500, ["game-item.lamias-tiara:1", "game-item.multina-racket:1"]],
+  ["game-item.anklet", "synthesis-recipe.anklet", 4000, ["game-item.gold-choker:1", "game-item.peridot:1"]],
+  ["game-item.black-belt", "synthesis-recipe.black-belt", 4000, ["game-item.twist-headband:1", "game-item.survival-vest:1"]],
+  ["game-item.pearl-rouge", "synthesis-recipe.pearl-rouge", 5000, ["game-item.moonstone:1", "game-item.elixir:1"]],
+];
+const laterTrenoSynthesisPaths = itemAcquisitionPaths.filter((path) =>
+  ["treno.synthesis-shop.disc-3", "treno.synthesis-shop.disc-3-4"].includes(path.shopId ?? "") &&
+  ["disc-3.card-tournament", "disc-3.on-the-high-seas"].includes(path.chapterId)
+);
+const laterTrenoSynthesisObjective = objectives.find((objective) => objective.id === laterTrenoSynthesisObjectiveId);
+const laterTrenoSynthesisStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.card-tournament")
+  ?.sections.flatMap((section) => section.steps)
+  .find((step) => step.id === "card-tournament-later-synthesis-review");
+if (laterTrenoSynthesisPaths.length !== laterTrenoSynthesisExpected.length ||
+  new Set(laterTrenoSynthesisPaths.map((path) => path.itemId)).size !== laterTrenoSynthesisExpected.length ||
+  !["disc-3.card-tournament", "disc-3.on-the-high-seas"].every((chapterId) => laterTrenoSynthesisObjective?.chapterIds.includes(chapterId)) ||
+  !["gamefaqs-shops-71891", "rpgclassics-synthesis", "gorillawiki-treno-shops"].every((sourceId) => laterTrenoSynthesisObjective?.sourceIds.includes(sourceId)) ||
+  !laterTrenoSynthesisStep?.objectiveIds?.includes(laterTrenoSynthesisObjectiveId) ||
+  !laterTrenoSynthesisStep.detail?.includes("25 products") ||
+  !laterTrenoSynthesisStep.detail.includes("Black Belt") ||
+  !laterTrenoSynthesisStep.detail.includes("Rune Tooth") ||
+  !laterTrenoSynthesisStep.detail.includes("Coral Ring") ||
+  !laterTrenoSynthesisStep.detail.includes("Magician Robe") ||
+  !laterTrenoSynthesisStep.detail.includes("Extension")) {
+  errors.push("Treno's later synthesis review must crosswalk the 25 Disc III products, direct sources, and price-conflict guidance without counting the Disc IV fallback.");
+}
+for (const [itemId, recipeId, cost, ingredients] of laterTrenoSynthesisExpected) {
+  const path = laterTrenoSynthesisPaths.find((entry) => entry.itemId === itemId);
+  const recipe = synthesisRecipes.find((entry) => entry.id === recipeId);
+  const item = gameItems.find((entry) => entry.id === itemId);
+  const expectedAvailability = itemId === "game-item.gold-choker" ? "conditional" : "repeatable";
+  const directSources = ["gamefaqs-shops-71891", "rpgclassics-synthesis", "gorillawiki-treno-shops"];
+  if (path?.method !== "synthesis" || !["disc-3.card-tournament", "disc-3.on-the-high-seas"].includes(path.chapterId) ||
+    path.availability !== expectedAvailability || path.recipeId !== recipeId || path.cost?.amount !== cost ||
+    !path.walkthroughObjectiveIds?.includes(laterTrenoSynthesisObjectiveId) ||
+    !directSources.every((sourceId) => path.sourceIds.includes(sourceId)) ||
+    !directSources.every((sourceId) => item?.sourceIds.includes(sourceId)) ||
+    !directSources.every((sourceId) => recipe?.sourceIds.includes(sourceId)) ||
+    recipe?.resultItemId !== itemId || recipe.cost.amount !== cost ||
+    recipe.ingredients.map((ingredient) => `${ingredient.itemId}:${ingredient.quantity}`).sort().join("|") !== ingredients.sort().join("|")) {
+    errors.push(`Treno's later synthesis path for ${itemId} must retain the Disc III route, exact recipe/cost, shared review objective, and direct source links.`);
+  }
+}
+const trenoDiscIvBlackBeltPath = itemAcquisitionPaths.find((path) =>
+  path.itemId === "game-item.black-belt" && path.chapterId === "disc-4.return-to-gaia" && path.shopId === "treno.synthesis-shop.disc-3-4"
+);
+if (trenoDiscIvBlackBeltPath?.method !== "synthesis" || trenoDiscIvBlackBeltPath.recipeId !== "synthesis-recipe.black-belt" ||
+  trenoDiscIvBlackBeltPath.cost?.amount !== 4000) {
+  errors.push("The Disc IV Treno Black Belt recovery path must remain separate from the 25-product Disc III shop-table crosswalk.");
+}
+const laterTrenoRuneTooth = laterTrenoSynthesisPaths.find((path) => path.itemId === "game-item.rune-tooth");
+const laterTrenoCoralRing = laterTrenoSynthesisPaths.find((path) => path.itemId === "game-item.coral-ring");
+const laterTrenoMagicianRobe = laterTrenoSynthesisPaths.find((path) => path.itemId === "game-item.magician-robe");
+const laterTrenoExtension = laterTrenoSynthesisPaths.find((path) => path.itemId === "game-item.extension");
+if (!laterTrenoRuneTooth?.conditions?.includes("GameFAQs Shops lists 1,000 Gil") ||
+  !laterTrenoRuneTooth.conditions.includes("RPGClassics and Gorilla Wiki list 2,000 Gil") ||
+  !laterTrenoCoralRing?.conditions?.includes("Gorilla Wiki lists the same recipe for 2,300 Gil") ||
+  !laterTrenoMagicianRobe?.conditions?.includes("GameFAQs Items lists 4,000 Gil") ||
+  !laterTrenoExtension?.conditions?.includes("GameFAQs Items lists 5,000 Gil")) {
+  errors.push("Treno synthesis paths must preserve the Rune Tooth, Coral Ring, Magician Robe, and Extension published-price conflicts.");
+}
 const laterLindblumSynthesisObjectiveId = "disc-3.on-the-high-seas.lindblum-synthesis";
 const laterLindblumSynthesisExpected = [
   ["game-item.the-ogre", "synthesis-recipe.the-ogre", 700],

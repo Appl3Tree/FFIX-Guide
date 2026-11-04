@@ -4020,6 +4020,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             objectiveIds: ["disc-3.card-tournament.rune-tooth-stock-check"],
           },
           {
+            id: "card-tournament-later-synthesis-review",
+            kind: "optional",
+            text: "Before leaving Treno on Disc III, review the later synthesis counter for gear you still need; use the item catalog to confirm the recipe and displayed fee.",
+            detail: "GameFAQs Shops, RPGClassics, and Gorilla Wiki list 25 products in their later Treno synthesis tables. The catalog now cross-references all 25, including the Disc III route for Black Belt. GameFAQs Shops and RPGClassics list different Rune Tooth prices, Gorilla Wiki lists a different Coral Ring price, and GameFAQs Items gives different Magician Robe and Extension price fields. Published tables do not verify the live menu or newer-release behavior.",
+            objectiveIds: ["disc-3.card-tournament.treno-later-synthesis-review"],
+          },
+          {
             id: "card-tournament-auction-dark-matter",
             kind: "optional",
             text: "Check the Auction House for Dark Matter if you want to teach Dagger the Odin summon, and review the other current items before leaving. Prices depend on the bidding, so keep enough Gil for the Dali and upcoming shop routes.",

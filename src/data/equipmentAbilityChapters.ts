@@ -17,6 +17,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-3.ipsens-castle"
   ],
   "game-item.angel-bless": [
+    "disc-3.card-tournament",
     "disc-3.on-the-high-seas",
     "disc-3.aerial-exploration",
     "disc-4.return-to-gaia"
@@ -28,6 +29,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
   ],
   "game-item.anklet": [
     "disc-1.exploring-lindblum-kingdom",
+    "disc-3.card-tournament",
     "disc-3.on-the-high-seas",
     "disc-3.desert-palace",
     "disc-3.aerial-exploration",
@@ -239,6 +241,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
   ],
   "game-item.exploda": [
     "disc-2.outer-continent",
+    "disc-3.card-tournament",
     "disc-3.on-the-high-seas",
     "disc-4.return-to-gaia"
   ],
@@ -855,6 +858,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-1.lindblum",
     "disc-2.pinnacle-rocks",
     "disc-2.outer-continent",
+    "disc-3.card-tournament",
     "disc-3.on-the-high-seas",
     "disc-4.return-to-gaia"
   ],
@@ -1034,6 +1038,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
   "game-item.black-belt": [
     "disc-2.treno",
     "disc-2.magdalene-forest",
+    "disc-3.card-tournament",
     "disc-3.on-the-high-seas",
     "disc-3.aerial-exploration",
     "disc-4.return-to-gaia",
@@ -1234,11 +1239,13 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
   ],
   "game-item.extension": [
     "disc-2.outer-continent",
+    "disc-3.card-tournament",
     "disc-3.on-the-high-seas",
     "disc-3.aerial-exploration"
   ],
   "game-item.magician-robe": [
     "disc-2.treno",
+    "disc-3.card-tournament",
     "disc-3.on-the-high-seas",
     "disc-3.aerial-exploration"
   ],
