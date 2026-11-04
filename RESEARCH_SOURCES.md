@@ -1,7 +1,7 @@
 # Research sources and method
 
 Last updated: 2026-11-04
-Latest B05 loot research update (2026-11-04): Cross-checked Desert Palace, Ipsen's Castle, Mount Gulug, Disc IV world-map enemies, and Pandemonium. GameFAQs supplies item-slot tiers; RPGClassics confirms item identities without tiers for the added Mistodon [B] and Abadon [B] records. Exact encounter links, variant distinctions, steal attempts, and normal-KO drops are now represented. No encounter frequency or release-specific odds are inferred; see the Mistodon [B] and Abadon [B] source notes below.
+Latest B05 loot research update (2026-11-04): Cross-checked enemy slot tiers and item identities for Malboro's repeatable Pandemonium/Disc IV pools, fixed Amdusias, scripted Abadon, and Nova Dragon's fixed Iifa Tree battle. GameFAQs provides slot-tier evidence; the Amdusias GameFAQs/Jegged steal-tier conflict and the scripted-versus-repeatable Abadon distinction remain explicit. Added exact encounter, slot, provenance, and normal-KO conditions; no encounter frequency or release-specific odds are inferred. See the Malboro, Amdusias, Abadon, and Nova Dragon source notes below.
 
 Gigan Toad [B] loot review (2026-11-04): GameFAQs' Enemy List provides the Common Ore steal, Common Potion drop, Uncommon Echo Screen drop, and exact slot tiers for the level-7/297-HP form. RPGClassics lists the same stats and item identities without slot tiers or an [A]/[B] label; EliteGrindLab distinguishes the level-7, 297-HP form from the level-6, 242-HP form. Flactem places the second marsh after Fossil Roo and identifies Gigan Toad as a Frog Drop teacher. The route links only the identified Outer Continent pool, assumes no rates or encounter frequency, and marks drops conditional on normal KO.
 

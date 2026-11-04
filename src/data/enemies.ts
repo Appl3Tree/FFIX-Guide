@@ -4219,8 +4219,8 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
     blueMagic: [pandemoniumBlueMagic("Bad Breath", [enemyListSourceId, "gamefaqs-portal-to-another-world-71891", "flactem-pandemonium"])],
     strategies: [{ title: "Disable it or finish quickly", detail: "Bad Breath and Virus Tentacle can disrupt the party. The source lists many status vulnerabilities; strong offense limits the number of turns it gets.", sourceIds: [enemyListSourceId] }],
     routeObjectiveIds: [pandemoniumBlueMagicObjectiveId],
-    notes: ["The GameFAQs enemy list gives no creature type or elemental weakness/resistance for this entry."],
-  }),
+    notes: ["GameFAQs lists Ore and Vaccine steals plus Ore and Ether drops; its enemy table supplies the slot tiers. RPGClassics' H–M bestiary independently lists the same items and places Malboro in Pandemonium and various Disc IV locations, without assigning item tiers. GameFAQs gives no creature type or elemental weakness/resistance for this entry."],
+  }, [...pandemoniumEnemySources, "rpgclassics-kraken-bestiary"]),
   pandemoniumEnemy({
     id: "enemy.shell-dragon-b",
     name: "Shell Dragon [B]",

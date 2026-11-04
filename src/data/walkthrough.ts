@@ -6298,15 +6298,15 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "portal-pandemonium-amdusias",
             kind: "combat",
-            text: "After the cutscenes, fight Amdusias with Zidane alone. Defend or heal until Freya and Amarant join; then use Freya's Jump, Zidane's attacks, and Amarant's support or attacks.",
-            detail: "Amdusias is weak to Wind and nullifies Earth. GameFAQs and Jegged reverse the Tent/Ether steal slots, so treat steals as optional and source-specific. The next encounter starts immediately. Published level and HP figures also disagree; no party-level target is inferred.",
+            text: "After the cutscenes, fight Amdusias with Zidane alone. Defend or heal until Freya and Amarant join; then use Freya's Jump, Zidane's attacks, and Amarant's support or attacks. A normal KO yields its guaranteed Ether drop.",
+            detail: "Amdusias is weak to Wind and nullifies Earth. GameFAQs and Jegged reverse the Tent/Ether steal slots, so treat steals as optional and source-specific; each attempt can fail. The next encounter starts immediately. Published level and HP figures also disagree; no party-level target is inferred.",
             objectiveIds: ["disc-3.portal-to-another-world.pandemonium-climax"],
           },
           {
             id: "portal-pandemonium-abadon",
             kind: "combat",
-            text: "Steiner and Quina begin the Abadon fight. Defend and heal through the opening two turns; Zidane joins after Abadon's second turn. Then attack while Quina supports with learned Blue Magic if needed.",
-            detail: "High Wind hits the whole party hard; Coral Rings can absorb Thundaga if equipped. White Wind or Mighty Guard can help if Quina has learned them. Keep all three alive for EXP/AP if safe, but do not risk a KO to steal. The scripted form cannot be eaten for Twister; random Abadon or Red Dragon are the listed opportunities. GameFAQs and Jegged/EliteGrindLab print different level/HP figures, and the latter match the separate random Abadon entry. No party-level target is inferred; Shell Dragon follows immediately.",
+            text: "Steiner and Quina begin the Abadon fight. Defend and heal through the opening two turns; Zidane joins after Abadon's second turn. Then attack while Quina supports with learned Blue Magic if needed. A normal KO guarantees Ether.",
+            detail: "High Wind hits the whole party hard; Coral Rings can absorb Thundaga if equipped. White Wind or Mighty Guard can help if Quina has learned them. GameFAQs lists Vaccine (Common) and Ether (Uncommon) steals, but warns against risking Quina for them; each attempt can fail. The scripted form cannot be eaten for Twister; random Abadon or Red Dragon are the listed opportunities. GameFAQs and Jegged/EliteGrindLab print different level/HP figures, and the latter match the separate random Abadon entry. No party-level target is inferred; Shell Dragon follows immediately.",
             objectiveIds: ["disc-3.portal-to-another-world.pandemonium-climax", "disc-3.portal-to-another-world.pandemonium-blue-magic"],
           },
           {
@@ -6358,7 +6358,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "portal-pandemonium-maze-treasures",
         title: "Heading 4 — collect both blue-pad chests and Battle Boots",
         summary: "Ride the heading-4 elevator route into the teleport maze. Visit both blue-pad branches, then take the southern fork for Battle Boots.",
-        sourceIds: ["gamefaqs-portal-to-another-world-71891", "gamefaqs-enemy-list-71891", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium", "cour89-pandemonium", "cour89-mognet-letters", "rpgclassics-bestiary-a-c"],
+        sourceIds: ["gamefaqs-portal-to-another-world-71891", "gamefaqs-enemy-list-71891", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium", "cour89-pandemonium", "cour89-mognet-letters", "rpgclassics-bestiary-a-c", "rpgclassics-kraken-bestiary"],
         steps: [
           {
             id: "portal-pandemonium-maze-entry",
@@ -6393,6 +6393,12 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             kind: "optional",
             text: "In repeatable Pandemonium battles, try to Steal Garnet (Common), Vaccine (Uncommon), or Phoenix Pinion (Semi-Rare/Rare) from random Abadon [B]. After a normal KO, it can conditionally drop Garnet (Common) or Vaccine (Uncommon).",
             detail: "RPGClassics lists these items for the level-58 random Abadon [B] without slot tiers; GameFAQs assigns the listed tiers. This optional repeatable loot is separate from the level-54 scripted fight; steals can fail and the drops are conditional. No odds or formation rates are inferred.",
+          },
+          {
+            id: "portal-pandemonium-optional-malboro-loot",
+            kind: "optional",
+            text: "In repeatable Pandemonium battles, try to Steal Ore (Common) or Vaccine (Uncommon) from Malboro. After a normal KO, it guarantees Ore (Always) and can conditionally drop Ether (Rare).",
+            detail: "GameFAQs supplies the slot tiers; RPGClassics lists these items without tiers and also places Malboro in various Disc IV locations. Steals can fail, and no item odds or formation rates are inferred.",
           },
           {
             id: "portal-pandemonium-boss-prep",
@@ -6571,6 +6577,12 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             kind: "optional",
             text: "When Mistodon [B] appears in a Disc IV world-map battle, try to Steal Ore (Common) or Hi-Potion (Uncommon) before defeating it. A normal KO can conditionally drop Peridot (Common) or Ether (Uncommon).",
             detail: "Life or Phoenix Down defeats this undead enemy without a normal KO drop. GameFAQs assigns the slot tiers; RPGClassics confirms the item identities without tiers. The linked paths cover the 19 modeled Mist Continent terrain pools and four Disc IV continent rosters, without inferring encounter frequency or release-specific odds.",
+          },
+          {
+            id: "gaia-return-malboro-loot",
+            kind: "optional",
+            text: "If Malboro appears in a modeled Disc IV world-map battle, try to Steal Ore (Common) or Vaccine (Uncommon). A normal KO guarantees Ore (Always) and may conditionally yield Ether (Rare).",
+            detail: "GameFAQs assigns the item-slot tiers; RPGClassics lists these items without tiers and places Malboro in various Disc IV locations. These paths cover the modeled continent pools without inferring specific map tiles, encounter frequency, or item odds.",
           },
           {
             id: "gaia-return-chocobo-prerequisites",
@@ -6887,8 +6899,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "second-iifa-nova-reward",
             kind: "pickup",
-            text: "After the steals are complete, defeat Nova Dragon and receive the guaranteed Wing Edge drop. Ether and Elixir are additional possible drops.",
-            detail: "The boss encounter does not repeat after victory. This closes the steal table and the battle-specific chance at Dragon Wrist and Grand Armor.",
+            text: "After the steals are complete, defeat Nova Dragon for its guaranteed Wing Edge (Always) drop. A normal KO may also yield Ether (Common) or Elixir (Uncommon).",
+            detail: "The boss encounter does not repeat after victory. Ether and Elixir are conditional drops; no drop rates are inferred. This closes the steal table and the battle-specific chance at Dragon Wrist and Grand Armor.",
             objectiveIds: ["disc-4.second-battle-of-iifa-tree.nova-dragon-steals", "disc-4.second-battle-of-iifa-tree.memoria-entry"],
           },
         ],

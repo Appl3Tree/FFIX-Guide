@@ -6378,6 +6378,56 @@ for (const expected of mistodonBLootExpectations) {
     errors.push(`Mistodon [B] ${expected.method} ${expected.slot} loot must link its exact Disc IV pools, slot, conditions, and complete source provenance.`);
   }
 }
+const malboroRecord = enemyRecords.find((enemy) => enemy.id === "enemy.malboro-pandemonium");
+const malboroLootEncounterIds = malboroRecord?.encounterIds ?? [];
+const malboroLootEncounterRows = enemyEncounters.filter((encounter) => malboroLootEncounterIds.includes(encounter.id));
+const malboroPandemoniumSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.portal-to-another-world")?.sections
+  .find((section) => section.id === "portal-pandemonium-maze-treasures");
+const malboroPandemoniumStep = malboroPandemoniumSection?.steps.find((step) => step.id === "portal-pandemonium-optional-malboro-loot");
+const malboroDisc4Section = walkthroughChapters.find((chapter) => chapter.areaId === "disc-4.return-to-gaia")?.sections
+  .find((section) => section.id === "gaia-return-world-map-sidequests");
+const malboroDisc4Step = malboroDisc4Section?.steps.find((step) => step.id === "gaia-return-malboro-loot");
+const malboroLootExpectations = [
+  { method: "steal", slot: "common", itemId: "game-item.ore", pathId: "item-path.disc-4.return-to-gaia.malboro-ore-common-steal" },
+  { method: "steal", slot: "uncommon", itemId: "game-item.vaccine", pathId: "item-path.disc-4.return-to-gaia.malboro-vaccine-uncommon-steal" },
+  { method: "drop", slot: "always", itemId: "game-item.ore", pathId: "item-path.disc-4.return-to-gaia.malboro-ore-always-drop" },
+  { method: "drop", slot: "rare", itemId: "game-item.ether", pathId: "item-path.disc-4.return-to-gaia.malboro-ether-rare-drop" },
+] as const;
+if (!malboroRecord || malboroLootEncounterIds.length < 2 || malboroLootEncounterRows.length !== malboroLootEncounterIds.length ||
+  malboroLootEncounterRows.some((encounter) => encounter.kind !== "random-pool" || !encounter.formation.some((member) => member.enemyId === "enemy.malboro-pandemonium")) ||
+  !malboroRecord.sourceIds.includes("rpgclassics-kraken-bestiary") ||
+  !malboroPandemoniumStep?.text.includes("Ore (Common)") || !malboroPandemoniumStep.text.includes("Vaccine (Uncommon)") ||
+  !malboroPandemoniumStep.text.includes("Ore (Always)") || !malboroPandemoniumStep.text.includes("Ether (Rare)") ||
+  !malboroPandemoniumStep.text.includes("normal KO") || !malboroPandemoniumSection?.sourceIds.includes("rpgclassics-kraken-bestiary") ||
+  !malboroDisc4Step?.text.includes("Ore (Common)") || !malboroDisc4Step.text.includes("Vaccine (Uncommon)") ||
+  !malboroDisc4Step.text.includes("Ore (Always)") || !malboroDisc4Step.text.includes("Ether (Rare)") ||
+  !malboroDisc4Section?.sourceIds.includes("rpgclassics-kraken-bestiary") ||
+  itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.malboro-pandemonium").length !== malboroLootExpectations.length) {
+  errors.push("Malboro's repeatable loot route must cover its four item-bearing slots across the modeled Pandemonium and Disc IV pools.");
+}
+for (const expected of malboroLootExpectations) {
+  const slots = expected.method === "steal" ? malboroRecord?.steals : malboroRecord?.drops;
+  const slot = slots?.find((entry) => entry.slot === expected.slot && entry.itemId === expected.itemId);
+  const path = itemAcquisitionPaths.find((entry) => entry.id === expected.pathId);
+  const requiredSources = new Set([
+    ...(malboroRecord?.sourceIds ?? []),
+    ...malboroLootEncounterRows.flatMap((encounter) => encounter.sourceIds),
+    ...(slot?.sourceIds ?? []),
+  ]);
+  if (!slot || !path || path.itemId !== expected.itemId || path.method !== expected.method ||
+    path.chapterId !== "disc-4.return-to-gaia" || path.availability !== "repeatable" || path.quantity !== 1 ||
+    path.enemyId !== "enemy.malboro-pandemonium" || path.enemyLootSlot !== expected.slot ||
+    JSON.stringify(path.encounterIds) !== JSON.stringify(malboroLootEncounterIds) ||
+    !path.sourceIds.includes("gamefaqs-enemy-list-71891") || !path.sourceIds.includes("rpgclassics-kraken-bestiary") ||
+    ![...requiredSources].every((sourceId) => path.sourceIds.includes(sourceId)) ||
+    (expected.method === "steal" && !path.conditions.includes("attempt can fail")) ||
+    (expected.method === "drop" && (!path.conditions.includes("normal KO victory") ||
+      (expected.slot === "always" ? !path.conditions.includes("guarantees") : !path.conditions.includes("conditionally")))) ||
+    !path.notes?.includes("GameFAQs") || !path.notes.includes("RPGClassics") || !path.notes.includes("frequency") ||
+    path.walkthroughObjectiveIds?.length) {
+    errors.push(`Malboro ${expected.method} ${expected.slot} loot must link its exact item slot to all modeled repeatable pools with full source provenance.`);
+  }
+}
 const ralvurahvaHpClaims = ralvurahvaRecord?.stats.filter((stat) => stat.field === "HP") ?? [];
 if (!garganRooBossEncounter || garganRooBossEncounter.kind !== "boss" ||
   garganRooBossEncounter.chapterId !== "disc-2.journey-to-cleyra" ||
@@ -14324,9 +14374,16 @@ const requiredMoonstonePaths = [
 ];
 const novaDragonRecord = enemyRecords.find((enemy) => enemy.id === "enemy.nova-dragon");
 const novaDragonEncounter = enemyEncounters.find((encounter) => encounter.id === "encounter.iifa-tree.nova-dragon");
+const novaDragonRewardStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-4.second-battle-of-iifa-tree")
+  ?.sections.find((section) => section.id === "second-iifa-nova-dragon")
+  ?.steps.find((step) => step.id === "second-iifa-nova-reward");
 const novaDragonLootExpectations = [
+  { id: "item-path.disc-4.second-battle-of-iifa-tree.nova-dragon-remedy-common-steal", itemId: "game-item.remedy", method: "steal", slot: "common", objectiveId: "disc-4.second-battle-of-iifa-tree.nova-dragon-steals" },
+  { id: "item-path.disc-4.second-battle-of-iifa-tree.nova-dragon-dragon-wrist-uncommon-steal", itemId: "game-item.dragon-wrist", method: "steal", slot: "uncommon", objectiveId: "disc-4.second-battle-of-iifa-tree.nova-dragon-steals" },
   { id: "item-path.disc-4.second-battle-of-iifa-tree.nova-dragon-grand-armor-steal", itemId: "game-item.grand-armor", method: "steal", slot: "rare", objectiveId: "disc-4.second-battle-of-iifa-tree.nova-dragon-steals" },
   { id: "item-path.disc-4.second-battle-of-iifa-tree.nova-dragon-wing-edge-drop", itemId: "game-item.wing-edge", method: "drop", slot: "always", objectiveId: "disc-4.second-battle-of-iifa-tree.memoria-entry" },
+  { id: "item-path.disc-4.second-battle-of-iifa-tree.nova-dragon-ether-common-drop", itemId: "game-item.ether", method: "drop", slot: "common", objectiveId: "disc-4.second-battle-of-iifa-tree.memoria-entry" },
+  { id: "item-path.disc-4.second-battle-of-iifa-tree.nova-dragon-elixir-uncommon-drop", itemId: "game-item.elixir", method: "drop", slot: "uncommon", objectiveId: "disc-4.second-battle-of-iifa-tree.memoria-entry" },
 ];
 for (const expected of novaDragonLootExpectations) {
   const lootTable = expected.method === "steal" ? novaDragonRecord?.steals : novaDragonRecord?.drops;
@@ -14338,11 +14395,17 @@ for (const expected of novaDragonLootExpectations) {
     path.enemyId !== "enemy.nova-dragon" || path.enemyLootSlot !== expected.slot ||
     JSON.stringify(path.encounterIds) !== JSON.stringify(["encounter.iifa-tree.nova-dragon"]) ||
     !path.walkthroughObjectiveIds?.includes(expected.objectiveId) ||
-    (expected.method === "steal" && (!path.conditions?.includes("0.4%") || !path.conditions.includes("per connected steal check") || !path.conditions.includes("source-reported, not release-verified") || !path.notes?.includes("GameFAQs labels the slot Rare; Jegged calls it Very Rare"))) ||
+    (expected.itemId === "game-item.grand-armor" && (!path.conditions?.includes("0.4%") || !path.conditions.includes("per connected steal check") || !path.conditions.includes("source-reported, not release-verified") || !path.notes?.includes("GameFAQs labels the slot Rare; Jegged calls it Very Rare"))) ||
+    (expected.method === "steal" && expected.itemId !== "game-item.grand-armor" && (!path.conditions?.includes("Before defeating") || !path.conditions.includes("attempt can fail"))) ||
     (expected.slot === "always" && (!path.conditions?.includes("Always drop") || !path.conditions.includes("after boss victory"))) ||
+    (expected.method === "drop" && expected.slot !== "always" && (!path.conditions?.includes("normal KO victory") || !path.conditions.includes("conditionally") || !path.conditions.includes("no drop rate is inferred"))) ||
     ![...requiredSources].every((sourceId) => path.sourceIds.includes(sourceId))) {
     errors.push(`Nova Dragon path ${expected.id} must link its exact one-time enemy slot, encounter, source-specific outcome, and provenance.`);
   }
+}
+if (!novaDragonRewardStep?.text.includes("Ether (Common)") || !novaDragonRewardStep.text.includes("Elixir (Uncommon)") ||
+  !novaDragonRewardStep.text.includes("normal KO")) {
+  errors.push("Nova Dragon's reward route must distinguish its guaranteed Wing Edge from conditional normal-KO Ether and Elixir drops.");
 }
 const pandemoniumLootExpectations = [
   { id: "item-path.disc-3.portal-to-another-world.silver-dragon-wing-edge-drop", itemId: "game-item.wing-edge", method: "drop", slot: "always", enemyId: "enemy.silver-dragon", encounterId: "encounter.pandemonium.silver-dragon", objectiveId: "disc-3.portal-to-another-world.pandemonium-climax", outcome: "after the Observatory boss victory" },
@@ -14463,6 +14526,37 @@ if (!abadonFixedRecord || abadonFixedRecord.kind !== "boss" || !abadonEncounter 
   !abadonFightStep?.detail.includes("the latter match the separate random Abadon entry") ||
   abadonPrepSources.some((sourceId) => !abadonPreparation.sourceIds.includes(sourceId) || !sourceIds.has(sourceId))) {
   errors.push("Fixed Abadon preparation must preserve its two-turn party opening, optional Coral Ring/Quina support, random-form Twister distinction, disputed record boundary, and lack of a party-level target.");
+}
+const fixedPandemoniumLootExpectations = [
+  { enemyId: "enemy.amdusias-fixed", encounterId: "encounter.pandemonium.fixed-amdusias", itemId: "game-item.tent", method: "steal", slot: "common", id: "item-path.disc-3.portal-to-another-world.amdusias-fixed-tent-common-steal", conflict: true },
+  { enemyId: "enemy.amdusias-fixed", encounterId: "encounter.pandemonium.fixed-amdusias", itemId: "game-item.ether", method: "steal", slot: "uncommon", id: "item-path.disc-3.portal-to-another-world.amdusias-fixed-ether-uncommon-steal", conflict: true },
+  { enemyId: "enemy.amdusias-fixed", encounterId: "encounter.pandemonium.fixed-amdusias", itemId: "game-item.ether", method: "drop", slot: "always", id: "item-path.disc-3.portal-to-another-world.amdusias-fixed-ether-always-drop", conflict: false },
+  { enemyId: "enemy.abadon-fixed", encounterId: "encounter.pandemonium.fixed-abadon", itemId: "game-item.vaccine", method: "steal", slot: "common", id: "item-path.disc-3.portal-to-another-world.abadon-fixed-vaccine-common-steal", conflict: false },
+  { enemyId: "enemy.abadon-fixed", encounterId: "encounter.pandemonium.fixed-abadon", itemId: "game-item.ether", method: "steal", slot: "uncommon", id: "item-path.disc-3.portal-to-another-world.abadon-fixed-ether-uncommon-steal", conflict: false },
+  { enemyId: "enemy.abadon-fixed", encounterId: "encounter.pandemonium.fixed-abadon", itemId: "game-item.ether", method: "drop", slot: "always", id: "item-path.disc-3.portal-to-another-world.abadon-fixed-ether-always-drop", conflict: false },
+] as const;
+for (const expected of fixedPandemoniumLootExpectations) {
+  const enemy = enemyRecords.find((entry) => entry.id === expected.enemyId);
+  const encounter = enemyEncounters.find((entry) => entry.id === expected.encounterId);
+  const slot = (expected.method === "steal" ? enemy?.steals : enemy?.drops)
+    ?.find((entry) => entry.slot === expected.slot && entry.itemId === expected.itemId);
+  const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
+  const requiredSources = new Set([...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+  if (!enemy || !encounter || encounter.kind !== "boss" || !encounter.formation.some((member) => member.enemyId === expected.enemyId) ||
+    !slot || !path || path.itemId !== expected.itemId || path.method !== expected.method || path.chapterId !== "disc-3.portal-to-another-world" ||
+    path.quantity !== 1 || path.availability !== "one-time-encounter" || path.enemyId !== expected.enemyId || path.enemyLootSlot !== expected.slot ||
+    JSON.stringify(path.encounterIds) !== JSON.stringify([expected.encounterId]) ||
+    !path.walkthroughObjectiveIds?.includes("disc-3.portal-to-another-world.pandemonium-climax") ||
+    (expected.method === "steal" && (!path.conditions?.includes("Before defeating") || !path.conditions.includes("attempt can fail"))) ||
+    (expected.method === "drop" && (!path.conditions?.includes("normal KO victory") || !path.conditions.includes("Always drop slot guarantees"))) ||
+    (expected.conflict && (!path.notes?.includes("Jegged reverses") || !path.notes.includes("preserves the GameFAQs slot mapping"))) ||
+    (expected.enemyId === "enemy.abadon-fixed" && !path?.notes?.includes("separate from the repeatable level-58 Abadon [B]")) ||
+    ![...requiredSources].every((sourceId) => path.sourceIds.includes(sourceId))) {
+    errors.push(`Fixed Pandemonium loot ${expected.id} must remain tied to its scripted enemy, exact slot, KO/steal conditions, and source conflict.`);
+  }
+}
+if (!amdusiasFightStep?.text.includes("guaranteed Ether drop") || !abadonFightStep?.text.includes("normal KO guarantees Ether")) {
+  errors.push("The fixed Amdusias and Abadon route steps must surface their guaranteed normal-KO Ether drops.");
 }
 const abadonBRecord = enemyRecords.find((enemy) => enemy.id === "enemy.abadon-b");
 const abadonBEncounter = enemyEncounters.find((encounter) => encounter.id === "encounter.pandemonium.random-pool");

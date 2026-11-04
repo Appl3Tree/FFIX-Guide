@@ -6853,6 +6853,127 @@ const pandemoniumFixedShellDragonLootPaths: ItemAcquisitionPath[] = pandemoniumF
     pandemoniumFixedShellDragonLootEncounterIds[0],
   ),
 }));
+const pandemoniumFixedAmdusiasLootSlots = [
+  { method: "steal", slot: "common", itemId: "game-item.tent", itemName: "Tent" },
+  { method: "steal", slot: "uncommon", itemId: "game-item.ether", itemName: "Ether" },
+  { method: "drop", slot: "always", itemId: "game-item.ether", itemName: "Ether" },
+] as const;
+const pandemoniumFixedAmdusiasLootEncounterId = "encounter.pandemonium.fixed-amdusias";
+const pandemoniumFixedAmdusiasLootSources = [
+  "gamefaqs-portal-to-another-world-71891",
+  "gamefaqs-enemy-list-71891",
+  "gamefaqs-pandemonium-79143",
+  "jegged-pandemonium",
+];
+const pandemoniumFixedAmdusiasLootPaths: ItemAcquisitionPath[] = pandemoniumFixedAmdusiasLootSlots.map((entry) => ({
+  id: `item-path.disc-3.portal-to-another-world.amdusias-fixed-${entry.itemName.toLowerCase()}-${entry.slot}-${entry.method}`,
+  itemId: entry.itemId,
+  chapterId: "disc-3.portal-to-another-world",
+  method: entry.method,
+  quantity: 1,
+  availability: "one-time-encounter",
+  conditions: entry.method === "steal"
+    ? `Before defeating fixed Pandemonium Amdusias, attempt to Steal ${entry.itemName} from the ${entry.slot} slot listed by GameFAQs 71891; the attempt can fail.`
+    : "After a normal KO victory against fixed Pandemonium Amdusias, its Always drop slot guarantees one Ether.",
+  notes: "GameFAQs assigns Common Tent and Uncommon Ether steals; Jegged reverses those tiers. This path preserves the GameFAQs slot mapping and the source disagreement. No enemy-specific steal rate is inferred.",
+  walkthroughObjectiveIds: ["disc-3.portal-to-another-world.pandemonium-climax"],
+  enemyId: "enemy.amdusias-fixed",
+  enemyLootSlot: entry.slot,
+  encounterIds: [pandemoniumFixedAmdusiasLootEncounterId],
+  sourceIds: regionalRepeatableLootPathSources(
+    pandemoniumFixedAmdusiasLootSources,
+    "enemy.amdusias-fixed",
+    entry.method,
+    entry.slot,
+    pandemoniumFixedAmdusiasLootEncounterId,
+  ),
+}));
+const pandemoniumFixedAbadonLootSlots = [
+  { method: "steal", slot: "common", itemId: "game-item.vaccine", itemName: "Vaccine" },
+  { method: "steal", slot: "uncommon", itemId: "game-item.ether", itemName: "Ether" },
+  { method: "drop", slot: "always", itemId: "game-item.ether", itemName: "Ether" },
+] as const;
+const pandemoniumFixedAbadonLootEncounterId = "encounter.pandemonium.fixed-abadon";
+const pandemoniumFixedAbadonLootSources = [
+  "gamefaqs-portal-to-another-world-71891",
+  "gamefaqs-enemy-list-71891",
+  "gamefaqs-pandemonium-79143",
+  "flactem-pandemonium",
+];
+const pandemoniumFixedAbadonLootPaths: ItemAcquisitionPath[] = pandemoniumFixedAbadonLootSlots.map((entry) => ({
+  id: `item-path.disc-3.portal-to-another-world.abadon-fixed-${entry.itemName.toLowerCase()}-${entry.slot}-${entry.method}`,
+  itemId: entry.itemId,
+  chapterId: "disc-3.portal-to-another-world",
+  method: entry.method,
+  quantity: 1,
+  availability: "one-time-encounter",
+  conditions: entry.method === "steal"
+    ? `Before defeating the scripted fixed Abadon, attempt to Steal ${entry.itemName} from the ${entry.slot} slot listed by GameFAQs 71891; the attempt can fail.`
+    : "After a normal KO victory against the scripted fixed Abadon, its Always drop slot guarantees one Ether.",
+  notes: "These paths follow GameFAQs' fixed-fight item table and are separate from the repeatable level-58 Abadon [B]. GameFAQs 79143 also lists Vaccine and Ether steals but recommends skipping them when Quina is at risk; no enemy-specific steal rate is inferred.",
+  walkthroughObjectiveIds: ["disc-3.portal-to-another-world.pandemonium-climax"],
+  enemyId: "enemy.abadon-fixed",
+  enemyLootSlot: entry.slot,
+  encounterIds: [pandemoniumFixedAbadonLootEncounterId],
+  sourceIds: regionalRepeatableLootPathSources(
+    pandemoniumFixedAbadonLootSources,
+    "enemy.abadon-fixed",
+    entry.method,
+    entry.slot,
+    pandemoniumFixedAbadonLootEncounterId,
+  ),
+}));
+const novaDragonConditionalDropSlots = [
+  { slot: "common", itemId: "game-item.ether", itemName: "Ether" },
+  { slot: "uncommon", itemId: "game-item.elixir", itemName: "Elixir" },
+] as const;
+const novaDragonItemLootSources = ["gamefaqs-second-battle-iifa-tree-71891", "jegged-memoria-nova-dragon"];
+const novaDragonConditionalDropPaths: ItemAcquisitionPath[] = novaDragonConditionalDropSlots.map((entry) => ({
+  id: `item-path.disc-4.second-battle-of-iifa-tree.nova-dragon-${entry.itemName.toLowerCase()}-${entry.slot}-drop`,
+  itemId: entry.itemId,
+  chapterId: "disc-4.second-battle-of-iifa-tree",
+  method: "drop",
+  quantity: 1,
+  availability: "one-time-encounter",
+  conditions: `After a normal KO victory against Nova Dragon, its ${entry.slot} drop slot can conditionally award one ${entry.itemName}; no drop rate is inferred.`,
+  notes: `GameFAQs labels the ${entry.slot} slot. The one-time boss cannot be fought again after victory; no drop odds or release-specific behavior are inferred.`,
+  walkthroughObjectiveIds: ["disc-4.second-battle-of-iifa-tree.memoria-entry"],
+  enemyId: "enemy.nova-dragon",
+  enemyLootSlot: entry.slot,
+  encounterIds: ["encounter.iifa-tree.nova-dragon"],
+  sourceIds: regionalRepeatableLootPathSources(
+    novaDragonItemLootSources,
+    "enemy.nova-dragon",
+    "drop",
+    entry.slot,
+    "encounter.iifa-tree.nova-dragon",
+  ),
+}));
+const novaDragonAdditionalStealSlots = [
+  { slot: "common", itemId: "game-item.remedy", itemName: "Remedy" },
+  { slot: "uncommon", itemId: "game-item.dragon-wrist", itemName: "Dragon Wrist" },
+] as const;
+const novaDragonAdditionalStealPaths: ItemAcquisitionPath[] = novaDragonAdditionalStealSlots.map((entry) => ({
+  id: `item-path.disc-4.second-battle-of-iifa-tree.nova-dragon-${entry.itemName.toLowerCase().replaceAll(" ", "-")}-${entry.slot}-steal`,
+  itemId: entry.itemId,
+  chapterId: "disc-4.second-battle-of-iifa-tree",
+  method: "steal",
+  quantity: 1,
+  availability: "one-time-encounter",
+  conditions: `Before defeating Nova Dragon, attempt to Steal ${entry.itemName} from its ${entry.slot} slot; the attempt can fail.`,
+  notes: `GameFAQs and Jegged list ${entry.itemName} in the ${entry.slot} steal slot. This is an optional one-time steal; ${entry.itemName} also has other acquisition paths, so no recovery warning or steal rate is inferred.`,
+  walkthroughObjectiveIds: ["disc-4.second-battle-of-iifa-tree.nova-dragon-steals"],
+  enemyId: "enemy.nova-dragon",
+  enemyLootSlot: entry.slot,
+  encounterIds: ["encounter.iifa-tree.nova-dragon"],
+  sourceIds: regionalRepeatableLootPathSources(
+    novaDragonItemLootSources,
+    "enemy.nova-dragon",
+    "steal",
+    entry.slot,
+    "encounter.iifa-tree.nova-dragon",
+  ),
+}));
 const pandemoniumMoverLootVariants = [
   { slug: "left", enemyId: "enemy.mover-left", name: "Mover [Left]" },
   { slug: "middle", enemyId: "enemy.mover-middle", name: "Mover [Middle]" },
@@ -9299,6 +9420,37 @@ const mistodonBRepeatableLootPaths: ItemAcquisitionPath[] = mistodonBLootSlots.m
     mistodonBLootEncounterIds,
   ),
 }));
+const malboroLootEncounterIds = enemyRecords.find((enemy) => enemy.id === "enemy.malboro-pandemonium")?.encounterIds ?? [];
+const malboroLootSlots = [
+  { method: "steal", slot: "common", itemId: "game-item.ore", itemName: "Ore", suffix: "ore-common-steal" },
+  { method: "steal", slot: "uncommon", itemId: "game-item.vaccine", itemName: "Vaccine", suffix: "vaccine-uncommon-steal" },
+  { method: "drop", slot: "always", itemId: "game-item.ore", itemName: "Ore", suffix: "ore-always-drop" },
+  { method: "drop", slot: "rare", itemId: "game-item.ether", itemName: "Ether", suffix: "ether-rare-drop" },
+] as const;
+const malboroRepeatableLootPaths: ItemAcquisitionPath[] = malboroLootSlots.map((entry) => ({
+  id: `item-path.disc-4.return-to-gaia.malboro-${entry.suffix}`,
+  itemId: entry.itemId,
+  chapterId: "disc-4.return-to-gaia",
+  method: entry.method,
+  quantity: 1,
+  availability: "repeatable",
+  conditions: entry.method === "steal"
+    ? `When Malboro appears in a modeled repeatable battle pool, attempt to Steal one ${entry.itemName} from its ${entry.slot} slot; the attempt can fail.`
+    : entry.slot === "always"
+      ? "After a normal KO victory against Malboro, its Always drop slot guarantees one Ore."
+      : "After a normal KO victory against Malboro, its Rare drop slot can conditionally award one Ether; no rate is inferred.",
+  notes: "GameFAQs assigns the item-slot tiers; RPGClassics lists the same item identities without tiers and places Malboro in Pandemonium and various Disc IV locations. These paths cover the modeled Pandemonium random pool and Disc IV continent pools; exact encounter frequency, specific map tiles, and item odds are not inferred.",
+  enemyId: "enemy.malboro-pandemonium",
+  enemyLootSlot: entry.slot,
+  encounterIds: malboroLootEncounterIds,
+  sourceIds: repeatableEnemyLootPathSourcesWithProfile(
+    ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "rpgclassics-kraken-bestiary"],
+    "enemy.malboro-pandemonium",
+    entry.method,
+    entry.slot,
+    malboroLootEncounterIds,
+  ),
+}));
 const myconidLootEncounterIds = [
   "encounter.magdalene-forest.dead-forest-pool",
   "encounter.iifa-tree.tree-roots-pool",
@@ -9334,6 +9486,7 @@ const whaleZombieLootPathSources = [
 export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...trenoDisc2SynthesisPaths,
   ...mistodonBRepeatableLootPaths,
+  ...malboroRepeatableLootPaths,
   ...condePetieSupplementPaths,
   ...zidaneEndgameActionLearningEquipmentPaths,
   ...amarantActionLearningEquipmentPaths,
@@ -9403,6 +9556,10 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...cactuarRepeatableLootPaths,
   ...pandemoniumShellDragonBLootPaths,
   ...pandemoniumFixedShellDragonLootPaths,
+  ...pandemoniumFixedAmdusiasLootPaths,
+  ...pandemoniumFixedAbadonLootPaths,
+  ...novaDragonConditionalDropPaths,
+  ...novaDragonAdditionalStealPaths,
   ...pandemoniumMoverLootPaths,
   ...adamantoiseRepeatableLootPaths,
   ...catoblepasRepeatableLootPaths,

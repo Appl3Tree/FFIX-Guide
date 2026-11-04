@@ -240,7 +240,8 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
   ],
   "game-item.dragon-wrist": [
     "disc-3.portal-to-another-world",
-    "disc-4.return-to-gaia"
+    "disc-4.return-to-gaia",
+    "disc-4.second-battle-of-iifa-tree"
   ],
   "game-item.dragons-hair": [
     "disc-3.forgotten-continent"
