@@ -691,6 +691,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-1.journey-to-burmecia",
     "disc-2.journey-to-treno",
     "disc-2.treno",
+    "disc-2.journey-to-cleyra",
     "disc-2.cleyra",
     "disc-2.return-to-lindblum",
     "disc-2.journey-to-outer-continent",

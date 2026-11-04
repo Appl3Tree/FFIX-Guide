@@ -339,6 +339,32 @@ const repeatableEnemyLootPathSources = (
   const encounterSourceIds = encounterIds.flatMap((id) => enemyEncounters.find((entry) => entry.id === id)?.sourceIds ?? []);
   return [...new Set([...routeSourceIds, ...encounterSourceIds, ...(lootSlot?.sourceIds ?? [])])];
 };
+const crawlerLootEncounterIds = ["encounter.gargan-roo.random-pool"];
+const crawlerLootSources = ["gamefaqs-enemy-list-71891"];
+const crawlerRepeatableLootSlots = [
+  { method: "steal", slot: "common", itemId: "game-item.antidote", itemName: "Antidote" },
+  { method: "steal", slot: "uncommon", itemId: "game-item.phoenix-down", itemName: "Phoenix Down" },
+  { method: "steal", slot: "semi-rare", itemId: "game-item.hi-potion", itemName: "Hi-Potion" },
+  { method: "steal", slot: "rare", itemId: "game-item.phoenix-pinion", itemName: "Phoenix Pinion" },
+  { method: "drop", slot: "common", itemId: "game-item.ore", itemName: "Ore" },
+  { method: "drop", slot: "uncommon", itemId: "game-item.ether", itemName: "Ether" },
+] as const;
+const crawlerRepeatableLootPaths: ItemAcquisitionPath[] = crawlerRepeatableLootSlots.map((entry) => ({
+  id: `item-path.disc-2.journey-to-cleyra.crawler-${entry.itemId.replace("game-item.", "")}-${entry.slot}-${entry.method}`,
+  itemId: entry.itemId,
+  chapterId: "disc-2.journey-to-cleyra",
+  method: entry.method,
+  quantity: 1,
+  availability: "limited-window" as const,
+  conditions: entry.method === "steal"
+    ? `Steal ${entry.itemName} from Crawler's ${entry.slot} slot during repeatable Gargan Roo encounters before boarding the Gargant for Alexandria; the attempt can fail.`
+    : `On a KO victory in a repeatable Gargan Roo encounter before boarding the Gargant for Alexandria, Crawler's ${entry.slot} drop slot can yield ${entry.itemName}; this slot is conditional.`,
+  notes: "GameFAQs lists Crawler's four steal slots, Common Ore drop, and Uncommon Ether drop. The Gargan Roo pool can repeat during the first walkable visit, which ends when the party boards the Gargant. No enemy-specific drop odds or formation rates are inferred.",
+  enemyId: "enemy.crawler",
+  enemyLootSlot: entry.slot,
+  encounterIds: crawlerLootEncounterIds,
+  sourceIds: repeatableEnemyLootPathSources(crawlerLootSources, "enemy.crawler", entry.method, entry.slot, crawlerLootEncounterIds),
+}));
 const cactuarLootEncounterIds = [
   "encounter.outer-continent.dirt-pool",
   "encounter.forgotten-continent.blairsurpass-dirt-pool",
@@ -8349,6 +8375,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...iceCavernRegularLootPaths,
   ...nolrichHeightsRegularLootPaths,
   ...gunitasBasinRegularLootPaths,
+  ...crawlerRepeatableLootPaths,
   ...cactuarRepeatableLootPaths,
   ...pandemoniumShellDragonBLootPaths,
   ...pandemoniumMoverLootPaths,

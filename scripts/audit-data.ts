@@ -5982,6 +5982,31 @@ if (crawlerRecord?.chapterId !== "disc-2.journey-to-cleyra" ||
   !crawlerRecord.facts.some((fact) => fact.category === "attack" && fact.label === "Drain")) {
   errors.push("Crawler must retain its Gargan Roo stats, sourced steal/drop table, Ice weakness, and Drain attack.");
 }
+const crawlerLootExpectations = [
+  ["steal", "common", "game-item.antidote"],
+  ["steal", "uncommon", "game-item.phoenix-down"],
+  ["steal", "semi-rare", "game-item.hi-potion"],
+  ["steal", "rare", "game-item.phoenix-pinion"],
+  ["drop", "common", "game-item.ore"],
+  ["drop", "uncommon", "game-item.ether"],
+] as const;
+for (const [method, slotName, itemId] of crawlerLootExpectations) {
+  const slots = method === "steal" ? crawlerRecord?.steals : crawlerRecord?.drops;
+  const slot = slots?.find((entry) => entry.slot === slotName && entry.itemId === itemId);
+  const pathId = `item-path.disc-2.journey-to-cleyra.crawler-${itemId.replace("game-item.", "")}-${slotName}-${method}`;
+  const path = itemAcquisitionPaths.find((entry) => entry.id === pathId);
+  if (!garganRooPool || !slot || !path || path.itemId !== itemId ||
+    path.chapterId !== "disc-2.journey-to-cleyra" || path.method !== method ||
+    path.availability !== "limited-window" || path.enemyId !== "enemy.crawler" ||
+    path.enemyLootSlot !== slotName || JSON.stringify(path.encounterIds) !== JSON.stringify([garganRooPool.id]) ||
+    !crawlerRecord?.encounterIds.includes(garganRooPool.id) ||
+    slot.sourceIds.some((sourceId) => !path.sourceIds.includes(sourceId)) ||
+    garganRooPool.sourceIds.some((sourceId) => !path.sourceIds.includes(sourceId)) ||
+    (method === "steal" && (!path.conditions?.includes("before boarding the Gargant") || !path.conditions.includes("can fail"))) ||
+    (method === "drop" && (!path.conditions?.includes("KO victory") || !path.conditions.includes("conditional")))) {
+    errors.push(`Crawler ${method} slot ${slotName} must map to its exact limited-window Gargan Roo loot path with enemy, encounter, and source links.`);
+  }
+}
 const ralvurahvaHpClaims = ralvurahvaRecord?.stats.filter((stat) => stat.field === "HP") ?? [];
 if (!garganRooBossEncounter || garganRooBossEncounter.kind !== "boss" ||
   garganRooBossEncounter.chapterId !== "disc-2.journey-to-cleyra" ||
