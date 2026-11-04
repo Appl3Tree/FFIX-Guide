@@ -4529,7 +4529,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "high-seas-ocean-chocographs",
             kind: "optional",
-            text: "Once Choco has Ocean ability, collect the newly reachable Chocograph treasures #17 Sea at Dusk, #18 Ocean, and #19 Cold Lagoon. Sea at Dusk includes a White Robe, Phoenix Pinions, a Diamond, and a Masamune Card; use the linked Chocograph reference for the treasure-site directions.",
+            text: "Once Choco has Ocean ability, collect the newly reachable Chocograph treasures #17 Sea at Dusk, #18 Ocean, and #19 Cold Lagoon. Sea at Dusk includes a White Robe, Phoenix Pinions, a Diamond, and a Masamune Card; Ocean includes a Light Robe, 27 Ore, Whale Whisker, and an Alexander Card. Use the linked item and Chocograph references for the treasure-site directions.",
             detail: "Ocean access also unlocks the four Dive Spots below. The route leaves Chocograph treasure sites that are still flagged as unavailable for later chapters rather than treating them as missed.",
             objectiveIds: ["disc-3.on-the-high-seas.chocographs", "disc-3.white-robe"],
           },

@@ -585,6 +585,7 @@ test("Kuja preparation blocks Reflect and zero-MP Flare Star triggers without in
   assert.ok(enemy);
   assert.ok(encounter);
   assert.ok(guidance);
+  assert.ok(enemy?.steals.some((slot) => slot.slot === "rare" && slot.itemId === "game-item.light-robe"));
   assert.equal(enemy.stats.find((entry) => entry.field === "level")?.value, 64);
   assert.equal(guidance.suggestedLevelRange, undefined);
   assert.match(guidance.levelRationale, /Level 64 as Kuja's enemy stat/);

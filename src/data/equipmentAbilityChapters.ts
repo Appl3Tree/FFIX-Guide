@@ -468,6 +468,8 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-2.madain-sari"
   ],
   "game-item.light-robe": [
+    "disc-3.aerial-exploration",
+    "disc-3.portal-to-another-world",
     "disc-4.return-to-gaia"
   ],
   "game-item.lightning-staff": [
@@ -1221,9 +1223,11 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-4.return-to-gaia"
   ],
   "game-item.ninja-gear": [
+    "disc-3.portal-to-another-world",
     "disc-4.return-to-gaia"
   ],
   "game-item.dragon-mail": [
+    "disc-3.portal-to-another-world",
     "disc-4.return-to-gaia"
   ],
   "game-item.holy-miter": [
@@ -1231,6 +1235,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-4.return-to-gaia"
   ],
   "game-item.dark-gear": [
+    "disc-3.portal-to-another-world",
     "disc-4.return-to-gaia"
   ],
   "game-item.genji-armor": [

@@ -12805,8 +12805,15 @@ for (const expected of novaDragonLootExpectations) {
 }
 const pandemoniumLootExpectations = [
   { id: "item-path.disc-3.portal-to-another-world.silver-dragon-wing-edge-drop", itemId: "game-item.wing-edge", method: "drop", slot: "always", enemyId: "enemy.silver-dragon", encounterId: "encounter.pandemonium.silver-dragon", objectiveId: "disc-3.portal-to-another-world.pandemonium-climax", outcome: "after the Observatory boss victory" },
+  { id: "item-path.disc-3.portal-to-another-world.silver-dragon-elixir-steal", itemId: "game-item.elixir", method: "steal", slot: "common", enemyId: "enemy.silver-dragon", encounterId: "encounter.pandemonium.silver-dragon", objectiveId: "disc-3.portal-to-another-world.pandemonium-boss-steals", rate: "70% chance per connected steal check", recovery: "Elixir remains available" },
+  { id: "item-path.disc-3.portal-to-another-world.silver-dragon-dragon-mail-steal", itemId: "game-item.dragon-mail", method: "steal", slot: "uncommon", enemyId: "enemy.silver-dragon", encounterId: "encounter.pandemonium.silver-dragon", objectiveId: "disc-3.portal-to-another-world.pandemonium-boss-steals", rate: "23% chance per connected steal check", recovery: "Disc IV Daguerreo shop" },
+  { id: "item-path.disc-3.portal-to-another-world.silver-dragon-kaiser-knuckles-steal", itemId: "game-item.kaiser-knuckles", method: "steal", slot: "semi-rare", enemyId: "enemy.silver-dragon", encounterId: "encounter.pandemonium.silver-dragon", objectiveId: "disc-3.portal-to-another-world.pandemonium-boss-steals", rate: "6% chance per connected steal check", recovery: "Chocograph #15" },
   { id: "item-path.disc-3.portal-to-another-world.garland-battle-boots-steal", itemId: "game-item.battle-boots", method: "steal", slot: "common", enemyId: "enemy.garland", encounterId: "encounter.pandemonium.garland", objectiveId: "disc-3.portal-to-another-world.pandemonium-boss-steals", rate: "70% chance per connected steal check", recovery: "Battle Boots chest is available earlier in the Maze" },
-  { id: "item-path.disc-3.portal-to-another-world.pandemonium-carabini-mail-kuja-steal", itemId: "game-item.carabini-mail", method: "steal", slot: "uncommon", enemyId: "enemy.kuja", encounterId: "encounter.pandemonium.kuja", objectiveId: "disc-3.portal-to-another-world.pandemonium-boss-steals", rate: "23% chance per connected steal check", recovery: "alternate item copy after the maze chest" },
+  { id: "item-path.disc-3.portal-to-another-world.garland-ninja-gear-steal", itemId: "game-item.ninja-gear", method: "steal", slot: "uncommon", enemyId: "enemy.garland", encounterId: "encounter.pandemonium.garland", objectiveId: "disc-3.portal-to-another-world.pandemonium-boss-steals", rate: "23% chance per connected steal check", recovery: "Disc IV Daguerreo shop" },
+  { id: "item-path.disc-3.portal-to-another-world.garland-dark-gear-steal", itemId: "game-item.dark-gear", method: "steal", slot: "semi-rare", enemyId: "enemy.garland", encounterId: "encounter.pandemonium.garland", objectiveId: "disc-3.portal-to-another-world.pandemonium-boss-steals", rate: "6% chance per connected steal check", recovery: "Disc IV Black Mage Village shop" },
+  { id: "item-path.disc-3.portal-to-another-world.pandemonium-kuja-ether-steal", itemId: "game-item.ether", method: "steal", slot: "common", enemyId: "enemy.kuja", encounterId: "encounter.pandemonium.kuja", objectiveId: "disc-3.portal-to-another-world.pandemonium-boss-steals", rate: "70% chance per connected steal check", recovery: "Ether remains available" },
+  { id: "item-path.disc-3.portal-to-another-world.pandemonium-carabini-mail-kuja-steal", itemId: "game-item.carabini-mail", method: "steal", slot: "uncommon", enemyId: "enemy.kuja", encounterId: "encounter.pandemonium.kuja", objectiveId: "disc-3.portal-to-another-world.pandemonium-boss-steals", rate: "23% chance per connected steal check", recovery: "Disc IV Daguerreo shop" },
+  { id: "item-path.disc-3.portal-to-another-world.pandemonium-kuja-light-robe-steal", itemId: "game-item.light-robe", method: "steal", slot: "rare", enemyId: "enemy.kuja", encounterId: "encounter.pandemonium.kuja", objectiveId: "disc-3.portal-to-another-world.pandemonium-boss-steals", rate: "0.4% per connected steal check", recovery: "Chocograph #18: Ocean", alternateRate: "Opa-Til lists 0.39%" },
 ];
 for (const expected of pandemoniumLootExpectations) {
   const enemy = enemyRecords.find((entry) => entry.id === expected.enemyId);
@@ -12822,11 +12829,25 @@ for (const expected of pandemoniumLootExpectations) {
     path.availability !== "one-time-encounter" || path.enemyId !== expected.enemyId || path.enemyLootSlot !== expected.slot ||
     JSON.stringify(path.encounterIds) !== JSON.stringify([expected.encounterId]) ||
     !path.walkthroughObjectiveIds?.includes(expected.objectiveId) ||
-    (expected.method === "steal" && (!path.conditions?.includes(expected.rate) || !path.conditions.includes("source-reported, not release-verified") || !path.conditions.includes(expected.recovery))) ||
+    (expected.method === "steal" && (!path.conditions?.includes(expected.rate) || !path.conditions.includes("source-reported, not release-verified") || !path.conditions.includes(expected.recovery) || (expected.alternateRate !== undefined && !path.conditions.includes(expected.alternateRate)))) ||
     (expected.method === "drop" && (!path.conditions?.includes("Always drop") || !path.conditions.includes(expected.outcome))) ||
     ![...requiredSources].every((sourceId) => path.sourceIds.includes(sourceId))) {
     errors.push(`Pandemonium path ${expected.id} must link its exact one-time enemy slot, encounter, objective, outcome, and source provenance.`);
   }
+}
+const pandemoniumBossStealWarning = missablesById.get("missable.disc-3.portal-to-another-world.pandemonium-boss-steals");
+const pandemoniumBossStealObjective = objectivesById.get("disc-3.portal-to-another-world.pandemonium-boss-steals");
+if (!pandemoniumBossStealWarning || !pandemoniumBossStealObjective ||
+  !pandemoniumBossStealWarning.action.includes("Elixir, Dragon Mail, and Kaiser Knuckles") ||
+  !pandemoniumBossStealWarning.action.includes("Battle Boots, Ninja Gear, and Dark Gear") ||
+  !pandemoniumBossStealWarning.action.includes("Ether, Carabini Mail, and Light Robe") ||
+  !pandemoniumBossStealWarning.recovery.includes("pre-fight save") ||
+  !pandemoniumBossStealWarning.nextAvailability.includes("Dragon Mail and Ninja Gear are sold at Disc IV Daguerreo") ||
+  !pandemoniumBossStealWarning.nextAvailability.includes("Dark Gear at Disc IV Black Mage Village") ||
+  !pandemoniumBossStealWarning.nextAvailability.includes("Kaiser Knuckles at Disc IV Daguerreo or Chocograph #15") ||
+  !pandemoniumBossStealWarning.nextAvailability.includes("Light Robe from Chocograph #18 or Disc IV Black Mage Village synthesis") ||
+  !["gamefaqs-items-71891", "jegged-pandemonium", "opatil-steal-list"].every((sourceId) => pandemoniumBossStealObjective.sourceIds.includes(sourceId))) {
+  errors.push("The Pandemonium boss-steal warning must name all nine slots, preserve the one-fight boundary, and link item-type recovery routes and rate sources.");
 }
 const novaDragonSynthesisRecovery = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.black-mage-village-grand-armor-synthesis");
 if (!novaDragonSynthesisRecovery || novaDragonSynthesisRecovery.itemId !== "game-item.grand-armor" ||
@@ -13621,6 +13642,24 @@ if (!whiteRobeObjective ||
   !whiteRobeWalkthroughSteps.find((step) => step.id === "final-preparations-open-activities")?.detail?.includes("end-inventory #3") ||
   !whiteRobeWalkthroughSteps.find((step) => step.id === "final-battle-kuja-steals")?.detail?.includes("Daguerreo synthesis routes")) {
   errors.push("White Robe must link the Sea at Dusk treasure, repeatable Daguerreo synthesis, Trance Kuja steal, source-specific inventory targets, abilities, and walkthrough checkpoints.");
+}
+const lightRobeItem = gameItems.find((item) => item.id === "game-item.light-robe");
+const lightRobeOceanPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.aerial-exploration.light-robe-ocean-chocograph");
+const lightRobeKujaPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.portal-to-another-world.pandemonium-kuja-light-robe-steal");
+const lightRobeSynthesisPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.light-robe-synthesis");
+const oceanChocographStep = walkthroughChapters.flatMap((chapter) => chapter.sections.flatMap((section) => section.steps))
+  .find((step) => step.id === "high-seas-ocean-chocographs");
+if (!lightRobeItem ||
+  !["gamefaqs-chocobo-hot-cold-71891", "gamefaqs-aerial-exploration-71891", "jegged-chocographs"].every((sourceId) => lightRobeItem.sourceIds.includes(sourceId)) ||
+  !lightRobeOceanPath || lightRobeOceanPath.method !== "chocograph" || lightRobeOceanPath.availability !== "single-use" ||
+  !lightRobeOceanPath.conditions?.includes("Chocograph #18: Ocean") || !lightRobeOceanPath.conditions.includes("27 Ore, Light Robe, Whale Whisker, and an Alexander Card") ||
+  !lightRobeOceanPath.walkthroughObjectiveIds?.includes("disc-3.white-robe") ||
+  !lightRobeKujaPath || lightRobeKujaPath.method !== "steal" || lightRobeKujaPath.enemyId !== "enemy.kuja" || lightRobeKujaPath.enemyLootSlot !== "rare" ||
+  !lightRobeKujaPath.conditions?.includes("0.4% per connected steal check") || !lightRobeKujaPath.conditions.includes("Opa-Til lists 0.39%") ||
+  !lightRobeSynthesisPath || lightRobeSynthesisPath.method !== "synthesis" || lightRobeSynthesisPath.availability !== "repeatable" ||
+  !lightRobeSynthesisPath.walkthroughObjectiveIds?.includes("disc-3.white-robe") || !lightRobeKujaPath.walkthroughObjectiveIds?.includes("disc-3.white-robe") ||
+  !oceanChocographStep?.text.includes("Ocean includes a Light Robe")) {
+  errors.push("Light Robe must link Ocean Chocograph #18, Kuja's Rare steal with attributed rate reports, Disc IV synthesis, and the walkthrough recovery route.");
 }
 const goldChokerItem = gameItems.find((item) => item.id === "game-item.gold-choker");
 const goldChokerRecipe = synthesisRecipes.find((recipe) => recipe.id === "synthesis-recipe.gold-choker");

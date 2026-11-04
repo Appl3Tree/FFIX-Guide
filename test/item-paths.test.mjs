@@ -1678,8 +1678,15 @@ test("Nova Dragon item paths link its Grand Armor steal and Always Wing Edge dro
 test("Pandemonium item paths link Silver Dragon, Garland, and Kuja loot to exact slots", () => {
   const expected = [
     { id: "item-path.disc-3.portal-to-another-world.silver-dragon-wing-edge-drop", itemId: "game-item.wing-edge", method: "drop", slot: "always", enemyId: "enemy.silver-dragon", encounterId: "encounter.pandemonium.silver-dragon", objectiveId: "disc-3.portal-to-another-world.pandemonium-climax", outcome: "after the Observatory boss victory" },
+    { id: "item-path.disc-3.portal-to-another-world.silver-dragon-elixir-steal", itemId: "game-item.elixir", method: "steal", slot: "common", enemyId: "enemy.silver-dragon", encounterId: "encounter.pandemonium.silver-dragon", objectiveId: "disc-3.portal-to-another-world.pandemonium-boss-steals", rate: "70% chance per connected steal check", recovery: "other item paths" },
+    { id: "item-path.disc-3.portal-to-another-world.silver-dragon-dragon-mail-steal", itemId: "game-item.dragon-mail", method: "steal", slot: "uncommon", enemyId: "enemy.silver-dragon", encounterId: "encounter.pandemonium.silver-dragon", objectiveId: "disc-3.portal-to-another-world.pandemonium-boss-steals", rate: "23% chance per connected steal check", recovery: "Disc IV Daguerreo shop" },
+    { id: "item-path.disc-3.portal-to-another-world.silver-dragon-kaiser-knuckles-steal", itemId: "game-item.kaiser-knuckles", method: "steal", slot: "semi-rare", enemyId: "enemy.silver-dragon", encounterId: "encounter.pandemonium.silver-dragon", objectiveId: "disc-3.portal-to-another-world.pandemonium-boss-steals", rate: "6% chance per connected steal check", recovery: "Chocograph #15" },
     { id: "item-path.disc-3.portal-to-another-world.garland-battle-boots-steal", itemId: "game-item.battle-boots", method: "steal", slot: "common", enemyId: "enemy.garland", encounterId: "encounter.pandemonium.garland", objectiveId: "disc-3.portal-to-another-world.pandemonium-boss-steals", rate: "70% chance per connected steal check", recovery: "Battle Boots chest is available earlier in the Maze" },
-    { id: "item-path.disc-3.portal-to-another-world.pandemonium-carabini-mail-kuja-steal", itemId: "game-item.carabini-mail", method: "steal", slot: "uncommon", enemyId: "enemy.kuja", encounterId: "encounter.pandemonium.kuja", objectiveId: "disc-3.portal-to-another-world.pandemonium-boss-steals", rate: "23% chance per connected steal check", recovery: "alternate item copy after the maze chest" },
+    { id: "item-path.disc-3.portal-to-another-world.garland-ninja-gear-steal", itemId: "game-item.ninja-gear", method: "steal", slot: "uncommon", enemyId: "enemy.garland", encounterId: "encounter.pandemonium.garland", objectiveId: "disc-3.portal-to-another-world.pandemonium-boss-steals", rate: "23% chance per connected steal check", recovery: "Disc IV Daguerreo shop" },
+    { id: "item-path.disc-3.portal-to-another-world.garland-dark-gear-steal", itemId: "game-item.dark-gear", method: "steal", slot: "semi-rare", enemyId: "enemy.garland", encounterId: "encounter.pandemonium.garland", objectiveId: "disc-3.portal-to-another-world.pandemonium-boss-steals", rate: "6% chance per connected steal check", recovery: "Disc IV Black Mage Village shop" },
+    { id: "item-path.disc-3.portal-to-another-world.pandemonium-kuja-ether-steal", itemId: "game-item.ether", method: "steal", slot: "common", enemyId: "enemy.kuja", encounterId: "encounter.pandemonium.kuja", objectiveId: "disc-3.portal-to-another-world.pandemonium-boss-steals", rate: "70% chance per connected steal check", recovery: "other item paths" },
+    { id: "item-path.disc-3.portal-to-another-world.pandemonium-carabini-mail-kuja-steal", itemId: "game-item.carabini-mail", method: "steal", slot: "uncommon", enemyId: "enemy.kuja", encounterId: "encounter.pandemonium.kuja", objectiveId: "disc-3.portal-to-another-world.pandemonium-boss-steals", rate: "23% chance per connected steal check", recovery: "Disc IV Daguerreo shop" },
+    { id: "item-path.disc-3.portal-to-another-world.pandemonium-kuja-light-robe-steal", itemId: "game-item.light-robe", method: "steal", slot: "rare", enemyId: "enemy.kuja", encounterId: "encounter.pandemonium.kuja", objectiveId: "disc-3.portal-to-another-world.pandemonium-boss-steals", rate: "0.4% per connected steal check", recovery: "Chocograph #18: Ocean", alternateRate: "0.39%" },
   ];
 
   for (const expectedPath of expected) {
@@ -1715,11 +1722,42 @@ test("Pandemonium item paths link Silver Dragon, Garland, and Kuja loot to exact
     if (expectedPath.method === "steal") {
       assert.match(path?.conditions ?? "", new RegExp(expectedPath.rate));
       assert.match(path?.conditions ?? "", /source-reported, not release-verified/);
-      assert.match(path?.conditions ?? "", new RegExp(expectedPath.recovery, "i"));
+      assert.match(`${path?.conditions ?? ""} ${path?.notes ?? ""}`, new RegExp(expectedPath.recovery, "i"));
+      if (expectedPath.alternateRate) assert.match(path?.conditions ?? "", new RegExp(expectedPath.alternateRate));
     } else {
       assert.match(path?.conditions ?? "", /Always drop/);
       assert.match(path?.conditions ?? "", new RegExp(expectedPath.outcome));
     }
+  }
+});
+
+test("Light Robe links Ocean treasure, Kuja's rare steal, and later synthesis recovery", () => {
+  const paths = itemAcquisitionPaths.filter((path) => path.itemId === "game-item.light-robe");
+  const oceanPath = paths.find((path) => path.id === "item-path.disc-3.aerial-exploration.light-robe-ocean-chocograph");
+  const kujaPath = paths.find((path) => path.id === "item-path.disc-3.portal-to-another-world.pandemonium-kuja-light-robe-steal");
+  const synthesisPath = paths.find((path) => path.id === "item-path.disc-4.return-to-gaia.light-robe-synthesis");
+  const kuja = enemyRecords.find((enemy) => enemy.id === "enemy.kuja");
+  const oceanStep = walkthroughChapters.flatMap((chapter) => chapter.sections.flatMap((section) => section.steps))
+    .find((step) => step.id === "high-seas-ocean-chocographs");
+
+  assert.equal(paths.length, 3);
+  assert.equal(oceanPath?.method, "chocograph");
+  assert.equal(oceanPath?.availability, "single-use");
+  assert.match(oceanPath?.conditions ?? "", /Chocograph #18: Ocean/);
+  assert.match(oceanPath?.conditions ?? "", /27 Ore, Light Robe, Whale Whisker, and an Alexander Card/);
+  assert.equal(kujaPath?.method, "steal");
+  assert.equal(kujaPath?.enemyId, "enemy.kuja");
+  assert.equal(kujaPath?.enemyLootSlot, "rare");
+  assert.deepEqual(kujaPath?.encounterIds, ["encounter.pandemonium.kuja"]);
+  assert.match(kujaPath?.conditions ?? "", /0\.4% per connected steal check/);
+  assert.match(kujaPath?.conditions ?? "", /Opa-Til lists 0\.39%/);
+  assert.ok(kuja?.steals.some((slot) => slot.slot === "rare" && slot.itemId === "game-item.light-robe"));
+  assert.equal(synthesisPath?.method, "synthesis");
+  assert.equal(synthesisPath?.availability, "repeatable");
+  assert.ok(oceanStep?.text.includes("Ocean includes a Light Robe"));
+  for (const path of [oceanPath, kujaPath, synthesisPath]) {
+    assert.ok(path?.walkthroughObjectiveIds?.includes("disc-3.white-robe"));
+    assert.ok(path?.sourceIds.every((sourceId) => sources.some((source) => source.id === sourceId)));
   }
 });
 

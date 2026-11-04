@@ -1,12 +1,16 @@
 # Research sources and method
 
-Last updated: 2026-11-03
+Last updated: 2026-11-04
 
 ## Method
 
 The project records the claim, source, relevant section, version/platform, access date, verification state, and known conflict for each fact. Walkthroughs are used for scope discovery and fact checking, not copied prose. Critical deadlines and missable consequences require corroboration. Where references disagree, the conflict stays open until evidence resolves it.
 
 The implementation remains incomplete. All 44 chapters are partially authored and source-linked through Necron and the ending on Disc IV. The 540-source register and walkthrough do not establish that the game's content has been comprehensively researched.
+
+## Pandemonium boss steals and Light Robe recovery (2026-11-04)
+
+GameFAQs' [Disc III Pandemonium walkthrough](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/portal-to-another-world) and [item table](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/items) identify all nine Silver Dragon, Garland, and Kuja steals, including Kuja's Rare Light Robe slot. Jegged's [Pandemonium walkthrough](https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-3/40-Pandemonium.html) reports 70%, 23%, 6%, and 0.4% chances per connected steal check across those tables; these remain source-reported and are not release-verified. Opa-Til's [steal table](https://ff9.opatil.com/eng/data/steal.html) lists Light Robe at 0.39%, so the rate difference stays attributed. Added exact item paths for the six previously unlinked steals, normalized Kuja's Rare slot to the Light Robe item record, and linked the warning to alternative recovery: Chocograph #18 Ocean and Disc IV Black Mage Village synthesis both provide Light Robe, while the equipment steals retain their later shop routes. GameFAQs and Jegged's [Chocograph reference](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/chocobo-hot-and-cold) list Light Robe in Ocean's treasure bundle; the guide now gives that reward in the route step and catalog.
 
 ## Dali equipment inventory discovery lead (2026-11-03)
 

@@ -1,6 +1,8 @@
 # Project plan
 
-Last updated: 2026-11-03
+Last updated: 2026-11-04
+
+**Latest B05 Pandemonium steal and Light Robe recovery linkage (2026-11-04):** Added source-linked item paths for all nine Silver Dragon, Garland, and Kuja steals, including the exact enemy, loot slot, one-time encounter, rate attribution, and later item-type recovery. Kuja's Rare Light Robe slot now maps to the Light Robe record; Chocograph #18: Ocean is linked as a separate recovery route and shown in the high-seas walkthrough. The missable warning distinguishes the unrecoverable encounter steal from recoverable item types. `npm test` passes 197/197; lint, typecheck, data audit, production build, and `git diff --check` pass. Audit: 0 errors and 190 coverage warnings; 44 chapter headings, 143 missables, 885 objectives, 540 sources, 268 items, and 1,779 paths. Bestiary crosswalk: 393/721 item-bearing slots matched; 328 remain unmatched. Build bundles: 1,367.96 kB main JS, 660.86 kB walkthrough JS, 1,637.60 kB Reference JS, and 81.13 kB CSS; Vite's chunk-size advisory remains. Direct gameplay and release verification remain open; no GitHub Actions run was triggered.
 
 **Latest B05 Cleyra Trunk loot linkage (2026-11-03):** All 30 existing Cleyra Trunk loot routes now link to the exact enemy, loot slot, and every documented encounter pool where that enemy appears; Sand Scorpion also links to the forced pit encounter. The audit and regression test enforce those links alongside the limited story window, KO-gated drops, and Sand Golem Core/body caveat. `npm test` passes 196/196; lint and production build pass; audit reports 0 errors and 190 coverage warnings. The bestiary-to-path sweep now matches 387 of 720 item-bearing slots, leaving 333 without exact paths. Item and path totals remain 268 and 1,772; B02/B05 recovery research remains active.
 
