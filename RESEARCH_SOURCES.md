@@ -8,6 +8,10 @@ The project records the claim, source, relevant section, version/platform, acces
 
 The implementation remains incomplete. All 44 chapters are partially authored and source-linked through Necron and the ending on Disc IV. The 537-source register and walkthrough do not establish that the game's content has been comprehensively researched.
 
+## Coral Ring Treno synthesis price disagreement (2026-11-03)
+
+Gorilla Wiki's [Treno table](https://ff9.gorillawiki.jp/entry/90) lists the Lightning Staff + Rod Coral Ring recipe at 2,300 Gil in both its Disc II and Disc III–IV sections. GameFAQs Shops, RPGClassics, and several item-specific route tables list the recipe at 1,200 Gil. The catalog retains the multi-source 1,200-Gil price as provisional and prompts a displayed-menu check; the Gorilla table does not identify a platform/build or verify live stock.
+
 ## Cat's Claws Disc III–IV seller price cross-check (2026-11-03)
 
 [GameFAQs Shops](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops) lists Cat's Claws at 4,000 Gil in both Alexandria and Treno's Disc III–IV weapon-shop tables. The [Gorilla Wiki Treno page](https://ff9.gorillawiki.jp/entry/90) independently lists the Disc III–IV Treno stock row at 4,000 Gil. This corrects the catalog's two erroneous 2,000-Gil late shop prices; the source tables do not verify live menu stock or newer-release behavior.
