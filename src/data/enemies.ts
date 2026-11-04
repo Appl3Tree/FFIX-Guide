@@ -7376,15 +7376,15 @@ const outerContinentEnemyRecords: EnemyRecord[] = [
       { field: "Gil", value: 546, sourceIds: worldMapZaghnolStatSources, verification: "cross-checked" },
     ],
     steals: [
-      sourcedLoot("common", "game-item.ore", [enemyListSourceId, "jegged-world-map-zaghnol"]),
-      sourcedLoot("uncommon", "game-item.tent", [enemyListSourceId, "jegged-world-map-zaghnol"]),
+      sourcedLoot("common", "game-item.ore", [enemyListSourceId, "jegged-world-map-zaghnol", "opatil-steal-list"]),
+      sourcedLoot("uncommon", "game-item.tent", [enemyListSourceId, "jegged-world-map-zaghnol", "opatil-steal-list"]),
       sourcedLoot("semi-rare", null, [enemyListSourceId], "Nothing"),
-      sourcedLoot("rare", "game-item.ether", [enemyListSourceId, "jegged-world-map-zaghnol"]),
+      sourcedLoot("rare", "game-item.ether", [enemyListSourceId, "jegged-world-map-zaghnol", "opatil-steal-list"]),
     ],
     drops: [
       sourcedLoot("always", null, [enemyListSourceId], "Nothing"),
-      sourcedLoot("common", "game-item.eye-drops", [enemyListSourceId, "jegged-world-map-zaghnol"]),
-      sourcedLoot("uncommon", "game-item.ether", [enemyListSourceId, "jegged-world-map-zaghnol"]),
+      sourcedLoot("common", "game-item.eye-drops", [enemyListSourceId, "jegged-world-map-zaghnol", "opatil-drop-list"]),
+      sourcedLoot("uncommon", "game-item.ether", [enemyListSourceId, "jegged-world-map-zaghnol", "opatil-drop-list"]),
       sourcedLoot("rare", null, [enemyListSourceId], "Nothing"),
     ],
     facts: [
@@ -7398,8 +7398,8 @@ const outerContinentEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Matra Magic", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891", "gamefaqs-monster-list-20490", "jegged-world-map-zaghnol", "rpgclassics-outer-continent"], objectiveIds: [outerContinentBlueMagicObjectiveId] }],
     strategies: [{ title: "Use Water and avoid Lightning", detail: "Water exploits Zaghnol's weakness, while it halves Lightning damage. Quina can learn Matra Magic from this world-map form if it was missed from Dragonfly in Cleyra's Trunk.", sourceIds: [...worldMapZaghnolSources, "gamefaqs-cleyra-71891", "jegged-cleyra"] }],
     routeObjectiveIds: [outerContinentBlueMagicObjectiveId],
-    notes: ["This is the standard Zaghnol [B] table shared by the Outer Continent, Magdalene Forest world map, and Pinnacle Rocks area; it is not the one-time Festival of the Hunt boss. The Enemy List gives MP 489/AP 2; Jegged and the older Monster List give MP 499, while AP is printed as 3 by Jegged and 2–3 in the older Monster List."],
-  }, outerContinentChapterId, [...worldMapZaghnolSources, "gamefaqs-cleyra-71891", "jegged-cleyra"]),
+    notes: ["This is the standard Zaghnol [B] table shared by the Outer Continent, Magdalene Forest world map, Gusty Valley forest, and Pinnacle Rocks area; it is not the one-time Festival of the Hunt boss. The Enemy List gives MP 489/AP 2; Jegged and the older Monster List give MP 499, while AP is printed as 3 by Jegged and 2–3 in the older Monster List. Jegged reports connected-steal odds of 70.0% Ore, 23.3% Tent, and 0.4% Ether, and drops of 32.8% Eye Drops and 12.5% Ether. Opa-Til reports 100% Ore and 25% Tent, gives no Rare Ether steal probability, and reports 37.5% Eye Drops and 12.5% Ether drops. Keep these source-reported rates distinct; the published Common-drop figures disagree and no live-game odds were verified."],
+  }, outerContinentChapterId, [...worldMapZaghnolSources, "gamefaqs-cleyra-71891", "jegged-cleyra", "opatil-steal-list", "opatil-drop-list"]),
   {
     id: "enemy.friendly-ladybird",
     name: "Friendly Ladybird (Ladybug)",

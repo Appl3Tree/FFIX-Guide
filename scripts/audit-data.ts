@@ -7097,6 +7097,16 @@ const whaleZombieLootEncounterIds = giganOctopusLootEncounterIds.filter((id) => 
 const vepalGreenLootEncounterIds = ["encounter.return-to-gaia.lost-continent-world-map"];
 const vepalRedLootEncounterIds = ["encounter.mount-gulug.common-pool"];
 const seekerBatLootEncounterIds = ["encounter.pinnacle-rocks.random-pool", "encounter.fossil-roo.random-pool"];
+const zaghnolRepeatableLootEncounterIds = [
+  "encounter.outer-continent.dirt-pool",
+  "encounter.outer-continent.grass-pool",
+  "encounter.outer-continent.marsh-pool",
+  "encounter.outer-continent.forest-pool",
+  "encounter.outer-continent.beach-pool",
+  "encounter.magdalene-forest.outer-forest-pool",
+  "encounter.pinnacle-rocks.random-pool",
+  "encounter.forgotten-continent.gusty-valley-forest-pool",
+];
 const gimmeCatLootEncounterIds = [
   "encounter.on-the-high-seas.gimme-cat-island-grass",
   "encounter.return-to-gaia.forgotten-continent-world-map",
@@ -7113,6 +7123,11 @@ const repeatableEnemyLootPaths = [
   { id: "item-path.disc-2.pinnacle-rocks.seeker-bat-echo-screen-common-drop", itemId: "game-item.echo-screen", enemyId: "enemy.seeker-bat", method: "drop", slot: "common", chapterId: "disc-2.pinnacle-rocks", encounterIds: seekerBatLootEncounterIds },
   { id: "item-path.disc-2.pinnacle-rocks.seeker-bat-hi-potion-uncommon-drop", itemId: "game-item.hi-potion", enemyId: "enemy.seeker-bat", method: "drop", slot: "uncommon", chapterId: "disc-2.pinnacle-rocks", encounterIds: seekerBatLootEncounterIds },
   { id: "item-path.disc-2.pinnacle-rocks.seeker-bat-ether-rare-drop", itemId: "game-item.ether", enemyId: "enemy.seeker-bat", method: "drop", slot: "rare", chapterId: "disc-2.pinnacle-rocks", encounterIds: seekerBatLootEncounterIds },
+  { id: "item-path.disc-2.pinnacle-rocks.zaghnol-ore-common-steal", itemId: "game-item.ore", enemyId: "enemy.zaghnol-b", method: "steal", slot: "common", chapterId: "disc-2.pinnacle-rocks", encounterIds: zaghnolRepeatableLootEncounterIds },
+  { id: "item-path.disc-2.pinnacle-rocks.zaghnol-tent-uncommon-steal", itemId: "game-item.tent", enemyId: "enemy.zaghnol-b", method: "steal", slot: "uncommon", chapterId: "disc-2.pinnacle-rocks", encounterIds: zaghnolRepeatableLootEncounterIds },
+  { id: "item-path.disc-2.pinnacle-rocks.zaghnol-ether-rare-steal", itemId: "game-item.ether", enemyId: "enemy.zaghnol-b", method: "steal", slot: "rare", chapterId: "disc-2.pinnacle-rocks", encounterIds: zaghnolRepeatableLootEncounterIds },
+  { id: "item-path.disc-2.pinnacle-rocks.zaghnol-eye-drops-common-drop", itemId: "game-item.eye-drops", enemyId: "enemy.zaghnol-b", method: "drop", slot: "common", chapterId: "disc-2.pinnacle-rocks", encounterIds: zaghnolRepeatableLootEncounterIds },
+  { id: "item-path.disc-2.pinnacle-rocks.zaghnol-ether-uncommon-drop", itemId: "game-item.ether", enemyId: "enemy.zaghnol-b", method: "drop", slot: "uncommon", chapterId: "disc-2.pinnacle-rocks", encounterIds: zaghnolRepeatableLootEncounterIds },
   { id: "item-path.disc-3.on-the-high-seas.gimme-cat-echo-screen-common-steal", itemId: "game-item.echo-screen", enemyId: "enemy.gimme-cat", method: "steal", slot: "common", chapterId: "disc-3.on-the-high-seas", encounterIds: gimmeCatLootEncounterIds },
   { id: "item-path.disc-3.on-the-high-seas.gimme-cat-tent-uncommon-steal", itemId: "game-item.tent", enemyId: "enemy.gimme-cat", method: "steal", slot: "uncommon", chapterId: "disc-3.on-the-high-seas", encounterIds: gimmeCatLootEncounterIds },
   { id: "item-path.disc-3.on-the-high-seas.gimme-cat-ether-rare-steal", itemId: "game-item.ether", enemyId: "enemy.gimme-cat", method: "steal", slot: "rare", chapterId: "disc-3.on-the-high-seas", encounterIds: gimmeCatLootEncounterIds },
@@ -7382,6 +7397,31 @@ for (const expected of repeatableEnemyLootPaths) {
     [...requiredSourceIds].some((sourceId) => !path.sourceIds.includes(sourceId))) {
     errors.push(`Repeatable loot path ${expected.id} must match its exact enemy slot, encounter pools, repeatability, and source provenance.`);
   }
+}
+const repeatableLootZaghnol = enemyRecords.find((entry) => entry.id === "enemy.zaghnol-b");
+const festivalZaghnolForLoot = enemyRecords.find((entry) => entry.id === "enemy.zaghnol-hunt");
+const zaghnolRepeatableLootPaths = itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.zaghnol-b");
+const zaghnolWalkthroughSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.pinnacle-rocks")?.sections
+  .find((section) => section.id === "pinnacle-rocks-arrival-and-monty");
+const zaghnolWalkthroughLootStep = zaghnolWalkthroughSection?.steps.find((step) => step.id === "pinnacle-rocks-zaghnol-loot");
+const zaghnolPools = zaghnolRepeatableLootEncounterIds.map((id) => enemyEncounters.find((entry) => entry.id === id));
+if (
+  !repeatableLootZaghnol || repeatableLootZaghnol.kind === "boss" ||
+  !festivalZaghnolForLoot || festivalZaghnolForLoot.kind !== "boss" ||
+  repeatableLootZaghnol.encounterIds.includes("encounter.lindblum.festival-zaghnol") ||
+  festivalZaghnolForLoot.encounterIds.length !== 1 || festivalZaghnolForLoot.encounterIds[0] !== "encounter.lindblum.festival-zaghnol" ||
+  zaghnolRepeatableLootPaths.length !== 5 ||
+  zaghnolPools.length !== 8 || zaghnolPools.some((encounter) => !encounter || encounter.kind !== "random-pool" ||
+    !encounter.formation.some((member) => member.enemyId === "enemy.zaghnol-b")) ||
+  !zaghnolWalkthroughLootStep?.text.includes("Ore (Common)") ||
+  !zaghnolWalkthroughLootStep.text.includes("Eye Drops (Common)") ||
+  !zaghnolWalkthroughLootStep.detail?.includes("Opa-Til reports 100% Ore and 25% Tent") ||
+  !zaghnolWalkthroughLootStep.detail?.includes("Festival Zaghnol is a separate enemy") ||
+  !zaghnolWalkthroughSection?.sourceIds.includes("gamefaqs-monster-list-20490") ||
+  !zaghnolWalkthroughSection?.sourceIds.includes("opatil-steal-list") ||
+  !zaghnolWalkthroughSection?.sourceIds.includes("opatil-drop-list")
+) {
+  errors.push("Regular Zaghnol's five repeatable loot paths must retain all eight scoped pools, source-reported odds, and separation from the one-time Festival boss.");
 }
 const grottoPool = enemyEncounters.find((encounter) => encounter.id === "encounter.gizamaluke-grotto.random-pool");
 const grottoRandomPoolId = "encounter.gizamaluke-grotto.random-pool";

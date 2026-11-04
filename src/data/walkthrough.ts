@@ -2265,7 +2265,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "pinnacle-rocks-arrival-and-monty",
         title: "Crash site — Monty, Mognet, and Mythril Vest",
         summary: "Complete the letter handoff before following the forest paths toward the exit.",
-        sourceIds: ["gamefaqs-pinnacle-rocks-71891", "jegged-pinnacle-rocks", "gamerguides-pinnacle-rocks", "rpgclassics-pinnacle-rocks", "flactem-mognet", "gamefaqs-enemy-list-71891", "gamefaqs-item-locations-54996", "cavesofnarshe-pinnacle-rocks", "cavesofnarshe-enemies", "elitegrindlab-pinnacle-rocks", "rpgclassics-bestiary-n-s", "opatil-steal-list", "opatil-drop-list"],
+        sourceIds: ["gamefaqs-pinnacle-rocks-71891", "jegged-pinnacle-rocks", "gamerguides-pinnacle-rocks", "rpgclassics-pinnacle-rocks", "flactem-mognet", "gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "jegged-world-map-zaghnol", "gamefaqs-item-locations-54996", "cavesofnarshe-pinnacle-rocks", "cavesofnarshe-enemies", "elitegrindlab-pinnacle-rocks", "rpgclassics-bestiary-n-s", "opatil-steal-list", "opatil-drop-list"],
         steps: [
           {
             id: "pinnacle-rocks-monty-mosh-letter",
@@ -2286,6 +2286,12 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             kind: "optional",
             text: "If Seeker Bat appears in the random pool, steal Eye Drops (Common) or Tent (Uncommon) if needed; a normal KO may drop Echo Screen (Common), Hi-Potion (Uncommon), or Ether (Rare). The same item table applies at Fossil Roo.",
             detail: "GameFAQs supplies the slot labels and lists both locations; RPGClassics confirms the same item identities and locations without tiers. Opa-Til reports Eye Drops at 100%, Tent at 25%, Echo Screen at 37.5%, Hi-Potion at 12.5%, and Ether at 0.39%; those rates remain source-reported. Caves of Narshe transposes Eye Drops and Echo Screen between steal and drop, so the discrepancy stays visible. No encounter frequency is inferred.",
+          },
+          {
+            id: "pinnacle-rocks-zaghnol-loot",
+            kind: "optional",
+            text: "If regular Zaghnol [B] appears, optionally steal Ore (Common), Tent (Uncommon), and Ether (Rare) before winning; a normal KO can yield Eye Drops (Common) or Ether (Uncommon).",
+            detail: "GameFAQs supplies the slot labels. Jegged reports connected-steal odds of 70.0% Ore, 23.3% Tent, and 0.4% Ether, while Opa-Til reports 100% Ore and 25% Tent and gives no Rare Ether probability. For drops, Jegged reports 32.8% Eye Drops and 12.5% Ether; Opa-Til reports 37.5% and 12.5%. These are source-specific published figures, not live-game measurements. The same standard form is modeled in five Outer Continent terrain pools, Magdalene Forest world-map forest, and Gusty Valley forest; no area encounter frequencies are supplied. Festival Zaghnol is a separate enemy.",
           },
           {
             id: "pinnacle-rocks-entry-sweep-note",
