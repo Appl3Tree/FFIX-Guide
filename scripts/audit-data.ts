@@ -4419,10 +4419,21 @@ const hilgigarsSteals = [
   { pathId: "item-path.disc-2.conde-petie-mountain-path.hilgigars-mythril-fork-steal", itemId: "game-item.mythril-fork", slot: "uncommon" },
   { pathId: "item-path.disc-2.conde-petie-mountain-path.hilgigars-fairy-flute-steal", itemId: "game-item.fairy-flute", slot: "rare" },
 ];
+const hilgigarsDrops = [
+  { pathId: "item-path.disc-2.conde-petie-mountain-path.hilgigars-tent-always-drop", itemId: "game-item.tent", slot: "always" },
+  { pathId: "item-path.disc-2.conde-petie-mountain-path.hilgigars-elixir-common-drop", itemId: "game-item.elixir", slot: "common" },
+  { pathId: "item-path.disc-2.conde-petie-mountain-path.hilgigars-elixir-uncommon-drop", itemId: "game-item.elixir", slot: "uncommon" },
+  { pathId: "item-path.disc-2.conde-petie-mountain-path.hilgigars-elixir-rare-drop", itemId: "game-item.elixir", slot: "rare" },
+];
 const hilgigarsLootEnemy = enemyRecords.find((enemy) => enemy.id === "enemy.hilgigars");
 const hilgigarsLootEncounter = enemyEncounters.find((encounter) => encounter.id === "encounter.conde-petie-mountain-path.hilgigars");
 const hilgigarsMappedStealPaths = itemAcquisitionPaths.filter((path) => path.chapterId === "disc-2.conde-petie-mountain-path" &&
   path.enemyId === "enemy.hilgigars" && path.method === "steal");
+const hilgigarsMappedDropPaths = itemAcquisitionPaths.filter((path) => path.chapterId === "disc-2.conde-petie-mountain-path" &&
+  path.enemyId === "enemy.hilgigars" && path.method === "drop");
+const hilgigarsWalkthroughStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.conde-petie-mountain-path")
+  ?.sections.find((section) => section.id === "mountain-path-hilgigars-and-stones")?.steps
+  .find((step) => step.id === "mountain-path-hilgigars-boss");
 for (const expected of hilgigarsSteals) {
   const path = itemAcquisitionPaths.find((candidate) => candidate.id === expected.pathId);
   const lootSlot = hilgigarsLootEnemy?.steals.find((steal) => steal.itemId === expected.itemId && steal.slot === expected.slot);
@@ -4452,6 +4463,36 @@ for (const expected of hilgigarsSteals) {
     guideAreas.findIndex((area) => area.id === candidate.chapterId) > hilgigarsChapterIndex)) {
     errors.push(`Hilgigars steal item ${expected.itemId} needs a later item-type recovery path.`);
   }
+}
+for (const expected of hilgigarsDrops) {
+  const path = itemAcquisitionPaths.find((candidate) => candidate.id === expected.pathId);
+  const lootSlot = hilgigarsLootEnemy?.drops.find((drop) => drop.itemId === expected.itemId && drop.slot === expected.slot);
+  if (!path) {
+    errors.push(`Hilgigars drop coverage is missing ${expected.pathId}.`);
+    continue;
+  }
+  const expectedSourceIds = new Set([
+    ...(hilgigarsLootEnemy?.sourceIds ?? []),
+    ...(hilgigarsLootEncounter?.sourceIds ?? []),
+    ...(lootSlot?.sourceIds ?? []),
+  ]);
+  if (!lootSlot || path.itemId !== expected.itemId || path.chapterId !== "disc-2.conde-petie-mountain-path" || path.method !== "drop" ||
+    path.quantity !== 1 || path.availability !== "one-time-encounter" ||
+    path.enemyId !== "enemy.hilgigars" || path.enemyLootSlot !== expected.slot ||
+    JSON.stringify(path.encounterIds) !== JSON.stringify(["encounter.conde-petie-mountain-path.hilgigars"]) ||
+    !path.conditions?.includes("normal KO victory") ||
+    (expected.slot === "always" ? !path.conditions.includes("Always drop slot") : !path.conditions.includes("conditional")) ||
+    !path.notes?.includes("Jegged's prose") || !path.notes.includes("does not infer an extra Phoenix Down drop") ||
+    [...expectedSourceIds].some((sourceId) => !path.sourceIds.includes(sourceId) || !sources.some((source) => source.id === sourceId))) {
+    errors.push(`Hilgigars drop path ${expected.pathId} must match its exact slot, one-time encounter, KO condition, published disagreement, and source provenance.`);
+  }
+}
+if (hilgigarsMappedDropPaths.some((path) => path.itemId === "game-item.phoenix-down") ||
+  !hilgigarsWalkthroughStep?.text.includes("Always Tent drop") ||
+  !hilgigarsWalkthroughStep.text.includes("three conditional Elixir slots") ||
+  !hilgigarsWalkthroughStep.detail?.includes("Jegged's shorter prose") ||
+  !hilgigarsWalkthroughStep.detail.includes("Elixir drop odds are not supplied")) {
+  errors.push("Hilgigars' route must distinguish its Always Tent/three conditional Elixir slots from Jegged's unranked Phoenix Down/Elixir prose.");
 }
 const hilgigarsFairyFlute = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.conde-petie-mountain-path.hilgigars-fairy-flute-steal");
 if (!hilgigarsFairyFlute?.sourceIds.includes("cavesofnarshe-ff9-flutes")) {
@@ -8399,12 +8440,13 @@ const hilgigarsStealPathSlugs = itemAcquisitionPaths
   .map((path) => path.itemId);
 if (!hilgigarsEncounter || !hilgigarsRecord || hilgigarsRecord.kind !== "boss" ||
   hilgigarsMappedStealPaths.length !== hilgigarsSteals.length ||
+  hilgigarsMappedDropPaths.length !== hilgigarsDrops.length ||
   !hilgigarsEncounter.objectiveIds.includes("disc-2.conde-petie-mountain-path.hilgigars-steals") ||
   !hilgigarsEncounter.missableIds.includes("missable.disc-2.conde-petie-mountain-path.hilgigars-steals") ||
   !hilgigarsEncounter.cutoffIds.includes("cutoff.conde-petie.hilgigars-steals") ||
   !["game-item.phoenix-down", "game-item.mythril-fork", "game-item.fairy-flute"].every((itemId) => hilgigarsStealPathSlugs.includes(itemId)) ||
   !hilgigarsRecord.notes.some((note) => note.includes("drop slots") && note.includes("Jegged"))) {
-  errors.push("Hilgigars must link its boss record to the existing steal objective, warning, cutoff, three item paths, and source-specific drop disagreement.");
+  errors.push("Hilgigars must link its boss record to the existing steal objective, warning, cutoff, three steals, four exact drop slots, and source-specific drop disagreement.");
 }
 const friendlyYeti = enemyRecords.find((enemy) => enemy.id === "enemy.friendly-yeti");
 const ordinaryYeti = enemyRecords.find((enemy) => enemy.id === "enemy.yeti");
