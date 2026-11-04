@@ -10460,6 +10460,10 @@ const ipsensMognetReturnSection = walkthroughChapters
   ?.sections.find((section) => section.id === "gaia-return-mognet-central");
 const ipsensMognetReturnStep = ipsensMognetReturnSection?.steps.find((step) => step.id === "gaia-return-mognet-letter-24");
 const ffwikiMagicTagSource = sources.find((source) => source.id === "ffwiki-magic-tag");
+const ffuniverseIpsenSource = sources.find((source) => source.id === "ffuniverse-ff9-guide");
+const ipsensDisc3RemedyPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.ipsens-castle.kumool-mogshop.remedy");
+const ipsensDisc4RemedyPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.kumool-mogshop.remedy");
+const ipsensRemedyItem = gameItems.find((item) => item.id === "game-item.remedy");
 if (
   ipsensEquipmentStock.length + ipsensSupplyStock.length !== 34
   || ipsensSupplyRouteMismatch
@@ -10483,6 +10487,20 @@ if (
   || !ipsensMognetReturnSection?.sourceIds.includes("ffwiki-shops")
   || !ipsensMognetReturnStep?.detail.includes("undated general Ipsen tables in Final Fantasy Wiki and the PlayStation Moogle FAQ list Remedy for 300 Gil")
   || !ipsensMognetReturnStep.detail.includes("do not resolve whether Remedy remains in stock after the Mognet return")
+  || !ffuniverseIpsenSource?.notes.includes("describes its guide as containing complete shop lists")
+  || !ffuniverseIpsenSource.notes.includes("Its Ipsen's Castle Mogshop table following the Hilda Garde III route lists eleven supplies and omits Remedy")
+  || ipsensDisc3RemedyPath?.availability !== "repeatable"
+  || !ipsensDisc3RemedyPath?.sourceIds.includes("ffuniverse-ff9-guide")
+  || !ipsensDisc3RemedyPath?.conditions.includes("table-based counterevidence to the positive Disc III listing")
+  || ipsensDisc4RemedyPath?.availability !== "window-unverified"
+  || !ipsensDisc4RemedyPath?.sourceIds.includes("ffuniverse-ff9-guide")
+  || !ipsensRemedyItem?.sourceIds.includes("ffuniverse-ff9-guide")
+  || !ipsensKumoolObjective?.sourceIds.includes("ffuniverse-ff9-guide")
+  || !ipsensKumoolSection?.sourceIds.includes("ffuniverse-ff9-guide")
+  || !ipsensKumoolShopStep?.detail.includes("FFUniverse describes its shop lists as complete")
+  || !ipsensMognetReturnObjective?.sourceIds.includes("ffuniverse-ff9-guide")
+  || !ipsensMognetReturnSection?.sourceIds.includes("ffuniverse-ff9-guide")
+  || !ipsensMognetReturnStep?.detail.includes("does not establish Disc IV stock")
   || !icksmehlIpsenSource?.notes.includes("21 equipment products")
   || !icksmehlIpsenSource.notes.includes("Kains Armreif")
   || !icksmehlIpsenSource.notes.includes("Disc III Ipsen table omits the Kains Armreif/N-Kai row")
@@ -10495,7 +10513,7 @@ if (
   || !ffwikiMagicTagSource?.notes.includes("Japanese name as Ofuda")
   || !ffwikiMagicTagSource.notes.includes("Talisman")
 ) {
-  errors.push("Ipsen's Castle Mogshop must retain twelve English Disc III supply paths and twelve separate Disc IV paths, record icksmehl's seven Disc III/five omitted supply rows and Disc IV Remedy omission, classify the eleven Disc IV listed products as repeatable, preserve the Magic Tag/Talisman price conflict, and link late routes to Kumool's Mognet return.");
+  errors.push("Ipsen's Castle Mogshop must retain twelve English Disc III supply paths and twelve separate Disc IV paths, record FFUniverse's complete-list Disc III Remedy omission without erasing the sourced route, preserve the Disc IV Remedy candidate as window-unverified, record icksmehl's supply rows and Disc IV omission, classify the eleven Disc IV listed products as repeatable, preserve the Magic Tag/Talisman price conflict, and link late routes to Kumool's Mognet return.");
 }
 const earlierMognetLetterWarnings = [
   "missable.disc-1.village-of-dali.kumop-letter",
