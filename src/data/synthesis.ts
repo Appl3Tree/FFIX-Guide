@@ -20,8 +20,22 @@ export type SynthesisRecipe = {
   notes?: string;
 };
 
+export const ffmasterDisc4BlackCatListedItemIds: ReadonlySet<string> = new Set([
+  "game-item.butterfly-sword", "game-item.the-ogre", "game-item.exploda", "game-item.rune-tooth",
+  "game-item.angel-bless", "game-item.sargatanas", "game-item.masamune", "game-item.duel-claws",
+  "game-item.priests-racket", "game-item.bracer", "game-item.gauntlets", "game-item.golden-skullcap",
+  "game-item.circlet", "game-item.grand-helm", "game-item.rubber-suit", "game-item.brave-suit",
+  "game-item.light-robe", "game-item.grand-armor", "game-item.desert-boots", "game-item.yellow-scarf",
+  "game-item.glass-buckle", "game-item.cachusha", "game-item.coral-ring", "game-item.gold-choker",
+  "game-item.germinas-boots", "game-item.running-shoes", "game-item.rosetta-ring", "game-item.garnet",
+  "game-item.amethyst", "game-item.peridot", "game-item.sapphire", "game-item.opal", "game-item.topaz",
+  "game-item.lapis-lazuli",
+]);
+
+const ffmasterDisc4BlackCatTableNote = "FFMASTER's Japanese Disc IV Black Mage Village table lists this formula and price; this is published-table evidence, not direct live-menu verification.";
+
 // This is an initial, source-cross-checked recipe slice, not a complete list.
-export const synthesisRecipes: SynthesisRecipe[] = [
+export const synthesisRecipes: SynthesisRecipe[] = ([
   {
     id: "synthesis-recipe.desert-boots",
     resultItemId: "game-item.desert-boots",
@@ -922,4 +936,12 @@ export const synthesisRecipes: SynthesisRecipe[] = [
     sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis"],
     notes: "Sargatanas + Mythril Armlet makes Thief Gloves for 50,000 Gil at Daguerreo. GameFAQs Shops and RPGClassics agree; GameFAQs Items lists 25,000 Gil. The source-specific price difference and direct in-game cost remain unverified.",
   },
-];
+] as SynthesisRecipe[]).map((recipe) => ffmasterDisc4BlackCatListedItemIds.has(recipe.resultItemId)
+  ? {
+    ...recipe,
+    sourceIds: [...new Set([...recipe.sourceIds, "ffmaster-synthesis"])],
+    notes: recipe.notes?.includes("FFMASTER's Japanese Disc IV Black Mage Village table")
+      ? recipe.notes
+      : `${recipe.notes ?? ""} ${ffmasterDisc4BlackCatTableNote}`.trim(),
+  }
+  : recipe);

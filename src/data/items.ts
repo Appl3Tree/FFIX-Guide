@@ -1,5 +1,6 @@
 import { objectives, type CoverageState } from "./guide.ts";
 import { enemyEncounters, enemyRecords, type EnemyLootSlot, type EnemyTableSlot } from "./enemies.ts";
+import { ffmasterDisc4BlackCatListedItemIds } from "./synthesis.ts";
 
 export type GameItemCategory = "consumable" | "equipment" | "key-item";
 
@@ -4252,6 +4253,39 @@ const elementalGemSynthesisShopPaths: ItemAcquisitionPath[] = elementalGemSynthe
   createElementalGemSynthesisShopPath(recipe, "black-mage-village"),
 ]);
 
+const ffmasterDisc4BlackCatAdditionalPaths: ItemAcquisitionPath[] = [
+  {
+    id: "item-path.disc-4.return-to-gaia.cachusha-black-mage-village-synthesis",
+    itemId: "game-item.cachusha",
+    chapterId: "disc-4.return-to-gaia",
+    method: "synthesis",
+    recipeId: "synthesis-recipe.cachusha",
+    quantity: 1,
+    availability: "conditional",
+    shopId: "black-mage-village.synthesis-shop.disc-4",
+    shopName: "Black Cat Synthesis Shop (Disc IV)",
+    cost: { currency: "gil", amount: 1000 },
+    conditions: "Requires one Magus Hat, one Rubber Helm, and 1,000 Gil. FFMASTER's Japanese Disc IV Black Mage Village table lists Magus Hat + Rubber Helm for Cachusha at this price. The catalog lists no later Magus Hat source and keeps the Disc IV Dali Rubber Helm listing window-unverified, so retain the ingredients and check displayed stock before relying on this route.",
+    walkthroughObjectiveIds: ["disc-4.return-to-gaia.updated-shops"],
+    sourceIds: ["ffmaster-synthesis"],
+  },
+  {
+    id: "item-path.disc-4.return-to-gaia.coral-ring-black-mage-village-synthesis",
+    itemId: "game-item.coral-ring",
+    chapterId: "disc-4.return-to-gaia",
+    method: "synthesis",
+    recipeId: "synthesis-recipe.coral-ring",
+    quantity: 1,
+    availability: "conditional",
+    shopId: "black-mage-village.synthesis-shop.disc-4",
+    shopName: "Black Cat Synthesis Shop (Disc IV)",
+    cost: { currency: "gil", amount: 1200 },
+    conditions: "Requires one Lightning Staff, one Rod, and 1,200 Gil. FFMASTER's Japanese Disc IV Black Mage Village table lists Lightning Staff + Rod for Coral Ring at this price. Alexandria's Disc IV weapon shop can replace the Lightning Staff, but the catalog lists no Disc IV Rod source; retain a Rod and verify the displayed recipe and price.",
+    walkthroughObjectiveIds: ["disc-4.return-to-gaia.updated-shops"],
+    sourceIds: ["ffmaster-synthesis"],
+  },
+];
+
 const daguerreoRecipeSellerPaths: ItemAcquisitionPath[] = [
   {
     id: "item-path.disc-3.aerial-exploration.angel-bless-daguerreo-synthesis",
@@ -4600,6 +4634,9 @@ export const gameItems: GameItem[] = ([
     : item)
   .map((item) => game8SummitStationShopItemIds.has(item.id)
     ? { ...item, sourceIds: [...new Set([...item.sourceIds, "game8-south-gate-summit-shop"])] }
+    : item)
+  .map((item) => ffmasterDisc4BlackCatListedItemIds.has(item.id)
+    ? { ...item, sourceIds: [...new Set([...item.sourceIds, "ffmaster-synthesis"])] }
     : item);
 
 const atlaDisc2ShopProducts = [
@@ -9564,6 +9601,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...disc3ShopPaths,
   ...synthesisCoverageGapPaths,
   ...elementalGemSynthesisShopPaths,
+  ...ffmasterDisc4BlackCatAdditionalPaths,
   ...daguerreoRecipeSellerPaths,
   ...magicRacketAdditionalPaths,
   ...whiteRobeAdditionalPaths,
@@ -20098,7 +20136,10 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   const isSummitStationShopPath = path.chapterId === "disc-2.journey-to-treno" && path.shopId === "summit-station.weapon-shop";
   const isSouthGateEquipmentCandidate = path.id === "item-path.disc-3.aerial-exploration.south-gate.silver-gloves-candidate" ||
     path.id === "item-path.disc-3.aerial-exploration.south-gate.iron-helm-candidate";
-  if (!isDiscIIDragonGatePath && !isCondePetieShopPath && !isSummitStationShopPath && !isSouthGateEquipmentCandidate) return path;
+  const isFfmasterDisc4BlackCatPath = path.chapterId === "disc-4.return-to-gaia" && path.method === "synthesis" &&
+    ffmasterDisc4BlackCatListedItemIds.has(path.itemId) &&
+    (path.shopId === "black-mage-village.synthesis-shop.disc-4" || path.shopId === "black-mage-village.black-cat");
+  if (!isDiscIIDragonGatePath && !isCondePetieShopPath && !isSummitStationShopPath && !isSouthGateEquipmentCandidate && !isFfmasterDisc4BlackCatPath) return path;
 
   const xiamutNote = path.itemId === "game-item.stardust-rod"
     ? undefined
@@ -20130,11 +20171,14 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     : isSouthGateEquipmentCandidate
       ? " Game8's direct Japanese Disc II Summit Station route independently lists the same 20 products and prices as Caves of Narshe's generic Disc III South Gate table, including Silver Gloves (720 Gil) and Iron Helm (450 Gil). This strengthens a table-attribution inference but does not rule out a separate accessible Disc III counter; keep this candidate window-unverified."
       : "";
+  const ffmasterDisc4BlackCatNote = isFfmasterDisc4BlackCatPath && !path.conditions?.includes("FFMASTER")
+    ? " FFMASTER's Japanese Disc IV Black Mage Village table lists this formula and price; this is published-table evidence, not direct live-menu verification."
+    : "";
 
   return {
     ...path,
-    ...(xiamutNote || condePetiePriceNote || condePetieInventoryNote || condePetieWindowNote || game8SummitStationNote
-      ? { conditions: `${path.conditions ?? ""}${xiamutNote ? ` ${xiamutNote}` : ""}${condePetiePriceNote}${condePetieInventoryNote}${condePetieWindowNote}${game8SummitStationNote}`.trim() }
+    ...(xiamutNote || condePetiePriceNote || condePetieInventoryNote || condePetieWindowNote || game8SummitStationNote || ffmasterDisc4BlackCatNote
+      ? { conditions: `${path.conditions ?? ""}${xiamutNote ? ` ${xiamutNote}` : ""}${condePetiePriceNote}${condePetieInventoryNote}${condePetieWindowNote}${game8SummitStationNote}${ffmasterDisc4BlackCatNote}`.trim() }
       : {}),
     ...(isCondePetieShopPath
       ? { walkthroughObjectiveIds: [...new Set([...(path.walkthroughObjectiveIds ?? []), "disc-2.outer-continent.conde-petie-shop-stock"])] }
@@ -20145,6 +20189,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
       ...(isCondePetieShopPath ? ["cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-shops-71891", "gamefaqs-items-71891", "cour89-conde-petie-shops", "opatil-conde-petie-map"] : []),
       ...(isSummitStationShopPath || isSouthGateEquipmentCandidate ? ["game8-south-gate-summit-shop"] : []),
       ...(isCondePetieWeaponShopPath && drsliceCondePetieWeaponItemIds.has(path.itemId) ? ["drslice-conde-petie-weapons"] : []),
+      ...(isFfmasterDisc4BlackCatPath ? ["ffmaster-synthesis"] : []),
     ])],
   };
 });

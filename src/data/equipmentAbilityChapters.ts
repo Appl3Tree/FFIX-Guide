@@ -123,7 +123,8 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-3.the-home-front",
     "disc-3.card-tournament",
     "disc-3.on-the-high-seas",
-    "disc-3.aerial-exploration"
+    "disc-3.aerial-exploration",
+    "disc-4.return-to-gaia"
   ],
   "game-item.carabini-mail": [
     "disc-3.portal-to-another-world",
@@ -153,7 +154,8 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-2.magdalene-forest",
     "disc-3.the-home-front",
     "disc-3.on-the-high-seas",
-    "disc-3.aerial-exploration"
+    "disc-3.aerial-exploration",
+    "disc-4.return-to-gaia"
   ],
   "game-item.coral-sword": [
     "disc-2.journey-to-outer-continent",

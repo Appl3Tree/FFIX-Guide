@@ -10,7 +10,7 @@ import { equipmentAbilityChapterIds } from "../src/data/equipmentAbilityChapters
 import { actionAbilityMastery, supportAbilityMastery } from "../src/data/abilityMastery.ts";
 import { blueMagicMastery } from "../src/data/blueMagicMastery.ts";
 import { characterCommandReference } from "../src/data/characterCommands.ts";
-import { synthesisRecipes } from "../src/data/synthesis.ts";
+import { ffmasterDisc4BlackCatListedItemIds, synthesisRecipes } from "../src/data/synthesis.ts";
 import { walkthroughChapters } from "../src/data/walkthrough.ts";
 import { enemyCatalogCoverage, enemyEncounters, enemyRecords } from "../src/data/enemies.ts";
 import { ragtimeMouseFinalRewardObjectiveId, ragtimeMouseQuestions, ragtimeQuestionSourceIds } from "../src/data/ragtimeMouse.ts";
@@ -9668,7 +9668,7 @@ if (
   !cottonRobeRecipe.sourceIds.includes("ffuniverse-ff9-guide") ||
   !cottonRobeRecipe.notes?.includes("FFUniverse's Disc II Black Mage Village table also lists this formula for 1,000 Gil") ||
   !cottonRobeRecipe.notes?.includes("does not claim a complete carried-forward inventory") ||
-  !cottonRobeFfmasterSource?.notes?.includes("That Disc IV table enumerates the shop's recipes but omits Cotton Robe") ||
+  !cottonRobeFfmasterSource?.notes?.includes("That Disc IV table enumerates 34 formula-and-price rows but omits Cotton Robe") ||
   !cottonRobeEliteGrindLabSource?.notes?.includes("limits its Black Cat table to recipes it presents as sold only there") ||
   !cottonRobeJeggedSource?.notes?.includes("For Cotton Robe, its complete synthesis list labels Black Mage Village as Discs II–III and gives no Disc IV Black Cat entry") ||
   !cottonRobeFfUniverseSource?.notes?.includes("For Cotton Robe, its Disc II Black Mage Village synthesis table lists Wrist + Steepled Hat for 1,000 Gil") ||
@@ -13184,10 +13184,33 @@ if (
   !braveSuitUpdatedShopsObjective?.sourceIds.includes("ffmaster-synthesis") ||
   !braveSuitUpdatedShopsSection?.sourceIds.includes("ffmaster-synthesis") ||
   !braveSuitUpdatedShopsStep?.detail.includes("FFMASTER's Japanese Disc IV Black Mage Village table also lists the same ingredients for 26,000 Gil") ||
-  !braveSuitFfmasterSource?.notes.includes("Disc IV Black Mage Village table also lists Brave Suit from Mythril Vest + Mythril Rod for 26,000 Gil") ||
+  !braveSuitUpdatedShopsStep?.detail.includes("FFMASTER's Japanese Disc IV table also lists Cachusha from Magus Hat + Rubber Helm (1,000 Gil) and Coral Ring from Lightning Staff + Rod (1,200 Gil)") ||
+  !braveSuitFfmasterSource?.notes.includes("It lists Cachusha from Magus Hat + Rubber Helm for 1,000 Gil and Coral Ring from Lightning Staff + Rod for 1,200 Gil") ||
+  !braveSuitFfmasterSource?.notes.includes("The same table lists Brave Suit from Mythril Vest + Mythril Rod for 26,000 Gil") ||
   !braveSuitFfmasterSource.notes.includes("GameFAQs Shops' 20,000-Gil row")
 ) {
   errors.push("The Disc IV Brave Suit recipe must retain the 26,000-Gil FFMASTER table cross-check across its item, path, recipe, Disc IV checkpoint, and audit while preserving GameFAQs Shops' 20,000-Gil price conflict.");
+}
+const ffmasterBlackCatItemRecords = gameItems.filter((item) => ffmasterDisc4BlackCatListedItemIds.has(item.id));
+const ffmasterBlackCatRecipes = synthesisRecipes.filter((recipe) => ffmasterDisc4BlackCatListedItemIds.has(recipe.resultItemId));
+const ffmasterBlackCatPaths = itemAcquisitionPaths.filter((path) => path.chapterId === "disc-4.return-to-gaia" &&
+  path.method === "synthesis" && ffmasterDisc4BlackCatListedItemIds.has(path.itemId) &&
+  (path.shopId === "black-mage-village.synthesis-shop.disc-4" || path.shopId === "black-mage-village.black-cat"));
+const cachushaDisc4Path = ffmasterBlackCatPaths.find((path) => path.itemId === "game-item.cachusha");
+const coralRingDisc4Path = ffmasterBlackCatPaths.find((path) => path.itemId === "game-item.coral-ring");
+const cottonRobeDisc4Candidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.cotton-robe-synthesis");
+if (
+  ffmasterDisc4BlackCatListedItemIds.size !== 34 ||
+  ffmasterBlackCatItemRecords.length !== 34 || ffmasterBlackCatItemRecords.some((item) => !item.sourceIds.includes("ffmaster-synthesis")) ||
+  ffmasterBlackCatRecipes.length !== 34 || ffmasterBlackCatRecipes.some((recipe) => !recipe.sourceIds.includes("ffmaster-synthesis")) ||
+  ffmasterBlackCatPaths.length !== 34 || ffmasterBlackCatPaths.some((path) => !path.sourceIds.includes("ffmaster-synthesis")) ||
+  !cachushaDisc4Path || cachushaDisc4Path.cost?.amount !== 1000 || cachushaDisc4Path.availability !== "conditional" ||
+  cachushaDisc4Path.recipeId !== "synthesis-recipe.cachusha" || !cachushaDisc4Path.walkthroughObjectiveIds?.includes("disc-4.return-to-gaia.updated-shops") ||
+  !coralRingDisc4Path || coralRingDisc4Path.cost?.amount !== 1200 || coralRingDisc4Path.availability !== "conditional" ||
+  coralRingDisc4Path.recipeId !== "synthesis-recipe.coral-ring" || !coralRingDisc4Path.walkthroughObjectiveIds?.includes("disc-4.return-to-gaia.updated-shops") ||
+  !cottonRobeDisc4Candidate?.conditions?.includes("FFMASTER") || cottonRobeDisc4Candidate.availability !== "window-unverified"
+) {
+  errors.push("FFMASTER's 34 Disc IV Black Mage Village formulas must resolve to item, recipe, and acquisition sources; Cachusha and Coral Ring need conditional Disc IV routes, while Cotton Robe remains an unverified table omission.");
 }
 const legacyShopPriceCrossChecks = new Map<string, { itemId: string; price: number }>([
   ["synthesis-recipe.cotton-robe", { itemId: "game-item.cotton-robe", price: 1000 }],
@@ -16083,8 +16106,8 @@ const coralRingKamigameSource = sources.find((source) => source.id === "kamigame
 const coralRingExodusSource = sources.find((source) => source.id === "ffexodus-synthesis");
 if (!gameItems.some((item) => item.id === "game-item.coral-ring" &&
     ["gamefaqs-hunt-minigame-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-abilities-71891", "rpgclassics-synthesis", "drslice-treno-synthesis-disc2", "ffwiki-treno", "gamerguides-treno", "cour89-coral-ring", "kamigame-coral-ring", "ffexodus-synthesis"].every((sourceId) => item.sourceIds.includes(sourceId))) ||
-  coralRingPaths.length !== 9 ||
-  coralRingSynthesisPaths.length !== 8 ||
+  coralRingPaths.length !== 10 ||
+  coralRingSynthesisPaths.length !== 9 ||
   !coralRingSynthesisPaths.every((path) => path.recipeId === "synthesis-recipe.coral-ring" && path.cost?.amount === 1200) ||
   coralRingRecipe?.resultItemId !== "game-item.coral-ring" || coralRingRecipe.cost.amount !== 1200 ||
   !["game-item.lightning-staff", "game-item.rod"].every((itemId) => coralRingRecipe.ingredients.some((ingredient) => ingredient.itemId === itemId)) ||
