@@ -400,6 +400,7 @@ const burmeciaRegularLootSources = [
   "gamefaqs-burmecia-71891",
   "jegged-burmecia",
 ];
+const burmeciaCityLootEncounterId = "encounter.burmecia.city-random-pool";
 const burmeciaRegionLootSources = [
   "gamefaqs-enemy-list-71891",
   "gamefaqs-journey-to-burmecia-71891",
@@ -6917,14 +6918,20 @@ const burmeciaRegularLootPaths: ItemAcquisitionPath[] = burmeciaRegularLootSlots
     method: "steal" as const,
     quantity: 1,
     availability: "repeatable" as const,
+    enemyId: enemy.enemyId,
+    enemyLootSlot: entry.slot,
+    encounterIds: [burmeciaCityLootEncounterId],
     conditions: `${enemy.enemyName}'s ${entry.slot} steal slot lists this item in Burmecia city encounters; success is not guaranteed.`,
     notes: enemy.enemyId === "enemy.magic-vice" && entry.slot === "common"
       ? "GameFAQs and Jegged list Echo Screen in the Common steal slot, while EliteGrindLab lists Eye Drops. This route follows the GameFAQs enemy table; the conflict remains unresolved, and Magic Vice may flee after Mugging an item."
       : `The Burmecia enemy table lists this slot. Steal before the battle ends; ${enemy.enemyName === "Magic Vice" ? "it may flee after Mugging an item. " : ""}Slot success and odds are not modeled as guaranteed acquisitions.`,
-    sourceIds: [
-      ...burmeciaRegularLootSources,
-      ...(enemy.enemyId === "enemy.magic-vice" && entry.slot === "common" ? ["elitegrindlab-burmecia"] : []),
-    ],
+    sourceIds: repeatableEnemyLootPathSources(
+      burmeciaRegularLootSources,
+      enemy.enemyId,
+      "steal",
+      entry.slot,
+      [burmeciaCityLootEncounterId],
+    ),
   })),
   ...enemy.drops.map((entry) => ({
     id: `item-path.disc-1.burmecia.city-${enemy.enemySlug}-${entry.itemId.replace("game-item.", "")}-${entry.slot}-drop`,
@@ -6933,13 +6940,22 @@ const burmeciaRegularLootPaths: ItemAcquisitionPath[] = burmeciaRegularLootSlots
     method: "drop" as const,
     quantity: 1,
     availability: "repeatable" as const,
+    enemyId: enemy.enemyId,
+    enemyLootSlot: entry.slot,
+    encounterIds: [burmeciaCityLootEncounterId],
     conditions: entry.slot === "always"
       ? `On a KO victory, ${enemy.enemyName}'s Always drop slot yields this item in Burmecia city encounters.`
       : `On a KO victory in a Burmecia city encounter, ${enemy.enemyName}'s ${entry.slot} drop slot can yield this item; the slot is conditional.`,
     notes: entry.slot === "always"
       ? "The enemy table lists this as an Always drop, subject to the KO requirement for enemy drops."
       : "The enemy table lists this conditional drop slot; non-KO victories award no drops.",
-    sourceIds: burmeciaRegularLootSources,
+    sourceIds: repeatableEnemyLootPathSources(
+      burmeciaRegularLootSources,
+      enemy.enemyId,
+      "drop",
+      entry.slot,
+      [burmeciaCityLootEncounterId],
+    ),
   })),
 ]);
 

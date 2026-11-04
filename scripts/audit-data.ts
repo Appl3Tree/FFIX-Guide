@@ -7095,7 +7095,8 @@ if (!hilgigarsPreparation || hilgigarsPreparation.suggestedLevelRange !== undefi
   !hilgigarsPrepStep.detail.includes("Excalibur II")) {
   errors.push("Hilgigars preparation must retain the optional, single-source Lv. 21+ benchmark, distinguish it from the enemy's Level 28 stat, and keep timed low-EXP routes separate.");
 }
-const burmeciaCityPool = enemyEncounters.find((encounter) => encounter.id === "encounter.burmecia.city-random-pool");
+const burmeciaCityLootEncounterId = "encounter.burmecia.city-random-pool";
+const burmeciaCityPool = enemyEncounters.find((encounter) => encounter.id === burmeciaCityLootEncounterId);
 const burmeciaRegionPool = enemyEncounters.find((encounter) => encounter.id === "encounter.burmecia-region.world-map-pool");
 const burmeciaTypeAPair = enemyEncounters.find((encounter) => encounter.id === "encounter.burmecia.type-a-pair");
 const burmeciaMimicEncounters = [
@@ -7157,12 +7158,18 @@ if (!burmeciaCityLootStep?.text.includes("defeat enemies with KO for their drop 
 for (const [enemyId, method, slotName, itemId, pathSuffix] of burmeciaCityLootExpectations) {
   const enemy = enemyRecords.find((entry) => entry.id === enemyId);
   const slots = method === "steal" ? enemy?.steals : enemy?.drops;
+  const slot = slots?.find((entry) => entry.slot === slotName && entry.itemId === itemId);
   const item = gameItems.find((entry) => entry.id === itemId);
   const path = itemAcquisitionPaths.find((entry) => entry.id === `${burmeciaCityLootPathPrefix}${pathSuffix}`);
   const isMagicViceDispute = enemyId === "enemy.magic-vice" && method === "steal" && slotName === "common";
   if (!slots?.some((slot) => slot.slot === slotName && slot.itemId === itemId) ||
     !path || path.itemId !== itemId || path.chapterId !== "disc-1.burmecia" || path.method !== method ||
     path.quantity !== 1 || path.availability !== "repeatable" || path.walkthroughObjectiveIds?.length ||
+    path.enemyId !== enemyId || path.enemyLootSlot !== slotName ||
+    JSON.stringify(path.encounterIds) !== JSON.stringify([burmeciaCityLootEncounterId]) ||
+    !enemy?.encounterIds.includes(burmeciaCityLootEncounterId) ||
+    !slot || slot.sourceIds.some((sourceId) => !path.sourceIds.includes(sourceId)) ||
+    burmeciaCityPool?.sourceIds.some((sourceId) => !path.sourceIds.includes(sourceId)) ||
     !item?.sourceIds.includes("gamefaqs-enemy-list-71891") ||
     (method === "drop" && (!path.conditions?.includes("KO victory") ||
       (slotName === "always" ? !path.conditions.includes("Always drop slot yields") || path.conditions.includes("conditional")
@@ -7172,7 +7179,7 @@ for (const [enemyId, method, slotName, itemId, pathSuffix] of burmeciaCityLootEx
     burmeciaCityLootSourceIds.some((sourceId) => !path.sourceIds.includes(sourceId) ||
       !enemy?.sourceIds.includes(sourceId) || !burmeciaCityPool?.sourceIds.includes(sourceId) ||
       !burmeciaCityLootSection?.sourceIds.includes(sourceId))) {
-    errors.push(`Burmecia ${enemyId} ${method} path ${pathSuffix} must match its enemy slot, preserve KO/Always behavior, and retain route provenance.`);
+    errors.push(`Burmecia ${enemyId} ${method} path ${pathSuffix} must match its enemy slot and city encounter, preserve KO/Always behavior, and retain complete source provenance.`);
   }
 }
 const burmeciaMimicEncounterExpectations = [
