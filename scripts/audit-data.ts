@@ -9908,6 +9908,58 @@ if (
 ) {
   errors.push("Mistodon [A] Hi-Potion/Ore paths must link the exact fixed encounters and keep the reported downhill pool unverified.");
 }
+const battleIifaMistodonDropPathExpectations = [
+  ["item-path.disc-2.battle-of-iifa-tree.mistodon-upper-pair-peridot-common-drop", "game-item.peridot", "common", "encounter.iifa-tree-return.mistodon-upper-pair", "one-time-encounter", 2],
+  ["item-path.disc-2.battle-of-iifa-tree.mistodon-upper-pair-ether-uncommon-drop", "game-item.ether", "uncommon", "encounter.iifa-tree-return.mistodon-upper-pair", "one-time-encounter", 2],
+  ["item-path.disc-2.battle-of-iifa-tree.mistodon-upper-pair-peridot-rare-drop", "game-item.peridot", "rare", "encounter.iifa-tree-return.mistodon-upper-pair", "one-time-encounter", 2],
+  ["item-path.disc-2.battle-of-iifa-tree.mistodon-after-dagger-peridot-common-drop", "game-item.peridot", "common", "encounter.iifa-tree-return.mistodon-after-dagger", "one-time-encounter", 1],
+  ["item-path.disc-2.battle-of-iifa-tree.mistodon-after-dagger-ether-uncommon-drop", "game-item.ether", "uncommon", "encounter.iifa-tree-return.mistodon-after-dagger", "one-time-encounter", 1],
+  ["item-path.disc-2.battle-of-iifa-tree.mistodon-after-dagger-peridot-rare-drop", "game-item.peridot", "rare", "encounter.iifa-tree-return.mistodon-after-dagger", "one-time-encounter", 1],
+  ["item-path.disc-2.battle-of-iifa-tree.mistodon-downhill-peridot-common-drop", "game-item.peridot", "common", "encounter.iifa-tree-return.mistodon-reported-downhill-pool", "window-unverified", 1],
+  ["item-path.disc-2.battle-of-iifa-tree.mistodon-downhill-ether-uncommon-drop", "game-item.ether", "uncommon", "encounter.iifa-tree-return.mistodon-reported-downhill-pool", "window-unverified", 1],
+  ["item-path.disc-2.battle-of-iifa-tree.mistodon-downhill-peridot-rare-drop", "game-item.peridot", "rare", "encounter.iifa-tree-return.mistodon-reported-downhill-pool", "window-unverified", 1],
+] as const;
+const battleIifaMistodonDropPaths = battleIifaMistodonDropPathExpectations.map(([id]) => itemAcquisitionPaths.find((path) => path.id === id));
+const battleIifaMistodonDropEncounterIds = new Set(battleIifaMistodonDropPathExpectations.map(([, , , encounterId]) => encounterId));
+const battleIifaMistodonActualDropPaths = itemAcquisitionPaths.filter((path) =>
+  path.enemyId === "enemy.mistodon-a" && path.method === "drop" && path.encounterIds?.some((encounterId) => battleIifaMistodonDropEncounterIds.has(encounterId)),
+);
+const battleIifaMistodonDropStep = walkthroughChapters
+  .find((chapter) => chapter.areaId === "disc-2.battle-of-iifa-tree")
+  ?.sections.find((section) => section.id === "battle-iifa-mistodon-pair")
+  ?.steps.find((step) => step.id === "battle-iifa-mistodon-drops");
+if (
+  battleIifaMistodonActualDropPaths.length !== 9 ||
+  itemAcquisitionPaths.some((path) => path.id === "item-path.disc-2.battle-of-iifa-tree.mistodon-a-peridot-drop") ||
+  battleIifaMistodonDropPaths.some((path, index) => {
+    const expected = battleIifaMistodonDropPathExpectations[index];
+    const encounter = enemyEncounters.find((candidate) => candidate.id === expected[3]);
+    const lootSlot = battleIifaMistodon?.drops.find((slot) => slot.slot === expected[2] && slot.itemId === expected[1]);
+    const requiredSources = [...new Set([...(battleIifaMistodon?.sourceIds ?? []), ...(encounter?.sourceIds ?? []), ...(lootSlot?.sourceIds ?? [])])];
+    return path?.itemId !== expected[1] ||
+      path?.method !== "drop" ||
+      path?.enemyId !== "enemy.mistodon-a" ||
+      path?.enemyLootSlot !== expected[2] ||
+      path?.availability !== expected[4] ||
+      path?.quantity !== expected[5] ||
+      path?.encounterIds?.length !== 1 ||
+      path?.encounterIds[0] !== expected[3] ||
+      !path?.conditions?.includes("normal KO victory") ||
+      !path?.conditions?.includes("conditional") ||
+      path?.walkthroughObjectiveIds?.includes("disc-2.battle-of-iifa-tree.mistodon-steals") ||
+      !path?.notes?.includes("GameFAQs' Enemy List assigns Peridot to Common and Rare and Ether to Uncommon") ||
+      !requiredSources.every((sourceId) => path?.sourceIds.includes(sourceId));
+  }) ||
+  !battleIifaMistodon?.notes.some((note) => note.includes("Jegged reports those same item identities at Uncommon Peridot, Rare Ether, and Very Rare Peridot")) ||
+  !battleIifaMistodonDropPaths.slice(6).every((path) => path?.availability === "window-unverified" && path.notes?.includes("not a confirmed repeatable recovery route")) ||
+  battleIifaMistodonDropStep?.kind !== "optional" ||
+  !battleIifaMistodonDropStep.text.includes("normal KO") ||
+  !battleIifaMistodonDropStep.detail?.includes("GameFAQs assigns Peridot") ||
+  !battleIifaMistodonDropStep.detail?.includes("repeat behavior and loot table remain unverified") ||
+  battleIifaMistodonDropStep.objectiveIds?.includes("disc-2.battle-of-iifa-tree.mistodon-steals")
+) {
+  errors.push("Mistodon [A] drops must link all three conditional slots to each fixed or disputed encounter, require normal KO, preserve tier/repeat caveats, and stay separate from the steal checklist objective.");
+}
 if (
   !battleIifaMistodonWarning?.classification.includes("missable-opportunity") ||
   battleIifaMistodonCutoff?.certainty !== "disputed" ||

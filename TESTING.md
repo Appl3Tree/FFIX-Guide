@@ -1,6 +1,8 @@
 # Testing and quality checks
 
-Last updated: 2026-11-01
+Last updated: 2026-11-04
+
+Mistodon [A] conditional-drop crosswalk (2026-11-04): `npm run lint` and `npm run build` pass; build includes TypeScript, the data audit, and production bundle. Audit: 0 errors and 190 coverage warnings across 44 chapters, 143 missables, 887 objectives, and 542 sources; catalog: 268 items, 2,045 acquisition paths, 64 recipes, 180 targets, and 410 ability claims. Build: 1,377.21 kB main JS, 672.49 kB walkthrough JS, 1,790.61 kB Reference JS, and 81.13 kB CSS. The Vite large-chunk advisory remains. Tests were not run. Direct gameplay/release, browser QA, and owner verification are open.
 
 Needle Fork recovery correction (2026-11-01): `npm run lint` and `npm run build` pass; build includes TypeScript, the data audit, and production bundle. Audit: 0 errors and 190 coverage warnings across 44 chapters, 143 missables, 876 objectives, and 508 sources; catalog: 265 items, 1,691 paths, 64 recipes, 176 targets, and 405 ability claims. Tests were not run. The existing Vite large-chunk advisory remains, and game/release verification is open.
 

@@ -351,6 +351,61 @@ const repeatableEnemyLootPathSourcesWithProfile = (
   const encounterSourceIds = encounterIds.flatMap((id) => enemyEncounters.find((entry) => entry.id === id)?.sourceIds ?? []);
   return [...new Set([...routeSourceIds, ...(enemy?.sourceIds ?? []), ...encounterSourceIds, ...(lootSlot?.sourceIds ?? [])])];
 };
+const battleIifaMistodonDropEncounterSpecs = [
+  {
+    slug: "upper-pair",
+    encounterId: "encounter.iifa-tree-return.mistodon-upper-pair",
+    encounterName: "the fixed upper-perch pair",
+    availability: "one-time-encounter",
+    quantity: 2,
+  },
+  {
+    slug: "after-dagger",
+    encounterId: "encounter.iifa-tree-return.mistodon-after-dagger",
+    encounterName: "the separately reported fixed solo battle after Dagger leaves",
+    availability: "one-time-encounter",
+    quantity: 1,
+  },
+  {
+    slug: "downhill",
+    encounterId: "encounter.iifa-tree-return.mistodon-reported-downhill-pool",
+    encounterName: "each Mistodon in the reported downhill pool",
+    availability: "window-unverified",
+    quantity: 1,
+  },
+] as const;
+const battleIifaMistodonDropSlots = [
+  { slot: "common", itemId: "game-item.peridot", itemName: "Peridot" },
+  { slot: "uncommon", itemId: "game-item.ether", itemName: "Ether" },
+  { slot: "rare", itemId: "game-item.peridot", itemName: "Peridot" },
+] as const;
+const battleIifaMistodonDropPaths: ItemAcquisitionPath[] = battleIifaMistodonDropEncounterSpecs.flatMap((encounter) =>
+  battleIifaMistodonDropSlots.map((drop) => ({
+    id: `item-path.disc-2.battle-of-iifa-tree.mistodon-${encounter.slug}-${drop.itemName.toLowerCase()}-${drop.slot}-drop`,
+    itemId: drop.itemId,
+    chapterId: "disc-2.battle-of-iifa-tree",
+    method: "drop",
+    quantity: encounter.quantity,
+    availability: encounter.availability,
+    conditions: `After a normal KO victory in ${encounter.encounterName}, each Mistodon's ${drop.slot} drop slot can award one ${drop.itemName}; this slot is conditional and published rates remain source-specific.`,
+    notes: [
+      "GameFAQs' Enemy List assigns Peridot to Common and Rare and Ether to Uncommon; Jegged lists the same three item identities as Uncommon Peridot, Rare Ether, and Very Rare Peridot with source-reported rates. The tier/rate mapping remains source-specific and is not release-verified.",
+      encounter.slug === "downhill"
+        ? "GameFAQs reports random downhill Mistodon fights and additional spawns after leaving and returning; EliteGrindLab says the scripted story waves cannot be refought or farmed. This path represents one enemy in the reported pool, not a confirmed repeatable recovery route or a total encounter count."
+        : `The quantity records one per-enemy opportunity for each member of ${encounter.encounterName}; it does not guarantee that every Mistodon yields ${drop.itemName}.`,
+    ].join(" "),
+    enemyId: "enemy.mistodon-a",
+    enemyLootSlot: drop.slot,
+    encounterIds: [encounter.encounterId],
+    sourceIds: repeatableEnemyLootPathSourcesWithProfile(
+      drop.itemId === "game-item.peridot" ? ["cavesofnarshe-peridot"] : [],
+      "enemy.mistodon-a",
+      "drop",
+      drop.slot,
+      [encounter.encounterId],
+    ),
+  })),
+);
 const ogreLootEncounterIds = [
   "encounter.desert-palace.random-pool",
   "encounter.return-to-gaia.outer-continent-world-map",
@@ -11019,17 +11074,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     encounterIds: ["encounter.iifa-tree-return.mistodon-reported-downhill-pool"],
     sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-battle-iifa-tree-71891", "gamefaqs-wrapping-up-disc-2-79143", "jegged-iifa-tree-revisited", "gamerguides-iifa-tree-2", "elitegrindlab-iifa-tree-revisited"],
   },
-  {
-    id: "item-path.disc-2.battle-of-iifa-tree.mistodon-a-peridot-drop",
-    itemId: "game-item.peridot",
-    chapterId: "disc-2.battle-of-iifa-tree",
-    method: "drop",
-    quantity: 1,
-    availability: "window-unverified",
-    conditions: "The Disc II Mistodon A table lists Peridot in its Common and Rare drop slots. GameFAQs describes one or two Mistodon fights on the later descent as random and says more appear after leaving and returning; EliteGrindLab says the scripted story waves cannot be farmed. Whether re-entry repeats this exact drop table remains disputed.",
-    walkthroughObjectiveIds: ["disc-2.battle-of-iifa-tree.mistodon-steals"],
-    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-battle-iifa-tree-71891", "gamefaqs-wrapping-up-disc-2-79143", "jegged-iifa-tree-revisited", "elitegrindlab-iifa-tree", "cavesofnarshe-peridot"],
-  },
+  ...battleIifaMistodonDropPaths,
   {
     id: "item-path.disc-2.iifa-tree.stroper-peridot-drop",
     itemId: "game-item.peridot",

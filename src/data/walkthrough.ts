@@ -3695,6 +3695,12 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             detail: "If Dagger is in the party, she leaves after the scene. Use this selection to set up the characters you want for the descent.",
           },
           {
+            id: "battle-iifa-mistodon-drops",
+            kind: "optional",
+            text: "If you want Mistodon's conditional Peridot or Ether drops, finish the battle with a normal KO; Life and Phoenix Down can defeat undead without awarding KO drops.",
+            detail: "GameFAQs assigns Peridot to the Common and Rare slots and Ether to Uncommon. Jegged lists those items under different rarity tiers and reports rates; keep both reports source-specific. The upper pair and the separately reported solo each give one drop opportunity per Mistodon. The downhill pool's repeat behavior and loot table remain unverified, so it is not a confirmed farming route.",
+          },
+          {
             id: "battle-iifa-mistodon-steals",
             kind: "combat",
             text: "Fight the Mistodons and, if you want their encounter steals, try for a Hi-Potion and Ore before defeating them. Mistodons are undead: Life defeats them outright, so complete any desired steals before using that shortcut.",
