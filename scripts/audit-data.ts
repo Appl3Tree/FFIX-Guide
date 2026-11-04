@@ -3204,6 +3204,42 @@ if (
   errors.push("The Daguerreo Rank S achievement route must stay attached to its source-linked objective and walkthrough checkpoint.");
 }
 
+const cleanBillObjectiveId = "disc-1.journey-to-burmecia.vanish-blue-magic";
+const cleanBillVanishObjective = objectives.find((objective) => objective.id === cleanBillObjectiveId);
+const cleanBillVanishStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-1.journey-to-burmecia")
+  ?.sections.flatMap((section) => section.steps)
+  .find((step) => step.id === "journey-grotto-vanish-blue-magic");
+const cleanBillAchievementSources = [
+  "gamefaqs-achievements-71891",
+  "gamefaqs-abilities-71891",
+  "gamefaqs-enemy-list-71891",
+  "steam-community-clean-bill-health",
+];
+if (
+  !cleanBillVanishObjective?.chapterIds.includes("disc-1.journey-to-burmecia") ||
+  !cleanBillAchievementSources.every((sourceId) => cleanBillVanishObjective.sourceIds.includes(sourceId)) ||
+  !cleanBillVanishStep?.objectiveIds?.includes(cleanBillObjectiveId) ||
+  !cleanBillVanishStep.text.includes("Quina") ||
+  !cleanBillVanishStep.text.includes("Hornet") ||
+  !cleanBillVanishStep.text.includes("Vanish") ||
+  !cleanBillVanishStep.detail?.includes("25% of the target's maximum HP")
+) {
+  errors.push("A Clean Bill of Health must keep its source-linked Hornet/Vanish objective attached to the Gizamaluke's Grotto walkthrough step.");
+}
+for (const { platform, records } of achievementCatalogs) {
+  const achievement = records.find((record) => record.id === "a-clean-bill-of-health");
+  if (
+    !achievement?.guideObjectiveIds?.includes(cleanBillObjectiveId) ||
+    !achievement.guideChapterIds?.includes("disc-1.journey-to-burmecia") ||
+    !achievement.guideNote?.includes("one character across a single playthrough") ||
+    !achievement.guideNote.includes("not all at once") ||
+    !achievement.guideNote.includes("cast Vanish on the character you are tracking") ||
+    !cleanBillAchievementSources.every((sourceId) => achievement.guideSourceIds?.includes(sourceId))
+  ) {
+    errors.push(`${platform} A Clean Bill of Health must link the cumulative one-character criterion to the early Vanish route and source chain.`);
+  }
+}
+
 const ps4ParityIds = ps4Trophies.filter((record) => record.parityId !== "ps4-platinum").map((record) => record.parityId).sort();
 const xboxParityIds = xboxAchievements.map((record) => record.parityId).sort();
 const steamAchievementIds = new Set(steamAchievements.map((record) => record.id));

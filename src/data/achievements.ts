@@ -326,9 +326,10 @@ const steamAchievementGuideMap: Record<string, Pick<SteamAchievement, "guideObje
     guideNote: "Acquire every support ability by learning from equipment and checking each character's Ability menu. The complete ability-source database is still in progress.",
   },
   "a-clean-bill-of-health": {
-    guideChapterIds: ["disc-4.final-preparations"],
-    guideNote: "Have one character experience every positive and negative status over the playthrough; they do not need to be active together. The status-effect checklist is still being audited.",
-    guideSourceIds: ["gamefaqs-achievements-71891"],
+    guideObjectiveIds: ["disc-1.journey-to-burmecia.vanish-blue-magic"],
+    guideChapterIds: ["disc-1.journey-to-burmecia", "disc-4.final-preparations"],
+    guideNote: "Track one character across a single playthrough; every positive and negative status must reach that same character at some point, not all at once. A community tip flags Vanish as commonly missed: have Quina Eat a Hornet in Gizamaluke's Grotto, then cast Vanish on the character you are tracking. The full status-by-status checklist is still being audited; the Hornet tip is player-reported and release behavior remains unverified.",
+    guideSourceIds: ["gamefaqs-achievements-71891", "gamefaqs-abilities-71891", "gamefaqs-enemy-list-71891", "steam-community-clean-bill-health"],
   },
   "let-the-bodies-hit-the-floor-iii": {
     guideChapterIds: ["disc-4.final-preparations"],

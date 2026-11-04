@@ -294,12 +294,20 @@ export const sources = [
     notes: "Player-authored chronological checklist used to seed the 83 named ATE records and route anchors. For Dali's Dagger Tries Harder, it reports three possible trigger routes: enter the Field and then three more areas; after viewing Dagger Tries, visit three areas and inspect the Inn interior from the upper window; or explore enough areas. It also says Queen Brahne's Steiner follows Dagger Tries Harder, the Weapon Shop conversation, and Cat's Eye. Its Madain Sari checklist supports the Vivi → Dagger → Eiko route. It says the cooking choices may affect the later I Forgot! scene, but labels that possibility unconfirmed and gives no trigger condition. These are player-authored observations, not verified game-state triggers. The guide itself flags uncertain triggers and version timing; achievement eligibility is cross-checked against the PS4 and Xbox Movie Critic references.",
   },
   {
+    id: "steam-community-clean-bill-health",
+    title: "A Clean Bill of Health quick guide",
+    publisher: "Steam Community Guide",
+    url: "https://steamcommunity.com/sharedfiles/filedetails/?id=3425964294",
+    accessed: "2026-11-04",
+    notes: "Player-authored achievement tip says statuses accrue on the same character across one playthrough, flags Vanish as a commonly missed status, and names Hornets in Gizamaluke's Grotto as Quina's teacher. The page currently displays a removed/incompatible notice while its text remains visible, so this is anecdotal corroboration only; GameFAQs supplies the achievement criterion and cumulative semantics, and its Enemy List/Abilities references supply the Hornet/Vanish and Eat details.",
+  },
+  {
     id: "gamefaqs-achievements-71891",
     title: "Achievements — FFIX walkthrough reference",
     publisher: "GameFAQs",
     url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/achievements",
     accessed: "2026-10-23",
-    notes: "Lists the 51 shared console gameplay achievement criteria across story, sidequest, collection, and miscellaneous groups. Its Over the Moon entry requires collecting all four possible Moonstones over one playthrough without holding them all at once; it cross-checks the Xbox list and PS4 trophy list. Steam adds 34 additional criteria and renames the shared 10,000-enemy entry Bloodlust on console.",
+    notes: "Lists the 51 shared console gameplay achievement criteria across story, sidequest, collection, and miscellaneous groups. Its Over the Moon entry requires collecting all four possible Moonstones over one playthrough without holding them all at once; its A Clean Bill of Health entry requires one character to receive every positive and negative status at some point during the playthrough, not simultaneously. It cross-checks the Xbox list and PS4 trophy list. Steam adds 34 additional criteria and renames the shared 10,000-enemy entry Bloodlust on console.",
   },
   {
     id: "steam-store",
@@ -4847,6 +4855,15 @@ const objectiveRecords: GameObjective[] = [
     sourceIds: ["gamefaqs-journey-to-burmecia-71891", "jegged-gizamaluke", "opatil-gizamaluke-map", "elitegrindlab-gizamaluke"],
     chapterIds: ["disc-1.journey-to-burmecia"],
     profileIds: ["comprehensive", "custom", "perfect"],
+    verification: "partial",
+  },
+  {
+    id: "disc-1.journey-to-burmecia.vanish-blue-magic",
+    title: "Learn and apply Vanish with Quina during the Grotto visit",
+    category: "collection",
+    sourceIds: ["gamefaqs-achievements-71891", "gamefaqs-abilities-71891", "gamefaqs-enemy-list-71891", "steam-community-clean-bill-health"],
+    chapterIds: ["disc-1.journey-to-burmecia"],
+    profileIds: ["comprehensive", "achievements", "custom", "perfect"],
     verification: "partial",
   },
   {
