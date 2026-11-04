@@ -27,6 +27,12 @@ Gigan Toad [B] loot review (2026-11-04): GameFAQs' Enemy List provides the Commo
 
 The project records the claim, source, relevant section, version/platform, access date, verification state, and known conflict for each fact. Walkthroughs are used for scope discovery and fact checking, not copied prose. Critical deadlines and missable consequences require corroboration. Where references disagree, the conflict stays open until evidence resolves it.
 
+## Pinwheel acquisition and Hot & Cold listing conflict (2026-11-04)
+
+- [GameFAQs Items](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/items) calls Pinwheel a Chocobo Hot & Cold prize and lists Madain Sari, Alexandria, Lindblum (Discs III–IV), Oeilvert's Mogshop, and Desert Palace's Mogshop as sellers.
+- [GameFAQs Shops](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops) lists Pinwheel for 200 Gil at Morrison's Madain Sari shop, Alexandria's Disc III–IV weapon shop, Lindblum's Disc III–IV weapon/item shop, Mimoza's Oeilvert Mogshop, and Mojito's Desert Palace Mogshop. Oeilvert and Desert Palace close after the Shimmering Island transition; Alexandria and Lindblum remain later shop sources in the guide's Disc III–IV tables.
+- [Final Fantasy Wiki's Pinwheel entry](https://finalfantasy.fandom.com/wiki/Pinwheel_(Final_Fantasy_IX)) independently describes it as a rare Hot & Cold treasure and gives the same 200-Gil sellers. The dedicated [GameFAQs Hot & Cold reward table](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/chocobo-hot-and-cold) omits Pinwheel, despite the broader Items entry listing it. Keep the minigame path as a reported repeatable source, without assigning a digging-point value or chance. Shop menus, release behavior, and direct gameplay remain unverified.
+
 The implementation remains incomplete. All 44 chapters are partially authored and source-linked through Necron and the ending on Disc IV. The 551-source register and walkthrough do not establish that the game's content has been comprehensively researched.
 
 ## Red Dragon fixed steals (2026-11-04)

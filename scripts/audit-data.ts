@@ -14476,6 +14476,41 @@ if (
 ) {
   errors.push("Morrid's Coffee catalog must link all three named Key Items to their pickups and checklist objectives, and distinguish the missable Mayor's Key condition from conflicting Burman Coffee timing reports.");
 }
+const pinwheelExpectedPathIds = [
+  "item-path.disc-1.exploring-lindblum-kingdom.pinwheel-hot-cold-digging",
+  "item-path.disc-2.madain-sari.pinwheel-morrison-shop",
+  "item-path.disc-3.the-home-front.pinwheel-alexandria-shop",
+  "item-path.disc-3.on-the-high-seas.pinwheel-lindblum-shop",
+  "item-path.disc-3.forgotten-continent.pinwheel-oeilvert-mogshop",
+  "item-path.disc-3.desert-palace.pinwheel-mogshop",
+];
+const pinwheelItem = gameItems.find((item) => item.id === "game-item.pinwheel");
+const pinwheelPaths = itemAcquisitionPaths.filter((path) => path.itemId === "game-item.pinwheel");
+const pinwheelHotColdPath = itemAcquisitionPaths.find((path) => path.id === pinwheelExpectedPathIds[0]);
+const pinwheelSourceNotes = new Map(sources.map((source) => [source.id, source.notes]));
+if (
+  !pinwheelItem ||
+  pinwheelItem.name !== "Pinwheel" ||
+  pinwheelItem.category !== "equipment" ||
+  !["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-chocobo-hot-cold-71891", "ffwiki-pinwheel"].every((sourceId) => pinwheelItem.sourceIds.includes(sourceId) && sourceIds.has(sourceId)) ||
+  pinwheelPaths.length !== pinwheelExpectedPathIds.length ||
+  pinwheelExpectedPathIds.some((pathId) => !pinwheelPaths.some((path) => path.id === pathId)) ||
+  pinwheelPaths.some((path) => {
+    const requiredSourceIds = path.method === "quest-reward"
+      ? ["gamefaqs-items-71891", "gamefaqs-chocobo-hot-cold-71891", "ffwiki-pinwheel"]
+      : ["gamefaqs-items-71891", "gamefaqs-shops-71891"];
+    return requiredSourceIds.some((sourceId) => !path.sourceIds.includes(sourceId) || !sourceIds.has(sourceId));
+  }) ||
+  !pinwheelHotColdPath ||
+  pinwheelHotColdPath.method !== "quest-reward" ||
+  pinwheelHotColdPath.availability !== "repeatable" ||
+  !pinwheelHotColdPath.walkthroughObjectiveIds?.includes("disc-1.exploring-lindblum-kingdom.choco-recruit") ||
+  !pinwheelHotColdPath.conditions?.includes("does not assign it a point value or drop chance") ||
+  !pinwheelHotColdPath.notes?.includes("dedicated digging-prize table omits Pinwheel") ||
+  !pinwheelSourceNotes.get("ffwiki-pinwheel")?.includes("rare Chocobo Hot & Cold treasure")
+) {
+  errors.push("Pinwheel must keep its reported Hot & Cold digging source, five sourced 200-Gil shop routes, and the unresolved digging-table omission without inventing a point value or chance.");
+}
 const earlyExplorationAcquisitionExpectations: [string, string, number, "chocograph" | "chest", string, string[]][] = [
   ["item-path.disc-1.exploring-lindblum-kingdom.streamside-elixir", "game-item.elixir", 2, "chocograph", "disc-1.exploring-lindblum-kingdom.first-chocographs", ["gamefaqs-exploring-lindblum-71891", "gamefaqs-chocobo-hot-cold-71891", "jegged-chocographs"]],
   ["item-path.disc-1.exploring-lindblum-kingdom.streamside-hi-potion", "game-item.hi-potion", 3, "chocograph", "disc-1.exploring-lindblum-kingdom.first-chocographs", ["gamefaqs-exploring-lindblum-71891", "gamefaqs-chocobo-hot-cold-71891", "jegged-chocographs"]],

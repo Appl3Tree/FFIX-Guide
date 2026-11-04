@@ -4382,6 +4382,14 @@ export const sources = [
     notes: "Its Bran Bal shop table lists both Dagger and Magic Tag among 32 products, while GameFAQs Shops lists Magic Tag but omits Dagger and RPGClassics/EliteGrindLab list Dagger but omit Magic Tag. It gives Zorlin Shape as 6,000 Gil; GameFAQs Shops lists 2,300, which conflicts with GameFAQs' item price and other shop/item references. Its Mythril Dagger price is 930 Gil, differing from the 950-Gil price corroborated by the remaining shop tables. Its Ipsen Mogshop table lists 21 equipment entries and omits Coronet, while a separate Disc IV Daguerreo list includes Coronet; the omission does not establish whether Kumool sells it or when. Its indexed general Ipsen Mogshop table also lists Remedy for 300 Gil without a disc label; direct page retrieval returned 402, so this is table-level evidence, not confirmation of Disc IV stock. For Glass Armlet, Final Fantasy Wiki lists earlier Lindblum and Disc II Treno stock, then omits it from its Disc III/IV Lindblum and Treno shop tables. These published-table omissions corroborate the discrepancy with Jegged's later-city claims but do not prove the sales are unavailable in game. Its search-indexed Dragon's Gate Merchant table lists Remedy for 300 Gil; direct page retrieval returned 402. This corroborates the indexed Remedy item page and the GameFAQs Items/RPGClassics listings, while the GameFAQs Shops and older _ATadeo_ gate tables omit Remedy. Keep the evidence distinction explicit.",
   },
   {
+    id: "ffwiki-pinwheel",
+    title: "Pinwheel (Final Fantasy IX)",
+    publisher: "Final Fantasy Wiki (Fandom)",
+    url: "https://finalfantasy.fandom.com/wiki/Pinwheel_(Final_Fantasy_IX)",
+    accessed: "2026-11-04",
+    notes: "Describes Pinwheel as Amarant's consumable throwing weapon, lists its 200-Gil sale at Madain Sari, Alexandria, Lindblum, Oeilvert, and Desert Palace, and calls it a rare Chocobo Hot & Cold treasure. GameFAQs Items independently identifies it as a Hot & Cold prize, while the dedicated GameFAQs digging-prize table omits it. Used as corroboration for the reported source and shop routes; no digging score, chance, release/build behavior, or live shop menu is established.",
+  },
+  {
     id: "ffwiki-remedy-ix",
     title: "Remedy (Final Fantasy IX)",
     publisher: "Final Fantasy Wiki (Fandom)",
