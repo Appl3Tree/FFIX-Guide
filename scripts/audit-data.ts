@@ -939,6 +939,10 @@ if (activeTimeEvents.filter((event) => event.triggerMode === "automatic").length
 }
 const cardTournamentAteSourceIds = ["gamefaqs-card-tournament-71891", "jegged-treno-tournament", "gamerguides-treno-tournament"];
 const confirmedPlayerSelectedAteChecks = [
+  { objectiveId: "ate.cleyra-no-yummie-yummies", sourceIds: ["gamefaqs-cleyra-71891", "jegged-cleyra"] },
+  { objectiveId: "ate.cleyra-dont-hate-me", sourceIds: ["gamefaqs-cleyra-71891", "jegged-cleyra"] },
+  { objectiveId: "ate.cleyra-i-havent-hurt-anyone", sourceIds: ["gamefaqs-cleyra-71891", "jegged-cleyra"] },
+  { objectiveId: "ate.cleyra-there-a-mushroom", sourceIds: ["gamefaqs-cleyra-71891", "jegged-cleyra"] },
   { objectiveId: "ate.bran-bal-place-to-call-home", sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-bran-bal", "rpgclassics-bran-bal"] },
   { objectiveId: "ate.bran-bal-where-the-heart-is", sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-bran-bal", "rpgclassics-bran-bal"] },
   { objectiveId: "ate.bran-bal-came-into-this-world", sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-bran-bal", "rpgclassics-bran-bal"] },
@@ -967,7 +971,7 @@ for (const expected of confirmedPlayerSelectedAteChecks) {
   }
 }
 if (activeTimeEvents.filter((event) => event.triggerMode === "player-selected").length !== confirmedPlayerSelectedAteChecks.length) {
-  errors.push("Only the twenty source-confirmed player-selected ATEs may be marked player-selected until more events are verified.");
+  errors.push("Only the twenty-four source-confirmed player-selected ATEs may be marked player-selected until more events are verified.");
 }
 const trenoUnexpectedVisitorEvent = activeTimeEvents.find((event) => event.objectiveId === "ate.treno-unexpected-visitor");
 if (trenoUnexpectedVisitorEvent?.triggerMode !== "unverified" || !trenoUnexpectedVisitorEvent.note?.includes("automatically on approaching the Auction House") || !trenoUnexpectedVisitorEvent.note?.includes("no accessed guide identifies that source")) {
