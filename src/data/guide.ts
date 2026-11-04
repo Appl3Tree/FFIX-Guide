@@ -1534,6 +1534,14 @@ export const sources = [
     notes: "Rare Coffee sidequest source locations, reward, and Disc III deadline cross-check. Identifies Moccha Coffee at South Gate/Bohden Arch and confirms the three coffees are required for Morrid's reward.",
   },
   {
+    id: "rpgclassics-key-items",
+    title: "Key Items",
+    publisher: "RPGClassics",
+    url: "https://shrines.rpgclassics.com/psx/ffix/keyitems.shtml",
+    accessed: "2026-11-04",
+    notes: "Lists Mayor's Key as a Dali Key Item and says it opens the chest used to obtain Burman Coffee. This independently supports the item's identity, location, and use; GameFAQs, Jegged, and Gamer Guides provide the heater interaction and Disc III tournament timing.",
+  },
+  {
     id: "gamefaqs-moogle-faq-23306",
     title: "Moogle FAQ — Ornitier",
     publisher: "GameFAQs",

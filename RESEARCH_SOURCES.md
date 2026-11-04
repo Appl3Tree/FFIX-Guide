@@ -27,13 +27,19 @@ Gigan Toad [B] loot review (2026-11-04): GameFAQs' Enemy List provides the Commo
 
 The project records the claim, source, relevant section, version/platform, access date, verification state, and known conflict for each fact. Walkthroughs are used for scope discovery and fact checking, not copied prose. Critical deadlines and missable consequences require corroboration. Where references disagree, the conflict stays open until evidence resolves it.
 
+## Mayor's Key item-class crosswalk (2026-11-04)
+
+- [GameFAQs' Morrid's Coffees guide](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/morrids-coffees) calls Mayor's Key a Key Item, places it in Dali's heater during the Disc III Card Tournament return, and says it opens the windmill back room and is required to obtain Burman Coffee. Its page says the coffee remains available any time after collecting the Key; preserve that report separately from the tournament-only coffee timing in other guides.
+- [RPGClassics' Key Items list](https://shrines.rpgclassics.com/psx/ffix/keyitems.shtml) independently lists Mayor's Key at Dali and describes its role in opening the chest used to obtain Burman Coffee. [Jegged](https://jegged.com/Games/Final-Fantasy-IX/Side-Quests/Rare-Coffees.html) and [Gamer Guides](https://www.gamerguides.com/final-fantasy-ix/guide/side-quests/misc-side-quests/rare-coffees) give the heater interaction and Disc III Dali route.
+- The item catalog now gives Mayor's Key its own Key Item identity and limited-window acquisition path linked to the existing Dali-detour objective. This separates the key itself from Burman Coffee, which remains a separate pickup conditional on the key. Direct play and release-specific access remain unverified.
+
 ## Pinwheel acquisition and Hot & Cold listing conflict (2026-11-04)
 
 - [GameFAQs Items](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/items) calls Pinwheel a Chocobo Hot & Cold prize and lists Madain Sari, Alexandria, Lindblum (Discs III–IV), Oeilvert's Mogshop, and Desert Palace's Mogshop as sellers.
 - [GameFAQs Shops](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops) lists Pinwheel for 200 Gil at Morrison's Madain Sari shop, Alexandria's Disc III–IV weapon shop, Lindblum's Disc III–IV weapon/item shop, Mimoza's Oeilvert Mogshop, and Mojito's Desert Palace Mogshop. Oeilvert and Desert Palace close after the Shimmering Island transition; Alexandria and Lindblum remain later shop sources in the guide's Disc III–IV tables.
 - [Final Fantasy Wiki's Pinwheel entry](https://finalfantasy.fandom.com/wiki/Pinwheel_(Final_Fantasy_IX)) independently describes it as a rare Hot & Cold treasure and gives the same 200-Gil sellers. The dedicated [GameFAQs Hot & Cold reward table](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/chocobo-hot-and-cold) omits Pinwheel, despite the broader Items entry listing it. Keep the minigame path as a reported repeatable source, without assigning a digging-point value or chance. Shop menus, release behavior, and direct gameplay remain unverified.
 
-The implementation remains incomplete. All 44 chapters are partially authored and source-linked through Necron and the ending on Disc IV. The 551-source register and walkthrough do not establish that the game's content has been comprehensively researched.
+The implementation remains incomplete. All 44 chapters are partially authored and source-linked through Necron and the ending on Disc IV. The 555-source register and walkthrough do not establish that the game's content has been comprehensively researched.
 
 ## Red Dragon fixed steals (2026-11-04)
 

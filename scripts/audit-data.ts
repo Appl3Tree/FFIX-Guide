@@ -14476,6 +14476,30 @@ if (
 ) {
   errors.push("Morrid's Coffee catalog must link all three named Key Items to their pickups and checklist objectives, and distinguish the missable Mayor's Key condition from conflicting Burman Coffee timing reports.");
 }
+const mayorsKeyItem = gameItems.find((item) => item.id === "game-item.mayors-key");
+const mayorsKeyPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.card-tournament.mayors-key-dali-heater");
+const burmanCoffeePath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.card-tournament.burman-coffee");
+const mayorsKeySourceIds = ["gamefaqs-morrid-coffees-71891", "gamefaqs-card-tournament-71891", "jegged-rare-coffees", "gamerguides-rare-coffees", "rpgclassics-key-items"];
+if (
+  !mayorsKeyItem ||
+  mayorsKeyItem.name !== "Mayor's Key" ||
+  mayorsKeyItem.category !== "key-item" ||
+  !mayorsKeySourceIds.every((sourceId) => mayorsKeyItem.sourceIds.includes(sourceId) && sourceIds.has(sourceId)) ||
+  !mayorsKeyPath ||
+  mayorsKeyPath.itemId !== "game-item.mayors-key" ||
+  mayorsKeyPath.chapterId !== "disc-3.card-tournament" ||
+  mayorsKeyPath.method !== "hidden-pickup" ||
+  mayorsKeyPath.quantity !== 1 ||
+  mayorsKeyPath.availability !== "limited-window" ||
+  !mayorsKeyPath.walkthroughObjectiveIds?.includes("disc-3.card-tournament.dali-detour") ||
+  !mayorsKeySourceIds.every((sourceId) => mayorsKeyPath.sourceIds.includes(sourceId)) ||
+  !mayorsKeyPath.conditions?.includes("inspect the heater") ||
+  !burmanCoffeePath?.conditions.includes("obtain Mayor's Key") ||
+  !burmanCoffeePath?.notes?.includes("missable condition") ||
+  !new Map(sources.map((source) => [source.id, source.notes])).get("rpgclassics-key-items")?.includes("opens the chest used to obtain Burman Coffee")
+) {
+  errors.push("Mayor's Key must have a source-backed limited-window Key Item pickup linked to the Dali detour and Burman Coffee dependency.");
+}
 const pinwheelExpectedPathIds = [
   "item-path.disc-1.exploring-lindblum-kingdom.pinwheel-hot-cold-digging",
   "item-path.disc-2.madain-sari.pinwheel-morrison-shop",
