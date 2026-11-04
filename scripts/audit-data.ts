@@ -6958,6 +6958,10 @@ const bandersnatchLootEncounterIds = [
   "encounter.mist-continent-disc-4.alexandria-plateau",
   "encounter.return-to-gaia.mist-continent-world-map",
 ];
+const myconidLootEncounterIds = [
+  "encounter.magdalene-forest.dead-forest-pool",
+  "encounter.iifa-tree.tree-roots-pool",
+];
 const griffinRecord = enemyRecords.find((enemy) => enemy.id === "enemy.griffin");
 const trenoGriffinRecord = enemyRecords.find((enemy) => enemy.id === "enemy.griffin-treno-arena");
 const griffinLootPaths = itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.griffin");
@@ -7033,6 +7037,44 @@ if (
   !bandersnatchWalkthroughSection.sourceIds.includes("opatil-steal-list") || !bandersnatchWalkthroughSection.sourceIds.includes("opatil-drop-list")
 ) {
   errors.push("Bandersnatch's four repeatable loot paths must link exact slots and all seven modeled Disc III/IV pools with source-reported Opa-Til rates and Disc IV route guidance.");
+}
+const myconidRecord = enemyRecords.find((enemy) => enemy.id === "enemy.myconid");
+const myconidLootPaths = itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.myconid");
+const myconidWalkthroughSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.magdalene-forest")
+  ?.sections.find((section) => section.id === "magdalene-forest-and-dead-forest");
+const myconidLootStep = myconidWalkthroughSection?.steps.find((step) => step.id === "dead-forest-myconid-loot");
+const myconidPathExpectations = [
+  { id: "item-path.disc-2.magdalene-forest.myconid-eye-drops-common-steal", itemId: "game-item.eye-drops", method: "steal", slot: "common", rate: "100%" },
+  { id: "item-path.disc-2.magdalene-forest.myconid-tent-uncommon-steal", itemId: "game-item.tent", method: "steal", slot: "uncommon", rate: "25%" },
+  { id: "item-path.disc-2.magdalene-forest.myconid-echo-screen-common-drop", itemId: "game-item.echo-screen", method: "drop", slot: "common", rate: null },
+  { id: "item-path.disc-2.magdalene-forest.myconid-ether-rare-drop", itemId: "game-item.ether", method: "drop", slot: "rare", rate: "0.39%" },
+] as const;
+if (
+  !myconidRecord || JSON.stringify(myconidRecord.encounterIds) !== JSON.stringify(myconidLootEncounterIds) ||
+  !myconidRecord.sourceIds.includes("rpgclassics-kraken-bestiary") ||
+  !myconidRecord.sourceIds.includes("opatil-steal-list") || !myconidRecord.sourceIds.includes("opatil-drop-list") ||
+  myconidLootPaths.length !== myconidPathExpectations.length ||
+  myconidPathExpectations.some((expected) => {
+    const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
+    const slotSource = (expected.method === "steal" ? myconidRecord.steals : myconidRecord.drops).find((entry) => entry.slot === expected.slot);
+    return !path || path.enemyId !== "enemy.myconid" || path.itemId !== expected.itemId || path.method !== expected.method ||
+      path.enemyLootSlot !== expected.slot || JSON.stringify(path.encounterIds) !== JSON.stringify(myconidLootEncounterIds) ||
+      (expected.rate !== null && (!path.notes?.includes(expected.rate) || !path.notes.includes("source-reported"))) ||
+      (expected.method === "steal" && (!path.conditions?.includes("attempt to Steal") || !path.conditions.includes("can fail"))) ||
+      (expected.method === "drop" && !path.conditions?.includes("normal KO victory")) ||
+      !path.sourceIds.includes(expected.method === "steal" ? "opatil-steal-list" : "opatil-drop-list") ||
+      !path.sourceIds.includes("rpgclassics-kraken-bestiary") ||
+      !slotSource?.sourceIds.includes(expected.method === "steal" ? "opatil-steal-list" : "opatil-drop-list");
+  }) ||
+  !myconidLootPaths.find((path) => path.id === "item-path.disc-2.magdalene-forest.myconid-echo-screen-common-drop")?.notes?.includes("Phoenix Down at 12.5%") ||
+  !myconidLootStep?.text.includes("Common Eye Drops") || !myconidLootStep.text.includes("Uncommon Tent") ||
+  !myconidLootStep.text.includes("Common Echo Screen") || !myconidLootStep.text.includes("Rare Ether") ||
+  !myconidLootStep.detail?.includes("Phoenix Down at 12.5%") || !myconidLootStep.detail.includes("source-reported") ||
+  !myconidLootStep.detail.includes("no encounter frequency is inferred") ||
+  !myconidWalkthroughSection?.sourceIds.includes("rpgclassics-kraken-bestiary") ||
+  !myconidWalkthroughSection.sourceIds.includes("opatil-steal-list") || !myconidWalkthroughSection.sourceIds.includes("opatil-drop-list")
+) {
+  errors.push("Myconid's four repeatable loot paths must link exact slots and both Dead Forest/Tree Roots pools, preserve source provenance and the Opa-Til drop disagreement, and remain visible in the route.");
 }
 const lanarMarshPool = enemyEncounters.find((encounter) => encounter.id === "encounter.lanar-island.qus-marsh.anemone-opportunity");
 const blairsurpassMarshPool = enemyEncounters.find((encounter) => encounter.id === "encounter.blairsurpass.qus-marsh.anemone-opportunity");
@@ -7246,6 +7288,10 @@ const repeatableEnemyLootPaths = [
   { id: "item-path.disc-4.return-to-gaia.bandersnatch-tent-uncommon-steal", itemId: "game-item.tent", enemyId: "enemy.bandersnatch", method: "steal", slot: "uncommon", chapterId: "disc-4.return-to-gaia", encounterIds: bandersnatchLootEncounterIds },
   { id: "item-path.disc-4.return-to-gaia.bandersnatch-phoenix-down-always-drop", itemId: "game-item.phoenix-down", enemyId: "enemy.bandersnatch", method: "drop", slot: "always", chapterId: "disc-4.return-to-gaia", encounterIds: bandersnatchLootEncounterIds },
   { id: "item-path.disc-4.return-to-gaia.bandersnatch-ore-common-drop", itemId: "game-item.ore", enemyId: "enemy.bandersnatch", method: "drop", slot: "common", chapterId: "disc-4.return-to-gaia", encounterIds: bandersnatchLootEncounterIds },
+  { id: "item-path.disc-2.magdalene-forest.myconid-eye-drops-common-steal", itemId: "game-item.eye-drops", enemyId: "enemy.myconid", method: "steal", slot: "common", chapterId: "disc-2.magdalene-forest", encounterIds: myconidLootEncounterIds },
+  { id: "item-path.disc-2.magdalene-forest.myconid-tent-uncommon-steal", itemId: "game-item.tent", enemyId: "enemy.myconid", method: "steal", slot: "uncommon", chapterId: "disc-2.magdalene-forest", encounterIds: myconidLootEncounterIds },
+  { id: "item-path.disc-2.magdalene-forest.myconid-echo-screen-common-drop", itemId: "game-item.echo-screen", enemyId: "enemy.myconid", method: "drop", slot: "common", chapterId: "disc-2.magdalene-forest", encounterIds: myconidLootEncounterIds },
+  { id: "item-path.disc-2.magdalene-forest.myconid-ether-rare-drop", itemId: "game-item.ether", enemyId: "enemy.myconid", method: "drop", slot: "rare", chapterId: "disc-2.magdalene-forest", encounterIds: myconidLootEncounterIds },
   { id: "item-path.disc-2.iifa-tree.zombie-magic-tag-common-steal", itemId: "game-item.magic-tag", enemyId: "enemy.zombie", method: "steal", slot: "common", chapterId: "disc-2.iifa-tree", encounterIds: zombieRepeatableLootEncounterIds },
   { id: "item-path.disc-2.iifa-tree.zombie-tent-uncommon-steal", itemId: "game-item.tent", enemyId: "enemy.zombie", method: "steal", slot: "uncommon", chapterId: "disc-2.iifa-tree", encounterIds: zombieRepeatableLootEncounterIds },
   { id: "item-path.disc-2.iifa-tree.zombie-ether-rare-steal", itemId: "game-item.ether", enemyId: "enemy.zombie", method: "steal", slot: "rare", chapterId: "disc-2.iifa-tree", encounterIds: zombieRepeatableLootEncounterIds },

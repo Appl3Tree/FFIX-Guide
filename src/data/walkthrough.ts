@@ -2854,7 +2854,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "magdalene-forest-and-dead-forest",
         title: "Magdalene Forest and the owl path",
         summary: "Reach the forest around the cliff, then follow the branch with fewer owls until the route reaches Black Mage Village.",
-        sourceIds: ["gamefaqs-magdalene-forest-71891", "jegged-black-mage-village", "elitegrindlab-black-mage-village", "gamefaqs-monster-list-20490", "gamefaqs-enemy-list-71891", "rpgclassics-outer-continent", "jegged-world-map-cactuar", "jegged-world-map-goblin-mage", "jegged-world-map-griffin", "jegged-world-map-zaghnol"],
+        sourceIds: ["gamefaqs-magdalene-forest-71891", "jegged-black-mage-village", "elitegrindlab-black-mage-village", "gamefaqs-monster-list-20490", "gamefaqs-enemy-list-71891", "rpgclassics-outer-continent", "rpgclassics-kraken-bestiary", "opatil-steal-list", "opatil-drop-list", "jegged-world-map-cactuar", "jegged-world-map-goblin-mage", "jegged-world-map-griffin", "jegged-world-map-zaghnol"],
         steps: [
           {
             id: "magdalene-forest-approach",
@@ -2874,6 +2874,12 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             kind: "required",
             text: "In the Dead Forest, read each sign and take the branch with fewer owls. The cross-checked route is right, right, left, right. The correct path repeats the clearing with fewer owls until the trail opens toward the village.",
             detail: "The Dead Forest itself has no listed treasures. Its one-way status is not established by the inspected walkthroughs, so do not treat entry as a confirmed point of no return.",
+          },
+          {
+            id: "dead-forest-myconid-loot",
+            kind: "optional",
+            text: "When Myconid appears in the Dead Forest or later in Iifa Tree's Tree Roots, try its Common Eye Drops and Uncommon Tent steals before defeating it. After a normal KO, its Common Echo Screen and Rare Ether drops are conditional.",
+            detail: "GameFAQs assigns the four slot tiers; RPGClassics confirms the item identities without tiers. Opa-Til reports Eye Drops at 100%, Tent at 25%, and Ether at 0.39%, but instead lists Phoenix Down at 12.5% in the Uncommon drop position where GameFAQs lists Common Echo Screen and Uncommon Nothing. Keep these source readings separate; the rates are source-reported, not release-verified, and no encounter frequency is inferred.",
           },
           {
             id: "magdalene-forest-friendly-ladybug",

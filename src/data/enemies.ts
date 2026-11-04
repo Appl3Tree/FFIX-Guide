@@ -7317,16 +7317,16 @@ const outerContinentEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.magdalene-forest.dead-forest-pool", "encounter.iifa-tree.tree-roots-pool"],
     stats: sourcedStats([["level", 20], ["HP", 1372], ["MP", 584], ["EXP", 1368], ["AP", 1], ["Gil", 726]], [enemyListSourceId]),
     steals: [
-      sourcedLoot("common", "game-item.eye-drops", [enemyListSourceId]),
-      sourcedLoot("uncommon", "game-item.tent", [enemyListSourceId]),
+      sourcedLoot("common", "game-item.eye-drops", [enemyListSourceId, "rpgclassics-kraken-bestiary", "opatil-steal-list"]),
+      sourcedLoot("uncommon", "game-item.tent", [enemyListSourceId, "rpgclassics-kraken-bestiary", "opatil-steal-list"]),
       sourcedLoot("semi-rare", null, [enemyListSourceId], "Nothing"),
       sourcedLoot("rare", null, [enemyListSourceId], "Nothing"),
     ],
     drops: [
       sourcedLoot("always", null, [enemyListSourceId], "Nothing"),
-      sourcedLoot("common", "game-item.echo-screen", [enemyListSourceId]),
-      sourcedLoot("uncommon", null, [enemyListSourceId], "Nothing"),
-      sourcedLoot("rare", "game-item.ether", [enemyListSourceId]),
+      sourcedLoot("common", "game-item.echo-screen", [enemyListSourceId, "rpgclassics-kraken-bestiary", "opatil-drop-list"]),
+      sourcedLoot("uncommon", null, [enemyListSourceId, "opatil-drop-list"], "Nothing"),
+      sourcedLoot("rare", "game-item.ether", [enemyListSourceId, "rpgclassics-kraken-bestiary", "opatil-drop-list"]),
     ],
     facts: [
       sourcedFact("type", "Aerial", [enemyListSourceId]),
@@ -7340,8 +7340,8 @@ const outerContinentEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Mighty Guard", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [outerContinentBlueMagicObjectiveId] }],
     strategies: [{ title: "Use Fire and eat one for Mighty Guard", detail: "Myconid is weak to Fire and Wind, nullifies Earth, and Quina can learn Mighty Guard with Eat. Spore can inflict Darkness on the party.", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"] }],
     routeObjectiveIds: [outerContinentBlueMagicObjectiveId],
-    notes: ["The Enemy List's Dead Forest table lists Eye Drops and Tent steals, Echo Screen and Ether drop slots, and Mighty Guard as its Eat result. The Iifa Tree walkthrough also lists Myconid in its Tree Roots pool; this reuses the same enemy record rather than creating a duplicate."],
-  }, magdaleneForestChapterId, [...deadForestEnemySources, "gamefaqs-iifa-tree-71891", "jegged-iifa-tree"]),
+    notes: ["The Enemy List's Dead Forest table lists Eye Drops and Tent steals, Echo Screen and Ether drop slots, and Mighty Guard as its Eat result. RPGClassics confirms the item identities and lists Myconid in both the Dead Forest and Iifa Tree without assigning slot tiers. Opa-Til reports the same steals and Ether drop, but lists a Phoenix Down drop where the Enemy List says Common Echo Screen and Uncommon Nothing; preserve that disagreement. The Iifa Tree walkthrough also lists Myconid in its Tree Roots pool; this reuses the same enemy record rather than creating a duplicate."],
+  }, magdaleneForestChapterId, [...deadForestEnemySources, "gamefaqs-iifa-tree-71891", "jegged-iifa-tree", "rpgclassics-kraken-bestiary", "opatil-steal-list", "opatil-drop-list"]),
   chapterEnemy({
     id: "enemy.zemzelett",
     name: "Zemzelett",
