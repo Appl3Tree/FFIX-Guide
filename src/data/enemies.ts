@@ -7280,16 +7280,16 @@ const outerContinentEnemyRecords: EnemyRecord[] = [
     ],
     stats: crossCheckedStats([["level", 16], ["HP", 1470], ["MP", 602], ["EXP", 1858], ["AP", 2], ["Gil", 602]], griffinStatSources),
     steals: [
-      sourcedLoot("common", "game-item.ore", [enemyListSourceId, "jegged-world-map-griffin"]),
+      sourcedLoot("common", "game-item.ore", [enemyListSourceId, "jegged-world-map-griffin", "opatil-steal-list"]),
       sourcedLoot("uncommon", null, [enemyListSourceId], "Nothing"),
       sourcedLoot("semi-rare", null, [enemyListSourceId], "Nothing"),
       sourcedLoot("rare", null, [enemyListSourceId], "Nothing"),
     ],
     drops: [
-      sourcedLoot("always", "game-item.peridot", [enemyListSourceId, "jegged-world-map-griffin"]),
+      sourcedLoot("always", "game-item.peridot", [enemyListSourceId, "jegged-world-map-griffin", "opatil-drop-list"]),
       sourcedLoot("common", null, [enemyListSourceId], "Nothing"),
-      sourcedLoot("uncommon", "game-item.hi-potion", [enemyListSourceId, "jegged-world-map-griffin"]),
-      sourcedLoot("rare", "game-item.ether", [enemyListSourceId, "jegged-world-map-griffin"]),
+      sourcedLoot("uncommon", "game-item.hi-potion", [enemyListSourceId, "jegged-world-map-griffin", "opatil-drop-list"]),
+      sourcedLoot("rare", "game-item.ether", [enemyListSourceId, "jegged-world-map-griffin", "opatil-drop-list"]),
     ],
     facts: [
       sourcedFact("type", "Aerial", griffinStatSources),
@@ -7302,7 +7302,7 @@ const outerContinentEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Use Wind and eat it if White Wind is missing", detail: "Wind exploits the listed weakness. Quina can learn White Wind from Griffin in Fossil Roo or on the Outer Continent, or from Zemzelett in the Dead Forest if it was missed from Zuu in Cleyra's Trunk; Aera is the main danger if the fight lasts." , sourceIds: [...griffinSources, "gamefaqs-cleyra-71891", "jegged-cleyra", "jegged-fossil-roo", "rpgclassics-fossil-roo"] }],
     routeObjectiveIds: [outerContinentBlueMagicObjectiveId],
     notes: ["Griffin's published stats and table are also used for its Fossil Roo entry. Its Dead Forest appearance is a separate field encounter from the Outer Continent and Magdalene Forest world-map pools."],
-  }, outerContinentChapterId, [...griffinSources, "gamefaqs-cleyra-71891", "jegged-cleyra", "jegged-fossil-roo", "rpgclassics-fossil-roo"]),
+  }, outerContinentChapterId, [...griffinSources, "gamefaqs-cleyra-71891", "jegged-cleyra", "jegged-fossil-roo", "rpgclassics-fossil-roo", "opatil-steal-list", "opatil-drop-list"]),
   chapterEnemy({
     id: "enemy.myconid",
     name: "Myconid",

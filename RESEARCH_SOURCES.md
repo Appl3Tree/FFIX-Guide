@@ -8,6 +8,10 @@ The project records the claim, source, relevant section, version/platform, acces
 
 The implementation remains incomplete. All 44 chapters are partially authored and source-linked through Necron and the ending on Disc IV. The 542-source register and walkthrough do not establish that the game's content has been comprehensively researched.
 
+## Griffin repeatable loot crosswalk (2026-11-04)
+
+The [GameFAQs Enemy List](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/enemy-list) assigns Griffin Common Ore as a steal, Always Peridot as a drop, Uncommon Hi-Potion, and Rare Ether. [Opa-Til's steal table](https://ff9.opatil.com/eng/data/steal.html) reports Ore at 100%; its [drop table](https://ff9.opatil.com/eng/data/drop.html) reports Peridot at 100%, Hi-Potion at 12.5%, and Ether at 0.39%. These percentages are source-reported rather than release-verified. The interactive paths link the four slots to five Outer Continent terrain pools (dirt, grass, marsh, forest, and beach), Magdalene Forest's world-map forest, the separate Dead Forest field pool, Fossil Roo's random pool, and the broad Disc IV Outer Continent roster. The Treno Knight's House arena Griffin remains a separate no-loot profile. No encounter frequency is inferred.
+
 ## Sahagin repeatable Qu's Marsh loot crosswalk (2026-11-04)
 
 The [GameFAQs Enemy List](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/enemy-list) gives Sahagin's Common Hi-Potion and Rare Ether steals, plus Uncommon Phoenix Down and Rare Ether drops. [Opa-Til's steal table](https://ff9.opatil.com/eng/data/steal.html) reports Hi-Potion at 100% and Ether at 0.39%; its [drop table](https://ff9.opatil.com/eng/data/drop.html) reports Phoenix Down at 12.5% and Ether at 0.39%. The item identities and tiers align across these tables. Percentages are source-reported, not gameplay- or release-verified. Structurally linked the four existing paths to the Sahagin profile and the repeatable second Qu's Marsh pool on the Outer Continent; optional walkthrough guidance labels the slots and conditional drops. No encounter frequency or fixed formation is inferred.

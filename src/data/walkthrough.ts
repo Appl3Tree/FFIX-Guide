@@ -2549,6 +2549,12 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             detail: "The Pinnacle Rocks Seeker Bat loot note records the source-reported rates and the Caves of Narshe conflict: that table transposes Eye Drops and Echo Screen between steal and drop. The Fossil Roo encounter is a random pool, so it does not establish an exact Seeker Bat encounter frequency.",
           },
           {
+            id: "fossil-roo-griffin-loot",
+            kind: "optional",
+            text: "If Griffin appears, optionally steal Ore (Common) before a normal KO. Its Always drop awards a Peridot; conditional Hi-Potion (Uncommon) and Ether (Rare) drops may also occur.",
+            detail: "Opa-Til reports 100% for Ore and Peridot, 12.5% for Hi-Potion, and 0.39% for Ether; these rates are source-reported, not verified in a live release. The ordinary Griffin table also applies to the modeled Outer Continent terrain, Magdalene Forest world map, Dead Forest, and broad Disc IV Outer Continent pools. No encounter frequency is inferred; Treno's arena Griffin is a separate form with no item-bearing slots.",
+          },
+          {
             id: "fossil-roo-armodullahan-chase",
             kind: "required",
             text: "Continue past the dark gate that Zidane cannot open. When Armodullahan gives chase, time your movement around the swinging axes and keep moving until it falls through the pit. If it catches the party, the encounter is avoidable by outrunning it on the next attempt; defeating it is not a route objective.",

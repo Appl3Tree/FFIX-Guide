@@ -6938,6 +6938,57 @@ if (
 ) {
   errors.push("Sahagin's four repeatable loot paths must link exact slots and the Outer Continent marsh encounter, preserve Opa-Til's source-reported rates, and remain visible in the optional route.");
 }
+const griffinLootEncounterIds = [
+  "encounter.outer-continent.dirt-pool",
+  "encounter.outer-continent.grass-pool",
+  "encounter.outer-continent.marsh-pool",
+  "encounter.outer-continent.forest-pool",
+  "encounter.outer-continent.beach-pool",
+  "encounter.magdalene-forest.outer-forest-pool",
+  "encounter.magdalene-forest.dead-forest-pool",
+  "encounter.fossil-roo.random-pool",
+  "encounter.return-to-gaia.outer-continent-world-map",
+];
+const griffinRecord = enemyRecords.find((enemy) => enemy.id === "enemy.griffin");
+const trenoGriffinRecord = enemyRecords.find((enemy) => enemy.id === "enemy.griffin-treno-arena");
+const griffinLootPaths = itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.griffin");
+const griffinWalkthroughSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.journey-to-outer-continent")
+  ?.sections.find((section) => section.id === "fossil-roo-entrance-and-lani");
+const griffinLootStep = griffinWalkthroughSection?.steps.find((step) => step.id === "fossil-roo-griffin-loot");
+const griffinPathExpectations = [
+  { id: "item-path.disc-2.journey-to-outer-continent.griffin-ore-common-steal", itemId: "game-item.ore", method: "steal", slot: "common", rate: "100%" },
+  { id: "item-path.disc-2.journey-to-outer-continent.griffin-peridot-drop", itemId: "game-item.peridot", method: "drop", slot: "always", rate: "100%" },
+  { id: "item-path.disc-2.journey-to-outer-continent.griffin-hi-potion-uncommon-drop", itemId: "game-item.hi-potion", method: "drop", slot: "uncommon", rate: "12.5%" },
+  { id: "item-path.disc-2.journey-to-outer-continent.griffin-ether-rare-drop", itemId: "game-item.ether", method: "drop", slot: "rare", rate: "0.39%" },
+] as const;
+if (
+  !griffinRecord || griffinRecord.encounterIds.length !== griffinLootEncounterIds.length ||
+  JSON.stringify(griffinRecord.encounterIds) !== JSON.stringify(griffinLootEncounterIds) ||
+  !griffinRecord.sourceIds.includes("opatil-steal-list") || !griffinRecord.sourceIds.includes("opatil-drop-list") ||
+  griffinLootPaths.length !== griffinPathExpectations.length ||
+  griffinPathExpectations.some((expected) => {
+    const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
+    const slotSource = (expected.method === "steal" ? griffinRecord.steals : griffinRecord.drops).find((entry) => entry.slot === expected.slot);
+    return !path || path.enemyId !== "enemy.griffin" || path.itemId !== expected.itemId || path.method !== expected.method ||
+      path.enemyLootSlot !== expected.slot || JSON.stringify(path.encounterIds) !== JSON.stringify(griffinLootEncounterIds) ||
+      !path.notes?.includes(expected.rate) || !path.notes.includes("source-reported") ||
+      (expected.method === "steal" && (!path.conditions?.includes("attempt to Steal") || !path.conditions.includes("can fail"))) ||
+      (expected.method === "drop" && (!path.conditions?.includes("normal KO victory") ||
+        (expected.slot === "always" ? !path.conditions.includes("Always slot") : !path.conditions.includes("conditional")))) ||
+      !path.sourceIds.includes(expected.method === "steal" ? "opatil-steal-list" : "opatil-drop-list") ||
+      !slotSource?.sourceIds.includes(expected.method === "steal" ? "opatil-steal-list" : "opatil-drop-list");
+  }) ||
+  !griffinLootStep?.text.includes("Ore (Common)") || !griffinLootStep.text.includes("Always drop") ||
+  !griffinLootStep.text.includes("Hi-Potion (Uncommon)") || !griffinLootStep.text.includes("Ether (Rare)") ||
+  !griffinLootStep.detail?.includes("100% for Ore and Peridot") ||
+  !griffinLootStep.detail.includes("12.5% for Hi-Potion") || !griffinLootStep.detail.includes("0.39% for Ether") ||
+  !griffinLootStep.detail.includes("source-reported") || !griffinLootStep.detail.includes("No encounter frequency is inferred") ||
+  !griffinWalkthroughSection?.sourceIds.includes("opatil-steal-list") || !griffinWalkthroughSection.sourceIds.includes("opatil-drop-list") ||
+  !trenoGriffinRecord || trenoGriffinRecord.steals.length !== 0 || trenoGriffinRecord.drops.length !== 0 ||
+  itemAcquisitionPaths.some((path) => path.enemyId === "enemy.griffin-treno-arena")
+) {
+  errors.push("Ordinary Griffin's four repeatable loot paths must link all nine modeled pools, exact slots, source-reported Opa-Til rates, and Fossil Roo guidance while excluding Treno's no-loot arena form.");
+}
 const lanarMarshPool = enemyEncounters.find((encounter) => encounter.id === "encounter.lanar-island.qus-marsh.anemone-opportunity");
 const blairsurpassMarshPool = enemyEncounters.find((encounter) => encounter.id === "encounter.blairsurpass.qus-marsh.anemone-opportunity");
 const anemoneRecord = enemyRecords.find((enemy) => enemy.id === "enemy.anemone");
@@ -7142,6 +7193,10 @@ const repeatableEnemyLootPaths = [
   { id: "item-path.disc-2.journey-to-outer-continent.outer-marsh-sahagin-ether-steal", itemId: "game-item.ether", enemyId: "enemy.sahagin", method: "steal", slot: "rare", chapterId: "disc-2.journey-to-outer-continent", encounterIds: ["encounter.qus-marsh.outer-continent-disc-ii-pool"] },
   { id: "item-path.disc-2.journey-to-outer-continent.outer-marsh-sahagin-phoenix-down-drop", itemId: "game-item.phoenix-down", enemyId: "enemy.sahagin", method: "drop", slot: "uncommon", chapterId: "disc-2.journey-to-outer-continent", encounterIds: ["encounter.qus-marsh.outer-continent-disc-ii-pool"] },
   { id: "item-path.disc-2.journey-to-outer-continent.outer-marsh-sahagin-ether-drop", itemId: "game-item.ether", enemyId: "enemy.sahagin", method: "drop", slot: "rare", chapterId: "disc-2.journey-to-outer-continent", encounterIds: ["encounter.qus-marsh.outer-continent-disc-ii-pool"] },
+  { id: "item-path.disc-2.journey-to-outer-continent.griffin-ore-common-steal", itemId: "game-item.ore", enemyId: "enemy.griffin", method: "steal", slot: "common", chapterId: "disc-2.journey-to-outer-continent", encounterIds: griffinLootEncounterIds },
+  { id: "item-path.disc-2.journey-to-outer-continent.griffin-peridot-drop", itemId: "game-item.peridot", enemyId: "enemy.griffin", method: "drop", slot: "always", chapterId: "disc-2.journey-to-outer-continent", encounterIds: griffinLootEncounterIds },
+  { id: "item-path.disc-2.journey-to-outer-continent.griffin-hi-potion-uncommon-drop", itemId: "game-item.hi-potion", enemyId: "enemy.griffin", method: "drop", slot: "uncommon", chapterId: "disc-2.journey-to-outer-continent", encounterIds: griffinLootEncounterIds },
+  { id: "item-path.disc-2.journey-to-outer-continent.griffin-ether-rare-drop", itemId: "game-item.ether", enemyId: "enemy.griffin", method: "drop", slot: "rare", chapterId: "disc-2.journey-to-outer-continent", encounterIds: griffinLootEncounterIds },
   { id: "item-path.disc-2.iifa-tree.zombie-magic-tag-common-steal", itemId: "game-item.magic-tag", enemyId: "enemy.zombie", method: "steal", slot: "common", chapterId: "disc-2.iifa-tree", encounterIds: zombieRepeatableLootEncounterIds },
   { id: "item-path.disc-2.iifa-tree.zombie-tent-uncommon-steal", itemId: "game-item.tent", enemyId: "enemy.zombie", method: "steal", slot: "uncommon", chapterId: "disc-2.iifa-tree", encounterIds: zombieRepeatableLootEncounterIds },
   { id: "item-path.disc-2.iifa-tree.zombie-ether-rare-steal", itemId: "game-item.ether", enemyId: "enemy.zombie", method: "steal", slot: "rare", chapterId: "disc-2.iifa-tree", encounterIds: zombieRepeatableLootEncounterIds },
