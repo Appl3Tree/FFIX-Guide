@@ -3432,8 +3432,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "iifa-tree-fixed-descent-battles",
             kind: "combat",
             text: "At the circular platform, choose to step onto it and let the scene carry the party down. The fixed sequence is three Zombies, followed after a story prompt to speak with Vivi by one Dracozombie.",
-            detail: "Use Life or Phoenix Down against undead enemies if you need to end a fight quickly. Dracozombie can inflict Zombie; Magic Tag cures it, and curatives harm a zombified character, so cure the status before relying on recovery items.",
-            objectiveIds: ["disc-2.iifa-tree.treasure-sweep"],
+            detail: "Optional: before defeating Dracozombie, attempt to Steal its Magic Tag, Hi-Potion, and Ether. On a normal KO, its Hi-Potion, Phoenix Down, and Ether drop slots are conditional. The fixed fight ends when defeated, but Dracozombie and these item types remain available in repeatable root encounters and Disc IV world-map pools. Use Life or Phoenix Down against undead enemies if you need to end a fight quickly. Dracozombie can inflict Zombie; Magic Tag cures it, and curatives harm a zombified character, so cure the status before relying on recovery items.",
+            objectiveIds: ["disc-2.iifa-tree.treasure-sweep", "disc-2.iifa-tree.dracozombie-fixed-loot"],
           },
           {
             id: "iifa-tree-elixir-brigandine",

@@ -6988,6 +6988,31 @@ const grandDragonLootEncounterIds = [
   "encounter.return-to-gaia.outer-continent-world-map",
   "encounter.return-to-gaia.forgotten-continent-world-map",
 ];
+const dracozombieRepeatableLootEncounterIds = [
+  "encounter.iifa-tree.tree-roots-pool",
+  "encounter.iifa-tree.inner-roots-pool",
+  "encounter.mist-continent-disc-4.gunitas-basin",
+  "encounter.mist-continent-disc-4.melda-plains",
+  "encounter.mist-continent-disc-4.nolrich-heights",
+  "encounter.mist-continent-disc-4.byan-heights",
+  "encounter.mist-continent-disc-4.lindblum-plateau",
+  "encounter.mist-continent-disc-4.eunorus-plains",
+  "encounter.mist-continent-disc-4.lachenta-wetlands",
+  "encounter.mist-continent-disc-4.king-ed-plains",
+  "encounter.mist-continent-disc-4.deadly-cape",
+  "encounter.mist-continent-disc-4.edgecry-coast",
+  "encounter.mist-continent-disc-4.togull-beach",
+  "encounter.mist-continent-disc-4.eleanor-coast",
+  "encounter.mist-continent-disc-4.daines-horse-basin",
+  "encounter.mist-continent-disc-4.bentini-heights",
+  "encounter.mist-continent-disc-4.bohden-heights",
+  "encounter.mist-continent-disc-4.zamo-basin",
+  "encounter.return-to-gaia.mist-continent-world-map",
+  "encounter.return-to-gaia.outer-continent-world-map",
+  "encounter.return-to-gaia.lost-continent-world-map",
+  "encounter.return-to-gaia.forgotten-continent-world-map",
+];
+const dracozombieFixedLootEncounterIds = ["encounter.iifa-tree.fixed-dracozombie"];
 const vepalGreenLootEncounterIds = ["encounter.return-to-gaia.lost-continent-world-map"];
 const vepalRedLootEncounterIds = ["encounter.mount-gulug.common-pool"];
 const repeatableEnemyLootPaths = [
@@ -7060,6 +7085,12 @@ const repeatableEnemyLootPaths = [
   { id: "item-path.disc-2.journey-to-treno.grand-dragon-phoenix-down-common-drop", itemId: "game-item.phoenix-down", enemyId: "enemy.grand-dragon", method: "drop", slot: "common", chapterId: "disc-2.journey-to-treno", encounterIds: grandDragonLootEncounterIds },
   { id: "item-path.disc-2.journey-to-treno.grand-dragon-ether-uncommon-drop", itemId: "game-item.ether", enemyId: "enemy.grand-dragon", method: "drop", slot: "uncommon", chapterId: "disc-2.journey-to-treno", encounterIds: grandDragonLootEncounterIds },
   { id: "item-path.disc-2.journey-to-treno.grand-dragon-ether-rare-drop", itemId: "game-item.ether", enemyId: "enemy.grand-dragon", method: "drop", slot: "rare", chapterId: "disc-2.journey-to-treno", encounterIds: grandDragonLootEncounterIds },
+  { id: "item-path.disc-2.iifa-tree.dracozombie-magic-tag-common-steal", itemId: "game-item.magic-tag", enemyId: "enemy.dracozombie", method: "steal", slot: "common", chapterId: "disc-2.iifa-tree", encounterIds: dracozombieRepeatableLootEncounterIds },
+  { id: "item-path.disc-2.iifa-tree.dracozombie-hi-potion-uncommon-steal", itemId: "game-item.hi-potion", enemyId: "enemy.dracozombie", method: "steal", slot: "uncommon", chapterId: "disc-2.iifa-tree", encounterIds: dracozombieRepeatableLootEncounterIds },
+  { id: "item-path.disc-2.iifa-tree.dracozombie-ether-rare-steal", itemId: "game-item.ether", enemyId: "enemy.dracozombie", method: "steal", slot: "rare", chapterId: "disc-2.iifa-tree", encounterIds: dracozombieRepeatableLootEncounterIds },
+  { id: "item-path.disc-2.iifa-tree.dracozombie-hi-potion-common-drop", itemId: "game-item.hi-potion", enemyId: "enemy.dracozombie", method: "drop", slot: "common", chapterId: "disc-2.iifa-tree", encounterIds: dracozombieRepeatableLootEncounterIds },
+  { id: "item-path.disc-2.iifa-tree.dracozombie-phoenix-down-uncommon-drop", itemId: "game-item.phoenix-down", enemyId: "enemy.dracozombie", method: "drop", slot: "uncommon", chapterId: "disc-2.iifa-tree", encounterIds: dracozombieRepeatableLootEncounterIds },
+  { id: "item-path.disc-2.iifa-tree.dracozombie-ether-rare-drop", itemId: "game-item.ether", enemyId: "enemy.dracozombie", method: "drop", slot: "rare", chapterId: "disc-2.iifa-tree", encounterIds: dracozombieRepeatableLootEncounterIds },
 ] as const;
 if (itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.garuda").length !== 7) {
   errors.push("Garuda's repeatable loot crosswalk must include exactly its seven item-bearing steal and drop slots.");
@@ -7088,6 +7119,35 @@ if (grandDragonLootPaths.length !== 6 || grandDragonLootPaths.some((path) =>
   !path.notes?.includes("without slot tiers") ||
   (path.method === "steal" ? !path.conditions?.includes("Before Grand Dragon is defeated") : !path.conditions?.includes("normal KO victory")))) {
   errors.push("Grand Dragon's repeatable loot crosswalk must link all six item-bearing slots to the modeled Popos Heights and Disc IV pools with source caveats and conditional loot instructions.");
+}
+const dracozombieLootPaths = itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.dracozombie");
+const dracozombieFixedLootPaths = dracozombieLootPaths.filter((path) => path.availability === "one-time-encounter");
+const dracozombieFixedEncounter = enemyEncounters.find((encounter) => encounter.id === "encounter.iifa-tree.fixed-dracozombie");
+const dracozombieRecord = enemyRecords.find((enemy) => enemy.id === "enemy.dracozombie");
+const dracozombieFixedExpected = [
+  { id: "item-path.disc-2.iifa-tree.dracozombie-magic-tag-fixed-steal", itemId: "game-item.magic-tag", method: "steal", slot: "common" },
+  { id: "item-path.disc-2.iifa-tree.dracozombie-hi-potion-fixed-steal", itemId: "game-item.hi-potion", method: "steal", slot: "uncommon" },
+  { id: "item-path.disc-2.iifa-tree.dracozombie-ether-fixed-steal", itemId: "game-item.ether", method: "steal", slot: "rare" },
+  { id: "item-path.disc-2.iifa-tree.dracozombie-hi-potion-fixed-drop", itemId: "game-item.hi-potion", method: "drop", slot: "common" },
+  { id: "item-path.disc-2.iifa-tree.dracozombie-phoenix-down-fixed-drop", itemId: "game-item.phoenix-down", method: "drop", slot: "uncommon" },
+  { id: "item-path.disc-2.iifa-tree.dracozombie-ether-fixed-drop", itemId: "game-item.ether", method: "drop", slot: "rare" },
+];
+if (dracozombieLootPaths.length !== 12 || dracozombieFixedLootPaths.length !== 6 ||
+  dracozombieFixedExpected.some((expected) => {
+    const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
+    const slots = expected.method === "steal" ? dracozombieRecord?.steals : dracozombieRecord?.drops;
+    const slot = slots?.find((entry) => entry.slot === expected.slot);
+    const encounterSourceIds = new Set([...(slot?.sourceIds ?? []), ...(dracozombieFixedEncounter?.sourceIds ?? []), "rpgclassics-bestiary-c-g"]);
+    return !path || !slot || path.itemId !== expected.itemId || slot.itemId !== expected.itemId ||
+      path.method !== expected.method || path.enemyLootSlot !== expected.slot || path.availability !== "one-time-encounter" ||
+      JSON.stringify(path.encounterIds) !== JSON.stringify(dracozombieFixedLootEncounterIds) ||
+      !path.walkthroughObjectiveIds?.includes("disc-2.iifa-tree.dracozombie-fixed-loot") ||
+      [...encounterSourceIds].some((sourceId) => !path.sourceIds.includes(sourceId)) ||
+      !path.notes?.includes("not a random formation") ||
+      (expected.method === "steal" ? !path.conditions?.includes("attempt to Steal") || !path.conditions.includes("can fail") :
+        !path.conditions?.includes("normal KO victory") || !path.conditions.includes("conditional"));
+  })) {
+  errors.push("Dracozombie's fixed descent loot paths must remain separate from repeatable encounters and preserve exact slots, one-time scope, recovery, objectives, and provenance.");
 }
 for (const expected of repeatableEnemyLootPaths) {
   const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);

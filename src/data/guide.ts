@@ -6218,6 +6218,15 @@ const objectiveRecords: GameObjective[] = [
     verification: "partial",
   },
   {
+    id: "disc-2.iifa-tree.dracozombie-fixed-loot",
+    title: "Optionally check the fixed Dracozombie's loot before defeating it",
+    category: "collection",
+    sourceIds: ["gamefaqs-iifa-tree-71891", "jegged-iifa-tree", "gamefaqs-enemy-list-71891", "rpgclassics-bestiary-c-g"],
+    chapterIds: ["disc-2.iifa-tree"],
+    profileIds: ["comprehensive", "custom", "perfect"],
+    verification: "partial",
+  },
+  {
     id: "disc-2.iifa-tree.carbuncle-ruby",
     title: "Equip the Iifa Tree Ruby to teach Eiko Carbuncle",
     category: "collection",
