@@ -6846,6 +6846,7 @@ const garudaLootEncounterIds = [
   "encounter.mist-continent-disc-4.popos-heights",
   "encounter.return-to-gaia.mist-continent-world-map",
 ];
+const landWormLootEncounterIds = ["encounter.return-to-gaia.outer-continent-world-map"];
 const repeatableEnemyLootPaths = [
   { id: "item-path.disc-2.outer-continent.cactuar-phoenix-down-common-steal", itemId: "game-item.phoenix-down", enemyId: "enemy.cactuar", method: "steal", slot: "common", chapterId: "disc-2.outer-continent", encounterIds: cactuarLootEncounterIds },
   { id: "item-path.disc-2.outer-continent.cactuar-tent-uncommon-steal", itemId: "game-item.tent", enemyId: "enemy.cactuar", method: "steal", slot: "uncommon", chapterId: "disc-2.outer-continent", encounterIds: cactuarLootEncounterIds },
@@ -6887,9 +6888,20 @@ const repeatableEnemyLootPaths = [
   { id: "item-path.disc-2.journey-to-treno.garuda-ore-common-drop", itemId: "game-item.ore", enemyId: "enemy.garuda", method: "drop", slot: "common", chapterId: "disc-2.journey-to-treno", encounterIds: garudaLootEncounterIds },
   { id: "item-path.disc-2.journey-to-treno.garuda-phoenix-down-uncommon-drop", itemId: "game-item.phoenix-down", enemyId: "enemy.garuda", method: "drop", slot: "uncommon", chapterId: "disc-2.journey-to-treno", encounterIds: garudaLootEncounterIds },
   { id: "item-path.disc-2.journey-to-treno.garuda-ether-rare-drop", itemId: "game-item.ether", enemyId: "enemy.garuda", method: "drop", slot: "rare", chapterId: "disc-2.journey-to-treno", encounterIds: garudaLootEncounterIds },
+  { id: "item-path.disc-4.return-to-gaia.land-worm-ore-common-steal", itemId: "game-item.ore", enemyId: "enemy.land-worm", method: "steal", slot: "common", chapterId: "disc-4.return-to-gaia", encounterIds: landWormLootEncounterIds },
+  { id: "item-path.disc-4.return-to-gaia.land-worm-hi-potion-uncommon-steal", itemId: "game-item.hi-potion", enemyId: "enemy.land-worm", method: "steal", slot: "uncommon", chapterId: "disc-4.return-to-gaia", encounterIds: landWormLootEncounterIds },
+  { id: "item-path.disc-4.return-to-gaia.land-worm-phoenix-pinion-rare-steal", itemId: "game-item.phoenix-pinion", enemyId: "enemy.land-worm", method: "steal", slot: "rare", chapterId: "disc-4.return-to-gaia", encounterIds: landWormLootEncounterIds },
+  { id: "item-path.disc-4.return-to-gaia.land-worm-ore-always-drop", itemId: "game-item.ore", enemyId: "enemy.land-worm", method: "drop", slot: "always", chapterId: "disc-4.return-to-gaia", encounterIds: landWormLootEncounterIds },
+  { id: "item-path.disc-4.return-to-gaia.land-worm-hi-potion-common-drop", itemId: "game-item.hi-potion", enemyId: "enemy.land-worm", method: "drop", slot: "common", chapterId: "disc-4.return-to-gaia", encounterIds: landWormLootEncounterIds },
+  { id: "item-path.disc-4.return-to-gaia.land-worm-phoenix-down-uncommon-drop", itemId: "game-item.phoenix-down", enemyId: "enemy.land-worm", method: "drop", slot: "uncommon", chapterId: "disc-4.return-to-gaia", encounterIds: landWormLootEncounterIds },
+  { id: "item-path.disc-4.return-to-gaia.land-worm-ether-rare-drop", itemId: "game-item.ether", enemyId: "enemy.land-worm", method: "drop", slot: "rare", chapterId: "disc-4.return-to-gaia", encounterIds: landWormLootEncounterIds },
 ] as const;
 if (itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.garuda").length !== 7) {
   errors.push("Garuda's repeatable loot crosswalk must include exactly its seven item-bearing steal and drop slots.");
+}
+const landWormLootPaths = itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.land-worm");
+if (landWormLootPaths.length !== 7 || landWormLootPaths.some((path) => !path.sourceIds.includes("rpgclassics-kraken-bestiary"))) {
+  errors.push("Land Worm's repeatable loot crosswalk must include exactly its seven item-bearing slots and RPGClassics provenance.");
 }
 for (const expected of repeatableEnemyLootPaths) {
   const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);

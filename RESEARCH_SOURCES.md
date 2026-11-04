@@ -8,6 +8,10 @@ The project records the claim, source, relevant section, version/platform, acces
 
 The implementation remains incomplete. All 44 chapters are partially authored and source-linked through Necron and the ending on Disc IV. The 540-source register and walkthrough do not establish that the game's content has been comprehensively researched.
 
+## Land Worm repeatable loot crosswalk (2026-11-04)
+
+The [GameFAQs Enemy List](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/enemy-list) lists Common Ore, Uncommon Hi-Potion, and Rare Phoenix Pinion steals, plus Always Ore, Common Hi-Potion, Uncommon Phoenix Down, and Rare Ether drops. It includes Land Worm in a broad Disc IV Outer Continent roster; [RPGClassics' H–M Bestiary](https://shrines.rpgclassics.com/psx/ffix/bestiary3.shtml) independently lists Landworm's same item identities and names Kiera Desert. Added seven paths to the modeled broad roster. GameFAQs' table identifies the Always slot and conditional tiers but no Land Worm-specific success rates; exact tiles, formations, and current-release behavior remain unverified.
+
 ## Garuda repeatable loot crosswalk (2026-11-04)
 
 The [GameFAQs Enemy List](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/enemy-list) and [RPGClassics Bestiary C–G](https://shrines.rpgclassics.com/psx/ffix/bestiary2.shtml) list the same Garuda item-bearing slots: Ore, Hi-Potion, Ether, and Phoenix Pinion steals; Ore, Phoenix Down, and Ether drops. The older [GameFAQs Monster List](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/20490) supplies the Popos Heights terrain groups across Disc I/II, III, and IV; the Enemy List also includes Garuda in its broad Disc IV Mist Continent roster. RPGClassics lists Esto Gaza and Oeilvert instead of Popos Heights, so locations remain source-disputed. Added seven paths linked to four modeled encounter groups and updated Phoenix Pinion's ability chapter index. No Garuda-specific rates or exact Disc IV formations are inferred; Friendly Garuda is a separate non-hostile creature, and modern-release behavior remains unverified.

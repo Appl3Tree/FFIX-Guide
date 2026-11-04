@@ -6400,6 +6400,40 @@ const garudaRepeatableLootPaths: ItemAcquisitionPath[] = garudaRepeatableLootSlo
     garudaLootEncounterIds,
   ),
 }));
+const landWormLootEncounterIds = ["encounter.return-to-gaia.outer-continent-world-map"];
+const landWormRepeatableLootSlots = [
+  { method: "steal", slot: "common", itemId: "game-item.ore", itemName: "Ore" },
+  { method: "steal", slot: "uncommon", itemId: "game-item.hi-potion", itemName: "Hi-Potion" },
+  { method: "steal", slot: "rare", itemId: "game-item.phoenix-pinion", itemName: "Phoenix Pinion" },
+  { method: "drop", slot: "always", itemId: "game-item.ore", itemName: "Ore" },
+  { method: "drop", slot: "common", itemId: "game-item.hi-potion", itemName: "Hi-Potion" },
+  { method: "drop", slot: "uncommon", itemId: "game-item.phoenix-down", itemName: "Phoenix Down" },
+  { method: "drop", slot: "rare", itemId: "game-item.ether", itemName: "Ether" },
+] as const;
+const landWormRepeatableLootPaths: ItemAcquisitionPath[] = landWormRepeatableLootSlots.map((entry) => ({
+  id: `item-path.disc-4.return-to-gaia.land-worm-${entry.itemId.replace("game-item.", "")}-${entry.slot}-${entry.method}`,
+  itemId: entry.itemId,
+  chapterId: "disc-4.return-to-gaia",
+  method: entry.method,
+  quantity: 1,
+  availability: "repeatable" as const,
+  conditions: entry.method === "steal"
+    ? `Before defeating Land Worm, Steal one ${entry.itemName} from its ${entry.slot} slot in an Outer Continent Disc IV encounter; each attempt can fail, and no Land Worm-specific rate is inferred.`
+    : entry.slot === "always"
+      ? "After a normal KO victory, Land Worm's Always drop guarantees one Ore."
+      : `After a normal KO victory, Land Worm's ${entry.slot} drop slot can award one ${entry.itemName}; this is conditional, and no Land Worm-specific rate is inferred.`,
+  notes: "GameFAQs supplies a broad Disc IV Outer Continent roster, while RPGClassics lists Kiera Desert. This path preserves those source scopes without assigning an exact tile or formation; the Land Worm/Landworm spelling difference remains recorded in the bestiary profile.",
+  enemyId: "enemy.land-worm",
+  enemyLootSlot: entry.slot,
+  encounterIds: landWormLootEncounterIds,
+  sourceIds: repeatableEnemyLootPathSources(
+    ["rpgclassics-kraken-bestiary"],
+    "enemy.land-worm",
+    entry.method,
+    entry.slot,
+    landWormLootEncounterIds,
+  ),
+}));
 
 const daliUndergroundLootSlots = [
   {
@@ -8307,6 +8341,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...jabberwockRepeatableLootPaths,
   ...armstrongRepeatableLootPaths,
   ...garudaRepeatableLootPaths,
+  ...landWormRepeatableLootPaths,
   ...daliUndergroundRegularLootPaths,
   ...lindblumKingdomLootPaths,
   ...condePetieFieldLootPaths,
