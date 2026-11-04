@@ -944,6 +944,12 @@ if (activeTimeEvents.filter((event) => event.triggerMode === "automatic").length
 }
 const cardTournamentAteSourceIds = ["gamefaqs-card-tournament-71891", "jegged-treno-tournament", "gamerguides-treno-tournament"];
 const confirmedPlayerSelectedAteChecks = [
+  { objectiveId: "ate.bmv-everyday-life", sourceIds: ["gamefaqs-magdalene-forest-71891", "jegged-black-mage-village", "gamerguides-movie-critic-guide"] },
+  { objectiveId: "ate.bmv-life-on-the-run", sourceIds: ["gamefaqs-magdalene-forest-71891", "jegged-black-mage-village", "gamerguides-movie-critic-guide"] },
+  { objectiveId: "ate.bmv-gourmands-nose", sourceIds: ["gamefaqs-magdalene-forest-71891", "jegged-black-mage-village", "gamerguides-movie-critic-guide"] },
+  { objectiveId: "ate.bmv-different-language", sourceIds: ["gamefaqs-magdalene-forest-71891", "jegged-black-mage-village", "gamerguides-movie-critic-guide"] },
+  { objectiveId: "ate.bmv-visitor-not-invader", sourceIds: ["gamefaqs-magdalene-forest-71891", "jegged-black-mage-village", "gamerguides-movie-critic-guide"] },
+  { objectiveId: "ate.bmv-life-cycle", sourceIds: ["gamefaqs-magdalene-forest-71891", "jegged-black-mage-village", "gamerguides-movie-critic-guide"] },
   { objectiveId: "ate.conde-petie-vivi-and-couple", sourceIds: ["gamefaqs-outer-continent-71891", "jegged-conde-petie", "gamerguides-movie-critic-guide"] },
   { objectiveId: "ate.conde-petie-quina-accused", sourceIds: ["gamefaqs-outer-continent-71891", "jegged-conde-petie", "gamerguides-movie-critic-guide"] },
   { objectiveId: "ate.conde-petie-quina-cant-communicate", sourceIds: ["gamefaqs-outer-continent-71891", "jegged-conde-petie", "gamerguides-movie-critic-guide"] },
@@ -998,7 +1004,7 @@ for (const expected of confirmedPlayerSelectedAteChecks) {
   }
 }
 if (activeTimeEvents.filter((event) => event.triggerMode === "player-selected").length !== confirmedPlayerSelectedAteChecks.length) {
-  errors.push("Only the forty-six source-confirmed player-selected ATEs may be marked player-selected until more events are verified.");
+  errors.push("Only the fifty-two source-confirmed player-selected ATEs may be marked player-selected until more events are verified.");
 }
 const trenoUnexpectedVisitorEvent = activeTimeEvents.find((event) => event.objectiveId === "ate.treno-unexpected-visitor");
 if (trenoUnexpectedVisitorEvent?.triggerMode !== "unverified" || !trenoUnexpectedVisitorEvent.note?.includes("automatically on approaching the Auction House") || !trenoUnexpectedVisitorEvent.note?.includes("no accessed guide identifies that source")) {
