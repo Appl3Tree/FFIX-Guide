@@ -7087,12 +7087,22 @@ const whaleZombieLootEncounterIds = giganOctopusLootEncounterIds.filter((id) => 
 const vepalGreenLootEncounterIds = ["encounter.return-to-gaia.lost-continent-world-map"];
 const vepalRedLootEncounterIds = ["encounter.mount-gulug.common-pool"];
 const seekerBatLootEncounterIds = ["encounter.pinnacle-rocks.random-pool", "encounter.fossil-roo.random-pool"];
+const gimmeCatLootEncounterIds = [
+  "encounter.on-the-high-seas.gimme-cat-island-grass",
+  "encounter.return-to-gaia.forgotten-continent-world-map",
+  "encounter.return-to-gaia.sacrobless-gimme-cat",
+];
 const repeatableEnemyLootPaths = [
   { id: "item-path.disc-2.pinnacle-rocks.seeker-bat-eye-drops-common-steal", itemId: "game-item.eye-drops", enemyId: "enemy.seeker-bat", method: "steal", slot: "common", chapterId: "disc-2.pinnacle-rocks", encounterIds: seekerBatLootEncounterIds },
   { id: "item-path.disc-2.pinnacle-rocks.seeker-bat-tent-uncommon-steal", itemId: "game-item.tent", enemyId: "enemy.seeker-bat", method: "steal", slot: "uncommon", chapterId: "disc-2.pinnacle-rocks", encounterIds: seekerBatLootEncounterIds },
   { id: "item-path.disc-2.pinnacle-rocks.seeker-bat-echo-screen-common-drop", itemId: "game-item.echo-screen", enemyId: "enemy.seeker-bat", method: "drop", slot: "common", chapterId: "disc-2.pinnacle-rocks", encounterIds: seekerBatLootEncounterIds },
   { id: "item-path.disc-2.pinnacle-rocks.seeker-bat-hi-potion-uncommon-drop", itemId: "game-item.hi-potion", enemyId: "enemy.seeker-bat", method: "drop", slot: "uncommon", chapterId: "disc-2.pinnacle-rocks", encounterIds: seekerBatLootEncounterIds },
   { id: "item-path.disc-2.pinnacle-rocks.seeker-bat-ether-rare-drop", itemId: "game-item.ether", enemyId: "enemy.seeker-bat", method: "drop", slot: "rare", chapterId: "disc-2.pinnacle-rocks", encounterIds: seekerBatLootEncounterIds },
+  { id: "item-path.disc-3.on-the-high-seas.gimme-cat-echo-screen-common-steal", itemId: "game-item.echo-screen", enemyId: "enemy.gimme-cat", method: "steal", slot: "common", chapterId: "disc-3.on-the-high-seas", encounterIds: gimmeCatLootEncounterIds },
+  { id: "item-path.disc-3.on-the-high-seas.gimme-cat-tent-uncommon-steal", itemId: "game-item.tent", enemyId: "enemy.gimme-cat", method: "steal", slot: "uncommon", chapterId: "disc-3.on-the-high-seas", encounterIds: gimmeCatLootEncounterIds },
+  { id: "item-path.disc-3.on-the-high-seas.gimme-cat-ether-rare-steal", itemId: "game-item.ether", enemyId: "enemy.gimme-cat", method: "steal", slot: "rare", chapterId: "disc-3.on-the-high-seas", encounterIds: gimmeCatLootEncounterIds },
+  { id: "item-path.disc-3.on-the-high-seas.gimme-cat-phoenix-down-uncommon-drop", itemId: "game-item.phoenix-down", enemyId: "enemy.gimme-cat", method: "drop", slot: "uncommon", chapterId: "disc-3.on-the-high-seas", encounterIds: gimmeCatLootEncounterIds },
+  { id: "item-path.disc-3.on-the-high-seas.gimme-cat-ether-rare-drop", itemId: "game-item.ether", enemyId: "enemy.gimme-cat", method: "drop", slot: "rare", chapterId: "disc-3.on-the-high-seas", encounterIds: gimmeCatLootEncounterIds },
   { id: "item-path.disc-2.outer-continent.cactuar-phoenix-down-common-steal", itemId: "game-item.phoenix-down", enemyId: "enemy.cactuar", method: "steal", slot: "common", chapterId: "disc-2.outer-continent", encounterIds: cactuarLootEncounterIds },
   { id: "item-path.disc-2.outer-continent.cactuar-tent-uncommon-steal", itemId: "game-item.tent", enemyId: "enemy.cactuar", method: "steal", slot: "uncommon", chapterId: "disc-2.outer-continent", encounterIds: cactuarLootEncounterIds },
   { id: "item-path.disc-2.outer-continent.cactuar-ether-rare-steal", itemId: "game-item.ether", enemyId: "enemy.cactuar", method: "steal", slot: "rare", chapterId: "disc-2.outer-continent", encounterIds: cactuarLootEncounterIds },
@@ -10531,6 +10541,7 @@ const disc4GimmeCatPool = enemyEncounters.find((encounter) => encounter.id === "
 const gimmeCat = enemyRecords.find((enemy) => enemy.id === "enemy.gimme-cat");
 const highSeasLanarSection = highSeasWalkthrough?.sections.find((section) => section.id === "high-seas-lanar-island");
 const highSeasGimmeCatStep = highSeasLanarSection?.steps.find((step) => step.id === "high-seas-lanar-blue-magic");
+const highSeasGimmeCatLootStep = highSeasLanarSection?.steps.find((step) => step.id === "high-seas-lanar-gimme-cat-loot");
 const disc4GimmeCatStep = returnToGaiaWorldMap?.steps.find((step) => step.id === "gaia-return-island-enemy-check");
 const disc4GimmeCatObjective = objectivesById.get("disc-4.return-to-gaia.island-blue-magic");
 if (
@@ -10578,15 +10589,47 @@ if (
   || !highSeasGimmeCatStep.objectiveIds?.includes("disc-3.on-the-high-seas.blue-magic")
   || !highSeasLanarSection?.sourceIds.includes("gamefaqs-enemy-list-71891")
   || !highSeasLanarSection?.sourceIds.includes("rpgclassics-bestiary-c-g")
+  || !highSeasLanarSection?.sourceIds.includes("opatil-steal-list")
+  || !highSeasLanarSection?.sourceIds.includes("opatil-drop-list")
+  || !highSeasGimmeCatLootStep?.text.includes("steal Echo Screen, Tent, and Ether")
+  || !highSeasGimmeCatLootStep.text.includes("Phoenix Down or Ether")
+  || !highSeasGimmeCatLootStep.detail.includes("marks drops N/A")
   || !disc4GimmeCatStep?.text.includes("Gimme Cat")
   || !disc4GimmeCatStep.detail.toLowerCase().includes("keep your diamond")
   || !disc4GimmeCatStep.detail.includes("Auto-Life")
+  || !disc4GimmeCatStep.detail.includes("same Gimme Cat loot paths remain available")
   || !disc4GimmeCatStep.objectiveIds?.includes("disc-4.return-to-gaia.island-blue-magic")
+  || !returnToGaiaWorldMap?.sourceIds.includes("opatil-steal-list")
+  || !returnToGaiaWorldMap?.sourceIds.includes("opatil-drop-list")
   || !disc4GimmeCatObjective?.title.includes("Quina Blue Magic")
   || !disc4GimmeCatObjective?.chapterIds?.includes("disc-4.return-to-gaia")
   || !disc4GimmeCatObjective.sourceIds.includes("rpgclassics-bestiary-c-g")
 ) {
   errors.push("Gimme Cat's Disc III and Disc IV opportunities must link the ordinary enemy profile, sourced Auto-Life and Diamond guidance, walkthrough objectives, and location limitations without implying a Friendly Creature exchange.");
+}
+const gimmeCatLootPathIds = [
+  "item-path.disc-3.on-the-high-seas.gimme-cat-echo-screen-common-steal",
+  "item-path.disc-3.on-the-high-seas.gimme-cat-tent-uncommon-steal",
+  "item-path.disc-3.on-the-high-seas.gimme-cat-ether-rare-steal",
+  "item-path.disc-3.on-the-high-seas.gimme-cat-phoenix-down-uncommon-drop",
+  "item-path.disc-3.on-the-high-seas.gimme-cat-ether-rare-drop",
+];
+const gimmeCatLootPaths = itemAcquisitionPaths.filter((path) => gimmeCatLootPathIds.includes(path.id));
+const gimmeCatLootRequiredSources = [
+  "gamefaqs-enemy-list-71891",
+  "gamefaqs-on-the-high-seas-71891",
+  "rpgclassics-bestiary-c-g",
+  "opatil-steal-list",
+  "opatil-drop-list",
+];
+if (gimmeCatLootPaths.length !== gimmeCatLootPathIds.length ||
+  gimmeCatLootPaths.some((path) => gimmeCatLootRequiredSources.some((sourceId) => !path.sourceIds.includes(sourceId))) ||
+  gimmeCatLootPaths.some((path) => gimmeCatLootEncounterIds.some((encounterId) => !path.encounterIds.includes(encounterId))) ||
+  !gimmeCat?.sourceIds.includes("opatil-steal-list") || !gimmeCat.sourceIds.includes("opatil-drop-list") ||
+  !gimmeCat?.notes.some((note) => note.includes("marks Gimme Cat's drops N/A") && note.includes("GameFAQs and Opa-Til list Phoenix Down and Ether as drops")) ||
+  gimmeCat.drops.some((slot) => slot.itemId && slot.sourceIds.includes("rpgclassics-bestiary-c-g")) ||
+  gimmeCatLootPaths.some((path) => !path.notes.includes("RPGClassics marks Gimme Cat's drop table N/A"))) {
+  errors.push("Gimme Cat's five loot paths must preserve all three encounter scopes and the RPGClassics N/A versus GameFAQs/Opa-Til drop-table conflict.");
 }
 const desertPalacePool = enemyEncounters.find((encounter) => encounter.id === "encounter.desert-palace.random-pool");
 const desertPalaceBossEncounter = enemyEncounters.find((encounter) => encounter.id === "encounter.desert-palace.valia-pira");

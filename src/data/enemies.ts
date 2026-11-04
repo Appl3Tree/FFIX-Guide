@@ -292,7 +292,7 @@ const lindblumLowlandSources = [enemyListSourceId, "cavesofnarshe-enemies", "cav
 const qusMarshSources = [enemyListSourceId, "cavesofnarshe-enemies", "cavesofnarshe-lindblum-walkthrough", "gamefaqs-exploring-lindblum-71891", "elitegrindlab-qus-marsh", "gamefaqs-abilities-71891"];
 const outerContinentMarshSources = [enemyListSourceId, "gamefaqs-journey-to-outer-continent-71891", "gamefaqs-outer-continent-71891", "elitegrindlab-qus-marsh", "flactem-disc-2-fossil-roo-outer-continent", "gamefaqs-abilities-71891"];
 const lanarMarshSources = [enemyListSourceId, "gamefaqs-item-locations-54996", "gamefaqs-on-the-high-seas-71891", "jegged-blue-narciss", "gamerguides-side-questing-2", "elitegrindlab-qus-marsh", "gamefaqs-abilities-71891"];
-const gimmeCatSources = [enemyListSourceId, "gamefaqs-on-the-high-seas-71891", "rpgclassics-bestiary-c-g", "gamefaqs-abilities-71891"];
+const gimmeCatSources = [enemyListSourceId, "gamefaqs-on-the-high-seas-71891", "rpgclassics-bestiary-c-g", "gamefaqs-abilities-71891", "opatil-steal-list", "opatil-drop-list"];
 const blairsurpassMarshSources = [enemyListSourceId, "gamefaqs-item-locations-54996", "gamefaqs-forgotten-continent-71891", "gamefaqs-qus-marsh-60521", "gamefaqs-frog-catching-71891", "gamefaqs-abilities-71891", "rpgclassics-disc-3-walkthrough"];
 const anemoneMarshSources = [...new Set([...lanarMarshSources, ...blairsurpassMarshSources])];
 const qualeSources = ["gamefaqs-frog-catching-71891", "elitegrindlab-qus-marsh", "rpgclassics-bestiary-n-s"];
@@ -7846,16 +7846,16 @@ const gimmeCatEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.on-the-high-seas.gimme-cat-island-grass", "encounter.return-to-gaia.sacrobless-gimme-cat"],
     stats: enemyStats([["level", 36], ["HP", 4683], ["MP", 1240], ["EXP", 4], ["AP", 3], ["Gil", 5000]]),
     steals: [
-      enemyLoot("common", "game-item.echo-screen"),
-      enemyLoot("uncommon", "game-item.tent"),
+      sourcedLoot("common", "game-item.echo-screen", [enemyListSourceId, "rpgclassics-bestiary-c-g", "opatil-steal-list"]),
+      sourcedLoot("uncommon", "game-item.tent", [enemyListSourceId, "rpgclassics-bestiary-c-g", "opatil-steal-list"]),
       enemyLoot("semi-rare", null, "Nothing"),
-      enemyLoot("rare", "game-item.ether"),
+      sourcedLoot("rare", "game-item.ether", [enemyListSourceId, "rpgclassics-bestiary-c-g", "opatil-steal-list"]),
     ],
     drops: [
       enemyLoot("always", null, "Nothing"),
       enemyLoot("common", null, "Nothing"),
-      enemyLoot("uncommon", "game-item.phoenix-down"),
-      enemyLoot("rare", "game-item.ether"),
+      sourcedLoot("uncommon", "game-item.phoenix-down", [enemyListSourceId, "opatil-drop-list"]),
+      sourcedLoot("rare", "game-item.ether", [enemyListSourceId, "opatil-drop-list"]),
     ],
     facts: [
       enemyFact("type", "None"),
@@ -7873,6 +7873,7 @@ const gimmeCatEnemyRecords: EnemyRecord[] = [
     routeObjectiveIds: [lostContinentBlueMagicObjectiveId],
     notes: [
       "GameFAQs lists the enemy under Daguerreo-area enemies; its Disc III route reports grass near Lanar Island/Salvage Archipelago, and RPGClassics lists Sacrobless Island. These broad location descriptions do not identify an exact encounter tile or complete local roster.",
+      "GameFAQs and Opa-Til list Phoenix Down and Ether as drops. RPGClassics lists the three steal item identities but marks Gimme Cat's drops N/A; the drop-table conflict remains explicit.",
       "GameFAQs also lists the Gimme Cat card. The Diamond request does not make this a Friendly Creature; the normal Friendly Creature records remain separate.",
     ],
   }, lanarMarshChapterId, gimmeCatSources),

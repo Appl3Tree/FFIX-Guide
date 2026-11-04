@@ -4395,7 +4395,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "high-seas-lanar-island",
         title: "Lanar Island — Qu's Marsh and the third frog pond",
         summary: "This southwestern island has a Qu's Marsh with a new frog pond and nearby encounters for Quina.",
-        sourceIds: ["gamefaqs-on-the-high-seas-71891", "jegged-blue-narciss", "gamerguides-side-questing-2", "gamefaqs-frog-catching-71891", "gamefaqs-enemy-list-71891", "rpgclassics-bestiary-c-g"],
+        sourceIds: ["gamefaqs-on-the-high-seas-71891", "jegged-blue-narciss", "gamerguides-side-questing-2", "gamefaqs-frog-catching-71891", "gamefaqs-enemy-list-71891", "rpgclassics-bestiary-c-g", "opatil-steal-list", "opatil-drop-list"],
         steps: [
           {
             id: "high-seas-lanar-frog-pond",
@@ -4410,6 +4410,12 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             text: "Use Quina's Eat command to learn any missing skills from this region: Earth Shake from Adamantoise in the marshland outside the pond, Bad Breath from Anemone inside Qu's Marsh, and Auto-Life from Gimme Cat in the nearby southwestern grasslands. Keep your Diamond; Gimme Cat is a hostile enemy, not a Friendly Creature exchange.",
             detail: "Gimme Cat is reported around Lanar Island and the Salvage Archipelago; it is in the grass rather than the marsh. Avoid attacking until it shifts into its attack stance because an early attack may draw a Comet counter. It absorbs all elements, so use non-elemental damage. No fixed Eat threshold is established.",
             objectiveIds: ["disc-3.on-the-high-seas.blue-magic"],
+          },
+          {
+            id: "high-seas-lanar-gimme-cat-loot",
+            kind: "optional",
+            text: "If you want Gimme Cat's item loot, refuse its Diamond request, steal Echo Screen, Tent, and Ether, then defeat it for a chance at Phoenix Down or Ether.",
+            detail: "GameFAQs assigns Common Echo Screen, Uncommon Tent, and Rare Ether steals, plus Uncommon Phoenix Down and Rare Ether drops. Opa-Til reports 100%, 25%, and 0.39% for the steals and 12.5% Phoenix Down and 0.39% Ether drops; these are source-reported rates, not release-verified measurements. RPGClassics lists the three steal identities but marks drops N/A, so the drop disagreement remains open. The same paths are linked to the Forgotten Continent pool and Sacrobless Island opportunity; no exact tiles or encounter frequency are established.",
           },
         ],
       },
@@ -6437,7 +6443,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "gaia-return-world-map-sidequests",
         title: "World map and Chocobo checks",
         summary: "Use the reopened map to finish late Chocobo rewards and the last Frog Catching milestone. Keep the breeding population intact while progressing toward 99 frogs. Track the 21 Chocobo beaches individually after the quest activates.",
-        sourceIds: ["gamefaqs-return-to-gaia-71891", "gamefaqs-frog-catching-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-monster-list-20490", "gamefaqs-friendly-creatures-71891", "jegged-chocographs", "jegged-chocobo-beaches", "jegged-chocobo-dive-spots", "jegged-chocobo-mountain-cracks", "gameclue-chocobo-beaches", "jegged-friendly-monsters", "gamefaqs-enemy-list-71891", "rpgclassics-bestiary-a-c", "rpgclassics-bestiary-c-g", "rpgclassics-kraken-bestiary", "rpgclassics-bestiary-t-z"],
+        sourceIds: ["gamefaqs-return-to-gaia-71891", "gamefaqs-frog-catching-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-monster-list-20490", "gamefaqs-friendly-creatures-71891", "jegged-chocographs", "jegged-chocobo-beaches", "jegged-chocobo-dive-spots", "jegged-chocobo-mountain-cracks", "gameclue-chocobo-beaches", "jegged-friendly-monsters", "gamefaqs-enemy-list-71891", "rpgclassics-bestiary-a-c", "rpgclassics-bestiary-c-g", "rpgclassics-kraken-bestiary", "rpgclassics-bestiary-t-z", "opatil-steal-list", "opatil-drop-list"],
         steps: [
           {
             id: "gaia-return-dive-spot-five",
@@ -6478,7 +6484,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "gaia-return-island-enemy-check",
             kind: "optional",
             text: "If bestiary completion or Quina's remaining Blue Magic is part of your goal, check the Disc IV enemy rosters for the Mist, Outer, Lost, and Forgotten Continents, then revisit Sacrobless Island for Gimme Cat if needed.",
-            detail: "GameFAQs lists a separate enemy roster for each continent on Disc IV and says most entries return to their earlier areas; Mistodon [B] is the new Disc IV form. The lists name continent membership, not exact tiles, formations, or rates. RPGClassics independently supplies broad Disc IV locations for several entries. Quina's source-listed teachers in these rosters include Pumpkin Head, Mighty Guard, LV3 Def-less, LV5 Death, Roulette, Matra Magic, Aqua Breath, and Angel's Snack; the separate Sacrobless Gimme Cat teaches Auto-Life. Weaken an enemy before using Eat, keep your Diamond for that optional encounter, and treat the Sacrobless listing as a location opportunity rather than the full Forgotten Continent roster.",
+            detail: "GameFAQs lists a separate enemy roster for each continent on Disc IV and says most entries return to their earlier areas; Mistodon [B] is the new Disc IV form. The lists name continent membership, not exact tiles, formations, or rates. RPGClassics independently supplies broad Disc IV locations for several entries. Quina's source-listed teachers in these rosters include Pumpkin Head, Mighty Guard, LV3 Def-less, LV5 Death, Roulette, Matra Magic, Aqua Breath, and Angel's Snack; the separate Sacrobless Gimme Cat teaches Auto-Life. Weaken an enemy before using Eat, keep your Diamond for that optional encounter, and treat the Sacrobless listing as a location opportunity rather than the full Forgotten Continent roster. The same Gimme Cat loot paths remain available here if needed; the published rates are source-reported and exact encounter frequency is unknown.",
             objectiveIds: ["disc-4.return-to-gaia.island-blue-magic"],
           },
           {

@@ -459,6 +459,49 @@ const seekerBatRepeatableLootPaths: ItemAcquisitionPath[] = seekerBatRepeatableL
     seekerBatLootEncounterIds,
   ),
 }));
+const gimmeCatLootEncounterIds = [
+  "encounter.on-the-high-seas.gimme-cat-island-grass",
+  "encounter.return-to-gaia.forgotten-continent-world-map",
+  "encounter.return-to-gaia.sacrobless-gimme-cat",
+];
+const gimmeCatLootSources = [
+  "gamefaqs-enemy-list-71891",
+  "gamefaqs-on-the-high-seas-71891",
+  "rpgclassics-bestiary-c-g",
+  "opatil-steal-list",
+  "opatil-drop-list",
+];
+const gimmeCatRepeatableLootSlots = [
+  { method: "steal", slot: "common", itemId: "game-item.echo-screen", itemName: "Echo Screen", reportedRate: "100%", suffix: "echo-screen-common-steal" },
+  { method: "steal", slot: "uncommon", itemId: "game-item.tent", itemName: "Tent", reportedRate: "25%", suffix: "tent-uncommon-steal" },
+  { method: "steal", slot: "rare", itemId: "game-item.ether", itemName: "Ether", reportedRate: "0.39%", suffix: "ether-rare-steal" },
+  { method: "drop", slot: "uncommon", itemId: "game-item.phoenix-down", itemName: "Phoenix Down", reportedRate: "12.5%", suffix: "phoenix-down-uncommon-drop" },
+  { method: "drop", slot: "rare", itemId: "game-item.ether", itemName: "Ether", reportedRate: "0.39%", suffix: "ether-rare-drop" },
+] as const;
+const gimmeCatRepeatableLootPaths: ItemAcquisitionPath[] = gimmeCatRepeatableLootSlots.map((entry) => ({
+  id: `item-path.disc-3.on-the-high-seas.gimme-cat-${entry.suffix}`,
+  itemId: entry.itemId,
+  chapterId: "disc-3.on-the-high-seas",
+  method: entry.method,
+  quantity: 1,
+  availability: "repeatable" as const,
+  conditions: entry.method === "steal"
+    ? `When Gimme Cat appears in Lanar Island grasslands, the Forgotten Continent pool, or the Sacrobless Island/Daguerreo area, refuse its Diamond request and start the battle; attempt to Steal one ${entry.itemName} from its ${entry.slot} slot.`
+    : `When Gimme Cat appears in Lanar Island grasslands, the Forgotten Continent pool, or the Sacrobless Island/Daguerreo area, refuse its Diamond request and start the battle; after a normal KO victory its ${entry.slot} drop slot can award one ${entry.itemName}.`,
+  notes: entry.method === "steal"
+    ? `GameFAQs supplies the slot tier; RPGClassics lists the same steal item without tiers. Opa-Til reports this steal at ${entry.reportedRate}; that rate is source-reported and not release-verified. RPGClassics marks Gimme Cat's drop table N/A, while GameFAQs and Opa-Til list two drops; the disagreement is preserved on the profile and drop paths. No exact encounter tile or encounter frequency is inferred.`
+    : `GameFAQs supplies the ${entry.slot} drop slot, and Opa-Til reports ${entry.reportedRate}; that rate is source-reported and not release-verified. RPGClassics marks Gimme Cat's drop table N/A, in conflict with GameFAQs and Opa-Til. The catalog retains both readings; no exact encounter tile or encounter frequency is inferred.`,
+  enemyId: "enemy.gimme-cat",
+  enemyLootSlot: entry.slot,
+  encounterIds: gimmeCatLootEncounterIds,
+  sourceIds: repeatableEnemyLootPathSourcesWithProfile(
+    gimmeCatLootSources,
+    "enemy.gimme-cat",
+    entry.method,
+    entry.slot,
+    gimmeCatLootEncounterIds,
+  ),
+}));
 const ipsensCastleLootProfiles = [
   {
     enemyId: "enemy.agares",
@@ -8868,6 +8911,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...gunitasBasinRegularLootPaths,
   ...crawlerRepeatableLootPaths,
   ...seekerBatRepeatableLootPaths,
+  ...gimmeCatRepeatableLootPaths,
   ...ipsensCastleRepeatableLootPaths,
   ...mountGulugRepeatableLootPaths,
   ...cactuarRepeatableLootPaths,
