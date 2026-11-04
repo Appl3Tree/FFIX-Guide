@@ -4314,6 +4314,13 @@ const opatilCondePetieShopItemIds = new Set([
   "game-item.oak-staff", "game-item.mythril-fork", "game-item.mythril-armlet", "game-item.magic-armlet",
   "game-item.lamias-tiara", "game-item.adaman-vest",
 ]);
+const game8SummitStationShopItemIds = new Set([
+  "game-item.air-racket", "game-item.mythril-rod", "game-item.glass-armlet", "game-item.silver-gloves",
+  "game-item.mythril-gloves", "game-item.steepled-hat", "game-item.headgear", "game-item.magus-hat",
+  "game-item.rubber-helm", "game-item.iron-helm", "game-item.barbut", "game-item.bronze-vest",
+  "game-item.linen-cuirass", "game-item.potion", "game-item.phoenix-down", "game-item.echo-screen",
+  "game-item.soft", "game-item.antidote", "game-item.eye-drops", "game-item.tent",
+]);
 
 export const gameItems: GameItem[] = ([
   { id: "game-item.autograph", name: "Autograph", category: "key-item", sourceIds: [...lindblumFirstVisitPickupSources, "gamefaqs-missables-71891", "gamefaqs-missables-21725"], verification: "partial" },
@@ -4590,6 +4597,9 @@ export const gameItems: GameItem[] = ([
     : item)
   .map((item) => opatilCondePetieShopItemIds.has(item.id)
     ? { ...item, sourceIds: [...new Set([...item.sourceIds, "opatil-conde-petie-map"])] }
+    : item)
+  .map((item) => game8SummitStationShopItemIds.has(item.id)
+    ? { ...item, sourceIds: [...new Set([...item.sourceIds, "game8-south-gate-summit-shop"])] }
     : item);
 
 const atlaDisc2ShopProducts = [
@@ -20085,7 +20095,10 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   const isCondePetieWeaponShopPath = path.chapterId === "disc-2.outer-continent" && path.shopId === "conde-petie.weapon-shop";
   const isCondePetieItemShopPath = path.chapterId === "disc-2.outer-continent" && path.shopId === "conde-petie.item-shop";
   const isCondePetieShopPath = isCondePetieWeaponShopPath || isCondePetieItemShopPath;
-  if (!isDiscIIDragonGatePath && !isCondePetieShopPath) return path;
+  const isSummitStationShopPath = path.chapterId === "disc-2.journey-to-treno" && path.shopId === "summit-station.weapon-shop";
+  const isSouthGateEquipmentCandidate = path.id === "item-path.disc-3.aerial-exploration.south-gate.silver-gloves-candidate" ||
+    path.id === "item-path.disc-3.aerial-exploration.south-gate.iron-helm-candidate";
+  if (!isDiscIIDragonGatePath && !isCondePetieShopPath && !isSummitStationShopPath && !isSouthGateEquipmentCandidate) return path;
 
   const xiamutNote = path.itemId === "game-item.stardust-rod"
     ? undefined
@@ -20112,11 +20125,16 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   const condePetieWindowNote = isCondePetieShopPath
     ? " Opa-Til's Japanese Conde Petie map explicitly labels its item and weapon/armor tables Disc II–III; this dates its published lists but does not establish Disc IV stock or live menu behavior on the active release."
     : "";
+  const game8SummitStationNote = isSummitStationShopPath
+    ? " Game8's direct Japanese Disc II Summit Station route lists this product and price in its 20-product purchase table."
+    : isSouthGateEquipmentCandidate
+      ? " Game8's direct Japanese Disc II Summit Station route independently lists the same 20 products and prices as Caves of Narshe's generic Disc III South Gate table, including Silver Gloves (720 Gil) and Iron Helm (450 Gil). This strengthens a table-attribution inference but does not rule out a separate accessible Disc III counter; keep this candidate window-unverified."
+      : "";
 
   return {
     ...path,
-    ...(xiamutNote || condePetiePriceNote || condePetieInventoryNote || condePetieWindowNote
-      ? { conditions: `${path.conditions ?? ""}${xiamutNote ? ` ${xiamutNote}` : ""}${condePetiePriceNote}${condePetieInventoryNote}${condePetieWindowNote}`.trim() }
+    ...(xiamutNote || condePetiePriceNote || condePetieInventoryNote || condePetieWindowNote || game8SummitStationNote
+      ? { conditions: `${path.conditions ?? ""}${xiamutNote ? ` ${xiamutNote}` : ""}${condePetiePriceNote}${condePetieInventoryNote}${condePetieWindowNote}${game8SummitStationNote}`.trim() }
       : {}),
     ...(isCondePetieShopPath
       ? { walkthroughObjectiveIds: [...new Set([...(path.walkthroughObjectiveIds ?? []), "disc-2.outer-continent.conde-petie-shop-stock"])] }
@@ -20125,6 +20143,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
       ...path.sourceIds,
       ...(isDiscIIDragonGatePath || isCondePetieShopPath ? ["gamefaqs-synthesis-xiamut-38565"] : []),
       ...(isCondePetieShopPath ? ["cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-shops-71891", "gamefaqs-items-71891", "cour89-conde-petie-shops", "opatil-conde-petie-map"] : []),
+      ...(isSummitStationShopPath || isSouthGateEquipmentCandidate ? ["game8-south-gate-summit-shop"] : []),
       ...(isCondePetieWeaponShopPath && drsliceCondePetieWeaponItemIds.has(path.itemId) ? ["drslice-conde-petie-weapons"] : []),
     ])],
   };

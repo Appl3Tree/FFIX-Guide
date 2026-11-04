@@ -13708,6 +13708,7 @@ const summitStationWalkthroughStep = walkthroughChapters
 const cavesDisc3SouthGateSource = sources.find((source) => source.id === "cavesofnarshe-ff9-disc-3-map");
 const strategyWikiSummitStationSource = sources.find((source) => source.id === "strategywiki-summit-station");
 const drSliceSummitStationSource = sources.find((source) => source.id === "drslice-summit-station-shop");
+const game8SummitStationSource = sources.find((source) => source.id === "game8-south-gate-summit-shop");
 const cour89SouthGateSource = sources.find((source) => source.id === "cour89-south-gate");
 const cour89LimitedShopsSource = sources.find((source) => source.id === "cour89-limited-shops");
 const cour89SilverGlovesSource = sources.find((source) => source.id === "cour89-silver-gloves");
@@ -13720,6 +13721,9 @@ const raplaArmorSource = sources.find((source) => source.id === "rapla-ff9-armor
 const atadeoSouthGateSource = sources.find((source) => source.id === "gamefaqs-walkthrough-9801");
 const gamefaqsSouthGateStationSource = sources.find((source) => source.id === "gamefaqs-south-gate-station-79143");
 const summitEquipmentCutoff = cutoffsById.get("cutoff.summit-station.equipment-stock");
+const summitStationWalkthroughSection = walkthroughChapters
+  .find((chapter) => chapter.areaId === "disc-2.journey-to-treno")
+  ?.sections.find((section) => section.id === "journey-treno-summit-station");
 const southGateCandidateWalkthrough = walkthroughChapters
   .find((chapter) => chapter.areaId === "disc-3.aerial-exploration")
   ?.sections.flatMap((section) => section.steps.map((step) => ({ section, step })))
@@ -13945,11 +13949,12 @@ const summitShopStockPathExpectations: [string, string, number, string, string][
   ["item-path.disc-2.journey-to-treno.summit-station-tent-shop", "game-item.tent", 800, "disc-2.journey-to-treno", "Tent (800)"],
 ];
 const summitShopStockPaths = summitShopStockPathExpectations.map(([pathId]) => itemAcquisitionPaths.find((path) => path.id === pathId));
+const summitShopStockItems = [...new Set(summitShopStockPathExpectations.map(([, itemId]) => gameItems.find((item) => item.id === itemId)))];
 const summitShopStockStep = walkthroughChapters
   .find((chapter) => chapter.areaId === "disc-2.journey-to-treno")
   ?.sections.flatMap((section) => section.steps)
   .find((step) => step.id === "journey-treno-shop-stock-review");
-const summitShopStockSources = ["gamefaqs-shops-71891", "gamefaqs-journey-to-treno-71891", "gamefaqs-missables-71891", "gamefaqs-treno-71891", "cour89-air-racket"];
+const summitShopStockSources = ["gamefaqs-shops-71891", "gamefaqs-journey-to-treno-71891", "gamefaqs-missables-71891", "gamefaqs-treno-71891", "cour89-air-racket", "game8-south-gate-summit-shop"];
 if (
   !summitShopStockObjective ||
   summitShopStockObjective.category !== "collection" ||
@@ -13974,6 +13979,33 @@ if (
   !gamefaqsShopsSource?.notes.includes("the Summit stock is first-visit only")
 ) {
   errors.push("Summit Station's 20 limited-window shop paths must link to the sourced optional stock-review checkpoint, retain their listed prices, and distinguish this seller's closure from later item-type routes.");
+}
+if (
+  !game8SummitStationSource?.url.includes("game8.jp/ff9/325678") ||
+  !game8SummitStationSource.notes.includes("updated 2025-11-20") ||
+  !game8SummitStationSource.notes.includes("20-product purchase table") ||
+  !game8SummitStationSource.notes.includes("does not test Disc III access") ||
+  !summitEquipmentWarning?.sourceIds.includes("game8-south-gate-summit-shop") ||
+  !summitEquipmentWarning.note.includes("Game8's Disc II route independently lists the full set") ||
+  !summitEquipmentObjective?.sourceIds.includes("game8-south-gate-summit-shop") ||
+  !southGateCandidateObjective?.sourceIds.includes("game8-south-gate-summit-shop") ||
+  !summitEquipmentCutoff?.sourceIds.includes("game8-south-gate-summit-shop") ||
+  !summitEquipmentCutoff.trigger.includes("Game8's direct Japanese Disc II Summit Station route lists the same 20-product stock and prices") ||
+  !summitStationWalkthroughSection?.sourceIds.includes("game8-south-gate-summit-shop") ||
+  !summitStationWalkthroughStep?.detail.includes("Game8's direct Japanese Disc II Summit Station route also lists the complete 20-product stock and prices") ||
+  !summitShopStockObjective?.sourceIds.includes("game8-south-gate-summit-shop") ||
+  !summitShopStockStep?.detail.includes("Game8's direct Japanese route independently lists the same complete 20-product purchase table and prices") ||
+  !southGateCandidateWalkthrough?.section.sourceIds.includes("game8-south-gate-summit-shop") ||
+  !southGateCandidateWalkthrough.step.detail.includes("Game8's directly accessible Japanese Disc II Summit Station route lists the same 20 products and prices") ||
+  !southGateSilverGlovesCandidate?.conditions.includes("Game8's direct Japanese Disc II Summit Station route independently lists the same 20 products and prices") ||
+  !southGateIronHelmCandidate?.conditions.includes("Game8's direct Japanese Disc II Summit Station route independently lists the same 20 products and prices") ||
+  !southGateSilverGlovesCandidate?.sourceIds.includes("game8-south-gate-summit-shop") ||
+  !southGateIronHelmCandidate?.sourceIds.includes("game8-south-gate-summit-shop") ||
+  summitShopStockPaths.some((path) => !path?.sourceIds.includes("game8-south-gate-summit-shop") ||
+    !path.conditions?.includes("Game8's direct Japanese Disc II Summit Station route lists this product and price")) ||
+  summitShopStockItems.some((item) => !item?.sourceIds.includes("game8-south-gate-summit-shop"))
+) {
+  errors.push("Game8's direct Japanese Summit Station table must link to the Disc II checkpoint and all 20 shop item/path records while supporting only table attribution, not confirmed Disc III access.");
 }
 const daliRubberHelmDisc1Path = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.village-of-dali.rubber-helm-shop");
 const daliRubberHelmDisc2Path = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.journey-to-treno.rubber-helm-dali-return-shop");
