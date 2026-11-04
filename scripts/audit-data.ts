@@ -6821,6 +6821,42 @@ for (const [pathId, itemId, method, slot] of blairsurpassAnemoneLootPaths) {
     errors.push(`Blairsurpass Plains Anemone item path ${pathId} must match its repeatable enemy-table loot slot.`);
   }
 }
+const cactuarLootEncounterIds = ["encounter.outer-continent.dirt-pool", "encounter.forgotten-continent.blairsurpass-dirt-pool", "encounter.forgotten-continent.seaways-dirt-pool", "encounter.forgotten-continent.seaways-sunrise-dirt-pool", "encounter.return-to-gaia.outer-continent-world-map"];
+const adamantoiseLootEncounterIds = ["encounter.forgotten-continent.blairsurpass-marsh-pool", "encounter.forgotten-continent.seaways-sunrise-dirt-pool", "encounter.return-to-gaia.mist-continent-world-map", "encounter.return-to-gaia.forgotten-continent-world-map"];
+const cactuarAndAdamantoiseLootPaths = [
+  { id: "item-path.disc-2.outer-continent.cactuar-phoenix-down-common-steal", itemId: "game-item.phoenix-down", enemyId: "enemy.cactuar", method: "steal", slot: "common", chapterId: "disc-2.outer-continent", encounterIds: cactuarLootEncounterIds },
+  { id: "item-path.disc-2.outer-continent.cactuar-tent-uncommon-steal", itemId: "game-item.tent", enemyId: "enemy.cactuar", method: "steal", slot: "uncommon", chapterId: "disc-2.outer-continent", encounterIds: cactuarLootEncounterIds },
+  { id: "item-path.disc-2.outer-continent.cactuar-ether-rare-steal", itemId: "game-item.ether", enemyId: "enemy.cactuar", method: "steal", slot: "rare", chapterId: "disc-2.outer-continent", encounterIds: cactuarLootEncounterIds },
+  { id: "item-path.disc-2.outer-continent.cactuar-hi-potion-always-drop", itemId: "game-item.hi-potion", enemyId: "enemy.cactuar", method: "drop", slot: "always", chapterId: "disc-2.outer-continent", encounterIds: cactuarLootEncounterIds },
+  { id: "item-path.disc-2.outer-continent.cactuar-phoenix-down-common-drop", itemId: "game-item.phoenix-down", enemyId: "enemy.cactuar", method: "drop", slot: "common", chapterId: "disc-2.outer-continent", encounterIds: cactuarLootEncounterIds },
+  { id: "item-path.disc-2.outer-continent.cactuar-tent-uncommon-drop", itemId: "game-item.tent", enemyId: "enemy.cactuar", method: "drop", slot: "uncommon", chapterId: "disc-2.outer-continent", encounterIds: cactuarLootEncounterIds },
+  { id: "item-path.disc-2.outer-continent.cactuar-ether-rare-drop", itemId: "game-item.ether", enemyId: "enemy.cactuar", method: "drop", slot: "rare", chapterId: "disc-2.outer-continent", encounterIds: cactuarLootEncounterIds },
+  { id: "item-path.disc-3.forgotten-continent.adamantoise-tent-common-steal", itemId: "game-item.tent", enemyId: "enemy.adamantoise", method: "steal", slot: "common", chapterId: "disc-3.forgotten-continent", encounterIds: adamantoiseLootEncounterIds },
+  { id: "item-path.disc-3.forgotten-continent.adamantoise-hi-potion-uncommon-steal", itemId: "game-item.hi-potion", enemyId: "enemy.adamantoise", method: "steal", slot: "uncommon", chapterId: "disc-3.forgotten-continent", encounterIds: adamantoiseLootEncounterIds },
+  { id: "item-path.disc-3.forgotten-continent.adamantoise-phoenix-down-semi-rare-steal", itemId: "game-item.phoenix-down", enemyId: "enemy.adamantoise", method: "steal", slot: "semi-rare", chapterId: "disc-3.forgotten-continent", encounterIds: adamantoiseLootEncounterIds },
+  { id: "item-path.disc-3.forgotten-continent.adamantoise-potion-always-drop", itemId: "game-item.potion", enemyId: "enemy.adamantoise", method: "drop", slot: "always", chapterId: "disc-3.forgotten-continent", encounterIds: adamantoiseLootEncounterIds },
+  { id: "item-path.disc-3.forgotten-continent.adamantoise-hi-potion-common-drop", itemId: "game-item.hi-potion", enemyId: "enemy.adamantoise", method: "drop", slot: "common", chapterId: "disc-3.forgotten-continent", encounterIds: adamantoiseLootEncounterIds },
+  { id: "item-path.disc-3.forgotten-continent.adamantoise-echo-screen-uncommon-drop", itemId: "game-item.echo-screen", enemyId: "enemy.adamantoise", method: "drop", slot: "uncommon", chapterId: "disc-3.forgotten-continent", encounterIds: adamantoiseLootEncounterIds },
+  { id: "item-path.disc-3.forgotten-continent.adamantoise-ether-rare-drop", itemId: "game-item.ether", enemyId: "enemy.adamantoise", method: "drop", slot: "rare", chapterId: "disc-3.forgotten-continent", encounterIds: adamantoiseLootEncounterIds },
+] as const;
+for (const expected of cactuarAndAdamantoiseLootPaths) {
+  const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
+  const enemy = enemyRecords.find((entry) => entry.id === expected.enemyId);
+  const encounterIds = expected.encounterIds;
+  const encounters = encounterIds.map((id) => enemyEncounters.find((entry) => entry.id === id));
+  const slots = expected.method === "steal" ? enemy?.steals : enemy?.drops;
+  const slot = slots?.find((entry) => entry.slot === expected.slot);
+  const requiredSourceIds = new Set([...(slot?.sourceIds ?? []), ...encounters.flatMap((entry) => entry?.sourceIds ?? [])]);
+  if (!path || !enemy || !slot || slot.itemId !== expected.itemId || path.itemId !== expected.itemId ||
+    path.chapterId !== expected.chapterId || path.method !== expected.method || path.availability !== "repeatable" ||
+    path.enemyId !== expected.enemyId || path.enemyLootSlot !== expected.slot ||
+    JSON.stringify(path.encounterIds) !== JSON.stringify(encounterIds) ||
+    encounters.some((encounter) => !encounter || !encounter.formation.some((member) => member.enemyId === expected.enemyId)) ||
+    encounters.some((encounter) => !enemy.encounterIds.includes(encounter?.id ?? "")) ||
+    [...requiredSourceIds].some((sourceId) => !path.sourceIds.includes(sourceId))) {
+    errors.push(`Repeatable loot path ${expected.id} must match its exact enemy slot, encounter pools, repeatability, and source provenance.`);
+  }
+}
 const grottoPool = enemyEncounters.find((encounter) => encounter.id === "encounter.gizamaluke-grotto.random-pool");
 const grottoRandomPoolId = "encounter.gizamaluke-grotto.random-pool";
 const grottoTypeAFights = [

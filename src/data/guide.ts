@@ -4039,11 +4039,11 @@ export const sources = [
   },
   {
     id: "rpgclassics-bestiary-a-c",
-    title: "Final Fantasy IX Bestiary A–B",
+    title: "Final Fantasy IX Bestiary A–C",
     publisher: "RPGClassics",
     url: "https://shrines.rpgclassics.com/psx/ffix/bestiary1.shtml",
-    accessed: "2026-10-25",
-    notes: "Original PlayStation A–B bestiary (the stable source ID predates the corrected page heading). It cross-checks Bandersnatch's stats, Pumpkin Head lesson, and loot and identifies its Alexandria Plateau location. Its Prima Vista Crash Site Baku entry lists Level 2, 202 HP, 1,285 MP, and Hi-Potion/Iron Sword steals. Its first Cargo Ship Black Waltz 3 table lists Level 7, 1,128 HP, 2,080 MP, and Steepled Hat/Linen Cuirass/Silver Gloves; the later South Gate form is a separate entry. It places Blazer Beetle at Banyano Shores and Pualei Plains and agrees with GameFAQs on its level, HP, MP, EXP, AP, Gil, card, steal/drop slots, and Limit Glove teacher entry. It does not provide a complete shoreline formation table or encounter rates.",
+    accessed: "2026-11-04",
+    notes: "Original PlayStation A–C bestiary. It cross-checks Bandersnatch's stats, Pumpkin Head lesson, and loot and identifies its Alexandria Plateau location. Its Prima Vista Crash Site Baku entry lists Level 2, 202 HP, 1,285 MP, and Hi-Potion/Iron Sword steals. Its first Cargo Ship Black Waltz 3 table lists Level 7, 1,128 HP, 2,080 MP, and Steepled Hat/Linen Cuirass/Silver Gloves; the later South Gate form is a separate entry. It places Blazer Beetle at Banyano Shores and Pualei Plains and agrees with GameFAQs on its level, HP, MP, EXP, AP, Gil, card, steal/drop slots, and Limit Glove teacher entry. It does not provide a complete shoreline formation table or encounter rates.",
   },
   {
     id: "rpgclassics-primavista",

@@ -6913,6 +6913,7 @@ const outerContinentEnemyRecords: EnemyRecord[] = [
     encounterIds: [
       "encounter.outer-continent.dirt-pool", "encounter.forgotten-continent.blairsurpass-dirt-pool",
       "encounter.forgotten-continent.seaways-dirt-pool", "encounter.forgotten-continent.seaways-sunrise-dirt-pool",
+      "encounter.return-to-gaia.outer-continent-world-map",
     ],
     stats: [
       { field: "level", value: 1, sourceIds: [enemyListSourceId], verification: "disputed" },
@@ -7199,7 +7200,12 @@ const forgottenContinentEnemyRecords: EnemyRecord[] = [
   chapterEnemy({
     id: "enemy.adamantoise",
     name: "Adamantoise",
-    encounterIds: ["encounter.forgotten-continent.blairsurpass-marsh-pool", "encounter.forgotten-continent.seaways-sunrise-dirt-pool"],
+    encounterIds: [
+      "encounter.forgotten-continent.blairsurpass-marsh-pool",
+      "encounter.forgotten-continent.seaways-sunrise-dirt-pool",
+      "encounter.return-to-gaia.mist-continent-world-map",
+      "encounter.return-to-gaia.forgotten-continent-world-map",
+    ],
     stats: crossCheckedStats([["level", 31], ["HP", 3587], ["MP", 1043], ["EXP", 5096], ["AP", 3], ["Gil", 4433]], [enemyListSourceId, "gamefaqs-monster-list-20490"]),
     steals: [
       sourcedLoot("common", "game-item.tent", [enemyListSourceId, "gamefaqs-monster-list-20490"]),

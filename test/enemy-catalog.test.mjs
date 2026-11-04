@@ -260,7 +260,7 @@ test("Disc IV bestiary and Quina lessons share the Return to Gaia checklist", ()
   ]);
 
   assert.ok(objectives.some((objective) => objective.id === objectiveId));
-  assert.match(sources.find((source) => source.id === "rpgclassics-bestiary-a-c")?.title ?? "", /A–B/);
+  assert.match(sources.find((source) => source.id === "rpgclassics-bestiary-a-c")?.title ?? "", /A–C/);
   for (const [enemyId, skillName] of expectedSkills) {
     const enemy = enemyRecords.find((entry) => entry.id === enemyId);
     const skill = enemy?.blueMagic.find((entry) => entry.name === skillName);

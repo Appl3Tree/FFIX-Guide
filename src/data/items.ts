@@ -327,23 +327,41 @@ const regionalRepeatableLootPathSources = (
   const encounter = enemyEncounters.find((entry) => entry.id === encounterId);
   return [...new Set([...routeSourceIds, ...(encounter?.sourceIds ?? []), ...(lootSlot?.sourceIds ?? [])])];
 };
+const repeatableEnemyLootPathSources = (
+  routeSourceIds: string[],
+  enemyId: string,
+  method: "steal" | "drop",
+  slotName: EnemyTableSlot,
+  encounterIds: string[],
+) => {
+  const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+  const lootSlot = (method === "steal" ? enemy?.steals : enemy?.drops)?.find((entry) => entry.slot === slotName);
+  const encounterSourceIds = encounterIds.flatMap((id) => enemyEncounters.find((entry) => entry.id === id)?.sourceIds ?? []);
+  return [...new Set([...routeSourceIds, ...encounterSourceIds, ...(lootSlot?.sourceIds ?? [])])];
+};
 const cactuarLootEncounterIds = [
   "encounter.outer-continent.dirt-pool",
   "encounter.forgotten-continent.blairsurpass-dirt-pool",
   "encounter.forgotten-continent.seaways-dirt-pool",
   "encounter.forgotten-continent.seaways-sunrise-dirt-pool",
+  "encounter.return-to-gaia.outer-continent-world-map",
 ];
 const cactuarLootSources = [
   "gamefaqs-enemy-list-71891",
   "gamefaqs-monster-list-20490",
   "jegged-world-map-cactuar",
 ];
-const cactuarLootPathSourceIds = (method: "steal" | "drop", slotName: EnemyTableSlot) => {
-  const enemy = enemyRecords.find((entry) => entry.id === "enemy.cactuar");
-  const slot = (method === "steal" ? enemy?.steals : enemy?.drops)?.find((entry) => entry.slot === slotName);
-  const encounters = cactuarLootEncounterIds.flatMap((id) => enemyEncounters.find((entry) => entry.id === id)?.sourceIds ?? []);
-  return [...new Set([...cactuarLootSources, ...encounters, ...(slot?.sourceIds ?? [])])];
-};
+const adamantoiseLootEncounterIds = [
+  "encounter.forgotten-continent.blairsurpass-marsh-pool",
+  "encounter.forgotten-continent.seaways-sunrise-dirt-pool",
+  "encounter.return-to-gaia.mist-continent-world-map",
+  "encounter.return-to-gaia.forgotten-continent-world-map",
+];
+const adamantoiseLootSources = [
+  "gamefaqs-enemy-list-71891",
+  "gamefaqs-monster-list-20490",
+  "rpgclassics-bestiary-a-c",
+];
 const grottoRegularLootSources = [
   "gamefaqs-enemy-list-71891",
   "gamefaqs-journey-to-burmecia-71891",
@@ -6035,12 +6053,12 @@ const cactuarRepeatableLootPaths: ItemAcquisitionPath[] = [
     method: "steal" as const,
     quantity: 1,
     availability: "repeatable" as const,
-    conditions: `Cactuar's ${entry.slot} steal slot lists this item in repeatable Outer Continent and Forgotten Continent dirt encounters. Jegged reports ${entry.reportedRate}; treat this as a source-reported rate, not release-verified behavior.`,
+    conditions: `Cactuar's ${entry.slot} steal slot lists this item in repeatable Outer Continent and Forgotten Continent dirt encounters and the broad Disc IV Outer Continent roster. Jegged reports ${entry.reportedRate}; treat this as a source-reported rate, not release-verified behavior. Disc IV exact tiles and formations are not specified.`,
     notes: "GameFAQs lists the item in this slot and describes its general steal-slot mechanics separately from Jegged's per-enemy percentages; the reports are retained without reconciliation. The semi-rare slot lists Nothing.",
     enemyId: "enemy.cactuar",
     enemyLootSlot: entry.slot,
     encounterIds: cactuarLootEncounterIds,
-    sourceIds: cactuarLootPathSourceIds("steal", entry.slot),
+    sourceIds: repeatableEnemyLootPathSources(cactuarLootSources, "enemy.cactuar", "steal", entry.slot, cactuarLootEncounterIds),
   })),
   ...cactuarRepeatableLootSlots.drops.map((entry) => ({
     id: `item-path.disc-2.outer-continent.cactuar-${entry.itemId.replace("game-item.", "")}-${entry.slot}-drop`,
@@ -6050,15 +6068,61 @@ const cactuarRepeatableLootPaths: ItemAcquisitionPath[] = [
     quantity: 1,
     availability: "repeatable" as const,
     conditions: entry.slot === "always"
-      ? `On a KO victory, Cactuar's Always drop slot yields this item. ${entry.reportedRate}; non-KO victories award no drops.`
-      : `On a KO victory, Cactuar's ${entry.slot} drop slot can yield this item in repeatable Outer Continent and Forgotten Continent dirt encounters. Jegged reports ${entry.reportedRate}; GameFAQs' general drop-slot rates are 96/256 Common, 32/256 Uncommon, and 1/256 Rare. These are source claims, not release-verified behavior.`,
+      ? `On a KO victory, Cactuar's Always drop slot yields this item in any linked encounter pool. ${entry.reportedRate}; non-KO victories award no drops.`
+      : `On a KO victory, Cactuar's ${entry.slot} drop slot can yield this item in repeatable Outer Continent and Forgotten Continent dirt encounters and the broad Disc IV Outer Continent roster; this slot is conditional and not guaranteed. Jegged reports ${entry.reportedRate}; GameFAQs' general drop-slot rates are 96/256 Common, 32/256 Uncommon, and 1/256 Rare. These are source claims, not release-verified behavior; Disc IV exact tiles and formations are not specified.`,
     notes: entry.slot === "common"
       ? "GameFAQs' general 96/256 Common rate differs from Jegged's 32.7% Cactuar-specific figure; preserve both reports without inferring the live rate. Multiple drop slots are checked separately."
       : "Multiple drop slots are checked separately. Non-KO victories award no drops.",
     enemyId: "enemy.cactuar",
     enemyLootSlot: entry.slot,
     encounterIds: cactuarLootEncounterIds,
-    sourceIds: cactuarLootPathSourceIds("drop", entry.slot),
+    sourceIds: repeatableEnemyLootPathSources(cactuarLootSources, "enemy.cactuar", "drop", entry.slot, cactuarLootEncounterIds),
+  })),
+];
+
+const adamantoiseRepeatableLootSlots = {
+  steals: [
+    { slot: "common", itemId: "game-item.tent" },
+    { slot: "uncommon", itemId: "game-item.hi-potion" },
+    { slot: "semi-rare", itemId: "game-item.phoenix-down" },
+  ],
+  drops: [
+    { slot: "always", itemId: "game-item.potion" },
+    { slot: "common", itemId: "game-item.hi-potion" },
+    { slot: "uncommon", itemId: "game-item.echo-screen" },
+    { slot: "rare", itemId: "game-item.ether" },
+  ],
+} as const;
+const adamantoiseRepeatableLootPaths: ItemAcquisitionPath[] = [
+  ...adamantoiseRepeatableLootSlots.steals.map((entry) => ({
+    id: `item-path.disc-3.forgotten-continent.adamantoise-${entry.itemId.replace("game-item.", "")}-${entry.slot}-steal`,
+    itemId: entry.itemId,
+    chapterId: "disc-3.forgotten-continent",
+    method: "steal" as const,
+    quantity: 1,
+    availability: "repeatable" as const,
+    conditions: `Adamantoise's ${entry.slot} steal slot lists this item in repeatable Blairsurpass Plains marsh and Seaways Canyon Sunrise dirt encounters and the broad Disc IV Mist/Forgotten Continent rosters; a steal can fail. No per-enemy rate is inferred, and Disc IV exact tiles and formations are not specified.`,
+    notes: "GameFAQs supplies the slot label and item; RPGClassics independently lists the same steal item without a tier. Current-release behavior is unverified.",
+    enemyId: "enemy.adamantoise",
+    enemyLootSlot: entry.slot,
+    encounterIds: adamantoiseLootEncounterIds,
+    sourceIds: repeatableEnemyLootPathSources(adamantoiseLootSources, "enemy.adamantoise", "steal", entry.slot, adamantoiseLootEncounterIds),
+  })),
+  ...adamantoiseRepeatableLootSlots.drops.map((entry) => ({
+    id: `item-path.disc-3.forgotten-continent.adamantoise-${entry.itemId.replace("game-item.", "")}-${entry.slot}-drop`,
+    itemId: entry.itemId,
+    chapterId: "disc-3.forgotten-continent",
+    method: "drop" as const,
+    quantity: 1,
+    availability: "repeatable" as const,
+    conditions: entry.slot === "always"
+      ? "On a KO victory in any linked encounter pool, Adamantoise's Always drop slot yields a Potion; non-KO victories do not award drops."
+      : `On a KO victory, Adamantoise's ${entry.slot} drop slot can yield this item in the repeatable Disc III Forgotten Continent pools or broad Disc IV Mist/Forgotten Continent rosters; this slot is conditional and not guaranteed. Disc IV exact tiles and formations are not specified.`,
+    notes: "GameFAQs says drops require a KO victory and checks the conditional slots separately, so more than one can drop. No per-enemy drop rate or current-release behavior is inferred.",
+    enemyId: "enemy.adamantoise",
+    enemyLootSlot: entry.slot,
+    encounterIds: adamantoiseLootEncounterIds,
+    sourceIds: repeatableEnemyLootPathSources(adamantoiseLootSources, "enemy.adamantoise", "drop", entry.slot, adamantoiseLootEncounterIds),
   })),
 ];
 
@@ -7961,6 +8025,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...nolrichHeightsRegularLootPaths,
   ...gunitasBasinRegularLootPaths,
   ...cactuarRepeatableLootPaths,
+  ...adamantoiseRepeatableLootPaths,
   ...daliUndergroundRegularLootPaths,
   ...lindblumKingdomLootPaths,
   ...condePetieFieldLootPaths,

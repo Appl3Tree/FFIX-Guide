@@ -4743,6 +4743,60 @@ test("Burmecia/Cleyra world-map enemies have repeatable paths for all item-beari
   }
 });
 
+test("Cactuar and Adamantoise repeatable loot paths link their exact slots and documented encounter pools", () => {
+  const cactuarEncounterIds = ["encounter.outer-continent.dirt-pool", "encounter.forgotten-continent.blairsurpass-dirt-pool", "encounter.forgotten-continent.seaways-dirt-pool", "encounter.forgotten-continent.seaways-sunrise-dirt-pool", "encounter.return-to-gaia.outer-continent-world-map"];
+  const adamantoiseEncounterIds = ["encounter.forgotten-continent.blairsurpass-marsh-pool", "encounter.forgotten-continent.seaways-sunrise-dirt-pool", "encounter.return-to-gaia.mist-continent-world-map", "encounter.return-to-gaia.forgotten-continent-world-map"];
+  const expected = [
+    ["enemy.cactuar", "steal", "common", "game-item.phoenix-down", "item-path.disc-2.outer-continent.cactuar-phoenix-down-common-steal", cactuarEncounterIds, ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "jegged-world-map-cactuar"]],
+    ["enemy.cactuar", "steal", "uncommon", "game-item.tent", "item-path.disc-2.outer-continent.cactuar-tent-uncommon-steal", cactuarEncounterIds, ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "jegged-world-map-cactuar"]],
+    ["enemy.cactuar", "steal", "rare", "game-item.ether", "item-path.disc-2.outer-continent.cactuar-ether-rare-steal", cactuarEncounterIds, ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "jegged-world-map-cactuar"]],
+    ["enemy.cactuar", "drop", "always", "game-item.hi-potion", "item-path.disc-2.outer-continent.cactuar-hi-potion-always-drop", cactuarEncounterIds, ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "jegged-world-map-cactuar"]],
+    ["enemy.cactuar", "drop", "common", "game-item.phoenix-down", "item-path.disc-2.outer-continent.cactuar-phoenix-down-common-drop", cactuarEncounterIds, ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "jegged-world-map-cactuar"]],
+    ["enemy.cactuar", "drop", "uncommon", "game-item.tent", "item-path.disc-2.outer-continent.cactuar-tent-uncommon-drop", cactuarEncounterIds, ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "jegged-world-map-cactuar"]],
+    ["enemy.cactuar", "drop", "rare", "game-item.ether", "item-path.disc-2.outer-continent.cactuar-ether-rare-drop", cactuarEncounterIds, ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "jegged-world-map-cactuar"]],
+    ["enemy.adamantoise", "steal", "common", "game-item.tent", "item-path.disc-3.forgotten-continent.adamantoise-tent-common-steal", adamantoiseEncounterIds, ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "rpgclassics-bestiary-a-c"]],
+    ["enemy.adamantoise", "steal", "uncommon", "game-item.hi-potion", "item-path.disc-3.forgotten-continent.adamantoise-hi-potion-uncommon-steal", adamantoiseEncounterIds, ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "rpgclassics-bestiary-a-c"]],
+    ["enemy.adamantoise", "steal", "semi-rare", "game-item.phoenix-down", "item-path.disc-3.forgotten-continent.adamantoise-phoenix-down-semi-rare-steal", adamantoiseEncounterIds, ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "rpgclassics-bestiary-a-c"]],
+    ["enemy.adamantoise", "drop", "always", "game-item.potion", "item-path.disc-3.forgotten-continent.adamantoise-potion-always-drop", adamantoiseEncounterIds, ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "rpgclassics-bestiary-a-c"]],
+    ["enemy.adamantoise", "drop", "common", "game-item.hi-potion", "item-path.disc-3.forgotten-continent.adamantoise-hi-potion-common-drop", adamantoiseEncounterIds, ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "rpgclassics-bestiary-a-c"]],
+    ["enemy.adamantoise", "drop", "uncommon", "game-item.echo-screen", "item-path.disc-3.forgotten-continent.adamantoise-echo-screen-uncommon-drop", adamantoiseEncounterIds, ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "rpgclassics-bestiary-a-c"]],
+    ["enemy.adamantoise", "drop", "rare", "game-item.ether", "item-path.disc-3.forgotten-continent.adamantoise-ether-rare-drop", adamantoiseEncounterIds, ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "rpgclassics-bestiary-a-c"]],
+  ];
+
+  assert.equal(expected.length, 14);
+  for (const [enemyId, method, slotName, itemId, pathId, encounterIds, routeSources] of expected) {
+    const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    const path = itemAcquisitionPaths.find((entry) => entry.id === pathId);
+    const slots = method === "steal" ? enemy?.steals : enemy?.drops;
+    const slot = slots?.find((entry) => entry.slot === slotName && entry.itemId === itemId);
+    assert.ok(slot, `${enemyId} ${method} ${slotName} item slot exists`);
+    assert.ok(path, `${pathId} exists`);
+    assert.equal(path.itemId, itemId);
+    assert.equal(path.chapterId, enemyId === "enemy.cactuar" ? "disc-2.outer-continent" : "disc-3.forgotten-continent");
+    assert.equal(path.method, method);
+    assert.equal(path.availability, "repeatable");
+    assert.equal(path.quantity, 1);
+    assert.equal(path.enemyId, enemyId);
+    assert.equal(path.enemyLootSlot, slotName);
+    assert.deepEqual(path.encounterIds, encounterIds);
+    assert.equal(path.walkthroughObjectiveIds, undefined);
+    if (method === "drop") assert.match(path.conditions ?? "", /KO victory/);
+    for (const encounterId of encounterIds) {
+      const encounter = enemyEncounters.find((entry) => entry.id === encounterId);
+      assert.ok(encounter?.formation.some((member) => member.enemyId === enemyId), `${encounterId} includes ${enemyId}`);
+      assert.ok(enemy?.encounterIds.includes(encounterId), `${enemyId} links ${encounterId}`);
+      assert.ok(encounter?.sourceIds.every((sourceId) => path.sourceIds.includes(sourceId)), `${pathId} includes ${encounterId} provenance`);
+    }
+    for (const sourceId of [...routeSources, ...(slot?.sourceIds ?? [])]) {
+      assert.ok(path.sourceIds.includes(sourceId), `${pathId} includes ${sourceId}`);
+      assert.ok(sources.some((source) => source.id === sourceId), `${sourceId} exists in the source registry`);
+    }
+    if (enemyId === "enemy.cactuar" && method === "steal") assert.match(path.conditions ?? "", /Jegged reports/);
+    if (enemyId === "enemy.adamantoise" && method === "steal") assert.match(path.conditions ?? "", /No per-enemy rate is inferred/);
+    if (method === "drop" && slotName !== "always") assert.match(path.conditions ?? "", /conditional and not guaranteed/);
+  }
+});
+
 test("Cleyra Trunk enemies have limited-window paths for all item-bearing loot slots", () => {
   const sourceIds = [
     "gamefaqs-enemy-list-71891",
