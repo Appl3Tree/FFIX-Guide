@@ -941,6 +941,10 @@ if (activeTimeEvents.filter((event) => event.triggerMode === "automatic").length
 }
 const cardTournamentAteSourceIds = ["gamefaqs-card-tournament-71891", "jegged-treno-tournament", "gamerguides-treno-tournament"];
 const confirmedPlayerSelectedAteChecks = [
+  { objectiveId: "ate.lindblum-something-washed-ashore", sourceIds: ["gamefaqs-the-aftermath-71891", "jegged-the-aftermath", "gamerguides-the-aftermath"] },
+  { objectiveId: "ate.lindblum-my-bad-fault", sourceIds: ["gamefaqs-the-aftermath-71891", "jegged-the-aftermath", "gamerguides-the-aftermath"] },
+  { objectiveId: "ate.lindblum-my-hammer", sourceIds: ["gamefaqs-the-aftermath-71891", "jegged-the-aftermath", "gamerguides-the-aftermath"] },
+  { objectiveId: "ate.lindblum-no-free-lunch", sourceIds: ["gamefaqs-the-aftermath-71891", "jegged-the-aftermath", "gamerguides-the-aftermath"] },
   { objectiveId: "ate.lindblum-small-town-knight", sourceIds: ["gamefaqs-lindblum-71891", "jegged-lindblum"] },
   { objectiveId: "ate.lindblum-steam-engine", sourceIds: ["gamefaqs-lindblum-71891", "jegged-lindblum"] },
   { objectiveId: "ate.lindblum-baku-and-his-crew", sourceIds: ["gamefaqs-lindblum-71891", "jegged-lindblum"] },
@@ -976,7 +980,7 @@ for (const expected of confirmedPlayerSelectedAteChecks) {
   }
 }
 if (activeTimeEvents.filter((event) => event.triggerMode === "player-selected").length !== confirmedPlayerSelectedAteChecks.length) {
-  errors.push("Only the twenty-seven source-confirmed player-selected ATEs may be marked player-selected until more events are verified.");
+  errors.push("Only the thirty-one source-confirmed player-selected ATEs may be marked player-selected until more events are verified.");
 }
 const trenoUnexpectedVisitorEvent = activeTimeEvents.find((event) => event.objectiveId === "ate.treno-unexpected-visitor");
 if (trenoUnexpectedVisitorEvent?.triggerMode !== "unverified" || !trenoUnexpectedVisitorEvent.note?.includes("automatically on approaching the Auction House") || !trenoUnexpectedVisitorEvent.note?.includes("no accessed guide identifies that source")) {

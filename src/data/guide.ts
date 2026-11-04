@@ -579,7 +579,7 @@ export const sources = [
     publisher: "GameFAQs",
     url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/the-aftermath",
     accessed: "2026-11-04",
-    notes: "Original PlayStation Disc III route for the eight Lindblum ATE slots, castle/city pickups, and three key-item potions for Regent Cid. It lists the guest-room Elixir and Egoist's Armlet, Dragon's Gate Remedy, Serpent's Gate Chimera Armlet, refreshed Card Freak Gon Elixir/Remedy chests, Sagittarius, Alice's Beautiful Potion, Lapis Lazuli, Michael's Strange Potion, Cinna's Unusual Potion, and Ore if the earlier studio copy was missed. Other reviewed Disc III routes omit that Ore recovery, so keep it conditional and GameFAQs-only pending direct-game verification. It directs the player to reduce Gil below 50 before the potion handoff, watch No Free Lunch, visit the Town Square before the harbor, then board the Blue Narciss for Give Me My Money. It does not document the later Disc IV return from Lindblum to the Invincible. The renewed Tantalus Gil chests stay closed until that ATE has triggered.",
+    notes: "Original PlayStation Disc III route for the eight Lindblum ATE slots, castle/city pickups, and three key-item potions for Regent Cid. It lists the guest-room Elixir and Egoist's Armlet, Dragon's Gate Remedy, Serpent's Gate Chimera Armlet, refreshed Card Freak Gon Elixir/Remedy chests, Sagittarius, Alice's Beautiful Potion, Lapis Lazuli, Michael's Strange Potion, Cinna's Unusual Potion, and Ore if the earlier studio copy was missed. Other reviewed Disc III routes omit that Ore recovery, so keep it conditional and GameFAQs-only pending direct-game verification. Its ATE list records Something Washed Ashore's Treno Hallucination prerequisite, My Bad's Where's Dagger?/telescope route, My Hammer in the potion-search sequence, and No Free Lunch after the potion handoff. The route explicitly tells players to watch No Free Lunch and visit the Town Square before the harbor, then board the Blue Narciss for Give Me My Money; the last event plays automatically. It does not document the later Disc IV return from Lindblum to the Invincible. The renewed Tantalus Gil chests stay closed until that ATE has triggered.",
   },
   {
     id: "jegged-the-aftermath",
@@ -587,15 +587,15 @@ export const sources = [
     publisher: "Jegged",
     url: "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-3/29-Lindblum.html",
     accessed: "2026-11-04",
-    notes: "Independent Disc III route for the guest-room Elixir/Egoist's Armlet chests, trolley Remedy/Chimera Armlet, Mognet, Sagittarius, refilled Card Freak Gon Elixir/Remedy chests, Beautiful/Strange/Unusual Potions, and Lapis Lazuli. It omits GameFAQs' possible missed-Ore recovery. It places The Rally on entering the Theater District after the Burmecia rescue, No Free Lunch after the potion handoff and exit from Cid's room, and Give Me My Money on boarding after the pickle-seller scene with fewer than 50 Gil. It does not document the later Disc IV return from Lindblum to the Invincible.",
+    notes: "Independent Disc III route for the guest-room Elixir/Egoist's Armlet chests, trolley Remedy/Chimera Armlet, Mognet, Sagittarius, refilled Card Freak Gon Elixir/Remedy chests, Beautiful/Strange/Unusual Potions, and Lapis Lazuli. It omits GameFAQs' possible missed-Ore recovery. It explicitly tells the player to watch Something Washed Ashore when it appears after leaving the guest room, view My Bad after speaking with Dagger, watch My Hammer after the potion-search handoff, and view No Free Lunch after returning the potions and leaving Cid's chamber. It places The Rally on entering the Theater District after the Burmecia rescue and Give Me My Money on boarding after the pickle-seller scene with fewer than 50 Gil. It does not document the later Disc IV return from Lindblum to the Invincible.",
   },
   {
     id: "gamerguides-the-aftermath",
     title: "Another Trip to Lindblum — Disc III walkthrough",
     publisher: "Gamer Guides",
     url: "https://www.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-3/another-trip-to-lindblum",
-    accessed: "2026-10-24",
-    notes: "Independent Disc III route cross-check for the guest-room Elixir/Egoist's Armlet, Dragon's Gate Remedy, Serpent's Gate Chimera Armlet, refreshed Card Freak Gon Elixir/Remedy chests, Sagittarius, all three potions, and Lapis Lazuli. It omits GameFAQs' possible missed-Ore recovery. It also supports all eight ATEs, the under-50-Gil setup, the pickle-seller scene as setup for Quina's return, and the automatic Give Me My Money ATE when boarding the Blue Narciss.",
+    accessed: "2026-11-04",
+    notes: "Independent Disc III route cross-check for the guest-room Elixir/Egoist's Armlet, Dragon's Gate Remedy, Serpent's Gate Chimera Armlet, refreshed Card Freak Gon Elixir/Remedy chests, Sagittarius, all three potions, and Lapis Lazuli. It omits GameFAQs' possible missed-Ore recovery. It explicitly says to view Something Washed Ashore after Zidane exits the guest room, watch the My Bad prompt after the telescope conversation, and view My Hammer and No Free Lunch when the prompts appear. It also supports all eight ATEs, the under-50-Gil setup, the pickle-seller scene as setup for Quina's return, and the automatic Give Me My Money ATE when boarding the Blue Narciss.",
   },
   {
     id: "deis-spoiler-free-walkthrough",
