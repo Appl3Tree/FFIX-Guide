@@ -937,6 +937,22 @@ for (const expected of confirmedAutomaticAteChecks) {
 if (activeTimeEvents.filter((event) => event.triggerMode === "automatic").length !== confirmedAutomaticAteChecks.length) {
   errors.push("Only the seven source-confirmed automatic ATEs may be marked automatic until more events are verified.");
 }
+const confirmedPlayerSelectedAteChecks = [
+  { objectiveId: "ate.bran-bal-place-to-call-home", sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-bran-bal", "rpgclassics-bran-bal"] },
+  { objectiveId: "ate.bran-bal-where-the-heart-is", sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-bran-bal", "rpgclassics-bran-bal"] },
+  { objectiveId: "ate.bran-bal-came-into-this-world", sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-bran-bal", "rpgclassics-bran-bal"] },
+  { objectiveId: "ate.bran-bal-the-truth", sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-bran-bal", "rpgclassics-bran-bal"] },
+  { objectiveId: "ate.pandemonium-the-lift", sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium"] },
+];
+for (const expected of confirmedPlayerSelectedAteChecks) {
+  const event = activeTimeEvents.find((candidate) => candidate.objectiveId === expected.objectiveId);
+  if (event?.triggerMode !== "player-selected" || expected.sourceIds.some((sourceId) => !event.sourceIds.includes(sourceId) || !sourceIds.has(sourceId))) {
+    errors.push(`ATE ${expected.objectiveId} must have a source-backed player-selected trigger mode.`);
+  }
+}
+if (activeTimeEvents.filter((event) => event.triggerMode === "player-selected").length !== confirmedPlayerSelectedAteChecks.length) {
+  errors.push("Only the five source-confirmed player-selected ATEs may be marked player-selected until more events are verified.");
+}
 const trenoUnexpectedVisitorEvent = activeTimeEvents.find((event) => event.objectiveId === "ate.treno-unexpected-visitor");
 if (trenoUnexpectedVisitorEvent?.triggerMode !== "unverified" || !trenoUnexpectedVisitorEvent.note?.includes("automatically on approaching the Auction House") || !trenoUnexpectedVisitorEvent.note?.includes("no accessed guide identifies that source")) {
   errors.push("Unexpected Visitor's conflicting automatic-start reports must remain unverified instead of being generalized as its trigger mode.");

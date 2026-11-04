@@ -1234,7 +1234,7 @@ function AteTracker({ profile, onToggle, onOpenChapter }: {
       })}
       {visibleEvents.length === 0 && <div className="empty-state">No ATE records match this profile's selected categories and search.</div>}
     </div>
-    <div className="source-footnote"><span>Source status</span><span>Scene names and route anchors use a chronological community checklist, cross-checked against Movie Critic achievement/trophy guides.</span><small>Automatic playback is labeled where route sources establish it; an unlabeled trigger mode remains unverified. Some screen-order and version-specific triggers also remain partial.</small><div className="ate-source-links">{ateSourceRecords.map((source) => <a href={source.url} target="_blank" rel="noreferrer" key={source.id}>{source.publisher}: {source.title} <ExternalLink size={11} aria-hidden="true" /></a>)}</div></div>
+    <div className="source-footnote"><span>Source status</span><span>Scene names and route anchors use a chronological community checklist, cross-checked against Movie Critic achievement/trophy guides.</span><small>Automatic playback and player-selected viewing are labeled where route sources establish them; an unlabeled trigger mode remains unverified. Some screen-order and version-specific triggers also remain partial.</small><div className="ate-source-links">{ateSourceRecords.map((source) => <a href={source.url} target="_blank" rel="noreferrer" key={source.id}>{source.publisher}: {source.title} <ExternalLink size={11} aria-hidden="true" /></a>)}</div></div>
   </>;
 }
 

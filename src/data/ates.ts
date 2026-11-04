@@ -141,10 +141,10 @@ const events: ActiveTimeEvent[] = [
   scene("lindblum-team", "Team", "disc-3.lost-continent", "disc-3.lost-continent.lindblum-ates", "Lindblum — return route", "View the forced ATE after the Mount Gulug sequence.", { sourceIds: ["gamefaqs-lost-continent-71891"], triggerMode: "automatic" }),
   scene("lindblum-recovery", "Recovery", "disc-3.lost-continent", "disc-3.lost-continent.lindblum-ates", "Lindblum — return route", "View the second forced ATE during the same return sequence.", { sourceIds: ["gamefaqs-lost-continent-71891"], triggerMode: "automatic" }),
 
-  scene("bran-bal-place-to-call-home", "Place To Call Home", "disc-3.portal-to-another-world", "disc-3.portal-to-another-world.bran-bal-ates", "Bran Bal — Inn", "View the prompt after gaining control of Eiko inside the Inn.", { sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-bran-bal", "rpgclassics-bran-bal"] }),
-  scene("bran-bal-where-the-heart-is", "Where The Heart Is", "disc-3.portal-to-another-world", "disc-3.portal-to-another-world.bran-bal-ates", "Bran Bal — pond", "Leave the Inn, then view the prompt outside.", { sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-bran-bal", "rpgclassics-bran-bal"] }),
-  scene("bran-bal-came-into-this-world", "Came Into This World", "disc-3.portal-to-another-world", "disc-3.portal-to-another-world.bran-bal-ates", "Bran Bal — screen east of the Inn", "Move one screen right/east of the Inn and view the prompt.", { note: "GameFAQs titles this ATE 'Came Into the World'; Jegged and RPGClassics use 'Came Into This World.'", sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-bran-bal", "rpgclassics-bran-bal"] }),
-  scene("bran-bal-the-truth", "The Truth", "disc-3.portal-to-another-world", "disc-3.portal-to-another-world.bran-bal-ates", "Bran Bal — northern Meeting Hall", "After viewing the first three Bran Bal ATEs, enter the northern Meeting Hall.", { prerequisites: ["ate.bran-bal-place-to-call-home", "ate.bran-bal-where-the-heart-is", "ate.bran-bal-came-into-this-world"], sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-bran-bal", "rpgclassics-bran-bal"] }),
+  scene("bran-bal-place-to-call-home", "Place To Call Home", "disc-3.portal-to-another-world", "disc-3.portal-to-another-world.bran-bal-ates", "Bran Bal — Inn", "View the prompt after gaining control of Eiko inside the Inn.", { sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-bran-bal", "rpgclassics-bran-bal"], triggerMode: "player-selected" }),
+  scene("bran-bal-where-the-heart-is", "Where The Heart Is", "disc-3.portal-to-another-world", "disc-3.portal-to-another-world.bran-bal-ates", "Bran Bal — pond", "Leave the Inn, then view the prompt outside.", { sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-bran-bal", "rpgclassics-bran-bal"], triggerMode: "player-selected" }),
+  scene("bran-bal-came-into-this-world", "Came Into This World", "disc-3.portal-to-another-world", "disc-3.portal-to-another-world.bran-bal-ates", "Bran Bal — screen east of the Inn", "Move one screen right/east of the Inn and view the prompt.", { note: "GameFAQs titles this ATE 'Came Into the World'; Jegged and RPGClassics use 'Came Into This World.'", sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-bran-bal", "rpgclassics-bran-bal"], triggerMode: "player-selected" }),
+  scene("bran-bal-the-truth", "The Truth", "disc-3.portal-to-another-world", "disc-3.portal-to-another-world.bran-bal-ates", "Bran Bal — northern Meeting Hall", "After viewing the first three Bran Bal ATEs, enter the northern Meeting Hall.", { prerequisites: ["ate.bran-bal-place-to-call-home", "ate.bran-bal-where-the-heart-is", "ate.bran-bal-came-into-this-world"], sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-bran-bal", "rpgclassics-bran-bal"], triggerMode: "player-selected" }),
   scene(
     "pandemonium-the-lift",
     "The Lift — Both Groups Work Together",
@@ -155,6 +155,7 @@ const events: ActiveTimeEvent[] = [
     {
       note: "Gamer Guides gives the explicit 0 → three blocked ledges → 2 → repeat → return to controls → re-enter lift room sequence. Jegged and RPGClassics describe repeated elevator attempts more generally; GameFAQs lists the event without the same step-by-step trigger. Verify the prompt on the active version before advancing. Some achievement guides call this event The Elevator.",
       sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium"],
+      triggerMode: "player-selected",
     },
   ),
 ];
