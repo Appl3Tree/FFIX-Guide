@@ -2475,7 +2475,7 @@ export const sources = [
     publisher: "Final Fantasy terminology and strategy wiki (FF用語辞典 Wiki*)",
     url: "https://wikiwiki.jp/ffdic/%E5%9C%B0%E5%90%8D%E3%83%BB%E5%9C%B0%E5%BD%A2/%E3%80%90%E3%83%80%E3%83%AA%E3%81%AE%E6%9D%91%E3%80%91",
     accessed: "2026-11-03",
-    notes: "The Japanese Dali village entry says Part-Time Mary and Jeff take over the weapon shop in Disc IV and that its stock lineup remains unchanged across all discs. It does not enumerate Rubber Helm or another item, give a price, or identify a modern-release build. Combined with item-specific Disc I–IV Rubber Helm listings, it strengthens a Disc IV Dali purchase candidate, but Caves of Narshe's Disc IV map says 'No Shops'; retain the displayed-stock check and window-unverified status.",
+    notes: "The Japanese Dali village entry says Part-Time Mary and Jeff take over the weapon shop in Disc IV and that its stock lineup remains unchanged across all discs. It also says accepting the Disc III offer to mind Eve's shop has no later effect. It does not enumerate Rubber Helm or another item, give a price, or identify a modern-release build. Combined with item-specific Disc I–IV Rubber Helm listings, it strengthens a Disc IV Dali purchase candidate, but Caves of Narshe's Disc IV map says 'No Shops'; retain the displayed-stock check and window-unverified status.",
   },
   {
     id: "ffdic-mois",

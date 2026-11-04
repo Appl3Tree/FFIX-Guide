@@ -12208,6 +12208,7 @@ if (
   !daliRubberHelmDisc4Path.conditions?.includes("GameFAQs Shops publishes only the opening Dali table") ||
   !daliRubberHelmDisc4Path.conditions?.includes("Cour89's compatible item page lists Dali and Summit Station for 250 Gil but gives no disc timing") ||
   !daliRubberHelmDisc4Path.conditions?.includes("FFDic's Japanese Dali entry says Part-Time Mary and Jeff staff the weapon shop on Disc IV") ||
+  !daliRubberHelmDisc4Path.conditions?.includes("accepting the Disc III offer to mind Eve's shop does not change later events") ||
   !daliRubberHelmDisc4Path.conditions?.includes("Rapla's Japanese shop guide labels Dali 'no change' and lists Rubber Helm for 250 Gil") ||
   !daliRubberHelmDisc4Path.conditions?.includes("Rapla's separate Japanese armor acquisition table explicitly lists Dali on Discs I–IV for 250 Gil") ||
   !daliRubberHelmDisc4Path.conditions?.includes("Caves of Narshe's Disc IV map explicitly says 'No Shops'") ||
@@ -12233,6 +12234,7 @@ if (
   !daliRubberHelmDisc4Step.detail?.includes("Cour89's cross-platform item page also lists Dali and Summit Station for 250 Gil") ||
   !daliRubberHelmDisc4Step.detail?.includes("Caves of Narshe's Disc IV map still says Dali has no shops ('No Shops')") ||
   !daliRubberHelmDisc4Step.detail?.includes("FFDic's Japanese Dali entry says Part-Time Mary and Jeff take over the weapon shop in Disc IV") ||
+  !daliRubberHelmDisc4Step.detail?.includes("the Disc III offer to mind Eve's shop has no later effect") ||
   !daliRubberHelmDisc4Step.detail?.includes("Rapla's Japanese shop table marks Dali 'no change' and lists Rubber Helm for 250 Gil") ||
   !daliRubberHelmDisc4Step.detail?.includes("Rapla's separate Japanese armor acquisition table explicitly lists Dali on Discs I–IV for 250 Gil") ||
   !daliRubberHelmDisc4Step.detail?.includes("the replies are anecdotal") ||
@@ -12242,6 +12244,7 @@ if (
   !sources.find((source) => source.id === "papastew-ff9-armor")?.notes.includes("Rubber Helm at Dali and Summit Station, without disc timing or price") ||
   !sources.find((source) => source.id === "cour89-rubber-helm")?.notes.includes("does not date the Dali stock by disc") ||
   !sources.find((source) => source.id === "ffdic-dali-village")?.notes.includes("stock lineup remains unchanged across all discs") ||
+  !sources.find((source) => source.id === "ffdic-dali-village")?.notes.includes("accepting the Disc III offer to mind Eve's shop has no later effect") ||
   !sources.find((source) => source.id === "rapla-ff9-shops")?.notes.includes("lists Rubber Helm (ラバーヘルム) for 250 Gil") ||
   !sources.find((source) => source.id === "rapla-ff9-armor")?.notes.includes("Rubber Helm (250 Gil) at Dali on Discs I–IV") ||
   !sources.find((source) => source.id === "rapla-ff9-armor")?.notes.includes("same publisher as Rapla's separate Dali 'no change' shop table") ||
