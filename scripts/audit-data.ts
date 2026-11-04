@@ -7013,6 +7013,7 @@ const dracozombieRepeatableLootEncounterIds = [
   "encounter.return-to-gaia.forgotten-continent-world-map",
 ];
 const dracozombieFixedLootEncounterIds = ["encounter.iifa-tree.fixed-dracozombie"];
+const abominationLootEncounterIds = ["encounter.fossil-roo.random-pool", "encounter.mist-continent-disc-4.zamo-basin"];
 const vepalGreenLootEncounterIds = ["encounter.return-to-gaia.lost-continent-world-map"];
 const vepalRedLootEncounterIds = ["encounter.mount-gulug.common-pool"];
 const repeatableEnemyLootPaths = [
@@ -7091,6 +7092,11 @@ const repeatableEnemyLootPaths = [
   { id: "item-path.disc-2.iifa-tree.dracozombie-hi-potion-common-drop", itemId: "game-item.hi-potion", enemyId: "enemy.dracozombie", method: "drop", slot: "common", chapterId: "disc-2.iifa-tree", encounterIds: dracozombieRepeatableLootEncounterIds },
   { id: "item-path.disc-2.iifa-tree.dracozombie-phoenix-down-uncommon-drop", itemId: "game-item.phoenix-down", enemyId: "enemy.dracozombie", method: "drop", slot: "uncommon", chapterId: "disc-2.iifa-tree", encounterIds: dracozombieRepeatableLootEncounterIds },
   { id: "item-path.disc-2.iifa-tree.dracozombie-ether-rare-drop", itemId: "game-item.ether", enemyId: "enemy.dracozombie", method: "drop", slot: "rare", chapterId: "disc-2.iifa-tree", encounterIds: dracozombieRepeatableLootEncounterIds },
+  { id: "item-path.disc-2.journey-to-outer-continent.abomination-ore-common-steal", itemId: "game-item.ore", enemyId: "enemy.abomination", method: "steal", slot: "common", chapterId: "disc-2.journey-to-outer-continent", encounterIds: abominationLootEncounterIds },
+  { id: "item-path.disc-2.journey-to-outer-continent.abomination-hi-potion-uncommon-steal", itemId: "game-item.hi-potion", enemyId: "enemy.abomination", method: "steal", slot: "uncommon", chapterId: "disc-2.journey-to-outer-continent", encounterIds: abominationLootEncounterIds },
+  { id: "item-path.disc-2.journey-to-outer-continent.abomination-ether-rare-steal", itemId: "game-item.ether", enemyId: "enemy.abomination", method: "steal", slot: "rare", chapterId: "disc-2.journey-to-outer-continent", encounterIds: abominationLootEncounterIds },
+  { id: "item-path.disc-2.journey-to-outer-continent.abomination-annoyntment-common-drop", itemId: "game-item.annoyntment", enemyId: "enemy.abomination", method: "drop", slot: "common", chapterId: "disc-2.journey-to-outer-continent", encounterIds: abominationLootEncounterIds },
+  { id: "item-path.disc-2.journey-to-outer-continent.abomination-phoenix-down-uncommon-drop", itemId: "game-item.phoenix-down", enemyId: "enemy.abomination", method: "drop", slot: "uncommon", chapterId: "disc-2.journey-to-outer-continent", encounterIds: abominationLootEncounterIds },
 ] as const;
 if (itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.garuda").length !== 7) {
   errors.push("Garuda's repeatable loot crosswalk must include exactly its seven item-bearing steal and drop slots.");
@@ -7148,6 +7154,14 @@ if (dracozombieLootPaths.length !== 12 || dracozombieFixedLootPaths.length !== 6
         !path.conditions?.includes("normal KO victory") || !path.conditions.includes("conditional"));
   })) {
   errors.push("Dracozombie's fixed descent loot paths must remain separate from repeatable encounters and preserve exact slots, one-time scope, recovery, objectives, and provenance.");
+}
+const abominationLootPaths = itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.abomination");
+if (abominationLootPaths.length !== 5 || abominationLootPaths.some((path) =>
+  !path.sourceIds.includes("rpgclassics-bestiary-a-c") ||
+  !path.notes?.includes("without slot tiers") ||
+  (path.method === "steal" ? !path.conditions?.includes("attempt to Steal") || !path.conditions.includes("can fail") :
+    !path.conditions?.includes("normal KO victory") || !path.conditions.includes("conditional")))) {
+  errors.push("Abomination's repeatable loot crosswalk must include its five item-bearing slots, Fossil Roo and Disc IV Zamo Basin pools, conditional outcome guidance, and RPGClassics provenance.");
 }
 for (const expected of repeatableEnemyLootPaths) {
   const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
