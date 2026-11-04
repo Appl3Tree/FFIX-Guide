@@ -5621,6 +5621,37 @@ const plantBrainDropPaths: ItemAcquisitionPath[] = [
   },
 ];
 
+const prisonCageViviDropPaths: ItemAcquisitionPath[] = [
+  {
+    id: "item-path.disc-1.evil-forest.prison-cage-vivi-eye-drops-always-drop",
+    itemId: "game-item.eye-drops",
+    chapterId: "disc-1.evil-forest",
+    method: "drop",
+    quantity: 1,
+    availability: "one-time-encounter",
+    conditions: "On a normal KO victory in the one-time second Prison Cage battle, the Always drop slot yields Eye Drops.",
+    notes: "The GameFAQs enemy list records Eye Drops in the Always slot. This is one encounter copy; Eye Drops remain available from later item shops.",
+    enemyId: "enemy.prison-cage-vivi",
+    enemyLootSlot: "always",
+    encounterIds: ["encounter.evil-forest.prison-cage-vivi"],
+    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-evil-forest-71891"],
+  },
+  {
+    id: "item-path.disc-1.evil-forest.prison-cage-vivi-phoenix-down-common-drop",
+    itemId: "game-item.phoenix-down",
+    chapterId: "disc-1.evil-forest",
+    method: "drop",
+    quantity: 1,
+    availability: "one-time-encounter",
+    conditions: "After a normal KO victory in the one-time second Prison Cage battle, the Common drop slot can yield a Phoenix Down; this drop is chance-based.",
+    notes: "The GameFAQs enemy list records Phoenix Down in the Common drop slot. The slot is conditional and does not replace the guaranteed Always drop.",
+    enemyId: "enemy.prison-cage-vivi",
+    enemyLootSlot: "common",
+    encounterIds: ["encounter.evil-forest.prison-cage-vivi"],
+    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-evil-forest-71891"],
+  },
+];
+
 const plantBrainStealPaths: ItemAcquisitionPath[] = [
   {
     id: "item-path.disc-1.evil-forest.plant-brain-eye-drops-common-steal",
@@ -6044,6 +6075,42 @@ const evilForestRegularLootSlots = [
     ],
   },
 ] as const;
+
+const plantSpiderLootSlots = [
+  { method: "steal" as const, slot: "common" as const, itemId: "game-item.potion" },
+  { method: "steal" as const, slot: "uncommon" as const, itemId: "game-item.ore" },
+  { method: "steal" as const, slot: "semi-rare" as const, itemId: "game-item.hi-potion" },
+  { method: "drop" as const, slot: "common" as const, itemId: "game-item.potion" },
+  { method: "drop" as const, slot: "uncommon" as const, itemId: "game-item.eye-drops" },
+  { method: "drop" as const, slot: "rare" as const, itemId: "game-item.potion" },
+] as const;
+const plantSpiderRecord = enemyRecords.find((enemy) => enemy.id === "enemy.plant-spider");
+const plantSpiderEncounterId = "encounter.evil-forest.escape-plant-spiders";
+const plantSpiderEncounter = enemyEncounters.find((encounter) => encounter.id === plantSpiderEncounterId);
+const plantSpiderLootPaths: ItemAcquisitionPath[] = plantSpiderLootSlots.map((entry) => {
+  const slot = (entry.method === "steal" ? plantSpiderRecord?.steals : plantSpiderRecord?.drops)
+    ?.find((loot) => loot.slot === entry.slot && loot.itemId === entry.itemId);
+  return {
+    id: `item-path.disc-1.evil-forest.plant-spider-${entry.itemId.replace("game-item.", "")}-${entry.slot}-${entry.method}`,
+    itemId: entry.itemId,
+    chapterId: "disc-1.evil-forest",
+    method: entry.method,
+    quantity: 3,
+    availability: "one-time-encounter",
+    conditions: entry.method === "steal"
+      ? `Each of the three Plant Spiders in the forced chase battle has a ${entry.slot} steal slot for this item; attempts are chance-based and can fail.`
+      : `After normal KO victories, each of the three Plant Spiders in the forced chase battle can yield this conditional ${entry.slot} drop; the drop is chance-based.`,
+    notes: "The quantity is the three-enemy formation limit, not a guaranteed count. Multiple drop slots are alternate outcomes from each enemy's table and do not add together.",
+    enemyId: "enemy.plant-spider",
+    enemyLootSlot: entry.slot,
+    encounterIds: [plantSpiderEncounterId],
+    sourceIds: [...new Set([
+      ...(plantSpiderRecord?.sourceIds ?? []),
+      ...(plantSpiderEncounter?.sourceIds ?? []),
+      ...(slot?.sourceIds ?? []),
+    ])],
+  };
+});
 
 const evilForestRegularLootPaths: ItemAcquisitionPath[] = evilForestRegularLootSlots.flatMap((enemy) => [
   ...enemy.steals.map((entry) => ({
@@ -7627,6 +7694,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...blackWaltz2EtherDropPaths,
   ...plantBrainStealPaths,
   ...plantBrainDropPaths,
+  ...prisonCageViviDropPaths,
   ...iceCavernRegularLootPaths,
   ...nolrichHeightsRegularLootPaths,
   ...gunitasBasinRegularLootPaths,
@@ -7636,6 +7704,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...evilForestGoblinLootPaths,
   ...gunitasGoblinLootPaths,
   ...evilForestRegularLootPaths,
+  ...plantSpiderLootPaths,
   ...grottoRegularLootPaths,
   ...burmeciaRegularLootPaths,
   ...burmeciaTypeALootPaths,

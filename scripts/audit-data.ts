@@ -4647,6 +4647,25 @@ if (!prisonCageViviEncounter || !prisonCageViviEncounter.objectiveIds.includes(p
   !broadswordWarning.note.includes("100%/25%")) {
   errors.push("Prison Cage (Vivi) must retain the one-time warning and source-specific steal-rate disagreement.");
 }
+const prisonCageViviDropExpectations = [
+  { slot: "always", itemId: "game-item.eye-drops", pathId: "item-path.disc-1.evil-forest.prison-cage-vivi-eye-drops-always-drop", condition: "Always drop slot yields" },
+  { slot: "common", itemId: "game-item.phoenix-down", pathId: "item-path.disc-1.evil-forest.prison-cage-vivi-phoenix-down-common-drop", condition: "chance-based" },
+];
+if (prisonCageViviDropExpectations.some(({ slot, itemId, pathId, condition }) => {
+  const enemySlot = broadswordEnemy?.drops.find((entry) => entry.slot === slot && entry.itemId === itemId);
+  const item = gameItems.find((entry) => entry.id === itemId);
+  const path = itemAcquisitionPaths.find((entry) => entry.id === pathId);
+  return !enemySlot || !item || !item.sourceIds.includes("gamefaqs-enemy-list-71891") ||
+    !path || path.itemId !== itemId || path.chapterId !== "disc-1.evil-forest" || path.method !== "drop" ||
+    path.quantity !== 1 || path.availability !== "one-time-encounter" || path.walkthroughObjectiveIds?.length ||
+    path.enemyId !== "enemy.prison-cage-vivi" || path.enemyLootSlot !== slot ||
+    JSON.stringify(path.encounterIds) !== JSON.stringify(["encounter.evil-forest.prison-cage-vivi"]) ||
+    !path.conditions?.includes("normal KO victory") || !path.conditions.includes(condition) ||
+    !["gamefaqs-enemy-list-71891", "gamefaqs-evil-forest-71891"].every((sourceId) =>
+      path.sourceIds.includes(sourceId) && sources.some((source) => source.id === sourceId));
+})) {
+  errors.push("Prison Cage (Vivi) must expose separate one-time paths for the Always Eye Drops and chance-based Common Phoenix Down drops.");
+}
 if (!broadswordWarning?.classification.includes("recoverable-later") || !broadswordWarning.recovery.includes("Dali") || !broadswordWarning.recovery.includes("Ipsen")) {
   errors.push("The Prison Cage steal warning must distinguish the one-time steal from Broadsword's Dali and Ipsen recovery routes.");
 }
@@ -5611,6 +5630,45 @@ for (const [enemyId, method, slotName, itemId, pathSuffix] of evilForestRegularL
       !enemy?.sourceIds.includes(sourceId) || !evilForestEncounter?.sourceIds.includes(sourceId))) {
     errors.push(`Evil Forest ${enemyId} ${method} path ${pathSuffix} must match its enemy slot, remain limited to the forest window, and retain route provenance.`);
   }
+}
+const plantSpiderEncounterId = "encounter.evil-forest.escape-plant-spiders";
+const plantSpiderEncounter = enemyEncounters.find((entry) => entry.id === plantSpiderEncounterId);
+const plantSpiderRecord = enemyRecords.find((entry) => entry.id === "enemy.plant-spider");
+const plantSpiderRouteSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-1.evil-forest")?.sections
+  .find((section) => section.id === "forest-escape-campsite");
+const plantSpiderChaseStep = plantSpiderRouteSection?.steps.find((step) => step.id === "plant-spider-chase");
+const plantSpiderLootExpectations = [
+  ["steal", "common", "game-item.potion", "plant-spider-potion-common-steal"],
+  ["steal", "uncommon", "game-item.ore", "plant-spider-ore-uncommon-steal"],
+  ["steal", "semi-rare", "game-item.hi-potion", "plant-spider-hi-potion-semi-rare-steal"],
+  ["drop", "common", "game-item.potion", "plant-spider-potion-common-drop"],
+  ["drop", "uncommon", "game-item.eye-drops", "plant-spider-eye-drops-uncommon-drop"],
+  ["drop", "rare", "game-item.potion", "plant-spider-potion-rare-drop"],
+];
+if (plantSpiderEncounter?.kind !== "fixed" ||
+  JSON.stringify(plantSpiderEncounter.formation) !== JSON.stringify([{ enemyId: "enemy.plant-spider", quantity: 3 }]) ||
+  !plantSpiderChaseStep?.detail?.includes("Common Potion, Uncommon Ore, and Semi-Rare Hi-Potion steals") ||
+  !plantSpiderChaseStep.detail.includes("Common Potion, Uncommon Eye Drops, and Rare Potion") ||
+  !plantSpiderChaseStep.detail.includes("encounter happens once")) {
+  errors.push("The forced three-Plant-Spider battle must show its sourced steal/drop table and one-time encounter context.");
+}
+if (plantSpiderLootExpectations.some(([method, slotName, itemId, pathSuffix]) => {
+  const slots = method === "steal" ? plantSpiderRecord?.steals : plantSpiderRecord?.drops;
+  const lootSlot = slots?.find((entry) => entry.slot === slotName && entry.itemId === itemId);
+  const item = gameItems.find((entry) => entry.id === itemId);
+  const path = itemAcquisitionPaths.find((entry) => entry.id === `item-path.disc-1.evil-forest.${pathSuffix}`);
+  const requiredSources = new Set([...(plantSpiderRecord?.sourceIds ?? []), ...(plantSpiderEncounter?.sourceIds ?? []), ...(lootSlot?.sourceIds ?? [])]);
+  return !lootSlot || !item || !item.sourceIds.includes("gamefaqs-enemy-list-71891") || !path ||
+    path.itemId !== itemId || path.chapterId !== "disc-1.evil-forest" || path.method !== method ||
+    path.quantity !== 3 || path.availability !== "one-time-encounter" || path.walkthroughObjectiveIds?.length ||
+    path.enemyId !== "enemy.plant-spider" || path.enemyLootSlot !== slotName ||
+    JSON.stringify(path.encounterIds) !== JSON.stringify([plantSpiderEncounterId]) ||
+    !path.conditions?.includes("three Plant Spiders") || !path.conditions.includes("chance-based") ||
+    (method === "drop" && !path.conditions.includes("normal KO victories")) ||
+    !path.notes?.includes("not a guaranteed count") || !path.notes.includes("do not add together") ||
+    [...requiredSources].some((sourceId) => !path.sourceIds.includes(sourceId) || !sources.some((source) => source.id === sourceId));
+})) {
+  errors.push("Plant Spider paths must preserve every enemy-table slot, the three-enemy maximum, chance/KO conditions, and source links.");
 }
 for (const [method, slotName, itemId, pathSuffix] of evilForestGoblinLootExpectations) {
   const goblin = enemyRecords.find((entry) => entry.id === "enemy.goblin");

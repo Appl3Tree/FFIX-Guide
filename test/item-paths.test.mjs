@@ -191,6 +191,40 @@ test("Prison Cage (Vivi) steals link exact slots and preserve their source-speci
   }
 });
 
+test("Prison Cage (Vivi) drops link the Always and Common slots without merging them with steals", () => {
+  const expected = [
+    ["always", "game-item.eye-drops", "item-path.disc-1.evil-forest.prison-cage-vivi-eye-drops-always-drop", "Always drop slot yields"],
+    ["common", "game-item.phoenix-down", "item-path.disc-1.evil-forest.prison-cage-vivi-phoenix-down-common-drop", "chance-based"],
+  ];
+  const enemy = enemyRecords.find((entry) => entry.id === "enemy.prison-cage-vivi");
+  const encounterId = "encounter.evil-forest.prison-cage-vivi";
+  const encounter = enemyEncounters.find((entry) => entry.id === encounterId);
+
+  assert.deepEqual(encounter?.formation, [{ enemyId: "enemy.prison-cage-vivi", quantity: 1 }]);
+  assert.equal(itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.prison-cage-vivi" && path.method === "drop").length, 2);
+  for (const [slotName, itemId, pathId, condition] of expected) {
+    const slot = enemy?.drops.find((entry) => entry.slot === slotName && entry.itemId === itemId);
+    const path = itemAcquisitionPaths.find((entry) => entry.id === pathId);
+    const item = gameItems.find((entry) => entry.id === itemId);
+    assert.ok(slot, `${slotName} drop slot is present in the enemy record`);
+    assert.ok(path, `${pathId} exists`);
+    assert.equal(path?.itemId, itemId);
+    assert.equal(path?.method, "drop");
+    assert.equal(path?.quantity, 1);
+    assert.equal(path?.availability, "one-time-encounter");
+    assert.equal(path?.enemyId, "enemy.prison-cage-vivi");
+    assert.equal(path?.enemyLootSlot, slotName);
+    assert.deepEqual(path?.encounterIds, [encounterId]);
+    assert.equal(path?.walkthroughObjectiveIds, undefined);
+    assert.ok(path?.conditions?.includes("normal KO victory"));
+    assert.ok(path?.conditions?.includes(condition));
+    assert.ok(path?.sourceIds.includes("gamefaqs-enemy-list-71891"));
+    assert.ok(path?.sourceIds.includes("gamefaqs-evil-forest-71891"));
+    assert.ok(item?.sourceIds.includes("gamefaqs-enemy-list-71891"));
+    assert.ok(sources.some((source) => source.id === "gamefaqs-enemy-list-71891"));
+  }
+});
+
 test("Cargo Ship Black Waltz 3 steals link their exact one-time encounter slots", () => {
   const expected = [
     { pathId: "item-path.disc-1.cargo-ship.steepled-hat-black-waltz-3-steal", itemId: "game-item.steepled-hat", slot: "common" },
@@ -1344,7 +1378,7 @@ test("Rebirth Ring records its acquisition sources and synthesis ingredients", (
   assert.equal(blackCatPeridot?.availability, "repeatable");
   assert.ok(blackCatPeridot?.sourceIds.includes("gamefaqs-shops-71891"));
   assert.equal(peridotPaths.length, 19);
-  assert.equal(orePaths.length, 52);
+  assert.equal(orePaths.length, 53);
   for (const id of [
     "item-path.disc-2.battle-of-iifa-tree.mistodon-upper-pair-ore-common-steal",
     "item-path.disc-2.battle-of-iifa-tree.mistodon-after-dagger-ore-common-steal",
@@ -4100,6 +4134,55 @@ test("Evil Forest Dendrobium and Fang [A] have limited-window steal/drop paths",
       assert.ok(path.sourceIds.includes(sourceId), `${pathSuffix} is missing exact slot provenance ${sourceId}`);
       assert.ok(sources.some((source) => source.id === sourceId), `unknown source ${sourceId}`);
     }
+  }
+});
+
+test("the forced three-Plant-Spider battle has one-time paths for every listed loot slot", () => {
+  const enemyId = "enemy.plant-spider";
+  const encounterId = "encounter.evil-forest.escape-plant-spiders";
+  const expected = [
+    ["steal", "common", "game-item.potion"],
+    ["steal", "uncommon", "game-item.ore"],
+    ["steal", "semi-rare", "game-item.hi-potion"],
+    ["drop", "common", "game-item.potion"],
+    ["drop", "uncommon", "game-item.eye-drops"],
+    ["drop", "rare", "game-item.potion"],
+  ];
+  const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+  const encounter = enemyEncounters.find((entry) => entry.id === encounterId);
+  const section = walkthroughChapters.find((chapter) => chapter.areaId === "disc-1.evil-forest")
+    ?.sections.find((entry) => entry.id === "forest-escape-campsite");
+  const step = section?.steps.find((entry) => entry.id === "plant-spider-chase");
+
+  assert.equal(encounter?.kind, "fixed");
+  assert.deepEqual(encounter?.formation, [{ enemyId, quantity: 3 }]);
+  assert.equal(itemAcquisitionPaths.filter((path) => path.enemyId === enemyId).length, expected.length);
+  assert.match(step?.detail ?? "", /Common Potion, Uncommon Ore, and Semi-Rare Hi-Potion steals/);
+  assert.match(step?.detail ?? "", /Common Potion, Uncommon Eye Drops, and Rare Potion/);
+  assert.match(step?.detail ?? "", /drops are chance-based after normal KO defeats/);
+  assert.match(step?.detail ?? "", /encounter happens once/);
+
+  for (const [method, slotName, itemId] of expected) {
+    const lootTable = method === "steal" ? enemy?.steals : enemy?.drops;
+    const slot = lootTable?.find((entry) => entry.slot === slotName && entry.itemId === itemId);
+    const path = itemAcquisitionPaths.find((entry) => entry.enemyId === enemyId && entry.method === method && entry.enemyLootSlot === slotName && entry.itemId === itemId);
+    const item = gameItems.find((entry) => entry.id === itemId);
+    assert.ok(slot, `${enemyId} ${method} ${slotName} slot is present`);
+    assert.ok(path, `${enemyId} ${method} ${slotName} path is present`);
+    assert.equal(path?.chapterId, "disc-1.evil-forest");
+    assert.equal(path?.quantity, 3);
+    assert.equal(path?.availability, "one-time-encounter");
+    assert.equal(path?.walkthroughObjectiveIds, undefined);
+    assert.deepEqual(path?.encounterIds, [encounterId]);
+    assert.match(path?.conditions ?? "", /three Plant Spiders/);
+    assert.match(path?.conditions ?? "", /chance-based/);
+    assert.match(path?.notes ?? "", /not a guaranteed count/);
+    assert.match(path?.notes ?? "", /do not add together/);
+    if (method === "drop") assert.match(path?.conditions ?? "", /normal KO victories/);
+    const requiredSources = new Set([...(enemy?.sourceIds ?? []), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    assert.ok([...requiredSources].every((sourceId) => path?.sourceIds.includes(sourceId)));
+    assert.ok(item?.sourceIds.includes("gamefaqs-enemy-list-71891"));
+    assert.ok([...requiredSources].every((sourceId) => sources.some((source) => source.id === sourceId)));
   }
 });
 

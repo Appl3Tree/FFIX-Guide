@@ -441,7 +441,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "plant-spider-chase",
             kind: "combat",
             text: "After the scenes, follow the only route out while Plant Spiders pursue the party. Run through the chase encounters when possible; one battle against three Plant Spiders is forced.",
-            detail: "After that battle, pause before continuing the escape scene so you can change equipment.",
+            detail: "The forced battle has three Plant Spiders. Each lists Common Potion, Uncommon Ore, and Semi-Rare Hi-Potion steals; its drop table lists Common Potion, Uncommon Eye Drops, and Rare Potion. Steals can fail, and drops are chance-based after normal KO defeats. The encounter happens once, and alternate drop slots do not add together. These are optional item-copy opportunities; the item types have later recovery routes. After the battle, pause before continuing the escape scene so you can change equipment.",
           },
           {
             id: "unequip-blank",
