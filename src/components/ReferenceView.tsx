@@ -26,6 +26,7 @@ const acquisitionMethodLabels: Record<string, string> = {
   steal: "Steal",
   drop: "Drop",
   "ability-extract": "Ability source",
+  "hot-and-cold": "Hot & Cold excavation",
   chocograph: "Chocograph",
   "item-exchange": "Item exchange",
   auction: "Auction",

@@ -1,6 +1,13 @@
 import { androidAchievements, iosAchievements, ps4Trophies, steamAchievements, xboxAchievements } from "./achievements.ts";
 import { activeTimeEventObjectives, activeTimeEvents } from "./ates.ts";
-import { chocoboBeachLocations, chocoboBeachObjectiveId } from "./chocobo.ts";
+import {
+  chocoboBeachLocations,
+  chocoboBeachObjectiveId,
+  chocographCatalogSourceIds,
+  chocographMapObjectiveId,
+  chocographMaps,
+  chocographPieceObjectiveId,
+} from "./chocobo.ts";
 import { ragtimeMouseFinalRewardObjectiveId, ragtimeMouseQuestions, ragtimeQuestionSourceIds } from "./ragtimeMouse.ts";
 
 export type ArcId = "disc-1" | "disc-2" | "disc-3" | "disc-4";
@@ -2050,8 +2057,8 @@ export const sources = [
     title: "Chocobo Hot & Cold — FFIX sidequest guide",
     publisher: "GameFAQs",
     url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/chocobo-hot-and-cold",
-    accessed: "2026-10-26",
-    notes: "Chocobo recruitment, Hot & Cold rules, Chocograph requirements, all Chocograph treasure locations, Dead Pepper treasure caches, Chocobo's Paradise, and the Beach Quest. After all 24 Chocograph treasures, the eight Dead Pepper reward caches, and the separate Mognet Central access crack are complete, Fat Chocobo's first scene awards his card; returning to challenge him to Tetra Master starts the Disc IV Beach Quest. The eight reward caches are three treasure-producing Mountain Cracks and five Dive Spots. The Mognet crack is required before the first scene but is not one of those eight caches. The Chocobo's Paradise entrance crack is needed to reach Fat Chocobo. Phoenix Pinion is a random two-point digging prize and a 150-point redemption; Gysahl Greens are a random one-point prize and a 10-point redemption. The page lists Phoenix Pinion correctly in both Hot & Cold tables. Wing Edge is a repeatable 16-point digging prize and a 3,500-point redemption; Chocographs #3 and #13 yield three and ten Wing Edges. Chocograph #21 at Outer Island includes Genji Armor, the other acquisition route listed alongside Maliris. Dead Pepper Dive Spot #1, on the small inlet at the southern tip of the Forgotten Continent and requiring Ocean Ability, yields 10 Remedy, Black Robe, Genji Gloves, and Blue Narciss Card. This independently supports the two Lich item-type recovery paths if the cache is still unclaimed. The first two treasure tables also confirm Streamside (#1) and Between Mountains (#2) rewards and list no Chocobo ability requirement for either treasure.",
+    accessed: "2026-11-04",
+    notes: "Chocobo recruitment, Hot & Cold rules, Chocograph requirements, all Chocograph treasure locations, Dead Pepper treasure caches, Chocobo's Paradise, and the Beach Quest. After all 24 Chocograph treasures, the eight Dead Pepper reward caches, and the separate Mognet Central access crack are complete, Fat Chocobo's first scene awards his card; returning to challenge him to Tetra Master starts the Disc IV Beach Quest. The eight reward caches are three treasure-producing Mountain Cracks and five Dive Spots. The Mognet crack is required before the first scene but is not one of those eight caches. The Chocobo's Paradise entrance crack is needed to reach Fat Chocobo. Phoenix Pinion is a random two-point digging prize and a 150-point redemption; Gysahl Greens are a random one-point prize and a 10-point redemption. The page lists Phoenix Pinion correctly in both Hot & Cold tables. Wing Edge is a repeatable 16-point digging prize and a 3,500-point redemption; Chocographs #3 and #13 yield three and ten Wing Edges. Chocograph #21 at Outer Island includes Genji Armor, the other acquisition route listed alongside Maliris. Dead Pepper Dive Spot #1, on the small inlet at the southern tip of the Forgotten Continent and requiring Ocean Ability, yields 10 Remedy, Black Robe, Genji Gloves, and Blue Narciss Card. This independently supports the two Lich item-type recovery paths if the cache is still unclaimed. The first two treasure tables also confirm Streamside (#1) and Between Mountains (#2) rewards and list no Chocobo ability requirement for either treasure. The excavation tables separately list each map's Hot & Cold site and Choco ability, distinct from the treasure site and its traversal ability. They state that at most one map and one Chocograph Piece can be found in a game; the six pieces appear in staged windows (first two in the Forest, the third on Disc III at either site, the fourth in the Disc III Lagoon, and the final two in the Lagoon after Mount Gulug) and unlock Mist Ocean. The table places #21, #23, and #24 at the Air/Sky Garden and #22 at the Lagoon. These are original PlayStation guide reports; live menus and newer-release parity remain unverified.",
   },
   {
     id: "rpgsite-ffix-chocobo-guide",
@@ -2059,7 +2066,7 @@ export const sources = [
     publisher: "RPG Site",
     url: "https://www.rpgsite.net/feature/10877-final-fantasy-ix-chocobo-guide-hot-cold-abilities-colors-and-how-to-reach-lagoon-air-garden-paradise",
     accessed: "2026-10-26",
-    notes: "Reports Dead Pepper as a random one-point Hot & Cold digging reward after Choco gains Mountain ability, and says the Chocobo beside Fat Chocobo in Paradise supplies 99 Dead Peppers. Used to document the repeatable supply route; Paradise still requires a Dead Pepper to open its entrance crack.",
+    notes: "Lists Dead Pepper as a random one-point Hot & Cold digging reward after Choco gains Mountain ability, and says the Chocobo beside Fat Chocobo in Paradise supplies 99 Dead Peppers. Used to document the repeatable supply route; Paradise still requires a Dead Pepper to open its entrance crack.",
   },
   {
     id: "gamefaqs-chocobo-hot-cold-ysf-9771",
@@ -2074,8 +2081,16 @@ export const sources = [
     title: "Chocographs — locations and rewards",
     publisher: "Jegged",
     url: "https://jegged.com/Games/Final-Fantasy-IX/Side-Quests/Chocographs.html",
-    accessed: "2026-10-26",
+    accessed: "2026-11-04",
     notes: "Independent location/reward map for all 24 Chocographs, including Streamside (#1: 2 Elixirs, 3 Hi-Potions, 4 Ethers, 2 Germinas Boots) and Between Mountains (#2: 5 Potions, 5 Hi-Potions, 2 Tents, 2 Cotton Robes), both available without Chocobo abilities. It also covers the Mist Ocean Sky ability, the Air Garden treasures, and each world-map chest. It confirms Uncultivated Land (#3) includes one Jade Armlet and says the treasure requires Blue Narciss access plus either the airship or Mountain ability; it also confirms Forgotten Island's Ribbon and Rebirth Ring and distinguishes the clue-digging location from the treasure destination.",
+  },
+  {
+    id: "rpgsite-ffix-chocograph-pieces",
+    title: "Final Fantasy IX Chocographs — pieces, locations, and treasures",
+    publisher: "RPG Site",
+    url: "https://www.rpgsite.net/feature/10871-final-fantasy-ix-chocographs-chocograph-pieces-map-locations-treasures",
+    accessed: "2026-11-04",
+    notes: "Cross-checks all 24 Chocograph names and treasure locations and states that six Chocograph Pieces from Hot & Cold unlock Mist Ocean and its Sky ability. It reports that locating all 24 Chocographs awards Diggin' It on modern versions, while GameFAQs and Jegged describe the trigger as finding all 24 world-map treasures; retain that achievement wording difference pending direct verification. RPG Site lists Reef for Cold Field (#6), whereas GameFAQs' treasure table says no Choco ability is required. Its map section separates Chocograph menu selection from solving the world-map treasure; use GameFAQs' table for per-card Hot & Cold excavation sites and staged piece windows. Platform-specific achievement and live-game behavior remain unverified.",
   },
   {
     id: "jegged-chocobo-dive-spots",
@@ -3578,7 +3593,7 @@ export const sources = [
     title: "Chocograph Locations — rewards and treasure sites",
     publisher: "Gamer Guides",
     url: "https://www.gamerguides.com/final-fantasy-ix/guide/side-quests/chocobo-hot-and-cold/chocograph-locations/",
-    accessed: "2026-10-26",
+    accessed: "2026-11-04",
     notes: "Independent reward and location reference for Chocograph #3: Uncultivated Land includes one Jade Armlet and is reachable after Choco gains Mountain ability. GameFAQs labels the Chocobo-ability requirement at the treasure site as none, while Jegged says access is after the Blue Narciss using either the airship or Mountain ability; keep the exact access route visible as a source difference.",
   },
   {
@@ -4659,7 +4674,29 @@ const memoriaNeroCheckpointTriggers = [
   { number: 18, trigger: "after defeating Deathguise" },
 ] as const;
 
+const chocographCollectionObjectives: GameObjective[] = [
+  ...chocographMaps.filter((map) => map.number !== 5).map((map): GameObjective => ({
+    id: chocographMapObjectiveId(map.number),
+    title: `Dig up Chocograph #${map.number}: ${map.name}`,
+    category: "collection",
+    sourceIds: [...chocographCatalogSourceIds],
+    chapterIds: [map.chapterId],
+    profileIds: ["comprehensive", "achievements", "custom", "perfect"],
+    verification: "partial",
+  })),
+  {
+    id: chocographPieceObjectiveId,
+    title: "Find all six Chocograph Pieces and unlock Mist Ocean",
+    category: "collection",
+    sourceIds: [...chocographCatalogSourceIds],
+    chapterIds: ["disc-1.exploring-lindblum-kingdom", "disc-3.aerial-exploration"],
+    profileIds: ["comprehensive", "achievements", "custom", "perfect"],
+    verification: "partial",
+  },
+];
+
 const objectiveRecords: GameObjective[] = [
+  ...chocographCollectionObjectives,
   {
     id: "advanced.excalibur-ii.acquire",
     title: "Acquire Excalibur II in Memoria",

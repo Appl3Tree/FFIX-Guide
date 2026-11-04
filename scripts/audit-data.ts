@@ -4,7 +4,16 @@ import { excalibur2Checkpoints } from "../src/data/excalibur2.ts";
 import { activeTimeEvents, movieCriticEligibleEvents, movieCriticExclusiveGroupId, movieCriticTarget } from "../src/data/ates.ts";
 import { ateObjectiveDependencies, gameRouteCoverage, gameRouteCutoffs, gameRouteEdges, guideChapterSequence, guideSequenceEdges, objectiveAccessDependencies, objectiveDependencies, questPrerequisiteDependencies, storyPartySequences } from "../src/data/progression.ts";
 import { findObjectiveDependencyCycles } from "../src/domain/progression.ts";
-import { chocoboBeachLocations, chocoboBeachObjectiveId, chocoboBeachObjectiveIds } from "../src/data/chocobo.ts";
+import {
+  chocoboBeachLocations,
+  chocoboBeachObjectiveId,
+  chocoboBeachObjectiveIds,
+  chocographCatalogSourceIds,
+  chocographMapObjectiveId,
+  chocographMaps,
+  chocographPieceAcquisitionWindows,
+  chocographPieceObjectiveId,
+} from "../src/data/chocobo.ts";
 import { equipmentAbilityClaims, gameItems, itemAcquisitionPaths, itemCatalogCoverage, sourceInventoryTargets } from "../src/data/items.ts";
 import { equipmentAbilityChapterIds } from "../src/data/equipmentAbilityChapters.ts";
 import { actionAbilityMastery, supportAbilityMastery } from "../src/data/abilityMastery.ts";
@@ -14679,6 +14688,40 @@ if (
   !earlyPinnacleRocksStep?.objectiveIds.includes("disc-1.exploring-lindblum-kingdom.pinnacle-rocks-pickups")
 ) {
   errors.push("The early Lindblum exploration sweep must catalog all rewards from the first two Chocographs and both Pinnacle Rocks chests with their existing objectives and source links.");
+}
+const expectedChocographNumbers = Array.from({ length: 24 }, (_, index) => index + 1);
+const chocographMapItems = chocographMaps.map((map) => gameItems.find((item) => item.id === `game-item.chocograph-${map.number}`));
+const chocographMapPaths = chocographMaps.map((map) => itemAcquisitionPaths.find((path) => path.id === `item-path.${map.chapterId}.chocograph-${map.number}-map`));
+const chocographMapObjectiveIds = chocographMaps.map(({ number }) => chocographMapObjectiveId(number));
+const chocographPieceItem = gameItems.find((item) => item.id === "game-item.chocograph-piece");
+const chocographPiecePaths = itemAcquisitionPaths.filter((path) => path.itemId === "game-item.chocograph-piece");
+const chocographWalkthroughSteps = walkthroughChapters.flatMap((chapter) => chapter.sections.flatMap((section) => section.steps));
+const chocographWalkthroughObjectiveIds = new Set(chocographWalkthroughSteps.flatMap((step) => step.objectiveIds ?? []));
+const chocographForestMapsStep = chocographWalkthroughSteps.find((step) => step.id === "aerial-chocograph-forest-maps");
+const chocographLagoonMapsStep = chocographWalkthroughSteps.find((step) => step.id === "aerial-chocograph-lagoon-maps");
+const chocographSkyStep = chocographWalkthroughSteps.find((step) => step.id === "aerial-sky-fragments");
+const chocographAirGardenStep = chocographWalkthroughSteps.find((step) => step.id === "aerial-chocobo-air-garden");
+const expectedForestMapObjectives = [3, 6, 8, 10, 11, 13, 14, 19].map(chocographMapObjectiveId);
+const expectedLagoonMapObjectives = [7, 9, 12, 17, 18, 22].map(chocographMapObjectiveId);
+if (
+  chocographMaps.length !== 24 || chocographMaps.some((map, index) => map.number !== expectedChocographNumbers[index]) ||
+  new Set(chocographMaps.map((map) => map.slug)).size !== 24 ||
+  chocographMapItems.some((item, index) => item?.category !== "collectible" || item.name !== `Chocograph #${chocographMaps[index].number}: ${chocographMaps[index].name}` || !chocographCatalogSourceIds.every((sourceId) => item.sourceIds.includes(sourceId))) ||
+  chocographMapPaths.some((path, index) => !path || path.method !== "hot-and-cold" || path.quantity !== 1 || path.chapterId !== chocographMaps[index].chapterId || path.availability !== (chocographMaps[index].number === 20 ? "conditional" : "single-use") || !path.walkthroughObjectiveIds?.includes(chocographMapObjectiveIds[index]) || !chocographCatalogSourceIds.every((sourceId) => path.sourceIds.includes(sourceId)) || !path.conditions?.includes("separate world-map treasure")) ||
+  chocographMapObjectiveIds.some((objectiveId) => !objectives.some((objective) => objective.id === objectiveId)) ||
+  chocographPieceItem?.category !== "collectible" || chocographPiecePaths.length !== chocographPieceAcquisitionWindows.length || chocographPieceAcquisitionWindows.reduce((total, window) => total + window.quantity, 0) !== 6 ||
+  chocographPiecePaths.reduce((total, path) => total + path.quantity, 0) !== 6 || chocographPiecePaths.some((path, index) => path.id !== `item-path.${chocographPieceAcquisitionWindows[index].chapterId}.chocograph-piece-${chocographPieceAcquisitionWindows[index].id}` || path.quantity !== chocographPieceAcquisitionWindows[index].quantity || path.method !== "hot-and-cold" || path.availability !== "conditional" || !path.walkthroughObjectiveIds?.includes(chocographPieceObjectiveId) || !path.conditions?.includes(chocographPieceAcquisitionWindows[index].location) || !path.conditions?.includes("at most one piece")) ||
+  !chocographMapPaths[2]?.conditions?.includes("Jegged") || !chocographMapPaths[5]?.conditions?.includes("RPG Site") ||
+  !objectives.some((objective) => objective.id === chocographPieceObjectiveId && objective.sourceIds.includes("rpgsite-ffix-chocograph-pieces")) ||
+  !chocographMapObjectiveIds.every((objectiveId) => chocographWalkthroughObjectiveIds.has(objectiveId)) ||
+  expectedForestMapObjectives.some((objectiveId) => !chocographForestMapsStep?.objectiveIds?.includes(objectiveId)) ||
+  expectedLagoonMapObjectives.some((objectiveId) => !chocographLagoonMapsStep?.objectiveIds?.includes(objectiveId)) ||
+  !chocographLagoonMapsStep?.text.includes("#22 is dug here") ||
+  !chocographForestMapsStep?.detail?.includes("GameFAQs") || !chocographForestMapsStep.detail.includes("Jegged") ||
+  !chocographSkyStep?.objectiveIds?.includes(chocographPieceObjectiveId) || !chocographSkyStep?.objectiveIds?.includes(chocographMapObjectiveId(20)) ||
+  ![21, 23, 24].every((number) => chocographAirGardenStep?.objectiveIds?.includes(chocographMapObjectiveId(number)))
+) {
+  errors.push("The Chocograph collection must keep all 24 excavated maps distinct from their world-map treasures, catalog six staged Chocograph Pieces, and link every record to its objective, walkthrough step, and sources.");
 }
 const trenoShopWindowObjective = objectivesById.get("disc-2.treno.shop-stock-window");
 const trenoShopWindowStep = walkthroughChapters

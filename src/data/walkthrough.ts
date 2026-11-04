@@ -1,6 +1,11 @@
 import type { WalkthroughChapter } from "./guide";
 import { battleIifaTreePreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, crashSiteBakuPreparationGuidance, maskedManPreparationGuidance, necronPreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance } from "./preparationGuidance.ts";
-import { chocoboBeachLocations, chocoboBeachObjectiveId } from "./chocobo.ts";
+import {
+  chocoboBeachLocations,
+  chocoboBeachObjectiveId,
+  chocographMapObjectiveId,
+  chocographPieceObjectiveId,
+} from "./chocobo.ts";
 import { ragtimeMouseQuestions, type RagtimeMouseQuestion } from "./ragtimeMouse.ts";
 
 const ragtimeQuestionSteps = (chapterPrefix: string, questions: RagtimeMouseQuestion[]) => questions.map((question) => ({
@@ -1243,7 +1248,11 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             kind: "pickup",
             text: "Dig at the Forest until Mene gives you Chocograph #1, Streamside, then ride to the King Ed Plains shore where the river meets the ocean, on the opposite side of the stream from the Forest. Return to dig #2, Between Mountains, and search the Eunorus Plains northwest of Lindblum. The treasures contain, respectively, 2 Elixirs, 3 Hi-Potions, 4 Ethers, and 2 Germinas Boots; then 5 Potions, 5 Hi-Potions, 2 Tents, and 2 Cotton Robes.",
             detail: "Streamside is the guaranteed first Chocograph. Other cards may appear at the Forest, but some treasure sites require Choco's later abilities or access to other continents. Keep collecting those as the Chocobo sidequest opens; this objective covers the two treasures the route sources identify as available now.",
-            objectiveIds: ["disc-1.exploring-lindblum-kingdom.first-chocographs"],
+            objectiveIds: [
+              "disc-1.exploring-lindblum-kingdom.first-chocographs",
+              chocographMapObjectiveId(1),
+              chocographMapObjectiveId(2),
+            ],
           },
         ],
       },
@@ -1426,7 +1435,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             kind: "optional",
             text: "If Choco is available, first return to Chocobo's Forest and play Hot & Cold until Mene gives you Chocograph #4, Healing Shore, unless it is already in your Key Items. Then ride back to Daines-horse Basin, pass through the small crevasse west of the desert and the large whirlwind, and use Gysahl Greens on the tracks at the far west side. Search the grassy shore nearby for the Reef Ability reward.",
             detail: "GameFAQs calls this card “Healing Shore”; Jegged's route page calls it “Healing Water,” though its dedicated Chocograph guide uses Healing Shore. The card is dug up in Chocobo's Forest and its treasure is in Daines-horse Basin. The treasure grants Reef Ability, which lets Choco cross shallow water. Other cards can be dug up now but may require a later Chocobo ability or region to complete; they are outside this partial objective.",
-            objectiveIds: ["disc-1.journey-to-burmecia.chocograph-four"],
+            objectiveIds: ["disc-1.journey-to-burmecia.chocograph-four", chocographMapObjectiveId(4)],
           },
           {
             id: "journey-quina-night",
@@ -4826,7 +4835,11 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             kind: "optional",
             text: "If you dug up the maps earlier, collect Chocograph #15, Dusk Plains, for 12 Phoenix Downs, 14 Ore, Kaiser Knuckles, and an Iron Man Card; collect #16, Forgotten Plains, for 17 Ore, 5 Ethers, 14 Opals, and Demon’s Mail.",
             detail: "Both treasures require Mountain ability and are collected from their world-map locations. GameFAQs notes that these two treasures are available now only if the corresponding Chocographs were already found.",
-            objectiveIds: ["disc-3.forgotten-continent.chocographs-15-16"],
+            objectiveIds: [
+              "disc-3.forgotten-continent.chocographs-15-16",
+              chocographMapObjectiveId(15),
+              chocographMapObjectiveId(16),
+            ],
           },
           {
             id: "forgotten-continent-mountain-cracks",
@@ -5566,15 +5579,35 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "aerial-sky-fragments",
             kind: "optional",
             text: "Return to Chocobo's Forest and Lagoon and keep digging until Mene confirms you have all six fragments for Chocograph #20: Mist Ocean. Read the completed clue, find the treasure, and Choco gains the Sky ability.",
-            detail: "The last fragments in this set become available with the Hilda Garde 3. Choco can now take off and land in forests, opening access to the Air Garden and other isolated locations.",
-            objectiveIds: ["disc-3.aerial-exploration.sky-chocobo"],
+            detail: "The last two pieces become available only after Mount Gulug is completed; the Disc III route has already recovered the Hilda Garde 3 by then. Choco can now take off and land in forests, opening access to the Air Garden and other isolated locations.",
+            objectiveIds: ["disc-3.aerial-exploration.sky-chocobo", chocographPieceObjectiveId, chocographMapObjectiveId(20)],
+          },
+          {
+            id: "aerial-chocograph-forest-maps",
+            kind: "optional",
+            text: "Finish the Forest map cards you have not logged: #3, #6, #8, #10, #11, #13, #14, and #19. Check Choco's required excavation ability for each map. A map card only enables its clue; use the separate treasure route before marking that treasure complete.",
+            detail: "Maps #13, #14, and #19 require Mountain ability to excavate; the others in this group have no listed excavation-ability requirement. For #3, the card itself is a no-ability Forest dig; treasure access differs between GameFAQs (no ability listed) and Jegged (Blue Narciss access, or an airship or Mountain ability). For #6, GameFAQs lists no requirement at the treasure, while RPG Site lists Reef. The source discrepancies are retained, and the safer route collects these treasures on the later revisit.",
+            objectiveIds: [3, 6, 8, 10, 11, 13, 14, 19].map(chocographMapObjectiveId),
+          },
+          {
+            id: "aerial-chocograph-lagoon-maps",
+            kind: "optional",
+            text: "At Chocobo's Lagoon, finish the missing map cards #7, #9, #12, #17, #18, and #22. Use Reef for #7 and #12 and Ocean for #17, #18, and #22; #9 has no listed excavation-ability requirement, although its Lagoon entrance still needs Reef. #22 is dug here even though its treasure is on Likanmak Island and needs Sky ability.",
+            detail: "The ability requirement in the excavation table is separate from the ability needed to reach each treasure. Abandoned Lagoon (#9) cannot be solved until Disc III or later according to GameFAQs, while its map can be dug at the Lagoon earlier.",
+            objectiveIds: [7, 9, 12, 17, 18, 22].map(chocographMapObjectiveId),
           },
           {
             id: "aerial-chocobo-air-garden",
             kind: "optional",
             text: "Read the Chocograph Pieces for Air Garden clues, then search the candidate regions for the large moving shadow. Fly over it and use a Dead Pepper to enter. Dig the Garden's Chocographs #21, #23, and #24, then find the corresponding world-map treasures, including #22: Outer Island 2. Before marking the global Chocograph objective complete, confirm the earlier treasures are collected too.",
             detail: "Treasure directions: #20 is off the northeastern Mist Continent coast near the small islands; #21 is on Korua Island off the northeastern Outer Continent; #22 is on a small island along the northern Outer Continent shore; #23 is on Vile Island; #24 is on the northern Forgotten Continent island near Qu's Marsh. Rewards for #21–24 are Genji Armor/Ragnarok, Pumice Piece/Circlet, Holy Miter, and Ribbon/Rebirth Ring respectively. Sources disagree whether the Air Garden has five or six candidate locations. The moving shadow is the reliable sign, and the three Garden Chocographs are dug up on land rather than the clouds.",
-            objectiveIds: ["disc-3.aerial-exploration.air-garden-treasures", "disc-3.aerial-exploration.all-chocograph-treasures"],
+            objectiveIds: [
+              "disc-3.aerial-exploration.air-garden-treasures",
+              "disc-3.aerial-exploration.all-chocograph-treasures",
+              chocographMapObjectiveId(21),
+              chocographMapObjectiveId(23),
+              chocographMapObjectiveId(24),
+            ],
           },
           {
             id: "aerial-chocobo-paradise",

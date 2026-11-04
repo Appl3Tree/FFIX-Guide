@@ -1,10 +1,17 @@
 import { objectives, type CoverageState } from "./guide.ts";
 import { enemyEncounters, enemyRecords, type EnemyLootSlot, type EnemyTableSlot } from "./enemies.ts";
 import { ffmasterDisc4BlackCatListedItemIds } from "./synthesis.ts";
+import {
+  chocographCatalogSourceIds,
+  chocographMapObjectiveId,
+  chocographMaps,
+  chocographPieceAcquisitionWindows,
+  chocographPieceObjectiveId,
+} from "./chocobo.ts";
 
 const keyItemCatalogSources = ["jegged-key-items", "rpgclassics-key-items"];
 
-export type GameItemCategory = "consumable" | "equipment" | "key-item";
+export type GameItemCategory = "consumable" | "equipment" | "key-item" | "collectible";
 
 export type ItemAcquisitionMethod =
   | "starting-inventory"
@@ -20,6 +27,7 @@ export type ItemAcquisitionMethod =
   | "steal"
   | "drop"
   | "ability-extract"
+  | "hot-and-cold"
   | "chocograph"
   | "item-exchange"
   | "auction"
@@ -4360,7 +4368,51 @@ const game8SummitStationShopItemIds = new Set([
   "game-item.soft", "game-item.antidote", "game-item.eye-drops", "game-item.tent",
 ]);
 
+const chocographGameItems: GameItem[] = [
+  ...chocographMaps.map((map): GameItem => ({
+    id: `game-item.chocograph-${map.number}`,
+    name: `Chocograph #${map.number}: ${map.name}`,
+    category: "collectible",
+    sourceIds: [...chocographCatalogSourceIds],
+    verification: "partial",
+  })),
+  {
+    id: "game-item.chocograph-piece",
+    name: "Chocograph Piece",
+    category: "collectible",
+    sourceIds: [...chocographCatalogSourceIds],
+    verification: "partial",
+  },
+];
+
+const chocographMapPaths: ItemAcquisitionPath[] = chocographMaps.map((map): ItemAcquisitionPath => ({
+  id: `item-path.${map.chapterId}.chocograph-${map.number}-map`,
+  itemId: `game-item.chocograph-${map.number}`,
+  chapterId: map.chapterId,
+  method: "hot-and-cold",
+  quantity: 1,
+  availability: map.number === 20 ? "conditional" : "single-use",
+  conditions: map.number === 20
+    ? `The Mist Ocean map unlocks after all six Chocograph Pieces are found. Select the completed map in the Chocograph menu before looking for its separate world-map treasure at ${map.treasureLocation}; solving that treasure requires ${map.treasureAbility}.`
+    : `Excavate this map at ${map.digSite}${map.digAbility === "None" ? " with no special Choco ability" : ` with Choco's ${map.digAbility} ability`}. Finding the map and collecting its separate world-map treasure are distinct steps. The treasure is at ${map.treasureLocation}; its listed Chocobo requirement is ${map.treasureAbility}. The cited PlayStation guide reports that only one new map and one Piece can be found in the same Hot & Cold game.`,
+  walkthroughObjectiveIds: [chocographMapObjectiveId(map.number)],
+  sourceIds: [...chocographCatalogSourceIds],
+}));
+
+const chocographPiecePaths: ItemAcquisitionPath[] = chocographPieceAcquisitionWindows.map((window): ItemAcquisitionPath => ({
+  id: `item-path.${window.chapterId}.chocograph-piece-${window.id}`,
+  itemId: "game-item.chocograph-piece",
+  chapterId: window.chapterId,
+  method: "hot-and-cold",
+  quantity: window.quantity,
+  availability: "conditional",
+  conditions: `${window.condition} Excavate the piece at ${window.location}. Pieces are assigned to specific sites; at most one piece can be recovered in a single Hot & Cold game.`,
+  walkthroughObjectiveIds: [chocographPieceObjectiveId],
+  sourceIds: [...chocographCatalogSourceIds],
+}));
+
 export const gameItems: GameItem[] = ([
+  ...chocographGameItems,
   { id: "game-item.autograph", name: "Autograph", category: "key-item", sourceIds: [...lindblumFirstVisitPickupSources, "gamefaqs-missables-71891", "gamefaqs-missables-21725"], verification: "partial" },
   { id: "game-item.coral-ring", name: "Coral Ring", category: "equipment", sourceIds: [...lindblumFirstVisitPickupSources, "gamefaqs-hunt-minigame-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-abilities-71891", "rpgclassics-synthesis", "drslice-treno-synthesis-disc2", "ffwiki-treno", "gamerguides-treno", "cour89-coral-ring", "kamigame-coral-ring", "ffexodus-synthesis", "gorillawiki-treno-shops"], verification: "partial" },
   { id: "game-item.master-hunter", name: "Master Hunter", category: "key-item", sourceIds: [...lindblumFirstVisitPickupSources, "gamefaqs-hunt-minigame-71891"], verification: "partial" },
@@ -10020,6 +10072,8 @@ const sideQuestKeyItemPaths: ItemAcquisitionPath[] = [
 ];
 
 export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
+  ...chocographMapPaths,
+  ...chocographPiecePaths,
   ...storyKeyItemPaths,
   ...sideQuestKeyItemPaths,
   ...trenoDisc2SynthesisPaths,
