@@ -64,7 +64,7 @@ Project tracking: [task backlog](TASK_BACKLOG.md) · [coverage matrix](CONTENT_C
 - Stable progress IDs and a merge-ready per-objective mark model.
 - Profile-aware warning states, separate warning acknowledgements, and a confirmation gate before moving past known high/critical cutoff windows.
 - Data integrity audit and unit tests for progress normalization and mark merging.
-- Firebase authentication and Firestore synchronization are **not wired yet**. The UI is clear that progress currently stays on the device.
+- Optional Firebase Authentication and Firestore sync are implemented. With project configuration, Google sign-in, per-user cloud storage, explicit first-sync choices, three-way conflict review, and offline-safe local progress are available. Local Auth/Firestore Emulator checks and a same-account two-origin sync smoke have passed; production sign-in and physical-device acceptance remain open.
 
 See [PROJECT_PLAN.md](PROJECT_PLAN.md) and [CONTENT_COVERAGE.md](CONTENT_COVERAGE.md) for the phased work and coverage state.
 See [ROUTE_SIMULATION.md](ROUTE_SIMULATION.md) for the static chapter-by-chapter playthrough log, Movie Critic branch simulation, and remaining route checkpoints.
@@ -95,13 +95,13 @@ The Vite base path is set to `/FFIX-Guide/`. The build copies `index.html` to `4
 
 Progress is stored in the browser under `FFIX-Guide.progress`. A profile contains its goal, route, specific platform release, optional manually entered game clock, recorded Excalibur II checkpoint times, objective marks, and warning acknowledgements. Missable records show actionable, available-later, missed, recoverable, complete, unplaced, or excluded status. Before advancing the current area past known high/critical warning windows, the guide asks the player to review and acknowledge them. Acknowledgement is separate from objective completion. The timer shows time remaining to 12 hours and compares the entered clock with the selected source checkpoint; it warns when the clock is more than five minutes behind that target. The 45 checkpoint targets are source-reported for original PlayStation NTSC baseline paths A, B, and Level 1; they have not been independently timed and are not verified for other releases or alternate stat paths. The app does not read game save files. Older broad PlayStation/mobile profile values remain readable in restored backups. Export downloads all profiles as JSON; restore replaces the browser library with a validated backup.
 
-Objective IDs are stable domain identifiers, not list positions or UI labels. An unchecked change is represented as a timestamped `false` mark, so a future sync merge can preserve removals instead of treating every checkbox as an add-only set. Cloud conflict resolution and cross-device validation are still outstanding work.
+Objective IDs are stable domain identifiers, not list positions or UI labels. An unchecked change is represented as a timestamped `false` mark, so sync can preserve removals instead of treating every checkbox as an add-only set. Local emulator checks cover conflict resolution and offline recovery; production authentication and physical-device sync still need owner acceptance.
 
 ## Firebase and security
 
-Firebase is not yet initialized by the application. The dependency and blank `.env.example` are scaffolding only; progress currently remains in the browser. Do not configure Firebase or add GitHub Actions values until the integration, data schema, security rules, and emulator tests are ready.
+Firebase initializes only when all four required public web-app values are present: `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, and `VITE_FIREBASE_APP_ID`. The checked-in `.env.example` is intentionally blank, so a local build without `.env.local` stays local-only. The Auth/Firestore client, schema validation, per-user Rules, offline reconciliation, conflict handling, and Emulator checks are implemented.
 
-The eventual web-app configuration is public client configuration, not a password or service-account credential. Authentication, per-user Firestore rules, authorized domains, API-key restrictions, and optional App Check provide security. See [USER_SETUP_CHECKLIST.md](USER_SETUP_CHECKLIST.md) for the ordered account-side actions and current status; Codex will fill in exact provider, rules, index, and variable instructions after implementation.
+For local development, copy the required values from your Firebase web app into an ignored `.env.local`; never commit that file. For deployment, add the same values as GitHub Actions **Variables**. These are public browser configuration, not passwords, service-account credentials, or OAuth secrets. Google Authentication, per-user Firestore Rules, authorized-domain restrictions, and API-key restrictions provide the access boundary. See [USER_SETUP_CHECKLIST.md](USER_SETUP_CHECKLIST.md) for the exact owner setup sequence. No production Firebase project or deployed sync configuration has been verified in this checkout.
 
 ## GitHub Pages deployment
 
@@ -114,6 +114,7 @@ Enable GitHub Pages with **GitHub Actions** as the source. The checkout has loca
 - `src/data/guide.ts` — game scope, source records, missable records, objective records, and chapter inventory.
 - `src/data/walkthrough.ts` — authored walkthrough sections and source-linked steps; current partial coverage spans nine Disc I chapters, sixteen Disc II chapters, fourteen Disc III chapters, and five Disc IV chapters through Necron and the ending.
 - `src/domain/progress.ts` — versioned local library, stable profiles, checkpoint split persistence, and merge-ready objective marks.
+- `src/domain/cloudProgress.ts`, `src/domain/sync.ts`, and `src/hooks/useCloudSync.ts` — optional Firebase persistence, three-way reconciliation, and sync state; `firestore.rules` enforces per-user access.
 - `src/data/excalibur2.ts` — source-target checkpoint schedule and manual save-clock parsing/formatting.
 - `src/data/ates.ts` — source-linked ATE scene records, individual progress IDs, prerequisites, and the Movie Critic target/branch data.
 - `src/App.tsx` and `src/styles.css` — responsive guide workspace.

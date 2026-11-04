@@ -471,7 +471,7 @@ The current layout includes responsive breakpoints, semantic buttons and labels,
 3. **Partially passed:** Enter a manual game clock and reload; the value persists. Clear and reload the field as part of the full release pass.
 4. Create two profiles; change goal, platform, and marks independently; export and restore the full library.
 5. **Partially passed:** Search for an authored walkthrough fact and navigate to its chapter; the Alexandria Moonstone check synchronizes with the missable warning state. Evil Forest content and responsive behavior are checked, but its profile-specific interactions still need a direct UI scenario.
-6. **Unit tests passed:** A newer uncheck wins as a tombstone, equal-timestamp merges resolve deterministically, and both exact and legacy platform selections survive normalization. Cross-device sync and conflict review UI do not exist yet.
+6. **Unit tests passed:** A newer uncheck wins as a tombstone, equal-timestamp merges resolve deterministically, and both exact and legacy platform selections survive normalization. The Firebase emulator browser smoke also verified same-account conflict resolution across two origins, sync/reload, second-account first-link, and offline/reconnect; production account isolation and physical-device behavior remain open.
 7. Run the entire standard walkthrough and Excalibur II route with chapter exit gates, source links, treasure/ATE/achievement trackers, and no impossible completion states.
 
-Scenarios 4–7 remain incomplete overall because profile management, content, and cloud sync systems are unfinished. Do not report them as passed.
+Scenarios 4–7 remain incomplete overall because full profile/export/restore, content, and route scenarios are unfinished; local Firebase sync and conflict handling are implemented and smoke-checked, while production validation remains open. Do not report them as passed.

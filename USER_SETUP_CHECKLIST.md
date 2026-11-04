@@ -1,4 +1,6 @@
 # User setup checklist
+Latest Codex update: Corrected the Firebase setup status: Google sign-in, Firestore sync, security rules, reconciliation, offline recovery, and local emulator/two-origin checks are implemented; the README no longer calls them scaffolding. Updated the Pages workflow to read public Firebase web config from GitHub Actions Variables, matching the owner instructions. The local template has no project config, so local builds remain local-only until configured; production project creation and live acceptance are still pending. No account, deployment, push, or Actions run occurred. Tests were not run for this documentation/workflow-only change.
+
 Latest Codex update: FFUniverse's Swedish guide lists Cotton Robe from Wrist + Steepled Hat for 1,000 Gil in its Disc II Black Mage Village table. Its Disc IV return passage directs players to shop for some new stock and presents selected lists, without claiming a complete carried-forward inventory; Cotton Robe's omission therefore does not resolve Disc IV Black Cat availability. The route remains `window-unverified`. Linked the source through the item, recipe, candidate, objective, walkthrough, research register, and audit. Lint, typecheck, production build, and diff check pass; audit reports 0 errors and 190 coverage warnings. Tests were not run. Scope: 44 chapters, 143 missables, 883 objectives, 537 sources, 266 items, and 1,732 paths. Build: main JS 1,362.52 kB, walkthrough JS 656.15 kB, Reference JS 1,610.27 kB, CSS 80.67 kB; Vite's large-chunk advisory remains. Direct gameplay and release verification remain open. No owner-side setup, deployment, or GitHub Actions action changed.
 
 Latest Codex update: FFUniverse's Swedish FFIX guide lists 250-Gil Glass Armlet in the Disc II Lindblum and Treno tables, then omits it from the detailed Disc III tables for both cities. These omissions are table-only counterevidence because exhaustivity, platform/build, and live stock are not established; both Disc III routes remain `window-unverified`. Linked the existing source through the item, paths, stock objectives, walkthrough, research register, and audit. Lint, build/typecheck, data audit (0 errors; 190 coverage warnings), and `git diff --check` pass; tests were not run. Scope: 44 chapters, 143 missables, 883 objectives, 537 sources, 266 items, and 1,732 paths. Build: 1,362.13 kB main JS, 655.82 kB walkthrough JS, 1,609.62 kB Reference JS, and 80.67 kB CSS; Vite's large-chunk advisory remains. Direct gameplay and release verification remain open. No owner-side setup, deployment, or GitHub Actions action changed.
@@ -110,7 +112,7 @@ Earlier Codex update: Reconciled the Ipsen Mogshop Coronet route: GameFAQs Shops
 Earlier Codex update: Reconciled Lindblum's Grotto-entry cutoff across GameFAQs, Gamer Guides, GameRevolution, EliteGrindLab, and VGR. City/district access and trolley service are tracked as separate source-supported cutoffs at entry; GameFAQs' Dragon's Gate passage does not say trolley service continues before Grotto completion. The Dragon's Gate merchant remains accessible. Kept the pre-entry Javelin purchase as the safe route and its later item-type recovery, with direct game/release verification open. Updated route, missable, cutoff, source, and walkthrough text plus regression/audit checks. `npm test` passes 118/118; lint, typecheck, data audit, production build, and `git diff --check` pass. Audit: 0 errors, 189 coverage warnings, 44 chapters, 143 missables, 866 objectives, 444 sources, and 103 cutoff windows. Catalog: 242 items, 1,542 paths, 55 recipes, 119 inventory targets, and 243 ability claims. Build: 2,578.27 kB JavaScript (625.70 kB gzip), 61.11 kB CSS (12.91 kB gzip); Vite's >500 kB chunk advisory remains. Browser, gameplay, and release verification remain open; no account-side setup changed and no GitHub Actions run was triggered.
 Earlier Codex update: Linked the seven remaining priced limited-window shop paths to route checkpoints: Atla's Headgear (330 Gil) and Magus Hat (400), Summit Station's Magus Hat (400) and Rubber Helm (250), Treno's Glass Armlet (250), Black Mage Village's Bone Wrist (330), and Esto Gaza's Gladius (2,300). Added the Atla and Black Mage Village stock objectives and linked the other paths to existing checkpoints; route notes retain Summit's first-visit restriction, Alexandria recovery, and the disputed later Treno Glass Armlet listing. Added regression/source checks and audit invariants. `npm test` passes 118/118; lint, TypeScript, data audit, production build, and `git diff --check` pass. Audit: 0 errors, 189 coverage warnings, 44 chapters, 143 missables, 866 objectives, 444 sources, and 102 cutoff windows. Catalog: 242 items, 1,542 paths, 55 recipes, 119 inventory targets, and 243 ability claims. No limited-window shop or Mogshop path in the catalog lacks a walkthrough objective link; the tracked shop review now links 60 priced paths. Build: 2,576.02 kB JavaScript (625.19 kB gzip), 61.11 kB CSS (12.91 kB gzip); Vite's >500 kB chunk advisory remains. Browser, gameplay, and release verification remain open; no account-side setup action changed and no GitHub Actions run was triggered.
 
-This is the consolidated list of actions that need the project owner's GitHub or Firebase account, a real sign-in, or a second device. The production build currently stores progress in this browser only. Core Firebase initialization, sync, offline recovery, and conflict handling pass local emulator checks, so task 3 is **Ready for User**; later Firebase steps remain blocked until their dependencies are satisfied.
+This is the consolidated list of actions that need the project owner's GitHub or Firebase account, a real sign-in, or a second device. This checkout has no Firebase project config, so its local production build stores progress in this browser only. Firebase initialization, sync, offline recovery, conflict handling, Rules tests, and a same-account two-origin smoke pass locally; task 3 is **Ready for User**, while tasks 4–7 depend on the project, repository, and deployment setup.
 
 Previous Codex update: Dali Dagger Tries Harder trigger review: Added TrueAchievements' search-indexed Xbox walkthrough as source-limited evidence. It places the ATE check after returning from the eastern field to the Inn, before Vivi; GameFAQs, Jegged, and Gamer Guides describe town prompts around Vivi or after screen changes. The TrueAchievements page returned HTTP 402, so exact trigger timing remains unverified. The route now checks on the Inn return and again after Vivi if needed, keeps the Weapon Shop closed until the ATE appears, and preserves the six-scene Dali route. Added source, ATE/missable/walkthrough links, and audit/regression coverage. `npm test` passes 110/110; lint, typecheck, data audit, production build, and `git diff --check` pass. Audit: 0 errors, 189 coverage warnings, 1,542 acquisition paths, 154 partial enemy records across 37 chapter slices, and 144 encounter groups; scope includes 44 chapters, 143 missables, 859 objectives, 444 sources, and 102 cutoff windows. Build: 2,565.13 kB JavaScript (622.58 kB gzip), 61.11 kB CSS (12.91 kB gzip); Vite's chunk-size advisory remains. Browser, gameplay, and release verification remain open. No account-owner setup action changed.
 Previous Codex update: Cleyra evacuation final-response source review: Added Final Fantasy Wiki's search-indexed Cleyra article as secondary evidence. It says either final observatory response leads to the same outcome and that saving all residents earns Out of Harm's Way in newer versions. Direct page access returned HTTP 402, while Jegged, Gamer Guides, and PlayStationTrophies specify Not Yet; the discrepancy remains unresolved and no release-specific behavior is established. Kept Not Yet as the conservative recommendation. Linked the source to the missable, achievement, cutoff, and walkthrough records and added audit/regression coverage. `npm test` passes 110/110; lint, typecheck, data audit, production build, and `git diff --check` pass. Audit: 0 errors, 189 coverage warnings, 1,542 acquisition paths, 154 partial enemy records across 37 chapter slices, and 144 encounter groups; scope includes 44 chapters, 143 missables, 859 objectives, 443 sources, and 102 cutoff windows. Build: 2,562.75 kB JavaScript (621.78 kB gzip), 61.11 kB CSS (12.91 kB gzip); Vite's chunk-size advisory remains. Browser, gameplay, and release verification remain open. No account-owner setup action changed.
@@ -192,6 +194,8 @@ The Alexandria and three Disc IV rejoin evidence corrections were also local; no
 Statuses use the project vocabulary: **Not Started**, **Blocked**, **Ready for User**, **In Progress**, and **Completed**. Do not send passwords, access tokens, service-account JSON, or Firebase config values in chat. Firebase web-app config is included in browser builds, so it is public configuration rather than a secret; access must be protected by Authentication, Firestore rules, and domain/API restrictions.
 
 ## Current project milestone
+
+Latest local update (2026-11-03): Firebase sync implementation and emulator coverage were already complete, but README/setup wording incorrectly called it unwired and the Pages workflow read browser config from Secrets. Corrected the descriptions and switched the workflow to GitHub Actions Variables, which match the public client configuration. No local Firebase project config is present; task 3 (create project and web app) remains **Ready for User**, and production auth/deployment/multi-device acceptance remain blocked on owner setup. No push or Actions run occurred. Tests were not run for this documentation/workflow-only update.
 
 Latest local update (2026-11-03): Added the source-listed Treno Rune Tooth recipe from two Mythril Daggers, with GameFAQs Shops at 1,000 Gil versus RPGClassics and Gorilla Wiki at 2,000 Gil. The guide instructs players to confirm the displayed fee. Lint and production build pass; audit reports 0 errors and 190 coverage warnings. Tests were not run. Direct menu/release verification remains open; no account-owner setup changed.
 Latest local update (2026-11-01): Cour89's direct Lindblum shop table lists Glass Armlet for 250 Gil in Disc I and Disc II, then omits it from the combined Disc III–IV inventory. Its compatibility banner names modern releases but neither verifies live stock nor separates inventory by build. Linked this scoped counterevidence to the item, Disc I/II paths, disputed Disc III candidate, optional displayed-stock objective, walkthrough, source register, audit, and regression test; Jegged and Xenomic's positive Disc III listings remain in conflict, so the candidate stays `window-unverified`. Validation: 190/190 tests, lint, typecheck, audit (0 errors; 190 coverage warnings), production build, and `git diff --check` pass. Audit scope: 44 chapters, 143 missables, 878 objectives, 519 sources, 265 items, and 1,703 paths. Build: 3,506.19 kB JS and 79.47 kB CSS; Vite's chunk advisory remains. Direct game/release verification remains open.
@@ -328,8 +332,8 @@ The preceding B01 cutoff slice links all 133 missable warnings to 85 cutoff wind
 | 3 | Create the Firebase project and web app | Required for cross-device sync | Ready for User | Core local Firebase initialization, schema, and synchronization checks pass |
 | 4 | Enable Google Authentication and authorized domains | Required for cross-device sync | Blocked | Task 3 and Codex's tested Google sign-in flow |
 | 5 | Create Firestore and apply reviewed rules | Required for cross-device sync | Blocked | Task 3 and Codex's emulator-tested `firestore.rules` |
-| 6 | Add production Firebase web config to GitHub Actions | Required for cloud-enabled deployment | Blocked | Tasks 3–5 and Codex's checked-in workflow update |
-| 7 | Run live account, sync, and multi-device acceptance checks | Required for production functionality | Blocked | Tasks 2–6 and a deployed release candidate |
+| 6 | Add production Firebase web config to GitHub Actions Variables | Required for cloud-enabled deployment | Blocked | Tasks 1 and 3–5 owner setup |
+| 7 | Run live account, sync, and multi-device acceptance checks | Required for production functionality | Blocked | Tasks 1–6 and a deployed release candidate |
 | 8 | Enable optional App Check | Optional hardening | Blocked | Cloud sync is live and Firebase App Check support is implemented |
 
 ## 1. Create the GitHub repository
@@ -397,7 +401,7 @@ The preceding B01 cutoff slice links all 133 missable warnings to 85 cutoff wind
 ## 4. Enable Authentication and authorized domains
 
 **Priority:** Required for cross-device sync  
-**Status:** Blocked pending Task 3 and deployed-origin authentication verification
+**Status:** Blocked pending Task 3; deployed-origin authentication verification follows deployment
 **Purpose:** Users need an account to access their own cloud-synced profiles. The implementation selects Google as the only initial provider and exposes sign-in only when the required Firebase configuration is present.
 
 ### Exact instructions when unblocked
@@ -415,18 +419,18 @@ The preceding B01 cutoff slice links all 133 missable warnings to 85 cutoff wind
 ## 5. Create Firestore and apply security rules/indexes
 
 **Priority:** Required for cross-device sync  
-**Status:** Blocked pending Task 3 and production Rules verification
+**Status:** Blocked pending Task 3; production Rules verification follows deployment
 **Purpose:** The app must synchronize private user data without allowing unauthenticated access or cross-user reads and writes.
 
 ### Exact instructions when unblocked
 
 1. In Firebase Console, open **Firestore Database** and choose **Create database**.
-2. Select **Production mode**, then choose the region documented by Codex. Do not start with open/test rules.
+2. Select **Production mode** and choose the database location that best fits the intended users. Firestore's location cannot be changed after creation; record the selected region in your project notes. Do not start with open/test rules.
 3. Open **Firestore Database → Rules** and publish the exact reviewed contents of the repository's `firestore.rules`, or follow Codex's Firebase CLI command if deployment through the CLI is selected.
 4. The initial design uses a direct document read/write and needs no composite index.
 5. Do not add an Admin SDK service-account key to the browser app, repository, or chat. The web client must be protected by Authentication and Firestore Security Rules.
 
-**Required values:** Database region and rules contents will be selected or authored by Codex and recorded here before this becomes **Ready for User**. The initial path is `users/{uid}/guides/FFIX-Guide`. Never use `allow read, write: if true` in production.
+**Required values:** Select a Firestore location and publish the checked-in `firestore.rules` contents. The initial path is `users/{uid}/guides/FFIX-Guide`; no composite index is required. Never use `allow read, write: if true` in production.
 **Depends on:** Task 3 and Codex's tested `firestore.rules` and schema.
 **Verification:** Emulator tests prove owner-only reads/writes, deny unauthenticated access, deny cross-user access, reject malformed envelopes, unknown fields, invalid revisions, and unsupported profile counts, and allow valid same-user sync. Client tests separately reject malformed nested profiles and progress above the 400 KiB cap. Codex then verifies a production smoke test. See Firebase's [Firestore Rules testing guide](https://firebase.google.com/docs/firestore/security/test-rules-emulator).
 **Codex follow-up:** Confirm deployed rules and indexes match the tested source, and check the Firebase console for errors.
@@ -434,25 +438,25 @@ The preceding B01 cutoff slice links all 133 missable warnings to 85 cutoff wind
 ## 6. Configure production web-app values in GitHub Actions
 
 **Priority:** Required if the deployed cloud-enabled app reads Firebase config at build time  
-**Status:** Blocked until the integration and workflow are ready  
+**Status:** Blocked pending the Firebase project, web app, and repository setup
 **Purpose:** The Pages build needs the same Firebase web app config used in local development. These values are public client configuration, not private credentials.
 
 ### Exact instructions when unblocked
 
 1. Open the repository's **Settings → Secrets and variables → Actions → Variables**.
-2. Add the exact `VITE_FIREBASE_*` variable names listed by Codex and copy each corresponding value from **Firebase Console → Project settings → General → Your apps → Firebase SDK snippet → Config**.
-3. Do not create service-account secrets for a browser-only Firebase client. If Codex later proves a private deployment credential is needed, Codex will document the exact secret, scope, rotation, and reason before asking you to add it.
-4. After the workflow uses the correct variables, run **Actions → Build and deploy FFIX Guide** and confirm it completes.
+2. Add the exact `VITE_FIREBASE_*` variable names listed below and copy each corresponding value from **Firebase Console → Project settings → General → Your apps → Firebase SDK snippet → Config**.
+3. Do not create service-account secrets for this browser-only Firebase client.
+4. After adding the variables, run **Actions → Build and deploy FFIX Guide** and confirm it completes.
 
-**Required values:** `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, and `VITE_FIREBASE_APP_ID`. The storage bucket, sender ID, and measurement ID are optional. Codex must update the workflow to pass public config as build variables before this step is unblocked.
-**Depends on:** Tasks 3–5 and Codex's checked-in workflow change.  
+**Required values:** `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, and `VITE_FIREBASE_APP_ID`. `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID`, and `VITE_FIREBASE_MEASUREMENT_ID` are optional. The checked-in workflow now reads these values from Actions Variables and passes them to the production build; no GitHub secrets or service-account key are required.
+**Depends on:** Tasks 1 and 3–5.
 **Verification:** The Pages build succeeds, initializes the expected Firebase project, and contains no private key or service-account data.  
 **Codex follow-up:** Inspect build logs, deployment, Auth callbacks, and Firestore connectivity.
 
 ## 7. Perform live production acceptance checks
 
 **Priority:** Required for production functionality  
-**Status:** Blocked until the release candidate is deployed and cloud sync is implemented  
+**Status:** Blocked until the release candidate is deployed with Firebase configuration
 **Purpose:** Only the owner can verify their real account, browser policies, and second-device behavior.
 
 ### Exact instructions
