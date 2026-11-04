@@ -2502,6 +2502,14 @@ export const sources = [
     notes: "The search-indexed Japanese item entry gives an 800-Gil price and lists Lindblum (Disc I only), Burmecia, South Gate (Disc II only), and Treno (Disc II onward). Direct page retrieval returned a cache miss, so treat this as indexed secondary evidence. Its Lindblum timing counters GameFAQs Shops' positive Disc II row but does not prove absent live stock or modern-release behavior; keep the candidate window-unverified.",
   },
   {
+    id: "ffsky-armor-shops",
+    title: "Final Fantasy IX Shop List — Armor",
+    publisher: "FFSKY (Tianhuan Forum)",
+    url: "https://dqm3.ffsky.com/article/bc5739_a6879.aspx",
+    accessed: "2026-11-04",
+    notes: "The search-indexed 2004 Japanese shop guide has a disc-indexed armor matrix with separate columns for Lindblum's weapon shop in Disc I and Disc II. Its Linen Cuirass row gives a price of 800 Gil and marks the Disc I Lindblum shop but not the separate Disc II Lindblum shop. Direct page retrieval returned a cache miss, so treat this as indexed published-table counterevidence to GameFAQs Shops' positive Disc II listing, not as live-menu or modern-build evidence.",
+  },
+  {
     id: "ffdic-cotton-robe",
     title: "防具/〖木綿のローブ〗 — Final Fantasy IX item entry",
     publisher: "Final Fantasy terminology and strategy wiki (FF用語辞典 Wiki*)",
@@ -6147,7 +6155,7 @@ const objectiveRecords: GameObjective[] = [
     id: "disc-2.return-to-lindblum.cleyra-recovery-shops",
     title: "Check post-Cleyra Lindblum stock for missed item types",
     category: "collection",
-    sourceIds: ["gamefaqs-return-to-lindblum-71891", "gamefaqs-shops-71891", "gamefaqs-items-71891", "rpgclassics-shops", "ffwiki-lindblum", "neoseeker-lindblum-shops", "cour89-lindblum-shops", "cavesofnarshe-ff9-disc-2-map", "ffuniverse-ff9-guide", "gamefaqs-synthesis-xiamut-38565", "papastew-ff9-armor", "ffdic-linen-cuirass", "rapla-ff9-armor"],
+    sourceIds: ["gamefaqs-return-to-lindblum-71891", "gamefaqs-shops-71891", "gamefaqs-items-71891", "rpgclassics-shops", "ffwiki-lindblum", "neoseeker-lindblum-shops", "cour89-lindblum-shops", "cavesofnarshe-ff9-disc-2-map", "ffuniverse-ff9-guide", "gamefaqs-synthesis-xiamut-38565", "papastew-ff9-armor", "ffdic-linen-cuirass", "rapla-ff9-armor", "ffsky-armor-shops"],
     chapterIds: ["disc-2.return-to-lindblum"],
     profileIds: ["comprehensive", "perfect", "custom"],
     verification: "partial",
