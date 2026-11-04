@@ -6513,6 +6513,12 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             objectiveIds: ["disc-4.return-to-gaia.island-blue-magic"],
           },
           {
+            id: "gaia-return-bandersnatch-loot",
+            kind: "optional",
+            text: "If Bandersnatch appears in a modeled Mist Continent pool, try its Common Potion and Uncommon Tent steals. A normal KO guarantees Phoenix Down and may yield Ore from the Common drop slot.",
+            detail: "Opa-Til reports Potion at 100%, Tent at 25%, Phoenix Down at 100%, and Ore at 37.5%; these rates are source-reported, not verified in a live release. The linked repeatable pools cover four named Disc III areas, two named Disc IV areas, and the broad Disc IV Mist roster. No exact encounter frequency or world-map tile is inferred.",
+          },
+          {
             id: "gaia-return-chocobo-prerequisites",
             kind: "optional",
             text: "Before starting the Beach quest, confirm all 24 Chocograph treasures and all eight Dead Pepper treasure caches: three treasure-producing Mountain Cracks and five Dive Spots, including Disc IV Dive Spot #5. Also open the separate Mognet Central crack and make sure the Chocobo's Paradise entrance is accessible.",

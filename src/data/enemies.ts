@@ -395,8 +395,8 @@ function localEnemy(record: LocalEnemyInput): EnemyRecord {
   return chapterEnemy(record, mountGulugChapterId, mountGulugEnemySources);
 }
 
-function disc4WorldMapEnemy(record: LocalEnemyInput, bestiarySourceId: string): EnemyRecord {
-  return chapterEnemy(record, returnToGaiaChapterId, [enemyListSourceId, "gamefaqs-abilities-71891", bestiarySourceId]);
+function disc4WorldMapEnemy(record: LocalEnemyInput, bestiarySourceId: string, additionalSourceIds: string[] = []): EnemyRecord {
+  return chapterEnemy(record, returnToGaiaChapterId, [enemyListSourceId, "gamefaqs-abilities-71891", bestiarySourceId, ...additionalSourceIds]);
 }
 
 function disc4WorldMapStats(entries: [EnemyStatField, number][], bestiarySourceId: string): EnemyStatClaim[] {
@@ -3899,8 +3899,16 @@ const disc4WorldMapEnemyRecords: EnemyRecord[] = [
     name: "Bandersnatch",
     encounterIds: [],
     stats: disc4WorldMapStats([["level", 14], ["HP", 899], ["MP", 464], ["EXP", 787], ["AP", 2], ["Gil", 347]], "rpgclassics-bestiary-a-c"),
-    steals: [enemyLoot("common", "game-item.potion"), enemyLoot("uncommon", "game-item.tent"), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", null, "Nothing")],
-    drops: [enemyLoot("always", "game-item.phoenix-down"), enemyLoot("common", "game-item.ore"), enemyLoot("uncommon", null, "Nothing"), enemyLoot("rare", null, "Nothing")],
+    steals: [
+      sourcedLoot("common", "game-item.potion", [enemyListSourceId, "opatil-steal-list"]),
+      sourcedLoot("uncommon", "game-item.tent", [enemyListSourceId, "opatil-steal-list"]),
+      enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", null, "Nothing"),
+    ],
+    drops: [
+      sourcedLoot("always", "game-item.phoenix-down", [enemyListSourceId, "opatil-drop-list"]),
+      sourcedLoot("common", "game-item.ore", [enemyListSourceId, "opatil-drop-list"]),
+      enemyLoot("uncommon", null, "Nothing"), enemyLoot("rare", null, "Nothing"),
+    ],
     facts: [
       enemyFact("type", "Beast"),
       enemyFact("elemental-weakness", "None listed"),
@@ -3912,7 +3920,7 @@ const disc4WorldMapEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Guard against Sleep and exploit Beast Killer", detail: "Tongue can put a character to sleep; Rush and Thundara deal damage. The source recommends Beast Killer.", sourceIds: [enemyListSourceId] }],
     routeObjectiveIds: [disc4WorldMapBlueMagicObjectiveId],
     notes: ["GameFAQs and RPGClassics agree on Level 14, HP 899, MP 464, 787 EXP, 347 Gil, Pumpkin Head, and the listed item identities. RPGClassics calls out Alexandria Castle and Alexandria Plateau; GameFAQs includes the plateau version in the Disc IV Mist Continent roster."],
-  }, "rpgclassics-bestiary-a-c"),
+  }, "rpgclassics-bestiary-a-c", ["opatil-steal-list", "opatil-drop-list"]),
   disc4WorldMapEnemy({
     id: "enemy.gigan-octopus",
     name: "Gigan Octopus",

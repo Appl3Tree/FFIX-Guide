@@ -6949,6 +6949,15 @@ const griffinLootEncounterIds = [
   "encounter.fossil-roo.random-pool",
   "encounter.return-to-gaia.outer-continent-world-map",
 ];
+const bandersnatchLootEncounterIds = [
+  "encounter.mist-continent-disc-3.edgecry-coast",
+  "encounter.mist-continent-disc-3.togull-beach",
+  "encounter.mist-continent-disc-3.zamo-basin",
+  "encounter.mist-continent-disc-3.alexandria-plateau",
+  "encounter.mist-continent-disc-4.togull-beach",
+  "encounter.mist-continent-disc-4.alexandria-plateau",
+  "encounter.return-to-gaia.mist-continent-world-map",
+];
 const griffinRecord = enemyRecords.find((enemy) => enemy.id === "enemy.griffin");
 const trenoGriffinRecord = enemyRecords.find((enemy) => enemy.id === "enemy.griffin-treno-arena");
 const griffinLootPaths = itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.griffin");
@@ -6988,6 +6997,42 @@ if (
   itemAcquisitionPaths.some((path) => path.enemyId === "enemy.griffin-treno-arena")
 ) {
   errors.push("Ordinary Griffin's four repeatable loot paths must link all nine modeled pools, exact slots, source-reported Opa-Til rates, and Fossil Roo guidance while excluding Treno's no-loot arena form.");
+}
+const bandersnatchRecord = enemyRecords.find((enemy) => enemy.id === "enemy.bandersnatch");
+const bandersnatchLootPaths = itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.bandersnatch");
+const bandersnatchWalkthroughSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-4.return-to-gaia")
+  ?.sections.find((section) => section.id === "gaia-return-world-map-sidequests");
+const bandersnatchLootStep = bandersnatchWalkthroughSection?.steps.find((step) => step.id === "gaia-return-bandersnatch-loot");
+const bandersnatchPathExpectations = [
+  { id: "item-path.disc-4.return-to-gaia.bandersnatch-potion-common-steal", itemId: "game-item.potion", method: "steal", slot: "common", rate: "100%" },
+  { id: "item-path.disc-4.return-to-gaia.bandersnatch-tent-uncommon-steal", itemId: "game-item.tent", method: "steal", slot: "uncommon", rate: "25%" },
+  { id: "item-path.disc-4.return-to-gaia.bandersnatch-phoenix-down-always-drop", itemId: "game-item.phoenix-down", method: "drop", slot: "always", rate: "100%" },
+  { id: "item-path.disc-4.return-to-gaia.bandersnatch-ore-common-drop", itemId: "game-item.ore", method: "drop", slot: "common", rate: "37.5%" },
+] as const;
+if (
+  !bandersnatchRecord || bandersnatchRecord.encounterIds.length !== bandersnatchLootEncounterIds.length ||
+  JSON.stringify(bandersnatchRecord.encounterIds) !== JSON.stringify(bandersnatchLootEncounterIds) ||
+  !bandersnatchRecord.sourceIds.includes("opatil-steal-list") || !bandersnatchRecord.sourceIds.includes("opatil-drop-list") ||
+  bandersnatchLootPaths.length !== bandersnatchPathExpectations.length ||
+  bandersnatchPathExpectations.some((expected) => {
+    const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
+    const slotSource = (expected.method === "steal" ? bandersnatchRecord.steals : bandersnatchRecord.drops).find((entry) => entry.slot === expected.slot);
+    return !path || path.enemyId !== "enemy.bandersnatch" || path.itemId !== expected.itemId || path.method !== expected.method ||
+      path.enemyLootSlot !== expected.slot || JSON.stringify(path.encounterIds) !== JSON.stringify(bandersnatchLootEncounterIds) ||
+      !path.notes?.includes(expected.rate) || !path.notes.includes("source-reported") ||
+      !path.sourceIds.includes(expected.method === "steal" ? "opatil-steal-list" : "opatil-drop-list") ||
+      !slotSource?.sourceIds.includes(expected.method === "steal" ? "opatil-steal-list" : "opatil-drop-list");
+  }) ||
+  !bandersnatchLootStep?.text.includes("Potion") || !bandersnatchLootStep.text.includes("Tent") ||
+  !bandersnatchLootStep.text.includes("Phoenix Down") || !bandersnatchLootStep.text.includes("Ore") ||
+  !bandersnatchLootStep.detail?.includes("Potion at 100%") || !bandersnatchLootStep.detail.includes("Tent at 25%") ||
+  !bandersnatchLootStep.detail.includes("Phoenix Down at 100%") || !bandersnatchLootStep.detail.includes("Ore at 37.5%") ||
+  !bandersnatchLootStep.detail.includes("source-reported") ||
+  !bandersnatchLootStep.detail.includes("No exact encounter frequency") ||
+  !bandersnatchWalkthroughSection?.sourceIds.includes("gamefaqs-enemy-list-71891") ||
+  !bandersnatchWalkthroughSection.sourceIds.includes("opatil-steal-list") || !bandersnatchWalkthroughSection.sourceIds.includes("opatil-drop-list")
+) {
+  errors.push("Bandersnatch's four repeatable loot paths must link exact slots and all seven modeled Disc III/IV pools with source-reported Opa-Til rates and Disc IV route guidance.");
 }
 const lanarMarshPool = enemyEncounters.find((encounter) => encounter.id === "encounter.lanar-island.qus-marsh.anemone-opportunity");
 const blairsurpassMarshPool = enemyEncounters.find((encounter) => encounter.id === "encounter.blairsurpass.qus-marsh.anemone-opportunity");
@@ -7197,6 +7242,10 @@ const repeatableEnemyLootPaths = [
   { id: "item-path.disc-2.journey-to-outer-continent.griffin-peridot-drop", itemId: "game-item.peridot", enemyId: "enemy.griffin", method: "drop", slot: "always", chapterId: "disc-2.journey-to-outer-continent", encounterIds: griffinLootEncounterIds },
   { id: "item-path.disc-2.journey-to-outer-continent.griffin-hi-potion-uncommon-drop", itemId: "game-item.hi-potion", enemyId: "enemy.griffin", method: "drop", slot: "uncommon", chapterId: "disc-2.journey-to-outer-continent", encounterIds: griffinLootEncounterIds },
   { id: "item-path.disc-2.journey-to-outer-continent.griffin-ether-rare-drop", itemId: "game-item.ether", enemyId: "enemy.griffin", method: "drop", slot: "rare", chapterId: "disc-2.journey-to-outer-continent", encounterIds: griffinLootEncounterIds },
+  { id: "item-path.disc-4.return-to-gaia.bandersnatch-potion-common-steal", itemId: "game-item.potion", enemyId: "enemy.bandersnatch", method: "steal", slot: "common", chapterId: "disc-4.return-to-gaia", encounterIds: bandersnatchLootEncounterIds },
+  { id: "item-path.disc-4.return-to-gaia.bandersnatch-tent-uncommon-steal", itemId: "game-item.tent", enemyId: "enemy.bandersnatch", method: "steal", slot: "uncommon", chapterId: "disc-4.return-to-gaia", encounterIds: bandersnatchLootEncounterIds },
+  { id: "item-path.disc-4.return-to-gaia.bandersnatch-phoenix-down-always-drop", itemId: "game-item.phoenix-down", enemyId: "enemy.bandersnatch", method: "drop", slot: "always", chapterId: "disc-4.return-to-gaia", encounterIds: bandersnatchLootEncounterIds },
+  { id: "item-path.disc-4.return-to-gaia.bandersnatch-ore-common-drop", itemId: "game-item.ore", enemyId: "enemy.bandersnatch", method: "drop", slot: "common", chapterId: "disc-4.return-to-gaia", encounterIds: bandersnatchLootEncounterIds },
   { id: "item-path.disc-2.iifa-tree.zombie-magic-tag-common-steal", itemId: "game-item.magic-tag", enemyId: "enemy.zombie", method: "steal", slot: "common", chapterId: "disc-2.iifa-tree", encounterIds: zombieRepeatableLootEncounterIds },
   { id: "item-path.disc-2.iifa-tree.zombie-tent-uncommon-steal", itemId: "game-item.tent", enemyId: "enemy.zombie", method: "steal", slot: "uncommon", chapterId: "disc-2.iifa-tree", encounterIds: zombieRepeatableLootEncounterIds },
   { id: "item-path.disc-2.iifa-tree.zombie-ether-rare-steal", itemId: "game-item.ether", enemyId: "enemy.zombie", method: "steal", slot: "rare", chapterId: "disc-2.iifa-tree", encounterIds: zombieRepeatableLootEncounterIds },
