@@ -5499,20 +5499,30 @@ if (!daliUndergroundEncounter || !daliUndergroundSection ||
 for (const [enemyId, method, slotName, itemId, pathSuffix] of daliUndergroundLootExpectations) {
   const enemy = enemyRecords.find((entry) => entry.id === enemyId);
   const slots = method === "steal" ? enemy?.steals : enemy?.drops;
+  const lootSlot = slots?.find((entry) => entry.slot === slotName && entry.itemId === itemId);
   const item = gameItems.find((entry) => entry.id === itemId);
   const path = itemAcquisitionPaths.find((entry) => entry.id === `item-path.disc-1.village-of-dali.underground-${pathSuffix}`);
+  const requiredProvenance = [...new Set([
+    ...(enemy?.sourceIds ?? []),
+    ...(daliUndergroundEncounter?.sourceIds ?? []),
+    ...(lootSlot?.sourceIds ?? []),
+  ])];
   if (!slots?.some((entry) => entry.slot === slotName && entry.itemId === itemId) ||
     !path || path.itemId !== itemId || path.chapterId !== "disc-1.village-of-dali" || path.method !== method ||
+    path.enemyId !== enemyId || path.enemyLootSlot !== slotName ||
+    !path.encounterIds || path.encounterIds.length !== 1 || path.encounterIds[0] !== "encounter.dali-underground.random-pool" ||
+    !daliUndergroundEncounter?.formation.some((entry) => entry.enemyId === enemyId) ||
     path.quantity !== 1 || path.availability !== "limited-window" || path.walkthroughObjectiveIds?.length ||
     !path.conditions?.includes("rear door") || !path.conditions.includes("before the factory seals") ||
     !item?.sourceIds.includes("gamefaqs-enemy-list-71891") ||
     (method === "drop" && (!path.conditions.includes("KO defeat") || !path.conditions.includes("conditional"))) ||
     (enemyId === "enemy.skeleton" && (!path.notes?.includes("source-disputed") || !path.notes.includes("Jegged and EliteGrindLab") ||
       !path.sourceIds.includes("ffwiki-skeleton") || !enemy?.sourceIds.includes("ffwiki-skeleton"))) ||
+    requiredProvenance.some((sourceId) => !path.sourceIds.includes(sourceId)) ||
     daliUndergroundLootSourceIds.some((sourceId) => !path.sourceIds.includes(sourceId) ||
       !enemy?.sourceIds.includes(sourceId) || !daliUndergroundEncounter?.sourceIds.includes(sourceId) ||
       !daliUndergroundSection?.sourceIds.includes(sourceId))) {
-    errors.push(`Dali underground ${method} path ${pathSuffix} must match its enemy slot, stay limited to the factory window, and retain source conflicts.`);
+    errors.push(`Dali underground ${method} path ${pathSuffix} must link its exact enemy slot and encounter, stay limited to the factory window, and retain source conflicts.`);
   }
 }
 const gunitasGoblinLootExpectations = [

@@ -6758,6 +6758,16 @@ const daliUndergroundLootSlots = [
   },
 ] as const;
 
+const daliUndergroundLootEncounterIds = ["encounter.dali-underground.random-pool"];
+const daliUndergroundLootRouteSources = (enemyId: string) =>
+  enemyId === "enemy.skeleton" ? [...daliUndergroundLootSources, "ffwiki-skeleton"] : daliUndergroundLootSources;
+const daliUndergroundPathSources = (enemyId: string, method: "steal" | "drop", slot: EnemyTableSlot) => [...new Set([
+  ...(enemyRecords.find((entry) => entry.id === enemyId)?.sourceIds ?? []),
+  ...repeatableEnemyLootPathSources(
+    daliUndergroundLootRouteSources(enemyId), enemyId, method, slot, daliUndergroundLootEncounterIds,
+  ),
+])];
+
 const daliUndergroundRegularLootPaths: ItemAcquisitionPath[] = daliUndergroundLootSlots.flatMap((enemy) => [
   ...enemy.steals.map((entry) => ({
     id: `item-path.disc-1.village-of-dali.underground-${enemy.enemySlug}-${entry.itemId.replace("game-item.", "")}-${entry.slot}-steal`,
@@ -6770,7 +6780,10 @@ const daliUndergroundRegularLootPaths: ItemAcquisitionPath[] = daliUndergroundLo
     notes: enemy.enemyId === "enemy.skeleton"
       ? "Dali Skeleton encounters are source-disputed. Jegged and EliteGrindLab include Skeleton; GameFAQs, Caves of Narshe, and Final Fantasy Wiki omit it. The item slot is from the GameFAQs enemy table, so use this Dali route only if Skeleton appears in the current encounter pool."
       : "GameFAQs lists this item in the enemy's Dali loot table. A successful Steal takes at most one item per attempt; slot odds are not modeled as guaranteed acquisitions.",
-    sourceIds: enemy.enemyId === "enemy.skeleton" ? [...daliUndergroundLootSources, "ffwiki-skeleton"] : daliUndergroundLootSources,
+    enemyId: enemy.enemyId,
+    enemyLootSlot: entry.slot,
+    encounterIds: daliUndergroundLootEncounterIds,
+    sourceIds: daliUndergroundPathSources(enemy.enemyId, "steal", entry.slot),
   })),
   ...enemy.drops.map((entry) => ({
     id: `item-path.disc-1.village-of-dali.underground-${enemy.enemySlug}-${entry.itemId.replace("game-item.", "")}-${entry.slot}-drop`,
@@ -6783,7 +6796,10 @@ const daliUndergroundRegularLootPaths: ItemAcquisitionPath[] = daliUndergroundLo
     notes: enemy.enemyId === "enemy.skeleton"
       ? "Dali Skeleton encounters are source-disputed. Jegged and EliteGrindLab include Skeleton; GameFAQs, Caves of Narshe, and Final Fantasy Wiki omit it. The item slot is from the GameFAQs enemy table, so use this Dali route only if Skeleton appears in the current encounter pool. GameFAQs says non-KO defeats do not award drops."
       : "GameFAQs lists this item in the enemy's Dali loot table. Its drop slot is conditional, and non-KO defeats do not award drops.",
-    sourceIds: enemy.enemyId === "enemy.skeleton" ? [...daliUndergroundLootSources, "ffwiki-skeleton"] : daliUndergroundLootSources,
+    enemyId: enemy.enemyId,
+    enemyLootSlot: entry.slot,
+    encounterIds: daliUndergroundLootEncounterIds,
+    sourceIds: daliUndergroundPathSources(enemy.enemyId, "drop", entry.slot),
   })),
 ]);
 
