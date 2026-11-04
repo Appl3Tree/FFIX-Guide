@@ -734,7 +734,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "village-road-and-windmill",
         title: "Village Road and Windmill — shop, hidden Gil, and Aries",
         summary: "View the remaining town ATEs without entering the Weapon Shop before Dagger Tries Harder appears; then prepare the party and collect the Stellazzio before descending.",
-        sourceIds: ["gamefaqs-dali-71891", "jegged-dali", "gamerguides-dali", "trueachievements-dali-ate-walkthrough", "truesteamachievements-dali-ate-walkthrough", "rpgclassics-dali-walkthrough", "arrpeegeez-dali-walkthrough", "steam-community-ate-guide", "ffuniverse-ff9-guide", "elitegrindlab-dali", "gamefaqs-stellazzio-71891", "gamerguides-stellazzios"],
+        sourceIds: ["gamefaqs-dali-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "jegged-dali", "gamerguides-dali", "trueachievements-dali-ate-walkthrough", "truesteamachievements-dali-ate-walkthrough", "rpgclassics-dali-walkthrough", "arrpeegeez-dali-walkthrough", "steam-community-ate-guide", "ffuniverse-ff9-guide", "elitegrindlab-dali", "gamefaqs-stellazzio-71891", "gamerguides-stellazzios"],
         steps: [
           {
             id: "dali-cat-eye-and-road-gil",
@@ -753,8 +753,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "dali-equipment-prep",
             kind: "optional",
-            text: "After the ATE route, use the Weapon Shop across from the inn and the medicine counter in the pub to cover current equipment and healing needs. Feather Hat is the notable new headgear; keep older equipment for its abilities and future synthesis, and check the Ability menu before replacing a learning source.",
-            detail: "Walkthroughs suggest different Wrist stockpiles for a later Cotton Robe Gil trick, from roughly 20–30 spares to buying up to the 99-item cap. This is optional and not required for Dali or story completion. Buy Tents and healing items if your inventory is low; the factory can surprise an underprepared party with an encounter.",
+            text: "After the ATE route, use the Weapon Shop across from the inn and the medicine counter in the pub to cover current equipment and healing needs. Its stock includes Dagger (320 Gil), Bronze Helm (330), and Bronze Armor (650); Steiner starts with one Bronze Helm and Bronze Armor, so buy extras only if your goal needs them. Feather Hat is the notable new headgear; check learned abilities before replacing a learning source.",
+            detail: "GameFAQs' PlayStation shop table lists Dali's equipment stock and prices; its item table identifies Steiner's starting Bronze Helm and Bronze Armor, their Bug Killer/Bird Killer abilities, and optional end-inventory counts. Walkthroughs suggest different Wrist stockpiles for a later Cotton Robe Gil trick, from roughly 20–30 spares to buying up to the 99-item cap. This is optional and not required for Dali or story completion. Buy Tents and healing items if your inventory is low; the factory can surprise an underprepared party with an encounter.",
           },
           {
             id: "dali-aries-stellazzio",

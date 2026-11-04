@@ -95,6 +95,14 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-1.village-of-dali",
     "disc-3.ipsens-castle"
   ],
+  "game-item.bronze-armor": [
+    "disc-1.alexandria",
+    "disc-1.village-of-dali"
+  ],
+  "game-item.bronze-helm": [
+    "disc-1.alexandria",
+    "disc-1.village-of-dali"
+  ],
   "game-item.bronze-gloves": [
     "disc-1.evil-forest",
     "disc-1.village-of-dali",
@@ -177,6 +185,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
   ],
   "game-item.dagger": [
     "disc-1.alexandria",
+    "disc-1.village-of-dali",
     "disc-2.treno",
     "disc-2.return-to-lindblum",
     "disc-3.portal-to-another-world"
