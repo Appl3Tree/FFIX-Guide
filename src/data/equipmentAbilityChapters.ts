@@ -789,6 +789,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
   ],
   "game-item.rune-tooth": [
     "disc-2.outer-continent",
+    "disc-3.card-tournament",
     "disc-3.on-the-high-seas",
     "disc-4.return-to-gaia"
   ],

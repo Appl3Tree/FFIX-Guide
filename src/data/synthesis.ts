@@ -640,8 +640,8 @@ export const synthesisRecipes: SynthesisRecipe[] = [
     shopId: "black-mage-village.synthesis-shop.disc-4",
     shopName: "Black Cat Synthesis Shop (Disc IV)",
     cost: { currency: "gil", amount: 2000 },
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-shop-lists-9772", "rpgclassics-synthesis", "ffwiki-synthesis", "ffuniverse-ff9-guide", "ffexodus-synthesis"],
-    notes: "The recipe combines two Mythril Daggers at Black Cat on Disc IV and is also listed at Black Cat in Black Mage Village during Discs II–III. The older GameFAQs Shop Lists, RPGClassics, Fandom, and FFUniverse support 2,000 Gil; GameFAQs Shops lists 1,000 Gil for both Black Cat tables. The GameFAQs Items table's 1,900-Gil figure is the item's sell value, not the synthesis cost.",
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-shop-lists-9772", "rpgclassics-synthesis", "ffwiki-synthesis", "ffuniverse-ff9-guide", "ffexodus-synthesis", "gorillawiki-treno-shops"],
+    notes: "The recipe combines two Mythril Daggers and is listed at Black Cat in Black Mage Village on Discs II–IV, Treno, later Lindblum, and other later synthesis shops. RPGClassics lists 2,000 Gil at Black Mage Village, Treno, Lindblum, and Alexandria; Gorilla Wiki lists 2,000 Gil at later Treno. GameFAQs Shops lists 1,000 Gil at Black Cat, later Treno, and Lindblum. The older GameFAQs Shop Lists, Fandom, FFUniverse, and other tables support 2,000 Gil. The GameFAQs Items table's 1,900-Gil figure is the item's sell value, not the synthesis cost; check the displayed fee.",
   },
   {
     id: "synthesis-recipe.gauntlets",

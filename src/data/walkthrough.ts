@@ -4013,6 +4013,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             objectiveIds: ["disc-3.card-tournament.linen-cuirass-stock-check"],
           },
           {
+            id: "card-tournament-rune-tooth-stock-check",
+            kind: "optional",
+            text: "If you want to synthesize Rune Tooth, check Treno's later menu for the two Mythril Daggers recipe and confirm its price before paying.",
+            detail: "GameFAQs Shops lists 1,000 Gil, while RPGClassics and Gorilla Wiki list 2,000 Gil at the later Treno Synthesis Shop. The catalog keeps 2,000 Gil provisionally; these published tables do not verify the live menu or release behavior.",
+            objectiveIds: ["disc-3.card-tournament.rune-tooth-stock-check"],
+          },
+          {
             id: "card-tournament-auction-dark-matter",
             kind: "optional",
             text: "Check the Auction House for Dark Matter if you want to teach Dagger the Odin summon, and review the other current items before leaving. Prices depend on the bidding, so keep enough Gil for the Dali and upcoming shop routes.",

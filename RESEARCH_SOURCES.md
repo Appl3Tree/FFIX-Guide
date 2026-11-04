@@ -8,6 +8,10 @@ The project records the claim, source, relevant section, version/platform, acces
 
 The implementation remains incomplete. All 44 chapters are partially authored and source-linked through Necron and the ending on Disc IV. The 537-source register and walkthrough do not establish that the game's content has been comprehensively researched.
 
+## Rune Tooth Treno synthesis fee disagreement (2026-11-03)
+
+[GameFAQs Shops](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops) lists Rune Tooth from two Mythril Daggers for 1,000 Gil in the later Treno synthesis table. [RPGClassics](https://shrines.rpgclassics.com/psx/ffix/synthesis.shtml) and [Gorilla Wiki](https://ff9.gorillawiki.jp/entry/90) list the same recipe at Treno for 2,000 Gil. The catalog retains 2,000 Gil provisionally and prompts a displayed-menu price check. These published tables do not verify live stock or newer-release behavior; GameFAQs Items' 1,900-Gil Rune Tooth figure is a sell price, not the synthesis fee.
+
 ## Coral Ring Treno synthesis price disagreement (2026-11-03)
 
 Gorilla Wiki's [Treno table](https://ff9.gorillawiki.jp/entry/90) lists the Lightning Staff + Rod Coral Ring recipe at 2,300 Gil in both its Disc II and Disc III–IV sections. GameFAQs Shops, RPGClassics, and several item-specific route tables list the recipe at 1,200 Gil. The catalog retains the multi-source 1,200-Gil price as provisional and prompts a displayed-menu check; the Gorilla table does not identify a platform/build or verify live stock.
