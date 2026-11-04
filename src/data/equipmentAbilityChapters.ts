@@ -951,12 +951,15 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-4.memoria"
   ],
   "game-item.amethyst": [
+    "disc-3.desert-palace",
     "disc-3.aerial-exploration",
+    "disc-3.ipsens-castle",
     "disc-4.return-to-gaia",
     "disc-4.memoria"
   ],
   "game-item.garnet": [
     "disc-3.aerial-exploration",
+    "disc-3.portal-to-another-world",
     "disc-4.return-to-gaia",
     "disc-4.memoria"
   ],
@@ -1003,7 +1006,10 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
   ],
   "game-item.sapphire": [
     "disc-2.conde-petie-mountain-path",
+    "disc-3.desert-palace",
+    "disc-3.lost-continent",
     "disc-3.aerial-exploration",
+    "disc-3.ipsens-castle",
     "disc-4.return-to-gaia",
     "disc-4.memoria"
   ],

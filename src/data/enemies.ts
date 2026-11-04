@@ -199,6 +199,8 @@ const friendlyYetiSources = ["gamefaqs-monster-list-20490", "gamefaqs-conde-peti
 const pualeiPlainsEncounterSources = ["gamefaqs-journey-to-iifa-tree-71891", "gamefaqs-conde-petie-mountain-path-71891", enemyListSourceId, "gamefaqs-monster-list-20490"];
 const pualeiFriendlyNymphSources = ["gamefaqs-journey-to-iifa-tree-71891", "gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters"];
 const desertPalaceEnemySources = ["gamefaqs-desert-palace-71891", "jegged-returning-desert-palace", enemyListSourceId, "gamefaqs-monster-list-20490", "gamefaqs-abilities-71891"];
+const drakanEnemySources = [...desertPalaceEnemySources, "rpgclassics-bestiary-c-g"];
+const toramaEnemySources = [...desertPalaceEnemySources, "rpgclassics-bestiary-t-z"];
 const ogreEnemySources = [...desertPalaceEnemySources, "jegged-bestiary-ogre"];
 const desertPalaceBossSources = ["gamefaqs-desert-palace-71891", "jegged-returning-desert-palace", "flactem-desert-palace", "elitegrindlab-desert-palace", "gamefaqs-monster-list-20490"];
 const valiaPiraPreparationSources = [...desertPalaceBossSources, "gamefaqs-boss-guide-31490"];
@@ -523,8 +525,8 @@ function chapterBoss(record: LocalEnemyInput, chapterId: string, sourceIds: stri
   };
 }
 
-function pandemoniumEnemy(record: LocalEnemyInput): EnemyRecord {
-  return chapterEnemy(record, pandemoniumChapterId, pandemoniumEnemySources);
+function pandemoniumEnemy(record: LocalEnemyInput, sourceIds: string[] = pandemoniumEnemySources): EnemyRecord {
+  return chapterEnemy(record, pandemoniumChapterId, sourceIds);
 }
 
 function pandemoniumBoss(record: LocalEnemyInput, missableIds: string[] = [], cutoffIds: string[] = [], sourceIds: string[] = pandemoniumEnemySources): EnemyRecord {
@@ -2260,15 +2262,15 @@ const desertPalaceEnemyRecords: EnemyRecord[] = [
     stats: sourcedStats([["level", 30], ["HP", 3292], ["MP", 1018], ["EXP", 0], ["AP", 0], ["Gil", 0]], [enemyListSourceId]),
     steals: [
       sourcedLoot("common", null, [enemyListSourceId], "Nothing"),
-      sourcedLoot("uncommon", "game-item.antidote", [enemyListSourceId]),
+      sourcedLoot("uncommon", "game-item.antidote", [enemyListSourceId, "rpgclassics-bestiary-c-g"]),
       sourcedLoot("semi-rare", null, [enemyListSourceId], "Nothing"),
       sourcedLoot("rare", null, [enemyListSourceId], "Nothing"),
     ],
     drops: [
       sourcedLoot("always", null, [enemyListSourceId], "Nothing"),
-      sourcedLoot("common", null, [enemyListSourceId], "Sapphire"),
-      sourcedLoot("uncommon", "game-item.phoenix-down", [enemyListSourceId]),
-      sourcedLoot("rare", "game-item.ether", [enemyListSourceId]),
+      sourcedLoot("common", "game-item.sapphire", [enemyListSourceId, "rpgclassics-bestiary-c-g"]),
+      sourcedLoot("uncommon", "game-item.phoenix-down", [enemyListSourceId, "rpgclassics-bestiary-c-g"]),
+      sourcedLoot("rare", "game-item.ether", [enemyListSourceId, "rpgclassics-bestiary-c-g"]),
     ],
     facts: [
       sourcedFact("type", "Aerial and Demon", [enemyListSourceId]),
@@ -2281,8 +2283,8 @@ const desertPalaceEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Vanish", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [desertPalaceBlueMagicObjectiveId] }],
     strategies: [{ title: "Eat Drakan for Vanish", detail: "If Quina is in the selected Desert Palace party and still needs Vanish, use Eat before defeating Drakan. Mind Blast can damage and confuse one target; Wind is listed as a weakness and Earth is nullified.", sourceIds: desertPalaceEnemySources }],
     routeObjectiveIds: [desertPalaceBlueMagicObjectiveId],
-    notes: ["The GameFAQs Enemy List reports no EXP, AP, or Gil for Drakan. Its card drop is Stroper, outside this bestiary's item-loot fields."],
-  }, desertPalaceChapterId, desertPalaceEnemySources),
+    notes: ["The GameFAQs Enemy List reports no EXP, AP, or Gil for Drakan. RPGClassics corroborates its Antidote steal and Sapphire, Phoenix Down, and Ether drops without assigning slot tiers; GameFAQs supplies those tiers. Its card drop is Stroper, outside this bestiary's item-loot fields."],
+  }, desertPalaceChapterId, drakanEnemySources),
   chapterEnemy({
     id: "enemy.grimlock",
     name: "Grimlock",
@@ -2344,13 +2346,13 @@ const desertPalaceEnemyRecords: EnemyRecord[] = [
     stats: sourcedStats([["level", 30], ["HP", 3292], ["MP", 1018], ["EXP", 5675], ["AP", 2], ["Gil", 1118]], [enemyListSourceId]),
     steals: [
       sourcedLoot("common", null, [enemyListSourceId], "Nothing"),
-      sourcedLoot("uncommon", "game-item.antidote", [enemyListSourceId]),
+      sourcedLoot("uncommon", "game-item.antidote", [enemyListSourceId, "rpgclassics-bestiary-t-z"]),
       sourcedLoot("semi-rare", null, [enemyListSourceId], "Nothing"),
-      sourcedLoot("rare", "game-item.phoenix-pinion", [enemyListSourceId]),
+      sourcedLoot("rare", "game-item.phoenix-pinion", [enemyListSourceId, "rpgclassics-bestiary-t-z"]),
     ],
     drops: [
       sourcedLoot("always", null, [enemyListSourceId], "Nothing"),
-      sourcedLoot("common", null, [enemyListSourceId], "Amethyst"),
+      sourcedLoot("common", "game-item.amethyst", [enemyListSourceId, "rpgclassics-bestiary-t-z"]),
       sourcedLoot("uncommon", null, [enemyListSourceId], "Nothing"),
       sourcedLoot("rare", null, [enemyListSourceId], "Nothing"),
     ],
@@ -2364,8 +2366,8 @@ const desertPalaceEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "LV4 Holy", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [desertPalaceBlueMagicObjectiveId] }],
     strategies: [{ title: "Silence Torama and Eat for LV4 Holy", detail: "Torama is a spellcaster with no physical attacks; Silence prevents its spells. Use Eat if Quina still needs LV4 Holy. Water is its listed weakness and it absorbs Lightning.", sourceIds: desertPalaceEnemySources }],
     routeObjectiveIds: [desertPalaceBlueMagicObjectiveId],
-    notes: ["The GameFAQs Enemy List identifies Silence as an effective way to stop Torama's spellcasting."],
-  }, desertPalaceChapterId, desertPalaceEnemySources),
+    notes: ["The GameFAQs Enemy List identifies Silence as an effective way to stop Torama's spellcasting. RPGClassics corroborates the Antidote and Phoenix Pinion steals and Amethyst drop without assigning slot tiers; GameFAQs supplies those tiers."],
+  }, desertPalaceChapterId, toramaEnemySources),
   chapterBoss({
     id: "enemy.valia-pira",
     name: "Valia Pira",
@@ -2521,7 +2523,7 @@ const ipsensCastleEnemyRecords: EnemyRecord[] = [
     ],
     drops: [
       sourcedLoot("always", null, [enemyListSourceId], "Nothing"),
-      sourcedLoot("common", null, [enemyListSourceId], "Amethyst"),
+      sourcedLoot("common", "game-item.amethyst", [enemyListSourceId, "rpgclassics-bestiary-a-c"]),
       sourcedLoot("uncommon", "game-item.phoenix-down", [enemyListSourceId]),
       sourcedLoot("rare", "game-item.ether", [enemyListSourceId]),
     ],
@@ -2536,7 +2538,7 @@ const ipsensCastleEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Stop Agares from reviving a Gargoyle", detail: "If an Agares and Gargoyle appear together, prioritize Agares before the Gargoyle can be revived; the Enemy List warns that Agares then adds -ra magic, Freeze, Osmose, and Paper Storm. Quina's Eat reports that Agares tastes bad.", sourceIds: ipsensCastleEnemySources }],
     routeObjectiveIds: [],
     notes: ["GameFAQs reports that Agares tastes bad to Quina and has a Ragtime Mouse card drop; neither is an item-loot row in this bestiary."],
-  }, ipsensCastleChapterId, ipsensCastleEnemySources),
+  }, ipsensCastleChapterId, [...ipsensCastleEnemySources, "rpgclassics-bestiary-a-c"]),
   chapterEnemy({
     id: "enemy.cerberus",
     name: "Cerberus",
@@ -2580,7 +2582,7 @@ const ipsensCastleEnemyRecords: EnemyRecord[] = [
     ],
     drops: [
       sourcedLoot("always", null, [enemyListSourceId], "Nothing"),
-      sourcedLoot("common", null, [enemyListSourceId], "Sapphire"),
+      sourcedLoot("common", "game-item.sapphire", [enemyListSourceId, "rpgclassics-bestiary-c-g"]),
       sourcedLoot("uncommon", "game-item.phoenix-down", [enemyListSourceId]),
       sourcedLoot("rare", null, [enemyListSourceId], "Nothing"),
     ],
@@ -2595,8 +2597,8 @@ const ipsensCastleEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Mighty Guard", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891", "jegged-ipsens-castle"], objectiveIds: [ipsensCastleBlueMagicObjectiveId] }],
     strategies: [{ title: "Use Soft before it wakes", detail: "GameFAQs recommends Soft on a sleeping Gargoyle for an easy defeat. It can also use Break or Gradual Petrify; if Quina needs Mighty Guard, use Eat before finishing the enemy.", sourceIds: ipsensCastleEnemySources }],
     routeObjectiveIds: [ipsensCastleBlueMagicObjectiveId],
-    notes: ["GameFAQs lists Gargoyle's card as Gargoyle."],
-  }, ipsensCastleChapterId, ipsensCastleEnemySources),
+    notes: ["GameFAQs lists Gargoyle's card as Gargoyle. RPGClassics corroborates Sapphire and Phoenix Down drops without assigning slot tiers; GameFAQs supplies those tiers."],
+  }, ipsensCastleChapterId, [...ipsensCastleEnemySources, "rpgclassics-bestiary-c-g"]),
   chapterEnemy({
     id: "enemy.tonberry",
     name: "Tonberry",
@@ -4185,8 +4187,8 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
     name: "Abadon [B]",
     encounterIds: ["encounter.pandemonium.random-pool"],
     stats: enemyStats([["level", 58], ["HP", 12658], ["MP", 2479], ["EXP", 32073], ["AP", 4], ["Gil", 2604]]),
-    steals: [enemyLoot("common", null, "Garnet"), enemyLoot("uncommon", "game-item.vaccine"), enemyLoot("semi-rare", "game-item.phoenix-pinion"), enemyLoot("rare", "game-item.phoenix-pinion")],
-    drops: [enemyLoot("always", null, "Nothing"), enemyLoot("common", null, "Garnet"), enemyLoot("uncommon", "game-item.vaccine"), enemyLoot("rare", null, "Nothing")],
+    steals: [sourcedLoot("common", "game-item.garnet", [enemyListSourceId, "rpgclassics-bestiary-a-c"]), enemyLoot("uncommon", "game-item.vaccine"), enemyLoot("semi-rare", "game-item.phoenix-pinion"), enemyLoot("rare", "game-item.phoenix-pinion")],
+    drops: [enemyLoot("always", null, "Nothing"), sourcedLoot("common", "game-item.garnet", [enemyListSourceId, "rpgclassics-bestiary-a-c"]), enemyLoot("uncommon", "game-item.vaccine"), enemyLoot("rare", null, "Nothing")],
     facts: [
       enemyFact("type", "Aerial and Bug"),
       enemyFact("elemental-weakness", "Wind"),
@@ -4199,8 +4201,8 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
     blueMagic: [pandemoniumBlueMagic("Twister", [enemyListSourceId, "gamefaqs-portal-to-another-world-71891", "flactem-pandemonium"])],
     strategies: [{ title: "Learn Twister here if needed", detail: "Quina can Eat the repeatable Abadon [B]. The scripted Abadon is a separate encounter and is not listed as this Blue Magic source.", sourceIds: [enemyListSourceId, "flactem-pandemonium"] }],
     routeObjectiveIds: [pandemoniumBlueMagicObjectiveId],
-    notes: ["The enemy list labels this random form Abadon [B]. It has different stats and loot from the level-54 scripted Abadon fought earlier in the area."],
-  }),
+    notes: ["The enemy list labels this random form Abadon [B]. It has different stats and loot from the level-54 scripted Abadon fought earlier in the area. RPGClassics separately lists the level-58 form and reports its Garnet/Vaccine drops plus Garnet/Vaccine/Phoenix Pinion steals without slot tiers; GameFAQs assigns those slots, including the separate Semi-Rare and Rare Phoenix Pinion slots."],
+  }, [...pandemoniumEnemySources, "rpgclassics-bestiary-a-c"]),
   pandemoniumEnemy({
     id: "enemy.malboro-pandemonium",
     name: "Malboro",
@@ -8307,9 +8309,9 @@ const allEnemyRecords: EnemyRecord[] = [
     ],
     drops: [
       { slot: "always", itemId: "game-item.ether", sourceIds: ["gamefaqs-lost-continent-71891"] },
-      { slot: "common", itemId: null, itemName: "Sapphire", sourceIds: ["gamefaqs-lost-continent-71891"] },
-      { slot: "uncommon", itemId: null, itemName: "Sapphire", sourceIds: ["gamefaqs-lost-continent-71891"] },
-      { slot: "rare", itemId: null, itemName: "Sapphire", sourceIds: ["gamefaqs-lost-continent-71891"] },
+      sourcedLoot("common", "game-item.sapphire", ["gamefaqs-lost-continent-71891", "gamefaqs-enemy-list-71891", "rpgclassics-bestiary-n-s"]),
+      sourcedLoot("uncommon", "game-item.sapphire", ["gamefaqs-lost-continent-71891", "gamefaqs-enemy-list-71891", "rpgclassics-bestiary-n-s"]),
+      sourcedLoot("rare", "game-item.sapphire", ["gamefaqs-lost-continent-71891", "gamefaqs-enemy-list-71891", "rpgclassics-bestiary-n-s"]),
     ],
     facts: [
       { category: "type", label: "Aerial", sourceIds: ["gamefaqs-lost-continent-71891"] },

@@ -447,6 +447,55 @@ const ogreRepeatableLootPaths: ItemAcquisitionPath[] = ogreRepeatableLootSlots.m
     ogreLootEncounterIds,
   ),
 }));
+const desertPalaceLootProfiles = [
+  {
+    enemyId: "enemy.drakan",
+    enemyName: "Drakan",
+    sourceId: "rpgclassics-bestiary-c-g",
+    slots: [
+      { method: "steal", slot: "uncommon", itemId: "game-item.antidote", itemName: "Antidote" },
+      { method: "drop", slot: "common", itemId: "game-item.sapphire", itemName: "Sapphire" },
+      { method: "drop", slot: "uncommon", itemId: "game-item.phoenix-down", itemName: "Phoenix Down" },
+      { method: "drop", slot: "rare", itemId: "game-item.ether", itemName: "Ether" },
+    ],
+  },
+  {
+    enemyId: "enemy.torama",
+    enemyName: "Torama",
+    sourceId: "rpgclassics-bestiary-t-z",
+    slots: [
+      { method: "steal", slot: "uncommon", itemId: "game-item.antidote", itemName: "Antidote" },
+      { method: "steal", slot: "rare", itemId: "game-item.phoenix-pinion", itemName: "Phoenix Pinion" },
+      { method: "drop", slot: "common", itemId: "game-item.amethyst", itemName: "Amethyst" },
+    ],
+  },
+] as const;
+const desertPalaceRepeatableLootPaths: ItemAcquisitionPath[] = desertPalaceLootProfiles.flatMap((profile) => {
+  const enemy = enemyRecords.find((entry) => entry.id === profile.enemyId);
+  const encounterIds = enemy?.encounterIds.filter((id) => id === "encounter.desert-palace.random-pool") ?? [];
+  return profile.slots.map((entry) => ({
+    id: `item-path.disc-3.desert-palace.${profile.enemyId.replace("enemy.", "")}-${entry.itemId.replace("game-item.", "")}-${entry.slot}-${entry.method}`,
+    itemId: entry.itemId,
+    chapterId: "disc-3.desert-palace",
+    method: entry.method,
+    quantity: 1,
+    availability: "repeatable" as const,
+    conditions: entry.method === "steal"
+      ? `In a repeatable Desert Palace encounter, attempt to Steal ${entry.itemName} from ${profile.enemyName}'s ${entry.slot} slot; the attempt can fail.`
+      : `After a normal KO victory in a repeatable Desert Palace encounter, ${profile.enemyName}'s ${entry.slot} drop slot can award ${entry.itemName}; this slot is conditional.`,
+    notes: `GameFAQs supplies the slot tier; RPGClassics corroborates ${entry.itemName} without assigning a tier. No enemy-specific odds or formation frequency are inferred.`,
+    enemyId: profile.enemyId,
+    enemyLootSlot: entry.slot,
+    encounterIds,
+    sourceIds: repeatableEnemyLootPathSourcesWithProfile(
+      ["gamefaqs-enemy-list-71891", profile.sourceId],
+      profile.enemyId,
+      entry.method,
+      entry.slot,
+      encounterIds,
+    ),
+  }));
+});
 const crawlerLootEncounterIds = ["encounter.gargan-roo.random-pool"];
 const crawlerLootSources = ["gamefaqs-enemy-list-71891"];
 const crawlerRepeatableLootSlots = [
@@ -566,6 +615,7 @@ const ipsensCastleLootProfiles = [
       { method: "steal", slot: "common", itemId: "game-item.tent", itemName: "Tent" },
       { method: "steal", slot: "uncommon", itemId: "game-item.soft", itemName: "Soft" },
       { method: "steal", slot: "semi-rare", itemId: "game-item.ore", itemName: "Ore" },
+      { method: "drop", slot: "common", itemId: "game-item.amethyst", itemName: "Amethyst" },
       { method: "drop", slot: "uncommon", itemId: "game-item.phoenix-down", itemName: "Phoenix Down" },
       { method: "drop", slot: "rare", itemId: "game-item.ether", itemName: "Ether" },
     ],
@@ -592,6 +642,7 @@ const ipsensCastleLootProfiles = [
       { method: "steal", slot: "uncommon", itemId: "game-item.tent", itemName: "Tent" },
       { method: "steal", slot: "semi-rare", itemId: "game-item.phoenix-pinion", itemName: "Phoenix Pinion" },
       { method: "steal", slot: "rare", itemId: "game-item.ether", itemName: "Ether" },
+      { method: "drop", slot: "common", itemId: "game-item.sapphire", itemName: "Sapphire" },
       { method: "drop", slot: "uncommon", itemId: "game-item.phoenix-down", itemName: "Phoenix Down" },
     ],
   },
@@ -1047,6 +1098,62 @@ const arkBossPathSources = [...new Set([...oeilvertSources, "gamefaqs-enemy-list
 const mountGulugSources = ["gamefaqs-lost-continent-71891", "gamefaqs-enemy-list-71891", "gamefaqs-items-71891", "jegged-mount-gulug", "gamerguides-mount-gulug", "elitegrindlab-mount-gulug"];
 const redDragonLootEncounterIds = ["encounter.mount-gulug.red-dragon-return-pair", "encounter.mount-gulug.red-dragon-mineshaft", "encounter.mount-gulug.red-dragon-lower-pair"];
 const redDragonLootPathSources = [...new Set([...mountGulugSources, "rpgclassics-bestiary-n-s"])];
+const redDragonSapphireDropSlots = [
+  { slot: "common", itemId: "game-item.sapphire", itemName: "Sapphire" },
+  { slot: "uncommon", itemId: "game-item.sapphire", itemName: "Sapphire" },
+  { slot: "rare", itemId: "game-item.sapphire", itemName: "Sapphire" },
+] as const;
+const redDragonSapphireDropPaths: ItemAcquisitionPath[] = redDragonSapphireDropSlots.map((entry) => ({
+  id: `item-path.disc-3.lost-continent.red-dragon-sapphire-${entry.slot}-drop`,
+  itemId: entry.itemId,
+  chapterId: "disc-3.lost-continent",
+  method: "drop",
+  quantity: 1,
+  availability: "one-time-encounter",
+  conditions: `After a normal KO victory against a fixed Red Dragon, its ${entry.slot} drop slot can award one Sapphire; this slot is conditional.`,
+  notes: "GameFAQs assigns the drop tier; RPGClassics confirms Sapphire without tiers. Each fixed Red Dragon is a separate opportunity; source differences in the number/grouping of encounters remain unresolved, so no total copy count or odds are inferred.",
+  enemyId: "enemy.red-dragon",
+  enemyLootSlot: entry.slot,
+  encounterIds: redDragonLootEncounterIds,
+  sourceIds: repeatableEnemyLootPathSourcesWithProfile(
+    redDragonLootPathSources,
+    "enemy.red-dragon",
+    "drop",
+    entry.slot,
+    redDragonLootEncounterIds,
+  ),
+}));
+const abadonBLootEncounterIds = ["encounter.pandemonium.random-pool"];
+const abadonBLootSlots = [
+  { method: "steal", slot: "common", itemId: "game-item.garnet", itemName: "Garnet", suffix: "garnet-common-steal" },
+  { method: "steal", slot: "uncommon", itemId: "game-item.vaccine", itemName: "Vaccine", suffix: "vaccine-uncommon-steal" },
+  { method: "steal", slot: "semi-rare", itemId: "game-item.phoenix-pinion", itemName: "Phoenix Pinion", suffix: "phoenix-pinion-semi-rare-steal" },
+  { method: "steal", slot: "rare", itemId: "game-item.phoenix-pinion", itemName: "Phoenix Pinion", suffix: "phoenix-pinion-rare-steal" },
+  { method: "drop", slot: "common", itemId: "game-item.garnet", itemName: "Garnet", suffix: "garnet-common-drop" },
+  { method: "drop", slot: "uncommon", itemId: "game-item.vaccine", itemName: "Vaccine", suffix: "vaccine-uncommon-drop" },
+] as const;
+const abadonBRepeatableLootPaths: ItemAcquisitionPath[] = abadonBLootSlots.map((entry) => ({
+  id: `item-path.disc-3.portal-to-another-world.abadon-b-${entry.suffix}`,
+  itemId: entry.itemId,
+  chapterId: "disc-3.portal-to-another-world",
+  method: entry.method,
+  quantity: 1,
+  availability: "repeatable",
+  conditions: entry.method === "steal"
+    ? `When the repeatable random Abadon [B] appears in Pandemonium, attempt to Steal ${entry.itemName} from its ${entry.slot} slot; the attempt can fail.`
+    : `After a normal KO victory against repeatable random Abadon [B] in Pandemonium, its ${entry.slot} drop slot can conditionally award ${entry.itemName}.`,
+  notes: `GameFAQs assigns the ${entry.slot} slot. RPGClassics lists ${entry.itemName} for the separate level-58 Abadon entry without tiers; its table does not distinguish the duplicate Phoenix Pinion slots. This is not the level-54 scripted Abadon. No odds or formation rates are inferred.`,
+  enemyId: "enemy.abadon-b",
+  enemyLootSlot: entry.slot,
+  encounterIds: abadonBLootEncounterIds,
+  sourceIds: repeatableEnemyLootPathSourcesWithProfile(
+    ["gamefaqs-enemy-list-71891", "rpgclassics-bestiary-a-c"],
+    "enemy.abadon-b",
+    entry.method,
+    entry.slot,
+    abadonBLootEncounterIds,
+  ),
+}));
 const trickSparrowLootEncounterIds = enemyRecords.find((enemy) => enemy.id === "enemy.trick-sparrow")?.encounterIds ?? [];
 const trickSparrowLootPathSources = (method: "steal" | "drop", slot: EnemyTableSlot) => repeatableEnemyLootPathSources(
   ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "gamefaqs-journey-to-treno-71891", "jegged-summit-station", "gamerguides-summit-station"],
@@ -9139,6 +9246,59 @@ const bandersnatchLootEncounterIds = [
   "encounter.mist-continent-disc-4.alexandria-plateau",
   "encounter.return-to-gaia.mist-continent-world-map",
 ];
+const mistodonBLootEncounterIds = [
+  "encounter.mist-continent-disc-4.gunitas-basin",
+  "encounter.mist-continent-disc-4.melda-plains",
+  "encounter.mist-continent-disc-4.eunorus-plains",
+  "encounter.mist-continent-disc-4.tuhandra-shores",
+  "encounter.mist-continent-disc-4.nomarania-beach",
+  "encounter.mist-continent-disc-4.king-ed-plains",
+  "encounter.mist-continent-disc-4.metalark-shores",
+  "encounter.mist-continent-disc-4.makiki-beach",
+  "encounter.mist-continent-disc-4.derek-beach",
+  "encounter.mist-continent-disc-4.lanshake-island",
+  "encounter.mist-continent-disc-4.suma-archipelago",
+  "encounter.mist-continent-disc-4.deadly-cape",
+  "encounter.mist-continent-disc-4.edgecry-coast",
+  "encounter.mist-continent-disc-4.togull-beach",
+  "encounter.mist-continent-disc-4.eleanor-coast",
+  "encounter.mist-continent-disc-4.daines-horse-basin",
+  "encounter.mist-continent-disc-4.vube-desert",
+  "encounter.mist-continent-disc-4.eesistern-coast",
+  "encounter.mist-continent-disc-4.zamo-basin",
+  "encounter.return-to-gaia.mist-continent-world-map",
+  "encounter.return-to-gaia.outer-continent-world-map",
+  "encounter.return-to-gaia.lost-continent-world-map",
+  "encounter.return-to-gaia.forgotten-continent-world-map",
+];
+const mistodonBLootSlots = [
+  { method: "steal", slot: "common", itemId: "game-item.ore", itemName: "Ore", suffix: "ore-common-steal" },
+  { method: "steal", slot: "uncommon", itemId: "game-item.hi-potion", itemName: "Hi-Potion", suffix: "hi-potion-uncommon-steal" },
+  { method: "drop", slot: "common", itemId: "game-item.peridot", itemName: "Peridot", suffix: "peridot-common-drop" },
+  { method: "drop", slot: "uncommon", itemId: "game-item.ether", itemName: "Ether", suffix: "ether-uncommon-drop" },
+] as const;
+const mistodonBRepeatableLootPaths: ItemAcquisitionPath[] = mistodonBLootSlots.map((entry) => ({
+  id: `item-path.disc-4.return-to-gaia.mistodon-b-${entry.suffix}`,
+  itemId: entry.itemId,
+  chapterId: "disc-4.return-to-gaia",
+  method: entry.method,
+  quantity: 1,
+  availability: "repeatable",
+  conditions: entry.method === "steal"
+    ? `When Mistodon [B] appears in a modeled Disc IV world-map pool, attempt to Steal one ${entry.itemName} from its ${entry.slot} slot; the attempt can fail.`
+    : `After a normal KO victory against Mistodon [B], its ${entry.slot} drop slot can conditionally award one ${entry.itemName}. Life or Phoenix Down defeats it without a normal KO drop.` ,
+  notes: `GameFAQs assigns the ${entry.slot} slot; RPGClassics confirms the item identity without a tier label. The path links the 19 modeled Disc IV Mist Continent terrain pools and four continent-wide pools; no encounter frequency or release-specific odds are inferred.`,
+  enemyId: "enemy.mistodon-b",
+  enemyLootSlot: entry.slot,
+  encounterIds: mistodonBLootEncounterIds,
+  sourceIds: repeatableEnemyLootPathSourcesWithProfile(
+    ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490"],
+    "enemy.mistodon-b",
+    entry.method,
+    entry.slot,
+    mistodonBLootEncounterIds,
+  ),
+}));
 const myconidLootEncounterIds = [
   "encounter.magdalene-forest.dead-forest-pool",
   "encounter.iifa-tree.tree-roots-pool",
@@ -9173,6 +9333,7 @@ const whaleZombieLootPathSources = [
 
 export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...trenoDisc2SynthesisPaths,
+  ...mistodonBRepeatableLootPaths,
   ...condePetieSupplementPaths,
   ...zidaneEndgameActionLearningEquipmentPaths,
   ...amarantActionLearningEquipmentPaths,
@@ -9236,6 +9397,9 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...gimmeCatRepeatableLootPaths,
   ...ipsensCastleRepeatableLootPaths,
   ...mountGulugRepeatableLootPaths,
+  ...desertPalaceRepeatableLootPaths,
+  ...redDragonSapphireDropPaths,
+  ...abadonBRepeatableLootPaths,
   ...cactuarRepeatableLootPaths,
   ...pandemoniumShellDragonBLootPaths,
   ...pandemoniumFixedShellDragonLootPaths,
@@ -15200,8 +15364,18 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     method: "steal",
     quantity: 1,
     availability: "repeatable",
-    conditions: "Hi-Potion is in Worm Hydra's Common steal slot. Worm Hydra appears in repeatable random encounters inside Mount Gulug buildings.",
-    sourceIds: mountGulugSources,
+    conditions: "Before defeating a Worm Hydra in a repeatable Mount Gulug building encounter, attempt to Steal Hi-Potion from its Common slot; the attempt can fail.",
+    notes: "GameFAQs assigns the Common slot; Worm Hydra appears in the repeatable indoor pool. No individual steal rate or encounter frequency is inferred.",
+    enemyId: "enemy.worm-hydra",
+    enemyLootSlot: "common",
+    encounterIds: ["encounter.mount-gulug.building-pool"],
+    sourceIds: repeatableEnemyLootPathSourcesWithProfile(
+      ["gamefaqs-enemy-list-71891", "gamefaqs-lost-continent-71891", "jegged-mount-gulug"],
+      "enemy.worm-hydra",
+      "steal",
+      "common",
+      ["encounter.mount-gulug.building-pool"],
+    ),
   },
   {
     id: "item-path.disc-3.lost-continent.worm-hydra-antidote-steal",
@@ -15210,8 +15384,18 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     method: "steal",
     quantity: 1,
     availability: "repeatable",
-    conditions: "Antidote is in Worm Hydra's Uncommon steal slot. Worm Hydra appears in repeatable random encounters inside Mount Gulug buildings.",
-    sourceIds: mountGulugSources,
+    conditions: "Before defeating a Worm Hydra in a repeatable Mount Gulug building encounter, attempt to Steal Antidote from its Uncommon slot; the attempt can fail.",
+    notes: "GameFAQs assigns the Uncommon slot; Worm Hydra appears in the repeatable indoor pool. No individual steal rate or encounter frequency is inferred.",
+    enemyId: "enemy.worm-hydra",
+    enemyLootSlot: "uncommon",
+    encounterIds: ["encounter.mount-gulug.building-pool"],
+    sourceIds: repeatableEnemyLootPathSourcesWithProfile(
+      ["gamefaqs-enemy-list-71891", "gamefaqs-lost-continent-71891", "jegged-mount-gulug"],
+      "enemy.worm-hydra",
+      "steal",
+      "uncommon",
+      ["encounter.mount-gulug.building-pool"],
+    ),
   },
   {
     id: "item-path.disc-3.lost-continent.wraith-blue-ore-steal",
@@ -15220,8 +15404,18 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     method: "steal",
     quantity: 1,
     availability: "repeatable",
-    conditions: "Ore is in Wraith (Blue)'s Common steal slot. Wraith forms appear in repeatable random encounters outside Mount Gulug buildings.",
-    sourceIds: mountGulugSources,
+    conditions: "Before defeating a Wraith (Blue) in a repeatable Mount Gulug outdoor encounter, attempt to Steal Ore from its Common slot; the attempt can fail.",
+    notes: "GameFAQs assigns the Common slot; Wraith (Blue) appears in the repeatable outdoor pool. No individual steal rate or encounter frequency is inferred.",
+    enemyId: "enemy.wraith-blue",
+    enemyLootSlot: "common",
+    encounterIds: ["encounter.mount-gulug.outside-pool"],
+    sourceIds: repeatableEnemyLootPathSourcesWithProfile(
+      ["gamefaqs-enemy-list-71891", "gamefaqs-lost-continent-71891", "jegged-mount-gulug"],
+      "enemy.wraith-blue",
+      "steal",
+      "common",
+      ["encounter.mount-gulug.outside-pool"],
+    ),
   },
   {
     id: "item-path.disc-3.lost-continent.wraith-blue-opal-drop",
@@ -15230,8 +15424,18 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     method: "drop",
     quantity: 1,
     availability: "repeatable",
-    conditions: "Opal is in Wraith (Blue)'s Always drop slot, so one is guaranteed after each victory. Wraith forms appear in repeatable random encounters outside Mount Gulug buildings.",
-    sourceIds: mountGulugSources,
+    conditions: "After a normal KO victory against a Wraith (Blue) in a repeatable Mount Gulug outdoor encounter, its Always drop slot yields one Opal.",
+    notes: "GameFAQs assigns the Always slot. The drop requires a normal KO victory; no formation frequency is inferred.",
+    enemyId: "enemy.wraith-blue",
+    enemyLootSlot: "always",
+    encounterIds: ["encounter.mount-gulug.outside-pool"],
+    sourceIds: repeatableEnemyLootPathSourcesWithProfile(
+      ["gamefaqs-enemy-list-71891", "gamefaqs-lost-continent-71891", "jegged-mount-gulug"],
+      "enemy.wraith-blue",
+      "drop",
+      "always",
+      ["encounter.mount-gulug.outside-pool"],
+    ),
   },
   {
     id: "item-path.disc-3.lost-continent.wraith-blue-echo-screen-drop",
@@ -15240,8 +15444,18 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     method: "drop",
     quantity: 1,
     availability: "repeatable",
-    conditions: "Echo Screen is in Wraith (Blue)'s Uncommon drop slot. Wraith forms appear in repeatable random encounters outside Mount Gulug buildings; this conditional drop is not guaranteed.",
-    sourceIds: mountGulugSources,
+    conditions: "After a normal KO victory against a Wraith (Blue) in a repeatable Mount Gulug outdoor encounter, its Uncommon drop slot can award Echo Screen; this slot is conditional.",
+    notes: "GameFAQs assigns the Uncommon slot. The drop requires a normal KO victory; no individual drop rate or formation frequency is inferred.",
+    enemyId: "enemy.wraith-blue",
+    enemyLootSlot: "uncommon",
+    encounterIds: ["encounter.mount-gulug.outside-pool"],
+    sourceIds: repeatableEnemyLootPathSourcesWithProfile(
+      ["gamefaqs-enemy-list-71891", "gamefaqs-lost-continent-71891", "jegged-mount-gulug"],
+      "enemy.wraith-blue",
+      "drop",
+      "uncommon",
+      ["encounter.mount-gulug.outside-pool"],
+    ),
   },
   {
     id: "item-path.disc-3.lost-continent.wraith-red-topaz-steal",

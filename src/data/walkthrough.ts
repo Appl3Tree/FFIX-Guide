@@ -4998,7 +4998,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "desert-palace-cid-and-mogshop",
         title: "Prison cells — free the party with Cid",
         summary: "The story returns to the four characters who stayed behind. Cid's stealth and scale puzzles open the cells; the palace party then gets a chance to reset equipment and abilities.",
-        sourceIds: ["gamefaqs-desert-palace-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "jegged-desert-palace", "jegged-returning-desert-palace", "jegged-rackets", "jegged-bestiary-ogre", "gamefaqs-enemy-list-71891", "flactem-desert-palace", "gamefaqs-story-minigames-71891"],
+        sourceIds: ["gamefaqs-desert-palace-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "jegged-desert-palace", "jegged-returning-desert-palace", "jegged-rackets", "jegged-bestiary-ogre", "gamefaqs-enemy-list-71891", "rpgclassics-bestiary-c-g", "rpgclassics-bestiary-t-z", "flactem-desert-palace", "gamefaqs-story-minigames-71891"],
         steps: [
           {
             id: "desert-palace-cid-hourglass-key",
@@ -5024,6 +5024,12 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             kind: "optional",
             text: "When Ogre appears in the Desert Palace or later on the Disc IV Outer Continent, try to Steal Annoyntment (Common), Phoenix Pinion (Semi-Rare), or Ether (Rare) before winning. A normal KO can conditionally yield Hi-Potion (Common) or Phoenix Down (Uncommon).",
             detail: "GameFAQs says Ogre appears especially in the dock area and also lists it on the Disc IV Outer Continent roster; neither source gives exact tiles or encounter rates. Jegged lists the same items but calls Phoenix Pinion Rare and Ether Very Rare, and reports its own chances. Keep those labels and rates source-specific; the two drop slots are conditional.",
+          },
+          {
+            id: "desert-palace-optional-drakan-torama-loot",
+            kind: "optional",
+            text: "For optional item pickups, try to Steal Antidote (Uncommon) from Drakan or Antidote (Uncommon) and Phoenix Pinion (Rare) from Torama; attempts can fail. After a normal KO, Drakan can conditionally drop Sapphire (Common), Phoenix Down (Uncommon), or Ether (Rare), while Torama can conditionally drop Amethyst (Common).",
+            detail: "GameFAQs supplies the slot tiers; RPGClassics corroborates the item identities without tier labels. These are repeatable enemy opportunities, not guaranteed rewards, and no individual drop odds or encounter frequency is inferred.",
           },
           {
             id: "desert-palace-mojito-letter-shop",
@@ -5264,13 +5270,25 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "lost-continent-gulug-upper-level",
         title: "Mount Gulug upper level — clear the entrance and well paths",
         summary: "Sweep the entrance buildings and raised platforms before descending the well. The hidden Red Hat and Golden Hairpin sit off the most direct path.",
-        sourceIds: ["gamefaqs-lost-continent-71891", "jegged-mount-gulug", "gamerguides-mount-gulug", "elitegrindlab-mount-gulug", "gamefaqs-items-71891"],
+        sourceIds: ["gamefaqs-lost-continent-71891", "gamefaqs-enemy-list-71891", "jegged-mount-gulug", "gamerguides-mount-gulug", "elitegrindlab-mount-gulug", "gamefaqs-items-71891"],
         steps: [
           {
             id: "lost-continent-gulug-preparation",
             kind: "save",
             text: "Before exploring the volcano, equip Antibody against Venom and Bio's Poison, and Body Temp against Heat and Freeze if those abilities are available. Put Bird Killer on physical attackers if you have room, then save at Moolan whenever the route returns past the well.",
             detail: "Antibody does not prevent Virus; keep Vaccines ready for Meltigemini. The random pools include Grenade and Vepal (Red) throughout, Worm Hydra inside buildings, and both Wraith forms outside. Quina can learn Frost from Wraith (Blue), Bad Breath from Worm Hydra, and Mustard Bomb from Grenade, Vepal (Red), or Wraith (Red). Red Dragon is a separate set of fixed encounters.",
+          },
+          {
+            id: "lost-continent-gulug-worm-hydra-steals",
+            kind: "optional",
+            text: "Inside Mount Gulug's buildings, try to Steal Hi-Potion (Common) or Antidote (Uncommon) from Worm Hydra before defeating it; each attempt can fail.",
+            detail: "Worm Hydra appears in the repeatable building pool. GameFAQs assigns the slot tiers; no individual steal rates or encounter frequency are inferred. Quina can also use Eat to learn Bad Breath if needed.",
+          },
+          {
+            id: "lost-continent-gulug-wraith-blue-loot",
+            kind: "optional",
+            text: "Outside the buildings, try to Steal Ore (Common) from Wraith (Blue). A normal KO yields its Always Opal; its Uncommon Echo Screen drop is conditional.",
+            detail: "The Wraith forms appear in Mount Gulug's repeatable outdoor pool. GameFAQs supplies the slot tiers; steals can fail, and chance-based drops require a normal KO. No individual rates or encounter frequency are inferred.",
           },
           {
             id: "lost-continent-gulug-entrance-building",
@@ -5292,7 +5310,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "lost-continent-gulug-middle-level",
         title: "Mount Gulug middle level — letters, Gaia Gear, and the first dragon pair",
         summary: "Deliver Mogrika's letter to Moolan, clear the hidden item paths, and take the first fixed Red Dragon encounter on the return route.",
-        sourceIds: ["gamefaqs-lost-continent-71891", "jegged-mount-gulug", "gamerguides-mount-gulug", "gamefaqs-moogle-faq-23306"],
+        sourceIds: ["gamefaqs-lost-continent-71891", "gamefaqs-enemy-list-71891", "jegged-mount-gulug", "gamerguides-mount-gulug", "gamefaqs-moogle-faq-23306", "rpgclassics-bestiary-n-s"],
         steps: [
           {
             id: "lost-continent-moolan-letter",
@@ -5312,7 +5330,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "lost-continent-gulug-first-red-dragons",
             kind: "combat",
             text: "On the return from the Gaia Gear path, fight the fixed pair of Red Dragons. If Quina still needs Twister, use Eat before defeating either dragon. Use Wind-reducing equipment or status abilities if available, and heal between attacks.",
-            detail: "Each Red Dragon has Common Tent, Uncommon Ether, Semi-Rare Elixir, and Rare Elixir steal slots; each attempt can fail, and the same one-time opportunities recur in the later solo fight and final pair. The item types have other sources, so these steals are optional extra copies. Twister can hit the whole party and its damage varies. If Quina misses it here, GameFAQs confirms another teacher in Memoria: use Eat on the revived Tiamat in Crystal World before Deathguise.",
+            detail: "Each Red Dragon has Common Tent, Uncommon Ether, Semi-Rare Elixir, and Rare Elixir steal slots; each attempt can fail, and the same one-time opportunities recur in the later solo fight and final pair. A normal KO also checks its Common, Uncommon, and Rare Sapphire drop slots, each conditional. GameFAQs supplies the tiers; RPGClassics confirms Sapphire without tiers. The item types have other sources, so these are optional extra copies. Twister can hit the whole party and its damage varies. If Quina misses it here, GameFAQs confirms another teacher in Memoria: use Eat on the revived Tiamat in Crystal World before Deathguise.",
             objectiveIds: ["disc-3.lost-continent.mount-gulug-blue-magic"],
           },
           {
@@ -5327,7 +5345,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "lost-continent-gulug-mogtaka-and-dragon",
         title: "Mogtaka's room — deliver the letter and fight the solo dragon",
         summary: "Mogtaka accepts Moolan's letter and provides a basic Mogshop. The chest after the next fixed dragon appears only if you fight rather than flee.",
-        sourceIds: ["gamefaqs-lost-continent-71891", "jegged-mount-gulug", "gamerguides-mount-gulug", "gamefaqs-moogle-faq-23306"],
+        sourceIds: ["gamefaqs-lost-continent-71891", "gamefaqs-enemy-list-71891", "jegged-mount-gulug", "gamerguides-mount-gulug", "gamefaqs-moogle-faq-23306", "rpgclassics-bestiary-n-s"],
         steps: [
           {
             id: "lost-continent-mogtaka-letter-shop",
@@ -5340,7 +5358,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "lost-continent-gulug-solo-dragon-elixir",
             kind: "combat",
             text: "Climb to the next building. A Red Dragon breaks through the wall; defeat it rather than fleeing, then open the chest at the end for an Elixir.",
-            detail: "Before defeating it, Zidane can try the Red Dragon's four steal slots for Tent, Ether, and Elixirs. Each attempt can fail. This is another fixed Twister opportunity for Quina, and the Elixir chest appears only after winning the encounter.",
+            detail: "Before defeating it, Zidane can try the Red Dragon's four steal slots for Tent, Ether, and Elixirs. Each attempt can fail. A normal KO also checks its Common, Uncommon, and Rare Sapphire drop slots, each conditional; GameFAQs assigns the tiers and RPGClassics confirms Sapphire without tiers. This is another fixed Twister opportunity for Quina, and the Elixir chest appears only after winning the encounter.",
             objectiveIds: ["disc-3.lost-continent.mount-gulug-sweep", "disc-3.lost-continent.mount-gulug-blue-magic"],
           },
           {
@@ -5353,7 +5371,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "lost-continent-gulug-final-red-dragons",
             kind: "combat",
             text: "At the bottom of the well, fight the final pair of Red Dragons. If Quina is in the party and still needs Twister, use Eat before defeating them. After the battle, recover before entering the broken wall.",
-            detail: "This is the last modeled fixed Red Dragon group in Mount Gulug and another opportunity to try the Common Tent, Uncommon Ether, and both Elixir steal slots before either dragon falls. The slot attempts can fail; no total number of encounter groups is inferred because sources count the sequence differently. GameFAQs's Memoria walkthrough confirms that the revived Tiamat in Crystal World can also teach Twister before Deathguise.",
+            detail: "This is the last modeled fixed Red Dragon group in Mount Gulug and another opportunity to try the Common Tent, Uncommon Ether, and both Elixir steal slots before either dragon falls. A normal KO also checks each dragon's conditional Common, Uncommon, and Rare Sapphire drop slots. The steal attempts can fail; no total number of encounter groups or Sapphire copies is inferred because sources count the sequence differently. GameFAQs's Memoria walkthrough confirms that the revived Tiamat in Crystal World can also teach Twister before Deathguise.",
             objectiveIds: ["disc-3.lost-continent.mount-gulug-blue-magic"],
           },
         ],
@@ -5764,7 +5782,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "ipsens-enemies-and-blue-magic",
         title: "Castle encounters — optional Blue Magic and enemy hazards",
         summary: "If Quina is in the party, use Eat on any missing skills while exploring; all three opportunities remain available when you return.",
-        sourceIds: ["gamefaqs-ipsens-castle-71891", "jegged-ipsens-castle", "flactem-ipsens-castle", "gamefaqs-abilities-71891", "gamefaqs-enemy-list-71891"],
+        sourceIds: ["gamefaqs-ipsens-castle-71891", "jegged-ipsens-castle", "flactem-ipsens-castle", "gamefaqs-abilities-71891", "gamefaqs-enemy-list-71891", "rpgclassics-bestiary-a-c", "rpgclassics-bestiary-c-g"],
         steps: [
           {
             id: "ipsens-blue-magic",
@@ -5772,6 +5790,12 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             text: "With Quina, use Eat on Cerberus to learn Auto-Life, Gargoyle to learn Mighty Guard, and Veteran to learn Doom if any are still missing.",
             detail: "The castle stays available after the story route, so you can return with Quina later rather than bringing them solely for Doom. Using Soft on a Gargoyle before it activates defeats it quickly. Tonberry can use Knife for lethal damage once it reaches a character, so defeat it promptly or escape.",
             objectiveIds: ["disc-3.ipsens-castle.blue-magic"],
+          },
+          {
+            id: "ipsens-optional-gem-drops",
+            kind: "optional",
+            text: "If seeking gems, a normal KO can conditionally yield Sapphire from Gargoyle's Common drop slot or Amethyst from Agares's Common drop slot.",
+            detail: "GameFAQs supplies the Common tiers; RPGClassics corroborates both item identities without tiers. Both enemies appear in several repeatable castle pools. Drops are conditional and no odds or formation rates are inferred.",
           },
         ],
       },
@@ -6334,7 +6358,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "portal-pandemonium-maze-treasures",
         title: "Heading 4 — collect both blue-pad chests and Battle Boots",
         summary: "Ride the heading-4 elevator route into the teleport maze. Visit both blue-pad branches, then take the southern fork for Battle Boots.",
-        sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium", "cour89-pandemonium", "cour89-mognet-letters"],
+        sourceIds: ["gamefaqs-portal-to-another-world-71891", "gamefaqs-enemy-list-71891", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium", "cour89-pandemonium", "cour89-mognet-letters", "rpgclassics-bestiary-a-c"],
         steps: [
           {
             id: "portal-pandemonium-maze-entry",
@@ -6363,6 +6387,12 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             text: "If Quina is in the active party and any skill is missing, use Eat on Malboro for Bad Breath, Abadon for Twister, or a random Shell Dragon [B] for Earth Shake when the enemy is weak enough.",
             detail: "These are repeatable or area encounters after the party regroups. The fixed Abadon and fixed Shell Dragon story fights are not the listed Eat opportunities. Availability and alternate later teachers are not fully audited for every skill, so treat these as convenient learning checks rather than permanent-loss warnings.",
             objectiveIds: ["disc-3.portal-to-another-world.pandemonium-blue-magic"],
+          },
+          {
+            id: "portal-pandemonium-optional-abadon-garnet",
+            kind: "optional",
+            text: "In repeatable Pandemonium battles, try to Steal Garnet (Common), Vaccine (Uncommon), or Phoenix Pinion (Semi-Rare/Rare) from random Abadon [B]. After a normal KO, it can conditionally drop Garnet (Common) or Vaccine (Uncommon).",
+            detail: "RPGClassics lists these items for the level-58 random Abadon [B] without slot tiers; GameFAQs assigns the listed tiers. This optional repeatable loot is separate from the level-54 scripted fight; steals can fail and the drops are conditional. No odds or formation rates are inferred.",
           },
           {
             id: "portal-pandemonium-boss-prep",
@@ -6535,6 +6565,12 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             kind: "optional",
             text: "If Bandersnatch appears in a modeled Mist Continent pool, try its Common Potion and Uncommon Tent steals. A normal KO guarantees Phoenix Down and may yield Ore from the Common drop slot.",
             detail: "Opa-Til reports Potion at 100%, Tent at 25%, Phoenix Down at 100%, and Ore at 37.5%; these rates are source-reported, not verified in a live release. The linked repeatable pools cover four named Disc III areas, two named Disc IV areas, and the broad Disc IV Mist roster. No exact encounter frequency or world-map tile is inferred.",
+          },
+          {
+            id: "gaia-return-mistodon-b-loot",
+            kind: "optional",
+            text: "When Mistodon [B] appears in a Disc IV world-map battle, try to Steal Ore (Common) or Hi-Potion (Uncommon) before defeating it. A normal KO can conditionally drop Peridot (Common) or Ether (Uncommon).",
+            detail: "Life or Phoenix Down defeats this undead enemy without a normal KO drop. GameFAQs assigns the slot tiers; RPGClassics confirms the item identities without tiers. The linked paths cover the 19 modeled Mist Continent terrain pools and four Disc IV continent rosters, without inferring encounter frequency or release-specific odds.",
           },
           {
             id: "gaia-return-chocobo-prerequisites",

@@ -1,6 +1,8 @@
 # Research sources and method
 
 Last updated: 2026-11-04
+Latest B05 loot research update (2026-11-04): Cross-checked Desert Palace, Ipsen's Castle, Mount Gulug, Disc IV world-map enemies, and Pandemonium. GameFAQs supplies item-slot tiers; RPGClassics confirms item identities without tiers for the added Mistodon [B] and Abadon [B] records. Exact encounter links, variant distinctions, steal attempts, and normal-KO drops are now represented. No encounter frequency or release-specific odds are inferred; see the Mistodon [B] and Abadon [B] source notes below.
+
 Gigan Toad [B] loot review (2026-11-04): GameFAQs' Enemy List provides the Common Ore steal, Common Potion drop, Uncommon Echo Screen drop, and exact slot tiers for the level-7/297-HP form. RPGClassics lists the same stats and item identities without slot tiers or an [A]/[B] label; EliteGrindLab distinguishes the level-7, 297-HP form from the level-6, 242-HP form. Flactem places the second marsh after Fossil Roo and identifies Gigan Toad as a Frog Drop teacher. The route links only the identified Outer Continent pool, assumes no rates or encounter frequency, and marks drops conditional on normal KO.
 
 
@@ -21,6 +23,14 @@ The ordinary Trick Sparrow's [GameFAQs enemy table](https://gamefaqs.gamespot.co
 ## Mistodon [A] conditional-drop crosswalk (2026-11-04)
 
 The [GameFAQs Enemy List](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/enemy-list) assigns Peridot to Mistodon [A]'s Common and Rare drop slots and Ether to Uncommon. [Jegged's Iifa Tree route](https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-2/25-Iifa-Tree.html) lists the same items under different rarity tiers and gives source-reported rates, so the catalog keeps those reports separate. Nine paths now link all three slots to each of the fixed upper pair, the solo fight after Dagger leaves, and the reported downhill pool. Each drop requires a normal KO; fixed quantities record per-enemy opportunities, and no path is attached to the steal checklist. [GameFAQs' walkthrough](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/battle-of-the-iifa-tree) reports downhill spawns after leaving and returning, and its [Excalibur II route](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/79143/wrapping-up-disc-2) describes one or two random downhill fights; [EliteGrindLab](https://elitegrindlab.com/ff9/walkthrough/iifa-tree-revisited/) says the scripted waves cannot be farmed. The downhill pool remains unverified as a repeatable recovery source, with no release-specific behavior asserted.
+
+## Mistodon [B] Disc IV loot crosswalk (2026-11-04)
+
+The [GameFAQs Enemy List](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/enemy-list) supplies Mistodon [B]'s Ore/Common and Hi-Potion/Uncommon steals plus Peridot/Common and Ether/Uncommon drop tiers. [RPGClassics' H–M Bestiary](https://shrines.rpgclassics.com/psx/ffix/bestiary3.shtml) confirms the Disc IV profile and item identities without tier labels. Four repeatable item paths link all 23 modeled scopes: the 19 Disc IV Mist Continent terrain pools from the [GameFAQs Monster List](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/20490) and four continent rosters. Steals may fail; conditional drops require a normal KO, so Life and Phoenix Down are not recommended when pursuing them. No encounter frequencies or release-specific odds are inferred.
+
+## Abadon [B] Pandemonium loot crosswalk (2026-11-04)
+
+The [GameFAQs Enemy List](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/enemy-list) assigns the four steals—Common Garnet, Uncommon Vaccine, Semi-Rare/Rare Phoenix Pinion—and the Common Garnet/Uncommon Vaccine drops. [RPGClassics' A–C Bestiary](https://shrines.rpgclassics.com/psx/ffix/bestiary1.shtml) separately lists a level-58 Abadon with Garnet/Vaccine/Phoenix Pinion steals and Garnet/Vaccine drops, without slot tiers; its single Phoenix Pinion entry does not distinguish the duplicate GameFAQs slots. The level-54 scripted fight remains a distinct profile. Six paths now link these slots to the repeatable Pandemonium pool. Drops remain conditional on normal KO, steals can fail, and no odds or formation frequencies are inferred.
 
 ## Cleyra and Alexandria boss-drop crosswalk (2026-11-04)
 

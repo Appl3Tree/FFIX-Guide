@@ -67,6 +67,13 @@ checkUnique("Ragtime Mouse question", ragtimeMouseQuestions.map((question) => qu
 checkUnique("Ragtime Mouse objective", ragtimeMouseQuestions.map((question) => question.objectiveId));
 
 const sourceIds = new Set(sources.map((source) => source.id));
+const unlinkedNamedEnemyLootSlots = enemyRecords.flatMap((enemy) => [
+  ...enemy.steals.map((slot) => ({ enemyId: enemy.id, method: "steal", slot })),
+  ...enemy.drops.map((slot) => ({ enemyId: enemy.id, method: "drop", slot })),
+]).filter(({ slot }) => !slot.itemId && slot.itemName && slot.itemName !== "Nothing");
+if (unlinkedNamedEnemyLootSlots.length) {
+  errors.push(`Enemy loot items with named results must link game-item IDs: ${unlinkedNamedEnemyLootSlots.map(({ enemyId, method, slot }) => `${enemyId} ${method} ${slot.slot} (${slot.itemName})`).join(", ")}.`);
+}
 const expectedCharacterCommands = new Map([
   ["Zidane", "Steal,Skill"], ["Vivi", "Blk Mag,Focus"], ["Steiner", "Swd Art,Swd Mag"],
   ["Dagger", "Summon,Wht Mag"], ["Freya", "Jump,Dragon"], ["Quina", "Eat,Blu Mag"],
@@ -6121,6 +6128,7 @@ const ipsensCastleLootExpectations = [
   ["enemy.agares", "steal", "common", "game-item.tent"],
   ["enemy.agares", "steal", "uncommon", "game-item.soft"],
   ["enemy.agares", "steal", "semi-rare", "game-item.ore"],
+  ["enemy.agares", "drop", "common", "game-item.amethyst"],
   ["enemy.agares", "drop", "uncommon", "game-item.phoenix-down"],
   ["enemy.agares", "drop", "rare", "game-item.ether"],
   ["enemy.cerberus", "steal", "common", "game-item.ore"],
@@ -6133,6 +6141,7 @@ const ipsensCastleLootExpectations = [
   ["enemy.gargoyle", "steal", "uncommon", "game-item.tent"],
   ["enemy.gargoyle", "steal", "semi-rare", "game-item.phoenix-pinion"],
   ["enemy.gargoyle", "steal", "rare", "game-item.ether"],
+  ["enemy.gargoyle", "drop", "common", "game-item.sapphire"],
   ["enemy.gargoyle", "drop", "uncommon", "game-item.phoenix-down"],
   ["enemy.tonberry", "steal", "common", "game-item.hi-potion"],
   ["enemy.tonberry", "steal", "uncommon", "game-item.phoenix-down"],
@@ -6178,8 +6187,18 @@ for (const [enemyId, method, slotName, itemId] of ipsensCastleLootExpectations) 
     errors.push(`Ipsen's Castle ${enemyId} ${method} slot ${slotName} must link its exact item to every matching room pool with source provenance and KO/drop rules.`);
   }
 }
+const ipsensGemDropSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.ipsens-castle")?.sections
+  .find((section) => section.id === "ipsens-enemies-and-blue-magic");
+const ipsensGemDropStep = ipsensGemDropSection?.steps.find((step) => step.id === "ipsens-optional-gem-drops");
+if (!ipsensGemDropStep?.text.includes("Sapphire") || !ipsensGemDropStep.text.includes("Amethyst") ||
+  !ipsensGemDropStep.text.includes("Common drop slot") || !ipsensGemDropStep.text.includes("normal KO") ||
+  !ipsensGemDropStep.detail?.includes("conditional") ||
+  !ipsensGemDropSection?.sourceIds.includes("rpgclassics-bestiary-a-c") ||
+  !ipsensGemDropSection.sourceIds.includes("rpgclassics-bestiary-c-g")) {
+  errors.push("Ipsen's Castle optional gem-drop guidance must cover the Agares and Gargoyle Common slots, KO condition, and source provenance.");
+}
 if (itemAcquisitionPaths.filter((path) => ["enemy.agares", "enemy.cerberus", "enemy.gargoyle", "enemy.tonberry", "enemy.veteran"].includes(path.enemyId ?? "")).length !== ipsensCastleLootExpectations.length) {
-  errors.push("Ipsen's Castle repeatable enemy loot must contain exactly the 28 source-listed item-bearing paths.");
+  errors.push("Ipsen's Castle repeatable enemy loot must contain exactly the 30 source-listed item-bearing paths.");
 }
 const mountGulugLootExpectations = [
   ["enemy.grenade", "steal", "common", "game-item.ore"],
@@ -6218,6 +6237,145 @@ for (const [enemyId, method, slotName, itemId] of mountGulugLootExpectations) {
     (method === "steal" && !path.conditions?.includes("not guaranteed")) ||
     (method === "drop" && (!path.conditions?.includes("KO victory") || !path.conditions.includes("conditional")))) {
     errors.push(`Mount Gulug ${enemyId} ${method} slot ${slotName} must map to its exact repeatable encounter and source-linked loot path.`);
+  }
+}
+const wormHydraRecord = enemyRecords.find((enemy) => enemy.id === "enemy.worm-hydra");
+const wormHydraEncounter = enemyEncounters.find((encounter) => encounter.id === "encounter.mount-gulug.building-pool");
+const wormHydraLootSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.lost-continent")?.sections
+  .find((section) => section.id === "lost-continent-gulug-upper-level");
+const wormHydraLootStep = wormHydraLootSection?.steps.find((step) => step.id === "lost-continent-gulug-worm-hydra-steals");
+const wormHydraLootExpectations = [
+  { method: "steal", slot: "common", itemId: "game-item.hi-potion", pathId: "item-path.disc-3.lost-continent.worm-hydra-hi-potion-steal" },
+  { method: "steal", slot: "uncommon", itemId: "game-item.antidote", pathId: "item-path.disc-3.lost-continent.worm-hydra-antidote-steal" },
+] as const;
+if (!wormHydraRecord || !wormHydraEncounter ||
+  !wormHydraEncounter.formation.some((member) => member.enemyId === "enemy.worm-hydra") ||
+  !wormHydraLootStep?.text.includes("Hi-Potion (Common)") ||
+  !wormHydraLootStep.text.includes("Antidote (Uncommon)") ||
+  !wormHydraLootStep.text.includes("attempt can fail") ||
+  !wormHydraLootSection?.sourceIds.includes("gamefaqs-enemy-list-71891") ||
+  itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.worm-hydra").length !== wormHydraLootExpectations.length) {
+  errors.push("Worm Hydra's optional Mount Gulug steals must be called out as chance-based and sourced in its building encounter section.");
+}
+for (const expected of wormHydraLootExpectations) {
+  const slot = wormHydraRecord?.steals.find((entry) => entry.slot === expected.slot && entry.itemId === expected.itemId);
+  const path = itemAcquisitionPaths.find((entry) => entry.id === expected.pathId);
+  const requiredSources = new Set([...(wormHydraRecord?.sourceIds ?? []), ...(wormHydraEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+  if (!slot || !path || path.itemId !== expected.itemId || path.method !== expected.method ||
+    path.chapterId !== "disc-3.lost-continent" || path.availability !== "repeatable" || path.quantity !== 1 ||
+    path.enemyId !== "enemy.worm-hydra" || path.enemyLootSlot !== expected.slot ||
+    JSON.stringify(path.encounterIds) !== JSON.stringify(["encounter.mount-gulug.building-pool"]) ||
+    !path.conditions.includes("Before defeating") || !path.conditions.includes("attempt can fail") ||
+    !path.notes?.includes("No individual steal rate") ||
+    !["gamefaqs-enemy-list-71891", "gamefaqs-lost-continent-71891", "jegged-mount-gulug"]
+      .every((sourceId) => path.sourceIds.includes(sourceId)) ||
+    ![...requiredSources].every((sourceId) => path.sourceIds.includes(sourceId))) {
+    errors.push(`Worm Hydra's ${expected.slot} steal must link to the repeatable building pool with chance conditions and full provenance.`);
+  }
+}
+const wraithBlueRecord = enemyRecords.find((enemy) => enemy.id === "enemy.wraith-blue");
+const wraithBlueEncounter = enemyEncounters.find((encounter) => encounter.id === "encounter.mount-gulug.outside-pool");
+const wraithBlueLootStep = wormHydraLootSection?.steps.find((step) => step.id === "lost-continent-gulug-wraith-blue-loot");
+const wraithBlueLootExpectations = [
+  { method: "steal", slot: "common", itemId: "game-item.ore", pathId: "item-path.disc-3.lost-continent.wraith-blue-ore-steal" },
+  { method: "drop", slot: "always", itemId: "game-item.opal", pathId: "item-path.disc-3.lost-continent.wraith-blue-opal-drop" },
+  { method: "drop", slot: "uncommon", itemId: "game-item.echo-screen", pathId: "item-path.disc-3.lost-continent.wraith-blue-echo-screen-drop" },
+] as const;
+if (!wraithBlueRecord || !wraithBlueEncounter ||
+  !wraithBlueEncounter.formation.some((member) => member.enemyId === "enemy.wraith-blue") ||
+  !wraithBlueLootStep?.text.includes("Ore (Common)") || !wraithBlueLootStep.text.includes("Always Opal") ||
+  !wraithBlueLootStep.text.includes("conditional") || !wraithBlueLootStep.text.includes("normal KO") ||
+  itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.wraith-blue").length !== wraithBlueLootExpectations.length) {
+  errors.push("Wraith (Blue)'s optional Mount Gulug loot guidance must cover the Common steal and guaranteed/conditional drops in its outdoor pool.");
+}
+for (const expected of wraithBlueLootExpectations) {
+  const lootTable = expected.method === "steal" ? wraithBlueRecord?.steals : wraithBlueRecord?.drops;
+  const slot = lootTable?.find((entry) => entry.slot === expected.slot && entry.itemId === expected.itemId);
+  const path = itemAcquisitionPaths.find((entry) => entry.id === expected.pathId);
+  const requiredSources = new Set([...(wraithBlueRecord?.sourceIds ?? []), ...(wraithBlueEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+  if (!slot || !path || path.itemId !== expected.itemId || path.method !== expected.method ||
+    path.chapterId !== "disc-3.lost-continent" || path.availability !== "repeatable" || path.quantity !== 1 ||
+    path.enemyId !== "enemy.wraith-blue" || path.enemyLootSlot !== expected.slot ||
+    JSON.stringify(path.encounterIds) !== JSON.stringify(["encounter.mount-gulug.outside-pool"]) ||
+    !path.sourceIds.includes("gamefaqs-enemy-list-71891") ||
+    ![...requiredSources].every((sourceId) => path.sourceIds.includes(sourceId)) ||
+    (expected.method === "steal" && !path.conditions.includes("attempt can fail")) ||
+    (expected.method === "drop" && (!path.conditions.includes("normal KO victory") ||
+      (expected.slot === "always" ? !path.conditions.includes("Always drop slot yields") || path.conditions.includes("conditional")
+        : !path.conditions.includes("conditional")))) ||
+    !path.notes?.includes("GameFAQs") || !path.notes.toLowerCase().includes("frequency is inferred")) {
+    errors.push(`Wraith (Blue) ${expected.method} ${expected.slot} loot must link its exact outdoor slot and source-backed outcome.`);
+  }
+}
+const mistodonBRecord = enemyRecords.find((enemy) => enemy.id === "enemy.mistodon-b");
+const mistodonBLootEncounterIds = [
+  "encounter.mist-continent-disc-4.gunitas-basin",
+  "encounter.mist-continent-disc-4.melda-plains",
+  "encounter.mist-continent-disc-4.eunorus-plains",
+  "encounter.mist-continent-disc-4.tuhandra-shores",
+  "encounter.mist-continent-disc-4.nomarania-beach",
+  "encounter.mist-continent-disc-4.king-ed-plains",
+  "encounter.mist-continent-disc-4.metalark-shores",
+  "encounter.mist-continent-disc-4.makiki-beach",
+  "encounter.mist-continent-disc-4.derek-beach",
+  "encounter.mist-continent-disc-4.lanshake-island",
+  "encounter.mist-continent-disc-4.suma-archipelago",
+  "encounter.mist-continent-disc-4.deadly-cape",
+  "encounter.mist-continent-disc-4.edgecry-coast",
+  "encounter.mist-continent-disc-4.togull-beach",
+  "encounter.mist-continent-disc-4.eleanor-coast",
+  "encounter.mist-continent-disc-4.daines-horse-basin",
+  "encounter.mist-continent-disc-4.vube-desert",
+  "encounter.mist-continent-disc-4.eesistern-coast",
+  "encounter.mist-continent-disc-4.zamo-basin",
+  "encounter.return-to-gaia.mist-continent-world-map",
+  "encounter.return-to-gaia.outer-continent-world-map",
+  "encounter.return-to-gaia.lost-continent-world-map",
+  "encounter.return-to-gaia.forgotten-continent-world-map",
+];
+const mistodonBLootSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-4.return-to-gaia")?.sections
+  .find((section) => section.id === "gaia-return-world-map-sidequests");
+const mistodonBLootStep = mistodonBLootSection?.steps.find((step) => step.id === "gaia-return-mistodon-b-loot");
+const mistodonBLootExpectations = [
+  { method: "steal", slot: "common", itemId: "game-item.ore", pathId: "item-path.disc-4.return-to-gaia.mistodon-b-ore-common-steal" },
+  { method: "steal", slot: "uncommon", itemId: "game-item.hi-potion", pathId: "item-path.disc-4.return-to-gaia.mistodon-b-hi-potion-uncommon-steal" },
+  { method: "drop", slot: "common", itemId: "game-item.peridot", pathId: "item-path.disc-4.return-to-gaia.mistodon-b-peridot-common-drop" },
+  { method: "drop", slot: "uncommon", itemId: "game-item.ether", pathId: "item-path.disc-4.return-to-gaia.mistodon-b-ether-uncommon-drop" },
+] as const;
+const mistodonBEncounterRows = enemyEncounters.filter((encounter) => mistodonBLootEncounterIds.includes(encounter.id));
+if (!mistodonBRecord || mistodonBLootEncounterIds.length !== 23 || mistodonBEncounterRows.length !== mistodonBLootEncounterIds.length ||
+  mistodonBEncounterRows.some((encounter) => !encounter.formation.some((member) => member.enemyId === "enemy.mistodon-b")) ||
+  !mistodonBLootStep?.text.includes("Ore (Common)") || !mistodonBLootStep.text.includes("Hi-Potion (Uncommon)") ||
+  !mistodonBLootStep.text.includes("Peridot (Common)") || !mistodonBLootStep.text.includes("Ether (Uncommon)") ||
+  !mistodonBLootStep.text.includes("normal KO") || !mistodonBLootStep.detail?.includes("Life or Phoenix Down") ||
+  !mistodonBLootStep.detail.includes("19 modeled Mist Continent terrain pools and four Disc IV continent rosters") ||
+  !mistodonBLootSection?.sourceIds.includes("gamefaqs-enemy-list-71891") ||
+  !mistodonBLootSection.sourceIds.includes("gamefaqs-monster-list-20490") ||
+  !mistodonBLootSection.sourceIds.includes("rpgclassics-kraken-bestiary") ||
+  itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.mistodon-b").length !== mistodonBLootExpectations.length) {
+  errors.push("Mistodon [B]'s Disc IV loot route must cover its four exact item-bearing slots and all modeled encounter pools with undead KO guidance.");
+}
+for (const expected of mistodonBLootExpectations) {
+  const slots = expected.method === "steal" ? mistodonBRecord?.steals : mistodonBRecord?.drops;
+  const slot = slots?.find((entry) => entry.slot === expected.slot && entry.itemId === expected.itemId);
+  const path = itemAcquisitionPaths.find((entry) => entry.id === expected.pathId);
+  const requiredSources = new Set([
+    ...(mistodonBRecord?.sourceIds ?? []),
+    ...mistodonBEncounterRows.flatMap((encounter) => encounter.sourceIds),
+    ...(slot?.sourceIds ?? []),
+  ]);
+  if (!slot || !path || path.itemId !== expected.itemId || path.method !== expected.method ||
+    path.chapterId !== "disc-4.return-to-gaia" || path.availability !== "repeatable" || path.quantity !== 1 ||
+    path.enemyId !== "enemy.mistodon-b" || path.enemyLootSlot !== expected.slot ||
+    JSON.stringify(path.encounterIds) !== JSON.stringify(mistodonBLootEncounterIds) ||
+    !path.sourceIds.includes("gamefaqs-enemy-list-71891") || !path.sourceIds.includes("gamefaqs-monster-list-20490") ||
+    !path.sourceIds.includes("rpgclassics-kraken-bestiary") ||
+    ![...requiredSources].every((sourceId) => path.sourceIds.includes(sourceId)) ||
+    (expected.method === "steal" && !path.conditions.includes("attempt can fail")) ||
+    (expected.method === "drop" && (!path.conditions.includes("normal KO victory") || !path.conditions.includes("conditionally"))) ||
+    !path.notes?.includes("GameFAQs") || !path.notes.includes("RPGClassics") || !path.notes.includes("frequency") ||
+    path.walkthroughObjectiveIds?.length) {
+    errors.push(`Mistodon [B] ${expected.method} ${expected.slot} loot must link its exact Disc IV pools, slot, conditions, and complete source provenance.`);
   }
 }
 const ralvurahvaHpClaims = ralvurahvaRecord?.stats.filter((stat) => stat.field === "HP") ?? [];
@@ -11266,6 +11424,53 @@ for (const [method, slotName, itemId, pathSuffix] of ogreLootExpectations) {
     errors.push("Ogre " + method + " path " + pathSuffix + " must link its exact loot slot, both documented encounter opportunities, and complete source provenance.");
   }
 }
+const desertPalaceLootExpectations = [
+  { enemyId: "enemy.drakan", method: "steal", slot: "uncommon", itemId: "game-item.antidote", sourceId: "rpgclassics-bestiary-c-g" },
+  { enemyId: "enemy.drakan", method: "drop", slot: "common", itemId: "game-item.sapphire", sourceId: "rpgclassics-bestiary-c-g" },
+  { enemyId: "enemy.drakan", method: "drop", slot: "uncommon", itemId: "game-item.phoenix-down", sourceId: "rpgclassics-bestiary-c-g" },
+  { enemyId: "enemy.drakan", method: "drop", slot: "rare", itemId: "game-item.ether", sourceId: "rpgclassics-bestiary-c-g" },
+  { enemyId: "enemy.torama", method: "steal", slot: "uncommon", itemId: "game-item.antidote", sourceId: "rpgclassics-bestiary-t-z" },
+  { enemyId: "enemy.torama", method: "steal", slot: "rare", itemId: "game-item.phoenix-pinion", sourceId: "rpgclassics-bestiary-t-z" },
+  { enemyId: "enemy.torama", method: "drop", slot: "common", itemId: "game-item.amethyst", sourceId: "rpgclassics-bestiary-t-z" },
+] as const;
+const desertPalaceLootSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.desert-palace")?.sections
+  .find((section) => section.id === "desert-palace-cid-and-mogshop");
+const desertPalaceLootStep = desertPalaceLootSection?.steps.find((step) => step.id === "desert-palace-optional-drakan-torama-loot");
+if (
+  !desertPalaceLootStep
+  || !["Antidote (Uncommon)", "Phoenix Pinion (Rare)", "Sapphire (Common)", "Amethyst (Common)"]
+    .every((label) => desertPalaceLootStep.text.includes(label))
+  || !desertPalaceLootStep.text.includes("normal KO")
+  || !desertPalaceLootStep.detail?.includes("without tier labels")
+  || !desertPalaceLootSection?.sourceIds.includes("rpgclassics-bestiary-c-g")
+  || !desertPalaceLootSection.sourceIds.includes("rpgclassics-bestiary-t-z")
+  || !desertPalaceLootSection.sourceIds.includes("gamefaqs-enemy-list-71891")
+) {
+  errors.push("Desert Palace optional Drakan/Torama loot guidance must show their sourced steals, conditional drops, and tier provenance.");
+}
+for (const expected of desertPalaceLootExpectations) {
+  const enemy = enemyRecords.find((entry) => entry.id === expected.enemyId);
+  const slots = expected.method === "steal" ? enemy?.steals : enemy?.drops;
+  const slot = slots?.find((entry) => entry.slot === expected.slot && entry.itemId === expected.itemId);
+  const encounter = enemyEncounters.find((entry) => entry.id === "encounter.desert-palace.random-pool");
+  const pathId = `item-path.disc-3.desert-palace.${expected.enemyId.replace("enemy.", "")}-${expected.itemId.replace("game-item.", "")}-${expected.slot}-${expected.method}`;
+  const path = itemAcquisitionPaths.find((entry) => entry.id === pathId);
+  if (!enemy || !slot || !encounter || !path || path.itemId !== expected.itemId ||
+    path.chapterId !== "disc-3.desert-palace" || path.method !== expected.method ||
+    path.availability !== "repeatable" || path.quantity !== 1 || path.enemyId !== expected.enemyId ||
+    path.enemyLootSlot !== expected.slot || JSON.stringify(path.encounterIds) !== JSON.stringify([encounter.id]) ||
+    !encounter.formation.some((member) => member.enemyId === expected.enemyId) ||
+    !path.sourceIds.includes("gamefaqs-enemy-list-71891") || !path.sourceIds.includes(expected.sourceId) ||
+    [...new Set([...enemy.sourceIds, ...encounter.sourceIds, ...slot.sourceIds])].some((sourceId) => !path.sourceIds.includes(sourceId)) ||
+    (expected.method === "steal" && !path.conditions.includes("attempt can fail")) ||
+    (expected.method === "drop" && (!path.conditions.includes("normal KO victory") || !path.conditions.includes("conditional"))) ||
+    !path.notes?.includes("without assigning a tier") || !sources.some((source) => source.id === expected.sourceId)) {
+    errors.push(`Desert Palace ${expected.enemyId} ${expected.method} ${expected.slot} loot must map to its repeatable pool with complete source and outcome links.`);
+  }
+}
+if (itemAcquisitionPaths.filter((path) => ["enemy.drakan", "enemy.torama"].includes(path.enemyId ?? "")).length !== desertPalaceLootExpectations.length) {
+  errors.push("Drakan and Torama repeatable Desert Palace loot must contain exactly seven source-listed item paths.");
+}
 const valiaPiraPreparation = valiaPira?.preparationGuidance;
 const valiaPiraSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.desert-palace")?.sections.find((section) => section.id === "desert-palace-valia-pira-and-exit");
 const valiaPiraPreparationStep = valiaPiraSection?.steps.find((step) => step.id === "desert-palace-valia-pira-preparation");
@@ -14259,6 +14464,50 @@ if (!abadonFixedRecord || abadonFixedRecord.kind !== "boss" || !abadonEncounter 
   abadonPrepSources.some((sourceId) => !abadonPreparation.sourceIds.includes(sourceId) || !sourceIds.has(sourceId))) {
   errors.push("Fixed Abadon preparation must preserve its two-turn party opening, optional Coral Ring/Quina support, random-form Twister distinction, disputed record boundary, and lack of a party-level target.");
 }
+const abadonBRecord = enemyRecords.find((enemy) => enemy.id === "enemy.abadon-b");
+const abadonBEncounter = enemyEncounters.find((encounter) => encounter.id === "encounter.pandemonium.random-pool");
+const abadonBLootSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.portal-to-another-world")
+  ?.sections.find((section) => section.id === "portal-pandemonium-maze-treasures");
+const abadonBLootStep = abadonBLootSection?.steps.find((step) => step.id === "portal-pandemonium-optional-abadon-garnet");
+const abadonBExpectedPaths = [
+  { method: "steal", slot: "common", itemId: "game-item.garnet", id: "item-path.disc-3.portal-to-another-world.abadon-b-garnet-common-steal" },
+  { method: "steal", slot: "uncommon", itemId: "game-item.vaccine", id: "item-path.disc-3.portal-to-another-world.abadon-b-vaccine-uncommon-steal" },
+  { method: "steal", slot: "semi-rare", itemId: "game-item.phoenix-pinion", id: "item-path.disc-3.portal-to-another-world.abadon-b-phoenix-pinion-semi-rare-steal" },
+  { method: "steal", slot: "rare", itemId: "game-item.phoenix-pinion", id: "item-path.disc-3.portal-to-another-world.abadon-b-phoenix-pinion-rare-steal" },
+  { method: "drop", slot: "common", itemId: "game-item.garnet", id: "item-path.disc-3.portal-to-another-world.abadon-b-garnet-common-drop" },
+  { method: "drop", slot: "uncommon", itemId: "game-item.vaccine", id: "item-path.disc-3.portal-to-another-world.abadon-b-vaccine-uncommon-drop" },
+] as const;
+if (!abadonBRecord || abadonBRecord.kind !== "ordinary" || !abadonBEncounter ||
+  !abadonBEncounter.formation.some((member) => member.enemyId === "enemy.abadon-b") ||
+  !abadonBRecord.sourceIds.includes("rpgclassics-bestiary-a-c") ||
+  !abadonBLootStep?.text.includes("Garnet (Common)") ||
+  !abadonBLootStep.text.includes("Vaccine (Uncommon)") ||
+  !abadonBLootStep.text.includes("Phoenix Pinion (Semi-Rare/Rare)") ||
+  !abadonBLootStep.text.includes("random Abadon [B]") ||
+  !abadonBLootStep.detail?.includes("level-54 scripted fight") ||
+  !abadonBLootSection?.sourceIds.includes("rpgclassics-bestiary-a-c") ||
+  !abadonBLootSection.sourceIds.includes("gamefaqs-enemy-list-71891") ||
+  itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.abadon-b").length !== abadonBExpectedPaths.length) {
+  errors.push("Random Abadon [B] must stay distinct from the fixed boss and cover all four steals and two conditional drops in sourced optional guidance.");
+}
+for (const expected of abadonBExpectedPaths) {
+  const method = expected.method;
+  const slot = (method === "steal" ? abadonBRecord?.steals : abadonBRecord?.drops)
+    ?.find((entry) => entry.slot === expected.slot && entry.itemId === expected.itemId);
+  const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
+  const requiredSources = new Set([...(abadonBRecord?.sourceIds ?? []), ...(abadonBEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+  if (!slot || !path || path.itemId !== expected.itemId || path.chapterId !== "disc-3.portal-to-another-world" ||
+    path.method !== method || path.availability !== "repeatable" || path.quantity !== 1 ||
+    path.enemyId !== "enemy.abadon-b" || path.enemyLootSlot !== expected.slot ||
+    JSON.stringify(path.encounterIds) !== JSON.stringify(["encounter.pandemonium.random-pool"]) ||
+    !path.sourceIds.includes("gamefaqs-enemy-list-71891") || !path.sourceIds.includes("rpgclassics-bestiary-a-c") ||
+    ![...requiredSources].every((sourceId) => path.sourceIds.includes(sourceId)) ||
+    (method === "steal" && !path.conditions.includes("attempt can fail")) ||
+    (method === "drop" && (!path.conditions.includes("normal KO victory") || !path.conditions.includes("conditional"))) ||
+    !path.notes?.includes("level-58 Abadon entry") || !path.notes.includes("not the level-54 scripted Abadon")) {
+    errors.push(`Random Abadon [B] ${method} ${expected.slot} must link its exact item slot to the repeatable encounter with full source provenance.`);
+  }
+}
 for (const [field, value] of [["level", 54], ["level", 58], ["HP", 10926], ["HP", 12658]] as const) {
   if (abadonFixedRecord?.stats.find((claim) => claim.field === field && claim.value === value)?.verification !== "disputed") {
     errors.push(`Fixed Abadon ${field} ${value} must remain marked disputed across the scripted/random record ambiguity.`);
@@ -14820,6 +15069,46 @@ for (const expected of redDragonStealExpectations) {
       .some((sourceId) => !path.sourceIds.includes(sourceId))) {
     errors.push(`Red Dragon ${expected.slot} steal must link its exact item slot to all modeled fixed encounters with sourced, chance-based conditions.`);
   }
+}
+const redDragonDropExpectations = [
+  { slot: "common", itemId: "game-item.sapphire", pathId: "item-path.disc-3.lost-continent.red-dragon-sapphire-common-drop" },
+  { slot: "uncommon", itemId: "game-item.sapphire", pathId: "item-path.disc-3.lost-continent.red-dragon-sapphire-uncommon-drop" },
+  { slot: "rare", itemId: "game-item.sapphire", pathId: "item-path.disc-3.lost-continent.red-dragon-sapphire-rare-drop" },
+] as const;
+for (const expected of redDragonDropExpectations) {
+  const dropSlot = redDragonLootRecord?.drops.find((slot) => slot.slot === expected.slot && slot.itemId === expected.itemId);
+  const path = itemAcquisitionPaths.find((candidate) => candidate.id === expected.pathId);
+  if (!dropSlot || !path || path.itemId !== expected.itemId || path.method !== "drop" ||
+    path.enemyId !== "enemy.red-dragon" || path.enemyLootSlot !== expected.slot ||
+    path.availability !== "one-time-encounter" || path.quantity !== 1 ||
+    !sameSortedValues(path.encounterIds ?? [], redDragonLootEncounterIds) ||
+    !path.conditions.includes("normal KO victory") || !path.conditions.includes("conditional") ||
+    !path.notes?.includes("GameFAQs") || !path.notes.includes("RPGClassics") ||
+    !path.notes.includes("no total copy count") || !path.notes.includes("odds are inferred") ||
+    redDragonLootEncounters.some((encounter) => !encounter || encounter.kind !== "fixed" ||
+      !encounter.formation.some((member) => member.enemyId === "enemy.red-dragon")) ||
+    [...new Set([...(dropSlot?.sourceIds ?? []), ...redDragonLootEncounters.flatMap((encounter) => encounter?.sourceIds ?? [])])]
+      .some((sourceId) => !path.sourceIds.includes(sourceId))) {
+    errors.push(`Red Dragon ${expected.slot} Sapphire drop must link its conditional slot to the fixed Mount Gulug encounters without inferring total copies or odds.`);
+  }
+}
+if (itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.red-dragon" && path.method === "drop").length !== 4) {
+  errors.push("Red Dragon's fixed encounter drop crosswalk must contain its guaranteed Ether and three conditional Sapphire slots.");
+}
+const redDragonWalkthroughLootSteps = [
+  walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.lost-continent")?.sections
+    .find((section) => section.id === "lost-continent-gulug-middle-level")?.steps
+    .find((step) => step.id === "lost-continent-gulug-first-red-dragons"),
+  walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.lost-continent")?.sections
+    .find((section) => section.id === "lost-continent-gulug-mogtaka-and-dragon")?.steps
+    .find((step) => step.id === "lost-continent-gulug-solo-dragon-elixir"),
+  walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.lost-continent")?.sections
+    .find((section) => section.id === "lost-continent-gulug-mogtaka-and-dragon")?.steps
+    .find((step) => step.id === "lost-continent-gulug-final-red-dragons"),
+];
+if (redDragonWalkthroughLootSteps.some((step) => !step?.detail?.includes("Sapphire") ||
+  !step.detail.includes("normal KO") || !step.detail.includes("conditional"))) {
+  errors.push("The Mount Gulug walkthrough must mention conditional Sapphire drop slots at each modeled fixed Red Dragon group.");
 }
 if (!tantarianDisc2Encounter || tantarianDisc2Encounter.chapterId !== "disc-2.return-to-alexandria" ||
   !tantarianDisc2Encounter.notes.some((note) => note.includes("first of two")) ||
