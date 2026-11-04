@@ -435,6 +435,62 @@ const ipsensCastleRepeatableLootPaths: ItemAcquisitionPath[] = ipsensCastleLootP
     ),
   }));
 });
+const mountGulugLootProfiles = [
+  {
+    enemyId: "enemy.grenade",
+    enemyName: "Grenade",
+    locationNote: "GameFAQs lists Grenade throughout Mount Gulug; this path links its common pool.",
+    slots: [
+      { method: "steal", slot: "common", itemId: "game-item.ore", itemName: "Ore" },
+      { method: "steal", slot: "uncommon", itemId: "game-item.tent", itemName: "Tent" },
+      { method: "steal", slot: "rare", itemId: "game-item.ether", itemName: "Ether" },
+      { method: "drop", slot: "common", itemId: "game-item.peridot", itemName: "Peridot" },
+      { method: "drop", slot: "uncommon", itemId: "game-item.phoenix-down", itemName: "Phoenix Down" },
+      { method: "drop", slot: "rare", itemId: "game-item.ether", itemName: "Ether" },
+    ],
+  },
+  {
+    enemyId: "enemy.wraith-red",
+    enemyName: "Wraith (Red)",
+    locationNote: "GameFAQs places both Wraith forms outside Mount Gulug; this path links only the red form to its outside pool.",
+    slots: [
+      { method: "steal", slot: "common", itemId: "game-item.topaz", itemName: "Topaz" },
+      { method: "steal", slot: "uncommon", itemId: "game-item.hi-potion", itemName: "Hi-Potion" },
+      { method: "steal", slot: "semi-rare", itemId: "game-item.phoenix-pinion", itemName: "Phoenix Pinion" },
+      { method: "drop", slot: "common", itemId: "game-item.topaz", itemName: "Topaz" },
+      { method: "drop", slot: "uncommon", itemId: "game-item.hi-potion", itemName: "Hi-Potion" },
+      { method: "drop", slot: "rare", itemId: "game-item.ether", itemName: "Ether" },
+    ],
+  },
+] as const;
+const mountGulugRepeatableLootPaths: ItemAcquisitionPath[] = mountGulugLootProfiles.flatMap((profile) => {
+  const enemy = enemyRecords.find((entry) => entry.id === profile.enemyId);
+  const encounterIds = enemy?.encounterIds.filter((id) =>
+    enemyEncounters.some((encounter) => encounter.id === id &&
+      encounter.chapterId === "disc-3.lost-continent" && encounter.id.startsWith("encounter.mount-gulug."))) ?? [];
+  return profile.slots.map((entry) => ({
+    id: `item-path.disc-3.lost-continent.${profile.enemyId.replace("enemy.", "")}-${entry.itemId.replace("game-item.", "")}-${entry.slot}-${entry.method}`,
+    itemId: entry.itemId,
+    chapterId: "disc-3.lost-continent",
+    method: entry.method,
+    quantity: 1,
+    availability: "repeatable" as const,
+    conditions: entry.method === "steal"
+      ? `Steal ${entry.itemName} from ${profile.enemyName}'s ${entry.slot} slot in a repeatable Mount Gulug encounter; success is not guaranteed.`
+      : `On a KO victory in a repeatable Mount Gulug encounter, ${profile.enemyName}'s ${entry.slot} drop slot can yield ${entry.itemName}; the slot is conditional.`,
+    notes: `${profile.locationNote} GameFAQs supplies the slot tier; no enemy-specific odds, formation sizes, or encounter frequencies are inferred.`,
+    enemyId: profile.enemyId,
+    enemyLootSlot: entry.slot,
+    encounterIds,
+    sourceIds: repeatableEnemyLootPathSources(
+      ["gamefaqs-enemy-list-71891"],
+      profile.enemyId,
+      entry.method,
+      entry.slot,
+      encounterIds,
+    ),
+  }));
+});
 const cactuarLootEncounterIds = [
   "encounter.outer-continent.dirt-pool",
   "encounter.forgotten-continent.blairsurpass-dirt-pool",
@@ -8447,6 +8503,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...gunitasBasinRegularLootPaths,
   ...crawlerRepeatableLootPaths,
   ...ipsensCastleRepeatableLootPaths,
+  ...mountGulugRepeatableLootPaths,
   ...cactuarRepeatableLootPaths,
   ...pandemoniumShellDragonBLootPaths,
   ...pandemoniumMoverLootPaths,

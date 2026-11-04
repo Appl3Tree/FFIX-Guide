@@ -6052,6 +6052,45 @@ for (const [enemyId, method, slotName, itemId] of ipsensCastleLootExpectations) 
     errors.push(`Ipsen's Castle ${enemyId} ${method} slot ${slotName} must link its exact item to every matching room pool with source provenance and KO/drop rules.`);
   }
 }
+const mountGulugLootExpectations = [
+  ["enemy.grenade", "steal", "common", "game-item.ore"],
+  ["enemy.grenade", "steal", "uncommon", "game-item.tent"],
+  ["enemy.grenade", "steal", "rare", "game-item.ether"],
+  ["enemy.grenade", "drop", "common", "game-item.peridot"],
+  ["enemy.grenade", "drop", "uncommon", "game-item.phoenix-down"],
+  ["enemy.grenade", "drop", "rare", "game-item.ether"],
+  ["enemy.wraith-red", "steal", "common", "game-item.topaz"],
+  ["enemy.wraith-red", "steal", "uncommon", "game-item.hi-potion"],
+  ["enemy.wraith-red", "steal", "semi-rare", "game-item.phoenix-pinion"],
+  ["enemy.wraith-red", "drop", "common", "game-item.topaz"],
+  ["enemy.wraith-red", "drop", "uncommon", "game-item.hi-potion"],
+  ["enemy.wraith-red", "drop", "rare", "game-item.ether"],
+] as const;
+for (const [enemyId, method, slotName, itemId] of mountGulugLootExpectations) {
+  const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+  const slots = method === "steal" ? enemy?.steals : enemy?.drops;
+  const slot = slots?.find((entry) => entry.slot === slotName && entry.itemId === itemId);
+  const encounterIds = enemy?.encounterIds.filter((id) =>
+    enemyEncounters.some((encounter) => encounter.id === id &&
+      encounter.chapterId === "disc-3.lost-continent" && encounter.id.startsWith("encounter.mount-gulug."))) ?? [];
+  const pathId = `item-path.disc-3.lost-continent.${enemyId.replace("enemy.", "")}-${itemId.replace("game-item.", "")}-${slotName}-${method}`;
+  const path = itemAcquisitionPaths.find((entry) => entry.id === pathId);
+  if (!enemy || !slot || !path || path.itemId !== itemId ||
+    path.chapterId !== "disc-3.lost-continent" || path.method !== method ||
+    path.availability !== "repeatable" || path.enemyId !== enemyId || path.enemyLootSlot !== slotName ||
+    !encounterIds.length || JSON.stringify(path.encounterIds) !== JSON.stringify(encounterIds) ||
+    encounterIds.some((id) => !enemyEncounters.find((encounter) => encounter.id === id)?.formation.some((member) => member.enemyId === enemyId)) ||
+    slot.sourceIds.some((sourceId) => !path.sourceIds.includes(sourceId)) ||
+    encounterIds.flatMap((id) => enemyEncounters.find((encounter) => encounter.id === id)?.sourceIds ?? [])
+      .some((sourceId) => !path.sourceIds.includes(sourceId)) ||
+    !["gamefaqs-enemy-list-71891", "gamefaqs-lost-continent-71891", "jegged-mount-gulug"]
+      .every((sourceId) => path.sourceIds.includes(sourceId)) ||
+    !path.notes?.includes(enemyId === "enemy.grenade" ? "throughout Mount Gulug" : "outside Mount Gulug") ||
+    (method === "steal" && !path.conditions?.includes("not guaranteed")) ||
+    (method === "drop" && (!path.conditions?.includes("KO victory") || !path.conditions.includes("conditional")))) {
+    errors.push(`Mount Gulug ${enemyId} ${method} slot ${slotName} must map to its exact repeatable encounter and source-linked loot path.`);
+  }
+}
 const ralvurahvaHpClaims = ralvurahvaRecord?.stats.filter((stat) => stat.field === "HP") ?? [];
 if (!garganRooBossEncounter || garganRooBossEncounter.kind !== "boss" ||
   garganRooBossEncounter.chapterId !== "disc-2.journey-to-cleyra" ||
