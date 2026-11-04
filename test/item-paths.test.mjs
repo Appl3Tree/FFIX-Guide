@@ -5233,25 +5233,61 @@ test("Lani, Ark, and Quale loot paths link to exact one-time boss slots", () => 
     }
   }
 
-  const qualePath = itemAcquisitionPaths.find((entry) => entry.id === "item-path.disc-2.outer-continent.quale-gluttons-robe-steal");
   const quale = enemyRecords.find((entry) => entry.id === "enemy.quale");
   const qualeEncounter = enemyEncounters.find((entry) => entry.id === "encounter.qus-marsh.quale-99-frogs");
-  const qualeSlot = quale?.steals.find((entry) => entry.itemId === "game-item.gluttons-robe" && entry.slot === "semi-rare");
-  assert.ok(qualePath);
-  assert.ok(qualeSlot);
   assert.equal(quale?.chapterId, "disc-4.return-to-gaia");
   assert.equal(qualeEncounter?.chapterId, "disc-4.return-to-gaia");
   assert.match(qualeEncounter?.location ?? "", /whichever of the four Qu's Marsh ponds/);
   assert.match(qualeEncounter?.notes.join(" ") ?? "", /not a game restriction.*Disc III/);
-  assert.equal(qualePath?.chapterId, "disc-4.return-to-gaia");
-  assert.equal(qualePath?.enemyId, "enemy.quale");
-  assert.equal(qualePath?.enemyLootSlot, "semi-rare");
-  assert.deepEqual(qualePath?.encounterIds, ["encounter.qus-marsh.quale-99-frogs"]);
-  assert.ok(qualePath?.walkthroughObjectiveIds?.includes("disc-4.return-to-gaia.frog-catching"));
-  assert.match(qualePath?.conditions ?? "", /whichever Qu's Marsh pond.*can happen earlier/);
-  assert.match(qualePath?.conditions ?? "", /chance-based and can fail/);
-  for (const sourceId of new Set([...(quale?.sourceIds ?? []), ...(qualeEncounter?.sourceIds ?? []), ...(qualeSlot?.sourceIds ?? [])])) {
-    assert.ok(qualePath?.sourceIds.includes(sourceId), "Quale Glutton's Robe path missing provenance " + sourceId);
+  const qualeLootExpectations = [
+    { method: "steal", slot: "common", itemId: "game-item.elixir", pathId: "item-path.disc-4.return-to-gaia.quale-elixir-steal", rate: "100% table rate" },
+    { method: "steal", slot: "uncommon", itemId: "game-item.ninja-gear", pathId: "item-path.disc-4.return-to-gaia.quale-ninja-gear-steal", rate: "25% table rate" },
+    { method: "steal", slot: "semi-rare", itemId: "game-item.gluttons-robe", pathId: "item-path.disc-2.outer-continent.quale-gluttons-robe-steal", rate: "6.25% table rate" },
+    { method: "steal", slot: "rare", itemId: "game-item.robe-of-lords", pathId: "item-path.disc-4.return-to-gaia.quale-robe-of-lords-steal", rate: "0.39% table rate" },
+    { method: "drop", slot: "always", itemId: "game-item.elixir", pathId: "item-path.disc-4.return-to-gaia.quale-elixir-always-drop" },
+    { method: "drop", slot: "common", itemId: "game-item.elixir", pathId: "item-path.disc-4.return-to-gaia.quale-elixir-common-drop" },
+    { method: "drop", slot: "uncommon", itemId: "game-item.elixir", pathId: "item-path.disc-4.return-to-gaia.quale-elixir-uncommon-drop" },
+    { method: "drop", slot: "rare", itemId: "game-item.elixir", pathId: "item-path.disc-4.return-to-gaia.quale-elixir-rare-drop" },
+  ];
+  assert.equal(itemAcquisitionPaths.filter((entry) => entry.enemyId === "enemy.quale").length, qualeLootExpectations.length);
+  for (const loot of qualeLootExpectations) {
+    const slots = loot.method === "steal" ? quale?.steals : quale?.drops;
+    const slot = slots?.find((entry) => entry.slot === loot.slot && entry.itemId === loot.itemId);
+    const item = gameItems.find((entry) => entry.id === loot.itemId);
+    const path = itemAcquisitionPaths.find((entry) => entry.id === loot.pathId);
+    assert.ok(slot, `Quale ${loot.method} ${loot.slot} slot exists`);
+    assert.ok(item, `${loot.itemId} item record exists`);
+    assert.ok(path, `${loot.pathId} exists`);
+    assert.equal(path?.itemId, loot.itemId);
+    assert.equal(path?.chapterId, "disc-4.return-to-gaia");
+    assert.equal(path?.method, loot.method);
+    assert.equal(path?.quantity, 1);
+    assert.equal(path?.availability, "one-time-encounter");
+    assert.equal(path?.enemyId, "enemy.quale");
+    assert.equal(path?.enemyLootSlot, loot.slot);
+    assert.deepEqual(path?.encounterIds, ["encounter.qus-marsh.quale-99-frogs"]);
+    assert.ok(path?.walkthroughObjectiveIds?.includes("disc-4.return-to-gaia.frog-catching"));
+    assert.match(path?.conditions ?? "", /frog #99.*one-time/i);
+    assert.match(path?.conditions ?? "", /can happen earlier/);
+    if (loot.method === "steal") {
+      assert.match(path?.conditions ?? "", new RegExp(loot.rate));
+      assert.match(path?.conditions ?? "", /release-verified/);
+    } else {
+      assert.match(path?.conditions ?? "", /normal KO victory/);
+      if (loot.slot === "always") {
+        assert.match(path?.conditions ?? "", /guaranteed drop/);
+        assert.match(path?.conditions ?? "", /up to four/);
+      } else {
+        assert.match(path?.conditions ?? "", /conditional Elixir outcome/);
+        assert.match(path?.conditions ?? "", /does not publish an individual rate/);
+      }
+    }
+    const requiredSources = new Set([...(quale?.sourceIds ?? []), ...(qualeEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    for (const sourceId of requiredSources) {
+      assert.ok(path?.sourceIds.includes(sourceId), `${loot.pathId} missing provenance ${sourceId}`);
+      assert.ok(item?.sourceIds.includes(sourceId), `${loot.itemId} missing provenance ${sourceId}`);
+      assert.ok(sources.some((source) => source.id === sourceId), `unknown source ${sourceId}`);
+    }
   }
 });
 

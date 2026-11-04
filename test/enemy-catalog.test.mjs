@@ -1141,7 +1141,9 @@ test("Quale preparation keeps the 99-frog trigger optional and records sourced c
   assert.match(guidance.setupAdvice, /Antibody, Clear Headed, Loudmouth, and Accuracy\+/);
   assert.match(guidance.setupAdvice, /Bandit and Master Thief/);
   assert.match(guidance.setupAdvice, /Quina ready with Magic Hammer/);
-  assert.match(guidance.setupAdvice, /rare Robe of Lords/);
+  assert.match(guidance.setupAdvice, /Rare Robe of Lords table rate as 0\.39%/);
+  assert.match(guidance.setupAdvice, /source-reported rate not tested on modern releases/);
+  assert.match(enemy.strategies.find((entry) => entry.title === "Steal the four slots before finishing")?.detail ?? "", /100%, 25%, 6\.25%, and 0\.39% respectively/);
   assert.match(guidance.setupAdvice, /exploit Lightning and avoid Water/);
   assert.ok(["gamefaqs-frog-catching-71891", "elitegrindlab-qus-marsh"]
     .every((id) => guidance.sourceIds.includes(id) && enemy.sourceIds.includes(id) && sources.some((source) => source.id === id)));

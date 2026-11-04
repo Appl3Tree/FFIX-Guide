@@ -8027,6 +8027,41 @@ if (!qualeEncounter || qualeEncounter.kind !== "boss" ||
     .some((sourceId) => !qualeGluttonsRobePath.sourceIds.includes(sourceId))) {
   errors.push("Quale must link the 99th-frog trigger at any pond and its Glutton's Robe steal to the exact enemy slot, encounter, planned timing, and sources.");
 }
+const qualeLootExpectations = [
+  { method: "steal", slot: "common", itemId: "game-item.elixir", pathId: "item-path.disc-4.return-to-gaia.quale-elixir-steal", rate: "100% table rate" },
+  { method: "steal", slot: "uncommon", itemId: "game-item.ninja-gear", pathId: "item-path.disc-4.return-to-gaia.quale-ninja-gear-steal", rate: "25% table rate" },
+  { method: "steal", slot: "semi-rare", itemId: "game-item.gluttons-robe", pathId: "item-path.disc-2.outer-continent.quale-gluttons-robe-steal", rate: "6.25% table rate" },
+  { method: "steal", slot: "rare", itemId: "game-item.robe-of-lords", pathId: "item-path.disc-4.return-to-gaia.quale-robe-of-lords-steal", rate: "0.39% table rate" },
+  { method: "drop", slot: "always", itemId: "game-item.elixir", pathId: "item-path.disc-4.return-to-gaia.quale-elixir-always-drop" },
+  { method: "drop", slot: "common", itemId: "game-item.elixir", pathId: "item-path.disc-4.return-to-gaia.quale-elixir-common-drop" },
+  { method: "drop", slot: "uncommon", itemId: "game-item.elixir", pathId: "item-path.disc-4.return-to-gaia.quale-elixir-uncommon-drop" },
+  { method: "drop", slot: "rare", itemId: "game-item.elixir", pathId: "item-path.disc-4.return-to-gaia.quale-elixir-rare-drop" },
+] as const;
+for (const loot of qualeLootExpectations) {
+  const slots = loot.method === "steal" ? qualeRecord?.steals : qualeRecord?.drops;
+  const slot = slots?.find((entry) => entry.slot === loot.slot && entry.itemId === loot.itemId);
+  const item = gameItems.find((entry) => entry.id === loot.itemId);
+  const path = itemAcquisitionPaths.find((entry) => entry.id === loot.pathId);
+  const requiredSources = new Set([
+    ...(qualeRecord?.sourceIds ?? []),
+    ...(qualeEncounter?.sourceIds ?? []),
+    ...(slot?.sourceIds ?? []),
+  ]);
+  if (!slot || !item || !path || path.itemId !== loot.itemId || path.chapterId !== "disc-4.return-to-gaia" ||
+    path.method !== loot.method || path.quantity !== 1 || path.availability !== "one-time-encounter" ||
+    path.enemyId !== "enemy.quale" || path.enemyLootSlot !== loot.slot ||
+    JSON.stringify(path.encounterIds) !== JSON.stringify(["encounter.qus-marsh.quale-99-frogs"]) ||
+    !path.walkthroughObjectiveIds?.includes("disc-4.return-to-gaia.frog-catching") ||
+    !path.conditions?.includes("frog #99") || !path.conditions.includes("can happen earlier than the walkthrough's planned Disc IV timing") ||
+    (loot.method === "steal" && (!loot.rate || !path.conditions.includes(loot.rate) || !path.conditions.includes("release-verified"))) ||
+    (loot.method === "drop" && (!path.conditions.includes("normal KO victory") ||
+      (loot.slot === "always"
+        ? !path.conditions.includes("guaranteed drop") || !path.conditions.includes("up to four")
+        : !path.conditions.includes("conditional Elixir outcome") || !path.conditions.includes("does not publish an individual rate")))) ||
+    [...requiredSources].some((sourceId) => !path.sourceIds.includes(sourceId) || !item.sourceIds.includes(sourceId))) {
+    errors.push(`Quale ${loot.method} ${loot.slot} path must match its exact item-bearing slot, one-time encounter, frog objective, caveats, and full source provenance.`);
+  }
+}
 const qualePreparation = qualeRecord?.preparationGuidance;
 const qualePreparationSources = ["gamefaqs-frog-catching-71891", "elitegrindlab-qus-marsh"];
 if (!qualePreparation || qualePreparation.suggestedLevelRange !== undefined ||
@@ -8036,6 +8071,9 @@ if (!qualePreparation || qualePreparation.suggestedLevelRange !== undefined ||
   !qualePreparation.setupAdvice.includes("Water-resistant gear") ||
   !qualePreparation.setupAdvice.includes("Magic Hammer") ||
   !qualePreparation.setupAdvice.includes("rare Robe of Lords") ||
+  !qualePreparation.setupAdvice.includes("0.39%") || !qualePreparation.setupAdvice.includes("not tested on modern releases") ||
+  !qualeRecord?.strategies.some((strategy) => strategy.title === "Steal the four slots before finishing" &&
+    strategy.detail.includes("100%, 25%, 6.25%, and 0.39% respectively")) ||
   !qualePreparation.setupAdvice.includes("exploit Lightning") ||
   qualePreparationSources.some((sourceId) => !qualePreparation.sourceIds.includes(sourceId) || !sourceIds.has(sourceId))) {
   errors.push("Quale preparation must distinguish its Level 76 enemy stat, preserve the save-at-98 trigger, and cite the sourced defense, stealing, and Lightning advice.");

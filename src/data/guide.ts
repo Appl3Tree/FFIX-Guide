@@ -1954,8 +1954,8 @@ export const sources = [
     title: "Frog Catching — FFIX sidequest guide",
     publisher: "GameFAQs",
     url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/frog-catching",
-    accessed: "2026-10-28",
-    notes: "Frog-pool locations, shared count across four marshes, respawn timing, and strategy. Its 99th-frog section proceeds directly to the Quale boss and recommends saving at 98, water-resistant gear, the back row, learned Antibody/Clear Headed/Loudmouth and Accuracy+ against Darkness, plus Bandit and Master Thief for Zidane. It recommends Quina use Magic Hammer to drain MP while Zidane steals and the others defend/heal, then exploit Lightning; the catch triggers the battle immediately. It discusses party damage even if challenged on Disc III, so Disc IV is the walkthrough's planned timing, not a game restriction. Confirms Battle Boots at 45 frogs, Silver Fork at 23 frogs, and Bistro Fork at 33, correcting the Disc III preparation table's mislabeled Silver Fork target. Supports leaving a male and female frog (and the golden frog, if present) in the pond; the route does not ask players to empty a pool or farm a target count here.",
+    accessed: "2026-11-04",
+    notes: "Frog-pool locations, shared count across four marshes, respawn timing, and strategy. Its 99th-frog section proceeds directly to the Quale boss and recommends saving at 98, water-resistant gear, the back row, learned Antibody/Clear Headed/Loudmouth and Accuracy+ against Darkness, plus Bandit and Master Thief for Zidane. Its Quale table labels the four steals Common Elixir, Uncommon Ninja Gear, Semi-Rare Glutton's Robe, and Rare Robe of Lords; it lists Elixir in the Always, Common, Uncommon, and Rare drop slots without percentages. It recommends Quina use Magic Hammer to drain MP while Zidane steals and the others defend/heal, then exploit Lightning; the catch triggers the battle immediately. It discusses party damage even if challenged on Disc III, so Disc IV is the walkthrough's planned timing, not a game restriction. Confirms Battle Boots at 45 frogs, Silver Fork at 23 frogs, and Bistro Fork at 33, correcting the Disc III preparation table's mislabeled Silver Fork target. Supports leaving a male and female frog (and the golden frog, if present) in the pond; the route does not ask players to empty a pool or farm a target count here.",
   },
   {
     id: "gamefaqs-qus-marsh-60521",
@@ -2202,8 +2202,8 @@ export const sources = [
     title: "Qu's Marsh — completionist notes",
     publisher: "EliteGrindLab",
     url: "https://elitegrindlab.com/ff9/walkthrough/qus-marsh/",
-    accessed: "2026-10-28",
-    notes: "Completionist review distinguishes the frog pond from nearby pickup locations and separates the first-marsh Axolotl and Gigan Toad [A] from later Sahagin/Anemone and Gigan Toad [B] variants. It cross-checks Quale's 99-frog trigger, save-at-98 advice, Master Thief recommendation for the rare Robe of Lords, 65,535 HP, steals, and four Elixir drop slots, while noting that the displayed HP equals the 16-bit maximum. It also inventories frog prizes/respawn behavior and flags inconsistent area labels.",
+    accessed: "2026-11-04",
+    notes: "Completionist review distinguishes the frog pond from nearby pickup locations and separates the first-marsh Axolotl and Gigan Toad [A] from later Sahagin/Anemone and Gigan Toad [B] variants. It cross-checks Quale's 99-frog trigger, save-at-98 advice, Master Thief recommendation for the rare Robe of Lords, 65,535 HP, and four Elixir drop slots; its Quale table reports steal table rates of 100% for Elixir, 25% for Ninja Gear, 6.25% for Glutton's Robe, and 0.39% for Robe of Lords, and says the four drop slots can yield up to four Elixirs. These percentages are source-reported; modern-release behavior has not been tested. It notes that the displayed HP equals the 16-bit maximum. It also inventories frog prizes/respawn behavior and flags inconsistent area labels.",
   },
   {
     id: "gamefaqs-journey-to-burmecia-71891",
@@ -4074,8 +4074,8 @@ export const sources = [
     title: "Final Fantasy IX Bestiary N–S",
     publisher: "RPGClassics",
     url: "https://shrines.rpgclassics.com/psx/ffix/bestiary4.shtml",
-    accessed: "2026-10-25",
-    notes: "Original PlayStation bestiary cross-check for Scarlet Hair, Quale, and the N–S enemy roster. It prints Scarlet Hair at level 22, HP 8,985, MP 5,685, Gil 4,790, EXP 0, with Ether and Poison Knuckles steals and a Tent drop; its HP and MP figures differ from other references. It also lists Quale's stats, 99-frog trigger, elemental traits, steals, and Elixir drop table; the Qu's Marsh boss is optional and triggers from the shared frog-catching count.",
+    accessed: "2026-11-04",
+    notes: "Original PlayStation bestiary cross-check for Scarlet Hair, Quale, and the N–S enemy roster. It prints Scarlet Hair at level 22, HP 8,985, MP 5,685, Gil 4,790, EXP 0, with Ether and Poison Knuckles steals and a Tent drop; its HP and MP figures differ from other references. It also lists Quale's stats, 99-frog trigger, elemental traits, four steal items in order, and Elixir drop; it gives no individual steal tiers or drop slots, so those come from GameFAQs' tiered table. The Qu's Marsh boss is optional and triggers from the shared frog-catching count.",
   },
   {
     id: "rpgclassics-bestiary-t-z",
