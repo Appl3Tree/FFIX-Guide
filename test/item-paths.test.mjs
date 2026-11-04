@@ -1443,15 +1443,17 @@ test("Peridot enemy routes record their source, repeatability, and conditional w
     "item-path.disc-3.forgotten-continent.epitaph-quina-mirror-peridot-steal",
     "item-path.disc-3.forgotten-continent.epitaph-vivi-mirror-peridot-drop",
     "item-path.disc-3.forgotten-continent.epitaph-vivi-mirror-peridot-steal",
+    "item-path.disc-2.iifa-tree.stroper-peridot-rare-drop",
+    "item-path.disc-2.iifa-tree.stroper-peridot-rare-steal",
   ];
   const byId = new Map(enemyPaths.map((path) => [path.id, path]));
   const griffin = byId.get(expectedIds[0]);
   const mistodonA = byId.get(expectedIds[1]);
   const grenade = byId.get(expectedIds[4]);
   const tiamat = byId.get(expectedIds[7]);
-  const mirrorPaths = expectedIds.slice(8).map((id) => byId.get(id));
+  const mirrorPaths = expectedIds.slice(8, 12).map((id) => byId.get(id));
 
-  assert.equal(enemyPaths.length, 12);
+  assert.equal(enemyPaths.length, 14);
   assert.deepEqual(expectedIds.filter((id) => !byId.has(id)), []);
   assert.ok(griffin);
   assert.equal(griffin.method, "drop");

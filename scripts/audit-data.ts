@@ -8832,6 +8832,36 @@ if (
 ) {
   errors.push("The Disc II Iifa Tree Inner Roots pool must stay separate and link the later LV5 Death opportunity.");
 }
+const firstIifaTreeStroperEncounterIds = ["encounter.iifa-tree.tree-roots-pool", "encounter.iifa-tree.inner-roots-pool"];
+const firstIifaTreeStroperLootExpectations = [
+  { id: "item-path.disc-2.iifa-tree.stroper-soft-steal", itemId: "game-item.soft", method: "steal", slot: "common" },
+  { id: "item-path.disc-2.iifa-tree.stroper-peridot-steal", itemId: "game-item.peridot", method: "steal", slot: "uncommon" },
+  { id: "item-path.disc-2.iifa-tree.stroper-phoenix-down-semi-rare-steal", itemId: "game-item.phoenix-down", method: "steal", slot: "semi-rare" },
+  { id: "item-path.disc-2.iifa-tree.stroper-peridot-rare-steal", itemId: "game-item.peridot", method: "steal", slot: "rare" },
+  { id: "item-path.disc-2.iifa-tree.stroper-peridot-drop", itemId: "game-item.peridot", method: "drop", slot: "common" },
+  { id: "item-path.disc-2.iifa-tree.stroper-phoenix-down-uncommon-drop", itemId: "game-item.phoenix-down", method: "drop", slot: "uncommon" },
+  { id: "item-path.disc-2.iifa-tree.stroper-peridot-rare-drop", itemId: "game-item.peridot", method: "drop", slot: "rare" },
+] as const;
+for (const expected of firstIifaTreeStroperLootExpectations) {
+  const lootTable = expected.method === "steal" ? firstIifaTreeStroper?.steals : firstIifaTreeStroper?.drops;
+  const slot = lootTable?.find((entry) => entry.slot === expected.slot);
+  const path = itemAcquisitionPaths.find((candidate) => candidate.id === expected.id);
+  const requiredSources = new Set([
+    ...firstIifaTreeStroperEncounterIds.flatMap((encounterId) => enemyEncounters.find((entry) => entry.id === encounterId)?.sourceIds ?? []),
+    ...(slot?.sourceIds ?? []),
+    ...(expected.itemId === "game-item.peridot" ? ["cavesofnarshe-peridot"] : []),
+  ]);
+  const hasCorrectWindow = expected.method === "steal"
+    ? path?.conditions?.includes("before defeating it")
+    : path?.conditions?.includes("normal KO victory");
+  if (!slot || slot.itemId !== expected.itemId || !path || path.itemId !== expected.itemId || path.method !== expected.method ||
+    path.chapterId !== "disc-2.iifa-tree" || path.quantity !== 1 || path.availability !== "repeatable" ||
+    path.enemyId !== "enemy.stroper" || path.enemyLootSlot !== expected.slot ||
+    JSON.stringify(path.encounterIds) !== JSON.stringify(firstIifaTreeStroperEncounterIds) || !hasCorrectWindow ||
+    [...requiredSources].some((sourceId) => !path.sourceIds.includes(sourceId))) {
+    errors.push(`Stroper path ${expected.id} must match its repeatable loot slot, both Iifa Tree pools, action window, and provenance.`);
+  }
+}
 if (
   firstIifaTreeZombieTrio?.kind !== "fixed" ||
   firstIifaTreeZombieTrio.formation[0]?.enemyId !== "enemy.zombie" ||
