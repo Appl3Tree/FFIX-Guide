@@ -2049,8 +2049,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "cleyra-antlion-steals",
             kind: "combat",
-            text: "During the Antlion fight, try to steal the Annoyntment, Mythril Vest, and Gold Helm before defeating it. Keep the party healed and use Ice attacks if available.",
-            detail: "The fight does not repeat. The bestiary cross-checks Antlion's level and HP and separates its guaranteed Annoyntment drop from the three steals. Sleep and Slow can buy time if they land; an Annoyntment cures Trouble. Avoid physical attacks against a sleeping Antlion because they can wake it and trigger a counter. Published steal percentages disagree, so no odds are promised.",
+            text: "During the Antlion fight, try to steal the Annoyntment, Mythril Vest, and Gold Helm before defeating it. If you want the listed Ether drops, finish with a normal KO; its Common, Uncommon, and Rare drop slots are conditional. Keep the party healed and use Ice attacks if available.",
+            detail: "The fight does not repeat. The bestiary cross-checks Antlion's level and HP and separates its guaranteed Always Annoyntment drop from the three steals. GameFAQs lists Ether in all three conditional drop slots but publishes no drop rates here. Sleep and Slow can buy time if they land; an Annoyntment cures Trouble. Avoid physical attacks against a sleeping Antlion because they can wake it and trigger a counter. Published steal percentages disagree, so no odds are promised.",
             objectiveIds: ["disc-2.cleyra.antlion-steals"],
           },
           {
@@ -2243,8 +2243,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "return-alexandria-ralvuimago-steals",
             kind: "combat",
-            text: "At the end of the Gargan Roo escape, try to steal Phoenix Down, Adaman Vest, and Oak Staff from Ralvuimago. Use Slow and Ice attacks; when the boss curls up, avoid physical hits until it uncurls. Cure Mini with Remedy if needed.",
-            detail: "Oak Staff teaches Vivi Bio and is the priority if you do not already have a copy. The listed Level 18 is the boss's enemy stat, not a party target, and the reviewed guides give no normal-route level recommendation. GameFAQs lists Ether in two drop slots, while some route guides mention one Ether; published HP values also conflict.",
+            text: "At the end of the Gargan Roo escape, try to steal Phoenix Down, Adaman Vest, and Oak Staff from Ralvuimago. If pursuing its listed drop table, finish with a normal KO; the GameFAQs table has Always and Common Ether slots. Use Slow and Ice attacks; when the boss curls up, avoid physical hits until it uncurls. Cure Mini with Remedy if needed.",
+            detail: "Oak Staff teaches Vivi Bio and is the priority if you do not already have a copy. The listed Level 18 is the boss's enemy stat, not a party target, and the reviewed guides give no normal-route level recommendation. The GameFAQs return-ride table lists Ether in Always and Common slots, and EliteGrindLab reports two Ethers; some route prose names one. The item paths keep the source-labelled slots distinct without assigning rates or treating prose as exact slot data. Published HP values also conflict.",
             objectiveIds: ["disc-2.return-to-alexandria.ralvuimago-steals"],
           },
           {

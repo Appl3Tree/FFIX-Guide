@@ -3989,6 +3989,13 @@ const antlionAnnoyntmentDrop = itemAcquisitionPaths.find((path) => path.id === "
 const antlionRecord = enemyRecords.find((enemy) => enemy.id === "enemy.antlion-cleyra");
 const antlionAnnoyntmentSlot = antlionRecord?.drops.find((slot) => slot.slot === "always" && slot.itemId === "game-item.annoyntment");
 const antlionEncounter = enemyEncounters.find((encounter) => encounter.id === "encounter.cleyra.antlion");
+const antlionEtherDropExpectations = [
+  { id: "item-path.disc-2.cleyra.antlion-ether-common-drop", slot: "common" },
+  { id: "item-path.disc-2.cleyra.antlion-ether-uncommon-drop", slot: "uncommon" },
+  { id: "item-path.disc-2.cleyra.antlion-ether-rare-drop", slot: "rare" },
+] as const;
+const antlionDropStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.cleyra")?.sections
+  .find((section) => section.id === "cleyra-antlion-evacuation")?.steps.find((step) => step.id === "cleyra-antlion-steals");
 if (!antlionAnnoyntmentDrop || antlionAnnoyntmentDrop.itemId !== "game-item.annoyntment" ||
   antlionAnnoyntmentDrop.chapterId !== "disc-2.cleyra" || antlionAnnoyntmentDrop.method !== "drop" ||
   antlionAnnoyntmentDrop.quantity !== 1 || antlionAnnoyntmentDrop.availability !== "one-time-encounter" ||
@@ -4000,6 +4007,24 @@ if (!antlionAnnoyntmentDrop || antlionAnnoyntmentDrop.itemId !== "game-item.anno
   [...new Set([...antlionAnnoyntmentSlot.sourceIds, ...antlionEncounter.sourceIds])].some((sourceId) => !antlionAnnoyntmentDrop.sourceIds.includes(sourceId)) ||
   !antlionAnnoyntmentDrop.notes?.includes("independent of the Common Annoyntment steal")) {
   errors.push("Antlion's Always Annoyntment drop needs a KO-gated, source-complete path to its exact one-time encounter slot, outside the steal checklist.");
+}
+if (itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.antlion-cleyra" && path.method === "drop" && path.itemId === "game-item.ether").length !== 3 ||
+  antlionEtherDropExpectations.some((expected) => {
+    const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
+    const slot = antlionRecord?.drops.find((entry) => entry.slot === expected.slot);
+    const requiredSources = new Set([...(antlionEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    return !path || !slot || slot.itemId !== "game-item.ether" || path.itemId !== "game-item.ether" ||
+      path.chapterId !== "disc-2.cleyra" || path.method !== "drop" || path.availability !== "one-time-encounter" ||
+      path.enemyLootSlot !== expected.slot || path.enemyId !== "enemy.antlion-cleyra" ||
+      JSON.stringify(path.encounterIds) !== JSON.stringify(["encounter.cleyra.antlion"]) ||
+      !path.conditions.includes("normal KO") || !path.conditions.includes("conditional") ||
+      !path.notes?.includes("no drop rate") || !path.notes.includes("not release-verified") ||
+      path.walkthroughObjectiveIds?.includes("disc-2.cleyra.antlion-steals") ||
+      [...requiredSources].some((sourceId) => !path.sourceIds.includes(sourceId) || !sources.some((source) => source.id === sourceId));
+  }) || !antlionDropStep?.text.includes("normal KO") ||
+  !antlionDropStep.text.includes("Common, Uncommon, and Rare drop slots are conditional") ||
+  !antlionDropStep.detail?.includes("publishes no drop rates")) {
+  errors.push("Antlion's three conditional Ether drop paths must link the exact slots and one-time fight with full provenance, without joining the steal checklist or inventing rates.");
 }
 const antlionPreparation = antlionRecord?.preparationGuidance;
 const antlionPreparationSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.cleyra")?.sections.find((section) => section.id === "cleyra-settlement-before-antlion");
@@ -6870,6 +6895,30 @@ for (const [itemId, pathId, slot] of ralvuimagoStealPaths) {
     !path.walkthroughObjectiveIds?.includes("disc-2.return-to-alexandria.ralvuimago-steals")) {
     errors.push(`Ralvuimago's ${itemId} steal must connect its bestiary table to the existing one-time item path and objective.`);
   }
+}
+const ralvuimagoEtherDropExpectations = [
+  { id: "item-path.disc-2.return-to-alexandria.ralvuimago-ether-always-drop", slot: "always" },
+  { id: "item-path.disc-2.return-to-alexandria.ralvuimago-ether-common-drop", slot: "common" },
+] as const;
+if (itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.ralvuimago" && path.method === "drop" && path.itemId === "game-item.ether").length !== 2 ||
+  ralvuimagoEtherDropExpectations.some((expected) => {
+    const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
+    const slot = ralvuimagoRecord?.drops.find((entry) => entry.slot === expected.slot);
+    const requiredSources = new Set([...(ralvuimagoRecord?.sourceIds ?? []), ...(ralvuimagoEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    return !path || !slot || slot.itemId !== "game-item.ether" || path.itemId !== "game-item.ether" ||
+      path.chapterId !== "disc-2.return-to-alexandria" || path.method !== "drop" || path.availability !== "one-time-encounter" ||
+      path.enemyLootSlot !== expected.slot || path.enemyId !== "enemy.ralvuimago" ||
+      JSON.stringify(path.encounterIds) !== JSON.stringify(["encounter.return-to-alexandria.ralvuimago"]) ||
+      !path.conditions.includes("normal KO") || (expected.slot === "common" && !path.conditions.includes("conditional")) ||
+      !path.notes?.includes("Always Ether and a separate Common Ether") || !path.notes.includes("some route prose lists one") ||
+      !path.notes.includes("no rate or release behavior verified") ||
+      path.walkthroughObjectiveIds?.includes("disc-2.return-to-alexandria.ralvuimago-steals") ||
+      [...requiredSources].some((sourceId) => !path.sourceIds.includes(sourceId) || !sources.some((source) => source.id === sourceId));
+  }) || !ralvuimagoPrepCombatStep?.text.includes("normal KO") ||
+  !ralvuimagoPrepCombatStep.text.includes("Always and Common Ether slots") ||
+  !ralvuimagoPrepCombatStep.detail?.includes("some route prose names one") ||
+  !ralvuimagoPrepCombatStep.detail.includes("without assigning rates")) {
+  errors.push("Ralvuimago's Always and Common Ether drops must remain distinct one-time KO-gated paths with complete provenance and the published table/prose disagreement.");
 }
 const lindblumMountainPool = enemyEncounters.find((encounter) => encounter.id === "encounter.lindblum-plateau.mountain-pool");
 const lindblumForestPool = enemyEncounters.find((encounter) => encounter.id === "encounter.lindblum-plateau.forest-pool");

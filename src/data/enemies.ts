@@ -1157,7 +1157,7 @@ const cleyraEncounters: EnemyEncounter[] = [
     objectiveIds: [cleyraAntlionStealsObjectiveId],
     missableIds: [cleyraAntlionStealsMissableId],
     cutoffIds: [cleyraAntlionStealsCutoffId],
-    notes: ["The one-time fight has three named steals and a separate Always Annoyntment drop. The steal objective, missable warning, cutoff, and existing item paths are linked on the boss record."],
+    notes: ["The one-time fight has three named steals, a separate Always Annoyntment drop, and conditional Ether in the Common, Uncommon, and Rare drop slots. The steal objective, missable warning, cutoff, and item paths are linked on the boss record; drop paths do not extend the steal objective."],
   },
   {
     id: "encounter.cleyra.beatrix",
@@ -1212,7 +1212,7 @@ const returnToAlexandriaEncounters: EnemyEncounter[] = [
     objectiveIds: [ralvuimagoStealsObjectiveId],
     missableIds: [ralvuimagoStealsMissableId],
     cutoffIds: [ralvuimagoStealsCutoffId],
-    notes: ["This is the separate return-ride boss fought by Zidane, Dagger, and Vivi after the Alexandria escape. Ralvuimago is distinct from the outbound Ralvurahva encounter; its steals link to the existing warning, cutoff, and item recovery paths."],
+    notes: ["This is the separate return-ride boss fought by Zidane, Dagger, and Vivi after the Alexandria escape. Ralvuimago is distinct from the outbound Ralvurahva encounter; its steals link to the existing warning, cutoff, and item recovery paths, while the Always and Common Ether table slots link to separate one-time drop paths."],
   },
 ];
 
