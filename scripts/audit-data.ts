@@ -13632,8 +13632,18 @@ const goldChokerKamigamePathIds = [
   "item-path.disc-4.return-to-gaia.gold-choker-synthesis",
 ];
 const goldChokerKamigamePaths = goldChokerKamigamePathIds.map((pathId) => itemAcquisitionPaths.find((path) => path.id === pathId));
+const goldChokerFfmasterPathIds = [
+  "item-path.disc-2.treno.gold-choker-synthesis",
+  "item-path.disc-2.return-to-lindblum.gold-choker-synthesis",
+  "item-path.disc-2.outer-continent.gold-choker-synthesis",
+  "item-path.disc-3.the-home-front.gold-choker-synthesis",
+  "item-path.disc-3.card-tournament.gold-choker-synthesis",
+  "item-path.disc-4.return-to-gaia.gold-choker-synthesis",
+];
+const goldChokerFfmasterPaths = goldChokerFfmasterPathIds.map((pathId) => itemAcquisitionPaths.find((path) => path.id === pathId));
 const goldChokerSource = sources.find((source) => source.id === "gamefaqs-equipment-33383");
 const goldChokerKamigameSource = sources.find((source) => source.id === "kamigame-gold-choker");
+const goldChokerFfmasterSource = sources.find((source) => source.id === "ffmaster-synthesis");
 const goldChokerItemAbilitySource = sources.find((source) => source.id === "gamefaqs-item-ability-10332");
 const goldChokerDrSliceSource = sources.find((source) => source.id === "drslice-black-cat-synthesis-disc4");
 const goldChokerDrSliceDaguerreoSource = sources.find((source) => source.id === "drslice-daguerreo-synthesis-disc3");
@@ -13764,6 +13774,23 @@ if (!goldChokerItem?.sourceIds.includes("gamefaqs-equipment-33383") ||
   !goldChokerDaguerreoStep?.detail?.includes("Kamigame's 2025-updated Japanese item page lists Lindblum, Treno, Black Mage Village, and Alexandria with chapter ranges but omits Daguerreo") ||
   !goldChokerDaguerreoStep?.detail?.includes("keep the candidate window-unverified")) {
   errors.push("Gold Choker must link its Disc III seller claims and counterevidence to the item, recipe, route, objective, and walkthrough, while preserving the unverified window and live-stock caveat.");
+}
+if (!goldChokerItem?.sourceIds.includes("ffmaster-synthesis") ||
+  !goldChokerRecipe?.sourceIds.includes("ffmaster-synthesis") ||
+  goldChokerFfmasterPaths.length !== goldChokerFfmasterPathIds.length ||
+  goldChokerFfmasterPaths.some((path) => !path?.sourceIds.includes("ffmaster-synthesis")) ||
+  !goldChokerDaguerreoPath?.sourceIds.includes("ffmaster-synthesis") ||
+  !goldChokerDaguerreoPath.conditions?.includes("FFMASTER's Japanese disc-indexed tables list Gold Choker") ||
+  !goldChokerDaguerreoPath.conditions.includes("the page has no Daguerreo shop table") ||
+  !goldChokerDaguerreoPath.conditions.includes("table-scope counterevidence") ||
+  !goldChokerFfmasterSource?.notes?.includes("Disc II Treno, Lindblum, and Black Mage Village") ||
+  !goldChokerFfmasterSource.notes.includes("Disc III Alexandria and Treno") ||
+  !goldChokerFfmasterSource.notes.includes("Disc IV Black Mage Village") ||
+  !goldChokerFfmasterSource.notes.includes("no Daguerreo shop table") ||
+  !goldChokerDaguerreoObjective?.sourceIds.includes("ffmaster-synthesis") ||
+  !goldChokerDaguerreoSection?.sourceIds.includes("ffmaster-synthesis") ||
+  !goldChokerJinsokuStep?.detail?.includes("FFMASTER's Japanese disc-indexed tables list Gold Choker")) {
+  errors.push("FFMASTER's Gold Choker Disc II–IV seller listings and scoped Daguerreo table omission must link to the matching paths, candidate warning, objective, walkthrough, and source record.");
 }
 const goldChokerJinsokuSource = sources.find((source) => source.id === "jinsoku-accessory-list");
 if (!goldChokerItem?.sourceIds.includes("jinsoku-accessory-list") ||
