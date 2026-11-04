@@ -1,5 +1,5 @@
 import type { WalkthroughChapter } from "./guide";
-import { cargoShipBlackWaltz3PreparationGuidance, necronPreparationGuidance, soulcagePreparationGuidance } from "./preparationGuidance.ts";
+import { cargoShipBlackWaltz3PreparationGuidance, necronPreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance } from "./preparationGuidance.ts";
 import { chocoboBeachLocations, chocoboBeachObjectiveId } from "./chocobo.ts";
 import { ragtimeMouseQuestions, type RagtimeMouseQuestion } from "./ragtimeMouse.ts";
 
@@ -3607,6 +3607,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         title: "Scarlet Hair — prepare Zidane and steal before the fight ends",
         summary: "The rescue scene leads directly to a one-on-one fight with Zidane. Check equipment and healing first.",
         sourceIds: ["gamefaqs-return-to-madain-sari-71891", "jegged-return-to-madain-sari", "gamerguides-revisiting-madain-sari", "rpgclassics-bounty-hunters", "elitegrindlab-madain-sari-eidolon-wall"],
+        preparationGuidance: scarletHairPreparationGuidance,
         steps: [
           {
             id: "return-madain-scarlet-prepare-zidane",

@@ -25,3 +25,12 @@ export const soulcagePreparationGuidance: ChapterPreparationGuidance = {
   confidence: "disputed",
   sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-iifa-tree-71891", "jegged-iifa-tree", "elitegrindlab-iifa-tree", "gamefaqs-boss-guide-31490", "kamigame-soulcage", "gamefaqs-perfect-game-41181"],
 };
+
+export const scarletHairPreparationGuidance: ChapterPreparationGuidance = {
+  levelRationale: "Level 22 is Scarlet Hair's enemy stat, not a Zidane target. The reviewed standard routes do not establish a required or recommended party-level range, so none is inferred.",
+  difficultyAssessment: "GameFAQs and Jegged describe the duel as straightforward; Gamer Guides emphasizes the pace of its physical damage and the need to heal. These are subjective, equipment-dependent assessments, not tested difficulty ratings.",
+  optionalGrinding: "No reviewed standard route prescribes extra battles for this duel or sets a party-level target. Use the available healing and equipment preparation; treat additional encounters as optional rather than a requirement.",
+  setupAdvice: "Before choosing to save Eiko, take Morrison's free healing and equip Zidane with Man Eater and Counter if learned; add Auto-Haste only if it fits the abilities available. Use his best available defensive gear and keep Hi-Potions ready because he fights alone against physical attacks and Counter. If pursuing the one-fight loot, try the Common Ether and Uncommon Poison Knuckles steals before winning; both attempts are chance-based, and both item types have other acquisition routes. Attack timing is source-disputed: Gamer Guides recommends waiting for the spoken “Here I go” cue, while Jegged says attacks can still hit during the evasive movement; GameFAQs notes that jumping raises evasion but says the fight remains manageable with its recommended setup. Treat the cue as a useful opening, not a guaranteed hit window. Enemy Level 22 is not a party-level recommendation.",
+  confidence: "disputed",
+  sourceIds: ["gamefaqs-return-to-madain-sari-71891", "jegged-return-to-madain-sari", "gamerguides-revisiting-madain-sari", "rpgclassics-bounty-hunters", "elitegrindlab-madain-sari-eidolon-wall"],
+};
