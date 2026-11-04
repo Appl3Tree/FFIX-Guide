@@ -11098,6 +11098,32 @@ const valiaPiraPreparation = valiaPira?.preparationGuidance;
 const valiaPiraSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.desert-palace")?.sections.find((section) => section.id === "desert-palace-valia-pira-and-exit");
 const valiaPiraPreparationStep = valiaPiraSection?.steps.find((step) => step.id === "desert-palace-valia-pira-preparation");
 const valiaPiraBattleStep = valiaPiraSection?.steps.find((step) => step.id === "desert-palace-valia-pira-battle");
+const valiaPiraLootExpectations = [
+  { id: "item-path.disc-3.desert-palace.valia-pira-elixir-always-drop", itemId: "game-item.elixir", slot: "always", rate: "256/256" },
+  { id: "item-path.disc-3.desert-palace.valia-pira-ether-common-drop", itemId: "game-item.ether", slot: "common", rate: "96/256 (37.5%)" },
+  { id: "item-path.disc-3.desert-palace.valia-pira-ether-uncommon-drop", itemId: "game-item.ether", slot: "uncommon", rate: "32/256 (12.5%)" },
+  { id: "item-path.disc-3.desert-palace.valia-pira-ether-rare-drop", itemId: "game-item.ether", slot: "rare", rate: "1/256 (0.39%)" },
+] as const;
+const valiaPiraLootPaths = itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.valia-pira" && path.method === "drop");
+if (valiaPiraLootPaths.length !== valiaPiraLootExpectations.length || valiaPiraLootExpectations.some((expected) => {
+  const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
+  const slot = valiaPira?.drops.find((entry) => entry.slot === expected.slot);
+  const encounter = enemyEncounters.find((entry) => entry.id === "encounter.desert-palace.valia-pira");
+  const requiredSources = new Set([...(valiaPira?.sourceIds ?? []), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+  return !path || !slot || slot.itemId !== expected.itemId || path.itemId !== expected.itemId || path.chapterId !== "disc-3.desert-palace" ||
+    path.availability !== "one-time-encounter" || path.method !== "drop" || path.enemyLootSlot !== expected.slot ||
+    path.enemyId !== "enemy.valia-pira" || JSON.stringify(path.encounterIds) !== JSON.stringify(["encounter.desert-palace.valia-pira"]) ||
+    !path.walkthroughObjectiveIds?.includes("disc-3.desert-palace.valia-pira") || !path.conditions?.includes("normal KO victory") ||
+    (expected.slot === "always" ? !path.conditions.includes("Always drop slot") : !path.conditions.includes("conditional")) ||
+    !path.notes?.includes(expected.rate) || !path.notes.includes("source-reported") || !path.notes.includes("not release-verified") ||
+    [...requiredSources].some((sourceId) => !path.sourceIds.includes(sourceId) || !sources.some((source) => source.id === sourceId));
+}) ||
+  !valiaPiraBattleStep?.text.includes("normal KO") || !valiaPiraBattleStep.text.includes("Always Elixir") ||
+  !valiaPiraBattleStep.detail?.includes("96/256, 32/256, and 1/256") ||
+  !valiaPiraBattleStep.detail.includes("source-reported, not release-verified") ||
+  !valiaPiraBattleStep.detail.includes("Drops require a normal KO")) {
+  errors.push("Valia Pira's four one-time drop paths must link exact slots, reported table rates, the boss encounter/objective and full provenance, with KO/release caveats in the route.");
+}
 if (!valiaPiraPreparation || valiaPiraPreparation.suggestedLevelRange !== undefined ||
   !valiaPiraPreparation.levelRationale.includes("Level 36") ||
   !valiaPiraPreparation.levelRationale.includes("not a party-level target") ||
