@@ -418,6 +418,47 @@ const crawlerRepeatableLootPaths: ItemAcquisitionPath[] = crawlerRepeatableLootS
   encounterIds: crawlerLootEncounterIds,
   sourceIds: repeatableEnemyLootPathSources(crawlerLootSources, "enemy.crawler", entry.method, entry.slot, crawlerLootEncounterIds),
 }));
+const seekerBatLootEncounterIds = ["encounter.pinnacle-rocks.random-pool", "encounter.fossil-roo.random-pool"];
+const seekerBatLootSources = [
+  "gamefaqs-enemy-list-71891",
+  "gamefaqs-pinnacle-rocks-71891",
+  "jegged-pinnacle-rocks",
+  "gamefaqs-journey-to-outer-continent-71891",
+  "jegged-fossil-roo",
+  "rpgclassics-fossil-roo",
+  "rpgclassics-bestiary-n-s",
+  "opatil-steal-list",
+  "opatil-drop-list",
+];
+const seekerBatRepeatableLootSlots = [
+  { method: "steal", slot: "common", itemId: "game-item.eye-drops", itemName: "Eye Drops", reportedRate: "100%", suffix: "eye-drops-common-steal" },
+  { method: "steal", slot: "uncommon", itemId: "game-item.tent", itemName: "Tent", reportedRate: "25%", suffix: "tent-uncommon-steal" },
+  { method: "drop", slot: "common", itemId: "game-item.echo-screen", itemName: "Echo Screen", reportedRate: "37.5%", suffix: "echo-screen-common-drop" },
+  { method: "drop", slot: "uncommon", itemId: "game-item.hi-potion", itemName: "Hi-Potion", reportedRate: "12.5%", suffix: "hi-potion-uncommon-drop" },
+  { method: "drop", slot: "rare", itemId: "game-item.ether", itemName: "Ether", reportedRate: "0.39%", suffix: "ether-rare-drop" },
+] as const;
+const seekerBatRepeatableLootPaths: ItemAcquisitionPath[] = seekerBatRepeatableLootSlots.map((entry) => ({
+  id: `item-path.disc-2.pinnacle-rocks.seeker-bat-${entry.suffix}`,
+  itemId: entry.itemId,
+  chapterId: "disc-2.pinnacle-rocks",
+  method: entry.method,
+  quantity: 1,
+  availability: "repeatable" as const,
+  conditions: entry.method === "steal"
+    ? `When Seeker Bat appears in Pinnacle Rocks or Fossil Roo, attempt to Steal one ${entry.itemName} from its ${entry.slot} slot; the attempt can fail.`
+    : `After a normal KO victory in Pinnacle Rocks or Fossil Roo, Seeker Bat's ${entry.slot} drop slot can award one ${entry.itemName}; this slot is conditional.`,
+  notes: `GameFAQs supplies the slot tier; RPGClassics lists the same item identity and both locations without tiers. Opa-Til reports this ${entry.method} result at ${entry.reportedRate}; that rate is source-reported and not release-verified. Caves of Narshe transposes Eye Drops and Echo Screen between steal and drop; this path follows the GameFAQs/RPGClassics/Opa-Til crosswalk and keeps that conflict visible. No encounter frequency is inferred.`,
+  enemyId: "enemy.seeker-bat",
+  enemyLootSlot: entry.slot,
+  encounterIds: seekerBatLootEncounterIds,
+  sourceIds: repeatableEnemyLootPathSourcesWithProfile(
+    seekerBatLootSources,
+    "enemy.seeker-bat",
+    entry.method,
+    entry.slot,
+    seekerBatLootEncounterIds,
+  ),
+}));
 const ipsensCastleLootProfiles = [
   {
     enemyId: "enemy.agares",
@@ -8826,6 +8867,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...nolrichHeightsRegularLootPaths,
   ...gunitasBasinRegularLootPaths,
   ...crawlerRepeatableLootPaths,
+  ...seekerBatRepeatableLootPaths,
   ...ipsensCastleRepeatableLootPaths,
   ...mountGulugRepeatableLootPaths,
   ...cactuarRepeatableLootPaths,

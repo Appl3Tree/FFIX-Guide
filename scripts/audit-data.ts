@@ -7086,7 +7086,13 @@ const giganOctopusLootEncounterIds = [
 const whaleZombieLootEncounterIds = giganOctopusLootEncounterIds.filter((id) => id !== "encounter.return-to-gaia.forgotten-continent-world-map");
 const vepalGreenLootEncounterIds = ["encounter.return-to-gaia.lost-continent-world-map"];
 const vepalRedLootEncounterIds = ["encounter.mount-gulug.common-pool"];
+const seekerBatLootEncounterIds = ["encounter.pinnacle-rocks.random-pool", "encounter.fossil-roo.random-pool"];
 const repeatableEnemyLootPaths = [
+  { id: "item-path.disc-2.pinnacle-rocks.seeker-bat-eye-drops-common-steal", itemId: "game-item.eye-drops", enemyId: "enemy.seeker-bat", method: "steal", slot: "common", chapterId: "disc-2.pinnacle-rocks", encounterIds: seekerBatLootEncounterIds },
+  { id: "item-path.disc-2.pinnacle-rocks.seeker-bat-tent-uncommon-steal", itemId: "game-item.tent", enemyId: "enemy.seeker-bat", method: "steal", slot: "uncommon", chapterId: "disc-2.pinnacle-rocks", encounterIds: seekerBatLootEncounterIds },
+  { id: "item-path.disc-2.pinnacle-rocks.seeker-bat-echo-screen-common-drop", itemId: "game-item.echo-screen", enemyId: "enemy.seeker-bat", method: "drop", slot: "common", chapterId: "disc-2.pinnacle-rocks", encounterIds: seekerBatLootEncounterIds },
+  { id: "item-path.disc-2.pinnacle-rocks.seeker-bat-hi-potion-uncommon-drop", itemId: "game-item.hi-potion", enemyId: "enemy.seeker-bat", method: "drop", slot: "uncommon", chapterId: "disc-2.pinnacle-rocks", encounterIds: seekerBatLootEncounterIds },
+  { id: "item-path.disc-2.pinnacle-rocks.seeker-bat-ether-rare-drop", itemId: "game-item.ether", enemyId: "enemy.seeker-bat", method: "drop", slot: "rare", chapterId: "disc-2.pinnacle-rocks", encounterIds: seekerBatLootEncounterIds },
   { id: "item-path.disc-2.outer-continent.cactuar-phoenix-down-common-steal", itemId: "game-item.phoenix-down", enemyId: "enemy.cactuar", method: "steal", slot: "common", chapterId: "disc-2.outer-continent", encounterIds: cactuarLootEncounterIds },
   { id: "item-path.disc-2.outer-continent.cactuar-tent-uncommon-steal", itemId: "game-item.tent", enemyId: "enemy.cactuar", method: "steal", slot: "uncommon", chapterId: "disc-2.outer-continent", encounterIds: cactuarLootEncounterIds },
   { id: "item-path.disc-2.outer-continent.cactuar-ether-rare-steal", itemId: "game-item.ether", enemyId: "enemy.cactuar", method: "steal", slot: "rare", chapterId: "disc-2.outer-continent", encounterIds: cactuarLootEncounterIds },
@@ -8187,6 +8193,38 @@ if (pinnacleRocksPools.length !== 1 || !pinnacleRocksPool || pinnacleRocksPool.k
   !regularZaghnol?.encounterIds.includes("encounter.pinnacle-rocks.random-pool") ||
   festivalZaghnol?.encounterIds.includes("encounter.pinnacle-rocks.random-pool")) {
   errors.push("Pinnacle Rocks must preserve its source-backed Sand Scorpion/Seeker Bat/regular Zaghnol pool, Seeker Bat's partial teacher/table data, and distinct Festival form.");
+}
+const seekerBatLootPathIds = [
+  "item-path.disc-2.pinnacle-rocks.seeker-bat-eye-drops-common-steal",
+  "item-path.disc-2.pinnacle-rocks.seeker-bat-tent-uncommon-steal",
+  "item-path.disc-2.pinnacle-rocks.seeker-bat-echo-screen-common-drop",
+  "item-path.disc-2.pinnacle-rocks.seeker-bat-hi-potion-uncommon-drop",
+  "item-path.disc-2.pinnacle-rocks.seeker-bat-ether-rare-drop",
+];
+const seekerBatLootPaths = itemAcquisitionPaths.filter((path) => seekerBatLootPathIds.includes(path.id));
+const seekerBatLootRequiredSources = [
+  "gamefaqs-enemy-list-71891",
+  "gamefaqs-pinnacle-rocks-71891",
+  "gamefaqs-journey-to-outer-continent-71891",
+  "rpgclassics-bestiary-n-s",
+  "rpgclassics-fossil-roo",
+  "opatil-steal-list",
+  "opatil-drop-list",
+];
+const seekerBatItemBearingSlots = [
+  ...seekerBatLootPathIds.slice(0, 2).map((id, index) => ({ id, method: "steal", slot: index === 0 ? "common" : "uncommon" })),
+  ...seekerBatLootPathIds.slice(2).map((id, index) => ({ id, method: "drop", slot: ["common", "uncommon", "rare"][index] })),
+];
+if (seekerBatLootPaths.length !== seekerBatLootPathIds.length ||
+  seekerBatLootPaths.some((path) => seekerBatLootRequiredSources.some((sourceId) => !path.sourceIds.includes(sourceId))) ||
+  seekerBatItemBearingSlots.some(({ method, slot }) => {
+    const slots = method === "steal" ? seekerBat?.steals : seekerBat?.drops;
+    const lootSlot = slots?.find((entry) => entry.slot === slot);
+    return !lootSlot || lootSlot.sourceIds.includes("cavesofnarshe-enemies");
+  }) ||
+  !seekerBat?.notes.some((note) => note.includes("transposes Eye Drops and Echo Screen") && note.includes("not silently merged")) ||
+  seekerBatLootPaths.some((path) => !path.notes.includes("Caves of Narshe transposes Eye Drops and Echo Screen"))) {
+  errors.push("Seeker Bat's five repeatable item paths must retain both area sources, item-slot provenance, and the explicit Caves of Narshe table conflict without using that table to assign the disputed slots.");
 }
 const fossilRooPools = enemyEncounters.filter((encounter) => encounter.chapterId === "disc-2.journey-to-outer-continent");
 const fossilRooPool = enemyEncounters.find((encounter) => encounter.id === "encounter.fossil-roo.random-pool");

@@ -2265,7 +2265,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "pinnacle-rocks-arrival-and-monty",
         title: "Crash site — Monty, Mognet, and Mythril Vest",
         summary: "Complete the letter handoff before following the forest paths toward the exit.",
-        sourceIds: ["gamefaqs-pinnacle-rocks-71891", "jegged-pinnacle-rocks", "gamerguides-pinnacle-rocks", "rpgclassics-pinnacle-rocks", "flactem-mognet", "gamefaqs-enemy-list-71891", "cavesofnarshe-pinnacle-rocks", "cavesofnarshe-enemies", "elitegrindlab-pinnacle-rocks"],
+        sourceIds: ["gamefaqs-pinnacle-rocks-71891", "jegged-pinnacle-rocks", "gamerguides-pinnacle-rocks", "rpgclassics-pinnacle-rocks", "flactem-mognet", "gamefaqs-enemy-list-71891", "gamefaqs-item-locations-54996", "cavesofnarshe-pinnacle-rocks", "cavesofnarshe-enemies", "elitegrindlab-pinnacle-rocks", "rpgclassics-bestiary-n-s", "opatil-steal-list", "opatil-drop-list"],
         steps: [
           {
             id: "pinnacle-rocks-monty-mosh-letter",
@@ -2280,6 +2280,12 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             text: "The Pinnacle Rocks encounter roster is Sand Scorpion, Seeker Bat, and Zaghnol [B]. If Quina is available and Night is still missing, use Eat on a weakened Seeker Bat to learn it.",
             detail: "The bestiary shares Sand Scorpion with its Burmecia/Cleyra entries and Zaghnol [B] with the Outer Continent world-map table; the Festival Zaghnol is a separate opponent. Quina's availability is not guaranteed for every field fight. The shared Night checklist also covers the earlier Nymph opportunity. Seeker Bat steal/drop data retains the Caves of Narshe table conflict.",
             objectiveIds: ["disc-1.journey-to-burmecia.blue-magic-night"],
+          },
+          {
+            id: "pinnacle-rocks-seeker-bat-loot",
+            kind: "optional",
+            text: "If Seeker Bat appears in the random pool, steal Eye Drops (Common) or Tent (Uncommon) if needed; a normal KO may drop Echo Screen (Common), Hi-Potion (Uncommon), or Ether (Rare). The same item table applies at Fossil Roo.",
+            detail: "GameFAQs supplies the slot labels and lists both locations; RPGClassics confirms the same item identities and locations without tiers. Opa-Til reports Eye Drops at 100%, Tent at 25%, Echo Screen at 37.5%, Hi-Potion at 12.5%, and Ether at 0.39%; those rates remain source-reported. Caves of Narshe transposes Eye Drops and Echo Screen between steal and drop, so the discrepancy stays visible. No encounter frequency is inferred.",
           },
           {
             id: "pinnacle-rocks-entry-sweep-note",
@@ -2521,7 +2527,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "fossil-roo-entrance-and-lani",
         title: "Fossil Roo entrance — Armodullahan and Lani",
         summary: "Pass the trap corridor, fight Lani, then backtrack for the Elixir before entering the Gargant tunnels.",
-        sourceIds: ["gamefaqs-journey-to-outer-continent-71891", "jegged-fossil-roo", "gamerguides-fossil-roo", "rpgclassics-fossil-roo", "elitegrindlab-fossil-roo", "gamefaqs-enemy-list-71891", "gamefaqs-boss-guide-31490"],
+        sourceIds: ["gamefaqs-journey-to-outer-continent-71891", "jegged-fossil-roo", "gamerguides-fossil-roo", "rpgclassics-fossil-roo", "elitegrindlab-fossil-roo", "gamefaqs-enemy-list-71891", "gamefaqs-item-locations-54996", "gamefaqs-boss-guide-31490", "rpgclassics-bestiary-n-s", "opatil-steal-list", "opatil-drop-list", "cavesofnarshe-enemies"],
         steps: [
           {
             id: "fossil-roo-prepare",
@@ -2529,6 +2535,12 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             text: "Before going down the tunnel, equip Man Eater on Zidane if available and confirm that Dagger can heal the party. The random enemies here include Abomination, Feather Circle, Griffin, and Seeker Bat; use Quina's Eat command on Abomination (or Seeker Bat) for Night, Feather Circle for LV4 Holy, and Griffin for White Wind if those skills are still missing.",
             detail: "These are additional Blue Magic opportunities, not proven last chances. Night is also available from Nymph; LV4 Holy and White Wind have later teachers. Lani's Level 19 is an enemy stat; the reviewed normal-route sources publish no party-level target. The corridor also contains the Armodullahan chase; avoiding its swinging axes prevents unnecessary fights and preserves the Excalibur II route budget.",
             objectiveIds: ["disc-2.journey-to-outer-continent.blue-magic", "disc-1.journey-to-burmecia.blue-magic-night"],
+          },
+          {
+            id: "fossil-roo-seeker-bat-loot",
+            kind: "optional",
+            text: "If Seeker Bat appears, you can attempt its Eye Drops and Tent steals or aim for its conditional Echo Screen, Hi-Potion, and Ether drops after a normal KO. These are the same item slots as at Pinnacle Rocks.",
+            detail: "The Pinnacle Rocks Seeker Bat loot note records the source-reported rates and the Caves of Narshe conflict: that table transposes Eye Drops and Echo Screen between steal and drop. The Fossil Roo encounter is a random pool, so it does not establish an exact Seeker Bat encounter frequency.",
           },
           {
             id: "fossil-roo-armodullahan-chase",

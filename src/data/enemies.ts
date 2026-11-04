@@ -206,7 +206,7 @@ const desertPalaceBossTableSources = ["gamefaqs-desert-palace-71891", "gamefaqs-
 const ipsensCastleEnemySources = [enemyListSourceId, "gamefaqs-ipsens-castle-71891", "jegged-ipsens-castle", "flactem-ipsens-castle", "elitegrindlab-ipsens-castle", "gamefaqs-abilities-71891", "rpgclassics-bestiary-t-z"];
 const ipsensCastleEncounterSources = [enemyListSourceId, "gamefaqs-ipsens-castle-71891", "jegged-ipsens-castle", "flactem-ipsens-castle"];
 const ipsensTaharkaTableSources = ["gamefaqs-ipsens-castle-71891", "rpgclassics-bestiary-t-z"];
-const pinnacleRocksEnemySources = [enemyListSourceId, "gamefaqs-pinnacle-rocks-71891", "jegged-pinnacle-rocks", "cavesofnarshe-pinnacle-rocks", "cavesofnarshe-enemies", "gamefaqs-item-locations-54996", "elitegrindlab-pinnacle-rocks", "gamefaqs-abilities-71891", "rpgclassics-bestiary-n-s"];
+const pinnacleRocksEnemySources = [enemyListSourceId, "gamefaqs-pinnacle-rocks-71891", "jegged-pinnacle-rocks", "cavesofnarshe-pinnacle-rocks", "cavesofnarshe-enemies", "gamefaqs-item-locations-54996", "elitegrindlab-pinnacle-rocks", "gamefaqs-abilities-71891", "rpgclassics-bestiary-n-s", "opatil-steal-list", "opatil-drop-list"];
 const fossilRooEnemySources = [enemyListSourceId, "gamefaqs-journey-to-outer-continent-71891", "jegged-fossil-roo", "gamerguides-fossil-roo", "rpgclassics-fossil-roo", "elitegrindlab-fossil-roo", "gamefaqs-abilities-71891"];
 const fossilRooBossSources = ["gamefaqs-journey-to-outer-continent-71891", "jegged-fossil-roo", "gamerguides-fossil-roo", "rpgclassics-fossil-roo", "elitegrindlab-fossil-roo", "gamefaqs-boss-guide-31490"];
 const laniStatSources = ["gamefaqs-journey-to-outer-continent-71891", "gamefaqs-boss-guide-31490"];
@@ -3201,16 +3201,16 @@ const pinnacleRocksEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.pinnacle-rocks.random-pool", "encounter.fossil-roo.random-pool"],
     stats: crossCheckedStats([["level", 12], ["HP", 594], ["MP", 377], ["EXP", 449], ["AP", 2], ["Gil", 366]], [enemyListSourceId, "gamefaqs-item-locations-54996"]),
     steals: [
-      sourcedLoot("common", "game-item.eye-drops", [enemyListSourceId, "gamefaqs-item-locations-54996", "elitegrindlab-pinnacle-rocks"]),
-      sourcedLoot("uncommon", "game-item.tent", [enemyListSourceId, "gamefaqs-item-locations-54996", "elitegrindlab-pinnacle-rocks"]),
+      sourcedLoot("common", "game-item.eye-drops", [enemyListSourceId, "gamefaqs-item-locations-54996", "rpgclassics-bestiary-n-s", "opatil-steal-list"]),
+      sourcedLoot("uncommon", "game-item.tent", [enemyListSourceId, "gamefaqs-item-locations-54996", "rpgclassics-bestiary-n-s", "opatil-steal-list"]),
       sourcedLoot("semi-rare", null, [enemyListSourceId], "Nothing"),
       sourcedLoot("rare", null, [enemyListSourceId], "Nothing"),
     ],
     drops: [
       sourcedLoot("always", null, [enemyListSourceId], "Nothing"),
-      sourcedLoot("common", "game-item.echo-screen", [enemyListSourceId, "gamefaqs-item-locations-54996", "elitegrindlab-pinnacle-rocks"]),
-      sourcedLoot("uncommon", "game-item.hi-potion", [enemyListSourceId, "gamefaqs-item-locations-54996", "elitegrindlab-pinnacle-rocks"]),
-      sourcedLoot("rare", "game-item.ether", [enemyListSourceId, "gamefaqs-item-locations-54996", "elitegrindlab-pinnacle-rocks"]),
+      sourcedLoot("common", "game-item.echo-screen", [enemyListSourceId, "gamefaqs-item-locations-54996", "rpgclassics-bestiary-n-s", "opatil-drop-list"]),
+      sourcedLoot("uncommon", "game-item.hi-potion", [enemyListSourceId, "gamefaqs-item-locations-54996", "rpgclassics-bestiary-n-s", "opatil-drop-list"]),
+      sourcedLoot("rare", "game-item.ether", [enemyListSourceId, "gamefaqs-item-locations-54996", "rpgclassics-bestiary-n-s", "opatil-drop-list"]),
     ],
     facts: [
       sourcedFact("type", "Aerial", pinnacleRocksEnemySources),
@@ -3224,7 +3224,7 @@ const pinnacleRocksEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Night", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891", "rpgclassics-bestiary-n-s"], objectiveIds: [nightBlueMagicObjectiveId] }],
     strategies: [{ title: "Use Fire or Wind and prepare for Darkness", detail: "Fire and Wind exploit the listed weaknesses; Earth damage is nullified. Scratch and Absorb are modest, but Darkness can make physical attacks miss. Quina can learn Night if available in the party and the skill is still missing.", sourceIds: pinnacleRocksEnemySources }],
     routeObjectiveIds: [nightBlueMagicObjectiveId],
-    notes: ["The standard Seeker Bat table is shared between Pinnacle Rocks and Fossil Roo. GameFAQs, the item-location guide, and other reviewed tables put Eye Drops and Tent in the steal list and Echo Screen, Hi-Potion, and Ether in the drop list. EliteGrindLab reports that Caves of Narshe transposes the Seeker Bat steal/drop lists; the disputed table is not silently merged."],
+    notes: ["The standard Seeker Bat table is shared between Pinnacle Rocks and Fossil Roo. GameFAQs and RPGClassics place Eye Drops and Tent in the steal list and Echo Screen, Hi-Potion, and Ether in the drop list; Opa-Til's tables list the same outcomes. EliteGrindLab reports that Caves of Narshe transposes Eye Drops and Echo Screen between the steal/drop lists. The disputed table is preserved as conflicting evidence, not silently merged, and no release-specific result is inferred."],
   }, pinnacleRocksChapterId, pinnacleRocksEnemySources),
 ];
 
