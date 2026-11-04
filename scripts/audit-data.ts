@@ -921,6 +921,7 @@ if (activeTimeEvents.filter((event) => event.exclusiveGroupId === movieCriticExc
 if (movieCriticEligibleEvents.length - 1 !== movieCriticTarget) errors.push("Movie Critic target must equal eligible choices minus the single mutually exclusive branch.");
 const confirmedAutomaticAteChecks = [
   { objectiveId: "ate.dali-queen-brahnes-steiner", sourceIds: ["gamefaqs-dali-71891", "jegged-dali", "gamerguides-dali"] },
+  { objectiveId: "ate.lindblum-brahnes-fleet", sourceIds: ["gamefaqs-return-to-lindblum-71891", "jegged-return-to-lindblum", "gamerguides-return-to-lindblum"] },
   { objectiveId: "ate.lindblum-vivi-shopping", sourceIds: ["gamefaqs-lindblum-71891", "jegged-lindblum"] },
   { objectiveId: "ate.lindblum-what-can-i-do", sourceIds: ["gamefaqs-lindblum-71891", "jegged-lindblum"] },
   { objectiveId: "ate.lindblum-self-reproach", sourceIds: ["gamefaqs-the-aftermath-71891", "jegged-the-aftermath", "gamerguides-the-aftermath"] },
@@ -937,10 +938,11 @@ for (const expected of confirmedAutomaticAteChecks) {
   }
 }
 if (activeTimeEvents.filter((event) => event.triggerMode === "automatic").length !== confirmedAutomaticAteChecks.length) {
-  errors.push("Only the nine source-confirmed automatic ATEs may be marked automatic until more events are verified.");
+  errors.push("Only the ten source-confirmed automatic ATEs may be marked automatic until more events are verified.");
 }
 const cardTournamentAteSourceIds = ["gamefaqs-card-tournament-71891", "jegged-treno-tournament", "gamerguides-treno-tournament"];
 const confirmedPlayerSelectedAteChecks = [
+  { objectiveId: "ate.lindblum-third-jewel", sourceIds: ["gamefaqs-return-to-lindblum-71891", "jegged-return-to-lindblum", "gamerguides-return-to-lindblum"] },
   { objectiveId: "ate.lindblum-something-washed-ashore", sourceIds: ["gamefaqs-the-aftermath-71891", "jegged-the-aftermath", "gamerguides-the-aftermath"] },
   { objectiveId: "ate.lindblum-my-bad-fault", sourceIds: ["gamefaqs-the-aftermath-71891", "jegged-the-aftermath", "gamerguides-the-aftermath"] },
   { objectiveId: "ate.lindblum-my-hammer", sourceIds: ["gamefaqs-the-aftermath-71891", "jegged-the-aftermath", "gamerguides-the-aftermath"] },
@@ -980,7 +982,7 @@ for (const expected of confirmedPlayerSelectedAteChecks) {
   }
 }
 if (activeTimeEvents.filter((event) => event.triggerMode === "player-selected").length !== confirmedPlayerSelectedAteChecks.length) {
-  errors.push("Only the thirty-one source-confirmed player-selected ATEs may be marked player-selected until more events are verified.");
+  errors.push("Only the thirty-two source-confirmed player-selected ATEs may be marked player-selected until more events are verified.");
 }
 const trenoUnexpectedVisitorEvent = activeTimeEvents.find((event) => event.objectiveId === "ate.treno-unexpected-visitor");
 if (trenoUnexpectedVisitorEvent?.triggerMode !== "unverified" || !trenoUnexpectedVisitorEvent.note?.includes("automatically on approaching the Auction House") || !trenoUnexpectedVisitorEvent.note?.includes("no accessed guide identifies that source")) {
