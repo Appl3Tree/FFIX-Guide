@@ -6145,7 +6145,9 @@ if (!maskedManPreparation || maskedManPreparation.suggestedLevelRange !== undefi
   !maskedManPreparation.setupAdvice.includes("Ow") || !maskedManPreparation.setupAdvice.includes("188") ||
   !maskedManPreparation.sourceIds.includes("jegged-prima-vista") || maskedManPreparation.sourceIds.some((sourceId) => !sourceIds.has(sourceId)) ||
   !maskedManOpeningSection?.sourceIds.includes("jegged-prima-vista") ||
-  !maskedManPreparationStep?.text.includes("no party-level target") || !maskedManPreparationStep?.detail.includes("older FAQ lists 160")) {
+  maskedManOpeningSection?.preparationGuidance !== maskedManPreparation ||
+  !maskedManPreparationStep?.text.includes("not a party-level target") ||
+  !maskedManPreparationStep?.text.includes("188") || !maskedManPreparationStep?.text.includes("160")) {
   errors.push("Opening Masked Man preparation must separate the enemy's Level 1 stat from party guidance and connect the steals, scripted opener, and disputed HP to the route.");
 }
 const crashSiteBakuPreparation = crashSiteBakuRecord?.preparationGuidance;

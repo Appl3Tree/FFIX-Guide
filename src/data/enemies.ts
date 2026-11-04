@@ -3,7 +3,7 @@ import {
   disc3MistContinentFormationSpecs,
   disc4MistContinentFormationSpecs,
 } from "./mist-continent-formations.ts";
-import { battleIifaTreePreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, necronPreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance } from "./preparationGuidance.ts";
+import { battleIifaTreePreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, maskedManPreparationGuidance, necronPreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance } from "./preparationGuidance.ts";
 
 export type EnemyStatField = "level" | "HP" | "MP" | "EXP" | "AP" | "Gil";
 export type EnemyTableSlot = "always" | "common" | "uncommon" | "semi-rare" | "rare";
@@ -5324,14 +5324,7 @@ const alexandriaEnemyRecords: EnemyRecord[] = [
       detail: "All four starting characters can use Steal; take Potion, Wrist, and Mage Masher before attacking, prioritizing Mage Masher as Zidane's early weapon upgrade. Baku's weak physical attacks and occasional trip make the opening tutorial low pressure. The items have later recovery routes, so these are valuable early copies rather than permanent item-type losses.",
       sourceIds: maskedManSources,
     }],
-    preparationGuidance: {
-      levelRationale: "Level 1 is the Masked Man's enemy stat. This is the scripted opening tutorial with Zidane, Blank, Cinna, and Marcus; the reviewed routes give no party-level recommendation.",
-      difficultyAssessment: "Jegged describes the fight as fairly easy and says Baku does little damage, sometimes tripping and missing a turn. This is a subjective route assessment; an older GameFAQs walkthrough says Cinna can take a stronger hit.",
-      optionalGrinding: "No grinding is possible before this first battle, and the sources give no reason to delay it. The opening fight awards no EXP or AP; Level 1 is the enemy stat, not a party target.",
-      setupAdvice: "Before lighting the candle, collect the room's 47 Gil and Potion; naming Zidane triggers the fight immediately. All four characters have Steal, so try for Potion, Wrist, and Mage Masher before attacking; prioritize Mage Masher as an early Zidane weapon. Baku uses weak physical attacks and may trip with Ow, losing his turn. Use a Potion if a character is in danger. HP is listed as 188 by current route tables and 160 by an older GameFAQs guide; either way, finish with ordinary attacks after the steals.",
-      confidence: "disputed",
-      sourceIds: maskedManSources,
-    },
+    preparationGuidance: maskedManPreparationGuidance,
     routeObjectiveIds: ["disc-1.alexandria.masked-man-steals"],
     notes: [
       "GameFAQs 71891 lists 188 HP, while GheddonLN's older FAQ lists 160 HP for the opening Baku battle. The discrepancy is preserved; the older guide does not establish whether it reflects a different release or a table error.",

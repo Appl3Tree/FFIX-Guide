@@ -1,5 +1,5 @@
 import type { WalkthroughChapter } from "./guide";
-import { battleIifaTreePreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, necronPreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance } from "./preparationGuidance.ts";
+import { battleIifaTreePreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, maskedManPreparationGuidance, necronPreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance } from "./preparationGuidance.ts";
 import { chocoboBeachLocations, chocoboBeachObjectiveId } from "./chocobo.ts";
 import { ragtimeMouseQuestions, type RagtimeMouseQuestion } from "./ragtimeMouse.ts";
 
@@ -21,7 +21,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "tantalus-opening",
         title: "Theater ship opening — Zidane and the Masked Man",
         summary: "The story starts aboard the Prima Vista before the point of view switches to Vivi. The first boss has useful steals, especially the Mage Masher.",
-        sourceIds: ["gamefaqs-alexandria-79143", "gamefaqs-alexandria-71891", "jegged-prima-vista", "rpgclassics-primavista"],
+        sourceIds: ["gamefaqs-alexandria-79143", "gamefaqs-alexandria-71891", "jegged-prima-vista", "rpgclassics-primavista", "gamefaqs-walkthrough-15690"],
+        preparationGuidance: maskedManPreparationGuidance,
         steps: [
           {
             id: "name-zidane",
@@ -31,8 +32,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "masked-man-preparation",
             kind: "combat",
-            text: "The Masked Man appears with the starting party: Zidane, Blank, Cinna, and Marcus. All four have Steal; Level 1 is the enemy stat, and there is no party-level target or pre-fight grind.",
-            detail: "Baku's regular hits are weak, and Ow makes him trip and lose a turn. His current-table HP is 188, while an older FAQ lists 160; use the steals as the meaningful opening objective rather than planning around a precise damage count.",
+            text: "Level 1 is the enemy stat, not a party-level target. HP is disputed: current route tables list 188, while an older GameFAQs walkthrough lists 160; use the steals as the opening objective instead of planning around a precise damage count.",
           },
           {
             id: "masked-man-steals",

@@ -865,6 +865,8 @@ Previous milestone: Completed Pandemonium's fixed-pickup item-path audit. Holy M
 
 ### Next prioritized chunk
 
+**B07 opening Masked Man preparation checkpoint (2026-11-04):** The first Prima Vista boss now shares one source-linked preparation record between the walkthrough and bestiary. Level 1 remains the enemy stat, no party target or pre-fight grind is inferred, and the 188/160 HP discrepancy stays visible. The data audit guards the shared link and caveats; lint/build pass with 0 audit errors and 190 coverage warnings. Tests were not run.
+
 **B05 item-slot crosswalk complete (2026-11-04):** All 731/731 modeled item-bearing enemy slots now have exact acquisition-path links. Continue broader B05 item-class acquisition and recovery coverage, inventory target/source review, shop and version reconciliation, and release verification; the full route, missable, achievement, UI, and production work remains active.
 
 **B02/B05 Cotton Robe Disc IV recovery update (2026-11-04):** The GameFAQs Nintendo Switch Item + Ability FAQ explicitly lists Wrist + Steepled Hat synthesis at Daguerreo, Lindblum, and Treno on Disc IV for 1,000 Gil; the PlayStation Equipment List also supports Lindblum and Treno. Added three source-scoped item paths linked to the shared Disc IV updated-shops checkpoint. The Black Cat Disc IV candidate stays `window-unverified` because published tables disagree or omit its recipe; direct displayed-menu and release verification remain open. Continue source review of the other unresolved limited shop windows and item-type recovery.

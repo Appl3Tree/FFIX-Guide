@@ -1,5 +1,14 @@
 import type { ChapterPreparationGuidance } from "./guide.ts";
 
+export const maskedManPreparationGuidance: ChapterPreparationGuidance = {
+  levelRationale: "Level 1 is the Masked Man's enemy stat, not a party target; the reviewed routes make no party-level recommendation for this scripted opening fight.",
+  difficultyAssessment: "Jegged describes the fight as fairly easy and says Baku does little damage, sometimes tripping and missing a turn. This is a subjective route assessment; an older GameFAQs walkthrough says Cinna can take a stronger hit.",
+  optionalGrinding: "There is no pre-fight battle or required grind before the opening encounter. The fight awards no EXP or AP, and the guides give no reason to delay it.",
+  setupAdvice: "Before lighting the candle, collect 47 Gil and the Potion; naming Zidane starts the fight. Zidane, Blank, Cinna, and Marcus all have Steal, so take Potion, Wrist, and Mage Masher before attacking; prioritize Mage Masher as Zidane's early weapon upgrade. Baku uses weak physical attacks and can trip with Ow, losing his turn. Use the Potion if anyone is in danger. HP is disputed: current route tables list 188, while an older GameFAQs walkthrough lists 160, so finish by the steals rather than a planned damage count.",
+  confidence: "disputed",
+  sourceIds: ["gamefaqs-alexandria-71891", "gamefaqs-alexandria-79143", "jegged-prima-vista", "rpgclassics-primavista", "gamefaqs-walkthrough-15690"],
+};
+
 export const cargoShipBlackWaltz3PreparationGuidance: ChapterPreparationGuidance = {
   levelRationale: "The reviewed original PlayStation GameFAQs route lists Black Waltz 3 at Level 7; that is the boss's own stat, not a party target. Jegged and the other reviewed route sources give tactics but do not establish a normal-route party-level recommendation. No numeric party target is published here.",
   optionalGrinding: "The Cargo Ship has no random encounters, shop, inn, or save moogle, so any optional leveling or supply check must happen in Dali before boarding. The reviewed routes do not require extra encounters or a fixed grind quota.",
