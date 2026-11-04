@@ -3242,7 +3242,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "madain-sari-libra-and-dagger-ate",
             kind: "pickup",
-            text: "Circle behind the fountain and collect the Libra Stellazzio. Head north toward the Eidolon Wall entrance to trigger Dagger's Feelings, then speak with Moco; Quina's splashdown scene plays. Walk back left to the fountain plaza, where Eiko's Feelings begins.",
+            text: "Circle behind the fountain and collect the Libra Stellazzio. Head north toward the Eidolon Wall entrance to trigger Dagger's Feelings, then speak with Moco; Quina's splashdown scene plays. Walk back left to the fountain plaza, where Eiko's Feelings starts automatically.",
             detail: "GameFAQs, Gamer Guides, RPGClassics, and the Steam checklist support the Vivi → Dagger → Eiko trigger route; Jegged and ArrPeeGeeZ place Eiko's Feelings earlier in their prose. Use the fountain-to-wall-to-fountain route and confirm each named scene appears. The live unlock order is not verified.",
             objectiveIds: ["disc-2.madain-sari.treasure-sweep", "disc-2.madain-sari.libra-stellazzio"],
           },

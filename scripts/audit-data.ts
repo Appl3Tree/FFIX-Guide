@@ -940,6 +940,7 @@ const confirmedAutomaticAteChecks = [
   { objectiveId: "disc-1.evil-forest.mogster-lesson-1", sourceIds: ["steam-cleyra-achievement-walkthrough"] },
   { objectiveId: "disc-1.ice-cavern.mogster-lesson-2", sourceIds: ["steam-cleyra-achievement-walkthrough"] },
   { objectiveId: "disc-1.lindblum.mogster-lesson-3", sourceIds: ["steam-cleyra-achievement-walkthrough"] },
+  { objectiveId: "ate.madain-eikos-feelings", sourceIds: ["gamefaqs-madain-sari-71891", "gamerguides-madain-sari", "steam-cleyra-achievement-walkthrough"] },
 ];
 for (const expected of confirmedAutomaticAteChecks) {
   const event = activeTimeEvents.find((candidate) => candidate.objectiveId === expected.objectiveId);
@@ -948,7 +949,7 @@ for (const expected of confirmedAutomaticAteChecks) {
   }
 }
 if (activeTimeEvents.filter((event) => event.triggerMode === "automatic").length !== confirmedAutomaticAteChecks.length) {
-  errors.push("Only the twenty source-confirmed automatic ATEs may be marked automatic until more events are verified.");
+  errors.push("Only the twenty-one source-confirmed automatic ATEs may be marked automatic until more events are verified.");
 }
 const cardTournamentAteSourceIds = ["gamefaqs-card-tournament-71891", "jegged-treno-tournament", "gamerguides-treno-tournament"];
 const confirmedPlayerSelectedAteChecks = [
