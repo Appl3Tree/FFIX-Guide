@@ -6363,6 +6363,43 @@ const armstrongRepeatableLootPaths: ItemAcquisitionPath[] = armstrongRepeatableL
     armstrongLootEncounterIds,
   ),
 }));
+const garudaLootEncounterIds = [
+  "encounter.mist-continent-disc-1-2.popos-heights",
+  "encounter.mist-continent-disc-3.popos-heights",
+  "encounter.mist-continent-disc-4.popos-heights",
+  "encounter.return-to-gaia.mist-continent-world-map",
+];
+const garudaRepeatableLootSlots = [
+  { method: "steal", slot: "common", itemId: "game-item.ore", itemName: "Ore" },
+  { method: "steal", slot: "uncommon", itemId: "game-item.hi-potion", itemName: "Hi-Potion" },
+  { method: "steal", slot: "semi-rare", itemId: "game-item.ether", itemName: "Ether" },
+  { method: "steal", slot: "rare", itemId: "game-item.phoenix-pinion", itemName: "Phoenix Pinion" },
+  { method: "drop", slot: "common", itemId: "game-item.ore", itemName: "Ore" },
+  { method: "drop", slot: "uncommon", itemId: "game-item.phoenix-down", itemName: "Phoenix Down" },
+  { method: "drop", slot: "rare", itemId: "game-item.ether", itemName: "Ether" },
+] as const;
+const garudaRepeatableLootPaths: ItemAcquisitionPath[] = garudaRepeatableLootSlots.map((entry) => ({
+  id: `item-path.disc-2.journey-to-treno.garuda-${entry.itemId.replace("game-item.", "")}-${entry.slot}-${entry.method}`,
+  itemId: entry.itemId,
+  chapterId: "disc-2.journey-to-treno",
+  method: entry.method,
+  quantity: 1,
+  availability: "repeatable" as const,
+  conditions: entry.method === "steal"
+    ? `Before defeating a hostile Garuda in a listed encounter, Steal one ${entry.itemName} from its ${entry.slot} slot; each attempt can fail, and no Garuda-specific rate is inferred.`
+    : `After a normal KO victory against a hostile Garuda, its ${entry.slot} drop slot can award one ${entry.itemName}; this is conditional, and no Garuda-specific rate is inferred.`,
+  notes: "GameFAQs' terrain tables place the hostile form at Popos Heights and its Disc IV list also has a broad Mist Continent roster. RPGClassics instead lists Esto Gaza and Oeilvert, so the location disagreement remains open. Friendly Garuda is a separate quest form without a combat loot table; exact formations and per-enemy rates are not inferred.",
+  enemyId: "enemy.garuda",
+  enemyLootSlot: entry.slot,
+  encounterIds: garudaLootEncounterIds,
+  sourceIds: repeatableEnemyLootPathSources(
+    ["gamefaqs-enemy-list-71891"],
+    "enemy.garuda",
+    entry.method,
+    entry.slot,
+    garudaLootEncounterIds,
+  ),
+}));
 
 const daliUndergroundLootSlots = [
   {
@@ -8269,6 +8306,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...catoblepasRepeatableLootPaths,
   ...jabberwockRepeatableLootPaths,
   ...armstrongRepeatableLootPaths,
+  ...garudaRepeatableLootPaths,
   ...daliUndergroundRegularLootPaths,
   ...lindblumKingdomLootPaths,
   ...condePetieFieldLootPaths,

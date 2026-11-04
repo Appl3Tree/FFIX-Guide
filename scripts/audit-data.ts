@@ -6840,7 +6840,13 @@ const armstrongLootEncounterIds = [
   "encounter.forgotten-continent.gusty-valley-mountain-pool", "encounter.forgotten-continent.gusty-valley-grass-pool",
   "encounter.forgotten-continent.gusty-valley-forest-pool", "encounter.return-to-gaia.forgotten-continent-world-map",
 ];
-const forgottenContinentRepeatableLootPaths = [
+const garudaLootEncounterIds = [
+  "encounter.mist-continent-disc-1-2.popos-heights",
+  "encounter.mist-continent-disc-3.popos-heights",
+  "encounter.mist-continent-disc-4.popos-heights",
+  "encounter.return-to-gaia.mist-continent-world-map",
+];
+const repeatableEnemyLootPaths = [
   { id: "item-path.disc-2.outer-continent.cactuar-phoenix-down-common-steal", itemId: "game-item.phoenix-down", enemyId: "enemy.cactuar", method: "steal", slot: "common", chapterId: "disc-2.outer-continent", encounterIds: cactuarLootEncounterIds },
   { id: "item-path.disc-2.outer-continent.cactuar-tent-uncommon-steal", itemId: "game-item.tent", enemyId: "enemy.cactuar", method: "steal", slot: "uncommon", chapterId: "disc-2.outer-continent", encounterIds: cactuarLootEncounterIds },
   { id: "item-path.disc-2.outer-continent.cactuar-ether-rare-steal", itemId: "game-item.ether", enemyId: "enemy.cactuar", method: "steal", slot: "rare", chapterId: "disc-2.outer-continent", encounterIds: cactuarLootEncounterIds },
@@ -6874,8 +6880,18 @@ const forgottenContinentRepeatableLootPaths = [
   { id: "item-path.disc-3.forgotten-continent.armstrong-phoenix-down-common-drop", itemId: "game-item.phoenix-down", enemyId: "enemy.armstrong", method: "drop", slot: "common", chapterId: "disc-3.forgotten-continent", encounterIds: armstrongLootEncounterIds },
   { id: "item-path.disc-3.forgotten-continent.armstrong-soft-uncommon-drop", itemId: "game-item.soft", enemyId: "enemy.armstrong", method: "drop", slot: "uncommon", chapterId: "disc-3.forgotten-continent", encounterIds: armstrongLootEncounterIds },
   { id: "item-path.disc-3.forgotten-continent.armstrong-ether-rare-drop", itemId: "game-item.ether", enemyId: "enemy.armstrong", method: "drop", slot: "rare", chapterId: "disc-3.forgotten-continent", encounterIds: armstrongLootEncounterIds },
+  { id: "item-path.disc-2.journey-to-treno.garuda-ore-common-steal", itemId: "game-item.ore", enemyId: "enemy.garuda", method: "steal", slot: "common", chapterId: "disc-2.journey-to-treno", encounterIds: garudaLootEncounterIds },
+  { id: "item-path.disc-2.journey-to-treno.garuda-hi-potion-uncommon-steal", itemId: "game-item.hi-potion", enemyId: "enemy.garuda", method: "steal", slot: "uncommon", chapterId: "disc-2.journey-to-treno", encounterIds: garudaLootEncounterIds },
+  { id: "item-path.disc-2.journey-to-treno.garuda-ether-semi-rare-steal", itemId: "game-item.ether", enemyId: "enemy.garuda", method: "steal", slot: "semi-rare", chapterId: "disc-2.journey-to-treno", encounterIds: garudaLootEncounterIds },
+  { id: "item-path.disc-2.journey-to-treno.garuda-phoenix-pinion-rare-steal", itemId: "game-item.phoenix-pinion", enemyId: "enemy.garuda", method: "steal", slot: "rare", chapterId: "disc-2.journey-to-treno", encounterIds: garudaLootEncounterIds },
+  { id: "item-path.disc-2.journey-to-treno.garuda-ore-common-drop", itemId: "game-item.ore", enemyId: "enemy.garuda", method: "drop", slot: "common", chapterId: "disc-2.journey-to-treno", encounterIds: garudaLootEncounterIds },
+  { id: "item-path.disc-2.journey-to-treno.garuda-phoenix-down-uncommon-drop", itemId: "game-item.phoenix-down", enemyId: "enemy.garuda", method: "drop", slot: "uncommon", chapterId: "disc-2.journey-to-treno", encounterIds: garudaLootEncounterIds },
+  { id: "item-path.disc-2.journey-to-treno.garuda-ether-rare-drop", itemId: "game-item.ether", enemyId: "enemy.garuda", method: "drop", slot: "rare", chapterId: "disc-2.journey-to-treno", encounterIds: garudaLootEncounterIds },
 ] as const;
-for (const expected of forgottenContinentRepeatableLootPaths) {
+if (itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.garuda").length !== 7) {
+  errors.push("Garuda's repeatable loot crosswalk must include exactly its seven item-bearing steal and drop slots.");
+}
+for (const expected of repeatableEnemyLootPaths) {
   const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
   const enemy = enemyRecords.find((entry) => entry.id === expected.enemyId);
   const encounterIds = expected.encounterIds;

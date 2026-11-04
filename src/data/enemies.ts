@@ -230,6 +230,7 @@ const friendlyMuSources = ["gamefaqs-monster-list-20490", "gamefaqs-friendly-cre
 const friendlyGhostSources = ["gamefaqs-monster-list-20490", "gamefaqs-friendly-creatures-71891", "gamefaqs-journey-to-treno-71891", "gamerguides-summit-station", "flactem-friendly-monsters", "jegged-friendly-monsters"];
 const friendlyGarudaSources = ["gamefaqs-monster-list-20490", "gamefaqs-friendly-creatures-71891", "gamefaqs-aerial-exploration-71891", "rpgclassics-bestiary-c-g", "flactem-friendly-monsters", "jegged-friendly-monsters"];
 const garudaSources = ["gamefaqs-monster-list-20490", "rpgclassics-bestiary-c-g", "gamefaqs-abilities-71891"];
+const garudaLootSources = ["gamefaqs-monster-list-20490", "rpgclassics-bestiary-c-g"];
 const friendlyCreatureObjectiveIdsByEnemyId: Record<string, string> = {
   "enemy.friendly-mu": "disc-1.ice-cavern.mu-friendly-monster",
   "enemy.friendly-ghost": "disc-2.journey-to-treno.friendly-ghost",
@@ -7863,16 +7864,16 @@ const disc3MistContinentEnemyRecords: EnemyRecord[] = [
     encounterIds: [],
     stats: crossCheckedStats([["level", 35], ["HP", 3521], ["MP", 1216], ["EXP", 6933], ["Gil", 1279]], ["gamefaqs-monster-list-20490", "rpgclassics-bestiary-c-g"]),
     steals: [
-      sourcedLoot("common", "game-item.ore", garudaSources),
-      sourcedLoot("uncommon", "game-item.hi-potion", garudaSources),
-      sourcedLoot("semi-rare", "game-item.ether", garudaSources),
-      sourcedLoot("rare", "game-item.phoenix-pinion", garudaSources),
+      sourcedLoot("common", "game-item.ore", garudaLootSources),
+      sourcedLoot("uncommon", "game-item.hi-potion", garudaLootSources),
+      sourcedLoot("semi-rare", "game-item.ether", garudaLootSources),
+      sourcedLoot("rare", "game-item.phoenix-pinion", garudaLootSources),
     ],
     drops: [
-      sourcedLoot("always", null, garudaSources, "Nothing"),
-      sourcedLoot("common", "game-item.ore", garudaSources),
-      sourcedLoot("uncommon", "game-item.phoenix-down", garudaSources),
-      sourcedLoot("rare", "game-item.ether", garudaSources),
+      sourcedLoot("always", null, garudaLootSources, "Nothing"),
+      sourcedLoot("common", "game-item.ore", garudaLootSources),
+      sourcedLoot("uncommon", "game-item.phoenix-down", garudaLootSources),
+      sourcedLoot("rare", "game-item.ether", garudaLootSources),
     ],
     facts: [
       sourcedFact("type", "Aerial", garudaSources),
