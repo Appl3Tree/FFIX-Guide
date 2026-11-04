@@ -7014,6 +7014,10 @@ const dracozombieRepeatableLootEncounterIds = [
 ];
 const dracozombieFixedLootEncounterIds = ["encounter.iifa-tree.fixed-dracozombie"];
 const abominationLootEncounterIds = ["encounter.fossil-roo.random-pool", "encounter.mist-continent-disc-4.zamo-basin"];
+const anemoneLootEncounterIds = [
+  "encounter.lanar-island.qus-marsh.anemone-opportunity",
+  "encounter.blairsurpass.qus-marsh.anemone-opportunity",
+];
 const vepalGreenLootEncounterIds = ["encounter.return-to-gaia.lost-continent-world-map"];
 const vepalRedLootEncounterIds = ["encounter.mount-gulug.common-pool"];
 const repeatableEnemyLootPaths = [
@@ -7097,6 +7101,11 @@ const repeatableEnemyLootPaths = [
   { id: "item-path.disc-2.journey-to-outer-continent.abomination-ether-rare-steal", itemId: "game-item.ether", enemyId: "enemy.abomination", method: "steal", slot: "rare", chapterId: "disc-2.journey-to-outer-continent", encounterIds: abominationLootEncounterIds },
   { id: "item-path.disc-2.journey-to-outer-continent.abomination-annoyntment-common-drop", itemId: "game-item.annoyntment", enemyId: "enemy.abomination", method: "drop", slot: "common", chapterId: "disc-2.journey-to-outer-continent", encounterIds: abominationLootEncounterIds },
   { id: "item-path.disc-2.journey-to-outer-continent.abomination-phoenix-down-uncommon-drop", itemId: "game-item.phoenix-down", enemyId: "enemy.abomination", method: "drop", slot: "uncommon", chapterId: "disc-2.journey-to-outer-continent", encounterIds: abominationLootEncounterIds },
+  { id: "item-path.disc-3.on-the-high-seas.anemone-ore-common-steal", itemId: "game-item.ore", enemyId: "enemy.anemone", method: "steal", slot: "common", chapterId: "disc-3.on-the-high-seas", encounterIds: anemoneLootEncounterIds },
+  { id: "item-path.disc-3.on-the-high-seas.anemone-tent-uncommon-steal", itemId: "game-item.tent", enemyId: "enemy.anemone", method: "steal", slot: "uncommon", chapterId: "disc-3.on-the-high-seas", encounterIds: anemoneLootEncounterIds },
+  { id: "item-path.disc-3.on-the-high-seas.anemone-hi-potion-common-drop", itemId: "game-item.hi-potion", enemyId: "enemy.anemone", method: "drop", slot: "common", chapterId: "disc-3.on-the-high-seas", encounterIds: anemoneLootEncounterIds },
+  { id: "item-path.disc-3.on-the-high-seas.anemone-eye-drops-uncommon-drop", itemId: "game-item.eye-drops", enemyId: "enemy.anemone", method: "drop", slot: "uncommon", chapterId: "disc-3.on-the-high-seas", encounterIds: anemoneLootEncounterIds },
+  { id: "item-path.disc-3.on-the-high-seas.anemone-ether-rare-drop", itemId: "game-item.ether", enemyId: "enemy.anemone", method: "drop", slot: "rare", chapterId: "disc-3.on-the-high-seas", encounterIds: anemoneLootEncounterIds },
 ] as const;
 if (itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.garuda").length !== 7) {
   errors.push("Garuda's repeatable loot crosswalk must include exactly its seven item-bearing steal and drop slots.");
@@ -7162,6 +7171,15 @@ if (abominationLootPaths.length !== 5 || abominationLootPaths.some((path) =>
   (path.method === "steal" ? !path.conditions?.includes("attempt to Steal") || !path.conditions.includes("can fail") :
     !path.conditions?.includes("normal KO victory") || !path.conditions.includes("conditional")))) {
   errors.push("Abomination's repeatable loot crosswalk must include its five item-bearing slots, Fossil Roo and Disc IV Zamo Basin pools, conditional outcome guidance, and RPGClassics provenance.");
+}
+const anemoneLootPaths = itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.anemone");
+if (anemoneLootPaths.length !== 5 || anemoneLootPaths.some((path) =>
+  !path.sourceIds.includes("rpgclassics-bestiary-a-c") ||
+  !path.notes?.includes("without tiers") ||
+  !path.notes.includes("not complete pond rosters") ||
+  (path.method === "steal" ? !path.conditions?.includes("attempt to Steal") || !path.conditions.includes("can fail") :
+    !path.conditions?.includes("normal KO victory") || !path.conditions.includes("conditional")))) {
+  errors.push("Anemone's repeatable loot crosswalk must include its five item-bearing slots, both scoped Qu's Marsh opportunities, conditional outcome guidance, and RPGClassics provenance.");
 }
 for (const expected of repeatableEnemyLootPaths) {
   const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
