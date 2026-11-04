@@ -7062,8 +7062,18 @@ const lindblumAreaEnemyRecords: EnemyRecord[] = [
       ...crossCheckedStats([["HP", 1375]], [enemyListSourceId, "elitegrindlab-qus-marsh"]),
       ...sourcedStats([["level", 18], ["MP", 585], ["EXP", 1368], ["AP", 2], ["Gil", 684]], [enemyListSourceId]),
     ],
-    steals: [enemyLoot("common", "game-item.hi-potion"), enemyLoot("uncommon", null, "Nothing"), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", "game-item.ether")],
-    drops: [enemyLoot("always", null, "Nothing"), enemyLoot("common", null, "Nothing"), enemyLoot("uncommon", "game-item.phoenix-down"), enemyLoot("rare", "game-item.ether")],
+    steals: [
+      sourcedLoot("common", "game-item.hi-potion", [enemyListSourceId, "opatil-steal-list"]),
+      enemyLoot("uncommon", null, "Nothing"),
+      enemyLoot("semi-rare", null, "Nothing"),
+      sourcedLoot("rare", "game-item.ether", [enemyListSourceId, "opatil-steal-list"]),
+    ],
+    drops: [
+      enemyLoot("always", null, "Nothing"),
+      enemyLoot("common", null, "Nothing"),
+      sourcedLoot("uncommon", "game-item.phoenix-down", [enemyListSourceId, "opatil-drop-list"]),
+      sourcedLoot("rare", "game-item.ether", [enemyListSourceId, "opatil-drop-list"]),
+    ],
     facts: [
       enemyFact("type", "None"), enemyFact("elemental-weakness", "Lightning"), enemyFact("elemental-resistance", "Water (absorbs)"),
       enemyFact("status-vulnerability", "Darkness, KO, Doom, Freeze, Heat, Mini, Petrify, Poison, Silence, Sleep, Slow, Stop, Trouble, and Venom"),
@@ -7075,7 +7085,7 @@ const lindblumAreaEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Use Lightning and watch its shell", detail: "Sahagin is weak to Lightning and absorbs Water. Water-Gun can be dangerous at the party's first Outer Continent visit, and its shell stance can negate physical attacks; Quina can learn Aqua Breath with Eat if it is still missing.", sourceIds: [enemyListSourceId, "elitegrindlab-qus-marsh", "flactem-disc-2-fossil-roo-outer-continent"] }],
     routeObjectiveIds: [outerContinentMarshBlueMagicObjectiveId],
     notes: ["Sahagin is the Outer Continent Qu's Marsh teacher for Aqua Breath; Axolotl teaches the same spell in the first, Mist Continent marsh. The profile keeps the later area-specific form and HP cross-check separate."],
-  }, outerContinentMarshChapterId, outerContinentMarshSources),
+  }, outerContinentMarshChapterId, [...outerContinentMarshSources, "opatil-steal-list", "opatil-drop-list"]),
   chapterEnemy({
     id: "enemy.gigan-toad-b",
     name: "Gigan Toad [B]",

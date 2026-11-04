@@ -2695,7 +2695,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "outer-continent-world-map",
         title: "Outer Continent — world-map route and optional stops",
         summary: "Loop around the plateau to the bridge town. Stop at the new marsh, check Quina's available Blue Magic, and collect the Chocograph treasure if you already dug up its clue.",
-        sourceIds: ["gamefaqs-outer-continent-71891", "gamefaqs-ragtime-mouse-71891", "rpgsite-ragtime-mouse", "rpgclassics-ragtime-mouse", "cour89-ragtime-quiz", "gamerguides-ragtime-blues", "gamerguides-dali", "gamefaqs-journey-to-outer-continent-71891", "flactem-disc-2-fossil-roo-outer-continent", "jegged-conde-petie", "flactem-friendly-monsters", "gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "rpgclassics-outer-continent", "jegged-world-map-cactuar", "jegged-world-map-goblin-mage", "jegged-world-map-griffin", "jegged-world-map-zaghnol"],
+        sourceIds: ["gamefaqs-outer-continent-71891", "gamefaqs-ragtime-mouse-71891", "rpgsite-ragtime-mouse", "rpgclassics-ragtime-mouse", "cour89-ragtime-quiz", "gamerguides-ragtime-blues", "gamerguides-dali", "gamefaqs-journey-to-outer-continent-71891", "flactem-disc-2-fossil-roo-outer-continent", "jegged-conde-petie", "flactem-friendly-monsters", "gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "rpgclassics-outer-continent", "jegged-world-map-cactuar", "jegged-world-map-goblin-mage", "jegged-world-map-griffin", "jegged-world-map-zaghnol", "opatil-steal-list", "opatil-drop-list"],
         steps: [
           {
             id: "outer-continent-loop-to-conde-petie",
@@ -2723,6 +2723,12 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             text: "At the second Qu's Marsh, use Eat on Sahagin for Aqua Breath or Gigan Toad [B] for Frog Drop if Quina still lacks either skill. This is a separate pool from the earlier Mist Continent marsh; the level-7 Gigan Toad [B] has its own battle table.",
             detail: "The skills also have earlier teachers, so this is not a one-time window. Both marsh enemies are weak to Lightning and absorb Water; Sahagin's Water-Gun and shell stance deserve extra care on the first Outer Continent visit.",
             objectiveIds: ["disc-2.journey-to-outer-continent.blue-magic"],
+          },
+          {
+            id: "outer-continent-qu-marsh-sahagin-loot",
+            kind: "optional",
+            text: "At the same second Qu's Marsh pool, optionally steal Hi-Potion (Common) and Ether (Rare) from Sahagin; after a normal KO, its Uncommon Phoenix Down and Rare Ether drops are conditional.",
+            detail: "GameFAQs supplies the slot tiers. Opa-Til reports 100% Hi-Potion, 0.39% Ether steal, 12.5% Phoenix Down, and 0.39% Ether drop rates; these are source-reported figures, not live-release measurements. The marsh pool is repeatable and its encounter frequency is not specified.",
           },
           {
             id: "outer-continent-qu-marsh-frogs",

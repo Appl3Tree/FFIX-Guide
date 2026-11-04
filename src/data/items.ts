@@ -8870,6 +8870,7 @@ const giganOctopusLootEncounterIds = [
   "encounter.return-to-gaia.forgotten-continent-world-map",
 ];
 const whaleZombieLootEncounterIds = giganOctopusLootEncounterIds.filter((id) => id !== "encounter.return-to-gaia.forgotten-continent-world-map");
+const sahaginLootEncounterIds = ["encounter.qus-marsh.outer-continent-disc-ii-pool"];
 const zaghnolRepeatableLootEncounterIds = [
   "encounter.outer-continent.dirt-pool",
   "encounter.outer-continent.grass-pool",
@@ -10398,8 +10399,12 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     method: "steal",
     quantity: 1,
     availability: "repeatable",
-    conditions: "Sahagin's common steal slot lists Hi-Potion in the repeatable Outer Continent Qu's Marsh encounter.",
-    sourceIds: ["gamefaqs-enemy-list-71891"],
+    conditions: "When Sahagin appears in the repeatable second Qu's Marsh pool, attempt to Steal one Hi-Potion from its Common slot; steal attempts can fail.",
+    notes: "GameFAQs supplies the slot tier; Opa-Til reports Hi-Potion at 100%. This is a source-reported rate, not a live-release measurement. No encounter frequency is inferred.",
+    enemyId: "enemy.sahagin",
+    enemyLootSlot: "common",
+    encounterIds: sahaginLootEncounterIds,
+    sourceIds: repeatableEnemyLootPathSourcesWithProfile(["opatil-steal-list"], "enemy.sahagin", "steal", "common", sahaginLootEncounterIds),
   },
   {
     id: "item-path.disc-2.journey-to-outer-continent.outer-marsh-sahagin-ether-steal",
@@ -10408,8 +10413,12 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     method: "steal",
     quantity: 1,
     availability: "repeatable",
-    conditions: "Sahagin's rare steal slot lists Ether in the repeatable Outer Continent Qu's Marsh encounter; no steal probability is asserted.",
-    sourceIds: ["gamefaqs-enemy-list-71891"],
+    conditions: "When Sahagin appears in the repeatable second Qu's Marsh pool, attempt to Steal one Ether from its Rare slot; steal attempts can fail.",
+    notes: "GameFAQs supplies the slot tier; Opa-Til reports Ether at 0.39%. This is a source-reported rate, not a live-release measurement. No encounter frequency is inferred.",
+    enemyId: "enemy.sahagin",
+    enemyLootSlot: "rare",
+    encounterIds: sahaginLootEncounterIds,
+    sourceIds: repeatableEnemyLootPathSourcesWithProfile(["opatil-steal-list"], "enemy.sahagin", "steal", "rare", sahaginLootEncounterIds),
   },
   {
     id: "item-path.disc-2.journey-to-outer-continent.outer-marsh-sahagin-phoenix-down-drop",
@@ -10418,8 +10427,12 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     method: "drop",
     quantity: 1,
     availability: "repeatable",
-    conditions: "Sahagin's uncommon drop slot lists Phoenix Down in the repeatable Outer Continent Qu's Marsh encounter; no drop probability is asserted.",
-    sourceIds: ["gamefaqs-enemy-list-71891"],
+    conditions: "After a normal KO victory against Sahagin in the repeatable second Qu's Marsh pool, its Uncommon slot can award one Phoenix Down; this drop is conditional.",
+    notes: "GameFAQs supplies the slot tier; Opa-Til reports Phoenix Down at 12.5%. This is a source-reported rate, not a live-release measurement. No encounter frequency is inferred.",
+    enemyId: "enemy.sahagin",
+    enemyLootSlot: "uncommon",
+    encounterIds: sahaginLootEncounterIds,
+    sourceIds: repeatableEnemyLootPathSourcesWithProfile(["opatil-drop-list"], "enemy.sahagin", "drop", "uncommon", sahaginLootEncounterIds),
   },
   {
     id: "item-path.disc-2.journey-to-outer-continent.outer-marsh-sahagin-ether-drop",
@@ -10428,8 +10441,12 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     method: "drop",
     quantity: 1,
     availability: "repeatable",
-    conditions: "Sahagin's rare drop slot lists Ether in the repeatable Outer Continent Qu's Marsh encounter; no drop probability is asserted.",
-    sourceIds: ["gamefaqs-enemy-list-71891"],
+    conditions: "After a normal KO victory against Sahagin in the repeatable second Qu's Marsh pool, its Rare slot can award one Ether; this drop is conditional.",
+    notes: "GameFAQs supplies the slot tier; Opa-Til reports Ether at 0.39%. This is a source-reported rate, not a live-release measurement. No encounter frequency is inferred.",
+    enemyId: "enemy.sahagin",
+    enemyLootSlot: "rare",
+    encounterIds: sahaginLootEncounterIds,
+    sourceIds: repeatableEnemyLootPathSourcesWithProfile(["opatil-drop-list"], "enemy.sahagin", "drop", "rare", sahaginLootEncounterIds),
   },
   {
     id: "item-path.disc-2.journey-to-outer-continent.outer-marsh-gigan-toad-b-ore-steal",

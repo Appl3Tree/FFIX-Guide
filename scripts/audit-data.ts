@@ -6913,6 +6913,31 @@ for (const [pathId, enemyId, itemId, method, slot] of outerMarshLootPaths) {
     errors.push(`Outer Continent Qu's Marsh item path ${pathId} must match its repeatable enemy-table loot slot.`);
   }
 }
+const sahaginLootPaths = itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.sahagin");
+const sahaginWalkthroughSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.outer-continent")
+  ?.sections.find((section) => section.id === "outer-continent-world-map");
+const sahaginLootStep = sahaginWalkthroughSection?.steps.find((step) => step.id === "outer-continent-qu-marsh-sahagin-loot");
+if (
+  sahaginLootPaths.length !== 4 ||
+  !sahaginRecord?.steals.find((slot) => slot.slot === "common")?.sourceIds.includes("opatil-steal-list") ||
+  !sahaginRecord?.steals.find((slot) => slot.slot === "rare")?.sourceIds.includes("opatil-steal-list") ||
+  !sahaginRecord?.drops.find((slot) => slot.slot === "uncommon")?.sourceIds.includes("opatil-drop-list") ||
+  !sahaginRecord?.drops.find((slot) => slot.slot === "rare")?.sourceIds.includes("opatil-drop-list") ||
+  !sahaginLootStep?.text.includes("Hi-Potion (Common)") ||
+  !sahaginLootStep.text.includes("Ether (Rare)") ||
+  !sahaginLootStep.text.includes("Phoenix Down") ||
+  !sahaginLootStep.text.includes("normal KO") ||
+  !sahaginLootStep.detail?.includes("100% Hi-Potion") ||
+  !sahaginLootStep.detail.includes("0.39% Ether steal") ||
+  !sahaginLootStep.detail.includes("12.5% Phoenix Down") ||
+  !sahaginLootStep.detail.includes("0.39% Ether drop") ||
+  !sahaginLootStep.detail.includes("source-reported") ||
+  !sahaginLootStep.detail.includes("encounter frequency is not specified") ||
+  !sahaginWalkthroughSection?.sourceIds.includes("opatil-steal-list") ||
+  !sahaginWalkthroughSection.sourceIds.includes("opatil-drop-list")
+) {
+  errors.push("Sahagin's four repeatable loot paths must link exact slots and the Outer Continent marsh encounter, preserve Opa-Til's source-reported rates, and remain visible in the optional route.");
+}
 const lanarMarshPool = enemyEncounters.find((encounter) => encounter.id === "encounter.lanar-island.qus-marsh.anemone-opportunity");
 const blairsurpassMarshPool = enemyEncounters.find((encounter) => encounter.id === "encounter.blairsurpass.qus-marsh.anemone-opportunity");
 const anemoneRecord = enemyRecords.find((enemy) => enemy.id === "enemy.anemone");
@@ -7113,6 +7138,10 @@ const gimmeCatLootEncounterIds = [
   "encounter.return-to-gaia.sacrobless-gimme-cat",
 ];
 const repeatableEnemyLootPaths = [
+  { id: "item-path.disc-2.journey-to-outer-continent.outer-marsh-sahagin-hi-potion-steal", itemId: "game-item.hi-potion", enemyId: "enemy.sahagin", method: "steal", slot: "common", chapterId: "disc-2.journey-to-outer-continent", encounterIds: ["encounter.qus-marsh.outer-continent-disc-ii-pool"] },
+  { id: "item-path.disc-2.journey-to-outer-continent.outer-marsh-sahagin-ether-steal", itemId: "game-item.ether", enemyId: "enemy.sahagin", method: "steal", slot: "rare", chapterId: "disc-2.journey-to-outer-continent", encounterIds: ["encounter.qus-marsh.outer-continent-disc-ii-pool"] },
+  { id: "item-path.disc-2.journey-to-outer-continent.outer-marsh-sahagin-phoenix-down-drop", itemId: "game-item.phoenix-down", enemyId: "enemy.sahagin", method: "drop", slot: "uncommon", chapterId: "disc-2.journey-to-outer-continent", encounterIds: ["encounter.qus-marsh.outer-continent-disc-ii-pool"] },
+  { id: "item-path.disc-2.journey-to-outer-continent.outer-marsh-sahagin-ether-drop", itemId: "game-item.ether", enemyId: "enemy.sahagin", method: "drop", slot: "rare", chapterId: "disc-2.journey-to-outer-continent", encounterIds: ["encounter.qus-marsh.outer-continent-disc-ii-pool"] },
   { id: "item-path.disc-2.iifa-tree.zombie-magic-tag-common-steal", itemId: "game-item.magic-tag", enemyId: "enemy.zombie", method: "steal", slot: "common", chapterId: "disc-2.iifa-tree", encounterIds: zombieRepeatableLootEncounterIds },
   { id: "item-path.disc-2.iifa-tree.zombie-tent-uncommon-steal", itemId: "game-item.tent", enemyId: "enemy.zombie", method: "steal", slot: "uncommon", chapterId: "disc-2.iifa-tree", encounterIds: zombieRepeatableLootEncounterIds },
   { id: "item-path.disc-2.iifa-tree.zombie-ether-rare-steal", itemId: "game-item.ether", enemyId: "enemy.zombie", method: "steal", slot: "rare", chapterId: "disc-2.iifa-tree", encounterIds: zombieRepeatableLootEncounterIds },
