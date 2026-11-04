@@ -481,6 +481,10 @@ h1, h2, p { margin-top: 0; }
 .step-combat .step-kind { color: #5e6873; border-color: #d8dfe4; background: #f0f3f5; }
 .walkthrough-step-top p { margin: 0; color: #3d4944; font-size: 13px; line-height: 1.65; }
 .walkthrough-step-detail { margin: 8px 0 0 111px; color: #69736d; font-size: 12px; line-height: 1.6; }
+.walkthrough-step-detail-disclosure { margin: 8px 0 0 111px; }
+.walkthrough-step-detail-disclosure > summary { width: fit-content; min-height: 32px; display: flex; align-items: center; padding: 4px 0; color: #637069; font-size: 10px; font-weight: 600; cursor: pointer; }
+.walkthrough-step-detail-disclosure > summary:focus-visible { outline: 2px solid #a17f3d; outline-offset: 3px; }
+.walkthrough-step-detail-disclosure[open] > .walkthrough-step-detail { margin-top: 6px; }
 .chapter-objective { display: flex; align-items: flex-start; gap: 8px; margin: 10px 0 0 111px; color: #537168; font-size: 11px; line-height: 1.5; cursor: pointer; }
 .chapter-objective-group { margin: 10px 0 0 111px; }
 .chapter-objective-group .chapter-objective { margin: 0; }
@@ -946,7 +950,7 @@ h1, h2, p { margin-top: 0; }
   .walkthrough-section-heading h3 { font-size: 17px; }
   .walkthrough-step-top { grid-template-columns: 1fr; gap: 7px; }
   .walkthrough-step-top p { font-size: 12px; }
-  .walkthrough-step-detail, .chapter-objective, .chapter-objective-group, .walkthrough-sources { margin-left: 0; padding-left: 0; }
+  .walkthrough-step-detail, .walkthrough-step-detail-disclosure, .chapter-objective, .chapter-objective-group, .walkthrough-sources { margin-left: 0; padding-left: 0; }
   .walkthrough-step-detail { font-size: 11px; }
   .walkthrough-sources { align-items: flex-start; flex-direction: column; gap: 6px; }
   .walkthrough-sources a { font-size: 10px; }

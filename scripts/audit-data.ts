@@ -3282,6 +3282,9 @@ for (const chapter of walkthroughChapters) {
     checkUnique(`${section.id} step`, stepIds);
     for (const step of section.steps) {
       if (!step.text.trim()) errors.push(`Walkthrough step ${step.id} has no instructions.`);
+      const detailWordCount = step.detail?.trim().split(/\s+/).filter(Boolean).length ?? 0;
+      if (detailWordCount > 300 && !step.detailSummary?.trim()) errors.push(`Walkthrough step ${step.id} has a long inline detail without an accessible disclosure summary.`);
+      if (step.detailSummary && (!step.detail?.trim() || !step.detailSummary.trim())) errors.push(`Walkthrough step ${step.id} has an incomplete detail disclosure.`);
       for (const objectiveId of step.objectiveIds ?? []) {
         if (!objectiveIds.has(objectiveId)) errors.push(`Walkthrough step ${step.id} references unknown objective ${objectiveId}.`);
       }
@@ -4214,7 +4217,9 @@ if (
       !item || !sharedSources.every((sourceId) => item.sourceIds.includes(sourceId));
   }) ||
   !sources.find((source) => source.id === "gamefaqs-synthesis-xiamut-38565")?.notes.includes("The same three Disc II post-attack Lindblum tables list Dagger for 320 Gil, Mythril Dagger for 950 Gil, Bronze Vest for 670 Gil, and Mythril Vest for 1,180 Gil") ||
-  !lindblumPostAttackSharedShopWalkthrough?.detail?.includes("The same three Disc II post-attack Lindblum tables list Dagger for 320 Gil, Mythril Dagger for 950 Gil, Bronze Vest for 670 Gil, and Mythril Vest for 1,180 Gil")
+  !lindblumPostAttackSharedShopWalkthrough?.detail?.includes("The same three Disc II post-attack Lindblum tables list Dagger for 320 Gil, Mythril Dagger for 950 Gil, Bronze Vest for 670 Gil, and Mythril Vest for 1,180 Gil") ||
+  !["Dagger (320 Gil)", "Mythril Dagger (950)", "Bronze Vest (670)", "Mythril Vest (1,180)"].every((listing) => lindblumPostAttackSharedShopWalkthrough?.text.includes(listing)) ||
+  !lindblumPostAttackSharedShopWalkthrough?.text.includes("buy them only if displayed")
 ) {
   errors.push("The shared-source Disc II post-attack Lindblum routes for Dagger, Mythril Dagger, Bronze Vest, and Mythril Vest must retain exact prices, item/source provenance, the optional stock checkpoint, and unverified live stock/window behavior.");
 }

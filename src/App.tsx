@@ -1493,7 +1493,9 @@ function Walkthrough({ chapters, profile, search, onClearSearch, onNavigate, onT
                       const linkedObjectives = (step.objectiveIds ?? []).map((id) => objectives.find((objective) => objective.id === id)).filter((objective) => objective && objectiveAppliesToProfile(objective, profile));
                       return <li className={`walkthrough-step step-${step.kind}`} key={step.id}>
                         <div className="walkthrough-step-top"><span className="step-kind">{walkthroughStepLabels[step.kind]}</span><p>{step.text}</p></div>
-                        {step.detail && <p className="walkthrough-step-detail">{step.detail}</p>}
+                        {step.detail && (step.detailSummary
+                          ? <details className="walkthrough-step-detail-disclosure"><summary>{step.detailSummary}</summary><p className="walkthrough-step-detail">{step.detail}</p></details>
+                          : <p className="walkthrough-step-detail">{step.detail}</p>)}
                         {linkedObjectives.map((objective) => {
                           if (!objective) return null;
                           const prerequisites = questPrerequisiteDependencies.filter((dependency) => dependency.dependentObjectiveId === objective.id

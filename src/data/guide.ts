@@ -80,6 +80,7 @@ export type WalkthroughStep = {
   id: string;
   kind: WalkthroughStepKind;
   text: string;
+  detailSummary?: string;
   detail?: string;
   objectiveIds?: string[];
 };
