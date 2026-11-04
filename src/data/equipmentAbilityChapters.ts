@@ -483,6 +483,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-1.cargo-ship",
     "disc-1.lindblum",
     "disc-1.exploring-lindblum-kingdom",
+    "disc-2.journey-to-treno",
     "disc-2.treno",
     "disc-2.journey-to-cleyra",
     "disc-2.return-to-lindblum"
@@ -532,6 +533,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
   "game-item.magus-hat": [
     "disc-1.journey-to-burmecia",
     "disc-1.burmecia",
+    "disc-2.journey-to-treno",
     "disc-2.treno",
     "disc-2.journey-to-cleyra",
     "disc-2.cleyra",
@@ -784,7 +786,6 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-1.evil-forest",
     "disc-1.village-of-dali",
     "disc-1.lindblum",
-    "disc-1.journey-to-burmecia",
     "disc-2.journey-to-treno",
     "disc-3.card-tournament",
     "disc-4.return-to-gaia"
@@ -1272,6 +1273,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
   "game-item.mythril-gloves": [
     "disc-1.lindblum",
     "disc-1.journey-to-burmecia",
+    "disc-2.journey-to-treno",
     "disc-2.treno",
     "disc-2.journey-to-cleyra",
     "disc-2.cleyra",
@@ -1287,12 +1289,14 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-2.return-to-lindblum"
   ],
   "game-item.barbut": [
+    "disc-2.journey-to-treno",
     "disc-2.treno",
     "disc-2.journey-to-cleyra"
   ],
   "game-item.bronze-vest": [
     "disc-1.lindblum",
     "disc-1.journey-to-burmecia",
+    "disc-2.journey-to-treno",
     "disc-2.treno",
     "disc-2.journey-to-cleyra",
     "disc-2.return-to-lindblum"

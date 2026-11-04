@@ -12045,13 +12045,27 @@ if (
   errors.push("The StrategyWiki/DrSlice/Caves South Gate table comparison must be source-linked across both candidate paths, their Summit checkpoint, cutoff, and walkthrough while retaining the Disc III window as unverified.");
 }
 const summitShopStockObjective = objectivesById.get("disc-2.journey-to-treno.station-shop-stock");
-const summitShopStockPathExpectations: [string, string, number, string][] = [
-  ["item-path.disc-2.journey-to-treno.summit-station-air-racket-shop", "game-item.air-racket", 400, "disc-2.journey-to-treno"],
-  ["item-path.disc-2.journey-to-treno.glass-armlet-summit-station-shop", "game-item.glass-armlet", 250, "disc-2.journey-to-treno"],
-  ["item-path.disc-2.journey-to-treno.headgear-summit-station-shop", "game-item.headgear", 330, "disc-2.journey-to-treno"],
-  ["item-path.disc-2.journey-to-treno.steepled-hat-summit-station-shop", "game-item.steepled-hat", 260, "disc-2.journey-to-treno"],
-  ["item-path.disc-1.journey-to-burmecia.magus-hat-summit-station-shop", "game-item.magus-hat", 400, "disc-1.journey-to-burmecia"],
-  ["item-path.disc-1.journey-to-burmecia.rubber-helm-summit-station-shop", "game-item.rubber-helm", 250, "disc-1.journey-to-burmecia"],
+const summitShopStockPathExpectations: [string, string, number, string, string][] = [
+  ["item-path.disc-2.journey-to-treno.summit-station-air-racket-shop", "game-item.air-racket", 400, "disc-2.journey-to-treno", "Air Racket (400 Gil)"],
+  ["item-path.disc-2.journey-to-treno.mythril-rod-summit-station", "game-item.mythril-rod", 560, "disc-2.journey-to-treno", "Mythril Rod (560)"],
+  ["item-path.disc-2.journey-to-treno.glass-armlet-summit-station-shop", "game-item.glass-armlet", 250, "disc-2.journey-to-treno", "Glass Armlet (250)"],
+  ["item-path.disc-2.journey-to-treno.summit-station-silver-gloves-shop", "game-item.silver-gloves", 720, "disc-2.journey-to-treno", "Silver Gloves (720)"],
+  ["item-path.disc-2.journey-to-treno.summit-station-mythril-gloves-shop", "game-item.mythril-gloves", 980, "disc-2.journey-to-treno", "Mythril Gloves (980)"],
+  ["item-path.disc-2.journey-to-treno.steepled-hat-summit-station-shop", "game-item.steepled-hat", 260, "disc-2.journey-to-treno", "Steepled Hat (260)"],
+  ["item-path.disc-2.journey-to-treno.headgear-summit-station-shop", "game-item.headgear", 330, "disc-2.journey-to-treno", "Headgear (330)"],
+  ["item-path.disc-2.journey-to-treno.magus-hat-summit-station-shop", "game-item.magus-hat", 400, "disc-2.journey-to-treno", "Magus Hat (400)"],
+  ["item-path.disc-2.journey-to-treno.rubber-helm-summit-station-shop", "game-item.rubber-helm", 250, "disc-2.journey-to-treno", "Rubber Helm (250)"],
+  ["item-path.disc-2.journey-to-treno.summit-station-iron-helm-shop", "game-item.iron-helm", 450, "disc-2.journey-to-treno", "Iron Helm (450)"],
+  ["item-path.disc-2.journey-to-treno.summit-station-barbut-shop", "game-item.barbut", 600, "disc-2.journey-to-treno", "Barbut (600)"],
+  ["item-path.disc-2.journey-to-treno.summit-station-bronze-vest-shop", "game-item.bronze-vest", 670, "disc-2.journey-to-treno", "Bronze Vest (670)"],
+  ["item-path.disc-2.journey-to-treno.summit-station-linen-cuirass-shop", "game-item.linen-cuirass", 800, "disc-2.journey-to-treno", "Linen Cuirass (800)"],
+  ["item-path.disc-2.journey-to-treno.summit-station-potion-shop", "game-item.potion", 50, "disc-2.journey-to-treno", "Potion (50)"],
+  ["item-path.disc-2.journey-to-treno.summit-station-phoenix-down-shop", "game-item.phoenix-down", 150, "disc-2.journey-to-treno", "Phoenix Down (150)"],
+  ["item-path.disc-2.journey-to-treno.summit-station-echo-screen-shop", "game-item.echo-screen", 50, "disc-2.journey-to-treno", "Echo Screen (50)"],
+  ["item-path.disc-2.journey-to-treno.summit-station-soft-shop", "game-item.soft", 100, "disc-2.journey-to-treno", "Soft (100)"],
+  ["item-path.disc-2.journey-to-treno.summit-station-antidote-shop", "game-item.antidote", 50, "disc-2.journey-to-treno", "Antidote (50)"],
+  ["item-path.disc-2.journey-to-treno.summit-station-eye-drops-shop", "game-item.eye-drops", 50, "disc-2.journey-to-treno", "Eye Drops (50)"],
+  ["item-path.disc-2.journey-to-treno.summit-station-tent-shop", "game-item.tent", 800, "disc-2.journey-to-treno", "Tent (800)"],
 ];
 const summitShopStockPaths = summitShopStockPathExpectations.map(([pathId]) => itemAcquisitionPaths.find((path) => path.id === pathId));
 const summitShopStockStep = walkthroughChapters
@@ -12076,13 +12090,13 @@ if (
     !path.sourceIds.includes("gamefaqs-shops-71891")) ||
   !summitShopStockPaths[0]?.walkthroughObjectiveIds?.includes("disc-2.treno.air-racket-purchase") ||
   !summitShopStockStep?.objectiveIds?.includes("disc-2.journey-to-treno.station-shop-stock") ||
-  !summitShopStockStep.text.includes("Air Racket (400 Gil), Glass Armlet (250), Steepled Hat (260), Headgear (330), Magus Hat (400), and Rubber Helm (250)") ||
-  !summitShopStockStep.detail?.includes("This closes only this seller's window") ||
-  !summitShopStockStep.detail.includes("this Summit copy counts toward that total") ||
-  !summitShopStockStep.detail.includes("one more copy is in Ipsen's Castle") ||
+  summitShopStockPathExpectations.some(([, , , , stockLabel]) => !summitShopStockStep.text.includes(stockLabel)) ||
+  !summitShopStockStep.detail?.includes("This closes the Summit seller window") ||
+  !summitShopStockStep.detail.includes("count this Summit copy and buy only the shortfall there") ||
+  !summitShopStockStep.detail.includes("One more copy is in Ipsen's Castle") ||
   !gamefaqsShopsSource?.notes.includes("the Summit stock is first-visit only")
 ) {
-  errors.push("Summit Station's six limited-window shop paths must link to the sourced optional stock-review checkpoint, retain their listed prices, and distinguish this seller's closure from later item-type routes.");
+  errors.push("Summit Station's 20 limited-window shop paths must link to the sourced optional stock-review checkpoint, retain their listed prices, and distinguish this seller's closure from later item-type routes.");
 }
 const daliRubberHelmDisc1Path = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.village-of-dali.rubber-helm-shop");
 const daliRubberHelmDisc2Path = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.journey-to-treno.rubber-helm-dali-return-shop");
