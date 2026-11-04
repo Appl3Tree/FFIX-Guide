@@ -16,3 +16,12 @@ export const necronPreparationGuidance: ChapterPreparationGuidance = {
   confidence: "partial",
   sourceIds: ["gamefaqs-necron-walkthrough-9496", "gamefaqs-the-final-battle-71891", "jegged-kuja-necron-final-showdown", "rpgclassics-memoria"],
 };
+
+export const soulcagePreparationGuidance: ChapterPreparationGuidance = {
+  levelRationale: "GameFAQs and Kamigame flag active party members at levels divisible by five because Soulcage opens with LV5 Death. GameFAQs suggests a level adjustment when more than one active character has such a level; Kamigame also advises checking levels beforehand. Neither provides a general party target. Level 26 is Soulcage's enemy stat in the reviewed tables.",
+  difficultyAssessment: "GameFAQs says the fight can range from very easy to very difficult depending on strategy; the older Blackestmage boss guide calls it Tough. These are subjective route impressions shaped by the player's preparation and approach.",
+  optionalGrinding: "For standard play, GameFAQs' PlayStation route suggests extra encounters if more than one active character has a level divisible by five; Raise/Life or Phoenix Down provides another way to recover after LV5 Death. No fixed level, upper target, or grind count is published. The Excalibur II Perfect Game route calls for one specified Dracozombie battle before the platform and runs from other random encounters; keep that route's encounter and EXP budget.",
+  setupAdvice: "After the elevator sequence, take the Elixir and Brigandine chests before using the far-left trigger. Check the active party for levels divisible by five and prepare recovery for LV5 Death. Equip Body Temp where learned to prevent Mustard Bomb's Heat; a heated character is KO'd if they act. Zidane can attempt Oak Staff, Magician Cloak, and Brigandine before using Life. Avoid Fire attacks and party Reflect, which can reflect Fira back into the Fire Blades counter; Ice damage returns Soulcage to its normal phase. Sleep, Slow, and Darkness can reduce pressure while Zidane steals.",
+  confidence: "disputed",
+  sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-iifa-tree-71891", "jegged-iifa-tree", "elitegrindlab-iifa-tree", "gamefaqs-boss-guide-31490", "kamigame-soulcage", "gamefaqs-perfect-game-41181"],
+};

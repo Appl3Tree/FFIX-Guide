@@ -10260,17 +10260,27 @@ if (
 }
 const soulcagePreparation = firstIifaTreeSoulcage?.preparationGuidance;
 const soulcagePrepSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.iifa-tree")?.sections.find((section) => section.id === "iifa-tree-elevator-bottom");
+const soulcageChapterPreparation = soulcagePrepSection?.preparationGuidance;
 const soulcagePrepStep = soulcagePrepSection?.steps.find((step) => step.id === "iifa-tree-boss-preparation");
-if (!soulcagePreparation || soulcagePreparation.suggestedLevelRange !== undefined ||
+if (!soulcagePreparation || !soulcageChapterPreparation || soulcageChapterPreparation !== soulcagePreparation ||
+  soulcagePreparation.suggestedLevelRange !== undefined ||
   !soulcagePreparation.levelRationale.includes("Level 26") ||
-  !soulcagePreparation.levelRationale.includes("rather than a party recommendation") ||
+  !soulcagePreparation.levelRationale.includes("general party target") ||
   !soulcagePreparation.levelRationale.includes("divisible by five") ||
+  !soulcagePreparation.difficultyAssessment?.includes("strategy") ||
+  !soulcagePreparation.difficultyAssessment.includes("Tough") ||
+  !soulcagePreparation.optionalGrinding.includes("Dracozombie") ||
+  !soulcagePreparation.setupAdvice.includes("Body Temp") ||
+  !soulcagePreparation.setupAdvice.includes("Reflect") ||
+  soulcagePreparation.confidence !== "disputed" ||
   !soulcagePreparation.sourceIds.includes("kamigame-soulcage") ||
   !soulcagePreparation.sourceIds.includes("gamefaqs-boss-guide-31490") ||
+  !soulcagePreparation.sourceIds.includes("gamefaqs-perfect-game-41181") ||
   !soulcagePrepSection?.sourceIds.includes("kamigame-soulcage") ||
-  !soulcagePrepStep?.detail?.includes("opens with LV5 Death") ||
-  !soulcagePrepStep.detail.includes("EXP-free route")) {
-  errors.push("Soulcage preparation must separate its Level 26 enemy stat from party guidance, preserve the LV5 Death threshold, and keep the EXP-free route distinct.");
+  !soulcagePrepSection.sourceIds.includes("gamefaqs-perfect-game-41181") ||
+  !soulcagePrepStep?.detail?.includes("divisible by five") ||
+  !soulcagePrepStep.detail.includes("separate Excalibur II encounter budget")) {
+  errors.push("Soulcage preparation must share the source-linked chapter panel and bestiary record, preserve the LV5 Death threshold, distinguish enemy stats from party advice, and retain the separate Excalibur II encounter budget.");
 }
 const firstIifaTreeSoulcageLootExpectations = [
   { id: "item-path.disc-2.iifa-tree.soulcage-oak-staff-steal", itemId: "game-item.oak-staff", method: "steal", slot: "common", objectiveId: "disc-2.iifa-tree.soulcage-steals", markers: ["Common slot", "each attempt can fail"] },
