@@ -6358,6 +6358,29 @@ if (
 ) {
   errors.push("Rapla's Glass Armlet seller ranges must be linked to both Disc III candidates and preserve table-omission and live-menu caveats.");
 }
+const ffuniverseGlassArmletSource = sources.find((source) => source.id === "ffuniverse-ff9-guide");
+if (
+  !ffuniverseGlassArmletSource?.notes.includes("For Glass Armlet, its first-visit and post-Brahne Disc II Lindblum tables and Disc II Treno table list it for 250 Gil") ||
+  !ffuniverseGlassArmletSource.notes.includes("its detailed Disc III post-Alexandria Lindblum and card-tournament Treno weapon-shop tables omit it") ||
+  !ffuniverseGlassArmletSource.notes.includes("does not say its lists are exhaustive or identify a precise platform/build") ||
+  !gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("ffuniverse-ff9-guide") ||
+  glassArmletDisc3TrenoCandidate?.availability !== "window-unverified" ||
+  glassArmletDisc3LindblumCandidate?.availability !== "window-unverified" ||
+  !glassArmletDisc3TrenoCandidate?.sourceIds.includes("ffuniverse-ff9-guide") ||
+  !glassArmletDisc3LindblumCandidate?.sourceIds.includes("ffuniverse-ff9-guide") ||
+  !glassArmletDisc3TrenoCandidate?.conditions.includes("FFUniverse’s Swedish guide lists the 250-Gil item in its Disc II Treno table but omits it from the detailed Disc III card-tournament Treno table") ||
+  !glassArmletDisc3LindblumCandidate?.conditions.includes("FFUniverse’s Swedish guide lists the item in its first-visit and post-Brahne Disc II Lindblum tables, but omits it from the detailed Disc III post-Alexandria Lindblum table") ||
+  !glassArmletDisc3TrenoStockObjective?.sourceIds.includes("ffuniverse-ff9-guide") ||
+  !glassArmletDisc3LindblumStockObjective?.sourceIds.includes("ffuniverse-ff9-guide") ||
+  !glassArmletDisc3TrenoSection?.sourceIds.includes("ffuniverse-ff9-guide") ||
+  !glassArmletDisc3LindblumSection?.sourceIds.includes("ffuniverse-ff9-guide") ||
+  !glassArmletDisc3TrenoStockStep?.detail?.includes("FFUniverse's Swedish guide lists the 250-Gil item in its Disc II Treno table but omits it from its detailed Disc III card-tournament table") ||
+  !glassArmletDisc3LindblumStockStep?.detail?.includes("FFUniverse lists Glass Armlet in its first-visit and post-Brahne Disc II Lindblum tables, but omits it from its detailed Disc III post-Alexandria table") ||
+  !glassArmletDisc3TrenoStockStep?.detail?.includes("that omission is counterevidence only, not proof of absent live stock") ||
+  !glassArmletDisc3LindblumStockStep?.detail?.includes("this is table counterevidence, not a live-menu result")
+) {
+  errors.push("FFUniverse's Glass Armlet Disc II rows and Disc III table omissions must be linked as scoped counterevidence while both later seller candidates remain window-unverified.");
+}
 const linenCuirassDisc2Candidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.linen-cuirass-disc-ii-candidate");
 const linenCuirassRecoveryObjective = objectivesById.get("disc-2.return-to-lindblum.cleyra-recovery-shops");
 const linenCuirassRecoverySection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.return-to-lindblum")?.sections.find((section) => section.id === "return-lindblum-business-district");
