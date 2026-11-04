@@ -578,7 +578,7 @@ export const sources = [
     title: "The Aftermath — Disc III walkthrough",
     publisher: "GameFAQs",
     url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/the-aftermath",
-    accessed: "2026-10-24",
+    accessed: "2026-11-04",
     notes: "Original PlayStation Disc III route for the eight Lindblum ATE slots, castle/city pickups, and three key-item potions for Regent Cid. It lists the guest-room Elixir and Egoist's Armlet, Dragon's Gate Remedy, Serpent's Gate Chimera Armlet, refreshed Card Freak Gon Elixir/Remedy chests, Sagittarius, Alice's Beautiful Potion, Lapis Lazuli, Michael's Strange Potion, Cinna's Unusual Potion, and Ore if the earlier studio copy was missed. Other reviewed Disc III routes omit that Ore recovery, so keep it conditional and GameFAQs-only pending direct-game verification. It directs the player to reduce Gil below 50 before the potion handoff, watch No Free Lunch, visit the Town Square before the harbor, then board the Blue Narciss for Give Me My Money. It does not document the later Disc IV return from Lindblum to the Invincible. The renewed Tantalus Gil chests stay closed until that ATE has triggered.",
   },
   {
@@ -586,7 +586,7 @@ export const sources = [
     title: "Return to Lindblum Castle — Disc III walkthrough",
     publisher: "Jegged",
     url: "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-3/29-Lindblum.html",
-    accessed: "2026-10-24",
+    accessed: "2026-11-04",
     notes: "Independent Disc III route for the guest-room Elixir/Egoist's Armlet chests, trolley Remedy/Chimera Armlet, Mognet, Sagittarius, refilled Card Freak Gon Elixir/Remedy chests, Beautiful/Strange/Unusual Potions, and Lapis Lazuli. It omits GameFAQs' possible missed-Ore recovery. It places The Rally on entering the Theater District after the Burmecia rescue, No Free Lunch after the potion handoff and exit from Cid's room, and Give Me My Money on boarding after the pickle-seller scene with fewer than 50 Gil. It does not document the later Disc IV return from Lindblum to the Invincible.",
   },
   {
@@ -1610,7 +1610,7 @@ export const sources = [
     title: "Village of Dali walkthrough — bover_87",
     publisher: "GameFAQs",
     url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/village-of-dali",
-    accessed: "2026-10-24",
+    accessed: "2026-11-04",
     notes: "First-visit route, six Dali ATEs, Mognet, windmill, underground route, Black Waltz 2 data, and pre-departure Ice Cavern check; opening the rear door enables repeatable Ghost/Vice encounters while the factory is open, and its Dali roster omits Skeleton. Its weapon-shop list confirms Broadsword for 330 Gil. Its Observatory Mountain route says to check for the Hi-Potion during the later Steiner segment, describing it as a chest partly obscured by a foreground barrel; Jegged and Gamer Guides instead call it a hidden pickup behind the entrance cart, so the exact presentation remains unresolved. Its Dali pickup list omits the Eye Drops recorded by other sources. Its Black Waltz 2 table lists Steepled Hat as Common and Leather Plate as Uncommon, and Ether in the Always, Common, Uncommon, and Rare drop slots; some route summaries report only one Ether, so the catalog separates the guaranteed drop from three chance-based slots. Black Waltz 2 is filed under Observatory Mountain although the encounter field is disputed.",
   },
   {
@@ -1626,7 +1626,7 @@ export const sources = [
     title: "Final Fantasy IX Walkthrough: The Village of Dali",
     publisher: "Jegged",
     url: "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-1/06-The-Village-of-Dali.html",
-    accessed: "2026-10-23",
+    accessed: "2026-11-04",
     notes: "Independent first-visit route for Dali ATEs, fortune achievement, pickups, factory route, optional encounters, and Black Waltz 2; it lists Ghost, Skeleton, and Vice underground, making Skeleton a source-disputed route opportunity. Its Black Waltz 2 table lists Steepled Hat as Common at 70% and Leather Plate as Uncommon at 23%, specifying these as odds per connected steal attempt. It does not describe a later return from Dali to Ice Cavern. Its boss reward summary lists one Ether, while GameFAQs and enemy tables list one guaranteed and three chance-based Ether slots. Confirms the 330-Gil Broadsword shop source. Its ATE checklist names five scenes while its walkthrough also mentions a sixth; the guide follows the six-scene list cross-checked with GameFAQs and Gamer Guides.",
   },
   {
@@ -3610,7 +3610,7 @@ export const sources = [
     title: "Lost Continent — Disc III walkthrough",
     publisher: "GameFAQs",
     url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/lost-continent",
-    accessed: "2026-10-25",
+    accessed: "2026-11-04",
     notes: "Original PlayStation route from the return to the Lost Continent through Esto Gaza, Mount Gulug, Meltigemini, and the Lindblum return. After the Desert Palace escape, it lists optional sidequests and errands before the next destination, Esto Gaza, corroborating that world-map travel resumes at this point. Includes the Feather Circle, shop stock, Mognet handoffs, treasures, fixed Red Dragon encounters, Blue Magic, and forced ATEs. For Mount Gulug, it says Grenade and Vepal (Red) appear throughout the dungeon; Vepal's five item-bearing slots now link to the common-pool summary without inferred formations or rates. Its Meltigemini table guarantees one Vaccine and lists additional Vaccine drop slots; the companion enemy list defines which additional slots can succeed. Its 9,963-Gil route typo conflicts with its own item table and independent lists at 9,693 Gil.",
   },
   {

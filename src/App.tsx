@@ -1207,7 +1207,7 @@ function AteTracker({ profile, onToggle, onOpenChapter }: {
                         <legend>Vivi's mutually exclusive Treno outcome · choose one</legend>
                         {choices.map((choice) => <label className="ate-event-row" key={choice.objectiveId}>
                           <input type="radio" name={choice.exclusiveGroupId} checked={profile.marks[choice.objectiveId]?.complete === true} onChange={() => onToggle(choice.objectiveId)} />
-                          <span className="ate-event-copy"><strong>{choice.title}</strong><small>{choice.location} · {choice.trigger}</small></span><span className="ate-event-status">{profile.marks[choice.objectiveId]?.complete ? "Viewed" : "Alternate"}</span>
+                          <span className="ate-event-copy"><strong>{choice.title}</strong><small>{choice.location} · {choice.trigger}</small>{choice.triggerMode !== "unverified" && <small className="ate-trigger-mode">{choice.triggerMode === "automatic" ? "Plays automatically when triggered" : "Select the ATE prompt to view"}</small>}</span><span className="ate-event-status">{profile.marks[choice.objectiveId]?.complete ? "Viewed" : "Alternate"}</span>
                         </label>)}
                       </fieldset>;
                     }
@@ -1216,7 +1216,7 @@ function AteTracker({ profile, onToggle, onOpenChapter }: {
                     const allPrerequisites = applicableAteObjectiveDependencies.filter((dependency) => dependency.dependentObjectiveId === event.objectiveId);
                     return <label className={`ate-event-row ${done ? "is-complete" : ""}`} key={event.objectiveId}>
                       <input type="checkbox" checked={done} onChange={() => onToggle(event.objectiveId)} />
-                      <span className="ate-event-copy"><strong>{event.title}</strong><small>{event.location} · {event.trigger}</small>{allPrerequisites.length > 0 && <small className="ate-prerequisite-note"><strong>Prerequisites {prerequisites.length > 0 ? "not all marked" : "marked"}:</strong> {allPrerequisites.map((dependency) => {
+                      <span className="ate-event-copy"><strong>{event.title}</strong><small>{event.location} · {event.trigger}</small>{event.triggerMode !== "unverified" && <small className="ate-trigger-mode">{event.triggerMode === "automatic" ? "Plays automatically when triggered" : "Select the ATE prompt to view"}</small>}{allPrerequisites.length > 0 && <small className="ate-prerequisite-note"><strong>Prerequisites {prerequisites.length > 0 ? "not all marked" : "marked"}:</strong> {allPrerequisites.map((dependency) => {
                         const title = activeTimeEvents.find((candidate) => candidate.objectiveId === dependency.prerequisiteObjectiveId)?.title
                           ?? objectives.find((objective) => objective.id === dependency.prerequisiteObjectiveId)?.title
                           ?? dependency.prerequisiteObjectiveId;
@@ -1234,7 +1234,7 @@ function AteTracker({ profile, onToggle, onOpenChapter }: {
       })}
       {visibleEvents.length === 0 && <div className="empty-state">No ATE records match this profile's selected categories and search.</div>}
     </div>
-    <div className="source-footnote"><span>Source status</span><span>Scene names and route anchors use a chronological community checklist, cross-checked against Movie Critic achievement/trophy guides.</span><small>Some screen-order and version-specific triggers remain partial and are flagged beside their scene.</small><div className="ate-source-links">{ateSourceRecords.map((source) => <a href={source.url} target="_blank" rel="noreferrer" key={source.id}>{source.publisher}: {source.title} <ExternalLink size={11} aria-hidden="true" /></a>)}</div></div>
+    <div className="source-footnote"><span>Source status</span><span>Scene names and route anchors use a chronological community checklist, cross-checked against Movie Critic achievement/trophy guides.</span><small>Automatic playback is labeled where route sources establish it; an unlabeled trigger mode remains unverified. Some screen-order and version-specific triggers also remain partial.</small><div className="ate-source-links">{ateSourceRecords.map((source) => <a href={source.url} target="_blank" rel="noreferrer" key={source.id}>{source.publisher}: {source.title} <ExternalLink size={11} aria-hidden="true" /></a>)}</div></div>
   </>;
 }
 

@@ -325,6 +325,7 @@ h1, h2, p { margin-top: 0; }
 .ate-event-copy small { color: #6a706a; font-size: 8px; line-height: 1.5; }
 .ate-event-copy .ate-event-note { color: #826d4c; }
 .ate-event-copy .ate-prerequisite-note { color: #62756a; }
+.ate-event-copy .ate-trigger-mode { color: #62756a; font: 8px var(--mono); }
 .ate-prerequisite-note strong { font-weight: 600; }
 .ate-event-row.is-complete .ate-event-copy strong { color: #73857a; }
 .ate-event-status, .ate-event-kind { margin-top: 2px; color: #6a706a; font: 8px var(--mono); white-space: nowrap; }

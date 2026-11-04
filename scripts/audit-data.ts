@@ -911,10 +911,36 @@ for (const encounter of enemyEncounters) {
 }
 
 if (activeTimeEvents.length !== 83) errors.push(`ATE index has ${activeTimeEvents.length} events; expected 83.`);
+const validAteTriggerModes = new Set(["automatic", "player-selected", "unverified"]);
+if (activeTimeEvents.some((event) => !validAteTriggerModes.has(event.triggerMode))) {
+  errors.push("Every ATE must have a recognized automatic, player-selected, or unverified trigger mode.");
+}
 if (movieCriticEligibleEvents.length !== 80) errors.push(`Movie Critic candidate list has ${movieCriticEligibleEvents.length} eligible ATE choices; expected 80.`);
 if (activeTimeEvents.filter((event) => !event.countsTowardMovieCritic).length !== 3) errors.push("The three Mogster tutorials must remain outside Movie Critic progress.");
 if (activeTimeEvents.filter((event) => event.exclusiveGroupId === movieCriticExclusiveGroupId).length !== 2) errors.push("Movie Critic must have exactly two mutually exclusive Treno branch events.");
 if (movieCriticEligibleEvents.length - 1 !== movieCriticTarget) errors.push("Movie Critic target must equal eligible choices minus the single mutually exclusive branch.");
+const confirmedAutomaticAteChecks = [
+  { objectiveId: "ate.dali-queen-brahnes-steiner", sourceIds: ["gamefaqs-dali-71891", "jegged-dali", "gamerguides-dali"] },
+  { objectiveId: "ate.lindblum-self-reproach", sourceIds: ["gamefaqs-the-aftermath-71891", "jegged-the-aftermath", "gamerguides-the-aftermath"] },
+  { objectiveId: "ate.lindblum-deep-anger", sourceIds: ["gamefaqs-the-aftermath-71891", "jegged-the-aftermath", "gamerguides-the-aftermath"] },
+  { objectiveId: "ate.lindblum-the-rally", sourceIds: ["gamefaqs-the-aftermath-71891", "jegged-the-aftermath", "gamerguides-the-aftermath"] },
+  { objectiveId: "ate.lindblum-give-me-my-money", sourceIds: ["gamefaqs-the-aftermath-71891", "jegged-the-aftermath", "gamerguides-the-aftermath"] },
+  { objectiveId: "ate.lindblum-team", sourceIds: ["gamefaqs-lost-continent-71891"] },
+  { objectiveId: "ate.lindblum-recovery", sourceIds: ["gamefaqs-lost-continent-71891"] },
+];
+for (const expected of confirmedAutomaticAteChecks) {
+  const event = activeTimeEvents.find((candidate) => candidate.objectiveId === expected.objectiveId);
+  if (event?.triggerMode !== "automatic" || expected.sourceIds.some((sourceId) => !event.sourceIds.includes(sourceId) || !sourceIds.has(sourceId))) {
+    errors.push(`ATE ${expected.objectiveId} must have a source-backed automatic trigger mode.`);
+  }
+}
+if (activeTimeEvents.filter((event) => event.triggerMode === "automatic").length !== confirmedAutomaticAteChecks.length) {
+  errors.push("Only the seven source-confirmed automatic ATEs may be marked automatic until more events are verified.");
+}
+const trenoUnexpectedVisitorEvent = activeTimeEvents.find((event) => event.objectiveId === "ate.treno-unexpected-visitor");
+if (trenoUnexpectedVisitorEvent?.triggerMode !== "unverified" || !trenoUnexpectedVisitorEvent.note?.includes("automatically on approaching the Auction House") || !trenoUnexpectedVisitorEvent.note?.includes("no accessed guide identifies that source")) {
+  errors.push("Unexpected Visitor's conflicting automatic-start reports must remain unverified instead of being generalized as its trigger mode.");
+}
 const daliDaggerTriesHarderEvent = activeTimeEvents.find((event) => event.objectiveId === "ate.dali-dagger-tries-harder");
 const daliAteWarning = missables.find((missable) => missable.id === "missable.disc-1.village-of-dali.ates");
 const daliAteRouteStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-1.village-of-dali")
