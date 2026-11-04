@@ -12414,6 +12414,68 @@ if (
 ) {
   errors.push("Treno's Disc II shop catalog must cover the Disc II-only entries and persistent stock with the cited later table comparison, source-specific cutoff objective, and correct Linen Cuirass purchase price.");
 }
+const trenoDisc2ItemShopRows: [string, string, string, number][] = [
+  ["item-path.disc-2.treno.potion-item-shop", "game-item.potion", "Potion", 50],
+  ["item-path.disc-2.treno.phoenix-down-item-shop", "game-item.phoenix-down", "Phoenix Down", 150],
+  ["item-path.disc-2.treno.echo-screen-item-shop", "game-item.echo-screen", "Echo Screen", 50],
+  ["item-path.disc-2.treno.soft-item-shop", "game-item.soft", "Soft", 100],
+  ["item-path.disc-2.treno.antidote-item-shop", "game-item.antidote", "Antidote", 50],
+  ["item-path.disc-2.treno.eye-drops-item-shop", "game-item.eye-drops", "Eye Drops", 50],
+  ["item-path.disc-2.treno.tent-item-shop", "game-item.tent", "Tent", 800],
+];
+const trenoLaterItemShopRows: [string, string, string, number][] = [
+  ["item-path.disc-3.card-tournament.treno-item-shop.potion", "game-item.potion", "Potion", 50],
+  ["item-path.disc-3.card-tournament.treno-item-shop.hi-potion", "game-item.hi-potion", "Hi-Potion", 200],
+  ["item-path.disc-3.card-tournament.treno-item-shop.phoenix-down", "game-item.phoenix-down", "Phoenix Down", 150],
+  ["item-path.disc-3.card-tournament.treno-item-shop.echo-screen", "game-item.echo-screen", "Echo Screen", 50],
+  ["item-path.disc-3.card-tournament.treno-item-shop.soft", "game-item.soft", "Soft", 100],
+  ["item-path.disc-3.card-tournament.treno-item-shop.antidote", "game-item.antidote", "Antidote", 50],
+  ["item-path.disc-3.card-tournament.treno-item-shop.eye-drops", "game-item.eye-drops", "Eye Drops", 50],
+  ["item-path.disc-3.card-tournament.treno-item-shop.remedy", "game-item.remedy", "Remedy", 300],
+  ["item-path.disc-3.card-tournament.treno-item-shop.annoyntment", "game-item.annoyntment", "Annoyntment", 150],
+  ["item-path.disc-3.card-tournament.treno-item-shop.tent", "game-item.tent", "Tent", 800],
+];
+const trenoItemShopSources = ["gamefaqs-shops-71891", "rpgclassics-shops"];
+const trenoDisc2ItemShopObjective = objectivesById.get("disc-2.treno.item-shop-stock");
+const trenoLaterItemShopObjective = objectivesById.get("disc-3.card-tournament.treno-item-shop-stock");
+const trenoDisc2ItemShopStep = walkthroughChapters
+  .find((chapter) => chapter.areaId === "disc-2.treno")
+  ?.sections.flatMap((section) => section.steps)
+  .find((step) => step.id === "treno-item-shop-supplies");
+const trenoLaterItemShopStep = walkthroughChapters
+  .find((chapter) => chapter.areaId === "disc-3.card-tournament")
+  ?.sections.flatMap((section) => section.steps)
+  .find((step) => step.id === "card-tournament-treno-item-shop-stock");
+const trenoItemShopRowsAreComplete = (
+  rows: [string, string, string, number][],
+  chapterId: string,
+  shopId: string,
+  objectiveId: string,
+) => rows.some(([pathId, itemId, , price]) => {
+  const path = itemAcquisitionPaths.find((candidate) => candidate.id === pathId);
+  const item = gameItems.find((candidate) => candidate.id === itemId);
+  return !path || !item || path.itemId !== itemId || path.chapterId !== chapterId || path.method !== "shop" ||
+    path.availability !== "repeatable" || path.shopId !== shopId || path.cost?.amount !== price ||
+    !path.walkthroughObjectiveIds?.includes(objectiveId) ||
+    !trenoItemShopSources.every((sourceId) => path.sourceIds.includes(sourceId) && item.sourceIds.includes(sourceId)) ||
+    !path.conditions?.includes("GameFAQs Shops and RPGClassics");
+});
+if (
+  trenoItemShopRowsAreComplete(trenoDisc2ItemShopRows, "disc-2.treno", "treno.item-shop", "disc-2.treno.item-shop-stock") ||
+  trenoItemShopRowsAreComplete(trenoLaterItemShopRows, "disc-3.card-tournament", "treno.item-shop.disc-3-4", "disc-3.card-tournament.treno-item-shop-stock") ||
+  trenoDisc2ItemShopRows.length !== 7 || trenoLaterItemShopRows.length !== 10 ||
+  !trenoDisc2ItemShopObjective || trenoDisc2ItemShopObjective.category !== "collection" ||
+  !trenoItemShopSources.every((sourceId) => trenoDisc2ItemShopObjective.sourceIds.includes(sourceId)) ||
+  !trenoLaterItemShopObjective || trenoLaterItemShopObjective.category !== "collection" ||
+  !trenoItemShopSources.every((sourceId) => trenoLaterItemShopObjective.sourceIds.includes(sourceId)) ||
+  !trenoDisc2ItemShopStep?.objectiveIds.includes("disc-2.treno.item-shop-stock") ||
+  !trenoDisc2ItemShopRows.every(([, , name, price]) => trenoDisc2ItemShopStep.text.includes(`${name} (${price}`)) ||
+  !trenoLaterItemShopStep?.objectiveIds.includes("disc-3.card-tournament.treno-item-shop-stock") ||
+  !trenoLaterItemShopRows.every(([, , name, price]) => trenoLaterItemShopStep.text.includes(`${name} (${price}`)) ||
+  !trenoLaterItemShopStep.detail?.includes("adds Hi-Potion, Remedy, and Annoyntment")
+) {
+  errors.push("Treno's Disc II and later Item Shop tables must map all seven and ten repeatable supply rows, prices, sources, objectives, and walkthrough checks.");
+}
 const moonstoneId = "game-item.moonstone";
 const rubyId = "game-item.ruby";
 const rubyPaths = itemAcquisitionPaths.filter((path) => path.itemId === rubyId);

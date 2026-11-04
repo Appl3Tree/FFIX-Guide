@@ -1747,9 +1747,16 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "treno-gemini-and-slums",
             kind: "pickup",
-            text: "Return to the entrance and throw 10 Gil into the left fountain 13 times to receive Gemini. Go east into the slums, descend the ladder, and open the two chests by the Item Shop for a Yeti Card and 1 Gil. Search behind the shop stall for Taurus, then check the shop for supplies if needed.",
+            text: "Return to the entrance and throw 10 Gil into the left fountain 13 times to receive Gemini. Go east into the slums, descend the ladder, and open the two chests by the Item Shop for a Yeti Card and 1 Gil. Search behind the shop stall for Taurus.",
             detail: "The fountain costs 130 Gil total. Gemini and Taurus join any earlier Aries and Cancer coins; take the current collection to Queen Stella for her next reward. The one-Gil chest and card remain available in this visit's route, but no permanent-loss claim is attached to these pickups.",
             objectiveIds: ["disc-2.treno.first-visit-pickups"],
+          },
+          {
+            id: "treno-item-shop-supplies",
+            kind: "optional",
+            text: "If you need supplies, check the Disc II Item Shop stock: Potion (50 Gil), Phoenix Down (150), Echo Screen (50), Soft (100), Antidote (50), Eye Drops (50), and Tent (800).",
+            detail: "GameFAQs Shops and RPGClassics list the same seven products and prices for Treno's Disc II slums counter. These are repeatable purchases, not a cutoff: Treno's later item-shop table carries the same supplies and adds Hi-Potion, Remedy, and Annoyntment. Published tables do not verify the live menu or newer-release stock, so check the displayed inventory and price.",
+            objectiveIds: ["disc-2.treno.item-shop-stock"],
           },
           {
             id: "treno-mogrich-letter",
@@ -3984,6 +3991,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         summary: "Return to Treno and complete the optional errands before entering the third match.",
         sourceIds: ["gamefaqs-card-tournament-71891", "jegged-treno-tournament", "elitegrindlab-treno-tournament", "rpgclassics-treno-tournament", "flactem-disc-3-treno", "cour89-mognet-letters", "playonline-guide-fr-fhiprace", "gamefaqs-hippaul-racing-10181", "gamefaqs-moogle-faq-23306", "gamefaqs-treno-auction-71891", "gamefaqs-shops-71891", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-equipment-33383", "gamefaqs-walkthrough-9801", "jegged-arm-gear", "rpgclassics-shops", "ffwiki-shops", "ffwiki-armor", "gameclue-armlets", "ffdq-glass-armlet", "drslice-treno-disc3-armory", "neoseeker-treno-shops", "cour89-treno-shops", "jegged-stellazzio", "mrbittuot-glass-armlet", "papastew-ff9-armor", "kamigame-glass-armlet", "rapla-ff9-armor", "gorillawiki-treno-shops", "ffuniverse-ff9-guide"],
         steps: [
+          {
+            id: "card-tournament-treno-item-shop-stock",
+            kind: "optional",
+            text: "If you need supplies, check Treno's later Item Shop stock: Potion (50 Gil), Hi-Potion (200), Phoenix Down (150), Echo Screen (50), Soft (100), Antidote (50), Eye Drops (50), Remedy (300), Annoyntment (150), and Tent (800).",
+            detail: "GameFAQs Shops and RPGClassics list the same ten products and prices for Treno's later slums counter; this table adds Hi-Potion, Remedy, and Annoyntment to the Disc II list. These are repeatable purchases with no known cutoff. Confirm the displayed stock and price in your release.",
+            objectiveIds: ["disc-3.card-tournament.treno-item-shop-stock"],
+          },
           {
             id: "card-tournament-mogrich-letter",
             kind: "save",

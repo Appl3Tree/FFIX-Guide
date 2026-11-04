@@ -8,6 +8,10 @@ The project records the claim, source, relevant section, version/platform, acces
 
 The implementation remains incomplete. All 44 chapters are partially authored and source-linked through Necron and the ending on Disc IV. The 537-source register and walkthrough do not establish that the game's content has been comprehensively researched.
 
+## Treno Item Shop stock tables (2026-11-03)
+
+[GameFAQs Shops](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops) and [RPGClassics Shops](https://shrines.rpgclassics.com/psx/ffix/shops.shtml) agree on seven Treno Item Shop products and prices for Disc II: Potion (50 Gil), Phoenix Down (150), Echo Screen (50), Soft (100), Antidote (50), Eye Drops (50), and Tent (800). Their later Disc III–IV Treno lists contain those same supplies plus Hi-Potion (200), Remedy (300), and Annoyntment (150), for ten products. The guide records all products as repeatable purchases and gives each stock window its own optional checkpoint. These published PlayStation shop tables do not verify live menus or stock on newer releases.
+
 ## Disc II Summit Station shop crosswalk (2026-11-03)
 
 [GameFAQs Shops](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops) lists 13 equipment products and seven supplies in its Summit Station table and says the shop is available only on the first visit. The guide now models all 20 priced products and links them to the Disc II station-stock objective. Added routes for Mythril Gloves (980 Gil), Barbut (600), Bronze Vest (670), Linen Cuirass (800), Potion (50), Phoenix Down (150), Echo Screen (50), Soft (100), Antidote (50), Eye Drops (50), and Tent (800); the other nine product paths already existed. Corrected the Magus Hat and Rubber Helm station paths from Disc I to Disc II and linked the Silver Gloves, Iron Helm, and Mythril Rod routes to the shared stock review while retaining their optional equipment-target checkpoint. These are published PlayStation shop records; current live-menu availability and release/build behavior remain unverified.
