@@ -6327,6 +6327,42 @@ const jabberwockRepeatableLootPaths: ItemAcquisitionPath[] = [
     sourceIds: repeatableEnemyLootPathSources(jabberwockLootSources, "enemy.jabberwock", "drop", entry.slot, jabberwockLootEncounterIds),
   })),
 ];
+const armstrongLootEncounterIds = enemyRecords.find((enemy) => enemy.id === "enemy.armstrong")?.encounterIds ?? [];
+const armstrongRepeatableLootSlots = [
+  { method: "steal", slot: "common", itemId: "game-item.ore", itemName: "Ore" },
+  { method: "steal", slot: "uncommon", itemId: "game-item.hi-potion", itemName: "Hi-Potion" },
+  { method: "steal", slot: "semi-rare", itemId: "game-item.ether", itemName: "Ether" },
+  { method: "drop", slot: "common", itemId: "game-item.phoenix-down", itemName: "Phoenix Down" },
+  { method: "drop", slot: "uncommon", itemId: "game-item.soft", itemName: "Soft" },
+  { method: "drop", slot: "rare", itemId: "game-item.ether", itemName: "Ether" },
+] as const;
+const armstrongLootSources = [
+  "gamefaqs-enemy-list-71891",
+  "gamefaqs-monster-list-20490",
+  "rpgclassics-bestiary-a-c",
+];
+const armstrongRepeatableLootPaths: ItemAcquisitionPath[] = armstrongRepeatableLootSlots.map((entry) => ({
+  id: `item-path.disc-3.forgotten-continent.armstrong-${entry.itemId.replace("game-item.", "")}-${entry.slot}-${entry.method}`,
+  itemId: entry.itemId,
+  chapterId: "disc-3.forgotten-continent",
+  method: entry.method,
+  quantity: 1,
+  availability: "repeatable" as const,
+  conditions: entry.method === "steal"
+    ? `Before defeating Armstrong, Steal one ${entry.itemName} from its ${entry.slot} slot in a listed Forgotten Continent encounter; each attempt can fail, and no enemy-specific rate is inferred.`
+    : `After a KO victory, Armstrong's ${entry.slot} drop slot can award one ${entry.itemName}; this is conditional, and no enemy-specific drop rate is inferred.`,
+  notes: "GameFAQs' Disc III terrain entries list species membership without formation rates; its Disc IV source gives only a broad Forgotten Continent roster, with no exact tile or formation. Current-release behavior remains unverified.",
+  enemyId: "enemy.armstrong",
+  enemyLootSlot: entry.slot,
+  encounterIds: armstrongLootEncounterIds,
+  sourceIds: repeatableEnemyLootPathSources(
+    armstrongLootSources,
+    "enemy.armstrong",
+    entry.method,
+    entry.slot,
+    armstrongLootEncounterIds,
+  ),
+}));
 
 const daliUndergroundLootSlots = [
   {
@@ -8232,6 +8268,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...adamantoiseRepeatableLootPaths,
   ...catoblepasRepeatableLootPaths,
   ...jabberwockRepeatableLootPaths,
+  ...armstrongRepeatableLootPaths,
   ...daliUndergroundRegularLootPaths,
   ...lindblumKingdomLootPaths,
   ...condePetieFieldLootPaths,

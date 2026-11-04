@@ -8,6 +8,10 @@ The project records the claim, source, relevant section, version/platform, acces
 
 The implementation remains incomplete. All 44 chapters are partially authored and source-linked through Necron and the ending on Disc IV. The 540-source register and walkthrough do not establish that the game's content has been comprehensively researched.
 
+## Armstrong repeatable loot crosswalk (2026-11-04)
+
+The [GameFAQs Enemy List](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/enemy-list) lists Armstrong's Common Ore, Uncommon Hi-Potion, and Semi-Rare Ether steals, plus Common Phoenix Down, Uncommon Soft, and Rare Ether drops; the Always drop and Rare steal slots contain Nothing. The older [GameFAQs Monster List](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/20490) places Armstrong in 24 terrain-specific Disc III pools across six named Forgotten Continent regions. The Enemy List's Disc IV section includes Armstrong in a broad Forgotten Continent roster but gives no exact tile or formation. Added six repeatable paths and the reverse Disc IV encounter link. The source gives slot labels, not Armstrong-specific odds; conditional drop chances, exact formations, and current-release behavior remain unverified.
+
 ## Pandemonium Mover trio repeatable loot crosswalk (2026-11-04)
 
 The [GameFAQs Enemy List](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/enemy-list) describes three Mover variants with separate stats but the same table: Common Opal, Uncommon Vaccine, and Semi-Rare Tent steals; Always Opal, Common Phoenix Down, Uncommon Vaccine, and Rare Ether drops. The [Pandemonium walkthrough](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/portal-to-another-world) lists Mover as a repeatable area enemy. Added seven paths per variant, each linked to its specific enemy record and the shared trio encounter. The sources provide slot labels but no per-variant rates or exact encounter quantities; those remain unspecified.

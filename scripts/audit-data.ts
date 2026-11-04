@@ -6825,6 +6825,21 @@ const cactuarLootEncounterIds = ["encounter.outer-continent.dirt-pool", "encount
 const adamantoiseLootEncounterIds = ["encounter.forgotten-continent.blairsurpass-marsh-pool", "encounter.forgotten-continent.seaways-sunrise-dirt-pool", "encounter.return-to-gaia.mist-continent-world-map", "encounter.return-to-gaia.forgotten-continent-world-map"];
 const catoblepasLootEncounterIds = ["encounter.forgotten-continent.yuanshao-peninsula-dirt-pool", "encounter.forgotten-continent.yuanshao-peninsula-mountain-pool", "encounter.forgotten-continent.hadris-basin-dirt-pool", "encounter.forgotten-continent.blairsurpass-dirt-pool", "encounter.forgotten-continent.blairsurpass-mountain-pool", "encounter.forgotten-continent.pilkiras-island-dirt-pool", "encounter.forgotten-continent.pilkiras-island-mountain-pool", "encounter.forgotten-continent.seaways-dirt-pool", "encounter.forgotten-continent.seaways-sunrise-dirt-pool", "encounter.forgotten-continent.seaways-mountain-pool", "encounter.forgotten-continent.gusty-valley-dirt-pool", "encounter.forgotten-continent.gusty-valley-sunrise-dirt-pool", "encounter.forgotten-continent.gusty-valley-mountain-pool"];
 const jabberwockLootEncounterIds = ["encounter.forgotten-continent.yuanshao-peninsula-dirt-pool", "encounter.forgotten-continent.hadris-basin-dirt-pool", "encounter.forgotten-continent.blairsurpass-dirt-pool", "encounter.forgotten-continent.pilkiras-island-dirt-pool", "encounter.forgotten-continent.seaways-dirt-pool", "encounter.return-to-gaia.forgotten-continent-world-map"];
+const armstrongLootEncounterIds = [
+  "encounter.forgotten-continent.yuanshao-peninsula-dirt-pool", "encounter.forgotten-continent.yuanshao-peninsula-mountain-pool",
+  "encounter.forgotten-continent.yuanshao-peninsula-grass-pool", "encounter.forgotten-continent.yuanshao-peninsula-forest-pool",
+  "encounter.forgotten-continent.hadris-basin-dirt-pool", "encounter.forgotten-continent.hadris-basin-grass-pool",
+  "encounter.forgotten-continent.blairsurpass-dirt-pool", "encounter.forgotten-continent.blairsurpass-mountain-pool",
+  "encounter.forgotten-continent.pilkiras-island-dirt-pool", "encounter.forgotten-continent.pilkiras-island-mountain-pool",
+  "encounter.forgotten-continent.pilkiras-island-forest-pool",
+  "encounter.forgotten-continent.blairsurpass-grass-pool", "encounter.forgotten-continent.blairsurpass-forest-pool",
+  "encounter.forgotten-continent.seaways-dirt-pool", "encounter.forgotten-continent.seaways-sunrise-dirt-pool",
+  "encounter.forgotten-continent.seaways-mountain-pool", "encounter.forgotten-continent.seaways-grass-pool",
+  "encounter.forgotten-continent.seaways-sunrise-grass-pool", "encounter.forgotten-continent.seaways-forest-pool",
+  "encounter.forgotten-continent.gusty-valley-dirt-pool", "encounter.forgotten-continent.gusty-valley-sunrise-dirt-pool",
+  "encounter.forgotten-continent.gusty-valley-mountain-pool", "encounter.forgotten-continent.gusty-valley-grass-pool",
+  "encounter.forgotten-continent.gusty-valley-forest-pool", "encounter.return-to-gaia.forgotten-continent-world-map",
+];
 const forgottenContinentRepeatableLootPaths = [
   { id: "item-path.disc-2.outer-continent.cactuar-phoenix-down-common-steal", itemId: "game-item.phoenix-down", enemyId: "enemy.cactuar", method: "steal", slot: "common", chapterId: "disc-2.outer-continent", encounterIds: cactuarLootEncounterIds },
   { id: "item-path.disc-2.outer-continent.cactuar-tent-uncommon-steal", itemId: "game-item.tent", enemyId: "enemy.cactuar", method: "steal", slot: "uncommon", chapterId: "disc-2.outer-continent", encounterIds: cactuarLootEncounterIds },
@@ -6853,6 +6868,12 @@ const forgottenContinentRepeatableLootPaths = [
   { id: "item-path.disc-3.forgotten-continent.jabberwock-hi-potion-common-drop", itemId: "game-item.hi-potion", enemyId: "enemy.jabberwock", method: "drop", slot: "common", chapterId: "disc-3.forgotten-continent", encounterIds: jabberwockLootEncounterIds },
   { id: "item-path.disc-3.forgotten-continent.jabberwock-phoenix-down-uncommon-drop", itemId: "game-item.phoenix-down", enemyId: "enemy.jabberwock", method: "drop", slot: "uncommon", chapterId: "disc-3.forgotten-continent", encounterIds: jabberwockLootEncounterIds },
   { id: "item-path.disc-3.forgotten-continent.jabberwock-echo-screen-rare-drop", itemId: "game-item.echo-screen", enemyId: "enemy.jabberwock", method: "drop", slot: "rare", chapterId: "disc-3.forgotten-continent", encounterIds: jabberwockLootEncounterIds },
+  { id: "item-path.disc-3.forgotten-continent.armstrong-ore-common-steal", itemId: "game-item.ore", enemyId: "enemy.armstrong", method: "steal", slot: "common", chapterId: "disc-3.forgotten-continent", encounterIds: armstrongLootEncounterIds },
+  { id: "item-path.disc-3.forgotten-continent.armstrong-hi-potion-uncommon-steal", itemId: "game-item.hi-potion", enemyId: "enemy.armstrong", method: "steal", slot: "uncommon", chapterId: "disc-3.forgotten-continent", encounterIds: armstrongLootEncounterIds },
+  { id: "item-path.disc-3.forgotten-continent.armstrong-ether-semi-rare-steal", itemId: "game-item.ether", enemyId: "enemy.armstrong", method: "steal", slot: "semi-rare", chapterId: "disc-3.forgotten-continent", encounterIds: armstrongLootEncounterIds },
+  { id: "item-path.disc-3.forgotten-continent.armstrong-phoenix-down-common-drop", itemId: "game-item.phoenix-down", enemyId: "enemy.armstrong", method: "drop", slot: "common", chapterId: "disc-3.forgotten-continent", encounterIds: armstrongLootEncounterIds },
+  { id: "item-path.disc-3.forgotten-continent.armstrong-soft-uncommon-drop", itemId: "game-item.soft", enemyId: "enemy.armstrong", method: "drop", slot: "uncommon", chapterId: "disc-3.forgotten-continent", encounterIds: armstrongLootEncounterIds },
+  { id: "item-path.disc-3.forgotten-continent.armstrong-ether-rare-drop", itemId: "game-item.ether", enemyId: "enemy.armstrong", method: "drop", slot: "rare", chapterId: "disc-3.forgotten-continent", encounterIds: armstrongLootEncounterIds },
 ] as const;
 for (const expected of forgottenContinentRepeatableLootPaths) {
   const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);

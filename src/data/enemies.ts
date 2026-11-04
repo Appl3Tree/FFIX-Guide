@@ -7468,6 +7468,7 @@ const forgottenContinentEnemyRecords: EnemyRecord[] = [
       "encounter.forgotten-continent.gusty-valley-dirt-pool", "encounter.forgotten-continent.gusty-valley-sunrise-dirt-pool",
       "encounter.forgotten-continent.gusty-valley-mountain-pool", "encounter.forgotten-continent.gusty-valley-grass-pool",
       "encounter.forgotten-continent.gusty-valley-forest-pool",
+      "encounter.return-to-gaia.forgotten-continent-world-map",
     ],
     stats: crossCheckedStats([["level", 33], ["HP", 4204], ["MP", 1165], ["EXP", 7150], ["AP", 2], ["Gil", 1456]], [enemyListSourceId, "gamefaqs-monster-list-20490"]),
     steals: [
@@ -7493,7 +7494,7 @@ const forgottenContinentEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Matra Magic", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [forgottenContinentBlueMagicRecoveryObjectiveId] }],
     strategies: [{ title: "Silence its main attacks", detail: "Silence removes most of Armstrong's arsenal. Cannon can halve a character's maximum HP, and Quina can learn Matra Magic with Eat if the skill is still missing.", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"] }],
     routeObjectiveIds: [forgottenContinentBlueMagicRecoveryObjectiveId],
-    notes: ["The older GameFAQs Monster List places Armstrong in terrain pools across Yuanshao Peninsula, Hadris Basin, Blairsurpass Plains, Pilkiras Island, Seaways Canyon, and Gusty Valley. The shorter GameFAQs and Jegged area summaries do not describe this full terrain distribution."],
+    notes: ["The older GameFAQs Monster List places Armstrong in terrain pools across Yuanshao Peninsula, Hadris Basin, Blairsurpass Plains, Pilkiras Island, Seaways Canyon, and Gusty Valley. The shorter GameFAQs and Jegged area summaries do not describe this full terrain distribution. The Disc IV Enemy List adds Armstrong to the Forgotten Continent's broad world-map roster but gives no exact tile or formation."],
   }, forgottenContinentChapterId, forgottenContinentEnemySources),
   chapterEnemy({
     id: "enemy.catoblepas",
