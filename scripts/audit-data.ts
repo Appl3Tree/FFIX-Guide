@@ -6981,6 +6981,7 @@ const hecteyesLootEncounterIds = [
   "encounter.return-to-gaia.forgotten-continent-world-map",
 ];
 const vepalGreenLootEncounterIds = ["encounter.return-to-gaia.lost-continent-world-map"];
+const vepalRedLootEncounterIds = ["encounter.mount-gulug.common-pool"];
 const repeatableEnemyLootPaths = [
   { id: "item-path.disc-2.outer-continent.cactuar-phoenix-down-common-steal", itemId: "game-item.phoenix-down", enemyId: "enemy.cactuar", method: "steal", slot: "common", chapterId: "disc-2.outer-continent", encounterIds: cactuarLootEncounterIds },
   { id: "item-path.disc-2.outer-continent.cactuar-tent-uncommon-steal", itemId: "game-item.tent", enemyId: "enemy.cactuar", method: "steal", slot: "uncommon", chapterId: "disc-2.outer-continent", encounterIds: cactuarLootEncounterIds },
@@ -7040,6 +7041,11 @@ const repeatableEnemyLootPaths = [
   { id: "item-path.disc-4.return-to-gaia.vepal-green-ether-rare-steal", itemId: "game-item.ether", enemyId: "enemy.vepal-green", method: "steal", slot: "rare", chapterId: "disc-4.return-to-gaia", encounterIds: vepalGreenLootEncounterIds },
   { id: "item-path.disc-4.return-to-gaia.vepal-green-hi-potion-common-drop", itemId: "game-item.hi-potion", enemyId: "enemy.vepal-green", method: "drop", slot: "common", chapterId: "disc-4.return-to-gaia", encounterIds: vepalGreenLootEncounterIds },
   { id: "item-path.disc-4.return-to-gaia.vepal-green-echo-screen-uncommon-drop", itemId: "game-item.echo-screen", enemyId: "enemy.vepal-green", method: "drop", slot: "uncommon", chapterId: "disc-4.return-to-gaia", encounterIds: vepalGreenLootEncounterIds },
+  { id: "item-path.disc-3.lost-continent.vepal-red-hi-potion-steal", itemId: "game-item.hi-potion", enemyId: "enemy.vepal-red", method: "steal", slot: "common", chapterId: "disc-3.lost-continent", encounterIds: vepalRedLootEncounterIds },
+  { id: "item-path.disc-3.lost-continent.vepal-red-phoenix-pinion-steal", itemId: "game-item.phoenix-pinion", enemyId: "enemy.vepal-red", method: "steal", slot: "semi-rare", chapterId: "disc-3.lost-continent", encounterIds: vepalRedLootEncounterIds },
+  { id: "item-path.disc-3.lost-continent.vepal-red-ether-steal", itemId: "game-item.ether", enemyId: "enemy.vepal-red", method: "steal", slot: "rare", chapterId: "disc-3.lost-continent", encounterIds: vepalRedLootEncounterIds },
+  { id: "item-path.disc-3.lost-continent.vepal-red-topaz-drop", itemId: "game-item.topaz", enemyId: "enemy.vepal-red", method: "drop", slot: "common", chapterId: "disc-3.lost-continent", encounterIds: vepalRedLootEncounterIds },
+  { id: "item-path.disc-3.lost-continent.vepal-red-phoenix-down-drop", itemId: "game-item.phoenix-down", enemyId: "enemy.vepal-red", method: "drop", slot: "uncommon", chapterId: "disc-3.lost-continent", encounterIds: vepalRedLootEncounterIds },
 ] as const;
 if (itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.garuda").length !== 7) {
   errors.push("Garuda's repeatable loot crosswalk must include exactly its seven item-bearing steal and drop slots.");
@@ -7055,6 +7061,12 @@ if (hecteyesLootPaths.length !== 6 || hecteyesLootPaths.some((path) => !path.sou
 const vepalGreenLootPaths = itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.vepal-green");
 if (vepalGreenLootPaths.length !== 5 || vepalGreenLootPaths.some((path) => !path.sourceIds.includes("rpgclassics-bestiary-t-z"))) {
   errors.push("Vepal [Green]'s repeatable loot crosswalk must include exactly its five item-bearing slots and RPGClassics provenance.");
+}
+const vepalRedLootPaths = itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.vepal-red");
+if (vepalRedLootPaths.length !== 5 || vepalRedLootPaths.some((path) =>
+  !path.sourceIds.includes("gamefaqs-enemy-list-71891") || !path.notes?.includes("not a fixed formation") ||
+  (path.method === "steal" ? !path.conditions?.includes("Before defeating") : !path.conditions?.includes("normal KO victory")))) {
+  errors.push("Vepal (Red)'s repeatable loot crosswalk must link all five item-bearing slots to the Mount Gulug pool, exact slot data, KO/steal window, and source provenance.");
 }
 for (const expected of repeatableEnemyLootPaths) {
   const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
