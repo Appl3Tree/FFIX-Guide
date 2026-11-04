@@ -3,7 +3,7 @@ import {
   disc3MistContinentFormationSpecs,
   disc4MistContinentFormationSpecs,
 } from "./mist-continent-formations.ts";
-import { battleIifaTreePreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, maskedManPreparationGuidance, necronPreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance } from "./preparationGuidance.ts";
+import { battleIifaTreePreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, crashSiteBakuPreparationGuidance, maskedManPreparationGuidance, necronPreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance } from "./preparationGuidance.ts";
 
 export type EnemyStatField = "level" | "HP" | "MP" | "EXP" | "AP" | "Gil";
 export type EnemyTableSlot = "always" | "common" | "uncommon" | "semi-rare" | "rare";
@@ -5497,14 +5497,7 @@ const evilForestEnemyRecords: EnemyRecord[] = [
       detail: "Zidane fights alone. Attempt the Hi-Potion and Iron Sword steals before ending the battle; the Iron Sword is useful for Steiner after he joins. GameFAQs, RPGClassics, and VGKAMI label the Iron Sword Uncommon; Jegged labels it Rare and reports a 6% chance per connected attempt, versus 70% for the Common Hi-Potion. Keep those source-specific rarity and rate claims separate. Heal with a Potion if Zidane drops below roughly 60 HP.",
       sourceIds: crashSiteBakuSources,
     }],
-    preparationGuidance: {
-      levelRationale: "Level 2 is Baku's enemy stat. The reviewed standard-route sources give no party-level recommendation for this solo Zidane fight; Jegged's later Level 3–4 suggestion is for Plant Brain, not Baku.",
-      difficultyAssessment: "GameFAQs and Jegged describe the duel as straightforward, with weak physical hits and occasional trips or misses. This is a subjective assessment, not a tested level threshold.",
-      optionalGrinding: "No standard source recommends grinding specifically for Baku, and the fixed wreckage sequence offers no field encounters before the fight. Baku awards 0 EXP, AP, and Gil, so victory itself does not advance the party; keep separate low-level and timed-run rules intact.",
-      setupAdvice: "Take the Potion from the chest in Baku's room before starting the duel. If Zidane still has the Mage Masher stolen from the opening fight, equip it before speaking to Baku. Only Zidane fights. Try the Hi-Potion and Iron Sword steals before attacking; the sword is useful for Steiner. Physical attacks average about 25–35 damage, but Baku may trip and lose a turn. Use a Potion before Zidane falls below roughly 60 HP. Fire is listed as a weakness, but the standard solo route has no Fire caster.",
-      confidence: "disputed",
-      sourceIds: crashSiteBakuSources,
-    },
+    preparationGuidance: crashSiteBakuPreparationGuidance,
     routeObjectiveIds: ["disc-1.evil-forest.baku-steals"],
     notes: [
       "GameFAQs, RPGClassics, and VGKAMI list 202 HP. GheddonLN's older FAQ estimates about 160 HP for this later fight; the old value is retained as a disputed claim.",

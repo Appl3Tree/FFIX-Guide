@@ -9,6 +9,15 @@ export const maskedManPreparationGuidance: ChapterPreparationGuidance = {
   sourceIds: ["gamefaqs-alexandria-71891", "gamefaqs-alexandria-79143", "jegged-prima-vista", "rpgclassics-primavista", "gamefaqs-walkthrough-15690"],
 };
 
+export const crashSiteBakuPreparationGuidance: ChapterPreparationGuidance = {
+  levelRationale: "Level 2 is Baku's enemy stat. The reviewed standard-route sources give no party-level recommendation for this solo Zidane fight; Jegged's optional Level 3–4 advice is for the later Plant Brain battle, not Baku.",
+  difficultyAssessment: "GameFAQs and Jegged describe the duel as straightforward, with weak physical hits and occasional trips or misses. This is a subjective assessment, not a tested level threshold.",
+  optionalGrinding: "No reviewed standard source recommends grinding specifically for Baku, and there are no field encounters before this fixed wreckage fight. Baku awards 0 EXP, AP, and Gil, so this victory does not level the party; keep low-level and timed-route rules separate.",
+  setupAdvice: "Before speaking to Baku, take the Potion from the chest in his room and equip Mage Masher if Zidane still has the copy from the opening fight. Only Zidane fights. Try the Hi-Potion and Iron Sword steals before attacking; the sword is useful for Steiner. Baku's physical attacks deal about 25–35 damage, but he may trip and lose a turn. Use a Potion before Zidane falls below roughly 60 HP. Fire is listed as a weakness, but the solo route has no Fire caster. The current route tables list 202 HP while an older FAQ estimates about 160; GameFAQs, RPGClassics, and VGKAMI call Iron Sword Uncommon, while Jegged reports Rare at 6% per connected attempt. Do not plan a fixed damage count or steal-turn budget around these source conflicts.",
+  confidence: "disputed",
+  sourceIds: ["gamefaqs-evil-forest-71891", "jegged-evil-forest", "rpgclassics-bestiary-a-c", "vgkami-evil-forest", "gamefaqs-walkthrough-15690"],
+};
+
 export const cargoShipBlackWaltz3PreparationGuidance: ChapterPreparationGuidance = {
   levelRationale: "The reviewed original PlayStation GameFAQs route lists Black Waltz 3 at Level 7; that is the boss's own stat, not a party target. Jegged and the other reviewed route sources give tactics but do not establish a normal-route party-level recommendation. No numeric party target is published here.",
   optionalGrinding: "The Cargo Ship has no random encounters, shop, inn, or save moogle, so any optional leveling or supply check must happen in Dali before boarding. The reviewed routes do not require extra encounters or a fixed grind quota.",

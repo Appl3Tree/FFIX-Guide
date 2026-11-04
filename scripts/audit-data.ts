@@ -6161,11 +6161,14 @@ if (!crashSiteBakuPreparation || crashSiteBakuPreparation.suggestedLevelRange !=
   !crashSiteBakuPreparation.setupAdvice.includes("Mage Masher") ||
   !crashSiteBakuPreparation.setupAdvice.includes("60 HP") ||
   !crashSiteBakuPreparation.setupAdvice.includes("no Fire caster") ||
+  !crashSiteBakuPreparation.setupAdvice.includes("202 HP") || !crashSiteBakuPreparation.setupAdvice.includes("160") ||
+  !crashSiteBakuPreparation.setupAdvice.includes("Rare at 6%") ||
   !crashSiteBakuPreparation.sourceIds.includes("jegged-evil-forest") ||
   crashSiteBakuPreparation.sourceIds.some((sourceId) => !sourceIds.has(sourceId)) ||
   !crashSiteBakuSection?.sourceIds.includes("jegged-evil-forest") ||
-  !crashSiteBakuPreparationStep?.detail.includes("older FAQ estimates about 160") ||
-  !crashSiteBakuPreparationStep.detail.includes("Jegged reports Rare at 6%")) {
+  crashSiteBakuSection?.preparationGuidance !== crashSiteBakuPreparation ||
+  !crashSiteBakuPreparationStep?.text.includes("one-time steal window") ||
+  !crashSiteBakuPreparationStep.text.includes("winning ends this encounter's steal opportunity")) {
   errors.push("Crash Site Baku preparation must separate his enemy Level 2 from party guidance and preserve the solo setup, recovery, HP dispute, and source-specific steal reports.");
 }
 for (const [enemyId, itemId, slot, chapterId, objectiveId] of [

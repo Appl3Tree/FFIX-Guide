@@ -865,6 +865,8 @@ Previous milestone: Completed Pandemonium's fixed-pickup item-path audit. Holy M
 
 ### Next prioritized chunk
 
+**B07 Crash Site Baku preparation checkpoint (2026-11-04):** The solo wreckage duel now shares one source-linked preparation record across the walkthrough and bestiary. No party-level or grind target is inferred; the 202/about-160 HP and Uncommon/Rare Iron Sword steal differences stay source-scoped. Lint/build pass, with 0 audit errors and 190 coverage warnings. Tests were not run.
+
 **B07 opening Masked Man preparation checkpoint (2026-11-04):** The first Prima Vista boss now shares one source-linked preparation record between the walkthrough and bestiary. Level 1 remains the enemy stat, no party target or pre-fight grind is inferred, and the 188/160 HP discrepancy stays visible. The data audit guards the shared link and caveats; lint/build pass with 0 audit errors and 190 coverage warnings. Tests were not run.
 
 **B05 item-slot crosswalk complete (2026-11-04):** All 731/731 modeled item-bearing enemy slots now have exact acquisition-path links. Continue broader B05 item-class acquisition and recovery coverage, inventory target/source review, shop and version reconciliation, and release verification; the full route, missable, achievement, UI, and production work remains active.

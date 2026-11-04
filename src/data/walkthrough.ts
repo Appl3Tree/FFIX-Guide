@@ -1,5 +1,5 @@
 import type { WalkthroughChapter } from "./guide";
-import { battleIifaTreePreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, maskedManPreparationGuidance, necronPreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance } from "./preparationGuidance.ts";
+import { battleIifaTreePreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, crashSiteBakuPreparationGuidance, maskedManPreparationGuidance, necronPreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance } from "./preparationGuidance.ts";
 import { chocoboBeachLocations, chocoboBeachObjectiveId } from "./chocobo.ts";
 import { ragtimeMouseQuestions, type RagtimeMouseQuestion } from "./ragtimeMouse.ts";
 
@@ -296,7 +296,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "prima-vista-wreckage",
         title: "Prima Vista wreckage — ATEs and pickup sweep",
         summary: "The wreck has multiple rooms and a chest that becomes accessible only after Baku's fight. Check the lower decks and the cargo room's hidden pickup before leaving.",
-        sourceIds: ["gamefaqs-evil-forest-71891", "jegged-evil-forest", "vgkami-evil-forest", "rpgclassics-bestiary-a-c", "jegged-treasure-hunter", "gamefaqs-chocobo-hot-cold-ysf-9771"],
+        sourceIds: ["gamefaqs-evil-forest-71891", "jegged-evil-forest", "vgkami-evil-forest", "rpgclassics-bestiary-a-c", "gamefaqs-walkthrough-15690", "jegged-treasure-hunter", "gamefaqs-chocobo-hot-cold-ysf-9771"],
+        preparationGuidance: crashSiteBakuPreparationGuidance,
         steps: [
           {
             id: "wreckage-ates",
@@ -319,8 +320,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "baku-wreckage-fight",
             kind: "combat",
-            text: "Fight Baku alone as Zidane. Steal the Hi-Potion and Iron Sword before defeating him; the Iron Sword is a strong early option for Steiner. Heal with a Potion before Zidane falls below roughly 60 HP.",
-            detail: "Level 2 is Baku's enemy stat, not a party target; the reviewed normal routes give no recommended party level. GameFAQs/Jegged list 202 HP, while an older FAQ estimates about 160. Physical attacks average roughly 25–35 damage and Baku may trip or miss a turn. GameFAQs, RPGClassics, and VGKAMI label Iron Sword Uncommon, while Jegged reports Rare at 6% per connected attempt; no fixed steal count is guaranteed. The Iron Sword is useful for Steiner, but its item type has later recovery. Baku awards 0 EXP, AP, and Gil.",
+            text: "This is Zidane's solo fight and a one-time steal window: try for the Hi-Potion and Iron Sword before defeating Baku. The Iron Sword is a useful early option for Steiner; winning ends this encounter's steal opportunity.",
             objectiveIds: ["disc-1.evil-forest.baku-steals"],
           },
           {
