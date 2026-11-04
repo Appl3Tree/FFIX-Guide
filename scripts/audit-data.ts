@@ -7053,6 +7053,16 @@ const dracozombieRepeatableLootEncounterIds = [
   "encounter.return-to-gaia.forgotten-continent-world-map",
 ];
 const dracozombieFixedLootEncounterIds = ["encounter.iifa-tree.fixed-dracozombie"];
+const zombieRepeatableLootEncounterIds = [
+  "encounter.iifa-tree.tree-roots-pool",
+  "encounter.iifa-tree.inner-roots-pool",
+  "encounter.mist-continent-disc-4.gunitas-basin",
+  "encounter.mist-continent-disc-4.edgecry-coast",
+  "encounter.mist-continent-disc-4.togull-beach",
+  "encounter.mist-continent-disc-4.eleanor-coast",
+  "encounter.mist-continent-disc-4.zamo-basin",
+];
+const zombieFixedLootEncounterIds = ["encounter.iifa-tree.fixed-zombie-trio"];
 const abominationLootEncounterIds = ["encounter.fossil-roo.random-pool", "encounter.mist-continent-disc-4.zamo-basin"];
 const anemoneLootEncounterIds = [
   "encounter.lanar-island.qus-marsh.anemone-opportunity",
@@ -7093,6 +7103,11 @@ const gimmeCatLootEncounterIds = [
   "encounter.return-to-gaia.sacrobless-gimme-cat",
 ];
 const repeatableEnemyLootPaths = [
+  { id: "item-path.disc-2.iifa-tree.zombie-magic-tag-common-steal", itemId: "game-item.magic-tag", enemyId: "enemy.zombie", method: "steal", slot: "common", chapterId: "disc-2.iifa-tree", encounterIds: zombieRepeatableLootEncounterIds },
+  { id: "item-path.disc-2.iifa-tree.zombie-tent-uncommon-steal", itemId: "game-item.tent", enemyId: "enemy.zombie", method: "steal", slot: "uncommon", chapterId: "disc-2.iifa-tree", encounterIds: zombieRepeatableLootEncounterIds },
+  { id: "item-path.disc-2.iifa-tree.zombie-ether-rare-steal", itemId: "game-item.ether", enemyId: "enemy.zombie", method: "steal", slot: "rare", chapterId: "disc-2.iifa-tree", encounterIds: zombieRepeatableLootEncounterIds },
+  { id: "item-path.disc-2.iifa-tree.zombie-magic-tag-common-drop", itemId: "game-item.magic-tag", enemyId: "enemy.zombie", method: "drop", slot: "common", chapterId: "disc-2.iifa-tree", encounterIds: zombieRepeatableLootEncounterIds },
+  { id: "item-path.disc-2.iifa-tree.zombie-soft-uncommon-drop", itemId: "game-item.soft", enemyId: "enemy.zombie", method: "drop", slot: "uncommon", chapterId: "disc-2.iifa-tree", encounterIds: zombieRepeatableLootEncounterIds },
   { id: "item-path.disc-2.pinnacle-rocks.seeker-bat-eye-drops-common-steal", itemId: "game-item.eye-drops", enemyId: "enemy.seeker-bat", method: "steal", slot: "common", chapterId: "disc-2.pinnacle-rocks", encounterIds: seekerBatLootEncounterIds },
   { id: "item-path.disc-2.pinnacle-rocks.seeker-bat-tent-uncommon-steal", itemId: "game-item.tent", enemyId: "enemy.seeker-bat", method: "steal", slot: "uncommon", chapterId: "disc-2.pinnacle-rocks", encounterIds: seekerBatLootEncounterIds },
   { id: "item-path.disc-2.pinnacle-rocks.seeker-bat-echo-screen-common-drop", itemId: "game-item.echo-screen", enemyId: "enemy.seeker-bat", method: "drop", slot: "common", chapterId: "disc-2.pinnacle-rocks", encounterIds: seekerBatLootEncounterIds },
@@ -9408,6 +9423,66 @@ if (
 ) {
   errors.push("The Iifa Tree's fixed descent sequence must preserve its three-Zombie battle followed by one Dracozombie.");
 }
+const zombieLootExpected = [
+  { id: "item-path.disc-2.iifa-tree.zombie-magic-tag-common-steal", itemId: "game-item.magic-tag", method: "steal", slot: "common" },
+  { id: "item-path.disc-2.iifa-tree.zombie-tent-uncommon-steal", itemId: "game-item.tent", method: "steal", slot: "uncommon" },
+  { id: "item-path.disc-2.iifa-tree.zombie-ether-rare-steal", itemId: "game-item.ether", method: "steal", slot: "rare" },
+  { id: "item-path.disc-2.iifa-tree.zombie-magic-tag-common-drop", itemId: "game-item.magic-tag", method: "drop", slot: "common" },
+  { id: "item-path.disc-2.iifa-tree.zombie-soft-uncommon-drop", itemId: "game-item.soft", method: "drop", slot: "uncommon" },
+];
+const zombieRepeatableLootPaths = itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.zombie" && path.availability === "repeatable");
+const zombieFixedLootPaths = itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.zombie" && path.availability === "one-time-encounter");
+const zombieFixedExpected = [
+  { id: "item-path.disc-2.iifa-tree.zombie-magic-tag-fixed-steal", itemId: "game-item.magic-tag", method: "steal", slot: "common" },
+  { id: "item-path.disc-2.iifa-tree.zombie-tent-fixed-steal", itemId: "game-item.tent", method: "steal", slot: "uncommon" },
+  { id: "item-path.disc-2.iifa-tree.zombie-ether-fixed-steal", itemId: "game-item.ether", method: "steal", slot: "rare" },
+  { id: "item-path.disc-2.iifa-tree.zombie-magic-tag-fixed-drop", itemId: "game-item.magic-tag", method: "drop", slot: "common" },
+  { id: "item-path.disc-2.iifa-tree.zombie-soft-fixed-drop", itemId: "game-item.soft", method: "drop", slot: "uncommon" },
+];
+const zombieDescentStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.iifa-tree")?.sections
+  .find((section) => section.id === "iifa-tree-elevator-bottom")?.steps.find((step) => step.id === "iifa-tree-fixed-descent-battles");
+if (
+  !firstIifaTreeZombie || zombieRepeatableLootPaths.length !== 5 || zombieFixedLootPaths.length !== 5 ||
+  zombieLootExpected.some((expected) => {
+    const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
+    const table = expected.method === "steal" ? firstIifaTreeZombie.steals : firstIifaTreeZombie.drops;
+    const slot = table.find((entry) => entry.slot === expected.slot);
+    const requiredSources = new Set([...(slot?.sourceIds ?? []), ...zombieRepeatableLootEncounterIds.flatMap((id) => enemyEncounters.find((entry) => entry.id === id)?.sourceIds ?? [])]);
+    return !path || !slot || path.itemId !== expected.itemId || slot.itemId !== expected.itemId ||
+      path.method !== expected.method || path.enemyLootSlot !== expected.slot || path.availability !== "repeatable" ||
+      JSON.stringify(path.encounterIds) !== JSON.stringify(zombieRepeatableLootEncounterIds) ||
+      [...requiredSources].some((sourceId) => !path.sourceIds.includes(sourceId)) ||
+      (expected.method === "steal" ? !path.conditions?.includes("attempt to Steal") || !path.conditions.includes("can fail") :
+        !path.conditions?.includes("normal KO victory") || !path.conditions.includes("conditional"));
+  }) ||
+  zombieFixedExpected.some((expected) => {
+    const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
+    const table = expected.method === "steal" ? firstIifaTreeZombie.steals : firstIifaTreeZombie.drops;
+    const slot = table.find((entry) => entry.slot === expected.slot);
+    const requiredSources = new Set([...(slot?.sourceIds ?? []), ...(firstIifaTreeZombieTrio?.sourceIds ?? [])]);
+    return !path || !slot || path.itemId !== expected.itemId || slot.itemId !== expected.itemId ||
+      path.method !== expected.method || path.enemyLootSlot !== expected.slot || path.availability !== "one-time-encounter" ||
+      JSON.stringify(path.encounterIds) !== JSON.stringify(zombieFixedLootEncounterIds) ||
+      !path.walkthroughObjectiveIds?.includes("disc-2.iifa-tree.zombie-trio-loot") ||
+      [...requiredSources].some((sourceId) => !path.sourceIds.includes(sourceId)) ||
+      !path.notes?.includes("contains three Zombies") ||
+      (expected.method === "steal" ? !path.conditions?.includes("attempt to Steal") || !path.conditions.includes("can fail") :
+        !path.conditions?.includes("normal KO victory") || !path.conditions.includes("conditional"));
+  }) ||
+  !firstIifaTreeRootPool?.objectiveIds.includes("disc-3.on-the-high-seas.blue-magic") ||
+  !firstIifaTreeInnerPool?.objectiveIds.includes("disc-3.on-the-high-seas.blue-magic") ||
+  !firstIifaTreeZombieTrio?.objectiveIds.includes("disc-2.iifa-tree.zombie-trio-loot") ||
+  !firstIifaTreeZombie.blueMagic.some((skill) => skill.name === "Roulette" &&
+    skill.objectiveIds.includes("disc-3.on-the-high-seas.blue-magic")) ||
+  !firstIifaTreeZombie.routeObjectiveIds.includes("disc-3.on-the-high-seas.blue-magic") ||
+  !zombieDescentStep?.objectiveIds?.includes("disc-2.iifa-tree.zombie-trio-loot") ||
+  !zombieDescentStep.detail.includes("each Zombie in the three-enemy trio") ||
+  !sources.find((source) => source.id === "rpgclassics-bestiary-t-z")?.notes.includes("Daines-horse claim") ||
+  !sources.find((source) => source.id === "opatil-steal-list")?.notes.includes("Zombie steals") ||
+  !sources.find((source) => source.id === "opatil-drop-list")?.notes.includes("Zombie drops")
+) {
+  errors.push("Zombie's five repeatable item paths, five per-enemy fixed trio paths, Roulette checklist links, one-time warning objective, and source caveats must stay connected.");
+}
 if (
   firstIifaTreeSoulcageEncounter?.kind !== "boss" ||
   firstIifaTreeSoulcageEncounter.formation[0]?.enemyId !== "enemy.soulcage" ||
@@ -10503,6 +10578,14 @@ const disc4MistRoster = (area: string) => disc4MistPools.find((encounter) => enc
 const disc4MistBroadPool = enemyEncounters.find((encounter) => encounter.id === "encounter.return-to-gaia.mist-continent-world-map");
 const disc4MistAreaHostileIds = [...new Set(disc4MistPools.flatMap((encounter) => encounter?.formation.filter((entry) => !entry.enemyId.startsWith("enemy.friendly-")).map((entry) => entry.enemyId) ?? []))].sort();
 const disc4MistBroadIds = disc4MistBroadPool?.formation.map((entry) => entry.enemyId).sort() ?? [];
+const disc4ZombieAreaPools = disc4MistPools.filter((encounter) => encounter?.formation.some((entry) => entry.enemyId === "enemy.zombie"));
+const disc4ExpectedZombieAreaPoolIds = [
+  "encounter.mist-continent-disc-4.edgecry-coast",
+  "encounter.mist-continent-disc-4.eleanor-coast",
+  "encounter.mist-continent-disc-4.gunitas-basin",
+  "encounter.mist-continent-disc-4.togull-beach",
+  "encounter.mist-continent-disc-4.zamo-basin",
+].sort();
 if (
   disc4MistPools.length !== 27
   || disc4MistPools.some((encounter) => !encounter
@@ -10525,6 +10608,9 @@ if (
   || disc4MistBroadIds.some((enemyId) => !disc4MistAreaHostileIds.includes(enemyId))
   || !disc4MistBroadPool
   || disc4MistBroadIds.length !== 29
+  || disc4ZombieAreaPools.length !== 5
+  || disc4ZombieAreaPools.map((encounter) => encounter?.id).sort().join(",") !== disc4ExpectedZombieAreaPoolIds.join(",")
+  || disc4ZombieAreaPools.some((encounter) => !encounter?.objectiveIds.includes("disc-4.return-to-gaia.island-blue-magic"))
   || !disc4MistBroadPool.sourceIds.includes("gamefaqs-enemy-list-71891")
   || !disc4MistBroadPool.sourceIds.includes("gamefaqs-monster-list-20490")
   || !disc4MistBroadPool.notes.some((note) => note.includes("28 hostile Mist Continent identities") && note.includes("Garuda") && note.includes("29 unique identities"))
@@ -10533,6 +10619,8 @@ if (
   || !disc4FriendlyStep.detail.includes("27 named Mist Continent areas")
   || !sources.find((source) => source.id === "gamefaqs-monster-list-20490")?.notes.includes("[Mst3]")
   || !enemyCatalogCoverage.note.includes("27 named area pools each for Disc III [Mst2] and Disc IV [Mst3]")
+  || !enemyCatalogCoverage.note.includes("Zombie in five named areas")
+  || !sources.find((source) => source.id === "gamefaqs-monster-list-20490")?.notes.includes("Zombie in five named Disc IV Mist areas")
 ) {
   errors.push("Disc IV must inventory all 27 PAL [Mst3] Mist Continent areas with source-listed formations and quantities, reciprocal identity links, and its recoverable Friendly Creature route.");
 }

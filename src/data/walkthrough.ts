@@ -3402,7 +3402,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "iifa-tree-inner-roots",
         title: "Inner Roots — push both switches and sweep the branches",
         summary: "Search each fork and alcove before leaving the upper roots; one switch drops its chest on the previous screen.",
-        sourceIds: ["gamefaqs-iifa-tree-71891", "jegged-iifa-tree", "gamerguides-iifa-tree-1", "elitegrindlab-iifa-tree"],
+        sourceIds: ["gamefaqs-iifa-tree-71891", "jegged-iifa-tree", "gamerguides-iifa-tree-1", "elitegrindlab-iifa-tree", "gamefaqs-enemy-list-71891", "gamefaqs-abilities-71891", "rpgclassics-bestiary-t-z"],
         steps: [
           {
             id: "iifa-tree-phoenix-down-hi-potion",
@@ -3432,20 +3432,27 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             detail: "Quina may not be available during this first visit because Eiko replaces them after Madain Sari. Treat this as a later Blue Magic opportunity, not a reason to miss the chest route; both enemy types are listed as LV5 Death sources.",
             objectiveIds: ["disc-2.iifa-tree.lv5-death"],
           },
+          {
+            id: "iifa-tree-blue-magic-roulette",
+            kind: "optional",
+            text: "When Quina is available on a later visit, use Eat on a weakened Zombie to learn Roulette if the spell is still missing.",
+            detail: "Quina is not part of the first Iifa Tree visit after Madain Sari, so this cannot be completed during the initial chest descent. Zombie appears in the repeatable Tree Roots and Inner Roots pools; the later Disc III and Disc IV routes provide additional opportunities.",
+            objectiveIds: ["disc-3.on-the-high-seas.blue-magic"],
+          },
         ],
       },
       {
         id: "iifa-tree-elevator-bottom",
         title: "Elevator and lower floor — fixed battles and last chests",
         summary: "Step onto the platform to descend, survive two fixed battles, and collect both lower-floor chests before the boss.",
-        sourceIds: ["gamefaqs-iifa-tree-71891", "jegged-iifa-tree", "gamerguides-iifa-tree-1", "elitegrindlab-iifa-tree", "gamefaqs-boss-guide-31490", "kamigame-soulcage"],
+        sourceIds: ["gamefaqs-iifa-tree-71891", "jegged-iifa-tree", "gamerguides-iifa-tree-1", "elitegrindlab-iifa-tree", "gamefaqs-boss-guide-31490", "kamigame-soulcage", "gamefaqs-enemy-list-71891", "rpgclassics-bestiary-t-z", "opatil-steal-list", "opatil-drop-list"],
         steps: [
           {
             id: "iifa-tree-fixed-descent-battles",
             kind: "combat",
             text: "At the circular platform, choose to step onto it and let the scene carry the party down. The fixed sequence is three Zombies, followed after a story prompt to speak with Vivi by one Dracozombie.",
-            detail: "Optional: before defeating Dracozombie, attempt to Steal its Magic Tag, Hi-Potion, and Ether. On a normal KO, its Hi-Potion, Phoenix Down, and Ether drop slots are conditional. The fixed fight ends when defeated, but Dracozombie and these item types remain available in repeatable root encounters and Disc IV world-map pools. Use Life or Phoenix Down against undead enemies if you need to end a fight quickly. Dracozombie can inflict Zombie; Magic Tag cures it, and curatives harm a zombified character, so cure the status before relying on recovery items.",
-            objectiveIds: ["disc-2.iifa-tree.treasure-sweep", "disc-2.iifa-tree.dracozombie-fixed-loot"],
+            detail: "Optional: before defeating each Zombie in the three-enemy trio, attempt to Steal its Magic Tag, Tent, or Ether; attempts can fail. After a normal KO, each Zombie has conditional Magic Tag and Soft drop slots. These item types remain available in the repeatable Tree Roots and Inner Roots pools and the five PAL [Mst3] Disc IV area pools at Gunitas Basin, Edgecry Coast, Togull Beach, Eleanor Coast, and Zamo Basin. Before defeating the following Dracozombie, attempt to Steal its Magic Tag, Hi-Potion, and Ether; on a normal KO its Hi-Potion, Phoenix Down, and Ether drops are conditional. Use Life or Phoenix Down against undead enemies if you need to end a fight quickly. Dracozombie can inflict Zombie; Magic Tag cures it, and curatives harm a zombified character, so cure the status before relying on recovery items.",
+            objectiveIds: ["disc-2.iifa-tree.treasure-sweep", "disc-2.iifa-tree.zombie-trio-loot", "disc-2.iifa-tree.dracozombie-fixed-loot", "disc-3.on-the-high-seas.blue-magic"],
           },
           {
             id: "iifa-tree-elixir-brigandine",
@@ -4423,13 +4430,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "high-seas-blue-magic-world",
         title: "Optional world-map Blue Magic — Iifa Tree and northern beaches",
         summary: "Several previously inaccessible encounters can teach additional Blue Magic. Skip any skill Quina already knows.",
-        sourceIds: ["gamefaqs-on-the-high-seas-71891", "jegged-blue-narciss", "gamefaqs-abilities-71891"],
+        sourceIds: ["gamefaqs-on-the-high-seas-71891", "jegged-blue-narciss", "gamefaqs-abilities-71891", "gamefaqs-iifa-tree-71891", "gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "rpgclassics-bestiary-t-z"],
         steps: [
           {
             id: "high-seas-iifa-zombie",
             kind: "optional",
             text: "If Quina still needs Roulette, travel to the Iifa Tree by landing near Madain Sari and taking the land route through Conde Petie Mountain Path. Search around the tree roots for Zombie and use Eat to try for the skill.",
-            detail: "The shore does not provide a direct landing beside the tree, so this is an overland return. This is an optional collection detour; do not enter the tree's deeper story route for this encounter.",
+            detail: "The shore does not provide a direct landing beside the tree, so this is an overland return. This is an optional collection detour; do not enter the tree's deeper story route for this encounter. The lower roots have separate Tree Roots and Inner Roots pools that include Zombie.",
             objectiveIds: ["disc-3.on-the-high-seas.blue-magic"],
           },
           {
@@ -6484,7 +6491,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "gaia-return-island-enemy-check",
             kind: "optional",
             text: "If bestiary completion or Quina's remaining Blue Magic is part of your goal, check the Disc IV enemy rosters for the Mist, Outer, Lost, and Forgotten Continents, then revisit Sacrobless Island for Gimme Cat if needed.",
-            detail: "GameFAQs lists a separate enemy roster for each continent on Disc IV and says most entries return to their earlier areas; Mistodon [B] is the new Disc IV form. The lists name continent membership, not exact tiles, formations, or rates. RPGClassics independently supplies broad Disc IV locations for several entries. Quina's source-listed teachers in these rosters include Pumpkin Head, Mighty Guard, LV3 Def-less, LV5 Death, Roulette, Matra Magic, Aqua Breath, and Angel's Snack; the separate Sacrobless Gimme Cat teaches Auto-Life. Weaken an enemy before using Eat, keep your Diamond for that optional encounter, and treat the Sacrobless listing as a location opportunity rather than the full Forgotten Continent roster. The same Gimme Cat loot paths remain available here if needed; the published rates are source-reported and exact encounter frequency is unknown.",
+            detail: "GameFAQs lists a separate enemy roster for each continent on Disc IV and says most entries return to their earlier areas; Mistodon [B] is the new Disc IV form. The PAL [Mst3] terrain tables place Zombie in five named Mist area pools: Gunitas Basin, Edgecry Coast, Togull Beach, Eleanor Coast, and Zamo Basin. Zombie can teach Roulette with Eat. RPGClassics also claims Daines-horse Basin, which [Mst3] does not list; exact tiles and encounter rates are not established. Quina's other source-listed teachers in these rosters include Pumpkin Head, Mighty Guard, LV3 Def-less, LV5 Death, Matra Magic, Aqua Breath, and Angel's Snack; the separate Sacrobless Gimme Cat teaches Auto-Life. Weaken an enemy before using Eat, keep your Diamond for that optional encounter, and treat the Sacrobless listing as a location opportunity rather than the full Forgotten Continent roster. The same Gimme Cat loot paths remain available here if needed; published rates are source-reported and exact encounter frequency is unknown.",
             objectiveIds: ["disc-4.return-to-gaia.island-blue-magic"],
           },
           {
