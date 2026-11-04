@@ -7020,6 +7020,11 @@ const anemoneLootEncounterIds = [
 ];
 const grimlockLootEncounterIds = ["encounter.desert-palace.random-pool"];
 const zemzelettLootEncounterIds = ["encounter.magdalene-forest.dead-forest-pool"];
+const featherCircleLootEncounterIds = [
+  "encounter.fossil-roo.random-pool",
+  "encounter.lost-continent.feather-circle-teacher",
+  "encounter.return-to-gaia.lost-continent-world-map",
+];
 const vepalGreenLootEncounterIds = ["encounter.return-to-gaia.lost-continent-world-map"];
 const vepalRedLootEncounterIds = ["encounter.mount-gulug.common-pool"];
 const repeatableEnemyLootPaths = [
@@ -7118,6 +7123,11 @@ const repeatableEnemyLootPaths = [
   { id: "item-path.disc-2.magdalene-forest.zemzelett-ether-rare-steal", itemId: "game-item.ether", enemyId: "enemy.zemzelett", method: "steal", slot: "rare", chapterId: "disc-2.magdalene-forest", encounterIds: zemzelettLootEncounterIds },
   { id: "item-path.disc-2.magdalene-forest.zemzelett-hi-potion-common-drop", itemId: "game-item.hi-potion", enemyId: "enemy.zemzelett", method: "drop", slot: "common", chapterId: "disc-2.magdalene-forest", encounterIds: zemzelettLootEncounterIds },
   { id: "item-path.disc-2.magdalene-forest.zemzelett-eye-drops-uncommon-drop", itemId: "game-item.eye-drops", enemyId: "enemy.zemzelett", method: "drop", slot: "uncommon", chapterId: "disc-2.magdalene-forest", encounterIds: zemzelettLootEncounterIds },
+  { id: "item-path.disc-2.journey-to-outer-continent.feather-circle-ore-common-steal", itemId: "game-item.ore", enemyId: "enemy.feather-circle", method: "steal", slot: "common", chapterId: "disc-2.journey-to-outer-continent", encounterIds: featherCircleLootEncounterIds },
+  { id: "item-path.disc-2.journey-to-outer-continent.feather-circle-annoyntment-uncommon-steal", itemId: "game-item.annoyntment", enemyId: "enemy.feather-circle", method: "steal", slot: "uncommon", chapterId: "disc-2.journey-to-outer-continent", encounterIds: featherCircleLootEncounterIds },
+  { id: "item-path.disc-2.journey-to-outer-continent.feather-circle-hi-potion-semi-rare-steal", itemId: "game-item.hi-potion", enemyId: "enemy.feather-circle", method: "steal", slot: "semi-rare", chapterId: "disc-2.journey-to-outer-continent", encounterIds: featherCircleLootEncounterIds },
+  { id: "item-path.disc-2.journey-to-outer-continent.feather-circle-ether-rare-steal", itemId: "game-item.ether", enemyId: "enemy.feather-circle", method: "steal", slot: "rare", chapterId: "disc-2.journey-to-outer-continent", encounterIds: featherCircleLootEncounterIds },
+  { id: "item-path.disc-2.journey-to-outer-continent.feather-circle-phoenix-down-uncommon-drop", itemId: "game-item.phoenix-down", enemyId: "enemy.feather-circle", method: "drop", slot: "uncommon", chapterId: "disc-2.journey-to-outer-continent", encounterIds: featherCircleLootEncounterIds },
 ] as const;
 if (itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.garuda").length !== 7) {
   errors.push("Garuda's repeatable loot crosswalk must include exactly its seven item-bearing steal and drop slots.");
@@ -7211,6 +7221,15 @@ if (zemzelettLootPaths.length !== 5 || zemzelettLootPaths.some((path) =>
   (path.method === "steal" ? !path.conditions?.includes("attempt to Steal") || !path.conditions.includes("can fail") :
     !path.conditions?.includes("normal KO victory") || !path.conditions.includes("conditional")))) {
   errors.push("Zemzelett's repeatable loot crosswalk must include its five item-bearing slots, the Dead Forest field-area pool, conditional outcome guidance, and RPGClassics provenance.");
+}
+const featherCircleLootPaths = itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.feather-circle");
+if (featherCircleLootPaths.length !== 5 || featherCircleLootPaths.some((path) =>
+  !path.sourceIds.includes("rpgclassics-bestiary-c-g") ||
+  !path.notes?.includes("without tiers") ||
+  !path.notes.includes("Friendly Feather Circle remains a separate quest record") ||
+  (path.method === "steal" ? !path.conditions?.includes("attempt to Steal") || !path.conditions.includes("can fail") :
+    !path.conditions?.includes("normal KO victory") || !path.conditions.includes("conditional")))) {
+  errors.push("Ordinary Feather Circle's repeatable loot crosswalk must include five item-bearing slots, all modeled hostile encounter scopes, conditional outcome guidance, and separate friendly-form provenance.");
 }
 for (const expected of repeatableEnemyLootPaths) {
   const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
