@@ -4278,7 +4278,7 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
       sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium", "gamefaqs-pandemonium-29957"],
     },
     routeObjectiveIds: [pandemoniumClimaxObjectiveId],
-    notes: ["GameFAQs 71891 and Jegged list 10,921 HP, Andrew_Testa lists 12,500, and EliteGrindLab lists 20,921; preserve all as source-specific disputed reports. The older GameFAQs route lists a different steal table and later says there is nothing worth stealing, so item slots are not normalized. The fixed roster is Zidane and Dagger; Quina is absent and cannot Eat this version. The repeatable random Shell Dragon [B] is the documented Earth Shake teacher."],
+    notes: ["GameFAQs 71891 and Jegged list 10,921 HP, Andrew_Testa lists 12,500, and EliteGrindLab lists 20,921; preserve all as source-specific disputed reports. The structured fixed-fight item slots follow GameFAQs 71891: Jegged agrees on the steals but assigns the drops to different tiers, while Andrew_Testa lists a different steal table and later says there is nothing worth stealing. RPGClassics lists the steal item names and a Vaccine drop without tiers. Keep these source reports separate; no item rates are inferred. The fixed roster is Zidane and Dagger; Quina is absent and cannot Eat this version. The repeatable random Shell Dragon [B] is the documented Earth Shake teacher."],
   }, [], [], [...pandemoniumEnemySources, "gamefaqs-pandemonium-29957"]),
   pandemoniumBoss({
     id: "enemy.silver-dragon",

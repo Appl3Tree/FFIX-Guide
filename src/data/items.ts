@@ -6324,6 +6324,44 @@ const pandemoniumShellDragonBLootPaths: ItemAcquisitionPath[] = pandemoniumShell
     pandemoniumShellDragonBLootEncounterIds,
   ),
 }));
+const pandemoniumFixedShellDragonLootSlots = [
+  { method: "steal", slot: "common", itemId: "game-item.phoenix-down", itemName: "Phoenix Down" },
+  { method: "steal", slot: "uncommon", itemId: "game-item.elixir", itemName: "Elixir" },
+  { method: "drop", slot: "always", itemId: "game-item.elixir", itemName: "Elixir" },
+  { method: "drop", slot: "common", itemId: "game-item.hi-potion", itemName: "Hi-Potion" },
+  { method: "drop", slot: "uncommon", itemId: "game-item.vaccine", itemName: "Vaccine" },
+] as const;
+const pandemoniumFixedShellDragonLootEncounterIds = ["encounter.pandemonium.fixed-shell-dragon"];
+const pandemoniumFixedShellDragonLootSources = [
+  "gamefaqs-portal-to-another-world-71891",
+  "jegged-pandemonium",
+  "gamefaqs-pandemonium-29957",
+  "rpgclassics-bestiary-n-s",
+];
+const pandemoniumFixedShellDragonLootPaths: ItemAcquisitionPath[] = pandemoniumFixedShellDragonLootSlots.map((entry) => ({
+  id: `item-path.disc-3.portal-to-another-world.shell-dragon-fixed-${entry.itemId.replace("game-item.", "")}-${entry.slot}-${entry.method}`,
+  itemId: entry.itemId,
+  chapterId: "disc-3.portal-to-another-world",
+  method: entry.method,
+  quantity: 1,
+  availability: "one-time-encounter" as const,
+  conditions: entry.method === "steal"
+    ? `Before defeating the one-time fixed Shell Dragon, attempt its ${entry.slot} ${entry.itemName} steal; the attempt can fail and no enemy-specific rate is inferred.`
+    : entry.slot === "always"
+      ? "After a KO victory, GameFAQs 71891's fixed-fight table lists one guaranteed Elixir in the Always drop slot."
+      : `After a KO victory, GameFAQs 71891's fixed-fight table lists a conditional ${entry.slot} ${entry.itemName} drop; no enemy-specific rate is inferred.`,
+  notes: "This path follows GameFAQs 71891's fixed-fight slot labels. Jegged agrees on the steals but assigns the drops to different tiers; Andrew_Testa lists a different steal table and later says nothing is worth stealing; RPGClassics lists items without tier labels. Keep these source-specific reports separate from the repeatable Shell Dragon [B] profile.",
+  enemyId: "enemy.shell-dragon-fixed",
+  enemyLootSlot: entry.slot,
+  encounterIds: pandemoniumFixedShellDragonLootEncounterIds,
+  sourceIds: regionalRepeatableLootPathSources(
+    pandemoniumFixedShellDragonLootSources,
+    "enemy.shell-dragon-fixed",
+    entry.method,
+    entry.slot,
+    pandemoniumFixedShellDragonLootEncounterIds[0],
+  ),
+}));
 const pandemoniumMoverLootVariants = [
   { slug: "left", enemyId: "enemy.mover-left", name: "Mover [Left]" },
   { slug: "middle", enemyId: "enemy.mover-middle", name: "Mover [Middle]" },
@@ -8595,6 +8633,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...mountGulugRepeatableLootPaths,
   ...cactuarRepeatableLootPaths,
   ...pandemoniumShellDragonBLootPaths,
+  ...pandemoniumFixedShellDragonLootPaths,
   ...pandemoniumMoverLootPaths,
   ...adamantoiseRepeatableLootPaths,
   ...catoblepasRepeatableLootPaths,

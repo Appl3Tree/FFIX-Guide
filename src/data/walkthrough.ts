@@ -6194,7 +6194,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "portal-pandemonium-mind-control",
         title: "Pandemonium — survive the forced party-split battles",
         summary: "Three story fights use fixed, changing party groups. The full party reunites afterward in the Hall, where Moorock returns and can provide his letter if Bran Bal was skipped.",
-        sourceIds: ["gamefaqs-portal-to-another-world-71891", "gamefaqs-perfect-game-41181", "gamefaqs-pandemonium-29957", "gamefaqs-shops-71891", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium", "cour89-pandemonium", "cour89-mognet-letters", "game8-zorlin-shape", "rpgclassics-shops", "ffwiki-shops", "ff9-irodori-shops", "gamefaqs-moogle-faq-23306"],
+        sourceIds: ["gamefaqs-portal-to-another-world-71891", "gamefaqs-perfect-game-41181", "gamefaqs-pandemonium-29957", "gamefaqs-shops-71891", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium", "cour89-pandemonium", "cour89-mognet-letters", "game8-zorlin-shape", "rpgclassics-bestiary-n-s", "rpgclassics-shops", "ffwiki-shops", "ff9-irodori-shops", "gamefaqs-moogle-faq-23306"],
         preparationGuidance: {
           levelRationale: "The reviewed story route gives no numeric party-level target before Pandemonium. The listed enemy levels describe the fixed bosses, not a recommended level for the party.",
           difficultyAssessment: "The route gives tactics, including one subjective comment that Amdusias is not especially strong, but provides no common difficulty rating for the full three-fight sequence.",
@@ -6221,8 +6221,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "portal-pandemonium-shell-dragon",
             kind: "combat",
-            text: "Zidane begins alone against Shell Dragon, then Dagger joins. Use Float against Earth Shake, heal promptly after Smash leaves a character at 1 HP, and finish the battle safely.",
-            detail: "Quina is not in this fixed fight's Zidane-and-Dagger roster, so she cannot Eat this Shell Dragon. Float protects against Earth Shake; Feather Boots can absorb it instead, but do not use Auto-Float if relying on absorption. Learn Earth Shake from the repeatable random Shell Dragon [B] after the party regroups.",
+            text: "Zidane begins alone against Shell Dragon, then Dagger joins. If you want its fixed-fight loot, attempt Steal for the Common Phoenix Down and Uncommon Elixir before defeating it; a KO victory also checks the listed drop slots.",
+            detail: "Use Float against Earth Shake, heal promptly after Smash leaves a character at 1 HP, and finish the battle safely. GameFAQs 71891 lists Always Elixir, Common Hi-Potion, and Uncommon Vaccine drops; Jegged assigns different tiers to the drops. Andrew_Testa lists different steal items, and RPGClassics gives an un-tiered list. The guide keeps these source-specific reports separate and infers no rates. Quina is not in this fixed fight's Zidane-and-Dagger roster, so she cannot Eat this Shell Dragon; learn Earth Shake from the repeatable random Shell Dragon [B] after the party regroups.",
             objectiveIds: ["disc-3.portal-to-another-world.pandemonium-climax"],
           },
           {

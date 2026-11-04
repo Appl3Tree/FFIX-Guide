@@ -13353,6 +13353,33 @@ for (const expected of pandemoniumShellDragonBLootExpectations) {
     errors.push(`Shell Dragon [B] path ${expected.id} must match its random-form loot slot, encounter, action window, and provenance.`);
   }
 }
+const pandemoniumFixedShellDragonLootExpectations = [
+  { id: "item-path.disc-3.portal-to-another-world.shell-dragon-fixed-phoenix-down-common-steal", itemId: "game-item.phoenix-down", method: "steal", slot: "common" },
+  { id: "item-path.disc-3.portal-to-another-world.shell-dragon-fixed-elixir-uncommon-steal", itemId: "game-item.elixir", method: "steal", slot: "uncommon" },
+  { id: "item-path.disc-3.portal-to-another-world.shell-dragon-fixed-elixir-always-drop", itemId: "game-item.elixir", method: "drop", slot: "always" },
+  { id: "item-path.disc-3.portal-to-another-world.shell-dragon-fixed-hi-potion-common-drop", itemId: "game-item.hi-potion", method: "drop", slot: "common" },
+  { id: "item-path.disc-3.portal-to-another-world.shell-dragon-fixed-vaccine-uncommon-drop", itemId: "game-item.vaccine", method: "drop", slot: "uncommon" },
+] as const;
+if (itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.shell-dragon-fixed").length !== pandemoniumFixedShellDragonLootExpectations.length) {
+  errors.push("The fixed Shell Dragon loot crosswalk must include exactly its five item-bearing slots.");
+}
+for (const expected of pandemoniumFixedShellDragonLootExpectations) {
+  const lootTable = expected.method === "steal" ? fixedShellDragonRecord?.steals : fixedShellDragonRecord?.drops;
+  const slot = lootTable?.find((entry) => entry.slot === expected.slot);
+  const path = itemAcquisitionPaths.find((candidate) => candidate.id === expected.id);
+  const requiredSources = new Set([...(fixedShellDragonEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? []), "rpgclassics-bestiary-n-s"]);
+  const hasCorrectActionWindow = expected.method === "steal"
+    ? path?.conditions?.toLowerCase().includes("before defeating")
+    : path?.conditions?.includes("KO victory");
+  if (!slot || slot.itemId !== expected.itemId || !path || path.itemId !== expected.itemId || path.method !== expected.method ||
+    path.chapterId !== "disc-3.portal-to-another-world" || path.quantity !== 1 || path.availability !== "one-time-encounter" ||
+    path.enemyId !== "enemy.shell-dragon-fixed" || path.enemyLootSlot !== expected.slot ||
+    JSON.stringify(path.encounterIds) !== JSON.stringify(["encounter.pandemonium.fixed-shell-dragon"]) || !hasCorrectActionWindow ||
+    !path.notes?.includes("different tiers") || !path.notes.includes("Andrew_Testa lists a different steal table") ||
+    [...requiredSources].some((sourceId) => !path.sourceIds.includes(sourceId))) {
+    errors.push(`Fixed Shell Dragon path ${expected.id} must match its one-time loot slot, encounter, action window, source caveats, and provenance.`);
+  }
+}
 const pandemoniumMoverLootVariants = [
   { slug: "left", enemyId: "enemy.mover-left" },
   { slug: "middle", enemyId: "enemy.mover-middle" },
