@@ -7223,6 +7223,8 @@ for (const [enemyId, method, slotName, itemId] of burmeciaRegionLootExpectations
   if (!slots?.some((slot) => slot.slot === slotName && slot.itemId === itemId) ||
     !enemy?.encounterIds.includes("encounter.burmecia-region.world-map-pool") ||
     !path || path.itemId !== itemId || path.chapterId !== "disc-1.journey-to-burmecia" || path.method !== method ||
+    path.enemyId !== enemyId || path.enemyLootSlot !== slotName ||
+    path.encounterIds?.length !== 1 || path.encounterIds[0] !== "encounter.burmecia-region.world-map-pool" ||
     path.quantity !== 1 || path.availability !== "repeatable" || path.walkthroughObjectiveIds?.length ||
     !item?.sourceIds.includes("gamefaqs-enemy-list-71891") ||
     !path.notes?.includes("exact world-map tile") ||

@@ -4671,6 +4671,9 @@ test("Burmecia/Cleyra world-map enemies have repeatable paths for all item-beari
     assert.equal(path.itemId, itemId);
     assert.equal(path.chapterId, "disc-1.journey-to-burmecia");
     assert.equal(path.method, method);
+    assert.equal(path.enemyId, enemyId);
+    assert.equal(path.enemyLootSlot, slotName);
+    assert.deepEqual(path.encounterIds, ["encounter.burmecia-region.world-map-pool"]);
     assert.equal(path.quantity, 1);
     assert.equal(path.availability, "repeatable");
     assert.equal(path.walkthroughObjectiveIds, undefined);

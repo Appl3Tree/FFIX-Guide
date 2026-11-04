@@ -6466,6 +6466,9 @@ const burmeciaRegionLootPaths: ItemAcquisitionPath[] = burmeciaRegionLootSlots.f
     availability: "repeatable" as const,
     conditions: `${enemy.enemyName}'s ${entry.slot} steal slot lists this item in the Burmecia/Cleyra surrounding world-map region; success is not guaranteed.`,
     notes: "The Enemy List supplies the slot and regional roster; the reviewed route sources do not establish an exact world-map tile, formation, or encounter rate for this enemy.",
+    enemyId: `enemy.${enemy.enemySlug}`,
+    enemyLootSlot: entry.slot,
+    encounterIds: ["encounter.burmecia-region.world-map-pool"],
     sourceIds: burmeciaRegionLootSources,
   })),
   ...enemy.drops.map((entry) => ({
@@ -6481,6 +6484,9 @@ const burmeciaRegionLootPaths: ItemAcquisitionPath[] = burmeciaRegionLootSlots.f
     notes: entry.slot === "always"
       ? "The Enemy List marks this as an Always drop; KO is required for any enemy drop. The reviewed route sources do not establish an exact world-map tile, formation, or encounter rate for this enemy."
       : "The Enemy List marks this as a conditional drop; non-KO victories award no drops. The reviewed route sources do not establish an exact world-map tile, formation, or encounter rate for this enemy.",
+    enemyId: `enemy.${enemy.enemySlug}`,
+    enemyLootSlot: entry.slot,
+    encounterIds: ["encounter.burmecia-region.world-map-pool"],
     sourceIds: burmeciaRegionLootSources,
   })),
 ]);
