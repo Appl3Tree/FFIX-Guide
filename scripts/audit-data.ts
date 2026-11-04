@@ -14307,6 +14307,31 @@ for (const value of [24056, 24055, 34055]) {
     errors.push(`Silver Dragon HP ${value} must remain marked as a disputed source report.`);
   }
 }
+const silverDragonDropExpectations = [
+  { id: "item-path.disc-3.portal-to-another-world.silver-dragon-elixir-common-drop", slot: "common" },
+  { id: "item-path.disc-3.portal-to-another-world.silver-dragon-elixir-uncommon-drop", slot: "uncommon" },
+  { id: "item-path.disc-3.portal-to-another-world.silver-dragon-elixir-rare-drop", slot: "rare" },
+] as const;
+if (itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.silver-dragon" && path.method === "drop" && path.itemId === "game-item.elixir").length !== 3 ||
+  silverDragonDropExpectations.some((expected) => {
+    const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
+    const slot = silverDragonRecord?.drops.find((entry) => entry.slot === expected.slot);
+    const requiredSources = new Set([...(silverDragonRecord?.sourceIds ?? []), ...(silverDragonEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    return !path || !slot || slot.itemId !== "game-item.elixir" || path.itemId !== "game-item.elixir" ||
+      path.chapterId !== "disc-3.portal-to-another-world" || path.method !== "drop" || path.availability !== "one-time-encounter" ||
+      path.enemyLootSlot !== expected.slot || path.enemyId !== "enemy.silver-dragon" ||
+      JSON.stringify(path.encounterIds) !== JSON.stringify(["encounter.pandemonium.silver-dragon"]) ||
+      !path.conditions.includes("normal KO") || !path.conditions.includes("conditional") ||
+      !path.notes?.includes("GameFAQs 71891") || !path.notes.includes("not release-verified") ||
+      !path.notes.includes("no drop rate is inferred") || path.walkthroughObjectiveIds?.includes("disc-3.portal-to-another-world.pandemonium-boss-steals") ||
+      [...requiredSources].some((sourceId) => !path.sourceIds.includes(sourceId) || !sourceIds.has(sourceId));
+  }) || !silverDragonFightStep?.text.includes("normal KO") ||
+  !silverDragonFightStep.text.includes("conditional Elixir drops") ||
+  !silverDragonFightStep.detail?.includes("Common, Uncommon, and Rare slots") ||
+  !silverDragonFightStep.detail.includes("No drop rates are stated or inferred") ||
+  !silverDragonEncounter?.notes.some((note) => note.includes("conditional Common/Uncommon/Rare Elixir slots"))) {
+  errors.push("Silver Dragon's three conditional Elixir drop paths must link the exact one-time boss slots with a normal-KO condition and full provenance, without inventing rates or adding a steal objective.");
+}
 const garlandRecord = enemyRecords.find((enemy) => enemy.id === "enemy.garland");
 const garlandPreparation = garlandRecord?.preparationGuidance;
 const garlandEncounter = enemyEncounters.find((encounter) => encounter.id === "encounter.pandemonium.garland");

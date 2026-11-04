@@ -3567,7 +3567,7 @@ const pandemoniumEncounters: EnemyEncounter[] = [
     objectiveIds: [pandemoniumStealsObjectiveId, pandemoniumClimaxObjectiveId],
     missableIds: [pandemoniumStealsMissableId],
     cutoffIds: [pandemoniumCutoffId],
-    notes: ["Garland and Kuja follow immediately; there is no shop or equipment break between these boss fights."],
+    notes: ["Garland and Kuja follow immediately; there is no shop or equipment break between these boss fights. The Always Wing Edge and conditional Common/Uncommon/Rare Elixir slots link to separate one-time paths; no Elixir drop rates are modeled."],
   },
   {
     id: "encounter.pandemonium.garland",

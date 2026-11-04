@@ -6370,8 +6370,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "portal-pandemonium-silver-dragon",
             kind: "combat",
-            text: "During Silver Dragon's fight, attempt to steal Elixir, Dragon Mail, and Kaiser Knuckles before defeating it. Wind resistance reduces its dangerous wind attacks; status skills can help create time for steals.",
-            detail: "The sources agree on the steal table but publish conflicting HP figures. Silver Dragon also always drops Wing Edge after the battle. Level 58 is the enemy stat, not a party-level target; no party-level recommendation is inferred.",
+            text: "During Silver Dragon's fight, attempt to steal Elixir, Dragon Mail, and Kaiser Knuckles before defeating it. If you want its conditional Elixir drops, finish with a normal KO. Wind resistance reduces its dangerous wind attacks; status skills can help create time for steals.",
+            detail: "The sources agree on the steal table but publish conflicting HP figures. Silver Dragon always drops Wing Edge; GameFAQs also lists conditional Elixir drops in the Common, Uncommon, and Rare slots, and EliteGrindLab reports the same three slots. No drop rates are stated or inferred. Level 58 is the enemy stat, not a party-level target; no party-level recommendation is inferred.",
             objectiveIds: ["disc-3.portal-to-another-world.pandemonium-boss-steals", "disc-3.portal-to-another-world.pandemonium-climax"],
           },
           {
