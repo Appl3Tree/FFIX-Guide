@@ -8152,6 +8152,7 @@ const cottonRobeRecipe = synthesisRecipes.find((recipe) => recipe.id === "synthe
 const cottonRobeFfmasterSource = sources.find((source) => source.id === "ffmaster-synthesis");
 const cottonRobeEliteGrindLabSource = sources.find((source) => source.id === "elitegrindlab-synthesis");
 const cottonRobeJeggedSource = sources.find((source) => source.id === "jegged-synthesis");
+const cottonRobeFfUniverseSource = sources.find((source) => source.id === "ffuniverse-ff9-guide");
 const cottonRobeDisc4Objective = objectives.find((objective) => objective.id === "disc-4.return-to-gaia.updated-shops");
 const cottonRobeDisc4Section = walkthroughChapters.find((chapter) => chapter.areaId === "disc-4.return-to-gaia")?.sections.find((section) => section.id === "gaia-return-and-world-map");
 const cottonRobeDisc4Step = cottonRobeDisc4Section?.steps.find((step) => step.id === "gaia-return-shop-stock");
@@ -8167,6 +8168,9 @@ if (
   !cottonRobeDisc4Path.conditions.includes("Direct retrieval returned 402 Payment Required") ||
   !cottonRobeDisc4Path.conditions.includes("EliteGrindLab says Black Cat restocks heavily on Disc IV") ||
   !cottonRobeDisc4Path.conditions.includes("Jegged's complete synthesis list locates Cotton Robe at Black Mage Village only for Discs II–III, even as it explicitly labels other Black Mage Village recipes as Disc IV; this is table-only counterevidence and does not verify live stock") ||
+  !cottonRobeDisc4Path.conditions.includes("FFUniverse's Disc II Black Mage Village synthesis table lists Cotton Robe for 1,000 Gil") ||
+  !cottonRobeDisc4Path.conditions.includes("Its Disc IV return passage tells the player to shop for some new stock and presents selected Disc IV shop lists without claiming a complete carried-forward inventory") ||
+  !cottonRobeDisc4Path.sourceIds.includes("ffuniverse-ff9-guide") ||
   !cottonRobeDisc4Path.sourceIds.includes("jegged-synthesis") ||
   !cottonRobeDisc4Path.sourceIds.includes("elitegrindlab-synthesis") ||
   !cottonRobeDisc4Path.sourceIds.includes("ffmaster-synthesis") ||
@@ -8180,6 +8184,7 @@ if (
   !cottonRobeItem?.sourceIds.includes("ffwiki-synthesis") ||
   !cottonRobeItem?.sourceIds.includes("gamefaqs-equipment-33383") || !cottonRobeItem.sourceIds.includes("gamefaqs-item-ability-10332") || !cottonRobeItem.sourceIds.includes("gamefaqs-synthesis-perfect-60379") ||
   !cottonRobeItem.sourceIds.includes("jegged-synthesis") ||
+  !cottonRobeItem.sourceIds.includes("ffuniverse-ff9-guide") ||
   !cottonRobeRecipe?.sourceIds.includes("ffmaster-synthesis") ||
   !cottonRobeRecipe?.sourceIds.includes("drslice-black-cat-synthesis-disc4") ||
   !cottonRobeRecipe?.sourceIds.includes("ffwiki-armor") ||
@@ -8187,9 +8192,14 @@ if (
   !cottonRobeRecipe?.sourceIds.includes("gamefaqs-synthesis-perfect-60379") || !cottonRobeRecipe.sourceIds.includes("jegged-synthesis") || !cottonRobeRecipe.notes?.includes("does not identify the seller") ||
   !cottonRobeRecipe.notes?.includes("Jegged's complete synthesis list labels Cotton Robe at Black Mage Village for Discs II–III and gives no Disc IV Black Cat entry") ||
   !cottonRobeRecipe.notes?.includes("Disc IV shop tables in GameFAQs Shops, RPGClassics, Final Fantasy Exodus, and FFMASTER omit Cotton Robe") ||
+  !cottonRobeRecipe.sourceIds.includes("ffuniverse-ff9-guide") ||
+  !cottonRobeRecipe.notes?.includes("FFUniverse's Disc II Black Mage Village table also lists this formula for 1,000 Gil") ||
+  !cottonRobeRecipe.notes?.includes("does not claim a complete carried-forward inventory") ||
   !cottonRobeFfmasterSource?.notes?.includes("That Disc IV table enumerates the shop's recipes but omits Cotton Robe") ||
   !cottonRobeEliteGrindLabSource?.notes?.includes("limits its Black Cat table to recipes it presents as sold only there") ||
   !cottonRobeJeggedSource?.notes?.includes("For Cotton Robe, its complete synthesis list labels Black Mage Village as Discs II–III and gives no Disc IV Black Cat entry") ||
+  !cottonRobeFfUniverseSource?.notes?.includes("For Cotton Robe, its Disc II Black Mage Village synthesis table lists Wrist + Steepled Hat for 1,000 Gil") ||
+  !cottonRobeFfUniverseSource?.notes?.includes("does not claim a complete carried-forward inventory") ||
   !sources.find((source) => source.id === "drslice-black-cat-synthesis-disc4")?.notes.includes("The Disc IV recipe table also lists other recurring recipes but omits Cotton Robe") ||
   !sources.find((source) => source.id === "ffwiki-armor")?.notes.includes("search-indexed Cotton Robe row also lists Black Mage Village on Discs II–III") ||
   !sources.find((source) => source.id === "ffwiki-armor")?.notes.includes("Direct retrieval returned 402 Payment Required") ||
@@ -8200,12 +8210,14 @@ if (
   !cottonRobeDisc4Objective.sourceIds.includes("jegged-synthesis") ||
   !cottonRobeDisc4Objective.sourceIds.includes("ffwiki-armor") ||
   !cottonRobeDisc4Objective.sourceIds.includes("ffwiki-synthesis") ||
+  !cottonRobeDisc4Objective.sourceIds.includes("ffuniverse-ff9-guide") ||
   !cottonRobeDisc4Section?.sourceIds.includes("gamefaqs-synthesis-perfect-60379") ||
   !cottonRobeDisc4Section.sourceIds.includes("ffmaster-synthesis") ||
   !cottonRobeDisc4Section.sourceIds.includes("elitegrindlab-synthesis") ||
   !cottonRobeDisc4Section.sourceIds.includes("jegged-synthesis") ||
   !cottonRobeDisc4Section.sourceIds.includes("ffwiki-armor") ||
   !cottonRobeDisc4Section.sourceIds.includes("ffwiki-synthesis") ||
+  !cottonRobeDisc4Section.sourceIds.includes("ffuniverse-ff9-guide") ||
   !cottonRobeDisc4Step?.text.includes("Cotton Robe's Disc IV Black Cat recipe remains source-disputed") ||
   !cottonRobeDisc4Step?.detail?.includes("FFMASTER’s Japanese disc-indexed table enumerates the Disc IV recipes") ||
   !cottonRobeDisc4Step?.detail?.includes("EliteGrindLab says Black Cat restocks heavily on Disc IV but lists only recipes it presents as exclusive") ||
@@ -8213,6 +8225,8 @@ if (
   !cottonRobeDisc4Step?.detail?.includes("Jegged's complete synthesis list also labels Cotton Robe at Black Mage Village only for Discs II–III while explicitly dating other Black Mage Village recipes to Disc IV; treat this as table-only counterevidence, not live-menu proof") ||
   !cottonRobeDisc4Step?.detail?.includes("DrSlice's Disc IV Black Cat table lists Gold Choker for 1,300 Gil but omits Cotton Robe") ||
   !cottonRobeDisc4Step?.detail?.includes("Final Fantasy Wiki's search-indexed armor row also lists Black Mage Village on Discs II–III") ||
+  !cottonRobeMenuCheckStep?.detail?.includes("FFUniverse lists the 1,000-Gil Cotton Robe recipe in its earlier Disc II Black Mage Village table") ||
+  !cottonRobeMenuCheckStep?.detail?.includes("without claiming a complete carried-forward inventory") ||
   !cottonRobeDisc4Step?.detail?.includes("Direct retrieval returned 402 Payment Required")
 ) {
   errors.push("Cotton Robe's Disc IV Black Cat candidate must distinguish source-table scope from live stock, retain its linked Disc IV evidence, and remain window-unverified.");
