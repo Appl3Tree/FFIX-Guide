@@ -6980,6 +6980,14 @@ const hecteyesLootEncounterIds = [
   "encounter.return-to-gaia.lost-continent-world-map",
   "encounter.return-to-gaia.forgotten-continent-world-map",
 ];
+const grandDragonLootEncounterIds = [
+  "encounter.mist-continent-disc-1-2.popos-heights",
+  "encounter.mist-continent-disc-3.popos-heights",
+  "encounter.mist-continent-disc-4.popos-heights",
+  "encounter.return-to-gaia.mist-continent-world-map",
+  "encounter.return-to-gaia.outer-continent-world-map",
+  "encounter.return-to-gaia.forgotten-continent-world-map",
+];
 const vepalGreenLootEncounterIds = ["encounter.return-to-gaia.lost-continent-world-map"];
 const vepalRedLootEncounterIds = ["encounter.mount-gulug.common-pool"];
 const repeatableEnemyLootPaths = [
@@ -7046,6 +7054,12 @@ const repeatableEnemyLootPaths = [
   { id: "item-path.disc-3.lost-continent.vepal-red-ether-steal", itemId: "game-item.ether", enemyId: "enemy.vepal-red", method: "steal", slot: "rare", chapterId: "disc-3.lost-continent", encounterIds: vepalRedLootEncounterIds },
   { id: "item-path.disc-3.lost-continent.vepal-red-topaz-drop", itemId: "game-item.topaz", enemyId: "enemy.vepal-red", method: "drop", slot: "common", chapterId: "disc-3.lost-continent", encounterIds: vepalRedLootEncounterIds },
   { id: "item-path.disc-3.lost-continent.vepal-red-phoenix-down-drop", itemId: "game-item.phoenix-down", enemyId: "enemy.vepal-red", method: "drop", slot: "uncommon", chapterId: "disc-3.lost-continent", encounterIds: vepalRedLootEncounterIds },
+  { id: "item-path.disc-2.journey-to-treno.grand-dragon-tent-common-steal", itemId: "game-item.tent", enemyId: "enemy.grand-dragon", method: "steal", slot: "common", chapterId: "disc-2.journey-to-treno", encounterIds: grandDragonLootEncounterIds },
+  { id: "item-path.disc-2.journey-to-treno.grand-dragon-ether-uncommon-steal", itemId: "game-item.ether", enemyId: "enemy.grand-dragon", method: "steal", slot: "uncommon", chapterId: "disc-2.journey-to-treno", encounterIds: grandDragonLootEncounterIds },
+  { id: "item-path.disc-2.journey-to-treno.grand-dragon-rising-sun-rare-steal", itemId: "game-item.rising-sun", enemyId: "enemy.grand-dragon", method: "steal", slot: "rare", chapterId: "disc-2.journey-to-treno", encounterIds: grandDragonLootEncounterIds },
+  { id: "item-path.disc-2.journey-to-treno.grand-dragon-phoenix-down-common-drop", itemId: "game-item.phoenix-down", enemyId: "enemy.grand-dragon", method: "drop", slot: "common", chapterId: "disc-2.journey-to-treno", encounterIds: grandDragonLootEncounterIds },
+  { id: "item-path.disc-2.journey-to-treno.grand-dragon-ether-uncommon-drop", itemId: "game-item.ether", enemyId: "enemy.grand-dragon", method: "drop", slot: "uncommon", chapterId: "disc-2.journey-to-treno", encounterIds: grandDragonLootEncounterIds },
+  { id: "item-path.disc-2.journey-to-treno.grand-dragon-ether-rare-drop", itemId: "game-item.ether", enemyId: "enemy.grand-dragon", method: "drop", slot: "rare", chapterId: "disc-2.journey-to-treno", encounterIds: grandDragonLootEncounterIds },
 ] as const;
 if (itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.garuda").length !== 7) {
   errors.push("Garuda's repeatable loot crosswalk must include exactly its seven item-bearing steal and drop slots.");
@@ -7067,6 +7081,13 @@ if (vepalRedLootPaths.length !== 5 || vepalRedLootPaths.some((path) =>
   !path.sourceIds.includes("gamefaqs-enemy-list-71891") || !path.notes?.includes("not a fixed formation") ||
   (path.method === "steal" ? !path.conditions?.includes("Before defeating") : !path.conditions?.includes("normal KO victory")))) {
   errors.push("Vepal (Red)'s repeatable loot crosswalk must link all five item-bearing slots to the Mount Gulug pool, exact slot data, KO/steal window, and source provenance.");
+}
+const grandDragonLootPaths = itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.grand-dragon");
+if (grandDragonLootPaths.length !== 6 || grandDragonLootPaths.some((path) =>
+  !path.sourceIds.includes("rpgclassics-bestiary-c-g") ||
+  !path.notes?.includes("without slot tiers") ||
+  (path.method === "steal" ? !path.conditions?.includes("Before Grand Dragon is defeated") : !path.conditions?.includes("normal KO victory")))) {
+  errors.push("Grand Dragon's repeatable loot crosswalk must link all six item-bearing slots to the modeled Popos Heights and Disc IV pools with source caveats and conditional loot instructions.");
 }
 for (const expected of repeatableEnemyLootPaths) {
   const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);

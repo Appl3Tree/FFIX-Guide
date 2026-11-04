@@ -8,6 +8,10 @@ The project records the claim, source, relevant section, version/platform, acces
 
 The implementation remains incomplete. All 44 chapters are partially authored and source-linked through Necron and the ending on Disc IV. The 540-source register and walkthrough do not establish that the game's content has been comprehensively researched.
 
+## Grand Dragon repeatable loot crosswalk (2026-11-04)
+
+The [GameFAQs Enemy List](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/enemy-list) gives Grand Dragon's Common Tent, Uncommon Ether, and Rare Rising Sun steals, plus Common Phoenix Down, Uncommon Ether, and Rare Ether drops. [RPGClassics Bestiary C–G](https://shrines.rpgclassics.com/psx/ffix/bestiary2.shtml) lists the same item identities and broad locations (Popos Heights, Salvage Archipelago, and Sacrobless Island) without GameFAQs' slot labels. The [GameFAQs Monster List](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/20490) supplies terrain-specific Popos Heights encounters on Discs I/II, III, and IV; the Disc IV continent rosters remain broad summaries. Added six repeatable paths linked to all six modeled encounter groups. No enemy-specific steal/drop rates, exact tiles, formations, or current-release behavior are inferred.
+
 ## Vepal (Red) Mount Gulug loot crosswalk (2026-11-04)
 
 The [GameFAQs Enemy List](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/enemy-list) lists Vepal (Red)'s Common Hi-Potion, Semi-Rare Phoenix Pinion, and Rare Ether steal slots, plus Common Topaz and Uncommon Phoenix Down drops. Its [Lost Continent walkthrough](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/lost-continent) says Grenade and Vepal appear throughout Mount Gulug; the structured encounter keeps this as a location summary, not a fixed formation. Linked all five existing acquisition paths to the exact enemy slots and common pool. Drops require a normal KO, and enemy-specific steal/drop rates, formation sizes, and tiles remain unspecified.
