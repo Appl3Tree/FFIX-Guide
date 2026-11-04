@@ -6980,6 +6980,7 @@ const hecteyesLootEncounterIds = [
   "encounter.return-to-gaia.lost-continent-world-map",
   "encounter.return-to-gaia.forgotten-continent-world-map",
 ];
+const vepalGreenLootEncounterIds = ["encounter.return-to-gaia.lost-continent-world-map"];
 const repeatableEnemyLootPaths = [
   { id: "item-path.disc-2.outer-continent.cactuar-phoenix-down-common-steal", itemId: "game-item.phoenix-down", enemyId: "enemy.cactuar", method: "steal", slot: "common", chapterId: "disc-2.outer-continent", encounterIds: cactuarLootEncounterIds },
   { id: "item-path.disc-2.outer-continent.cactuar-tent-uncommon-steal", itemId: "game-item.tent", enemyId: "enemy.cactuar", method: "steal", slot: "uncommon", chapterId: "disc-2.outer-continent", encounterIds: cactuarLootEncounterIds },
@@ -7034,6 +7035,11 @@ const repeatableEnemyLootPaths = [
   { id: "item-path.disc-4.return-to-gaia.hecteyes-phoenix-down-common-drop", itemId: "game-item.phoenix-down", enemyId: "enemy.hecteyes", method: "drop", slot: "common", chapterId: "disc-4.return-to-gaia", encounterIds: hecteyesLootEncounterIds },
   { id: "item-path.disc-4.return-to-gaia.hecteyes-vaccine-uncommon-drop", itemId: "game-item.vaccine", enemyId: "enemy.hecteyes", method: "drop", slot: "uncommon", chapterId: "disc-4.return-to-gaia", encounterIds: hecteyesLootEncounterIds },
   { id: "item-path.disc-4.return-to-gaia.hecteyes-ether-rare-drop", itemId: "game-item.ether", enemyId: "enemy.hecteyes", method: "drop", slot: "rare", chapterId: "disc-4.return-to-gaia", encounterIds: hecteyesLootEncounterIds },
+  { id: "item-path.disc-4.return-to-gaia.vepal-green-hi-potion-common-steal", itemId: "game-item.hi-potion", enemyId: "enemy.vepal-green", method: "steal", slot: "common", chapterId: "disc-4.return-to-gaia", encounterIds: vepalGreenLootEncounterIds },
+  { id: "item-path.disc-4.return-to-gaia.vepal-green-phoenix-pinion-semi-rare-steal", itemId: "game-item.phoenix-pinion", enemyId: "enemy.vepal-green", method: "steal", slot: "semi-rare", chapterId: "disc-4.return-to-gaia", encounterIds: vepalGreenLootEncounterIds },
+  { id: "item-path.disc-4.return-to-gaia.vepal-green-ether-rare-steal", itemId: "game-item.ether", enemyId: "enemy.vepal-green", method: "steal", slot: "rare", chapterId: "disc-4.return-to-gaia", encounterIds: vepalGreenLootEncounterIds },
+  { id: "item-path.disc-4.return-to-gaia.vepal-green-hi-potion-common-drop", itemId: "game-item.hi-potion", enemyId: "enemy.vepal-green", method: "drop", slot: "common", chapterId: "disc-4.return-to-gaia", encounterIds: vepalGreenLootEncounterIds },
+  { id: "item-path.disc-4.return-to-gaia.vepal-green-echo-screen-uncommon-drop", itemId: "game-item.echo-screen", enemyId: "enemy.vepal-green", method: "drop", slot: "uncommon", chapterId: "disc-4.return-to-gaia", encounterIds: vepalGreenLootEncounterIds },
 ] as const;
 if (itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.garuda").length !== 7) {
   errors.push("Garuda's repeatable loot crosswalk must include exactly its seven item-bearing steal and drop slots.");
@@ -7045,6 +7051,10 @@ if (landWormLootPaths.length !== 7 || landWormLootPaths.some((path) => !path.sou
 const hecteyesLootPaths = itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.hecteyes");
 if (hecteyesLootPaths.length !== 6 || hecteyesLootPaths.some((path) => !path.sourceIds.includes("rpgclassics-kraken-bestiary"))) {
   errors.push("Hecteyes' repeatable loot crosswalk must include exactly its six item-bearing slots and RPGClassics provenance.");
+}
+const vepalGreenLootPaths = itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.vepal-green");
+if (vepalGreenLootPaths.length !== 5 || vepalGreenLootPaths.some((path) => !path.sourceIds.includes("rpgclassics-bestiary-t-z"))) {
+  errors.push("Vepal [Green]'s repeatable loot crosswalk must include exactly its five item-bearing slots and RPGClassics provenance.");
 }
 for (const expected of repeatableEnemyLootPaths) {
   const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);

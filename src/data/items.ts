@@ -6646,6 +6646,36 @@ const hecteyesRepeatableLootPaths: ItemAcquisitionPath[] = hecteyesRepeatableLoo
     hecteyesLootEncounterIds,
   ),
 }));
+const vepalGreenLootEncounterIds = ["encounter.return-to-gaia.lost-continent-world-map"];
+const vepalGreenRepeatableLootSlots = [
+  { method: "steal", slot: "common", itemId: "game-item.hi-potion", itemName: "Hi-Potion" },
+  { method: "steal", slot: "semi-rare", itemId: "game-item.phoenix-pinion", itemName: "Phoenix Pinion" },
+  { method: "steal", slot: "rare", itemId: "game-item.ether", itemName: "Ether" },
+  { method: "drop", slot: "common", itemId: "game-item.hi-potion", itemName: "Hi-Potion" },
+  { method: "drop", slot: "uncommon", itemId: "game-item.echo-screen", itemName: "Echo Screen" },
+] as const;
+const vepalGreenRepeatableLootPaths: ItemAcquisitionPath[] = vepalGreenRepeatableLootSlots.map((entry) => ({
+  id: `item-path.disc-4.return-to-gaia.vepal-green-${entry.itemId.replace("game-item.", "")}-${entry.slot}-${entry.method}`,
+  itemId: entry.itemId,
+  chapterId: "disc-4.return-to-gaia",
+  method: entry.method,
+  quantity: 1,
+  availability: "repeatable" as const,
+  conditions: entry.method === "steal"
+    ? `Before defeating Vepal [Green], Steal one ${entry.itemName} from its ${entry.slot} slot in the Disc IV Lost Continent encounter; each attempt can fail, and no Vepal-specific rate is inferred.`
+    : `After a normal KO victory against Vepal [Green], its ${entry.slot} drop slot can award one ${entry.itemName}; this is conditional, and no Vepal-specific rate is inferred.`,
+  notes: "GameFAQs lists Vepal [Green] in the Disc IV Lost Continent roster and gives its item tiers; RPGClassics lists the Lost Continent location and corroborates the item identities without tier labels. Exact tiles, formations, and enemy-specific rates are not inferred.",
+  enemyId: "enemy.vepal-green",
+  enemyLootSlot: entry.slot,
+  encounterIds: vepalGreenLootEncounterIds,
+  sourceIds: repeatableEnemyLootPathSources(
+    ["rpgclassics-bestiary-t-z"],
+    "enemy.vepal-green",
+    entry.method,
+    entry.slot,
+    vepalGreenLootEncounterIds,
+  ),
+}));
 
 const daliUndergroundLootSlots = [
   {
@@ -8573,6 +8603,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...garudaRepeatableLootPaths,
   ...landWormRepeatableLootPaths,
   ...hecteyesRepeatableLootPaths,
+  ...vepalGreenRepeatableLootPaths,
   ...daliUndergroundRegularLootPaths,
   ...lindblumKingdomLootPaths,
   ...condePetieFieldLootPaths,
