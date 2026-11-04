@@ -3559,6 +3559,7 @@ const tigerFangsDisc4CandidatePath = itemAcquisitionPaths.find((path) => path.id
 const ffwikiTigerFangsSource = sources.find((source) => source.id === "ffwiki-tiger-fangs");
 const jinsokuTigerFangsSource = sources.find((source) => source.id === "jinsoku-limited-items");
 const skaschTigerFangsSource = sources.find((source) => source.id === "skasch-perfect-save-guide");
+const raplaTigerFangsSource = sources.find((source) => source.id === "rapla-ff9-shops-disc3-4");
 const cour89DaguerreoShopsSource = sources.find((source) => source.id === "cour89-daguerreo-shops");
 const tigerFangsItem = gameItems.find((item) => item.id === "game-item.tiger-fangs");
 const tigerFangsAbilityClaims = equipmentAbilityClaims.filter((claim) => claim.itemId === "game-item.tiger-fangs");
@@ -3582,6 +3583,7 @@ if (!deathguiseWarning?.classification.includes("missable-opportunity") ||
   !deathguiseWarning.nextAvailability.includes("retain the Disc III copy if Duel Claws matters") ||
   !deathguiseWarning.sourceIds.includes("ffwiki-tiger-fangs") ||
   !deathguiseWarning.sourceIds.includes("jinsoku-limited-items") ||
+  !deathguiseWarning.sourceIds.includes("rapla-ff9-shops-disc3-4") ||
   !deathguiseWarning.sourceIds.includes("jegged-fist-weapons") ||
   !sources.find((source) => source.id === "jegged-fist-weapons")?.notes.includes("not a Disc IV shop inventory table") ||
   !ffwikiTigerFangsSource?.url.includes("Tiger_Fangs_%28Final_Fantasy_IX%29") ||
@@ -3590,6 +3592,10 @@ if (!deathguiseWarning?.classification.includes("missable-opportunity") ||
   !jinsokuTigerFangsSource?.url.endsWith("/ff9/item/warning_item.html") ||
   !jinsokuTigerFangsSource.notes.includes("does not give a price, identify a game build") ||
   !jinsokuTigerFangsSource.notes.includes("without resolving Caves of Narshe's conflicting Disc IV map listing") ||
+  !raplaTigerFangsSource?.url.endsWith("/item/shop_03.html") ||
+  !raplaTigerFangsSource.notes.includes("purchase limited until before entering Terra") ||
+  !raplaTigerFangsSource.notes.includes("changed Disc IV Daguerreo inventory that omits it") ||
+  !raplaTigerFangsSource.notes.includes("not verification of a live menu") ||
   !skaschTigerFangsSource?.notes.includes("defines a missable item as one that can no longer be purchased on Disc IV") ||
   !skaschTigerFangsSource.notes.includes("lists Tiger Fangs as P2 (Amarant plus one inventory copy) and B2 (two bought at Daguerreo)") ||
   !skaschTigerFangsSource.notes.includes("inference from the guide's definition, not direct inventory proof") ||
@@ -3600,10 +3606,11 @@ if (!deathguiseWarning?.classification.includes("missable-opportunity") ||
   !cour89DaguerreoShopsSource.notes.includes("not proof that the item is unavailable in game") ||
   !["cavesofnarshe-ff9-disc-4-map", "cour89-daguerreo-shops", "gamefaqs-shops-71891", "rpgclassics-shops", "jegged-fist-weapons", "gamefaqs-daguerreo-71891", "skasch-perfect-save-guide"].every((sourceId) => deathguiseWarning.sourceIds.includes(sourceId)) ||
   !deathguiseStealObjective ||
-  !["gamefaqs-shops-71891", "gamefaqs-chocobo-hot-cold-71891", "rpgclassics-synthesis", "rpgclassics-addons", "cavesofnarshe-ff9-disc-4-map", "cour89-daguerreo-shops", "rpgclassics-shops", "ffwiki-tiger-fangs", "jinsoku-limited-items", "jegged-fist-weapons", "gamefaqs-daguerreo-71891", "skasch-perfect-save-guide"].every((sourceId) => deathguiseStealObjective.sourceIds.includes(sourceId)) ||
+  !["gamefaqs-shops-71891", "gamefaqs-chocobo-hot-cold-71891", "rpgclassics-synthesis", "rpgclassics-addons", "cavesofnarshe-ff9-disc-4-map", "cour89-daguerreo-shops", "rpgclassics-shops", "ffwiki-tiger-fangs", "jinsoku-limited-items", "jegged-fist-weapons", "gamefaqs-daguerreo-71891", "skasch-perfect-save-guide", "rapla-ff9-shops-disc3-4"].every((sourceId) => deathguiseStealObjective.sourceIds.includes(sourceId)) ||
   !updatedShopsObjective ||
-  !["gamefaqs-shops-71891", "rpgclassics-shops", "cavesofnarshe-ff9-disc-4-map", "cour89-daguerreo-shops", "jinsoku-limited-items", "gamefaqs-daguerreo-71891", "skasch-perfect-save-guide"].every((sourceId) => updatedShopsObjective.sourceIds.includes(sourceId)) ||
+  !["gamefaqs-shops-71891", "rpgclassics-shops", "cavesofnarshe-ff9-disc-4-map", "cour89-daguerreo-shops", "jinsoku-limited-items", "gamefaqs-daguerreo-71891", "skasch-perfect-save-guide", "rapla-ff9-shops-disc3-4"].every((sourceId) => updatedShopsObjective.sourceIds.includes(sourceId)) ||
   !updatedShopsObjective.sourceIds.includes("ffwiki-tiger-fangs") ||
+  !updatedShopsObjective.sourceIds.includes("rapla-ff9-shops-disc3-4") ||
   !updatedShopsObjective.sourceIds.includes("jegged-fist-weapons") ||
   !blackBeltRecipe || blackBeltRecipe.resultItemId !== "game-item.black-belt" ||
   blackBeltRecipe.cost.amount !== 4000 || blackBeltRecipe.shopId !== "treno.synthesis-shop.disc-3-4" ||
@@ -3659,6 +3666,7 @@ if (!deathguiseWarning?.classification.includes("missable-opportunity") ||
   !tigerFangsDisc4CandidatePath.conditions.includes("Kamigame confirms Daguerreo and the same price without dating stock") ||
   !tigerFangsDisc4CandidatePath.conditions.includes("Cour89's Disc III table lists the item at 13,500 Gil, then its Disc IV table lists changed stock without Tiger Fangs") ||
   !tigerFangsDisc4CandidatePath.conditions.includes("does not verify this stock behavior by release/build") ||
+  !tigerFangsDisc4CandidatePath.conditions.includes("Rapla's Japanese shop_03 table marks the 13,500-Gil Daguerreo sale as limited to before entering Terra") ||
   !tigerFangsDisc4CandidatePath.conditions.includes("none resolves the positive Caves of Narshe Disc IV listing") ||
   !tigerFangsDisc4CandidatePath.conditions.includes("this implies a Disc III cutoff, but it is an inference from the table context rather than direct stock evidence") ||
   !tigerFangsDisc4CandidatePath.walkthroughObjectiveIds?.includes("disc-4.return-to-gaia.updated-shops") ||
@@ -3667,6 +3675,7 @@ if (!deathguiseWarning?.classification.includes("missable-opportunity") ||
   !necronElixirStealPath?.walkthroughObjectiveIds?.includes("disc-4.memoria.deathguise-steals") ||
   !deathguiseWalkthroughStep?.detail?.includes("Hades's drop table") ||
   !deathguiseWalkthroughStep.detail.includes("8,100 Gil total") ||
+  !deathguiseWalkthroughStep.detail.includes("Rapla's Japanese Disc III/IV tables mark the purchase limited to before Terra") ||
   !deathguiseWalkthroughStep.detail.includes("Caves of Narshe lists a Disc IV purchase, while Cour89 lists it only in its Disc III table and omits it from its changed Disc IV table") ||
   !deathguiseWalkthroughStep.detail.includes("Jegged's Fist Weapons page also lists Disc III only, but is not a Disc IV shop inventory") ||
   !deathguiseWalkthroughStep.detail.includes("Final Fantasy Wiki's indexed item page describes the 13,500-Gil Daguerreo Tiger Fangs purchase as missable before Shimmering Island") ||
@@ -13493,6 +13502,7 @@ if (
     !path || path.itemId !== itemId || !path.sourceIds.includes(finalStockWeaponSource)) ||
   finalStockWeaponAbilityClaims.length !== 4 || finalStockWeaponAbilityClaims.some((claim) => !claim.sourceIds.includes(finalStockWeaponSource)) ||
   !tigerFangsItem?.sourceIds.includes(finalStockTigerFangsSource) ||
+  !tigerFangsItem.sourceIds.includes("rapla-ff9-shops-disc3-4") ||
   !tigerFangsItem.sourceIds.includes("drslice-daguerreo-armory") ||
   finalStockAbilityPaths.length !== 11 ||
   finalStockAbilityClaims.length !== 8 || finalStockAbilityClaims.some(({ itemId, abilityName }) =>
@@ -13506,9 +13516,11 @@ if (
   finalStockAbilityPaths.some(({ itemId, path }) => !path || path.itemId !== itemId ||
     !finalStockAbilitySources.every((sourceId) => path.sourceIds.includes(sourceId))) ||
   !tigerFangsShopPath?.sourceIds.includes(finalStockTigerFangsSource) ||
+  !tigerFangsShopPath.sourceIds.includes("rapla-ff9-shops-disc3-4") ||
   !tigerFangsShopPath.sourceIds.includes(finalStockTigerFangsWindowSource) ||
   !tigerFangsShopPath.sourceIds.includes(finalStockTigerFangsInferenceSource) ||
   !tigerFangsDisc4CandidatePath?.sourceIds.includes(finalStockTigerFangsSource) ||
+  !tigerFangsDisc4CandidatePath.sourceIds.includes("rapla-ff9-shops-disc3-4") ||
   !tigerFangsDisc4CandidatePath.sourceIds.includes(finalStockTigerFangsWindowSource) ||
   !tigerFangsDisc4CandidatePath.sourceIds.includes(finalStockTigerFangsInferenceSource) ||
   tigerFangsAbilityClaims.length !== 2 || tigerFangsAbilityClaims.some((claim) => !claim.sourceIds.includes(finalStockTigerFangsSource)) ||
@@ -13518,6 +13530,7 @@ if (
   !finalStockAbilityWalkthrough?.sourceIds.includes(finalStockTigerFangsSource) ||
   !finalStockAbilityWalkthrough?.sourceIds.includes(finalStockTigerFangsWindowSource) ||
   !finalStockAbilityWalkthrough?.sourceIds.includes(finalStockTigerFangsInferenceSource) ||
+  !finalStockAbilityWalkthrough?.sourceIds.includes("rapla-ff9-shops-disc3-4") ||
   !finalStockAbilityWalkthroughStep.detail.includes("Final Fantasy Wiki's indexed item page says the 13,500-Gil Daguerreo purchase ends before the Shimmering Island portal") ||
   !finalStockAbilityWalkthroughStep.detail.includes("Jinsoku's Japanese limited-item list independently places the purchase at Daguerreo on Disc III") ||
   !finalStockAbilityWalkthroughStep.detail.includes("implying a Disc III cutoff from the table context without directly dating that row") ||
