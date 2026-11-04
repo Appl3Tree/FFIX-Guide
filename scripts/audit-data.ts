@@ -14500,6 +14500,74 @@ if (
 ) {
   errors.push("Mayor's Key must have a source-backed limited-window Key Item pickup linked to the Dali detour and Burman Coffee dependency.");
 }
+const storyKeyItemExpectedPaths = [
+  { itemId: "game-item.ticket", pathId: "item-path.disc-1.alexandria.ticket-starting-inventory", chapterId: "disc-1.alexandria", method: "starting-inventory", sourceIds: ["gamefaqs-alexandria-71891"], objectiveIds: [] },
+  { itemId: "game-item.silver-pendant", pathId: "item-path.disc-1.evil-forest.silver-pendant-escape-story-gift", chapterId: "disc-1.evil-forest", method: "quest-reward", sourceIds: ["gamefaqs-evil-forest-71891", "game8-silver-pendant"], objectiveIds: ["disc-1.evil-forest.treasure-sweep"] },
+  { itemId: "game-item.blanks-medicine", pathId: "item-path.disc-1.evil-forest.blanks-medicine", chapterId: "disc-1.evil-forest", method: "quest-reward", sourceIds: ["gamefaqs-evil-forest-71891", "jegged-evil-forest"], objectiveIds: ["disc-1.evil-forest.treasure-sweep"] },
+  { itemId: "game-item.continental-map", pathId: "item-path.disc-1.evil-forest.continental-map", chapterId: "disc-1.evil-forest", method: "quest-reward", sourceIds: ["gamefaqs-evil-forest-71891", "jegged-evil-forest"], objectiveIds: ["disc-1.evil-forest.treasure-sweep"] },
+  { itemId: "game-item.moogles-flute", pathId: "item-path.disc-1.evil-forest.moogles-flute", chapterId: "disc-1.evil-forest", method: "quest-reward", sourceIds: ["gamefaqs-evil-forest-71891", "jegged-evil-forest"], objectiveIds: ["disc-1.evil-forest.treasure-sweep", "disc-1.evil-forest.one-nag-too-many"] },
+  { itemId: "game-item.world-map", pathId: "item-path.disc-2.return-to-lindblum.world-map", chapterId: "disc-2.return-to-lindblum", method: "quest-reward", sourceIds: ["gamefaqs-return-to-lindblum-71891", "rpgclassics-disc-2-walkthrough", "cavesofnarshe-lindblum-walkthrough"], objectiveIds: ["disc-2.return-to-lindblum.treasure-sweep"] },
+  { itemId: "game-item.gate-pass", pathId: "item-path.disc-1.journey-to-burmecia.south-gate-gate-pass", chapterId: "disc-1.journey-to-burmecia", method: "quest-reward", sourceIds: ["gamefaqs-journey-to-burmecia-71891", "jegged-gizamaluke"], objectiveIds: ["disc-1.journey-to-burmecia.south-gate-pickups"] },
+  ...["entrance-soldier", "after-type-a", "left-path-soldier"].map((site) => ({
+    itemId: "game-item.gizamalukes-bell",
+    pathId: `item-path.disc-1.journey-to-burmecia.gizamaluke-bell-${site}`,
+    chapterId: "disc-1.journey-to-burmecia",
+    method: "quest-reward",
+    sourceIds: ["gamefaqs-journey-to-burmecia-71891", "jegged-gizamaluke", "rpgclassics-gizamaluke", "elitegrindlab-gizamaluke"],
+    objectiveIds: [],
+  })),
+  { itemId: "game-item.gizamalukes-bell", pathId: "item-path.disc-1.journey-to-burmecia.gizamaluke-bell-moogle-room-chest", chapterId: "disc-1.journey-to-burmecia", method: "chest", sourceIds: ["gamefaqs-journey-to-burmecia-71891", "jegged-gizamaluke", "rpgclassics-gizamaluke", "elitegrindlab-gizamaluke"], objectiveIds: [] },
+  ...(["blue", "green", "red", "yellow"] as const).map((color) => ({
+    itemId: `game-item.${color}-stone`,
+    pathId: `item-path.disc-2.conde-petie-mountain-path.${color}-stone`,
+    chapterId: "disc-2.conde-petie-mountain-path",
+    method: "fixed-pickup",
+    sourceIds: ["gamefaqs-conde-petie-mountain-path-71891", "jegged-conde-petie-mountain-path", "elitegrindlab-conde-petie-mountain-path"],
+    objectiveIds: ["disc-2.conde-petie-mountain-path.moonstone"],
+  })),
+  { itemId: "game-item.memory-earring", pathId: "item-path.disc-2.return-to-madain-sari.memory-earring", chapterId: "disc-2.return-to-madain-sari", method: "quest-reward", sourceIds: ["gamefaqs-return-to-madain-sari-71891", "jegged-return-to-madain-sari"], objectiveIds: ["disc-2.return-to-madain-sari.memory-earring"] },
+  { itemId: "game-item.desert-star", pathId: "item-path.disc-3.the-home-front.desert-star", chapterId: "disc-3.the-home-front", method: "quest-reward", sourceIds: ["gamefaqs-home-front-71891", "jegged-home-front"], objectiveIds: [] },
+  { itemId: "game-item.falcon-claw", pathId: "item-path.disc-3.the-home-front.falcon-claw", chapterId: "disc-3.the-home-front", method: "quest-reward", sourceIds: ["gamefaqs-home-front-71891", "jegged-home-front"], objectiveIds: [] },
+  { itemId: "game-item.supersoft", pathId: "item-path.disc-2.treno.supersoft-doctor-tot", chapterId: "disc-2.treno", method: "quest-reward", sourceIds: ["gamefaqs-treno-71891", "jegged-treno", "rpgclassics-disc-2-walkthrough"], objectiveIds: [] },
+  { itemId: "game-item.gulug-stone", pathId: "item-path.disc-3.forgotten-continent.gulug-stone-oeilvert", chapterId: "disc-3.forgotten-continent", method: "fixed-pickup", sourceIds: ["gamefaqs-journey-to-outer-continent-71891", "jegged-oeilvert", "gamerguides-oeilvert", "elitegrindlab-oeilvert"], objectiveIds: ["disc-3.forgotten-continent.oeilvert-treasures"] },
+  ...(["earth", "fire", "water", "wind"] as const).map((element) => ({
+    itemId: `game-item.${element}-mirror`,
+    pathId: `item-path.disc-3.ipsens-castle.${element}-mirror`,
+    chapterId: "disc-3.ipsens-castle",
+    method: "fixed-pickup",
+    sourceIds: ["gamefaqs-ipsens-castle-71891", "jegged-ipsens-castle", "flactem-ipsens-castle"],
+    objectiveIds: ["disc-3.ipsens-castle.mirrors"],
+  })),
+] as const;
+for (const expected of storyKeyItemExpectedPaths) {
+  const item = gameItems.find((candidate) => candidate.id === expected.itemId);
+  const path = itemAcquisitionPaths.find((candidate) => candidate.id === expected.pathId);
+  const requiredSources = ["jegged-key-items", "rpgclassics-key-items", ...expected.sourceIds];
+  if (!item || item.category !== "key-item" || !path || path.itemId !== expected.itemId ||
+    path.chapterId !== expected.chapterId || path.method !== expected.method || path.quantity !== 1 ||
+    path.availability !== "single-use" ||
+    !expected.objectiveIds.every((objectiveId) => path.walkthroughObjectiveIds?.includes(objectiveId)) ||
+    !requiredSources.every((sourceId) => sourceIds.has(sourceId) && item.sourceIds.includes(sourceId) && path.sourceIds.includes(sourceId))) {
+    errors.push(`Story Key Item path ${expected.pathId} must retain its identity, acquisition route, chapter, objective, and source links.`);
+  }
+}
+const conditionalBellRecovery = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.journey-to-burmecia.gizamaluke-bell-entrance-soldier-recovery");
+if (!conditionalBellRecovery || conditionalBellRecovery.itemId !== "game-item.gizamalukes-bell" ||
+  conditionalBellRecovery.availability !== "conditional" || conditionalBellRecovery.quantity !== 1 ||
+  !conditionalBellRecovery.conditions?.includes("not an extra guaranteed copy") ||
+  !["gamefaqs-journey-to-burmecia-71891", "cavesofnarshe-gizamaluke", "elitegrindlab-gizamaluke"]
+    .every((sourceId) => sourceIds.has(sourceId) && conditionalBellRecovery.sourceIds.includes(sourceId))) {
+  errors.push("Gizamaluke's Bell recovery reporting must remain a conditional, source-linked safety-net path, separate from the four regular award sites.");
+}
+const silverPendantPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.evil-forest.silver-pendant-escape-story-gift");
+const silverPendantStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-1.evil-forest")
+  ?.sections.flatMap((section) => section.steps).find((step) => step.id === "camp-ate-and-key-items");
+if (!silverPendantPath?.conditions?.includes("Jegged says Dagger carries it from the beginning") ||
+  !silverPendantStep?.detail.includes("timing differs by source") ||
+  !silverPendantStep.detail.includes("Jegged says Dagger carries it from the beginning") ||
+  !silverPendantStep.objectiveIds?.includes("disc-1.evil-forest.treasure-sweep")) {
+  errors.push("The Silver Pendant path and Evil Forest walkthrough must preserve the reported starting-inventory versus escape-sequence timing conflict.");
+}
 const pinwheelExpectedPathIds = [
   "item-path.disc-1.exploring-lindblum-kingdom.pinwheel-hot-cold-digging",
   "item-path.disc-2.madain-sari.pinwheel-morrison-shop",

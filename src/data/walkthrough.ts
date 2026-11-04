@@ -453,8 +453,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "camp-ate-and-key-items",
             kind: "required",
             text: "Continue through the petrification and campsite scenes. Blank gives Zidane the Continental Map and the camp sequence adds the Silver Pendant. Monty forces Teach Me, Mogster! Lesson 1 to play automatically; complete the tutorial and accept the Moogle's Flute.",
-            detail: "Lesson 1 is a tutorial ATE and does not count toward the Movie Critic achievement. The Moogle's Flute lets you call a Moogle from the world map to save or use a Tent. Control varies by platform; use the on-screen prompt for the selected release.",
-            objectiveIds: ["disc-1.evil-forest.movie-critic-ates", "disc-1.evil-forest.mogster-lesson-1"],
+            detail: "Silver Pendant timing differs by source: GameFAQs and Game8 place its automatic receipt during the escape/camp sequence as Garnet joins, while Jegged says Dagger carries it from the beginning. Check the Key Items screen rather than treating its exact first-inventory moment as verified. Lesson 1 is a tutorial ATE and does not count toward the Movie Critic achievement. The Moogle's Flute lets you call a Moogle from the world map to save or use a Tent. Control varies by platform; use the on-screen prompt for the selected release.",
+            objectiveIds: ["disc-1.evil-forest.treasure-sweep", "disc-1.evil-forest.movie-critic-ates", "disc-1.evil-forest.mogster-lesson-1"],
           },
           {
             id: "forest-treasure-check",
