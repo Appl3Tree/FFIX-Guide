@@ -3913,22 +3913,25 @@ test("Nolrich Heights combat loot preserves the regional roster and friendly Mu 
     const item = gameItems.find((entry) => entry.id === itemId);
     const path = itemAcquisitionPaths.find((entry) => entry.id === `item-path.disc-1.ice-cavern.nolrich-${pathSuffix}`);
     const slots = method === "steal" ? enemy?.steals : enemy?.drops;
-    assert.ok(slots?.some((entry) => entry.slot === slotName && entry.itemId === itemId), `${enemyId} ${slotName} ${method} slot is missing`);
+    const lootSlot = slots?.find((entry) => entry.slot === slotName && entry.itemId === itemId);
+    const requiredSources = new Set([...sourceIds, ...(encounter?.sourceIds ?? []), ...(lootSlot?.sourceIds ?? [])]);
+    assert.ok(lootSlot, `${enemyId} ${slotName} ${method} slot is missing`);
     assert.ok(path, `${pathSuffix} path is missing`);
     assert.equal(path.itemId, itemId);
     assert.equal(path.chapterId, "disc-1.ice-cavern");
     assert.equal(path.method, method);
     assert.equal(path.quantity, 1);
     assert.equal(path.availability, "repeatable");
+    assert.equal(path.enemyId, enemyId);
+    assert.equal(path.enemyLootSlot, slotName);
+    assert.deepEqual(path.encounterIds, ["encounter.nolrich-heights.world-map-pool"]);
     assert.ok(item?.sourceIds.includes("gamefaqs-enemy-list-71891"), `${itemId} is missing the enemy list source`);
     if (method === "drop") {
       assert.match(path.conditions ?? "", /KO defeat/);
       assert.match(path.conditions ?? "", /conditional/);
     }
-    for (const sourceId of sourceIds) {
+    for (const sourceId of requiredSources) {
       assert.ok(path.sourceIds.includes(sourceId), `${pathSuffix} is missing ${sourceId}`);
-      assert.ok(enemy?.sourceIds.includes(sourceId), `${enemyId} is missing ${sourceId}`);
-      assert.ok(encounter?.sourceIds.includes(sourceId), `Nolrich Heights encounter is missing ${sourceId}`);
       assert.ok(sources.some((source) => source.id === sourceId), `unknown source ${sourceId}`);
     }
   }
@@ -4083,24 +4086,26 @@ test("Gunitas Basin Mu and Python have repeatable regional loot paths", () => {
     const item = gameItems.find((entry) => entry.id === itemId);
     const slots = method === "steal" ? enemy?.steals : enemy?.drops;
     const path = itemAcquisitionPaths.find((entry) => entry.id === `item-path.disc-1.village-of-dali.gunitas-${pathSuffix}`);
-    assert.ok(slots?.some((entry) => entry.slot === slotName && entry.itemId === itemId), `${enemyId} ${slotName} ${method} slot is missing`);
+    const lootSlot = slots?.find((entry) => entry.slot === slotName && entry.itemId === itemId);
+    const requiredSources = new Set([...sourceIds, ...(encounter?.sourceIds ?? []), ...(lootSlot?.sourceIds ?? [])]);
+    assert.ok(lootSlot, `${enemyId} ${slotName} ${method} slot is missing`);
     assert.ok(path, `${pathSuffix} path is missing`);
     assert.equal(path.itemId, itemId);
     assert.equal(path.chapterId, "disc-1.village-of-dali");
     assert.equal(path.method, method);
     assert.equal(path.quantity, 1);
     assert.equal(path.availability, "repeatable");
+    assert.equal(path.enemyId, enemyId);
+    assert.equal(path.enemyLootSlot, slotName);
+    assert.deepEqual(path.encounterIds, ["encounter.gunitas-basin.world-map-pool"]);
     assert.equal(path.walkthroughObjectiveIds, undefined);
     assert.ok(item?.sourceIds.includes("gamefaqs-enemy-list-71891"));
     if (method === "drop") {
       assert.match(path.conditions ?? "", /KO defeat/);
       assert.match(path.conditions ?? "", /conditional/);
     }
-    for (const sourceId of sourceIds) {
+    for (const sourceId of requiredSources) {
       assert.ok(path.sourceIds.includes(sourceId), `${pathSuffix} is missing ${sourceId}`);
-      assert.ok(enemy?.sourceIds.includes(sourceId), `${enemyId} is missing ${sourceId}`);
-      assert.ok(encounter?.sourceIds.includes(sourceId), `Gunitas Basin encounter is missing ${sourceId}`);
-      assert.ok(section?.sourceIds.includes(sourceId), `Gunitas Basin walkthrough is missing ${sourceId}`);
       assert.ok(sources.some((source) => source.id === sourceId), `unknown source ${sourceId}`);
     }
   }

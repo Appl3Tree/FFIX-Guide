@@ -315,6 +315,18 @@ const gunitasBasinLootSources = [
   "gamefaqs-evil-forest-71891",
   "jegged-evil-forest",
 ];
+const regionalRepeatableLootPathSources = (
+  routeSourceIds: string[],
+  enemyId: string,
+  method: "steal" | "drop",
+  slotName: EnemyTableSlot,
+  encounterId: string,
+) => {
+  const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+  const lootSlot = (method === "steal" ? enemy?.steals : enemy?.drops)?.find((entry) => entry.slot === slotName);
+  const encounter = enemyEncounters.find((entry) => entry.id === encounterId);
+  return [...new Set([...routeSourceIds, ...(encounter?.sourceIds ?? []), ...(lootSlot?.sourceIds ?? [])])];
+};
 const grottoRegularLootSources = [
   "gamefaqs-enemy-list-71891",
   "gamefaqs-journey-to-burmecia-71891",
@@ -5822,7 +5834,10 @@ const nolrichHeightsRegularLootPaths: ItemAcquisitionPath[] = nolrichHeightsRegu
     availability: "repeatable" as const,
     conditions: `${enemy.enemyName}'s ${entry.slot} steal slot lists this item in repeatable Nolrich Heights world-map encounters.`,
     notes: "The route sources list these as the standard combat forms; the friendly Mu is a separate encounter. Slot odds are not inferred here.",
-    sourceIds: nolrichHeightsLootSources,
+    enemyId: enemy.enemyId,
+    enemyLootSlot: entry.slot,
+    encounterIds: ["encounter.nolrich-heights.world-map-pool"],
+    sourceIds: regionalRepeatableLootPathSources(nolrichHeightsLootSources, enemy.enemyId, "steal", entry.slot, "encounter.nolrich-heights.world-map-pool"),
   })),
   ...enemy.drops.map((entry) => ({
     id: `item-path.disc-1.ice-cavern.nolrich-${enemy.enemySlug}-${entry.itemId.replace("game-item.", "")}-${entry.slot}-drop`,
@@ -5833,7 +5848,10 @@ const nolrichHeightsRegularLootPaths: ItemAcquisitionPath[] = nolrichHeightsRegu
     availability: "repeatable" as const,
     conditions: `On a KO defeat, ${enemy.enemyName}'s ${entry.slot} drop slot can yield this item in repeatable Nolrich Heights world-map encounters; this slot is conditional.`,
     notes: "GameFAQs states that non-KO victories do not award drops. No item from these conditional slots is guaranteed.",
-    sourceIds: nolrichHeightsLootSources,
+    enemyId: enemy.enemyId,
+    enemyLootSlot: entry.slot,
+    encounterIds: ["encounter.nolrich-heights.world-map-pool"],
+    sourceIds: regionalRepeatableLootPathSources(nolrichHeightsLootSources, enemy.enemyId, "drop", entry.slot, "encounter.nolrich-heights.world-map-pool"),
   })),
 ]);
 
@@ -5848,7 +5866,10 @@ const gunitasBasinRegularLootPaths: ItemAcquisitionPath[] = gunitasBasinRegularL
     availability: "repeatable" as const,
     conditions: `${enemy.enemyName}'s ${entry.slot} steal slot lists this item in repeatable Gunitas Basin world-map encounters.`,
     notes: "GameFAQs and the route sources list this standard combat enemy in Gunitas Basin. The regional encounter rate and exact formation are not published; the friendly Mu is a separate encounter.",
-    sourceIds: gunitasBasinLootSources,
+    enemyId: enemy.enemyId,
+    enemyLootSlot: entry.slot,
+    encounterIds: ["encounter.gunitas-basin.world-map-pool"],
+    sourceIds: regionalRepeatableLootPathSources(gunitasBasinLootSources, enemy.enemyId, "steal", entry.slot, "encounter.gunitas-basin.world-map-pool"),
   })),
   ...enemy.drops.map((entry) => ({
     id: `item-path.disc-1.village-of-dali.gunitas-${enemy.enemySlug}-${entry.itemId.replace("game-item.", "")}-${entry.slot}-drop`,
@@ -5859,7 +5880,10 @@ const gunitasBasinRegularLootPaths: ItemAcquisitionPath[] = gunitasBasinRegularL
     availability: "repeatable" as const,
     conditions: `On a KO defeat, ${enemy.enemyName}'s ${entry.slot} drop slot can yield this item in repeatable Gunitas Basin world-map encounters; this slot is conditional.`,
     notes: "GameFAQs states that non-KO victories do not award drops. The route sources list this standard combat enemy in Gunitas Basin; no formation rate is inferred.",
-    sourceIds: gunitasBasinLootSources,
+    enemyId: enemy.enemyId,
+    enemyLootSlot: entry.slot,
+    encounterIds: ["encounter.gunitas-basin.world-map-pool"],
+    sourceIds: regionalRepeatableLootPathSources(gunitasBasinLootSources, enemy.enemyId, "drop", entry.slot, "encounter.gunitas-basin.world-map-pool"),
   })),
 ]);
 

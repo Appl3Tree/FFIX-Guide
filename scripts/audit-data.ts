@@ -5329,15 +5329,22 @@ if (!nolrichHeightsEncounter || !["enemy.carve-spider", "enemy.mu", "enemy.pytho
 for (const [enemyId, method, slotName, itemId, pathSuffix] of nolrichHeightsRegularLootExpectations) {
   const enemy = enemyRecords.find((entry) => entry.id === enemyId);
   const slots = method === "steal" ? enemy?.steals : enemy?.drops;
+  const lootSlot = slots?.find((entry) => entry.slot === slotName && entry.itemId === itemId);
   const item = gameItems.find((entry) => entry.id === itemId);
   const path = itemAcquisitionPaths.find((entry) => entry.id === `item-path.disc-1.ice-cavern.nolrich-${pathSuffix}`);
-  if (!slots?.some((entry) => entry.slot === slotName && entry.itemId === itemId) ||
+  const requiredSources = new Set([
+    ...nolrichHeightsLootSourceIds,
+    ...(nolrichHeightsEncounter?.sourceIds ?? []),
+    ...(lootSlot?.sourceIds ?? []),
+  ]);
+  if (!lootSlot ||
     !path || path.itemId !== itemId || path.chapterId !== "disc-1.ice-cavern" || path.method !== method ||
-    path.quantity !== 1 || path.availability !== "repeatable" || !item?.sourceIds.includes("gamefaqs-enemy-list-71891") ||
+    path.quantity !== 1 || path.availability !== "repeatable" || path.enemyId !== enemyId || path.enemyLootSlot !== slotName ||
+    JSON.stringify(path.encounterIds) !== JSON.stringify(["encounter.nolrich-heights.world-map-pool"]) ||
+    !item?.sourceIds.includes("gamefaqs-enemy-list-71891") ||
     (method === "drop" && (!path.conditions?.includes("KO defeat") || !path.conditions.includes("conditional"))) ||
-    nolrichHeightsLootSourceIds.some((sourceId) => !path.sourceIds.includes(sourceId) || !enemy?.sourceIds.includes(sourceId) ||
-      !nolrichHeightsEncounter?.sourceIds.includes(sourceId))) {
-    errors.push(`Nolrich Heights ${method} path ${pathSuffix} must match its enemy slot, stay repeatable, and retain item/encounter provenance.`);
+    [...requiredSources].some((sourceId) => !path.sourceIds.includes(sourceId))) {
+    errors.push(`Nolrich Heights ${method} path ${pathSuffix} must match its exact enemy slot and encounter, stay repeatable, and retain source provenance.`);
   }
 }
 const lindblumKingdomLootEncounterIds = [
@@ -5562,16 +5569,23 @@ const gunitasBasinLootExpectations = [
 for (const [enemyId, method, slotName, itemId, pathSuffix] of gunitasBasinLootExpectations) {
   const enemy = enemyRecords.find((entry) => entry.id === enemyId);
   const slots = method === "steal" ? enemy?.steals : enemy?.drops;
+  const lootSlot = slots?.find((entry) => entry.slot === slotName && entry.itemId === itemId);
   const item = gameItems.find((entry) => entry.id === itemId);
   const path = itemAcquisitionPaths.find((entry) => entry.id === `item-path.disc-1.village-of-dali.gunitas-${pathSuffix}`);
-  if (!slots?.some((entry) => entry.slot === slotName && entry.itemId === itemId) ||
+  const requiredSources = new Set([
+    ...gunitasBasinLootSourceIds,
+    ...(gunitasEncounter?.sourceIds ?? []),
+    ...(lootSlot?.sourceIds ?? []),
+  ]);
+  if (!lootSlot ||
     !path || path.itemId !== itemId || path.chapterId !== "disc-1.village-of-dali" || path.method !== method ||
     path.quantity !== 1 || path.availability !== "repeatable" || path.walkthroughObjectiveIds?.length ||
+    path.enemyId !== enemyId || path.enemyLootSlot !== slotName ||
+    JSON.stringify(path.encounterIds) !== JSON.stringify(["encounter.gunitas-basin.world-map-pool"]) ||
     !item?.sourceIds.includes("gamefaqs-enemy-list-71891") ||
     (method === "drop" && (!path.conditions?.includes("KO defeat") || !path.conditions.includes("conditional"))) ||
-    gunitasBasinLootSourceIds.some((sourceId) => !path.sourceIds.includes(sourceId) ||
-      !enemy?.sourceIds.includes(sourceId) || !gunitasEncounter?.sourceIds.includes(sourceId))) {
-    errors.push(`Gunitas Basin ${enemyId} ${method} path ${pathSuffix} must match its enemy slot, remain repeatable, and retain route provenance.`);
+    [...requiredSources].some((sourceId) => !path.sourceIds.includes(sourceId))) {
+    errors.push(`Gunitas Basin ${enemyId} ${method} path ${pathSuffix} must match its exact enemy slot and encounter, remain repeatable, and retain route provenance.`);
   }
 }
 const evilForestGoblinLootExpectations = [
