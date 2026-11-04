@@ -6564,6 +6564,14 @@ const cleyraTrunkLootSlots = [
   },
 ] as const;
 
+const cleyraTrunkEncounterIdsFor = (enemySlug: string) => {
+  const enemyId = `enemy.${enemySlug}`;
+  return enemyEncounters
+    .filter((encounter) => encounter.chapterId === "disc-2.cleyra" &&
+      encounter.id.startsWith("encounter.cleyra-trunk.") &&
+      encounter.formation.some((member) => member.enemyId === enemyId))
+    .map((encounter) => encounter.id);
+};
 const cleyraTrunkLootPaths: ItemAcquisitionPath[] = cleyraTrunkLootSlots.flatMap((enemy) => [
   ...enemy.steals.map((entry) => ({
     id: `item-path.disc-2.cleyra.trunk-loot-${enemy.enemySlug}-${entry.itemId.replace("game-item.", "")}-${entry.slot}-steal`,
@@ -6574,6 +6582,9 @@ const cleyraTrunkLootPaths: ItemAcquisitionPath[] = cleyraTrunkLootSlots.flatMap
     availability: "limited-window" as const,
     conditions: `${enemy.enemyName}'s ${entry.slot} steal slot lists this item in Cleyra Trunk encounters during the story visit; success is not guaranteed.`,
     notes: "This is the Cleyra Trunk encounter opportunity before the area closes after the post-Beatrix departure to the Red Rose. Sources document chest recovery on the forced return after Antlion but do not establish that random encounters remain available on that return.",
+    enemyId: `enemy.${enemy.enemySlug}`,
+    enemyLootSlot: entry.slot,
+    encounterIds: cleyraTrunkEncounterIdsFor(enemy.enemySlug),
     sourceIds: cleyraTrunkLootSources,
   })),
   ...enemy.drops.map((entry) => ({
@@ -6591,6 +6602,9 @@ const cleyraTrunkLootPaths: ItemAcquisitionPath[] = cleyraTrunkLootSlots.flatMap
       : entry.slot === "always"
         ? "The enemy table marks this as an Always drop, subject to the KO requirement for enemy drops. The Trunk closes after the post-Beatrix departure to the Red Rose."
         : "The enemy table marks this as a conditional drop; non-KO victories award no drops. The Trunk closes after the post-Beatrix departure to the Red Rose.",
+    enemyId: `enemy.${enemy.enemySlug}`,
+    enemyLootSlot: entry.slot,
+    encounterIds: cleyraTrunkEncounterIdsFor(enemy.enemySlug),
     sourceIds: cleyraTrunkLootSources,
   })),
 ]);

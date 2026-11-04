@@ -7300,11 +7300,16 @@ for (const [enemyId, method, slotName, itemId] of cleyraTrunkLootExpectations) {
   const pathSuffix = `${enemyId.replace("enemy.", "")}-${itemId.replace("game-item.", "")}-${slotName}-${method}`;
   const path = itemAcquisitionPaths.find((entry) => entry.id === `${cleyraTrunkLootPrefix}${pathSuffix}`);
   const item = gameItems.find((record) => record.id === itemId);
+  const encounterIds = enemyEncounters.filter((encounter) => encounter.chapterId === "disc-2.cleyra" &&
+    encounter.id.startsWith("encounter.cleyra-trunk.") &&
+    encounter.formation.some((member) => member.enemyId === enemyId)).map((encounter) => encounter.id);
   const trunkRandomEncounter = enemy?.encounterIds
     .map((encounterId) => enemyEncounters.find((record) => record.id === encounterId))
     .some((encounter) => encounter?.chapterId === "disc-2.cleyra" && encounter.kind === "random-pool");
   if (!slots?.some((slot) => slot.slot === slotName && slot.itemId === itemId) || !trunkRandomEncounter ||
     !path || path.itemId !== itemId || path.chapterId !== "disc-2.cleyra" || path.method !== method ||
+    path.enemyId !== enemyId || path.enemyLootSlot !== slotName ||
+    JSON.stringify(path.encounterIds) !== JSON.stringify(encounterIds) ||
     path.quantity !== 1 || path.availability !== "limited-window" || path.walkthroughObjectiveIds?.length ||
     !item?.sourceIds.includes("gamefaqs-enemy-list-71891") || !path.notes?.includes("Trunk") ||
     (method === "steal" && !path.conditions?.includes("success is not guaranteed")) ||

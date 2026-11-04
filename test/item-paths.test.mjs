@@ -4765,12 +4765,18 @@ test("Cleyra Trunk enemies have limited-window paths for all item-bearing loot s
       const encounter = encounters.get(id);
       return id.startsWith("encounter.cleyra-trunk.") && encounter?.kind === "random-pool";
     });
+    const expectedEncounterIds = enemyEncounters.filter((encounter) => encounter.chapterId === "disc-2.cleyra" &&
+      encounter.id.startsWith("encounter.cleyra-trunk.") &&
+      encounter.formation.some((member) => member.enemyId === enemyId)).map((encounter) => encounter.id);
     assert.ok(slots?.some((entry) => entry.slot === slotName && entry.itemId === itemId), `${enemyId} ${slotName} ${method} slot missing`);
     assert.ok(hasTrunkRandomPool, `${enemyId} is missing a Cleyra Trunk random pool`);
     assert.ok(path, `${suffix} item path missing`);
     assert.equal(path.itemId, itemId);
     assert.equal(path.chapterId, "disc-2.cleyra");
     assert.equal(path.method, method);
+    assert.equal(path.enemyId, enemyId);
+    assert.equal(path.enemyLootSlot, slotName);
+    assert.deepEqual(path.encounterIds, expectedEncounterIds);
     assert.equal(path.quantity, 1);
     assert.equal(path.availability, "limited-window");
     assert.equal(path.walkthroughObjectiveIds, undefined);
