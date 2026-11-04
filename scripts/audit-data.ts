@@ -7026,23 +7026,46 @@ const outerMarshLootPaths = [
   ["item-path.disc-2.journey-to-outer-continent.outer-marsh-gigan-toad-b-potion-drop", "enemy.gigan-toad-b", "game-item.potion", "drop", "common"],
   ["item-path.disc-2.journey-to-outer-continent.outer-marsh-gigan-toad-b-echo-screen-drop", "enemy.gigan-toad-b", "game-item.echo-screen", "drop", "uncommon"],
 ] as const;
+const outerMarshExpectedLootEncounterIds = ["encounter.qus-marsh.outer-continent-disc-ii-pool"];
 for (const [pathId, enemyId, itemId, method, slot] of outerMarshLootPaths) {
   const path = itemAcquisitionPaths.find((entry) => entry.id === pathId);
   const enemy = enemyRecords.find((entry) => entry.id === enemyId);
   const lootTable = method === "steal" ? enemy?.steals : enemy?.drops;
+  const lootSlot = lootTable?.find((entry) => entry.itemId === itemId && entry.slot === slot);
+  const encounterSourceIds = outerMarshExpectedLootEncounterIds.flatMap((encounterId) => enemyEncounters.find((entry) => entry.id === encounterId)?.sourceIds ?? []);
   if (!path || path.itemId !== itemId || path.chapterId !== "disc-2.journey-to-outer-continent" ||
     path.method !== method || path.availability !== "repeatable" ||
+    path.enemyId !== enemyId || path.enemyLootSlot !== slot ||
+    JSON.stringify(path.encounterIds ?? []) !== JSON.stringify(outerMarshExpectedLootEncounterIds) ||
     !path.sourceIds.includes("gamefaqs-enemy-list-71891") ||
-    !lootTable?.some((entry) => entry.itemId === itemId && entry.slot === slot)) {
+    !lootSlot ||
+    !enemy?.sourceIds.every((sourceId) => path.sourceIds.includes(sourceId)) ||
+    !encounterSourceIds.every((sourceId) => path.sourceIds.includes(sourceId)) ||
+    !lootSlot.sourceIds.every((sourceId) => path.sourceIds.includes(sourceId)) ||
+    (method === "steal" && !path.conditions.includes("steal attempts can fail")) ||
+    (method === "drop" && (!path.conditions.includes("normal KO") || !path.conditions.includes("conditional")))) {
     errors.push(`Outer Continent Qu's Marsh item path ${pathId} must match its repeatable enemy-table loot slot.`);
   }
 }
 const sahaginLootPaths = itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.sahagin");
+const giganToadBLootPaths = itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.gigan-toad-b");
 const sahaginWalkthroughSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.outer-continent")
   ?.sections.find((section) => section.id === "outer-continent-world-map");
 const sahaginLootStep = sahaginWalkthroughSection?.steps.find((step) => step.id === "outer-continent-qu-marsh-sahagin-loot");
+const giganToadBLootStep = sahaginWalkthroughSection?.steps.find((step) => step.id === "outer-continent-qu-marsh-gigan-toad-b-loot");
 if (
   sahaginLootPaths.length !== 4 ||
+  giganToadBLootPaths.length !== 3 ||
+  !giganToadBRecord?.stats.find((stat) => stat.field === "HP")?.sourceIds.includes("rpgclassics-bestiary-c-g") ||
+  !giganToadBRecord?.steals.find((slot) => slot.slot === "common")?.sourceIds.includes("rpgclassics-bestiary-c-g") ||
+  !giganToadBRecord?.drops.find((slot) => slot.slot === "common")?.sourceIds.includes("rpgclassics-bestiary-c-g") ||
+  !giganToadBRecord?.drops.find((slot) => slot.slot === "uncommon")?.sourceIds.includes("rpgclassics-bestiary-c-g") ||
+  !giganToadBLootStep?.text.includes("steal Ore (Common)") ||
+  !giganToadBLootStep.text.includes("normal KO") ||
+  !giganToadBLootStep.text.includes("Potion (Common)") ||
+  !giganToadBLootStep.text.includes("Echo Screen (Uncommon)") ||
+  !giganToadBLootStep.text.includes("conditional") ||
+  !giganToadBLootStep.detail?.includes("No drop odds or encounter rate are inferred") ||
   !sahaginRecord?.steals.find((slot) => slot.slot === "common")?.sourceIds.includes("opatil-steal-list") ||
   !sahaginRecord?.steals.find((slot) => slot.slot === "rare")?.sourceIds.includes("opatil-steal-list") ||
   !sahaginRecord?.drops.find((slot) => slot.slot === "uncommon")?.sourceIds.includes("opatil-drop-list") ||

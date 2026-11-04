@@ -1,6 +1,8 @@
 # Research sources and method
 
 Last updated: 2026-11-04
+Gigan Toad [B] loot review (2026-11-04): GameFAQs' Enemy List provides the Common Ore steal, Common Potion drop, Uncommon Echo Screen drop, and exact slot tiers for the level-7/297-HP form. RPGClassics lists the same stats and item identities without slot tiers or an [A]/[B] label; EliteGrindLab distinguishes the level-7, 297-HP form from the level-6, 242-HP form. Flactem places the second marsh after Fossil Roo and identifies Gigan Toad as a Frog Drop teacher. The route links only the identified Outer Continent pool, assumes no rates or encounter frequency, and marks drops conditional on normal KO.
+
 
 ## Method
 

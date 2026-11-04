@@ -7108,11 +7108,11 @@ const lindblumAreaEnemyRecords: EnemyRecord[] = [
     name: "Gigan Toad [B]",
     encounterIds: ["encounter.qus-marsh.outer-continent-disc-ii-pool"],
     stats: [
-      ...crossCheckedStats([["level", 7], ["HP", 297]], [enemyListSourceId, "elitegrindlab-qus-marsh"]),
+      ...crossCheckedStats([["level", 7], ["HP", 297]], [enemyListSourceId, "elitegrindlab-qus-marsh", "rpgclassics-bestiary-c-g"]),
       ...sourcedStats([["MP", 280], ["EXP", 0], ["AP", 0], ["Gil", 0]], [enemyListSourceId]),
     ],
-    steals: [enemyLoot("common", "game-item.ore"), enemyLoot("uncommon", null, "Nothing"), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", null, "Nothing")],
-    drops: [enemyLoot("always", null, "Nothing"), enemyLoot("common", "game-item.potion"), enemyLoot("uncommon", "game-item.echo-screen"), enemyLoot("rare", null, "Nothing")],
+    steals: [sourcedLoot("common", "game-item.ore", [enemyListSourceId, "rpgclassics-bestiary-c-g"]), enemyLoot("uncommon", null, "Nothing"), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", null, "Nothing")],
+    drops: [enemyLoot("always", null, "Nothing"), sourcedLoot("common", "game-item.potion", [enemyListSourceId, "rpgclassics-bestiary-c-g"]), sourcedLoot("uncommon", "game-item.echo-screen", [enemyListSourceId, "rpgclassics-bestiary-c-g"]), enemyLoot("rare", null, "Nothing")],
     facts: [
       enemyFact("type", "None"), enemyFact("elemental-weakness", "Lightning"), enemyFact("elemental-resistance", "Water (absorbs)"),
       enemyFact("status-vulnerability", "Darkness, KO, Doom, Freeze, Heat, Mini, Petrify, Poison, Silence, Sleep, Slow, Stop, Trouble, and Venom"),
@@ -7122,8 +7122,8 @@ const lindblumAreaEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Frog Drop", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891", "flactem-disc-2-fossil-roo-outer-continent"], objectiveIds: [outerContinentMarshBlueMagicObjectiveId] }],
     strategies: [{ title: "Learn Frog Drop and use Lightning", detail: "This stronger, level-7 table is a later variant of Gigan Toad [A], not a replacement for the first-marsh form. It is weak to Lightning, absorbs Water, and can put a character to sleep with Glowing Eyes. Quina can learn Frog Drop by eating it if the skill is still missing.", sourceIds: [enemyListSourceId, "elitegrindlab-qus-marsh", "flactem-disc-2-fossil-roo-outer-continent"] }],
     routeObjectiveIds: [outerContinentMarshBlueMagicObjectiveId],
-    notes: ["GameFAQs identifies Gigan Toad [B] as a distinct level-7 variant with 297 HP and a different steal/drop table from the level-6, 242-HP Gigan Toad [A]. EliteGrindLab independently distinguishes the higher-level later-marsh form. This record is scoped to the Outer Continent marsh encounter."],
-  }, outerContinentMarshChapterId, outerContinentMarshSources),
+    notes: ["GameFAQs identifies Gigan Toad [B] as a distinct level-7 variant with 297 HP and a different steal/drop table from the level-6, 242-HP Gigan Toad [A]. RPGClassics independently lists a level-7, 297-HP Gigan Toad with an Ore steal plus Potion/Echo Screen drops, but does not identify the [A]/[B] label or slot tiers; EliteGrindLab distinguishes the higher-level later-marsh form. This record is scoped to the Outer Continent marsh encounter."],
+  }, outerContinentMarshChapterId, [...outerContinentMarshSources, "rpgclassics-bestiary-c-g"]),
   chapterBoss({
     id: "enemy.quale",
     name: "Quale",

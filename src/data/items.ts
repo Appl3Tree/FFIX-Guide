@@ -9118,6 +9118,7 @@ const giganOctopusLootEncounterIds = [
 ];
 const whaleZombieLootEncounterIds = giganOctopusLootEncounterIds.filter((id) => id !== "encounter.return-to-gaia.forgotten-continent-world-map");
 const sahaginLootEncounterIds = ["encounter.qus-marsh.outer-continent-disc-ii-pool"];
+const giganToadBLootEncounterIds = sahaginLootEncounterIds;
 const griffinLootEncounterIds = [
   "encounter.outer-continent.dirt-pool",
   "encounter.outer-continent.grass-pool",
@@ -10926,8 +10927,12 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     method: "steal",
     quantity: 1,
     availability: "repeatable",
-    conditions: "Gigan Toad [B]'s common steal slot lists Ore in the repeatable Outer Continent Qu's Marsh encounter.",
-    sourceIds: ["gamefaqs-enemy-list-71891"],
+    conditions: "When Gigan Toad [B] appears in the repeatable second Qu's Marsh pool, attempt to Steal one Ore from its Common slot; steal attempts can fail.",
+    notes: "GameFAQs supplies the slot tier; RPGClassics lists Ore as a Gigan Toad steal without a tier. No odds or encounter frequency are inferred.",
+    enemyId: "enemy.gigan-toad-b",
+    enemyLootSlot: "common",
+    encounterIds: giganToadBLootEncounterIds,
+    sourceIds: repeatableEnemyLootPathSourcesWithProfile(["flactem-disc-2-fossil-roo-outer-continent"], "enemy.gigan-toad-b", "steal", "common", giganToadBLootEncounterIds),
   },
   {
     id: "item-path.disc-2.journey-to-outer-continent.outer-marsh-gigan-toad-b-potion-drop",
@@ -10936,8 +10941,12 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     method: "drop",
     quantity: 1,
     availability: "repeatable",
-    conditions: "Gigan Toad [B]'s common drop slot lists Potion in the repeatable Outer Continent Qu's Marsh encounter.",
-    sourceIds: ["gamefaqs-enemy-list-71891"],
+    conditions: "After a normal KO victory against Gigan Toad [B] in the repeatable second Qu's Marsh pool, its Common slot can award one Potion; this drop is conditional.",
+    notes: "GameFAQs supplies the slot tier; RPGClassics lists Potion as a Gigan Toad drop without a tier. No odds or encounter frequency are inferred.",
+    enemyId: "enemy.gigan-toad-b",
+    enemyLootSlot: "common",
+    encounterIds: giganToadBLootEncounterIds,
+    sourceIds: repeatableEnemyLootPathSourcesWithProfile(["flactem-disc-2-fossil-roo-outer-continent"], "enemy.gigan-toad-b", "drop", "common", giganToadBLootEncounterIds),
   },
   {
     id: "item-path.disc-2.journey-to-outer-continent.outer-marsh-gigan-toad-b-echo-screen-drop",
@@ -10946,8 +10955,12 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     method: "drop",
     quantity: 1,
     availability: "repeatable",
-    conditions: "Gigan Toad [B]'s uncommon drop slot lists Echo Screen in the repeatable Outer Continent Qu's Marsh encounter.",
-    sourceIds: ["gamefaqs-enemy-list-71891"],
+    conditions: "After a normal KO victory against Gigan Toad [B] in the repeatable second Qu's Marsh pool, its Uncommon slot can award one Echo Screen; this drop is conditional.",
+    notes: "GameFAQs supplies the slot tier; RPGClassics lists Echo Screen as a Gigan Toad drop without a tier. No odds or encounter frequency are inferred.",
+    enemyId: "enemy.gigan-toad-b",
+    enemyLootSlot: "uncommon",
+    encounterIds: giganToadBLootEncounterIds,
+    sourceIds: repeatableEnemyLootPathSourcesWithProfile(["flactem-disc-2-fossil-roo-outer-continent"], "enemy.gigan-toad-b", "drop", "uncommon", giganToadBLootEncounterIds),
   },
   {
     id: "item-path.disc-3.on-the-high-seas.lanar-anemone-ore-steal",
