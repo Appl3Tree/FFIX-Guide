@@ -103,6 +103,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
   ],
   "game-item.butterfly-sword": [
     "disc-1.lindblum",
+    "disc-2.treno",
     "disc-2.outer-continent",
     "disc-4.return-to-gaia"
   ],
@@ -856,6 +857,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
   ],
   "game-item.the-ogre": [
     "disc-1.lindblum",
+    "disc-2.treno",
     "disc-2.pinnacle-rocks",
     "disc-2.outer-continent",
     "disc-3.card-tournament",

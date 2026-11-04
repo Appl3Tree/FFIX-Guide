@@ -1778,7 +1778,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "treno-supersoft-and-exit",
         title: "Doctor Tot's tower — Supersoft and the final ATE",
         summary: "Resolve the Treno story scenes, collect the west-walkway dagger, then see Crime and Punishment before continuing through Gargan Roo.",
-        sourceIds: ["gamefaqs-treno-71891", "gamefaqs-treno-auction-71891", "gamefaqs-items-71891", "jegged-treno", "gamerguides-treno", "elitegrindlab-treno"],
+        sourceIds: ["gamefaqs-treno-71891", "gamefaqs-treno-auction-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "gorillawiki-treno-shops", "jegged-treno", "gamerguides-treno", "elitegrindlab-treno"],
         steps: [
           {
             id: "treno-story-scenes",
@@ -1792,6 +1792,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             text: "After the party reunites, return to the Auction House before leaving Treno and check its Disc II offers. Fairy Earrings, Madain's Ring, and Magician Robe are repeatable options; Reflect Ring is a one-time listing if it fits your goal. If you pass on Reflect Ring, Black Mage Village or later shops can synthesize it, and Hades carries a separate steal.",
             detail: "GameFAQs lists Magician Robe as a repeatable offer from Disc II at an estimated 7,700 Gil, so it can be deferred to Chocograph #10 or later synthesis if the bid is too high. The estimate is not a fixed auction price. GameFAQs lists Reflect Ring as a non-repeatable Disc II offer at an estimated 15,000 Gil, while Madain's Ring is repeatable at an estimated 8,700 Gil. Jegged also marks Reflect Ring as obtainable only once at the auction. Missing that listing does not remove Reflect Ring from item-type recovery; Fairy Earrings remains obtainable from Fossil Roo, later auction offers, and synthesis.",
             objectiveIds: ["disc-2.treno.fairy-earrings-auction", "disc-2.reflect-ring", "disc-2.madain-ring"],
+          },
+          {
+            id: "treno-disc-ii-synthesis-recipes",
+            kind: "optional",
+            text: "Before leaving Treno, use the Disc II synthesist for Butterfly Sword (Dagger + Mage Masher, 300 Gil) or The Ogre (two Mage Mashers, 700 Gil) if you want either item.",
+            detail: "GameFAQs Shops, RPGClassics, and Gorilla Wiki list both recipes and fees in their Disc II Treno tables. These items have other synthesis routes later; this is a repeatable recovery opportunity. Published tables do not confirm the live menu on newer releases, so check the displayed ingredients and fees.",
+            objectiveIds: ["disc-2.treno.shop-stock-window"],
           },
           {
             id: "treno-mythril-dagger-supersoft",

@@ -873,7 +873,8 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     shopName: "Treno Synthesis Shop (Disc II)",
     cost: { currency: "gil", amount: 500 },
     conditions: "Use one Glass Armlet and one Leather Wrist for 500 Gil. Treno is an additional listed source during Disc II.",
-    sourceIds: glassBuckleReferenceSources,
+    walkthroughObjectiveIds: ["disc-2.treno.shop-stock-window"],
+    sourceIds: [...glassBuckleReferenceSources, "gorillawiki-treno-shops"],
   },
   {
     id: "item-path.disc-2.return-to-lindblum.glass-buckle-synthesis",
@@ -1462,7 +1463,8 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     shopName: "Treno Synthesis Shop (Disc II)",
     cost: { currency: "gil", amount: 1000 },
     conditions: "Synthesize one Cotton Robe from Wrist + Steepled Hat for 1,000 Gil; the older GameFAQs Shop Lists, GameFAQs Shops, and RPGClassics support that price, while the GameFAQs Items table lists 2,000 Gil.",
-    sourceIds: cottonRobeSynthesisSources,
+    walkthroughObjectiveIds: ["disc-2.treno.shop-stock-window"],
+    sourceIds: [...cottonRobeSynthesisSources, "gorillawiki-treno-shops"],
   },
   {
     id: "item-path.disc-2.outer-continent.cotton-robe-synthesis",
@@ -1691,7 +1693,8 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     shopName: "Treno Synthesis Shop (Disc II)",
     cost: { currency: "gil", amount: 400 },
     conditions: "Treno's Disc II synthesis inventory lists Feather Hat + Steepled Hat for 400 Gil.",
-    sourceIds: yellowScarfReferenceSources,
+    walkthroughObjectiveIds: ["disc-2.treno.shop-stock-window"],
+    sourceIds: [...yellowScarfReferenceSources, "gorillawiki-treno-shops"],
   },
   {
     id: "item-path.disc-2.return-to-lindblum.yellow-scarf-synthesis",
@@ -2103,7 +2106,8 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     shopName: "Treno Synthesis Shop (Disc II)",
     cost: { currency: "gil", amount: 1000 },
     conditions: "Synthesize Cachusha from Magus Hat + Rubber Helm for 1,000 Gil in Treno.",
-    sourceIds: cachushaReferenceSources,
+    walkthroughObjectiveIds: ["disc-2.treno.shop-stock-window"],
+    sourceIds: [...cachushaReferenceSources, "gorillawiki-treno-shops"],
   },
   {
     id: "item-path.disc-2.return-to-lindblum.cachusha-synthesis",
@@ -3611,7 +3615,7 @@ export const gameItems: GameItem[] = [
   { id: "game-item.cachusha", name: "Cachusha", category: "equipment", sourceIds: [...cachushaReferenceSources, "gorillawiki-treno-shops"], verification: "partial" },
   { id: "game-item.priests-racket", name: "Priest's Racket", category: "equipment", sourceIds: priestsRacketReferenceSources, verification: "partial" },
   { id: "game-item.tiger-racket", name: "Tiger Racket", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "gamefaqs-on-the-high-seas-71891", "gamefaqs-chocobo-hot-cold-71891", "jegged-chocobo-dive-spots"], verification: "partial" },
-  { id: "game-item.butterfly-sword", name: "Butterfly Sword", category: "equipment", sourceIds: disc4BlackCatRecipeSources, verification: "partial" },
+  { id: "game-item.butterfly-sword", name: "Butterfly Sword", category: "equipment", sourceIds: [...disc4BlackCatRecipeSources, "gorillawiki-treno-shops"], verification: "partial" },
   { id: "game-item.the-ogre", name: "The Ogre", category: "equipment", sourceIds: [...disc4BlackCatRecipeSources, "gamefaqs-pinnacle-rocks-71891", "jegged-pinnacle-rocks", "gamerguides-pinnacle-rocks", "rpgclassics-pinnacle-rocks", "gorillawiki-treno-shops"], verification: "partial" },
   { id: "game-item.exploda", name: "Exploda", category: "equipment", sourceIds: [...disc4BlackCatRecipeSources, "gorillawiki-treno-shops"], verification: "partial" },
   { id: "game-item.angel-bless", name: "Angel Bless", category: "equipment", sourceIds: [...disc4BlackCatRecipeSources, "gorillawiki-treno-shops"], verification: "partial" },
@@ -7432,7 +7436,41 @@ const condePetieSupplementPaths: ItemAcquisitionPath[] = condePetieSupplementRow
   sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-outer-continent-71891", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565"],
 }));
 
+const trenoDisc2SynthesisPaths: ItemAcquisitionPath[] = [
+  {
+    id: "item-path.disc-2.treno.butterfly-sword-synthesis",
+    itemId: "game-item.butterfly-sword",
+    chapterId: "disc-2.treno",
+    method: "synthesis",
+    recipeId: "synthesis-recipe.butterfly-sword",
+    quantity: 1,
+    availability: "repeatable",
+    shopId: "treno.synthesis-shop.disc-2",
+    shopName: "Treno Synthesis Shop (Disc II)",
+    conditions: "Synthesize Dagger + Mage Masher for 300 Gil at Treno's Disc II counter.",
+    cost: { currency: "gil", amount: 300 },
+    walkthroughObjectiveIds: ["disc-2.treno.shop-stock-window"],
+    sourceIds: ["gamefaqs-shops-71891", "rpgclassics-synthesis", "gorillawiki-treno-shops"],
+  },
+  {
+    id: "item-path.disc-2.treno.the-ogre-synthesis",
+    itemId: "game-item.the-ogre",
+    chapterId: "disc-2.treno",
+    method: "synthesis",
+    recipeId: "synthesis-recipe.the-ogre",
+    quantity: 1,
+    availability: "repeatable",
+    shopId: "treno.synthesis-shop.disc-2",
+    shopName: "Treno Synthesis Shop (Disc II)",
+    conditions: "Synthesize two Mage Mashers for 700 Gil at Treno's Disc II counter.",
+    cost: { currency: "gil", amount: 700 },
+    walkthroughObjectiveIds: ["disc-2.treno.shop-stock-window"],
+    sourceIds: ["gamefaqs-shops-71891", "rpgclassics-synthesis", "gorillawiki-treno-shops"],
+  },
+];
+
 export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
+  ...trenoDisc2SynthesisPaths,
   ...condePetieSupplementPaths,
   ...zidaneEndgameActionLearningEquipmentPaths,
   ...amarantActionLearningEquipmentPaths,
@@ -14598,7 +14636,8 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     shopName: "Treno Synthesis Shop (Disc II)",
     conditions: "Synthesize Desert Boots from Leather Hat + Leather Shirt for 300 Gil.",
     cost: { currency: "gil", amount: 300 },
-    sourceIds: desertBootsReferenceSources,
+    walkthroughObjectiveIds: ["disc-2.treno.shop-stock-window"],
+    sourceIds: [...desertBootsReferenceSources, "gorillawiki-treno-shops"],
   },
   {
     id: "item-path.disc-2.return-to-lindblum.desert-boots-synthesis",
@@ -14698,7 +14737,8 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     shopName: "Treno Synthesis Shop (Disc II)",
     conditions: "Synthesize Germinas Boots from Desert Boots + Fork for 900 Gil. Fork has a separate Treno purchase route; Desert Boots can be found in Cleyra Trunk or synthesized from Leather Hat + Leather Shirt.",
     cost: { currency: "gil", amount: 900 },
-    sourceIds: germinasBootsReferenceSources,
+    walkthroughObjectiveIds: ["disc-2.treno.shop-stock-window"],
+    sourceIds: [...germinasBootsReferenceSources, "gorillawiki-treno-shops"],
   },
   {
     id: "item-path.disc-2.return-to-lindblum.germinas-boots-synthesis",

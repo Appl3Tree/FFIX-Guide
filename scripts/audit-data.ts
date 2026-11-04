@@ -13725,6 +13725,53 @@ if (!gameItems.some((item) => item.id === "game-item.rod" && ["gamefaqs-items-71
   !["Cure", "Panacea", "Protect"].every((abilityName) => rodAbilityNames.includes(abilityName))) {
   errors.push("Rod must link its Garnet, Dali/Lindblum, and Ipsen sources to the Coral Ring recipe, optional quantity targets, and three listed abilities.");
 }
+const disc2TrenoSynthesisObjectiveId = "disc-2.treno.shop-stock-window";
+const disc2TrenoSynthesisExpected: Array<[string, string, number, string[]]> = [
+  ["game-item.butterfly-sword", "synthesis-recipe.butterfly-sword", 300, ["game-item.dagger:1", "game-item.mage-masher:1"]],
+  ["game-item.the-ogre", "synthesis-recipe.the-ogre", 700, ["game-item.mage-masher:2"]],
+  ["game-item.cotton-robe", "synthesis-recipe.cotton-robe", 1000, ["game-item.wrist:1", "game-item.steepled-hat:1"]],
+  ["game-item.desert-boots", "synthesis-recipe.desert-boots", 300, ["game-item.leather-hat:1", "game-item.leather-shirt:1"]],
+  ["game-item.yellow-scarf", "synthesis-recipe.yellow-scarf", 400, ["game-item.feather-hat:1", "game-item.steepled-hat:1"]],
+  ["game-item.glass-buckle", "synthesis-recipe.glass-buckle", 500, ["game-item.glass-armlet:1", "game-item.leather-wrist:1"]],
+  ["game-item.germinas-boots", "synthesis-recipe.germinas-boots", 900, ["game-item.desert-boots:1", "game-item.fork:1"]],
+  ["game-item.cachusha", "synthesis-recipe.cachusha", 1000, ["game-item.magus-hat:1", "game-item.rubber-helm:1"]],
+  ["game-item.coral-ring", "synthesis-recipe.coral-ring", 1200, ["game-item.lightning-staff:1", "game-item.rod:1"]],
+  ["game-item.gold-choker", "synthesis-recipe.gold-choker", 1300, ["game-item.linen-cuirass:1", "game-item.soft:1"]],
+];
+const disc2TrenoSynthesisPaths = itemAcquisitionPaths.filter((path) =>
+  path.shopId === "treno.synthesis-shop.disc-2" && path.chapterId === "disc-2.treno"
+);
+const disc2TrenoSynthesisObjective = objectives.find((objective) => objective.id === disc2TrenoSynthesisObjectiveId);
+const disc2TrenoSynthesisStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.treno")
+  ?.sections.flatMap((section) => section.steps)
+  .find((step) => step.id === "treno-disc-ii-synthesis-recipes");
+const trenoSynthesisSources = ["gamefaqs-shops-71891", "rpgclassics-synthesis", "gorillawiki-treno-shops"];
+if (disc2TrenoSynthesisPaths.length !== disc2TrenoSynthesisExpected.length ||
+  new Set(disc2TrenoSynthesisPaths.map((path) => path.itemId)).size !== disc2TrenoSynthesisExpected.length ||
+  !disc2TrenoSynthesisObjective?.chapterIds.includes("disc-2.treno") ||
+  !trenoSynthesisSources.every((sourceId) => disc2TrenoSynthesisObjective.sourceIds.includes(sourceId)) ||
+  !disc2TrenoSynthesisStep?.objectiveIds?.includes(disc2TrenoSynthesisObjectiveId) ||
+  !disc2TrenoSynthesisStep.detail?.includes("both recipes and fees") ||
+  !disc2TrenoSynthesisStep.detail.includes("repeatable recovery opportunity")) {
+  errors.push("Treno's Disc II synthesis review must crosswalk the 10 products listed across the Disc II tables to the existing shop-stock objective and walkthrough.");
+}
+for (const [itemId, recipeId, cost, ingredients] of disc2TrenoSynthesisExpected) {
+  const path = disc2TrenoSynthesisPaths.find((entry) => entry.itemId === itemId);
+  const recipe = synthesisRecipes.find((entry) => entry.id === recipeId);
+  const item = gameItems.find((entry) => entry.id === itemId);
+  const expectedAvailability = itemId === "game-item.gold-choker" ? "conditional" : "repeatable";
+  if (path?.method !== "synthesis" || path.availability !== expectedAvailability || path.recipeId !== recipeId || path.cost?.amount !== cost ||
+    !path.walkthroughObjectiveIds?.includes(disc2TrenoSynthesisObjectiveId) ||
+    !trenoSynthesisSources.every((sourceId) => path.sourceIds.includes(sourceId)) ||
+    !trenoSynthesisSources.every((sourceId) => item?.sourceIds.includes(sourceId)) ||
+    !trenoSynthesisSources.every((sourceId) => recipe?.sourceIds.includes(sourceId)) ||
+    !equipmentAbilityChapterIds[itemId]?.includes("disc-2.treno") ||
+    recipe?.resultItemId !== itemId || recipe.cost.amount !== cost ||
+    recipe.ingredients.map((ingredient) => `${ingredient.itemId}:${ingredient.quantity}`).sort().join("|") !== [...ingredients].sort().join("|")) {
+    errors.push(`Treno's Disc II synthesis path for ${itemId} must preserve its formula, fee, availability status, ability chapter, and direct source links.`);
+  }
+}
+
 const laterTrenoSynthesisObjectiveId = "disc-3.card-tournament.treno-later-synthesis-review";
 const laterTrenoSynthesisExpected: Array<[string, string, number, string[]]> = [
   ["game-item.barette", "synthesis-recipe.barette", 1800, ["game-item.needle-fork:1", "game-item.barbut:1"]],
