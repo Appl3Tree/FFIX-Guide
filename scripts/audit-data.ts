@@ -944,6 +944,11 @@ if (activeTimeEvents.filter((event) => event.triggerMode === "automatic").length
 }
 const cardTournamentAteSourceIds = ["gamefaqs-card-tournament-71891", "jegged-treno-tournament", "gamerguides-treno-tournament"];
 const confirmedPlayerSelectedAteChecks = [
+  { objectiveId: "ate.dali-vivi-confused", sourceIds: ["gamefaqs-dali-71891", "jegged-dali", "gamerguides-dali", "gamerguides-movie-critic-guide"] },
+  { objectiveId: "ate.dali-dagger-tries", sourceIds: ["gamefaqs-dali-71891", "jegged-dali", "gamerguides-dali", "gamerguides-movie-critic-guide"] },
+  { objectiveId: "ate.dali-cats-eye", sourceIds: ["gamefaqs-dali-71891", "jegged-dali", "gamerguides-dali", "gamerguides-movie-critic-guide"] },
+  { objectiveId: "ate.dali-cats-eye-2", sourceIds: ["gamefaqs-dali-71891", "jegged-dali", "gamerguides-dali", "gamerguides-movie-critic-guide"] },
+  { objectiveId: "ate.dali-dagger-tries-harder", sourceIds: ["gamefaqs-dali-71891", "jegged-dali", "gamerguides-dali", "gamerguides-movie-critic-guide"] },
   { objectiveId: "ate.time-to-escape", sourceIds: ["gamefaqs-evil-forest-71891", "gamerguides-evil-forest", "gamerguides-movie-critic-guide"] },
   { objectiveId: "ate.girl-left-behind", sourceIds: ["gamefaqs-evil-forest-71891", "gamerguides-evil-forest", "gamerguides-movie-critic-guide"] },
   { objectiveId: "ate.my-little-baby", sourceIds: ["gamefaqs-evil-forest-71891", "gamerguides-evil-forest", "gamerguides-movie-critic-guide"] },
@@ -988,7 +993,7 @@ for (const expected of confirmedPlayerSelectedAteChecks) {
   }
 }
 if (activeTimeEvents.filter((event) => event.triggerMode === "player-selected").length !== confirmedPlayerSelectedAteChecks.length) {
-  errors.push("Only the thirty-six source-confirmed player-selected ATEs may be marked player-selected until more events are verified.");
+  errors.push("Only the forty-one source-confirmed player-selected ATEs may be marked player-selected until more events are verified.");
 }
 const trenoUnexpectedVisitorEvent = activeTimeEvents.find((event) => event.objectiveId === "ate.treno-unexpected-visitor");
 if (trenoUnexpectedVisitorEvent?.triggerMode !== "unverified" || !trenoUnexpectedVisitorEvent.note?.includes("automatically on approaching the Auction House") || !trenoUnexpectedVisitorEvent.note?.includes("no accessed guide identifies that source")) {
@@ -1010,6 +1015,8 @@ const ffuniverseDaliSource = sources.find((source) => source.id === "ffuniverse-
 const trueSteamAchievementsDaliSource = sources.find((source) => source.id === "truesteamachievements-dali-ate-walkthrough");
 const daliCatEye2Event = activeTimeEvents.find((event) => event.objectiveId === "ate.dali-cats-eye-2");
 if (
+  daliDaggerTriesHarderEvent?.triggerMode !== "player-selected" ||
+  !daliDaggerTriesHarderEvent.sourceIds.includes("gamerguides-movie-critic-guide") ||
   !daliDaggerTriesHarderEvent?.trigger.includes("returning from the eastern field") ||
   !daliDaggerTriesHarderEvent.trigger.includes("Exact trigger timing remains unverified") ||
   !daliDaggerTriesHarderEvent.sourceIds.includes("trueachievements-dali-ate-walkthrough") ||
