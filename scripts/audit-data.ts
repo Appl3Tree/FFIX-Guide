@@ -2780,7 +2780,8 @@ if (burmeciaTreasureWarning?.classification.includes("permanently-missable") ||
 const burmeciaDisc4Return = gameRouteEdges.find((edge) => edge.id === "detour.alexandria-to-burmecia-mognet");
 if (!burmeciaDisc4Return?.sourceIds.includes("ff9-kouryaku-disc4") ||
   !burmeciaDisc4Return.sourceIds.includes("megane-kangaroo-disc4-burmecia-recovery") ||
-  !burmeciaDisc4Return.summary.includes("two Gold Needles, Ether, Phoenix Down, and Tent") ||
+  !burmeciaDisc4Return.sourceIds.includes("ffwiki-translations") ||
+  !burmeciaDisc4Return.summary.includes("two Soft items (Japanese 金の針, literally 'Gold Needle'), Ether, Phoenix Down, and Tent") ||
   !burmeciaDisc4Return.summary.includes("does not establish the availability of every old chest or release parity")) {
   errors.push("The Disc IV Burmecia return must link the documented pickup sweep and preserve its limited build scope.");
 }
@@ -2799,22 +2800,35 @@ const burmeciaDisc4PickupPathIds = [
 ];
 const burmeciaDisc4PickupPaths = burmeciaDisc4PickupPathIds.map((id) => itemAcquisitionPaths.find((path) => path.id === id));
 const burmeciaDisc4RecoverySource = sources.find((source) => source.id === "megane-kangaroo-disc4-burmecia-recovery");
+const burmeciaSoftItem = gameItems.find((item) => item.id === "game-item.soft");
+const itemTranslationSource = sources.find((source) => source.id === "ffwiki-translations");
+const japaneseSoftSource = sources.find((source) => source.id === "game8-gold-needle");
 if (
-  !burmeciaDisc4RecoverySource?.notes.includes("two Gold Needles")
+  !burmeciaDisc4RecoverySource?.notes.includes("two Soft items (Japanese 金の針, literally 'Gold Needle')")
   || !burmeciaDisc4RecoverySource.notes.includes("does not name the platform or build")
+  || !itemTranslationSource?.notes.includes("金の針 (Kin no Hari; literal Gold Needle) to English Soft")
+  || !japaneseSoftSource?.notes.includes("金の針")
+  || !japaneseSoftSource.notes.includes("lists a 100-Gil price")
   || !burmeciaDisc4PickupObjective?.sourceIds.includes("megane-kangaroo-disc4-burmecia-recovery")
+  || !burmeciaDisc4PickupObjective.sourceIds.includes("ffwiki-translations")
   || !burmeciaDisc4PickupObjective.chapterIds?.includes("disc-4.return-to-gaia")
   || burmeciaDisc4PickupSteps.length !== 1
-  || !burmeciaDisc4PickupSteps[0].text.includes("Cancer, two Gold Needles, Ether, Phoenix Down, and Tent")
+  || !burmeciaDisc4PickupSteps[0].text.includes("Cancer, two Soft items, Ether, Phoenix Down, and Tent")
   || burmeciaDisc4PickupPaths.some((path) =>
     !path
     || path.chapterId !== "disc-4.return-to-gaia"
     || !path.walkthroughObjectiveIds?.includes("disc-4.return-to-gaia.burmecia-pickup-sweep")
     || !path.sourceIds.includes("megane-kangaroo-disc4-burmecia-recovery")
   )
-  || !gameItems.some((item) => item.id === "game-item.gold-needle")
+  || burmeciaDisc4PickupPaths[1]?.itemId !== "game-item.soft"
+  || burmeciaDisc4PickupPaths[2]?.itemId !== "game-item.soft"
+  || burmeciaDisc4PickupPaths[2]?.method !== "chest"
+  || !burmeciaDisc4PickupPaths.slice(1, 3).every((path) => path?.sourceIds.includes("ffwiki-translations"))
+  || !burmeciaSoftItem?.sourceIds.includes("ffwiki-translations")
+  || !burmeciaSoftItem.sourceIds.includes("game8-gold-needle")
+  || gameItems.some((item) => item.id === "game-item.gold-needle")
 ) {
-  errors.push("The Disc IV Burmecia sweep must connect its six item-copy paths to the scoped source, item records, objective, and walkthrough reminder.");
+  errors.push("The Disc IV Burmecia sweep must map both Japanese Gold Needle names to English Soft and connect all six pickups to their sources, item records, objective, and walkthrough reminder.");
 }
 const stellazzioGamefaqsSource = sources.find((source) => source.id === "gamefaqs-stellazzio-71891");
 const stellazzioGamerGuidesSource = sources.find((source) => source.id === "gamerguides-stellazzios");
