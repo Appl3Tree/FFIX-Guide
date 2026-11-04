@@ -365,6 +365,76 @@ const crawlerRepeatableLootPaths: ItemAcquisitionPath[] = crawlerRepeatableLootS
   encounterIds: crawlerLootEncounterIds,
   sourceIds: repeatableEnemyLootPathSources(crawlerLootSources, "enemy.crawler", entry.method, entry.slot, crawlerLootEncounterIds),
 }));
+const ipsensCastleLootProfiles = [
+  {
+    enemyId: "enemy.cerberus",
+    enemyName: "Cerberus",
+    rpgclassicsSourceId: "rpgclassics-bestiary-c-g",
+    slots: [
+      { method: "steal", slot: "common", itemId: "game-item.ore", itemName: "Ore" },
+      { method: "steal", slot: "uncommon", itemId: "game-item.tent", itemName: "Tent" },
+      { method: "steal", slot: "rare", itemId: "game-item.ether", itemName: "Ether" },
+      { method: "drop", slot: "common", itemId: "game-item.opal", itemName: "Opal" },
+      { method: "drop", slot: "uncommon", itemId: "game-item.ether", itemName: "Ether" },
+      { method: "drop", slot: "rare", itemId: "game-item.opal", itemName: "Opal" },
+    ],
+  },
+  {
+    enemyId: "enemy.tonberry",
+    enemyName: "Tonberry",
+    rpgclassicsSourceId: "rpgclassics-bestiary-t-z",
+    slots: [
+      { method: "steal", slot: "common", itemId: "game-item.hi-potion", itemName: "Hi-Potion" },
+      { method: "steal", slot: "uncommon", itemId: "game-item.phoenix-down", itemName: "Phoenix Down" },
+      { method: "steal", slot: "semi-rare", itemId: "game-item.phoenix-pinion", itemName: "Phoenix Pinion" },
+      { method: "steal", slot: "rare", itemId: "game-item.ether", itemName: "Ether" },
+      { method: "drop", slot: "common", itemId: "game-item.peridot", itemName: "Peridot" },
+      { method: "drop", slot: "rare", itemId: "game-item.ether", itemName: "Ether" },
+    ],
+  },
+  {
+    enemyId: "enemy.veteran",
+    enemyName: "Veteran",
+    rpgclassicsSourceId: "rpgclassics-bestiary-t-z",
+    slots: [
+      { method: "steal", slot: "common", itemId: "game-item.hi-potion", itemName: "Hi-Potion" },
+      { method: "steal", slot: "uncommon", itemId: "game-item.ether", itemName: "Ether" },
+      { method: "steal", slot: "semi-rare", itemId: "game-item.phoenix-pinion", itemName: "Phoenix Pinion" },
+      { method: "drop", slot: "always", itemId: "game-item.topaz", itemName: "Topaz" },
+      { method: "drop", slot: "common", itemId: "game-item.phoenix-down", itemName: "Phoenix Down" },
+      { method: "drop", slot: "uncommon", itemId: "game-item.ether", itemName: "Ether" },
+    ],
+  },
+] as const;
+const ipsensCastleRepeatableLootPaths: ItemAcquisitionPath[] = ipsensCastleLootProfiles.flatMap((profile) => {
+  const enemy = enemyRecords.find((entry) => entry.id === profile.enemyId);
+  const encounterIds = enemy?.encounterIds.filter((id) =>
+    enemyEncounters.some((encounter) => encounter.id === id && encounter.chapterId === "disc-3.ipsens-castle")) ?? [];
+  return profile.slots.map((entry) => ({
+    id: `item-path.disc-3.ipsens-castle.${profile.enemyId.replace("enemy.", "")}-${entry.itemId.replace("game-item.", "")}-${entry.slot}-${entry.method}`,
+    itemId: entry.itemId,
+    chapterId: "disc-3.ipsens-castle",
+    method: entry.method,
+    quantity: 1,
+    availability: "repeatable" as const,
+    conditions: entry.method === "steal"
+      ? `Steal ${entry.itemName} from ${profile.enemyName}'s ${entry.slot} slot before the encounter ends; success is not guaranteed.`
+      : entry.slot === "always"
+        ? `On a KO victory, ${profile.enemyName}'s Always drop slot yields ${entry.itemName}.`
+        : `On a KO victory, ${profile.enemyName}'s ${entry.slot} drop slot can yield ${entry.itemName}; this slot is conditional.`,
+    notes: "GameFAQs assigns the slot tiers; RPGClassics lists the same item names without tier labels. Links cover the modeled Ipsen's Castle room pools that include this enemy; no per-enemy odds or formation frequencies are inferred.",
+    enemyId: profile.enemyId,
+    enemyLootSlot: entry.slot,
+    encounterIds,
+    sourceIds: repeatableEnemyLootPathSources(
+      ["gamefaqs-enemy-list-71891", profile.rpgclassicsSourceId],
+      profile.enemyId,
+      entry.method,
+      entry.slot,
+      encounterIds,
+    ),
+  }));
+});
 const cactuarLootEncounterIds = [
   "encounter.outer-continent.dirt-pool",
   "encounter.forgotten-continent.blairsurpass-dirt-pool",
@@ -8376,6 +8446,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...nolrichHeightsRegularLootPaths,
   ...gunitasBasinRegularLootPaths,
   ...crawlerRepeatableLootPaths,
+  ...ipsensCastleRepeatableLootPaths,
   ...cactuarRepeatableLootPaths,
   ...pandemoniumShellDragonBLootPaths,
   ...pandemoniumMoverLootPaths,

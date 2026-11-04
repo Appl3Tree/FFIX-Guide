@@ -6007,6 +6007,51 @@ for (const [method, slotName, itemId] of crawlerLootExpectations) {
     errors.push(`Crawler ${method} slot ${slotName} must map to its exact limited-window Gargan Roo loot path with enemy, encounter, and source links.`);
   }
 }
+const ipsensCastleLootExpectations = [
+  ["enemy.cerberus", "steal", "common", "game-item.ore"],
+  ["enemy.cerberus", "steal", "uncommon", "game-item.tent"],
+  ["enemy.cerberus", "steal", "rare", "game-item.ether"],
+  ["enemy.cerberus", "drop", "common", "game-item.opal"],
+  ["enemy.cerberus", "drop", "uncommon", "game-item.ether"],
+  ["enemy.cerberus", "drop", "rare", "game-item.opal"],
+  ["enemy.tonberry", "steal", "common", "game-item.hi-potion"],
+  ["enemy.tonberry", "steal", "uncommon", "game-item.phoenix-down"],
+  ["enemy.tonberry", "steal", "semi-rare", "game-item.phoenix-pinion"],
+  ["enemy.tonberry", "steal", "rare", "game-item.ether"],
+  ["enemy.tonberry", "drop", "common", "game-item.peridot"],
+  ["enemy.tonberry", "drop", "rare", "game-item.ether"],
+  ["enemy.veteran", "steal", "common", "game-item.hi-potion"],
+  ["enemy.veteran", "steal", "uncommon", "game-item.ether"],
+  ["enemy.veteran", "steal", "semi-rare", "game-item.phoenix-pinion"],
+  ["enemy.veteran", "drop", "always", "game-item.topaz"],
+  ["enemy.veteran", "drop", "common", "game-item.phoenix-down"],
+  ["enemy.veteran", "drop", "uncommon", "game-item.ether"],
+] as const;
+for (const [enemyId, method, slotName, itemId] of ipsensCastleLootExpectations) {
+  const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+  const slots = method === "steal" ? enemy?.steals : enemy?.drops;
+  const slot = slots?.find((entry) => entry.slot === slotName && entry.itemId === itemId);
+  const encounterIds = enemy?.encounterIds.filter((id) =>
+    enemyEncounters.some((encounter) => encounter.id === id && encounter.chapterId === "disc-3.ipsens-castle")) ?? [];
+  const pathId = `item-path.disc-3.ipsens-castle.${enemyId.replace("enemy.", "")}-${itemId.replace("game-item.", "")}-${slotName}-${method}`;
+  const path = itemAcquisitionPaths.find((entry) => entry.id === pathId);
+  if (!enemy || !slot || !path || path.itemId !== itemId ||
+    path.chapterId !== "disc-3.ipsens-castle" || path.method !== method ||
+    path.availability !== "repeatable" || path.enemyId !== enemyId || path.enemyLootSlot !== slotName ||
+    !encounterIds.length || JSON.stringify(path.encounterIds) !== JSON.stringify(encounterIds) ||
+    encounterIds.some((id) => !enemyEncounters.find((encounter) => encounter.id === id)?.formation.some((member) => member.enemyId === enemyId)) ||
+    slot.sourceIds.some((sourceId) => !path.sourceIds.includes(sourceId)) ||
+    encounterIds.flatMap((id) => enemyEncounters.find((encounter) => encounter.id === id)?.sourceIds ?? [])
+      .some((sourceId) => !path.sourceIds.includes(sourceId)) ||
+    !path.sourceIds.includes("gamefaqs-enemy-list-71891") ||
+    !path.sourceIds.includes(enemyId === "enemy.cerberus" ? "rpgclassics-bestiary-c-g" : "rpgclassics-bestiary-t-z") ||
+    (method === "steal" && !path.conditions?.includes("not guaranteed")) ||
+    (method === "drop" && (!path.conditions?.includes("KO victory") ||
+      (slotName === "always" ? !path.conditions.includes("Always drop slot") || path.conditions.includes("conditional")
+        : !path.conditions.includes("conditional"))))) {
+    errors.push(`Ipsen's Castle ${enemyId} ${method} slot ${slotName} must link its exact item to every matching room pool with source provenance and KO/drop rules.`);
+  }
+}
 const ralvurahvaHpClaims = ralvurahvaRecord?.stats.filter((stat) => stat.field === "HP") ?? [];
 if (!garganRooBossEncounter || garganRooBossEncounter.kind !== "boss" ||
   garganRooBossEncounter.chapterId !== "disc-2.journey-to-cleyra" ||
