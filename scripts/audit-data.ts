@@ -9607,11 +9607,59 @@ if (
   !cottonRobeRecipe?.sourceIds.includes("ffdic-cotton-robe") ||
   !cottonRobeDisc4Objective?.sourceIds.includes("ffdic-cotton-robe") ||
   !cottonRobeDisc4Section?.sourceIds.includes("ffdic-cotton-robe") ||
-  !cottonRobeMenuCheckStep?.text.includes("inspect Black Cat's Disc IV menu") ||
+  !cottonRobeMenuCheckStep?.text.includes("Cotton Robe's Disc IV Black Cat recipe remains source-disputed") ||
   !cottonRobeMenuCheckStep?.detail?.includes("that is ingredient-source context, not a claim about the Black Cat recipe menu") ||
-  !cottonRobeMenuCheckStep?.detail?.includes("keep the candidate window-unverified")
+  !cottonRobeMenuCheckStep?.detail?.includes("The GameFAQs Nintendo Switch Item + Ability FAQ explicitly lists the Wrist + Steepled Hat recipe at Daguerreo, Lindblum, and Treno on Disc IV") ||
+  !cottonRobeMenuCheckStep?.detail?.includes("PlayStation Equipment List also lists Lindblum on Discs I–IV and Treno on Discs II–IV") ||
+  !cottonRobeMenuCheckStep?.detail?.includes("Keep Black Cat's candidate window-unverified")
 ) {
   errors.push("FFDic's Cotton Robe timing and Disc IV Steepled Hat evidence must be linked through the item, synthesis route, objective, and walkthrough without resolving the Black Cat menu conflict.");
+}
+const cottonRobeDisc4SellerSpecs = [
+  {
+    id: "item-path.disc-4.return-to-gaia.cotton-robe-daguerreo-synthesis",
+    shopId: "daguerreo.synthesis-expert",
+    sources: ["gamefaqs-item-ability-10332"],
+    sellerText: "at Daguerreo on Disc IV",
+  },
+  {
+    id: "item-path.disc-4.return-to-gaia.cotton-robe-lindblum-synthesis",
+    shopId: "lindblum.synthesis-shop.disc-4",
+    sources: ["gamefaqs-item-ability-10332", "gamefaqs-equipment-33383"],
+    sellerText: "at Lindblum",
+  },
+  {
+    id: "item-path.disc-4.return-to-gaia.cotton-robe-treno-synthesis",
+    shopId: "treno.synthesis-shop.disc-3-4",
+    sources: ["gamefaqs-item-ability-10332", "gamefaqs-equipment-33383"],
+    sellerText: "at Treno",
+  },
+];
+const cottonRobeDisc4SellerPaths = cottonRobeDisc4SellerSpecs.map(({ id }) => itemAcquisitionPaths.find((path) => path.id === id));
+if (
+  cottonRobeDisc4SellerPaths.some((path, index) => {
+    const spec = cottonRobeDisc4SellerSpecs[index];
+    return !path ||
+      path.itemId !== "game-item.cotton-robe" ||
+      path.chapterId !== "disc-4.return-to-gaia" ||
+      path.method !== "synthesis" ||
+      path.recipeId !== "synthesis-recipe.cotton-robe" ||
+      path.availability !== "repeatable" ||
+      path.shopId !== spec.shopId ||
+      path.cost?.currency !== "gil" ||
+      path.cost.amount !== 1000 ||
+      !path.walkthroughObjectiveIds?.includes("disc-4.return-to-gaia.updated-shops") ||
+      !spec.sources.every((sourceId) => path.sourceIds.includes(sourceId)) ||
+      !path.conditions?.includes(spec.sellerText) ||
+      !path.conditions.includes("Nintendo Switch Item + Ability FAQ") ||
+      !path.notes?.includes("Confirm displayed stock on other releases");
+  }) ||
+  !cottonRobeDisc4Objective?.sourceIds.includes("gamefaqs-item-ability-10332") ||
+  !cottonRobeDisc4Section?.sourceIds.includes("gamefaqs-item-ability-10332") ||
+  !cottonRobeMenuCheckStep?.text.includes("Daguerreo, Lindblum, and Treno") ||
+  !cottonRobeMenuCheckStep?.detail?.includes("The GameFAQs Nintendo Switch Item + Ability FAQ explicitly lists the Wrist + Steepled Hat recipe at Daguerreo, Lindblum, and Treno on Disc IV")
+) {
+  errors.push("Cotton Robe's three Disc IV synthesis recovery routes must retain their exact sellers, Switch-scoped source evidence, price, and shared walkthrough objective.");
 }
 for (const itemId of zornThornItemIds) {
   if (!itemAcquisitionPaths.some((path) => path.itemId === itemId && path.method === "steal" && path.chapterId === "disc-2.return-to-alexandria")) {
