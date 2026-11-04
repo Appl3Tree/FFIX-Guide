@@ -6008,12 +6008,22 @@ for (const [method, slotName, itemId] of crawlerLootExpectations) {
   }
 }
 const ipsensCastleLootExpectations = [
+  ["enemy.agares", "steal", "common", "game-item.tent"],
+  ["enemy.agares", "steal", "uncommon", "game-item.soft"],
+  ["enemy.agares", "steal", "semi-rare", "game-item.ore"],
+  ["enemy.agares", "drop", "uncommon", "game-item.phoenix-down"],
+  ["enemy.agares", "drop", "rare", "game-item.ether"],
   ["enemy.cerberus", "steal", "common", "game-item.ore"],
   ["enemy.cerberus", "steal", "uncommon", "game-item.tent"],
   ["enemy.cerberus", "steal", "rare", "game-item.ether"],
   ["enemy.cerberus", "drop", "common", "game-item.opal"],
   ["enemy.cerberus", "drop", "uncommon", "game-item.ether"],
   ["enemy.cerberus", "drop", "rare", "game-item.opal"],
+  ["enemy.gargoyle", "steal", "common", "game-item.hi-potion"],
+  ["enemy.gargoyle", "steal", "uncommon", "game-item.tent"],
+  ["enemy.gargoyle", "steal", "semi-rare", "game-item.phoenix-pinion"],
+  ["enemy.gargoyle", "steal", "rare", "game-item.ether"],
+  ["enemy.gargoyle", "drop", "uncommon", "game-item.phoenix-down"],
   ["enemy.tonberry", "steal", "common", "game-item.hi-potion"],
   ["enemy.tonberry", "steal", "uncommon", "game-item.phoenix-down"],
   ["enemy.tonberry", "steal", "semi-rare", "game-item.phoenix-pinion"],
@@ -6044,13 +6054,22 @@ for (const [enemyId, method, slotName, itemId] of ipsensCastleLootExpectations) 
     encounterIds.flatMap((id) => enemyEncounters.find((encounter) => encounter.id === id)?.sourceIds ?? [])
       .some((sourceId) => !path.sourceIds.includes(sourceId)) ||
     !path.sourceIds.includes("gamefaqs-enemy-list-71891") ||
-    !path.sourceIds.includes(enemyId === "enemy.cerberus" ? "rpgclassics-bestiary-c-g" : "rpgclassics-bestiary-t-z") ||
+    !path.sourceIds.includes(
+      enemyId === "enemy.cerberus" || enemyId === "enemy.gargoyle"
+        ? "rpgclassics-bestiary-c-g"
+        : enemyId === "enemy.agares"
+          ? "rpgclassics-bestiary-a-c"
+          : "rpgclassics-bestiary-t-z",
+    ) ||
     (method === "steal" && !path.conditions?.includes("not guaranteed")) ||
     (method === "drop" && (!path.conditions?.includes("KO victory") ||
       (slotName === "always" ? !path.conditions.includes("Always drop slot") || path.conditions.includes("conditional")
         : !path.conditions.includes("conditional"))))) {
     errors.push(`Ipsen's Castle ${enemyId} ${method} slot ${slotName} must link its exact item to every matching room pool with source provenance and KO/drop rules.`);
   }
+}
+if (itemAcquisitionPaths.filter((path) => ["enemy.agares", "enemy.cerberus", "enemy.gargoyle", "enemy.tonberry", "enemy.veteran"].includes(path.enemyId ?? "")).length !== ipsensCastleLootExpectations.length) {
+  errors.push("Ipsen's Castle repeatable enemy loot must contain exactly the 28 source-listed item-bearing paths.");
 }
 const mountGulugLootExpectations = [
   ["enemy.grenade", "steal", "common", "game-item.ore"],

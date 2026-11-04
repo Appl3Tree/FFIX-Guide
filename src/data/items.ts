@@ -367,6 +367,18 @@ const crawlerRepeatableLootPaths: ItemAcquisitionPath[] = crawlerRepeatableLootS
 }));
 const ipsensCastleLootProfiles = [
   {
+    enemyId: "enemy.agares",
+    enemyName: "Agares",
+    rpgclassicsSourceId: "rpgclassics-bestiary-a-c",
+    slots: [
+      { method: "steal", slot: "common", itemId: "game-item.tent", itemName: "Tent" },
+      { method: "steal", slot: "uncommon", itemId: "game-item.soft", itemName: "Soft" },
+      { method: "steal", slot: "semi-rare", itemId: "game-item.ore", itemName: "Ore" },
+      { method: "drop", slot: "uncommon", itemId: "game-item.phoenix-down", itemName: "Phoenix Down" },
+      { method: "drop", slot: "rare", itemId: "game-item.ether", itemName: "Ether" },
+    ],
+  },
+  {
     enemyId: "enemy.cerberus",
     enemyName: "Cerberus",
     rpgclassicsSourceId: "rpgclassics-bestiary-c-g",
@@ -377,6 +389,18 @@ const ipsensCastleLootProfiles = [
       { method: "drop", slot: "common", itemId: "game-item.opal", itemName: "Opal" },
       { method: "drop", slot: "uncommon", itemId: "game-item.ether", itemName: "Ether" },
       { method: "drop", slot: "rare", itemId: "game-item.opal", itemName: "Opal" },
+    ],
+  },
+  {
+    enemyId: "enemy.gargoyle",
+    enemyName: "Gargoyle",
+    rpgclassicsSourceId: "rpgclassics-bestiary-c-g",
+    slots: [
+      { method: "steal", slot: "common", itemId: "game-item.hi-potion", itemName: "Hi-Potion" },
+      { method: "steal", slot: "uncommon", itemId: "game-item.tent", itemName: "Tent" },
+      { method: "steal", slot: "semi-rare", itemId: "game-item.phoenix-pinion", itemName: "Phoenix Pinion" },
+      { method: "steal", slot: "rare", itemId: "game-item.ether", itemName: "Ether" },
+      { method: "drop", slot: "uncommon", itemId: "game-item.phoenix-down", itemName: "Phoenix Down" },
     ],
   },
   {
