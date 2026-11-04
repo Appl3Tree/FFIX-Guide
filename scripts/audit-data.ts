@@ -6602,6 +6602,28 @@ if (
 ) {
   errors.push("FFUniverse's Glass Armlet Disc II rows and Disc III table omissions must be linked as scoped counterevidence while both later seller candidates remain window-unverified.");
 }
+const ffskyGlassArmletSource = sources.find((source) => source.id === "ffsky-armor-shops");
+if (
+  !ffskyGlassArmletSource?.notes.includes("250-Gil Glass Armlet row lists Disc II Treno and Lindblum") ||
+  !ffskyGlassArmletSource.notes.includes("omits both from their separate Disc III–IV columns") ||
+  !ffskyGlassArmletSource.notes.includes("includes Alexandria as a Disc III–IV seller") ||
+  !ffskyGlassArmletSource.notes.includes("Direct page retrieval returned a cache miss") ||
+  !gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("ffsky-armor-shops") ||
+  glassArmletDisc3TrenoCandidate?.availability !== "window-unverified" ||
+  glassArmletDisc3LindblumCandidate?.availability !== "window-unverified" ||
+  !glassArmletDisc3TrenoCandidate?.sourceIds.includes("ffsky-armor-shops") ||
+  !glassArmletDisc3LindblumCandidate?.sourceIds.includes("ffsky-armor-shops") ||
+  !glassArmletDisc3TrenoCandidate?.conditions.includes("FFSKY's search-indexed 2004 Japanese armor matrix also lists Glass Armlet in its Disc II Treno column but not the separate Disc III–IV Treno column") ||
+  !glassArmletDisc3LindblumCandidate?.conditions.includes("FFSKY's search-indexed 2004 Japanese armor matrix lists Glass Armlet at 250 Gil in the Disc I and Disc II Lindblum columns but not its separate Disc III–IV Lindblum column") ||
+  !glassArmletDisc3TrenoStockObjective?.sourceIds.includes("ffsky-armor-shops") ||
+  !glassArmletDisc3LindblumStockObjective?.sourceIds.includes("ffsky-armor-shops") ||
+  !glassArmletDisc3TrenoSection?.sourceIds.includes("ffsky-armor-shops") ||
+  !glassArmletDisc3LindblumSection?.sourceIds.includes("ffsky-armor-shops") ||
+  !glassArmletDisc3TrenoStockStep?.detail?.includes("FFSKY's search-indexed 2004 Japanese armor matrix also lists Glass Armlet in Disc II Treno but omits it from the separate Disc III–IV Treno column") ||
+  !glassArmletDisc3LindblumStockStep?.detail?.includes("FFSKY's search-indexed 2004 Japanese armor matrix lists it in Disc I and Disc II Lindblum but omits it from the separate Disc III–IV Lindblum column")
+) {
+  errors.push("FFSKY's indexed Glass Armlet matrix must be linked to both later stock checks as table-only counterevidence while preserving the Disc III item-type recovery listing and unverified live stock.");
+}
 const linenCuirassDisc2Candidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.linen-cuirass-disc-ii-candidate");
 const linenCuirassRecoveryObjective = objectivesById.get("disc-2.return-to-lindblum.cleyra-recovery-shops");
 const linenCuirassRecoverySection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.return-to-lindblum")?.sections.find((section) => section.id === "return-lindblum-business-district");
