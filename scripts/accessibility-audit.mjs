@@ -407,6 +407,26 @@ try {
           failureCount += 1;
         }
         console.log(JSON.stringify({ route, width, cactuarRoutes }));
+
+        await cardSearch.fill("Nymph");
+        const nymphRows = await cardRows.count();
+        let nymphRoutes = { nymphRows, routeCount: 0, hasFriendlyDrop: false, hasCleyraReward: false, document: 0, viewport: 0 };
+        if (nymphRows === 1) {
+          const routeTexts = await cardRows.first().locator(".tetra-master-card-route").allTextContents();
+          const allRoutes = routeTexts.join(" ");
+          const nymphLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
+          nymphRoutes = {
+            nymphRows,
+            routeCount: routeTexts.length,
+            hasFriendlyDrop: /32\/256.*Nymph \(Friendly\).*Disc 2-4/i.test(allRoutes),
+            hasCleyraReward: /Burmecian Kid Jack.*Cleyra\/Cathedral.*Disc 2/i.test(allRoutes),
+            ...nymphLayout,
+          };
+          if (nymphRoutes.routeCount !== 63 || !nymphRoutes.hasFriendlyDrop || !nymphRoutes.hasCleyraReward || nymphLayout.document > nymphLayout.viewport) failureCount += 1;
+        } else {
+          failureCount += 1;
+        }
+        console.log(JSON.stringify({ route, width, nymphRoutes }));
       }
 
       if (route === "walkthrough" && width === 1440) {

@@ -854,6 +854,29 @@ if ((carrionWormCard?.additionalOpportunities ?? []).filter((opportunity) => opp
   errors.push("The card 21–25 crosswalk must preserve repeated FAQ entries and the Cerberus/Cactuar [no cards] notes.");
 }
 for (const expected of [
+  { number: 16, name: "Sand Scorpion", firstListed: "Win from Man at Alexandria/Main Street", count: 57 },
+  { number: 17, name: "Nymph", firstListed: "Win from Male Red Mage at Alexandria/Pub", count: 62 },
+  { number: 18, name: "Sand Golem", firstListed: "Win from Noble Lady at Alexandria/Main Street", count: 56 },
+  { number: 19, name: "Zuu", firstListed: "Win from Alleyway Jack at Alexandria/Pub", count: 47 },
+  { number: 20, name: "Dragonfly", firstListed: "Win from Marsha at Lindblum/Main Street", count: 37 },
+]) {
+  const card = tetraMasterCards.find((entry) => entry.number === expected.number);
+  if (card?.name !== expected.name || card.firstListedOpportunity.summary !== expected.firstListed ||
+    card.additionalOpportunities?.length !== expected.count ||
+    card.additionalOpportunities.some((opportunity) => opportunity.sourceId !== "gamefaqs-card-locations-24067")) {
+    errors.push(`Tetra Master card ${expected.number} (${expected.name}) must retain its first-listed entry and complete ${expected.count}-entry source crosswalk.`);
+  }
+}
+const nymphCard = tetraMasterCards.find((card) => card.number === 17);
+const zuuCard = tetraMasterCards.find((card) => card.number === 19);
+const dragonflyCard = tetraMasterCards.find((card) => card.number === 20);
+if ((nymphCard?.additionalOpportunities ?? []).filter((opportunity) => opportunity.summary.includes("Nymph (Friendly)")).length !== 1 ||
+  !zuuCard?.additionalOpportunities?.some((opportunity) => opportunity.summary === "Receive from Burmecian Kid Adam at Cleyra/Cathedral" && opportunity.availability === "Disc 2") ||
+  (dragonflyCard?.additionalOpportunities ?? []).filter((opportunity) => opportunity.summary === "Win from Red Mage at Alexandria/Inn").length !== 2 ||
+  (dragonflyCard?.additionalOpportunities ?? []).filter((opportunity) => opportunity.summary === "Listed by the FAQ at Tot's Treno residence (tagged '[no cards]')").length !== 1) {
+  errors.push("The card 16–20 crosswalk must preserve Nymph's friendly-form drop, Zuu's fixed Cleyra card, Dragonfly's duplicate Red Mage lines, and its [no cards] note.");
+}
+for (const expected of [
   { number: 26, name: "Ragtimer", firstListed: "Win from Wimpy Guy at Lindblum/Shopping Area", count: 30 },
   { number: 27, name: "Hedgehog Pie", firstListed: "Win from Marian at Lindblum/T.D Station", count: 30 },
   { number: 28, name: "Ralvuimahgo", firstListed: "Win from Worker at Summit Station/Rest Stop", count: 31 },
