@@ -175,7 +175,8 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
   }));
   const filteredTetraMasterCards = tetraMasterCardsForProfile.filter((card) => {
     const query = cardQuery.trim().toLowerCase();
-    return !query || card.name.toLowerCase().includes(query) || String(card.number).includes(query);
+    const routeText = `${card.firstListedOpportunity.summary} ${card.firstListedOpportunity.availability}`.toLowerCase();
+    return !query || card.name.toLowerCase().includes(query) || String(card.number).includes(query) || routeText.includes(query);
   });
   const heldTetraMasterCards = tetraMasterCardsForProfile.filter((card) => isObjectiveComplete(card.objectiveId)).length;
   const blueMagicIndex = useMemo(() => {
@@ -769,7 +770,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
           <div>
             <div className="eyebrow">TETRA MASTER · COLLECTION TRACKER</div>
             <h2 id="tetra-master-card-index-heading">Tetra Master card collection</h2>
-            <p>{heldTetraMasterCards} of 100 card types marked as currently held in this profile. The index follows the card-menu order.</p>
+            <p>{heldTetraMasterCards} of 100 card types marked as currently held in this profile. The index follows card-menu order; each row includes the first route listed for that type in the linked PlayStation FAQ.</p>
           </div>
           <button type="button" className="inline-link" onClick={() => onOpenChapter("disc-4.final-preparations")}>Open final collection checkpoint</button>
         </div>
@@ -807,8 +808,8 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
           <summary><span>Show or update the 100 card types</span><small>{heldTetraMasterCards}/100 held</small></summary>
           <label className="tetra-master-card-search">
             <Search size={15} aria-hidden="true" />
-            <span className="sr-only">Search Tetra Master card names or numbers</span>
-            <input type="search" value={cardQuery} onChange={(event) => setCardQuery(event.target.value)} placeholder="Search card names or numbers" />
+            <span className="sr-only">Search Tetra Master card names, numbers, routes, or opponents</span>
+            <input type="search" value={cardQuery} onChange={(event) => setCardQuery(event.target.value)} placeholder="Search cards, opponents, or locations" />
           </label>
           <ul className="tetra-master-card-list">
             {filteredTetraMasterCards.map((card) => {
@@ -817,7 +818,10 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
                 <label>
                   <input type="checkbox" checked={held} onChange={() => onToggleObjective(card.objectiveId)} aria-label={`${held ? "Mark as not held" : "Mark as currently held"}: ${card.name}`} />
                   <span className="tetra-master-card-number">{String(card.number).padStart(3, "0")}</span>
-                  <span className="tetra-master-card-name">{card.name}</span>
+                  <span className="tetra-master-card-entry">
+                    <span className="tetra-master-card-name">{card.name}</span>
+                    <span className="tetra-master-card-route">{card.firstListedOpportunity.summary} · {card.firstListedOpportunity.availability}</span>
+                  </span>
                 </label>
               </li>;
             })}
@@ -833,7 +837,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
               <li>Tetra Master is optional except for one story progression match. Keep a usable five-card hand before that section; the linked rules guides explain the board, battle order, and combo risk.</li>
             </ul>
           </details>
-          <p className="tetra-master-card-note">Mark a type only while you hold at least one copy. Cards can change owners in matches, so clear a mark if you lose the card. This tracker covers card types, not randomized stats, arrow layouts, lifetime pickups, or Collector’s Rank. The linked GameFAQs location list is an original PlayStation source; exact opponent availability and modern-release behavior still need route-by-route review. Card-match achievements are tracked separately from this 100-type collection.</p>
+          <p className="tetra-master-card-note">Mark a type only while you hold at least one copy. Cards can change owners in matches, so clear a mark if you lose the card. Each row shows only the first route listed in the linked PlayStation FAQ, with that source's disc label; it does not show alternate routes or verify live opponent availability. This tracker covers card types, not randomized stats, arrow layouts, lifetime pickups, or Collector’s Rank. Modern-release behavior still needs review, and card-match achievements are tracked separately from this 100-type collection.</p>
         </details>
       </section>}
       <section className="reference-coverage" aria-label="Reference database inventory">

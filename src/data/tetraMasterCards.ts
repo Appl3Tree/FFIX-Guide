@@ -6,6 +6,11 @@ export type TetraMasterCard = {
   name: string;
   objectiveId: string;
   sourceIds: string[];
+  firstListedOpportunity: {
+    summary: string;
+    availability: string;
+    sourceId: string;
+  };
   missableIds?: string[];
 };
 
@@ -118,15 +123,125 @@ const cardNames = [
   "Airship",
 ] as const;
 
+// This is the first entry in each card section of the linked PlayStation FAQ.
+// It is a searchable route reference, not a complete list or a live availability check.
+const firstListedOpportunities: Array<{ summary: string; availability: string }> = [
+  { summary: "Floor pickup at Alexandria/Main Street", availability: "Disc 1" },
+  { summary: "Win from Man at Alexandria/Main Street", availability: "Disc 1" },
+  { summary: "Win from Noble Lady at Alexandria/Main Street", availability: "Disc 1" },
+  { summary: "Win from Noble Lady at Alexandria/Main Street", availability: "Disc 1" },
+  { summary: "Win from Noble Lady at Alexandria/Main Street", availability: "Disc 1" },
+  { summary: "Floor pickup at Alexandria/Main Street", availability: "Disc 1" },
+  { summary: "Floor pickup at Alexandria/Main Street", availability: "Disc 1" },
+  { summary: "Win from Man at Alexandria/Main Street", availability: "Disc 1" },
+  { summary: "Win from Male Red Mage at Alexandria/Pub", availability: "Disc 1" },
+  { summary: "Floor pickup at Alexandria/Main Street", availability: "Disc 1" },
+  { summary: "Win from Alleyway Jack at Alexandria/Pub", availability: "Disc 1" },
+  { summary: "Win from Marsha at Lindblum/Main Street", availability: "Disc 1" },
+  { summary: "Win from Wimpy Guy at Lindblum/Shopping Area", availability: "Disc 1" },
+  { summary: "Win from Marian at Lindblum/T.D Station", availability: "Disc 1" },
+  { summary: "Win from Worker at Summit Station/Rest Stop", availability: "Disc 2" },
+  { summary: "Win from Man at Alexandria/Main Street", availability: "Disc 1" },
+  { summary: "Win from Male Red Mage at Alexandria/Pub", availability: "Disc 1" },
+  { summary: "Win from Noble Lady at Alexandria/Main Street", availability: "Disc 1" },
+  { summary: "Win from Alleyway Jack at Alexandria/Pub", availability: "Disc 1" },
+  { summary: "Win from Marsha at Lindblum/Main Street", availability: "Disc 1" },
+  { summary: "Win from Man at Alexandria/Main Street", availability: "Disc 1" },
+  { summary: "Win from Male Red Mage at Alexandria/Pub", availability: "Disc 1" },
+  { summary: "Win from Noble Lady at Alexandria/Main Street", availability: "Disc 1" },
+  { summary: "Reach 50 skips at Alexandria/Square or Steeple", availability: "Disc 1/3/4" },
+  { summary: "Win from Marsha at Lindblum/Main Street", availability: "Disc 1" },
+  { summary: "Win from Wimpy Guy at Lindblum/Shopping Area", availability: "Disc 1" },
+  { summary: "Win from Marian at Lindblum/T.D Station", availability: "Disc 1" },
+  { summary: "Win from Worker at Summit Station/Rest Stop", availability: "Disc 2" },
+  { summary: "Win from Carpenter at Treno/Slums", availability: "Disc 2-4" },
+  { summary: "Win from Mario at Treno/Slums", availability: "Disc 2" },
+  { summary: "Win from Man at Alexandria/Main Street", availability: "Disc 1" },
+  { summary: "Win from Male Red Mage at Alexandria/Pub", availability: "Disc 1" },
+  { summary: "Win from Noble Lady at Alexandria/Main Street", availability: "Disc 1" },
+  { summary: "Win from Alleyway Jack at Alexandria/Pub", availability: "Disc 1" },
+  { summary: "Win from Marsha at Lindblum/Main Street", availability: "Disc 1" },
+  { summary: "Win from Wimpy Guy at Lindblum/Shopping Area", availability: "Disc 1" },
+  { summary: "Win from Marian at Lindblum/T.D Station", availability: "Disc 1" },
+  { summary: "Win from Worker at Summit Station/Rest Stop", availability: "Disc 2" },
+  { summary: "Win from Carpenter at Treno/Slums", availability: "Disc 2-4" },
+  { summary: "Win from Mario at Treno/Slums", availability: "Disc 2" },
+  { summary: "Win from Thug at Treno/Gate", availability: "Disc 2-4" },
+  { summary: "Win from Thug+ at Treno/Gate", availability: "Disc 2-4" },
+  { summary: "Win from Noblewoman at Treno/Gate", availability: "Disc 2-4" },
+  { summary: "Win from Treasure Hunter at Fossil Roo/Cavern", availability: "Disc 2" },
+  { summary: "Win from Wendy Grocer at Conde Petie/Item Shop", availability: "Disc 2-3" },
+  { summary: "Defeat the Griffin at Treno/Weapon Shop", availability: "Disc 2" },
+  { summary: "Win from Barbara Gibgab at Conde Petie/Inn", availability: "Disc 2-3" },
+  { summary: "Win from Nikolai at Alexandria/Main Street", availability: "Disc 3" },
+  { summary: "Win from Ovenmeister at Alexandria/Main Street", availability: "Disc 3-4" },
+  { summary: "Win from Black Mage No.33 at Mage Village/Water Mill", availability: "Disc 4" },
+  { summary: "Win from Lucious Ellie at Treno/Card Stadium", availability: "Disc 3" },
+  { summary: "Win from Card Freak Cil at Treno/Card Stadium", availability: "Disc 3" },
+  { summary: "Chocograph 15 treasure at Dusk Plains", availability: "Disc 3-4" },
+  { summary: "Race Hippaul to level 60 at Alexandria/Main Street", availability: "Disc 3" },
+  { summary: "Receive from Mene after defeating Ozma at Chocobo's Air Garden", availability: "Disc 3-4" },
+  { summary: "Win from Master Phantom at Memoria/Stairs of Time", availability: "Disc 4" },
+  { summary: "Win from I.D Engineer at Lindblum/B.D Station", availability: "Disc 3-4" },
+  { summary: "Given by the Sales Clerk at Daguerreo/2nd Floor", availability: "Disc 3-4" },
+  { summary: "Win from Card Freak at Lindblum/Station Area", availability: "Disc 3-4" },
+  { summary: "Ring the bell at Alexandria/Steeple before going to Treno", availability: "Disc 3" },
+  { summary: "Win from Card Freak Cil at Treno/Card Stadium", availability: "Disc 3" },
+  { summary: "Ring the bell at Alexandria/Steeple before going to Treno", availability: "Disc 3" },
+  { summary: "Win from Lucious Ellie at Treno/Card Stadium", availability: "Disc 3" },
+  { summary: "Mountain Crack near Oeilvert", availability: "Disc 3-4" },
+  { summary: "Win from Genome at Mage Village/Inn", availability: "Disc 4" },
+  { summary: "Win from Eidolon Master Leyra at Treno/Card Stadium", availability: "Disc 4" },
+  { summary: "Chocograph 24 treasure at Forgotten Island", availability: "Disc 3-4" },
+  { summary: "Win from Olivier at Lindblum/Shopping Area", availability: "Disc 3-4" },
+  { summary: "Win from Weaponsmith at Daguerreo/Left Hall", availability: "Disc 3-4" },
+  { summary: "Chocograph 18 treasure at Ocean", availability: "Disc 3-4" },
+  { summary: "Win from Weapon Master Hunt at Treno/Card Stadium", availability: "Disc 4" },
+  { summary: "Win from Black Mage No.44 at Mage Village/Pond", availability: "Disc 4" },
+  { summary: "Chocograph 17 treasure at Sea at Dusk", availability: "Disc 3-4" },
+  { summary: "Chest at South Gate/Bohden Gate", availability: "Disc 3" },
+  { summary: "Chocograph 23 treasure at Fairy Island", availability: "Disc 3-4" },
+  { summary: "Race Hippaul to level 50 at Alexandria/Main Street", availability: "Disc 3" },
+  { summary: "Reach 300 skips at Alexandria/Square or Steeple", availability: "Disc 1/3/4" },
+  { summary: "Listed by the FAQ at Tot's Treno residence (tagged '[no cards]')", availability: "Disc 3" },
+  { summary: "Reach 100 skips at Alexandria/Square or Steeple", availability: "Disc 1/3/4" },
+  { summary: "Win from Mario during Treno's card tournament", availability: "Disc 3" },
+  { summary: "Dive Spot south of the Forgotten Continent", availability: "Disc 3-4" },
+  { summary: "Chocograph 22 treasure at Outer Island 2", availability: "Disc 3-4" },
+  { summary: "Dive Spot at Shimmering Island", availability: "Disc 4" },
+  { summary: "Chocograph 3 treasure at Uncultivated Land", availability: "Disc 3-4" },
+  { summary: "Mountain Crack north of Oeilvert", availability: "Disc 3-4" },
+  { summary: "Dive Spot below Quan's Dwelling", availability: "Disc 3-4" },
+  { summary: "Let Vivi win the Festival of the Hunt at Lindblum", availability: "Disc 1" },
+  { summary: "Exchange 1,800 Hot & Cold points", availability: "Disc 1-4" },
+  { summary: "Win from Fat Chocobo at Chocobo's Paradise", availability: "Disc 3-4" },
+  { summary: "Win from Fat Chocobo at Chocobo's Paradise", availability: "Disc 3-4" },
+  { summary: "Win from Rare Phantom at Memoria/Time Warp", availability: "Disc 4" },
+  { summary: "Win from Robert Dogherder at Conde Petie/Pathway", availability: "Disc 2-3" },
+  { summary: "Give Brian Rootrunner an Oglop at Conde Petie/Corridor", availability: "Disc 2-3" },
+  { summary: "Reach 200 skips at Alexandria/Square or Steeple", availability: "Disc 1/3/4" },
+  { summary: "Check the rubble at the back of Lindblum/Shopping Area", availability: "Disc 2" },
+  { summary: "Win from Lucious Ellie at Treno/Card Stadium", availability: "Disc 3" },
+  { summary: "Win from the Immigrant from Lindblum at Alexandria/Main Street", availability: "Disc 3-4" },
+  { summary: "Win from Mario during Treno's card tournament", availability: "Disc 3" },
+  { summary: "Win from Fat Chocobo at Chocobo's Paradise", availability: "Disc 3-4" },
+  { summary: "Mountain Crack on the Lost Continent", availability: "Disc 3-4" },
+];
+
 export const tetraMasterCards: TetraMasterCard[] = cardNames.map((name, index) => {
   const number = index + 1;
   const numberKey = String(number).padStart(3, "0");
+  const firstListedOpportunity = firstListedOpportunities[index];
   return {
     id: `tetra-master.card.${numberKey}`,
     number,
     name,
     objectiveId: `tetra-master.card.${numberKey}`,
     sourceIds: [...tetraMasterCardSourceIds],
+    firstListedOpportunity: {
+      ...firstListedOpportunity,
+      sourceId: "gamefaqs-card-locations-24067",
+    },
     ...(name === "Namingway" ? { missableIds: ["missable.disc-3.card-tournament.namingway-card"] } : {}),
   };
 });

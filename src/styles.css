@@ -828,10 +828,12 @@ h1, h2, p { margin-top: 0; }
 .tetra-master-card-search input { width: 100%; min-width: 0; height: 34px; padding: 0; color: #37453e; border: 0; outline: 0; background: transparent; font: inherit; font-size: 11px; }
 .tetra-master-card-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; margin: 0; padding: 0 4px; list-style: none; }
 .tetra-master-card-row { min-width: 0; border-top: 1px solid #edebe4; }
-.tetra-master-card-row label { min-height: 36px; display: grid; grid-template-columns: 17px 30px minmax(0, 1fr); align-items: center; gap: 7px; color: #536157; cursor: pointer; }
+.tetra-master-card-row label { min-height: 48px; display: grid; grid-template-columns: 17px 30px minmax(0, 1fr); align-items: center; gap: 7px; padding: 5px 0; color: #536157; cursor: pointer; }
 .tetra-master-card-row input { width: 15px; height: 15px; margin: 0; accent-color: #597565; }
 .tetra-master-card-number { color: #766c55; font: 9px var(--mono); }
+.tetra-master-card-entry { min-width: 0; display: grid; gap: 2px; }
 .tetra-master-card-name { overflow-wrap: anywhere; font-size: 10px; line-height: 1.4; }
+.tetra-master-card-route { color: #757a72; font-size: 8px; line-height: 1.4; overflow-wrap: anywhere; }
 .tetra-master-card-row label:focus-within { outline: 2px solid #a17f3d; outline-offset: -2px; }
 .tetra-master-card-rules { margin: 10px 4px 0; padding-top: 9px; border-top: 1px solid #edebe4; }
 .tetra-master-card-rules ul { display: grid; gap: 5px; margin: 7px 0 0; padding-left: 17px; color: #626a62; font-size: 9px; line-height: 1.6; }
