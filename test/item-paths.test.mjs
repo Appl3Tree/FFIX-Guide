@@ -48,6 +48,73 @@ test("Game8's Disc II Conde Petie listing is linked without resolving live stock
   assert.ok(shoppingStep?.detail?.includes("none of these published tables confirms live stock by release/build"));
 });
 
+test("Game8's post-attack Lindblum table crosswalks all 36 listed shop products", () => {
+  const source = sources.find((entry) => entry.id === "game8-lindblum-post-attack");
+  const expectedPrices = new Map([
+    ["game-item.dagger", 320], ["game-item.mage-masher", 500], ["game-item.mythril-dagger", 950],
+    ["game-item.ice-brand", 3780], ["game-item.partisan", 1600], ["game-item.multina-racket", 750],
+    ["game-item.stardust-rod", 760], ["game-item.flame-staff", 1100], ["game-item.ice-staff", 980],
+    ["game-item.lightning-staff", 1200], ["game-item.leather-wrist", 200], ["game-item.glass-armlet", 250],
+    ["game-item.bone-wrist", 330], ["game-item.mythril-armlet", 500], ["game-item.mythril-gloves", 980],
+    ["game-item.thunder-gloves", 1200], ["game-item.headgear", 330], ["game-item.magus-hat", 400],
+    ["game-item.bandana", 500], ["game-item.mages-hat", 600], ["game-item.mythril-helm", 1000],
+    ["game-item.silk-shirt", 400], ["game-item.leather-plate", 530], ["game-item.bronze-vest", 670],
+    ["game-item.chain-plate", 810], ["game-item.mythril-vest", 1180], ["game-item.chain-mail", 1200],
+    ["game-item.mythril-armor", 1830], ["game-item.potion", 50], ["game-item.phoenix-down", 150],
+    ["game-item.echo-screen", 50], ["game-item.soft", 100], ["game-item.antidote", 50],
+    ["game-item.eye-drops", 50], ["game-item.annoyntment", 150], ["game-item.tent", 800],
+  ]);
+  const lindblumShopIds = new Set([
+    "lindblum.weapon-shop.disc-2", "lindblum.weapon-shop", "lindblum.armor-shop", "lindblum.alice-item-shop.disc-2",
+  ]);
+  const itemById = new Map(gameItems.map((item) => [item.id, item]));
+  const shopPaths = itemAcquisitionPaths.filter((path) => path.chapterId === "disc-2.return-to-lindblum" &&
+    lindblumShopIds.has(path.shopId ?? "") && expectedPrices.has(path.itemId));
+  const newSupplyIds = [
+    "item-path.disc-2.return-to-lindblum.post-attack-echo-screen-shop",
+    "item-path.disc-2.return-to-lindblum.post-attack-soft-shop",
+    "item-path.disc-2.return-to-lindblum.post-attack-antidote-shop",
+    "item-path.disc-2.return-to-lindblum.post-attack-tent-shop",
+  ];
+  const linenCuirass = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.linen-cuirass-disc-ii-candidate");
+  const objectiveIds = ["disc-2.return-to-lindblum.optional-shop-stock", "disc-2.return-to-lindblum.cleyra-recovery-shops"];
+  const lindblumObjectives = objectives.filter((objective) => objectiveIds.includes(objective.id));
+  const section = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.return-to-lindblum")
+    ?.sections.find((entry) => entry.id === "return-lindblum-business-district");
+  const shoppingStep = section?.steps.find((step) => step.id === "return-lindblum-shop-preparation");
+
+  assert.equal(source?.url, "https://game8.jp/ff9/325671");
+  assert.match(source?.notes ?? "", /28 weapon\/armor products and eight supplies/);
+  assert.match(source?.notes ?? "", /Linen Cuirass.*rather than proof/);
+  assert.equal(shopPaths.length, 36);
+  assert.deepEqual(new Set(shopPaths.map((path) => path.itemId)), new Set(expectedPrices.keys()));
+  assert.ok(shopPaths.every((path) => path.sourceIds.includes("game8-lindblum-post-attack")));
+  assert.ok(shopPaths.every((path) => itemById.get(path.itemId)?.sourceIds.includes("game8-lindblum-post-attack")));
+  for (const path of shopPaths) {
+    const listedPrice = expectedPrices.get(path.itemId);
+    assert.equal(path.method, "shop");
+    assert.equal(path.cost?.amount, path.itemId === "game-item.stardust-rod" ? 750 : listedPrice);
+  }
+  for (const pathId of newSupplyIds) {
+    const path = itemAcquisitionPaths.find((entry) => entry.id === pathId);
+    assert.equal(path?.availability, "window-unverified");
+    assert.ok(path?.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.cleyra-recovery-shops"));
+  }
+  assert.ok(shopPaths.find((path) => path.itemId === "game-item.stardust-rod")?.conditions?.includes("Game8's Japanese post-attack Lindblum table lists Stardust Rod for 760 Gil"));
+  const softPath = shopPaths.find((path) => path.itemId === "game-item.soft");
+  assert.ok(softPath?.sourceIds.includes("game8-gold-needle"));
+  assert.ok(softPath?.sourceIds.includes("ffwiki-translations"));
+  assert.equal(linenCuirass?.availability, "window-unverified");
+  assert.equal(linenCuirass?.sourceIds.includes("game8-lindblum-post-attack"), false);
+  assert.equal(lindblumObjectives.length, 2);
+  assert.ok(lindblumObjectives.every((objective) => objective.sourceIds.includes("game8-lindblum-post-attack")));
+  assert.ok(section?.sourceIds.includes("game8-lindblum-post-attack"));
+  assert.ok(shoppingStep?.text.includes("Echo Screen (50 Gil), Soft (100), Antidote (50), and Tent (800)"));
+  assert.ok(shoppingStep?.detail?.includes("28 equipment products and eight supplies"));
+  assert.ok(shoppingStep?.detail?.includes("Game8 omits Linen Cuirass"));
+  assert.ok(shoppingStep?.detail?.includes("The Japanese 金の針 row maps to English-localized Soft"));
+});
+
 test("Game8's Treno chapter cross-checks later stock while Glass Armlet stays unresolved", () => {
   const source = sources.find((entry) => entry.id === "game8-treno-card-tournament");
   const itemById = new Map(gameItems.map((item) => [item.id, item]));
@@ -1171,8 +1238,9 @@ test("Soft acquisition paths include repeatable shops and late-game recovery rou
     ["item-path.disc-3.on-the-high-seas.soft-alexandria-shop", "alexandria.item-shop.disc-3-4", "shop"],
   ];
 
-  assert.equal(softPaths.length, 33);
+  assert.equal(softPaths.length, 34);
   assert.ok(gameItems.find((item) => item.id === "game-item.soft")?.sourceIds.includes("gamefaqs-shops-71891"));
+  assert.ok(gameItems.find((item) => item.id === "game-item.soft")?.sourceIds.includes("game8-lindblum-post-attack"));
   for (const [pathId, shopId, method] of shops) {
     const path = softPaths.find((entry) => entry.id === pathId);
     assert.ok(path, `${pathId} is missing`);
@@ -1191,6 +1259,12 @@ test("Soft acquisition paths include repeatable shops and late-game recovery rou
   assert.equal(dragonGate?.availability, "window-unverified");
   assert.equal(dragonGate?.shopId, "lindblum.dragons-gate-merchant");
   assert.equal(dragonGate?.cost?.amount, 100);
+  const postAttackLindblum = softPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.post-attack-soft-shop");
+  assert.equal(postAttackLindblum?.availability, "window-unverified");
+  assert.equal(postAttackLindblum?.shopId, "lindblum.alice-item-shop.disc-2");
+  assert.equal(postAttackLindblum?.cost?.amount, 100);
+  assert.ok(postAttackLindblum?.sourceIds.includes("game8-lindblum-post-attack"));
+  assert.ok(postAttackLindblum?.sourceIds.includes("ffwiki-translations"));
   const atlaReturn = softPaths.find((path) => path.id === "item-path.disc-2.journey-to-cleyra.atla-mogshop.soft");
   assert.equal(atlaReturn?.method, "mogshop");
   assert.equal(atlaReturn?.availability, "limited-window");

@@ -10748,6 +10748,59 @@ for (const [itemId, phrase] of condePetieShopConflictPhrases) {
   const path = condePetieShopPaths.find((entry) => entry.itemId === itemId);
   if (!path?.conditions?.includes(phrase)) errors.push(`Conde Petie ${itemId} must retain its published price conflict: ${phrase}.`);
 }
+const expectedGame8LindblumPrices = new Map<string, number>([
+  ["game-item.dagger", 320], ["game-item.mage-masher", 500], ["game-item.mythril-dagger", 950],
+  ["game-item.ice-brand", 3780], ["game-item.partisan", 1600], ["game-item.multina-racket", 750],
+  ["game-item.stardust-rod", 760], ["game-item.flame-staff", 1100], ["game-item.ice-staff", 980],
+  ["game-item.lightning-staff", 1200], ["game-item.leather-wrist", 200], ["game-item.glass-armlet", 250],
+  ["game-item.bone-wrist", 330], ["game-item.mythril-armlet", 500], ["game-item.mythril-gloves", 980],
+  ["game-item.thunder-gloves", 1200], ["game-item.headgear", 330], ["game-item.magus-hat", 400],
+  ["game-item.bandana", 500], ["game-item.mages-hat", 600], ["game-item.mythril-helm", 1000],
+  ["game-item.silk-shirt", 400], ["game-item.leather-plate", 530], ["game-item.bronze-vest", 670],
+  ["game-item.chain-plate", 810], ["game-item.mythril-vest", 1180], ["game-item.chain-mail", 1200],
+  ["game-item.mythril-armor", 1830], ["game-item.potion", 50], ["game-item.phoenix-down", 150],
+  ["game-item.echo-screen", 50], ["game-item.soft", 100], ["game-item.antidote", 50],
+  ["game-item.eye-drops", 50], ["game-item.annoyntment", 150], ["game-item.tent", 800],
+]);
+const game8LindblumShopIds = new Set([
+  "lindblum.weapon-shop.disc-2", "lindblum.weapon-shop", "lindblum.armor-shop", "lindblum.alice-item-shop.disc-2",
+]);
+const game8LindblumPostAttackSource = sources.find((source) => source.id === "game8-lindblum-post-attack");
+const game8LindblumShopPaths = itemAcquisitionPaths.filter((path) => path.chapterId === "disc-2.return-to-lindblum" &&
+  game8LindblumShopIds.has(path.shopId ?? "") && expectedGame8LindblumPrices.has(path.itemId));
+const game8LindblumNewSupplyIds = [
+  "item-path.disc-2.return-to-lindblum.post-attack-echo-screen-shop",
+  "item-path.disc-2.return-to-lindblum.post-attack-soft-shop",
+  "item-path.disc-2.return-to-lindblum.post-attack-antidote-shop",
+  "item-path.disc-2.return-to-lindblum.post-attack-tent-shop",
+];
+const game8LindblumNewSupplyPaths = game8LindblumNewSupplyIds.map((pathId) => itemAcquisitionPaths.find((path) => path.id === pathId));
+const game8LindblumShopObjectiveIds = ["disc-2.return-to-lindblum.optional-shop-stock", "disc-2.return-to-lindblum.cleyra-recovery-shops"];
+const game8LindblumShopObjectives = game8LindblumShopObjectiveIds.map((objectiveId) => objectivesById.get(objectiveId));
+const game8LindblumShopSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.return-to-lindblum")
+  ?.sections.find((section) => section.id === "return-lindblum-business-district");
+const game8LindblumShopStep = game8LindblumShopSection?.steps.find((step) => step.id === "return-lindblum-shop-preparation");
+const game8LindblumLinenCuirass = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.linen-cuirass-disc-ii-candidate");
+if (!game8LindblumPostAttackSource?.url.includes("game8.jp/ff9/325671") ||
+  !game8LindblumPostAttackSource.notes.includes("28 weapon/armor products and eight supplies") ||
+  !game8LindblumPostAttackSource.notes.includes("does not identify a game build") ||
+  game8LindblumShopPaths.length !== 36 || new Set(game8LindblumShopPaths.map((path) => path.itemId)).size !== expectedGame8LindblumPrices.size ||
+  game8LindblumShopPaths.some((path) => path.method !== "shop" ||
+    path.cost?.amount !== (path.itemId === "game-item.stardust-rod" ? 750 : expectedGame8LindblumPrices.get(path.itemId)) ||
+    !path.sourceIds.includes("game8-lindblum-post-attack") || !path.conditions?.includes("Game8's") ||
+    !gameItems.find((item) => item.id === path.itemId)?.sourceIds.includes("game8-lindblum-post-attack")) ||
+  game8LindblumNewSupplyPaths.some((path) => !path || path.availability !== "window-unverified" ||
+    path.shopId !== "lindblum.alice-item-shop.disc-2" || !path.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.cleyra-recovery-shops")) ||
+  !game8LindblumShopPaths.find((path) => path.itemId === "game-item.stardust-rod")?.conditions?.includes("Game8's Japanese post-attack Lindblum table lists Stardust Rod for 760 Gil") ||
+  !game8LindblumShopPaths.find((path) => path.itemId === "game-item.soft")?.sourceIds.includes("ffwiki-translations") ||
+  !game8LindblumShopObjectives.every((objective) => objective?.sourceIds.includes("game8-lindblum-post-attack")) ||
+  !game8LindblumShopSection?.sourceIds.includes("game8-lindblum-post-attack") ||
+  !game8LindblumShopStep?.text.includes("Echo Screen (50 Gil), Soft (100), Antidote (50), and Tent (800)") ||
+  !game8LindblumShopStep?.detail?.includes("Game8 omits Linen Cuirass") ||
+  !game8LindblumLinenCuirass || game8LindblumLinenCuirass.availability !== "window-unverified" ||
+  game8LindblumLinenCuirass.sourceIds.includes("game8-lindblum-post-attack")) {
+  errors.push("Game8's post-attack Lindblum table must crosswalk its 28 equipment products and eight supplies to sourced paths, retain the Stardust Rod price conflict, and keep Linen Cuirass and displayed stock unresolved.");
+}
 const ritualHatItem = gameItems.find((item) => item.id === "game-item.ritual-hat" && item.category === "equipment");
 const ritualHatAbilities = equipmentAbilityClaims.filter((claim) => claim.itemId === "game-item.ritual-hat");
 if (!ritualHatItem || new Set(ritualHatAbilities.map((claim) => claim.abilityName)).size !== 3 ||

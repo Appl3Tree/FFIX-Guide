@@ -4378,6 +4378,17 @@ const game8SummitStationShopItemIds = new Set([
   "game-item.linen-cuirass", "game-item.potion", "game-item.phoenix-down", "game-item.echo-screen",
   "game-item.soft", "game-item.antidote", "game-item.eye-drops", "game-item.tent",
 ]);
+const game8PostAttackLindblumItemIds = new Set([
+  "game-item.dagger", "game-item.mage-masher", "game-item.mythril-dagger", "game-item.ice-brand",
+  "game-item.partisan", "game-item.multina-racket", "game-item.stardust-rod", "game-item.flame-staff",
+  "game-item.ice-staff", "game-item.lightning-staff", "game-item.leather-wrist", "game-item.glass-armlet",
+  "game-item.bone-wrist", "game-item.mythril-armlet", "game-item.mythril-gloves", "game-item.thunder-gloves",
+  "game-item.headgear", "game-item.magus-hat", "game-item.bandana", "game-item.mages-hat",
+  "game-item.mythril-helm", "game-item.silk-shirt", "game-item.leather-plate", "game-item.bronze-vest",
+  "game-item.chain-plate", "game-item.mythril-vest", "game-item.chain-mail", "game-item.mythril-armor",
+  "game-item.potion", "game-item.phoenix-down", "game-item.echo-screen", "game-item.soft",
+  "game-item.antidote", "game-item.eye-drops", "game-item.annoyntment", "game-item.tent",
+]);
 
 const chocographGameItems: GameItem[] = [
   ...chocographMaps.map((map): GameItem => ({
@@ -4741,6 +4752,9 @@ export const gameItems: GameItem[] = ([
     : item)
   .map((item) => game8SummitStationShopItemIds.has(item.id)
     ? { ...item, sourceIds: [...new Set([...item.sourceIds, "game8-south-gate-summit-shop"])] }
+    : item)
+  .map((item) => game8PostAttackLindblumItemIds.has(item.id)
+    ? { ...item, sourceIds: [...new Set([...item.sourceIds, "game8-lindblum-post-attack"])] }
     : item)
   .map((item) => ffmasterDisc4BlackCatListedItemIds.has(item.id)
     ? { ...item, sourceIds: [...new Set([...item.sourceIds, "ffmaster-synthesis"])] }
@@ -5574,6 +5588,28 @@ const lindblumPostAttackShopPaths: ItemAcquisitionPath[] = lindblumPostAttackSho
   conditions: `GameFAQs Shops' Disc II Lindblum Dragoos table, RPGClassics' post-attack Dragoos table, and Xiamut's Disc II post-attack Lindblum Weapon/Armor table all list ${itemName} for ${price.toLocaleString("en-US")} Gil. This is a source-table cross-check, not direct menu verification; check displayed stock and price. Live stock, the purchase window, and newer-release behavior remain unverified, and this route does not establish an item-type cutoff.`,
   walkthroughObjectiveIds: ["disc-2.return-to-lindblum.optional-shop-stock"],
   sourceIds: ["gamefaqs-shops-71891", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565", "gamefaqs-return-to-lindblum-71891"],
+}));
+
+const game8PostAttackLindblumSupplyInputs: Array<[string, string, number]> = [
+  ["echo-screen", "Echo Screen", 50],
+  ["soft", "Soft", 100],
+  ["antidote", "Antidote", 50],
+  ["tent", "Tent", 800],
+];
+
+const game8PostAttackLindblumSupplyPaths: ItemAcquisitionPath[] = game8PostAttackLindblumSupplyInputs.map(([slug, itemName, price]) => ({
+  id: `item-path.disc-2.return-to-lindblum.post-attack-${slug}-shop`,
+  itemId: `game-item.${slug}`,
+  chapterId: "disc-2.return-to-lindblum",
+  method: "shop" as const,
+  quantity: 1,
+  availability: "window-unverified" as const,
+  shopId: "lindblum.alice-item-shop.disc-2",
+  shopName: "Alice's Item Shop (Disc II)",
+  cost: { currency: "gil", amount: price },
+  conditions: `Game8's Japanese post-attack Lindblum item-shop table lists ${itemName} for ${price.toLocaleString("en-US")} Gil. This is published-table evidence only; active-menu stock, exact purchase timing, and newer-release behavior remain unverified.`,
+  walkthroughObjectiveIds: ["disc-2.return-to-lindblum.cleyra-recovery-shops", "disc-2.return-to-lindblum.optional-shop-stock"],
+  sourceIds: ["game8-lindblum-post-attack", ...(slug === "soft" ? ["game8-gold-needle", "ffwiki-translations"] : [])],
 }));
 
 const cleyraLaterRecoveryPaths: ItemAcquisitionPath[] = [
@@ -10140,6 +10176,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...cleyraShopStockPaths,
   ...summitStationAdditionalShopPaths,
   ...lindblumPostAttackShopPaths,
+  ...game8PostAttackLindblumSupplyPaths,
   ...cleyraLaterRecoveryPaths,
   ...cleyraFixedPickupPaths,
   ...cleyraEvacuationRewardPaths,
@@ -20786,10 +20823,14 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   const isSummitStationShopPath = path.chapterId === "disc-2.journey-to-treno" && path.shopId === "summit-station.weapon-shop";
   const isSouthGateEquipmentCandidate = path.id === "item-path.disc-3.aerial-exploration.south-gate.silver-gloves-candidate" ||
     path.id === "item-path.disc-3.aerial-exploration.south-gate.iron-helm-candidate";
+  const isGame8LindblumPostAttackShopPath = path.chapterId === "disc-2.return-to-lindblum" &&
+    game8PostAttackLindblumItemIds.has(path.itemId) &&
+    ["lindblum.weapon-shop.disc-2", "lindblum.weapon-shop", "lindblum.armor-shop", "lindblum.alice-item-shop.disc-2"].includes(path.shopId ?? "");
   const isFfmasterDisc4BlackCatPath = path.chapterId === "disc-4.return-to-gaia" && path.method === "synthesis" &&
     ffmasterDisc4BlackCatListedItemIds.has(path.itemId) &&
     (path.shopId === "black-mage-village.synthesis-shop.disc-4" || path.shopId === "black-mage-village.black-cat");
-  if (!isDiscIIDragonGatePath && !isCondePetieShopPath && !isSummitStationShopPath && !isSouthGateEquipmentCandidate && !isFfmasterDisc4BlackCatPath) return path;
+  if (!isDiscIIDragonGatePath && !isCondePetieShopPath && !isSummitStationShopPath && !isSouthGateEquipmentCandidate &&
+    !isGame8LindblumPostAttackShopPath && !isFfmasterDisc4BlackCatPath) return path;
 
   const xiamutNote = path.itemId === "game-item.stardust-rod"
     ? undefined
@@ -20826,14 +20867,21 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     : isSouthGateEquipmentCandidate
       ? " Game8's direct Japanese Disc II Summit Station route independently lists the same 20 products and prices as Caves of Narshe's generic Disc III South Gate table, including Silver Gloves (720 Gil) and Iron Helm (450 Gil). This strengthens a table-attribution inference but does not rule out a separate accessible Disc III counter; keep this candidate window-unverified."
       : "";
+  const game8LindblumPostAttackNote = isGame8LindblumPostAttackShopPath
+    ? path.itemId === "game-item.stardust-rod"
+      ? " Game8's Japanese post-attack Lindblum table lists Stardust Rod for 760 Gil, matching Xiamut and differing from the 750-Gil GameFAQs Shops value used here; check the displayed price."
+      : path.itemId === "game-item.soft"
+        ? " Game8's Japanese table labels Soft as 金の針; the indexed Final Fantasy Wiki translation table maps that name to the English-localized Soft."
+        : ` Game8's directly accessible Japanese post-attack Lindblum table lists ${gameItems.find((item) => item.id === path.itemId)?.name ?? path.itemId} for ${path.cost?.amount?.toLocaleString("en-US") ?? "an unrecorded price"} Gil. This is published-table evidence only and does not confirm live stock or behavior by release/build.`
+    : "";
   const ffmasterDisc4BlackCatNote = isFfmasterDisc4BlackCatPath && !path.conditions?.includes("FFMASTER")
     ? " FFMASTER's Japanese Disc IV Black Mage Village table lists this formula and price; this is published-table evidence, not direct live-menu verification."
     : "";
 
   return {
     ...path,
-    ...(xiamutNote || dragonGateRemedyScopeNote || condePetiePriceNote || condePetieInventoryNote || condePetieWindowNote || game8SummitStationNote || ffmasterDisc4BlackCatNote
-      ? { conditions: `${path.conditions ?? ""}${xiamutNote ? ` ${xiamutNote}` : ""}${dragonGateRemedyScopeNote}${condePetiePriceNote}${condePetieInventoryNote}${condePetieWindowNote}${game8SummitStationNote}${ffmasterDisc4BlackCatNote}`.trim() }
+    ...(xiamutNote || dragonGateRemedyScopeNote || condePetiePriceNote || condePetieInventoryNote || condePetieWindowNote || game8SummitStationNote || game8LindblumPostAttackNote || ffmasterDisc4BlackCatNote
+      ? { conditions: `${path.conditions ?? ""}${xiamutNote ? ` ${xiamutNote}` : ""}${dragonGateRemedyScopeNote}${condePetiePriceNote}${condePetieInventoryNote}${condePetieWindowNote}${game8SummitStationNote}${game8LindblumPostAttackNote}${ffmasterDisc4BlackCatNote}`.trim() }
       : {}),
     ...(isCondePetieShopPath
       ? { walkthroughObjectiveIds: [...new Set([...(path.walkthroughObjectiveIds ?? []), "disc-2.outer-continent.conde-petie-shop-stock"])] }
@@ -20844,6 +20892,8 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
       ...(isDiscIIDragonGatePath && path.itemId === "game-item.remedy" ? ["strategywiki-lindblum"] : []),
       ...(isCondePetieShopPath ? ["cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-shops-71891", "gamefaqs-items-71891", "cour89-conde-petie-shops", "opatil-conde-petie-map", "game8-conde-petie"] : []),
       ...(isSummitStationShopPath || isSouthGateEquipmentCandidate ? ["game8-south-gate-summit-shop"] : []),
+      ...(isGame8LindblumPostAttackShopPath ? ["game8-lindblum-post-attack"] : []),
+      ...(isGame8LindblumPostAttackShopPath && path.itemId === "game-item.soft" ? ["game8-gold-needle", "ffwiki-translations"] : []),
       ...(isCondePetieWeaponShopPath && drsliceCondePetieWeaponItemIds.has(path.itemId) ? ["drslice-conde-petie-weapons"] : []),
       ...(isFfmasterDisc4BlackCatPath ? ["ffmaster-synthesis"] : []),
     ])],
