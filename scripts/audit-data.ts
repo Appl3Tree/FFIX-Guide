@@ -16103,6 +16103,36 @@ if (!krakenWarning?.classification.includes("recoverable-later") ||
   !krakenWalkthroughStep?.detail?.includes("Wizard Rod can be bought later at Black Mage Village's Disc IV Weapon Shop for 3,990 Gil")) {
   errors.push("Kraken's Wizard Rod steal must be classified as recoverable through the source-linked Disc IV Black Mage Village shop path.");
 }
+const genjiHelmetKrakenPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.memoria.kraken-genji-helmet-steal");
+const genjiHelmetMountainCrackPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.aerial-exploration.genji-helmet-mountain-crack-3");
+const genjiHelmetEndInventoryTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.genji-helmet-end-inventory-2");
+const genjiHelmetMaximumTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.genji-helmet-buy-column-total-2");
+const genjiHelmetItem = gameItems.find((item) => item.id === "game-item.genji-helmet");
+const krakenWalkthroughSection = walkthroughChapters
+  .find((chapter) => chapter.areaId === "disc-4.memoria")
+  ?.sections.find((section) => section.id === "memoria-ruins-ocean-and-kraken");
+if (!genjiHelmetItem?.sourceIds.includes("gamefaqs-perfect-game-41181") ||
+  !krakenStealObjective?.sourceIds.includes("gamefaqs-perfect-game-41181") ||
+  !krakenWarning?.sourceIds.includes("gamefaqs-perfect-game-41181") ||
+  !krakenWarning.note?.includes("GameFAQs Items lists Genji Helm as #2 / Buy 2") ||
+  !krakenWarning.note.includes("Kraken and Mountain Crack #3") ||
+  !genjiHelmetKrakenPath || genjiHelmetKrakenPath.method !== "steal" || genjiHelmetKrakenPath.quantity !== 1 ||
+  !genjiHelmetKrakenPath.sourceIds.includes("gamefaqs-perfect-game-41181") ||
+  !genjiHelmetMountainCrackPath || genjiHelmetMountainCrackPath.quantity !== 1 ||
+  !genjiHelmetMountainCrackPath.sourceIds.includes("gamefaqs-perfect-game-41181") ||
+  genjiHelmetEndInventoryTarget?.targetQuantity !== 2 || genjiHelmetEndInventoryTarget.basis !== "end-inventory" ||
+  genjiHelmetEndInventoryTarget.itemId !== "game-item.genji-helmet" ||
+  !genjiHelmetEndInventoryTarget.sourceIds.includes("gamefaqs-items-71891") ||
+  !genjiHelmetEndInventoryTarget.sourceIds.includes("gamefaqs-perfect-game-41181") ||
+  genjiHelmetMaximumTarget?.targetQuantity !== 2 || genjiHelmetMaximumTarget.basis !== "buy-column-total" ||
+  genjiHelmetMaximumTarget.itemId !== "game-item.genji-helmet" ||
+  !genjiHelmetMaximumTarget.sourceIds.includes("gamefaqs-items-71891") ||
+  !genjiHelmetMaximumTarget.sourceIds.includes("gamefaqs-perfect-game-41181") ||
+  !krakenWalkthroughSection?.sourceIds.includes("gamefaqs-perfect-game-41181") ||
+  !krakenWalkthroughStep?.detail?.includes("Genji Helm at end-inventory #2 / Buy 2") ||
+  !krakenWalkthroughStep.detail.includes("two-copy maximum from Kraken and Mountain Crack #3")) {
+  errors.push("Genji Helmet's two source-aligned inventory targets must remain linked to its Kraken and Mountain Crack #3 routes and the Perfect Game cross-check.");
+}
 const malirisWarning = missablesById.get("missable.disc-4.memoria.maliris-steals");
 const malirisStealObjective = objectivesById.get("disc-4.memoria.maliris-steals");
 const genjiArmorMalirisPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.memoria.maliris-genji-armor-steal");
