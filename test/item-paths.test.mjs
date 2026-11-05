@@ -2365,6 +2365,11 @@ test("Daguerreo Disc III stock paths preserve the complete cross-source inventor
   const magicRacketTargets = sourceInventoryTargets.filter((target) => target.itemId === "game-item.magic-racket");
   const jeggedRackets = sources.find((source) => source.id === "jegged-rackets");
   const stockObjective = objectives.find((objective) => objective.id === "disc-3.aerial-exploration.daguerreo-stock");
+  const eliteGrindlabDaguerreo = sources.find((source) => source.id === "elitegrindlab-daguerreo");
+  const abilityObjective = objectives.find((objective) => objective.id === "disc-3.aerial-exploration.daguerreo-unique-abilities");
+  const abilityWarning = missables.find((warning) => warning.id === "missable.disc-3.aerial-exploration.daguerreo-unique-abilities");
+  const daguerreoShopStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.aerial-exploration")
+    ?.sections.flatMap((section) => section.steps).find((step) => step.id === "aerial-daguerreo-weapon-shop");
 
   assert.equal(expectedDrsliceRows.length, 29);
   for (const [index, [id, itemId, price]] of expectedDrsliceRows.entries()) {
@@ -2421,6 +2426,22 @@ test("Daguerreo Disc III stock paths preserve the complete cross-source inventor
   assert.equal(magicRacketTargets.find((target) => target.id.endsWith("magic-racket-buy-column-total-3"))?.basis, "buy-column-total");
   assert.ok(jeggedRackets?.notes.includes("Protect where GameFAQs Items says Cure"));
   assert.ok(stockObjective?.sourceIds.includes("rpgclassics-shops"));
+  assert.ok(eliteGrindlabDaguerreo?.notes.includes("confirmed in game"));
+  assert.ok(eliteGrindlabDaguerreo?.notes.includes("gives no price or release/build"));
+  assert.ok(eliteGrindlabDaguerreo?.notes.includes("preserve its Obelisk ability claim as a source conflict"));
+  assert.ok(abilityObjective?.sourceIds.includes("elitegrindlab-daguerreo"));
+  assert.ok(abilityWarning?.sourceIds.includes("elitegrindlab-daguerreo"));
+  assert.match(abilityWarning?.note ?? "", /conflicts with the reviewed ability tables for Obelisk/);
+  assert.ok(daguerreoShopStep?.detail.includes("EliteGrindLab marks the Rune Blade and Obelisk cutoff as confirmed in game"));
+  assert.ok(daguerreoShopStep?.detail.includes("its Obelisk claim conflicts with the GameFAQs/RPGClassics tables"));
+  for (const id of [
+    "item-path.disc-3-stock.daguerreo.rune-blade",
+    "item-path.disc-3-stock.daguerreo.obelisk",
+    "item-path.disc-3-stock.daguerreo.zorlin-shape",
+  ]) {
+    const path = itemAcquisitionPaths.find((entry) => entry.id === id);
+    assert.ok(path?.sourceIds.includes("elitegrindlab-daguerreo"), `${id} links EliteGrindLab's reported stock cutoff`);
+  }
 });
 
 test("Feather Boots has sourced recovery routes for the Battle Boots ingredient chain", () => {

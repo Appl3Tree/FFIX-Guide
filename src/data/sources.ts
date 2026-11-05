@@ -2477,7 +2477,7 @@ export const sources = [
     publisher: "彩りの大地 (Rapla)",
     url: "https://rapla.cloudfree.jp/data/ff_09/item/shop_03.html",
     accessed: "2026-11-05",
-    notes: "Rapla's Japanese shop tables list Tiger Fangs at Daguerreo for 13,500 Gil with the note 'purchase limited until before entering Terra,' then present a changed Disc IV Daguerreo inventory that omits it. This is explicit table-level timing counterevidence to Caves of Narshe's positive Disc IV listing and corroborates the Disc III price. Its Ipsen entry says the castle remains accessible after escaping Terra and that the shop inventory is unchanged, but the listed stock omits Coronet. This adds table-scoped counterevidence to a late Ipsen Coronet sale alongside GameFAQs Shops' positive 4,400-Gil listing; omission does not prove live absence, and the positive listing has no disc range. These remain published-table claims, not live-menu or modern-release verification; Rapla is the same publisher as its other FFIX pages.",
+    notes: "Rapla's Japanese shop tables list Tiger Fangs at Daguerreo for 13,500 Gil with the note 'purchase limited until before entering Terra,' then present a changed Disc IV Daguerreo inventory that omits it. This is explicit table-level timing counterevidence to Caves of Narshe's positive Disc IV listing and corroborates the Disc III price. Its Ipsen entry says the castle remains accessible after escaping Terra and that the shop inventory is unchanged, but the listed stock omits Coronet. This adds table-scoped counterevidence to a late Ipsen Coronet sale alongside GameFAQs Shops' positive 4,400-Gil listing; omission does not prove live absence, and the positive listing has no disc range. These remain published-table claims, not verification of a live menu or a specific modern release/build; Rapla is the same publisher as its other FFIX pages.",
   },
   {
     id: "gamefaqs-board-dali-rubber-helm-45662104",
@@ -3628,8 +3628,8 @@ export const sources = [
     title: "Daguerreo — completionist route and missable audit",
     publisher: "EliteGrindLab",
     url: "https://elitegrindlab.com/ff9/walkthrough/daguerreo/",
-    accessed: "2026-10-24",
-    notes: "Completionist cross-check for the two Elixirs, shop-stock window before the Shimmering Island transition, Rune Blade and Obelisk ability sources, and the location/availability of Disc III inventory. Its direct-play findings are distinguished from claims not yet checked in this project.",
+    accessed: "2026-11-05",
+    notes: "Its completionist page marks the Rune Blade and Obelisk Disc III stock and Shimmering Island cutoff as confirmed in game, and names Zorlin Shape among the departing stock; it gives no price or release/build. The page says Rune Blade and Obelisk teach abilities unavailable elsewhere, but its broad Obelisk claim conflicts with the GameFAQs and RPGClassics ability tables: Cherry Blossom is also on Kain's Lance and Initiative is also on Battle Boots. Those tables list Iai Strike only on Rune Blade. Treat EliteGrindLab as first-hand reported stock-window evidence and preserve its Obelisk ability claim as a source conflict, not proof of permanent ability loss across releases.",
   },
   {
     id: "gamerguides-side-questing-3",

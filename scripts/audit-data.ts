@@ -14756,6 +14756,9 @@ for (const itemId of Object.keys(equipmentAbilityChapterIds)) {
 const daguerreoAbilityWarning = missablesById.get("missable.disc-3.aerial-exploration.daguerreo-unique-abilities");
 const runeBladeDisc3Path = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3-stock.daguerreo.rune-blade");
 const obeliskDisc3Path = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3-stock.daguerreo.obelisk");
+const zorlinShapeDisc3Path = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3-stock.daguerreo.zorlin-shape");
+const eliteGrindlabDaguerreoSource = sources.find((source) => source.id === "elitegrindlab-daguerreo");
+const daguerreoUniqueAbilitiesObjective = objectivesById.get("disc-3.aerial-exploration.daguerreo-unique-abilities");
 const kainsLanceItem = gameItems.find((item) => item.id === "game-item.kains-lance");
 const kainsLancePickup = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.memoria.kains-lance-hidden-pickup");
 const kainsLanceTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.kains-lance-end-inventory-1");
@@ -14777,8 +14780,17 @@ if (
   !daguerreoAbilityWarning.nextAvailability.includes("Battle Boots") ||
   !daguerreoAbilityWarning.recovery.includes("release-specific behavior") ||
   !["gamefaqs-abilities-71891", "rpgclassics-abilities", "jegged-daguerreo", "gamefaqs-memoria-71891"].every((sourceId) => daguerreoAbilityWarning.sourceIds.includes(sourceId)) ||
+  !daguerreoAbilityWarning.sourceIds.includes("elitegrindlab-daguerreo") ||
+  !daguerreoAbilityWarning.note.includes("conflicts with the reviewed ability tables for Obelisk") ||
+  !eliteGrindlabDaguerreoSource?.notes.includes("confirmed in game") ||
+  !eliteGrindlabDaguerreoSource.notes.includes("gives no price or release/build") ||
+  !eliteGrindlabDaguerreoSource.notes.includes("preserve its Obelisk ability claim as a source conflict") ||
+  !daguerreoUniqueAbilitiesObjective?.sourceIds.includes("elitegrindlab-daguerreo") ||
   !runeBladeDisc3Path || runeBladeDisc3Path.itemId !== "game-item.rune-blade" || !runeBladeDisc3Path.conditions?.includes("only equipment source for Iai Strike") ||
+  !runeBladeDisc3Path.sourceIds.includes("elitegrindlab-daguerreo") ||
   !obeliskDisc3Path || obeliskDisc3Path.itemId !== "game-item.obelisk" || !obeliskDisc3Path.notes?.includes("not unique to Obelisk") ||
+  !obeliskDisc3Path.sourceIds.includes("elitegrindlab-daguerreo") ||
+  !zorlinShapeDisc3Path || zorlinShapeDisc3Path.itemId !== "game-item.zorlin-shape" || !zorlinShapeDisc3Path.sourceIds.includes("elitegrindlab-daguerreo") ||
   !kainsLanceItem?.sourceIds.includes("gamefaqs-memoria-71891") ||
   !kainsLancePickup || kainsLancePickup.itemId !== "game-item.kains-lance" || kainsLancePickup.chapterId !== "disc-4.memoria" ||
   kainsLancePickup.method !== "hidden-pickup" || kainsLancePickup.availability !== "single-use" ||
@@ -14790,10 +14802,12 @@ if (
   !battleBootsInitiative?.sourceIds.includes("rpgclassics-abilities") ||
   battleBootsHadesPath?.itemId !== "game-item.battle-boots" || battleBootsHadesPath.chapterId !== "disc-4.memoria" ||
   !daguerreoShopStep?.detail.includes("only equipment source for Iai Strike") || !daguerreoShopStep.detail.includes("Kain's Lance") ||
+  !daguerreoShopStep.detail.includes("EliteGrindLab marks the Rune Blade and Obelisk cutoff as confirmed in game") ||
+  !daguerreoShopStep.detail.includes("its Obelisk claim conflicts with the GameFAQs/RPGClassics tables") ||
   !finalStockAbilityStep?.detail.includes("Cherry Blossom can also be learned from Kain's Lance") ||
   !finalStockAbilityStep.detail.includes("For the specific Rune Blade/Obelisk comparison, Iai Strike appears only on Rune Blade")
 ) {
-  errors.push("The Daguerreo ability cutoff must isolate Rune Blade's documented Iai Strike opportunity, preserve Kain's Lance/Battle Boots alternatives, and link Kain's Lance's Disc IV pickup and claims.");
+  errors.push("Daguerreo must preserve EliteGrindLab's source-reported stock cutoff separately from its disputed Obelisk ability claim, isolate Rune Blade's documented Iai Strike opportunity, and link Kain's Lance/Battle Boots alternatives.");
 }
 const finalStockAbilityWarning = missablesById.get("missable.disc-3.preparing-to-leave.final-stock-ability-review");
 const finalStockAbilityObjective = objectives.find((objective) => objective.id === "disc-3.preparing-to-leave.final-stock-ability-review");
