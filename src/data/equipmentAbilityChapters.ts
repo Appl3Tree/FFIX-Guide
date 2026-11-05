@@ -1009,6 +1009,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
   ],
   "game-item.sapphire": [
     "disc-2.conde-petie-mountain-path",
+    "disc-3.picking-up-the-trail",
     "disc-3.desert-palace",
     "disc-3.lost-continent",
     "disc-3.aerial-exploration",

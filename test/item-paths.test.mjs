@@ -6606,3 +6606,50 @@ test("initial Lindblum synthesis paths crosswalk all six GameFAQs Shops and RPGC
   );
   assert.match(shopPaths.find((path) => path.itemId === "game-item.cotton-robe")?.conditions ?? "", /GameFAQs Items table lists 2,000 Gil/);
 });
+
+test("Kiera Desert Antlion [B] and Land Worm loot links the Disc III sand pool", () => {
+  const antlion = enemyRecords.find((entry) => entry.id === "enemy.antlion-kiera-desert");
+  const antlionEncounterIds = [
+    "encounter.picking-up-trail.kiera-desert-sand-pool",
+    "encounter.picking-up-trail.antlion-wrong-sandpit",
+  ];
+  const expectedAntlionSlots = [
+    ["steal", "common", "game-item.annoyntment"],
+    ["steal", "uncommon", "game-item.hi-potion"],
+    ["steal", "rare", "game-item.ether"],
+    ["drop", "common", "game-item.sapphire"],
+    ["drop", "uncommon", "game-item.phoenix-down"],
+  ];
+  const antlionPaths = itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.antlion-kiera-desert");
+  const landWormPaths = itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.land-worm");
+
+  assert.equal(antlionPaths.length, expectedAntlionSlots.length);
+  for (const [method, slot, itemId] of expectedAntlionSlots) {
+    const path = antlionPaths.find((entry) => entry.method === method && entry.enemyLootSlot === slot);
+    const enemySlots = method === "steal" ? antlion?.steals : antlion?.drops;
+    assert.ok(path, `missing Antlion [B] ${slot} ${method} path`);
+    assert.equal(path.itemId, itemId);
+    assert.equal(path.chapterId, "disc-3.picking-up-the-trail");
+    assert.deepEqual(path.encounterIds, antlionEncounterIds);
+    assert.equal(path.availability, "repeatable");
+    assert.ok(enemySlots?.some((entry) => entry.slot === slot && entry.itemId === itemId));
+    assert.ok(path.sourceIds.includes("gamefaqs-enemy-list-71891"));
+    assert.ok(path.sourceIds.includes("gamefaqs-monster-list-20490"));
+    assert.ok(path.sourceIds.includes("gamefaqs-picking-up-trail-71891"));
+    assert.ok(path.sourceIds.includes("rpgclassics-bestiary-a-c"));
+    assert.match(path.notes ?? "", /source-reported, not live-verified/);
+    if (method === "drop") assert.match(path.conditions ?? "", /normal KO victory/);
+    if (method === "steal") assert.match(path.conditions ?? "", /each attempt can fail/);
+  }
+
+  assert.equal(landWormPaths.length, 7);
+  for (const path of landWormPaths) {
+    assert.deepEqual(path.encounterIds, [
+      "encounter.picking-up-trail.kiera-desert-sand-pool",
+      "encounter.return-to-gaia.outer-continent-world-map",
+    ]);
+    assert.ok(path.sourceIds.includes("gamefaqs-monster-list-20490"));
+    assert.ok(path.sourceIds.includes("rpgclassics-kraken-bestiary"));
+    assert.match(path.notes ?? "", /Kiera Desert/);
+  }
+});

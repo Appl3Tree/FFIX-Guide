@@ -2529,10 +2529,10 @@ const objectiveRecords: GameObjective[] = [
   },
   {
     id: "disc-3.desert-palace.blue-magic",
-    title: "Learn Desert Palace Blue Magic from Drakan, Grimlock, Ogre, and Torama",
+    title: "Learn Blue Magic from Kiera Desert and Desert Palace enemies",
     category: "collection",
-    sourceIds: ["flactem-desert-palace", "gamefaqs-abilities-71891", "gamefaqs-enemy-list-71891", "gamefaqs-desert-palace-71891", "gamefaqs-monster-list-20490"],
-    chapterIds: ["disc-3.desert-palace"],
+    sourceIds: ["flactem-desert-palace", "gamefaqs-abilities-71891", "gamefaqs-enemy-list-71891", "gamefaqs-desert-palace-71891", "gamefaqs-monster-list-20490", "gamefaqs-picking-up-trail-71891", "rpgclassics-bestiary-a-c"],
+    chapterIds: ["disc-3.picking-up-the-trail", "disc-3.desert-palace"],
     profileIds: ["comprehensive", "custom", "perfect"],
     verification: "partial",
   },

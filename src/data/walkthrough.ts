@@ -4681,7 +4681,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "trail-black-mage-village",
         title: "Black Mage Village — get No. 288's directions",
         summary: "The village visit points you to the four sandpits on the far eastern side of the Outer Continent.",
-        sourceIds: ["gamefaqs-picking-up-trail-71891", "jegged-desert-palace"],
+        sourceIds: ["gamefaqs-picking-up-trail-71891", "jegged-desert-palace", "gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "gamefaqs-abilities-71891", "rpgclassics-bestiary-a-c"],
         steps: [
           {
             id: "trail-friendly-creatures-through-nymph",
@@ -4703,7 +4703,14 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "trail-reach-eastern-desert",
             kind: "required",
             text: "Travel to the far eastern side of the Outer Continent and find the desert with four sinkholes. You can land on the beach to its south, or use a Mountain Chocobo or better to reach the area overland.",
-            detail: "GameFAQs lists Antlion, Land Worm, and Ogre among the desert's enemies and reports no item pickups at the sandpit location.",
+            detail: "GameFAQs' broad approach list names Antlion, Land Worm, and Ogre. Its Kiera Desert enemy section and terrain table isolate Antlion [B] and Land Worm in the sand area; Ogre remains in the separate Desert Palace dock/chamber pool. The sources report no item pickups at the sinkholes.",
+          },
+          {
+            id: "trail-kiera-desert-blue-magic",
+            kind: "optional",
+            text: "If Quina still needs Mighty Guard or Matra Magic, use Eat on Antlion [B] or Land Worm in the Kiera Desert sand encounters before entering the quiet sinkhole.",
+            detail: "The older GameFAQs terrain table lists one Antlion or one Land Worm as separate Sand formations; RPGClassics also lists the desert Antlion as a Mighty Guard teacher. The other sinkholes trigger an optional Antlion battle, but the route source does not establish how many times the fight can be triggered. The profile keeps this optional field opportunity separate from Cleyra's Level 16 Antlion boss.",
+            objectiveIds: ["disc-3.desert-palace.blue-magic"],
           },
           {
             id: "trail-equipment-check",

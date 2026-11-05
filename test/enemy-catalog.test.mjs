@@ -271,6 +271,63 @@ test("Disc IV bestiary and Quina lessons share the Return to Gaia checklist", ()
   }
 });
 
+test("Kiera Desert separates the Disc III sand pool from the wrong-sinkhole Antlion battle", () => {
+  const antlion = enemyRecords.find((entry) => entry.id === "enemy.antlion-kiera-desert");
+  const landWorm = enemyRecords.find((entry) => entry.id === "enemy.land-worm");
+  const sandPool = enemyEncounters.find((entry) => entry.id === "encounter.picking-up-trail.kiera-desert-sand-pool");
+  const wrongPit = enemyEncounters.find((entry) => entry.id === "encounter.picking-up-trail.antlion-wrong-sandpit");
+  const objective = objectives.find((entry) => entry.id === "disc-3.desert-palace.blue-magic");
+  const trailSection = walkthroughChapters.find((entry) => entry.areaId === "disc-3.picking-up-the-trail")
+    ?.sections.find((section) => section.id === "trail-black-mage-village");
+  const trailStep = trailSection?.steps
+    .find((step) => step.id === "trail-kiera-desert-blue-magic");
+
+  assert.ok(antlion);
+  assert.equal(antlion.name, "Antlion [B]");
+  assert.equal(antlion.kind, "ordinary");
+  assert.equal(antlion.chapterId, "disc-3.picking-up-the-trail");
+  assert.deepEqual(antlion.stats.map(({ field, value }) => [field, value]), [
+    ["level", 35], ["HP", 4522], ["MP", 1216], ["EXP", 332], ["Gil", 54], ["AP", 1],
+  ]);
+  assert.equal(antlion.stats.find((entry) => entry.field === "AP")?.verification, "single-source");
+  assert.deepEqual(antlion.steals.map(({ slot, itemId }) => [slot, itemId]), [
+    ["common", "game-item.annoyntment"], ["uncommon", "game-item.hi-potion"], ["semi-rare", null], ["rare", "game-item.ether"],
+  ]);
+  assert.deepEqual(antlion.drops.map(({ slot, itemId }) => [slot, itemId]), [
+    ["always", null], ["common", "game-item.sapphire"], ["uncommon", "game-item.phoenix-down"], ["rare", null],
+  ]);
+  assert.ok(antlion.notes.some((note) => note.includes("256/256, 64/256, 16/256, and 1/256 steal slots") && note.includes("96/256 Sapphire") && note.includes("32/256 Phoenix Down") && note.includes("not live battle measurements")));
+  assert.ok(antlion.facts.some((fact) => fact.category === "elemental-weakness" && fact.label === "Ice"));
+  assert.ok(antlion.facts.some((fact) => fact.category === "elemental-resistance" && fact.label === "Water (absorbs)"));
+  assert.ok(antlion.blueMagic.some((entry) => entry.name === "Mighty Guard" && entry.command === "Eat" && entry.objectiveIds.includes("disc-3.desert-palace.blue-magic")));
+
+  assert.equal(sandPool?.chapterId, "disc-3.picking-up-the-trail");
+  assert.equal(sandPool?.kind, "random-pool");
+  assert.deepEqual(sandPool?.formation.map((entry) => entry.enemyId).sort(), ["enemy.antlion-kiera-desert", "enemy.land-worm"]);
+  assert.ok(sandPool?.sourceFormations?.some((entry) => entry.terrain === "Sand" && entry.members.length === 1 && entry.members[0].enemyId === "enemy.antlion-kiera-desert" && entry.members[0].quantity === 1));
+  assert.ok(sandPool?.sourceFormations?.some((entry) => entry.terrain === "Sand" && entry.members.length === 1 && entry.members[0].enemyId === "enemy.land-worm" && entry.members[0].quantity === 1));
+  assert.ok(sandPool?.sourceIds.includes("gamefaqs-monster-list-20490"));
+  assert.ok(sandPool?.notes.some((note) => note.includes("Ogre") && note.includes("separate Desert Palace")));
+  assert.ok(landWorm?.encounterIds.includes("encounter.picking-up-trail.kiera-desert-sand-pool"));
+  assert.ok(landWorm?.encounterIds.includes("encounter.return-to-gaia.outer-continent-world-map"));
+
+  assert.equal(wrongPit?.kind, "fixed");
+  assert.deepEqual(wrongPit?.formation, [{ enemyId: "enemy.antlion-kiera-desert", quantity: 1 }]);
+  assert.ok(wrongPit?.notes.some((note) => note.includes("Sources do not establish how many wrong pits")));
+  assert.ok(enemyCatalogCoverage.chapterIds.includes("disc-3.picking-up-the-trail"));
+  assert.ok(enemyCatalogCoverage.enemyIds.includes("enemy.antlion-kiera-desert"));
+  assert.ok(objective?.chapterIds.includes("disc-3.picking-up-the-trail"));
+  assert.ok(objective?.chapterIds.includes("disc-3.desert-palace"));
+  assert.ok(trailStep?.objectiveIds?.includes("disc-3.desert-palace.blue-magic"));
+  assert.match(trailStep?.text ?? "", /Mighty Guard or Matra Magic/);
+  assert.ok(["gamefaqs-picking-up-trail-71891", "gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "gamefaqs-abilities-71891", "rpgclassics-bestiary-a-c"]
+    .every((sourceId) => trailSection?.sourceIds.includes(sourceId)));
+  for (const sourceId of ["gamefaqs-picking-up-trail-71891", "gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "rpgclassics-bestiary-a-c"]) {
+    assert.ok(antlion.sourceIds.includes(sourceId));
+    assert.ok(sources.some((source) => source.id === sourceId));
+  }
+});
+
 test("Earth Guardian preparation equips Zidane and Quina without inferring a party level", () => {
   const enemy = enemyRecords.find((entry) => entry.id === "enemy.earth-guardian");
   const guidance = enemy?.preparationGuidance;

@@ -8766,7 +8766,7 @@ const garudaLootEncounterIds = [
   "encounter.mist-continent-disc-4.popos-heights",
   "encounter.return-to-gaia.mist-continent-world-map",
 ];
-const landWormLootEncounterIds = ["encounter.return-to-gaia.outer-continent-world-map"];
+const landWormLootEncounterIds = ["encounter.picking-up-trail.kiera-desert-sand-pool", "encounter.return-to-gaia.outer-continent-world-map"];
 const hecteyesLootEncounterIds = [
   "encounter.return-to-gaia.outer-continent-world-map",
   "encounter.return-to-gaia.lost-continent-world-map",
@@ -9015,8 +9015,47 @@ if (itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.garuda").lengt
   errors.push("Garuda's repeatable loot crosswalk must include exactly its seven item-bearing steal and drop slots.");
 }
 const landWormLootPaths = itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.land-worm");
-if (landWormLootPaths.length !== 7 || landWormLootPaths.some((path) => !path.sourceIds.includes("rpgclassics-kraken-bestiary"))) {
-  errors.push("Land Worm's repeatable loot crosswalk must include exactly its seven item-bearing slots and RPGClassics provenance.");
+if (landWormLootPaths.length !== 7 || landWormLootPaths.some((path) => !path.sourceIds.includes("rpgclassics-kraken-bestiary") || !path.encounterIds.includes("encounter.picking-up-trail.kiera-desert-sand-pool"))) {
+  errors.push("Land Worm's seven repeatable loot routes must link its Kiera Desert and Disc IV encounters with RPGClassics provenance.");
+}
+const kieraDesertAntlion = enemyRecords.find((enemy) => enemy.id === "enemy.antlion-kiera-desert");
+const kieraDesertSandPool = enemyEncounters.find((encounter) => encounter.id === "encounter.picking-up-trail.kiera-desert-sand-pool");
+const kieraDesertWrongPit = enemyEncounters.find((encounter) => encounter.id === "encounter.picking-up-trail.antlion-wrong-sandpit");
+const kieraBlueMagicObjective = objectives.find((objective) => objective.id === "disc-3.desert-palace.blue-magic");
+const kieraBlueMagicStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.picking-up-the-trail")?.sections
+  .flatMap((section) => section.steps).find((step) => step.id === "trail-kiera-desert-blue-magic");
+if (!enemyCatalogCoverage.chapterIds.includes("disc-3.picking-up-the-trail") ||
+  !kieraDesertAntlion || kieraDesertAntlion.chapterId !== "disc-3.picking-up-the-trail" || kieraDesertAntlion.name !== "Antlion [B]" ||
+  !kieraDesertAntlion.stats.some((stat) => stat.field === "level" && stat.value === 35 && stat.sourceIds.includes("gamefaqs-enemy-list-71891")) ||
+  !kieraDesertAntlion.stats.some((stat) => stat.field === "HP" && stat.value === 4522 && stat.sourceIds.includes("rpgclassics-bestiary-a-c")) ||
+  !kieraDesertAntlion.blueMagic.some((entry) => entry.name === "Mighty Guard" && entry.command === "Eat" && entry.objectiveIds.includes("disc-3.desert-palace.blue-magic")) ||
+  !kieraDesertSandPool || kieraDesertSandPool.chapterId !== "disc-3.picking-up-the-trail" || kieraDesertSandPool.kind !== "random-pool" ||
+  !kieraDesertSandPool.formation.some((member) => member.enemyId === "enemy.antlion-kiera-desert") ||
+  !kieraDesertSandPool.formation.some((member) => member.enemyId === "enemy.land-worm") ||
+  !kieraDesertSandPool.sourceFormations?.some((formation) => formation.terrain === "Sand" && formation.members.length === 1 && formation.members[0].enemyId === "enemy.antlion-kiera-desert" && formation.members[0].quantity === 1) ||
+  !kieraDesertSandPool.sourceFormations?.some((formation) => formation.terrain === "Sand" && formation.members.length === 1 && formation.members[0].enemyId === "enemy.land-worm" && formation.members[0].quantity === 1) ||
+  !kieraDesertAntlion.notes.some((note) => note.includes("256/256, 64/256, 16/256, and 1/256 steal slots") && note.includes("96/256 Sapphire") && note.includes("32/256 Phoenix Down") && note.includes("not live battle measurements")) ||
+  !kieraDesertWrongPit || kieraDesertWrongPit.kind !== "fixed" || !kieraDesertWrongPit.notes.some((note) => note.includes("Sources do not establish how many wrong pits")) ||
+  !kieraBlueMagicObjective?.chapterIds.includes("disc-3.picking-up-the-trail") || !kieraBlueMagicStep?.objectiveIds?.includes("disc-3.desert-palace.blue-magic")) {
+  errors.push("Kiera Desert must distinguish its sourced sand formations from the optional wrong-sinkhole Antlion encounter and link Quina's local checklist.");
+}
+const kieraAntlionLootEncounterIds = ["encounter.picking-up-trail.kiera-desert-sand-pool", "encounter.picking-up-trail.antlion-wrong-sandpit"];
+const expectedKieraAntlionLootSlots = [
+  ["steal", "common", "game-item.annoyntment"],
+  ["steal", "uncommon", "game-item.hi-potion"],
+  ["steal", "rare", "game-item.ether"],
+  ["drop", "common", "game-item.sapphire"],
+  ["drop", "uncommon", "game-item.phoenix-down"],
+];
+const kieraAntlionLootPaths = itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.antlion-kiera-desert");
+if (kieraAntlionLootPaths.length !== expectedKieraAntlionLootSlots.length || expectedKieraAntlionLootSlots.some(([method, slot, itemId]) => {
+  const path = kieraAntlionLootPaths.find((entry) => entry.method === method && entry.enemyLootSlot === slot && entry.itemId === itemId);
+  return !path || path.chapterId !== "disc-3.picking-up-the-trail" || path.availability !== "repeatable" ||
+    JSON.stringify(path.encounterIds) !== JSON.stringify(kieraAntlionLootEncounterIds) ||
+    !["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "gamefaqs-picking-up-trail-71891", "rpgclassics-bestiary-a-c"].every((sourceId) => path.sourceIds.includes(sourceId)) ||
+    !path.notes?.includes("source-reported, not live-verified");
+})) {
+  errors.push("Antlion [B]'s five Kiera Desert item paths must match exact slots, repeatable and optional encounters, source provenance, and a clear source-only probability caveat.");
 }
 const hecteyesLootPaths = itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.hecteyes");
 if (hecteyesLootPaths.length !== 6 || hecteyesLootPaths.some((path) => !path.sourceIds.includes("rpgclassics-kraken-bestiary"))) {

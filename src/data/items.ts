@@ -7485,7 +7485,7 @@ const garudaRepeatableLootPaths: ItemAcquisitionPath[] = garudaRepeatableLootSlo
     garudaLootEncounterIds,
   ),
 }));
-const landWormLootEncounterIds = ["encounter.return-to-gaia.outer-continent-world-map"];
+const landWormLootEncounterIds = ["encounter.picking-up-trail.kiera-desert-sand-pool", "encounter.return-to-gaia.outer-continent-world-map"];
 const landWormRepeatableLootSlots = [
   { method: "steal", slot: "common", itemId: "game-item.ore", itemName: "Ore" },
   { method: "steal", slot: "uncommon", itemId: "game-item.hi-potion", itemName: "Hi-Potion" },
@@ -7503,11 +7503,11 @@ const landWormRepeatableLootPaths: ItemAcquisitionPath[] = landWormRepeatableLoo
   quantity: 1,
   availability: "repeatable" as const,
   conditions: entry.method === "steal"
-    ? `Before defeating Land Worm, Steal one ${entry.itemName} from its ${entry.slot} slot in an Outer Continent Disc IV encounter; each attempt can fail, and no Land Worm-specific rate is inferred.`
+    ? `Before defeating Land Worm, Steal one ${entry.itemName} from its ${entry.slot} slot in a Kiera Desert Disc III or Outer Continent Disc IV encounter; each attempt can fail, and no Land Worm-specific rate is inferred.`
     : entry.slot === "always"
       ? "After a normal KO victory, Land Worm's Always drop guarantees one Ore."
       : `After a normal KO victory, Land Worm's ${entry.slot} drop slot can award one ${entry.itemName}; this is conditional, and no Land Worm-specific rate is inferred.`,
-  notes: "GameFAQs supplies a broad Disc IV Outer Continent roster, while RPGClassics lists Kiera Desert. This path preserves those source scopes without assigning an exact tile or formation; the Land Worm/Landworm spelling difference remains recorded in the bestiary profile.",
+  notes: "GameFAQs' older terrain table and RPGClassics list Kiera Desert; GameFAQs also lists a broad Disc IV Outer Continent roster. The path preserves both source scopes without assigning an exact tile or encounter rate; the Land Worm/Landworm spelling difference remains recorded in the bestiary profile.",
   enemyId: "enemy.land-worm",
   enemyLootSlot: entry.slot,
   encounterIds: landWormLootEncounterIds,
@@ -7517,6 +7517,39 @@ const landWormRepeatableLootPaths: ItemAcquisitionPath[] = landWormRepeatableLoo
     entry.method,
     entry.slot,
     landWormLootEncounterIds,
+  ),
+}));
+const kieraDesertAntlionLootEncounterIds = [
+  "encounter.picking-up-trail.kiera-desert-sand-pool",
+  "encounter.picking-up-trail.antlion-wrong-sandpit",
+];
+const kieraDesertAntlionLootSlots = [
+  { method: "steal", slot: "common", itemId: "game-item.annoyntment", itemName: "Annoyntment" },
+  { method: "steal", slot: "uncommon", itemId: "game-item.hi-potion", itemName: "Hi-Potion" },
+  { method: "steal", slot: "rare", itemId: "game-item.ether", itemName: "Ether" },
+  { method: "drop", slot: "common", itemId: "game-item.sapphire", itemName: "Sapphire" },
+  { method: "drop", slot: "uncommon", itemId: "game-item.phoenix-down", itemName: "Phoenix Down" },
+] as const;
+const kieraDesertAntlionRepeatableLootPaths: ItemAcquisitionPath[] = kieraDesertAntlionLootSlots.map((entry) => ({
+  id: `item-path.disc-3.picking-up-the-trail.antlion-b-${entry.itemName.toLowerCase().replaceAll(" ", "-")}-${entry.slot}-${entry.method}`,
+  itemId: entry.itemId,
+  chapterId: "disc-3.picking-up-the-trail",
+  method: entry.method,
+  quantity: 1,
+  availability: "repeatable" as const,
+  conditions: entry.method === "steal"
+    ? `Before defeating Antlion [B], Steal ${entry.itemName} from its ${entry.slot} slot in the repeatable Kiera Desert sand pool or the optional wrong-sinkhole battle; each attempt can fail.`
+    : `After a normal KO victory, Antlion [B]'s ${entry.slot} drop slot can conditionally award ${entry.itemName} in the repeatable Kiera Desert sand pool or optional wrong-sinkhole battle.`,
+  notes: "The older PAL GameFAQs Monster List reports Antlion-specific steal and drop probabilities in the enemy profile; those figures are source-reported, not live-verified. The sources do not establish the number of wrong-pit encounters. The fixed wrong-sinkhole event remains separate from the repeatable sand terrain pool.",
+  enemyId: "enemy.antlion-kiera-desert",
+  enemyLootSlot: entry.slot,
+  encounterIds: kieraDesertAntlionLootEncounterIds,
+  sourceIds: repeatableEnemyLootPathSourcesWithProfile(
+    ["gamefaqs-enemy-list-71891", "gamefaqs-picking-up-trail-71891", "gamefaqs-monster-list-20490", "rpgclassics-bestiary-a-c"],
+    "enemy.antlion-kiera-desert",
+    entry.method,
+    entry.slot,
+    kieraDesertAntlionLootEncounterIds,
   ),
 }));
 const hecteyesLootEncounterIds = [
@@ -10219,6 +10252,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...armstrongRepeatableLootPaths,
   ...garudaRepeatableLootPaths,
   ...landWormRepeatableLootPaths,
+  ...kieraDesertAntlionRepeatableLootPaths,
   ...hecteyesRepeatableLootPaths,
   ...vepalGreenRepeatableLootPaths,
   ...daliUndergroundRegularLootPaths,
