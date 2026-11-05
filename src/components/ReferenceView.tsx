@@ -4,6 +4,7 @@ import { PageHeading } from "./PageHeading";
 import { actionAbilityMastery, supportAbilityMastery } from "../data/abilityMastery";
 import { blueMagicMastery } from "../data/blueMagicMastery";
 import { characterCommandReference } from "../data/characterCommands";
+import { tetraMasterCards } from "../data/tetraMasterCards";
 import { equipmentAbilityChapterIds } from "../data/equipmentAbilityChapters";
 import { enemyCatalogCoverage, enemyEncounters, enemyRecords, type EnemyFact, type EnemyRecord } from "../data/enemies";
 import { equipmentAbilityClaims, gameItems, itemAcquisitionPaths } from "../data/items";
@@ -96,6 +97,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
 }) {
   const [enemyQuery, setEnemyQuery] = useState("");
   const [abilityQuery, setAbilityQuery] = useState("");
+  const [cardQuery, setCardQuery] = useState("");
   const [enemyKindFilter, setEnemyKindFilter] = useState<"all" | EnemyRecord["kind"]>("all");
   const currentGuideIndex = guideChapterSequence.indexOf(profile.currentAreaId ?? "");
   const modeledRouteDistances = useMemo(() => {
@@ -163,6 +165,15 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
     ].join(" ").toLowerCase();
     return relatedText.includes(query);
   });
+  const tetraMasterCardsForProfile = tetraMasterCards.filter((card) => {
+    const objective = objectives.find((entry) => entry.id === card.objectiveId);
+    return objective ? objectiveAppliesToProfile(objective, profile) : false;
+  });
+  const filteredTetraMasterCards = tetraMasterCardsForProfile.filter((card) => {
+    const query = cardQuery.trim().toLowerCase();
+    return !query || card.name.toLowerCase().includes(query) || String(card.number).includes(query);
+  });
+  const heldTetraMasterCards = tetraMasterCardsForProfile.filter((card) => isObjectiveComplete(card.objectiveId)).length;
   const blueMagicIndex = useMemo(() => {
     const bySpell = new globalThis.Map<string, Map<string, { enemy: EnemyRecord; sourceIds: Set<string> }>>();
     for (const enemy of enemyRecords) {
@@ -749,6 +760,44 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
         </div>
         <p className="blue-magic-index-note">Quina learns a listed skill by successfully using Eat on a teacher. This index groups the enemy records already in the reference; it does not prove each encounter is available on every release. Use the linked chapter checklist to track each route opportunity, and check the source notes where teacher or access claims differ.</p>
       </section>
+      {tetraMasterCardsForProfile.length > 0 && <section className="tetra-master-card-index" aria-labelledby="tetra-master-card-index-heading">
+        <div className="tetra-master-card-heading">
+          <div>
+            <div className="eyebrow">TETRA MASTER · COLLECTION TRACKER</div>
+            <h2 id="tetra-master-card-index-heading">Tetra Master card collection</h2>
+            <p>{heldTetraMasterCards} of 100 card types marked as currently held in this profile. The index follows the card-menu order.</p>
+          </div>
+          <button type="button" className="inline-link" onClick={() => onOpenChapter("disc-4.final-preparations")}>Open final collection checkpoint</button>
+        </div>
+        <div className="tetra-master-card-sources" aria-label="Tetra Master sources">
+          {["gamefaqs-card-locations-24067", "rpgclassics-tetra-master", "gamefaqs-tetra-master-71891"].map((sourceId) => {
+            const source = sources.find((item) => item.id === sourceId);
+            return source ? <a href={source.url} key={sourceId} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={10} aria-hidden="true" /></a> : null;
+          })}
+        </div>
+        <details className="tetra-master-card-disclosure">
+          <summary><span>Show or update the 100 card types</span><small>{heldTetraMasterCards}/100 held</small></summary>
+          <label className="tetra-master-card-search">
+            <Search size={15} aria-hidden="true" />
+            <span className="sr-only">Search Tetra Master card names or numbers</span>
+            <input type="search" value={cardQuery} onChange={(event) => setCardQuery(event.target.value)} placeholder="Search card names or numbers" />
+          </label>
+          <ul className="tetra-master-card-list">
+            {filteredTetraMasterCards.map((card) => {
+              const held = isObjectiveComplete(card.objectiveId);
+              return <li className="tetra-master-card-row" key={card.id}>
+                <label>
+                  <input type="checkbox" checked={held} onChange={() => onToggleObjective(card.objectiveId)} aria-label={`${held ? "Mark as not held" : "Mark as currently held"}: ${card.name}`} />
+                  <span className="tetra-master-card-number">{String(card.number).padStart(3, "0")}</span>
+                  <span className="tetra-master-card-name">{card.name}</span>
+                </label>
+              </li>;
+            })}
+          </ul>
+          {filteredTetraMasterCards.length === 0 && <p className="empty-state">No Tetra Master card types match that search.</p>}
+          <p className="tetra-master-card-note">Mark a type only while you hold at least one copy. Cards can change owners in matches, so clear a mark if you lose the card. This tracker covers card types, not randomized stats, arrow layouts, lifetime pickups, or Collector’s Rank. The linked GameFAQs location list is an original PlayStation source; exact opponent availability and modern-release behavior still need route-by-route review. Card-match achievements are tracked separately from this 100-type collection.</p>
+        </details>
+      </section>}
       <section className="reference-coverage" aria-label="Reference database inventory">
         {referenceInventory.map((item, index) => {
           const partial = partialReferenceSections.has(item);

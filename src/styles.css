@@ -793,6 +793,31 @@ h1, h2, p { margin-top: 0; }
 .blue-magic-teacher-sources a { min-height: 24px; display: inline-flex; align-items: center; gap: 3px; padding-block: 4px; color: #526d5e; font-size: 10px; line-height: 1.45; text-decoration: none; }
 .blue-magic-teacher-sources a:hover, .blue-magic-teacher-sources a:focus-visible { color: #3f6459; text-decoration: underline; }
 .blue-magic-index-note { margin: 12px 0 0; color: #626a62; font-size: 9px; line-height: 1.6; }
+.tetra-master-card-index { margin: 4px 0 34px; padding-top: 18px; border-top: 1px solid var(--hairline); }
+.tetra-master-card-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; }
+.tetra-master-card-heading h2 { margin: 6px 0 5px; color: #36433e; font: 500 23px var(--serif); }
+.tetra-master-card-heading p { max-width: 760px; margin: 0; color: #676f69; font-size: 10px; line-height: 1.65; }
+.tetra-master-card-heading .inline-link { flex: 0 0 auto; font-size: 10px; }
+.tetra-master-card-sources { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 12px 0; }
+.tetra-master-card-sources a { min-height: 24px; display: inline-flex; align-items: center; gap: 4px; padding-block: 4px; color: #526d5e; font-size: 10px; line-height: 1.45; text-decoration: none; }
+.tetra-master-card-sources a:hover, .tetra-master-card-sources a:focus-visible { color: #3f6459; text-decoration: underline; }
+.tetra-master-card-disclosure { border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+.tetra-master-card-disclosure > summary { min-height: 45px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 4px; color: #4d5e54; font-size: 11px; font-weight: 600; list-style: none; cursor: pointer; }
+.tetra-master-card-disclosure > summary::-webkit-details-marker { display: none; }
+.tetra-master-card-disclosure > summary::marker { content: ""; }
+.tetra-master-card-disclosure > summary:focus-visible { outline: 2px solid #a17f3d; outline-offset: 2px; }
+.tetra-master-card-disclosure > summary small { color: #68736a; font-size: 10px; font-weight: 500; }
+.tetra-master-card-search { max-width: 480px; min-height: 38px; display: flex; align-items: center; gap: 8px; margin: 3px 4px 8px; padding: 0 9px; color: #718078; border: 1px solid #dfdfd5; background: #fffefa; }
+.tetra-master-card-search:focus-within { outline: 2px solid #a17f3d; outline-offset: 2px; }
+.tetra-master-card-search input { width: 100%; min-width: 0; height: 34px; padding: 0; color: #37453e; border: 0; outline: 0; background: transparent; font: inherit; font-size: 11px; }
+.tetra-master-card-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; margin: 0; padding: 0 4px; list-style: none; }
+.tetra-master-card-row { min-width: 0; border-top: 1px solid #edebe4; }
+.tetra-master-card-row label { min-height: 36px; display: grid; grid-template-columns: 17px 30px minmax(0, 1fr); align-items: center; gap: 7px; color: #536157; cursor: pointer; }
+.tetra-master-card-row input { width: 15px; height: 15px; margin: 0; accent-color: #597565; }
+.tetra-master-card-number { color: #766c55; font: 9px var(--mono); }
+.tetra-master-card-name { overflow-wrap: anywhere; font-size: 10px; line-height: 1.4; }
+.tetra-master-card-row label:focus-within { outline: 2px solid #a17f3d; outline-offset: -2px; }
+.tetra-master-card-note { margin: 11px 4px 12px; color: #626a62; font-size: 9px; line-height: 1.6; }
 .enemy-strategies { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
 .enemy-strategies li { display: grid; gap: 3px; color: #56645d; font-size: 10px; line-height: 1.55; }
 .enemy-strategies li strong { color: #4b6258; font-weight: 600; }
@@ -996,6 +1021,8 @@ h1, h2, p { margin-top: 0; }
   .equipment-ability-index-list { grid-template-columns: minmax(0, 1fr); }
   .ability-next-source-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .blue-magic-index-list { grid-template-columns: minmax(0, 1fr); }
+  .tetra-master-card-heading { align-items: flex-start; flex-direction: column; gap: 6px; }
+  .tetra-master-card-list { grid-template-columns: minmax(0, 1fr); }
   .blue-magic-teacher-heading { align-items: flex-start; }
   .enemy-record-summary { grid-template-columns: 26px minmax(0, 1fr) 18px; gap: 7px; }
   .enemy-record-scope { display: none; }

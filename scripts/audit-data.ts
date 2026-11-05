@@ -24,6 +24,7 @@ import { walkthroughChapters } from "../src/data/walkthrough.ts";
 import { enemyCatalogCoverage, enemyEncounters, enemyRecords } from "../src/data/enemies.ts";
 import { ragtimeMouseFinalRewardObjectiveId, ragtimeMouseQuestions, ragtimeQuestionSourceIds } from "../src/data/ragtimeMouse.ts";
 import { aCleanBillStatusChecklist } from "../src/data/statusAchievementChecklist.ts";
+import { tetraMasterCards, tetraMasterCardObjectives, tetraMasterCardSourceIds } from "../src/data/tetraMasterCards.ts";
 
 const errors: string[] = [];
 const warnings: string[] = [];
@@ -75,6 +76,9 @@ for (const enemy of enemyRecords) checkUnique(`enemy source link ${enemy.id}`, e
 checkUnique("enemy encounter", enemyEncounters.map((encounter) => encounter.id));
 checkUnique("Ragtime Mouse question", ragtimeMouseQuestions.map((question) => question.id));
 checkUnique("Ragtime Mouse objective", ragtimeMouseQuestions.map((question) => question.objectiveId));
+checkUnique("Tetra Master card number", tetraMasterCards.map((card) => String(card.number)));
+checkUnique("Tetra Master card progress ID", tetraMasterCards.map((card) => card.objectiveId));
+checkUnique("Tetra Master card name", tetraMasterCards.map((card) => card.name));
 
 const sourceIds = new Set(sources.map((source) => source.id));
 const unlinkedNamedEnemyLootSlots = enemyRecords.flatMap((enemy) => [
@@ -152,6 +156,23 @@ for (const [character, abilityName, magicStones, apToMaster] of [
 }
 const objectiveIds = new Set(objectives.map((objective) => objective.id));
 const areaIds = new Set(guideAreas.map((area) => area.id));
+if (tetraMasterCards.length !== 100 || tetraMasterCardObjectives.length !== 100) {
+  errors.push(`Tetra Master collection index and tracker must each contain 100 records; found ${tetraMasterCards.length} cards and ${tetraMasterCardObjectives.length} objectives.`);
+}
+for (const [index, card] of tetraMasterCards.entries()) {
+  const expectedId = `tetra-master.card.${String(index + 1).padStart(3, "0")}`;
+  const objective = objectives.find((entry) => entry.id === card.objectiveId);
+  const objectiveProfiles = objective?.profileIds ?? [];
+  if (card.number !== index + 1 || card.id !== expectedId || card.objectiveId !== expectedId) {
+    errors.push(`Tetra Master card at position ${index + 1} must retain its ordered, stable card and progress IDs.`);
+  }
+  if (!objective || objective.category !== "collection" || !objective.chapterIds?.includes("disc-4.final-preparations") || !objectiveProfiles.includes("comprehensive") || !objectiveProfiles.includes("perfect") || !objectiveProfiles.includes("custom")) {
+    errors.push(`Tetra Master card ${card.name} must map to its collection objective and final collection checkpoint.`);
+  }
+  if (card.sourceIds.length !== tetraMasterCardSourceIds.length || tetraMasterCardSourceIds.some((sourceId) => !card.sourceIds.includes(sourceId) || !sourceIds.has(sourceId))) {
+    errors.push(`Tetra Master card ${card.name} must retain its full-list, card-location, and rules sources.`);
+  }
+}
 for (const entry of supportAbilityMastery) {
   if (!entry.id.startsWith("support-mastery.") || objectiveIds.has(entry.id) || entry.id.length > 180) {
     errors.push(`Support mastery progress ID ${entry.id} must use its reserved, collision-free namespace.`);

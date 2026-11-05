@@ -1,5 +1,6 @@
 import { androidAchievements, iosAchievements, ps4Trophies, steamAchievements, xboxAchievements } from "./achievements.ts";
 import { activeTimeEventObjectives, activeTimeEvents } from "./ates.ts";
+import { tetraMasterCardObjectives } from "./tetraMasterCards.ts";
 import {
   chocoboBeachLocations,
   chocoboBeachObjectiveId,
@@ -3429,6 +3430,14 @@ export const sources = [
     notes: "Original PlayStation card acquisition list. For Tonberry it lists the Disc II Griffin prize, three Disc II Black Mage Village card players, additional Disc II–IV opponents, and a 32/256 card drop from Tonberry on Discs III–IV. It names Michelle, Old Lady, Benero, and Zenero among Disc III Alexandria card sources; other card entries also list Genero, Tom, Boatman, and additional Alexandria opponents. This is a card-by-card source list, not a complete unique-player roster, and individual entries vary between Disc III-only and Disc III–IV availability. It lists Hippaul and two Red Mages at the Alexandria Inn for Discs III–IV without separating the first post-destruction visit; Cour89 gives those three an explicit first-entry condition, so exact opponent identity/timing remains disputed. For Oglop it lists the Disc III tournament opponent Sailor Erin and the Disc IV Treno Card Stadium opponents Oglop Master Bon and Malboro Master Joe, separate from the Disc II–III Rootrunner trade; this FAQ spells the name Brian, while the Oglop Trading guide spells it Bryan. Modern-release parity is unverified.",
   },
   {
+    id: "rpgclassics-tetra-master",
+    title: "Tetra Master — rules and card index",
+    publisher: "RPGClassics",
+    url: "https://shrines.rpgclassics.com/psx/ffix/tetramaster.shtml",
+    accessed: "2026-11-04",
+    notes: "Original PlayStation reference with the 100 card names in card-menu order, basic match rules, the 100-card carrying limit, card-battle captures, and Collector's Rank context. It says card stats and arrows vary and cards can be lost through matches; the checklist therefore tracks current card types, not card stats, lifetime acquisitions, or Collector's Rank. The rules and collection behavior have not been directly verified across modern releases.",
+  },
+  {
     id: "steam-tetra-disc4-opponents-729676856",
     title: "It's All in the Cards III Disc 4 Opponent Locations",
     publisher: "Steam Community — TheSlacker",
@@ -4697,6 +4706,7 @@ const chocographCollectionObjectives: GameObjective[] = [
 
 const objectiveRecords: GameObjective[] = [
   ...chocographCollectionObjectives,
+  ...tetraMasterCardObjectives,
   {
     id: "advanced.excalibur-ii.acquire",
     title: "Acquire Excalibur II in Memoria",
