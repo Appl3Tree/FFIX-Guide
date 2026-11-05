@@ -21,6 +21,24 @@ test("enemy records list each source once", () => {
   }
 });
 
+test("Evil Forest tactical notes preserve the GameFAQs Enemy List guidance", () => {
+  const expectations = [
+    ["enemy.dendrobium", /Wind is stronger than the magic you have likely faced this early/],
+    ["enemy.goblin", /usually deal about 10 damage or less/],
+    ["enemy.plant-spider", /one attack from any party member should defeat a Plant Spider/],
+  ];
+
+  for (const [enemyId, detailPattern] of expectations) {
+    const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    assert.ok(enemy, `missing ${enemyId}`);
+    assert.equal(enemy.strategies.length, 1);
+    assert.match(enemy.strategies[0].detail, detailPattern);
+    assert.deepEqual(enemy.strategies[0].sourceIds, [sourceId]);
+    assert.ok(enemy.sourceIds.includes(sourceId));
+  }
+  assert.match(enemyRecords.find((entry) => entry.id === "enemy.plant-spider").strategies[0].detail, /much weaker than Plant Brain's/);
+});
+
 test("Kraken tentacle profiles preserve the PlayStation monster table's empty drop slots", () => {
   const slots = ["always", "common", "uncommon", "rare"];
 

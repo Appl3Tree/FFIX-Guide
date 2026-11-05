@@ -6942,6 +6942,19 @@ if (!evilForestEncounter || !["enemy.dendrobium", "enemy.fang-a", "enemy.goblin"
     !evilForestRouteSection?.sourceIds.includes(sourceId))) {
   errors.push("Evil Forest Dendrobium, Fang, and Goblin loot paths must link to the trail encounter, its limited window, and source context.");
 }
+const evilForestTacticalExpectations = [
+  ["enemy.dendrobium", "Wind is stronger than the magic you have likely faced this early"],
+  ["enemy.goblin", "usually deal about 10 damage or less"],
+  ["enemy.plant-spider", "one attack from any party member should defeat a Plant Spider"],
+];
+if (evilForestTacticalExpectations.some(([enemyId, detail]) => {
+  const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+  return !enemy || enemy.strategies.length !== 1 || !enemy.strategies[0]?.detail.includes(detail) ||
+    JSON.stringify(enemy.strategies[0]?.sourceIds) !== JSON.stringify(["gamefaqs-enemy-list-71891"]) ||
+    !enemy.sourceIds.includes("gamefaqs-enemy-list-71891");
+}) || !enemyRecords.find((entry) => entry.id === "enemy.plant-spider")?.strategies[0]?.detail.includes("much weaker than Plant Brain's")) {
+  errors.push("Evil Forest Dendrobium, Goblin, and Plant Spider tactical notes must preserve the scoped GameFAQs Enemy List guidance and source link.");
+}
 for (const [enemyId, method, slotName, itemId, pathSuffix] of evilForestRegularLootExpectations) {
   const enemy = enemyRecords.find((entry) => entry.id === enemyId);
   const slots = method === "steal" ? enemy?.steals : enemy?.drops;
