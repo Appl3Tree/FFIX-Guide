@@ -16611,6 +16611,13 @@ for (const expected of remainingBossPreparationExpectations) {
     errors.push(`${expected.enemyId} preparation must link its exact encounter, enemy-level distinction, route step, setup guidance, and source provenance.`);
   }
 }
+const tranceKujaPreparationRecord = enemyRecords.find((entry) => entry.id === "enemy.trance-kuja")?.preparationGuidance;
+const tranceKujaCommitSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-4.the-final-battle")
+  ?.sections.find((section) => section.id === "final-battle-commit");
+if (!tranceKujaPreparationRecord || tranceKujaCommitSection?.preparationGuidance !== tranceKujaPreparationRecord ||
+  tranceKujaPreparationRecord.sourceIds.some((sourceId) => !tranceKujaCommitSection.sourceIds.includes(sourceId))) {
+  errors.push("Trance Kuja's bestiary and final-battle preparation checkpoint must share the same source-linked guidance record.");
+}
 const hadesOptionalLevel = enemyRecords.find((entry) => entry.id === "enemy.hades")?.preparationGuidance;
 if (!hadesOptionalLevel?.levelRationale.includes("optional party Level 60–70 benchmark") ||
   !hadesOptionalLevel.levelRationale.includes("platform or build") ||

@@ -44,6 +44,15 @@ export const necronPreparationGuidance: ChapterPreparationGuidance = {
   sourceIds: ["gamefaqs-necron-walkthrough-9496", "gamefaqs-the-final-battle-71891", "jegged-kuja-necron-final-showdown", "rpgclassics-memoria"],
 };
 
+export const tranceKujaPreparationGuidance: ChapterPreparationGuidance = {
+  levelRationale: "Level 76 is Trance Kuja's enemy stat, not a party-level target. HP reports differ: 55,536 from GameFAQs and 55,535 from Jegged.",
+  difficultyAssessment: "This is the final one-time sequence. Trance Kuja uses powerful magic and can counter Reflect with Flare Star; published HP reports differ by one point.",
+  optionalGrinding: "No reviewed source sets a Trance Kuja party-level target. Jegged says the story fight can be attempted without completing Final Preparations, though optional side quests may make later battles easier.",
+  setupAdvice: "Save and finish party, equipment, and ability setup at the Crystal World orb before approaching Kuja. Include Zidane if you want Ether, White Robe, and Rebirth Ring; these steals close when the sequence advances. Equip the strongest available abilities and elemental protection, keep the party healed near the end, and remove Auto-Reflect to avoid provoking Flare Star. Darkness and Slow are listed vulnerabilities.",
+  confidence: "partial",
+  sourceIds: ["gamefaqs-the-final-battle-71891", "jegged-kuja-necron-final-showdown", "rpgclassics-memoria"],
+};
+
 export const soulcagePreparationGuidance: ChapterPreparationGuidance = {
   levelRationale: "GameFAQs and Kamigame flag active party members at levels divisible by five because Soulcage opens with LV5 Death. GameFAQs suggests a level adjustment when more than one active character has such a level; Kamigame also advises checking levels beforehand. Neither provides a general party target. Level 26 is Soulcage's enemy stat in the reviewed tables.",
   difficultyAssessment: "GameFAQs says the fight can range from very easy to very difficult depending on strategy; the older Blackestmage boss guide calls it Tough. These are subjective route impressions shaped by the player's preparation and approach.",

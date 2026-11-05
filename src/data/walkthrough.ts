@@ -1,5 +1,5 @@
 import type { WalkthroughChapter } from "./guide";
-import { battleIifaTreePreparationGuidance, burmeciaBeatrixPreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, crashSiteBakuPreparationGuidance, maskedManPreparationGuidance, necronPreparationGuidance, qualePreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance, tantarianPreparationGuidance } from "./preparationGuidance.ts";
+import { battleIifaTreePreparationGuidance, burmeciaBeatrixPreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, crashSiteBakuPreparationGuidance, maskedManPreparationGuidance, necronPreparationGuidance, qualePreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance, tantarianPreparationGuidance, tranceKujaPreparationGuidance } from "./preparationGuidance.ts";
 import {
   chocoboBeachLocations,
   chocoboBeachObjectiveId,
@@ -7335,7 +7335,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "final-battle-commit",
         title: "Crystal World — save and commit to the ending",
         summary: "This is the last free-roam checkpoint. Finish the selected goals first, then prepare for Trance Kuja.",
-        sourceIds: ["gamefaqs-the-final-battle-71891", "gamefaqs-final-preparations-71891", "jegged-kuja-necron-final-showdown"],
+        sourceIds: ["gamefaqs-the-final-battle-71891", "gamefaqs-final-preparations-71891", "jegged-kuja-necron-final-showdown", "rpgclassics-memoria"],
+        preparationGuidance: tranceKujaPreparationGuidance,
         steps: [
           {
             id: "final-battle-final-save",

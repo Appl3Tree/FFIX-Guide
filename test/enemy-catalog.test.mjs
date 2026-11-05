@@ -908,6 +908,25 @@ test("Burmecia Beatrix preparation distinguishes disputed enemy stats and preser
   assert.match(fightStep?.text ?? "", /Common Phoenix Down and Uncommon Chain Plate/);
 });
 
+test("Trance Kuja's sourced preparation is shared with the final-battle walkthrough checkpoint", () => {
+  const enemy = enemyRecords.find((entry) => entry.id === "enemy.trance-kuja");
+  const guidance = enemy?.preparationGuidance;
+  const section = walkthroughChapters.find((entry) => entry.areaId === "disc-4.the-final-battle")
+    ?.sections.find((entry) => entry.id === "final-battle-commit");
+
+  assert.ok(enemy);
+  assert.ok(guidance);
+  assert.equal(section?.preparationGuidance, guidance);
+  assert.equal(guidance.suggestedLevelRange, undefined);
+  assert.match(guidance.levelRationale, /Level 76 is Trance Kuja's enemy stat, not a party-level target/);
+  assert.match(guidance.levelRationale, /55,536 from GameFAQs and 55,535 from Jegged/);
+  assert.match(guidance.optionalGrinding, /No reviewed source sets a Trance Kuja party-level target/);
+  assert.match(guidance.setupAdvice, /Include Zidane if you want Ether, White Robe, and Rebirth Ring/);
+  assert.match(guidance.setupAdvice, /remove Auto-Reflect to avoid provoking Flare Star/);
+  assert.ok(guidance.sourceIds.every((id) => section?.sourceIds.includes(id)));
+  assert.ok(guidance.sourceIds.every((id) => sources.some((source) => source.id === id)));
+});
+
 test("Black Waltz 3's Summit Station guidance accounts for the rematch party and Freeze", () => {
   const enemy = enemyRecords.find((entry) => entry.id === "enemy.black-waltz-3-rematch");
   const guidance = enemy?.preparationGuidance;

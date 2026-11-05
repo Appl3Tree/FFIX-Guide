@@ -3,7 +3,7 @@ import {
   disc3MistContinentFormationSpecs,
   disc4MistContinentFormationSpecs,
 } from "./mist-continent-formations.ts";
-import { battleIifaTreePreparationGuidance, burmeciaBeatrixPreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, crashSiteBakuPreparationGuidance, maskedManPreparationGuidance, necronPreparationGuidance, qualePreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance, tantarianPreparationGuidance } from "./preparationGuidance.ts";
+import { battleIifaTreePreparationGuidance, burmeciaBeatrixPreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, crashSiteBakuPreparationGuidance, maskedManPreparationGuidance, necronPreparationGuidance, qualePreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance, tantarianPreparationGuidance, tranceKujaPreparationGuidance } from "./preparationGuidance.ts";
 
 export type EnemyStatField = "level" | "HP" | "MP" | "EXP" | "AP" | "Gil";
 export type EnemyTableSlot = "always" | "common" | "uncommon" | "semi-rare" | "rare";
@@ -5175,14 +5175,7 @@ const finalBattleEnemyRecords: EnemyRecord[] = [
       { title: "Attempt selected steals before dealing damage", detail: "Trance Kuja's one-fight table includes Ether, White Robe, and Rebirth Ring. No return to the save point is possible after this encounter, so complete selected steals before finishing him.", sourceIds: ["gamefaqs-the-final-battle-71891", "jegged-kuja-necron-final-showdown"] },
       { title: "Keep the party healed near the end", detail: "Flare Star can punish the party near Kuja's defeat. Keep HP high and avoid Auto-Reflect, which the source warns can lead to dangerous counters.", sourceIds: ["gamefaqs-the-final-battle-71891"] },
     ],
-    preparationGuidance: {
-      levelRationale: "Level 76 is Trance Kuja's enemy stat, not a party-level target. HP reports differ: 55,536 from GameFAQs and 55,535 from Jegged.",
-      difficultyAssessment: "This is the final one-time sequence. Trance Kuja uses powerful magic and can counter Reflect with Flare Star; published HP reports differ by one point.",
-      optionalGrinding: "No reviewed source sets a Trance Kuja party-level target. Jegged says the story fight can be attempted without completing Final Preparations, though optional side quests may make later battles easier.",
-      setupAdvice: "Save and finish party, equipment, and ability setup at the Crystal World orb before approaching Kuja. Include Zidane if you want Ether, White Robe, and Rebirth Ring; these steals close when the sequence advances. Equip the strongest available abilities and elemental protection, keep the party healed near the end, and remove Auto-Reflect to avoid provoking Flare Star. Darkness and Slow are listed vulnerabilities.",
-      confidence: "partial",
-      sourceIds: finalBattleEnemySources,
-    },
+    preparationGuidance: tranceKujaPreparationGuidance,
     routeObjectiveIds: ["disc-4.the-final-battle.trance-kuja", "disc-4.the-final-battle.trance-kuja-steals"],
     notes: ["HP reports differ by one point: GameFAQs lists 55,536 and Jegged lists 55,535. Both claims are retained pending direct game verification."],
   }, finalBattleChapterId, finalBattleEnemySources, ["missable.disc-4.the-final-battle.trance-kuja-steals"], ["cutoff.final-battle.trance-kuja-steals"]),
