@@ -156,8 +156,8 @@ export const sources = [
     title: "A Clean Bill of Health achievement guide",
     publisher: "TrueAchievements",
     url: "https://www.trueachievements.com/a268670/a-clean-bill-of-health-achievement",
-    accessed: "2026-11-04",
-    notes: "Player-submitted achievement route lists spell, ability, and enemy methods, says statuses need not be simultaneous, warns that Auto-abilities do not count, and says Trance blocks negative statuses. Search-indexed text also surfaces user reports that disagree about same-character behavior and individual status methods. Direct page retrieval returned 402, so these are secondary route hints, not confirmed achievement flags or release-specific behavior.",
+    accessed: "2026-11-05",
+    notes: "Player-submitted achievement route lists spell, ability, and enemy methods, says statuses need not be simultaneous, warns that Auto-abilities do not count, and says Trance blocks negative statuses. Search-indexed text lists Black Waltz 3, Kraken, Chimera in Memoria, and Wraith in Mt. Gulug as Freeze sources, and surfaces user reports that disagree about same-character behavior and individual status methods. Direct page retrieval returned 402, so these are secondary route hints, not confirmed achievement flags or release-specific behavior.",
   },
   {
     id: "steam-store",

@@ -4364,6 +4364,8 @@ if (
 const cleanBillStatusIds = aCleanBillStatusChecklist.map((item) => item.id);
 const cleanBillPositiveStatuses = aCleanBillStatusChecklist.filter((item) => item.group === "beneficial");
 const cleanBillNegativeStatuses = aCleanBillStatusChecklist.filter((item) => item.group === "detrimental");
+const cleanBillFreezeStatus = aCleanBillStatusChecklist.find((item) => item.status === "Freeze");
+const cleanBillFreezeEnemy = enemyRecords.find((enemy) => enemy.id === "enemy.black-waltz-3-rematch");
 if (
   cleanBillStatusIds.length !== 28 ||
   new Set(cleanBillStatusIds).size !== cleanBillStatusIds.length ||
@@ -4373,6 +4375,20 @@ if (
   aCleanBillStatusChecklist.some((item) => !item.sourceIds.length || !item.sourceIds.every((sourceId) => sourceIds.has(sourceId)))
 ) {
   errors.push("A Clean Bill of Health must preserve the 28-entry source-backed status list, its 8/20 split, candidate-status caveats, unique progress IDs, and registered provenance.");
+}
+if (
+  !cleanBillFreezeStatus?.method.includes("Steiner or Marcus") ||
+  !cleanBillFreezeStatus.method.includes("Black Waltz 3") ||
+  !cleanBillFreezeStatus.method.includes("Summit Station rematch") ||
+  !cleanBillFreezeStatus.method.includes("Chimera in Memoria") ||
+  !cleanBillFreezeStatus.note?.includes("physical hit") ||
+  !cleanBillFreezeStatus.note.includes("not gameplay-verified") ||
+  !["gamefaqs-journey-to-treno-71891", "jegged-summit-station", "trueachievements-a-clean-bill-of-health"]
+    .every((sourceId) => cleanBillFreezeStatus.sourceIds.includes(sourceId)) ||
+  !cleanBillFreezeEnemy?.facts.some((fact) => fact.category === "attack" && fact.label === "Freeze" &&
+    ["gamefaqs-journey-to-treno-71891", "jegged-summit-station"].every((sourceId) => fact.sourceIds.includes(sourceId)))
+) {
+  errors.push("A Clean Bill of Health must connect Freeze to the sourced Black Waltz 3 rematch route, later enemy alternatives, source provenance, and the physical-hit KO caveat.");
 }
 for (const { platform, records } of achievementCatalogs) {
   const achievement = records.find((record) => record.id === "a-clean-bill-of-health");
