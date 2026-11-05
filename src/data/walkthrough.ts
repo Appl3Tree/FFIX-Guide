@@ -1799,7 +1799,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "treno-supersoft-and-exit",
         title: "Doctor Tot's tower — Supersoft and the final ATE",
         summary: "Resolve the Treno story scenes, collect the west-walkway dagger, then see Crime and Punishment before continuing through Gargan Roo.",
-        sourceIds: ["gamefaqs-treno-71891", "gamefaqs-treno-auction-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "rpgclassics-treno", "gorillawiki-treno-shops", "jegged-treno", "gamerguides-treno", "elitegrindlab-treno", "steam-community-ate-guide"],
+        sourceIds: ["gamefaqs-treno-71891", "gamefaqs-treno-auction-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "rpgclassics-treno", "gorillawiki-treno-shops", "jegged-treno", "gamerguides-treno", "gamerguides-movie-critic-guide", "elitegrindlab-treno", "steam-community-ate-guide"],
         steps: [
           {
             id: "treno-story-scenes",
@@ -1831,8 +1831,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "treno-crime-and-punishment-ate",
             kind: "cutoff",
-            text: "After Doctor Tot opens the hatch, leave the tower into Treno and check for Crime and Punishment before continuing through Gargan Roo. If you have already descended, climb back up and exit the tower, then return to the hatch. Confirm all seven Treno ATEs before proceeding.",
-            detail: "GameFAQs and Gamer Guides have Steiner leave the tower immediately after the hatch opens, before entering Gargan Roo. Jegged and a Trophies Hunter guide variant also document descending the opened ladder once, climbing back up, and exiting the tower for Crime and Punishment before descending to continue. RPGClassics calls it a hidden ATE that is available outside the tower, and the Steam ATE checklist says it may also trigger after entering Gargan Roo; neither source identifies whether it auto-plays or requires selection. This keeps the checkpoint after the hatch opens and before proceeding through the dungeon; it is not limited to the first descent. Exact playback mode and release parity remain unverified.",
+            text: "After Doctor Tot opens the hatch, leave the tower into Treno and select Crime and Punishment from the ATE prompt before continuing through Gargan Roo. If you have already descended, climb back up and exit the tower, then return to the hatch. Confirm all seven Treno ATEs before proceeding.",
+            detail: "GameFAQs and Gamer Guides have Steiner leave the tower immediately after the hatch opens, before entering Gargan Roo. Jegged and a Trophies Hunter guide variant also document descending the opened ladder once, climbing back up, and exiting the tower for Crime and Punishment before descending to continue. Gamer Guides' Movie Critic chart says it distinguishes automatic scenes from events the player must trigger; it labels automatic entries explicitly, while this event's row gives a return route without an automatic label. That supports a player-selected classification by the chart's convention, but this is a source interpretation, not direct playback confirmation. RPGClassics calls it a hidden ATE available outside the tower, and the Steam ATE checklist says it may also trigger after entering Gargan Roo. Exact live prompt behavior and release parity remain unverified; the safe cutoff is before continuing through the dungeon, not strictly before the first descent.",
             objectiveIds: ["disc-2.treno.ates"],
           },
         ],

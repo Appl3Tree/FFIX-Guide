@@ -1582,9 +1582,11 @@ if (
   !trenoCrimeStep.text.includes("After Doctor Tot opens the hatch") ||
   !trenoCrimeStep.text.includes("If you have already descended") ||
   !trenoCrimeStep.detail.includes("RPGClassics calls it a hidden ATE") ||
-  !trenoCrimeStep.detail.includes("Exact playback mode and release parity remain unverified")
+  !trenoCrimeStep.detail.includes("supports a player-selected classification by the chart's convention") ||
+  !trenoCrimeStep.detail.includes("source interpretation, not direct playback confirmation") ||
+  !trenoCrimeStep.detail.includes("Exact live prompt behavior and release parity remain unverified")
 ) {
-  errors.push("Treno's first-six route, source-reported context-dependent Unexpected Visitor mode, unverified tower-return fallback, and Crime and Punishment mode uncertainty must remain explicit.");
+  errors.push("Treno's first-six route, source-reported context-dependent Unexpected Visitor mode, unverified tower-return fallback, and source-supported Crime and Punishment mode with live playback caveat must remain explicit.");
 }
 
 const aftermathSomethingWashedAshore = activeTimeEvents.find((event) => event.objectiveId === "ate.lindblum-something-washed-ashore");
@@ -1872,6 +1874,7 @@ const confirmedPlayerSelectedAteChecks = [
   { objectiveId: "ate.treno-confusion", sourceIds: ["gamefaqs-treno-71891", "jegged-treno", "gamerguides-treno"] },
   { objectiveId: "ate.treno-ambition", sourceIds: ["gamefaqs-treno-71891", "jegged-treno", "gamerguides-treno"] },
   { objectiveId: "ate.treno-meeting-place", sourceIds: ["gamefaqs-treno-71891", "jegged-treno", "gamerguides-treno"] },
+  { objectiveId: "ate.treno-crime-and-punishment", sourceIds: ["gamefaqs-treno-71891", "jegged-treno", "gamerguides-treno", "gamerguides-movie-critic-guide"] },
   { objectiveId: "ate.treno-eiko-talks-life", sourceIds: cardTournamentAteSourceIds },
   { objectiveId: "ate.treno-how-he-ended-up-here", sourceIds: cardTournamentAteSourceIds },
   { objectiveId: "ate.treno-hippos-prize", sourceIds: cardTournamentAteSourceIds },
@@ -1898,7 +1901,7 @@ for (const expected of confirmedPlayerSelectedAteChecks) {
   }
 }
 if (activeTimeEvents.filter((event) => event.triggerMode === "player-selected").length !== confirmedPlayerSelectedAteChecks.length) {
-  errors.push("Only the sixty source-confirmed player-selected ATEs may be marked player-selected until more events are verified.");
+  errors.push("Only the sixty-one source-supported player-selected ATEs may be marked player-selected until more events are verified.");
 }
 const trenoUnexpectedVisitorEvent = activeTimeEvents.find((event) => event.objectiveId === "ate.treno-unexpected-visitor");
 const trenoCrimeAndPunishmentEvent = activeTimeEvents.find((event) => event.objectiveId === "ate.treno-crime-and-punishment");
@@ -1909,18 +1912,20 @@ if (
   !trenoUnexpectedVisitorEvent.sourceIds.includes("steam-treno-ate-discussion") ||
   !trenoUnexpectedVisitorEvent.note?.includes("Mark the mode context-dependent") ||
   !trenoUnexpectedVisitorEvent.trigger.includes("select Unexpected Visitor at the early prompt") ||
-  trenoCrimeAndPunishmentEvent?.triggerMode !== "unverified" ||
+  trenoCrimeAndPunishmentEvent?.triggerMode !== "player-selected" ||
   !trenoCrimeAndPunishmentEvent.sourceIds.includes("rpgclassics-treno") ||
   !trenoCrimeAndPunishmentEvent.sourceIds.includes("steam-community-ate-guide") ||
-  !trenoCrimeAndPunishmentEvent.note?.includes("blue/selectable prompt or gray/automatic playback")
+  !trenoCrimeAndPunishmentEvent.sourceIds.includes("gamerguides-movie-critic-guide") ||
+  !trenoCrimeAndPunishmentEvent.note?.includes("supports a player-selected classification") ||
+  !trenoCrimeAndPunishmentEvent.note.includes("source interpretation rather than direct playback confirmation")
 ) {
-  errors.push("Unexpected Visitor must retain its source-backed context-dependent mode, while Crime and Punishment stays unverified pending direct Treno prompt/playback confirmation.");
+  errors.push("Unexpected Visitor must retain its source-backed context-dependent mode, while Crime and Punishment uses the Gamer Guides chart convention for a source-supported player-selected mode with direct playback unverified.");
 }
 if (
   activeTimeEvents.filter((event) => event.triggerMode === "context-dependent").length !== 1 ||
-  activeTimeEvents.filter((event) => event.triggerMode === "unverified").length !== 1
+  activeTimeEvents.filter((event) => event.triggerMode === "unverified").length !== 0
 ) {
-  errors.push("Unexpected Visitor is the sole source-reported context-dependent event, and Crime and Punishment is the sole remaining unverified ATE mode.");
+  errors.push("Unexpected Visitor is the sole source-reported context-dependent event; all ATE modes have source evidence, though live behavior may remain unverified.");
 }
 const daliDaggerTriesHarderEvent = activeTimeEvents.find((event) => event.objectiveId === "ate.dali-dagger-tries-harder");
 const daliAteWarning = missables.find((missable) => missable.id === "missable.disc-1.village-of-dali.ates");

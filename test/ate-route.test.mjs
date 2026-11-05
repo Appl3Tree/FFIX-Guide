@@ -84,6 +84,7 @@ test("each supported Movie Critic catalog has an ordered 79-view single-save rou
   const ffExtremeTrenoSource = sources.find((source) => source.id === "ffextreme-treno");
   const gameFaqTreno79143Source = sources.find((source) => source.id === "gamefaqs-treno-79143");
   const eliteGrindTrenoSource = sources.find((source) => source.id === "elitegrindlab-treno");
+  const gameGuidesMovieCriticSource = sources.find((source) => source.id === "gamerguides-movie-critic-guide");
   assert.equal(trenoUnexpectedVisitor?.triggerMode, "context-dependent");
   assert.ok(trenoUnexpectedVisitor?.sourceIds.includes("ffextreme-treno"));
   assert.ok(trenoUnexpectedVisitor?.sourceIds.includes("gamefaqs-treno-79143"));
@@ -97,10 +98,15 @@ test("each supported Movie Critic catalog has an ordered 79-view single-save rou
   assert.ok(trenoAteWarning?.note?.includes("source-reported context-dependent mode"));
   assert.ok(!trenoAteWarning?.note?.includes("keep the earlier prompt mode unverified"));
   assert.ok(trenoFirstSixStep?.detail.includes("GameFAQs 79143 distinguishes an early selectable viewing opportunity from a forced fallback"));
-  assert.equal(trenoCrimeAndPunishment?.triggerMode, "unverified");
-  assert.ok(trenoCrimeAndPunishment?.note?.includes("blue/selectable prompt or gray/automatic playback"));
+  assert.equal(trenoCrimeAndPunishment?.triggerMode, "player-selected");
+  assert.ok(trenoCrimeAndPunishment?.sourceIds.includes("gamerguides-movie-critic-guide"));
+  assert.ok(trenoCrimeAndPunishment?.note?.includes("supports a player-selected classification"));
+  assert.ok(trenoCrimeAndPunishment?.note?.includes("source interpretation rather than direct playback confirmation"));
+  assert.ok(gameGuidesMovieCriticSource?.notes.includes("supports a player-selected classification by the chart's convention"));
+  assert.ok(trenoCrimeStep?.text.includes("select Crime and Punishment from the ATE prompt"));
+  assert.ok(trenoCrimeStep?.detail.includes("Gamer Guides' Movie Critic chart"));
   assert.ok(trenoCrimeStep?.text.includes("If you have already descended"));
-  assert.ok(trenoCrimeStep?.detail.includes("before proceeding through the dungeon"));
+  assert.ok(trenoCrimeStep?.detail.includes("before continuing through the dungeon"));
 
   const daliEvents = movieCriticEligibleEvents.filter((event) => event.chapterId === "disc-1.village-of-dali");
   assert.deepEqual(
