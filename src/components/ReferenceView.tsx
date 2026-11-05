@@ -255,7 +255,12 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
   }));
   const filteredTetraMasterCards = tetraMasterCardsForProfile.filter((card) => {
     const query = cardQuery.trim().toLowerCase();
-    const routeText = `${card.firstListedOpportunity.summary} ${card.firstListedOpportunity.availability} ${(card.sourceAliases ?? []).map((alias) => alias.name).join(" ")}`.toLowerCase();
+    const routeText = [
+      card.firstListedOpportunity.summary,
+      card.firstListedOpportunity.availability,
+      ...(card.additionalOpportunities ?? []).flatMap((opportunity) => [opportunity.summary, opportunity.availability]),
+      ...(card.sourceAliases ?? []).map((alias) => alias.name),
+    ].join(" ").toLowerCase();
     return !query || card.name.toLowerCase().includes(query) || String(card.number).includes(query) || routeText.includes(query);
   });
   const heldTetraMasterCards = tetraMasterCardsForProfile.filter((card) => isObjectiveComplete(card.objectiveId)).length;
@@ -916,7 +921,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
           <div>
             <div className="eyebrow">TETRA MASTER · COLLECTION TRACKER</div>
             <h2 id="tetra-master-card-index-heading">Tetra Master card collection</h2>
-            <p>{heldTetraMasterCards} of 100 card types marked as currently held in this profile. The index follows card-menu order; each row includes the first route listed for that type in the linked PlayStation FAQ.</p>
+            <p>{heldTetraMasterCards} of 100 card types marked as currently held in this profile. The index follows card-menu order; rows show the FAQ's first listed route and may call out a separately sourced earlier route.</p>
           </div>
           <button type="button" className="inline-link" onClick={() => onOpenChapter("disc-4.final-preparations")}>Open final collection checkpoint</button>
         </div>
@@ -968,6 +973,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
                     <span className="tetra-master-card-name">{card.name}</span>
                     {card.sourceAliases && <span className="tetra-master-card-alias">Source spellings: {card.sourceAliases.map((alias) => alias.name).join(" · ")}</span>}
                     <span className="tetra-master-card-route">{card.firstListedOpportunity.summary} · {card.firstListedOpportunity.availability}</span>
+                    {(card.additionalOpportunities ?? []).map((opportunity) => <span className="tetra-master-card-route" key={`${card.id}:${opportunity.sourceId}:${opportunity.summary}`}>Other source-listed route: {opportunity.summary} · {opportunity.availability}</span>)}
                   </span>
                 </label>
               </li>;
@@ -984,7 +990,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
               <li>Tetra Master is optional except for one story progression match. Keep a usable five-card hand before that section; the linked rules guides explain the board, battle order, and combo risk.</li>
             </ul>
           </details>
-          <p className="tetra-master-card-note">Mark a type only while you hold at least one copy. Cards can change owners in matches, so clear a mark if you lose the card. Each row shows only the first route listed in the linked PlayStation FAQ, with that source's disc label; it does not show alternate routes or verify live opponent availability. This tracker covers card types, not randomized stats, arrow layouts, lifetime pickups, or Collector’s Rank. Modern-release behavior still needs review, and card-match achievements are tracked separately from this 100-type collection.</p>
+          <p className="tetra-master-card-note">Mark a type only while you hold at least one copy. Cards can change owners in matches, so clear a mark if you lose the card. The first route listed is not always the earliest by disc; separately highlighted routes correct known ordering gaps, but the index is not yet an exhaustive route list and does not verify live opponent availability. This tracker covers card types, not randomized stats, arrow layouts, lifetime pickups, or Collector’s Rank. Modern-release behavior still needs review, and card-match achievements are tracked separately from this 100-type collection.</p>
         </details>
       </section>}
       <section className="reference-coverage" aria-label="Reference database inventory">

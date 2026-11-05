@@ -185,9 +185,21 @@ for (const [index, card] of tetraMasterCards.entries()) {
   if (!card.firstListedOpportunity?.summary || !card.firstListedOpportunity.availability || card.firstListedOpportunity.sourceId !== "gamefaqs-card-locations-24067" || !sourceIds.has(card.firstListedOpportunity.sourceId)) {
     errors.push(`Tetra Master card ${card.name} must keep a source-linked first-listed acquisition opportunity and availability label.`);
   }
+  if ((card.additionalOpportunities ?? []).some((opportunity) =>
+    !opportunity.summary || !opportunity.availability || !card.sourceIds.includes(opportunity.sourceId) || !sourceIds.has(opportunity.sourceId))) {
+    errors.push(`Tetra Master card ${card.name} must link every additional route highlight to a registered card source.`);
+  }
   if ((card.sourceAliases ?? []).some((alias) => !alias.name || !card.sourceIds.includes(alias.sourceId) || !sourceIds.has(alias.sourceId))) {
     errors.push(`Tetra Master card ${card.name} must link each alternate source spelling to one of its registered sources.`);
   }
+}
+const mythrilSwordCard = tetraMasterCards.find((card) => card.number === 80);
+if (mythrilSwordCard?.name !== "Mythril Sword" ||
+  !mythrilSwordCard.additionalOpportunities?.some((opportunity) =>
+    opportunity.sourceId === "gamefaqs-card-locations-24067" &&
+    opportunity.summary.includes("Gizamaluke") && opportunity.summary.includes("32/256") && opportunity.summary.includes("Soldier [A]/[B]") &&
+    opportunity.availability.includes("Disc I") && opportunity.availability.includes("Disc II"))) {
+  errors.push("Mythril Sword must surface the GameFAQs FAQ's earlier Disc I/II enemy-card drop routes instead of implying the Disc III tournament is its earliest source-listed opportunity.");
 }
 const namingwayCard = tetraMasterCards.find((card) => card.name === "Namingway");
 const namingwayCardWindow = missables.find((missable) => missable.id === "missable.disc-3.card-tournament.namingway-card");

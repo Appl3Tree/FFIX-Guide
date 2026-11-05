@@ -11,6 +11,11 @@ export type TetraMasterCard = {
     availability: string;
     sourceId: string;
   };
+  additionalOpportunities?: Array<{
+    summary: string;
+    availability: string;
+    sourceId: string;
+  }>;
   sourceAliases?: Array<{ name: string; sourceId: string }>;
   missableIds?: string[];
 };
@@ -251,6 +256,13 @@ export const tetraMasterCards: TetraMasterCard[] = cardNames.map((name, index) =
       ...firstListedOpportunity,
       sourceId: "gamefaqs-card-locations-24067",
     },
+    ...(number === 80 ? {
+      additionalOpportunities: [{
+        summary: "32/256 source-reported card drops from Gizamaluke and Soldier [A]/[B]",
+        availability: "Disc I (Gizamaluke); Disc II (Soldiers)",
+        sourceId: "gamefaqs-card-locations-24067",
+      }],
+    } : {}),
     ...(cardSourceAliases[number] ? { sourceAliases: cardSourceAliases[number] } : {}),
     ...(name === "Namingway" ? { missableIds: ["missable.disc-3.card-tournament.namingway-card"] } : {}),
   };
