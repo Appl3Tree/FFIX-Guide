@@ -770,8 +770,8 @@ test("Memoria and final-boss preparation covers every remaining boss without fla
   const cases = [
     { enemyId: "enemy.maliris", encounterId: "encounter.memoria.maliris", chapterId: "disc-4.memoria", level: 72, stepId: "memoria-maliris-steals", setup: /Fire resistance or absorption and Body Temp/, sources: ["gamefaqs-memoria-71891", "jegged-memoria-nova-dragon"] },
     { enemyId: "enemy.tiamat-memoria", encounterId: "encounter.memoria.tiamat", chapterId: "disc-4.memoria", level: 72, stepId: "memoria-tiamat-steals", setup: /do not attack a floating character/, sources: ["gamefaqs-memoria-71891", "jegged-memoria-nova-dragon"] },
-    { enemyId: "enemy.hades", encounterId: "encounter.memoria.hades", chapterId: "disc-4.memoria", level: 92, stepId: "memoria-hades", setup: /nullifies or absorbs Shadow/, sources: ["gamefaqs-master-synthesist-71891"] },
-    { enemyId: "enemy.kraken-memoria", encounterId: "encounter.memoria.kraken", chapterId: "disc-4.memoria", level: 72, stepId: "memoria-kraken-steals", setup: /Avoid Lightning that strikes the body and both tentacles/, sources: ["gamefaqs-memoria-71891", "jegged-memoria-nova-dragon", "gamerguides-memoria-kraken"] },
+    { enemyId: "enemy.hades", encounterId: "encounter.memoria.hades", chapterId: "disc-4.memoria", level: 92, stepId: "memoria-hades", sectionId: "memoria-ruins-and-hades", setup: /nullifies or absorbs Shadow/, sources: ["gamefaqs-master-synthesist-71891"] },
+    { enemyId: "enemy.kraken-memoria", encounterId: "encounter.memoria.kraken", chapterId: "disc-4.memoria", level: 72, stepId: "memoria-kraken-steals", sectionId: "memoria-kraken", setup: /Avoid Lightning that strikes the body and both tentacles/, sources: ["gamefaqs-memoria-71891", "jegged-memoria-nova-dragon", "gamerguides-memoria-kraken"] },
     { enemyId: "enemy.lich-memoria", encounterId: "encounter.memoria.lich", chapterId: "disc-4.memoria", level: 71, stepId: "memoria-lich-steals", setup: /Locomotion, Antibody, Devil Killer/, sources: ["gamefaqs-memoria-71891", "jegged-memoria-nova-dragon"] },
     { enemyId: "enemy.deathguise", encounterId: "encounter.memoria.deathguise", chapterId: "disc-4.memoria", level: 74, stepId: "memoria-deathguise-preparation", setup: /Wind protection and keep HP high after the opening Meteor/, sources: ["gamefaqs-memoria-71891", "jegged-crystal-world"] },
     { enemyId: "enemy.trance-kuja", encounterId: "encounter.final-battle.trance-kuja", chapterId: "disc-4.the-final-battle", level: 76, stepId: "final-battle-final-save", setup: /remove Auto-Reflect to avoid provoking Flare Star/, sources: ["gamefaqs-the-final-battle-71891", "jegged-kuja-necron-final-showdown", "rpgclassics-memoria"] },
@@ -782,6 +782,7 @@ test("Memoria and final-boss preparation covers every remaining boss without fla
     const enemy = enemyRecords.find((candidate) => candidate.id === entry.enemyId);
     const encounter = enemyEncounters.find((candidate) => candidate.id === entry.encounterId);
     const chapter = walkthroughChapters.find((candidate) => candidate.areaId === entry.chapterId);
+    const section = entry.sectionId ? chapter?.sections.find((candidate) => candidate.id === entry.sectionId) : undefined;
     const step = chapter?.sections.flatMap((section) => section.steps).find((candidate) => candidate.id === entry.stepId);
     const guidance = enemy?.preparationGuidance;
 
@@ -795,6 +796,7 @@ test("Memoria and final-boss preparation covers every remaining boss without fla
     assert.match(guidance.optionalGrinding, /party-level target/);
     assert.match(guidance.setupAdvice, entry.setup);
     assert.ok(step, `missing walkthrough preparation step ${entry.stepId}`);
+    if (entry.sectionId) assert.strictEqual(section?.preparationGuidance, guidance, `${entry.enemyId} and ${entry.sectionId} must share one preparation record`);
     assert.match(`${step.text} ${step.detail ?? ""}`, new RegExp(`Level ${entry.level} is .*enemy stat`));
     for (const sourceId of entry.sources) {
       assert.ok(guidance.sourceIds.includes(sourceId), `${entry.enemyId} guidance omits ${sourceId}`);
@@ -809,7 +811,7 @@ test("Memoria and final-boss preparation covers every remaining boss without fla
   assert.match(hades?.preparationGuidance?.levelRationale ?? "", /platform or build/);
   assert.ok(hades?.preparationGuidance?.sourceIds.includes("game8-jp-hades"));
   assert.ok(walkthroughChapters.find((entry) => entry.areaId === "disc-4.memoria")?.sections
-    .find((section) => section.id === "memoria-ruins-ocean-and-kraken")?.sourceIds.includes("game8-jp-hades"));
+    .find((section) => section.id === "memoria-ruins-and-hades")?.sourceIds.includes("game8-jp-hades"));
   assert.ok(enemyRecords.find((entry) => entry.id === "enemy.deathguise")?.preparationGuidance?.sourceIds.includes("rpgclassics-memoria"));
   assert.ok(walkthroughChapters.find((entry) => entry.areaId === "disc-4.memoria")?.sections
     .find((section) => section.id === "memoria-crystal-world-and-deathguise")?.sourceIds.includes("rpgclassics-memoria"));

@@ -3,7 +3,7 @@ import {
   disc3MistContinentFormationSpecs,
   disc4MistContinentFormationSpecs,
 } from "./mist-continent-formations.ts";
-import { antlionPreparationGuidance, battleIifaTreePreparationGuidance, blackWaltz2PreparationGuidance, burmeciaBeatrixPreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, crashSiteBakuPreparationGuidance, gizamalukePreparationGuidance, maskedManPreparationGuidance, necronPreparationGuidance, qualePreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance, tantarianPreparationGuidance, tranceKujaPreparationGuidance } from "./preparationGuidance.ts";
+import { antlionPreparationGuidance, battleIifaTreePreparationGuidance, blackWaltz2PreparationGuidance, burmeciaBeatrixPreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, crashSiteBakuPreparationGuidance, gizamalukePreparationGuidance, hadesPreparationGuidance, krakenMemoriaPreparationGuidance, maskedManPreparationGuidance, necronPreparationGuidance, qualePreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance, tantarianPreparationGuidance, tranceKujaPreparationGuidance } from "./preparationGuidance.ts";
 
 export type EnemyStatField = "level" | "HP" | "MP" | "EXP" | "AP" | "Gil";
 export type EnemyTableSlot = "always" | "common" | "uncommon" | "semi-rare" | "rare";
@@ -4894,14 +4894,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
       { title: "Nullify or absorb Shadow", detail: "Doomsday deals heavy Shadow damage and can heal Hades. Use equipment that nullifies or absorbs Shadow; halving Shadow damage is not enough according to the source strategy.", sourceIds: ["gamefaqs-master-synthesist-71891"] },
       { title: "Steal before finishing the fight", detail: "The four equipment steals are available only during this optional one-time encounter. Slow can help control Hades while Zidane attempts the selected steals; protect against Heat and status effects.", sourceIds: hadesEnemySources },
     ],
-    preparationGuidance: {
-      levelRationale: "Level 92 and 55,535 HP are Hades's enemy stats, not a party target. Game8 Japan gives an optional party Level 60–70 benchmark and says abilities may compensate for lower levels; it does not identify a platform or build.",
-      difficultyAssessment: "Hades is optional and can be attempted after the nearby save. Its countdown leads to Curse or Doomsday; Doomsday deals heavy Shadow damage and heals Hades for 9,999 HP.",
-      optionalGrinding: "Game8 Japan recommends party Level 60–70 as a single-source optional benchmark and says abilities can offset lower levels; its platform and build are unspecified. The reviewed walkthroughs set no required party-level target or grind requirement. Save and heal at the nearby orb before starting this optional battle.",
-      setupAdvice: "Use equipment that nullifies or absorbs Shadow; GameFAQs cautions that halving Shadow damage is not enough. A Japanese Game8 guide recommends status-resistance abilities, the back row against physical attacks, and Holy damage. Body Temp blocks Freeze and Heat. Slow is a listed vulnerability, and status protection helps against Curse. Bring Zidane if you want the Reflect Ring, Running Shoes, Battle Boots, or Robe of Lords steals; finish selected steals before defeating Hades.",
-      confidence: "partial",
-      sourceIds: [...hadesEnemySources, "game8-jp-hades"],
-    },
+    preparationGuidance: hadesPreparationGuidance,
     routeObjectiveIds: ["disc-4.memoria.hades", "disc-4.memoria.hades-steals"],
     notes: [
       "GameFAQs lists Elixir in the Common, Uncommon, and Rare drop slots as well as an Always Wing Edge drop. The item-path record captures the Elixir source without assuming a drop probability or total quantity.",
@@ -5051,14 +5044,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
       { title: "Equip Water protection and Body Temp", detail: "Water resistance or absorption sharply reduces Kraken's main damage. Body Temp prevents Freeze; Bright Eyes helps with Ink's Darkness.", sourceIds: memoriaEnemySources },
       { title: "Use Lightning after Zidane finishes stealing", detail: "Lightning exploits Kraken's weakness. The two tentacles enable Water-gun and Ink; each can be targeted separately. Their individual stats and loot appear in the component records.", sourceIds: memoriaEnemySources },
     ],
-    preparationGuidance: {
-      levelRationale: "Level 72 is Kraken's enemy stat, not a party-level target. GameFAQs reports 55,536 HP and Jegged reports 59,496 HP; both values remain disputed.",
-      difficultyAssessment: "The body and two tentacles create several attack sources. Water-gun and Waterga pressure the party, while Freeze can shatter a character struck by a physical attack.",
-      optionalGrinding: "No reviewed route sets a Kraken party-level target or recommends extra grinding. The route provides a save and Tent before the one-time guardian encounter.",
-      setupAdvice: "Equip Water resistance or absorption, Body Temp against Freeze, and Bright Eyes against Ink's Darkness. Zidane can steal Genji Helmet, Wizard Rod, and Glutton's Robe; use Master Thief if learned. Slow is an option, then use Lightning against Kraken's weakness. Avoid Lightning that strikes the body and both tentacles at once because the route warns it can trigger a Waterga counter.",
-      confidence: "partial",
-      sourceIds: ["gamefaqs-memoria-71891", "jegged-memoria-nova-dragon", "gamerguides-memoria-kraken"],
-    },
+    preparationGuidance: krakenMemoriaPreparationGuidance,
     routeObjectiveIds: ["disc-4.memoria.kraken-steals"],
     notes: [
       "HP claims conflict: GameFAQs lists 55,536 while Jegged lists 59,496. Both are retained pending direct game verification.",

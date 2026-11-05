@@ -1,5 +1,5 @@
 import type { WalkthroughChapter } from "./guide";
-import { antlionPreparationGuidance, battleIifaTreePreparationGuidance, blackWaltz2PreparationGuidance, burmeciaBeatrixPreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, crashSiteBakuPreparationGuidance, gizamalukePreparationGuidance, maskedManPreparationGuidance, necronPreparationGuidance, qualePreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance, tantarianPreparationGuidance, tranceKujaPreparationGuidance } from "./preparationGuidance.ts";
+import { antlionPreparationGuidance, battleIifaTreePreparationGuidance, blackWaltz2PreparationGuidance, burmeciaBeatrixPreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, crashSiteBakuPreparationGuidance, gizamalukePreparationGuidance, hadesPreparationGuidance, krakenMemoriaPreparationGuidance, maskedManPreparationGuidance, necronPreparationGuidance, qualePreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance, tantarianPreparationGuidance, tranceKujaPreparationGuidance } from "./preparationGuidance.ts";
 import {
   chocoboBeachLocations,
   chocoboBeachObjectiveId,
@@ -7056,10 +7056,11 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         ],
       },
       {
-        id: "memoria-ruins-ocean-and-kraken",
-        title: "Ruins and Ocean — Hades, the Master Synthesist, and Kraken",
-        summary: "Find the Strong Phantom and optional Hades, then prepare for Kraken's Water attacks and steal table.",
-        sourceIds: ["gamefaqs-memoria-71891", "gamefaqs-items-71891", "gamefaqs-perfect-game-41181", "gamefaqs-shops-71891", "gamefaqs-frog-catching-71891", "rpgclassics-synthesis", "elitegrindlab-synthesis", "rpgclassics-memoria", "gamefaqs-master-synthesist-71891", "game8-jp-hades", "gamefaqs-final-preparations-71891", "gamefaqs-monster-list-20490", "rpgclassics-kraken-bestiary", "gamerguides-memoria-kraken", "jegged-memoria-nova-dragon"],
+        id: "memoria-ruins-and-hades",
+        title: "Ruins and Ocean — Hades and the Master Synthesist",
+        summary: "Find the Strong Phantom, then prepare for the optional Hades encounter and its synthesis shop.",
+        sourceIds: ["gamefaqs-memoria-71891", "gamefaqs-items-71891", "gamefaqs-perfect-game-41181", "gamefaqs-shops-71891", "gamefaqs-frog-catching-71891", "rpgclassics-synthesis", "elitegrindlab-synthesis", "rpgclassics-memoria", "gamefaqs-master-synthesist-71891", "game8-jp-hades", "gamefaqs-final-preparations-71891"],
+        preparationGuidance: hadesPreparationGuidance,
         steps: [
           {
             id: "memoria-ruins-checkpoints-09-10",
@@ -7082,6 +7083,15 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             detail: "RPGClassics lists fifteen outputs: Robe of Lords, Tin Armor, Protect Ring, Pumice, Garnet, Amethyst, Peridot, Sapphire, Opal, Topaz, Lapis Lazuli, Pumice Piece, Save the Queen, Phoenix Pinion, and Ether. Compare the conditional paths in the item catalog; the unique Hammer is consumed by Tin Armor or Pumice Piece, and the Pumice Piece recipe also consumes Dagger's Ark Pumice. GameFAQs says the shop opens after victory, while RPGClassics describes a two-Pumice-Piece handoff; the exact trigger remains unresolved pending direct game verification.",
             objectiveIds: ["disc-4.memoria.hades"],
           },
+        ],
+      },
+      {
+        id: "memoria-kraken",
+        title: "Ocean — Kraken",
+        summary: "After the Nero Family checkpoint 11 scene, prepare for Kraken's Water attacks and one-time steal opportunities.",
+        sourceIds: ["gamefaqs-memoria-71891", "gamefaqs-items-71891", "gamefaqs-perfect-game-41181", "gamefaqs-shops-71891", "gamefaqs-nero-brothers-71891", "gamefaqs-achievements-71891", "gamefaqs-monster-list-20490", "rpgclassics-kraken-bestiary", "gamerguides-memoria-kraken", "jegged-memoria-nova-dragon"],
+        preparationGuidance: krakenMemoriaPreparationGuidance,
+        steps: [
           {
             id: "memoria-nero-checkpoint-11",
             kind: "optional",

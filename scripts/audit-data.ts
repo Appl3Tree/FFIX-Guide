@@ -16731,8 +16731,8 @@ for (const value of [54941, 54940]) {
 const remainingBossPreparationExpectations = [
   { enemyId: "enemy.maliris", encounterId: "encounter.memoria.maliris", level: 72, stepId: "memoria-maliris-steals", setup: "Fire resistance or absorption and Body Temp", sources: ["gamefaqs-memoria-71891", "jegged-memoria-nova-dragon"] },
   { enemyId: "enemy.tiamat-memoria", encounterId: "encounter.memoria.tiamat", level: 72, stepId: "memoria-tiamat-steals", setup: "do not attack a floating character", sources: ["gamefaqs-memoria-71891", "jegged-memoria-nova-dragon"] },
-  { enemyId: "enemy.hades", encounterId: "encounter.memoria.hades", level: 92, stepId: "memoria-hades", setup: "nullifies or absorbs Shadow", sources: ["gamefaqs-master-synthesist-71891"] },
-  { enemyId: "enemy.kraken-memoria", encounterId: "encounter.memoria.kraken", level: 72, stepId: "memoria-kraken-steals", setup: "Avoid Lightning that strikes the body and both tentacles", sources: ["gamefaqs-memoria-71891", "jegged-memoria-nova-dragon", "gamerguides-memoria-kraken"] },
+  { enemyId: "enemy.hades", encounterId: "encounter.memoria.hades", level: 92, stepId: "memoria-hades", sectionId: "memoria-ruins-and-hades", setup: "nullifies or absorbs Shadow", sources: ["gamefaqs-master-synthesist-71891"] },
+  { enemyId: "enemy.kraken-memoria", encounterId: "encounter.memoria.kraken", level: 72, stepId: "memoria-kraken-steals", sectionId: "memoria-kraken", setup: "Avoid Lightning that strikes the body and both tentacles", sources: ["gamefaqs-memoria-71891", "jegged-memoria-nova-dragon", "gamerguides-memoria-kraken"] },
   { enemyId: "enemy.lich-memoria", encounterId: "encounter.memoria.lich", level: 71, stepId: "memoria-lich-steals", setup: "Locomotion, Antibody, Devil Killer", sources: ["gamefaqs-memoria-71891", "jegged-memoria-nova-dragon"] },
   { enemyId: "enemy.deathguise", encounterId: "encounter.memoria.deathguise", level: 74, stepId: "memoria-deathguise-preparation", setup: "Wind protection and keep HP high after the opening Meteor", sources: ["gamefaqs-memoria-71891", "jegged-crystal-world"] },
   { enemyId: "enemy.trance-kuja", encounterId: "encounter.final-battle.trance-kuja", level: 76, stepId: "final-battle-final-save", setup: "remove Auto-Reflect to avoid provoking Flare Star", sources: ["gamefaqs-the-final-battle-71891", "jegged-kuja-necron-final-showdown", "rpgclassics-memoria"] },
@@ -16741,9 +16741,10 @@ const remainingBossPreparationExpectations = [
 for (const expected of remainingBossPreparationExpectations) {
   const enemy = enemyRecords.find((entry) => entry.id === expected.enemyId);
   const encounter = enemyEncounters.find((entry) => entry.id === expected.encounterId);
+  const chapter = walkthroughChapters.find((entry) => entry.areaId === enemy?.chapterId);
   const preparation = enemy?.preparationGuidance;
-  const step = walkthroughChapters.find((chapter) => chapter.areaId === enemy?.chapterId)
-    ?.sections.flatMap((section) => section.steps).find((entry) => entry.id === expected.stepId);
+  const sharedSection = expected.sectionId ? chapter?.sections.find((entry) => entry.id === expected.sectionId) : undefined;
+  const step = chapter?.sections.flatMap((section) => section.steps).find((entry) => entry.id === expected.stepId);
   if (!enemy || enemy.kind !== "boss" || !encounter || encounter.kind !== "boss" ||
     !encounter.formation.some((member) => member.enemyId === expected.enemyId && member.quantity === 1) ||
     !preparation || preparation.suggestedLevelRange !== undefined ||
@@ -16751,6 +16752,8 @@ for (const expected of remainingBossPreparationExpectations) {
     !preparation.levelRationale.includes(`Level ${expected.level}`) || !preparation.levelRationale.includes("enemy stat") ||
     !preparation.optionalGrinding.includes("party-level target") || !preparation.setupAdvice.includes(expected.setup) ||
     !step || !`${step.text} ${step.detail ?? ""}`.includes(`Level ${expected.level} is`) ||
+    (expected.sectionId !== undefined && (sharedSection?.preparationGuidance !== preparation ||
+      preparation.sourceIds.some((sourceId) => !sharedSection.sourceIds.includes(sourceId)))) ||
     expected.sources.some((sourceId) => !preparation.sourceIds.includes(sourceId) || !enemy.sourceIds.includes(sourceId) || !sourceIds.has(sourceId))) {
     errors.push(`${expected.enemyId} preparation must link its exact encounter, enemy-level distinction, route step, setup guidance, and source provenance.`);
   }
@@ -16763,11 +16766,15 @@ if (!tranceKujaPreparationRecord || tranceKujaCommitSection?.preparationGuidance
   errors.push("Trance Kuja's bestiary and final-battle preparation checkpoint must share the same source-linked guidance record.");
 }
 const hadesOptionalLevel = enemyRecords.find((entry) => entry.id === "enemy.hades")?.preparationGuidance;
+const hadesPreparationSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-4.memoria")
+  ?.sections.find((section) => section.id === "memoria-ruins-and-hades");
 if (!hadesOptionalLevel?.levelRationale.includes("optional party Level 60–70 benchmark") ||
   !hadesOptionalLevel.levelRationale.includes("platform or build") ||
   !hadesOptionalLevel.sourceIds.includes("game8-jp-hades") ||
+  hadesPreparationSection?.preparationGuidance !== hadesOptionalLevel ||
+  hadesOptionalLevel.sourceIds.some((sourceId) => !hadesPreparationSection.sourceIds.includes(sourceId)) ||
   !sources.some((entry) => entry.id === "game8-jp-hades" && entry.notes.includes("single-source benchmark"))) {
-  errors.push("Hades's Game8 Japan party Level 60–70 advice must remain an optional, platform-unspecified single-source benchmark.");
+  errors.push("Hades's optional, platform-unspecified Game8 benchmark and source-linked preparation must remain shared by the Memoria walkthrough and bestiary.");
 }
 const deathguisePreparation = enemyRecords.find((entry) => entry.id === "enemy.deathguise")?.preparationGuidance;
 if (!deathguisePreparation?.sourceIds.includes("rpgclassics-memoria") || !sourceIds.has("rpgclassics-memoria")) {
@@ -17275,7 +17282,7 @@ const genjiHelmetMaximumTarget = sourceInventoryTargets.find((target) => target.
 const genjiHelmetItem = gameItems.find((item) => item.id === "game-item.genji-helmet");
 const krakenWalkthroughSection = walkthroughChapters
   .find((chapter) => chapter.areaId === "disc-4.memoria")
-  ?.sections.find((section) => section.id === "memoria-ruins-ocean-and-kraken");
+  ?.sections.find((section) => section.id === "memoria-kraken");
 if (!genjiHelmetItem?.sourceIds.includes("gamefaqs-perfect-game-41181") ||
   !krakenStealObjective?.sourceIds.includes("gamefaqs-perfect-game-41181") ||
   !krakenWarning?.sourceIds.includes("gamefaqs-perfect-game-41181") ||
