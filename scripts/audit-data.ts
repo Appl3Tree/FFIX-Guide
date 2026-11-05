@@ -967,6 +967,11 @@ for (const encounter of enemyEncounters) {
 }
 
 if (activeTimeEvents.length !== 83) errors.push(`ATE index has ${activeTimeEvents.length} events; expected 83.`);
+const steamManualAteGuidance = sources.find((source) => source.id === "steam-pc-manual");
+if (!steamManualAteGuidance?.notes.includes("gray text indicates automatic playback") ||
+  !steamManualAteGuidance.notes.includes("not event-specific trigger")) {
+  errors.push("The Square Enix PC manual's general ATE control/color guidance must remain scoped separately from event-specific trigger evidence.");
+}
 const validAteTriggerModes = new Set(["automatic", "player-selected", "context-dependent", "unverified"]);
 if (activeTimeEvents.some((event) => !validAteTriggerModes.has(event.triggerMode))) {
   errors.push("Every ATE must have a recognized automatic, player-selected, context-dependent, or unverified trigger mode.");

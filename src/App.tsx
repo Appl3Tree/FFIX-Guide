@@ -1135,7 +1135,7 @@ function AteTracker({ profile, onToggle, onOpenChapter }: {
     );
   const legacyGroupIds = [...new Set(applicableEvents.map((event) => event.groupObjectiveId))]
     .filter((groupId) => profile.marks[groupId]?.complete === true && !ateGroupIsComplete(profile, groupId));
-  const ateSourceRecords = [...new Set(activeTimeEvents.flatMap((event) => event.sourceIds))]
+  const ateSourceRecords = [...new Set([...activeTimeEvents.flatMap((event) => event.sourceIds), "steam-pc-manual"])]
     .map((sourceId) => sources.find((source) => source.id === sourceId))
     .filter((source): source is (typeof sources)[number] => Boolean(source));
 
@@ -1234,7 +1234,7 @@ function AteTracker({ profile, onToggle, onOpenChapter }: {
       })}
       {visibleEvents.length === 0 && <div className="empty-state">No ATE records match this profile's selected categories and search.</div>}
     </div>
-    <div className="source-footnote"><span>Source status</span><span>Scene names and route anchors use a chronological community checklist, cross-checked against Movie Critic achievement/trophy guides.</span><small>Automatic playback and player-selected viewing are labeled where route sources establish them. A context-dependent label reflects source-reported behavior at different route points; live prompt behavior and release parity remain unverified. An unlabeled trigger mode is unverified.</small><div className="ate-source-links">{ateSourceRecords.map((source) => <a href={source.url} target="_blank" rel="noreferrer" key={source.id}>{source.publisher}: {source.title} <ExternalLink size={11} aria-hidden="true" /></a>)}</div></div>
+    <div className="source-footnote"><span>Source status</span><span>Scene names and route anchors use a chronological community checklist, cross-checked against Movie Critic achievement/trophy guides.</span><small>Square Enix's PC manual says the ATE icon appears at lower left, the SELECT control opens an event, and gray text denotes automatic playback. This is general PC guidance, not proof of an individual scene's trigger or current-release prompt/color behavior. Automatic playback and player-selected viewing are labeled only where route sources establish them; context-dependent labels remain source-reported, and unverified modes are left open.</small><div className="ate-source-links">{ateSourceRecords.map((source) => <a href={source.url} target="_blank" rel="noreferrer" key={source.id}>{source.publisher}: {source.title} <ExternalLink size={11} aria-hidden="true" /></a>)}</div></div>
   </>;
 }
 

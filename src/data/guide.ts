@@ -411,7 +411,7 @@ export const sources = [
     publisher: "Square Enix / Steam",
     url: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/377840/manuals/Manual_EN.pdf",
     accessed: "2026-11-04",
-    notes: "Lists PC booster functions and says booster effects cannot be undone after enabling them. Its status table has eight beneficial statuses and 19 detrimental statuses, including KO and Death Sentence, but omits Critical HP. The GameFAQs status index includes Critical HP, so its achievement-flag inclusion stays uncertain.",
+    notes: "The ATE section says the icon appears at the lower left, pressing SELECT opens the event, and gray text indicates automatic playback; this is general PC-manual guidance, not event-specific trigger or modern-release prompt/color verification. The manual also lists PC booster functions, says some booster effects cannot be undone after enabling them, and has eight beneficial statuses and 19 detrimental statuses, including KO and Death Sentence but omitting Critical HP. GameFAQs includes Critical HP, so its achievement-flag inclusion remains uncertain.",
   },
   {
     id: "squareenix-ps4-faq",
