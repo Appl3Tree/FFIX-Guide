@@ -447,6 +447,26 @@ try {
           failureCount += 1;
         }
         console.log(JSON.stringify({ route, width, yetiRoutes }));
+
+        await cardSearch.fill("Bomb");
+        const bombRows = await cardRows.count();
+        let bombRoutes = { bombRows, routeCount: 0, hasTomReward: false, hasMagicViceDrop: false, document: 0, viewport: 0 };
+        if (bombRows === 1) {
+          const routeTexts = await cardRows.first().locator(".tetra-master-card-route").allTextContents();
+          const allRoutes = routeTexts.join(" ");
+          const bombLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
+          bombRoutes = {
+            bombRows,
+            routeCount: routeTexts.length,
+            hasTomReward: /Tom.*helping him.*Alexandria\/By the Steeple.*Disc 1/i.test(allRoutes),
+            hasMagicViceDrop: /32\/256.*Magic Vice.*Disc 1-4/i.test(allRoutes),
+            ...bombLayout,
+          };
+          if (bombRoutes.routeCount !== 52 || !bombRoutes.hasTomReward || !bombRoutes.hasMagicViceDrop || bombLayout.document > bombLayout.viewport) failureCount += 1;
+        } else {
+          failureCount += 1;
+        }
+        console.log(JSON.stringify({ route, width, bombRoutes }));
       }
 
       if (route === "walkthrough" && width === 1440) {

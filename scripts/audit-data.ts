@@ -876,6 +876,30 @@ if ((yetiCard?.additionalOpportunities ?? []).filter((opportunity) => opportunit
   errors.push("The card 11–15 crosswalk must preserve repeated Summit Station Worker entries and Yeti/Crawler source-reported drops.");
 }
 for (const expected of [
+  { number: 6, name: "Lizard Man", firstListed: "Floor pickup at Alexandria/Main Street", count: 37 },
+  { number: 7, name: "Zombie", firstListed: "Floor pickup at Alexandria/Main Street", count: 34 },
+  { number: 8, name: "Bomb", firstListed: "Win from Man at Alexandria/Main Street", count: 51 },
+  { number: 9, name: "Ironite", firstListed: "Win from Male Red Mage at Alexandria/Pub", count: 49 },
+  { number: 10, name: "Sahagin", firstListed: "Floor pickup at Alexandria/Main Street", count: 47 },
+]) {
+  const card = tetraMasterCards.find((entry) => entry.number === expected.number);
+  if (card?.name !== expected.name || card.firstListedOpportunity.summary !== expected.firstListed ||
+    card.additionalOpportunities?.length !== expected.count ||
+    card.additionalOpportunities.some((opportunity) => opportunity.sourceId !== "gamefaqs-card-locations-24067")) {
+    errors.push(`Tetra Master card ${expected.number} (${expected.name}) must retain its first-listed entry and complete ${expected.count}-entry source crosswalk.`);
+  }
+}
+const bombCard = tetraMasterCards.find((card) => card.number === 8);
+const ironiteCard = tetraMasterCards.find((card) => card.number === 9);
+const sahaginCard = tetraMasterCards.find((card) => card.number === 10);
+if (!bombCard?.additionalOpportunities?.some((opportunity) => opportunity.summary === "Receive from Tom for helping him at Alexandria/By the Steeple" && opportunity.availability === "Disc 1") ||
+  !bombCard.additionalOpportunities.some((opportunity) => opportunity.summary === "Win from Bomb Master Shannon at Treno/Card Stadium" && opportunity.availability === "Disc 4") ||
+  !ironiteCard?.additionalOpportunities?.some((opportunity) => opportunity.summary === "Receive by ringing the bell at Alexandria/Steeple" && opportunity.availability === "Disc 1/3") ||
+  (ironiteCard?.additionalOpportunities ?? []).filter((opportunity) => opportunity.summary === "Win from Worker at Summit Station/Rest Stop").length !== 2 ||
+  !sahaginCard?.additionalOpportunities?.some((opportunity) => opportunity.summary === "32/256 source-reported card drop from Antlion (B)" && opportunity.availability === "Disc 3")) {
+  errors.push("The card 6–10 crosswalk must preserve Bomb's Tom/Shannon rewards, Ironite's bell and repeated Workers, and the separate Sahagin Antlion drops.");
+}
+for (const expected of [
   { number: 16, name: "Sand Scorpion", firstListed: "Win from Man at Alexandria/Main Street", count: 57 },
   { number: 17, name: "Nymph", firstListed: "Win from Male Red Mage at Alexandria/Pub", count: 62 },
   { number: 18, name: "Sand Golem", firstListed: "Win from Noble Lady at Alexandria/Main Street", count: 56 },

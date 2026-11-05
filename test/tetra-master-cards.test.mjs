@@ -2070,3 +2070,268 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
   assert.equal(expectedByNumber.get(11)?.routes.filter(([summary]) => summary === "Win from Worker at Summit Station/Rest Stop").length, 2);
   assert.equal(expectedByNumber.get(15)?.routes.filter(([summary]) => summary === "Win from Worker at Summit Station/Rest Stop").length, 1);
 });
+
+test("the PlayStation card FAQ opportunities for cards 6–10 are fully crosswalked", () => {
+  const expectedFirstListed = [
+    [6, "Lizard Man", "Floor pickup at Alexandria/Main Street", "Disc 1"],
+    [7, "Zombie", "Floor pickup at Alexandria/Main Street", "Disc 1"],
+    [8, "Bomb", "Win from Man at Alexandria/Main Street", "Disc 1"],
+    [9, "Ironite", "Win from Male Red Mage at Alexandria/Pub", "Disc 1"],
+    [10, "Sahagin", "Floor pickup at Alexandria/Main Street", "Disc 1"],
+  ];
+  for (const [number, name, summary, availability] of expectedFirstListed) {
+    const card = tetraMasterCards.find((entry) => entry.number === number);
+    assert.equal(card?.name, name);
+    assert.equal(card?.firstListedOpportunity.summary, summary);
+    assert.equal(card?.firstListedOpportunity.availability, availability);
+    assert.ok(sources.some((source) => source.id === card?.firstListedOpportunity.sourceId));
+  }
+
+  const faqRoutes = (sourceText) => sourceText.trim().split("\n").map((line) => line.split(" :: "));
+  const expectedByNumber = new Map([
+    [6, { name: "Lizard Man", routes: faqRoutes(`
+Win from Noble Lady at Alexandria/Main Street :: Disc 1
+Win from Noble Lord at Alexandria/Main Street :: Disc 1
+Win from Nikolai at Alexandria/Main Street :: Disc 1
+Win from Old Man at Alexandria/Residence :: Disc 1
+Win from Alleyway Jack at Alexandria/Pub :: Disc 1
+Win from Doug at Alexandria/Item Shop :: Disc 1
+Win from Shopkeeper at Alexandria/Wpn. Shop :: Disc 1
+Win from Ryan at Alexandria/Wpn. Shop :: Disc 1
+Win from Hippaul at Alexandria/Inn :: Disc 1
+Win from Iila at Alexandria/Residence :: Disc 1
+Win from Shopkeeper Eve at Dali/Wpn. Shop :: Disc 1-3
+Win from Morrid at Observatory/Shack :: Disc 1-2
+Win from Marsha at Lindblum/Main Street :: Disc 1
+Win from Wimpy Guy at Lindblum/Shopping Area :: Disc 1
+Win from Female Red Mage at Lindblum/Shopping Area :: Disc 1
+Win from Card Freak Gon at Lindblum/Residence :: Disc 1-4
+Win from Lady with an Apron at Lindblum/Church Street :: Disc 1
+Win from Yaup at Lindblum/Church :: Disc 1
+Win from Old Margaret at Lindblum/B.D Station :: Disc 1
+Win from Gus at Lindblum/Square :: Disc 1
+Win from Lilian at Lindblum/The Doom Pub :: Disc 1
+Win from Drunk at Treno/Knight's House :: Disc 2-4
+Win from Female Adventurer at Treno/Queen's House :: Disc 2-4
+Win from Bandit at Treno/Queen's House :: Disc 2-4
+Win from Nobleman at Treno/King's House :: Disc 2-4
+Win from Father at Treno/Card Stadium :: Disc 2-4
+Win from Old Lady at Alexandria/Main Street :: Disc 3
+Win from Hippolady at Alexandria/Main Street :: Disc 3
+Win from Man at Alexandria/Main Street :: Disc 3
+Win from Genero at Alexandria/Wpn. Shop :: Disc 3
+Win from Benero at Alexandria/Wpn. Shop :: Disc 3
+Win from Zenero at Alexandria/Wpn. Shop :: Disc 3
+Win from Boatman at Alexandria/By the Steeple :: Disc 3
+Win from Part-Time Worker Mary at Dali/Wpn. Shop :: Disc 4
+32/256 source-reported card drop from Basilisk :: Disc 1-4
+32/256 source-reported card drop from Ladybird :: Disc 1/2/4
+32/256 source-reported card drop from Lizard Man :: Disc 1-4
+`) }],
+    [7, { name: "Zombie", routes: faqRoutes(`
+Win from Alleyway Jack at Alexandria/Pub :: Disc 1
+Win from Shopkeeper at Alexandria/Wpn. Shop :: Disc 1
+Win from Ryan at Alexandria/Wpn. Shop :: Disc 1
+Win from Hippaul at Alexandria/Inn :: Disc 1
+Win from Shopkeeper Eve at Dali/Wpn. Shop :: Disc 1-3
+Win from Marsha at Lindblum/Main Street :: Disc 1
+Win from Wimpy Guy at Lindblum/Shopping Area :: Disc 1
+Win from Female Red Mage at Lindblum/Shopping Area :: Disc 1
+Win from Card Freak Gon at Lindblum/Residence :: Disc 1-4
+Win from Lady with an Apron at Lindblum/Church Street :: Disc 1
+Win from Yaup at Lindblum/Church :: Disc 1
+Win from Old Margaret at Lindblum/B.D Station :: Disc 1
+Win from Gus at Lindblum/Square :: Disc 1
+Win from Lilian at Lindblum/The Doom Pub :: Disc 1
+Win from Marian at Lindblum/T.D Station :: Disc 1
+Win from Attendant at Lindblum/T.D Station :: Disc 1/3/4
+Win from Pigeon Lover at Lindblum/Station Area :: Disc 1
+Win from Aspiring Artist Michael at Lindblum/Studio :: Disc 1/3/4
+Win from Drunk at Treno/Knight's House :: Disc 2-4
+Win from Nobleman at Treno/King's House :: Disc 2-4
+Win from Noblewoman at Treno/King's House :: Disc 2-4
+Win from Father at Treno/Card Stadium :: Disc 2-4
+Win from Old Lady at Alexandria/Main Street :: Disc 3
+Win from Hippolady at Alexandria/Main Street :: Disc 3
+Win from Man at Alexandria/Main Street :: Disc 3
+Win from Old Man at Alexandria/Main Street :: Disc 3
+Win from Genero at Alexandria/Wpn. Shop :: Disc 3
+Win from Benero at Alexandria/Wpn. Shop :: Disc 3
+Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3
+Win from Boatman at Alexandria/By the Steeple :: Disc 3
+Win from Field Chocobo at Chocobo's Paradise :: Disc 3-4
+Win from Part-Time Worker Mary at Dali/Wpn. Shop :: Disc 4
+32/256 source-reported card drop from Lamia :: Disc 1-4
+32/256 source-reported card drop from Zombie :: Disc 2-4
+`) }],
+    [8, { name: "Bomb", routes: faqRoutes(`
+Win from Mick at Alexandria/Main Street :: Disc 1
+Win from Honourable Lord at Alexandria/Square :: Disc 1
+Win from Honourable Lady at Alexandria/Square :: Disc 1
+Win from Synthesist at Alexandria/Synthesist :: Disc 1
+Win from Synthesist Wife at Alexandria/Synthesist :: Disc 1
+Win from Fishman at Alexandria/Inn :: Disc 1
+Win from Hippolady at Alexandria/Inn :: Disc 1
+Receive from Tom for helping him at Alexandria/By the Steeple :: Disc 1
+Win from Marsha at Lindblum/Main Street :: Disc 1
+Win from Wimpy Guy at Lindblum/Shopping Area :: Disc 1
+Win from Female Red Mage at Lindblum/Shopping Area :: Disc 1
+Win from Card Freak Gon at Lindblum/Residence :: Disc 1-4
+Win from Lady with an Apron at Lindblum/Church Street :: Disc 1
+Win from Yaup at Lindblum/Church :: Disc 1
+Win from Old Margaret at Lindblum/B.D Station :: Disc 1
+Win from Marian at Lindblum/T.D Station :: Disc 1
+Win from Attendant at Lindblum/T.D Station :: Disc 1/3/4
+Win from Tim at Lindblum/Station Area :: Disc 1
+Win from Pigeon Lover at Lindblum/Station Area :: Disc 1
+Win from Aspiring Artist Michael at Lindblum/Studio :: Disc 1/3/4
+Win from Worker at Summit Station/Rest Stop :: Disc 2
+Win from Chef at Summit Station/Rest Stop :: Disc 2
+Win from Worker at Summit Station/Rest Stop :: Disc 2
+Win from Part-Time Worker Mary at S. Gate/Alexan. Sta :: Disc 2-3
+Win from Guard at S. Gate/Treno Gate :: Disc 2-3
+Win from Natalie at Treno/Slums :: Disc 2-4
+Win from Shopkeeper at Treno/Slums :: Disc 2-4
+Win from Thug at Treno/Slums :: Disc 2-4
+Win from Young Nobleman at Treno/Bishop's House :: Disc 2-4
+Win from Noblewoman at Treno/Bishop's House :: Disc 2-4
+Win from Drunk at Treno/Knight's House :: Disc 2-4
+Win from Old Man at Treno/Knight's House :: Disc 2-4
+Win from Nobleman at Treno/King's House :: Disc 2-4
+Win from Noblewoman at Treno/King's House :: Disc 2-4
+Win from Michelle at Alexandria/Main Street :: Disc 3
+Win from Hippolady at Alexandria/Main Street :: Disc 3
+Win from Man at Alexandria/Main Street :: Disc 3
+Win from Tour Guide at Alexandria/Main Street :: Disc 3
+Win from Old Man at Alexandria/Main Street :: Disc 3
+Win from Genero at Alexandria/Wpn. Shop :: Disc 3
+Win from Tom at Alexandria/By the Steeple :: Disc 3
+Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3
+Win from Boatman at Alexandria/By the Steeple :: Disc 3
+Win from Attic Man Wake during Treno's card tournament :: Disc 3
+Win from Field Chocobo at Chocobo's Paradise :: Disc 3-4
+Win from Part-Time Worker Mary at Dali/Wpn. Shop :: Disc 4
+Win from Trude at Dali/Windmill 1F :: Disc 4
+Win from Bomb Master Shannon at Treno/Card Stadium :: Disc 4
+32/256 source-reported card drop from Axe Beak :: Disc 1-4
+32/256 source-reported card drop from Bomb :: Disc 1-4
+32/256 source-reported card drop from Magic Vice :: Disc 1-4
+`) }],
+    [9, { name: "Ironite", routes: faqRoutes(`
+Win from Maggie at Alexandria/Pub :: Disc 1
+Win from Dante the Signmaker at Alexandria/Pub :: Disc 1
+Win from Ashley at Alexandria/Pub :: Disc 1
+Win from Florist at Alexandria/Square :: Disc 1
+Win from Boatman at Alexandria/By the Steeple :: Disc 1
+Win from Retired Boatman at Alexandria/By the Steeple :: Disc 1
+Win from Tom at Alexandria/By the Steeple :: Disc 1
+Receive by ringing the bell at Alexandria/Steeple :: Disc 1/3
+Win from Wimpy Guy at Lindblum/Shopping Area :: Disc 1
+Win from Lady with an Apron at Lindblum/Church Street :: Disc 1
+Win from Yaup at Lindblum/Church :: Disc 1
+Win from Marian at Lindblum/T.D Station :: Disc 1
+Win from Attendant at Lindblum/T.D Station :: Disc 1/3/4
+Win from Thomas at Lindblum/Station Area :: Disc 1
+Win from Rita at Lindblum/Station Area :: Disc 1
+Win from Pigeon Lover at Lindblum/Station Area :: Disc 1
+Win from Aspiring Artist Michael at Lindblum/Studio :: Disc 1/3/4
+Win from Member No.56 at Lindblum/Theatre Ave :: Disc 1
+Win from Member No.29 at Lindblum/Theatre Ave :: Disc 1
+Win from Worker at Summit Station/Rest Stop :: Disc 2
+Win from Chef at Summit Station/Rest Stop :: Disc 2
+Win from Worker at Summit Station/Rest Stop :: Disc 2
+Win from Part-Time Worker Mary at S. Gate/Alexan. Sta :: Disc 2-3
+Win from Guard at S. Gate/Treno Gate :: Disc 2-3
+Win from Natalie at Treno/Slums :: Disc 2-4
+Win from Shopkeeper at Treno/Slums :: Disc 2-4
+Win from Thug at Treno/Slums :: Disc 2-4
+Win from Carpenter at Treno/Slums :: Disc 2-4
+Win from Adventurer at Treno/Bishop's House :: Disc 2-4
+Win from Nobleman at Treno/Bishop's House :: Disc 2-4
+Win from Queen Stella at Treno/Queen's House :: Disc 2-4
+Win from Nobleman at Treno/King's House :: Disc 2-4
+Win from Noblewoman at Treno/King's House :: Disc 2-4
+Win from Scholar at Treno/Synthesist :: Disc 2-4
+Win from Shopkeeper at Treno/Synthesist :: Disc 2-4
+Win from Man at Alexandria/Main Street :: Disc 3
+Win from Tour Guide at Alexandria/Main Street :: Disc 3
+Win from Old Man at Alexandria/Main Street :: Disc 3
+Win from Mick at Alexandria/Main Street :: Disc 3
+Win from Tom at Alexandria/By the Steeple :: Disc 3
+Win from Onionmeister at Alexandria/By the Steeple :: Disc 3
+Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3
+Win from Boatman at Alexandria/By the Steeple :: Disc 3
+Win from Attic Man Wake during Treno's card tournament :: Disc 3
+Win from Field Chocobo at Chocobo's Paradise :: Disc 3-4
+Win from Part-Time Worker Jeff at Dali/Wpn. Shop :: Disc 4
+32/256 source-reported card drop from Abomination :: Disc 2/4
+32/256 source-reported card drop from Clipper :: Disc 1-4
+32/256 source-reported card drop from Ironite :: Disc 1-4
+`) }],
+    [10, { name: "Sahagin", routes: faqRoutes(`
+Win from Noble Lady at Alexandria/Main Street :: Disc 1
+Win from Noble Lord at Alexandria/Main Street :: Disc 1
+Win from Nikolai at Alexandria/Main Street :: Disc 1
+Win from Old Man at Alexandria/Residence :: Disc 1
+Win from Doug at Alexandria/Item Shop :: Disc 1
+Win from Iila at Alexandria/Residence :: Disc 1
+Win from Morrid at Observatory/Shack :: Disc 1-2
+Win from Marian at Lindblum/T.D Station :: Disc 1
+Win from Attendant at Lindblum/T.D Station :: Disc 1/3/4
+Win from Pigeon Lover at Lindblum/Station Area :: Disc 1
+Win from Aspiring Artist Michael at Lindblum/Studio :: Disc 1/3/4
+Win from Worker at Summit Station/Rest Stop :: Disc 2
+Win from Chef at Summit Station/Rest Stop :: Disc 2
+Win from Worker at Summit Station/Rest Stop :: Disc 2
+Win from Part-Time Worker Mary at S. Gate/Alexan. Sta :: Disc 2-3
+Win from Guard at S. Gate/Treno Gate :: Disc 2-3
+Win from Natalie at Treno/Slums :: Disc 2-4
+Win from Mario at Treno/Slums :: Disc 2
+Win from Shopkeeper at Treno/Slums :: Disc 2
+Win from Thug at Treno/Slums :: Disc 2-4
+Win from Carpenter at Treno/Slums :: Disc 2-4
+Win from Innkeeper at Treno/Pub :: Disc 2-4
+Win from Thug at Treno/Pub :: Disc 2-4
+Win from Female Adventurer at Treno/Queen's House :: Disc 2-4
+Win from Bandit at Treno/Queen's House :: Disc 2-4
+Win from Servant at Treno/Queen's House :: Disc 2-4
+Win from Queen Stella at Treno/Queen's House :: Disc 2-4
+Win from Noblewoman at Treno/King's House :: Disc 2-4
+Win from Scholar at Treno/Synthesist :: Disc 2-4
+Win from Shopkeeper at Treno/Synthesist :: Disc 2-4
+Win from Tour Guide at Alexandria/Main Street :: Disc 3
+Win from Old Man at Alexandria/Main Street :: Disc 3
+Win from Mick at Alexandria/Main Street :: Disc 3
+Win from Doug at Alexandria/Item Shop :: Disc 3
+Win from Zenero at Alexandria/Wpn. Shop :: Disc 3
+Win from Iila at Alexandria/Residence :: Disc 3
+Win from Tom at Alexandria/By the Steeple :: Disc 3
+Win from Onionmeister at Alexandria/By the Steeple :: Disc 3
+Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3
+Win from Attic Man Wake during Treno's card tournament :: Disc 3
+Win from Field Chocobo at Chocobo's Paradise :: Disc 3-4
+Win from Reef Chocobo at Chocobo's Paradise :: Disc 3-4
+Win from Part-Time Worker Jeff at Dali/Wpn. Shop :: Disc 4
+32/256 source-reported card drop from Antlion (A) :: Disc 2
+32/256 source-reported card drop from Antlion (B) :: Disc 3
+32/256 source-reported card drop from Axolotl :: Disc 1-4
+32/256 source-reported card drop from Sahagin :: Disc 2-4
+`) }],
+  ]);
+
+  for (const [number, expected] of expectedByNumber) {
+    const card = tetraMasterCards.find((entry) => entry.number === number);
+    assert.equal(card?.name, expected.name);
+    const actual = (card?.additionalOpportunities ?? []).map((entry) => [entry.summary, entry.availability]);
+    assert.deepEqual(actual, expected.routes, `card ${number} (${expected.name})`);
+    assert.ok((card?.additionalOpportunities ?? []).every((entry) =>
+      sources.some((source) => source.id === entry.sourceId)), `card ${number} source IDs`);
+  }
+
+  const crosswalkedCards = tetraMasterCards.filter((entry) => entry.number >= 6);
+  assert.equal(crosswalkedCards.length, 95);
+  assert.equal(crosswalkedCards.reduce((count, card) => count + 1 + (card.additionalOpportunities?.length ?? 0), 0), 1767);
+  assert.equal(crosswalkedCards.reduce((count, card) => count + (card.additionalOpportunities?.length ?? 0), 0), 1672);
+  assert.equal(expectedByNumber.get(8)?.routes.filter(([summary]) => summary === "Win from Worker at Summit Station/Rest Stop").length, 2);
+  assert.equal(expectedByNumber.get(10)?.routes.filter(([summary]) => summary.startsWith("32/256 source-reported card drop from Antlion")).length, 2);
+});
