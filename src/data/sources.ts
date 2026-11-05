@@ -2476,8 +2476,8 @@ export const sources = [
     title: "Disc III/IV shop inventories — Final Fantasy IX",
     publisher: "彩りの大地 (Rapla)",
     url: "https://rapla.cloudfree.jp/data/ff_09/item/shop_03.html",
-    accessed: "2026-11-04",
-    notes: "Rapla's Japanese shop tables list Tiger Fangs at Daguerreo for 13,500 Gil with the note 'purchase limited until before entering Terra,' then present a changed Disc IV Daguerreo inventory that omits it. This is explicit table-level timing counterevidence to Caves of Narshe's positive Disc IV listing and corroborates the Disc III price. It remains published-table evidence, not verification of a live menu or a specific modern release/build; Rapla is the same publisher as its other FFIX pages.",
+    accessed: "2026-11-05",
+    notes: "Rapla's Japanese shop tables list Tiger Fangs at Daguerreo for 13,500 Gil with the note 'purchase limited until before entering Terra,' then present a changed Disc IV Daguerreo inventory that omits it. This is explicit table-level timing counterevidence to Caves of Narshe's positive Disc IV listing and corroborates the Disc III price. Its Ipsen entry says the castle remains accessible after escaping Terra and that the shop inventory is unchanged, but the listed stock omits Coronet. This adds table-scoped counterevidence to a late Ipsen Coronet sale alongside GameFAQs Shops' positive 4,400-Gil listing; omission does not prove live absence, and the positive listing has no disc range. These remain published-table claims, not live-menu or modern-release verification; Rapla is the same publisher as its other FFIX pages.",
   },
   {
     id: "gamefaqs-board-dali-rubber-helm-45662104",

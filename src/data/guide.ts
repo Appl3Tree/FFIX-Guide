@@ -2888,7 +2888,7 @@ const objectiveRecords: GameObjective[] = [
     id: "disc-3.ipsens-castle.coronet-mogshop-check",
     title: "Check whether Kumool's Mogshop lists Coronet",
     category: "collection",
-    sourceIds: ["gamefaqs-shops-71891", "gamefaqs-ipsens-castle-71891", "ffonline-ipsens-castle", "drslice-ff9-shops", "gamefaqs-equipment-33383", "rpgclassics-shops", "icksmehl-shops-disc-3", "icksmehl-shops-disc-4", "gamefaqs-moogle-faq-23306"],
+    sourceIds: ["gamefaqs-shops-71891", "gamefaqs-ipsens-castle-71891", "ffonline-ipsens-castle", "drslice-ff9-shops", "gamefaqs-equipment-33383", "rpgclassics-shops", "icksmehl-shops-disc-3", "icksmehl-shops-disc-4", "gamefaqs-moogle-faq-23306", "rapla-ff9-shops-disc3-4"],
     chapterIds: ["disc-3.ipsens-castle"],
     profileIds: ["comprehensive", "custom", "perfect"],
     verification: "partial",
