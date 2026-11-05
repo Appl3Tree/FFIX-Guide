@@ -65,6 +65,21 @@ test("Black Waltz 2 preparation is shared by the bestiary and Dali checkpoint", 
   assert.match(blackWaltz2.preparationGuidance.levelRationale, /not a minimum or cap/);
 });
 
+test("Ralvuimago preparation is shared by the bestiary and return-ride checkpoint", () => {
+  const ralvuimago = enemyRecords.find((entry) => entry.id === "enemy.ralvuimago");
+  const preparationSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.return-to-alexandria")
+    ?.sections.find((section) => section.id === "return-alexandria-gargan-roo");
+
+  assert.ok(ralvuimago?.preparationGuidance);
+  assert.ok(preparationSection?.preparationGuidance);
+  assert.strictEqual(preparationSection.preparationGuidance, ralvuimago.preparationGuidance);
+  assert.equal(ralvuimago.preparationGuidance.suggestedLevelRange, undefined);
+  assert.match(ralvuimago.preparationGuidance.levelRationale, /Level 18 is Ralvuimago's enemy stat/);
+  assert.match(ralvuimago.preparationGuidance.optionalGrinding, /return ride moves directly into this boss/);
+  assert.match(ralvuimago.preparationGuidance.setupAdvice, /whether all damage or only physical hits trigger Earth Power/);
+  assert.ok(ralvuimago.preparationGuidance.sourceIds.every((sourceId) => preparationSection.sourceIds.includes(sourceId)));
+});
+
 test("Kraken tentacle profiles preserve the PlayStation monster table's empty drop slots", () => {
   const slots = ["always", "common", "uncommon", "rare"];
 

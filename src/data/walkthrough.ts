@@ -1,5 +1,5 @@
 import type { WalkthroughChapter } from "./guide";
-import { antlionPreparationGuidance, battleIifaTreePreparationGuidance, blackWaltz2PreparationGuidance, burmeciaBeatrixPreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, crashSiteBakuPreparationGuidance, deathguisePreparationGuidance, gizamalukePreparationGuidance, hadesPreparationGuidance, iceCavernBossPreparationGuidance, krakenMemoriaPreparationGuidance, lichMemoriaPreparationGuidance, malirisMemoriaPreparationGuidance, maskedManPreparationGuidance, necronPreparationGuidance, plantBrainPreparationGuidance, prisonCageSequencePreparationGuidance, qualePreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance, tantarianPreparationGuidance, tiamatMemoriaPreparationGuidance, tranceKujaPreparationGuidance } from "./preparationGuidance.ts";
+import { antlionPreparationGuidance, battleIifaTreePreparationGuidance, blackWaltz2PreparationGuidance, burmeciaBeatrixPreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, crashSiteBakuPreparationGuidance, deathguisePreparationGuidance, gizamalukePreparationGuidance, hadesPreparationGuidance, iceCavernBossPreparationGuidance, krakenMemoriaPreparationGuidance, lichMemoriaPreparationGuidance, malirisMemoriaPreparationGuidance, maskedManPreparationGuidance, necronPreparationGuidance, plantBrainPreparationGuidance, prisonCageSequencePreparationGuidance, qualePreparationGuidance, ralvuimagoPreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance, tantarianPreparationGuidance, tiamatMemoriaPreparationGuidance, tranceKujaPreparationGuidance } from "./preparationGuidance.ts";
 import {
   chocoboBeachLocations,
   chocoboBeachObjectiveId,
@@ -2207,7 +2207,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "return-alexandria-gargan-roo",
         title: "Castle descent and Gargan Roo — return boss",
         summary: "Clear the split-party encounters, collect Mosh's letter, and finish Ralvuimago before the story moves to Pinnacle Rocks.",
-        sourceIds: ["gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "gamefaqs-boss-guide-31490", "kamigame-ralvuimago"],
+        sourceIds: [...new Set(["gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "gamefaqs-boss-guide-31490", "kamigame-ralvuimago", ...ralvuimagoPreparationGuidance.sourceIds])],
+        preparationGuidance: ralvuimagoPreparationGuidance,
         steps: [
           {
             id: "return-alexandria-castle-descent",

@@ -1,5 +1,14 @@
 import type { ChapterPreparationGuidance } from "./guide.ts";
 
+export const ralvuimagoPreparationGuidance: ChapterPreparationGuidance = {
+  levelRationale: "The listed Level 18 is Ralvuimago's enemy stat, not a recommended party level. The reviewed normal-route and boss guides do not give a standard party-level target; GameFAQs' PS1 boss guide calls the fight Fair but does not tie that rating to a level.",
+  difficultyAssessment: "One PS1 boss FAQ rates the fight Fair. This is a subjective, single-source label rather than a cross-source or gameplay-tested difficulty rating.",
+  optionalGrinding: "No extra grinding is required by the reviewed normal-route guides, and the return ride moves directly into this boss. The earlier outbound Gargan Roo visit has an optional Crawler grind opportunity; it is a separate stop with a different party, not a required level target.",
+  setupAdvice: "Use the control handoff after the castle party split to check Zidane, Dagger, and Vivi's equipment and bring Remedies for Mini. Dagger can use group Cure; Vivi's Blizzara exploits Ice weakness, and Slow can create steal turns. While Ralvuimago is compact, steal or heal and avoid damaging actions; sources differ on whether all damage or only physical hits trigger Earth Power, so save Blizzara for the open phase. Prioritize Oak Staff if Vivi still needs Bio.",
+  confidence: "partial",
+  sourceIds: ["gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "elitegrindlab-gargan-roo", "cavesofnarshe-enemies", "rpgclassics-bestiary-n-s", "gamefaqs-boss-guide-31490", "kamigame-ralvuimago", "gamefaqs-treno-71891"],
+};
+
 export const blackWaltz2PreparationGuidance: ChapterPreparationGuidance = {
   suggestedLevelRange: { min: 5, max: 6 },
   levelRationale: "Kamigame suggests party Lv. 5–6 or higher as an HP buffer for Black Waltz 2's party-wide Fira. This is one Japanese source with no identified build or platform; reviewed original PlayStation route guides list the boss at Lv. 6 but do not set a standard party-level target. The range is optional guidance, not a minimum or cap.",

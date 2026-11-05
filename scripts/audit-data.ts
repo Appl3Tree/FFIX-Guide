@@ -8399,6 +8399,8 @@ if (!ralvuimagoEncounter || ralvuimagoEncounter.kind !== "boss" ||
   !ralvuimagoPreparation.sourceIds.includes("gamefaqs-boss-guide-31490") ||
   !ralvuimagoPreparation.sourceIds.includes("kamigame-ralvuimago") ||
   !ralvuimagoPreparation.sourceIds.includes("gamefaqs-treno-71891") ||
+  ralvuimagoPreparationSection?.preparationGuidance !== ralvuimagoPreparation ||
+  !ralvuimagoPreparationSection?.sourceIds || ralvuimagoPreparation.sourceIds.some((sourceId) => !ralvuimagoPreparationSection.sourceIds.includes(sourceId)) ||
   !ralvuimagoPreparation.setupAdvice.includes("all damage or only physical hits") ||
   !ralvuimagoPreparation.setupAdvice.includes("open phase") ||
   !ralvuimagoPreparationSection?.sourceIds.includes("kamigame-ralvuimago") ||

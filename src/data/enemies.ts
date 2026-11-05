@@ -3,7 +3,7 @@ import {
   disc3MistContinentFormationSpecs,
   disc4MistContinentFormationSpecs,
 } from "./mist-continent-formations.ts";
-import { antlionPreparationGuidance, battleIifaTreePreparationGuidance, blackWaltz2PreparationGuidance, burmeciaBeatrixPreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, crashSiteBakuPreparationGuidance, deathguisePreparationGuidance, gizamalukePreparationGuidance, hadesPreparationGuidance, iceCavernBossPreparationGuidance, krakenMemoriaPreparationGuidance, lichMemoriaPreparationGuidance, malirisMemoriaPreparationGuidance, maskedManPreparationGuidance, necronPreparationGuidance, plantBrainPreparationGuidance, prisonCageSequencePreparationGuidance, qualePreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance, tantarianPreparationGuidance, tiamatMemoriaPreparationGuidance, tranceKujaPreparationGuidance } from "./preparationGuidance.ts";
+import { antlionPreparationGuidance, battleIifaTreePreparationGuidance, blackWaltz2PreparationGuidance, burmeciaBeatrixPreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, crashSiteBakuPreparationGuidance, deathguisePreparationGuidance, gizamalukePreparationGuidance, hadesPreparationGuidance, iceCavernBossPreparationGuidance, krakenMemoriaPreparationGuidance, lichMemoriaPreparationGuidance, malirisMemoriaPreparationGuidance, maskedManPreparationGuidance, necronPreparationGuidance, plantBrainPreparationGuidance, prisonCageSequencePreparationGuidance, qualePreparationGuidance, ralvuimagoPreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance, tantarianPreparationGuidance, tiamatMemoriaPreparationGuidance, tranceKujaPreparationGuidance } from "./preparationGuidance.ts";
 
 export type EnemyStatField = "level" | "HP" | "MP" | "EXP" | "AP" | "Gil";
 export type EnemyTableSlot = "always" | "common" | "uncommon" | "semi-rare" | "rare";
@@ -8179,14 +8179,7 @@ const allEnemyRecords: EnemyRecord[] = [
       { title: "Steal while it is upright", detail: "Attempt Phoenix Down, Adaman Vest, and Oak Staff before finishing the fight. Oak Staff is the priority if Vivi still needs Bio; the item type is obtainable through other routes, but this is its only boss steal window.", sourceIds: ralvuimagoSources },
       { title: "Avoid its compact-form counter", detail: "Use Slow or Darkness if available and attack with Blizzara while Ralvuimago is upright. A physical hit makes it curl up; while compact, use steal or heal and avoid damaging actions. Remedy cures Mini from Ultra Sound Wave.", sourceIds: ralvuimagoCombatSources },
     ],
-    preparationGuidance: {
-      levelRationale: "The listed Level 18 is Ralvuimago's enemy stat, not a recommended party level. The reviewed normal-route and boss guides do not give a standard party-level target; GameFAQs' PS1 boss guide calls the fight Fair but does not tie that rating to a level.",
-      difficultyAssessment: "One PS1 boss FAQ rates the fight Fair. This is a subjective, single-source label rather than a cross-source or gameplay-tested difficulty rating.",
-      optionalGrinding: "No extra grinding is required by the reviewed normal-route guides, and the return ride moves directly into this boss. The earlier outbound Gargan Roo visit has an optional Crawler grind opportunity; it is a separate stop with a different party, not a required level target.",
-      setupAdvice: "Use the control handoff after the castle party split to check Zidane, Dagger, and Vivi's equipment and bring Remedies for Mini. Dagger can use group Cure; Vivi's Blizzara exploits Ice weakness, and Slow can create steal turns. While Ralvuimago is compact, steal or heal and avoid damaging actions; sources differ on whether all damage or only physical hits trigger Earth Power, so save Blizzara for the open phase. Prioritize Oak Staff if Vivi still needs Bio.",
-      confidence: "partial",
-      sourceIds: ralvuimagoPreparationSources,
-    },
+    preparationGuidance: ralvuimagoPreparationGuidance,
     routeObjectiveIds: [ralvuimagoStealsObjectiveId],
     notes: [
       "HP differs substantially across the inspected PlayStation references: GameFAQs 71891 lists 5,709, while Jegged, Gamer Guides, Caves of Narshe, and EliteGrindLab list 3,352. Both values are kept as disputed claims rather than silently selecting one.",
