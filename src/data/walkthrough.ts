@@ -1,5 +1,5 @@
 import type { WalkthroughChapter } from "./guide";
-import { battleIifaTreePreparationGuidance, burmeciaBeatrixPreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, crashSiteBakuPreparationGuidance, maskedManPreparationGuidance, necronPreparationGuidance, qualePreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance, tantarianPreparationGuidance, tranceKujaPreparationGuidance } from "./preparationGuidance.ts";
+import { battleIifaTreePreparationGuidance, burmeciaBeatrixPreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, crashSiteBakuPreparationGuidance, gizamalukePreparationGuidance, maskedManPreparationGuidance, necronPreparationGuidance, qualePreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance, tantarianPreparationGuidance, tranceKujaPreparationGuidance } from "./preparationGuidance.ts";
 import {
   chocoboBeachLocations,
   chocoboBeachObjectiveId,
@@ -1360,13 +1360,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         title: "Sacred Room — prepare for and defeat Gizamaluke",
         summary: "Save and restock before using the Holy Bell on the remaining door. Gizamaluke has heavy physical and Water attacks, and counters damaging magic with Silence.",
         sourceIds: ["gamefaqs-journey-to-burmecia-71891", "jegged-gizamaluke", "gamefaqs-grotto-south-gate-79143", "gamefaqs-single-character-27398", "gamefaqs-equipment-33383", "gamefaqs-items-71891", "gamefaqs-enemy-list-71891", "gamefaqs-abilities-71891", "rpgclassics-gizamaluke", "vgr-no-spoiler-walkthrough", "gamefaqs-perfect-game-41181", "elitegrindlab-gizamaluke", "cavesofnarshe-gizamaluke", "ffonline-gizamaluke-boss"],
-        preparationGuidance: {
-          levelRationale: "Gizamaluke's Level 16 is the boss stat, not a normal-party target. The PlayStation Single Character Challenge suggests Lv. 15 only for that challenge; the reviewed standard-route guides do not set a party-level target.",
-          optionalGrinding: "The reviewed standard route gives no numeric grind target. Quina can join before the Grotto, but is optional and can also be recruited after the Disc II Cleyra sequence. The separate PlayStation Excalibur II route uses Quina's Limit Glove while targeting zero random encounters; follow that route's EXP plan instead of applying optional standard-route grinding advice.",
-          setupAdvice: "The active party is Zidane, Vivi, and Freya, with Quina only if recruited earlier; Dagger is absent, so plan to heal with Potions or Hi-Potions. Use available Glass Armlets against Water and keep Echo Screens ready for Silent Voice. Vivi's Thunder hits the weakness but can draw a Silence counter; Freya can Jump out of danger while Zidane attempts the one-time steals. The optional Tent tactic may inflict Darkness or Silence, but can fully heal the boss if it fails, so save first and treat it as a gamble.",
-          confidence: "partial",
-          sourceIds: ["gamefaqs-journey-to-burmecia-71891", "jegged-gizamaluke", "gamefaqs-grotto-south-gate-79143", "gamefaqs-single-character-27398", "gamefaqs-enemy-list-71891", "gamefaqs-abilities-71891", "rpgclassics-gizamaluke", "vgr-no-spoiler-walkthrough", "gamefaqs-perfect-game-41181", "cavesofnarshe-gizamaluke", "ffonline-gizamaluke-boss"],
-        },
+        preparationGuidance: gizamalukePreparationGuidance,
         steps: [
           {
             id: "journey-gizamaluke-preparation",

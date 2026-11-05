@@ -35,6 +35,14 @@ export const cargoShipBlackWaltz3PreparationGuidance: ChapterPreparationGuidance
   sourceIds: ["gamefaqs-cargo-ship-71891", "jegged-cargo-ship", "cavesofnarshe-cargo-ship", "elitegrindlab-cargo-ship"],
 };
 
+export const gizamalukePreparationGuidance: ChapterPreparationGuidance = {
+  levelRationale: "Gizamaluke's Level 16 is the boss stat, not a party target. The PlayStation Single Character Challenge suggests Lv. 15 only for that challenge route; the reviewed standard-route guides do not set a party-level target.",
+  optionalGrinding: "The reviewed standard route gives no numeric grind target. Quina can join before the Grotto, but is optional and can also be recruited after the Disc II Cleyra sequence. The separate PlayStation Excalibur II route uses Quina's Limit Glove while targeting zero random encounters; follow that route's EXP plan instead of applying optional standard-route grinding advice.",
+  setupAdvice: "The active party is Zidane, Vivi, and Freya, with Quina only if recruited earlier; Dagger is absent, so plan to heal with Potions or Hi-Potions. Use available Glass Armlets against Water and keep Echo Screens ready for Silent Voice. Vivi's Thunder hits the weakness but can draw a Silence counter; Freya can Jump out of danger while Zidane attempts the one-time steals. The optional Tent tactic may inflict Darkness or Silence, but can fully heal the boss if it fails, so save first and treat it as a gamble.",
+  confidence: "partial",
+  sourceIds: ["gamefaqs-journey-to-burmecia-71891", "jegged-gizamaluke", "gamefaqs-grotto-south-gate-79143", "gamefaqs-single-character-27398", "gamefaqs-enemy-list-71891", "gamefaqs-abilities-71891", "rpgclassics-gizamaluke", "vgr-no-spoiler-walkthrough", "gamefaqs-perfect-game-41181", "cavesofnarshe-gizamaluke", "ffonline-gizamaluke-boss"],
+};
+
 export const necronPreparationGuidance: ChapterPreparationGuidance = {
   levelRationale: "Level 69 is Necron's enemy stat, not a party-level target. One older PlayStation GameFAQs walkthrough says Lv. 60+ should suffice, but it does not specify which party members that covers; the single-source benchmark is not a verified minimum or cross-build target. The other reviewed route sources do not publish a numeric party target.",
   difficultyAssessment: "GameFAQs describes Necron as one of the game's most difficult fights and identifies Grand Cross as the main danger. It can leave characters near death and inflict many statuses; the immediately following Neutron Ring makes fast recovery important.",

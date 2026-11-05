@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { enemyRecords } from "../src/data/enemies.ts";
 import { missables, objectives, sources } from "../src/data/guide.ts";
 import { gameRouteCoverage, gameRouteCutoffs, gameRouteEdges, storyPartySequences } from "../src/data/progression.ts";
 import { walkthroughChapters } from "../src/data/walkthrough.ts";
@@ -84,12 +85,16 @@ test("Cleyra's Antlion checkpoint shows sourced preparation without inventing a 
 });
 
 test("Gizamaluke's checkpoint separates standard preparation from challenge and low-EXP routes", () => {
+  const enemy = enemyRecords.find((entry) => entry.id === "enemy.gizamaluke");
   const section = walkthroughChapters
     .find((chapter) => chapter.areaId === "disc-1.journey-to-burmecia")
     ?.sections.find((entry) => entry.id === "journey-grotto-boss");
   const guidance = section?.preparationGuidance;
 
+  assert.ok(enemy);
   assert.ok(guidance);
+  assert.equal(enemy.preparationGuidance, guidance);
+  assert.ok(guidance.sourceIds.every((sourceId) => enemy.sourceIds.includes(sourceId)));
   assert.equal(guidance.suggestedLevelRange, undefined);
   assert.match(guidance.levelRationale, /Level 16 is the boss stat/);
   assert.match(guidance.levelRationale, /only for that challenge/);
