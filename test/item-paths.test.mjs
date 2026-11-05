@@ -90,6 +90,29 @@ test("Game8's Treno chapter cross-checks later stock while Glass Armlet stays un
   assert.match(trenoSection?.steps.find((step) => step.id === "card-tournament-linen-cuirass-stock-check")?.detail ?? "", /lists Linen Cuirass at 800 Gil/);
 });
 
+test("Game8's restored-Lindblum table adds counterevidence without resolving Glass Armlet stock", () => {
+  const source = sources.find((entry) => entry.id === "game8-lindblum-rebuilt");
+  const item = gameItems.find((entry) => entry.id === "game-item.glass-armlet");
+  const path = itemAcquisitionPaths.find((entry) => entry.id === "item-path.disc-3.aerial-exploration.glass-armlet-lindblum-candidate");
+  const objective = objectives.find((entry) => entry.id === "disc-3.aerial-exploration.glass-armlet-lindblum-stock-check");
+  const section = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.aerial-exploration")
+    ?.sections.find((entry) => entry.id === "aerial-lindblum-and-airship");
+  const routeStep = section?.steps.find((entry) => entry.id === "aerial-plan-route");
+
+  assert.equal(source?.url, "https://game8.jp/ff9/325670");
+  assert.match(source?.notes ?? "", /indexed under its Disc III route/);
+  assert.match(source?.notes ?? "", /Glass Buckle synthesis recipe/);
+  assert.match(source?.notes ?? "", /does not identify which release\/build/);
+  assert.equal(path?.availability, "window-unverified");
+  assert.ok(path?.sourceIds.includes("game8-lindblum-rebuilt"));
+  assert.match(path?.notes ?? "", /table-only counterevidence/);
+  assert.ok(item?.sourceIds.includes("game8-lindblum-rebuilt"));
+  assert.ok(objective?.sourceIds.includes("game8-lindblum-rebuilt"));
+  assert.ok(section?.sourceIds.includes("game8-lindblum-rebuilt"));
+  assert.match(routeStep?.detail ?? "", /Game8's directly accessible Japanese restored-Lindblum chapter/);
+  assert.match(routeStep?.detail ?? "", /not proof of unavailable live stock/);
+});
+
 test("Dali Disc III glove and helm purchases use the PlayStation disc listings while Disc IV stays disputed", () => {
   const bronzeGlovesDisc3 = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.card-tournament.bronze-gloves-dali-shop");
   const rubberHelmDisc3 = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.card-tournament.rubber-helm-dali-return-shop");

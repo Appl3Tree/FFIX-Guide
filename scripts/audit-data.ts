@@ -7371,6 +7371,23 @@ if (
 ) {
   errors.push("FFSKY's indexed Glass Armlet matrix must be linked to both later stock checks as table-only counterevidence while preserving the Disc III item-type recovery listing and unverified live stock.");
 }
+const game8RebuiltLindblumSource = sources.find((source) => source.id === "game8-lindblum-rebuilt");
+if (
+  !game8RebuiltLindblumSource?.notes.includes("indexed under its Disc III route") ||
+  !game8RebuiltLindblumSource.notes.includes("omits Glass Armlet") ||
+  !game8RebuiltLindblumSource.notes.includes("ingredient in the Glass Buckle synthesis recipe") ||
+  !game8RebuiltLindblumSource.notes.includes("Gold Choker for 1,300 Gil from Linen Cuirass + 金の針 (Soft)") ||
+  !game8RebuiltLindblumSource.notes.includes("does not identify which release/build") ||
+  !gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("game8-lindblum-rebuilt") ||
+  glassArmletDisc3LindblumCandidate?.availability !== "window-unverified" ||
+  !glassArmletDisc3LindblumCandidate?.sourceIds.includes("game8-lindblum-rebuilt") ||
+  !glassArmletDisc3LindblumCandidate?.notes?.includes("table-only counterevidence") ||
+  !glassArmletDisc3LindblumStockObjective?.sourceIds.includes("game8-lindblum-rebuilt") ||
+  !glassArmletDisc3LindblumSection?.sourceIds.includes("game8-lindblum-rebuilt") ||
+  !glassArmletDisc3LindblumStockStep?.detail?.includes("Game8's directly accessible Japanese restored-Lindblum chapter is indexed under Disc III")
+) {
+  errors.push("Game8's restored-Lindblum Glass Armlet omission must link to the disputed Disc III stock check as scoped counterevidence without resolving live availability.");
+}
 const linenCuirassDisc2Candidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.linen-cuirass-disc-ii-candidate");
 const linenCuirassRecoveryObjective = objectivesById.get("disc-2.return-to-lindblum.cleyra-recovery-shops");
 const linenCuirassRecoverySection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.return-to-lindblum")?.sections.find((section) => section.id === "return-lindblum-business-district");
@@ -17049,6 +17066,18 @@ if (laterLindblumSynthesisPaths.length !== laterLindblumSynthesisExpected.length
   !laterLindblumSynthesisStep.detail?.includes("25 recipes") ||
   !laterLindblumSynthesisStep.detail.includes("Rune Tooth is cost-conflicted")) {
   errors.push("Wayne's later Lindblum synthesis inventory must crosswalk all 25 source-listed recipes to a repeatable item path, shared walkthrough objective, and source provenance.");
+}
+const game8LindblumGoldPath = laterLindblumSynthesisPaths.find((path) => path.itemId === "game-item.gold-choker");
+const game8LindblumGoldRecipe = synthesisRecipes.find((recipe) => recipe.id === "synthesis-recipe.gold-choker");
+if (!gameItems.find((item) => item.id === "game-item.gold-choker")?.sourceIds.includes("game8-lindblum-rebuilt") ||
+  !game8LindblumGoldPath?.sourceIds.includes("game8-lindblum-rebuilt") ||
+  !game8LindblumGoldPath?.conditions.includes("Game8's rebuilt-Lindblum Disc III synthesis table") ||
+  !game8LindblumGoldRecipe?.sourceIds.includes("game8-lindblum-rebuilt") ||
+  !laterLindblumSynthesisObjective?.sourceIds.includes("game8-lindblum-rebuilt") ||
+  !laterLindblumSynthesisStep?.detail?.includes("Game8's rebuilt-Lindblum Disc III synthesis table") ||
+  !walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.on-the-high-seas")?.sections
+    .find((section) => section.id === "high-seas-lindblum-return")?.sourceIds.includes("game8-lindblum-rebuilt")) {
+  errors.push("Game8's restored-Lindblum Gold Choker recipe-table evidence must link to the item, recipe, conditional Disc III path, objective, and walkthrough without implying live-menu verification.");
 }
 for (const [itemId, recipeId, cost] of laterLindblumSynthesisExpected) {
   const path = laterLindblumSynthesisPaths.find((entry) => entry.itemId === itemId);
