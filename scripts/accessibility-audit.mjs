@@ -303,6 +303,28 @@ try {
           failureCount += 1;
         }
         console.log(JSON.stringify({ route, width, gargoyleRoutes }));
+
+        await cardSearch.fill("31");
+        const blazerBeetleRows = await cardRows.count();
+        let blazerBeetleRoutes = { blazerBeetleRows, cardName: "", routeCount: 0, hasEpitaphDrop: false, document: 0, viewport: 0 };
+        if (blazerBeetleRows === 1) {
+          const matchingRow = cardRows.first();
+          const cardName = await matchingRow.locator(".tetra-master-card-name").textContent() ?? "";
+          const routeTexts = await matchingRow.locator(".tetra-master-card-route").allTextContents();
+          const allRoutes = routeTexts.join(" ");
+          const blazerBeetleLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
+          blazerBeetleRoutes = {
+            blazerBeetleRows,
+            cardName,
+            routeCount: routeTexts.length,
+            hasEpitaphDrop: /32\/256.*Epitaph.*Disc 3/i.test(allRoutes),
+            ...blazerBeetleLayout,
+          };
+          if (blazerBeetleRoutes.cardName !== "Blazer Beetle" || blazerBeetleRoutes.routeCount !== 44 || !blazerBeetleRoutes.hasEpitaphDrop || blazerBeetleLayout.document > blazerBeetleLayout.viewport) failureCount += 1;
+        } else {
+          failureCount += 1;
+        }
+        console.log(JSON.stringify({ route, width, blazerBeetleRoutes }));
       }
 
       if (route === "walkthrough" && width === 1440) {
