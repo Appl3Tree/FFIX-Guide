@@ -325,6 +325,29 @@ try {
           failureCount += 1;
         }
         console.log(JSON.stringify({ route, width, blazerBeetleRoutes }));
+
+        await cardSearch.fill("36");
+        const grandDragonRows = await cardRows.count();
+        let grandDragonRoutes = { grandDragonRows, cardName: "", routeCount: 0, hasGrandDragonDrop: false, hasQualeDrop: false, document: 0, viewport: 0 };
+        if (grandDragonRows === 1) {
+          const matchingRow = cardRows.first();
+          const cardName = await matchingRow.locator(".tetra-master-card-name").textContent() ?? "";
+          const routeTexts = await matchingRow.locator(".tetra-master-card-route").allTextContents();
+          const allRoutes = routeTexts.join(" ");
+          const grandDragonLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
+          grandDragonRoutes = {
+            grandDragonRows,
+            cardName,
+            routeCount: routeTexts.length,
+            hasGrandDragonDrop: /32\/256.*Grand Dragon.*Disc 1-4/i.test(allRoutes),
+            hasQualeDrop: /32\/256.*Quale.*Disc 1-4/i.test(allRoutes),
+            ...grandDragonLayout,
+          };
+          if (grandDragonRoutes.cardName !== "Grand Dragon" || grandDragonRoutes.routeCount !== 27 || !grandDragonRoutes.hasGrandDragonDrop || !grandDragonRoutes.hasQualeDrop || grandDragonLayout.document > grandDragonLayout.viewport) failureCount += 1;
+        } else {
+          failureCount += 1;
+        }
+        console.log(JSON.stringify({ route, width, grandDragonRoutes }));
       }
 
       if (route === "walkthrough" && width === 1440) {

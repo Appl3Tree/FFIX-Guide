@@ -895,3 +895,156 @@ test("the PlayStation card FAQ opportunities for cards 31–35 are fully crosswa
       sources.some((source) => source.id === entry.sourceId)), `card ${number} source IDs`);
   }
 });
+
+test("the PlayStation card FAQ opportunities for cards 36–40 are fully crosswalked", () => {
+  const expectedFirstListed = [
+    [36, "Grand Dragon", "Win from Wimpy Guy at Lindblum/Shopping Area", "Disc 1"],
+    [37, "Feather Circle", "Win from Marian at Lindblum/T.D Station", "Disc 1"],
+    [38, "Hecteyes", "Win from Worker at Summit Station/Rest Stop", "Disc 2"],
+    [39, "Ogre", "Win from Carpenter at Treno/Slums", "Disc 2-4"],
+    [40, "Armstrong", "Win from Mario at Treno/Slums", "Disc 2"],
+  ];
+  for (const [number, name, summary, availability] of expectedFirstListed) {
+    const card = tetraMasterCards.find((entry) => entry.number === number);
+    assert.equal(card?.name, name);
+    assert.equal(card?.firstListedOpportunity.summary, summary);
+    assert.equal(card?.firstListedOpportunity.availability, availability);
+    assert.ok(sources.some((source) => source.id === card?.firstListedOpportunity.sourceId));
+  }
+
+  const expectedByNumber = new Map([
+    [36, { name: "Grand Dragon", routes: [
+      ["Win from Lady with an Apron at Lindblum/Church Street", "Disc 1"],
+      ["Win from Yaup at Lindblum/Church", "Disc 1"],
+      ["Win from Nobleman at Treno/King's House", "Disc 2-4"],
+      ["Win from Robert Dogherder at Conde Petie/Pathway", "Disc 2-3"],
+      ["Win from Granin Miller at Conde Petie/Inn", "Disc 2-3"],
+      ["Win from Shamis Gatekeeper at Conde Petie/Shrine", "Disc 2-3"],
+      ["Win from Black Mage No.33 at Mage Village/Water Mill", "Disc 2"],
+      ["Win from Black Mage No.111 at Mage Village/Water Mill", "Disc 2"],
+      ["Win from Black Mage No.56 at Mage Village/Cemetery", "Disc 2"],
+      ["Win from Man at Alexandria/Main Street", "Disc 3"],
+      ["Win from Boatman at Alexandria/By the Steeple", "Disc 3"],
+      ["Win from Old Woman at Alexandria/Main Street", "Disc 3-4"],
+      ["Win from Iila at Alexandria/Main Street", "Disc 3-4"],
+      ["Win from Old Man at Alexandria/Main Street", "Disc 3-4"],
+      ["Win from Tour Guide at Alexandria/Square", "Disc 3-4"],
+      ["Win from Toms Mother at Alexandria/Square", "Disc 3-4"],
+      ["Win from Ashley at Alexandria/Alley", "Disc 3-4"],
+      ["Win from Mario at Treno/Slums", "Disc 3-4"],
+      ["Win from Librarian at Daguerreo/2nd Floor", "Disc 3-4"],
+      ["Win from Engineer Zebolt at Daguerreo/2nd Floor", "Disc 3-4"],
+      ["Win from Genome at Mage Village/Inn", "Disc 4"],
+      ["Win from Black Mage No.123 at Mage Village/Inn", "Disc 4"],
+      ["Win from Black Mage No.234 at Mage Village/Inn", "Disc 4"],
+      ["Win from Black Mage No.189 at Mage Village/Pond", "Disc 4"],
+      ["32/256 source-reported card drop from Grand Dragon", "Disc 1-4"],
+      ["32/256 source-reported card drop from Quale", "Disc 1-4"],
+    ] }],
+    [37, { name: "Feather Circle", routes: [
+      ["Win from Attendant at Lindblum/T.D Station", "Disc 1/3/4"],
+      ["Win from Pigeon Lover at Lindblum/Station Area", "Disc 1"],
+      ["Win from Aspiring Artist Michael at Lindblum/Studio", "Disc 1/3/4"],
+      ["Win from Noblewoman at Treno/King's House", "Disc 2-4"],
+      ["Win from Barbara Gibgab at Conde Petie/Inn", "Disc 2-3"],
+      ["Win from Ryan at Alexandria/Main Street", "Disc 3"],
+      ["Win from Old Man at Alexandria/Main Street", "Disc 3"],
+      ["Win from Shopkeeper at Alexandria/Wpn. Shop", "Disc 3"],
+      ["Win from Synthesist at Alexandria/Synthesist", "Disc 3"],
+      ["Win from Retired Boatman at Alexandria/By the Steeple", "Disc 3"],
+      ["Win from Young Lady at Lindblum/Main Street", "Disc 3-4"],
+      ["Win from Craftsman at Lindblum/Main Street", "Disc 3-4"],
+      ["Win from Ryan at Alexandria/Square", "Disc 3-4"],
+      ["Win from Shopkeeper at Alexandria/Square", "Disc 3-4"],
+      ["Win from Man at Alexandria/Square", "Disc 3-4"],
+      ["Win from Weaponsmith at Daguerreo/Left Hall", "Disc 3-4"],
+      ["Win from Old Man at Daguerreo/2nd floor", "Disc 3-4"],
+      ["Win from Field Chocobo at Chocobo's Paradise", "Disc 3-4"],
+      ["Win from Genome at Mage Village/Inn", "Disc 4"],
+      ["Win from Black Mage No.234 at Mage Village/Inn", "Disc 4"],
+      ["Win from Black Mage No.44 at Mage Village/Pond", "Disc 4"],
+      ["Win from Black Mage No.189 at Mage Village/Pond", "Disc 4"],
+      ["32/256 source-reported card drop from Worm Hydra", "Disc 3-4"],
+    ] }],
+    [38, { name: "Hecteyes", routes: [
+      ["Win from Chef at Summit Station/Rest Stop", "Disc 2"],
+      ["Win from Worker at Summit Station/Rest Stop", "Disc 2"],
+      ["Win from Part-Time Worker Mary at S. Gate/Alexan. Sta", "Disc 2-3"],
+      ["Win from Guard at S. Gate/Treno Gate", "Disc 2-3"],
+      ["Win from Natalie at Treno/Slums", "Disc 2-4"],
+      ["Win from Shopkeeper at Treno/Slums", "Disc 2-4"],
+      ["Win from Thug at Treno/Slums", "Disc 2-4"],
+      ["Win from Nikolai at Alexandria/Main Street", "Disc 3"],
+      ["Win from Hippaul at Alexandria/Main Street", "Disc 3"],
+      ["Win from Tour Guide at Alexandria/Main Street", "Disc 3"],
+      ["Win from Tom at Alexandria/By the Steeple", "Disc 3"],
+      ["Win from Olivier at Lindblum/Shopping Area", "Disc 3-4"],
+      ["Win from Joanna at Lindblum/Shopping Area", "Disc 3-4"],
+      ["Win from Hippaul at Alexandria/Inn", "Disc 3-4"],
+      ["Win from Fishman at Alexandria/Inn", "Disc 3-4"],
+      ["Win from Hippolady at Alexandria/Inn", "Disc 3-4"],
+      ["Win from Adventurer at Daguerreo/Left Hall", "Disc 3-4"],
+      ["Win from Sea Chocobo at Chocobo's Paradise", "Disc 3-4"],
+      ["Win from Black Mage No.24 at Mage Village/Entrance", "Disc 4"],
+      ["Win from Genome at Mage Village/Inn", "Disc 4"],
+      ["Win from Black Mage No.44 at Mage Village/Pond", "Disc 4"],
+      ["Win from Genome at Mage Village/Pond", "Disc 4"],
+      ["Win from Black Mage No.189 at Mage Village/Pond", "Disc 4"],
+      ["Win from Lani at Madain Sari/Kitchen", "Disc 4"],
+      ["32/256 source-reported card drop from Hecteyes", "Disc 3-4"],
+    ] }],
+    [39, { name: "Ogre", routes: [
+      ["Win from Queen Stella at Treno/Queen's House", "Disc 2-4"],
+      ["Win from Scholar at Treno/Synthesist", "Disc 2-4"],
+      ["Win from Shopkeeper at Treno/Synthesist", "Disc 2-4"],
+      ["Win from Mick at Alexandria/Main Street", "Disc 3"],
+      ["Win from Onionmeister at Alexandria/By the Steeple", "Disc 3"],
+      ["Win from Carpenters Assistant 2 at Lindblum/Square", "Disc 3-4"],
+      ["Win from Female Customer at Lindblum/Wpn. Shop", "Disc 3-4"],
+      ["Win from Ovenmeister at Alexandria/Main Street", "Disc 3-4"],
+      ["Win from Red Mage at Alexandria/Inn", "Disc 3-4"],
+      ["Win from Red Mage at Alexandria/Inn", "Disc 3-4"],
+      ["Win from Genome at Mage Village/Entrance", "Disc 4"],
+      ["Win from Black Mage No.44 at Mage Village/Pond", "Disc 4"],
+      ["Win from Genome at Mage Village/Pond", "Disc 4"],
+      ["Win from Black Mage No.189 at Mage Village/Pond", "Disc 4"],
+      ["Win from Black Mage No.192 at Mage Village/Synthesist", "Disc 4"],
+      ["Win from Part-Time Worker Jeff at Dali/Wpn. Shop", "Disc 4"],
+      ["Win from Lani at Madain Sari/Kitchen", "Disc 4"],
+      ["32/256 source-reported card drop from Behemoth", "Disc 4"],
+      ["32/256 source-reported card drop from Ogre (A)", "Disc 3-4"],
+      ["32/256 source-reported card drop from Ogre (B)", "Disc 3"],
+    ] }],
+    [40, { name: "Armstrong", routes: [
+      ["Win from Innkeeper at Treno/Pub", "Disc 2-4"],
+      ["Win from Thug at Treno/Pub", "Disc 2-4"],
+      ["Win from Servant at Treno/Queen's House", "Disc 2-4"],
+      ["Race Hippaul to level 40 at Alexandria/Main Street", "Disc 3"],
+      ["Win from Doug at Alexandria/Item Shop", "Disc 3"],
+      ["Win from Iila at Alexandria/Residence", "Disc 3"],
+      ["Win from I.D Engineer at Lindblum/B.D Station", "Disc 3-4"],
+      ["Win from Card Boy at Lindblum/Station Area", "Disc 3-4"],
+      ["Win from Patient Fanni at Treno/Card Stadium [Narciss]", "Disc 3"],
+      ["Win from Immigrant from Lindblum at Alexandria/Main Street", "Disc 3-4"],
+      ["Win from Michelle at Alexandria/Main Street", "Disc 3-4"],
+      ["Win from Nikolai at Alexandria/Main Street", "Disc 3-4"],
+      ["Win from Reef Chocobo at Chocobo's Paradise", "Disc 3-4"],
+      ["Win from Black Mage No.44 at Mage Village/Pond", "Disc 4"],
+      ["Win from Genome at Mage Village/Pond", "Disc 4"],
+      ["Win from Black Mage No.123 at Mage Village/Inn", "Disc 4"],
+      ["Win from Black Mage No.192 at Mage Village/Synthesist", "Disc 4"],
+      ["Win from Black Mage No.56 at Mage Village/Cemetery", "Disc 4"],
+      ["Win from Lani at Madain Sari/Kitchen", "Disc 4"],
+      ["32/256 source-reported card drop from Armstrong", "Disc 3-4"],
+    ] }],
+  ]);
+
+  for (const [number, expected] of expectedByNumber) {
+    const card = tetraMasterCards.find((entry) => entry.number === number);
+    assert.equal(card?.name, expected.name);
+    const actual = (card?.additionalOpportunities ?? []).map((entry) => [entry.summary, entry.availability]);
+    assert.deepEqual(actual, expected.routes, `card ${number} (${expected.name})`);
+    assert.ok((card?.additionalOpportunities ?? []).every((entry) =>
+      sources.some((source) => source.id === entry.sourceId)), `card ${number} source IDs`);
+  }
+});
