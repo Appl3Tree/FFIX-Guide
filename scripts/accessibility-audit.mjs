@@ -52,6 +52,34 @@ try {
       if (overflow) failureCount += 1;
       if (!layout.reducedMotion || layout.scrollBehavior !== "auto") failureCount += 1;
 
+      if (route === "reference" && width === 320) {
+        await page.locator(".item-reference-disclosure > summary").click();
+        const itemSearch = page.getByRole("textbox", { name: "Search items, routes, sellers, locations, or sources" });
+        await itemSearch.fill("Power Wrist");
+        const itemRows = page.locator(".item-reference-entry");
+        const matchingItems = await itemRows.count();
+        let itemCatalog = { matchingItems, opened: false, sourceLinks: 0, chapterLinks: 0, document: 0, viewport: 0 };
+        if (matchingItems === 1) {
+          const itemRow = itemRows.first();
+          await itemRow.locator("summary").click();
+          await itemRow.locator(".item-reference-detail").waitFor({ state: "visible" });
+          const chapterLinks = await itemRow.getByRole("button", { name: /Open Disc IV/ }).count();
+          const sourceLinks = await itemRow.locator(".item-reference-sources a").count();
+          const itemLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
+          itemCatalog = {
+            matchingItems,
+            opened: await itemRow.evaluate((element) => element.open),
+            sourceLinks,
+            chapterLinks,
+            ...itemLayout,
+          };
+          if (!itemCatalog.opened || sourceLinks === 0 || chapterLinks === 0 || itemLayout.document > itemLayout.viewport) failureCount += 1;
+        } else {
+          failureCount += 1;
+        }
+        console.log(JSON.stringify({ route, width, itemCatalog }));
+      }
+
       if (route === "walkthrough" && width === 1440) {
         const tabs = page.getByRole("tablist", { name: "Story disc" }).getByRole("tab");
         await tabs.nth(3).waitFor({ state: "visible" });

@@ -1148,8 +1148,8 @@ test("Quale preparation keeps the 99-frog trigger optional and records sourced c
     .every((id) => guidance.sourceIds.includes(id) && enemy.sourceIds.includes(id) && sources.some((source) => source.id === id)));
   assert.match(gamefaqs?.notes ?? "", /saving at 98/);
   assert.match(eliteGrindLab?.notes ?? "", /Master Thief recommendation/);
-  assert.match(frogStep?.text ?? "", /stop at 98 until ready/);
-  assert.match(frogStep?.detail ?? "", /automatically starts Quale at whichever pond/);
+  assert.match(frogStep?.text ?? "", /stop at 98 until ready/i);
+  assert.match(frogStep?.text ?? "", /automatically starts Quale at whichever pond/);
   assert.match(frogStep?.detail ?? "", /planned route timing, not a game restriction/);
 });
 

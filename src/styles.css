@@ -691,7 +691,7 @@ h1, h2, p { margin-top: 0; }
 .item-reference-disclosure > summary:focus-visible, .item-reference-entry > summary:focus-visible { outline: 2px solid #a17f3d; outline-offset: 2px; }
 .item-reference-disclosure > summary > span { min-width: 0; display: grid; gap: 4px; }
 .item-reference-disclosure > summary strong { color: #394741; font-size: 11px; font-weight: 600; }
-.item-reference-disclosure > summary small { color: #626a62; font-size: 10px; line-height: 1.45; }
+.item-reference-disclosure > summary small { color: #58665e; font-size: 10px; line-height: 1.45; }
 .item-reference-disclosure[open] > summary > svg { transform: rotate(180deg); }
 .item-reference-browser { padding: 0 3px 12px; }
 .item-reference-search { min-height: 40px; display: flex; align-items: center; gap: 8px; margin: 4px 0 8px; padding: 0 10px; color: #75847a; border: 1px solid #dedfd6; background: #fbfaf6; }
@@ -716,9 +716,9 @@ h1, h2, p { margin-top: 0; }
 .item-reference-target-list > li, .item-reference-path-list > li { min-width: 0; padding: 8px 0; border-top: 1px solid #f0eee8; }
 .item-reference-row-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 3px 8px; }
 .item-reference-row-heading strong, .item-reference-target-list > li > strong { color: #506157; font-size: 10px; font-weight: 650; }
-.item-reference-row-heading .inline-link { font-size: 9px; }
+.item-reference-row-heading .inline-link { color: #526d5e; font-size: 9px; }
 .item-reference-group p { margin: 4px 0 0; color: #626a62; font-size: 9px; line-height: 1.55; overflow-wrap: anywhere; }
-.item-reference-group .item-reference-route-meta { color: #778178; font-size: 9px; }
+.item-reference-group .item-reference-route-meta { color: #58695f; font-size: 9px; }
 .item-reference-sources { display: flex; flex-wrap: wrap; gap: 3px 9px; margin-top: 4px; }
 .item-reference-sources a { min-height: 23px; display: inline-flex; align-items: center; gap: 3px; padding-block: 4px; color: #526d5e; font-size: 9px; line-height: 1.4; text-decoration: none; }
 .item-reference-sources a:hover, .item-reference-sources a:focus-visible { color: #3f6459; text-decoration: underline; }
@@ -838,21 +838,21 @@ h1, h2, p { margin-top: 0; }
 .tetra-master-card-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; }
 .tetra-master-card-heading h2 { margin: 6px 0 5px; color: #36433e; font: 500 23px var(--serif); }
 .tetra-master-card-heading p { max-width: 760px; margin: 0; color: #676f69; font-size: 10px; line-height: 1.65; }
-.tetra-master-card-heading .inline-link { flex: 0 0 auto; font-size: 10px; }
+.tetra-master-card-heading .inline-link { flex: 0 0 auto; color: #526d5e; font-size: 10px; }
 .tetra-master-card-sources { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 12px 0; }
 .tetra-master-card-sources a { min-height: 24px; display: inline-flex; align-items: center; gap: 4px; padding-block: 4px; color: #526d5e; font-size: 10px; line-height: 1.45; text-decoration: none; }
 .tetra-master-card-sources a:hover, .tetra-master-card-sources a:focus-visible { color: #3f6459; text-decoration: underline; }
 .tetra-master-card-alert { margin: 10px 0 14px; padding: 12px 14px; border: 1px solid #ddcfac; border-left: 3px solid #a4834c; background: #f7f2e6; }
 .tetra-master-card-alert-heading { display: flex; align-items: flex-start; gap: 8px; color: #8a6c36; }
 .tetra-master-card-alert-heading > svg { flex: 0 0 auto; margin-top: 2px; }
-.tetra-master-card-alert-heading .eyebrow { margin-bottom: 3px; color: #8a6c36; font-size: 8px; }
+.tetra-master-card-alert-heading .eyebrow { margin-bottom: 3px; color: #6f5426; font-size: 8px; }
 .tetra-master-card-alert-heading h3 { margin: 0; color: #514a3a; font: 500 16px/1.3 var(--serif); }
 .tetra-master-card-alert > p { margin: 8px 0 0 24px; color: #686457; font-size: 10px; line-height: 1.6; }
 .tetra-master-card-alert-deadline strong { color: #544d3f; }
 .tetra-master-card-alert-actions { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 6px 0 0 24px; }
-.tetra-master-card-alert-actions .inline-link { font-size: 10px; }
+.tetra-master-card-alert-actions .inline-link { min-height: 24px; display: inline-flex; align-items: center; color: #526d5e; font-size: 10px; }
 .tetra-master-card-alert > details { margin: 7px 0 0 24px; }
-.tetra-master-card-alert > details > summary, .tetra-master-card-rules > summary { width: fit-content; color: #6f654d; font-size: 9px; font-weight: 600; cursor: pointer; }
+.tetra-master-card-alert > details > summary, .tetra-master-card-rules > summary { width: fit-content; min-height: 24px; display: inline-flex; align-items: center; color: #6f654d; font-size: 9px; font-weight: 600; cursor: pointer; }
 .tetra-master-card-alert > details > p { margin: 7px 0 0; color: #706d62; font-size: 9px; line-height: 1.6; }
 .tetra-master-card-alert-note { padding-left: 8px; border-left: 2px solid #c9b78c; }
 .tetra-master-card-alert-sources { display: flex; flex-wrap: wrap; gap: 3px 10px; margin-top: 8px; }
@@ -863,7 +863,7 @@ h1, h2, p { margin-top: 0; }
 .tetra-master-card-disclosure > summary::-webkit-details-marker { display: none; }
 .tetra-master-card-disclosure > summary::marker { content: ""; }
 .tetra-master-card-disclosure > summary:focus-visible { outline: 2px solid #a17f3d; outline-offset: 2px; }
-.tetra-master-card-disclosure > summary small { color: #68736a; font-size: 10px; font-weight: 500; }
+.tetra-master-card-disclosure > summary small { color: #58665e; font-size: 10px; font-weight: 500; }
 .tetra-master-card-search { max-width: 480px; min-height: 38px; display: flex; align-items: center; gap: 8px; margin: 3px 4px 8px; padding: 0 9px; color: #718078; border: 1px solid #dfdfd5; background: #fffefa; }
 .tetra-master-card-search:focus-within { outline: 2px solid #a17f3d; outline-offset: 2px; }
 .tetra-master-card-search input { width: 100%; min-width: 0; height: 34px; padding: 0; color: #37453e; border: 0; outline: 0; background: transparent; font: inherit; font-size: 11px; }
