@@ -427,6 +427,26 @@ try {
           failureCount += 1;
         }
         console.log(JSON.stringify({ route, width, nymphRoutes }));
+
+        await cardSearch.fill("Yeti");
+        const yetiRows = await cardRows.count();
+        let yetiRoutes = { yetiRows, routeCount: 0, workerLineCount: 0, hasFriendlyDrop: false, document: 0, viewport: 0 };
+        if (yetiRows === 1) {
+          const routeTexts = await cardRows.first().locator(".tetra-master-card-route").allTextContents();
+          const allRoutes = routeTexts.join(" ");
+          const yetiLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
+          yetiRoutes = {
+            yetiRows,
+            routeCount: routeTexts.length,
+            workerLineCount: routeTexts.filter((routeText) => /Win from Worker.*Summit Station\/Rest Stop.*Disc 2/i.test(routeText)).length,
+            hasFriendlyDrop: /32\/256.*Yeti \(Friendly\).*Disc 2-4/i.test(allRoutes),
+            ...yetiLayout,
+          };
+          if (yetiRoutes.routeCount !== 49 || yetiRoutes.workerLineCount !== 2 || !yetiRoutes.hasFriendlyDrop || yetiLayout.document > yetiLayout.viewport) failureCount += 1;
+        } else {
+          failureCount += 1;
+        }
+        console.log(JSON.stringify({ route, width, yetiRoutes }));
       }
 
       if (route === "walkthrough" && width === 1440) {

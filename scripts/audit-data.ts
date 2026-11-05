@@ -854,6 +854,28 @@ if ((carrionWormCard?.additionalOpportunities ?? []).filter((opportunity) => opp
   errors.push("The card 21–25 crosswalk must preserve repeated FAQ entries and the Cerberus/Cactuar [no cards] notes.");
 }
 for (const expected of [
+  { number: 11, name: "Yeti", firstListed: "Win from Alleyway Jack at Alexandria/Pub", count: 48 },
+  { number: 12, name: "Mimic", firstListed: "Win from Marsha at Lindblum/Main Street", count: 42 },
+  { number: 13, name: "Wyerd", firstListed: "Win from Wimpy Guy at Lindblum/Shopping Area", count: 39 },
+  { number: 14, name: "Mandragora", firstListed: "Win from Marian at Lindblum/T.D Station", count: 41 },
+  { number: 15, name: "Crawler", firstListed: "Win from Worker at Summit Station/Rest Stop", count: 43 },
+]) {
+  const card = tetraMasterCards.find((entry) => entry.number === expected.number);
+  if (card?.name !== expected.name || card.firstListedOpportunity.summary !== expected.firstListed ||
+    card.additionalOpportunities?.length !== expected.count ||
+    card.additionalOpportunities.some((opportunity) => opportunity.sourceId !== "gamefaqs-card-locations-24067")) {
+    errors.push(`Tetra Master card ${expected.number} (${expected.name}) must retain its first-listed entry and complete ${expected.count}-entry source crosswalk.`);
+  }
+}
+const yetiCard = tetraMasterCards.find((card) => card.number === 11);
+const crawlerCard = tetraMasterCards.find((card) => card.number === 15);
+if ((yetiCard?.additionalOpportunities ?? []).filter((opportunity) => opportunity.summary === "Win from Worker at Summit Station/Rest Stop").length !== 2 ||
+  !yetiCard?.additionalOpportunities?.some((opportunity) => opportunity.summary === "32/256 source-reported card drop from Yeti (Friendly)" && opportunity.availability === "Disc 2-4") ||
+  (crawlerCard?.additionalOpportunities ?? []).filter((opportunity) => opportunity.summary === "Win from Worker at Summit Station/Rest Stop").length !== 1 ||
+  !crawlerCard?.additionalOpportunities?.some((opportunity) => opportunity.summary === "32/256 source-reported card drop from Crawler" && opportunity.availability === "Disc 2")) {
+  errors.push("The card 11–15 crosswalk must preserve repeated Summit Station Worker entries and Yeti/Crawler source-reported drops.");
+}
+for (const expected of [
   { number: 16, name: "Sand Scorpion", firstListed: "Win from Man at Alexandria/Main Street", count: 57 },
   { number: 17, name: "Nymph", firstListed: "Win from Male Red Mage at Alexandria/Pub", count: 62 },
   { number: 18, name: "Sand Golem", firstListed: "Win from Noble Lady at Alexandria/Main Street", count: 56 },
