@@ -244,6 +244,69 @@ const cardSourceAliases: Record<number, Array<{ name: string; sourceId: string }
 };
 
 const additionalCardOpportunities: Record<number, NonNullable<TetraMasterCard["additionalOpportunities"]>> = {
+  51: [
+    { summary: "Win from Genome at Mage Village/Water Mill", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Beast Master Gilbert at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "32/256 source-reported card drop from Abadon (A)", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "32/256 source-reported card drop from Abadon (B)", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "32/256 source-reported card drop from Iron Man", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  52: [
+    { summary: "Win from Beast Master Gilbert at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Worker #9 at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  53: [
+    { summary: "Win from Gambler Grecchio at Treno/Card Stadium [Garde 3]", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Beast Master Gilbert at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Gilbert's Teacher at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  54: [
+    { summary: "Win from Straight Shooter Shak at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Beast Master Gilbert at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Master Phantom at Memoria/Stairs of Time", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  55: [
+    { summary: "Win from Beast Master Gilbert at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Dark Phantom at Memoria/Stairs", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "32/256 source-reported card drop from Ozma", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  56: [
+    { summary: "Win from Rare Phantom at Memoria/Time Warp", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  57: [
+    { summary: "Win from Card Boy at Lindblum/Station Area", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Patient Fanni at Treno/Card Stadium [Narciss]", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Genome at Mage Village/Inn", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Black Mage No.56 at Mage Village/Cemetery", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Magic Master Thalisa at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Strong Phantom at Memoria/Lost Memory", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "32/256 source-reported card drop from Hades", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  58: [
+    { summary: "Win from Black Mage No.189 at Mage Village/Pond", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Magic Master Thalisa at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Strong Phantom at Memoria/Lost Memory", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  59: [
+    { summary: "Win from Moody Lafrecia at Treno/Card Stadium", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Adventurer at Daguerreo/Entrance", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Booklover at Daguerreo/Entrance", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Given by the Young man at Daguerreo/2nd Floor", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Black Mage No.33 at Mage Village/Water Mill", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Black Mage No.189 at Mage Village/Pond", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Magic Master Thalisa at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Strong Phantom at Memoria/Lost Memory", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  60: [
+    { summary: "Win from Young Lady at Lindblum/Main Street", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Craftsman at Lindblum/Main Street", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Genome at Mage Village/Entrance", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Black Mage No.44 at Mage Village/Pond", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Straight Shooter Shak at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Eidolon Master Leyra at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "32/256 source-reported card drop from Garuda (Friendly)", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "32/256 source-reported card drop from Valia Pira", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+  ],
   61: [
     { summary: "Win from Scholar at Daguerreo/Right Hall", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Scholar at Daguerreo/2nd Floor", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },

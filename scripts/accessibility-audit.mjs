@@ -215,6 +215,26 @@ try {
           failureCount += 1;
         }
         console.log(JSON.stringify({ route, width, atomosRoutes }));
+
+        await cardSearch.fill("Shiva");
+        const shivaRows = await cardRows.count();
+        let shivaRoutes = { shivaRows, routeCount: 0, hasGarudaDrop: false, hasValiaPiraDrop: false, document: 0, viewport: 0 };
+        if (shivaRows === 1) {
+          const routeTexts = await cardRows.first().locator(".tetra-master-card-route").allTextContents();
+          const allRoutes = routeTexts.join(" ");
+          const shivaLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
+          shivaRoutes = {
+            shivaRows,
+            routeCount: routeTexts.length,
+            hasGarudaDrop: /Garuda \(Friendly\).*Disc 3-4/i.test(allRoutes),
+            hasValiaPiraDrop: /Valia Pira.*Disc 3/i.test(allRoutes),
+            ...shivaLayout,
+          };
+          if (shivaRoutes.routeCount !== 9 || !shivaRoutes.hasGarudaDrop || !shivaRoutes.hasValiaPiraDrop || shivaLayout.document > shivaLayout.viewport) failureCount += 1;
+        } else {
+          failureCount += 1;
+        }
+        console.log(JSON.stringify({ route, width, shivaRoutes }));
       }
 
       if (route === "walkthrough" && width === 1440) {
