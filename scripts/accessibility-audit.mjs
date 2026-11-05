@@ -115,6 +115,41 @@ try {
       }
 
       if (route === "reference" && width === 320) {
+        const enemySearch = page.getByRole("searchbox", { name: "Search enemy records" });
+        await enemySearch.fill("Zidane only");
+        const subjectSearchText = (await page.locator(".enemy-record").allTextContents()).join(" ");
+        const subjectSearch = {
+          findsBlackWaltz: /Black Waltz 1/.test(subjectSearchText),
+          findsSealion: /Sealion/.test(subjectSearchText),
+        };
+        if (!subjectSearch.findsBlackWaltz || !subjectSearch.findsSealion) failureCount += 1;
+        console.log(JSON.stringify({ route, width, subjectSearch }));
+
+        await enemySearch.fill("Sealion");
+        const sealionEntry = page.locator(".enemy-record").filter({
+          has: page.locator(".enemy-record-name strong").getByText("Sealion", { exact: true }),
+        });
+        const sealionCount = await sealionEntry.count();
+        let sealionPreparation = { sealionCount, opened: false, hasScopedRange: false, sourceLinks: 0, document: 0, viewport: 0 };
+        if (sealionCount === 1) {
+          const entry = sealionEntry.first();
+          await entry.locator("summary").click();
+          const preparation = entry.locator(".enemy-preparation-guidance");
+          const preparationText = await preparation.textContent() ?? "";
+          const preparationLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
+          sealionPreparation = {
+            sealionCount,
+            opened: await entry.evaluate((element) => element.open),
+            hasScopedRange: /Optional level range: Lv\. 4–5 for Zidane only/.test(preparationText),
+            sourceLinks: await preparation.locator("a").count(),
+            ...preparationLayout,
+          };
+          if (!sealionPreparation.opened || !sealionPreparation.hasScopedRange || sealionPreparation.sourceLinks !== 5 || preparationLayout.document > preparationLayout.viewport) failureCount += 1;
+        } else {
+          failureCount += 1;
+        }
+        console.log(JSON.stringify({ route, width, sealionPreparation }));
+
         const blueMagicIndex = page.locator(".blue-magic-index");
         await blueMagicIndex.waitFor({ state: "visible" });
         const matraSpell = blueMagicIndex.locator(".blue-magic-spell").filter({ hasText: "Matra Magic" });

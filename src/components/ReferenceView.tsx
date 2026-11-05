@@ -240,6 +240,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
         ...(enemy.preparationGuidance.suggestedLevelRange ? [
           `level ${enemy.preparationGuidance.suggestedLevelRange.min} ${enemy.preparationGuidance.suggestedLevelRange.max}`,
         ] : []),
+        enemy.preparationGuidance.suggestedLevelSubject ?? "",
       ] : []),
       ...enemy.steals.map((entry) => lootItemName(entry.itemId, entry.itemName)),
       ...enemy.drops.map((entry) => lootItemName(entry.itemId, entry.itemName)),
@@ -603,7 +604,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
                     <h3>Route and preparation</h3>
                     {enemy.preparationGuidance && <div className="enemy-preparation-guidance">
                       <h4>Optional preparation guidance</h4>
-                      <p>{enemy.preparationGuidance.suggestedLevelRange && <><strong>Optional level range:</strong> Lv. {enemy.preparationGuidance.suggestedLevelRange.min}–{enemy.preparationGuidance.suggestedLevelRange.max}. </>}{enemy.preparationGuidance.levelRationale}</p>
+                      <p>{enemy.preparationGuidance.suggestedLevelRange && <><strong>Optional level range:</strong> Lv. {enemy.preparationGuidance.suggestedLevelRange.min}–{enemy.preparationGuidance.suggestedLevelRange.max}{enemy.preparationGuidance.suggestedLevelSubject ? ` for ${enemy.preparationGuidance.suggestedLevelSubject}` : ""}. </>}{enemy.preparationGuidance.levelRationale}</p>
                       {enemy.preparationGuidance.difficultyAssessment && <p><strong>Published difficulty:</strong> {enemy.preparationGuidance.difficultyAssessment}</p>}
                       <p><strong>Grinding:</strong> {enemy.preparationGuidance.optionalGrinding}</p>
                       <p><strong>Setup:</strong> {enemy.preparationGuidance.setupAdvice}</p>

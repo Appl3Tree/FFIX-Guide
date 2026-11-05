@@ -4526,16 +4526,21 @@ const iceCavernPreparationSection = walkthroughChapters
   .find((chapter) => chapter.areaId === "disc-1.ice-cavern")
   ?.sections.find((section) => section.id === "mois-and-mognet");
 const iceCavernPreparation = iceCavernPreparationSection?.preparationGuidance;
-if (!iceCavernPreparation || iceCavernPreparation.suggestedLevelRange?.min !== 4 ||
+const iceCavernBlackWaltz = enemyRecords.find((enemy) => enemy.id === "enemy.black-waltz-1");
+const iceCavernSealion = enemyRecords.find((enemy) => enemy.id === "enemy.sealion");
+if (!iceCavernPreparation || !iceCavernBlackWaltz || !iceCavernSealion ||
+  iceCavernPreparation !== iceCavernBlackWaltz.preparationGuidance || iceCavernPreparation !== iceCavernSealion.preparationGuidance ||
+  iceCavernPreparation.suggestedLevelRange?.min !== 4 ||
   iceCavernPreparation.suggestedLevelRange?.max !== 5 || iceCavernPreparation.suggestedLevelSubject !== "Zidane only" ||
   !iceCavernPreparation.levelRationale.includes("not a minimum") ||
   !iceCavernPreparation.levelRationale.includes("lower levels can still win") ||
-  !iceCavernPreparation.optionalGrinding.includes("No reviewed source establishes a required level") ||
+  !iceCavernPreparation.optionalGrinding.includes("No reviewed completion route requires extra battles") ||
   !iceCavernPreparation.setupAdvice.includes("half a Trance gauge") ||
   !iceCavernPreparation.setupAdvice.includes("Black Waltz 1 first") ||
-  !["gamefaqs-ice-cavern-71891", "gamefaqs-ice-cavern-79143", "kamigame-ice-cavern-boss"].every((sourceId) =>
-    iceCavernPreparation.sourceIds.includes(sourceId) && iceCavernPreparationSection?.sourceIds.includes(sourceId))) {
-  errors.push("Ice Cavern preparation must scope the optional level range to Zidane and separate the PS1 Excalibur II route from standard advice.");
+  !["gamefaqs-ice-cavern-71891", "jegged-ice-cavern", "rpgclassics-ice-cavern", "gamefaqs-ice-cavern-79143", "kamigame-ice-cavern-boss"].every((sourceId) =>
+    iceCavernPreparation.sourceIds.includes(sourceId) && iceCavernPreparationSection?.sourceIds.includes(sourceId) &&
+    iceCavernBlackWaltz.sourceIds.includes(sourceId) && iceCavernSealion.sourceIds.includes(sourceId))) {
+  errors.push("Ice Cavern preparation must be shared by both solo-boss profiles and the Mois checkpoint, scope the optional level range to Zidane, and separate the PS1 Excalibur II route from standard advice.");
 }
 
 const alexandriaMistodonSection = walkthroughChapters
@@ -6013,11 +6018,14 @@ if (!iceCavernBossEncounter || iceCavernBossEncounter.kind !== "boss" ||
 const sealionEnemy = enemyRecords.find((enemy) => enemy.id === "enemy.sealion");
 const sealionPreparation = sealionEnemy?.preparationGuidance;
 const sealionLevelRange = sealionPreparation?.suggestedLevelRange;
+const blackWaltzOneEnemy = enemyRecords.find((enemy) => enemy.id === "enemy.black-waltz-1");
 const iceMoisAndMognetSection = walkthroughChapters
   .find((chapter) => chapter.areaId === "disc-1.ice-cavern")
   ?.sections.find((section) => section.id === "mois-and-mognet");
 const iceCavernRoutePreparation = iceMoisAndMognetSection?.preparationGuidance;
-if (!sealionPreparation || !sealionLevelRange || sealionLevelRange.min !== 4 || sealionLevelRange.max !== 5 ||
+if (!sealionPreparation || !blackWaltzOneEnemy || sealionPreparation !== blackWaltzOneEnemy.preparationGuidance ||
+  sealionPreparation !== iceCavernRoutePreparation || !sealionLevelRange || sealionLevelRange.min !== 4 || sealionLevelRange.max !== 5 ||
+  sealionPreparation.suggestedLevelSubject !== "Zidane only" ||
   !sealionPreparation.levelRationale.includes("do not establish a universal minimum") ||
   !sealionPreparation.sourceIds.includes("gamefaqs-ice-cavern-79143") ||
   !sealionPreparation.sourceIds.includes("kamigame-ice-cavern-boss") ||

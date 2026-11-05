@@ -99,6 +99,17 @@ export const prisonCageSequencePreparationGuidance: ChapterPreparationGuidance =
   sourceIds: ["gamefaqs-evil-forest-71891", "jegged-evil-forest"],
 };
 
+export const iceCavernBossPreparationGuidance: ChapterPreparationGuidance = {
+  suggestedLevelRange: { min: 4, max: 5 },
+  suggestedLevelSubject: "Zidane only",
+  levelRationale: "The Lv. 4–5 range is optional comfort guidance for Zidane in this solo fight, not a minimum or a shared-party target. Kamigame recommends Lv. 5 or higher; GameFAQs' original PlayStation Excalibur II route suggests Lv. 4 Zidane and Lv. 3 support characters, while saying lower levels can still win. These route and build contexts do not establish a universal minimum or a required level for inactive party members.",
+  difficultyAssessment: "Zidane fights alone against both bosses. Black Waltz 1 can heal or resummon Sealion if left alive; Sealion's changing orb signals stronger attacks. The exact spell timing within its phases differs between route sources.",
+  optionalGrinding: "No reviewed completion route requires extra battles before the waterfall. In the standard route, any extra encounter is optional. The PlayStation Excalibur II route allows two or three quick Ice Cavern encounters, says this is not a grinding challenge, and has its own timer and EXP plan; follow that plan if selected.",
+  setupAdvice: "Save with Mois, use a Tent if needed, restore Zidane, equip his best available weapon and armor, and bring Potions. Kamigame's optional strategy starts with at least half a Trance gauge and heals before HP falls below 100. Before ending this one-time fight, steal Black Waltz 1's Remedy and Silk Shirt, then Sealion's Ether and Mythril Dagger; prioritize the dagger if Zidane still needs Bandit. Defeat Black Waltz 1 first because it can heal or resummon Sealion, then finish Sealion with Fire or Slow. Keep Zidane healed and use Tidal Flame after the important steals if Trance activates. A Silk Shirt can reduce Sealion's Wing damage but makes Zidane weak to Black Waltz 1's Fire.",
+  confidence: "partial",
+  sourceIds: ["gamefaqs-ice-cavern-71891", "jegged-ice-cavern", "rpgclassics-ice-cavern", "gamefaqs-ice-cavern-79143", "kamigame-ice-cavern-boss"],
+};
+
 export const plantBrainPreparationGuidance: ChapterPreparationGuidance = {
   suggestedLevelRange: { min: 3, max: 5 },
   levelRationale: "Optional comfort range summarized from secondary recommendations: VGKAMI suggests level 3, Jegged lists level 3–4, and a PlayStation no-equipment challenge guide suggests level 4–5. These are route recommendations, not a tested minimum or requirement; the 4–5 suggestion is specific to that challenge route.",

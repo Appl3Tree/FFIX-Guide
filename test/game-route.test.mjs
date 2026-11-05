@@ -108,6 +108,32 @@ test("Gizamaluke's checkpoint separates standard preparation from challenge and 
   assert.ok(section.steps.some((step) => step.id === "journey-gizamaluke-preparation"));
 });
 
+test("Ice Cavern preparation is shared with both solo-boss profiles and scopes the level range to Zidane", () => {
+  const blackWaltz = enemyRecords.find((entry) => entry.id === "enemy.black-waltz-1");
+  const sealion = enemyRecords.find((entry) => entry.id === "enemy.sealion");
+  const section = walkthroughChapters
+    .find((chapter) => chapter.areaId === "disc-1.ice-cavern")
+    ?.sections.find((entry) => entry.id === "mois-and-mognet");
+  const guidance = section?.preparationGuidance;
+
+  assert.ok(blackWaltz);
+  assert.ok(sealion);
+  assert.ok(guidance);
+  assert.equal(blackWaltz.preparationGuidance, guidance);
+  assert.equal(sealion.preparationGuidance, guidance);
+  assert.deepEqual(guidance.suggestedLevelRange, { min: 4, max: 5 });
+  assert.equal(guidance.suggestedLevelSubject, "Zidane only");
+  assert.match(guidance.levelRationale, /not a minimum or a shared-party target/);
+  assert.match(guidance.levelRationale, /lower levels can still win/);
+  assert.match(guidance.optionalGrinding, /two or three quick Ice Cavern encounters.*not a grinding challenge/);
+  assert.match(guidance.setupAdvice, /half a Trance gauge/);
+  assert.match(guidance.setupAdvice, /Mythril Dagger.*prioritize the dagger/);
+  assert.match(guidance.setupAdvice, /Defeat Black Waltz 1 first/);
+  assert.match(guidance.setupAdvice, /Silk Shirt.*weak to Black Waltz 1's Fire/);
+  assert.ok(guidance.sourceIds.every((sourceId) =>
+    blackWaltz.sourceIds.includes(sourceId) && sealion.sourceIds.includes(sourceId) && section.sourceIds.includes(sourceId)));
+});
+
 test("Plant Brain's checkpoint keeps optional leveling and its forced party handoff explicit", () => {
   const enemy = enemyRecords.find((entry) => entry.id === "enemy.plant-brain");
   const section = walkthroughChapters

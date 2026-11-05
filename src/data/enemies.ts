@@ -3,7 +3,7 @@ import {
   disc3MistContinentFormationSpecs,
   disc4MistContinentFormationSpecs,
 } from "./mist-continent-formations.ts";
-import { antlionPreparationGuidance, battleIifaTreePreparationGuidance, blackWaltz2PreparationGuidance, burmeciaBeatrixPreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, crashSiteBakuPreparationGuidance, deathguisePreparationGuidance, gizamalukePreparationGuidance, hadesPreparationGuidance, krakenMemoriaPreparationGuidance, lichMemoriaPreparationGuidance, malirisMemoriaPreparationGuidance, maskedManPreparationGuidance, necronPreparationGuidance, plantBrainPreparationGuidance, prisonCageSequencePreparationGuidance, qualePreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance, tantarianPreparationGuidance, tiamatMemoriaPreparationGuidance, tranceKujaPreparationGuidance } from "./preparationGuidance.ts";
+import { antlionPreparationGuidance, battleIifaTreePreparationGuidance, blackWaltz2PreparationGuidance, burmeciaBeatrixPreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, crashSiteBakuPreparationGuidance, deathguisePreparationGuidance, gizamalukePreparationGuidance, hadesPreparationGuidance, iceCavernBossPreparationGuidance, krakenMemoriaPreparationGuidance, lichMemoriaPreparationGuidance, malirisMemoriaPreparationGuidance, maskedManPreparationGuidance, necronPreparationGuidance, plantBrainPreparationGuidance, prisonCageSequencePreparationGuidance, qualePreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance, tantarianPreparationGuidance, tiamatMemoriaPreparationGuidance, tranceKujaPreparationGuidance } from "./preparationGuidance.ts";
 
 export type EnemyStatField = "level" | "HP" | "MP" | "EXP" | "AP" | "Gil";
 export type EnemyTableSlot = "always" | "common" | "uncommon" | "semi-rare" | "rare";
@@ -50,6 +50,7 @@ export type EnemyStrategy = {
 
 export type EnemyPreparationGuidance = {
   suggestedLevelRange?: { min: number; max: number };
+  suggestedLevelSubject?: string;
   levelRationale: string;
   difficultyAssessment?: string;
   optionalGrinding: string;
@@ -5715,13 +5716,7 @@ const iceCavernEnemyRecords: EnemyRecord[] = [
       { title: "Finish Waltz before Sealion", detail: "Black Waltz 1 supports and can resummon Sealion. Steal the selected items first, then defeat Waltz before attacking Sealion.", sourceIds: ["gamefaqs-ice-cavern-71891", "jegged-ice-cavern", "rpgclassics-ice-cavern"] },
       { title: "Keep Zidane healed during the solo fight", detail: "Only Zidane enters the waterfall battle. Heal before pushing Sealion into its later orb phases, which add stronger ice and water attacks.", sourceIds: ["gamefaqs-ice-cavern-71891", "jegged-ice-cavern"] },
     ],
-    preparationGuidance: {
-      levelRationale: "Black Waltz 1's Level 2 is its enemy stat, not a recommended level for Zidane. The Japanese boss guide suggests Zidane at Lv. 5 or higher, while other route contexts focus on Trance, equipment, and healing instead; no universal party-level target is inferred.",
-      optionalGrinding: "The reviewed completion routes do not require extra battles before the waterfall. Any additional encounters are optional; a near-ready Trance can help, but no grind target is established. The Excalibur II route has a different timing goal and should not be treated as a normal-play level prescription.",
-      setupAdvice: "Before triggering the fight, restore Zidane at Mois's save point, equip his strongest available weapon and armor, and keep Potions ready. If collecting the one-time steals, try Black Waltz 1's Remedy and Silk Shirt, then Sealion's Ether and Mythril Dagger; prioritize the dagger if Zidane still needs Bandit. Do not attack Sealion while Waltz is alive: it can heal Sealion and may summon another if Sealion falls first. Keep Zidane above danger range, defeat Waltz, then finish Sealion; use Tidal Flame if Trance activates after the desired steals.",
-      confidence: "partial",
-      sourceIds: iceCavernPreparationSources,
-    },
+    preparationGuidance: iceCavernBossPreparationGuidance,
     routeObjectiveIds: [iceCavernStealsObjectiveId, iceCavernDropsObjectiveId],
     notes: ["The regular battle guides agree on level 2 and 229 HP. The checked sources identify this as a solo Zidane fight; the original PlayStation data has not been compared against remastered releases."],
   }, iceCavernChapterId, iceCavernPreparationSources, [iceCavernStealsMissableId], [iceCavernStealsCutoffId]),
@@ -5763,14 +5758,7 @@ const iceCavernEnemyRecords: EnemyRecord[] = [
       { title: "Steal the Mythril Dagger early", detail: "The uncommon steal is an important Zidane weapon and teaches Bandit. The steal can be missed when the one-time boss battle ends; the dagger has later purchase paths.", sourceIds: ["gamefaqs-ice-cavern-71891", "jegged-ice-cavern", "rpgclassics-ice-cavern"] },
       { title: "Delay damage until ready to finish the boss", detail: "Sealion changes orb phases as it takes damage. Keep Zidane healed and use Tidal Flame after Trance if available; the guides agree that the late red phase adds Tsunami.", sourceIds: ["gamefaqs-ice-cavern-71891", "jegged-ice-cavern", "rpgclassics-ice-cavern"] },
     ],
-    preparationGuidance: {
-      suggestedLevelRange: { min: 4, max: 5 },
-      levelRationale: "This optional comfort range is for Zidane in the combined Ice Cavern boss encounter. A Japanese boss guide recommends Zidane at Lv. 5 or higher; the original PlayStation Excalibur II route recommends Lv. 4 Zidane and Lv. 3 supporting characters before the fight, while noting that lower levels can still win. These route and build contexts do not establish a universal minimum or a required level for inactive party members.",
-      optionalGrinding: "The PlayStation Excalibur II route allows only two or three quick Ice Cavern encounters before the boss and says this is not a grinding challenge. Follow its timer and EXP plan if selected. In a standard run, extra encounters are optional; the references do not show that grinding is required.",
-      setupAdvice: "Restore Zidane at Mois's save point, equip his strongest available weapon and armor, and bring Potions for the solo phase. The Japanese boss guide recommends entering with at least half the Trance gauge and healing before HP falls below 100; defeat Black Waltz 1 first, then use Tidal Flame if Trance is ready. The PlayStation route notes that Silk Shirt helps slightly against Sealion's Wing but makes Zidane weak to Black Waltz 1's Fire.",
-      confidence: "partial",
-      sourceIds: ["gamefaqs-ice-cavern-71891", "jegged-ice-cavern", "gamefaqs-ice-cavern-79143", "kamigame-ice-cavern-boss"],
-    },
+    preparationGuidance: iceCavernBossPreparationGuidance,
     routeObjectiveIds: [iceCavernStealsObjectiveId, iceCavernDropsObjectiveId],
     notes: ["Orb-color behavior differs between the two walkthroughs: GameFAQs lists Blizzard and then Blizzara across phases, while Jegged gives regular attacks in blue and Blizzard in yellow. The exact spell timing is left source-specific."],
   }, iceCavernChapterId, iceCavernSealionSources, [iceCavernStealsMissableId], [iceCavernStealsCutoffId]),
