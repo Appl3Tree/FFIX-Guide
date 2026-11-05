@@ -28,6 +28,42 @@ export const krakenMemoriaPreparationGuidance: ChapterPreparationGuidance = {
   sourceIds: ["gamefaqs-memoria-71891", "jegged-memoria-nova-dragon", "gamerguides-memoria-kraken"],
 };
 
+export const malirisMemoriaPreparationGuidance: ChapterPreparationGuidance = {
+  levelRationale: "Level 72 is Maliris's enemy stat, not a party-level target. GameFAQs reports 56,497 HP and Jegged reports 59,497 HP; both values remain disputed.",
+  difficultyAssessment: "Fire attacks and Mustard Bomb's lethal Heat status demand prevention, and Raining Swords hits the party as Maliris is defeated.",
+  optionalGrinding: "No reviewed route sets a Maliris party-level target or recommends extra grinding. Prepare from the preceding Memoria rooms and restore HP at the available save point.",
+  setupAdvice: "Equip Fire resistance or absorption and Body Temp. Keep HP high before the final hit because Raining Swords follows the defeat. Zidane can attempt Genji Armor, Ultima Sword, and Masamune while Soul Blade with Ultima Weapon inflicts Sleep. Use Ice to exploit Maliris's weakness; Fire is absorbed.",
+  confidence: "partial",
+  sourceIds: ["gamefaqs-memoria-71891", "jegged-memoria-nova-dragon"],
+};
+
+export const tiamatMemoriaPreparationGuidance: ChapterPreparationGuidance = {
+  levelRationale: "Level 72 is Tiamat's enemy stat, not a party-level target. GameFAQs reports 56,497 HP and Jegged reports 59,494 HP; both values remain disputed.",
+  difficultyAssessment: "Tiamat can Float the party and remove a floating character with Snort if that character is attacked; Fire and Wind attacks add equipment and status pressure.",
+  optionalGrinding: "No reviewed route sets a Tiamat party-level target or recommends extra grinding. Finish party setup before climbing from the nearby save point into this one-time guardian fight.",
+  setupAdvice: "Equip Wind and Fire protection, Body Temp for Heat, and Loudmouth if available. Zidane can use Master Thief and steal Blood Sword, Feather Boots, and Grand Helm while the guardian is asleep. Use Sleep or Slow, and do not attack a floating character; wait for Float to end or use Dispel before attacking. Use Ice and avoid Wind because Tiamat absorbs it.",
+  confidence: "partial",
+  sourceIds: ["gamefaqs-memoria-71891", "jegged-memoria-nova-dragon"],
+};
+
+export const lichMemoriaPreparationGuidance: ChapterPreparationGuidance = {
+  levelRationale: "Level 71 and 58,554 HP are cross-checked Lich enemy stats; Level 71 is not a party-level target.",
+  difficultyAssessment: "LV5 Death threatens characters whose levels are divisible by five, while Death, Doom, Stop, Venom, and Earth attacks add status and survival risks.",
+  optionalGrinding: "No reviewed route sets a Lich party-level target or recommends extra grinding. Check current levels and equip the available protections before entering the Gate to Space.",
+  setupAdvice: "Avoid bringing a character at a level divisible by five if possible, and equip Locomotion, Antibody, Devil Killer, and Float or Earth protection. Bring Zidane for Genji Gloves, Siren's Flute, and Black Robe. Use Slow and Fire, Wind, or Holy damage; do not cast Doomsday because Lich absorbs Earth and resists Shadow.",
+  confidence: "partial",
+  sourceIds: ["gamefaqs-memoria-71891", "jegged-memoria-nova-dragon"],
+};
+
+export const deathguisePreparationGuidance: ChapterPreparationGuidance = {
+  levelRationale: "Level 74 and 55,535 HP are cross-checked Deathguise enemy stats; Level 74 is not a party-level target.",
+  difficultyAssessment: "Deathguise opens with heavy party-wide Meteor, alternates physical and magical attacks by form, and can use LV5 Death on characters whose levels are multiples of five.",
+  optionalGrinding: "No reviewed route sets a Deathguise party-level target or recommends extra grinding. Check current levels and complete setup at the Crystal World save point before entering the one-way portal.",
+  setupAdvice: "Equip Wind protection and keep HP high after the opening Meteor. Avoid characters at levels divisible by five if practical, or protect against LV5 Death. Bring Zidane for Elixir, Black Belt, and Duel Claws; Sleep and Slow can control the fight. Ice or Wind exploits the weakness, and Devil Killer, Auto-Haste, Auto-Regen, and Auto-Life are optional ability choices.",
+  confidence: "partial",
+  sourceIds: ["gamefaqs-memoria-71891", "jegged-crystal-world", "rpgclassics-memoria"],
+};
+
 export const antlionPreparationGuidance: ChapterPreparationGuidance = {
   levelRationale: "Level 16 is an enemy stat for Antlion, not a party-level target. The reviewed standard-route and boss guides do not recommend a normal-party level range, so no numeric target is given.",
   difficultyAssessment: "GameFAQs' PlayStation boss guide labels Antlion Tough. This is a subjective single-source rating, not a gameplay-verified difficulty assessment or party-level recommendation.",

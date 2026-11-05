@@ -1,5 +1,5 @@
 import type { WalkthroughChapter } from "./guide";
-import { antlionPreparationGuidance, battleIifaTreePreparationGuidance, blackWaltz2PreparationGuidance, burmeciaBeatrixPreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, crashSiteBakuPreparationGuidance, gizamalukePreparationGuidance, hadesPreparationGuidance, krakenMemoriaPreparationGuidance, maskedManPreparationGuidance, necronPreparationGuidance, qualePreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance, tantarianPreparationGuidance, tranceKujaPreparationGuidance } from "./preparationGuidance.ts";
+import { antlionPreparationGuidance, battleIifaTreePreparationGuidance, blackWaltz2PreparationGuidance, burmeciaBeatrixPreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, crashSiteBakuPreparationGuidance, deathguisePreparationGuidance, gizamalukePreparationGuidance, hadesPreparationGuidance, krakenMemoriaPreparationGuidance, lichMemoriaPreparationGuidance, malirisMemoriaPreparationGuidance, maskedManPreparationGuidance, necronPreparationGuidance, qualePreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance, tantarianPreparationGuidance, tiamatMemoriaPreparationGuidance, tranceKujaPreparationGuidance } from "./preparationGuidance.ts";
 import {
   chocoboBeachLocations,
   chocoboBeachObjectiveId,
@@ -6987,7 +6987,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "memoria-maliris",
         title: "Outer Path — Maliris",
         summary: "Bring Zidane for the boss steal table. Fire protection and Body Temp reduce the risk from Maliris's fire and Heat attacks.",
-        sourceIds: ["gamefaqs-memoria-71891", "rpgclassics-memoria", "gamefaqs-items-71891", "gamefaqs-perfect-game-41181", "gamefaqs-shops-71891", "gamefaqs-chocobo-hot-cold-71891", "jegged-synthesis", "rpgclassics-armor"],
+        sourceIds: ["gamefaqs-memoria-71891", "jegged-memoria-nova-dragon", "rpgclassics-memoria", "gamefaqs-items-71891", "gamefaqs-perfect-game-41181", "gamefaqs-shops-71891", "gamefaqs-chocobo-hot-cold-71891", "jegged-synthesis", "rpgclassics-armor"],
+        preparationGuidance: malirisMemoriaPreparationGuidance,
         steps: [
           {
             id: "memoria-maliris-steals",
@@ -7006,9 +7007,9 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         ],
       },
       {
-        id: "memoria-past-and-tiamat",
-        title: "The Past, Recollection, and Time Interval — Tiamat",
-        summary: "Collect Angel Flute and Rune Claws, challenge the Defense Phantom, and log checkpoints 4–8 as they appear.",
+        id: "memoria-past-and-recollection",
+        title: "The Past and Recollection",
+        summary: "Collect Angel Flute, challenge the Defense Phantom, and log checkpoints 4–6 as they appear.",
         sourceIds: ["gamefaqs-memoria-71891", "rpgclassics-memoria", "jegged-memoria-nova-dragon", "gamefaqs-items-71891", "gamefaqs-item-ability-10332", "gamefaqs-equipment-33383"],
         steps: [
           {
@@ -7039,6 +7040,15 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             detail: "Rune Claws are Amarant's ultimate weapon and award The Ultimate Claws on supported releases. The eye scene is checkpoint 7; collect the weapon before climbing toward Tiamat.",
             objectiveIds: ["disc-4.memoria.rune-claws", "disc-4.memoria.nero-checkpoint-07"],
           },
+        ],
+      },
+      {
+        id: "memoria-time-interval-and-tiamat",
+        title: "Time Interval — Tiamat",
+        summary: "After collecting Rune Claws, prepare for Tiamat and its one-time steal table.",
+        sourceIds: ["gamefaqs-memoria-71891", "jegged-memoria-nova-dragon", "rpgclassics-bestiary-t-z", "gamefaqs-items-71891", "gamefaqs-item-ability-10332", "gamefaqs-equipment-33383"],
+        preparationGuidance: tiamatMemoriaPreparationGuidance,
+        steps: [
           {
             id: "memoria-tiamat-steals",
             kind: "combat",
@@ -7116,10 +7126,10 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         ],
       },
       {
-        id: "memoria-time-warp-and-lich",
-        title: "Time Warp and Gate to Space — Lich and Excalibur II",
-        summary: "Use the hidden save point, collect Mace of Zeus, and take the brief Nero Family checkpoint before the Lich trigger.",
-        sourceIds: ["gamefaqs-memoria-71891", "rpgclassics-memoria", "gamefaqs-nero-brothers-71891", "gamefaqs-perfect-game-41181", "gamefaqs-memoria-79143", "gamefaqs-achievements-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-chocobo-hot-cold-71891", "rpgclassics-synthesis"],
+        id: "memoria-time-warp",
+        title: "Time Warp — Mace of Zeus and the Dark Phantom",
+        summary: "Use the hidden save point, collect Mace of Zeus, and challenge the Dark Phantom before continuing to Gate to Space.",
+        sourceIds: ["gamefaqs-memoria-71891", "jegged-memoria-nova-dragon", "rpgclassics-memoria", "gamefaqs-nero-brothers-71891", "gamefaqs-perfect-game-41181", "gamefaqs-memoria-79143", "gamefaqs-achievements-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-chocobo-hot-cold-71891", "rpgclassics-synthesis"],
         steps: [
           {
             id: "memoria-time-warp-checkpoint-13",
@@ -7135,6 +7145,15 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             detail: "Mace of Zeus is Vivi's ultimate weapon, teaches Doomsday, and awards The Ultimate Mace on supported releases. Dark Phantom plays Dark Matter and Ozma cards. The fifth Phantom is hidden here.",
             objectiveIds: ["disc-4.memoria.mace-of-zeus", "disc-4.memoria.phantom-players"],
           },
+        ],
+      },
+      {
+        id: "memoria-gate-to-space-and-lich",
+        title: "Gate to Space — Lich and Excalibur II",
+        summary: "Register checkpoint 14 if needed, prepare for Lich, and collect Excalibur II if the save timer is below twelve hours.",
+        sourceIds: ["gamefaqs-memoria-71891", "jegged-memoria-nova-dragon", "rpgclassics-memoria", "gamefaqs-nero-brothers-71891", "gamefaqs-perfect-game-41181", "gamefaqs-memoria-79143", "gamefaqs-achievements-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-chocobo-hot-cold-71891", "rpgclassics-synthesis"],
+        preparationGuidance: lichMemoriaPreparationGuidance,
+        steps: [
           {
             id: "memoria-nero-checkpoint-14",
             kind: "cutoff",
@@ -7162,7 +7181,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "memoria-crystal-world-and-deathguise",
         title: "Crystal World — Deathguise and the final Memoria checkpoint",
         summary: "The returning guardian enemies offer Quina Blue Magic and repeatable AP. Save and prepare the final party before entering the Deathguise portal.",
-        sourceIds: ["gamefaqs-memoria-71891", "rpgclassics-memoria", "elitegrindlab-memoria", "gamefaqs-final-preparations-71891", "gamefaqs-nero-brothers-71891", "gamefaqs-enemy-list-71891", "gamefaqs-item-locations-54996", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-master-synthesist-71891", "gamefaqs-the-final-battle-71891", "gamefaqs-final-battle-79143", "opatil-steal-list", "rpgclassics-synthesis", "rpgclassics-addons", "ffwiki-tiger-fangs", "jinsoku-limited-items", "cavesofnarshe-ff9-disc-4-map", "cour89-daguerreo-shops", "cavesofnarshe-peridot", "neoseeker-item-locations-182566", "kamigame-tiger-fangs", "jegged-fist-weapons", "gamefaqs-daguerreo-71891", "skasch-perfect-save-guide", "rapla-ff9-shops-disc3-4"],
+        sourceIds: ["gamefaqs-memoria-71891", "jegged-crystal-world", "rpgclassics-memoria", "elitegrindlab-memoria", "gamefaqs-final-preparations-71891", "gamefaqs-nero-brothers-71891", "gamefaqs-enemy-list-71891", "gamefaqs-item-locations-54996", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-master-synthesist-71891", "gamefaqs-the-final-battle-71891", "gamefaqs-final-battle-79143", "opatil-steal-list", "rpgclassics-synthesis", "rpgclassics-addons", "ffwiki-tiger-fangs", "jinsoku-limited-items", "cavesofnarshe-ff9-disc-4-map", "cour89-daguerreo-shops", "cavesofnarshe-peridot", "neoseeker-item-locations-182566", "kamigame-tiger-fangs", "jegged-fist-weapons", "gamefaqs-daguerreo-71891", "skasch-perfect-save-guide", "rapla-ff9-shops-disc3-4"],
+        preparationGuidance: deathguisePreparationGuidance,
         steps: [
           {
             id: "memoria-crystal-world-checkpoint-17",

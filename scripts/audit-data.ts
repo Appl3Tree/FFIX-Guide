@@ -16729,12 +16729,12 @@ for (const value of [54941, 54940]) {
   }
 }
 const remainingBossPreparationExpectations = [
-  { enemyId: "enemy.maliris", encounterId: "encounter.memoria.maliris", level: 72, stepId: "memoria-maliris-steals", setup: "Fire resistance or absorption and Body Temp", sources: ["gamefaqs-memoria-71891", "jegged-memoria-nova-dragon"] },
-  { enemyId: "enemy.tiamat-memoria", encounterId: "encounter.memoria.tiamat", level: 72, stepId: "memoria-tiamat-steals", setup: "do not attack a floating character", sources: ["gamefaqs-memoria-71891", "jegged-memoria-nova-dragon"] },
+  { enemyId: "enemy.maliris", encounterId: "encounter.memoria.maliris", level: 72, stepId: "memoria-maliris-steals", sectionId: "memoria-maliris", setup: "Fire resistance or absorption and Body Temp", sources: ["gamefaqs-memoria-71891", "jegged-memoria-nova-dragon"] },
+  { enemyId: "enemy.tiamat-memoria", encounterId: "encounter.memoria.tiamat", level: 72, stepId: "memoria-tiamat-steals", sectionId: "memoria-time-interval-and-tiamat", setup: "do not attack a floating character", sources: ["gamefaqs-memoria-71891", "jegged-memoria-nova-dragon"] },
   { enemyId: "enemy.hades", encounterId: "encounter.memoria.hades", level: 92, stepId: "memoria-hades", sectionId: "memoria-ruins-and-hades", setup: "nullifies or absorbs Shadow", sources: ["gamefaqs-master-synthesist-71891"] },
   { enemyId: "enemy.kraken-memoria", encounterId: "encounter.memoria.kraken", level: 72, stepId: "memoria-kraken-steals", sectionId: "memoria-kraken", setup: "Avoid Lightning that strikes the body and both tentacles", sources: ["gamefaqs-memoria-71891", "jegged-memoria-nova-dragon", "gamerguides-memoria-kraken"] },
-  { enemyId: "enemy.lich-memoria", encounterId: "encounter.memoria.lich", level: 71, stepId: "memoria-lich-steals", setup: "Locomotion, Antibody, Devil Killer", sources: ["gamefaqs-memoria-71891", "jegged-memoria-nova-dragon"] },
-  { enemyId: "enemy.deathguise", encounterId: "encounter.memoria.deathguise", level: 74, stepId: "memoria-deathguise-preparation", setup: "Wind protection and keep HP high after the opening Meteor", sources: ["gamefaqs-memoria-71891", "jegged-crystal-world"] },
+  { enemyId: "enemy.lich-memoria", encounterId: "encounter.memoria.lich", level: 71, stepId: "memoria-lich-steals", sectionId: "memoria-gate-to-space-and-lich", setup: "Locomotion, Antibody, Devil Killer", sources: ["gamefaqs-memoria-71891", "jegged-memoria-nova-dragon"] },
+  { enemyId: "enemy.deathguise", encounterId: "encounter.memoria.deathguise", level: 74, stepId: "memoria-deathguise-preparation", sectionId: "memoria-crystal-world-and-deathguise", setup: "Wind protection and keep HP high after the opening Meteor", sources: ["gamefaqs-memoria-71891", "jegged-crystal-world"] },
   { enemyId: "enemy.trance-kuja", encounterId: "encounter.final-battle.trance-kuja", level: 76, stepId: "final-battle-final-save", setup: "remove Auto-Reflect to avoid provoking Flare Star", sources: ["gamefaqs-the-final-battle-71891", "jegged-kuja-necron-final-showdown", "rpgclassics-memoria"] },
   { enemyId: "enemy.necron", encounterId: "encounter.final-battle.necron", level: 69, stepId: "final-battle-necron-loadout", setup: "Magic Tag cures Zombie", sources: ["gamefaqs-the-final-battle-71891", "jegged-kuja-necron-final-showdown", "rpgclassics-memoria"] },
 ];

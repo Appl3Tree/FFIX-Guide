@@ -3,7 +3,7 @@ import {
   disc3MistContinentFormationSpecs,
   disc4MistContinentFormationSpecs,
 } from "./mist-continent-formations.ts";
-import { antlionPreparationGuidance, battleIifaTreePreparationGuidance, blackWaltz2PreparationGuidance, burmeciaBeatrixPreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, crashSiteBakuPreparationGuidance, gizamalukePreparationGuidance, hadesPreparationGuidance, krakenMemoriaPreparationGuidance, maskedManPreparationGuidance, necronPreparationGuidance, qualePreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance, tantarianPreparationGuidance, tranceKujaPreparationGuidance } from "./preparationGuidance.ts";
+import { antlionPreparationGuidance, battleIifaTreePreparationGuidance, blackWaltz2PreparationGuidance, burmeciaBeatrixPreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, crashSiteBakuPreparationGuidance, deathguisePreparationGuidance, gizamalukePreparationGuidance, hadesPreparationGuidance, krakenMemoriaPreparationGuidance, lichMemoriaPreparationGuidance, malirisMemoriaPreparationGuidance, maskedManPreparationGuidance, necronPreparationGuidance, qualePreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance, tantarianPreparationGuidance, tiamatMemoriaPreparationGuidance, tranceKujaPreparationGuidance } from "./preparationGuidance.ts";
 
 export type EnemyStatField = "level" | "HP" | "MP" | "EXP" | "AP" | "Gil";
 export type EnemyTableSlot = "always" | "common" | "uncommon" | "semi-rare" | "rare";
@@ -4939,14 +4939,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
       { title: "Protect against Fire and Heat", detail: "Use Fire-resistant or absorbing equipment and Body Temp. Keep the party's HP high before finishing the fight because Raining Swords follows the defeat.", sourceIds: memoriaEnemySources },
       { title: "Sleep while Zidane steals", detail: "Ultima Weapon's Soul Blade can inflict Sleep. Attempt the three equipment steals before using Ice attacks to finish Maliris.", sourceIds: memoriaEnemySources },
     ],
-    preparationGuidance: {
-      levelRationale: "Level 72 is Maliris's enemy stat, not a party-level target. GameFAQs reports 56,497 HP and Jegged reports 59,497 HP; both values remain disputed.",
-      difficultyAssessment: "Fire attacks and Mustard Bomb's lethal Heat status demand prevention, and Raining Swords hits the party as Maliris is defeated.",
-      optionalGrinding: "No reviewed route sets a Maliris party-level target or recommends extra grinding. Prepare from the preceding Memoria rooms and restore HP at the available save point.",
-      setupAdvice: "Equip Fire resistance or absorption and Body Temp. Keep HP high before the final hit because Raining Swords follows the defeat. Zidane can attempt Genji Armor, Ultima Sword, and Masamune while Soul Blade with Ultima Weapon inflicts Sleep. Use Ice to exploit Maliris's weakness; Fire is absorbed.",
-      confidence: "partial",
-      sourceIds: memoriaEnemySources,
-    },
+    preparationGuidance: malirisMemoriaPreparationGuidance,
     routeObjectiveIds: ["disc-4.memoria.maliris-steals"],
     notes: [
       "HP claims conflict: GameFAQs lists 56,497 while Jegged lists 59,497. Both are retained pending direct game verification.",
@@ -4992,14 +4985,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
       { title: "Sleep the guardian during the steal attempt", detail: "Sleep can suppress Tiamat while Zidane works through the one-fight steal table. Keep Body Temp equipped for Jet Fire's Heat effect.", sourceIds: memoriaEnemySources },
       { title: "Avoid the Snort counter", detail: "Do not attack Tiamat while a party member is floating. Wait for Float to expire or use Dispel before attacking; prepare Wind and Fire protection.", sourceIds: memoriaEnemySources },
     ],
-    preparationGuidance: {
-      levelRationale: "Level 72 is Tiamat's enemy stat, not a party-level target. GameFAQs reports 56,497 HP and Jegged reports 59,494 HP; both values remain disputed.",
-      difficultyAssessment: "Tiamat can Float the party and remove a floating character with Snort if that character is attacked; Fire and Wind attacks add equipment and status pressure.",
-      optionalGrinding: "No reviewed route sets a Tiamat party-level target or recommends extra grinding. Finish party setup before climbing from the nearby save point into this one-time guardian fight.",
-      setupAdvice: "Equip Wind and Fire protection, Body Temp for Heat, and Loudmouth if available. Zidane can use Master Thief and steal Blood Sword, Feather Boots, and Grand Helm while the guardian is asleep. Use Sleep or Slow, and do not attack a floating character; wait for Float to end or use Dispel before attacking. Use Ice and avoid Wind because Tiamat absorbs it.",
-      confidence: "partial",
-      sourceIds: memoriaEnemySources,
-    },
+    preparationGuidance: tiamatMemoriaPreparationGuidance,
     routeObjectiveIds: ["disc-4.memoria.tiamat-steals"],
     notes: [
       "HP claims conflict: GameFAQs lists 56,497 while Jegged lists 59,494. Both are retained pending direct game verification.",
@@ -5164,14 +5150,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
       { title: "Prepare for Earth and level-based status attacks", detail: "Use Float or Earth-absorbing/resistant equipment, equip Locomotion and Antibody, and check whether character levels are multiples of five before entering.", sourceIds: memoriaEnemySources },
       { title: "Use Slow and avoid Doomsday", detail: "Slow is effective, and Fire, Wind, or Holy attacks exploit Lich's weaknesses. Do not cast Doomsday while Lich absorbs Earth and halves Shadow damage.", sourceIds: memoriaEnemySources },
     ],
-    preparationGuidance: {
-      levelRationale: "Level 71 and 58,554 HP are cross-checked Lich enemy stats; Level 71 is not a party-level target.",
-      difficultyAssessment: "LV5 Death threatens characters whose levels are divisible by five, while Death, Doom, Stop, Venom, and Earth attacks add status and survival risks.",
-      optionalGrinding: "No reviewed route sets a Lich party-level target or recommends extra grinding. Check current levels and equip the available protections before entering the Gate to Space.",
-      setupAdvice: "Avoid bringing a character at a level divisible by five if possible, and equip Locomotion, Antibody, Devil Killer, and Float or Earth protection. Bring Zidane for Genji Gloves, Siren's Flute, and Black Robe. Use Slow and Fire, Wind, or Holy damage; do not cast Doomsday because Lich absorbs Earth and resists Shadow.",
-      confidence: "partial",
-      sourceIds: memoriaEnemySources,
-    },
+    preparationGuidance: lichMemoriaPreparationGuidance,
     routeObjectiveIds: ["disc-4.memoria.lich-steals"],
     notes: [
       "GameFAQs and Jegged agree on Lich's 58,554 HP, level 71, and Earth absorption. The separate checkpoint 14 warning is linked to the approach immediately before this encounter.",
@@ -5215,14 +5194,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
       { title: "Protect against Wind and the opening Meteor", detail: "Equip Wind resistance and heal after the opening Meteor. Check levels that are multiples of five before the fight to reduce the risk from LV5 Death.", sourceIds: deathguiseEnemySources },
       { title: "Use Sleep while attempting the steals", detail: "Sleep and Slow are effective. Keep Zidane stealing through the Elixir, Black Belt, and Duel Claws slots before using strong attacks to finish the fight.", sourceIds: deathguiseEnemySources },
     ],
-    preparationGuidance: {
-      levelRationale: "Level 74 and 55,535 HP are cross-checked Deathguise enemy stats; Level 74 is not a party-level target.",
-      difficultyAssessment: "Deathguise opens with heavy party-wide Meteor, alternates physical and magical attacks by form, and can use LV5 Death on characters whose levels are multiples of five.",
-      optionalGrinding: "No reviewed route sets a Deathguise party-level target or recommends extra grinding. Check current levels and complete setup at the Crystal World save point before entering the one-way portal.",
-      setupAdvice: "Equip Wind protection and keep HP high after the opening Meteor. Avoid characters at levels divisible by five if practical, or protect against LV5 Death. Bring Zidane for Elixir, Black Belt, and Duel Claws; Sleep and Slow can control the fight. Ice or Wind exploits the weakness, and Devil Killer, Auto-Haste, Auto-Regen, and Auto-Life are optional ability choices.",
-      confidence: "partial",
-      sourceIds: [...deathguiseEnemySources, "rpgclassics-memoria"],
-    },
+    preparationGuidance: deathguisePreparationGuidance,
     routeObjectiveIds: ["disc-4.memoria.deathguise-steals"],
     notes: [
       "GameFAQs and Jegged agree on 55,535 HP and level 74. The attack pattern changes between open and closed forms.",
