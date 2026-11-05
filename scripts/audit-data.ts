@@ -194,6 +194,64 @@ for (const [index, card] of tetraMasterCards.entries()) {
   }
 }
 const expectedCardOpportunityHighlights = [
+  { number: 46, name: "Tonberry", summary: "Robert Dogherder", availability: "Disc 2-3" },
+  { number: 46, name: "Tonberry", summary: "Granin Miller", availability: "Disc 2-3" },
+  { number: 46, name: "Tonberry", summary: "Shamis Gatekeeper", availability: "Disc 2-3" },
+  { number: 46, name: "Tonberry", summary: "Black Mage No.33", availability: "Disc 2" },
+  { number: 46, name: "Tonberry", summary: "Black Mage No.111", availability: "Disc 2" },
+  { number: 46, name: "Tonberry", summary: "Black Mage No.56", availability: "Disc 2" },
+  { number: 46, name: "Tonberry", summary: "Card Freak at Lindblum", availability: "Disc 3-4" },
+  { number: 46, name: "Tonberry", summary: "Tour Guide", availability: "Disc 3-4" },
+  { number: 46, name: "Tonberry", summary: "Toms Mother", availability: "Disc 3-4" },
+  { number: 46, name: "Tonberry", summary: "Ashley", availability: "Disc 3-4" },
+  { number: 46, name: "Tonberry", summary: "Moody Lafrecia", availability: "Disc 3" },
+  { number: 46, name: "Tonberry", summary: "Card Freak Cil", availability: "Disc 3" },
+  { number: 46, name: "Tonberry", summary: "Gambler Grecchio", availability: "Disc 3" },
+  { number: 46, name: "Tonberry", summary: "Adventurer at Daguerreo/Entrance", availability: "Disc 3-4" },
+  { number: 46, name: "Tonberry", summary: "Booklover", availability: "Disc 3-4" },
+  { number: 46, name: "Tonberry", summary: "Adventurer at Daguerreo/Left Hall", availability: "Disc 3-4" },
+  { number: 46, name: "Tonberry", summary: "Black Mage No.24", availability: "Disc 4" },
+  { number: 46, name: "Tonberry", summary: "Black Mage No.192", availability: "Disc 4" },
+  { number: 46, name: "Tonberry", summary: "Straight Shooter Shak", availability: "Disc 4" },
+  { number: 46, name: "Tonberry", summary: "Tonberry", availability: "Disc 3-4" },
+  { number: 47, name: "Veteran", summary: "Ryan at Alexandria/Main Street", availability: "Disc 3" },
+  { number: 47, name: "Veteran", summary: "Shopkeeper at Alexandria/Weapon Shop", availability: "Disc 3" },
+  { number: 47, name: "Veteran", summary: "Synthesist at Alexandria/Synthesist", availability: "Disc 3" },
+  { number: 47, name: "Veteran", summary: "Ryan at Alexandria/Square", availability: "Disc 3-4" },
+  { number: 47, name: "Veteran", summary: "Shopkeeper at Alexandria/Square", availability: "Disc 3-4" },
+  { number: 47, name: "Veteran", summary: "Man at Alexandria/Square", availability: "Disc 3-4" },
+  { number: 47, name: "Veteran", summary: "Gambler Grecchio", availability: "Disc 3" },
+  { number: 47, name: "Veteran", summary: "Bookworm", availability: "Disc 3-4" },
+  { number: 47, name: "Veteran", summary: "Synthesist Expert", availability: "Disc 3-4" },
+  { number: 47, name: "Veteran", summary: "Sky Chocobo", availability: "Disc 3-4" },
+  { number: 47, name: "Veteran", summary: "Genome at Mage Village/Entrance", availability: "Disc 4" },
+  { number: 47, name: "Veteran", summary: "Black Mage No.56", availability: "Disc 4" },
+  { number: 47, name: "Veteran", summary: "Straight Shooter Shak", availability: "Disc 4" },
+  { number: 47, name: "Veteran", summary: "Kraken (Crystal)", availability: "Disc 4" },
+  { number: 47, name: "Veteran", summary: "32/256", availability: "Disc 3-4" },
+  { number: 48, name: "Garuda", summary: "Hippaul at Alexandria/Main Street", availability: "Disc 3" },
+  { number: 48, name: "Garuda", summary: "Hippaul at Alexandria/Inn", availability: "Disc 3-4" },
+  { number: 48, name: "Garuda", summary: "Fishman", availability: "Disc 3-4" },
+  { number: 48, name: "Garuda", summary: "Hippolady", availability: "Disc 3-4" },
+  { number: 48, name: "Garuda", summary: "Scholar at Daguerreo/Right Hall", availability: "Disc 3-4" },
+  { number: 48, name: "Garuda", summary: "Scholar at Daguerreo/2nd Floor", availability: "Disc 3-4" },
+  { number: 48, name: "Garuda", summary: "Sea Chocobo", availability: "Disc 3-4" },
+  { number: 48, name: "Garuda", summary: "Black Mage No.123", availability: "Disc 4" },
+  { number: 48, name: "Garuda", summary: "Black Mage No.33", availability: "Disc 4" },
+  { number: 48, name: "Garuda", summary: "Straight Shooter Shak", availability: "Disc 4" },
+  { number: 48, name: "Garuda", summary: "Shell Dragon (A)", availability: "Disc 3" },
+  { number: 48, name: "Garuda", summary: "Shell Dragon (B)", availability: "Disc 3" },
+  { number: 48, name: "Garuda", summary: "Tiamat (Crystal)", availability: "Disc 4" },
+  { number: 49, name: "Malboro", summary: "Red Mage at Alexandria/Inn", availability: "Disc 3-4", occurrences: 2 },
+  { number: 49, name: "Malboro", summary: "Lucious Ellie", availability: "Disc 3" },
+  { number: 49, name: "Malboro", summary: "Librarian", availability: "Disc 3-4" },
+  { number: 49, name: "Malboro", summary: "Engineer Zebolt", availability: "Disc 3-4" },
+  { number: 49, name: "Malboro", summary: "Genome at Mage Village/Water Mill", availability: "Disc 4" },
+  { number: 49, name: "Malboro", summary: "Black Mage No.234", availability: "Disc 4" },
+  { number: 49, name: "Malboro", summary: "Malboro Master Joe", availability: "Disc 4" },
+  { number: 49, name: "Malboro", summary: "32/256", availability: "Disc 3-4" },
+  { number: 50, name: "Mover", summary: "Beast Master Gilbert", availability: "Disc 4" },
+  { number: 50, name: "Mover", summary: "32/256", availability: "Disc 3" },
   { number: 51, name: "Abadon", summary: "Genome at Mage Village/Water Mill", availability: "Disc 4" },
   { number: 51, name: "Abadon", summary: "Beast Master Gilbert", availability: "Disc 4" },
   { number: 51, name: "Abadon", summary: "Abadon (A)", availability: "Disc 3" },
@@ -380,9 +438,10 @@ const expectedCardOpportunityHighlights = [
 ];
 for (const expected of expectedCardOpportunityHighlights) {
   const card = tetraMasterCards.find((entry) => entry.number === expected.number);
-  if (card?.name !== expected.name || !card.additionalOpportunities?.some((opportunity) =>
+  const matchingOpportunities = (card?.additionalOpportunities ?? []).filter((opportunity) =>
     opportunity.sourceId === "gamefaqs-card-locations-24067" &&
-    opportunity.summary.includes(expected.summary) && opportunity.availability === expected.availability)) {
+    opportunity.summary.includes(expected.summary) && opportunity.availability === expected.availability);
+  if (card?.name !== expected.name || matchingOpportunities.length < (expected.occurrences ?? 1)) {
     errors.push(`Tetra Master card ${expected.number} (${expected.name}) must preserve its source-listed ${expected.summary} opportunity at ${expected.availability}.`);
   }
 }

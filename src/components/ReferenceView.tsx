@@ -973,7 +973,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
                     <span className="tetra-master-card-name">{card.name}</span>
                     {card.sourceAliases && <span className="tetra-master-card-alias">Source spellings: {card.sourceAliases.map((alias) => alias.name).join(" · ")}</span>}
                     <span className="tetra-master-card-route">{card.firstListedOpportunity.summary} · {card.firstListedOpportunity.availability}</span>
-                    {(card.additionalOpportunities ?? []).map((opportunity) => <span className="tetra-master-card-route" key={`${card.id}:${opportunity.sourceId}:${opportunity.summary}`}>Other source-listed route: {opportunity.summary} · {opportunity.availability}</span>)}
+                    {(card.additionalOpportunities ?? []).map((opportunity, routeIndex) => <span className="tetra-master-card-route" key={`${card.id}:${opportunity.sourceId}:${opportunity.summary}:${routeIndex}`}>Other source-listed route: {opportunity.summary} · {opportunity.availability}</span>)}
                   </span>
                 </label>
               </li>;

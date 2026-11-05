@@ -235,6 +235,29 @@ try {
           failureCount += 1;
         }
         console.log(JSON.stringify({ route, width, shivaRoutes }));
+
+        await cardSearch.fill("49");
+        const malboroRows = await cardRows.count();
+        let malboroRoutes = { malboroRows, cardName: "", routeCount: 0, duplicateRedMages: 0, hasEnemyDrop: false, document: 0, viewport: 0 };
+        if (malboroRows === 1) {
+          const matchingRow = cardRows.first();
+          const cardName = await matchingRow.locator(".tetra-master-card-name").textContent() ?? "";
+          const routeTexts = await matchingRow.locator(".tetra-master-card-route").allTextContents();
+          const allRoutes = routeTexts.join(" ");
+          const malboroLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
+          malboroRoutes = {
+            malboroRows,
+            cardName,
+            routeCount: routeTexts.length,
+            duplicateRedMages: routeTexts.filter((text) => /Red Mage at Alexandria\/Inn.*Disc 3-4/i.test(text)).length,
+            hasEnemyDrop: /32\/256.*Malboro.*Disc 3-4/i.test(allRoutes),
+            ...malboroLayout,
+          };
+          if (malboroRoutes.cardName !== "Malboro" || malboroRoutes.routeCount !== 10 || malboroRoutes.duplicateRedMages !== 2 || !malboroRoutes.hasEnemyDrop || malboroLayout.document > malboroLayout.viewport) failureCount += 1;
+        } else {
+          failureCount += 1;
+        }
+        console.log(JSON.stringify({ route, width, malboroRoutes }));
       }
 
       if (route === "walkthrough" && width === 1440) {

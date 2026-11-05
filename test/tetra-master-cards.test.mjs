@@ -424,3 +424,101 @@ test("the PlayStation card FAQ opportunities for cards 51–60 are fully crosswa
       sources.some((source) => source.id === entry.sourceId)), `card ${number} source IDs`);
   }
 });
+
+test("the PlayStation card FAQ opportunities for cards 46–50 are fully crosswalked, including repeated Malboro opponents", () => {
+  const expectedFirstListed = [
+    [46, "Tonberry", "Defeat the Griffin at Treno/Weapon Shop", "Disc 2"],
+    [47, "Veteran", "Win from Barbara Gibgab at Conde Petie/Inn", "Disc 2-3"],
+    [48, "Garuda", "Win from Nikolai at Alexandria/Main Street", "Disc 3"],
+    [49, "Malboro", "Win from Ovenmeister at Alexandria/Main Street", "Disc 3-4"],
+    [50, "Mover", "Win from Black Mage No.33 at Mage Village/Water Mill", "Disc 4"],
+  ];
+  for (const [number, name, summary, availability] of expectedFirstListed) {
+    const card = tetraMasterCards.find((entry) => entry.number === number);
+    assert.equal(card?.name, name);
+    assert.equal(card?.firstListedOpportunity.summary, summary);
+    assert.equal(card?.firstListedOpportunity.availability, availability);
+    assert.ok(sources.some((source) => source.id === card?.firstListedOpportunity.sourceId));
+  }
+
+  const expectedByNumber = new Map([
+    [46, { name: "Tonberry", routes: [
+      ["Win from Robert Dogherder at Conde Petie/Pathway", "Disc 2-3"],
+      ["Win from Granin Miller at Conde Petie/Inn", "Disc 2-3"],
+      ["Win from Shamis Gatekeeper at Conde Petie/Shrine", "Disc 2-3"],
+      ["Win from Black Mage No.33 at Mage Village/Water Mill", "Disc 2"],
+      ["Win from Black Mage No.111 at Mage Village/Water Mill", "Disc 2"],
+      ["Win from Black Mage No.56 at Mage Village/Cemetery", "Disc 2"],
+      ["Win from Card Freak at Lindblum/Station Area", "Disc 3-4"],
+      ["Win from Tour Guide at Alexandria/Square", "Disc 3-4"],
+      ["Win from Toms Mother at Alexandria/Square", "Disc 3-4"],
+      ["Win from Ashley at Alexandria/Alley", "Disc 3-4"],
+      ["Win from Moody Lafrecia at Treno/Card Stadium", "Disc 3"],
+      ["Win from Card Freak Cil at Treno/Card Stadium", "Disc 3"],
+      ["Win from Gambler Grecchio at Treno/Card Stadium [Garde 3]", "Disc 3"],
+      ["Win from Adventurer at Daguerreo/Entrance", "Disc 3-4"],
+      ["Win from Booklover at Daguerreo/Entrance", "Disc 3-4"],
+      ["Win from Adventurer at Daguerreo/Left Hall", "Disc 3-4"],
+      ["Win from Black Mage No.24 at Mage Village/Entrance", "Disc 4"],
+      ["Win from Black Mage No.192 at Mage Village/Synthesist", "Disc 4"],
+      ["Win from Straight Shooter Shak at Treno/Card Stadium", "Disc 4"],
+      ["32/256 source-reported card drop from Tonberry", "Disc 3-4"],
+    ] }],
+    [47, { name: "Veteran", routes: [
+      ["Win from Ryan at Alexandria/Main Street", "Disc 3"],
+      ["Win from Shopkeeper at Alexandria/Weapon Shop", "Disc 3"],
+      ["Win from Synthesist at Alexandria/Synthesist", "Disc 3"],
+      ["Win from Ryan at Alexandria/Square", "Disc 3-4"],
+      ["Win from Shopkeeper at Alexandria/Square", "Disc 3-4"],
+      ["Win from Man at Alexandria/Square", "Disc 3-4"],
+      ["Win from Gambler Grecchio at Treno/Card Stadium [Garde 3]", "Disc 3"],
+      ["Win from Bookworm at Daguerreo/Entrance", "Disc 3-4"],
+      ["Win from Synthesist Expert at Daguerreo/Right Hall", "Disc 3-4"],
+      ["Win from Sky Chocobo at Chocobo's Paradise", "Disc 3-4"],
+      ["Win from Genome at Mage Village/Entrance", "Disc 4"],
+      ["Win from Black Mage No.56 at Mage Village/Cemetery", "Disc 4"],
+      ["Win from Straight Shooter Shak at Treno/Card Stadium", "Disc 4"],
+      ["32/256 source-reported card drop from Kraken (Crystal)", "Disc 4"],
+      ["32/256 source-reported card drop from Veteran", "Disc 3-4"],
+    ] }],
+    [48, { name: "Garuda", routes: [
+      ["Win from Hippaul at Alexandria/Main Street", "Disc 3"],
+      ["Win from Hippaul at Alexandria/Inn", "Disc 3-4"],
+      ["Win from Fishman at Alexandria/Inn", "Disc 3-4"],
+      ["Win from Hippolady at Alexandria/Inn", "Disc 3-4"],
+      ["Win from Scholar at Daguerreo/Right Hall", "Disc 3-4"],
+      ["Win from Scholar at Daguerreo/2nd Floor", "Disc 3-4"],
+      ["Win from Sea Chocobo at Chocobo's Paradise", "Disc 3-4"],
+      ["Win from Black Mage No.123 at Mage Village/Inn", "Disc 4"],
+      ["Win from Black Mage No.33 at Mage Village/Water Mill", "Disc 4"],
+      ["Win from Straight Shooter Shak at Treno/Card Stadium", "Disc 4"],
+      ["32/256 source-reported card drop from Shell Dragon (A)", "Disc 3"],
+      ["32/256 source-reported card drop from Shell Dragon (B)", "Disc 3"],
+      ["32/256 source-reported card drop from Tiamat (Crystal)", "Disc 4"],
+    ] }],
+    [49, { name: "Malboro", routes: [
+      ["Win from Red Mage at Alexandria/Inn", "Disc 3-4"],
+      ["Win from Red Mage at Alexandria/Inn", "Disc 3-4"],
+      ["Win from Lucious Ellie at Treno/Card Stadium", "Disc 3"],
+      ["Win from Librarian at Daguerreo/2nd Floor", "Disc 3-4"],
+      ["Win from Engineer Zebolt at Daguerreo/2nd Floor", "Disc 3-4"],
+      ["Win from Genome at Mage Village/Water Mill", "Disc 4"],
+      ["Win from Black Mage No.234 at Mage Village/Inn", "Disc 4"],
+      ["Win from Malboro Master Joe at Treno/Card Stadium", "Disc 4"],
+      ["32/256 source-reported card drop from Malboro", "Disc 3-4"],
+    ] }],
+    [50, { name: "Mover", routes: [
+      ["Win from Beast Master Gilbert at Treno/Card Stadium", "Disc 4"],
+      ["32/256 source-reported card drop from Mover", "Disc 3"],
+    ] }],
+  ]);
+
+  for (const [number, expected] of expectedByNumber) {
+    const card = tetraMasterCards.find((entry) => entry.number === number);
+    assert.equal(card?.name, expected.name);
+    const actual = (card?.additionalOpportunities ?? []).map((entry) => [entry.summary, entry.availability]);
+    assert.deepEqual(actual, expected.routes, `card ${number} (${expected.name})`);
+    assert.ok((card?.additionalOpportunities ?? []).every((entry) =>
+      sources.some((source) => source.id === entry.sourceId)), `card ${number} source IDs`);
+  }
+});
