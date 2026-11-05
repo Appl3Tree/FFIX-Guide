@@ -1183,6 +1183,17 @@ test("Treno Griffin preparation keeps the enemy stat separate from optional Stei
   assert.ok(section?.sourceIds.includes("vgr-no-spoiler-walkthrough"));
 });
 
+test("Treno's arena Griffin records no item drops apart from its fixed card reward", () => {
+  const enemy = enemyRecords.find((entry) => entry.id === "enemy.griffin-treno-arena");
+  const slots = ["always", "common", "uncommon", "rare"];
+
+  assert.ok(enemy);
+  assert.deepEqual(enemy.drops.map((drop) => drop.slot), slots);
+  assert.ok(enemy.drops.every((drop) => drop.itemId === null && drop.itemName === "Nothing"));
+  assert.ok(enemy.drops.every((drop) => drop.sourceIds.includes("gamefaqs-weapon-shop-monsters-71891")));
+  assert.ok(enemy.routeObjectiveIds.includes("disc-2.treno.griffin-challenge"));
+});
+
 test("Scarlet Hair preparation keeps Zidane's level open and preserves the movement-timing disagreement", () => {
   const enemy = enemyRecords.find((entry) => entry.id === "enemy.scarlet-hair");
   const guidance = enemy?.preparationGuidance;

@@ -8576,6 +8576,7 @@ const myconidLootEncounterIds = [
 ];
 const griffinRecord = enemyRecords.find((enemy) => enemy.id === "enemy.griffin");
 const trenoGriffinRecord = enemyRecords.find((enemy) => enemy.id === "enemy.griffin-treno-arena");
+const trenoGriffinEmptySlots = trenoGriffinRecord?.drops ?? [];
 const griffinLootPaths = itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.griffin");
 const griffinWalkthroughSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.journey-to-outer-continent")
   ?.sections.find((section) => section.id === "fossil-roo-entrance-and-lani");
@@ -8609,10 +8610,11 @@ if (
   !griffinLootStep.detail.includes("12.5% for Hi-Potion") || !griffinLootStep.detail.includes("0.39% for Ether") ||
   !griffinLootStep.detail.includes("source-reported") || !griffinLootStep.detail.includes("No encounter frequency is inferred") ||
   !griffinWalkthroughSection?.sourceIds.includes("opatil-steal-list") || !griffinWalkthroughSection.sourceIds.includes("opatil-drop-list") ||
-  !trenoGriffinRecord || trenoGriffinRecord.steals.length !== 0 || trenoGriffinRecord.drops.length !== 0 ||
+  !trenoGriffinRecord || trenoGriffinRecord.steals.length !== 0 || trenoGriffinEmptySlots.length !== 4 ||
+  trenoGriffinEmptySlots.some((drop, index) => drop.slot !== ["always", "common", "uncommon", "rare"][index] || drop.itemId !== null || drop.itemName !== "Nothing" || !drop.sourceIds.includes("gamefaqs-weapon-shop-monsters-71891")) ||
   itemAcquisitionPaths.some((path) => path.enemyId === "enemy.griffin-treno-arena")
 ) {
-  errors.push("Ordinary Griffin's four repeatable loot paths must link all nine modeled pools, exact slots, source-reported Opa-Til rates, and Fossil Roo guidance while excluding Treno's no-loot arena form.");
+  errors.push("Ordinary Griffin's four repeatable item paths must link all nine modeled pools, exact slots, source-reported Opa-Til rates, and Fossil Roo guidance while excluding item-bearing loot from Treno's arena form.");
 }
 const bandersnatchRecord = enemyRecords.find((enemy) => enemy.id === "enemy.bandersnatch");
 const bandersnatchLootPaths = itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.bandersnatch");
@@ -12447,6 +12449,7 @@ if (!objectiveIds.has(tonberryCardObjectiveId) || tonberryCardSteps.length === 0
   errors.push("The Tonberry Card objective needs both its Treno reward step and a later Black Mage Village recovery step.");
 }
 const trenoGriffinArena = enemyRecords.find((enemy) => enemy.id === "enemy.griffin-treno-arena");
+const trenoGriffinDrops = trenoGriffinArena?.drops ?? [];
 const trenoGriffinEncounter = enemyEncounters.find((encounter) => encounter.id === "encounter.treno.griffin-challenge");
 const trenoGriffinCutoff = gameRouteCutoffs.find((cutoff) => cutoff.id === "cutoff.treno-griffin.stage");
 const ordinaryGriffin = enemyRecords.find((enemy) => enemy.id === "enemy.griffin");
@@ -12458,7 +12461,8 @@ if (
   || !trenoGriffinArena.stats.some((claim) => claim.field === "HP" && claim.value === 1470)
   || !["EXP", "AP", "Gil"].every((field) => trenoGriffinArena.stats.some((claim) => claim.field === field && claim.value === 0))
   || trenoGriffinArena.steals.length !== 0
-  || trenoGriffinArena.drops.length !== 0
+  || trenoGriffinDrops.length !== 4
+  || trenoGriffinDrops.some((drop, index) => drop.slot !== ["always", "common", "uncommon", "rare"][index] || drop.itemId !== null || drop.itemName !== "Nothing" || !drop.sourceIds.includes("gamefaqs-weapon-shop-monsters-71891"))
   || !trenoGriffinArena.routeObjectiveIds.includes("disc-2.treno.griffin-challenge")
   || !trenoGriffinArena.missableIds.includes("missable.disc-2.treno.griffin-challenge")
   || !trenoGriffinArena.cutoffIds.includes("cutoff.treno-griffin.stage")

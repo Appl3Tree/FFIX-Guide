@@ -6613,7 +6613,12 @@ const trenoGriffinEnemyRecords: EnemyRecord[] = [
       { field: "Gil", value: 0, sourceIds: ["gamefaqs-weapon-shop-monsters-71891"], verification: "single-source" },
     ],
     steals: [],
-    drops: [],
+    drops: [
+      sourcedLoot("always", null, ["gamefaqs-weapon-shop-monsters-71891"], "Nothing"),
+      sourcedLoot("common", null, ["gamefaqs-weapon-shop-monsters-71891"], "Nothing"),
+      sourcedLoot("uncommon", null, ["gamefaqs-weapon-shop-monsters-71891"], "Nothing"),
+      sourcedLoot("rare", null, ["gamefaqs-weapon-shop-monsters-71891"], "Nothing"),
+    ],
     facts: [],
     blueMagic: [],
     strategies: [
