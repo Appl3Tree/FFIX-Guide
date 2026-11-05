@@ -7,11 +7,14 @@ import { characterCommandReference } from "../data/characterCommands";
 import { tetraMasterCards } from "../data/tetraMasterCards";
 import { equipmentAbilityChapterIds } from "../data/equipmentAbilityChapters";
 import { enemyCatalogCoverage, enemyEncounters, enemyRecords, type EnemyFact, type EnemyRecord } from "../data/enemies";
-import { equipmentAbilityClaims, gameItems, itemAcquisitionPaths } from "../data/items";
+import { equipmentAbilityClaims, gameItems, itemAcquisitionPaths, sourceInventoryTargets, type EquipmentAbilityClaim, type GameItem, type ItemAcquisitionPath, type ItemInventoryTarget } from "../data/items";
 import { gameRouteEdges, guideChapterSequence } from "../data/progression";
 import { arcs, guideAreas, missables, objectives, referenceInventory, sideContentInventory, sources, type MissableRecord } from "../data/guide";
 import { objectiveAppliesToProfile, type PlaythroughProfile } from "../domain/progress";
 import type { AppView } from "../domain/navigation";
+
+const sourceById = new globalThis.Map<string, (typeof sources)[number]>(sources.map((source) => [source.id, source] as const));
+const enemyById = new globalThis.Map<string, EnemyRecord>(enemyRecords.map((enemy) => [enemy.id, enemy] as const));
 
 const acquisitionMethodLabels: Record<string, string> = {
   "starting-inventory": "Starting inventory",
@@ -54,6 +57,73 @@ function lootItemName(itemId: string | null, itemName?: string) {
   if (itemId) return gameItems.find((item) => item.id === itemId)?.name ?? itemId;
   return itemName ?? "Unrecorded";
 }
+
+const inventoryTargetBasisLabels: Record<ItemInventoryTarget["basis"], string> = {
+  "route-need": "Route need",
+  "end-inventory": "End inventory",
+  "purchase-recommendation": "Purchase recommendation",
+  "checkpoint-total": "Checkpoint total",
+  "buy-column-total": "Buy / synthesis total",
+};
+
+type ItemReferenceRecord = {
+  item: GameItem;
+  paths: ItemAcquisitionPath[];
+  targets: ItemInventoryTarget[];
+  abilities: EquipmentAbilityClaim[];
+  searchText: string;
+};
+
+function ItemReferenceEntry({ entry, onOpenChapter }: {
+  entry: ItemReferenceRecord;
+  onOpenChapter: (id: string) => void;
+}) {
+  const [isOpen, setIsOpen] = useState(false);
+  const sourceLinks = (sourceIds: string[]) => sourceIds.map((sourceId) => {
+    const source = sourceById.get(sourceId);
+    return source ? <a key={sourceId} href={source.url} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={10} aria-hidden="true" /></a> : null;
+  });
+
+  return <details className="item-reference-entry" onToggle={(event) => setIsOpen(event.currentTarget.open)}>
+    <summary>
+      <span className="item-reference-name"><strong>{entry.item.name}</strong><small>{entry.item.category} · {entry.paths.length} acquisition {entry.paths.length === 1 ? "route" : "routes"} · {entry.targets.length} source targets{entry.abilities.length > 0 ? ` · ${entry.abilities.length} ability claims` : ""}</small></span>
+      <ChevronDown size={15} aria-hidden="true" />
+    </summary>
+    {isOpen && <div className="item-reference-detail">
+      {entry.targets.length > 0 && <section className="item-reference-group" aria-label={`${entry.item.name} source inventory targets`}>
+        <h3>Source inventory targets</h3>
+        <ul className="item-reference-target-list">{entry.targets.map((target) => <li key={target.id}>
+          <div className="item-reference-row-heading"><strong>{target.targetQuantity}× · {inventoryTargetBasisLabels[target.basis]}</strong><button type="button" className="inline-link" onClick={() => onOpenChapter(target.chapterId)}>Open {enemyChapterScope(target.chapterId)}</button></div>
+          <p>{target.interpretation}</p>
+          <div className="item-reference-sources">{sourceLinks(target.sourceIds)}</div>
+        </li>)}</ul>
+      </section>}
+      {entry.paths.length > 0 && <section className="item-reference-group" aria-label={`${entry.item.name} acquisition routes`}>
+        <h3>Acquisition routes</h3>
+        <ul className="item-reference-path-list">{entry.paths.map((path) => <li key={path.id}>
+          <div className="item-reference-row-heading">
+            <strong>{path.shopName ?? (path.enemyId ? enemyById.get(path.enemyId)?.name : undefined) ?? acquisitionMethodLabels[path.method]}</strong>
+            <button type="button" className="inline-link" onClick={() => onOpenChapter(path.chapterId)}>Open {enemyChapterScope(path.chapterId)}</button>
+          </div>
+          <p className="item-reference-route-meta">{acquisitionMethodLabels[path.method]} · {acquisitionAvailabilityLabels[path.availability]} · {path.quantity}×{path.cost ? ` · ${path.cost.amount.toLocaleString()} Gil` : ""}</p>
+          {path.conditions && <p>{path.conditions}</p>}
+          {path.notes && <p>{path.notes}</p>}
+          <div className="item-reference-sources">{sourceLinks(path.sourceIds)}</div>
+        </li>)}</ul>
+      </section>}
+      {entry.abilities.length > 0 && <section className="item-reference-group" aria-label={`${entry.item.name} ability claims`}>
+        <h3>Equipment ability claims</h3>
+        <ul className="item-reference-target-list">{entry.abilities.map((claim) => <li key={claim.id}>
+          <strong>{claim.abilityName}</strong><p>Coverage: {claim.verification}.</p><div className="item-reference-sources">{sourceLinks(claim.sourceIds)}</div>
+        </li>)}</ul>
+      </section>}
+      <section className="item-reference-group" aria-label={`${entry.item.name} catalog sources`}>
+        <h3>Item record sources</h3><div className="item-reference-sources">{sourceLinks(entry.item.sourceIds)}</div>
+      </section>
+    </div>}
+  </details>;
+}
+
 const enemyFieldLabels = {
   level: "Level",
   HP: "HP",
@@ -97,6 +167,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
 }) {
   const [enemyQuery, setEnemyQuery] = useState("");
   const [abilityQuery, setAbilityQuery] = useState("");
+  const [itemQuery, setItemQuery] = useState("");
   const [cardQuery, setCardQuery] = useState("");
   const [enemyKindFilter, setEnemyKindFilter] = useState<"all" | EnemyRecord["kind"]>("all");
   const currentGuideIndex = guideChapterSequence.indexOf(profile.currentAreaId ?? "");
@@ -179,6 +250,47 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
     return !query || card.name.toLowerCase().includes(query) || String(card.number).includes(query) || routeText.includes(query);
   });
   const heldTetraMasterCards = tetraMasterCardsForProfile.filter((card) => isObjectiveComplete(card.objectiveId)).length;
+  const itemReferenceIndex = useMemo(() => {
+    const pathsByItem = new globalThis.Map<string, ItemAcquisitionPath[]>();
+    const targetsByItem = new globalThis.Map<string, ItemInventoryTarget[]>();
+    const abilitiesByItem = new globalThis.Map<string, EquipmentAbilityClaim[]>();
+    for (const path of itemAcquisitionPaths) pathsByItem.set(path.itemId, [...(pathsByItem.get(path.itemId) ?? []), path]);
+    for (const target of sourceInventoryTargets) targetsByItem.set(target.itemId, [...(targetsByItem.get(target.itemId) ?? []), target]);
+    for (const claim of equipmentAbilityClaims) abilitiesByItem.set(claim.itemId, [...(abilitiesByItem.get(claim.itemId) ?? []), claim]);
+    const chapterOrder = new globalThis.Map(guideChapterSequence.map((chapterId, index) => [chapterId, index] as const));
+    const sortByChapter = <T extends { chapterId: string }>(left: T, right: T) =>
+      (chapterOrder.get(left.chapterId) ?? Number.MAX_SAFE_INTEGER) - (chapterOrder.get(right.chapterId) ?? Number.MAX_SAFE_INTEGER);
+
+    return gameItems.map((item) => {
+      const paths = [...(pathsByItem.get(item.id) ?? [])].sort(sortByChapter);
+      const targets = [...(targetsByItem.get(item.id) ?? [])].sort(sortByChapter);
+      const abilities = [...(abilitiesByItem.get(item.id) ?? [])].sort((left, right) => left.abilityName.localeCompare(right.abilityName));
+      const searchText = [
+        item.name,
+        item.id,
+        item.category,
+        ...item.sourceIds.map((sourceId) => sourceById.get(sourceId)?.title ?? sourceId),
+        ...paths.flatMap((path) => [
+          path.shopName,
+          path.enemyId ? enemyById.get(path.enemyId)?.name : "",
+          enemyChapterScope(path.chapterId),
+          acquisitionMethodLabels[path.method],
+          acquisitionAvailabilityLabels[path.availability],
+          path.conditions,
+          path.notes,
+          path.cost?.amount,
+          ...path.sourceIds.map((sourceId) => sourceById.get(sourceId)?.title ?? sourceId),
+        ]),
+        ...targets.flatMap((target) => [target.targetQuantity, inventoryTargetBasisLabels[target.basis], target.interpretation, enemyChapterScope(target.chapterId), ...target.sourceIds.map((sourceId) => sourceById.get(sourceId)?.title ?? sourceId)]),
+        ...abilities.flatMap((claim) => [claim.abilityName, ...claim.sourceIds.map((sourceId) => sourceById.get(sourceId)?.title ?? sourceId)]),
+      ].filter(Boolean).join(" ").toLowerCase();
+      return { item, paths, targets, abilities, searchText };
+    }).sort((left, right) => left.item.name.localeCompare(right.item.name));
+  }, []);
+  const normalizedItemQuery = itemQuery.trim().toLowerCase();
+  const filteredItemReferenceIndex = normalizedItemQuery
+    ? itemReferenceIndex.filter((entry) => entry.searchText.includes(normalizedItemQuery))
+    : itemReferenceIndex;
   const blueMagicIndex = useMemo(() => {
     const bySpell = new globalThis.Map<string, Map<string, { enemy: EnemyRecord; sourceIds: Set<string> }>>();
     for (const enemy of enemyRecords) {
@@ -513,6 +625,29 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
           {filteredEnemies.length === 0 && <p className="empty-state">No enemy records match those filters.</p>}
         </div>
         <p className="enemy-coverage-footnote">This bestiary is partial. Expand a dossier to review its source scope, loot, encounter links, and any unresolved differences. Other areas and release-by-release parity remain to be researched.</p>
+      </section>
+      <section className="item-reference-index" aria-labelledby="item-reference-index-heading">
+        <div className="item-reference-index-heading">
+          <div className="eyebrow">ITEM CATALOG · ACQUISITION ROUTES · SOURCE-SPECIFIC TARGETS</div>
+          <h2 id="item-reference-index-heading">Items and equipment</h2>
+          <p>{gameItems.length} item records, {itemAcquisitionPaths.length.toLocaleString()} acquisition routes, {sourceInventoryTargets.length} source-specific inventory targets, and {equipmentAbilityClaims.length} equipment ability claims. Search the records, then open a chapter from a route or target to review its walkthrough context.</p>
+        </div>
+        <details className="item-reference-disclosure">
+          <summary><span><strong>Browse the searchable item catalog</strong><small>Find items by name, route, seller, location, ability, target, or source</small></span><ChevronDown size={16} aria-hidden="true" /></summary>
+          <div className="item-reference-browser">
+            <label className="item-reference-search">
+              <Search size={15} aria-hidden="true" />
+              <span className="sr-only">Search items, routes, sellers, locations, or sources</span>
+              <input value={itemQuery} onChange={(event) => setItemQuery(event.target.value)} placeholder="Search items, routes, sellers, locations, or sources" />
+            </label>
+            <p className="item-reference-index-note">Inventory figures are transcribed from specific published guides and describe those sources' quantities or recommendations. They are reference data, not universal completion requirements or saved player progress. Current-build and release availability remain unverified.</p>
+            <p className="item-reference-result-count" aria-live="polite">Showing {filteredItemReferenceIndex.length} of {itemReferenceIndex.length} item records.</p>
+            <div className="item-reference-list">
+              {filteredItemReferenceIndex.map((entry) => <ItemReferenceEntry key={entry.item.id} entry={entry} onOpenChapter={onOpenChapter} />)}
+              {filteredItemReferenceIndex.length === 0 && <p className="empty-state">No item records match that search.</p>}
+            </div>
+          </div>
+        </details>
       </section>
       <section className="equipment-ability-index" aria-labelledby="equipment-ability-index-heading">
         <div className="equipment-ability-index-heading">
