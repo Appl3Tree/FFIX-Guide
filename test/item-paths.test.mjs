@@ -6347,6 +6347,7 @@ test("Disc IV Gold Choker recovery cross-check preserves the Daguerreo uncertain
   const daguerreoPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.aerial-exploration.daguerreo-gold-choker-synthesis");
   const drSlice = sources.find((source) => source.id === "drslice-black-cat-synthesis-disc4");
   const ffmaster = sources.find((source) => source.id === "ffmaster-synthesis");
+  const exodus = sources.find((source) => source.id === "ffexodus-synthesis");
   const itemAbilityFaq = sources.find((source) => source.id === "gamefaqs-item-ability-10332");
   const objective = objectives.find((entry) => entry.id === "disc-4.return-to-gaia.updated-shops");
   const daguerreoObjective = objectives.find((entry) => entry.id === "disc-3.aerial-exploration.daguerreo-stock");
@@ -6356,6 +6357,16 @@ test("Disc IV Gold Choker recovery cross-check preserves the Daguerreo uncertain
   const daguerreoSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.aerial-exploration")
     ?.sections.find((section) => section.steps.some((step) => step.id === "aerial-gold-choker-menu-check"));
   const daguerreoMenuStep = daguerreoSection?.steps.find((step) => step.id === "aerial-gold-choker-menu-check");
+  const exodusPathIds = [
+    "item-path.disc-2.treno.gold-choker-synthesis",
+    "item-path.disc-2.return-to-lindblum.gold-choker-synthesis",
+    "item-path.disc-2.outer-continent.gold-choker-synthesis",
+    "item-path.disc-3.the-home-front.gold-choker-synthesis",
+    "item-path.disc-3.card-tournament.gold-choker-synthesis",
+    "item-path.disc-3.on-the-high-seas.gold-choker-synthesis",
+    "item-path.disc-3.aerial-exploration.daguerreo-gold-choker-synthesis",
+    "item-path.disc-4.return-to-gaia.gold-choker-synthesis",
+  ];
   const ffmasterPositivePathIds = [
     "item-path.disc-2.treno.gold-choker-synthesis",
     "item-path.disc-2.return-to-lindblum.gold-choker-synthesis",
@@ -6368,6 +6379,14 @@ test("Disc IV Gold Choker recovery cross-check preserves the Daguerreo uncertain
   assert.ok(goldChoker?.sourceIds.includes("drslice-black-cat-synthesis-disc4"));
   assert.ok(goldChoker?.sourceIds.includes("ffmaster-synthesis"));
   assert.ok(goldChokerRecipe?.sourceIds.includes("ffmaster-synthesis"));
+  assert.ok(goldChoker?.sourceIds.includes("ffexodus-synthesis"));
+  assert.ok(goldChokerRecipe?.sourceIds.includes("ffexodus-synthesis"));
+  assert.ok(disc4Path?.sourceIds.includes("ffexodus-synthesis"));
+  assert.equal(exodusPathIds.length, 8);
+  for (const pathId of exodusPathIds) {
+    assert.ok(itemAcquisitionPaths.find((path) => path.id === pathId)?.sourceIds.includes("ffexodus-synthesis"), `${pathId} links Final Fantasy Exodus' matching table`);
+  }
+  assert.match(exodus?.notes ?? "", /Disc IV Black Cat lists the 1,300-Gil Linen Cuirass \+ Soft recipe.*detailed Disc III Daguerreo table.*omits Gold Choker/);
   assert.equal(disc4Path?.availability, "conditional");
   assert.equal(disc4Path?.cost?.amount, 1300);
   for (const sourceId of ["gamefaqs-item-ability-10332", "rpgclassics-synthesis", "drslice-black-cat-synthesis-disc4"]) {
@@ -6381,13 +6400,18 @@ test("Disc IV Gold Choker recovery cross-check preserves the Daguerreo uncertain
   assert.match(drSlice?.notes ?? "", /Black Cat Synth Shop \(Disk 4\).*Gold Choker for 1,300 Gil/);
   assert.match(itemAbilityFaq?.notes ?? "", /Gold Choker.*Black Mage Village, Lindblum, and Treno on Disc IV/);
   assert.ok(objective?.sourceIds.includes("drslice-black-cat-synthesis-disc4"));
-  assert.ok(shopStep?.detail?.includes("For Gold Choker, the GameFAQs Item + Ability FAQ, RPGClassics, and DrSlice"));
+  assert.ok(objective?.sourceIds.includes("ffexodus-synthesis"));
+  assert.ok(shopStep?.detail?.includes("For Gold Choker, the GameFAQs Item + Ability FAQ, RPGClassics, DrSlice, and Final Fantasy Exodus"));
   assert.match(ffmaster?.notes ?? "", /Disc II Treno, Lindblum, and Black Mage Village.*Disc III Alexandria and Treno.*Disc IV Black Mage Village/);
   assert.match(ffmaster?.notes ?? "", /no Daguerreo shop table/);
   assert.equal(daguerreoPath?.availability, "window-unverified");
   assert.match(daguerreoPath?.conditions ?? "", /check displayed stock before relying on it/);
   assert.ok(daguerreoPath?.sourceIds.includes("ffmaster-synthesis"));
   assert.match(daguerreoPath?.conditions ?? "", /FFMASTER's Japanese disc-indexed tables.*no Daguerreo shop table.*table-scope counterevidence/);
+  assert.match(daguerreoPath?.conditions ?? "", /Final Fantasy Exodus also lists Gold Choker at Disc II\/III sellers.*disc-scoped table-only counterevidence/);
+  assert.ok(daguerreoObjective?.sourceIds.includes("ffexodus-synthesis"));
+  assert.ok(daguerreoSection?.sourceIds.includes("ffexodus-synthesis"));
+  assert.match(daguerreoMenuStep?.detail ?? "", /Final Fantasy Exodus also lists Disc II\/III sellers and the Disc IV Black Cat recipe but omits Gold Choker/);
   assert.ok(daguerreoObjective?.sourceIds.includes("ffmaster-synthesis"));
   assert.ok(daguerreoSection?.sourceIds.includes("ffmaster-synthesis"));
   assert.match(daguerreoMenuStep?.detail ?? "", /FFMASTER's Japanese disc-indexed tables.*no Daguerreo shop table/);

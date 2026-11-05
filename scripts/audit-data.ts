@@ -17320,6 +17320,18 @@ const goldChokerFfmasterPathIds = [
   "item-path.disc-4.return-to-gaia.gold-choker-synthesis",
 ];
 const goldChokerFfmasterPaths = goldChokerFfmasterPathIds.map((pathId) => itemAcquisitionPaths.find((path) => path.id === pathId));
+const goldChokerExodusPathIds = [
+  "item-path.disc-2.treno.gold-choker-synthesis",
+  "item-path.disc-2.return-to-lindblum.gold-choker-synthesis",
+  "item-path.disc-2.outer-continent.gold-choker-synthesis",
+  "item-path.disc-3.the-home-front.gold-choker-synthesis",
+  "item-path.disc-3.card-tournament.gold-choker-synthesis",
+  "item-path.disc-3.on-the-high-seas.gold-choker-synthesis",
+  "item-path.disc-3.aerial-exploration.daguerreo-gold-choker-synthesis",
+  "item-path.disc-4.return-to-gaia.gold-choker-synthesis",
+];
+const goldChokerExodusPaths = goldChokerExodusPathIds.map((pathId) => itemAcquisitionPaths.find((path) => path.id === pathId));
+const goldChokerExodusSource = sources.find((source) => source.id === "ffexodus-synthesis");
 const goldChokerSource = sources.find((source) => source.id === "gamefaqs-equipment-33383");
 const goldChokerKamigameSource = sources.find((source) => source.id === "kamigame-gold-choker");
 const goldChokerFfmasterSource = sources.find((source) => source.id === "ffmaster-synthesis");
@@ -17410,7 +17422,7 @@ if (!goldChokerItem?.sourceIds.includes("gamefaqs-equipment-33383") ||
   !goldChokerDisc4Objective?.sourceIds.includes("kamigame-gold-choker") ||
   !goldChokerDisc4Section?.sourceIds.includes("drslice-black-cat-synthesis-disc4") ||
   !goldChokerDisc4Section?.sourceIds.includes("kamigame-gold-choker") ||
-  !goldChokerDisc4Step?.detail?.includes("For Gold Choker, the GameFAQs Item + Ability FAQ, RPGClassics, and DrSlice list the Linen Cuirass + Soft recipe at Black Cat for 1,300 Gil") ||
+  !goldChokerDisc4Step?.detail?.includes("For Gold Choker, the GameFAQs Item + Ability FAQ, RPGClassics, DrSlice, and Final Fantasy Exodus list the Linen Cuirass + Soft recipe at Black Cat for 1,300 Gil") ||
   !goldChokerDisc4Step?.detail?.includes("Kamigame's 2025-updated Japanese item page also lists Black Mage Village in chapters 2–4 and a 1,300-Gil fee") ||
   !goldChokerSource?.notes?.includes("For Gold Choker") ||
   !goldChokerSource?.notes?.includes("it omits Daguerreo") ||
@@ -17453,6 +17465,22 @@ if (!goldChokerItem?.sourceIds.includes("gamefaqs-equipment-33383") ||
   !goldChokerDaguerreoStep?.detail?.includes("Kamigame's 2025-updated Japanese item page lists Lindblum, Treno, Black Mage Village, and Alexandria with chapter ranges but omits Daguerreo") ||
   !goldChokerDaguerreoStep?.detail?.includes("keep the candidate window-unverified")) {
   errors.push("Gold Choker must link its Disc III seller claims and counterevidence to the item, recipe, route, objective, and walkthrough, while preserving the unverified window and live-stock caveat.");
+}
+if (!goldChokerItem?.sourceIds.includes("ffexodus-synthesis") ||
+  !goldChokerRecipe?.sourceIds.includes("ffexodus-synthesis") ||
+  goldChokerExodusPaths.length !== goldChokerExodusPathIds.length ||
+  goldChokerExodusPaths.some((path) => !path?.sourceIds.includes("ffexodus-synthesis")) ||
+  !goldChokerDaguerreoPath?.conditions?.includes("Final Fantasy Exodus also lists Gold Choker at Disc II/III sellers and Disc IV Black Cat") ||
+  !goldChokerBlackCatPath?.sourceIds.includes("ffexodus-synthesis") ||
+  !goldChokerExodusSource?.notes?.includes("Its detailed Disc III Daguerreo table lists many recipes but omits Gold Choker") ||
+  !goldChokerExodusSource.notes.includes("Disc IV Black Cat lists the 1,300-Gil Linen Cuirass + Soft recipe") ||
+  !goldChokerDaguerreoObjective?.sourceIds.includes("ffexodus-synthesis") ||
+  !goldChokerDaguerreoSection?.sourceIds.includes("ffexodus-synthesis") ||
+  !goldChokerDisc4Objective?.sourceIds.includes("ffexodus-synthesis") ||
+  !goldChokerDisc4Section?.sourceIds.includes("ffexodus-synthesis") ||
+  !goldChokerDisc4Step?.detail?.includes("GameFAQs Item + Ability FAQ, RPGClassics, DrSlice, and Final Fantasy Exodus list the Linen Cuirass + Soft recipe at Black Cat for 1,300 Gil") ||
+  !goldChokerJinsokuStep?.detail?.includes("Final Fantasy Exodus also lists Disc II/III sellers and the Disc IV Black Cat recipe but omits Gold Choker")) {
+  errors.push("Final Fantasy Exodus Gold Choker seller lists and the scoped Disc III Daguerreo omission must link to matching paths, source evidence, objective, and walkthrough without resolving live stock.");
 }
 if (!goldChokerItem?.sourceIds.includes("ffmaster-synthesis") ||
   !goldChokerRecipe?.sourceIds.includes("ffmaster-synthesis") ||
