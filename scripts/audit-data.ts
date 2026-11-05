@@ -193,13 +193,28 @@ for (const [index, card] of tetraMasterCards.entries()) {
     errors.push(`Tetra Master card ${card.name} must link each alternate source spelling to one of its registered sources.`);
   }
 }
-const mythrilSwordCard = tetraMasterCards.find((card) => card.number === 80);
-if (mythrilSwordCard?.name !== "Mythril Sword" ||
-  !mythrilSwordCard.additionalOpportunities?.some((opportunity) =>
+const expectedCardOpportunityHighlights = [
+  { number: 80, name: "Mythril Sword", summary: "Weapon Master Hunt", availability: "Disc 4" },
+  { number: 80, name: "Mythril Sword", summary: "Gizamaluke", availability: "Disc 1" },
+  { number: 80, name: "Mythril Sword", summary: "Soldier (A)", availability: "Disc 2" },
+  { number: 80, name: "Mythril Sword", summary: "Soldier (B)", availability: "Disc 2" },
+  { number: 81, name: "Blue Narciss", summary: "Four-Armed Man", availability: "Disc 3-4" },
+  { number: 82, name: "Hilda Garde 3", summary: "Four-Armed Man", availability: "Disc 3-4" },
+  { number: 83, name: "Invincible", summary: "Four-Armed Man", availability: "Disc 3-4" },
+  { number: 83, name: "Invincible", summary: "Master Phantom", availability: "Disc 4" },
+  { number: 84, name: "Cargo Ship", summary: "Four-Armed Man", availability: "Disc 3-4" },
+  { number: 85, name: "Hilda Garde 1", summary: "Four-Armed Man", availability: "Disc 3-4" },
+  { number: 86, name: "Red Rose", summary: "Four-Armed Man", availability: "Disc 3-4" },
+  { number: 87, name: "Theater Ship", summary: "Chocograph 6", availability: "Disc 3-4" },
+  { number: 87, name: "Theater Ship", summary: "Four-Armed Man", availability: "Disc 3-4" },
+];
+for (const expected of expectedCardOpportunityHighlights) {
+  const card = tetraMasterCards.find((entry) => entry.number === expected.number);
+  if (card?.name !== expected.name || !card.additionalOpportunities?.some((opportunity) =>
     opportunity.sourceId === "gamefaqs-card-locations-24067" &&
-    opportunity.summary.includes("Gizamaluke") && opportunity.summary.includes("32/256") && opportunity.summary.includes("Soldier [A]/[B]") &&
-    opportunity.availability.includes("Disc I") && opportunity.availability.includes("Disc II"))) {
-  errors.push("Mythril Sword must surface the GameFAQs FAQ's earlier Disc I/II enemy-card drop routes instead of implying the Disc III tournament is its earliest source-listed opportunity.");
+    opportunity.summary.includes(expected.summary) && opportunity.availability === expected.availability)) {
+    errors.push(`Tetra Master card ${expected.number} (${expected.name}) must preserve its source-listed ${expected.summary} opportunity at ${expected.availability}.`);
+  }
 }
 const namingwayCard = tetraMasterCards.find((card) => card.name === "Namingway");
 const namingwayCardWindow = missables.find((missable) => missable.id === "missable.disc-3.card-tournament.namingway-card");

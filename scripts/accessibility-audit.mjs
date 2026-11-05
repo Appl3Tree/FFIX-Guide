@@ -99,6 +99,56 @@ try {
           failureCount += 1;
         }
         console.log(JSON.stringify({ route, width, categoryGuidance }));
+
+        await page.locator(".tetra-master-card-disclosure > summary").click();
+        const cardSearch = page.getByRole("searchbox", { name: "Search Tetra Master card names, source spellings, numbers, routes, or opponents" });
+        await cardSearch.fill("Mythril Sword");
+        const cardRows = page.locator(".tetra-master-card-row");
+        const matchingCards = await cardRows.count();
+        let cardRoutes = { matchingCards, routeCount: 0, hasTournament: false, hasWeaponMaster: false, hasGizamaluke: false, hasSoldierA: false, hasSoldierB: false, document: 0, viewport: 0 };
+        if (matchingCards === 1) {
+          const routeTexts = await cardRows.first().locator(".tetra-master-card-route").allTextContents();
+          const cardLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
+          const allRoutes = routeTexts.join(" ");
+          cardRoutes = {
+            matchingCards,
+            routeCount: routeTexts.length,
+            hasTournament: /Mario.*Treno.*card tournament/i.test(allRoutes),
+            hasWeaponMaster: /Weapon Master Hunt.*Disc 4/i.test(allRoutes),
+            hasGizamaluke: /Gizamaluke.*Disc 1/i.test(allRoutes),
+            hasSoldierA: /Soldier \(A\).*Disc 2/i.test(allRoutes),
+            hasSoldierB: /Soldier \(B\).*Disc 2/i.test(allRoutes),
+            ...cardLayout,
+          };
+          if (cardRoutes.routeCount !== 5 || !cardRoutes.hasTournament || !cardRoutes.hasWeaponMaster || !cardRoutes.hasGizamaluke || !cardRoutes.hasSoldierA || !cardRoutes.hasSoldierB || cardLayout.document > cardLayout.viewport) failureCount += 1;
+        } else {
+          failureCount += 1;
+        }
+        console.log(JSON.stringify({ route, width, cardRoutes }));
+
+        await cardSearch.fill("Gizamaluke");
+        const opponentSearchCount = await cardRows.count();
+        if (opponentSearchCount !== 1) failureCount += 1;
+        console.log(JSON.stringify({ route, width, opponentSearchCount }));
+
+        await cardSearch.fill("Invincible");
+        const invincibleRows = await cardRows.count();
+        let invincibleRoutes = { invincibleRows, routeCount: 0, hasDiveSpot: false, hasEarlierCardMaster: false, hasLatePhantom: false };
+        if (invincibleRows === 1) {
+          const routeTexts = await cardRows.first().locator(".tetra-master-card-route").allTextContents();
+          const allRoutes = routeTexts.join(" ");
+          invincibleRoutes = {
+            invincibleRows,
+            routeCount: routeTexts.length,
+            hasDiveSpot: /Dive Spot.*Disc 4/i.test(allRoutes),
+            hasEarlierCardMaster: /Four-Armed Man.*Disc 3-4/i.test(allRoutes),
+            hasLatePhantom: /Master Phantom.*Disc 4/i.test(allRoutes),
+          };
+          if (invincibleRoutes.routeCount !== 3 || !invincibleRoutes.hasDiveSpot || !invincibleRoutes.hasEarlierCardMaster || !invincibleRoutes.hasLatePhantom) failureCount += 1;
+        } else {
+          failureCount += 1;
+        }
+        console.log(JSON.stringify({ route, width, invincibleRoutes }));
       }
 
       if (route === "walkthrough" && width === 1440) {

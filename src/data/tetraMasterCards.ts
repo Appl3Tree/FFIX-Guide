@@ -242,6 +242,38 @@ const cardSourceAliases: Record<number, Array<{ name: string; sourceId: string }
   ],
 };
 
+const additionalCardOpportunities: Record<number, NonNullable<TetraMasterCard["additionalOpportunities"]>> = {
+  80: [
+    { summary: "Win from Weapon Master Hunt at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "32/256 source-reported card drop from Gizamaluke", availability: "Disc 1", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "32/256 source-reported card drop from Soldier (A)", availability: "Disc 2", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "32/256 source-reported card drop from Soldier (B)", availability: "Disc 2", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  81: [
+    { summary: "Win from Four-Armed Man at Daguerreo/Right Hall", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  82: [
+    { summary: "Win from Four-Armed Man at Daguerreo/Right Hall", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  83: [
+    { summary: "Win from Four-Armed Man at Daguerreo/Right Hall", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Master Phantom at Memoria/Stairs of Time", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  84: [
+    { summary: "Win from Four-Armed Man at Daguerreo/Right Hall", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  85: [
+    { summary: "Win from Four-Armed Man at Daguerreo/Right Hall", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  86: [
+    { summary: "Win from Four-Armed Man at Daguerreo/Right Hall", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  87: [
+    { summary: "Chocograph 6 Cold Field treasure", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Four-Armed Man at Daguerreo/Right Hall", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+};
+
 export const tetraMasterCards: TetraMasterCard[] = cardNames.map((name, index) => {
   const number = index + 1;
   const numberKey = String(number).padStart(3, "0");
@@ -256,13 +288,7 @@ export const tetraMasterCards: TetraMasterCard[] = cardNames.map((name, index) =
       ...firstListedOpportunity,
       sourceId: "gamefaqs-card-locations-24067",
     },
-    ...(number === 80 ? {
-      additionalOpportunities: [{
-        summary: "32/256 source-reported card drops from Gizamaluke and Soldier [A]/[B]",
-        availability: "Disc I (Gizamaluke); Disc II (Soldiers)",
-        sourceId: "gamefaqs-card-locations-24067",
-      }],
-    } : {}),
+    ...(additionalCardOpportunities[number] ? { additionalOpportunities: additionalCardOpportunities[number] } : {}),
     ...(cardSourceAliases[number] ? { sourceAliases: cardSourceAliases[number] } : {}),
     ...(name === "Namingway" ? { missableIds: ["missable.disc-3.card-tournament.namingway-card"] } : {}),
   };
