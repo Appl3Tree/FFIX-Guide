@@ -16144,7 +16144,10 @@ if (!malirisWarning?.classification.includes("recoverable-later") ||
 }
 const lichWarning = missablesById.get("missable.disc-4.memoria.lich-steals");
 const lichStealObjective = objectivesById.get("disc-4.memoria.lich-steals");
+const genjiGlovesLichPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.memoria.lich-genji-gloves-steal");
 const genjiGlovesDivePath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.aerial-exploration.genji-gloves-dive-spot-1");
+const genjiGlovesEndInventoryTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.genji-gloves-end-inventory-3");
+const genjiGlovesMaximumTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.genji-gloves-buy-column-total-2");
 const blackRobeDivePath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.aerial-exploration.black-robe-dive-spot-1");
 const sirensFluteShopPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4-shop.black-mage-village.weapon-shop.sirens-flute");
 const blackRobeSynthesisPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.black-robe-synthesis");
@@ -16157,9 +16160,18 @@ if (!lichWarning?.classification.includes("recoverable-later") ||
   !lichWarning.classification.includes("limited-quantity") ||
   !lichWarning.nextAvailability?.includes("Siren's Flute for 7,000 Gil") ||
   !lichWarning.nextAvailability.includes("Black Robe from Gaia Gear + N-Kai Armlet for 8,000 Gil") ||
-  !lichWarning.nextAvailability.includes("GameFAQs Items lists end-inventory #3 and Buy/Synth total 2 for Genji Gloves") ||
+  !lichWarning.consequence?.includes("The Genji Gloves item type has two documented copies total: the Dive Spot and Lich") ||
+  !lichWarning.note?.includes("Treat #3 as contradicted and likely unattainable, not as evidence of a third route") ||
+  !lichWarning.sourceIds.includes("gamefaqs-perfect-game-41181") ||
   !["gamefaqs-shops-71891", "gamefaqs-chocobo-hot-cold-71891", "rpgclassics-synthesis"].every((sourceId) => lichStealObjective?.sourceIds.includes(sourceId)) ||
+  !lichStealObjective?.sourceIds.includes("gamefaqs-perfect-game-41181") ||
+  !genjiGlovesLichPath || genjiGlovesLichPath.quantity !== 1 || !genjiGlovesLichPath.sourceIds.includes("gamefaqs-perfect-game-41181") ||
   !genjiGlovesDivePath?.walkthroughObjectiveIds?.includes("disc-4.memoria.lich-steals") ||
+  !genjiGlovesDivePath.sourceIds.includes("gamefaqs-perfect-game-41181") ||
+  genjiGlovesEndInventoryTarget?.targetQuantity !== 3 || genjiGlovesEndInventoryTarget.basis !== "end-inventory" ||
+  !genjiGlovesEndInventoryTarget.sourceIds.includes("gamefaqs-perfect-game-41181") ||
+  genjiGlovesMaximumTarget?.targetQuantity !== 2 || genjiGlovesMaximumTarget.basis !== "buy-column-total" ||
+  !genjiGlovesMaximumTarget.sourceIds.includes("gamefaqs-perfect-game-41181") ||
   !blackRobeDivePath?.walkthroughObjectiveIds?.includes("disc-4.memoria.lich-steals") ||
   !sirensFluteShopPath || sirensFluteShopPath.method !== "shop" || sirensFluteShopPath.cost?.amount !== 7000 ||
   !sirensFluteShopPath.sourceIds.includes("gamefaqs-shops-71891") ||
@@ -16174,8 +16186,8 @@ if (!lichWarning?.classification.includes("recoverable-later") ||
   !blackRobeSynthesisPath.walkthroughObjectiveIds?.includes("disc-4.memoria.lich-steals") ||
   !lichWalkthroughStep?.detail?.includes("Siren's Flute on Disc IV for 7,000 Gil") ||
   !lichWalkthroughStep.detail.includes("Black Robe from Gaia Gear + N-Kai Armlet for 8,000 Gil") ||
-  !lichWalkthroughStep.detail.includes("GameFAQs Items lists end-inventory #3 and Buy/Synth total 2 for Genji Gloves")) {
-  errors.push("Lich's one-time steals must link the Dive Spot #1 copies, the Siren's Flute Disc IV shop, the Black Robe Disc IV synthesis route, and the unresolved Genji Gloves quantity target.");
+  !lichWalkthroughStep.detail.includes("Treat #3 as contradicted and likely unattainable, not as evidence of a missing third route")) {
+  errors.push("Lich's one-time steals must link both Genji Gloves routes and source-specific quantity targets, preserving GameFAQs Items' contradicted #3 target against the documented maximum of two.");
 }
 const whiteRobeObjective = objectives.find((objective) => objective.id === "disc-3.white-robe");
 const whiteRobeChocographPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.aerial-exploration.white-robe-sea-at-dusk");
