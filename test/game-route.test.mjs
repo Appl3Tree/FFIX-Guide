@@ -109,12 +109,15 @@ test("Gizamaluke's checkpoint separates standard preparation from challenge and 
 });
 
 test("Plant Brain's checkpoint keeps optional leveling and its forced party handoff explicit", () => {
+  const enemy = enemyRecords.find((entry) => entry.id === "enemy.plant-brain");
   const section = walkthroughChapters
     .find((chapter) => chapter.areaId === "disc-1.evil-forest")
     ?.sections.find((entry) => entry.id === "plant-brain");
   const guidance = section?.preparationGuidance;
 
+  assert.ok(enemy);
   assert.ok(guidance);
+  assert.equal(enemy.preparationGuidance, guidance);
   assert.deepEqual(guidance.suggestedLevelRange, { min: 3, max: 5 });
   assert.match(guidance.levelRationale, /not a tested minimum or requirement/);
   assert.match(guidance.levelRationale, /specific to that challenge route/);
@@ -123,6 +126,7 @@ test("Plant Brain's checkpoint keeps optional leveling and its forced party hand
   assert.match(guidance.setupAdvice, /Blank joins during it/);
   assert.match(guidance.setupAdvice, /Eye Drops ready for Pollen's Darkness/);
   assert.match(guidance.setupAdvice, /no exact Blank join threshold/);
+  assert.ok(guidance.sourceIds.every((sourceId) => enemy.sourceIds.includes(sourceId)));
   assert.ok(guidance.sourceIds.every((sourceId) => section.sourceIds.includes(sourceId)));
   assert.ok(section.steps.some((step) => step.id === "plant-brain-strategy"));
 });

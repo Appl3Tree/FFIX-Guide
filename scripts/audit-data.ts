@@ -6456,6 +6456,7 @@ const plantBrainStealsEncounter = enemyEncounters.find((encounter) => encounter.
 const plantBrainStealsRecord = enemyRecords.find((enemy) => enemy.id === "enemy.plant-brain");
 const plantBrainPrepSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-1.evil-forest")?.sections.find((section) => section.id === "plant-brain");
 const plantBrainChapterPreparation = plantBrainPrepSection?.preparationGuidance;
+const plantBrainEnemyPreparation = enemyRecords.find((enemy) => enemy.id === "enemy.plant-brain")?.preparationGuidance;
 const plantBrainStealExpectations = [
   {
     slot: "common",
@@ -6494,7 +6495,7 @@ if (!plantBrainStealsObjective || !plantBrainStealsWarning || plantBrainStealsWa
   !plantBrainStealsWarning.note.includes("Jegged labels it Rare and reports 6% per connected attempt")) {
   errors.push("Plant Brain's Eye Drops and Iron Helm steals must link to their exact chance-based slots, encounter, objective, warning, and sources while preserving the Uncommon/Rare conflict.");
 }
-if (!plantBrainChapterPreparation ||
+if (!plantBrainChapterPreparation || !plantBrainEnemyPreparation || plantBrainChapterPreparation !== plantBrainEnemyPreparation ||
   plantBrainChapterPreparation.suggestedLevelRange?.min !== 3 || plantBrainChapterPreparation.suggestedLevelRange.max !== 5 ||
   !plantBrainChapterPreparation.levelRationale.includes("not a tested minimum or requirement") ||
   !plantBrainChapterPreparation.levelRationale.includes("specific to that challenge route") ||

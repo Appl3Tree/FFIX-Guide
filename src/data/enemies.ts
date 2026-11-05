@@ -3,7 +3,7 @@ import {
   disc3MistContinentFormationSpecs,
   disc4MistContinentFormationSpecs,
 } from "./mist-continent-formations.ts";
-import { antlionPreparationGuidance, battleIifaTreePreparationGuidance, blackWaltz2PreparationGuidance, burmeciaBeatrixPreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, crashSiteBakuPreparationGuidance, deathguisePreparationGuidance, gizamalukePreparationGuidance, hadesPreparationGuidance, krakenMemoriaPreparationGuidance, lichMemoriaPreparationGuidance, malirisMemoriaPreparationGuidance, maskedManPreparationGuidance, necronPreparationGuidance, qualePreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance, tantarianPreparationGuidance, tiamatMemoriaPreparationGuidance, tranceKujaPreparationGuidance } from "./preparationGuidance.ts";
+import { antlionPreparationGuidance, battleIifaTreePreparationGuidance, blackWaltz2PreparationGuidance, burmeciaBeatrixPreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, crashSiteBakuPreparationGuidance, deathguisePreparationGuidance, gizamalukePreparationGuidance, hadesPreparationGuidance, krakenMemoriaPreparationGuidance, lichMemoriaPreparationGuidance, malirisMemoriaPreparationGuidance, maskedManPreparationGuidance, necronPreparationGuidance, plantBrainPreparationGuidance, qualePreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance, tantarianPreparationGuidance, tiamatMemoriaPreparationGuidance, tranceKujaPreparationGuidance } from "./preparationGuidance.ts";
 
 export type EnemyStatField = "level" | "HP" | "MP" | "EXP" | "AP" | "Gil";
 export type EnemyTableSlot = "always" | "common" | "uncommon" | "semi-rare" | "rare";
@@ -5510,14 +5510,7 @@ const evilForestEnemyRecords: EnemyRecord[] = [
       { title: "Use Fire and steal before defeating it", detail: "Vivi's Fire and Steiner's Fire Sword exploit Plant Brain's weakness. Steal Eye Drops and Iron Helm before the one-time battle ends; Blank joins during the fight if the party needs another thief.", sourceIds: evilForestBossSources },
       { title: "Tent can disable its magic", detail: "GameFAQs describes a 50% chance for a thrown Tent to inflict Darkness and Silence, but the item also restores Plant Brain to full HP. This is an optional tactic, not a completion requirement.", sourceIds: ["gamefaqs-evil-forest-71891"] },
     ],
-    preparationGuidance: {
-      suggestedLevelRange: { min: 3, max: 5 },
-      levelRationale: "Optional comfort range summarized from secondary recommendations: VGKAMI suggests level 3, Jegged lists level 3–4, and a PlayStation no-equipment challenge guide suggests level 4–5. These are route recommendations, not a tested minimum or requirement; the 4–5 suggestion is specific to that challenge route.",
-      optionalGrinding: "Monty's spring restores HP and MP for free, so a short grind is available if the fight feels risky. It is not needed for story progress; on an Excalibur II route, follow the selected timer and EXP plan instead of adding unbudgeted battles.",
-      setupAdvice: "Arrive healed, keep Vivi able to act, use Fire and Fire Sword, and bring Eye Drops for Pollen's Darkness. Rubber Helm or Silk Shirts can reduce Thunder damage when available.",
-      confidence: "partial",
-      sourceIds: ["vgkami-evil-forest", "jegged-evil-forest", "gamefaqs-no-equipment-29826", "gamefaqs-perfect-game-41181"],
-    },
+    preparationGuidance: plantBrainPreparationGuidance,
     routeObjectiveIds: ["disc-1.evil-forest.plant-brain-steals", "disc-1.evil-forest.plant-brain-drops"],
     notes: ["GameFAQs and Jegged agree on 916 HP. The Hellplant/Plant Brain type is not assigned because the inspected boss table does not list a type.", "GameFAQs lists one guaranteed Phoenix Down and Common/Uncommon/Rare Potion slots. Jegged lists a guaranteed Phoenix Down and conditional Potion rates of 37.5%, 12.5%, and 0.4% under different rarity labels; the extra drops remain chance-based and exact slot mapping is unresolved.", "GameFAQs and Gamer Guides label Plant Brain's Iron Helm steal Uncommon; Jegged labels it Rare and reports 6% per connected attempt. The Eye Drops Common label is consistent across the inspected tables. Keep the Iron Helm rarity and odds source-scoped; no normalized rate is asserted."],
   }, evilForestChapterId, [...evilForestBossSources, "gamefaqs-evil-forest-79143", "gamerguides-evil-forest", "vgkami-evil-forest", "gamefaqs-no-equipment-29826", "gamefaqs-perfect-game-41181"], ["missable.disc-1.evil-forest.plant-brain-steals"], ["cutoff.evil-forest.escape"]),
