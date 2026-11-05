@@ -3374,6 +3374,39 @@ if (
 ) {
   errors.push("Protect Ring must retain its repeatable 8,500-point redemption, Mountain Crack #1 cache, 13-correct Ragtime reward, nine-checkpoint Nero Family reward, Hades synthesis, linked ability chapters, and source-specific end-inventory #9 target.");
 }
+const disc4InventoryCrosswalkSpecs = [
+  { slug: "power-wrist", itemId: "game-item.power-wrist", price: 5100, endQuantity: 7, buyQuantity: 7 },
+  { slug: "aegis-gloves", itemId: "game-item.aegis-gloves", price: 7000, endQuantity: 2, buyQuantity: 2 },
+  { slug: "kaiser-helm", itemId: "game-item.kaiser-helm", price: 7120, endQuantity: 3, buyQuantity: 3 },
+  { slug: "thief-hat", itemId: "game-item.thief-hat", price: 7100, endQuantity: 2, buyQuantity: 2 },
+];
+const disc4InventoryCrosswalkMatches = disc4InventoryCrosswalkSpecs.every((expected) => {
+  const item = gameItems.find((candidate) => candidate.id === expected.itemId);
+  const path = itemAcquisitionPaths.find((candidate) => candidate.id === `item-path.disc-4-shop.${expected.slug === "thief-hat" ? "black-mage-village" : "daguerreo"}.weapon-shop.${expected.slug}`);
+  const endTarget = sourceInventoryTargets.find((candidate) => candidate.id === `item-target.disc-4.final-preparations.${expected.slug}-end-inventory-${expected.endQuantity}`);
+  const buyTarget = sourceInventoryTargets.find((candidate) => candidate.id === `item-target.disc-4.final-preparations.${expected.slug}-buy-column-total-${expected.buyQuantity}`);
+  const optionalSourceTargetMatches = (target: typeof endTarget, basis: "end-inventory" | "buy-column-total") => Boolean(target)
+    && target?.itemId === expected.itemId
+    && target?.chapterId === "disc-4.final-preparations"
+    && target?.targetQuantity === (basis === "end-inventory" ? expected.endQuantity : expected.buyQuantity)
+    && target?.basis === basis
+    && target?.interpretation.includes("not a universal completion requirement")
+    && target?.sourceIds.includes("gamefaqs-items-71891");
+  return item?.sourceIds.includes("gamefaqs-items-71891")
+    && path?.itemId === expected.itemId
+    && path.chapterId === "disc-4.return-to-gaia"
+    && path.availability === "repeatable"
+    && path.cost?.currency === "gil"
+    && path.cost.amount === expected.price
+    && (expected.slug !== "thief-hat" || (path.notes?.includes("7,100") && path.notes.includes("3,350")))
+    && path.walkthroughObjectiveIds?.includes("disc-4.return-to-gaia.updated-shops")
+    && ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-gaia-71891"].every((sourceId) => path.sourceIds.includes(sourceId))
+    && optionalSourceTargetMatches(endTarget, "end-inventory")
+    && optionalSourceTargetMatches(buyTarget, "buy-column-total");
+});
+if (!disc4InventoryCrosswalkMatches) {
+  errors.push("Power Wrist, Aegis Gloves, Kaiser Helm, and Thief Hat must retain their Disc IV shop recovery, updated-shops links, GameFAQs Items source, and separate end-inventory / Buy column targets.");
+}
 const deadPepperSourceIds = ["gamefaqs-items-71891", "gamefaqs-chocobo-hot-cold-71891", "rpgsite-ffix-chocobo-guide"];
 const deadPepperItem = gameItems.find((item) => item.id === "game-item.dead-pepper");
 const deadPepperDigPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.aerial-exploration.dead-pepper-hot-cold-dig");
