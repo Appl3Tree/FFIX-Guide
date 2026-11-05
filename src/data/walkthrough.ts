@@ -1,5 +1,5 @@
 import type { WalkthroughChapter } from "./guide";
-import { antlionPreparationGuidance, battleIifaTreePreparationGuidance, blackWaltz2PreparationGuidance, burmeciaBeatrixPreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, crashSiteBakuPreparationGuidance, deathguisePreparationGuidance, gizamalukePreparationGuidance, hadesPreparationGuidance, krakenMemoriaPreparationGuidance, lichMemoriaPreparationGuidance, malirisMemoriaPreparationGuidance, maskedManPreparationGuidance, necronPreparationGuidance, plantBrainPreparationGuidance, qualePreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance, tantarianPreparationGuidance, tiamatMemoriaPreparationGuidance, tranceKujaPreparationGuidance } from "./preparationGuidance.ts";
+import { antlionPreparationGuidance, battleIifaTreePreparationGuidance, blackWaltz2PreparationGuidance, burmeciaBeatrixPreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, crashSiteBakuPreparationGuidance, deathguisePreparationGuidance, gizamalukePreparationGuidance, hadesPreparationGuidance, krakenMemoriaPreparationGuidance, lichMemoriaPreparationGuidance, malirisMemoriaPreparationGuidance, maskedManPreparationGuidance, necronPreparationGuidance, plantBrainPreparationGuidance, prisonCageSequencePreparationGuidance, qualePreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance, tantarianPreparationGuidance, tiamatMemoriaPreparationGuidance, tranceKujaPreparationGuidance } from "./preparationGuidance.ts";
 import {
   chocoboBeachLocations,
   chocoboBeachObjectiveId,
@@ -268,6 +268,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         title: "Crash Site — Phoenix Down and the Prison Cages",
         summary: "The first two encounters are scripted and teach Trance. The first cage can cause a Game Over if Garnet is drained to zero HP.",
         sourceIds: ["gamefaqs-evil-forest-71891", "jegged-evil-forest", "vgkami-evil-forest", "gamerguides-evil-forest", "jegged-treasure-hunter", "gamefaqs-chocobo-hot-cold-ysf-9771"],
+        preparationGuidance: prisonCageSequencePreparationGuidance,
         steps: [
           {
             id: "forest-keeper-ate",

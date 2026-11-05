@@ -5981,19 +5981,21 @@ const prisonCageGarnet = enemyRecords.find((enemy) => enemy.id === "enemy.prison
 const prisonCageGarnetPreparation = prisonCageGarnet?.preparationGuidance;
 const prisonCageViviPreparation = broadswordEnemy?.preparationGuidance;
 const prisonCageRouteSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-1.evil-forest")?.sections.find((section) => section.id === "crash-site-and-prison-cages");
+const prisonCageRoutePreparation = prisonCageRouteSection?.preparationGuidance;
 const prisonCageGarnetStep = prisonCageRouteSection?.steps.find((step) => step.id === "prison-cage-garnet");
 const prisonCageViviStep = prisonCageRouteSection?.steps.find((step) => step.id === "prison-cage-vivi");
-if (!prisonCageGarnetPreparation || prisonCageGarnetPreparation.suggestedLevelRange !== undefined ||
-  !prisonCageGarnetPreparation.levelRationale.includes("Level 2") ||
-  !prisonCageGarnetPreparation.optionalGrinding.includes("do not recommend grinding") ||
+if (!prisonCageGarnetPreparation || !prisonCageViviPreparation ||
+  prisonCageGarnetPreparation !== prisonCageViviPreparation || prisonCageGarnetPreparation !== prisonCageRoutePreparation ||
+  prisonCageGarnetPreparation.suggestedLevelRange !== undefined ||
+  !prisonCageGarnetPreparation.levelRationale.includes("Both Prison Cage forms are Level 2") ||
+  !prisonCageGarnetPreparation.optionalGrinding.includes("No reviewed route recommends grinding") ||
   !prisonCageGarnetPreparation.setupAdvice.includes("Free Energy") || !prisonCageGarnetPreparation.setupAdvice.includes("Tidal Flame") ||
-  !prisonCageGarnetPreparation.setupAdvice.includes("After two Absorb attacks") ||
-  !prisonCageGarnetPreparation.sourceIds.includes("gamefaqs-evil-forest-71891") ||
-  !prisonCageViviPreparation || prisonCageViviPreparation.suggestedLevelRange !== undefined ||
-  !prisonCageViviPreparation.levelRationale.includes("Level 2") ||
-  !prisonCageViviPreparation.setupAdvice.includes("no pause to prepare") ||
-  !prisonCageViviPreparation.setupAdvice.includes("Broadsword and Uncommon Leather Wrist") ||
-  !prisonCageViviPreparation.setupAdvice.includes("Potion after two Absorb") ||
+  !prisonCageGarnetPreparation.setupAdvice.includes("Heal Garnet with a Potion after two Absorbs") ||
+  !prisonCageGarnetPreparation.setupAdvice.includes("second capture starts immediately with no setup pause") ||
+  !prisonCageGarnetPreparation.setupAdvice.includes("Common Broadsword and Uncommon Leather Wrist") ||
+  !prisonCageGarnetPreparation.setupAdvice.includes("heal after two Absorbs or stop stealing") ||
+  !prisonCageGarnetPreparation.setupAdvice.includes("GameFAQs lists 533 and Jegged 513") ||
+  !["gamefaqs-evil-forest-71891", "jegged-evil-forest"].every((sourceId) => prisonCageGarnetPreparation.sourceIds.includes(sourceId) && prisonCageRouteSection?.sourceIds.includes(sourceId)) ||
   !prisonCageGarnetStep?.detail.includes("no party-level target") ||
   !prisonCageViviStep?.text.includes("no preparation pause") ||
   !prisonCageViviStep?.detail.includes("GameFAQs reports 533 HP")) {

@@ -91,6 +91,14 @@ export const crashSiteBakuPreparationGuidance: ChapterPreparationGuidance = {
   sourceIds: ["gamefaqs-evil-forest-71891", "jegged-evil-forest", "rpgclassics-bestiary-a-c", "vgkami-evil-forest", "gamefaqs-walkthrough-15690"],
 };
 
+export const prisonCageSequencePreparationGuidance: ChapterPreparationGuidance = {
+  levelRationale: "Both Prison Cage forms are Level 2 enemy entries, not party-level recommendations. Reviewed routes set no player-level target, and the second fight begins immediately after the first.",
+  optionalGrinding: "No reviewed route recommends grinding for this scripted rescue sequence. The second form follows without a preparation pause; preserve healing items and watch each captive's HP.",
+  setupAdvice: "First fight: Zidane enters Trance, so use Free Energy rather than Tidal Flame, which also hits Garnet. Heal Garnet with a Potion after two Absorbs before another drain can KO her; Trance does not carry to the next fight. The second capture starts immediately with no setup pause. Vivi automatically casts Fire while captive; have Zidane try the Common Broadsword and Uncommon Leather Wrist steals while Vivi is safe, but heal after two Absorbs or stop stealing if Vivi is in danger. Either captive's KO causes a Game Over. HP reports for the second cage differ: GameFAQs lists 533 and Jegged 513.",
+  confidence: "disputed",
+  sourceIds: ["gamefaqs-evil-forest-71891", "jegged-evil-forest"],
+};
+
 export const plantBrainPreparationGuidance: ChapterPreparationGuidance = {
   suggestedLevelRange: { min: 3, max: 5 },
   levelRationale: "Optional comfort range summarized from secondary recommendations: VGKAMI suggests level 3, Jegged lists level 3–4, and a PlayStation no-equipment challenge guide suggests level 4–5. These are route recommendations, not a tested minimum or requirement; the 4–5 suggestion is specific to that challenge route.",

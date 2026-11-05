@@ -92,6 +92,26 @@ try {
         };
         if (!gizamalukePreparation.visible || !gizamalukePreparation.hasRouteCaveats || !gizamalukePreparation.hasPracticalSetup || gizamalukeSources === 0 || gizamalukeLayout.document > gizamalukeLayout.viewport) failureCount += 1;
         console.log(JSON.stringify({ route, width, gizamalukePreparation }));
+
+        await page.locator(".chapter-title-button").filter({ hasText: "Evil Forest" }).click();
+        const prisonCageSection = page.locator(".walkthrough-section").filter({
+          has: page.getByRole("heading", { name: /Crash Site.*Prison Cages/ }),
+        });
+        const prisonCagePanel = prisonCageSection.locator(".chapter-preparation-guidance");
+        await prisonCagePanel.waitFor({ state: "visible" });
+        const prisonCageText = await prisonCagePanel.textContent() ?? "";
+        const prisonCageSources = await prisonCageSection.locator(".walkthrough-sources a").count();
+        const prisonCageLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
+        const prisonCagePreparation = {
+          visible: await prisonCagePanel.isVisible(),
+          hasSequenceAndLevelContext: /Both Prison Cage forms are Level 2/.test(prisonCageText) && /No reviewed route recommends grinding/.test(prisonCageText),
+          hasCaptiveAndStealAdvice: /Tidal Flame/.test(prisonCageText) && /Common Broadsword/.test(prisonCageText) && /Leather Wrist/.test(prisonCageText),
+          hasHpDispute: /GameFAQs lists 533 and Jegged 513/.test(prisonCageText),
+          sourceLinks: prisonCageSources,
+          ...prisonCageLayout,
+        };
+        if (!prisonCagePreparation.visible || !prisonCagePreparation.hasSequenceAndLevelContext || !prisonCagePreparation.hasCaptiveAndStealAdvice || !prisonCagePreparation.hasHpDispute || prisonCageSources === 0 || prisonCageLayout.document > prisonCageLayout.viewport) failureCount += 1;
+        console.log(JSON.stringify({ route, width, prisonCagePreparation }));
       }
 
       if (route === "reference" && width === 320) {

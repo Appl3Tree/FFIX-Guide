@@ -3,7 +3,7 @@ import {
   disc3MistContinentFormationSpecs,
   disc4MistContinentFormationSpecs,
 } from "./mist-continent-formations.ts";
-import { antlionPreparationGuidance, battleIifaTreePreparationGuidance, blackWaltz2PreparationGuidance, burmeciaBeatrixPreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, crashSiteBakuPreparationGuidance, deathguisePreparationGuidance, gizamalukePreparationGuidance, hadesPreparationGuidance, krakenMemoriaPreparationGuidance, lichMemoriaPreparationGuidance, malirisMemoriaPreparationGuidance, maskedManPreparationGuidance, necronPreparationGuidance, plantBrainPreparationGuidance, qualePreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance, tantarianPreparationGuidance, tiamatMemoriaPreparationGuidance, tranceKujaPreparationGuidance } from "./preparationGuidance.ts";
+import { antlionPreparationGuidance, battleIifaTreePreparationGuidance, blackWaltz2PreparationGuidance, burmeciaBeatrixPreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, crashSiteBakuPreparationGuidance, deathguisePreparationGuidance, gizamalukePreparationGuidance, hadesPreparationGuidance, krakenMemoriaPreparationGuidance, lichMemoriaPreparationGuidance, malirisMemoriaPreparationGuidance, maskedManPreparationGuidance, necronPreparationGuidance, plantBrainPreparationGuidance, prisonCageSequencePreparationGuidance, qualePreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance, tantarianPreparationGuidance, tiamatMemoriaPreparationGuidance, tranceKujaPreparationGuidance } from "./preparationGuidance.ts";
 
 export type EnemyStatField = "level" | "HP" | "MP" | "EXP" | "AP" | "Gil";
 export type EnemyTableSlot = "always" | "common" | "uncommon" | "semi-rare" | "rare";
@@ -5422,13 +5422,7 @@ const evilForestEnemyRecords: EnemyRecord[] = [
     strategies: [
       { title: "Keep Garnet alive", detail: "Absorb drains Garnet's HP. Heal her before a third successful drain can cause a Game Over, and use Zidane's automatic Trance on the cage rather than Tidal Flame.", sourceIds: evilForestBossSources },
     ],
-    preparationGuidance: {
-      levelRationale: "Level 2 is this Prison Cage form's enemy stat. It is the first scripted rescue battle; the examined routes do not give a party-level target.",
-      optionalGrinding: "The reviewed routes do not recommend grinding for this scripted encounter. Prioritize Garnet's survival: her KO causes a Game Over, so manage her HP rather than extending the fight.",
-      setupAdvice: "Zidane enters Trance automatically. Use Free Energy on the cage and do not use Tidal Flame, which also hits Garnet. The cage is weak to Fire and has nothing to steal. After two Absorb attacks, use a Potion on Garnet before the next drain can KO her. Trance does not carry into the immediately following Prison Cage fight, so use it now.",
-      confidence: "partial",
-      sourceIds: evilForestBossSources,
-    },
+    preparationGuidance: prisonCageSequencePreparationGuidance,
     routeObjectiveIds: ["disc-1.evil-forest.getting-emotional"],
     notes: ["The first scripted boss fight begins with Zidane in Trance and is the supported Steam Getting Emotional trigger."],
   }, evilForestChapterId, [...evilForestBossSources, "steam-achievements"]),
@@ -5463,13 +5457,7 @@ const evilForestEnemyRecords: EnemyRecord[] = [
     strategies: [
       { title: "Attempt both equipment steals", detail: "The second battle is the first Prison Cage encounter with stealable equipment. Broadsword is Common and Leather Wrist is Uncommon; either attempt can fail. Heal Vivi after repeated Absorb attacks and retry before finishing the boss.", sourceIds: prisonCageViviStealSources },
     ],
-    preparationGuidance: {
-      levelRationale: "Level 2 is the Prison Cage's enemy stat. The sources do not recommend a party level for this immediate second rescue fight; its HP is disputed at 513 or 533.",
-      optionalGrinding: "No reviewed source recommends grinding for the second cage. The fight starts immediately after the Garnet battle, and Vivi's HP—not party level—is the practical limit while Zidane steals.",
-      setupAdvice: "There is no pause to prepare between cage battles. Vivi starts trapped and casts Fire for about 80 damage whenever his turn arrives, but Absorb can still KO him and cause a Game Over. Have Zidane try the Common Broadsword and Uncommon Leather Wrist steals while Vivi is safe; the rates differ by source and either attempt can fail. Use a Potion after two Absorb attacks, or stop stealing and finish the cage if Vivi is in danger. The cage is weak to Fire, and its HP is listed as 533 by GameFAQs versus 513 by Jegged.",
-      confidence: "disputed",
-      sourceIds: prisonCageViviStealSources,
-    },
+    preparationGuidance: prisonCageSequencePreparationGuidance,
     routeObjectiveIds: ["disc-1.evil-forest.prison-cage-steals"],
     notes: [
       "The two sources disagree on the second battle's HP: GameFAQs lists 533 and Jegged repeats 513. Both values are preserved without assuming cross-release parity.",
