@@ -1132,8 +1132,9 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "lindblum-base-level-pickups",
             kind: "pickup",
-            text: "Return to the castle and take the lift to Base Level. Ride the trolley to Serpent's Gate and collect the Wyerd Card from the far north end of the platform. Then ride to Dragon's Gate, speak to Moonte, check Mognet for Stiltzkin's letter, save, and take the Tent from the hidden chest behind the platform.",
-            detail: "The Dragon's Gate merchant sells Softs. Once the Base Level and Mognet checks are complete, exit to the world map; the next chapter covers the optional Lindblum Kingdom route before heading to Burmecia.",
+            text: "Return to the castle and take the lift to Base Level. Ride the trolley to Serpent's Gate and collect the Wyerd Card from the far north end of the platform. Then ride to Dragon's Gate, review the merchant's listed supplies if useful, speak to Moonte, check Mognet for Stiltzkin's letter, save, and take the Tent from the hidden chest behind the platform.",
+            detail: "GameFAQs Shops' first Lindblum table lists Potion (50 Gil), Phoenix Down (150), Echo Screen (50), Soft (100), Antidote (50), Eye Drops (50), and Tent (800) at Dragon's Gate; its Disc I walkthrough explicitly calls out Softs at this Base Level stop. The separately headed Disc II table documents a later Dragon's Gate inventory. Quest Compendium's search-indexed Lindblum list also names Hi-Potion at Dragon's Gate, but GameFAQs' first and Disc II tables omit it; its page could not be retrieved and gives no price, so treat Hi-Potion as a candidate and check the displayed menu. The first shop table has no explicit disc label, and live stock/release timing remains unverified. Once the Base Level and Mognet checks are complete, exit to the world map; the next chapter covers the optional Lindblum Kingdom route before heading to Burmecia.",
+            objectiveIds: ["disc-1.lindblum.dragon-gate-shop-stock"],
           },
           {
             id: "lindblum-first-visit-pickup-check",

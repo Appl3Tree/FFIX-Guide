@@ -49,6 +49,55 @@ test("Game8's Disc II Conde Petie listing is linked without resolving live stock
   assert.ok(shoppingStep?.detail?.includes("none of these published tables confirms live stock by release/build"));
 });
 
+test("first-visit Dragon's Gate supplies map to separate source-scoped routes", () => {
+  const source = sources.find((entry) => entry.id === "questcompendium-lindblum");
+  const objective = objectives.find((entry) => entry.id === "disc-1.lindblum.dragon-gate-shop-stock");
+  const step = walkthroughChapters.find((chapter) => chapter.areaId === "disc-1.lindblum")
+    ?.sections.flatMap((section) => section.steps).find((entry) => entry.id === "lindblum-base-level-pickups");
+  const products = [
+    ["potion", 50],
+    ["phoenix-down", 150],
+    ["echo-screen", 50],
+    ["soft", 100],
+    ["antidote", 50],
+    ["eye-drops", 50],
+    ["tent", 800],
+  ];
+  const paths = products.map(([slug]) => itemAcquisitionPaths.find((path) =>
+    path.id === `item-path.disc-1.lindblum.dragon-gate-${slug}-shop`));
+  const hiPotion = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.lindblum.dragon-gate-hi-potion-shop-candidate");
+
+  assert.equal(source?.url, "https://questcompendium.com/guides/final-fantasy-ix/lindblum/");
+  assert.match(source?.notes ?? "", /Direct retrieval of both pages returned cache misses/);
+  assert.match(source?.notes ?? "", /Hi-Potion row conflicts/);
+  assert.equal(objective?.category, "collection");
+  assert.ok(objective?.sourceIds.includes("gamefaqs-shops-71891"));
+  assert.ok(objective?.sourceIds.includes("questcompendium-lindblum"));
+  assert.equal(paths.length, 7);
+  for (const [index, [slug, price]] of products.entries()) {
+    const path = paths[index];
+    assert.ok(path, `${slug} has a first-visit Dragon's Gate path`);
+    assert.equal(path?.itemId, `game-item.${slug}`);
+    assert.equal(path?.chapterId, "disc-1.lindblum");
+    assert.equal(path?.shopId, "lindblum.dragons-gate-merchant");
+    assert.equal(path?.cost?.amount, price);
+    assert.equal(path?.availability, "window-unverified");
+    assert.ok(path?.walkthroughObjectiveIds?.includes("disc-1.lindblum.dragon-gate-shop-stock"));
+    assert.ok(path?.sourceIds.includes("gamefaqs-shops-71891"));
+  }
+  assert.ok(paths.find((path) => path?.itemId === "game-item.soft")?.sourceIds.includes("gamefaqs-lindblum-71891"));
+  assert.equal(hiPotion?.itemId, "game-item.hi-potion");
+  assert.equal(hiPotion?.method, "shop-candidate");
+  assert.equal(hiPotion?.cost, undefined);
+  assert.equal(hiPotion?.availability, "window-unverified");
+  assert.match(hiPotion?.conditions ?? "", /source-disputed candidate, not a confirmed purchase route/);
+  assert.ok(hiPotion?.sourceIds.includes("questcompendium-lindblum"));
+  assert.ok(hiPotion?.sourceIds.includes("gamefaqs-shops-71891"));
+  assert.ok(step?.objectiveIds?.includes("disc-1.lindblum.dragon-gate-shop-stock"));
+  assert.ok(step?.detail?.includes("first and Disc II tables omit it"));
+  assert.ok(step?.detail?.includes("check the displayed menu"));
+});
+
 test("Game8's post-attack Lindblum table crosswalks all 36 listed shop products", () => {
   const source = sources.find((entry) => entry.id === "game8-lindblum-post-attack");
   const expectedPrices = new Map([
@@ -1239,7 +1288,7 @@ test("Soft acquisition paths include repeatable shops and late-game recovery rou
     ["item-path.disc-3.on-the-high-seas.soft-alexandria-shop", "alexandria.item-shop.disc-3-4", "shop"],
   ];
 
-  assert.equal(softPaths.length, 34);
+  assert.equal(softPaths.length, 35);
   assert.ok(gameItems.find((item) => item.id === "game-item.soft")?.sourceIds.includes("gamefaqs-shops-71891"));
   assert.ok(gameItems.find((item) => item.id === "game-item.soft")?.sourceIds.includes("game8-lindblum-post-attack"));
   for (const [pathId, shopId, method] of shops) {
@@ -1255,6 +1304,10 @@ test("Soft acquisition paths include repeatable shops and late-game recovery rou
 
   const blackMageVillage = softPaths.find((path) => path.id === shops[2][0]);
   assert.match(blackMageVillage?.conditions ?? "", /rest of the game/);
+  const firstLindblumDragonGate = softPaths.find((path) => path.id === "item-path.disc-1.lindblum.dragon-gate-soft-shop");
+  assert.equal(firstLindblumDragonGate?.availability, "window-unverified");
+  assert.equal(firstLindblumDragonGate?.shopId, "lindblum.dragons-gate-merchant");
+  assert.equal(firstLindblumDragonGate?.cost?.amount, 100);
   const dragonGate = softPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.dragon-gate-soft-shop");
   assert.ok(dragonGate, "the Disc II Dragon's Gate supply route is cataloged");
   assert.equal(dragonGate?.availability, "window-unverified");

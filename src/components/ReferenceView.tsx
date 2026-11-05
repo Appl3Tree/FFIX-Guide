@@ -24,6 +24,7 @@ const acquisitionMethodLabels: Record<string, string> = {
   "fixed-pickup": "Pickup",
   "moogle-shop": "Moogle shop",
   shop: "Shop",
+  "shop-candidate": "Shop candidate",
   mogshop: "Mogshop",
   "mognet-reward": "Mognet reward",
   "quest-reward": "Quest reward",

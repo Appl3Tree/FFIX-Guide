@@ -14475,6 +14475,52 @@ if (
 ) {
   errors.push("Dragoos' nine pre-Cleyra stock paths must link exact prices to the post-Festival Lindblum checkpoint and preserve the shop-window versus item-type distinction.");
 }
+const dragonGateDisc1StockObjective = objectivesById.get("disc-1.lindblum.dragon-gate-shop-stock");
+const dragonGateDisc1StockSpecs: [string, string, number][] = [
+  ["item-path.disc-1.lindblum.dragon-gate-potion-shop", "game-item.potion", 50],
+  ["item-path.disc-1.lindblum.dragon-gate-phoenix-down-shop", "game-item.phoenix-down", 150],
+  ["item-path.disc-1.lindblum.dragon-gate-echo-screen-shop", "game-item.echo-screen", 50],
+  ["item-path.disc-1.lindblum.dragon-gate-soft-shop", "game-item.soft", 100],
+  ["item-path.disc-1.lindblum.dragon-gate-antidote-shop", "game-item.antidote", 50],
+  ["item-path.disc-1.lindblum.dragon-gate-eye-drops-shop", "game-item.eye-drops", 50],
+  ["item-path.disc-1.lindblum.dragon-gate-tent-shop", "game-item.tent", 800],
+];
+const dragonGateDisc1StockPaths = dragonGateDisc1StockSpecs.map(([pathId]) => itemAcquisitionPaths.find((path) => path.id === pathId));
+const dragonGateHiPotionCandidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.lindblum.dragon-gate-hi-potion-shop-candidate");
+const dragonGateDisc1StockSource = sources.find((source) => source.id === "questcompendium-lindblum");
+const dragonGateDisc1StockStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-1.lindblum")
+  ?.sections.flatMap((section) => section.steps).find((step) => step.id === "lindblum-base-level-pickups");
+if (
+  !dragonGateDisc1StockObjective ||
+  dragonGateDisc1StockObjective.category !== "collection" ||
+  !dragonGateDisc1StockObjective.chapterIds?.includes("disc-1.lindblum") ||
+  !["gamefaqs-lindblum-71891", "gamefaqs-shops-71891", "questcompendium-lindblum"].every((sourceId) => dragonGateDisc1StockObjective.sourceIds.includes(sourceId)) ||
+  dragonGateDisc1StockPaths.some((path, index) => !path ||
+    path.itemId !== dragonGateDisc1StockSpecs[index][1] ||
+    path.chapterId !== "disc-1.lindblum" ||
+    path.method !== "shop" ||
+    path.availability !== "window-unverified" ||
+    path.shopId !== "lindblum.dragons-gate-merchant" ||
+    path.cost?.amount !== dragonGateDisc1StockSpecs[index][2] ||
+    !path.walkthroughObjectiveIds?.includes("disc-1.lindblum.dragon-gate-shop-stock") ||
+    !path.sourceIds.includes("gamefaqs-shops-71891")) ||
+  !dragonGateDisc1StockPaths.find((path) => path?.itemId === "game-item.soft")?.sourceIds.includes("gamefaqs-lindblum-71891") ||
+  !dragonGateHiPotionCandidate ||
+  dragonGateHiPotionCandidate.itemId !== "game-item.hi-potion" ||
+  dragonGateHiPotionCandidate.method !== "shop-candidate" ||
+  dragonGateHiPotionCandidate.cost !== undefined ||
+  dragonGateHiPotionCandidate.availability !== "window-unverified" ||
+  !dragonGateHiPotionCandidate.conditions?.includes("source-disputed candidate, not a confirmed purchase route") ||
+  !dragonGateHiPotionCandidate.sourceIds.includes("questcompendium-lindblum") ||
+  !dragonGateHiPotionCandidate.sourceIds.includes("gamefaqs-shops-71891") ||
+  !dragonGateDisc1StockSource?.notes.includes("Direct retrieval of both pages returned cache misses") ||
+  !dragonGateDisc1StockSource.notes.includes("Hi-Potion row conflicts") ||
+  !dragonGateDisc1StockStep?.objectiveIds?.includes("disc-1.lindblum.dragon-gate-shop-stock") ||
+  !dragonGateDisc1StockStep.detail?.includes("The separately headed Disc II table documents a later Dragon's Gate inventory") ||
+  !dragonGateDisc1StockStep.detail.includes("check the displayed menu")
+) {
+  errors.push("The first-visit Dragon's Gate routes must cover the seven priced GameFAQs supplies while keeping Quest Compendium's unpriced Hi-Potion claim as a source-disputed candidate.");
+}
 const returnLindblumShopObjective = objectivesById.get("disc-2.return-to-lindblum.optional-shop-stock");
 const returnLindblumShopSpecs: [string, string, number, string][] = [
   ["item-path.disc-2.return-to-lindblum.bandana-shop", "game-item.bandana", 500, "Dragoos' Weapon Shop (Disc II)"],

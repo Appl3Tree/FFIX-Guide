@@ -1568,6 +1568,14 @@ export const sources = [
     notes: "The Dali page describes the initial village visit and lists Eve's Armory inventory, but gives no prices, disc/build timing, or completeness claim. Compared with GameFAQs Shops' opening Dali table, it adds Steepled Hat and Bronze Vest while omitting Wrist, Feather Hat, Bronze Helm, and Bronze Armor. The site discloses AI-assisted writing and provides no supporting citation for these shop entries; treat this list as a discovery lead only, not proof of stock, stock windows, or an acquisition route.",
   },
   {
+    id: "questcompendium-lindblum",
+    title: "Lindblum — Final Fantasy IX: Loot & Quest Compendium",
+    publisher: "Quest Compendium",
+    url: "https://questcompendium.com/guides/final-fantasy-ix/lindblum/",
+    accessed: "2026-11-05",
+    notes: "The search-indexed Lindblum page lists Dragon's Gate Merchant stock as Potion, Hi-Potion, Phoenix Down, and Tent; its separate Dragon's Gate page describes the route toward Gizamaluke's Grotto after the Festival of the Hunt. Direct retrieval of both pages returned cache misses, so the snippets provide no prices, release/build, or claim that either list is exhaustive. Its Hi-Potion row conflicts with GameFAQs' first-Lindblum and Disc II Dragon's Gate tables, which omit Hi-Potion. Treat this as a discovery lead and preserve Hi-Potion as an unpriced, window-unverified candidate only.",
+  },
+  {
     id: "cavesofnarshe-dali-walkthrough",
     title: "Dali and the Waltz walkthrough",
     publisher: "Caves of Narshe",

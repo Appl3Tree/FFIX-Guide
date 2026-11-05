@@ -20,6 +20,7 @@ export type ItemAcquisitionMethod =
   | "fixed-pickup"
   | "moogle-shop"
   | "shop"
+  | "shop-candidate"
   | "mogshop"
   | "mognet-reward"
   | "quest-reward"
@@ -4571,7 +4572,7 @@ export const gameItems: GameItem[] = ([
   { id: "game-item.leather-wrist", name: "Leather Wrist", category: "equipment", sourceIds: [...new Set([...leatherWristReferenceSources, ...daliUndergroundSources, ...prisonCageViviStealPathSources])], verification: "partial" },
   { id: "game-item.kupo-nut", name: "Kupo Nut", category: "key-item", sourceIds: [...burmeciaSources, ...lindblumFirstVisitPickupSources, "gamefaqs-kupo-nuts-71891", "gamefaqs-moogle-faq-23306", ...mountGulugSources], verification: "partial" },
   { id: "game-item.holy-bell", name: "Holy Bell", category: "key-item", sourceIds: grottoHolyBellSources, verification: "partial" },
-  { id: "game-item.hi-potion", name: "Hi-Potion", category: "consumable", sourceIds: [...new Set([...earlyChocographTreasureSources, ...burmeciaSources, ...burmeciaArchPickupSources, ...observatoryMountainPickupSources, ...lindblumFirstVisitPickupSources, ...iifaTreeSources, ...ipsensMogshopReentrySources, "jegged-stiltzkin", ...oeilvertSources, ...iceCavernBossDropSources, "gamefaqs-enemy-list-71891", "jegged-bestiary-ogre", "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops"])], verification: "partial" },
+  { id: "game-item.hi-potion", name: "Hi-Potion", category: "consumable", sourceIds: [...new Set([...earlyChocographTreasureSources, ...burmeciaSources, ...burmeciaArchPickupSources, ...observatoryMountainPickupSources, ...lindblumFirstVisitPickupSources, ...iifaTreeSources, ...ipsensMogshopReentrySources, "jegged-stiltzkin", ...oeilvertSources, ...iceCavernBossDropSources, "gamefaqs-enemy-list-71891", "jegged-bestiary-ogre", "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "questcompendium-lindblum"])], verification: "partial" },
   { id: "game-item.shield-armor", name: "Shield Armor", category: "equipment", sourceIds: ["gamefaqs-equipment-33383", ...oeilvertSources, "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops"], verification: "partial" },
   { id: "game-item.power-vest", name: "Power Vest", category: "equipment", sourceIds: ["gamefaqs-equipment-33383", ...oeilvertSources, "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops"], verification: "partial" },
   { id: "game-item.feather-boots", name: "Feather Boots", category: "equipment", sourceIds: [...oeilvertSources, "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-on-the-high-seas-71891", "gamefaqs-treno-auction-71891", "gamefaqs-memoria-71891", "rpgclassics-memoria", "rpgclassics-synthesis", "jegged-synthesis", "gorillawiki-treno-shops", "ffexodus-synthesis"], verification: "partial" },
@@ -5589,6 +5590,45 @@ const lindblumPostAttackShopPaths: ItemAcquisitionPath[] = lindblumPostAttackSho
   walkthroughObjectiveIds: ["disc-2.return-to-lindblum.optional-shop-stock"],
   sourceIds: ["gamefaqs-shops-71891", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565", "gamefaqs-return-to-lindblum-71891"],
 }));
+
+const dragonGateDisc1ShopInputs: Array<[string, string, number]> = [
+  ["potion", "Potion", 50],
+  ["phoenix-down", "Phoenix Down", 150],
+  ["echo-screen", "Echo Screen", 50],
+  ["soft", "Soft", 100],
+  ["antidote", "Antidote", 50],
+  ["eye-drops", "Eye Drops", 50],
+  ["tent", "Tent", 800],
+];
+
+const dragonGateDisc1ShopPaths: ItemAcquisitionPath[] = dragonGateDisc1ShopInputs.map(([slug, itemName, price]) => ({
+  id: `item-path.disc-1.lindblum.dragon-gate-${slug}-shop`,
+  itemId: `game-item.${slug}`,
+  chapterId: "disc-1.lindblum",
+  method: "shop",
+  quantity: 1,
+  availability: "window-unverified",
+  shopId: "lindblum.dragons-gate-merchant",
+  shopName: "Dragon's Gate Merchant (first Lindblum table)",
+  cost: { currency: "gil", amount: price },
+  conditions: `GameFAQs Shops' first Lindblum/Dragon's Gate table lists ${itemName} for ${price.toLocaleString("en-US")} Gil; its separately headed Disc II table documents a later Dragon's Gate inventory. The Disc I Lindblum walkthrough places this merchant at the post-Festival Base Level stop and explicitly calls out Softs. The first shop table itself is not labeled by disc, and exact live stock timing or release behavior is unverified; check the displayed menu.`,
+  walkthroughObjectiveIds: ["disc-1.lindblum.dragon-gate-shop-stock"],
+  sourceIds: ["gamefaqs-shops-71891", ...(slug === "soft" ? ["gamefaqs-lindblum-71891"] : [])],
+}));
+
+const dragonGateDisc1HiPotionCandidate: ItemAcquisitionPath = {
+  id: "item-path.disc-1.lindblum.dragon-gate-hi-potion-shop-candidate",
+  itemId: "game-item.hi-potion",
+  chapterId: "disc-1.lindblum",
+  method: "shop-candidate",
+  quantity: 1,
+  availability: "window-unverified",
+  shopId: "lindblum.dragons-gate-merchant",
+  shopName: "Dragon's Gate Merchant (Hi-Potion candidate)",
+  conditions: "Quest Compendium's search-indexed Lindblum page lists Hi-Potion among Dragon's Gate Merchant supplies, but its direct page returned a cache miss. GameFAQs' first Lindblum and Disc II Dragon's Gate tables omit Hi-Potion; the search result provides no price or release/build. Preserve this as a source-disputed candidate, not a confirmed purchase route, and inspect the displayed menu.",
+  walkthroughObjectiveIds: ["disc-1.lindblum.dragon-gate-shop-stock"],
+  sourceIds: ["questcompendium-lindblum", "gamefaqs-lindblum-71891", "gamefaqs-shops-71891"],
+};
 
 const game8PostAttackLindblumSupplyInputs: Array<[string, string, number]> = [
   ["echo-screen", "Echo Screen", 50],
@@ -10210,6 +10250,8 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...cleyraShopStockPaths,
   ...summitStationAdditionalShopPaths,
   ...lindblumPostAttackShopPaths,
+  ...dragonGateDisc1ShopPaths,
+  dragonGateDisc1HiPotionCandidate,
   ...game8PostAttackLindblumSupplyPaths,
   ...cleyraLaterRecoveryPaths,
   ...cleyraFixedPickupPaths,
