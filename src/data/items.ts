@@ -4733,6 +4733,9 @@ export const gameItems: GameItem[] = ([
   .map((item) => opatilCondePetieShopItemIds.has(item.id)
     ? { ...item, sourceIds: [...new Set([...item.sourceIds, "opatil-conde-petie-map"])] }
     : item)
+  .map((item) => opatilCondePetieShopItemIds.has(item.id)
+    ? { ...item, sourceIds: [...new Set([...item.sourceIds, "game8-conde-petie"])] }
+    : item)
   .map((item) => game8SummitStationShopItemIds.has(item.id)
     ? { ...item, sourceIds: [...new Set([...item.sourceIds, "game8-south-gate-summit-shop"])] }
     : item)
@@ -20782,11 +20785,13 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   const condePetiePriceNote = !isCondePetieShopPath
     ? ""
     : path.itemId === "game-item.multina-racket"
-    ? " At Conde Petie, GameFAQs Shops, RPGClassics Shops, the Caves of Narshe Disc II map, Cour89, DrSlice, and Opa-Til list 750 Gil, while Xiamut lists 700 Gil."
+    ? " At Conde Petie, GameFAQs Shops, RPGClassics Shops, the Caves of Narshe Disc II map, Cour89, DrSlice, Game8, and Opa-Til list 750 Gil, while Xiamut lists 700 Gil."
     : path.itemId === "game-item.stardust-rod"
-      ? " At Conde Petie, GameFAQs Shops lists 750 Gil; RPGClassics Shops, Xiamut, Cour89, DrSlice, and Opa-Til list 760 Gil; and the Caves of Narshe Disc II map lists 1,100 Gil. Caves' general rods reference lists 750 Gil."
+      ? " At Conde Petie, GameFAQs Shops lists 750 Gil; RPGClassics Shops, Xiamut, Cour89, DrSlice, Game8, and Opa-Til list 760 Gil; and the Caves of Narshe Disc II map lists 1,100 Gil. Caves' general rods reference lists 750 Gil."
       : path.itemId === "game-item.magician-cloak"
-        ? " At Conde Petie, GameFAQs Shops, RPGClassics Shops, the Caves of Narshe Disc II map, Cour89, DrSlice, and Opa-Til list 1,850 Gil, while Xiamut lists 2,000 Gil."
+        ? " At Conde Petie, GameFAQs Shops, RPGClassics Shops, the Caves of Narshe Disc II map, Cour89, DrSlice, Game8, and Opa-Til list 1,850 Gil, while Xiamut lists 2,000 Gil."
+        : path.itemId === "game-item.ritual-hat"
+          ? " At Conde Petie, Game8 lists the Japanese みこしかつぎ帽子 at 980 Gil; GameFAQs Shops and Caves of Narshe list Ritual Hat at 1,000 Gil. The English item mapping follows the documented ceremony/festival hat description."
         : "";
   const condePetieInventoryNote = isCondePetieWeaponShopPath
     ? " This item is among the 14 Conde Petie weapon/armor products listed by GameFAQs Shops, RPGClassics Shops, and Caves of Narshe. Xiamut's older PlayStation FAQ lists 14 additional equipment rows that those tables do not corroborate. Check displayed weapon/armor stock in the active release."
@@ -20794,7 +20799,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
       ? " Xiamut's separate Conde Petie Item Shop table lists this among Wendy's eight supplies; the 14 additional rows in its Weapon/Armor table concern equipment, not supply stock. Check displayed item stock in the active release."
       : "";
   const condePetieWindowNote = isCondePetieShopPath
-    ? " Opa-Til's Japanese Conde Petie map explicitly labels its item and weapon/armor tables Disc II–III; this dates its published lists but does not establish Disc IV stock or live menu behavior on the active release."
+    ? " Opa-Til's Japanese Conde Petie map explicitly labels its item and weapon/armor tables Disc II–III; Game8's Japanese Disc II chapter independently lists the same 14 equipment products and eight supplies. These source tables do not establish later restock or live menu behavior on the active release."
     : "";
   const game8SummitStationNote = isSummitStationShopPath
     ? " Game8's direct Japanese Disc II Summit Station route lists this product and price in its 20-product purchase table."
@@ -20817,7 +20822,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
       ...path.sourceIds,
       ...(isDiscIIDragonGatePath || isCondePetieShopPath ? ["gamefaqs-synthesis-xiamut-38565"] : []),
       ...(isDiscIIDragonGatePath && path.itemId === "game-item.remedy" ? ["strategywiki-lindblum"] : []),
-      ...(isCondePetieShopPath ? ["cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-shops-71891", "gamefaqs-items-71891", "cour89-conde-petie-shops", "opatil-conde-petie-map"] : []),
+      ...(isCondePetieShopPath ? ["cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-shops-71891", "gamefaqs-items-71891", "cour89-conde-petie-shops", "opatil-conde-petie-map", "game8-conde-petie"] : []),
       ...(isSummitStationShopPath || isSouthGateEquipmentCandidate ? ["game8-south-gate-summit-shop"] : []),
       ...(isCondePetieWeaponShopPath && drsliceCondePetieWeaponItemIds.has(path.itemId) ? ["drslice-conde-petie-weapons"] : []),
       ...(isFfmasterDisc4BlackCatPath ? ["ffmaster-synthesis"] : []),

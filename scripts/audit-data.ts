@@ -9866,7 +9866,7 @@ const condePetieNewShopItemIds = new Set([
   "game-item.eye-drops", "game-item.annoyntment", "game-item.tent",
 ]);
 const condePetieShopPathItems = new Set(condePetieShopPaths.map((path) => path.itemId));
-const condePetieShopItemSources = ["gamefaqs-shops-71891", "gamefaqs-synthesis-xiamut-38565", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "cour89-conde-petie-shops", "opatil-conde-petie-map"];
+const condePetieShopItemSources = ["gamefaqs-shops-71891", "gamefaqs-synthesis-xiamut-38565", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "cour89-conde-petie-shops", "opatil-conde-petie-map", "game8-conde-petie"];
 const condePetieDrSliceWeaponItemIds = new Set([
   "game-item.poison-knuckles", "game-item.multina-racket", "game-item.stardust-rod", "game-item.flame-staff",
   "game-item.ice-staff", "game-item.lightning-staff", "game-item.oak-staff", "game-item.mythril-fork",
@@ -9887,7 +9887,9 @@ if (condePetieShopPaths.length !== 22 || condePetieShopPathItems.size !== expect
     !path.walkthroughObjectiveIds?.includes(condePetieShopObjectiveId) ||
     !gameItems.find((item) => item.id === path.itemId)?.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
     !gameItems.find((item) => item.id === path.itemId)?.sourceIds.includes("opatil-conde-petie-map") ||
+    !gameItems.find((item) => item.id === path.itemId)?.sourceIds.includes("game8-conde-petie") ||
     !path.conditions?.includes("Opa-Til's Japanese Conde Petie map explicitly labels its item and weapon/armor tables Disc II–III") ||
+    !path.conditions?.includes("Game8's Japanese Disc II chapter independently lists the same 14 equipment products and eight supplies") ||
     (condePetieDrSliceWeaponItemIds.has(path.itemId) &&
       (!path.sourceIds.includes("drslice-conde-petie-weapons") || !gameItems.find((item) => item.id === path.itemId)?.sourceIds.includes("drslice-conde-petie-weapons"))) ||
     condePetieShopItemSources.some((sourceId) => !path.sourceIds.includes(sourceId)))) {
@@ -9909,6 +9911,7 @@ if (condePetieEquipmentPaths.some((path) => !path.conditions?.includes("This ite
 if (!condePetieShopObjective || condePetieShopObjective.verification !== "partial" ||
   condePetieShopItemSources.some((sourceId) => !condePetieShopObjective.sourceIds.includes(sourceId)) ||
   !condePetieShopSection?.sourceIds.includes("opatil-conde-petie-map") ||
+  !condePetieShopSection?.sourceIds.includes("game8-conde-petie") ||
   !condePetieShopWalkthrough?.objectiveIds?.includes(condePetieShopObjectiveId) ||
   !condePetieShopWalkthrough.detail?.includes("28 weapon/armor entries") ||
   !condePetieShopWalkthrough.detail?.includes("displayed stock and price") ||
@@ -9920,10 +9923,12 @@ if (!condePetieShopObjective || condePetieShopObjective.verification !== "partia
   !condePetieShopWalkthrough.detail?.includes("DrSlice") ||
   !condePetieShopWalkthrough.detail?.includes("Opa-Til's Japanese map explicitly labels its eight-supply and 14-product weapon/armor tables as Disc II–III") ||
   !condePetieShopWalkthrough.detail?.includes("This dates Opa-Til's published lists only; it does not establish Disc IV stock or live menu behavior on the active release") ||
-  !condePetieShopWalkthrough.detail?.includes("760 in RPGClassics, Xiamut, Cour89, DrSlice, and Opa-Til") ||
+  !condePetieShopWalkthrough.detail?.includes("760 in RPGClassics, Xiamut, Cour89, DrSlice, Game8, and Opa-Til") ||
+  !condePetieShopWalkthrough.detail?.includes("Game8's Japanese Disc II chapter gives Stardust Rod as 760 Gil") ||
+  !condePetieShopWalkthrough.detail?.includes("Ritual Hat is 1,000 Gil in GameFAQs Shops and Caves of Narshe, while Game8 lists it at 980 Gil") ||
   !condePetieShopObjective.sourceIds.includes("drslice-conde-petie-weapons") ||
   !condePetieShopWalkthrough.detail?.includes("Cour89's compatibility header") ||
-  !condePetieShopWalkthrough.detail?.includes("RPGClassics, Xiamut, Cour89, DrSlice, and Opa-Til")) {
+  !condePetieShopWalkthrough.detail?.includes("RPGClassics, Xiamut, Cour89, DrSlice, Game8, and Opa-Til")) {
   errors.push("Conde Petie needs a partial-verification menu-check objective and walkthrough covering the 28-versus-14 source split and all three price conflicts.");
 }
 const condePetieShopConflictPhrases = [
@@ -9931,6 +9936,7 @@ const condePetieShopConflictPhrases = [
   ["game-item.stardust-rod", "the Caves of Narshe Disc II map lists 1,100 Gil"],
   ["game-item.stardust-rod", "and Opa-Til list 760 Gil"],
   ["game-item.magician-cloak", "while Xiamut lists 2,000 Gil"],
+  ["game-item.ritual-hat", "Game8 lists the Japanese みこしかつぎ帽子 at 980 Gil"],
 ] as const;
 for (const [itemId, phrase] of condePetieShopConflictPhrases) {
   const path = condePetieShopPaths.find((entry) => entry.itemId === itemId);

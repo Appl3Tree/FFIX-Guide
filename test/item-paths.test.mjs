@@ -23,6 +23,31 @@ test("consumable inventory advice stays category-level and source-backed", () =>
   ), false);
 });
 
+test("Game8's Disc II Conde Petie listing is linked without resolving live stock or price conflicts", () => {
+  const source = sources.find((entry) => entry.id === "game8-conde-petie");
+  const shopPaths = itemAcquisitionPaths.filter((path) => path.chapterId === "disc-2.outer-continent" &&
+    ["conde-petie.weapon-shop", "conde-petie.item-shop"].includes(path.shopId ?? ""));
+  const itemById = new Map(gameItems.map((item) => [item.id, item]));
+  const stardustRod = shopPaths.find((path) => path.itemId === "game-item.stardust-rod");
+  const ritualHat = shopPaths.find((path) => path.itemId === "game-item.ritual-hat");
+  const objective = objectives.find((entry) => entry.id === "disc-2.outer-continent.conde-petie-shop-stock");
+  const shoppingStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.outer-continent")
+    ?.sections.flatMap((section) => section.steps).find((step) => step.id === "conde-petie-shopping");
+
+  assert.equal(source?.url, "https://game8.jp/ff9/325703");
+  assert.equal(shopPaths.length, 22);
+  assert.ok(shopPaths.every((path) => path.sourceIds.includes("game8-conde-petie")));
+  assert.ok(shopPaths.every((path) => itemById.get(path.itemId)?.sourceIds.includes("game8-conde-petie")));
+  assert.equal(stardustRod?.cost?.amount, 750);
+  assert.match(stardustRod?.conditions ?? "", /Game8.*760 Gil/);
+  assert.equal(ritualHat?.cost?.amount, 1000);
+  assert.match(ritualHat?.conditions ?? "", /Game8 lists the Japanese みこしかつぎ帽子 at 980 Gil/);
+  assert.equal(ritualHat?.availability, "window-unverified");
+  assert.ok(objective?.sourceIds.includes("game8-conde-petie"));
+  assert.ok(shoppingStep?.detail?.includes("Game8's Japanese Disc II chapter"));
+  assert.ok(shoppingStep?.detail?.includes("none of these published tables confirms live stock by release/build"));
+});
+
 test("Dali Disc III glove and helm purchases use the PlayStation disc listings while Disc IV stays disputed", () => {
   const bronzeGlovesDisc3 = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.card-tournament.bronze-gloves-dali-shop");
   const rubberHelmDisc3 = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.card-tournament.rubber-helm-dali-return-shop");
