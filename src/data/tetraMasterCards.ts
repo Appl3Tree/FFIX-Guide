@@ -130,7 +130,8 @@ const cardNames = [
 ] as const;
 
 // This is the first entry in each card section of the linked PlayStation FAQ.
-// It is a searchable route reference, not a complete list or a live availability check.
+// It preserves source order; some entries are source notes rather than acquisition routes.
+// The crosswalk is not a complete list or a live availability check outside covered card sections.
 const firstListedOpportunities: Array<{ summary: string; availability: string }> = [
   { summary: "Floor pickup at Alexandria/Main Street", availability: "Disc 1" },
   { summary: "Win from Man at Alexandria/Main Street", availability: "Disc 1" },
@@ -243,6 +244,71 @@ const cardSourceAliases: Record<number, Array<{ name: string; sourceId: string }
 };
 
 const additionalCardOpportunities: Record<number, NonNullable<TetraMasterCard["additionalOpportunities"]>> = {
+  61: [
+    { summary: "Win from Scholar at Daguerreo/Right Hall", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Scholar at Daguerreo/2nd Floor", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Genome at Mage Village/Pond", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Eidolon Master Leyra at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Lani at Madain Sari/Kitchen", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Strong Phantom at Memoria/Lost Memory", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "32/256 source-reported card drop from Maliris (Crystal)", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "32/256 source-reported card drop from Ring Leader", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  62: [
+    { summary: "Win from Carpenters Assistant 2 at Lindblum/Square", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Female Customer at Lindblum/Weapon Shop", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Black Mage No.234 at Mage Village/Inn", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Black Mage No.192 at Mage Village/Synthesist", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Eidolon Master Leyra at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "32/256 source-reported card drop from Taharka", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "32/256 source-reported card drop from Tantarian", availability: "Disc 2-3", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  63: [
+    { summary: "Win from Bookworm at Daguerreo/Entrance", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Synthesist Expert at Daguerreo/Right Hall", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Sky Chocobo at Chocobo's Paradise", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Genome at Mage Village/Water Mill", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Black Mage No.44 at Mage Village/Pond", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Eidolon Master Leyra at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Strong Phantom at Memoria/Lost Memory", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "32/256 source-reported card drop from Ark", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "32/256 source-reported card drop from Earth Guardian", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  64: [
+    { summary: "Win from Genome at Mage Village/Pond", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Black Mage No.44 at Mage Village/Pond", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Eidolon Master Leyra at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Lani at Madain Sari/Kitchen", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Strong Phantom at Memoria/Lost Memory", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Rare Phantom at Memoria/Time Warp", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  65: [
+    { summary: "Win from Straight Shooter Shak at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Eidolon Master Leyra at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Strong Phantom at Memoria/Lost Memory", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  67: [
+    { summary: "Win from Eidolon Master Leyra at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  68: [
+    { summary: "Win from Joanna at Lindblum/Shopping Area", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Black Mage No.123 at Mage Village/Inn", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Genome at Mage Village/Pond", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Eidolon Master Leyra at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Lani at Madain Sari/Kitchen", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "32/256 source-reported card drop from Silver Dragon", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  69: [
+    { summary: "Win from Old Man at Daguerreo/2nd Floor", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Black Mage No.56 at Mage Village/Cemetery", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Straight Shooter Shak at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Eidolon Master Leyra at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Strong Phantom at Memoria/Lost Memory", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  70: [
+    { summary: "Win from Eidolon Master Leyra at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Master Phantom at Memoria/Stairs of Time", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+  ],
   72: [
     { summary: "Win from Straight Shooter Shak at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Weapon Master Hunt at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },

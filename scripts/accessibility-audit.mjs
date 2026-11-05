@@ -194,6 +194,27 @@ try {
           failureCount += 1;
         }
         console.log(JSON.stringify({ route, width, saveQueenRoutes }));
+
+        await cardSearch.fill("Atomos");
+        const atomosRows = await cardRows.count();
+        let atomosRoutes = { atomosRows, routeCount: 0, hasArkDrop: false, hasEarthGuardianDrop: false, hasDaguerreo: false, document: 0, viewport: 0 };
+        if (atomosRows === 1) {
+          const routeTexts = await cardRows.first().locator(".tetra-master-card-route").allTextContents();
+          const allRoutes = routeTexts.join(" ");
+          const atomosLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
+          atomosRoutes = {
+            atomosRows,
+            routeCount: routeTexts.length,
+            hasArkDrop: /Ark.*Disc 3/i.test(allRoutes),
+            hasEarthGuardianDrop: /Earth Guardian.*Disc 3/i.test(allRoutes),
+            hasDaguerreo: /Bookworm.*Daguerreo/i.test(allRoutes) && /Synthesist Expert.*Daguerreo/i.test(allRoutes),
+            ...atomosLayout,
+          };
+          if (atomosRoutes.routeCount !== 10 || !atomosRoutes.hasArkDrop || !atomosRoutes.hasEarthGuardianDrop || !atomosRoutes.hasDaguerreo || atomosLayout.document > atomosLayout.viewport) failureCount += 1;
+        } else {
+          failureCount += 1;
+        }
+        console.log(JSON.stringify({ route, width, atomosRoutes }));
       }
 
       if (route === "walkthrough" && width === 1440) {

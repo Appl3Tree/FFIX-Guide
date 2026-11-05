@@ -231,3 +231,101 @@ test("the PlayStation card FAQ opportunities for cards 71–79 are fully crosswa
       sources.some((source) => source.id === entry.sourceId)), `card ${number} source IDs`);
   }
 });
+
+test("the PlayStation card FAQ opportunities for cards 61–70 are fully crosswalked", () => {
+  const expectedFirstListed = [
+    [61, "Ifrit", "Win from Card Freak Cil at Treno/Card Stadium", "Disc 3"],
+    [62, "Ramuh", "Ring the bell at Alexandria/Steeple before going to Treno", "Disc 3"],
+    [63, "Atomos", "Win from Lucious Ellie at Treno/Card Stadium", "Disc 3"],
+    [64, "Odin", "Mountain Crack near Oeilvert", "Disc 3-4"],
+    [65, "Leviathan", "Win from Genome at Mage Village/Inn", "Disc 4"],
+    [66, "Bahamut", "Win from Eidolon Master Leyra at Treno/Card Stadium", "Disc 4"],
+    [67, "Ark", "Chocograph 24 treasure at Forgotten Island", "Disc 3-4"],
+    [68, "Fenrir", "Win from Olivier at Lindblum/Shopping Area", "Disc 3-4"],
+    [69, "Madeen", "Win from Weaponsmith at Daguerreo/Left Hall", "Disc 3-4"],
+    [70, "Alexander", "Chocograph 18 treasure at Ocean", "Disc 3-4"],
+  ];
+  for (const [number, name, summary, availability] of expectedFirstListed) {
+    const card = tetraMasterCards.find((entry) => entry.number === number);
+    assert.equal(card?.name, name);
+    assert.equal(card?.firstListedOpportunity.summary, summary);
+    assert.equal(card?.firstListedOpportunity.availability, availability);
+    assert.ok(sources.some((source) => source.id === card?.firstListedOpportunity.sourceId));
+  }
+
+  const expectedByNumber = new Map([
+    [61, { name: "Ifrit", routes: [
+      ["Win from Scholar at Daguerreo/Right Hall", "Disc 3-4"],
+      ["Win from Scholar at Daguerreo/2nd Floor", "Disc 3-4"],
+      ["Win from Genome at Mage Village/Pond", "Disc 4"],
+      ["Win from Eidolon Master Leyra at Treno/Card Stadium", "Disc 4"],
+      ["Win from Lani at Madain Sari/Kitchen", "Disc 4"],
+      ["Win from Strong Phantom at Memoria/Lost Memory", "Disc 4"],
+      ["32/256 source-reported card drop from Maliris (Crystal)", "Disc 4"],
+      ["32/256 source-reported card drop from Ring Leader", "Disc 3"],
+    ] }],
+    [62, { name: "Ramuh", routes: [
+      ["Win from Carpenters Assistant 2 at Lindblum/Square", "Disc 3-4"],
+      ["Win from Female Customer at Lindblum/Weapon Shop", "Disc 3-4"],
+      ["Win from Black Mage No.234 at Mage Village/Inn", "Disc 4"],
+      ["Win from Black Mage No.192 at Mage Village/Synthesist", "Disc 4"],
+      ["Win from Eidolon Master Leyra at Treno/Card Stadium", "Disc 4"],
+      ["32/256 source-reported card drop from Taharka", "Disc 3"],
+      ["32/256 source-reported card drop from Tantarian", "Disc 2-3"],
+    ] }],
+    [63, { name: "Atomos", routes: [
+      ["Win from Bookworm at Daguerreo/Entrance", "Disc 3-4"],
+      ["Win from Synthesist Expert at Daguerreo/Right Hall", "Disc 3-4"],
+      ["Win from Sky Chocobo at Chocobo's Paradise", "Disc 3-4"],
+      ["Win from Genome at Mage Village/Water Mill", "Disc 4"],
+      ["Win from Black Mage No.44 at Mage Village/Pond", "Disc 4"],
+      ["Win from Eidolon Master Leyra at Treno/Card Stadium", "Disc 4"],
+      ["Win from Strong Phantom at Memoria/Lost Memory", "Disc 4"],
+      ["32/256 source-reported card drop from Ark", "Disc 3"],
+      ["32/256 source-reported card drop from Earth Guardian", "Disc 3"],
+    ] }],
+    [64, { name: "Odin", routes: [
+      ["Win from Genome at Mage Village/Pond", "Disc 4"],
+      ["Win from Black Mage No.44 at Mage Village/Pond", "Disc 4"],
+      ["Win from Eidolon Master Leyra at Treno/Card Stadium", "Disc 4"],
+      ["Win from Lani at Madain Sari/Kitchen", "Disc 4"],
+      ["Win from Strong Phantom at Memoria/Lost Memory", "Disc 4"],
+      ["Win from Rare Phantom at Memoria/Time Warp", "Disc 4"],
+    ] }],
+    [65, { name: "Leviathan", routes: [
+      ["Win from Straight Shooter Shak at Treno/Card Stadium", "Disc 4"],
+      ["Win from Eidolon Master Leyra at Treno/Card Stadium", "Disc 4"],
+      ["Win from Strong Phantom at Memoria/Lost Memory", "Disc 4"],
+    ] }],
+    [66, { name: "Bahamut", routes: [] }],
+    [67, { name: "Ark", routes: [["Win from Eidolon Master Leyra at Treno/Card Stadium", "Disc 4"]] }],
+    [68, { name: "Fenrir", routes: [
+      ["Win from Joanna at Lindblum/Shopping Area", "Disc 3-4"],
+      ["Win from Black Mage No.123 at Mage Village/Inn", "Disc 4"],
+      ["Win from Genome at Mage Village/Pond", "Disc 4"],
+      ["Win from Eidolon Master Leyra at Treno/Card Stadium", "Disc 4"],
+      ["Win from Lani at Madain Sari/Kitchen", "Disc 4"],
+      ["32/256 source-reported card drop from Silver Dragon", "Disc 3"],
+    ] }],
+    [69, { name: "Madeen", routes: [
+      ["Win from Old Man at Daguerreo/2nd Floor", "Disc 3-4"],
+      ["Win from Black Mage No.56 at Mage Village/Cemetery", "Disc 4"],
+      ["Win from Straight Shooter Shak at Treno/Card Stadium", "Disc 4"],
+      ["Win from Eidolon Master Leyra at Treno/Card Stadium", "Disc 4"],
+      ["Win from Strong Phantom at Memoria/Lost Memory", "Disc 4"],
+    ] }],
+    [70, { name: "Alexander", routes: [
+      ["Win from Eidolon Master Leyra at Treno/Card Stadium", "Disc 4"],
+      ["Win from Master Phantom at Memoria/Stairs of Time", "Disc 4"],
+    ] }],
+  ]);
+
+  for (const [number, expected] of expectedByNumber) {
+    const card = tetraMasterCards.find((entry) => entry.number === number);
+    assert.equal(card?.name, expected.name);
+    const actual = (card?.additionalOpportunities ?? []).map((entry) => [entry.summary, entry.availability]);
+    assert.deepEqual(actual, expected.routes, `card ${number} (${expected.name})`);
+    assert.ok((card?.additionalOpportunities ?? []).every((entry) =>
+      sources.some((source) => source.id === entry.sourceId)), `card ${number} source IDs`);
+  }
+});
