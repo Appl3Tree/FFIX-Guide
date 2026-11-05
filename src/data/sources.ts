@@ -2616,6 +2616,14 @@ export const sources = [
     notes: "Cour89's Disc III Daguerreo weapon table lists Tiger Fangs for 13,500 Gil; its Disc IV table lists the changed weapon stock but omits Tiger Fangs. Its general Daguerreo synthesis table lists several recipes, including Cotton Robe and Glutton's Robe, but omits Gold Choker; unlike the weapon/shop sections, this synthesis table is not labeled by disc, so its omission is undated table-only counterevidence. The site's compatibility banner names PS4, Switch, Xbox One, Steam, iOS, and Android, but the page does not compare behavior by release or build. These omissions do not prove that a recipe is unavailable in game. This is not proof that the item is unavailable in game."
   },
   {
+    id: "cour89-black-mage-village-shops",
+    title: "Black Mage Village Shops and Synthesis — FF9 Complete Guide",
+    publisher: "Cour89",
+    url: "https://cour89.com/ff9/shops/black_mage_village.php",
+    accessed: "2026-11-05",
+    notes: "Cour89's compatibility header names PS4, Switch, Xbox One, Steam, iOS, and Android. Its Disc II–III Black Cat synthesis table lists Wrist + Steepled Hat for Cotton Robe at 1,000 Gil. Its separate Disc IV recipe table lists numerous old and new formulas but omits Cotton Robe. This is published-table counterevidence only; the page does not verify live stock by release/build, and the omission does not prove that the recipe is absent from the Black Cat menu.",
+  },
+  {
     id: "cavesofnarshe-cleyra-walkthrough",
     title: "Cleyra Trunk — Final Fantasy IX walkthrough",
     publisher: "Caves of Narshe",

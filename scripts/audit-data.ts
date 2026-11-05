@@ -10949,6 +10949,7 @@ if (
   !cottonRobeDisc4Path.conditions.includes("Magicxgame's older original PlayStation FAQ reports that Cotton Robes can be synthesized and sold on Disc IV, but does not name the shop") ||
   !cottonRobeDisc4Path.conditions.includes("Detailed Disc IV Black Cat tables in GameFAQs Shops, RPGClassics, Final Fantasy Exodus, and FFMASTER omit Cotton Robe") ||
   !cottonRobeDisc4Path.conditions.includes("DrSlice's Disc IV Black Cat table lists Gold Choker for 1,300 Gil but omits Cotton Robe") ||
+  !cottonRobeDisc4Path.conditions.includes("Cour89 likewise lists the 1,000-Gil recipe in its Disc II–III Black Cat table but omits it from its separate Disc IV recipe table") ||
   !cottonRobeDisc4Path.conditions.includes("Final Fantasy Wiki's search-indexed armor row also lists Black Mage Village for Discs II–III") ||
   !cottonRobeDisc4Path.conditions.includes("Direct retrieval returned 402 Payment Required") ||
   !cottonRobeDisc4Path.conditions.includes("EliteGrindLab says Black Cat restocks heavily on Disc IV") ||
@@ -10977,6 +10978,7 @@ if (
   !cottonRobeRecipe?.sourceIds.includes("gamefaqs-synthesis-perfect-60379") || !cottonRobeRecipe.sourceIds.includes("jegged-synthesis") || !cottonRobeRecipe.notes?.includes("does not identify the seller") ||
   !cottonRobeRecipe.notes?.includes("Jegged's complete synthesis list labels Cotton Robe at Black Mage Village for Discs II–III and gives no Disc IV Black Cat entry") ||
   !cottonRobeRecipe.notes?.includes("Disc IV shop tables in GameFAQs Shops, RPGClassics, Final Fantasy Exodus, and FFMASTER omit Cotton Robe") ||
+  !cottonRobeRecipe.notes?.includes("Cour89 likewise lists the recipe in its Disc II–III Black Cat table and omits it from a separate Disc IV synthesis table") ||
   !cottonRobeRecipe.sourceIds.includes("ffuniverse-ff9-guide") ||
   !cottonRobeRecipe.notes?.includes("FFUniverse's Disc II Black Mage Village table also lists this formula for 1,000 Gil") ||
   !cottonRobeRecipe.notes?.includes("does not claim a complete carried-forward inventory") ||
@@ -11003,6 +11005,7 @@ if (
   !cottonRobeDisc4Section.sourceIds.includes("ffwiki-armor") ||
   !cottonRobeDisc4Section.sourceIds.includes("ffwiki-synthesis") ||
   !cottonRobeDisc4Section.sourceIds.includes("ffuniverse-ff9-guide") ||
+  !cottonRobeDisc4Section.sourceIds.includes("cour89-black-mage-village-shops") ||
   !cottonRobeDisc4Step?.text.includes("Cotton Robe's Disc IV Black Cat recipe remains source-disputed") ||
   !cottonRobeDisc4Step?.detail?.includes("FFMASTER’s Japanese disc-indexed table enumerates the Disc IV recipes") ||
   !cottonRobeDisc4Step?.detail?.includes("EliteGrindLab says Black Cat restocks heavily on Disc IV but lists only recipes it presents as exclusive") ||
@@ -11011,10 +11014,25 @@ if (
   !cottonRobeDisc4Step?.detail?.includes("DrSlice's Disc IV Black Cat table lists Gold Choker for 1,300 Gil but omits Cotton Robe") ||
   !cottonRobeDisc4Step?.detail?.includes("Final Fantasy Wiki's search-indexed armor row also lists Black Mage Village on Discs II–III") ||
   !cottonRobeMenuCheckStep?.detail?.includes("FFUniverse lists the 1,000-Gil Cotton Robe recipe in its earlier Disc II Black Mage Village table") ||
+  !cottonRobeMenuCheckStep?.detail?.includes("Cour89's Disc II–III Black Cat synthesis table lists Wrist + Steepled Hat for 1,000 Gil") ||
+  !cottonRobeMenuCheckStep?.detail?.includes("does not verify stock separately by release/build") ||
   !cottonRobeMenuCheckStep?.detail?.includes("without claiming a complete carried-forward inventory") ||
   !cottonRobeDisc4Step?.detail?.includes("Direct retrieval returned 402 Payment Required")
 ) {
   errors.push("Cotton Robe's Disc IV Black Cat candidate must distinguish source-table scope from live stock, retain its linked Disc IV evidence, and remain window-unverified.");
+}
+const cour89BlackMageVillageShops = sources.find((source) => source.id === "cour89-black-mage-village-shops");
+if (
+  !cour89BlackMageVillageShops?.notes.includes("Disc II–III Black Cat synthesis table lists Wrist + Steepled Hat for Cotton Robe at 1,000 Gil") ||
+  !cour89BlackMageVillageShops.notes.includes("separate Disc IV recipe table lists numerous old and new formulas but omits Cotton Robe") ||
+  !cour89BlackMageVillageShops.notes.includes("does not verify live stock by release/build") ||
+  cottonRobeDisc4Path?.availability !== "window-unverified" ||
+  !cottonRobeDisc4Path.sourceIds.includes("cour89-black-mage-village-shops") ||
+  !cottonRobeItem?.sourceIds.includes("cour89-black-mage-village-shops") ||
+  !cottonRobeRecipe?.sourceIds.includes("cour89-black-mage-village-shops") ||
+  !cottonRobeDisc4Objective?.sourceIds.includes("cour89-black-mage-village-shops")
+) {
+  errors.push("Cour89's Black Mage Village Disc II–III/IV table comparison must be linked across the source, Cotton Robe records, and stock objective without resolving live Disc IV availability.");
 }
 const ffdicCottonRobeSource = sources.find((source) => source.id === "ffdic-cotton-robe");
 const cottonRobeDisc2VillagePath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.outer-continent.cotton-robe-synthesis");
@@ -11022,6 +11040,7 @@ if (
   !ffdicCottonRobeSource?.notes.includes("Black Mage Village synthesis becomes possible after the black mages return") ||
   !ffdicCottonRobeSource.notes.includes("Disc IV Steepled Hat stock is at Burmecia's Mogshop") ||
   !cottonRobeDisc2VillagePath?.sourceIds.includes("ffdic-cotton-robe") ||
+  !cottonRobeDisc2VillagePath.sourceIds.includes("cour89-black-mage-village-shops") ||
   !cottonRobeDisc4Path?.sourceIds.includes("ffdic-cotton-robe") ||
   !cottonRobeDisc4Path.notes?.includes("ingredient-source context") ||
   !cottonRobeItem?.sourceIds.includes("ffdic-cotton-robe") ||
