@@ -258,6 +258,29 @@ try {
           failureCount += 1;
         }
         console.log(JSON.stringify({ route, width, malboroRoutes }));
+
+        await cardSearch.fill("41");
+        const ashRows = await cardRows.count();
+        let ashRoutes = { ashRows, cardName: "", routeCount: 0, hasAshDrop: false, hasChimeraDrop: false, document: 0, viewport: 0 };
+        if (ashRows === 1) {
+          const matchingRow = cardRows.first();
+          const cardName = await matchingRow.locator(".tetra-master-card-name").textContent() ?? "";
+          const routeTexts = await matchingRow.locator(".tetra-master-card-route").allTextContents();
+          const allRoutes = routeTexts.join(" ");
+          const ashLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
+          ashRoutes = {
+            ashRows,
+            cardName,
+            routeCount: routeTexts.length,
+            hasAshDrop: /32\/256.*Ash.*Disc 4/i.test(allRoutes),
+            hasChimeraDrop: /32\/256.*Chimera.*Disc 4/i.test(allRoutes),
+            ...ashLayout,
+          };
+          if (ashRoutes.cardName !== "Ash" || ashRoutes.routeCount !== 25 || !ashRoutes.hasAshDrop || !ashRoutes.hasChimeraDrop || ashLayout.document > ashLayout.viewport) failureCount += 1;
+        } else {
+          failureCount += 1;
+        }
+        console.log(JSON.stringify({ route, width, ashRoutes }));
       }
 
       if (route === "walkthrough" && width === 1440) {

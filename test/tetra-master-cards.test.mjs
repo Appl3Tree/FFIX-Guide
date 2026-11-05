@@ -522,3 +522,75 @@ test("the PlayStation card FAQ opportunities for cards 46–50 are fully crosswa
       sources.some((source) => source.id === entry.sourceId)), `card ${number} source IDs`);
   }
 });
+
+test("the PlayStation card FAQ opportunities for Ash and Wraith are fully crosswalked", () => {
+  const expectedFirstListed = [
+    [41, "Ash", "Win from Thug at Treno/Gate", "Disc 2-4"],
+    [42, "Wraith", "Win from Thug+ at Treno/Gate", "Disc 2-4"],
+  ];
+  for (const [number, name, summary, availability] of expectedFirstListed) {
+    const card = tetraMasterCards.find((entry) => entry.number === number);
+    assert.equal(card?.name, name);
+    assert.equal(card?.firstListedOpportunity.summary, summary);
+    assert.equal(card?.firstListedOpportunity.availability, availability);
+    assert.ok(sources.some((source) => source.id === card?.firstListedOpportunity.sourceId));
+  }
+
+  const expectedByNumber = new Map([
+    [41, { name: "Ash", routes: [
+      ["Win from Waitress at Treno/Pub", "Disc 2-4"],
+      ["Win from Random Player 1 at Treno/Card Stadium", "Disc 2"],
+      ["Win from Tot at Treno/Tot Residence", "Disc 2-4"],
+      ["Win from Burmecian Soldier Dan at Cleyra/Town Area", "Disc 2"],
+      ["Win from Burmecian Refugee Learie at Cleyra/Town Area", "Disc 2"],
+      ["Win from Maggie at Alexandria/Pub", "Disc 3"],
+      ["Win from Honourable Lady at Alexandria/Square", "Disc 3"],
+      ["Win from Card Freak at Lindblum/Station Area", "Disc 3-4"],
+      ["Win from Old Woman at Alexandria/Main Street", "Disc 3-4"],
+      ["Win from Iila at Alexandria/Main Street", "Disc 3-4"],
+      ["Win from Old Man at Alexandria/Main Street", "Disc 3-4"],
+      ["Win from Mario at Treno/Slums", "Disc 3-4"],
+      ["Win from Moody Lafrecia at Treno/Card Stadium", "Disc 3"],
+      ["Win from Adventurer at Daguerreo/Entrance", "Disc 3-4"],
+      ["Win from Booklover at Daguerreo/Entrance", "Disc 3-4"],
+      ["Win from Mountain Chocobo at Chocobo's Paradise", "Disc 3-4"],
+      ["Win from Black Mage No.33 at Mage Village/Water Mill", "Disc 4"],
+      ["Win from Black Mage No.234 at Mage Village/Inn", "Disc 4"],
+      ["Win from Genome at Mage Village/Pond", "Disc 4"],
+      ["Win from Black Mage No.192 at Mage Village/Synthesist", "Disc 4"],
+      ["Win from Black Mage No.56 at Mage Village/Cemetery", "Disc 4"],
+      ["Win from Lani at Madain Sari/Kitchen", "Disc 4"],
+      ["32/256 source-reported card drop from Ash", "Disc 4"],
+      ["32/256 source-reported card drop from Chimera", "Disc 4"],
+    ] }],
+    [42, { name: "Wraith", routes: [
+      ["Win from Nobleman at Treno/Gate", "Disc 2-4"],
+      ["Win from Random Player 2 at Treno/Card Stadium", "Disc 2"],
+      ["Win from Burmecian Kid Jack at Cleyra/Town Area", "Disc 2"],
+      ["Win from Burmecian Kid Adam at Cleyra/Town Area", "Disc 2"],
+      ["Win from Dante the Signmaker at Alexandria/Pub", "Disc 3"],
+      ["Win from Young Lady at Lindblum/Main Street", "Disc 3-4"],
+      ["Win from Craftsman at Lindblum/Main Street", "Disc 3-4"],
+      ["Win from Lucious Ellie at Treno/Card Stadium", "Disc 3"],
+      ["Win from Bookworm at Daguerreo/Entrance", "Disc 3-4"],
+      ["Win from Synthesist Expert at Daguerreo/Right Hall", "Disc 3-4"],
+      ["Win from Sky Chocobo at Chocobo's Paradise", "Disc 3-4"],
+      ["Win from Genome at Mage Village/Inn", "Disc 4"],
+      ["Win from Genome at Mage Village/Water Mill", "Disc 4"],
+      ["Win from Black Mage No.33 at Mage Village/Water Mill", "Disc 4"],
+      ["Win from Black Mage No.192 at Mage Village/Synthesist", "Disc 4"],
+      ["Win from Black Mage No.56 at Mage Village/Cemetery", "Disc 4"],
+      ["32/256 source-reported card drop from Lich (Crystal)", "Disc 4"],
+      ["32/256 source-reported card drop from Wraith (Red)", "Disc 3"],
+    ] }],
+  ]);
+
+  for (const [number, expected] of expectedByNumber) {
+    const card = tetraMasterCards.find((entry) => entry.number === number);
+    assert.equal(card?.name, expected.name);
+    const actual = (card?.additionalOpportunities ?? []).map((entry) => [entry.summary, entry.availability]);
+    assert.deepEqual(actual, expected.routes, `card ${number} (${expected.name})`);
+    assert.ok((card?.additionalOpportunities ?? []).every((entry) =>
+      sources.some((source) => source.id === entry.sourceId)), `card ${number} source IDs`);
+  }
+});
