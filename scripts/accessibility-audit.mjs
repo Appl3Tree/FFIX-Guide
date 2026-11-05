@@ -149,6 +149,51 @@ try {
           failureCount += 1;
         }
         console.log(JSON.stringify({ route, width, invincibleRoutes }));
+
+        await cardSearch.fill("Frog");
+        const frogRows = await cardRows.count();
+        let frogRoutes = { frogRows, routeCount: 0, hasGiganToad: false, hasDaguerreo: false, document: 0, viewport: 0 };
+        if (frogRows === 1) {
+          const routeTexts = await cardRows.first().locator(".tetra-master-card-route").allTextContents();
+          const allRoutes = routeTexts.join(" ");
+          const frogLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
+          frogRoutes = {
+            frogRows,
+            routeCount: routeTexts.length,
+            hasGiganToad: /Gigan Toad.*Disc 1-4/i.test(allRoutes),
+            hasDaguerreo: /Bookworm.*Daguerreo/i.test(allRoutes) && /Synthesist Expert.*Daguerreo/i.test(allRoutes),
+            ...frogLayout,
+          };
+          if (frogRoutes.routeCount !== 15 || !frogRoutes.hasGiganToad || !frogRoutes.hasDaguerreo || frogLayout.document > frogLayout.viewport) failureCount += 1;
+        } else {
+          failureCount += 1;
+        }
+        console.log(JSON.stringify({ route, width, frogRoutes }));
+
+        await cardSearch.fill("Gigan Toad");
+        const dropSearchCount = await cardRows.count();
+        if (dropSearchCount !== 1) failureCount += 1;
+        console.log(JSON.stringify({ route, width, dropSearchCount }));
+
+        await cardSearch.fill("Save the Queen");
+        const saveQueenRows = await cardRows.count();
+        let saveQueenRoutes = { saveQueenRows, routeCount: 0, hasNoCardsNote: false, hasLaterOpponent: false, document: 0, viewport: 0 };
+        if (saveQueenRows === 1) {
+          const routeTexts = await cardRows.first().locator(".tetra-master-card-route").allTextContents();
+          const allRoutes = routeTexts.join(" ");
+          const saveQueenLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
+          saveQueenRoutes = {
+            saveQueenRows,
+            routeCount: routeTexts.length,
+            hasNoCardsNote: /\[no cards\]/i.test(allRoutes),
+            hasLaterOpponent: /Old Woman.*Alexandria/i.test(allRoutes) && /Weapon Master Hunt.*Disc 4/i.test(allRoutes),
+            ...saveQueenLayout,
+          };
+          if (saveQueenRoutes.routeCount !== 10 || !saveQueenRoutes.hasNoCardsNote || !saveQueenRoutes.hasLaterOpponent || saveQueenLayout.document > saveQueenLayout.viewport) failureCount += 1;
+        } else {
+          failureCount += 1;
+        }
+        console.log(JSON.stringify({ route, width, saveQueenRoutes }));
       }
 
       if (route === "walkthrough" && width === 1440) {

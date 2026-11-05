@@ -921,7 +921,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
           <div>
             <div className="eyebrow">TETRA MASTER · COLLECTION TRACKER</div>
             <h2 id="tetra-master-card-index-heading">Tetra Master card collection</h2>
-            <p>{heldTetraMasterCards} of 100 card types marked as currently held in this profile. The index follows card-menu order; rows show the FAQ's first-listed route and other documented opportunities where cross-checked.</p>
+            <p>{heldTetraMasterCards} of 100 card types marked as currently held in this profile. The index follows card-menu order; rows show each card's first FAQ entry and all other entries where crosswalked. The PlayStation FAQ marks Save the Queen's Tot entry “[no cards]”; it is preserved for context, not as a card source.</p>
           </div>
           <button type="button" className="inline-link" onClick={() => onOpenChapter("disc-4.final-preparations")}>Open final collection checkpoint</button>
         </div>

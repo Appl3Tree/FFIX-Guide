@@ -243,6 +243,56 @@ const cardSourceAliases: Record<number, Array<{ name: string; sourceId: string }
 };
 
 const additionalCardOpportunities: Record<number, NonNullable<TetraMasterCard["additionalOpportunities"]>> = {
+  72: [
+    { summary: "Win from Straight Shooter Shak at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Weapon Master Hunt at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Strong Phantom at Memoria/Lost Memory", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  73: [
+    { summary: "Win from Black Mage No.192 at Mage Village/Synthesist", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Weapon Master Hunt at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Strong Phantom at Memoria/Lost Memory", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Rare Phantom at Memoria/Time Warp", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  74: [
+    { summary: "Win from Gambler Grecchio at Treno/Card Stadium [Garde 3]", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Black Mage No.234 at Mage Village/Inn", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Strong Phantom at Memoria/Lost Memory", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Rare Phantom at Memoria/Time Warp", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "32/256 source-reported card drop from Nova Dragon", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "32/256 source-reported card drop from Yan (Friendly)", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  75: [
+    { summary: "Win from Dark Phantom at Memoria/Stairs", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  76: [
+    { summary: "Win from Black Mage No.56 at Mage Village/Cemetery", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Defence Phantom at Memoria/Recollection", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Rare Phantom at Memoria/Time Warp", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  77: [
+    { summary: "Win from Mario during Treno's card tournament", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Black Mage No.56 at Mage Village/Cemetery", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Rare Phantom at Memoria/Time Warp", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  78: [
+    { summary: "Win from Old Woman at Alexandria/Main Street", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Iila at Alexandria/Main Street", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Old Man at Alexandria/Main Street", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Mario at Treno/Slums", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Gambler Grecchio at Treno/Card Stadium [Garde 3]", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Adventurer at Daguerreo/Left Hall", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Black Mage No.24 at Mage Village/Entrance", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Black Mage No.189 at Mage Village/Pond", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Weapon Master Hunt at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  79: [
+    { summary: "Race Hippaul to level 70 at Alexandria/Main Street", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Card Freak Cil at Treno/Card Stadium", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Black Mage No.123 at Mage Village/Inn", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Strong Phantom at Memoria/Lost Memory", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Rare Phantom at Memoria/Time Warp", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+  ],
   80: [
     { summary: "Win from Weapon Master Hunt at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "32/256 source-reported card drop from Gizamaluke", availability: "Disc 1", sourceId: "gamefaqs-card-locations-24067" },
@@ -271,6 +321,74 @@ const additionalCardOpportunities: Record<number, NonNullable<TetraMasterCard["a
   87: [
     { summary: "Chocograph 6 Cold Field treasure", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
     { summary: "Win from Four-Armed Man at Daguerreo/Right Hall", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  88: [
+    { summary: "Win from Four-Armed Man at Daguerreo/Right Hall", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  90: [
+    { summary: "Hot & Cold completion reward from Fat Chocobo", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  92: [
+    { summary: "Win from Granin Miller at Conde Petie/Inn", availability: "Disc 2-3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Shamis Gatekeeper at Conde Petie/Shrine", availability: "Disc 2-3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Black Mage No.33 at Mage Village/Water Mill", availability: "Disc 2", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Black Mage No.111 at Mage Village/Water Mill", availability: "Disc 2", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Black Mage No.56 at Mage Village/Cemetery", availability: "Disc 2", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Mario during Treno's card tournament", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Toms Mother at Alexandria/Square", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Tour Guide at Alexandria/Square", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Ashley at Alexandria/Alley", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Bookworm at Daguerreo/Entrance", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Synthesist Expert at Daguerreo/Right Hall", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Sky Chocobo at Chocobo's Paradise", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Rare Phantom at Memoria/Time Warp", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "32/256 source-reported card drop from Gigan Toad", availability: "Disc 1-4", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  93: [
+    { summary: "Win from Sailor Erin during Treno's card tournament", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Oglop Master Bon at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Malboro Master Joe at Treno/Card Stadium", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  94: [
+    { summary: "Receive by talking to the Girl at Alexandria/Square", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Gambler Grecchio at Treno/Card Stadium [Garde 3]", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Librarian at Daguerreo/2nd Floor", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Engineer Zebolt at Daguerreo/2nd Floor", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Black Mage No.192 at Mage Village/Synthesist", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Strong Phantom at Memoria/Lost Memory", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  95: [
+    { summary: "Win from Adventurer at Daguerreo/Left Hall", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Black Mage No.24 at Mage Village/Entrance", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Black Mage No.33 at Mage Village/Water Mill", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Strong Phantom at Memoria/Lost Memory", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Rare Phantom at Memoria/Time Warp", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  96: [
+    { summary: "Win from Genome at Mage Village/Entrance", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Genome at Mage Village/Water Mill", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Strong Phantom at Memoria/Lost Memory", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Rare Phantom at Memoria/Time Warp", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  97: [
+    { summary: "Win from Michelle at Alexandria/Main Street", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Nikolai at Alexandria/Main Street", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Card Freak Cil at Treno/Card Stadium", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Weaponsmith at Daguerreo/Left Hall", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Old Man at Daguerreo/2nd Floor", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "Win from Genome at Mage Village/Inn", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "32/256 source-reported card drop from Adamantoise", availability: "Disc 3-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "32/256 source-reported card drop from Dracozombie", availability: "Disc 2-4", sourceId: "gamefaqs-card-locations-24067" },
+    { summary: "32/256 source-reported card drop from Ralvuimago", availability: "Disc 2", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  98: [
+    { summary: "Card at the Desert Palace/Sanctum", availability: "Disc 3", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  99: [
+    { summary: "Win from Rare Phantom at Memoria/Time Warp", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
+  ],
+  100: [
+    { summary: "Win from Rare Phantom at Memoria/Time Warp", availability: "Disc 4", sourceId: "gamefaqs-card-locations-24067" },
   ],
 };
 

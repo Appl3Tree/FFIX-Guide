@@ -52,3 +52,182 @@ test("transport-card FAQ routes remain separately searchable for cards 81–87",
     "Win from Master Phantom at Memoria/Stairs of Time",
   ]);
 });
+
+test("the remaining PlayStation card FAQ opportunities for cards 88–100 are fully crosswalked", () => {
+  const expectedFirstListed = [
+    [88, "Viltgance", "Exchange 1,800 Hot & Cold points", "Disc 1-4"],
+    [89, "Chocobo", "Win from Fat Chocobo at Chocobo's Paradise", "Disc 3-4"],
+    [90, "Fat Chocobo", "Win from Fat Chocobo at Chocobo's Paradise", "Disc 3-4"],
+    [91, "Mog", "Win from Rare Phantom at Memoria/Time Warp", "Disc 4"],
+    [92, "Frog", "Win from Robert Dogherder at Conde Petie/Pathway", "Disc 2-3"],
+    [93, "Oglop", "Give Brian Rootrunner an Oglop at Conde Petie/Corridor", "Disc 2-3"],
+    [94, "Alexandria", "Reach 200 skips at Alexandria/Square or Steeple", "Disc 1/3/4"],
+    [95, "Lindblum", "Check the rubble at the back of Lindblum/Shopping Area", "Disc 2"],
+    [96, "Two Moons", "Win from Lucious Ellie at Treno/Card Stadium", "Disc 3"],
+    [97, "Gargant", "Win from the Immigrant from Lindblum at Alexandria/Main Street", "Disc 3-4"],
+    [98, "Namingway", "Win from Mario during Treno's card tournament", "Disc 3"],
+    [99, "Boco", "Win from Fat Chocobo at Chocobo's Paradise", "Disc 3-4"],
+    [100, "Airship", "Mountain Crack on the Lost Continent", "Disc 3-4"],
+  ];
+  for (const [number, name, summary, availability] of expectedFirstListed) {
+    const card = tetraMasterCards.find((entry) => entry.number === number);
+    assert.equal(card?.name, name);
+    assert.equal(card?.firstListedOpportunity.summary, summary);
+    assert.equal(card?.firstListedOpportunity.availability, availability);
+    assert.ok(sources.some((source) => source.id === card?.firstListedOpportunity.sourceId));
+  }
+
+  const expectedByNumber = new Map([
+    [88, { name: "Viltgance", routes: [["Win from Four-Armed Man at Daguerreo/Right Hall", "Disc 3-4"]] }],
+    [89, { name: "Chocobo", routes: [] }],
+    [90, { name: "Fat Chocobo", routes: [["Hot & Cold completion reward from Fat Chocobo", "Disc 4"]] }],
+    [91, { name: "Mog", routes: [] }],
+    [92, { name: "Frog", routes: [
+      ["Win from Granin Miller at Conde Petie/Inn", "Disc 2-3"],
+      ["Win from Shamis Gatekeeper at Conde Petie/Shrine", "Disc 2-3"],
+      ["Win from Black Mage No.33 at Mage Village/Water Mill", "Disc 2"],
+      ["Win from Black Mage No.111 at Mage Village/Water Mill", "Disc 2"],
+      ["Win from Black Mage No.56 at Mage Village/Cemetery", "Disc 2"],
+      ["Win from Mario during Treno's card tournament", "Disc 3"],
+      ["Win from Toms Mother at Alexandria/Square", "Disc 3-4"],
+      ["Win from Tour Guide at Alexandria/Square", "Disc 3-4"],
+      ["Win from Ashley at Alexandria/Alley", "Disc 3-4"],
+      ["Win from Bookworm at Daguerreo/Entrance", "Disc 3-4"],
+      ["Win from Synthesist Expert at Daguerreo/Right Hall", "Disc 3-4"],
+      ["Win from Sky Chocobo at Chocobo's Paradise", "Disc 3-4"],
+      ["Win from Rare Phantom at Memoria/Time Warp", "Disc 4"],
+      ["32/256 source-reported card drop from Gigan Toad", "Disc 1-4"],
+    ] }],
+    [93, { name: "Oglop", routes: [
+      ["Win from Sailor Erin during Treno's card tournament", "Disc 3"],
+      ["Win from Oglop Master Bon at Treno/Card Stadium", "Disc 4"],
+      ["Win from Malboro Master Joe at Treno/Card Stadium", "Disc 4"],
+    ] }],
+    [94, { name: "Alexandria", routes: [
+      ["Receive by talking to the Girl at Alexandria/Square", "Disc 3-4"],
+      ["Win from Gambler Grecchio at Treno/Card Stadium [Garde 3]", "Disc 3"],
+      ["Win from Librarian at Daguerreo/2nd Floor", "Disc 3-4"],
+      ["Win from Engineer Zebolt at Daguerreo/2nd Floor", "Disc 3-4"],
+      ["Win from Black Mage No.192 at Mage Village/Synthesist", "Disc 4"],
+      ["Win from Strong Phantom at Memoria/Lost Memory", "Disc 4"],
+    ] }],
+    [95, { name: "Lindblum", routes: [
+      ["Win from Adventurer at Daguerreo/Left Hall", "Disc 3-4"],
+      ["Win from Black Mage No.24 at Mage Village/Entrance", "Disc 4"],
+      ["Win from Black Mage No.33 at Mage Village/Water Mill", "Disc 4"],
+      ["Win from Strong Phantom at Memoria/Lost Memory", "Disc 4"],
+      ["Win from Rare Phantom at Memoria/Time Warp", "Disc 4"],
+    ] }],
+    [96, { name: "Two Moons", routes: [
+      ["Win from Genome at Mage Village/Entrance", "Disc 4"],
+      ["Win from Genome at Mage Village/Water Mill", "Disc 4"],
+      ["Win from Strong Phantom at Memoria/Lost Memory", "Disc 4"],
+      ["Win from Rare Phantom at Memoria/Time Warp", "Disc 4"],
+    ] }],
+    [97, { name: "Gargant", routes: [
+      ["Win from Michelle at Alexandria/Main Street", "Disc 3-4"],
+      ["Win from Nikolai at Alexandria/Main Street", "Disc 3-4"],
+      ["Win from Card Freak Cil at Treno/Card Stadium", "Disc 3"],
+      ["Win from Weaponsmith at Daguerreo/Left Hall", "Disc 3-4"],
+      ["Win from Old Man at Daguerreo/2nd Floor", "Disc 3-4"],
+      ["Win from Genome at Mage Village/Inn", "Disc 4"],
+      ["32/256 source-reported card drop from Adamantoise", "Disc 3-4"],
+      ["32/256 source-reported card drop from Dracozombie", "Disc 2-4"],
+      ["32/256 source-reported card drop from Ralvuimago", "Disc 2"],
+    ] }],
+    [98, { name: "Namingway", routes: [["Card at the Desert Palace/Sanctum", "Disc 3"]] }],
+    [99, { name: "Boco", routes: [["Win from Rare Phantom at Memoria/Time Warp", "Disc 4"]] }],
+    [100, { name: "Airship", routes: [["Win from Rare Phantom at Memoria/Time Warp", "Disc 4"]] }],
+  ]);
+
+  for (const [number, expected] of expectedByNumber) {
+    const card = tetraMasterCards.find((entry) => entry.number === number);
+    assert.equal(card?.name, expected.name);
+    const actual = (card?.additionalOpportunities ?? []).map((entry) => [entry.summary, entry.availability]);
+    assert.deepEqual(actual, expected.routes, `card ${number} (${expected.name})`);
+    assert.ok((card?.additionalOpportunities ?? []).every((entry) =>
+      sources.some((source) => source.id === entry.sourceId)), `card ${number} source IDs`);
+  }
+});
+
+test("the PlayStation card FAQ opportunities for cards 71–79 are fully crosswalked", () => {
+  const expectedFirstListed = [
+    [71, "Excalibur II", "Win from Weapon Master Hunt at Treno/Card Stadium", "Disc 4"],
+    [72, "Ultima Weapon", "Win from Black Mage No.44 at Mage Village/Pond", "Disc 4"],
+    [73, "Masamune", "Chocograph 17 treasure at Sea at Dusk", "Disc 3-4"],
+    [74, "Elixir", "Chest at South Gate/Bohden Gate", "Disc 3"],
+    [75, "Dark Matter", "Chocograph 23 treasure at Fairy Island", "Disc 3-4"],
+    [76, "Ribbon", "Race Hippaul to level 50 at Alexandria/Main Street", "Disc 3"],
+    [77, "Tiger Racket", "Reach 300 skips at Alexandria/Square or Steeple", "Disc 1/3/4"],
+    [78, "Save the Queen", "Listed by the FAQ at Tot's Treno residence (tagged '[no cards]')", "Disc 3"],
+    [79, "Genji", "Reach 100 skips at Alexandria/Square or Steeple", "Disc 1/3/4"],
+  ];
+  for (const [number, name, summary, availability] of expectedFirstListed) {
+    const card = tetraMasterCards.find((entry) => entry.number === number);
+    assert.equal(card?.name, name);
+    assert.equal(card?.firstListedOpportunity.summary, summary);
+    assert.equal(card?.firstListedOpportunity.availability, availability);
+    assert.ok(sources.some((source) => source.id === card?.firstListedOpportunity.sourceId));
+  }
+
+  const expectedByNumber = new Map([
+    [71, { name: "Excalibur II", routes: [] }],
+    [72, { name: "Ultima Weapon", routes: [
+      ["Win from Straight Shooter Shak at Treno/Card Stadium", "Disc 4"],
+      ["Win from Weapon Master Hunt at Treno/Card Stadium", "Disc 4"],
+      ["Win from Strong Phantom at Memoria/Lost Memory", "Disc 4"],
+    ] }],
+    [73, { name: "Masamune", routes: [
+      ["Win from Black Mage No.192 at Mage Village/Synthesist", "Disc 4"],
+      ["Win from Weapon Master Hunt at Treno/Card Stadium", "Disc 4"],
+      ["Win from Strong Phantom at Memoria/Lost Memory", "Disc 4"],
+      ["Win from Rare Phantom at Memoria/Time Warp", "Disc 4"],
+    ] }],
+    [74, { name: "Elixir", routes: [
+      ["Win from Gambler Grecchio at Treno/Card Stadium [Garde 3]", "Disc 3"],
+      ["Win from Black Mage No.234 at Mage Village/Inn", "Disc 4"],
+      ["Win from Strong Phantom at Memoria/Lost Memory", "Disc 4"],
+      ["Win from Rare Phantom at Memoria/Time Warp", "Disc 4"],
+      ["32/256 source-reported card drop from Nova Dragon", "Disc 4"],
+      ["32/256 source-reported card drop from Yan (Friendly)", "Disc 3-4"],
+    ] }],
+    [75, { name: "Dark Matter", routes: [["Win from Dark Phantom at Memoria/Stairs", "Disc 4"]] }],
+    [76, { name: "Ribbon", routes: [
+      ["Win from Black Mage No.56 at Mage Village/Cemetery", "Disc 4"],
+      ["Win from Defence Phantom at Memoria/Recollection", "Disc 4"],
+      ["Win from Rare Phantom at Memoria/Time Warp", "Disc 4"],
+    ] }],
+    [77, { name: "Tiger Racket", routes: [
+      ["Win from Mario during Treno's card tournament", "Disc 3"],
+      ["Win from Black Mage No.56 at Mage Village/Cemetery", "Disc 4"],
+      ["Win from Rare Phantom at Memoria/Time Warp", "Disc 4"],
+    ] }],
+    [78, { name: "Save the Queen", routes: [
+      ["Win from Old Woman at Alexandria/Main Street", "Disc 3-4"],
+      ["Win from Iila at Alexandria/Main Street", "Disc 3-4"],
+      ["Win from Old Man at Alexandria/Main Street", "Disc 3-4"],
+      ["Win from Mario at Treno/Slums", "Disc 3-4"],
+      ["Win from Gambler Grecchio at Treno/Card Stadium [Garde 3]", "Disc 3"],
+      ["Win from Adventurer at Daguerreo/Left Hall", "Disc 3-4"],
+      ["Win from Black Mage No.24 at Mage Village/Entrance", "Disc 4"],
+      ["Win from Black Mage No.189 at Mage Village/Pond", "Disc 4"],
+      ["Win from Weapon Master Hunt at Treno/Card Stadium", "Disc 4"],
+    ] }],
+    [79, { name: "Genji", routes: [
+      ["Race Hippaul to level 70 at Alexandria/Main Street", "Disc 3"],
+      ["Win from Card Freak Cil at Treno/Card Stadium", "Disc 3"],
+      ["Win from Black Mage No.123 at Mage Village/Inn", "Disc 4"],
+      ["Win from Strong Phantom at Memoria/Lost Memory", "Disc 4"],
+      ["Win from Rare Phantom at Memoria/Time Warp", "Disc 4"],
+    ] }],
+  ]);
+
+  for (const [number, expected] of expectedByNumber) {
+    const card = tetraMasterCards.find((entry) => entry.number === number);
+    assert.equal(card?.name, expected.name);
+    const actual = (card?.additionalOpportunities ?? []).map((entry) => [entry.summary, entry.availability]);
+    assert.deepEqual(actual, expected.routes, `card ${number} (${expected.name})`);
+    assert.ok((card?.additionalOpportunities ?? []).every((entry) =>
+      sources.some((source) => source.id === entry.sourceId)), `card ${number} source IDs`);
+  }
+});
