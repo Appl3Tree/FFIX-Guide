@@ -8961,6 +8961,8 @@ if (!burmeciaBeatrixPreparation || burmeciaBeatrixPreparation.suggestedLevelRang
   !burmeciaBeatrixPreparation.setupAdvice.includes("party at 1 HP") ||
   !["gamefaqs-burmecia-71891", "jegged-burmecia", "gamerguides-burmecia", "cavesofnarshe-enemies"]
     .every((sourceId) => burmeciaBeatrixPreparation.sourceIds.includes(sourceId) && burmeciaBoss?.sourceIds.includes(sourceId)) ||
+  burmeciaBeatrixPreparationSection?.preparationGuidance !== burmeciaBeatrixPreparation ||
+  burmeciaBeatrixPreparation.sourceIds.some((sourceId) => !burmeciaBeatrixPreparationSection?.sourceIds.includes(sourceId)) ||
   !burmeciaBeatrixPrepStep?.text.includes("Coral Ring") ||
   !burmeciaBeatrixPrepStep.text.includes("Silk Shirt") ||
   !burmeciaBeatrixPrepStep.detail?.includes("enemy stats, not party targets") ||

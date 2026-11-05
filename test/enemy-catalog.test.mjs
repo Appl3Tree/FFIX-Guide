@@ -893,6 +893,8 @@ test("Burmecia Beatrix preparation distinguishes disputed enemy stats and preser
   assert.match(guidance.setupAdvice, /Rare Mythril Sword is optional/);
   assert.match(guidance.setupAdvice, /tenth turn or at 0 HP/);
   assert.match(guidance.setupAdvice, /party at 1 HP/);
+  assert.equal(section?.preparationGuidance, guidance);
+  assert.ok(guidance.sourceIds.every((id) => section?.sourceIds.includes(id)));
   assert.ok(["gamefaqs-burmecia-71891", "jegged-burmecia", "gamerguides-burmecia", "cavesofnarshe-enemies"]
     .every((id) => guidance.sourceIds.includes(id) && enemy.sourceIds.includes(id) && sources.some((source) => source.id === id)));
   assert.match(gamefaqs?.notes ?? "", /tenth turn or 0 HP/);

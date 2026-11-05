@@ -18,6 +18,15 @@ export const crashSiteBakuPreparationGuidance: ChapterPreparationGuidance = {
   sourceIds: ["gamefaqs-evil-forest-71891", "jegged-evil-forest", "rpgclassics-bestiary-a-c", "vgkami-evil-forest", "gamefaqs-walkthrough-15690"],
 };
 
+export const burmeciaBeatrixPreparationGuidance: ChapterPreparationGuidance = {
+  levelRationale: "Jegged and Caves of Narshe list Beatrix at Level 14, while GameFAQs lists Level 16; these are disputed enemy stats, not party-level targets. The reviewed normal-route sources do not recommend a standard party level.",
+  difficultyAssessment: "Gamer Guides describes Beatrix as tough. This is subjective single-source wording, not a level recommendation; the other reviewed normal routes do not provide a comparable difficulty rating.",
+  optionalGrinding: "The reviewed normal-route sources do not prescribe a party-level target or grinding quota. This is a short scripted survival-and-steal encounter, so optional leveling is only for players who want extra room to recover from her attacks.",
+  setupAdvice: "Rest and save through Atla before approaching the palace. Start in the back row; if already owned, Coral Ring absorbs Thunder Slash and Silk Shirt halves lightning damage. Bring Potions or Hi-Potions and Phoenix Downs, since Shock can knock out a character. Have Vivi try Slow early if he knows it. Use Zidane's turns for the Common Phoenix Down and Uncommon Chain Plate steals first; the Rare Mythril Sword is optional and can be bought later. Heal or revive with the other characters and stop stealing if the party is in danger. The fight ends after Beatrix's tenth turn or at 0 HP, then her finisher leaves the party at 1 HP.",
+  confidence: "partial",
+  sourceIds: ["gamefaqs-burmecia-71891", "jegged-burmecia", "gamerguides-burmecia", "elitegrindlab-burmecia", "cavesofnarshe-enemies"],
+};
+
 export const cargoShipBlackWaltz3PreparationGuidance: ChapterPreparationGuidance = {
   levelRationale: "The reviewed original PlayStation GameFAQs route lists Black Waltz 3 at Level 7; that is the boss's own stat, not a party target. Jegged and the other reviewed route sources give tactics but do not establish a normal-route party-level recommendation. No numeric party target is published here.",
   optionalGrinding: "The Cargo Ship has no random encounters, shop, inn, or save moogle, so any optional leveling or supply check must happen in Dali before boarding. The reviewed routes do not require extra encounters or a fixed grind quota.",
