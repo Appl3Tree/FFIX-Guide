@@ -21,6 +21,18 @@ test("enemy records list each source once", () => {
   }
 });
 
+test("Kraken tentacle profiles preserve the PlayStation monster table's empty drop slots", () => {
+  const slots = ["always", "common", "uncommon", "rare"];
+
+  for (const id of ["enemy.kraken-left-tentacle", "enemy.kraken-right-tentacle"]) {
+    const enemy = enemyRecords.find((entry) => entry.id === id);
+    assert.ok(enemy, `missing ${id}`);
+    assert.deepEqual(enemy.drops.map((drop) => drop.slot), slots);
+    assert.ok(enemy.drops.every((drop) => drop.itemId === null && drop.itemName === "Nothing"));
+    assert.ok(enemy.drops.every((drop) => drop.sourceIds.includes("gamefaqs-monster-list-20490")));
+  }
+});
+
 test("Disc IV continent rosters match the source-listed member sets", () => {
   assert.equal(enemyCatalogCoverage.status, "partial");
 

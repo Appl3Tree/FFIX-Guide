@@ -12268,6 +12268,15 @@ if (
 ) {
   errors.push("Kraken's Right Tentacle must preserve both the newer shared Elixir report and the older Wing Edge table as separate Common-slot source claims.");
 }
+for (const tentacle of [krakenLeftTentacle, krakenRightTentacle]) {
+  const drops = tentacle?.drops ?? [];
+  if (
+    drops.length !== 4 ||
+    drops.some((drop, index) => drop.slot !== ["always", "common", "uncommon", "rare"][index] || drop.itemId !== null || drop.itemName !== "Nothing" || !drop.sourceIds.includes("gamefaqs-monster-list-20490"))
+  ) {
+    errors.push(`Kraken component ${tentacle?.id ?? "unknown"} must preserve the source-listed empty item-drop slots.`);
+  }
+}
 const tantarianItemIds = ["game-item.ether", "game-item.elixir", "game-item.silver-fork", "game-item.demons-mail"];
 for (const itemId of tantarianItemIds) {
   if (!gameItemIds.has(itemId)) errors.push(`Tantarian recovery coverage needs catalog item ${itemId}.`);

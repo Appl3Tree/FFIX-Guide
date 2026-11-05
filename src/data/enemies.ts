@@ -5082,7 +5082,12 @@ const memoriaEnemyRecords: EnemyRecord[] = [
         note: "The older GameFAQs Monster List calls this Very Common; the newer Memoria walkthrough calls the shared tentacle steal Common. The profile normalizes the slot to Common.",
       },
     ],
-    drops: [],
+    drops: [
+      sourcedLoot("always", null, ["gamefaqs-monster-list-20490"], "Nothing"),
+      sourcedLoot("common", null, ["gamefaqs-monster-list-20490"], "Nothing"),
+      sourcedLoot("uncommon", null, ["gamefaqs-monster-list-20490"], "Nothing"),
+      sourcedLoot("rare", null, ["gamefaqs-monster-list-20490"], "Nothing"),
+    ],
     facts: [
       sourcedFact("type", "Demon", ["gamefaqs-monster-list-20490"]),
       sourcedFact("elemental-weakness", "Lightning", ["gamefaqs-monster-list-20490"]),
@@ -5095,7 +5100,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     routeObjectiveIds: [],
     notes: [
       "GameFAQs lists 10,001 HP, but RPGClassics lists 18,169 HP. Preserve both values pending direct verification.",
-      "The older GameFAQs monster list and Opa-Til give the Left Tentacle a Common Elixir steal; Opa-Til lists a 100% table rate. The current GameFAQs walkthrough reports a Common Elixir steal with shared tentacle details but does not print side-specific tables. GameFAQs says the tentacles have no drops.",
+      "The older GameFAQs monster list and Opa-Til give the Left Tentacle a Common Elixir steal; Opa-Til lists a 100% table rate. The current GameFAQs walkthrough reports a Common Elixir steal with shared tentacle details but does not print side-specific tables. The PAL PlayStation Monster List shows all four item-drop tiers blank for this tentacle; modern-release behavior is not verified.",
     ],
   }, memoriaTentacleSources),
   memoriaComponent({
@@ -5114,7 +5119,12 @@ const memoriaEnemyRecords: EnemyRecord[] = [
         note: "Disputed Common-slot claim: the newer GameFAQs walkthrough reports Elixir with shared tentacle details but does not assign a side; the older GameFAQs Monster List calls Right Tentacle Wing Edge Very Common, while RPGClassics and Opa-Til also list Wing Edge for Right. The profile normalizes the old label to Common; Opa-Til reports 100%.",
       },
     ],
-    drops: [],
+    drops: [
+      sourcedLoot("always", null, ["gamefaqs-monster-list-20490"], "Nothing"),
+      sourcedLoot("common", null, ["gamefaqs-monster-list-20490"], "Nothing"),
+      sourcedLoot("uncommon", null, ["gamefaqs-monster-list-20490"], "Nothing"),
+      sourcedLoot("rare", null, ["gamefaqs-monster-list-20490"], "Nothing"),
+    ],
     facts: [
       sourcedFact("type", "Demon", ["gamefaqs-monster-list-20490"]),
       sourcedFact("elemental-weakness", "Lightning", ["gamefaqs-monster-list-20490"]),
@@ -5128,6 +5138,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     notes: [
       "GameFAQs lists 10,001 HP, but RPGClassics lists 18,168 HP. Preserve both values pending direct verification.",
       "The Right Tentacle's normalized Common steal is disputed: the GameFAQs Memoria walkthrough reports an Elixir steal alongside shared tentacle details but does not name a side; its older Monster List calls the Right Wing Edge slot Very Common, and RPGClassics/Opa-Til also list Wing Edge for Right. Opa-Til's 100% rate is a source-reported table value, not game-verified.",
+      "The PAL PlayStation Monster List shows all four item-drop tiers blank for this tentacle; modern-release behavior is not verified.",
     ],
   }, memoriaTentacleSources),
   memoriaBoss({
