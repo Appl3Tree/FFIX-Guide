@@ -11,6 +11,7 @@ export type TetraMasterCard = {
     availability: string;
     sourceId: string;
   };
+  sourceAliases?: Array<{ name: string; sourceId: string }>;
   missableIds?: string[];
 };
 
@@ -228,6 +229,14 @@ const firstListedOpportunities: Array<{ summary: string; availability: string }>
   { summary: "Mountain Crack on the Lost Continent", availability: "Disc 3-4" },
 ];
 
+const cardSourceAliases: Record<number, Array<{ name: string; sourceId: string }>> = {
+  26: [{ name: "Ragtime Mouse", sourceId: "gamefaqs-card-locations-24067" }],
+  28: [
+    { name: "Ralvuimago", sourceId: "gamefaqs-card-locations-24067" },
+    { name: "Raluimahgo", sourceId: "gamefaqs-tetra-master-71891" },
+  ],
+};
+
 export const tetraMasterCards: TetraMasterCard[] = cardNames.map((name, index) => {
   const number = index + 1;
   const numberKey = String(number).padStart(3, "0");
@@ -242,6 +251,7 @@ export const tetraMasterCards: TetraMasterCard[] = cardNames.map((name, index) =
       ...firstListedOpportunity,
       sourceId: "gamefaqs-card-locations-24067",
     },
+    ...(cardSourceAliases[number] ? { sourceAliases: cardSourceAliases[number] } : {}),
     ...(name === "Namingway" ? { missableIds: ["missable.disc-3.card-tournament.namingway-card"] } : {}),
   };
 });

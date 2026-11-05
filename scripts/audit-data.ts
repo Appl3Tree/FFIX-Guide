@@ -175,6 +175,9 @@ for (const [index, card] of tetraMasterCards.entries()) {
   if (!card.firstListedOpportunity?.summary || !card.firstListedOpportunity.availability || card.firstListedOpportunity.sourceId !== "gamefaqs-card-locations-24067" || !sourceIds.has(card.firstListedOpportunity.sourceId)) {
     errors.push(`Tetra Master card ${card.name} must keep a source-linked first-listed acquisition opportunity and availability label.`);
   }
+  if ((card.sourceAliases ?? []).some((alias) => !alias.name || !card.sourceIds.includes(alias.sourceId) || !sourceIds.has(alias.sourceId))) {
+    errors.push(`Tetra Master card ${card.name} must link each alternate source spelling to one of its registered sources.`);
+  }
 }
 const namingwayCard = tetraMasterCards.find((card) => card.name === "Namingway");
 const namingwayCardWindow = missables.find((missable) => missable.id === "missable.disc-3.card-tournament.namingway-card");

@@ -175,7 +175,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
   }));
   const filteredTetraMasterCards = tetraMasterCardsForProfile.filter((card) => {
     const query = cardQuery.trim().toLowerCase();
-    const routeText = `${card.firstListedOpportunity.summary} ${card.firstListedOpportunity.availability}`.toLowerCase();
+    const routeText = `${card.firstListedOpportunity.summary} ${card.firstListedOpportunity.availability} ${(card.sourceAliases ?? []).map((alias) => alias.name).join(" ")}`.toLowerCase();
     return !query || card.name.toLowerCase().includes(query) || String(card.number).includes(query) || routeText.includes(query);
   });
   const heldTetraMasterCards = tetraMasterCardsForProfile.filter((card) => isObjectiveComplete(card.objectiveId)).length;
@@ -808,8 +808,8 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
           <summary><span>Show or update the 100 card types</span><small>{heldTetraMasterCards}/100 held</small></summary>
           <label className="tetra-master-card-search">
             <Search size={15} aria-hidden="true" />
-            <span className="sr-only">Search Tetra Master card names, numbers, routes, or opponents</span>
-            <input type="search" value={cardQuery} onChange={(event) => setCardQuery(event.target.value)} placeholder="Search cards, opponents, or locations" />
+            <span className="sr-only">Search Tetra Master card names, source spellings, numbers, routes, or opponents</span>
+            <input type="search" value={cardQuery} onChange={(event) => setCardQuery(event.target.value)} placeholder="Search card, alias, opponent, or area" />
           </label>
           <ul className="tetra-master-card-list">
             {filteredTetraMasterCards.map((card) => {
@@ -820,6 +820,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
                   <span className="tetra-master-card-number">{String(card.number).padStart(3, "0")}</span>
                   <span className="tetra-master-card-entry">
                     <span className="tetra-master-card-name">{card.name}</span>
+                    {card.sourceAliases && <span className="tetra-master-card-alias">Source spellings: {card.sourceAliases.map((alias) => alias.name).join(" · ")}</span>}
                     <span className="tetra-master-card-route">{card.firstListedOpportunity.summary} · {card.firstListedOpportunity.availability}</span>
                   </span>
                 </label>
