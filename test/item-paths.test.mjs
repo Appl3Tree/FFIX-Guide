@@ -48,6 +48,48 @@ test("Game8's Disc II Conde Petie listing is linked without resolving live stock
   assert.ok(shoppingStep?.detail?.includes("none of these published tables confirms live stock by release/build"));
 });
 
+test("Game8's Treno chapter cross-checks later stock while Glass Armlet stays unresolved", () => {
+  const source = sources.find((entry) => entry.id === "game8-treno-card-tournament");
+  const itemById = new Map(gameItems.map((item) => [item.id, item]));
+  const glassDisc2 = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.treno.glass-armlet-shop");
+  const glassDisc3 = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.card-tournament.glass-armlet-treno-candidate");
+  const linenCuirass = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.treno.linen-cuirass-shop");
+  const goldChoker = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.card-tournament.gold-choker-synthesis");
+  const goldChokerRecipe = synthesisRecipes.find((recipe) => recipe.id === "synthesis-recipe.gold-choker");
+  const trenoChapter = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.card-tournament");
+  const trenoSection = trenoChapter?.sections.find((section) => section.id === "card-tournament-treno-sweep");
+  const objectiveIds = [
+    "disc-3.card-tournament.glass-armlet-treno-stock-check",
+    "disc-3.card-tournament.gold-choker-stock-check",
+    "disc-3.card-tournament.linen-cuirass-stock-check",
+  ];
+
+  assert.equal(source?.url, "https://game8.jp/ff9/325691");
+  assert.match(source?.notes ?? "", /later table omits it/);
+  assert.match(source?.notes ?? "", /Linen Cuirass for 800 Gil/);
+  assert.match(source?.notes ?? "", /Gold Choker at 1,300 Gil/);
+  assert.ok(glassDisc2?.sourceIds.includes("game8-treno-card-tournament"));
+  assert.equal(glassDisc3?.availability, "window-unverified");
+  assert.ok(glassDisc3?.sourceIds.includes("game8-treno-card-tournament"));
+  assert.match(glassDisc3?.notes ?? "", /table-only counterevidence/);
+  assert.ok(itemById.get("game-item.glass-armlet")?.sourceIds.includes("game8-treno-card-tournament"));
+  assert.equal(linenCuirass?.cost?.amount, 800);
+  assert.ok(linenCuirass?.sourceIds.includes("game8-treno-card-tournament"));
+  assert.match(linenCuirass?.notes ?? "", /published-table evidence/);
+  assert.equal(goldChoker?.cost?.amount, 1300);
+  assert.ok(goldChoker?.sourceIds.includes("game8-treno-card-tournament"));
+  assert.ok(goldChokerRecipe?.sourceIds.includes("game8-treno-card-tournament"));
+  assert.ok(itemById.get("game-item.linen-cuirass")?.sourceIds.includes("game8-treno-card-tournament"));
+  assert.ok(itemById.get("game-item.gold-choker")?.sourceIds.includes("game8-treno-card-tournament"));
+  for (const objectiveId of objectiveIds) {
+    assert.ok(objectives.find((objective) => objective.id === objectiveId)?.sourceIds.includes("game8-treno-card-tournament"));
+  }
+  assert.ok(trenoSection?.sourceIds.includes("game8-treno-card-tournament"));
+  assert.match(trenoSection?.steps.find((step) => step.id === "card-tournament-queen-stella")?.detail ?? "", /Game8's Japanese Treno chapter lists Glass Armlet/);
+  assert.match(trenoSection?.steps.find((step) => step.id === "card-tournament-gold-choker-stock-check")?.detail ?? "", /金の針 to Soft/);
+  assert.match(trenoSection?.steps.find((step) => step.id === "card-tournament-linen-cuirass-stock-check")?.detail ?? "", /lists Linen Cuirass at 800 Gil/);
+});
+
 test("Dali Disc III glove and helm purchases use the PlayStation disc listings while Disc IV stays disputed", () => {
   const bronzeGlovesDisc3 = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.card-tournament.bronze-gloves-dali-shop");
   const rubberHelmDisc3 = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.card-tournament.rubber-helm-dali-return-shop");

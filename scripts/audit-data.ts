@@ -17142,6 +17142,46 @@ if (mappedCatalogAchievements < achievementRecordCount) {
 }
 if (guideAreas.some((area) => area.state === "verified")) warnings.push("A chapter is marked verified; ensure it has passed the manual walkthrough audit.");
 
+const game8TrenoSource = sources.find((source) => source.id === "game8-treno-card-tournament");
+const game8TrenoGlassCandidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.card-tournament.glass-armlet-treno-candidate");
+const game8TrenoGlassDisc2Path = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.treno.glass-armlet-shop");
+const game8TrenoLinenPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.treno.linen-cuirass-shop");
+const game8TrenoGoldPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.card-tournament.gold-choker-synthesis");
+const game8TrenoGoldRecipe = synthesisRecipes.find((recipe) => recipe.id === "synthesis-recipe.gold-choker");
+const game8TrenoDisc2Section = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.treno")
+  ?.sections.find((section) => section.id === "treno-city-pickups-and-mognet");
+const game8TrenoDisc3Section = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.card-tournament")
+  ?.sections.find((section) => section.id === "card-tournament-treno-sweep");
+if (
+  game8TrenoSource?.url !== "https://game8.jp/ff9/325691" ||
+  !game8TrenoSource.notes?.includes("initial weapon/armor list") ||
+  !game8TrenoSource.notes.includes("post-card-tournament list") ||
+  !game8TrenoSource.notes.includes("does not identify a platform/build") ||
+  !gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("game8-treno-card-tournament") ||
+  !game8TrenoGlassDisc2Path?.sourceIds.includes("game8-treno-card-tournament") ||
+  !game8TrenoDisc2Section?.sourceIds.includes("game8-treno-card-tournament") ||
+  !objectivesById.get("disc-2.treno.shop-stock-window")?.sourceIds.includes("game8-treno-card-tournament") ||
+  game8TrenoGlassCandidate?.availability !== "window-unverified" ||
+  !game8TrenoGlassCandidate?.sourceIds.includes("game8-treno-card-tournament") ||
+  !game8TrenoGlassCandidate?.notes?.includes("table-only counterevidence") ||
+  !objectivesById.get("disc-3.card-tournament.glass-armlet-treno-stock-check")?.sourceIds.includes("game8-treno-card-tournament") ||
+  !game8TrenoDisc3Section?.sourceIds.includes("game8-treno-card-tournament") ||
+  !game8TrenoDisc3Section?.steps.find((step) => step.id === "card-tournament-queen-stella")?.detail?.includes("Game8's Japanese Treno chapter lists Glass Armlet") ||
+  !gameItems.find((item) => item.id === "game-item.linen-cuirass")?.sourceIds.includes("game8-treno-card-tournament") ||
+  !game8TrenoLinenPath?.sourceIds.includes("game8-treno-card-tournament") ||
+  !game8TrenoLinenPath?.notes?.includes("post-card-tournament Treno weapon/armor table") ||
+  !objectivesById.get("disc-3.card-tournament.linen-cuirass-stock-check")?.sourceIds.includes("game8-treno-card-tournament") ||
+  !game8TrenoDisc3Section?.steps.find((step) => step.id === "card-tournament-linen-cuirass-stock-check")?.detail?.includes("Game8's post-card-tournament Treno weapon/armor table") ||
+  !gameItems.find((item) => item.id === "game-item.gold-choker")?.sourceIds.includes("game8-treno-card-tournament") ||
+  !game8TrenoGoldRecipe?.sourceIds.includes("game8-treno-card-tournament") ||
+  !game8TrenoGoldPath?.sourceIds.includes("game8-treno-card-tournament") ||
+  !game8TrenoGoldPath?.notes?.includes("金の針 to Soft") ||
+  !objectivesById.get("disc-3.card-tournament.gold-choker-stock-check")?.sourceIds.includes("game8-treno-card-tournament") ||
+  !game8TrenoDisc3Section?.steps.find((step) => step.id === "card-tournament-gold-choker-stock-check")?.detail?.includes("Game8's Japanese chapter also marks the 1,300-Gil Gold Choker recipe")
+) {
+  errors.push("Game8's Treno chapter must link its initial and post-tournament shop-table evidence to Glass Armlet, Linen Cuirass, Gold Choker, their routes/objectives, and the Disc II/III walkthrough while preserving live-stock limits.");
+}
+
 const objectiveAccessDependencyCount = objectiveDependencies.filter((dependency) => dependency.kind === "objective-access").length;
 const questPrerequisiteDependencyCount = objectiveDependencies.filter((dependency) => dependency.kind === "quest-prerequisite").length;
 console.log(`FFIX data audit: ${errors.length} error(s), ${warnings.length} coverage warning(s).`);
