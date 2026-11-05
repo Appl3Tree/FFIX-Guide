@@ -6805,7 +6805,7 @@ const objectiveRecords: GameObjective[] = [
     id: "disc-3.on-the-high-seas.mountain-crack",
     title: "Open the first Mountain Crack with a Dead Pepper",
     category: "collection",
-    sourceIds: ["gamefaqs-on-the-high-seas-71891", "jegged-blue-narciss", "gamefaqs-chocobo-hot-cold-71891"],
+    sourceIds: ["gamefaqs-on-the-high-seas-71891", "jegged-blue-narciss", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-items-71891", "jegged-chocobo-mountain-cracks"],
     chapterIds: ["disc-3.on-the-high-seas"],
     profileIds: ["comprehensive", "custom", "perfect"],
     verification: "partial",

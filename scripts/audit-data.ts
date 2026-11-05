@@ -3308,6 +3308,72 @@ if (
 ) {
   errors.push("Hades's full fifteen-recipe stock, conditional item paths, Javelin's starting and Ipsen copies, end-inventory #2 and Buy/Synth 1 targets, Dragon Killer claim, and unresolved shop-opening trigger must remain connected.");
 }
+const protectRingItemId = "game-item.protect-ring";
+const protectRingRouteSpecs = [
+  {
+    id: "item-path.disc-1.exploring-lindblum-kingdom.protect-ring-hot-cold-redemption",
+    chapterId: "disc-1.exploring-lindblum-kingdom",
+    method: "point-redemption",
+    availability: "repeatable",
+    objectiveId: "disc-1.exploring-lindblum-kingdom.choco-recruit",
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-chocobo-hot-cold-71891"],
+    conditionPhrases: ["8,500", "unlimited quantities"],
+  },
+  {
+    id: "item-path.disc-3.on-the-high-seas.protect-ring-mountain-crack-1",
+    chapterId: "disc-3.on-the-high-seas",
+    method: "quest-reward",
+    availability: "single-use",
+    objectiveId: "disc-3.on-the-high-seas.mountain-crack",
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-on-the-high-seas-71891", "jegged-chocobo-mountain-cracks"],
+    conditionPhrases: ["Mountain Crack #1", "Protect Ring"],
+  },
+  {
+    id: "item-path.disc-3.aerial-exploration.protect-ring-ragtime-reward",
+    chapterId: "disc-3.aerial-exploration",
+    method: "quest-reward",
+    availability: "single-use",
+    objectiveId: "disc-3.aerial-exploration.ragtime-mouse",
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-ragtime-mouse-71891", "rpgsite-ragtime-mouse", "cour89-ragtime-quiz"],
+    conditionPhrases: ["13", "all-16"],
+  },
+  {
+    id: "item-path.disc-4.final-preparations.protect-ring-nero-family-reward",
+    chapterId: "disc-4.final-preparations",
+    method: "quest-reward",
+    availability: "single-use",
+    objectiveId: "disc-4.return-to-gaia.nero-family-checkpoints",
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-nero-brothers-71891", "cavesofnarshe-nero-family"],
+    conditionPhrases: ["nine", "Tantalus Hideout"],
+  },
+];
+const protectRingPathsMatch = protectRingRouteSpecs.every((expected) => {
+  const path = itemAcquisitionPaths.find((candidate) => candidate.id === expected.id);
+  return path?.itemId === protectRingItemId
+    && path.chapterId === expected.chapterId
+    && path.method === expected.method
+    && path.availability === expected.availability
+    && path.quantity === 1
+    && path.walkthroughObjectiveIds?.includes(expected.objectiveId)
+    && expected.sourceIds.every((sourceId) => path.sourceIds.includes(sourceId))
+    && expected.conditionPhrases.every((phrase) => path.conditions?.includes(phrase));
+});
+const protectRingItem = gameItems.find((item) => item.id === protectRingItemId);
+const protectRingInventoryTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.protect-ring-end-inventory-9");
+const protectRingAbilityChapters = equipmentAbilityChapterIds[protectRingItemId] ?? [];
+if (
+  !protectRingItem
+  || !protectRingPathsMatch
+  || !protectRingRouteSpecs.every((route) => protectRingAbilityChapters.includes(route.chapterId))
+  || !protectRingInventoryTarget
+  || protectRingInventoryTarget.itemId !== protectRingItemId
+  || protectRingInventoryTarget.targetQuantity !== 9
+  || protectRingInventoryTarget.basis !== "end-inventory"
+  || !protectRingInventoryTarget.interpretation.includes("not a universal completion requirement")
+  || !["gamefaqs-items-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-ragtime-mouse-71891", "gamefaqs-on-the-high-seas-71891", "gamefaqs-nero-brothers-71891", "jegged-chocobo-mountain-cracks", "rpgsite-ragtime-mouse", "cour89-ragtime-quiz", "cavesofnarshe-nero-family", "rpgclassics-synthesis", "elitegrindlab-synthesis"].every((sourceId) => protectRingItem.sourceIds.includes(sourceId))
+) {
+  errors.push("Protect Ring must retain its repeatable 8,500-point redemption, Mountain Crack #1 cache, 13-correct Ragtime reward, nine-checkpoint Nero Family reward, Hades synthesis, linked ability chapters, and source-specific end-inventory #9 target.");
+}
 const deadPepperSourceIds = ["gamefaqs-items-71891", "gamefaqs-chocobo-hot-cold-71891", "rpgsite-ffix-chocobo-guide"];
 const deadPepperItem = gameItems.find((item) => item.id === "game-item.dead-pepper");
 const deadPepperDigPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.aerial-exploration.dead-pepper-hot-cold-dig");

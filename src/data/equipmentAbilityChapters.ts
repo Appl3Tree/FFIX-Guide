@@ -1169,7 +1169,11 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-3.portal-to-another-world"
   ],
   "game-item.protect-ring": [
-    "disc-4.memoria"
+    "disc-1.exploring-lindblum-kingdom",
+    "disc-3.on-the-high-seas",
+    "disc-3.aerial-exploration",
+    "disc-4.memoria",
+    "disc-4.final-preparations",
   ],
   "game-item.chain-plate": [
     "disc-1.burmecia",
