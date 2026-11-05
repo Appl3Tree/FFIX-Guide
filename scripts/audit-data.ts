@@ -854,6 +854,35 @@ if ((carrionWormCard?.additionalOpportunities ?? []).filter((opportunity) => opp
   errors.push("The card 21–25 crosswalk must preserve repeated FAQ entries and the Cerberus/Cactuar [no cards] notes.");
 }
 for (const expected of [
+  { number: 1, name: "Goblin", firstListed: "Floor pickup at Alexandria/Main Street", count: 55 },
+  { number: 2, name: "Fang", firstListed: "Win from Man at Alexandria/Main Street", count: 49 },
+  { number: 3, name: "Skeleton", firstListed: "Win from Noble Lady at Alexandria/Main Street", count: 45 },
+  { number: 4, name: "Flan", firstListed: "Win from Noble Lady at Alexandria/Main Street", count: 55 },
+  { number: 5, name: "Zaghnol", firstListed: "Win from Noble Lady at Alexandria/Main Street", count: 46 },
+]) {
+  const card = tetraMasterCards.find((entry) => entry.number === expected.number);
+  if (card?.name !== expected.name || card.firstListedOpportunity.summary !== expected.firstListed ||
+    card.additionalOpportunities?.length !== expected.count ||
+    card.additionalOpportunities.some((opportunity) => opportunity.sourceId !== "gamefaqs-card-locations-24067")) {
+    errors.push(`Tetra Master card ${expected.number} (${expected.name}) must retain its first-listed entry and complete ${expected.count}-entry source crosswalk.`);
+  }
+}
+const goblinCard = tetraMasterCards.find((card) => card.number === 1);
+const fangCard = tetraMasterCards.find((card) => card.number === 2);
+const skeletonCard = tetraMasterCards.find((card) => card.number === 3);
+const zaghnolCard = tetraMasterCards.find((card) => card.number === 5);
+if (!goblinCard?.additionalOpportunities?.some((opportunity) => opportunity.summary === "32/256 source-reported card drop from Prison Cage") ||
+  !fangCard?.additionalOpportunities?.some((opportunity) => opportunity.summary === "Found in a draw at Alexandria/Residence") ||
+  !fangCard.additionalOpportunities.some((opportunity) => opportunity.summary === "32/256 source-reported card drop from Sealion") ||
+  !skeletonCard?.additionalOpportunities?.some((opportunity) => opportunity.summary === "32/256 source-reported card drop from Mu (Friendly)") ||
+  !zaghnolCard?.additionalOpportunities?.some((opportunity) => opportunity.summary === "32/256 source-reported card drop from Ladybird (Friendly)")) {
+  errors.push("The card 1–5 crosswalk must preserve Goblin's Prison Cage drop, Fang's draw and Sealion drop, and the friendly Mu/Ladybird entries.");
+}
+const totalCardFAQEntries = tetraMasterCards.reduce((count, card) => count + 1 + (card.additionalOpportunities?.length ?? 0), 0);
+if (tetraMasterCards.length !== 100 || totalCardFAQEntries !== 2022) {
+  errors.push("The PlayStation FAQ crosswalk must cover all 100 cards and preserve its current 2,022-entry count.");
+}
+for (const expected of [
   { number: 11, name: "Yeti", firstListed: "Win from Alleyway Jack at Alexandria/Pub", count: 48 },
   { number: 12, name: "Mimic", firstListed: "Win from Marsha at Lindblum/Main Street", count: 42 },
   { number: 13, name: "Wyerd", firstListed: "Win from Wimpy Guy at Lindblum/Shopping Area", count: 39 },

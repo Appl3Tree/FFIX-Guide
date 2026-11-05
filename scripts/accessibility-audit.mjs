@@ -467,6 +467,29 @@ try {
           failureCount += 1;
         }
         console.log(JSON.stringify({ route, width, bombRoutes }));
+
+        await cardSearch.fill("Prison Cage");
+        const goblinRows = await cardRows.count();
+        let goblinRoutes = { goblinRows, cardName: "", routeCount: 0, hasPrisonCageDrop: false, hasPythonDrop: false, document: 0, viewport: 0 };
+        if (goblinRows === 1) {
+          const matchingRow = cardRows.first();
+          const cardName = await matchingRow.locator(".tetra-master-card-name").textContent() ?? "";
+          const routeTexts = await matchingRow.locator(".tetra-master-card-route").allTextContents();
+          const allRoutes = routeTexts.join(" ");
+          const goblinLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
+          goblinRoutes = {
+            goblinRows,
+            cardName,
+            routeCount: routeTexts.length,
+            hasPrisonCageDrop: /32\/256.*Prison Cage.*Disc 1/i.test(allRoutes),
+            hasPythonDrop: /32\/256.*Python.*Disc 1-4/i.test(allRoutes),
+            ...goblinLayout,
+          };
+          if (goblinRoutes.cardName !== "Goblin" || goblinRoutes.routeCount !== 56 || !goblinRoutes.hasPrisonCageDrop || !goblinRoutes.hasPythonDrop || goblinLayout.document > goblinLayout.viewport) failureCount += 1;
+        } else {
+          failureCount += 1;
+        }
+        console.log(JSON.stringify({ route, width, goblinRoutes }));
       }
 
       if (route === "walkthrough" && width === 1440) {
