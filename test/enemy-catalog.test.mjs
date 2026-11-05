@@ -52,6 +52,19 @@ test("Cleyra Antlion preparation is shared by the bestiary and pre-fight chapter
   assert.match(antlion.preparationGuidance.setupAdvice, /Dagger is absent/);
 });
 
+test("Black Waltz 2 preparation is shared by the bestiary and Dali checkpoint", () => {
+  const blackWaltz2 = enemyRecords.find((entry) => entry.id === "enemy.black-waltz-2");
+  const preparationSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-1.village-of-dali")
+    ?.sections.find((section) => section.id === "observatory-and-black-waltz-2");
+
+  assert.ok(blackWaltz2?.preparationGuidance);
+  assert.ok(preparationSection?.preparationGuidance);
+  assert.strictEqual(preparationSection.preparationGuidance, blackWaltz2.preparationGuidance);
+  assert.deepEqual(blackWaltz2.preparationGuidance.suggestedLevelRange, { min: 5, max: 6 });
+  assert.ok(blackWaltz2.preparationGuidance.sourceIds.includes("gamefaqs-optional-route-47344"));
+  assert.match(blackWaltz2.preparationGuidance.levelRationale, /not a minimum or cap/);
+});
+
 test("Kraken tentacle profiles preserve the PlayStation monster table's empty drop slots", () => {
   const slots = ["always", "common", "uncommon", "rare"];
 

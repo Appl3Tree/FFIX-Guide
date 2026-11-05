@@ -1,5 +1,5 @@
 import type { WalkthroughChapter } from "./guide";
-import { antlionPreparationGuidance, battleIifaTreePreparationGuidance, burmeciaBeatrixPreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, crashSiteBakuPreparationGuidance, gizamalukePreparationGuidance, maskedManPreparationGuidance, necronPreparationGuidance, qualePreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance, tantarianPreparationGuidance, tranceKujaPreparationGuidance } from "./preparationGuidance.ts";
+import { antlionPreparationGuidance, battleIifaTreePreparationGuidance, blackWaltz2PreparationGuidance, burmeciaBeatrixPreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, crashSiteBakuPreparationGuidance, gizamalukePreparationGuidance, maskedManPreparationGuidance, necronPreparationGuidance, qualePreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance, tantarianPreparationGuidance, tranceKujaPreparationGuidance } from "./preparationGuidance.ts";
 import {
   chocoboBeachLocations,
   chocoboBeachObjectiveId,
@@ -839,15 +839,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         title: "Observatory to Cargo-Ship Loading Area — Black Waltz 2",
         summary: "Control shifts to Steiner at Observatory Mountain. Recheck the nearby pickups and Morrid's coffee request, then prepare for the four-character battle that triggers after the Observatory scenes.",
         sourceIds: ["gamefaqs-dali-71891", "jegged-dali", "gamerguides-dali", "kamigame-dali-black-waltz-2", "gamefaqs-optional-route-47344", "gamerguides-ice-cavern", "cavesofnarshe-dali-enemies", "elitegrindlab-dali"],
-        preparationGuidance: {
-          suggestedLevelRange: { min: 5, max: 6 },
-          levelRationale: "Kamigame suggests party Lv. 5–6 or higher as an HP buffer for Black Waltz 2's party-wide Fira. This is one Japanese source with no identified build or platform; the reviewed route guides do not set a standard party-level target. Treat it as optional guidance, not a required minimum or cap.",
-          difficultyAssessment: "This four-character fight has unusual party targeting: Dagger is ignored while another ally is alive, but if she is left alone Black Waltz 2 can put her to Sleep and end the fight. Fira arrives as a threshold attack, and Vivi's spells can draw stronger counters.",
-          optionalGrinding: "No reviewed route requires extra grinding or gives a fixed battle count. The Lv. 5–6+ suggestion is an optional HP benchmark; if following the PlayStation Excalibur II route, keep its encounter and EXP plan instead of adding unbudgeted fights.",
-          setupAdvice: "Before leaving Observatory Mountain, equip Steiner with strong available gear and Bird Killer if learned. Use Zidane to attempt the Steepled Hat and Leather Plate steals; the listed success rates vary by source. Have Dagger heal the other three with Cure, keep the male party members healthy before Fira, and use physical attacks or Steiner's Sword Magic if Vivi's Black Magic is drawing the stronger -ara counters. Avoid Fire-weak Silk Shirts on the men if possible.",
-          confidence: "partial",
-          sourceIds: ["gamefaqs-dali-71891", "jegged-dali", "gamerguides-dali", "kamigame-dali-black-waltz-2", "gamefaqs-optional-route-47344"],
-        },
+        preparationGuidance: blackWaltz2PreparationGuidance,
         steps: [
           {
             id: "dali-observatory-recheck",

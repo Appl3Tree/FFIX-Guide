@@ -7043,7 +7043,7 @@ const blackWaltz2Preparation = blackWaltz2Record?.preparationGuidance;
 if (!blackWaltz2Preparation || blackWaltz2Preparation.suggestedLevelRange?.min !== 5 || blackWaltz2Preparation.suggestedLevelRange.max !== 6 ||
   !blackWaltz2Preparation.sourceIds.includes("kamigame-dali-black-waltz-2") ||
   !blackWaltz2Preparation.levelRationale.includes("not a minimum or cap") ||
-  !daliBossPrepGuidance || daliBossPrepGuidance.suggestedLevelRange?.min !== 5 ||
+  !daliBossPrepGuidance || daliBossPrepGuidance !== blackWaltz2Preparation || daliBossPrepGuidance.suggestedLevelRange?.min !== 5 ||
   daliBossPrepGuidance.suggestedLevelRange?.max !== 6 ||
   !daliBossPrepGuidance.levelRationale.includes("one Japanese source") ||
   !daliBossPrepGuidance.levelRationale.includes("optional guidance") ||

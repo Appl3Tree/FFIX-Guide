@@ -1,5 +1,15 @@
 import type { ChapterPreparationGuidance } from "./guide.ts";
 
+export const blackWaltz2PreparationGuidance: ChapterPreparationGuidance = {
+  suggestedLevelRange: { min: 5, max: 6 },
+  levelRationale: "Kamigame suggests party Lv. 5–6 or higher as an HP buffer for Black Waltz 2's party-wide Fira. This is one Japanese source with no identified build or platform; reviewed original PlayStation route guides list the boss at Lv. 6 but do not set a standard party-level target. The range is optional guidance, not a minimum or cap.",
+  difficultyAssessment: "This four-character fight has unusual party targeting: Dagger is ignored while another ally is alive, but if she is left alone Black Waltz 2 can put her to Sleep and end the fight. Fira arrives as a threshold attack, and Vivi's spells can draw stronger counters.",
+  optionalGrinding: "No reviewed route requires extra grinding or gives a fixed battle count. The Lv. 5–6+ suggestion is an optional HP benchmark; if following the PlayStation Excalibur II route, keep its encounter and EXP plan instead of adding unbudgeted fights.",
+  setupAdvice: "Before leaving Observatory Mountain, equip Steiner with strong available gear and Bird Killer if learned. Use Zidane to attempt the Steepled Hat and Leather Plate steals; the listed success rates vary by source. Have Dagger heal the other three with Cure, keep the male party members healthy before Fira, and use physical attacks or Steiner's Sword Magic if Vivi's Black Magic is drawing the stronger -ara counters. Avoid Fire-weak Silk Shirts on the men if possible.",
+  confidence: "partial",
+  sourceIds: ["gamefaqs-dali-71891", "jegged-dali", "gamerguides-dali", "kamigame-dali-black-waltz-2", "gamefaqs-optional-route-47344"],
+};
+
 export const antlionPreparationGuidance: ChapterPreparationGuidance = {
   levelRationale: "Level 16 is an enemy stat for Antlion, not a party-level target. The reviewed standard-route and boss guides do not recommend a normal-party level range, so no numeric target is given.",
   difficultyAssessment: "GameFAQs' PlayStation boss guide labels Antlion Tough. This is a subjective single-source rating, not a gameplay-verified difficulty assessment or party-level recommendation.",
