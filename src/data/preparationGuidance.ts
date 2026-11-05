@@ -61,3 +61,12 @@ export const battleIifaTreePreparationGuidance: ChapterPreparationGuidance = {
   confidence: "partial",
   sourceIds: ["gamefaqs-battle-iifa-tree-71891", "gamefaqs-wrapping-up-disc-2-79143", "jegged-iifa-tree-revisited", "gamerguides-iifa-tree-2", "elitegrindlab-iifa-tree-revisited"],
 };
+
+export const tantarianPreparationGuidance: ChapterPreparationGuidance = {
+  levelRationale: "Level 41 is Tantarian's enemy stat, not a party-level target. The reviewed normal-route sources do not publish a recommended party range; the boss guide instead emphasizes abilities, formation, healing, and waiting for the open-book damage window. No universal level target is inferred.",
+  difficultyAssessment: "GameFAQs' PlayStation boss guide rates Tantarian Tough. This is a subjective, single-source rating rather than a tested difficulty or party-level threshold.",
+  optionalGrinding: "Do not grind to match the boss's Level 41. If you want the lowest-pressure story opportunity, skip the Disc II library fight while the 30-minute rescue timer is active and use the final Disc III library window after normal progression. The guide sources do not establish a required party level.",
+  setupAdvice: "Before the Disc III library fight, save with Mosh and review Zidane, Freya, Vivi, and Amarant. Equip Antibody, Devil Killer, and Counter if available; the boss guide also recommends the back row to reduce physical damage. Keep healing and revival ready for Paper Storm, Edge, and Doom. Freya can open with Reis's Wind while Amarant supports; use Zidane for selected steals and Vivi's magic to damage the exposed form. Closed-book defense is very high: build 150–200 total damage to reveal Tantarian, then avoid physical hits because they close the book. The Devil Killer, Antibody, and Counter recommendations are source-specific, not required equipment.",
+  confidence: "partial",
+  sourceIds: ["gamefaqs-return-to-alexandria-71891", "gamefaqs-trouble-on-home-front-71891", "jegged-return-to-alexandria-castle", "jegged-trouble-on-home-front", "gamerguides-alexandria-castle-2", "rpgclassics-bestiary-t-z", "cavesofnarshe-tantarian", "gamefaqs-boss-guide-31490", "neoseeker-ffix-walkthrough-1816852", "squareenix-tantarian"],
+};

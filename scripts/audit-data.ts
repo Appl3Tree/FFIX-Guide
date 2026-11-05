@@ -15769,11 +15769,12 @@ if (!tantarianPreparation || tantarianPreparation.suggestedLevelRange !== undefi
   !tantarianPreparation.sourceIds.includes("squareenix-tantarian") ||
   !tantarianPreparation.sourceIds.includes("gamefaqs-boss-guide-31490") ||
   !tantarianPreparation.sourceIds.includes("neoseeker-ffix-walkthrough-1816852") ||
+  tantarianPreparationSection?.preparationGuidance !== tantarianPreparation ||
+  tantarianPreparation.sourceIds.some((sourceId) => !tantarianPreparationSection?.sourceIds.includes(sourceId)) ||
   !tantarianPreparationSection?.sourceIds.includes("gamefaqs-boss-guide-31490") ||
-  !tantarianPreparationStep?.detail?.includes("not a recommended party level") ||
-  !tantarianPreparationStep.detail.includes("subjective, single-source rating") ||
+  !tantarianPreparationStep?.detail?.includes("alternative opportunities") ||
   !tantarianPreparationStep.detail.includes("Master Thief")) {
-  errors.push("Tantarian preparation must distinguish enemy level from party targets and connect the source-backed Disc III setup to its final library checkpoint.");
+  errors.push("Tantarian preparation must distinguish enemy level from party targets, share the sourced guidance with the final library checkpoint, and retain the alternative encounter windows and chance-based steals.");
 }
 const meltigeminiRecord = enemyRecords.find((enemy) => enemy.id === "enemy.meltigemini");
 const meltigeminiPreparation = meltigeminiRecord?.preparationGuidance;
