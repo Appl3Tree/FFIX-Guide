@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Archive, ArrowDownToLine, ArrowUpFromLine, Check, ChevronDown, ExternalLink, Search } from "lucide-react";
+import { AlertTriangle, Archive, ArrowDownToLine, ArrowUpFromLine, Check, ChevronDown, ExternalLink, Search } from "lucide-react";
 import { PageHeading } from "./PageHeading";
 import { actionAbilityMastery, supportAbilityMastery } from "../data/abilityMastery";
 import { blueMagicMastery } from "../data/blueMagicMastery";
@@ -169,6 +169,10 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
     const objective = objectives.find((entry) => entry.id === card.objectiveId);
     return objective ? objectiveAppliesToProfile(objective, profile) : false;
   });
+  const tetraMasterCardAlerts = tetraMasterCards.flatMap((card) => (card.missableIds ?? []).flatMap((missableId) => {
+    const record = missables.find((entry) => entry.id === missableId);
+    return record && !isObjectiveComplete(card.objectiveId) ? [{ card, record }] : [];
+  }));
   const filteredTetraMasterCards = tetraMasterCardsForProfile.filter((card) => {
     const query = cardQuery.trim().toLowerCase();
     return !query || card.name.toLowerCase().includes(query) || String(card.number).includes(query);
@@ -775,6 +779,30 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
             return source ? <a href={source.url} key={sourceId} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={10} aria-hidden="true" /></a> : null;
           })}
         </div>
+        {tetraMasterCardAlerts.map(({ card, record }) => <aside className="tetra-master-card-alert" key={record.id} aria-labelledby={`tetra-master-card-alert-${card.number}`}>
+          <div className="tetra-master-card-alert-heading">
+            <AlertTriangle size={16} aria-hidden="true" />
+            <div><div className="eyebrow">CARD AVAILABILITY</div><h3 id={`tetra-master-card-alert-${card.number}`}>{record.title}</h3></div>
+          </div>
+          <p>{record.consequence}</p>
+          <p className="tetra-master-card-alert-deadline"><strong>Last documented window:</strong> {record.deadline}</p>
+          <div className="tetra-master-card-alert-actions">
+            <button type="button" className="inline-link" onClick={() => onOpenChapter("disc-3.card-tournament")}>Open Treno tournament</button>
+            <button type="button" className="inline-link" onClick={() => onOpenChapter("disc-3.desert-palace")}>Open Desert Palace fallback</button>
+          </div>
+          <details>
+            <summary>Show recovery details and sources</summary>
+            <p>{record.action}</p>
+            <p>{record.recovery}</p>
+            {record.note && <p className="tetra-master-card-alert-note">{record.note}</p>}
+            <div className="tetra-master-card-alert-sources">
+              {record.sourceIds.map((sourceId) => {
+                const source = sources.find((item) => item.id === sourceId);
+                return source ? <a href={source.url} key={sourceId} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={10} aria-hidden="true" /></a> : null;
+              })}
+            </div>
+          </details>
+        </aside>)}
         <details className="tetra-master-card-disclosure">
           <summary><span>Show or update the 100 card types</span><small>{heldTetraMasterCards}/100 held</small></summary>
           <label className="tetra-master-card-search">
@@ -795,6 +823,16 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
             })}
           </ul>
           {filteredTetraMasterCards.length === 0 && <p className="empty-state">No Tetra Master card types match that search.</p>}
+          <details className="tetra-master-card-rules">
+            <summary>How card ownership and collection rank work</summary>
+            <ul>
+              <li>Players carry up to 100 cards, but only five are taken into a match. Winning can transfer an opposing card, so a won card is not guaranteed to remain yours.</li>
+              <li>Card types are only one part of Collector’s Rank. Unique arrow layouts and cards that reach X or A power classes add separate rank points; those randomized or usage-based properties are outside this checklist.</li>
+              <li>For advanced duplicate-card collecting, the original PlayStation guide says transport cards can be found through Hot &amp; Cold, while the Four-Armed Man at Daguerreo is the repeat source for extra copies of most of them. Challenge him for any needed copies before revealing his identity; the guide lists Invincible and Viltgance as exceptions. This route is not needed to collect one of each type.</li>
+              <li>The same PlayStation guide warns that a 1,700-point Collector’s Rank triggers a display glitch and recommends stopping at 1,699. That behavior has not been checked on modern releases.</li>
+              <li>Tetra Master is optional except for one story progression match. Keep a usable five-card hand before that section; the linked rules guides explain the board, battle order, and combo risk.</li>
+            </ul>
+          </details>
           <p className="tetra-master-card-note">Mark a type only while you hold at least one copy. Cards can change owners in matches, so clear a mark if you lose the card. This tracker covers card types, not randomized stats, arrow layouts, lifetime pickups, or Collector’s Rank. The linked GameFAQs location list is an original PlayStation source; exact opponent availability and modern-release behavior still need route-by-route review. Card-match achievements are tracked separately from this 100-type collection.</p>
         </details>
       </section>}

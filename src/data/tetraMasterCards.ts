@@ -6,6 +6,7 @@ export type TetraMasterCard = {
   name: string;
   objectiveId: string;
   sourceIds: string[];
+  missableIds?: string[];
 };
 
 export const tetraMasterCardSourceIds = [
@@ -126,6 +127,7 @@ export const tetraMasterCards: TetraMasterCard[] = cardNames.map((name, index) =
     name,
     objectiveId: `tetra-master.card.${numberKey}`,
     sourceIds: [...tetraMasterCardSourceIds],
+    ...(name === "Namingway" ? { missableIds: ["missable.disc-3.card-tournament.namingway-card"] } : {}),
   };
 });
 

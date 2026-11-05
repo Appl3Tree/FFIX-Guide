@@ -173,6 +173,17 @@ for (const [index, card] of tetraMasterCards.entries()) {
     errors.push(`Tetra Master card ${card.name} must retain its full-list, card-location, and rules sources.`);
   }
 }
+const namingwayCard = tetraMasterCards.find((card) => card.name === "Namingway");
+const namingwayCardWindow = missables.find((missable) => missable.id === "missable.disc-3.card-tournament.namingway-card");
+if (!namingwayCard?.missableIds?.includes("missable.disc-3.card-tournament.namingway-card") ||
+  !namingwayCardWindow ||
+  namingwayCardWindow.objectiveId !== "disc-3.card-tournament.namingway-card" ||
+  !namingwayCardWindow.warningChapterIds?.includes("disc-3.card-tournament") ||
+  !namingwayCardWindow.warningChapterIds.includes("disc-3.desert-palace") ||
+  !namingwayCardWindow.sourceIds.includes("gamefaqs-card-locations-24067") ||
+  !namingwayCardWindow.sourceIds.includes("gamefaqs-desert-palace-71891")) {
+  errors.push("The Namingway card's tournament and Desert Palace fallback window must be surfaced from its shared, source-linked missable record.");
+}
 for (const entry of supportAbilityMastery) {
   if (!entry.id.startsWith("support-mastery.") || objectiveIds.has(entry.id) || entry.id.length > 180) {
     errors.push(`Support mastery progress ID ${entry.id} must use its reserved, collision-free namespace.`);
