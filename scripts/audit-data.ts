@@ -16105,7 +16105,10 @@ if (!krakenWarning?.classification.includes("recoverable-later") ||
 }
 const malirisWarning = missablesById.get("missable.disc-4.memoria.maliris-steals");
 const malirisStealObjective = objectivesById.get("disc-4.memoria.maliris-steals");
+const genjiArmorMalirisPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.memoria.maliris-genji-armor-steal");
 const genjiArmorChocographPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.aerial-exploration.genji-armor-chocograph-21");
+const genjiArmorEndInventoryTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.genji-armor-end-inventory-3");
+const genjiArmorMaximumTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.genji-armor-buy-column-total-2");
 const ultimaSwordDaguerreoPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4-shop.daguerreo.weapon-shop.ultima-sword");
 const masamuneDisc4SynthesisPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.masamune-synthesis");
 const malirisWalkthroughStep = walkthroughChapters
@@ -16116,10 +16119,18 @@ if (!malirisWarning?.classification.includes("recoverable-later") ||
   !malirisWarning.classification.includes("limited-quantity") ||
   !malirisWarning.nextAvailability?.includes("Daguerreo's Disc IV Weapon Shop sells Ultima Sword for 14,000 Gil") ||
   !malirisWarning.nextAvailability?.includes("Black Cat synthesizes Masamune from Zorlin Shape + Orichalcon for 16,000 Gil") ||
-  !malirisWarning.nextAvailability?.includes("GameFAQs Items table lists end-inventory #3 and Buy/Synth total 2 for Genji Armor") ||
+  !malirisWarning.consequence?.includes("Treat #3 as a contradicted, likely unattainable source target rather than evidence of a missing third route") ||
+  !malirisWarning.sourceIds.includes("gamefaqs-perfect-game-41181") ||
   !["gamefaqs-shops-71891", "gamefaqs-chocobo-hot-cold-71891", "jegged-synthesis", "rpgclassics-armor"].every((sourceId) => malirisStealObjective?.sourceIds.includes(sourceId)) ||
+  !malirisStealObjective?.sourceIds.includes("gamefaqs-perfect-game-41181") ||
+  !genjiArmorMalirisPath || genjiArmorMalirisPath.quantity !== 1 || !genjiArmorMalirisPath.sourceIds.includes("gamefaqs-perfect-game-41181") ||
   !genjiArmorChocographPath?.walkthroughObjectiveIds?.includes("disc-4.memoria.maliris-steals") ||
   !genjiArmorChocographPath.sourceIds.includes("gamefaqs-chocobo-hot-cold-71891") ||
+  !genjiArmorChocographPath.sourceIds.includes("gamefaqs-perfect-game-41181") ||
+  genjiArmorEndInventoryTarget?.targetQuantity !== 3 || genjiArmorEndInventoryTarget.basis !== "end-inventory" ||
+  !genjiArmorEndInventoryTarget.sourceIds.includes("gamefaqs-perfect-game-41181") ||
+  genjiArmorMaximumTarget?.targetQuantity !== 2 || genjiArmorMaximumTarget.basis !== "buy-column-total" ||
+  !genjiArmorMaximumTarget.sourceIds.includes("gamefaqs-perfect-game-41181") ||
   !ultimaSwordDaguerreoPath || ultimaSwordDaguerreoPath.method !== "shop" || ultimaSwordDaguerreoPath.cost?.amount !== 14000 ||
   !ultimaSwordDaguerreoPath.sourceIds.includes("gamefaqs-shops-71891") ||
   !ultimaSwordDaguerreoPath.walkthroughObjectiveIds?.includes("disc-4.memoria.maliris-steals") ||
@@ -16128,8 +16139,8 @@ if (!malirisWarning?.classification.includes("recoverable-later") ||
   !["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis"].every((sourceId) => masamuneDisc4SynthesisPath.sourceIds.includes(sourceId)) ||
   !masamuneDisc4SynthesisPath.walkthroughObjectiveIds?.includes("disc-4.memoria.maliris-steals") ||
   !malirisWalkthroughStep?.detail?.includes("Daguerreo sells Ultima Sword on Disc IV for 14,000 Gil") ||
-  !malirisWalkthroughStep.detail.includes("GameFAQs Items lists end-inventory #3 and Buy/Synth total 2 for Genji Armor")) {
-  errors.push("Maliris's one-time steals must be linked to the documented Chocograph, Daguerreo shop, and Disc IV Masamune synthesis routes, with the Genji Armor copy-count conflict preserved.");
+  !malirisWalkthroughStep.detail.includes("Treat #3 as contradicted and likely unattainable, not as evidence of a missing third route")) {
+  errors.push("Maliris's one-time steals must link both Genji Armor routes and source-specific quantity targets, preserving GameFAQs Items' contradicted #3 target against the documented maximum of two.");
 }
 const lichWarning = missablesById.get("missable.disc-4.memoria.lich-steals");
 const lichStealObjective = objectivesById.get("disc-4.memoria.lich-steals");

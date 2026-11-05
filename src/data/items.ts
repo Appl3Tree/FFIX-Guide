@@ -4642,7 +4642,7 @@ export const gameItems: GameItem[] = ([
   { id: "game-item.dark-gear", name: "Dark Gear", category: "equipment", sourceIds: disc4ShopSources, verification: "partial" },
   { id: "game-item.magic-tag", name: "Magic Tag", category: "consumable", sourceIds: [...ipsensMogshopReentrySources, ...disc4ShopSources, "gamefaqs-items-71891", "rpgclassics-shops", "icksmehl-shops-disc-3", "ffwiki-magic-tag"], verification: "partial" },
   { id: "game-item.vaccine", name: "Vaccine", category: "consumable", sourceIds: [...new Set([...ipsensMogshopReentrySources, ...disc4ShopSources, ...mountGulugSources, "gamefaqs-enemy-list-71891", "gamefaqs-items-71891", "rpgclassics-shops"])], verification: "partial" },
-  { id: "game-item.genji-armor", name: "Genji Armor", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-memoria-71891", "jegged-memoria-nova-dragon", "gamefaqs-chocobo-hot-cold-71891"], verification: "partial" },
+  { id: "game-item.genji-armor", name: "Genji Armor", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-perfect-game-41181", "gamefaqs-memoria-71891", "jegged-memoria-nova-dragon", "gamefaqs-chocobo-hot-cold-71891"], verification: "partial" },
   { id: "game-item.masamune", name: "Masamune", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-memoria-71891", "jegged-memoria-nova-dragon"], verification: "partial" },
   { id: "game-item.blood-sword", name: "Blood Sword", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-memoria-71891", "jegged-memoria-nova-dragon", "gamefaqs-treno-71891"], verification: "partial" },
   { id: "game-item.grand-helm", name: "Grand Helm", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-ability-10332", "gamefaqs-equipment-33383", "gamefaqs-memoria-71891", "jegged-memoria-nova-dragon"], verification: "partial" },
@@ -14552,7 +14552,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.maliris",
     enemyLootSlot: "common",
     encounterIds: ["encounter.memoria.maliris"],
-    sourceIds: malirisBossStealPathSources,
+    sourceIds: [...malirisBossStealPathSources, "gamefaqs-perfect-game-41181"],
   },
   {
     id: "item-path.disc-4.memoria.maliris-ultima-sword-steal",
@@ -14752,7 +14752,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     availability: "single-use",
     conditions: "Chocograph #21, Outer Island, rewards one Genji Armor after Choco's Sky ability lets the party reach the Air Garden.",
     walkthroughObjectiveIds: ["disc-3.aerial-exploration.all-chocograph-treasures", "disc-4.memoria.maliris-steals"],
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-chocobo-hot-cold-71891"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-perfect-game-41181"],
   },
   {
     id: "item-path.disc-2.treno.blood-sword-stellazzio-reward",
@@ -22223,6 +22223,22 @@ const itemInventoryTargetDrafts: ItemInventoryTargetDraft[] = [
     targetQuantity: 2,
     interpretation: "GameFAQs Items lists Buy/Synth column total 2 for Bronze Armor. This optional source-specific total counts purchases and synthesis separately from end-inventory #3; it is not a universal completion requirement.",
     sourceIds: ["gamefaqs-items-71891"],
+  },
+  {
+    id: "item-target.disc-4.final-preparations.genji-armor-end-inventory-3",
+    itemId: "game-item.genji-armor",
+    chapterId: "disc-4.final-preparations",
+    targetQuantity: 3,
+    interpretation: "GameFAQs Items lists end-inventory #3 for Genji Armor. This source-specific target is contradicted by the same row's limited-quantity Buy/Synth total of 2 and by GameFAQs' Perfect Game guide, which lists two as the maximum from Maliris and Chocograph #21. Track #3 as an unattainable or erroneous source target, not a universal completion requirement; direct game and release verification remain open.",
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-perfect-game-41181"],
+  },
+  {
+    id: "item-target.disc-4.final-preparations.genji-armor-buy-column-total-2",
+    itemId: "game-item.genji-armor",
+    chapterId: "disc-4.final-preparations",
+    targetQuantity: 2,
+    interpretation: "GameFAQs Items lists Buy/Synth column total 2 for Genji Armor and defines this figure for limited-quantity pieces as the maximum number legitimately obtainable. Its only two named routes are Maliris and Chocograph #21, matching GameFAQs' Perfect Game maximum of two. This records the source's limited-quantity maximum; it does not describe two purchases or syntheses.",
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-perfect-game-41181"],
   },
 
 ];

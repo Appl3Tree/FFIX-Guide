@@ -6997,13 +6997,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "memoria-maliris",
         title: "Outer Path — Maliris",
         summary: "Bring Zidane for the boss steal table. Fire protection and Body Temp reduce the risk from Maliris's fire and Heat attacks.",
-        sourceIds: ["gamefaqs-memoria-71891", "rpgclassics-memoria", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-chocobo-hot-cold-71891", "jegged-synthesis", "rpgclassics-armor"],
+        sourceIds: ["gamefaqs-memoria-71891", "rpgclassics-memoria", "gamefaqs-items-71891", "gamefaqs-perfect-game-41181", "gamefaqs-shops-71891", "gamefaqs-chocobo-hot-cold-71891", "jegged-synthesis", "rpgclassics-armor"],
         steps: [
           {
             id: "memoria-maliris-steals",
             kind: "combat",
             text: "Before starting the fight, equip Fire resistance and Body Temp. Steal Genji Armor, Ultima Sword, and Masamune with Zidane; Soul Blade with Ultima Weapon can put Maliris to Sleep. Maliris absorbs Fire and is weak to Ice.",
-            detail: "Level 72 is Maliris's enemy stat; the 56,497/59,497 HP reports remain disputed, and reviewed routes set no party-level target. Maliris can use Firaga, physical sword attacks, Reflect, and Mustard Bomb, which causes Heat. Raining Swords hits the whole party as she is defeated, so heal before the final hit. The Phoenix Pinion is the listed guaranteed drop. If a steal is missed, Genji Armor also comes from Chocograph #21; Daguerreo sells Ultima Sword on Disc IV for 14,000 Gil; Black Cat synthesizes Masamune on Disc IV from Zorlin Shape + Orichalcon for 16,000 Gil. GameFAQs Items lists end-inventory #3 and Buy/Synth total 2 for Genji Armor; the two reviewed sources do not by themselves confirm the full final inventory target.",
+            detail: "Level 72 is Maliris's enemy stat; the 56,497/59,497 HP reports remain disputed, and reviewed routes set no party-level target. Maliris can use Firaga, physical sword attacks, Reflect, and Mustard Bomb, which causes Heat. Raining Swords hits the whole party as she is defeated, so heal before the final hit. The Phoenix Pinion is the listed guaranteed drop. If a steal is missed, Genji Armor also comes from Chocograph #21; Daguerreo sells Ultima Sword on Disc IV for 14,000 Gil; Black Cat synthesizes Masamune on Disc IV from Zorlin Shape + Orichalcon for 16,000 Gil. GameFAQs Items lists Genji Armor end-inventory #3 but a limited-quantity total of 2; its own definition and the Perfect Game guide identify 2 as the maximum from Maliris and Chocograph #21. Treat #3 as contradicted and likely unattainable, not as evidence of a missing third route; direct game and release verification remain open.",
             objectiveIds: ["disc-4.memoria.maliris-steals", "disc-4.memoria.maliris-achievement"],
           },
           {
