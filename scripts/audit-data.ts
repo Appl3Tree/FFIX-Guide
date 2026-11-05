@@ -17482,6 +17482,46 @@ if (!goldChokerItem?.sourceIds.includes("ffexodus-synthesis") ||
   !goldChokerJinsokuStep?.detail?.includes("Final Fantasy Exodus also lists Disc II/III sellers and the Disc IV Black Cat recipe but omits Gold Choker")) {
   errors.push("Final Fantasy Exodus Gold Choker seller lists and the scoped Disc III Daguerreo omission must link to matching paths, source evidence, objective, and walkthrough without resolving live stock.");
 }
+const ffexodusDaguerreoTableItemIds = [
+  "game-item.angel-bless", "game-item.sargatanas", "game-item.cotton-robe", "game-item.silk-robe",
+  "game-item.magician-robe", "game-item.gluttons-robe", "game-item.white-robe", "game-item.black-robe",
+  "game-item.cachusha", "game-item.coral-ring", "game-item.magician-shoes", "game-item.barette",
+  "game-item.power-belt", "game-item.madain-ring", "game-item.fairy-earrings", "game-item.extension",
+  "game-item.reflect-ring", "game-item.anklet", "game-item.feather-boots", "game-item.black-belt",
+  "game-item.pearl-rouge", "game-item.promist-ring", "game-item.battle-boots", "game-item.rebirth-ring",
+  "game-item.angel-earrings", "game-item.garnet", "game-item.amethyst", "game-item.peridot",
+  "game-item.sapphire", "game-item.opal", "game-item.topaz", "game-item.thief-gloves",
+];
+for (const itemId of ffexodusDaguerreoTableItemIds) {
+  const item = gameItems.find((entry) => entry.id === itemId);
+  const recipe = synthesisRecipes.find((entry) => entry.resultItemId === itemId);
+  const paths = itemAcquisitionPaths.filter((entry) => entry.chapterId === "disc-3.aerial-exploration" &&
+    entry.shopId === "daguerreo.synthesis-expert" && entry.itemId === itemId);
+  if (!item?.sourceIds.includes("ffexodus-synthesis") ||
+    !recipe?.sourceIds.includes("ffexodus-synthesis") ||
+    paths.length !== 1 ||
+    paths.some((entry) => !entry.sourceIds.includes("ffexodus-synthesis") || entry.recipeId !== recipe.id)) {
+    errors.push(`Final Fantasy Exodus's Disc III Daguerreo table result ${itemId} must link its item, recipe, and one matching Disc III acquisition path.`);
+  }
+}
+const blackRobeDisc3SynthesisPath = itemAcquisitionPaths.find((entry) => entry.id === "item-path.disc-3.aerial-exploration.black-robe-daguerreo-synthesis");
+const blackRobeDisc4SynthesisPath = itemAcquisitionPaths.find((entry) => entry.id === "item-path.disc-4.return-to-gaia.black-robe-synthesis");
+const ffexodusDaguerreoWalkthroughStep = walkthroughChapters
+  .find((chapter) => chapter.areaId === "disc-3.aerial-exploration")
+  ?.sections.flatMap((section) => section.steps)
+  .find((step) => step.id === "aerial-daguerreo-rank-and-synthesis");
+if (ffexodusDaguerreoTableItemIds.length !== 32 ||
+  blackRobeDisc3SynthesisPath?.availability !== "window-unverified" ||
+  !blackRobeDisc3SynthesisPath.sourceIds.includes("ffexodus-synthesis") ||
+  !blackRobeDisc3SynthesisPath.conditions?.includes("Final Fantasy Exodus's Disc III Daguerreo table lists Black Robe") ||
+  !blackRobeDisc3SynthesisPath.conditions.includes("live menu and release/build availability remain unverified") ||
+  blackRobeDisc4SynthesisPath?.sourceIds.includes("ffexodus-synthesis") ||
+  !ffexodusDaguerreoWalkthroughStep?.detail?.includes("Final Fantasy Exodus's Disc III Daguerreo table also lists Black Robe") ||
+  !ffexodusDaguerreoWalkthroughStep.detail.includes("keep this published-table route window-unverified") ||
+  !goldChokerDaguerreoPath?.conditions?.includes("Final Fantasy Exodus also lists Gold Choker") ||
+  !goldChokerDaguerreoPath.conditions.includes("table-only counterevidence")) {
+  errors.push("Final Fantasy Exodus's Disc III Daguerreo crosswalk must cover 32 listed recipes, add the cautious Black Robe path, keep its Disc IV path separate, and preserve Gold Choker's table-only omission.");
+}
 if (!goldChokerItem?.sourceIds.includes("ffmaster-synthesis") ||
   !goldChokerRecipe?.sourceIds.includes("ffmaster-synthesis") ||
   goldChokerFfmasterPaths.length !== goldChokerFfmasterPathIds.length ||

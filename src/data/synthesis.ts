@@ -89,7 +89,7 @@ export const synthesisRecipes: SynthesisRecipe[] = ([
     shopId: "lindblum.synthesis-shop.disc-2",
     shopName: "Lindblum Synthesis Shop (post-Cleyra)",
     cost: { currency: "gil", amount: 1500 },
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-2-map", "gorillawiki-treno-shops", "rpgclassics-synthesis"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-2-map", "gorillawiki-treno-shops", "rpgclassics-synthesis", "ffexodus-synthesis"],
     notes: "GameFAQs and Caves of Narshe list Germinas Boots + Bone Wrist for 1,500 Gil. GameFAQs' main item list puts the early Lindblum shop after Cleyra, while the older item-location guide says after Disc I; the data keeps that timing unresolved and also models the separately documented Disc III–IV Lindblum shop.",
   },
   {
@@ -103,7 +103,7 @@ export const synthesisRecipes: SynthesisRecipe[] = ([
     shopId: "black-mage-village.black-cat-synthesis.disc-2-3",
     shopName: "Black Cat Synthesis Shop (Disc II–III)",
     cost: { currency: "gil", amount: 3200 },
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-shop-lists-9772", "rpgclassics-synthesis", "gorillawiki-treno-shops"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-shop-lists-9772", "rpgclassics-synthesis", "gorillawiki-treno-shops", "ffexodus-synthesis"],
     notes: "GameFAQs Shops, the older GameFAQs Shop Lists, and RPGClassics list Fairy Earrings from Magic Armlet + Soft for 3,200 Gil, while the GameFAQs Items table gives 3,000 Gil; retain the discrepancy and use the three synthesis/shop tables for the modeled price. GameFAQs lists the recipe at Black Mage Village, Alexandria, Treno, Lindblum, and Daguerreo; the item also has a later Desert Palace chest and repeatable Treno Auction source first available in Disc II. Magic Armlet's shop routes and Soft's common restock paths are modeled separately.",
   },
   {
@@ -117,7 +117,7 @@ export const synthesisRecipes: SynthesisRecipe[] = ([
     shopId: "daguerreo.synthesis-expert",
     shopName: "Synthesis Expert's Shop (Daguerreo)",
     cost: { currency: "gil", amount: 8000 },
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "jegged-synthesis", "elitegrindlab-synthesis"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "jegged-synthesis", "elitegrindlab-synthesis", "ffexodus-synthesis"],
     notes: "The Daguerreo recipe is Fairy Earrings + Barette for 8,000 Gil. The GameFAQs, RPGClassics, Jegged, and EliteGrindLab synthesis references agree; Angel Earrings also has earlier conditional Knights of Pluto and Bran Bal pickup routes.",
   },
   {
@@ -145,7 +145,7 @@ export const synthesisRecipes: SynthesisRecipe[] = ([
     shopId: "alexandria.synthesis-shop.disc-3",
     shopName: "Alexandria Synthesis Shop",
     cost: { currency: "gil", amount: 4000 },
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "jegged-synthesis", "gorillawiki-treno-shops"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "jegged-synthesis", "gorillawiki-treno-shops", "ffexodus-synthesis"],
     notes: "GameFAQs lists Magician Shoes + Phoenix Pinion for 4,000 Gil at Alexandria, Treno (Disc III–IV), Lindblum (Disc III–IV), and Daguerreo. Separate item paths record the other three shop windows; Oeilvert, Chocograph #9, the Treno auction, and Tiamat are alternate Feather Boots sources.",
   },
   {
@@ -182,7 +182,7 @@ export const synthesisRecipes: SynthesisRecipe[] = ([
     shopId: "daguerreo.synthesis-expert",
     shopName: "Synthesis Expert's Shop (Daguerreo)",
     cost: { currency: "gil", amount: 6500 },
-    sourceIds: ["gamefaqs-items-71891", "rpgclassics-synthesis", "jegged-synthesis", "elitegrindlab-synthesis"],
+    sourceIds: ["gamefaqs-items-71891", "rpgclassics-synthesis", "jegged-synthesis", "elitegrindlab-synthesis", "ffexodus-synthesis"],
     notes: "GameFAQs, RPGClassics, Jegged, and EliteGrindLab agree on the Feather Boots + Wing Edge recipe at Daguerreo. RPGClassics and EliteGrindLab give the 6,500-Gil price; GameFAQs notes the separate 45-frog reward and other acquisition paths. Feather Boots can also be synthesized from Magician Shoes + Phoenix Pinion or recovered from Oeilvert, Abandoned Lagoon, Treno's auction, and Tiamat.",
   },
   {
@@ -196,7 +196,7 @@ export const synthesisRecipes: SynthesisRecipe[] = ([
     shopId: "daguerreo.synthesis-expert",
     shopName: "Synthesis Expert's Shop (Daguerreo)",
     cost: { currency: "gil", amount: 7000 },
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-locations-54996", "rpgclassics-synthesis", "jegged-synthesis"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-locations-54996", "rpgclassics-synthesis", "jegged-synthesis", "ffexodus-synthesis"],
     notes: "GameFAQs identifies Diamond + Anklet at Daguerreo; RPGClassics and Jegged independently list the 7,000-Gil price. Ingredient paths include Anklet's Desert Palace pickup, repeatable Hot & Cold digging, variable-price Treno Auction, and its Gold Choker + Peridot recipe, but the full ingredient-source inventory remains partial.",
   },
   {
@@ -210,7 +210,7 @@ export const synthesisRecipes: SynthesisRecipe[] = ([
     shopId: "daguerreo.synthesis-expert",
     shopName: "Synthesis Expert's Shop (Daguerreo)",
     cost: { currency: "gil", amount: 4000 },
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "rpgclassics-synthesis", "jegged-synthesis", "gorillawiki-treno-shops"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "rpgclassics-synthesis", "jegged-synthesis", "gorillawiki-treno-shops", "ffexodus-synthesis"],
     notes: "GameFAQs lists Gold Choker + Peridot at Alexandria, Treno, Lindblum, and Daguerreo. RPGClassics gives the 4,000-Gil price and lists the recipe at the Disc III Alexandria and Treno synthesis shops; Gorilla Wiki also lists Anklet for 4,000 Gil in later Treno. Daguerreo is the selected representative route.",
   },
   {
@@ -224,7 +224,7 @@ export const synthesisRecipes: SynthesisRecipe[] = ([
     shopId: "daguerreo.synthesis-expert",
     shopName: "Synthesis Expert's Shop (Daguerreo)",
     cost: { currency: "gil", amount: 100 },
-    sourceIds: ["gamefaqs-items-71891", "rpgclassics-synthesis", "jegged-synthesis"],
+    sourceIds: ["gamefaqs-items-71891", "rpgclassics-synthesis", "jegged-synthesis", "ffexodus-synthesis"],
     notes: "GameFAQs lists Peridot from Ore + Soft at Daguerreo, Black Mage Village (Disc IV), and Master Synthesist. RPGClassics gives the 100-Gil cost and also lists the recipe at Daguerreo, the Disc IV Black Cat shop, and Hades.",
   },
   {
@@ -252,7 +252,7 @@ export const synthesisRecipes: SynthesisRecipe[] = ([
     shopId: "treno.synthesis-shop.disc-3",
     shopName: "Treno Synthesis Shop (Disc III)",
     cost: { currency: "gil", amount: 2000 },
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "cavesofnarshe-ff9-robes", "rpgclassics-synthesis", "jegged-synthesis", "gorillawiki-treno-shops"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "cavesofnarshe-ff9-robes", "rpgclassics-synthesis", "jegged-synthesis", "gorillawiki-treno-shops", "ffexodus-synthesis"],
     notes: "Silk Robe is also a nine-frog reward and a Cleyra Trunk chest. GameFAQs lists synthesis at Treno, Lindblum after Cleyra, Black Mage Village (Disc II-III), and Alexandria; Caves of Narshe lists Treno (Disc III), Lindblum (Disc III), Alexandria (Disc III), and Daguerreo (Disc III-IV). The available shop windows are represented separately, and Lindblum's post-Cleyra timing is retained with the sources' differing disc labels.",
   },
   {
@@ -280,7 +280,7 @@ export const synthesisRecipes: SynthesisRecipe[] = ([
     shopId: "lindblum.synthesis-shop.disc-2",
     shopName: "Lindblum Synthesis Shop (after Cleyra)",
     cost: { currency: "gil", amount: 2000 },
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-ability-10332", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "rpgclassics-synthesis", "gamefaqs-synthesis-xiamut-38565", "cavesofnarshe-ff9-disc-2-map", "neoseeker-ffix-walkthrough-1816852", "gorillawiki-treno-shops"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-ability-10332", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "rpgclassics-synthesis", "gamefaqs-synthesis-xiamut-38565", "cavesofnarshe-ff9-disc-2-map", "neoseeker-ffix-walkthrough-1816852", "gorillawiki-treno-shops", "ffexodus-synthesis"],
     notes: "GameFAQs, RPGClassics, Xiamut, and Caves of Narshe list Glass Buckle + Chain Mail for 2,000 Gil. GameFAQs identifies post-Cleyra Lindblum, Black Mage Village (Discs II–III), Alexandria, Treno (Discs III–IV), and Daguerreo; RPGClassics also lists Wayne's later Lindblum shop. The GameFAQs Item + Ability FAQ explicitly lists the Disc IV Daguerreo, Lindblum, and Treno synth shops. Chain Mail itself is listed at Cleyra, Treno (Disc II), and Lindblum (Disc II), with no later acquisition source in the reviewed item tables, so Disc IV Power Belt recovery requires a retained Chain Mail. The Treno Tradition reward is a separate direct source. Glass Buckle is made from Glass Armlet + Leather Wrist for 500 Gil, and both ingredients have their own source-linked paths. This recipe supports the optional 15 Chain Mail-equivalent target, which can count up to 12 Power Belts; it is not a normal completion requirement. Direct stock behavior on modern releases remains unverified.",
   },
   {
@@ -322,7 +322,7 @@ export const synthesisRecipes: SynthesisRecipe[] = ([
     shopId: "treno.synthesis-shop.disc-2",
     shopName: "Treno Synthesis Shop (Disc II)",
     cost: { currency: "gil", amount: 1000 },
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "jegged-synthesis", "gorillawiki-treno-shops"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "jegged-synthesis", "gorillawiki-treno-shops", "ffexodus-synthesis"],
     notes: "Magus Hat + Rubber Helm makes Cachusha for 1,000 Gil. GameFAQs lists Treno, Lindblum after Cleyra, Black Mage Village (Discs II–III), Alexandria, and Daguerreo as synthesis sources; RPGClassics and Gorilla Wiki also list the later Treno recipe. The item also appears in Hot & Cold and the Dali windmill; sources disagree on the earliest Disc II/III access to that chest.",
   },
   {
@@ -336,7 +336,7 @@ export const synthesisRecipes: SynthesisRecipe[] = ([
     shopId: "daguerreo.synthesis-expert",
     shopName: "Synthesis Expert's Shop (Daguerreo)",
     cost: { currency: "gil", amount: 6000 },
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-shop-lists-9772", "rpgclassics-synthesis", "elitegrindlab-synthesis"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-shop-lists-9772", "rpgclassics-synthesis", "elitegrindlab-synthesis", "ffexodus-synthesis"],
     notes: "Mythril Fork + Cotton Robe makes Glutton's Robe at Daguerreo. GameFAQs Shops, the older GameFAQs Shop Lists, RPGClassics, and EliteGrindLab list 6,000 Gil; the GameFAQs Items table lists 8,000 Gil. The recipe is the repeatable recovery route if both one-time steals from Quale and Kraken are missed.",
   },
   {
@@ -350,8 +350,8 @@ export const synthesisRecipes: SynthesisRecipe[] = ([
     shopId: "daguerreo.synthesis-expert",
     shopName: "Synthesis Expert's Shop (Daguerreo, Disc IV)",
     cost: { currency: "gil", amount: 8000 },
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis"],
-    notes: "GameFAQs Items and RPGClassics list Black Robe from Gaia Gear + N-Kai Armlet for 8,000 Gil at Daguerreo; the Disc IV route is a repeatable recovery source if both one-time copies from Dive Spot #1 and Lich are missed.",
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "ffexodus-synthesis"],
+    notes: "GameFAQs Items and RPGClassics list Black Robe from Gaia Gear + N-Kai Armlet for 8,000 Gil at Daguerreo; Final Fantasy Exodus also lists the same recipe in its Disc III Daguerreo table. The Disc IV route is a repeatable recovery source if both one-time copies from Dive Spot #1 and Lich are missed.",
   },
   {
     id: "synthesis-recipe.white-robe",
@@ -364,7 +364,7 @@ export const synthesisRecipes: SynthesisRecipe[] = ([
     shopId: "daguerreo.synthesis-expert",
     shopName: "Synthesis Expert's Shop (Daguerreo)",
     cost: { currency: "gil", amount: 8000 },
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-equipment-33383", "gamefaqs-shops-71891", "rpgclassics-synthesis"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-equipment-33383", "gamefaqs-shops-71891", "rpgclassics-synthesis", "ffexodus-synthesis"],
     notes: "Daguerreo synthesizes White Robe from Gaia Gear + Jade Armlet for 8,000 Gil. GameFAQs Items identifies this recipe as a recovery route, and its older Equipment List and RPGClassics give the Disc III/IV availability. The Sea at Dusk Chocograph is the separate world-map treasure route; White Robe is also used in the Hades Robe of Lords recipe.",
   },
   {
@@ -378,7 +378,7 @@ export const synthesisRecipes: SynthesisRecipe[] = ([
     shopId: "black-mage-village.synthesis-shop.disc-2-3",
     shopName: "Black Cat Synthesis Shop (Discs II–III)",
     cost: { currency: "gil", amount: 3000 },
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "jegged-synthesis", "gorillawiki-treno-shops"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "jegged-synthesis", "gorillawiki-treno-shops", "ffexodus-synthesis"],
     notes: "Bone Wrist + Stardust Rod synthesizes Madain's Ring for 3,000 Gil. The recipe is listed at Black Mage Village (Discs II–III), Alexandria, Treno and Lindblum (Discs III–IV), and Daguerreo. The ring is also a repeatable Treno Auction item and a reward from the Fossil Roo digging game and a Forgotten Continent Mountain Crack; that crack's #2/#3 label differs by source.",
   },
   {
@@ -406,7 +406,7 @@ export const synthesisRecipes: SynthesisRecipe[] = ([
     shopId: "black-mage-village.synthesis-shop.disc-2-3",
     shopName: "Black Cat Synthesis Shop (Discs II–III)",
     cost: { currency: "gil", amount: 7000 },
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "jegged-synthesis", "gorillawiki-treno-shops"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "jegged-synthesis", "gorillawiki-treno-shops", "ffexodus-synthesis"],
     notes: "Anklet + Madain's Ring synthesizes Reflect Ring for 7,000 Gil. GameFAQs lists the recipe at Black Mage Village (Discs II–III), Alexandria, Treno and Lindblum (Discs III–IV), and Daguerreo. This is a repeatable item-type recovery route for the one-time Treno Auction offer and separate from Hades's one-time Common steal.",
   },
   {
@@ -473,7 +473,7 @@ export const synthesisRecipes: SynthesisRecipe[] = ([
     shopId: "black-mage-village.synthesis-shop.disc-4",
     shopName: "Black Cat Synthesis Shop (Disc IV)",
     cost: { currency: "gil", amount: 9000 },
-    sourceIds: [...disc4BlackCatRecipeSources, "gorillawiki-treno-shops"],
+    sourceIds: [...disc4BlackCatRecipeSources, "gorillawiki-treno-shops", "ffexodus-synthesis"],
     notes: "Mythril Dagger + Gladius makes Angel Bless for 9,000 Gil at Black Cat on Disc IV and at later Treno. GameFAQs, RPGClassics, and Gorilla Wiki agree on the ingredients and price.",
   },
   {
@@ -487,7 +487,7 @@ export const synthesisRecipes: SynthesisRecipe[] = ([
     shopId: "black-mage-village.synthesis-shop.disc-4",
     shopName: "Black Cat Synthesis Shop (Disc IV)",
     cost: { currency: "gil", amount: 12000 },
-    sourceIds: disc4BlackCatRecipeSources,
+    sourceIds: [...disc4BlackCatRecipeSources, "ffexodus-synthesis"],
     notes: "Gladius + Zorlin Shape makes Sargatanas for 12,000 Gil at Black Cat on Disc IV. GameFAQs and RPGClassics agree on the ingredients and price; Daguerreo is another listed Disc IV source.",
   },
   {
@@ -515,7 +515,7 @@ export const synthesisRecipes: SynthesisRecipe[] = ([
     shopId: "treno.synthesis-shop.disc-3-4",
     shopName: "Treno Synthesis Shop (Disc III–IV)",
     cost: { currency: "gil", amount: 4000 },
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "gorillawiki-treno-shops"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "gorillawiki-treno-shops", "ffexodus-synthesis"],
     notes: "Twist Headband + Survival Vest makes Black Belt for 4,000 Gil. GameFAQs lists the Treno recipe in its Disc III–IV stock; Twist Headband and Survival Vest are both listed in Treno's Disc III–IV shop stock, so the Disc IV route can rebuild both ingredients for 1,200 + 2,900 Gil if neither is retained.",
   },
   {
@@ -696,7 +696,7 @@ export const synthesisRecipes: SynthesisRecipe[] = ([
     shopId: "alexandria.synthesis-shop.disc-3",
     shopName: "Alexandria Synthesis Shop (Disc III)",
     cost: { currency: "gil", amount: 5000 },
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-chocobo-hot-cold-ysf-9771", "cavesofnarshe-pearl-rouge", "gorillawiki-treno-shops", "rpgclassics-synthesis"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-chocobo-hot-cold-ysf-9771", "cavesofnarshe-pearl-rouge", "gorillawiki-treno-shops", "rpgclassics-synthesis", "ffexodus-synthesis"],
     notes: "Moonstone + Elixir makes Pearl Rouge for 5,000 Gil. GameFAQs lists the recipe at Alexandria on Disc III, Treno and Lindblum on Discs III–IV, and Daguerreo; the older YSF FAQ recommends reserving a Moonstone for this synthesis. Caves of Narshe's indexed result agrees, but its page could not be fetched directly during this review.",
   },
   {
@@ -779,7 +779,7 @@ export const synthesisRecipes: SynthesisRecipe[] = ([
     shopId: "hades.master-synthesist",
     shopName: "Hades's Master Synthesist Shop",
     cost: { currency: "gil", amount: 350 },
-    sourceIds: ["gamefaqs-items-71891", "rpgclassics-synthesis"],
+    sourceIds: ["gamefaqs-items-71891", "rpgclassics-synthesis", "ffexodus-synthesis"],
     notes: "Ore + Remedy makes Garnet for 350 Gil at Hades. This is one of the Hades-listed Jewel recipes; GameFAQs also lists the formula at Daguerreo and the Disc IV Black Cat shop.",
   },
   {
@@ -793,7 +793,7 @@ export const synthesisRecipes: SynthesisRecipe[] = ([
     shopId: "hades.master-synthesist",
     shopName: "Hades's Master Synthesist Shop",
     cost: { currency: "gil", amount: 200 },
-    sourceIds: ["gamefaqs-items-71891", "rpgclassics-synthesis"],
+    sourceIds: ["gamefaqs-items-71891", "rpgclassics-synthesis", "ffexodus-synthesis"],
     notes: "Ore + Annoyntment makes Amethyst for 200 Gil at Hades. This is one of the Hades-listed Jewel recipes; GameFAQs also lists the formula at Daguerreo and the Disc IV Black Cat shop.",
   },
   {
@@ -807,7 +807,7 @@ export const synthesisRecipes: SynthesisRecipe[] = ([
     shopId: "hades.master-synthesist",
     shopName: "Hades's Master Synthesist Shop",
     cost: { currency: "gil", amount: 200 },
-    sourceIds: ["gamefaqs-items-71891", "rpgclassics-synthesis"],
+    sourceIds: ["gamefaqs-items-71891", "rpgclassics-synthesis", "ffexodus-synthesis"],
     notes: "Ore + Antidote makes Sapphire for 200 Gil at Hades. This is one of the Hades-listed Jewel recipes; GameFAQs also lists the formula at Daguerreo and the Disc IV Black Cat shop.",
   },
   {
@@ -821,7 +821,7 @@ export const synthesisRecipes: SynthesisRecipe[] = ([
     shopId: "hades.master-synthesist",
     shopName: "Hades's Master Synthesist Shop",
     cost: { currency: "gil", amount: 100 },
-    sourceIds: ["gamefaqs-items-71891", "rpgclassics-synthesis"],
+    sourceIds: ["gamefaqs-items-71891", "rpgclassics-synthesis", "ffexodus-synthesis"],
     notes: "Ore + Potion makes Opal for 100 Gil at Hades. This is one of the Hades-listed Jewel recipes; GameFAQs also lists the formula at Daguerreo and the Disc IV Black Cat shop.",
   },
   {
@@ -835,7 +835,7 @@ export const synthesisRecipes: SynthesisRecipe[] = ([
     shopId: "hades.master-synthesist",
     shopName: "Hades's Master Synthesist Shop",
     cost: { currency: "gil", amount: 100 },
-    sourceIds: ["gamefaqs-items-71891", "rpgclassics-synthesis"],
+    sourceIds: ["gamefaqs-items-71891", "rpgclassics-synthesis", "ffexodus-synthesis"],
     notes: "Ore + Eye Drops makes Topaz for 100 Gil at Hades. This is one of the Hades-listed Jewel recipes; GameFAQs also lists the formula at Daguerreo and the Disc IV Black Cat shop.",
   },
   {
@@ -905,7 +905,7 @@ export const synthesisRecipes: SynthesisRecipe[] = ([
     shopId: "daguerreo.synthesis-expert",
     shopName: "Synthesis Expert's Shop (Daguerreo, Discs III–IV)",
     cost: { currency: "gil", amount: 3000 },
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "gorillawiki-treno-shops"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "gorillawiki-treno-shops", "ffexodus-synthesis"],
     notes: "Mage Staff + Magician Cloak makes Magician Robe for 3,000 Gil at Daguerreo and later Treno. GameFAQs Shops, RPGClassics, and Gorilla Wiki list 3,000 Gil, while GameFAQs Items lists 4,000 Gil. The source-specific price difference and direct in-game cost remain unverified.",
   },
   {
@@ -919,7 +919,7 @@ export const synthesisRecipes: SynthesisRecipe[] = ([
     shopId: "daguerreo.synthesis-expert",
     shopName: "Synthesis Expert's Shop (Daguerreo, Discs III–IV)",
     cost: { currency: "gil", amount: 6000 },
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "ffexodus-synthesis"],
     notes: "Chimera Armlet + Ruby makes Promist Ring for 6,000 Gil at Daguerreo. GameFAQs Shops and RPGClassics agree; GameFAQs Items lists 4,500 Gil. The source-specific price difference and direct in-game cost remain unverified.",
   },
   {
@@ -933,7 +933,7 @@ export const synthesisRecipes: SynthesisRecipe[] = ([
     shopId: "daguerreo.synthesis-expert",
     shopName: "Synthesis Expert's Shop (Daguerreo, Discs III–IV)",
     cost: { currency: "gil", amount: 50000 },
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "ffexodus-synthesis"],
     notes: "Sargatanas + Mythril Armlet makes Thief Gloves for 50,000 Gil at Daguerreo. GameFAQs Shops and RPGClassics agree; GameFAQs Items lists 25,000 Gil. The source-specific price difference and direct in-game cost remain unverified.",
   },
 ] as SynthesisRecipe[]).map((recipe) => ffmasterDisc4BlackCatListedItemIds.has(recipe.resultItemId)

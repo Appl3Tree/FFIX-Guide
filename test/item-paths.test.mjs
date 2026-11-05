@@ -6417,6 +6417,64 @@ test("Disc IV Gold Choker recovery cross-check preserves the Daguerreo uncertain
   assert.match(daguerreoMenuStep?.detail ?? "", /FFMASTER's Japanese disc-indexed tables.*no Daguerreo shop table/);
 });
 
+test("Final Fantasy Exodus Disc III Daguerreo table links every listed synthesis result", () => {
+  const itemIds = [
+    "game-item.angel-bless", "game-item.sargatanas", "game-item.cotton-robe", "game-item.silk-robe",
+    "game-item.magician-robe", "game-item.gluttons-robe", "game-item.white-robe", "game-item.black-robe",
+    "game-item.cachusha", "game-item.coral-ring", "game-item.magician-shoes", "game-item.barette",
+    "game-item.power-belt", "game-item.madain-ring", "game-item.fairy-earrings", "game-item.extension",
+    "game-item.reflect-ring", "game-item.anklet", "game-item.feather-boots", "game-item.black-belt",
+    "game-item.pearl-rouge", "game-item.promist-ring", "game-item.battle-boots", "game-item.rebirth-ring",
+    "game-item.angel-earrings", "game-item.garnet", "game-item.amethyst", "game-item.peridot",
+    "game-item.sapphire", "game-item.opal", "game-item.topaz", "game-item.thief-gloves",
+  ];
+  const expectedPrices = {
+    "game-item.angel-bless": 9000, "game-item.sargatanas": 12000, "game-item.cotton-robe": 1000,
+    "game-item.silk-robe": 2000, "game-item.magician-robe": 3000, "game-item.gluttons-robe": 6000,
+    "game-item.white-robe": 8000, "game-item.black-robe": 8000, "game-item.cachusha": 1000,
+    "game-item.coral-ring": 1200, "game-item.magician-shoes": 1500, "game-item.barette": 1800,
+    "game-item.power-belt": 2000, "game-item.madain-ring": 3000, "game-item.fairy-earrings": 3200,
+    "game-item.extension": 3500, "game-item.reflect-ring": 7000, "game-item.anklet": 4000,
+    "game-item.feather-boots": 4000, "game-item.black-belt": 4000, "game-item.pearl-rouge": 5000,
+    "game-item.promist-ring": 6000, "game-item.battle-boots": 6500, "game-item.rebirth-ring": 7000,
+    "game-item.angel-earrings": 8000, "game-item.garnet": 350, "game-item.amethyst": 200,
+    "game-item.peridot": 100, "game-item.sapphire": 200, "game-item.opal": 100,
+    "game-item.topaz": 100, "game-item.thief-gloves": 50000,
+  };
+  const exodus = sources.find((source) => source.id === "ffexodus-synthesis");
+
+  assert.equal(itemIds.length, 32);
+  assert.equal(Object.keys(expectedPrices).length, itemIds.length);
+  assert.match(exodus?.notes ?? "", /detailed Disc III Daguerreo table lists many recipes but omits Gold Choker; the table lists 32 recipe outputs.*including Black Robe for 8,000 Gil/);
+  for (const itemId of itemIds) {
+    const item = gameItems.find((entry) => entry.id === itemId);
+    const recipe = synthesisRecipes.find((entry) => entry.resultItemId === itemId);
+    const paths = itemAcquisitionPaths.filter((entry) => entry.chapterId === "disc-3.aerial-exploration" &&
+      entry.shopId === "daguerreo.synthesis-expert" && entry.itemId === itemId);
+
+    assert.ok(item?.sourceIds.includes("ffexodus-synthesis"), `${itemId} item provenance`);
+    assert.ok(recipe?.sourceIds.includes("ffexodus-synthesis"), `${itemId} recipe provenance`);
+    assert.equal(paths.length, 1, `${itemId} has one Disc III Daguerreo synthesis route`);
+    assert.ok(paths[0].sourceIds.includes("ffexodus-synthesis"), `${itemId} route provenance`);
+    assert.equal(paths[0].recipeId, recipe?.id);
+    assert.equal(recipe?.cost.amount, expectedPrices[itemId], `${itemId} synthesis recipe price`);
+    assert.equal(paths[0].cost?.amount, expectedPrices[itemId], `${itemId} Daguerreo route price`);
+  }
+
+  const blackRobeDisc3 = itemAcquisitionPaths.find((entry) => entry.id === "item-path.disc-3.aerial-exploration.black-robe-daguerreo-synthesis");
+  const blackRobeDisc4 = itemAcquisitionPaths.find((entry) => entry.id === "item-path.disc-4.return-to-gaia.black-robe-synthesis");
+  const goldChokerDaguerreo = itemAcquisitionPaths.find((entry) => entry.id === "item-path.disc-3.aerial-exploration.daguerreo-gold-choker-synthesis");
+  const daguerreoStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.aerial-exploration")
+    ?.sections.flatMap((section) => section.steps)
+    .find((step) => step.id === "aerial-daguerreo-rank-and-synthesis");
+  assert.equal(blackRobeDisc3?.availability, "window-unverified");
+  assert.match(blackRobeDisc3?.conditions ?? "", /Final Fantasy Exodus's Disc III Daguerreo table lists Black Robe.*live menu and release\/build availability remain unverified/);
+  assert.ok(!blackRobeDisc4?.sourceIds.includes("ffexodus-synthesis"), "Disc III table evidence is not attached to the Disc IV path");
+  assert.equal(goldChokerDaguerreo?.availability, "window-unverified");
+  assert.match(goldChokerDaguerreo?.conditions ?? "", /Final Fantasy Exodus.*omits it from its detailed Disc III Daguerreo table.*disc-scoped table-only counterevidence/);
+  assert.match(daguerreoStep?.detail ?? "", /Final Fantasy Exodus's Disc III Daguerreo table also lists Black Robe.*window-unverified/);
+});
+
 test("initial Lindblum synthesis paths crosswalk all six GameFAQs Shops and RPGClassics recipes", () => {
   const shopId = "lindblum.synthesis-shop.disc-1";
   const objectiveId = "disc-1.lindblum.initial-synthesis";
