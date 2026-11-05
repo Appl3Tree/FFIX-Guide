@@ -21375,7 +21375,7 @@ const itemInventoryTargetDrafts: ItemInventoryTargetDraft[] = [
     itemId: "game-item.ribbon",
     chapterId: "disc-4.return-to-gaia",
     targetQuantity: 4,
-    interpretation: "GameFAQs Items lists end-inventory #4 for Ribbon. This optional source-specific target counts copies to own at game end, including equipped copies; it is not a universal completion requirement.",
+    interpretation: "GameFAQs Items lists end-inventory #4 for Ribbon. This optional source-specific target counts copies to own at game end, including equipped copies; it is not a universal completion requirement. The source marks Buy/Synth as N/A, so no numeric acquisition-total target is stored.",
     sourceIds: ["gamefaqs-items-71891","gamefaqs-stiltzkin-shopping-71891","gamefaqs-treno-auction-71891","gamefaqs-aerial-exploration-71891","gamefaqs-lost-continent-71891"],
   },
   {
@@ -22405,7 +22405,117 @@ const itemInventoryTargetDrafts: ItemInventoryTargetDraft[] = [
 
 ];
 
-export const sourceInventoryTargets: ItemInventoryTarget[] = itemInventoryTargetDrafts.map((target) => ({
+type GameFaqsEquipmentInventorySpec = readonly [slug: string, name: string, endInventory: number, buyColumnTotal: number | null, note?: string];
+
+const gameFaqsEquipmentInventorySpecs: GameFaqsEquipmentInventorySpec[] = [
+  ["air-racket", "Air Racket", 3, 5],
+  ["angel-earrings", "Angel Earrings", 4, 2],
+  ["anklet", "Anklet", 5, 11],
+  ["bandana", "Bandana", 7, 6],
+  ["barette", "Barette", 4, 5],
+  ["battle-boots", "Battle Boots", 9, 12],
+  ["black-hood", "Black Hood", 6, 5],
+  ["black-robe", "Black Robe", 3, 1],
+  ["bone-wrist", "Bone Wrist", 7, 53],
+  ["carabini-mail", "Carabini Mail", 3, 1],
+  ["chain-mail", "Chain Mail", 3, 14],
+  ["chain-plate", "Chain Plate", 7, 5],
+  ["chimera-armlet", "Chimera Armlet", 7, 5],
+  ["dagger", "Dagger", 4, 2],
+  ["demons-vest", "Demon's Vest", 7, 5],
+  ["desert-boots", "Desert Boots", 9, 41],
+  ["diamond-armor", "Diamond Armor", 3, 3],
+  ["diamond-sword", "Diamond Sword", 2, 1],
+  ["dragons-claws", "Dragon's Claws", 1, null],
+  ["fairy-earrings", "Fairy Earrings", 9, 10],
+  ["fairy-flute", "Fairy Flute", 2, 2],
+  ["feather-boots", "Feather Boots", 9, 18],
+  ["flame-saber", "Flame Saber", 2, 2],
+  ["flame-staff", "Flame Staff", 2, 0],
+  ["fork", "Fork", 2, 33],
+  ["germinas-boots", "Germinas Boots", 9, 33],
+  ["gold-choker", "Gold Choker", 9, 20],
+  ["gold-helm", "Gold Helm", 3, 9],
+  ["grand-armor", "Grand Armor", 3, 2],
+  ["headgear", "Headgear", 7, 7],
+  ["heavy-lance", "Heavy Lance", 2, 2],
+  ["high-mage-staff", "High Mage Staff", 2, 1],
+  ["holy-lance", "Holy Lance", 2, 14],
+  ["holy-miter", "Holy Miter", 5, 3],
+  ["ice-staff", "Ice Staff", 2, 0],
+  ["iron-helm", "Iron Helm", 3, 1],
+  ["kaiser-knuckles", "Kaiser Knuckles", 2, 0],
+  ["leather-hat", "Leather Hat", 7, 44],
+  ["leather-plate", "Leather Plate", 3, 1],
+  ["leather-shirt", "Leather Shirt", 7, 46],
+  ["leather-wrist", "Leather Wrist", 7, 23],
+  ["lightning-staff", "Lightning Staff", 2, 8],
+  ["linen-cuirass", "Linen Cuirass", 3, 21],
+  ["lamias-tiara", "Lamia's Tiara", 5, 7],
+  ["mages-hat", "Mage's Hat", 6, 6],
+  ["magician-shoes", "Magician Shoes", 9, 25],
+  ["magic-armlet", "Magic Armlet", 5, 15],
+  ["mythril-dagger", "Mythril Dagger", 8, 6],
+  ["mythril-gloves", "Mythril Gloves", 3, 2],
+  ["mythril-helm", "Mythril Helm", 3, 3],
+  ["mythril-sword", "Mythril Sword", 2, 5, "The source marks the Buy/Synth value with an asterisk pair (5**)."],
+  ["mythril-vest", "Mythril Vest", 7, 7],
+  ["obelisk", "Obelisk", 2, 2],
+  ["pearl-rouge", "Pearl Rouge", 4, 0],
+  ["power-belt", "Power Belt", 9, 11],
+  ["rebirth-ring", "Rebirth Ring", 2, 0],
+  ["robe-of-lords", "Robe of Lords", 5, 1, "The source marks Buy/Synth as 1**; its footnote describes a final-synthesis route that needs ten Gaia Gears and nine each of Jade Armlets and N-Kai Armlets."],
+  ["ritual-hat", "Ritual Hat", 7, 7],
+  ["rune-blade", "Rune Blade", 2, 2],
+  ["save-the-queen", "Save the Queen", 1, 1],
+  ["scissor-fangs", "Scissor Fangs", 2, 2],
+  ["silk-robe", "Silk Robe", 5, 3],
+  ["silk-shirt", "Silk Shirt", 6, 2],
+  ["silver-fork", "Silver Fork", 2, 0],
+  ["silver-gloves", "Silver Gloves", 3, 2],
+  ["sirens-flute", "Siren's Flute", 2, 1],
+  ["survival-vest", "Survival Vest", 7, 11],
+  ["thunder-gloves", "Thunder Gloves", 3, 1],
+  ["tin-armor", "Tin Armor", 1, null],
+  ["tiger-fangs", "Tiger Fangs", 2, 2],
+  ["trident", "Trident", 2, 2],
+  ["twist-headband", "Twist Headband", 7, 12],
+  ["ultima-sword", "Ultima Sword", 2, 1],
+  ["wizard-rod", "Wizard Rod", 2, 1],
+  ["zorlin-shape", "Zorlin Shape", 8, 8, "The separate Game8 purchase recommendation is tracked independently and does not change this GameFAQs end-inventory count."],
+  ["blood-sword", "Blood Sword", 2, null],
+];
+
+const gameFaqsEquipmentInventoryTargetDrafts: ItemInventoryTargetDraft[] = gameFaqsEquipmentInventorySpecs.flatMap(([slug, name, endInventory, buyColumnTotal, note = ""]) => {
+  const noteText = note ? ` ${note}` : "";
+  const buyText = buyColumnTotal === null
+    ? " The source marks Buy/Synth as N/A, so no numeric acquisition-total target is stored."
+    : buyColumnTotal === 0
+      ? " The source Buy/Synth column is 0, so no positive acquisition-total target is stored."
+      : ` The separate Buy/Synth column total is ${buyColumnTotal}.`;
+  const endInventoryTarget: ItemInventoryTargetDraft = {
+    id: `item-target.disc-4.final-preparations.${slug}-end-inventory-${endInventory}`,
+    itemId: `game-item.${slug}`,
+    chapterId: "disc-4.final-preparations",
+    targetQuantity: endInventory,
+    interpretation: `GameFAQs Items lists PlayStation end-inventory #${endInventory} for ${name}. This optional source-specific target counts copies to own at game end, including equipped copies; it is not a universal completion requirement.${buyText}${noteText}`,
+    sourceIds: ["gamefaqs-items-71891"],
+  };
+  if (buyColumnTotal === null || buyColumnTotal === 0) return [endInventoryTarget];
+  return [
+    endInventoryTarget,
+    {
+      id: `item-target.disc-4.final-preparations.${slug}-buy-column-total-${buyColumnTotal}`,
+      itemId: `game-item.${slug}`,
+      chapterId: "disc-4.final-preparations",
+      targetQuantity: buyColumnTotal,
+      interpretation: `GameFAQs Items lists PlayStation Buy/Synth column total ${buyColumnTotal} for ${name}. This optional source-specific quantity counts purchases and synthesis in that table's complete-item arithmetic, separate from end-inventory #${endInventory}; it is not a universal completion requirement.${noteText}`,
+      sourceIds: ["gamefaqs-items-71891"],
+    },
+  ];
+});
+
+export const sourceInventoryTargets: ItemInventoryTarget[] = [...itemInventoryTargetDrafts, ...gameFaqsEquipmentInventoryTargetDrafts].map((target) => ({
   ...target,
   basis: getItemInventoryTargetBasis(target),
 }));

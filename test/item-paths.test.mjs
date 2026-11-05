@@ -987,6 +987,39 @@ test("item inventory targets preserve the source quantity they represent", () =>
   assert.ok(!sourceInventoryTargets.some((entry) => entry.id === "item-target.disc-4.final-preparations.steepled-hat-end-inventory-7-buy"));
 });
 
+test("GameFAQs Items equipment targets cover its numeric end-inventory rows without merging checkpoint totals", () => {
+  const gameFaqsEquipment = gameItems.filter((item) => item.category === "equipment" && item.sourceIds.includes("gamefaqs-items-71891"));
+  const gameFaqsEndTargets = sourceInventoryTargets.filter((target) => target.basis === "end-inventory" && target.sourceIds.includes("gamefaqs-items-71891"));
+  const target = (id) => sourceInventoryTargets.find((entry) => entry.id === id);
+  const excludedSlugs = ["amethyst", "aquamarine", "diamond", "garnet", "lapis-lazuli", "moonstone", "opal", "peridot", "pinwheel", "rising-sun", "ruby", "sapphire", "topaz", "wing-edge"];
+  const uncovered = gameFaqsEquipment
+    .filter((item) => !gameFaqsEndTargets.some((entry) => entry.itemId === item.id))
+    .map((item) => item.id.replace("game-item.", ""))
+    .sort();
+
+  assert.equal(gameFaqsEquipment.length, 198);
+  assert.equal(new Set(gameFaqsEndTargets.map((entry) => entry.itemId).filter((itemId) => gameFaqsEquipment.some((item) => item.id === itemId))).size, 184);
+  assert.deepEqual(uncovered, excludedSlugs.sort());
+
+  const airRacketEnd = target("item-target.disc-4.final-preparations.air-racket-end-inventory-3");
+  const airRacketBuy = target("item-target.disc-4.final-preparations.air-racket-buy-column-total-5");
+  const airRacketCheckpoint = target("item-target.disc-2.treno.air-racket");
+  const pearlRougeEnd = target("item-target.disc-4.final-preparations.pearl-rouge-end-inventory-4");
+  const ribbonEnd = target("item-target.disc-4.return-to-gaia.ribbon-end-inventory-4");
+  const robeOfLordsBuy = target("item-target.disc-4.final-preparations.robe-of-lords-buy-column-total-1");
+  const zorlinPurchase = target("item-target.disc-3.portal-to-another-world.zorlin-shape");
+
+  assert.equal(airRacketEnd?.targetQuantity, 3);
+  assert.equal(airRacketBuy?.targetQuantity, 5);
+  assert.equal(airRacketCheckpoint?.basis, "checkpoint-total");
+  assert.equal(pearlRougeEnd?.targetQuantity, 4);
+  assert.match(pearlRougeEnd?.interpretation ?? "", /Buy\/Synth column is 0/);
+  assert.match(ribbonEnd?.interpretation ?? "", /Buy\/Synth as N\/A/);
+  assert.ok(robeOfLordsBuy?.interpretation.includes("ten Gaia Gears"));
+  assert.equal(zorlinPurchase?.targetQuantity, 9);
+  assert.equal(zorlinPurchase?.basis, "purchase-recommendation");
+});
+
 test("Cleyra's Magician Shoes and rubbish-pit chests have separate item paths", () => {
   const magicianShoes = itemAcquisitionPaths.filter((path) => path.itemId === "game-item.magician-shoes" && path.chapterId === "disc-2.cleyra");
   const silkRobe = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.cleyra.rubbish-pit-silk-robe");
