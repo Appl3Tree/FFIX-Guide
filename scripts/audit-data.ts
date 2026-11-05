@@ -828,6 +828,31 @@ for (const expected of expectedCardOpportunityHighlights) {
     errors.push(`Tetra Master card ${expected.number} (${expected.name}) must preserve its source-listed ${expected.summary} opportunity at ${expected.availability}.`);
   }
 }
+for (const expected of [
+  { number: 26, name: "Ragtimer", firstListed: "Win from Wimpy Guy at Lindblum/Shopping Area", count: 30 },
+  { number: 27, name: "Hedgehog Pie", firstListed: "Win from Marian at Lindblum/T.D Station", count: 30 },
+  { number: 28, name: "Ralvuimahgo", firstListed: "Win from Worker at Summit Station/Rest Stop", count: 31 },
+  { number: 29, name: "Ochu", firstListed: "Win from Carpenter at Treno/Slums", count: 29 },
+  { number: 30, name: "Troll", firstListed: "Win from Mario at Treno/Slums", count: 28 },
+]) {
+  const card = tetraMasterCards.find((entry) => entry.number === expected.number);
+  if (card?.name !== expected.name || card.firstListedOpportunity.summary !== expected.firstListed ||
+    card.additionalOpportunities?.length !== expected.count ||
+    card.additionalOpportunities.some((opportunity) => opportunity.sourceId !== "gamefaqs-card-locations-24067")) {
+    errors.push(`Tetra Master card ${expected.number} (${expected.name}) must retain its first-listed entry and complete ${expected.count}-entry source crosswalk.`);
+  }
+}
+const ragtimeMouseCard = tetraMasterCards.find((card) => card.number === 26);
+const ralvuimahgoCard = tetraMasterCards.find((card) => card.number === 28);
+const ochuCard = tetraMasterCards.find((card) => card.number === 29);
+if (!ragtimeMouseCard?.sourceAliases?.some((alias) => alias.name === "Ragtime Mouse" && alias.sourceId === "gamefaqs-card-locations-24067") ||
+  !ralvuimahgoCard?.sourceAliases?.some((alias) => alias.name === "Ralvuimago" && alias.sourceId === "gamefaqs-card-locations-24067") ||
+  !ralvuimahgoCard.sourceAliases.some((alias) => alias.name === "Raluimahgo" && alias.sourceId === "gamefaqs-tetra-master-71891") ||
+  (ochuCard?.additionalOpportunities ?? []).filter((opportunity) => opportunity.summary === "Listed by the FAQ at Tot's Treno residence (tagged '[no cards]')").length !== 1 ||
+  (ragtimeMouseCard?.additionalOpportunities ?? []).filter((opportunity) => opportunity.summary === "Win from Red Mage at Alexandria/Inn").length !== 2 ||
+  (ralvuimahgoCard?.additionalOpportunities ?? []).filter((opportunity) => opportunity.summary === "Win from Worker at Summit Station/Rest Stop").length !== 1) {
+  errors.push("The card 26–30 crosswalk must preserve source aliases, duplicate FAQ entries, and Ochu's explicit [no cards] source note.");
+}
 const namingwayCard = tetraMasterCards.find((card) => card.name === "Namingway");
 const namingwayCardWindow = missables.find((missable) => missable.id === "missable.disc-3.card-tournament.namingway-card");
 if (!namingwayCard?.missableIds?.includes("missable.disc-3.card-tournament.namingway-card") ||

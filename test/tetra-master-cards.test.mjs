@@ -1048,3 +1048,204 @@ test("the PlayStation card FAQ opportunities for cards 36–40 are fully crosswa
       sources.some((source) => source.id === entry.sourceId)), `card ${number} source IDs`);
   }
 });
+
+test("the PlayStation card FAQ opportunities for cards 26–30 are fully crosswalked", () => {
+  const expectedFirstListed = [
+    [26, "Ragtimer", "Win from Wimpy Guy at Lindblum/Shopping Area", "Disc 1"],
+    [27, "Hedgehog Pie", "Win from Marian at Lindblum/T.D Station", "Disc 1"],
+    [28, "Ralvuimahgo", "Win from Worker at Summit Station/Rest Stop", "Disc 2"],
+    [29, "Ochu", "Win from Carpenter at Treno/Slums", "Disc 2-4"],
+    [30, "Troll", "Win from Mario at Treno/Slums", "Disc 2"],
+  ];
+  for (const [number, name, summary, availability] of expectedFirstListed) {
+    const card = tetraMasterCards.find((entry) => entry.number === number);
+    assert.equal(card?.name, name);
+    assert.equal(card?.firstListedOpportunity.summary, summary);
+    assert.equal(card?.firstListedOpportunity.availability, availability);
+    assert.ok(sources.some((source) => source.id === card?.firstListedOpportunity.sourceId));
+  }
+
+  const expectedByNumber = new Map([
+    [26, { name: "Ragtimer", routes: [
+      ["Win from Lady with an Apron at Lindblum/Church Street", "Disc 1"],
+      ["Win from Yaup at Lindblum/Church", "Disc 1"],
+      ["Win from Thug at Treno/Gate", "Disc 2-4"],
+      ["Win from Waitress at Treno/Pub", "Disc 2-4"],
+      ["Win from Random Player 1 at Treno/Card Stadium", "Disc 2"],
+      ["Win from Nobleman at Treno/King's House", "Disc 2-4"],
+      ["Win from Tot at Treno/Tot Residence", "Disc 2-4"],
+      ["Win from Burmecian Soldier Dan at Cleyra/Town Area", "Disc 2"],
+      ["Win from Burmecian Refugee Learie at Cleyra/Town Area", "Disc 2"],
+      ["Win from Man at Alexandria/Main Street", "Disc 3"],
+      ["Win from Maggie at Alexandria/Pub", "Disc 3"],
+      ["Win from Honourable Lady at Alexandria/Square", "Disc 3"],
+      ["Win from Boatman at Alexandria/By the Steeple", "Disc 3"],
+      ["Win from I.D Engineer at Lindblum/B.D Station", "Disc 3-4"],
+      ["Win from Olivier at Lindblum/Shopping Area", "Disc 3-4"],
+      ["Win from Joanna at Lindblum/Shopping Area", "Disc 3-4"],
+      ["Win from Carpenters Assistant 2 at Lindblum/Square", "Disc 3-4"],
+      ["Win from Female Customer at Lindblum/Wpn. Shop", "Disc 3-4"],
+      ["Win from Card Freak at Lindblum/Station Area", "Disc 3-4"],
+      ["Win from Card Boy at Lindblum/Station Area", "Disc 3-4"],
+      ["Win from Patient Fanni at Treno/Card Stadium [Narciss]", "Disc 3"],
+      ["Win from Ovenmeister at Alexandria/Main Street", "Disc 3-4"],
+      ["Win from Red Mage at Alexandria/Inn", "Disc 3-4"],
+      ["Win from Red Mage at Alexandria/Inn", "Disc 3-4"],
+      ["Win from Moody Lafrecia at Treno/Card Stadium", "Disc 3"],
+      ["Win from Adventurer at Daguerreo/Entrance", "Disc 3-4"],
+      ["Win from Booklover at Daguerreo/Entrance", "Disc 3-4"],
+      ["Win from Mountain Chocobo at Chocobo's Paradise", "Disc 3-4"],
+      ["32/256 source-reported card drop from Agares", "Disc 3"],
+      ["32/256 source-reported card drop from Gigan Octopus", "Disc 3-4"],
+    ] }],
+    [27, { name: "Hedgehog Pie", routes: [
+      ["Win from Attendant at Lindblum/T.D Station", "Disc 1/3/4"],
+      ["Win from Pigeon Lover at Lindblum/Station Area", "Disc 1"],
+      ["Win from Aspiring Artist Michael at Lindblum/Studio", "Disc 1/3/4"],
+      ["Win from Thug+ at Treno/Gate", "Disc 2-4"],
+      ["Win from Nobleman at Treno/Gate", "Disc 2-4"],
+      ["Win from Random Player 2 at Treno/Card Stadium", "Disc 2"],
+      ["Win from Noblewoman at Treno/King's House", "Disc 2-4"],
+      ["Win from Burmecian Kid Jack at Cleyra/Town Area", "Disc 2"],
+      ["Win from Burmecian Kid Adam at Cleyra/Town Area", "Disc 2"],
+      ["Win from Old Man at Alexandria/Main Street", "Disc 3"],
+      ["Win from Dante the Signmaker at Alexandria/Pub", "Disc 3"],
+      ["Win from Retired Boatman at Alexandria/By the Steeple", "Disc 3"],
+      ["Win from I.D Engineer at Lindblum/B.D Station", "Disc 3-4"],
+      ["Win from Carpenters Assistant 2 at Lindblum/Square", "Disc 3-4"],
+      ["Win from Female Customer at Lindblum/Wpn. Shop", "Disc 3-4"],
+      ["Win from Card Freak at Lindblum/Station Area", "Disc 3-4"],
+      ["Win from Card Boy at Lindblum/Station Area", "Disc 3-4"],
+      ["Win from Patient Fanni at Treno/Card Stadium [Narciss]", "Disc 3"],
+      ["Win from Immigrant from Lindblum at Alexandria/Main Street", "Disc 3-4"],
+      ["Win from Michelle at Alexandria/Main Street", "Disc 3-4"],
+      ["Win from Nikolai at Alexandria/Main Street", "Disc 3-4"],
+      ["Win from Moody Lafrecia at Treno/Card Stadium", "Disc 3"],
+      ["Win from Adventurer at Daguerreo/Entrance", "Disc 3-4"],
+      ["Win from Booklover at Daguerreo/Entrance", "Disc 3-4"],
+      ["Win from Bookworm at Daguerreo/Entrance", "Disc 3-4"],
+      ["Win from Synthesist Expert at Daguerreo/Right Hall", "Disc 3-4"],
+      ["Win from Sky Chocobo at Chocobo's Paradise", "Disc 3-4"],
+      ["Win from Field Chocobo at Chocobo's Paradise", "Disc 3-4"],
+      ["32/256 source-reported card drop from Amdusias", "Disc 3"],
+      ["32/256 source-reported card drop from Jabberwock", "Disc 3-4"],
+    ] }],
+    [28, { name: "Ralvuimahgo", routes: [
+      ["Win from Chef at Summit Station/Rest Stop", "Disc 2"],
+      ["Win from Worker at Summit Station/Rest Stop", "Disc 2"],
+      ["Win from Part-Time Worker Mary at S. Gate/Alexan. Sta", "Disc 2-3"],
+      ["Win from Guard at S. Gate/Treno Gate", "Disc 2-3"],
+      ["Win from Noblewoman at Treno/Gate", "Disc 2-4"],
+      ["Win from Girl at Treno/Walkway", "Disc 2-4"],
+      ["Win from Natalie at Treno/Slums", "Disc 2-4"],
+      ["Win from Shopkeeper at Treno/Slums", "Disc 2-4"],
+      ["Win from Thug at Treno/Slums", "Disc 2-4"],
+      ["Win from Random Player 3 at Treno/Card Stadium", "Disc 2"],
+      ["Win from Tour Guide at Alexandria/Main Street", "Disc 3"],
+      ["Win from Honourable Lord at Alexandria/Square", "Disc 3"],
+      ["Win from Tom at Alexandria/By the Steeple", "Disc 3"],
+      ["Win from I.D Engineer at Lindblum/B.D Station", "Disc 3-4"],
+      ["Win from Card Freak at Lindblum/Station Area", "Disc 3-4"],
+      ["Win from Card Boy at Lindblum/Station Area", "Disc 3-4"],
+      ["Win from Patient Fanni at Treno/Card Stadium [Narciss]", "Disc 3"],
+      ["Win from Old Woman at Alexandria/Main Street", "Disc 3-4"],
+      ["Win from Iila at Alexandria/Main Street", "Disc 3-4"],
+      ["Win from Old Man at Alexandria/Main Street", "Disc 3-4"],
+      ["Win from Boatman at Alexandria/By the Steeple", "Disc 3-4"],
+      ["Win from Mario at Treno/Slums", "Disc 3-4"],
+      ["Win from Moody Lafrecia at Treno/Card Stadium", "Disc 3"],
+      ["Win from Adventurer at Daguerreo/Entrance", "Disc 3-4"],
+      ["Win from Booklover at Daguerreo/Entrance", "Disc 3-4"],
+      ["Win from Bookworm at Daguerreo/Entrance", "Disc 3-4"],
+      ["Win from Synthesist Expert at Daguerreo/Right Hall", "Disc 3-4"],
+      ["Win from Scholar at Daguerreo/Right Hall", "Disc 3-4"],
+      ["Win from Scholar at Daguerreo/2nd Floor", "Disc 3-4"],
+      ["Win from Sky Chocobo at Chocobo's Paradise", "Disc 3-4"],
+      ["32/256 source-reported card drop from Torama", "Disc 3"],
+    ] }],
+    [29, { name: "Ochu", routes: [
+      ["Win from Queen Stella at Treno/Queen's House", "Disc 2-4"],
+      ["Win from Scholar at Treno/Synthesist", "Disc 2-4"],
+      ["Win from Shopkeeper at Treno/Synthesist", "Disc 2-4"],
+      ["Win from Treasure Hunter at Fossil Roo/Cavern", "Disc 2"],
+      ["Win from Black Mage No.24 at Mage Village/Entrance", "Disc 2"],
+      ["Win from Black Mage No.234 at Mage Village/Inn", "Disc 2"],
+      ["Win from Black Mage No.123 at Mage Village/Inn", "Disc 2"],
+      ["Win from Mick at Alexandria/Main Street", "Disc 3"],
+      ["Win from Flower Girl at Alexandria/Square", "Disc 3"],
+      ["Win from Onionmeister at Alexandria/By the Steeple", "Disc 3"],
+      ["Listed by the FAQ at Tot's Treno residence (tagged '[no cards]')", "Disc 3"],
+      ["Win from Young Lady at Lindblum/Main Street", "Disc 3-4"],
+      ["Win from Craftsman at Lindblum/Main Street", "Disc 3-4"],
+      ["Win from Card Freak at Lindblum/Station Area", "Disc 3-4"],
+      ["Win from Flower Girl at Alexandria/By the Steeple", "Disc 3-4"],
+      ["Win from Tom at Alexandria/By the Steeple", "Disc 3-4"],
+      ["Win from Retired Boatman at Alexandria/By the Steeple", "Disc 3-4"],
+      ["Win from Moody Lafrecia at Treno/Card Stadium", "Disc 3"],
+      ["Win from Adventurer at Daguerreo/Entrance", "Disc 3-4"],
+      ["Win from Booklover at Daguerreo/Entrance", "Disc 3-4"],
+      ["Win from Bookworm at Daguerreo/Entrance", "Disc 3-4"],
+      ["Win from Synthesist Expert at Daguerreo/Right Hall", "Disc 3-4"],
+      ["Win from Scholar at Daguerreo/Right Hall", "Disc 3-4"],
+      ["Win from Librarian at Daguerreo/2nd Floor", "Disc 3-4"],
+      ["Win from Scholar at Daguerreo/2nd Floor", "Disc 3-4"],
+      ["Win from Engineer Zebolt at Daguerreo/2nd Floor", "Disc 3-4"],
+      ["Win from Sky Chocobo at Chocobo's Paradise", "Disc 3-4"],
+      ["Win from Part-Time Worker Jeff at Dali/Wpn. Shop", "Disc 4"],
+      ["32/256 source-reported card drop from Ochu", "Disc 2-3"],
+    ] }],
+    [30, { name: "Troll", routes: [
+      ["Win from Innkeeper at Treno/Pub", "Disc 2-4"],
+      ["Win from Thug at Treno/Pub", "Disc 2-4"],
+      ["Win from Servant at Treno/Queen's House", "Disc 2-4"],
+      ["Win from Wendy Grocer at Conde Petie/Item Shop", "Disc 2-3"],
+      ["Win from John Fruitbringer at Conde Petie/Item Shop", "Disc 2-3"],
+      ["Win from Kelley Fingerwater at Conde Petie/Shrine", "Disc 2-3"],
+      ["Win from Black Mage No.189 at Mage Village/Pond", "Disc 2"],
+      ["Win from Black Mage No.44 at Mage Village/Pond", "Disc 2"],
+      ["Win from Black Mage No.192 at Mage Village/Synthesist", "Disc 2"],
+      ["Win from Doug at Alexandria/Item Shop", "Disc 3"],
+      ["Win from Toms Mother at Alexandria/Square", "Disc 3"],
+      ["Win from Iila at Alexandria/Residence", "Disc 3"],
+      ["Win from Olivier at Lindblum/Shopping Area", "Disc 3-4"],
+      ["Win from Joanna at Lindblum/Shopping Area", "Disc 3-4"],
+      ["Win from Synthesist at Alexandria/Alley", "Disc 3-4"],
+      ["Win from Old lady at Alexandria/By the Steeple", "Disc 3-4"],
+      ["Win from Weimar at Alexandria/By the Steeple", "Disc 3-4"],
+      ["Win from Bookworm at Daguerreo/Entrance", "Disc 3-4"],
+      ["Win from Synthesist Expert at Daguerreo/Right Hall", "Disc 3-4"],
+      ["Win from Scholar at Daguerreo/Right Hall", "Disc 3-4"],
+      ["Win from Weaponsmith at Daguerreo/Left Hall", "Disc 3-4"],
+      ["Win from Librarian at Daguerreo/2nd Floor", "Disc 3-4"],
+      ["Win from Old Man at Daguerreo/2nd floor", "Disc 3-4"],
+      ["Win from Scholar at Daguerreo/2nd Floor", "Disc 3-4"],
+      ["Win from Engineer Zebolt at Daguerreo/2nd Floor", "Disc 3-4"],
+      ["Win from Sky Chocobo at Chocobo's Paradise", "Disc 3-4"],
+      ["Win from Reef Chocobo at Chocobo's Paradise", "Disc 3-4"],
+      ["32/256 source-reported card drop from Troll", "Disc 2-4"],
+    ] }],
+  ]);
+
+  for (const [number, expected] of expectedByNumber) {
+    const card = tetraMasterCards.find((entry) => entry.number === number);
+    assert.equal(card?.name, expected.name);
+    const actual = (card?.additionalOpportunities ?? []).map((entry) => [entry.summary, entry.availability]);
+    assert.deepEqual(actual, expected.routes, `card ${number} (${expected.name})`);
+    assert.ok((card?.additionalOpportunities ?? []).every((entry) =>
+      sources.some((source) => source.id === entry.sourceId)), `card ${number} source IDs`);
+  }
+
+  const crosswalkedCards = tetraMasterCards.filter((entry) => entry.number >= 26);
+  assert.equal(crosswalkedCards.length, 75);
+  assert.equal(crosswalkedCards.reduce((count, card) => count + 1 + (card.additionalOpportunities?.length ?? 0), 0), 850);
+  assert.equal(crosswalkedCards.reduce((count, card) => count + (card.additionalOpportunities?.length ?? 0), 0), 775);
+
+  const ragtimeMouseAlias = tetraMasterCards.find((entry) => entry.number === 26)?.sourceAliases;
+  const ralvuimagoAliases = tetraMasterCards.find((entry) => entry.number === 28)?.sourceAliases;
+  assert.deepEqual(ragtimeMouseAlias, [{ name: "Ragtime Mouse", sourceId: "gamefaqs-card-locations-24067" }]);
+  assert.deepEqual(ralvuimagoAliases, [
+    { name: "Ralvuimago", sourceId: "gamefaqs-card-locations-24067" },
+    { name: "Raluimahgo", sourceId: "gamefaqs-tetra-master-71891" },
+  ]);
+  assert.equal(expectedByNumber.get(29)?.routes[10][0], "Listed by the FAQ at Tot's Treno residence (tagged '[no cards]')");
+});

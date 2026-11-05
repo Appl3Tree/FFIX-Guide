@@ -348,6 +348,45 @@ try {
           failureCount += 1;
         }
         console.log(JSON.stringify({ route, width, grandDragonRoutes }));
+
+        await cardSearch.fill("Ralvuimago");
+        const ralvuimahgoRows = await cardRows.count();
+        const matchingCardDetails = await cardRows.evaluateAll((elements) => elements.map((element) => ({
+          cardName: element.querySelector(".tetra-master-card-name")?.textContent?.trim() ?? "",
+          routeTexts: [...element.querySelectorAll(".tetra-master-card-route")].map((route) => route.textContent ?? ""),
+        })));
+        const matchingCard = matchingCardDetails.find((entry) => entry.cardName === "Ralvuimahgo");
+        let ralvuimahgoRoutes = { ralvuimahgoRows, cardName: matchingCard?.cardName ?? "", routeCount: 0, workerLineCount: 0, document: 0, viewport: 0 };
+        if (matchingCard) {
+          const routeTexts = matchingCard.routeTexts;
+          const workerLineCount = routeTexts.filter((routeText) => /Worker.*Summit Station\/Rest Stop.*Disc 2/i.test(routeText)).length;
+          const ralvuimahgoLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
+          ralvuimahgoRoutes = { ralvuimahgoRows, cardName: matchingCard.cardName, routeCount: routeTexts.length, workerLineCount, ...ralvuimahgoLayout };
+          if (ralvuimahgoRoutes.routeCount !== 32 || workerLineCount !== 2 || ralvuimahgoLayout.document > ralvuimahgoLayout.viewport) failureCount += 1;
+        } else {
+          failureCount += 1;
+        }
+        console.log(JSON.stringify({ route, width, ralvuimahgoRoutes }));
+
+        await cardSearch.fill("Ochu");
+        const ochuRows = await cardRows.count();
+        let ochuRoutes = { ochuRows, routeCount: 0, hasNoCardsNote: false, hasSourceDrop: false, document: 0, viewport: 0 };
+        if (ochuRows === 1) {
+          const routeTexts = await cardRows.first().locator(".tetra-master-card-route").allTextContents();
+          const allRoutes = routeTexts.join(" ");
+          const ochuLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
+          ochuRoutes = {
+            ochuRows,
+            routeCount: routeTexts.length,
+            hasNoCardsNote: /\[no cards\]/i.test(allRoutes),
+            hasSourceDrop: /32\/256.*Ochu.*Disc 2-3/i.test(allRoutes),
+            ...ochuLayout,
+          };
+          if (ochuRoutes.routeCount !== 30 || !ochuRoutes.hasNoCardsNote || !ochuRoutes.hasSourceDrop || ochuLayout.document > ochuLayout.viewport) failureCount += 1;
+        } else {
+          failureCount += 1;
+        }
+        console.log(JSON.stringify({ route, width, ochuRoutes }));
       }
 
       if (route === "walkthrough" && width === 1440) {
