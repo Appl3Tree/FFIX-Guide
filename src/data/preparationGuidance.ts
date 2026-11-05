@@ -70,3 +70,11 @@ export const tantarianPreparationGuidance: ChapterPreparationGuidance = {
   confidence: "partial",
   sourceIds: ["gamefaqs-return-to-alexandria-71891", "gamefaqs-trouble-on-home-front-71891", "jegged-return-to-alexandria-castle", "jegged-trouble-on-home-front", "gamerguides-alexandria-castle-2", "rpgclassics-bestiary-t-z", "cavesofnarshe-tantarian", "gamefaqs-boss-guide-31490", "neoseeker-ffix-walkthrough-1816852", "squareenix-tantarian"],
 };
+
+export const qualePreparationGuidance: ChapterPreparationGuidance = {
+  levelRationale: "Level 76 is Quale's enemy stat; GameFAQs and EliteGrindLab do not set a standard party-level recommendation. This optional encounter can trigger whenever the shared frog count reaches 99, including before the walkthrough's planned Disc IV timing, so no party-level target is inferred.",
+  optionalGrinding: "No reviewed completion route prescribes grinding or a party-level threshold. Stop at 98 frogs, heal and equip the party, then choose when to trigger the final catch; the Disc IV placement is route timing, not a game restriction.",
+  setupAdvice: "Before catching frog 99, equip Water-resistant gear, put the party in the back row, and equip learned support such as Antibody, Clear Headed, Loudmouth, and Accuracy+ against Darkness. Give Zidane Bandit and Master Thief if learned; EliteGrindLab reports the Rare Robe of Lords table rate as 0.39%, a source-reported rate not tested on modern releases. Have Quina ready with Magic Hammer, with Bad Breath or Vivi's Slow as optional control. The catch automatically starts the fight. Let Zidane steal Elixir, Ninja Gear, Glutton's Robe, and the rare Robe of Lords while Quina drains MP; have the other characters Defend or heal. After the selected steals, exploit Lightning and avoid Water, which Quale absorbs.",
+  confidence: "partial",
+  sourceIds: ["gamefaqs-frog-catching-71891", "elitegrindlab-qus-marsh"],
+};

@@ -9567,6 +9567,8 @@ for (const loot of qualeLootExpectations) {
 }
 const qualePreparation = qualeRecord?.preparationGuidance;
 const qualePreparationSources = ["gamefaqs-frog-catching-71891", "elitegrindlab-qus-marsh"];
+const qualePreparationSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-4.return-to-gaia")?.sections.find((section) => section.id === "gaia-return-world-map-sidequests");
+const qualePreparationStep = qualePreparationSection?.steps.find((step) => step.id === "gaia-return-frog-catching");
 if (!qualePreparation || qualePreparation.suggestedLevelRange !== undefined ||
   !qualePreparation.levelRationale.includes("Level 76 is Quale's enemy stat") ||
   !qualePreparation.levelRationale.includes("no party-level target is inferred") ||
@@ -9578,8 +9580,12 @@ if (!qualePreparation || qualePreparation.suggestedLevelRange !== undefined ||
   !qualeRecord?.strategies.some((strategy) => strategy.title === "Steal the four slots before finishing" &&
     strategy.detail.includes("100%, 25%, 6.25%, and 0.39% respectively")) ||
   !qualePreparation.setupAdvice.includes("exploit Lightning") ||
+  qualePreparationSection?.preparationGuidance !== qualePreparation ||
+  qualePreparation.sourceIds.some((sourceId) => !qualePreparationSection?.sourceIds.includes(sourceId)) ||
+  !qualePreparationStep?.text.includes("Stop at 98") ||
+  !qualePreparationStep.text.includes("99th catch automatically starts Quale") ||
   qualePreparationSources.some((sourceId) => !qualePreparation.sourceIds.includes(sourceId) || !sourceIds.has(sourceId))) {
-  errors.push("Quale preparation must distinguish its Level 76 enemy stat, preserve the save-at-98 trigger, and cite the sourced defense, stealing, and Lightning advice.");
+  errors.push("Quale preparation must distinguish its Level 76 enemy stat, share sourced guidance with the frog-99 checkpoint, preserve the stop-at-98 trigger, and cite the sourced defense, stealing, and Lightning advice.");
 }
 const huntPool = enemyEncounters.find((encounter) => encounter.id === "encounter.lindblum.festival-random-pool");
 const huntEnemyIds = ["enemy.fang-b", "enemy.mu-b", "enemy.trick-sparrow-hunt"];

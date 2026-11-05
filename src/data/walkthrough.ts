@@ -1,5 +1,5 @@
 import type { WalkthroughChapter } from "./guide";
-import { battleIifaTreePreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, crashSiteBakuPreparationGuidance, maskedManPreparationGuidance, necronPreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance, tantarianPreparationGuidance } from "./preparationGuidance.ts";
+import { battleIifaTreePreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, crashSiteBakuPreparationGuidance, maskedManPreparationGuidance, necronPreparationGuidance, qualePreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance, tantarianPreparationGuidance } from "./preparationGuidance.ts";
 import {
   chocoboBeachLocations,
   chocoboBeachObjectiveId,
@@ -6561,7 +6561,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "gaia-return-world-map-sidequests",
         title: "World map and Chocobo checks",
         summary: "Use the reopened map to finish late Chocobo rewards and the last Frog Catching milestone. Keep the breeding population intact while progressing toward 99 frogs. Track the 21 Chocobo beaches individually after the quest activates.",
-        sourceIds: ["gamefaqs-return-to-gaia-71891", "gamefaqs-frog-catching-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-monster-list-20490", "gamefaqs-friendly-creatures-71891", "jegged-chocographs", "jegged-chocobo-beaches", "jegged-chocobo-dive-spots", "jegged-chocobo-mountain-cracks", "gameclue-chocobo-beaches", "jegged-friendly-monsters", "gamefaqs-enemy-list-71891", "rpgclassics-bestiary-a-c", "rpgclassics-bestiary-c-g", "rpgclassics-kraken-bestiary", "rpgclassics-bestiary-t-z", "opatil-steal-list", "opatil-drop-list"],
+        sourceIds: ["gamefaqs-return-to-gaia-71891", "gamefaqs-frog-catching-71891", "elitegrindlab-qus-marsh", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-monster-list-20490", "gamefaqs-friendly-creatures-71891", "jegged-chocographs", "jegged-chocobo-beaches", "jegged-chocobo-dive-spots", "jegged-chocobo-mountain-cracks", "gameclue-chocobo-beaches", "jegged-friendly-monsters", "gamefaqs-enemy-list-71891", "rpgclassics-bestiary-a-c", "rpgclassics-bestiary-c-g", "rpgclassics-kraken-bestiary", "rpgclassics-bestiary-t-z", "opatil-steal-list", "opatil-drop-list"],
+        preparationGuidance: qualePreparationGuidance,
         steps: [
           {
             id: "gaia-return-dive-spot-five",
@@ -6573,8 +6574,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "gaia-return-frog-catching",
             kind: "optional",
-            text: "Visit any accessible Qu's Marsh pond with Quina to continue Frog Catching. Leave a male and female frog (and the golden frog, if present); stop at 98 until ready. Before catching frog 99, save separately, heal, equip Water resistance and status support, set the party to the back row, give Zidane learned steal abilities, and prepare Quina's Magic Hammer.",
-            detail: "The 99th catch automatically starts Quale at whichever pond, so prepare before catching it. The Disc IV placement is planned route timing, not a game restriction; the fight can trigger earlier. Quale absorbs Water and is weak to Lightning. Magic Hammer helps Quina drain its MP while Zidane steals; keep the breeding population for future frog growth if you are not making the final push.",
+            text: "Visit any accessible Qu's Marsh pond with Quina to continue Frog Catching. Leave a male and female frog (and the golden frog, if present). Stop at 98 until ready: the 99th catch automatically starts Quale at whichever pond.",
+            detail: "The Disc IV placement is planned route timing, not a game restriction; the fight can trigger earlier. Quale absorbs Water and is weak to Lightning. Magic Hammer helps Quina drain its MP while Zidane steals; keep the breeding population for future frog growth if you are not making the final push.",
             objectiveIds: ["disc-4.return-to-gaia.frog-catching"],
           },
           {
