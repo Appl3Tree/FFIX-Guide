@@ -8098,7 +8098,12 @@ const allEnemyRecords: EnemyRecord[] = [
       sourcedLoot("semi-rare", null, ["gamefaqs-return-to-alexandria-71891"], "Nothing"),
       sourcedLoot("rare", null, ["gamefaqs-return-to-alexandria-71891"], "Nothing"),
     ],
-    drops: [],
+    drops: [
+      sourcedLoot("always", null, ["gamefaqs-return-to-alexandria-71891"], "Nothing"),
+      sourcedLoot("common", null, ["gamefaqs-return-to-alexandria-71891"], "Nothing"),
+      sourcedLoot("uncommon", null, ["gamefaqs-return-to-alexandria-71891"], "Nothing"),
+      sourcedLoot("rare", null, ["gamefaqs-return-to-alexandria-71891"], "Nothing"),
+    ],
     facts: [
       sourcedFact("type", "Human", alexandriaZornThornSources),
       sourcedFact("elemental-weakness", "None listed", ["gamefaqs-return-to-alexandria-71891"]),
@@ -8120,6 +8125,7 @@ const allEnemyRecords: EnemyRecord[] = [
     notes: [
       "GameFAQs' return walkthrough lists 4,897 HP, while Jegged and the 2004 GameFAQs Boss Guide list 4,896; both values are retained as disputed claims.",
       "The GameFAQs boss table lists Zorn's Partisan and Stardust Rod as steals. The separate Mythril Armor/Mythril Armlet classification is noted on Thorn because the route table and other references disagree about whether those items are steals or battle drops.",
+      "GameFAQs' PlayStation boss table explicitly lists Nothing in all four Zorn drop slots; newer-release drop behavior is not verified.",
       "The profile is based on PlayStation sources; release-specific parity has not been audited.",
     ],
   }, returnToAlexandriaChapterId, alexandriaZornThornPreparationSources, [alexandriaZornThornStealsMissableId], [alexandriaZornThornStealsCutoffId]),
@@ -8139,7 +8145,12 @@ const allEnemyRecords: EnemyRecord[] = [
       sourcedLoot("semi-rare", null, ["gamefaqs-return-to-alexandria-71891"], "Nothing"),
       sourcedLoot("rare", null, ["gamefaqs-return-to-alexandria-71891"], "Nothing"),
     ],
-    drops: [],
+    drops: [
+      sourcedLoot("always", null, ["gamefaqs-return-to-alexandria-71891"], "Nothing"),
+      sourcedLoot("common", null, ["gamefaqs-return-to-alexandria-71891"], "Nothing"),
+      sourcedLoot("uncommon", null, ["gamefaqs-return-to-alexandria-71891"], "Nothing"),
+      sourcedLoot("rare", null, ["gamefaqs-return-to-alexandria-71891"], "Nothing"),
+    ],
     facts: [
       sourcedFact("type", "Human", alexandriaZornThornSources),
       sourcedFact("elemental-weakness", "None listed", ["gamefaqs-return-to-alexandria-71891"]),
@@ -8161,6 +8172,7 @@ const allEnemyRecords: EnemyRecord[] = [
     notes: [
       "GameFAQs' return walkthrough lists 2,985 HP, while Jegged and the 2004 GameFAQs Boss Guide list 2,984; both values are retained as disputed claims.",
       "GameFAQs' boss table presents Mythril Armor and Mythril Armlet as Thorn's steals; Jegged lists them in the battle's drop table instead. The one-time item objective follows the GameFAQs boss table, while the source disagreement remains explicit.",
+      "GameFAQs' PlayStation boss table explicitly lists Nothing in all four Thorn drop slots; newer-release drop behavior is not verified.",
       "The profile is based on PlayStation sources; release-specific parity has not been audited.",
     ],
   }, returnToAlexandriaChapterId, alexandriaZornThornPreparationSources, [alexandriaZornThornStealsMissableId], [alexandriaZornThornStealsCutoffId]),
