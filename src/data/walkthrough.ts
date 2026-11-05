@@ -4709,7 +4709,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "trail-kiera-desert-blue-magic",
             kind: "optional",
             text: "If Quina still needs Mighty Guard or Matra Magic, use Eat on Antlion [B] or Land Worm in the Kiera Desert sand encounters before entering the quiet sinkhole.",
-            detail: "The older GameFAQs terrain table lists one Antlion or one Land Worm as separate Sand formations; RPGClassics also lists the desert Antlion as a Mighty Guard teacher. The other sinkholes trigger an optional Antlion battle, but the route source does not establish how many times the fight can be triggered. The profile keeps this optional field opportunity separate from Cleyra's Level 16 Antlion boss.",
+            detail: "The older GameFAQs terrain table lists one Antlion or one Land Worm as separate Sand formations and reports Matra Magic as the Land Worm's Eat result in Kiera Desert; RPGClassics also lists the desert Antlion as a Mighty Guard teacher. The other sinkholes trigger an optional Antlion battle, but the route source does not establish how many times the fight can be triggered. The profile keeps this optional field opportunity separate from Cleyra's Level 16 Antlion boss.",
             objectiveIds: ["disc-3.desert-palace.blue-magic"],
           },
           {

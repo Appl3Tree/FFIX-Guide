@@ -4,6 +4,7 @@ export type BlueMagicTeacher = {
   enemyName: string;
   chapterId: string;
   objectiveIds: string[];
+  sourceIds: string[];
 };
 
 export type BlueMagicMastery = {
@@ -57,12 +58,24 @@ for (const enemy of enemyRecords) {
   for (const skill of enemy.blueMagic) {
     if (skill.command !== "Eat") continue;
     const teachers = teachersByAbility.get(skill.name) ?? [];
-    const existing = teachers.find((teacher) => teacher.enemyName === enemy.name && teacher.chapterId === enemy.chapterId);
-    if (existing) {
-      existing.objectiveIds = [...new Set([...existing.objectiveIds, ...skill.objectiveIds])];
-    } else {
-      teachers.push({ enemyName: enemy.name, chapterId: enemy.chapterId, objectiveIds: [...skill.objectiveIds] });
-      teachersByAbility.set(skill.name, teachers);
+    const locations = [
+      { chapterId: enemy.chapterId, objectiveIds: skill.objectiveIds, sourceIds: skill.sourceIds },
+      ...(skill.additionalTeacherLocations ?? []),
+    ];
+    for (const location of locations) {
+      const existing = teachers.find((teacher) => teacher.enemyName === enemy.name && teacher.chapterId === location.chapterId);
+      if (existing) {
+        existing.objectiveIds = [...new Set([...existing.objectiveIds, ...location.objectiveIds])];
+        existing.sourceIds = [...new Set([...existing.sourceIds, ...location.sourceIds])];
+      } else {
+        teachers.push({
+          enemyName: enemy.name,
+          chapterId: location.chapterId,
+          objectiveIds: [...location.objectiveIds],
+          sourceIds: [...new Set(location.sourceIds)],
+        });
+        teachersByAbility.set(skill.name, teachers);
+      }
     }
   }
 }

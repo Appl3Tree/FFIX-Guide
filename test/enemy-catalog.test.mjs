@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { enemyCatalogCoverage, enemyEncounters, enemyRecords } from "../src/data/enemies.ts";
 import { objectives } from "../src/data/guide.ts";
+import { blueMagicMastery } from "../src/data/blueMagicMastery.ts";
 import { sources } from "../src/data/sources.ts";
 import { walkthroughChapters } from "../src/data/walkthrough.ts";
 
@@ -274,6 +275,8 @@ test("Disc IV bestiary and Quina lessons share the Return to Gaia checklist", ()
 test("Kiera Desert separates the Disc III sand pool from the wrong-sinkhole Antlion battle", () => {
   const antlion = enemyRecords.find((entry) => entry.id === "enemy.antlion-kiera-desert");
   const landWorm = enemyRecords.find((entry) => entry.id === "enemy.land-worm");
+  const landWormMatra = landWorm?.blueMagic.find((entry) => entry.name === "Matra Magic");
+  const kieraMatraTeacher = blueMagicMastery.find((entry) => entry.abilityName === "Matra Magic")?.teachers.find((teacher) => teacher.enemyName === "Land Worm" && teacher.chapterId === "disc-3.picking-up-the-trail");
   const sandPool = enemyEncounters.find((entry) => entry.id === "encounter.picking-up-trail.kiera-desert-sand-pool");
   const wrongPit = enemyEncounters.find((entry) => entry.id === "encounter.picking-up-trail.antlion-wrong-sandpit");
   const objective = objectives.find((entry) => entry.id === "disc-3.desert-palace.blue-magic");
@@ -310,6 +313,9 @@ test("Kiera Desert separates the Disc III sand pool from the wrong-sinkhole Antl
   assert.ok(sandPool?.notes.some((note) => note.includes("Ogre") && note.includes("separate Desert Palace")));
   assert.ok(landWorm?.encounterIds.includes("encounter.picking-up-trail.kiera-desert-sand-pool"));
   assert.ok(landWorm?.encounterIds.includes("encounter.return-to-gaia.outer-continent-world-map"));
+  assert.ok(landWormMatra?.additionalTeacherLocations?.some((location) => location.chapterId === "disc-3.picking-up-the-trail" && location.objectiveIds.includes("disc-3.desert-palace.blue-magic") && location.sourceIds.includes("gamefaqs-monster-list-20490")));
+  assert.ok(kieraMatraTeacher?.objectiveIds.includes("disc-3.desert-palace.blue-magic"));
+  assert.ok(kieraMatraTeacher?.sourceIds.includes("gamefaqs-monster-list-20490"));
 
   assert.equal(wrongPit?.kind, "fixed");
   assert.deepEqual(wrongPit?.formation, [{ enemyId: "enemy.antlion-kiera-desert", quantity: 1 }]);

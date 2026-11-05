@@ -1189,8 +1189,17 @@ for (const entry of blueMagicMastery) {
     if (!areaIds.has(teacher.chapterId) || teacher.objectiveIds.some((objectiveId) => !objectiveIds.has(objectiveId))) {
       errors.push(`Quina Blue Magic ${entry.abilityName} teacher ${teacher.enemyName} must link to a guide chapter and valid route objectives.`);
     }
-    const teacherRecord = enemyRecords.find((enemy) => enemy.name === teacher.enemyName && enemy.chapterId === teacher.chapterId);
-    if (!teacherRecord?.blueMagic.some((skill) => skill.name === entry.abilityName && skill.command === "Eat")) {
+    if (teacher.sourceIds.length === 0 || teacher.sourceIds.some((sourceId) => !sourceIds.has(sourceId))) {
+      errors.push(`Quina Blue Magic ${entry.abilityName} teacher ${teacher.enemyName} must include registered location sources.`);
+    }
+    const teacherRecord = enemyRecords.find((enemy) => enemy.name === teacher.enemyName && enemy.blueMagic.some((skill) => skill.name === entry.abilityName && skill.command === "Eat" && (
+      enemy.chapterId === teacher.chapterId || skill.additionalTeacherLocations?.some((location) => location.chapterId === teacher.chapterId)
+    )));
+    const teacherSkill = teacherRecord?.blueMagic.find((skill) => skill.name === entry.abilityName && skill.command === "Eat");
+    const teacherLocationSourceIds = teacherRecord?.chapterId === teacher.chapterId
+      ? teacherSkill?.sourceIds ?? []
+      : teacherSkill?.additionalTeacherLocations?.find((location) => location.chapterId === teacher.chapterId)?.sourceIds ?? [];
+    if (!teacherRecord || !teacherSkill || teacher.sourceIds.some((sourceId) => !teacherLocationSourceIds.includes(sourceId))) {
       errors.push(`Quina Blue Magic ${entry.abilityName} teacher ${teacher.enemyName} must match an Eat record in the bestiary.`);
     }
   }
@@ -1709,6 +1718,15 @@ for (const enemy of enemyRecords) {
     for (const sourceId of skill.sourceIds) {
       if (!sourceIds.has(sourceId)) errors.push(`Enemy ${enemy.id} Blue Magic ${skill.name} references unknown source ${sourceId}.`);
       else if (!enemy.sourceIds.includes(sourceId)) errors.push(`Enemy ${enemy.id} omits ${sourceId} from its record source list.`);
+    }
+    for (const location of skill.additionalTeacherLocations ?? []) {
+      if (!areaIds.has(location.chapterId)) errors.push(`Enemy ${enemy.id} Blue Magic ${skill.name} has an unregistered additional teacher chapter ${location.chapterId}.`);
+      validateEnemyReferences(`Enemy ${enemy.id} Blue Magic ${skill.name} additional teacher`, location.objectiveIds, [], [], location.chapterId);
+      if (!location.sourceIds.length) errors.push(`Enemy ${enemy.id} Blue Magic ${skill.name} additional teacher has no source provenance.`);
+      for (const sourceId of location.sourceIds) {
+        if (!sourceIds.has(sourceId)) errors.push(`Enemy ${enemy.id} Blue Magic ${skill.name} additional teacher references unknown source ${sourceId}.`);
+        else if (!enemy.sourceIds.includes(sourceId)) errors.push(`Enemy ${enemy.id} omits additional teacher source ${sourceId} from its record source list.`);
+      }
     }
   }
   for (const strategy of enemy.strategies) {
@@ -9022,6 +9040,7 @@ const kieraDesertAntlion = enemyRecords.find((enemy) => enemy.id === "enemy.antl
 const kieraDesertSandPool = enemyEncounters.find((encounter) => encounter.id === "encounter.picking-up-trail.kiera-desert-sand-pool");
 const kieraDesertWrongPit = enemyEncounters.find((encounter) => encounter.id === "encounter.picking-up-trail.antlion-wrong-sandpit");
 const kieraBlueMagicObjective = objectives.find((objective) => objective.id === "disc-3.desert-palace.blue-magic");
+const kieraMatraMagicTeacher = blueMagicMastery.find((entry) => entry.abilityName === "Matra Magic")?.teachers.find((teacher) => teacher.enemyName === "Land Worm" && teacher.chapterId === "disc-3.picking-up-the-trail");
 const kieraBlueMagicStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.picking-up-the-trail")?.sections
   .flatMap((section) => section.steps).find((step) => step.id === "trail-kiera-desert-blue-magic");
 if (!enemyCatalogCoverage.chapterIds.includes("disc-3.picking-up-the-trail") ||
@@ -9036,7 +9055,8 @@ if (!enemyCatalogCoverage.chapterIds.includes("disc-3.picking-up-the-trail") ||
   !kieraDesertSandPool.sourceFormations?.some((formation) => formation.terrain === "Sand" && formation.members.length === 1 && formation.members[0].enemyId === "enemy.land-worm" && formation.members[0].quantity === 1) ||
   !kieraDesertAntlion.notes.some((note) => note.includes("256/256, 64/256, 16/256, and 1/256 steal slots") && note.includes("96/256 Sapphire") && note.includes("32/256 Phoenix Down") && note.includes("not live battle measurements")) ||
   !kieraDesertWrongPit || kieraDesertWrongPit.kind !== "fixed" || !kieraDesertWrongPit.notes.some((note) => note.includes("Sources do not establish how many wrong pits")) ||
-  !kieraBlueMagicObjective?.chapterIds.includes("disc-3.picking-up-the-trail") || !kieraBlueMagicStep?.objectiveIds?.includes("disc-3.desert-palace.blue-magic")) {
+  !kieraBlueMagicObjective?.chapterIds.includes("disc-3.picking-up-the-trail") || !kieraBlueMagicStep?.objectiveIds?.includes("disc-3.desert-palace.blue-magic") ||
+  !kieraMatraMagicTeacher?.objectiveIds.includes("disc-3.desert-palace.blue-magic") || !kieraMatraMagicTeacher.sourceIds.includes("gamefaqs-monster-list-20490")) {
   errors.push("Kiera Desert must distinguish its sourced sand formations from the optional wrong-sinkhole Antlion encounter and link Quina's local checklist.");
 }
 const kieraAntlionLootEncounterIds = ["encounter.picking-up-trail.kiera-desert-sand-pool", "encounter.picking-up-trail.antlion-wrong-sandpit"];

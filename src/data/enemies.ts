@@ -35,6 +35,11 @@ export type EnemyBlueMagic = {
   command: string;
   sourceIds: string[];
   objectiveIds: string[];
+  additionalTeacherLocations?: Array<{
+    chapterId: string;
+    objectiveIds: string[];
+    sourceIds: string[];
+  }>;
 };
 
 export type EnemyStrategy = {
@@ -4097,11 +4102,21 @@ const disc4WorldMapEnemyRecords: EnemyRecord[] = [
       enemyFact("attack", "Sandstorm and Demi", "Sandstorm damages the party; Demi reduces one target's maximum HP when it connects."),
       enemyFact("attack", "Maelstrom", "Can reduce one target to single-digit HP."),
     ],
-    blueMagic: [{ name: "Matra Magic", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [disc4WorldMapBlueMagicObjectiveId] }],
+    blueMagic: [{
+      name: "Matra Magic",
+      command: "Eat",
+      sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891", "gamefaqs-monster-list-20490"],
+      objectiveIds: [disc4WorldMapBlueMagicObjectiveId],
+      additionalTeacherLocations: [{
+        chapterId: pickingUpTheTrailChapterId,
+        objectiveIds: [desertPalaceBlueMagicObjectiveId],
+        sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891", "gamefaqs-monster-list-20490"],
+      }],
+    }],
     strategies: [{ title: "Watch for Maelstrom and learn Matra Magic", detail: "Heal a character reduced to single-digit HP by Maelstrom. Quina can learn Matra Magic with Eat; Water is absorbed, so do not use it as an attack element.", sourceIds: [enemyListSourceId] }],
     routeObjectiveIds: [disc4WorldMapBlueMagicObjectiveId],
-    notes: ["GameFAQs spells the name Land Worm; RPGClassics writes Landworm. The references agree on the core stats, loot, and Matra Magic. GameFAQs' terrain table and RPGClassics list Kiera Desert; the GameFAQs Enemy List separately places it in the Disc IV Outer Continent roster."],
-  }, "rpgclassics-kraken-bestiary"),
+    notes: ["GameFAQs spells the name Land Worm; RPGClassics writes Landworm. The references agree on the core stats, loot, and Matra Magic. GameFAQs' terrain table and RPGClassics list Kiera Desert; the GameFAQs Enemy List separately places it in the Disc IV Outer Continent roster. GameFAQs' Monster List reports Matra Magic as the Kiera Desert form's Eat result, so the Quina tracker links both its Disc III Kiera Desert and Disc IV teacher locations."],
+  }, "rpgclassics-kraken-bestiary", ["gamefaqs-monster-list-20490"]),
   disc4WorldMapEnemy({
     id: "enemy.vepal-green",
     name: "Vepal [Green]",

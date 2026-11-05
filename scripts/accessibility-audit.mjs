@@ -95,6 +95,30 @@ try {
       }
 
       if (route === "reference" && width === 320) {
+        const blueMagicIndex = page.locator(".blue-magic-index");
+        await blueMagicIndex.waitFor({ state: "visible" });
+        const matraSpell = blueMagicIndex.locator(".blue-magic-spell").filter({ hasText: "Matra Magic" });
+        const matraSpellCount = await matraSpell.count();
+        let kieraTeacher = { matraSpellCount, visible: false, sourceLinks: 0, hasPalCitation: false };
+        if (matraSpellCount === 1) {
+          await matraSpell.locator("summary").click();
+          const teacherRows = matraSpell.locator(".blue-magic-teacher");
+          const kieraRow = teacherRows.filter({ hasText: "Land Worm" }).filter({ hasText: "Picking Up the Trail" }).first();
+          const teacherText = await teacherRows.allTextContents();
+          const sourceLinks = await kieraRow.locator("a").count();
+          const hasPalCitation = await kieraRow.getByRole("link", { name: /Monster List/ }).count() > 0;
+          kieraTeacher = {
+            matraSpellCount,
+            visible: teacherText.some((text) => text.includes("Land Worm") && text.includes("Picking Up the Trail")),
+            sourceLinks,
+            hasPalCitation,
+          };
+          if (!kieraTeacher.visible || sourceLinks === 0 || !hasPalCitation) failureCount += 1;
+        } else {
+          failureCount += 1;
+        }
+        console.log(JSON.stringify({ route, width, kieraTeacher }));
+
         await page.locator(".item-reference-disclosure > summary").click();
         const itemSearch = page.getByRole("textbox", { name: "Search items, routes, sellers, locations, source advice, or sources" });
         await itemSearch.fill("Power Wrist");
