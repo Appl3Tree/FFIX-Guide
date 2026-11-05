@@ -829,6 +829,31 @@ for (const expected of expectedCardOpportunityHighlights) {
   }
 }
 for (const expected of [
+  { number: 21, name: "Carrion Worm", firstListed: "Win from Man at Alexandria/Main Street", count: 49 },
+  { number: 22, name: "Cerberus", firstListed: "Win from Male Red Mage at Alexandria/Pub", count: 49 },
+  { number: 23, name: "Antlion", firstListed: "Win from Noble Lady at Alexandria/Main Street", count: 42 },
+  { number: 24, name: "Cactuar", firstListed: "Reach 50 skips at Alexandria/Square or Steeple", count: 36 },
+  { number: 25, name: "Gimme Cat", firstListed: "Win from Marsha at Lindblum/Main Street", count: 31 },
+]) {
+  const card = tetraMasterCards.find((entry) => entry.number === expected.number);
+  if (card?.name !== expected.name || card.firstListedOpportunity.summary !== expected.firstListed ||
+    card.additionalOpportunities?.length !== expected.count ||
+    card.additionalOpportunities.some((opportunity) => opportunity.sourceId !== "gamefaqs-card-locations-24067")) {
+    errors.push(`Tetra Master card ${expected.number} (${expected.name}) must retain its first-listed entry and complete ${expected.count}-entry source crosswalk.`);
+  }
+}
+const carrionWormCard = tetraMasterCards.find((card) => card.number === 21);
+const cerberusCard = tetraMasterCards.find((card) => card.number === 22);
+const antlionCard = tetraMasterCards.find((card) => card.number === 23);
+const cactuarCard = tetraMasterCards.find((card) => card.number === 24);
+if ((carrionWormCard?.additionalOpportunities ?? []).filter((opportunity) => opportunity.summary === "Win from Red Mage at Alexandria/Inn").length !== 2 ||
+  (cerberusCard?.additionalOpportunities ?? []).filter((opportunity) => opportunity.summary === "Win from Red Mage at Alexandria/Inn").length !== 2 ||
+  (antlionCard?.additionalOpportunities ?? []).filter((opportunity) => opportunity.summary === "Win from Worker at Summit Station/Rest Stop").length !== 2 ||
+  (cerberusCard?.additionalOpportunities ?? []).filter((opportunity) => opportunity.summary === "Listed by the FAQ at Tot's Treno residence (tagged '[no cards]')").length !== 1 ||
+  (cactuarCard?.additionalOpportunities ?? []).filter((opportunity) => opportunity.summary === "Listed by the FAQ at Tot's Treno residence (tagged '[no cards]')").length !== 1) {
+  errors.push("The card 21–25 crosswalk must preserve repeated FAQ entries and the Cerberus/Cactuar [no cards] notes.");
+}
+for (const expected of [
   { number: 26, name: "Ragtimer", firstListed: "Win from Wimpy Guy at Lindblum/Shopping Area", count: 30 },
   { number: 27, name: "Hedgehog Pie", firstListed: "Win from Marian at Lindblum/T.D Station", count: 30 },
   { number: 28, name: "Ralvuimahgo", firstListed: "Win from Worker at Summit Station/Rest Stop", count: 31 },

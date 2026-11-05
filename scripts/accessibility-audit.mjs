@@ -387,6 +387,26 @@ try {
           failureCount += 1;
         }
         console.log(JSON.stringify({ route, width, ochuRoutes }));
+
+        await cardSearch.fill("Cactuar");
+        const cactuarRows = await cardRows.count();
+        let cactuarRoutes = { cactuarRows, routeCount: 0, hasNoCardsNote: false, hasSourceDrop: false, document: 0, viewport: 0 };
+        if (cactuarRows === 1) {
+          const routeTexts = await cardRows.first().locator(".tetra-master-card-route").allTextContents();
+          const allRoutes = routeTexts.join(" ");
+          const cactuarLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
+          cactuarRoutes = {
+            cactuarRows,
+            routeCount: routeTexts.length,
+            hasNoCardsNote: /\[no cards\]/i.test(allRoutes),
+            hasSourceDrop: /32\/256.*Cactuar.*Disc 2-4/i.test(allRoutes),
+            ...cactuarLayout,
+          };
+          if (cactuarRoutes.routeCount !== 37 || !cactuarRoutes.hasNoCardsNote || !cactuarRoutes.hasSourceDrop || cactuarLayout.document > cactuarLayout.viewport) failureCount += 1;
+        } else {
+          failureCount += 1;
+        }
+        console.log(JSON.stringify({ route, width, cactuarRoutes }));
       }
 
       if (route === "walkthrough" && width === 1440) {
