@@ -2991,8 +2991,11 @@ test("Disc II Lindblum and Dragon's Gate shop paths link to the departure stock 
   const chapter = walkthroughChapters.find((entry) => entry.areaId === "disc-2.return-to-lindblum");
   const shopStep = chapter?.sections.flatMap((section) => section.steps).find((step) => step.id === "return-lindblum-shop-preparation");
   const gateStep = chapter?.sections.flatMap((section) => section.steps).find((step) => step.id === "return-lindblum-moonte-bandana");
+  const departureSection = chapter?.sections.find((section) => section.steps.some((step) => step.id === "return-lindblum-moonte-bandana"));
   const shopsSource = sources.find((source) => source.id === "gamefaqs-shops-71891");
   const routeSource = sources.find((source) => source.id === "gamefaqs-return-to-lindblum-71891");
+  const strategyWikiSource = sources.find((source) => source.id === "strategywiki-lindblum");
+  const remedyPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.dragon-gate-remedy-shop-candidate");
 
   assert.equal(stockObjective?.category, "collection");
   assert.ok(stockObjective?.chapterIds?.includes("disc-2.return-to-lindblum"));
@@ -3005,6 +3008,14 @@ test("Disc II Lindblum and Dragon's Gate shop paths link to the departure stock 
   assert.match(gateStep?.detail ?? "", /separate free pickup from the Dragon's Gate Merchant's 500-Gil Bandana listing/);
   assert.match(shopsSource?.notes ?? "", /Disc II/);
   assert.match(routeSource?.notes ?? "", /Dragon's Gate/);
+  assert.match(strategyWikiSource?.notes ?? "", /After the Hunt Dragon's Gate Merchant table lists seven supplies/);
+  assert.match(strategyWikiSource?.notes ?? "", /does not resolve post-attack Disc II stock/);
+  assert.ok(stockObjective?.sourceIds.includes("strategywiki-lindblum"));
+  assert.ok(departureSection?.sourceIds.includes("strategywiki-lindblum"));
+  assert.equal(remedyPath?.availability, "window-unverified");
+  assert.ok(remedyPath?.sourceIds.includes("strategywiki-lindblum"));
+  assert.match(remedyPath?.conditions ?? "", /earlier table does not resolve post-attack Disc II stock/);
+  assert.match(gateStep?.detail ?? "", /StrategyWiki's search-indexed After the Hunt table also omits Remedy/);
 
   for (const [pathId, itemId, price, shopName] of expected) {
     const path = itemAcquisitionPaths.find((entry) => entry.id === pathId);

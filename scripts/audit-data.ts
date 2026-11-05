@@ -4694,6 +4694,7 @@ const xiamutDragonGateStep = walkthroughChapters.find((chapter) => chapter.areaI
   .flatMap((section) => section.steps).find((step) => step.id === "return-lindblum-moonte-bandana");
 const xiamutDragonGateStockObjective = objectivesById.get("disc-2.return-to-lindblum.optional-shop-stock");
 const xiamutDragonGateSource = sources.find((source) => source.id === "gamefaqs-synthesis-xiamut-38565");
+const strategyWikiLindblumSource = sources.find((source) => source.id === "strategywiki-lindblum");
 const xiamutDragonGatePathByItem = new Map(xiamutDragonGatePaths.map((path) => [path.itemId, path]));
 const xiamutDragonGateStardust = xiamutDragonGatePathByItem.get("game-item.stardust-rod");
 const xiamutDragonGateMagesHat = xiamutDragonGatePathByItem.get("game-item.mages-hat");
@@ -4713,10 +4714,16 @@ if (
   !xiamutDragonGateMagesHat?.conditions.includes("Xiamut's older PlayStation Dragon Gate table also lists Mage's Hat for 600 Gil") ||
   !xiamutDragonGateRemedyPath || xiamutDragonGateRemedyPath.availability !== "window-unverified" ||
   !xiamutDragonGateRemedyPath.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
+  !xiamutDragonGateRemedyPath.sourceIds.includes("strategywiki-lindblum") ||
   !xiamutDragonGateRemedyPath.conditions.includes("Xiamut's Dragon Gate table also omits Remedy") ||
+  !xiamutDragonGateRemedyPath.conditions.includes("StrategyWiki's search-indexed After the Hunt Dragon's Gate table") ||
+  !xiamutDragonGateRemedyPath.conditions.includes("earlier table does not resolve post-attack Disc II stock") ||
+  !xiamutDragonGateStockObjective?.sourceIds.includes("strategywiki-lindblum") ||
+  !strategyWikiLindblumSource?.notes.includes("Direct page retrieval returned 403") ||
   !xiamutDragonGateStep?.detail?.includes("Xiamut's older PlayStation Dragon Gate table") ||
   !xiamutDragonGateStep.detail.includes("Xiamut lists the same 21 products as the GameFAQs Shops gate table") ||
   !xiamutDragonGateStep.detail.includes("GameFAQs Shops' and Xiamut's 21-product gate tables") ||
+  !xiamutDragonGateStep.detail.includes("StrategyWiki's search-indexed After the Hunt table also omits Remedy") ||
   !xiamutDragonGateStockObjective?.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
   !xiamutDragonGateSource?.notes.includes("Its Dragon Gate table lists the same 21 product types as GameFAQs Shops") ||
   !xiamutDragonGateSource.notes.includes("Stardust Rod for 760 Gil") || !xiamutDragonGateSource.notes.includes("omits Remedy")
@@ -13433,10 +13440,11 @@ if (
   returnLindblumRemedyPath.shopName !== "Dragon's Gate Merchant (Disc II; Remedy table conflict)" ||
   returnLindblumRemedyPath.cost?.amount !== 300 ||
   !returnLindblumRemedyPath.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.optional-shop-stock") ||
-  !["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "rpgclassics-shops", "ffwiki-shops", "ffwiki-remedy-ix", "gamefaqs-walkthrough-9801"].every((sourceId) => returnLindblumRemedyPath.sourceIds.includes(sourceId)) ||
+  !["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "rpgclassics-shops", "ffwiki-shops", "ffwiki-remedy-ix", "gamefaqs-walkthrough-9801", "strategywiki-lindblum"].every((sourceId) => returnLindblumRemedyPath.sourceIds.includes(sourceId)) ||
   !returnLindblumRemedyPath.sourceIds.every((sourceId) => returnLindblumShopObjective?.sourceIds.includes(sourceId)) ||
   !returnLindblumGateShopStep?.text.includes("optional Remedy at 300 Gil") ||
   !returnLindblumGateShopStep.detail?.includes("GameFAQs Shops' and Xiamut's 21-product gate tables, and older _ATadeo_'s post-attack gate list, omit Remedy") ||
+  !returnLindblumGateShopStep.detail?.includes("StrategyWiki's search-indexed After the Hunt table also omits Remedy") ||
   !returnLindblumGateShopStep.detail?.includes("The Remedy path stays `window-unverified`")
 ) {
   errors.push("The Disc II Dragon's Gate Remedy path must retain its 300-Gil source conflict, displayed-stock caveat, evidence links, objective linkage, and window-unverified status.");

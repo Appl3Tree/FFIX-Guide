@@ -4437,7 +4437,7 @@ export const gameItems: GameItem[] = ([
   { id: "game-item.potion", name: "Potion", category: "consumable", sourceIds: [...earlyChocographTreasureSources, ...burmeciaSources, ...daliFirstVisitPickupSources, ...southGateDisc1Sources, ...evilForestPickupSources, "gamefaqs-enemy-list-71891", ...ipsensMogshopReentrySources, "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "cavesofnarshe-ff9-disc-2-map", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.antidote", name: "Antidote", category: "consumable", sourceIds: [...daliFirstVisitPickupSources, ...evilForestPickupSources, ...ipsensMogshopReentrySources, "gamefaqs-items-71891", "gamefaqs-enemy-list-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "cavesofnarshe-ff9-disc-2-map", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.soft", name: "Soft", category: "consumable", sourceIds: [...burmeciaSources, "gamefaqs-enemy-list-71891", ...ipsensMogshopReentrySources, "jegged-stiltzkin", "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "cavesofnarshe-ff9-disc-2-map", "gamefaqs-synthesis-xiamut-38565", "megane-kangaroo-disc4-burmecia-recovery", "ffwiki-translations", "game8-gold-needle"], verification: "partial" },
-  { id: "game-item.remedy", name: "Remedy", category: "consumable", sourceIds: [...new Set([...fossilRooSources, ...oeilvertSources, ...iifaTreeSources, ...ipsensMogshopReentrySources, "gamefaqs-enemy-list-71891", "gamefaqs-ice-cavern-71891", "jegged-ice-cavern", "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "ffwiki-shops", "gamefaqs-moogle-faq-23306", "ffuniverse-ff9-guide", "ffwiki-remedy-ix", "gamefaqs-walkthrough-9801", "gamefaqs-the-aftermath-71891", "jegged-the-aftermath", "gamerguides-the-aftermath", "flactem-disc-3-lindblum"]), "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
+  { id: "game-item.remedy", name: "Remedy", category: "consumable", sourceIds: [...new Set([...fossilRooSources, ...oeilvertSources, ...iifaTreeSources, ...ipsensMogshopReentrySources, "gamefaqs-enemy-list-71891", "gamefaqs-ice-cavern-71891", "jegged-ice-cavern", "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "ffwiki-shops", "gamefaqs-moogle-faq-23306", "ffuniverse-ff9-guide", "ffwiki-remedy-ix", "gamefaqs-walkthrough-9801", "gamefaqs-the-aftermath-71891", "jegged-the-aftermath", "gamerguides-the-aftermath", "flactem-disc-3-lindblum", "strategywiki-lindblum"]), "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.elixir", name: "Elixir", category: "consumable", sourceIds: [...earlyChocographTreasureSources, "jegged-gizamaluke", ...fossilRooSources, ...oeilvertSources, ...mountGulugSources, ...tantarianSources, ...southGateDisc3Sources, ...iifaTreeSources, "gamefaqs-journey-to-burmecia-71891", "gamefaqs-grotto-south-gate-79143", "rpgclassics-gizamaluke", "gamefaqs-memoria-71891", "jegged-memoria-nova-dragon", "jegged-crystal-world", "gamefaqs-monster-list-20490", "rpgclassics-kraken-bestiary", "gamefaqs-master-synthesist-71891", "gamefaqs-the-final-battle-71891", "gamefaqs-final-battle-79143", "jegged-kuja-necron-final-showdown", "opatil-steal-list", "gamefaqs-ipsens-castle-71891", "rpgclassics-bestiary-t-z", "gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium", "gamefaqs-aerial-exploration-71891", "jegged-lindblum-hilda-garde", "gamefaqs-the-aftermath-71891", "jegged-the-aftermath", "gamerguides-the-aftermath", "flactem-disc-3-lindblum", "gamefaqs-frog-catching-71891", "elitegrindlab-qus-marsh", "rpgclassics-bestiary-n-s"], verification: "partial" },
   { id: "game-item.emerald", name: "Emerald", category: "consumable", sourceIds: [...new Set([...oeilvertSources, "gamefaqs-items-71891", "gamefaqs-cleyra-71891", "jegged-cleyra", "gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters"])], verification: "partial" },
   { id: "game-item.moonstone", name: "Moonstone", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-chocobo-hot-cold-ysf-9771", "gamefaqs-alexandria-71891", "gamefaqs-story-minigames-71891", "gamefaqs-conde-petie-colored-stones-71891", "gamefaqs-mountain-path-return-29957", "gamefaqs-forgotten-continent-71891", "gamefaqs-friendly-creatures-71891", "gamefaqs-stiltzkin-shopping-71891", "gamefaqs-return-to-gaia-71891", "gamefaqs-achievements-71891", "gamerguides-over-the-moon-achievement", "playstationtrophies-over-the-moon", "xboxachievements-FFIX-list", "cavesofnarshe-moonstone"], verification: "partial" },
@@ -20767,6 +20767,9 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
       : path.itemId === "game-item.remedy"
         ? "Xiamut's Dragon Gate table also omits Remedy; this is another table omission, not proof of absent live stock."
         : undefined;
+  const dragonGateRemedyScopeNote = isDiscIIDragonGatePath && path.itemId === "game-item.remedy"
+    ? " StrategyWiki's search-indexed After the Hunt Dragon's Gate table lists seven supplies but omits Remedy; its route places that table on Disc I before Gizamaluke's Grotto, so the earlier table does not resolve post-attack Disc II stock."
+    : "";
 
   const condePetiePriceNote = !isCondePetieShopPath
     ? ""
@@ -20796,8 +20799,8 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
 
   return {
     ...path,
-    ...(xiamutNote || condePetiePriceNote || condePetieInventoryNote || condePetieWindowNote || game8SummitStationNote || ffmasterDisc4BlackCatNote
-      ? { conditions: `${path.conditions ?? ""}${xiamutNote ? ` ${xiamutNote}` : ""}${condePetiePriceNote}${condePetieInventoryNote}${condePetieWindowNote}${game8SummitStationNote}${ffmasterDisc4BlackCatNote}`.trim() }
+    ...(xiamutNote || dragonGateRemedyScopeNote || condePetiePriceNote || condePetieInventoryNote || condePetieWindowNote || game8SummitStationNote || ffmasterDisc4BlackCatNote
+      ? { conditions: `${path.conditions ?? ""}${xiamutNote ? ` ${xiamutNote}` : ""}${dragonGateRemedyScopeNote}${condePetiePriceNote}${condePetieInventoryNote}${condePetieWindowNote}${game8SummitStationNote}${ffmasterDisc4BlackCatNote}`.trim() }
       : {}),
     ...(isCondePetieShopPath
       ? { walkthroughObjectiveIds: [...new Set([...(path.walkthroughObjectiveIds ?? []), "disc-2.outer-continent.conde-petie-shop-stock"])] }
@@ -20805,6 +20808,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     sourceIds: [...new Set([
       ...path.sourceIds,
       ...(isDiscIIDragonGatePath || isCondePetieShopPath ? ["gamefaqs-synthesis-xiamut-38565"] : []),
+      ...(isDiscIIDragonGatePath && path.itemId === "game-item.remedy" ? ["strategywiki-lindblum"] : []),
       ...(isCondePetieShopPath ? ["cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-shops-71891", "gamefaqs-items-71891", "cour89-conde-petie-shops", "opatil-conde-petie-map"] : []),
       ...(isSummitStationShopPath || isSouthGateEquipmentCandidate ? ["game8-south-gate-summit-shop"] : []),
       ...(isCondePetieWeaponShopPath && drsliceCondePetieWeaponItemIds.has(path.itemId) ? ["drslice-conde-petie-weapons"] : []),

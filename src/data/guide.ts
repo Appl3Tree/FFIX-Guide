@@ -2998,6 +2998,14 @@ export const sources = [
     notes: "Independent cross-check for the station sequence, Phoenix Down, train, and second Black Waltz 3 encounter; enemy HP is reported as a rounded 1,300 rather than the 1,292 shown by other guides. Search-indexed text lists a 20-product Rest Stop Shop table with prices, including Silver Gloves (720 Gil) and Iron Helm (450 Gil). Its complete item/price set exactly matches Caves of Narshe's generic Disc III South Gate equipment table, suggesting a possible misattribution; DrSlice's directly readable Summit Station Shop page lists the same products and prices and labels the location Summit Station (Disk 2), supporting that this set is a Disc II Summit list. The Summit page's direct retrieval returned 403, and neither table establishes whether any separate Disc III counter sells these items or whether the matching tables share a source.",
   },
   {
+    id: "strategywiki-lindblum",
+    title: "Lindblum",
+    publisher: "StrategyWiki",
+    url: "https://strategywiki.org/wiki/Final_Fantasy_IX/Lindblum",
+    accessed: "2026-11-04",
+    notes: "Search-indexed text for the After the Hunt Dragon's Gate Merchant table lists seven supplies—Potion, Phoenix Down, Echo Screen, Soft, Antidote, Eye Drops, and Tent—and omits Remedy. The page's route places this table after the Disc I Festival of the Hunt and before leaving for Gizamaluke's Grotto, so it is earlier Disc I table evidence and does not resolve post-attack Disc II stock. Direct page retrieval returned 403; this is indexed-table comparison, not live-menu or build verification.",
+  },
+  {
     id: "drslice-summit-station-shop",
     title: "Summit Station Shop",
     publisher: "DrSlice",
@@ -6330,7 +6338,7 @@ const objectiveRecords: GameObjective[] = [
     id: "disc-2.return-to-lindblum.optional-shop-stock",
     title: "Review Disc II Lindblum and Dragon's Gate shop stock",
     category: "collection",
-    sourceIds: ["gamefaqs-return-to-lindblum-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "ffwiki-shops", "ffwiki-remedy-ix", "gamefaqs-walkthrough-9801", "gamefaqs-synthesis-xiamut-38565", "kamigame-gold-choker", "jinsoku-accessory-list"],
+    sourceIds: ["gamefaqs-return-to-lindblum-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "ffwiki-shops", "ffwiki-remedy-ix", "gamefaqs-walkthrough-9801", "gamefaqs-synthesis-xiamut-38565", "strategywiki-lindblum", "kamigame-gold-choker", "jinsoku-accessory-list"],
     chapterIds: ["disc-2.return-to-lindblum"],
     profileIds: ["comprehensive", "perfect", "custom"],
     verification: "partial",
