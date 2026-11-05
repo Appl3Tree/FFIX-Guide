@@ -737,6 +737,8 @@ if (
   trenoFirstSixCutoff?.certainty !== "conservative" ||
   !trenoFirstSixCutoff.title.includes("first-six") ||
   !trenoFirstSixCutoff.trigger.includes("Unexpected Visitor") ||
+  !trenoFirstSixCutoff.trigger.includes("source-reported context-dependent route behavior") ||
+  !trenoFirstSixCutoff.trigger.includes("prompt color and release-specific behavior as unverified") ||
   !trenoFirstSixCutoff.trigger.includes("underlying guide is not identified") ||
   trenoFirstSixCutoff.missableIds.length !== 1 ||
   trenoFirstSixCutoff.missableIds[0] !== trenoAteWarning?.id ||
@@ -753,7 +755,9 @@ if (
   !trenoAteWarning.action.includes("Treno Tradition, Pursuit, Confusion, Ambition, Meeting Place, and Unexpected Visitor") ||
   !trenoAteWarning.action.includes("Crime and Punishment") ||
   !trenoAteWarning.note?.includes("GameFAQs 71891 exempts Unexpected Visitor and Crime and Punishment") ||
-  !trenoAteWarning.note.includes("GameFAQs 79143 and FFExtreme report an early forced northward prompt") ||
+  !trenoAteWarning.note.includes("GameFAQs 79143 and FFExtreme describe an early selectable opportunity followed by forced playback") ||
+  !trenoAteWarning.note.includes("source-reported context-dependent mode") ||
+  trenoAteWarning.note.includes("keep the earlier prompt mode unverified") ||
   !trenoAteWarning.note.includes("Trophies Hunter checklist repeats it") ||
   !trenoAteWarning.note.includes("neither the mirror nor other inspected routes confirms that fallback") ||
   !trenoAteWarning.note.includes("underlying guide is not identified") ||
@@ -763,8 +767,8 @@ if (
   !trenoAteWarning.sourceIds.includes("steam-treno-ate-discussion") ||
   !trenoAteWarning.sourceIds.includes("steam-community-ate-guide") ||
   !trenoAteWarning.sourceIds.includes("rpgclassics-treno") ||
-  !trenoFirstSixStep?.detail.includes("GameFAQs 79143, FFExtreme, and a Steam discussion report that Unexpected Visitor is forced/automatic") ||
-  !trenoFirstSixStep.detail.includes("Jegged calls it optional") ||
+  !trenoFirstSixStep?.detail.includes("GameFAQs 79143 distinguishes an early selectable viewing opportunity from a forced fallback") ||
+  !trenoFirstSixStep.detail.includes("Jegged calls the scene optional") ||
   !trenoFirstSixStep.detail.includes("no accessed route verifies that fallback") ||
   !trenoFirstSixStep.detail.includes("unnamed guide's additional tower-return fallback") ||
   trenoCrimeStep?.kind !== "cutoff" ||
@@ -773,7 +777,7 @@ if (
   !trenoCrimeStep.detail.includes("RPGClassics calls it a hidden ATE") ||
   !trenoCrimeStep.detail.includes("Exact playback mode and release parity remain unverified")
 ) {
-  errors.push("Treno's first-six route, conflicting Unexpected Visitor playback reports, unverified tower-return fallback, and Crime and Punishment mode uncertainty must remain explicit.");
+  errors.push("Treno's first-six route, source-reported context-dependent Unexpected Visitor mode, unverified tower-return fallback, and Crime and Punishment mode uncertainty must remain explicit.");
 }
 
 const aftermathSomethingWashedAshore = activeTimeEvents.find((event) => event.objectiveId === "ate.lindblum-something-washed-ashore");
@@ -963,9 +967,9 @@ for (const encounter of enemyEncounters) {
 }
 
 if (activeTimeEvents.length !== 83) errors.push(`ATE index has ${activeTimeEvents.length} events; expected 83.`);
-const validAteTriggerModes = new Set(["automatic", "player-selected", "unverified"]);
+const validAteTriggerModes = new Set(["automatic", "player-selected", "context-dependent", "unverified"]);
 if (activeTimeEvents.some((event) => !validAteTriggerModes.has(event.triggerMode))) {
-  errors.push("Every ATE must have a recognized automatic, player-selected, or unverified trigger mode.");
+  errors.push("Every ATE must have a recognized automatic, player-selected, context-dependent, or unverified trigger mode.");
 }
 if (movieCriticEligibleEvents.length !== 80) errors.push(`Movie Critic candidate list has ${movieCriticEligibleEvents.length} eligible ATE choices; expected 80.`);
 if (activeTimeEvents.filter((event) => !event.countsTowardMovieCritic).length !== 3) errors.push("The three Mogster tutorials must remain outside Movie Critic progress.");
@@ -1078,15 +1082,24 @@ if (activeTimeEvents.filter((event) => event.triggerMode === "player-selected").
 const trenoUnexpectedVisitorEvent = activeTimeEvents.find((event) => event.objectiveId === "ate.treno-unexpected-visitor");
 const trenoCrimeAndPunishmentEvent = activeTimeEvents.find((event) => event.objectiveId === "ate.treno-crime-and-punishment");
 if (
-  trenoUnexpectedVisitorEvent?.triggerMode !== "unverified" ||
+  trenoUnexpectedVisitorEvent?.triggerMode !== "context-dependent" ||
+  !trenoUnexpectedVisitorEvent.sourceIds.includes("gamefaqs-treno-79143") ||
+  !trenoUnexpectedVisitorEvent.sourceIds.includes("ffextreme-treno") ||
   !trenoUnexpectedVisitorEvent.sourceIds.includes("steam-treno-ate-discussion") ||
-  !trenoUnexpectedVisitorEvent.note?.includes("keep triggerMode unverified pending direct prompt-color/playback confirmation") ||
+  !trenoUnexpectedVisitorEvent.note?.includes("Mark the mode context-dependent") ||
+  !trenoUnexpectedVisitorEvent.trigger.includes("select Unexpected Visitor at the early prompt") ||
   trenoCrimeAndPunishmentEvent?.triggerMode !== "unverified" ||
   !trenoCrimeAndPunishmentEvent.sourceIds.includes("rpgclassics-treno") ||
   !trenoCrimeAndPunishmentEvent.sourceIds.includes("steam-community-ate-guide") ||
   !trenoCrimeAndPunishmentEvent.note?.includes("blue/selectable prompt or gray/automatic playback")
 ) {
-  errors.push("Unexpected Visitor and Crime and Punishment must retain their source-linked, unresolved Treno prompt modes until direct playback behavior is confirmed.");
+  errors.push("Unexpected Visitor must retain its source-backed context-dependent mode, while Crime and Punishment stays unverified pending direct Treno prompt/playback confirmation.");
+}
+if (
+  activeTimeEvents.filter((event) => event.triggerMode === "context-dependent").length !== 1 ||
+  activeTimeEvents.filter((event) => event.triggerMode === "unverified").length !== 1
+) {
+  errors.push("Unexpected Visitor is the sole source-reported context-dependent event, and Crime and Punishment is the sole remaining unverified ATE mode.");
 }
 const daliDaggerTriesHarderEvent = activeTimeEvents.find((event) => event.objectiveId === "ate.dali-dagger-tries-harder");
 const daliAteWarning = missables.find((missable) => missable.id === "missable.disc-1.village-of-dali.ates");

@@ -73,6 +73,7 @@ test("each supported Movie Critic catalog has an ordered 79-view single-save rou
   );
 
   const trenoUnexpectedVisitor = eventByObjective.get("ate.treno-unexpected-visitor");
+  const trenoCrimeAndPunishment = eventByObjective.get("ate.treno-crime-and-punishment");
   const trenoAteWarning = missables.find((entry) => entry.id === "missable.disc-2.treno.ates");
   const trenoChapter = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.treno");
   const trenoAteRoute = trenoChapter?.sections.find((section) => section.id === "treno-ate-route");
@@ -80,14 +81,23 @@ test("each supported Movie Critic catalog has an ordered 79-view single-save rou
   const trenoCrimeStep = trenoChapter?.sections.flatMap((section) => section.steps)
     .find((step) => step.id === "treno-crime-and-punishment-ate");
   const ffExtremeTrenoSource = sources.find((source) => source.id === "ffextreme-treno");
+  const gameFaqTreno79143Source = sources.find((source) => source.id === "gamefaqs-treno-79143");
   const eliteGrindTrenoSource = sources.find((source) => source.id === "elitegrindlab-treno");
+  assert.equal(trenoUnexpectedVisitor?.triggerMode, "context-dependent");
   assert.ok(trenoUnexpectedVisitor?.sourceIds.includes("ffextreme-treno"));
+  assert.ok(trenoUnexpectedVisitor?.sourceIds.includes("gamefaqs-treno-79143"));
+  assert.ok(trenoUnexpectedVisitor?.note?.includes("Mark the mode context-dependent"));
   assert.ok(ffExtremeTrenoSource?.notes.includes("forced if still unseen before continuing north"));
+  assert.ok(gameFaqTreno79143Source?.notes.includes("early optional viewing opportunity from a forced fallback"));
   assert.ok(trenoUnexpectedVisitor?.note?.includes("indirect fallback report"));
   assert.ok(eliteGrindTrenoSource?.notes.includes("does not identify that guide"));
   assert.ok(trenoAteWarning?.sourceIds.includes("ffextreme-treno"));
   assert.ok(trenoAteWarning?.recovery.includes("not verified rescue guarantees"));
-  assert.ok(trenoFirstSixStep?.detail.includes("GameFAQs 79143, FFExtreme, and a Steam discussion report that Unexpected Visitor is forced/automatic"));
+  assert.ok(trenoAteWarning?.note?.includes("source-reported context-dependent mode"));
+  assert.ok(!trenoAteWarning?.note?.includes("keep the earlier prompt mode unverified"));
+  assert.ok(trenoFirstSixStep?.detail.includes("GameFAQs 79143 distinguishes an early selectable viewing opportunity from a forced fallback"));
+  assert.equal(trenoCrimeAndPunishment?.triggerMode, "unverified");
+  assert.ok(trenoCrimeAndPunishment?.note?.includes("blue/selectable prompt or gray/automatic playback"));
   assert.ok(trenoCrimeStep?.text.includes("If you have already descended"));
   assert.ok(trenoCrimeStep?.detail.includes("before proceeding through the dungeon"));
 
