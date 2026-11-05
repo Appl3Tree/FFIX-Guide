@@ -83,11 +83,11 @@ test("each supported Movie Critic catalog has an ordered 79-view single-save rou
   const eliteGrindTrenoSource = sources.find((source) => source.id === "elitegrindlab-treno");
   assert.ok(trenoUnexpectedVisitor?.sourceIds.includes("ffextreme-treno"));
   assert.ok(ffExtremeTrenoSource?.notes.includes("forced if still unseen before continuing north"));
-  assert.ok(trenoUnexpectedVisitor?.note?.includes("indirect, unverified fallback report"));
+  assert.ok(trenoUnexpectedVisitor?.note?.includes("indirect fallback report"));
   assert.ok(eliteGrindTrenoSource?.notes.includes("does not identify that guide"));
   assert.ok(trenoAteWarning?.sourceIds.includes("ffextreme-treno"));
   assert.ok(trenoAteWarning?.recovery.includes("not verified rescue guarantees"));
-  assert.ok(trenoFirstSixStep?.detail.includes("GameFAQs 79143 and FFExtreme say Unexpected Visitor is forced"));
+  assert.ok(trenoFirstSixStep?.detail.includes("GameFAQs 79143, FFExtreme, and a Steam discussion report that Unexpected Visitor is forced/automatic"));
   assert.ok(trenoCrimeStep?.text.includes("If you have already descended"));
   assert.ok(trenoCrimeStep?.detail.includes("before proceeding through the dungeon"));
 

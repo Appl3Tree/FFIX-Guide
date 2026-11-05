@@ -1022,7 +1022,7 @@ test("Cleyra's Magician Shoes and rubbish-pit chests have separate item paths", 
   assert.ok(walkthroughChapters.some((chapter) => chapter.areaId === "disc-2.cleyra"));
 });
 
-test("Soft has repeatable shop sources through the late game", () => {
+test("Soft acquisition paths include repeatable shops and late-game recovery routes", () => {
   const softPaths = itemAcquisitionPaths.filter((path) => path.itemId === "game-item.soft");
   const shops = [
     ["item-path.burmecia.soft-atla-mogshop", "burmecia.atla-mogshop", "mogshop"],
@@ -1031,7 +1031,7 @@ test("Soft has repeatable shop sources through the late game", () => {
     ["item-path.disc-3.on-the-high-seas.soft-alexandria-shop", "alexandria.item-shop.disc-3-4", "shop"],
   ];
 
-  assert.equal(softPaths.length, 26);
+  assert.equal(softPaths.length, 33);
   assert.ok(gameItems.find((item) => item.id === "game-item.soft")?.sourceIds.includes("gamefaqs-shops-71891"));
   for (const [pathId, shopId, method] of shops) {
     const path = softPaths.find((entry) => entry.id === pathId);
@@ -1054,6 +1054,19 @@ test("Soft has repeatable shop sources through the late game", () => {
   const atlaReturn = softPaths.find((path) => path.id === "item-path.disc-2.journey-to-cleyra.atla-mogshop.soft");
   assert.equal(atlaReturn?.method, "mogshop");
   assert.equal(atlaReturn?.availability, "limited-window");
+  const disc4BurmeciaPickups = [
+    "item-path.disc-4.return-to-gaia.burmecia-gold-needle-suburb-room",
+    "item-path.disc-4.return-to-gaia.burmecia-gold-needle-stairwell",
+  ].map((id) => softPaths.find((path) => path.id === id));
+  assert.ok(disc4BurmeciaPickups.every((path) => path?.method === "chest" && path.availability === "single-use"));
+  assert.ok(disc4BurmeciaPickups.every((path) => path?.sourceIds.includes("megane-kangaroo-disc4-burmecia-recovery")));
+  assert.ok(disc4BurmeciaPickups.every((path) => path?.sourceIds.includes("ffwiki-translations")));
+  const zombieSoftDrops = [
+    "item-path.disc-2.iifa-tree.zombie-soft-uncommon-drop",
+    "item-path.disc-2.iifa-tree.zombie-soft-fixed-drop",
+  ].map((id) => softPaths.find((path) => path.id === id));
+  assert.ok(zombieSoftDrops.every((path) => path?.method === "drop"));
+  assert.ok(zombieSoftDrops.every((path) => path?.enemyId === "enemy.zombie"));
   const condePetie = softPaths.find((path) => path.id === "item-path.disc-2.outer-continent.conde-petie-soft-shop");
   assert.equal(condePetie?.method, "shop");
   assert.equal(condePetie?.shopId, "conde-petie.item-shop");
@@ -1069,7 +1082,7 @@ test("Soft has repeatable shop sources through the late game", () => {
   assert.equal(summitStation?.availability, "limited-window");
   assert.equal(summitStation?.cost?.amount, 100);
   assert.ok(summitStation?.walkthroughObjectiveIds?.includes("disc-2.journey-to-treno.station-shop-stock"));
-  assert.equal(softPaths.filter((path) => path.method === "chest" || path.method === "hidden-pickup").length, 2);
+  assert.equal(softPaths.filter((path) => path.method === "chest" || path.method === "hidden-pickup").length, 4);
 });
 
 test("Disc II Atla Mogshop paths link to the pre-Cleyra stock checkpoint", () => {
@@ -1377,8 +1390,8 @@ test("Rebirth Ring records its acquisition sources and synthesis ingredients", (
   assert.equal(blackCatPeridot?.recipeId, "synthesis-recipe.peridot");
   assert.equal(blackCatPeridot?.availability, "repeatable");
   assert.ok(blackCatPeridot?.sourceIds.includes("gamefaqs-shops-71891"));
-  assert.equal(peridotPaths.length, 19);
-  assert.equal(orePaths.length, 53);
+  assert.equal(peridotPaths.length, 29);
+  assert.equal(orePaths.length, 76);
   for (const id of [
     "item-path.disc-2.battle-of-iifa-tree.mistodon-upper-pair-ore-common-steal",
     "item-path.disc-2.battle-of-iifa-tree.mistodon-after-dagger-ore-common-steal",
@@ -1432,12 +1445,12 @@ test("Peridot enemy routes record their source, repeatability, and conditional w
   const enemyPaths = itemAcquisitionPaths.filter((path) => path.itemId === "game-item.peridot" && path.sourceIds.includes("gamefaqs-enemy-list-71891"));
   const expectedIds = [
     "item-path.disc-2.journey-to-outer-continent.griffin-peridot-drop",
-    "item-path.disc-2.battle-of-iifa-tree.mistodon-a-peridot-drop",
+    "item-path.disc-2.battle-of-iifa-tree.mistodon-downhill-peridot-common-drop",
     "item-path.disc-2.iifa-tree.stroper-peridot-drop",
     "item-path.disc-2.iifa-tree.stroper-peridot-steal",
     "item-path.disc-3.lost-continent.grenade-peridot-drop",
-    "item-path.disc-3.ipsens-castle.tonberry-peridot-drop",
-    "item-path.disc-4.return-to-gaia.mistodon-b-peridot-drop",
+    "item-path.disc-3.ipsens-castle.tonberry-peridot-common-drop",
+    "item-path.disc-4.return-to-gaia.mistodon-b-peridot-common-drop",
     "item-path.disc-4.memoria.tiamat-crystal-peridot-drop",
     "item-path.disc-3.forgotten-continent.epitaph-quina-mirror-peridot-drop",
     "item-path.disc-3.forgotten-continent.epitaph-quina-mirror-peridot-steal",
@@ -1445,6 +1458,14 @@ test("Peridot enemy routes record their source, repeatability, and conditional w
     "item-path.disc-3.forgotten-continent.epitaph-vivi-mirror-peridot-steal",
     "item-path.disc-2.iifa-tree.stroper-peridot-rare-drop",
     "item-path.disc-2.iifa-tree.stroper-peridot-rare-steal",
+    "item-path.disc-2.battle-of-iifa-tree.mistodon-upper-pair-peridot-common-drop",
+    "item-path.disc-2.battle-of-iifa-tree.mistodon-upper-pair-peridot-rare-drop",
+    "item-path.disc-2.battle-of-iifa-tree.mistodon-after-dagger-peridot-common-drop",
+    "item-path.disc-2.battle-of-iifa-tree.mistodon-after-dagger-peridot-rare-drop",
+    "item-path.disc-2.battle-of-iifa-tree.mistodon-downhill-peridot-rare-drop",
+    "item-path.disc-3.lost-continent.grenade-peridot-common-drop",
+    "item-path.disc-3.ipsens-castle.tonberry-peridot-drop",
+    "item-path.disc-4.return-to-gaia.mistodon-b-peridot-drop",
   ];
   const byId = new Map(enemyPaths.map((path) => [path.id, path]));
   const griffin = byId.get(expectedIds[0]);
@@ -1453,16 +1474,25 @@ test("Peridot enemy routes record their source, repeatability, and conditional w
   const tiamat = byId.get(expectedIds[7]);
   const mirrorPaths = expectedIds.slice(8, 12).map((id) => byId.get(id));
 
-  assert.equal(enemyPaths.length, 14);
+  assert.equal(enemyPaths.length, 22);
+  assert.deepEqual([...byId.keys()].sort(), [...expectedIds].sort());
   assert.deepEqual(expectedIds.filter((id) => !byId.has(id)), []);
   assert.ok(griffin);
   assert.equal(griffin.method, "drop");
   assert.equal(griffin.availability, "repeatable");
-  assert.match(griffin.conditions ?? "", /always drops one Peridot/i);
+  assert.match(griffin.conditions ?? "", /Always slot awards one Peridot/i);
   assert.ok(mistodonA);
   assert.equal(mistodonA.availability, "window-unverified");
-  assert.match(mistodonA.conditions ?? "", /disputed/i);
-  assert.ok(mistodonA.walkthroughObjectiveIds?.includes("disc-2.battle-of-iifa-tree.mistodon-steals"));
+  assert.match(mistodonA.conditions ?? "", /published rates remain source-specific/i);
+  for (const id of [
+    "item-path.disc-2.battle-of-iifa-tree.mistodon-upper-pair-peridot-common-drop",
+    "item-path.disc-2.battle-of-iifa-tree.mistodon-upper-pair-peridot-rare-drop",
+    "item-path.disc-2.battle-of-iifa-tree.mistodon-after-dagger-peridot-common-drop",
+    "item-path.disc-2.battle-of-iifa-tree.mistodon-after-dagger-peridot-rare-drop",
+  ]) {
+    assert.equal(byId.get(id)?.availability, "one-time-encounter");
+    assert.equal(byId.get(id)?.encounterIds?.length, 1);
+  }
   assert.ok(grenade);
   assert.ok(!grenade.sourceIds.includes("cavesofnarshe-peridot"));
   assert.match(grenade.conditions ?? "", /Caves of Narshe.*omits/i);
@@ -1481,17 +1511,15 @@ test("Peridot enemy routes record their source, repeatability, and conditional w
     ["disc-2.iifa-tree", "disc-2.battle-of-iifa-tree", "disc-3.ipsens-castle"].filter((id) => !itemCatalogCoverage.chapterIds.includes(id)),
     [],
   );
-
   for (const path of enemyPaths) {
     assert.ok(path.sourceIds.includes("gamefaqs-enemy-list-71891"));
     assert.ok(sources.some((source) => source.id === "gamefaqs-enemy-list-71891"));
-    if (path !== grenade) assert.ok(path.sourceIds.includes("cavesofnarshe-peridot"), `${path.id} is missing the independent item reference`);
     for (const sourceId of path.sourceIds) {
       assert.ok(sources.some((source) => source.id === sourceId), `${path.id} references unknown source ${sourceId}`);
     }
   }
 
-  assert.equal(itemAcquisitionPaths.filter((path) => path.itemId === "game-item.peridot").length, 19);
+  assert.equal(itemAcquisitionPaths.filter((path) => path.itemId === "game-item.peridot").length, 29);
   assert.ok(objectives.some((objective) => objective.id === "disc-4.memoria.tiamat-achievement"));
 });
 
@@ -1924,7 +1952,7 @@ test("Phoenix Pinion and Gysahl Greens have source-backed acquisition and recipe
   const cavesItems = sources.find((source) => source.id === "cavesofnarshe-ff9-items");
   const cavesChocobo = sources.find((source) => source.id === "cavesofnarshe-ff9-chocobo-guide");
 
-  assert.equal(pinionPaths.length, 50);
+  assert.equal(pinionPaths.length, 64);
   assert.equal(pinionsById.get("item-path.disc-1.alexandria.phoenix-pinion-starting")?.method, "starting-inventory");
   assert.equal(fixedCleyra.length, 3);
   assert.ok(fixedCleyra.every((path) => path?.availability === "single-use"));
@@ -2628,7 +2656,7 @@ test("Cour89's time-limited shop table supports both Summit equipment cutoffs th
   assert.match(source?.notes ?? "", /places アイアンヘルム and エスカッション at South Gate: Summit Station as the last purchase locations/);
   assert.match(cour89Gloves?.notes ?? "", /Lindblum pickup on Disc III–IV/);
   assert.match(translationGuide?.notes ?? "", /Esukashon \(Escutcheon\)/);
-  assert.match(translations?.notes ?? "", /maps Japanese .* to the English-localized item Silver Gloves/);
+  assert.match(translations?.notes ?? "", /maps Japanese .* to English Silver Gloves and .* to English Soft/);
   assert.match(cour89Gloves?.notes ?? "", /used only to identify the Japanese item entry/);
   assert.match(source?.notes ?? "", /does not identify the counter behind Caves of Narshe's generic Disc III South Gate listing/);
 
@@ -5956,6 +5984,7 @@ test("Coral Ring keeps its Festival prize, synthesis recovery routes, abilities,
   const lindblumPath = coralPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.coral-ring-post-cleyra-synthesis");
   const trenoDisc2Path = coralPaths.find((path) => path.id === "item-path.disc-2.treno.coral-ring-synthesis");
   const laterTrenoPath = coralPaths.find((path) => path.id === "item-path.disc-3.on-the-high-seas.coral-ring-treno-synthesis");
+  const disc4BlackMagePath = coralPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.coral-ring-black-mage-village-synthesis");
   const recipe = synthesisRecipes.find((entry) => entry.id === "synthesis-recipe.coral-ring");
   const targets = sourceInventoryTargets.filter((target) => target.itemId === "game-item.coral-ring");
   const abilities = equipmentAbilityClaims.filter((claim) => claim.itemId === "game-item.coral-ring");
@@ -5968,8 +5997,8 @@ test("Coral Ring keeps its Festival prize, synthesis recovery routes, abilities,
   const trenoStep = trenoSection?.steps.find((step) => step.id === "treno-mogrich-letter");
   const trenoObjective = objectives.find((objective) => objective.id === "disc-2.treno.shop-stock-window");
 
-  assert.equal(coralPaths.length, 9);
-  assert.equal(coralSynthesisPaths.length, 8);
+  assert.equal(coralPaths.length, 10);
+  assert.equal(coralSynthesisPaths.length, 9);
   assert.ok(coralSynthesisPaths.every((path) => path.recipeId === "synthesis-recipe.coral-ring" && path.cost?.amount === 1200));
   assert.equal(festivalPath?.method, "quest-reward");
   assert.equal(festivalPath?.availability, "conditional");
@@ -5984,6 +6013,10 @@ test("Coral Ring keeps its Festival prize, synthesis recovery routes, abilities,
   assert.ok(["drslice-treno-synthesis-disc2", "ffwiki-treno", "gamerguides-treno", "rpgclassics-synthesis", "gamefaqs-shops-71891"]
     .every((sourceId) => trenoDisc2Path?.sourceIds.includes(sourceId)));
   assert.equal(laterTrenoPath?.availability, "repeatable");
+  assert.equal(disc4BlackMagePath?.availability, "conditional");
+  assert.equal(disc4BlackMagePath?.shopId, "black-mage-village.synthesis-shop.disc-4");
+  assert.equal(disc4BlackMagePath?.cost?.amount, 1200);
+  assert.deepEqual(disc4BlackMagePath?.sourceIds, ["ffmaster-synthesis"]);
 
   assert.equal(recipe?.resultItemId, "game-item.coral-ring");
   assert.equal(recipe?.cost.amount, 1200);

@@ -663,7 +663,7 @@ h1, h2, p { margin-top: 0; }
 .enemy-preparation-guidance h4 { margin: 0; color: #53685b; font-size: 11px; font-weight: 650; }
 .enemy-preparation-guidance p { margin: 0; color: #59655d; font-size: 11px; line-height: 1.55; }
 .enemy-preparation-guidance p strong { color: #46584d; }
-.enemy-preparation-guidance .enemy-preparation-confidence { color: #818a7e; font-size: 10px; }
+.enemy-preparation-guidance .enemy-preparation-confidence { color: #59655d; font-size: 10px; }
 .enemy-preparation-sources { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px; margin-top: 1px; }
 .enemy-preparation-sources > span { color: #8a9189; font: 8px var(--mono); text-transform: uppercase; }
 .enemy-preparation-sources a { display: inline-flex; align-items: center; gap: 3px; color: #637a6d; font-size: 9px; text-decoration: none; }
@@ -920,6 +920,7 @@ h1, h2, p { margin-top: 0; }
   .setup-copy h2 { max-width: none; }
   .setup-copy p { max-width: 480px; }
   .overview-grid { grid-template-columns: 1fr; }
+  .missable-facts { grid-template-columns: 1fr; gap: 12px; }
   .risk-panel { min-height: auto; }
   .achievement-catalog-list { grid-template-columns: 1fr; }
   .enemy-reference-heading { align-items: flex-start; flex-direction: column; gap: 10px; }

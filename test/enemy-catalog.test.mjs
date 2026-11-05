@@ -717,7 +717,7 @@ test("Hilgigars preparation keeps Kamigame's optional level benchmark source-sco
   assert.ok(guidance);
   assert.equal(guidance.suggestedLevelRange, undefined);
   assert.match(guidance.levelRationale, /Lv\. 21 or higher/);
-  assert.match(guidance.levelRationale, /single-source/);
+  assert.match(guidance.levelRationale, /higher range is uncorroborated/);
   assert.match(guidance.levelRationale, /Level 28 is the enemy's stat/);
   assert.match(guidance.optionalGrinding, /Excalibur II or low-experience route/);
   assert.ok(guidance.sourceIds.includes("kamigame-hilgigars"));
@@ -725,8 +725,8 @@ test("Hilgigars preparation keeps Kamigame's optional level benchmark source-sco
   assert.ok(enemy.sourceIds.includes("kamigame-hilgigars"));
   assert.match(source?.notes ?? "", /platform or game build/);
   assert.ok(section?.sourceIds.includes("kamigame-hilgigars"));
-  assert.match(prepStep?.text ?? "", /Lv\. 21 or higher as an optional benchmark/);
-  assert.match(prepStep?.detail ?? "", /does not identify the platform or build/);
+  assert.match(prepStep?.text ?? "", /Japanese guides suggest Lv\. 21\+ or Lv\. 25–28 as optional benchmarks/);
+  assert.match(prepStep?.detail ?? "", /Neither page identifies its platform\/build/);
   assert.match(prepStep?.detail ?? "", /Excalibur II or low-experience route/);
 });
 
@@ -742,19 +742,19 @@ test("Soulcage preparation explains the opening LV5 Death without inventing a pa
   assert.ok(guidance);
   assert.equal(guidance.suggestedLevelRange, undefined);
   assert.match(guidance.levelRationale, /Level 26/);
-  assert.match(guidance.levelRationale, /rather than a party recommendation/);
+  assert.match(guidance.levelRationale, /Neither provides a general party target/);
   assert.match(guidance.levelRationale, /divisible by five/);
   assert.match(guidance.setupAdvice, /Body Temp/);
-  assert.match(guidance.setupAdvice, /before using Raise\/Life or a Phoenix Down/);
-  assert.match(guidance.optionalGrinding, /EXP-free route/);
+  assert.match(guidance.optionalGrinding, /Raise\/Life or Phoenix Down/);
+  assert.match(guidance.optionalGrinding, /runs from other random encounters/);
   assert.ok(guidance.sourceIds.includes("kamigame-soulcage"));
   assert.ok(guidance.sourceIds.includes("gamefaqs-boss-guide-31490"));
   assert.ok(enemy.sourceIds.includes("kamigame-soulcage"));
   assert.match(source?.notes ?? "", /does not set a numeric party-level target/);
   assert.ok(section?.sourceIds.includes("kamigame-soulcage"));
-  assert.match(prepStep?.detail ?? "", /opens with LV5 Death/);
-  assert.match(prepStep?.detail ?? "", /Level 26 is the enemy stat/);
-  assert.match(prepStep?.detail ?? "", /EXP-free route/);
+  assert.match(prepStep?.detail ?? "", /LV5 Death KOs characters/);
+  assert.match(guidance.levelRationale, /Level 26 is Soulcage's enemy stat/);
+  assert.match(guidance.optionalGrinding, /encounter and EXP budget/);
 });
 
 test("Ralvurahva preparation scopes the party benchmark and Marcus grind to their sources", () => {
@@ -1000,10 +1000,10 @@ test("Opening Masked Man preparation covers the forced tutorial and source-backe
   assert.match(guidance.levelRationale, /Level 1 is the Masked Man's enemy stat/);
   assert.match(guidance.levelRationale, /no party-level recommendation/);
   assert.match(guidance.difficultyAssessment ?? "", /subjective route assessment/);
-  assert.match(guidance.optionalGrinding, /No grinding is possible/);
+  assert.match(guidance.optionalGrinding, /no pre-fight battle or required grind/);
   assert.match(guidance.optionalGrinding, /no EXP or AP/);
-  assert.match(guidance.setupAdvice, /collect the room's 47 Gil and Potion/);
-  assert.match(guidance.setupAdvice, /All four characters have Steal/);
+  assert.match(guidance.setupAdvice, /collect 47 Gil and the Potion/);
+  assert.match(guidance.setupAdvice, /all have Steal/);
   assert.match(guidance.setupAdvice, /Potion, Wrist, and Mage Masher/);
   assert.match(guidance.setupAdvice, /Ow/);
   assert.match(guidance.setupAdvice, /188/);
@@ -1013,8 +1013,7 @@ test("Opening Masked Man preparation covers the forced tutorial and source-backe
   assert.match(gamefaqs?.notes ?? "", /all four party members can steal/);
   assert.match(jegged?.notes ?? "", /Level 1, 188 HP/);
   assert.ok(section?.sourceIds.includes("jegged-prima-vista"));
-  assert.match(prepStep?.text ?? "", /no party-level target/);
-  assert.match(prepStep?.detail ?? "", /older FAQ lists 160/);
+  assert.match(prepStep?.text ?? "", /not a party-level target/);
   assert.match(stealStep?.text ?? "", /all four characters can attempt steals/);
 });
 
@@ -1033,7 +1032,7 @@ test("Crash Site Baku preparation keeps the solo duel, level guidance, and steal
   assert.equal(guidance.suggestedLevelRange, undefined);
   assert.match(guidance.levelRationale, /Level 2 is Baku's enemy stat/);
   assert.match(guidance.levelRationale, /no party-level recommendation/);
-  assert.match(guidance.levelRationale, /Plant Brain, not Baku/);
+  assert.match(guidance.levelRationale, /Plant Brain battle, not Baku/);
   assert.match(guidance.optionalGrinding, /0 EXP, AP, and Gil/);
   assert.match(guidance.setupAdvice, /Potion from the chest/);
   assert.match(guidance.setupAdvice, /Mage Masher/);
@@ -1043,10 +1042,10 @@ test("Crash Site Baku preparation keeps the solo duel, level guidance, and steal
     .every((id) => guidance.sourceIds.includes(id) && enemy.sourceIds.includes(id) && sources.some((source) => source.id === id)));
   assert.match(gamefaqs?.notes ?? "", /solo Zidane/);
   assert.match(jegged?.notes ?? "", /Rare Iron Sword \(6%\) per connected steal attempt/);
-  assert.match(fightStep?.text ?? "", /Fight Baku alone as Zidane/);
-  assert.match(fightStep?.detail ?? "", /Level 2 is Baku's enemy stat, not a party target/);
-  assert.match(fightStep?.detail ?? "", /older FAQ estimates about 160/);
-  assert.match(fightStep?.detail ?? "", /Jegged reports Rare at 6%/);
+  assert.match(fightStep?.text ?? "", /Zidane's solo fight and a one-time steal window/);
+  assert.match(guidance.levelRationale, /Level 2 is Baku's enemy stat/);
+  assert.match(guidance.setupAdvice, /older FAQ estimates about 160/);
+  assert.match(guidance.setupAdvice, /Jegged reports Rare at 6%/);
 });
 
 test("Treno Griffin preparation keeps the enemy stat separate from optional Steiner benchmarks", () => {
