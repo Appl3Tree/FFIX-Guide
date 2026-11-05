@@ -281,6 +281,28 @@ try {
           failureCount += 1;
         }
         console.log(JSON.stringify({ route, width, ashRoutes }));
+
+        await cardSearch.fill("43");
+        const gargoyleRows = await cardRows.count();
+        let gargoyleRoutes = { gargoyleRows, cardName: "", routeCount: 0, hasEnemyDrop: false, document: 0, viewport: 0 };
+        if (gargoyleRows === 1) {
+          const matchingRow = cardRows.first();
+          const cardName = await matchingRow.locator(".tetra-master-card-name").textContent() ?? "";
+          const routeTexts = await matchingRow.locator(".tetra-master-card-route").allTextContents();
+          const allRoutes = routeTexts.join(" ");
+          const gargoyleLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
+          gargoyleRoutes = {
+            gargoyleRows,
+            cardName,
+            routeCount: routeTexts.length,
+            hasEnemyDrop: /32\/256.*Gargoyle.*Disc 3-4/i.test(allRoutes),
+            ...gargoyleLayout,
+          };
+          if (gargoyleRoutes.cardName !== "Gargoyle" || gargoyleRoutes.routeCount !== 16 || !gargoyleRoutes.hasEnemyDrop || gargoyleLayout.document > gargoyleLayout.viewport) failureCount += 1;
+        } else {
+          failureCount += 1;
+        }
+        console.log(JSON.stringify({ route, width, gargoyleRoutes }));
       }
 
       if (route === "walkthrough" && width === 1440) {

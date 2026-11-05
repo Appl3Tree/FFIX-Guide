@@ -594,3 +594,93 @@ test("the PlayStation card FAQ opportunities for Ash and Wraith are fully crossw
       sources.some((source) => source.id === entry.sourceId)), `card ${number} source IDs`);
   }
 });
+
+test("the PlayStation card FAQ opportunities for Gargoyle, Vepal, and Grimlock are fully crosswalked", () => {
+  const expectedFirstListed = [
+    [43, "Gargoyle", "Win from Noblewoman at Treno/Gate", "Disc 2-4"],
+    [44, "Vepal", "Win from Treasure Hunter at Fossil Roo/Cavern", "Disc 2"],
+    [45, "Grimlock", "Win from Wendy Grocer at Conde Petie/Item Shop", "Disc 2-3"],
+  ];
+  for (const [number, name, summary, availability] of expectedFirstListed) {
+    const card = tetraMasterCards.find((entry) => entry.number === number);
+    assert.equal(card?.name, name);
+    assert.equal(card?.firstListedOpportunity.summary, summary);
+    assert.equal(card?.firstListedOpportunity.availability, availability);
+    assert.ok(sources.some((source) => source.id === card?.firstListedOpportunity.sourceId));
+  }
+
+  const expectedByNumber = new Map([
+    [43, { name: "Gargoyle", routes: [
+      ["Win from Girl at Treno/Walkway", "Disc 2-4"],
+      ["Win from Random Player 3 at Treno/Card Stadium", "Disc 2"],
+      ["Win from Honourable Lord at Alexandria/Square", "Disc 3"],
+      ["Win from Olivier at Lindblum/Shopping Area", "Disc 3-4"],
+      ["Win from Joanna at Lindblum/Shopping Area", "Disc 3-4"],
+      ["Win from Boatman at Alexandria/By the Steeple", "Disc 3-4"],
+      ["Win from Lucious Ellie at Treno/Card Stadium", "Disc 3"],
+      ["Win from Card Freak Cil at the Treno/Card Stadium", "Disc 3"],
+      ["Win from Scholar at Daguerreo/Right Hall", "Disc 3-4"],
+      ["Win from Scholar at Daguerreo/2nd Floor", "Disc 3-4"],
+      ["Win from Genome at Mage Village/Water Mill", "Disc 4"],
+      ["Win from Black Mage No.33 at Mage Village/Water Mill", "Disc 4"],
+      ["Win from Black Mage No.189 at Mage Village/Pond", "Disc 4"],
+      ["Win from Black Mage No.56 at Mage Village/Cemetery", "Disc 4"],
+      ["32/256 source-reported card drop from Gargoyle", "Disc 3-4"],
+    ] }],
+    [44, { name: "Vepal", routes: [
+      ["Win from Black Mage No.24 at Mage Village/Entrance", "Disc 2"],
+      ["Win from Black Mage No.234 at Mage Village/Inn", "Disc 2"],
+      ["Win from Black Mage No.123 at Mage Village/Inn", "Disc 2"],
+      ["Win from Flower Girl at Alexandria/Square", "Disc 3"],
+      ["Win from Carpenters Assistant 2 at Lindblum/Square", "Disc 3-4"],
+      ["Win from Female Customer at Lindblum/Wpn. Shop", "Disc 3-4"],
+      ["Win from Flower Girl at Alexandria/By the Steeple", "Disc 3-4"],
+      ["Win from Tom at Alexandria/By the Steeple", "Disc 3-4"],
+      ["Win from Retired Boatman at Alexandria/By the Steeple", "Disc 3-4"],
+      ["Win from Lucious Ellie at Treno/Card Stadium", "Disc 3"],
+      ["Win from Card Freak Cil at the Treno/Card Stadium", "Disc 3"],
+      ["Win from Gambler Grecchio at Treno/Card Stadium [Garde 3]", "Disc 3"],
+      ["Win from Librarian at Daguerreo/2nd Floor", "Disc 3-4"],
+      ["Win from Engineer Zebolt at Daguerreo/2nd Floor", "Disc 3-4"],
+      ["Win from Genome at Mage Village/Water Mill", "Disc 4"],
+      ["Win from Black Mage No.33 at Mage Village/Water Mill", "Disc 4"],
+      ["Win from Black Mage No.44 at Mage Village/Pond", "Disc 4"],
+      ["32/256 source-reported card drop from Stilva", "Disc 4"],
+      ["32/256 source-reported card drop from Vepal (Green)", "Disc 3-4"],
+      ["32/256 source-reported card drop from Vepal (Red)", "Disc 3"],
+    ] }],
+    [45, { name: "Grimlock", routes: [
+      ["Win from John Fruitbringer at Conde Petie/Item Shop", "Disc 2-3"],
+      ["Win from Kelley Fingerwater at Conde Petie/Shrine", "Disc 2-3"],
+      ["Win from Black Mage No.189 at Mage Village/Pond", "Disc 2"],
+      ["Win from Black Mage No.44 at Mage Village/Pond", "Disc 2"],
+      ["Win from Black Mage No.192 at Mage Village/Synthesist", "Disc 2"],
+      ["Win from Toms Mother at Alexandria/Square", "Disc 3"],
+      ["Win from I.D Engineer at Lindblum/B.D Station", "Disc 3-4"],
+      ["Win from Card Boy at Lindblum/Station Area", "Disc 3-4"],
+      ["Win from Patient Fanni at Treno/Card Stadium [Narciss]", "Disc 3"],
+      ["Win from Synthesist at Alexandria/Alley", "Disc 3-4"],
+      ["Win from Old Lady at Alexandria/By the Steeple", "Disc 3-4"],
+      ["Win from Weimar at Alexandria/By the Steeple", "Disc 3-4"],
+      ["Win from Lucious Ellie at Treno/Card Stadium", "Disc 3"],
+      ["Win from Card Freak Cil at the Treno/Card Stadium", "Disc 3"],
+      ["Win from Gambler Grecchio at Treno/Card Stadium [Garde 3]", "Disc 3"],
+      ["Win from Weaponsmith at Daguerreo/Left Hall", "Disc 3-4"],
+      ["Win from Old Man at Daguerreo/2nd floor", "Disc 3-4"],
+      ["Win from Genome at Mage Village/Water Mill", "Disc 4"],
+      ["Win from Genome at Mage Village/Pond", "Disc 4"],
+      ["Win from Straight Shooter Shak at Treno/Card Stadium", "Disc 4"],
+      ["Win from Lani at Madain Sari/Kitchen", "Disc 4"],
+      ["32/256 source-reported card drop from Grimlock", "Disc 3"],
+    ] }],
+  ]);
+
+  for (const [number, expected] of expectedByNumber) {
+    const card = tetraMasterCards.find((entry) => entry.number === number);
+    assert.equal(card?.name, expected.name);
+    const actual = (card?.additionalOpportunities ?? []).map((entry) => [entry.summary, entry.availability]);
+    assert.deepEqual(actual, expected.routes, `card ${number} (${expected.name})`);
+    assert.ok((card?.additionalOpportunities ?? []).every((entry) =>
+      sources.some((source) => source.id === entry.sourceId)), `card ${number} source IDs`);
+  }
+});
