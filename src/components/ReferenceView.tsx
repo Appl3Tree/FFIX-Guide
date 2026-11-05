@@ -9,7 +9,8 @@ import { equipmentAbilityChapterIds } from "../data/equipmentAbilityChapters";
 import { enemyCatalogCoverage, enemyEncounters, enemyRecords, type EnemyFact, type EnemyRecord } from "../data/enemies";
 import { equipmentAbilityClaims, gameItems, itemAcquisitionPaths, itemCategoryGuidance, sourceInventoryTargets, type EquipmentAbilityClaim, type GameItem, type ItemAcquisitionPath, type ItemCategoryGuidance, type ItemInventoryTarget } from "../data/items";
 import { gameRouteEdges, guideChapterSequence } from "../data/progression";
-import { arcs, guideAreas, missables, objectives, referenceInventory, sideContentInventory, sources, type MissableRecord } from "../data/guide";
+import { arcs, guideAreas, missables, objectives, referenceInventory, sideContentInventory, type MissableRecord } from "../data/guide";
+import { sources } from "../data/sources";
 import { objectiveAppliesToProfile, type PlaythroughProfile } from "../domain/progress";
 import type { AppView } from "../domain/navigation";
 

@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { achievementCatalogs } from "../src/data/achievements.ts";
-import { missables, objectives, sources } from "../src/data/guide.ts";
+import { missables, objectives } from "../src/data/guide.ts";
+import { sources } from "../src/data/sources.ts";
 import { gameRouteCutoffs } from "../src/data/progression.ts";
 import { ragtimeMouseFinalRewardObjectiveId, ragtimeMouseQuestions, ragtimeQuestionSourceIds } from "../src/data/ragtimeMouse.ts";
 import { walkthroughChapters } from "../src/data/walkthrough.ts";

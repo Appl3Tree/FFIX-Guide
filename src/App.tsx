@@ -46,7 +46,6 @@ import {
   objectiveCategories,
   referenceInventory,
   sideContentInventory,
-  sources,
   type GuideArea,
   type GoalProfile,
   type MissableClassification,
@@ -57,6 +56,7 @@ import {
   type WalkthroughChapter,
   type WalkthroughStepKind,
 } from "./data/guide";
+import type { GuideSource } from "./data/sources";
 import { CloudSyncControl } from "./components/CloudSyncControl.tsx";
 import { PageHeading } from "./components/PageHeading";
 import type { AppView } from "./domain/navigation";
@@ -258,6 +258,8 @@ function App() {
   const [library, setLibrary] = useState<ProgressLibrary>(() => readLibrary());
   const sync = useCloudSync(library, setLibrary);
   const [view, setView] = useState<View>(() => readView());
+  const [guideSources, setGuideSources] = useState<readonly GuideSource[] | null>(null);
+  const [sourceLoadError, setSourceLoadError] = useState(false);
   const [search, setSearch] = useState("");
   const [walkthroughChapters, setWalkthroughChapters] = useState<WalkthroughChapter[] | null>(null);
   const [walkthroughLoadError, setWalkthroughLoadError] = useState(false);
@@ -271,6 +273,7 @@ function App() {
   const searchInput = useRef<HTMLInputElement>(null);
 
   const activeProfile = library.profiles.find((profile) => profile.id === library.selectedProfileId) ?? library.profiles[0];
+  const shouldLoadSources = view === "route" || view === "walkthrough" || view === "ates" || view === "missables";
   const shouldLoadWalkthrough = view === "walkthrough" || search.trim().length > 0;
   const searchResults = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -296,6 +299,15 @@ function App() {
     });
     return () => { current = false; };
   }, [shouldLoadWalkthrough, walkthroughChapters, walkthroughLoadError]);
+
+  useEffect(() => {
+    if (!shouldLoadSources || guideSources || sourceLoadError) return;
+    import("./data/sources").then(({ sources: records }) => {
+      setGuideSources(records);
+    }).catch(() => {
+      setSourceLoadError(true);
+    });
+  }, [shouldLoadSources, guideSources, sourceLoadError]);
 
   useEffect(() => {
     try {
@@ -636,12 +648,13 @@ function App() {
             onExport={exportProgress}
             onImport={() => importInput.current?.click()}
           />}
-          {view === "route" && <RouteMap profile={activeProfile} onOpenChapter={openChapter} onSetCurrentArea={requestCurrentAreaChange} />}
+          {view === "route" && <RouteMap profile={activeProfile} sources={guideSources ?? []} onOpenChapter={openChapter} onSetCurrentArea={requestCurrentAreaChange} />}
           {view === "walkthrough" && (walkthroughChapters
-            ? <Walkthrough chapters={walkthroughChapters} profile={activeProfile} search={search} onClearSearch={() => setSearch("")} onNavigate={navigate} onToggleObjective={toggleObjective} onSetCurrentArea={requestCurrentAreaChange} onAcknowledgeWarning={acknowledgeWarning} />
+            ? <Walkthrough chapters={walkthroughChapters} profile={activeProfile} sources={guideSources ?? []} search={search} onClearSearch={() => setSearch("")} onNavigate={navigate} onToggleObjective={toggleObjective} onSetCurrentArea={requestCurrentAreaChange} onAcknowledgeWarning={acknowledgeWarning} />
             : <div role="status"><PageHeading eyebrow="STORY ROUTE" title="Walkthrough" lead={walkthroughLoadError ? "Chapter instructions could not be loaded. Reload the page to try again." : "Loading source-linked chapter instructions…"} /></div>)}
-          {view === "ates" && <AteTracker profile={activeProfile} onToggle={toggleObjective} onOpenChapter={openChapter} />}
-          {view === "missables" && <Missables profile={activeProfile} onToggle={toggleObjective} onAcknowledgeWarning={acknowledgeWarning} />}
+          {view === "ates" && <AteTracker profile={activeProfile} sources={guideSources ?? []} onToggle={toggleObjective} onOpenChapter={openChapter} />}
+          {view === "missables" && <Missables profile={activeProfile} sources={guideSources ?? []} onToggle={toggleObjective} onAcknowledgeWarning={acknowledgeWarning} />}
+          {shouldLoadSources && sourceLoadError && <p className="source-load-error" role="status">Source details could not be loaded. Reload the page to restore the research links.</p>}
           {view === "achievements" && <Suspense fallback={<div role="status"><PageHeading eyebrow="PLATFORM GOALS" title="Achievements" lead="Loading platform achievement criteria…" /></div>}><AchievementsView profile={activeProfile} platform={activeProfile.platform} onPlatformChange={(platform) => updateProfile({ platform })} onToggle={toggleObjective} onOpenChapter={openChapter} onOpenAteTracker={() => navigate("ates")} /></Suspense>}
           {view === "reference" && <Suspense fallback={<div role="status"><PageHeading eyebrow="SYSTEMS & DATA" title="Reference" lead="Loading reference data…" /></div>}><ReferenceView
             profile={activeProfile}
@@ -1100,8 +1113,9 @@ function ExcaliburTimer({ profile, onRecordCheckpoint }: {
   );
 }
 
-function AteTracker({ profile, onToggle, onOpenChapter }: {
+function AteTracker({ profile, sources, onToggle, onOpenChapter }: {
   profile: PlaythroughProfile;
+  sources: readonly GuideSource[];
   onToggle: (id: string) => void;
   onOpenChapter: (chapterId: string) => void;
 }) {
@@ -1238,8 +1252,9 @@ function AteTracker({ profile, onToggle, onOpenChapter }: {
   </>;
 }
 
-function RouteMap({ profile, onOpenChapter, onSetCurrentArea }: {
+function RouteMap({ profile, sources, onOpenChapter, onSetCurrentArea }: {
   profile: PlaythroughProfile;
+  sources: readonly GuideSource[];
   onOpenChapter: (chapterId: string) => void;
   onSetCurrentArea: (chapterId: string) => void;
 }) {
@@ -1376,9 +1391,10 @@ function RouteMap({ profile, onOpenChapter, onSetCurrentArea }: {
   </>;
 }
 
-function Walkthrough({ chapters, profile, search, onClearSearch, onNavigate, onToggleObjective, onSetCurrentArea, onAcknowledgeWarning }: {
+function Walkthrough({ chapters, profile, sources, search, onClearSearch, onNavigate, onToggleObjective, onSetCurrentArea, onAcknowledgeWarning }: {
   chapters: WalkthroughChapter[];
   profile: PlaythroughProfile;
+  sources: readonly GuideSource[];
   search: string;
   onClearSearch: () => void;
   onNavigate: (view: View) => void;
@@ -1543,7 +1559,7 @@ function Walkthrough({ chapters, profile, search, onClearSearch, onNavigate, onT
   );
 }
 
-function Missables({ profile, onToggle, onAcknowledgeWarning }: { profile: PlaythroughProfile; onToggle: (id: string) => void; onAcknowledgeWarning: (warningId: string) => void }) {
+function Missables({ profile, sources, onToggle, onAcknowledgeWarning }: { profile: PlaythroughProfile; sources: readonly GuideSource[]; onToggle: (id: string) => void; onAcknowledgeWarning: (warningId: string) => void }) {
   const records = applicableMissables(profile);
   const excludedRecords = missables.filter((record) => !missableAppliesToProfile(record, profile));
   const trackedObjectiveIds = new Set(records.map((record) => record.objectiveId));

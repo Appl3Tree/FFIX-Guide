@@ -1,4 +1,5 @@
-import { achievementSourceCounts, arcs, guideAreas, missables, objectives, objectiveCategories, sources } from "../src/data/guide.ts";
+import { achievementSourceCounts, arcs, guideAreas, missables, objectives, objectiveCategories } from "../src/data/guide.ts";
+import { sources } from "../src/data/sources.ts";
 import { androidAchievements, iosAchievements, ps4Trophies, steamAchievements, xboxAchievements } from "../src/data/achievements.ts";
 import { excalibur2Checkpoints } from "../src/data/excalibur2.ts";
 import { activeTimeEvents, movieCriticEligibleEvents, movieCriticExclusiveGroupId, movieCriticTarget } from "../src/data/ates.ts";

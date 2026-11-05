@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { enemyRecords } from "../src/data/enemies.ts";
-import { missables, objectives, sources } from "../src/data/guide.ts";
+import { missables, objectives } from "../src/data/guide.ts";
+import { sources } from "../src/data/sources.ts";
 import { gameRouteCoverage, gameRouteCutoffs, gameRouteEdges, storyPartySequences } from "../src/data/progression.ts";
 import { walkthroughChapters } from "../src/data/walkthrough.ts";
 

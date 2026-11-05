@@ -7,7 +7,8 @@ import {
   movieCriticExclusiveGroupId,
   movieCriticTarget,
 } from "../src/data/ates.ts";
-import { achievementSourceCounts, missables, objectives, sources } from "../src/data/guide.ts";
+import { achievementSourceCounts, missables, objectives } from "../src/data/guide.ts";
+import { sources } from "../src/data/sources.ts";
 import { ateObjectiveDependencies, guideChapterSequence, objectiveAccessDependencies, objectiveDependencies } from "../src/data/progression.ts";
 import { walkthroughChapters } from "../src/data/walkthrough.ts";
 

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { sources } from "../src/data/guide.ts";
+import { sources } from "../src/data/sources.ts";
 import { tetraMasterCards } from "../src/data/tetraMasterCards.ts";
 
 test("Mythril Sword shows all five FAQ-listed opportunities across its first and additional routes", () => {

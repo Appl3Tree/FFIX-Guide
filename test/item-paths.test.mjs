@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { missables, objectives, sources } from "../src/data/guide.ts";
+import { missables, objectives } from "../src/data/guide.ts";
+import { sources } from "../src/data/sources.ts";
 import { enemyEncounters, enemyRecords } from "../src/data/enemies.ts";
 import { equipmentAbilityClaims, gameItems, itemAcquisitionPaths, itemCategoryGuidance, itemCatalogCoverage, sourceInventoryTargets } from "../src/data/items.ts";
 import { synthesisRecipes } from "../src/data/synthesis.ts";

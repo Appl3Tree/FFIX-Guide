@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { enemyCatalogCoverage, enemyEncounters, enemyRecords } from "../src/data/enemies.ts";
-import { objectives, sources } from "../src/data/guide.ts";
+import { objectives } from "../src/data/guide.ts";
+import { sources } from "../src/data/sources.ts";
 import { walkthroughChapters } from "../src/data/walkthrough.ts";
 
 const objectiveId = "disc-4.return-to-gaia.island-blue-magic";

@@ -13,10 +13,10 @@ import {
   guideAreas,
   missables,
   objectives,
-  sources,
   type GuideArea,
   type PlatformChoice,
 } from "../data/guide";
+import { sources } from "../data/sources";
 import type { PlaythroughProfile } from "../domain/progress";
 import { platformOptions } from "../domain/platform";
 import { PageHeading } from "./PageHeading";
