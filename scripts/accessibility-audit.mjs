@@ -52,6 +52,48 @@ try {
       if (overflow) failureCount += 1;
       if (!layout.reducedMotion || layout.scrollBehavior !== "auto") failureCount += 1;
 
+      if (route === "walkthrough" && width === 320) {
+        await page.getByRole("tab", { name: /Disc IV/ }).click();
+        await page.locator(".chapter-title-button").filter({ hasText: "The Final Battle" }).click();
+        const finalCommitSection = page.locator(".walkthrough-section").filter({
+          has: page.getByRole("heading", { name: /Crystal World.*commit to the ending/ }),
+        });
+        const finalCommitPanel = finalCommitSection.locator(".chapter-preparation-guidance");
+        await finalCommitPanel.waitFor({ state: "visible" });
+        const finalCommitText = await finalCommitPanel.textContent() ?? "";
+        const finalCommitSources = await finalCommitSection.locator(".walkthrough-sources a").count();
+        const finalCommitLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
+        const finalBattlePreparation = {
+          visible: await finalCommitPanel.isVisible(),
+          hasEnemyLevelAndDispute: /Level 76/.test(finalCommitText) && /55,536/.test(finalCommitText) && /55,535/.test(finalCommitText),
+          hasSetupAdvice: /Auto-Reflect/.test(finalCommitText) && /White Robe/.test(finalCommitText),
+          sourceLinks: finalCommitSources,
+          ...finalCommitLayout,
+        };
+        if (!finalBattlePreparation.visible || !finalBattlePreparation.hasEnemyLevelAndDispute || !finalBattlePreparation.hasSetupAdvice || finalCommitSources === 0 || finalCommitLayout.document > finalCommitLayout.viewport) failureCount += 1;
+        console.log(JSON.stringify({ route, width, finalBattlePreparation }));
+
+        await page.locator("#story-disc-tab-disc-1").click();
+        await page.locator(".chapter-title-button").filter({ hasText: "Journey to Burmecia" }).click();
+        const gizamalukeSection = page.locator(".walkthrough-section").filter({
+          has: page.getByRole("heading", { name: /Sacred Room.*Gizamaluke/ }),
+        });
+        const gizamalukePanel = gizamalukeSection.locator(".chapter-preparation-guidance");
+        await gizamalukePanel.waitFor({ state: "visible" });
+        const gizamalukeText = await gizamalukePanel.textContent() ?? "";
+        const gizamalukeSources = await gizamalukeSection.locator(".walkthrough-sources a").count();
+        const gizamalukeLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
+        const gizamalukePreparation = {
+          visible: await gizamalukePanel.isVisible(),
+          hasRouteCaveats: /Level 16/.test(gizamalukeText) && /Single Character Challenge/.test(gizamalukeText) && /Excalibur II route/.test(gizamalukeText),
+          hasPracticalSetup: /Echo Screens/.test(gizamalukeText) && /Quina/.test(gizamalukeText),
+          sourceLinks: gizamalukeSources,
+          ...gizamalukeLayout,
+        };
+        if (!gizamalukePreparation.visible || !gizamalukePreparation.hasRouteCaveats || !gizamalukePreparation.hasPracticalSetup || gizamalukeSources === 0 || gizamalukeLayout.document > gizamalukeLayout.viewport) failureCount += 1;
+        console.log(JSON.stringify({ route, width, gizamalukePreparation }));
+      }
+
       if (route === "reference" && width === 320) {
         await page.locator(".item-reference-disclosure > summary").click();
         const itemSearch = page.getByRole("textbox", { name: "Search items, routes, sellers, locations, source advice, or sources" });
