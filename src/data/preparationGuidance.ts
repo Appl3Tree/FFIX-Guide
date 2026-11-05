@@ -1,5 +1,14 @@
 import type { ChapterPreparationGuidance } from "./guide.ts";
 
+export const antlionPreparationGuidance: ChapterPreparationGuidance = {
+  levelRationale: "Level 16 is an enemy stat for Antlion, not a party-level target. The reviewed standard-route and boss guides do not recommend a normal-party level range, so no numeric target is given.",
+  difficultyAssessment: "GameFAQs' PlayStation boss guide labels Antlion Tough. This is a subjective single-source rating, not a gameplay-verified difficulty assessment or party-level recommendation.",
+  optionalGrinding: "The reviewed standard-route sources do not prescribe extra grinding; there is no numeric grind target. Use optional Cleyra Trunk encounters for desired Blue Magic or ability AP only if useful. The Excalibur II route has a separate timed and low-EXP plan; follow it instead of applying standard-route grinding advice.",
+  setupAdvice: "The active party is Zidane, Freya, Vivi, and Quina; Dagger is absent, so use items or Quina's learned support magic instead of her White Magic. Carry Phoenix Downs, Remedies or Angel's Snack for Sandstorm Darkness, and Annoyntments for Trouble. Remove Counter if equipped, favor Vivi's Ice magic, and avoid Water because Antlion absorbs it. Before the sequence, heal promptly after Sandstorm's party-wide HP reduction and Darkness. Slow or Sleep can help during steals; avoid waking a sleeping Antlion with physical attacks. White Wind helps restore HP if learned. Kamigame's Tent tactic is optional, not a guaranteed setup. Zidane may try the three one-time steals.",
+  confidence: "partial",
+  sourceIds: ["gamefaqs-cleyra-71891", "jegged-cleyra", "gamerguides-cleyra", "elitegrindlab-cleyra", "cavesofnarshe-enemies", "gamefaqs-boss-guide-31490", "kamigame-antlion", "gamefaqs-perfect-game-41181"],
+};
+
 export const maskedManPreparationGuidance: ChapterPreparationGuidance = {
   levelRationale: "Level 1 is the Masked Man's enemy stat, not a party target; the reviewed routes make no party-level recommendation for this scripted opening fight.",
   difficultyAssessment: "Jegged describes the fight as fairly easy and says Baku does little damage, sometimes tripping and missing a turn. This is a subjective route assessment; an older GameFAQs walkthrough says Cinna can take a stronger hit.",

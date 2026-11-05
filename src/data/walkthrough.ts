@@ -1,5 +1,5 @@
 import type { WalkthroughChapter } from "./guide";
-import { battleIifaTreePreparationGuidance, burmeciaBeatrixPreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, crashSiteBakuPreparationGuidance, gizamalukePreparationGuidance, maskedManPreparationGuidance, necronPreparationGuidance, qualePreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance, tantarianPreparationGuidance, tranceKujaPreparationGuidance } from "./preparationGuidance.ts";
+import { antlionPreparationGuidance, battleIifaTreePreparationGuidance, burmeciaBeatrixPreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, crashSiteBakuPreparationGuidance, gizamalukePreparationGuidance, maskedManPreparationGuidance, necronPreparationGuidance, qualePreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance, tantarianPreparationGuidance, tranceKujaPreparationGuidance } from "./preparationGuidance.ts";
 import {
   chocoboBeachLocations,
   chocoboBeachObjectiveId,
@@ -2000,14 +2000,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         title: "Cleyra settlement — ATEs, Quina, and pickups",
         summary: "View every scene prompt, recover the two rubbish-pit chests, and sweep the town before the attack advances.",
         sourceIds: ["gamefaqs-cleyra-71891", "gamefaqs-boss-guide-31490", "kamigame-antlion", "gamefaqs-enemy-list-71891", "cavesofnarshe-enemies", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-2-map", "jegged-cleyra", "jegged-missables", "gamerguides-cleyra", "elitegrindlab-cleyra", "flactem-mognet", "gamefaqs-perfect-game-41181"],
-        preparationGuidance: {
-          levelRationale: "Antlion's Level 16 is an enemy stat. The reviewed standard-route and boss guides do not recommend a normal-party level range, so no numeric target is given.",
-          difficultyAssessment: "GameFAQs' PlayStation boss guide labels Antlion Tough. This is a subjective single-source rating, not a cross-source or gameplay-verified assessment.",
-          optionalGrinding: "The reviewed standard-route sources give no numeric grind target or recommendation for extra grinding. Use optional Trunk encounters for desired Blue Magic or ability AP only if useful. The Excalibur II route has a separate timed and low-EXP plan; follow it instead of applying standard-route grinding advice.",
-          setupAdvice: "The active party is Zidane, Freya, Vivi, and Quina; Dagger is absent, so use items or Quina's learned support magic instead of her White Magic. Carry Phoenix Downs, Remedies or Angel's Snack for Sandstorm Darkness, and Annoyntments for Trouble. Remove Counter, use Vivi's Ice magic, avoid Water, and heal promptly after Sandstorm. Slow or Sleep can help during steals; avoid waking a sleeping Antlion with physical attacks. White Wind helps if already learned. Kamigame's Tent tactic is optional, not a guaranteed setup.",
-          confidence: "partial",
-          sourceIds: ["gamefaqs-cleyra-71891", "jegged-cleyra", "gamerguides-cleyra", "gamefaqs-boss-guide-31490", "kamigame-antlion", "gamefaqs-perfect-game-41181"],
-        },
+        preparationGuidance: antlionPreparationGuidance,
         steps: [
           {
             id: "cleyra-four-ates",

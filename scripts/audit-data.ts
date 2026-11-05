@@ -5275,7 +5275,7 @@ if (!antlionEncounter || antlionEncounter.kind !== "boss" ||
   !antlionPreparation.setupAdvice.includes("Counter") || !antlionPreparation.setupAdvice.includes("White Wind") ||
   !antlionPreparation.setupAdvice.includes("Sandstorm") || !antlionPreparation.setupAdvice.includes("Vivi's Ice") ||
   !antlionPreparation.sourceIds.includes("gamefaqs-boss-guide-31490") || !antlionPreparation.sourceIds.includes("kamigame-antlion") ||
-  !antlionChapterPreparation || antlionChapterPreparation.suggestedLevelRange !== undefined ||
+  !antlionChapterPreparation || antlionChapterPreparation !== antlionPreparation || antlionChapterPreparation.suggestedLevelRange !== undefined ||
   !antlionChapterPreparation.levelRationale.includes("Level 16 is an enemy stat") ||
   !antlionChapterPreparation.levelRationale.includes("do not recommend a normal-party level range") ||
   !antlionChapterPreparation.difficultyAssessment?.includes("subjective single-source rating") ||

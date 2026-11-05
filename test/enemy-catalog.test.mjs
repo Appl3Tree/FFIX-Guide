@@ -39,6 +39,19 @@ test("Evil Forest tactical notes preserve the GameFAQs Enemy List guidance", () 
   assert.match(enemyRecords.find((entry) => entry.id === "enemy.plant-spider").strategies[0].detail, /much weaker than Plant Brain's/);
 });
 
+test("Cleyra Antlion preparation is shared by the bestiary and pre-fight chapter section", () => {
+  const antlion = enemyRecords.find((entry) => entry.id === "enemy.antlion-cleyra");
+  const preparationSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.cleyra")
+    ?.sections.find((section) => section.id === "cleyra-settlement-before-antlion");
+
+  assert.ok(antlion?.preparationGuidance);
+  assert.ok(preparationSection?.preparationGuidance);
+  assert.strictEqual(preparationSection.preparationGuidance, antlion.preparationGuidance);
+  assert.ok(antlion.preparationGuidance.sourceIds.includes("gamefaqs-perfect-game-41181"));
+  assert.match(antlion.preparationGuidance.optionalGrinding, /no numeric grind target/);
+  assert.match(antlion.preparationGuidance.setupAdvice, /Dagger is absent/);
+});
+
 test("Kraken tentacle profiles preserve the PlayStation monster table's empty drop slots", () => {
   const slots = ["always", "common", "uncommon", "rare"];
 
