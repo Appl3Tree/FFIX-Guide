@@ -13609,6 +13609,8 @@ const ipsensKumoolSection = walkthroughChapters
   .find((chapter) => chapter.areaId === "disc-3.ipsens-castle")
   ?.sections.find((section) => section.id === "ipsens-entrance-and-kumool");
 const ipsensKumoolShopStep = ipsensKumoolSection?.steps.find((step) => step.id === "ipsens-kumool-mognet-shop");
+const ipsensCoronetCheckObjective = objectivesById.get("disc-3.ipsens-castle.coronet-mogshop-check");
+const ipsensCoronetPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.ipsens-castle.kumool-mogshop.coronet");
 const ipsensMognetReturnObjective = objectivesById.get("disc-4.return-to-gaia.mognet-letter-24");
 const ipsensMognetReturnSection = walkthroughChapters
   .find((chapter) => chapter.areaId === "disc-4.return-to-gaia")
@@ -13669,6 +13671,28 @@ if (
   || !ffwikiMagicTagSource.notes.includes("Talisman")
 ) {
   errors.push("Ipsen's Castle Mogshop must retain twelve English Disc III supply paths and twelve separate Disc IV paths, record FFUniverse's complete-list Disc III Remedy omission without erasing the sourced route, preserve the Disc IV Remedy candidate as window-unverified, record icksmehl's supply rows and Disc IV omission, classify the eleven Disc IV listed products as repeatable, preserve the Magic Tag/Talisman price conflict, and link late routes to Kumool's Mognet return.");
+}
+if (
+  !ipsensCoronetCheckObjective ||
+  ipsensCoronetCheckObjective.category !== "collection" ||
+  ipsensCoronetCheckObjective.verification !== "partial" ||
+  !ipsensCoronetCheckObjective.chapterIds?.includes("disc-3.ipsens-castle") ||
+  !["comprehensive", "custom", "perfect"].every((profileId) => ipsensCoronetCheckObjective.profileIds?.includes(profileId)) ||
+  !["gamefaqs-shops-71891", "gamefaqs-ipsens-castle-71891", "ffonline-ipsens-castle", "drslice-ff9-shops", "gamefaqs-equipment-33383", "rpgclassics-shops", "icksmehl-shops-disc-3", "icksmehl-shops-disc-4", "gamefaqs-moogle-faq-23306"].every((sourceId) => ipsensCoronetCheckObjective.sourceIds.includes(sourceId)) ||
+  ipsensCoronetPath?.availability !== "window-unverified" ||
+  ipsensCoronetPath?.method !== "mogshop" ||
+  ipsensCoronetPath?.cost?.amount !== 4400 ||
+  !ipsensCoronetPath?.walkthroughObjectiveIds?.includes("disc-3.ipsens-castle.coronet-mogshop-check") ||
+  !ipsensKumoolSection?.sourceIds.includes("ffonline-ipsens-castle") ||
+  !ipsensKumoolSection?.sourceIds.includes("drslice-ff9-shops") ||
+  !ipsensKumoolSection?.sourceIds.includes("icksmehl-shops-disc-3") ||
+  !ipsensKumoolSection?.sourceIds.includes("icksmehl-shops-disc-4") ||
+  !ipsensKumoolShopStep?.objectiveIds?.includes("disc-3.ipsens-castle.coronet-mogshop-check") ||
+  !ipsensKumoolShopStep?.text.includes("use the Coronet check to record whether the 4,400-Gil item is actually listed") ||
+  !ipsensKumoolShopStep?.detail.includes("Coronet listing appears only in GameFAQs Shops") ||
+  !ipsensKumoolShopStep.detail.includes("Moorock's Bran Bal shop for 4,400 Gil")
+) {
+  errors.push("Ipsen's disputed 4,400-Gil Coronet candidate must remain window-unverified, link its source set to a dedicated route check, and preserve the separate Bran Bal recovery route.");
 }
 const earlierMognetLetterWarnings = [
   "missable.disc-1.village-of-dali.kumop-letter",
@@ -14392,6 +14416,7 @@ const lindblumPreCleyraStockObjective = objectivesById.get("disc-1.lindblum.pre-
 const lindblumPreCleyraStockSpecs: [string, string, number, string][] = [
   ["item-path.disc-1.lindblum.silver-gloves-shop", "game-item.silver-gloves", 720, "Silver Gloves"],
   ["item-path.disc-1.lindblum.iron-helm-shop", "game-item.iron-helm", 450, "Iron Helm"],
+  ["item-path.disc-1.exploring-lindblum-kingdom.linen-cuirass-shop", "game-item.linen-cuirass", 800, "Linen Cuirass"],
   ["item-path.disc-1.lindblum.glass-armlet-shop", "game-item.glass-armlet", 250, "Glass Armlet"],
   ["item-path.disc-1.lindblum.leather-wrist-shop", "game-item.leather-wrist", 200, "Leather Wrist"],
   ["item-path.disc-1.lindblum.mythril-dagger-shop", "game-item.mythril-dagger", 950, "Mythril Dagger"],
@@ -14422,7 +14447,7 @@ if (
     !path.walkthroughObjectiveIds?.includes("disc-1.lindblum.pre-cleyra-stock") ||
     !path.sourceIds.includes("gamefaqs-shops-71891")) ||
   !lindblumPreCleyraStockStep?.objectiveIds?.includes("disc-1.lindblum.pre-cleyra-stock") ||
-  !lindblumPreCleyraStockStep.text.includes("Review Dragoos' pre-Cleyra stock") ||
+  !lindblumPreCleyraStockStep.text.includes("Review Dragoos' pre-Cleyra weapon and armor stock") ||
   !lindblumPreCleyraStockSpecs.every(([, , price, itemName]) => lindblumPreCleyraStockStep.text.includes(`${itemName} (${price.toLocaleString("en-US")}`)) ||
   !lindblumPreCleyraStockStep.detail?.includes("inventories remain available until Cleyra is completed") ||
   !lindblumPreCleyraStockStep.detail.includes("checklist tracks that seller window only") ||
@@ -14430,7 +14455,7 @@ if (
   !lindblumShopSource?.notes.includes("until Cleyra is completed") ||
   !lindblumRouteSource?.notes.includes("After the Festival")
 ) {
-  errors.push("Dragoos' eight pre-Cleyra stock paths must link exact prices to the post-Festival Lindblum checkpoint and preserve the shop-window versus item-type distinction.");
+  errors.push("Dragoos' nine pre-Cleyra stock paths must link exact prices to the post-Festival Lindblum checkpoint and preserve the shop-window versus item-type distinction.");
 }
 const returnLindblumShopObjective = objectivesById.get("disc-2.return-to-lindblum.optional-shop-stock");
 const returnLindblumShopSpecs: [string, string, number, string][] = [
@@ -15979,7 +16004,8 @@ if (
   }) ||
   !trenoLinenCuirassPath || trenoLinenCuirassPath.availability !== "repeatable" || trenoLinenCuirassPath.cost?.amount !== 800 ||
   !trenoLinenCuirassPath.conditions?.includes("Disc III–IV") || !trenoLinenCuirassPath.sourceIds.includes("gamefaqs-shops-71891") ||
-  !lindblumLinenCuirassPath || lindblumLinenCuirassPath.availability !== "window-unverified" || lindblumLinenCuirassPath.cost?.amount !== 800 ||
+  !lindblumLinenCuirassPath || lindblumLinenCuirassPath.availability !== "limited-window" || lindblumLinenCuirassPath.cost?.amount !== 800 ||
+  !lindblumLinenCuirassPath.conditions?.includes("Treat this as source-reported PlayStation stock timing") ||
   !trenoShopWindowObjective || trenoShopWindowObjective.category !== "advanced" ||
   !trenoShopWindowObjective.sourceIds.includes("gamefaqs-shops-71891") ||
   !trenoShopWindowStep?.objectiveIds?.includes("disc-2.treno.shop-stock-window") ||

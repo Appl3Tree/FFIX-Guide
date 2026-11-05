@@ -487,7 +487,6 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
   "game-item.linen-cuirass": [
     "disc-1.cargo-ship",
     "disc-1.lindblum",
-    "disc-1.exploring-lindblum-kingdom",
     "disc-2.journey-to-treno",
     "disc-2.treno",
     "disc-2.journey-to-cleyra",

@@ -2953,6 +2953,7 @@ test("Dragoos' pre-Cleyra stock paths link to the post-Festival purchase checkpo
   const expected = [
     ["item-path.disc-1.lindblum.silver-gloves-shop", "game-item.silver-gloves", 720],
     ["item-path.disc-1.lindblum.iron-helm-shop", "game-item.iron-helm", 450],
+    ["item-path.disc-1.exploring-lindblum-kingdom.linen-cuirass-shop", "game-item.linen-cuirass", 800],
     ["item-path.disc-1.lindblum.glass-armlet-shop", "game-item.glass-armlet", 250],
     ["item-path.disc-1.lindblum.leather-wrist-shop", "game-item.leather-wrist", 200],
     ["item-path.disc-1.lindblum.mythril-dagger-shop", "game-item.mythril-dagger", 950],
@@ -2970,12 +2971,14 @@ test("Dragoos' pre-Cleyra stock paths link to the post-Festival purchase checkpo
   const lindblumSource = sources.find((source) => source.id === "gamefaqs-lindblum-71891");
 
   assert.equal(stockObjective?.category, "collection");
+  assert.match(stockObjective?.title ?? "", /weapon and armor stock/);
   assert.ok(stockObjective?.chapterIds?.includes("disc-1.lindblum"));
   assert.ok(stockObjective?.profileIds?.includes("comprehensive"));
   assert.ok(["gamefaqs-shops-71891", "gamefaqs-lindblum-71891"]
     .every((sourceId) => stockObjective?.sourceIds.includes(sourceId)));
   assert.ok(stockStep?.objectiveIds?.includes(objectiveId));
-  assert.match(stockStep?.text ?? "", /Review Dragoos' pre-Cleyra stock/);
+  assert.match(stockStep?.text ?? "", /Review Dragoos' pre-Cleyra weapon and armor stock/);
+  assert.match(stockStep?.text ?? "", /Linen Cuirass \(800\)/);
   assert.match(stockStep?.detail ?? "", /inventories remain available until Cleyra is completed/);
   assert.match(stockStep?.detail ?? "", /checklist tracks that seller window only/);
   assert.match(stockStep?.detail ?? "", /does not say that missing the stock removes the item types/);
@@ -3012,6 +3015,48 @@ test("Dragoos' pre-Cleyra stock paths link to the post-Festival purchase checkpo
   assert.equal(javelinDragonKillerClaim?.abilityName, "Dragon Killer");
   assert.equal(javelinDragonKillerClaim?.verification, "partial");
   assert.ok(javelinDragonKillerClaim?.sourceIds.includes("gamefaqs-abilities-71891"));
+});
+
+test("Ipsen's disputed Coronet seller candidate has a dedicated displayed-stock check", () => {
+  const objectiveId = "disc-3.ipsens-castle.coronet-mogshop-check";
+  const objective = objectives.find((entry) => entry.id === objectiveId);
+  const path = itemAcquisitionPaths.find((entry) =>
+    entry.id === "item-path.disc-3.ipsens-castle.kumool-mogshop.coronet");
+  const section = walkthroughChapters
+    .find((chapter) => chapter.areaId === "disc-3.ipsens-castle")
+    ?.sections.find((entry) => entry.id === "ipsens-entrance-and-kumool");
+  const shopStep = section?.steps.find((entry) => entry.id === "ipsens-kumool-mognet-shop");
+
+  assert.equal(objective?.category, "collection");
+  assert.equal(objective?.verification, "partial");
+  assert.ok(objective?.chapterIds?.includes("disc-3.ipsens-castle"));
+  assert.ok(objective?.profileIds?.includes("comprehensive"));
+  assert.ok(["comprehensive", "custom", "perfect"].every((profileId) => objective?.profileIds?.includes(profileId)));
+  assert.ok([
+    "gamefaqs-shops-71891",
+    "gamefaqs-ipsens-castle-71891",
+    "ffonline-ipsens-castle",
+    "drslice-ff9-shops",
+    "gamefaqs-equipment-33383",
+    "rpgclassics-shops",
+    "icksmehl-shops-disc-3",
+    "icksmehl-shops-disc-4",
+    "gamefaqs-moogle-faq-23306",
+  ].every((sourceId) => objective?.sourceIds.includes(sourceId)));
+  assert.equal(path?.availability, "window-unverified");
+  assert.equal(path?.method, "mogshop");
+  assert.equal(path?.cost?.amount, 4400);
+  assert.ok(path?.walkthroughObjectiveIds?.includes(objectiveId));
+  assert.ok(path?.sourceIds.includes("gamefaqs-moogle-faq-23306"));
+  assert.ok(shopStep?.objectiveIds?.includes(objectiveId));
+  assert.match(shopStep?.text ?? "", /whether the 4,400-Gil item is actually listed/);
+  assert.ok(["ffonline-ipsens-castle", "drslice-ff9-shops", "icksmehl-shops-disc-3", "icksmehl-shops-disc-4"]
+    .every((sourceId) => section?.sourceIds.includes(sourceId)));
+  assert.match(shopStep?.detail ?? "", /Coronet listing appears only in GameFAQs Shops/);
+  assert.match(shopStep?.detail ?? "", /Moorock's Bran Bal shop for 4,400 Gil/);
+  for (const sourceId of objective?.sourceIds ?? []) {
+    assert.ok(sources.some((source) => source.id === sourceId), `objective source ${sourceId} exists`);
+  }
 });
 
 test("Atla, Treno, Lindblum, Black Mage Village, and Esto Gaza shop paths link to their walkthrough stock checks", () => {

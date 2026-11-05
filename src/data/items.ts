@@ -6001,6 +6001,7 @@ const ipsensMogshopEquipmentPaths: ItemAcquisitionPath[] = ipsensMogshopEquipmen
   shopId: "ipsens-castle.kumool-mogshop",
   shopName: "Kumool's Mogshop (Ipsen's Castle)",
   cost: { currency: "gil", amount: price },
+  ...(slug === "coronet" ? { walkthroughObjectiveIds: ["disc-3.ipsens-castle.coronet-mogshop-check"] } : {}),
   conditions: slug === "coronet"
     ? "GameFAQs Shops and Final Fantasy Online list Coronet for 4,400 Gil at Ipsen, and DrSlice classifies Kumool's Mogshop there as a Disc III shop. These sources support an Ipsen seller-route candidate but do not establish exact stock timing or whether Coronet remains in stock on the Disc IV return. The PlayStation Moogle FAQ's Kumool inventory lists 21 products but omits Coronet; it gives no disc label or explicit completeness statement. The same FAQ lists Coronet at Moorock's Bran Bal Mogshop for 4,400 Gil and says the same stock is available in Pandemonium, supporting a separate recovery route. The GameFAQs Equipment List, RPGClassics, Final Fantasy Wiki, and icksmehl.de's Disc III/IV Ipsen tables also omit Coronet; these omissions do not prove absence. Keep the Ipsen path window-unverified pending direct inventory evidence."
     : slug === "n-kai-armlet"
@@ -14253,14 +14254,15 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   {
     id: "item-path.disc-1.exploring-lindblum-kingdom.linen-cuirass-shop",
     itemId: "game-item.linen-cuirass",
-    chapterId: "disc-1.exploring-lindblum-kingdom",
+    chapterId: "disc-1.lindblum",
     method: "shop",
     quantity: 1,
-    availability: "window-unverified",
-    shopId: "lindblum.armor-shop",
-    shopName: "Lindblum Armor Shop",
-    conditions: "The pre-Cleyra Lindblum shop table lists Linen Cuirass for 800 Gil and says its initial inventory lasts until Cleyra is completed. The Items table's 400-Gil figure is its sell value, not the purchase price; the exact item-specific restock transition is not directly checked.",
+    availability: "limited-window",
+    shopId: "lindblum.weapon-shop.pre-cleyra",
+    shopName: "Dragoos' Weapon Shop (initial Lindblum stock)",
+    conditions: "GameFAQs' PlayStation Shops table lists Linen Cuirass for 800 Gil at Dragoos' and says Lindblum's listed inventories remain available until Cleyra is completed. Treat this as source-reported PlayStation stock timing; behavior on other releases is unverified. The Items table's 400-Gil figure is its sell value, not the purchase price.",
     cost: { currency: "gil", amount: 800 },
+    walkthroughObjectiveIds: ["disc-1.lindblum.pre-cleyra-stock"],
     sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-lindblum-71891", "jegged-lindblum"],
   },
   {
