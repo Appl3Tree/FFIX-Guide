@@ -81,6 +81,14 @@ export type ItemInventoryTarget = {
   sourceIds: string[];
 };
 
+export type ItemCategoryGuidance = {
+  id: string;
+  category: GameItemCategory;
+  title: string;
+  interpretation: string;
+  sourceIds: string[];
+};
+
 export type EquipmentAbilityClaim = {
   id: string;
   itemId: string;
@@ -22519,6 +22527,16 @@ export const sourceInventoryTargets: ItemInventoryTarget[] = [...itemInventoryTa
   ...target,
   basis: getItemInventoryTargetBasis(target),
 }));
+
+export const itemCategoryGuidance: ItemCategoryGuidance[] = [
+  {
+    id: "item-guidance.consumables.gamefaqs-items-71891",
+    category: "consumable",
+    title: "GameFAQs consumable inventory advice",
+    interpretation: "The PlayStation GameFAQs Items guide recommends 99 of each consumable. For consumables available only in limited quantities, it says to aim for the maximum obtainable after reserving any copies needed for quests. This is general source advice without per-item quantities, not a universal completion requirement.",
+    sourceIds: ["gamefaqs-items-71891"],
+  },
+];
 
 export const equipmentAbilityClaims: EquipmentAbilityClaim[] = [
   { id: "item-ability.aquamarine.leviathan", itemId: "game-item.aquamarine", abilityName: "Leviathan", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891"] },

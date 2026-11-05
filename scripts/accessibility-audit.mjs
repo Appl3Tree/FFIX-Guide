@@ -54,7 +54,7 @@ try {
 
       if (route === "reference" && width === 320) {
         await page.locator(".item-reference-disclosure > summary").click();
-        const itemSearch = page.getByRole("textbox", { name: "Search items, routes, sellers, locations, or sources" });
+        const itemSearch = page.getByRole("textbox", { name: "Search items, routes, sellers, locations, source advice, or sources" });
         await itemSearch.fill("Power Wrist");
         const itemRows = page.locator(".item-reference-entry");
         const matchingItems = await itemRows.count();
@@ -78,6 +78,27 @@ try {
           failureCount += 1;
         }
         console.log(JSON.stringify({ route, width, itemCatalog }));
+
+        await itemSearch.fill("99 of each consumable");
+        const consumableRows = page.locator(".item-reference-entry");
+        const guidanceCount = await consumableRows.count();
+        let categoryGuidance = { guidanceCount, opened: false, sourceLinks: 0, hasCaveat: false };
+        if (guidanceCount === 19) {
+          const consumableRow = consumableRows.first();
+          await consumableRow.locator("summary").click();
+          const guidanceSection = consumableRow.locator('[aria-label="consumable source guidance"]');
+          const guidanceText = await guidanceSection.textContent() ?? "";
+          categoryGuidance = {
+            guidanceCount,
+            opened: await consumableRow.evaluate((element) => element.open),
+            sourceLinks: await guidanceSection.locator(".item-reference-sources a").count(),
+            hasCaveat: /limited quantities/i.test(guidanceText) && /quest/i.test(guidanceText),
+          };
+          if (!categoryGuidance.opened || categoryGuidance.sourceLinks === 0 || !categoryGuidance.hasCaveat) failureCount += 1;
+        } else {
+          failureCount += 1;
+        }
+        console.log(JSON.stringify({ route, width, categoryGuidance }));
       }
 
       if (route === "walkthrough" && width === 1440) {

@@ -14,7 +14,7 @@ import {
   chocographPieceAcquisitionWindows,
   chocographPieceObjectiveId,
 } from "../src/data/chocobo.ts";
-import { equipmentAbilityClaims, gameItems, itemAcquisitionPaths, itemCatalogCoverage, sourceInventoryTargets } from "../src/data/items.ts";
+import { equipmentAbilityClaims, gameItems, itemAcquisitionPaths, itemCategoryGuidance, itemCatalogCoverage, sourceInventoryTargets } from "../src/data/items.ts";
 import { equipmentAbilityChapterIds } from "../src/data/equipmentAbilityChapters.ts";
 import { actionAbilityMastery, supportAbilityMastery } from "../src/data/abilityMastery.ts";
 import { blueMagicMastery } from "../src/data/blueMagicMastery.ts";
@@ -44,7 +44,17 @@ checkUnique("game item", gameItems.map((item) => item.id));
 checkUnique("item acquisition path", itemAcquisitionPaths.map((path) => path.id));
 checkUnique("synthesis recipe", synthesisRecipes.map((recipe) => recipe.id));
 checkUnique("source inventory target", sourceInventoryTargets.map((target) => target.id));
+checkUnique("item category guidance", itemCategoryGuidance.map((guidance) => guidance.id));
 checkUnique("equipment ability claim", equipmentAbilityClaims.map((claim) => claim.id));
+
+for (const guidance of itemCategoryGuidance) {
+  if (!gameItems.some((item) => item.category === guidance.category)) {
+    errors.push(`${guidance.id} refers to an item category with no catalog records.`);
+  }
+  for (const sourceId of guidance.sourceIds) {
+    if (!sources.some((source) => source.id === sourceId)) errors.push(`${guidance.id} source ${sourceId} does not exist.`);
+  }
+}
 checkUnique("support ability mastery", supportAbilityMastery.map((entry) => entry.id));
 checkUnique("character/support ability pair", supportAbilityMastery.map((entry) => `${entry.character}:${entry.abilityName}`));
 checkUnique("action ability mastery", actionAbilityMastery.map((entry) => entry.id));

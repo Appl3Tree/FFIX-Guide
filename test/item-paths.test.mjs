@@ -2,9 +2,26 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { missables, objectives, sources } from "../src/data/guide.ts";
 import { enemyEncounters, enemyRecords } from "../src/data/enemies.ts";
-import { equipmentAbilityClaims, gameItems, itemAcquisitionPaths, itemCatalogCoverage, sourceInventoryTargets } from "../src/data/items.ts";
+import { equipmentAbilityClaims, gameItems, itemAcquisitionPaths, itemCategoryGuidance, itemCatalogCoverage, sourceInventoryTargets } from "../src/data/items.ts";
 import { synthesisRecipes } from "../src/data/synthesis.ts";
 import { walkthroughChapters } from "../src/data/walkthrough.ts";
+
+test("consumable inventory advice stays category-level and source-backed", () => {
+  const guidance = itemCategoryGuidance.find((entry) => entry.id === "item-guidance.consumables.gamefaqs-items-71891");
+  const consumableIds = new Set(gameItems.filter((item) => item.category === "consumable").map((item) => item.id));
+  const source = sources.find((entry) => entry.id === "gamefaqs-items-71891");
+
+  assert.equal(guidance?.category, "consumable");
+  assert.ok(guidance?.sourceIds.includes("gamefaqs-items-71891"));
+  assert.ok(source);
+  assert.match(guidance?.interpretation ?? "", /99 of each consumable/);
+  assert.match(guidance?.interpretation ?? "", /limited quantities/);
+  assert.ok(consumableIds.size > 0);
+  assert.ok(consumableIds.has("game-item.potion"));
+  assert.equal(sourceInventoryTargets.some((target) =>
+    consumableIds.has(target.itemId) && target.targetQuantity === 99 && target.sourceIds.includes("gamefaqs-items-71891"),
+  ), false);
+});
 
 test("Dali Disc III glove and helm purchases use the PlayStation disc listings while Disc IV stays disputed", () => {
   const bronzeGlovesDisc3 = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.card-tournament.bronze-gloves-dali-shop");

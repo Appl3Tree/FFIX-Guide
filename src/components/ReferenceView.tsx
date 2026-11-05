@@ -7,7 +7,7 @@ import { characterCommandReference } from "../data/characterCommands";
 import { tetraMasterCards } from "../data/tetraMasterCards";
 import { equipmentAbilityChapterIds } from "../data/equipmentAbilityChapters";
 import { enemyCatalogCoverage, enemyEncounters, enemyRecords, type EnemyFact, type EnemyRecord } from "../data/enemies";
-import { equipmentAbilityClaims, gameItems, itemAcquisitionPaths, sourceInventoryTargets, type EquipmentAbilityClaim, type GameItem, type ItemAcquisitionPath, type ItemInventoryTarget } from "../data/items";
+import { equipmentAbilityClaims, gameItems, itemAcquisitionPaths, itemCategoryGuidance, sourceInventoryTargets, type EquipmentAbilityClaim, type GameItem, type ItemAcquisitionPath, type ItemCategoryGuidance, type ItemInventoryTarget } from "../data/items";
 import { gameRouteEdges, guideChapterSequence } from "../data/progression";
 import { arcs, guideAreas, missables, objectives, referenceInventory, sideContentInventory, sources, type MissableRecord } from "../data/guide";
 import { objectiveAppliesToProfile, type PlaythroughProfile } from "../domain/progress";
@@ -70,6 +70,7 @@ type ItemReferenceRecord = {
   item: GameItem;
   paths: ItemAcquisitionPath[];
   targets: ItemInventoryTarget[];
+  categoryGuidance: ItemCategoryGuidance[];
   abilities: EquipmentAbilityClaim[];
   searchText: string;
 };
@@ -96,6 +97,14 @@ function ItemReferenceEntry({ entry, onOpenChapter }: {
           <div className="item-reference-row-heading"><strong>{target.targetQuantity}× · {inventoryTargetBasisLabels[target.basis]}</strong><button type="button" className="inline-link" onClick={() => onOpenChapter(target.chapterId)}>Open {enemyChapterScope(target.chapterId)}</button></div>
           <p>{target.interpretation}</p>
           <div className="item-reference-sources">{sourceLinks(target.sourceIds)}</div>
+        </li>)}</ul>
+      </section>}
+      {entry.categoryGuidance.length > 0 && <section className="item-reference-group" aria-label={`${entry.item.category} source guidance`}>
+        <h3>Source category guidance</h3>
+        <ul className="item-reference-target-list">{entry.categoryGuidance.map((guidance) => <li key={guidance.id}>
+          <strong>{guidance.title}</strong>
+          <p>{guidance.interpretation}</p>
+          <div className="item-reference-sources">{sourceLinks(guidance.sourceIds)}</div>
         </li>)}</ul>
       </section>}
       {entry.paths.length > 0 && <section className="item-reference-group" aria-label={`${entry.item.name} acquisition routes`}>
@@ -264,6 +273,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
     return gameItems.map((item) => {
       const paths = [...(pathsByItem.get(item.id) ?? [])].sort(sortByChapter);
       const targets = [...(targetsByItem.get(item.id) ?? [])].sort(sortByChapter);
+      const categoryGuidance = itemCategoryGuidance.filter((guidance) => guidance.category === item.category);
       const abilities = [...(abilitiesByItem.get(item.id) ?? [])].sort((left, right) => left.abilityName.localeCompare(right.abilityName));
       const searchText = [
         item.name,
@@ -282,9 +292,10 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
           ...path.sourceIds.map((sourceId) => sourceById.get(sourceId)?.title ?? sourceId),
         ]),
         ...targets.flatMap((target) => [target.targetQuantity, inventoryTargetBasisLabels[target.basis], target.interpretation, enemyChapterScope(target.chapterId), ...target.sourceIds.map((sourceId) => sourceById.get(sourceId)?.title ?? sourceId)]),
+        ...categoryGuidance.flatMap((guidance) => [guidance.title, guidance.interpretation, ...guidance.sourceIds.map((sourceId) => sourceById.get(sourceId)?.title ?? sourceId)]),
         ...abilities.flatMap((claim) => [claim.abilityName, ...claim.sourceIds.map((sourceId) => sourceById.get(sourceId)?.title ?? sourceId)]),
       ].filter(Boolean).join(" ").toLowerCase();
-      return { item, paths, targets, abilities, searchText };
+      return { item, paths, targets, categoryGuidance, abilities, searchText };
     }).sort((left, right) => left.item.name.localeCompare(right.item.name));
   }, []);
   const normalizedItemQuery = itemQuery.trim().toLowerCase();
@@ -630,15 +641,15 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
         <div className="item-reference-index-heading">
           <div className="eyebrow">ITEM CATALOG · ACQUISITION ROUTES · SOURCE-SPECIFIC TARGETS</div>
           <h2 id="item-reference-index-heading">Items and equipment</h2>
-          <p>{gameItems.length} item records, {itemAcquisitionPaths.length.toLocaleString()} acquisition routes, {sourceInventoryTargets.length} source-specific inventory targets, and {equipmentAbilityClaims.length} equipment ability claims. Search the records, then open a chapter from a route or target to review its walkthrough context.</p>
+          <p>{gameItems.length} item records, {itemAcquisitionPaths.length.toLocaleString()} acquisition routes, {sourceInventoryTargets.length} source-specific inventory targets, and {equipmentAbilityClaims.length} equipment ability claims. Category-level source advice appears separately from numeric targets.</p>
         </div>
         <details className="item-reference-disclosure">
-          <summary><span><strong>Browse the searchable item catalog</strong><small>Find items by name, route, seller, location, ability, target, or source</small></span><ChevronDown size={16} aria-hidden="true" /></summary>
+          <summary><span><strong>Browse the searchable item catalog</strong><small>Find items by name, route, seller, location, ability, target, source advice, or source</small></span><ChevronDown size={16} aria-hidden="true" /></summary>
           <div className="item-reference-browser">
             <label className="item-reference-search">
               <Search size={15} aria-hidden="true" />
-              <span className="sr-only">Search items, routes, sellers, locations, or sources</span>
-              <input value={itemQuery} onChange={(event) => setItemQuery(event.target.value)} placeholder="Search items, routes, sellers, locations, or sources" />
+              <span className="sr-only">Search items, routes, sellers, locations, source advice, or sources</span>
+              <input value={itemQuery} onChange={(event) => setItemQuery(event.target.value)} placeholder="Search items, routes, sellers, locations, or source advice" />
             </label>
             <p className="item-reference-index-note">Inventory figures are transcribed from specific published guides and describe those sources' quantities or recommendations. They are reference data, not universal completion requirements or saved player progress. Current-build and release availability remain unverified.</p>
             <p className="item-reference-result-count" aria-live="polite">Showing {filteredItemReferenceIndex.length} of {itemReferenceIndex.length} item records.</p>
