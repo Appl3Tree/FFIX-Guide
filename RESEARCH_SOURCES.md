@@ -1,5 +1,10 @@
 # Research sources and method
 
+## GameFAQs Asura's Rod inventory crosswalk (2026-11-05)
+
+- [GameFAQs Items](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/items) distinguishes its equipment `#` end-inventory column from the separate Buy/Synth acquisition column, and notes that the final field is the sell value. Its Asura's Rod row reports `# 2`, Buy/Synth `2`, and a 1,590-Gil sell value.
+- The catalog now represents the two quantities as separate, optional source-specific targets and links the item source to the Disc III Esto Gaza and Daguerreo paths. The existing Disc III pre-departure target of two rods is a separate preparation checkpoint, not a substitute for either GameFAQs column. These are source-transcribed PlayStation FAQ values; no gameplay, CrossOver, or installation was used.
+
 ## Disc II Lindblum Iron Sword / Ice Brand label conflict (2026-11-05)
 
 - [Final Fantasy Wiki's Lindblum shop tables](https://finalfantasy.fandom.com/wiki/Lindblum_(Final_Fantasy_IX)) label a 3,780-Gil row as Iron Sword in Dragoos' Disc II stock, while its separate initial Dragoos' Armory table lists Iron Sword for 660 Gil. The [GameFAQs Shops table](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops) and Xiamut's [older PlayStation shop FAQ](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/38565) identify the 3,780-Gil Disc II weapon as Ice Brand.
