@@ -4673,7 +4673,7 @@ export const gameItems: GameItem[] = ([
   { id: "game-item.tin-armor", name: "Tin Armor", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-master-synthesist-71891", "rpgclassics-memoria", "rpgclassics-synthesis", "elitegrindlab-synthesis"], verification: "partial", abilityLearningNote: { status: "none-listed", interpretation: "The cited item reference explicitly lists no abilities for Tin Armor. This records that source's ability field; it is not a live-game or release-specific check.", sourceIds: ["gamefaqs-items-71891"] } },
   { id: "game-item.chain-plate", name: "Chain Plate", category: "equipment", sourceIds: [...burmeciaSources, "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "rpgclassics-armor", "gamefaqs-treno-71891", "gamefaqs-cleyra-71891", "gamefaqs-return-to-lindblum-71891", "gamefaqs-journey-to-outer-continent-71891", "gamefaqs-outer-continent-71891", "jegged-fossil-roo", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.mythril-sword", name: "Mythril Sword", category: "equipment", sourceIds: [...burmeciaSources, "gamefaqs-item-locations-54996", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-on-the-high-seas-71891", "gamefaqs-missables-71891", "gamefaqs-missables-21725", "gamefaqs-perfect-game-41181", "jegged-blue-narciss"], verification: "partial" },
-  { id: "game-item.ice-brand", name: "Ice Brand", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-cleyra-71891", "jegged-cleyra", "gamerguides-cleyra", "elitegrindlab-cleyra", "gamefaqs-return-to-alexandria-71891", "gamefaqs-return-to-lindblum-71891", "gamefaqs-journey-to-outer-continent-71891", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
+  { id: "game-item.ice-brand", name: "Ice Brand", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-cleyra-71891", "jegged-cleyra", "gamerguides-cleyra", "elitegrindlab-cleyra", "gamefaqs-return-to-alexandria-71891", "gamefaqs-return-to-lindblum-71891", "gamefaqs-journey-to-outer-continent-71891", "gamefaqs-synthesis-xiamut-38565", "ffwiki-ice-brand", "ffwiki-lindblum", "gorillawiki-lindblum-shops"], verification: "partial" },
   { id: "game-item.adaman-vest", name: "Adaman Vest", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-alexandria-71891", "gamefaqs-journey-to-outer-continent-71891", "gamefaqs-conde-petie-mountain-path-71891", "gamefaqs-outer-continent-71891", "gamefaqs-madain-sari-71891", "rpgclassics-armor", "rpgclassics-shops", "gamefaqs-abilities-71891", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.oak-staff", name: "Oak Staff", category: "equipment", sourceIds: ["gamefaqs-equipment-33383", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-alexandria-71891", "gamefaqs-iifa-tree-71891", "gamefaqs-ipsens-castle-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-on-the-high-seas-71891", "gamefaqs-abilities-71891", "jegged-chocographs", "rpgclassics-weapons", "rpgclassics-shops", "rpgclassics-abilities", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.mythril-armor", name: "Mythril Armor", category: "equipment", sourceIds: [...grandArmorSources, "gamefaqs-shops-71891", "gamefaqs-return-to-gaia-71891", "gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "rpgclassics-armor", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
@@ -5930,20 +5930,6 @@ const zornThornShopRecoveryPath = (route: {
 };
 
 const zornThornShopRecoveryPaths: ItemAcquisitionPath[] = [
-  {
-    id: "item-path.disc-2.return-to-lindblum.iron-sword-possible-wiki-listing",
-    itemId: "game-item.iron-sword",
-    chapterId: "disc-2.return-to-lindblum",
-    method: "shop",
-    quantity: 1,
-    availability: "window-unverified",
-    shopId: "lindblum.weapon-shop.disc-2",
-    shopName: "Dragoos' Weapon Shop (Disc II; source label conflict)",
-    cost: { currency: "gil", amount: 3780 },
-    conditions: "Final Fantasy Wiki's Disc II Lindblum table labels a 3,780-Gil row Iron Sword; its separate initial Dragoos' Armory table lists Iron Sword for 660 Gil. GameFAQs Shops and Xiamut identify the 3,780-Gil Disc II row as Ice Brand. Preserve this as a source-labeled candidate only: do not treat the price or identity as confirmed, and check the displayed item name and price before relying on this route. Direct menu and release behavior remain unverified.",
-    walkthroughObjectiveIds: ["disc-2.return-to-lindblum.optional-shop-stock"],
-    sourceIds: ["ffwiki-lindblum", "gamefaqs-shops-71891", "gamefaqs-synthesis-xiamut-38565"],
-  },
   zornThornShopRecoveryPath({ id: "item-path.disc-2.return-to-lindblum.dragon-gate-potion-shop", itemSlug: "potion", itemName: "Potion", chapterId: "disc-2.return-to-lindblum", shopId: "lindblum.dragons-gate-merchant", shopName: "Dragon's Gate Merchant (Disc II)", price: 50, availability: "window-unverified", locationSourceIds: ["gamefaqs-return-to-lindblum-71891"], details: "GameFAQs lists this common supply in its Disc II Dragon's Gate table; exact later stock and release behavior are not established.", walkthroughObjectiveIds: ["disc-2.return-to-lindblum.optional-shop-stock"] }),
   zornThornShopRecoveryPath({ id: "item-path.disc-2.return-to-lindblum.dragon-gate-phoenix-down-shop", itemSlug: "phoenix-down", itemName: "Phoenix Down", chapterId: "disc-2.return-to-lindblum", shopId: "lindblum.dragons-gate-merchant", shopName: "Dragon's Gate Merchant (Disc II)", price: 150, availability: "window-unverified", locationSourceIds: ["gamefaqs-return-to-lindblum-71891"], details: "GameFAQs lists this common supply in its Disc II Dragon's Gate table; exact later stock and release behavior are not established.", walkthroughObjectiveIds: ["disc-2.return-to-lindblum.optional-shop-stock"] }),
   zornThornShopRecoveryPath({ id: "item-path.disc-2.return-to-lindblum.dragon-gate-echo-screen-shop", itemSlug: "echo-screen", itemName: "Echo Screen", chapterId: "disc-2.return-to-lindblum", shopId: "lindblum.dragons-gate-merchant", shopName: "Dragon's Gate Merchant (Disc II)", price: 50, availability: "window-unverified", locationSourceIds: ["gamefaqs-return-to-lindblum-71891"], details: "GameFAQs lists this common supply in its Disc II Dragon's Gate table; exact later stock and release behavior are not established.", walkthroughObjectiveIds: ["disc-2.return-to-lindblum.optional-shop-stock"] }),
@@ -10918,9 +10904,9 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     shopId: "lindblum.weapon-shop.disc-2",
     shopName: "Dragoos' Weapon Shop (Disc II)",
     cost: { currency: "gil", amount: 3780 },
-    conditions: "GameFAQs lists Ice Brand in Lindblum's Disc II stock for 3,780 Gil. Xiamut's Disc II post-attack Lindblum Weapon/Armor table also lists it for 3,780 Gil. This is a later purchase source after the Cleyra and Alexandria encounter windows; exact later stock and release behavior remain unverified.",
+    conditions: "GameFAQs Shops lists Ice Brand in Lindblum's Disc II stock for 3,780 Gil. Xiamut's Disc II post-attack Lindblum Weapon/Armor table also lists it for 3,780 Gil. The Final Fantasy Wiki's dedicated Ice Brand page and GorillaWiki's Japanese Disc II table corroborate that name and price. The Wiki's separate Lindblum area table labels the same 3,780-Gil row Iron Sword, even though its initial shop table lists Iron Sword for 660 Gil; treat that as an internal source label conflict, not a second Iron Sword route. This is a later purchase source after the Cleyra and Alexandria encounter windows; current live stock and release behavior remain unverified.",
     walkthroughObjectiveIds: ["disc-2.return-to-lindblum.optional-shop-stock"],
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "gamefaqs-synthesis-xiamut-38565"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "gamefaqs-synthesis-xiamut-38565", "ffwiki-ice-brand", "ffwiki-lindblum", "gorillawiki-lindblum-shops"],
   },
   {
     id: "item-path.disc-2.return-to-lindblum.dragon-gate-ice-brand-shop",

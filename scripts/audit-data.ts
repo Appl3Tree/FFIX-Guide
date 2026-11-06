@@ -8305,31 +8305,47 @@ if (
 ) {
   errors.push("Game8's restored-Lindblum Glass Armlet omission must link to the disputed Disc III stock check as scoped counterevidence without resolving live availability.");
 }
-const wikiIronSwordDisc2Candidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.iron-sword-possible-wiki-listing");
+const wikiLindblumIronSwordPath = itemAcquisitionPaths.find((path) =>
+  path.itemId === "game-item.iron-sword" &&
+  path.chapterId === "disc-2.return-to-lindblum" &&
+  path.shopId === "lindblum.weapon-shop.disc-2" &&
+  path.cost?.amount === 3780
+);
+const lindblumIceBrandPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.ice-brand-shop");
+const iceBrandItem = gameItems.find((item) => item.id === "game-item.ice-brand");
 const ironSwordItem = gameItems.find((item) => item.id === "game-item.iron-sword");
 const lindblumOptionalShopObjective = objectivesById.get("disc-2.return-to-lindblum.optional-shop-stock");
 const lindblumShopSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.return-to-lindblum")?.sections.find((section) => section.id === "return-lindblum-business-district");
 const lindblumShopStep = lindblumShopSection?.steps.find((step) => step.id === "return-lindblum-shop-preparation");
 const finalFantasyWikiLindblumSource = sources.find((source) => source.id === "ffwiki-lindblum");
+const finalFantasyWikiIceBrandSource = sources.find((source) => source.id === "ffwiki-ice-brand");
+const gorillaWikiLindblumSource = sources.find((source) => source.id === "gorillawiki-lindblum-shops");
 if (
-  !wikiIronSwordDisc2Candidate ||
-  wikiIronSwordDisc2Candidate.itemId !== "game-item.iron-sword" ||
-  wikiIronSwordDisc2Candidate.chapterId !== "disc-2.return-to-lindblum" ||
-  wikiIronSwordDisc2Candidate.availability !== "window-unverified" ||
-  wikiIronSwordDisc2Candidate.cost?.amount !== 3780 ||
-  !wikiIronSwordDisc2Candidate.conditions.includes("Final Fantasy Wiki's Disc II Lindblum table labels a 3,780-Gil row Iron Sword") ||
-  !wikiIronSwordDisc2Candidate.conditions.includes("GameFAQs Shops and Xiamut identify the 3,780-Gil Disc II row as Ice Brand") ||
-  !wikiIronSwordDisc2Candidate.sourceIds.includes("ffwiki-lindblum") ||
-  !wikiIronSwordDisc2Candidate.sourceIds.includes("gamefaqs-shops-71891") ||
-  !wikiIronSwordDisc2Candidate.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
+  wikiLindblumIronSwordPath ||
+  !lindblumIceBrandPath ||
+  lindblumIceBrandPath.itemId !== "game-item.ice-brand" ||
+  lindblumIceBrandPath.availability !== "window-unverified" ||
+  lindblumIceBrandPath.cost?.amount !== 3780 ||
+  !lindblumIceBrandPath.conditions.includes("GorillaWiki's Japanese Disc II table corroborate that name and price") ||
+  !lindblumIceBrandPath.conditions.includes("not a second Iron Sword route") ||
+  !lindblumIceBrandPath.sourceIds.includes("ffwiki-ice-brand") ||
+  !lindblumIceBrandPath.sourceIds.includes("gorillawiki-lindblum-shops") ||
+  !iceBrandItem?.sourceIds.includes("ffwiki-ice-brand") ||
+  !iceBrandItem?.sourceIds.includes("gorillawiki-lindblum-shops") ||
   !ironSwordItem?.sourceIds.includes("ffwiki-lindblum") ||
   !lindblumOptionalShopObjective?.sourceIds.includes("ffwiki-lindblum") ||
+  !lindblumOptionalShopObjective?.sourceIds.includes("ffwiki-ice-brand") ||
+  !lindblumOptionalShopObjective?.sourceIds.includes("gorillawiki-lindblum-shops") ||
   !lindblumShopSection?.sourceIds.includes("ffwiki-lindblum") ||
-  !lindblumShopStep?.detail?.includes("Final Fantasy Wiki's Disc II table labels a 3,780-Gil row Iron Sword") ||
-  !finalFantasyWikiLindblumSource?.notes.includes("labels a 3,780-Gil row Iron Sword") ||
-  !finalFantasyWikiLindblumSource.notes.includes("GameFAQs Shops and Xiamut identify the 3,780-Gil Disc II weapon as Ice Brand")
+  !lindblumShopSection?.sourceIds.includes("ffwiki-ice-brand") ||
+  !lindblumShopSection?.sourceIds.includes("gorillawiki-lindblum-shops") ||
+  !lindblumShopStep?.detail?.includes("Treat this as an internal page-label conflict, not a second Iron Sword route") ||
+  !finalFantasyWikiLindblumSource?.notes.includes("internal label conflict, not a second Iron Sword acquisition route") ||
+  !finalFantasyWikiLindblumSource.notes.includes("GorillaWiki's Japanese Disc II table identify the later 3,780-Gil item as Ice Brand") ||
+  !finalFantasyWikiIceBrandSource?.notes.includes("within-publisher cross-check") ||
+  !gorillaWikiLindblumSource?.notes.includes("アイスブランド (Ice Brand) for 3,780 Gil")
 ) {
-  errors.push("Final Fantasy Wiki's conflicting Disc II Iron Sword listing must remain a source-linked, window-unverified candidate and must not be normalized to the Ice Brand row.");
+  errors.push("The conflicting Disc II Lindblum Iron Sword label must remain documented as a source inconsistency without creating a second Iron Sword path; the 3,780-Gil acquisition is cataloged as Ice Brand with supporting sources.");
 }
 const linenCuirassDisc2Candidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.linen-cuirass-disc-ii-candidate");
 const linenCuirassRecoveryObjective = objectivesById.get("disc-2.return-to-lindblum.cleyra-recovery-shops");

@@ -1189,6 +1189,16 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://finalfantasy.fandom.com/wiki/Lindblum_(Final_Fantasy_IX)"
   },
   {
+    "id": "ffwiki-ice-brand",
+    "title": "Ice Brand — Final Fantasy IX item entry",
+    "url": "https://finalfantasy.fandom.com/wiki/Ice_Brand_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "gorillawiki-lindblum-shops",
+    "title": "Lindblum Commercial District shops — FFIX",
+    "url": "https://ff9.gorillawiki.jp/entry/84"
+  },
+  {
     "id": "cavesofnarshe-hunt-enemies",
     "title": "Festival of the Hunt enemy database",
     "url": "https://www.cavesofnarshe.com/ff9/enemies.php?type=hunt"

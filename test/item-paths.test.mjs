@@ -6842,3 +6842,36 @@ test("Kiera Desert Antlion [B] and Land Worm loot links the Disc III sand pool",
     assert.match(path.notes ?? "", /Kiera Desert/);
   }
 });
+
+test("Disc II Lindblum's 3,780-Gil weapon is cataloged as Ice Brand, not a second Iron Sword route", () => {
+  const ironSwordDisc2Path = itemAcquisitionPaths.find((path) =>
+    path.itemId === "game-item.iron-sword" &&
+    path.chapterId === "disc-2.return-to-lindblum" &&
+    path.shopId === "lindblum.weapon-shop.disc-2" &&
+    path.cost?.amount === 3780,
+  );
+  const iceBrandPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.ice-brand-shop");
+  const iceBrandPage = sources.find((source) => source.id === "ffwiki-ice-brand");
+  const gorillaWiki = sources.find((source) => source.id === "gorillawiki-lindblum-shops");
+  const wikiLindblum = sources.find((source) => source.id === "ffwiki-lindblum");
+  const lindblumObjective = objectives.find((objective) => objective.id === "disc-2.return-to-lindblum.optional-shop-stock");
+  const shoppingStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.return-to-lindblum")
+    ?.sections.find((section) => section.id === "return-lindblum-business-district")
+    ?.steps.find((step) => step.id === "return-lindblum-shop-preparation");
+
+  assert.equal(ironSwordDisc2Path, undefined);
+  assert.equal(iceBrandPath?.itemId, "game-item.ice-brand");
+  assert.equal(iceBrandPath?.cost?.amount, 3780);
+  assert.equal(iceBrandPath?.availability, "window-unverified");
+  assert.ok(iceBrandPath?.sourceIds.includes("ffwiki-ice-brand"));
+  assert.ok(iceBrandPath?.sourceIds.includes("gorillawiki-lindblum-shops"));
+  assert.ok(iceBrandPath?.sourceIds.includes("gamefaqs-shops-71891"));
+  assert.ok(iceBrandPath?.sourceIds.includes("gamefaqs-synthesis-xiamut-38565"));
+  assert.match(iceBrandPath?.conditions ?? "", /internal source label conflict, not a second Iron Sword route/);
+  assert.match(iceBrandPage?.notes ?? "", /within-publisher cross-check/);
+  assert.match(gorillaWiki?.notes ?? "", /アイスブランド \(Ice Brand\) for 3,780 Gil/);
+  assert.match(wikiLindblum?.notes ?? "", /not a second Iron Sword acquisition route/);
+  assert.ok(lindblumObjective?.sourceIds.includes("ffwiki-ice-brand"));
+  assert.ok(lindblumObjective?.sourceIds.includes("gorillawiki-lindblum-shops"));
+  assert.match(shoppingStep?.detail ?? "", /Treat this as an internal page-label conflict, not a second Iron Sword route/);
+});

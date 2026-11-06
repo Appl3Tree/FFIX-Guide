@@ -1,5 +1,11 @@
 # Research sources and method
 
+## Disc II Lindblum Ice Brand item-label reconciliation (2026-11-06)
+
+- Final Fantasy Wiki's [Lindblum shop page](https://finalfantasy.fandom.com/wiki/Lindblum_(Final_Fantasy_IX)) labels the Disc II 3,780-Gil row Iron Sword, though its initial Dragoos' Armory list prices Iron Sword at 660 Gil. Its [Ice Brand entry](https://finalfantasy.fandom.com/wiki/Ice_Brand_(Final_Fantasy_IX)) instead lists a 3,780-Gil Disc II Lindblum purchase. This establishes an internal page conflict; the item page is not independent corroboration.
+- [GameFAQs Shops](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops), [Xiamut's post-attack Lindblum list](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/38565), and [GorillaWiki's Japanese Disc II table](https://ff9.gorillawiki.jp/entry/84) call the 3,780-Gil weapon Ice Brand; GorillaWiki's separate initial table lists Iron Sword for 660 Gil. The translated Japanese name is cross-language source evidence, not a live-menu check.
+- The catalog retains the Disc II seller as a window-unverified Ice Brand path and removes the conflicting Iron Sword candidate to avoid exposing a likely source-label error as an acquisition route. Current-build stock remains unverified; no game or CrossOver access was used.
+
 ## Necron party-level cross-check (2026-11-05)
 
 - [Game8 Japan's Necron guide](https://game8.jp/ff9/321589) recommends Level 60–65 for every party member before the final battle. [Kamigame's Necron guide](https://kamigame.jp/FF9/page/141241299712872320.html) recommends an average party level of at least 60 and suggests leveling in Memoria if needed. The 2001 [PlayStation GameFAQs walkthrough](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/9496) says Level 60+ should suffice with the best equipment. These three sources support the optional lower benchmark; 65 as an upper end appears only in Game8.
