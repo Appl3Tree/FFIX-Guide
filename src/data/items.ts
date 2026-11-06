@@ -3970,6 +3970,48 @@ const synthesisCoverageGapPaths: ItemAcquisitionPath[] = [
     sourceIds: [...disc4BlackCatRecipeSources, "ffexodus-synthesis"],
   },
   {
+    id: "item-path.disc-2.return-to-lindblum.butterfly-sword-synthesis",
+    itemId: "game-item.butterfly-sword",
+    chapterId: "disc-2.return-to-lindblum",
+    method: "synthesis",
+    quantity: 1,
+    availability: "repeatable",
+    recipeId: "synthesis-recipe.butterfly-sword",
+    shopId: "lindblum.synthesis-shop.disc-2",
+    shopName: "Torres' Synthesis Shop (post-Cleyra, Disc II)",
+    cost: { currency: "gil", amount: 300 },
+    conditions: "Synthesize Dagger + Mage Masher for 300 Gil at Torres' post-Cleyra Lindblum shop.",
+    sourceIds: ["gamefaqs-shops-71891"],
+  },
+  {
+    id: "item-path.disc-2.return-to-lindblum.the-ogre-synthesis",
+    itemId: "game-item.the-ogre",
+    chapterId: "disc-2.return-to-lindblum",
+    method: "synthesis",
+    quantity: 1,
+    availability: "repeatable",
+    recipeId: "synthesis-recipe.the-ogre",
+    shopId: "lindblum.synthesis-shop.disc-2",
+    shopName: "Torres' Synthesis Shop (post-Cleyra, Disc II)",
+    cost: { currency: "gil", amount: 700 },
+    conditions: "Synthesize two Mage Mashers for 700 Gil at Torres' post-Cleyra Lindblum shop.",
+    sourceIds: ["gamefaqs-shops-71891"],
+  },
+  {
+    id: "item-path.disc-2.return-to-lindblum.exploda-synthesis",
+    itemId: "game-item.exploda",
+    chapterId: "disc-2.return-to-lindblum",
+    method: "synthesis",
+    quantity: 1,
+    availability: "repeatable",
+    recipeId: "synthesis-recipe.exploda",
+    shopId: "lindblum.synthesis-shop.disc-2",
+    shopName: "Torres' Synthesis Shop (post-Cleyra, Disc II)",
+    cost: { currency: "gil", amount: 1000 },
+    conditions: "Synthesize Mage Masher + Mythril Dagger for 1,000 Gil at Torres' post-Cleyra Lindblum shop.",
+    sourceIds: ["gamefaqs-shops-71891"],
+  },
+  {
     id: "item-path.disc-2.outer-continent.butterfly-sword-black-mage-village-synthesis",
     itemId: "game-item.butterfly-sword",
     chapterId: "disc-2.outer-continent",
@@ -4486,6 +4528,12 @@ const lindblumDiscIIShopWindowItemIds = new Set([
   "game-item.mythril-helm", "game-item.silk-shirt", "game-item.leather-plate", "game-item.bronze-vest",
   "game-item.chain-plate", "game-item.mythril-vest", "game-item.chain-mail", "game-item.mythril-armor",
 ]);
+const lindblumDiscIISynthesisItemIds = new Set([
+  "game-item.butterfly-sword", "game-item.the-ogre", "game-item.exploda", "game-item.cotton-robe",
+  "game-item.silk-robe", "game-item.desert-boots", "game-item.yellow-scarf", "game-item.glass-buckle",
+  "game-item.germinas-boots", "game-item.cachusha", "game-item.coral-ring", "game-item.gold-choker",
+  "game-item.magician-shoes", "game-item.barette", "game-item.power-belt",
+]);
 const game8PostAttackLindblumItemIds = new Set([
   "game-item.dagger", "game-item.mage-masher", "game-item.mythril-dagger", "game-item.ice-brand",
   "game-item.partisan", "game-item.multina-racket", "game-item.stardust-rod", "game-item.flame-staff",
@@ -4953,6 +5001,9 @@ export const gameItems: GameItem[] = ([
     ? { ...item, sourceIds: [...new Set([...item.sourceIds, "game8-lindblum-post-attack"])] }
     : item)
   .map((item) => lindblumDiscIIShopWindowItemIds.has(item.id)
+    ? { ...item, sourceIds: [...new Set([...item.sourceIds, "gamefaqs-return-to-lindblum-71891"])] }
+    : item)
+  .map((item) => lindblumDiscIISynthesisItemIds.has(item.id)
     ? { ...item, sourceIds: [...new Set([...item.sourceIds, "gamefaqs-return-to-lindblum-71891"])] }
     : item)
   .map((item) => raplaDragonGateEquipmentItemIds.has(item.id)
@@ -21918,6 +21969,8 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   const isLindblumDiscIIShopWindowPath = path.chapterId === "disc-2.return-to-lindblum" &&
     lindblumDiscIIShopWindowItemIds.has(path.itemId) &&
     ["lindblum.weapon-shop.disc-2", "lindblum.weapon-shop", "lindblum.armor-shop"].includes(path.shopId ?? "");
+  const isLindblumDiscIISynthesisPath = path.chapterId === "disc-2.return-to-lindblum" &&
+    path.shopId?.startsWith("lindblum.synthesis-shop") === true && lindblumDiscIISynthesisItemIds.has(path.itemId);
   const isGame8LindblumPostAttackShopPath = path.chapterId === "disc-2.return-to-lindblum" &&
     game8PostAttackLindblumItemIds.has(path.itemId) &&
     ["lindblum.weapon-shop.disc-2", "lindblum.weapon-shop", "lindblum.armor-shop", "lindblum.alice-item-shop.disc-2"].includes(path.shopId ?? "");
@@ -21981,6 +22034,9 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   const lindblumDiscIIShopWindowNote = isLindblumDiscIIShopWindowPath
     ? " GameFAQs' original PlayStation Disc II Lindblum Shops table lists this product in the Disc II stock. Its post-Cleyra walkthrough says the Lindblum weapon shop has updated wares, and the Shops section says only the Dragon's Gate Merchant remains after leaving Middle Lindblum until Disc III. Treat this Lindblum seller route as a source-reported limited window before departure; purchases are repeatable while the shop is open, and this route does not establish item-type loss. Live menu and newer-release behavior remain unverified."
     : "";
+  const lindblumDiscIISynthesisWindowNote = isLindblumDiscIISynthesisPath
+    ? " GameFAQs' original PlayStation Disc II Lindblum synthesis table lists this recipe at Torres' counter. Its post-Cleyra walkthrough directs the party to the updated Synthesis Shop before setting out, and the Shops section says only the Dragon's Gate Merchant remains after leaving Middle Lindblum until Disc III. This is a source-reported Disc II seller opportunity; later synthesis paths are tracked separately, so the counter closure does not establish permanent recipe or item loss. Live stock and newer-release behavior remain unverified."
+    : "";
   const ffmasterDisc4BlackCatNote = isFfmasterDisc4BlackCatPath && !path.conditions?.includes("FFMASTER")
     ? " FFMASTER's Japanese Disc IV Black Mage Village table lists this formula and price; this is published-table evidence, not direct live-menu verification."
     : "";
@@ -21990,8 +22046,8 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     ...(isRaplaDragonGateLimitedWindowPath || isLindblumAliceDisc2SupplyPath || isLindblumDiscIIShopWindowPath
       ? { availability: "limited-window" as const, recommendedBeforeChapterId: "disc-2.return-to-lindblum" }
       : {}),
-    ...(xiamutNote || dragonGateRemedyScopeNote || raplaDragonGateEquipmentNote || raplaDragonGateSupplyNote || condePetiePriceNote || condePetieInventoryNote || condePetieWindowNote || game8SummitStationNote || game8LindblumPostAttackNote || lindblumDiscIIShopWindowNote || ffmasterDisc4BlackCatNote
-      ? { conditions: `${path.conditions ?? ""}${xiamutNote ? ` ${xiamutNote}` : ""}${dragonGateRemedyScopeNote}${raplaDragonGateEquipmentNote}${raplaDragonGateSupplyNote}${condePetiePriceNote}${condePetieInventoryNote}${condePetieWindowNote}${game8SummitStationNote}${game8LindblumPostAttackNote}${lindblumDiscIIShopWindowNote}${ffmasterDisc4BlackCatNote}`.trim() }
+    ...(xiamutNote || dragonGateRemedyScopeNote || raplaDragonGateEquipmentNote || raplaDragonGateSupplyNote || condePetiePriceNote || condePetieInventoryNote || condePetieWindowNote || game8SummitStationNote || game8LindblumPostAttackNote || lindblumDiscIIShopWindowNote || lindblumDiscIISynthesisWindowNote || ffmasterDisc4BlackCatNote
+      ? { conditions: `${path.conditions ?? ""}${xiamutNote ? ` ${xiamutNote}` : ""}${dragonGateRemedyScopeNote}${raplaDragonGateEquipmentNote}${raplaDragonGateSupplyNote}${condePetiePriceNote}${condePetieInventoryNote}${condePetieWindowNote}${game8SummitStationNote}${game8LindblumPostAttackNote}${lindblumDiscIIShopWindowNote}${lindblumDiscIISynthesisWindowNote}${ffmasterDisc4BlackCatNote}`.trim() }
       : {}),
     ...(isLindblumAliceDisc2SupplyPath
       ? {
@@ -22021,6 +22077,9 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     ...(isLindblumDiscIIShopWindowPath
       ? { walkthroughObjectiveIds: [...new Set([...(path.walkthroughObjectiveIds ?? []), "disc-2.return-to-lindblum.optional-shop-stock"])] }
       : {}),
+    ...(isLindblumDiscIISynthesisPath
+      ? { walkthroughObjectiveIds: [...new Set([...(path.walkthroughObjectiveIds ?? []), "disc-2.return-to-lindblum.optional-shop-stock"])] }
+      : {}),
     ...(isAlexandriaDisc3WeaponStockPath
       ? { walkthroughObjectiveIds: [...new Set([...(path.walkthroughObjectiveIds ?? []), "disc-3.the-home-front.alexandria-weapon-shop-stock"])] }
       : {}),
@@ -22030,6 +22089,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
       ...(isRaplaDragonGateLimitedWindowPath ? ["rapla-ff9-shops"] : []),
       ...(isLindblumAliceDisc2SupplyPath ? ["gamefaqs-return-to-lindblum-71891"] : []),
       ...(isLindblumDiscIIShopWindowPath ? ["gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891"] : []),
+      ...(isLindblumDiscIISynthesisPath ? ["gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891"] : []),
       ...(isDiscIIDragonGatePath && path.itemId === "game-item.remedy" ? ["strategywiki-lindblum"] : []),
       ...(isCondePetieShopPath ? ["cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-shops-71891", "gamefaqs-items-71891", "cour89-conde-petie-shops", "opatil-conde-petie-map", "game8-conde-petie"] : []),
       ...(isCondePetieDisc3ShopPath ? ["gamefaqs-on-the-high-seas-71891", "jegged-blue-narciss", "gamefaqs-preparing-to-leave-71891"] : []),
