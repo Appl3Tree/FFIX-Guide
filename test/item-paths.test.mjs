@@ -24,6 +24,47 @@ test("consumable inventory advice stays category-level and source-backed", () =>
   ), false);
 });
 
+test("every modeled item-bearing enemy steal/drop slot has an exact acquisition path", () => {
+  const unlinked = [];
+  for (const enemy of enemyRecords) {
+    for (const [method, slots] of [["steal", enemy.steals], ["drop", enemy.drops]]) {
+      for (const slot of slots) {
+        if (!slot.itemId) continue;
+        const linked = itemAcquisitionPaths.some((path) =>
+          path.enemyId === enemy.id &&
+          path.method === method &&
+          path.enemyLootSlot === slot.slot &&
+          path.itemId === slot.itemId,
+        );
+        if (!linked) unlinked.push(enemy.id + "/" + method + "/" + slot.slot + "/" + slot.itemId);
+      }
+    }
+  }
+  assert.deepEqual(unlinked, []);
+});
+
+test("Memoria repeatable enemy loot paths cover the source tables and preserve the reanimation conflict", () => {
+  const memoriaLootPaths = itemAcquisitionPaths.filter((path) =>
+    path.enemyId?.startsWith("enemy.memoria-") && path.availability === "repeatable",
+  );
+  const reanimationPaths = memoriaLootPaths.filter((path) =>
+    ["enemy.memoria-kraken-b", "enemy.memoria-lich-b", "enemy.memoria-maliris-b"].includes(path.enemyId),
+  );
+  const behemothPinionSteals = memoriaLootPaths.filter((path) =>
+    path.enemyId === "enemy.memoria-behemoth-b" && path.method === "steal" && path.itemId === "game-item.phoenix-pinion",
+  );
+
+  assert.equal(memoriaLootPaths.length, 62);
+  assert.equal(reanimationPaths.length, 24);
+  assert.ok(reanimationPaths.every((path) => /prose says reanimated guardians lack steals and drops/i.test(path.notes ?? "")));
+  assert.equal(behemothPinionSteals.length, 4);
+  assert.ok(memoriaLootPaths.every((path) =>
+    path.encounterIds?.length === 1 &&
+    path.sourceIds.includes("gamefaqs-enemy-list-71891") &&
+    path.sourceIds.includes("gamefaqs-memoria-71891"),
+  ));
+});
+
 test("Game8's Disc II Conde Petie listing is linked without resolving live stock or price conflicts", () => {
   const source = sources.find((entry) => entry.id === "game8-conde-petie");
   const shopPaths = itemAcquisitionPaths.filter((path) => path.chapterId === "disc-2.outer-continent" &&
@@ -1733,12 +1774,13 @@ test("Rebirth Ring records its acquisition sources and synthesis ingredients", (
   assert.equal(blackCatPeridot?.availability, "repeatable");
   assert.ok(blackCatPeridot?.sourceIds.includes("gamefaqs-shops-71891"));
   assert.equal(peridotPaths.length, 29);
-  assert.equal(orePaths.length, 76);
+  assert.equal(orePaths.length, 80);
   for (const id of [
     "item-path.disc-2.battle-of-iifa-tree.mistodon-upper-pair-ore-common-steal",
     "item-path.disc-2.battle-of-iifa-tree.mistodon-after-dagger-ore-common-steal",
     "item-path.disc-2.battle-of-iifa-tree.mistodon-downhill-ore-common-steal",
   ]) assert.ok(orePaths.some((path) => path.id === id));
+  assert.equal(orePaths.filter((path) => path.enemyId === "enemy.memoria-lich-b" && path.method === "steal").length, 4);
   assert.equal(chocographPeridots?.quantity, 12);
   assert.ok(alexandriaPeridot?.walkthroughObjectiveIds?.includes("disc-3.on-the-high-seas.alexandria-ruins"));
   assert.ok(startingLinenCuirass?.conditions?.includes("Freya joins the party"));
@@ -2299,7 +2341,15 @@ test("Phoenix Pinion and Gysahl Greens have source-backed acquisition and recipe
   const cavesItems = sources.find((source) => source.id === "cavesofnarshe-ff9-items");
   const cavesChocobo = sources.find((source) => source.id === "cavesofnarshe-ff9-chocobo-guide");
 
-  assert.equal(pinionPaths.length, 64);
+  assert.equal(pinionPaths.length, 70);
+  for (const id of [
+    "item-path.disc-4.memoria.behemoth-b.phoenix-pinion-common-steal",
+    "item-path.disc-4.memoria.behemoth-b.phoenix-pinion-uncommon-steal",
+    "item-path.disc-4.memoria.behemoth-b.phoenix-pinion-semi-rare-steal",
+    "item-path.disc-4.memoria.behemoth-b.phoenix-pinion-rare-steal",
+    "item-path.disc-4.memoria.maliris-b.phoenix-pinion-semi-rare-steal",
+    "item-path.disc-4.memoria.maliris-b.phoenix-pinion-rare-steal",
+  ]) assert.equal(pinionsById.get(id)?.availability, "repeatable");
   assert.equal(pinionsById.get("item-path.disc-1.alexandria.phoenix-pinion-starting")?.method, "starting-inventory");
   assert.equal(fixedCleyra.length, 3);
   assert.ok(fixedCleyra.every((path) => path?.availability === "single-use"));

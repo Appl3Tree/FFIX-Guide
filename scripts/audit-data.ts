@@ -5081,6 +5081,21 @@ for (const exception of sourceDisputedOneTimeLootPathExceptions) {
     errors.push(`The documented one-time enemy loot disagreement ${exception.pathId} is missing from item acquisition coverage.`);
   }
 }
+const itemBearingEnemyLootSlots = enemyRecords.flatMap((enemy) => [
+  ...enemy.steals.map((slot) => ({ enemy, method: "steal" as const, slot })),
+  ...enemy.drops.map((slot) => ({ enemy, method: "drop" as const, slot })),
+]).filter(({ slot }) => slot.itemId !== null);
+const unlinkedEnemyLootSlots = itemBearingEnemyLootSlots.filter(({ enemy, method, slot }) =>
+  !itemAcquisitionPaths.some((path) =>
+    path.enemyId === enemy.id &&
+    path.method === method &&
+    path.enemyLootSlot === slot.slot &&
+    path.itemId === slot.itemId,
+  ),
+);
+for (const { enemy, method, slot } of unlinkedEnemyLootSlots) {
+  errors.push(`Enemy ${method} slot ${enemy.id}/${slot.slot}/${slot.itemId} has no exact item acquisition path.`);
+}
 const limitedWindowShopPathsWithoutRouteLink = itemAcquisitionPaths.filter((path) =>
   ["shop", "mogshop", "moogle-shop"].includes(path.method) &&
   path.availability === "limited-window" &&
@@ -18944,6 +18959,7 @@ console.log(`Action mastery: ${actionAbilityMastery.length} entries across ${new
 console.log(`Quina Blue Magic: ${blueMagicMastery.length} spells with ${blueMagicMastery.reduce((total, entry) => total + entry.teachers.length, 0)} modeled teacher/location links.`);
 console.log(`Cleyra shops: ${cleyraShopPaths.length} priced stock path(s) for ${cleyraProductIds.length} unique products; ${cleyraProductsWithLaterPaths.length} have a later acquisition path.`);
 console.log(`Enemy reference: ${enemyRecords.length} partial record(s) across ${enemyCatalogCoverage.chapterIds.length} chapter slice(s), with ${enemyEncounters.length} encounter group(s).`);
+console.log(`Enemy item-slot crosswalk: ${itemBearingEnemyLootSlots.length - unlinkedEnemyLootSlots.length}/${itemBearingEnemyLootSlots.length} modeled item-bearing steal/drop slots linked.`);
 for (const warning of warnings) console.warn(`WARN: ${warning}`);
 for (const error of errors) console.error(`ERROR: ${error}`);
 if (errors.length > 0) process.exitCode = 1;

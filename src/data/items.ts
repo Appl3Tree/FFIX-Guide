@@ -10366,6 +10366,66 @@ const sideQuestKeyItemPaths: ItemAcquisitionPath[] = [
   },
 ];
 
+const memoriaLootCrosswalkEnemyIds = new Set([
+  "enemy.memoria-ash",
+  "enemy.memoria-behemoth-b",
+  "enemy.memoria-chimera",
+  "enemy.memoria-iron-man",
+  "enemy.memoria-stilva",
+  "enemy.memoria-kraken-b",
+  "enemy.memoria-lich-b",
+  "enemy.memoria-maliris-b",
+]);
+const memoriaReanimationLootEnemyIds = new Set([
+  "enemy.memoria-kraken-b",
+  "enemy.memoria-lich-b",
+  "enemy.memoria-maliris-b",
+]);
+const memoriaEnemyLootPaths: ItemAcquisitionPath[] = enemyRecords
+  .filter((enemy) => memoriaLootCrosswalkEnemyIds.has(enemy.id))
+  .flatMap((enemy) => {
+    const reanimation = memoriaReanimationLootEnemyIds.has(enemy.id);
+    const encounterSourceIds = enemy.encounterIds.flatMap((encounterId) =>
+      enemyEncounters.find((encounter) => encounter.id === encounterId)?.sourceIds ?? [],
+    );
+    const slotEntries = [
+      ...enemy.steals.map((slot) => ({ method: "steal" as const, slot })),
+      ...enemy.drops.map((slot) => ({ method: "drop" as const, slot })),
+    ];
+
+    return slotEntries.flatMap(({ method, slot }) => {
+      if (!slot.itemId) return [];
+      const itemName = gameItems.find((item) => item.id === slot.itemId)?.name ?? slot.itemId;
+      const enemySlug = enemy.id.replace(/^enemy\.memoria-/, "");
+      const pathId = `item-path.disc-4.memoria.${enemySlug}.${slot.itemId.replace("game-item.", "")}-${slot.slot}-${method}`;
+      const outcome = method === "steal"
+        ? `Before defeating ${enemy.name}, attempt to Steal one ${itemName} from its ${slot.slot} slot; the attempt can fail.`
+        : slot.slot === "always"
+          ? `After a normal KO victory, ${enemy.name}'s Always slot awards one ${itemName}.`
+          : `After a normal KO victory, ${enemy.name}'s ${slot.slot} slot can award one ${itemName}; this drop is conditional.`;
+      const pool = reanimation
+        ? "the repeatable Chaos Guardian reanimation pool beyond the space screen"
+        : "the repeatable main/late-screen Memoria enemy pool";
+
+      return [{
+        id: pathId,
+        itemId: slot.itemId,
+        chapterId: "disc-4.memoria",
+        method,
+        quantity: 1,
+        availability: "repeatable",
+        conditions: `${outcome} ${enemy.name} appears in ${pool}; this is one per-enemy slot opportunity, not a guaranteed encounter or a combined quantity.`,
+        ...(reanimation ? {
+          notes: "GameFAQs' Memoria prose says reanimated guardians lack steals and drops, conflicting with the Enemy List's separate [B] loot table. Keep this path source-reported; in-game behavior and release parity remain unverified.",
+        } : {}),
+        enemyId: enemy.id,
+        enemyLootSlot: slot.slot,
+        encounterIds: enemy.encounterIds,
+        sourceIds: [...new Set([...slot.sourceIds, ...encounterSourceIds])],
+      } satisfies ItemAcquisitionPath];
+    });
+  });
+
 export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...chocographMapPaths,
   ...chocographPiecePaths,
@@ -10462,6 +10522,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...kieraDesertAntlionRepeatableLootPaths,
   ...hecteyesRepeatableLootPaths,
   ...vepalGreenRepeatableLootPaths,
+  ...memoriaEnemyLootPaths,
   ...daliUndergroundRegularLootPaths,
   ...lindblumKingdomLootPaths,
   ...condePetieFieldLootPaths,
