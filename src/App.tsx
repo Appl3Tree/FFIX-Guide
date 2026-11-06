@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import {
   excalibur2Checkpoints,
+  excalibur2CollectionCompatibility,
   excalibur2StatPathBudgets,
   excalibur2TimerEvidence,
   EXCALIBUR_II_CUTOFF_SECONDS,
@@ -1106,6 +1107,14 @@ function ExcaliburTimer({ profile, onRecordCheckpoint }: {
         </div>
         <p className="checkpoint-source-note">Source-reported for the original PlayStation NTSC route, not independently timed. PAL and modern-release timing remain unverified.</p>
       </section>
+      <details className="checkpoint-timer-evidence">
+        <summary>ATE and full-collection compatibility</summary>
+        {excalibur2CollectionCompatibility.map((note) => <div className="checkpoint-collection-note" key={note.id}>
+          <strong>{note.label}</strong>
+          <p>{note.detail}</p>
+          <a href={note.sourceUrl} target="_blank" rel="noreferrer">{note.sourceLabel} <ExternalLink size={11} aria-hidden="true" /></a>
+        </div>)}
+      </details>
       <div className="checkpoint-controls">
         <label className="field-label" htmlFor="excalibur-checkpoint">Compare or record a route checkpoint</label>
         <select id="excalibur-checkpoint" value={selectedCheckpoint.id} onChange={(event) => setSelectedCheckpointId(event.target.value)}>

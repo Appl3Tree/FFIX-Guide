@@ -22,6 +22,26 @@ export type ExcaliburTimerEvidence = {
   sourceIds: string[];
 };
 
+export type ExcaliburCollectionCompatibility = {
+  id: string;
+  label: string;
+  detail: string;
+  sourceIds: string[];
+  sourceUrl: string;
+  sourceLabel: string;
+};
+
+export const excalibur2CollectionCompatibility: ExcaliburCollectionCompatibility[] = [
+  {
+    id: "ate-coverage",
+    label: "ATE coverage during the challenge",
+    detail: "The PS1 Perfect Game FAQ says powerplaying can fit all ATEs on some stat paths, but not every path; it does not identify which paths. It says the 10th Promist Ring may need to be skipped and that some ATE branches lock out other scenes, so every ATE cannot be viewed in one playthrough. Treat Excalibur II plus the selected ATE/collection goals as unverified for each path until their detours are reconciled; the guide's 79-of-80 Movie Critic target remains a separate branch-aware checklist.",
+    sourceIds: ["gamefaqs-perfect-game-41181"],
+    sourceUrl: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/41181",
+    sourceLabel: "GameFAQs PS1 Excalibur II Perfect Game guide",
+  },
+];
+
 export const excalibur2TimerEvidence: ExcaliburTimerEvidence[] = [
   {
     id: "ps1-pause",

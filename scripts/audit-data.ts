@@ -2,7 +2,7 @@ import { achievementSourceCounts, arcs, guideAreas, missables, objectives, objec
 import { sources } from "../src/data/sources.ts";
 import { sourceLinks } from "../src/data/sourceLinks.ts";
 import { androidAchievements, iosAchievements, ps4Trophies, steamAchievements, xboxAchievements } from "../src/data/achievements.ts";
-import { excalibur2Checkpoints, excalibur2StatPathBudgets } from "../src/data/excalibur2.ts";
+import { excalibur2Checkpoints, excalibur2CollectionCompatibility, excalibur2StatPathBudgets } from "../src/data/excalibur2.ts";
 import { activeTimeEvents, movieCriticEligibleEvents, movieCriticExclusiveGroupId, movieCriticTarget } from "../src/data/ates.ts";
 import { ateObjectiveDependencies, gameRouteCoverage, gameRouteCutoffs, gameRouteEdges, guideChapterSequence, guideSequenceEdges, objectiveAccessDependencies, objectiveDependencies, questPrerequisiteDependencies, storyPartySequences } from "../src/data/progression.ts";
 import { findObjectiveDependencyCycles } from "../src/domain/progression.ts";
@@ -4727,6 +4727,17 @@ for (const expected of expectedExcaliburBudgets) {
   if (expected.checkpointSchedule === "baseline-reference-only" && !/no per-checkpoint offsets/i.test(budget.note)) {
     errors.push(`Excalibur II stat-path budget ${expected.id} must disclose that alternate checkpoint offsets are unavailable.`);
   }
+}
+
+const excaliburAteCompatibility = excalibur2CollectionCompatibility.find((note) => note.id === "ate-coverage");
+if (!excaliburAteCompatibility
+  || !/some stat paths, but not every path/i.test(excaliburAteCompatibility.detail)
+  || !/does not identify which paths/i.test(excaliburAteCompatibility.detail)
+  || !/cannot be viewed in one playthrough/i.test(excaliburAteCompatibility.detail)
+  || !excaliburAteCompatibility.sourceIds.includes("gamefaqs-perfect-game-41181")
+  || !sources.some((source) => source.id === "gamefaqs-perfect-game-41181")
+  || !excaliburAteCompatibility.sourceUrl.includes("gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/41181")) {
+  errors.push("Excalibur II ATE compatibility must retain the source's unknown path mapping, mutually exclusive scenes, and source link.");
 }
 
 for (const missable of missables) {

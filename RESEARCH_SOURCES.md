@@ -1,5 +1,10 @@
 # Research sources and method
 
+## Excalibur II ATE and completion-route compatibility (2026-11-06)
+
+- The [PS1 Excalibur II Perfect Game guide](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/41181) says powerplaying can fit all ATEs on some stat paths but not all; it does not name the compatible paths. It warns that players may need to skip the 10th Promist Ring and that ATE branches lock out other scenes, making every ATE impossible in one playthrough.
+- The checkpoint panel now exposes this as a source-linked compatibility limit. It does not label any stat path compatible with the full ATE/collection goal until the individual detours are mapped. The guide's 79-of-80 Movie Critic target remains a separate branch-aware checklist. No game access or installation was used.
+
 ## Excalibur II stat-path budgets (2026-11-06)
 
 - [GameFAQs' Excalibur II Perfect Game guide](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/41181) says its checkpoint targets follow Paths A, B, and Level 1. Its budget table reports 46:53 of remaining time for those baseline paths, a 14:45 additional detour with 32:08 remaining for Path C, and 39:45 of detours with 7:08 remaining for Combined. Each published total reconciles to the 11:13:07 baseline pickup plus its detour and remaining buffer equaling the 12-hour cutoff.
