@@ -3591,6 +3591,54 @@ test("Disc II Lindblum and Dragon's Gate shop paths link to the departure stock 
   }
 });
 
+test("Rapla's Dragon's Gate table crosswalks 13 equipment paths without claiming live stock", () => {
+  const equipmentItemIds = [
+    "game-item.ice-brand", "game-item.partisan", "game-item.multina-racket", "game-item.stardust-rod",
+    "game-item.mythril-armlet", "game-item.thunder-gloves", "game-item.bandana", "game-item.mages-hat",
+    "game-item.mythril-helm", "game-item.chain-plate", "game-item.mythril-vest", "game-item.adaman-vest",
+    "game-item.mythril-armor",
+  ];
+  const paths = itemAcquisitionPaths.filter((path) =>
+    path.chapterId === "disc-2.return-to-lindblum" &&
+    path.shopId === "lindblum.dragons-gate-merchant" &&
+    equipmentItemIds.includes(path.itemId),
+  );
+  const pathByItem = new Map(paths.map((path) => [path.itemId, path]));
+  const objective = objectives.find((entry) => entry.id === "disc-2.return-to-lindblum.optional-shop-stock");
+  const chapter = walkthroughChapters.find((entry) => entry.areaId === "disc-2.return-to-lindblum");
+  const businessSection = chapter?.sections.find((entry) => entry.id === "return-lindblum-business-district");
+  const shopStep = businessSection?.steps.find((entry) => entry.id === "return-lindblum-shop-preparation");
+  const gateSection = chapter?.sections.find((entry) => entry.steps.some((step) => step.id === "return-lindblum-moonte-bandana"));
+  const gateStep = gateSection?.steps.find((entry) => entry.id === "return-lindblum-moonte-bandana");
+  const rapla = sources.find((entry) => entry.id === "rapla-ff9-shops");
+
+  assert.equal(paths.length, 13);
+  assert.equal(new Set(paths.map((path) => path.itemId)).size, 13);
+  for (const itemId of equipmentItemIds) {
+    const path = pathByItem.get(itemId);
+    const item = gameItems.find((entry) => entry.id === itemId);
+    assert.ok(path, `${itemId} has a Dragon's Gate route`);
+    assert.ok(item?.sourceIds.includes("rapla-ff9-shops"), `${itemId} cites Rapla`);
+    assert.ok(path?.sourceIds.includes("rapla-ff9-shops"));
+    assert.ok(path?.sourceIds.includes("gamefaqs-shops-71891"));
+    assert.ok(path?.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.optional-shop-stock"));
+    assert.equal(path?.availability, itemId === "game-item.bandana" ? "limited-window" : "window-unverified");
+    assert.match(path?.conditions ?? "", /Rapla's Japanese Dragon's Gate table lists this equipment product and says the merchant is usable only before going to the Outer Continent/);
+    assert.match(path?.conditions ?? "", /live stock and newer-release behavior remain unverified/);
+  }
+  assert.match(pathByItem.get("game-item.stardust-rod")?.conditions ?? "", /Rapla lists Stardust Rod for 760 Gil, versus 750 Gil in GameFAQs Shops/);
+  assert.ok(objective?.sourceIds.includes("rapla-ff9-shops"));
+  assert.ok(businessSection?.sourceIds.includes("rapla-ff9-shops"));
+  assert.ok(gateSection?.sourceIds.includes("rapla-ff9-shops"));
+  assert.match(shopStep?.detail ?? "", /Rapla's Japanese Dragon's Gate table says this counter is usable only before going to the Outer Continent/);
+  assert.match(shopStep?.detail ?? "", /See the gate checkpoint below for the Stardust Rod price conflict/);
+  assert.match(gateStep?.detail ?? "", /published-table claims, not live-menu or newer-release verification/);
+  assert.equal(rapla?.accessed, "2026-11-06");
+  assert.match(rapla?.notes ?? "", /Dragon's Gate table lists all 13 equipment products/);
+  assert.match(rapla?.notes ?? "", /only before going to the Outer Continent/);
+  assert.match(rapla?.notes ?? "", /Stardust Rod for 760 Gil, versus 750 Gil in GameFAQs Shops/);
+});
+
 test("Power Belt and Glass Buckle recipes have complete Disc II recovery and ingredient paths", () => {
   const itemIds = ["game-item.power-belt", "game-item.glass-buckle", "game-item.glass-armlet", "game-item.leather-wrist"];
   const pathCounts = [8, 9, 12, 10];

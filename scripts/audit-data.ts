@@ -5745,6 +5745,56 @@ if (
 ) {
   errors.push("Xiamut's Dragon Gate crosswalk must link all 21 product item and path records, preserve the Stardust Rod and Mage's Hat price conflicts, and record Remedy's table omission without claiming absent live stock.");
 }
+const raplaDragonGateEquipmentItemIds = [
+  "game-item.ice-brand", "game-item.partisan", "game-item.multina-racket", "game-item.stardust-rod",
+  "game-item.mythril-armlet", "game-item.thunder-gloves", "game-item.bandana", "game-item.mages-hat",
+  "game-item.mythril-helm", "game-item.chain-plate", "game-item.mythril-vest", "game-item.adaman-vest",
+  "game-item.mythril-armor",
+] as const;
+const raplaDragonGateEquipmentPaths = itemAcquisitionPaths.filter((path) =>
+  path.chapterId === "disc-2.return-to-lindblum" &&
+  path.shopId === "lindblum.dragons-gate-merchant" &&
+  raplaDragonGateEquipmentItemIds.includes(path.itemId as typeof raplaDragonGateEquipmentItemIds[number]),
+);
+const raplaDragonGateObjective = objectivesById.get("disc-2.return-to-lindblum.optional-shop-stock");
+const raplaDragonGateChapter = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.return-to-lindblum");
+const raplaDragonGateStep = raplaDragonGateChapter?.sections.flatMap((section) => section.steps)
+  .find((step) => step.id === "return-lindblum-moonte-bandana");
+const raplaDragonGateBusinessSection = raplaDragonGateChapter?.sections.find((section) => section.id === "return-lindblum-business-district");
+const raplaDragonGateShopStep = raplaDragonGateBusinessSection?.steps.find((step) => step.id === "return-lindblum-shop-preparation");
+const raplaDragonGateDepartureSection = raplaDragonGateChapter?.sections.find((section) =>
+  section.steps.some((step) => step.id === "return-lindblum-moonte-bandana"),
+);
+const raplaDragonGateShopSource = sources.find((source) => source.id === "rapla-ff9-shops");
+if (
+  raplaDragonGateEquipmentPaths.length !== 13 || new Set(raplaDragonGateEquipmentPaths.map((path) => path.itemId)).size !== 13 ||
+  raplaDragonGateEquipmentItemIds.some((itemId) => {
+    const path = raplaDragonGateEquipmentPaths.find((candidate) => candidate.itemId === itemId);
+    const item = gameItems.find((candidate) => candidate.id === itemId);
+    const expectedAvailability = itemId === "game-item.bandana" ? "limited-window" : "window-unverified";
+    return !path || path.method !== "shop" || path.availability !== expectedAvailability ||
+      !path.sourceIds.includes("rapla-ff9-shops") || !path.sourceIds.includes("gamefaqs-shops-71891") ||
+      !path.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.optional-shop-stock") ||
+      !path.conditions?.includes("Rapla's Japanese Dragon's Gate table lists this equipment product") ||
+      !path.conditions.includes("live stock and newer-release behavior remain unverified") ||
+      !item?.sourceIds.includes("rapla-ff9-shops");
+  }) ||
+  !raplaDragonGateEquipmentPaths.find((path) => path.itemId === "game-item.stardust-rod")?.conditions.includes("Rapla lists Stardust Rod for 760 Gil, versus 750 Gil in GameFAQs Shops") ||
+  !raplaDragonGateShopSource?.notes.includes("Dragon's Gate table lists all 13 equipment products") ||
+  !raplaDragonGateShopSource.notes.includes("only before going to the Outer Continent") ||
+  !raplaDragonGateShopSource.notes.includes("Stardust Rod for 760 Gil, versus 750 Gil in GameFAQs Shops") ||
+  !raplaDragonGateObjective?.sourceIds.includes("rapla-ff9-shops") ||
+  !raplaDragonGateBusinessSection?.sourceIds.includes("rapla-ff9-shops") ||
+  !raplaDragonGateShopStep?.detail?.includes("Rapla's Japanese Dragon's Gate table says this counter is usable only before going to the Outer Continent") ||
+  !raplaDragonGateShopStep.detail.includes("See the gate checkpoint below for the Stardust Rod price conflict") ||
+  !raplaDragonGateDepartureSection?.sourceIds.includes("rapla-ff9-shops") ||
+  !raplaDragonGateStep?.detail?.includes("Rapla's Japanese Dragon's Gate table also lists all 13 equipment products") ||
+  !raplaDragonGateStep.detail.includes("only before going to the Outer Continent") ||
+  !raplaDragonGateStep.detail.includes("Rapla lists Stardust Rod at 760 Gil versus GameFAQs Shops' 750 Gil") ||
+  !raplaDragonGateStep.detail.includes("published-table claims, not live-menu or newer-release verification")
+) {
+  errors.push("Rapla's Dragon's Gate table must link the exact 13 equipment item/path records and Lindblum stock checkpoint, preserve the Outer Continent access cutoff and Stardust Rod price conflict, and leave live stock unverified.");
+}
 const needleForkDisc2LindblumRecovery = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.cleyra-recovery.needle-fork");
 const needleForkIpsenRecovery = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.ipsens-castle.cleyra-recovery.needle-fork-mogshop");
 const needleForkLindblumRecoveryStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.return-to-lindblum")?.sections.flatMap((section) => section.steps).find((step) => step.id === "return-lindblum-shop-preparation");

@@ -2548,8 +2548,8 @@ export const sources = [
     title: "Shop and synthesis tables — Final Fantasy IX",
     publisher: "彩りの大地 (Rapla)",
     url: "https://rapla.cloudfree.jp/data/ff_09/item/shop_02.html",
-    accessed: "2026-11-03",
-    notes: "The Japanese shop guide labels its Dali table 'no change' and lists Rubber Helm (ラバーヘルム) for 250 Gil. It frames the Dali stop as an optional detour during Dagger's Disc II trip to Treno, but does not separately date the Dali table to Disc IV or identify platform/build. Treat it as item-specific published seller/price evidence and a general continuity claim, not direct Disc IV menu verification; upstream source lineage is unknown.",
+    accessed: "2026-11-06",
+    notes: "The Japanese shop guide labels its Dali table 'no change' and lists Rubber Helm (ラバーヘルム) for 250 Gil. It frames the Dali stop as an optional detour during Dagger's Disc II trip to Treno, but does not separately date the Dali table to Disc IV or identify platform/build. Its Dragon's Gate table lists all 13 equipment products and says this counter is usable only before going to the Outer Continent. It lists Stardust Rod for 760 Gil, versus 750 Gil in GameFAQs Shops. These are published-table seller, price, and access-window claims, not live-menu or newer-release verification; upstream source lineage is unknown.",
   },
   {
     id: "rapla-ff9-shops-disc3-4",

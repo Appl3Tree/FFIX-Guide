@@ -4487,6 +4487,12 @@ const game8PostAttackLindblumItemIds = new Set([
   "game-item.potion", "game-item.phoenix-down", "game-item.echo-screen", "game-item.soft",
   "game-item.antidote", "game-item.eye-drops", "game-item.annoyntment", "game-item.tent",
 ]);
+const raplaDragonGateEquipmentItemIds = new Set([
+  "game-item.ice-brand", "game-item.partisan", "game-item.multina-racket", "game-item.stardust-rod",
+  "game-item.mythril-armlet", "game-item.thunder-gloves", "game-item.bandana", "game-item.mages-hat",
+  "game-item.mythril-helm", "game-item.chain-plate", "game-item.mythril-vest", "game-item.adaman-vest",
+  "game-item.mythril-armor",
+]);
 
 const chocographGameItems: GameItem[] = [
   ...chocographMaps.map((map): GameItem => ({
@@ -4931,6 +4937,9 @@ export const gameItems: GameItem[] = ([
     : item)
   .map((item) => game8PostAttackLindblumItemIds.has(item.id)
     ? { ...item, sourceIds: [...new Set([...item.sourceIds, "game8-lindblum-post-attack"])] }
+    : item)
+  .map((item) => raplaDragonGateEquipmentItemIds.has(item.id)
+    ? { ...item, sourceIds: [...new Set([...item.sourceIds, "rapla-ff9-shops"])] }
     : item)
   .map((item) => ffmasterDisc4BlackCatListedItemIds.has(item.id)
     ? { ...item, sourceIds: [...new Set([...item.sourceIds, "ffmaster-synthesis"])] }
@@ -21794,6 +21803,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
 ] as ItemAcquisitionPath[]).map((path) => {
   const isDiscIIDragonGatePath =
     path.chapterId === "disc-2.return-to-lindblum" && path.shopId === "lindblum.dragons-gate-merchant";
+  const isRaplaDragonGateEquipmentPath = isDiscIIDragonGatePath && raplaDragonGateEquipmentItemIds.has(path.itemId);
   const isCondePetieWeaponShopPath = path.chapterId === "disc-2.outer-continent" && path.shopId === "conde-petie.weapon-shop";
   const isCondePetieItemShopPath = path.chapterId === "disc-2.outer-continent" && path.shopId === "conde-petie.item-shop";
   const isCondePetieShopPath = isCondePetieWeaponShopPath || isCondePetieItemShopPath;
@@ -21820,6 +21830,9 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
         : undefined;
   const dragonGateRemedyScopeNote = isDiscIIDragonGatePath && path.itemId === "game-item.remedy"
     ? " StrategyWiki's search-indexed After the Hunt Dragon's Gate table lists seven supplies but omits Remedy; its route places that table on Disc I before Gizamaluke's Grotto, so the earlier table does not resolve post-attack Disc II stock."
+    : "";
+  const raplaDragonGateEquipmentNote = isRaplaDragonGateEquipmentPath
+    ? ` Rapla's Japanese Dragon's Gate table lists this equipment product and says the merchant is usable only before going to the Outer Continent. This published-table cutoff is a conservative final-check point; live stock and newer-release behavior remain unverified.${path.itemId === "game-item.stardust-rod" ? " Rapla lists Stardust Rod for 760 Gil, versus 750 Gil in GameFAQs Shops; check the displayed price." : ""}`
     : "";
 
   const condePetiePriceNote = !isCondePetieShopPath
@@ -21859,8 +21872,8 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
 
   return {
     ...path,
-    ...(xiamutNote || dragonGateRemedyScopeNote || condePetiePriceNote || condePetieInventoryNote || condePetieWindowNote || game8SummitStationNote || game8LindblumPostAttackNote || ffmasterDisc4BlackCatNote
-      ? { conditions: `${path.conditions ?? ""}${xiamutNote ? ` ${xiamutNote}` : ""}${dragonGateRemedyScopeNote}${condePetiePriceNote}${condePetieInventoryNote}${condePetieWindowNote}${game8SummitStationNote}${game8LindblumPostAttackNote}${ffmasterDisc4BlackCatNote}`.trim() }
+    ...(xiamutNote || dragonGateRemedyScopeNote || raplaDragonGateEquipmentNote || condePetiePriceNote || condePetieInventoryNote || condePetieWindowNote || game8SummitStationNote || game8LindblumPostAttackNote || ffmasterDisc4BlackCatNote
+      ? { conditions: `${path.conditions ?? ""}${xiamutNote ? ` ${xiamutNote}` : ""}${dragonGateRemedyScopeNote}${raplaDragonGateEquipmentNote}${condePetiePriceNote}${condePetieInventoryNote}${condePetieWindowNote}${game8SummitStationNote}${game8LindblumPostAttackNote}${ffmasterDisc4BlackCatNote}`.trim() }
       : {}),
     ...(isCondePetieShopPath
       ? { walkthroughObjectiveIds: [...new Set([...(path.walkthroughObjectiveIds ?? []), "disc-2.outer-continent.conde-petie-shop-stock"])] }
@@ -21871,6 +21884,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     sourceIds: [...new Set([
       ...path.sourceIds,
       ...(isDiscIIDragonGatePath || isCondePetieShopPath ? ["gamefaqs-synthesis-xiamut-38565"] : []),
+      ...(isRaplaDragonGateEquipmentPath ? ["rapla-ff9-shops"] : []),
       ...(isDiscIIDragonGatePath && path.itemId === "game-item.remedy" ? ["strategywiki-lindblum"] : []),
       ...(isCondePetieShopPath ? ["cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-shops-71891", "gamefaqs-items-71891", "cour89-conde-petie-shops", "opatil-conde-petie-map", "game8-conde-petie"] : []),
       ...(isSummitStationShopPath || isSouthGateEquipmentCandidate ? ["game8-south-gate-summit-shop"] : []),
