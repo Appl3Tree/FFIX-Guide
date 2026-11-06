@@ -191,6 +191,10 @@ test("Game8's post-attack Lindblum table crosswalks all 36 listed shop products"
     const path = itemAcquisitionPaths.find((entry) => entry.id === pathId);
     assert.equal(path?.availability, "window-unverified");
     assert.ok(path?.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.cleyra-recovery-shops"));
+    assert.ok(path?.sourceIds.includes("gamefaqs-shops-71891"));
+    assert.match(path?.conditions ?? "", /GameFAQs Shops also lists .* at the same price in Alice's Item Shop \(Disc 2\)/);
+    assert.match(path?.conditions ?? "", /does not separately date its stock to after the attack/);
+    assert.ok(gameItems.find((item) => item.id === path?.itemId)?.sourceIds.includes("gamefaqs-shops-71891"));
   }
   assert.ok(shopPaths.find((path) => path.itemId === "game-item.stardust-rod")?.conditions?.includes("Game8's Japanese post-attack Lindblum table lists Stardust Rod for 760 Gil"));
   const softPath = shopPaths.find((path) => path.itemId === "game-item.soft");

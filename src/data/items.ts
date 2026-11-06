@@ -5739,9 +5739,9 @@ const game8PostAttackLindblumSupplyPaths: ItemAcquisitionPath[] = game8PostAttac
   shopId: "lindblum.alice-item-shop.disc-2",
   shopName: "Alice's Item Shop (Disc II)",
   cost: { currency: "gil", amount: price },
-  conditions: `Game8's Japanese post-attack Lindblum item-shop table lists ${itemName} for ${price.toLocaleString("en-US")} Gil. This is published-table evidence only; active-menu stock, exact purchase timing, and newer-release behavior remain unverified.`,
+  conditions: `Game8's Japanese "Lindblum (After Destruction)" chapter places the visit after Cid gives 3,000 Gil and lists ${itemName} for ${price.toLocaleString("en-US")} Gil. GameFAQs Shops also lists ${itemName} at the same price in Alice's Item Shop (Disc 2), though that table does not separately date its stock to after the attack. The two tables support the candidate product and price; keep the route window-unverified because active-menu stock and newer-release behavior remain unverified.`,
   walkthroughObjectiveIds: ["disc-2.return-to-lindblum.cleyra-recovery-shops", "disc-2.return-to-lindblum.optional-shop-stock"],
-  sourceIds: ["game8-lindblum-post-attack", ...(slug === "soft" ? ["game8-gold-needle", "ffwiki-translations"] : [])],
+  sourceIds: ["game8-lindblum-post-attack", "gamefaqs-shops-71891", ...(slug === "soft" ? ["game8-gold-needle", "ffwiki-translations"] : [])],
 }));
 
 const cleyraLaterRecoveryPaths: ItemAcquisitionPath[] = [
