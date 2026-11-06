@@ -17,6 +17,12 @@ const objectiveById = new Map(objectives.map((objective) => [objective.id, objec
 const chapterOrder = new Map(guideChapterSequence.map((chapterId, index) => [chapterId, index]));
 const branchEvents = movieCriticEligibleEvents.filter((event) => event.exclusiveGroupId === movieCriticExclusiveGroupId);
 
+test("ATE source links are unique per event", () => {
+  for (const event of activeTimeEvents) {
+    assert.equal(new Set(event.sourceIds).size, event.sourceIds.length, `${event.id} has duplicate source links`);
+  }
+});
+
 test("Switch is reported without a platform achievement catalog and stays excluded", () => {
   assert.equal(achievementSourceCounts.switch.count, 0);
   assert.equal(achievementSourceCounts.switch.state, "partial");
@@ -85,6 +91,7 @@ test("each supported Movie Critic catalog has an ordered 79-view single-save rou
   const gameFaqTreno79143Source = sources.find((source) => source.id === "gamefaqs-treno-79143");
   const eliteGrindTrenoSource = sources.find((source) => source.id === "elitegrindlab-treno");
   const gameGuidesMovieCriticSource = sources.find((source) => source.id === "gamerguides-movie-critic-guide");
+  const ffWikiActiveTimeEventSource = sources.find((source) => source.id === "ffwiki-active-time-event");
   assert.equal(trenoUnexpectedVisitor?.triggerMode, "context-dependent");
   assert.ok(trenoUnexpectedVisitor?.sourceIds.includes("ffextreme-treno"));
   assert.ok(trenoUnexpectedVisitor?.sourceIds.includes("gamefaqs-treno-79143"));
@@ -99,6 +106,9 @@ test("each supported Movie Critic catalog has an ordered 79-view single-save rou
   assert.ok(!trenoAteWarning?.note?.includes("keep the earlier prompt mode unverified"));
   assert.ok(trenoFirstSixStep?.detail.includes("GameFAQs 79143 distinguishes an early selectable viewing opportunity from a forced fallback"));
   assert.ok(trenoCrimeAndPunishment?.sourceIds.includes("gamerguides-movie-critic-guide"));
+  assert.ok(trenoCrimeAndPunishment?.sourceIds.includes("ffwiki-active-time-event"));
+  assert.ok(ffWikiActiveTimeEventSource?.notes.includes("corroborates the cutoff only"));
+  assert.ok(ffWikiActiveTimeEventSource?.notes.includes("does not identify prompt or automatic playback behavior"));
   assert.equal(trenoCrimeAndPunishment?.triggerMode, "player-selected");
   assert.ok(trenoCrimeAndPunishment?.note?.includes("event-specific sources establish route windows, not the exact optional prompt or automatic playback behavior"));
   assert.ok(trenoCrimeAndPunishment?.note?.includes("chart convention supports the player-selected classification"));
@@ -108,6 +118,8 @@ test("each supported Movie Critic catalog has an ordered 79-view single-save rou
   assert.ok(trenoCrimeStep?.detail.includes("player-selected classification is inferred"));
   assert.ok(trenoCrimeStep?.detail.includes("Event-specific sources establish route windows but do not state whether the ATE prompts or plays automatically"));
   assert.ok(trenoCrimeStep?.detail.includes("Gamer Guides' Movie Critic chart"));
+  assert.ok(trenoCrimeStep?.detail.includes("Final Fantasy Wiki's search-indexed ATE list"));
+  assert.ok(trenoCrimeStep?.detail.includes("does not say whether the first descent alone closes the window"));
   assert.ok(trenoCrimeStep?.text.includes("If you have already descended"));
   assert.ok(trenoCrimeStep?.detail.includes("before continuing through the dungeon"));
 

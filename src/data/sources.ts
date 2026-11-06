@@ -2816,6 +2816,14 @@ export const sources = [
     notes: "Lists Burmecia Palace as inaccessible after the story visit. It also says Fossil Roo becomes inaccessible after the party exits: Qu's Marsh is blocked by rubble and the Gargant to the Outer Continent is one-way. Jegged's missables index says the entrance can technically be revisited, but does not identify any reachable inner rooms or the Treasure Hunter's shop; GameFAQs' PlayStation re-entry answer independently says the marsh path is blocked and the outer entrance cannot be traversed in reverse. Keep the specific inner-shop access distinction and newer-release caveat visible.",
   },
   {
+    id: "ffwiki-active-time-event",
+    title: "Active Time Event",
+    publisher: "Final Fantasy Wiki (Fandom)",
+    url: "https://finalfantasy.fandom.com/wiki/Active_Time_Event",
+    accessed: "2026-11-06",
+    notes: "The search-indexed Treno ATE list says Crime And Punishment is missable if the player descends to Gargan Roo without leaving the tower. This corroborates the cutoff only; the event entry does not identify prompt or automatic playback behavior. Direct page retrieval was blocked by robots.txt, so retain this as indexed secondary evidence, not direct gameplay or release verification.",
+  },
+  {
     id: "gamefaqs-fossil-roo-reentry-qa",
     title: "Any way to re-enter Fossil Roo? — PlayStation Q&A",
     publisher: "GameFAQs",

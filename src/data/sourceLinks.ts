@@ -1764,6 +1764,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://finalfantasy.fandom.com/wiki/Unrevisitable_locations"
   },
   {
+    "id": "ffwiki-active-time-event",
+    "title": "Active Time Event",
+    "url": "https://finalfantasy.fandom.com/wiki/Active_Time_Event"
+  },
+  {
     "id": "gamefaqs-fossil-roo-reentry-qa",
     "title": "Any way to re-enter Fossil Roo? — PlayStation Q&A",
     "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/answers/123161-any-way-to-re-enter-fossil-roo"

@@ -76,6 +76,7 @@ checkUnique("walkthrough chapter", walkthroughChapters.map((chapter) => chapter.
 checkUnique("Excalibur II checkpoint", excalibur2Checkpoints.map((checkpoint) => checkpoint.id));
 checkUnique("ATE", activeTimeEvents.map((event) => event.id));
 checkUnique("ATE progress objective", activeTimeEvents.map((event) => event.objectiveId));
+for (const event of activeTimeEvents) checkUnique(`ATE source link ${event.id}`, event.sourceIds);
 checkUnique("objective dependency edge", objectiveDependencies.map((edge) => `${edge.prerequisiteObjectiveId}->${edge.dependentObjectiveId}`));
 checkUnique("guide sequence chapter", guideChapterSequence);
 checkUnique("guide sequence edge", guideSequenceEdges.map((edge) => `${edge.fromChapterId}->${edge.toChapterId}`));
@@ -1940,8 +1941,10 @@ if (
   trenoCrimeAndPunishmentEvent?.triggerMode !== "player-selected" ||
   !trenoCrimeAndPunishmentEvent.sourceIds.includes("rpgclassics-treno") ||
   !trenoCrimeAndPunishmentEvent.sourceIds.includes("steam-community-ate-guide") ||
+  !trenoCrimeAndPunishmentEvent.sourceIds.includes("ffwiki-active-time-event") ||
   !trenoCrimeAndPunishmentEvent.sourceIds.includes("gamerguides-movie-critic-guide") ||
   !trenoCrimeAndPunishmentEvent.note?.includes("chart convention supports the player-selected classification") ||
+  !trenoCrimeAndPunishmentEvent.note.includes("Final Fantasy Wiki's indexed ATE list independently says the event is missable") ||
   !trenoCrimeAndPunishmentEvent.note.includes("event-specific sources establish route windows, not the exact optional prompt or automatic playback behavior")
 ) {
   errors.push("Unexpected Visitor must retain its source-backed context-dependent mode, while Crime and Punishment keeps its inferred player-selected classification and unresolved prompt behavior explicit.");
