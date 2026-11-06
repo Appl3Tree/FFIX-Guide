@@ -48,6 +48,14 @@ export const sources = [
     notes: "The official global page was rechecked on 2026-10-30 and reports 85 achievements. It provides displayed names and descriptions, not the game's Steamworks API names; Valve documents those as separate achievement properties. The catalog has 85 stable local checklist IDs, not verified Steam-native identifiers. The 51 console gameplay criteria are represented here; Steam adds 34 additional criteria and uses a distinct name for Bloodlust's 10,000-enemy trigger. Native IDs, route triggers, and full missability remain under review.",
   },
   {
+    id: "steam-all-achievements-guide",
+    title: "All Achievements Guide ★",
+    publisher: "Steam Community",
+    url: "https://steamcommunity.com/sharedfiles/filedetails/?id=666352580",
+    accessed: "2026-11-05",
+    notes: "Player-authored achievement guide lists Wolf Insanity's Fenrir criterion and identifies Sapphire as the item that teaches Fenrir. It is supplementary route guidance, not evidence of current-release behavior.",
+  },
+  {
     id: "ios-game-center-achievements",
     title: "FINAL FANTASY IX — iOS Game Center achievements",
     publisher: "Exophase / Apple Game Center",
@@ -653,7 +661,7 @@ export const sources = [
     publisher: "GameFAQs",
     url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/codie-petie-mountain-path",
     accessed: "2026-11-04",
-    notes: "Original PlayStation route for the second Conde Petie visit, Nuptial Joy, Diamond recovery, party transition, four colored stones and Moonstone, Oglop capture, Suzuna and Stiltzkin #4, Hilgigars, and the Lucid Plains enemy/Yeti lists. It states Quina leaves on Mountain Path entry, lists Gnoll/Ochu/Troll and the Hilgigars boss table, then lists Blazer Beetle/Goblin Mage/Troll on Lucid Plains with the Friendly Yeti's 2-Ore reward. It tells the player to select the marriage response and watch Nuptial Joy without classifying playback mode. Its boss drop slots are retained as published and compared with Jegged's prose list.",
+    notes: "Original PlayStation route for the second Conde Petie visit, Nuptial Joy, Diamond recovery, party transition, four colored stones and Moonstone, Oglop capture, Suzuna and Stiltzkin #4, Hilgigars, and the Lucid Plains enemy/Yeti lists. It states Quina leaves on Mountain Path entry and lists Eiko in the active party before Hilgigars, whose boss table is compared with Jegged's prose list. It then lists Blazer Beetle/Goblin Mage/Troll on Lucid Plains with the Friendly Yeti's 2-Ore reward. It tells the player to select the marriage response and watch Nuptial Joy without classifying playback mode.",
   },
   {
     id: "gamefaqs-mountain-path-return-29957",
@@ -1102,6 +1110,14 @@ export const sources = [
     url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/9801",
     accessed: "2026-11-02",
     notes: "Older original PlayStation walkthrough. Its Disc III Alexandria and Treno equipment lists include Glass Armlet for 250 Gil, while its Lindblum Disc III list omits the armlet. This is positive Treno stock evidence that conflicts with the newer GameFAQs Shops table and older GameFAQs item/equipment references, which list Treno only on Disc II; it does not establish actual in-game access or the stock-change trigger. The Lindblum omission is source-specific and does not prove the sale is unavailable. Its South Gate Citadel table names a consumables-only Item Shop, while a separate Summit Station (South Gate) table lists the equipment stock, including Silver Gloves and Iron Helm. The walkthrough does not label this equipment stock as Disc III or describe later access, so these named tables do not resolve Caves of Narshe's generic Disc III South Gate listing or prove that no other counter exists. Its post-attack Disc II Dragon's Gate shop list omits Remedy. GameFAQs Items names the gate merchant as a 300-Gil Remedy seller, and RPGClassics plus Final Fantasy Wiki's indexed listings also show the sale; this table omission is counterevidence, not proof of absent live stock."
+  },
+  {
+    id: "gamefaqs-walkthrough-9801-eiko-fenrir",
+    title: "Eidolons — Final Fantasy IX walkthrough reference",
+    publisher: "GameFAQs",
+    url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/9801",
+    accessed: "2026-11-05",
+    notes: "Scoped entry from the original PlayStation walkthrough: it says Eiko has the Sapphire Gem when she joins and lists Fenrir as her Sapphire-taught summon, making the early Hilgigars route available. It does not verify current-release behavior.",
   },
   {
     id: "ffwiki-magician-cloak",

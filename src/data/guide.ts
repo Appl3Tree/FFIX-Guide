@@ -1761,6 +1761,16 @@ const objectiveRecords: GameObjective[] = [
     verification: "partial",
   },
   {
+    id: "disc-2.conde-petie-mountain-path.fenrir-summon",
+    title: "Summon Fenrir once with Eiko for Wolf Insanity",
+    category: "achievement",
+    sourceIds: ["steam-achievements", "steam-all-achievements-guide", "ios-game-center-achievements", "android-google-play-achievements", "gamefaqs-conde-petie-mountain-path-71891", "gamefaqs-walkthrough-9801-eiko-fenrir"],
+    chapterIds: ["disc-2.conde-petie-mountain-path"],
+    achievementPlatforms: ["steam", "ios", "android"],
+    profileIds: ["achievements", "custom"],
+    verification: "partial",
+  },
+  {
     id: "disc-2.conde-petie-mountain-path.friendly-yeti",
     title: "Feed two Ore to the friendly Yeti on the Lucid Plains route",
     category: "side-content",

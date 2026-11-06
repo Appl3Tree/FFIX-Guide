@@ -34,6 +34,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://steamcommunity.com/stats/377840/achievements"
   },
   {
+    "id": "steam-all-achievements-guide",
+    "title": "All Achievements Guide ★",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=666352580"
+  },
+  {
     "id": "ios-game-center-achievements",
     "title": "FINAL FANTASY IX — iOS Game Center achievements",
     "url": "https://www.exophase.com/game/final-fantasy-ix-apple/achievements/"
@@ -691,6 +696,11 @@ export const sourceLinks: SourceLink[] = [
   {
     "id": "gamefaqs-walkthrough-9801",
     "title": "Final Fantasy IX Walkthrough (Part 2 of 2) — _ATadeo_",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/9801"
+  },
+  {
+    "id": "gamefaqs-walkthrough-9801-eiko-fenrir",
+    "title": "Eidolons — Final Fantasy IX walkthrough reference",
     "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/9801"
   },
   {

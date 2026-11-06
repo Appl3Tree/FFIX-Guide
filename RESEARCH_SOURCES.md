@@ -1,5 +1,11 @@
 # Research sources and method
 
+## Wolf Insanity route checkpoint (2026-11-05)
+
+- [GameFAQs' original PlayStation walkthrough](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/9801) says Eiko has the Sapphire Gem when she joins and identifies Fenrir as the summon learned from it. Its [Mountain Path route](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/codie-petie-mountain-path) lists Eiko in the active party before Hilgigars, so that battle is an early sourced opportunity to summon Fenrir.
+- The [Steam achievement guide](https://steamcommunity.com/sharedfiles/filedetails/?id=666352580) lists Wolf Insanity's “Summon the eidolon Fenrir” criterion. The current guide maps the actionable checkpoint only to Steam, iOS, and Android catalogs; those sources include the criterion, while the reviewed PS4/Xbox catalogs do not.
+- These PlayStation/Steam references establish a published route, not current-release behavior. No game installation or CrossOver access was used.
+
 ## GameFAQs Asura's Rod inventory crosswalk (2026-11-05)
 
 - [GameFAQs Items](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/items) distinguishes its equipment `#` end-inventory column from the separate Buy/Synth acquisition column, and notes that the final field is the sell value. Its Asura's Rod row reports `# 2`, Buy/Synth `2`, and a 1,590-Gil sell value.

@@ -237,9 +237,10 @@ const steamAchievementGuideMap: Record<string, Pick<SteamAchievement, "guideObje
     guideNote: "Cast Black Magic in battles as you progress. This is cumulative and has no unique story cutoff.",
   },
   "wolf-insanity": {
-    guideChapterIds: ["disc-2.return-to-madain-sari", "disc-2.conde-petie-mountain-path"],
-    guideNote: "After Eiko joins, summon Fenrir in any battle. The Hilgigars encounter is an early convenient opportunity.",
-    guideSourceIds: ["jegged-achievements"],
+    guideObjectiveIds: ["disc-2.conde-petie-mountain-path.fenrir-summon"],
+    guideChapterIds: ["disc-2.conde-petie-mountain-path", "disc-2.return-to-madain-sari"],
+    guideNote: "After Eiko joins, summon Fenrir in any battle. The Hilgigars encounter is an early convenient opportunity; this achievement is listed for Steam, iOS, and Android, not the PS4 or Xbox catalogs.",
+    guideSourceIds: ["jegged-achievements", "steam-all-achievements-guide", "gamefaqs-conde-petie-mountain-path-71891", "gamefaqs-walkthrough-9801-eiko-fenrir"],
   },
   "take-to-the-skies": { guideObjectiveIds: ["disc-3.aerial-exploration.take-to-the-skies"] },
   "the-best-offense": {
