@@ -14816,6 +14816,32 @@ if (
 ) {
   errors.push("Ninja Gear's Locomotion claim must retain the GameFAQs item and RPGClassics listings; GameFAQs' ability table omits it.");
 }
+const expectedItemAbilityLearningNotes: Record<string, { status: "not-equippable" | "none-listed"; sourceIds: string[] }> = {
+  "game-item.wing-edge": { status: "not-equippable", sourceIds: ["gamefaqs-items-71891", "gamefaqs-equipment-33383"] },
+  "game-item.pinwheel": { status: "not-equippable", sourceIds: ["gamefaqs-items-71891", "gamefaqs-equipment-33383"] },
+  "game-item.rising-sun": { status: "not-equippable", sourceIds: ["gamefaqs-items-71891", "gamefaqs-equipment-33383"] },
+  "game-item.save-the-queen": { status: "none-listed", sourceIds: ["gamefaqs-items-71891"] },
+  "game-item.tin-armor": { status: "none-listed", sourceIds: ["gamefaqs-items-71891"] },
+};
+const itemsWithAbilityLearningNotes = gameItems.filter((item) => item.abilityLearningNote);
+if (
+  itemsWithAbilityLearningNotes.length !== Object.keys(expectedItemAbilityLearningNotes).length ||
+  itemsWithAbilityLearningNotes.some((item) => !expectedItemAbilityLearningNotes[item.id])
+) {
+  errors.push("Item ability-learning disposition notes must remain limited to the five explicitly reviewed equipment exceptions.");
+}
+for (const [itemId, expected] of Object.entries(expectedItemAbilityLearningNotes)) {
+  const item = gameItems.find((entry) => entry.id === itemId);
+  const note = item?.abilityLearningNote;
+  if (
+    !note || note.status !== expected.status ||
+    JSON.stringify(note.sourceIds) !== JSON.stringify(expected.sourceIds) ||
+    expected.sourceIds.some((sourceId) => !sourceIds.has(sourceId) || !item?.sourceIds.includes(sourceId)) ||
+    equipmentAbilityClaims.some((claim) => claim.itemId === itemId)
+  ) {
+    errors.push(`${itemId} must retain its source-backed ability-learning disposition and have no equipment ability claims.`);
+  }
+}
 const equipmentAbilityItemIds = new Set(equipmentAbilityClaims.map((claim) => claim.itemId));
 const equipmentAbilityChapterOrder = new Map(guideAreas.map((chapter, index) => [chapter.id, index] as const));
 const expectedEquipmentAbilityChapters = new Map<string, Set<string>>();

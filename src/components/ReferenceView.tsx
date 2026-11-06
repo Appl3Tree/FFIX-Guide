@@ -7,7 +7,7 @@ import { characterCommandReference } from "../data/characterCommands";
 import { tetraMasterCards } from "../data/tetraMasterCards";
 import { equipmentAbilityChapterIds } from "../data/equipmentAbilityChapters";
 import { enemyCatalogCoverage, enemyEncounters, enemyRecords, type EnemyFact, type EnemyRecord } from "../data/enemies";
-import { equipmentAbilityClaims, gameItems, itemAcquisitionPaths, itemCategoryGuidance, sourceInventoryTargets, type EquipmentAbilityClaim, type GameItem, type ItemAcquisitionPath, type ItemCategoryGuidance, type ItemInventoryTarget } from "../data/items";
+import { equipmentAbilityClaims, gameItems, itemAcquisitionPaths, itemCategoryGuidance, sourceInventoryTargets, type EquipmentAbilityClaim, type GameItem, type ItemAbilityLearningNote, type ItemAcquisitionPath, type ItemCategoryGuidance, type ItemInventoryTarget } from "../data/items";
 import { gameRouteEdges, guideChapterSequence } from "../data/progression";
 import { arcs, guideAreas, missables, objectives, referenceInventory, sideContentInventory, type MissableRecord } from "../data/guide";
 import { sources } from "../data/sources";
@@ -68,12 +68,18 @@ const inventoryTargetBasisLabels: Record<ItemInventoryTarget["basis"], string> =
   "buy-column-total": "Buy / synthesis total",
 };
 
+const abilityLearningStatusLabels: Record<ItemAbilityLearningNote["status"], string> = {
+  "not-equippable": "Not equippable; Throw ammunition",
+  "none-listed": "No abilities listed in cited item table",
+};
+
 type ItemReferenceRecord = {
   item: GameItem;
   paths: ItemAcquisitionPath[];
   targets: ItemInventoryTarget[];
   categoryGuidance: ItemCategoryGuidance[];
   abilities: EquipmentAbilityClaim[];
+  abilityLearningNote?: ItemAbilityLearningNote;
   searchText: string;
 };
 
@@ -127,6 +133,12 @@ function ItemReferenceEntry({ entry, onOpenChapter }: {
         <ul className="item-reference-target-list">{entry.abilities.map((claim) => <li key={claim.id}>
           <strong>{claim.abilityName}</strong><p>Coverage: {claim.verification}.</p><div className="item-reference-sources">{sourceLinks(claim.sourceIds)}</div>
         </li>)}</ul>
+      </section>}
+      {entry.abilityLearningNote && <section className="item-reference-group" aria-label={`${entry.item.name} ability-learning status`}>
+        <h3>Ability-learning status</h3>
+        <p><strong>{abilityLearningStatusLabels[entry.abilityLearningNote.status]}</strong></p>
+        <p>{entry.abilityLearningNote.interpretation}</p>
+        <div className="item-reference-sources">{sourceLinks(entry.abilityLearningNote.sourceIds)}</div>
       </section>}
       <section className="item-reference-group" aria-label={`${entry.item.name} catalog sources`}>
         <h3>Item record sources</h3><div className="item-reference-sources">{sourceLinks(entry.item.sourceIds)}</div>
@@ -283,10 +295,12 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
       const targets = [...(targetsByItem.get(item.id) ?? [])].sort(sortByChapter);
       const categoryGuidance = itemCategoryGuidance.filter((guidance) => guidance.category === item.category);
       const abilities = [...(abilitiesByItem.get(item.id) ?? [])].sort((left, right) => left.abilityName.localeCompare(right.abilityName));
+      const abilityLearningNote = item.abilityLearningNote;
       const searchText = [
         item.name,
         item.id,
         item.category,
+        ...(abilityLearningNote ? [abilityLearningStatusLabels[abilityLearningNote.status], abilityLearningNote.interpretation, ...abilityLearningNote.sourceIds.map((sourceId) => sourceById.get(sourceId)?.title ?? sourceId)] : []),
         ...item.sourceIds.map((sourceId) => sourceById.get(sourceId)?.title ?? sourceId),
         ...paths.flatMap((path) => [
           path.shopName,
@@ -303,7 +317,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
         ...categoryGuidance.flatMap((guidance) => [guidance.title, guidance.interpretation, ...guidance.sourceIds.map((sourceId) => sourceById.get(sourceId)?.title ?? sourceId)]),
         ...abilities.flatMap((claim) => [claim.abilityName, ...claim.sourceIds.map((sourceId) => sourceById.get(sourceId)?.title ?? sourceId)]),
       ].filter(Boolean).join(" ").toLowerCase();
-      return { item, paths, targets, categoryGuidance, abilities, searchText };
+      return { item, paths, targets, categoryGuidance, abilities, abilityLearningNote, searchText };
     }).sort((left, right) => left.item.name.localeCompare(right.item.name));
   }, []);
   const normalizedItemQuery = itemQuery.trim().toLowerCase();
