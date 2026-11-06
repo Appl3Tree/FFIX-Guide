@@ -1,5 +1,10 @@
 # Research sources and method
 
+## Guest-character equipment reference crosswalk (2026-11-06)
+
+- [GameFAQs Items](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/items) explains that gray item locations can be equipment permanently locked to guest characters. Its rows list Cinna's Hammer and Blank's Iron Sword as unequippable, Marcus's Iron Sword without that qualifier, and Beatrix's Disc II Iron Helm, Chain Mail, Desert Boots, and Save the Queen as unequippable.
+- The item catalog records these as separate `starting-equipment` paths rather than player-inventory copies. Marcus's transfer into shared inventory remains unverified. The PlayStation reference is source evidence only; no live menu or modern-release behavior is inferred.
+
 ## Dagger acquisition cross-check (2026-11-06)
 
 - [GameFAQs Items](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/items) lists Dagger as Zidane's initial weapon, an Ipsen's Castle entrance chest, and a seller at Dali, Lindblum (Discs I–II), Treno, Madain Sari, and Bran Bal. Its [Shops tables](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops) price it at 320 Gil in Dali, pre-Cleyra and Disc II Lindblum, Treno, and Madain Sari; RPGClassics also lists it in Madain Sari stock.
