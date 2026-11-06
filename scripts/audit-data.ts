@@ -14085,6 +14085,7 @@ const ipsensStockRouteMismatch = ipsensEquipmentPaths.some(({ slug, item, paths 
     return path.availability !== "window-unverified"
       || !path.conditions.includes("GameFAQs Shops and Final Fantasy Online")
       || !path.conditions.includes("Moogle FAQ's Kumool inventory lists 21 products but omits Coronet")
+      || !path.conditions.includes("MemoriasFF's directly readable general Ipsen table also lists 21 equipment products and omits Coronet")
       || !path.conditions.includes("same FAQ lists Coronet at Moorock's Bran Bal Mogshop for 4,400 Gil")
       || !path.sourceIds.includes("gamefaqs-moogle-faq-23306")
       || !path.conditions.includes("DrSlice classifies Kumool's Mogshop there as a Disc III shop")
@@ -14100,12 +14101,14 @@ const ipsensStockRouteMismatch = ipsensEquipmentPaths.some(({ slug, item, paths 
       || !path.sourceIds.includes("icksmehl-shops-disc-4")
       || !path.sourceIds.includes("cavesofnarshe-ff9-disc-3-map")
       || !path.sourceIds.includes("cavesofnarshe-ff9-disc-4-map")
+      || !path.sourceIds.includes("memoriasff-ff9-shops")
       || !item.sourceIds.includes("ffonline-ipsens-castle")
       || !item.sourceIds.includes("gamefaqs-moogle-faq-23306")
       || !item.sourceIds.includes("ffwiki-shops")
       || !item.sourceIds.includes("gamefaqs-equipment-33383")
       || !item.sourceIds.includes("icksmehl-shops-disc-3")
-      || !item.sourceIds.includes("icksmehl-shops-disc-4");
+      || !item.sourceIds.includes("icksmehl-shops-disc-4")
+      || !item.sourceIds.includes("memoriasff-ff9-shops");
   }
   return false;
 });

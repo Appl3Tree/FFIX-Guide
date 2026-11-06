@@ -3364,22 +3364,26 @@ test("Ipsen's disputed Coronet seller candidate has a dedicated displayed-stock 
     "gamefaqs-moogle-faq-23306",
     "cavesofnarshe-ff9-disc-3-map",
     "cavesofnarshe-ff9-disc-4-map",
+    "memoriasff-ff9-shops",
   ].every((sourceId) => objective?.sourceIds.includes(sourceId)));
   assert.equal(path?.availability, "window-unverified");
   assert.equal(path?.method, "mogshop");
   assert.equal(path?.cost?.amount, 4400);
   assert.ok(path?.walkthroughObjectiveIds?.includes(objectiveId));
   assert.ok(path?.sourceIds.includes("gamefaqs-moogle-faq-23306"));
+  assert.ok(path?.sourceIds.includes("memoriasff-ff9-shops"));
+  assert.ok(gameItems.find((entry) => entry.id === "game-item.coronet")?.sourceIds.includes("memoriasff-ff9-shops"));
   assert.ok(gameItems.find((entry) => entry.id === "game-item.coronet")?.sourceIds.includes("cavesofnarshe-ff9-disc-3-map"));
   assert.ok(gameItems.find((entry) => entry.id === "game-item.coronet")?.sourceIds.includes("cavesofnarshe-ff9-disc-4-map"));
   assert.ok(path?.sourceIds.includes("cavesofnarshe-ff9-disc-3-map"));
   assert.ok(path?.sourceIds.includes("cavesofnarshe-ff9-disc-4-map"));
   assert.ok(shopStep?.objectiveIds?.includes(objectiveId));
   assert.match(shopStep?.text ?? "", /whether the 4,400-Gil item is actually listed/);
-  assert.ok(["ffonline-ipsens-castle", "drslice-ff9-shops", "icksmehl-shops-disc-3", "icksmehl-shops-disc-4", "cavesofnarshe-ff9-disc-3-map", "cavesofnarshe-ff9-disc-4-map"]
+  assert.ok(["ffonline-ipsens-castle", "drslice-ff9-shops", "icksmehl-shops-disc-3", "icksmehl-shops-disc-4", "cavesofnarshe-ff9-disc-3-map", "cavesofnarshe-ff9-disc-4-map", "memoriasff-ff9-shops"]
     .every((sourceId) => section?.sourceIds.includes(sourceId)));
   assert.match(shopStep?.detail ?? "", /GameFAQs Shops lists Coronet for 4,400 Gil, but GameFAQs Items and RPGClassics do not/);
   assert.match(shopStep?.detail ?? "", /Caves of Narshe's search-indexed Disc III Ipsen table lists Needle Fork but omits Coronet/);
+  assert.match(shopStep?.detail ?? "", /MemoriasFF's directly accessible general Ipsen table also lists 21 equipment products and omits Coronet/);
   assert.match(shopStep?.detail ?? "", /directly accessible Disc IV map area index labels Ipsen's Castle 'No Shops'/);
   assert.match(shopStep?.detail ?? "", /Moorock's Bran Bal shop for 4,400 Gil/);
   for (const sourceId of objective?.sourceIds ?? []) {

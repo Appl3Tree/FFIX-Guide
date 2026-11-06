@@ -3877,7 +3877,7 @@ export const sources = [
     publisher: "Memorias FF",
     url: "https://www.memoriasff.com/saga/ff9/tiendas",
     accessed: "2026-11-06",
-    notes: "The directly accessible Spanish shop guide separates Esto Gaza's stock before Desert Palace from its later stock. The initial table lists Dagas de mitrilo (Mythril Dagger) for 950 Gil; the later table omits it. This supports an original-PlayStation published seller window and price, with the localized item mapping corroborated by the English item/shop sources. The table does not verify live menus or release-specific behavior, and its later omission is scoped to that table.",
+    notes: "The directly accessible Spanish shop guide separates Esto Gaza's stock before Desert Palace from its later stock. The initial table lists Dagas de mitrilo (Mythril Dagger) for 950 Gil; the later table omits it. This supports an original-PlayStation published seller window and price, with the localized item mapping corroborated by the English item/shop sources. Its general Ipsen Castle table lists 21 equipment products and no Coronet; it gives no disc label or completeness statement, so this is table-scoped counterevidence to the positive GameFAQs seller row, not proof the live shop lacks the item. The table does not verify live menus or release-specific behavior, and its later omission is scoped to that table.",
   },
   {
     id: "ffonline-esto-gaza",
