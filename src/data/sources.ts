@@ -1288,6 +1288,14 @@ export const sources = [
     notes: "The directly accessible Japanese map labels Wendy's eight-supply table and Goldpiler's 14-product weapon/armor table as Disc II–III shop information. Opa-Til lists Multina Racket for 750 Gil and Magician Cloak for 1,850, matching the shared tables but differing from Xiamut's 700-Gil and 2,000-Gil entries. Its Stardust Rod row lists 760 Gil, agreeing with RPGClassics, Xiamut, Cour89, and DrSlice but differing from GameFAQs Shops' 750 and Caves of Narshe's Disc II map at 1,100. This dates Opa-Til's published tables only; it does not establish Disc IV stock, a live menu, or platform/build behavior.",
   },
   {
+    id: "opatil-lindblum-lower-shop",
+    title: "Lindblum Castle Lower-Level Map and Shop Tables",
+    publisher: "Opa-Til",
+    url: "https://ff9.opatil.com/map/m17.html",
+    accessed: "2026-11-06",
+    notes: "Directly accessible Japanese map for Lindblum Castle's lower level. It labels a general-shop table as Disc II and lists Remedy for 300 Gil. The page uses an area-level shop heading rather than explicitly naming the Dragon's Gate Merchant; mapping the lower-level table to that route is an inference from the location and the matching Disc II stock crosswalk. This is published-table evidence, not live-menu or modern-release verification, and it does not resolve the omissions in GameFAQs Shops and Xiamut.",
+  },
+  {
     id: "drslice-conde-petie-weapons",
     title: "Goldpiler's Weapons Shop — Final Fantasy IX",
     publisher: "DrSlice",

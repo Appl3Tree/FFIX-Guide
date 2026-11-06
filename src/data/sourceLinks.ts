@@ -809,6 +809,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://ff9.opatil.com/map/m39.html"
   },
   {
+    "id": "opatil-lindblum-lower-shop",
+    "title": "Lindblum Castle Lower-Level Map and Shop Tables",
+    "url": "https://ff9.opatil.com/map/m17.html"
+  },
+  {
     "id": "drslice-conde-petie-weapons",
     "title": "Goldpiler's Weapons Shop — Final Fantasy IX",
     "url": "https://www.drslice.com/games/ff9/shop/17"
