@@ -10702,7 +10702,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     shopId: "lindblum.dragons-gate-merchant",
     shopName: "Dragon's Gate Merchant (Disc II; Remedy table conflict)",
     cost: { currency: "gil", amount: 300 },
-    conditions: "GameFAQs Items names the Disc II Dragon's Gate Merchant as a Remedy seller. RPGClassics' direct Dragon's Gate table and Final Fantasy Wiki's indexed item/shop pages list Remedy for 300 Gil, while the GameFAQs Shops table and older _ATadeo_ post-attack Dragon's Gate list omit it. Treat this as a source-conflicted, window-unverified candidate; omissions do not prove the displayed stock is absent. Inspect the menu before relying on the purchase, and verify later stock and release behavior separately.",
+    conditions: "RPGClassics' directly readable Disc II Dragon's Gate shop table lists Remedy for 300 Gil, and Final Fantasy Wiki's indexed item/shop pages report the same seller and price. GameFAQs Items says Remedy is sold in most late-game item shops but does not name Dragon's Gate. GameFAQs Shops' Disc II table and older _ATadeo_ post-attack Dragon's Gate list omit it. Treat this as a source-conflicted, window-unverified candidate; these table omissions do not prove the displayed stock is absent. Inspect the menu before relying on the purchase, and verify later stock and release behavior separately.",
     walkthroughObjectiveIds: ["disc-2.return-to-lindblum.optional-shop-stock"],
     sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "rpgclassics-shops", "ffwiki-shops", "ffwiki-remedy-ix", "gamefaqs-walkthrough-9801"],
   },

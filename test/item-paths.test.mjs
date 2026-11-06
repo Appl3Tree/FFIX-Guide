@@ -3394,6 +3394,8 @@ test("Disc II Lindblum and Dragon's Gate shop paths link to the departure stock 
   const shopsSource = sources.find((source) => source.id === "gamefaqs-shops-71891");
   const routeSource = sources.find((source) => source.id === "gamefaqs-return-to-lindblum-71891");
   const strategyWikiSource = sources.find((source) => source.id === "strategywiki-lindblum");
+  const remedyItemsSource = sources.find((source) => source.id === "gamefaqs-items-71891");
+  const remedyAtadeoSource = sources.find((source) => source.id === "gamefaqs-walkthrough-9801");
   const remedyPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.dragon-gate-remedy-shop-candidate");
 
   assert.equal(stockObjective?.category, "collection");
@@ -3412,8 +3414,14 @@ test("Disc II Lindblum and Dragon's Gate shop paths link to the departure stock 
   assert.ok(stockObjective?.sourceIds.includes("strategywiki-lindblum"));
   assert.ok(departureSection?.sourceIds.includes("strategywiki-lindblum"));
   assert.equal(remedyPath?.availability, "window-unverified");
+  assert.match(remedyPath?.conditions ?? "", /GameFAQs Items says Remedy is sold in most late-game item shops but does not name Dragon's Gate/);
+  assert.match(remedyPath?.conditions ?? "", /RPGClassics' directly readable Disc II Dragon's Gate shop table lists Remedy for 300 Gil/);
+  assert.doesNotMatch(remedyPath?.conditions ?? "", /GameFAQs Items names the Disc II Dragon's Gate Merchant as a Remedy seller/);
+  assert.match(remedyItemsSource?.notes ?? "", /For Remedy, the item row only says it is bought in most late-game item shops; it does not name Dragon's Gate\./);
+  assert.match(remedyAtadeoSource?.notes ?? "", /GameFAQs Items says Remedy is bought in most late-game item shops without naming Dragon's Gate/);
   assert.ok(remedyPath?.sourceIds.includes("strategywiki-lindblum"));
   assert.match(remedyPath?.conditions ?? "", /earlier table does not resolve post-attack Disc II stock/);
+  assert.match(gateStep?.detail ?? "", /GameFAQs Items says Remedy is sold in most late-game item shops but does not identify Dragon's Gate/);
   assert.match(gateStep?.detail ?? "", /StrategyWiki's search-indexed After the Hunt table also omits Remedy/);
 
   for (const [pathId, itemId, price, shopName] of expected) {

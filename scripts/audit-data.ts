@@ -14806,6 +14806,8 @@ if (
   errors.push("The five Disc II Lindblum and Dragon's Gate shop paths must link exact prices to the departure stock review, preserving the city lockout and separating Bandana's purchase from its chest pickup.");
 }
 const returnLindblumRemedyPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.dragon-gate-remedy-shop-candidate");
+const returnLindblumRemedyItemsSource = sources.find((source) => source.id === "gamefaqs-items-71891");
+const returnLindblumRemedyAtadeoSource = sources.find((source) => source.id === "gamefaqs-walkthrough-9801");
 if (
   !returnLindblumRemedyPath ||
   returnLindblumRemedyPath.itemId !== "game-item.remedy" ||
@@ -14815,10 +14817,16 @@ if (
   returnLindblumRemedyPath.shopId !== "lindblum.dragons-gate-merchant" ||
   returnLindblumRemedyPath.shopName !== "Dragon's Gate Merchant (Disc II; Remedy table conflict)" ||
   returnLindblumRemedyPath.cost?.amount !== 300 ||
+  !returnLindblumRemedyPath.conditions?.includes("GameFAQs Items says Remedy is sold in most late-game item shops but does not name Dragon's Gate") ||
+  !returnLindblumRemedyPath.conditions?.includes("RPGClassics' directly readable Disc II Dragon's Gate shop table lists Remedy for 300 Gil") ||
+  returnLindblumRemedyPath.conditions.includes("GameFAQs Items names the Disc II Dragon's Gate Merchant as a Remedy seller") ||
+  !returnLindblumRemedyItemsSource?.notes.includes("For Remedy, the item row only says it is bought in most late-game item shops; it does not name Dragon's Gate.") ||
+  !returnLindblumRemedyAtadeoSource?.notes.includes("GameFAQs Items says Remedy is bought in most late-game item shops without naming Dragon's Gate") ||
   !returnLindblumRemedyPath.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.optional-shop-stock") ||
   !["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "rpgclassics-shops", "ffwiki-shops", "ffwiki-remedy-ix", "gamefaqs-walkthrough-9801", "strategywiki-lindblum"].every((sourceId) => returnLindblumRemedyPath.sourceIds.includes(sourceId)) ||
   !returnLindblumRemedyPath.sourceIds.every((sourceId) => returnLindblumShopObjective?.sourceIds.includes(sourceId)) ||
   !returnLindblumGateShopStep?.text.includes("optional Remedy at 300 Gil") ||
+  !returnLindblumGateShopStep.detail?.includes("GameFAQs Items says Remedy is sold in most late-game item shops but does not identify Dragon's Gate") ||
   !returnLindblumGateShopStep.detail?.includes("GameFAQs Shops' and Xiamut's 21-product gate tables, and older _ATadeo_'s post-attack gate list, omit Remedy") ||
   !returnLindblumGateShopStep.detail?.includes("StrategyWiki's search-indexed After the Hunt table also omits Remedy") ||
   !returnLindblumGateShopStep.detail?.includes("The Remedy path stays `window-unverified`")
