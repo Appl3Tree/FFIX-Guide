@@ -2032,9 +2032,9 @@ export const gameRouteCutoffs: GameRouteCutoff[] = [
   {
     id: "cutoff.return-to-lindblum.dragon-gate-equipment-stock",
     edgeId: "story.return-to-lindblum-to-journey-to-outer-continent",
-    title: "Dragon's Gate equipment stock before the Outer Continent",
+    title: "Dragon's Gate listed stock before the Outer Continent",
     certainty: "source-supported",
-    trigger: "Before proceeding from Dragon's Gate to the Outer Continent, review the 13 equipment products Rapla lists for this counter and buy any copies wanted from this seller. Check the displayed price for Stardust Rod because Rapla and GameFAQs Shops differ.",
+    trigger: "Before proceeding from Dragon's Gate to the Outer Continent, review the 13 equipment products and eight common supplies GameFAQs Shops lists for this counter and buy any copies wanted from this seller. Rapla says the counter is usable only before the Outer Continent; its table lists equipment but not the supplies. Check the displayed price for Stardust Rod because Rapla and GameFAQs Shops differ.",
     missableIds: ["missable.disc-2.return-to-lindblum.dragon-gate-equipment-stock"],
     sourceIds: ["rapla-ff9-shops", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891"],
   },

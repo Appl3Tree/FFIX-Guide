@@ -5755,10 +5755,19 @@ const raplaDragonGateEquipmentItemIds = [
   "game-item.mythril-helm", "game-item.chain-plate", "game-item.mythril-vest", "game-item.adaman-vest",
   "game-item.mythril-armor",
 ] as const;
+const raplaDragonGateSupplyItemIds = [
+  "game-item.potion", "game-item.phoenix-down", "game-item.echo-screen", "game-item.soft",
+  "game-item.antidote", "game-item.eye-drops", "game-item.annoyntment", "game-item.tent",
+] as const;
 const raplaDragonGateEquipmentPaths = itemAcquisitionPaths.filter((path) =>
   path.chapterId === "disc-2.return-to-lindblum" &&
   path.shopId === "lindblum.dragons-gate-merchant" &&
   raplaDragonGateEquipmentItemIds.includes(path.itemId as typeof raplaDragonGateEquipmentItemIds[number]),
+);
+const raplaDragonGateSupplyPaths = itemAcquisitionPaths.filter((path) =>
+  path.chapterId === "disc-2.return-to-lindblum" &&
+  path.shopId === "lindblum.dragons-gate-merchant" &&
+  raplaDragonGateSupplyItemIds.includes(path.itemId as typeof raplaDragonGateSupplyItemIds[number]),
 );
 const raplaDragonGateObjective = objectivesById.get("disc-2.return-to-lindblum.optional-shop-stock");
 const raplaDragonGateChapter = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.return-to-lindblum");
@@ -5771,6 +5780,7 @@ const raplaDragonGateDepartureSection = raplaDragonGateChapter?.sections.find((s
 );
 const raplaDragonGateShopSource = sources.find((source) => source.id === "rapla-ff9-shops");
 const raplaDragonGateCutoffWarning = missables.find((missable) => missable.id === "missable.disc-2.return-to-lindblum.dragon-gate-equipment-stock");
+const raplaDragonGateRouteCutoff = gameRouteCutoffs.find((cutoff) => cutoff.id === "cutoff.return-to-lindblum.dragon-gate-equipment-stock");
 if (
   raplaDragonGateEquipmentPaths.length !== 13 || new Set(raplaDragonGateEquipmentPaths.map((path) => path.itemId)).size !== 13 ||
   raplaDragonGateEquipmentItemIds.some((itemId) => {
@@ -5785,11 +5795,29 @@ if (
       !path.conditions.includes("live stock and newer-release behavior remain unverified") ||
       !item?.sourceIds.includes("rapla-ff9-shops");
   }) ||
+  raplaDragonGateSupplyPaths.length !== 8 || new Set(raplaDragonGateSupplyPaths.map((path) => path.itemId)).size !== 8 ||
+  raplaDragonGateSupplyItemIds.some((itemId) => {
+    const path = raplaDragonGateSupplyPaths.find((candidate) => candidate.itemId === itemId);
+    const item = gameItems.find((candidate) => candidate.id === itemId);
+    return !path || path.method !== "shop" || path.availability !== "limited-window" ||
+      path.recommendedBeforeChapterId !== "disc-2.return-to-lindblum" ||
+      !path.sourceIds.includes("rapla-ff9-shops") || !path.sourceIds.includes("gamefaqs-shops-71891") ||
+      !path.conditions?.includes("GameFAQs Shops lists this supply in its Disc II Dragon's Gate table") ||
+      !path.conditions.includes("Rapla's separate shop-level note says the Dragon's Gate counter is usable only before going to the Outer Continent") ||
+      !path.conditions.includes("its product table does not enumerate this supply") ||
+      !path.conditions.includes("live stock and newer-release behavior remain unverified") ||
+      !item?.sourceIds.includes("rapla-ff9-shops");
+  }) ||
   !raplaDragonGateEquipmentPaths.find((path) => path.itemId === "game-item.stardust-rod")?.conditions.includes("Rapla lists Stardust Rod for 760 Gil, versus 750 Gil in GameFAQs Shops") ||
   !raplaDragonGateShopSource?.notes.includes("Dragon's Gate table lists all 13 equipment products") ||
   !raplaDragonGateShopSource.notes.includes("only before going to the Outer Continent") ||
+  !raplaDragonGateShopSource.notes.includes("GameFAQs Shops separately lists eight common supplies at the same counter") ||
+  !raplaDragonGateShopSource.notes.includes("Rapla itself does not list their products") ||
   !raplaDragonGateShopSource.notes.includes("Stardust Rod for 760 Gil, versus 750 Gil in GameFAQs Shops") ||
   !raplaDragonGateObjective?.sourceIds.includes("rapla-ff9-shops") ||
+  !raplaDragonGateCutoffWarning?.title.includes("21 listed products") ||
+  !raplaDragonGateCutoffWarning.note?.includes("the 13 equipment products and eight common supplies") ||
+  !raplaDragonGateRouteCutoff?.trigger.includes("eight common supplies") ||
   raplaDragonGateCutoffWarning?.objectiveId !== "disc-2.return-to-lindblum.optional-shop-stock" ||
   !raplaDragonGateCutoffWarning?.warningChapterIds?.includes("disc-2.return-to-lindblum") ||
   !raplaDragonGateCutoffWarning?.sourceIds.includes("rapla-ff9-shops") ||
@@ -5798,12 +5826,12 @@ if (
   !raplaDragonGateShopStep?.detail?.includes("Rapla's Japanese Dragon's Gate table says this counter is usable only before going to the Outer Continent") ||
   !raplaDragonGateShopStep.detail.includes("See the gate checkpoint below for the Stardust Rod price conflict") ||
   !raplaDragonGateDepartureSection?.sourceIds.includes("rapla-ff9-shops") ||
-  !raplaDragonGateStep?.detail?.includes("Rapla's Japanese Dragon's Gate table also lists all 13 equipment products") ||
+  !raplaDragonGateStep?.detail?.includes("Rapla's Japanese Dragon's Gate table lists all 13 equipment products") ||
   !raplaDragonGateStep.detail.includes("only before going to the Outer Continent") ||
   !raplaDragonGateStep.detail.includes("Rapla lists Stardust Rod at 760 Gil versus GameFAQs Shops' 750 Gil") ||
   !raplaDragonGateStep.detail.includes("published-table claims, not live-menu or newer-release verification")
 ) {
-  errors.push("Rapla's Dragon's Gate table must link the exact 13 equipment item/path records and Lindblum stock checkpoint, preserve the Outer Continent access cutoff and Stardust Rod price conflict, and leave live stock unverified.");
+  errors.push("Rapla's Dragon's Gate cutoff must link all 13 equipment and eight GameFAQs-listed supply paths to the Lindblum stock warning and route checkpoint, distinguish Rapla's equipment-only product list, preserve the Stardust Rod price conflict, and leave live stock unverified.");
 }
 const needleForkDisc2LindblumRecovery = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.cleyra-recovery.needle-fork");
 const needleForkIpsenRecovery = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.ipsens-castle.cleyra-recovery.needle-fork-mogshop");
@@ -15415,7 +15443,7 @@ if (
   !returnLindblumRemedyPath.sourceIds.every((sourceId) => returnLindblumShopObjective?.sourceIds.includes(sourceId)) ||
   !returnLindblumNeoseekerSource?.notes.includes("The search-indexed Lindblum (Disc 2) table lists Potion (50 Gil), Phoenix Down (150), Echo Screen (50), Soft (100), Antidote (50), Eye Drops (50), Remedy (300), Annoyntment (150), and Tent (800) at Dragon's Gate Merchant.") ||
   returnLindblumNeoseekerSupplyPaths.length !== 8 ||
-  returnLindblumNeoseekerSupplyPaths.some((path) => !path || path.availability !== "window-unverified" || !path.sourceIds.includes("neoseeker-item-locations-182566") || !gameItems.find((item) => item.id === path.itemId)?.sourceIds.includes("neoseeker-item-locations-182566")) ||
+  returnLindblumNeoseekerSupplyPaths.some((path) => !path || path.availability !== "limited-window" || path.recommendedBeforeChapterId !== "disc-2.return-to-lindblum" || !path.sourceIds.includes("neoseeker-item-locations-182566") || !path.sourceIds.includes("rapla-ff9-shops") || !gameItems.find((item) => item.id === path.itemId)?.sourceIds.includes("neoseeker-item-locations-182566")) ||
   !returnLindblumShopObjective?.sourceIds.includes("neoseeker-item-locations-182566") ||
   !returnLindblumDepartureSection?.sourceIds.includes("neoseeker-item-locations-182566") ||
   !returnLindblumGateShopStep?.text.includes("optional Remedy at 300 Gil") ||
@@ -15424,7 +15452,7 @@ if (
   !returnLindblumGateShopStep.detail?.includes("StrategyWiki's search-indexed After the Hunt table also omits Remedy") ||
   !returnLindblumGateShopStep.detail?.includes("Neoseeker's search-indexed Lindblum (Disc 2) Dragon's Gate list independently names the same eight priced supplies and adds Remedy for 300 Gil") ||
   !returnLindblumGateShopStep.detail?.includes("not live-menu confirmation") ||
-  !returnLindblumGateShopStep.detail?.includes("so keep the route `window-unverified` and inspect displayed stock and price")
+  !returnLindblumGateShopStep.detail?.includes("so keep the Remedy candidate `window-unverified` and inspect displayed stock and price")
 ) {
   errors.push("The Disc II Dragon's Gate Remedy path must retain its 300-Gil source conflict, displayed-stock caveat, evidence links, objective linkage, and window-unverified status.");
 }

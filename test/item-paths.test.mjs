@@ -1571,7 +1571,8 @@ test("Soft acquisition paths include repeatable shops and late-game recovery rou
   assert.equal(firstLindblumDragonGate?.cost?.amount, 100);
   const dragonGate = softPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.dragon-gate-soft-shop");
   assert.ok(dragonGate, "the Disc II Dragon's Gate supply route is cataloged");
-  assert.equal(dragonGate?.availability, "window-unverified");
+  assert.equal(dragonGate?.availability, "limited-window");
+  assert.equal(dragonGate?.recommendedBeforeChapterId, "disc-2.return-to-lindblum");
   assert.equal(dragonGate?.shopId, "lindblum.dragons-gate-merchant");
   assert.equal(dragonGate?.cost?.amount, 100);
   const postAttackLindblum = softPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.post-attack-soft-shop");
@@ -3690,8 +3691,11 @@ test("Disc II Lindblum and Dragon's Gate shop paths link to the departure stock 
   for (const pathId of neoseekerDiscIISupplyPathIds) {
     const path = itemAcquisitionPaths.find((entry) => entry.id === pathId);
     const item = gameItems.find((entry) => entry.id === path?.itemId);
-    assert.equal(path?.availability, "window-unverified");
+    assert.equal(path?.availability, "limited-window");
+    assert.equal(path?.recommendedBeforeChapterId, "disc-2.return-to-lindblum");
+    assert.ok(path?.sourceIds.includes("rapla-ff9-shops"));
     assert.ok(path?.sourceIds.includes("neoseeker-item-locations-182566"));
+    assert.ok(item?.sourceIds.includes("rapla-ff9-shops"));
     assert.ok(item?.sourceIds.includes("neoseeker-item-locations-182566"));
   }
 
@@ -3733,6 +3737,10 @@ test("Rapla's Dragon's Gate table crosswalks 13 equipment paths without claiming
   const gateStep = gateSection?.steps.find((entry) => entry.id === "return-lindblum-moonte-bandana");
   const rapla = sources.find((entry) => entry.id === "rapla-ff9-shops");
   const cutoffWarning = missables.find((entry) => entry.id === "missable.disc-2.return-to-lindblum.dragon-gate-equipment-stock");
+  const supplyItemIds = [
+    "game-item.potion", "game-item.phoenix-down", "game-item.echo-screen", "game-item.soft",
+    "game-item.antidote", "game-item.eye-drops", "game-item.annoyntment", "game-item.tent",
+  ];
 
   assert.equal(paths.length, 13);
   assert.equal(new Set(paths.map((path) => path.itemId)).size, 13);
@@ -3755,6 +3763,23 @@ test("Rapla's Dragon's Gate table crosswalks 13 equipment paths without claiming
   assert.equal(cutoffWarning?.objectiveId, "disc-2.return-to-lindblum.optional-shop-stock");
   assert.ok(cutoffWarning?.warningChapterIds?.includes("disc-2.return-to-lindblum"));
   assert.match(cutoffWarning?.consequence ?? "", /does not establish permanent loss of any item type/);
+  assert.match(cutoffWarning?.title ?? "", /21 listed products/);
+  assert.match(cutoffWarning?.action ?? "", /eight supplies/);
+  for (const itemId of supplyItemIds) {
+    const path = itemAcquisitionPaths.find((entry) =>
+      entry.chapterId === "disc-2.return-to-lindblum" &&
+      entry.shopId === "lindblum.dragons-gate-merchant" &&
+      entry.itemId === itemId,
+    );
+    const item = gameItems.find((entry) => entry.id === itemId);
+    assert.equal(path?.availability, "limited-window", `${itemId} Dragon's Gate route uses the shop cutoff`);
+    assert.equal(path?.recommendedBeforeChapterId, "disc-2.return-to-lindblum");
+    assert.ok(path?.sourceIds.includes("rapla-ff9-shops"));
+    assert.ok(path?.sourceIds.includes("gamefaqs-shops-71891"));
+    assert.match(path?.conditions ?? "", /Rapla's separate shop-level note says the Dragon's Gate counter is usable only before going to the Outer Continent/);
+    assert.match(path?.conditions ?? "", /its product table does not enumerate this supply/);
+    assert.ok(item?.sourceIds.includes("rapla-ff9-shops"));
+  }
   assert.ok(objective?.sourceIds.includes("rapla-ff9-shops"));
   assert.ok(businessSection?.sourceIds.includes("rapla-ff9-shops"));
   assert.ok(gateSection?.sourceIds.includes("rapla-ff9-shops"));
