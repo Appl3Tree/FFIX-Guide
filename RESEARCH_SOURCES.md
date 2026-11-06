@@ -3,7 +3,7 @@
 ## Dragon's Gate first-visit stock cross-check (2026-11-05)
 
 - [icksmehl's Disc I Shops table](https://www.icksmehl.de/spiele/final-fantasy-9/shops/cd-1/) explicitly labels the Dragon's Gate merchant and lists seven supplies at the same prices as [GameFAQs Shops](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops): Potion (50 Gil), Phoenix Down (150), Echo Screen (50), Goldnadel (100), Antidote (50), Eye Drops (50), and Tent (800). Its German Goldnadel row is retained as a cross-language check for English Soft; the existing [translation table](https://finalfantasy.fandom.com/wiki/Final_Fantasy_IX_translations) and [Game8 Gold Needle entry](https://game8.jp/ff9/321297) map Japanese 金の針 to Soft.
-- The icksmehl table supports the published Disc I stock listing, while the initial GameFAQs shop table itself has no disc label. Neither table verifies the exact last accessible purchase moment or the active build's menu, so the seven paths remain `window-unverified`. Quest Compendium's Hi-Potion claim remains a no-price candidate because GameFAQs omits it from both Dragon's Gate tables.
+- The icksmehl table supports the published Disc I stock listing, while the initial GameFAQs shop table itself has no disc label. Neither table verifies the exact last accessible purchase moment or the active build's menu, so the seven paths remain `window-unverified`. Quest Compendium's Hi-Potion claim remains a no-price candidate; GameFAQs omits it from both Dragon's Gate tables, and icksmehl omits it from its Disc I list. These omissions are table-scoped counterevidence, not proof that no sale exists.
 
 ## Equipment ability-disposition exceptions (2026-11-05)
 

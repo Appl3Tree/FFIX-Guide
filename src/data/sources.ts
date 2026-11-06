@@ -4261,7 +4261,7 @@ export const sources = [
     publisher: "icksmehl.de / The Wargod",
     url: "https://www.icksmehl.de/spiele/final-fantasy-9/shops/cd-1/",
     accessed: "2026-11-05",
-    notes: "Its explicitly Disc I shop table names Lindblum's Dragon's Gate merchant and lists Potion (50 Gil), Phönixfeder/Phoenix Down (150), Echokraut/Echo Screen (50), Goldnadel (100), Antidot/Antidote (50), Augentropfen/Eye Drops (50), and Zelt/Tent (800). These match the prices in GameFAQs Shops' initially unlabeled Dragon's Gate table. Goldnadel is retained as the source's German label for the Soft cross-check; the existing translation table maps Japanese 金の針 (Gold Needle) to English Soft. This supports a published Disc I inventory, not exact last-access timing, a specific game build, or modern live stock.",
+    notes: "Its explicitly Disc I shop table names Lindblum's Dragon's Gate merchant and lists Potion (50 Gil), Phönixfeder/Phoenix Down (150), Echokraut/Echo Screen (50), Goldnadel (100), Antidot/Antidote (50), Augentropfen/Eye Drops (50), and Zelt/Tent (800). These match the prices in GameFAQs Shops' initially unlabeled Dragon's Gate table. Goldnadel is retained as the source's German label for the Soft cross-check; the existing translation table maps Japanese 金の針 (Gold Needle) to English Soft. Its Disc I Dragon's Gate list omits Hi-Potion; this is table-scoped counterevidence to Quest Compendium's unpriced search snippet, not proof of unavailable stock. These tables support a published Disc I inventory, not exact last-access timing, a specific game build, or modern live stock.",
   },
   {
     id: "icksmehl-shops-disc-3",

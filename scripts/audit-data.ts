@@ -14551,21 +14551,27 @@ if (
   dragonGateHiPotionCandidate.method !== "shop-candidate" ||
   dragonGateHiPotionCandidate.cost !== undefined ||
   dragonGateHiPotionCandidate.availability !== "window-unverified" ||
-  !dragonGateHiPotionCandidate.conditions?.includes("source-disputed candidate, not a confirmed purchase route") ||
+  !dragonGateHiPotionCandidate.conditions?.includes("counterevidence about the listed tables, not proof that the game has no sale") ||
+  !dragonGateHiPotionCandidate.conditions.includes("source-disputed, window-unverified candidate") ||
   !dragonGateHiPotionCandidate.sourceIds.includes("questcompendium-lindblum") ||
   !dragonGateHiPotionCandidate.sourceIds.includes("gamefaqs-shops-71891") ||
+  !dragonGateHiPotionCandidate.sourceIds.includes("icksmehl-shops-disc-1") ||
+  !gameItems.find((item) => item.id === "game-item.hi-potion")?.sourceIds.includes("icksmehl-shops-disc-1") ||
   !icksmehlDisc1ShopSource?.notes.includes("explicitly Disc I shop table") ||
   !icksmehlDisc1ShopSource.notes.includes("Goldnadel") ||
+  !icksmehlDisc1ShopSource.notes.includes("omits Hi-Potion") ||
+  !icksmehlDisc1ShopSource.notes.includes("not proof of unavailable stock") ||
   !icksmehlDisc1ShopSource.notes.includes("exact last-access timing") ||
   !dragonGateDisc1StockSource?.notes.includes("Direct retrieval of both pages returned cache misses") ||
   !dragonGateDisc1StockSource.notes.includes("Hi-Potion row conflicts") ||
   !dragonGateDisc1StockStep?.objectiveIds?.includes("disc-1.lindblum.dragon-gate-shop-stock") ||
   !dragonGateDisc1StockStep.detail?.includes("icksmehl's explicitly Disc I shop table") ||
   !dragonGateDisc1StockStep.detail.includes("exact last-access timing") ||
+  !dragonGateDisc1StockStep.detail.includes("icksmehl's Disc I table omit it; that is table-scoped counterevidence, not proof of no sale") ||
   !dragonGateDisc1StockStep.detail?.includes("The separately headed GameFAQs Disc II table documents a later Dragon's Gate inventory") ||
   !dragonGateDisc1StockStep.detail.includes("check the displayed menu")
 ) {
-  errors.push("The first-visit Dragon's Gate routes must retain the seven priced GameFAQs/icksmehl Disc I listings while keeping Quest Compendium's unpriced Hi-Potion claim as a source-disputed candidate.");
+  errors.push("The first-visit Dragon's Gate routes must retain seven priced GameFAQs/icksmehl Disc I listings and preserve Quest Compendium's Hi-Potion row as an unpriced candidate against the two published-table omissions.");
 }
 const returnLindblumShopObjective = objectivesById.get("disc-2.return-to-lindblum.optional-shop-stock");
 const returnLindblumShopSpecs: [string, string, number, string][] = [
