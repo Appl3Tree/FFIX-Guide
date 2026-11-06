@@ -17232,6 +17232,24 @@ if (!earthGuardianEncounter || earthGuardianEncounter.kind !== "boss" ||
   !earthGuardianEncounter.cutoffIds.includes("cutoff.earth-guardian.steals")) {
   errors.push("Earth Guardian's fixed Earth Shrine encounter must link its steal, Earth Shake, missable, and cutoff records.");
 }
+const sharedBossPreparationCheckpoints = [
+  { enemyId: "enemy.zaghnol-hunt", chapterId: "disc-1.lindblum", sectionId: "lindblum-telescope-festival" },
+  { enemyId: "enemy.black-waltz-3-rematch", chapterId: "disc-2.journey-to-treno", sectionId: "journey-treno-black-waltz-3" },
+  { enemyId: "enemy.lani", chapterId: "disc-2.journey-to-outer-continent", sectionId: "fossil-roo-entrance-and-lani" },
+  { enemyId: "enemy.hilgigars", chapterId: "disc-2.conde-petie-mountain-path", sectionId: "mountain-path-hilgigars-and-stones" },
+  { enemyId: "enemy.nova-dragon", chapterId: "disc-4.second-battle-of-iifa-tree", sectionId: "second-iifa-nova-dragon" },
+  { enemyId: "enemy.ozma", chapterId: "disc-4.final-preparations", sectionId: "final-preparations-ozma" },
+];
+for (const { enemyId, chapterId, sectionId } of sharedBossPreparationCheckpoints) {
+  const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+  const section = walkthroughChapters.find((chapter) => chapter.areaId === chapterId)
+    ?.sections.find((entry) => entry.id === sectionId);
+  if (!enemy?.preparationGuidance || section?.preparationGuidance !== enemy.preparationGuidance ||
+    enemy.preparationGuidance.sourceIds.some((sourceId) => !section?.sourceIds.includes(sourceId) || !sourceIds.has(sourceId))) {
+    errors.push(`${enemyId} walkthrough preparation must share its bestiary record and include every registered citation.`);
+  }
+}
+
 for (const expected of earthGuardianStealExpectations) {
   const steal = earthGuardianRecord?.steals.find((slot) => slot.slot === expected.slot && slot.itemId === expected.itemId);
   const path = itemAcquisitionPaths.find((candidate) => candidate.id === expected.pathId);

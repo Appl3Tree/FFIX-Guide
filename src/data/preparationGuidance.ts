@@ -272,3 +272,57 @@ export const qualePreparationGuidance: ChapterPreparationGuidance = {
   confidence: "partial",
   sourceIds: ["gamefaqs-frog-catching-71891", "elitegrindlab-qus-marsh"],
 };
+
+export const zaghnolHuntPreparationGuidance: ChapterPreparationGuidance = {
+  levelRationale: "Level 9 is Zaghnol's Hunt enemy stat, not a party-level recommendation. The examined routes do not give a normal party target; this one-time event is driven by the 12-minute timer, steals, and the selected winner route.",
+  difficultyAssessment: "GameFAQs says Zaghnol may seem tough but is not especially difficult; that is subjective, single-source wording rather than a difficulty guarantee.",
+  optionalGrinding: "No examined source recommends grinding for this fight. Avoid unrelated battles during the 12-minute Festival, since they consume time and affect the score; Level 9 is not a party target.",
+  setupAdvice: "Save before starting and decide which mutually exclusive prize this save needs. If learned, equip Zidane with Bandit and Beast Killer; keep healing items ready and use Freya's Jump or healing while Zidane steals. Zaghnol appears in the Business District shop plaza with about 4:30 left; if that screen was already loaded, leave and re-enter after the threshold. Try for Mythril Gloves and Needle Fork before ending the fight, while noting Caves of Narshe lists no Hunt steals. Zaghnol is weak to Water and halves Lightning; Heave is a strong physical attack, and Electrocute enables Thunder. For Freya's result, Jegged suggests weakening Zaghnol, then having Zidane KO himself so Freya can land the final hit; GameFAQs says Zidane usually needs to be KO in most versions. For Vivi's achievement route, KO Zidane and Freya before the timer ends. Winner tactics vary across reports and releases.",
+  confidence: "disputed",
+  sourceIds: ["gamefaqs-hunt-minigame-71891", "gamefaqs-lindblum-71891", "jegged-lindblum", "gamerguides-lindblum", "cavesofnarshe-hunt-enemies", "cavesofnarshe-hunt-walkthrough"],
+};
+
+export const blackWaltz3RematchPreparationGuidance: ChapterPreparationGuidance = {
+  levelRationale: "Level 9 is Black Waltz 3's enemy stat; the reviewed normal-route sources do not recommend a party level. Its HP is listed as 1,292 by GameFAQs and Jegged and 1,300 by StrategyWiki.",
+  difficultyAssessment: "Jegged calls the rematch fairly easy, and Gamer Guides describes it as not difficult. These are subjective route assessments, not gameplay-tested ratings or party-level recommendations.",
+  optionalGrinding: "No reviewed normal-route source prescribes extra grinding or a party-level target. Use Summit Station's save, shop, and healing stop to prepare; the sources emphasize handling Freeze and keeping Dagger available to heal.",
+  setupAdvice: "At Summit Station, save and heal before boarding. Check Dagger's learned healing spells; if she has Shell, cast it on Steiner and Marcus to reduce spell damage. The rematch party is Dagger, Steiner, and Marcus, and Black Waltz 3 does not target Dagger, so use her to heal the others. Freeze prevents actions, and a physical hit while it remains active instantly KOs the frozen character; wait for it to clear or use a Remedy if available, and avoid physical attacks on that target. Darkness/Blind is an optional way to reduce the risk from its physical follow-up. Use Marcus to try for Steepled Hat and Lightning Staff, then Flame Staff if the early copy matters; the three chance-based steals can fail, and Flame Staff is sold at Treno after the fight. If only Dagger remains, the boss attacks itself rather than her.",
+  confidence: "partial",
+  sourceIds: ["gamefaqs-journey-to-treno-71891", "jegged-summit-station", "gamerguides-summit-station", "strategywiki-summit-station"],
+};
+
+export const laniPreparationGuidance: ChapterPreparationGuidance = {
+  levelRationale: "Level 19 is Lani's enemy stat, not a recommended party level. The reviewed GameFAQs, Jegged, Gamer Guides, and boss-guide references provide no standard party-level target, so none is inferred.",
+  difficultyAssessment: "Published ratings are subjective and differ: the GameFAQs boss guide calls Lani Medium, while Gamer Guides describes her as tough. Their tactical warnings point to her speed, strong spells, and focus on Dagger; these are source reports, not gameplay-tested difficulty claims.",
+  optionalGrinding: "No reviewed normal-route source requires extra battles or gives a party-level target. Lani is part of the mandatory Fossil Roo route and awards no EXP or AP in the GameFAQs table. Keep optional encounters or skill-learning detours separate from the chosen Excalibur II timer plan.",
+  setupAdvice: "Before the automatic fight after the Armodullahan chase, check Dagger's HP and healing options: Gamer Guides recommends Chemist and Auto-Potion on her if available, or Reflect to return targeted spells. If Dagger has Reflect, Quina's White Wind can heal through it; otherwise keep Potions/Hi-Potions accessible. Lani focuses Dagger and turns to Vivi if Dagger is KO'd. Slow reduces her speed and Darkness/Blind hinders her physical attacks; Quina can use Magic Hammer to drain MP if that Blue Magic is already learned. Zidane can work on the one-time Ether, Gladius, and Coral Sword steals, but survival takes priority because each attempt can fail. All three item types have later recovery routes.",
+  confidence: "partial",
+  sourceIds: ["gamefaqs-journey-to-outer-continent-71891", "jegged-fossil-roo", "gamerguides-fossil-roo", "rpgclassics-fossil-roo", "elitegrindlab-fossil-roo", "gamefaqs-boss-guide-31490"],
+};
+
+export const hilgigarsPreparationGuidance: ChapterPreparationGuidance = {
+  levelRationale: "Kamigame recommends party members at Lv. 21 or higher; Game Dog lists Lv. 25–28, but its accompanying poison warning conflicts with the reviewed GameFAQs/Jegged move lists (Hiphop/Knockdown, Earthquake, and Curaga; no poison attack is listed). Neither Japanese guide identifies its platform or build, and Game Dog's higher range is uncorroborated. The reviewed PlayStation route sources provide no standard-party level target. Hilgigars's Level 28 is the enemy's stat, not a party target; no universal minimum is inferred.",
+  difficultyAssessment: "A PlayStation boss FAQ rates Hilgigars Medium. This is a subjective, single-source label, not a gameplay-tested difficulty assessment.",
+  optionalGrinding: "Published optional benchmarks differ: Kamigame suggests party Lv. 21+, while Game Dog lists Lv. 25–28 but pairs it with an unsupported poison warning. Treat both as source-specific advice, not universal minimums; the reviewed PlayStation route guides do not require extra battles or set a party-level target. If following an Excalibur II or low-experience route, keep its own timer and EXP plan rather than assuming either benchmark fits.",
+  setupAdvice: "Before climbing toward the boss, use Suzuna's Tent/save service to restore HP/MP and save, then check the party's equipment and healing. Silence can prevent Curaga, Slow reduces Hilgigars's turns, and group-cast Float protects the party from Earthquake. Keep healing available for its physical attacks and Earthquake. Zidane can try the one-time steals while Vivi attacks; Dagger and Eiko can heal or use Float. Fairy Flute is in the Rare slot, so stop stealing if survival is at risk.",
+  confidence: "disputed",
+  sourceIds: ["gamefaqs-conde-petie-mountain-path-71891", "jegged-conde-petie-mountain-path", "gamefaqs-boss-guide-31490", "kamigame-hilgigars", "game-dog-leveling-guide"],
+};
+
+export const novaDragonPreparationGuidance: ChapterPreparationGuidance = {
+  levelRationale: "GameFAQs and Jegged list Level 67 as Nova Dragon's enemy stat, not a party-level target. Their HP reports differ by one point: 54,941 from GameFAQs and 54,940 from Jegged.",
+  difficultyAssessment: "The one-time fight combines all-party Wind attacks and Tidal Wave's all-party Water damage while Zidane may spend turns stealing. Wind and Water protection helps keep the party stable through the steal attempts.",
+  optionalGrinding: "No reviewed route sets a Nova Dragon party-level target or prescribes extra grinding. Finish party, equipment, and ability setup at the Invincible before entering the purple orb.",
+  setupAdvice: "Prioritize Wind reduction, then Water resistance. Jegged says Ribbons absorb both elements and Protect Rings reduce elemental damage by 50%. Equip Zidane with Master Thief if learned; if Grand Armor is needed and no Mythril Sword was retained for the conditional synthesis route, attempt the one-time steal before defeating the dragon. Sleep is useful during steals, including Soul Blade with Ultima Weapon; Silence, Darkness, and Slow are other listed vulnerabilities. If using Silence, keep Wind protection equipped because it may shift the boss toward Shockwave and Psychokinesis. Ice attacks and Bird Killer are optional damage choices; avoid Earth because it is nullified.",
+  confidence: "partial",
+  sourceIds: ["gamefaqs-second-battle-iifa-tree-71891", "jegged-memoria-nova-dragon"],
+};
+
+export const ozmaPreparationGuidance: ChapterPreparationGuidance = {
+  levelRationale: "Ozma's Level 99 is its enemy stat, not a party target. Published level advice conflicts: Caves of Narshe suggests Zidane in the 70s and the others in the mid-to-high 60s, while RPGClassics suggests around Lv. 80–90 or higher. The GameFAQs sidequest guide gives no shared minimum and instead describes an optional level-multiple tactic; no universal range is inferred.",
+  difficultyAssessment: "A 2004 PlayStation boss FAQ rates Ozma Very hard. This is a subjective, single-source label; its detailed preparation advice is not gameplay-tested in this project.",
+  optionalGrinding: "Ozma is optional, and the reviewed sources do not establish a required party level. Complete Friendly Creatures and prepare equipment, abilities, and healing before choosing to grind. If you want more experience, the separate Final Preparations route lists Grand Dragons, Memoria, and Yans; equip stat-growth gear before gaining levels, and treat the especially dangerous Yans as a higher-risk option.",
+  setupAdvice: "Complete Friendly Creatures first if possible: it enables ordinary physical attacks and changes Ozma's Shadow affinity, though Long Reach or a racket can still hit it without the quest. Save and restore HP/MP before engaging. Bring Zidane with Master Thief and Bandit for the selected steals; use a reliable group healer such as Eiko and Quina's Angel's Snack or Auto-Life if learned. Prioritize Auto-Haste, Auto-Regen, Auto-Life, Clear Headed, and Antibody where available, and carry Remedies and revival items. For Shadow and Holy, choose the linked source's absorb/nullify setup deliberately; the guides trade party safety against keeping elemental moves in Ozma's available attack pool.",
+  confidence: "partial",
+  sourceIds: ["gamefaqs-ultimate-monster-71891", "gamefaqs-items-71891", "gamefaqs-final-preparations-71891", "gamefaqs-boss-guide-31490", "cavesofnarshe-ozma", "rpgclassics-ozma"],
+};

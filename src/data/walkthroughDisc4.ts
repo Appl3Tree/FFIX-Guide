@@ -1,5 +1,5 @@
 import type { WalkthroughChapter } from "./guide";
-import { deathguisePreparationGuidance, hadesPreparationGuidance, krakenMemoriaPreparationGuidance, lichMemoriaPreparationGuidance, malirisMemoriaPreparationGuidance, necronPreparationGuidance, qualePreparationGuidance, tiamatMemoriaPreparationGuidance, tranceKujaPreparationGuidance } from "./preparationGuidance.ts";
+import { deathguisePreparationGuidance, hadesPreparationGuidance, krakenMemoriaPreparationGuidance, lichMemoriaPreparationGuidance, malirisMemoriaPreparationGuidance, necronPreparationGuidance, novaDragonPreparationGuidance, ozmaPreparationGuidance, qualePreparationGuidance, tiamatMemoriaPreparationGuidance, tranceKujaPreparationGuidance } from "./preparationGuidance.ts";
 import { chocoboBeachLocations, chocoboBeachObjectiveId } from "./chocobo.ts";
 import { ragtimeMouseQuestions } from "./ragtimeMouse.ts";
 
@@ -442,6 +442,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         title: "Boss — Nova Dragon",
         summary: "Steal the Remedy, Dragon Wrist, and rare Grand Armor before defeating the dragon. Nova Dragon always drops Wing Edge when defeated.",
         sourceIds: ["gamefaqs-second-battle-iifa-tree-71891", "jegged-memoria-nova-dragon", "rpgclassics-armor"],
+        preparationGuidance: novaDragonPreparationGuidance,
         steps: [
           {
             id: "second-iifa-nova-steal-table",
@@ -813,7 +814,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "final-preparations-ozma",
         title: "Chocobo's Air Garden — Ozma",
         summary: "Optional superboss; finish Friendly Creatures first if you want its improved Ozma properties and the supported-release achievement.",
-        sourceIds: ["gamefaqs-ultimate-monster-71891", "gamefaqs-achievements-71891", "gamefaqs-final-preparations-71891", "gamefaqs-boss-guide-31490", "cavesofnarshe-ozma", "rpgclassics-ozma"],
+        sourceIds: ["gamefaqs-ultimate-monster-71891", "gamefaqs-achievements-71891", "gamefaqs-final-preparations-71891", "gamefaqs-boss-guide-31490", "cavesofnarshe-ozma", "rpgclassics-ozma", "gamefaqs-items-71891"],
+        preparationGuidance: ozmaPreparationGuidance,
         steps: [
           {
             id: "final-preparations-ozma-access",

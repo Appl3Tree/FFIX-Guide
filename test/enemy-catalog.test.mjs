@@ -500,6 +500,28 @@ test("Earth Guardian preparation equips Zidane and Quina without inferring a par
   assert.match(stealsStep?.detail ?? "", /Auto-Reflect can blunt them/);
 });
 
+test("additional route boss checkpoints share their bestiary preparation records and citations", () => {
+  const checkpoints = [
+    { enemyId: "enemy.zaghnol-hunt", chapterId: "disc-1.lindblum", sectionId: "lindblum-telescope-festival" },
+    { enemyId: "enemy.black-waltz-3-rematch", chapterId: "disc-2.journey-to-treno", sectionId: "journey-treno-black-waltz-3" },
+    { enemyId: "enemy.lani", chapterId: "disc-2.journey-to-outer-continent", sectionId: "fossil-roo-entrance-and-lani" },
+    { enemyId: "enemy.hilgigars", chapterId: "disc-2.conde-petie-mountain-path", sectionId: "mountain-path-hilgigars-and-stones" },
+    { enemyId: "enemy.nova-dragon", chapterId: "disc-4.second-battle-of-iifa-tree", sectionId: "second-iifa-nova-dragon" },
+    { enemyId: "enemy.ozma", chapterId: "disc-4.final-preparations", sectionId: "final-preparations-ozma" },
+  ];
+
+  for (const { enemyId, chapterId, sectionId } of checkpoints) {
+    const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    const chapter = walkthroughChapters.find((entry) => entry.areaId === chapterId);
+    const section = chapter?.sections.find((entry) => entry.id === sectionId);
+
+    assert.ok(enemy?.preparationGuidance, `${enemyId} should keep its source-backed bestiary guidance`);
+    assert.strictEqual(section?.preparationGuidance, enemy.preparationGuidance);
+    assert.ok(enemy.preparationGuidance.sourceIds.every((sourceId) => section?.sourceIds.includes(sourceId)));
+    assert.ok(enemy.preparationGuidance.sourceIds.every((sourceId) => sources.some((source) => source.id === sourceId)));
+  }
+});
+
 test("Taharka preparation preserves Ipsen's inverted weapon rule and source-specific Orichalcon labels", () => {
   const enemy = enemyRecords.find((entry) => entry.id === "enemy.taharka");
   const guidance = enemy?.preparationGuidance;

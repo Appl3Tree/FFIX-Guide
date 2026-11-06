@@ -1,5 +1,5 @@
 import type { WalkthroughChapter } from "./guide";
-import { blackWaltz2PreparationGuidance, burmeciaBeatrixPreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, crashSiteBakuPreparationGuidance, gizamalukePreparationGuidance, iceCavernBossPreparationGuidance, maskedManPreparationGuidance, plantBrainPreparationGuidance, prisonCageSequencePreparationGuidance } from "./preparationGuidance.ts";
+import { blackWaltz2PreparationGuidance, burmeciaBeatrixPreparationGuidance, cargoShipBlackWaltz3PreparationGuidance, crashSiteBakuPreparationGuidance, gizamalukePreparationGuidance, iceCavernBossPreparationGuidance, maskedManPreparationGuidance, plantBrainPreparationGuidance, prisonCageSequencePreparationGuidance, zaghnolHuntPreparationGuidance } from "./preparationGuidance.ts";
 import { chocographMapObjectiveId } from "./chocobo.ts";
 import { ragtimeMouseQuestions, type RagtimeMouseQuestion } from "./ragtimeMouse.ts";
 
@@ -1076,7 +1076,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "lindblum-telescope-festival",
         title: "Castle Telescope and Festival of the Hunt",
         summary: "Mark all six landmarks through the telescope, then start the timed hunt from the Air Cab when ready.",
-        sourceIds: ["gamefaqs-lindblum-71891", "gamefaqs-hunt-minigame-71891", "jegged-lindblum", "gamerguides-lindblum", "steam-achievements", "gamerguides-a-hunting-ps", "xboxachievements-final-fantasy-ix"],
+        sourceIds: ["gamefaqs-lindblum-71891", "gamefaqs-hunt-minigame-71891", "jegged-lindblum", "gamerguides-lindblum", "steam-achievements", "gamerguides-a-hunting-ps", "xboxachievements-final-fantasy-ix", "cavesofnarshe-hunt-enemies", "cavesofnarshe-hunt-walkthrough"],
+        preparationGuidance: zaghnolHuntPreparationGuidance,
         steps: [
           {
             id: "lindblum-telescope-landmarks",

@@ -1,5 +1,5 @@
 import type { WalkthroughChapter } from "./guide";
-import { antlionPreparationGuidance, battleIifaTreePreparationGuidance, garganRooLevelingPreparationGuidance, ralvuimagoPreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance, trenoGriffinPreparationGuidance } from "./preparationGuidance.ts";
+import { antlionPreparationGuidance, battleIifaTreePreparationGuidance, blackWaltz3RematchPreparationGuidance, garganRooLevelingPreparationGuidance, hilgigarsPreparationGuidance, laniPreparationGuidance, ralvuimagoPreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance, trenoGriffinPreparationGuidance } from "./preparationGuidance.ts";
 import { ragtimeMouseQuestions, type RagtimeMouseQuestion } from "./ragtimeMouse.ts";
 
 const ragtimeQuestionSteps = (chapterPrefix: string, questions: RagtimeMouseQuestion[]) => questions.map((question) => ({
@@ -51,6 +51,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         title: "Train to Alexandria — Black Waltz 3 rematch",
         summary: "Marcus can steal the boss's three items. Freeze makes a physical hit immediately knock out the frozen character.",
         sourceIds: ["gamefaqs-journey-to-treno-71891", "jegged-summit-station", "gamerguides-summit-station", "strategywiki-summit-station", "gamefaqs-items-71891", "gamefaqs-shops-71891", "flactem-disc-2-cleyra", "jegged-mognet-central"],
+        preparationGuidance: blackWaltz3RematchPreparationGuidance,
         steps: [
           {
             id: "journey-treno-black-waltz-3-preparation",
@@ -950,6 +951,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         title: "Fossil Roo entrance — Armodullahan and Lani",
         summary: "Pass the trap corridor, fight Lani, then backtrack for the Elixir before entering the Gargant tunnels.",
         sourceIds: ["gamefaqs-journey-to-outer-continent-71891", "jegged-fossil-roo", "gamerguides-fossil-roo", "rpgclassics-fossil-roo", "elitegrindlab-fossil-roo", "gamefaqs-enemy-list-71891", "gamefaqs-item-locations-54996", "gamefaqs-boss-guide-31490", "rpgclassics-bestiary-n-s", "opatil-steal-list", "opatil-drop-list", "cavesofnarshe-enemies"],
+        preparationGuidance: laniPreparationGuidance,
         steps: [
           {
             id: "fossil-roo-prepare",
@@ -1544,6 +1546,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         title: "Hilgigars — steals, final stones, and Moonstone",
         summary: "Prepare for Hilgigars, collect Yellow and Green Stones after the battle, then return to the pedestal by Suzuna before taking the world-map exit.",
         sourceIds: ["gamefaqs-conde-petie-mountain-path-71891", "jegged-conde-petie-mountain-path", "gamerguides-conde-petie-mountain-path", "elitegrindlab-conde-petie-mountain-path", "gamefaqs-boss-guide-31490", "kamigame-hilgigars", "game-dog-leveling-guide", "rapla-ff9-weapons"],
+        preparationGuidance: hilgigarsPreparationGuidance,
         steps: [
           {
             id: "mountain-path-encounters-and-boss-prep",
