@@ -823,7 +823,7 @@ test("Memoria and final-boss preparation covers every remaining boss without fla
     assert.ok(guidance, `${entry.enemyId} needs preparation guidance`);
     assert.ok(encounter.formation.some((member) => member.enemyId === entry.enemyId && member.quantity === 1));
     assert.equal(enemy.stats.find((claim) => claim.field === "level")?.value, entry.level);
-    assert.equal(guidance.suggestedLevelRange, undefined);
+    if (entry.enemyId !== "enemy.hades") assert.equal(guidance.suggestedLevelRange, undefined);
     assert.match(guidance.levelRationale, new RegExp(`Level ${entry.level}.*enemy stat`));
     assert.match(guidance.optionalGrinding, /party-level target/);
     assert.match(guidance.setupAdvice, entry.setup);
@@ -838,16 +838,23 @@ test("Memoria and final-boss preparation covers every remaining boss without fla
   }
 
   const hades = enemyRecords.find((entry) => entry.id === "enemy.hades");
-  assert.equal(hades?.preparationGuidance?.suggestedLevelRange, undefined);
-  assert.match(hades?.preparationGuidance?.levelRationale ?? "", /optional party Level 60–70 benchmark/);
+  assert.deepEqual(hades?.preparationGuidance?.suggestedLevelRange, { min: 60, max: 70 });
+  assert.equal(hades?.preparationGuidance?.suggestedLevelSubject, "the party");
+  assert.match(hades?.preparationGuidance?.levelRationale ?? "", /optional benchmark has a cross-source lower bound/);
+  assert.match(hades?.preparationGuidance?.levelRationale ?? "", /not a requirement or proven minimum/);
   assert.match(hades?.preparationGuidance?.levelRationale ?? "", /platform or build/);
   assert.ok(hades?.preparationGuidance?.sourceIds.includes("game8-jp-hades"));
+  assert.ok(hades?.preparationGuidance?.sourceIds.includes("kamigame-hades"));
+  assert.ok(hades?.preparationGuidance?.sourceIds.includes("game-dog-leveling-guide"));
+  assert.ok(hades?.preparationGuidance?.sourceIds.includes("icksmehl-boss-guide-part-4"));
   assert.ok(walkthroughChapters.find((entry) => entry.areaId === "disc-4.memoria")?.sections
     .find((section) => section.id === "memoria-ruins-and-hades")?.sourceIds.includes("game8-jp-hades"));
   assert.ok(enemyRecords.find((entry) => entry.id === "enemy.deathguise")?.preparationGuidance?.sourceIds.includes("rpgclassics-memoria"));
   assert.ok(walkthroughChapters.find((entry) => entry.areaId === "disc-4.memoria")?.sections
     .find((section) => section.id === "memoria-crystal-world-and-deathguise")?.sourceIds.includes("rpgclassics-memoria"));
-  assert.match(sources.find((entry) => entry.id === "game8-jp-hades")?.notes ?? "", /single-source benchmark/);
+  assert.match(sources.find((entry) => entry.id === "game8-jp-hades")?.notes ?? "", /optional benchmark with a cross-source lower bound/);
+  assert.match(sources.find((entry) => entry.id === "kamigame-hades")?.notes ?? "", /average party level of 60 or more/);
+  assert.match(sources.find((entry) => entry.id === "icksmehl-boss-guide-part-4")?.notes ?? "", /Level 60\/low-level passage is for Yadis \(Ozma\), not Hades/);
   for (const [enemyId, values] of [
     ["enemy.maliris", [56497, 59497]],
     ["enemy.tiamat-memoria", [56497, 59494]],

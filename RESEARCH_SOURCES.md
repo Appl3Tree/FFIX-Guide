@@ -1,5 +1,10 @@
 # Research sources and method
 
+## Hades party-level cross-check (2026-11-05)
+
+- [Game8 Japan's Hades guide](https://game8.jp/ff9/321582) recommends party levels around 60–70 and says abilities can compensate for some lower-level disadvantage. [Kamigame's Hades guide](https://kamigame.jp/FF9/page/143366632855633091.html) recommends an average party level of at least 60 and suggests grinding in Memoria if needed. [Game Dog's leveling guide](https://game.konomi.app/ff9/guides/leveling) lists Level 60+ for Hades and says countermeasure equipment matters more than level. The lower bound is corroborated by three sources; only Game8 supplies an upper bound of 70. The guide presents 60–70 as optional source-reported advice, not a tested requirement or minimum.
+- [Icksmehl's German boss guide](https://www.icksmehl.de/spiele/final-fantasy-9/boss-guide/teil-4/) describes Hades as needing a reasonably well-trained party but gives no numeric target. Its adjacent Level 60/low-level passage is for Yadis (Ozma), not Hades, and is excluded from the numerical cross-check. The cited guides do not establish an applicable current platform/build. No gameplay, CrossOver, or game installation was used.
+
 ## Story Key Item route reconciliation (2026-11-05)
 
 - [GameFAQs' Jump Rope guide](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/jump-rope-mini-game) says the minigame appears at the start of Disc I and again on Disc III or later; it lists the 1,000-consecutive-jump King of Jump Rope reward and requires Vivi or Eiko in the party. The walkthrough now gives the Disc III Alexandria return a source-backed retry check while leaving the exact later cutoff and current-release behavior open.

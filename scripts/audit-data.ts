@@ -17100,7 +17100,7 @@ for (const expected of remainingBossPreparationExpectations) {
   const step = chapter?.sections.flatMap((section) => section.steps).find((entry) => entry.id === expected.stepId);
   if (!enemy || enemy.kind !== "boss" || !encounter || encounter.kind !== "boss" ||
     !encounter.formation.some((member) => member.enemyId === expected.enemyId && member.quantity === 1) ||
-    !preparation || preparation.suggestedLevelRange !== undefined ||
+    !preparation || (expected.enemyId !== "enemy.hades" && preparation.suggestedLevelRange !== undefined) ||
     !enemy.stats.some((claim) => claim.field === "level" && claim.value === expected.level) ||
     !preparation.levelRationale.includes(`Level ${expected.level}`) || !preparation.levelRationale.includes("enemy stat") ||
     !preparation.optionalGrinding.includes("party-level target") || !preparation.setupAdvice.includes(expected.setup) ||
@@ -17121,13 +17121,18 @@ if (!tranceKujaPreparationRecord || tranceKujaCommitSection?.preparationGuidance
 const hadesOptionalLevel = enemyRecords.find((entry) => entry.id === "enemy.hades")?.preparationGuidance;
 const hadesPreparationSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-4.memoria")
   ?.sections.find((section) => section.id === "memoria-ruins-and-hades");
-if (!hadesOptionalLevel?.levelRationale.includes("optional party Level 60–70 benchmark") ||
+if (!hadesOptionalLevel?.suggestedLevelRange || hadesOptionalLevel.suggestedLevelRange.min !== 60 ||
+  hadesOptionalLevel.suggestedLevelRange.max !== 70 || hadesOptionalLevel.suggestedLevelSubject !== "the party" ||
+  !hadesOptionalLevel.levelRationale.includes("optional benchmark has a cross-source lower bound") ||
+  !hadesOptionalLevel.levelRationale.includes("not a requirement or proven minimum") ||
   !hadesOptionalLevel.levelRationale.includes("platform or build") ||
-  !hadesOptionalLevel.sourceIds.includes("game8-jp-hades") ||
+  !["game8-jp-hades", "kamigame-hades", "game-dog-leveling-guide", "icksmehl-boss-guide-part-4"].every((sourceId) => hadesOptionalLevel.sourceIds.includes(sourceId) && sourceIds.has(sourceId)) ||
   hadesPreparationSection?.preparationGuidance !== hadesOptionalLevel ||
   hadesOptionalLevel.sourceIds.some((sourceId) => !hadesPreparationSection.sourceIds.includes(sourceId)) ||
-  !sources.some((entry) => entry.id === "game8-jp-hades" && entry.notes.includes("single-source benchmark"))) {
-  errors.push("Hades's optional, platform-unspecified Game8 benchmark and source-linked preparation must remain shared by the Memoria walkthrough and bestiary.");
+  !sources.some((entry) => entry.id === "game8-jp-hades" && entry.notes.includes("optional benchmark with a cross-source lower bound")) ||
+  !sources.some((entry) => entry.id === "kamigame-hades" && entry.notes.includes("average party level of 60 or more")) ||
+  !sources.some((entry) => entry.id === "icksmehl-boss-guide-part-4" && entry.notes.includes("Level 60/low-level passage is for Yadis (Ozma), not Hades"))) {
+  errors.push("Hades's optional 60–70 party benchmark must remain source-attributed, distinguish enemy and party levels, and be shared by the Memoria walkthrough and bestiary.");
 }
 const deathguisePreparation = enemyRecords.find((entry) => entry.id === "enemy.deathguise")?.preparationGuidance;
 if (!deathguisePreparation?.sourceIds.includes("rpgclassics-memoria") || !sourceIds.has("rpgclassics-memoria")) {

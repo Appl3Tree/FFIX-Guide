@@ -20,12 +20,14 @@ export const blackWaltz2PreparationGuidance: ChapterPreparationGuidance = {
 };
 
 export const hadesPreparationGuidance: ChapterPreparationGuidance = {
-  levelRationale: "Level 92 and 55,535 HP are Hades's enemy stats, not a party target. Game8 Japan gives an optional party Level 60–70 benchmark and says abilities may compensate for lower levels; it does not identify a platform or build.",
+  suggestedLevelRange: { min: 60, max: 70 },
+  suggestedLevelSubject: "the party",
+  levelRationale: "Level 92 and 55,535 HP are Hades's enemy stats, not a party target. Game8 Japan recommends party Level 60–70; Kamigame says average party Level 60+, and Game Dog lists Level 60+ while emphasizing countermeasure equipment over level. This optional benchmark has a cross-source lower bound; the upper end of 70 comes from Game8 alone. It is not a requirement or proven minimum. Game8 says abilities can compensate for lower levels. Icksmehl gives only qualitative advice for Hades to use a reasonably well-trained party; its nearby Level 60 warning applies to Yadis (Ozma), not Hades. The cited pages do not establish an applicable platform or build.",
   difficultyAssessment: "Hades is optional and can be attempted after the nearby save. Its countdown leads to Curse or Doomsday; Doomsday deals heavy Shadow damage and heals Hades for 9,999 HP.",
-  optionalGrinding: "Game8 Japan recommends party Level 60–70 as a single-source optional benchmark and says abilities can offset lower levels; its platform and build are unspecified. The reviewed walkthroughs set no required party-level target or grind requirement. Save and heal at the nearby orb before starting this optional battle.",
+  optionalGrinding: "The Level 60–70 range is optional. Kamigame suggests grinding in Memoria if below 60; Game Dog says countermeasure equipment matters more than level, and Game8 says abilities can compensate for lower levels. The reviewed walkthroughs set no required party-level target or grind requirement. If desired, raise levels in Memoria before the fight; save and heal at the nearby orb first.",
   setupAdvice: "Use equipment that nullifies or absorbs Shadow; GameFAQs cautions that halving Shadow damage is not enough. A Japanese Game8 guide recommends status-resistance abilities, the back row against physical attacks, and Holy damage. Body Temp blocks Freeze and Heat. Slow is a listed vulnerability, and status protection helps against Curse. Bring Zidane if you want the Reflect Ring, Running Shoes, Battle Boots, or Robe of Lords steals; finish selected steals before defeating Hades.",
   confidence: "partial",
-  sourceIds: ["gamefaqs-master-synthesist-71891", "rpgclassics-memoria", "gamefaqs-final-preparations-71891", "game8-jp-hades"],
+  sourceIds: ["gamefaqs-master-synthesist-71891", "rpgclassics-memoria", "gamefaqs-final-preparations-71891", "game8-jp-hades", "kamigame-hades", "game-dog-leveling-guide", "icksmehl-boss-guide-part-4"],
 };
 
 export const krakenMemoriaPreparationGuidance: ChapterPreparationGuidance = {

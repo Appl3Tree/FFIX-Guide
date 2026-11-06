@@ -2604,6 +2604,16 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://game8.jp/ff9/321582"
   },
   {
+    "id": "kamigame-hades",
+    "title": "Hades — boss guide",
+    "url": "https://kamigame.jp/FF9/page/143366632855633091.html"
+  },
+  {
+    "id": "icksmehl-boss-guide-part-4",
+    "title": "Boss-Guide (Teil 4) — Final Fantasy IX",
+    "url": "https://www.icksmehl.de/spiele/final-fantasy-9/boss-guide/teil-4/"
+  },
+  {
     "id": "gamefaqs-final-preparations-71891",
     "title": "Final Preparations — Disc IV walkthrough",
     "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/final-preparations"
