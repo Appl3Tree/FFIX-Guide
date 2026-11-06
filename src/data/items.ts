@@ -5428,9 +5428,9 @@ const alexandriaLateWeaponShopPaths: ItemAcquisitionPath[] = [
     shopId: "alexandria.weapon-shop.disc-3-4",
     shopName: "Alexandria Weapon Shop (reported Disc III stock)",
     cost: { currency: "gil", amount: 800 },
-    conditions: "DrSlice's Alexandria (Disk 3) armory table lists Linen Cuirass for 800 Gil. GameFAQs Items does not name Alexandria among its Linen Cuirass sellers, and its detailed Alexandria Disc III–IV weapon table omits the item; Final Fantasy Wiki's indexed Alexandria table also omits it. Keep this as a source-disputed candidate and inspect the active release's displayed stock; 800 Gil is DrSlice's reported price, not a cross-source price.",
+    conditions: "DrSlice's Alexandria (Disk 3) armory table lists Linen Cuirass for 800 Gil. GameFAQs Items does not name Alexandria among its Linen Cuirass sellers, and its detailed Alexandria Disc III–IV weapon table omits the item; Final Fantasy Wiki's and icksmehl's Disc III Alexandria tables also omit it. Keep this as a source-disputed candidate and inspect the active release's displayed stock; 800 Gil is DrSlice's reported price, not a cross-source price.",
     walkthroughObjectiveIds: ["disc-3.the-home-front.alexandria-weapon-shop-stock"],
-    sourceIds: ["drslice-alexandria-armory", "gamefaqs-items-71891", "gamefaqs-shops-71891", "ffwiki-shops"],
+    sourceIds: ["drslice-alexandria-armory", "gamefaqs-items-71891", "gamefaqs-shops-71891", "ffwiki-shops", "icksmehl-shops-disc-3"],
   },
 ];
 
@@ -6347,7 +6347,7 @@ const iifaTreeShopRecoveryInputs = ([
   ["item-path.disc-3.card-tournament.lamias-flute-treno-shop", "game-item.lamias-flute", "disc-3.card-tournament", "shop", "treno.weapon-shop.disc-3-4", "Treno Weapon Shop (Discs III–IV)", 3800, "repeatable", "Treno lists Lamia's Flute in its Disc III–IV weapon stock.", "cavesofnarshe-ff9-flutes"],
   ["item-path.disc-3.aerial-exploration.lamias-flute-lindblum-shop", "game-item.lamias-flute", "disc-3.aerial-exploration", "shop", "lindblum.weapon-shop.disc-3-4", "Lindblum Weapon/Item Shop (Discs III–IV)", 3800, "repeatable", "Lindblum lists Lamia's Flute in its Disc III–IV weapon stock.", "cavesofnarshe-ff9-flutes"],
   ["item-path.disc-3.ipsens-castle.lamias-flute-mogshop", "game-item.lamias-flute", "disc-3.ipsens-castle", "mogshop", "ipsens-castle.kumool-mogshop", "Kumool's Mogshop (Ipsen's Castle)", 3800, "repeatable", "GameFAQs' Equipment List explicitly lists Lamia's Flute at Kumool's Mogshop on Disc III/IV; icksmehl.de independently lists it in the Disc IV inventory. GameFAQs Shops and RPGClassics list the 3,800-Gil price. Release-specific behavior remains unverified.", "cavesofnarshe-ff9-flutes"],
-  ["item-path.disc-3.the-home-front.brigandine-alexandria-shop", "game-item.brigandine", "disc-3.the-home-front", "shop", "alexandria.weapon-shop.disc-3-4", "Alexandria Weapon Shop (reported Disc III–IV stock)", 4300, "window-unverified", "GameFAQs Items names Alexandria as a Brigandine seller, but its detailed Alexandria Disc III–IV weapon table omits the item and its general item row shows a 2,150-Gil buy figure. Final Fantasy Wiki's indexed Alexandria table lists 4,300 Gil, while DrSlice's Disc III armory lists 4,380 Gil. Keep this as a source-disputed candidate and inspect the displayed stock and price; Treno, Lindblum, Oeilvert, and Desert Palace are separate reported routes.", "cavesofnarshe-ff9-brigandine"],
+  ["item-path.disc-3.the-home-front.brigandine-alexandria-shop", "game-item.brigandine", "disc-3.the-home-front", "shop", "alexandria.weapon-shop.disc-3-4", "Alexandria Weapon Shop (reported Disc III–IV stock)", 4300, "window-unverified", "GameFAQs Items names Alexandria as a Brigandine seller, but its detailed Alexandria Disc III–IV weapon table omits the item and its general item row shows a 2,150-Gil buy figure. Final Fantasy Wiki's indexed Alexandria table and icksmehl's Disc III shop table list 4,300 Gil, while DrSlice's Disc III armory lists 4,380 Gil. Keep this as a source-disputed candidate and inspect the displayed stock and price; Treno, Lindblum, Oeilvert, and Desert Palace are separate reported routes.", "cavesofnarshe-ff9-brigandine"],
   ["item-path.disc-3.card-tournament.brigandine-treno-shop", "game-item.brigandine", "disc-3.card-tournament", "shop", "treno.weapon-shop.disc-3-4", "Treno Weapon Shop (Discs III–IV)", 4300, "repeatable", "Treno lists Brigandine in its Disc III–IV weapon stock.", "cavesofnarshe-ff9-brigandine"],
   ["item-path.disc-3.aerial-exploration.brigandine-lindblum-shop", "game-item.brigandine", "disc-3.aerial-exploration", "shop", "lindblum.weapon-shop.disc-3-4", "Lindblum Weapon/Item Shop (Discs III–IV)", 4300, "repeatable", "Lindblum lists Brigandine in its Disc III–IV weapon stock.", "cavesofnarshe-ff9-brigandine"],
   ["item-path.disc-3.forgotten-continent.brigandine-oeilvert-mogshop", "game-item.brigandine", "disc-3.forgotten-continent", "mogshop", "mimoza-oeilvert", "Mimoza's Mogshop (Oeilvert)", 4300, "limited-window", "Buy Brigandine before Oeilvert closes after the Shimmering Island transition.", "cavesofnarshe-ff9-brigandine"],
@@ -6386,7 +6386,7 @@ const iifaTreeShopRecoveryInputs = ([
     ...(availability === "limited-window" && (shopId === "mimoza-oeilvert" || shopId === "mojito-desert-palace") ? ["gamefaqs-preparing-to-leave-71891"] : []),
     ...(itemId === "game-item.lamias-flute" && shopId === "ipsens-castle.kumool-mogshop" ? ["gamefaqs-equipment-33383", "icksmehl-shops-disc-4"] : []),
     ...(itemId === "game-item.healing-rod" ? ["gamefaqs-shop-lists-9772", "gamefaqs-equipment-33383"] : []),
-    ...(id === "item-path.disc-3.the-home-front.brigandine-alexandria-shop" ? ["ffwiki-shops", "drslice-alexandria-armory"] : []),
+    ...(id === "item-path.disc-3.the-home-front.brigandine-alexandria-shop" ? ["ffwiki-shops", "drslice-alexandria-armory", "icksmehl-shops-disc-3"] : []),
   ],
 }));
 

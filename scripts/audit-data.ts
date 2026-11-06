@@ -8235,6 +8235,7 @@ const alexandriaHomeFrontSection = walkthroughChapters.find((chapter) => chapter
 if (
   !alexandriaWeaponShopObjective?.sourceIds.includes("drslice-alexandria-armory") ||
   !alexandriaWeaponShopObjective.sourceIds.includes("ffwiki-shops") ||
+  !alexandriaWeaponShopObjective.sourceIds.includes("icksmehl-shops-disc-3") ||
   alexandriaWeaponStockPaths.length === 0 ||
   alexandriaWeaponStockPaths.some((path) => !path.walkthroughObjectiveIds?.includes(alexandriaWeaponShopObjectiveId)) ||
   !alexandriaBrigandineCandidate ||
@@ -8242,7 +8243,9 @@ if (
   alexandriaBrigandineCandidate.cost?.amount !== 4300 ||
   !alexandriaBrigandineCandidate.sourceIds.includes("ffwiki-shops") ||
   !alexandriaBrigandineCandidate.sourceIds.includes("drslice-alexandria-armory") ||
+  !alexandriaBrigandineCandidate.sourceIds.includes("icksmehl-shops-disc-3") ||
   !alexandriaBrigandineCandidate.conditions.includes("detailed Alexandria Disc III–IV weapon table omits the item") ||
+  !alexandriaBrigandineCandidate.conditions.includes("icksmehl's Disc III shop table") ||
   !alexandriaBrigandineCandidate.conditions.includes("4,300 Gil") ||
   !alexandriaBrigandineCandidate.conditions.includes("4,380 Gil") ||
   !alexandriaLinenCuirassCandidate ||
@@ -8251,13 +8254,17 @@ if (
   !alexandriaLinenCuirassCandidate.sourceIds.includes("drslice-alexandria-armory") ||
   !alexandriaLinenCuirassCandidate.sourceIds.includes("gamefaqs-shops-71891") ||
   !alexandriaLinenCuirassCandidate.sourceIds.includes("ffwiki-shops") ||
+  !alexandriaLinenCuirassCandidate.sourceIds.includes("icksmehl-shops-disc-3") ||
   !alexandriaLinenCuirassCandidate.conditions.includes("GameFAQs Items does not name Alexandria") ||
-  !alexandriaLinenCuirassCandidate.conditions.includes("Final Fantasy Wiki's indexed Alexandria table also omits it") ||
+  !alexandriaLinenCuirassCandidate.conditions.includes("Final Fantasy Wiki's and icksmehl's Disc III Alexandria tables also omit it") ||
   !alexandriaHomeFrontSection?.sourceIds.includes("drslice-alexandria-armory") ||
   !alexandriaHomeFrontSection?.sourceIds.includes("ffwiki-shops") ||
-  !alexandriaHomeFrontSection.steps.find((step) => step.id === "home-front-shop-preparation")?.detail?.includes("Brigandine appears in GameFAQs Items and Final Fantasy Wiki") ||
+  !alexandriaHomeFrontSection?.sourceIds.includes("icksmehl-shops-disc-3") ||
+  !alexandriaHomeFrontSection.steps.find((step) => step.id === "home-front-shop-preparation")?.detail?.includes("Brigandine appears in GameFAQs Items, Final Fantasy Wiki, and icksmehl's Disc III Alexandria table") ||
   !alexandriaHomeFrontSection.steps.find((step) => step.id === "home-front-shop-preparation")?.detail?.includes("DrSlice also lists Linen Cuirass for 800 Gil") ||
   !sources.find((source) => source.id === "drslice-alexandria-armory")?.notes.includes("Brigandine for 4,380 Gil") ||
+  !sources.find((source) => source.id === "icksmehl-shops-disc-3")?.notes.includes("Alexandria weapon-shop table lists Brigandine for 4,300 Gil") ||
+  !sources.find((source) => source.id === "icksmehl-shops-disc-3")?.notes.includes("omits Linen Cuirass") ||
   !sources.find((source) => source.id === "drslice-alexandria-armory")?.notes.includes("Barbut for 330 Gil") ||
   !sources.find((source) => source.id === "ffwiki-shops")?.notes.includes("indexed Alexandria shop table lists Brigandine for 4,300 Gil") ||
   !["game-item.ice-staff", "game-item.mythril-gloves", "game-item.thunder-gloves", "game-item.twist-headband", "game-item.barbut", "game-item.mythril-helm", "game-item.gold-helm"].every((itemId) =>
