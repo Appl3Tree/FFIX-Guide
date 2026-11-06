@@ -12,8 +12,14 @@
 
 ## Combined route and the 10th Promist Ring (2026-11-06)
 
-- [GameFAQs' PS1 Excalibur II Perfect Game guide](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/41181) marks the optional auction circuit for Promist Ring #10 as +21:00 and −210,000 Gil. A raw comparison with Combined's reported 7:08 buffer gives −13:52 remaining if the generic targets are otherwise unchanged.
-- That subtraction does not establish impossibility: the same guide's Version X notice explicitly says a specialized route combining the 10th Ring, Nero Family quest, and Combined stats is possible. It does not provide a separate checkpoint schedule for that variant. The auction section also labels a second Chocobo game +2:00 for Path C/Combined; the source's aggregate-budget accounting for that local addition is unclear. Its ATE warning says the Ring may need to be skipped for full coverage but does not identify affected stat paths. Keep the specialized timing, +2:00 accounting, and ATE compatibility unresolved.
+- [GameFAQs' PS1 Excalibur II Perfect Game guide](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/41181) places the optional Ring detour after the 07:49:22 Treno target, marks the auction circuit +21:00/−210,000 Gil, and shows a separate Path C/Combined +2:00 callout for the second Chocobo game in that circuit. Applying both callouts to the generic Combined 7:08 buffer gives a raw −15:52 margin if the other targets are unchanged. The guide describes the 39:45 Combined total as the stat-path detour budget and the Ring circuit as a later optional detour; do not fold the +21/+2 Ring boxes into that generic total.
+- That arithmetic does not establish impossibility: the same guide's Version X notice explicitly says a specialized route combining the 10th Ring, Nero Family quest, and Combined stats is possible, but it provides no separate checkpoint schedule. Its ATE warning says the Ring may need to be skipped for full coverage without identifying affected stat paths.
+
+## Combined Air Garden budget and the second Rebirth Ring target (2026-11-06)
+
+- The same PS1 FAQ gives the Combined Air Garden route a +26:00 detour for the Fairy Island Chocograph and 10,000-point Robe of Lords goal; it estimates 8–10 Air Garden games for that point target. It excludes the extra Air Garden game and Forgotten Island Chocograph associated with a second Rebirth Ring from its timer targets, without quantifying that route's added time.
+- GameFAQs Items separately lists a PlayStation end-inventory target of #2 Rebirth Rings. That source-specific inventory target remains in the guide; the EII FAQ's timing exclusion does not remove it from the overall completion inventory. The second Ring has other documented acquisition paths, including Trance Kuja's steal and Daguerreo synthesis.
+- The walkthrough and Excalibur II compatibility panel now separate the budgeted Robe route, the EII timer exclusion, and the source-specific #2 inventory target. No game was installed or run.
 
 ## Excalibur II stat-path budgets (2026-11-06)
 

@@ -21391,7 +21391,7 @@ const itemInventoryTargetDrafts: ItemInventoryTargetDraft[] = [
     itemId: "game-item.promist-ring",
     chapterId: "disc-4.final-preparations",
     targetQuantity: 10,
-    interpretation: "GameFAQs Items lists end-inventory #10 for Promist Ring. This optional source-specific target counts copies to own at game end, including equipped copies; it is not a universal completion requirement. The PS1 Excalibur II FAQ's separate 10th-ring auction circuit adds 21:00 and costs 210,000 Gil. Although a raw comparison with Combined's 7:08 buffer yields a 13:52 overrun, the FAQ's Version X notice says a Combined + 10th-ring + Nero route is possible; its separate timing and ATE compatibility remain unmodeled.",
+    interpretation: "GameFAQs Items lists end-inventory #10 for Promist Ring. This optional source-specific target counts copies to own at game end, including equipped copies; it is not a universal completion requirement. The PS1 Excalibur II FAQ marks the auction circuit as optional to its challenge route at +21:00 and -210,000 Gil, with a separate +2:00 Path C/Combined second-game callout. Applying both to Combined's generic 7:08 buffer yields a raw 15:52 overrun if other targets are unchanged; the FAQ's Version X notice still says a Combined + 10th-ring + Nero route is possible. These Ring boxes sit outside the 39:45 generic Combined stat-path total; the specialized checkpoint schedule and ATE compatibility remain unmodeled.",
     sourceIds: ["gamefaqs-items-71891", "gamefaqs-perfect-game-41181"],
   },
   {
@@ -22992,7 +22992,7 @@ const gameFaqsEquipmentInventorySpecs: GameFaqsEquipmentInventorySpec[] = [
   ["obelisk", "Obelisk", 2, 2],
   ["pearl-rouge", "Pearl Rouge", 4, 0],
   ["power-belt", "Power Belt", 9, 11],
-  ["rebirth-ring", "Rebirth Ring", 2, 0],
+  ["rebirth-ring", "Rebirth Ring", 2, 0, "This #2 end-inventory target remains part of the guide's source-specific completion inventory. The Excalibur II FAQ excludes the extra Air Garden game and Forgotten Island Chocograph associated with its second-Ring route from its timer targets; it does not quantify that route's added time."],
   ["robe-of-lords", "Robe of Lords", 5, 1, "The source marks Buy/Synth as 1**; its footnote describes a final-synthesis route that needs ten Gaia Gears and nine each of Jade Armlets and N-Kai Armlets."],
   ["ritual-hat", "Ritual Hat", 7, 7],
   ["rune-blade", "Rune Blade", 2, 2],

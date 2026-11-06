@@ -63,12 +63,27 @@ export const excalibur2CollectionCompatibility: ExcaliburCollectionCompatibility
   {
     id: "combined-tenth-promist-ring",
     label: "Combined route and the 10th Promist Ring",
-    detail: "The optional auction circuit for Promist Ring #10 is marked +21:00 and -210,000 Gil. Adding 21:00 to Combined's reported 7:08 buffer yields -13:52 under the generic route budget, so the route needs substantial time savings beyond those published targets. This is not a proof of impossibility: the same Version X FAQ notice explicitly says a Combined route with the 10th Ring and Nero Family quest is possible, but the guide does not publish a separate checkpoint schedule for that specialized variant. Its Path C/Combined auction box also labels a second Chocobo game +2:00; keep that local addition visible without assuming whether it is already represented in the aggregate budget. The ATE section says the 10th Ring may need to be skipped for full ATE coverage but does not name the affected paths. Keep Combined+Ring and full-ATE compatibility unresolved rather than treating the generic arithmetic as a definitive exclusion.",
+    detail: "The optional auction circuit for Promist Ring #10 is shown after the 07:49:22 Treno target and marked +21:00 and -210,000 Gil. Its separate Path C/Combined box adds +2:00 for the second Chocobo game in that circuit. Applying both callouts to Combined's generic 7:08 buffer leaves a raw -15:52 comparison if the other targets are unchanged; these are published target offsets, not a proof of impossibility. The generic 39:45 Combined detour total is the stat-path budget and does not absorb this later optional Ring circuit. The same Version X FAQ notice explicitly says a Combined route with the 10th Ring and Nero Family quest is possible, but it gives no separate checkpoint schedule for that specialized variant. The ATE section says the 10th Ring may need to be skipped for full ATE coverage but does not name the affected paths. Keep Combined+Ring and full-ATE compatibility unresolved rather than treating the generic arithmetic as a definitive exclusion.",
     sourceIds: ["gamefaqs-perfect-game-41181"],
     sourceLinks: [{
       sourceId: "gamefaqs-perfect-game-41181",
       url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/41181",
       label: "GameFAQs PS1 Excalibur II Perfect Game guide",
+    }],
+  },
+  {
+    id: "combined-air-garden-second-rebirth-ring",
+    label: "Combined Air Garden timing and the second Rebirth Ring",
+    detail: "The Combined path's +26:00 Air Garden detour covers its Fairy Island Chocograph and 10,000-point Robe of Lords goal; the FAQ estimates 8–10 games for the points. The EII FAQ separately excludes the extra Air Garden game and Forgotten Island Chocograph associated with a second Rebirth Ring from its target times. GameFAQs Items lists a PlayStation end-inventory target of #2 Rebirth Rings, which remains in this guide's source-specific completion inventory. The EII FAQ does not quantify the extra time for that second-Ring route, so keep its timing unresolved rather than treating the inventory target as outside the full guide. This is distinct from the earlier 10th Promist Ring circuit and its own +21:00/+2:00 callouts.",
+    sourceIds: ["gamefaqs-perfect-game-41181", "gamefaqs-items-71891"],
+    sourceLinks: [{
+      sourceId: "gamefaqs-perfect-game-41181",
+      url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/41181",
+      label: "GameFAQs PS1 Excalibur II Perfect Game guide",
+    }, {
+      sourceId: "gamefaqs-items-71891",
+      url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/items",
+      label: "GameFAQs Items reference",
     }],
   },
 ];

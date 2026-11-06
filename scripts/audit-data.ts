@@ -4764,10 +4764,12 @@ if (!combinedExcaliburBudget
 const combinedPromistRingCompatibility = excalibur2CollectionCompatibility.find((note) => note.id === "combined-tenth-promist-ring");
 const promistRingTenTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.promist-ring-end-inventory-10");
 if (!combinedExcaliburBudget
-  || combinedExcaliburBudget.bufferSeconds - 21 * 60 !== -(13 * 60 + 52)
+  || combinedExcaliburBudget.bufferSeconds - 23 * 60 !== -(15 * 60 + 52)
   || !combinedPromistRingCompatibility
-  || !/13:52/i.test(combinedPromistRingCompatibility.detail)
+  || !/15:52/i.test(combinedPromistRingCompatibility.detail)
   || !/\+2:00/.test(combinedPromistRingCompatibility.detail)
+  || !/separate Path C\/Combined box adds \+2:00/i.test(combinedPromistRingCompatibility.detail)
+  || !/generic 39:45 Combined detour total is the stat-path budget/i.test(combinedPromistRingCompatibility.detail)
   || !/Version X FAQ notice explicitly says/i.test(combinedPromistRingCompatibility.detail)
   || !/not a proof of impossibility/i.test(combinedPromistRingCompatibility.detail)
   || !/ATE compatibility/i.test(combinedPromistRingCompatibility.detail)
@@ -4775,6 +4777,22 @@ if (!combinedExcaliburBudget
   || !promistRingTenTarget?.sourceIds.includes("gamefaqs-perfect-game-41181")
   || !/remain(s)? unmodeled/.test(promistRingTenTarget.interpretation)) {
   errors.push("Combined and 10th Promist Ring compatibility must preserve the generic budget arithmetic, the source's explicit feasibility claim, and the unresolved specialized schedule.");
+}
+const combinedAirGardenCompatibility = excalibur2CollectionCompatibility.find((note) => note.id === "combined-air-garden-second-rebirth-ring");
+const rebirthRingEndInventoryTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.rebirth-ring-end-inventory-2");
+if (!combinedAirGardenCompatibility
+  || !/\+26:00/.test(combinedAirGardenCompatibility.detail)
+  || !/10,000-point Robe of Lords goal/.test(combinedAirGardenCompatibility.detail)
+  || !/extra Air Garden game/.test(combinedAirGardenCompatibility.detail)
+  || !/excludes .* from its target times/.test(combinedAirGardenCompatibility.detail)
+  || !/end-inventory target of #2 Rebirth Rings/.test(combinedAirGardenCompatibility.detail)
+  || !combinedAirGardenCompatibility.sourceIds.includes("gamefaqs-perfect-game-41181")
+  || !combinedAirGardenCompatibility.sourceIds.includes("gamefaqs-items-71891")
+  || rebirthRingEndInventoryTarget?.targetQuantity !== 2
+  || !rebirthRingEndInventoryTarget?.sourceIds.includes("gamefaqs-items-71891")
+  || !/remains part of the guide's source-specific completion inventory/.test(rebirthRingEndInventoryTarget.interpretation)
+  || !/timer targets/.test(rebirthRingEndInventoryTarget.interpretation)) {
+  errors.push("Combined Air Garden timing must separate the unbudgeted second-Ring route from the source-specific #2 Rebirth Ring completion inventory target.");
 }
 
 for (const missable of missables) {
