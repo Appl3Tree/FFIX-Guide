@@ -824,6 +824,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://game8.jp/ff9/325671"
   },
   {
+    "id": "game8-hi-potion",
+    "title": "Hi-Potion acquisition and effects — Final Fantasy IX Guide",
+    "url": "https://game8.jp/ff9/321288"
+  },
+  {
     "id": "gamefaqs-monster-list-20490",
     "title": "Monster List — Revival_Flame",
     "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/20490"
@@ -2807,6 +2812,11 @@ export const sourceLinks: SourceLink[] = [
     "id": "jinsoku-accessory-list",
     "title": "FF9 accessory list — acquisition methods and abilities",
     "url": "https://jinsoku.net/ff9/item/accessory.html"
+  },
+  {
+    "id": "jinsoku-consumables",
+    "title": "FF9 consumable item list — acquisition methods and effects",
+    "url": "https://jinsoku.net/ff9/item/items.html"
   },
   {
     "id": "kamigame-tiger-fangs",

@@ -1312,6 +1312,14 @@ export const sources = [
     notes: "Game8's directly accessible Japanese route goes from Pinnacle Rocks to the damaged Lindblum before Qu's Marsh, and says the Business District shop lineup changes after Cid gives 3,000 Gil. Its post-attack tables list 28 weapon/armor products and eight supplies. The 760-Gil Stardust Rod row differs from GameFAQs Shops' 750-Gil value and matches Xiamut's 760-Gil table. The Japanese 金の針 item-shop row is the English-localized Soft, mapped by the indexed Final Fantasy Wiki translation table. Adding four previously unmodeled Alice's Item Shop paths for Echo Screen, Soft, Antidote, and Tent completes the source-listed eight-supply set. Game8's weapon/armor table omits Linen Cuirass, which is scoped counterevidence to GameFAQs Shops' positive candidate rather than proof that it is absent from the live menu. This is published-table evidence only; the page does not identify a game build or verify displayed stock or release-specific behavior.",
   },
   {
+    id: "game8-hi-potion",
+    title: "Hi-Potion acquisition and effects — Final Fantasy IX Guide",
+    publisher: "Game8",
+    url: "https://game8.jp/ff9/321288",
+    accessed: "2026-11-06",
+    notes: "The directly accessible Japanese Hi-Potion item page lists a 200-Gil price and named purchase locations, but does not identify the first-visit Dragon's Gate Merchant. Use it to corroborate the general item price only, not a Disc I seller, transaction, stock window, release, or build.",
+  },
+  {
     id: "gamefaqs-monster-list-20490",
     title: "Monster List — Revival_Flame",
     publisher: "GameFAQs",
@@ -1597,7 +1605,7 @@ export const sources = [
     publisher: "Quest Compendium",
     url: "https://questcompendium.com/guides/final-fantasy-ix/lindblum/",
     accessed: "2026-11-05",
-    notes: "The search-indexed Lindblum page lists Dragon's Gate Merchant stock as Potion, Hi-Potion, Phoenix Down, and Tent; its separate Dragon's Gate page describes the route toward Gizamaluke's Grotto after the Festival of the Hunt. Direct retrieval of both pages returned cache misses, so the snippets provide no prices, release/build, or claim that either list is exhaustive. Its Hi-Potion row conflicts with GameFAQs' first-Lindblum and Disc II Dragon's Gate tables, which omit Hi-Potion. Treat this as a discovery lead and preserve Hi-Potion as an unpriced, window-unverified candidate only.",
+    notes: "The search-indexed Lindblum page lists Dragon's Gate Merchant stock as Potion, Hi-Potion, Phoenix Down, and Tent; its separate Dragon's Gate page describes the route toward Gizamaluke's Grotto after the Festival of the Hunt. Direct retrieval of both pages returned cache misses, so the snippets provide no prices, release/build, or claim that either list is exhaustive. Its Hi-Potion row conflicts with GameFAQs' first-Lindblum and Disc II Dragon's Gate tables, which omit Hi-Potion. Game8 and Jinsoku independently list Hi-Potion at 200 Gil as a general item price but do not confirm this merchant or a Disc I transaction. Treat Quest Compendium as a discovery lead and preserve the seller route as a price-unverified, window-unverified candidate.",
   },
   {
     id: "cavesofnarshe-dali-walkthrough",
@@ -4486,6 +4494,14 @@ export const sources = [
     url: "https://jinsoku.net/ff9/item/accessory.html",
     accessed: "2026-11-03",
     notes: "The directly accessible Japanese accessories page says its Disc I–IV labels refer to the original PlayStation's disc-change periods. The Gold Choker row lists Linen Cuirass + Gold Needle (Soft) synthesis at Treno and Lindblum on Discs II–IV, Black Mage Village on Discs II–IV, and Alexandria on Discs III–IV; it lists no Daguerreo seller and gives no fee. This adds item-specific positive coverage for the Disc IV Black Cat route and table-only counterevidence to the Disc III Daguerreo route. It does not verify live menus or stock behavior on newer releases.",
+  },
+  {
+    id: "jinsoku-consumables",
+    title: "FF9 consumable item list — acquisition methods and effects",
+    publisher: "Jinsoku",
+    url: "https://jinsoku.net/ff9/item/items.html",
+    accessed: "2026-11-06",
+    notes: "The directly accessible Japanese consumables list prices Hi-Potion at 200 Gil and describes it as available from shops in general. It does not identify the Dragon's Gate Merchant, a Disc I purchase, or a stock window; use it for general item-price corroboration only.",
   },
   {
     id: "kamigame-tiger-fangs",

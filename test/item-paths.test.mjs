@@ -93,6 +93,9 @@ test("Ritual Hat later shop routes follow published seller windows without claim
 
 test("first-visit Dragon's Gate supplies map to separate source-scoped routes", () => {
   const source = sources.find((entry) => entry.id === "questcompendium-lindblum");
+  const game8PriceSource = sources.find((entry) => entry.id === "game8-hi-potion");
+  const jinsokuPriceSource = sources.find((entry) => entry.id === "jinsoku-consumables");
+  const hiPotionItem = gameItems.find((entry) => entry.id === "game-item.hi-potion");
   const objective = objectives.find((entry) => entry.id === "disc-1.lindblum.dragon-gate-shop-stock");
   const step = walkthroughChapters.find((chapter) => chapter.areaId === "disc-1.lindblum")
     ?.sections.flatMap((section) => section.steps).find((entry) => entry.id === "lindblum-base-level-pickups");
@@ -112,6 +115,11 @@ test("first-visit Dragon's Gate supplies map to separate source-scoped routes", 
   assert.equal(source?.url, "https://questcompendium.com/guides/final-fantasy-ix/lindblum/");
   assert.match(source?.notes ?? "", /Direct retrieval of both pages returned cache misses/);
   assert.match(source?.notes ?? "", /Hi-Potion row conflicts/);
+  assert.match(source?.notes ?? "", /Game8 and Jinsoku independently list Hi-Potion at 200 Gil as a general item price/);
+  assert.equal(game8PriceSource?.url, "https://game8.jp/ff9/321288");
+  assert.match(game8PriceSource?.notes ?? "", /200-Gil price/);
+  assert.equal(jinsokuPriceSource?.url, "https://jinsoku.net/ff9/item/items.html");
+  assert.match(jinsokuPriceSource?.notes ?? "", /prices Hi-Potion at 200 Gil/);
   assert.equal(objective?.category, "collection");
   assert.ok(objective?.sourceIds.includes("gamefaqs-shops-71891"));
   assert.ok(objective?.sourceIds.includes("questcompendium-lindblum"));
@@ -132,11 +140,17 @@ test("first-visit Dragon's Gate supplies map to separate source-scoped routes", 
   assert.equal(hiPotion?.method, "shop-candidate");
   assert.equal(hiPotion?.cost, undefined);
   assert.equal(hiPotion?.availability, "window-unverified");
-  assert.match(hiPotion?.conditions ?? "", /source-disputed, window-unverified candidate, not a confirmed purchase route/);
+  assert.match(hiPotion?.conditions ?? "", /source-disputed, price-unverified, window-unverified candidate, not a confirmed purchase route/);
+  assert.match(hiPotion?.conditions ?? "", /general item price, but neither establishes the Dragon's Gate purchase or its Disc I price/);
   assert.ok(hiPotion?.sourceIds.includes("questcompendium-lindblum"));
   assert.ok(hiPotion?.sourceIds.includes("gamefaqs-shops-71891"));
+  assert.ok(hiPotion?.sourceIds.includes("game8-hi-potion"));
+  assert.ok(hiPotion?.sourceIds.includes("jinsoku-consumables"));
+  assert.ok(hiPotionItem?.sourceIds.includes("game8-hi-potion"));
+  assert.ok(hiPotionItem?.sourceIds.includes("jinsoku-consumables"));
   assert.ok(step?.objectiveIds?.includes("disc-1.lindblum.dragon-gate-shop-stock"));
   assert.ok(step?.detail?.includes("first and Disc II tables and icksmehl's Disc I table omit it"));
+  assert.ok(step?.detail?.includes("general 200-Gil Hi-Potion price, but do not confirm this Dragon's Gate seller"));
   assert.ok(step?.detail?.includes("check the displayed menu"));
 });
 
