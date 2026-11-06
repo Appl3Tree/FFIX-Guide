@@ -1937,7 +1937,7 @@ const objectiveRecords: GameObjective[] = [
   },
   {
     id: "disc-2.madain-sari.morrison-stock-review",
-    title: "Check Morrison's shop stock for Dagger or Ritual Hat if either count is short",
+    title: "Check Morrison's shop stock for Dagger, Mage Masher, or Ritual Hat if any count is short",
     category: "collection",
     sourceIds: ["gamefaqs-madain-sari-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops"],
     chapterIds: ["disc-2.madain-sari"],
