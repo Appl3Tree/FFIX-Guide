@@ -1937,7 +1937,7 @@ const objectiveRecords: GameObjective[] = [
   },
   {
     id: "disc-2.madain-sari.morrison-stock-review",
-    title: "Check Morrison's shop stock for Dagger, Mage Masher, or Ritual Hat if any count is short",
+    title: "Check Morrison's shop stock for Dagger, Mage Masher, Mythril Dagger, or Ritual Hat if any count is short",
     category: "collection",
     sourceIds: ["gamefaqs-madain-sari-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops"],
     chapterIds: ["disc-2.madain-sari"],
@@ -2158,7 +2158,7 @@ const objectiveRecords: GameObjective[] = [
   },
   {
     id: "disc-3.the-home-front.alexandria-weapon-shop-stock",
-    title: "Check Alexandria's later weapon stock for a Ritual Hat if needed",
+    title: "Check Alexandria's later weapon stock for Mythril Dagger or Ritual Hat if needed",
     category: "collection",
     sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops"],
     chapterIds: ["disc-3.the-home-front"],
@@ -2330,9 +2330,9 @@ const objectiveRecords: GameObjective[] = [
   },
   {
     id: "disc-3.on-the-high-seas.mythril-swords",
-    title: "Reach five Mythril Swords for the advanced perfect-inventory target",
+    title: "Review Esto Gaza's initial stock and reach five Mythril Swords for the advanced perfect-inventory target",
     category: "collection",
-    sourceIds: ["gamefaqs-on-the-high-seas-71891", "jegged-blue-narciss", "gamefaqs-missables-21725", "gamefaqs-perfect-game-41181"],
+    sourceIds: ["gamefaqs-on-the-high-seas-71891", "jegged-blue-narciss", "gamefaqs-missables-21725", "gamefaqs-perfect-game-41181", "gamefaqs-items-71891", "gamefaqs-shops-71891", "ffwiki-shops", "ffonline-esto-gaza"],
     chapterIds: ["disc-3.on-the-high-seas"],
     profileIds: ["perfect", "custom"],
     verification: "partial",

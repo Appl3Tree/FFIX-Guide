@@ -2394,6 +2394,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://ffonline.com/ff9/world/Ipsens-Castle"
   },
   {
+    "id": "ffonline-esto-gaza",
+    "title": "Esto Gaza — Final Fantasy IX",
+    "url": "https://ffonline.com/ff9/world/Esto-Gaza"
+  },
+  {
     "id": "drslice-ff9-shops",
     "title": "Final Fantasy IX Shops",
     "url": "https://drslice.com/games/ff9/shop"

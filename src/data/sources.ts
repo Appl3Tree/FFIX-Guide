@@ -3824,6 +3824,14 @@ export const sources = [
     notes: "Its Ipsen's Castle shop table lists Coronet for 4,400 Gil, independently corroborating the GameFAQs Shops seller row. It gives no disc range. GameFAQs' Equipment List, RPGClassics, the Final Fantasy Wiki, and icksmehl's Disc III/IV Ipsen stock tables omit the Kumool listing, so the positive seller claim remains unresolved for the later visits.",
   },
   {
+    id: "ffonline-esto-gaza",
+    title: "Esto Gaza — Final Fantasy IX",
+    publisher: "Final Fantasy Online",
+    url: "https://ffonline.com/ff9/world/Esto-Gaza",
+    accessed: "2026-11-06",
+    notes: "Its Esto Gaza equipment list includes Mythril Dagger for 950 Gil. The page describes the shop as useful before Mount Gulug but does not date the Dagger stock relative to the Desert Palace, so use it for price/location corroboration only. It does not verify live stock or release-specific behavior.",
+  },
+  {
     id: "drslice-ff9-shops",
     title: "Final Fantasy IX Shops",
     publisher: "DrSlice",
