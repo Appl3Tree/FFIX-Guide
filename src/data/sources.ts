@@ -3996,8 +3996,8 @@ export const sources = [
     title: "Final Fantasy IX Disc Three Walkthrough",
     publisher: "RPGClassics",
     url: "https://shrines.rpgclassics.com/psx/ffix/walkthrough3np.shtml",
-    accessed: "2026-10-25",
-    notes: "Independent original PlayStation route corroborating Water (Dagger/Eiko), Fire (Freya/Amarant), Wind (Steiner/Vivi), and Earth (Zidane/Quina), the two Earth Shrine jump prompts, Earth Guardian fight, regroup, and progression to the Shimmering Island. This is one documented route; it does not state whether the first three stops are mandatory in that order or can be reordered. Its Home Front route says to pull the steeple rope for Hippaul's stash, including a Ramuh Card; used as a route cross-check, not as a complete item inventory.",
+    accessed: "2026-11-06",
+    notes: "Independent original PlayStation route corroborating Water (Dagger/Eiko), Fire (Freya/Amarant), Wind (Steiner/Vivi), and Earth (Zidane/Quina), the two Earth Shrine jump prompts, Earth Guardian fight, regroup, and progression to the Shimmering Island. This is one documented route; it does not state whether the first three stops are mandatory in that order or can be reordered. Its Home Front route says that after the third Mistodon battle the player can remove all Beatrix equipment except her sword and add it to shared inventory. This supports the Disc III guest-gear recovery checkpoint; the item identities are cross-mapped from GameFAQs Items. RPGClassics numbers six Mistodon battles, while the seven-battle route count elsewhere in this guide is source-scoped separately, so this source is used for transfer timing only. It also says to pull the steeple rope for Hippaul's stash, including a Ramuh Card; used as a route cross-check, not as a complete item inventory.",
   },
   {
     id: "elitegrindlab-four-shrines",

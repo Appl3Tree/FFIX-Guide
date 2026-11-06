@@ -2166,6 +2166,15 @@ const objectiveRecords: GameObjective[] = [
     verification: "partial",
   },
   {
+    id: "disc-3.the-home-front.beatrix-equipment-recovery",
+    title: "Remove Beatrix's transferable equipment after the third Mistodon battle",
+    category: "collection",
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-trouble-on-home-front-71891", "rpgclassics-disc-3-walkthrough"],
+    chapterIds: ["disc-3.the-home-front"],
+    profileIds: ["comprehensive", "custom", "perfect"],
+    verification: "partial",
+  },
+  {
     id: "disc-3.the-home-front.leo-stellazzio",
     title: "Collect Leo from Alexandria Castle's Neptune statue room",
     category: "collection",
