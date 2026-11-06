@@ -65,6 +65,38 @@ test("Memoria repeatable enemy loot paths cover the source tables and preserve t
   ));
 });
 
+test("Rapla's armor table cross-checks Brigandine sellers and Linen Cuirass counterevidence", () => {
+  const rapla = sources.find((entry) => entry.id === "rapla-ff9-armor");
+  const brigandine = gameItems.find((item) => item.id === "game-item.brigandine");
+  const brigandinePaths = [
+    "item-path.disc-3.the-home-front.brigandine-alexandria-shop",
+    "item-path.disc-3.card-tournament.brigandine-treno-shop",
+    "item-path.disc-3.aerial-exploration.brigandine-lindblum-shop",
+    "item-path.disc-3.forgotten-continent.brigandine-oeilvert-mogshop",
+    "item-path.disc-3.desert-palace.brigandine-mogshop",
+  ].map((id) => itemAcquisitionPaths.find((path) => path.id === id));
+  const linenAlexandria = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.the-home-front.linen-cuirass-alexandria-candidate");
+  const objective = objectives.find((entry) => entry.id === "disc-3.the-home-front.alexandria-weapon-shop-stock");
+  const section = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.the-home-front")?.sections
+    .find((entry) => entry.steps.some((step) => step.id === "home-front-shop-preparation"));
+  const step = section?.steps.find((entry) => entry.id === "home-front-shop-preparation");
+
+  assert.equal(rapla?.accessed, "2026-11-06");
+  assert.match(rapla?.notes ?? "", /Brigandine entry lists 4,300 Gil at Alexandria \(Discs III–IV\)/);
+  assert.match(rapla?.notes ?? "", /Linen Cuirass entry gives an 800-Gil purchase price.*omitting Alexandria/);
+  assert.ok(brigandine?.sourceIds.includes("rapla-ff9-armor"));
+  assert.equal(brigandinePaths.length, 5);
+  assert.ok(brigandinePaths.every((path) => path?.cost?.amount === 4300 && path.sourceIds.includes("rapla-ff9-armor")));
+  assert.ok(linenAlexandria);
+  assert.equal(linenAlexandria.availability, "window-unverified");
+  assert.ok(["ffdic-linen-cuirass", "rapla-ff9-armor", "ffsky-armor-shops"].every((id) => linenAlexandria.sourceIds.includes(id)));
+  assert.match(linenAlexandria.conditions ?? "", /table-scoped omissions counter DrSlice's positive listing but do not prove absent live stock/);
+  assert.ok(["rapla-ff9-armor", "ffdic-linen-cuirass", "ffsky-armor-shops"].every((id) => objective?.sourceIds.includes(id)));
+  assert.ok(["rapla-ff9-armor", "ffdic-linen-cuirass", "ffsky-armor-shops"].every((id) => section?.sourceIds.includes(id)));
+  assert.match(step?.detail ?? "", /Rapla places Brigandine at Alexandria, Treno, and Lindblum on Discs III–IV/);
+  assert.match(step?.detail ?? "", /FFDic's indexed row and FFSKY's 2004 armor matrix also omit Alexandria/);
+});
+
 test("Game8's Disc II Conde Petie listing is linked without resolving live stock or price conflicts", () => {
   const source = sources.find((entry) => entry.id === "game8-conde-petie");
   const shopPaths = itemAcquisitionPaths.filter((path) => path.chapterId === "disc-2.outer-continent" &&
@@ -353,7 +385,7 @@ test("Dali Disc III glove and helm purchases use the PlayStation disc listings w
     ?.sections.flatMap((section) => section.steps)
     .find((step) => step.id === "card-tournament-dali-mayor-key");
 
-  assert.equal(equipmentList?.accessed, "2026-11-01");
+  assert.equal(equipmentList?.accessed, "2026-11-06");
   assert.match(equipmentList?.notes ?? "", /Bronze Gloves entry lists Dali on Discs I–IV at 480 Gil/);
   assert.match(equipmentList?.notes ?? "", /Rubber Helm entry lists Dali on Discs I–IV at 250 Gil/);
   assert.match(jinsokuHeadgear?.notes ?? "", /original PlayStation 1 release/);
@@ -1334,8 +1366,8 @@ test("GameFAQs Items equipment targets cover its numeric end-inventory rows with
     .map((item) => item.id.replace("game-item.", ""))
     .sort();
 
-  assert.equal(gameFaqsEquipment.length, 199);
-  assert.equal(new Set(gameFaqsEndTargets.map((entry) => entry.itemId).filter((itemId) => gameFaqsEquipment.some((item) => item.id === itemId))).size, 185);
+  assert.equal(gameFaqsEquipment.length, 200);
+  assert.equal(new Set(gameFaqsEndTargets.map((entry) => entry.itemId).filter((itemId) => gameFaqsEquipment.some((item) => item.id === itemId))).size, 186);
   assert.deepEqual(uncovered, excludedSlugs.sort());
   assert.equal(asuraTargets.find((entry) => entry.basis === "end-inventory")?.targetQuantity, 2);
   assert.equal(asuraTargets.find((entry) => entry.basis === "buy-column-total")?.targetQuantity, 2);
@@ -1784,7 +1816,7 @@ test("Rebirth Ring records its acquisition sources and synthesis ingredients", (
   assert.equal(chocographPeridots?.quantity, 12);
   assert.ok(alexandriaPeridot?.walkthroughObjectiveIds?.includes("disc-3.on-the-high-seas.alexandria-ruins"));
   assert.ok(startingLinenCuirass?.conditions?.includes("Freya joins the party"));
-  assert.equal(linenCuirassPaths.length, 7);
+  assert.equal(linenCuirassPaths.length, 8);
   assert.ok(linenCuirassPaths.some((path) => path.id === "item-path.disc-2.journey-to-cleyra.atla-mogshop.linen-cuirass"));
   const summitLinenCuirass = linenCuirassPaths.find((path) => path.id === "item-path.disc-2.journey-to-treno.summit-station-linen-cuirass-shop");
   assert.equal(summitLinenCuirass?.chapterId, "disc-2.journey-to-treno");
@@ -2774,7 +2806,7 @@ test("Germinas Boots recovery routes and both synthesis ingredients are source-l
   assert.ok(desertBoots);
   assert.ok(fork);
   assert.equal(germinasPaths.length, 10);
-  assert.equal(desertBootsPaths.length, 9);
+  assert.equal(desertBootsPaths.length, 10);
   assert.ok(germinasPaths.some((path) => path.id === "item-path.disc-2.madain-sari.amarant-starting-germinas-boots"));
   assert.ok(germinasPaths.some((path) => path.id === "item-path.lindblum.streamside-germinas-boots" && path.quantity === 2));
   assert.ok(expectedSynthesisShops.every((id) => germinasPaths.some((path) => path.id === id)));
@@ -2898,7 +2930,7 @@ test("Disc II Treno equipment targets preserve later recovery and optional stock
   const equipment = [
     ["game-item.air-racket", 3],
     ["game-item.silver-gloves", 5],
-    ["game-item.iron-helm", 5],
+    ["game-item.iron-helm", 6],
     ["game-item.chain-mail", 4],
   ];
   const expectedAbilities = [

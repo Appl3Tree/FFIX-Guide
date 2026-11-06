@@ -193,7 +193,9 @@ test("Alexandria's forced Mistodon sequence has partial chapter-level preparatio
   assert.match(guidance.optionalGrinding, /Excalibur II or low-EXP/i);
   assert.match(guidance.setupAdvice, /Blood Sword/);
   assert.ok(guidance.sourceIds.every((sourceId) => section.sourceIds.includes(sourceId)));
-  assert.ok(section.steps.some((step) => step.id === "trouble-seven-mistodon-fights"));
+  assert.ok(section.steps.some((step) => step.id === "trouble-first-three-mistodon-fights"));
+  assert.ok(section.steps.some((step) => step.id === "trouble-beatrix-equipment-recovery"));
+  assert.ok(section.steps.some((step) => step.id === "trouble-final-mistodon-fights"));
 });
 
 test("Ipsen's Castle preparation separates its weapon rule, party choice, and Excalibur II route", () => {

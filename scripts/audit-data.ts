@@ -8231,6 +8231,14 @@ const alexandriaWeaponStockPaths = itemAcquisitionPaths.filter((path) =>
   path.chapterId === "disc-3.the-home-front" && path.method === "shop" && path.shopId === "alexandria.weapon-shop.disc-3-4",
 );
 const alexandriaBrigandineCandidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.the-home-front.brigandine-alexandria-shop");
+const raplaBrigandineSellerPathIds = [
+  "item-path.disc-3.the-home-front.brigandine-alexandria-shop",
+  "item-path.disc-3.card-tournament.brigandine-treno-shop",
+  "item-path.disc-3.aerial-exploration.brigandine-lindblum-shop",
+  "item-path.disc-3.forgotten-continent.brigandine-oeilvert-mogshop",
+  "item-path.disc-3.desert-palace.brigandine-mogshop",
+];
+const raplaBrigandineSellerPaths = raplaBrigandineSellerPathIds.map((id) => itemAcquisitionPaths.find((path) => path.id === id));
 const alexandriaLinenCuirassCandidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.the-home-front.linen-cuirass-alexandria-candidate");
 const alexandriaHomeFrontSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.the-home-front")?.sections
   .find((section) => section.steps.some((step) => step.id === "home-front-shop-preparation"));
@@ -8247,10 +8255,14 @@ if (
   !alexandriaBrigandineCandidate.sourceIds.includes("ffwiki-shops") ||
   !alexandriaBrigandineCandidate.sourceIds.includes("drslice-alexandria-armory") ||
   !alexandriaBrigandineCandidate.sourceIds.includes("icksmehl-shops-disc-3") ||
+  !alexandriaBrigandineCandidate.sourceIds.includes("rapla-ff9-armor") ||
   !alexandriaBrigandineCandidate.conditions.includes("detailed Alexandria Disc III–IV weapon table omits the item") ||
   !alexandriaBrigandineCandidate.conditions.includes("icksmehl's Disc III shop table") ||
+  !alexandriaBrigandineCandidate.conditions.includes("Rapla's directly readable original-PlayStation armor table") ||
   !alexandriaBrigandineCandidate.conditions.includes("4,300 Gil") ||
   !alexandriaBrigandineCandidate.conditions.includes("4,380 Gil") ||
+  raplaBrigandineSellerPaths.some((path) => !path || !path.sourceIds.includes("rapla-ff9-armor") || path.cost?.amount !== 4300) ||
+  !gameItems.find((item) => item.id === "game-item.brigandine")?.sourceIds.includes("rapla-ff9-armor") ||
   !alexandriaLinenCuirassCandidate ||
   alexandriaLinenCuirassCandidate.availability !== "window-unverified" ||
   alexandriaLinenCuirassCandidate.cost?.amount !== 800 ||
@@ -8258,20 +8270,35 @@ if (
   !alexandriaLinenCuirassCandidate.sourceIds.includes("gamefaqs-shops-71891") ||
   !alexandriaLinenCuirassCandidate.sourceIds.includes("ffwiki-shops") ||
   !alexandriaLinenCuirassCandidate.sourceIds.includes("icksmehl-shops-disc-3") ||
+  !alexandriaLinenCuirassCandidate.sourceIds.includes("ffdic-linen-cuirass") ||
+  !alexandriaLinenCuirassCandidate.sourceIds.includes("rapla-ff9-armor") ||
+  !alexandriaLinenCuirassCandidate.sourceIds.includes("ffsky-armor-shops") ||
   !alexandriaLinenCuirassCandidate.conditions.includes("GameFAQs Items does not name Alexandria") ||
-  !alexandriaLinenCuirassCandidate.conditions.includes("Final Fantasy Wiki's and icksmehl's Disc III Alexandria tables also omit it") ||
+  !alexandriaLinenCuirassCandidate.conditions.includes("Final Fantasy Wiki's, icksmehl's, and Rapla's original-PlayStation Disc III Alexandria tables omit it too") ||
+  !alexandriaLinenCuirassCandidate.conditions.includes("Rapla's direct armor row lists Lindblum on Disc I") ||
+  !alexandriaLinenCuirassCandidate.conditions.includes("direct retrieval of those pages returned cache misses") ||
+  !alexandriaWeaponShopObjective?.sourceIds.includes("rapla-ff9-armor") ||
+  !alexandriaWeaponShopObjective?.sourceIds.includes("ffdic-linen-cuirass") ||
+  !alexandriaWeaponShopObjective?.sourceIds.includes("ffsky-armor-shops") ||
   !alexandriaHomeFrontSection?.sourceIds.includes("drslice-alexandria-armory") ||
   !alexandriaHomeFrontSection?.sourceIds.includes("ffwiki-shops") ||
   !alexandriaHomeFrontSection?.sourceIds.includes("icksmehl-shops-disc-3") ||
   !alexandriaHomeFrontSection?.sourceIds.includes("icksmehl-equipment-helmets") ||
+  !alexandriaHomeFrontSection?.sourceIds.includes("rapla-ff9-armor") ||
+  !alexandriaHomeFrontSection?.sourceIds.includes("ffdic-linen-cuirass") ||
+  !alexandriaHomeFrontSection?.sourceIds.includes("ffsky-armor-shops") ||
   !alexandriaHomeFrontSection.steps.find((step) => step.id === "home-front-shop-preparation")?.detail?.includes("GameFAQs Shops and icksmehl's Disc III table list 600 Gil") ||
   !alexandriaHomeFrontSection.steps.find((step) => step.id === "home-front-shop-preparation")?.detail?.includes("Brigandine appears in GameFAQs Items, Final Fantasy Wiki, and icksmehl's Disc III Alexandria table") ||
+  !alexandriaHomeFrontSection.steps.find((step) => step.id === "home-front-shop-preparation")?.detail?.includes("Rapla's original-PlayStation armor row list 4,300 Gil") ||
+  !alexandriaHomeFrontSection.steps.find((step) => step.id === "home-front-shop-preparation")?.detail?.includes("FFDic's indexed row and FFSKY's 2004 armor matrix also omit Alexandria") ||
   !alexandriaHomeFrontSection.steps.find((step) => step.id === "home-front-shop-preparation")?.detail?.includes("DrSlice also lists Linen Cuirass for 800 Gil") ||
   !sources.find((source) => source.id === "drslice-alexandria-armory")?.notes.includes("Brigandine for 4,380 Gil") ||
   !sources.find((source) => source.id === "icksmehl-shops-disc-3")?.notes.includes("Alexandria weapon-shop table lists Barbuta for 600 Gil") ||
   !sources.find((source) => source.id === "icksmehl-equipment-helmets")?.notes.includes("Alexandria among its purchase locations") ||
   !sources.find((source) => source.id === "icksmehl-shops-disc-3")?.notes.includes("it also lists Brigandine for 4,300 Gil") ||
   !sources.find((source) => source.id === "icksmehl-shops-disc-3")?.notes.includes("omits Linen Cuirass") ||
+  !sources.find((source) => source.id === "rapla-ff9-armor")?.notes.includes("Its Brigandine entry lists 4,300 Gil at Alexandria (Discs III–IV)") ||
+  !sources.find((source) => source.id === "rapla-ff9-armor")?.notes.includes("Linen Cuirass entry gives an 800-Gil purchase price") ||
   !sources.find((source) => source.id === "drslice-alexandria-armory")?.notes.includes("Barbut for 330 Gil") ||
   !sources.find((source) => source.id === "ffwiki-shops")?.notes.includes("indexed Alexandria shop table lists Brigandine for 4,300 Gil") ||
   !["game-item.ice-staff", "game-item.mythril-gloves", "game-item.thunder-gloves", "game-item.twist-headband", "game-item.barbut", "game-item.mythril-helm", "game-item.gold-helm"].every((itemId) =>
