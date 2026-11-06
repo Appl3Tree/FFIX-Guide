@@ -15171,14 +15171,16 @@ const game8HiPotionSource = sources.find((source) => source.id === "game8-hi-pot
 const jinsokuConsumablesSource = sources.find((source) => source.id === "jinsoku-consumables");
 const ffUniverseGuideSource = sources.find((source) => source.id === "ffuniverse-ff9-guide");
 const icksmehlDisc1ShopSource = sources.find((source) => source.id === "icksmehl-shops-disc-1");
-const dragonGateDisc1StockStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-1.lindblum")
-  ?.sections.flatMap((section) => section.steps).find((step) => step.id === "lindblum-base-level-pickups");
+const dragonGateDisc1StockSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-1.lindblum")
+  ?.sections.find((section) => section.id === "lindblum-after-festival-shops");
+const dragonGateDisc1StockStep = dragonGateDisc1StockSection?.steps.find((step) => step.id === "lindblum-base-level-pickups");
 if (
   !dragonGateDisc1StockObjective ||
   dragonGateDisc1StockObjective.category !== "collection" ||
   !dragonGateDisc1StockObjective.chapterIds?.includes("disc-1.lindblum") ||
   !dragonGateDisc1StockObjective.sourceIds.includes("strategywiki-lindblum") ||
   !dragonGateDisc1StockObjective.sourceIds.includes("ffuniverse-ff9-guide") ||
+  !dragonGateDisc1StockObjective.sourceIds.includes("neoseeker-lindblum-shops") ||
   !["gamefaqs-lindblum-71891", "gamefaqs-shops-71891", "icksmehl-shops-disc-1", "questcompendium-lindblum"].every((sourceId) => dragonGateDisc1StockObjective.sourceIds.includes(sourceId)) ||
   dragonGateDisc1StockPaths.some((path, index) => !path ||
     path.itemId !== dragonGateDisc1StockSpecs[index][1] ||
@@ -15204,12 +15206,14 @@ if (
   !dragonGateHiPotionCandidate.conditions.includes("not a confirmed Disc I purchase route") ||
   !dragonGateHiPotionCandidate.conditions.includes("general item price") ||
   !dragonGateHiPotionCandidate.conditions.includes("neither establishes the Dragon's Gate purchase or its Disc I price") ||
+  !dragonGateHiPotionCandidate.conditions.includes("Neoseeker's search-indexed Lindblum Dragon's Gate Merchant table also omits Hi-Potion without a disc label; direct retrieval returned 403") ||
   !dragonGateHiPotionCandidate.conditions.includes("StrategyWiki's indexed After the Hunt table, and FFUniverse's Disc II Dragon's Gate table omit Hi-Potion") ||
   !dragonGateHiPotionCandidate.sourceIds.includes("questcompendium-lindblum") ||
   !dragonGateHiPotionCandidate.sourceIds.includes("gamefaqs-shops-71891") ||
   !dragonGateHiPotionCandidate.sourceIds.includes("icksmehl-shops-disc-1") ||
   !dragonGateHiPotionCandidate.sourceIds.includes("strategywiki-lindblum") ||
   !dragonGateHiPotionCandidate.sourceIds.includes("ffuniverse-ff9-guide") ||
+  !dragonGateHiPotionCandidate.sourceIds.includes("neoseeker-lindblum-shops") ||
   !dragonGateHiPotionCandidate.sourceIds.includes("game8-hi-potion") ||
   !dragonGateHiPotionCandidate.sourceIds.includes("jinsoku-consumables") ||
   !gameItems.find((item) => item.id === "game-item.hi-potion")?.sourceIds.includes("icksmehl-shops-disc-1") ||
@@ -15230,6 +15234,8 @@ if (
   !dragonGateDisc1StockSource.notes.includes("it also lists Hi-Potion in Alice's Business District Item Shop table, and neither listing is dated by disc") ||
   !dragonGateDisc1StockSource.notes.includes("Hi-Potion row conflicts") ||
   !dragonGateDisc1StockSource.notes.includes("StrategyWiki's indexed After the Hunt table, and FFUniverse's Disc II Dragon's Gate table") ||
+  !sources.find((source) => source.id === "neoseeker-lindblum-shops")?.notes.includes("Dragon's Gate Merchant table omits Hi-Potion") ||
+  !dragonGateDisc1StockSection?.sourceIds.includes("neoseeker-lindblum-shops") ||
   !strategyWikiLindblumSource?.notes.includes("omits both Hi-Potion and Remedy") ||
   !ffUniverseGuideSource?.notes.includes("Dragon's Gate Merchant also omits Hi-Potion") ||
   !dragonGateDisc1StockStep?.objectiveIds?.includes("disc-1.lindblum.dragon-gate-shop-stock") ||
