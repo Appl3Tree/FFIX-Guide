@@ -2208,6 +2208,18 @@ export const ateObjectiveDependencies: ObjectiveDependency[] = activeTimeEvents.
 export const objectiveAccessDependencies: ObjectiveDependency[] = [
   {
     kind: "objective-access",
+    prerequisiteObjectiveId: "disc-1.exploring-lindblum-kingdom.quina-recruit",
+    dependentObjectiveId: "ate.cleyra-no-yummie-yummies",
+    sourceIds: ["gamefaqs-exploring-lindblum-71891", "gamefaqs-journey-to-cleyra-71891", "gamefaqs-journey-to-outer-continent-71891", "gamefaqs-cleyra-71891", "jegged-gargan-roo", "jegged-cleyra"],
+  },
+  {
+    kind: "objective-access",
+    prerequisiteObjectiveId: "disc-1.exploring-lindblum-kingdom.quina-recruit",
+    dependentObjectiveId: "ate.cleyra-there-a-mushroom",
+    sourceIds: ["gamefaqs-exploring-lindblum-71891", "gamefaqs-journey-to-cleyra-71891", "gamefaqs-journey-to-outer-continent-71891", "gamefaqs-cleyra-71891", "jegged-gargan-roo", "jegged-cleyra"],
+  },
+  {
+    kind: "objective-access",
     prerequisiteObjectiveId: "ate.cleyra-no-yummie-yummies",
     dependentObjectiveId: "disc-2.cleyra.rubbish-pit-chests",
     sourceIds: ["gamefaqs-cleyra-71891", "gamerguides-cleyra", "elitegrindlab-cleyra"],

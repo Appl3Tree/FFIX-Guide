@@ -31,8 +31,8 @@ test("each supported Movie Critic catalog has an ordered 79-view single-save rou
   assert.equal(movieCriticEligibleEvents.length, 80);
   assert.equal(branchEvents.length, 2);
   assert.equal(ateObjectiveDependencies.length, 32);
-  assert.equal(objectiveAccessDependencies.length, 9);
-  assert.equal(objectiveDependencies.length, 111);
+  assert.equal(objectiveAccessDependencies.length, 11);
+  assert.equal(objectiveDependencies.length, 113);
 
   const iForgotEvent = eventByObjective.get("ate.alexandria-i-forgot");
   const clownsEvent = eventByObjective.get("ate.alexandria-clowns-on-a-dark-night");
@@ -345,6 +345,41 @@ test("Cleyra's Quina ATEs are linked to the rubbish-pit chest objective", () => 
   assert.ok(rubbishPitStep);
   assert.ok(rubbishPitStep.objectiveIds.includes(chestObjectiveId));
   assert.match(rubbishPitStep.text, /No Yummy-Yummies! and There A Mushroom!/);
+});
+
+test("Quina can be recruited on the documented pre-Cleyra return before the ATE cutoff", () => {
+  const recruitObjective = objectiveById.get("disc-1.exploring-lindblum-kingdom.quina-recruit");
+  assert.ok(recruitObjective);
+  assert.deepEqual(recruitObjective.chapterIds, ["disc-1.exploring-lindblum-kingdom", "disc-2.journey-to-cleyra"]);
+
+  const quinaAteIds = ["ate.cleyra-no-yummie-yummies", "ate.cleyra-there-a-mushroom"];
+  const dependencies = objectiveAccessDependencies.filter((dependency) =>
+    dependency.prerequisiteObjectiveId === recruitObjective.id && quinaAteIds.includes(dependency.dependentObjectiveId),
+  );
+  assert.deepEqual(dependencies.map((dependency) => dependency.dependentObjectiveId), quinaAteIds);
+  for (const dependency of dependencies) {
+    for (const sourceId of ["gamefaqs-exploring-lindblum-71891", "gamefaqs-journey-to-cleyra-71891", "gamefaqs-journey-to-outer-continent-71891", "gamefaqs-cleyra-71891", "jegged-gargan-roo", "jegged-cleyra"]) {
+      assert.ok(dependency.sourceIds.includes(sourceId), `${dependency.dependentObjectiveId} is missing ${sourceId}`);
+    }
+  }
+
+  const missable = missables.find((record) => record.id === "missable.disc-2.cleyra.movie-critic-ates");
+  assert.ok(missable);
+  assert.deepEqual(missable.warningChapterIds, ["disc-2.cleyra"]);
+  assert.match(missable.action, /recruit.*Qu's Marsh.*pre-Cleyra return/i);
+  assert.match(missable.consequence, /forced misses.*achievement route/i);
+  assert.match(missable.consequence, /rubbish-pit route.*Silk Robe.*Magician Shoes/i);
+  assert.match(missable.recovery, /Disc II Qu's Marsh detour before entering Cleyra/i);
+
+  const initialStop = walkthroughChapters.find((chapter) => chapter.areaId === "disc-1.exploring-lindblum-kingdom")
+    ?.sections.flatMap((section) => section.steps).find((step) => step.id === "explore-quina-recruit");
+  const preCleyraStop = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.journey-to-cleyra")
+    ?.sections.flatMap((section) => section.steps).find((step) => step.id === "journey-cleyra-recruit-quina");
+  assert.ok(initialStop);
+  assert.match(initialStop.detail, /Disc II Journey to Cleyra detour/);
+  assert.ok(preCleyraStop);
+  assert.ok(preCleyraStop.objectiveIds.includes(recruitObjective.id));
+  assert.match(preCleyraStop.text, /before entering Cleyra/);
 });
 
 test("Madain Sari's dinner route follows the supported choices and records source conflicts", () => {

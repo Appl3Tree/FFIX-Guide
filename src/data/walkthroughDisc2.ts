@@ -314,7 +314,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "optional-cleyra-approach",
         title: "Before Cleyra — Burmecia, Kupo Nut, and Qu's Marsh",
         summary: "Use the available return routes before entering Cleyra's one-way story area.",
-        sourceIds: ["gamefaqs-journey-to-cleyra-71891", "gamefaqs-kupo-nuts-71891", "gamefaqs-frog-catching-71891", "gamefaqs-exploring-lindblum-71891", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-2-map", "flactem-disc-2-cleyra", "ff9-kouryaku-burmecia", "jegged-gargan-roo", "icksmehl-shops-disc-1", "icksmehl-equipment-gloves"],
+        sourceIds: ["gamefaqs-journey-to-cleyra-71891", "gamefaqs-journey-to-outer-continent-71891", "gamefaqs-cleyra-71891", "gamefaqs-kupo-nuts-71891", "gamefaqs-frog-catching-71891", "gamefaqs-exploring-lindblum-71891", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-2-map", "flactem-disc-2-cleyra", "ff9-kouryaku-burmecia", "jegged-gargan-roo", "jegged-cleyra", "icksmehl-shops-disc-1", "icksmehl-equipment-gloves"],
         steps: [
           {
             id: "journey-cleyra-burmecia-mythril-spear",
@@ -336,6 +336,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             text: "If you are carrying a Kupo Nut from Atla or Nazna, return to Gizamaluke's Grotto and give it to Moguta before entering Cleyra. Return to the world map when finished.",
             detail: "Only one Kupo Nut can be held at a time. Trading a carried nut frees space for a later Mognet reward; Moguta's item reward depends on the current disc and prior trades.",
             objectiveIds: ["disc-2.journey-to-cleyra.kupo-nut-delivery"],
+          },
+          {
+            id: "journey-cleyra-recruit-quina",
+            kind: "optional",
+            text: "If Quina has not joined yet, recruit them during this Qu's Marsh return before entering Cleyra: catch a frog, speak with Quina at the pond, and accept the invitation.",
+            detail: "This is the last source-documented chance to bring Quina into the party before Cleyra. GameFAQs says the two Quina-dependent Cleyra ATEs are missed if Quina is absent, which also removes the Movie Critic route on achievement platforms; those ATEs also open the rubbish-pit route to the Silk Robe and second Magician Shoes. Quina's automatic reunion if still missing comes later, on the post-Cleyra Outer Continent route. If you already recruited Quina on Disc I, continue with the optional Frog Catching visit below.",
+            objectiveIds: ["disc-1.exploring-lindblum-kingdom.quina-recruit"],
           },
           {
             id: "journey-cleyra-frog-catching",

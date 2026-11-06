@@ -1159,7 +1159,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "explore-quina-recruit",
             kind: "optional",
             text: "From Lindblum's Dragon's Gate, enter the nearby Qu's Marsh and follow the boardwalk north past Mogster and his student. Continue into the thicket behind the moogles. At the frog pond, catch a frog and speak with the Qu; accept the invitation to join and keep the default name Quina if you want the guide's character labels to match.",
-            detail: "Quina is optional here, but joins automatically later if still missing. Recruiting now gives Quina time to gain AP and makes the upcoming four-person route easier; later ATE prompts also have Quina-dependent versions. If the Zaghnol dropped or you stole a Needle Fork, equip it; otherwise use the best available Fork.",
+            detail: "Quina is optional here and will join automatically later if still missing, but that later story reunion comes after Cleyra. For Movie Critic and the two Cleyra rubbish-pit chest copies (Silk Robe and Magician Shoes), have Quina join before entering Cleyra. If you skip this first stop, return to Qu's Marsh on the Disc II Journey to Cleyra detour and recruit Quina there before entering the settlement. Recruiting now gives Quina time to gain AP and makes the upcoming four-person route easier. If the Zaghnol dropped or you stole a Needle Fork, equip it; otherwise use the best available Fork.",
             objectiveIds: ["disc-1.exploring-lindblum-kingdom.quina-recruit"],
           },
           {
