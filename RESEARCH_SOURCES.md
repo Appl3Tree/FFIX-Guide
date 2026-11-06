@@ -1,5 +1,11 @@
 # Research sources and method
 
+## Treno Crime and Punishment prompt behavior (2026-11-06)
+
+- [GameFAQs' Treno walkthrough](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/treno) and [Gamer Guides' Dark City Treno route](https://www.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-2/dark-city-treno/) direct players to leave Doctor Tot's tower after the hatch opens. [Jegged's Treno route](https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-2/12-Treno.html) describes climbing back up to the tower exit if the player descended once. [RPGClassics' Treno guide](https://shrines.rpgclassics.com/psx/ffix/treno.shtml) calls the event hidden and available outside the tower. These sources establish route windows, not the event's prompt/playback mode.
+- [Gamer Guides' Movie Critic chart](https://www.gamerguides.com/final-fantasy-ix/guide/trophies-achievements/guide/movie-critic-guide) labels automatic events explicitly; the Crime and Punishment row instead gives a return route. This supports a `player-selected` label by the chart's convention, but it remains an inference. Square Enix's [PC manual](https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/377840/manuals/Manual_EN.pdf) describes general ATE controls and says gray text indicates automatic playback; it does not identify this event's text color or behavior.
+- The walkthrough now says to leave the tower, view the event if prompted, and confirm it before continuing through Gargan Roo. Direct prompt, gameplay, and release verification remain open; no game installation or CrossOver access was used.
+
 ## Disc II Lindblum Ice Brand item-label reconciliation (2026-11-06)
 
 - Final Fantasy Wiki's [Lindblum shop page](https://finalfantasy.fandom.com/wiki/Lindblum_(Final_Fantasy_IX)) labels the Disc II 3,780-Gil row Iron Sword, though its initial Dragoos' Armory list prices Iron Sword at 660 Gil. Its [Ice Brand entry](https://finalfantasy.fandom.com/wiki/Ice_Brand_(Final_Fantasy_IX)) instead lists a 3,780-Gil Disc II Lindblum purchase. This establishes an internal page conflict; the item page is not independent corroboration.

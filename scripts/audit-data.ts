@@ -1604,11 +1604,11 @@ if (
   !trenoCrimeStep.text.includes("After Doctor Tot opens the hatch") ||
   !trenoCrimeStep.text.includes("If you have already descended") ||
   !trenoCrimeStep.detail.includes("RPGClassics calls it a hidden ATE") ||
-  !trenoCrimeStep.detail.includes("supports a player-selected classification by the chart's convention") ||
-  !trenoCrimeStep.detail.includes("source interpretation, not direct playback confirmation") ||
-  !trenoCrimeStep.detail.includes("Exact live prompt behavior and release parity remain unverified")
+  !trenoCrimeStep.detail.includes("player-selected classification is inferred from that chart convention") ||
+  !trenoCrimeStep.detail.includes("Event-specific sources establish route windows but do not state whether the ATE prompts or plays automatically") ||
+  !trenoCrimeStep.detail.includes("exact prompt behavior and release parity remain unverified")
 ) {
-  errors.push("Treno's first-six route, source-reported context-dependent Unexpected Visitor mode, unverified tower-return fallback, and source-supported Crime and Punishment mode with live playback caveat must remain explicit.");
+  errors.push("Treno's first-six route, source-reported context-dependent Unexpected Visitor mode, unverified tower-return fallback, and inferred Crime and Punishment mode with unresolved prompt behavior must remain explicit.");
 }
 
 const aftermathSomethingWashedAshore = activeTimeEvents.find((event) => event.objectiveId === "ate.lindblum-something-washed-ashore");
@@ -1941,10 +1941,10 @@ if (
   !trenoCrimeAndPunishmentEvent.sourceIds.includes("rpgclassics-treno") ||
   !trenoCrimeAndPunishmentEvent.sourceIds.includes("steam-community-ate-guide") ||
   !trenoCrimeAndPunishmentEvent.sourceIds.includes("gamerguides-movie-critic-guide") ||
-  !trenoCrimeAndPunishmentEvent.note?.includes("supports a player-selected classification") ||
-  !trenoCrimeAndPunishmentEvent.note.includes("source interpretation rather than direct playback confirmation")
+  !trenoCrimeAndPunishmentEvent.note?.includes("chart convention supports the player-selected classification") ||
+  !trenoCrimeAndPunishmentEvent.note.includes("event-specific sources establish route windows, not the exact optional prompt or automatic playback behavior")
 ) {
-  errors.push("Unexpected Visitor must retain its source-backed context-dependent mode, while Crime and Punishment uses the Gamer Guides chart convention for a source-supported player-selected mode with direct playback unverified.");
+  errors.push("Unexpected Visitor must retain its source-backed context-dependent mode, while Crime and Punishment keeps its inferred player-selected classification and unresolved prompt behavior explicit.");
 }
 if (
   activeTimeEvents.filter((event) => event.triggerMode === "context-dependent").length !== 1 ||
