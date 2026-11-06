@@ -16604,7 +16604,7 @@ if (
   !daliRubberHelmDisc3Step.detail?.includes("modern-release menu stock remains unverified") ||
   !daliRubberHelmDisc4Path || daliRubberHelmDisc4Path.itemId !== "game-item.rubber-helm" ||
   daliRubberHelmDisc4Path.chapterId !== "disc-4.return-to-gaia" || daliRubberHelmDisc4Path.method !== "shop" ||
-  daliRubberHelmDisc4Path.availability !== "window-unverified" || daliRubberHelmDisc4Path.shopId !== "dali.weapon-shop" ||
+  daliRubberHelmDisc4Path.availability !== "repeatable" || daliRubberHelmDisc4Path.shopId !== "dali.weapon-shop" ||
   daliRubberHelmDisc4Path.cost?.currency !== "gil" || daliRubberHelmDisc4Path.cost.amount !== 250 ||
   !daliRubberHelmDisc4Path.walkthroughObjectiveIds?.includes("disc-4.return-to-gaia.dali-rubber-helm-stock") ||
   !daliRubberHelmDisc4Path.sourceIds.includes("papastew-ff9-armor") ||
@@ -16623,10 +16623,12 @@ if (
   !daliRubberHelmDisc4Path.conditions?.includes("accepting the Disc III offer to mind Eve's shop does not change later events") ||
   !daliRubberHelmDisc4Path.conditions?.includes("Rapla's Japanese shop guide labels Dali 'no change' and lists Rubber Helm for 250 Gil") ||
   !daliRubberHelmDisc4Path.conditions?.includes("Rapla's separate Japanese armor acquisition table explicitly lists Dali on Discs I–IV for 250 Gil") ||
-  !daliRubberHelmDisc4Path.conditions?.includes("Caves of Narshe's Disc IV map explicitly says 'No Shops'") ||
-  !daliRubberHelmDisc4Path.conditions?.includes("RPGClassics lists Eve's Dali shop under Disc I") ||
+  !daliRubberHelmDisc4Path.conditions?.includes("Caves of Narshe's Disc IV map says 'No Shops'") ||
+  !daliRubberHelmDisc4Path.conditions?.includes("GameFAQs' Disc IV Return to Gaia passage confirms Dali shops remain open with Disc III stock") ||
+  !daliRubberHelmDisc4Path.conditions?.includes("support a repeatable original-PlayStation Disc IV purchase") ||
+  !daliRubberHelmDisc4Path.conditions?.includes("RPGClassics lists Eve's Dali shop under Disc I only") ||
   !daliRubberHelmDisc4Path.conditions?.includes("treat it as general seller-location context, not proof of Disc IV stock") ||
-  !daliRubberHelmDisc4Path.conditions?.includes("inspect current stock") ||
+  !daliRubberHelmDisc4Path.conditions?.includes("Modern-release menu behavior remains unverified") ||
   !daliRubberHelmDisc4Objective || daliRubberHelmDisc4Objective.category !== "collection" ||
   !daliRubberHelmDisc4Objective.chapterIds?.includes("disc-4.return-to-gaia") ||
   !["syumimania-armor-locations", "jinsoku-rubber-helm", "cour89-rubber-helm", "cour89-dali-village", "ff9-kouryaku-disc4", "gamefaqs-board-dali-rubber-helm-45662104", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-shops", "cavesofnarshe-ff9-disc-4-map", "ffdic-dali-village", "rapla-ff9-shops", "rapla-ff9-armor"].every((sourceId) => daliRubberHelmDisc4Objective.sourceIds.includes(sourceId)) ||
@@ -16650,7 +16652,7 @@ if (
   !daliRubberHelmDisc4Step.detail?.includes("Rapla's Japanese shop table marks Dali 'no change' and lists Rubber Helm for 250 Gil") ||
   !daliRubberHelmDisc4Step.detail?.includes("Rapla's separate Japanese armor acquisition table explicitly lists Dali on Discs I–IV for 250 Gil") ||
   !daliRubberHelmDisc4Step.detail?.includes("the replies are anecdotal") ||
-  !daliRubberHelmDisc4Step.detail.includes("Keep this Disc IV seller window unverified") ||
+  !daliRubberHelmDisc4Step.detail.includes("classifying the original-PlayStation Disc IV purchase as repeatable") ||
   !sources.find((source) => source.id === "ff9-kouryaku-disc4")?.notes.includes("does not enumerate Dali's weapon shop or list Rubber Helm as a Disc IV seller") ||
   !sources.find((source) => source.id === "gamefaqs-board-dali-rubber-helm-45662104")?.notes.includes("two replies point to Dali") ||
   !sources.find((source) => source.id === "papastew-ff9-armor")?.notes.includes("Rubber Helm at Dali and Summit Station, without disc timing or price") ||

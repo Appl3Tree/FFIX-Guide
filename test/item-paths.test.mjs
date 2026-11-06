@@ -523,7 +523,7 @@ test("Game8's restored-Lindblum table adds counterevidence without resolving Gla
   assert.match(routeStep?.detail ?? "", /not proof of unavailable live stock/);
 });
 
-test("Dali Disc III glove and helm purchases use the PlayStation disc listings while Disc IV stays disputed", () => {
+test("Dali Disc III/IV Rubber Helm routes use explicit PlayStation seller listings and preserve the map conflict", () => {
   const bronzeGlovesDisc3 = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.card-tournament.bronze-gloves-dali-shop");
   const rubberHelmDisc3 = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.card-tournament.rubber-helm-dali-return-shop");
   const rubberHelmDisc4 = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.rubber-helm-dali-shop");
@@ -552,11 +552,14 @@ test("Dali Disc III glove and helm purchases use the PlayStation disc listings w
   assert.ok(tournamentObjective?.sourceIds.includes("jinsoku-rubber-helm"));
   assert.ok(tournamentStep?.objectiveIds?.includes("disc-3.card-tournament.dali-detour"));
   assert.match(tournamentStep?.detail ?? "", /modern-release menu stock remains unverified/);
-  assert.equal(rubberHelmDisc4?.availability, "window-unverified");
+  assert.equal(rubberHelmDisc4?.availability, "repeatable");
+  assert.ok(rubberHelmDisc4?.sourceIds.includes("gamefaqs-return-to-gaia-71891"));
+  assert.match(rubberHelmDisc4?.conditions ?? "", /GameFAQs' Disc IV Return to Gaia passage confirms Dali shops remain open/);
   assert.match(rubberHelmDisc4?.conditions ?? "", /RPGClassics lists Eve's Dali shop under Disc I/);
   assert.match(rubberHelmDisc4?.conditions ?? "", /FFDic's Japanese Dali entry says Part-Time Mary and Jeff staff the weapon shop on Disc IV/);
-  assert.match(rubberHelmDisc4?.conditions ?? "", /Caves of Narshe's Disc IV map explicitly says 'No Shops'/);
-  assert.match(rubberHelmDisc4?.conditions ?? "", /No source verifies the active release's displayed menu; keep the Disc IV window unverified and inspect current stock/);
+  assert.match(rubberHelmDisc4?.conditions ?? "", /Caves of Narshe's Disc IV map says 'No Shops'/);
+  assert.match(rubberHelmDisc4?.conditions ?? "", /support a repeatable original-PlayStation Disc IV purchase/);
+  assert.match(rubberHelmDisc4?.conditions ?? "", /Modern-release menu behavior remains unverified/);
   assert.ok(rubberHelmDisc4?.sourceIds.includes("cavesofnarshe-ff9-disc-4-map"));
   assert.ok(rubberHelmDisc4?.sourceIds.includes("rpgclassics-shops"));
   assert.ok(rubberHelmDisc4?.sourceIds.includes("jinsoku-rubber-helm"));
