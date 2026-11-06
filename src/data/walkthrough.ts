@@ -6501,6 +6501,14 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             objectiveIds: ["disc-4.return-to-gaia.updated-shops"],
           },
           {
+            id: "gaia-return-black-cat-robe-check",
+            kind: "optional",
+            text: "Check whether Black Cat lists Silk Robe (2,000 Gil), Magician Robe (3,000), Glutton's Robe (6,000), White Robe (8,000), or Black Robe (8,000). Published Disc IV tables disagree, so inspect the displayed menu before relying on these candidate routes.",
+            detailSummary: "Black Cat robe table comparison",
+            detail: "Icksmehl's Disc IV Black Mage Village Schmiede table lists Seidenkleid, Zauberumhang, Fressrobe, Heiligenrobe, and Schattenrobe at those prices. The English product mappings and recipe formulas are cross-source inferences from Icksmehl's robe/item references and the English GameFAQs Shops rows; the German component labels are not independently translated here. For Black Robe, the Kains Armreif to N-Kai Armlet mapping also uses Icksmehl's armlet reference. GameFAQs Shops has a detailed Disc IV Black Cat table and FFMASTER enumerates 34 Disc IV formulas, but both omit these five robes. These are scoped table omissions, not proof the live menu lacks them. Icksmehl's robe reference also lists earlier or alternate recovery routes, including Daguerreo, Treno/Lindblum, Chocobo treasures, and the named steals depending on the item. Keep each Black Cat path window-unverified and use the other item-catalog route if a recipe is absent in your displayed menu.",
+            objectiveIds: ["disc-4.return-to-gaia.updated-shops"],
+          },
+          {
             id: "gaia-return-shop-stock",
             kind: "optional",
             text: "Before going to the Iifa Tree, visit Black Mage Village's Item Shop, Weapon Shop, and Black Cat Synthesis Shop, then check Daguerreo's Weapon Shop. The Disc IV stock includes Wizard Rod, Siren's Flute, High Mage Staff, Thief Hat, Holy Miter, Dark Gear, and Daguerreo's new weapons and armor; compare abilities and recipes with your goals. If you need Grand Helm, check Cross Helm + Power Belt at Black Cat; a missing Power Belt can be rebuilt only if you kept Chain Mail. The GameFAQs Switch Item + Ability FAQ also lists 1,000-Gil Cotton Robe synthesis at Daguerreo, Lindblum, and Treno. Cotton Robe's Disc IV Black Cat recipe remains source-disputed; inspect displayed stock before relying on it.",

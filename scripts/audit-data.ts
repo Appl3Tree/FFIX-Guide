@@ -11068,6 +11068,68 @@ if (
 ) {
   errors.push("Icksmehl's positive Disc IV Cotton Robe row and its conflicting item-reference timing must remain source-linked, inferred across languages, and unverified against live stock.");
 }
+const disc4BlackCatRobeSpecs = [
+  { slug: "silk-robe", itemId: "game-item.silk-robe", recipeId: "synthesis-recipe.silk-robe", price: 2000, ingredients: ["game-item.silk-shirt", "game-item.bandana"], germanName: "Seidenkleid" },
+  { slug: "magician-robe", itemId: "game-item.magician-robe", recipeId: "synthesis-recipe.magician-robe", price: 3000, ingredients: ["game-item.mage-staff", "game-item.magician-cloak"], germanName: "Zauberumhang" },
+  { slug: "gluttons-robe", itemId: "game-item.gluttons-robe", recipeId: "synthesis-recipe.gluttons-robe", price: 6000, ingredients: ["game-item.mythril-fork", "game-item.cotton-robe"], germanName: "Fressrobe", extraSources: ["gamefaqs-shop-lists-9772"] },
+  { slug: "white-robe", itemId: "game-item.white-robe", recipeId: "synthesis-recipe.white-robe", price: 8000, ingredients: ["game-item.gaia-gear", "game-item.jade-armlet"], germanName: "Heiligenrobe" },
+  { slug: "black-robe", itemId: "game-item.black-robe", recipeId: "synthesis-recipe.black-robe", price: 8000, ingredients: ["game-item.gaia-gear", "game-item.n-kai-armlet"], germanName: "Schattenrobe", extraSources: ["icksmehl-armlets"] },
+];
+const disc4BlackCatRobeRouteSources = ["icksmehl-shops-disc-4", "icksmehl-equipment-robes", "gamefaqs-shops-71891", "ffmaster-synthesis"];
+const disc4BlackCatRobeObjective = objectives.find((objective) => objective.id === "disc-4.return-to-gaia.updated-shops");
+const disc4BlackCatRobeSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-4.return-to-gaia")?.sections.find((section) => section.id === "gaia-return-and-world-map");
+const disc4BlackCatRobeStep = disc4BlackCatRobeSection?.steps.find((step) => step.id === "gaia-return-black-cat-robe-check");
+const disc4BlackCatRobeIcksmehlShopSource = sources.find((source) => source.id === "icksmehl-shops-disc-4");
+const disc4BlackCatRobeIcksmehlItemSource = sources.find((source) => source.id === "icksmehl-equipment-robes");
+const disc4BlackCatRobeFfmasterSource = sources.find((source) => source.id === "ffmaster-synthesis");
+if (
+  disc4BlackCatRobeSpecs.length !== 5 ||
+  !disc4BlackCatRobeIcksmehlShopSource?.notes.includes("Seidenkleid (2,000 Gil), Zauberumhang (3,000), Fressrobe (6,000), Heiligenrobe (8,000), and Schattenrobe (8,000)") ||
+  !disc4BlackCatRobeIcksmehlItemSource?.notes.includes("lists Black Mage Village on CD 2 only for Seidenkleid") ||
+  !disc4BlackCatRobeIcksmehlItemSource.notes.includes("does not name Black Mage Village for the other four") ||
+  !disc4BlackCatRobeFfmasterSource?.notes.includes("omits Cotton Robe, Silk Robe, Magician Robe, Glutton's Robe, White Robe, and Black Robe") ||
+  !disc4BlackCatRobeStep?.text.includes("Silk Robe (2,000 Gil), Magician Robe (3,000), Glutton's Robe (6,000), White Robe (8,000), or Black Robe (8,000)") ||
+  !disc4BlackCatRobeStep?.detail?.includes("both omit these five robes") ||
+  !disc4BlackCatRobeStep?.detail.includes("Keep each Black Cat path window-unverified") ||
+  !disc4BlackCatRobeStep?.objectiveIds.includes("disc-4.return-to-gaia.updated-shops") ||
+  !disc4BlackCatRobeObjective ||
+  !disc4BlackCatRobeSection
+) {
+  errors.push("The five Icksmehl Disc IV robe rows must remain documented as cross-language, source-conflicted Black Cat candidates with live stock unverified.");
+}
+for (const spec of disc4BlackCatRobeSpecs) {
+  const pathId = `item-path.disc-4.return-to-gaia.${spec.slug}-black-cat-synthesis`;
+  const path = itemAcquisitionPaths.find((entry) => entry.id === pathId);
+  const item = gameItems.find((entry) => entry.id === spec.itemId);
+  const recipe = synthesisRecipes.find((entry) => entry.id === spec.recipeId);
+  const requiredSources = [...disc4BlackCatRobeRouteSources, ...(spec.extraSources ?? [])];
+  if (
+    !path || path.itemId !== spec.itemId || path.chapterId !== "disc-4.return-to-gaia" || path.method !== "synthesis" ||
+    path.recipeId !== spec.recipeId || path.shopId !== "black-mage-village.synthesis-shop.disc-4" ||
+    path.availability !== "window-unverified" || path.cost?.amount !== spec.price ||
+    !path.walkthroughObjectiveIds.includes("disc-4.return-to-gaia.updated-shops") ||
+    !path.conditions?.includes(`lists ${spec.germanName} for`) ||
+    !path.conditions.includes("GameFAQs Shops and FFMASTER's enumerated Disc IV Black Cat tables omit") ||
+    !path.conditions.includes("does not prove that the live menu lacks it") ||
+    !path.conditions?.includes("cross-source inferences") ||
+    !requiredSources.every((sourceId) => path.sourceIds.includes(sourceId)) ||
+    !item || !requiredSources.filter((sourceId) => sourceId !== "gamefaqs-shops-71891" && sourceId !== "ffmaster-synthesis").every((sourceId) => item.sourceIds.includes(sourceId)) ||
+    !recipe || recipe.resultItemId !== spec.itemId || recipe.cost.amount !== spec.price ||
+    !spec.ingredients.every((ingredientId, index) => recipe.ingredients[index]?.itemId === ingredientId) ||
+    !requiredSources.every((sourceId) => recipe.sourceIds.includes(sourceId)) ||
+    !recipe.notes.includes("candidate remains window-unverified") ||
+    !disc4BlackCatRobeObjective?.sourceIds.includes("icksmehl-shops-disc-4") ||
+    !disc4BlackCatRobeObjective.sourceIds.includes("icksmehl-equipment-robes") ||
+    !disc4BlackCatRobeObjective.sourceIds.includes("gamefaqs-shops-71891") ||
+    !disc4BlackCatRobeObjective.sourceIds.includes("ffmaster-synthesis") ||
+    !disc4BlackCatRobeSection?.sourceIds.includes("icksmehl-shops-disc-4") ||
+    !disc4BlackCatRobeSection.sourceIds.includes("icksmehl-equipment-robes") ||
+    !disc4BlackCatRobeSection.sourceIds.includes("gamefaqs-shops-71891") ||
+    !disc4BlackCatRobeSection.sourceIds.includes("ffmaster-synthesis")
+  ) {
+    errors.push(`${spec.itemId} must have its exact recipe and cost, source-linked Disc IV Black Cat route, and shared unverified-stock checkpoint.`);
+  }
+}
 const cour89BlackMageVillageShops = sources.find((source) => source.id === "cour89-black-mage-village-shops");
 if (
   !cour89BlackMageVillageShops?.notes.includes("Disc II–III Black Cat synthesis table lists Wrist + Steepled Hat for Cotton Robe at 1,000 Gil") ||

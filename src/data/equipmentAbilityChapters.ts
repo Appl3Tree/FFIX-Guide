@@ -836,7 +836,8 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-3.the-home-front",
     "disc-3.card-tournament",
     "disc-3.on-the-high-seas",
-    "disc-3.aerial-exploration"
+    "disc-3.aerial-exploration",
+    "disc-4.return-to-gaia"
   ],
   "game-item.silver-gloves": [
     "disc-1.cargo-ship",
@@ -899,6 +900,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
   ],
   "game-item.white-robe": [
     "disc-3.aerial-exploration",
+    "disc-4.return-to-gaia",
     "disc-4.the-final-battle"
   ],
   "game-item.wrist": [
@@ -1288,7 +1290,8 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-2.treno",
     "disc-3.card-tournament",
     "disc-3.on-the-high-seas",
-    "disc-3.aerial-exploration"
+    "disc-3.aerial-exploration",
+    "disc-4.return-to-gaia"
   ],
   "game-item.promist-ring": [
     "disc-3.on-the-high-seas",
