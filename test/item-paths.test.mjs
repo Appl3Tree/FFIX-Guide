@@ -380,6 +380,16 @@ test("Game8's post-attack Lindblum table crosswalks all 36 listed shop products"
     "item-path.disc-2.return-to-lindblum.post-attack-antidote-shop",
     "item-path.disc-2.return-to-lindblum.post-attack-tent-shop",
   ];
+  const lindblumDiscIIShopWindowItemIds = [
+    "game-item.dagger", "game-item.mage-masher", "game-item.mythril-dagger", "game-item.ice-brand",
+    "game-item.partisan", "game-item.multina-racket", "game-item.stardust-rod", "game-item.flame-staff",
+    "game-item.ice-staff", "game-item.lightning-staff", "game-item.leather-wrist", "game-item.glass-armlet",
+    "game-item.bone-wrist", "game-item.mythril-armlet", "game-item.mythril-gloves", "game-item.thunder-gloves",
+    "game-item.headgear", "game-item.magus-hat", "game-item.bandana", "game-item.mages-hat",
+    "game-item.mythril-helm", "game-item.silk-shirt", "game-item.leather-plate", "game-item.bronze-vest",
+    "game-item.chain-plate", "game-item.mythril-vest", "game-item.chain-mail", "game-item.mythril-armor",
+  ];
+  const lindblumDiscIIShopWindowPaths = shopPaths.filter((path) => lindblumDiscIIShopWindowItemIds.includes(path.itemId));
   const linenCuirass = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.linen-cuirass-disc-ii-candidate");
   const objectiveIds = ["disc-2.return-to-lindblum.optional-shop-stock", "disc-2.return-to-lindblum.cleyra-recovery-shops"];
   const lindblumObjectives = objectives.filter((objective) => objectiveIds.includes(objective.id));
@@ -395,6 +405,13 @@ test("Game8's post-attack Lindblum table crosswalks all 36 listed shop products"
   assert.deepEqual(new Set(shopPaths.map((path) => path.itemId)), new Set(expectedPrices.keys()));
   assert.ok(shopPaths.every((path) => path.sourceIds.includes("game8-lindblum-post-attack")));
   assert.ok(shopPaths.every((path) => itemById.get(path.itemId)?.sourceIds.includes("game8-lindblum-post-attack")));
+  assert.equal(lindblumDiscIIShopWindowPaths.length, 28);
+  assert.ok(lindblumDiscIIShopWindowPaths.every((path) => path.availability === "limited-window" &&
+    path.recommendedBeforeChapterId === "disc-2.return-to-lindblum" &&
+    path.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.optional-shop-stock") &&
+    path.sourceIds.includes("gamefaqs-shops-71891") && path.sourceIds.includes("gamefaqs-return-to-lindblum-71891") &&
+    path.conditions?.includes("GameFAQs' original PlayStation Disc II Lindblum Shops table lists this product in the Disc II stock") &&
+    gameItems.find((item) => item.id === path.itemId)?.sourceIds.includes("gamefaqs-return-to-lindblum-71891")));
   for (const path of shopPaths) {
     const listedPrice = expectedPrices.get(path.itemId);
     assert.equal(path.method, "shop");
@@ -434,6 +451,8 @@ test("Game8's post-attack Lindblum table crosswalks all 36 listed shop products"
   assert.ok(section?.sourceIds.includes("game8-lindblum-post-attack"));
   assert.ok(shoppingStep?.text.includes("GameFAQs lists eight supplies in Alice's Disc II stock"));
   assert.ok(shoppingStep?.text.includes("Game8 lists supplies in a generic item-shop table but does not name Alice"));
+  assert.ok(shoppingStep?.text.includes("supported Dragoos routes have a limited seller window before departure"));
+  assert.ok(shoppingStep?.text.includes("disputed Linen Cuirass row separately"));
   assert.ok(shoppingStep?.detail?.includes("28 equipment products and eight supplies"));
   assert.ok(shoppingStep?.detail?.includes("Game8 omits Linen Cuirass"));
   assert.ok(shoppingStep?.detail?.includes("The Japanese 金の針 row maps to English-localized Soft"));
@@ -2619,7 +2638,8 @@ test("Silk Shirt has source-backed starting, encounter, reward, and shop routes"
   assert.match(swordfightReward?.conditions ?? "", /80–99 nobles/);
   assert.match(swordfightReward?.conditions ?? "", /100 nobles.*Moonstone #1/);
   assert.ok(shopPaths.every((path) => path?.method === "shop"));
-  assert.deepEqual(shopPaths.map((path) => path?.availability), ["repeatable", "limited-window", "repeatable", "repeatable"]);
+  assert.deepEqual(shopPaths.map((path) => path?.availability), ["repeatable", "limited-window", "limited-window", "repeatable"]);
+  assert.equal(shopPaths[2]?.recommendedBeforeChapterId, "disc-2.return-to-lindblum");
   assert.ok(shopPaths.every((path) => path?.cost?.amount === 400));
   assert.ok(itemCatalogCoverage.chapterIds.includes("disc-1.alexandria"));
   assert.ok(itemCatalogCoverage.chapterIds.includes("disc-1.evil-forest"));
@@ -3780,7 +3800,7 @@ test("Rapla's Dragon's Gate table crosswalks 13 equipment paths without claiming
   assert.equal(cutoffWarning?.objectiveId, "disc-2.return-to-lindblum.optional-shop-stock");
   assert.ok(cutoffWarning?.warningChapterIds?.includes("disc-2.return-to-lindblum"));
   assert.match(cutoffWarning?.consequence ?? "", /does not establish permanent loss of any item type/);
-  assert.match(cutoffWarning?.title ?? "", /21 listed products/);
+  assert.match(cutoffWarning?.title ?? "", /Lindblum and Dragon's Gate shop cutoffs/);
   assert.match(cutoffWarning?.action ?? "", /eight (?:listed |common )?supplies/);
   for (const itemId of supplyItemIds) {
     const path = itemAcquisitionPaths.find((entry) =>
@@ -7310,7 +7330,8 @@ test("Disc II Lindblum's 3,780-Gil weapon is cataloged as Ice Brand, not a secon
   assert.equal(ironSwordDisc2Path, undefined);
   assert.equal(iceBrandPath?.itemId, "game-item.ice-brand");
   assert.equal(iceBrandPath?.cost?.amount, 3780);
-  assert.equal(iceBrandPath?.availability, "window-unverified");
+  assert.equal(iceBrandPath?.availability, "limited-window");
+  assert.equal(iceBrandPath?.recommendedBeforeChapterId, "disc-2.return-to-lindblum");
   assert.ok(iceBrandPath?.sourceIds.includes("ffwiki-ice-brand"));
   assert.ok(iceBrandPath?.sourceIds.includes("gorillawiki-lindblum-shops"));
   assert.ok(iceBrandPath?.sourceIds.includes("gamefaqs-shops-71891"));

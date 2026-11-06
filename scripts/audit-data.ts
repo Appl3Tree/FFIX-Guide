@@ -5539,8 +5539,8 @@ if (
       Boolean(path?.conditions?.includes("direct menu check"));
     return !path || path.itemId !== `game-item.${slug}` || path.chapterId !== "disc-2.return-to-lindblum" ||
       path.method !== "shop" ||
-      path.availability !== (lindblumAliceDisc2SupplySlugs.has(slug) ? "limited-window" : "window-unverified") ||
-      (lindblumAliceDisc2SupplySlugs.has(slug) && path.recommendedBeforeChapterId !== "disc-2.return-to-lindblum") ||
+      path.availability !== "limited-window" ||
+      path.recommendedBeforeChapterId !== "disc-2.return-to-lindblum" ||
       path.cost?.amount !== price ||
       !path.walkthroughObjectiveIds?.includes(cleyraRecoveryCheckpointId) ||
       !["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891"].every((sourceId) => path.sourceIds.includes(sourceId)) ||
@@ -5579,7 +5579,7 @@ if (
   !xiamutPartisanDragonGatePath.conditions.includes("Xiamut's Dragon Gate table also lists Partisan for 1,600 Gil") ||
   !xiamutPartisanDragonGatePath.conditions.includes("live stock and newer-release behavior remain unverified") ||
   !xiamutPartisanDragonGatePath.walkthroughObjectiveIds?.includes(cleyraRecoveryCheckpointId) ||
-  !xiamutMythrilArmorLindblumPath || xiamutMythrilArmorLindblumPath.availability !== "window-unverified" || xiamutMythrilArmorLindblumPath.cost?.amount !== 1830 ||
+  !xiamutMythrilArmorLindblumPath || xiamutMythrilArmorLindblumPath.availability !== "limited-window" || xiamutMythrilArmorLindblumPath.recommendedBeforeChapterId !== "disc-2.return-to-lindblum" || xiamutMythrilArmorLindblumPath.cost?.amount !== 1830 ||
   !xiamutMythrilArmorLindblumPath.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
   !xiamutMythrilArmorLindblumPath.conditions.includes("Xiamut's Disc II post-attack Lindblum Weapon/Armor table lists Mythril Armor for 1,830 Gil") ||
   !xiamutMythrilArmorLindblumPath.walkthroughObjectiveIds?.includes(cleyraRecoveryCheckpointId) ||
@@ -5632,7 +5632,7 @@ if (
   xiamutLindblumRecoverySpecs.some((spec) => {
     const path = itemAcquisitionPaths.find((candidate) => candidate.id === spec.pathId);
     const item = gameItems.find((candidate) => candidate.id === spec.itemId);
-    return !path || path.chapterId !== "disc-2.return-to-lindblum" || path.method !== "shop" || path.availability !== "window-unverified" ||
+    return !path || path.chapterId !== "disc-2.return-to-lindblum" || path.method !== "shop" || path.availability !== "limited-window" || path.recommendedBeforeChapterId !== "disc-2.return-to-lindblum" ||
       path.cost?.amount !== spec.price || !path.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
       !path.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.optional-shop-stock") || !path.conditions?.includes(spec.condition) ||
       !item?.sourceIds.includes("gamefaqs-synthesis-xiamut-38565");
@@ -5641,12 +5641,13 @@ if (
   !xiamutLindblumRecoveryWalkthroughStep?.detail?.includes("The same post-attack Lindblum table lists Ice Brand for 3,780 Gil, Chain Plate for 810, Lightning Staff for 1,200, and Leather Plate for 530, matching GameFAQs Shops") ||
   !xiamutLindblumRecoveryWalkthroughStep.detail.includes("Xiamut lists Stardust Rod for 760 Gil there versus 750 in GameFAQs Shops")
 ) {
-  errors.push("Xiamut's post-attack Lindblum Ice Brand, Chain Plate, Lightning Staff, Leather Plate, and Stardust Rod cross-checks must remain linked to their window-unverified catalog paths and walkthrough checkpoint.");
+  errors.push("Xiamut's post-attack Lindblum Ice Brand, Chain Plate, Lightning Staff, Leather Plate, and Stardust Rod cross-checks must remain linked to their limited-window catalog paths and walkthrough checkpoint.");
 }
 const xiamutMageMasherLindblumPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.mage-masher-post-attack");
 if (
   !xiamutMageMasherLindblumPath || xiamutMageMasherLindblumPath.itemId !== "game-item.mage-masher" ||
-  xiamutMageMasherLindblumPath.chapterId !== "disc-2.return-to-lindblum" || xiamutMageMasherLindblumPath.availability !== "window-unverified" ||
+  xiamutMageMasherLindblumPath.chapterId !== "disc-2.return-to-lindblum" || xiamutMageMasherLindblumPath.availability !== "limited-window" ||
+  xiamutMageMasherLindblumPath.recommendedBeforeChapterId !== "disc-2.return-to-lindblum" ||
   xiamutMageMasherLindblumPath.cost?.amount !== 500 ||
   !["gamefaqs-shops-71891", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565", "gamefaqs-return-to-lindblum-71891"].every((sourceId) => xiamutMageMasherLindblumPath.sourceIds.includes(sourceId)) ||
   !xiamutMageMasherLindblumPath.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.optional-shop-stock") ||
@@ -5657,7 +5658,7 @@ if (
   !walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.return-to-lindblum")?.sections.flatMap((section) => section.steps)
     .find((step) => step.id === "return-lindblum-shop-preparation")?.detail?.includes("Xiamut lists Mage Masher for 400 Gil")
 ) {
-  errors.push("The Mage Masher Lindblum post-attack candidate must preserve the 400/500-Gil source conflict, item/source provenance, optional stock checkpoint, and unverified window.");
+  errors.push("The Mage Masher Lindblum post-attack route must preserve the 400/500-Gil source conflict, item/source provenance, optional stock checkpoint, and limited seller window.");
 }
 const lindblumPostAttackSharedShopSpecs = [
   { itemId: "game-item.dagger", pathId: "item-path.disc-2.return-to-lindblum.dagger-post-attack", name: "Dagger", price: 320 },
@@ -5673,7 +5674,7 @@ if (
     const item = gameItems.find((candidate) => candidate.id === spec.itemId);
     const sharedSources = ["gamefaqs-shops-71891", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565"] as const;
     return !path || path.itemId !== spec.itemId || path.chapterId !== "disc-2.return-to-lindblum" ||
-      path.method !== "shop" || path.availability !== "window-unverified" || path.cost?.amount !== spec.price ||
+      path.method !== "shop" || path.availability !== "limited-window" || path.recommendedBeforeChapterId !== "disc-2.return-to-lindblum" || path.cost?.amount !== spec.price ||
       !sharedSources.every((sourceId) => path.sourceIds.includes(sourceId)) ||
       !path.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.optional-shop-stock") ||
       !path.conditions?.includes(`${spec.name} for ${spec.price.toLocaleString("en-US")} Gil`) ||
@@ -5683,7 +5684,7 @@ if (
   !sources.find((source) => source.id === "gamefaqs-synthesis-xiamut-38565")?.notes.includes("The same three Disc II post-attack Lindblum tables list Dagger for 320 Gil, Mythril Dagger for 950 Gil, Bronze Vest for 670 Gil, and Mythril Vest for 1,180 Gil") ||
   !lindblumPostAttackSharedShopWalkthrough?.detail?.includes("The same three Disc II post-attack Lindblum tables list Dagger for 320 Gil, Mythril Dagger for 950 Gil, Bronze Vest for 670 Gil, and Mythril Vest for 1,180 Gil") ||
   !["Dagger (320 Gil)", "Mythril Dagger (950)", "Bronze Vest (670)", "Mythril Vest (1,180)"].every((listing) => lindblumPostAttackSharedShopWalkthrough?.text.includes(listing)) ||
-  !lindblumPostAttackSharedShopWalkthrough?.text.includes("buy them only if displayed")
+  !lindblumPostAttackSharedShopWalkthrough?.text.includes("limited seller window before departure")
 ) {
   errors.push("The shared-source Disc II post-attack Lindblum routes for Dagger, Mythril Dagger, Bronze Vest, and Mythril Vest must retain exact prices, item/source provenance, the optional stock checkpoint, and unverified live stock/window behavior.");
 }
@@ -5820,7 +5821,7 @@ if (
   !raplaDragonGateShopSource.notes.includes("Rapla itself does not list their products") ||
   !raplaDragonGateShopSource.notes.includes("Stardust Rod for 760 Gil, versus 750 Gil in GameFAQs Shops") ||
   !raplaDragonGateObjective?.sourceIds.includes("rapla-ff9-shops") ||
-  !raplaDragonGateCutoffWarning?.title.includes("21 listed products") ||
+  !raplaDragonGateCutoffWarning?.title.includes("Lindblum and Dragon's Gate shop cutoffs") ||
   !raplaDragonGateCutoffWarning.note?.includes("the 13 equipment products and eight common supplies") ||
   !raplaDragonGateRouteCutoff?.trigger.includes("eight common supplies") ||
   raplaDragonGateCutoffWarning?.objectiveId !== "disc-2.return-to-lindblum.optional-shop-stock" ||
@@ -8692,7 +8693,8 @@ if (
   wikiLindblumIronSwordPath ||
   !lindblumIceBrandPath ||
   lindblumIceBrandPath.itemId !== "game-item.ice-brand" ||
-  lindblumIceBrandPath.availability !== "window-unverified" ||
+  lindblumIceBrandPath.availability !== "limited-window" ||
+  lindblumIceBrandPath.recommendedBeforeChapterId !== "disc-2.return-to-lindblum" ||
   lindblumIceBrandPath.cost?.amount !== 3780 ||
   !lindblumIceBrandPath.conditions.includes("GorillaWiki's Japanese Disc II table corroborate that name and price") ||
   !lindblumIceBrandPath.conditions.includes("not a second Iron Sword route") ||
@@ -8803,7 +8805,8 @@ if (
 }
 if (
   !multinaRacketDisc2RecoveryPath ||
-  multinaRacketDisc2RecoveryPath.availability !== "window-unverified" ||
+  multinaRacketDisc2RecoveryPath.availability !== "limited-window" ||
+  multinaRacketDisc2RecoveryPath.recommendedBeforeChapterId !== "disc-2.return-to-lindblum" ||
   multinaRacketDisc2RecoveryPath.cost?.amount !== 750 ||
   !multinaRacketDisc2RecoveryPath.conditions.includes("Caves of Narshe lists 760 Gil, so preserve this table price conflict and check the displayed price") ||
   !multinaRacketDisc2RecoveryPath.sourceIds.includes("rpgclassics-shops") ||
@@ -11171,7 +11174,7 @@ for (const { itemId, pathId, slot } of [
     : itemAcquisitionPaths.find((candidate) => candidate.id === `item-path.disc-2.return-to-lindblum.cleyra-recovery.${itemId.replace("game-item.", "")}`);
   const recoveryAvailabilityIsValid = itemId === "game-item.needle-fork"
     ? recoveryPath?.availability === "repeatable" && recoveryPath.chapterId === "disc-3.ipsens-castle"
-    : recoveryPath?.availability === "window-unverified";
+    : recoveryPath?.availability === "limited-window" && recoveryPath.chapterId === "disc-2.return-to-lindblum";
   if (recoveryPath?.itemId !== itemId || !recoveryAvailabilityIsValid) {
     errors.push(`Zaghnol's ${itemId} steal warning must have a later item-type recovery route.`);
   }
@@ -11388,6 +11391,20 @@ const gamefaqsAliceItemShopSupplyItemIds = [
   "game-item.potion", "game-item.phoenix-down", "game-item.echo-screen", "game-item.soft",
   "game-item.antidote", "game-item.eye-drops", "game-item.annoyntment", "game-item.tent",
 ];
+const lindblumDiscIIShopWindowItemIds = [
+  "game-item.dagger", "game-item.mage-masher", "game-item.mythril-dagger", "game-item.ice-brand",
+  "game-item.partisan", "game-item.multina-racket", "game-item.stardust-rod", "game-item.flame-staff",
+  "game-item.ice-staff", "game-item.lightning-staff", "game-item.leather-wrist", "game-item.glass-armlet",
+  "game-item.bone-wrist", "game-item.mythril-armlet", "game-item.mythril-gloves", "game-item.thunder-gloves",
+  "game-item.headgear", "game-item.magus-hat", "game-item.bandana", "game-item.mages-hat",
+  "game-item.mythril-helm", "game-item.silk-shirt", "game-item.leather-plate", "game-item.bronze-vest",
+  "game-item.chain-plate", "game-item.mythril-vest", "game-item.chain-mail", "game-item.mythril-armor",
+];
+const lindblumDiscIIShopWindowPaths = itemAcquisitionPaths.filter((path) =>
+  path.chapterId === "disc-2.return-to-lindblum" &&
+  lindblumDiscIIShopWindowItemIds.includes(path.itemId) &&
+  ["lindblum.weapon-shop.disc-2", "lindblum.weapon-shop", "lindblum.armor-shop"].includes(path.shopId ?? ""),
+);
 const gamefaqsAliceItemShopSupplyPaths = itemAcquisitionPaths.filter((path) =>
   path.chapterId === "disc-2.return-to-lindblum" &&
   path.shopId === "lindblum.alice-item-shop.disc-2" &&
@@ -11415,6 +11432,15 @@ if (!game8LindblumPostAttackSource?.url.includes("game8.jp/ff9/325671") ||
     !path.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.cleyra-recovery-shops")) ||
   gamefaqsAliceItemShopSupplyPaths.length !== 8 ||
   new Set(gamefaqsAliceItemShopSupplyPaths.map((path) => path.itemId)).size !== 8 ||
+  lindblumDiscIIShopWindowPaths.length !== 28 ||
+  new Set(lindblumDiscIIShopWindowPaths.map((path) => path.itemId)).size !== 28 ||
+  lindblumDiscIIShopWindowPaths.some((path) => path.availability !== "limited-window" ||
+    path.recommendedBeforeChapterId !== "disc-2.return-to-lindblum" ||
+    !path.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.optional-shop-stock") ||
+    !["gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891"].every((sourceId) => path.sourceIds.includes(sourceId)) ||
+    !path.conditions?.includes("GameFAQs' original PlayStation Disc II Lindblum Shops table lists this product in the Disc II stock") ||
+    !path.conditions?.includes("source-reported limited window before departure") ||
+    !gameItems.find((item) => item.id === path.itemId)?.sourceIds.includes("gamefaqs-return-to-lindblum-71891")) ||
   gamefaqsAliceItemShopSupplyPaths.some((path) => path.availability !== "limited-window" ||
     path.recommendedBeforeChapterId !== "disc-2.return-to-lindblum" ||
     !path.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.optional-shop-stock") ||

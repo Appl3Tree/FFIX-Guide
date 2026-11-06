@@ -4477,6 +4477,15 @@ const game8SummitStationShopItemIds = new Set([
   "game-item.linen-cuirass", "game-item.potion", "game-item.phoenix-down", "game-item.echo-screen",
   "game-item.soft", "game-item.antidote", "game-item.eye-drops", "game-item.tent",
 ]);
+const lindblumDiscIIShopWindowItemIds = new Set([
+  "game-item.dagger", "game-item.mage-masher", "game-item.mythril-dagger", "game-item.ice-brand",
+  "game-item.partisan", "game-item.multina-racket", "game-item.stardust-rod", "game-item.flame-staff",
+  "game-item.ice-staff", "game-item.lightning-staff", "game-item.leather-wrist", "game-item.glass-armlet",
+  "game-item.bone-wrist", "game-item.mythril-armlet", "game-item.mythril-gloves", "game-item.thunder-gloves",
+  "game-item.headgear", "game-item.magus-hat", "game-item.bandana", "game-item.mages-hat",
+  "game-item.mythril-helm", "game-item.silk-shirt", "game-item.leather-plate", "game-item.bronze-vest",
+  "game-item.chain-plate", "game-item.mythril-vest", "game-item.chain-mail", "game-item.mythril-armor",
+]);
 const game8PostAttackLindblumItemIds = new Set([
   "game-item.dagger", "game-item.mage-masher", "game-item.mythril-dagger", "game-item.ice-brand",
   "game-item.partisan", "game-item.multina-racket", "game-item.stardust-rod", "game-item.flame-staff",
@@ -4942,6 +4951,9 @@ export const gameItems: GameItem[] = ([
     : item)
   .map((item) => game8PostAttackLindblumItemIds.has(item.id)
     ? { ...item, sourceIds: [...new Set([...item.sourceIds, "game8-lindblum-post-attack"])] }
+    : item)
+  .map((item) => lindblumDiscIIShopWindowItemIds.has(item.id)
+    ? { ...item, sourceIds: [...new Set([...item.sourceIds, "gamefaqs-return-to-lindblum-71891"])] }
     : item)
   .map((item) => raplaDragonGateEquipmentItemIds.has(item.id)
     ? { ...item, sourceIds: [...new Set([...item.sourceIds, "rapla-ff9-shops"])] }
@@ -21902,6 +21914,9 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     path.id === "item-path.disc-3.aerial-exploration.south-gate.iron-helm-candidate";
   const isLindblumAliceDisc2SupplyPath = path.chapterId === "disc-2.return-to-lindblum" &&
     path.shopId === "lindblum.alice-item-shop.disc-2" && lindblumAliceDisc2SupplyItemIds.has(path.itemId);
+  const isLindblumDiscIIShopWindowPath = path.chapterId === "disc-2.return-to-lindblum" &&
+    lindblumDiscIIShopWindowItemIds.has(path.itemId) &&
+    ["lindblum.weapon-shop.disc-2", "lindblum.weapon-shop", "lindblum.armor-shop"].includes(path.shopId ?? "");
   const isGame8LindblumPostAttackShopPath = path.chapterId === "disc-2.return-to-lindblum" &&
     game8PostAttackLindblumItemIds.has(path.itemId) &&
     ["lindblum.weapon-shop.disc-2", "lindblum.weapon-shop", "lindblum.armor-shop", "lindblum.alice-item-shop.disc-2"].includes(path.shopId ?? "");
@@ -21909,7 +21924,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     ffmasterDisc4BlackCatListedItemIds.has(path.itemId) &&
     (path.shopId === "black-mage-village.synthesis-shop.disc-4" || path.shopId === "black-mage-village.black-cat");
   if (!isDiscIIDragonGatePath && !isCondePetieShopPath && !isSummitStationShopPath && !isAlexandriaDisc3WeaponStockPath && !isSouthGateEquipmentCandidate &&
-    !isLindblumAliceDisc2SupplyPath && !isGame8LindblumPostAttackShopPath && !isFfmasterDisc4BlackCatPath) return path;
+    !isLindblumAliceDisc2SupplyPath && !isLindblumDiscIIShopWindowPath && !isGame8LindblumPostAttackShopPath && !isFfmasterDisc4BlackCatPath) return path;
 
   const xiamutNote = path.itemId === "game-item.stardust-rod"
     ? undefined
@@ -21962,17 +21977,20 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   const lindblumAliceDisc2WindowNote = isLindblumAliceDisc2SupplyPath
     ? " GameFAQs' original PlayStation Disc II shop table names Alice's Item Shop and lists this supply at the recorded price. Its post-Cleyra Return to Lindblum walkthrough directs players to use Alice's updated shop before leaving Middle Lindblum; the Shops page says only the Dragon's Gate Merchant remains until Disc III after that departure. Game8 independently lists the post-attack products in a generic item-shop table but does not name Alice. Treat Alice's Disc II seller route as a source-reported limited window; live menu and newer-release behavior remain unverified. The same eight supplies are listed at Dragon's Gate, so missing Alice's shop does not establish item-type loss."
     : "";
+  const lindblumDiscIIShopWindowNote = isLindblumDiscIIShopWindowPath
+    ? " GameFAQs' original PlayStation Disc II Lindblum Shops table lists this product in the Disc II stock. Its post-Cleyra walkthrough says the Lindblum weapon shop has updated wares, and the Shops section says only the Dragon's Gate Merchant remains after leaving Middle Lindblum until Disc III. Treat this Lindblum seller route as a source-reported limited window before departure; purchases are repeatable while the shop is open, and this route does not establish item-type loss. Live menu and newer-release behavior remain unverified."
+    : "";
   const ffmasterDisc4BlackCatNote = isFfmasterDisc4BlackCatPath && !path.conditions?.includes("FFMASTER")
     ? " FFMASTER's Japanese Disc IV Black Mage Village table lists this formula and price; this is published-table evidence, not direct live-menu verification."
     : "";
 
   return {
     ...path,
-    ...(isRaplaDragonGateLimitedWindowPath || isLindblumAliceDisc2SupplyPath
+    ...(isRaplaDragonGateLimitedWindowPath || isLindblumAliceDisc2SupplyPath || isLindblumDiscIIShopWindowPath
       ? { availability: "limited-window" as const, recommendedBeforeChapterId: "disc-2.return-to-lindblum" }
       : {}),
-    ...(xiamutNote || dragonGateRemedyScopeNote || raplaDragonGateEquipmentNote || raplaDragonGateSupplyNote || condePetiePriceNote || condePetieInventoryNote || condePetieWindowNote || game8SummitStationNote || game8LindblumPostAttackNote || ffmasterDisc4BlackCatNote
-      ? { conditions: `${path.conditions ?? ""}${xiamutNote ? ` ${xiamutNote}` : ""}${dragonGateRemedyScopeNote}${raplaDragonGateEquipmentNote}${raplaDragonGateSupplyNote}${condePetiePriceNote}${condePetieInventoryNote}${condePetieWindowNote}${game8SummitStationNote}${game8LindblumPostAttackNote}${ffmasterDisc4BlackCatNote}`.trim() }
+    ...(xiamutNote || dragonGateRemedyScopeNote || raplaDragonGateEquipmentNote || raplaDragonGateSupplyNote || condePetiePriceNote || condePetieInventoryNote || condePetieWindowNote || game8SummitStationNote || game8LindblumPostAttackNote || lindblumDiscIIShopWindowNote || ffmasterDisc4BlackCatNote
+      ? { conditions: `${path.conditions ?? ""}${xiamutNote ? ` ${xiamutNote}` : ""}${dragonGateRemedyScopeNote}${raplaDragonGateEquipmentNote}${raplaDragonGateSupplyNote}${condePetiePriceNote}${condePetieInventoryNote}${condePetieWindowNote}${game8SummitStationNote}${game8LindblumPostAttackNote}${lindblumDiscIIShopWindowNote}${ffmasterDisc4BlackCatNote}`.trim() }
       : {}),
     ...(isLindblumAliceDisc2SupplyPath
       ? {
@@ -21988,6 +22006,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
             game8SummitStationNote,
             game8LindblumPostAttackNote,
             lindblumAliceDisc2WindowNote,
+            lindblumDiscIIShopWindowNote,
             ffmasterDisc4BlackCatNote,
           ].filter(Boolean).join(" ").trim(),
         }
@@ -21998,6 +22017,9 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     ...(isLindblumAliceDisc2SupplyPath
       ? { walkthroughObjectiveIds: [...new Set([...(path.walkthroughObjectiveIds ?? []), "disc-2.return-to-lindblum.optional-shop-stock"])] }
       : {}),
+    ...(isLindblumDiscIIShopWindowPath
+      ? { walkthroughObjectiveIds: [...new Set([...(path.walkthroughObjectiveIds ?? []), "disc-2.return-to-lindblum.optional-shop-stock"])] }
+      : {}),
     ...(isAlexandriaDisc3WeaponStockPath
       ? { walkthroughObjectiveIds: [...new Set([...(path.walkthroughObjectiveIds ?? []), "disc-3.the-home-front.alexandria-weapon-shop-stock"])] }
       : {}),
@@ -22006,6 +22028,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
       ...(isDiscIIDragonGatePath || isCondePetieShopPath ? ["gamefaqs-synthesis-xiamut-38565"] : []),
       ...(isRaplaDragonGateLimitedWindowPath ? ["rapla-ff9-shops"] : []),
       ...(isLindblumAliceDisc2SupplyPath ? ["gamefaqs-return-to-lindblum-71891"] : []),
+      ...(isLindblumDiscIIShopWindowPath ? ["gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891"] : []),
       ...(isDiscIIDragonGatePath && path.itemId === "game-item.remedy" ? ["strategywiki-lindblum"] : []),
       ...(isCondePetieShopPath ? ["cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-shops-71891", "gamefaqs-items-71891", "cour89-conde-petie-shops", "opatil-conde-petie-map", "game8-conde-petie"] : []),
       ...(isCondePetieDisc3ShopPath ? ["gamefaqs-on-the-high-seas-71891", "jegged-blue-narciss", "gamefaqs-preparing-to-leave-71891"] : []),
