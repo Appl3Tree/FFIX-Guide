@@ -662,7 +662,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "memoria-time-warp",
         title: "Time Warp — Mace of Zeus and the Dark Phantom",
         summary: "Use the hidden save point, collect Mace of Zeus, and challenge the Dark Phantom before continuing to Gate to Space.",
-        sourceIds: ["gamefaqs-memoria-71891", "jegged-memoria-nova-dragon", "rpgclassics-memoria", "gamefaqs-nero-brothers-71891", "gamefaqs-perfect-game-41181", "gamefaqs-memoria-79143", "gamefaqs-achievements-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-chocobo-hot-cold-71891", "rpgclassics-synthesis"],
+        sourceIds: ["gamefaqs-memoria-71891", "jegged-memoria-nova-dragon", "rpgclassics-memoria", "gamefaqs-nero-brothers-71891", "gamefaqs-perfect-game-41181", "gamefaqs-memoria-79143", "gamefaqs-achievements-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-chocobo-hot-cold-71891", "rpgclassics-synthesis", "gamefaqs-enemy-list-71891", "gamefaqs-abilities-71891"],
         steps: [
           {
             id: "memoria-time-warp-checkpoint-13",
@@ -687,6 +687,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         sourceIds: ["gamefaqs-memoria-71891", "jegged-memoria-nova-dragon", "rpgclassics-memoria", "gamefaqs-nero-brothers-71891", "gamefaqs-perfect-game-41181", "gamefaqs-memoria-79143", "gamefaqs-achievements-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-chocobo-hot-cold-71891", "rpgclassics-synthesis"],
         preparationGuidance: lichMemoriaPreparationGuidance,
         steps: [
+          {
+            id: "memoria-quina-main-and-late-teachers",
+            kind: "optional",
+            text: "On Memoria's main and late screens, use Quina's Eat on a weakened Ash or Veteran for Doom, Chimera for Frost, Behemoth [B] for Angel's Snack, or Stilva for Auto-Life if any spell is still missing.",
+            detail: "GameFAQs lists Ash, Chimera, Iron Man, and Veteran across most of Memoria; Behemoth and Stilva begin appearing on some late screens. The area roster does not establish exact formations or encounter rates. Eat succeeds at or below one quarter HP according to the PlayStation guide; the route and release behavior have not been checked in-game.",
+            objectiveIds: ["disc-4.memoria.quina-blue-magic"],
+          },
           {
             id: "memoria-nero-checkpoint-14",
             kind: "cutoff",
@@ -721,7 +728,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "memoria-crystal-world-checkpoint-17",
             kind: "optional",
             text: "After the 'beginning' scene, pass through Space into Crystal World. Register Nero Family checkpoint 17 if you still need it; at the Crystal World save point you can return to Memoria's entrance before the final fight sequence.",
-            detail: "The revived Maliris, Tiamat, Kraken, and Lich variants have reduced HP and are vulnerable to statuses. Tiamat [B] is a repeatable Crystal World encounter, separate from the one-time Time Interval Tiamat [A]. GameFAQs' Enemy List reports Common/Uncommon Ether and Semi-Rare/Rare Wing Edge steals (256/256, 64/256, 16/256, and 1/256), plus Always Remedy, Common Peridot (96/256), Uncommon Phoenix Down (32/256), and Rare Echo Screen (1/256) drops. The rates are source-reported, not release-verified; Steal attempts can fail, and non-Always drops require a KO. GameFAQs' Memoria prose says revived guardians lack Steals and Drops, so the table/prose conflict stays explicit. The Enemy List says Tiamat [B] lacks Tiamat [A]'s Float and Snort. Quina can still Eat the guardians for Blue Magic; learn Doom from Ash or Veteran, Angel's Snack from Behemoth, Frost from Chimera or Crystal Kraken, Auto-Life from Stilva, Mustard Bomb from Crystal Maliris, Twister from Crystal Tiamat, and LV5 Death from Crystal Lich.",
+            detail: "The repeatable Chaos Guardian forms are separate from the one-time Maliris, Tiamat, Kraken, and Lich bosses. GameFAQs' Enemy List reports lower HP for the [B] forms, steal/drop slots, and the Enemy List Eat skills: Frost from Kraken [B], LV5 Death from Lich [B], Mustard Bomb from Maliris [B], and Twister from Tiamat [B]. These are source-reported ordinary enemy tables, not release verification; the same guide's Memoria prose says reanimated guardians lack Steals and Drops, so the conflict remains visible. The Enemy List says Tiamat [B] lacks Tiamat's Float and Snort. Use the separate repeatable-teacher rows if Quina still needs one of these spells.",
             objectiveIds: ["disc-4.memoria.nero-checkpoint-17", "disc-4.memoria.quina-blue-magic", "disc-3.lost-continent.mount-gulug-blue-magic"],
           },
           {

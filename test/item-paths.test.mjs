@@ -1886,7 +1886,7 @@ test("Crystal World Tiamat [B] has a separate source-scoped encounter and all ei
   assert.equal(enemy.name, "Tiamat [B]");
   assert.equal(enemy.kind, "ordinary");
   assert.deepEqual(enemy.stats.map(({ field, value }) => [field, value]), [["level", 71], ["HP", 24127], ["MP", 3338], ["EXP", 0], ["AP", 7], ["Gil", 2956]]);
-  assert.deepEqual(enemy.encounterIds, ["encounter.memoria.tiamat-crystal-world"]);
+  assert.deepEqual(enemy.encounterIds, ["encounter.memoria.tiamat-crystal-world", "encounter.memoria.guardian-reanimation-pool"]);
   assert.ok(!enemy.facts.some((fact) => fact.label === "Float" || fact.label === "Snort"));
   assert.ok(timeIntervalTiamat?.encounterIds.includes("encounter.memoria.tiamat"));
   assert.ok(!timeIntervalTiamat?.encounterIds.includes("encounter.memoria.tiamat-crystal-world"));

@@ -1,5 +1,11 @@
 # Research sources and method
 
+## Memoria enemy and Quina Blue Magic crosswalk (2026-11-06)
+
+- The [GameFAQs Enemy List](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/enemy-list) says Ash, Chimera, Iron Man, and Veteran appear through most of Memoria, with Behemoth and Stilva appearing on some late screens; it places the Chaos Guardian reanimations beyond the space screen. Its individual entries identify Ash/Doom, Behemoth [B]/Angel's Snack, Chimera/Frost, Stilva/Auto-Life, and the [B] guardian forms' Eat results. The [GameFAQs Abilities table](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/abilities) separately cross-checks Quina's 24 spell names, MP costs, and enemy teachers.
+- Added the source-listed ordinary enemy and repeatable [B] forms as separate partial bestiary records and grouped their area opportunities without inventing exact formations, screens, or rates. Veteran remains one enemy record with distinct Ipsen and Memoria teacher locations.
+- The Enemy List supplies steal/drop tables for the guardian reanimations, while its Memoria prose says the reanimations lack steals and drops. The guide retains both reports as a source conflict and leaves current-release behavior unverified; the owner will not install FFIX for direct checks.
+
 ## Dragon's Gate Hi-Potion seller dispute (2026-11-06)
 
 - Quest Compendium's [search-indexed Lindblum list](https://questcompendium.com/guides/final-fantasy-ix/lindblum/) names Potion, Hi-Potion, Phoenix Down, and Tent for the Dragon's Gate Merchant, but direct retrieval returned a cache miss. It supplies no price, disc, build, or completeness statement. [Game8](https://game8.jp/ff9/321288) and [Jinsoku](https://jinsoku.net/ff9/item/items.html) list 200 Gil as the general Hi-Potion price, not a Dragon's Gate transaction.

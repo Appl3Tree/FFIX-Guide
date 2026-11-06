@@ -855,6 +855,44 @@ test("Nova Dragon preparation protects the one-time steal attempt without invent
   }
 });
 
+test("Memoria enemy pools link source-listed Quina Blue Magic teachers", () => {
+  const mainPool = enemyEncounters.find((entry) => entry.id === "encounter.memoria.main-and-late-enemy-pool");
+  const guardianPool = enemyEncounters.find((entry) => entry.id === "encounter.memoria.guardian-reanimation-pool");
+  assert.deepEqual(mainPool?.formation.map((member) => member.enemyId), [
+    "enemy.memoria-ash", "enemy.memoria-chimera", "enemy.memoria-iron-man", "enemy.veteran", "enemy.memoria-behemoth-b", "enemy.memoria-stilva",
+  ]);
+  assert.deepEqual(guardianPool?.formation.map((member) => member.enemyId), [
+    "enemy.memoria-maliris-b", "enemy.tiamat-crystal-world", "enemy.memoria-kraken-b", "enemy.memoria-lich-b",
+  ]);
+  assert.match(mainPool?.notes.join(" ") ?? "", /not a claim that every enemy shares a formation/);
+  assert.match(guardianPool?.notes.join(" ") ?? "", /table\/prose loot conflict remains unresolved/);
+
+  const teacherExpectations = [
+    ["enemy.memoria-ash", "Ash", "Doom", "disc-4.memoria"],
+    ["enemy.memoria-behemoth-b", "Behemoth [B]", "Angel's Snack", "disc-4.memoria"],
+    ["enemy.memoria-chimera", "Chimera", "Frost", "disc-4.memoria"],
+    ["enemy.memoria-stilva", "Stilva", "Auto-Life", "disc-4.memoria"],
+    ["enemy.memoria-kraken-b", "Kraken [B]", "Frost", "disc-4.memoria"],
+    ["enemy.memoria-lich-b", "Lich [B]", "LV5 Death", "disc-4.memoria"],
+    ["enemy.memoria-maliris-b", "Maliris [B]", "Mustard Bomb", "disc-4.memoria"],
+  ];
+  for (const [enemyId, enemyName, spellName, chapterId] of teacherExpectations) {
+    const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    const spell = blueMagicMastery.find((entry) => entry.abilityName === spellName);
+    assert.ok(enemy?.blueMagic.some((entry) => entry.name === spellName && entry.command === "Eat"), `${enemyName} should teach ${spellName}`);
+    assert.ok(enemy?.routeObjectiveIds.includes("disc-4.memoria.quina-blue-magic"));
+    assert.ok(spell?.teachers.some((teacher) => teacher.enemyName === enemyName && teacher.chapterId === chapterId));
+  }
+
+  const veteran = enemyRecords.find((entry) => entry.id === "enemy.veteran");
+  assert.ok(veteran?.blueMagic.some((skill) => skill.name === "Doom" && skill.additionalTeacherLocations?.some((location) => location.chapterId === "disc-4.memoria")));
+  const memoriaChapter = walkthroughChapters.find((entry) => entry.areaId === "disc-4.memoria");
+  const routeSection = memoriaChapter?.sections.find((section) => section.id === "memoria-gate-to-space-and-lich");
+  const routeStep = routeSection?.steps.find((step) => step.id === "memoria-quina-main-and-late-teachers");
+  assert.match(routeStep?.text ?? "", /Behemoth \[B\].*Angel's Snack.*Stilva.*Auto-Life/);
+  assert.ok(routeStep?.objectiveIds.includes("disc-4.memoria.quina-blue-magic"));
+});
+
 test("Memoria and final-boss preparation covers every remaining boss without flattening sourced level benchmarks", () => {
   const cases = [
     { enemyId: "enemy.maliris", encounterId: "encounter.memoria.maliris", chapterId: "disc-4.memoria", level: 72, stepId: "memoria-maliris-steals", sectionId: "memoria-maliris", setup: /Fire resistance or absorption and Body Temp/, sources: ["gamefaqs-memoria-71891", "jegged-memoria-nova-dragon"] },

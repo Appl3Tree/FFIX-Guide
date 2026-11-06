@@ -3824,7 +3824,7 @@ const objectiveRecords: GameObjective[] = [
     id: "disc-4.memoria.quina-blue-magic",
     title: "Learn Memoria's available Blue Magic with Quina",
     category: "collection",
-    sourceIds: ["gamefaqs-memoria-71891", "rpgclassics-memoria", "elitegrindlab-memoria", "gamefaqs-abilities-71891"],
+    sourceIds: ["gamefaqs-memoria-71891", "rpgclassics-memoria", "elitegrindlab-memoria", "gamefaqs-abilities-71891", "gamefaqs-enemy-list-71891"],
     chapterIds: ["disc-4.memoria", "disc-4.final-preparations"],
     profileIds: ["comprehensive", "custom", "perfect"],
     verification: "partial",

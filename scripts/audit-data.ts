@@ -12281,6 +12281,10 @@ const crystalTiamatId = "enemy.tiamat-crystal-world";
 const crystalTiamatEncounterId = "encounter.memoria.tiamat-crystal-world";
 const crystalTiamat = enemyRecords.find((enemy) => enemy.id === crystalTiamatId);
 const crystalTiamatEncounter = enemyEncounters.find((encounter) => encounter.id === crystalTiamatEncounterId);
+const memoriaMainEnemyPoolId = "encounter.memoria.main-and-late-enemy-pool";
+const memoriaGuardianReanimationPoolId = "encounter.memoria.guardian-reanimation-pool";
+const memoriaMainEnemyPool = enemyEncounters.find((encounter) => encounter.id === memoriaMainEnemyPoolId);
+const memoriaGuardianReanimationPool = enemyEncounters.find((encounter) => encounter.id === memoriaGuardianReanimationPoolId);
 const timeIntervalTiamat = enemyRecords.find((enemy) => enemy.id === "enemy.tiamat-memoria");
 const crystalTiamatBlueMagic = crystalTiamat?.blueMagic.find((entry) => entry.name === "Twister");
 const crystalTiamatPathIds = itemAcquisitionPaths.filter((path) => path.enemyId === crystalTiamatId && path.encounterIds?.includes(crystalTiamatEncounterId));
@@ -12289,7 +12293,8 @@ if (
   crystalTiamat.name !== "Tiamat [B]" ||
   crystalTiamat.kind !== "ordinary" ||
   crystalTiamat.chapterId !== "disc-4.memoria" ||
-  JSON.stringify(crystalTiamat.encounterIds) !== JSON.stringify([crystalTiamatEncounterId]) ||
+  !crystalTiamat.encounterIds.includes(crystalTiamatEncounterId) ||
+  !crystalTiamat.encounterIds.includes(memoriaGuardianReanimationPoolId) ||
   crystalTiamatEncounter?.kind !== "random-pool" ||
   crystalTiamatEncounter.location !== "Crystal World" ||
   JSON.stringify(crystalTiamatEncounter.formation) !== JSON.stringify([{ enemyId: crystalTiamatId, quantity: null }]) ||
@@ -12337,6 +12342,51 @@ for (const expected of crystalTiamatLootPaths) {
   ) {
     errors.push(`Crystal World Tiamat [B] path ${expected.id} must match its exact repeatable enemy slot, source-reported yield, encounter, conflict note, and provenance.`);
   }
+}
+const memoriaTeacherExpectations = [
+  { enemyId: "enemy.memoria-ash", spell: "Doom", poolId: memoriaMainEnemyPoolId },
+  { enemyId: "enemy.memoria-behemoth-b", spell: "Angel's Snack", poolId: memoriaMainEnemyPoolId },
+  { enemyId: "enemy.memoria-chimera", spell: "Frost", poolId: memoriaMainEnemyPoolId },
+  { enemyId: "enemy.memoria-stilva", spell: "Auto-Life", poolId: memoriaMainEnemyPoolId },
+  { enemyId: "enemy.memoria-kraken-b", spell: "Frost", poolId: memoriaGuardianReanimationPoolId },
+  { enemyId: "enemy.memoria-lich-b", spell: "LV5 Death", poolId: memoriaGuardianReanimationPoolId },
+  { enemyId: "enemy.memoria-maliris-b", spell: "Mustard Bomb", poolId: memoriaGuardianReanimationPoolId },
+] as const;
+const memoriaTeacherPool = (poolId: string) => poolId === memoriaMainEnemyPoolId ? memoriaMainEnemyPool : memoriaGuardianReanimationPool;
+for (const expected of memoriaTeacherExpectations) {
+  const enemy = enemyRecords.find((entry) => entry.id === expected.enemyId);
+  const skill = enemy?.blueMagic.find((entry) => entry.name === expected.spell && entry.command === "Eat");
+  if (
+    enemy?.chapterId !== "disc-4.memoria" ||
+    !enemy.encounterIds.includes(expected.poolId) ||
+    !enemy.routeObjectiveIds.includes("disc-4.memoria.quina-blue-magic") ||
+    !skill?.objectiveIds.includes("disc-4.memoria.quina-blue-magic") ||
+    !skill.sourceIds.includes("gamefaqs-enemy-list-71891") ||
+    !memoriaTeacherPool(expected.poolId)?.formation.some((member) => member.enemyId === expected.enemyId)
+  ) {
+    errors.push(`Memoria Quina teacher ${expected.enemyId} must link ${expected.spell} to its source-listed encounter pool and route objective.`);
+  }
+}
+const expectedMemoriaMainPoolEnemyIds = [
+  "enemy.memoria-ash", "enemy.memoria-chimera", "enemy.memoria-iron-man", "enemy.veteran", "enemy.memoria-behemoth-b", "enemy.memoria-stilva",
+];
+if (
+  JSON.stringify(memoriaMainEnemyPool?.formation.map((member) => member.enemyId)) !== JSON.stringify(expectedMemoriaMainPoolEnemyIds) ||
+  !memoriaMainEnemyPool?.notes.some((note) => note.includes("not a claim that every enemy shares a formation")) ||
+  JSON.stringify(memoriaGuardianReanimationPool?.formation.map((member) => member.enemyId)) !== JSON.stringify([
+    "enemy.memoria-maliris-b", "enemy.tiamat-crystal-world", "enemy.memoria-kraken-b", "enemy.memoria-lich-b",
+  ]) ||
+  !memoriaGuardianReanimationPool?.notes.some((note) => note.includes("loot conflict remains unresolved"))
+) {
+  errors.push("Memoria's source-listed main/late enemy pool and post-space-screen guardian reanimations must retain separate, scoped formations and the [B]-form source conflict.");
+}
+const memoriaVeteran = enemyRecords.find((enemy) => enemy.id === "enemy.veteran");
+if (
+  !memoriaVeteran?.encounterIds.includes(memoriaMainEnemyPoolId) ||
+  !memoriaVeteran.blueMagic.some((skill) => skill.name === "Doom" && skill.additionalTeacherLocations?.some((location) =>
+    location.chapterId === "disc-4.memoria" && location.objectiveIds.includes("disc-4.memoria.quina-blue-magic") && location.sourceIds.includes("gamefaqs-enemy-list-71891")))
+) {
+  errors.push("Veteran must retain its separate Ipsen and Memoria Doom teacher opportunities.");
 }
 const malirisBossLootPaths = [
   { id: "item-path.disc-4.memoria.maliris-genji-armor-steal", itemId: "game-item.genji-armor", method: "steal", slot: "common", rate: "100%" },

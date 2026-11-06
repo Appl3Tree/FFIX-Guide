@@ -87,6 +87,7 @@ export const enemyLootItemNames: Record<string, string> = {
   "game-item.rubber-suit": "Rubber Suit",
   "game-item.running-shoes": "Running Shoes",
   "game-item.sapphire": "Sapphire",
+  "game-item.lapis-lazuli": "Lapis Lazuli",
   "game-item.silk-shirt": "Silk Shirt",
   "game-item.silver-fork": "Silver Fork",
   "game-item.silver-gloves": "Silver Gloves",
