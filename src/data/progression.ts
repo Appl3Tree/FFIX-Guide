@@ -2034,7 +2034,7 @@ export const gameRouteCutoffs: GameRouteCutoff[] = [
     edgeId: "story.return-to-lindblum-to-journey-to-outer-continent",
     title: "Dragon's Gate listed stock before the Outer Continent",
     certainty: "source-supported",
-    trigger: "Before proceeding from Dragon's Gate to the Outer Continent, review the 13 equipment products and eight common supplies GameFAQs Shops lists for this counter and buy any copies wanted from this seller. Rapla says the counter is usable only before the Outer Continent; its table lists equipment but not the supplies. Check the displayed price for Stardust Rod because Rapla and GameFAQs Shops differ.",
+    trigger: "On the post-Cleyra return, review Alice's eight supplies before speaking to the man by the fountain and leaving Middle Lindblum; GameFAQs lists Alice's updated Disc II stock and says only the Dragon's Gate Merchant remains after that departure until Disc III. If you skip Alice, GameFAQs also lists the same eight common supplies at Dragon's Gate. Before proceeding from Dragon's Gate to the Outer Continent, review its 13 equipment products and eight common supplies; Rapla says this counter is usable only before the Outer Continent, though its product table lists equipment only. Check the displayed price for Stardust Rod because Rapla and GameFAQs Shops differ. These are seller cutoffs, not item-type loss; live stock and newer-release behavior remain unverified.",
     missableIds: ["missable.disc-2.return-to-lindblum.dragon-gate-equipment-stock"],
     sourceIds: ["rapla-ff9-shops", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891"],
   },

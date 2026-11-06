@@ -389,6 +389,7 @@ test("Game8's post-attack Lindblum table crosswalks all 36 listed shop products"
 
   assert.equal(source?.url, "https://game8.jp/ff9/325671");
   assert.match(source?.notes ?? "", /28 weapon\/armor products and eight supplies/);
+  assert.match(source?.notes ?? "", /Game8 does not name Alice as the seller/);
   assert.match(source?.notes ?? "", /Linen Cuirass.*rather than proof/);
   assert.equal(shopPaths.length, 36);
   assert.deepEqual(new Set(shopPaths.map((path) => path.itemId)), new Set(expectedPrices.keys()));
@@ -401,13 +402,27 @@ test("Game8's post-attack Lindblum table crosswalks all 36 listed shop products"
   }
   for (const pathId of newSupplyIds) {
     const path = itemAcquisitionPaths.find((entry) => entry.id === pathId);
-    assert.equal(path?.availability, "window-unverified");
+    assert.equal(path?.availability, "limited-window");
+    assert.equal(path?.recommendedBeforeChapterId, "disc-2.return-to-lindblum");
     assert.ok(path?.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.cleyra-recovery-shops"));
     assert.ok(path?.sourceIds.includes("gamefaqs-shops-71891"));
-    assert.match(path?.conditions ?? "", /GameFAQs Shops also lists .* at the same price in Alice's Item Shop \(Disc 2\)/);
-    assert.match(path?.conditions ?? "", /does not separately date its stock to after the attack/);
+    assert.ok(path?.sourceIds.includes("gamefaqs-return-to-lindblum-71891"));
+    assert.match(path?.conditions ?? "", /GameFAQs' original PlayStation Disc II shop table names Alice's Item Shop/);
+    assert.match(path?.conditions ?? "", /Game8 independently lists the post-attack products in a generic item-shop table but does not name Alice/);
+    assert.match(path?.conditions ?? "", /The same eight supplies are listed at Dragon's Gate, so missing Alice's shop does not establish item-type loss/);
     assert.ok(gameItems.find((item) => item.id === path?.itemId)?.sourceIds.includes("gamefaqs-shops-71891"));
   }
+  const aliceDiscIISupplyPaths = itemAcquisitionPaths.filter((path) =>
+    path.chapterId === "disc-2.return-to-lindblum" &&
+    path.shopId === "lindblum.alice-item-shop.disc-2" &&
+    ["game-item.potion", "game-item.phoenix-down", "game-item.echo-screen", "game-item.soft", "game-item.antidote", "game-item.eye-drops", "game-item.annoyntment", "game-item.tent"].includes(path.itemId),
+  );
+  assert.equal(aliceDiscIISupplyPaths.length, 8);
+  assert.ok(aliceDiscIISupplyPaths.every((path) => path.availability === "limited-window" &&
+    path.recommendedBeforeChapterId === "disc-2.return-to-lindblum" &&
+    path.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.optional-shop-stock") &&
+    path.sourceIds.includes("gamefaqs-shops-71891") && path.sourceIds.includes("gamefaqs-return-to-lindblum-71891")));
+  assert.ok(aliceDiscIISupplyPaths.every((path) => gameItems.find((item) => item.id === path.itemId)?.sourceIds.includes("gamefaqs-return-to-lindblum-71891")));
   assert.ok(shopPaths.find((path) => path.itemId === "game-item.stardust-rod")?.conditions?.includes("Game8's Japanese post-attack Lindblum table lists Stardust Rod for 760 Gil"));
   const softPath = shopPaths.find((path) => path.itemId === "game-item.soft");
   assert.ok(softPath?.sourceIds.includes("game8-gold-needle"));
@@ -417,7 +432,8 @@ test("Game8's post-attack Lindblum table crosswalks all 36 listed shop products"
   assert.equal(lindblumObjectives.length, 2);
   assert.ok(lindblumObjectives.every((objective) => objective.sourceIds.includes("game8-lindblum-post-attack")));
   assert.ok(section?.sourceIds.includes("game8-lindblum-post-attack"));
-  assert.ok(shoppingStep?.text.includes("Echo Screen (50 Gil), Soft (100), Antidote (50), and Tent (800)"));
+  assert.ok(shoppingStep?.text.includes("GameFAQs lists eight supplies in Alice's Disc II stock"));
+  assert.ok(shoppingStep?.text.includes("Game8 lists supplies in a generic item-shop table but does not name Alice"));
   assert.ok(shoppingStep?.detail?.includes("28 equipment products and eight supplies"));
   assert.ok(shoppingStep?.detail?.includes("Game8 omits Linen Cuirass"));
   assert.ok(shoppingStep?.detail?.includes("The Japanese 金の針 row maps to English-localized Soft"));
@@ -1576,7 +1592,8 @@ test("Soft acquisition paths include repeatable shops and late-game recovery rou
   assert.equal(dragonGate?.shopId, "lindblum.dragons-gate-merchant");
   assert.equal(dragonGate?.cost?.amount, 100);
   const postAttackLindblum = softPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.post-attack-soft-shop");
-  assert.equal(postAttackLindblum?.availability, "window-unverified");
+  assert.equal(postAttackLindblum?.availability, "limited-window");
+  assert.equal(postAttackLindblum?.recommendedBeforeChapterId, "disc-2.return-to-lindblum");
   assert.equal(postAttackLindblum?.shopId, "lindblum.alice-item-shop.disc-2");
   assert.equal(postAttackLindblum?.cost?.amount, 100);
   assert.ok(postAttackLindblum?.sourceIds.includes("game8-lindblum-post-attack"));
@@ -3764,7 +3781,7 @@ test("Rapla's Dragon's Gate table crosswalks 13 equipment paths without claiming
   assert.ok(cutoffWarning?.warningChapterIds?.includes("disc-2.return-to-lindblum"));
   assert.match(cutoffWarning?.consequence ?? "", /does not establish permanent loss of any item type/);
   assert.match(cutoffWarning?.title ?? "", /21 listed products/);
-  assert.match(cutoffWarning?.action ?? "", /eight supplies/);
+  assert.match(cutoffWarning?.action ?? "", /eight (?:listed |common )?supplies/);
   for (const itemId of supplyItemIds) {
     const path = itemAcquisitionPaths.find((entry) =>
       entry.chapterId === "disc-2.return-to-lindblum" &&

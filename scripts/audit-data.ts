@@ -5524,6 +5524,7 @@ const cleyraLindblumRecoveryExpectations = [
   ["eye-drops", 50], ["annoyntment", 150],
 ] as const;
 const cleyraRecoveryTableSourceIds = ["cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565"] as const;
+const lindblumAliceDisc2SupplySlugs = new Set(["phoenix-down", "potion", "eye-drops", "annoyntment"]);
 if (
   !cleyraRecoveryObjective || cleyraRecoveryObjective.chapterIds[0] !== "disc-2.return-to-lindblum" ||
   !cleyraRecoveryObjective.sourceIds.includes("gamefaqs-return-to-lindblum-71891") ||
@@ -5537,13 +5538,17 @@ if (
     const hasTableEvidenceCaveat = Boolean(path?.conditions?.includes("table evidence")) &&
       Boolean(path?.conditions?.includes("direct menu check"));
     return !path || path.itemId !== `game-item.${slug}` || path.chapterId !== "disc-2.return-to-lindblum" ||
-      path.method !== "shop" || path.availability !== "window-unverified" || path.cost?.amount !== price ||
+      path.method !== "shop" ||
+      path.availability !== (lindblumAliceDisc2SupplySlugs.has(slug) ? "limited-window" : "window-unverified") ||
+      (lindblumAliceDisc2SupplySlugs.has(slug) && path.recommendedBeforeChapterId !== "disc-2.return-to-lindblum") ||
+      path.cost?.amount !== price ||
       !path.walkthroughObjectiveIds?.includes(cleyraRecoveryCheckpointId) ||
       !["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891"].every((sourceId) => path.sourceIds.includes(sourceId)) ||
       !cleyraRecoveryTableSourceIds.every((sourceId) => path.sourceIds.includes(sourceId)) ||
       !path.conditions?.includes("Caves of Narshe's Disc II map and RPGClassics' PlayStation shop tables also list this product in the post-attack Lindblum stock") ||
       !path.conditions?.includes(priceCrossCheck) ||
       !hasTableEvidenceCaveat ||
+      (lindblumAliceDisc2SupplySlugs.has(slug) && !path.conditions?.includes("GameFAQs' original PlayStation Disc II shop table names Alice's Item Shop")) ||
       (slug === "partisan" && (
         !path.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
         !path.conditions?.includes("Xiamut's older PlayStation FAQ explicitly labels the Dragoos' Lindblum Weapon/Armor Shop as Disc II, after attack")
@@ -11379,6 +11384,15 @@ const game8LindblumNewSupplyIds = [
   "item-path.disc-2.return-to-lindblum.post-attack-tent-shop",
 ];
 const game8LindblumNewSupplyPaths = game8LindblumNewSupplyIds.map((pathId) => itemAcquisitionPaths.find((path) => path.id === pathId));
+const gamefaqsAliceItemShopSupplyItemIds = [
+  "game-item.potion", "game-item.phoenix-down", "game-item.echo-screen", "game-item.soft",
+  "game-item.antidote", "game-item.eye-drops", "game-item.annoyntment", "game-item.tent",
+];
+const gamefaqsAliceItemShopSupplyPaths = itemAcquisitionPaths.filter((path) =>
+  path.chapterId === "disc-2.return-to-lindblum" &&
+  path.shopId === "lindblum.alice-item-shop.disc-2" &&
+  gamefaqsAliceItemShopSupplyItemIds.includes(path.itemId),
+);
 const game8LindblumShopObjectiveIds = ["disc-2.return-to-lindblum.optional-shop-stock", "disc-2.return-to-lindblum.cleyra-recovery-shops"];
 const game8LindblumShopObjectives = game8LindblumShopObjectiveIds.map((objectiveId) => objectivesById.get(objectiveId));
 const game8LindblumShopSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.return-to-lindblum")
@@ -11387,19 +11401,33 @@ const game8LindblumShopStep = game8LindblumShopSection?.steps.find((step) => ste
 const game8LindblumLinenCuirass = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.linen-cuirass-disc-ii-candidate");
 if (!game8LindblumPostAttackSource?.url.includes("game8.jp/ff9/325671") ||
   !game8LindblumPostAttackSource.notes.includes("28 weapon/armor products and eight supplies") ||
+  !game8LindblumPostAttackSource.notes.includes("Game8 does not name Alice as the seller") ||
   !game8LindblumPostAttackSource.notes.includes("does not identify a game build") ||
   game8LindblumShopPaths.length !== 36 || new Set(game8LindblumShopPaths.map((path) => path.itemId)).size !== expectedGame8LindblumPrices.size ||
   game8LindblumShopPaths.some((path) => path.method !== "shop" ||
     path.cost?.amount !== (path.itemId === "game-item.stardust-rod" ? 750 : expectedGame8LindblumPrices.get(path.itemId)) ||
     !path.sourceIds.includes("game8-lindblum-post-attack") || !path.conditions?.includes("Game8's") ||
     !gameItems.find((item) => item.id === path.itemId)?.sourceIds.includes("game8-lindblum-post-attack")) ||
-  game8LindblumNewSupplyPaths.some((path) => !path || path.availability !== "window-unverified" ||
-    path.shopId !== "lindblum.alice-item-shop.disc-2" || !path.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.cleyra-recovery-shops")) ||
+  game8LindblumNewSupplyPaths.some((path) => !path || path.availability !== "limited-window" ||
+    path.recommendedBeforeChapterId !== "disc-2.return-to-lindblum" ||
+    path.shopId !== "lindblum.alice-item-shop.disc-2" ||
+    !path.sourceIds.includes("gamefaqs-return-to-lindblum-71891") ||
+    !path.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.cleyra-recovery-shops")) ||
+  gamefaqsAliceItemShopSupplyPaths.length !== 8 ||
+  new Set(gamefaqsAliceItemShopSupplyPaths.map((path) => path.itemId)).size !== 8 ||
+  gamefaqsAliceItemShopSupplyPaths.some((path) => path.availability !== "limited-window" ||
+    path.recommendedBeforeChapterId !== "disc-2.return-to-lindblum" ||
+    !path.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.optional-shop-stock") ||
+    !["gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891"].every((sourceId) => path.sourceIds.includes(sourceId)) ||
+    !path.conditions?.includes("GameFAQs' original PlayStation Disc II shop table names Alice's Item Shop") ||
+    !path.conditions.includes("The same eight supplies are listed at Dragon's Gate") ||
+    !gameItems.find((item) => item.id === path.itemId)?.sourceIds.includes("gamefaqs-return-to-lindblum-71891")) ||
   !game8LindblumShopPaths.find((path) => path.itemId === "game-item.stardust-rod")?.conditions?.includes("Game8's Japanese post-attack Lindblum table lists Stardust Rod for 760 Gil") ||
   !game8LindblumShopPaths.find((path) => path.itemId === "game-item.soft")?.sourceIds.includes("ffwiki-translations") ||
   !game8LindblumShopObjectives.every((objective) => objective?.sourceIds.includes("game8-lindblum-post-attack")) ||
   !game8LindblumShopSection?.sourceIds.includes("game8-lindblum-post-attack") ||
-  !game8LindblumShopStep?.text.includes("Echo Screen (50 Gil), Soft (100), Antidote (50), and Tent (800)") ||
+  !game8LindblumShopStep?.text.includes("GameFAQs lists eight supplies in Alice's Disc II stock") ||
+  !game8LindblumShopStep.text.includes("Game8 lists supplies in a generic item-shop table but does not name Alice") ||
   !game8LindblumShopStep?.detail?.includes("Game8 omits Linen Cuirass") ||
   !game8LindblumLinenCuirass || game8LindblumLinenCuirass.availability !== "window-unverified" ||
   game8LindblumLinenCuirass.sourceIds.includes("game8-lindblum-post-attack")) {

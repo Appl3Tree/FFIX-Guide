@@ -1,5 +1,11 @@
 # Research sources and method
 
+## Alice's Lindblum Disc II supply window (2026-11-06)
+
+- [GameFAQs Shops](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops) has a Disc II table naming Alice's Item Shop and listing Potion, Phoenix Down, Echo Screen, Soft, Antidote, Eye Drops, Annoyntment, and Tent. Its [Return to Lindblum walkthrough](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/return-to-lindblum) says the city shops have updated wares after Cleyra, directs players to Alice's before leaving Middle Lindblum, and describes Dragon's Gate as the remaining shop after departure until Disc III.
+- [Game8's post-attack Lindblum route](https://game8.jp/ff9/325671) lists eight supplies in a generic item-shop table, without naming Alice. It corroborates the products and prices, not seller identity. GameFAQs also lists the same eight supplies at Dragon's Gate, so missing Alice's opportunity does not establish item-type loss.
+- Linked all eight Alice seller routes to the return checkpoint and shared shop cutoff warning. This is original PlayStation published-source evidence; current live stock and newer-release behavior remain unverified.
+
 ## Glass Armlet Lindblum shop-table comparison (2026-11-06)
 
 - [Final Fantasy Wiki's Lindblum page](https://finalfantasy.fandom.com/wiki/Lindblum_(Final_Fantasy_IX)) lists Glass Armlet for 250 Gil in its undated Dragoos' Armory and Disc II weapon-shop tables, then omits it from the Disc III/IV Weapon/Medicine table. This is a separate same-publisher table from the general [Final Fantasy IX shops page](https://finalfantasy.fandom.com/wiki/Final_Fantasy_IX_shops); it is scoped published evidence, not independent corroboration or proof of the live Disc III window.
