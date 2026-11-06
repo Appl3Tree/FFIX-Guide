@@ -11387,11 +11387,11 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     chapterId: "disc-2.return-to-lindblum",
     method: "shop",
     quantity: 1,
-    availability: "window-unverified",
+    availability: "limited-window",
     shopId: "lindblum.dragons-gate-merchant",
-    shopName: "Dragon's Gate Merchant (Disc II; Remedy table conflict)",
+    shopName: "Dragon's Gate Merchant (Disc II; Remedy stock conflict)",
     cost: { currency: "gil", amount: 300 },
-    conditions: "RPGClassics' directly readable Disc II Dragon's Gate shop table lists Remedy for 300 Gil, and Final Fantasy Wiki's indexed item/shop pages report the same seller and price. Neoseeker's search-indexed Disc II Lindblum Dragon's Gate table also lists Remedy for 300 Gil; its direct page returned 403 and the excerpt does not identify a platform/build, so treat it as indexed table evidence only. Opa-Til's directly accessible Lindblum Castle lower-level map labels a general-shop table Disc II and lists Remedy for 300 Gil; because that heading does not name the Dragon's Gate Merchant, mapping it to this counter is an inference from the location and stock crosswalk. GameFAQs Items says Remedy is sold in most late-game item shops but does not name Dragon's Gate. GameFAQs Shops' Disc II table and older _ATadeo_ post-attack Dragon's Gate list omit it. Treat this as a source-conflicted, window-unverified candidate; these table omissions do not prove the displayed stock is absent. Inspect the menu before relying on the purchase, and verify later stock and release behavior separately.",
+    conditions: "RPGClassics' directly readable Disc II Dragon's Gate shop table lists Remedy for 300 Gil, and Final Fantasy Wiki's indexed item/shop pages report the same seller and price. Neoseeker's search-indexed Disc II Lindblum Dragon's Gate table also lists Remedy for 300 Gil; its direct page returned 403 and the excerpt does not identify a platform/build, so treat it as indexed table evidence only. Opa-Til's directly accessible Lindblum Castle lower-level map labels a general-shop table Disc II and lists Remedy for 300 Gil; because that heading does not name the Dragon's Gate Merchant, mapping it to this counter is an inference from the location and stock crosswalk. GameFAQs Items says Remedy is sold in most late-game item shops but does not name Dragon's Gate. GameFAQs Shops' Disc II table, Xiamut's 21-product table, older _ATadeo_'s post-attack list, and StrategyWiki's earlier Disc I table omit it; these scoped omissions keep the reported stock disputed but do not prove the live menu lacks it. Rapla says this Dragon's Gate counter is usable only before going to the Outer Continent, so classify the seller route as a source-reported limited window while retaining the product-stock conflict. Inspect displayed stock and price; later stock and release behavior remain unverified.",
     walkthroughObjectiveIds: ["disc-2.return-to-lindblum.optional-shop-stock"],
     sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "rpgclassics-shops", "ffwiki-shops", "ffwiki-remedy-ix", "gamefaqs-walkthrough-9801", "neoseeker-item-locations-182566", "opatil-lindblum-lower-shop"],
   },
@@ -21898,9 +21898,10 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
 ] as ItemAcquisitionPath[]).map((path) => {
   const isDiscIIDragonGatePath =
     path.chapterId === "disc-2.return-to-lindblum" && path.shopId === "lindblum.dragons-gate-merchant";
+  const isRaplaDragonGateRemedyPath = isDiscIIDragonGatePath && path.itemId === "game-item.remedy";
   const isRaplaDragonGateEquipmentPath = isDiscIIDragonGatePath && raplaDragonGateEquipmentItemIds.has(path.itemId);
   const isRaplaDragonGateSupplyPath = isDiscIIDragonGatePath && raplaDragonGateSupplyItemIds.has(path.itemId);
-  const isRaplaDragonGateLimitedWindowPath = isRaplaDragonGateEquipmentPath || isRaplaDragonGateSupplyPath;
+  const isRaplaDragonGateLimitedWindowPath = isRaplaDragonGateEquipmentPath || isRaplaDragonGateSupplyPath || isRaplaDragonGateRemedyPath;
   const isCondePetieDisc3ShopPath = path.chapterId === "disc-3.on-the-high-seas" &&
     (path.shopId === "conde-petie.weapon-shop" || path.shopId === "conde-petie.item-shop");
   const isCondePetieShopChapter = path.chapterId === "disc-2.outer-continent" || isCondePetieDisc3ShopPath;

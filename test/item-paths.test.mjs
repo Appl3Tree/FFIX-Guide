@@ -3702,7 +3702,8 @@ test("Disc II Lindblum and Dragon's Gate shop paths link to the departure stock 
   assert.ok(stockObjective?.sourceIds.includes("neoseeker-item-locations-182566"));
   assert.ok(departureSection?.sourceIds.includes("strategywiki-lindblum"));
   assert.ok(departureSection?.sourceIds.includes("neoseeker-item-locations-182566"));
-  assert.equal(remedyPath?.availability, "window-unverified");
+  assert.equal(remedyPath?.availability, "limited-window");
+  assert.equal(remedyPath?.recommendedBeforeChapterId, "disc-2.return-to-lindblum");
   assert.match(remedyPath?.conditions ?? "", /GameFAQs Items says Remedy is sold in most late-game item shops but does not name Dragon's Gate/);
   assert.match(remedyPath?.conditions ?? "", /RPGClassics' directly readable Disc II Dragon's Gate shop table lists Remedy for 300 Gil/);
   assert.match(remedyPath?.conditions ?? "", /Neoseeker's search-indexed Disc II Lindblum Dragon's Gate table also lists Remedy for 300 Gil/);
@@ -3711,12 +3712,16 @@ test("Disc II Lindblum and Dragon's Gate shop paths link to the departure stock 
   assert.match(remedyAtadeoSource?.notes ?? "", /GameFAQs Items says Remedy is bought in most late-game item shops without naming Dragon's Gate/);
   assert.ok(remedyPath?.sourceIds.includes("strategywiki-lindblum"));
   assert.ok(remedyPath?.sourceIds.includes("neoseeker-item-locations-182566"));
+  assert.ok(remedyPath?.sourceIds.includes("rapla-ff9-shops"));
+  assert.ok(stockObjective?.sourceIds.includes("rapla-ff9-shops"));
   assert.ok(gameItems.find((item) => item.id === "game-item.remedy")?.sourceIds.includes("neoseeker-item-locations-182566"));
   assert.match(remedyPath?.conditions ?? "", /earlier table does not resolve post-attack Disc II stock/);
   assert.match(gateStep?.detail ?? "", /GameFAQs Items says Remedy is sold in most late-game item shops but does not identify Dragon's Gate/);
   assert.match(gateStep?.detail ?? "", /StrategyWiki's search-indexed After the Hunt table also omits Remedy/);
   assert.match(gateStep?.detail ?? "", /Neoseeker's search-indexed Lindblum \(Disc 2\) Dragon's Gate list independently names the same eight priced supplies and adds Remedy for 300 Gil/);
   assert.match(gateStep?.detail ?? "", /not live-menu confirmation/);
+  assert.match(gateStep?.detail ?? "", /RPGClassics maps Remedy to the Dragon's Gate counter covered by Rapla's before-Outer-Continent access note, so classify its seller route as a source-reported limited window/);
+  assert.match(gateStep?.detail ?? "", /GameFAQs Shops and Xiamut omit Remedy, so product stock remains disputed; inspect displayed stock and price/);
 
   const neoseekerDiscIISupplyPathIds = [
     "item-path.disc-2.return-to-lindblum.dragon-gate-potion-shop",

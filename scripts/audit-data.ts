@@ -5737,7 +5737,9 @@ if (
   !xiamutDragonGateStardust?.conditions.includes("Xiamut's older PlayStation Dragon Gate table") ||
   !xiamutDragonGateStardust?.conditions.includes("760 Gil") ||
   !xiamutDragonGateMagesHat?.conditions.includes("Xiamut's older PlayStation Dragon Gate table also lists Mage's Hat for 600 Gil") ||
-  !xiamutDragonGateRemedyPath || xiamutDragonGateRemedyPath.availability !== "window-unverified" ||
+  !xiamutDragonGateRemedyPath || xiamutDragonGateRemedyPath.availability !== "limited-window" ||
+  !xiamutDragonGateRemedyPath.sourceIds.includes("rapla-ff9-shops") ||
+  xiamutDragonGateRemedyPath.recommendedBeforeChapterId !== "disc-2.return-to-lindblum" ||
   !xiamutDragonGateRemedyPath.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
   !xiamutDragonGateRemedyPath.sourceIds.includes("strategywiki-lindblum") ||
   !xiamutDragonGateRemedyPath.conditions.includes("Xiamut's Dragon Gate table also omits Remedy") ||
@@ -15482,12 +15484,13 @@ if (
   returnLindblumRemedyPath.itemId !== "game-item.remedy" ||
   returnLindblumRemedyPath.chapterId !== "disc-2.return-to-lindblum" ||
   returnLindblumRemedyPath.method !== "shop" ||
-  returnLindblumRemedyPath.availability !== "window-unverified" ||
+  returnLindblumRemedyPath.availability !== "limited-window" ||
   returnLindblumRemedyPath.shopId !== "lindblum.dragons-gate-merchant" ||
-  returnLindblumRemedyPath.shopName !== "Dragon's Gate Merchant (Disc II; Remedy table conflict)" ||
+  returnLindblumRemedyPath.shopName !== "Dragon's Gate Merchant (Disc II; Remedy stock conflict)" ||
   returnLindblumRemedyPath.cost?.amount !== 300 ||
   !returnLindblumRemedyPath.conditions?.includes("GameFAQs Items says Remedy is sold in most late-game item shops but does not name Dragon's Gate") ||
   !returnLindblumRemedyPath.conditions?.includes("RPGClassics' directly readable Disc II Dragon's Gate shop table lists Remedy for 300 Gil") ||
+  !returnLindblumRemedyPath.conditions?.includes("Rapla says this Dragon's Gate counter is usable only before going to the Outer Continent") ||
   !returnLindblumRemedyPath.conditions?.includes("Neoseeker's search-indexed Disc II Lindblum Dragon's Gate table also lists Remedy for 300 Gil") ||
   returnLindblumRemedyPath.conditions.includes("GameFAQs Items names the Disc II Dragon's Gate Merchant as a Remedy seller") ||
   !returnLindblumRemedyItemsSource?.notes.includes("For Remedy, the item row only says it is bought in most late-game item shops; it does not name Dragon's Gate.") ||
@@ -15495,6 +15498,7 @@ if (
   !returnLindblumRemedyPath.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.optional-shop-stock") ||
   !["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "rpgclassics-shops", "ffwiki-shops", "ffwiki-remedy-ix", "gamefaqs-walkthrough-9801", "strategywiki-lindblum", "neoseeker-item-locations-182566"].every((sourceId) => returnLindblumRemedyPath.sourceIds.includes(sourceId)) ||
   !returnLindblumRemedyPath.sourceIds.every((sourceId) => returnLindblumShopObjective?.sourceIds.includes(sourceId)) ||
+  !returnLindblumRemedyPath.sourceIds.includes("rapla-ff9-shops") ||
   !returnLindblumNeoseekerSource?.notes.includes("The search-indexed Lindblum (Disc 2) table lists Potion (50 Gil), Phoenix Down (150), Echo Screen (50), Soft (100), Antidote (50), Eye Drops (50), Remedy (300), Annoyntment (150), and Tent (800) at Dragon's Gate Merchant.") ||
   returnLindblumNeoseekerSupplyPaths.length !== 8 ||
   returnLindblumNeoseekerSupplyPaths.some((path) => !path || path.availability !== "limited-window" || path.recommendedBeforeChapterId !== "disc-2.return-to-lindblum" || !path.sourceIds.includes("neoseeker-item-locations-182566") || !path.sourceIds.includes("rapla-ff9-shops") || !gameItems.find((item) => item.id === path.itemId)?.sourceIds.includes("neoseeker-item-locations-182566")) ||
@@ -15506,9 +15510,10 @@ if (
   !returnLindblumGateShopStep.detail?.includes("StrategyWiki's search-indexed After the Hunt table also omits Remedy") ||
   !returnLindblumGateShopStep.detail?.includes("Neoseeker's search-indexed Lindblum (Disc 2) Dragon's Gate list independently names the same eight priced supplies and adds Remedy for 300 Gil") ||
   !returnLindblumGateShopStep.detail?.includes("not live-menu confirmation") ||
-  !returnLindblumGateShopStep.detail?.includes("so keep the Remedy candidate `window-unverified` and inspect displayed stock and price")
+  !returnLindblumGateShopStep.detail?.includes("RPGClassics maps Remedy to the Dragon's Gate counter covered by Rapla's before-Outer-Continent access note, so classify its seller route as a source-reported limited window") ||
+  !returnLindblumGateShopStep.detail?.includes("GameFAQs Shops and Xiamut omit Remedy, so product stock remains disputed; inspect displayed stock and price")
 ) {
-  errors.push("The Disc II Dragon's Gate Remedy path must retain its 300-Gil source conflict, displayed-stock caveat, evidence links, objective linkage, and window-unverified status.");
+  errors.push("The Disc II Dragon's Gate Remedy path must retain its 300-Gil source conflict, source-reported seller cutoff, displayed-stock caveat, evidence links, and objective linkage.");
 }
 const linkedLimitedShopSpecs = [
   { pathId: "item-path.disc-1.burmecia.magus-hat-atla-shop", itemId: "game-item.magus-hat", chapterId: "disc-1.burmecia", method: "mogshop", shopId: "burmecia.atla-mogshop", price: 400, objectiveId: "disc-1.burmecia.atla-mogshop-stock", stepId: "burmecia-atla-vault-mognet" },
