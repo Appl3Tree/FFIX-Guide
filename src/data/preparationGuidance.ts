@@ -334,3 +334,12 @@ export const trenoCatoblepasChallengePreparationGuidance: ChapterPreparationGuid
   confidence: "partial",
   sourceIds: ["gamefaqs-card-tournament-71891", "flactem-disc-3-treno"],
 };
+
+export const trenoAmdusiasChallengePreparationGuidance: ChapterPreparationGuidance = {
+  levelRationale: "The original PlayStation Weapon Shop Monsters guide gives no level or HP figure for Treno's Amdusias and says detailed arena stats are unnecessary. Do not borrow Level 42/54 claims from the separate Pandemonium story encounter; no party-level target is established for this arena fight.",
+  difficultyAssessment: "GameFAQs presents Petrify and several status-control approaches as easy ways to win. This is advice in one PlayStation guide, not a gameplay-tested difficulty rating or a claim about modern releases.",
+  optionalGrinding: "No reviewed source gives a party-level target or recommends grinding for this optional arena reward. The Running Shoes item has a separate Quan's Dwelling pickup, so the Amdusias reward is optional; challenge it before the Shimmering Island transition if you want this copy.",
+  setupAdvice: "If Sargatanas is already available, GameFAQs recommends equipping it on Zidane and using Soul Blade to Petrify Amdusias. The same guide lists the Tent trick, Dagger's single-target Silence or Blind, and Quina's Bad Breath as status-control alternatives. Heal and save in town before entering the Weapon Shop. No arena level, HP, or steal table is supplied; do not reuse the stats or loot from the distinct Pandemonium Amdusias encounter.",
+  confidence: "partial",
+  sourceIds: ["gamefaqs-weapon-shop-monsters-71891", "gamefaqs-aerial-exploration-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "gamefaqs-preparing-to-leave-71891"],
+};

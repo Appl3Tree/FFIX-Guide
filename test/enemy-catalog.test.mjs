@@ -1340,6 +1340,45 @@ test("Treno Catoblepas challenge preparation keeps unknown arena stats separate 
     .every((sourceId) => guidance.sourceIds.includes(sourceId) && section.sourceIds.includes(sourceId) && sources.some((source) => source.id === sourceId)));
 });
 
+test("Treno Amdusias is a distinct optional arena encounter with source-linked preparation", () => {
+  const arenaEnemy = enemyRecords.find((entry) => entry.id === "enemy.amdusias-treno-arena");
+  const storyEnemy = enemyRecords.find((entry) => entry.id === "enemy.amdusias-fixed");
+  const encounter = enemyEncounters.find((entry) => entry.id === "encounter.treno.amdusias-challenge");
+  const section = walkthroughChapters.find((entry) => entry.areaId === "disc-3.aerial-exploration")
+    ?.sections.find((entry) => entry.id === "aerial-treno-amdusias-preparation");
+  const step = section?.steps.find((entry) => entry.id === "aerial-treno-amdusias");
+  const guidance = section?.preparationGuidance;
+  const gameFAQs = sources.find((entry) => entry.id === "gamefaqs-weapon-shop-monsters-71891");
+
+  assert.ok(arenaEnemy);
+  assert.ok(storyEnemy);
+  assert.ok(encounter);
+  assert.ok(section);
+  assert.ok(guidance);
+  assert.strictEqual(arenaEnemy.preparationGuidance, guidance);
+  assert.equal(arenaEnemy.chapterId, "disc-3.aerial-exploration");
+  assert.equal(arenaEnemy.stats.some((entry) => entry.field === "level" || entry.field === "HP"), false);
+  assert.deepEqual(arenaEnemy.stats.filter((entry) => ["EXP", "AP", "Gil"].includes(entry.field)).map((entry) => [entry.field, entry.value]), [["EXP", 0], ["AP", 0], ["Gil", 0]]);
+  assert.deepEqual(arenaEnemy.steals, []);
+  assert.ok(arenaEnemy.drops.every((entry) => entry.itemId === null && entry.itemName === "Nothing"));
+  assert.ok(arenaEnemy.missableIds.includes("missable.disc-3.preparing-to-leave.amdasias-running-shoes"));
+  assert.ok(arenaEnemy.cutoffIds.includes("cutoff.shimmering-island.disc-iii-departure"));
+  assert.ok(storyEnemy.stats.some((entry) => entry.field === "level"));
+  assert.equal(encounter.kind, "boss");
+  assert.equal(encounter.formation[0]?.enemyId, arenaEnemy.id);
+  assert.equal(encounter.formation[0]?.quantity, 1);
+  assert.equal(step?.kind, "combat");
+  assert.ok(step?.objectiveIds?.includes("disc-3.aerial-exploration.treno-return"));
+  assert.equal(guidance.suggestedLevelRange, undefined);
+  assert.match(guidance.levelRationale, /no level or HP figure for Treno's Amdusias/);
+  assert.match(guidance.levelRationale, /separate Pandemonium story encounter/);
+  assert.match(guidance.setupAdvice, /Sargatanas.*Soul Blade to Petrify/);
+  assert.match(guidance.setupAdvice, /Dagger's single-target Silence or Blind/);
+  assert.match(guidance.setupAdvice, /Quina's Bad Breath/);
+  assert.ok(guidance.sourceIds.every((sourceId) => section.sourceIds.includes(sourceId) && sources.some((source) => source.id === sourceId)));
+  assert.match(gameFAQs?.notes ?? "", /no detailed arena stats or separate steal table/);
+});
+
 test("Treno Griffin preparation keeps the enemy stat separate from optional Steiner benchmarks", () => {
   const enemy = enemyRecords.find((entry) => entry.id === "enemy.griffin-treno-arena");
   const guidance = enemy?.preparationGuidance;

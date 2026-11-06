@@ -1,5 +1,5 @@
 import type { WalkthroughChapter } from "./guide";
-import { arkPreparationGuidance, earthGuardianPreparationGuidance, meltigeminiPreparationGuidance, tantarianPreparationGuidance, trenoCatoblepasChallengePreparationGuidance, valiaPiraPreparationGuidance } from "./preparationGuidance.ts";
+import { arkPreparationGuidance, earthGuardianPreparationGuidance, meltigeminiPreparationGuidance, tantarianPreparationGuidance, trenoAmdusiasChallengePreparationGuidance, trenoCatoblepasChallengePreparationGuidance, valiaPiraPreparationGuidance } from "./preparationGuidance.ts";
 import { chocographMapObjectiveId, chocographPieceObjectiveId } from "./chocobo.ts";
 import { ragtimeMouseQuestions, type RagtimeMouseQuestion } from "./ragtimeMouse.ts";
 
@@ -1902,9 +1902,9 @@ export const walkthroughChapters: WalkthroughChapter[] = [
       },
       {
         id: "aerial-optional-stops",
-        title: "Quan's Dwelling and Treno — two Running Shoes routes",
-        summary: "Use the post-Mount Gulug flags to collect the optional Running Shoes and turn in accumulated Stellazzios.",
-        sourceIds: ["gamefaqs-aerial-exploration-71891", "jegged-lindblum-hilda-garde", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-equipment-33383", "gamefaqs-shops-71891", "jegged-arm-gear", "rpgclassics-shops", "ffwiki-shops", "jegged-stellazzio"],
+        title: "Quan's Dwelling — collect the post-Mount Gulug Running Shoes",
+        summary: "Put Vivi and Quina in the active party before visiting the fishing dock.",
+        sourceIds: ["gamefaqs-aerial-exploration-71891", "gamefaqs-items-71891"],
         steps: [
           {
             id: "aerial-quan-running-shoes",
@@ -1913,13 +1913,30 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             detail: "This pickup is unlocked after the Mount Gulug story and requires both characters in the party.",
             objectiveIds: ["disc-3.aerial-exploration.quan-running-shoes"],
           },
+        ],
+      },
+      {
+        id: "aerial-treno-amdusias-preparation",
+        title: "Treno Weapon Shop — Amdusias arena challenge",
+        summary: "This optional Disc III stage awards a second Running Shoes copy and is replaced by Behemoth after the Shimmering Island transition.",
+        sourceIds: ["gamefaqs-aerial-exploration-71891", "gamefaqs-weapon-shop-monsters-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "gamefaqs-preparing-to-leave-71891"],
+        preparationGuidance: trenoAmdusiasChallengePreparationGuidance,
+        steps: [
           {
             id: "aerial-treno-amdusias",
-            kind: "optional",
-            text: "Return to Treno and challenge the Amdusias that appears in the Weapon Shop after Mount Gulug. Winning awards another pair of Running Shoes.",
-            detail: "The encounter is optional. Bring healing and a party prepared for a current Disc III enemy; no fixed level is required by the inspected sources.",
+            kind: "combat",
+            text: "If you want the arena reward, return to Treno after Mount Gulug and challenge Amdusias in the Weapon Shop. Winning awards a pair of Running Shoes.",
+            detail: "GameFAQs recommends Zidane's Sargatanas + Soul Blade Petrify setup, or the listed Tent, Silence, Blind, and Bad Breath alternatives. Its PlayStation arena guide supplies no Amdusias level or HP; keep this form separate from the Pandemonium story encounter. The Running Shoes item also has the Quan's Dwelling source above.",
             objectiveIds: ["disc-3.aerial-exploration.treno-return"],
           },
+        ],
+      },
+      {
+        id: "aerial-treno-stellazzio-turn-in",
+        title: "Treno — turn in the available Stellazzio",
+        summary: "Collect Queen Stella's current rewards during the open-world visit.",
+        sourceIds: ["gamefaqs-aerial-exploration-71891", "jegged-lindblum-hilda-garde", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-equipment-33383", "gamefaqs-shops-71891", "jegged-arm-gear", "rpgclassics-shops", "ffwiki-shops", "jegged-stellazzio"],
+        steps: [
           {
             id: "aerial-treno-stellazzio",
             kind: "optional",

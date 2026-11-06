@@ -12761,6 +12761,46 @@ if (!trenoGriffinPreparation || trenoGriffinPreparation.suggestedLevelRange !== 
   !trenoGriffinPreparationSection.sourceIds.includes("vgr-no-spoiler-walkthrough")) {
   errors.push("Treno Griffin preparation must separate its Level 16 enemy stat from the optional party benchmark and preserve source-backed setup, threat, retry, and disc-label details.");
 }
+const trenoAmdusiasArena = enemyRecords.find((enemy) => enemy.id === "enemy.amdusias-treno-arena");
+const trenoAmdusiasEncounter = enemyEncounters.find((encounter) => encounter.id === "encounter.treno.amdusias-challenge");
+const trenoAmdusiasSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.aerial-exploration")
+  ?.sections.find((section) => section.id === "aerial-treno-amdusias-preparation");
+const trenoAmdusiasStep = trenoAmdusiasSection?.steps.find((step) => step.id === "aerial-treno-amdusias");
+const trenoAmdusiasPreparation = trenoAmdusiasArena?.preparationGuidance;
+if (
+  !trenoAmdusiasArena
+  || trenoAmdusiasArena.kind !== "boss"
+  || trenoAmdusiasArena.chapterId !== "disc-3.aerial-exploration"
+  || trenoAmdusiasArena.stats.some((claim) => claim.field === "level" || claim.field === "HP")
+  || !["EXP", "AP", "Gil"].every((field) => trenoAmdusiasArena.stats.some((claim) => claim.field === field && claim.value === 0))
+  || trenoAmdusiasArena.steals.length !== 0
+  || trenoAmdusiasArena.drops.length !== 4
+  || trenoAmdusiasArena.drops.some((drop, index) => drop.slot !== ["always", "common", "uncommon", "rare"][index] || drop.itemId !== null || drop.itemName !== "Nothing")
+  || !trenoAmdusiasArena.routeObjectiveIds.includes("disc-3.aerial-exploration.treno-return")
+  || !trenoAmdusiasArena.missableIds.includes("missable.disc-3.preparing-to-leave.amdasias-running-shoes")
+  || !trenoAmdusiasArena.cutoffIds.includes("cutoff.shimmering-island.disc-iii-departure")
+  || !trenoAmdusiasEncounter
+  || trenoAmdusiasEncounter.kind !== "boss"
+  || trenoAmdusiasEncounter.chapterId !== "disc-3.aerial-exploration"
+  || trenoAmdusiasEncounter.formation.length !== 1
+  || trenoAmdusiasEncounter.formation[0]?.enemyId !== "enemy.amdusias-treno-arena"
+  || !trenoAmdusiasEncounter.objectiveIds.includes("disc-3.aerial-exploration.treno-return")
+  || trenoAmdusiasEncounter.missableIds[0] !== "missable.disc-3.preparing-to-leave.amdasias-running-shoes"
+  || trenoAmdusiasEncounter.cutoffIds[0] !== "cutoff.shimmering-island.disc-iii-departure"
+  || !trenoAmdusiasPreparation
+  || trenoAmdusiasPreparation.suggestedLevelRange !== undefined
+  || trenoAmdusiasSection?.preparationGuidance !== trenoAmdusiasPreparation
+  || !trenoAmdusiasPreparation.levelRationale.includes("gives no level or HP figure for Treno's Amdusias")
+  || !trenoAmdusiasPreparation.levelRationale.includes("separate Pandemonium story encounter")
+  || !trenoAmdusiasPreparation.setupAdvice.includes("Sargatanas")
+  || !trenoAmdusiasPreparation.setupAdvice.includes("Quina's Bad Breath")
+  || trenoAmdusiasPreparation.sourceIds.some((sourceId) => !sourceIds.has(sourceId))
+  || trenoAmdusiasPreparation.sourceIds.some((sourceId) => !trenoAmdusiasSection?.sourceIds.includes(sourceId))
+  || trenoAmdusiasStep?.kind !== "combat"
+  || !trenoAmdusiasStep.objectiveIds?.includes("disc-3.aerial-exploration.treno-return")
+) {
+  errors.push("Treno Amdusias needs its own source-scoped arena record and preparation checkpoint, with no copied Pandemonium stats and with the existing optional reward/cutoff links intact.");
+}
 const pualeiPlainsPool = enemyEncounters.find((encounter) => encounter.id === "encounter.journey-to-iifa-tree.pualei-plains-pool");
 const pualeiFriendlyNymphEncounter = enemyEncounters.find((encounter) => encounter.id === "encounter.journey-to-iifa-tree.friendly-nymph");
 const pualeiFriendlyNymph = enemyRecords.find((enemy) => enemy.id === "enemy.friendly-nymph");

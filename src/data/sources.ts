@@ -740,8 +740,8 @@ export const sources = [
     title: "Weapon Shop Monsters — Treno arena guide",
     publisher: "GameFAQs",
     url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/weapon-shop-monsters",
-    accessed: "2026-10-24",
-    notes: "Lists the Disc II Griffin and Tonberry Card reward, then the later Catoblepas, Amdusias, and Behemoth stages. The arena monsters yield no EXP, AP, Gil, or item drops beyond their fixed victory prizes; this is kept separate from their ordinary field loot tables. The Running Shoes item has other documented sources, so the missed Amdusias fight is tracked as a one-time reward opportunity rather than permanent loss of the item type.",
+    accessed: "2026-11-06",
+    notes: "Lists the Disc II Griffin and Tonberry Card reward, then the later Catoblepas, Amdusias, and Behemoth stages. The arena monsters yield no EXP, AP, Gil, or item drops beyond their fixed victory prizes; this is kept separate from their ordinary field loot tables. For Treno's Amdusias it recommends Zidane's Sargatanas + Soul Blade Petrify setup, or Tent, Dagger's Silence/Blind, or Quina's Bad Breath; it supplies no detailed arena stats or separate steal table. The Running Shoes item has other documented sources, so the missed Amdusias fight is tracked as a one-time reward opportunity rather than permanent loss of the item type. These are PlayStation-guide tactics, not verified behavior on modern releases.",
   },
   {
     id: "gamefaqs-boss-guide-37182",

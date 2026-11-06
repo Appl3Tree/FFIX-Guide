@@ -445,7 +445,7 @@ h1, h2, p { margin-top: 0; }
 .chapter-title-button { width: fit-content; display: grid; gap: 4px; padding: 0; text-align: left; border: 0; background: transparent; cursor: pointer; }
 .chapter-title-button:hover strong { color: #52756f; }
 .chapter-title-button:disabled { cursor: default; }
-.chapter-warning-link { width: fit-content; display: inline-flex; align-items: center; gap: 5px; padding: 2px 0; color: #8f5543; border: 0; background: transparent; font-size: 9px; font-weight: 600; cursor: pointer; }
+.chapter-warning-link { width: fit-content; min-height: 24px; display: inline-flex; align-items: center; gap: 5px; padding: 6px 0; color: #8f5543; border: 0; background: transparent; font-size: 9px; line-height: 12px; font-weight: 600; cursor: pointer; }
 .chapter-warning-link:hover { text-decoration: underline; }
 .status-label { display: inline-flex; align-items: center; gap: 7px; color: #686e6a; font-size: 9px; white-space: nowrap; }
 .state-dot { width: 6px; height: 6px; margin: 0; border-radius: 50%; background: #c3c6be; }

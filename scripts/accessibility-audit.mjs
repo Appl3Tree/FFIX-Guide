@@ -112,6 +112,26 @@ try {
         };
         if (!prisonCagePreparation.visible || !prisonCagePreparation.hasSequenceAndLevelContext || !prisonCagePreparation.hasCaptiveAndStealAdvice || !prisonCagePreparation.hasHpDispute || prisonCageSources === 0 || prisonCageLayout.document > prisonCageLayout.viewport) failureCount += 1;
         console.log(JSON.stringify({ route, width, prisonCagePreparation }));
+
+        await page.locator("#story-disc-tab-disc-3").click();
+        await page.locator(".chapter-title-button").filter({ hasText: "Aerial Exploration" }).click();
+        const amdusiasSection = page.locator(".walkthrough-section").filter({
+          has: page.getByRole("heading", { name: /Treno Weapon Shop.*Amdusias arena challenge/ }),
+        });
+        const amdusiasPanel = amdusiasSection.locator(".chapter-preparation-guidance");
+        await amdusiasPanel.waitFor({ state: "visible" });
+        const amdusiasText = await amdusiasPanel.textContent() ?? "";
+        const amdusiasSources = await amdusiasSection.locator(".walkthrough-sources a").count();
+        const amdusiasLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
+        const amdusiasPreparation = {
+          visible: await amdusiasPanel.isVisible(),
+          hasArenaTactics: /Sargatanas/.test(amdusiasText) && /Soul Blade/.test(amdusiasText) && /Petrify/.test(amdusiasText),
+          hasVariantCaveat: /separate Pandemonium story encounter/.test(amdusiasText) && /no arena level, HP, or steal table/i.test(amdusiasText),
+          sourceLinks: amdusiasSources,
+          ...amdusiasLayout,
+        };
+        if (!amdusiasPreparation.visible || !amdusiasPreparation.hasArenaTactics || !amdusiasPreparation.hasVariantCaveat || amdusiasSources === 0 || amdusiasLayout.document > amdusiasLayout.viewport) failureCount += 1;
+        console.log(JSON.stringify({ route, width, amdusiasPreparation }));
       }
 
       if (route === "reference" && width === 320) {
