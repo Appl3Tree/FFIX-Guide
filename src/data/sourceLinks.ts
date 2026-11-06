@@ -2409,6 +2409,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://www.tozanarkand.it/Final-Fantasy-IX/negozi-e-officine.html"
   },
   {
+    "id": "tozanarkand-weapons",
+    "title": "Armi — Final Fantasy IX",
+    "url": "https://www.tozanarkand.it/Final-Fantasy-IX/armi.html"
+  },
+  {
     "id": "tozanarkand-armor",
     "title": "Protezioni — Final Fantasy IX",
     "url": "https://www.tozanarkand.it/Final-Fantasy-IX/protezioni.html"

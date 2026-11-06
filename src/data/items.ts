@@ -3500,8 +3500,9 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     shopName: "Kumool's Mogshop (Ipsen's Castle)",
     cost: { currency: "gil", amount: 560 },
     conditions: "GameFAQs' Equipment List explicitly lists Mythril Rod at Kumool's Mogshop on Disc III/IV, and icksmehl.de independently lists it in the Disc IV inventory; GameFAQs Shops and RPGClassics list the 560-Gil price. Missing Esto Gaza stock therefore does not close later access. Release-specific behavior remains unverified.",
+    notes: "TozAnarkand's Disc III Ipsen Mogshop table includes the corresponding 560-Gil Mithril Staff row, supporting this published Disc III seller route; its localized name is crosswalked by price and the item references. This is not live-menu or modern-release verification.",
     walkthroughObjectiveIds: ["disc-3.ipsens-castle.mognet"],
-    sourceIds: ["gamefaqs-equipment-33383", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-ipsens-castle-71891", "rpgclassics-shops", "icksmehl-shops-disc-4"],
+    sourceIds: ["gamefaqs-equipment-33383", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-ipsens-castle-71891", "rpgclassics-shops", "icksmehl-shops-disc-4", "tozanarkand-ipsen-shops", "tozanarkand-weapons"],
   },
   {
     id: "item-path.disc-3.on-the-high-seas.rosetta-ring-mountain-crack-1",
@@ -6106,7 +6107,8 @@ const cleyraLaterRecoveryPaths: ItemAcquisitionPath[] = [
     shopName: "Kumool's Mogshop (Ipsen's Castle)",
     cost: { currency: "gil" as const, amount: 3100 },
     conditions: "GameFAQs' Equipment List explicitly lists Needle Fork at Kumool's Mogshop on Disc III/IV, and icksmehl.de independently lists it in the Disc IV inventory. GameFAQs Items and RPGClassics list the 3,100-Gil price, while GameFAQs Shops omits it from its Ipsen table; retain the stock-list difference and release caveat.",
-    sourceIds: ["gamefaqs-equipment-33383", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-ipsens-castle-71891", "rpgclassics-shops", "icksmehl-shops-disc-4"],
+    notes: "TozAnarkand's Disc III Ipsen table includes the corresponding 3,100-Gil Pieforchetta row, adding a positive published Disc III listing despite the GameFAQs Shops omission; the item-name match is crosswalked by the Italian equipment reference and price. Live-menu and modern-release behavior remain unverified.",
+    sourceIds: ["gamefaqs-equipment-33383", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-ipsens-castle-71891", "rpgclassics-shops", "icksmehl-shops-disc-4", "tozanarkand-ipsen-shops", "tozanarkand-weapons"],
   },
 ];
 
@@ -6371,6 +6373,9 @@ const iifaTreeShopRecoveryInputs = ([
   conditions: itemId === "game-item.healing-rod"
     ? `${conditions} The older GameFAQs Shop Lists, GameFAQs Shops, Caves of Narshe, and RPGClassics list 1,770 Gil; the older GameFAQs Equipment List lists 1,170 Gil.`
     : conditions,
+  notes: id === "item-path.disc-3.ipsens-castle.lamias-flute-mogshop"
+    ? "TozAnarkand's Disc III Ipsen table includes the corresponding 3,800-Gil Flauto di Lamia row, corroborating this published seller route. Its weapon reference matches Lamia's Flute by price and abilities; live-menu and modern-release behavior remain unverified."
+    : undefined,
   cost: { currency: "gil" as const, amount },
   ...(
     id === "item-path.disc-3.forgotten-continent.healing-rod-oeilvert-mogshop" ||
@@ -6387,7 +6392,7 @@ const iifaTreeShopRecoveryInputs = ([
     itemSource,
     "rpgclassics-shops",
     ...(availability === "limited-window" && (shopId === "mimoza-oeilvert" || shopId === "mojito-desert-palace") ? ["gamefaqs-preparing-to-leave-71891"] : []),
-    ...(itemId === "game-item.lamias-flute" && shopId === "ipsens-castle.kumool-mogshop" ? ["gamefaqs-equipment-33383", "icksmehl-shops-disc-4"] : []),
+    ...(itemId === "game-item.lamias-flute" && shopId === "ipsens-castle.kumool-mogshop" ? ["gamefaqs-equipment-33383", "icksmehl-shops-disc-4", "tozanarkand-ipsen-shops", "tozanarkand-weapons"] : []),
     ...(itemId === "game-item.healing-rod" ? ["gamefaqs-shop-lists-9772", "gamefaqs-equipment-33383"] : []),
     ...(itemId === "game-item.brigandine" ? ["rapla-ff9-armor"] : []),
     ...(id === "item-path.disc-3.the-home-front.brigandine-alexandria-shop" ? ["ffwiki-shops", "drslice-alexandria-armory", "icksmehl-shops-disc-3"] : []),
@@ -6399,6 +6404,14 @@ const ipsensDisc3And4EquipmentProducts = new Set([
   "lamias-flute", "oak-staff", "needle-fork", "rising-sun", "n-kai-armlet", "jade-armlet",
   "venetia-shield", "red-hat", "golden-hairpin", "cross-helm", "diamond-helm", "power-vest",
   "gaia-gear", "shield-armor", "demons-mail",
+]);
+const ipsensTozanarkandArmorProductSlugs = new Set([
+  "n-kai-armlet", "jade-armlet", "venetia-shield", "red-hat", "golden-hairpin", "cross-helm",
+  "diamond-helm", "power-vest", "gaia-gear", "shield-armor", "demons-mail",
+]);
+const ipsensTozanarkandWeaponProductSlugs = new Set([
+  "mage-masher", "iron-sword", "mythril-spear", "poison-knuckles", "multina-racket", "mythril-rod",
+  "lamias-flute", "oak-staff", "needle-fork", "rising-sun",
 ]);
 
 const ipsensMogshopEquipmentProducts = [
@@ -6442,8 +6455,10 @@ const ipsensMogshopEquipmentPaths: ItemAcquisitionPath[] = ipsensMogshopEquipmen
     : `GameFAQs Shops and RPGClassics list ${itemName} for ${price.toLocaleString("en-US")} Gil at Kumool's Mogshop. Exact post-story shop access has not been independently verified.`,
   notes: slug === "coronet"
     ? "TozAnarkand's Disc III Ipsen inventory lists 21 equipment rows without the Coronet-equivalent candidate. Its Italian armor entry 'Turbante' matches Coronet's 4,400-Gil price, +1 physical defense, +35 magic defense, Man Eater/Return Magic abilities, and wind nullification, but names Daguerreo as a seller. The language-to-item match is inferred, and the shop-table omission is counterevidence rather than proof of absence; keep this Ipsen path window-unverified."
-    : undefined,
-  sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-ipsens-castle-71891", "rpgclassics-shops", ...(ipsensDisc3And4EquipmentProducts.has(slug) ? ["gamefaqs-equipment-33383", "icksmehl-shops-disc-4"] : []), ...(slug === "n-kai-armlet" ? ["icksmehl-shops-disc-3", "icksmehl-armlets"] : []), ...(slug === "coronet" ? ["gamefaqs-equipment-33383", "ffwiki-shops", "ffonline-ipsens-castle", "icksmehl-shops-disc-3", "icksmehl-shops-disc-4", "drslice-ff9-shops", "gamefaqs-moogle-faq-23306", "rapla-ff9-shops-disc3-4", "cavesofnarshe-ff9-disc-3-map", "cavesofnarshe-ff9-disc-4-map", "tozanarkand-ipsen-shops", "tozanarkand-armor"] : []), ...(slug === "n-kai-armlet" || slug === "jade-armlet" ? ["elitegrindlab-ipsens-castle"] : [])],
+    : ipsensDisc3And4EquipmentProducts.has(slug)
+      ? `TozAnarkand's Disc III Ipsen table includes the source-mapped ${itemName} row at ${price.toLocaleString("en-US")} Gil, matching this path's price. This supports a published Disc III shop listing, not live-menu or modern-release behavior.`
+      : undefined,
+  sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-ipsens-castle-71891", "rpgclassics-shops", ...(ipsensDisc3And4EquipmentProducts.has(slug) ? ["gamefaqs-equipment-33383", "icksmehl-shops-disc-4", "tozanarkand-ipsen-shops"] : []), ...(ipsensTozanarkandArmorProductSlugs.has(slug) ? ["tozanarkand-armor"] : []), ...(ipsensTozanarkandWeaponProductSlugs.has(slug) ? ["tozanarkand-weapons"] : []), ...(slug === "n-kai-armlet" ? ["icksmehl-shops-disc-3", "icksmehl-armlets"] : []), ...(slug === "coronet" ? ["gamefaqs-equipment-33383", "ffwiki-shops", "ffonline-ipsens-castle", "icksmehl-shops-disc-3", "icksmehl-shops-disc-4", "drslice-ff9-shops", "gamefaqs-moogle-faq-23306", "rapla-ff9-shops-disc3-4", "cavesofnarshe-ff9-disc-3-map", "cavesofnarshe-ff9-disc-4-map", "tozanarkand-ipsen-shops", "tozanarkand-armor"] : []), ...(slug === "n-kai-armlet" || slug === "jade-armlet" ? ["elitegrindlab-ipsens-castle"] : [])],
 }));
 
 const ipsensMogshopSupplyProducts = [
@@ -18307,8 +18322,9 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     shopName: "Kumool's Mogshop (Ipsen's Castle)",
     cost: { currency: "gil", amount: 1100 },
     conditions: "GameFAQs' Equipment List explicitly lists Mythril Spear at Kumool's Mogshop on Disc III/IV, and icksmehl.de independently lists it in the Disc IV inventory. GameFAQs Shops and RPGClassics list the 1,100-Gil price; release-specific behavior remains unverified.",
+    notes: "TozAnarkand's Disc III Ipsen table includes the corresponding 1,100-Gil Mithril Lance row, independently supporting this published Disc III seller route. Live-menu and modern-release behavior remain unverified.",
     walkthroughObjectiveIds: ["disc-3.ipsens-castle.mognet"],
-    sourceIds: ["gamefaqs-equipment-33383", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "gamefaqs-ipsens-castle-71891", "jegged-ipsens-castle", "rpgclassics-shops", "icksmehl-shops-disc-4"],
+    sourceIds: ["gamefaqs-equipment-33383", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "gamefaqs-ipsens-castle-71891", "jegged-ipsens-castle", "rpgclassics-shops", "icksmehl-shops-disc-4", "tozanarkand-ipsen-shops", "tozanarkand-weapons"],
   },
   {
     id: "item-path.burmecia.lightning-staff-chest",
@@ -19827,7 +19843,8 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     shopName: "Kumool's Mogshop (Ipsen's Castle)",
     cost: { currency: "gil", amount: 2400 },
     conditions: "GameFAQs' Equipment List explicitly lists Oak Staff at Kumool's Mogshop on Disc III/IV, and icksmehl.de independently lists it in the Disc IV inventory; GameFAQs Shops and RPGClassics list the 2,400-Gil price. Release-specific behavior remains unverified.",
-    sourceIds: ["gamefaqs-equipment-33383", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-ipsens-castle-71891", "rpgclassics-weapons", "rpgclassics-shops", "icksmehl-shops-disc-4"],
+    notes: "TozAnarkand's Disc III Ipsen table includes the corresponding 2,400-Gil Manganello row; its weapon reference matches Oak Staff's price, effect, and abilities. This is published Disc III table evidence, not live-menu or modern-release verification.",
+    sourceIds: ["gamefaqs-equipment-33383", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-ipsens-castle-71891", "rpgclassics-weapons", "rpgclassics-shops", "icksmehl-shops-disc-4", "tozanarkand-ipsen-shops", "tozanarkand-weapons"],
   },
   ...iifaTreePickupPaths,
   ...iifaTreeShopRecoveryInputs,
@@ -19948,7 +19965,8 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     shopName: "Kumool's Mogshop (Ipsen's Castle)",
     cost: { currency: "gil", amount: 7000 },
     conditions: "GameFAQs' Equipment List places the Ipsen Mogshop sale on Disc III/IV, and icksmehl.de lists Poison Knuckles for 5,000 Gil in both its Disc III and Disc IV Ipsen tables. GameFAQs Shops lists 7,000 Gil, while the older GameFAQs Shop Lists, Equipment List, and RPGClassics Shops also say 5,000 Gil; retain the newer shop table's price as a source-specific discrepancy and check the displayed price. Release-specific behavior remains unverified.",
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-shop-lists-9772", "gamefaqs-equipment-33383", "gamefaqs-ipsens-castle-71891", "rpgclassics-shops", "icksmehl-shops-disc-3", "icksmehl-shops-disc-4"],
+    notes: "TozAnarkand's Disc III Ipsen table lists the corresponding Poison Knuckle row for 5,000 Gil, matching the older GameFAQs and RPGClassics price but conflicting with GameFAQs Shops' 7,000-Gil figure. Keep the current path price source-specific and inspect the displayed menu.",
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-shop-lists-9772", "gamefaqs-equipment-33383", "gamefaqs-ipsens-castle-71891", "rpgclassics-shops", "icksmehl-shops-disc-3", "icksmehl-shops-disc-4", "tozanarkand-ipsen-shops", "tozanarkand-weapons"],
   },
   {
     id: "item-path.disc-2.iifa-tree.ruby-seal-reward",

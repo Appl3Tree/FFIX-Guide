@@ -3845,7 +3845,15 @@ export const sources = [
     publisher: "TozAnarkand",
     url: "https://www.tozanarkand.it/Final-Fantasy-IX/negozi-e-officine.html",
     accessed: "2026-11-06",
-    notes: "The Italian shop index says it lists all shops by location and identifies the disc on which each is reachable. Its Disc III Ipsen Mogshop table enumerates 21 equipment and 10 supply rows but does not include the Coronet-equivalent candidate. This is scoped table counterevidence, not proof of the live menu or Disc IV stock; the item mapping is inferred from the separate armor reference and release/build are unspecified.",
+    notes: "The Italian shop index says it lists shops by location and identifies the disc on which each is reachable. Its Disc III Ipsen Mogshop table lists 21 priced equipment rows and 10 supplies. The equipment rows map to the guide's 21 source-matched candidates, with Coronet as the separately tracked 22nd candidate omitted. Prices match the mapped routes except Poison Knuckles: TozAnarkand lists 5,000 Gil, while the newer GameFAQs Shops row lists 7,000. This is published Disc III table evidence, not proof of a live menu, Disc IV stock, or modern-release behavior.",
+  },
+  {
+    id: "tozanarkand-weapons",
+    title: "Armi — Final Fantasy IX",
+    publisher: "TozAnarkand",
+    url: "https://www.tozanarkand.it/Final-Fantasy-IX/armi.html",
+    accessed: "2026-11-06",
+    notes: "The Italian weapon reference supplies item prices, effects, abilities, and source locations used to crosswalk the corresponding Disc III Ipsen shop rows. Examples include Mithril Rod (Asta di mithril, 560 Gil), Mythril Spear (Mithril Lance, 1,100), Lamia's Flute (Flauto di Lamia, 3,800), Oak Staff (Manganello, 2,400 with Stop/Bio/Drain), and Needle Fork (Pieforchetta, 3,100). These provide item-identity and published-location evidence only; no live menu or modern release was checked.",
   },
   {
     id: "tozanarkand-armor",
@@ -3853,7 +3861,7 @@ export const sources = [
     publisher: "TozAnarkand",
     url: "https://www.tozanarkand.it/Final-Fantasy-IX/protezioni.html",
     accessed: "2026-11-06",
-    notes: "The Italian 'Turbante' entry lists 4,400 Gil, +1 physical defense, +35 magic defense, Man Eater and Return Magic equivalents, and nullifies wind; these properties match the English Coronet, so the item identity is inferred. Its location field names Daguerreo but not Ipsen. The localized identity and location omission are source-scoped counterevidence, not proof of live stock absence or Disc IV behavior.",
+    notes: "The Italian armor reference supplies prices, stats, abilities, and location data used to crosswalk Ipsen's listed protections: Fascia di Sokai/N-Kai Armlet (3,000), Fascia di giada/Jade Armlet (3,400), Fondina veneta/Venetia Shield (2,800), Red Hat (3,000), Forcina dorata/Golden Hairpin (3,700), Elmo di stoffa/Cross Helm (2,200), Diamantelmo/Diamond Helm (3,000), Bomber/Power Vest (7,200), Dogi di Tai-chi/Gaia Gear (8,700), Amiantobarda/Shield Armor (4,300), and Demon Armour/Demon's Mail (5,900). Its 'Turbante' entry lists 4,400 Gil, +1 physical defense, +35 magic defense, Man Eater and Return Magic equivalents, and wind nullification, matching the English Coronet; that location field names Daguerreo but not Ipsen. These localized item matches are cross-source mappings, not live stock or release verification.",
   },
   {
     id: "memoriasff-ff9-shops",

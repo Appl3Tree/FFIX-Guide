@@ -14295,6 +14295,71 @@ if (
 ) {
   errors.push("Ipsen's Castle Mogshop must retain twelve English Disc III supply paths and twelve separate Disc IV paths, record FFUniverse's complete-list Disc III Remedy omission without erasing the sourced route, preserve the Disc IV Remedy candidate as window-unverified, record icksmehl's supply rows and Disc IV omission, classify the eleven Disc IV listed products as repeatable, preserve the Magic Tag/Talisman price conflict, and link late routes to Kumool's Mognet return.");
 }
+const tozanarkandIpsenExpectedPrices: Record<string, number> = {
+  "game-item.mage-masher": 500,
+  "game-item.iron-sword": 660,
+  "game-item.mythril-spear": 1100,
+  "game-item.poison-knuckles": 5000,
+  "game-item.multina-racket": 750,
+  "game-item.mythril-rod": 560,
+  "game-item.lamias-flute": 3800,
+  "game-item.oak-staff": 2400,
+  "game-item.needle-fork": 3100,
+  "game-item.rising-sun": 500,
+  "game-item.n-kai-armlet": 3000,
+  "game-item.jade-armlet": 3400,
+  "game-item.venetia-shield": 2800,
+  "game-item.red-hat": 3000,
+  "game-item.golden-hairpin": 3700,
+  "game-item.cross-helm": 2200,
+  "game-item.diamond-helm": 3000,
+  "game-item.power-vest": 7200,
+  "game-item.gaia-gear": 8700,
+  "game-item.shield-armor": 4300,
+  "game-item.demons-mail": 5900,
+};
+const tozanarkandIpsenWeaponItemIds = new Set([
+  "game-item.mage-masher", "game-item.iron-sword", "game-item.mythril-spear", "game-item.poison-knuckles",
+  "game-item.multina-racket", "game-item.mythril-rod", "game-item.lamias-flute", "game-item.oak-staff",
+  "game-item.needle-fork", "game-item.rising-sun",
+]);
+const tozanarkandIpsenArmorItemIds = new Set([
+  "game-item.n-kai-armlet", "game-item.jade-armlet", "game-item.venetia-shield", "game-item.red-hat",
+  "game-item.golden-hairpin", "game-item.cross-helm", "game-item.diamond-helm", "game-item.power-vest",
+  "game-item.gaia-gear", "game-item.shield-armor", "game-item.demons-mail",
+]);
+const tozanarkandIpsenEquipmentPaths = itemAcquisitionPaths.filter((path) =>
+  path.chapterId === "disc-3.ipsens-castle"
+  && path.method === "mogshop"
+  && Object.hasOwn(tozanarkandIpsenExpectedPrices, path.itemId),
+);
+const tozanarkandIpsenShopSource = sources.find((source) => source.id === "tozanarkand-ipsen-shops");
+const tozanarkandWeaponsSource = sources.find((source) => source.id === "tozanarkand-weapons");
+const tozanarkandArmorSource = sources.find((source) => source.id === "tozanarkand-armor");
+if (
+  tozanarkandIpsenEquipmentPaths.length !== 21
+  || Object.keys(tozanarkandIpsenExpectedPrices).some((itemId) => !tozanarkandIpsenEquipmentPaths.some((path) => path.itemId === itemId))
+  || tozanarkandIpsenEquipmentPaths.some((path) =>
+    !path.sourceIds.includes("tozanarkand-ipsen-shops")
+    || !path.notes?.includes("TozAnarkand's Disc III")
+    || (path.itemId !== "game-item.poison-knuckles" && path.cost?.amount !== tozanarkandIpsenExpectedPrices[path.itemId])
+    || (tozanarkandIpsenWeaponItemIds.has(path.itemId) && !path.sourceIds.includes("tozanarkand-weapons"))
+    || (tozanarkandIpsenArmorItemIds.has(path.itemId) && !path.sourceIds.includes("tozanarkand-armor"))
+  )
+  || !tozanarkandIpsenShopSource?.notes.includes("21 priced equipment rows")
+  || !tozanarkandIpsenShopSource.notes.includes("Coronet as the separately tracked 22nd candidate omitted")
+  || !tozanarkandIpsenShopSource.notes.includes("Poison Knuckles: TozAnarkand lists 5,000 Gil")
+  || !tozanarkandWeaponsSource?.notes.includes("Oak Staff (Manganello, 2,400 with Stop/Bio/Drain)")
+  || !tozanarkandArmorSource?.notes.includes("Bomber/Power Vest (7,200)")
+  || !ipsensCoronetPath || ipsensCoronetPath.availability !== "window-unverified"
+  || !ipsensCoronetPath.sourceIds.includes("tozanarkand-ipsen-shops")
+  || !ipsensCoronetPath.notes?.includes("without the Coronet-equivalent candidate")
+  || !ipsensKumoolObjective?.sourceIds.includes("tozanarkand-ipsen-shops")
+  || !ipsensKumoolSection?.sourceIds.includes("tozanarkand-ipsen-shops")
+  || !ipsensKumoolShopStep?.detail.includes("21 priced equipment rows that crosswalk to the catalog's 21 non-Coronet items")
+) {
+  errors.push("TozAnarkand's Disc III Ipsen table must link its 21 crosswalked equipment rows to the matching source-backed paths, preserve the 5,000/7,000-Gil Poison Knuckles conflict and Coronet omission, and remain limited to published table evidence.");
+}
 if (
   !ipsensCoronetCheckObjective ||
   ipsensCoronetCheckObjective.category !== "collection" ||

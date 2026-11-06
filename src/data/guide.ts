@@ -2979,7 +2979,7 @@ const objectiveRecords: GameObjective[] = [
     id: "disc-3.ipsens-castle.mognet",
     title: "Deliver Mogki's letter to Kumool and check the Kupo Nut handoff",
     category: "side-content",
-    sourceIds: ["gamefaqs-ipsens-castle-71891", "jegged-ipsens-castle", "flactem-ipsens-castle", "flactem-mognet", "gamefaqs-moogle-faq-23306", "ffuniverse-ff9-guide"],
+    sourceIds: ["gamefaqs-ipsens-castle-71891", "jegged-ipsens-castle", "flactem-ipsens-castle", "flactem-mognet", "gamefaqs-moogle-faq-23306", "ffuniverse-ff9-guide", "tozanarkand-ipsen-shops", "tozanarkand-weapons", "tozanarkand-armor"],
     chapterIds: ["disc-3.ipsens-castle"],
     profileIds: ["comprehensive", "custom", "perfect"],
     verification: "partial",
