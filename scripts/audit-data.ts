@@ -13690,13 +13690,19 @@ if (
   || !ipsensDisc3RemedyPath?.conditions.includes("table-based counterevidence to the positive Disc III listing")
   || ipsensDisc4RemedyPath?.availability !== "window-unverified"
   || !ipsensDisc4RemedyPath?.sourceIds.includes("ffuniverse-ff9-guide")
+  || !ipsensDisc4RemedyPath?.sourceIds.includes("cavesofnarshe-ff9-disc-4-map")
+  || !ipsensDisc4RemedyPath?.conditions.includes("Caves of Narshe's Disc IV area map labels Ipsen's Castle 'No Shops'")
   || !ipsensRemedyItem?.sourceIds.includes("ffuniverse-ff9-guide")
+  || !ipsensRemedyItem?.sourceIds.includes("cavesofnarshe-ff9-disc-4-map")
   || !ipsensKumoolObjective?.sourceIds.includes("ffuniverse-ff9-guide")
   || !ipsensKumoolSection?.sourceIds.includes("ffuniverse-ff9-guide")
   || !ipsensKumoolShopStep?.detail.includes("FFUniverse describes its shop lists as complete")
   || !ipsensMognetReturnObjective?.sourceIds.includes("ffuniverse-ff9-guide")
+  || !ipsensMognetReturnObjective?.sourceIds.includes("cavesofnarshe-ff9-disc-4-map")
   || !ipsensMognetReturnSection?.sourceIds.includes("ffuniverse-ff9-guide")
+  || !ipsensMognetReturnSection?.sourceIds.includes("cavesofnarshe-ff9-disc-4-map")
   || !ipsensMognetReturnStep?.detail.includes("does not establish Disc IV stock")
+  || !ipsensMognetReturnStep?.detail.includes("Caves of Narshe's Disc IV map labels Ipsen's Castle 'No Shops'")
   || !icksmehlIpsenSource?.notes.includes("21 equipment products")
   || !icksmehlIpsenSource.notes.includes("Kains Armreif")
   || !icksmehlIpsenSource.notes.includes("Disc III Ipsen table omits the Kains Armreif/N-Kai row")
@@ -13718,7 +13724,7 @@ if (
   !ipsensCoronetCheckObjective.chapterIds?.includes("disc-3.ipsens-castle") ||
   !["comprehensive", "custom", "perfect"].every((profileId) => ipsensCoronetCheckObjective.profileIds?.includes(profileId)) ||
   !sources.find((source) => source.id === "cavesofnarshe-ff9-disc-3-map")?.notes.includes("search-indexed Disc III Ipsen shop list includes Needle Fork but omits Coronet") ||
-  !sources.find((source) => source.id === "cavesofnarshe-ff9-disc-4-map")?.notes.includes("Disc IV area list also labels Ipsen's Castle No Shops") ||
+  !sources.find((source) => source.id === "cavesofnarshe-ff9-disc-4-map")?.notes.includes("Disc IV area list also labels Ipsen's Castle No Shops, counterevidence to the undated Ipsen Coronet and Remedy listings") ||
   !["gamefaqs-shops-71891", "gamefaqs-ipsens-castle-71891", "ffonline-ipsens-castle", "drslice-ff9-shops", "gamefaqs-equipment-33383", "rpgclassics-shops", "icksmehl-shops-disc-3", "icksmehl-shops-disc-4", "gamefaqs-moogle-faq-23306", "cavesofnarshe-ff9-disc-3-map", "cavesofnarshe-ff9-disc-4-map"].every((sourceId) => ipsensCoronetCheckObjective.sourceIds.includes(sourceId)) ||
   ipsensCoronetPath?.availability !== "window-unverified" ||
   ipsensCoronetPath?.method !== "mogshop" ||

@@ -3452,7 +3452,7 @@ const objectiveRecords: GameObjective[] = [
     id: "disc-4.return-to-gaia.mognet-letter-24",
     title: "Deliver Mognet letter #24 from Mogryo to Kumool",
     category: "side-content",
-    sourceIds: ["jegged-mognet-central", "cour89-mognet-letters", "gamefaqs-moogle-faq-23306", "ffuniverse-ff9-guide"],
+    sourceIds: ["jegged-mognet-central", "cour89-mognet-letters", "gamefaqs-moogle-faq-23306", "ffuniverse-ff9-guide", "cavesofnarshe-ff9-disc-4-map"],
     chapterIds: ["disc-4.return-to-gaia"],
     profileIds: ["comprehensive", "achievements", "custom", "perfect"],
     verification: "partial",
