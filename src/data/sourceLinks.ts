@@ -2174,6 +2174,16 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://gamefaqs.gamespot.com/switch/248080-final-fantasy-ix/faqs/29957"
   },
   {
+    "id": "kamigame-ark",
+    "title": "Ark — boss guide (Japanese)",
+    "url": "https://kamigame.jp/FF9/page/141084096225881773.html"
+  },
+  {
+    "id": "game-dog-ark-boss",
+    "title": "Ark (ARK) — boss guide (Japanese)",
+    "url": "https://game.konomi.app/ff9/bosses/disc3/ark"
+  },
+  {
     "id": "gamerguides-oeilvert",
     "title": "Oeilvert — Disc III walkthrough",
     "url": "https://www.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-3/oeilvert"

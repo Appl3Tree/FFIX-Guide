@@ -3067,23 +3067,33 @@ const arkPreparationSection = walkthroughChapters.find((chapter) => chapter.area
   ?.sections.find((section) => section.id === "oeilvert-ark-preparation");
 const arkPreparationStep = arkPreparationSection?.steps.find((step) => step.id === "oeilvert-ark-preparation");
 const arkGameFaqsPrepSource = sources.find((source) => source.id === "gamefaqs-ark-prep-29957");
+const arkKamigameSource = sources.find((source) => source.id === "kamigame-ark");
+const arkGameDogSource = sources.find((source) => source.id === "game-dog-ark-boss");
 const arkGamerGuidesSource = sources.find((source) => source.id === "gamerguides-oeilvert");
 if (!arkRecord || arkRecord.stats.find((stat) => stat.field === "level")?.value !== 38 ||
   !arkPreparation || arkPreparation.suggestedLevelRange !== undefined ||
-  !arkPreparation.levelRationale.includes("enemy stat") || !arkPreparation.levelRationale.includes("Lv. 30 or higher") ||
-  !arkPreparation.levelRationale.includes("optional benchmark") ||
+  !arkPreparation.levelRationale.includes("enemy stat") || !arkPreparation.levelRationale.includes("party members around Lv. 30") ||
+  !arkPreparation.levelRationale.includes("Lv. 30 or higher") || !arkPreparation.levelRationale.includes("optional around-30 benchmark") ||
+  !arkPreparation.levelRationale.includes("uncorroborated outlier and exclude it") ||
+  !arkPreparation.levelRationale.includes("not a tested minimum") ||
   !arkPreparation.optionalGrinding.includes("Excalibur II timer") ||
+  !arkPreparation.optionalGrinding.includes("Kamigame suggests optional leveling inside Oeilvert") ||
   !arkPreparation.setupAdvice.includes("anti-magic seal") || !arkPreparation.setupAdvice.includes("Photon") ||
   !arkPreparation.sourceIds.includes("gamefaqs-ark-prep-29957") ||
+  !arkPreparation.sourceIds.includes("kamigame-ark") || !arkPreparation.sourceIds.includes("game-dog-ark-boss") ||
   !arkPreparation.sourceIds.includes("gamerguides-oeilvert") ||
   !arkPreparationSection?.sourceIds.includes("gamefaqs-ark-prep-29957") ||
+  !arkPreparationSection.sourceIds.includes("kamigame-ark") || !arkPreparationSection.sourceIds.includes("game-dog-ark-boss") ||
   !arkPreparationSection.sourceIds.includes("gamerguides-oeilvert") ||
-  !arkPreparationStep?.text.includes("optional advice") ||
+  !arkPreparationStep?.text.includes("neither is a required target") ||
   !arkPreparationStep.detail?.includes("Level 38 is an enemy stat") ||
+  !arkPreparationStep.detail.includes("uncorroborated outlier") || !arkPreparationStep.detail.includes("anti-magic seal") ||
   !arkPreparationStep.detail?.includes("Switch title") ||
   !arkGameFaqsPrepSource?.notes.includes("PlayStation walkthrough") ||
+  !arkKamigameSource?.notes.includes("party members around Lv. 30") ||
+  !arkGameDogSource?.notes.includes("Lv. 35–40") || !arkGameDogSource.notes.includes("exclude it from the party benchmark") ||
   !arkGamerGuidesSource?.notes.includes("no party-level target")) {
-  errors.push("Ark preparation must preserve the enemy/party level distinction, source-scoped optional benchmark, anti-magic setup, Excalibur II caveat, and source provenance.");
+  errors.push("Ark preparation must preserve the enemy/party level distinction, cross-checked optional benchmark, excluded outlier, anti-magic setup, Excalibur II caveat, and source provenance.");
 }
 const expectedLaniRecoveryPathIds = [
   "item-path.disc-2.outer-continent.gladius-black-mage-village-shop",

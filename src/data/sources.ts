@@ -3472,6 +3472,22 @@ export const sources = [
     notes: "The GameFAQs page is filed under Nintendo Switch, but the FAQ body identifies itself as a PlayStation walkthrough by Andrew_Testa, version .96 updated in 2004. At Ark, it recommends all characters at Lv. 30 or higher and lists its own party at Zidane/Steiner/Amarant Lv. 34 and Quina Lv. 30; it also recommends Clear Headed, Auto-Potion, and Hi-Potions. The level advice is a single-route benchmark, not a verified minimum or release-wide requirement; the page's platform tag does not resolve build scope.",
   },
   {
+    id: "kamigame-ark",
+    title: "Ark — boss guide (Japanese)",
+    publisher: "Kamigame",
+    url: "https://kamigame.jp/FF9/page/141084096225881773.html",
+    accessed: "2026-11-05",
+    notes: "Japanese-language boss guide says party members around Lv. 30 are enough for a stable fight and suggests optional leveling inside Oeilvert if the party is below that point. It also recommends a magicless party, Confuse resistance, Bird Killer, and item healing under the anti-magic seal. It identifies no platform/build or tested minimum; translated advice.",
+  },
+  {
+    id: "game-dog-ark-boss",
+    title: "Ark (ARK) — boss guide (Japanese)",
+    publisher: "Game Dog",
+    url: "https://game.konomi.app/ff9/bosses/disc3/ark",
+    accessed: "2026-11-05",
+    notes: "States that Lv. 35–40 is safe, but the same page lists Ark at enemy Level 40 while the cross-checked Oeilvert tables give Level 38, and recommends Flare/Meteor despite Oeilvert's anti-magic seal. Treat the numeric advice as an uncorroborated outlier and exclude it from the party benchmark; translation, platform/build scope, and gameplay behavior are unverified.",
+  },
+  {
     id: "gamerguides-oeilvert",
     title: "Oeilvert — Disc III walkthrough",
     publisher: "Gamer Guides",

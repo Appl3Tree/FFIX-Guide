@@ -1219,13 +1219,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "oeilvert-ark-preparation",
         title: "Gulug Stone elevator — prepare for Ark",
         summary: "Ark's fight begins when you try to take the Gulug Stone. Equip against Confuse and Wind damage; any level advice remains source-specific.",
-        sourceIds: ["gamefaqs-forgotten-continent-71891", "jegged-oeilvert", "gamefaqs-boss-guide-31490", "gamefaqs-ark-prep-29957", "gamerguides-oeilvert", "rapla-ff9-weapons"],
+        sourceIds: ["gamefaqs-forgotten-continent-71891", "jegged-oeilvert", "gamefaqs-boss-guide-31490", "gamefaqs-ark-prep-29957", "kamigame-ark", "game-dog-ark-boss", "gamerguides-oeilvert", "rapla-ff9-weapons"],
         steps: [
           {
             id: "oeilvert-ark-preparation",
             kind: "optional",
-            text: "Equip Clear Headed to prevent Confuse, Bird Killer for the aerial boss, and any available Wind-damage reduction such as Lamia's Tiara, Gauntlets, or Shield Armor. Keep Hi-Potions ready for emergency healing. One older GameFAQs route recommends Lv. 30+ for its party; this is optional advice, not a required target.",
-            detail: "Ark's Level 38 is an enemy stat. The GameFAQs FAQ is filed under the Switch title but identifies itself as a PlayStation walkthrough from 2004; its Lv. 30 floor is a single-route benchmark, and the reviewed Jegged/Gamer Guides routes set no party-level target. Oeilvert blocks ordinary spellcasting, so plan item healing, physical attacks, Freya's Reis's Wind, or Amarant's Chakra. Save with Mooel before riding down; preserve the selected Excalibur II timer/EXP plan.",
+            text: "Equip Clear Headed to prevent Confuse, Bird Killer for the aerial boss, and any available Wind-damage reduction such as Lamia's Tiara, Gauntlets, or Shield Armor. Keep Hi-Potions ready for emergency healing. Kamigame suggests party members around Lv. 30, in line with an older GameFAQs route's optional Lv. 30+ advice; neither is a required target.",
+            detail: "Ark's Level 38 is an enemy stat. Kamigame says party members around Lv. 30 are enough for a stable fight; the GameFAQs FAQ is filed under the Switch title but identifies itself as a PlayStation walkthrough from 2004 and recommends all characters at Lv. 30+. Game Dog's Lv. 35–40 advice is an uncorroborated outlier: its page lists Ark at Level 40 and recommends Flare/Meteor despite Oeilvert's anti-magic seal. The reviewed Jegged/Gamer Guides routes set no party-level target. Oeilvert blocks ordinary spellcasting, so plan item healing, physical attacks, Freya's Reis's Wind, or Amarant's Chakra. Save with Mooel before riding down; preserve the selected Excalibur II timer/EXP plan.",
           },
           {
             id: "oeilvert-ark-steals",
