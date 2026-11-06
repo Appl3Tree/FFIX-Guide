@@ -2804,6 +2804,15 @@ const objectiveRecords: GameObjective[] = [
     verification: "partial",
   },
   {
+    id: "disc-3.aerial-exploration.robe-of-lords-hot-and-cold",
+    title: "Earn 10,000 Hot & Cold points and redeem the Robe of Lords (Combined route)",
+    category: "collection",
+    sourceIds: ["gamefaqs-chocobo-hot-cold-71891", "gamefaqs-perfect-game-41181"],
+    chapterIds: ["disc-3.aerial-exploration"],
+    profileIds: ["comprehensive", "excalibur-ii", "custom", "perfect"],
+    verification: "partial",
+  },
+  {
     id: "disc-3.aerial-exploration.all-chocograph-treasures",
     title: "Find all 24 Chocograph treasures on the world map",
     category: "collection",

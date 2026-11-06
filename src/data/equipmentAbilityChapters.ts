@@ -1161,6 +1161,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-4.memoria"
   ],
   "game-item.robe-of-lords": [
+    "disc-3.aerial-exploration",
     "disc-4.return-to-gaia",
     "disc-4.memoria",
     "disc-4.final-preparations"
