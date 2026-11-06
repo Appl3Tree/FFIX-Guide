@@ -6,6 +6,11 @@
 - The [Steam achievement guide](https://steamcommunity.com/sharedfiles/filedetails/?id=666352580) lists Wolf Insanity's “Summon the eidolon Fenrir” criterion. The current guide maps the actionable checkpoint only to Steam, iOS, and Android catalogs; those sources include the criterion, while the reviewed PS4/Xbox catalogs do not.
 - These PlayStation/Steam references establish a published route, not current-release behavior. No game installation or CrossOver access was used.
 
+## A Pillar of Support tracker reference (2026-11-05)
+
+- The [Steam achievement guide](https://steamcommunity.com/sharedfiles/filedetails/?id=666352580) describes the equipment-based learning system, Magic Stone limits, and a support-ability/equipment list. The [GameFAQs ability reference](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/abilities) provides the linked ability table.
+- The interactive Reference tracker currently records 63 support-ability names across 252 character-specific learning entries, each with its equipment/AP data. The achievement screen now links there while preserving the open item-source and release checks.
+
 ## GameFAQs Asura's Rod inventory crosswalk (2026-11-05)
 
 - [GameFAQs Items](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/items) distinguishes its equipment `#` end-inventory column from the separate Buy/Synth acquisition column, and notes that the final field is the sell value. Its Asura's Rod row reports `# 2`, Buy/Synth `2`, and a 1,590-Gil sell value.

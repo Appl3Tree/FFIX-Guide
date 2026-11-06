@@ -53,7 +53,7 @@ export const sources = [
     publisher: "Steam Community",
     url: "https://steamcommunity.com/sharedfiles/filedetails/?id=666352580",
     accessed: "2026-11-05",
-    notes: "Player-authored achievement guide lists Wolf Insanity's Fenrir criterion and identifies Sapphire as the item that teaches Fenrir. It is supplementary route guidance, not evidence of current-release behavior.",
+    notes: "Player-authored achievement guide lists Wolf Insanity's Fenrir criterion and identifies Sapphire as the item that teaches Fenrir. Its A Pillar of Support section describes the equipment/ability menu and Magic Stone system and provides a support-ability/equipment list. It is supplementary route guidance, not evidence of current-release behavior.",
   },
   {
     id: "ios-game-center-achievements",
