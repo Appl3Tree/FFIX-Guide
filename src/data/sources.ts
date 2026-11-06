@@ -3053,7 +3053,7 @@ export const sources = [
     publisher: "Gamer Guides",
     url: "https://www.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-2/gargan-roo",
     accessed: "2026-10-28",
-    notes: "Independent route and boss cross-check. It suggests party Lv. 12–13 as an optional stopping point in Gargan Roo and describes Marcus's level as influencing a later character's stats; both are kept separate from required completion advice. The page lists iOS, PC, PS1, PS4, Switch, and Xbox One but does not specify the stat-transfer behavior by release or build, so that claim remains unverified here.",
+    notes: "Independent route and boss cross-check. It says the current Gargan Roo party is behind Zidane and the others and recommends Lv. 12–13 as an optional stopping point; the page does not specify an average-versus-each-member basis. It identifies the two-Crawler encounter as the best EXP fight. The walkthrough party at this checkpoint is Dagger, Steiner, and Marcus. It also describes Marcus's level as influencing a later character's stats; that stat-transfer behavior is not specified by release or build and remains unverified here.",
   },
   {
     id: "gamefaqs-madain-sari-71891",

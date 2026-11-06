@@ -940,12 +940,13 @@ test("Ralvurahva preparation scopes the party benchmark and Marcus grind to thei
   const levelingStep = section?.steps.find((entry) => entry.id === "journey-cleyra-gargan-roo-optional-leveling");
   const rideStepIndex = section?.steps.findIndex((entry) => entry.id === "journey-cleyra-route-the-gargant") ?? -1;
   const levelingStepIndex = section?.steps.findIndex((entry) => entry.id === "journey-cleyra-gargan-roo-optional-leveling") ?? -1;
+  const checkpointGuidance = section?.preparationGuidance;
 
   assert.ok(enemy);
   assert.ok(guidance);
   assert.equal(guidance.suggestedLevelRange, undefined);
   assert.match(guidance.levelRationale, /Level 13 is the enemy stat/);
-  assert.match(guidance.levelRationale, /party Lv\. 12–13 as an optional/);
+  assert.match(guidance.levelRationale, /Lv\. 12–13 advice is a single-source optional stopping point for the earlier Gargan Roo segment/);
   assert.match(guidance.difficultyAssessment ?? "", /characterizes the fight as simple/);
   assert.match(guidance.difficultyAssessment ?? "", /subjective, single-source/);
   assert.match(guidance.optionalGrinding, /GameFAQs says Marcus's stat gains transfer/);
@@ -958,11 +959,17 @@ test("Ralvurahva preparation scopes the party benchmark and Marcus grind to thei
   assert.ok(guidance.sourceIds.every((id) => enemy.sourceIds.includes(id)));
   assert.match(gamefaqs?.notes ?? "", /Marcus's stat growth transfers/);
   assert.match(gamerGuides?.notes ?? "", /Lv\. 12–13/);
-  assert.match(gamerGuides?.notes ?? "", /does not specify the stat-transfer behavior by release or build/);
+  assert.match(gamerGuides?.notes ?? "", /stat-transfer behavior is not specified by release or build/);
   assert.ok(section?.sourceIds.includes("gamefaqs-treno-71891"));
   assert.ok(section?.sourceIds.includes("gamerguides-gargan-roo"));
+  assert.ok(section?.sourceIds.includes("gamefaqs-perfect-game-41181"));
   assert.ok(levelingStepIndex >= 0 && rideStepIndex > levelingStepIndex);
-  assert.match(levelingStep?.text ?? "", /party Lv\. 12–13 as a stopping point/);
+  assert.deepEqual(checkpointGuidance?.suggestedLevelRange, { min: 12, max: 13 });
+  assert.equal(checkpointGuidance?.suggestedLevelSubject, "Dagger, Steiner, and Marcus at this checkpoint (basis unspecified)");
+  assert.match(checkpointGuidance?.levelRationale ?? "", /does not say whether the number is an average or a target for each member/);
+  assert.match(checkpointGuidance?.optionalGrinding ?? "", /two-Crawler formation.*best experience encounter/);
+  assert.ok(checkpointGuidance?.sourceIds.every((id) => section?.sourceIds.includes(id) && sources.some((source) => source.id === id)));
+  assert.match(levelingStep?.text ?? "", /two-Crawler formation.*level range above/);
   assert.match(levelingStep?.detail ?? "", /not gameplay-tested here or confirmed across releases/);
   assert.match(levelingStep?.detail ?? "", /Excalibur II\/low-EXP route/);
 });

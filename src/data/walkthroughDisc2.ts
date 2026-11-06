@@ -1,5 +1,5 @@
 import type { WalkthroughChapter } from "./guide";
-import { antlionPreparationGuidance, battleIifaTreePreparationGuidance, ralvuimagoPreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance } from "./preparationGuidance.ts";
+import { antlionPreparationGuidance, battleIifaTreePreparationGuidance, garganRooLevelingPreparationGuidance, ralvuimagoPreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance } from "./preparationGuidance.ts";
 import { ragtimeMouseQuestions, type RagtimeMouseQuestion } from "./ragtimeMouse.ts";
 
 const ragtimeQuestionSteps = (chapterPrefix: string, questions: RagtimeMouseQuestion[]) => questions.map((question) => ({
@@ -248,7 +248,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "gargan-roo-mognet-and-chests",
         title: "Gargan Roo — Mochos, chests, and party preparation",
         summary: "Make the Mognet handoff, search both branches, then choose whether optional leveling fits before the outbound ride.",
-        sourceIds: ["gamefaqs-treno-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "jegged-forks", "elitegrindlab-gargan-roo", "rpgclassics-gargan-roo", "gamerguides-gargan-roo"],
+        preparationGuidance: garganRooLevelingPreparationGuidance,
+        sourceIds: ["gamefaqs-treno-71891", "gamefaqs-perfect-game-41181", "gamefaqs-items-71891", "gamefaqs-shops-71891", "jegged-forks", "elitegrindlab-gargan-roo", "rpgclassics-gargan-roo", "gamerguides-gargan-roo"],
         steps: [
           {
             id: "journey-cleyra-mochos-letter",
@@ -267,7 +268,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "journey-cleyra-gargan-roo-optional-leveling",
             kind: "optional",
-            text: "If extra leveling fits your route, Gargan Roo is an optional grind stop; Gamer Guides suggests party Lv. 12–13 as a stopping point. A separate advanced detour has Marcus gain levels for reported later stat growth.",
+            text: "If you want optional EXP, Gamer Guides identifies the two-Crawler formation as the area's best experience encounter; stop near the level range above or skip the grind. A separate advanced detour has Marcus gain levels for reported later stat growth.",
             detail: "The boss's Level 13 is an enemy stat, not a party target. GameFAQs says Marcus's stat gains transfer to a character who has not joined while his level does not, and recommends KO'ing Dagger and Steiner to focus EXP on him; Gamer Guides also reports Marcus's level affects a later character's stats. These claims are not gameplay-tested here or confirmed across releases, and the detour costs time. Skip it for standard completion or preserve the chosen Excalibur II/low-EXP route's own timer and EXP plan.",
           },
           {

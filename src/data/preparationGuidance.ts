@@ -9,6 +9,16 @@ export const ralvuimagoPreparationGuidance: ChapterPreparationGuidance = {
   sourceIds: ["gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "elitegrindlab-gargan-roo", "cavesofnarshe-enemies", "rpgclassics-bestiary-n-s", "gamefaqs-boss-guide-31490", "kamigame-ralvuimago", "gamefaqs-treno-71891"],
 };
 
+export const garganRooLevelingPreparationGuidance: ChapterPreparationGuidance = {
+  suggestedLevelRange: { min: 12, max: 13 },
+  suggestedLevelSubject: "Dagger, Steiner, and Marcus at this checkpoint (basis unspecified)",
+  levelRationale: "Gamer Guides says the current Gargan Roo party may be behind Zidane and the others and calls Lv. 12–13 a good stopping point. This is single-source optional advice for Dagger, Steiner, and Marcus at this checkpoint; the page does not say whether the number is an average or a target for each member. It is not a Ralvurahva requirement or a universal chapter threshold, and the guide does not identify behavior by game build.",
+  optionalGrinding: "No extra battles are required. If you want the optional EXP, Gamer Guides identifies the two-Crawler formation as the area's best experience encounter; stop near the suggested range or skip the grind. Do not add these battles to an Excalibur II or low-EXP route without checking that route's own budget.",
+  setupAdvice: "Use Mochos to save and restore the party before grinding. This checkpoint's active group is Dagger, Steiner, and Marcus; equip Antibody on Dagger and Steiner if available before the one-time Ralvurahva encounter. Keep the optional Marcus stat-growth detour separate: GameFAQs reports that later stat gains transfer but Marcus's level does not, a claim not tested here or confirmed across releases.",
+  confidence: "partial",
+  sourceIds: ["gamerguides-gargan-roo", "gamefaqs-treno-71891", "gamefaqs-perfect-game-41181"],
+};
+
 export const blackWaltz2PreparationGuidance: ChapterPreparationGuidance = {
   suggestedLevelRange: { min: 5, max: 6 },
   levelRationale: "Kamigame suggests party Lv. 5–6 or higher as an HP buffer for Black Waltz 2's party-wide Fira. This is one Japanese source with no identified build or platform; reviewed original PlayStation route guides list the boss at Lv. 6 but do not set a standard party-level target. The range is optional guidance, not a minimum or cap.",

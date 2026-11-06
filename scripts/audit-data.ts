@@ -7789,12 +7789,13 @@ if (!garganRooBossEncounter || garganRooBossEncounter.kind !== "boss" ||
 }
 const ralvurahvaPreparation = ralvurahvaRecord?.preparationGuidance;
 const garganRooPreparationSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.journey-to-cleyra")?.sections.find((section) => section.id === "gargan-roo-mognet-and-chests");
+const garganRooLevelCheckpointGuidance = garganRooPreparationSection?.preparationGuidance;
 const garganRooLevelingStep = garganRooPreparationSection?.steps.find((step) => step.id === "journey-cleyra-gargan-roo-optional-leveling");
 const garganRooRideStepIndex = garganRooPreparationSection?.steps.findIndex((step) => step.id === "journey-cleyra-route-the-gargant") ?? -1;
 const garganRooLevelingStepIndex = garganRooPreparationSection?.steps.findIndex((step) => step.id === "journey-cleyra-gargan-roo-optional-leveling") ?? -1;
 if (!ralvurahvaPreparation || ralvurahvaPreparation.suggestedLevelRange !== undefined ||
   !ralvurahvaPreparation.levelRationale.includes("Level 13 is the enemy stat") ||
-  !ralvurahvaPreparation.levelRationale.includes("Lv. 12–13 as an optional stopping point") ||
+  !ralvurahvaPreparation.levelRationale.includes("Lv. 12–13 advice is a single-source optional stopping point for the earlier Gargan Roo segment") ||
   !ralvurahvaPreparation.difficultyAssessment?.includes("characterizes the fight as simple") ||
   !ralvurahvaPreparation.difficultyAssessment.includes("subjective, single-source") ||
   !ralvurahvaPreparation.optionalGrinding.includes("GameFAQs says Marcus's stat gains transfer") ||
@@ -7805,12 +7806,21 @@ if (!ralvurahvaPreparation || ralvurahvaPreparation.suggestedLevelRange !== unde
   !ralvurahvaPreparation.setupAdvice.includes("Marcus remains vulnerable to Poison") ||
   !["gamefaqs-treno-71891", "gamerguides-gargan-roo"].every((sourceId) => ralvurahvaPreparation.sourceIds.includes(sourceId) && ralvurahvaRecord?.sourceIds.includes(sourceId)) ||
   !garganRooPreparationSection?.sourceIds.includes("gamefaqs-treno-71891") ||
+  !garganRooPreparationSection.sourceIds.includes("gamefaqs-perfect-game-41181") ||
   !garganRooPreparationSection.sourceIds.includes("gamerguides-gargan-roo") ||
+  !garganRooLevelCheckpointGuidance || !garganRooLevelCheckpointGuidance.suggestedLevelRange ||
+  garganRooLevelCheckpointGuidance.suggestedLevelRange.min !== 12 ||
+  garganRooLevelCheckpointGuidance.suggestedLevelRange.max !== 13 ||
+  garganRooLevelCheckpointGuidance.suggestedLevelSubject !== "Dagger, Steiner, and Marcus at this checkpoint (basis unspecified)" ||
+  !garganRooLevelCheckpointGuidance.levelRationale.includes("single-source optional advice") ||
+  !garganRooLevelCheckpointGuidance.levelRationale.includes("average or a target for each member") ||
+  !garganRooLevelCheckpointGuidance.optionalGrinding.includes("two-Crawler formation") ||
+  !garganRooLevelCheckpointGuidance.sourceIds.every((sourceId) => garganRooPreparationSection.sourceIds.includes(sourceId) && sourceIds.has(sourceId)) ||
   !garganRooLevelingStep || garganRooRideStepIndex <= garganRooLevelingStepIndex ||
-  !garganRooLevelingStep.text.includes("party Lv. 12–13 as a stopping point") ||
+  !garganRooLevelingStep.text.includes("two-Crawler formation") || !garganRooLevelingStep.text.includes("level range above") ||
   !garganRooLevelingStep.detail?.includes("not gameplay-tested here or confirmed across releases") ||
   !garganRooLevelingStep.detail.includes("Excalibur II/low-EXP route")) {
-  errors.push("Ralvurahva preparation must separate the Level 13 enemy stat from optional Lv. 12–13 party advice, keep Marcus stat-growth claims source-scoped, and place the optional detour before the one-way ride.");
+  errors.push("Gargan Roo must show its optional Lv. 12–13 chapter checkpoint for the current party, keep its basis and sources explicit, separate that range from Ralvurahva's Level 13 enemy stat, and place the optional detour before the one-way ride.");
 }
 const boneWristDaguerreoPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.aerial-exploration.bone-wrist-daguerreo-shop");
 const boneWristAlexandriaPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.the-home-front.bone-wrist-alexandria-shop");
