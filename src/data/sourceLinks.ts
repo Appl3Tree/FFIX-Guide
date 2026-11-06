@@ -1424,6 +1424,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://game8.jp/ff9/325678"
   },
   {
+    "id": "ff9matome-limited-items",
+    "title": "Limited-time item list — FF9まとめ @ Wiki",
+    "url": "https://w.atwiki.jp/ff9matome/pages/17.html"
+  },
+  {
     "id": "opatil-gizamaluke-map",
     "title": "Gizamaluke's Grotto location map",
     "url": "https://ff9.opatil.com/eng/map/m21.html"

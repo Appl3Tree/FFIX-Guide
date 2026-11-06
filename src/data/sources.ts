@@ -2272,6 +2272,14 @@ export const sources = [
     notes: "Direct Japanese route, updated 2025-11-20, names the location South Gate (Summit Station), places it in the Disc II route, and lists a 20-product purchase table including Silver Gloves (720 Gil) and Iron Helm (450 Gil). Its complete product/price set matches Caves of Narshe's generic Disc III South Gate table and the Summit Station tables in StrategyWiki and DrSlice, strengthening the table-attribution inference. It does not test Disc III access, establish a separate later counter, verify live stock, or identify a game build.",
   },
   {
+    id: "ff9matome-limited-items",
+    title: "Limited-time item list — FF9まとめ @ Wiki",
+    publisher: "FF9まとめ @ Wiki",
+    url: "https://w.atwiki.jp/ff9matome/pages/17.html",
+    accessed: "2026-11-06",
+    notes: "The Japanese limited-item list places アイアンヘルム (Iron Helm) and エスカッション (Escutcheon, mapped to Silver Gloves by the linked translation references) at South Gate: Summit Station in its Disc II section; neither appears in its selective Disc III limited-item list. This corroborates Summit as the safe Disc II checkpoint, but the page is a missable-item list rather than a complete shop inventory, so its Disc III omission does not disprove a separate later seller. It does not verify a live menu, platform, or game build.",
+  },
+  {
     id: "opatil-gizamaluke-map",
     title: "Gizamaluke's Grotto location map",
     publisher: "OpaTil FFIX Strategy Guide",

@@ -16222,6 +16222,41 @@ if (
 ) {
   errors.push("Game8's direct Japanese Summit Station table must link to the Disc II checkpoint and all 20 shop item/path records while supporting only table attribution, not confirmed Disc III access.");
 }
+const ff9MatomeLimitedItemsSource = sources.find((source) => source.id === "ff9matome-limited-items");
+const summitSilverGlovesInventoryTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-2.journey-to-treno.silver-gloves");
+const summitIronHelmInventoryTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-2.journey-to-treno.iron-helm");
+if (
+  !ff9MatomeLimitedItemsSource?.url.includes("w.atwiki.jp/ff9matome/pages/17.html") ||
+  !ff9MatomeLimitedItemsSource.notes.includes("places アイアンヘルム (Iron Helm) and エスカッション") ||
+  !ff9MatomeLimitedItemsSource.notes.includes("in its Disc II section") ||
+  !ff9MatomeLimitedItemsSource.notes.includes("does not disprove a separate later seller") ||
+  !summitEquipmentWarning?.sourceIds.includes("ff9matome-limited-items") ||
+  !summitEquipmentWarning.consequence.includes("FF9まとめ @ Wiki independently lists Iron Helm and エスカッション") ||
+  !summitEquipmentObjective?.sourceIds.includes("ff9matome-limited-items") ||
+  !southGateCandidateObjective?.sourceIds.includes("ff9matome-limited-items") ||
+  !summitEquipmentCutoff?.sourceIds.includes("ff9matome-limited-items") ||
+  !summitEquipmentCutoff.trigger.includes("FF9まとめ @ Wiki also lists both target items under Disc II Summit Station") ||
+  !summitStationWalkthroughSection?.sourceIds.includes("ff9matome-limited-items") ||
+  !summitStationWalkthroughStep?.detail.includes("FF9まとめ @ Wiki also places Iron Helm and エスカッション") ||
+  !southGateCandidateWalkthrough?.section.sourceIds.includes("ff9matome-limited-items") ||
+  !southGateCandidateWalkthrough.step.detail.includes("FF9まとめ @ Wiki likewise lists Iron Helm and エスカッション") ||
+  !summitSilverGlovesPath?.sourceIds.includes("ff9matome-limited-items") ||
+  !summitSilverGlovesPath.conditions?.includes("FF9まとめ @ Wiki also lists エスカッション") ||
+  !summitIronHelmPath?.sourceIds.includes("ff9matome-limited-items") ||
+  !summitIronHelmPath.conditions?.includes("FF9まとめ @ Wiki also lists Iron Helm") ||
+  !southGateSilverGlovesCandidate?.sourceIds.includes("ff9matome-limited-items") ||
+  !southGateSilverGlovesCandidate.conditions.includes("FF9まとめ @ Wiki's selective Japanese limited-item list") ||
+  !southGateIronHelmCandidate?.sourceIds.includes("ff9matome-limited-items") ||
+  !southGateIronHelmCandidate.conditions.includes("FF9まとめ @ Wiki's selective Japanese limited-item list") ||
+  !summitSilverGlovesInventoryTarget?.sourceIds.includes("ff9matome-limited-items") ||
+  !summitSilverGlovesInventoryTarget.interpretation.includes("FF9まとめ @ Wiki also places エスカッション") ||
+  !summitIronHelmInventoryTarget?.sourceIds.includes("ff9matome-limited-items") ||
+  !summitIronHelmInventoryTarget.interpretation.includes("FF9まとめ @ Wiki also lists Iron Helm") ||
+  ["game-item.silver-gloves", "game-item.iron-helm"].some((itemId) =>
+    !gameItems.find((item) => item.id === itemId)?.sourceIds.includes("ff9matome-limited-items"))
+) {
+  errors.push("FF9まとめ's Japanese Disc II limited-item listing must be source-linked to the Summit targets and both Disc III candidate paths while preserving that its selective omission does not resolve later stock.");
+}
 const daliRubberHelmDisc1Path = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.village-of-dali.rubber-helm-shop");
 const daliRubberHelmDisc2Path = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.journey-to-treno.rubber-helm-dali-return-shop");
 const daliRubberHelmDisc2Objective = objectivesById.get("disc-2.journey-to-treno.dali-rubber-helm-stock");
