@@ -15,6 +15,46 @@ export type ExcaliburStatPathBudget = {
   sourceIds: string[];
 };
 
+export type ExcaliburTimerEvidence = {
+  id: string;
+  label: string;
+  detail: string;
+  sourceIds: string[];
+};
+
+export const excalibur2TimerEvidence: ExcaliburTimerEvidence[] = [
+  {
+    id: "ps1-pause",
+    label: "Original PlayStation pause",
+    detail: "The PS1 Excalibur II FAQ says pausing stops the game timer and recommends pausing to plan, especially in battle. This is published route guidance, not a check performed in this project.",
+    sourceIds: ["gamefaqs-perfect-game-41181", "gamefaqs-speedrun-timer-79143"],
+  },
+  {
+    id: "ps2-specific-shortcuts",
+    label: "PS2-only route shortcuts",
+    detail: "The FAQ's disc-tray/FMVs delay trick and Fast Disc Speed setting are explicitly described for PS2 hardware. Do not apply those instructions to another platform.",
+    sourceIds: ["gamefaqs-perfect-game-41181"],
+  },
+  {
+    id: "pal-timing",
+    label: "PAL timing",
+    detail: "The FAQ says PAL gameplay runs more slowly at 50 Hz while the timer advances at the same rate. Its successful PAL example used tool-assisted save states, so this project has no verified standard-hardware PAL split schedule.",
+    sourceIds: ["gamefaqs-perfect-game-41181"],
+  },
+  {
+    id: "retail-high-speed",
+    label: "Retail remaster high-speed mode",
+    detail: "The official PC manual describes High Speed Mode as speeding up certain parts of the game, and official listings advertise high-speed boosters. The publisher sources reviewed here do not say how the Excalibur II save clock behaves while that mode is active; keep the PS1 targets unverified on remasters.",
+    sourceIds: ["steam-pc-manual", "nintendo-switch-store", "squareenix-ps4-faq"],
+  },
+  {
+    id: "memoria-mod",
+    label: "Memoria mod settings (separate from retail)",
+    detail: "A PC/Steam Deck modding guide documents Speed Mode with its timers left at normal speed, plus separate settings that scale minigame timers or remove Excalibur II's time limit. Those are mod-specific options, not evidence about the retail booster.",
+    sourceIds: ["steamcommunity-memoria-modding-3068861646"],
+  },
+];
+
 const clock = (hours: number, minutes: number, seconds = 0) => hours * 3600 + minutes * 60 + seconds;
 
 // Source-reported original PlayStation NTSC targets for baseline paths A, B, and Level 1.

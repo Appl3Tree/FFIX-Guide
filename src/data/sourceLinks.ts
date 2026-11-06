@@ -14,6 +14,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/41181"
   },
   {
+    "id": "gamefaqs-speedrun-timer-79143",
+    "title": "Using a Speed Run as a Guide for this Guide",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/79143/using-a-speed-run-as-a-guide-for-this-guide"
+  },
+  {
     "id": "gamefaqs-memoria-79143",
     "title": "Memoria — Final Stretch",
     "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/79143/memoria-final-stretch"
@@ -147,6 +152,11 @@ export const sourceLinks: SourceLink[] = [
     "id": "steam-pc-manual",
     "title": "FINAL FANTASY IX for PC Manual",
     "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/377840/manuals/Manual_EN.pdf"
+  },
+  {
+    "id": "steamcommunity-memoria-modding-3068861646",
+    "title": "Final Fantasy IX Modding Guide for PC and Steam Deck",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3068861646"
   },
   {
     "id": "squareenix-ps4-faq",

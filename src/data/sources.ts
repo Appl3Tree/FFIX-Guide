@@ -16,6 +16,14 @@ export const sources = [
     notes: "Original PlayStation NTSC route; gives a perfect-save itinerary with a target Excalibur II pickup time of 11:13:07. Its target schedule is for baseline stat paths A, B, and Level 1, with 46:53 source-reported buffer before the 12-hour cutoff. Its FAQ budget table gives Path C a 14:45 additional detour and 32:08 remaining buffer, and Combined 39:45 and 7:08; it does not give alternate per-checkpoint offsets. The FAQ says a PAL run is theoretically possible but estimates around a 10-hour equivalent because 50Hz gameplay is slower while the timer advances at the same rate; its successful PAL example used tool-assisted save states. This does not verify a real-hardware PAL route or modern-release timer behavior. Its Disc II Iifa Tree segment specifies one Dracozombie battle before the platform, running from other random encounters, and a route-specific party/EXP plan through Soulcage. Its Disc III D3-05 checkpoint reaches the correct sinkhole at 08:16:48 with zero encounters; the next D3-06 segment assigns Steiner, Eiko, and Amarant to Zidane's Oeilvert party and gives a route-specific setup. Its unique-item table sets Genji Armor and Genji Gloves at a maximum of two each, naming Maliris plus Chocograph #21 for the Armor and Lich plus Foaming Water at the Forgotten Continent's south tip for the Gloves. It also gives Genji Helmet a maximum of two from Kraken and Mountain Crack #3. The Armor and Gloves maximums conflict with GameFAQs Items' end-inventory #3 figures but agree with each item's limited-quantity total of 2; the Helmet maximum agrees with Items' #2 / Buy 2 figures. Its Disc I Alexandria section says Mosh can miss Kupo's 50-jump letter and that the Disc IV Mognet Central dialogue cannot display received letters; it does not settle Disc III reread availability. Path C and Combined require separate cumulative detours; PAL and modern-release timer behavior still require separate verification.",
   },
   {
+    id: "gamefaqs-speedrun-timer-79143",
+    title: "Using a Speed Run as a Guide for this Guide",
+    publisher: "GameFAQs",
+    url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/79143/using-a-speed-run-as-a-guide-for-this-guide",
+    accessed: "2026-11-06",
+    notes: "This GameFAQs route distinguishes real-time attack splits from the in-game save clock: loading, pausing, disc changes, and story time can make them differ. It says the in-game clock starts at New Game and that there are opportunities to pause it. Its later FFIX remaster timing remarks are not a platform-by-platform test of the Excalibur II save clock or retail high-speed booster behavior.",
+  },
+  {
     id: "gamefaqs-memoria-79143",
     title: "Memoria — Final Stretch",
     publisher: "GameFAQs",
@@ -230,6 +238,14 @@ export const sources = [
     url: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/377840/manuals/Manual_EN.pdf",
     accessed: "2026-11-04",
     notes: "The ATE section says the icon appears at the lower left, pressing SELECT opens the event, and gray text indicates automatic playback; this is general PC-manual guidance, not event-specific trigger or modern-release prompt/color verification. The manual also lists PC booster functions, says some booster effects cannot be undone after enabling them, and has eight beneficial statuses and 19 detrimental statuses, including KO and Death Sentence but omitting Critical HP. GameFAQs includes Critical HP, so its achievement-flag inclusion remains uncertain.",
+  },
+  {
+    id: "steamcommunity-memoria-modding-3068861646",
+    title: "Final Fantasy IX Modding Guide for PC and Steam Deck",
+    publisher: "Steam Community",
+    url: "https://steamcommunity.com/sharedfiles/filedetails/?id=3068861646",
+    accessed: "2026-11-06",
+    notes: "A community guide for a Memoria-modded PC/Steam Deck setup. It describes Memoria Speed Mode as running game effects at 3x while timers stay at 1x, and separately documents SpeedTimer=1 for matching Hot & Cold timers to Speed Mode and ExcaliburIINoTimeLimit=1 for removing the 12-hour pickup limit. These settings are mod-specific and do not establish behavior of the retail remaster boosters on Steam or other platforms.",
   },
   {
     id: "squareenix-ps4-faq",
