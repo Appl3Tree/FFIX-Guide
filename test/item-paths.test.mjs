@@ -115,6 +115,9 @@ test("first-visit Dragon's Gate supplies map to separate source-scoped routes", 
   assert.equal(source?.url, "https://questcompendium.com/guides/final-fantasy-ix/lindblum/");
   assert.match(source?.notes ?? "", /Direct retrieval of both pages returned cache misses/);
   assert.match(source?.notes ?? "", /Hi-Potion row conflicts/);
+  assert.match(source?.notes ?? "", /StrategyWiki's indexed After the Hunt table, and FFUniverse's Disc II Dragon's Gate table/);
+  assert.match(sources.find((entry) => entry.id === "strategywiki-lindblum")?.notes ?? "", /omits both Hi-Potion and Remedy/);
+  assert.match(sources.find((entry) => entry.id === "ffuniverse-ff9-guide")?.notes ?? "", /Dragon's Gate Merchant also omits Hi-Potion/);
   assert.match(source?.notes ?? "", /Game8 and Jinsoku independently list Hi-Potion at 200 Gil as a general item price/);
   assert.equal(game8PriceSource?.url, "https://game8.jp/ff9/321288");
   assert.match(game8PriceSource?.notes ?? "", /200-Gil price/);
@@ -123,6 +126,8 @@ test("first-visit Dragon's Gate supplies map to separate source-scoped routes", 
   assert.equal(objective?.category, "collection");
   assert.ok(objective?.sourceIds.includes("gamefaqs-shops-71891"));
   assert.ok(objective?.sourceIds.includes("questcompendium-lindblum"));
+  assert.ok(objective?.sourceIds.includes("strategywiki-lindblum"));
+  assert.ok(objective?.sourceIds.includes("ffuniverse-ff9-guide"));
   assert.equal(paths.length, 7);
   for (const [index, [slug, price]] of products.entries()) {
     const path = paths[index];
@@ -142,14 +147,20 @@ test("first-visit Dragon's Gate supplies map to separate source-scoped routes", 
   assert.equal(hiPotion?.availability, "window-unverified");
   assert.match(hiPotion?.conditions ?? "", /source-disputed, price-unverified, window-unverified candidate, not a confirmed purchase route/);
   assert.match(hiPotion?.conditions ?? "", /general item price, but neither establishes the Dragon's Gate purchase or its Disc I price/);
+  assert.match(hiPotion?.conditions ?? "", /StrategyWiki's indexed After the Hunt table, and FFUniverse's Disc II Dragon's Gate table omit Hi-Potion/);
   assert.ok(hiPotion?.sourceIds.includes("questcompendium-lindblum"));
   assert.ok(hiPotion?.sourceIds.includes("gamefaqs-shops-71891"));
+  assert.ok(hiPotion?.sourceIds.includes("strategywiki-lindblum"));
+  assert.ok(hiPotion?.sourceIds.includes("ffuniverse-ff9-guide"));
   assert.ok(hiPotion?.sourceIds.includes("game8-hi-potion"));
   assert.ok(hiPotion?.sourceIds.includes("jinsoku-consumables"));
   assert.ok(hiPotionItem?.sourceIds.includes("game8-hi-potion"));
   assert.ok(hiPotionItem?.sourceIds.includes("jinsoku-consumables"));
+  assert.ok(hiPotionItem?.sourceIds.includes("strategywiki-lindblum"));
+  assert.ok(hiPotionItem?.sourceIds.includes("ffuniverse-ff9-guide"));
   assert.ok(step?.objectiveIds?.includes("disc-1.lindblum.dragon-gate-shop-stock"));
-  assert.ok(step?.detail?.includes("first and Disc II tables and icksmehl's Disc I table omit it"));
+  assert.ok(step?.detail?.includes("StrategyWiki's indexed After the Hunt table, and FFUniverse's Disc II Dragon's Gate merchant table omit it"));
+  assert.ok(step?.detail?.includes("not proof of no sale or that the Disc I window is closed"));
   assert.ok(step?.detail?.includes("general 200-Gil Hi-Potion price, but do not confirm this Dragon's Gate seller"));
   assert.ok(step?.detail?.includes("check the displayed menu"));
 });

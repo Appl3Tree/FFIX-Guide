@@ -14796,6 +14796,7 @@ const dragonGateHiPotionCandidate = itemAcquisitionPaths.find((path) => path.id 
 const dragonGateDisc1StockSource = sources.find((source) => source.id === "questcompendium-lindblum");
 const game8HiPotionSource = sources.find((source) => source.id === "game8-hi-potion");
 const jinsokuConsumablesSource = sources.find((source) => source.id === "jinsoku-consumables");
+const ffUniverseGuideSource = sources.find((source) => source.id === "ffuniverse-ff9-guide");
 const icksmehlDisc1ShopSource = sources.find((source) => source.id === "icksmehl-shops-disc-1");
 const dragonGateDisc1StockStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-1.lindblum")
   ?.sections.flatMap((section) => section.steps).find((step) => step.id === "lindblum-base-level-pickups");
@@ -14803,6 +14804,8 @@ if (
   !dragonGateDisc1StockObjective ||
   dragonGateDisc1StockObjective.category !== "collection" ||
   !dragonGateDisc1StockObjective.chapterIds?.includes("disc-1.lindblum") ||
+  !dragonGateDisc1StockObjective.sourceIds.includes("strategywiki-lindblum") ||
+  !dragonGateDisc1StockObjective.sourceIds.includes("ffuniverse-ff9-guide") ||
   !["gamefaqs-lindblum-71891", "gamefaqs-shops-71891", "icksmehl-shops-disc-1", "questcompendium-lindblum"].every((sourceId) => dragonGateDisc1StockObjective.sourceIds.includes(sourceId)) ||
   dragonGateDisc1StockPaths.some((path, index) => !path ||
     path.itemId !== dragonGateDisc1StockSpecs[index][1] ||
@@ -14826,14 +14829,19 @@ if (
   !dragonGateHiPotionCandidate.conditions.includes("source-disputed, price-unverified, window-unverified candidate") ||
   !dragonGateHiPotionCandidate.conditions.includes("general item price") ||
   !dragonGateHiPotionCandidate.conditions.includes("neither establishes the Dragon's Gate purchase or its Disc I price") ||
+  !dragonGateHiPotionCandidate.conditions.includes("StrategyWiki's indexed After the Hunt table, and FFUniverse's Disc II Dragon's Gate table omit Hi-Potion") ||
   !dragonGateHiPotionCandidate.sourceIds.includes("questcompendium-lindblum") ||
   !dragonGateHiPotionCandidate.sourceIds.includes("gamefaqs-shops-71891") ||
   !dragonGateHiPotionCandidate.sourceIds.includes("icksmehl-shops-disc-1") ||
+  !dragonGateHiPotionCandidate.sourceIds.includes("strategywiki-lindblum") ||
+  !dragonGateHiPotionCandidate.sourceIds.includes("ffuniverse-ff9-guide") ||
   !dragonGateHiPotionCandidate.sourceIds.includes("game8-hi-potion") ||
   !dragonGateHiPotionCandidate.sourceIds.includes("jinsoku-consumables") ||
   !gameItems.find((item) => item.id === "game-item.hi-potion")?.sourceIds.includes("icksmehl-shops-disc-1") ||
   !gameItems.find((item) => item.id === "game-item.hi-potion")?.sourceIds.includes("game8-hi-potion") ||
   !gameItems.find((item) => item.id === "game-item.hi-potion")?.sourceIds.includes("jinsoku-consumables") ||
+  !gameItems.find((item) => item.id === "game-item.hi-potion")?.sourceIds.includes("strategywiki-lindblum") ||
+  !gameItems.find((item) => item.id === "game-item.hi-potion")?.sourceIds.includes("ffuniverse-ff9-guide") ||
   !game8HiPotionSource?.notes.includes("200-Gil price") ||
   !game8HiPotionSource.notes.includes("does not identify the first-visit Dragon's Gate Merchant") ||
   !jinsokuConsumablesSource?.notes.includes("prices Hi-Potion at 200 Gil") ||
@@ -14845,15 +14853,19 @@ if (
   !icksmehlDisc1ShopSource.notes.includes("exact last-access timing") ||
   !dragonGateDisc1StockSource?.notes.includes("Direct retrieval of both pages returned cache misses") ||
   !dragonGateDisc1StockSource.notes.includes("Hi-Potion row conflicts") ||
+  !dragonGateDisc1StockSource.notes.includes("StrategyWiki's indexed After the Hunt table, and FFUniverse's Disc II Dragon's Gate table") ||
+  !strategyWikiLindblumSource?.notes.includes("omits both Hi-Potion and Remedy") ||
+  !ffUniverseGuideSource?.notes.includes("Dragon's Gate Merchant also omits Hi-Potion") ||
   !dragonGateDisc1StockStep?.objectiveIds?.includes("disc-1.lindblum.dragon-gate-shop-stock") ||
   !dragonGateDisc1StockStep.detail?.includes("icksmehl's explicitly Disc I shop table") ||
   !dragonGateDisc1StockStep.detail.includes("exact last-access timing") ||
-  !dragonGateDisc1StockStep.detail.includes("icksmehl's Disc I table omit it; that is table-scoped counterevidence, not proof of no sale") ||
+  !dragonGateDisc1StockStep.detail.includes("StrategyWiki's indexed After the Hunt table, and FFUniverse's Disc II Dragon's Gate merchant table omit it") ||
+  !dragonGateDisc1StockStep.detail.includes("not proof of no sale or that the Disc I window is closed") ||
   !dragonGateDisc1StockStep.detail.includes("general 200-Gil Hi-Potion price, but do not confirm this Dragon's Gate seller") ||
   !dragonGateDisc1StockStep.detail?.includes("The separately headed GameFAQs Disc II table documents a later Dragon's Gate inventory") ||
   !dragonGateDisc1StockStep.detail.includes("check the displayed menu")
 ) {
-  errors.push("The first-visit Dragon's Gate routes must retain seven priced GameFAQs/icksmehl Disc I listings and keep the Hi-Potion seller route price-unverified while linking independent general 200-Gil item-price sources and the two published-table omissions.");
+  errors.push("The first-visit Dragon's Gate routes must retain seven priced GameFAQs/icksmehl Disc I listings and keep the Hi-Potion seller route price-unverified while linking independent general 200-Gil item-price sources and scoped table counterevidence.");
 }
 const returnLindblumShopObjective = objectivesById.get("disc-2.return-to-lindblum.optional-shop-stock");
 const returnLindblumShopSpecs: [string, string, number, string][] = [
