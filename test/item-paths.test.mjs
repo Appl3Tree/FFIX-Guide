@@ -2861,6 +2861,7 @@ test("Disc II Treno equipment targets preserve later recovery and optional stock
   const trenoChapter = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.treno");
   const cleyraChapter = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.cleyra");
   const lindblumChapter = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.return-to-lindblum");
+  const trenoShopStep = trenoChapter?.sections.flatMap((section) => section.steps).find((step) => step.id === "treno-mogrich-letter");
   const trenoExitStep = trenoChapter?.sections.flatMap((section) => section.steps).find((step) => step.id === "treno-mythril-dagger-supersoft");
   const cleyraShopStep = cleyraChapter?.sections.flatMap((section) => section.steps).find((step) => step.id === "cleyra-shop-stock");
   const chainMailStep = lindblumChapter?.sections.flatMap((section) => section.steps).find((step) => step.id === "return-lindblum-perfect-chain-mail-stock");
@@ -2904,7 +2905,9 @@ test("Disc II Treno equipment targets preserve later recovery and optional stock
     assert.ok(objectives.some((objective) => objective.id === warning.objectiveId));
   }
   assert.ok(missables.find((entry) => entry.id === expectedWarnings[1])?.classification.includes("recoverable-later"));
-  assert.ok(trenoExitStep?.objectiveIds?.includes("disc-2.treno.air-racket-purchase"));
+  assert.ok(trenoShopStep?.objectiveIds?.includes("disc-2.treno.air-racket-purchase"));
+  assert.ok(trenoExitStep?.objectiveIds?.includes("disc-2.treno.supersoft"));
+  assert.ok(!trenoExitStep?.objectiveIds?.includes("disc-2.treno.air-racket-purchase"));
   assert.ok(cleyraShopStep?.objectiveIds?.includes("disc-2.cleyra.shop-stock"));
   assert.ok(chainMailStep?.objectiveIds?.includes("disc-2.return-to-lindblum.chain-mail-stock"));
 

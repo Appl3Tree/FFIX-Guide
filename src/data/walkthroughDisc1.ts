@@ -96,6 +96,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "ticket-booth",
             kind: "required",
             text: "Show the Ticketmaster Vivi's ticket. It is fake; accept the consolation Goblin, Fang, and Skeleton Cards, then finish any remaining Square detours before heading southwest into the Alley.",
+            objectiveIds: ["disc-1.alexandria.ticket-booth"],
           },
         ],
       },

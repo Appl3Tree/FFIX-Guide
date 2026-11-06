@@ -226,7 +226,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             kind: "required",
             text: "Take the west walkway toward Doctor Tot's tower and sweep around the approach for the Mythril Dagger. Enter the tower and speak with Doctor Tot at the top to receive the Supersoft key item and open the hatch to Gargan Roo.",
             detail: "Published routes place the Mythril Dagger on different parts of the walkway; search around the tower approach before climbing. Review the Air Racket shop warning before using Doctor Tot's hatch: Treno is the last documented purchase source, although an Air Racket remains in Ipsen's Castle. The five-copy goal is optional and may not be restored by that later chest. The Mythril Sword sold in Treno teaches Steiner Armor Break, so keep it equipped until he learns the ability if you bought it.",
-            objectiveIds: ["disc-2.treno.air-racket-purchase"],
+            objectiveIds: ["disc-2.treno.supersoft"],
           },
           {
             id: "treno-crime-and-punishment-ate",

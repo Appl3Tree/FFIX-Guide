@@ -1108,8 +1108,8 @@ export const sources = [
     title: "Final Fantasy IX Walkthrough (Part 2 of 2) — _ATadeo_",
     publisher: "GameFAQs",
     url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/9801",
-    accessed: "2026-11-02",
-    notes: "Older original PlayStation walkthrough. Its Disc III Alexandria and Treno equipment lists include Glass Armlet for 250 Gil, while its Lindblum Disc III list omits the armlet. This is positive Treno stock evidence that conflicts with the newer GameFAQs Shops table and older GameFAQs item/equipment references, which list Treno only on Disc II; it does not establish actual in-game access or the stock-change trigger. The Lindblum omission is source-specific and does not prove the sale is unavailable. Its South Gate Citadel table names a consumables-only Item Shop, while a separate Summit Station (South Gate) table lists the equipment stock, including Silver Gloves and Iron Helm. The walkthrough does not label this equipment stock as Disc III or describe later access, so these named tables do not resolve Caves of Narshe's generic Disc III South Gate listing or prove that no other counter exists. Its post-attack Disc II Dragon's Gate shop list omits Remedy. GameFAQs Items names the gate merchant as a 300-Gil Remedy seller, and RPGClassics plus Final Fantasy Wiki's indexed listings also show the sale; this table omission is counterevidence, not proof of absent live stock."
+    accessed: "2026-11-05",
+    notes: "Older original PlayStation walkthrough. Its Disc III Alexandria and Treno equipment lists include Glass Armlet for 250 Gil, while its Lindblum Disc III list omits the armlet. This is positive Treno stock evidence that conflicts with the newer GameFAQs Shops table and older GameFAQs item/equipment references, which list Treno only on Disc II; it does not establish actual in-game access or the stock-change trigger. The Lindblum omission is source-specific and does not prove the sale is unavailable. Its South Gate Citadel table names a consumables-only Item Shop, while a separate Summit Station (South Gate) table lists the equipment stock, including Silver Gloves and Iron Helm. The walkthrough does not label this equipment stock as Disc III or describe later access, so these named tables do not resolve Caves of Narshe's generic Disc III South Gate listing or prove that no other counter exists. Its post-attack Disc II Dragon's Gate shop list omits Remedy. GameFAQs Items names the gate merchant as a 300-Gil Remedy seller, and RPGClassics plus Final Fantasy Wiki's indexed listings also show the sale; this table omission is counterevidence, not proof of absent live stock. Its Key Items list says Cid of Lindblum has Falcon Claw and will give it to the party, but does not identify a disc or exact transfer scene; this is retained as conflicting handoff evidence beside the Disc III Alexandria item tables."
   },
   {
     id: "gamefaqs-walkthrough-9801-eiko-fenrir",
@@ -1404,16 +1404,24 @@ export const sources = [
     title: "Key Items",
     publisher: "RPGClassics",
     url: "https://shrines.rpgclassics.com/psx/ffix/keyitems.shtml",
-    accessed: "2026-11-04",
-    notes: "PlayStation key-item index covering story progression and sidequest collectibles, including maps, bells, Eidolon relics, the Conde Petie stones, the Oeilvert stone, and Ipsen's mirrors. It lists Mayor's Key at Dali and says it opens the chest used to obtain Burman Coffee. Its broad item and location labels support identity and route discovery; other chapter sources provide exact steps, and the index does not verify modern-release behavior.",
+    accessed: "2026-11-05",
+    notes: "PlayStation key-item index covering story progression and sidequest collectibles, including maps, bells, Eidolon relics, the Conde Petie stones, the Oeilvert stone, and Ipsen's mirrors. It lists Mayor's Key at Dali and says it opens the chest used to obtain Burman Coffee. Its Desert Star and Falcon Claw rows list Alexandria without a disc or exact transfer scene. Its broad item and location labels support identity and route discovery; other chapter sources provide exact steps, and the index does not verify modern-release behavior.",
   },
   {
     id: "jegged-key-items",
     title: "Key Items — Final Fantasy IX",
     publisher: "Jegged",
     url: "https://jegged.com/Games/Final-Fantasy-IX/Items/Key-Items.html",
-    accessed: "2026-11-04",
-    notes: "Dedicated key-item index separating story-progression items from sidequest collectibles and describing acquisition and use for maps, bells, Eidolon relics, stones, mirrors, Supersoft, and other items. Its Silver Pendant entry says Dagger carries it from the beginning, while GameFAQs' Evil Forest route says it is added during the escape; retain that timing disagreement. Disc labels follow the guide's route and do not prove parity across modern releases.",
+    accessed: "2026-11-05",
+    notes: "Dedicated key-item index separating story-progression items from sidequest collectibles and describing acquisition and use for maps, bells, Eidolon relics, stones, mirrors, Supersoft, and other items. Its Silver Pendant entry says Dagger carries it from the beginning, while GameFAQs' Evil Forest route says it is added during the escape; retain that timing disagreement. It says Desert Star and Falcon Claw enter the party's Key Items during the Disc III attack on Alexandria. Disc labels follow the guide's route and do not prove parity across modern releases.",
+  },
+  {
+    id: "drslice-ff9-key-items",
+    title: "Final Fantasy IX — Key Items",
+    publisher: "DrSlice",
+    url: "https://drslice.com/games/ff9/keyitem",
+    accessed: "2026-11-05",
+    notes: "Key-item index that reports Falcon Claw as received from Cid at Lindblum. This conflicts with the Alexandria location reported by Jegged and Caves of Narshe; the table does not identify a disc or exact transfer scene, so retain it as conflicting published location evidence rather than direct release verification.",
   },
   {
     id: "game8-silver-pendant",
@@ -2372,8 +2380,8 @@ export const sources = [
     title: "Final Fantasy IX Items — item and acquisition reference",
     publisher: "Caves of Narshe",
     url: "https://www.cavesofnarshe.com/ff9/items.php?ff9spoilers=on%3Fprintpage%3Dtrue",
-    accessed: "2026-10-24",
-    notes: "Cross-check for Phoenix Pinion locations at Alexandria, Alexandria Castle, Dali, Cleyra, Disc II Lindblum, Conde Petie, Madain Sari, and Disc III Alexandria; Chocographs #5 and #17; Stiltzkin's Cleyra, Fossil Roo, and Alexandria bundles; and Hades synthesis for 300 Gil plus Phoenix Down and Gysahl Greens. It lists wins from Earth Guardian, Kraken, Lich, Maliris, and Soulcage, plus steals from various enemies, but does not state each drop chance or enumerate steals.",
+    accessed: "2026-11-05",
+    notes: "Cross-check for Phoenix Pinion locations at Alexandria, Alexandria Castle, Dali, Cleyra, Disc II Lindblum, Conde Petie, Madain Sari, and Disc III Alexandria; Chocographs #5 and #17; Stiltzkin's Cleyra, Fossil Roo, and Alexandria bundles; and Hades synthesis for 300 Gil plus Phoenix Down and Gysahl Greens. Its indexed item rows list Desert Star and Falcon Claw in Alexandria on Disc III. Direct retrieval returned 403 during this review, so treat these rows as search-indexed table evidence. It lists wins from Earth Guardian, Kraken, Lich, Maliris, and Soulcage, plus steals from various enemies, but does not state each drop chance or enumerate steals.",
   },
   {
     id: "cavesofnarshe-moonstone",

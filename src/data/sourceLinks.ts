@@ -889,6 +889,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://jegged.com/Games/Final-Fantasy-IX/Items/Key-Items.html"
   },
   {
+    "id": "drslice-ff9-key-items",
+    "title": "Final Fantasy IX — Key Items",
+    "url": "https://drslice.com/games/ff9/keyitem"
+  },
+  {
     "id": "game8-silver-pendant",
     "title": "Silver Pendant: How to Get and Uses",
     "url": "https://game8.jp/ff9/321322"

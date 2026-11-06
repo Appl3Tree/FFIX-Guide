@@ -21,13 +21,20 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "home-front-vivi-and-race",
         title: "Vivi in Alexandria — secure Hippaul's reward and first ATEs",
         summary: "After the opening scenes, control Vivi outside the pub. Do the long race before agreeing to see Ruby's play.",
-        sourceIds: ["gamefaqs-home-front-71891", "gamefaqs-hippaul-racing-71891", "jegged-home-front", "gamerguides-home-front", "elitegrindlab-home-front", "xboxachievements-final-fantasy-ix"],
+        sourceIds: ["gamefaqs-home-front-71891", "gamefaqs-hippaul-racing-71891", "gamefaqs-jump-rope-71891", "jegged-home-front", "jegged-key-items", "gamerguides-home-front", "elitegrindlab-home-front", "xboxachievements-final-fantasy-ix"],
         steps: [
           {
             id: "home-front-opening-vivi",
             kind: "required",
             text: "After the Disc III opening scenes, you control Vivi outside the Alexandria pub. The story briefly revisits Dagger and the castle before returning to this street; the town sequence is now a separate third visit, after the Disc I opening and the Disc II rescue.",
             detail: "There is no required fight here. Stay in Alexandria and sweep the optional scene, card, minigame, and pickup windows before accepting the play invitation or moving the coronation story forward.",
+          },
+          {
+            id: "home-front-jump-rope-recovery",
+            kind: "optional",
+            text: "If you missed King of Jump Rope on Disc I, check the girls by the Ticket Booth. GameFAQs lists Jump Rope again on Disc III or later; if it is available, make the 1,000-jump attempt during this Alexandria return before leaving for Treno.",
+            detail: "The minigame source says Vivi or Eiko must be in the party and does not identify the exact later scene or cutoff. Confirm the King of Jump Rope key item before marking the shared objective complete; direct release behavior remains unverified.",
+            objectiveIds: ["disc-1.alexandria.jump-rope-king"],
           },
           {
             id: "home-front-hippaul-race",
@@ -428,7 +435,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "trouble-mistodon-defense",
         title: "Alexandria streets — prepare Steiner and fight the Mistodons",
         summary: "Control shifts to Steiner with Beatrix temporarily in the party. Move south through the town as the scripted undead encounters begin.",
-        sourceIds: ["gamefaqs-trouble-on-home-front-71891", "jegged-trouble-on-home-front", "elitegrindlab-alexandria-bahamut"],
+        sourceIds: ["gamefaqs-trouble-on-home-front-71891", "jegged-trouble-on-home-front", "elitegrindlab-alexandria-bahamut", "jegged-key-items", "rpgclassics-key-items", "cavesofnarshe-ff9-items", "drslice-ff9-key-items", "gamefaqs-walkthrough-9801"],
         preparationGuidance: {
           levelRationale: "The reviewed route sources give no recommended party level for Steiner or Beatrix. Enemy-table levels are not party-level targets.",
           difficultyAssessment: "The sources publish no difficulty rating. They document seven fixed Mistodon fights, with the final four occurring back-to-back.",
@@ -461,8 +468,9 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "trouble-alexander-scenes",
             kind: "required",
-            text: "Watch the scenes with Garnet, Eiko, and the crew aboard the Hilda Garde 2. Eiko joins Garnet at the altar and they summon Alexander to defend Alexandria from Bahamut.",
-            detail: "After the scenes, control returns to Zidane's group in Alexandria Castle with Vivi, Freya, and Amarant. Review the party and equipment before exploring the castle rooms.",
+            text: "Watch the scenes with Garnet, Eiko, and the crew aboard the Hilda Garde 2. Eiko joins Garnet at the altar and they summon Alexander to defend Alexandria from Bahamut; the rare-jewel scene plays automatically. Check the Key Items list after the sequence if you track the Desert Star and Falcon Claw.",
+            detail: "Jegged and Caves of Narshe list the Disc III Alexandria acquisition. DrSlice says Falcon Claw is received from Cid at Lindblum, while an older GameFAQs item list says Cid has it and will give it to the party; those entries do not reconcile the transfer scene. The guide tracks the Disc III Alexandria report here and leaves exact inventory timing source-conflicted. After the scenes, control returns to Zidane's group in Alexandria Castle with Vivi, Freya, and Amarant. Review the party and equipment before exploring the castle rooms.",
+            objectiveIds: ["disc-3.trouble-on-the-home-front.alexander-jewels"],
           },
         ],
       },

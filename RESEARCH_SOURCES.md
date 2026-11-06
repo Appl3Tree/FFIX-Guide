@@ -1,5 +1,12 @@
 # Research sources and method
 
+## Story Key Item route reconciliation (2026-11-05)
+
+- [GameFAQs' Jump Rope guide](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/jump-rope-mini-game) says the minigame appears at the start of Disc I and again on Disc III or later; it lists the 1,000-consecutive-jump King of Jump Rope reward and requires Vivi or Eiko in the party. The walkthrough now gives the Disc III Alexandria return a source-backed retry check while leaving the exact later cutoff and current-release behavior open.
+- [Jegged's Key Items index](https://jegged.com/Games/Final-Fantasy-IX/Items/Key-Items.html) says Desert Star and Falcon Claw enter the party's Key Items during the Disc III attack on Alexandria. [RPGClassics' Key Items index](https://shrines.rpgclassics.com/psx/ffix/keyitems.shtml) lists both in Alexandria without a disc label, and [Caves of Narshe's indexed item table](https://www.cavesofnarshe.com/ff9/items.php) lists both in Alexandria on Disc III; direct retrieval of the Caves table returned 403 during this review.
+- Falcon Claw's holder/transfer evidence conflicts: [DrSlice's Key Items table](https://drslice.com/games/ff9/keyitem) says it is received from Cid at Lindblum, and [GameFAQs' older _ATadeo_ item list](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/9801) says Cid has it and will give it to the party. Those entries do not reconcile the exact handoff scene with the Alexandria item tables, so the guide tracks the Disc III Alexandria route and leaves transfer timing source-conflicted.
+- The Ticket and Supersoft item routes are now linked to the Ticket Booth and Doctor Tot story checkpoints. These are published-route crosswalks, not direct game verification; FFIX remains uninstalled on the owner's Mac, and CrossOver was not accessed.
+
 ## Gizamaluke's Grotto Bell-route tracking (2026-11-05)
 
 - [GameFAQs' Journey to Burmecia walkthrough](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/journey-to-burmecia) and [RPGClassics' Grotto walkthrough](https://shrines.rpgclassics.com/psx/ffix/grotto.shtml) both describe the consumed Bells opening the small and large gates, the moogle-room Bell chest, and Moguta's Holy Bell opening the route to Gizamaluke. The tracker now follows that gate sequence without setting a required Bell total.
