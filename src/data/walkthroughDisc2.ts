@@ -1739,13 +1739,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "madain-sari-morrison-departure",
         title: "Morrison's shop — prepare for the Iifa Tree",
         summary: "Re-enter after the morning scene to use Morrison's shop, then retrace the Mountain Path route toward the Iifa Tree.",
-        sourceIds: ["gamefaqs-madain-sari-71891", "jegged-madain-sari", "gamerguides-madain-sari", "rpgclassics-madain-sari", "elitegrindlab-madain-sari", "gamefaqs-moogle-faq-23306"],
+        sourceIds: ["gamefaqs-madain-sari-71891", "jegged-madain-sari", "gamerguides-madain-sari", "rpgclassics-madain-sari", "elitegrindlab-madain-sari", "gamefaqs-moogle-faq-23306", "tozanarkand-weapons", "tozanarkand-armor"],
         steps: [
           {
             id: "madain-sari-morrison-shop",
             kind: "optional",
             text: "Turn around after the morning cutscene and re-enter Madain Sari. Speak with Morrison to open his shop; consider stocking Magic Tags for Zombie and Softs for upcoming status-sensitive encounters, and compare his weapons and armor with the party's current gear.",
-            detail: "The first visit has no save moogle, Mognet handoff, or Stiltzkin purchase. Save on the world map when you leave if you want a fresh checkpoint before the next route.",
+            detail: "TozAnarkand's equipment references crosswalk 13 Morrison items to Madain Sari on Discs II–IV; Pinwheel is listed separately by GameFAQs and Final Fantasy Wiki. Use the active menu for displayed items and prices because current-release behavior was not checked. The first visit has no save moogle, Mognet handoff, or Stiltzkin purchase. Save on the world map when you leave if you want a fresh checkpoint before the next route.",
           },
           {
             id: "madain-sari-keep-mogryo-letter",
@@ -1757,7 +1757,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "madain-sari-departure-check",
             kind: "required",
-            text: "After the morning rest, re-enter the village and check Morrison's shop for Ritual Hat (1,000 Gil) if your inventory target needs another copy. Then confirm the five ATEs, Libra, Tent, Ore, Phoenix Pinion, and Kirman Coffee if they are part of your selected goals. Leave Madain Sari and retrace the Mountain Path toward the Iifa Tree; the next chapter covers the route and the friendly Nymph opportunity.",
+            text: "After the morning rest, re-enter the village and check Morrison's shop for any target equipment copies, including Ritual Hat (1,000 Gil), if your inventory or ability goals need them. Then confirm the five ATEs, Libra, Tent, Ore, Phoenix Pinion, and Kirman Coffee if they are part of your selected goals. Leave Madain Sari and retrace the Mountain Path toward the Iifa Tree; the next chapter covers the route and the friendly Nymph opportunity.",
             detail: "The full Eidolon Wall inscription event is saved for its later Disc IV visit. Do not mark the Mogryo-to-Mocchi delivery complete until the Iifa Tree chapter records the handoff.",
             objectiveIds: ["disc-2.madain-sari.ates", "disc-2.madain-sari.treasure-sweep", "disc-2.madain-sari.kirman-coffee", "disc-2.madain-sari.morrison-stock-review"],
           },
@@ -2053,7 +2053,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "return-madain-memory-earring-and-party",
         title: "Memory Earring, Dagger, and Amarant — choose the next party",
         summary: "Return to Eiko's room for the story reward, follow Dagger's scene, then review equipment and party roles.",
-        sourceIds: ["gamefaqs-return-to-madain-sari-71891", "jegged-return-to-madain-sari", "gamerguides-revisiting-madain-sari", "rpgclassics-bounty-hunters", "elitegrindlab-madain-sari-eidolon-wall", "gamefaqs-shops-71891"],
+        sourceIds: ["gamefaqs-return-to-madain-sari-71891", "jegged-return-to-madain-sari", "gamerguides-revisiting-madain-sari", "rpgclassics-bounty-hunters", "elitegrindlab-madain-sari-eidolon-wall", "gamefaqs-shops-71891", "tozanarkand-weapons", "tozanarkand-armor"],
         steps: [
           {
             id: "return-madain-memory-earring",
@@ -2072,6 +2072,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             kind: "required",
             text: "When Amarant joins, review his equipment and abilities before setting the party. Zidane is fixed; choose three of Dagger, Vivi, Eiko, and Amarant for the remaining slots.",
             detail: "There is no single required party composition. Amarant joins late, so equip him with available gear and check which abilities he can learn before moving on. If you want Poison Knuckles, Morrison sells them in Madain Sari for 5,000 Gil.",
+          },
+          {
+            id: "return-madain-morrison-stock-review",
+            kind: "optional",
+            text: "Before leaving Madain Sari, visit Morrison if you want more equipment copies. Published references list Magician Cloak for 1,850 Gil after the Iifa Tree visit, alongside other Disc II–IV stock.",
+            detail: "Use the active release's shop menu to confirm displayed stock and prices; published listings do not verify current-release behavior. The first-visit Morrison checklist is also available earlier in this chapter.",
+            objectiveIds: ["disc-2.madain-sari.morrison-stock-review"],
           },
           {
             id: "return-madain-prepare-iifa-tree",

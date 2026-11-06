@@ -1937,10 +1937,10 @@ const objectiveRecords: GameObjective[] = [
   },
   {
     id: "disc-2.madain-sari.morrison-stock-review",
-    title: "Check Morrison's shop stock for Dagger, Mage Masher, Mythril Dagger, or Ritual Hat if any count is short",
+    title: "Review Morrison's published shop stock for target copies",
     category: "collection",
-    sourceIds: ["gamefaqs-madain-sari-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops"],
-    chapterIds: ["disc-2.madain-sari"],
+    sourceIds: ["gamefaqs-madain-sari-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-madain-sari-71891", "jegged-return-to-madain-sari", "gamerguides-revisiting-madain-sari", "rpgclassics-shops", "tozanarkand-weapons", "tozanarkand-armor"],
+    chapterIds: ["disc-2.madain-sari", "disc-2.return-to-madain-sari"],
     profileIds: ["comprehensive", "custom", "perfect"],
     verification: "partial",
   },

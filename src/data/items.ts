@@ -3694,8 +3694,9 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     shopId: "madain-sari.morrison.weapon-shop",
     shopName: "Morrison's Shop (Madain Sari)",
     cost: { currency: "gil", amount: 2300 },
-    conditions: "Buy Gladius from Morrison at Madain Sari; this is a later recovery route after Fossil Roo.",
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-equipment-33383", "gamefaqs-shops-71891", "rpgclassics-weapons", "cavesofnarshe-ff9-daggers"],
+    conditions: "GameFAQs Shops and TozAnarkand list Gladius for 2,300 Gil at Madain Sari; TozAnarkand dates the seller to Discs II–IV. This is a published later recovery route after Fossil Roo; current-release displayed stock remains unverified.",
+    walkthroughObjectiveIds: ["disc-2.madain-sari.morrison-stock-review"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-equipment-33383", "gamefaqs-shops-71891", "rpgclassics-weapons", "cavesofnarshe-ff9-daggers", "tozanarkand-weapons"],
   },
   {
     id: "item-path.disc-3.the-home-front.gladius-alexandria-shop",
@@ -4713,7 +4714,7 @@ export const gameItems: GameItem[] = ([
   { id: "game-item.garnet", name: "Garnet", category: "equipment", sourceIds: ["gamefaqs-items-71891", "rpgclassics-synthesis", "ffexodus-synthesis"], verification: "partial" },
   { id: "game-item.amethyst", name: "Amethyst", category: "equipment", sourceIds: ["gamefaqs-items-71891", "rpgclassics-synthesis", "ffexodus-synthesis"], verification: "partial" },
   { id: "game-item.sapphire", name: "Sapphire", category: "equipment", sourceIds: ["gamefaqs-items-71891", "rpgclassics-synthesis", "gamefaqs-enemy-list-71891", "elitegrindlab-conde-petie-mountain-path", "ffexodus-synthesis"], verification: "partial" },
-  { id: "game-item.golems-flute", name: "Golem's Flute", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-abilities-71891", "gamefaqs-ipsens-castle-71891", "rpgclassics-weapons", "cavesofnarshe-ff9-flutes"], verification: "partial" },
+  { id: "game-item.golems-flute", name: "Golem's Flute", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-abilities-71891", "gamefaqs-ipsens-castle-71891", "rpgclassics-weapons", "cavesofnarshe-ff9-flutes", "tozanarkand-weapons"], verification: "partial" },
   { id: "game-item.whale-whisker", name: "Whale Whisker", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-abilities-71891", "rpgclassics-weapons"], verification: "partial" },
   { id: "game-item.angels-flute", name: "Angel's Flute", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-memoria-71891", "gamefaqs-abilities-71891", "rpgclassics-weapons", "cavesofnarshe-ff9-flutes"], verification: "partial" },
   { id: "game-item.leo-stellazzio", name: "Leo Stellazzio", category: "key-item", sourceIds: [...stellazzioReferenceSources, ...alexandriaSources, "ffuniverse-ff9-guide"], verification: "partial" },
@@ -4761,7 +4762,7 @@ export const gameItems: GameItem[] = ([
   { id: "game-item.chain-plate", name: "Chain Plate", category: "equipment", sourceIds: [...burmeciaSources, "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "rpgclassics-armor", "gamefaqs-treno-71891", "gamefaqs-cleyra-71891", "gamefaqs-return-to-lindblum-71891", "gamefaqs-journey-to-outer-continent-71891", "gamefaqs-outer-continent-71891", "jegged-fossil-roo", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.mythril-sword", name: "Mythril Sword", category: "equipment", sourceIds: [...burmeciaSources, "gamefaqs-item-locations-54996", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-on-the-high-seas-71891", "gamefaqs-missables-71891", "gamefaqs-missables-21725", "gamefaqs-perfect-game-41181", "jegged-blue-narciss"], verification: "partial" },
   { id: "game-item.ice-brand", name: "Ice Brand", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-cleyra-71891", "jegged-cleyra", "gamerguides-cleyra", "elitegrindlab-cleyra", "gamefaqs-return-to-alexandria-71891", "gamefaqs-return-to-lindblum-71891", "gamefaqs-journey-to-outer-continent-71891", "gamefaqs-synthesis-xiamut-38565", "ffwiki-ice-brand", "ffwiki-lindblum", "gorillawiki-lindblum-shops"], verification: "partial" },
-  { id: "game-item.adaman-vest", name: "Adaman Vest", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-alexandria-71891", "gamefaqs-journey-to-outer-continent-71891", "gamefaqs-conde-petie-mountain-path-71891", "gamefaqs-outer-continent-71891", "gamefaqs-madain-sari-71891", "rpgclassics-armor", "rpgclassics-shops", "gamefaqs-abilities-71891", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
+  { id: "game-item.adaman-vest", name: "Adaman Vest", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-alexandria-71891", "gamefaqs-journey-to-outer-continent-71891", "gamefaqs-conde-petie-mountain-path-71891", "gamefaqs-outer-continent-71891", "gamefaqs-madain-sari-71891", "rpgclassics-armor", "rpgclassics-shops", "gamefaqs-abilities-71891", "gamefaqs-synthesis-xiamut-38565", "tozanarkand-armor"], verification: "partial" },
   { id: "game-item.oak-staff", name: "Oak Staff", category: "equipment", sourceIds: ["gamefaqs-equipment-33383", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-alexandria-71891", "gamefaqs-iifa-tree-71891", "gamefaqs-ipsens-castle-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-on-the-high-seas-71891", "gamefaqs-perfect-game-41181", "gamefaqs-abilities-71891", "jegged-chocographs", "rpgclassics-weapons", "rpgclassics-shops", "rpgclassics-abilities", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.mythril-armor", name: "Mythril Armor", category: "equipment", sourceIds: [...grandArmorSources, "gamefaqs-shops-71891", "gamefaqs-return-to-gaia-71891", "gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "rpgclassics-armor", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.grand-armor", name: "Grand Armor", category: "equipment", sourceIds: grandArmorSources, verification: "partial" },
@@ -4773,10 +4774,10 @@ export const gameItems: GameItem[] = ([
   { id: "game-item.healing-rod", name: "Healing Rod", category: "equipment", sourceIds: [...iifaTreeSources, "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "gamefaqs-shop-lists-9772", "gamefaqs-equipment-33383", "cavesofnarshe-ff9-rods", "rpgclassics-weapons", "rpgclassics-shops"], verification: "partial" },
   { id: "game-item.lamias-flute", name: "Lamia's Flute", category: "equipment", sourceIds: [...iifaTreeSources, "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "cavesofnarshe-ff9-flutes", "rpgclassics-weapons", "rpgclassics-shops"], verification: "partial" },
   { id: "game-item.brigandine", name: "Brigandine", category: "equipment", sourceIds: [...iifaTreeSources, "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "cavesofnarshe-ff9-brigandine", "rpgclassics-armor", "rpgclassics-shops", "ffwiki-shops", "drslice-alexandria-armory", "rapla-ff9-armor"], verification: "partial" },
-  { id: "game-item.magician-cloak", name: "Magician Cloak", category: "equipment", sourceIds: ["gamefaqs-iifa-tree-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565", "ffwiki-magician-cloak"], verification: "partial" },
+  { id: "game-item.magician-cloak", name: "Magician Cloak", category: "equipment", sourceIds: ["gamefaqs-iifa-tree-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565", "ffwiki-magician-cloak", "tozanarkand-armor"], verification: "partial" },
   { id: "game-item.mage-staff", name: "Mage Staff", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "gamefaqs-ipsens-castle-71891", "jegged-ipsens-castle", "rpgclassics-shops"], verification: "partial" },
   { id: "game-item.mythril-claws", name: "Mythril Claws", category: "equipment", sourceIds: [...finalStockSources, "gamefaqs-ipsens-castle-71891", "rpgclassics-bestiary-t-z", "rapla-ff9-weapons"], verification: "partial" },
-  { id: "game-item.poison-knuckles", name: "Poison Knuckles", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-shop-lists-9772", "gamefaqs-equipment-33383", "gamefaqs-abilities-71891", "gamefaqs-return-to-madain-sari-71891", "jegged-return-to-madain-sari", "rpgclassics-bounty-hunters", "rpgclassics-weapons", "rpgclassics-shops", "ffwiki-shops", "elitegrindlab-madain-sari-eidolon-wall", "icksmehl-shops-disc-3", "icksmehl-shops-disc-4", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
+  { id: "game-item.poison-knuckles", name: "Poison Knuckles", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-shop-lists-9772", "gamefaqs-equipment-33383", "gamefaqs-abilities-71891", "gamefaqs-return-to-madain-sari-71891", "jegged-return-to-madain-sari", "rpgclassics-bounty-hunters", "rpgclassics-weapons", "rpgclassics-shops", "ffwiki-shops", "elitegrindlab-madain-sari-eidolon-wall", "icksmehl-shops-disc-3", "icksmehl-shops-disc-4", "gamefaqs-synthesis-xiamut-38565", "tozanarkand-weapons"], verification: "partial" },
   { id: "game-item.trident", name: "Trident", category: "equipment", sourceIds: [...finalStockSources, "gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "jegged-abilities-dragon", "rapla-ff9-weapons"], verification: "partial" },
   { id: "game-item.green-beret", name: "Green Beret", category: "equipment", sourceIds: finalStockSources, verification: "partial" },
   { id: "game-item.gold-armor", name: "Gold Armor", category: "equipment", sourceIds: finalStockSources, verification: "partial" },
@@ -4813,7 +4814,7 @@ export const gameItems: GameItem[] = ([
   { id: "game-item.bistro-fork", name: "Bistro Fork", category: "equipment", sourceIds: [...disc4ShopSources, "gamefaqs-frog-catching-71891", "game8-frog-catching"], verification: "partial" },
   { id: "game-item.pinwheel", name: "Pinwheel", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-equipment-33383", "gamefaqs-shops-71891", "gamefaqs-chocobo-hot-cold-71891", "ffwiki-pinwheel"], verification: "partial", abilityLearningNote: { status: "not-equippable", interpretation: "The item reference groups Pinwheel with Throw ammunition, and the equipment list says throwing weapons cannot be equipped. It is therefore not a learnable equipment-ability source.", sourceIds: ["gamefaqs-items-71891", "gamefaqs-equipment-33383"] } },
   { id: "game-item.rising-sun", name: "Rising Sun", category: "equipment", sourceIds: ["gamefaqs-equipment-33383", ...disc4ShopSources, ...oeilvertSources, "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "drslice-daguerreo-armory"], verification: "partial", abilityLearningNote: { status: "not-equippable", interpretation: "The item reference groups Rising Sun with Throw ammunition, and the equipment list says throwing weapons cannot be equipped. It is therefore not a learnable equipment-ability source.", sourceIds: ["gamefaqs-items-71891", "gamefaqs-equipment-33383"] } },
-  { id: "game-item.magic-armlet", name: "Magic Armlet", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-armor", ...disc4ShopSources, "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
+  { id: "game-item.magic-armlet", name: "Magic Armlet", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-armor", ...disc4ShopSources, "gamefaqs-synthesis-xiamut-38565", "tozanarkand-armor"], verification: "partial" },
   { id: "game-item.fairy-earrings", name: "Fairy Earrings", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-shop-lists-9772", "rpgclassics-addons", "rpgclassics-synthesis", ...fossilRooSources, "gorillawiki-treno-shops", "ffexodus-synthesis"], verification: "partial" },
   { id: "game-item.angel-earrings", name: "Angel Earrings", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-abilities-71891", "gamefaqs-trouble-on-home-front-71891", "gamefaqs-portal-to-another-world-71891", "jegged-trouble-on-home-front", "jegged-bran-bal", "jegged-add-ons", "jegged-synthesis", "gamerguides-four-shrines-terra", "rpgclassics-addons", "rpgclassics-abilities", "rpgclassics-bran-bal", "rpgclassics-synthesis", "elitegrindlab-synthesis", "ffexodus-synthesis"], verification: "partial" },
   { id: "game-item.egoists-armlet", name: "Egoist's Armlet", category: "equipment", sourceIds: [...disc4ShopSources, "gamefaqs-the-aftermath-71891", "jegged-the-aftermath", "gamerguides-the-aftermath", "flactem-disc-3-lindblum", "drslice-daguerreo-armory"], verification: "partial" },
@@ -4821,8 +4822,8 @@ export const gameItems: GameItem[] = ([
   { id: "game-item.power-wrist", name: "Power Wrist", category: "equipment", sourceIds: [...disc4ShopSources, "gamefaqs-items-71891"], verification: "partial" },
   { id: "game-item.defense-gloves", name: "Defense Gloves", category: "equipment", sourceIds: [...disc4ShopSources, "drslice-daguerreo-armory"], verification: "partial" },
   { id: "game-item.aegis-gloves", name: "Aegis Gloves", category: "equipment", sourceIds: [...disc4ShopSources, "gamefaqs-items-71891"], verification: "partial" },
-  { id: "game-item.lamias-tiara", name: "Lamia's Tiara", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-armor", "rpgclassics-addons", "rpgclassics-synthesis", ...fossilRooSources, ...disc4ShopSources, "drslice-daguerreo-armory", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
-  { id: "game-item.survival-vest", name: "Survival Vest", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-armor", ...fossilRooSources, "gamefaqs-madain-sari-71891", "elitegrindlab-madain-sari", "gamefaqs-return-to-alexandria-71891"], verification: "partial" },
+  { id: "game-item.lamias-tiara", name: "Lamia's Tiara", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-armor", "rpgclassics-addons", "rpgclassics-synthesis", ...fossilRooSources, ...disc4ShopSources, "drslice-daguerreo-armory", "gamefaqs-synthesis-xiamut-38565", "tozanarkand-armor"], verification: "partial" },
+  { id: "game-item.survival-vest", name: "Survival Vest", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-armor", ...fossilRooSources, "gamefaqs-madain-sari-71891", "elitegrindlab-madain-sari", "gamefaqs-return-to-alexandria-71891", "tozanarkand-armor"], verification: "partial" },
   { id: "game-item.golden-hairpin", name: "Golden Hairpin", category: "equipment", sourceIds: ["gamefaqs-equipment-33383", ...disc4ShopSources, ...mountGulugSources, "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "drslice-daguerreo-armory"], verification: "partial" },
   { id: "game-item.coronet", name: "Coronet", category: "equipment", sourceIds: [...disc4ShopSources, "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-shops", "ffwiki-shops", "ffonline-ipsens-castle", "icksmehl-shops-disc-3", "icksmehl-shops-disc-4", "drslice-daguerreo-armory", "gamefaqs-moogle-faq-23306", "rapla-ff9-shops-disc3-4", "cavesofnarshe-ff9-disc-3-map", "cavesofnarshe-ff9-disc-4-map"], verification: "partial" },
   { id: "game-item.flash-hat", name: "Flash Hat", category: "equipment", sourceIds: disc4ShopSources, verification: "partial" },
@@ -4869,10 +4870,10 @@ export const gameItems: GameItem[] = ([
   { id: "game-item.bracer", name: "Bracer", category: "equipment", sourceIds: disc4BlackCatRecipeSources, verification: "partial" },
   { id: "game-item.rubber-suit", name: "Rubber Suit", category: "equipment", sourceIds: disc4BlackCatRecipeSources, verification: "partial" },
   { id: "game-item.light-robe", name: "Light Robe", category: "equipment", sourceIds: [...disc4BlackCatRecipeSources, "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-aerial-exploration-71891", "jegged-chocographs", "gamerguides-chocobo-hot-cold", "gamefaqs-portal-to-another-world-71891", "gamefaqs-pandemonium-79143", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium", "opatil-steal-list"], verification: "partial" },
-  { id: "game-item.dagger", name: "Dagger", category: "equipment", sourceIds: [...disc4BlackCatRecipeSources, "gamefaqs-item-locations-54996", "gamefaqs-ipsens-castle-71891", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
-  { id: "game-item.mage-masher", name: "Mage Masher", category: "equipment", sourceIds: ["gamefaqs-equipment-33383", ...disc4BlackCatRecipeSources, "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "gamefaqs-madain-sari-71891", "drslice-daguerreo-armory", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
-  { id: "game-item.mythril-dagger", name: "Mythril Dagger", category: "equipment", sourceIds: [...disc4BlackCatRecipeSources, "gamefaqs-items-71891", "gamefaqs-ice-cavern-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565", "jegged-ice-cavern", "rpgclassics-ice-cavern", "drslice-daguerreo-armory", "gamefaqs-treno-71891", "jegged-treno", "gamerguides-treno", "elitegrindlab-treno", "gamefaqs-madain-sari-71891", "ffwiki-shops", "gamefaqs-on-the-high-seas-71891", "ffonline-esto-gaza", "rapla-ff9-shops-disc3-4", "memoriasff-ff9-shops"], verification: "partial" },
-  { id: "game-item.gladius", name: "Gladius", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-equipment-33383", "gamefaqs-shops-71891", "gamefaqs-abilities-71891", "rpgclassics-weapons", "cavesofnarshe-ff9-daggers", ...disc4BlackCatRecipeSources, "drslice-daguerreo-armory"], verification: "partial" },
+  { id: "game-item.dagger", name: "Dagger", category: "equipment", sourceIds: [...disc4BlackCatRecipeSources, "gamefaqs-item-locations-54996", "gamefaqs-ipsens-castle-71891", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565", "tozanarkand-weapons"], verification: "partial" },
+  { id: "game-item.mage-masher", name: "Mage Masher", category: "equipment", sourceIds: ["gamefaqs-equipment-33383", ...disc4BlackCatRecipeSources, "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "gamefaqs-madain-sari-71891", "drslice-daguerreo-armory", "gamefaqs-synthesis-xiamut-38565", "tozanarkand-weapons"], verification: "partial" },
+  { id: "game-item.mythril-dagger", name: "Mythril Dagger", category: "equipment", sourceIds: [...disc4BlackCatRecipeSources, "gamefaqs-items-71891", "gamefaqs-ice-cavern-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565", "jegged-ice-cavern", "rpgclassics-ice-cavern", "drslice-daguerreo-armory", "gamefaqs-treno-71891", "jegged-treno", "gamerguides-treno", "elitegrindlab-treno", "gamefaqs-madain-sari-71891", "ffwiki-shops", "gamefaqs-on-the-high-seas-71891", "ffonline-esto-gaza", "rapla-ff9-shops-disc3-4", "memoriasff-ff9-shops", "tozanarkand-weapons"], verification: "partial" },
+  { id: "game-item.gladius", name: "Gladius", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-equipment-33383", "gamefaqs-shops-71891", "gamefaqs-abilities-71891", "rpgclassics-weapons", "cavesofnarshe-ff9-daggers", ...disc4BlackCatRecipeSources, "drslice-daguerreo-armory", "tozanarkand-weapons"], verification: "partial" },
   { id: "game-item.coral-sword", name: "Coral Sword", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-equipment-33383", "gamefaqs-shops-71891", "gamefaqs-abilities-71891", "rpgclassics-weapons", "cavesofnarshe-ff9-swords"], verification: "partial" },
   { id: "game-item.zorlin-shape", name: "Zorlin Shape", category: "equipment", sourceIds: [...disc4BlackCatRecipeSources, "drslice-daguerreo-armory", "elitegrindlab-daguerreo", "rapla-ff9-weapons"], verification: "partial" },
   { id: "game-item.dragons-claws", name: "Dragon's Claws", category: "equipment", sourceIds: [...new Set([...disc4BlackCatRecipeSources, "gamefaqs-items-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "jegged-abilities-flair"])], verification: "partial" },
@@ -4892,11 +4893,11 @@ export const gameItems: GameItem[] = ([
   { id: "game-item.mythril-rod", name: "Mythril Rod", category: "equipment", sourceIds: ["gamefaqs-equipment-33383", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-abilities-71891", "gamefaqs-item-ability-10332", "jegged-esto-gaza", "ffuniverse-ff9-guide", "rpgclassics-abilities", "rpgclassics-shops"], verification: "partial" },
   { id: "game-item.gold-helm", name: "Gold Helm", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "drslice-alexandria-armory", "gamefaqs-cleyra-71891", "jegged-cleyra", "gamerguides-cleyra", "elitegrindlab-cleyra", "gamefaqs-item-ability-10332"], verification: "partial" },
   { id: "game-item.rosetta-ring", name: "Rosetta Ring", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-ability-10332", "gamefaqs-chocobo-hot-cold-71891", "jegged-chocobo-mountain-cracks", "gamefaqs-stellazzio-71891", "gamefaqs-aerial-exploration-71891", "gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters", "gamefaqs-shops-71891", "rpgclassics-synthesis"], verification: "partial" },
-  { id: "game-item.ritual-hat", name: "Ritual Hat", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "gamefaqs-abilities-71891", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-armor", "rpgclassics-shops", "gamefaqs-madain-sari-71891", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
+  { id: "game-item.ritual-hat", name: "Ritual Hat", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "gamefaqs-abilities-71891", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-armor", "rpgclassics-shops", "gamefaqs-madain-sari-71891", "gamefaqs-synthesis-xiamut-38565", "tozanarkand-armor"], verification: "partial" },
   { id: "game-item.partisan", name: "Partisan", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.broadsword", name: "Broadsword", category: "equipment", sourceIds: [...new Set(["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-dali-71891", "gamefaqs-ipsens-castle-71891", "gamefaqs-abilities-71891", "jegged-dali", "jegged-ipsens-castle", ...prisonCageViviStealPathSources])], verification: "partial" },
   { id: "game-item.stardust-rod", name: "Stardust Rod", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-shop-lists-9772", "gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "cavesofnarshe-ff9-rods", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
-  { id: "game-item.multina-racket", name: "Multina Racket", category: "equipment", sourceIds: [...southGateDisc1Sources, ...southGateDisc3Sources, "gamefaqs-equipment-33383", "gamefaqs-items-71891", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
+  { id: "game-item.multina-racket", name: "Multina Racket", category: "equipment", sourceIds: [...southGateDisc1Sources, ...southGateDisc3Sources, "gamefaqs-equipment-33383", "gamefaqs-items-71891", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565", "tozanarkand-weapons"], verification: "partial" },
   { id: "game-item.flame-staff", name: "Flame Staff", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-equipment-33383", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-2-map", "cavesofnarshe-ff9-disc-3-map", "opatil-conde-petie-map", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.ice-staff", name: "Ice Staff", category: "equipment", sourceIds: [...iceStaffReferenceSources, "gamefaqs-synthesis-xiamut-38565", "drslice-alexandria-armory"], verification: "partial" },
   { id: "game-item.needle-fork", name: "Needle Fork", category: "equipment", sourceIds: ["gamefaqs-equipment-33383", "gamefaqs-items-71891", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-2-map", "cavesofnarshe-hunt-enemies", "cavesofnarshe-hunt-walkthrough", "rpgclassics-shops"], verification: "partial" },
@@ -6379,20 +6380,24 @@ const iifaTreeShopRecoveryInputs = ([
   availability,
   shopId,
   shopName,
-  conditions: itemId === "game-item.healing-rod"
-    ? `${conditions} The older GameFAQs Shop Lists, GameFAQs Shops, Caves of Narshe, and RPGClassics list 1,770 Gil; the older GameFAQs Equipment List lists 1,170 Gil.`
-    : conditions,
+  conditions: id === "item-path.disc-2.return-to-madain-sari.magician-cloak-morrison-mogshop"
+    ? "GameFAQs lists Magician Cloak as a Madain Sari purchase after the Iifa Tree visit. TozAnarkand's Italian armor reference maps Vestito magico by its price, description, and abilities and lists Madain Sari on Discs II–IV. This is a published repeatable seller route; current-release displayed stock remains unverified."
+    : itemId === "game-item.healing-rod"
+      ? `${conditions} The older GameFAQs Shop Lists, GameFAQs Shops, Caves of Narshe, and RPGClassics list 1,770 Gil; the older GameFAQs Equipment List lists 1,170 Gil.`
+      : conditions,
   notes: id === "item-path.disc-3.ipsens-castle.lamias-flute-mogshop"
     ? "TozAnarkand's Disc III Ipsen table includes the corresponding 3,800-Gil Flauto di Lamia row, corroborating this published seller route. Its weapon reference matches Lamia's Flute by price and abilities; live-menu and modern-release behavior remain unverified."
     : undefined,
   cost: { currency: "gil" as const, amount },
   ...(
-    id === "item-path.disc-3.forgotten-continent.healing-rod-oeilvert-mogshop" ||
-    id === "item-path.disc-3.desert-palace.healing-rod-mogshop" ||
-    id === "item-path.disc-3.forgotten-continent.brigandine-oeilvert-mogshop" ||
-    id === "item-path.disc-3.desert-palace.brigandine-mogshop"
-      ? { walkthroughObjectiveIds: ["disc-3.preparing-to-leave.final-stock-ability-review"] }
-      : {}
+    id === "item-path.disc-2.return-to-madain-sari.magician-cloak-morrison-mogshop"
+      ? { walkthroughObjectiveIds: ["disc-2.madain-sari.morrison-stock-review"] }
+      : id === "item-path.disc-3.forgotten-continent.healing-rod-oeilvert-mogshop" ||
+        id === "item-path.disc-3.desert-palace.healing-rod-mogshop" ||
+        id === "item-path.disc-3.forgotten-continent.brigandine-oeilvert-mogshop" ||
+        id === "item-path.disc-3.desert-palace.brigandine-mogshop"
+        ? { walkthroughObjectiveIds: ["disc-3.preparing-to-leave.final-stock-ability-review"] }
+        : {}
   ),
   sourceIds: [
     "gamefaqs-items-71891",
@@ -6405,6 +6410,7 @@ const iifaTreeShopRecoveryInputs = ([
     ...(itemId === "game-item.healing-rod" ? ["gamefaqs-shop-lists-9772", "gamefaqs-equipment-33383"] : []),
     ...(itemId === "game-item.brigandine" ? ["rapla-ff9-armor"] : []),
     ...(id === "item-path.disc-3.the-home-front.brigandine-alexandria-shop" ? ["ffwiki-shops", "drslice-alexandria-armory", "icksmehl-shops-disc-3"] : []),
+    ...(id === "item-path.disc-2.return-to-madain-sari.magician-cloak-morrison-mogshop" ? ["tozanarkand-armor"] : []),
   ],
 }));
 
@@ -10001,13 +10007,13 @@ const ritualHatRecoveryPaths: ItemAcquisitionPath[] = [
     chapterId: "disc-2.madain-sari",
     method: "shop",
     quantity: 1,
-    availability: "window-unverified",
+    availability: "repeatable",
     shopId: "madain-sari.morrison.weapon-shop",
     shopName: "Morrison's Mogshop (Madain Sari)",
     cost: { currency: "gil", amount: 1000 },
-    conditions: "GameFAQs Items and Shops and RPGClassics list Ritual Hat for 1,000 Gil at Morrison's Madain Sari shop. RPGClassics places this table on Disc II, but the references do not establish its opening point or later restock behavior; check the displayed menu after the village rest and before leaving.",
+    conditions: "GameFAQs Shops and RPGClassics list Ritual Hat for 1,000 Gil at Morrison's Madain Sari shop. TozAnarkand's Italian armor reference maps Cappello mikoshi to Ritual Hat by its ceremonial-hat description and price, and lists Madain Sari on Discs II–IV. This supports a repeatable published PlayStation seller route; check the displayed menu after the village rest because current-release stock is unverified.",
     walkthroughObjectiveIds: ["disc-2.madain-sari.morrison-stock-review"],
-    sourceIds: [...ritualHatRecoverySources, "gamefaqs-madain-sari-71891"],
+    sourceIds: [...ritualHatRecoverySources, "gamefaqs-madain-sari-71891", "tozanarkand-armor"],
   },
   {
     id: "item-path.disc-3.the-home-front.ritual-hat-alexandria-shop",
@@ -10057,13 +10063,13 @@ const daggerAdditionalPaths: ItemAcquisitionPath[] = [
     chapterId: "disc-2.madain-sari",
     method: "shop",
     quantity: 1,
-    availability: "window-unverified",
+    availability: "repeatable",
     shopId: "madain-sari.morrison.weapon-shop",
     shopName: "Morrison's Shop (Madain Sari)",
     cost: { currency: "gil", amount: 320 },
-    conditions: "GameFAQs Items and Shops list Dagger for 320 Gil at Madain Sari, and RPGClassics also lists it in the village stock. These PlayStation tables do not establish the exact opening point, later restock window, or current-release displayed menu; check Morrison's stock if the item count needs another copy.",
+    conditions: "GameFAQs Shops and RPGClassics list Dagger for 320 Gil at Madain Sari. TozAnarkand's Italian weapon reference matches Daga by name and price and lists the seller on Discs II–IV. This supports a repeatable published PlayStation route; check Morrison's displayed menu if another copy is needed because current-release stock is unverified.",
     walkthroughObjectiveIds: ["disc-2.madain-sari.morrison-stock-review"],
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "gamefaqs-madain-sari-71891"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "gamefaqs-madain-sari-71891", "tozanarkand-weapons"],
   },
 ];
 
@@ -10088,13 +10094,13 @@ const mageMasherSupplementPaths: ItemAcquisitionPath[] = [
     chapterId: "disc-2.madain-sari",
     method: "shop",
     quantity: 1,
-    availability: "window-unverified",
+    availability: "repeatable",
     shopId: "madain-sari.morrison.weapon-shop",
     shopName: "Morrison's Shop (Madain Sari)",
     cost: { currency: "gil", amount: 500 },
-    conditions: "GameFAQs Items and Shops list Mage Masher for 500 Gil at Madain Sari, and RPGClassics also lists it in the village stock. These PlayStation tables do not establish the exact opening point, later restock window, or current-release displayed menu; check Morrison's stock if the item count needs another copy.",
+    conditions: "GameFAQs Shops and RPGClassics list Mage Masher for 500 Gil at Madain Sari. TozAnarkand's Italian weapon reference maps Tritamago to Mage Masher by its anti-mage description and price, and lists the seller on Discs II–IV. This supports a repeatable published PlayStation route; check Morrison's displayed menu if another copy is needed because current-release stock is unverified.",
     walkthroughObjectiveIds: ["disc-2.madain-sari.morrison-stock-review"],
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "gamefaqs-madain-sari-71891"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "gamefaqs-madain-sari-71891", "tozanarkand-weapons"],
   },
 ];
 
@@ -10116,13 +10122,13 @@ const mythrilDaggerSupplementPaths: ItemAcquisitionPath[] = [
     chapterId: "disc-2.madain-sari",
     method: "shop",
     quantity: 1,
-    availability: "window-unverified",
+    availability: "repeatable",
     shopId: "madain-sari.morrison.weapon-shop",
     shopName: "Morrison's Shop (Madain Sari)",
     cost: { currency: "gil", amount: 950 },
-    conditions: "GameFAQs Items and Shops list Mythril Dagger for 950 Gil at Madain Sari, and RPGClassics lists the same seller. The published tables do not establish its exact opening point, later restock window, or current-release displayed stock; check Morrison's inventory if another copy is needed.",
+    conditions: "GameFAQs Shops and RPGClassics list Mythril Dagger for 950 Gil at Madain Sari. TozAnarkand's Italian weapon reference maps Daga di mithril by its item description and price and lists the seller on Discs II–IV. This supports a repeatable published PlayStation route; check Morrison's displayed menu if another copy is needed because current-release stock is unverified.",
     walkthroughObjectiveIds: ["disc-2.madain-sari.morrison-stock-review"],
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "gamefaqs-madain-sari-71891"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "gamefaqs-madain-sari-71891", "tozanarkand-weapons"],
   },
   {
     id: "item-path.disc-3.the-home-front.mythril-dagger-alexandria-shop",
@@ -10155,6 +10161,21 @@ const mythrilDaggerSupplementPaths: ItemAcquisitionPath[] = [
     sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-on-the-high-seas-71891", "ffwiki-shops", "ffonline-esto-gaza", "rapla-ff9-shops-disc3-4", "memoriasff-ff9-shops"],
   },
 ];
+
+const multinaRacketMadainSariPath: ItemAcquisitionPath = {
+  id: "item-path.disc-2.madain-sari.multina-racket-morrison-shop",
+  itemId: "game-item.multina-racket",
+  chapterId: "disc-2.madain-sari",
+  method: "shop",
+  quantity: 1,
+  availability: "repeatable",
+  shopId: "madain-sari.morrison.weapon-shop",
+  shopName: "Morrison's Mogshop (Madain Sari)",
+  cost: { currency: "gil", amount: 750 },
+  conditions: "GameFAQs Shops and RPGClassics list Multina Racket for 750 Gil at Madain Sari. TozAnarkand's Italian weapon reference maps Multiracchetta by its name, racket description, abilities, and price and lists the seller on Discs II–IV. This supports a repeatable published PlayStation route; current-release displayed stock remains unverified.",
+  walkthroughObjectiveIds: ["disc-2.madain-sari.morrison-stock-review"],
+  sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "gamefaqs-madain-sari-71891", "tozanarkand-weapons"],
+};
 
 const redHatEstoGazaPath: ItemAcquisitionPath = {
   id: "item-path.disc-3.lost-continent.red-hat-esto-gaza-shop",
@@ -10925,6 +10946,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...daggerAdditionalPaths,
   ...mageMasherSupplementPaths,
   ...mythrilDaggerSupplementPaths,
+  multinaRacketMadainSariPath,
   redHatEstoGazaPath,
   ...zidaneEndgameActionLearningEquipmentPaths,
   ...amarantActionLearningEquipmentPaths,
@@ -14126,7 +14148,8 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     shopId: "madain-sari.morrison.weapon-shop",
     shopName: "Morrison's Shop (Madain Sari)",
     cost: { currency: "gil", amount: 1000 },
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-madain-sari-71891", "rpgclassics-armor"],
+    walkthroughObjectiveIds: ["disc-2.madain-sari.morrison-stock-review"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-madain-sari-71891", "rpgclassics-armor", "tozanarkand-armor"],
   },
   {
     id: "item-path.disc-3.the-home-front.magic-armlet-shop",
@@ -14198,7 +14221,8 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     shopId: "madain-sari.morrison.weapon-shop",
     shopName: "Morrison's Shop (Madain Sari)",
     cost: { currency: "gil", amount: 800 },
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-madain-sari-71891", "rpgclassics-armor"],
+    walkthroughObjectiveIds: ["disc-2.madain-sari.morrison-stock-review"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-madain-sari-71891", "rpgclassics-armor", "tozanarkand-armor"],
   },
   {
     id: "item-path.disc-3.the-home-front.lamias-tiara-shop",
@@ -14298,8 +14322,9 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     shopId: "madain-sari.morrison.weapon-shop",
     shopName: "Morrison's Shop (Madain Sari)",
     cost: { currency: "gil", amount: 2900 },
-    conditions: "Morrison's Madain Sari shop lists Survival Vest for 2,900 Gil. This town is first reached after Fossil Roo, providing a documented later purchase route.",
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-madain-sari-71891", "rpgclassics-armor"],
+    conditions: "GameFAQs Shops and RPGClassics list Survival Vest for 2,900 Gil at Madain Sari. TozAnarkand's Italian armor reference maps Salvagente by its price and equipment description and lists this seller on Discs II–IV. This is a published later purchase route; current-release displayed stock remains unverified.",
+    walkthroughObjectiveIds: ["disc-2.madain-sari.morrison-stock-review"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-madain-sari-71891", "rpgclassics-armor", "tozanarkand-armor"],
   },
   {
     id: "item-path.disc-3.the-home-front.survival-vest-alexandria-shop",
@@ -16098,6 +16123,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     shopName: "Morrison's Mogshop (Madain Sari)",
     cost: { currency: "gil", amount: 200 },
     conditions: "GameFAQs lists Pinwheel for 200 Gil at Madain Sari; Final Fantasy Wiki says it is available once Amarant joins. The published references do not verify the live menu by release/build.",
+    walkthroughObjectiveIds: ["disc-2.madain-sari.morrison-stock-review"],
     sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-madain-sari-71891", "ffwiki-pinwheel"],
   },
   {
@@ -19718,8 +19744,9 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     shopId: "madain-sari.morrison.weapon-shop",
     shopName: "Morrison's Mogshop (Madain Sari)",
     cost: { currency: "gil", amount: 1600 },
-    conditions: "GameFAQs and RPGClassics list Adaman Vest for 1,600 Gil in Morrison's Madain Sari Mogshop.",
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-madain-sari-71891", "rpgclassics-armor", "rpgclassics-shops"],
+    conditions: "GameFAQs Shops and RPGClassics list Adaman Vest for 1,600 Gil in Morrison's Madain Sari Mogshop. TozAnarkand's Italian armor reference maps Giubba Adaman by name, price, and abilities and lists this seller on Discs II–IV. This is a published repeatable seller route; current-release displayed stock remains unverified.",
+    walkthroughObjectiveIds: ["disc-2.madain-sari.morrison-stock-review"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-madain-sari-71891", "rpgclassics-armor", "rpgclassics-shops", "tozanarkand-armor"],
   },
   {
     id: "item-path.disc-2.return-to-alexandria.ralvuimago-oak-staff-steal",
@@ -19924,8 +19951,9 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     shopId: "madain-sari.morrison.weapon-shop",
     shopName: "Morrison's Mogshop (Madain Sari)",
     cost: { currency: "gil", amount: 5000 },
-    conditions: "Morrison lists Poison Knuckles for 5,000 Gil; the shop remains a documented recovery source after Scarlet Hair's fight.",
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-madain-sari-71891", "rpgclassics-shops"],
+    conditions: "GameFAQs Shops and RPGClassics list Poison Knuckles for 5,000 Gil at Madain Sari. TozAnarkand's weapon reference lists the same price and Madain Sari seller on Discs II–IV. This remains a published recovery source after Scarlet Hair's fight; current-release displayed stock is unverified.",
+    walkthroughObjectiveIds: ["disc-2.madain-sari.morrison-stock-review"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-madain-sari-71891", "rpgclassics-shops", "tozanarkand-weapons"],
   },
   {
     id: "item-path.disc-3.the-home-front.poison-knuckles-alexandria-shop",
@@ -20703,8 +20731,9 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     shopId: "madain-sari.morrison.weapon-shop",
     shopName: "Morrison's Shop (Madain Sari)",
     cost: { currency: "gil", amount: 2700 },
-    conditions: "Buy Golem's Flute from Morrison's Madain Sari shop; the Disc III/IV stock remains available on the later return.",
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-weapons"],
+    conditions: "GameFAQs Shops and RPGClassics list Golem's Flute for 2,700 Gil at Madain Sari. TozAnarkand's Italian weapon reference maps Flauto di Golem by name, price, and abilities and lists this seller on Discs II–IV. This is a published repeatable route; current-release displayed stock remains unverified.",
+    walkthroughObjectiveIds: ["disc-2.madain-sari.morrison-stock-review"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-weapons", "tozanarkand-weapons"],
   },
   {
     id: "item-path.disc-3.aerial-exploration.whale-whisker-chocograph-ocean",

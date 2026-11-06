@@ -173,13 +173,13 @@ test("Ritual Hat later shop routes follow published seller windows without claim
     "treno.weapon-shop.disc-3-4",
   ]);
   assert.deepEqual(paths.map((path) => path?.cost?.amount), [1000, 1000, 1000, 1000]);
-  assert.deepEqual(paths.map((path) => path?.availability), ["window-unverified", "window-unverified", "repeatable", "repeatable"]);
+  assert.deepEqual(paths.map((path) => path?.availability), ["window-unverified", "repeatable", "repeatable", "repeatable"]);
   assert.ok(paths.every((path) => path?.itemId === "game-item.ritual-hat"));
   assert.ok(paths.every((path) => sourceIds.every((sourceId) => path?.sourceIds.includes(sourceId))));
   assert.ok(paths.every((path) => path?.sourceIds.every((sourceId) => itemById.get(path.itemId)?.sourceIds.includes(sourceId))));
   assert.equal(paths[0]?.recommendedBeforeChapterId, "disc-4.return-to-gaia");
   assert.match(paths[0]?.conditions ?? "", /Discs II–III.*separate Disc IV list omits it/);
-  assert.match(paths[1]?.conditions ?? "", /do not establish its opening point or later restock behavior/);
+  assert.match(paths[1]?.conditions ?? "", /lists Madain Sari on Discs II–IV/);
   assert.equal(itemAcquisitionPaths.some((path) => path.itemId === "game-item.ritual-hat" && /daguerreo/i.test(path.shopName ?? "")), false);
 
   for (const path of paths) {
@@ -191,6 +191,57 @@ test("Ritual Hat later shop routes follow published seller windows without claim
   assert.ok(getStep("disc-3.the-home-front", "home-front-shop-preparation")?.objectiveIds?.includes("disc-3.the-home-front.alexandria-weapon-shop-stock"));
   assert.ok(getStep("disc-3.card-tournament", "card-tournament-treno-weapon-shop-stock")?.objectiveIds?.includes("disc-3.card-tournament.treno-weapon-shop-stock"));
   assert.ok(getStep("disc-3.aerial-exploration", "aerial-bmv-inventory")?.detail?.includes("Ritual Hat (1,000)"));
+});
+
+test("TozAnarkand crosswalk covers Morrison's equipment stock across published Discs II–IV", () => {
+  const weaponSourceId = "tozanarkand-weapons";
+  const armorSourceId = "tozanarkand-armor";
+  const equipmentRoutes = [
+    ["item-path.disc-2.madain-sari.dagger-morrison-shop", "game-item.dagger", 320, weaponSourceId],
+    ["item-path.disc-2.madain-sari.mage-masher-morrison-shop", "game-item.mage-masher", 500, weaponSourceId],
+    ["item-path.disc-2.madain-sari.mythril-dagger-morrison-shop", "game-item.mythril-dagger", 950, weaponSourceId],
+    ["item-path.disc-2.madain-sari.gladius-shop", "game-item.gladius", 2300, weaponSourceId],
+    ["item-path.disc-2.madain-sari.multina-racket-morrison-shop", "game-item.multina-racket", 750, weaponSourceId],
+    ["item-path.disc-2.madain-sari.poison-knuckles-shop", "game-item.poison-knuckles", 5000, weaponSourceId],
+    ["item-path.disc-2.madain-sari.golems-flute-shop", "game-item.golems-flute", 2700, weaponSourceId],
+    ["item-path.disc-2.madain-sari.magic-armlet-shop", "game-item.magic-armlet", 1000, armorSourceId],
+    ["item-path.disc-2.madain-sari.lamias-tiara-shop", "game-item.lamias-tiara", 800, armorSourceId],
+    ["item-path.disc-2.madain-sari.ritual-hat-madain-sari-shop", "game-item.ritual-hat", 1000, armorSourceId],
+    ["item-path.disc-2.madain-sari.adaman-vest-morrison-mogshop", "game-item.adaman-vest", 1600, armorSourceId],
+    ["item-path.disc-2.return-to-madain-sari.magician-cloak-morrison-mogshop", "game-item.magician-cloak", 1850, armorSourceId],
+    ["item-path.disc-2.madain-sari.survival-vest-shop", "game-item.survival-vest", 2900, armorSourceId],
+  ];
+  const objective = objectives.find((entry) => entry.id === "disc-2.madain-sari.morrison-stock-review");
+  const sourceById = new Map(sources.map((source) => [source.id, source]));
+  const itemById = new Map(gameItems.map((item) => [item.id, item]));
+  const getStep = (chapterId, stepId) => walkthroughChapters.find((chapter) => chapter.areaId === chapterId)
+    ?.sections.flatMap((section) => section.steps).find((step) => step.id === stepId);
+
+  assert.equal(equipmentRoutes.length, 13);
+  assert.ok(objective?.sourceIds.includes(weaponSourceId));
+  assert.ok(objective?.sourceIds.includes(armorSourceId));
+  assert.ok(objective?.chapterIds.includes("disc-2.madain-sari"));
+  assert.ok(objective?.chapterIds.includes("disc-2.return-to-madain-sari"));
+  assert.ok(objective?.sourceIds.includes("gamefaqs-return-to-madain-sari-71891"));
+  for (const [pathId, itemId, price, sourceId] of equipmentRoutes) {
+    const path = itemAcquisitionPaths.find((entry) => entry.id === pathId);
+    assert.ok(path, `${pathId} exists`);
+    assert.equal(path?.itemId, itemId);
+    assert.equal(path?.shopId, "madain-sari.morrison.weapon-shop");
+    assert.equal(path?.cost?.amount, price);
+    assert.equal(path?.availability, "repeatable");
+    assert.ok(path?.sourceIds.includes(sourceId), `${pathId} cites its TozAnarkand reference`);
+    assert.ok(itemById.get(itemId)?.sourceIds.includes(sourceId), `${itemId} cites its TozAnarkand reference`);
+    assert.ok(path?.walkthroughObjectiveIds?.includes("disc-2.madain-sari.morrison-stock-review"));
+    assert.ok(sourceById.get(sourceId));
+  }
+  assert.ok(getStep("disc-2.madain-sari", "madain-sari-departure-check")?.objectiveIds?.includes("disc-2.madain-sari.morrison-stock-review"));
+  const returnShopStep = getStep("disc-2.return-to-madain-sari", "return-madain-morrison-stock-review");
+  assert.ok(returnShopStep?.objectiveIds?.includes("disc-2.madain-sari.morrison-stock-review"));
+  assert.match(returnShopStep?.detail ?? "", /current-release behavior/);
+  const shopStepDetail = getStep("disc-2.madain-sari", "madain-sari-morrison-shop")?.detail ?? "";
+  assert.match(shopStepDetail, /13 Morrison items.*Discs II–IV/);
+  assert.match(shopStepDetail, /Pinwheel is listed separately/);
 });
 
 test("first-visit Dragon's Gate supplies map to separate source-scoped routes", () => {
