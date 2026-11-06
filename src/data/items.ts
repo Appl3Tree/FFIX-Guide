@@ -18383,6 +18383,17 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     sourceIds: chainMailReferenceSources,
   },
   {
+    id: "item-path.disc-2.cleyra.beatrix-save-the-queen-equipped",
+    itemId: "game-item.save-the-queen",
+    chapterId: "disc-2.cleyra",
+    method: "starting-equipment",
+    quantity: 1,
+    availability: "conditional",
+    conditions: "The GameFAQs item reference lists Save the Queen equipped on Beatrix during Disc II and says it cannot be unequipped. This locked character-equipment source is not a copy available in the player's inventory.",
+    notes: "Recorded alongside Beatrix's locked Chain Mail to distinguish her equipment from collectible Save the Queen copies.",
+    sourceIds: ["gamefaqs-items-71891"],
+  },
+  {
     id: "item-path.disc-2.return-to-lindblum.chain-mail-shop",
     itemId: "game-item.chain-mail",
     chapterId: "disc-2.return-to-lindblum",
