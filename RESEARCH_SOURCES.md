@@ -1,5 +1,10 @@
 # Research sources and method
 
+## Atla Mythril Gloves price cross-check (2026-11-05)
+
+- [icksmehl's Disc I Shops table](https://www.icksmehl.de/spiele/final-fantasy-9/shops/cd-1/) explicitly labels the disc and lists Mithrilfäustling for 980 Gil in Burmecia's Mogshop. Its separate [glove reference](https://www.icksmehl.de/spiele/final-fantasy-9/ausruestung/handschuhe/) also gives 980 Gil and names Burmecia as a seller. The English identity is cross-checked against the older [GameFAQs Shop Lists](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/9772) and [Equipment List](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/33383), plus [Caves of Narshe](https://www.cavesofnarshe.com/ff9/map.php?disc=2), which list Mythril Gloves at 980 Gil.
+- The newer [GameFAQs Shops table](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops) lists Atla's row at 720 Gil but lists Mythril Gloves for 980 Gil at Summit Station, Treno, and Cleyra; 720 Gil is also the listed Silver Gloves price. The catalog keeps 980 Gil as the better-supported published price and treats the 720 row as a likely table typo. icksmehl's explicit label is Disc I and does not establish Disc II return stock, current menu price, or release parity.
+
 ## Dragon's Gate first-visit stock cross-check (2026-11-05)
 
 - [icksmehl's Disc I Shops table](https://www.icksmehl.de/spiele/final-fantasy-9/shops/cd-1/) explicitly labels the Dragon's Gate merchant and lists seven supplies at the same prices as [GameFAQs Shops](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops): Potion (50 Gil), Phoenix Down (150), Echo Screen (50), Goldnadel (100), Antidote (50), Eye Drops (50), and Tent (800). Its German Goldnadel row is retained as a cross-language check for English Soft; the existing [translation table](https://finalfantasy.fandom.com/wiki/Final_Fantasy_IX_translations) and [Game8 Gold Needle entry](https://game8.jp/ff9/321297) map Japanese 金の針 to Soft.

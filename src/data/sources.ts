@@ -4261,7 +4261,15 @@ export const sources = [
     publisher: "icksmehl.de / The Wargod",
     url: "https://www.icksmehl.de/spiele/final-fantasy-9/shops/cd-1/",
     accessed: "2026-11-05",
-    notes: "Its explicitly Disc I shop table names Lindblum's Dragon's Gate merchant and lists Potion (50 Gil), Phönixfeder/Phoenix Down (150), Echokraut/Echo Screen (50), Goldnadel (100), Antidot/Antidote (50), Augentropfen/Eye Drops (50), and Zelt/Tent (800). These match the prices in GameFAQs Shops' initially unlabeled Dragon's Gate table. Goldnadel is retained as the source's German label for the Soft cross-check; the existing translation table maps Japanese 金の針 (Gold Needle) to English Soft. Its Disc I Dragon's Gate list omits Hi-Potion; this is table-scoped counterevidence to Quest Compendium's unpriced search snippet, not proof of unavailable stock. These tables support a published Disc I inventory, not exact last-access timing, a specific game build, or modern live stock.",
+    notes: "Its explicitly Disc I shop table names Lindblum's Dragon's Gate merchant and lists Potion (50 Gil), Phönixfeder/Phoenix Down (150), Echokraut/Echo Screen (50), Goldnadel (100), Antidot/Antidote (50), Augentropfen/Eye Drops (50), and Zelt/Tent (800). These match the prices in GameFAQs Shops' initially unlabeled Dragon's Gate table. Goldnadel is retained as the source's German label for the Soft cross-check; the existing translation table maps Japanese 金の針 (Gold Needle) to English Soft. Its Disc I Burmecia Mogshop table also lists Mithrilfäustling for 980 Gil; this supports the published Disc I price only, not Disc II return stock or a live menu. Its Disc I Dragon's Gate list omits Hi-Potion; this is table-scoped counterevidence to Quest Compendium's unpriced search snippet, not proof of unavailable stock. These tables support a published Disc I inventory, not exact last-access timing, a specific game build, or modern live stock.",
+  },
+  {
+    id: "icksmehl-equipment-gloves",
+    title: "Ausrüstung (Handschuhe)",
+    publisher: "icksmehl.de / The Wargod",
+    url: "https://www.icksmehl.de/spiele/final-fantasy-9/ausruestung/handschuhe/",
+    accessed: "2026-11-05",
+    notes: "Its glove reference lists Mithrilfäustling for 980 Gil and includes Burmecia among its purchase locations. The Disc I Shops page separately places the same German name and price in Burmecia's Mogshop. This cross-language evidence matches English Mythril Gloves listings for 980 Gil in the older GameFAQs Shop Lists and Equipment List and Caves of Narshe, against the newer GameFAQs Shops Atla row at 720 Gil. It corroborates a published price, not Disc II stock, live menu behavior, or release parity.",
   },
   {
     id: "icksmehl-shops-disc-3",

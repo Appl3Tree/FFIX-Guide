@@ -5111,6 +5111,8 @@ const atlaDisc2Paths = itemAcquisitionPaths.filter((path) =>
 const atlaDisc2ItemIds = new Set(atlaDisc2Paths.map((path) => path.itemId));
 const atlaDisc2StockObjectiveId = "disc-2.journey-to-cleyra.atla-mogshop-stock";
 const atlaDisc2StockObjective = objectives.find((objective) => objective.id === atlaDisc2StockObjectiveId);
+const icksmehlDisc1Shops = sources.find((source) => source.id === "icksmehl-shops-disc-1");
+const icksmehlGloveReference = sources.find((source) => source.id === "icksmehl-equipment-gloves");
 if (atlaDisc2Paths.length !== atlaDisc2ShopPrices.size || atlaDisc2ItemIds.size !== atlaDisc2ShopPrices.size) {
   errors.push(`Atla's Disc II Mogshop must have exactly ${atlaDisc2ShopPrices.size} distinct priced product paths; found ${atlaDisc2Paths.length} paths for ${atlaDisc2ItemIds.size} products.`);
 }
@@ -5142,6 +5144,17 @@ for (const [itemId, price] of atlaDisc2ShopPrices) {
     errors.push("Atla's Disc II Mythril Gloves path must cite the older GameFAQs shop list supporting the 980-Gil price.");
   }
   if (itemId === "game-item.mythril-gloves" &&
+    (!path.sourceIds.includes("icksmehl-shops-disc-1") ||
+      !path.sourceIds.includes("icksmehl-equipment-gloves") ||
+      !gameItems.find((item) => item.id === itemId)?.sourceIds.includes("icksmehl-shops-disc-1") ||
+      !gameItems.find((item) => item.id === itemId)?.sourceIds.includes("icksmehl-equipment-gloves") ||
+      !icksmehlDisc1Shops?.notes.includes("Mithrilfäustling for 980 Gil") ||
+      !icksmehlDisc1Shops.notes.includes("not Disc II return stock") ||
+      !icksmehlGloveReference?.notes.includes("Burmecia among its purchase locations") ||
+      !icksmehlGloveReference.notes.includes("not Disc II stock"))) {
+    errors.push("Atla's Mythril Gloves price cross-check must retain icksmehl's German Disc I table, the glove reference, and their Disc II stock limitation.");
+  }
+  if (itemId === "game-item.mythril-gloves" &&
     (!path.conditions?.includes("720 Gil") || !path.conditions.includes("likely table typo"))) {
     errors.push("Atla's Disc II Mythril Gloves path must retain the sourced 720-versus-980-Gil discrepancy note.");
   }
@@ -5167,10 +5180,18 @@ const atlaDisc2Instruction = walkthroughChapters
   .find((chapter) => chapter.areaId === "disc-2.journey-to-cleyra")
   ?.sections.flatMap((section) => section.steps)
   .find((step) => step.id === "journey-cleyra-atla-mogshop-return");
+const atlaDisc2ApproachSection = walkthroughChapters
+  .find((chapter) => chapter.areaId === "disc-2.journey-to-cleyra")
+  ?.sections.find((section) => section.id === "optional-cleyra-approach");
 if (!atlaDisc2Instruction || !atlaDisc2Instruction.text.includes("Atla's Mogshop on Disc II") ||
   !atlaDisc2Instruction.detail?.includes("not the accessibility of every Disc I chest room") ||
   !atlaDisc2Instruction.objectiveIds?.includes(atlaDisc2StockObjectiveId)) {
   errors.push("The optional Atla return needs a walkthrough instruction that preserves its Disc II access scope.");
+}
+if (!atlaDisc2ApproachSection?.sourceIds.includes("icksmehl-shops-disc-1") ||
+  !atlaDisc2ApproachSection.sourceIds.includes("icksmehl-equipment-gloves") ||
+  !atlaDisc2Instruction?.detail?.includes("supports the Disc I price only")) {
+  errors.push("The Atla Mythril Gloves price note must cite icksmehl's Disc I shop and glove references with their limited scope.");
 }
 console.log(`Atla's Disc II Mogshop: ${atlaDisc2ItemIds.size}/${atlaDisc2ShopPrices.size} sourced stock paths linked to the pre-Cleyra checkpoint.`);
 const cleyraShopPaths = itemAcquisitionPaths.filter((path) =>
