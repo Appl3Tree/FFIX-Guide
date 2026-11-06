@@ -1,5 +1,5 @@
 import type { WalkthroughChapter } from "./guide";
-import { tantarianPreparationGuidance } from "./preparationGuidance.ts";
+import { meltigeminiPreparationGuidance, tantarianPreparationGuidance } from "./preparationGuidance.ts";
 import { chocographMapObjectiveId, chocographPieceObjectiveId } from "./chocobo.ts";
 import { ragtimeMouseQuestions, type RagtimeMouseQuestion } from "./ragtimeMouse.ts";
 
@@ -1654,6 +1654,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         title: "Broken wall — take Mog's story Ribbon and defeat Meltigemini",
         summary: "The scenes force Eiko into the active party, remove Vivi, and award Mog's Ribbon automatically. Prepare for Virus and Venom before the one-time boss fight.",
         sourceIds: ["gamefaqs-lost-continent-71891", "gamefaqs-enemy-list-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-portal-to-another-world-71891", "gamefaqs-return-to-gaia-71891", "jegged-mount-gulug", "gamerguides-mount-gulug", "elitegrindlab-mount-gulug", "gamefaqs-boss-guide-31490", "gamefaqs-walkthrough-gbness-26505", "kamigame-meltigemini"],
+        preparationGuidance: meltigeminiPreparationGuidance,
         steps: [
           {
             id: "lost-continent-mog-ribbon-story",

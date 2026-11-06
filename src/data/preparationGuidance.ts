@@ -19,6 +19,15 @@ export const garganRooLevelingPreparationGuidance: ChapterPreparationGuidance = 
   sourceIds: ["gamerguides-gargan-roo", "gamefaqs-treno-71891", "gamefaqs-perfect-game-41181"],
 };
 
+export const meltigeminiPreparationGuidance: ChapterPreparationGuidance = {
+  levelRationale: "Meltigemini's Level 42 is the boss's stat, not a party-level target. Kamigame recommends around party Level 35 as a safe mark, but this is one Japanese guide; the reviewed route references do not establish a universal target, so none is set here.",
+  difficultyAssessment: "Gbness labels the fight Hard and Blackestmage calls it Rough. These are subjective PlayStation-guide ratings that differ, not a tested or objective difficulty result.",
+  optionalGrinding: "No consistent numeric grind target is supported. Kamigame says to level in Mount Gulug if the party is below about Level 35; treat that as a single-source comfort suggestion, not a requirement. The boss's Level 42 is not the party target.",
+  setupAdvice: "Choose the other three party members before the story transition: Vivi leaves and Eiko is forced in. Equip Antibody to block Poison and Venom, and carry Vaccines for Viral Smoke's Virus; Antibody does not prevent Virus, which the PS1 guides say blocks AP from the fight. Keep Eiko ready to heal, or use Quina's White Wind if available; Shell or Regen can help. Devil Killer benefits physical attackers, and Mini may sharply reduce the boss's damage if it lands. Holy or non-elemental attacks are the safe damage advice: Fire is called a weakness by several route references but is listed as absorbed in one PlayStation enemy table. Steal while the party is stable; prioritize Golden Hairpin if desired and do not spend too many turns on the later-recoverable armor.",
+  confidence: "disputed",
+  sourceIds: ["gamefaqs-lost-continent-71891", "jegged-mount-gulug", "elitegrindlab-mount-gulug", "gamefaqs-boss-guide-31490", "gamefaqs-walkthrough-gbness-26505", "kamigame-meltigemini"],
+};
+
 export const blackWaltz2PreparationGuidance: ChapterPreparationGuidance = {
   suggestedLevelRange: { min: 5, max: 6 },
   levelRationale: "Kamigame suggests party Lv. 5–6 or higher as an HP buffer for Black Waltz 2's party-wide Fira. This is one Japanese source with no identified build or platform; reviewed original PlayStation route guides list the boss at Lv. 6 but do not set a standard party-level target. The range is optional guidance, not a minimum or cap.",

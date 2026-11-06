@@ -97,6 +97,22 @@ test("Ralvuimago preparation is shared by the bestiary and return-ride checkpoin
   assert.ok(ralvuimago.preparationGuidance.sourceIds.every((sourceId) => preparationSection.sourceIds.includes(sourceId)));
 });
 
+test("Meltigemini preparation is shared by the bestiary and Mount Gulug boss checkpoint", () => {
+  const meltigemini = enemyRecords.find((entry) => entry.id === "enemy.meltigemini");
+  const preparationSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.lost-continent")
+    ?.sections.find((section) => section.id === "lost-continent-gulug-boss");
+
+  assert.ok(meltigemini?.preparationGuidance);
+  assert.ok(preparationSection?.preparationGuidance);
+  assert.strictEqual(preparationSection.preparationGuidance, meltigemini.preparationGuidance);
+  assert.equal(meltigemini.preparationGuidance.suggestedLevelRange, undefined);
+  assert.match(meltigemini.preparationGuidance.levelRationale, /around party Level 35 as a safe mark/);
+  assert.match(meltigemini.preparationGuidance.levelRationale, /one Japanese guide/);
+  assert.match(meltigemini.preparationGuidance.optionalGrinding, /single-source comfort suggestion, not a requirement/);
+  assert.match(meltigemini.preparationGuidance.setupAdvice, /Virus, which the PS1 guides say blocks AP/);
+  assert.ok(meltigemini.preparationGuidance.sourceIds.every((sourceId) => preparationSection.sourceIds.includes(sourceId)));
+});
+
 test("Kraken tentacle profiles preserve the PlayStation monster table's empty drop slots", () => {
   const slots = ["always", "common", "uncommon", "rare"];
 
