@@ -207,6 +207,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
   ],
   "game-item.demons-mail": [
     "disc-2.return-to-alexandria",
+    "disc-3.on-the-high-seas",
     "disc-3.lost-continent",
     "disc-3.aerial-exploration",
     "disc-3.ipsens-castle"
@@ -291,6 +292,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-4.return-to-gaia"
   ],
   "game-item.gaia-gear": [
+    "disc-3.on-the-high-seas",
     "disc-3.forgotten-continent",
     "disc-3.lost-continent",
     "disc-3.aerial-exploration",
@@ -828,6 +830,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-3.lost-continent"
   ],
   "game-item.shield-armor": [
+    "disc-3.on-the-high-seas",
     "disc-3.forgotten-continent",
     "disc-3.ipsens-castle"
   ],
@@ -942,6 +945,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-4.memoria"
   ],
   "game-item.opal": [
+    "disc-3.on-the-high-seas",
     "disc-3.lost-continent",
     "disc-3.aerial-exploration",
     "disc-3.ipsens-castle",
@@ -950,6 +954,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-4.memoria"
   ],
   "game-item.topaz": [
+    "disc-3.on-the-high-seas",
     "disc-3.lost-continent",
     "disc-3.aerial-exploration",
     "disc-3.ipsens-castle",
@@ -1013,6 +1018,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
   ],
   "game-item.sapphire": [
     "disc-2.conde-petie-mountain-path",
+    "disc-3.on-the-high-seas",
     "disc-3.picking-up-the-trail",
     "disc-3.desert-palace",
     "disc-3.lost-continent",
@@ -1261,6 +1267,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-4.return-to-gaia"
   ],
   "game-item.holy-miter": [
+    "disc-3.aerial-exploration",
     "disc-3.portal-to-another-world",
     "disc-4.return-to-gaia"
   ],

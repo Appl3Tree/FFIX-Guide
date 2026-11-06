@@ -3,7 +3,7 @@ import test from "node:test";
 import { missables, objectives } from "../src/data/guide.ts";
 import { sources } from "../src/data/sources.ts";
 import { enemyEncounters, enemyRecords } from "../src/data/enemies.ts";
-import { equipmentAbilityClaims, gameItems, itemAcquisitionPaths, itemCategoryGuidance, itemCatalogCoverage, sourceInventoryTargets } from "../src/data/items.ts";
+import { chocographItemRewardPaths, equipmentAbilityClaims, gameItems, itemAcquisitionPaths, itemCategoryGuidance, itemCatalogCoverage, sourceInventoryTargets } from "../src/data/items.ts";
 import { synthesisRecipes } from "../src/data/synthesis.ts";
 import { walkthroughChapters } from "../src/data/walkthrough.ts";
 
@@ -1403,7 +1403,7 @@ test("Soft acquisition paths include repeatable shops and late-game recovery rou
     ["item-path.disc-3.on-the-high-seas.soft-alexandria-shop", "alexandria.item-shop.disc-3-4", "shop"],
   ];
 
-  assert.equal(softPaths.length, 35);
+  assert.equal(softPaths.length, 36);
   assert.ok(gameItems.find((item) => item.id === "game-item.soft")?.sourceIds.includes("gamefaqs-shops-71891"));
   assert.ok(gameItems.find((item) => item.id === "game-item.soft")?.sourceIds.includes("game8-lindblum-post-attack"));
   for (const [pathId, shopId, method] of shops) {
@@ -1774,7 +1774,7 @@ test("Rebirth Ring records its acquisition sources and synthesis ingredients", (
   assert.equal(blackCatPeridot?.availability, "repeatable");
   assert.ok(blackCatPeridot?.sourceIds.includes("gamefaqs-shops-71891"));
   assert.equal(peridotPaths.length, 29);
-  assert.equal(orePaths.length, 80);
+  assert.equal(orePaths.length, 83);
   for (const id of [
     "item-path.disc-2.battle-of-iifa-tree.mistodon-upper-pair-ore-common-steal",
     "item-path.disc-2.battle-of-iifa-tree.mistodon-after-dagger-ore-common-steal",
@@ -3803,6 +3803,78 @@ test("the first two Chocographs and early Pinnacle Rocks chests have item paths"
   assert.match(chocographStep?.text ?? "", /2 Elixirs, 3 Hi-Potions, 4 Ethers, and 2 Germinas Boots/);
   assert.match(chocographStep?.text ?? "", /5 Potions, 5 Hi-Potions, 2 Tents, and 2 Cotton Robes/);
   assert.ok(pinnacleStep?.objectiveIds.includes("disc-1.exploring-lindblum-kingdom.pinnacle-rocks-pickups"));
+});
+
+test("all remaining GameFAQs Chocograph physical rewards have source-linked item paths", () => {
+  const expected = [
+    [3, "antidote", 10, "disc-3.on-the-high-seas"],
+    [5, "phoenix-down", 5, "disc-2.outer-continent"],
+    [6, "echo-screen", 5, "disc-3.on-the-high-seas"],
+    [6, "hi-potion", 7, "disc-3.on-the-high-seas"],
+    [6, "tent", 3, "disc-3.on-the-high-seas"],
+    [7, "ether", 5, "disc-3.on-the-high-seas"],
+    [7, "hi-potion", 7, "disc-3.on-the-high-seas"],
+    [8, "potion", 37, "disc-3.on-the-high-seas"],
+    [8, "magic-tag", 6, "disc-3.on-the-high-seas"],
+    [8, "shield-armor", 1, "disc-3.on-the-high-seas"],
+    [8, "gaia-gear", 1, "disc-3.on-the-high-seas"],
+    [9, "soft", 6, "disc-3.on-the-high-seas"],
+    [9, "ether", 4, "disc-3.on-the-high-seas"],
+    [10, "potion", 8, "disc-3.on-the-high-seas"],
+    [10, "phoenix-down", 4, "disc-3.on-the-high-seas"],
+    [10, "ether", 3, "disc-3.on-the-high-seas"],
+    [11, "remedy", 4, "disc-3.on-the-high-seas"],
+    [11, "elixir", 2, "disc-3.on-the-high-seas"],
+    [11, "rising-sun", 8, "disc-3.on-the-high-seas"],
+    [13, "ether", 7, "disc-3.on-the-high-seas"],
+    [13, "elixir", 2, "disc-3.on-the-high-seas"],
+    [15, "phoenix-down", 12, "disc-3.on-the-high-seas"],
+    [15, "ore", 14, "disc-3.on-the-high-seas"],
+    [16, "ore", 17, "disc-3.on-the-high-seas"],
+    [16, "ether", 5, "disc-3.on-the-high-seas"],
+    [16, "opal", 14, "disc-3.on-the-high-seas"],
+    [16, "demons-mail", 1, "disc-3.on-the-high-seas"],
+    [18, "ore", 27, "disc-3.aerial-exploration"],
+    [19, "opal", 9, "disc-3.on-the-high-seas"],
+    [19, "sapphire", 15, "disc-3.on-the-high-seas"],
+    [19, "topaz", 19, "disc-3.on-the-high-seas"],
+    [21, "amethyst", 21, "disc-3.aerial-exploration"],
+    [21, "garnet", 16, "disc-3.aerial-exploration"],
+    [22, "sapphire", 11, "disc-3.aerial-exploration"],
+    [23, "potion", 33, "disc-3.aerial-exploration"],
+    [23, "annoyntment", 15, "disc-3.aerial-exploration"],
+    [23, "holy-miter", 1, "disc-3.aerial-exploration"],
+    [24, "amethyst", 13, "disc-3.aerial-exploration"],
+  ];
+  const sourceId = "gamefaqs-chocobo-hot-cold-71891";
+  const source = sources.find((entry) => entry.id === sourceId);
+
+  assert.equal(chocographItemRewardPaths.length, expected.length);
+  assert.ok(source);
+  for (const [number, slug, quantity, chapterId] of expected) {
+    const itemId = `game-item.${slug}`;
+    const pathId = `item-path.${chapterId}.chocograph-${number}-${slug}-reward`;
+    const path = itemAcquisitionPaths.find((entry) => entry.id === pathId);
+    const item = gameItems.find((entry) => entry.id === itemId);
+    assert.ok(path, `${pathId} is missing`);
+    assert.equal(path.itemId, itemId);
+    assert.equal(path.chapterId, chapterId);
+    assert.equal(path.method, "chocograph");
+    assert.equal(path.quantity, quantity);
+    assert.ok(path.conditions?.includes(`Chocograph #${number}:`));
+    assert.ok(path.conditions?.includes("one-time Chocograph"));
+    assert.ok(path.walkthroughObjectiveIds?.length);
+    assert.ok(path.walkthroughObjectiveIds.every((objectiveId) => objectives.some((objective) => objective.id === objectiveId)));
+    assert.ok(path.sourceIds.includes(sourceId));
+    assert.ok(item?.sourceIds.includes(sourceId), `${itemId} is missing ${sourceId}`);
+  }
+
+  const physicalTreasurePaths = itemAcquisitionPaths.filter((path) =>
+    path.method === "chocograph" && path.itemId !== "game-item.chocograph-piece" && !path.itemId.startsWith("game-item.chocograph-"),
+  );
+  assert.equal(physicalTreasurePaths.length, 72);
+  assert.ok(chocographItemRewardPaths.find((path) => path.itemId === "game-item.antidote")?.notes?.includes("GameFAQs lists no ability requirement"));
+  assert.ok(chocographItemRewardPaths.find((path) => path.itemId === "game-item.echo-screen")?.notes?.includes("RPG Site lists Reef"));
 });
 
 test("Burmecia Arch's Hi-Potion and Tent chests have item paths", () => {
