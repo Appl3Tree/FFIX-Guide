@@ -1084,6 +1084,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-4.memoria"
   ],
   "game-item.black-robe": [
+    "disc-3.on-the-high-seas",
     "disc-3.aerial-exploration",
     "disc-4.return-to-gaia",
     "disc-4.memoria"
@@ -1273,7 +1274,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-4.memoria"
   ],
   "game-item.genji-gloves": [
-    "disc-3.aerial-exploration",
+    "disc-3.on-the-high-seas",
     "disc-4.memoria"
   ],
   "game-item.twist-headband": [
@@ -1281,7 +1282,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-4.return-to-gaia"
   ],
   "game-item.genji-helmet": [
-    "disc-3.aerial-exploration",
+    "disc-3.forgotten-continent",
     "disc-4.memoria"
   ],
   "game-item.extension": [

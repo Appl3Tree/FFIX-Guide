@@ -1,5 +1,11 @@
 # Research sources and method
 
+## Achievement item and sidequest routes (2026-11-05)
+
+- [Steam's achievement list](https://steamcommunity.com/stats/377840/achievements) establishes the tracked criteria. [GameFAQs Items](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/items) and its [Hot & Cold](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/chocobo-hot-and-cold), [On the High Seas](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/on-the-high-seas), [Return to Gaia](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/return-to-gaia), and [Memoria](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/memoria) sections locate Whale Whisker at Ocean Chocograph #18; Tiger Racket at Dive Spot #2; Ultima Weapon at Disc IV Dive Spot #5; and the three Genji pieces at Chocograph #21, Mountain Crack #3, Dive Spot #1, or their respective Maliris, Kraken, and Lich steals.
+- [GameFAQs Hippaul Racing](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/hippaul-racing) identifies Athlete Queen as Hippaul's level-80 reward. The guide's route mappings are regression-checked across Steam, iOS, Android, PS4, and Xbox catalogs.
+- These are published-guide routes, not current-release gameplay verification. FFIX was not installed or accessed, and CrossOver was not used.
+
 ## Wolf Insanity route checkpoint (2026-11-05)
 
 - [GameFAQs' original PlayStation walkthrough](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/9801) says Eiko has the Sapphire Gem when she joins and identifies Fenrir as the summon learned from it. Its [Mountain Path route](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/codie-petie-mountain-path) lists Eiko in the active party before Hilgigars, so that battle is an early sourced opportunity to summon Fenrir.
