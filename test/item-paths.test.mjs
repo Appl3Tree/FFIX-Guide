@@ -96,6 +96,7 @@ test("Memoria repeatable enemy loot paths cover the source tables and preserve t
 
 test("Rapla's armor table cross-checks Brigandine sellers and Linen Cuirass counterevidence", () => {
   const rapla = sources.find((entry) => entry.id === "rapla-ff9-armor");
+  const gamefaqsItems = sources.find((entry) => entry.id === "gamefaqs-items-71891");
   const brigandine = gameItems.find((item) => item.id === "game-item.brigandine");
   const brigandinePaths = [
     "item-path.disc-3.the-home-front.brigandine-alexandria-shop",
@@ -105,6 +106,7 @@ test("Rapla's armor table cross-checks Brigandine sellers and Linen Cuirass coun
     "item-path.disc-3.desert-palace.brigandine-mogshop",
   ].map((id) => itemAcquisitionPaths.find((path) => path.id === id));
   const linenAlexandria = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.the-home-front.linen-cuirass-alexandria-candidate");
+  const alexandriaBrigandine = brigandinePaths[0];
   const objective = objectives.find((entry) => entry.id === "disc-3.the-home-front.alexandria-weapon-shop-stock");
   const section = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.the-home-front")?.sections
     .find((entry) => entry.steps.some((step) => step.id === "home-front-shop-preparation"));
@@ -112,18 +114,28 @@ test("Rapla's armor table cross-checks Brigandine sellers and Linen Cuirass coun
 
   assert.equal(rapla?.accessed, "2026-11-06");
   assert.match(rapla?.notes ?? "", /Brigandine entry lists 4,300 Gil at Alexandria \(Discs III–IV\)/);
+  assert.match(gamefaqsItems?.notes ?? "", /2,150 Gil under Sell Value; the reference says shop prices are usually double that value, so 2,150 is not a listed buy price/);
   assert.match(rapla?.notes ?? "", /Linen Cuirass entry gives an 800-Gil purchase price.*omitting Alexandria/);
   assert.ok(brigandine?.sourceIds.includes("rapla-ff9-armor"));
   assert.equal(brigandinePaths.length, 5);
   assert.ok(brigandinePaths.every((path) => path?.cost?.amount === 4300 && path.sourceIds.includes("rapla-ff9-armor")));
+  assert.equal(alexandriaBrigandine?.availability, "repeatable");
+  assert.equal(alexandriaBrigandine?.shopName, "Alexandria Weapon Shop (Discs III–IV)");
+  assert.ok(["gamefaqs-items-71891", "gamefaqs-shops-71891", "icksmehl-shops-disc-3", "ffwiki-shops", "drslice-alexandria-armory"].every((id) => alexandriaBrigandine?.sourceIds.includes(id)));
+  assert.match(alexandriaBrigandine?.conditions ?? "", /2,150-Gil column is the sell value, not a buy price/);
+  assert.match(alexandriaBrigandine?.conditions ?? "", /GameFAQs Shops' detailed Alexandria Disc III–IV table omits Brigandine/);
+  assert.match(alexandriaBrigandine?.conditions ?? "", /repeatable original-PlayStation route at 4,300 Gil/);
+  assert.match(alexandriaBrigandine?.conditions ?? "", /DrSlice's Disc III armory lists 4,380 Gil/);
+  assert.match(alexandriaBrigandine?.conditions ?? "", /newer-release behavior remain unverified/);
   assert.ok(linenAlexandria);
   assert.equal(linenAlexandria.availability, "window-unverified");
   assert.ok(["ffdic-linen-cuirass", "rapla-ff9-armor", "ffsky-armor-shops"].every((id) => linenAlexandria.sourceIds.includes(id)));
   assert.match(linenAlexandria.conditions ?? "", /table-scoped omissions counter DrSlice's positive listing but do not prove absent live stock/);
   assert.ok(["rapla-ff9-armor", "ffdic-linen-cuirass", "ffsky-armor-shops"].every((id) => objective?.sourceIds.includes(id)));
   assert.ok(["rapla-ff9-armor", "ffdic-linen-cuirass", "ffsky-armor-shops"].every((id) => section?.sourceIds.includes(id)));
-  assert.match(step?.detail ?? "", /Rapla places Brigandine at Alexandria, Treno, and Lindblum on Discs III–IV/);
+  assert.match(step?.detail ?? "", /Rapla lists it at Alexandria, Treno, and Lindblum for 4,300 Gil on Discs III–IV/);
   assert.match(step?.detail ?? "", /FFDic's indexed row and FFSKY's 2004 armor matrix also omit Alexandria/);
+  assert.equal(step?.detailSummary, "Alexandria shop listings and source differences");
 });
 
 test("Conde Petie's Disc II–III tables link all Disc III shop recovery paths and preserve price conflicts", () => {

@@ -8356,7 +8356,7 @@ for (const [slug, itemId, price] of alexandriaLateStockExpectedPaths) {
 const alexandriaWeaponStockPaths = itemAcquisitionPaths.filter((path) =>
   path.chapterId === "disc-3.the-home-front" && path.method === "shop" && path.shopId === "alexandria.weapon-shop.disc-3-4",
 );
-const alexandriaBrigandineCandidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.the-home-front.brigandine-alexandria-shop");
+const alexandriaBrigandinePath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.the-home-front.brigandine-alexandria-shop");
 const raplaBrigandineSellerPathIds = [
   "item-path.disc-3.the-home-front.brigandine-alexandria-shop",
   "item-path.disc-3.card-tournament.brigandine-treno-shop",
@@ -8375,18 +8375,24 @@ if (
   !alexandriaWeaponShopObjective.sourceIds.includes("icksmehl-equipment-helmets") ||
   alexandriaWeaponStockPaths.length === 0 ||
   alexandriaWeaponStockPaths.some((path) => !path.walkthroughObjectiveIds?.includes(alexandriaWeaponShopObjectiveId)) ||
-  !alexandriaBrigandineCandidate ||
-  alexandriaBrigandineCandidate.availability !== "window-unverified" ||
-  alexandriaBrigandineCandidate.cost?.amount !== 4300 ||
-  !alexandriaBrigandineCandidate.sourceIds.includes("ffwiki-shops") ||
-  !alexandriaBrigandineCandidate.sourceIds.includes("drslice-alexandria-armory") ||
-  !alexandriaBrigandineCandidate.sourceIds.includes("icksmehl-shops-disc-3") ||
-  !alexandriaBrigandineCandidate.sourceIds.includes("rapla-ff9-armor") ||
-  !alexandriaBrigandineCandidate.conditions.includes("detailed Alexandria Disc III–IV weapon table omits the item") ||
-  !alexandriaBrigandineCandidate.conditions.includes("icksmehl's Disc III shop table") ||
-  !alexandriaBrigandineCandidate.conditions.includes("Rapla's directly readable original-PlayStation armor table") ||
-  !alexandriaBrigandineCandidate.conditions.includes("4,300 Gil") ||
-  !alexandriaBrigandineCandidate.conditions.includes("4,380 Gil") ||
+  !alexandriaBrigandinePath ||
+  alexandriaBrigandinePath.availability !== "repeatable" ||
+  alexandriaBrigandinePath.cost?.amount !== 4300 ||
+  alexandriaBrigandinePath.shopName !== "Alexandria Weapon Shop (Discs III–IV)" ||
+  !alexandriaBrigandinePath.sourceIds.includes("gamefaqs-items-71891") ||
+  !alexandriaBrigandinePath.sourceIds.includes("gamefaqs-shops-71891") ||
+  !alexandriaBrigandinePath.sourceIds.includes("ffwiki-shops") ||
+  !alexandriaBrigandinePath.sourceIds.includes("drslice-alexandria-armory") ||
+  !alexandriaBrigandinePath.sourceIds.includes("icksmehl-shops-disc-3") ||
+  !alexandriaBrigandinePath.sourceIds.includes("rapla-ff9-armor") ||
+  !alexandriaBrigandinePath.conditions.includes("2,150-Gil column is the sell value, not a buy price") ||
+  !alexandriaBrigandinePath.conditions.includes("detailed Alexandria Disc III–IV table omits Brigandine") ||
+  !alexandriaBrigandinePath.conditions.includes("Rapla explicitly dates Alexandria to Discs III–IV") ||
+  !alexandriaBrigandinePath.conditions.includes("repeatable original-PlayStation route at 4,300 Gil") ||
+  !alexandriaBrigandinePath.conditions.includes("DrSlice's Disc III armory lists 4,380 Gil") ||
+  !alexandriaBrigandinePath.conditions.includes("newer-release behavior remain unverified") ||
+  !sources.find((source) => source.id === "gamefaqs-items-71891")?.notes.includes("2,150 Gil under Sell Value") ||
+  !sources.find((source) => source.id === "gamefaqs-items-71891")?.notes.includes("not a listed buy price") ||
   raplaBrigandineSellerPaths.some((path) => !path || !path.sourceIds.includes("rapla-ff9-armor") || path.cost?.amount !== 4300) ||
   !gameItems.find((item) => item.id === "game-item.brigandine")?.sourceIds.includes("rapla-ff9-armor") ||
   !alexandriaLinenCuirassCandidate ||
@@ -8414,8 +8420,10 @@ if (
   !alexandriaHomeFrontSection?.sourceIds.includes("ffdic-linen-cuirass") ||
   !alexandriaHomeFrontSection?.sourceIds.includes("ffsky-armor-shops") ||
   !alexandriaHomeFrontSection.steps.find((step) => step.id === "home-front-shop-preparation")?.detail?.includes("GameFAQs Shops and icksmehl's Disc III table list 600 Gil") ||
-  !alexandriaHomeFrontSection.steps.find((step) => step.id === "home-front-shop-preparation")?.detail?.includes("Brigandine appears in GameFAQs Items, Final Fantasy Wiki, and icksmehl's Disc III Alexandria table") ||
-  !alexandriaHomeFrontSection.steps.find((step) => step.id === "home-front-shop-preparation")?.detail?.includes("Rapla's original-PlayStation armor row list 4,300 Gil") ||
+  !alexandriaHomeFrontSection.steps.find((step) => step.id === "home-front-shop-preparation")?.detail?.includes("Brigandine is a published repeatable Alexandria seller route on original PlayStation Discs III–IV") ||
+  !alexandriaHomeFrontSection.steps.find((step) => step.id === "home-front-shop-preparation")?.detail?.includes("2,150-Gil figure is the sell value") ||
+  !alexandriaHomeFrontSection.steps.find((step) => step.id === "home-front-shop-preparation")?.detail?.includes("GameFAQs Shops' detailed Alexandria table omits Brigandine") ||
+  !alexandriaHomeFrontSection.steps.find((step) => step.id === "home-front-shop-preparation")?.detail?.includes("Rapla lists it at Alexandria, Treno, and Lindblum for 4,300 Gil on Discs III–IV") ||
   !alexandriaHomeFrontSection.steps.find((step) => step.id === "home-front-shop-preparation")?.detail?.includes("FFDic's indexed row and FFSKY's 2004 armor matrix also omit Alexandria") ||
   !alexandriaHomeFrontSection.steps.find((step) => step.id === "home-front-shop-preparation")?.detail?.includes("DrSlice also lists Linen Cuirass for 800 Gil") ||
   !sources.find((source) => source.id === "drslice-alexandria-armory")?.notes.includes("Brigandine for 4,380 Gil") ||
@@ -8431,7 +8439,7 @@ if (
     equipmentAbilityChapterIds[itemId]?.includes("disc-3.the-home-front"),
   )
 ) {
-  errors.push("Alexandria's Disc III–IV weapon stock, Barbut/Barbuta source reconciliation, disputed Brigandine/Linen Cuirass candidates, source conflicts, walkthrough link, and ability chapter index must remain aligned.");
+  errors.push("Alexandria's Disc III–IV weapon stock, Barbut/Barbuta source reconciliation, repeatable Brigandine route, disputed Linen Cuirass candidate, source conflicts, walkthrough link, and ability chapter index must remain aligned.");
 }
 
 const glassArmletAtadeoSource = sources.find((source) => source.id === "gamefaqs-walkthrough-9801");
