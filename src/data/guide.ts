@@ -2907,7 +2907,7 @@ const objectiveRecords: GameObjective[] = [
     id: "disc-3.aerial-exploration.daguerreo-stock",
     title: "Check final Disc III shop stock and learn any desired equipment abilities",
     category: "collection",
-    sourceIds: ["gamefaqs-aerial-exploration-71891", "gamefaqs-daguerreo-71891", "jegged-daguerreo", "elitegrindlab-daguerreo", "gamefaqs-shops-71891", "gamefaqs-items-71891", "gamefaqs-preparing-to-leave-71891", "gamefaqs-item-locations-54996", "gamefaqs-synthesis-xiamut-38565", "rpgclassics-shops", "drslice-daguerreo-armory", "drslice-daguerreo-synthesis-disc3", "cour89-daguerreo-shops", "ffwiki-synthesis", "vgkami-synthesis", "vriske-synthesis", "ff9guide-eidolons", "meristation-ff9-daguerreo-985845699", "jegged-fist-weapons", "kamigame-gold-choker", "jinsoku-accessory-list", "ffuniverse-ff9-guide", "ffmaster-synthesis", "ffexodus-synthesis", "rapla-ff9-weapons"],
+    sourceIds: ["gamefaqs-aerial-exploration-71891", "gamefaqs-daguerreo-71891", "jegged-daguerreo", "elitegrindlab-daguerreo", "gamefaqs-shops-71891", "gamefaqs-items-71891", "gamefaqs-preparing-to-leave-71891", "gamefaqs-item-locations-54996", "gamefaqs-synthesis-xiamut-38565", "gamefaqs-synthesis-9572", "rpgclassics-shops", "drslice-daguerreo-armory", "drslice-daguerreo-synthesis-disc3", "cour89-daguerreo-shops", "ffwiki-synthesis", "vgkami-synthesis", "vriske-synthesis", "ff9guide-eidolons", "meristation-ff9-daguerreo-985845699", "jegged-fist-weapons", "kamigame-gold-choker", "jinsoku-accessory-list", "ffuniverse-ff9-guide", "ffmaster-synthesis", "ffexodus-synthesis", "rapla-ff9-weapons"],
     chapterIds: ["disc-3.aerial-exploration", "disc-3.preparing-to-leave"],
     profileIds: ["comprehensive", "custom", "perfect"],
     verification: "partial",

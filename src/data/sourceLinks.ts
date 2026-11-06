@@ -2949,6 +2949,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://elitegrindlab.com/ff9/synthesis/"
   },
   {
+    "id": "gamefaqs-synthesis-9572",
+    "title": "Final Fantasy IX — Synthesis Shop FAQ (Japanese)",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/9572"
+  },
+  {
     "id": "gamefaqs-synthesis-xiamut-38565",
     "title": "Final Fantasy IX FAQ/Walkthrough — shop and synthesis tables",
     "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/38565"

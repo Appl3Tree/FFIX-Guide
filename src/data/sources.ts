@@ -4720,6 +4720,14 @@ export const sources = [
     notes: "Independent synthesis reference listing Grand Armor from Mythril Sword + Mythril Armor for 45,000 Gil at the Disc IV Black Cat shop and Battle Boots from Feather Boots + Wing Edge for 6,500 Gil at Daguerreo. It says Black Cat restocks heavily on Disc IV and limits its Black Cat table to recipes it presents as sold only there; Cotton Robe appears only as an ingredient in Daguerreo's Glutton's Robe recipe, so this selected list neither confirms nor rules out the earlier Cotton Robe recipe at Black Cat. Used as a separate check on recipes, costs, and shop identities. It also lists Glutton's Robe from Mythril Fork + Cotton Robe for 6,000 Gil at Daguerreo, independently supporting the GameFAQs Shops and RPGClassics price against the GameFAQs Items table's 8,000-Gil figure. Its Hades-only equipment table independently lists Robe of Lords, Protect Ring, and Save the Queen alongside the three Hammer/Pumice recipes, with formulas and costs; both Hammer recipes consume Queen Stella's sole reward. Its shop table says Daguerreo opens on Disc III, and its Daguerreo-only table lists Black Robe from Gaia Gear + N-Kai Armlet for 8,000 Gil, independently supporting the Disc III route; it does not verify a live menu or release/build.",
   },
   {
+    id: "gamefaqs-synthesis-9572",
+    title: "Final Fantasy IX — Synthesis Shop FAQ (Japanese)",
+    publisher: "GameFAQs (LMagnuz)",
+    url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/9572",
+    accessed: "2026-11-06",
+    notes: "LMagnuz’s 2000 PlayStation FAQ has a Daguerreo synthesis table listing Gold Choker from Linen Cuirass + Soft for 1,300 Gil. It does not label that Daguerreo table by disc. A separate section headed only Synthesis shop (Disc 3) lists Gold Choker but does not name the shop, so do not combine those tables into a Disc III Daguerreo claim. This supports the seller, formula, and price, not the candidate’s Disc III timing or any current-release live menu.",
+  },
+  {
     id: "gamefaqs-synthesis-xiamut-38565",
     title: "Final Fantasy IX FAQ/Walkthrough — shop and synthesis tables",
     publisher: "GameFAQs (Xiamut)",
