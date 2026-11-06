@@ -1089,7 +1089,7 @@ Tiger Fangs seller-window follow-up (2026-11-04): Rapla's directly accessible Ja
 - [x] Add profile renaming/deletion with progress retention, explicit delete confirmation, adjacent-profile fallback, and a protected last profile.
 - [x] Add per-profile category selection with six canonical categories, schema-v4 migration, empty-subset support, and platform-aware shared objectives.
 - [x] Implement Firebase Auth and Firestore sync, conflict review, offline queue behavior, and migrations. Emulator Rules and same-account two-origin sync/conflict smoke checks pass; live Firebase, account isolation, and physical-device verification still depend on owner project setup.
-- [ ] Complete browser scenarios for profile creation/switching, full export/restore, all guide states, and accessibility.
+- [ ] Complete browser scenarios for profile creation/switching, full export/restore, all guide states, and accessibility. A localhost spot-check covered profile creation, rename, switching, and export feedback; restore/import and full guide-state scenarios remain open. The temporary QA profile cleanup was not confirmed because the host Mac locked during the app's permanent-delete prompt.
 - [x] Add automated accessibility checks for WCAG/axe, responsive reflow, reduced motion, and walkthrough tab keyboard behavior.
 - [ ] Complete manual keyboard, screen-reader, and zoom review.
 
