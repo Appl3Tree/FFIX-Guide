@@ -6257,7 +6257,7 @@ const zornThornShopRecoveryPaths: ItemAcquisitionPath[] = [
   zornThornShopRecoveryPath({ id: "item-path.disc-2.return-to-lindblum.zorn-thorn.stardust-rod-lindblum-shop", itemSlug: "stardust-rod", itemName: "Stardust Rod", chapterId: "disc-2.return-to-lindblum", shopId: "lindblum.weapon-shop.disc-2", shopName: "Dragoos' Weapon Shop (Disc II)", price: 750, availability: "window-unverified", locationSourceIds: ["gamefaqs-return-to-lindblum-71891", "gamefaqs-synthesis-xiamut-38565"], details: "Xiamut's Disc II post-attack Lindblum Weapon/Armor table lists Stardust Rod for 760 Gil, while GameFAQs Shops lists this Lindblum route for 750 Gil; later stock and release behavior remain unverified.", walkthroughObjectiveIds: ["disc-2.return-to-lindblum.optional-shop-stock"] }),
   zornThornShopRecoveryPath({ id: "item-path.disc-2.return-to-lindblum.zorn-thorn.stardust-rod-dragon-gate-shop", itemSlug: "stardust-rod", itemName: "Stardust Rod", chapterId: "disc-2.return-to-lindblum", shopId: "lindblum.dragons-gate-merchant", shopName: "Dragon's Gate Merchant (Disc II)", price: 750, availability: "window-unverified", locationSourceIds: ["gamefaqs-return-to-lindblum-71891"], details: "This provides a later Disc II purchase source after the Alexandria battle; the exact restock behavior is not independently verified.", walkthroughObjectiveIds: ["disc-2.return-to-lindblum.optional-shop-stock"] }),
   zornThornShopRecoveryPath({ id: "item-path.disc-2.journey-to-outer-continent.zorn-thorn.stardust-rod-fossil-roo-shop", itemSlug: "stardust-rod", itemName: "Stardust Rod", chapterId: "disc-2.journey-to-outer-continent", shopId: "fossil-roo.treasure-hunter-shop", shopName: "Fossil Roo Treasure Hunter's Shop", price: 750, availability: "limited-window", locationSourceIds: ["gamefaqs-journey-to-outer-continent-71891"], details: "Buy during the Fossil Roo story visit; the inner shop closes with the one-way exit on the original PlayStation route." }),
-  zornThornShopRecoveryPath({ id: "item-path.disc-2.outer-continent.zorn-thorn.stardust-rod-conde-petie-shop", itemSlug: "stardust-rod", itemName: "Stardust Rod", chapterId: "disc-2.outer-continent", shopId: "conde-petie.weapon-shop", shopName: "Thomas Goldpiler's Weapon Shop (Conde Petie)", price: 750, availability: "window-unverified", locationSourceIds: ["gamefaqs-outer-continent-71891", "gamefaqs-conde-petie-mountain-path-71891"], details: "This provides a later Disc II purchase source after the Alexandria battle; the exact restock behavior is not independently verified." }),
+  zornThornShopRecoveryPath({ id: "item-path.disc-2.outer-continent.zorn-thorn.stardust-rod-conde-petie-shop", itemSlug: "stardust-rod", itemName: "Stardust Rod", chapterId: "disc-2.outer-continent", shopId: "conde-petie.weapon-shop", shopName: "Thomas Goldpiler's Weapon Shop (Conde Petie)", price: 750, availability: "limited-window", locationSourceIds: ["gamefaqs-outer-continent-71891", "gamefaqs-conde-petie-mountain-path-71891"], details: "Opa-Til dates its Conde Petie shop table to Discs II–III; GameFAQs Shops lists 750 Gil, while several tables list 760 and Caves of Narshe's Disc II map lists 1,100. The exact within-disc stock-change point and active-release menu remain unverified." }),
   zornThornShopRecoveryPath({ id: "item-path.disc-2.outer-continent.zorn-thorn.stardust-rod-black-mage-village-shop", itemSlug: "stardust-rod", itemName: "Stardust Rod", chapterId: "disc-2.outer-continent", shopId: "black-mage-village.weapon-shop.disc-2-3", shopName: "Black Mage Village Weapon Shop (Discs II–III)", price: 750, availability: "limited-window", locationSourceIds: ["gamefaqs-outer-continent-71891"], details: "GameFAQs Items lists Black Mage Village for Discs II–III, while the separate Disc IV weapon-shop table shows a changed final inventory without the rod. Buy by Disc III to preserve this shop copy; the live menu and release behavior remain unverified.", walkthroughObjectiveIds: ["disc-2.outer-continent.black-mage-village-bone-wrist-stock"] }),
   zornThornShopRecoveryPath({ id: "item-path.disc-3.the-home-front.zorn-thorn.stardust-rod-alexandria-shop", itemSlug: "stardust-rod", itemName: "Stardust Rod", chapterId: "disc-3.the-home-front", shopId: "alexandria.weapon-shop.disc-3-4", shopName: "Alexandria Weapon Shop (Discs III–IV)", price: 750, availability: "repeatable", locationSourceIds: ["gamefaqs-home-front-71891"], details: "This is listed in Alexandria's final Disc III–IV shop stock." }),
   zornThornShopRecoveryPath({ id: "item-path.disc-3.card-tournament.zorn-thorn.stardust-rod-treno-shop", itemSlug: "stardust-rod", itemName: "Stardust Rod", chapterId: "disc-3.card-tournament", shopId: "treno.weapon-shop.disc-3-4", shopName: "Treno Weapon Shop (Discs III–IV)", price: 750, availability: "repeatable", locationSourceIds: ["gamefaqs-card-tournament-71891"], details: "This is listed in Treno's Disc III–IV shop stock." }),
@@ -6269,7 +6269,7 @@ const zornThornShopRecoveryPaths: ItemAcquisitionPath[] = [
   zornThornShopRecoveryPath({ id: "item-path.disc-3.on-the-high-seas.zorn-thorn.mythril-armor-esto-gaza-shop", itemSlug: "mythril-armor", itemName: "Mythril Armor", chapterId: "disc-3.on-the-high-seas", shopId: "esto-gaza.shop", shopName: "Esto Gaza Shop (before Desert Palace)", price: 1830, availability: "limited-window", locationSourceIds: ["gamefaqs-on-the-high-seas-71891"], details: "The source lists this in Esto Gaza's initial stock before the Desert Palace; later Mythril Armor shops remain available.", recommendedBeforeChapterId: "disc-3.on-the-high-seas", walkthroughObjectiveIds: ["disc-3.on-the-high-seas.mythril-swords"] }),
   zornThornShopRecoveryPath({ id: "item-path.disc-2.return-to-lindblum.zorn-thorn.mythril-armlet-dragon-gate-shop", itemSlug: "mythril-armlet", itemName: "Mythril Armlet", chapterId: "disc-2.return-to-lindblum", shopId: "lindblum.dragons-gate-merchant", shopName: "Dragon's Gate Merchant (Disc II)", price: 500, availability: "window-unverified", locationSourceIds: ["gamefaqs-return-to-lindblum-71891"], details: "This provides a later Disc II purchase source after the Alexandria battle; the exact restock behavior is not independently verified.", walkthroughObjectiveIds: ["disc-2.return-to-lindblum.optional-shop-stock"] }),
   zornThornShopRecoveryPath({ id: "item-path.disc-2.journey-to-outer-continent.zorn-thorn.mythril-armlet-fossil-roo-shop", itemSlug: "mythril-armlet", itemName: "Mythril Armlet", chapterId: "disc-2.journey-to-outer-continent", shopId: "fossil-roo.treasure-hunter-shop", shopName: "Fossil Roo Treasure Hunter's Shop", price: 500, availability: "limited-window", locationSourceIds: ["gamefaqs-journey-to-outer-continent-71891"], details: "Buy during the Fossil Roo story visit; the inner shop closes with the one-way exit on the original PlayStation route." }),
-  zornThornShopRecoveryPath({ id: "item-path.disc-2.outer-continent.zorn-thorn.mythril-armlet-conde-petie-shop", itemSlug: "mythril-armlet", itemName: "Mythril Armlet", chapterId: "disc-2.outer-continent", shopId: "conde-petie.weapon-shop", shopName: "Thomas Goldpiler's Weapon Shop (Conde Petie)", price: 500, availability: "window-unverified", locationSourceIds: ["gamefaqs-outer-continent-71891", "gamefaqs-conde-petie-mountain-path-71891"], details: "This provides a later Disc II purchase source after the Alexandria battle; the exact restock behavior is not independently verified." }),
+  zornThornShopRecoveryPath({ id: "item-path.disc-2.outer-continent.zorn-thorn.mythril-armlet-conde-petie-shop", itemSlug: "mythril-armlet", itemName: "Mythril Armlet", chapterId: "disc-2.outer-continent", shopId: "conde-petie.weapon-shop", shopName: "Thomas Goldpiler's Weapon Shop (Conde Petie)", price: 500, availability: "limited-window", locationSourceIds: ["gamefaqs-outer-continent-71891", "gamefaqs-conde-petie-mountain-path-71891"], details: "Opa-Til dates its Conde Petie shop table to Discs II–III and lists Mythril Armlet at 500 Gil. The exact within-disc stock-change point and active-release menu remain unverified." }),
   zornThornShopRecoveryPath({ id: "item-path.disc-2.outer-continent.zorn-thorn.mythril-armlet-black-mage-village-shop", itemSlug: "mythril-armlet", itemName: "Mythril Armlet", chapterId: "disc-2.outer-continent", shopId: "black-mage-village.weapon-shop.disc-2-3", shopName: "Black Mage Village Weapon Shop (Discs II–III)", price: 500, availability: "limited-window", locationSourceIds: ["gamefaqs-outer-continent-71891", "rpgclassics-shops"], details: "GameFAQs Items lists Black Mage Village for Discs II–III, and RPGClassics lists this 500-Gil item in its Disc II village stock. GameFAQs' separate Disc IV weapon-shop table shows a changed final inventory without the armlet. Buy by Disc III to preserve this shop copy; the live menu and release behavior remain unverified.", walkthroughObjectiveIds: ["disc-2.outer-continent.black-mage-village-bone-wrist-stock"] }),
   zornThornShopRecoveryPath({ id: "item-path.disc-3.the-home-front.zorn-thorn.mythril-armlet-alexandria-shop", itemSlug: "mythril-armlet", itemName: "Mythril Armlet", chapterId: "disc-3.the-home-front", shopId: "alexandria.weapon-shop.disc-3-4", shopName: "Alexandria Weapon Shop (Discs III–IV)", price: 500, availability: "repeatable", locationSourceIds: ["gamefaqs-home-front-71891"], details: "This is listed in Alexandria's final Disc III–IV shop stock." }),
   zornThornShopRecoveryPath({ id: "item-path.disc-3.on-the-high-seas.zorn-thorn.mythril-armlet-esto-gaza-shop", itemSlug: "mythril-armlet", itemName: "Mythril Armlet", chapterId: "disc-3.on-the-high-seas", shopId: "esto-gaza.shop", shopName: "Esto Gaza Shop (before Desert Palace)", price: 500, availability: "limited-window", locationSourceIds: ["gamefaqs-on-the-high-seas-71891"], details: "The source lists this in Esto Gaza's initial stock before the Desert Palace; later Mythril Armlet shops remain available.", recommendedBeforeChapterId: "disc-3.on-the-high-seas", walkthroughObjectiveIds: ["disc-3.on-the-high-seas.mythril-swords"] }),
@@ -9975,14 +9975,56 @@ const condePetieSupplementPaths: ItemAcquisitionPath[] = condePetieSupplementRow
   chapterId: "disc-2.outer-continent",
   method: "shop",
   quantity: 1,
-  availability: "window-unverified",
+  availability: "limited-window",
   shopId: row.shopKind === "weapon" ? "conde-petie.weapon-shop" : "conde-petie.item-shop",
-  shopName: row.shopKind === "weapon" ? "Thomas Goldpiler's Weapon Shop (Conde Petie)" : "Wendy Grocer's Item Shop (Conde Petie)",
+  shopName: row.shopKind === "weapon" ? "Thomas Goldpiler's Weapon Shop (Conde Petie; Disc II visit)" : "Wendy Grocer's Item Shop (Conde Petie; Disc II visit)",
   cost: { currency: "gil", amount: row.price },
-  conditions: `Published shop tables list ${row.itemName} for ${row.price.toLocaleString("en-US")} Gil at Conde Petie. The displayed menu and later stock in the active release have not been checked.`,
+  conditions: `Opa-Til's directly accessible Japanese map labels the Conde Petie item and weapon/armor shop tables Disc II–III and lists ${row.itemName} for ${row.price.toLocaleString("en-US")} Gil. This provides a source-reported Disc II–III seller range; the displayed menu in the active release and exact within-disc stock-change point remain unverified.`,
   walkthroughObjectiveIds: ["disc-2.outer-continent.conde-petie-shop-stock"],
-  sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-outer-continent-71891", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565"],
+  sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-outer-continent-71891", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565", "opatil-conde-petie-map"],
 }));
+
+const condePetieDisc3Rows: { slug: string; itemName: string; shopKind: "weapon" | "item"; price: number }[] = [
+  { slug: "poison-knuckles", itemName: "Poison Knuckles", shopKind: "weapon", price: 5000 },
+  { slug: "multina-racket", itemName: "Multina Racket", shopKind: "weapon", price: 750 },
+  { slug: "stardust-rod", itemName: "Stardust Rod", shopKind: "weapon", price: 760 },
+  { slug: "flame-staff", itemName: "Flame Staff", shopKind: "weapon", price: 1100 },
+  { slug: "ice-staff", itemName: "Ice Staff", shopKind: "weapon", price: 980 },
+  { slug: "lightning-staff", itemName: "Lightning Staff", shopKind: "weapon", price: 1200 },
+  { slug: "oak-staff", itemName: "Oak Staff", shopKind: "weapon", price: 2400 },
+  { slug: "mythril-fork", itemName: "Mythril Fork", shopKind: "weapon", price: 4700 },
+  { slug: "mythril-armlet", itemName: "Mythril Armlet", shopKind: "weapon", price: 500 },
+  { slug: "magic-armlet", itemName: "Magic Armlet", shopKind: "weapon", price: 1000 },
+  { slug: "lamias-tiara", itemName: "Lamia's Tiara", shopKind: "weapon", price: 800 },
+  { slug: "ritual-hat", itemName: "Ritual Hat", shopKind: "weapon", price: 1000 },
+  { slug: "adaman-vest", itemName: "Adaman Vest", shopKind: "weapon", price: 1600 },
+  { slug: "magician-cloak", itemName: "Magician Cloak", shopKind: "weapon", price: 1850 },
+  { slug: "potion", itemName: "Potion", shopKind: "item", price: 50 },
+  { slug: "phoenix-down", itemName: "Phoenix Down", shopKind: "item", price: 150 },
+  { slug: "echo-screen", itemName: "Echo Screen", shopKind: "item", price: 50 },
+  { slug: "soft", itemName: "Soft", shopKind: "item", price: 100 },
+  { slug: "antidote", itemName: "Antidote", shopKind: "item", price: 50 },
+  { slug: "eye-drops", itemName: "Eye Drops", shopKind: "item", price: 50 },
+  { slug: "annoyntment", itemName: "Annoyntment", shopKind: "item", price: 150 },
+  { slug: "tent", itemName: "Tent", shopKind: "item", price: 800 },
+];
+
+const condePetieDisc3Paths: ItemAcquisitionPath[] = condePetieDisc3Rows
+  .filter((row) => row.slug !== "flame-staff")
+  .map((row) => ({
+    id: `item-path.disc-3.on-the-high-seas.conde-petie-${row.slug}-shop`,
+    itemId: `game-item.${row.slug}`,
+    chapterId: "disc-3.on-the-high-seas",
+    method: "shop",
+    quantity: 1,
+    availability: "limited-window",
+    shopId: row.shopKind === "weapon" ? "conde-petie.weapon-shop" : "conde-petie.item-shop",
+    shopName: row.shopKind === "weapon" ? "Thomas Goldpiler's Weapon Shop (Conde Petie; Disc III)" : "Wendy Grocer's Item Shop (Conde Petie; Disc III)",
+    cost: { currency: "gil", amount: row.price },
+    conditions: `Opa-Til's Japanese map labels the Conde Petie ${row.shopKind === "weapon" ? "weapon/armor" : "item"} shop table Disc II–III and lists ${row.itemName} for ${row.price.toLocaleString("en-US")} Gil. This is a source-reported Disc III route; the active-release menu and exact within-disc stock-change point remain unverified, and this table does not establish Disc IV stock.`,
+    walkthroughObjectiveIds: ["disc-2.outer-continent.conde-petie-shop-stock", "disc-3.preparing-to-leave.cutoff-review"],
+    sourceIds: ["opatil-conde-petie-map", "gamefaqs-on-the-high-seas-71891", "jegged-blue-narciss", "gamefaqs-preparing-to-leave-71891"],
+  }));
 
 const ritualHatRecoverySources = ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops"];
 const ritualHatRecoveryPaths: ItemAcquisitionPath[] = [
@@ -10942,6 +10984,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...mistodonBRepeatableLootPaths,
   ...malboroRepeatableLootPaths,
   ...condePetieSupplementPaths,
+  ...condePetieDisc3Paths,
   ...ritualHatRecoveryPaths,
   ...daggerAdditionalPaths,
   ...mageMasherSupplementPaths,
@@ -18421,11 +18464,11 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     chapterId: "disc-2.outer-continent",
     method: "shop",
     quantity: 1,
-    availability: "window-unverified",
+    availability: "limited-window",
     shopId: "conde-petie.weapon-shop",
     shopName: "Thomas Goldpiler's Weapon Shop (Conde Petie)",
     cost: { currency: "gil", amount: 1200 },
-    conditions: "Listed for 1,200 Gil at Conde Petie; the reviewed shop references do not provide a later-disc stock table for this shop. Black Mage Village and Alexandria remain later documented sources.",
+    conditions: "Opa-Til's Japanese map labels its Conde Petie weapon/armor table Disc II–III and lists Lightning Staff for 1,200 Gil. The exact within-disc stock-change point and active-release menu remain unverified. Black Mage Village and Alexandria remain later documented sources.",
     sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "gamefaqs-outer-continent-71891"],
   },
   {
@@ -21833,8 +21876,11 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   const isDiscIIDragonGatePath =
     path.chapterId === "disc-2.return-to-lindblum" && path.shopId === "lindblum.dragons-gate-merchant";
   const isRaplaDragonGateEquipmentPath = isDiscIIDragonGatePath && raplaDragonGateEquipmentItemIds.has(path.itemId);
-  const isCondePetieWeaponShopPath = path.chapterId === "disc-2.outer-continent" && path.shopId === "conde-petie.weapon-shop";
-  const isCondePetieItemShopPath = path.chapterId === "disc-2.outer-continent" && path.shopId === "conde-petie.item-shop";
+  const isCondePetieDisc3ShopPath = path.chapterId === "disc-3.on-the-high-seas" &&
+    (path.shopId === "conde-petie.weapon-shop" || path.shopId === "conde-petie.item-shop");
+  const isCondePetieShopChapter = path.chapterId === "disc-2.outer-continent" || isCondePetieDisc3ShopPath;
+  const isCondePetieWeaponShopPath = isCondePetieShopChapter && path.shopId === "conde-petie.weapon-shop";
+  const isCondePetieItemShopPath = isCondePetieShopChapter && path.shopId === "conde-petie.item-shop";
   const isCondePetieShopPath = isCondePetieWeaponShopPath || isCondePetieItemShopPath;
   const isSummitStationShopPath = path.chapterId === "disc-2.journey-to-treno" && path.shopId === "summit-station.weapon-shop";
   const isAlexandriaDisc3WeaponStockPath = path.chapterId === "disc-3.the-home-front" &&
@@ -21881,7 +21927,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
       ? " Xiamut's separate Conde Petie Item Shop table lists this among Wendy's eight supplies; the 14 additional rows in its Weapon/Armor table concern equipment, not supply stock. Check displayed item stock in the active release."
       : "";
   const condePetieWindowNote = isCondePetieShopPath
-    ? " Opa-Til's Japanese Conde Petie map explicitly labels its item and weapon/armor tables Disc II–III; Game8's Japanese Disc II chapter independently lists the same 14 equipment products and eight supplies. These source tables do not establish later restock or live menu behavior on the active release."
+    ? " Opa-Til's Japanese Conde Petie map explicitly labels its item and weapon/armor tables Disc II–III; Game8's Japanese Disc II chapter independently lists the same 14 equipment products and eight supplies. These published tables do not verify the active release's live menu, exact within-disc stock-change point, or Disc IV stock."
     : "";
   const game8SummitStationNote = isSummitStationShopPath
     ? " Game8's direct Japanese Disc II Summit Station route lists this product and price in its 20-product purchase table."
@@ -21916,6 +21962,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
       ...(isRaplaDragonGateEquipmentPath ? ["rapla-ff9-shops"] : []),
       ...(isDiscIIDragonGatePath && path.itemId === "game-item.remedy" ? ["strategywiki-lindblum"] : []),
       ...(isCondePetieShopPath ? ["cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-shops-71891", "gamefaqs-items-71891", "cour89-conde-petie-shops", "opatil-conde-petie-map", "game8-conde-petie"] : []),
+      ...(isCondePetieDisc3ShopPath ? ["gamefaqs-on-the-high-seas-71891", "jegged-blue-narciss", "gamefaqs-preparing-to-leave-71891"] : []),
       ...(isSummitStationShopPath || isSouthGateEquipmentCandidate ? ["game8-south-gate-summit-shop"] : []),
       ...(isGame8LindblumPostAttackShopPath ? ["game8-lindblum-post-attack"] : []),
       ...(isGame8LindblumPostAttackShopPath && path.itemId === "game-item.soft" ? ["game8-gold-needle", "ffwiki-translations"] : []),

@@ -1277,7 +1277,7 @@ export const sources = [
     publisher: "Cour89",
     url: "https://cour89.com/ff9/shops/conde_petie.php",
     accessed: "2026-11-03",
-    notes: "The compatibility header names PS4, Switch, Xbox One, Steam, iOS, and Android. Its Japanese shop tables list the same 14 weapon/armor products and eight supplies found in the shared Conde Petie tables. Cour89 lists Multina Racket for 750 Gil, Stardust Rod for 760, and Magician Cloak for 1,850. The page does not date its inventory to a disc or verify the live menu or stock separately by release/build; use it as published inventory and price evidence only, and keep the 12 newly modeled purchase paths window-unverified.",
+    notes: "The compatibility header names PS4, Switch, Xbox One, Steam, iOS, and Android. Its Japanese shop tables list the same 14 weapon/armor products and eight supplies found in the shared Conde Petie tables. Cour89 lists Multina Racket for 750 Gil, Stardust Rod for 760, and Magician Cloak for 1,850. Cour89 does not date its inventory to a disc or verify the live menu or stock separately by release/build. Opa-Til separately dates its published tables to Disc II–III; that source-reported range does not establish modern-release menu behavior or exact within-disc stock changes.",
   },
   {
     id: "opatil-conde-petie-map",

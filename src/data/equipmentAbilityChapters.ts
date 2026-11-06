@@ -9,7 +9,8 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-2.return-to-lindblum",
     "disc-2.journey-to-outer-continent",
     "disc-2.outer-continent",
-    "disc-2.madain-sari"
+    "disc-2.madain-sari",
+    "disc-3.on-the-high-seas"
   ],
   "game-item.air-racket": [
     "disc-2.journey-to-treno",
@@ -491,7 +492,8 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-2.return-to-lindblum",
     "disc-2.outer-continent",
     "disc-2.magdalene-forest",
-    "disc-3.the-home-front"
+    "disc-3.the-home-front",
+    "disc-3.on-the-high-seas"
   ],
   "game-item.linen-cuirass": [
     "disc-1.cargo-ship",
@@ -536,6 +538,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-2.return-to-madain-sari",
     "disc-3.the-home-front",
     "disc-3.card-tournament",
+    "disc-3.on-the-high-seas",
     "disc-3.aerial-exploration"
   ],
   "game-item.magician-shoes": [
@@ -658,6 +661,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-2.iifa-tree",
     "disc-3.the-home-front",
     "disc-3.card-tournament",
+    "disc-3.on-the-high-seas",
     "disc-3.ipsens-castle"
   ],
   "game-item.obelisk": [
@@ -810,7 +814,8 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-2.outer-continent",
     "disc-2.madain-sari",
     "disc-3.the-home-front",
-    "disc-3.card-tournament"
+    "disc-3.card-tournament",
+    "disc-3.on-the-high-seas"
   ],
   "game-item.rubber-helm": [
     "disc-1.evil-forest",
@@ -872,7 +877,8 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-2.journey-to-outer-continent",
     "disc-2.outer-continent",
     "disc-3.the-home-front",
-    "disc-3.card-tournament"
+    "disc-3.card-tournament",
+    "disc-3.on-the-high-seas"
   ],
   "game-item.steepled-hat": [
     "disc-1.village-of-dali",
@@ -1090,7 +1096,8 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-2.cleyra",
     "disc-2.return-to-lindblum",
     "disc-2.outer-continent",
-    "disc-3.the-home-front"
+    "disc-3.the-home-front",
+    "disc-3.on-the-high-seas"
   ],
   "game-item.high-mage-staff": [
     "disc-3.aerial-exploration",

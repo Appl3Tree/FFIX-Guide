@@ -762,15 +762,15 @@ export const walkthroughChapters: WalkthroughChapter[] = [
       },
       {
         id: "high-seas-conde-petie",
-        title: "Conde Petie — optional Disc III Flame Staff recovery",
+        title: "Conde Petie — optional Disc III shop review",
         summary: "Revisit the Outer Continent through Conde Petie Mountain Path during the Blue Narciss free-roam window.",
         sourceIds: ["gamefaqs-equipment-33383", "gamefaqs-items-71891", "cavesofnarshe-ff9-disc-3-map", "opatil-conde-petie-map", "gamefaqs-on-the-high-seas-71891", "jegged-blue-narciss", "gamefaqs-preparing-to-leave-71891"],
         steps: [
           {
             id: "high-seas-conde-petie-flame-staff",
             kind: "optional",
-            text: "If you want another Flame Staff, revisit Conde Petie through the Mountain Path and check Thomas Goldpiler's Weapon Shop for the 1,100-Gil sale. Skip the purchase if your current copies meet your inventory goal.",
-            detail: "GameFAQs' PlayStation Equipment List dates this Conde Petie sale to Discs II–III, and Caves of Narshe's Disc III map also lists the 1,100-Gil stock. Alexandria remains a documented later item-type recovery, so this shop visit is optional; its Conde Petie window ends before Disc IV. These published tables do not verify the displayed menu on another release/build.",
+            text: "If you need a listed item, revisit Conde Petie through the Mountain Path and review Thomas Goldpiler's Weapon Shop and Wendy Grocer's Item Shop against your inventory targets. Check the displayed menu and price before buying.",
+            detail: "Opa-Til's Japanese map labels both shop tables Disc II–III; GameFAQs' Disc III Equipment List and Caves of Narshe's Disc III map also list Flame Staff at 1,100 Gil. The 14 equipment rows are Poison Knuckles (5,000), Multina Racket (750), Stardust Rod (760), Flame Staff (1,100), Ice Staff (980), Lightning Staff (1,200), Oak Staff (2,400), Mythril Fork (4,700), Mythril Armlet (500), Magic Armlet (1,000), Lamia's Tiara (800), Ritual Hat (1,000), Adaman Vest (1,600), and Magician Cloak (1,850) Gil. Wendy's eight listed supplies are Potion (50), Phoenix Down (150), Echo Screen (50), Soft (100), Antidote (50), Eye Drops (50), Annoyntment (150), and Tent (800) Gil. Published prices conflict for Multina Racket (Xiamut: 700), Stardust Rod (GameFAQs: 750; several tables: 760; Caves' Disc II map: 1,100), Ritual Hat (Game8: 980), and Magician Cloak (Xiamut: 2,000). Treat Opa-Til's Disc II–III range as source-reported; current-release stock, exact within-disc changes, and Disc IV inventory are unverified. This optional visit does not replace the Disc III departure checklist.",
             objectiveIds: ["disc-2.outer-continent.conde-petie-shop-stock", "disc-3.preparing-to-leave.cutoff-review"],
           },
         ],

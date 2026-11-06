@@ -11170,9 +11170,9 @@ for (const itemId of zornThornItemIds) {
 }
 const zornThornShopCounts = new Map([
   ["game-item.partisan", 7],
-  ["game-item.stardust-rod", 7],
+  ["game-item.stardust-rod", 8],
   ["game-item.mythril-armor", 8],
-  ["game-item.mythril-armlet", 9],
+  ["game-item.mythril-armlet", 10],
 ]);
 for (const [itemId, expectedCount] of zornThornShopCounts) {
   const paths = itemAcquisitionPaths.filter((path) => path.itemId === itemId && path.method === "shop");
@@ -11181,9 +11181,11 @@ for (const [itemId, expectedCount] of zornThornShopCounts) {
   }
 }
 const stardustRodShopPaths = itemAcquisitionPaths.filter((path) => path.itemId === "game-item.stardust-rod" && path.method === "shop");
+const disc3CondePetieStardustRodPath = stardustRodShopPaths.find((path) => path.id === "item-path.disc-3.on-the-high-seas.conde-petie-stardust-rod-shop");
+const otherStardustRodShopPaths = stardustRodShopPaths.filter((path) => path.id !== disc3CondePetieStardustRodPath?.id);
 if (
-  stardustRodShopPaths.length !== 7 ||
-  stardustRodShopPaths.some((path) =>
+  stardustRodShopPaths.length !== 8 || otherStardustRodShopPaths.length !== 7 ||
+  otherStardustRodShopPaths.some((path) =>
     path.cost?.amount !== 750 ||
     !path.sourceIds.includes("gamefaqs-shops-71891") ||
     !path.sourceIds.includes("cavesofnarshe-ff9-rods") ||
@@ -11192,9 +11194,11 @@ if (
     !path.sourceIds.includes("rpgclassics-shops") ||
     !path.conditions.includes("GameFAQs Shops and Caves of Narshe's general rods reference list 750 Gil") ||
     !path.conditions.includes("Caves of Narshe's Disc II map lists Stardust Rod at Conde Petie for 1,100 Gil")
-  )
+  ) ||
+  disc3CondePetieStardustRodPath?.cost?.amount !== 760 ||
+  !disc3CondePetieStardustRodPath?.sourceIds.includes("opatil-conde-petie-map")
 ) {
-  errors.push("Stardust Rod shop paths must use the GameFAQs 750-Gil price and preserve the 760-Gil references plus the Conde Petie Disc II map's 1,100-Gil entry.");
+  errors.push("Stardust Rod's other shop paths must retain the GameFAQs 750-Gil price and source conflicts, while Opa-Til's Disc III Conde Petie path uses its 760-Gil listing.");
 }
 const condePetieShopObjectiveId = "disc-2.outer-continent.conde-petie-shop-stock";
 const condePetieShopIds = new Set(["conde-petie.weapon-shop", "conde-petie.item-shop"]);
@@ -11209,6 +11213,7 @@ const expectedCondePetieShopPrices = new Map([
   ["game-item.antidote", 50], ["game-item.eye-drops", 50], ["game-item.annoyntment", 150], ["game-item.tent", 800],
 ]);
 const condePetieNewShopItemIds = new Set([
+  "game-item.stardust-rod", "game-item.mythril-armlet", "game-item.lightning-staff",
   "game-item.multina-racket", "game-item.ice-staff", "game-item.ritual-hat", "game-item.magician-cloak",
   "game-item.potion", "game-item.phoenix-down", "game-item.echo-screen", "game-item.soft", "game-item.antidote",
   "game-item.eye-drops", "game-item.annoyntment", "game-item.tent",
@@ -11230,7 +11235,7 @@ const condePetieShopWalkthrough = walkthroughChapters.find((chapter) => chapter.
 if (condePetieShopPaths.length !== 22 || condePetieShopPathItems.size !== expectedCondePetieShopPrices.size ||
   [...expectedCondePetieShopPrices.keys()].some((itemId) => !condePetieShopPathItems.has(itemId)) ||
   condePetieShopPaths.some((path) => path.method !== "shop" ||
-    (condePetieNewShopItemIds.has(path.itemId) && path.availability !== "window-unverified") ||
+    (condePetieNewShopItemIds.has(path.itemId) && path.availability !== "limited-window") ||
     path.cost?.amount !== expectedCondePetieShopPrices.get(path.itemId) ||
     !path.walkthroughObjectiveIds?.includes(condePetieShopObjectiveId) ||
     !gameItems.find((item) => item.id === path.itemId)?.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
@@ -11241,7 +11246,26 @@ if (condePetieShopPaths.length !== 22 || condePetieShopPathItems.size !== expect
     (condePetieDrSliceWeaponItemIds.has(path.itemId) &&
       (!path.sourceIds.includes("drslice-conde-petie-weapons") || !gameItems.find((item) => item.id === path.itemId)?.sourceIds.includes("drslice-conde-petie-weapons"))) ||
     condePetieShopItemSources.some((sourceId) => !path.sourceIds.includes(sourceId)))) {
-  errors.push(`Conde Petie must map all 14 listed equipment products and eight supplies to sourced shop and item records, keeping the twelve new routes window-unverified; found ${condePetieShopPaths.length}.`);
+  errors.push(`Conde Petie must map all 14 listed equipment products and eight supplies to sourced shop and item records, using Opa-Til's Disc II–III seller range for the fifteen previously unverified routes; found ${condePetieShopPaths.length}.`);
+}
+const condePetieDisc3ShopPaths = itemAcquisitionPaths.filter((path) => path.chapterId === "disc-3.on-the-high-seas" &&
+  condePetieShopIds.has(path.shopId ?? ""));
+const condePetieDisc3ExpectedPrices = new Map(expectedCondePetieShopPrices);
+condePetieDisc3ExpectedPrices.set("game-item.stardust-rod", 760);
+const condePetieDisc3PathItems = new Set(condePetieDisc3ShopPaths.map((path) => path.itemId));
+if (condePetieDisc3ShopPaths.length !== 22 || condePetieDisc3PathItems.size !== condePetieDisc3ExpectedPrices.size ||
+  [...condePetieDisc3ExpectedPrices.keys()].some((itemId) => !condePetieDisc3PathItems.has(itemId)) ||
+  condePetieDisc3ShopPaths.some((path) => path.method !== "shop" || path.availability !== "limited-window" ||
+    path.cost?.amount !== condePetieDisc3ExpectedPrices.get(path.itemId) ||
+    !path.sourceIds.includes("opatil-conde-petie-map") ||
+    !path.sourceIds.includes("gamefaqs-on-the-high-seas-71891") ||
+    !path.sourceIds.includes("jegged-blue-narciss") ||
+    !path.sourceIds.includes("gamefaqs-preparing-to-leave-71891") ||
+    !path.walkthroughObjectiveIds?.includes(condePetieShopObjectiveId) ||
+    !path.walkthroughObjectiveIds?.includes("disc-3.preparing-to-leave.cutoff-review")) ||
+  condePetieDisc3ShopPaths.filter((path) => path.shopId === "conde-petie.weapon-shop").length !== 14 ||
+  condePetieDisc3ShopPaths.filter((path) => path.shopId === "conde-petie.item-shop").length !== 8) {
+  errors.push(`Conde Petie's Disc III shop review must link all 14 equipment products and eight supplies to the Disc III route, with source-reported prices, seller window, and both checkpoint objectives; found ${condePetieDisc3ShopPaths.length}.`);
 }
 if (condePetieDrSliceWeaponItemIds.size !== 13 || condePetieDrSliceWeaponPaths.length !== 13 ||
   condePetieDrSliceWeaponItemIds.has("game-item.magic-armlet") ||
@@ -11829,8 +11853,8 @@ if (!itemAcquisitionPaths.some((path) => path.itemId === "game-item.phoenix-down
   errors.push("Phoenix Down must retain a later Cleyra shop replacement after the Ralvuimago fight.");
 }
 const ralvuimagoShopCounts = new Map([
-  ["game-item.adaman-vest", { count: 5, price: 1600 }],
-  ["game-item.oak-staff", { count: 5, price: 2400 }],
+  ["game-item.adaman-vest", { count: 6, price: 1600 }],
+  ["game-item.oak-staff", { count: 6, price: 2400 }],
 ]);
 for (const [itemId, expected] of ralvuimagoShopCounts) {
   const shopPaths = itemAcquisitionPaths.filter((path) => path.itemId === itemId && (path.method === "shop" || path.method === "mogshop"));
@@ -11937,8 +11961,8 @@ if (!gameItemIds.has("game-item.magician-cloak") || !magicianCloakSteal || magic
 }
 const magicianCloakShopPaths = itemAcquisitionPaths.filter((path) => path.itemId === "game-item.magician-cloak" && (path.method === "shop" || path.method === "mogshop"));
 const magicianCloakLaterShopPaths = magicianCloakShopPaths.filter((path) => path.chapterId !== "disc-2.outer-continent");
-if (magicianCloakShopPaths.length !== 5 || magicianCloakLaterShopPaths.length !== 4 || magicianCloakShopPaths.some((path) => path.cost?.currency !== "gil" || path.cost.amount !== 1850)) {
-  errors.push(`Magician Cloak recovery needs its Conde Petie path plus four later 1,850-Gil shop paths; found ${magicianCloakShopPaths.length}.`);
+if (magicianCloakShopPaths.length !== 6 || magicianCloakLaterShopPaths.length !== 5 || magicianCloakShopPaths.some((path) => path.cost?.currency !== "gil" || path.cost.amount !== 1850)) {
+  errors.push(`Magician Cloak recovery needs Disc II and III Conde Petie paths plus four later 1,850-Gil shop paths; found ${magicianCloakShopPaths.length}.`);
 }
 if (!sourceInventoryTargets.some((target) => target.itemId === "game-item.magician-cloak" && target.targetQuantity === 5) ||
     !equipmentAbilityClaims.some((claim) => claim.itemId === "game-item.magician-cloak" && claim.abilityName === "Insomniac") ||

@@ -126,29 +126,53 @@ test("Rapla's armor table cross-checks Brigandine sellers and Linen Cuirass coun
   assert.match(step?.detail ?? "", /FFDic's indexed row and FFSKY's 2004 armor matrix also omit Alexandria/);
 });
 
-test("Game8's Disc II Conde Petie listing is linked without resolving live stock or price conflicts", () => {
+test("Conde Petie's Disc II–III tables link all Disc III shop recovery paths and preserve price conflicts", () => {
   const source = sources.find((entry) => entry.id === "game8-conde-petie");
   const shopPaths = itemAcquisitionPaths.filter((path) => path.chapterId === "disc-2.outer-continent" &&
+    ["conde-petie.weapon-shop", "conde-petie.item-shop"].includes(path.shopId ?? ""));
+  const disc3ShopPaths = itemAcquisitionPaths.filter((path) => path.chapterId === "disc-3.on-the-high-seas" &&
     ["conde-petie.weapon-shop", "conde-petie.item-shop"].includes(path.shopId ?? ""));
   const itemById = new Map(gameItems.map((item) => [item.id, item]));
   const stardustRod = shopPaths.find((path) => path.itemId === "game-item.stardust-rod");
   const ritualHat = shopPaths.find((path) => path.itemId === "game-item.ritual-hat");
+  const disc3StardustRod = disc3ShopPaths.find((path) => path.itemId === "game-item.stardust-rod");
+  const disc3RitualHat = disc3ShopPaths.find((path) => path.itemId === "game-item.ritual-hat");
   const objective = objectives.find((entry) => entry.id === "disc-2.outer-continent.conde-petie-shop-stock");
-  const shoppingStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.outer-continent")
+  const disc2ShoppingStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.outer-continent")
     ?.sections.flatMap((section) => section.steps).find((step) => step.id === "conde-petie-shopping");
+  const disc3ShoppingStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.on-the-high-seas")
+    ?.sections.find((section) => section.id === "high-seas-conde-petie")?.steps
+    .find((step) => step.id === "high-seas-conde-petie-flame-staff");
 
   assert.equal(source?.url, "https://game8.jp/ff9/325703");
   assert.equal(shopPaths.length, 22);
   assert.ok(shopPaths.every((path) => path.sourceIds.includes("game8-conde-petie")));
   assert.ok(shopPaths.every((path) => itemById.get(path.itemId)?.sourceIds.includes("game8-conde-petie")));
+  assert.ok(shopPaths.filter((path) => ["game-item.stardust-rod", "game-item.mythril-armlet", "game-item.lightning-staff", "game-item.multina-racket", "game-item.ice-staff", "game-item.ritual-hat", "game-item.magician-cloak", "game-item.potion", "game-item.phoenix-down", "game-item.echo-screen", "game-item.soft", "game-item.antidote", "game-item.eye-drops", "game-item.annoyntment", "game-item.tent"].includes(path.itemId))
+    .every((path) => path.availability === "limited-window"));
   assert.equal(stardustRod?.cost?.amount, 750);
   assert.match(stardustRod?.conditions ?? "", /Game8.*760 Gil/);
   assert.equal(ritualHat?.cost?.amount, 1000);
   assert.match(ritualHat?.conditions ?? "", /Game8 lists the Japanese みこしかつぎ帽子 at 980 Gil/);
-  assert.equal(ritualHat?.availability, "window-unverified");
+  assert.equal(ritualHat?.availability, "limited-window");
   assert.ok(objective?.sourceIds.includes("game8-conde-petie"));
-  assert.ok(shoppingStep?.detail?.includes("Game8's Japanese Disc II chapter"));
-  assert.ok(shoppingStep?.detail?.includes("none of these published tables confirms live stock by release/build"));
+  assert.equal(disc3ShopPaths.length, 22);
+  assert.equal(disc3ShopPaths.filter((path) => path.shopId === "conde-petie.weapon-shop").length, 14);
+  assert.equal(disc3ShopPaths.filter((path) => path.shopId === "conde-petie.item-shop").length, 8);
+  assert.ok(disc3ShopPaths.every((path) => path.availability === "limited-window"));
+  assert.ok(disc3ShopPaths.every((path) => path.sourceIds.includes("opatil-conde-petie-map")));
+  assert.ok(disc3ShopPaths.every((path) => path.sourceIds.includes("gamefaqs-on-the-high-seas-71891")));
+  assert.ok(disc3ShopPaths.every((path) => path.walkthroughObjectiveIds?.includes("disc-2.outer-continent.conde-petie-shop-stock")));
+  assert.ok(disc3ShopPaths.every((path) => path.walkthroughObjectiveIds?.includes("disc-3.preparing-to-leave.cutoff-review")));
+  assert.equal(disc3StardustRod?.cost?.amount, 760);
+  assert.match(disc3StardustRod?.conditions ?? "", /Opa-Til's Japanese map labels.*Disc II–III/);
+  assert.equal(disc3RitualHat?.cost?.amount, 1000);
+  assert.match(disc3RitualHat?.conditions ?? "", /Game8 lists the Japanese みこしかつぎ帽子 at 980 Gil/);
+  assert.ok(disc2ShoppingStep?.detail?.includes("Game8's Japanese Disc II chapter"));
+  assert.ok(disc2ShoppingStep?.detail?.includes("none of these published tables confirms live stock by release/build"));
+  assert.ok(disc3ShoppingStep?.text?.includes("review Thomas Goldpiler's Weapon Shop and Wendy Grocer's Item Shop"));
+  assert.ok(disc3ShoppingStep?.detail?.includes("labels both shop tables Disc II–III"));
+  assert.ok(disc3ShoppingStep?.detail?.includes("current-release stock, exact within-disc changes, and Disc IV inventory are unverified"));
 });
 
 test("Ritual Hat later shop routes follow published seller windows without claiming live stock verification", () => {
@@ -1517,7 +1541,7 @@ test("Soft acquisition paths include repeatable shops and late-game recovery rou
     ["item-path.disc-3.on-the-high-seas.soft-alexandria-shop", "alexandria.item-shop.disc-3-4", "shop"],
   ];
 
-  assert.equal(softPaths.length, 36);
+  assert.equal(softPaths.length, 37);
   assert.ok(gameItems.find((item) => item.id === "game-item.soft")?.sourceIds.includes("gamefaqs-shops-71891"));
   assert.ok(gameItems.find((item) => item.id === "game-item.soft")?.sourceIds.includes("game8-lindblum-post-attack"));
   for (const [pathId, shopId, method] of shops) {
@@ -1567,9 +1591,14 @@ test("Soft acquisition paths include repeatable shops and late-game recovery rou
   const condePetie = softPaths.find((path) => path.id === "item-path.disc-2.outer-continent.conde-petie-soft-shop");
   assert.equal(condePetie?.method, "shop");
   assert.equal(condePetie?.shopId, "conde-petie.item-shop");
-  assert.equal(condePetie?.availability, "window-unverified");
+  assert.equal(condePetie?.availability, "limited-window");
   assert.equal(condePetie?.cost?.amount, 100);
   assert.ok(condePetie?.sourceIds.includes("cour89-conde-petie-shops"));
+  const disc3CondePetieSoft = softPaths.find((path) => path.id === "item-path.disc-3.on-the-high-seas.conde-petie-soft-shop");
+  assert.equal(disc3CondePetieSoft?.chapterId, "disc-3.on-the-high-seas");
+  assert.equal(disc3CondePetieSoft?.availability, "limited-window");
+  assert.equal(disc3CondePetieSoft?.cost?.amount, 100);
+  assert.ok(disc3CondePetieSoft?.sourceIds.includes("opatil-conde-petie-map"));
   const cleyraShop = softPaths.find((path) => path.id === "item-path.disc-2.cleyra.soft-shop");
   assert.equal(cleyraShop?.shopId, "cleyra.stair-maiden-nina.item-shop");
   assert.equal(cleyraShop?.availability, "limited-window");
