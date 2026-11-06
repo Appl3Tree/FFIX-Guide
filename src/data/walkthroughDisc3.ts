@@ -748,6 +748,21 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         ],
       },
       {
+        id: "high-seas-conde-petie",
+        title: "Conde Petie — optional Disc III Flame Staff recovery",
+        summary: "Revisit the Outer Continent through Conde Petie Mountain Path during the Blue Narciss free-roam window.",
+        sourceIds: ["gamefaqs-equipment-33383", "gamefaqs-items-71891", "cavesofnarshe-ff9-disc-3-map", "opatil-conde-petie-map", "gamefaqs-on-the-high-seas-71891", "jegged-blue-narciss", "gamefaqs-preparing-to-leave-71891"],
+        steps: [
+          {
+            id: "high-seas-conde-petie-flame-staff",
+            kind: "optional",
+            text: "If you want another Flame Staff, revisit Conde Petie through the Mountain Path and check Thomas Goldpiler's Weapon Shop for the 1,100-Gil sale. Skip the purchase if your current copies meet your inventory goal.",
+            detail: "GameFAQs' PlayStation Equipment List dates this Conde Petie sale to Discs II–III, and Caves of Narshe's Disc III map also lists the 1,100-Gil stock. Alexandria remains a documented later item-type recovery, so this shop visit is optional; its Conde Petie window ends before Disc IV. These published tables do not verify the displayed menu on another release/build.",
+            objectiveIds: ["disc-2.outer-continent.conde-petie-shop-stock", "disc-3.preparing-to-leave.cutoff-review"],
+          },
+        ],
+      },
+      {
         id: "high-seas-kupo-nut",
         title: "Gizamaluke's Grotto — Moguta's Kupo Nut reward",
         summary: "Return to the moogle in the Grotto if you have a Kupo Nut ready to exchange.",

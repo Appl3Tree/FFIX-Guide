@@ -16754,6 +16754,7 @@ const expectedFlameStaffPathIds = new Set([
   "item-path.disc-2.cleyra.flame-staff-shop",
   "item-path.disc-2.return-to-lindblum.cleyra-recovery.flame-staff",
   "item-path.disc-2.outer-continent.conde-petie-flame-staff-shop",
+  "item-path.disc-3.on-the-high-seas.conde-petie-flame-staff-shop",
   "item-path.disc-2.magdalene-forest.black-mage-village-flame-staff-shop",
   "item-path.disc-3.the-home-front.alexandria-flame-staff-shop",
 ]);
@@ -16763,7 +16764,7 @@ if (!gameItems.some((item) => item.id === flameStaffId && item.name === "Flame S
 }
 if (flameStaffPaths.length !== expectedFlameStaffPathIds.size ||
   [...expectedFlameStaffPathIds].some((pathId) => !actualFlameStaffPathIds.has(pathId))) {
-  errors.push(`Flame Staff must map its Black Waltz 3 steal, Cleyra Trunk chest, and six shops; found ${flameStaffPaths.length} path(s).`);
+  errors.push(`Flame Staff must map its Black Waltz 3 steal, Cleyra Trunk chest, and seven shop paths across six sellers; found ${flameStaffPaths.length} path(s).`);
 }
 const flameStaffSteal = flameStaffPaths.find((path) => path.id === "item-path.disc-2.journey-to-treno.flame-staff-black-waltz-3-steal");
 if (flameStaffSteal?.method !== "steal" || flameStaffSteal.availability !== "one-time-encounter" ||
@@ -16785,10 +16786,32 @@ const expectedFlameStaffShops = new Set([
 ]);
 const flameStaffShops = flameStaffPaths.filter((path) => path.method === "shop");
 const actualFlameStaffShops = new Set(flameStaffShops.map((path) => path.shopId));
-if (flameStaffShops.length !== expectedFlameStaffShops.size ||
+if (flameStaffShops.length !== 7 ||
   flameStaffShops.some((path) => path.cost?.amount !== 1100) ||
   [...expectedFlameStaffShops].some((shopId) => !actualFlameStaffShops.has(shopId))) {
-  errors.push("Flame Staff must have six source-listed 1,100-Gil shops: Treno, Cleyra, Lindblum, Conde Petie, Black Mage Village, and Alexandria.");
+  errors.push("Flame Staff must have seven source-listed 1,100-Gil shop paths across Treno, Cleyra, Lindblum, Conde Petie, Black Mage Village, and Alexandria.");
+}
+const flameStaffCondePetieDiscII = flameStaffPaths.find((path) => path.id === "item-path.disc-2.outer-continent.conde-petie-flame-staff-shop");
+const flameStaffCondePetieDiscIII = flameStaffPaths.find((path) => path.id === "item-path.disc-3.on-the-high-seas.conde-petie-flame-staff-shop");
+const condePetieDiscIIIWalkthroughStep = walkthroughChapters
+  .find((chapter) => chapter.areaId === "disc-3.on-the-high-seas")
+  ?.sections.flatMap((section) => section.steps)
+  .find((step) => step.id === "high-seas-conde-petie-flame-staff");
+if (
+  !flameStaffCondePetieDiscII || flameStaffCondePetieDiscII.chapterId !== "disc-2.outer-continent" ||
+  flameStaffCondePetieDiscII.availability !== "limited-window" || flameStaffCondePetieDiscII.cost?.amount !== 1100 ||
+  !flameStaffCondePetieDiscII.sourceIds.includes("gamefaqs-equipment-33383") ||
+  !flameStaffCondePetieDiscIII || flameStaffCondePetieDiscIII.chapterId !== "disc-3.on-the-high-seas" ||
+  flameStaffCondePetieDiscIII.availability !== "limited-window" || flameStaffCondePetieDiscIII.cost?.amount !== 1100 ||
+  !flameStaffCondePetieDiscIII.sourceIds.includes("gamefaqs-equipment-33383") ||
+  !flameStaffCondePetieDiscIII.sourceIds.includes("cavesofnarshe-ff9-disc-3-map") ||
+  !flameStaffCondePetieDiscIII.walkthroughObjectiveIds?.includes("disc-2.outer-continent.conde-petie-shop-stock") ||
+  !flameStaffCondePetieDiscIII.walkthroughObjectiveIds?.includes("disc-3.preparing-to-leave.cutoff-review") ||
+  !condePetieShopObjective?.chapterIds.includes("disc-3.on-the-high-seas") ||
+  !condePetieDiscIIIWalkthroughStep?.objectiveIds?.includes("disc-2.outer-continent.conde-petie-shop-stock") ||
+  !condePetieDiscIIIWalkthroughStep?.objectiveIds?.includes("disc-3.preparing-to-leave.cutoff-review")
+) {
+  errors.push("Conde Petie's Flame Staff shop paths must preserve the PlayStation Disc II–III seller window and the Disc III source-linked walkthrough recovery.");
 }
 const expectedFlameStaffAbilities = new Set(["Fira", "Sleep"]);
 const flameStaffAbilities = new Set(equipmentAbilityClaims.filter((claim) => claim.itemId === flameStaffId).map((claim) => claim.abilityName));
