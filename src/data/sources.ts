@@ -2724,8 +2724,8 @@ export const sources = [
     title: "Final Fantasy IX Robes",
     publisher: "Caves of Narshe",
     url: "https://www.cavesofnarshe.com/ff9/armor.php?type=robe",
-    accessed: "2026-10-24",
-    notes: "Independent Silk Robe reference confirming Ability Up/Loudmouth, the nine-frog reward, Cleyra chest, Silk Shirt + Bandana recipe, and 2,000-Gil synthesis. It labels Treno/Lindblum/Alexandria synthesis as Disc III and also lists Daguerreo, while GameFAQs describes Lindblum as available after Cleyra and includes Black Mage Village; the route data preserves these source differences. It also lists Glutton's Robe as Quina equipment with its Mythril Fork + Cotton Robe recipe at Daguerreo for 6,000 Gil; the GameFAQs Items table lists 8,000 Gil, while its Shops table and RPGClassics agree on 6,000.",
+    accessed: "2026-11-06",
+    notes: "Independent Silk Robe reference confirming Ability Up/Loudmouth, the nine-frog reward, Cleyra chest, Silk Shirt + Bandana recipe, and 2,000-Gil synthesis. It labels Treno/Lindblum/Alexandria synthesis as Disc III and also lists Daguerreo, while GameFAQs describes Lindblum as available after Cleyra and includes Black Mage Village; the route data preserves these source differences. It also lists Glutton's Robe as Quina equipment with its Mythril Fork + Cotton Robe recipe at Daguerreo for 6,000 Gil; the GameFAQs Items table lists 8,000 Gil, while its Shops table and RPGClassics agree on 6,000. Its indexed Black Robe row lists synthesis at Daguerreo on Discs III–IV for 8,000 Gil from Gaia Gear + N-Kai Armlet; direct retrieval returned 403, so this timing detail is search-index evidence.",
   },
   {
     id: "game8-frog-catching",
@@ -4716,8 +4716,8 @@ export const sources = [
     title: "Final Fantasy IX Synthesis — completionist reference",
     publisher: "EliteGrindLab",
     url: "https://elitegrindlab.com/ff9/synthesis/",
-    accessed: "2026-11-03",
-    notes: "Independent synthesis reference listing Grand Armor from Mythril Sword + Mythril Armor for 45,000 Gil at the Disc IV Black Cat shop and Battle Boots from Feather Boots + Wing Edge for 6,500 Gil at Daguerreo. It says Black Cat restocks heavily on Disc IV and limits its Black Cat table to recipes it presents as sold only there; Cotton Robe appears only as an ingredient in Daguerreo's Glutton's Robe recipe, so this selected list neither confirms nor rules out the earlier Cotton Robe recipe at Black Cat. Used as a separate check on recipes, costs, and shop identities. It also lists Glutton's Robe from Mythril Fork + Cotton Robe for 6,000 Gil at Daguerreo, independently supporting the GameFAQs Shops and RPGClassics price against the GameFAQs Items table's 8,000-Gil figure. Its Hades-only equipment table independently lists Robe of Lords, Protect Ring, and Save the Queen alongside the three Hammer/Pumice recipes, with formulas and costs; both Hammer recipes consume Queen Stella's sole reward.",
+    accessed: "2026-11-06",
+    notes: "Independent synthesis reference listing Grand Armor from Mythril Sword + Mythril Armor for 45,000 Gil at the Disc IV Black Cat shop and Battle Boots from Feather Boots + Wing Edge for 6,500 Gil at Daguerreo. It says Black Cat restocks heavily on Disc IV and limits its Black Cat table to recipes it presents as sold only there; Cotton Robe appears only as an ingredient in Daguerreo's Glutton's Robe recipe, so this selected list neither confirms nor rules out the earlier Cotton Robe recipe at Black Cat. Used as a separate check on recipes, costs, and shop identities. It also lists Glutton's Robe from Mythril Fork + Cotton Robe for 6,000 Gil at Daguerreo, independently supporting the GameFAQs Shops and RPGClassics price against the GameFAQs Items table's 8,000-Gil figure. Its Hades-only equipment table independently lists Robe of Lords, Protect Ring, and Save the Queen alongside the three Hammer/Pumice recipes, with formulas and costs; both Hammer recipes consume Queen Stella's sole reward. Its shop table says Daguerreo opens on Disc III, and its Daguerreo-only table lists Black Robe from Gaia Gear + N-Kai Armlet for 8,000 Gil, independently supporting the Disc III route; it does not verify a live menu or release/build.",
   },
   {
     id: "gamefaqs-synthesis-xiamut-38565",
