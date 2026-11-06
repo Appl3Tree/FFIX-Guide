@@ -15135,6 +15135,8 @@ if (
   dragonGateHiPotionCandidate.availability !== "window-unverified" ||
   !dragonGateHiPotionCandidate.conditions?.includes("counterevidence about the listed tables, not proof that the game has no sale") ||
   !dragonGateHiPotionCandidate.conditions.includes("source-disputed, price-unverified, window-unverified candidate") ||
+  !dragonGateHiPotionCandidate.conditions.includes("neither listing is dated by disc") ||
+  !dragonGateHiPotionCandidate.conditions.includes("not a confirmed Disc I purchase route") ||
   !dragonGateHiPotionCandidate.conditions.includes("general item price") ||
   !dragonGateHiPotionCandidate.conditions.includes("neither establishes the Dragon's Gate purchase or its Disc I price") ||
   !dragonGateHiPotionCandidate.conditions.includes("StrategyWiki's indexed After the Hunt table, and FFUniverse's Disc II Dragon's Gate table omit Hi-Potion") ||
@@ -15160,6 +15162,7 @@ if (
   !icksmehlDisc1ShopSource.notes.includes("not proof of unavailable stock") ||
   !icksmehlDisc1ShopSource.notes.includes("exact last-access timing") ||
   !dragonGateDisc1StockSource?.notes.includes("Direct retrieval of both pages returned cache misses") ||
+  !dragonGateDisc1StockSource.notes.includes("it also lists Hi-Potion in Alice's Business District Item Shop table, and neither listing is dated by disc") ||
   !dragonGateDisc1StockSource.notes.includes("Hi-Potion row conflicts") ||
   !dragonGateDisc1StockSource.notes.includes("StrategyWiki's indexed After the Hunt table, and FFUniverse's Disc II Dragon's Gate table") ||
   !strategyWikiLindblumSource?.notes.includes("omits both Hi-Potion and Remedy") ||
@@ -15170,6 +15173,8 @@ if (
   !dragonGateDisc1StockStep.detail.includes("StrategyWiki's indexed After the Hunt table, and FFUniverse's Disc II Dragon's Gate merchant table omit it") ||
   !dragonGateDisc1StockStep.detail.includes("not proof of no sale or that the Disc I window is closed") ||
   !dragonGateDisc1StockStep.detail.includes("general 200-Gil Hi-Potion price, but do not confirm this Dragon's Gate seller") ||
+  !dragonGateDisc1StockStep.detail.includes("neither listing is dated by disc") ||
+  !dragonGateDisc1StockStep.detail.includes("candidate price- and window-unverified rather than counting it as a confirmed Disc I route") ||
   !dragonGateDisc1StockStep.detail?.includes("The separately headed GameFAQs Disc II table documents a later Dragon's Gate inventory") ||
   !dragonGateDisc1StockStep.detail.includes("check the displayed menu")
 ) {

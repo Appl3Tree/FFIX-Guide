@@ -95,9 +95,9 @@
 
 ## Dragon's Gate Hi-Potion seller dispute (2026-11-06)
 
-- Quest Compendium's [search-indexed Lindblum list](https://questcompendium.com/guides/final-fantasy-ix/lindblum/) names Potion, Hi-Potion, Phoenix Down, and Tent for the Dragon's Gate Merchant, but direct retrieval returned a cache miss. It supplies no price, disc, build, or completeness statement. [Game8](https://game8.jp/ff9/321288) and [Jinsoku](https://jinsoku.net/ff9/item/items.html) list 200 Gil as the general Hi-Potion price, not a Dragon's Gate transaction.
+- Quest Compendium's [search-indexed Lindblum list](https://questcompendium.com/guides/final-fantasy-ix/lindblum/) names Potion, Hi-Potion, Phoenix Down, and Tent for the Dragon's Gate Merchant, and also lists Hi-Potion at Alice's Business District shop. Neither list is dated by disc; direct retrieval returned a cache miss, so it provides no seller-specific price, build, or completeness statement. Treat it as an undated seller lead, not Disc I stock evidence. [Game8](https://game8.jp/ff9/321288) and [Jinsoku](https://jinsoku.net/ff9/item/items.html) list 200 Gil as the general Hi-Potion price, not a Dragon's Gate transaction.
 - [StrategyWiki's indexed After the Hunt shop table](https://strategywiki.org/wiki/Final_Fantasy_IX/Lindblum) lists seven supplies and omits Hi-Potion; its page fetch returned 403. [FFUniverse's Swedish guide](https://guide.ffuniverse.nu/images/ff9/ffuniverse-nu-ff9-guiden.pdf) has a directly readable Disc II Dragon's Gate Merchant table that also omits Hi-Potion. [GameFAQs Shops](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops) and icksmehl's Disc I table likewise omit it. These are scoped table comparisons, not proof of universal absence or the exact Disc I menu.
-- Keep the Disc I route as an unpriced, `window-unverified` candidate and ask players to inspect displayed stock. The seven other priced supplies retain their published Disc I evidence. No game installation or CrossOver access was used.
+- Keep the Disc I route as an unpriced, `window-unverified` candidate and ask players to inspect displayed stock if they choose. The seven other priced supplies retain their published Disc I evidence. FFIX is not installed on the owner's Mac and will not be installed; no CrossOver access is requested or needed.
 
 ## Treno Crime and Punishment prompt behavior (2026-11-06)
 
