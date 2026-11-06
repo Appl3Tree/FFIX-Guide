@@ -132,6 +132,25 @@ try {
         };
         if (!amdusiasPreparation.visible || !amdusiasPreparation.hasArenaTactics || !amdusiasPreparation.hasVariantCaveat || amdusiasSources === 0 || amdusiasLayout.document > amdusiasLayout.viewport) failureCount += 1;
         console.log(JSON.stringify({ route, width, amdusiasPreparation }));
+
+        await page.locator(".chapter-title-button").filter({ hasText: "Preparing to Leave" }).click();
+        const departureSection = page.locator(".walkthrough-section").filter({
+          has: page.getByRole("heading", { name: /Save before travelling to Shimmering Island/ }),
+        });
+        const departurePanel = departureSection.locator(".chapter-preparation-guidance");
+        await departurePanel.waitFor({ state: "visible" });
+        const departureText = await departurePanel.textContent() ?? "";
+        const departureSources = await departureSection.locator(".walkthrough-sources a").count();
+        const departureLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
+        const departurePreparation = {
+          visible: await departurePanel.isVisible(),
+          keepsChallengeLevelScoped: /no party-level target/i.test(departureText) && /challenge-scoped advice/i.test(departureText),
+          hasCutoffSetupAdvice: /restore Zidane and Quina's regular equipment/.test(departureText) && /save before flying to Shimmering Island/.test(departureText),
+          sourceLinks: departureSources,
+          ...departureLayout,
+        };
+        if (!departurePreparation.visible || !departurePreparation.keepsChallengeLevelScoped || !departurePreparation.hasCutoffSetupAdvice || departureSources === 0 || departureLayout.document > departureLayout.viewport) failureCount += 1;
+        console.log(JSON.stringify({ route, width, departurePreparation }));
       }
 
       if (route === "reference" && width === 320) {

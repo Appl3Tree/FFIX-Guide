@@ -1,5 +1,5 @@
 import type { WalkthroughChapter } from "./guide";
-import { arkPreparationGuidance, earthGuardianPreparationGuidance, meltigeminiPreparationGuidance, tantarianPreparationGuidance, trenoAmdusiasChallengePreparationGuidance, trenoCatoblepasChallengePreparationGuidance, valiaPiraPreparationGuidance } from "./preparationGuidance.ts";
+import { arkPreparationGuidance, earthGuardianPreparationGuidance, meltigeminiPreparationGuidance, shimmeringIslandDeparturePreparationGuidance, tantarianPreparationGuidance, trenoAmdusiasChallengePreparationGuidance, trenoCatoblepasChallengePreparationGuidance, valiaPiraPreparationGuidance } from "./preparationGuidance.ts";
 import { chocographMapObjectiveId, chocographPieceObjectiveId } from "./chocobo.ts";
 import { ragtimeMouseQuestions, type RagtimeMouseQuestion } from "./ragtimeMouse.ts";
 
@@ -2428,7 +2428,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "preparing-leave-departure",
         title: "Save before travelling to Shimmering Island",
         summary: "This is the final open-world review point before the Disc III transition into Terra.",
-        sourceIds: ["gamefaqs-preparing-to-leave-71891", "jegged-four-shrines-terra", "steam-missable-content-guide-2988011418"],
+        sourceIds: ["gamefaqs-preparing-to-leave-71891", "gamefaqs-no-equipment-29826", "jegged-four-shrines-terra", "steam-missable-content-guide-2988011418"],
+        preparationGuidance: shimmeringIslandDeparturePreparationGuidance,
         steps: [
           {
             id: "preparing-leave-save-and-go",

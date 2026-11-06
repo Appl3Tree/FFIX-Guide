@@ -66,6 +66,27 @@ test("the Disc II Kupo Nut rejoin separates Dragon's Gate evidence from the worl
   assert.match(ffextreme.notes, /does not establish that Dragon's Gate remains open/);
 });
 
+test("Shimmering Island departure preparation keeps challenge leveling separate from the standard route", () => {
+  const section = walkthroughChapters
+    .find((chapter) => chapter.areaId === "disc-3.preparing-to-leave")
+    ?.sections.find((entry) => entry.id === "preparing-leave-departure");
+  const guidance = section?.preparationGuidance;
+  const challengeSource = sources.find((source) => source.id === "gamefaqs-no-equipment-29826");
+
+  assert.ok(guidance);
+  assert.equal(guidance.suggestedLevelRange, undefined);
+  assert.match(guidance.levelRationale, /main PlayStation walkthrough gives no party-level target/);
+  assert.match(guidance.levelRationale, /challenge-scoped advice/);
+  assert.match(guidance.optionalGrinding, /No reviewed standard-route source requires grinding/);
+  assert.match(guidance.setupAdvice, /restore Zidane and Quina's regular equipment/);
+  assert.match(guidance.setupAdvice, /save before flying to Shimmering Island/);
+  assert.ok(guidance.sourceIds.includes("gamefaqs-preparing-to-leave-71891"));
+  assert.ok(guidance.sourceIds.includes("gamefaqs-no-equipment-29826"));
+  assert.ok(guidance.sourceIds.every((sourceId) => section.sourceIds.includes(sourceId) && sources.some((source) => source.id === sourceId)));
+  assert.match(challengeSource?.notes ?? "", /gives no number there/);
+  assert.ok(section.steps.some((step) => step.id === "preparing-leave-save-and-go"));
+});
+
 test("Cleyra's Antlion checkpoint shows sourced preparation without inventing a party level", () => {
   const section = walkthroughChapters
     .find((chapter) => chapter.areaId === "disc-2.cleyra")

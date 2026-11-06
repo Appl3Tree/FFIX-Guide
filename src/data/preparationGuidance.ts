@@ -343,3 +343,11 @@ export const trenoAmdusiasChallengePreparationGuidance: ChapterPreparationGuidan
   confidence: "partial",
   sourceIds: ["gamefaqs-weapon-shop-monsters-71891", "gamefaqs-aerial-exploration-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "gamefaqs-preparing-to-leave-71891"],
 };
+
+export const shimmeringIslandDeparturePreparationGuidance: ChapterPreparationGuidance = {
+  levelRationale: "The main PlayStation walkthrough gives no party-level target before Shimmering Island. An older PlayStation No Equipment Challenge FAQ says its challenge player may want to level for Terra's tough battles, but that is challenge-scoped advice and gives no normal-route threshold.",
+  optionalGrinding: "No reviewed standard-route source requires grinding or sets a party-level target before Terra. Keep the no-equipment challenge's optional warning separate from a normal playthrough; the route's preparation is primarily about chosen cutoffs, stock, and equipment.",
+  setupAdvice: "After Ipsen's Castle, restore Zidane and Quina's regular equipment and reconsider Auto-Reflect and their Magic Stone allocation. Finish the shop, ability, location, Treasure Hunter, and one-time sidequest checks selected for your profile. Keep a reasonable stock of supplies and some Gil, then save before flying to Shimmering Island. The source guide's inventory quantities are optional planning targets, not universal minimums.",
+  confidence: "partial",
+  sourceIds: ["gamefaqs-preparing-to-leave-71891", "gamefaqs-no-equipment-29826"],
+};

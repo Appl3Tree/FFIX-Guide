@@ -12801,6 +12801,23 @@ if (
 ) {
   errors.push("Treno Amdusias needs its own source-scoped arena record and preparation checkpoint, with no copied Pandemonium stats and with the existing optional reward/cutoff links intact.");
 }
+const shimmeringIslandDeparture = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.preparing-to-leave")
+  ?.sections.find((section) => section.id === "preparing-leave-departure");
+const shimmeringIslandDeparturePreparation = shimmeringIslandDeparture?.preparationGuidance;
+if (
+  !shimmeringIslandDeparturePreparation
+  || shimmeringIslandDeparturePreparation.suggestedLevelRange !== undefined
+  || !shimmeringIslandDeparturePreparation.levelRationale.includes("main PlayStation walkthrough gives no party-level target")
+  || !shimmeringIslandDeparturePreparation.levelRationale.includes("challenge-scoped advice")
+  || !shimmeringIslandDeparturePreparation.optionalGrinding.includes("No reviewed standard-route source requires grinding")
+  || !shimmeringIslandDeparturePreparation.setupAdvice.includes("restore Zidane and Quina's regular equipment")
+  || !shimmeringIslandDeparturePreparation.setupAdvice.includes("save before flying to Shimmering Island")
+  || shimmeringIslandDeparturePreparation.sourceIds.some((sourceId) => !sourceIds.has(sourceId))
+  || shimmeringIslandDeparturePreparation.sourceIds.some((sourceId) => !shimmeringIslandDeparture?.sourceIds.includes(sourceId))
+  || !shimmeringIslandDeparture?.steps.some((step) => step.id === "preparing-leave-save-and-go")
+) {
+  errors.push("Shimmering Island departure preparation must stay at the last open-world save point, preserve sourced equipment/cutoff advice, and keep challenge-only leveling separate from standard-route guidance.");
+}
 const pualeiPlainsPool = enemyEncounters.find((encounter) => encounter.id === "encounter.journey-to-iifa-tree.pualei-plains-pool");
 const pualeiFriendlyNymphEncounter = enemyEncounters.find((encounter) => encounter.id === "encounter.journey-to-iifa-tree.friendly-nymph");
 const pualeiFriendlyNymph = enemyRecords.find((enemy) => enemy.id === "enemy.friendly-nymph");

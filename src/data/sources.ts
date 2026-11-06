@@ -1076,8 +1076,8 @@ export const sources = [
     title: "FFIX No Equipment Challenge FAQ by Ultima13",
     publisher: "GameFAQs",
     url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/29826",
-    accessed: "2026-10-26",
-    notes: "A PlayStation no-equipment challenge walkthrough recommends reaching level 4 or 5 before Plant Brain. This is route-specific secondary preparation advice; it does not establish a normal-playthrough minimum or prove that grinding is needed.",
+    accessed: "2026-11-06",
+    notes: "A PlayStation no-equipment challenge walkthrough recommends reaching level 4 or 5 before Plant Brain. Before Shimmering Island it says a challenge player may want to level because Terra has tough battles, but gives no number there. These are route-specific preparation notes, not normal-playthrough level targets or proof that grinding is needed.",
   },
   {
     id: "gamerguides-evil-forest",
