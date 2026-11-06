@@ -3,6 +3,7 @@ import test from "node:test";
 import { createDefaultLibrary, deleteProfile, mergeMarks, normalizeLibrary, objectiveAppliesToProfile, parseProgressBackup, renameProfile, setMark, setWarningAcknowledgement } from "../src/domain/progress.ts";
 import { excalibur2Checkpoints, excalibur2StatPathBudgets, EXCALIBUR_II_CUTOFF_SECONDS, formatClock, parseClock } from "../src/data/excalibur2.ts";
 import { objectiveCategories } from "../src/data/guide.ts";
+import { walkthroughChapters } from "../src/data/walkthroughDisc3.ts";
 
 test("the initial profile has a stable ID independent of list position", () => {
   const profile = createDefaultLibrary(10).profiles[0];
@@ -184,6 +185,30 @@ test("Excalibur II stat-path budgets reconcile without inventing alternate split
     assert.ok(budget.sourceIds.includes("gamefaqs-perfect-game-41181"));
     assert.equal(pickupTarget + budget.extraDetourSeconds + budget.bufferSeconds, EXCALIBUR_II_CUTOFF_SECONDS);
     if (budget.checkpointSchedule === "baseline-reference-only") assert.match(budget.note, /no per-checkpoint offsets/i);
+  }
+});
+
+test("Excalibur II walkthrough gives sourced EXP recipients for stat-path branches", () => {
+  const homeFront = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.trouble-on-the-home-front");
+  const tantarian = homeFront?.sections.find((section) => section.id === "trouble-library-tantarian");
+  const tantarianStep = tantarian?.steps.find((step) => step.id === "trouble-tantarian-pages-and-rewards");
+  assert.ok(tantarian?.sourceIds.includes("gamefaqs-perfect-game-41181"));
+  assert.match(tantarianStep?.detail ?? "", /Zidane absorb this EXP on Path A or the Level 1 path; have Freya absorb it on Paths B, C, or Combined/);
+
+  const portal = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.portal-to-another-world");
+  const pandemonium = portal?.sections.find((section) => section.id === "portal-pandemonium-mind-control");
+  const setup = pandemonium?.preparationGuidance?.setupAdvice ?? "";
+  assert.match(setup, /Amdusias goes to Freya on Paths A\/B\/C\/Combined and Zidane on Level 1/);
+  assert.match(setup, /Abadon goes to Zidane on Paths A\/B\/Level 1 and Quina on C\/Combined/);
+  assert.match(setup, /Shell Dragon goes to Garnet \(Dagger\) on Paths A\/B\/C\/Combined and Zidane on Level 1/);
+
+  for (const [stepId, expected] of [
+    ["portal-pandemonium-amdusias", /Freya absorbs this battle's EXP on Paths A\/B\/C\/Combined; Zidane absorbs it on Level 1/],
+    ["portal-pandemonium-abadon", /Zidane absorbs this battle's EXP on Paths A\/B\/Level 1; Quina absorbs it on Paths C\/Combined/],
+    ["portal-pandemonium-shell-dragon", /Garnet \(Dagger\) absorbs this battle's EXP on Paths A\/B\/C\/Combined; Zidane absorbs it on Level 1/],
+  ]) {
+    const step = pandemonium?.steps.find((candidate) => candidate.id === stepId);
+    assert.match(step?.detail ?? "", expected);
   }
 });
 
