@@ -2846,6 +2846,7 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     quantity: 1,
     availability: "single-use",
     conditions: "Find the Ice Staff in a partially hidden chest in Cleyra's Trunk. This later copy means missing Gizamaluke's steal does not permanently lose the item type.",
+    walkthroughObjectiveIds: ["disc-2.cleyra.treasure-sweep"],
     sourceIds: iceStaffReferenceSources,
   },
   {
@@ -3890,6 +3891,7 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     quantity: 1,
     availability: "single-use",
     conditions: "Find Venetia Shield in the Desert Palace Shadow Chamber; it is an ingredient in Bracer synthesis.",
+    walkthroughObjectiveIds: ["disc-3.desert-palace.bloodstones"],
     sourceIds: ["gamefaqs-items-71891"],
   },
   {
@@ -11626,6 +11628,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     quantity: 1,
     availability: "conditional",
     conditions: "Impress 80–99 nobles in the opening swordfighting scene to receive one Silk Shirt. At 100 nobles, Brahne awards Moonstone #1 instead.",
+    walkthroughObjectiveIds: ["disc-1.alexandria.swordfight.applause"],
     sourceIds: ["gamefaqs-items-71891", "gamefaqs-alexandria-71891", "gamefaqs-story-minigames-71891"],
   },
   {
@@ -19520,6 +19523,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     shopId: "treno.auction-house",
     shopName: "Treno Auction House",
     conditions: "GameFAQs lists Pearl Rouge as first available on Disc II, with no special condition and repeatable availability. Its approximate auction price is 17,100 Gil, but bids vary, so no fixed cost is recorded.",
+    walkthroughObjectiveIds: ["disc-2.treno.fairy-earrings-auction"],
     sourceIds: ["gamefaqs-items-71891", "gamefaqs-treno-auction-71891", "cavesofnarshe-pearl-rouge"],
   },
   {
