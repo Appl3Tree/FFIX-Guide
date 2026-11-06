@@ -2399,6 +2399,16 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://ffonline.com/ff9/world/Ipsens-Castle"
   },
   {
+    "id": "tozanarkand-ipsen-shops",
+    "title": "Negozi e officine — Final Fantasy IX",
+    "url": "https://www.tozanarkand.it/Final-Fantasy-IX/negozi-e-officine.html"
+  },
+  {
+    "id": "tozanarkand-armor",
+    "title": "Protezioni — Final Fantasy IX",
+    "url": "https://www.tozanarkand.it/Final-Fantasy-IX/protezioni.html"
+  },
+  {
     "id": "ffonline-esto-gaza",
     "title": "Esto Gaza — Final Fantasy IX",
     "url": "https://ffonline.com/ff9/world/Esto-Gaza"

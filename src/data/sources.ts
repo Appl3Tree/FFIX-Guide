@@ -3832,6 +3832,22 @@ export const sources = [
     notes: "Its Ipsen's Castle shop table lists Coronet for 4,400 Gil, independently corroborating the GameFAQs Shops seller row. It gives no disc range. GameFAQs' Equipment List, RPGClassics, the Final Fantasy Wiki, and icksmehl's Disc III/IV Ipsen stock tables omit the Kumool listing, so the positive seller claim remains unresolved for the later visits.",
   },
   {
+    id: "tozanarkand-ipsen-shops",
+    title: "Negozi e officine — Final Fantasy IX",
+    publisher: "TozAnarkand",
+    url: "https://www.tozanarkand.it/Final-Fantasy-IX/negozi-e-officine.html",
+    accessed: "2026-11-06",
+    notes: "The Italian shop index says it lists all shops by location and identifies the disc on which each is reachable. Its Disc III Ipsen Mogshop table enumerates 21 equipment and 10 supply rows but does not include the Coronet-equivalent candidate. This is scoped table counterevidence, not proof of the live menu or Disc IV stock; the item mapping is inferred from the separate armor reference and release/build are unspecified.",
+  },
+  {
+    id: "tozanarkand-armor",
+    title: "Protezioni — Final Fantasy IX",
+    publisher: "TozAnarkand",
+    url: "https://www.tozanarkand.it/Final-Fantasy-IX/protezioni.html",
+    accessed: "2026-11-06",
+    notes: "The Italian 'Turbante' entry lists 4,400 Gil, +1 physical defense, +35 magic defense, Man Eater and Return Magic equivalents, and nullifies wind; these properties match the English Coronet, so the item identity is inferred. Its location field names Daguerreo but not Ipsen. The localized identity and location omission are source-scoped counterevidence, not proof of live stock absence or Disc IV behavior.",
+  },
+  {
     id: "ffonline-esto-gaza",
     title: "Esto Gaza — Final Fantasy IX",
     publisher: "Final Fantasy Online",
