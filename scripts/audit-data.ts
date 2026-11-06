@@ -17206,10 +17206,13 @@ if (!earthGuardianRecord || earthGuardianRecord.kind !== "boss" ||
 }
 const earthGuardianPreparation = earthGuardianRecord?.preparationGuidance;
 const earthGuardianPreparationSources = ["gamefaqs-breaking-the-seal-71891", "jegged-four-shrines-terra"];
-const earthGuardianLandingStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.breaking-the-seal")
-  ?.sections.find((section) => section.id === "breaking-seal-earth-shrine")
+const earthGuardianPreparationSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.breaking-the-seal")
+  ?.sections.find((section) => section.id === "breaking-seal-earth-shrine");
+const earthGuardianLandingStep = earthGuardianPreparationSection
   ?.steps.find((step) => step.id === "breaking-seal-earth-shrine-landing");
-if (!earthGuardianPreparation || earthGuardianPreparation.suggestedLevelRange !== undefined ||
+if (!earthGuardianPreparation || earthGuardianPreparationSection?.preparationGuidance !== earthGuardianPreparation ||
+  earthGuardianPreparation.sourceIds.some((sourceId) => !earthGuardianPreparationSection?.sourceIds.includes(sourceId)) ||
+  earthGuardianPreparation.suggestedLevelRange !== undefined ||
   !earthGuardianPreparation.levelRationale.includes("Level 54 is the boss's stat") ||
   !earthGuardianPreparation.optionalGrinding.includes("0 EXP") ||
   !earthGuardianPreparation.setupAdvice.includes("Insomniac if using Quina's Night") ||

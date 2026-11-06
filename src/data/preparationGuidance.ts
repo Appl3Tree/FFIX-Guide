@@ -55,6 +55,14 @@ export const trenoGriffinPreparationGuidance: ChapterPreparationGuidance = {
   sourceIds: ["gamefaqs-weapon-shop-monsters-71891", "gamefaqs-boss-guide-37182", "jegged-treno", "elitegrindlab-treno", "rpgclassics-treno-monsters", "vgr-no-spoiler-walkthrough"],
 };
 
+export const earthGuardianPreparationGuidance: ChapterPreparationGuidance = {
+  levelRationale: "Level 54 is the boss's stat. GameFAQs and Jegged provide no normal-party level target, so this profile does not infer one; the Earth Shrine encounter pairs Zidane and Quina regardless of the earlier active-party choice.",
+  optionalGrinding: "No reviewed route prescribes extra battles or a grind target. Complete any desired optional errands while the full party is available before entering the shrines; Earth Guardian awards 0 EXP, and Excalibur II runs should follow their separate timer and encounter plan.",
+  setupAdvice: "After Ipsen, restore normal weapons and equip Quina for support. Before entering Earth Shrine, protect Zidane and Quina with Gaia Gear, Circlet, Feather Boots, or Auto-Float where available; Auto-Reflect can blunt the -ga spells if learned. Equip Insomniac if using Quina's Night, and Devil Killer on Zidane if learned. Bring Quina's White Wind, Mighty Guard, and Bad Breath if learned; Magic Hammer can disrupt the -ga spells when Auto-Reflect is unavailable. In combat, use Bad Breath to try for Darkness, Mini, or Slow, then Night with Insomniac if Sleep control helps, while Zidane attempts the Avenger and Rubber Suit steals. Heal and protect against Earthquake and strong magic; after the selected steals, use Wind or Holy, avoid Earth (absorbed), and let Quina Eat once the boss is weakened if she still needs Earth Shake.",
+  confidence: "partial",
+  sourceIds: ["gamefaqs-breaking-the-seal-71891", "jegged-four-shrines-terra"],
+};
+
 export const blackWaltz2PreparationGuidance: ChapterPreparationGuidance = {
   suggestedLevelRange: { min: 5, max: 6 },
   levelRationale: "Kamigame suggests party Lv. 5–6 or higher as an HP buffer for Black Waltz 2's party-wide Fira. This is one Japanese source with no identified build or platform; reviewed original PlayStation route guides list the boss at Lv. 6 but do not set a standard party-level target. The range is optional guidance, not a minimum or cap.",

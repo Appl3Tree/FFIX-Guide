@@ -471,6 +471,8 @@ test("Earth Guardian preparation equips Zidane and Quina without inferring a par
 
   assert.ok(enemy);
   assert.ok(guidance);
+  assert.strictEqual(shrine?.preparationGuidance, guidance);
+  assert.ok(guidance.sourceIds.every((sourceId) => shrine?.sourceIds.includes(sourceId)));
   assert.equal(enemy.stats.find((entry) => entry.field === "level")?.value, 54);
   assert.equal(guidance.suggestedLevelRange, undefined);
   assert.match(guidance.levelRationale, /Level 54 is the boss's stat/);

@@ -1,5 +1,5 @@
 import type { WalkthroughChapter } from "./guide";
-import { arkPreparationGuidance, meltigeminiPreparationGuidance, tantarianPreparationGuidance, valiaPiraPreparationGuidance } from "./preparationGuidance.ts";
+import { arkPreparationGuidance, earthGuardianPreparationGuidance, meltigeminiPreparationGuidance, tantarianPreparationGuidance, valiaPiraPreparationGuidance } from "./preparationGuidance.ts";
 import { chocographMapObjectiveId, chocographPieceObjectiveId } from "./chocobo.ts";
 import { ragtimeMouseQuestions, type RagtimeMouseQuestion } from "./ragtimeMouse.ts";
 
@@ -2248,6 +2248,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         title: "Earth Shrine — traverse the closing corridor",
         summary: "Land southwest of the Desert Palace, prepare for Earth damage, and follow the only player-controlled shrine route.",
         sourceIds: ["gamefaqs-breaking-the-seal-71891", "jegged-four-shrines-terra", "rpgclassics-disc-3-walkthrough"],
+        preparationGuidance: earthGuardianPreparationGuidance,
         steps: [
           {
             id: "breaking-seal-earth-shrine-landing",
