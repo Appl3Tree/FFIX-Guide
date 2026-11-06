@@ -14757,7 +14757,7 @@ const gamefaqsEquipmentTargetExpectations: readonly (readonly [string, number, n
   ["leather-shirt", 7, 46], ["leather-wrist", 7, 23], ["lightning-staff", 2, 8], ["linen-cuirass", 3, 21],
   ["lamias-tiara", 5, 7], ["mages-hat", 6, 6], ["magician-shoes", 9, 25], ["magic-armlet", 5, 15],
   ["mythril-dagger", 8, 6], ["mythril-gloves", 3, 2], ["mythril-helm", 3, 3], ["mythril-sword", 2, 5],
-  ["mythril-vest", 7, 7], ["obelisk", 2, 2], ["pearl-rouge", 4, 0], ["power-belt", 9, 11],
+  ["mythril-vest", 7, 7], ["obelisk", 2, 2], ["pearl-rouge", 4, 0], ["plate-mail", 3, 2], ["power-belt", 9, 11],
   ["rebirth-ring", 2, 0], ["robe-of-lords", 5, 1], ["ritual-hat", 7, 7],
   ["rune-blade", 2, 2], ["save-the-queen", 1, 1], ["scissor-fangs", 2, 2], ["silk-robe", 5, 3],
   ["silk-shirt", 6, 2], ["silver-fork", 2, 0], ["silver-gloves", 3, 2], ["sirens-flute", 2, 1],
@@ -14781,8 +14781,8 @@ const gamefaqsEquipmentTargetMismatch = gamefaqsEquipmentTargetExpectations.some
     || (buyTotal === 0 && !endInventoryTarget.interpretation.includes("Buy/Synth column is 0"))
     || (buyTotal === null && !endInventoryTarget.interpretation.includes("Buy/Synth as N/A"));
 });
-if (gamefaqsEquipmentTargetExpectations.length !== 77 || gamefaqsEquipmentTargetMismatch) {
-  errors.push("The 77 new GameFAQs Items equipment crosswalks must preserve their exact PlayStation # and Buy/Synth values, keep those bases separate, and retain zero and N/A source values.");
+if (gamefaqsEquipmentTargetExpectations.length !== 78 || gamefaqsEquipmentTargetMismatch) {
+  errors.push("The 78 new GameFAQs Items equipment crosswalks must preserve their exact PlayStation # and Buy/Synth values, keep those bases separate, and retain zero and N/A source values.");
 }
 const gamefaqsItemsWithoutInventoryColumns = new Set([
   "game-item.moonstone", "game-item.ruby", "game-item.lapis-lazuli", "game-item.aquamarine", "game-item.garnet",
@@ -14795,13 +14795,13 @@ const gamefaqsEndInventoryItemIds = new Set(sourceInventoryTargets
   .map((target) => target.itemId));
 const equipmentItemsWithoutGamefaqsEndInventory = new Set(gamefaqsEquipmentItems.filter((item) => !gamefaqsEndInventoryItemIds.has(item.id)).map((item) => item.id));
 if (
-  gamefaqsEquipmentItems.length !== 199 ||
-  gamefaqsEndInventoryItemIds.size !== 185 ||
+  gamefaqsEquipmentItems.length !== 200 ||
+  gamefaqsEndInventoryItemIds.size !== 186 ||
   gamefaqsItemsWithoutInventoryColumns.size !== 14 ||
   equipmentItemsWithoutGamefaqsEndInventory.size !== gamefaqsItemsWithoutInventoryColumns.size ||
   [...equipmentItemsWithoutGamefaqsEndInventory].some((itemId) => !gamefaqsItemsWithoutInventoryColumns.has(itemId))
 ) {
-  errors.push("All 185 equipment rows with GameFAQs Items # values must have source-specific end-inventory targets; the remaining 14 jewelry and throwable rows have no # / Buy columns in that source.");
+  errors.push("All 186 equipment rows with GameFAQs Items # values must have source-specific end-inventory targets; the remaining 14 jewelry and throwable rows have no # / Buy columns in that source.");
 }
 const disc3InventoryCheckpointTargets = sourceInventoryTargets.filter((target) => target.id.startsWith("item-target.disc-3.preparing-to-leave."));
 if (disc3InventoryCheckpointTargets.length !== 24 || disc3InventoryCheckpointTargets.some((target) => target.basis !== "checkpoint-total")) {

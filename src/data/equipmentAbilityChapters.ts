@@ -181,6 +181,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-4.return-to-gaia"
   ],
   "game-item.cross-helm": [
+    "disc-3.the-home-front",
     "disc-3.forgotten-continent",
     "disc-3.ipsens-castle",
     "disc-4.return-to-gaia"
@@ -1071,6 +1072,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-4.memoria"
   ],
   "game-item.leather-hat": [
+    "disc-1.alexandria",
     "disc-1.evil-forest",
     "disc-1.village-of-dali",
     "disc-2.outer-continent"
@@ -1235,6 +1237,13 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-3.desert-palace",
     "disc-3.lost-continent"
   ],
+  "game-item.plate-mail": [
+    "disc-3.the-home-front",
+    "disc-3.card-tournament",
+    "disc-3.on-the-high-seas",
+    "disc-3.forgotten-continent",
+    "disc-3.desert-palace"
+  ],
   "game-item.judo-uniform": [
     "disc-3.forgotten-continent",
     "disc-3.desert-palace",
@@ -1337,7 +1346,8 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
   ],
   "game-item.thunder-gloves": [
     "disc-2.cleyra",
-    "disc-2.return-to-lindblum"
+    "disc-2.return-to-lindblum",
+    "disc-3.the-home-front"
   ],
   "game-item.mythril-helm": [
     "disc-2.cleyra",
