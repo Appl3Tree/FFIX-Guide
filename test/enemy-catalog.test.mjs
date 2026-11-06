@@ -1302,11 +1302,13 @@ test("Treno Griffin preparation keeps the enemy stat separate from optional Stei
   const jegged = sources.find((entry) => entry.id === "jegged-treno");
   const vgr = sources.find((entry) => entry.id === "vgr-no-spoiler-walkthrough");
   const section = walkthroughChapters.find((entry) => entry.areaId === "disc-2.treno")
-    ?.sections.find((entry) => entry.id === "treno-city-pickups-and-mognet");
+    ?.sections.find((entry) => entry.id === "treno-griffin-preparation");
   const fightStep = section?.steps.find((entry) => entry.id === "treno-griffin-arena");
 
   assert.ok(enemy);
   assert.ok(guidance);
+  assert.strictEqual(section?.preparationGuidance, guidance);
+  assert.ok(guidance.sourceIds.every((sourceId) => section?.sourceIds.includes(sourceId)));
   assert.equal(enemy.stats.find((entry) => entry.field === "level")?.value, 16);
   assert.equal(guidance.suggestedLevelRange, undefined);
   assert.match(guidance.levelRationale, /Level 16 is the arena Griffin's enemy stat/);

@@ -12724,9 +12724,10 @@ if (
 }
 const trenoGriffinPreparation = trenoGriffinArena?.preparationGuidance;
 const trenoGriffinPreparationSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.treno")
-  ?.sections.find((section) => section.id === "treno-city-pickups-and-mognet");
+  ?.sections.find((section) => section.id === "treno-griffin-preparation");
 const trenoGriffinPreparationStep = trenoGriffinPreparationSection?.steps.find((step) => step.id === "treno-griffin-arena");
 if (!trenoGriffinPreparation || trenoGriffinPreparation.suggestedLevelRange !== undefined ||
+  trenoGriffinPreparationSection?.preparationGuidance !== trenoGriffinPreparation ||
   !trenoGriffinPreparation.levelRationale.includes("Level 16 is the arena Griffin's enemy stat") ||
   !trenoGriffinPreparation.levelRationale.includes("optional PlayStation benchmark") ||
   !trenoGriffinPreparation.levelRationale.includes("Disc I") ||
@@ -12737,6 +12738,7 @@ if (!trenoGriffinPreparation || trenoGriffinPreparation.suggestedLevelRange !== 
   !trenoGriffinPreparation.sourceIds.includes("gamefaqs-boss-guide-37182") ||
   !trenoGriffinPreparation.sourceIds.includes("vgr-no-spoiler-walkthrough") ||
   trenoGriffinPreparation.sourceIds.some((sourceId) => !sourceIds.has(sourceId)) ||
+  trenoGriffinPreparation.sourceIds.some((sourceId) => !trenoGriffinPreparationSection?.sourceIds.includes(sourceId)) ||
   !trenoGriffinPreparationStep?.detail.includes("older GameFAQs guide suggests a Level 15–16 Steiner") ||
   !trenoGriffinPreparationStep.detail.includes("Auto-Reflect does not block them") ||
   !trenoGriffinPreparationSection?.sourceIds.includes("gamefaqs-boss-guide-37182") ||

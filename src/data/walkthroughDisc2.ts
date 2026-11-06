@@ -1,5 +1,5 @@
 import type { WalkthroughChapter } from "./guide";
-import { antlionPreparationGuidance, battleIifaTreePreparationGuidance, garganRooLevelingPreparationGuidance, ralvuimagoPreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance } from "./preparationGuidance.ts";
+import { antlionPreparationGuidance, battleIifaTreePreparationGuidance, garganRooLevelingPreparationGuidance, ralvuimagoPreparationGuidance, scarletHairPreparationGuidance, soulcagePreparationGuidance, trenoGriffinPreparationGuidance } from "./preparationGuidance.ts";
 import { ragtimeMouseQuestions, type RagtimeMouseQuestion } from "./ragtimeMouse.ts";
 
 const ragtimeQuestionSteps = (chapterPrefix: string, questions: RagtimeMouseQuestion[]) => questions.map((question) => ({
@@ -186,6 +186,15 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             detail: "Walkthroughs describe the 2,225-Gil cache as left, right, or west of the Auction House window; sweep both sides of the building. Some item lists also report a second Ether in Queen Stella's house while others omit it, so search the room but do not count that disputed chest as confirmed in the current pickup objective. The Auction House first hosts a story scene; after the party reunites in Treno, return for its Disc II bidding offers before leaving town.",
             objectiveIds: ["disc-2.treno.first-visit-pickups", "disc-2.treno.stellazzio-rewards", "disc-2.treno.gemini-stellazzio", "disc-2.treno.taurus-stellazzio"],
           },
+        ],
+      },
+      {
+        id: "treno-griffin-preparation",
+        title: "Knight's House — prepare for the optional Griffin challenge",
+        summary: "The solo fight is optional for story progress, but its direct Tonberry Card reward is one-time. Prepare before advancing Treno's story sequence.",
+        sourceIds: ["gamefaqs-weapon-shop-monsters-71891", "gamefaqs-boss-guide-37182", "jegged-treno", "elitegrindlab-treno", "rpgclassics-treno-monsters", "vgr-no-spoiler-walkthrough"],
+        preparationGuidance: trenoGriffinPreparationGuidance,
+        steps: [
           {
             id: "treno-griffin-arena",
             kind: "combat",
