@@ -175,9 +175,10 @@ test("Conde Petie's Disc II–III tables link all Disc III shop recovery paths a
   assert.ok(disc3ShoppingStep?.detail?.includes("current-release stock, exact within-disc changes, and Disc IV inventory are unverified"));
 });
 
-test("Ritual Hat later shop routes follow published seller windows without claiming live stock verification", () => {
+test("Ritual Hat's Black Mage Village seller window is source-dated without claiming a live stock check", () => {
   const sourceIds = ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops"];
   const ritualHat = gameItems.find((item) => item.id === "game-item.ritual-hat");
+  const finalStockWarning = missables.find((entry) => entry.objectiveId === "disc-3.preparing-to-leave.final-stock-ability-review");
   const routeIds = [
     "item-path.disc-2.outer-continent.ritual-hat-black-mage-village-shop",
     "item-path.disc-2.madain-sari.ritual-hat-madain-sari-shop",
@@ -197,12 +198,17 @@ test("Ritual Hat later shop routes follow published seller windows without claim
     "treno.weapon-shop.disc-3-4",
   ]);
   assert.deepEqual(paths.map((path) => path?.cost?.amount), [1000, 1000, 1000, 1000]);
-  assert.deepEqual(paths.map((path) => path?.availability), ["window-unverified", "repeatable", "repeatable", "repeatable"]);
+  assert.deepEqual(paths.map((path) => path?.availability), ["limited-window", "repeatable", "repeatable", "repeatable"]);
   assert.ok(paths.every((path) => path?.itemId === "game-item.ritual-hat"));
   assert.ok(paths.every((path) => sourceIds.every((sourceId) => path?.sourceIds.includes(sourceId))));
   assert.ok(paths.every((path) => path?.sourceIds.every((sourceId) => itemById.get(path.itemId)?.sourceIds.includes(sourceId))));
-  assert.equal(paths[0]?.recommendedBeforeChapterId, "disc-4.return-to-gaia");
-  assert.match(paths[0]?.conditions ?? "", /Discs II–III.*separate Disc IV list omits it/);
+  assert.equal(paths[0]?.recommendedBeforeChapterId, "disc-3.preparing-to-leave");
+  assert.ok(paths[0]?.walkthroughObjectiveIds?.includes("disc-3.preparing-to-leave.final-stock-ability-review"));
+  assert.ok(paths[0]?.walkthroughObjectiveIds?.includes("disc-4.return-to-gaia.updated-shops"));
+  assert.ok(finalStockWarning?.warningChapterIds?.includes("disc-3.preparing-to-leave"));
+  assert.match(finalStockWarning?.nextAvailability ?? "", /later Alexandria and Treno tables list 1,000-Gil purchases/);
+  assert.match(paths[0]?.conditions ?? "", /dates Ritual Hat.*Discs II–III.*separate Disc IV list omits it/);
+  assert.match(paths[0]?.conditions ?? "", /source-reported limited window, not proof of the exact in-game stock-change trigger or live menu/);
   assert.match(paths[1]?.conditions ?? "", /lists Madain Sari on Discs II–IV/);
   assert.equal(itemAcquisitionPaths.some((path) => path.itemId === "game-item.ritual-hat" && /daguerreo/i.test(path.shopName ?? "")), false);
 
@@ -215,6 +221,8 @@ test("Ritual Hat later shop routes follow published seller windows without claim
   assert.ok(getStep("disc-3.the-home-front", "home-front-shop-preparation")?.objectiveIds?.includes("disc-3.the-home-front.alexandria-weapon-shop-stock"));
   assert.ok(getStep("disc-3.card-tournament", "card-tournament-treno-weapon-shop-stock")?.objectiveIds?.includes("disc-3.card-tournament.treno-weapon-shop-stock"));
   assert.ok(getStep("disc-3.aerial-exploration", "aerial-bmv-inventory")?.detail?.includes("Ritual Hat (1,000)"));
+  assert.ok(getStep("disc-3.preparing-to-leave", "preparing-leave-shop-inventory")?.detail?.includes("GameFAQs Items dates Black Mage Village's Ritual Hat seller to Discs II–III"));
+  assert.ok(getStep("disc-4.return-to-gaia", "gaia-return-shop-stock")?.detail?.includes("table omissions do not verify live menu stock"));
 });
 
 test("TozAnarkand crosswalk covers Morrison's equipment stock across published Discs II–IV", () => {

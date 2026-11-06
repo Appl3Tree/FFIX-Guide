@@ -15150,6 +15150,7 @@ const blackMageVillageDisc3StockSpecs: [string, string, number, string][] = [
   ["item-path.disc-2.outer-continent.black-mage-village-mythril-fork-shop", "game-item.mythril-fork", 4700, "Mythril Fork"],
   ["item-path.disc-2.outer-continent.feather-hat-shop", "game-item.feather-hat", 200, "Feather Hat"],
   ["item-path.disc-2.outer-continent.magus-hat-shop", "game-item.magus-hat", 400, "Magus Hat"],
+  ["item-path.disc-2.outer-continent.ritual-hat-black-mage-village-shop", "game-item.ritual-hat", 1000, "Ritual Hat"],
   ["item-path.disc-2.outer-continent.mythril-dagger-black-mage-village-shop", "game-item.mythril-dagger", 950, "Mythril Dagger"],
   ["item-path.disc-2.outer-continent.gladius-black-mage-village-shop", "game-item.gladius", 2300, "Gladius"],
   ["item-path.disc-2.magdalene-forest.headgear-black-mage-village", "game-item.headgear", 330, "Headgear"],
@@ -15182,12 +15183,15 @@ if (
   !blackMageVillageDisc3StockSpecs.every(([, , price, itemName]) => blackMageVillageDisc3StockStep.detail?.includes(`${itemName} (${price.toLocaleString("en-US")}`)) ||
   !blackMageVillageDisc3StockStep.detail?.includes("available for a while") ||
   !blackMageVillageDisc3StockStep.detail.includes("separate Disc IV table shows a different weapon inventory") ||
+  !blackMageVillageDisc3StockStep.detail.includes("separate Disc IV table shows a different weapon inventory and omits Ritual Hat") ||
+  !blackMageVillageDisc3StockStep.detail.includes("GameFAQs Items independently dates Ritual Hat in Black Mage Village to Discs II–III") ||
+  !blackMageVillageDisc3StockStep.detail.includes("exact trigger and live-release stock remain unverified") ||
   !blackMageVillageDisc3StockStep.detail.includes("without giving an exact stock-change trigger") ||
   !blackMageVillageDisc3StockStep.detail.includes("This checkpoint protects the Black Mage Village seller window only") ||
   !blackMageVillageAerialSource?.notes.includes("shops return with the initial Disc II wares") ||
   !blackMageVillageAerialSource.notes.includes("without giving an exact stock-change trigger")
 ) {
-  errors.push("Black Mage Village's 13 Disc II–III weapon paths must link their exact GameFAQs prices to the Disc III restock checkpoint while keeping the Disc IV inventory change separate from item-type loss and preserving the source's imprecise timing.");
+  errors.push("Black Mage Village's 14 Disc II–III weapon paths must link their exact GameFAQs prices to the Disc III restock checkpoint while keeping the Disc IV inventory change separate from item-type loss and preserving the source's imprecise timing.");
 }
 const lindblumPreCleyraStockObjective = objectivesById.get("disc-1.lindblum.pre-cleyra-stock");
 const lindblumPreCleyraStockSpecs: [string, string, number, string][] = [
