@@ -552,6 +552,15 @@ const objectiveRecords: GameObjective[] = [
     verification: "partial",
   },
   {
+    id: "disc-1.journey-to-burmecia.gizamaluke-bell-route",
+    title: "Use the Grotto's bells to open the route to Gizamaluke",
+    category: "story",
+    sourceIds: ["gamefaqs-journey-to-burmecia-71891", "jegged-gizamaluke", "rpgclassics-gizamaluke", "elitegrindlab-gizamaluke"],
+    chapterIds: ["disc-1.journey-to-burmecia"],
+    profileIds: ["comprehensive", "achievements", "excalibur-ii", "custom", "perfect"],
+    verification: "partial",
+  },
+  {
     id: "disc-1.journey-to-burmecia.vanish-blue-magic",
     title: "Learn and apply Vanish with Quina during the Grotto visit",
     category: "collection",

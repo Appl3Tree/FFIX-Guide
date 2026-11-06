@@ -1275,7 +1275,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             kind: "required",
             text: "From Lindblum's Dragon's Gate, follow the northern road past Qu's Marsh to Gizamaluke's Grotto. Enter to trigger Freya's scene, then go right and speak to the dying Burmecian soldier for a Gizamaluke Bell. Use it on the nearby small door to open the route into the cavern.",
             detail: "The bestiary records Hornet, Lamia, and Skeleton in the repeatable cave pool and tracks Type A through the two scripted pairs. Exact random formations are not published by the reviewed sources. If Quina is in the party and the selected profile tracks Blue Magic, Hornet, Lamia, and Skeleton can teach Vanish, LV3 Def-less, and Pumpkin Head respectively.",
-            objectiveIds: ["disc-1.journey-to-burmecia.vanish-blue-magic"],
+            objectiveIds: ["disc-1.journey-to-burmecia.gizamaluke-bell-route"],
           },
           {
             id: "journey-grotto-vanish-blue-magic",
@@ -1297,14 +1297,14 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             kind: "combat",
             text: "After the first door, defeat the two Type A black mages. A second pair patrols this room and provides another bell. Take the central stairs and use a bell on the small door at the left before opening the large central door. Search the lower-left corner of the path for the hidden Bronze Vest, then speak to the soldier at the far end for another bell.",
             detail: "The route intentionally avoids opening the large door first, so the side paths and their pickups are not skipped. Published guides count three, four, or five bells; the first soldier's body can supply another if you run short, so follow the door route and use the corpse as a refill rather than relying on a disputed total.",
-            objectiveIds: ["disc-1.journey-to-burmecia.grotto-hidden-equipment"],
+            objectiveIds: ["disc-1.journey-to-burmecia.grotto-hidden-equipment", "disc-1.journey-to-burmecia.gizamaluke-bell-route"],
           },
           {
             id: "journey-grotto-mythril-magus-hat",
             kind: "pickup",
             text: "Return to the lower room and use a bell on the small door at the far right. On the spiral stair, inspect the hidden field marker about a third of the way around for Mythril Gloves. Continue beneath the bridge and search the hidden marker for a Magus Hat. Return through the entrance and take another bell from the soldier's body if needed; use it on the large central door and collect the bell from the chest beneath the great bell.",
             detail: "The Magus Hat teaches Vivi Slow. Both gloves and hat are easy to walk past because their field markers are partially hidden. This route collects the extra Bronze Vest even if you already obtained Lindblum's copy.",
-            objectiveIds: ["disc-1.journey-to-burmecia.grotto-hidden-equipment"],
+            objectiveIds: ["disc-1.journey-to-burmecia.grotto-hidden-equipment", "disc-1.journey-to-burmecia.gizamaluke-bell-route"],
           },
           {
             id: "journey-grotto-regular-enemy-loot",
@@ -1317,7 +1317,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             kind: "required",
             text: "Use the right-hand door beside the great bell to reach the moogles. When prompted, give them the Kupo Nut carried from Lindblum, then collect the final Gizamaluke Bell from the chest. In the moogle room, use Mogmi to save and heal. When you try to leave, Moguta supplies the Holy Bell needed for the remaining door.",
             detail: "Route references differ on which moogle receives the Kupo Nut; follow the in-game prompt. The first Kupo Nut exchange on Disc I yields the Holy Bell, while repeat deliveries on that disc have different rewards. Only one Kupo Nut can be carried at a time. This story handoff is needed to open the boss route.",
-            objectiveIds: ["disc-1.journey-to-burmecia.kupo-nut-holy-bell"],
+            objectiveIds: ["disc-1.journey-to-burmecia.kupo-nut-holy-bell", "disc-1.journey-to-burmecia.gizamaluke-bell-route"],
           },
           {
             id: "journey-grotto-mogmi-letter",
@@ -1340,6 +1340,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             kind: "save",
             text: "Save with Mogmi and use a Tent before the boss. Equip available Glass Armlets to reduce Water damage, bring Echo Screens for Silence, and keep Potions or Hi-Potions ready. Use the Holy Bell on the left door from the great-bell room to enter the Sacred Room.",
             detail: "The boss's listed Level 16 is its enemy stat, not a party target. A PlayStation Single Character Challenge suggests Lv. 15 before entering, but that advice is route-specific; the reviewed normal-route guides do not establish a standard party-level recommendation.",
+            objectiveIds: ["disc-1.journey-to-burmecia.gizamaluke-bell-route"],
           },
           {
             id: "journey-gizamaluke-steals-and-combat",

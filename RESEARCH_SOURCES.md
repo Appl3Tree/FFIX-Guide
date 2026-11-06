@@ -1,5 +1,11 @@
 # Research sources and method
 
+## Gizamaluke's Grotto Bell-route tracking (2026-11-05)
+
+- [GameFAQs' Journey to Burmecia walkthrough](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/journey-to-burmecia) and [RPGClassics' Grotto walkthrough](https://shrines.rpgclassics.com/psx/ffix/grotto.shtml) both describe the consumed Bells opening the small and large gates, the moogle-room Bell chest, and Moguta's Holy Bell opening the route to Gizamaluke. The tracker now follows that gate sequence without setting a required Bell total.
+- The first soldier's possible repeat Bell remains a conditional recovery path because published route accounts disagree about its availability and the number of copies. The route objective is linked to all four modeled single-use routes and this separate conditional path.
+- These are published walkthrough accounts, not current-release gameplay verification. FFIX was not installed or accessed and CrossOver was not used.
+
 ## Achievement item and sidequest routes (2026-11-05)
 
 - [Steam's achievement list](https://steamcommunity.com/stats/377840/achievements) establishes the tracked criteria. [GameFAQs Items](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/items) and its [Hot & Cold](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/chocobo-hot-and-cold), [On the High Seas](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/on-the-high-seas), [Return to Gaia](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/return-to-gaia), and [Memoria](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/memoria) sections locate Whale Whisker at Ocean Chocograph #18; Tiger Racket at Dive Spot #2; Ultima Weapon at Disc IV Dive Spot #5; and the three Genji pieces at Chocograph #21, Mountain Crack #3, Dive Spot #1, or their respective Maliris, Kraken, and Lich steals.

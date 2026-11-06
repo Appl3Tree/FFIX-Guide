@@ -10106,6 +10106,7 @@ const storyKeyItemPaths: ItemAcquisitionPath[] = [
     quantity: 1,
     availability: "single-use",
     conditions: "Speak to the wounded Burmecian soldier at the Grotto entrance. The bell opens one door and is consumed.",
+    walkthroughObjectiveIds: ["disc-1.journey-to-burmecia.gizamaluke-bell-route"],
     sourceIds: [...keyItemCatalogSources, "gamefaqs-journey-to-burmecia-71891", "jegged-gizamaluke", "rpgclassics-gizamaluke", "elitegrindlab-gizamaluke"],
   },
   {
@@ -10116,6 +10117,7 @@ const storyKeyItemPaths: ItemAcquisitionPath[] = [
     quantity: 1,
     availability: "single-use",
     conditions: "Defeat the second Type A pair along the main route to receive another bell.",
+    walkthroughObjectiveIds: ["disc-1.journey-to-burmecia.gizamaluke-bell-route"],
     sourceIds: [...keyItemCatalogSources, "gamefaqs-journey-to-burmecia-71891", "jegged-gizamaluke", "rpgclassics-gizamaluke", "elitegrindlab-gizamaluke"],
   },
   {
@@ -10126,6 +10128,7 @@ const storyKeyItemPaths: ItemAcquisitionPath[] = [
     quantity: 1,
     availability: "single-use",
     conditions: "Open the left small door and speak to the wounded soldier at the end of the path.",
+    walkthroughObjectiveIds: ["disc-1.journey-to-burmecia.gizamaluke-bell-route"],
     sourceIds: [...keyItemCatalogSources, "gamefaqs-journey-to-burmecia-71891", "jegged-gizamaluke", "rpgclassics-gizamaluke", "elitegrindlab-gizamaluke"],
   },
   {
@@ -10136,6 +10139,7 @@ const storyKeyItemPaths: ItemAcquisitionPath[] = [
     quantity: 1,
     availability: "single-use",
     conditions: "After freeing Moguta with a Kupo Nut, open the chest in the bell room for another Gizamaluke's Bell.",
+    walkthroughObjectiveIds: ["disc-1.journey-to-burmecia.gizamaluke-bell-route"],
     sourceIds: [...keyItemCatalogSources, "gamefaqs-journey-to-burmecia-71891", "jegged-gizamaluke", "rpgclassics-gizamaluke", "elitegrindlab-gizamaluke"],
   },
   {
@@ -10146,6 +10150,7 @@ const storyKeyItemPaths: ItemAcquisitionPath[] = [
     quantity: 1,
     availability: "conditional",
     conditions: "If the player runs out of bells before opening the central door, some sources say another can be recovered from the first soldier's body. Sources disagree whether this is a conditional safety net, a fifth copy, or repeatable stock; preserve this as a recovery report, not an extra guaranteed copy.",
+    walkthroughObjectiveIds: ["disc-1.journey-to-burmecia.gizamaluke-bell-route"],
     sourceIds: [...keyItemCatalogSources, "gamefaqs-journey-to-burmecia-71891", "cavesofnarshe-gizamaluke", "elitegrindlab-gizamaluke"],
   },
   ...(["blue", "green", "red", "yellow"] as const).map((color) => ({
