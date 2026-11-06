@@ -1,0 +1,2861 @@
+import type { GuideSource } from "./sources";
+
+/** Compact citation labels for views that only need an ID, title, and URL. */
+export type SourceLink = Pick<GuideSource, "id" | "title" | "url">;
+export const sourceLinks: SourceLink[] = [
+  {
+    "id": "gamefaqs-walkthrough-71891",
+    "title": "FFIX Walkthrough and Guide by bover_87",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891"
+  },
+  {
+    "id": "gamefaqs-perfect-game-41181",
+    "title": "FFIX Excalibur II Perfect Game Guide by Atomos199",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/41181"
+  },
+  {
+    "id": "gamefaqs-memoria-79143",
+    "title": "Memoria — Final Stretch",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/79143/memoria-final-stretch"
+  },
+  {
+    "id": "gamefaqs-memoria-71891",
+    "title": "Memoria — Disc IV walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/memoria"
+  },
+  {
+    "id": "gamerguides-memoria-1-maliris",
+    "title": "Memoria (1) — Maliris",
+    "url": "https://www.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-4/memoria-1-maliris"
+  },
+  {
+    "id": "steam-achievements",
+    "title": "FINAL FANTASY IX — Steam Global Achievements",
+    "url": "https://steamcommunity.com/stats/377840/achievements"
+  },
+  {
+    "id": "ios-game-center-achievements",
+    "title": "FINAL FANTASY IX — iOS Game Center achievements",
+    "url": "https://www.exophase.com/game/final-fantasy-ix-apple/achievements/"
+  },
+  {
+    "id": "android-google-play-achievements",
+    "title": "FINAL FANTASY IX for Android — Google Play achievements",
+    "url": "https://www.exophase.com/game/final-fantasy-ix-ww-android/achievements/"
+  },
+  {
+    "id": "apple-app-store-game-center",
+    "title": "FINAL FANTASY IX — Japanese App Store Game Center listing",
+    "url": "https://apps.apple.com/jp/app/final-fantasy/id1041258902?platform=ipad"
+  },
+  {
+    "id": "square-enix-mobile-achievement-support",
+    "title": "[iOS][Android] Achievement feature support",
+    "url": "https://support.eu.square-enix.com/faqarticle.php?c=0&id=9361&kid=83045&la=2&page=0&pv=20&ret=faq&sc=0&so=0"
+  },
+  {
+    "id": "steam-cleyra-achievement-walkthrough",
+    "title": "Final Fantasy IX — Achievement Walkthrough",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=680623233"
+  },
+  {
+    "id": "finalfantasywiki-cleyra-evacuation",
+    "title": "Cleyra",
+    "url": "https://finalfantasy.fandom.com/wiki/Cleyra"
+  },
+  {
+    "id": "steam-movie-critic-thread",
+    "title": "Movie Critic ATE count — Steam Community discussion",
+    "url": "https://steamcommunity.com/app/377840/discussions/0/1368380934248147863/"
+  },
+  {
+    "id": "steam-community-ate-guide",
+    "title": "Active Time Events (ATEs) — scene checklist",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=665189459"
+  },
+  {
+    "id": "steam-treno-ate-discussion",
+    "title": "Treno ATE sequence — Steam Community discussion",
+    "url": "https://steamcommunity.com/app/377840/discussions/0/361787186427501185/"
+  },
+  {
+    "id": "steam-community-clean-bill-health",
+    "title": "A Clean Bill of Health quick guide",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3425964294"
+  },
+  {
+    "id": "gamefaqs-achievements-71891",
+    "title": "Achievements — FFIX walkthrough reference",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/achievements"
+  },
+  {
+    "id": "gamefaqs-status-effects-71891",
+    "title": "Status Effects — FFIX walkthrough reference",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/status-effects"
+  },
+  {
+    "id": "playstationtrophies-a-clean-bill-of-health",
+    "title": "A Clean Bill of Health trophy guide",
+    "url": "https://www.playstationtrophies.org/game/final-fantasy-ix/trophy/193166-a-clean-bill-of-health.html"
+  },
+  {
+    "id": "trueachievements-a-clean-bill-of-health",
+    "title": "A Clean Bill of Health achievement guide",
+    "url": "https://www.trueachievements.com/a268670/a-clean-bill-of-health-achievement"
+  },
+  {
+    "id": "steam-store",
+    "title": "FINAL FANTASY IX on Steam",
+    "url": "https://store.steampowered.com/app/377840/FINAL_FANTASY_IX/"
+  },
+  {
+    "id": "playstation-store-ps4",
+    "title": "FINAL FANTASY IX Digital Edition (PS4)",
+    "url": "https://store.playstation.com/en-us/product/UP0082-CUSA08877_00-FFIXDIGITALED000"
+  },
+  {
+    "id": "xbox-store",
+    "title": "FINAL FANTASY IX on Xbox",
+    "url": "https://www.xbox.com/en-us/games/store/final-fantasy-ix/9NPGTNQFC8B5"
+  },
+  {
+    "id": "nintendo-switch-store",
+    "title": "FINAL FANTASY IX — Nintendo Switch",
+    "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/FINAL-FANTASY-IX-1438973.html"
+  },
+  {
+    "id": "noisypixel-ffix-switch-review",
+    "title": "Final Fantasy IX Switch Review — A Timeless Adventure On The Go",
+    "url": "https://noisypixel.net/final-fantasy-ix-switch-review/"
+  },
+  {
+    "id": "apple-app-store",
+    "title": "FINAL FANTASY IX — App Store",
+    "url": "https://apps.apple.com/us/app/final-fantasy/id1041260001"
+  },
+  {
+    "id": "google-play-store",
+    "title": "FINAL FANTASY IX for Android — Google Play",
+    "url": "https://play.google.com/store/apps/details?id=com.square_enix.FFIXww.android_googleplay"
+  },
+  {
+    "id": "steam-pc-manual",
+    "title": "FINAL FANTASY IX for PC Manual",
+    "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/377840/manuals/Manual_EN.pdf"
+  },
+  {
+    "id": "squareenix-ps4-faq",
+    "title": "What is included on the PlayStation 4 version?",
+    "url": "https://support.na.square-enix.com/faqarticle.php?id=441&kid=78332"
+  },
+  {
+    "id": "jegged-FFIX",
+    "title": "Final Fantasy IX Strategy Guide",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/"
+  },
+  {
+    "id": "gamefaqs-missables-71891",
+    "title": "Missable Item Walkthrough — bover_87",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/missable-item-walkthrough"
+  },
+  {
+    "id": "gamefaqs-missables-21725",
+    "title": "Missable Items FAQ — Revival_Flame",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/21725"
+  },
+  {
+    "id": "jegged-missables",
+    "title": "Missable Items and Events",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Tips-and-Tricks/Missable-Items-and-Events.html"
+  },
+  {
+    "id": "jegged-cleyra",
+    "title": "Cleyra Walkthrough",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-2/14-Cleyra.html"
+  },
+  {
+    "id": "gamefaqs-cleyra-71891",
+    "title": "Cleyra — Disc II walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/cleyra"
+  },
+  {
+    "id": "gamefaqs-boss-guide-31490",
+    "title": "Boss Guide — Blackestmage",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/31490"
+  },
+  {
+    "id": "gamerguides-cleyra",
+    "title": "Whirlwind City Cleyra — Disc II walkthrough",
+    "url": "https://www.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-2/whirlwind-city-cleyra"
+  },
+  {
+    "id": "elitegrindlab-cleyra",
+    "title": "Cleyra — completionist route and source audit",
+    "url": "https://elitegrindlab.com/ff9/walkthrough/cleyra/"
+  },
+  {
+    "id": "elitegrindlab-stiltzkin-bundles",
+    "title": "Stiltzkin's eight bundles — route and field-script cross-check",
+    "url": "https://elitegrindlab.com/ff9/stiltzkin/"
+  },
+  {
+    "id": "rpgclassics-cleyra-settlement",
+    "title": "Cleyra Settlement — Disc II route",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/cleyra.shtml"
+  },
+  {
+    "id": "gamefaqs-return-to-alexandria-71891",
+    "title": "Return to Alexandria — Disc II walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/return-to-alexandria"
+  },
+  {
+    "id": "jegged-return-to-alexandria-castle",
+    "title": "Alexandria Castle Revisited — Disc II walkthrough",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-2/15-Alexandria-Castle.html"
+  },
+  {
+    "id": "kamigame-ralvuimago",
+    "title": "Ralvuimago — boss guide",
+    "url": "https://kamigame.jp/FF9/page/139341476277545315.html"
+  },
+  {
+    "id": "kamigame-hilgigars",
+    "title": "Hilgigars — boss guide",
+    "url": "https://kamigame.jp/FF9/page/140023805836803238.html"
+  },
+  {
+    "id": "kamigame-soulcage",
+    "title": "Soulcage — boss guide",
+    "url": "https://kamigame.jp/FF9/page/140029764046951070.html"
+  },
+  {
+    "id": "kamigame-antlion",
+    "title": "Antlion — boss guide",
+    "url": "https://kamigame.jp/FF9/page/139334240968964893.html"
+  },
+  {
+    "id": "gamerguides-alexandria-castle-2",
+    "title": "Alexandria Castle (2) — Disc II walkthrough",
+    "url": "https://www.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-2/alexandria-castle-2"
+  },
+  {
+    "id": "elitegrindlab-alexandria-bahamut",
+    "title": "Alexandria — the Bahamut Attack",
+    "url": "https://elitegrindlab.com/ff9/walkthrough/alexandria-bahamut/"
+  },
+  {
+    "id": "gamefaqs-trouble-on-home-front-71891",
+    "title": "Trouble on the Home Front — Disc III walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/trouble160on-the-home-front"
+  },
+  {
+    "id": "jegged-trouble-on-home-front",
+    "title": "Attack on Alexandria — Disc III walkthrough",
+    "url": "https://mail.jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-3/28-Alexandria-Attack.html"
+  },
+  {
+    "id": "gamefaqs-the-aftermath-71891",
+    "title": "The Aftermath — Disc III walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/the-aftermath"
+  },
+  {
+    "id": "jegged-the-aftermath",
+    "title": "Return to Lindblum Castle — Disc III walkthrough",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-3/29-Lindblum.html"
+  },
+  {
+    "id": "gamerguides-the-aftermath",
+    "title": "Another Trip to Lindblum — Disc III walkthrough",
+    "url": "https://www.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-3/another-trip-to-lindblum"
+  },
+  {
+    "id": "deis-spoiler-free-walkthrough",
+    "title": "Final Fantasy IX — spoiler-free guide",
+    "url": "https://ryuninadeis.blogspot.com/2020/05/final-fantasy-ix-spoiler-free-guide.html"
+  },
+  {
+    "id": "flactem-disc-3-lindblum",
+    "title": "Disc III: Lindblum and Black Mage Village",
+    "url": "https://guides.flactem.com/final-fantasy-ix/disc-3/lindblum-black-mage-village/"
+  },
+  {
+    "id": "gamefaqs-on-the-high-seas-71891",
+    "title": "On the High Seas — Disc III walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/on-the-high-seas"
+  },
+  {
+    "id": "jegged-blue-narciss",
+    "title": "The Blue Narciss — Disc III walkthrough",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-3/30-The-Blue-Narciss.html"
+  },
+  {
+    "id": "rpgclassics-alexandria-ruins",
+    "title": "Ruins of Alexandria — Disc III walkthrough",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/alexruins.shtml"
+  },
+  {
+    "id": "gamerguides-side-questing-2",
+    "title": "Side Questing (2) — Disc III walkthrough",
+    "url": "https://www.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-3/side-questing-2"
+  },
+  {
+    "id": "flactem-esto-gaza-mount-gulug",
+    "title": "Disc III: Esto Gaza and Mount Gulug",
+    "url": "https://guides.flactem.com/final-fantasy-ix/disc-3/esto-gaza-mount-gulug/"
+  },
+  {
+    "id": "gamefaqs-pinnacle-rocks-71891",
+    "title": "Pinnacle Rocks — Disc II walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/pinnacle-rocks"
+  },
+  {
+    "id": "jegged-pinnacle-rocks",
+    "title": "Pinnacle Rocks — Disc II walkthrough",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-2/16-Pinnacle-Rocks.html"
+  },
+  {
+    "id": "gamerguides-pinnacle-rocks",
+    "title": "Pinnacle Rocks — Disc II walkthrough",
+    "url": "https://www.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-2/pinnacle-rocks/1000"
+  },
+  {
+    "id": "elitegrindlab-pinnacle-rocks",
+    "title": "Pinnacle Rocks — completionist route and source audit",
+    "url": "https://elitegrindlab.com/ff9/walkthrough/pinnacle-rocks/"
+  },
+  {
+    "id": "rpgclassics-pinnacle-rocks",
+    "title": "Pinnacle Rocks — PlayStation walkthrough",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/pinnacle.shtml"
+  },
+  {
+    "id": "cavesofnarshe-pinnacle-rocks",
+    "title": "Pinnacle Rocks — Disc II walkthrough",
+    "url": "https://www.cavesofnarshe.com/ff9/walkthrough.php?chapter=2-7%3Bff9spoilers%3Don"
+  },
+  {
+    "id": "gamefaqs-return-to-lindblum-71891",
+    "title": "Return to Lindblum — Disc II walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/return-to-lindblum"
+  },
+  {
+    "id": "jegged-return-to-lindblum",
+    "title": "Lindblum — Disc II walkthrough",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-2/17-Lindblum.html"
+  },
+  {
+    "id": "gamerguides-return-to-lindblum",
+    "title": "Return to Lindblum — Disc II walkthrough",
+    "url": "https://earth.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-2/return-to-lindblum"
+  },
+  {
+    "id": "rpgclassics-disc-2-walkthrough",
+    "title": "Disc II walkthrough — Final Fantasy IX Shrine",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/walkthrough2np.shtml"
+  },
+  {
+    "id": "neoseeker-ffix-walkthrough-1816852",
+    "title": "Final Fantasy IX FAQ/Walkthrough — Neoseeker",
+    "url": "https://www.neoseeker.com/final-fantasy-ix/faqs/1816852-m.html"
+  },
+  {
+    "id": "neoseeker-item-locations-182566",
+    "title": "Final Fantasy IX Item Location Guide v1.5 — Xenomic",
+    "url": "https://www.neoseeker.com/final-fantasy-ix/faqs/182566-item-location.html"
+  },
+  {
+    "id": "gamefaqs-journey-to-outer-continent-71891",
+    "title": "Journey to the Outer Continent — Disc II walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/journey-to-the-outer-continent"
+  },
+  {
+    "id": "ffextreme-fossil-roo",
+    "title": "Fossile Roo — Disc II walkthrough",
+    "url": "https://ffextreme.com/ff9/walkthrough-fossile-roo/"
+  },
+  {
+    "id": "gamefaqs-outer-continent-71891",
+    "title": "Outer Continent — Disc II walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/outer-continent"
+  },
+  {
+    "id": "flactem-disc-2-fossil-roo-outer-continent",
+    "title": "Fossil Roo and the Outer Continent — Disc II walkthrough",
+    "url": "https://guides.flactem.com/final-fantasy-ix/disc-2/fossil-roo-outer-continent/"
+  },
+  {
+    "id": "flactem-disc-3-hilda-garde-ragtime",
+    "title": "Hilda Garde III and Optional Exploration — Disc III walkthrough",
+    "url": "https://guides.flactem.com/final-fantasy-ix/disc-3/hilda-garde-optional-exploration/"
+  },
+  {
+    "id": "gamefaqs-magdalene-forest-71891",
+    "title": "Magdalene Forest — Disc II walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/magdalene-forest"
+  },
+  {
+    "id": "jegged-black-mage-village",
+    "title": "Black Mage Village — Disc II walkthrough",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-2/20-Black-Mage-Village.html"
+  },
+  {
+    "id": "cavesofnarshe-black-mage-village",
+    "title": "Black Mage Village — Disc II walkthrough",
+    "url": "https://www.cavesofnarshe.com/ff9/walkthrough.php?chapter=2-11"
+  },
+  {
+    "id": "elitegrindlab-black-mage-village",
+    "title": "Black Mage Village — route and source audit",
+    "url": "https://elitegrindlab.com/ff9/walkthrough/black-mage-village/"
+  },
+  {
+    "id": "gamefaqs-conde-petie-mountain-path-71891",
+    "title": "Conde Petie Mountain Path — Disc II walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/codie-petie-mountain-path"
+  },
+  {
+    "id": "gamefaqs-mountain-path-return-29957",
+    "title": "Mountain Path return after Madain Sari — walkthrough by Andrew_Testa",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/29957"
+  },
+  {
+    "id": "jegged-conde-petie-mountain-path",
+    "title": "Conde Petie Mountain Path — Disc II walkthrough",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-2/21-Conde-Petie-Mountain-Path.html"
+  },
+  {
+    "id": "gamerguides-conde-petie-mountain-path",
+    "title": "Conde Petie Mountain Path — Disc II walkthrough",
+    "url": "https://www.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-2/conde-petie-mountain-path/"
+  },
+  {
+    "id": "elitegrindlab-conde-petie-mountain-path",
+    "title": "Conde Petie Mountain Path — route and source audit",
+    "url": "https://elitegrindlab.com/ff9/walkthrough/conde-petie-mountain-path/"
+  },
+  {
+    "id": "jegged-conde-petie",
+    "title": "Conde Petie — Disc II walkthrough",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-2/19-Conde-Petie.html"
+  },
+  {
+    "id": "elitegrindlab-conde-petie",
+    "title": "Conde Petie — completionist route and source audit",
+    "url": "https://elitegrindlab.com/ff9/walkthrough/conde-petie/"
+  },
+  {
+    "id": "gamefaqs-preparing-to-leave-71891",
+    "title": "Preparing to Leave — Disc III walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/preparing-to-leave"
+  },
+  {
+    "id": "gamefaqs-morrid-coffees-71891",
+    "title": "Morrid's Coffees — sidequest guide",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/morrids-coffees"
+  },
+  {
+    "id": "jegged-rare-coffees",
+    "title": "Rare Coffees — sidequest guide",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Side-Quests/Rare-Coffees.html"
+  },
+  {
+    "id": "gamefaqs-weapon-shop-monsters-71891",
+    "title": "Weapon Shop Monsters — Treno arena guide",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/weapon-shop-monsters"
+  },
+  {
+    "id": "gamefaqs-boss-guide-37182",
+    "title": "Battle Arena — Final Fantasy IX walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/37182"
+  },
+  {
+    "id": "gamefaqs-conde-petie-colored-stones-71891",
+    "title": "Conde Petie Colored Stones — sidequest guide",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/conde-petie-colored-stones"
+  },
+  {
+    "id": "gamefaqs-oglop-trading-71891",
+    "title": "Oglop Trading — sidequest guide",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/oglop-trading"
+  },
+  {
+    "id": "playstationtrophies-over-the-moon",
+    "title": "Over the Moon — trophy guide",
+    "url": "https://www.playstationtrophies.org/game/final-fantasy-ix/trophy/193169-over-the-moon.html"
+  },
+  {
+    "id": "playstationtrophies-my-little-airship",
+    "title": "My Little Airship — trophy guide",
+    "url": "https://www.playstationtrophies.org/game/final-fantasy-ix/trophy/193148-my-little-airship.html"
+  },
+  {
+    "id": "playstationtrophies-one-nag-too-many",
+    "title": "One Nag Too Many — trophy guide",
+    "url": "https://www.playstationtrophies.org/game/final-fantasy-ix/trophy/193135-One-Nag-Too-Many.html"
+  },
+  {
+    "id": "truesteamachievements-still-i-rise",
+    "title": "Still I Rise — achievement guide",
+    "url": "https://truesteamachievements.com/a144762/still-i-rise-achievement"
+  },
+  {
+    "id": "gamerguides-movie-critic-guide",
+    "title": "Movie Critic — ATE guide",
+    "url": "https://www.gamerguides.com/final-fantasy-ix/guide/trophies-achievements/guide/movie-critic-guide"
+  },
+  {
+    "id": "jegged-fossil-roo",
+    "title": "Fossil Roo — Disc II walkthrough",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-2/18-Fossil-Roo.html"
+  },
+  {
+    "id": "gamerguides-fossil-roo",
+    "title": "Fossil Roo — Disc II walkthrough",
+    "url": "https://earth.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-2/fossil-roo"
+  },
+  {
+    "id": "rpgclassics-fossil-roo",
+    "title": "Fossil Roo — PlayStation walkthrough",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/fossilroo.shtml"
+  },
+  {
+    "id": "rpgclassics-lost-continent",
+    "title": "Lost Continent and Esto Gaza — PlayStation walkthrough",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/lost.shtml"
+  },
+  {
+    "id": "elitegrindlab-fossil-roo",
+    "title": "Fossil Roo — completionist route and source audit",
+    "url": "https://elitegrindlab.com/ff9/walkthrough/fossil-roo/"
+  },
+  {
+    "id": "playstationtrophies-fossil-roo",
+    "title": "Final Fantasy IX — Fossil Roo trophy guides",
+    "url": "https://www.playstationtrophies.org/game/final-fantasy-ix/guide/"
+  },
+  {
+    "id": "jegged-achievements",
+    "title": "Achievements and Trophies",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Achievements-and-Trophies/"
+  },
+  {
+    "id": "jegged-treasure-hunter",
+    "title": "Treasure Hunter side quest and Rank S",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Side-Quests/Treasure-Hunter.html"
+  },
+  {
+    "id": "playstation-trophies-cleyra",
+    "title": "Out of Harm's Way Trophy Guide",
+    "url": "https://www.playstationtrophies.org/game/final-fantasy-ix/trophy/193182-out-of-harms-way.html"
+  },
+  {
+    "id": "trueachievements-cleyra",
+    "title": "Out of Harm's Way Achievement Guide",
+    "url": "https://www.trueachievements.com/a268686/out-of-harms-way-achievement"
+  },
+  {
+    "id": "gamefaqs-alexandria-71891",
+    "title": "Alexandria walkthrough — bover_87",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/alexandria"
+  },
+  {
+    "id": "gamefaqs-walkthrough-15690",
+    "title": "Final Fantasy IX FAQ/Walkthrough — GheddonLN",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/15690"
+  },
+  {
+    "id": "gamefaqs-jump-rope-71891",
+    "title": "Jump Rope Mini-Game — bover_87",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/jump-rope-mini-game"
+  },
+  {
+    "id": "vgr-no-spoiler-walkthrough",
+    "title": "Final Fantasy IX no-spoiler walkthrough — community FAQ mirror",
+    "url": "https://github.com/dammit9x/vgr/blob/master/faqs/Final-Fantasy-IX-no-spoiler-walkthrough.txt"
+  },
+  {
+    "id": "gamefaqs-jump-rope-board-60852153",
+    "title": "Can you complete the jump rope minigame at any point of the game? — community discussion",
+    "url": "https://gamefaqs.gamespot.com/boards/197338-final-fantasy-ix/60852153"
+  },
+  {
+    "id": "gamefaqs-story-minigames-71891",
+    "title": "Storyline Mini-Games — bover_87",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/storyline-mini-games"
+  },
+  {
+    "id": "jegged-prima-vista",
+    "title": "Final Fantasy IX Walkthrough: M.S. Prima Vista",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-1/01-MS-Prima-Vista.html"
+  },
+  {
+    "id": "jegged-alexandria",
+    "title": "Final Fantasy IX Walkthrough: Alexandria",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-1/02-Alexandria.html"
+  },
+  {
+    "id": "gamerguides-alexandria",
+    "title": "Alexandria — Disc 1 walkthrough",
+    "url": "https://earth.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-1/alexandria"
+  },
+  {
+    "id": "jegged-alexandria-castle",
+    "title": "Final Fantasy IX Walkthrough: Alexandria Castle",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-1/03-Alexandria-Castle.html"
+  },
+  {
+    "id": "gamefaqs-alexandria-castle-47344",
+    "title": "Final Fantasy IX — Guide and Walkthrough — Shotgunnova",
+    "url": "https://gamefaqs.gamespot.com/ps4/221708-final-fantasy-ix/faqs/47344"
+  },
+  {
+    "id": "vgkami-alexandria",
+    "title": "Final Fantasy IX: Alexandria",
+    "url": "https://vgkami.com/walkthrough/final-fantasy-ix/alexandria/"
+  },
+  {
+    "id": "vgkami-alexandria-castle",
+    "title": "Final Fantasy IX: Alexandria Castle",
+    "url": "https://vgkami.com/walkthrough/final-fantasy-ix/alexandria-castle/"
+  },
+  {
+    "id": "strategywiki-alexandria",
+    "title": "Final Fantasy IX/Alexandria",
+    "url": "https://strategywiki.org/wiki/Final_Fantasy_IX/Alexandria"
+  },
+  {
+    "id": "elitegrindlab-prima-vista",
+    "title": "Alexandria and the Prima Vista",
+    "url": "https://www.elitegrindlab.com/ff9/walkthrough/prima-vista/"
+  },
+  {
+    "id": "rpgclassics-alexandria-town",
+    "title": "Final Fantasy IX — Alexandria",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/alexandria.shtml"
+  },
+  {
+    "id": "xbuster-alexandria",
+    "title": "Final Fantasy IX: Detonado Parte 1 — Alexandria",
+    "url": "https://mega-xbuster.blogspot.com/2013/06/final-fantasy-ix-detonado-parte-1-alexandria.html"
+  },
+  {
+    "id": "kyokugen-alexandria-map",
+    "title": "FF9攻略マップ アレクサンドリア城下町",
+    "url": "https://kyokugen.info/ff9/ff9_map2.html"
+  },
+  {
+    "id": "gamefaqs-alexandria-79143",
+    "title": "Alexandria — gmo7897",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/79143/alexandria"
+  },
+  {
+    "id": "gamefaqs-evil-forest-71891",
+    "title": "Evil Forest walkthrough — bover_87",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/evil-forest"
+  },
+  {
+    "id": "gamefaqs-evil-forest-79143",
+    "title": "Evil Forest — gmo7897",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/79143/evil-forest"
+  },
+  {
+    "id": "jegged-evil-forest",
+    "title": "Final Fantasy IX Walkthrough: The Evil Forest",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-1/04-The-Evil-Forest.html"
+  },
+  {
+    "id": "vgkami-evil-forest",
+    "title": "Final Fantasy IX: Evil Forest",
+    "url": "https://vgkami.com/walkthrough/final-fantasy-ix/evil-forest/"
+  },
+  {
+    "id": "gamefaqs-no-equipment-29826",
+    "title": "FFIX No Equipment Challenge FAQ by Ultima13",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/29826"
+  },
+  {
+    "id": "gamerguides-evil-forest",
+    "title": "The Evil Forest — Disc 1 Walkthrough",
+    "url": "https://www.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-1/the-evil-forest/"
+  },
+  {
+    "id": "elitegrindlab-evil-forest",
+    "title": "The Evil Forest — completionist notes",
+    "url": "https://elitegrindlab.com/ff9/walkthrough/evil-forest/"
+  },
+  {
+    "id": "gamefaqs-equipment-33383",
+    "title": "FFIX Equipment List — Revival_Flame",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/33383"
+  },
+  {
+    "id": "gamefaqs-walkthrough-9801",
+    "title": "Final Fantasy IX Walkthrough (Part 2 of 2) — _ATadeo_",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/9801"
+  },
+  {
+    "id": "ffwiki-magician-cloak",
+    "title": "Magician Cloak — equipment reference",
+    "url": "https://finalfantasy.fandom.com/wiki/Magician_Cloak_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "gamefaqs-dali-79143",
+    "title": "Dali — gmo7897",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/79143/dali"
+  },
+  {
+    "id": "gamefaqs-ice-cavern-71891",
+    "title": "Ice Cavern walkthrough — bover_87",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/ice-cavern"
+  },
+  {
+    "id": "gamefaqs-ice-cavern-79143",
+    "title": "Ice Cavern — gmo7897",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/79143/ice-cavern"
+  },
+  {
+    "id": "kamigame-ice-cavern-boss",
+    "title": "Black Waltz 1 and Sealion boss guide",
+    "url": "https://kamigame.jp/FF9/page/139034684062481947.html"
+  },
+  {
+    "id": "gamefaqs-enemy-list-71891",
+    "title": "Enemy List — bover_87",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/enemy-list"
+  },
+  {
+    "id": "drslice-mimic",
+    "title": "Mimic — Final Fantasy IX enemy reference",
+    "url": "https://www.drslice.com/games/ff9/enemy/104"
+  },
+  {
+    "id": "drslice-no-239-armory",
+    "title": "No. 239's Armory (Disk 2 & 3)",
+    "url": "https://www.drslice.com/games/ff9/shop/33"
+  },
+  {
+    "id": "drslice-treno-armory",
+    "title": "Treno Armory — Final Fantasy IX shops",
+    "url": "https://www.drslice.com/games/ff9/shop/47?d=&o=name"
+  },
+  {
+    "id": "drslice-alexandria-armory",
+    "title": "Shopkeeper Outside the Inn's Armory — Final Fantasy IX shop table",
+    "url": "https://www.drslice.com/games/ff9/shop/36?d=&o=buy"
+  },
+  {
+    "id": "nyusuke-arm-gear",
+    "title": "アイテムコンプリート[腕防具] — FF9 item-completion guide: arm gear",
+    "url": "https://nyusuke.com/game/ff9/ff9itemArm.html"
+  },
+  {
+    "id": "drslice-lindblum-disc3-armory",
+    "title": "Dragoos's Armory (Disk 3) — Final Fantasy IX shop table",
+    "url": "https://www.drslice.com/games/ff9/shop/14"
+  },
+  {
+    "id": "drslice-treno-disc3-armory",
+    "title": "Knight's Residence Armory — Final Fantasy IX shop table",
+    "url": "https://www.drslice.com/games/ff9/shop/21?d=&o=buy"
+  },
+  {
+    "id": "neoseeker-treno-shops",
+    "title": "Treno — Final Fantasy IX shop tables",
+    "url": "https://finalfantasy.neoseeker.com/wiki/Treno"
+  },
+  {
+    "id": "cour89-treno-shops",
+    "title": "Treno Shops and Synthesis — FF9 Complete Guide",
+    "url": "https://cour89.com/ff9/shops/treno.php"
+  },
+  {
+    "id": "neoseeker-lindblum-shops",
+    "title": "Lindblum (FFIX) — Final Fantasy IX shop tables",
+    "url": "https://finalfantasy.neoseeker.com/wiki/Lindblum_%28FFIX%29"
+  },
+  {
+    "id": "cour89-lindblum-shops",
+    "title": "Lindblum Shops and Synthesis — FF9 Complete Guide",
+    "url": "https://cour89.com/ff9/shops/lindbulm_town.php"
+  },
+  {
+    "id": "cour89-conde-petie-shops",
+    "title": "Conde Petie Shops — FF9 Complete Guide",
+    "url": "https://cour89.com/ff9/shops/conde_petie.php"
+  },
+  {
+    "id": "opatil-conde-petie-map",
+    "title": "Conde Petie Map — FFIX Complete Walkthrough",
+    "url": "https://ff9.opatil.com/map/m39.html"
+  },
+  {
+    "id": "drslice-conde-petie-weapons",
+    "title": "Goldpiler's Weapons Shop — Final Fantasy IX",
+    "url": "https://www.drslice.com/games/ff9/shop/17"
+  },
+  {
+    "id": "game8-conde-petie",
+    "title": "Conde Petie Story Route — Final Fantasy IX Guide",
+    "url": "https://game8.jp/ff9/325703"
+  },
+  {
+    "id": "game8-treno-card-tournament",
+    "title": "Treno Story Route — Final Fantasy IX Guide",
+    "url": "https://game8.jp/ff9/325691"
+  },
+  {
+    "id": "game8-lindblum-rebuilt",
+    "title": "Lindblum (Rebuilt) Story Route — Final Fantasy IX Guide",
+    "url": "https://game8.jp/ff9/325670"
+  },
+  {
+    "id": "game8-lindblum-post-attack",
+    "title": "Lindblum (After Destruction) Story Route — Final Fantasy IX Guide",
+    "url": "https://game8.jp/ff9/325671"
+  },
+  {
+    "id": "gamefaqs-monster-list-20490",
+    "title": "Monster List — Revival_Flame",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/20490"
+  },
+  {
+    "id": "jegged-world-map-cactuar",
+    "title": "Final Fantasy IX Bestiary: Cactuar",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Bestiary/World-Map/Cactuar.html"
+  },
+  {
+    "id": "jegged-world-map-goblin-mage",
+    "title": "Final Fantasy IX Bestiary: Goblin Mage",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Bestiary/World-Map/Goblin-Mage.html"
+  },
+  {
+    "id": "jegged-world-map-griffin",
+    "title": "Final Fantasy IX Bestiary: Griffin",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Bestiary/Fossil-Roo-and-Qus-Marsh/Griffin.html"
+  },
+  {
+    "id": "jegged-world-map-zaghnol",
+    "title": "Final Fantasy IX Bestiary: Zaghnol",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Bestiary/Mist-Continent/Zaghnol.html"
+  },
+  {
+    "id": "rpgclassics-outer-continent",
+    "title": "Outer Continent — FFIX Shrine walkthrough",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/outer.shtml"
+  },
+  {
+    "id": "jegged-ice-cavern",
+    "title": "Final Fantasy IX Walkthrough: Ice Cavern",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-1/05-Ice-Cavern.html"
+  },
+  {
+    "id": "gamerguides-ice-cavern",
+    "title": "Ice Cavern — Disc 1 Walkthrough",
+    "url": "https://www.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-1/ice-cavern"
+  },
+  {
+    "id": "elitegrindlab-ice-cavern",
+    "title": "The Ice Cavern — completionist notes",
+    "url": "https://elitegrindlab.com/ff9/walkthrough/ice-cavern/"
+  },
+  {
+    "id": "rpgclassics-ice-cavern",
+    "title": "Ice Cavern — Final Fantasy IX Shrine",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/icecavern.shtml"
+  },
+  {
+    "id": "rpgclassics-coffee",
+    "title": "Mr. Morrid's Coffees",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/coffee.shtml"
+  },
+  {
+    "id": "rpgclassics-key-items",
+    "title": "Key Items",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/keyitems.shtml"
+  },
+  {
+    "id": "jegged-key-items",
+    "title": "Key Items — Final Fantasy IX",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Items/Key-Items.html"
+  },
+  {
+    "id": "game8-silver-pendant",
+    "title": "Silver Pendant: How to Get and Uses",
+    "url": "https://game8.jp/ff9/321322"
+  },
+  {
+    "id": "gamefaqs-moogle-faq-23306",
+    "title": "Moogle FAQ — Ornitier",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/23306"
+  },
+  {
+    "id": "gamefaqs-optional-route-47344",
+    "title": "Final Fantasy IX walkthrough — Shotgunnova",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/47344"
+  },
+  {
+    "id": "gamerguides-gizamaluke",
+    "title": "Gizamaluke's Grotto — Disc I walkthrough",
+    "url": "https://www.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-1/gizamaluke-s-grotto"
+  },
+  {
+    "id": "gamerevolution-ffix-walkthrough",
+    "title": "Final Fantasy IX Walkthrough",
+    "url": "https://www.gamerevolution.com/guides/31189-final-fantasy-ix-walkthrough"
+  },
+  {
+    "id": "flactem-friendly-monsters",
+    "title": "Final Fantasy IX Friendly Monsters",
+    "url": "https://guides.flactem.com/final-fantasy-ix/friendly-monsters/"
+  },
+  {
+    "id": "steam-missable-content-guide-2988011418",
+    "title": "FFIX — Missable & Optional Content",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2988011418"
+  },
+  {
+    "id": "cour89-ice-cavern",
+    "title": "Ice Cavern — complete walkthrough",
+    "url": "https://cour89.com/ff9/maps/ice_cavern.php"
+  },
+  {
+    "id": "game8-jump-rope",
+    "title": "Jump Rope and King of Jump Rope guide",
+    "url": "https://game8.jp/ff9/511049"
+  },
+  {
+    "id": "game8-mognet-letter-list",
+    "title": "Mognet Central guide and letter list",
+    "url": "https://game8.jp/ff9/325674"
+  },
+  {
+    "id": "jinsoku-mognet-letter-list",
+    "title": "Mognet events and letter list",
+    "url": "https://jinsoku.net/ff9/info/mognet.html"
+  },
+  {
+    "id": "gamefaqs-dali-71891",
+    "title": "Village of Dali walkthrough — bover_87",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/village-of-dali"
+  },
+  {
+    "id": "kamigame-dali-black-waltz-2",
+    "title": "Black Waltz 2 boss guide",
+    "url": "https://kamigame.jp/FF9/page/139037423278523414.html"
+  },
+  {
+    "id": "jegged-dali",
+    "title": "Final Fantasy IX Walkthrough: The Village of Dali",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-1/06-The-Village-of-Dali.html"
+  },
+  {
+    "id": "gamerguides-dali",
+    "title": "The Village of Dali — Disc 1 Walkthrough",
+    "url": "https://www.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-1/the-village-of-dali"
+  },
+  {
+    "id": "trueachievements-dali-ate-walkthrough",
+    "title": "FINAL FANTASY IX — Village of Dali to Gargan Roo",
+    "url": "https://www.trueachievements.com/game/final-fantasy-ix/walkthrough/5"
+  },
+  {
+    "id": "truesteamachievements-dali-ate-walkthrough",
+    "title": "Guide for Final Fantasy IX — Story walkthrough",
+    "url": "https://truesteamachievements.com/game/FINAL-FANTASY-IX/walkthrough/3"
+  },
+  {
+    "id": "rpgclassics-dali-walkthrough",
+    "title": "Final Fantasy IX — Village of Dali",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/dali.shtml"
+  },
+  {
+    "id": "arrpeegeez-dali-walkthrough",
+    "title": "Final Fantasy IX Walkthrough, Part Four: Dali",
+    "url": "https://www.arrpeegeez.com/2016/04/final-fantasy-ix-walkthrough-part-four.html"
+  },
+  {
+    "id": "elitegrindlab-dali",
+    "title": "The Village of Dali — completionist notes",
+    "url": "https://elitegrindlab.com/ff9/walkthrough/dali/"
+  },
+  {
+    "id": "questcompendium-dali",
+    "title": "Dali — Final Fantasy IX: Missables & Loot",
+    "url": "https://questcompendium.com/guides/final-fantasy-ix/dali/"
+  },
+  {
+    "id": "questcompendium-lindblum",
+    "title": "Lindblum — Final Fantasy IX: Loot & Quest Compendium",
+    "url": "https://questcompendium.com/guides/final-fantasy-ix/lindblum/"
+  },
+  {
+    "id": "cavesofnarshe-dali-walkthrough",
+    "title": "Dali and the Waltz walkthrough",
+    "url": "https://www.cavesofnarshe.com/ff9/walkthrough.php?chapter=1-5"
+  },
+  {
+    "id": "cavesofnarshe-dali-enemies",
+    "title": "Black Waltz 2 — Enemy Data",
+    "url": "https://www.cavesofnarshe.com/ff9/w_enemy.php?enemy=Black+Waltz+2"
+  },
+  {
+    "id": "ffwiki-black-waltz-2",
+    "title": "Black Waltz 2 — Final Fantasy Wiki",
+    "url": "https://finalfantasy.fandom.com/wiki/Black_Waltz_2"
+  },
+  {
+    "id": "ffwiki-ghost",
+    "title": "Ghost — Final Fantasy IX",
+    "url": "https://finalfantasy.fandom.com/wiki/Ghost_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-skeleton",
+    "title": "Skeleton — Final Fantasy IX",
+    "url": "https://finalfantasy.fandom.com/wiki/Skeleton_%28Final_Fantasy_IX%29"
+  },
+  {
+    "id": "playstationtrophies-your-lucky-day",
+    "title": "Final Fantasy IX Trophy Guide and Road Map",
+    "url": "https://www.playstationtrophies.org/game/final-fantasy-ix/guide/"
+  },
+  {
+    "id": "gamerguides-your-lucky-day-xbox",
+    "title": "Your Lucky Day — Xbox Achievement",
+    "url": "https://www.gamerguides.com/final-fantasy-ix/xbox-achievements/your-lucky-day"
+  },
+  {
+    "id": "gamefaqs-cargo-ship-71891",
+    "title": "Cargo Ship — Disc I walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/cargo-ship"
+  },
+  {
+    "id": "game-dog-cargo-ship",
+    "title": "Cargo Ship walkthrough (Japanese)",
+    "url": "https://game.konomi.app/ff9/walkthrough/disc1/cargo-ship"
+  },
+  {
+    "id": "game-dog-leveling-guide",
+    "title": "Leveling efficiency — story level recommendations (Japanese)",
+    "url": "https://game.konomi.app/ff9/guides/leveling"
+  },
+  {
+    "id": "jegged-cargo-ship",
+    "title": "Final Fantasy IX Walkthrough: The Cargo Ship to Lindblum",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-1/07-Cargo-Ship.html"
+  },
+  {
+    "id": "cavesofnarshe-cargo-ship",
+    "title": "Cargo Ship — Final Fantasy IX Walkthrough",
+    "url": "https://www.cavesofnarshe.com/ff9/walkthrough.php?chapter=1-5"
+  },
+  {
+    "id": "elitegrindlab-cargo-ship",
+    "title": "The Cargo Ship — completionist notes",
+    "url": "https://elitegrindlab.com/ff9/walkthrough/cargo-ship/"
+  },
+  {
+    "id": "elitegrindlab-lindblum",
+    "title": "Lindblum — completionist route and source audit",
+    "url": "https://www.elitegrindlab.com/ff9/walkthrough/lindblum/"
+  },
+  {
+    "id": "gamefaqs-lindblum-71891",
+    "title": "Lindblum — Disc I walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/lindblum"
+  },
+  {
+    "id": "jegged-lindblum",
+    "title": "Final Fantasy IX Walkthrough: Lindblum Grand Castle",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-1/08-Lindblum.html"
+  },
+  {
+    "id": "gamerguides-lindblum",
+    "title": "Lindblum — Disc 1 Walkthrough",
+    "url": "https://earth.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-1/lindblum"
+  },
+  {
+    "id": "gamefaqs-hunt-minigame-71891",
+    "title": "Storyline Mini-Games — Festival of the Hunt",
+    "url": "https://gamefaqs.gamespot.com/pc/184962-final-fantasy-ix/faqs/71891/storyline-mini-games"
+  },
+  {
+    "id": "gamefaqs-shop-lists-9772",
+    "title": "Final Fantasy IX Shop Lists — The_Freelancer",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/9772"
+  },
+  {
+    "id": "gamefaqs-shops-71891",
+    "title": "Shops — equipment and item availability",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops"
+  },
+  {
+    "id": "xboxachievements-final-fantasy-ix",
+    "title": "Final Fantasy IX Achievement Guide & Road Map",
+    "url": "https://www.xboxachievements.com/game/final-fantasy-9/guide/"
+  },
+  {
+    "id": "xboxachievements-FFIX-list",
+    "title": "Final Fantasy IX — Xbox Achievement List",
+    "url": "https://www.xboxachievements.com/game/final-fantasy-9/print-list/"
+  },
+  {
+    "id": "playstationtrophies-FFIX-list",
+    "title": "Final Fantasy IX — PS4 Trophy List",
+    "url": "https://www.playstationtrophies.org/game/final-fantasy-ix/print-list/"
+  },
+  {
+    "id": "gamerguides-over-the-moon-achievement",
+    "title": "Over the Moon — Gamer Guides achievement and trophy entry",
+    "url": "https://www.gamerguides.com/final-fantasy-ix/psn-trophies/over-the-moon"
+  },
+  {
+    "id": "playstationtrophies-movie-critic",
+    "title": "Movie Critic — PS4 Trophy Guide",
+    "url": "https://www.playstationtrophies.org/game/final-fantasy-ix/trophy/193168-movie-critic.html"
+  },
+  {
+    "id": "xboxachievements-movie-critic",
+    "title": "Movie Critic — Xbox Achievement Guide",
+    "url": "https://www.xboxachievements.com/game/final-fantasy-9/achievement/166903-movie-critic.html"
+  },
+  {
+    "id": "gamerguides-a-hunting-ps",
+    "title": "A-Hunting We Will Go — PlayStation Trophy",
+    "url": "https://www.gamerguides.com/final-fantasy-ix/psn-trophies/a-hunting-we-will-go"
+  },
+  {
+    "id": "gamefaqs-exploring-lindblum-71891",
+    "title": "Exploring Lindblum Kingdom — Disc I walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/exploring-lindblum-kingdom"
+  },
+  {
+    "id": "cavesofnarshe-enemies",
+    "title": "Final Fantasy IX All Enemies and Bosses",
+    "url": "https://www.cavesofnarshe.com/ff9/enemies.php?type=all"
+  },
+  {
+    "id": "cavesofnarshe-friendly-creatures",
+    "title": "Final Fantasy IX Friendly Creatures",
+    "url": "https://www.cavesofnarshe.com/ff9/friendly-monsters.php"
+  },
+  {
+    "id": "cavesofnarshe-gizamaluke",
+    "title": "Gizamaluke — enemy and boss data",
+    "url": "https://www.cavesofnarshe.com/ff9/w_enemy.php?enemy=Gizamaluke"
+  },
+  {
+    "id": "cavesofnarshe-earth-guardian",
+    "title": "Earth Guardian — enemy and boss data",
+    "url": "https://www.cavesofnarshe.com/ff9/w_enemy.php?enemy=Earth+Guardian"
+  },
+  {
+    "id": "cavesofnarshe-tantarian",
+    "title": "Tantarian — enemy and boss data",
+    "url": "https://www.cavesofnarshe.com/ff9/w_enemy.php?enemy=Tantarian"
+  },
+  {
+    "id": "squareenix-tantarian",
+    "title": "FF Weekly: April 23rd Remember When...",
+    "url": "https://eu.finalfantasy.com/topics/172"
+  },
+  {
+    "id": "ffonline-gizamaluke-boss",
+    "title": "Gizamaluke — boss reference",
+    "url": "https://ffonline.com/ff9/enemies/bosses"
+  },
+  {
+    "id": "cavesofnarshe-lindblum-walkthrough",
+    "title": "Back on the World Map — Lindblum Plateau walkthrough",
+    "url": "https://www.cavesofnarshe.com/ff9/walkthrough.php?chapter=1-7"
+  },
+  {
+    "id": "ffwiki-lindblum",
+    "title": "Lindblum — shops and area encounter tables",
+    "url": "https://finalfantasy.fandom.com/wiki/Lindblum_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "cavesofnarshe-hunt-enemies",
+    "title": "Festival of the Hunt enemy database",
+    "url": "https://www.cavesofnarshe.com/ff9/enemies.php?type=hunt"
+  },
+  {
+    "id": "cavesofnarshe-hunt-walkthrough",
+    "title": "The Festival of the Hunt — Disc I walkthrough",
+    "url": "https://www.cavesofnarshe.com/ff9/walkthrough.php?chapter=1-6"
+  },
+  {
+    "id": "gamefaqs-frog-catching-71891",
+    "title": "Frog Catching — FFIX sidequest guide",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/frog-catching"
+  },
+  {
+    "id": "gamefaqs-qus-marsh-60521",
+    "title": "Qu’s Marsh FAQ",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/60521"
+  },
+  {
+    "id": "gamefaqs-chocobo-hot-cold-71891",
+    "title": "Chocobo Hot & Cold — FFIX sidequest guide",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/chocobo-hot-and-cold"
+  },
+  {
+    "id": "rpgsite-ffix-chocobo-guide",
+    "title": "Final Fantasy IX Chocobo Guide — Hot & Cold, Abilities, Colors, Air Garden, and Paradise",
+    "url": "https://www.rpgsite.net/feature/10877-final-fantasy-ix-chocobo-guide-hot-cold-abilities-colors-and-how-to-reach-lagoon-air-garden-paradise"
+  },
+  {
+    "id": "gamefaqs-chocobo-hot-cold-ysf-9771",
+    "title": "Chocobo Hot & Cold — item and Chocograph FAQ by YSF",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/9771"
+  },
+  {
+    "id": "jegged-chocographs",
+    "title": "Chocographs — locations and rewards",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Side-Quests/Chocographs.html"
+  },
+  {
+    "id": "rpgsite-ffix-chocograph-pieces",
+    "title": "Final Fantasy IX Chocographs — pieces, locations, and treasures",
+    "url": "https://www.rpgsite.net/feature/10871-final-fantasy-ix-chocographs-chocograph-pieces-map-locations-treasures"
+  },
+  {
+    "id": "jegged-chocobo-dive-spots",
+    "title": "Chocobo Dive Spots — locations and rewards",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Side-Quests/Chocobo-Dive-Spots.html"
+  },
+  {
+    "id": "jegged-chocobo-beaches",
+    "title": "Chocobo Beaches — locations and quest requirements",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Side-Quests/Chocobo-Beaches.html"
+  },
+  {
+    "id": "gameclue-chocobo-beaches",
+    "title": "Chocobo's Paradise and the Beach Quest",
+    "url": "https://gameclue.jp/wiki/ff9/472/"
+  },
+  {
+    "id": "gameclue-armlets",
+    "title": "Armor — Armlets (防具 - 腕輪)",
+    "url": "https://gameclue.jp/wiki/ff9/435/"
+  },
+  {
+    "id": "mrbittuot-glass-armlet",
+    "title": "Arm Gear (Vòng tay và Găng tay) — Final Fantasy IX",
+    "url": "https://mrbittuot.com/games/final-fantasy-ix/trang-bi/arm-gear/"
+  },
+  {
+    "id": "papastew-ff9-armor",
+    "title": "Final Fantasy IX Armor Guide",
+    "url": "https://www.papastew.co.uk/ff9armour"
+  },
+  {
+    "id": "kamigame-glass-armlet",
+    "title": "Glass Armlet — acquisition and learned abilities (ガラスの腕輪)",
+    "url": "https://kamigame.jp/FF9/page/140442695003841050.html"
+  },
+  {
+    "id": "ffdq-glass-armlet",
+    "title": "Arm Armor — FFIX complete guide (防具・腕)",
+    "url": "https://ffdq-kouryaku.com/ff9/bogu2.html"
+  },
+  {
+    "id": "gorillawiki-treno-shops",
+    "title": "トレノ — FF9攻略wiki",
+    "url": "https://ff9.gorillawiki.jp/entry/90"
+  },
+  {
+    "id": "gamefaqs-abilities-71891",
+    "title": "Abilities — FFIX character and Blue Magic reference",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/abilities"
+  },
+  {
+    "id": "gamefaqs-steiner-abilities-9401",
+    "title": "Final Fantasy IX — Steiner's Abilities Translation Guide (Japanese)",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/9401"
+  },
+  {
+    "id": "gamefaqs-eiko-abilities-9428",
+    "title": "Final Fantasy IX — Eiko's Abilities Translation Guide (Japanese)",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/9428"
+  },
+  {
+    "id": "icksmehl-ffix-action-abilities",
+    "title": "Action-Abilities — Final Fantasy IX",
+    "url": "https://www.icksmehl.de/spiele/final-fantasy-9/abilities/action/"
+  },
+  {
+    "id": "icksmehl-ffix-blue-magic",
+    "title": "Blaue Magie — Final Fantasy IX",
+    "url": "https://www.icksmehl.de/spiele/final-fantasy-9/blaue-magie/"
+  },
+  {
+    "id": "gamerguides-eiko",
+    "title": "Eiko Carol — Character Guide",
+    "url": "https://www.gamerguides.com/final-fantasy-ix/guide/introduction/characters/eiko-carol"
+  },
+  {
+    "id": "jegged-abilities-blk-mag",
+    "title": "Final Fantasy IX Abilities: Blk Mag (Black Magic)",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Abilities/Blk-Mag.html"
+  },
+  {
+    "id": "jegged-abilities-dragon",
+    "title": "Final Fantasy IX Abilities: Dragon",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Abilities/Dragon.html"
+  },
+  {
+    "id": "jegged-abilities-flair",
+    "title": "Final Fantasy IX Abilities: Flair",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Abilities/Flair.html"
+  },
+  {
+    "id": "gamefaqs-characters-71891",
+    "title": "Characters — FFIX character and support ability tables",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/characters"
+  },
+  {
+    "id": "piggyback-ffix-sample-pages",
+    "title": "Final Fantasy IX Official Strategy Guide — sample pages",
+    "url": "https://www.piggyback.com/en/wp-content/uploads/sites/7/2020/04/FFIX_E_SamplePages.pdf"
+  },
+  {
+    "id": "almar-ffix-abilities",
+    "title": "Abilities — Final Fantasy IX",
+    "url": "https://almarsguides.com/retro/walkthroughs/PS1/Games/FinalFantasyIX/Misc/Lists/Abilities/"
+  },
+  {
+    "id": "cavesofnarshe-ff9-thief-skills",
+    "title": "Final Fantasy IX Thief Skill Abilities",
+    "url": "https://www.cavesofnarshe.com/ff9/active-abilities.php?ff9spoilers=on"
+  },
+  {
+    "id": "rpgclassics-excalibur",
+    "title": "Final Fantasy IX — Excalibur and Excalibur II",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/excalibur.shtml"
+  },
+  {
+    "id": "rpgclassics-abilities",
+    "title": "Final Fantasy IX — Ability reference",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/abilities.shtml"
+  },
+  {
+    "id": "arrpeegeez-qus-marsh-chocobo-forest",
+    "title": "Final Fantasy IX Walkthrough, Part Six: Qu's Marsh and Chocobo's Forest",
+    "url": "https://www.arrpeegeez.com/2016/04/final-fantasy-ix-walkthrough-part-six.html"
+  },
+  {
+    "id": "elitegrindlab-qus-marsh",
+    "title": "Qu's Marsh — completionist notes",
+    "url": "https://elitegrindlab.com/ff9/walkthrough/qus-marsh/"
+  },
+  {
+    "id": "gamefaqs-journey-to-burmecia-71891",
+    "title": "Journey to Burmecia — Disc I walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/journey-to-burmecia"
+  },
+  {
+    "id": "gamefaqs-single-character-27398",
+    "title": "Final Fantasy IX Single Character Challenge FAQ",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/27398"
+  },
+  {
+    "id": "jegged-gizamaluke",
+    "title": "Gizamaluke's Grotto — Disc I walkthrough",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-1/09-Gizamalukes-Grotto.html"
+  },
+  {
+    "id": "rpgclassics-gizamaluke",
+    "title": "Gizamaluke's Grotto — area walkthrough",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/grotto.shtml"
+  },
+  {
+    "id": "gamefaqs-grotto-south-gate-79143",
+    "title": "Gizamaluke's Grotto and South Gate",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/79143/gizamalukes-grotto-and-south-gate"
+  },
+  {
+    "id": "gamefaqs-south-gate-station-79143",
+    "title": "South Gate Station — gmo7897",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/79143/south-gate-station"
+  },
+  {
+    "id": "game8-south-gate-summit-shop",
+    "title": "South Gate (Summit Station) story walkthrough",
+    "url": "https://game8.jp/ff9/325678"
+  },
+  {
+    "id": "opatil-gizamaluke-map",
+    "title": "Gizamaluke's Grotto location map",
+    "url": "https://ff9.opatil.com/eng/map/m21.html"
+  },
+  {
+    "id": "gamefaqs-kupo-nuts-71891",
+    "title": "Kupo Nuts — FFIX sidequest guide",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/kupo-nuts"
+  },
+  {
+    "id": "jegged-kupo-nuts",
+    "title": "Kupo Nuts — sidequest guide",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Side-Quests/Kupo-Nuts.html"
+  },
+  {
+    "id": "gamefaqs-items-71891",
+    "title": "Items — FFIX item and acquisition reference",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/items"
+  },
+  {
+    "id": "gamefaqs-item-ability-10332",
+    "title": "Final Fantasy IX — Item + Ability FAQ",
+    "url": "https://gamefaqs.gamespot.com/switch/248080-final-fantasy-ix/faqs/10332"
+  },
+  {
+    "id": "ffwiki-synthesis",
+    "title": "Final Fantasy IX synthesis reference",
+    "url": "https://finalfantasy.fandom.com/wiki/Synthesis_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "vgkami-synthesis",
+    "title": "Final Fantasy IX: Complete Synthesis List",
+    "url": "https://vgkami.com/final-fantasy-ix-complete-synthesis-list/"
+  },
+  {
+    "id": "vriske-synthesis",
+    "title": "Final Fantasy IX Synthesis",
+    "url": "https://vriske.com/final-fantasy-ix-synthesis/"
+  },
+  {
+    "id": "ff9guide-eidolons",
+    "title": "Eidolons — Final Fantasy 9 Guide",
+    "url": "https://ff9guide.info/eidolons"
+  },
+  {
+    "id": "meristation-ff9-daguerreo-985845699",
+    "title": "Final Fantasy IX — Daguerreo synthesis shop guide",
+    "url": "https://as.com/meristation/2001/03/29/guia_pagina/985845699_021439.html"
+  },
+  {
+    "id": "ffuniverse-ff9-guide",
+    "title": "Final Fantasy IX guide",
+    "url": "https://guide.ffuniverse.nu/images/ff9/ffuniverse-nu-ff9-guiden.pdf"
+  },
+  {
+    "id": "cavesofnarshe-ff9-claws",
+    "title": "Final Fantasy IX Weapons — Claws",
+    "url": "https://www.cavesofnarshe.com/ff9/weapons.php?type=claw"
+  },
+  {
+    "id": "cavesofnarshe-ff9-daggers",
+    "title": "Final Fantasy IX Weapons — Daggers",
+    "url": "https://www.cavesofnarshe.com/ff9/weapons.php?type=dagger"
+  },
+  {
+    "id": "cavesofnarshe-ff9-swords",
+    "title": "Final Fantasy IX Weapons — Swords",
+    "url": "https://www.cavesofnarshe.com/ff9/weapons.php?type=sword"
+  },
+  {
+    "id": "cavesofnarshe-ff9-flutes",
+    "title": "Final Fantasy IX Weapons — Flutes",
+    "url": "https://www.cavesofnarshe.com/ff9/weapons.php?type=flute"
+  },
+  {
+    "id": "cavesofnarshe-ff9-rods",
+    "title": "Final Fantasy IX Weapons — Rods",
+    "url": "https://www.cavesofnarshe.com/ff9/weapons.php?type=rod"
+  },
+  {
+    "id": "cavesofnarshe-ff9-brigandine",
+    "title": "Final Fantasy IX — Brigandine item reference",
+    "url": "https://www.cavesofnarshe.com/ff9/w_item.php?item=Brigandine"
+  },
+  {
+    "id": "cavesofnarshe-peridot",
+    "title": "Final Fantasy IX — Peridot item reference",
+    "url": "https://www.cavesofnarshe.com/ff9/w_item.php?item=Peridot"
+  },
+  {
+    "id": "cavesofnarshe-ff9-items",
+    "title": "Final Fantasy IX Items — item and acquisition reference",
+    "url": "https://www.cavesofnarshe.com/ff9/items.php?ff9spoilers=on%3Fprintpage%3Dtrue"
+  },
+  {
+    "id": "cavesofnarshe-moonstone",
+    "title": "Final Fantasy IX — Moonstone item reference",
+    "url": "https://www.cavesofnarshe.com/ff9/w_item.php?item=Moonstone"
+  },
+  {
+    "id": "cavesofnarshe-pearl-rouge",
+    "title": "Final Fantasy IX — Pearl Rouge item reference",
+    "url": "https://www.cavesofnarshe.com/ff9/w_item.php?item=Pearl+Rouge"
+  },
+  {
+    "id": "cavesofnarshe-ff9-chocobo-guide",
+    "title": "Final Fantasy IX Chocobo Guide — Hot & Cold reference",
+    "url": "https://www.cavesofnarshe.com/ff9/chocobo-guide.php?ff9spoilers=on"
+  },
+  {
+    "id": "cavesofnarshe-ff9-disc-2-map",
+    "title": "Final Fantasy IX Disc II Map and Shops",
+    "url": "https://www.cavesofnarshe.com/ff9/map.php?disc=2"
+  },
+  {
+    "id": "syumimania-armor-locations",
+    "title": "Armor locations, stats, and learned abilities",
+    "url": "https://www.syumimania.com/ff9-ps/bougu-list/"
+  },
+  {
+    "id": "jinsoku-rubber-helm",
+    "title": "Headgear — FF9攻略@じんそく",
+    "url": "https://jinsoku.net/ff9/item/head.html"
+  },
+  {
+    "id": "cour89-south-gate",
+    "title": "South Gate area map and shop locations",
+    "url": "https://cour89.com/ff9/maps/south_gate.php"
+  },
+  {
+    "id": "cour89-dali-village",
+    "title": "Village of Dali map and facilities",
+    "url": "https://cour89.com/ff9/maps/dali_village.php"
+  },
+  {
+    "id": "cour89-rubber-helm",
+    "title": "Rubber Helm — FF9 Complete Guide",
+    "url": "https://cour89.com/ff9/items/helmets/01.php"
+  },
+  {
+    "id": "ffdic-dali-village",
+    "title": "地名・地形/〖ダリの村〗 — Final Fantasy IX location entry",
+    "url": "https://wikiwiki.jp/ffdic/%E5%9C%B0%E5%90%8D%E3%83%BB%E5%9C%B0%E5%BD%A2/%E3%80%90%E3%83%80%E3%83%AA%E3%81%AE%E6%9D%91%E3%80%91"
+  },
+  {
+    "id": "ffdic-mois",
+    "title": "キャラクター/〖モイス〗 — Final Fantasy IX character entry",
+    "url": "https://wikiwiki.jp/ffdic/%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC/%E3%80%90%E3%83%A2%E3%82%A4%E3%82%B9%E3%80%91"
+  },
+  {
+    "id": "ffdic-linen-cuirass",
+    "title": "防具/〖リネンキュラッサ〗 — Final Fantasy IX item entry",
+    "url": "https://wikiwiki.jp/ffdic/%E9%98%B2%E5%85%B7/%E3%80%90%E3%83%AA%E3%83%8D%E3%83%B3%E3%82%AD%E3%83%A5%E3%83%A9%E3%83%83%E3%82%B5%E3%80%91"
+  },
+  {
+    "id": "ffsky-armor-shops",
+    "title": "Final Fantasy IX Shop List — Armor",
+    "url": "https://dqm3.ffsky.com/article/bc5739_a6879.aspx"
+  },
+  {
+    "id": "ffdic-cotton-robe",
+    "title": "防具/〖木綿のローブ〗 — Final Fantasy IX item entry",
+    "url": "https://wikiwiki.jp/ffdic/%E9%98%B2%E5%85%B7/%E3%80%90%E6%9C%A8%E7%B6%BF%E3%81%AE%E3%83%AD%E3%83%BC%E3%83%96%E3%80%91"
+  },
+  {
+    "id": "rapla-ff9-shops",
+    "title": "Shop and synthesis tables — Final Fantasy IX",
+    "url": "https://rapla.cloudfree.jp/data/ff_09/item/shop_02.html"
+  },
+  {
+    "id": "rapla-ff9-shops-disc3-4",
+    "title": "Disc III/IV shop inventories — Final Fantasy IX",
+    "url": "https://rapla.cloudfree.jp/data/ff_09/item/shop_03.html"
+  },
+  {
+    "id": "rapla-ff9-weapons",
+    "title": "Weapon acquisition and purchase-cutoff table — Final Fantasy IX",
+    "url": "https://rapla.cloudfree.jp/data/ff_09/item/wep.html"
+  },
+  {
+    "id": "gamefaqs-board-dali-rubber-helm-45662104",
+    "title": "Where can I find an Air Racket and Rubber Helm in Disc 4?",
+    "url": "https://gamefaqs.gamespot.com/boards/197338-final-fantasy-ix/45662104"
+  },
+  {
+    "id": "cour89-limited-shops",
+    "title": "Limited-time shop items — Final Fantasy IX complete guide",
+    "url": "https://cour89.com/ff9/tips/goods.php"
+  },
+  {
+    "id": "cour89-silver-gloves",
+    "title": "エスカッション — Final Fantasy IX item guide",
+    "url": "https://cour89.com/ff9/items/gauntlets/02.php"
+  },
+  {
+    "id": "gamefaqs-equipment-translation-8240",
+    "title": "Final Fantasy IX — Equipment Translation Guide",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/8240"
+  },
+  {
+    "id": "ffwiki-translations",
+    "title": "Final Fantasy IX translations",
+    "url": "https://finalfantasy.fandom.com/wiki/Final_Fantasy_IX_translations"
+  },
+  {
+    "id": "game8-gold-needle",
+    "title": "Gold Needle — item price, effect, and seller locations",
+    "url": "https://game8.jp/ff9/321297"
+  },
+  {
+    "id": "cour89-air-racket",
+    "title": "Air Racket — Final Fantasy IX item guide",
+    "url": "https://cour89.com/ff9/items/rackets/01.php"
+  },
+  {
+    "id": "cavesofnarshe-ff9-disc-3-map",
+    "title": "Final Fantasy IX Disc III Map and Shops",
+    "url": "https://www.cavesofnarshe.com/ff9/map.php?disc=3"
+  },
+  {
+    "id": "cavesofnarshe-ff9-silver-gloves",
+    "title": "Final Fantasy IX — Silver Gloves item reference",
+    "url": "https://www.cavesofnarshe.com/ff9/w_item.php?item=Silver+Gloves"
+  },
+  {
+    "id": "cavesofnarshe-ff9-iron-helm",
+    "title": "Final Fantasy IX — Iron Helm item reference",
+    "url": "https://www.cavesofnarshe.com/ff9/w_item.php?item=Iron+Helm"
+  },
+  {
+    "id": "ffdic-escutcheon",
+    "title": "防具/〖エスカッション〗 — Final Fantasy IX equipment entry",
+    "url": "https://wikiwiki.jp/ffdic/%E9%98%B2%E5%85%B7/%E3%80%90%E3%82%A8%E3%82%B9%E3%82%AB%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3%E3%80%91"
+  },
+  {
+    "id": "ffdic-iron-helm",
+    "title": "防具/〖アイアンヘルム〗 — Final Fantasy IX equipment entry",
+    "url": "https://wikiwiki.jp/ffdic/%E9%98%B2%E5%85%B7/%E3%80%90%E3%82%A2%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%98%E3%83%AB%E3%83%A0%E3%80%91"
+  },
+  {
+    "id": "ffdic-hamelin",
+    "title": "武器/〖ヒューメルーン〗 — Hamelin weapon entry",
+    "url": "https://wikiwiki.jp/ffdic/%E6%AD%A6%E5%99%A8/%E3%80%90%E3%83%92%E3%83%A5%E3%83%BC%E3%83%A1%E3%83%AB%E3%83%BC%E3%83%B3%E3%80%91"
+  },
+  {
+    "id": "rapla-ff9-armor",
+    "title": "Final Fantasy IX armor acquisition table",
+    "url": "https://rapla.cloudfree.jp/data/ff_09/item/grd.html"
+  },
+  {
+    "id": "cavesofnarshe-ff9-disc-4-map",
+    "title": "Final Fantasy IX Disc IV Map and Shops",
+    "url": "https://www.cavesofnarshe.com/ff9/map.php?disc=4"
+  },
+  {
+    "id": "cour89-daguerreo-shops",
+    "title": "Daguerreo Shops and Synthesis — FF9 Complete Guide",
+    "url": "https://cour89.com/ff9/shops/daguerreo.php"
+  },
+  {
+    "id": "cour89-black-mage-village-shops",
+    "title": "Black Mage Village Shops and Synthesis — FF9 Complete Guide",
+    "url": "https://cour89.com/ff9/shops/black_mage_village.php"
+  },
+  {
+    "id": "cavesofnarshe-cleyra-walkthrough",
+    "title": "Cleyra Trunk — Final Fantasy IX walkthrough",
+    "url": "https://www.cavesofnarshe.com/ff9/walkthrough.php?chapter=2-4"
+  },
+  {
+    "id": "cavesofnarshe-ff9-robes",
+    "title": "Final Fantasy IX Robes",
+    "url": "https://www.cavesofnarshe.com/ff9/armor.php?type=robe"
+  },
+  {
+    "id": "game8-frog-catching",
+    "title": "Frog Catching Side Quest Walkthrough",
+    "url": "https://game8.co/games/Final-Fantasy-IX/archives/281023"
+  },
+  {
+    "id": "flactem-mognet",
+    "title": "Mognet — FFIX letter route reference",
+    "url": "https://guides.flactem.com/final-fantasy-ix/mognet/"
+  },
+  {
+    "id": "elitegrindlab-gizamaluke",
+    "title": "Gizamaluke's Grotto — completionist route and source audit",
+    "url": "https://elitegrindlab.com/ff9/walkthrough/gizamalukes-grotto/"
+  },
+  {
+    "id": "elitegrindlab-missables",
+    "title": "Missable items and points of no return — FFIX audit",
+    "url": "https://elitegrindlab.com/ff9/missables/"
+  },
+  {
+    "id": "gamefaqs-burmecia-71891",
+    "title": "Burmecia — Disc I walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/burmecia"
+  },
+  {
+    "id": "ff9-kouryaku-burmecia",
+    "title": "Burmecia and Cleyra — Japanese walkthrough and pickup windows",
+    "url": "https://ff9.kouryaku.red/entry2.html"
+  },
+  {
+    "id": "ff9-kouryaku-disc4",
+    "title": "Disc IV route and available locations — Japanese walkthrough",
+    "url": "https://ff9.kouryaku.red/entry7.html"
+  },
+  {
+    "id": "megane-kangaroo-disc4-burmecia-recovery",
+    "title": "Disc IV item-recovery run — Dali and Burmecia sections",
+    "url": "https://megane-kangaroo.blog/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%8A%E3%83%AB%E3%83%95%E3%82%A1%E3%83%B3%E3%82%BF%E3%82%B8%E3%83%BC%EF%BC%99%E3%81%AE%E3%82%84%E3%82%8A%E3%81%93%E3%81%BF%E6%94%BB%E7%95%A5%EF%BD%9E%E3%82%B9%E3%83%AB/"
+  },
+  {
+    "id": "jegged-burmecia",
+    "title": "Burmecia — Disc I walkthrough",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-1/10-Burmecia.html"
+  },
+  {
+    "id": "gamerguides-burmecia",
+    "title": "Burmecia — Disc I walkthrough",
+    "url": "https://www.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-1/burmecia"
+  },
+  {
+    "id": "elitegrindlab-burmecia",
+    "title": "Burmecia — completionist route and source audit",
+    "url": "https://www.elitegrindlab.com/ff9/walkthrough/burmecia/"
+  },
+  {
+    "id": "ffwiki-unrevisitable-locations",
+    "title": "Unrevisitable locations",
+    "url": "https://finalfantasy.fandom.com/wiki/Unrevisitable_locations"
+  },
+  {
+    "id": "gamefaqs-fossil-roo-reentry-qa",
+    "title": "Any way to re-enter Fossil Roo? — PlayStation Q&A",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/answers/123161-any-way-to-re-enter-fossil-roo"
+  },
+  {
+    "id": "jegged-stiltzkin",
+    "title": "Stiltzkin — locations, bundles, and rewards",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Side-Quests/Stiltzkin.html"
+  },
+  {
+    "id": "jegged-add-ons",
+    "title": "Add-Ons — equipment reference",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Equipment/Add-Ons.html"
+  },
+  {
+    "id": "jegged-stellazzio",
+    "title": "Stellazzio — locations and return paths",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Side-Quests/Stellazzio.html"
+  },
+  {
+    "id": "gamefaqs-stellazzio-71891",
+    "title": "Stellazzio — locations and Disc IV availability",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/stellazzio"
+  },
+  {
+    "id": "gamerguides-stellazzios",
+    "title": "Stellazzios — locations and recovery",
+    "url": "https://www.gamerguides.com/final-fantasy-ix/guide/side-quests/misc-side-quests/stellazzios"
+  },
+  {
+    "id": "jegged-mognet-central",
+    "title": "Mognet Central — Disc IV letter chain",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Side-Quests/Mognet-Central.html"
+  },
+  {
+    "id": "gamerguides-mognet-central",
+    "title": "Mognet Central — Disc IV letter-chain guide",
+    "url": "https://www.gamerguides.com/final-fantasy-ix/guide/side-quests/misc-side-quests/mognet-central"
+  },
+  {
+    "id": "cour89-mognet-letters",
+    "title": "Mognet letters — delivery list and optional mail",
+    "url": "https://cour89.com/ff9/tips/mognet.php"
+  },
+  {
+    "id": "gamefaqs-hippaul-racing-10181",
+    "title": "Hippaul Racing Guide by Sybillium",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/10181"
+  },
+  {
+    "id": "playonline-guide-fr-fhiprace",
+    "title": "F-HIPRACE — La course contre Hippo",
+    "url": "https://www.lesieur.name/capture/ff9-guide-mots-de-passe-playonline-francais/"
+  },
+  {
+    "id": "gamefaqs-journey-to-treno-71891",
+    "title": "Journey to Treno — Disc II walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/journey-to-treno"
+  },
+  {
+    "id": "jegged-summit-station",
+    "title": "Summit Station, Alexandria Station, and South Gate",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-2/11-Summit-Station-Alexandria-Station-South-Gate.html"
+  },
+  {
+    "id": "gamerguides-summit-station",
+    "title": "Summit Station — Disc II walkthrough",
+    "url": "https://www.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-2/summit-station"
+  },
+  {
+    "id": "strategywiki-summit-station",
+    "title": "Summit Station",
+    "url": "https://strategywiki.org/wiki/Final_Fantasy_IX/Summit_Station"
+  },
+  {
+    "id": "strategywiki-lindblum",
+    "title": "Lindblum",
+    "url": "https://strategywiki.org/wiki/Final_Fantasy_IX/Lindblum"
+  },
+  {
+    "id": "drslice-summit-station-shop",
+    "title": "Summit Station Shop",
+    "url": "https://www.drslice.com/games/ff9/shop/38?d=1"
+  },
+  {
+    "id": "elitegrindlab-south-gate",
+    "title": "The South Gate — completionist walkthrough",
+    "url": "https://elitegrindlab.com/ff9/walkthrough/south-gate/"
+  },
+  {
+    "id": "flactem-disc-2-south-gate-treno",
+    "title": "Disc II: South Gate, Treno, and Gargan Roo",
+    "url": "https://guides.flactem.com/final-fantasy-ix/disc-2/south-gate-treno-gargan-roo/"
+  },
+  {
+    "id": "gamefaqs-treno-71891",
+    "title": "Treno — Disc II walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/treno"
+  },
+  {
+    "id": "gamefaqs-treno-79143",
+    "title": "Treno and Gargan Roo — alternate walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/79143/treno-and-gargan-roo"
+  },
+  {
+    "id": "ffextreme-treno",
+    "title": "Treno — Disc II walkthrough",
+    "url": "https://ffextreme.com/ff9/walkthrough-treno/"
+  },
+  {
+    "id": "jegged-treno",
+    "title": "Dark City Treno — Disc II walkthrough",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-2/12-Treno.html"
+  },
+  {
+    "id": "rpgclassics-treno",
+    "title": "Dark City Treno — Disc II walkthrough",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/treno.shtml"
+  },
+  {
+    "id": "jegged-returning-treno-disc-3",
+    "title": "Returning to Treno — Disc III walkthrough",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-3/27-Treno.html"
+  },
+  {
+    "id": "gamerguides-treno",
+    "title": "Dark City Treno — Disc II walkthrough",
+    "url": "https://www.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-2/dark-city-treno"
+  },
+  {
+    "id": "elitegrindlab-treno",
+    "title": "Treno — completionist route and source audit",
+    "url": "https://www.elitegrindlab.com/ff9/walkthrough/treno/"
+  },
+  {
+    "id": "trueachievements-treno-ate-walkthrough",
+    "title": "FFIX walkthrough — Treno ATE order",
+    "url": "https://www.trueachievements.com/game/final-fantasy-ix/walkthrough/5"
+  },
+  {
+    "id": "trophieshunter-movie-critic",
+    "title": "Movie Critic achievement guide — FFIX",
+    "url": "https://trophieshunter.com/games/final-fantasy-ix-pc-xbox-one/achievements/movie-critic"
+  },
+  {
+    "id": "rpgclassics-treno-monsters",
+    "title": "Treno Weapon Shop Monsters",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/pitmonsters.shtml"
+  },
+  {
+    "id": "gamefaqs-journey-to-cleyra-71891",
+    "title": "Journey to Cleyra — Disc II walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/journey-to-cleyra"
+  },
+  {
+    "id": "flactem-disc-2-cleyra",
+    "title": "Cleyra — Disc II walkthrough",
+    "url": "https://guides.flactem.com/final-fantasy-ix/disc-2/cleyra/"
+  },
+  {
+    "id": "jegged-gargan-roo",
+    "title": "Gargan Roo and the Cleyra approach — Disc II walkthrough",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-2/13-Gargan-Roo.html"
+  },
+  {
+    "id": "elitegrindlab-gargan-roo",
+    "title": "Gargan Roo — route and source audit",
+    "url": "https://elitegrindlab.com/ff9/walkthrough/gargan-roo/"
+  },
+  {
+    "id": "rpgclassics-gargan-roo",
+    "title": "Gargan Roo — Final Fantasy IX Shrine",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/garganroo.shtml"
+  },
+  {
+    "id": "gamerguides-gargan-roo",
+    "title": "Gargan Roo — Disc II walkthrough",
+    "url": "https://www.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-2/gargan-roo"
+  },
+  {
+    "id": "gamefaqs-madain-sari-71891",
+    "title": "Madain Sari — Disc II walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/madain-sari"
+  },
+  {
+    "id": "jegged-madain-sari",
+    "title": "Madain Sari — Disc II walkthrough",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-2/22-Madain-Sari.html"
+  },
+  {
+    "id": "gamerguides-madain-sari",
+    "title": "Madain Sari — Disc II walkthrough",
+    "url": "https://www.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-2/madain-sari/"
+  },
+  {
+    "id": "rpgclassics-madain-sari",
+    "title": "Madain Sari — Final Fantasy IX Shrine",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/madainsari.shtml"
+  },
+  {
+    "id": "arrpeegeez-madain-sari",
+    "title": "Final Fantasy IX Walkthrough, Part Seventeen: Madain Sari and the Iifa Tree",
+    "url": "https://www.arrpeegeez.com/2016/04/final-fantasy-ix-walkthrough-part_9.html"
+  },
+  {
+    "id": "elitegrindlab-madain-sari",
+    "title": "Madain Sari — route and source audit",
+    "url": "https://elitegrindlab.com/ff9/walkthrough/madain-sari/"
+  },
+  {
+    "id": "gamefaqs-return-to-madain-sari-71891",
+    "title": "Return to Madain Sari — Disc II walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/return-to-madain-sari"
+  },
+  {
+    "id": "jegged-return-to-madain-sari",
+    "title": "Madain Sari (Second Visit) — Disc II walkthrough",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-2/24-Madain-Sari.html"
+  },
+  {
+    "id": "gamerguides-revisiting-madain-sari",
+    "title": "Revisiting Madain Sari — Disc II walkthrough",
+    "url": "https://www.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-2/revisiting-madain-sari"
+  },
+  {
+    "id": "rpgclassics-bounty-hunters",
+    "title": "Bounty Hunters — Final Fantasy IX Shrine",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/bounty.shtml"
+  },
+  {
+    "id": "elitegrindlab-madain-sari-eidolon-wall",
+    "title": "Madain Sari — the Eidolon Wall — route and source audit",
+    "url": "https://elitegrindlab.com/ff9/walkthrough/madain-sari-eidolon-wall/"
+  },
+  {
+    "id": "flactem-morrid-coffee",
+    "title": "Morrid's Coffee Quest",
+    "url": "https://guides.flactem.com/final-fantasy-ix/mordids-coffee/"
+  },
+  {
+    "id": "gamerguides-rare-coffees",
+    "title": "Rare Coffees — sidequest guide",
+    "url": "https://www.gamerguides.com/final-fantasy-ix/guide/side-quests/misc-side-quests/rare-coffees"
+  },
+  {
+    "id": "gamefaqs-journey-to-iifa-tree-71891",
+    "title": "Journey to the Iifa Tree — Disc II walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/journey-to-the-iifa-tree"
+  },
+  {
+    "id": "jegged-iifa-tree",
+    "title": "Iifa Tree — Disc II walkthrough",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-2/23-Iifa-Tree.html"
+  },
+  {
+    "id": "gamerguides-iifa-tree-1",
+    "title": "Iifa Tree (1) — Disc II walkthrough",
+    "url": "https://www.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-2/iifa-tree-1"
+  },
+  {
+    "id": "gamefaqs-iifa-tree-71891",
+    "title": "Iifa Tree — Disc II walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/iifa-tree"
+  },
+  {
+    "id": "rpgclassics-iifa-tree",
+    "title": "Iifa Tree — Disc II walkthrough",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/iifa.shtml"
+  },
+  {
+    "id": "elitegrindlab-iifa-tree",
+    "title": "The Iifa Tree — route and source audit",
+    "url": "https://elitegrindlab.com/ff9/walkthrough/iifa-tree/"
+  },
+  {
+    "id": "gamefaqs-battle-iifa-tree-71891",
+    "title": "Battle of the Iifa Tree — Disc II walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/battle-of-the-iifa-tree"
+  },
+  {
+    "id": "gamefaqs-wrapping-up-disc-2-79143",
+    "title": "Wrapping up Disc 2 — Excalibur II guide",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/79143/wrapping-up-disc-2"
+  },
+  {
+    "id": "jegged-iifa-tree-revisited",
+    "title": "Iifa Tree (Revisited) — Disc II walkthrough",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-2/25-Iifa-Tree.html"
+  },
+  {
+    "id": "gamerguides-iifa-tree-2",
+    "title": "Iifa Tree (2) — Disc II walkthrough",
+    "url": "https://www.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-2/iifa-tree-2"
+  },
+  {
+    "id": "gamefaqs-home-front-71891",
+    "title": "The Home Front — Disc III walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/the-home-front"
+  },
+  {
+    "id": "jegged-home-front",
+    "title": "Returning to Alexandria — Disc III walkthrough",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-3/26-Returning-to-Alexandria.html"
+  },
+  {
+    "id": "gamerguides-home-front",
+    "title": "Return to Alexandria — Disc III walkthrough",
+    "url": "https://earth.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-3"
+  },
+  {
+    "id": "elitegrindlab-home-front",
+    "title": "Alexandria — the Coronation",
+    "url": "https://elitegrindlab.com/ff9/walkthrough/alexandria-coronation/"
+  },
+  {
+    "id": "gamefaqs-hippaul-racing-71891",
+    "title": "Hippaul Racing — mini-game reference",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/hippaul-racing"
+  },
+  {
+    "id": "gamefaqs-tetra-master-71891",
+    "title": "Tetra Master — card and collection reference",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/tetra-master"
+  },
+  {
+    "id": "gamefaqs-double-or-nothing-71891",
+    "title": "Double or Nothing — Nero Brothers minigame reference",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/double-or-nothing"
+  },
+  {
+    "id": "gamefaqs-stiltzkin-shopping-71891",
+    "title": "Stiltzkin Shopping — quest reference",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/stiltzkin-shopping"
+  },
+  {
+    "id": "elitegrindlab-iifa-tree-revisited",
+    "title": "The Iifa Tree, Revisited — route and source audit",
+    "url": "https://elitegrindlab.com/ff9/walkthrough/iifa-tree-revisited/"
+  },
+  {
+    "id": "gamefaqs-card-tournament-71891",
+    "title": "Card Tournament — Disc III walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/card-tournament"
+  },
+  {
+    "id": "gamefaqs-card-locations-24067",
+    "title": "Tetra Master Card Locations FAQ",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/24067"
+  },
+  {
+    "id": "rpgclassics-tetra-master",
+    "title": "Tetra Master — rules and card index",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/tetramaster.shtml"
+  },
+  {
+    "id": "steam-tetra-disc4-opponents-729676856",
+    "title": "It's All in the Cards III Disc 4 Opponent Locations",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=729676856"
+  },
+  {
+    "id": "steam-tetra-endgame-opponents-687154254",
+    "title": "All Endgame Card Players (It's All In the Cards)",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=687154254"
+  },
+  {
+    "id": "steam-tetra-opponents-disc4-2804532988",
+    "title": "Tetra opponents Disc 4",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2804532988"
+  },
+  {
+    "id": "trueachievements-tetra-master-guide",
+    "title": "Tetra Master Card Game — FINAL FANTASY IX achievement guide",
+    "url": "https://www.trueachievements.com/game/Final-Fantasy-IX/walkthrough/3"
+  },
+  {
+    "id": "cour89-card-players",
+    "title": "Card Players — FF9 Complete Guide",
+    "url": "https://cour89.com/ff9/tips/players.php"
+  },
+  {
+    "id": "gamefaqs-treno-auction-71891",
+    "title": "Treno Auction House — item availability and bidding reference",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/treno-auction-house"
+  },
+  {
+    "id": "jegged-treno-auction",
+    "title": "Treno Auction House — item list and bidding guide",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Side-Quests/Treno-Auction-House.html"
+  },
+  {
+    "id": "jegged-treno-tournament",
+    "title": "Returning to Treno — Disc III walkthrough",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-3/27-Treno.html"
+  },
+  {
+    "id": "gamerguides-treno-tournament",
+    "title": "Back to Treno — Disc III walkthrough",
+    "url": "https://www.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-3/back-to-treno"
+  },
+  {
+    "id": "elitegrindlab-treno-tournament",
+    "title": "Treno — the Card Tournament",
+    "url": "https://elitegrindlab.com/ff9/walkthrough/treno-tournament/"
+  },
+  {
+    "id": "rpgclassics-treno-tournament",
+    "title": "Treno Card Tournament — Disc III route",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/trenocard.shtml"
+  },
+  {
+    "id": "flactem-disc-3-treno",
+    "title": "Disc III: Alexandria and Treno",
+    "url": "https://guides.flactem.com/final-fantasy-ix/disc-3/alexandria-treno/"
+  },
+  {
+    "id": "gamefaqs-picking-up-trail-71891",
+    "title": "Picking Up the Trail — Disc III walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/picking-up-the-trail"
+  },
+  {
+    "id": "jegged-desert-palace",
+    "title": "Desert Palace — Disc III walkthrough",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-3/31-Desert-Palace.html"
+  },
+  {
+    "id": "gamefaqs-forgotten-continent-71891",
+    "title": "Forgotten Continent — Disc III walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/forgotten-continent"
+  },
+  {
+    "id": "jegged-oeilvert",
+    "title": "Oeilvert — Disc III walkthrough",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-3/32-Oeilvert.html"
+  },
+  {
+    "id": "gamefaqs-ark-prep-29957",
+    "title": "Oeilvert and Ark — Andrew_Testa walkthrough",
+    "url": "https://gamefaqs.gamespot.com/switch/248080-final-fantasy-ix/faqs/29957"
+  },
+  {
+    "id": "gamerguides-oeilvert",
+    "title": "Oeilvert — Disc III walkthrough",
+    "url": "https://www.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-3/oeilvert"
+  },
+  {
+    "id": "jegged-chocobo-mountain-cracks",
+    "title": "Chocobo Mountain Cracks — locations and rewards",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Side-Quests/Chocobo-Mountain-Cracks.html"
+  },
+  {
+    "id": "gamerguides-chocobo-hot-cold",
+    "title": "Chocobo Hot & Cold — treasure locations",
+    "url": "https://www.gamerguides.com/final-fantasy-ix/guide/side-quests/chocobo-hot-and-cold/"
+  },
+  {
+    "id": "gamerguides-chocograph-locations",
+    "title": "Chocograph Locations — rewards and treasure sites",
+    "url": "https://www.gamerguides.com/final-fantasy-ix/guide/side-quests/chocobo-hot-and-cold/chocograph-locations/"
+  },
+  {
+    "id": "elitegrindlab-oeilvert",
+    "title": "Oeilvert — completionist route and missable audit",
+    "url": "https://elitegrindlab.com/ff9/walkthrough/oeilvert/"
+  },
+  {
+    "id": "jegged-addon-abilities",
+    "title": "Add-Ons — equipment abilities",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Equipment/Add-Ons.html"
+  },
+  {
+    "id": "gamefaqs-desert-palace-71891",
+    "title": "Desert Palace — Disc III walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/desert-palace"
+  },
+  {
+    "id": "jegged-returning-desert-palace",
+    "title": "Returning to the Desert Palace — Disc III walkthrough",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-3/33-Returning-to-Desert-Palace.html"
+  },
+  {
+    "id": "jegged-bestiary-ogre",
+    "title": "Ogre — Final Fantasy IX Bestiary",
+    "url": "https://mail.jegged.com/Games/Final-Fantasy-IX/Bestiary/Forgotten-Continent/Ogre.html"
+  },
+  {
+    "id": "flactem-desert-palace",
+    "title": "Disc III: Desert Palace",
+    "url": "https://guides.flactem.com/final-fantasy-ix/disc-3/desert-palace/"
+  },
+  {
+    "id": "elitegrindlab-desert-palace",
+    "title": "The Desert Palace — completionist walkthrough and audit",
+    "url": "https://elitegrindlab.com/ff9/walkthrough/desert-palace/"
+  },
+  {
+    "id": "gamerguides-desert-palace",
+    "title": "The Desert Palace (2) — Disc III walkthrough",
+    "url": "https://www.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-3/the-desert-palace-2"
+  },
+  {
+    "id": "gamefaqs-lost-continent-71891",
+    "title": "Lost Continent — Disc III walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/lost-continent"
+  },
+  {
+    "id": "jegged-esto-gaza",
+    "title": "Esto Gaza — Disc III walkthrough",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-3/34-Esto-Gaza.html"
+  },
+  {
+    "id": "jegged-rackets",
+    "title": "Rackets — equipment and acquisition reference",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Weapons/Rackets.html"
+  },
+  {
+    "id": "jegged-mount-gulug",
+    "title": "Mount Gulug — Disc III walkthrough",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-3/35-Mount-Gulug.html"
+  },
+  {
+    "id": "gamefaqs-walkthrough-gbness-26505",
+    "title": "Final Fantasy IX Guide and Walkthrough — Gbness",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/26505"
+  },
+  {
+    "id": "kamigame-meltigemini",
+    "title": "Meltigemini strategy — FF9攻略Wiki",
+    "url": "https://kamigame.jp/FF9/page/141086945919916967.html"
+  },
+  {
+    "id": "gamerguides-mount-gulug",
+    "title": "Mount Gulug — Disc III walkthrough",
+    "url": "https://www.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-3/mount-gulug/1000"
+  },
+  {
+    "id": "elitegrindlab-mount-gulug",
+    "title": "Mount Gulug — completionist route and missable audit",
+    "url": "https://elitegrindlab.com/ff9/walkthrough/mount-gulug/"
+  },
+  {
+    "id": "gamefaqs-aerial-exploration-71891",
+    "title": "Aerial Exploration — Disc III walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/aerial-exploration"
+  },
+  {
+    "id": "jegged-lindblum-hilda-garde",
+    "title": "Lindblum and Hilda Garde III — Disc III walkthrough",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-3/36-Lindblum-and-Hilda-Garde-III.html"
+  },
+  {
+    "id": "jegged-daguerreo",
+    "title": "Daguerreo — optional area and side quests",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Side-Quests/Daguerreo.html"
+  },
+  {
+    "id": "jegged-fist-weapons",
+    "title": "Fist Weapons — FFIX weapon reference",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Weapons/Fist-Weapons.html"
+  },
+  {
+    "id": "gamefaqs-daguerreo-71891",
+    "title": "Daguerreo — sidequest walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/daguerreo"
+  },
+  {
+    "id": "elitegrindlab-daguerreo",
+    "title": "Daguerreo — completionist route and missable audit",
+    "url": "https://elitegrindlab.com/ff9/walkthrough/daguerreo/"
+  },
+  {
+    "id": "gamerguides-side-questing-3",
+    "title": "Side Questing (3) — Disc III optional exploration",
+    "url": "https://earth.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-3/side-questing-3"
+  },
+  {
+    "id": "gamefaqs-friendly-creatures-71891",
+    "title": "Friendly Creatures — sidequest guide",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/friendly160creatures"
+  },
+  {
+    "id": "jegged-friendly-monsters",
+    "title": "Friendly Monsters — locations and rewards",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Side-Quests/Friendly-Monsters.html"
+  },
+  {
+    "id": "gamefaqs-ragtime-mouse-71891",
+    "title": "Ragtime Mouse — sidequest guide",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/ragtime-mouse"
+  },
+  {
+    "id": "rpgsite-ragtime-mouse",
+    "title": "Ragtime Mouse Quiz — answers and rewards",
+    "url": "https://www.rpgsite.net/feature/10870-final-fantasy-ix-ragtime-mouse-quiz-answers-rewards-for-all-quiz-events"
+  },
+  {
+    "id": "rpgclassics-ragtime-mouse",
+    "title": "The Ragtime Mouse — sidequest reference",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/ragtime.shtml"
+  },
+  {
+    "id": "cour89-ragtime-quiz",
+    "title": "O/X Quiz — Ragtime Mouse",
+    "url": "https://cour89.com/ff9/tips/quiz.php"
+  },
+  {
+    "id": "gamerguides-ragtime-blues",
+    "title": "Trophies and Achievements — Beating the Ragtime Blues",
+    "url": "https://www.gamerguides.com/final-fantasy-ix/guide/trophies-achievements/guide/overview"
+  },
+  {
+    "id": "trueachievements-ragtime-mouse",
+    "title": "Final Fantasy IX achievement walkthrough — Ragtime Mouse",
+    "url": "https://www.trueachievements.com/game/Final-Fantasy-ix/walkthrough/12"
+  },
+  {
+    "id": "gamefaqs-ipsens-castle-71891",
+    "title": "Ipsen's Castle — Disc III walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/ipsens-castle"
+  },
+  {
+    "id": "ffonline-ipsens-castle",
+    "title": "Ipsen's Castle — Final Fantasy IX",
+    "url": "https://ffonline.com/ff9/world/Ipsens-Castle"
+  },
+  {
+    "id": "drslice-ff9-shops",
+    "title": "Final Fantasy IX Shops",
+    "url": "https://drslice.com/games/ff9/shop"
+  },
+  {
+    "id": "drslice-treno-synthesis-disc2",
+    "title": "Treno Synth Shop (Disk 2)",
+    "url": "https://drslice.com/games/ff9/shop/50?d=1&o=name"
+  },
+  {
+    "id": "drslice-black-cat-synthesis-disc4",
+    "title": "Black Cat Synth Shop (Disk 4)",
+    "url": "https://www.drslice.com/games/ff9/shop/7"
+  },
+  {
+    "id": "drslice-daguerreo-synthesis-disc3",
+    "title": "Synthesis Expert's Synth Shop (Disk 3)",
+    "url": "https://drslice.com/games/ff9/shop/40?d=1&o=sbuy"
+  },
+  {
+    "id": "drslice-daguerreo-armory",
+    "title": "Daguerreo Weaponsmith's Armory (Disk 3)",
+    "url": "https://drslice.com/games/ff9/shop/51"
+  },
+  {
+    "id": "drslice-freya-abilities",
+    "title": "Freya — Final Fantasy IX character abilities",
+    "url": "https://drslice.com/games/ff9/character/4"
+  },
+  {
+    "id": "jegged-ipsens-castle",
+    "title": "Ipsen's Castle — Disc III walkthrough",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-3/37-Ipsens-Castle.html"
+  },
+  {
+    "id": "flactem-ipsens-castle",
+    "title": "Ipsen's Castle and the Elemental Shrines — Disc III guide",
+    "url": "https://guides.flactem.com/final-fantasy-ix/disc-3/ipsens-castle-elemental-shrines/"
+  },
+  {
+    "id": "elitegrindlab-ipsens-castle",
+    "title": "Ipsen's Castle — completionist walkthrough",
+    "url": "https://elitegrindlab.com/ff9/walkthrough/ipsens-castle/"
+  },
+  {
+    "id": "gamefaqs-breaking-the-seal-71891",
+    "title": "Breaking the Seal — four shrines and Earth Guardian",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/breaking-the-seal"
+  },
+  {
+    "id": "gamefaqs-four-shrines-gbness-26505",
+    "title": "Final Fantasy IX — Guide and Walkthrough by Gbness (FAQ 26505)",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/26505"
+  },
+  {
+    "id": "gamefaqs-unlocking-terra-79143",
+    "title": "Unlocking Terra — Four Shrines route",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/79143/unlocking-terra"
+  },
+  {
+    "id": "gamersky-four-shrines",
+    "title": "Four Shrines — Disc III route",
+    "url": "https://www.gamersky.com/handbook/201604/740955_56.shtml"
+  },
+  {
+    "id": "neocities-vv0817-four-shrines",
+    "title": "Final Fantasy IX walkthrough — Four Shrines (page 73)",
+    "url": "https://vv0817.neocities.org/gametxt/04_ff9"
+  },
+  {
+    "id": "gamedog-four-shrines-order",
+    "title": "四大元素の祠 — Four Shrines route",
+    "url": "https://game.konomi.app/ff9/walkthrough/disc3/elemental-shrines"
+  },
+  {
+    "id": "rpgclassics-four-shrines",
+    "title": "The Elemental Shrines — PlayStation walkthrough",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/shrines.shtml"
+  },
+  {
+    "id": "jegged-four-shrines-terra",
+    "title": "The Four Shrines and Terra — Disc III walkthrough",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-3/38-Four-Seals-Terra.html"
+  },
+  {
+    "id": "rpgclassics-disc-3-walkthrough",
+    "title": "Final Fantasy IX Disc Three Walkthrough",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/walkthrough3np.shtml"
+  },
+  {
+    "id": "elitegrindlab-four-shrines",
+    "title": "The Four Shrines — route and completion audit",
+    "url": "https://elitegrindlab.com/ff9/walkthrough/four-shrines/"
+  },
+  {
+    "id": "gamefaqs-portal-to-another-world-71891",
+    "title": "Portal to Another World — Disc III story walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/portal-to-another-world"
+  },
+  {
+    "id": "gamefaqs-pandemonium-79143",
+    "title": "Pandemonium — Disc III walkthrough and battle guide",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/79143/pandemonium"
+  },
+  {
+    "id": "gamefaqs-pandemonium-29957",
+    "title": "Final Fantasy IX — Guide and Walkthrough by Andrew_Testa (FAQ 29957)",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/29957"
+  },
+  {
+    "id": "jegged-bran-bal",
+    "title": "Bran Bal — Disc III walkthrough",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-3/39-Bran-Bal.html"
+  },
+  {
+    "id": "cour89-bran-bal",
+    "title": "Bran Bal — complete walkthrough",
+    "url": "https://cour89.com/ff9/maps/bran_bal.php"
+  },
+  {
+    "id": "jegged-pandemonium",
+    "title": "Pandemonium — Disc III walkthrough",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-3/40-Pandemonium.html"
+  },
+  {
+    "id": "cour89-pandemonium",
+    "title": "Pandemonium — complete walkthrough",
+    "url": "https://cour89.com/ff9/maps/pandemonium.php"
+  },
+  {
+    "id": "flactem-pandemonium",
+    "title": "Pandemonium — Disc III walkthrough",
+    "url": "https://guides.flactem.com/final-fantasy-ix/disc-3/pandemonium/"
+  },
+  {
+    "id": "elitegrindlab-pandemonium",
+    "title": "Pandemonium — completionist walkthrough and source audit",
+    "url": "https://elitegrindlab.com/ff9/walkthrough/pandemonium/"
+  },
+  {
+    "id": "rpgclassics-bran-bal",
+    "title": "Bran Bal — original PlayStation route",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/branbal.shtml"
+  },
+  {
+    "id": "gamerguides-four-shrines-terra",
+    "title": "The Four Shrines and Terra — Disc III walkthrough",
+    "url": "https://www.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-3/the-four-shrines/"
+  },
+  {
+    "id": "elitegrindlab-bran-bal",
+    "title": "Bran Bal — completionist walkthrough and cutoff audit",
+    "url": "https://elitegrindlab.com/ff9/walkthrough/bran-bal/"
+  },
+  {
+    "id": "game8-zorlin-shape",
+    "title": "Zorlin Shape — shop locations and ability reference",
+    "url": "https://game8.co/games/Final-Fantasy-IX/archives/280380"
+  },
+  {
+    "id": "gamefaqs-return-to-gaia-71891",
+    "title": "Return to Gaia — Disc IV walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/return-to-gaia"
+  },
+  {
+    "id": "gamerguides-side-questing-4",
+    "title": "Side Questing Finale — Disc IV walkthrough",
+    "url": "https://www.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-4/side-questing-finale/"
+  },
+  {
+    "id": "rpgclassics-disc-4-walkthrough",
+    "title": "Final Fantasy IX Disc Four Walkthrough",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/walkthrough4np.shtml"
+  },
+  {
+    "id": "gamefaqs-second-battle-iifa-tree-71891",
+    "title": "Second Battle of the Iifa Tree — Disc IV walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/second-battle-of-iifa-tree"
+  },
+  {
+    "id": "jegged-memoria-nova-dragon",
+    "title": "Memoria — walkthrough and boss encounters",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-4/42-Memoria.html"
+  },
+  {
+    "id": "jegged-crystal-world",
+    "title": "Crystal World — Disc IV walkthrough",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-4/43-Crystal-World.html"
+  },
+  {
+    "id": "rpgclassics-memoria",
+    "title": "Memoria — PlayStation walkthrough",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/memoria.shtml"
+  },
+  {
+    "id": "rpgclassics-kraken-bestiary",
+    "title": "Bestiary H–M — RPGClassics",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/bestiary3.shtml"
+  },
+  {
+    "id": "rpgclassics-bestiary-a-c",
+    "title": "Final Fantasy IX Bestiary A–C",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/bestiary1.shtml"
+  },
+  {
+    "id": "rpgclassics-primavista",
+    "title": "Prima Vista Theater Ship — RPGClassics",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/primavista.shtml"
+  },
+  {
+    "id": "rpgclassics-cargo-ship-walkthrough",
+    "title": "Final Fantasy IX Cargo Ship walkthrough",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/cargoship.shtml"
+  },
+  {
+    "id": "rpgclassics-bestiary-c-g",
+    "title": "Final Fantasy IX Bestiary C–G",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/bestiary2.shtml"
+  },
+  {
+    "id": "rpgclassics-bestiary-n-s",
+    "title": "Final Fantasy IX Bestiary N–S",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/bestiary4.shtml"
+  },
+  {
+    "id": "rpgclassics-bestiary-t-z",
+    "title": "Final Fantasy IX Bestiary T–Z",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/bestiary5.shtml"
+  },
+  {
+    "id": "gamerguides-memoria-kraken",
+    "title": "Memoria 3: Kraken — Disc IV walkthrough",
+    "url": "https://www.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-4/memoria-3-kraken"
+  },
+  {
+    "id": "gamefaqs-master-synthesist-71891",
+    "title": "The Master Synthesist — FFIX sidequest guide",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/the-master-synthesist"
+  },
+  {
+    "id": "game8-jp-hades",
+    "title": "Hades — boss strategy and stolen items",
+    "url": "https://game8.jp/ff9/321582"
+  },
+  {
+    "id": "gamefaqs-final-preparations-71891",
+    "title": "Final Preparations — Disc IV walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/final-preparations"
+  },
+  {
+    "id": "gamefaqs-the-final-battle-71891",
+    "title": "The Final Battle — Disc IV walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/the-final-battle"
+  },
+  {
+    "id": "gamefaqs-necron-walkthrough-9496",
+    "title": "Guide and Walkthrough (Part 1 of 2) — Necron section",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/9496"
+  },
+  {
+    "id": "jegged-kuja-necron-final-showdown",
+    "title": "Kuja and Necron — final showdown walkthrough",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-4/45-Kuja-and-Necron-Final-Showdown.html"
+  },
+  {
+    "id": "gamefaqs-final-battle-79143",
+    "title": "Wrapping it all up — final battle walkthrough",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/79143/wrapping-it-all-up"
+  },
+  {
+    "id": "opatil-steal-list",
+    "title": "Stealable Items List — FFIX English guide",
+    "url": "https://ff9.opatil.com/eng/data/steal.html"
+  },
+  {
+    "id": "opatil-drop-list",
+    "title": "Drop Items List — FFIX English guide",
+    "url": "https://ff9.opatil.com/eng/data/drop.html"
+  },
+  {
+    "id": "gamefaqs-ultimate-monster-71891",
+    "title": "The Ultimate Monster — Ozma sidequest guide",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/the-ultimate-monster"
+  },
+  {
+    "id": "cavesofnarshe-ozma",
+    "title": "Ozmania — Ozma preparation and battle guide",
+    "url": "https://www.cavesofnarshe.com/ff9/ozma"
+  },
+  {
+    "id": "rpgclassics-ozma",
+    "title": "Optional Boss: Ozma",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/ozma.shtml"
+  },
+  {
+    "id": "elitegrindlab-memoria",
+    "title": "Memoria and the Crystal World — completionist audit",
+    "url": "https://elitegrindlab.com/ff9/walkthrough/memoria/"
+  },
+  {
+    "id": "gamefaqs-item-locations-54996",
+    "title": "FFIX Item Location Guide by Xenomic",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/54996"
+  },
+  {
+    "id": "rpgclassics-armor",
+    "title": "Final Fantasy IX Armor Reference",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/armor.shtml"
+  },
+  {
+    "id": "rpgclassics-weapons",
+    "title": "Final Fantasy IX Weapons Reference",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/weapons.shtml"
+  },
+  {
+    "id": "rpgclassics-addons",
+    "title": "Final Fantasy IX Add-On Reference",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/addons.shtml"
+  },
+  {
+    "id": "rpgclassics-shops",
+    "title": "Final Fantasy IX Shop Reference",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/shops.shtml"
+  },
+  {
+    "id": "icksmehl-shops-disc-1",
+    "title": "Shops (CD 1)",
+    "url": "https://www.icksmehl.de/spiele/final-fantasy-9/shops/cd-1/"
+  },
+  {
+    "id": "icksmehl-equipment-gloves",
+    "title": "Ausrüstung (Handschuhe)",
+    "url": "https://www.icksmehl.de/spiele/final-fantasy-9/ausruestung/handschuhe/"
+  },
+  {
+    "id": "icksmehl-shops-disc-3",
+    "title": "Shops (CD 3)",
+    "url": "https://www.icksmehl.de/spiele/final-fantasy-9/shops/cd-3/"
+  },
+  {
+    "id": "icksmehl-shops-disc-4",
+    "title": "Shops (CD 4)",
+    "url": "https://www.icksmehl.de/spiele/final-fantasy-9/shops/cd-4/"
+  },
+  {
+    "id": "icksmehl-armlets",
+    "title": "Ausrüstung (Armreife)",
+    "url": "https://www.icksmehl.de/spiele/final-fantasy-9/ausruestung/armreife/"
+  },
+  {
+    "id": "icksmehl-hats",
+    "title": "Ausrüstung (Hüte)",
+    "url": "https://www.icksmehl.de/spiele/final-fantasy-9/ausruestung/huete/"
+  },
+  {
+    "id": "icksmehl-equipment-robes",
+    "title": "Ausrüstung (Roben)",
+    "url": "https://www.icksmehl.de/spiele/final-fantasy-9/ausruestung/roben/"
+  },
+  {
+    "id": "ffwiki-magic-tag",
+    "title": "Magic Tag",
+    "url": "https://finalfantasy.fandom.com/wiki/Magic_Tag"
+  },
+  {
+    "id": "ffwiki-shops",
+    "title": "Final Fantasy IX shops",
+    "url": "https://finalfantasy.fandom.com/wiki/Final_Fantasy_IX_shops"
+  },
+  {
+    "id": "ffwiki-pinwheel",
+    "title": "Pinwheel (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Pinwheel_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-remedy-ix",
+    "title": "Remedy (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Remedy_%28Final_Fantasy_IX%29"
+  },
+  {
+    "id": "ffwiki-armor",
+    "title": "Final Fantasy IX armor",
+    "url": "https://finalfantasy.fandom.com/wiki/Final_Fantasy_IX_armor"
+  },
+  {
+    "id": "ffwiki-treno",
+    "title": "Treno — Final Fantasy IX city and shop tables",
+    "url": "https://finalfantasy.fandom.com/wiki/Treno"
+  },
+  {
+    "id": "cour89-coral-ring",
+    "title": "さんごの指輪 — Coral Ring item entry",
+    "url": "https://cour89.com/ff9/items/accessories/15.php"
+  },
+  {
+    "id": "kamigame-coral-ring",
+    "title": "〖FF9〗さんごの指輪の入手方法と習得アビリティ",
+    "url": "https://kamigame.jp/FF9/page/140464462502045902.html"
+  },
+  {
+    "id": "kamigame-gold-choker",
+    "title": "〖FF9〗金のチョーカーの入手方法と習得アビリティ",
+    "url": "https://kamigame.jp/FF9/page/140464462032283854.html"
+  },
+  {
+    "id": "jinsoku-accessory-list",
+    "title": "FF9 accessory list — acquisition methods and abilities",
+    "url": "https://jinsoku.net/ff9/item/accessory.html"
+  },
+  {
+    "id": "kamigame-tiger-fangs",
+    "title": "〖FF9〗タイガーファングの入手方法と習得アビリティ",
+    "url": "https://kamigame.jp/FF9/page/140359942174461258.html"
+  },
+  {
+    "id": "ffwiki-tiger-fangs",
+    "title": "Tiger Fangs (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Tiger_Fangs_%28Final_Fantasy_IX%29"
+  },
+  {
+    "id": "jinsoku-limited-items",
+    "title": "Limited-time item acquisitions (missable elements)",
+    "url": "https://jinsoku.net/ff9/item/warning_item.html"
+  },
+  {
+    "id": "skasch-perfect-save-guide",
+    "title": "Excalibur II Perfect Game Guide — item inventory table",
+    "url": "https://github.com/skasch/ff9-perfect-save/blob/master/excalibur-2-perfect-game-guide.md"
+  },
+  {
+    "id": "ff9-irodori-shops",
+    "title": "Final Fantasy IX shop and synthesis tables",
+    "url": "https://rapla.cloudfree.jp/data/ff_09/item/shop_03.html"
+  },
+  {
+    "id": "ff9-irodori-items-armor",
+    "title": "Final Fantasy IX item reference — armor",
+    "url": "https://rapla.cloudfree.jp/data/ff_09/item/grd.html"
+  },
+  {
+    "id": "jegged-arm-gear",
+    "title": "Arm Gear — Final Fantasy IX equipment list",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Equipment/Arm-Gear.html"
+  },
+  {
+    "id": "jegged-forks",
+    "title": "Forks — Final Fantasy IX weapons list",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Weapons/Forks.html"
+  },
+  {
+    "id": "rpgclassics-synthesis",
+    "title": "Final Fantasy IX Synthesis Shop Reference",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/synthesis.shtml"
+  },
+  {
+    "id": "jegged-cotton-robe-trick",
+    "title": "Cotton Robe Trick — Tips and Tricks",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Tips-and-Tricks/Cotton-Robe-Trick.html"
+  },
+  {
+    "id": "jegged-synthesis",
+    "title": "Synthesis — Final Fantasy IX recipe list",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Synthesis/"
+  },
+  {
+    "id": "finalfantasywiki-cotton-robe",
+    "title": "Cotton Robe (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Cotton_Robe_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffexodus-synthesis",
+    "title": "Final Fantasy 9 — Synthesis",
+    "url": "https://www.ffexodus.com/ff9/synthesis.php"
+  },
+  {
+    "id": "ffmaster-synthesis",
+    "title": "FF9 synthesis table",
+    "url": "https://www.ffmaster.jp/ff9/gousei.htm"
+  },
+  {
+    "id": "elitegrindlab-synthesis",
+    "title": "Final Fantasy IX Synthesis — completionist reference",
+    "url": "https://elitegrindlab.com/ff9/synthesis/"
+  },
+  {
+    "id": "gamefaqs-synthesis-xiamut-38565",
+    "title": "Final Fantasy IX FAQ/Walkthrough — shop and synthesis tables",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/38565"
+  },
+  {
+    "id": "gamefaqs-synthesis-correction-25681",
+    "title": "Final Fantasy IX Synthesis Guide — corrected recipe table",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/25681"
+  },
+  {
+    "id": "gamefaqs-synthesis-perfect-60379",
+    "title": "Final Fantasy IX — Synthesis FAQ",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/60379"
+  },
+  {
+    "id": "gamefaqs-magical-fingertip-71891",
+    "title": "Magical Fingertip — FFIX sidequest guide",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/magical-fingertip"
+  },
+  {
+    "id": "gamefaqs-nero-brothers-71891",
+    "title": "Nero Brothers — Disc IV checkpoint quest",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/nero-brothers"
+  },
+  {
+    "id": "cavesofnarshe-nero-family",
+    "title": "The Nero Brothers Family Finding Fun Time",
+    "url": "https://www.cavesofnarshe.com/ff9/nero-brothers.php"
+  }
+];

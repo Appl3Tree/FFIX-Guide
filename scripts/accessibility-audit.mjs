@@ -115,6 +115,10 @@ try {
       }
 
       if (route === "reference" && width === 320) {
+        let itemAbilityModuleRequests = 0;
+        page.on("request", (request) => {
+          if (request.url().includes("ItemAbilityReference")) itemAbilityModuleRequests += 1;
+        });
         const enemySearch = page.getByRole("searchbox", { name: "Search enemy records" });
         await enemySearch.fill("Zidane only");
         const subjectSearchText = (await page.locator(".enemy-record").allTextContents()).join(" ");
@@ -174,8 +178,11 @@ try {
         }
         console.log(JSON.stringify({ route, width, kieraTeacher }));
 
-        await page.locator(".item-reference-disclosure > summary").click();
+        if (itemAbilityModuleRequests !== 0) failureCount += 1;
+        await page.locator(".item-reference-index.reference-lazy-section > summary").click();
         const itemSearch = page.getByRole("textbox", { name: "Search items, routes, sellers, locations, source advice, or sources" });
+        await itemSearch.waitFor({ state: "visible" });
+        if (itemAbilityModuleRequests === 0) failureCount += 1;
         await itemSearch.fill("Power Wrist");
         const itemRows = page.locator(".item-reference-entry");
         const matchingItems = await itemRows.count();
@@ -220,6 +227,15 @@ try {
           failureCount += 1;
         }
         console.log(JSON.stringify({ route, width, categoryGuidance }));
+
+        await page.locator(".equipment-ability-index.reference-lazy-section > summary").click();
+        const abilitySearch = page.getByRole("textbox", { name: "Search ability, character, or equipment" });
+        await abilitySearch.waitFor({ state: "visible" });
+        await abilitySearch.fill("Zidane");
+        const abilityEntries = await page.locator(".equipment-ability-entry").count();
+        const abilityLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
+        if (abilityEntries === 0 || abilityLayout.document > abilityLayout.viewport) failureCount += 1;
+        console.log(JSON.stringify({ route, width, abilityEntries, ...abilityLayout }));
 
         await page.locator(".tetra-master-card-disclosure > summary").click();
         const cardSearch = page.getByRole("searchbox", { name: "Search Tetra Master card names, source spellings, numbers, routes, or opponents" });

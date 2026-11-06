@@ -1,5 +1,6 @@
 import { achievementSourceCounts, arcs, guideAreas, missables, objectives, objectiveCategories } from "../src/data/guide.ts";
 import { sources } from "../src/data/sources.ts";
+import { sourceLinks } from "../src/data/sourceLinks.ts";
 import { androidAchievements, iosAchievements, ps4Trophies, steamAchievements, xboxAchievements } from "../src/data/achievements.ts";
 import { excalibur2Checkpoints } from "../src/data/excalibur2.ts";
 import { activeTimeEvents, movieCriticEligibleEvents, movieCriticExclusiveGroupId, movieCriticTarget } from "../src/data/ates.ts";
@@ -23,6 +24,7 @@ import { characterCommandReference } from "../src/data/characterCommands.ts";
 import { ffmasterDisc4BlackCatListedItemIds, synthesisRecipes } from "../src/data/synthesis.ts";
 import { walkthroughChapters } from "../src/data/walkthrough.ts";
 import { enemyCatalogCoverage, enemyEncounters, enemyRecords } from "../src/data/enemies.ts";
+import { enemyLootItemNames } from "../src/data/enemyLootNames.ts";
 import { ragtimeMouseFinalRewardObjectiveId, ragtimeMouseQuestions, ragtimeQuestionSourceIds } from "../src/data/ragtimeMouse.ts";
 import { aCleanBillStatusChecklist } from "../src/data/statusAchievementChecklist.ts";
 import { tetraMasterCards, tetraMasterCardObjectives, tetraMasterCardSourceIds } from "../src/data/tetraMasterCards.ts";
@@ -92,6 +94,26 @@ checkUnique("Tetra Master card progress ID", tetraMasterCards.map((card) => card
 checkUnique("Tetra Master card name", tetraMasterCards.map((card) => card.name));
 
 const sourceIds = new Set(sources.map((source) => source.id));
+const sourceLinkById = new Map(sourceLinks.map((source) => [source.id, source] as const));
+if (sourceLinks.length !== sources.length || sources.some((source) => {
+  const link = sourceLinkById.get(source.id);
+  return !link || link.title !== source.title || link.url !== source.url;
+})) {
+  errors.push("Compact citation links must mirror every source ID, title, and URL in the full source register.");
+}
+const gameItemById = new Map(gameItems.map((item) => [item.id, item] as const));
+const enemyLootItemIds = new Set(enemyRecords.flatMap((enemy) => [
+  ...enemy.steals.map((slot) => slot.itemId),
+  ...enemy.drops.map((slot) => slot.itemId),
+].filter((itemId): itemId is string => Boolean(itemId))));
+for (const itemId of enemyLootItemIds) {
+  if (!gameItemById.has(itemId) || enemyLootItemNames[itemId] !== gameItemById.get(itemId)?.name) {
+    errors.push(`Bestiary item-name lookup is missing or stale for ${itemId}.`);
+  }
+}
+for (const [itemId, itemName] of Object.entries(enemyLootItemNames)) {
+  if (gameItemById.get(itemId)?.name !== itemName) errors.push(`Bestiary item-name lookup does not match the item catalog for ${itemId}.`);
+}
 const unlinkedNamedEnemyLootSlots = enemyRecords.flatMap((enemy) => [
   ...enemy.steals.map((slot) => ({ enemyId: enemy.id, method: "steal", slot })),
   ...enemy.drops.map((slot) => ({ enemyId: enemy.id, method: "drop", slot })),
