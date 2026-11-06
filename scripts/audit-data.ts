@@ -4735,9 +4735,46 @@ if (!excaliburAteCompatibility
   || !/does not identify which paths/i.test(excaliburAteCompatibility.detail)
   || !/cannot be viewed in one playthrough/i.test(excaliburAteCompatibility.detail)
   || !excaliburAteCompatibility.sourceIds.includes("gamefaqs-perfect-game-41181")
-  || !sources.some((source) => source.id === "gamefaqs-perfect-game-41181")
-  || !excaliburAteCompatibility.sourceUrl.includes("gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/41181")) {
+  || !excaliburAteCompatibility.sourceLinks.some((link) => link.sourceId === "gamefaqs-perfect-game-41181")) {
   errors.push("Excalibur II ATE compatibility must retain the source's unknown path mapping, mutually exclusive scenes, and source link.");
+}
+for (const note of excalibur2CollectionCompatibility) {
+  const linkedSourceIds = new Set(note.sourceLinks.map((link) => link.sourceId));
+  if (note.sourceIds.some((sourceId) => !sources.some((source) => source.id === sourceId) || !linkedSourceIds.has(sourceId))) {
+    errors.push(`Excalibur II compatibility note ${note.id} has missing source provenance or a missing displayed link.`);
+  }
+  for (const link of note.sourceLinks) {
+    const registeredSource = sources.find((source) => source.id === link.sourceId);
+    const registeredLink = sourceLinks.find((source) => source.id === link.sourceId);
+    if (!registeredSource || !registeredLink || link.url !== registeredSource.url || link.url !== registeredLink.url) {
+      errors.push(`Excalibur II compatibility note ${note.id} has a source link that disagrees with the research registry.`);
+    }
+  }
+}
+const combinedExcaliburBudget = excalibur2StatPathBudgets.find((budget) => budget.id === "combined");
+const combinedJumpRopeCompatibility = excalibur2CollectionCompatibility.find((note) => note.id === "combined-jump-rope");
+if (!combinedExcaliburBudget
+  || combinedExcaliburBudget.bufferSeconds - 8 * 60 !== -52
+  || !combinedJumpRopeCompatibility
+  || !/0:52/i.test(combinedJumpRopeCompatibility.detail)
+  || !/51 jumps/i.test(combinedJumpRopeCompatibility.detail)
+  || !combinedJumpRopeCompatibility.sourceIds.includes("gamefaqs-jump-rope-71891")) {
+  errors.push("Combined Excalibur II Jump Rope compatibility must preserve the 8:00 versus 7:08 budget comparison and later-reward route.");
+}
+const combinedPromistRingCompatibility = excalibur2CollectionCompatibility.find((note) => note.id === "combined-tenth-promist-ring");
+const promistRingTenTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-4.final-preparations.promist-ring-end-inventory-10");
+if (!combinedExcaliburBudget
+  || combinedExcaliburBudget.bufferSeconds - 21 * 60 !== -(13 * 60 + 52)
+  || !combinedPromistRingCompatibility
+  || !/13:52/i.test(combinedPromistRingCompatibility.detail)
+  || !/\+2:00/.test(combinedPromistRingCompatibility.detail)
+  || !/Version X FAQ notice explicitly says/i.test(combinedPromistRingCompatibility.detail)
+  || !/not a proof of impossibility/i.test(combinedPromistRingCompatibility.detail)
+  || !/ATE compatibility/i.test(combinedPromistRingCompatibility.detail)
+  || !combinedPromistRingCompatibility.sourceIds.includes("gamefaqs-perfect-game-41181")
+  || !promistRingTenTarget?.sourceIds.includes("gamefaqs-perfect-game-41181")
+  || !/remain(s)? unmodeled/.test(promistRingTenTarget.interpretation)) {
+  errors.push("Combined and 10th Promist Ring compatibility must preserve the generic budget arithmetic, the source's explicit feasibility claim, and the unresolved specialized schedule.");
 }
 
 for (const missable of missables) {

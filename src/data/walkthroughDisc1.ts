@@ -15,7 +15,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
 {
     areaId: "disc-1.alexandria",
     overview: "Open aboard the Prima Vista as Zidane, then switch to Vivi in Alexandria. Sweep the town, clear its optional events, follow the performance into the castle, and escape aboard the airship. The chapter ends at the Evil Forest crash site.",
-    timedRouteNote: "The original PlayStation NTSC Perfect Game source targets 00:08:25 at the Alexandria Steeple and 00:17:32 at the castle Guardhouse, with 100/100 applause for Moonstone #1. It separately budgets the Jump Rope route as +1:30 for 50 jumps or +8:00 for 1,000; the 1,000-jump branch projects 11:21:07 at Excalibur II if no other detours are added. The source skips Ruby's optional three-minute secret scene and defers recoverable pickups. These are source targets, not tested splits, and do not transfer to PAL or modern releases without timer checks.",
+    timedRouteNote: "The original PlayStation NTSC Perfect Game source targets 00:08:25 at the Alexandria Steeple and 00:17:32 at the castle Guardhouse, with 100/100 applause for Moonstone #1. It separately budgets the Jump Rope route as +1:30 for 50 jumps or +8:00 for 1,000; the 1,000-jump branch projects 11:21:07 at Excalibur II if no other detours are added. Combined has only 7:08 source-reported buffer after its other detours, so adding the early 1,000-jump branch would exceed that published margin by 0:52 if the other targets are unchanged. For Combined, take 51 jumps for Kupo's letter and return for the 1,000-jump key item after Excalibur II; a clean first-attempt 1,000 record does not fit the published Combined margin without recovering at least 52 seconds elsewhere. The source skips Ruby's optional three-minute secret scene and defers recoverable pickups. These are source targets, not tested splits, and do not transfer to PAL or modern releases without timer checks.",
     sections: [
       {
         id: "tantalus-opening",
@@ -104,13 +104,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "alexandria-side-activities",
         title: "Optional town activities",
         summary: "These are not required to reach the castle. Do them now if they are part of this profile's completion goals.",
-        sourceIds: ["gamefaqs-alexandria-71891", "gamefaqs-story-minigames-71891", "gamefaqs-achievements-71891", "jegged-alexandria", "vgkami-alexandria", "steam-achievements", "playstationtrophies-FFIX-list", "xboxachievements-FFIX-list", "ios-game-center-achievements", "android-google-play-achievements"],
+        sourceIds: ["gamefaqs-alexandria-71891", "gamefaqs-story-minigames-71891", "gamefaqs-achievements-71891", "gamefaqs-perfect-game-41181", "gamefaqs-jump-rope-71891", "game8-jump-rope", "jegged-alexandria", "vgkami-alexandria", "steam-achievements", "playstationtrophies-FFIX-list", "xboxachievements-final-fantasy-ix", "xboxachievements-FFIX-list", "ios-game-center-achievements", "android-google-play-achievements"],
         steps: [
           {
             id: "jump-rope",
             kind: "optional",
             text: "The three girls beside the Ticket Booth start Jump Rope. Its rewards are 10 Gil at 20 jumps, Cactuar Card at 50, Genji Card at 100, Alexandria Card at 200, Tiger Racket Card at 300, and the King of Jump Rope key item at 1,000 consecutive jumps.",
-            detail: "The five supported achievement catalogs map this route to Skip to My Lou (100 jumps without tripping) and Hail to the King (1,000 jumps without tripping plus the King of Jump Rope key item). The same 1,000-jump run covers both criteria. The minigame returns later in Alexandria, so the key-item goal is not limited to this first visit. Achievement unlock behavior and later access have not been checked on every release.",
+            detail: "The five supported achievement catalogs map this route to Skip to My Lou (100 jumps without tripping) and Hail to the King (1,000 jumps without tripping plus the King of Jump Rope key item). The same 1,000-jump run covers both criteria. The minigame returns on Disc III or later, so the key-item goal is not limited to this first visit. If following the original PlayStation Excalibur II Combined route, the source's eight-minute 1,000-jump detour exceeds its 7:08 remaining buffer by 0:52; reach 51 jumps for Kupo's letter now, then return for the 1,000-jump reward after Excalibur II. This timing comparison uses published route budgets and is not a measured run; a clean first-attempt 1,000-jump record conflicts with the published Combined margin unless at least 52 seconds are saved elsewhere. Achievement unlock behavior and later access have not been checked on every release.",
             objectiveIds: ["disc-1.alexandria.jump-rope-king"],
           },
           {

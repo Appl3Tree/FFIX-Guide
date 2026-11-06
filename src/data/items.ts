@@ -21391,8 +21391,8 @@ const itemInventoryTargetDrafts: ItemInventoryTargetDraft[] = [
     itemId: "game-item.promist-ring",
     chapterId: "disc-4.final-preparations",
     targetQuantity: 10,
-    interpretation: "GameFAQs Items lists end-inventory #10 for Promist Ring. This optional source-specific target counts copies to own at game end, including equipped copies; it is not a universal completion requirement.",
-    sourceIds: ["gamefaqs-items-71891"],
+    interpretation: "GameFAQs Items lists end-inventory #10 for Promist Ring. This optional source-specific target counts copies to own at game end, including equipped copies; it is not a universal completion requirement. The PS1 Excalibur II FAQ's separate 10th-ring auction circuit adds 21:00 and costs 210,000 Gil. Although a raw comparison with Combined's 7:08 buffer yields a 13:52 overrun, the FAQ's Version X notice says a Combined + 10th-ring + Nero route is possible; its separate timing and ATE compatibility remain unmodeled.",
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-perfect-game-41181"],
   },
   {
     id: "item-target.disc-4.final-preparations.thief-gloves-end-inventory-3",

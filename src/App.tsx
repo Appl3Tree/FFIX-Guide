@@ -1108,11 +1108,11 @@ function ExcaliburTimer({ profile, onRecordCheckpoint }: {
         <p className="checkpoint-source-note">Source-reported for the original PlayStation NTSC route, not independently timed. PAL and modern-release timing remain unverified.</p>
       </section>
       <details className="checkpoint-timer-evidence">
-        <summary>ATE and full-collection compatibility</summary>
+        <summary>ATE and full-collection route compatibility</summary>
         {excalibur2CollectionCompatibility.map((note) => <div className="checkpoint-collection-note" key={note.id}>
           <strong>{note.label}</strong>
           <p>{note.detail}</p>
-          <a href={note.sourceUrl} target="_blank" rel="noreferrer">{note.sourceLabel} <ExternalLink size={11} aria-hidden="true" /></a>
+          <div className="checkpoint-collection-sources">{note.sourceLinks.map((source) => <a href={source.url} target="_blank" rel="noreferrer" key={source.sourceId}>{source.label} <ExternalLink size={11} aria-hidden="true" /></a>)}</div>
         </div>)}
       </details>
       <div className="checkpoint-controls">

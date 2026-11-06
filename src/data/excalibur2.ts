@@ -27,18 +27,49 @@ export type ExcaliburCollectionCompatibility = {
   label: string;
   detail: string;
   sourceIds: string[];
-  sourceUrl: string;
-  sourceLabel: string;
+  sourceLinks: { sourceId: string; url: string; label: string }[];
 };
 
 export const excalibur2CollectionCompatibility: ExcaliburCollectionCompatibility[] = [
   {
     id: "ate-coverage",
     label: "ATE coverage during the challenge",
-    detail: "The PS1 Perfect Game FAQ says powerplaying can fit all ATEs on some stat paths, but not every path; it does not identify which paths. It says the 10th Promist Ring may need to be skipped and that some ATE branches lock out other scenes, so every ATE cannot be viewed in one playthrough. Treat Excalibur II plus the selected ATE/collection goals as unverified for each path until their detours are reconciled; the guide's 79-of-80 Movie Critic target remains a separate branch-aware checklist.",
+    detail: "The PS1 Perfect Game FAQ says powerplaying can fit all ATEs on some stat paths, but not every path; it does not identify which paths. It says the 10th Promist Ring may need to be skipped and that some ATE branches lock out other scenes, so every ATE cannot be viewed in one playthrough. Its Version X notice also says a specialized route combining the 10th Ring, Nero Family quest, and Combined stats is possible, but does not identify that variant's ATE compatibility. Treat Excalibur II plus the selected ATE/collection goals as unverified for each path until their detours are reconciled; the guide's 79-of-80 Movie Critic target remains a separate branch-aware checklist.",
     sourceIds: ["gamefaqs-perfect-game-41181"],
-    sourceUrl: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/41181",
-    sourceLabel: "GameFAQs PS1 Excalibur II Perfect Game guide",
+    sourceLinks: [{
+      sourceId: "gamefaqs-perfect-game-41181",
+      url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/41181",
+      label: "GameFAQs PS1 Excalibur II Perfect Game guide",
+    }],
+  },
+  {
+    id: "combined-jump-rope",
+    label: "Combined timer budget and Jump Rope",
+    detail: "The Combined route reports 7:08 of buffer, while the same FAQ budgets eight minutes for the 1,000-jump Disc I branch: adding it before Excalibur II would put that published margin 0:52 over the cutoff if the other targets are unchanged. The FAQ also budgets 1:30 for the 50-jump letter threshold and lists the King of Jump Rope as an endgame task; GameFAQs' Jump Rope page says the minigame returns on Disc III or later. For a Combined run that wants Kupo's letter, target 51 jumps on Disc I to satisfy the guide's disputed threshold sources, then pursue 1,000 jumps after Excalibur II. This preserves the letter and key item route but not a clean first-attempt 1,000-jump record; the source's alternative ranking plan uses three 1,000-jump results. The 0:52 comparison is arithmetic from published targets, not a live timing result or proof that no time can be recovered elsewhere.",
+    sourceIds: ["gamefaqs-perfect-game-41181", "gamefaqs-jump-rope-71891"],
+    sourceLinks: [
+      {
+        sourceId: "gamefaqs-perfect-game-41181",
+        url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/41181",
+        label: "GameFAQs PS1 Excalibur II Perfect Game guide",
+      },
+      {
+        sourceId: "gamefaqs-jump-rope-71891",
+        url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/jump-rope-mini-game",
+        label: "GameFAQs Jump Rope Mini-Game page",
+      },
+    ],
+  },
+  {
+    id: "combined-tenth-promist-ring",
+    label: "Combined route and the 10th Promist Ring",
+    detail: "The optional auction circuit for Promist Ring #10 is marked +21:00 and -210,000 Gil. Adding 21:00 to Combined's reported 7:08 buffer yields -13:52 under the generic route budget, so the route needs substantial time savings beyond those published targets. This is not a proof of impossibility: the same Version X FAQ notice explicitly says a Combined route with the 10th Ring and Nero Family quest is possible, but the guide does not publish a separate checkpoint schedule for that specialized variant. Its Path C/Combined auction box also labels a second Chocobo game +2:00; keep that local addition visible without assuming whether it is already represented in the aggregate budget. The ATE section says the 10th Ring may need to be skipped for full ATE coverage but does not name the affected paths. Keep Combined+Ring and full-ATE compatibility unresolved rather than treating the generic arithmetic as a definitive exclusion.",
+    sourceIds: ["gamefaqs-perfect-game-41181"],
+    sourceLinks: [{
+      sourceId: "gamefaqs-perfect-game-41181",
+      url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/41181",
+      label: "GameFAQs PS1 Excalibur II Perfect Game guide",
+    }],
   },
 ];
 
