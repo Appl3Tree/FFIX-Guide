@@ -1868,8 +1868,8 @@ export const sources = [
     title: "Lindblum — shops and area encounter tables",
     publisher: "Final Fantasy Wiki",
     url: "https://finalfantasy.fandom.com/wiki/Lindblum_(Final_Fantasy_IX)",
-    accessed: "2026-10-28",
-    notes: "Area encounter tables distinguish Lindblum Plateau mountain and forest terrain, list formations and frequencies by disc, and separate Festival city battles from world-map encounters. Exact rates are not used by the current pool model. Its shop section lists Linen Cuirass in the initial Dragoos' Armory but omits it from the Disc II Dragoos' Weapon Shop list; this differs from GameFAQs Shops' post-Cleyra Disc II list and does not prove later in-game stock is absent.",
+    accessed: "2026-11-05",
+    notes: "Area encounter tables distinguish Lindblum Plateau mountain and forest terrain, list formations and frequencies by disc, and separate Festival city battles from world-map encounters. Exact rates are not used by the current pool model. Its shop section lists Linen Cuirass in the initial Dragoos' Armory but omits it from the Disc II Dragoos' Weapon Shop list; this differs from GameFAQs Shops' post-Cleyra Disc II list and does not prove later in-game stock is absent. The Disc II weapon table labels a 3,780-Gil row Iron Sword, while GameFAQs Shops and Xiamut identify the 3,780-Gil Disc II weapon as Ice Brand; the same Wiki page lists Iron Sword for 660 Gil in the initial Armory. Preserve this as a conflicting published item label, not a confirmed second Iron Sword route or a normalized Ice Brand identity.",
   },
   {
     id: "cavesofnarshe-hunt-enemies",

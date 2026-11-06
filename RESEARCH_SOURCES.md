@@ -1,5 +1,10 @@
 # Research sources and method
 
+## Disc II Lindblum Iron Sword / Ice Brand label conflict (2026-11-05)
+
+- [Final Fantasy Wiki's Lindblum shop tables](https://finalfantasy.fandom.com/wiki/Lindblum_(Final_Fantasy_IX)) label a 3,780-Gil row as Iron Sword in Dragoos' Disc II stock, while its separate initial Dragoos' Armory table lists Iron Sword for 660 Gil. The [GameFAQs Shops table](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops) and Xiamut's [older PlayStation shop FAQ](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/38565) identify the 3,780-Gil Disc II weapon as Ice Brand.
+- The guide preserves the Wiki row as a separate `window-unverified` Iron Sword candidate, linked to the Disc II Lindblum stock check. It does not treat the 3,780-Gil identity or live menu as confirmed, and it does not rewrite the source label as Ice Brand. Check the displayed item name and price in the release being played. No gameplay or release-specific verification was performed.
+
 ## Rapla weapon acquisition and cutoff crosswalk (2026-11-05)
 
 - Rapla's directly accessible [Japanese weapon table](https://rapla.cloudfree.jp/data/ff_09/item/wep.html) defines its disc numbers as original PlayStation story periods and distinguishes Esto Gaza's before/after-Desert-Palace stock. Its acquisition table and cutoff appendix list 19 items now cross-linked to the guide's item and route records: Zorlin Shape, Diamond Sword, Flame Saber, Rune Blade, Javelin, Trident, Heavy Lance, Obelisk, Mythril Claws, Scissor Fangs, Tiger Fangs, Air Racket, Magic Racket, Asura's Rod, Fairy Flute, Hamelin, Cypress Pile, Octagon Rod, and Silver Fork.

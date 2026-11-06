@@ -429,6 +429,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
   "game-item.iron-sword": [
     "disc-1.evil-forest",
     "disc-1.village-of-dali",
+    "disc-2.return-to-lindblum",
     "disc-3.ipsens-castle"
   ],
   "game-item.jade-armlet": [

@@ -4822,7 +4822,7 @@ export const gameItems: GameItem[] = ([
   { id: "game-item.barbut", name: "Barbut", category: "equipment", sourceIds: atlaDisc2ShopSources, verification: "partial" },
   { id: "game-item.barette", name: "Barette", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-abilities-71891", "gamefaqs-ipsens-castle-71891", "gamefaqs-chocobo-hot-cold-71891", "jegged-ipsens-castle", "jegged-add-ons", "rpgclassics-addons", "rpgclassics-synthesis", "ffexodus-synthesis", "gorillawiki-treno-shops"], verification: "partial" },
   { id: "game-item.bronze-vest", name: "Bronze Vest", category: "equipment", sourceIds: [...new Set([...atlaDisc2ShopSources, ...lindblumFirstVisitPickupSources, ...grottoHiddenEquipmentSources, "gamefaqs-shops-71891", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565"])], verification: "partial" },
-  { id: "game-item.iron-sword", name: "Iron Sword", category: "equipment", sourceIds: ["gamefaqs-equipment-33383", "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops"], verification: "partial" },
+  { id: "game-item.iron-sword", name: "Iron Sword", category: "equipment", sourceIds: ["gamefaqs-equipment-33383", "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "ffwiki-lindblum"], verification: "partial" },
   { id: "game-item.n-kai-armlet", name: "N-Kai Armlet", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-shops", "gamefaqs-desert-palace-71891", "jegged-returning-desert-palace", "gamefaqs-chocobo-hot-cold-71891", "jegged-chocographs", "jegged-arm-gear", "icksmehl-armlets", "icksmehl-shops-disc-3", "icksmehl-shops-disc-4", "drslice-daguerreo-armory"], verification: "partial" },
   { id: "game-item.jade-armlet", name: "Jade Armlet", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "gamefaqs-return-to-gaia-71891", "rpgclassics-shops", "gamefaqs-chocobo-hot-cold-71891", "jegged-chocographs", "jegged-arm-gear", "gamerguides-chocograph-locations", "drslice-daguerreo-armory"], verification: "partial" },
   { id: "game-item.diamond-helm", name: "Diamond Helm", category: "equipment", sourceIds: ["gamefaqs-equipment-33383", "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "drslice-daguerreo-armory"], verification: "partial" },
@@ -5930,6 +5930,20 @@ const zornThornShopRecoveryPath = (route: {
 };
 
 const zornThornShopRecoveryPaths: ItemAcquisitionPath[] = [
+  {
+    id: "item-path.disc-2.return-to-lindblum.iron-sword-possible-wiki-listing",
+    itemId: "game-item.iron-sword",
+    chapterId: "disc-2.return-to-lindblum",
+    method: "shop",
+    quantity: 1,
+    availability: "window-unverified",
+    shopId: "lindblum.weapon-shop.disc-2",
+    shopName: "Dragoos' Weapon Shop (Disc II; source label conflict)",
+    cost: { currency: "gil", amount: 3780 },
+    conditions: "Final Fantasy Wiki's Disc II Lindblum table labels a 3,780-Gil row Iron Sword; its separate initial Dragoos' Armory table lists Iron Sword for 660 Gil. GameFAQs Shops and Xiamut identify the 3,780-Gil Disc II row as Ice Brand. Preserve this as a source-labeled candidate only: do not treat the price or identity as confirmed, and check the displayed item name and price before relying on this route. Direct menu and release behavior remain unverified.",
+    walkthroughObjectiveIds: ["disc-2.return-to-lindblum.optional-shop-stock"],
+    sourceIds: ["ffwiki-lindblum", "gamefaqs-shops-71891", "gamefaqs-synthesis-xiamut-38565"],
+  },
   zornThornShopRecoveryPath({ id: "item-path.disc-2.return-to-lindblum.dragon-gate-potion-shop", itemSlug: "potion", itemName: "Potion", chapterId: "disc-2.return-to-lindblum", shopId: "lindblum.dragons-gate-merchant", shopName: "Dragon's Gate Merchant (Disc II)", price: 50, availability: "window-unverified", locationSourceIds: ["gamefaqs-return-to-lindblum-71891"], details: "GameFAQs lists this common supply in its Disc II Dragon's Gate table; exact later stock and release behavior are not established.", walkthroughObjectiveIds: ["disc-2.return-to-lindblum.optional-shop-stock"] }),
   zornThornShopRecoveryPath({ id: "item-path.disc-2.return-to-lindblum.dragon-gate-phoenix-down-shop", itemSlug: "phoenix-down", itemName: "Phoenix Down", chapterId: "disc-2.return-to-lindblum", shopId: "lindblum.dragons-gate-merchant", shopName: "Dragon's Gate Merchant (Disc II)", price: 150, availability: "window-unverified", locationSourceIds: ["gamefaqs-return-to-lindblum-71891"], details: "GameFAQs lists this common supply in its Disc II Dragon's Gate table; exact later stock and release behavior are not established.", walkthroughObjectiveIds: ["disc-2.return-to-lindblum.optional-shop-stock"] }),
   zornThornShopRecoveryPath({ id: "item-path.disc-2.return-to-lindblum.dragon-gate-echo-screen-shop", itemSlug: "echo-screen", itemName: "Echo Screen", chapterId: "disc-2.return-to-lindblum", shopId: "lindblum.dragons-gate-merchant", shopName: "Dragon's Gate Merchant (Disc II)", price: 50, availability: "window-unverified", locationSourceIds: ["gamefaqs-return-to-lindblum-71891"], details: "GameFAQs lists this common supply in its Disc II Dragon's Gate table; exact later stock and release behavior are not established.", walkthroughObjectiveIds: ["disc-2.return-to-lindblum.optional-shop-stock"] }),
