@@ -1,5 +1,9 @@
 # Research sources and method
 
+## Glass Armlet Syumimania seller-window cross-check (2026-11-06)
+
+[Syumimania’s PlayStation armor list](https://www.syumimania.com/ff9-ps/bougu-list/) gives Glass Armlet a 250-Gil price, dates Lindblum to Discs I–II and Burmecia to Discs I–IV, and has no Treno seller entry. This item-specific table adds counterevidence to the positive Disc III Lindblum listing; its Treno omission is scoped table evidence, not proof of absent stock. Linked it to the item, relevant early shop routes, both disputed Disc III paths and stock checks, and their walkthrough steps. Both Disc III candidates remain `window-unverified`; no live menu or modern-release behavior was verified.
+
 ## Alice's Lindblum Disc II supply window (2026-11-06)
 
 - [GameFAQs Shops](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops) has a Disc II table naming Alice's Item Shop and listing Potion, Phoenix Down, Echo Screen, Soft, Antidote, Eye Drops, Annoyntment, and Tent. Its [Return to Lindblum walkthrough](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/return-to-lindblum) says the city shops have updated wares after Cleyra, directs players to Alice's before leaving Middle Lindblum, and describes Dragon's Gate as the remaining shop after departure until Disc III.
