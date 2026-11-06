@@ -659,7 +659,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
 {
     areaId: "disc-3.on-the-high-seas",
     overview: "Use the Blue Narciss to revisit shops, reach remote marshes and islands, and continue several sidequests. The main story can wait while you collect Quina's available Blue Magic, visit Esto Gaza, sweep the Alexandria ruins, and advance Chocobo Hot & Cold. The chapter closes when you leave the optional route to resume the search for Black Mage Village.",
-    timedRouteNote: "The EII route uses the Blue Narciss to reach Chocobo's Lagoon, dig its scheduled Chocographs, claim the Dawn Lagoon treasure, and obtain Mountain transformation before returning to Treno at 07:47:47. A second consecutive Hot & Cold game adds about +00:30; the broad open-world route, Blue Magic, and Frog Catching detours are outside its target. Esto Gaza has the final documented Mythril Sword stock. If pursuing Give Me My Money in The Aftermath, collect the three Tantalus Gil chests only after the ATE played aboard the ship.",
+    timedRouteNote: "The EII baseline uses the Blue Narciss to reach Chocobo's Lagoon, dig its scheduled Chocographs, claim the Dawn Lagoon treasure, and obtain Mountain transformation before returning to Treno at 07:47:47. Path C/Combined also collect Green Plains, two Chocograph Pieces, and as many Dead Peppers as possible; the FAQ budgets +2:00 for the second game in that collection detour. If the second Piece was missed on Disc I, the Lagoon recovery can add about +00:30 for a second consecutive game. After Green Plains grants Ocean ability, the route swims directly to Black Mage Village instead of returning to the Blue Narciss (+1:15). The FAQ's larger stat-path budgets already include these detours; per-checkpoint comparisons remain baseline-only. Esto Gaza has the final documented Mythril Sword stock. If pursuing Give Me My Money in The Aftermath, collect the three Tantalus Gil chests only after the ATE played aboard the ship.",
     sections: [
       {
         id: "high-seas-party",
@@ -827,7 +827,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "high-seas-chocobo-lagoon",
         title: "Chocobo's Forest and Lagoon — unlock Reef and Mountain progress",
         summary: "Choco needs the Reef ability to cross shallow water and reach the Lagoon. The Lagoon treasure that grants Mountain is the next ability gate.",
-        sourceIds: ["gamefaqs-on-the-high-seas-71891", "jegged-blue-narciss", "gamefaqs-chocobo-hot-cold-71891", "jegged-chocographs"],
+        sourceIds: ["gamefaqs-on-the-high-seas-71891", "jegged-blue-narciss", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-perfect-game-41181", "jegged-chocographs"],
         steps: [
           {
             id: "high-seas-reef-ability-check",
@@ -840,14 +840,14 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "high-seas-reef-chocographs",
             kind: "optional",
             text: "With Reef ability, dig the newly available Chocographs in the Forest (#8 Faraway Lagoon, #10 Bird's-Eye Lagoon, and #11 Small Beach) and Lagoon (#7 Forgotten Lagoon, #9 Abandoned Lagoon, and #12 Dawn Lagoon), then visit each treasure location you can reach. Open #12's treasure to earn Mountain ability.",
-            detail: "Use Mene's availability messages to check each digging area. Chocograph numbers identify maps, while the ability required to dig a map can differ from the ability needed to reach its treasure.",
+            detail: "Use Mene's availability messages to check each digging area. Chocograph numbers identify maps, while the ability required to dig a map can differ from the ability needed to reach its treasure. If the second Piece for Excalibur II Path C/Combined is still missing, the PS1 FAQ says to try for it during these Lagoon games: Piece plus a desired map is rare in a 30-second game, with the best chance in the first game when two desired maps qualify. If needed, two consecutive games add about 0:30. This is an optional challenge-route recovery, not completion of the six-Piece checklist.",
             objectiveIds: ["disc-3.on-the-high-seas.chocographs"],
           },
           {
             id: "high-seas-mountain-chocographs",
             kind: "optional",
             text: "After gaining Mountain ability, return to the Forest for Chocographs #3, #13, and #14. Chocograph #3, Uncultivated Land, includes a Jade Armlet; Chocograph #14, Green Plains, grants Ocean ability. Complete the reachable treasures and leave any unavailable site for a later story window.",
-            detail: "GameFAQs lists no Chocobo ability requirement for the Uncultivated Land treasure, while Jegged and Gamer Guides describe reaching it after the Blue Narciss or with Mountain ability. This route checks it on the Mountain revisit. Some Chocograph pieces can be dug up before their treasure sites become reachable, so do not count a dug map as a recovered treasure; #15, #16, and #22 still have later availability constraints in the cited route.",
+            detail: "GameFAQs lists no Chocobo ability requirement for the Uncultivated Land treasure, while Jegged and Gamer Guides describe reaching it after the Blue Narciss or with Mountain ability. This route checks it on the Mountain revisit. For Excalibur II Path C/Combined, #14 Green Plains is required for Ocean ability; after opening its treasure, the PS1 route skips the return to the Blue Narciss and swims straight to Black Mage Village (+1:15). Some Chocograph pieces can be dug up before their treasure sites become reachable, so do not count a dug map as a recovered treasure; #15, #16, and #22 still have later availability constraints in the cited route.",
             objectiveIds: ["disc-3.on-the-high-seas.chocographs", "disc-3.on-the-high-seas.ocean-ability"],
           },
           {
@@ -1834,7 +1834,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "aerial-chocobo-sky",
         title: "Chocobo Hot & Cold — unlock the Sky ability",
         summary: "Finish the six fragments for Chocograph #20, then fly Choco from forest to forest to reach the remaining destinations.",
-        sourceIds: ["gamefaqs-aerial-exploration-71891", "jegged-lindblum-hilda-garde", "gamefaqs-chocobo-hot-cold-71891", "jegged-chocographs"],
+        sourceIds: ["gamefaqs-aerial-exploration-71891", "jegged-lindblum-hilda-garde", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-perfect-game-41181", "jegged-chocographs"],
         steps: [
           {
             id: "aerial-sky-fragments",
@@ -1861,7 +1861,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "aerial-chocobo-air-garden",
             kind: "optional",
             text: "Read the Chocograph Pieces for Air Garden clues, then search the candidate regions for the large moving shadow. Fly over it and use a Dead Pepper to enter. Dig the Garden's Chocographs #21, #23, and #24, then find the corresponding world-map treasures, including #22: Outer Island 2. Before marking the global Chocograph objective complete, confirm the earlier treasures are collected too.",
-            detail: "Treasure directions: #20 is off the northeastern Mist Continent coast near the small islands; #21 is on Korua Island off the northeastern Outer Continent; #22 is on a small island along the northern Outer Continent shore; #23 is on Vile Island; #24 is on the northern Forgotten Continent island near Qu's Marsh. Rewards for #21–24 are Genji Armor/Ragnarok, Pumice Piece/Circlet, Holy Miter, and Ribbon/Rebirth Ring respectively. Sources disagree whether the Air Garden has five or six candidate locations. The moving shadow is the reliable sign, and the three Garden Chocographs are dug up on land rather than the clouds.",
+            detail: "Treasure directions: #20 is off the northeastern Mist Continent coast near the small islands; #21 is on Korua Island off the northeastern Outer Continent; #22 is on a small island along the northern Outer Continent shore; #23 is on Vile Island; #24 is on the northern Forgotten Continent island near Qu's Marsh. Rewards for #21–24 are Genji Armor/Ragnarok, Pumice Piece/Circlet, Holy Miter, and Ribbon/Rebirth Ring respectively. Sources disagree whether the Air Garden has five or six candidate locations. The moving shadow is the reliable sign, and the three Garden Chocographs are dug up on land rather than the clouds. For Excalibur II Path C/Combined, the PS1 FAQ calls for two Disc III Pieces and as many Dead Peppers as possible; it specifies three Dead Peppers for Pandemonium and also requires a pepper to enter the Air Garden. Chocobo's Paradise has a later 99-Pepper refill, but only after its own Dead Pepper entrance, so it does not remove the earlier entry requirement.",
             objectiveIds: [
               "disc-3.aerial-exploration.air-garden-treasures",
               "disc-3.aerial-exploration.all-chocograph-treasures",

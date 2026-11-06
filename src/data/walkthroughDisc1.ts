@@ -1209,7 +1209,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "explore-chocobos-forest",
         title: "Chocobo's Forest — catch Choco and dig the first treasures",
         summary: "Visit the forest across the Lindblum basin, then return while riding Choco to unlock Hot & Cold.",
-        sourceIds: ["gamefaqs-exploring-lindblum-71891", "gamefaqs-chocobo-hot-cold-71891", "arrpeegeez-qus-marsh-chocobo-forest", "jegged-chocographs"],
+        sourceIds: ["gamefaqs-exploring-lindblum-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-perfect-game-41181", "arrpeegeez-qus-marsh-chocobo-forest", "jegged-chocographs"],
         steps: [
           {
             id: "explore-catch-choco",
@@ -1222,7 +1222,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "explore-first-two-chocographs",
             kind: "pickup",
             text: "Dig at the Forest until Mene gives you Chocograph #1, Streamside, then ride to the King Ed Plains shore where the river meets the ocean, on the opposite side of the stream from the Forest. Return to dig #2, Between Mountains, and search the Eunorus Plains northwest of Lindblum. The treasures contain, respectively, 2 Elixirs, 3 Hi-Potions, 4 Ethers, and 2 Germinas Boots; then 5 Potions, 5 Hi-Potions, 2 Tents, and 2 Cotton Robes.",
-            detail: "Streamside is the guaranteed first Chocograph. Other cards may appear at the Forest, but some treasure sites require Choco's later abilities or access to other continents. Keep collecting those as the Chocobo sidequest opens; this objective covers the two treasures the route sources identify as available now.",
+            detail: "Streamside is the guaranteed first Chocograph. Other cards may appear at the Forest, but some treasure sites require Choco's later abilities or access to other continents. Keep collecting those as the Chocobo sidequest opens; this objective covers the two treasures the route sources identify as available now. PlayStation Excalibur II Paths C and Combined have a separate early Piece route: the forced Streamside game cannot yield a Chocograph Piece. The FAQ recommends trying during the second game while both Healing Shore and Small Beach are still needed; its resets can change the ordinary map order, so keep this challenge-only card schedule separate from the full collection checklist. A single Piece does not complete the six-Piece objective.",
             objectiveIds: [
               "disc-1.exploring-lindblum-kingdom.first-chocographs",
               chocographMapObjectiveId(1),
@@ -1392,7 +1392,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "journey-daines-horse-basin-detours",
         title: "Daines-horse Basin — optional Burmecian Arch, Chocograph, and Blue Magic",
         summary: "Before entering Burmecia, take the eastern arch pickups, Choco's newly reachable Reef treasure, and Quina's Night skill if you have Quina in the party.",
-        sourceIds: ["gamefaqs-journey-to-burmecia-71891", "jegged-gizamaluke", "gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "elitegrindlab-burmecia", "cavesofnarshe-enemies", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-abilities-71891", "steam-missable-content-guide-2988011418"],
+        sourceIds: ["gamefaqs-journey-to-burmecia-71891", "jegged-gizamaluke", "gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "elitegrindlab-burmecia", "cavesofnarshe-enemies", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-perfect-game-41181", "gamefaqs-abilities-71891", "steam-missable-content-guide-2988011418"],
         steps: [
           {
             id: "journey-burmecian-arch-pickups",
@@ -1404,8 +1404,15 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "journey-healing-shore-chocograph",
             kind: "optional",
             text: "If Choco is available, first return to Chocobo's Forest and play Hot & Cold until Mene gives you Chocograph #4, Healing Shore, unless it is already in your Key Items. Then ride back to Daines-horse Basin, pass through the small crevasse west of the desert and the large whirlwind, and use Gysahl Greens on the tracks at the far west side. Search the grassy shore nearby for the Reef Ability reward.",
-            detail: "GameFAQs calls this card “Healing Shore”; Jegged's route page calls it “Healing Water,” though its dedicated Chocograph guide uses Healing Shore. The card is dug up in Chocobo's Forest and its treasure is in Daines-horse Basin. The treasure grants Reef Ability, which lets Choco cross shallow water. Other cards can be dug up now but may require a later Chocobo ability or region to complete; they are outside this partial objective.",
+            detail: "GameFAQs calls this card “Healing Shore”; Jegged's route page calls it “Healing Water,” though its dedicated Chocograph guide uses Healing Shore. The card is dug up in Chocobo's Forest and its treasure is in Daines-horse Basin. The treasure grants Reef Ability, which lets Choco cross shallow water. For the PlayStation Excalibur II Path C/Combined optimization only: if the second Hot & Cold game produced both Healing Shore and a Piece, delay the third game until after opening this treasure. On the later Forest return for the Oak Staff, try to dig the next Piece together with Small Beach; the FAQ says this avoids a separate second-Piece attempt in the Lagoon's 30-second game. The optimization only works if Healing Shore came before Small Beach; the FAQ leaves it to the player whether to reset if Small Beach appeared first. Other cards can be dug up now but may require a later Chocobo ability or region to complete; they are outside this partial objective.",
             objectiveIds: ["disc-1.journey-to-burmecia.chocograph-four", chocographMapObjectiveId(4)],
+          },
+          {
+            id: "journey-small-beach-chocograph",
+            kind: "optional",
+            text: "After Choco gains Reef ability, dig Chocograph #11, Small Beach, in Chocobo's Forest if you have not already found it. Follow its clue to Lanshake Island, approach the beach at sea level, and open the treasure for an Oak Staff.",
+            detail: "Small Beach can be dug at the Forest without an ability, but its treasure requires Reef. The PlayStation Excalibur II Path C/Combined route uses this Forest return for a second Chocograph Piece only when Healing Shore and the first Piece were obtained in the earlier second game; that conditional sequence is separate from this map-and-treasure objective.",
+            objectiveIds: [chocographMapObjectiveId(11)],
           },
           {
             id: "journey-quina-night",

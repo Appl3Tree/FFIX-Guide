@@ -1,5 +1,7 @@
 # Testing and quality checks
 
+**Latest B08 Path C/Combined Chocobo branch mapping (2026-11-06):** Added source-linked Disc I and Disc III instructions for Piece timing/recovery, Small Beach and Oak Staff, Green Plains/Ocean, and the route's Dead Pepper constraints. Lint, typecheck, data audit (0 errors; 190 coverage warnings), production build, and `git diff --check` pass. Automated tests were not added or run for this source-only slice. Vite's existing large-chunk advisory remains. FFIX remains uninstalled on the owner's Mac and will not be installed; no CrossOver or gameplay access was used.
+
 **Latest B08 Excalibur II and Burmecia collection crosswalk (2026-11-06):** Regression coverage links the Disc I time-route item list to the documented Disc IV Burmecia recovery objective and verifies its caveats. `npm test` passes 259/259; `npm run lint`, typecheck, data audit (0 errors; 190 coverage warnings), production build, and `git diff --check` pass. Vite still reports the large-chunk advisory. FFIX remains uninstalled; no CrossOver or gameplay check was used.
 
 **Latest B08 Excalibur II stat-path EXP routing (2026-11-06):** Regression coverage verifies Tantarian's recipient and the Amdusias, Abadon, and Shell Dragon assignments for Paths A/B/C/Combined and Level 1. `npm test` passes 258/258; `npm run lint`, typecheck, data audit (0 errors; 190 coverage warnings), production build, and `git diff --check` pass. Vite still reports its existing large-chunk advisory. FFIX remains uninstalled; no CrossOver or gameplay check was used.

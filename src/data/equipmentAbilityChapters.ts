@@ -637,12 +637,12 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-3.ipsens-castle"
   ],
   "game-item.oak-staff": [
+    "disc-1.journey-to-burmecia",
     "disc-2.return-to-alexandria",
     "disc-2.outer-continent",
     "disc-2.iifa-tree",
     "disc-3.the-home-front",
     "disc-3.card-tournament",
-    "disc-3.on-the-high-seas",
     "disc-3.ipsens-castle"
   ],
   "game-item.obelisk": [
