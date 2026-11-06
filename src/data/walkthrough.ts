@@ -1114,7 +1114,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "lindblum-after-festival-shops",
         title: "After the Festival — party split, equipment, and Javelin",
         summary: "Once the story reveals the next destination, restock and prepare the party before taking the lift to Base Level.",
-        sourceIds: ["gamefaqs-lindblum-71891", "jegged-lindblum", "gamefaqs-missables-71891", "gamefaqs-missables-21725", "gamefaqs-items-71891", "gamefaqs-shops-71891", "icksmehl-shops-disc-1", "gamefaqs-optional-route-47344", "gamerguides-gizamaluke", "elitegrindlab-gizamaluke", "elitegrindlab-lindblum"],
+        sourceIds: ["gamefaqs-lindblum-71891", "jegged-lindblum", "gamefaqs-missables-71891", "gamefaqs-missables-21725", "gamefaqs-items-71891", "gamefaqs-shops-71891", "icksmehl-shops-disc-1", "gamefaqs-optional-route-47344", "gamerguides-gizamaluke", "elitegrindlab-gizamaluke", "elitegrindlab-lindblum", "rapla-ff9-weapons"],
         steps: [
           {
             id: "lindblum-post-hunt-party",
@@ -1598,7 +1598,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "journey-treno-summit-station",
         title: "Summit Station — Phoenix Down, Mognet, and supplies",
         summary: "Use the rest stop before boarding. Nazna accepts Grimo's letter and has a second letter for Mochos.",
-        sourceIds: ["gamefaqs-journey-to-treno-71891", "gamefaqs-south-gate-station-79143", "gamefaqs-walkthrough-9801", "jegged-summit-station", "gamerguides-summit-station", "strategywiki-summit-station", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-missables-71891", "gamefaqs-equipment-33383", "neoseeker-item-locations-182566", "cavesofnarshe-ff9-disc-3-map", "cavesofnarshe-ff9-silver-gloves", "cavesofnarshe-ff9-iron-helm", "cour89-south-gate", "cour89-limited-shops", "cour89-silver-gloves", "gamefaqs-equipment-translation-8240", "ffwiki-translations", "ffdic-escutcheon", "ffdic-iron-helm", "rapla-ff9-armor", "cour89-air-racket", "drslice-summit-station-shop", "game8-south-gate-summit-shop"],
+        sourceIds: ["gamefaqs-journey-to-treno-71891", "gamefaqs-south-gate-station-79143", "gamefaqs-walkthrough-9801", "jegged-summit-station", "gamerguides-summit-station", "strategywiki-summit-station", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-missables-71891", "gamefaqs-equipment-33383", "neoseeker-item-locations-182566", "cavesofnarshe-ff9-disc-3-map", "cavesofnarshe-ff9-silver-gloves", "cavesofnarshe-ff9-iron-helm", "cour89-south-gate", "cour89-limited-shops", "cour89-silver-gloves", "gamefaqs-equipment-translation-8240", "ffwiki-translations", "ffdic-escutcheon", "ffdic-iron-helm", "rapla-ff9-armor", "cour89-air-racket", "drslice-summit-station-shop", "game8-south-gate-summit-shop", "rapla-ff9-weapons"],
         steps: [
           {
             id: "journey-treno-nazna-letter",
@@ -1733,7 +1733,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "treno-city-pickups-and-mognet",
         title: "First-visit sweep — coins, cards, Mogrich, and hidden Gil",
         summary: "Finish the collectible route before triggering the next story sequence. The first Auction House scene is story-driven; bidding opens after the party reunites in Treno.",
-        sourceIds: ["gamefaqs-treno-71891", "gamefaqs-weapon-shop-monsters-71891", "gamefaqs-boss-guide-37182", "jegged-treno", "jegged-arm-gear", "elitegrindlab-treno", "rpgclassics-treno-monsters", "vgr-no-spoiler-walkthrough", "rpgclassics-shops", "ffwiki-shops", "flactem-disc-2-south-gate-treno", "gamefaqs-missables-71891", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "neoseeker-item-locations-182566", "ffdq-glass-armlet", "cour89-air-racket", "drslice-treno-synthesis-disc2", "ffwiki-treno", "gamerguides-treno", "rpgclassics-synthesis", "neoseeker-treno-shops", "cour89-treno-shops", "cour89-coral-ring", "kamigame-coral-ring", "ffexodus-synthesis", "gorillawiki-treno-shops", "game8-treno-card-tournament"],
+        sourceIds: ["gamefaqs-treno-71891", "gamefaqs-weapon-shop-monsters-71891", "gamefaqs-boss-guide-37182", "jegged-treno", "jegged-arm-gear", "elitegrindlab-treno", "rpgclassics-treno-monsters", "vgr-no-spoiler-walkthrough", "rpgclassics-shops", "ffwiki-shops", "flactem-disc-2-south-gate-treno", "gamefaqs-missables-71891", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "neoseeker-item-locations-182566", "ffdq-glass-armlet", "cour89-air-racket", "drslice-treno-synthesis-disc2", "ffwiki-treno", "gamerguides-treno", "rpgclassics-synthesis", "neoseeker-treno-shops", "cour89-treno-shops", "cour89-coral-ring", "kamigame-coral-ring", "ffexodus-synthesis", "gorillawiki-treno-shops", "game8-treno-card-tournament", "rapla-ff9-weapons"],
         steps: [
           {
             id: "treno-gemini-and-slums",
@@ -1777,7 +1777,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "treno-supersoft-and-exit",
         title: "Doctor Tot's tower — Supersoft and the final ATE",
         summary: "Resolve the Treno story scenes, collect the west-walkway dagger, then see Crime and Punishment before continuing through Gargan Roo.",
-        sourceIds: ["gamefaqs-treno-71891", "gamefaqs-treno-auction-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "rpgclassics-treno", "gorillawiki-treno-shops", "jegged-treno", "gamerguides-treno", "gamerguides-movie-critic-guide", "elitegrindlab-treno", "steam-community-ate-guide"],
+        sourceIds: ["gamefaqs-treno-71891", "gamefaqs-treno-auction-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "rpgclassics-treno", "gorillawiki-treno-shops", "jegged-treno", "gamerguides-treno", "gamerguides-movie-critic-guide", "elitegrindlab-treno", "steam-community-ate-guide", "rapla-ff9-weapons"],
         steps: [
           {
             id: "treno-story-scenes",
@@ -2130,7 +2130,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "return-alexandria-cage-and-timer",
         title: "Alexandria Castle — cage escape and timed route",
         summary: "Remove Marcus's useful equipment before he leaves, then follow the shortest route to Dagger.",
-        sourceIds: ["gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "gamefaqs-boss-guide-31490", "gamefaqs-perfect-game-41181", "jegged-treasure-hunter", "gamefaqs-chocobo-hot-cold-ysf-9771"],
+        sourceIds: ["gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "gamefaqs-boss-guide-31490", "gamefaqs-perfect-game-41181", "jegged-treasure-hunter", "gamefaqs-chocobo-hot-cold-ysf-9771", "rapla-ff9-weapons"],
         preparationGuidance: {
           levelRationale: "The reviewed route sources set no normal-party numeric level target; Zorn and Thorn's Level 16 and Beatrix's Level 19 are enemy stats, not party recommendations. The older Boss Guide's optional Steiner leveling loop does not establish a required level.",
           difficultyAssessment: "The 2004 GameFAQs Boss Guide calls Zorn and Thorn Easy, but that label is subjective and battle-specific. The rescue sources give no shared difficulty rating; the countdown, Zorn and Thorn's lack of an active healer, and Beatrix's limited steal window drive preparation.",
@@ -2490,7 +2490,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "journey-outer-qus-marsh",
         title: "Qu's Marsh — Quina rejoins and Frog Catching",
         summary: "Find Quina at the pond, finish the required reunion, and use the long trip away from this marsh for optional frog progress.",
-        sourceIds: ["gamefaqs-journey-to-outer-continent-71891", "gamefaqs-frog-catching-71891", "elitegrindlab-qus-marsh", "gamefaqs-moogle-faq-23306"],
+        sourceIds: ["gamefaqs-journey-to-outer-continent-71891", "gamefaqs-frog-catching-71891", "elitegrindlab-qus-marsh", "gamefaqs-moogle-faq-23306", "rapla-ff9-weapons"],
         steps: [
           {
             id: "journey-outer-quina-rejoin",
@@ -3111,7 +3111,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "mountain-path-hilgigars-and-stones",
         title: "Hilgigars — steals, final stones, and Moonstone",
         summary: "Prepare for Hilgigars, collect Yellow and Green Stones after the battle, then return to the pedestal by Suzuna before taking the world-map exit.",
-        sourceIds: ["gamefaqs-conde-petie-mountain-path-71891", "jegged-conde-petie-mountain-path", "gamerguides-conde-petie-mountain-path", "elitegrindlab-conde-petie-mountain-path", "gamefaqs-boss-guide-31490", "kamigame-hilgigars", "game-dog-leveling-guide"],
+        sourceIds: ["gamefaqs-conde-petie-mountain-path-71891", "jegged-conde-petie-mountain-path", "gamerguides-conde-petie-mountain-path", "elitegrindlab-conde-petie-mountain-path", "gamefaqs-boss-guide-31490", "kamigame-hilgigars", "game-dog-leveling-guide", "rapla-ff9-weapons"],
         steps: [
           {
             id: "mountain-path-encounters-and-boss-prep",
@@ -4197,7 +4197,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "trouble-library-tantarian",
         title: "Alexandria Castle — save with Mosh and decide on Tantarian",
         summary: "This is the final opportunity to fight Tantarian. It is optional for story progress, but the boss's Running Shoes and Ramuh Card rewards are valuable.",
-        sourceIds: ["gamefaqs-trouble-on-home-front-71891", "jegged-trouble-on-home-front", "elitegrindlab-alexandria-bahamut", "gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "rpgclassics-bestiary-t-z", "cavesofnarshe-tantarian", "flactem-disc-3-treno", "gamefaqs-boss-guide-31490", "neoseeker-ffix-walkthrough-1816852", "squareenix-tantarian"],
+        sourceIds: ["gamefaqs-trouble-on-home-front-71891", "jegged-trouble-on-home-front", "elitegrindlab-alexandria-bahamut", "gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "rpgclassics-bestiary-t-z", "cavesofnarshe-tantarian", "flactem-disc-3-treno", "gamefaqs-boss-guide-31490", "neoseeker-ffix-walkthrough-1816852", "squareenix-tantarian", "rapla-ff9-weapons"],
         preparationGuidance: tantarianPreparationGuidance,
         steps: [
           {
@@ -4397,7 +4397,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "high-seas-lindblum-return",
         title: "Lindblum — collect the deferred Gil and shop stock",
         summary: "Return to the Theater District now that Give Me My Money has had its chance to trigger aboard the Blue Narciss.",
-        sourceIds: ["gamefaqs-on-the-high-seas-71891", "gamefaqs-the-aftermath-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "jegged-rackets", "jegged-blue-narciss", "game8-lindblum-rebuilt"],
+        sourceIds: ["gamefaqs-on-the-high-seas-71891", "gamefaqs-the-aftermath-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "jegged-rackets", "jegged-blue-narciss", "game8-lindblum-rebuilt", "rapla-ff9-weapons"],
         steps: [
           {
             id: "high-seas-tantalus-gil",
@@ -4837,7 +4837,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "oeilvert-exterior",
         title: "Oeilvert exterior — shop, letter, and save",
         summary: "Mimoza's Mogshop stocks gear and supplies for both teams. The sources disagree about whether the exterior shop stays reachable after taking the Gulug Stone, so buy before entering.",
-        sourceIds: ["gamefaqs-forgotten-continent-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-preparing-to-leave-71891", "jegged-oeilvert", "jegged-rackets", "elitegrindlab-oeilvert"],
+        sourceIds: ["gamefaqs-forgotten-continent-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-preparing-to-leave-71891", "jegged-oeilvert", "jegged-rackets", "elitegrindlab-oeilvert", "rapla-ff9-weapons"],
         steps: [
           {
             id: "oeilvert-shop-and-party-stock",
@@ -4900,7 +4900,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "oeilvert-planetarium-and-light-route",
         title: "Planetarium and ship display — sweep the chests and light sequence",
         summary: "The west route contains four equipment chests and a four-light puzzle. Epitaph, Garuda, and Ogre appear in the interior encounter pool.",
-        sourceIds: ["gamefaqs-forgotten-continent-71891", "jegged-oeilvert"],
+        sourceIds: ["gamefaqs-forgotten-continent-71891", "jegged-oeilvert", "rapla-ff9-weapons"],
         steps: [
           {
             id: "oeilvert-epitaph-counter",
@@ -4938,7 +4938,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "oeilvert-ark-preparation",
         title: "Gulug Stone elevator — prepare for Ark",
         summary: "Ark's fight begins when you try to take the Gulug Stone. Equip against Confuse and Wind damage; any level advice remains source-specific.",
-        sourceIds: ["gamefaqs-forgotten-continent-71891", "jegged-oeilvert", "gamefaqs-boss-guide-31490", "gamefaqs-ark-prep-29957", "gamerguides-oeilvert"],
+        sourceIds: ["gamefaqs-forgotten-continent-71891", "jegged-oeilvert", "gamefaqs-boss-guide-31490", "gamefaqs-ark-prep-29957", "gamerguides-oeilvert", "rapla-ff9-weapons"],
         steps: [
           {
             id: "oeilvert-ark-preparation",
@@ -4990,7 +4990,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "desert-palace-cid-and-mogshop",
         title: "Prison cells — free the party with Cid",
         summary: "The story returns to the four characters who stayed behind. Cid's stealth and scale puzzles open the cells; the palace party then gets a chance to reset equipment and abilities.",
-        sourceIds: ["gamefaqs-desert-palace-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "jegged-desert-palace", "jegged-returning-desert-palace", "jegged-rackets", "jegged-bestiary-ogre", "gamefaqs-enemy-list-71891", "rpgclassics-bestiary-c-g", "rpgclassics-bestiary-t-z", "flactem-desert-palace", "gamefaqs-story-minigames-71891"],
+        sourceIds: ["gamefaqs-desert-palace-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "jegged-desert-palace", "jegged-returning-desert-palace", "jegged-rackets", "jegged-bestiary-ogre", "gamefaqs-enemy-list-71891", "rpgclassics-bestiary-c-g", "rpgclassics-bestiary-t-z", "flactem-desert-palace", "gamefaqs-story-minigames-71891", "rapla-ff9-weapons"],
         steps: [
           {
             id: "desert-palace-cid-hourglass-key",
@@ -5220,7 +5220,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "lost-continent-esto-gaza",
         title: "Esto Gaza — restocked equipment, Vaccine, and Mogrika's letter",
         summary: "Enter the central building for the story scene, then shop on the right and collect the hidden Wing Edge before continuing through the back of the settlement.",
-        sourceIds: ["gamefaqs-lost-continent-71891", "jegged-esto-gaza", "jegged-rackets", "gamerguides-mount-gulug", "gamefaqs-shops-71891", "elitegrindlab-missables", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-abilities-71891", "rpgclassics-abilities", "ffdic-hamelin"],
+        sourceIds: ["gamefaqs-lost-continent-71891", "jegged-esto-gaza", "jegged-rackets", "gamerguides-mount-gulug", "gamefaqs-shops-71891", "elitegrindlab-missables", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-abilities-71891", "rpgclassics-abilities", "ffdic-hamelin", "rapla-ff9-weapons"],
         steps: [
           {
             id: "lost-continent-esto-gaza-story",
@@ -5648,7 +5648,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "aerial-daguerreo",
         title: "Daguerreo — search the island, activate the lifts, and audit its shops",
         summary: "Explore the optional library city south of the Forgotten Continent. Its weapon-shop window matters for a high-completion inventory and selected equipment abilities.",
-        sourceIds: ["gamefaqs-aerial-exploration-71891", "jegged-lindblum-hilda-garde", "gamefaqs-daguerreo-71891", "jegged-daguerreo", "elitegrindlab-daguerreo", "gamefaqs-shops-71891", "gamefaqs-items-71891", "gamefaqs-equipment-33383", "gamefaqs-abilities-71891", "rpgclassics-abilities", "rpgclassics-shops", "jegged-treasure-hunter", "gamefaqs-chocobo-hot-cold-ysf-9771", "drslice-daguerreo-armory", "ffwiki-synthesis", "gamefaqs-item-locations-54996", "gamefaqs-synthesis-xiamut-38565", "vgkami-synthesis", "vriske-synthesis", "ff9guide-eidolons", "meristation-ff9-daguerreo-985845699", "cour89-daguerreo-shops", "neoseeker-item-locations-182566", "kamigame-tiger-fangs", "kamigame-gold-choker", "jegged-fist-weapons", "ffdic-hamelin", "jinsoku-accessory-list", "ffuniverse-ff9-guide", "drslice-daguerreo-synthesis-disc3", "ffmaster-synthesis", "rapla-ff9-shops-disc3-4", "ffexodus-synthesis"],
+        sourceIds: ["gamefaqs-aerial-exploration-71891", "jegged-lindblum-hilda-garde", "gamefaqs-daguerreo-71891", "jegged-daguerreo", "elitegrindlab-daguerreo", "gamefaqs-shops-71891", "gamefaqs-items-71891", "gamefaqs-equipment-33383", "gamefaqs-abilities-71891", "rpgclassics-abilities", "rpgclassics-shops", "jegged-treasure-hunter", "gamefaqs-chocobo-hot-cold-ysf-9771", "drslice-daguerreo-armory", "ffwiki-synthesis", "gamefaqs-item-locations-54996", "gamefaqs-synthesis-xiamut-38565", "vgkami-synthesis", "vriske-synthesis", "ff9guide-eidolons", "meristation-ff9-daguerreo-985845699", "cour89-daguerreo-shops", "neoseeker-item-locations-182566", "kamigame-tiger-fangs", "kamigame-gold-choker", "jegged-fist-weapons", "ffdic-hamelin", "jinsoku-accessory-list", "ffuniverse-ff9-guide", "drslice-daguerreo-synthesis-disc3", "ffmaster-synthesis", "rapla-ff9-shops-disc3-4", "ffexodus-synthesis", "rapla-ff9-weapons"],
         steps: [
           {
             id: "aerial-daguerreo-arrival",
@@ -5721,7 +5721,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "aerial-next-story-gate",
         title: "Before Ipsen's Castle — close the open-world checklist",
         summary: "Return to the main story only after checking the side content and Disc III shop goals that matter to this profile.",
-        sourceIds: ["gamefaqs-aerial-exploration-71891", "jegged-lindblum-hilda-garde", "gamefaqs-daguerreo-71891", "gamefaqs-lost-continent-71891"],
+        sourceIds: ["gamefaqs-aerial-exploration-71891", "jegged-lindblum-hilda-garde", "gamefaqs-daguerreo-71891", "gamefaqs-lost-continent-71891", "rapla-ff9-weapons"],
         steps: [
           {
             id: "aerial-final-check",
@@ -5766,7 +5766,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "ipsens-entrance-and-kumool",
         title: "Entrance hall and Kumool — collect the first items and save",
         summary: "Search the foyer and the moogle room before descending the pole.",
-        sourceIds: ["gamefaqs-ipsens-castle-71891", "jegged-ipsens-castle", "flactem-ipsens-castle", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "rpgclassics-shops", "rpgclassics-abilities", "gamefaqs-equipment-33383", "elitegrindlab-ipsens-castle", "gamefaqs-moogle-faq-23306", "ffwiki-shops", "ffuniverse-ff9-guide", "ffonline-ipsens-castle", "drslice-ff9-shops", "icksmehl-shops-disc-3", "icksmehl-shops-disc-4", "rapla-ff9-shops-disc3-4", "cavesofnarshe-ff9-disc-3-map", "cavesofnarshe-ff9-disc-4-map"],
+        sourceIds: ["gamefaqs-ipsens-castle-71891", "jegged-ipsens-castle", "flactem-ipsens-castle", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "rpgclassics-shops", "rpgclassics-abilities", "gamefaqs-equipment-33383", "elitegrindlab-ipsens-castle", "gamefaqs-moogle-faq-23306", "ffwiki-shops", "ffuniverse-ff9-guide", "ffonline-ipsens-castle", "drslice-ff9-shops", "icksmehl-shops-disc-3", "icksmehl-shops-disc-4", "rapla-ff9-shops-disc3-4", "cavesofnarshe-ff9-disc-3-map", "cavesofnarshe-ff9-disc-4-map", "rapla-ff9-weapons"],
         steps: [
           {
             id: "ipsens-foyer-pickups",
@@ -5817,7 +5817,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "ipsens-stairwell-and-fresco",
         title: "Ladders and fresco — collect the route weapons and Barette",
         summary: "Follow the ladder branches for Javelin, Broadsword, and Rod, then solve the wall puzzle before using the elevator.",
-        sourceIds: ["gamefaqs-ipsens-castle-71891", "jegged-ipsens-castle", "flactem-ipsens-castle", "gamefaqs-items-71891", "steam-missable-content-guide-2988011418"],
+        sourceIds: ["gamefaqs-ipsens-castle-71891", "jegged-ipsens-castle", "flactem-ipsens-castle", "gamefaqs-items-71891", "steam-missable-content-guide-2988011418", "rapla-ff9-weapons"],
         steps: [
           {
             id: "ipsens-ladder-weapons",
@@ -5839,7 +5839,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "ipsens-mirrors-and-taharka",
         title: "Mural room — take the mirrors and defeat Taharka",
         summary: "Prepare before removing the last mirror: Taharka attacks when you try to leave the room.",
-        sourceIds: ["gamefaqs-ipsens-castle-71891", "jegged-ipsens-castle", "flactem-ipsens-castle", "gamefaqs-items-71891", "rpgclassics-bestiary-t-z", "gamefaqs-item-locations-54996"],
+        sourceIds: ["gamefaqs-ipsens-castle-71891", "jegged-ipsens-castle", "flactem-ipsens-castle", "gamefaqs-items-71891", "rpgclassics-bestiary-t-z", "gamefaqs-item-locations-54996", "rapla-ff9-weapons"],
         steps: [
           {
             id: "ipsens-four-mirrors",
@@ -5861,7 +5861,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "ipsens-post-boss-treasures",
         title: "After Taharka — clear the trapdoor, lift, and chandelier treasures",
         summary: "Finish the hidden item route while the castle is open; the pot puzzle rewards Dagger with Odin's Sword.",
-        sourceIds: ["gamefaqs-ipsens-castle-71891", "jegged-ipsens-castle", "flactem-ipsens-castle", "gamefaqs-items-71891", "cour89-air-racket"],
+        sourceIds: ["gamefaqs-ipsens-castle-71891", "jegged-ipsens-castle", "flactem-ipsens-castle", "gamefaqs-items-71891", "cour89-air-racket", "rapla-ff9-weapons"],
         steps: [
           {
             id: "ipsens-maiden-prayer",
@@ -6087,7 +6087,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "preparing-leave-shops",
         title: "Check the final Disc III shop stock and ability learning",
         summary: "Some shops disappear or change after the Shimmering Island transition. Buy only the copies and abilities that match your chosen completion goals.",
-        sourceIds: ["gamefaqs-preparing-to-leave-71891", "gamefaqs-shops-71891", "gamefaqs-items-71891", "gamefaqs-equipment-33383", "gamefaqs-abilities-71891", "rpgclassics-abilities", "rpgclassics-weapons", "rpgclassics-shops", "cavesofnarshe-ff9-claws", "cavesofnarshe-ff9-disc-4-map", "cour89-daguerreo-shops", "gamefaqs-aerial-exploration-71891", "gamefaqs-daguerreo-71891", "jegged-daguerreo", "elitegrindlab-daguerreo", "gamefaqs-item-locations-54996", "ffwiki-tiger-fangs", "jinsoku-limited-items", "neoseeker-item-locations-182566", "kamigame-tiger-fangs", "jegged-fist-weapons", "skasch-perfect-save-guide", "ffdic-hamelin", "ffuniverse-ff9-guide", "rapla-ff9-shops-disc3-4"],
+        sourceIds: ["gamefaqs-preparing-to-leave-71891", "gamefaqs-shops-71891", "gamefaqs-items-71891", "gamefaqs-equipment-33383", "gamefaqs-abilities-71891", "rpgclassics-abilities", "rpgclassics-weapons", "rpgclassics-shops", "cavesofnarshe-ff9-claws", "cavesofnarshe-ff9-disc-4-map", "cour89-daguerreo-shops", "gamefaqs-aerial-exploration-71891", "gamefaqs-daguerreo-71891", "jegged-daguerreo", "elitegrindlab-daguerreo", "gamefaqs-item-locations-54996", "ffwiki-tiger-fangs", "jinsoku-limited-items", "neoseeker-item-locations-182566", "kamigame-tiger-fangs", "jegged-fist-weapons", "skasch-perfect-save-guide", "ffdic-hamelin", "ffuniverse-ff9-guide", "rapla-ff9-shops-disc3-4", "rapla-ff9-weapons"],
         steps: [
           {
             id: "preparing-leave-octagon-rod",
@@ -6101,7 +6101,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             kind: "optional",
             text: "Before departing, compare your inventory with GameFAQs' last-stock list: Black Mage Village (Bandana, Chain Plate, Leather Plate, Mythril Vest); Oeilvert and Desert Palace Mogshops (Fairy Flute, Mythril Claws, Trident, Green Beret, Gold Armor, Judo Uniform, Diamond Gloves, Diamond Sword); Esto Gaza (Gold Armor, Judo Uniform, Diamond Gloves, Diamond Sword, Flame Saber, Heavy Lance, Scissor Fangs, Silver Fork, Black Hood, Asura's Rod, Hamelin, Octagon Rod); Daguerreo (Asura's Rod, Hamelin, Octagon Rod, Obelisk, Rune Blade, Tiger Fangs, Diamond Armor).",
             detailSummary: "Research and route details",
-            detail: "Source-specific total targets are Bandana ×12, Chain Plate ×3, Leather Plate ×3, Mythril Vest ×10; Fairy Flute ×2, Mythril Claws ×2, Trident ×2, Green Beret ×7, Gold Armor ×3, Judo Uniform ×7, Diamond Gloves ×3, Diamond Sword ×2; Flame Saber ×2, Heavy Lance ×2, Scissor Fangs ×2, Silver Fork ×2, Black Hood ×6, Asura's Rod ×2, Hamelin ×2, Octagon Rod ×2, Obelisk ×2, Rune Blade ×2, Tiger Fangs ×2, Diamond Armor ×3. These are the cited guide's inventory-planning totals, not universal minimums: count existing copies, subtract pieces consumed in synthesis, and buy only what your goals require. For Death, one retained Black Hood is enough to let Vivi continue learning after the transition; the six-copy target is optional. For Jewel, both reviewed PlayStation ability tables list Hamelin as Eiko's only equipment source; one copy is sufficient to learn it, while the two-copy quantity remains optional inventory planning. The original PlayStation Item Location Guide lists Bandana's Treno, Cleyra, Lindblum, Fossil Roo, and Black Mage Village shops, but no Find/Win/Steal source; the newer GameFAQs route/item references separately document the Dragon's Gate pickup. It also lists the earlier pickups, steals, and shops for Chain Plate, Leather Plate, and Mythril Vest. The reviewed Disc III–IV Treno, Lindblum, and Alexandria tables and Disc IV Black Mage Village list no later Bandana route; the final BMV stock has also changed for the other three. Bandana and Mythril Vest are consumed by the Silk Robe and Brave Suit recipes respectively, so reserve one of each if those syntheses are part of your goal. Esto Gaza's Mythril Vest listing closes with the Shimmering Island transition. Oeilvert, Desert Palace, and Esto Gaza close at the Shimmering Island transition. Black Mage Village and Daguerreo replace their Disc III weapon stock with new Disc IV lists, so buy listed items before leaving if you need those exact shop sources. The source's frog-reward line labels 33 frogs as Silver Fork, but its item and frog pages plus independent references place Silver Fork at 23 and Bistro Fork at 33. Tiger Fangs is listed at 8,000 Gil in the GameFAQs shops table and 13,500 in its preparation/item lists and independent weapon references. Final Fantasy Wiki's indexed item page says the 13,500-Gil Daguerreo purchase ends before the Shimmering Island portal, and Jinsoku's Japanese limited-item list independently places the purchase at Daguerreo on Disc III without giving build scope or resolving late stock. Neoseeker's indexed Item Location Guide also lists the Disc III seller, but its direct page fetch returned 403; Kamigame confirms Daguerreo and 13,500 Gil without dating the stock. Caves of Narshe lists a conflicting Disc IV purchase and GameFAQs/RPGClassics omit it from their Disc IV shop tables. skasch's perfect-save guide defines Disc IV-missable items as unavailable to buy there and lists two Tiger Fangs purchased at Daguerreo, implying a Disc III cutoff from the table context without directly dating that row; GameFAQs' Disc IV Daguerreo route says weapon stock changes but does not enumerate Tiger Fangs. Inspect displayed stock and price, and retain the Disc III copy if Duel Claws matters until confirmed. Ability claims remain partial: both reviewed PlayStation catalogs list Luna (Trident), Power Break (Diamond Sword), Magic Break (Flame Saber), and Six Dragons (Heavy Lance), with no alternate equipment sources for these four abilities in those tables. Aura and Counter on Scissor Fangs and Revive and Counter on Tiger Fangs are also recorded, with alternate gear sources listed for those claw abilities. Death (Black Hood), Jewel (Hamelin), Firaga/Blizzaga/Thundaga (Octagon Rod), and Iai Strike (Rune Blade) are also tracked. Cherry Blossom can also be learned from Kain's Lance in Memoria, while Initiative has the Battle Boots source. For the specific Rune Blade/Obelisk comparison, Iai Strike appears only on Rune Blade in the reviewed PlayStation ability tables. If Eiko still needs Jewel, learn it from Hamelin before leaving; the reviewed sources do not establish permanent ability loss for the other skills after the cutoff. Check what each character has learned before buying duplicates.",
+            detail: "Source-specific total targets are Bandana ×12, Chain Plate ×3, Leather Plate ×3, Mythril Vest ×10; Fairy Flute ×2, Mythril Claws ×2, Trident ×2, Green Beret ×7, Gold Armor ×3, Judo Uniform ×7, Diamond Gloves ×3, Diamond Sword ×2; Flame Saber ×2, Heavy Lance ×2, Scissor Fangs ×2, Silver Fork ×2, Black Hood ×6, Asura's Rod ×2, Hamelin ×2, Octagon Rod ×2, Obelisk ×2, Rune Blade ×2, Tiger Fangs ×2, Diamond Armor ×3. These are the cited guide's inventory-planning totals, not universal minimums: count existing copies, subtract pieces consumed in synthesis, and buy only what your goals require. For Death, one retained Black Hood is enough to let Vivi continue learning after the transition; the six-copy target is optional. For Jewel, both reviewed PlayStation ability tables list Hamelin as Eiko's only equipment source; one copy is sufficient to learn it, while the two-copy quantity remains optional inventory planning. The original PlayStation Item Location Guide lists Bandana's Treno, Cleyra, Lindblum, Fossil Roo, and Black Mage Village shops, but no Find/Win/Steal source; the newer GameFAQs route/item references separately document the Dragon's Gate pickup. It also lists the earlier pickups, steals, and shops for Chain Plate, Leather Plate, and Mythril Vest. The reviewed Disc III–IV Treno, Lindblum, and Alexandria tables and Disc IV Black Mage Village list no later Bandana route; the final BMV stock has also changed for the other three. Bandana and Mythril Vest are consumed by the Silk Robe and Brave Suit recipes respectively, so reserve one of each if those syntheses are part of your goal. Esto Gaza's Mythril Vest listing closes with the Shimmering Island transition. Oeilvert, Desert Palace, and Esto Gaza close at the Shimmering Island transition. Black Mage Village and Daguerreo replace their Disc III weapon stock with new Disc IV lists, so buy listed items before leaving if you need those exact shop sources. The source's frog-reward line labels 33 frogs as Silver Fork, but its item and frog pages plus independent references place Silver Fork at 23 and Bistro Fork at 33. Tiger Fangs is listed at 8,000 Gil in the GameFAQs shops table and 13,500 in its preparation/item lists and independent weapon references. Final Fantasy Wiki's indexed item page says the 13,500-Gil Daguerreo purchase ends before the Shimmering Island portal, and Jinsoku's Japanese limited-item list independently places the purchase at Daguerreo on Disc III without giving build scope or resolving late stock. Neoseeker's indexed Item Location Guide also lists the Disc III seller, but its direct page fetch returned 403; Kamigame confirms Daguerreo and 13,500 Gil without dating the stock. Caves of Narshe lists a conflicting Disc IV purchase and GameFAQs/RPGClassics omit it from their Disc IV shop tables. skasch's perfect-save guide defines Disc IV-missable items as unavailable to buy there and lists two Tiger Fangs purchased at Daguerreo, implying a Disc III cutoff from the table context without directly dating that row; GameFAQs' Disc IV Daguerreo route says weapon stock changes but does not enumerate Tiger Fangs. Inspect displayed stock and price, and retain the Disc III copy if Duel Claws matters until confirmed. Ability claims remain partial: both reviewed PlayStation catalogs list Luna (Trident), Power Break (Diamond Sword), Magic Break (Flame Saber), and Six Dragons (Heavy Lance), with no alternate equipment sources for these four abilities in those tables. Aura and Counter on Scissor Fangs and Revive and Counter on Tiger Fangs are also recorded, with alternate gear sources listed for those claw abilities. Death (Black Hood), Jewel (Hamelin), Firaga/Blizzaga/Thundaga (Octagon Rod), and Iai Strike (Rune Blade) are also tracked. Cherry Blossom can also be learned from Kain's Lance in Memoria, while Initiative has the Battle Boots source. For the specific Rune Blade/Obelisk comparison, Iai Strike appears only on Rune Blade in the reviewed PlayStation ability tables. If Eiko still needs Jewel, learn it from Hamelin before leaving; the reviewed sources do not establish permanent ability loss for the other skills after the cutoff. Check what each character has learned before buying duplicates. Rapla's Japanese weapon table defines its numbered discs as original PlayStation periods. It lists Zorlin Shape's final listed purchase before leaving Terra; sixteen other listed purchases end before Terra entry, while Javelin and Air Racket have earlier named purchase transitions and are identified as synthesis materials. The English item-name mapping is a cross-source inference from identity, stats, seller, and values. This same-publisher table supports reported windows but cannot confirm live stock or current-release behavior.",
             objectiveIds: ["disc-3.aerial-exploration.daguerreo-stock", "disc-3.aerial-exploration.diamond-armor", "disc-3.aerial-exploration.daguerreo-unique-abilities", "disc-3.lost-continent.hamelin-jewel", "disc-3.desert-palace.black-hood-death", "disc-3.preparing-to-leave.final-stock-ability-review", "disc-3.magic-racket"],
           },
         ],
@@ -6241,7 +6241,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "portal-bran-bal-moorock",
         title: "Storage room — free Moorock, read Mognet, shop, and save",
         summary: "The eastern Storage room contains the Wing Edge, Moorock, the seventh Stiltzkin bundle, the local save point, and a stock check.",
-        sourceIds: ["gamefaqs-portal-to-another-world-71891", "gamefaqs-shops-71891", "jegged-bran-bal", "jegged-pandemonium", "cour89-bran-bal", "cour89-pandemonium", "cour89-mognet-letters", "gamefaqs-stiltzkin-shopping-71891", "jegged-stiltzkin", "gamefaqs-moogle-faq-23306", "elitegrindlab-bran-bal", "game8-zorlin-shape", "rpgclassics-shops", "ffwiki-shops", "ff9-irodori-shops"],
+        sourceIds: ["gamefaqs-portal-to-another-world-71891", "gamefaqs-shops-71891", "jegged-bran-bal", "jegged-pandemonium", "cour89-bran-bal", "cour89-pandemonium", "cour89-mognet-letters", "gamefaqs-stiltzkin-shopping-71891", "jegged-stiltzkin", "gamefaqs-moogle-faq-23306", "elitegrindlab-bran-bal", "game8-zorlin-shape", "rpgclassics-shops", "ffwiki-shops", "ff9-irodori-shops", "rapla-ff9-weapons"],
         steps: [
           {
             id: "portal-bran-bal-wing-edge-moorock",
@@ -6299,7 +6299,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "portal-pandemonium-mind-control",
         title: "Pandemonium — survive the forced party-split battles",
         summary: "Three story fights use fixed, changing party groups. The full party reunites afterward in the Hall, where Moorock returns and can provide his letter if Bran Bal was skipped.",
-        sourceIds: ["gamefaqs-portal-to-another-world-71891", "gamefaqs-perfect-game-41181", "gamefaqs-pandemonium-29957", "gamefaqs-shops-71891", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium", "cour89-pandemonium", "cour89-mognet-letters", "game8-zorlin-shape", "rpgclassics-bestiary-n-s", "rpgclassics-shops", "ffwiki-shops", "ff9-irodori-shops", "gamefaqs-moogle-faq-23306"],
+        sourceIds: ["gamefaqs-portal-to-another-world-71891", "gamefaqs-perfect-game-41181", "gamefaqs-pandemonium-29957", "gamefaqs-shops-71891", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium", "cour89-pandemonium", "cour89-mognet-letters", "game8-zorlin-shape", "rpgclassics-bestiary-n-s", "rpgclassics-shops", "ffwiki-shops", "ff9-irodori-shops", "gamefaqs-moogle-faq-23306", "rapla-ff9-weapons"],
         preparationGuidance: {
           levelRationale: "The reviewed story route gives no numeric party-level target before Pandemonium. The listed enemy levels describe the fixed bosses, not a recommended level for the party.",
           difficultyAssessment: "The route gives tactics, including one subjective comment that Amdusias is not especially strong, but provides no common difficulty rating for the full three-fight sequence.",
@@ -6478,7 +6478,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "gaia-return-and-world-map",
         title: "Return to Gaia — orient from the Invincible",
         summary: "The party returns near Black Mage Village. Gaia's Mist has changed, and the Iifa Tree's roots block some old routes, but the Invincible still opens a wide optional route across the world.",
-        sourceIds: ["gamefaqs-return-to-gaia-71891", "rpgclassics-disc-4-walkthrough", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "gamefaqs-item-ability-10332", "gamefaqs-synthesis-perfect-60379", "gamefaqs-abilities-71891", "rpgclassics-abilities", "rpgclassics-weapons", "rpgclassics-shops", "drslice-black-cat-synthesis-disc4", "icksmehl-shops-disc-4", "icksmehl-equipment-robes", "icksmehl-armlets", "icksmehl-hats", "cavesofnarshe-ff9-claws", "cavesofnarshe-ff9-disc-4-map", "cour89-daguerreo-shops", "cour89-black-mage-village-shops", "ffwiki-tiger-fangs", "jinsoku-limited-items", "ffmaster-synthesis", "elitegrindlab-synthesis", "jegged-synthesis", "jegged-fist-weapons", "gamefaqs-daguerreo-71891", "skasch-perfect-save-guide", "kamigame-gold-choker", "ffwiki-armor", "ffwiki-synthesis", "ffdic-cotton-robe", "jinsoku-accessory-list", "ffuniverse-ff9-guide", "rapla-ff9-shops-disc3-4", "ffexodus-synthesis"],
+        sourceIds: ["gamefaqs-return-to-gaia-71891", "rpgclassics-disc-4-walkthrough", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "gamefaqs-item-ability-10332", "gamefaqs-synthesis-perfect-60379", "gamefaqs-abilities-71891", "rpgclassics-abilities", "rpgclassics-weapons", "rpgclassics-shops", "drslice-black-cat-synthesis-disc4", "icksmehl-shops-disc-4", "icksmehl-equipment-robes", "icksmehl-armlets", "icksmehl-hats", "cavesofnarshe-ff9-claws", "cavesofnarshe-ff9-disc-4-map", "cour89-daguerreo-shops", "cour89-black-mage-village-shops", "ffwiki-tiger-fangs", "jinsoku-limited-items", "ffmaster-synthesis", "elitegrindlab-synthesis", "jegged-synthesis", "jegged-fist-weapons", "gamefaqs-daguerreo-71891", "skasch-perfect-save-guide", "kamigame-gold-choker", "ffwiki-armor", "ffwiki-synthesis", "ffdic-cotton-robe", "jinsoku-accessory-list", "ffuniverse-ff9-guide", "rapla-ff9-shops-disc3-4", "ffexodus-synthesis", "rapla-ff9-weapons"],
         steps: [
           {
             id: "gaia-return-arrival",
@@ -7177,7 +7177,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "memoria-crystal-world-and-deathguise",
         title: "Crystal World — Deathguise and the final Memoria checkpoint",
         summary: "The returning guardian enemies offer Quina Blue Magic and repeatable AP. Save and prepare the final party before entering the Deathguise portal.",
-        sourceIds: ["gamefaqs-memoria-71891", "jegged-crystal-world", "rpgclassics-memoria", "elitegrindlab-memoria", "gamefaqs-final-preparations-71891", "gamefaqs-nero-brothers-71891", "gamefaqs-enemy-list-71891", "gamefaqs-item-locations-54996", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-master-synthesist-71891", "gamefaqs-the-final-battle-71891", "gamefaqs-final-battle-79143", "opatil-steal-list", "rpgclassics-synthesis", "rpgclassics-addons", "ffwiki-tiger-fangs", "jinsoku-limited-items", "cavesofnarshe-ff9-disc-4-map", "cour89-daguerreo-shops", "cavesofnarshe-peridot", "neoseeker-item-locations-182566", "kamigame-tiger-fangs", "jegged-fist-weapons", "gamefaqs-daguerreo-71891", "skasch-perfect-save-guide", "rapla-ff9-shops-disc3-4"],
+        sourceIds: ["gamefaqs-memoria-71891", "jegged-crystal-world", "rpgclassics-memoria", "elitegrindlab-memoria", "gamefaqs-final-preparations-71891", "gamefaqs-nero-brothers-71891", "gamefaqs-enemy-list-71891", "gamefaqs-item-locations-54996", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-master-synthesist-71891", "gamefaqs-the-final-battle-71891", "gamefaqs-final-battle-79143", "opatil-steal-list", "rpgclassics-synthesis", "rpgclassics-addons", "ffwiki-tiger-fangs", "jinsoku-limited-items", "cavesofnarshe-ff9-disc-4-map", "cour89-daguerreo-shops", "cavesofnarshe-peridot", "neoseeker-item-locations-182566", "kamigame-tiger-fangs", "jegged-fist-weapons", "gamefaqs-daguerreo-71891", "skasch-perfect-save-guide", "rapla-ff9-shops-disc3-4", "rapla-ff9-weapons"],
         preparationGuidance: deathguisePreparationGuidance,
         steps: [
           {

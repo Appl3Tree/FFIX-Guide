@@ -18528,6 +18528,112 @@ if (
   errors.push("Game8's Treno chapter must link its initial and post-tournament shop-table evidence to Glass Armlet, Linen Cuirass, Gold Choker, their routes/objectives, and the Disc II/III walkthrough while preserving live-stock limits.");
 }
 
+const raplaWeaponCrosswalkItems = [
+  { id: "game-item.zorlin-shape", name: "Zorlin Shape" },
+  { id: "game-item.diamond-sword", name: "Diamond Sword" },
+  { id: "game-item.flame-saber", name: "Flame Saber" },
+  { id: "game-item.rune-blade", name: "Rune Blade" },
+  { id: "game-item.javelin", name: "Javelin" },
+  { id: "game-item.trident", name: "Trident" },
+  { id: "game-item.heavy-lance", name: "Heavy Lance" },
+  { id: "game-item.obelisk", name: "Obelisk" },
+  { id: "game-item.mythril-claws", name: "Mythril Claws" },
+  { id: "game-item.scissor-fangs", name: "Scissor Fangs" },
+  { id: "game-item.tiger-fangs", name: "Tiger Fangs" },
+  { id: "game-item.air-racket", name: "Air Racket" },
+  { id: "game-item.magic-racket", name: "Magic Racket" },
+  { id: "game-item.asuras-rod", name: "Asura's Rod" },
+  { id: "game-item.fairy-flute", name: "Fairy Flute" },
+  { id: "game-item.hamelin", name: "Hamelin" },
+  { id: "game-item.cypress-pile", name: "Cypress Pile" },
+  { id: "game-item.octagon-rod", name: "Octagon Rod" },
+  { id: "game-item.silver-fork", name: "Silver Fork" },
+];
+const raplaWeaponCrosswalkItemIds = new Set(raplaWeaponCrosswalkItems.map((item) => item.id));
+const raplaWeaponCrosswalkPathIds = new Set([
+  "item-path.disc-3-stock.mimoza-oeilvert.fairy-flute",
+  "item-path.disc-3-stock.mimoza-oeilvert.mythril-claws",
+  "item-path.disc-3-stock.mimoza-oeilvert.trident",
+  "item-path.disc-3-stock.mimoza-oeilvert.diamond-sword",
+  "item-path.disc-3-stock.mojito-desert-palace.fairy-flute",
+  "item-path.disc-3-stock.mojito-desert-palace.mythril-claws",
+  "item-path.disc-3-stock.mojito-desert-palace.trident",
+  "item-path.disc-3-stock.mojito-desert-palace.diamond-sword",
+  "item-path.disc-3-stock.esto-gaza.diamond-sword",
+  "item-path.disc-3-stock.esto-gaza.flame-saber",
+  "item-path.disc-3-stock.esto-gaza.heavy-lance",
+  "item-path.disc-3-stock.esto-gaza.scissor-fangs",
+  "item-path.disc-3-stock.esto-gaza.silver-fork",
+  "item-path.disc-3-stock.esto-gaza.asuras-rod",
+  "item-path.disc-3-stock.esto-gaza.hamelin",
+  "item-path.disc-3-stock.esto-gaza.octagon-rod",
+  "item-path.disc-3-stock.daguerreo.asuras-rod",
+  "item-path.disc-3-stock.daguerreo.hamelin",
+  "item-path.disc-3-stock.daguerreo.octagon-rod",
+  "item-path.disc-3-stock.daguerreo.obelisk",
+  "item-path.disc-3-stock.daguerreo.rune-blade",
+  "item-path.disc-3-stock.daguerreo.tiger-fangs",
+  "item-path.disc-3-stock.daguerreo.zorlin-shape",
+  "item-path.disc-3-stock.daguerreo.magic-racket",
+  "item-path.disc-3.on-the-high-seas.magic-racket-lindblum-shop",
+  "item-path.disc-3.forgotten-continent.magic-racket-oeilvert-mogshop",
+  "item-path.disc-3.desert-palace.magic-racket-mogshop",
+  "item-path.disc-3.lost-continent.magic-racket-esto-gaza-shop",
+  "item-path.disc-4.return-to-gaia.tiger-fangs-daguerreo-candidate",
+  "item-path.disc-3.portal-to-another-world.zorlin-shape-pandemonium-mogshop",
+  "item-path.disc-3.ipsens-castle.taharka-mythril-claws-steal",
+  "item-path.disc-1.lindblum.freya-starting-javelin",
+  "item-path.disc-1.lindblum.javelin-shop",
+  "item-path.disc-3.ipsens-castle.javelin-chest",
+  "item-path.disc-2.frog-catching-silver-fork",
+  "item-path.disc-3.forgotten-continent.oeilvert-diamond-sword",
+  "item-path.disc-2.return-to-alexandria.tantarian-silver-fork-steal",
+  "item-path.disc-2.journey-to-treno.summit-station-air-racket-shop",
+  "item-path.disc-2.treno.air-racket-shop",
+  "item-path.disc-3.ipsens-castle.air-racket-lift-chest",
+  "item-path.disc-2.conde-petie-mountain-path.hilgigars-fairy-flute-steal",
+  "item-path.disc-3.portal-to-another-world.zorlin-shape-bran-bal-mogshop",
+  "item-path.disc-3.on-the-high-seas.cypress-pile-lindblum-shop",
+  "item-path.disc-3.forgotten-continent.cypress-pile-oeilvert-mogshop",
+  "item-path.disc-3.desert-palace.cypress-pile-mogshop",
+  "item-path.disc-3.lost-continent.cypress-pile-esto-gaza-shop",
+]);
+const raplaWeaponSource = sources.find((source) => source.id === "rapla-ff9-weapons");
+const raplaWeaponSourcePaths = itemAcquisitionPaths.filter((path) => raplaWeaponCrosswalkPathIds.has(path.id));
+const raplaWeaponSourceObjectiveIds = new Set(raplaWeaponSourcePaths.flatMap((path) => path.walkthroughObjectiveIds ?? []));
+const raplaWeaponSourceSections = walkthroughChapters.flatMap((chapter) => chapter.sections.filter((section) => section.steps.some((step) => step.objectiveIds?.some((id) => raplaWeaponSourceObjectiveIds.has(id)))));
+const raplaWeaponRecipes = [
+  { id: "synthesis-recipe.sargatanas", ingredientItemId: "game-item.zorlin-shape" },
+  { id: "synthesis-recipe.masamune", ingredientItemId: "game-item.zorlin-shape" },
+  { id: "synthesis-recipe.save-the-queen", ingredientItemId: "game-item.javelin" },
+  { id: "synthesis-recipe.priests-racket", ingredientItemId: "game-item.air-racket" },
+  { id: "synthesis-recipe.duel-claws", ingredientItemId: "game-item.tiger-fangs" },
+];
+const raplaWeaponPreparationStep = walkthroughChapters
+  .flatMap((chapter) => chapter.sections.flatMap((section) => section.steps))
+  .find((step) => step.id === "preparing-leave-shop-inventory");
+if (
+  raplaWeaponCrosswalkItems.length !== 19 ||
+  !raplaWeaponSource?.url.endsWith("/data/ff_09/item/wep.html") ||
+  !raplaWeaponSource.notes.includes("numeric Disc labels as original PlayStation story periods") ||
+  !raplaWeaponSource.notes.includes("Javelin and Air Racket have earlier named cutoffs") ||
+  !raplaWeaponSource.notes.includes("not live-menu or modern-build verification") ||
+  raplaWeaponCrosswalkItems.some((item) => !gameItems.find((record) => record.id === item.id)?.sourceIds.includes("rapla-ff9-weapons")) ||
+  raplaWeaponCrosswalkPathIds.size !== 46 ||
+  raplaWeaponSourcePaths.length !== raplaWeaponCrosswalkPathIds.size ||
+  raplaWeaponSourcePaths.some((path) => !path.itemId || !raplaWeaponCrosswalkItemIds.has(path.itemId) || !path.sourceIds.includes("rapla-ff9-weapons")) ||
+  [...raplaWeaponSourceObjectiveIds].some((id) => !objectivesById.get(id)?.sourceIds.includes("rapla-ff9-weapons")) ||
+  raplaWeaponSourceSections.some((section) => !section.sourceIds.includes("rapla-ff9-weapons")) ||
+  raplaWeaponRecipes.some((expected) => {
+    const recipe = synthesisRecipes.find((entry) => entry.id === expected.id);
+    return !recipe || !recipe.ingredients.some((ingredient) => ingredient.itemId === expected.ingredientItemId) || !recipe.sourceIds.includes("rapla-ff9-weapons");
+  }) ||
+  !raplaWeaponPreparationStep?.detail?.includes("Rapla's Japanese weapon table defines its numbered discs as original PlayStation periods") ||
+  !raplaWeaponPreparationStep.detail.includes("cannot confirm live stock or current-release behavior")
+) {
+  errors.push("Rapla's original-PlayStation weapon acquisition table must remain linked across its 19 item identities, 46 listed routes, related objectives/walkthrough, and five synthesis-material recipes, with the same-publisher and live-stock caveats.");
+}
+
 const objectiveAccessDependencyCount = objectiveDependencies.filter((dependency) => dependency.kind === "objective-access").length;
 const questPrerequisiteDependencyCount = objectiveDependencies.filter((dependency) => dependency.kind === "quest-prerequisite").length;
 console.log(`FFIX data audit: ${errors.length} error(s), ${warnings.length} coverage warning(s).`);

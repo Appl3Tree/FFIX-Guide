@@ -1,5 +1,11 @@
 # Research sources and method
 
+## Rapla weapon acquisition and cutoff crosswalk (2026-11-05)
+
+- Rapla's directly accessible [Japanese weapon table](https://rapla.cloudfree.jp/data/ff_09/item/wep.html) defines its disc numbers as original PlayStation story periods and distinguishes Esto Gaza's before/after-Desert-Palace stock. Its acquisition table and cutoff appendix list 19 items now cross-linked to the guide's item and route records: Zorlin Shape, Diamond Sword, Flame Saber, Rune Blade, Javelin, Trident, Heavy Lance, Obelisk, Mythril Claws, Scissor Fangs, Tiger Fangs, Air Racket, Magic Racket, Asura's Rod, Fairy Flute, Hamelin, Cypress Pile, Octagon Rod, and Silver Fork.
+- Rapla labels Zorlin Shape's final listed purchase before leaving Terra. Its appendix treats Diamond Sword, Flame Saber, Rune Blade, Trident, Heavy Lance, Obelisk, Mythril Claws, Scissor Fangs, Tiger Fangs, Magic Racket, Asura's Rod, Fairy Flute, Hamelin, Cypress Pile, Octagon Rod, and Silver Fork as purchases ending before Terra entry. Javelin and Air Racket have earlier named purchase cutoffs; the page calls both out as synthesis ingredients. The guide keeps pickup, steal, reward, and late candidate routes separate from shop timing.
+- English item identities are cross-source inferences from names, item stats, sellers, and values; the Japanese page's numeric Disc labels are explicitly original-PlayStation periods. Rapla is also the publisher of the existing Japanese shop and armor tables, so this is additional item-specific evidence from the same publisher, not an independent publisher. It does not verify live stock or modern-release/build parity. No gameplay or game installation was used.
+
 ## Cotton Robe Disc IV Black Cat table cross-check (2026-11-05)
 
 - [icksmehl's Disc IV Shops table](https://www.icksmehl.de/spiele/final-fantasy-9/shops/cd-4/) explicitly lists Baumwollkleid for 1,000 Gil from Armreif + Zipfelmütze in the Black Mage Village Schmiede. Its separate [robe reference](https://www.icksmehl.de/spiele/final-fantasy-9/ausruestung/roben/) maps Baumwollkleid to Cotton Robe by item identity and values, but lists Black Mage Village on CD 2 only. This is a conflict within the same publisher's published references.
