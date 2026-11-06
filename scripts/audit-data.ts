@@ -14525,13 +14525,14 @@ const dragonGateDisc1StockSpecs: [string, string, number][] = [
 const dragonGateDisc1StockPaths = dragonGateDisc1StockSpecs.map(([pathId]) => itemAcquisitionPaths.find((path) => path.id === pathId));
 const dragonGateHiPotionCandidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.lindblum.dragon-gate-hi-potion-shop-candidate");
 const dragonGateDisc1StockSource = sources.find((source) => source.id === "questcompendium-lindblum");
+const icksmehlDisc1ShopSource = sources.find((source) => source.id === "icksmehl-shops-disc-1");
 const dragonGateDisc1StockStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-1.lindblum")
   ?.sections.flatMap((section) => section.steps).find((step) => step.id === "lindblum-base-level-pickups");
 if (
   !dragonGateDisc1StockObjective ||
   dragonGateDisc1StockObjective.category !== "collection" ||
   !dragonGateDisc1StockObjective.chapterIds?.includes("disc-1.lindblum") ||
-  !["gamefaqs-lindblum-71891", "gamefaqs-shops-71891", "questcompendium-lindblum"].every((sourceId) => dragonGateDisc1StockObjective.sourceIds.includes(sourceId)) ||
+  !["gamefaqs-lindblum-71891", "gamefaqs-shops-71891", "icksmehl-shops-disc-1", "questcompendium-lindblum"].every((sourceId) => dragonGateDisc1StockObjective.sourceIds.includes(sourceId)) ||
   dragonGateDisc1StockPaths.some((path, index) => !path ||
     path.itemId !== dragonGateDisc1StockSpecs[index][1] ||
     path.chapterId !== "disc-1.lindblum" ||
@@ -14539,8 +14540,11 @@ if (
     path.availability !== "window-unverified" ||
     path.shopId !== "lindblum.dragons-gate-merchant" ||
     path.cost?.amount !== dragonGateDisc1StockSpecs[index][2] ||
+    !path.conditions?.includes("published Disc I listing") ||
     !path.walkthroughObjectiveIds?.includes("disc-1.lindblum.dragon-gate-shop-stock") ||
-    !path.sourceIds.includes("gamefaqs-shops-71891")) ||
+    !path.sourceIds.includes("gamefaqs-shops-71891") ||
+    !path.sourceIds.includes("icksmehl-shops-disc-1") ||
+    !gameItems.find((item) => item.id === dragonGateDisc1StockSpecs[index][1])?.sourceIds.includes("icksmehl-shops-disc-1")) ||
   !dragonGateDisc1StockPaths.find((path) => path?.itemId === "game-item.soft")?.sourceIds.includes("gamefaqs-lindblum-71891") ||
   !dragonGateHiPotionCandidate ||
   dragonGateHiPotionCandidate.itemId !== "game-item.hi-potion" ||
@@ -14550,13 +14554,18 @@ if (
   !dragonGateHiPotionCandidate.conditions?.includes("source-disputed candidate, not a confirmed purchase route") ||
   !dragonGateHiPotionCandidate.sourceIds.includes("questcompendium-lindblum") ||
   !dragonGateHiPotionCandidate.sourceIds.includes("gamefaqs-shops-71891") ||
+  !icksmehlDisc1ShopSource?.notes.includes("explicitly Disc I shop table") ||
+  !icksmehlDisc1ShopSource.notes.includes("Goldnadel") ||
+  !icksmehlDisc1ShopSource.notes.includes("exact last-access timing") ||
   !dragonGateDisc1StockSource?.notes.includes("Direct retrieval of both pages returned cache misses") ||
   !dragonGateDisc1StockSource.notes.includes("Hi-Potion row conflicts") ||
   !dragonGateDisc1StockStep?.objectiveIds?.includes("disc-1.lindblum.dragon-gate-shop-stock") ||
-  !dragonGateDisc1StockStep.detail?.includes("The separately headed Disc II table documents a later Dragon's Gate inventory") ||
+  !dragonGateDisc1StockStep.detail?.includes("icksmehl's explicitly Disc I shop table") ||
+  !dragonGateDisc1StockStep.detail.includes("exact last-access timing") ||
+  !dragonGateDisc1StockStep.detail?.includes("The separately headed GameFAQs Disc II table documents a later Dragon's Gate inventory") ||
   !dragonGateDisc1StockStep.detail.includes("check the displayed menu")
 ) {
-  errors.push("The first-visit Dragon's Gate routes must cover the seven priced GameFAQs supplies while keeping Quest Compendium's unpriced Hi-Potion claim as a source-disputed candidate.");
+  errors.push("The first-visit Dragon's Gate routes must retain the seven priced GameFAQs/icksmehl Disc I listings while keeping Quest Compendium's unpriced Hi-Potion claim as a source-disputed candidate.");
 }
 const returnLindblumShopObjective = objectivesById.get("disc-2.return-to-lindblum.optional-shop-stock");
 const returnLindblumShopSpecs: [string, string, number, string][] = [

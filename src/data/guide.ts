@@ -456,7 +456,7 @@ const objectiveRecords: GameObjective[] = [
     id: "disc-1.lindblum.dragon-gate-shop-stock",
     title: "Review the Dragon's Gate merchant's first-visit supplies",
     category: "collection",
-    sourceIds: ["gamefaqs-lindblum-71891", "gamefaqs-shops-71891", "questcompendium-lindblum"],
+    sourceIds: ["gamefaqs-lindblum-71891", "gamefaqs-shops-71891", "icksmehl-shops-disc-1", "questcompendium-lindblum"],
     chapterIds: ["disc-1.lindblum"],
     profileIds: ["comprehensive", "perfect", "custom"],
     verification: "partial",
