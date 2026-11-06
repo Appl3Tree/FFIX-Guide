@@ -3258,6 +3258,11 @@ test("Atla, Treno, Lindblum, Black Mage Village, and Esto Gaza shop paths link t
   const trenoGlassArmletPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.treno.glass-armlet-shop");
   const trenoGlassArmletCandidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.card-tournament.glass-armlet-treno-candidate");
   const lindblumGlassArmletCandidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.aerial-exploration.glass-armlet-lindblum-candidate");
+  const lindblumGlassArmletObjective = objectives.find((objective) => objective.id === "disc-3.aerial-exploration.glass-armlet-lindblum-stock-check");
+  const lindblumGlassArmletSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.aerial-exploration")
+    ?.sections.find((section) => section.id === "aerial-lindblum-and-airship");
+  const lindblumGlassArmletStep = getStep("disc-3.aerial-exploration", "aerial-plan-route");
+  const gamefaqsGlassArmletItemAbilitySource = sources.find((source) => source.id === "gamefaqs-item-ability-10332");
   const alexandriaGlassArmletPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.the-home-front.glass-armlet-alexandria-shop");
   const nyusukeArmGear = sources.find((source) => source.id === "nyusuke-arm-gear");
   const drsliceTrenoArmory = sources.find((source) => source.id === "drslice-treno-armory");
@@ -3297,6 +3302,13 @@ test("Atla, Treno, Lindblum, Black Mage Village, and Esto Gaza shop paths link t
   assert.ok(lindblumGlassArmletCandidate?.sourceIds.includes("drslice-lindblum-disc3-armory"));
   assert.ok(lindblumGlassArmletCandidate?.sourceIds.includes("neoseeker-lindblum-shops"));
   assert.ok(lindblumGlassArmletCandidate?.sourceIds.includes("cour89-lindblum-shops"));
+  assert.ok(lindblumGlassArmletCandidate?.sourceIds.includes("gamefaqs-item-ability-10332"));
+  assert.ok(lindblumGlassArmletCandidate?.conditions.includes("not Disc III or Switch stock evidence"));
+  assert.ok(lindblumGlassArmletObjective?.sourceIds.includes("gamefaqs-item-ability-10332"));
+  assert.ok(lindblumGlassArmletSection?.sourceIds.includes("gamefaqs-item-ability-10332"));
+  assert.match(gamefaqsGlassArmletItemAbilitySource?.notes ?? "", /hosted under GameFAQs' Nintendo Switch listing.*identifies itself as an Item \+ Ability FAQ for PlayStation \(PS\), version 0\.9\.2, updated 2001-01-20/);
+  assert.match(gamefaqsGlassArmletItemAbilitySource?.notes ?? "", /Glass Armlet row lists a 250-Gil purchase at Lindblum and Burmecia without disc timing/);
+  assert.match(lindblumGlassArmletStep?.detail ?? "", /PGregory's GameFAQs Item \+ Ability FAQ also lists a 250-Gil Lindblum purchase without disc timing.*does not confirm Disc III or Switch stock/);
   assert.ok(lindblumGlassArmletCandidate?.walkthroughObjectiveIds?.includes("disc-3.aerial-exploration.glass-armlet-lindblum-stock-check"));
   assert.match(lindblumGlassArmletCandidate?.conditions ?? "", /DrSlice's Disc III Dragoos's Armory table also omits it/);
   assert.match(lindblumGlassArmletCandidate?.conditions ?? "", /Neoseeker's search-indexed Lindblum page/);

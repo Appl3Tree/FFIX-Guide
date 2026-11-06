@@ -8177,6 +8177,7 @@ if (
 }
 const glassArmletDisc3LindblumStockObjective = objectivesById.get("disc-3.aerial-exploration.glass-armlet-lindblum-stock-check");
 const glassArmletDisc3LindblumStockStep = glassArmletDisc3LindblumSection?.steps.find((step) => step.id === "aerial-plan-route");
+const gamefaqsGlassArmletItemAbilitySource = sources.find((source) => source.id === "gamefaqs-item-ability-10332");
 if (
   !glassArmletCour89LindblumSource?.notes.includes("Glass Armlet for 250 Gil in both the Disc I and Disc II inventories") ||
   !glassArmletCour89LindblumSource.notes.includes("omit it from the combined Disc III–IV inventory") ||
@@ -8203,6 +8204,19 @@ if (
   !glassArmletDisc3LindblumStockStep?.detail?.includes("table-only counterevidence, so keep the Disc III candidate unverified")
 ) {
   errors.push("Papastew's general Lindblum seller listing and Cour89's later-stock table omission must remain linked to the unverified Glass Armlet candidate.");
+}
+if (
+  !gamefaqsGlassArmletItemAbilitySource?.notes.includes("hosted under GameFAQs' Nintendo Switch listing") ||
+  !gamefaqsGlassArmletItemAbilitySource.notes.includes("identifies itself as an Item + Ability FAQ for PlayStation (PS), version 0.9.2, updated 2001-01-20") ||
+  !gamefaqsGlassArmletItemAbilitySource.notes.includes("Glass Armlet row lists a 250-Gil purchase at Lindblum and Burmecia without disc timing") ||
+  !gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("gamefaqs-item-ability-10332") ||
+  !glassArmletDisc3LindblumCandidate?.sourceIds.includes("gamefaqs-item-ability-10332") ||
+  !glassArmletDisc3LindblumCandidate?.conditions.includes("not Disc III or Switch stock evidence") ||
+  !glassArmletDisc3LindblumStockObjective?.sourceIds.includes("gamefaqs-item-ability-10332") ||
+  !glassArmletDisc3LindblumSection?.sourceIds.includes("gamefaqs-item-ability-10332") ||
+  !glassArmletDisc3LindblumStockStep?.detail?.includes("does not confirm Disc III or Switch stock")
+) {
+  errors.push("The GameFAQs PlayStation item/ability FAQ's undated Lindblum Glass Armlet listing must stay linked as seller/price evidence only, not Disc III or Switch stock proof.");
 }
 const kamigameGlassArmletSource = sources.find((source) => source.id === "kamigame-glass-armlet");
 if (
