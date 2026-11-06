@@ -2158,9 +2158,9 @@ const objectiveRecords: GameObjective[] = [
   },
   {
     id: "disc-3.the-home-front.alexandria-weapon-shop-stock",
-    title: "Check Alexandria's later weapon stock for Plate Mail, Mythril Dagger, or Ritual Hat",
+    title: "Review Alexandria's Disc III–IV weapon stock for equipment, abilities, and inventory needs",
     category: "collection",
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-shops", "rpgclassics-armor"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-shops", "rpgclassics-armor", "drslice-alexandria-armory", "ffwiki-shops"],
     chapterIds: ["disc-3.the-home-front"],
     profileIds: ["comprehensive", "custom", "perfect"],
     verification: "partial",

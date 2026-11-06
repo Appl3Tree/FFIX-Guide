@@ -1,5 +1,11 @@
 # Research sources and method
 
+## Alexandria Disc III–IV weapon-stock crosswalk (2026-11-06)
+
+- [GameFAQs Items](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/items) names Alexandria as a seller for Ice Staff, Mythril Gloves, Thunder Gloves, Twist Headband, Barbut, Mythril Helm, and Gold Helm. Its [Disc III–IV Alexandria Shops table](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops) prices those seven at 980, 980, 1,200, 1,200, 600, 1,000, and 1,800 Gil. [DrSlice's Alexandria (Disk 3) armory](https://www.drslice.com/games/ff9/shop/36?d=1&o=buy) independently agrees on those seven sellers and prices except Barbut: it lists 330 Gil, while GameFAQs Items shows a separate 300-Gil buy figure. The new route records use the detailed later-stock table's 600-Gil figure and keep the discrepancy visible.
+- The same source comparison found two additional candidates. GameFAQs Items names Alexandria for Brigandine, but its detailed later-shop table omits it; Final Fantasy Wiki's indexed table gives 4,300 Gil, while DrSlice lists 4,380. DrSlice also lists Linen Cuirass for 800 Gil, which GameFAQs Items/Shops and Final Fantasy Wiki omit from the Alexandria seller list. Both remain `window-unverified` candidates with displayed stock and price unresolved.
+- Added the seven table-backed Disc III Alexandria paths, the two disputed candidates, and links from all Alexandria weapon-shop paths to the existing stock-review objective. Added the six missing equipment-ability chapter index entries. Published PlayStation tables do not establish live menus or modern-release behavior.
+
 ## Guest-character equipment reference crosswalk (2026-11-06)
 
 - [GameFAQs Items](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/items) explains that gray item locations can be equipment permanently locked to guest characters. Its rows list Cinna's Hammer and Blank's Iron Sword as unequippable, Marcus's Iron Sword without that qualifier, and Beatrix's Disc II Iron Helm, Chain Mail, Desert Boots, and Save the Queen as unequippable.

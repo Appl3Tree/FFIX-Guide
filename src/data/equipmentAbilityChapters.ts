@@ -499,7 +499,8 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-2.journey-to-treno",
     "disc-2.treno",
     "disc-2.journey-to-cleyra",
-    "disc-2.return-to-lindblum"
+    "disc-2.return-to-lindblum",
+    "disc-3.the-home-front"
   ],
   "game-item.madain-ring": [
     "disc-2.treno",
@@ -1087,7 +1088,8 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-2.treno",
     "disc-2.cleyra",
     "disc-2.return-to-lindblum",
-    "disc-2.outer-continent"
+    "disc-2.outer-continent",
+    "disc-3.the-home-front"
   ],
   "game-item.high-mage-staff": [
     "disc-3.aerial-exploration",
@@ -1123,6 +1125,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
   ],
   "game-item.gold-helm": [
     "disc-2.cleyra",
+    "disc-3.the-home-front",
     "disc-3.card-tournament",
     "disc-4.return-to-gaia"
   ],
@@ -1306,6 +1309,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-4.memoria"
   ],
   "game-item.twist-headband": [
+    "disc-3.the-home-front",
     "disc-3.aerial-exploration",
     "disc-4.return-to-gaia"
   ],
@@ -1343,6 +1347,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-2.journey-to-cleyra",
     "disc-2.cleyra",
     "disc-2.return-to-lindblum",
+    "disc-3.the-home-front",
     "disc-4.return-to-gaia"
   ],
   "game-item.thunder-gloves": [
@@ -1352,12 +1357,14 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
   ],
   "game-item.mythril-helm": [
     "disc-2.cleyra",
-    "disc-2.return-to-lindblum"
+    "disc-2.return-to-lindblum",
+    "disc-3.the-home-front"
   ],
   "game-item.barbut": [
     "disc-2.journey-to-treno",
     "disc-2.treno",
-    "disc-2.journey-to-cleyra"
+    "disc-2.journey-to-cleyra",
+    "disc-3.the-home-front"
   ],
   "game-item.bronze-vest": [
     "disc-1.lindblum",

@@ -4714,7 +4714,7 @@ export const gameItems: GameItem[] = ([
   { id: "game-item.peridot", name: "Peridot", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-enemy-list-71891", "cavesofnarshe-peridot", "gamefaqs-item-locations-54996", "gamefaqs-pinnacle-rocks-71891", "jegged-pinnacle-rocks", "gamerguides-pinnacle-rocks", "rpgclassics-pinnacle-rocks", "gamefaqs-outer-continent-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-on-the-high-seas-71891", "jegged-blue-narciss", "rpgclassics-synthesis", "jegged-synthesis", "ffexodus-synthesis"], verification: "partial" },
   { id: "game-item.opal", name: "Opal", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-enemy-list-71891", "rpgclassics-synthesis", "ffexodus-synthesis"], verification: "partial" },
   { id: "game-item.topaz", name: "Topaz", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-enemy-list-71891", "rpgclassics-synthesis", "ffexodus-synthesis"], verification: "partial" },
-  { id: "game-item.linen-cuirass", name: "Linen Cuirass", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "cavesofnarshe-ff9-disc-2-map", "gamefaqs-cargo-ship-71891", "jegged-cargo-ship", "rpgclassics-bestiary-a-c", "rpgclassics-shops", "ffwiki-lindblum", "neoseeker-lindblum-shops", "elitegrindlab-cargo-ship", "ffuniverse-ff9-guide", "cour89-lindblum-shops", "gamefaqs-synthesis-xiamut-38565", "papastew-ff9-armor", "ffdic-linen-cuirass", "rapla-ff9-armor", "ffsky-armor-shops", "gorillawiki-treno-shops", "game8-treno-card-tournament"], verification: "partial" },
+  { id: "game-item.linen-cuirass", name: "Linen Cuirass", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "cavesofnarshe-ff9-disc-2-map", "gamefaqs-cargo-ship-71891", "jegged-cargo-ship", "rpgclassics-bestiary-a-c", "rpgclassics-shops", "ffwiki-lindblum", "ffwiki-shops", "drslice-alexandria-armory", "neoseeker-lindblum-shops", "elitegrindlab-cargo-ship", "ffuniverse-ff9-guide", "cour89-lindblum-shops", "gamefaqs-synthesis-xiamut-38565", "papastew-ff9-armor", "ffdic-linen-cuirass", "rapla-ff9-armor", "ffsky-armor-shops", "gorillawiki-treno-shops", "game8-treno-card-tournament"], verification: "partial" },
   { id: "game-item.gold-choker", name: "Gold Choker", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "gamefaqs-item-ability-10332", "gamefaqs-equipment-33383", "gamefaqs-synthesis-xiamut-38565", "rpgclassics-synthesis", "drslice-black-cat-synthesis-disc4", "jegged-synthesis", "ffwiki-synthesis", "vgkami-synthesis", "vriske-synthesis", "ff9guide-eidolons", "meristation-ff9-daguerreo-985845699", "drslice-daguerreo-synthesis-disc3", "cour89-daguerreo-shops", "kamigame-gold-choker", "jinsoku-accessory-list", "gorillawiki-treno-shops", "ffuniverse-ff9-guide", "ffmaster-synthesis", "game8-treno-card-tournament", "game8-lindblum-rebuilt", "ffexodus-synthesis"], verification: "partial" },
   { id: "game-item.ore", name: "Ore", category: "consumable", sourceIds: ["gamefaqs-items-71891", "gamefaqs-enemy-list-71891", "gamefaqs-chocobo-hot-cold-71891", ...lindblumFirstVisitPickupSources, "rpgclassics-synthesis", "jegged-synthesis", "gamefaqs-the-aftermath-71891"], verification: "partial" },
   { id: "game-item.anklet", name: "Anklet", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "gamefaqs-desert-palace-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-treno-auction-71891", "jegged-returning-desert-palace", "rpgclassics-synthesis", "jegged-synthesis", "gorillawiki-treno-shops", "ffexodus-synthesis"], verification: "partial" },
@@ -4764,7 +4764,7 @@ export const gameItems: GameItem[] = ([
   { id: "game-item.fairy-flute", name: "Fairy Flute", category: "equipment", sourceIds: fairyFluteReferenceSources, verification: "partial" },
   { id: "game-item.healing-rod", name: "Healing Rod", category: "equipment", sourceIds: [...iifaTreeSources, "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "gamefaqs-shop-lists-9772", "gamefaqs-equipment-33383", "cavesofnarshe-ff9-rods", "rpgclassics-weapons", "rpgclassics-shops"], verification: "partial" },
   { id: "game-item.lamias-flute", name: "Lamia's Flute", category: "equipment", sourceIds: [...iifaTreeSources, "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "cavesofnarshe-ff9-flutes", "rpgclassics-weapons", "rpgclassics-shops"], verification: "partial" },
-  { id: "game-item.brigandine", name: "Brigandine", category: "equipment", sourceIds: [...iifaTreeSources, "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "cavesofnarshe-ff9-brigandine", "rpgclassics-armor", "rpgclassics-shops"], verification: "partial" },
+  { id: "game-item.brigandine", name: "Brigandine", category: "equipment", sourceIds: [...iifaTreeSources, "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "cavesofnarshe-ff9-brigandine", "rpgclassics-armor", "rpgclassics-shops", "ffwiki-shops", "drslice-alexandria-armory"], verification: "partial" },
   { id: "game-item.magician-cloak", name: "Magician Cloak", category: "equipment", sourceIds: ["gamefaqs-iifa-tree-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565", "ffwiki-magician-cloak"], verification: "partial" },
   { id: "game-item.mage-staff", name: "Mage Staff", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "gamefaqs-ipsens-castle-71891", "jegged-ipsens-castle", "rpgclassics-shops"], verification: "partial" },
   { id: "game-item.mythril-claws", name: "Mythril Claws", category: "equipment", sourceIds: [...finalStockSources, "gamefaqs-ipsens-castle-71891", "rpgclassics-bestiary-t-z", "rapla-ff9-weapons"], verification: "partial" },
@@ -4842,7 +4842,7 @@ export const gameItems: GameItem[] = ([
   { id: "game-item.genji-gloves", name: "Genji Gloves", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-perfect-game-41181", "gamefaqs-memoria-71891", "jegged-memoria-nova-dragon", "gamefaqs-chocobo-hot-cold-71891"], verification: "partial" },
   { id: "game-item.black-robe", name: "Black Robe", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-memoria-71891", "jegged-memoria-nova-dragon", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "elitegrindlab-synthesis", "ffexodus-synthesis", "icksmehl-shops-disc-4", "icksmehl-equipment-robes", "icksmehl-armlets"], verification: "partial" },
   { id: "game-item.black-belt", name: "Black Belt", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-memoria-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "rpgclassics-addons", "jegged-crystal-world", "gorillawiki-treno-shops", "ffexodus-synthesis"], verification: "partial" },
-  { id: "game-item.twist-headband", name: "Twist Headband", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "drslice-daguerreo-armory"], verification: "partial" },
+  { id: "game-item.twist-headband", name: "Twist Headband", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "drslice-daguerreo-armory", "drslice-alexandria-armory"], verification: "partial" },
   { id: "game-item.duel-claws", name: "Duel Claws", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-memoria-71891", "jegged-crystal-world"], verification: "partial" },
   { id: "game-item.genji-helmet", name: "Genji Helmet", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-perfect-game-41181", "gamefaqs-memoria-71891", "jegged-memoria-nova-dragon", "rpgclassics-memoria", "gamefaqs-chocobo-hot-cold-71891"], verification: "partial" },
   { id: "game-item.gluttons-robe", name: "Glutton's Robe", category: "equipment", sourceIds: [...new Set([...gluttonsRobeSynthesisSources, "elitegrindlab-qus-marsh", "rpgclassics-bestiary-n-s"]), "ffexodus-synthesis", "icksmehl-shops-disc-4", "icksmehl-equipment-robes"], verification: "partial" },
@@ -4880,9 +4880,9 @@ export const gameItems: GameItem[] = ([
   { id: "game-item.rune-tooth", name: "Rune Tooth", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-shop-lists-9772", "rpgclassics-synthesis", "ffwiki-synthesis", "ffuniverse-ff9-guide", "gorillawiki-treno-shops"], verification: "partial" },
   { id: "game-item.gauntlets", name: "Gauntlets", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "ffwiki-synthesis", "jegged-synthesis", "ffuniverse-ff9-guide"], verification: "partial" },
   { id: "game-item.brave-suit", name: "Brave Suit", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-shop-lists-9772", "rpgclassics-synthesis", "ffwiki-synthesis", "ffuniverse-ff9-guide", "ffmaster-synthesis"], verification: "partial" },
-  { id: "game-item.mythril-gloves", name: "Mythril Gloves", category: "equipment", sourceIds: [...new Set(["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-shop-lists-9772", "gamefaqs-equipment-33383", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "cavesofnarshe-hunt-enemies", "cavesofnarshe-hunt-walkthrough", "ffuniverse-ff9-guide", "icksmehl-shops-disc-1", "icksmehl-equipment-gloves", ...grottoHiddenEquipmentSources]), "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
+  { id: "game-item.mythril-gloves", name: "Mythril Gloves", category: "equipment", sourceIds: [...new Set(["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-shop-lists-9772", "gamefaqs-equipment-33383", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "drslice-alexandria-armory", "cavesofnarshe-hunt-enemies", "cavesofnarshe-hunt-walkthrough", "ffuniverse-ff9-guide", "icksmehl-shops-disc-1", "icksmehl-equipment-gloves", ...grottoHiddenEquipmentSources]), "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.mythril-rod", name: "Mythril Rod", category: "equipment", sourceIds: ["gamefaqs-equipment-33383", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-abilities-71891", "gamefaqs-item-ability-10332", "jegged-esto-gaza", "ffuniverse-ff9-guide", "rpgclassics-abilities", "rpgclassics-shops"], verification: "partial" },
-  { id: "game-item.gold-helm", name: "Gold Helm", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "gamefaqs-cleyra-71891", "jegged-cleyra", "gamerguides-cleyra", "elitegrindlab-cleyra", "gamefaqs-item-ability-10332"], verification: "partial" },
+  { id: "game-item.gold-helm", name: "Gold Helm", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "drslice-alexandria-armory", "gamefaqs-cleyra-71891", "jegged-cleyra", "gamerguides-cleyra", "elitegrindlab-cleyra", "gamefaqs-item-ability-10332"], verification: "partial" },
   { id: "game-item.rosetta-ring", name: "Rosetta Ring", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-ability-10332", "gamefaqs-chocobo-hot-cold-71891", "jegged-chocobo-mountain-cracks", "gamefaqs-stellazzio-71891", "gamefaqs-aerial-exploration-71891", "gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters", "gamefaqs-shops-71891", "rpgclassics-synthesis"], verification: "partial" },
   { id: "game-item.ritual-hat", name: "Ritual Hat", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "gamefaqs-abilities-71891", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-armor", "rpgclassics-shops", "gamefaqs-madain-sari-71891", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.partisan", name: "Partisan", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
@@ -4890,16 +4890,16 @@ export const gameItems: GameItem[] = ([
   { id: "game-item.stardust-rod", name: "Stardust Rod", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-shop-lists-9772", "gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "cavesofnarshe-ff9-rods", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.multina-racket", name: "Multina Racket", category: "equipment", sourceIds: [...southGateDisc1Sources, ...southGateDisc3Sources, "gamefaqs-equipment-33383", "gamefaqs-items-71891", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.flame-staff", name: "Flame Staff", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-equipment-33383", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-2-map", "cavesofnarshe-ff9-disc-3-map", "opatil-conde-petie-map", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
-  { id: "game-item.ice-staff", name: "Ice Staff", category: "equipment", sourceIds: [...iceStaffReferenceSources, "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
+  { id: "game-item.ice-staff", name: "Ice Staff", category: "equipment", sourceIds: [...iceStaffReferenceSources, "gamefaqs-synthesis-xiamut-38565", "drslice-alexandria-armory"], verification: "partial" },
   { id: "game-item.needle-fork", name: "Needle Fork", category: "equipment", sourceIds: ["gamefaqs-equipment-33383", "gamefaqs-items-71891", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-2-map", "cavesofnarshe-hunt-enemies", "cavesofnarshe-hunt-walkthrough", "rpgclassics-shops"], verification: "partial" },
   { id: "game-item.mythril-armlet", name: "Mythril Armlet", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-alexandria-71891", "gamefaqs-pinnacle-rocks-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "rpgclassics-armor", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "drslice-daguerreo-armory", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
-  { id: "game-item.thunder-gloves", name: "Thunder Gloves", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-cleyra-71891", "jegged-cleyra", "gamerguides-cleyra", "elitegrindlab-cleyra", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
+  { id: "game-item.thunder-gloves", name: "Thunder Gloves", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "drslice-alexandria-armory", "gamefaqs-cleyra-71891", "jegged-cleyra", "gamerguides-cleyra", "elitegrindlab-cleyra", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.mages-hat", name: "Mage's Hat", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
-  { id: "game-item.mythril-helm", name: "Mythril Helm", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
+  { id: "game-item.mythril-helm", name: "Mythril Helm", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565", "drslice-alexandria-armory"], verification: "partial" },
   { id: "game-item.eye-drops", name: "Eye Drops", category: "consumable", sourceIds: [...new Set([...daliUndergroundSources, ...evilForestPickupSources, ...ipsensMogshopReentrySources, "gamefaqs-items-71891", "gamefaqs-shops-71891", "icksmehl-shops-disc-1", "rpgclassics-shops", "cavesofnarshe-ff9-disc-2-map", "gamefaqs-enemy-list-71891", "gamefaqs-ice-cavern-71891", "jegged-ice-cavern", ...plantBrainEyeDropsStealSources]), "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.annoyntment", name: "Annoyntment", category: "consumable", sourceIds: [...ipsensMogshopReentrySources, "gamefaqs-enemy-list-71891", "jegged-bestiary-ogre", "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "cavesofnarshe-ff9-disc-2-map", "gamefaqs-cleyra-71891", "jegged-cleyra", "gamerguides-cleyra", "elitegrindlab-cleyra", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.headgear", name: "Headgear", category: "equipment", sourceIds: [...headgearReferenceSources, ...atlaDisc2ShopSources], verification: "partial" },
-  { id: "game-item.barbut", name: "Barbut", category: "equipment", sourceIds: atlaDisc2ShopSources, verification: "partial" },
+  { id: "game-item.barbut", name: "Barbut", category: "equipment", sourceIds: [...atlaDisc2ShopSources, "drslice-alexandria-armory"], verification: "partial" },
   { id: "game-item.barette", name: "Barette", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-abilities-71891", "gamefaqs-ipsens-castle-71891", "gamefaqs-chocobo-hot-cold-71891", "jegged-ipsens-castle", "jegged-add-ons", "rpgclassics-addons", "rpgclassics-synthesis", "ffexodus-synthesis", "gorillawiki-treno-shops"], verification: "partial" },
   { id: "game-item.bronze-vest", name: "Bronze Vest", category: "equipment", sourceIds: [...new Set([...atlaDisc2ShopSources, ...lindblumFirstVisitPickupSources, ...grottoHiddenEquipmentSources, "gamefaqs-shops-71891", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565"])], verification: "partial" },
   { id: "game-item.iron-sword", name: "Iron Sword", category: "equipment", sourceIds: ["gamefaqs-equipment-33383", "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "ffwiki-lindblum"], verification: "partial" },
@@ -5322,6 +5322,114 @@ const plateMailAdditionalPaths: ItemAcquisitionPath[] = [
     conditions: "GameFAQs Shops says Mojito's Desert Palace Mogshop carries Mimoza's wares, with Rising Sun added, and lists Plate Mail for 2,320 Gil. The Items page omits this seller from Plate Mail's Where Found row; keep the shop-table route separate. The Desert Palace becomes inaccessible after the Shimmering Island transition.",
     walkthroughObjectiveIds: ["disc-3.preparing-to-leave.final-stock-ability-review"],
     sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-armor"],
+  },
+];
+
+const alexandriaLateWeaponShopPaths: ItemAcquisitionPath[] = [
+  {
+    id: "item-path.disc-3.the-home-front.ice-staff-alexandria-shop",
+    itemId: "game-item.ice-staff",
+    chapterId: "disc-3.the-home-front",
+    method: "shop",
+    quantity: 1,
+    availability: "repeatable",
+    shopId: "alexandria.weapon-shop.disc-3-4",
+    shopName: "Alexandria Weapon Shop (Discs III–IV)",
+    cost: { currency: "gil", amount: 980 },
+    conditions: "GameFAQs Items lists Alexandria as a seller, and GameFAQs Shops lists Ice Staff for 980 Gil in Alexandria's Disc III–IV weapon stock. DrSlice's Alexandria (Disk 3) table agrees on the item and price; current-release menu behavior remains unchecked.",
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "drslice-alexandria-armory"],
+  },
+  {
+    id: "item-path.disc-3.the-home-front.mythril-gloves-alexandria-shop",
+    itemId: "game-item.mythril-gloves",
+    chapterId: "disc-3.the-home-front",
+    method: "shop",
+    quantity: 1,
+    availability: "repeatable",
+    shopId: "alexandria.weapon-shop.disc-3-4",
+    shopName: "Alexandria Weapon Shop (Discs III–IV)",
+    cost: { currency: "gil", amount: 980 },
+    conditions: "GameFAQs Items lists Alexandria as a seller, and GameFAQs Shops lists Mythril Gloves for 980 Gil in Alexandria's Disc III–IV weapon stock. DrSlice's Alexandria (Disk 3) table agrees on the item and price; current-release menu behavior remains unchecked.",
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "drslice-alexandria-armory"],
+  },
+  {
+    id: "item-path.disc-3.the-home-front.thunder-gloves-alexandria-shop",
+    itemId: "game-item.thunder-gloves",
+    chapterId: "disc-3.the-home-front",
+    method: "shop",
+    quantity: 1,
+    availability: "repeatable",
+    shopId: "alexandria.weapon-shop.disc-3-4",
+    shopName: "Alexandria Weapon Shop (Discs III–IV)",
+    cost: { currency: "gil", amount: 1200 },
+    conditions: "GameFAQs Items lists Alexandria as a seller, and GameFAQs Shops lists Thunder Gloves for 1,200 Gil in Alexandria's Disc III–IV weapon stock. DrSlice's Alexandria (Disk 3) table agrees on the item and price; current-release menu behavior remains unchecked.",
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "drslice-alexandria-armory"],
+  },
+  {
+    id: "item-path.disc-3.the-home-front.twist-headband-alexandria-shop",
+    itemId: "game-item.twist-headband",
+    chapterId: "disc-3.the-home-front",
+    method: "shop",
+    quantity: 1,
+    availability: "repeatable",
+    shopId: "alexandria.weapon-shop.disc-3-4",
+    shopName: "Alexandria Weapon Shop (Discs III–IV)",
+    cost: { currency: "gil", amount: 1200 },
+    conditions: "GameFAQs Items lists Alexandria as a seller, and GameFAQs Shops lists Twist Headband for 1,200 Gil in Alexandria's Disc III–IV weapon stock. DrSlice's Alexandria (Disk 3) table agrees on the item and price; current-release menu behavior remains unchecked.",
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "drslice-alexandria-armory"],
+  },
+  {
+    id: "item-path.disc-3.the-home-front.barbut-alexandria-shop",
+    itemId: "game-item.barbut",
+    chapterId: "disc-3.the-home-front",
+    method: "shop",
+    quantity: 1,
+    availability: "repeatable",
+    shopId: "alexandria.weapon-shop.disc-3-4",
+    shopName: "Alexandria Weapon Shop (Discs III–IV)",
+    cost: { currency: "gil", amount: 600 },
+    conditions: "GameFAQs Shops lists Barbut for 600 Gil in Alexandria's Disc III–IV weapon stock. The GameFAQs Items table has a separate 300-Gil buy figure, and DrSlice's Alexandria (Disk 3) table lists 330 Gil. The route keeps the detailed later-shop table's price and records the conflict; check the active release's displayed price.",
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "drslice-alexandria-armory"],
+  },
+  {
+    id: "item-path.disc-3.the-home-front.mythril-helm-alexandria-shop",
+    itemId: "game-item.mythril-helm",
+    chapterId: "disc-3.the-home-front",
+    method: "shop",
+    quantity: 1,
+    availability: "repeatable",
+    shopId: "alexandria.weapon-shop.disc-3-4",
+    shopName: "Alexandria Weapon Shop (Discs III–IV)",
+    cost: { currency: "gil", amount: 1000 },
+    conditions: "GameFAQs Items lists Alexandria as a seller, and GameFAQs Shops lists Mythril Helm for 1,000 Gil in Alexandria's Disc III–IV weapon stock. DrSlice's Alexandria (Disk 3) table agrees on the item and price; current-release menu behavior remains unchecked.",
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "drslice-alexandria-armory"],
+  },
+  {
+    id: "item-path.disc-3.the-home-front.gold-helm-alexandria-shop",
+    itemId: "game-item.gold-helm",
+    chapterId: "disc-3.the-home-front",
+    method: "shop",
+    quantity: 1,
+    availability: "repeatable",
+    shopId: "alexandria.weapon-shop.disc-3-4",
+    shopName: "Alexandria Weapon Shop (Discs III–IV)",
+    cost: { currency: "gil", amount: 1800 },
+    conditions: "GameFAQs Items lists Alexandria as a seller, and GameFAQs Shops lists Gold Helm for 1,800 Gil in Alexandria's Disc III–IV weapon stock. DrSlice's Alexandria (Disk 3) table agrees on the item and price; current-release menu behavior remains unchecked.",
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "drslice-alexandria-armory"],
+  },
+  {
+    id: "item-path.disc-3.the-home-front.linen-cuirass-alexandria-candidate",
+    itemId: "game-item.linen-cuirass",
+    chapterId: "disc-3.the-home-front",
+    method: "shop",
+    quantity: 1,
+    availability: "window-unverified",
+    shopId: "alexandria.weapon-shop.disc-3-4",
+    shopName: "Alexandria Weapon Shop (reported Disc III stock)",
+    cost: { currency: "gil", amount: 800 },
+    conditions: "DrSlice's Alexandria (Disk 3) armory table lists Linen Cuirass for 800 Gil. GameFAQs Items does not name Alexandria among its Linen Cuirass sellers, and its detailed Alexandria Disc III–IV weapon table omits the item; Final Fantasy Wiki's indexed Alexandria table also omits it. Keep this as a source-disputed candidate and inspect the active release's displayed stock; 800 Gil is DrSlice's reported price, not a cross-source price.",
+    walkthroughObjectiveIds: ["disc-3.the-home-front.alexandria-weapon-shop-stock"],
+    sourceIds: ["drslice-alexandria-armory", "gamefaqs-items-71891", "gamefaqs-shops-71891", "ffwiki-shops"],
   },
 ];
 
@@ -6238,7 +6346,7 @@ const iifaTreeShopRecoveryInputs = ([
   ["item-path.disc-3.card-tournament.lamias-flute-treno-shop", "game-item.lamias-flute", "disc-3.card-tournament", "shop", "treno.weapon-shop.disc-3-4", "Treno Weapon Shop (Discs III–IV)", 3800, "repeatable", "Treno lists Lamia's Flute in its Disc III–IV weapon stock.", "cavesofnarshe-ff9-flutes"],
   ["item-path.disc-3.aerial-exploration.lamias-flute-lindblum-shop", "game-item.lamias-flute", "disc-3.aerial-exploration", "shop", "lindblum.weapon-shop.disc-3-4", "Lindblum Weapon/Item Shop (Discs III–IV)", 3800, "repeatable", "Lindblum lists Lamia's Flute in its Disc III–IV weapon stock.", "cavesofnarshe-ff9-flutes"],
   ["item-path.disc-3.ipsens-castle.lamias-flute-mogshop", "game-item.lamias-flute", "disc-3.ipsens-castle", "mogshop", "ipsens-castle.kumool-mogshop", "Kumool's Mogshop (Ipsen's Castle)", 3800, "repeatable", "GameFAQs' Equipment List explicitly lists Lamia's Flute at Kumool's Mogshop on Disc III/IV; icksmehl.de independently lists it in the Disc IV inventory. GameFAQs Shops and RPGClassics list the 3,800-Gil price. Release-specific behavior remains unverified.", "cavesofnarshe-ff9-flutes"],
-  ["item-path.disc-3.the-home-front.brigandine-alexandria-shop", "game-item.brigandine", "disc-3.the-home-front", "shop", "alexandria.weapon-shop.disc-3-4", "Alexandria Weapon Shop (Discs III–IV)", 4300, "repeatable", "Alexandria's later shop stock is a repeatable Brigandine source.", "cavesofnarshe-ff9-brigandine"],
+  ["item-path.disc-3.the-home-front.brigandine-alexandria-shop", "game-item.brigandine", "disc-3.the-home-front", "shop", "alexandria.weapon-shop.disc-3-4", "Alexandria Weapon Shop (reported Disc III–IV stock)", 4300, "window-unverified", "GameFAQs Items names Alexandria as a Brigandine seller, but its detailed Alexandria Disc III–IV weapon table omits the item and its general item row shows a 2,150-Gil buy figure. Final Fantasy Wiki's indexed Alexandria table lists 4,300 Gil, while DrSlice's Disc III armory lists 4,380 Gil. Keep this as a source-disputed candidate and inspect the displayed stock and price; Treno, Lindblum, Oeilvert, and Desert Palace are separate reported routes.", "cavesofnarshe-ff9-brigandine"],
   ["item-path.disc-3.card-tournament.brigandine-treno-shop", "game-item.brigandine", "disc-3.card-tournament", "shop", "treno.weapon-shop.disc-3-4", "Treno Weapon Shop (Discs III–IV)", 4300, "repeatable", "Treno lists Brigandine in its Disc III–IV weapon stock.", "cavesofnarshe-ff9-brigandine"],
   ["item-path.disc-3.aerial-exploration.brigandine-lindblum-shop", "game-item.brigandine", "disc-3.aerial-exploration", "shop", "lindblum.weapon-shop.disc-3-4", "Lindblum Weapon/Item Shop (Discs III–IV)", 4300, "repeatable", "Lindblum lists Brigandine in its Disc III–IV weapon stock.", "cavesofnarshe-ff9-brigandine"],
   ["item-path.disc-3.forgotten-continent.brigandine-oeilvert-mogshop", "game-item.brigandine", "disc-3.forgotten-continent", "mogshop", "mimoza-oeilvert", "Mimoza's Mogshop (Oeilvert)", 4300, "limited-window", "Buy Brigandine before Oeilvert closes after the Shimmering Island transition.", "cavesofnarshe-ff9-brigandine"],
@@ -6277,6 +6385,7 @@ const iifaTreeShopRecoveryInputs = ([
     ...(availability === "limited-window" && (shopId === "mimoza-oeilvert" || shopId === "mojito-desert-palace") ? ["gamefaqs-preparing-to-leave-71891"] : []),
     ...(itemId === "game-item.lamias-flute" && shopId === "ipsens-castle.kumool-mogshop" ? ["gamefaqs-equipment-33383", "icksmehl-shops-disc-4"] : []),
     ...(itemId === "game-item.healing-rod" ? ["gamefaqs-shop-lists-9772", "gamefaqs-equipment-33383"] : []),
+    ...(id === "item-path.disc-3.the-home-front.brigandine-alexandria-shop" ? ["ffwiki-shops", "drslice-alexandria-armory"] : []),
   ],
 }));
 
@@ -10790,6 +10899,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...freyaActionLearningEquipmentPaths,
   ...disc3ShopPaths,
   ...plateMailAdditionalPaths,
+  ...alexandriaLateWeaponShopPaths,
   {
     id: "item-path.disc-3.aerial-exploration.robe-of-lords-mene-redemption",
     itemId: "game-item.robe-of-lords",
@@ -21659,6 +21769,8 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   const isCondePetieItemShopPath = path.chapterId === "disc-2.outer-continent" && path.shopId === "conde-petie.item-shop";
   const isCondePetieShopPath = isCondePetieWeaponShopPath || isCondePetieItemShopPath;
   const isSummitStationShopPath = path.chapterId === "disc-2.journey-to-treno" && path.shopId === "summit-station.weapon-shop";
+  const isAlexandriaDisc3WeaponStockPath = path.chapterId === "disc-3.the-home-front" &&
+    path.method === "shop" && path.shopId === "alexandria.weapon-shop.disc-3-4";
   const isSouthGateEquipmentCandidate = path.id === "item-path.disc-3.aerial-exploration.south-gate.silver-gloves-candidate" ||
     path.id === "item-path.disc-3.aerial-exploration.south-gate.iron-helm-candidate";
   const isGame8LindblumPostAttackShopPath = path.chapterId === "disc-2.return-to-lindblum" &&
@@ -21667,7 +21779,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   const isFfmasterDisc4BlackCatPath = path.chapterId === "disc-4.return-to-gaia" && path.method === "synthesis" &&
     ffmasterDisc4BlackCatListedItemIds.has(path.itemId) &&
     (path.shopId === "black-mage-village.synthesis-shop.disc-4" || path.shopId === "black-mage-village.black-cat");
-  if (!isDiscIIDragonGatePath && !isCondePetieShopPath && !isSummitStationShopPath && !isSouthGateEquipmentCandidate &&
+  if (!isDiscIIDragonGatePath && !isCondePetieShopPath && !isSummitStationShopPath && !isAlexandriaDisc3WeaponStockPath && !isSouthGateEquipmentCandidate &&
     !isGame8LindblumPostAttackShopPath && !isFfmasterDisc4BlackCatPath) return path;
 
   const xiamutNote = path.itemId === "game-item.stardust-rod"
@@ -21723,6 +21835,9 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
       : {}),
     ...(isCondePetieShopPath
       ? { walkthroughObjectiveIds: [...new Set([...(path.walkthroughObjectiveIds ?? []), "disc-2.outer-continent.conde-petie-shop-stock"])] }
+      : {}),
+    ...(isAlexandriaDisc3WeaponStockPath
+      ? { walkthroughObjectiveIds: [...new Set([...(path.walkthroughObjectiveIds ?? []), "disc-3.the-home-front.alexandria-weapon-shop-stock"])] }
       : {}),
     sourceIds: [...new Set([
       ...path.sourceIds,
