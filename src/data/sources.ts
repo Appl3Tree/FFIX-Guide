@@ -596,8 +596,8 @@ export const sources = [
     title: "Final Fantasy IX Item Location Guide v1.5 — Xenomic",
     publisher: "Neoseeker",
     url: "https://www.neoseeker.com/final-fantasy-ix/faqs/182566-item-location.html",
-    accessed: "2026-11-01",
-    notes: "Independent item-location reference for Silver Gloves and Iron Helm sources and abilities, plus the early Chain Mail and Air Racket routes. Its indexed Tiger Fangs entry lists a 13,500-Gil Daguerreo purchase on Disc III and Revive/Counter; the page returned 403 on direct retrieval during review, so cite this as indexed evidence. Its indexed Cotton Robe row lists Black Mage Village synthesis for Discs II–III, not Disc IV. Its source lists complement GameFAQs' item tables; final-stock claims still need direct game/version verification.",
+    accessed: "2026-11-06",
+    notes: "Independent item-location reference for Silver Gloves and Iron Helm sources and abilities, plus the early Chain Mail and Air Racket routes. Its indexed Tiger Fangs entry lists a 13,500-Gil Daguerreo purchase on Disc III and Revive/Counter; its indexed Cotton Robe row lists Black Mage Village synthesis for Discs II–III, not Disc IV. The search-indexed Lindblum (Disc 2) table lists Potion (50 Gil), Phoenix Down (150), Echo Screen (50), Soft (100), Antidote (50), Eye Drops (50), Remedy (300), Annoyntment (150), and Tent (800) at Dragon's Gate Merchant. This independently cross-checks the eight GameFAQs supplies and adds a positive Disc II Remedy row against GameFAQs Shops/Xiamut omissions. Direct retrieval returned 403; the excerpt does not identify a platform/build or verify live stock. Cite as indexed table evidence, not live-menu confirmation.",
   },
   {
     id: "gamefaqs-journey-to-outer-continent-71891",

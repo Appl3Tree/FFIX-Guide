@@ -15344,6 +15344,19 @@ if (
 const returnLindblumRemedyPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.dragon-gate-remedy-shop-candidate");
 const returnLindblumRemedyItemsSource = sources.find((source) => source.id === "gamefaqs-items-71891");
 const returnLindblumRemedyAtadeoSource = sources.find((source) => source.id === "gamefaqs-walkthrough-9801");
+const returnLindblumNeoseekerSource = sources.find((source) => source.id === "neoseeker-item-locations-182566");
+const returnLindblumNeoseekerSupplyPathIds = [
+  "item-path.disc-2.return-to-lindblum.dragon-gate-potion-shop",
+  "item-path.disc-2.return-to-lindblum.dragon-gate-phoenix-down-shop",
+  "item-path.disc-2.return-to-lindblum.dragon-gate-echo-screen-shop",
+  "item-path.disc-2.return-to-lindblum.dragon-gate-soft-shop",
+  "item-path.disc-2.return-to-lindblum.dragon-gate-antidote-shop",
+  "item-path.disc-2.return-to-lindblum.dragon-gate-eye-drops-shop",
+  "item-path.disc-2.return-to-lindblum.dragon-gate-annoyntment-shop",
+  "item-path.disc-2.return-to-lindblum.dragon-gate-tent-shop",
+];
+const returnLindblumNeoseekerSupplyPaths = returnLindblumNeoseekerSupplyPathIds.map((pathId) => itemAcquisitionPaths.find((path) => path.id === pathId));
+const returnLindblumDepartureSection = returnLindblumChapter?.sections.find((section) => section.steps.some((step) => step.id === "return-lindblum-moonte-bandana"));
 if (
   !returnLindblumRemedyPath ||
   returnLindblumRemedyPath.itemId !== "game-item.remedy" ||
@@ -15355,17 +15368,25 @@ if (
   returnLindblumRemedyPath.cost?.amount !== 300 ||
   !returnLindblumRemedyPath.conditions?.includes("GameFAQs Items says Remedy is sold in most late-game item shops but does not name Dragon's Gate") ||
   !returnLindblumRemedyPath.conditions?.includes("RPGClassics' directly readable Disc II Dragon's Gate shop table lists Remedy for 300 Gil") ||
+  !returnLindblumRemedyPath.conditions?.includes("Neoseeker's search-indexed Disc II Lindblum Dragon's Gate table also lists Remedy for 300 Gil") ||
   returnLindblumRemedyPath.conditions.includes("GameFAQs Items names the Disc II Dragon's Gate Merchant as a Remedy seller") ||
   !returnLindblumRemedyItemsSource?.notes.includes("For Remedy, the item row only says it is bought in most late-game item shops; it does not name Dragon's Gate.") ||
   !returnLindblumRemedyAtadeoSource?.notes.includes("GameFAQs Items says Remedy is bought in most late-game item shops without naming Dragon's Gate") ||
   !returnLindblumRemedyPath.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.optional-shop-stock") ||
-  !["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "rpgclassics-shops", "ffwiki-shops", "ffwiki-remedy-ix", "gamefaqs-walkthrough-9801", "strategywiki-lindblum"].every((sourceId) => returnLindblumRemedyPath.sourceIds.includes(sourceId)) ||
+  !["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "rpgclassics-shops", "ffwiki-shops", "ffwiki-remedy-ix", "gamefaqs-walkthrough-9801", "strategywiki-lindblum", "neoseeker-item-locations-182566"].every((sourceId) => returnLindblumRemedyPath.sourceIds.includes(sourceId)) ||
   !returnLindblumRemedyPath.sourceIds.every((sourceId) => returnLindblumShopObjective?.sourceIds.includes(sourceId)) ||
+  !returnLindblumNeoseekerSource?.notes.includes("The search-indexed Lindblum (Disc 2) table lists Potion (50 Gil), Phoenix Down (150), Echo Screen (50), Soft (100), Antidote (50), Eye Drops (50), Remedy (300), Annoyntment (150), and Tent (800) at Dragon's Gate Merchant.") ||
+  returnLindblumNeoseekerSupplyPaths.length !== 8 ||
+  returnLindblumNeoseekerSupplyPaths.some((path) => !path || path.availability !== "window-unverified" || !path.sourceIds.includes("neoseeker-item-locations-182566") || !gameItems.find((item) => item.id === path.itemId)?.sourceIds.includes("neoseeker-item-locations-182566")) ||
+  !returnLindblumShopObjective?.sourceIds.includes("neoseeker-item-locations-182566") ||
+  !returnLindblumDepartureSection?.sourceIds.includes("neoseeker-item-locations-182566") ||
   !returnLindblumGateShopStep?.text.includes("optional Remedy at 300 Gil") ||
   !returnLindblumGateShopStep.detail?.includes("GameFAQs Items says Remedy is sold in most late-game item shops but does not identify Dragon's Gate") ||
   !returnLindblumGateShopStep.detail?.includes("GameFAQs Shops' and Xiamut's 21-product gate tables, and older _ATadeo_'s post-attack gate list, omit Remedy") ||
   !returnLindblumGateShopStep.detail?.includes("StrategyWiki's search-indexed After the Hunt table also omits Remedy") ||
-  !returnLindblumGateShopStep.detail?.includes("The Remedy path stays `window-unverified`")
+  !returnLindblumGateShopStep.detail?.includes("Neoseeker's search-indexed Lindblum (Disc 2) Dragon's Gate list independently names the same eight priced supplies and adds Remedy for 300 Gil") ||
+  !returnLindblumGateShopStep.detail?.includes("not live-menu confirmation") ||
+  !returnLindblumGateShopStep.detail?.includes("so keep the route `window-unverified` and inspect displayed stock and price")
 ) {
   errors.push("The Disc II Dragon's Gate Remedy path must retain its 300-Gil source conflict, displayed-stock caveat, evidence links, objective linkage, and window-unverified status.");
 }

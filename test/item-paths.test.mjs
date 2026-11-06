@@ -3599,6 +3599,7 @@ test("Disc II Lindblum and Dragon's Gate shop paths link to the departure stock 
   const shopsSource = sources.find((source) => source.id === "gamefaqs-shops-71891");
   const routeSource = sources.find((source) => source.id === "gamefaqs-return-to-lindblum-71891");
   const strategyWikiSource = sources.find((source) => source.id === "strategywiki-lindblum");
+  const neoseekerItemSource = sources.find((source) => source.id === "neoseeker-item-locations-182566");
   const remedyItemsSource = sources.find((source) => source.id === "gamefaqs-items-71891");
   const remedyAtadeoSource = sources.find((source) => source.id === "gamefaqs-walkthrough-9801");
   const remedyPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.dragon-gate-remedy-shop-candidate");
@@ -3608,6 +3609,7 @@ test("Disc II Lindblum and Dragon's Gate shop paths link to the departure stock 
   assert.ok(stockObjective?.profileIds?.includes("comprehensive"));
   assert.ok(["gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891"]
     .every((sourceId) => stockObjective?.sourceIds.includes(sourceId)));
+  assert.ok(stockObjective?.sourceIds.includes("neoseeker-item-locations-182566"));
   assert.ok(shopStep?.objectiveIds?.includes(objectiveId));
   assert.ok(gateStep?.objectiveIds?.includes(objectiveId));
   assert.match(shopStep?.detail ?? "", /only the Dragon's Gate Merchant remains available until Disc III/);
@@ -3616,18 +3618,45 @@ test("Disc II Lindblum and Dragon's Gate shop paths link to the departure stock 
   assert.match(routeSource?.notes ?? "", /Dragon's Gate/);
   assert.match(strategyWikiSource?.notes ?? "", /After the Hunt Dragon's Gate Merchant table lists seven supplies/);
   assert.match(strategyWikiSource?.notes ?? "", /does not resolve post-attack Disc II stock/);
+  assert.match(neoseekerItemSource?.notes ?? "", /Lindblum \(Disc 2\) table lists Potion \(50 Gil\).*Remedy \(300\).*Tent \(800\) at Dragon's Gate Merchant/);
+  assert.match(neoseekerItemSource?.notes ?? "", /Direct retrieval returned 403/);
   assert.ok(stockObjective?.sourceIds.includes("strategywiki-lindblum"));
+  assert.ok(stockObjective?.sourceIds.includes("neoseeker-item-locations-182566"));
   assert.ok(departureSection?.sourceIds.includes("strategywiki-lindblum"));
+  assert.ok(departureSection?.sourceIds.includes("neoseeker-item-locations-182566"));
   assert.equal(remedyPath?.availability, "window-unverified");
   assert.match(remedyPath?.conditions ?? "", /GameFAQs Items says Remedy is sold in most late-game item shops but does not name Dragon's Gate/);
   assert.match(remedyPath?.conditions ?? "", /RPGClassics' directly readable Disc II Dragon's Gate shop table lists Remedy for 300 Gil/);
+  assert.match(remedyPath?.conditions ?? "", /Neoseeker's search-indexed Disc II Lindblum Dragon's Gate table also lists Remedy for 300 Gil/);
   assert.doesNotMatch(remedyPath?.conditions ?? "", /GameFAQs Items names the Disc II Dragon's Gate Merchant as a Remedy seller/);
   assert.match(remedyItemsSource?.notes ?? "", /For Remedy, the item row only says it is bought in most late-game item shops; it does not name Dragon's Gate\./);
   assert.match(remedyAtadeoSource?.notes ?? "", /GameFAQs Items says Remedy is bought in most late-game item shops without naming Dragon's Gate/);
   assert.ok(remedyPath?.sourceIds.includes("strategywiki-lindblum"));
+  assert.ok(remedyPath?.sourceIds.includes("neoseeker-item-locations-182566"));
+  assert.ok(gameItems.find((item) => item.id === "game-item.remedy")?.sourceIds.includes("neoseeker-item-locations-182566"));
   assert.match(remedyPath?.conditions ?? "", /earlier table does not resolve post-attack Disc II stock/);
   assert.match(gateStep?.detail ?? "", /GameFAQs Items says Remedy is sold in most late-game item shops but does not identify Dragon's Gate/);
   assert.match(gateStep?.detail ?? "", /StrategyWiki's search-indexed After the Hunt table also omits Remedy/);
+  assert.match(gateStep?.detail ?? "", /Neoseeker's search-indexed Lindblum \(Disc 2\) Dragon's Gate list independently names the same eight priced supplies and adds Remedy for 300 Gil/);
+  assert.match(gateStep?.detail ?? "", /not live-menu confirmation/);
+
+  const neoseekerDiscIISupplyPathIds = [
+    "item-path.disc-2.return-to-lindblum.dragon-gate-potion-shop",
+    "item-path.disc-2.return-to-lindblum.dragon-gate-phoenix-down-shop",
+    "item-path.disc-2.return-to-lindblum.dragon-gate-echo-screen-shop",
+    "item-path.disc-2.return-to-lindblum.dragon-gate-soft-shop",
+    "item-path.disc-2.return-to-lindblum.dragon-gate-antidote-shop",
+    "item-path.disc-2.return-to-lindblum.dragon-gate-eye-drops-shop",
+    "item-path.disc-2.return-to-lindblum.dragon-gate-annoyntment-shop",
+    "item-path.disc-2.return-to-lindblum.dragon-gate-tent-shop",
+  ];
+  for (const pathId of neoseekerDiscIISupplyPathIds) {
+    const path = itemAcquisitionPaths.find((entry) => entry.id === pathId);
+    const item = gameItems.find((entry) => entry.id === path?.itemId);
+    assert.equal(path?.availability, "window-unverified");
+    assert.ok(path?.sourceIds.includes("neoseeker-item-locations-182566"));
+    assert.ok(item?.sourceIds.includes("neoseeker-item-locations-182566"));
+  }
 
   for (const [pathId, itemId, price, shopName] of expected) {
     const path = itemAcquisitionPaths.find((entry) => entry.id === pathId);

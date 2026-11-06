@@ -351,6 +351,8 @@ The Alexandria and three Disc IV rejoin evidence corrections were also local; no
 Statuses use the project vocabulary: **Not Started**, **Blocked**, **Ready for User**, **In Progress**, and **Completed**. Do not send passwords, access tokens, service-account JSON, or Firebase config values in chat. Firebase web-app config is included in browser builds, so it is public configuration rather than a secret; access must be protected by Authentication, Firestore rules, and domain/API restrictions.
 
 ## Current project milestone
+Latest local update (2026-11-06): Cross-checked Neoseeker's search-indexed Disc II Lindblum shop table against the eight GameFAQs Dragon's Gate supply routes and the disputed 300-Gil Remedy candidate. Linked source evidence through the item/path records, stock objective, walkthrough, research register, audit, and regression test. Remedy remains window-unverified due to conflicting published tables; Neoseeker direct retrieval returned 403. Validation: 264/264 tests, lint, typecheck/build, data audit (0 errors; 190 coverage warnings), and diff check pass. No owner-side setup changed. FFIX remains uninstalled on the owner's Mac; no CrossOver access.
+
 
 Latest local update (2026-11-06): Added indexed Final Fantasy Wiki evidence that Crime and Punishment is missable around the Gargan Roo tower exit. Direct page retrieval is blocked; the evidence supports the cutoff only and leaves prompt/automatic behavior and first-descent timing unresolved. Deduplicated ATE citations and added regression/audit checks. Validation: 262/262 tests, lint, typecheck/build, and audit (0 errors; 190 coverage warnings) pass. No owner-side setup changed. FFIX remains uninstalled on the Mac and will not be installed; no CrossOver access.
 
