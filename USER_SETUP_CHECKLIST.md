@@ -346,7 +346,7 @@ Statuses use the project vocabulary: **Not Started**, **Blocked**, **Ready for U
 
 ## Current project milestone
 
-Latest local update (2026-11-06): Added Neoseeker's search-indexed Dragon's Gate Merchant table to the disputed Hi-Potion route review. The table omits Hi-Potion without a disc label and the page returns 403; the candidate remains price- and window-unverified. Data audit, lint, typecheck/build, and whitespace checks pass; tests and game/release checks were not run. No owner-side setup changed. FFIX remains uninstalled and will not be installed on the owner's Mac.
+Latest local update (2026-11-06): Added Neoseeker's search-indexed Dragon's Gate Merchant table to the disputed Hi-Potion route review. The table omits Hi-Potion without a disc label and the page returns 403; the candidate remains price- and window-unverified. `npm test` passes 261/261; data audit, lint, typecheck/build, and whitespace checks pass. Gameplay/release checks were not run. No owner-side setup changed. FFIX remains uninstalled and will not be installed on the owner's Mac.
 
 Latest local update (2026-11-06): Crosswalked TozAnarkand's published Disc III Ipsen Mogshop list and weapon/armor references to all 21 non-Coronet equipment paths. Kept the Coronet omission and Poison Knuckles' 5,000/7,000-Gil source conflict visible. Data audit (0 errors; 190 coverage warnings), lint, typecheck/build, and `git diff --check` pass; tests and gameplay/release checks were not run. No owner-side setup changed. FFIX is not installed on the owner's Mac and will not be installed.
 

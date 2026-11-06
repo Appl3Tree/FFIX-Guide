@@ -247,13 +247,15 @@ test("first-visit Dragon's Gate supplies map to separate source-scoped routes", 
   assert.equal(hiPotion?.method, "shop-candidate");
   assert.equal(hiPotion?.cost, undefined);
   assert.equal(hiPotion?.availability, "window-unverified");
-  assert.match(hiPotion?.conditions ?? "", /source-disputed, price-unverified, window-unverified candidate, not a confirmed purchase route/);
+  assert.match(hiPotion?.conditions ?? "", /source-disputed, price-unverified, window-unverified candidate, not a confirmed (?:Disc I )?purchase route/);
   assert.match(hiPotion?.conditions ?? "", /general item price, but neither establishes the Dragon's Gate purchase or its Disc I price/);
   assert.match(hiPotion?.conditions ?? "", /StrategyWiki's indexed After the Hunt table, and FFUniverse's Disc II Dragon's Gate table omit Hi-Potion/);
+  assert.match(hiPotion?.conditions ?? "", /Neoseeker's search-indexed Lindblum Dragon's Gate Merchant table also omits Hi-Potion without a disc label; direct retrieval returned 403/);
   assert.ok(hiPotion?.sourceIds.includes("questcompendium-lindblum"));
   assert.ok(hiPotion?.sourceIds.includes("gamefaqs-shops-71891"));
   assert.ok(hiPotion?.sourceIds.includes("strategywiki-lindblum"));
   assert.ok(hiPotion?.sourceIds.includes("ffuniverse-ff9-guide"));
+  assert.ok(hiPotion?.sourceIds.includes("neoseeker-lindblum-shops"));
   assert.ok(hiPotion?.sourceIds.includes("game8-hi-potion"));
   assert.ok(hiPotion?.sourceIds.includes("jinsoku-consumables"));
   assert.ok(hiPotionItem?.sourceIds.includes("game8-hi-potion"));
