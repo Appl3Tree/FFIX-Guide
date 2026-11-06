@@ -10959,6 +10959,11 @@ const cottonRobeFfmasterSource = sources.find((source) => source.id === "ffmaste
 const cottonRobeEliteGrindLabSource = sources.find((source) => source.id === "elitegrindlab-synthesis");
 const cottonRobeJeggedSource = sources.find((source) => source.id === "jegged-synthesis");
 const cottonRobeFfUniverseSource = sources.find((source) => source.id === "ffuniverse-ff9-guide");
+const cottonRobeIcksmehlDisc4Source = sources.find((source) => source.id === "icksmehl-shops-disc-4");
+const cottonRobeIcksmehlRobeSource = sources.find((source) => source.id === "icksmehl-equipment-robes");
+const cottonRobeIcksmehlArmletSource = sources.find((source) => source.id === "icksmehl-armlets");
+const cottonRobeIcksmehlHatSource = sources.find((source) => source.id === "icksmehl-hats");
+const cottonRobeIcksmehlEvidenceIds = ["icksmehl-shops-disc-4", "icksmehl-equipment-robes", "icksmehl-armlets", "icksmehl-hats"];
 const cottonRobeDisc4Objective = objectives.find((objective) => objective.id === "disc-4.return-to-gaia.updated-shops");
 const cottonRobeDisc4Section = walkthroughChapters.find((chapter) => chapter.areaId === "disc-4.return-to-gaia")?.sections.find((section) => section.id === "gaia-return-and-world-map");
 const cottonRobeDisc4Step = cottonRobeDisc4Section?.steps.find((step) => step.id === "gaia-return-shop-stock");
@@ -10998,8 +11003,7 @@ if (
   !cottonRobeRecipe?.sourceIds.includes("ffwiki-synthesis") ||
   !cottonRobeRecipe?.sourceIds.includes("gamefaqs-synthesis-perfect-60379") || !cottonRobeRecipe.sourceIds.includes("jegged-synthesis") || !cottonRobeRecipe.notes?.includes("does not identify the seller") ||
   !cottonRobeRecipe.notes?.includes("Jegged's complete synthesis list labels Cotton Robe at Black Mage Village for Discs II–III and gives no Disc IV Black Cat entry") ||
-  !cottonRobeRecipe.notes?.includes("Disc IV shop tables in GameFAQs Shops, RPGClassics, Final Fantasy Exodus, and FFMASTER omit Cotton Robe") ||
-  !cottonRobeRecipe.notes?.includes("Cour89 likewise lists the recipe in its Disc II–III Black Cat table and omits it from a separate Disc IV synthesis table") ||
+  !cottonRobeRecipe.notes?.includes("Cour89 and detailed GameFAQs Shops, RPGClassics, Final Fantasy Exodus, FFMASTER, and DrSlice Disc IV tables omit Cotton Robe") ||
   !cottonRobeRecipe.sourceIds.includes("ffuniverse-ff9-guide") ||
   !cottonRobeRecipe.notes?.includes("FFUniverse's Disc II Black Mage Village table also lists this formula for 1,000 Gil") ||
   !cottonRobeRecipe.notes?.includes("does not claim a complete carried-forward inventory") ||
@@ -11042,6 +11046,28 @@ if (
 ) {
   errors.push("Cotton Robe's Disc IV Black Cat candidate must distinguish source-table scope from live stock, retain its linked Disc IV evidence, and remain window-unverified.");
 }
+if (
+  !cottonRobeIcksmehlDisc4Source?.notes.includes("explicitly lists Baumwollkleid for 1,000 Gil from Armreif + Zipfelmütze") ||
+  !cottonRobeIcksmehlDisc4Source.notes.includes("positive published-table evidence") ||
+  !cottonRobeIcksmehlDisc4Source.notes.includes("does not establish the current live menu or release/build parity") ||
+  !cottonRobeIcksmehlRobeSource?.notes.includes("Dorf der Schwarzmagier (Black Mage Village) for CD 2 only") ||
+  !cottonRobeIcksmehlArmletSource?.notes.includes("basic Armreif for 130 Gil at Dali") ||
+  !cottonRobeIcksmehlHatSource?.notes.includes("Zipfelmütze entry lists 260 Gil, Protect, +1 Strength") ||
+  cottonRobeDisc4Path?.availability !== "window-unverified" ||
+  !cottonRobeIcksmehlEvidenceIds.every((sourceId) => cottonRobeDisc4Path?.sourceIds.includes(sourceId)) ||
+  !cottonRobeIcksmehlEvidenceIds.every((sourceId) => cottonRobeItem?.sourceIds.includes(sourceId)) ||
+  !cottonRobeIcksmehlEvidenceIds.every((sourceId) => cottonRobeRecipe?.sourceIds.includes(sourceId)) ||
+  !cottonRobeIcksmehlEvidenceIds.every((sourceId) => cottonRobeDisc4Objective?.sourceIds.includes(sourceId)) ||
+  !cottonRobeIcksmehlEvidenceIds.every((sourceId) => cottonRobeDisc4Section?.sourceIds.includes(sourceId)) ||
+  !cottonRobeDisc4Path?.notes?.includes("Icksmehl's Disc IV Black Mage Village table explicitly lists Baumwollkleid for 1,000 Gil from Armreif + Zipfelmütze") ||
+  !cottonRobeDisc4Path.notes?.includes("cross-source inferences") ||
+  !cottonRobeDisc4Path.notes.includes("conflicts with icksmehl's robe page") ||
+  !cottonRobeMenuCheckStep?.detail?.includes("Icksmehl's Disc IV Black Mage Village table explicitly lists Baumwollkleid for 1,000 Gil from Armreif + Zipfelmütze") ||
+  !cottonRobeMenuCheckStep.detail.includes("conflicts with icksmehl's robe reference") ||
+  !cottonRobeMenuCheckStep.detail.includes("not a current live-menu or release/build check")
+) {
+  errors.push("Icksmehl's positive Disc IV Cotton Robe row and its conflicting item-reference timing must remain source-linked, inferred across languages, and unverified against live stock.");
+}
 const cour89BlackMageVillageShops = sources.find((source) => source.id === "cour89-black-mage-village-shops");
 if (
   !cour89BlackMageVillageShops?.notes.includes("Disc II–III Black Cat synthesis table lists Wrist + Steepled Hat for Cotton Robe at 1,000 Gil") ||
@@ -11069,10 +11095,10 @@ if (
   !cottonRobeDisc4Objective?.sourceIds.includes("ffdic-cotton-robe") ||
   !cottonRobeDisc4Section?.sourceIds.includes("ffdic-cotton-robe") ||
   !cottonRobeMenuCheckStep?.text.includes("Cotton Robe's Disc IV Black Cat recipe remains source-disputed") ||
-  !cottonRobeMenuCheckStep?.detail?.includes("that is ingredient-source context, not a claim about the Black Cat recipe menu") ||
-  !cottonRobeMenuCheckStep?.detail?.includes("The GameFAQs Nintendo Switch Item + Ability FAQ explicitly lists the Wrist + Steepled Hat recipe at Daguerreo, Lindblum, and Treno on Disc IV") ||
+  !cottonRobeMenuCheckStep?.detail?.includes("Its Disc IV Steepled Hat listing at Atla is ingredient-source context, not a claim about the Black Cat recipe menu") ||
+  !cottonRobeMenuCheckStep?.detail?.includes("GameFAQs' Switch Item + Ability FAQ lists Disc IV synthesis at Daguerreo, Lindblum, and Treno") ||
   !cottonRobeMenuCheckStep?.detail?.includes("PlayStation Equipment List also lists Lindblum on Discs I–IV and Treno on Discs II–IV") ||
-  !cottonRobeMenuCheckStep?.detail?.includes("Keep Black Cat's candidate window-unverified")
+  !cottonRobeMenuCheckStep?.detail?.includes("Keep the Black Cat path window-unverified and inspect its displayed recipe in the release you play")
 ) {
   errors.push("FFDic's Cotton Robe timing and Disc IV Steepled Hat evidence must be linked through the item, synthesis route, objective, and walkthrough without resolving the Black Cat menu conflict.");
 }
@@ -11118,7 +11144,7 @@ if (
   !cottonRobeDisc4Objective?.sourceIds.includes("gamefaqs-item-ability-10332") ||
   !cottonRobeDisc4Section?.sourceIds.includes("gamefaqs-item-ability-10332") ||
   !cottonRobeMenuCheckStep?.text.includes("Daguerreo, Lindblum, and Treno") ||
-  !cottonRobeMenuCheckStep?.detail?.includes("The GameFAQs Nintendo Switch Item + Ability FAQ explicitly lists the Wrist + Steepled Hat recipe at Daguerreo, Lindblum, and Treno on Disc IV")
+  !cottonRobeMenuCheckStep?.detail?.includes("GameFAQs' Switch Item + Ability FAQ lists Disc IV synthesis at Daguerreo, Lindblum, and Treno")
 ) {
   errors.push("Cotton Robe's three Disc IV synthesis recovery routes must retain their exact sellers, Switch-scoped source evidence, price, and shared walkthrough objective.");
 }
