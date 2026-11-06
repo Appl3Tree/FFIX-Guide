@@ -1,5 +1,10 @@
 # Research sources and method
 
+## Dagger acquisition cross-check (2026-11-06)
+
+- [GameFAQs Items](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/items) lists Dagger as Zidane's initial weapon, an Ipsen's Castle entrance chest, and a seller at Dali, Lindblum (Discs I–II), Treno, Madain Sari, and Bran Bal. Its [Shops tables](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops) price it at 320 Gil in Dali, pre-Cleyra and Disc II Lindblum, Treno, and Madain Sari; RPGClassics also lists it in Madain Sari stock.
+- Added the missing Ipsen entrance chest, pre-Cleyra Lindblum sale, and Morrison's Madain Sari sale. The chest links to the existing pickup objective, and both shop paths link to their stock-review objectives. Madain Sari's exact opening/return timing and current-release menu behavior remain unverified; the published PlayStation tables are not live gameplay evidence.
+
 ## Excalibur II ATE and completion-route compatibility (2026-11-06)
 
 - The [PS1 Excalibur II Perfect Game guide](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/41181) says powerplaying can fit all ATEs on some stat paths but not all; it does not name the compatible paths. It warns that players may need to skip the 10th Promist Ring and that ATE branches lock out other scenes, making every ATE impossible in one playthrough.

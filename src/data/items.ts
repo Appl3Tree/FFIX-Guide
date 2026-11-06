@@ -4860,7 +4860,7 @@ export const gameItems: GameItem[] = ([
   { id: "game-item.bracer", name: "Bracer", category: "equipment", sourceIds: disc4BlackCatRecipeSources, verification: "partial" },
   { id: "game-item.rubber-suit", name: "Rubber Suit", category: "equipment", sourceIds: disc4BlackCatRecipeSources, verification: "partial" },
   { id: "game-item.light-robe", name: "Light Robe", category: "equipment", sourceIds: [...disc4BlackCatRecipeSources, "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-aerial-exploration-71891", "jegged-chocographs", "gamerguides-chocobo-hot-cold", "gamefaqs-portal-to-another-world-71891", "gamefaqs-pandemonium-79143", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium", "opatil-steal-list"], verification: "partial" },
-  { id: "game-item.dagger", name: "Dagger", category: "equipment", sourceIds: [...disc4BlackCatRecipeSources, "gamefaqs-shops-71891", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
+  { id: "game-item.dagger", name: "Dagger", category: "equipment", sourceIds: [...disc4BlackCatRecipeSources, "gamefaqs-item-locations-54996", "gamefaqs-ipsens-castle-71891", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.mage-masher", name: "Mage Masher", category: "equipment", sourceIds: ["gamefaqs-equipment-33383", ...disc4BlackCatRecipeSources, "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "drslice-daguerreo-armory", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
   { id: "game-item.mythril-dagger", name: "Mythril Dagger", category: "equipment", sourceIds: [...disc4BlackCatRecipeSources, "gamefaqs-items-71891", "gamefaqs-ice-cavern-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565", "jegged-ice-cavern", "rpgclassics-ice-cavern", "drslice-daguerreo-armory"], verification: "partial" },
   { id: "game-item.gladius", name: "Gladius", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-equipment-33383", "gamefaqs-shops-71891", "gamefaqs-abilities-71891", "rpgclassics-weapons", "cavesofnarshe-ff9-daggers", ...disc4BlackCatRecipeSources, "drslice-daguerreo-armory"], verification: "partial" },
@@ -9182,6 +9182,20 @@ const southGateItemPaths: ItemAcquisitionPath[] = [
 
 const lindblumFirstVisitItemPaths: ItemAcquisitionPath[] = [
   {
+    id: "item-path.disc-1.lindblum.dagger-pre-cleyra-shop",
+    itemId: "game-item.dagger",
+    chapterId: "disc-1.lindblum",
+    method: "shop",
+    quantity: 1,
+    availability: "limited-window",
+    shopId: "lindblum.weapon-shop.pre-cleyra",
+    shopName: "Dragoos' Weapon Shop (Lindblum, Disc I)",
+    cost: { currency: "gil", amount: 320 },
+    conditions: "GameFAQs Shops lists Dagger for 320 Gil in Dragoos' pre-Cleyra stock and says those Lindblum inventories last until Cleyra is completed; its Items table dates Lindblum stock to Discs I–II. This is published PlayStation table evidence, not a live-menu check on a current release.",
+    walkthroughObjectiveIds: ["disc-1.lindblum.pre-cleyra-stock"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-item-locations-54996"],
+  },
+  {
     id: "item-path.disc-1.lindblum.ether-guest-room-chest",
     itemId: "game-item.ether",
     chapterId: "disc-1.lindblum",
@@ -9791,6 +9805,34 @@ const ritualHatRecoveryPaths: ItemAcquisitionPath[] = [
     conditions: "GameFAQs Items dates the Treno seller to Discs III–IV; GameFAQs Shops and RPGClassics list Ritual Hat for 1,000 Gil in their later Treno weapon inventories. Published tables support this later recovery route; confirm the displayed menu and price in the active release.",
     walkthroughObjectiveIds: ["disc-3.card-tournament.treno-weapon-shop-stock"],
     sourceIds: ritualHatRecoverySources,
+  },
+];
+
+const daggerAdditionalPaths: ItemAcquisitionPath[] = [
+  {
+    id: "item-path.disc-3.ipsens-castle.dagger-entrance-chest",
+    itemId: "game-item.dagger",
+    chapterId: "disc-3.ipsens-castle",
+    method: "chest",
+    quantity: 1,
+    availability: "single-use",
+    conditions: "Open the chest immediately left of Ipsen's Castle's entrance for a Dagger. GameFAQs' Items table and Ipsen walkthrough identify the chest; this is a one-time pickup, with later shop routes modeled separately.",
+    walkthroughObjectiveIds: ["disc-3.ipsens-castle.pickups"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-ipsens-castle-71891"],
+  },
+  {
+    id: "item-path.disc-2.madain-sari.dagger-morrison-shop",
+    itemId: "game-item.dagger",
+    chapterId: "disc-2.madain-sari",
+    method: "shop",
+    quantity: 1,
+    availability: "window-unverified",
+    shopId: "madain-sari.morrison.weapon-shop",
+    shopName: "Morrison's Shop (Madain Sari)",
+    cost: { currency: "gil", amount: 320 },
+    conditions: "GameFAQs Items and Shops list Dagger for 320 Gil at Madain Sari, and RPGClassics also lists it in the village stock. These PlayStation tables do not establish the exact opening point, later restock window, or current-release displayed menu; check Morrison's stock if the item count needs another copy.",
+    walkthroughObjectiveIds: ["disc-2.madain-sari.morrison-stock-review"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "gamefaqs-madain-sari-71891"],
   },
 ];
 
@@ -10544,6 +10586,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...malboroRepeatableLootPaths,
   ...condePetieSupplementPaths,
   ...ritualHatRecoveryPaths,
+  ...daggerAdditionalPaths,
   ...zidaneEndgameActionLearningEquipmentPaths,
   ...amarantActionLearningEquipmentPaths,
   ...freyaActionLearningEquipmentPaths,

@@ -188,8 +188,11 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
   "game-item.dagger": [
     "disc-1.alexandria",
     "disc-1.village-of-dali",
+    "disc-1.lindblum",
     "disc-2.treno",
     "disc-2.return-to-lindblum",
+    "disc-2.madain-sari",
+    "disc-3.ipsens-castle",
     "disc-3.portal-to-another-world"
   ],
   "game-item.dark-matter": [
