@@ -921,14 +921,14 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "final-battle-necron-preparation",
         title: "Hill of Despair — choose the Necron party and abilities",
         summary: "After the scene, set a defensive party before exiting the menu; that action starts Necron immediately.",
-        sourceIds: ["gamefaqs-necron-walkthrough-9496", "gamefaqs-the-final-battle-71891", "jegged-kuja-necron-final-showdown", "rpgclassics-memoria"],
+        sourceIds: ["gamefaqs-necron-walkthrough-9496", "gamefaqs-the-final-battle-71891", "jegged-kuja-necron-final-showdown", "rpgclassics-memoria", "game8-jp-necron", "kamigame-necron", "game-dog-leveling-guide"],
         preparationGuidance: necronPreparationGuidance,
         steps: [
           {
             id: "final-battle-necron-loadout",
             kind: "save",
             text: "Choose your four for the last battle and equip the strongest status protection available. Add Fire, Ice, Lightning, and Holy resistance, Auto-Haste/Auto-Regen where available, and a healer plus group recovery such as Quina's Angel's Snack.",
-            detail: "Level 69 is Necron's enemy stat. One older PlayStation walkthrough says Lv. 60+ should suffice, but that single-source benchmark is not a verified minimum. A defensive party with healing and status recovery is useful; the selected roster depends on which abilities you learned. Keep Remedies, Magic Tags, Phoenix Down, and healing items available. Zombie is not cured by Remedy, Esuna, or Angel's Snack; use a Magic Tag. Leaving this menu starts Necron.",
+            detail: "Level 69 is Necron's enemy stat, not a party target. Game8 recommends every party member at Level 60–65; Kamigame recommends an average of 60+; and the older PlayStation GameFAQs walkthrough says 60+ should suffice. Game Dog's general story table lists 55–60 for the final boss but does not specify the party basis. Treat 60–65 as an optional benchmark: the lower end is supported by three sources, while 65 comes from Game8 alone; none verifies a minimum or applicable modern build. A defensive party with healing and status recovery is useful; the selected roster depends on which abilities you learned. Keep Remedies, Magic Tags, Phoenix Down, and healing items available. Zombie is not cured by Remedy, Esuna, or Angel's Snack; use a Magic Tag. Leaving this menu starts Necron.",
           },
         ],
       },

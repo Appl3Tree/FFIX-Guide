@@ -156,12 +156,14 @@ export const gizamalukePreparationGuidance: ChapterPreparationGuidance = {
 };
 
 export const necronPreparationGuidance: ChapterPreparationGuidance = {
-  levelRationale: "Level 69 is Necron's enemy stat, not a party-level target. One older PlayStation GameFAQs walkthrough says Lv. 60+ should suffice, but it does not specify which party members that covers; the single-source benchmark is not a verified minimum or cross-build target. The other reviewed route sources do not publish a numeric party target.",
+  suggestedLevelRange: { min: 60, max: 65 },
+  suggestedLevelSubject: "the party",
+  levelRationale: "Level 69 and 54,100 HP are Necron's enemy stats, not a party target. Game8 recommends every party member at Level 60–65; Kamigame recommends an average party level of 60+; and an older PlayStation GameFAQs walkthrough says Level 60+ should suffice. These reports overlap at 60, while only Game8 gives the upper end of 65. Game Dog's general story table lists Level 55–60 for the final boss but does not say whether that means an average, all members, or the selected party; retain it as a scope difference, not a universal minimum. The 60–65 range is optional, not a tested minimum. The cited recommendations do not establish an applicable platform/build.",
   difficultyAssessment: "GameFAQs describes Necron as one of the game's most difficult fights and identifies Grand Cross as the main danger. It can leave characters near death and inflict many statuses; the immediately following Neutron Ring makes fast recovery important.",
-  optionalGrinding: "No reviewed source requires a fixed grind or a required numeric party-level target. The Lv. 60+ suggestion is an optional benchmark from one older PlayStation walkthrough, with no tested minimum or upper target. Any optional leveling belongs before approaching Kuja; after that sequence begins, there is no return to a save point.",
+  optionalGrinding: "The Level 60–65 range is optional. Game8 gives that range for every party member; Kamigame suggests leveling in Memoria if the average is below 60, and the older PlayStation GameFAQs walkthrough says 60+ should suffice. Game Dog's story table lists 55–60 without defining the party basis. No reviewed route requires grinding or a fixed party-level target. If you want the extra buffer, level before approaching Kuja; once that sequence begins, there is no return to a save point.",
   setupAdvice: "At the post-Kuja party menu, equip status protection and Fire, Ice, Lightning, and Holy resistance. Choose a party that can heal and recover status; GameFAQs suggests Freya, Eiko, Amarant, and Quina if their abilities are ready, while Jegged recommends Dagger or Eiko as the healer. Bring Angel's Snack if Quina knows it and a Magic Tag for Zombie (Magic Tag cures Zombie); Remedies and Angel's Snack do not. After Grand Cross, heal and clear statuses before Neutron Ring. Wind or Holy attacks and Slow can help.",
   confidence: "partial",
-  sourceIds: ["gamefaqs-necron-walkthrough-9496", "gamefaqs-the-final-battle-71891", "jegged-kuja-necron-final-showdown", "rpgclassics-memoria"],
+  sourceIds: ["gamefaqs-necron-walkthrough-9496", "gamefaqs-the-final-battle-71891", "jegged-kuja-necron-final-showdown", "rpgclassics-memoria", "game8-jp-necron", "kamigame-necron", "game-dog-leveling-guide"],
 };
 
 export const tranceKujaPreparationGuidance: ChapterPreparationGuidance = {

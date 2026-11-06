@@ -1,5 +1,10 @@
 # Research sources and method
 
+## Necron party-level cross-check (2026-11-05)
+
+- [Game8 Japan's Necron guide](https://game8.jp/ff9/321589) recommends Level 60–65 for every party member before the final battle. [Kamigame's Necron guide](https://kamigame.jp/FF9/page/141241299712872320.html) recommends an average party level of at least 60 and suggests leveling in Memoria if needed. The 2001 [PlayStation GameFAQs walkthrough](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/9496) says Level 60+ should suffice with the best equipment. These three sources support the optional lower benchmark; 65 as an upper end appears only in Game8.
+- [Game Dog's leveling guide](https://game.konomi.app/ff9/guides/leveling) gives a general story-progression range of 55–60 for the final boss, without saying whether this is an average, each member, or only the selected party. The range overlaps at 60 and is kept as a party-basis difference rather than merged into the Game8 range. The cited sources do not establish an applicable current platform/build or a gameplay-tested minimum. No game, CrossOver, or gameplay access was used.
+
 ## Hades party-level cross-check (2026-11-05)
 
 - [Game8 Japan's Hades guide](https://game8.jp/ff9/321582) recommends party levels around 60–70 and says abilities can compensate for some lower-level disadvantage. [Kamigame's Hades guide](https://kamigame.jp/FF9/page/143366632855633091.html) recommends an average party level of at least 60 and suggests grinding in Memoria if needed. [Game Dog's leveling guide](https://game.konomi.app/ff9/guides/leveling) lists Level 60+ for Hades and says countermeasure equipment matters more than level. The lower bound is corroborated by three sources; only Game8 supplies an upper bound of 70. The guide presents 60–70 as optional source-reported advice, not a tested requirement or minimum.

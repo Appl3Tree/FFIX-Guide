@@ -17100,7 +17100,7 @@ for (const expected of remainingBossPreparationExpectations) {
   const step = chapter?.sections.flatMap((section) => section.steps).find((entry) => entry.id === expected.stepId);
   if (!enemy || enemy.kind !== "boss" || !encounter || encounter.kind !== "boss" ||
     !encounter.formation.some((member) => member.enemyId === expected.enemyId && member.quantity === 1) ||
-    !preparation || (expected.enemyId !== "enemy.hades" && preparation.suggestedLevelRange !== undefined) ||
+    !preparation || (!(["enemy.hades", "enemy.necron"] as string[]).includes(expected.enemyId) && preparation.suggestedLevelRange !== undefined) ||
     !enemy.stats.some((claim) => claim.field === "level" && claim.value === expected.level) ||
     !preparation.levelRationale.includes(`Level ${expected.level}`) || !preparation.levelRationale.includes("enemy stat") ||
     !preparation.optionalGrinding.includes("party-level target") || !preparation.setupAdvice.includes(expected.setup) ||
@@ -17133,6 +17133,22 @@ if (!hadesOptionalLevel?.suggestedLevelRange || hadesOptionalLevel.suggestedLeve
   !sources.some((entry) => entry.id === "kamigame-hades" && entry.notes.includes("average party level of 60 or more")) ||
   !sources.some((entry) => entry.id === "icksmehl-boss-guide-part-4" && entry.notes.includes("Level 60/low-level passage is for Yadis (Ozma), not Hades"))) {
   errors.push("Hades's optional 60–70 party benchmark must remain source-attributed, distinguish enemy and party levels, and be shared by the Memoria walkthrough and bestiary.");
+}
+const necronOptionalLevel = enemyRecords.find((entry) => entry.id === "enemy.necron")?.preparationGuidance;
+const necronPreparationSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-4.the-final-battle")
+  ?.sections.find((section) => section.id === "final-battle-necron-preparation");
+if (!necronOptionalLevel?.suggestedLevelRange || necronOptionalLevel.suggestedLevelRange.min !== 60 ||
+  necronOptionalLevel.suggestedLevelRange.max !== 65 || necronOptionalLevel.suggestedLevelSubject !== "the party" ||
+  !necronOptionalLevel.levelRationale.includes("Level 69 and 54,100 HP are Necron's enemy stats") ||
+  !necronOptionalLevel.levelRationale.includes("reports overlap at 60, while only Game8 gives the upper end of 65") ||
+  !necronOptionalLevel.levelRationale.includes("not a tested minimum") ||
+  !["game8-jp-necron", "kamigame-necron", "game-dog-leveling-guide", "gamefaqs-necron-walkthrough-9496"].every((sourceId) => necronOptionalLevel.sourceIds.includes(sourceId) && sourceIds.has(sourceId)) ||
+  necronPreparationSection?.preparationGuidance !== necronOptionalLevel ||
+  necronOptionalLevel.sourceIds.some((sourceId) => !necronPreparationSection.sourceIds.includes(sourceId)) ||
+  !sources.some((entry) => entry.id === "game8-jp-necron" && entry.notes.includes("every party member be around Level 60–65")) ||
+  !sources.some((entry) => entry.id === "kamigame-necron" && entry.notes.includes("average party level of at least 60")) ||
+  !sources.some((entry) => entry.id === "game-dog-leveling-guide" && entry.notes.includes("Level 55–60 for the final boss (Necron)"))) {
+  errors.push("Necron's optional Level 60–65 benchmark must keep its party-level basis, source disagreement, enemy-stat distinction, and shared bestiary/walkthrough provenance.");
 }
 const deathguisePreparation = enemyRecords.find((entry) => entry.id === "enemy.deathguise")?.preparationGuidance;
 if (!deathguisePreparation?.sourceIds.includes("rpgclassics-memoria") || !sourceIds.has("rpgclassics-memoria")) {

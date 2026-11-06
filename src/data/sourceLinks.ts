@@ -2629,6 +2629,16 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/9496"
   },
   {
+    "id": "game8-jp-necron",
+    "title": "Necron — final boss strategy and stolen items",
+    "url": "https://game8.jp/ff9/321589"
+  },
+  {
+    "id": "kamigame-necron",
+    "title": "Necron — final boss guide",
+    "url": "https://kamigame.jp/FF9/page/141241299712872320.html"
+  },
+  {
     "id": "jegged-kuja-necron-final-showdown",
     "title": "Kuja and Necron — final showdown walkthrough",
     "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-4/45-Kuja-and-Necron-Final-Showdown.html"

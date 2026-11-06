@@ -798,7 +798,7 @@ test("Nova Dragon preparation protects the one-time steal attempt without invent
   }
 });
 
-test("Memoria and final-boss preparation covers every remaining boss without flattening Hades's benchmark", () => {
+test("Memoria and final-boss preparation covers every remaining boss without flattening sourced level benchmarks", () => {
   const cases = [
     { enemyId: "enemy.maliris", encounterId: "encounter.memoria.maliris", chapterId: "disc-4.memoria", level: 72, stepId: "memoria-maliris-steals", sectionId: "memoria-maliris", setup: /Fire resistance or absorption and Body Temp/, sources: ["gamefaqs-memoria-71891", "jegged-memoria-nova-dragon"] },
     { enemyId: "enemy.tiamat-memoria", encounterId: "encounter.memoria.tiamat", chapterId: "disc-4.memoria", level: 72, stepId: "memoria-tiamat-steals", sectionId: "memoria-time-interval-and-tiamat", setup: /do not attack a floating character/, sources: ["gamefaqs-memoria-71891", "jegged-memoria-nova-dragon"] },
@@ -823,7 +823,7 @@ test("Memoria and final-boss preparation covers every remaining boss without fla
     assert.ok(guidance, `${entry.enemyId} needs preparation guidance`);
     assert.ok(encounter.formation.some((member) => member.enemyId === entry.enemyId && member.quantity === 1));
     assert.equal(enemy.stats.find((claim) => claim.field === "level")?.value, entry.level);
-    if (entry.enemyId !== "enemy.hades") assert.equal(guidance.suggestedLevelRange, undefined);
+    if (entry.enemyId !== "enemy.hades" && entry.enemyId !== "enemy.necron") assert.equal(guidance.suggestedLevelRange, undefined);
     assert.match(guidance.levelRationale, new RegExp(`Level ${entry.level}.*enemy stat`));
     assert.match(guidance.optionalGrinding, /party-level target/);
     assert.match(guidance.setupAdvice, entry.setup);
@@ -855,6 +855,18 @@ test("Memoria and final-boss preparation covers every remaining boss without fla
   assert.match(sources.find((entry) => entry.id === "game8-jp-hades")?.notes ?? "", /optional benchmark with a cross-source lower bound/);
   assert.match(sources.find((entry) => entry.id === "kamigame-hades")?.notes ?? "", /average party level of 60 or more/);
   assert.match(sources.find((entry) => entry.id === "icksmehl-boss-guide-part-4")?.notes ?? "", /Level 60\/low-level passage is for Yadis \(Ozma\), not Hades/);
+  const necron = enemyRecords.find((entry) => entry.id === "enemy.necron");
+  const necronSection = walkthroughChapters.find((entry) => entry.areaId === "disc-4.the-final-battle")?.sections
+    .find((section) => section.id === "final-battle-necron-preparation");
+  assert.deepEqual(necron?.preparationGuidance?.suggestedLevelRange, { min: 60, max: 65 });
+  assert.equal(necron?.preparationGuidance?.suggestedLevelSubject, "the party");
+  assert.match(necron?.preparationGuidance?.levelRationale ?? "", /reports overlap at 60, while only Game8 gives the upper end of 65/);
+  assert.match(necron?.preparationGuidance?.levelRationale ?? "", /not a tested minimum/);
+  assert.ok(["game8-jp-necron", "kamigame-necron", "game-dog-leveling-guide"].every((sourceId) => necron?.preparationGuidance?.sourceIds.includes(sourceId)));
+  assert.ok(necron?.preparationGuidance?.sourceIds.every((sourceId) => necronSection?.sourceIds.includes(sourceId)));
+  assert.match(sources.find((entry) => entry.id === "game8-jp-necron")?.notes ?? "", /every party member be around Level 60–65/);
+  assert.match(sources.find((entry) => entry.id === "kamigame-necron")?.notes ?? "", /average party level of at least 60/);
+  assert.match(sources.find((entry) => entry.id === "game-dog-leveling-guide")?.notes ?? "", /Level 55–60 for the final boss \(Necron\)/);
   for (const [enemyId, values] of [
     ["enemy.maliris", [56497, 59497]],
     ["enemy.tiamat-memoria", [56497, 59494]],
