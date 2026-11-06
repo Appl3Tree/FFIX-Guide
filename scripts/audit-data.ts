@@ -8220,6 +8220,7 @@ for (const [slug, itemId, price] of alexandriaLateStockExpectedPaths) {
     !path.sourceIds.includes("gamefaqs-items-71891") ||
     !path.sourceIds.includes("gamefaqs-shops-71891") ||
     !path.sourceIds.includes("drslice-alexandria-armory") ||
+    (slug === "barbut" && (!path.sourceIds.includes("icksmehl-shops-disc-3") || !path.sourceIds.includes("icksmehl-equipment-helmets"))) ||
     !path.walkthroughObjectiveIds?.includes(alexandriaWeaponShopObjectiveId)
   ) {
     errors.push(`Alexandria's Disc III–IV ${slug} path must retain the GameFAQs/DrSlice seller and price evidence and stock-check link.`);
@@ -8236,6 +8237,7 @@ if (
   !alexandriaWeaponShopObjective?.sourceIds.includes("drslice-alexandria-armory") ||
   !alexandriaWeaponShopObjective.sourceIds.includes("ffwiki-shops") ||
   !alexandriaWeaponShopObjective.sourceIds.includes("icksmehl-shops-disc-3") ||
+  !alexandriaWeaponShopObjective.sourceIds.includes("icksmehl-equipment-helmets") ||
   alexandriaWeaponStockPaths.length === 0 ||
   alexandriaWeaponStockPaths.some((path) => !path.walkthroughObjectiveIds?.includes(alexandriaWeaponShopObjectiveId)) ||
   !alexandriaBrigandineCandidate ||
@@ -8260,10 +8262,14 @@ if (
   !alexandriaHomeFrontSection?.sourceIds.includes("drslice-alexandria-armory") ||
   !alexandriaHomeFrontSection?.sourceIds.includes("ffwiki-shops") ||
   !alexandriaHomeFrontSection?.sourceIds.includes("icksmehl-shops-disc-3") ||
+  !alexandriaHomeFrontSection?.sourceIds.includes("icksmehl-equipment-helmets") ||
+  !alexandriaHomeFrontSection.steps.find((step) => step.id === "home-front-shop-preparation")?.detail?.includes("GameFAQs Shops and icksmehl's Disc III table list 600 Gil") ||
   !alexandriaHomeFrontSection.steps.find((step) => step.id === "home-front-shop-preparation")?.detail?.includes("Brigandine appears in GameFAQs Items, Final Fantasy Wiki, and icksmehl's Disc III Alexandria table") ||
   !alexandriaHomeFrontSection.steps.find((step) => step.id === "home-front-shop-preparation")?.detail?.includes("DrSlice also lists Linen Cuirass for 800 Gil") ||
   !sources.find((source) => source.id === "drslice-alexandria-armory")?.notes.includes("Brigandine for 4,380 Gil") ||
-  !sources.find((source) => source.id === "icksmehl-shops-disc-3")?.notes.includes("Alexandria weapon-shop table lists Brigandine for 4,300 Gil") ||
+  !sources.find((source) => source.id === "icksmehl-shops-disc-3")?.notes.includes("Alexandria weapon-shop table lists Barbuta for 600 Gil") ||
+  !sources.find((source) => source.id === "icksmehl-equipment-helmets")?.notes.includes("Alexandria among its purchase locations") ||
+  !sources.find((source) => source.id === "icksmehl-shops-disc-3")?.notes.includes("it also lists Brigandine for 4,300 Gil") ||
   !sources.find((source) => source.id === "icksmehl-shops-disc-3")?.notes.includes("omits Linen Cuirass") ||
   !sources.find((source) => source.id === "drslice-alexandria-armory")?.notes.includes("Barbut for 330 Gil") ||
   !sources.find((source) => source.id === "ffwiki-shops")?.notes.includes("indexed Alexandria shop table lists Brigandine for 4,300 Gil") ||
@@ -8271,7 +8277,7 @@ if (
     equipmentAbilityChapterIds[itemId]?.includes("disc-3.the-home-front"),
   )
 ) {
-  errors.push("Alexandria's Disc III–IV weapon stock, disputed Brigandine/Linen Cuirass candidates, source conflicts, walkthrough link, and ability chapter index must remain aligned.");
+  errors.push("Alexandria's Disc III–IV weapon stock, Barbut/Barbuta source reconciliation, disputed Brigandine/Linen Cuirass candidates, source conflicts, walkthrough link, and ability chapter index must remain aligned.");
 }
 
 const glassArmletAtadeoSource = sources.find((source) => source.id === "gamefaqs-walkthrough-9801");

@@ -2789,6 +2789,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://www.icksmehl.de/spiele/final-fantasy-9/ausruestung/huete/"
   },
   {
+    "id": "icksmehl-equipment-helmets",
+    "title": "Ausrüstung (Helme)",
+    "url": "https://www.icksmehl.de/spiele/final-fantasy-9/ausruestung/helme/"
+  },
+  {
     "id": "icksmehl-equipment-robes",
     "title": "Ausrüstung (Roben)",
     "url": "https://www.icksmehl.de/spiele/final-fantasy-9/ausruestung/roben/"
