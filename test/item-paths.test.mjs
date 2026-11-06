@@ -2372,7 +2372,7 @@ test("Phoenix Pinion and Gysahl Greens have source-backed acquisition and recipe
   assert.equal(recipe?.cost.amount, 300);
   assert.ok(equipmentAbilityClaims.some((claim) => claim.itemId === "game-item.phoenix-pinion" && claim.abilityName === "Phoenix"));
 
-  assert.equal(greenPaths.length, 6);
+  assert.equal(greenPaths.length, 8);
   assert.equal(greenPaths.find((path) => path.method === "shop")?.cost?.amount, 80);
   assert.match(greenPaths.find((path) => path.method === "point-redemption")?.conditions ?? "", /10 Hot & Cold points/);
   assert.ok(cavesItems?.notes.includes("Earth Guardian, Kraken, Lich, Maliris, and Soulcage"));
