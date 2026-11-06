@@ -715,6 +715,31 @@ try {
         console.log(JSON.stringify({ route, width, overflow, reducedMotion: layout.reducedMotion, scrollBehavior: layout.scrollBehavior }));
       }
     }
+
+    await page.goto(`${baseUrl}#overview`, { waitUntil: "networkidle" });
+    await page.locator("#route-choice").selectOption("excalibur-ii");
+    const statPathPanel = page.locator(".checkpoint-stat-paths");
+    await statPathPanel.waitFor({ state: "visible" });
+    const statPathText = await statPathPanel.textContent() ?? "";
+    const statPathLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
+    const statPathCheck = {
+      visible: await statPathPanel.isVisible(),
+      budgetRows: await statPathPanel.locator("article").count(),
+      hasBaselineAndAlternates: /Paths A, B, and Level 1/.test(statPathText) && /Path C/.test(statPathText) && /Combined/.test(statPathText),
+      hasSourceBudgets: /00:46:53/.test(statPathText) && /00:14:45/.test(statPathText) && /00:32:08/.test(statPathText) && /00:39:45/.test(statPathText) && /00:07:08/.test(statPathText),
+      disclosesBaselineOnlySplits: /no alternate per-checkpoint targets.*baseline references only/i.test(statPathText),
+      ...statPathLayout,
+    };
+    if (!statPathCheck.visible || statPathCheck.budgetRows !== 3 || !statPathCheck.hasBaselineAndAlternates || !statPathCheck.hasSourceBudgets || !statPathCheck.disclosesBaselineOnlySplits || statPathLayout.document > statPathLayout.viewport) failureCount += 1;
+    console.log(JSON.stringify({ route: "excalibur-stat-paths", width, ...statPathCheck }));
+    if (axeWidths.has(width)) {
+      const results = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa", "best-practice"])
+        .analyze();
+      const violations = results.violations.map((violation) => ({ id: violation.id, impact: violation.impact, nodes: violation.nodes.length }));
+      failureCount += violations.reduce((total, violation) => total + violation.nodes, 0);
+      console.log(JSON.stringify({ route: "excalibur-stat-paths", width, violations }));
+    }
     await page.close();
   }
 

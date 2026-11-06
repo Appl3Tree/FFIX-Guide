@@ -2,7 +2,7 @@ import { achievementSourceCounts, arcs, guideAreas, missables, objectives, objec
 import { sources } from "../src/data/sources.ts";
 import { sourceLinks } from "../src/data/sourceLinks.ts";
 import { androidAchievements, iosAchievements, ps4Trophies, steamAchievements, xboxAchievements } from "../src/data/achievements.ts";
-import { excalibur2Checkpoints } from "../src/data/excalibur2.ts";
+import { excalibur2Checkpoints, excalibur2StatPathBudgets } from "../src/data/excalibur2.ts";
 import { activeTimeEvents, movieCriticEligibleEvents, movieCriticExclusiveGroupId, movieCriticTarget } from "../src/data/ates.ts";
 import { ateObjectiveDependencies, gameRouteCoverage, gameRouteCutoffs, gameRouteEdges, guideChapterSequence, guideSequenceEdges, objectiveAccessDependencies, objectiveDependencies, questPrerequisiteDependencies, storyPartySequences } from "../src/data/progression.ts";
 import { findObjectiveDependencyCycles } from "../src/domain/progression.ts";
@@ -4694,6 +4694,39 @@ for (let index = 0; index < excalibur2Checkpoints.length; index += 1) {
     errors.push(`Excalibur II checkpoint ${checkpoint.id} is not in strictly increasing target-time order.`);
   }
   if (checkpoint.targetSeconds >= 12 * 60 * 60) errors.push(`Excalibur II checkpoint ${checkpoint.id} is at or beyond the 12-hour cutoff.`);
+}
+
+const expectedExcaliburBudgets = [
+  { id: "paths-a-b-level-1", extraDetourSeconds: 0, bufferSeconds: 46 * 60 + 53, checkpointSchedule: "published-baseline" },
+  { id: "path-c", extraDetourSeconds: 14 * 60 + 45, bufferSeconds: 32 * 60 + 8, checkpointSchedule: "baseline-reference-only" },
+  { id: "combined", extraDetourSeconds: 39 * 60 + 45, bufferSeconds: 7 * 60 + 8, checkpointSchedule: "baseline-reference-only" },
+];
+const excaliburPickupTarget = excalibur2Checkpoints.find((checkpoint) => checkpoint.id === "excalibur-ii-pickup")?.targetSeconds;
+if (excalibur2StatPathBudgets.length !== expectedExcaliburBudgets.length) {
+  errors.push(`Excalibur II stat-path budget data has ${excalibur2StatPathBudgets.length} rows, expected ${expectedExcaliburBudgets.length}.`);
+}
+for (const expected of expectedExcaliburBudgets) {
+  const budget = excalibur2StatPathBudgets.find((entry) => entry.id === expected.id);
+  if (!budget) {
+    errors.push(`Excalibur II stat-path budget ${expected.id} is missing.`);
+    continue;
+  }
+  if (budget.extraDetourSeconds !== expected.extraDetourSeconds
+    || budget.bufferSeconds !== expected.bufferSeconds
+    || budget.checkpointSchedule !== expected.checkpointSchedule) {
+    errors.push(`Excalibur II stat-path budget ${expected.id} disagrees with the source-scoped schedule.`);
+  }
+  if (!budget.sourceIds.includes("gamefaqs-perfect-game-41181")
+    || budget.sourceIds.some((sourceId) => !sources.some((source) => source.id === sourceId))) {
+    errors.push(`Excalibur II stat-path budget ${expected.id} has missing source provenance.`);
+  }
+  if (excaliburPickupTarget === undefined
+    || excaliburPickupTarget + budget.extraDetourSeconds + budget.bufferSeconds !== 12 * 60 * 60) {
+    errors.push(`Excalibur II stat-path budget ${expected.id} does not reconcile to the 12-hour cutoff.`);
+  }
+  if (expected.checkpointSchedule === "baseline-reference-only" && !/no per-checkpoint offsets/i.test(budget.note)) {
+    errors.push(`Excalibur II stat-path budget ${expected.id} must disclose that alternate checkpoint offsets are unavailable.`);
+  }
 }
 
 for (const missable of missables) {

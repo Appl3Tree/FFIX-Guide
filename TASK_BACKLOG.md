@@ -1144,8 +1144,8 @@ Alexandria North Street count review: added Kyokugen's Japanese town map, which 
 - **Priority:** Required for selected challenge goals
 - **Status:** In progress
 - **Owner:** Codex
-- **Current evidence:** Static PS1 NTSC source trace reaches Excalibur II after Lich at 11:13:07; the profile timer contains 45 baseline checkpoint targets. The source route lists four Burmecia item targets before skipping other local pickups; how to combine that timed branch with the full exploration objective, including later room access, remains unverified. Alternative path budgets, platform timer behavior, and live validation remain open.
-- **Next work:** Resolve disputed route instructions, calculate each supported detour/stat path, test timer/pause/booster behavior by build, and separate standard-game route from exploit/mod routes.
+- **Current evidence:** Static PS1 NTSC source trace reaches Excalibur II after Lich at 11:13:07; the profile timer contains 45 baseline checkpoint targets. The FAQ budget table is now modeled and shown: Paths A/B/Level 1 have 46:53 buffer, Path C adds 14:45 and retains 32:08, and Combined adds 39:45 and retains 7:08. The source provides no alternate checkpoint offsets for C/Combined, so the UI labels those comparisons baseline-only. The source route lists four Burmecia item targets before skipping other local pickups; compatibility with the full exploration and selected collection routes, including later room access, remains unverified. PAL and modern-release timer behavior and live checks remain open.
+- **Next work:** Resolve route instructions for the remaining stat paths and collection combinations, test timer/pause/booster behavior by build when supported evidence is available, and keep standard-game, exploit, and mod routes distinct.
 - **Completion evidence:** Source-linked itinerary and independently checked budget for each route; checkpoint/timer semantics verified on supported builds or explicitly bounded; full route simulation reaches Excalibur II within the target and lists incompatible completion goals.
 - **Dependencies:** B01–B07 and platform access/evidence.
 

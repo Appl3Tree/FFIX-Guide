@@ -5,6 +5,16 @@ export type ExcaliburCheckpoint = {
   chapterId: string;
 };
 
+export type ExcaliburStatPathBudget = {
+  id: "paths-a-b-level-1" | "path-c" | "combined";
+  label: string;
+  extraDetourSeconds: number;
+  bufferSeconds: number;
+  checkpointSchedule: "published-baseline" | "baseline-reference-only";
+  note: string;
+  sourceIds: string[];
+};
+
 const clock = (hours: number, minutes: number, seconds = 0) => hours * 3600 + minutes * 60 + seconds;
 
 // Source-reported original PlayStation NTSC targets for baseline paths A, B, and Level 1.
@@ -55,6 +65,39 @@ export const excalibur2Checkpoints: ExcaliburCheckpoint[] = [
   { id: "memoria-portal", label: "Memoria portal", targetSeconds: clock(11, 6, 12), chapterId: "disc-4.memoria" },
   { id: "memoria-time-warp", label: "Memoria — Time Warp", targetSeconds: clock(11, 10, 59), chapterId: "disc-4.memoria" },
   { id: "excalibur-ii-pickup", label: "Excalibur II after Lich", targetSeconds: clock(11, 13, 7), chapterId: "disc-4.memoria" },
+];
+
+// GameFAQs FAQ 41181 reports these cumulative detour/buffer totals. Its 45
+// checkpoint targets are the baseline schedule for Paths A, B, and Level 1;
+// it does not publish per-checkpoint offsets for Path C or Combined.
+export const excalibur2StatPathBudgets: ExcaliburStatPathBudget[] = [
+  {
+    id: "paths-a-b-level-1",
+    label: "Paths A, B, and Level 1",
+    extraDetourSeconds: 0,
+    bufferSeconds: clock(0, 46, 53),
+    checkpointSchedule: "published-baseline",
+    note: "Use the 45 published checkpoint targets directly; the FAQ reports 46:53 before the 12-hour cutoff.",
+    sourceIds: ["gamefaqs-perfect-game-41181"],
+  },
+  {
+    id: "path-c",
+    label: "Path C",
+    extraDetourSeconds: clock(0, 14, 45),
+    bufferSeconds: clock(0, 32, 8),
+    checkpointSchedule: "baseline-reference-only",
+    note: "The FAQ reports a 14:45 detour and 32:08 remaining buffer; it gives no per-checkpoint offsets for this path.",
+    sourceIds: ["gamefaqs-perfect-game-41181"],
+  },
+  {
+    id: "combined",
+    label: "Combined",
+    extraDetourSeconds: clock(0, 39, 45),
+    bufferSeconds: clock(0, 7, 8),
+    checkpointSchedule: "baseline-reference-only",
+    note: "The FAQ reports 39:45 of detours and 7:08 remaining buffer; it gives no per-checkpoint offsets for this path.",
+    sourceIds: ["gamefaqs-perfect-game-41181"],
+  },
 ];
 
 export function formatClock(seconds: number | null) {

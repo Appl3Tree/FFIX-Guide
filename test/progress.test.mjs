@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createDefaultLibrary, deleteProfile, mergeMarks, normalizeLibrary, objectiveAppliesToProfile, parseProgressBackup, renameProfile, setMark, setWarningAcknowledgement } from "../src/domain/progress.ts";
-import { formatClock, parseClock } from "../src/data/excalibur2.ts";
+import { excalibur2Checkpoints, excalibur2StatPathBudgets, EXCALIBUR_II_CUTOFF_SECONDS, formatClock, parseClock } from "../src/data/excalibur2.ts";
 import { objectiveCategories } from "../src/data/guide.ts";
 
 test("the initial profile has a stable ID independent of list position", () => {
@@ -165,6 +165,26 @@ test("manual save clocks preserve seconds and reject malformed values", () => {
   assert.equal(parseClock("12:00"), 43_200);
   assert.equal(parseClock("12:60:00"), undefined);
   assert.equal(parseClock(""), null);
+});
+
+test("Excalibur II stat-path budgets reconcile without inventing alternate splits", () => {
+  const pickupTarget = excalibur2Checkpoints.find((checkpoint) => checkpoint.id === "excalibur-ii-pickup")?.targetSeconds;
+  assert.equal(pickupTarget, 11 * 60 * 60 + 13 * 60 + 7);
+  assert.deepEqual(excalibur2StatPathBudgets.map(({ id, extraDetourSeconds, bufferSeconds, checkpointSchedule }) => ({
+    id,
+    extraDetourSeconds,
+    bufferSeconds,
+    checkpointSchedule,
+  })), [
+    { id: "paths-a-b-level-1", extraDetourSeconds: 0, bufferSeconds: 46 * 60 + 53, checkpointSchedule: "published-baseline" },
+    { id: "path-c", extraDetourSeconds: 14 * 60 + 45, bufferSeconds: 32 * 60 + 8, checkpointSchedule: "baseline-reference-only" },
+    { id: "combined", extraDetourSeconds: 39 * 60 + 45, bufferSeconds: 7 * 60 + 8, checkpointSchedule: "baseline-reference-only" },
+  ]);
+  for (const budget of excalibur2StatPathBudgets) {
+    assert.ok(budget.sourceIds.includes("gamefaqs-perfect-game-41181"));
+    assert.equal(pickupTarget + budget.extraDetourSeconds + budget.bufferSeconds, EXCALIBUR_II_CUTOFF_SECONDS);
+    if (budget.checkpointSchedule === "baseline-reference-only") assert.match(budget.note, /no per-checkpoint offsets/i);
+  }
 });
 
 test("warning acknowledgement is stored separately from objective completion", () => {

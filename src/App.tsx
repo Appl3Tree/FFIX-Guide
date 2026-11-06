@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import {
   excalibur2Checkpoints,
+  excalibur2StatPathBudgets,
   EXCALIBUR_II_CUTOFF_SECONDS,
   EXCALIBUR_II_SIGNIFICANT_DELAY_SECONDS,
   formatClock,
@@ -1084,6 +1085,20 @@ function ExcaliburTimer({ profile, onRecordCheckpoint }: {
       </div>
       <p className="checkpoint-source-note">Checkpoint targets are source-reported for the original PlayStation NTSC baseline paths A, B, and Level 1. This guide has not independently timed the route.</p>
       {profile.platform !== "ps1" && <p className="checkpoint-version-note">Your selected version is not Original PlayStation. The timer is manual, and these target splits are not verified for this release.</p>}
+      <section className="checkpoint-stat-paths" aria-labelledby="checkpoint-stat-paths-title">
+        <h4 id="checkpoint-stat-paths-title">Cumulative budget by stat path</h4>
+        <p>The FAQ's 45 checkpoint targets are the baseline schedule for Paths A, B, and Level 1. Path C and Combined add detours; the FAQ gives total detour and buffer figures but no alternate per-checkpoint targets, so those splits remain baseline references only.</p>
+        <div className="checkpoint-stat-path-list">
+          {excalibur2StatPathBudgets.map((budget) => <article key={budget.id}>
+            <h5>{budget.label}</h5>
+            <dl>
+              <div><dt>Extra detour</dt><dd>{budget.extraDetourSeconds === 0 ? "Baseline" : formatClock(budget.extraDetourSeconds)}</dd></div>
+              <div><dt>Reported buffer</dt><dd>{formatClock(budget.bufferSeconds)}</dd></div>
+            </dl>
+          </article>)}
+        </div>
+        <p className="checkpoint-source-note">Source-reported for the original PlayStation NTSC route, not independently timed. PAL and modern-release timing remain unverified.</p>
+      </section>
       <div className="checkpoint-controls">
         <label className="field-label" htmlFor="excalibur-checkpoint">Compare or record a route checkpoint</label>
         <select id="excalibur-checkpoint" value={selectedCheckpoint.id} onChange={(event) => setSelectedCheckpointId(event.target.value)}>
