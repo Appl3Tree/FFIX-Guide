@@ -76,6 +76,7 @@ import {
 import { unmetObjectivePrerequisites } from "./domain/progression";
 import { useCloudSync } from "./hooks/useCloudSync.ts";
 import { platformLabels, platformOptions } from "./domain/platform";
+import { loadAllWalkthroughChapters, loadWalkthroughArc } from "./data/walkthroughLoaders.ts";
 
 type View = AppView;
 
@@ -274,7 +275,7 @@ function App() {
 
   const activeProfile = library.profiles.find((profile) => profile.id === library.selectedProfileId) ?? library.profiles[0];
   const shouldLoadSources = view === "route" || view === "walkthrough" || view === "ates" || view === "missables";
-  const shouldLoadWalkthrough = view === "walkthrough" || search.trim().length > 0;
+  const shouldLoadWalkthrough = search.trim().length > 0;
   const searchResults = useMemo(() => {
     const query = search.trim().toLowerCase();
     if (!query) return [];
@@ -292,7 +293,7 @@ function App() {
   useEffect(() => {
     if (!shouldLoadWalkthrough || walkthroughChapters || walkthroughLoadError) return;
     let current = true;
-    import("./data/walkthrough").then(({ walkthroughChapters: chapters }) => {
+    loadAllWalkthroughChapters().then((chapters) => {
       if (current) setWalkthroughChapters(chapters);
     }).catch(() => {
       if (current) setWalkthroughLoadError(true);
@@ -649,9 +650,7 @@ function App() {
             onImport={() => importInput.current?.click()}
           />}
           {view === "route" && <RouteMap profile={activeProfile} sources={guideSources ?? []} onOpenChapter={openChapter} onSetCurrentArea={requestCurrentAreaChange} />}
-          {view === "walkthrough" && (walkthroughChapters
-            ? <Walkthrough chapters={walkthroughChapters} profile={activeProfile} sources={guideSources ?? []} search={search} onClearSearch={() => setSearch("")} onNavigate={navigate} onToggleObjective={toggleObjective} onSetCurrentArea={requestCurrentAreaChange} onAcknowledgeWarning={acknowledgeWarning} />
-            : <div role="status"><PageHeading eyebrow="STORY ROUTE" title="Walkthrough" lead={walkthroughLoadError ? "Chapter instructions could not be loaded. Reload the page to try again." : "Loading source-linked chapter instructions…"} /></div>)}
+          {view === "walkthrough" && <Walkthrough searchChapters={walkthroughChapters ?? []} profile={activeProfile} sources={guideSources ?? []} search={search} onClearSearch={() => setSearch("")} onNavigate={navigate} onToggleObjective={toggleObjective} onSetCurrentArea={requestCurrentAreaChange} onAcknowledgeWarning={acknowledgeWarning} />}
           {view === "ates" && <AteTracker profile={activeProfile} sources={guideSources ?? []} onToggle={toggleObjective} onOpenChapter={openChapter} />}
           {view === "missables" && <Missables profile={activeProfile} sources={guideSources ?? []} onToggle={toggleObjective} onAcknowledgeWarning={acknowledgeWarning} />}
           {shouldLoadSources && sourceLoadError && <p className="source-load-error" role="status">Source details could not be loaded. Reload the page to restore the research links.</p>}
@@ -1391,8 +1390,8 @@ function RouteMap({ profile, sources, onOpenChapter, onSetCurrentArea }: {
   </>;
 }
 
-function Walkthrough({ chapters, profile, sources, search, onClearSearch, onNavigate, onToggleObjective, onSetCurrentArea, onAcknowledgeWarning }: {
-  chapters: WalkthroughChapter[];
+function Walkthrough({ searchChapters, profile, sources, search, onClearSearch, onNavigate, onToggleObjective, onSetCurrentArea, onAcknowledgeWarning }: {
+  searchChapters: WalkthroughChapter[];
   profile: PlaythroughProfile;
   sources: readonly GuideSource[];
   search: string;
@@ -1402,26 +1401,47 @@ function Walkthrough({ chapters, profile, sources, search, onClearSearch, onNavi
   onSetCurrentArea: (areaId: string) => void;
   onAcknowledgeWarning: (warningId: string) => void;
 }) {
-  const [activeArc, setActiveArc] = useState(arcs[0].id);
-  const [expandedChapterId, setExpandedChapterId] = useState<string | null>("disc-1.alexandria");
+  const initialArea = guideAreas.find((area) => area.id === profile.currentAreaId);
+  const [activeArc, setActiveArc] = useState(() => initialArea?.arcId ?? arcs[0].id);
+  const [expandedChapterId, setExpandedChapterId] = useState<string | null>(() => initialArea?.id ?? "disc-1.alexandria");
+  const [chaptersByArc, setChaptersByArc] = useState<Partial<Record<GuideArea["arcId"], WalkthroughChapter[]>>>({});
+  const [loadingArc, setLoadingArc] = useState<GuideArea["arcId"] | null>(null);
+  const [loadErrorArc, setLoadErrorArc] = useState<GuideArea["arcId"] | null>(null);
   const arcTabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const query = search.trim().toLowerCase();
+  const activeArcChapters = chaptersByArc[activeArc] ?? [];
+  const chaptersForView = query && searchChapters.length > 0 ? searchChapters : activeArcChapters;
+  useEffect(() => {
+    if (chaptersByArc[activeArc]) return;
+    let current = true;
+    setLoadingArc(activeArc);
+    setLoadErrorArc(null);
+    loadWalkthroughArc(activeArc).then((chapters) => {
+      if (!current) return;
+      setChaptersByArc((loaded) => ({ ...loaded, [activeArc]: chapters }));
+      setLoadingArc(null);
+    }).catch(() => {
+      if (!current) return;
+      setLoadErrorArc(activeArc);
+      setLoadingArc(null);
+    });
+    return () => { current = false; };
+  }, [activeArc, chaptersByArc]);
   const visibleAreas = useMemo(() => guideAreas.filter((area) => {
     if (area.arcId !== activeArc) return false;
     if (!query || area.title.toLowerCase().includes(query)) return true;
-    return walkthroughSearchText(area.id, chapters).includes(query);
-  }), [activeArc, query, chapters]);
-  const relevantPending = pendingMissables(profile).filter((record) => ["actionable", "available-later", "unplaced"].includes(missableProgressState(record, profile)));
-
+    return walkthroughSearchText(area.id, chaptersForView).includes(query);
+  }), [activeArc, query, chaptersForView]);
   useEffect(() => {
     if (!query) return;
     const matchingArea = guideAreas.find((area) => area.title.toLowerCase() === query)
-      ?? guideAreas.find((area) => walkthroughSearchText(area.id, chapters).includes(query));
+      ?? guideAreas.find((area) => walkthroughSearchText(area.id, chaptersForView).includes(query));
     if (matchingArea) {
       setActiveArc(matchingArea.arcId);
-      if (walkthroughChapterContent(matchingArea.id, chapters)) setExpandedChapterId(matchingArea.id);
+      if (walkthroughChapterContent(matchingArea.id, chaptersForView)) setExpandedChapterId(matchingArea.id);
     }
-  }, [query, chapters]);
+  }, [query, chaptersForView]);
+  const relevantPending = pendingMissables(profile).filter((record) => ["actionable", "available-later", "unplaced"].includes(missableProgressState(record, profile)));
 
   const contentStatus = (state: GuideArea["state"]) => state === "partial"
     ? "Partial · source-checked"
@@ -1465,8 +1485,10 @@ function Walkthrough({ chapters, profile, sources, search, onClearSearch, onNavi
         aria-labelledby={`story-disc-tab-${activeArc}`}
         aria-label={`${arcs.find((arc) => arc.id === activeArc)?.label} chapter inventory`}
       >
+        {loadingArc === activeArc && <p className="walkthrough-load-status" role="status">Loading {arcs.find((arc) => arc.id === activeArc)?.label} chapter instructions…</p>}
+        {loadErrorArc === activeArc && <p className="walkthrough-load-status" role="status">Chapter instructions could not be loaded. Reload the page to try again.</p>}
         {visibleAreas.map((area, index) => {
-          const chapter = walkthroughChapterContent(area.id, chapters);
+          const chapter = walkthroughChapterContent(area.id, chaptersForView);
           const isExpanded = Boolean(chapter && expandedChapterId === area.id);
           const storyArc = arcs.find((arc) => arc.id === area.arcId);
           const arcChapterIndex = storyArc?.areas.findIndex((chapterArea) => `${area.arcId}.${chapterArea.id}` === area.id) ?? index;

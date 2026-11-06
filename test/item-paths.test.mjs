@@ -90,11 +90,11 @@ test("first-visit Dragon's Gate supplies map to separate source-scoped routes", 
   assert.equal(hiPotion?.method, "shop-candidate");
   assert.equal(hiPotion?.cost, undefined);
   assert.equal(hiPotion?.availability, "window-unverified");
-  assert.match(hiPotion?.conditions ?? "", /source-disputed candidate, not a confirmed purchase route/);
+  assert.match(hiPotion?.conditions ?? "", /source-disputed, window-unverified candidate, not a confirmed purchase route/);
   assert.ok(hiPotion?.sourceIds.includes("questcompendium-lindblum"));
   assert.ok(hiPotion?.sourceIds.includes("gamefaqs-shops-71891"));
   assert.ok(step?.objectiveIds?.includes("disc-1.lindblum.dragon-gate-shop-stock"));
-  assert.ok(step?.detail?.includes("first and Disc II tables omit it"));
+  assert.ok(step?.detail?.includes("first and Disc II tables and icksmehl's Disc I table omit it"));
   assert.ok(step?.detail?.includes("check the displayed menu"));
 });
 
@@ -1216,14 +1216,17 @@ test("GameFAQs Items equipment targets cover its numeric end-inventory rows with
   const gameFaqsEndTargets = sourceInventoryTargets.filter((target) => target.basis === "end-inventory" && target.sourceIds.includes("gamefaqs-items-71891"));
   const target = (id) => sourceInventoryTargets.find((entry) => entry.id === id);
   const excludedSlugs = ["amethyst", "aquamarine", "diamond", "garnet", "lapis-lazuli", "moonstone", "opal", "peridot", "pinwheel", "rising-sun", "ruby", "sapphire", "topaz", "wing-edge"];
+  const asuraTargets = sourceInventoryTargets.filter((entry) => entry.itemId === "game-item.asuras-rod" && entry.sourceIds.includes("gamefaqs-items-71891"));
   const uncovered = gameFaqsEquipment
     .filter((item) => !gameFaqsEndTargets.some((entry) => entry.itemId === item.id))
     .map((item) => item.id.replace("game-item.", ""))
     .sort();
 
-  assert.equal(gameFaqsEquipment.length, 198);
-  assert.equal(new Set(gameFaqsEndTargets.map((entry) => entry.itemId).filter((itemId) => gameFaqsEquipment.some((item) => item.id === itemId))).size, 184);
+  assert.equal(gameFaqsEquipment.length, 199);
+  assert.equal(new Set(gameFaqsEndTargets.map((entry) => entry.itemId).filter((itemId) => gameFaqsEquipment.some((item) => item.id === itemId))).size, 185);
   assert.deepEqual(uncovered, excludedSlugs.sort());
+  assert.equal(asuraTargets.find((entry) => entry.basis === "end-inventory")?.targetQuantity, 2);
+  assert.equal(asuraTargets.find((entry) => entry.basis === "buy-column-total")?.targetQuantity, 2);
 
   const airRacketEnd = target("item-target.disc-4.final-preparations.air-racket-end-inventory-3");
   const airRacketBuy = target("item-target.disc-4.final-preparations.air-racket-buy-column-total-5");
@@ -2155,6 +2158,7 @@ test("Disc II Mistodon steals separate fixed fights from the unverified downhill
 
 test("Silk Robe has its frog reward, synthesis recovery, and sourced ingredients", () => {
   const silkRobePaths = itemAcquisitionPaths.filter((path) => path.itemId === "game-item.silk-robe");
+  const blackCatCandidate = silkRobePaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.silk-robe-black-cat-synthesis");
   const expectedSynthesisIds = [
     "item-path.disc-3.card-tournament.silk-robe-treno-synthesis",
     "item-path.disc-2.return-to-lindblum.silk-robe-synthesis",
@@ -2170,7 +2174,11 @@ test("Silk Robe has its frog reward, synthesis recovery, and sourced ingredients
   const recipe = synthesisRecipes.find((entry) => entry.id === "synthesis-recipe.silk-robe");
 
   assert.equal(gameItems.find((item) => item.id === "game-item.silk-shirt")?.name, "Silk Shirt");
-  assert.equal(silkRobePaths.length, 8);
+  assert.equal(silkRobePaths.length, 9);
+  assert.equal(blackCatCandidate?.availability, "window-unverified");
+  assert.equal(blackCatCandidate?.cost?.amount, 2000);
+  assert.ok(blackCatCandidate?.sourceIds.includes("icksmehl-shops-disc-4"));
+  assert.ok(blackCatCandidate?.sourceIds.includes("gamefaqs-shops-71891"));
   assert.equal(frogReward?.method, "quest-reward");
   assert.equal(frogReward?.availability, "single-use");
   assert.match(frogReward?.conditions ?? "", /nine frogs/i);
@@ -3134,7 +3142,7 @@ test("Ipsen's disputed Coronet seller candidate has a dedicated displayed-stock 
     .every((sourceId) => section?.sourceIds.includes(sourceId)));
   assert.match(shopStep?.detail ?? "", /GameFAQs Shops lists Coronet for 4,400 Gil, but GameFAQs Items and RPGClassics do not/);
   assert.match(shopStep?.detail ?? "", /Caves of Narshe's search-indexed Disc III Ipsen table lists Needle Fork but omits Coronet/);
-  assert.match(shopStep?.detail ?? "", /Disc IV map labels Ipsen's Castle No Shops/);
+  assert.match(shopStep?.detail ?? "", /directly accessible Disc IV map area index labels Ipsen's Castle 'No Shops'/);
   assert.match(shopStep?.detail ?? "", /Moorock's Bran Bal shop for 4,400 Gil/);
   for (const sourceId of objective?.sourceIds ?? []) {
     assert.ok(sources.some((source) => source.id === sourceId), `objective source ${sourceId} exists`);
@@ -6173,13 +6181,14 @@ test("White Robe links the Sea at Dusk treasure, repeatable Daguerreo synthesis,
   const chocographPath = whiteRobePaths.find((path) => path.id === "item-path.disc-3.aerial-exploration.white-robe-sea-at-dusk");
   const synthesisPath = whiteRobePaths.find((path) => path.id === "item-path.disc-3.aerial-exploration.white-robe-daguerreo-synthesis");
   const kujaPath = whiteRobePaths.find((path) => path.id === "item-path.disc-4.the-final-battle.trance-kuja-white-robe-steal");
+  const blackCatCandidate = whiteRobePaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.white-robe-black-cat-synthesis");
   const recipe = synthesisRecipes.find((entry) => entry.id === "synthesis-recipe.white-robe");
   const objective = objectives.find((entry) => entry.id === "disc-3.white-robe");
   const targets = sourceInventoryTargets.filter((entry) => entry.itemId === "game-item.white-robe");
   const abilities = equipmentAbilityClaims.filter((entry) => entry.itemId === "game-item.white-robe");
   const steps = walkthroughChapters.flatMap((chapter) => chapter.sections.flatMap((section) => section.steps));
 
-  assert.equal(whiteRobePaths.length, 3);
+  assert.equal(whiteRobePaths.length, 4);
   assert.equal(chocographPath?.method, "chocograph");
   assert.equal(chocographPath?.availability, "single-use");
   assert.match(chocographPath?.conditions ?? "", /Chocograph #17: Sea at Dusk/);
@@ -6187,6 +6196,10 @@ test("White Robe links the Sea at Dusk treasure, repeatable Daguerreo synthesis,
   assert.equal(synthesisPath?.availability, "repeatable");
   assert.equal(synthesisPath?.recipeId, "synthesis-recipe.white-robe");
   assert.equal(synthesisPath?.cost?.amount, 8000);
+  assert.equal(blackCatCandidate?.availability, "window-unverified");
+  assert.equal(blackCatCandidate?.cost?.amount, 8000);
+  assert.ok(blackCatCandidate?.sourceIds.includes("icksmehl-shops-disc-4"));
+  assert.ok(blackCatCandidate?.sourceIds.includes("gamefaqs-shops-71891"));
   assert.equal(recipe?.resultItemId, "game-item.white-robe");
   assert.equal(recipe?.cost.amount, 8000);
   assert.deepEqual(recipe?.ingredients.map((ingredient) => ingredient.itemId).sort(), ["game-item.gaia-gear", "game-item.jade-armlet"]);
