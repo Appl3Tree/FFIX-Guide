@@ -13460,7 +13460,8 @@ const ipsensStockRouteMismatch = ipsensEquipmentPaths.some(({ slug, item, paths 
       || !path.conditions.includes("DrSlice classifies Kumool's Mogshop there as a Disc III shop")
       || !path.conditions.includes("do not establish exact stock timing or whether Coronet remains in stock on the Disc IV return")
       || !path.conditions.includes("icksmehl.de's Disc III/IV Ipsen tables")
-      || !path.conditions.includes("These are table-scoped counterevidence, not proof that the live Disc III menu lacks Coronet")
+      || !path.conditions.includes("in conflict with icksmehl.de's explicit Disc IV Ipsen Mogshop table")
+      || !path.conditions.includes("These published-source differences are counterevidence, not proof that the live Disc III menu lacks Coronet")
       || !path.sourceIds.includes("ffonline-ipsens-castle")
       || !path.sourceIds.includes("drslice-ff9-shops")
       || !path.sourceIds.includes("ffwiki-shops")
@@ -13691,7 +13692,7 @@ if (
   || ipsensDisc4RemedyPath?.availability !== "window-unverified"
   || !ipsensDisc4RemedyPath?.sourceIds.includes("ffuniverse-ff9-guide")
   || !ipsensDisc4RemedyPath?.sourceIds.includes("cavesofnarshe-ff9-disc-4-map")
-  || !ipsensDisc4RemedyPath?.conditions.includes("Caves of Narshe's Disc IV area map labels Ipsen's Castle 'No Shops'")
+  || !ipsensDisc4RemedyPath?.conditions.includes("Caves of Narshe's Disc IV area index labels Ipsen's Castle 'No Shops', conflicting with icksmehl's explicit Disc IV Ipsen Mogshop table")
   || !ipsensRemedyItem?.sourceIds.includes("ffuniverse-ff9-guide")
   || !ipsensRemedyItem?.sourceIds.includes("cavesofnarshe-ff9-disc-4-map")
   || !ipsensKumoolObjective?.sourceIds.includes("ffuniverse-ff9-guide")
@@ -13702,7 +13703,7 @@ if (
   || !ipsensMognetReturnSection?.sourceIds.includes("ffuniverse-ff9-guide")
   || !ipsensMognetReturnSection?.sourceIds.includes("cavesofnarshe-ff9-disc-4-map")
   || !ipsensMognetReturnStep?.detail.includes("does not establish Disc IV stock")
-  || !ipsensMognetReturnStep?.detail.includes("Caves of Narshe's Disc IV map labels Ipsen's Castle 'No Shops'")
+  || !ipsensMognetReturnStep?.detail.includes("Caves of Narshe's Disc IV map area index labels Ipsen's Castle 'No Shops', conflicting with icksmehl's explicit Disc IV Ipsen Mogshop table")
   || !icksmehlIpsenSource?.notes.includes("21 equipment products")
   || !icksmehlIpsenSource.notes.includes("Kains Armreif")
   || !icksmehlIpsenSource.notes.includes("Disc III Ipsen table omits the Kains Armreif/N-Kai row")
@@ -13724,7 +13725,7 @@ if (
   !ipsensCoronetCheckObjective.chapterIds?.includes("disc-3.ipsens-castle") ||
   !["comprehensive", "custom", "perfect"].every((profileId) => ipsensCoronetCheckObjective.profileIds?.includes(profileId)) ||
   !sources.find((source) => source.id === "cavesofnarshe-ff9-disc-3-map")?.notes.includes("search-indexed Disc III Ipsen shop list includes Needle Fork but omits Coronet") ||
-  !sources.find((source) => source.id === "cavesofnarshe-ff9-disc-4-map")?.notes.includes("Disc IV area list also labels Ipsen's Castle No Shops, counterevidence to the undated Ipsen Coronet and Remedy listings") ||
+  !sources.find((source) => source.id === "cavesofnarshe-ff9-disc-4-map")?.notes.includes("Disc IV area index labels Ipsen's Castle 'No Shops', which conflicts with icksmehl's explicit Disc IV Ipsen Mogshop table") ||
   !["gamefaqs-shops-71891", "gamefaqs-ipsens-castle-71891", "ffonline-ipsens-castle", "drslice-ff9-shops", "gamefaqs-equipment-33383", "rpgclassics-shops", "icksmehl-shops-disc-3", "icksmehl-shops-disc-4", "gamefaqs-moogle-faq-23306", "cavesofnarshe-ff9-disc-3-map", "cavesofnarshe-ff9-disc-4-map"].every((sourceId) => ipsensCoronetCheckObjective.sourceIds.includes(sourceId)) ||
   ipsensCoronetPath?.availability !== "window-unverified" ||
   ipsensCoronetPath?.method !== "mogshop" ||
@@ -13743,7 +13744,7 @@ if (
   !ipsensKumoolShopStep?.text.includes("use the Coronet check to record whether the 4,400-Gil item is actually listed") ||
   !ipsensKumoolShopStep?.detail.includes("GameFAQs Shops lists Coronet for 4,400 Gil, but GameFAQs Items and RPGClassics do not") ||
   !ipsensKumoolShopStep.detail.includes("Caves of Narshe's search-indexed Disc III Ipsen table lists Needle Fork but omits Coronet") ||
-  !ipsensKumoolShopStep.detail.includes("Disc IV map labels Ipsen's Castle No Shops") ||
+  !ipsensKumoolShopStep.detail.includes("Disc IV map area index labels Ipsen's Castle 'No Shops', conflicting with icksmehl's explicit Disc IV Ipsen Mogshop table") ||
   !ipsensKumoolShopStep.detail.includes("Moorock's Bran Bal shop for 4,400 Gil")
 ) {
   errors.push("Ipsen's disputed 4,400-Gil Coronet candidate must remain window-unverified, link its source set to a dedicated route check, and preserve the separate Bran Bal recovery route.");
