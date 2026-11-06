@@ -49,6 +49,48 @@ test("Game8's Disc II Conde Petie listing is linked without resolving live stock
   assert.ok(shoppingStep?.detail?.includes("none of these published tables confirms live stock by release/build"));
 });
 
+test("Ritual Hat later shop routes follow published seller windows without claiming live stock verification", () => {
+  const sourceIds = ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops"];
+  const ritualHat = gameItems.find((item) => item.id === "game-item.ritual-hat");
+  const routeIds = [
+    "item-path.disc-2.outer-continent.ritual-hat-black-mage-village-shop",
+    "item-path.disc-2.madain-sari.ritual-hat-madain-sari-shop",
+    "item-path.disc-3.the-home-front.ritual-hat-alexandria-shop",
+    "item-path.disc-3.card-tournament.ritual-hat-treno-shop",
+  ];
+  const paths = routeIds.map((id) => itemAcquisitionPaths.find((path) => path.id === id));
+  const itemById = new Map(gameItems.map((item) => [item.id, item]));
+  const getStep = (chapterId, stepId) => walkthroughChapters.find((chapter) => chapter.areaId === chapterId)
+    ?.sections.flatMap((section) => section.steps).find((step) => step.id === stepId);
+
+  assert.ok(ritualHat?.sourceIds.includes("gamefaqs-madain-sari-71891"));
+  assert.deepEqual(paths.map((path) => path?.shopId), [
+    "black-mage-village.weapon-shop.disc-2-3",
+    "madain-sari.morrison.weapon-shop",
+    "alexandria.weapon-shop.disc-3-4",
+    "treno.weapon-shop.disc-3-4",
+  ]);
+  assert.deepEqual(paths.map((path) => path?.cost?.amount), [1000, 1000, 1000, 1000]);
+  assert.deepEqual(paths.map((path) => path?.availability), ["window-unverified", "window-unverified", "repeatable", "repeatable"]);
+  assert.ok(paths.every((path) => path?.itemId === "game-item.ritual-hat"));
+  assert.ok(paths.every((path) => sourceIds.every((sourceId) => path?.sourceIds.includes(sourceId))));
+  assert.ok(paths.every((path) => path?.sourceIds.every((sourceId) => itemById.get(path.itemId)?.sourceIds.includes(sourceId))));
+  assert.equal(paths[0]?.recommendedBeforeChapterId, "disc-4.return-to-gaia");
+  assert.match(paths[0]?.conditions ?? "", /Discs II–III.*separate Disc IV list omits it/);
+  assert.match(paths[1]?.conditions ?? "", /do not establish its opening point or later restock behavior/);
+  assert.equal(itemAcquisitionPaths.some((path) => path.itemId === "game-item.ritual-hat" && /daguerreo/i.test(path.shopName ?? "")), false);
+
+  for (const path of paths) {
+    for (const objectiveId of path?.walkthroughObjectiveIds ?? []) {
+      assert.ok(objectives.some((objective) => objective.id === objectiveId), `${path?.id} objective is registered`);
+    }
+  }
+  assert.ok(getStep("disc-2.madain-sari", "madain-sari-departure-check")?.objectiveIds?.includes("disc-2.madain-sari.morrison-stock-review"));
+  assert.ok(getStep("disc-3.the-home-front", "home-front-shop-preparation")?.objectiveIds?.includes("disc-3.the-home-front.alexandria-weapon-shop-stock"));
+  assert.ok(getStep("disc-3.card-tournament", "card-tournament-treno-weapon-shop-stock")?.objectiveIds?.includes("disc-3.card-tournament.treno-weapon-shop-stock"));
+  assert.ok(getStep("disc-3.aerial-exploration", "aerial-bmv-inventory")?.detail?.includes("Ritual Hat (1,000)"));
+});
+
 test("first-visit Dragon's Gate supplies map to separate source-scoped routes", () => {
   const source = sources.find((entry) => entry.id === "questcompendium-lindblum");
   const objective = objectives.find((entry) => entry.id === "disc-1.lindblum.dragon-gate-shop-stock");

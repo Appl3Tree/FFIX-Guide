@@ -791,7 +791,10 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-4.return-to-gaia"
   ],
   "game-item.ritual-hat": [
-    "disc-2.outer-continent"
+    "disc-2.outer-continent",
+    "disc-2.madain-sari",
+    "disc-3.the-home-front",
+    "disc-3.card-tournament"
   ],
   "game-item.rubber-helm": [
     "disc-1.evil-forest",

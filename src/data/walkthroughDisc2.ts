@@ -1737,9 +1737,9 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "madain-sari-departure-check",
             kind: "required",
-            text: "Before continuing, confirm the five ATEs, Libra, Tent, Ore, Phoenix Pinion, and Kirman Coffee if they are part of your selected goals. Leave Madain Sari and retrace the Mountain Path toward the Iifa Tree; the next chapter covers the route and the friendly Nymph opportunity.",
+            text: "After the morning rest, re-enter the village and check Morrison's shop for Ritual Hat (1,000 Gil) if your inventory target needs another copy. Then confirm the five ATEs, Libra, Tent, Ore, Phoenix Pinion, and Kirman Coffee if they are part of your selected goals. Leave Madain Sari and retrace the Mountain Path toward the Iifa Tree; the next chapter covers the route and the friendly Nymph opportunity.",
             detail: "The full Eidolon Wall inscription event is saved for its later Disc IV visit. Do not mark the Mogryo-to-Mocchi delivery complete until the Iifa Tree chapter records the handoff.",
-            objectiveIds: ["disc-2.madain-sari.ates", "disc-2.madain-sari.treasure-sweep", "disc-2.madain-sari.kirman-coffee"],
+            objectiveIds: ["disc-2.madain-sari.ates", "disc-2.madain-sari.treasure-sweep", "disc-2.madain-sari.kirman-coffee", "disc-2.madain-sari.morrison-stock-review"],
           },
         ],
       },

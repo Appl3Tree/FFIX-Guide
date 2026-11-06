@@ -127,9 +127,9 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "home-front-shop-preparation",
             kind: "optional",
-            text: "Visit the reopened Item, Weapon, and Synthesis Shops before leaving. Check for a Mythril Dagger and Gladius to synthesize Angel Bless for Zidane; the Ice Lance, Gold Helm, Twist Headband, and Plate Mail are candidate upgrades for the current party. Alexandria's synthesist can also make Madain's Ring and Reflect Ring from their listed ingredients.",
-            detail: "Madain's Ring uses Bone Wrist + Stardust Rod for 3,000 Gil; Reflect Ring uses Anklet + Madain's Ring for 7,000 Gil. Pearl Rouge synthesis consumes a Moonstone, so save that limited stone if you are preserving rare copies; Treno's Auction House has another Pearl Rouge source. Buy for the party you are using and keep a Gil reserve for upcoming shops.",
-            objectiveIds: ["disc-2.reflect-ring", "disc-2.madain-ring"],
+            text: "Visit the reopened Item, Weapon, and Synthesis Shops before leaving. Check for a Mythril Dagger and Gladius to synthesize Angel Bless for Zidane; the Ice Lance, Gold Helm, Twist Headband, and Plate Mail are candidate upgrades for the current party. If your inventory target needs another Ritual Hat, Alexandria lists it for 1,000 Gil. Its synthesist can also make Madain's Ring and Reflect Ring from their listed ingredients.",
+            detail: "GameFAQs lists Ritual Hat in Alexandria's Disc III–IV weapon stock; published tables do not verify the live menu or release behavior. Madain's Ring uses Bone Wrist + Stardust Rod for 3,000 Gil; Reflect Ring uses Anklet + Madain's Ring for 7,000 Gil. Pearl Rouge synthesis consumes a Moonstone, so save that limited stone if you are preserving rare copies; Treno's Auction House has another Pearl Rouge source. Buy for the party you are using and keep a Gil reserve for upcoming shops.",
+            objectiveIds: ["disc-2.reflect-ring", "disc-2.madain-ring", "disc-3.the-home-front.alexandria-weapon-shop-stock"],
           },
           {
             id: "home-front-found-in-shuffle",
@@ -302,6 +302,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             text: "If you need supplies, check Treno's later Item Shop stock: Potion (50 Gil), Hi-Potion (200), Phoenix Down (150), Echo Screen (50), Soft (100), Antidote (50), Eye Drops (50), Remedy (300), Annoyntment (150), and Tent (800).",
             detail: "GameFAQs Shops and RPGClassics list the same ten products and prices for Treno's later slums counter; this table adds Hi-Potion, Remedy, and Annoyntment to the Disc II list. These are repeatable purchases with no known cutoff. Confirm the displayed stock and price in your release.",
             objectiveIds: ["disc-3.card-tournament.treno-item-shop-stock"],
+          },
+          {
+            id: "card-tournament-treno-weapon-shop-stock",
+            kind: "optional",
+            text: "If your inventory target needs another Ritual Hat, check the later Treno Weapon Shop; published Disc III–IV tables list it for 1,000 Gil.",
+            detail: "GameFAQs Items dates Treno's Ritual Hat sale to Discs III–IV, and GameFAQs Shops and RPGClassics list the same item and price in their later Treno weapon inventories. Confirm the displayed stock and price in your release.",
+            objectiveIds: ["disc-3.card-tournament.treno-weapon-shop-stock"],
           },
           {
             id: "card-tournament-mogrich-letter",
@@ -1972,7 +1979,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "aerial-bmv-inventory",
             kind: "optional",
             text: "Revisit Black Mage Village's Item, Weapon, and Black Cat Synthesis shops; their stock returns after the Mount Gulug events. Review the Disc II–III Weapon Shop products you still need before its Disc IV inventory change. The Black Cat can also repeat Madain's Ring and Reflect Ring synthesis if you have the ingredients and Gil.",
-            detail: "GameFAQs' Disc III route says the shops return with the same wares as the initial Disc II visit and that missable wares remain available for a while, without giving an exact stock-change trigger. Its Shops table lists Flame Staff (1,100 Gil), Lightning Staff (1,200), Glass Armlet (250), Leather Wrist (200), Mythril Fork (4,700), Feather Hat (200), Magus Hat (400), Mythril Dagger (950), Gladius (2,300), Headgear (330), Steepled Hat (260), Adaman Vest (1,600), and Oak Staff (2,400) in the Disc II–III Weapon Shop; the separate Disc IV table shows a different weapon inventory. This checkpoint protects the Black Mage Village seller window only. Other sellers and recovery routes remain item-specific, and stock behavior on newer releases has not been checked.",
+            detail: "GameFAQs' Disc III route says the shops return with the same wares as the initial Disc II visit and that missable wares remain available for a while, without giving an exact stock-change trigger. Its Shops table lists Flame Staff (1,100 Gil), Lightning Staff (1,200), Glass Armlet (250), Leather Wrist (200), Mythril Fork (4,700), Feather Hat (200), Magus Hat (400), Ritual Hat (1,000), Mythril Dagger (950), Gladius (2,300), Headgear (330), Steepled Hat (260), Adaman Vest (1,600), and Oak Staff (2,400) in the Disc II–III Weapon Shop; the separate Disc IV table shows a different weapon inventory. This checkpoint protects the Black Mage Village seller window only. Other sellers and recovery routes remain item-specific, and stock behavior on newer releases has not been checked.",
             objectiveIds: ["disc-3.aerial-exploration.black-mage-village-stock", "disc-2.reflect-ring", "disc-2.madain-ring"],
           },
           {
