@@ -8035,6 +8035,7 @@ if (
   !glassArmletDisc2LindblumPath.conditions.includes("remains disputed") ||
   !glassArmletDisc2LindblumPath.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.arm-gear-stock") ||
   !glassArmletDisc2LindblumPath.sourceIds.includes("gamefaqs-shops-71891") ||
+  !glassArmletDisc2LindblumPath.sourceIds.includes("ffwiki-lindblum") ||
   !glassArmletDisc2LindblumPath.sourceIds.includes("jegged-arm-gear") ||
   !glassArmletDisc2TrenoPath ||
   glassArmletDisc2TrenoPath.itemId !== "game-item.glass-armlet" ||
@@ -8382,25 +8383,31 @@ if (
   !glassArmletPreCleyraPath?.sourceIds.includes("cour89-lindblum-shops") ||
   !glassArmletDisc2LindblumPath?.sourceIds.includes("cour89-lindblum-shops") ||
   !objectives.find((objective) => objective.id === "disc-2.return-to-lindblum.arm-gear-stock")?.sourceIds.includes("cour89-lindblum-shops") ||
+  !objectives.find((objective) => objective.id === "disc-2.return-to-lindblum.arm-gear-stock")?.sourceIds.includes("ffwiki-lindblum") ||
   !objectives.find((objective) => objective.id === "disc-2.return-to-lindblum.cleyra-recovery-shops")?.sourceIds.includes("cour89-lindblum-shops") ||
   !glassArmletDisc3LindblumCandidate?.sourceIds.includes("cour89-lindblum-shops") ||
+  !glassArmletDisc3LindblumCandidate?.sourceIds.includes("ffwiki-lindblum") ||
   !glassArmletDisc3LindblumCandidate?.sourceIds.includes("papastew-ff9-armor") ||
   !sources.find((source) => source.id === "papastew-ff9-armor")?.notes.includes("Glass Armlet from Treno (Discs II–III), along with Lindblum (undated)") ||
+  !sources.find((source) => source.id === "ffwiki-lindblum")?.notes.includes("The same page lists Glass Armlet for 250 Gil in the undated Dragoos' Armory and Disc II weapon-shop tables") ||
   glassArmletDisc3LindblumCandidate?.availability !== "window-unverified" ||
   !glassArmletDisc3LindblumCandidate?.walkthroughObjectiveIds?.includes("disc-3.aerial-exploration.glass-armlet-lindblum-stock-check") ||
   !glassArmletDisc3LindblumCandidate?.conditions.includes("Cour89's current Lindblum table lists the 250-Gil armlet in both Disc I and Disc II but omits it from the combined Disc III–IV table") ||
   !glassArmletDisc3LindblumCandidate?.conditions.includes("Papastew's accessible English armor table also names Lindblum without a disc range or price") ||
+  !glassArmletDisc3LindblumCandidate?.conditions.includes("its separate Lindblum page lists Glass Armlet for 250 Gil in the undated Dragoos' Armory and Disc II weapon-shop tables") ||
   !glassArmletDisc3LindblumStockObjective?.sourceIds.includes("cour89-lindblum-shops") ||
   !glassArmletDisc3LindblumStockObjective?.sourceIds.includes("papastew-ff9-armor") ||
   !glassArmletDisc3LindblumStockObjective?.chapterIds.includes("disc-3.aerial-exploration") ||
   !glassArmletDisc3LindblumSection?.sourceIds.includes("cour89-lindblum-shops") ||
   !glassArmletDisc3LindblumSection?.sourceIds.includes("papastew-ff9-armor") ||
+  !glassArmletDisc3LindblumSection?.sourceIds.includes("ffwiki-lindblum") ||
   !glassArmletDisc3LindblumStockStep?.objectiveIds?.includes("disc-3.aerial-exploration.glass-armlet-lindblum-stock-check") ||
   !glassArmletDisc3LindblumStockStep?.detail?.includes("Cour89's current Japanese Lindblum table lists the 250-Gil armlet in Disc I and Disc II") ||
   !glassArmletDisc3LindblumStockStep?.detail?.includes("Papastew's accessible English armor table also names Lindblum without a disc range or price") ||
+  !glassArmletDisc3LindblumStockStep?.detail?.includes("Its separate Lindblum page lists Glass Armlet for 250 Gil in the undated Dragoos' Armory and Disc II shop tables") ||
   !glassArmletDisc3LindblumStockStep?.detail?.includes("table-only counterevidence, so keep the Disc III candidate unverified")
 ) {
-  errors.push("Papastew's general Lindblum seller listing and Cour89's later-stock table omission must remain linked to the unverified Glass Armlet candidate.");
+  errors.push("Glass Armlet's Lindblum table comparisons and unverified Disc III candidate must remain linked to the stock-check objective.");
 }
 if (
   !gamefaqsGlassArmletItemAbilitySource?.notes.includes("hosted under GameFAQs' Nintendo Switch listing") ||
