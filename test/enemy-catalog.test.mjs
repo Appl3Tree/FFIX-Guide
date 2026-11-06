@@ -21,6 +21,23 @@ test("enemy records list each source once", () => {
   }
 });
 
+test("every boss has source-linked preparation guidance", () => {
+  const bosses = enemyRecords.filter((enemy) => enemy.kind === "boss");
+  assert.ok(bosses.length > 0);
+
+  for (const boss of bosses) {
+    const guidance = boss.preparationGuidance;
+    assert.ok(guidance, `${boss.id} is missing preparation guidance`);
+    assert.ok(guidance.levelRationale.trim(), `${boss.id} is missing party-level context`);
+    assert.ok(guidance.optionalGrinding.trim(), `${boss.id} is missing grinding guidance`);
+    assert.ok(guidance.setupAdvice.trim(), `${boss.id} is missing setup advice`);
+    assert.ok(guidance.sourceIds.length > 0, `${boss.id} preparation guidance has no sources`);
+    for (const sourceId of guidance.sourceIds) {
+      assert.ok(sources.some((source) => source.id === sourceId), `${boss.id} references missing source ${sourceId}`);
+    }
+  }
+});
+
 test("Evil Forest tactical notes preserve the GameFAQs Enemy List guidance", () => {
   const expectations = [
     ["enemy.dendrobium", /Wind is stronger than the magic you have likely faced this early/],

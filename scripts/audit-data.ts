@@ -1761,6 +1761,9 @@ for (const enemy of enemyRecords) {
       else if (!enemy.sourceIds.includes(sourceId)) errors.push(`Enemy ${enemy.id} omits ${sourceId} from its record source list.`);
     }
   }
+  if (enemy.kind === "boss" && !enemy.preparationGuidance) {
+    errors.push(`Boss ${enemy.id} has no source-linked preparation guidance.`);
+  }
   if (enemy.preparationGuidance) {
     const guidance = enemy.preparationGuidance;
     if (guidance.confidence !== "partial" && guidance.confidence !== "disputed") {
