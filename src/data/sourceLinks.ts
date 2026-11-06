@@ -2279,6 +2279,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-3/34-Esto-Gaza.html"
   },
   {
+    "id": "jegged-head-gear",
+    "title": "Final Fantasy IX Equipment: Head Gear",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Equipment/Head-Gear.html"
+  },
+  {
     "id": "jegged-rackets",
     "title": "Rackets — equipment and acquisition reference",
     "url": "https://jegged.com/Games/Final-Fantasy-IX/Weapons/Rackets.html"

@@ -4636,7 +4636,7 @@ export const gameItems: GameItem[] = ([
   { id: "game-item.ruby", name: "Ruby", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-iifa-tree-71891", "gamefaqs-stiltzkin-shopping-71891", "gamefaqs-return-to-gaia-71891"], verification: "partial" },
   { id: "game-item.pearl-rouge", name: "Pearl Rouge", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-treno-auction-71891", "gamefaqs-chocobo-hot-cold-ysf-9771", "cavesofnarshe-pearl-rouge", "gorillawiki-treno-shops", "rpgclassics-synthesis", "ffexodus-synthesis"], verification: "partial" },
   { id: "game-item.echo-screen", name: "Echo Screen", category: "consumable", sourceIds: [...ipsensMogshopReentrySources, ...lindblumFirstVisitPickupSources, "gamefaqs-items-71891", "gamefaqs-enemy-list-71891", "gamefaqs-shops-71891", "icksmehl-shops-disc-1", "rpgclassics-shops", "cavesofnarshe-ff9-disc-2-map", "gamefaqs-synthesis-xiamut-38565"], verification: "partial" },
-  { id: "game-item.red-hat", name: "Red Hat", category: "equipment", sourceIds: ["gamefaqs-equipment-33383", ...mountGulugSources, "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops"], verification: "partial" },
+  { id: "game-item.red-hat", name: "Red Hat", category: "equipment", sourceIds: ["gamefaqs-equipment-33383", ...mountGulugSources, "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "jegged-head-gear"], verification: "partial" },
   { id: "game-item.wing-edge", name: "Wing Edge", category: "equipment", sourceIds: [...mountGulugSources, "jegged-esto-gaza", ...wingEdgeReferenceSources, "gamefaqs-equipment-33383", "gamefaqs-on-the-high-seas-71891", "gamefaqs-portal-to-another-world-71891", "gamefaqs-memoria-71891", "gamefaqs-second-battle-iifa-tree-71891", "gamefaqs-master-synthesist-71891"], verification: "partial", abilityLearningNote: { status: "not-equippable", interpretation: "The item reference groups Wing Edge with Throw ammunition, and the equipment list says throwing weapons cannot be equipped. It is therefore not a learnable equipment-ability source.", sourceIds: ["gamefaqs-items-71891", "gamefaqs-equipment-33383"] } },
   { id: "game-item.madain-ring", name: "Madain's Ring", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-treno-auction-71891", "gamefaqs-journey-to-outer-continent-71891", "gamefaqs-forgotten-continent-71891", "gamefaqs-chocobo-hot-cold-71891", "jegged-chocobo-mountain-cracks", "jegged-treno-auction", "jegged-synthesis", "rpgclassics-synthesis", "rpgclassics-addons", "gorillawiki-treno-shops", "ffexodus-synthesis"], verification: "partial" },
   { id: "game-item.reflect-ring", name: "Reflect Ring", category: "equipment", sourceIds: ["gamefaqs-master-synthesist-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-treno-auction-71891", "gamefaqs-abilities-71891", "rpgclassics-memoria", "rpgclassics-synthesis", "jegged-synthesis", "jegged-treno-auction", "gorillawiki-treno-shops", "ffexodus-synthesis"], verification: "partial" },
@@ -9939,6 +9939,22 @@ const mythrilDaggerSupplementPaths: ItemAcquisitionPath[] = [
   },
 ];
 
+const redHatEstoGazaPath: ItemAcquisitionPath = {
+  id: "item-path.disc-3.lost-continent.red-hat-esto-gaza-shop",
+  itemId: "game-item.red-hat",
+  chapterId: "disc-3.lost-continent",
+  method: "shop",
+  quantity: 1,
+  availability: "limited-window",
+  shopId: "esto-gaza.weapon-shop.after-desert-palace",
+  shopName: "Esto Gaza Shop (after Desert Palace)",
+  cost: { currency: "gil", amount: 3000 },
+  conditions: "GameFAQs Items and Shops list Red Hat for 3,000 Gil in Esto Gaza's post-Desert-Palace inventory, and Jegged independently lists this seller and timing. Esto Gaza becomes inaccessible after the Shimmering Island transition; the Mount Gulug pickup and Ipsen's Castle Mogshop are separate routes.",
+  recommendedBeforeChapterId: "disc-3.preparing-to-leave",
+  walkthroughObjectiveIds: ["disc-3.lost-continent.esto-gaza-stock", "disc-3.preparing-to-leave.final-stock-ability-review"],
+  sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-lost-continent-71891", "jegged-head-gear"],
+};
+
 const trenoDisc2SynthesisPaths: ItemAcquisitionPath[] = [
   {
     id: "item-path.disc-2.treno.butterfly-sword-synthesis",
@@ -10692,6 +10708,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...daggerAdditionalPaths,
   ...mageMasherSupplementPaths,
   ...mythrilDaggerSupplementPaths,
+  redHatEstoGazaPath,
   ...zidaneEndgameActionLearningEquipmentPaths,
   ...amarantActionLearningEquipmentPaths,
   ...freyaActionLearningEquipmentPaths,

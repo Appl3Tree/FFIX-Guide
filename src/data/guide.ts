@@ -2630,9 +2630,9 @@ const objectiveRecords: GameObjective[] = [
   },
   {
     id: "disc-3.lost-continent.esto-gaza-stock",
-    title: "Check Esto Gaza's restocked gear and collect its hidden Wing Edge",
+    title: "Check Esto Gaza's restocked gear, including Red Hat, and collect its hidden Wing Edge",
     category: "collection",
-    sourceIds: ["gamefaqs-lost-continent-71891", "jegged-esto-gaza", "gamerguides-mount-gulug", "gamefaqs-shops-71891", "gamefaqs-daguerreo-71891", "jegged-daguerreo", "elitegrindlab-missables", "rapla-ff9-weapons"],
+    sourceIds: ["gamefaqs-lost-continent-71891", "jegged-esto-gaza", "gamerguides-mount-gulug", "gamefaqs-shops-71891", "gamefaqs-daguerreo-71891", "jegged-daguerreo", "elitegrindlab-missables", "rapla-ff9-weapons", "gamefaqs-items-71891", "jegged-head-gear"],
     chapterIds: ["disc-3.lost-continent"],
     profileIds: ["comprehensive", "custom", "perfect"],
     verification: "partial",

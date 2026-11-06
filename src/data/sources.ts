@@ -3640,6 +3640,14 @@ export const sources = [
     notes: "Independent route and restocked shop list for the post-Desert-Palace visit, hidden Wing Edge, Mogrika's Mognet letter, and route into Mount Gulug. It also recommends Vivi and Quina for current story and healing needs without treating party choices as fixed requirements.",
   },
   {
+    id: "jegged-head-gear",
+    title: "Final Fantasy IX Equipment: Head Gear",
+    publisher: "Jegged",
+    url: "https://jegged.com/Games/Final-Fantasy-IX/Equipment/Head-Gear.html",
+    accessed: "2026-11-06",
+    notes: "Lists Red Hat as purchasable at Ipsen's Castle and Esto Gaza after reaching the Desert Palace, plus the Mount Gulug treasure. This independently supports the Esto Gaza seller and its post-Desert-Palace timing, but gives no shop price or release/build detail.",
+  },
+  {
     id: "jegged-rackets",
     title: "Rackets — equipment and acquisition reference",
     publisher: "Jegged",
