@@ -2341,7 +2341,7 @@ const objectiveRecords: GameObjective[] = [
     id: "disc-3.on-the-high-seas.mythril-swords",
     title: "Review Esto Gaza's initial stock and reach five Mythril Swords for the advanced perfect-inventory target",
     category: "collection",
-    sourceIds: ["gamefaqs-on-the-high-seas-71891", "jegged-blue-narciss", "gamefaqs-missables-21725", "gamefaqs-perfect-game-41181", "gamefaqs-items-71891", "gamefaqs-shops-71891", "ffwiki-shops", "ffonline-esto-gaza"],
+    sourceIds: ["gamefaqs-on-the-high-seas-71891", "jegged-blue-narciss", "gamefaqs-missables-21725", "gamefaqs-perfect-game-41181", "gamefaqs-items-71891", "gamefaqs-shops-71891", "ffwiki-shops", "ffonline-esto-gaza", "rapla-ff9-shops-disc3-4", "memoriasff-ff9-shops"],
     chapterIds: ["disc-3.on-the-high-seas"],
     profileIds: ["perfect", "custom"],
     verification: "partial",

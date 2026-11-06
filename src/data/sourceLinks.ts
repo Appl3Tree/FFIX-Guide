@@ -2957,5 +2957,10 @@ export const sourceLinks: SourceLink[] = [
     "id": "cavesofnarshe-nero-family",
     "title": "The Nero Brothers Family Finding Fun Time",
     "url": "https://www.cavesofnarshe.com/ff9/nero-brothers.php"
+  },
+  {
+    "id": "memoriasff-ff9-shops",
+    "title": "Tiendas — Final Fantasy IX",
+    "url": "https://www.memoriasff.com/saga/ff9/tiendas"
   }
 ];

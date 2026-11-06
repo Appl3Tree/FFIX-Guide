@@ -24,6 +24,35 @@ test("consumable inventory advice stays category-level and source-backed", () =>
   ), false);
 });
 
+test("Mythril Dagger's Esto Gaza route records the published early seller window and price", () => {
+  const path = itemAcquisitionPaths.find((entry) => entry.id === "item-path.disc-3.on-the-high-seas.mythril-dagger-esto-gaza-candidate");
+  const item = gameItems.find((entry) => entry.id === "game-item.mythril-dagger");
+  const objective = objectives.find((entry) => entry.id === "disc-3.on-the-high-seas.mythril-swords");
+  const chapter = walkthroughChapters.find((entry) => entry.areaId === "disc-3.on-the-high-seas");
+  const section = chapter?.sections.find((entry) => entry.id === "high-seas-esto-gaza");
+  const step = section?.steps.find((entry) => entry.id === "high-seas-mythril-shop");
+  const rapla = sources.find((entry) => entry.id === "rapla-ff9-shops-disc3-4");
+  const memorias = sources.find((entry) => entry.id === "memoriasff-ff9-shops");
+  const requiredSources = ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rapla-ff9-shops-disc3-4", "memoriasff-ff9-shops"];
+
+  assert.equal(path?.itemId, "game-item.mythril-dagger");
+  assert.equal(path?.availability, "limited-window");
+  assert.equal(path?.cost?.amount, 950);
+  assert.equal(path?.shopId, "esto-gaza.weapon-shop.before-desert-palace");
+  assert.match(path?.conditions ?? "", /before the Desert Palace/);
+  assert.match(path?.conditions ?? "", /Rapla and MemoriasFF list it at 950 Gil/);
+  assert.match(path?.conditions ?? "", /GameFAQs Shops and Final Fantasy Online also list 950 Gil but do not date those rows/);
+  assert.match(path?.notes ?? "", /not to the item type: later recovery routes remain available/);
+  assert.ok(requiredSources.every((sourceId) => path?.sourceIds.includes(sourceId)));
+  assert.ok(requiredSources.every((sourceId) => item?.sourceIds.includes(sourceId)));
+  assert.ok(requiredSources.every((sourceId) => objective?.sourceIds.includes(sourceId)));
+  assert.ok(requiredSources.every((sourceId) => section?.sourceIds.includes(sourceId)));
+  assert.ok(step?.detail.includes("MemoriasFF's separate later table omits the Dagger"));
+  assert.match(rapla?.notes ?? "", /initial Esto Gaza table, labeled before Desert Palace, lists Mythril Dagger for 950 Gil/);
+  assert.match(memorias?.notes ?? "", /Dagas de mitrilo \(Mythril Dagger\) for 950 Gil/);
+  assert.doesNotMatch(path?.conditions ?? "", /930 Gil|candidate route|GameFAQs Shops' inspected Esto Gaza table is explicitly post-Desert-Palace/);
+});
+
 test("every modeled item-bearing enemy steal/drop slot has an exact acquisition path", () => {
   const unlinked = [];
   for (const enemy of enemyRecords) {

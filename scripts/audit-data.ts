@@ -6255,6 +6255,33 @@ const mythrilDaggerLindblumPath = itemAcquisitionPaths.find((path) => path.id ==
 if (!mythrilDaggerLindblumPath || mythrilDaggerLindblumPath.itemId !== "game-item.mythril-dagger" || mythrilDaggerLindblumPath.cost?.currency !== "gil" || mythrilDaggerLindblumPath.cost.amount !== 950) {
   errors.push("Mythril Dagger's early Lindblum recovery path must remain cataloged at 950 Gil.");
 }
+const estoGazaMythrilDaggerPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.on-the-high-seas.mythril-dagger-esto-gaza-candidate");
+const estoGazaMythrilDaggerItem = gameItems.find((item) => item.id === "game-item.mythril-dagger");
+const estoGazaMythrilDaggerObjective = objectives.find((objective) => objective.id === "disc-3.on-the-high-seas.mythril-swords");
+const estoGazaWalkthroughSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.on-the-high-seas")?.sections.find((section) => section.id === "high-seas-esto-gaza");
+const estoGazaWalkthroughStep = estoGazaWalkthroughSection?.steps.find((step) => step.id === "high-seas-mythril-shop");
+const raplaEstoGazaShopsSource = sources.find((source) => source.id === "rapla-ff9-shops-disc3-4");
+const memoriasEstoGazaShopsSource = sources.find((source) => source.id === "memoriasff-ff9-shops");
+const estoGazaDaggerSources = ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rapla-ff9-shops-disc3-4", "memoriasff-ff9-shops"];
+if (
+  !estoGazaMythrilDaggerPath || estoGazaMythrilDaggerPath.itemId !== "game-item.mythril-dagger" ||
+  estoGazaMythrilDaggerPath.availability !== "limited-window" || estoGazaMythrilDaggerPath.cost?.currency !== "gil" ||
+  estoGazaMythrilDaggerPath.cost.amount !== 950 || estoGazaMythrilDaggerPath.shopId !== "esto-gaza.weapon-shop.before-desert-palace" ||
+  !estoGazaMythrilDaggerPath.conditions.includes("before the Desert Palace") ||
+  !estoGazaMythrilDaggerPath.conditions.includes("Rapla and MemoriasFF list it at 950 Gil") ||
+  !estoGazaMythrilDaggerPath.conditions.includes("GameFAQs Shops and Final Fantasy Online also list 950 Gil but do not date those rows") ||
+  !estoGazaMythrilDaggerPath.notes.includes("not to the item type: later recovery routes remain available") ||
+  estoGazaDaggerSources.some((sourceId) => !estoGazaMythrilDaggerPath.sourceIds.includes(sourceId)) ||
+  estoGazaDaggerSources.some((sourceId) => !estoGazaMythrilDaggerItem?.sourceIds.includes(sourceId)) ||
+  estoGazaDaggerSources.some((sourceId) => !estoGazaMythrilDaggerObjective?.sourceIds.includes(sourceId)) ||
+  estoGazaDaggerSources.some((sourceId) => !estoGazaWalkthroughSection?.sourceIds.includes(sourceId)) ||
+  !estoGazaWalkthroughStep?.detail.includes("MemoriasFF's separate later table omits the Dagger") ||
+  !raplaEstoGazaShopsSource?.notes.includes("initial Esto Gaza table, labeled before Desert Palace, lists Mythril Dagger for 950 Gil") ||
+  !memoriasEstoGazaShopsSource?.notes.includes("Dagas de mitrilo (Mythril Dagger) for 950 Gil") ||
+  /930 Gil|candidate route|explicitly post-Desert-Palace/.test(estoGazaMythrilDaggerPath?.conditions ?? "")
+) {
+  errors.push("Mythril Dagger's Esto Gaza route must preserve the published 950-Gil pre-Desert-Palace seller window, distinguish the undated GameFAQs Shops row, and remain scoped to this seller rather than the item type.");
+}
 const daliFirstVisitObjectiveId = "disc-1.village-of-dali.first-visit-pickups";
 const daliFirstVisitWarning = missablesById.get("missable.disc-1.village-of-dali.first-visit-pickups");
 const daliFirstVisitChestPaths = [

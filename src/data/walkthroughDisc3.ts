@@ -794,13 +794,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "high-seas-esto-gaza",
         title: "Esto Gaza — buy Mythril gear before the story advances",
         summary: "Land on the southern beach of the Lost Continent and walk west to the settlement.",
-        sourceIds: ["gamefaqs-on-the-high-seas-71891", "jegged-blue-narciss", "flactem-esto-gaza-mount-gulug", "gamefaqs-missables-21725", "gamefaqs-items-71891", "gamefaqs-shops-71891", "ffwiki-shops", "ffonline-esto-gaza"],
+        sourceIds: ["gamefaqs-on-the-high-seas-71891", "jegged-blue-narciss", "flactem-esto-gaza-mount-gulug", "gamefaqs-missables-21725", "gamefaqs-items-71891", "gamefaqs-shops-71891", "ffwiki-shops", "ffonline-esto-gaza", "rapla-ff9-shops-disc3-4", "memoriasff-ff9-shops"],
         steps: [
           {
             id: "high-seas-mythril-shop",
             kind: "cutoff",
             text: "During the initial Blue Narciss free-roam window, visit Esto Gaza and reach five total Mythril Swords if you are following the advanced inventory target. Count copies still held from Beatrix or Treno, then buy only the shortfall before advancing the plot toward the Desert Palace.",
-            detail: "GameFAQs labels this Esto Gaza stock the final Mythril Sword purchase opportunity and lists a separate post-Desert-Palace shop inventory that omits the sword. The exact stock-change flag is source-based and has not been directly checked across modern releases. Five total copies are an optional perfect-inventory target, not a standard story or platform-achievement requirement. GameFAQs Items also reports an early Mythril Dagger sale here; Final Fantasy Online lists it for 950 Gil, while the Final Fantasy Wiki shop reference reports 930 Gil and GameFAQs Shops' inspected Esto Gaza table is post-Desert-Palace. Treat that early Dagger seller and price as unresolved and inspect the displayed menu before counting on it. Other Mythril equipment and Vaccines are also stocked here; review them against your own gear goals.",
+            detail: "GameFAQs labels this Esto Gaza stock the final Mythril Sword purchase opportunity and lists separate later stock that omits the sword. The exact stock-change flag is source-based and has not been directly checked across modern releases. Five total copies are an optional perfect-inventory target, not a standard story or platform-achievement requirement. For Mythril Dagger, GameFAQs Items, Rapla, and MemoriasFF place the Esto Gaza sale before the Desert Palace; Rapla and MemoriasFF list 950 Gil in the initial stock. GameFAQs Shops and Final Fantasy Online also list 950 Gil without dating those rows, while Final Fantasy Wiki's indexed table corroborates the price without resolving the exact cutoff. MemoriasFF's separate later table omits the Dagger. The early purchase window is supported by published original-PlayStation tables, while current-release menu behavior remains unverified. Other Mythril equipment and Vaccines are also stocked here; review them against your own gear goals.",
             objectiveIds: ["disc-3.on-the-high-seas.mythril-swords"],
           },
           {
