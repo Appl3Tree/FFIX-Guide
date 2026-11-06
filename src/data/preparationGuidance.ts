@@ -326,3 +326,11 @@ export const ozmaPreparationGuidance: ChapterPreparationGuidance = {
   confidence: "partial",
   sourceIds: ["gamefaqs-ultimate-monster-71891", "gamefaqs-items-71891", "gamefaqs-final-preparations-71891", "gamefaqs-boss-guide-31490", "cavesofnarshe-ozma", "rpgclassics-ozma"],
 };
+
+export const trenoCatoblepasChallengePreparationGuidance: ChapterPreparationGuidance = {
+  levelRationale: "The reviewed Treno challenge sources give no party-level target or reliable HP for this encounter. Level 32 is the ordinary Forgotten Continent Catoblepas's field stat; do not treat it as the Knight's House version's stat or a party recommendation.",
+  optionalGrinding: "This is an optional, one-time challenge during the Disc III Treno visit; no reviewed source recommends extra grinding. Use the town's save and shops to prepare before accepting it, and keep any Excalibur II or low-EXP route plan separate.",
+  setupAdvice: "Flactem recommends Jelly to protect against Petrify and Beast Killer for extra damage. A Coral Ring, Auto-Reflect, or Auto-Float can help against the challenge's Thunder and Earth attacks. Zidane can attempt the listed Soft, Hi-Potion, Phoenix Pinion, and Ether steals, but protect and heal him before spending turns on optional steals. The shopkeeper pays 15,000 Gil after victory; the challenge's reliable HP and party-level target remain unknown.",
+  confidence: "partial",
+  sourceIds: ["gamefaqs-card-tournament-71891", "flactem-disc-3-treno"],
+};

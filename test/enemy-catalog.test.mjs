@@ -1319,6 +1319,27 @@ test("Crash Site Baku preparation keeps the solo duel, level guidance, and steal
   assert.match(guidance.setupAdvice, /Jegged reports Rare at 6%/);
 });
 
+test("Treno Catoblepas challenge preparation keeps unknown arena stats separate from the field enemy", () => {
+  const fieldEnemy = enemyRecords.find((entry) => entry.id === "enemy.catoblepas");
+  const chapter = walkthroughChapters.find((entry) => entry.areaId === "disc-3.card-tournament");
+  const section = chapter?.sections.find((entry) => entry.id === "card-tournament-treno-sweep");
+  const guidance = section?.preparationGuidance;
+
+  assert.ok(fieldEnemy);
+  assert.ok(guidance);
+  assert.equal(fieldEnemy.stats.find((entry) => entry.field === "level")?.value, 32);
+  assert.equal(guidance.suggestedLevelRange, undefined);
+  assert.match(guidance.levelRationale, /Level 32 is the ordinary Forgotten Continent Catoblepas's field stat/);
+  assert.match(guidance.levelRationale, /no party-level target or reliable HP/);
+  assert.match(guidance.optionalGrinding, /optional, one-time challenge/);
+  assert.match(guidance.setupAdvice, /Jelly/);
+  assert.match(guidance.setupAdvice, /Beast Killer/);
+  assert.match(guidance.setupAdvice, /Coral Ring, Auto-Reflect, or Auto-Float/);
+  assert.match(guidance.setupAdvice, /Soft, Hi-Potion, Phoenix Pinion, and Ether/);
+  assert.ok(["gamefaqs-card-tournament-71891", "flactem-disc-3-treno"]
+    .every((sourceId) => guidance.sourceIds.includes(sourceId) && section.sourceIds.includes(sourceId) && sources.some((source) => source.id === sourceId)));
+});
+
 test("Treno Griffin preparation keeps the enemy stat separate from optional Steiner benchmarks", () => {
   const enemy = enemyRecords.find((entry) => entry.id === "enemy.griffin-treno-arena");
   const guidance = enemy?.preparationGuidance;

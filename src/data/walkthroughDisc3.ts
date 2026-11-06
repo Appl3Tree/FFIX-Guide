@@ -1,5 +1,5 @@
 import type { WalkthroughChapter } from "./guide";
-import { arkPreparationGuidance, earthGuardianPreparationGuidance, meltigeminiPreparationGuidance, tantarianPreparationGuidance, valiaPiraPreparationGuidance } from "./preparationGuidance.ts";
+import { arkPreparationGuidance, earthGuardianPreparationGuidance, meltigeminiPreparationGuidance, tantarianPreparationGuidance, trenoCatoblepasChallengePreparationGuidance, valiaPiraPreparationGuidance } from "./preparationGuidance.ts";
 import { chocographMapObjectiveId, chocographPieceObjectiveId } from "./chocobo.ts";
 import { ragtimeMouseQuestions, type RagtimeMouseQuestion } from "./ragtimeMouse.ts";
 
@@ -302,6 +302,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         title: "Treno side stops — mail, Catoblepas, Stellazzio, and auction",
         summary: "Return to Treno and complete the optional errands before entering the third match.",
         sourceIds: ["gamefaqs-card-tournament-71891", "jegged-treno-tournament", "elitegrindlab-treno-tournament", "rpgclassics-treno-tournament", "flactem-disc-3-treno", "cour89-mognet-letters", "playonline-guide-fr-fhiprace", "gamefaqs-hippaul-racing-10181", "gamefaqs-moogle-faq-23306", "gamefaqs-treno-auction-71891", "gamefaqs-shops-71891", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-equipment-33383", "gamefaqs-walkthrough-9801", "jegged-arm-gear", "rpgclassics-shops", "ffwiki-shops", "ffwiki-armor", "gameclue-armlets", "ffdq-glass-armlet", "drslice-treno-disc3-armory", "neoseeker-treno-shops", "cour89-treno-shops", "jegged-stellazzio", "mrbittuot-glass-armlet", "papastew-ff9-armor", "kamigame-glass-armlet", "rapla-ff9-armor", "gorillawiki-treno-shops", "ffuniverse-ff9-guide", "ffsky-armor-shops", "game8-treno-card-tournament"],
+        preparationGuidance: trenoCatoblepasChallengePreparationGuidance,
         steps: [
           {
             id: "card-tournament-treno-item-shop-stock",

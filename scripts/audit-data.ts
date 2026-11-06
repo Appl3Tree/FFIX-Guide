@@ -17249,6 +17249,18 @@ for (const { enemyId, chapterId, sectionId } of sharedBossPreparationCheckpoints
     errors.push(`${enemyId} walkthrough preparation must share its bestiary record and include every registered citation.`);
   }
 }
+const trenoCatoblepasChallenge = enemyRecords.find((enemy) => enemy.id === "enemy.catoblepas");
+const trenoCatoblepasPreparationSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.card-tournament")
+  ?.sections.find((section) => section.id === "card-tournament-treno-sweep");
+const trenoCatoblepasChallengePreparation = trenoCatoblepasPreparationSection?.preparationGuidance;
+if (!trenoCatoblepasChallenge || trenoCatoblepasChallenge.stats.find((claim) => claim.field === "level")?.value !== 32 ||
+  !trenoCatoblepasChallengePreparation || trenoCatoblepasChallengePreparation.suggestedLevelRange !== undefined ||
+  !trenoCatoblepasChallengePreparation.levelRationale.includes("do not treat it as the Knight's House version's stat") ||
+  !trenoCatoblepasChallengePreparation.setupAdvice.includes("Coral Ring, Auto-Reflect, or Auto-Float") ||
+  !trenoCatoblepasChallengePreparation.setupAdvice.includes("Soft, Hi-Potion, Phoenix Pinion, and Ether") ||
+  trenoCatoblepasChallengePreparation.sourceIds.some((sourceId) => !trenoCatoblepasPreparationSection.sourceIds.includes(sourceId) || !sourceIds.has(sourceId))) {
+  errors.push("The Treno Catoblepas challenge needs separate source-linked preparation without borrowing the field enemy's Level 32 stat.");
+}
 
 for (const expected of earthGuardianStealExpectations) {
   const steal = earthGuardianRecord?.steals.find((slot) => slot.slot === expected.slot && slot.itemId === expected.itemId);
