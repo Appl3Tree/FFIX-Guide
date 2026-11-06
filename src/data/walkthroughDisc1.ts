@@ -1441,7 +1441,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
 {
     areaId: "disc-1.burmecia",
     overview: "Explore the rain-soaked streets before the Beatrix story battle: collect Cancer and the hidden pickups, walk across the crumbling balcony for Germinas Boots, speak with Wei and Kal to unlock their later ATE, and collect the Uptown chests. At the square, claim Freya's Mythril Spear, open the Lightning Staff chest to reveal Stiltzkin, buy his 333-Gil bundle, and check Atla's Mognet and Mogshop before preparing for the palace.",
-    timedRouteNote: "The Excalibur II source targets 02:51:05 at the start of Disc II. Its D1-14 checklist names Ether, Lightning Staff, Mythril Spear, and Germinas Boots, then says to ignore other Burmecia items. Treat that as the timed route's item scope, not as a universal pickup rule: the Comprehensive Playthrough still sweeps the city, and selecting both goals requires either budgeting that sweep or verifying later access. Flactem documents a Disc II pre-Cleyra return to Atla's Mogshop, and Disc IV sources document another return to Atla; neither establishes that every skipped pickup room reopens. Keep the full sweep as the safe exploration route; do not promise every skipped copy is recoverable or claim Excalibur II is incompatible with comprehensive completion. The source target is original PlayStation NTSC and untested. Beatrix's published level/HP data and the framing of the forced loss differ, so no required level is assumed.",
+    timedRouteNote: "The original PlayStation Excalibur II source targets 02:51:05 at the start of Disc II. Its D1-14 checklist names Ether, Lightning Staff, Mythril Spear, and Germinas Boots, then says to ignore other Burmecia items; these are timed-route priorities, not the full city sweep. A first-hand Disc IV recovery route explicitly collects Cancer, two Softs, the hidden Ether, Phoenix Down, and Tent, and reports all three Mimic fights when their chests were left unopened. It does not enumerate every other pickup (including the Potion chest) or verify the same access on all builds. The Disc IV chapter now links that documented recovery set; use it as a partial fallback, not proof that every skipped copy returns. For both selected goals, complete the first-visit sweep when possible; the published time target does not budget or separately time that full detour. Beatrix's published level/HP data and the framing of the forced loss differ, so no required level is assumed.",
     sections: [
       {
         id: "burmecia-lower-streets",
@@ -1531,7 +1531,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "burmecia-fountain-square-vault",
         title: "Fountain Square — Mythril Spear, Atla, Stiltzkin, and Mognet",
         summary: "Take the left armory reward, then search the back of the right-hand Vault for the Lightning Staff. Opening that chest brings Stiltzkin into the room.",
-        sourceIds: ["gamefaqs-burmecia-71891", "ff9-kouryaku-burmecia", "jegged-burmecia", "gamerguides-burmecia", "elitegrindlab-burmecia", "jegged-stiltzkin", "jegged-mognet-central", "gamefaqs-moogle-faq-23306"],
+        sourceIds: ["gamefaqs-burmecia-71891", "ff9-kouryaku-burmecia", "jegged-burmecia", "gamerguides-burmecia", "elitegrindlab-burmecia", "jegged-stiltzkin", "jegged-mognet-central", "gamefaqs-moogle-faq-23306", "gamefaqs-perfect-game-41181"],
         steps: [
           {
             id: "burmecia-mythril-spear",

@@ -3,7 +3,9 @@ import test from "node:test";
 import { createDefaultLibrary, deleteProfile, mergeMarks, normalizeLibrary, objectiveAppliesToProfile, parseProgressBackup, renameProfile, setMark, setWarningAcknowledgement } from "../src/domain/progress.ts";
 import { excalibur2Checkpoints, excalibur2StatPathBudgets, EXCALIBUR_II_CUTOFF_SECONDS, formatClock, parseClock } from "../src/data/excalibur2.ts";
 import { objectiveCategories } from "../src/data/guide.ts";
+import { walkthroughChapters as disc1WalkthroughChapters } from "../src/data/walkthroughDisc1.ts";
 import { walkthroughChapters } from "../src/data/walkthroughDisc3.ts";
+import { walkthroughChapters as disc4WalkthroughChapters } from "../src/data/walkthroughDisc4.ts";
 
 test("the initial profile has a stable ID independent of list position", () => {
   const profile = createDefaultLibrary(10).profiles[0];
@@ -210,6 +212,20 @@ test("Excalibur II walkthrough gives sourced EXP recipients for stat-path branch
     const step = pandemonium?.steps.find((candidate) => candidate.id === stepId);
     assert.match(step?.detail ?? "", expected);
   }
+});
+
+test("Excalibur II Burmecia timing distinguishes the full sweep from documented Disc IV recovery", () => {
+  const burmecia = disc1WalkthroughChapters.find((chapter) => chapter.areaId === "disc-1.burmecia");
+  assert.match(burmecia?.timedRouteNote ?? "", /D1-14 checklist names Ether, Lightning Staff, Mythril Spear, and Germinas Boots/);
+  assert.match(burmecia?.timedRouteNote ?? "", /Cancer, two Softs, the hidden Ether, Phoenix Down, and Tent/);
+  assert.match(burmecia?.timedRouteNote ?? "", /does not enumerate every other pickup \(including the Potion chest\) or verify the same access on all builds/);
+  assert.ok(burmecia?.sections.find((section) => section.id === "burmecia-fountain-square-vault")?.sourceIds.includes("gamefaqs-perfect-game-41181"));
+
+  const returnToGaia = disc4WalkthroughChapters.find((chapter) => chapter.areaId === "disc-4.return-to-gaia");
+  const recovery = returnToGaia?.sections.find((section) => section.id === "gaia-return-mognet-central")?.steps.find((step) => step.id === "gaia-return-burmecia-old-pickups");
+  assert.ok(recovery?.objectiveIds?.includes("disc-4.return-to-gaia.burmecia-pickup-sweep"));
+  assert.match(recovery?.detail ?? "", /three optional Mimic chests/);
+  assert.match(recovery?.detail ?? "", /does not establish repeat access after opening or behavior on other releases/);
 });
 
 test("warning acknowledgement is stored separately from objective completion", () => {
