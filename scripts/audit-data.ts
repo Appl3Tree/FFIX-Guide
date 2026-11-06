@@ -5568,22 +5568,26 @@ const xiamutPartisanDragonGatePath = itemAcquisitionPaths.find((path) => path.id
 const xiamutMythrilArmorLindblumPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.zorn-thorn.mythril-armor-lindblum-shop");
 const xiamutMythrilArmorDragonGatePath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.zorn-thorn.mythril-armor-dragon-gate-shop");
 if (
-  !xiamutPartisanDragonGatePath || xiamutPartisanDragonGatePath.availability !== "window-unverified" || xiamutPartisanDragonGatePath.cost?.amount !== 1600 ||
+  !xiamutPartisanDragonGatePath || xiamutPartisanDragonGatePath.availability !== "limited-window" ||
+  xiamutPartisanDragonGatePath.recommendedBeforeChapterId !== "disc-2.return-to-lindblum" || xiamutPartisanDragonGatePath.cost?.amount !== 1600 ||
   !xiamutPartisanDragonGatePath.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
   !xiamutPartisanDragonGatePath.conditions.includes("Xiamut's Dragon Gate table also lists Partisan for 1,600 Gil") ||
+  !xiamutPartisanDragonGatePath.conditions.includes("live stock and newer-release behavior remain unverified") ||
   !xiamutPartisanDragonGatePath.walkthroughObjectiveIds?.includes(cleyraRecoveryCheckpointId) ||
   !xiamutMythrilArmorLindblumPath || xiamutMythrilArmorLindblumPath.availability !== "window-unverified" || xiamutMythrilArmorLindblumPath.cost?.amount !== 1830 ||
   !xiamutMythrilArmorLindblumPath.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
   !xiamutMythrilArmorLindblumPath.conditions.includes("Xiamut's Disc II post-attack Lindblum Weapon/Armor table lists Mythril Armor for 1,830 Gil") ||
   !xiamutMythrilArmorLindblumPath.walkthroughObjectiveIds?.includes(cleyraRecoveryCheckpointId) ||
-  !xiamutMythrilArmorDragonGatePath || xiamutMythrilArmorDragonGatePath.availability !== "window-unverified" || xiamutMythrilArmorDragonGatePath.cost?.amount !== 1830 ||
+  !xiamutMythrilArmorDragonGatePath || xiamutMythrilArmorDragonGatePath.availability !== "limited-window" ||
+  xiamutMythrilArmorDragonGatePath.recommendedBeforeChapterId !== "disc-2.return-to-lindblum" || xiamutMythrilArmorDragonGatePath.cost?.amount !== 1830 ||
   !xiamutMythrilArmorDragonGatePath.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
   !xiamutMythrilArmorDragonGatePath.conditions.includes("Xiamut's Dragon Gate table lists Mythril Armor for 1,830 Gil") ||
+  !xiamutMythrilArmorDragonGatePath.conditions.includes("live stock and newer-release behavior remain unverified") ||
   !xiamutMythrilArmorDragonGatePath.walkthroughObjectiveIds?.includes(cleyraRecoveryCheckpointId) ||
   !gameItems.find((item) => item.id === "game-item.mythril-armor")?.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
   !sources.find((source) => source.id === "gamefaqs-synthesis-xiamut-38565")?.notes.includes("The Lindblum Weapon/Armor table also lists Mythril Armor for 1,830 Gil, and its Dragon Gate table lists the same item and price")
 ) {
-  errors.push("Xiamut's Disc II Partisan and Mythril Armor recovery entries must link their listed prices and locations while keeping exact later stock unverified.");
+  errors.push("Xiamut's Disc II Partisan and Mythril Armor paths must retain the listed prices, locations, source-reported Dragon's Gate cutoff, and live-stock caveat.");
 }
 const xiamutLindblumRecoverySpecs = [
   {
@@ -5766,16 +5770,18 @@ const raplaDragonGateDepartureSection = raplaDragonGateChapter?.sections.find((s
   section.steps.some((step) => step.id === "return-lindblum-moonte-bandana"),
 );
 const raplaDragonGateShopSource = sources.find((source) => source.id === "rapla-ff9-shops");
+const raplaDragonGateCutoffWarning = missables.find((missable) => missable.id === "missable.disc-2.return-to-lindblum.dragon-gate-equipment-stock");
 if (
   raplaDragonGateEquipmentPaths.length !== 13 || new Set(raplaDragonGateEquipmentPaths.map((path) => path.itemId)).size !== 13 ||
   raplaDragonGateEquipmentItemIds.some((itemId) => {
     const path = raplaDragonGateEquipmentPaths.find((candidate) => candidate.itemId === itemId);
     const item = gameItems.find((candidate) => candidate.id === itemId);
-    const expectedAvailability = itemId === "game-item.bandana" ? "limited-window" : "window-unverified";
-    return !path || path.method !== "shop" || path.availability !== expectedAvailability ||
+    return !path || path.method !== "shop" || path.availability !== "limited-window" ||
+      path.recommendedBeforeChapterId !== "disc-2.return-to-lindblum" ||
       !path.sourceIds.includes("rapla-ff9-shops") || !path.sourceIds.includes("gamefaqs-shops-71891") ||
       !path.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.optional-shop-stock") ||
       !path.conditions?.includes("Rapla's Japanese Dragon's Gate table lists this equipment product") ||
+      !path.conditions.includes("source-reported limited seller window") ||
       !path.conditions.includes("live stock and newer-release behavior remain unverified") ||
       !item?.sourceIds.includes("rapla-ff9-shops");
   }) ||
@@ -5784,6 +5790,10 @@ if (
   !raplaDragonGateShopSource.notes.includes("only before going to the Outer Continent") ||
   !raplaDragonGateShopSource.notes.includes("Stardust Rod for 760 Gil, versus 750 Gil in GameFAQs Shops") ||
   !raplaDragonGateObjective?.sourceIds.includes("rapla-ff9-shops") ||
+  raplaDragonGateCutoffWarning?.objectiveId !== "disc-2.return-to-lindblum.optional-shop-stock" ||
+  !raplaDragonGateCutoffWarning?.warningChapterIds?.includes("disc-2.return-to-lindblum") ||
+  !raplaDragonGateCutoffWarning?.sourceIds.includes("rapla-ff9-shops") ||
+  !raplaDragonGateCutoffWarning?.consequence.includes("does not establish permanent loss of any item type") ||
   !raplaDragonGateBusinessSection?.sourceIds.includes("rapla-ff9-shops") ||
   !raplaDragonGateShopStep?.detail?.includes("Rapla's Japanese Dragon's Gate table says this counter is usable only before going to the Outer Continent") ||
   !raplaDragonGateShopStep.detail.includes("See the gate checkpoint below for the Stardust Rod price conflict") ||

@@ -21907,7 +21907,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     ? " StrategyWiki's search-indexed After the Hunt Dragon's Gate table lists seven supplies but omits Remedy; its route places that table on Disc I before Gizamaluke's Grotto, so the earlier table does not resolve post-attack Disc II stock."
     : "";
   const raplaDragonGateEquipmentNote = isRaplaDragonGateEquipmentPath
-    ? ` Rapla's Japanese Dragon's Gate table lists this equipment product and says the merchant is usable only before going to the Outer Continent. This published-table cutoff is a conservative final-check point; live stock and newer-release behavior remain unverified.${path.itemId === "game-item.stardust-rod" ? " Rapla lists Stardust Rod for 760 Gil, versus 750 Gil in GameFAQs Shops; check the displayed price." : ""}`
+    ? ` Rapla's Japanese Dragon's Gate table lists this equipment product and says the merchant is usable only before going to the Outer Continent. Treat this as a source-reported limited seller window and a conservative final-check point; live stock and newer-release behavior remain unverified.${path.itemId === "game-item.stardust-rod" ? " Rapla lists Stardust Rod for 760 Gil, versus 750 Gil in GameFAQs Shops; check the displayed price." : ""}`
     : "";
 
   const condePetiePriceNote = !isCondePetieShopPath
@@ -21947,6 +21947,9 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
 
   return {
     ...path,
+    ...(isRaplaDragonGateEquipmentPath
+      ? { availability: "limited-window" as const, recommendedBeforeChapterId: "disc-2.return-to-lindblum" }
+      : {}),
     ...(xiamutNote || dragonGateRemedyScopeNote || raplaDragonGateEquipmentNote || condePetiePriceNote || condePetieInventoryNote || condePetieWindowNote || game8SummitStationNote || game8LindblumPostAttackNote || ffmasterDisc4BlackCatNote
       ? { conditions: `${path.conditions ?? ""}${xiamutNote ? ` ${xiamutNote}` : ""}${dragonGateRemedyScopeNote}${raplaDragonGateEquipmentNote}${condePetiePriceNote}${condePetieInventoryNote}${condePetieWindowNote}${game8SummitStationNote}${game8LindblumPostAttackNote}${ffmasterDisc4BlackCatNote}`.trim() }
       : {}),

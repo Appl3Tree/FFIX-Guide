@@ -3732,6 +3732,7 @@ test("Rapla's Dragon's Gate table crosswalks 13 equipment paths without claiming
   const gateSection = chapter?.sections.find((entry) => entry.steps.some((step) => step.id === "return-lindblum-moonte-bandana"));
   const gateStep = gateSection?.steps.find((entry) => entry.id === "return-lindblum-moonte-bandana");
   const rapla = sources.find((entry) => entry.id === "rapla-ff9-shops");
+  const cutoffWarning = missables.find((entry) => entry.id === "missable.disc-2.return-to-lindblum.dragon-gate-equipment-stock");
 
   assert.equal(paths.length, 13);
   assert.equal(new Set(paths.map((path) => path.itemId)).size, 13);
@@ -3743,11 +3744,17 @@ test("Rapla's Dragon's Gate table crosswalks 13 equipment paths without claiming
     assert.ok(path?.sourceIds.includes("rapla-ff9-shops"));
     assert.ok(path?.sourceIds.includes("gamefaqs-shops-71891"));
     assert.ok(path?.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.optional-shop-stock"));
-    assert.equal(path?.availability, itemId === "game-item.bandana" ? "limited-window" : "window-unverified");
+    assert.equal(path?.availability, "limited-window");
+    assert.equal(path?.recommendedBeforeChapterId, "disc-2.return-to-lindblum");
     assert.match(path?.conditions ?? "", /Rapla's Japanese Dragon's Gate table lists this equipment product and says the merchant is usable only before going to the Outer Continent/);
+    assert.match(path?.conditions ?? "", /source-reported limited seller window/);
     assert.match(path?.conditions ?? "", /live stock and newer-release behavior remain unverified/);
   }
   assert.match(pathByItem.get("game-item.stardust-rod")?.conditions ?? "", /Rapla lists Stardust Rod for 760 Gil, versus 750 Gil in GameFAQs Shops/);
+  assert.deepEqual(cutoffWarning?.classification, ["missable-opportunity", "recommended-now", "version-dependent"]);
+  assert.equal(cutoffWarning?.objectiveId, "disc-2.return-to-lindblum.optional-shop-stock");
+  assert.ok(cutoffWarning?.warningChapterIds?.includes("disc-2.return-to-lindblum"));
+  assert.match(cutoffWarning?.consequence ?? "", /does not establish permanent loss of any item type/);
   assert.ok(objective?.sourceIds.includes("rapla-ff9-shops"));
   assert.ok(businessSection?.sourceIds.includes("rapla-ff9-shops"));
   assert.ok(gateSection?.sourceIds.includes("rapla-ff9-shops"));

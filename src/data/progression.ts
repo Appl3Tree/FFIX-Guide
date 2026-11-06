@@ -2030,6 +2030,15 @@ export const gameRouteCutoffs: GameRouteCutoff[] = [
     sourceIds: ["gamefaqs-return-to-lindblum-71891", "gamefaqs-shops-71891", "gamefaqs-items-71891", "neoseeker-ffix-walkthrough-1816852", "neoseeker-item-locations-182566"],
   },
   {
+    id: "cutoff.return-to-lindblum.dragon-gate-equipment-stock",
+    edgeId: "story.return-to-lindblum-to-journey-to-outer-continent",
+    title: "Dragon's Gate equipment stock before the Outer Continent",
+    certainty: "source-supported",
+    trigger: "Before proceeding from Dragon's Gate to the Outer Continent, review the 13 equipment products Rapla lists for this counter and buy any copies wanted from this seller. Check the displayed price for Stardust Rod because Rapla and GameFAQs Shops differ.",
+    missableIds: ["missable.disc-2.return-to-lindblum.dragon-gate-equipment-stock"],
+    sourceIds: ["rapla-ff9-shops", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891"],
+  },
+  {
     id: "cutoff.gargan-roo.nazna-letter",
     edgeId: "story.journey-to-cleyra-to-cleyra",
     title: "Nazna's letter for Mochos",
