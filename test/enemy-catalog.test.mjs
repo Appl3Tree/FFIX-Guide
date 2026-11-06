@@ -113,6 +113,23 @@ test("Meltigemini preparation is shared by the bestiary and Mount Gulug boss che
   assert.ok(meltigemini.preparationGuidance.sourceIds.every((sourceId) => preparationSection.sourceIds.includes(sourceId)));
 });
 
+test("Valia Pira preparation is shared by the bestiary and Desert Palace boss checkpoint", () => {
+  const valiaPira = enemyRecords.find((entry) => entry.id === "enemy.valia-pira");
+  const preparationSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.desert-palace")
+    ?.sections.find((section) => section.id === "desert-palace-valia-pira-and-exit");
+
+  assert.ok(valiaPira?.preparationGuidance);
+  assert.ok(preparationSection?.preparationGuidance);
+  assert.strictEqual(preparationSection.preparationGuidance, valiaPira.preparationGuidance);
+  assert.equal(valiaPira.preparationGuidance.suggestedLevelRange, undefined);
+  assert.match(valiaPira.preparationGuidance.levelRationale, /Level 36 is the boss's stat/);
+  assert.match(valiaPira.preparationGuidance.optionalGrinding, /No reviewed route gives a party-level target/);
+  assert.match(valiaPira.preparationGuidance.setupAdvice, /collect all six bloodstones/);
+  assert.match(valiaPira.preparationGuidance.setupAdvice, /Reflect or Eiko's Carbuncle/);
+  assert.match(valiaPira.preparationGuidance.setupAdvice, /Water weakness is disputed/);
+  assert.ok(valiaPira.preparationGuidance.sourceIds.every((sourceId) => preparationSection.sourceIds.includes(sourceId)));
+});
+
 test("Kraken tentacle profiles preserve the PlayStation monster table's empty drop slots", () => {
   const slots = ["always", "common", "uncommon", "rare"];
 
@@ -1003,6 +1020,8 @@ test("Ark preparation cross-checks optional party advice and distinguishes it fr
 
   assert.ok(enemy);
   assert.ok(guidance);
+  assert.strictEqual(section?.preparationGuidance, guidance);
+  assert.ok(guidance.sourceIds.every((sourceId) => section?.sourceIds.includes(sourceId)));
   assert.equal(enemy.stats.find((entry) => entry.field === "level")?.value, 38);
   assert.equal(guidance.suggestedLevelRange, undefined);
   assert.match(guidance.levelRationale, /Level 38 is its enemy stat/);

@@ -1,5 +1,5 @@
 import type { WalkthroughChapter } from "./guide";
-import { meltigeminiPreparationGuidance, tantarianPreparationGuidance } from "./preparationGuidance.ts";
+import { arkPreparationGuidance, meltigeminiPreparationGuidance, tantarianPreparationGuidance, valiaPiraPreparationGuidance } from "./preparationGuidance.ts";
 import { chocographMapObjectiveId, chocographPieceObjectiveId } from "./chocobo.ts";
 import { ragtimeMouseQuestions, type RagtimeMouseQuestion } from "./ragtimeMouse.ts";
 
@@ -1219,7 +1219,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "oeilvert-ark-preparation",
         title: "Gulug Stone elevator — prepare for Ark",
         summary: "Ark's fight begins when you try to take the Gulug Stone. Equip against Confuse and Wind damage; any level advice remains source-specific.",
-        sourceIds: ["gamefaqs-forgotten-continent-71891", "jegged-oeilvert", "gamefaqs-boss-guide-31490", "gamefaqs-ark-prep-29957", "kamigame-ark", "game-dog-ark-boss", "gamerguides-oeilvert", "rapla-ff9-weapons"],
+        sourceIds: ["gamefaqs-forgotten-continent-71891", "jegged-oeilvert", "gamefaqs-enemy-list-71891", "gamefaqs-boss-guide-31490", "gamefaqs-ark-prep-29957", "kamigame-ark", "game-dog-ark-boss", "gamerguides-oeilvert", "rapla-ff9-weapons"],
+        preparationGuidance: arkPreparationGuidance,
         steps: [
           {
             id: "oeilvert-ark-preparation",
@@ -1415,6 +1416,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         title: "Valia Pira and the reunion — collect the card before leaving",
         summary: "The six bloodstones suppress the boss's opening enhancements. Afterward the game returns to Zidane, opens Kuja's quarters, and sends the story to the Lost Continent.",
         sourceIds: ["gamefaqs-desert-palace-71891", "jegged-returning-desert-palace", "flactem-desert-palace", "elitegrindlab-desert-palace", "gamerguides-desert-palace", "gamefaqs-monster-list-20490", "gamefaqs-boss-guide-31490"],
+        preparationGuidance: valiaPiraPreparationGuidance,
         steps: [
           {
             id: "desert-palace-valia-pira-preparation",
