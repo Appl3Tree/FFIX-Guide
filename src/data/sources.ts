@@ -2392,6 +2392,14 @@ export const sources = [
     notes: "Independent weapon reference cross-checking Gladius as a Lani steal and a 2,300-Gil purchase. The page lists the dagger's Annoy and Lucky Seven abilities.",
   },
   {
+    id: "cavesofnarshe-ff9-zorlin-shape",
+    title: "Zorlin Shape — item locations and price",
+    publisher: "Caves of Narshe",
+    url: "https://www.cavesofnarshe.com/ff9/w_item.php?item=Zorlin+Shape",
+    accessed: "2026-11-06",
+    notes: "The item page lists a 6,000-Gil purchase price and sellers at Esto Gaza (Disc 2), Daguerreo (Discs 3 and 4), and Bran Bal (Disc 3). Its Disc 2 label for Esto Gaza conflicts with GameFAQs Items, which places that seller after Desert Palace, and with Gamer Guides' Disc III cutoff table. The positive Daguerreo Disc IV listing conflicts with reviewed GameFAQs, RPGClassics, and Cour89 Disc IV stock lists; keep the later route window-unverified.",
+  },
+  {
     id: "cavesofnarshe-ff9-swords",
     title: "Final Fantasy IX Weapons — Swords",
     publisher: "Caves of Narshe",
@@ -4133,7 +4141,7 @@ export const sources = [
     publisher: "Gamer Guides",
     url: "https://www.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-3/the-four-shrines/",
     accessed: "2026-11-06",
-    notes: "Independent Terra-to-Bran Bal route cross-check for hidden treasure paths, the temporary party composition, Moorock's shop and letter, Stiltzkin's seventh set, ATE triggers, and the one-way story transition into Pandemonium. Its Disc III departure section says its gear table lists purchases that become unavailable after finishing Shimmering Island; the table includes Tiger Fangs at Daguerreo. This is explicit published cutoff evidence for the Disc III purchase. Site metadata lists PS1, PS4, Switch, Xbox One, iOS, and PC, but does not verify stock parity by release/build. Caves of Narshe separately lists a Disc IV Daguerreo sale, so keep that later route window-unverified pending a displayed-menu check.",
+    notes: "Independent Terra-to-Bran Bal route cross-check for hidden treasure paths, the temporary party composition, Moorock's shop and letter, Stiltzkin's seventh set, ATE triggers, and the one-way story transition into Pandemonium. Its Disc III departure section says its gear table lists purchases that become unavailable after finishing Shimmering Island. The table includes Trident at Oeilvert/Desert Palace Mogshops; Diamond Sword, Flame Saber, Heavy Lance, and Black Hood at Esto Gaza; Hamelin at Esto Gaza/Daguerreo; Obelisk, Octagon Rod, Rune Blade, and Tiger Fangs at Daguerreo; Zorlin Shape at Esto Gaza/Daguerreo; and Mythril Vest at Black Mage Village. This is explicit published cutoff evidence for those listed seller windows. Site metadata lists PS1, PS4, Switch, Xbox One, iOS, and PC, but does not verify stock parity by release/build. Caves of Narshe separately lists a Disc IV Daguerreo sale for Tiger Fangs and Zorlin Shape, so keep those later routes window-unverified pending a displayed-menu check.",
   },
   {
     id: "elitegrindlab-bran-bal",
