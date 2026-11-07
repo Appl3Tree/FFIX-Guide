@@ -1137,6 +1137,8 @@ Cotton Robe source-scope note: [FFUniverse's Swedish guide](https://guide.ffuniv
 
 Gold Choker Daguerreo source follow-up: DrSlice's search-indexed Disk 3 synthesis table labels its shop Daguerro and omits Gold Choker; direct retrieval returned a cache miss. Recorded it as indirect, table-only counterevidence with a source-specific caveat, linked it to the item, recipe, candidate route, stock objective, walkthrough, research register, and audit, and retained `window-unverified`. The omission does not establish unavailable live stock or release/build behavior.
 
+Gold Choker Daguerreo source follow-up (2026-11-06): _ATadeo_'s original-PlayStation walkthrough lists the 1,300-Gil Linen Cuirass + Soft recipe at Disc III Alexandria, Lindblum, and Treno, and in a separate undated Daguerreo synthesis table. Linked this source to the item, recipe, and candidate route; it adds a positive undated Daguerreo listing but does not resolve the Disc III window. Keep `window-unverified` and live/release behavior open.
+
 The Cotton Robe review now includes FFDic's directly accessible Japanese item entry: Black Mage Village synthesis becomes possible after the mages return, with that route framed before the Disc III Shimmering Island transition. Its Disc IV Steepled Hat location is Burmecia's Mogshop; this does not settle whether Black Cat still lists the recipe.
 
 Tiger Fangs seller-window follow-up (2026-11-04): Rapla's directly accessible Japanese Disc III/IV Daguerreo shop table lists the 13,500-Gil purchase as limited to before entering Terra, then omits it from the changed Disc IV stock. This adds explicit table-level counterevidence to Caves of Narshe's positive Disc IV listing; retain the candidate as `window-unverified` and keep the displayed-menu check.
