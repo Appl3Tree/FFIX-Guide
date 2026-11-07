@@ -53,7 +53,7 @@ export const sources = [
     publisher: "Steam Community",
     url: "https://steamcommunity.com/stats/377840/achievements",
     accessed: "2026-10-30",
-    notes: "The official global page was rechecked on 2026-10-30 and reports 85 achievements. It provides displayed names and descriptions, not the game's Steamworks API names; Valve documents those as separate achievement properties. The catalog has 85 stable local checklist IDs, not verified Steam-native identifiers. The 51 console gameplay criteria are represented here; Steam adds 34 additional criteria and uses a distinct name for Bloodlust's 10,000-enemy trigger. Native IDs, route triggers, and full missability remain under review.",
+    notes: "The official global page was rechecked on 2026-10-30 and reports 85 achievements. It provides displayed names and descriptions, not the game's Steamworks API names; Valve documents these separately. Valve's GetSchemaForGame endpoint requires a Steamworks Web API user authentication key, so the public page alone cannot supply the native names. The catalog has 85 stable local checklist IDs, not verified Steam-native identifiers. The 51 console gameplay criteria are represented here; Steam adds 34 additional criteria and uses a distinct name for Bloodlust's 10,000-enemy trigger. Native IDs, route triggers, and full missability remain under review.",
   },
   {
     id: "steam-all-achievements-guide",
