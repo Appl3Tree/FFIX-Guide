@@ -6068,7 +6068,14 @@ const dragonGateDisc1ShopInputs: Array<[string, string, number]> = [
   ["tent", "Tent", 800],
 ];
 
-const dragonGateDisc1ShopSourceIds = ["gamefaqs-shops-71891", "icksmehl-shops-disc-1"];
+const dragonGateDisc1ShopSourceIds = [
+  "gamefaqs-shops-71891",
+  "icksmehl-shops-disc-1",
+  "gamefaqs-lindblum-71891",
+  "gamefaqs-optional-route-47344",
+  "gamerguides-gizamaluke",
+  "elitegrindlab-gizamaluke",
+];
 
 const dragonGateDisc1ShopPaths: ItemAcquisitionPath[] = dragonGateDisc1ShopInputs.map(([slug, itemName, price]) => ({
   id: `item-path.disc-1.lindblum.dragon-gate-${slug}-shop`,
@@ -6076,13 +6083,13 @@ const dragonGateDisc1ShopPaths: ItemAcquisitionPath[] = dragonGateDisc1ShopInput
   chapterId: "disc-1.lindblum",
   method: "shop",
   quantity: 1,
-  availability: "window-unverified",
+  availability: "limited-window",
   shopId: "lindblum.dragons-gate-merchant",
   shopName: "Dragon's Gate Merchant (first Lindblum table)",
   cost: { currency: "gil", amount: price },
-  conditions: `GameFAQs Shops' first Lindblum/Dragon's Gate table lists ${itemName} for ${price.toLocaleString("en-US")} Gil; icksmehl's explicit Disc I shop table names the same merchant and lists the corresponding item at the same price. Its German Soft row is labeled Goldnadel (100 Gil). The separately headed GameFAQs Disc II table documents a later Dragon's Gate inventory. GameFAQs says the opening Lindblum inventories in this section remain available until Cleyra is completed, but that table-level period does not establish the exact last point when this gate counter is physically reachable. These sources support a published Disc I listing, but exact last-access timing and newer-release live stock remain unverified; check the displayed menu.`,
+  conditions: `GameFAQs Shops' first Lindblum/Dragon's Gate table lists ${itemName} for ${price.toLocaleString("en-US")} Gil; icksmehl's explicit Disc I shop table names the same merchant and lists the corresponding item at the same price. Its German Soft row is labeled Goldnadel (100 Gil). GameFAQs says these opening Lindblum inventories are available until Cleyra is completed, supporting a source-reported limited window for this Disc I stock table. GameFAQs' route says Dragon's Gate remains open after the trolley can no longer return to Lindblum; Gamer Guides' indexed excerpt (direct retrieval returned 403) says its merchant remains available despite the district lockout after Grotto entry. Use the first-visit Dragon's Gate stop before entering the Grotto as the safe checkpoint; the exact last physically reachable transaction and current-release menu behavior remain unverified. This is a seller-window cutoff, not permanent loss of the item type.`,
   walkthroughObjectiveIds: ["disc-1.lindblum.dragon-gate-shop-stock"],
-  sourceIds: [...dragonGateDisc1ShopSourceIds, ...(slug === "soft" ? ["gamefaqs-lindblum-71891", "game8-gold-needle", "ffwiki-translations"] : [])],
+  sourceIds: [...dragonGateDisc1ShopSourceIds, ...(slug === "soft" ? ["game8-gold-needle", "ffwiki-translations"] : [])],
 }));
 
 const dragonGateDisc1HiPotionCandidate: ItemAcquisitionPath = {
@@ -6094,7 +6101,7 @@ const dragonGateDisc1HiPotionCandidate: ItemAcquisitionPath = {
   availability: "window-unverified",
   shopId: "lindblum.dragons-gate-merchant",
   shopName: "Dragon's Gate Merchant (Hi-Potion candidate)",
-  conditions: "Game8 and Jinsoku list Hi-Potion at 200 Gil as a general item price, but neither establishes the Dragon's Gate purchase or its Disc I price. Quest Compendium's search-indexed Lindblum page lists Hi-Potion among Dragon's Gate Merchant supplies and in Alice's Business District shop table; neither listing is dated by disc. Direct retrieval returned a cache miss and gives no seller-specific price or release/build. GameFAQs' first-visit Lindblum and Disc II Dragon's Gate tables, icksmehl's explicit Disc I Dragon's Gate table, StrategyWiki's indexed After the Hunt table, and FFUniverse's Disc II Dragon's Gate table omit Hi-Potion. Neoseeker's search-indexed Lindblum Dragon's Gate Merchant table also omits Hi-Potion without a disc label; direct retrieval returned 403. Final Fantasy Wiki's search-indexed Dragon's Gate Merchant table likewise omits Hi-Potion without labeling the disc; direct page retrieval returned 402. These are counterevidence about the listed tables, not proof that the game has no sale or that the Disc I window is closed. Preserve this as an undated, source-disputed, price-unverified, window-unverified candidate, not a confirmed Disc I purchase route, and inspect the displayed menu.",
+  conditions: "Game8 and Jinsoku list Hi-Potion at 200 Gil as a general item price, but neither establishes the Dragon's Gate purchase or its Disc I price. Quest Compendium's search-indexed Lindblum page lists Hi-Potion among Dragon's Gate Merchant supplies and in Alice's Business District shop table; neither listing is dated by disc. Direct retrieval returned a cache miss and gives no seller-specific price or release/build. GameFAQs' first-visit Lindblum and Disc II Dragon's Gate tables, icksmehl's explicit Disc I Dragon's Gate table, StrategyWiki's indexed After the Hunt table, and FFUniverse's Disc II Dragon's Gate table omit Hi-Potion. Neoseeker's search-indexed Lindblum Dragon's Gate Merchant table also omits Hi-Potion without a disc label; direct retrieval returned 403. Final Fantasy Wiki's search-indexed Dragon's Gate Merchant table likewise omits Hi-Potion without labeling the disc; direct page retrieval returned 402. These omissions are counterevidence, not proof of absence. The confirmed seven-product Disc I list and its Cleyra cutoff do not validate Hi-Potion as part of that stock. Preserve this as an undated, source-disputed, price-unverified, window-unverified candidate, not a confirmed Disc I purchase route, and inspect the displayed menu.",
   walkthroughObjectiveIds: ["disc-1.lindblum.dragon-gate-shop-stock"],
   sourceIds: ["questcompendium-lindblum", "gamefaqs-lindblum-71891", "gamefaqs-shops-71891", "icksmehl-shops-disc-1", "strategywiki-lindblum", "ffuniverse-ff9-guide", "neoseeker-lindblum-shops", "ffwiki-shops", "game8-hi-potion", "jinsoku-consumables"],
 };

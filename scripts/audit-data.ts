@@ -15367,18 +15367,21 @@ if (
   !dragonGateDisc1StockObjective.sourceIds.includes("strategywiki-lindblum") ||
   !dragonGateDisc1StockObjective.sourceIds.includes("ffuniverse-ff9-guide") ||
   !dragonGateDisc1StockObjective.sourceIds.includes("neoseeker-lindblum-shops") ||
-  !["gamefaqs-lindblum-71891", "gamefaqs-shops-71891", "icksmehl-shops-disc-1", "questcompendium-lindblum"].every((sourceId) => dragonGateDisc1StockObjective.sourceIds.includes(sourceId)) ||
+  !["gamefaqs-lindblum-71891", "gamefaqs-shops-71891", "icksmehl-shops-disc-1", "gamefaqs-optional-route-47344", "gamerguides-gizamaluke", "elitegrindlab-gizamaluke", "questcompendium-lindblum"].every((sourceId) => dragonGateDisc1StockObjective.sourceIds.includes(sourceId)) ||
   dragonGateDisc1StockPaths.some((path, index) => !path ||
     path.itemId !== dragonGateDisc1StockSpecs[index][1] ||
     path.chapterId !== "disc-1.lindblum" ||
     path.method !== "shop" ||
-    path.availability !== "window-unverified" ||
+    path.availability !== "limited-window" ||
     path.shopId !== "lindblum.dragons-gate-merchant" ||
     path.cost?.amount !== dragonGateDisc1StockSpecs[index][2] ||
-    !path.conditions?.includes("published Disc I listing") ||
+    !path.conditions?.includes("source-reported limited window") ||
     !path.walkthroughObjectiveIds?.includes("disc-1.lindblum.dragon-gate-shop-stock") ||
     !path.sourceIds.includes("gamefaqs-shops-71891") ||
     !path.sourceIds.includes("icksmehl-shops-disc-1") ||
+    !path.sourceIds.includes("gamefaqs-optional-route-47344") ||
+    !path.sourceIds.includes("gamerguides-gizamaluke") ||
+    !path.sourceIds.includes("elitegrindlab-gizamaluke") ||
     !gameItems.find((item) => item.id === dragonGateDisc1StockSpecs[index][1])?.sourceIds.includes("icksmehl-shops-disc-1")) ||
   !dragonGateDisc1StockPaths.find((path) => path?.itemId === "game-item.soft")?.sourceIds.includes("gamefaqs-lindblum-71891") ||
   !dragonGateHiPotionCandidate ||
@@ -15386,7 +15389,7 @@ if (
   dragonGateHiPotionCandidate.method !== "shop-candidate" ||
   dragonGateHiPotionCandidate.cost !== undefined ||
   dragonGateHiPotionCandidate.availability !== "window-unverified" ||
-  !dragonGateHiPotionCandidate.conditions?.includes("counterevidence about the listed tables, not proof that the game has no sale") ||
+  !dragonGateHiPotionCandidate.conditions?.includes("These omissions are counterevidence, not proof of absence") ||
   !dragonGateHiPotionCandidate.conditions.includes("source-disputed, price-unverified, window-unverified candidate") ||
   !dragonGateHiPotionCandidate.conditions.includes("neither listing is dated by disc") ||
   !dragonGateHiPotionCandidate.conditions.includes("not a confirmed Disc I purchase route") ||
@@ -15425,14 +15428,14 @@ if (
   !strategyWikiLindblumSource?.notes.includes("omits both Hi-Potion and Remedy") ||
   !ffUniverseGuideSource?.notes.includes("Dragon's Gate Merchant also omits Hi-Potion") ||
   !dragonGateDisc1StockStep?.objectiveIds?.includes("disc-1.lindblum.dragon-gate-shop-stock") ||
-  !dragonGateDisc1StockStep.detail?.includes("icksmehl's explicitly Disc I shop table") ||
-  !dragonGateDisc1StockStep.detail.includes("exact last-access timing") ||
+  !dragonGateDisc1StockStep.detail?.includes("icksmehl's explicit Disc I table") ||
+  !dragonGateDisc1StockStep.detail.includes("exact last reachable transaction") ||
   !dragonGateDisc1StockStep.detail.includes("StrategyWiki's indexed After the Hunt table, and FFUniverse's Disc II Dragon's Gate merchant table omit it") ||
-  !dragonGateDisc1StockStep.detail.includes("not proof of no sale or that the Disc I window is closed") ||
+  !dragonGateDisc1StockStep.detail.includes("not proof that Hi-Potion is absent from every Dragon's Gate stock period") ||
   !dragonGateDisc1StockStep.detail.includes("general 200-Gil Hi-Potion price, but do not confirm this Dragon's Gate seller") ||
   !dragonGateDisc1StockStep.detail.includes("neither listing is dated by disc") ||
   !dragonGateDisc1StockStep.detail.includes("candidate price- and window-unverified rather than counting it as a confirmed Disc I route") ||
-  !dragonGateDisc1StockStep.detail?.includes("The separately headed GameFAQs Disc II table documents a later Dragon's Gate inventory") ||
+  !dragonGateDisc1StockStep.detail?.includes("GameFAQs says these opening Lindblum inventories are available until Cleyra is completed") ||
   !dragonGateDisc1StockStep.detail.includes("check the displayed menu")
 ) {
   errors.push("The first-visit Dragon's Gate routes must retain seven priced GameFAQs/icksmehl Disc I listings and keep the Hi-Potion seller route price-unverified while linking independent general 200-Gil item-price sources and scoped table counterevidence.");

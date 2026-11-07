@@ -1616,7 +1616,7 @@ test("Soft acquisition paths include repeatable shops and late-game recovery rou
   const blackMageVillage = softPaths.find((path) => path.id === shops[2][0]);
   assert.match(blackMageVillage?.conditions ?? "", /rest of the game/);
   const firstLindblumDragonGate = softPaths.find((path) => path.id === "item-path.disc-1.lindblum.dragon-gate-soft-shop");
-  assert.equal(firstLindblumDragonGate?.availability, "window-unverified");
+  assert.equal(firstLindblumDragonGate?.availability, "limited-window");
   assert.equal(firstLindblumDragonGate?.shopId, "lindblum.dragons-gate-merchant");
   assert.equal(firstLindblumDragonGate?.cost?.amount, 100);
   const dragonGate = softPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.dragon-gate-soft-shop");
