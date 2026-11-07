@@ -1770,6 +1770,11 @@ Item-target quantity correction (2026-10-30): GameFAQs' Need heading groups two 
 - Alice's eight supply routes share the same departure checkpoint; GameFAQs also lists those supplies at Dragon's Gate. The linked guide warning and route-window classification records seller availability only, not permanent item-type loss. GameFAQs' Dragon's Gate table lists eight supplies, while Rapla's [Japanese shop table](https://www.rapla.net/ff9/shops.html) supplies the counter's before-Outer-Continent cutoff for the gate review.
 - These are published original-PlayStation table and route sources. They do not verify current-release menus, live stock, or build parity; FFIX was not installed or accessed.
 
+## Disc II Lindblum and Dragon's Gate equipment seller windows (2026-11-06)
+
+- [GameFAQs Shops](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops) labels Lindblum's post-attack listings Disc II. Dragoos' Disc II table lists Ice Brand (3,780 Gil), Lightning Staff (1,200), Leather Plate (530), and Chain Plate (810); the Disc II Dragon's Gate table lists Ice Brand (3,780), Chain Plate (810), Mythril Vest (1,180), and Adaman Vest (1,600). Its cutoff note says only the Dragon's Gate Merchant remains after leaving Middle Lindblum until Disc III. The [Return to Lindblum walkthrough](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/return-to-lindblum) says the shops have updated wares on the post-Cleyra return.
+- The four Dragoos routes are modeled as limited seller copies that close when the city shops become unavailable; the four gate paths are modeled as source-reported Disc II seller windows. Each path remains linked to the Lindblum stock objective, with later item routes kept separate. These original PlayStation tables do not establish live menu stock or modern-release/build behavior; those remain unverified. FFIX was not installed or accessed.
+
 ## Linen Cuirass post-Cleyra Lindblum source conflict (2026-11-06)
 
 - [Game8's directly accessible post-attack Lindblum table](https://game8.jp/ff9/325671) lists the changed Disc II weapon/armor inventory and omits Linen Cuirass, while its synthesis table lists the armor as an ingredient for Gold Choker. This is source-table evidence only; the omission does not prove that the live shop lacks the item.

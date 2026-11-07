@@ -3042,6 +3042,7 @@ test("Chain Plate, Leather Plate, and Mythril Vest have item-level earlier route
     "item-path.disc-3.lost-continent.esto-gaza-mythril-vest-shop",
   ];
   const newPaths = expectedPathIds.map((id) => itemAcquisitionPaths.find((path) => path.id === id));
+  const lindblumLightningStaff = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.lightning-staff-shop");
   const pricedPaths = newPaths.filter((path) => path?.cost);
   const finalStockMissable = missables.find((entry) => entry.id === "missable.disc-3.aerial-exploration.daguerreo-stock");
   const garganMissable = missables.find((entry) => entry.id === "missable.disc-2.journey-to-cleyra.gargan-roo-chests");
@@ -3066,6 +3067,14 @@ test("Chain Plate, Leather Plate, and Mythril Vest have item-level earlier route
   assert.equal(newPaths[2]?.availability, "limited-window");
   assert.equal(newPaths[2]?.recommendedBeforeChapterId, "disc-2.cleyra");
   assert.ok(newPaths[2]?.walkthroughObjectiveIds?.includes("disc-2.cleyra.shop-stock"));
+  assert.equal(newPaths[3]?.availability, "limited-window");
+  assert.equal(newPaths[3]?.recommendedBeforeChapterId, "disc-2.return-to-lindblum");
+  assert.equal(newPaths[4]?.availability, "limited-window");
+  assert.equal(newPaths[4]?.recommendedBeforeChapterId, "disc-2.return-to-lindblum");
+  assert.equal(newPaths[9]?.availability, "limited-window");
+  assert.equal(newPaths[9]?.recommendedBeforeChapterId, "disc-2.return-to-lindblum");
+  assert.equal(lindblumLightningStaff?.availability, "limited-window");
+  assert.equal(lindblumLightningStaff?.recommendedBeforeChapterId, "disc-2.return-to-lindblum");
   assert.equal(newPaths[6]?.availability, "repeatable");
 
   assert.equal(newPaths[7]?.method, "hidden-pickup");
@@ -3082,6 +3091,8 @@ test("Chain Plate, Leather Plate, and Mythril Vest have item-level earlier route
   assert.ok(newPaths[14]?.walkthroughObjectiveIds?.includes("disc-2.cleyra.antlion-steals"));
   assert.equal(newPaths[15]?.availability, "limited-window");
   assert.ok(newPaths[15]?.walkthroughObjectiveIds?.includes("disc-2.cleyra.shop-stock"));
+  assert.equal(newPaths[16]?.availability, "limited-window");
+  assert.equal(newPaths[16]?.recommendedBeforeChapterId, "disc-2.return-to-lindblum");
   assert.equal(newPaths[18]?.availability, "repeatable");
   assert.equal(newPaths[19]?.availability, "limited-window");
   assert.equal(newPaths[19]?.recommendedBeforeChapterId, "disc-3.preparing-to-leave");
@@ -3687,6 +3698,12 @@ test("Disc II Lindblum and Dragon's Gate shop paths link to the departure stock 
     ["item-path.disc-2.return-to-lindblum.magus-hat-shop", "game-item.magus-hat", 400, "Lindblum Weapon Shop (Disc II)"],
     ["item-path.disc-2.return-to-lindblum.dragon-gate-bandana-shop", "game-item.bandana", 500, "Dragon's Gate Merchant (Disc II)"],
   ];
+  const discIIGateWindowPathIds = [
+    "item-path.disc-2.return-to-lindblum.dragon-gate-ice-brand-shop",
+    "item-path.disc-2.return-to-lindblum.dragon-gate-chain-plate-shop",
+    "item-path.disc-2.return-to-lindblum.dragon-gate-mythril-vest-shop",
+    "item-path.disc-2.return-to-lindblum.adaman-vest-dragon-gate-shop",
+  ];
   const stockObjective = objectives.find((objective) => objective.id === objectiveId);
   const chapter = walkthroughChapters.find((entry) => entry.areaId === "disc-2.return-to-lindblum");
   const shopStep = chapter?.sections.flatMap((section) => section.steps).find((step) => step.id === "return-lindblum-shop-preparation");
@@ -3701,6 +3718,14 @@ test("Disc II Lindblum and Dragon's Gate shop paths link to the departure stock 
   const remedyPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.dragon-gate-remedy-shop-candidate");
 
   assert.equal(stockObjective?.category, "collection");
+  for (const pathId of discIIGateWindowPathIds) {
+    const path = itemAcquisitionPaths.find((entry) => entry.id === pathId);
+    assert.equal(path?.availability, "limited-window", `${pathId} is listed in the Disc II Dragon's Gate stock`);
+    assert.equal(path?.recommendedBeforeChapterId, "disc-2.return-to-lindblum");
+    assert.ok(path?.walkthroughObjectiveIds?.includes(objectiveId));
+    assert.ok(["gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891"].every((sourceId) => path?.sourceIds.includes(sourceId)));
+    assert.match(path?.conditions ?? "", /source-reported Disc II seller window/);
+  }
   assert.ok(stockObjective?.chapterIds?.includes("disc-2.return-to-lindblum"));
   assert.ok(stockObjective?.profileIds?.includes("comprehensive"));
   assert.ok(["gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891"]
@@ -7345,6 +7370,7 @@ test("Disc II Lindblum's 3,780-Gil weapon is cataloged as Ice Brand, not a secon
     path.cost?.amount === 3780,
   );
   const iceBrandPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.ice-brand-shop");
+  const dragonGateIceBrandPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.dragon-gate-ice-brand-shop");
   const iceBrandPage = sources.find((source) => source.id === "ffwiki-ice-brand");
   const gorillaWiki = sources.find((source) => source.id === "gorillawiki-lindblum-shops");
   const wikiLindblum = sources.find((source) => source.id === "ffwiki-lindblum");
@@ -7358,6 +7384,8 @@ test("Disc II Lindblum's 3,780-Gil weapon is cataloged as Ice Brand, not a secon
   assert.equal(iceBrandPath?.cost?.amount, 3780);
   assert.equal(iceBrandPath?.availability, "limited-window");
   assert.equal(iceBrandPath?.recommendedBeforeChapterId, "disc-2.return-to-lindblum");
+  assert.equal(dragonGateIceBrandPath?.availability, "limited-window");
+  assert.equal(dragonGateIceBrandPath?.recommendedBeforeChapterId, "disc-2.return-to-lindblum");
   assert.ok(iceBrandPath?.sourceIds.includes("ffwiki-ice-brand"));
   assert.ok(iceBrandPath?.sourceIds.includes("gorillawiki-lindblum-shops"));
   assert.ok(iceBrandPath?.sourceIds.includes("gamefaqs-shops-71891"));

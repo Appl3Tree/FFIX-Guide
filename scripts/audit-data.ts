@@ -8727,6 +8727,24 @@ if (
 ) {
   errors.push("The conflicting Disc II Lindblum Iron Sword label must remain documented as a source inconsistency without creating a second Iron Sword path; the 3,780-Gil acquisition is cataloged as Ice Brand with supporting sources.");
 }
+const discIIGateWindowPathSpecs = [
+  ["item-path.disc-2.return-to-lindblum.dragon-gate-ice-brand-shop", "game-item.ice-brand", 3780],
+  ["item-path.disc-2.return-to-lindblum.dragon-gate-chain-plate-shop", "game-item.chain-plate", 810],
+  ["item-path.disc-2.return-to-lindblum.dragon-gate-mythril-vest-shop", "game-item.mythril-vest", 1180],
+  ["item-path.disc-2.return-to-lindblum.adaman-vest-dragon-gate-shop", "game-item.adaman-vest", 1600],
+] as const;
+if (discIIGateWindowPathSpecs.some(([pathId, itemId, price]) => {
+  const path = itemAcquisitionPaths.find((candidate) => candidate.id === pathId);
+  const item = gameItems.find((candidate) => candidate.id === itemId);
+  return !path || path.itemId !== itemId || path.availability !== "limited-window" ||
+    path.recommendedBeforeChapterId !== "disc-2.return-to-lindblum" || path.cost?.amount !== price ||
+    !path.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.optional-shop-stock") ||
+    !["gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891"].every((sourceId) => path.sourceIds.includes(sourceId)) ||
+    !path.conditions?.includes("source-reported Disc II seller window") ||
+    !item?.sourceIds.includes("gamefaqs-return-to-lindblum-71891");
+})) {
+  errors.push("The four GameFAQs Disc II Dragon's Gate equipment routes must retain their source-reported seller window, return-stock objective, price, and item/source links while leaving live stock uncertain.");
+}
 const linenCuirassDisc2Candidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.linen-cuirass-disc-ii-candidate");
 const linenCuirassRecoveryObjective = objectivesById.get("disc-2.return-to-lindblum.cleyra-recovery-shops");
 const linenCuirassRecoverySection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.return-to-lindblum")?.sections.find((section) => section.id === "return-lindblum-business-district");
