@@ -4787,7 +4787,7 @@ export const gameItems: GameItem[] = ([
   { id: "game-item.peridot", name: "Peridot", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-enemy-list-71891", "cavesofnarshe-peridot", "gamefaqs-item-locations-54996", "gamefaqs-pinnacle-rocks-71891", "jegged-pinnacle-rocks", "gamerguides-pinnacle-rocks", "rpgclassics-pinnacle-rocks", "gamefaqs-outer-continent-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-on-the-high-seas-71891", "jegged-blue-narciss", "rpgclassics-synthesis", "jegged-synthesis", "ffexodus-synthesis"], verification: "partial" },
   { id: "game-item.opal", name: "Opal", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-enemy-list-71891", "rpgclassics-synthesis", "ffexodus-synthesis"], verification: "partial" },
   { id: "game-item.topaz", name: "Topaz", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-enemy-list-71891", "rpgclassics-synthesis", "ffexodus-synthesis"], verification: "partial" },
-  { id: "game-item.linen-cuirass", name: "Linen Cuirass", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "cavesofnarshe-ff9-disc-2-map", "gamefaqs-cargo-ship-71891", "jegged-cargo-ship", "rpgclassics-bestiary-a-c", "rpgclassics-shops", "ffwiki-lindblum", "ffwiki-shops", "drslice-alexandria-armory", "neoseeker-lindblum-shops", "elitegrindlab-cargo-ship", "ffuniverse-ff9-guide", "cour89-lindblum-shops", "gamefaqs-synthesis-xiamut-38565", "papastew-ff9-armor", "ffdic-linen-cuirass", "rapla-ff9-armor", "ffsky-armor-shops", "gorillawiki-treno-shops", "game8-treno-card-tournament", "game8-lindblum-post-attack", "tozanarkand-armor"], verification: "partial" },
+  { id: "game-item.linen-cuirass", name: "Linen Cuirass", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-equipment-33383", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "cavesofnarshe-ff9-disc-2-map", "gamefaqs-cargo-ship-71891", "jegged-cargo-ship", "rpgclassics-bestiary-a-c", "rpgclassics-shops", "ffwiki-lindblum", "ffwiki-shops", "drslice-alexandria-armory", "neoseeker-lindblum-shops", "elitegrindlab-cargo-ship", "ffuniverse-ff9-guide", "cour89-lindblum-shops", "gamefaqs-synthesis-xiamut-38565", "papastew-ff9-armor", "ffdic-linen-cuirass", "rapla-ff9-armor", "ffsky-armor-shops", "gorillawiki-treno-shops", "game8-treno-card-tournament", "game8-lindblum-post-attack", "tozanarkand-armor"], verification: "partial" },
   { id: "game-item.gold-choker", name: "Gold Choker", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "gamefaqs-item-ability-10332", "gamefaqs-equipment-33383", "gamefaqs-synthesis-xiamut-38565", "rpgclassics-synthesis", "drslice-black-cat-synthesis-disc4", "jegged-synthesis", "ffwiki-synthesis", "vgkami-synthesis", "vriske-synthesis", "ff9guide-eidolons", "meristation-ff9-daguerreo-985845699", "drslice-daguerreo-synthesis-disc3", "cour89-daguerreo-shops", "kamigame-gold-choker", "jinsoku-accessory-list", "gorillawiki-treno-shops", "ffuniverse-ff9-guide", "ffmaster-synthesis", "game8-treno-card-tournament", "game8-lindblum-rebuilt", "ffexodus-synthesis", "gamefaqs-synthesis-9572", "gamefaqs-walkthrough-9801"], verification: "partial" },
   { id: "game-item.ore", name: "Ore", category: "consumable", sourceIds: ["gamefaqs-items-71891", "gamefaqs-enemy-list-71891", "gamefaqs-chocobo-hot-cold-71891", ...lindblumFirstVisitPickupSources, "rpgclassics-synthesis", "jegged-synthesis", "gamefaqs-the-aftermath-71891"], verification: "partial" },
   { id: "game-item.anklet", name: "Anklet", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "gamefaqs-desert-palace-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-treno-auction-71891", "jegged-returning-desert-palace", "rpgclassics-synthesis", "jegged-synthesis", "gorillawiki-treno-shops", "ffexodus-synthesis"], verification: "partial" },
@@ -5518,7 +5518,7 @@ const alexandriaLateWeaponShopPaths: ItemAcquisitionPath[] = [
     cost: { currency: "gil", amount: 800 },
     conditions: "DrSlice's Alexandria (Disk 3) armory table lists Linen Cuirass for 800 Gil. GameFAQs Items does not name Alexandria among its Linen Cuirass sellers, and its detailed Alexandria Disc III–IV weapon table omits the item; Final Fantasy Wiki's, icksmehl's, and Rapla's original-PlayStation Disc III Alexandria tables omit it too. Rapla's direct armor row lists Lindblum on Disc I, Burmecia on Discs I–IV, South Gate on Disc II, and Treno on Discs II–IV, with no Alexandria. The search-indexed FFDic seller row and FFSKY's 2004 armor matrix also omit Alexandria; direct retrieval of those pages returned cache misses. These table-scoped omissions counter DrSlice's positive listing but do not prove absent live stock. Keep this as a source-disputed, window-unverified candidate and inspect the active release's displayed stock; 800 Gil remains DrSlice's reported price, not a cross-source price.",
     walkthroughObjectiveIds: ["disc-3.the-home-front.alexandria-weapon-shop-stock"],
-    sourceIds: ["drslice-alexandria-armory", "gamefaqs-items-71891", "gamefaqs-shops-71891", "ffwiki-shops", "icksmehl-shops-disc-3", "ffdic-linen-cuirass", "rapla-ff9-armor", "ffsky-armor-shops"],
+    sourceIds: ["drslice-alexandria-armory", "gamefaqs-items-71891", "gamefaqs-equipment-33383", "gamefaqs-shops-71891", "ffwiki-shops", "icksmehl-shops-disc-3", "ffdic-linen-cuirass", "rapla-ff9-armor", "ffsky-armor-shops"],
   },
 ];
 
@@ -6176,8 +6176,9 @@ const cleyraLaterRecoveryPaths: ItemAcquisitionPath[] = [
     shopName: "Dragoos' Weapon Shop (Disc II; source conflict)",
     cost: { currency: "gil", amount: 800 },
     conditions: "GameFAQs' Disc II Shops table lists Linen Cuirass for 800 Gil at Dragoos on the post-Cleyra Lindblum return. RPGClassics' post-attack Lindblum Dragoos table, Final Fantasy Wiki's Disc II Dragoos table, and FFUniverse's Swedish PlayStation guide's later post-Brahne Disc II Lindblum weapon table omit it; FFUniverse lists it in its first-visit Lindblum table and separately lists Atla and South Gate. Caves of Narshe's Disc II Lindblum listings also omit it, while its Atla and Treno lists include the item for 800 Gil. The detailed Disc II post-attack Lindblum Weapon/Armor table in Xiamut's older PlayStation FAQ also omits Linen Cuirass while listing Partisan; this is table-only counterevidence, not proof of absent live stock. Papastew's accessible heavy-armour table lists the item at Burmecia, Summit Station, Lindblum, and Treno but gives no price or disc timing; this is general seller-location context and does not establish the post-Cleyra window. Neoseeker's indexed Lindblum article lists Linen Cuirass for 800 Gil in its general Dragoos' Armory table but omits it from its separate Disc II Dragoos' Weapon Shop table; direct page retrieval returned 403. GameFAQs' Items table lists Lindblum only before Cleyra. Cour89's Japanese Lindblum table lists Linen Cuirass for 800 Gil in Disc I but omits it from the Disc II Dragoos inventory; its compatibility header does not verify stock separately by build, and this omission does not establish the live menu. FFDic's Japanese item entry gives 800 Gil and lists Lindblum as Disc I only, with Burmecia, South Gate (Disc II only), and Treno (Disc II onward) as other sellers; direct retrieval returned a cache miss, so this indexed secondary table is counterevidence to the positive Disc II row, not proof of absent live stock. Rapla's Japanese armor table gives the Linen Cuirass sale for 800 Gil at Lindblum on Disc I only, Burmecia on Discs I–IV, South Gate on Disc II, and Treno on Discs II–IV. It defines disc labels as original PlayStation periods. This item-specific table adds counterevidence to GameFAQs Shops' positive Disc II row; its omission does not prove absent live stock, and the same page does not verify modern-release behavior. FFSKY's search-indexed 2004 Japanese armor matrix also marks Linen Cuirass at Lindblum's Disc I weapon shop but not its separately labeled Disc II shop; direct retrieval returned a cache miss, so treat this as indexed table-only counterevidence, not a live-menu result. Game8's directly accessible post-attack Disc II table also omits Linen Cuirass from weapon/armor sales while listing it as a Gold Choker synthesis ingredient; this is table-only counterevidence and does not establish that the live menu lacks it. TozAnarkand's Italian Barda magica entry matches Linen Cuirass by its 800-Gil price, 400-Gil sale value, +10 physical defense, +1 Magic, Cover ability, and Steiner/Freya eligibility; its location list dates Lindblum to CD 1 and has no later Lindblum entry. This item-specific table adds scoped counterevidence to the positive Disc II row, not proof of absent live stock. Preserve this as a source-disputed, window-unverified candidate and buy only if the displayed stock confirms it. Newer-release stock is not independently verified.",
+    notes: "The older GameFAQs Equipment List gives Linen Cuirass for 800 Gil and lists Lindblum (Disc I), Summit Station (Disc II), and Treno (Discs II–IV). Its item-specific Lindblum timing conflicts with GameFAQs Shops’ positive Disc II row; this is published-list counterevidence, not proof of absent live stock.",
     walkthroughObjectiveIds: ["disc-2.return-to-lindblum.cleyra-recovery-shops"],
-    sourceIds: ["gamefaqs-shops-71891", "gamefaqs-items-71891", "gamefaqs-return-to-lindblum-71891", "rpgclassics-shops", "ffwiki-lindblum", "neoseeker-lindblum-shops", "cavesofnarshe-ff9-disc-2-map", "ffuniverse-ff9-guide", "cour89-lindblum-shops", "gamefaqs-synthesis-xiamut-38565", "papastew-ff9-armor", "ffdic-linen-cuirass", "rapla-ff9-armor", "ffsky-armor-shops", "game8-lindblum-post-attack", "tozanarkand-armor"],
+    sourceIds: ["gamefaqs-shops-71891", "gamefaqs-items-71891", "gamefaqs-equipment-33383", "gamefaqs-return-to-lindblum-71891", "rpgclassics-shops", "ffwiki-lindblum", "neoseeker-lindblum-shops", "cavesofnarshe-ff9-disc-2-map", "ffuniverse-ff9-guide", "cour89-lindblum-shops", "gamefaqs-synthesis-xiamut-38565", "papastew-ff9-armor", "ffdic-linen-cuirass", "rapla-ff9-armor", "ffsky-armor-shops", "game8-lindblum-post-attack", "tozanarkand-armor"],
   },
   {
     id: "item-path.disc-3.card-tournament.cleyra-recovery.gold-helm-treno-shop",
@@ -15248,7 +15249,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     quantity: 1,
     availability: "conditional",
     conditions: "Freya joins the party with a Linen Cuirass equipped. This is an existing copy, separate from purchasable or stolen copies.",
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-lindblum-71891"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-equipment-33383", "gamefaqs-lindblum-71891"],
   },
   {
     id: "item-path.disc-1.cargo-ship.black-waltz-3-linen-cuirass-steal",
@@ -15262,7 +15263,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.black-waltz-3-cargo-ship",
     enemyLootSlot: "uncommon",
     encounterIds: ["encounter.cargo-ship.black-waltz-3"],
-    sourceIds: [...new Set(["gamefaqs-items-71891", "gamefaqs-cargo-ship-71891", "jegged-cargo-ship", "rpgclassics-bestiary-a-c", "rpgclassics-cargo-ship-walkthrough", "elitegrindlab-cargo-ship", ...cargoShipWaltzEncounterSources])],
+    sourceIds: [...new Set(["gamefaqs-items-71891", "gamefaqs-equipment-33383", "gamefaqs-cargo-ship-71891", "jegged-cargo-ship", "rpgclassics-bestiary-a-c", "rpgclassics-cargo-ship-walkthrough", "elitegrindlab-cargo-ship", ...cargoShipWaltzEncounterSources])],
   },
   {
     id: "item-path.disc-1.exploring-lindblum-kingdom.linen-cuirass-shop",
@@ -15276,7 +15277,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     conditions: "GameFAQs' PlayStation Shops table lists Linen Cuirass for 800 Gil at Dragoos' and says Lindblum's listed inventories remain available until Cleyra is completed. Treat this as source-reported PlayStation stock timing; behavior on other releases is unverified. The Items table's 400-Gil figure is its sell value, not the purchase price.",
     cost: { currency: "gil", amount: 800 },
     walkthroughObjectiveIds: ["disc-1.lindblum.pre-cleyra-stock"],
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-lindblum-71891", "jegged-lindblum", "tozanarkand-armor"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-equipment-33383", "gamefaqs-shops-71891", "gamefaqs-lindblum-71891", "jegged-lindblum", "tozanarkand-armor"],
   },
   {
     id: "item-path.disc-2.treno.linen-cuirass-shop",
@@ -15291,7 +15292,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     cost: { currency: "gil", amount: 800 },
     walkthroughObjectiveIds: ["disc-2.treno.shop-stock-window", "disc-3.card-tournament.linen-cuirass-stock-check"],
     notes: "Game8's post-card-tournament Treno weapon/armor table also lists Linen Cuirass for 800 Gil. This is published-table evidence, not a live-menu observation or release-specific stock verification.",
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gorillawiki-treno-shops", "game8-treno-card-tournament"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-equipment-33383", "gamefaqs-shops-71891", "gorillawiki-treno-shops", "game8-treno-card-tournament"],
   },
   {
     id: "item-path.disc-3.on-the-high-seas.esto-gaza-mythril-sword",
@@ -18692,6 +18693,22 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     cost: { currency: "gil", amount: 720 },
     conditions: "The pre-Cleyra Lindblum stock lists Silver Gloves for 720 Gil. Summit Station is the later documented shop source for the optional four-copy target.",
     sourceIds: silverGlovesReferenceSources,
+  },
+  {
+    id: "item-path.disc-2.journey-to-treno.summit-station-linen-cuirass-shop",
+    itemId: "game-item.linen-cuirass",
+    chapterId: "disc-2.journey-to-treno",
+    method: "shop",
+    quantity: 1,
+    availability: "limited-window",
+    recommendedBeforeChapterId: "disc-2.journey-to-treno",
+    shopId: "summit-station.weapon-shop",
+    shopName: "Summit Station Shop (Disc II)",
+    cost: { currency: "gil", amount: 800 },
+    conditions: "GameFAQs Shops lists Linen Cuirass for 800 Gil in Summit Station's shop, and its first-visit-only note says the counter cannot be revisited. The older GameFAQs Equipment List also lists the purchase at Summit Station on Disc II; Game8 and DrSlice's Summit tables corroborate the priced station stock. This is a limited seller opportunity, not permanent loss of the item type.",
+    notes: "This Summit purchase is a distinct Disc II seller path. The disputed post-Cleyra Lindblum route remains window-unverified and does not change the Summit listing; Treno and other item recovery paths remain separately modeled. Current-release live stock has not been checked.",
+    walkthroughObjectiveIds: ["disc-2.journey-to-treno.station-shop-stock"],
+    sourceIds: ["gamefaqs-shops-71891", "gamefaqs-equipment-33383", "gamefaqs-journey-to-treno-71891", "drslice-summit-station-shop", "game8-south-gate-summit-shop"],
   },
   {
     id: "item-path.disc-2.journey-to-treno.summit-station-silver-gloves-shop",

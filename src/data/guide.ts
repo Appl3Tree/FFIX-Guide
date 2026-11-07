@@ -1048,7 +1048,7 @@ const objectiveRecords: GameObjective[] = [
     id: "disc-2.journey-to-treno.station-shop-stock",
     title: "Review Summit Station's limited-window shop stock",
     category: "collection",
-    sourceIds: ["gamefaqs-shops-71891", "gamefaqs-journey-to-treno-71891", "gamefaqs-missables-71891", "gamefaqs-treno-71891", "cour89-air-racket", "game8-south-gate-summit-shop", "rapla-ff9-weapons"],
+    sourceIds: ["gamefaqs-shops-71891", "gamefaqs-equipment-33383", "gamefaqs-journey-to-treno-71891", "gamefaqs-missables-71891", "gamefaqs-treno-71891", "cour89-air-racket", "game8-south-gate-summit-shop", "rapla-ff9-weapons", "drslice-summit-station-shop"],
     chapterIds: ["disc-2.journey-to-treno"],
     profileIds: ["comprehensive", "custom", "perfect"],
     verification: "partial",
