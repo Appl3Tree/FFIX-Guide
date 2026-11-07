@@ -2405,7 +2405,7 @@ export const sources = [
     publisher: "Final Fantasy Wiki",
     url: "https://finalfantasy.fandom.com/wiki/Zorlin_Shape_(Final_Fantasy_IX)",
     accessed: "2026-11-06",
-    notes: "The item entry lists the 6,000-Gil Daguerreo sale before the Shimmering Island transition, lists the item at Bran Bal, and says Daguerreo stops selling it. This is explicit published counterevidence to Caves of Narshe's positive Disc IV Daguerreo listing; it is not a live-menu or release-specific check.",
+    notes: "The item entry lists the 6,000-Gil Esto Gaza purchase after Desert Palace, the Daguerreo sale before the Shimmering Island transition, and the item at Bran Bal; it says Daguerreo stops selling it. This supports the Disc III Esto Gaza route and is explicit published counterevidence to Caves of Narshe's positive Disc IV Daguerreo listing. It is not a live-menu or release-specific check.",
   },
   {
     id: "cavesofnarshe-ff9-swords",
