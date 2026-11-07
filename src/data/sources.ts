@@ -2400,6 +2400,14 @@ export const sources = [
     notes: "The item page lists a 6,000-Gil purchase price and sellers at Esto Gaza (Disc 2), Daguerreo (Discs 3 and 4), and Bran Bal (Disc 3). Its Disc 2 label for Esto Gaza conflicts with GameFAQs Items, which places that seller after Desert Palace, and with Gamer Guides' Disc III cutoff table. The positive Daguerreo Disc IV listing conflicts with reviewed GameFAQs, RPGClassics, and Cour89 Disc IV stock lists; keep the later route window-unverified.",
   },
   {
+    id: "ffwiki-zorlin-shape",
+    title: "Zorlin Shape — Final Fantasy IX item entry",
+    publisher: "Final Fantasy Wiki",
+    url: "https://finalfantasy.fandom.com/wiki/Zorlin_Shape_(Final_Fantasy_IX)",
+    accessed: "2026-11-06",
+    notes: "The item entry lists the 6,000-Gil Daguerreo sale before the Shimmering Island transition, lists the item at Bran Bal, and says Daguerreo stops selling it. This is explicit published counterevidence to Caves of Narshe's positive Disc IV Daguerreo listing; it is not a live-menu or release-specific check.",
+  },
+  {
     id: "cavesofnarshe-ff9-swords",
     title: "Final Fantasy IX Weapons — Swords",
     publisher: "Caves of Narshe",
