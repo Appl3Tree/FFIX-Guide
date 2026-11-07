@@ -2800,6 +2800,14 @@ export const sources = [
     notes: "The Disc IV overview says shop inventories change and lists Treno, Burmecia, and Dali among accessible locations. This supports city-level access and a general stock transition only; it does not enumerate Dali's weapon shop or list Rubber Helm as a Disc IV seller. It also does not describe returning from a Treno outing to the Invincible or enumerate Burmecia's old Suburb/Uptown pickup rooms. The platform/build scope is not stated, and direct game/release verification remains open.",
   },
   {
+    id: "ff9-kouryaku-limited-purchases",
+    title: "Missable purchase periods and locations — Japanese list",
+    publisher: "FF9攻略情報サイト",
+    url: "https://ff9.kouryaku.red/mame.html",
+    accessed: "2026-11-06",
+    notes: "Under a heading for items that become unavailable for purchase after their last period/location, lists Iron Helm and Escutcheon at Disc II South Gate Summit Station. This independently supports Summit Station as a reported Disc II purchase cutoff for Iron Helm; it does not identify or rule out a separate accessible Disc III South Gate equipment counter, enumerate a complete stock table, or verify a live menu or release build.",
+  },
+  {
     id: "megane-kangaroo-disc4-burmecia-recovery",
     title: "Disc IV item-recovery run — Dali and Burmecia sections",
     publisher: "眼鏡カンガルーの趣味",
