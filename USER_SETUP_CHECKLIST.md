@@ -1,3 +1,5 @@
+**Latest source-only guide update (2026-11-06):** Cross-checked TozAnarkand's Mage Masher item row and earlier Toz armor rows against English item references, linking them to acquisition routes and stock notes while retaining unresolved live-menu windows. No owner setup changed. FFIX remains uninstalled and will not be installed; CrossOver was not accessed. Tests and the data audit were not run.
+
 **Latest B02/B05 Tiger Fangs Disc IV source cross-check (2026-11-06):** Linked TozAnarkand’s Disc III Tiger Claw listing to Tiger Fangs; the Disc IV Daguerreo candidate remains unresolved against Caves of Narshe. No owner setup changed. FFIX remains uninstalled and will not be installed; CrossOver was not accessed; tests and the data audit were not run.
 
 **Latest B02/B05 Glass Armlet PlayStation seller-window cross-check (2026-11-06):** Linked Syumimania’s PlayStation armor list to the Glass Armlet item and disputed Disc III shop checks; both candidate windows remain unverified. No owner setup changed. FFIX remains uninstalled and will not be installed; CrossOver was not accessed; tests and the data audit were not run.

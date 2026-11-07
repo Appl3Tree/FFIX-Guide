@@ -1902,7 +1902,7 @@ const objectiveRecords: GameObjective[] = [
     id: "disc-2.return-to-lindblum.optional-shop-stock",
     title: "Review Disc II Lindblum and Dragon's Gate shop stock",
     category: "collection",
-    sourceIds: ["gamefaqs-return-to-lindblum-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "ffwiki-shops", "ffwiki-lindblum", "ffwiki-ice-brand", "gorillawiki-lindblum-shops", "ffwiki-remedy-ix", "gamefaqs-walkthrough-9801", "gamefaqs-synthesis-xiamut-38565", "strategywiki-lindblum", "kamigame-gold-choker", "jinsoku-accessory-list", "game8-lindblum-post-attack", "game8-gold-needle", "ffwiki-translations", "rapla-ff9-shops", "neoseeker-item-locations-182566", "opatil-lindblum-lower-shop"],
+    sourceIds: ["gamefaqs-return-to-lindblum-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "ffwiki-shops", "ffwiki-lindblum", "ffwiki-ice-brand", "gorillawiki-lindblum-shops", "ffwiki-remedy-ix", "gamefaqs-walkthrough-9801", "gamefaqs-synthesis-xiamut-38565", "strategywiki-lindblum", "kamigame-gold-choker", "jinsoku-accessory-list", "game8-lindblum-post-attack", "game8-gold-needle", "ffwiki-translations", "rapla-ff9-shops", "neoseeker-item-locations-182566", "opatil-lindblum-lower-shop", "rpgclassics-weapons", "tozanarkand-weapons"],
     chapterIds: ["disc-2.return-to-lindblum"],
     profileIds: ["comprehensive", "perfect", "custom"],
     verification: "partial",
