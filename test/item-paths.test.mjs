@@ -2593,6 +2593,7 @@ test("Phoenix Pinion and Gysahl Greens have source-backed acquisition and recipe
 
 test("Magician Shoes and Bone Wrist have sourced acquisition and recovery paths", () => {
   const magicianShoes = itemAcquisitionPaths.filter((path) => path.itemId === "game-item.magician-shoes");
+  const lindblumDiscII = magicianShoes.find((path) => path.id === "item-path.disc-2.return-to-lindblum.magician-shoes-post-cleyra-synthesis");
   const boneWrist = itemAcquisitionPaths.filter((path) => path.itemId === "game-item.bone-wrist");
   const recipe = synthesisRecipes.find((entry) => entry.id === "synthesis-recipe.magician-shoes");
   const stealObjective = objectives.find((objective) => objective.id === "disc-2.journey-to-cleyra.ralvurahva-steals");
@@ -2602,6 +2603,11 @@ test("Magician Shoes and Bone Wrist have sourced acquisition and recovery paths"
   assert.equal(magicianShoes.length, 8);
   assert.equal(magicianShoes.filter((path) => path.method === "chest").length, 2);
   assert.equal(magicianShoes.filter((path) => path.method === "synthesis").length, 6);
+  assert.equal(lindblumDiscII?.availability, "limited-window");
+  assert.equal(lindblumDiscII?.recommendedBeforeChapterId, "disc-2.return-to-lindblum");
+  assert.ok(lindblumDiscII?.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.optional-shop-stock"));
+  assert.ok(lindblumDiscII?.sourceIds.includes("gamefaqs-return-to-lindblum-71891"));
+  assert.match(lindblumDiscII?.notes ?? "", /Current-release live stock is unverified/);
   assert.equal(boneWrist.length, 7);
   assert.equal(boneWrist.filter((path) => path.method === "shop").length, 6);
   assert.equal(boneWrist.find((path) => path.method === "steal")?.availability, "one-time-encounter");

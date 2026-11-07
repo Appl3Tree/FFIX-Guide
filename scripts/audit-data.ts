@@ -11482,13 +11482,17 @@ if (
   magicianShoesLindblumDisc2Path.chapterId !== "disc-2.return-to-lindblum" ||
   magicianShoesLindblumDisc2Path.method !== "synthesis" ||
   magicianShoesLindblumDisc2Path.recipeId !== "synthesis-recipe.magician-shoes" ||
+  magicianShoesLindblumDisc2Path.availability !== "limited-window" ||
+  magicianShoesLindblumDisc2Path.recommendedBeforeChapterId !== "disc-2.return-to-lindblum" ||
+  !magicianShoesLindblumDisc2Path.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.optional-shop-stock") ||
   magicianShoesLindblumDisc2Path.shopId !== "lindblum.synthesis-shop.disc-2" ||
-  magicianShoesLindblumDisc2Path.availability !== "window-unverified" ||
   magicianShoesLindblumDisc2Path.cost?.amount !== 1500 ||
-  !["gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891"].every((sourceId) => magicianShoesLindblumDisc2Path.sourceIds.includes(sourceId)) ||
-  !magicianShoesLindblumDisc2Path.notes?.includes("does not infer an earlier accessible window")
+  !["gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891"].every((sourceId) => magicianShoesLindblumDisc2Path.sourceIds.includes(sourceId)) ||
+  !magicianShoesLindblumDisc2Path.notes?.includes("does not place it before Cleyra") ||
+  !magicianShoesLindblumDisc2Path.notes?.includes("seller opportunity only") ||
+  !magicianShoesLindblumDisc2Path.notes?.includes("Current-release live stock is unverified")
 ) {
-  errors.push("Magician Shoes' first modeled Lindblum synthesis must stay on the post-Cleyra return, cite both timing labels and the Disc II shop table, and avoid inferring pre-Cleyra availability.");
+  errors.push("Magician Shoes' post-Cleyra Disc II Lindblum synthesis must use the source-reported limited seller window, link the stock objective, cite both timing sources and preserve live-stock uncertainty without inferring pre-Cleyra availability or item-type loss.");
 }
 const cottonRobeDisc4Path = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.cotton-robe-synthesis");
 const cottonRobeItem = gameItems.find((item) => item.id === "game-item.cotton-robe");
