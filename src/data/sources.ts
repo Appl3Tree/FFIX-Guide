@@ -4132,8 +4132,8 @@ export const sources = [
     title: "The Four Shrines and Terra — Disc III walkthrough",
     publisher: "Gamer Guides",
     url: "https://www.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-3/the-four-shrines/",
-    accessed: "2026-10-23",
-    notes: "Independent Terra-to-Bran Bal route cross-check for hidden treasure paths, the temporary party composition, Moorock's shop and letter, Stiltzkin's seventh set, ATE triggers, and the one-way story transition into Pandemonium.",
+    accessed: "2026-11-06",
+    notes: "Independent Terra-to-Bran Bal route cross-check for hidden treasure paths, the temporary party composition, Moorock's shop and letter, Stiltzkin's seventh set, ATE triggers, and the one-way story transition into Pandemonium. Its Disc III departure section says its gear table lists purchases that become unavailable after finishing Shimmering Island; the table includes Tiger Fangs at Daguerreo. This is explicit published cutoff evidence for the Disc III purchase. Site metadata lists PS1, PS4, Switch, Xbox One, iOS, and PC, but does not verify stock parity by release/build. Caves of Narshe separately lists a Disc IV Daguerreo sale, so keep that later route window-unverified pending a displayed-menu check.",
   },
   {
     id: "elitegrindlab-bran-bal",
