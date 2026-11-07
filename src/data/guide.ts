@@ -2750,7 +2750,7 @@ const objectiveRecords: GameObjective[] = [
     id: "disc-3.aerial-exploration.south-gate-equipment-candidate-check",
     title: "Inspect accessible South Gate counters for the Disc III equipment listing",
     category: "advanced",
-    sourceIds: ["cavesofnarshe-ff9-disc-3-map", "cavesofnarshe-ff9-silver-gloves", "cavesofnarshe-ff9-iron-helm", "strategywiki-summit-station", "gamefaqs-shops-71891", "gamefaqs-walkthrough-9801", "gamefaqs-south-gate-station-79143", "neoseeker-item-locations-182566", "cour89-south-gate", "cour89-limited-shops", "cour89-silver-gloves", "gamefaqs-equipment-translation-8240", "ffwiki-translations", "ffdic-escutcheon", "ffdic-iron-helm", "rapla-ff9-armor", "drslice-summit-station-shop", "game8-south-gate-summit-shop", "ff9matome-limited-items"],
+    sourceIds: ["cavesofnarshe-ff9-disc-3-map", "cavesofnarshe-ff9-silver-gloves", "cavesofnarshe-ff9-iron-helm", "strategywiki-summit-station", "gamefaqs-shops-71891", "gamefaqs-walkthrough-9801", "gamefaqs-south-gate-station-79143", "neoseeker-item-locations-182566", "cour89-south-gate", "cour89-limited-shops", "cour89-silver-gloves", "gamefaqs-equipment-translation-8240", "ffwiki-translations", "ffdic-escutcheon", "ffdic-iron-helm", "rapla-ff9-armor", "drslice-summit-station-shop", "game8-south-gate-summit-shop", "ff9matome-limited-items", "ff9-kouryaku-limited-purchases"],
     chapterIds: ["disc-3.aerial-exploration"],
     profileIds: ["perfect", "custom"],
     verification: "partial",
