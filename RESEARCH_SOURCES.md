@@ -1,5 +1,9 @@
 # Research sources and method
 
+## Linen Cuirass Lindblum Disc II cross-language table check (2026-11-06)
+
+[TozAnarkand's Italian armor reference](https://www.tozanarkand.it/Final-Fantasy-IX/protezioni.html) lists Barda magica at 800 Gil (400-Gil sale value), with +10 physical defense, +1 Magic, Cover, and Steiner/Freya eligibility. These details match [RPGClassics' Linen Cuirass entry](https://shrines.rpgclassics.com/psx/ffix/armor.shtml), supporting the cross-language item mapping. Its location list dates Lindblum to CD 1 and gives no later Lindblum entry, alongside other sellers on later discs. I infer the cross-language item mapping from the matching price, stats, ability, and eligible users. This item-specific table adds scoped counterevidence to GameFAQs Shops' positive post-Cleyra Disc II Lindblum row; it does not prove the live menu lacks the item. Linked the source to the item, Disc I purchase, disputed Disc II candidate, stock objective, and walkthrough. Keep the Disc II candidate `window-unverified`; newer-release live stock remains unverified.
+
 ## Tiger Fangs TozAnarkand Disc III item crosswalk (2026-11-06)
 
 [TozAnarkand’s Italian weapon reference](https://www.tozanarkand.it/Final-Fantasy-IX/armi.html) lists “Tiger Claw” for 13,500 Gil with 62 attack and Revive/Counter at Daguerreo on CD 3. Those item details match Tiger Fangs and support a cross-language mapping to the Disc III purchase. The item row does not list a CD 4 Daguerreo source, adding table-scoped counterevidence to Caves of Narshe’s positive Disc IV listing; the row does not establish live stock or prove the Disc IV sale is absent. Linked the source to the item, Disc III route, Disc IV candidate and stock objective, and walkthrough references. Keep the Disc IV candidate `window-unverified`.
