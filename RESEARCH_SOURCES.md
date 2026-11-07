@@ -1,5 +1,9 @@
 # Research sources and method
 
+## Tiger Fangs TozAnarkand Disc III item crosswalk (2026-11-06)
+
+[TozAnarkand’s Italian weapon reference](https://www.tozanarkand.it/Final-Fantasy-IX/armi.html) lists “Tiger Claw” for 13,500 Gil with 62 attack and Revive/Counter at Daguerreo on CD 3. Those item details match Tiger Fangs and support a cross-language mapping to the Disc III purchase. The item row does not list a CD 4 Daguerreo source, adding table-scoped counterevidence to Caves of Narshe’s positive Disc IV listing; the row does not establish live stock or prove the Disc IV sale is absent. Linked the source to the item, Disc III route, Disc IV candidate and stock objective, and walkthrough references. Keep the Disc IV candidate `window-unverified`.
+
 ## Glass Armlet Syumimania seller-window cross-check (2026-11-06)
 
 [Syumimania’s PlayStation armor list](https://www.syumimania.com/ff9-ps/bougu-list/) gives Glass Armlet a 250-Gil price, dates Lindblum to Discs I–II and Burmecia to Discs I–IV, and has no Treno seller entry. This item-specific table adds counterevidence to the positive Disc III Lindblum listing; its Treno omission is scoped table evidence, not proof of absent stock. Linked it to the item, relevant early shop routes, both disputed Disc III paths and stock checks, and their walkthrough steps. Both Disc III candidates remain `window-unverified`; no live menu or modern-release behavior was verified.

@@ -1,3 +1,5 @@
+**Latest B02/B05 Tiger Fangs Disc IV source cross-check (2026-11-06):** Linked TozAnarkand’s Disc III Tiger Claw listing to Tiger Fangs; the Disc IV Daguerreo candidate remains unresolved against Caves of Narshe. No owner setup changed. FFIX remains uninstalled and will not be installed; CrossOver was not accessed; tests and the data audit were not run.
+
 **Latest B02/B05 Glass Armlet PlayStation seller-window cross-check (2026-11-06):** Linked Syumimania’s PlayStation armor list to the Glass Armlet item and disputed Disc III shop checks; both candidate windows remain unverified. No owner setup changed. FFIX remains uninstalled and will not be installed; CrossOver was not accessed; tests and the data audit were not run.
 
 **Latest B02/B05 Gold Choker Daguerreo source cross-check (2026-11-06):** Linked LMagnuz’s 2000 PlayStation FAQ as seller/formula evidence for Gold Choker at Daguerreo. Its table does not date that stock; the candidate remains `window-unverified`. No owner setup changed. FFIX and CrossOver were not accessed or installed; tests and the data audit were not run.
