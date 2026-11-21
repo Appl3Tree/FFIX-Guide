@@ -1,3 +1,8 @@
+## Ipsen Mogshop Remedy inventory cross-check (2026-11-20)
+
+- [Opa-Til's directly accessible Japanese Ipsen's Castle map and Mogshop table](https://ff9.opatil.com/map/m69.html) lists 21 equipment products and 11 supplies but does not list Remedy (万能薬). This is an undated published table; the page gives no disc or platform/build label.
+- The omission adds counterevidence to the positive general 300-Gil Remedy listings and the explicit Disc IV inventory conflict in icksmehl. It cannot establish Disc IV live stock or prove absence. Keep Kumool's Disc IV Remedy route `window-unverified`. FFIX remains uninstalled and no CrossOver/gameplay access was used.
+
 ## Black Cat Disc IV robe location-table comparison (2026-11-20)
 
 - [Final Fantasy Wiki's synthesis table](https://finalfantasy.fandom.com/wiki/Synthesis_(Final_Fantasy_IX)) lists Silk Robe at Black Mage Village on Discs II–III, plus Alexandria, Treno/Lindblum on Discs III–IV, and Daguerreo. Its table lists Magician Robe at Alexandria, Treno/Lindblum on Discs III–IV, and Daguerreo; Black Robe, Glutton's Robe, and White Robe are listed at Daguerreo. The table does not report these five as Disc IV Black Cat stock, which is scoped location evidence rather than a completeness guarantee.

@@ -814,6 +814,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://ff9.opatil.com/map/m39.html"
   },
   {
+    "id": "opatil-ipsens-castle-map",
+    "title": "Ipsen's Castle Map and Mogshop Inventory — FFIX Complete Walkthrough",
+    "url": "https://ff9.opatil.com/map/m69.html"
+  },
+  {
     "id": "opatil-lindblum-lower-shop",
     "title": "Lindblum Castle Lower-Level Map and Shop Tables",
     "url": "https://ff9.opatil.com/map/m17.html"

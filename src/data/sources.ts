@@ -1296,6 +1296,14 @@ export const sources = [
     notes: "The directly accessible Japanese map labels Wendy's eight-supply table and Goldpiler's 14-product weapon/armor table as Disc II–III shop information. Opa-Til lists Multina Racket for 750 Gil and Magician Cloak for 1,850, matching the shared tables but differing from Xiamut's 700-Gil and 2,000-Gil entries. Its Stardust Rod row lists 760 Gil, agreeing with RPGClassics, Xiamut, Cour89, and DrSlice but differing from GameFAQs Shops' 750 and Caves of Narshe's Disc II map at 1,100. This dates Opa-Til's published tables only; it does not establish Disc IV stock, a live menu, or platform/build behavior.",
   },
   {
+    id: "opatil-ipsens-castle-map",
+    title: "Ipsen's Castle Map and Mogshop Inventory — FFIX Complete Walkthrough",
+    publisher: "Opa-Til",
+    url: "https://ff9.opatil.com/map/m69.html",
+    accessed: "2026-11-20",
+    notes: "The directly accessible Japanese Ipsen's Castle map presents a Mogshop table listing 21 equipment products and 11 supplies, but no Remedy (万能薬). The page does not label the table with a disc or platform/build; this is undated table-scoped counterevidence to the positive Remedy listings, not proof of Disc IV or live-menu absence.",
+  },
+  {
     id: "opatil-lindblum-lower-shop",
     title: "Lindblum Castle Lower-Level Map and Shop Tables",
     publisher: "Opa-Til",

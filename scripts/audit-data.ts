@@ -14463,6 +14463,7 @@ const ipsensMognetReturnSection = walkthroughChapters
 const ipsensMognetReturnStep = ipsensMognetReturnSection?.steps.find((step) => step.id === "gaia-return-mognet-letter-24");
 const ffwikiMagicTagSource = sources.find((source) => source.id === "ffwiki-magic-tag");
 const ffuniverseIpsenSource = sources.find((source) => source.id === "ffuniverse-ff9-guide");
+const opatilIpsenSource = sources.find((source) => source.id === "opatil-ipsens-castle-map");
 const ipsensDisc3RemedyPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.ipsens-castle.kumool-mogshop.remedy");
 const ipsensDisc4RemedyPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.kumool-mogshop.remedy");
 const ipsensRemedyItem = gameItems.find((item) => item.id === "game-item.remedy");
@@ -14478,6 +14479,8 @@ if (
   || !sources.find((source) => source.id === "gamefaqs-moogle-faq-23306")?.notes.includes("lists Coronet for 4,400 Gil at Moorock's Bran Bal shop")
   || !sources.find((source) => source.id === "gamefaqs-moogle-faq-23306")?.notes.includes("general Kumool inventory also lists Remedy for 300 Gil, but does not date that stock to Disc IV")
   || !sources.find((source) => source.id === "ffwiki-shops")?.notes.includes("indexed general Ipsen Mogshop table also lists Remedy for 300 Gil without a disc label")
+  || !opatilIpsenSource?.notes.includes("Mogshop table listing 21 equipment products and 11 supplies, but no Remedy")
+  || !opatilIpsenSource.notes.includes("undated table-scoped counterevidence")
   || !ipsensKumoolObjective?.sourceIds.includes("gamefaqs-moogle-faq-23306")
   || !ipsensKumoolSection?.sourceIds.includes("gamefaqs-moogle-faq-23306")
   || !ipsensKumoolSection?.sourceIds.includes("ffwiki-shops")
@@ -14497,9 +14500,12 @@ if (
   || ipsensDisc4RemedyPath?.availability !== "window-unverified"
   || !ipsensDisc4RemedyPath?.sourceIds.includes("ffuniverse-ff9-guide")
   || !ipsensDisc4RemedyPath?.sourceIds.includes("cavesofnarshe-ff9-disc-4-map")
+  || !ipsensDisc4RemedyPath?.sourceIds.includes("opatil-ipsens-castle-map")
+  || !ipsensDisc4RemedyPath?.conditions.includes("Opa-Til's directly readable Japanese Ipsen map lists 21 equipment products and 11 supplies but omits Remedy")
   || !ipsensDisc4RemedyPath?.conditions.includes("Caves of Narshe's Disc IV area index labels Ipsen's Castle 'No Shops', conflicting with icksmehl's explicit Disc IV Ipsen Mogshop table")
   || !ipsensRemedyItem?.sourceIds.includes("ffuniverse-ff9-guide")
   || !ipsensRemedyItem?.sourceIds.includes("cavesofnarshe-ff9-disc-4-map")
+  || !ipsensRemedyItem?.sourceIds.includes("opatil-ipsens-castle-map")
   || !ipsensKumoolObjective?.sourceIds.includes("ffuniverse-ff9-guide")
   || !ipsensKumoolSection?.sourceIds.includes("ffuniverse-ff9-guide")
   || !ipsensKumoolShopStep?.detail.includes("FFUniverse describes its shop lists as complete")
@@ -14507,8 +14513,10 @@ if (
   || !ipsensMognetReturnObjective?.sourceIds.includes("cavesofnarshe-ff9-disc-4-map")
   || !ipsensMognetReturnSection?.sourceIds.includes("ffuniverse-ff9-guide")
   || !ipsensMognetReturnSection?.sourceIds.includes("cavesofnarshe-ff9-disc-4-map")
+  || !ipsensMognetReturnSection?.sourceIds.includes("opatil-ipsens-castle-map")
   || !ipsensMognetReturnStep?.detail.includes("does not establish Disc IV stock")
   || !ipsensMognetReturnStep?.detail.includes("Caves of Narshe's Disc IV map area index labels Ipsen's Castle 'No Shops', conflicting with icksmehl's explicit Disc IV Ipsen Mogshop table")
+  || !ipsensMognetReturnStep?.detail.includes("Opa-Til's directly readable Japanese Ipsen map lists a 21-equipment/11-supply Mogshop table without Remedy")
   || !icksmehlIpsenSource?.notes.includes("21 equipment products")
   || !icksmehlIpsenSource.notes.includes("Kains Armreif")
   || !icksmehlIpsenSource.notes.includes("Disc III Ipsen table omits the Kains Armreif/N-Kai row")
@@ -14521,7 +14529,7 @@ if (
   || !ffwikiMagicTagSource?.notes.includes("Japanese name as Ofuda")
   || !ffwikiMagicTagSource.notes.includes("Talisman")
 ) {
-  errors.push("Ipsen's Castle Mogshop must retain twelve English Disc III supply paths and twelve separate Disc IV paths, record FFUniverse's complete-list Disc III Remedy omission without erasing the sourced route, preserve the Disc IV Remedy candidate as window-unverified, record icksmehl's supply rows and Disc IV omission, classify the eleven Disc IV listed products as repeatable, preserve the Magic Tag/Talisman price conflict, and link late routes to Kumool's Mognet return.");
+  errors.push("Ipsen's Castle Mogshop must retain twelve English Disc III supply paths and twelve separate Disc IV paths, record Opa-Til's undated supply-table omission and FFUniverse's complete-list Disc III Remedy omission without erasing the sourced route, preserve the Disc IV Remedy candidate as window-unverified, record icksmehl's supply rows and Disc IV omission, classify the eleven Disc IV listed products as repeatable, preserve the Magic Tag/Talisman price conflict, and link late routes to Kumool's Mognet return.");
 }
 const tozanarkandIpsenExpectedPrices: Record<string, number> = {
   "game-item.mage-masher": 500,
