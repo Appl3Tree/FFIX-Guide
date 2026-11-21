@@ -7,11 +7,34 @@ import { chocographItemRewardPaths, equipmentAbilityClaims, gameItems, itemAcqui
 import { synthesisRecipes } from "../src/data/synthesis.ts";
 import { walkthroughChapters } from "../src/data/walkthrough.ts";
 
-test("Fossil Roo Remedy remains a disputed Treasure Hunter listing", () => {
+test("Fossil Roo Treasure Hunter table maps its full stock and preserves disputed rows", () => {
   const sourceId = "neoseeker-fossil-roo";
   const source = sources.find((entry) => entry.id === sourceId);
-  const path = itemAcquisitionPaths.find((entry) => entry.id === "item-path.disc-2.journey-to-outer-continent.fossil-roo-treasure-hunter-remedy-candidate");
-  const remedy = gameItems.find((entry) => entry.id === "game-item.remedy");
+  const expectedRows = [
+    ["item-path.disc-2.journey-to-outer-continent.zorn-thorn.partisan-fossil-roo-shop", "game-item.partisan", 1600],
+    ["item-path.disc-2.journey-to-outer-continent.zorn-thorn.stardust-rod-fossil-roo-shop", "game-item.stardust-rod", 750],
+    ["item-path.disc-2.journey-to-outer-continent.zorn-thorn.mythril-armor-fossil-roo-shop", "game-item.mythril-armor", 1830],
+    ["item-path.disc-2.journey-to-outer-continent.zorn-thorn.mythril-armlet-fossil-roo-shop", "game-item.mythril-armlet", 500],
+    ["item-path.disc-2.journey-to-outer-continent.fossil-roo-ice-brand-shop", "game-item.ice-brand", 3780],
+    ["item-path.disc-2.journey-to-outer-continent.fossil-roo-chain-plate-shop", "game-item.chain-plate", 810],
+    ["item-path.disc-2.journey-to-outer-continent.fossil-roo-mythril-vest-shop", "game-item.mythril-vest", 1180],
+    ["item-path.disc-2.journey-to-outer-continent.fossil-roo-bandana-shop", "game-item.bandana", 500],
+    ["item-path.disc-2.journey-to-outer-continent.adaman-vest-fossil-roo-shop", "game-item.adaman-vest", 1600],
+    ["item-path.disc-2.journey-to-outer-continent.fossil-roo-multina-racket-shop", "game-item.multina-racket", 750],
+    ["item-path.disc-2.journey-to-outer-continent.fossil-roo-thunder-gloves-shop", "game-item.thunder-gloves", 1200],
+    ["item-path.disc-2.journey-to-outer-continent.fossil-roo-mages-hat-shop", "game-item.mages-hat", 600],
+    ["item-path.disc-2.journey-to-outer-continent.fossil-roo-mythril-helm-shop", "game-item.mythril-helm", 1000],
+    ["item-path.disc-2.journey-to-outer-continent.fossil-roo-potion-shop", "game-item.potion", 50],
+    ["item-path.disc-2.journey-to-outer-continent.fossil-roo-phoenix-down-shop", "game-item.phoenix-down", 150],
+    ["item-path.disc-2.journey-to-outer-continent.fossil-roo-echo-screen-shop", "game-item.echo-screen", 50],
+    ["item-path.disc-2.journey-to-outer-continent.fossil-roo-soft-shop", "game-item.soft", 100],
+    ["item-path.disc-2.journey-to-outer-continent.fossil-roo-antidote-shop", "game-item.antidote", 50],
+    ["item-path.disc-2.journey-to-outer-continent.fossil-roo-eye-drops-shop", "game-item.eye-drops", 50],
+    ["item-path.disc-2.journey-to-outer-continent.fossil-roo-annoyntment-shop", "game-item.annoyntment", 150],
+    ["item-path.disc-2.journey-to-outer-continent.fossil-roo-tent-shop", "game-item.tent", 800],
+    ["item-path.disc-2.journey-to-outer-continent.fossil-roo-treasure-hunter-remedy-candidate", "game-item.remedy", 300],
+  ];
+  const paths = itemAcquisitionPaths.filter((entry) => entry.shopId === "fossil-roo.treasure-hunter-shop");
   const objective = objectives.find((entry) => entry.id === "disc-2.journey-to-outer-continent.treasure-sweep");
   const warning = missables.find((entry) => entry.id === "missable.disc-2.journey-to-outer-continent.treasure-sweep");
   const chapter = walkthroughChapters.find((entry) => entry.areaId === "disc-2.journey-to-outer-continent");
@@ -22,16 +45,30 @@ test("Fossil Roo Remedy remains a disputed Treasure Hunter listing", () => {
   assert.match(source?.notes ?? "", /separates Mogki's and Kuppo's Mogshops from Treasure Hunter's Inventory/);
   assert.match(source?.notes ?? "", /Mogshops list eight supplies and omit Remedy/);
   assert.match(source?.notes ?? "", /Treasure Hunter table lists Remedy for 300 Gil/);
+  assert.match(source?.notes ?? "", /13 equipment products and nine supplies/);
+  assert.match(source?.notes ?? "", /Neoseeker lists 760 Gil and GameFAQs lists 750/);
   assert.match(source?.notes ?? "", /Direct retrieval returned 403/);
-  assert.equal(path?.shopId, "fossil-roo.treasure-hunter-shop");
-  assert.equal(path?.cost?.amount, 300);
-  assert.equal(path?.availability, "window-unverified");
-  assert.ok(path?.sourceIds.includes(sourceId));
-  assert.ok(remedy?.sourceIds.includes(sourceId));
+  assert.equal(paths.length, expectedRows.length);
+  for (const [pathId, itemId, price] of expectedRows) {
+    const path = paths.find((entry) => entry.id === pathId);
+    const item = gameItems.find((entry) => entry.id === itemId);
+    assert.equal(path?.itemId, itemId, `${pathId} item`);
+    assert.equal(path?.cost?.amount, price, `${pathId} price`);
+    assert.ok(path?.walkthroughObjectiveIds?.includes("disc-2.journey-to-outer-continent.treasure-sweep"), `${pathId} checkpoint`);
+    assert.ok(path?.sourceIds.includes(sourceId), `${pathId} source`);
+    assert.ok(item?.sourceIds.includes(sourceId), `${itemId} source`);
+  }
+  const remedy = paths.find((entry) => entry.id.endsWith("fossil-roo-treasure-hunter-remedy-candidate"));
+  const stardust = paths.find((entry) => entry.id.endsWith("stardust-rod-fossil-roo-shop"));
+  assert.equal(remedy?.availability, "window-unverified");
+  assert.equal(paths.filter((entry) => entry.availability === "limited-window").length, 21);
+  assert.match(remedy?.conditions ?? "", /GameFAQs Shops.*omits Remedy/);
+  assert.match(stardust?.conditions ?? "", /Neoseeker's indexed Treasure Hunter table lists Stardust Rod for 760 Gil, while GameFAQs Shops lists this Fossil Roo path at 750 Gil/);
   assert.ok(objective?.sourceIds.includes(sourceId));
   assert.ok(warning?.sourceIds.includes(sourceId));
   assert.ok(section?.sourceIds.includes(sourceId));
-  assert.match(step?.text ?? "", /Neoseeker's indexed Fossil Roo table/);
+  assert.match(step?.text ?? "", /13 equipment items and nine supplies/);
+  assert.match(step?.detail ?? "", /Direct retrieval returned 403/);
   assert.match(step?.detail ?? "", /indexed table evidence only/);
 });
 
@@ -1671,7 +1708,7 @@ test("Soft acquisition paths include repeatable shops and late-game recovery rou
     ["item-path.disc-3.on-the-high-seas.soft-alexandria-shop", "alexandria.item-shop.disc-3-4", "shop"],
   ];
 
-  assert.equal(softPaths.length, 37);
+  assert.equal(softPaths.length, 38);
   assert.ok(gameItems.find((item) => item.id === "game-item.soft")?.sourceIds.includes("gamefaqs-shops-71891"));
   assert.ok(gameItems.find((item) => item.id === "game-item.soft")?.sourceIds.includes("game8-lindblum-post-attack"));
   for (const [pathId, shopId, method] of shops) {

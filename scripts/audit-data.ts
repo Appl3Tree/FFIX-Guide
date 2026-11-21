@@ -3359,6 +3359,18 @@ const expectedFossilRooShopPathIds = [
   "item-path.disc-2.journey-to-outer-continent.fossil-roo-mythril-vest-shop",
   "item-path.disc-2.journey-to-outer-continent.fossil-roo-bandana-shop",
   "item-path.disc-2.journey-to-outer-continent.adaman-vest-fossil-roo-shop",
+  "item-path.disc-2.journey-to-outer-continent.fossil-roo-multina-racket-shop",
+  "item-path.disc-2.journey-to-outer-continent.fossil-roo-thunder-gloves-shop",
+  "item-path.disc-2.journey-to-outer-continent.fossil-roo-mages-hat-shop",
+  "item-path.disc-2.journey-to-outer-continent.fossil-roo-mythril-helm-shop",
+  "item-path.disc-2.journey-to-outer-continent.fossil-roo-potion-shop",
+  "item-path.disc-2.journey-to-outer-continent.fossil-roo-phoenix-down-shop",
+  "item-path.disc-2.journey-to-outer-continent.fossil-roo-echo-screen-shop",
+  "item-path.disc-2.journey-to-outer-continent.fossil-roo-soft-shop",
+  "item-path.disc-2.journey-to-outer-continent.fossil-roo-antidote-shop",
+  "item-path.disc-2.journey-to-outer-continent.fossil-roo-eye-drops-shop",
+  "item-path.disc-2.journey-to-outer-continent.fossil-roo-annoyntment-shop",
+  "item-path.disc-2.journey-to-outer-continent.fossil-roo-tent-shop",
 ];
 for (const pathId of expectedFossilRooShopPathIds) {
   const path = itemAcquisitionPaths.find((entry) => entry.id === pathId);
@@ -3371,6 +3383,7 @@ for (const pathId of expectedFossilRooShopPathIds) {
     !path.sourceIds.includes("gamefaqs-fossil-roo-reentry-qa") ||
     !path.sourceIds.includes("jegged-missables") ||
     !path.sourceIds.includes("ffwiki-unrevisitable-locations") ||
+    !path.sourceIds.includes("neoseeker-fossil-roo") ||
     !path.conditions.includes("limited to the Disc II visit") ||
     !path.conditions.includes("Newer-release behavior remains unverified")
   ) {
@@ -20271,12 +20284,14 @@ if (
   !fossilRooNearReaches.sourceIds.includes("neoseeker-fossil-roo") ||
   !fossilRooMogkiStep?.text.includes("not a Mogki sale") ||
   !fossilRooMogkiStep.detail?.includes("Treasure Hunter's Inventory") ||
-  !fossilRooMogkiStep.detail?.includes("Neoseeker's search-indexed Fossil Roo tables independently place Remedy") ||
+  !fossilRooMogkiStep.detail?.includes("Neoseeker's indexed Treasure Hunter's Inventory adds Remedy") ||
   !fossilRooBradyGames?.notes.includes("not a Mogshop sale") ||
   !fossilRooGameFaqsShops?.notes.includes("neither list includes Remedy") ||
   !fossilRooGameFaqsMoogle?.notes.includes("omitting Remedy") ||
   !fossilRooRpgClassicsShops?.notes.includes("the Treasure Hunter table lists it for 300 Gil") ||
   !fossilRooNeoseeker?.notes.includes("Mogshops list eight supplies and omit Remedy") ||
+  !fossilRooNeoseeker.notes.includes("13 equipment products and nine supplies") ||
+  !fossilRooNeoseeker.notes.includes("Neoseeker lists 760 Gil and GameFAQs lists 750") ||
   !fossilRooNeoseeker.notes.includes("independently supports the Remedy seller attribution") ||
   !fossilRooNeoseeker.notes.includes("Direct retrieval returned 403")
 ) {

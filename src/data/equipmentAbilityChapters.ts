@@ -580,6 +580,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-1.journey-to-burmecia",
     "disc-2.cleyra",
     "disc-2.return-to-lindblum",
+    "disc-2.journey-to-outer-continent",
     "disc-2.outer-continent",
     "disc-2.madain-sari",
     "disc-3.on-the-high-seas",
@@ -1093,7 +1094,8 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
   ],
   "game-item.mages-hat": [
     "disc-2.cleyra",
-    "disc-2.return-to-lindblum"
+    "disc-2.return-to-lindblum",
+    "disc-2.journey-to-outer-continent"
   ],
   "game-item.ice-staff": [
     "disc-1.journey-to-burmecia",
@@ -1370,11 +1372,13 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
   "game-item.thunder-gloves": [
     "disc-2.cleyra",
     "disc-2.return-to-lindblum",
+    "disc-2.journey-to-outer-continent",
     "disc-3.the-home-front"
   ],
   "game-item.mythril-helm": [
     "disc-2.cleyra",
     "disc-2.return-to-lindblum",
+    "disc-2.journey-to-outer-continent",
     "disc-3.the-home-front"
   ],
   "game-item.barbut": [

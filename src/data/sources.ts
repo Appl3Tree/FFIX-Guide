@@ -613,7 +613,7 @@ export const sources = [
     publisher: "Neoseeker",
     url: "https://finalfantasy.neoseeker.com/wiki/Fossil_Roo",
     accessed: "2026-11-21",
-    notes: "The search-indexed Fossil Roo page separates Mogki's and Kuppo's Mogshops from Treasure Hunter's Inventory. The Mogshops list eight supplies and omit Remedy; the separately labeled Treasure Hunter table lists Remedy for 300 Gil. Direct retrieval returned 403. This independently supports the Remedy seller attribution, not a Mogshop sale, but does not establish active stock or platform/build behavior; GameFAQs' separate Fossil Roo tables still omit Remedy.",
+    notes: "The search-indexed Fossil Roo page separates Mogki's and Kuppo's Mogshops from Treasure Hunter's Inventory. The Mogshops list eight supplies and omit Remedy; the separately labeled Treasure Hunter table lists Remedy for 300 Gil. That table has 13 equipment products and nine supplies; its 21 non-Remedy price rows cross-check GameFAQs Shops except Stardust Rod: Neoseeker lists 760 Gil and GameFAQs lists 750. Direct retrieval returned 403, so treat this as indexed table evidence only. This independently supports the Remedy seller attribution, but does not establish active stock or platform/build behavior; GameFAQs' separate Fossil Roo tables still omit Remedy.",
   },
   {
     id: "gamefaqs-journey-to-outer-continent-71891",
