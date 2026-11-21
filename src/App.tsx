@@ -67,6 +67,7 @@ import {
   parseProgressBackup,
   readLibrary,
   STORAGE_KEY,
+  newId,
   deleteProfile,
   objectiveAppliesToProfile,
   renameProfile,
@@ -241,9 +242,8 @@ function readView(): View {
 
 function makeProfile(name: string, now = Date.now()): PlaythroughProfile {
   const normalizedName = name.trim();
-  const id = `profile.${normalizedName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.${now.toString(36)}`;
   return {
-    id,
+    id: newId("profile"),
     name: normalizedName || "New playthrough",
     goal: "comprehensive",
     customCategories: [...objectiveCategories],
@@ -439,8 +439,12 @@ function App() {
   };
 
   const addProfile = () => {
-    const nextProfile = makeProfile(profileName);
-    if (!nextProfile.name.trim()) return;
+    const normalizedName = profileName.trim();
+    if (!normalizedName) {
+      setProfileMessage("Enter a profile name of 1–40 characters.");
+      return;
+    }
+    const nextProfile = makeProfile(normalizedName);
     setLibrary((current) => ({
       ...current,
       profiles: [...current.profiles, nextProfile],
