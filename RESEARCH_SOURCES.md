@@ -1,7 +1,8 @@
-## Ipsen Mogshop Remedy inventory cross-check (2026-11-20)
+## Ipsen Mogshop Remedy and Coronet inventory cross-check (2026-11-20)
 
 - [Opa-Til's directly accessible Japanese Ipsen's Castle map and Mogshop table](https://ff9.opatil.com/map/m69.html) lists 21 equipment products and 11 supplies but does not list Remedy (万能薬). This is an undated published table; the page gives no disc or platform/build label.
 - The omission adds counterevidence to the positive general 300-Gil Remedy listings and the explicit Disc IV inventory conflict in icksmehl. It cannot establish Disc IV live stock or prove absence. Keep Kumool's Disc IV Remedy route `window-unverified`. FFIX remains uninstalled and no CrossOver/gameplay access was used.
+- The same table's 21 equipment rows omit Coronet, despite the positive 4,400-Gil Ipsen seller listings in GameFAQs Shops and Final Fantasy Online. Its no-disc/no-platform/build label means this is undated table-scoped counterevidence, not proof of Disc III or IV live stock. The Coronet path remains `window-unverified`; FFIX remains uninstalled and no CrossOver/gameplay access was used.
 
 ## Black Cat Disc IV robe location-table comparison (2026-11-20)
 

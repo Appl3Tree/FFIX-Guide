@@ -1301,7 +1301,7 @@ export const sources = [
     publisher: "Opa-Til",
     url: "https://ff9.opatil.com/map/m69.html",
     accessed: "2026-11-20",
-    notes: "The directly accessible Japanese Ipsen's Castle map presents a Mogshop table listing 21 equipment products and 11 supplies, but no Remedy (万能薬). The page does not label the table with a disc or platform/build; this is undated table-scoped counterevidence to the positive Remedy listings, not proof of Disc IV or live-menu absence.",
+    notes: "The directly accessible Japanese Ipsen's Castle map presents a Mogshop table listing 21 equipment products and 11 supplies, but no Remedy (万能薬) or Coronet. The 21 equipment rows omit the Coronet entry found in several other Ipsen tables. The page does not label the table with a disc or platform/build; these are undated table-scoped counterevidence to positive Remedy and Coronet listings, not proof of Disc III/IV or live-menu absence.",
   },
   {
     id: "opatil-lindblum-lower-shop",

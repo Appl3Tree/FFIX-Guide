@@ -14589,7 +14589,10 @@ if (
   || !tozanarkandArmorSource?.notes.includes("Bomber/Power Vest (7,200)")
   || !ipsensCoronetPath || ipsensCoronetPath.availability !== "window-unverified"
   || !ipsensCoronetPath.sourceIds.includes("tozanarkand-ipsen-shops")
+  || !ipsensCoronetPath.sourceIds.includes("opatil-ipsens-castle-map")
   || !ipsensCoronetPath.notes?.includes("without the Coronet-equivalent candidate")
+  || !ipsensCoronetPath.conditions?.includes("Opa-Til's directly readable Japanese Ipsen map also lists 21 equipment rows without Coronet")
+  || !ipsensCoronetPath.notes?.includes("Opa-Til's general Ipsen table also has 21 equipment rows without a Coronet entry")
   || !ipsensKumoolObjective?.sourceIds.includes("tozanarkand-ipsen-shops")
   || !ipsensKumoolSection?.sourceIds.includes("tozanarkand-ipsen-shops")
   || !ipsensKumoolShopStep?.detail.includes("21 priced equipment rows that crosswalk to the catalog's 21 non-Coronet items")
@@ -14602,30 +14605,34 @@ if (
   ipsensCoronetCheckObjective.verification !== "partial" ||
   !ipsensCoronetCheckObjective.chapterIds?.includes("disc-3.ipsens-castle") ||
   !["comprehensive", "custom", "perfect"].every((profileId) => ipsensCoronetCheckObjective.profileIds?.includes(profileId)) ||
+  !opatilIpsenSource?.notes.includes("no Remedy (万能薬) or Coronet") ||
   !sources.find((source) => source.id === "cavesofnarshe-ff9-disc-3-map")?.notes.includes("search-indexed Disc III Ipsen shop list includes Needle Fork but omits Coronet") ||
   !sources.find((source) => source.id === "cavesofnarshe-ff9-disc-4-map")?.notes.includes("Disc IV area index labels Ipsen's Castle 'No Shops', which conflicts with icksmehl's explicit Disc IV Ipsen Mogshop table") ||
-  !["gamefaqs-shops-71891", "gamefaqs-ipsens-castle-71891", "ffonline-ipsens-castle", "drslice-ff9-shops", "gamefaqs-equipment-33383", "rpgclassics-shops", "icksmehl-shops-disc-3", "icksmehl-shops-disc-4", "gamefaqs-moogle-faq-23306", "cavesofnarshe-ff9-disc-3-map", "cavesofnarshe-ff9-disc-4-map"].every((sourceId) => ipsensCoronetCheckObjective.sourceIds.includes(sourceId)) ||
+  !["gamefaqs-shops-71891", "gamefaqs-ipsens-castle-71891", "ffonline-ipsens-castle", "drslice-ff9-shops", "gamefaqs-equipment-33383", "rpgclassics-shops", "icksmehl-shops-disc-3", "icksmehl-shops-disc-4", "gamefaqs-moogle-faq-23306", "cavesofnarshe-ff9-disc-3-map", "cavesofnarshe-ff9-disc-4-map", "opatil-ipsens-castle-map"].every((sourceId) => ipsensCoronetCheckObjective.sourceIds.includes(sourceId)) ||
   ipsensCoronetPath?.availability !== "window-unverified" ||
   ipsensCoronetPath?.method !== "mogshop" ||
   ipsensCoronetPath?.cost?.amount !== 4400 ||
   !ipsensCoronetPath?.walkthroughObjectiveIds?.includes("disc-3.ipsens-castle.coronet-mogshop-check") ||
   !gameItems.find((item) => item.id === "game-item.coronet")?.sourceIds.includes("cavesofnarshe-ff9-disc-3-map") ||
   !gameItems.find((item) => item.id === "game-item.coronet")?.sourceIds.includes("cavesofnarshe-ff9-disc-4-map") ||
-  !["cavesofnarshe-ff9-disc-3-map", "cavesofnarshe-ff9-disc-4-map"].every((sourceId) => ipsensCoronetPath.sourceIds.includes(sourceId)) ||
+  !gameItems.find((item) => item.id === "game-item.coronet")?.sourceIds.includes("opatil-ipsens-castle-map") ||
+  !["cavesofnarshe-ff9-disc-3-map", "cavesofnarshe-ff9-disc-4-map", "opatil-ipsens-castle-map"].every((sourceId) => ipsensCoronetPath.sourceIds.includes(sourceId)) ||
   !ipsensKumoolSection?.sourceIds.includes("ffonline-ipsens-castle") ||
   !ipsensKumoolSection?.sourceIds.includes("drslice-ff9-shops") ||
   !ipsensKumoolSection?.sourceIds.includes("icksmehl-shops-disc-3") ||
   !ipsensKumoolSection?.sourceIds.includes("icksmehl-shops-disc-4") ||
   !ipsensKumoolSection.sourceIds.includes("cavesofnarshe-ff9-disc-3-map") ||
   !ipsensKumoolSection.sourceIds.includes("cavesofnarshe-ff9-disc-4-map") ||
+  !ipsensKumoolSection.sourceIds.includes("opatil-ipsens-castle-map") ||
   !ipsensKumoolShopStep?.objectiveIds?.includes("disc-3.ipsens-castle.coronet-mogshop-check") ||
   !ipsensKumoolShopStep?.text.includes("use the Coronet check to record whether the 4,400-Gil item is actually listed") ||
   !ipsensKumoolShopStep?.detail.includes("GameFAQs Shops lists Coronet for 4,400 Gil, but GameFAQs Items and RPGClassics do not") ||
   !ipsensKumoolShopStep.detail.includes("Caves of Narshe's search-indexed Disc III Ipsen table lists Needle Fork but omits Coronet") ||
+  !ipsensKumoolShopStep.detail.includes("Opa-Til's directly readable Japanese Ipsen Mogshop table also lists 21 equipment rows without Coronet") ||
   !ipsensKumoolShopStep.detail.includes("Disc IV map area index labels Ipsen's Castle 'No Shops', conflicting with icksmehl's explicit Disc IV Ipsen Mogshop table") ||
   !ipsensKumoolShopStep.detail.includes("Moorock's Bran Bal shop for 4,400 Gil")
 ) {
-  errors.push("Ipsen's disputed 4,400-Gil Coronet candidate must remain window-unverified, link its source set to a dedicated route check, and preserve the separate Bran Bal recovery route.");
+  errors.push("Ipsen's disputed 4,400-Gil Coronet candidate must remain window-unverified, link Opa-Til's undated equipment-table omission across the source, item, route, walkthrough, and objective, and preserve the separate Bran Bal recovery route.");
 }
 const earlierMognetLetterWarnings = [
   "missable.disc-1.village-of-dali.kumop-letter",
