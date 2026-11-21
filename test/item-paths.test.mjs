@@ -291,12 +291,15 @@ test("TozAnarkand crosswalk covers Morrison's equipment stock across published D
 test("first-visit Dragon's Gate supplies map to separate source-scoped routes", () => {
   const source = sources.find((entry) => entry.id === "questcompendium-lindblum");
   const bradyGamesSource = sources.find((entry) => entry.id === "bradygames-ffix-official-guide");
+  const neoseekerItemSource = sources.find((entry) => entry.id === "neoseeker-item-locations-182566");
   const game8PriceSource = sources.find((entry) => entry.id === "game8-hi-potion");
   const jinsokuPriceSource = sources.find((entry) => entry.id === "jinsoku-consumables");
   const hiPotionItem = gameItems.find((entry) => entry.id === "game-item.hi-potion");
   const objective = objectives.find((entry) => entry.id === "disc-1.lindblum.dragon-gate-shop-stock");
   const step = walkthroughChapters.find((chapter) => chapter.areaId === "disc-1.lindblum")
     ?.sections.flatMap((section) => section.steps).find((entry) => entry.id === "lindblum-base-level-pickups");
+  const shopSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-1.lindblum")
+    ?.sections.find((section) => section.id === "lindblum-after-festival-shops");
   const products = [
     ["potion", 50],
     ["phoenix-down", 150],
@@ -327,12 +330,15 @@ test("first-visit Dragon's Gate supplies map to separate source-scoped routes", 
   assert.match(game8PriceSource?.notes ?? "", /200-Gil price/);
   assert.equal(jinsokuPriceSource?.url, "https://jinsoku.net/ff9/item/items.html");
   assert.match(jinsokuPriceSource?.notes ?? "", /prices Hi-Potion at 200 Gil/);
+  assert.match(neoseekerItemSource?.notes ?? "", /search-indexed Hi-Potion entry gives a general 200-Gil price and lists shops including Lindblum \(Disc 3\), Treno \(Disc 3\), Black Mage Village, and Alexandria, but does not name Dragon's Gate/);
+  assert.match(neoseekerItemSource?.notes ?? "", /the excerpt does not say whether that seller list is exhaustive/);
   assert.equal(objective?.category, "collection");
   assert.ok(objective?.sourceIds.includes("gamefaqs-shops-71891"));
   assert.ok(objective?.sourceIds.includes("questcompendium-lindblum"));
   assert.ok(objective?.sourceIds.includes("strategywiki-lindblum"));
   assert.ok(objective?.sourceIds.includes("ffuniverse-ff9-guide"));
   assert.ok(objective?.sourceIds.includes("bradygames-ffix-official-guide"));
+  assert.ok(objective?.sourceIds.includes("neoseeker-item-locations-182566"));
   assert.equal(paths.length, 7);
   for (const [index, [slug, price]] of products.entries()) {
     const path = paths[index];
@@ -354,6 +360,7 @@ test("first-visit Dragon's Gate supplies map to separate source-scoped routes", 
   assert.match(hiPotion?.conditions ?? "", /general item price, but neither establishes the Dragon's Gate purchase or its Disc I price/);
   assert.match(hiPotion?.conditions ?? "", /StrategyWiki's indexed After the Hunt table, and FFUniverse's Disc II Dragon's Gate table also omit Hi-Potion/);
   assert.match(hiPotion?.conditions ?? "", /Neoseeker's search-indexed Lindblum Dragon's Gate Merchant table omits Hi-Potion without a disc label; direct retrieval returned 403/);
+  assert.match(hiPotion?.conditions ?? "", /Its indexed Hi-Potion item entry lists Lindblum \(Disc 3\), Treno \(Disc 3\), Black Mage Village, and Alexandria as sellers but does not name Dragon's Gate/);
   assert.ok(hiPotion?.sourceIds.includes("questcompendium-lindblum"));
   assert.ok(hiPotion?.sourceIds.includes("gamefaqs-shops-71891"));
   assert.ok(hiPotion?.sourceIds.includes("strategywiki-lindblum"));
@@ -362,16 +369,20 @@ test("first-visit Dragon's Gate supplies map to separate source-scoped routes", 
   assert.ok(hiPotion?.sourceIds.includes("game8-hi-potion"));
   assert.ok(hiPotion?.sourceIds.includes("jinsoku-consumables"));
   assert.ok(hiPotion?.sourceIds.includes("bradygames-ffix-official-guide"));
+  assert.ok(hiPotion?.sourceIds.includes("neoseeker-item-locations-182566"));
   assert.ok(hiPotionItem?.sourceIds.includes("game8-hi-potion"));
   assert.ok(hiPotionItem?.sourceIds.includes("jinsoku-consumables"));
   assert.ok(hiPotionItem?.sourceIds.includes("strategywiki-lindblum"));
   assert.ok(hiPotionItem?.sourceIds.includes("ffuniverse-ff9-guide"));
   assert.ok(hiPotionItem?.sourceIds.includes("bradygames-ffix-official-guide"));
+  assert.ok(hiPotionItem?.sourceIds.includes("neoseeker-item-locations-182566"));
+  assert.ok(shopSection?.sourceIds.includes("neoseeker-item-locations-182566"));
   assert.ok(step?.objectiveIds?.includes("disc-1.lindblum.dragon-gate-shop-stock"));
   assert.ok(step?.detail?.includes("StrategyWiki's indexed After the Hunt table, and FFUniverse's Disc II Dragon's Gate merchant table omit it"));
   assert.ok(step?.detail?.includes("These are table-scoped counterevidence, not proof that Hi-Potion is absent from every Dragon's Gate stock period"));
   assert.ok(step?.detail?.includes("BradyGames' official 2001 guide places an Alice's Item Shop table immediately after its Disc One Dragon's Gate route and nearby-merchant cue"));
   assert.ok(step?.detail?.includes("The shop heading does not explicitly name Dragon's Gate"));
+  assert.ok(step?.detail?.includes("Its indexed Hi-Potion item entry lists Lindblum (Disc 3), Treno (Disc 3), Black Mage Village, and Alexandria as sellers but does not name Dragon's Gate"));
   assert.ok(step?.detail?.includes("general 200-Gil Hi-Potion price, but do not confirm this Dragon's Gate seller"));
   assert.ok(step?.detail?.includes("inspect the displayed menu"));
 });

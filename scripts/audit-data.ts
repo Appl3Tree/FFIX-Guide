@@ -15779,6 +15779,7 @@ const game8HiPotionSource = sources.find((source) => source.id === "game8-hi-pot
 const jinsokuConsumablesSource = sources.find((source) => source.id === "jinsoku-consumables");
 const bradyGamesOfficialGuideSource = sources.find((source) => source.id === "bradygames-ffix-official-guide");
 const ffUniverseGuideSource = sources.find((source) => source.id === "ffuniverse-ff9-guide");
+const neoseekerHiPotionItemSource = sources.find((source) => source.id === "neoseeker-item-locations-182566");
 const icksmehlDisc1ShopSource = sources.find((source) => source.id === "icksmehl-shops-disc-1");
 const dragonGateDisc1StockSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-1.lindblum")
   ?.sections.find((section) => section.id === "lindblum-after-festival-shops");
@@ -15793,6 +15794,7 @@ if (
   !dragonGateDisc1StockObjective.sourceIds.includes("gamefaqs-items-71891") ||
   !dragonGateDisc1StockObjective.sourceIds.includes("ffwiki-hi-potion") ||
   !dragonGateDisc1StockObjective.sourceIds.includes("ffdic-hi-potion") ||
+  !dragonGateDisc1StockObjective.sourceIds.includes("neoseeker-item-locations-182566") ||
   !dragonGateDisc1StockObjective.sourceIds.includes("rpgclassics-shops") ||
   !dragonGateDisc1StockObjective.sourceIds.includes("bradygames-ffix-official-guide") ||
   !["gamefaqs-lindblum-71891", "gamefaqs-shops-71891", "icksmehl-shops-disc-1", "gamefaqs-optional-route-47344", "gamerguides-gizamaluke", "elitegrindlab-gizamaluke", "questcompendium-lindblum"].every((sourceId) => dragonGateDisc1StockObjective.sourceIds.includes(sourceId)) ||
@@ -15830,6 +15832,7 @@ if (
   !dragonGateHiPotionCandidate.conditions.includes("its OCR is not used for price") ||
   !dragonGateHiPotionCandidate.conditions.includes("neither establishes the Dragon's Gate purchase or its Disc I price") ||
   !dragonGateHiPotionCandidate.conditions.includes("Neoseeker's search-indexed Lindblum Dragon's Gate Merchant table omits Hi-Potion without a disc label; direct retrieval returned 403") ||
+  !dragonGateHiPotionCandidate.conditions.includes("Its indexed Hi-Potion item entry lists Lindblum (Disc 3), Treno (Disc 3), Black Mage Village, and Alexandria as sellers but does not name Dragon's Gate") ||
   !dragonGateHiPotionCandidate.conditions.includes("StrategyWiki's indexed After the Hunt table, and FFUniverse's Disc II Dragon's Gate table also omit Hi-Potion") ||
   !dragonGateHiPotionCandidate.conditions.includes("RPGClassics' named Disc II Dragon's Gate table lists Remedy for 300 Gil but has no Hi-Potion row") ||
   !dragonGateHiPotionCandidate.sourceIds.includes("questcompendium-lindblum") ||
@@ -15841,6 +15844,7 @@ if (
   !dragonGateHiPotionCandidate.sourceIds.includes("ffuniverse-ff9-guide") ||
   !dragonGateHiPotionCandidate.sourceIds.includes("rpgclassics-shops") ||
   !dragonGateHiPotionCandidate.sourceIds.includes("neoseeker-lindblum-shops") ||
+  !dragonGateHiPotionCandidate.sourceIds.includes("neoseeker-item-locations-182566") ||
   !dragonGateHiPotionCandidate.sourceIds.includes("game8-hi-potion") ||
   !dragonGateHiPotionCandidate.sourceIds.includes("jinsoku-consumables") ||
   !dragonGateHiPotionCandidate.sourceIds.includes("bradygames-ffix-official-guide") ||
@@ -15851,6 +15855,7 @@ if (
   !gameItems.find((item) => item.id === "game-item.hi-potion")?.sourceIds.includes("ffuniverse-ff9-guide") ||
   !gameItems.find((item) => item.id === "game-item.hi-potion")?.sourceIds.includes("ffwiki-hi-potion") ||
   !gameItems.find((item) => item.id === "game-item.hi-potion")?.sourceIds.includes("ffdic-hi-potion") ||
+  !gameItems.find((item) => item.id === "game-item.hi-potion")?.sourceIds.includes("neoseeker-item-locations-182566") ||
   !gameItems.find((item) => item.id === "game-item.hi-potion")?.sourceIds.includes("bradygames-ffix-official-guide") ||
   !game8HiPotionSource?.notes.includes("200-Gil price") ||
   !game8HiPotionSource.notes.includes("does not identify the first-visit Dragon's Gate Merchant") ||
@@ -15860,6 +15865,8 @@ if (
   !bradyGamesOfficialGuideSource.notes.includes("lists Potion, Phoenix Down, Echo Screen, Soft, Antidote, Eye Drops, and Tent, but not Hi-Potion") ||
   !bradyGamesOfficialGuideSource.notes.includes("shop heading does not itself name Dragon's Gate") ||
   !bradyGamesOfficialGuideSource.notes.includes("OCR does not reliably establish every printed price") ||
+  !neoseekerHiPotionItemSource?.notes.includes("Its search-indexed Hi-Potion entry gives a general 200-Gil price and lists shops including Lindblum (Disc 3), Treno (Disc 3), Black Mage Village, and Alexandria, but does not name Dragon's Gate") ||
+  !neoseekerHiPotionItemSource.notes.includes("the excerpt does not say whether that seller list is exhaustive") ||
   !icksmehlDisc1ShopSource?.notes.includes("explicitly Disc I shop table") ||
   !icksmehlDisc1ShopSource.notes.includes("Goldnadel") ||
   !icksmehlDisc1ShopSource.notes.includes("omits Hi-Potion") ||
@@ -15876,6 +15883,7 @@ if (
   !sources.find((source) => source.id === "neoseeker-lindblum-shops")?.notes.includes("Dragon's Gate Merchant table omits Hi-Potion") ||
   !dragonGateDisc1StockSection?.sourceIds.includes("neoseeker-lindblum-shops") ||
   !dragonGateDisc1StockSection.sourceIds.includes("bradygames-ffix-official-guide") ||
+  !dragonGateDisc1StockSection.sourceIds.includes("neoseeker-item-locations-182566") ||
   !dragonGateDisc1StockSection.sourceIds.includes("ffwiki-hi-potion") ||
   !dragonGateDisc1StockSection.sourceIds.includes("rpgclassics-shops") ||
   !strategyWikiLindblumSource?.notes.includes("omits both Hi-Potion and Remedy") ||
@@ -15893,6 +15901,7 @@ if (
   !dragonGateDisc1StockStep.detail.includes("item-specific timing counterevidence to Quest Compendium's undated Dragon's Gate lead") ||
   !dragonGateDisc1StockStep.detail.includes("FFDic's Japanese Hi-Potion entry states that ordinary 200-Gil purchases begin from Disc II onward") ||
   !dragonGateDisc1StockStep.detail.includes("BradyGames' official 2001 guide places an Alice's Item Shop table immediately after its Disc One Dragon's Gate route and nearby-merchant cue") ||
+  !dragonGateDisc1StockStep.detail.includes("Its indexed Hi-Potion item entry lists Lindblum (Disc 3), Treno (Disc 3), Black Mage Village, and Alexandria as sellers but does not name Dragon's Gate") ||
   !dragonGateDisc1StockStep.detail.includes("The shop heading does not explicitly name Dragon's Gate") ||
   !dragonGateDisc1StockStep.detail.includes("candidate price- and window-unverified rather than counting it as a confirmed Disc I route") ||
   !dragonGateDisc1StockStep.detail?.includes("GameFAQs' initial Lindblum shop section says its listed inventories remain available until Cleyra is completed") ||
