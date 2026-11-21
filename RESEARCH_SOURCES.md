@@ -1,5 +1,10 @@
 # Research sources and method
 
+## Silver Gloves and Iron Helm South Gate listing cross-check (2026-11-20)
+
+- Final Fantasy Wiki's search-indexed [Silver Gloves item page](https://finalfantasy.fandom.com/wiki/Silver_Gloves_%28Final_Fantasy_IX%29) lists purchases at Lindblum (Disc I) and Summit Station, plus a separate Lindblum synthesis-shop pickup on Discs I, III, and IV. Its [Iron Helm item page](https://finalfantasy.fandom.com/wiki/Iron_Helm_%28Final_Fantasy_IX%29) lists the Plant Brain steal, Dali Underground pickup, and purchases at Lindblum (Disc I) and Summit Station. Neither item page lists a Disc III South Gate purchase. Direct retrieval of both item pages returned a cache miss.
+- These are item-specific but secondary, non-exhaustive source summaries; their omissions add counterevidence to Caves of Narshe's generic Disc III South Gate equipment row without proving that another accessible counter is absent. GameFAQs independently calls Summit Station the last purchase chance, and the optional totals remain four Silver Gloves and three Iron Helms. Linked both pages to their item records and the disputed Disc III candidate paths; keep those paths `window-unverified` and Summit as the safe checkpoint.
+
 ## Ipsen Coronet inventory table conflict (2026-11-20)
 
 - [GameFAQs Shops](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops) lists Coronet for 4,400 Gil in Kumool's Ipsen Mogshop table and does not list Needle Fork there. [Final Fantasy Online](https://ffonline.com/ff9/world/Ipsens-Castle) also lists Coronet at Ipsen, but neither table dates that row by disc. [DrSlice](https://www.drslice.com/games/ff9/shop) places Kumool's Ipsen shop on Disc III, giving the positive seller claim a Disc III location context without resolving its inventory timing.

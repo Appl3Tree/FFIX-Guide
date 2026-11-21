@@ -2656,6 +2656,22 @@ export const sources = [
     notes: "The search-indexed translation table maps Japanese エスカッション (Esukasshon; literal Escutcheon) to English Silver Gloves and 金の針 (Kin no Hari; literal Gold Needle) to English Soft. Direct page retrieval returned HTTP 402, so this remains indexed secondary evidence used to bridge item names; the relevant English item tables identify Silver Gloves and Soft.",
   },
   {
+    id: "ffwiki-silver-gloves",
+    title: "Silver Gloves — Final Fantasy IX item reference",
+    publisher: "Final Fantasy Wiki (Fandom)",
+    url: "https://finalfantasy.fandom.com/wiki/Silver_Gloves_%28Final_Fantasy_IX%29",
+    accessed: "2026-11-20",
+    notes: "Search-indexed item-specific evidence lists purchases at Lindblum (Disc I) and Summit Station and a Lindblum synthesis-shop pickup on Discs I, III, and IV; it does not list a Disc III South Gate purchase. Direct page retrieval returned a cache miss. This page is not stated to be a complete source inventory, so its omission is counterevidence to Caves of Narshe's generic Disc III South Gate listing, not proof that a separate accessible counter is absent. No release/build is identified.",
+  },
+  {
+    id: "ffwiki-iron-helm",
+    title: "Iron Helm — Final Fantasy IX item reference",
+    publisher: "Final Fantasy Wiki (Fandom)",
+    url: "https://finalfantasy.fandom.com/wiki/Iron_Helm_%28Final_Fantasy_IX%29",
+    accessed: "2026-11-20",
+    notes: "Search-indexed item-specific evidence lists the Plant Brain steal, Dali Underground pickup, and purchases at Lindblum (Disc I) and Summit Station; it does not list a Disc III South Gate purchase. Direct page retrieval returned a cache miss. The item page is not stated to be a complete source inventory, so its omission is counterevidence to Caves of Narshe's generic Disc III South Gate listing, not proof that a separate accessible counter is absent. No release/build is identified.",
+  },
+  {
     id: "game8-gold-needle",
     title: "Gold Needle — item price, effect, and seller locations",
     publisher: "Game8",
