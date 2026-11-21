@@ -8488,6 +8488,7 @@ if (
   alexandriaLinenCuirassCandidate.cost?.amount !== 800 ||
   !alexandriaLinenCuirassCandidate.sourceIds.includes("drslice-alexandria-armory") ||
   !alexandriaLinenCuirassCandidate.sourceIds.includes("neoseeker-walkthrough-116471-fr") ||
+  !alexandriaLinenCuirassCandidate.sourceIds.includes("bradygames-ffix-official-guide") ||
   !alexandriaLinenCuirassCandidate.sourceIds.includes("gamefaqs-shops-71891") ||
   !alexandriaLinenCuirassCandidate.sourceIds.includes("ffwiki-shops") ||
   !alexandriaLinenCuirassCandidate.sourceIds.includes("icksmehl-shops-disc-3") ||
@@ -8496,6 +8497,7 @@ if (
   !alexandriaLinenCuirassCandidate.sourceIds.includes("syumimania-armor-locations") ||
   !alexandriaLinenCuirassCandidate.sourceIds.includes("ffsky-armor-shops") ||
   !alexandriaLinenCuirassCandidate.conditions.includes("Neoseeker's search-indexed French PAL guide by Seven Heavens also lists Armure de lin") ||
+  !alexandriaLinenCuirassCandidate.conditions.includes("BradyGames' 2001 official guide scan also has a Disc Three Alexandria Weapon Supply table that omits Linen Cuirass") ||
   !alexandriaLinenCuirassCandidate.conditions.includes("direct retrieval returned 403") ||
   !alexandriaLinenCuirassCandidate.conditions.includes("GameFAQs Items does not name Alexandria") ||
   !alexandriaLinenCuirassCandidate.conditions.includes("Final Fantasy Wiki's, icksmehl's, and Rapla's original-PlayStation Disc III Alexandria tables omit it too") ||
@@ -8506,9 +8508,11 @@ if (
   !alexandriaWeaponShopObjective?.sourceIds.includes("rapla-ff9-armor") ||
   !alexandriaWeaponShopObjective?.sourceIds.includes("ffdic-linen-cuirass") ||
   !alexandriaWeaponShopObjective?.sourceIds.includes("ffsky-armor-shops") ||
+  !alexandriaWeaponShopObjective?.sourceIds.includes("bradygames-ffix-official-guide") ||
   !alexandriaWeaponShopObjective?.sourceIds.includes("syumimania-armor-locations") ||
   !alexandriaHomeFrontSection?.sourceIds.includes("drslice-alexandria-armory") ||
   !alexandriaHomeFrontSection?.sourceIds.includes("neoseeker-walkthrough-116471-fr") ||
+  !alexandriaHomeFrontSection?.sourceIds.includes("bradygames-ffix-official-guide") ||
   !alexandriaHomeFrontSection?.sourceIds.includes("ffwiki-shops") ||
   !alexandriaHomeFrontSection?.sourceIds.includes("icksmehl-shops-disc-3") ||
   !alexandriaHomeFrontSection?.sourceIds.includes("icksmehl-equipment-helmets") ||
@@ -8523,9 +8527,11 @@ if (
   !alexandriaHomeFrontSection.steps.find((step) => step.id === "home-front-shop-preparation")?.detail?.includes("Rapla lists it at Alexandria, Treno, and Lindblum for 4,300 Gil on Discs III–IV") ||
   !alexandriaHomeFrontSection.steps.find((step) => step.id === "home-front-shop-preparation")?.detail?.includes("FFDic's indexed row and FFSKY's 2004 armor matrix also omit Alexandria") ||
   !alexandriaHomeFrontSection.steps.find((step) => step.id === "home-front-shop-preparation")?.detail?.includes("Neoseeker's search-indexed French PAL guide by Seven Heavens likewise lists Armure de lin for 800 Gil") ||
+  !alexandriaHomeFrontSection.steps.find((step) => step.id === "home-front-shop-preparation")?.detail?.includes("BradyGames' page 138 Disc Three Alexandria Weapon Supply table also omits Linen Cuirass") ||
   !alexandriaHomeFrontSection.steps.find((step) => step.id === "home-front-shop-preparation")?.detail?.includes("DrSlice also lists Linen Cuirass for 800 Gil") ||
   !alexandriaHomeFrontSection.steps.find((step) => step.id === "home-front-shop-preparation")?.detail?.includes("Syumimania's PlayStation armor list gives the same listed windows") ||
   !sources.find((source) => source.id === "neoseeker-walkthrough-116471-fr")?.notes.includes("Armure de lin for 800 Gil in its Alexandria Disc III armory table") ||
+  !sources.find((source) => source.id === "bradygames-ffix-official-guide")?.notes.includes("page 138 weapon table also omits Linen Cuirass") ||
   !sources.find((source) => source.id === "neoseeker-walkthrough-116471-fr")?.notes.includes("returned 403") ||
   !sources.find((source) => source.id === "syumimania-armor-locations")?.notes.includes("Its Linen Cuirass (リネンキュラッサ) row gives an 800-Gil price") ||
   !sources.find((source) => source.id === "drslice-alexandria-armory")?.notes.includes("Brigandine for 4,380 Gil") ||
@@ -8877,6 +8883,7 @@ if (
   !linenCuirassDisc2Candidate.sourceIds.includes("syumimania-armor-locations") ||
   !linenCuirassDisc2Candidate.sourceIds.includes("papastew-ff9-armor") ||
   !gameItems.find((item) => item.id === "game-item.linen-cuirass")?.sourceIds.includes("rpgclassics-shops") ||
+  !gameItems.find((item) => item.id === "game-item.linen-cuirass")?.sourceIds.includes("bradygames-ffix-official-guide") ||
   !gameItems.find((item) => item.id === "game-item.linen-cuirass")?.sourceIds.includes("ffwiki-lindblum") ||
   !gameItems.find((item) => item.id === "game-item.linen-cuirass")?.sourceIds.includes("ffuniverse-ff9-guide") ||
   !gameItems.find((item) => item.id === "game-item.linen-cuirass")?.sourceIds.includes("cour89-lindblum-shops") ||

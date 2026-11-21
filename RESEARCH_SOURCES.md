@@ -1,3 +1,5 @@
+**Latest B02/B05 BradyGames Alexandria Linen Cuirass table cross-check (2026-11-21):** Added the scanned official guide's page 138 Disc Three Alexandria Weapon Supply omission to Linen Cuirass's source record, item and disputed candidate, Alexandria shop objective/walkthrough, and data-audit invariants. The adjacent synthesis table lists Gold Choker from Linen Cuirass + Soft, so this remains table-scoped counterevidence to the positive DrSlice and Seven Heavens listings; the route stays `window-unverified`. Source-only. No tests, audit, or build were run; FFIX remains uninstalled and no CrossOver/gameplay access was used.
+
 ## Glass Armlet BradyGames shop-row cross-check (2026-11-21)
 
 - The text extraction of [BradyGames' scanned 2001 official guide](https://fliphtml5.com/qafok/tsip/Final_Fantasy_IX_Bradygames_Strategy_Guide_text/) transcribes Glass Armlet for 250 Gil in the Disc Two Treno Weapons & Armor Shop table on page 98 and in the Disc Three Alexandria Weapon Supply table on page 138.
