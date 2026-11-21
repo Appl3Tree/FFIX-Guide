@@ -111,17 +111,20 @@ test("each supported Movie Critic catalog has an ordered 79-view single-save rou
   assert.ok(ffWikiActiveTimeEventSource?.notes.includes("does not identify prompt or automatic playback behavior"));
   assert.equal(trenoCrimeAndPunishment?.triggerMode, "player-selected");
   assert.ok(trenoCrimeAndPunishment?.note?.includes("event-specific sources establish route windows, not the exact optional prompt or automatic playback behavior"));
-  assert.ok(trenoCrimeAndPunishment?.note?.includes("chart convention supports the player-selected classification"));
-  assert.ok(trenoCrimeAndPunishment?.note?.includes("it is an inference, not direct playback confirmation"));
+  assert.ok(trenoCrimeAndPunishment?.note?.includes("Gamer Guides' Movie Critic chart explicitly labels automatic scenes"));
+  assert.ok(trenoCrimeAndPunishment?.note?.includes("its Crime and Punishment row gives a return route without an automatic label"));
+  assert.ok(trenoCrimeAndPunishment?.note?.includes("supports player-selected mode only by inference, not direct playback confirmation"));
+  assert.ok(gameGuidesMovieCriticSource?.notes.includes("its chart distinguishes automatic scenes from events the player must trigger"));
+  assert.ok(gameGuidesMovieCriticSource?.notes.includes("Crime and Punishment row gives a return route without an automatic label"));
   assert.ok(gameGuidesMovieCriticSource?.notes.includes("supports a player-selected classification by the chart's convention"));
   assert.ok(trenoCrimeStep?.text.includes("View the ATE if a prompt appears"));
-  assert.ok(trenoCrimeStep?.detail.includes("player-selected classification is inferred"));
-  assert.ok(trenoCrimeStep?.detail.includes("Event-specific sources establish route windows but do not state whether the ATE prompts or plays automatically"));
+  assert.ok(trenoCrimeStep?.detail.includes("supporting player-selected mode only by inference"));
+  assert.ok(trenoCrimeStep?.detail.includes("Event-specific sources do not directly describe the prompt or establish release/build behavior"));
   assert.ok(trenoCrimeStep?.detail.includes("Gamer Guides' Movie Critic chart"));
-  assert.ok(trenoCrimeStep?.detail.includes("Final Fantasy Wiki's search-indexed ATE list"));
-  assert.ok(trenoCrimeStep?.detail.includes("does not say whether the first descent alone closes the window"));
-  assert.ok(trenoCrimeStep?.text.includes("If you have already descended"));
-  assert.ok(trenoCrimeStep?.detail.includes("before continuing through the dungeon"));
+  assert.ok(trenoCrimeStep?.detail.includes("Final Fantasy Wiki's indexed ATE list"));
+  assert.ok(trenoCrimeStep?.detail.includes("does not describe descending and climbing back out"));
+  assert.ok(trenoCrimeStep?.text.includes("If you have already entered, return up to the Corridor"));
+  assert.ok(trenoCrimeStep?.text.includes("Confirm the ATE before boarding or proceeding"));
 
   const daliEvents = movieCriticEligibleEvents.filter((event) => event.chapterId === "disc-1.village-of-dali");
   assert.deepEqual(

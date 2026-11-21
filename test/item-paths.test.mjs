@@ -3569,7 +3569,8 @@ test("Atla, Treno, Lindblum, Black Mage Village, and Esto Gaza shop paths link t
   assert.equal(trenoGlassArmletCandidate?.availability, "window-unverified");
   assert.ok(trenoGlassArmletCandidate?.walkthroughObjectiveIds?.includes("disc-3.card-tournament.glass-armlet-treno-stock-check"));
   assert.match(trenoGlassArmletPath?.conditions ?? "", /DrSlice independently lists it for 250 Gil under Treno \(Disk 2\)/);
-  assert.match(trenoGlassArmletPath?.conditions ?? "", /Cour89's Japanese table also lists the 250-Gil Disc II purchase/);
+  assert.match(trenoGlassArmletPath?.conditions ?? "", /Cour89 and Opa-Til's directly readable Japanese Treno map also list the 250-Gil Disc II purchase/);
+  assert.ok(trenoGlassArmletPath?.sourceIds.includes("opatil-treno-shops"));
   assert.match(trenoGlassArmletCandidate?.conditions ?? "", /does not resolve the Disc III candidate/);
   assert.match(trenoGlassArmletCandidate?.conditions ?? "", /Neoseeker's search-indexed Treno tables omit the armlet from their later Treno tables/);
   assert.match(trenoGlassArmletCandidate?.conditions ?? "", /Cour89's Japanese table lists the 250-Gil Disc II sale and omits it from the combined Disc III–IV table/);
