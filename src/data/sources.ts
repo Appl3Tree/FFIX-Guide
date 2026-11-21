@@ -4208,6 +4208,14 @@ export const sources = [
     notes: "The directly readable area page says a merchant near the gate provides supplies and its Items & Equipment section lists Potion, Phoenix Down, Antidote, Soft, Eye Drops, Echo Screen, Annoyntment, and Tent, but omits Hi-Potion. The section does not identify a disc or explicitly claim its product list is the merchant's complete stock. This is table-scoped counterevidence to Quest Compendium's unpriced Hi-Potion seller lead, not proof of absent stock or a Disc I cutoff; live menu and build behavior remain unverified.",
   },
   {
+    id: "ffonline-south-gate-summit-station",
+    title: "South Gate — Summit Station — Final Fantasy IX",
+    publisher: "Final Fantasy Online",
+    url: "https://ffonline.com/ff9/world/South-Gate-Summit-Station",
+    accessed: "2026-11-21",
+    notes: "The search-indexed Items & Equipment snippet for this named South Gate—Summit Station page lists Silver Gloves for 720 Gil and Iron Helm for 450 Gil. Direct retrieval returned a cache miss, so this is indexed-only seller-heading and price evidence; it gives no disc timing and cannot establish stock at any later accessible South Gate counter. The same snippet lists Mythril Rod for 760 Gil, unlike multiple 560-Gil Summit tables, so do not treat its full product/price table as reconciled. Live stock and release-specific behavior remain unverified.",
+  },
+  {
     id: "drslice-ff9-shops",
     title: "Final Fantasy IX Shops",
     publisher: "DrSlice",

@@ -16875,6 +16875,7 @@ const summitStationWalkthroughStep = walkthroughChapters
   ?.sections.flatMap((section) => section.steps)
   .find((step) => step.id === "journey-treno-shop-and-train");
 const cavesDisc3SouthGateSource = sources.find((source) => source.id === "cavesofnarshe-ff9-disc-3-map");
+const ffonlineSouthGateSource = sources.find((source) => source.id === "ffonline-south-gate-summit-station");
 const strategyWikiSummitStationSource = sources.find((source) => source.id === "strategywiki-summit-station");
 const drSliceSummitStationSource = sources.find((source) => source.id === "drslice-summit-station-shop");
 const game8SummitStationSource = sources.find((source) => source.id === "game8-south-gate-summit-shop");
@@ -16902,6 +16903,20 @@ const southGateCandidateWalkthrough = walkthroughChapters
   ?.sections.flatMap((section) => section.steps.map((step) => ({ section, step })))
   .find(({ step }) => step.id === "aerial-south-gate-equipment-candidate");
 if (
+  !ffonlineSouthGateSource?.notes.includes("indexed-only seller-heading and price evidence") ||
+  !ffonlineSouthGateSource.notes.includes("cannot establish stock at any later accessible South Gate counter") ||
+  !summitSilverGlovesPath?.sourceIds.includes("ffonline-south-gate-summit-station") ||
+  !summitIronHelmPath?.sourceIds.includes("ffonline-south-gate-summit-station") ||
+  !southGateSilverGlovesCandidate?.sourceIds.includes("ffonline-south-gate-summit-station") ||
+  !southGateIronHelmCandidate?.sourceIds.includes("ffonline-south-gate-summit-station") ||
+  !objectivesById.get("disc-2.journey-to-treno.station-shop-stock")?.sourceIds.includes("ffonline-south-gate-summit-station") ||
+  !southGateCandidateObjective?.sourceIds.includes("ffonline-south-gate-summit-station") ||
+  !summitStationWalkthroughSection?.sourceIds.includes("ffonline-south-gate-summit-station") ||
+  !summitStationWalkthroughStep?.detail.includes("Final Fantasy Online's search-indexed South Gate—Summit Station page") ||
+  !southGateCandidateWalkthrough?.section.sourceIds.includes("ffonline-south-gate-summit-station") ||
+  !southGateCandidateWalkthrough.step.detail.includes("its Mythril Rod row says 760 Gil instead of 560") ||
+  !gameItems.find((item) => item.id === "game-item.silver-gloves")?.sourceIds.includes("ffonline-south-gate-summit-station") ||
+  !gameItems.find((item) => item.id === "game-item.iron-helm")?.sourceIds.includes("ffonline-south-gate-summit-station") ||
   !summitEquipmentWarning ||
   !summitEquipmentWarning.classification.includes("limited-quantity") ||
   !summitEquipmentWarning.consequence.includes("separates the consumables-only South (Dali) Gate item shop from Summit Station's equipment shop") ||

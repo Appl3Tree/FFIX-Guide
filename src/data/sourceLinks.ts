@@ -3202,5 +3202,10 @@ export const sourceLinks: SourceLink[] = [
     "id": "ffonline-lindblum-dragons-gate",
     "title": "Lindblum Dragon's Gate — Final Fantasy IX",
     "url": "https://ffonline.com/ff9/world/Lindblum-Dragons-Gate"
+  },
+  {
+    "id": "ffonline-south-gate-summit-station",
+    "title": "South Gate — Summit Station — Final Fantasy IX",
+    "url": "https://ffonline.com/ff9/world/South-Gate-Summit-Station"
   }
 ];
