@@ -1,5 +1,6 @@
 import { objectives, type CoverageState } from "./guide.ts";
-import { enemyEncounters, enemyRecords, type EnemyLootSlot, type EnemyTableSlot } from "./enemies.ts";
+import { itemEnemyEncounters as enemyEncounters, itemEnemyRecords as enemyRecords } from "./itemEnemyIndex.ts";
+import type { EnemyLootSlot, EnemyTableSlot } from "./enemies.ts";
 import { eliteGrindLabDisc4BlackCatCrosswalkItemIds, ffmasterDisc4BlackCatListedItemIds } from "./synthesis.ts";
 import {
   chocographCatalogSourceIds,

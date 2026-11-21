@@ -3,7 +3,7 @@ import { ChevronDown, ExternalLink, Search } from "lucide-react";
 import { actionAbilityMastery, supportAbilityMastery } from "../data/abilityMastery";
 import { blueMagicMastery } from "../data/blueMagicMastery";
 import { equipmentAbilityChapterIds } from "../data/equipmentAbilityChapters";
-import { enemyRecords, type EnemyRecord } from "../data/enemies";
+import { itemEnemyRecords } from "../data/itemEnemyIndex";
 import { equipmentAbilityClaims, gameItems, itemAcquisitionPaths, itemCategoryGuidance, sourceInventoryTargets, type EquipmentAbilityClaim, type GameItem, type ItemAbilityLearningNote, type ItemAcquisitionPath, type ItemCategoryGuidance, type ItemInventoryTarget } from "../data/items";
 import { gameRouteEdges, guideChapterSequence } from "../data/progression";
 import { arcs, guideAreas } from "../data/guide";
@@ -11,7 +11,7 @@ import { sourceLinks } from "../data/sourceLinks";
 import type { PlaythroughProfile } from "../domain/progress";
 
 const sourceById = new globalThis.Map<string, (typeof sourceLinks)[number]>(sourceLinks.map((source) => [source.id, source] as const));
-const enemyById = new globalThis.Map<string, EnemyRecord>(enemyRecords.map((enemy) => [enemy.id, enemy] as const));
+const enemyById = new globalThis.Map(itemEnemyRecords.map((enemy) => [enemy.id, enemy.name] as const));
 
 const acquisitionMethodLabels: Record<string, string> = {
   "starting-inventory": "Starting inventory",
@@ -111,7 +111,7 @@ function ItemReferenceEntry({ entry, onOpenChapter }: {
         <h3>Acquisition routes</h3>
         <ul className="item-reference-path-list">{entry.paths.map((path) => <li key={path.id}>
           <div className="item-reference-row-heading">
-            <strong>{path.shopName ?? (path.enemyId ? enemyById.get(path.enemyId)?.name : undefined) ?? acquisitionMethodLabels[path.method]}</strong>
+            <strong>{path.shopName ?? (path.enemyId ? enemyById.get(path.enemyId) : undefined) ?? acquisitionMethodLabels[path.method]}</strong>
             <button type="button" className="inline-link" onClick={() => onOpenChapter(path.chapterId)}>Open {enemyChapterScope(path.chapterId)}</button>
           </div>
           <p className="item-reference-route-meta">{acquisitionMethodLabels[path.method]} · {acquisitionAvailabilityLabels[path.availability]} · {path.quantity}×{path.cost ? ` · ${path.cost.amount.toLocaleString()} Gil` : ""}</p>
@@ -217,7 +217,7 @@ export function ItemAbilityReference({ section, profile, onToggleObjective, onOp
         ...item.sourceIds.map((sourceId) => sourceById.get(sourceId)?.title ?? sourceId),
         ...paths.flatMap((path) => [
           path.shopName,
-          path.enemyId ? enemyById.get(path.enemyId)?.name : "",
+          path.enemyId ? enemyById.get(path.enemyId) : "",
           enemyChapterScope(path.chapterId),
           acquisitionMethodLabels[path.method],
           acquisitionAvailabilityLabels[path.availability],

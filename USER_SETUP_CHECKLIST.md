@@ -1,4 +1,4 @@
-**Latest local QA update (2026-11-21):** Responsive/accessibility audit passes seven views at five widths with no overflow, zero Axe violations at its three checkpoints, and working reduced-motion and tab-key behavior. No owner-side setup changed. FFIX remains uninstalled and will not be installed; no CrossOver or gameplay access occurred.
+**Latest local QA update (2026-11-21):** Responsive/accessibility audit passes seven views at five widths with no overflow, zero Axe violations at its three checkpoints, and working reduced-motion and tab-key behavior. Production preview confirms the Items and Abilities sections load without the full Bestiary bundle; the Bestiary loads it when opened. No owner-side setup changed. FFIX remains uninstalled and will not be installed; no CrossOver or gameplay access occurred.
 
 **Latest local validation update (2026-11-21):** Added optional challenge-maximum labels and source-distinct regression checks. Tests pass 267/267; lint, typecheck, audit, build, and whitespace checks pass. No owner-side setup changed. FFIX remains uninstalled and will not be installed; no CrossOver or gameplay access occurred.
 

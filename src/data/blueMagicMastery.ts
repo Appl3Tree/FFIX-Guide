@@ -1,4 +1,4 @@
-import { enemyRecords } from "./enemies.ts";
+import { blueMagicTeachersByAbility } from "./blueMagicTeacherIndex.ts";
 
 export type BlueMagicTeacher = {
   enemyName: string;
@@ -53,37 +53,9 @@ const blueMagicRows: BlueMagicRow[] = [
   { abilityName: "Auto-Life", mpCost: 14, effect: "Applies Auto-Life to one target.", sourceIds: blueMagicSources },
 ];
 
-const teachersByAbility = new Map<string, BlueMagicTeacher[]>();
-for (const enemy of enemyRecords) {
-  for (const skill of enemy.blueMagic) {
-    if (skill.command !== "Eat") continue;
-    const teachers = teachersByAbility.get(skill.name) ?? [];
-    const locations = [
-      { chapterId: enemy.chapterId, objectiveIds: skill.objectiveIds, sourceIds: skill.sourceIds },
-      ...(skill.additionalTeacherLocations ?? []),
-    ];
-    for (const location of locations) {
-      const existing = teachers.find((teacher) => teacher.enemyName === enemy.name && teacher.chapterId === location.chapterId);
-      if (existing) {
-        existing.objectiveIds = [...new Set([...existing.objectiveIds, ...location.objectiveIds])];
-        existing.sourceIds = [...new Set([...existing.sourceIds, ...location.sourceIds])];
-      } else {
-        teachers.push({
-          enemyName: enemy.name,
-          chapterId: location.chapterId,
-          objectiveIds: [...location.objectiveIds],
-          sourceIds: [...new Set(location.sourceIds)],
-        });
-        teachersByAbility.set(skill.name, teachers);
-      }
-    }
-  }
-}
-
 export const blueMagicMastery: BlueMagicMastery[] = blueMagicRows.map((entry) => ({
   ...entry,
   id: `blue-magic-mastery.quina.${entry.abilityName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`,
   character: "Quina",
-  teachers: (teachersByAbility.get(entry.abilityName) ?? []).sort((left, right) =>
-    left.enemyName.localeCompare(right.enemyName) || left.chapterId.localeCompare(right.chapterId)),
+  teachers: blueMagicTeachersByAbility[entry.abilityName] ?? [],
 }));

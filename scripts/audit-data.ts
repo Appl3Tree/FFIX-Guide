@@ -24,6 +24,8 @@ import { characterCommandReference } from "../src/data/characterCommands.ts";
 import { eliteGrindLabDisc4BlackCatCrosswalkItemIds, ffmasterDisc4BlackCatListedItemIds, synthesisRecipes } from "../src/data/synthesis.ts";
 import { walkthroughChapters } from "../src/data/walkthrough.ts";
 import { enemyCatalogCoverage, enemyEncounters, enemyRecords } from "../src/data/enemies.ts";
+import { itemEnemyEncounters, itemEnemyRecords } from "../src/data/itemEnemyIndex.ts";
+import { blueMagicTeachersByAbility } from "../src/data/blueMagicTeacherIndex.ts";
 import { enemyLootItemNames } from "../src/data/enemyLootNames.ts";
 import { ragtimeMouseFinalRewardObjectiveId, ragtimeMouseQuestions, ragtimeQuestionSourceIds } from "../src/data/ragtimeMouse.ts";
 import { aCleanBillStatusChecklist } from "../src/data/statusAchievementChecklist.ts";
@@ -88,6 +90,54 @@ checkUnique("story party sequence", storyPartySequences.map((sequence) => sequen
 checkUnique("enemy", enemyRecords.map((enemy) => enemy.id));
 for (const enemy of enemyRecords) checkUnique(`enemy source link ${enemy.id}`, enemy.sourceIds);
 checkUnique("enemy encounter", enemyEncounters.map((encounter) => encounter.id));
+const expectedItemEnemyRecords = enemyRecords.map(({ id, name, sourceIds, encounterIds, steals, drops }) => ({
+  id, name, sourceIds, encounterIds, steals, drops,
+}));
+const expectedItemEnemyEncounters = enemyEncounters.map(({ id, chapterId, location, sourceIds, formation }) => ({
+  id, chapterId, location, sourceIds,
+  formation: formation.map(({ enemyId, quantity }) => ({ enemyId, quantity })),
+}));
+if (JSON.stringify(itemEnemyRecords) !== JSON.stringify(expectedItemEnemyRecords) ||
+    JSON.stringify(itemEnemyEncounters) !== JSON.stringify(expectedItemEnemyEncounters)) {
+  errors.push("Generated item enemy index must match the current bestiary records; run npm run generate:reference-data.");
+}
+const expectedBlueMagicTeachersByAbility = new Map<string, { enemyName: string; chapterId: string; objectiveIds: string[]; sourceIds: string[] }[]>();
+for (const enemy of enemyRecords) {
+  for (const skill of enemy.blueMagic) {
+    if (skill.command !== "Eat") continue;
+    const teachers = expectedBlueMagicTeachersByAbility.get(skill.name) ?? [];
+    const locations = [
+      { chapterId: enemy.chapterId, objectiveIds: skill.objectiveIds, sourceIds: skill.sourceIds },
+      ...(skill.additionalTeacherLocations ?? []),
+    ];
+    for (const location of locations) {
+      const existing = teachers.find((teacher) => teacher.enemyName === enemy.name && teacher.chapterId === location.chapterId);
+      if (existing) {
+        existing.objectiveIds = [...new Set([...existing.objectiveIds, ...location.objectiveIds])];
+        existing.sourceIds = [...new Set([...existing.sourceIds, ...location.sourceIds])];
+      } else {
+        teachers.push({
+          enemyName: enemy.name,
+          chapterId: location.chapterId,
+          objectiveIds: [...location.objectiveIds],
+          sourceIds: [...new Set(location.sourceIds)],
+        });
+        expectedBlueMagicTeachersByAbility.set(skill.name, teachers);
+      }
+    }
+  }
+}
+const expectedBlueMagicTeacherIndex = Object.fromEntries(
+  [...expectedBlueMagicTeachersByAbility.entries()]
+    .sort(([left], [right]) => left.localeCompare(right))
+    .map(([abilityName, teachers]) => [
+      abilityName,
+      teachers.sort((left, right) => left.enemyName.localeCompare(right.enemyName) || left.chapterId.localeCompare(right.chapterId)),
+    ]),
+);
+if (JSON.stringify(blueMagicTeachersByAbility) !== JSON.stringify(expectedBlueMagicTeacherIndex)) {
+  errors.push("Generated Blue Magic teacher index must match the current bestiary records; run npm run generate:reference-data.");
+}
 checkUnique("Ragtime Mouse question", ragtimeMouseQuestions.map((question) => question.id));
 checkUnique("Ragtime Mouse objective", ragtimeMouseQuestions.map((question) => question.objectiveId));
 checkUnique("Tetra Master card number", tetraMasterCards.map((card) => String(card.number)));

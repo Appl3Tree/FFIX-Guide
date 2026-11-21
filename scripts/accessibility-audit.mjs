@@ -154,6 +154,34 @@ try {
       }
 
       if (route === "reference" && width === 320) {
+        const itemIsolationPage = await context.newPage();
+        await itemIsolationPage.setViewportSize({ width, height: 900 });
+        const itemPageRequests = [];
+        itemIsolationPage.on("request", (request) => itemPageRequests.push(request.url()));
+        await itemIsolationPage.goto(`${baseUrl}#reference`, { waitUntil: "networkidle" });
+        await itemIsolationPage.locator(".item-reference-index.reference-lazy-section > summary").click();
+        await itemIsolationPage.getByRole("textbox", { name: "Search items, routes, sellers, locations, source advice, or sources" }).waitFor({ state: "visible" });
+        await itemIsolationPage.waitForLoadState("networkidle");
+        const itemRequestsBestiary = itemPageRequests.filter((url) =>
+          url.includes("/src/data/enemies.ts") || /\/assets\/enemies-[^/]+\.js/.test(url),
+        ).length;
+        const itemRequestsComponent = itemPageRequests.filter((url) => url.includes("ItemAbilityReference")).length;
+        const abilitySummary = itemIsolationPage.locator(".equipment-ability-index.reference-lazy-section > summary");
+        await abilitySummary.click();
+        await itemIsolationPage.getByRole("textbox", { name: "Search ability, character, or equipment" }).waitFor({ state: "visible" });
+        await itemIsolationPage.waitForLoadState("networkidle");
+        const abilityRequestsBestiary = itemPageRequests.filter((url) =>
+          url.includes("/src/data/enemies.ts") || /\/assets\/enemies-[^/]+\.js/.test(url),
+        ).length;
+        const referencePayloadIsolation = {
+          itemCatalogLoaded: itemRequestsComponent > 0,
+          itemCatalogBestiaryRequests: itemRequestsBestiary,
+          abilityReferenceBestiaryRequests: abilityRequestsBestiary,
+        };
+        if (!referencePayloadIsolation.itemCatalogLoaded || itemRequestsBestiary !== 0 || abilityRequestsBestiary !== 0) failureCount += 1;
+        console.log(JSON.stringify({ route, width, referencePayloadIsolation }));
+        await itemIsolationPage.close();
+
         let itemAbilityModuleRequests = 0;
         let enemyReferenceModuleRequests = 0;
         page.on("request", (request) => {

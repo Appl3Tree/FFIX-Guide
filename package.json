@@ -13,6 +13,7 @@
     "test:a11y": "node scripts/accessibility-audit.mjs",
     "test:rules": "firebase emulators:exec --only firestore --project demo-ffix-guide \"node --experimental-strip-types --test test/firestore.rules.mjs\"",
     "audit:data": "node --experimental-strip-types scripts/audit-data.ts",
+    "generate:reference-data": "node --experimental-strip-types scripts/generate-reference-data.mjs",
     "build": "npm run typecheck && npm run audit:data && vite build --configLoader native",
     "preview": "vite preview --configLoader native",
     "postbuild": "shx cp dist/index.html dist/404.html"
