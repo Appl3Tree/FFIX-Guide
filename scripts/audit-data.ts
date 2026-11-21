@@ -1562,6 +1562,8 @@ const kinkomaTrenoAteSource = sources.find((source) => source.id === "kinkoma-at
 const atwikiXboxOneAchievementsSource = sources.find((source) => source.id === "atwiki-xboxone-achievements");
 const mizukendayoGarganRooSource = sources.find((source) => source.id === "mizukendayo-gargan-roo-video-guide");
 const mizukendayoGarganRooSourceLink = sourceLinks.find((source) => source.id === "mizukendayo-gargan-roo-video-guide");
+const himatrophyPs4AteSource = sources.find((source) => source.id === "himatrophy-ps4-ate-guide");
+const himatrophyPs4AteSourceLink = sourceLinks.find((source) => source.id === "himatrophy-ps4-ate-guide");
 const cour89TrenoAteSource = sources.find((source) => source.id === "cour89-ate");
 const gamefaqsTrenoSupplementalSource = sources.find((source) => source.id === "gamefaqs-supplemental-78369");
 const gamefaqsTrenoSupplementalLink = sourceLinks.find((source) => source.id === "gamefaqs-supplemental-78369");
@@ -1598,6 +1600,7 @@ if (
   !trenoFinalAteCutoff.sourceIds.includes("kinkoma-ate-guide") ||
   !trenoFinalAteCutoff.sourceIds.includes("atwiki-xboxone-achievements") ||
   !trenoFinalAteCutoff.sourceIds.includes("mizukendayo-gargan-roo-video-guide") ||
+  !trenoFinalAteCutoff.sourceIds.includes("himatrophy-ps4-ate-guide") ||
   !trenoFinalAteCutoff.sourceIds.includes("cour89-ate") ||
   trenoFinalAteCutoff.missableIds.length !== 1 ||
   trenoFinalAteCutoff.missableIds[0] !== trenoAteWarning?.id ||
@@ -1642,6 +1645,7 @@ if (
   !objectivesById.get("disc-2.treno.ates")?.sourceIds.includes("kinkoma-ate-guide") ||
   !objectivesById.get("disc-2.treno.ates")?.sourceIds.includes("atwiki-xboxone-achievements") ||
   !objectivesById.get("disc-2.treno.ates")?.sourceIds.includes("mizukendayo-gargan-roo-video-guide") ||
+  !objectivesById.get("disc-2.treno.ates")?.sourceIds.includes("himatrophy-ps4-ate-guide") ||
   !objectivesById.get("disc-2.treno.ates")?.sourceIds.includes("cour89-ate") ||
   !kouryakukuukanTrenoAteSource?.notes.includes("repeated PS4 saves and reloads") ||
   !kouryakukuukanTrenoAteSource.notes.includes("recovery after first entry remains disputed") ||
@@ -1653,6 +1657,10 @@ if (
   !mizukendayoGarganRooSource.notes.includes("return to Treno from Gargan Roo, leave Doctor Tot's house") ||
   !mizukendayoGarganRooSource.notes.includes("does not compare builds or establish release parity") ||
   !mizukendayoGarganRooSourceLink ||
+  !himatrophyPs4AteSource?.notes.includes("PS4 trophy page's 79-ATE route") ||
+  !himatrophyPs4AteSource.notes.includes("return to Treno, where it triggers in the Corridor") ||
+  !himatrophyPs4AteSource.notes.includes("does not establish platform-specific behavior") ||
+  !himatrophyPs4AteSourceLink ||
   !cour89TrenoAteSource?.notes.includes("lists Crime and Punishment as available after the Gargan Roo entrance opens") ||
   !cour89TrenoAteSource.notes.includes("disappearing when he rides a Gargant") ||
   !cour89TrenoAteSource.notes.includes("does not explicitly describe descending into Gargan Roo and climbing back out") ||
@@ -1663,6 +1671,7 @@ if (
   !trenoCrimeSection?.sourceIds.includes("kinkoma-ate-guide") ||
   !trenoCrimeSection?.sourceIds.includes("atwiki-xboxone-achievements") ||
   !trenoCrimeSection?.sourceIds.includes("mizukendayo-gargan-roo-video-guide") ||
+  !trenoCrimeSection?.sourceIds.includes("himatrophy-ps4-ate-guide") ||
   !trenoCrimeSection?.sourceIds.includes("cour89-ate") ||
   !trenoFirstSixStep?.detail.includes("GameFAQs 79143 distinguishes an early selectable viewing opportunity from a forced fallback") ||
   !trenoFirstSixStep.detail.includes("Jegged calls the scene optional") ||
@@ -1678,6 +1687,7 @@ if (
   !trenoCrimeStep.detail.includes("Kinkoma's PS4 ATE table says the event becomes available") ||
   !trenoCrimeStep.detail.includes("the Xbox One @wiki guide says to return to the Corridor after entering Gargan Roo") ||
   !trenoCrimeStep.detail.includes("MIZUKEN's Japanese Steam PC walkthrough says to return from Gargan Roo to Treno") ||
+  !trenoCrimeStep.detail.includes("Hima Trophy's PS4 trophy route also says to return to Treno for the Corridor trigger") ||
   !trenoCrimeStep.detail.includes("Cour89's compatibility-header ATE table lists the trigger") ||
   !trenoCrimeStep.detail.includes("does not describe descending and climbing back out") ||
   !trenoCrimeStep.detail.includes("possible recovery before the first Gargant ride") ||
@@ -2025,9 +2035,11 @@ if (
   !trenoCrimeAndPunishmentEvent.sourceIds.includes("kinkoma-ate-guide") ||
   !trenoCrimeAndPunishmentEvent.sourceIds.includes("atwiki-xboxone-achievements") ||
   !trenoCrimeAndPunishmentEvent.sourceIds.includes("mizukendayo-gargan-roo-video-guide") ||
+  !trenoCrimeAndPunishmentEvent.sourceIds.includes("himatrophy-ps4-ate-guide") ||
   !trenoCrimeAndPunishmentEvent.note?.includes("Kinkoma's PS4 ATE table instead lists the event as available after the route opens") ||
   !trenoCrimeAndPunishmentEvent.note?.includes("the Xbox One @wiki guide says to return to the Corridor after entering Gargan Roo") ||
   !trenoCrimeAndPunishmentEvent.note?.includes("MIZUKEN's Japanese Steam PC walkthrough explicitly says to return from Gargan Roo to Treno") ||
+  !trenoCrimeAndPunishmentEvent.note?.includes("Hima Trophy's PS4 trophy route also places Crime and Punishment under its Gargan Roo section") ||
   !trenoCrimeAndPunishmentEvent.note?.includes("conflict about whether first entry closes the event") ||
   !trenoCrimeAndPunishmentEvent.note?.includes("Final Fantasy Wiki's indexed ATE list says the event may be missed") ||
   !trenoCrimeAndPunishmentEvent.note.includes("supports player-selected mode only by inference") ||

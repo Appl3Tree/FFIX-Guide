@@ -2024,6 +2024,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://mikotomoki.com/2680/"
   },
   {
+    "id": "himatrophy-ps4-ate-guide",
+    "title": "Final Fantasy IX — PS4 trophy guide and 79-ATE route",
+    "url": "https://himatrophy.com/trophy-matome/ps4/final-fantasy-ix"
+  },
+  {
     "id": "rpgclassics-treno",
     "title": "Dark City Treno — Disc II walkthrough",
     "url": "https://shrines.rpgclassics.com/psx/ffix/treno.shtml"

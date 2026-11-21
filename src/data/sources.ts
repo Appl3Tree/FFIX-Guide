@@ -3280,6 +3280,14 @@ export const sources = [
     notes: "This Japanese walkthrough page identifies its video as a Steam PC Japanese-version playthrough and says to return to Treno from Gargan Roo, leave Doctor Tot's house to trigger Crime and Punishment, then return to Gargan Roo. This explicitly reports a post-entry recovery route and supports checking before the first Gargant ride. It conflicts with Puki's PS4 guide, which says the event cannot be seen after entering. The page does not compare builds or establish release parity, exact prompt behavior, or automatic playback; treat this as a published route report, not a release-wide guarantee.",
   },
   {
+    id: "himatrophy-ps4-ate-guide",
+    title: "Final Fantasy IX — PS4 trophy guide and 79-ATE route",
+    publisher: "Hima Trophy Collector",
+    url: "https://himatrophy.com/trophy-matome/ps4/final-fantasy-ix",
+    accessed: "2026-11-21",
+    notes: "The PS4 trophy page's 79-ATE route lists Crime and Punishment under the Gargan Roo section and says to return to Treno, where it triggers in the Corridor. This is another published return-route report and conflicts with Puki's PS4-focused warning that entering Gargan Roo closes the ATE. The page does not identify the exact tested build or state that it directly verified this route on PS4; its route list alone does not establish platform-specific behavior, exact prompt mode, or release parity. Keep the pre-descent exit as the safe route and post-entry recovery disputed.",
+  },
+  {
     id: "rpgclassics-treno",
     title: "Dark City Treno — Disc II walkthrough",
     publisher: "RPGClassics",
