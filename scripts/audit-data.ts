@@ -16449,6 +16449,7 @@ const ffwikiTranslationsSource = sources.find((source) => source.id === "ffwiki-
 const gamefaqsShopsSource = sources.find((source) => source.id === "gamefaqs-shops-71891");
 const ffdicEscutcheonSource = sources.find((source) => source.id === "ffdic-escutcheon");
 const ffdicIronHelmSource = sources.find((source) => source.id === "ffdic-iron-helm");
+const ffdicSouthGateLocationSource = sources.find((source) => source.id === "ffdic-south-gate-location");
 const raplaArmorSource = sources.find((source) => source.id === "rapla-ff9-armor");
 const atadeoSouthGateSource = sources.find((source) => source.id === "gamefaqs-walkthrough-9801");
 const gamefaqsSouthGateStationSource = sources.find((source) => source.id === "gamefaqs-south-gate-station-79143");
@@ -16588,6 +16589,15 @@ if (
   !ffdicEscutcheonSource?.notes.includes("lists its South Gate purchase on Disc II only") ||
   !ffdicEscutcheonSource.notes.includes("distinguishes one delayed Disc III+ Lindblum synthesis-shop pickup") ||
   !ffdicIronHelmSource?.notes.includes("lists Plant Brain's steal, the Dali Underground pickup, and shop purchases at Lindblum (Disc I) and Summit Station only") ||
+  !ffdicSouthGateLocationSource?.notes.includes("names shops at Bohden Station, Summit Station, and Alexandria Station") ||
+  !ffdicSouthGateLocationSource.notes.includes("gives no later item stock for the other station shops") ||
+  !southGateSilverGlovesCandidate.sourceIds.includes("ffdic-south-gate-location") ||
+  !southGateIronHelmCandidate.sourceIds.includes("ffdic-south-gate-location") ||
+  !southGateCandidateObjective?.sourceIds.includes("ffdic-south-gate-location") ||
+  !summitEquipmentWarning.sourceIds.includes("ffdic-south-gate-location") ||
+  !summitEquipmentCutoff.sourceIds.includes("ffdic-south-gate-location") ||
+  !summitStationWalkthroughSection?.sourceIds.includes("ffdic-south-gate-location") ||
+  !southGateCandidateWalkthrough?.section.sourceIds.includes("ffdic-south-gate-location") ||
   !raplaArmorSource?.notes.includes("lists Escutcheon/Silver Gloves for 720 Gil and Iron Helm for 450 Gil") ||
   !raplaArmorSource.notes.includes("each sold at Lindblum (Disc I) and South Gate (Disc II)") ||
   !summitEquipmentCutoff?.trigger.includes("Keep those paths window-unverified") ||

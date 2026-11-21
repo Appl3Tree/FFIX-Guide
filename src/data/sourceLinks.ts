@@ -1744,6 +1744,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://wikiwiki.jp/ffdic/%E9%98%B2%E5%85%B7/%E3%80%90%E3%82%A2%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%98%E3%83%AB%E3%83%A0%E3%80%91"
   },
   {
+    "id": "ffdic-south-gate-location",
+    "title": "地名・地形/〖南ゲート〗 — Final Fantasy IX location entry",
+    "url": "https://wikiwiki.jp/ffdic/%E5%9C%B0%E5%90%8D%E3%83%BB%E5%9C%B0%E5%BD%A2/%E3%80%90%E5%8D%97%E3%82%B2%E3%83%BC%E3%83%88%E3%80%91"
+  },
+  {
     "id": "ffdic-hamelin",
     "title": "武器/〖ヒューメルーン〗 — Hamelin weapon entry",
     "url": "https://wikiwiki.jp/ffdic/%E6%AD%A6%E5%99%A8/%E3%80%90%E3%83%92%E3%83%A5%E3%83%BC%E3%83%A1%E3%83%AB%E3%83%BC%E3%83%B3%E3%80%91"

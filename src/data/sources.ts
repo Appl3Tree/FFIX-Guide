@@ -2816,6 +2816,14 @@ export const sources = [
     notes: "The FFIX entry lists Plant Brain's steal, the Dali Underground pickup, and shop purchases at Lindblum (Disc I) and Summit Station only, for 450 Gil. Its prose identifies Summit Station as the last acquisition point before the Dali Underground route in the early Disc II sequence; it names no later South Gate equipment counter. This is contrary evidence to Caves of Narshe's generic Disc III South Gate Iron Helm listing, not direct proof about an unidentified accessible counter or modern-release behavior.",
   },
   {
+    id: "ffdic-south-gate-location",
+    title: "地名・地形/〖南ゲート〗 — Final Fantasy IX location entry",
+    publisher: "Final Fantasy terminology and strategy wiki (FF用語辞典 Wiki*)",
+    url: "https://wikiwiki.jp/ffdic/%E5%9C%B0%E5%90%8D%E3%83%BB%E5%9C%B0%E5%BD%A2/%E3%80%90%E5%8D%97%E3%82%B2%E3%83%BC%E3%83%88%E3%80%91",
+    accessed: "2026-11-21",
+    notes: "The location entry says the low Lindblum-side South Gate remains unusable in Disc III, while highland gates require a mountain chocobo or airship; it names shops at Bohden Station, Summit Station, and Alexandria Station and says the rail service stops after the Mist disappears. For Disc III story access it describes the Treno card-tournament trip toward Dali. It specifically limits Summit Station's shop to the short period after Disc II begins and before boarding the train to Alexandria, but gives no later item stock for the other station shops. This adds access context without identifying which counter supplies Caves of Narshe's generic Disc III Silver Gloves/Iron Helm listing. It is from the same publisher as the item-specific FFDic entries, not independent item-stock corroboration; keep both candidate paths window-unverified.",
+  },
+  {
     id: "ffdic-hamelin",
     title: "武器/〖ヒューメルーン〗 — Hamelin weapon entry",
     publisher: "Final Fantasy terminology and strategy wiki (FF用語辞典 Wiki*)",
