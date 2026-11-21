@@ -21,13 +21,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "tantalus-opening",
         title: "Theater ship opening — Zidane and the Masked Man",
         summary: "The story starts aboard the Prima Vista before the point of view switches to Vivi. The first boss has useful steals, especially the Mage Masher.",
-        sourceIds: ["gamefaqs-alexandria-79143", "gamefaqs-alexandria-71891", "jegged-prima-vista", "rpgclassics-primavista", "gamefaqs-walkthrough-15690"],
+        sourceIds: ["gamefaqs-alexandria-79143", "gamefaqs-alexandria-71891", "jegged-prima-vista", "rpgclassics-primavista", "gamefaqs-walkthrough-15690", "gamefaqs-supplemental-78369", "rpgclassics-secrets"],
         preparationGuidance: maskedManPreparationGuidance,
         steps: [
           {
             id: "name-zidane",
             kind: "required",
-            text: "Before lighting the candle, search the back-left corner for 47 Gil and the far side for a Potion. Then light the candle and name Zidane; the opening fight starts immediately afterward. The name is changeable only here; keeping the default makes later guide directions easier to follow.",
+            text: "Before lighting the candle, search the back-left corner for 47 Gil and the far side for a Potion. Then light the candle and name Zidane; the opening fight starts immediately afterward. On the PlayStation route, the Namingway Card later lets you rename Zidane through Daguerreo's researcher, so this is the opening name prompt rather than the only chance to change it. Keeping the default makes later guide directions easier to follow; newer-release rename behavior is unverified.",
           },
           {
             id: "masked-man-preparation",

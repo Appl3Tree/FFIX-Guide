@@ -2136,3 +2136,8 @@ Item-target quantity correction (2026-10-30): GameFAQs' Need heading groups two 
 
 - [RPGClassics' PlayStation shop reference](https://shrines.rpgclassics.com/psx/ffix/shops.shtml) lists Silver Gloves for 720 Gil and Iron Helm for 450 Gil in its Disc II Summit Station shop. Its Disc III section contains no South Gate shop entry and lists neither item in the named Disc III shops.
 - This adds a source-table comparison to Caves of Narshe's generic Disc III South Gate equipment row. It supports Summit as the documented checkpoint but does not establish why Caves lists those products in Disc III or rule out another accessible station counter. Keep both Disc III candidates window-unverified; no live-menu or release-specific behavior is established. FFIX remains uninstalled; no CrossOver or gameplay access was used.
+
+## Alexandria opening name prompt correction (2026-11-21)
+
+- The original-PlayStation GameFAQs walkthrough identifies Zidane's opening naming prompt but does not say this is the only rename opportunity. GameFAQs' [PlayStation Supplemental Guide](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/78369) and [RPGClassics' Secrets reference](https://shrines.rpgclassics.com/psx/ffix/secrets.shtml) both document using the later Namingway Card with Daguerreo's researcher to rename a character, including Zidane.
+- Removed the unsupported “changeable only here” statement from the Alexandria opening and kept the later route explicitly scoped to published PlayStation guidance. Newer-release behavior remains unverified; no gameplay or install was used.

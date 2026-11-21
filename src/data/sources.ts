@@ -1048,6 +1048,14 @@ export const sources = [
     notes: "Original PlayStation town route. It places the Remedy in the Weapon Shop's far corner to the right of the counter under the arrow toward the Synthesist, and describes the 63-Gil pickup on the rooftop route after descending from the ruined house. Its reported positions are preserved alongside other guides' nearby candidate descriptions; release/build scope is not specified beyond the PSX guide context.",
   },
   {
+    id: "rpgclassics-secrets",
+    title: "Final Fantasy IX — Secrets",
+    publisher: "RPGClassics",
+    url: "https://shrines.rpgclassics.com/psx/ffix/secrets.shtml",
+    accessed: "2026-11-21",
+    notes: "Its PSX-context secrets list places the Namingway Card in Kuja's Desert Palace room after the Gulug Stone and says Daguerreo's researcher permits a character rename when shown the card. This contradicts claims that names can only be set during the opening scene; no newer-release behavior is inferred.",
+  },
+  {
     id: "xbuster-alexandria",
     title: "Final Fantasy IX: Detonado Parte 1 — Alexandria",
     publisher: "X Buster",
@@ -3221,7 +3229,7 @@ export const sources = [
     publisher: "GameFAQs",
     url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/78369",
     accessed: "2026-11-21",
-    notes: "The PlayStation supplemental guide says to choose Treno Tradition, Pursuit, Confusion, Unexpected Visitor, Ambition, then Meeting Place, with Steiner alone. This independently supports an early player-selected Unexpected Visitor opportunity but conflicts with GameFAQs 71891, Jegged, Gamer Guides, and EliteGrindLab, which put Ambition and Meeting Place before Unexpected Visitor. It is a published route variant, not proof of release-specific behavior; retain the multi-source conservative order.",
+    notes: "The PlayStation supplemental guide says to choose Treno Tradition, Pursuit, Confusion, Unexpected Visitor, Ambition, then Meeting Place, with Steiner alone. This independently supports an early player-selected Unexpected Visitor opportunity but conflicts with GameFAQs 71891, Jegged, Gamer Guides, and EliteGrindLab, which put Ambition and Meeting Place before Unexpected Visitor. It is a published route variant, not proof of release-specific behavior; retain the multi-source conservative order. Its recovered PlayOnline 'Hidden Area' entry also says the Daguerreo researcher can rename any character, including Zidane, when shown the Namingway Card. These are published PlayStation claims, not proof of newer-release behavior; scope the rename note to the documented PlayStation route.",
   },
   {
     id: "ffextreme-treno",

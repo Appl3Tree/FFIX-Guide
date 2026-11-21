@@ -659,6 +659,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://shrines.rpgclassics.com/psx/ffix/alexandria.shtml"
   },
   {
+    "id": "rpgclassics-secrets",
+    "title": "Final Fantasy IX — Secrets",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/secrets.shtml"
+  },
+  {
     "id": "xbuster-alexandria",
     "title": "Final Fantasy IX: Detonado Parte 1 — Alexandria",
     "url": "https://mega-xbuster.blogspot.com/2013/06/final-fantasy-ix-detonado-parte-1-alexandria.html"

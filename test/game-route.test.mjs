@@ -3,6 +3,7 @@ import test from "node:test";
 import { enemyRecords } from "../src/data/enemies.ts";
 import { missables, objectives } from "../src/data/guide.ts";
 import { sources } from "../src/data/sources.ts";
+import { sourceLinks } from "../src/data/sourceLinks.ts";
 import { gameRouteCoverage, gameRouteCutoffs, gameRouteEdges, storyPartySequences } from "../src/data/progression.ts";
 import { walkthroughChapters } from "../src/data/walkthrough.ts";
 
@@ -51,6 +52,26 @@ test("the researched story route simulates through the ending and all optional p
   for (const optionalReturn of gameRouteEdges.filter((edge) => edge.relationship === "optional-return")) {
     assert.ok(mainPathIds.has(optionalReturn.fromChapterId), `${optionalReturn.id} starts outside the main story path`);
     assert.ok(canReach(optionalReturn.toChapterId, optionalReturn.fromChapterId), `${optionalReturn.id} has no route back to its departure point`);
+  }
+});
+
+test("the Alexandria name prompt preserves the later PlayStation rename route", () => {
+  const section = walkthroughChapters.find((chapter) => chapter.areaId === "disc-1.alexandria")
+    ?.sections.find((entry) => entry.id === "tantalus-opening");
+  const step = section?.steps.find((entry) => entry.id === "name-zidane");
+  const supplemental = sources.find((source) => source.id === "gamefaqs-supplemental-78369");
+  const secrets = sources.find((source) => source.id === "rpgclassics-secrets");
+
+  assert.ok(step);
+  assert.match(step.text, /opening name prompt rather than the only chance to change it/);
+  assert.match(step.text, /newer-release rename behavior is unverified/);
+  assert.doesNotMatch(step.text, /name is changeable only here/i);
+  assert.ok(section.sourceIds.includes("gamefaqs-supplemental-78369"));
+  assert.ok(section.sourceIds.includes("rpgclassics-secrets"));
+  assert.match(supplemental?.notes ?? "", /rename any character, including Zidane/);
+  assert.match(secrets?.notes ?? "", /Daguerreo's researcher permits a character rename/);
+  for (const sourceId of ["gamefaqs-supplemental-78369", "rpgclassics-secrets"]) {
+    assert.ok(sourceLinks.some((source) => source.id === sourceId), `${sourceId} compact link`);
   }
 });
 
