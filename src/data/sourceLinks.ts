@@ -2944,6 +2944,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://www.icksmehl.de/spiele/final-fantasy-9/shops/cd-1/"
   },
   {
+    "id": "icksmehl-shops-disc-2",
+    "title": "Shops (CD 2)",
+    "url": "https://www.icksmehl.de/spiele/final-fantasy-9/shops/cd-2/"
+  },
+  {
     "id": "icksmehl-equipment-gloves",
     "title": "Ausrüstung (Handschuhe)",
     "url": "https://www.icksmehl.de/spiele/final-fantasy-9/ausruestung/handschuhe/"

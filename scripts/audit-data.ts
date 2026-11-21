@@ -6739,7 +6739,7 @@ if (
 const iceCavernTreasureObjectiveId = "disc-1.ice-cavern.treasure-sweep";
 const iceCavernTreasureWarning = missablesById.get("missable.disc-1.ice-cavern.treasures");
 const gunitasNorthGatePickupSources = ["gamefaqs-evil-forest-71891", "jegged-evil-forest", "gamerguides-ice-cavern", "rpgclassics-ice-cavern"];
-const gunitasNorthGateShopSources = [...gunitasNorthGatePickupSources, "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-2-map"];
+const gunitasNorthGateShopSources = [...gunitasNorthGatePickupSources, "gamefaqs-shops-71891", "icksmehl-shops-disc-1", "icksmehl-shops-disc-2", "cavesofnarshe-ff9-disc-2-map"];
 const gunitasNorthGateObjectiveId = "disc-1.ice-cavern.north-gate-detour";
 const gunitasNorthGateObjective = objectivesById.get(gunitasNorthGateObjectiveId);
 const gunitasNorthGateSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-1.ice-cavern")?.sections
@@ -6760,11 +6760,13 @@ if (!gunitasNorthGateObjective || gunitasNorthGateObjective.category !== "explor
   gunitasNorthGateShopSources.some((sourceId) => !gunitasNorthGateObjective.sourceIds.includes(sourceId)) ||
   !gunitasNorthGateSection?.title.includes("North Gate / Melda Arch") ||
   gunitasNorthGatePickupSources.some((sourceId) => !gunitasNorthGateSection.sourceIds.includes(sourceId)) ||
+  gunitasNorthGateShopSources.some((sourceId) => !gunitasNorthGateSection.sourceIds.includes(sourceId)) ||
   !gunitasNorthGateWalkthroughSteps[0]?.text.includes("Eye Drops") ||
   !gunitasNorthGateWalkthroughSteps[0].detail?.includes("Compass descriptions vary") ||
   !gunitasNorthGateWalkthroughSteps[1]?.text.includes("second chest") ||
   !gunitasNorthGateWalkthroughSteps[1].text.includes("Potion") ||
   !gunitasNorthGateWalkthroughSteps[2]?.text.includes("50 Gil") ||
+  !gunitasNorthGateWalkthroughSteps[2].detail?.includes("Disc I table") ||
   !gunitasNorthGateWalkthroughSteps[2].detail?.includes("Disc II map") ||
   gunitasNorthGateWalkthroughSteps.some((step) => !step?.objectiveIds?.includes(gunitasNorthGateObjectiveId)) ||
   gunitasNorthGatePaths.some(([pathId, itemId, method, availability, requiredSources]) => {

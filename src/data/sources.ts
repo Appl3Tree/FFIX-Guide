@@ -4764,8 +4764,16 @@ export const sources = [
     title: "Shops (CD 1)",
     publisher: "icksmehl.de / The Wargod",
     url: "https://www.icksmehl.de/spiele/final-fantasy-9/shops/cd-1/",
-    accessed: "2026-11-05",
-    notes: "Its explicitly Disc I shop table names Lindblum's Dragon's Gate merchant and lists Potion (50 Gil), Phönixfeder/Phoenix Down (150), Echokraut/Echo Screen (50), Goldnadel (100), Antidot/Antidote (50), Augentropfen/Eye Drops (50), and Zelt/Tent (800). These match the prices in GameFAQs Shops' initially unlabeled Dragon's Gate table. Goldnadel is retained as the source's German label for the Soft cross-check; the existing translation table maps Japanese 金の針 (Gold Needle) to English Soft. Its Disc I Burmecia Mogshop table also lists Mithrilfäustling for 980 Gil; this supports the published Disc I price only, not Disc II return stock or a live menu. Its Disc I Dragon's Gate list omits Hi-Potion; this is table-scoped counterevidence to Quest Compendium's unpriced search snippet, not proof of unavailable stock. These tables support a published Disc I inventory, not exact last-access timing, a specific game build, or modern live stock.",
+    accessed: "2026-11-21",
+    notes: "Its explicitly Disc I shop table names Lindblum's Dragon's Gate merchant and lists Potion (50 Gil), Phönixfeder/Phoenix Down (150), Echokraut/Echo Screen (50), Goldnadel (100), Antidot/Antidote (50), Augentropfen/Eye Drops (50), and Zelt/Tent (800). These match the prices in GameFAQs Shops' initially unlabeled Dragon's Gate table. Goldnadel is retained as the source's German label for the Soft cross-check; the existing translation table maps Japanese 金の針 (Gold Needle) to English Soft. Its Disc I Burmecia Mogshop table also lists Mithrilfäustling for 980 Gil; this supports the published Disc I price only, not Disc II return stock or a live menu. Its Disc I Dragon's Gate list omits Hi-Potion; this is table-scoped counterevidence to Quest Compendium's unpriced search snippet, not proof of unavailable stock. Its Disc I table also names Nordentor (North Gate) and lists Potion for 50 Gil. These tables support published Disc I inventory, not exact last-access timing, a specific game build, or modern live stock.",
+  },
+  {
+    id: "icksmehl-shops-disc-2",
+    title: "Shops (CD 2)",
+    publisher: "icksmehl.de / The Wargod",
+    url: "https://www.icksmehl.de/spiele/final-fantasy-9/shops/cd-2/",
+    accessed: "2026-11-21",
+    notes: "Its Disc II shop table names Südentor but does not list Nordentor (North Gate). This is a scoped table omission that conflicts with Caves of Narshe's Disc II map listing a North Gate General Store with Potion for 50 Gil. The disagreement does not prove the Disc II seller is unavailable or establish an access cutoff; live stock and newer-release behavior remain unverified.",
   },
   {
     id: "icksmehl-equipment-gloves",
