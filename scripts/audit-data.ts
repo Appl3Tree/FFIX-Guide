@@ -11754,6 +11754,12 @@ const disc4BlackCatRobeFfmasterSource = sources.find((source) => source.id === "
 const disc4BlackCatRobeFfwikiSource = sources.find((source) => source.id === "ffwiki-synthesis");
 const disc4BlackCatRobeGamersWikiSource = sources.find((source) => source.id === "gamerswiki-synthesis");
 const disc4BlackCatRobeCavesMapSource = sources.find((source) => source.id === "cavesofnarshe-ff9-disc-4-map");
+const magicianRobeAlexandriaPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.the-home-front.magician-robe-alexandria-synthesis");
+const magicianRobeAlexandriaSource = sources.find((source) => source.id === "ffmaster-robe-acquisition-list");
+const magicianRobeAlexandriaObjective = objectives.find((objective) => objective.id === "disc-3.the-home-front.alexandria-weapon-shop-stock");
+const magicianRobeAlexandriaSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.the-home-front")?.sections.find((section) => section.id === "home-front-zidane-and-shops");
+const magicianRobeAlexandriaStep = magicianRobeAlexandriaSection?.steps.find((step) => step.id === "home-front-shop-preparation");
+const magicianRobeAlexandriaSourceIds = ["ffmaster-robe-acquisition-list", "gamerswiki-synthesis", "ffwiki-synthesis", "gamefaqs-shops-71891", "gamefaqs-items-71891", "rpgclassics-synthesis", "gorillawiki-treno-shops"];
 if (
   disc4BlackCatRobeSpecs.length !== 5 ||
   !disc4BlackCatRobeIcksmehlShopSource?.notes.includes("Seidenkleid (2,000 Gil), Zauberumhang (3,000), Fressrobe (6,000), Heiligenrobe (8,000), and Schattenrobe (8,000)") ||
@@ -11836,6 +11842,27 @@ for (const spec of disc4BlackCatRobeDaguerreoRecoverySpecs) {
   ) {
     errors.push(`${spec.itemId} must retain its source-linked Disc IV Daguerreo recovery route and listed price.`);
   }
+}
+if (
+  !magicianRobeAlexandriaSource?.notes.includes("Alexandria (3)") ||
+  !magicianRobeAlexandriaSource.notes.includes("sale-price column") ||
+  !magicianRobeAlexandriaSource.notes.includes("same publisher as ffmaster-synthesis") ||
+  !magicianRobeAlexandriaPath || magicianRobeAlexandriaPath.itemId !== "game-item.magician-robe" ||
+  magicianRobeAlexandriaPath.chapterId !== "disc-3.the-home-front" || magicianRobeAlexandriaPath.method !== "synthesis" ||
+  magicianRobeAlexandriaPath.recipeId !== "synthesis-recipe.magician-robe" ||
+  magicianRobeAlexandriaPath.shopId !== "alexandria.synthesis-shop.disc-3" ||
+  magicianRobeAlexandriaPath.availability !== "repeatable" || magicianRobeAlexandriaPath.cost?.amount !== 3000 ||
+  !magicianRobeAlexandriaPath.conditions.includes("GameFAQs Items lists a conflicting 4,000-Gil recipe field") ||
+  !magicianRobeAlexandriaPath.conditions.includes("sale-price column, not an explicitly stated synthesis fee") ||
+  !magicianRobeAlexandriaPath.conditions.includes("not a live-menu or release/build check") ||
+  !magicianRobeAlexandriaSourceIds.every((sourceId) => magicianRobeAlexandriaPath.sourceIds.includes(sourceId)) ||
+  !gameItems.find((item) => item.id === "game-item.magician-robe")?.sourceIds.includes("ffmaster-robe-acquisition-list") ||
+  !magicianRobeAlexandriaSourceIds.every((sourceId) => magicianRobeAlexandriaObjective?.sourceIds.includes(sourceId)) ||
+  !magicianRobeAlexandriaSection || !magicianRobeAlexandriaSection.sourceIds.includes("ffmaster-robe-acquisition-list") ||
+  !magicianRobeAlexandriaStep?.text.includes("Its synthesist can also make Magician Robe") ||
+  !magicianRobeAlexandriaStep?.detail.includes("FFMASTER's Japanese robe item list labels Magician Robe's Alexandria synthesis seller as Alexandria (3)")
+) {
+  errors.push("Magician Robe's source-listed Alexandria Disc III synthesis recovery must preserve its fee conflict and link to the shop checkpoint without implying a live-menu check.");
 }
 const cour89BlackMageVillageShops = sources.find((source) => source.id === "cour89-black-mage-village-shops");
 if (

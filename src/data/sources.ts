@@ -4976,6 +4976,14 @@ export const sources = [
     notes: "Japanese disc-indexed synthesis tables list Cotton Robe from Wrist + Steepled Hat for 1,000 Gil at Disc I Lindblum, Disc II Treno/Lindblum/Black Mage Village, and Disc III Alexandria/Treno, alongside a separate Black Mage Village (Disc IV) table. That Disc IV table enumerates 34 formula-and-price rows but omits Cotton Robe, Silk Robe, Magician Robe, Glutton's Robe, White Robe, and Black Robe; these are specific table counterevidence to the published icksmehl Disc IV rows, not proof of absent live stock. It lists Cachusha from Magus Hat + Rubber Helm for 1,000 Gil and Coral Ring from Lightning Staff + Rod for 1,200 Gil, adding conditional Disc IV recovery paths where the ingredient records require retained copies. The same table lists Brave Suit from Mythril Vest + Mythril Rod for 26,000 Gil and Rune Tooth from two Mythril Daggers for 2,000 Gil, corroborating those prices against GameFAQs Shops' 20,000-Gil and 1,000-Gil rows; this is published-table evidence, not a live-menu check. For Gold Choker, the tables list Linen Cuirass + Gold Needle (Soft) for 1,300 Gil at Disc II Treno, Lindblum, and Black Mage Village; Disc III Alexandria and Treno; and Disc IV Black Mage Village. The page has no Daguerreo shop table. Treat that as table-scope counterevidence to the Daguerreo candidate, not proof the live recipe is absent; the page does not identify a game build or verify menus.",
   },
   {
+    id: "ffmaster-robe-acquisition-list",
+    title: "FF9 全体防具リスト（ローブ）",
+    publisher: "FFMASTER",
+    url: "https://www.ffmaster.jp/ff9/bougu3_2.htm",
+    accessed: "2026-11-21",
+    notes: "The Japanese robe item list names Magician Robe's synthesis seller as Alexandria (3), with Treno (3) and a Chocograph as other listed sources. Its Magician Robe row's 4,000 value is under a sale-price column and is not an explicitly stated synthesis fee. GameFAQs Shops, RPGClassics, and Gorilla Wiki report a 3,000-Gil recipe fee, while GameFAQs Items has a conflicting 4,000-Gil recipe field. The page calls these main acquisition methods and warns that shop/synthesis availability may vary with story progress; its other location rows are item-source context, not complete disc-indexed stock tables. The Japanese item-name mapping is cross-source, and the page does not verify live menus or identify a game build. This page is from the same publisher as ffmaster-synthesis and is not counted as independent publisher corroboration.",
+  },
+  {
     id: "elitegrindlab-synthesis",
     title: "Final Fantasy IX Synthesis — completionist reference",
     publisher: "EliteGrindLab",

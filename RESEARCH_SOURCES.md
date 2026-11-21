@@ -1,3 +1,9 @@
+## Magician Robe Alexandria Disc III synthesis route (2026-11-21)
+
+- [FFMASTER's Japanese robe item list](https://www.ffmaster.jp/ff9/bougu3_2.htm) names Alexandria (3) as a Magician Robe synthesis seller. Its item row displays a 4,000 value under the sale-price heading; it does not state the synthesis fee. The page calls its entries main acquisition methods and warns that shop/synthesis timing can vary with story progression.
+- [Gamers Wiki's disc-indexed synthesis table](https://ff9.gamers-wiki.jp/items/synthesis/) and [Final Fantasy Wiki's synthesis table](https://finalfantasy.fandom.com/wiki/Synthesis_(Final_Fantasy_IX)) also list Alexandria among Magician Robe's later sellers. This fills a missing Disc III recovery path in the item catalog; the English item/formula crosswalk remains sourced from the existing recipe records.
+- For the fee, [GameFAQs Shops](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops), [RPGClassics](https://shrines.rpgclassics.com/psx/ffix/synthesis.shtml), and [Gorilla Wiki](https://ff9.gorillawiki.jp/entry/90) report 3,000 Gil; [GameFAQs Items](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/items) contains a conflicting 4,000-Gil recipe field. Keep the conflict visible and check the displayed fee. FFMASTER's item list and synthesis tables share a publisher, so the two pages are not independent publisher corroboration. No source here verifies a live menu or current-release behavior.
+
 ## Hi-Potion general Disc II purchase timing (2026-11-21)
 
 - [FFDic's Japanese Hi-Potion entry](https://wikiwiki.jp/ffdic/%E3%82%A2%E3%82%A4%E3%83%86%E3%83%A0/%E3%80%90%E3%83%8F%E3%82%A4%E3%83%9D%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%80%91) states that 200-Gil purchases are available from Disc II onward. This corroborates the general timing range in Final Fantasy Wiki's item page but does not name Dragon's Gate, identify its stock, or exclude an earlier transaction.
