@@ -16018,6 +16018,29 @@ if (
 ) {
   errors.push("Daguerreo must preserve EliteGrindLab's source-reported stock cutoff separately from its disputed Obelisk ability claim, isolate Rune Blade's documented Iai Strike opportunity, and link Kain's Lance/Battle Boots alternatives.");
 }
+const zorlinShapeDisc4Candidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.zorlin-shape-daguerreo-candidate");
+const zorlinShapeItem = gameItems.find((item) => item.id === "game-item.zorlin-shape");
+const disc4UpdatedShopsObjective = objectivesById.get("disc-4.return-to-gaia.updated-shops");
+const disc4ReturnShopSection = walkthroughChapters
+  .find((chapter) => chapter.areaId === "disc-4.return-to-gaia")
+  ?.sections.find((section) => section.id === "gaia-return-and-world-map");
+const disc4ZorlinShopStep = disc4ReturnShopSection?.steps.find((step) => step.id === "gaia-return-shop-stock");
+const gamersWikiLimitedItemsSource = sources.find((source) => source.id === "gamerswiki-limited-items");
+const gamersWikiLimitedItemsLink = sourceLinks.find((source) => source.id === "gamerswiki-limited-items");
+if (
+  zorlinShapeDisc4Candidate?.availability !== "window-unverified" ||
+  !zorlinShapeDisc4Candidate.conditions?.includes("Gamers Wiki's Disc III-only shop-equipment list") ||
+  !zorlinShapeDisc4Candidate.sourceIds.includes("gamerswiki-limited-items") ||
+  !zorlinShapeDisc3Path?.sourceIds.includes("gamerswiki-limited-items") ||
+  !zorlinShapeItem?.sourceIds.includes("gamerswiki-limited-items") ||
+  !disc4UpdatedShopsObjective?.sourceIds.includes("gamerswiki-limited-items") ||
+  !disc4ReturnShopSection?.sourceIds.includes("gamerswiki-limited-items") ||
+  !disc4ZorlinShopStep?.text.includes("Gamers Wiki is the same publisher") ||
+  !gamersWikiLimitedItemsSource?.notes.includes("no independent source lineage is assumed") ||
+  !gamersWikiLimitedItemsLink
+) {
+  errors.push("Gamers Wiki's Disc III-only Zorlin Shape table must be linked across the disputed Disc IV candidate, Disc III path, item, Disc IV objective, walkthrough, citation registry, and audit without promoting the seller window to verified.");
+}
 const finalStockAbilityWarning = missablesById.get("missable.disc-3.preparing-to-leave.final-stock-ability-review");
 const finalStockAbilityObjective = objectives.find((objective) => objective.id === "disc-3.preparing-to-leave.final-stock-ability-review");
 const oeilvertMogshopObjectiveId = "disc-3.preparing-to-leave.final-stock-ability-review";

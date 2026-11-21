@@ -884,6 +884,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://ff9.gamers-wiki.jp/items/synthesis/"
   },
   {
+    "id": "gamerswiki-limited-items",
+    "title": "Disc III-only shop equipment list (Japanese)",
+    "url": "https://ff9.gamers-wiki.jp/extra/missable/"
+  },
+  {
     "id": "game8-lindblum-post-attack",
     "title": "Lindblum (After Destruction) Story Route — Final Fantasy IX Guide",
     "url": "https://game8.jp/ff9/325671"

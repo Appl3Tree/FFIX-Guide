@@ -3,6 +3,11 @@
 - [GameFAQs Supplemental Guide by Scizoreon](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/78369) instructs players to view Treno Tradition, Pursuit, Confusion, Unexpected Visitor, Ambition, then Meeting Place, with Steiner alone. This is an independently published PlayStation route that places the player-selectable early Unexpected Visitor after Confusion, before the conservative route's Ambition and Meeting Place. It supports an early viewing opportunity but conflicts on order; it does not establish release-specific behavior.
 - GameFAQs 71891, Jegged, Gamer Guides, and EliteGrindLab agree on Tradition → Pursuit → Confusion → Ambition → Meeting Place → Unexpected Visitor. Keep that multi-source order as the safe route, preserve the Supplemental Guide's alternative in the event/missable notes, and do not infer modern-release behavior from the guide's PlayStation label. FFIX remains uninstalled; no CrossOver or gameplay access was used.
 
+## Gamers Wiki Zorlin Shape Disc IV shop-cutoff cross-check (2026-11-21)
+
+- [Gamers Wiki's Disc III-only shop-equipment list](https://ff9.gamers-wiki.jp/extra/missable/) has a section for equipment that is no longer sold in Disc IV. It says Daguerreo's stock changes on Disc IV and lists Zorlin Shape at Esto Gaza, Daguerreo, Bran Bal, and Pandemonium on Disc III.
+- This table adds scoped counterevidence to Caves of Narshe's Zorlin Shape item page and Disc IV map, which list a 6,000-Gil Daguerreo purchase on Disc IV. The same publisher has a separately registered synthesis list, so this is not counted as independent source lineage. Keep the Disc IV candidate `window-unverified`; published lists do not establish current live stock or build behavior. FFIX remains uninstalled; no CrossOver or gameplay access was used.
+
 ## Gamers Wiki Disc IV Black Cat robe table comparison (2026-11-21)
 
 - [Gamers Wiki's Japanese synthesis list](https://ff9.gamers-wiki.jp/items/synthesis/) says Daguerreo opens on Disc III. Its disc-indexed table lists Cotton Robe (1,000 Gil) and Silk Robe (2,000 Gil) at Black Mage Village on Discs II–III only. It lists Magician Robe (3,000 Gil) at Lindblum, Treno, Alexandria, and Daguerreo on Discs III–IV, but not Black Mage Village. It lists Glutton's Robe (6,000 Gil), White Robe (8,000 Gil), and Black Robe (8,000 Gil) at Daguerreo on Discs III–IV only.

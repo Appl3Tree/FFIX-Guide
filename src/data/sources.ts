@@ -1408,6 +1408,14 @@ export const sources = [
     notes: "The Japanese synthesis list says Daguerreo opens on Disc III. Its Gold Choker (金のチョーカー) row gives Linen Cuirass (800 Gil) + Gold Needle/Soft (100 Gil) for a 1,300-Gil fee and lists Lindblum (Discs II–IV), Treno (II–IV), Black Mage Village (II–IV), and Alexandria (III–IV), but omits Daguerreo. Its robe rows list Cotton Robe for 1,000 Gil and Silk Robe for 2,000 Gil at Black Mage Village on Discs II–III, with other seller windows shown per row; Magician Robe (3,000 Gil) is listed at Lindblum, Treno, Alexandria, and Daguerreo on Discs III–IV, but not Black Mage Village. Glutton's Robe (6,000), White Robe (8,000), and Black Robe (8,000) are listed at Daguerreo on Discs III–IV only, with no Black Mage Village row. The table's Black Mage Village omissions for the latter four recipes and its Disc II–III timing for Cotton and Silk are scoped counterevidence to the separate positive Disc IV Black Cat table, not proof of absent live stock. The page does not identify a platform/build or report a menu check.",
   },
   {
+    id: "gamerswiki-limited-items",
+    title: "Disc III-only shop equipment list (Japanese)",
+    publisher: "Gamers Wiki",
+    url: "https://ff9.gamers-wiki.jp/extra/missable/",
+    accessed: "2026-11-21",
+    notes: "The page's Disc III-only shop-equipment section says Daguerreo's stock changes on Disc IV and lists Zorlin Shape at Esto Gaza, Daguerreo, Bran Bal, and Pandemonium on Disc III. This adds a table-scoped conflict with Caves of Narshe's positive Disc IV Daguerreo listing. The same publisher has a separately registered synthesis table, so no independent source lineage is assumed. The page does not identify a platform/build or report a live menu check.",
+  },
+  {
     id: "game8-lindblum-post-attack",
     title: "Lindblum (After Destruction) Story Route — Final Fantasy IX Guide",
     publisher: "Game8",
