@@ -86,6 +86,21 @@ export const excalibur2CollectionCompatibility: ExcaliburCollectionCompatibility
       label: "GameFAQs Items reference",
     }],
   },
+  {
+    id: "burmecia-post-deadline-pickups",
+    label: "Burmecia pickups after the Excalibur II deadline",
+    detail: "At D1-14 the PS1 FAQ lists Ether, Lightning Staff, Mythril Spear, and Germinas Boots, then says to ignore other Burmecia items. Its route prose explains how to collect the listed hidden Ether and also takes the required Protection Bell. The source gives an intermediate 02:42:22 target after Type A and reaches Disc II at 02:51:05, an 8:43 target interval by subtraction; that is not a separately measured budget for a full city sweep. Its post-challenge Leftovers checklist says to open all remaining chests and search field icons, which indicates its perfect-save plan expects deferred cleanup, but does not map every Burmecia room. Its treasure appendix lists the other city pickups, while a first-hand Disc IV run documents Cancer, two Softs, Ether, Phoenix Down, and Tent plus three unopened Mimic fights. Treat complete post-deadline Burmecia access as intended by the PS1 source but not independently traced or verified across releases; keep the full sweep out of the 12-hour segment and do not promise every old pickup on other builds.",
+    sourceIds: ["gamefaqs-perfect-game-41181", "megane-kangaroo-disc4-burmecia-recovery"],
+    sourceLinks: [{
+      sourceId: "gamefaqs-perfect-game-41181",
+      url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/41181",
+      label: "GameFAQs PS1 Excalibur II Perfect Game guide",
+    }, {
+      sourceId: "megane-kangaroo-disc4-burmecia-recovery",
+      url: "https://megane-kangaroo.blog/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%8A%E3%83%AB%E3%83%95%E3%82%A1%E3%83%B3%E3%82%BF%E3%82%B8%E3%83%BC%EF%BC%99%E3%81%AE%E3%82%84%E3%82%8A%E3%81%93%E3%81%BF%E6%94%BB%E7%95%A5%EF%BD%9E%E3%82%B9%E3%83%AB/",
+      label: "Disc IV Burmecia item-recovery run",
+    }],
+  },
 ];
 
 export const excalibur2TimerEvidence: ExcaliburTimerEvidence[] = [

@@ -4782,7 +4782,7 @@ export const gameItems: GameItem[] = ([
   { id: "game-item.superslick", name: "Superslick", category: "key-item", sourceIds: [...keyItemCatalogSources, "jegged-mognet-central", "cour89-mognet-letters", "gamerguides-mognet-central"], verification: "partial" },
   { id: "game-item.rank-s-medal", name: "Rank S Medal", category: "key-item", sourceIds: [...keyItemCatalogSources, "jegged-treasure-hunter", "gamefaqs-chocobo-hot-cold-ysf-9771", "gamefaqs-achievements-71891"], verification: "partial" },
   { id: "game-item.strategy-guide", name: "Strategy Guide", category: "key-item", sourceIds: [...keyItemCatalogSources, "gamefaqs-ultimate-monster-71891", "cavesofnarshe-ozma", "rpgclassics-ozma"], verification: "partial" },
-  { id: "game-item.protection-bell", name: "Protection Bell", category: "key-item", sourceIds: burmeciaSources, verification: "partial" },
+  { id: "game-item.protection-bell", name: "Protection Bell", category: "key-item", sourceIds: [...burmeciaSources, "gamefaqs-perfect-game-41181"], verification: "partial" },
   { id: "game-item.moccha-coffee", name: "Moccha Coffee", category: "key-item", sourceIds: [...bohdenArchPickupSources, "rpgclassics-coffee"], verification: "partial" },
   { id: "game-item.kirman-coffee", name: "Kirman Coffee", category: "key-item", sourceIds: ["gamefaqs-madain-sari-71891", "jegged-madain-sari", "gamerguides-madain-sari", "flactem-morrid-coffee", "gamerguides-rare-coffees", "rpgclassics-coffee"], verification: "partial" },
   { id: "game-item.mayors-key", name: "Mayor's Key", category: "key-item", sourceIds: ["gamefaqs-morrid-coffees-71891", "gamefaqs-card-tournament-71891", "jegged-rare-coffees", "gamerguides-rare-coffees", "rpgclassics-key-items"], verification: "partial" },
@@ -18303,7 +18303,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     availability: "single-use",
     conditions: "Speak with the wounded soldier in the bedroom and search under the bed.",
     walkthroughObjectiveIds: [treasureSweepObjective],
-    sourceIds: burmeciaSources,
+    sourceIds: [...burmeciaSources, "gamefaqs-perfect-game-41181"],
   },
   {
     id: "item-path.burmecia.ether-hidden",
