@@ -1437,7 +1437,7 @@ export const sources = [
     publisher: "Gamers Wiki",
     url: "https://ff9.gamers-wiki.jp/extra/missable/",
     accessed: "2026-11-21",
-    notes: "The page's Disc III-only shop-equipment section says Daguerreo's stock changes on Disc IV and lists Zorlin Shape at Esto Gaza, Daguerreo, Bran Bal, and Pandemonium on Disc III, and Tiger Fangs at Daguerreo on Disc III. These item rows add table-scoped conflicts with Caves of Narshe's positive Disc IV Daguerreo listings. The same publisher has a separately registered synthesis table, so no independent source lineage is assumed. The page does not identify a platform/build or report a live menu check.",
+    notes: "The page's Disc III-only shop-equipment section says Daguerreo's stock changes on Disc IV and lists Zorlin Shape at Esto Gaza, Daguerreo, Bran Bal, and Pandemonium on Disc III, and Tiger Fangs at Daguerreo on Disc III. Its separate Disc IV shop-loss table lists Silver Gloves at Lindblum (Disc I) and South Gate: Summit Station (Disc II), with a Lindblum synthesis pickup and Black Waltz 3 steal listed separately; Iron Helm is listed at Lindblum (Disc I) and Summit Station (Disc II), with a Dali Underground pickup and Plant Brain steal listed separately. Neither row names a Disc III shop seller. These item-specific rows add table-scoped counterevidence to Caves of Narshe's generic Disc III South Gate listing, but the page is not a complete inventory of every accessible counter, so they do not disprove a separate later seller. The same publisher has a separately registered synthesis table, so no independent source lineage is assumed. The page does not identify a platform/build or report a live menu check.",
   },
   {
     id: "game8-lindblum-post-attack",

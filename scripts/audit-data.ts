@@ -16918,6 +16918,36 @@ if (
 ) {
   errors.push("BradyGames' Summit Station stock table must link its item/price evidence to both Summit paths and the walkthrough while leaving disc timing, the Summit cutoff, and the separate Disc III counter unresolved.");
 }
+if (
+  !gamersWikiLimitedItemsSource?.notes.includes("Its separate Disc IV shop-loss table lists Silver Gloves at Lindblum (Disc I) and South Gate: Summit Station (Disc II)") ||
+  !gamersWikiLimitedItemsSource.notes.includes("Neither row names a Disc III shop seller") ||
+  !gamersWikiLimitedItemsSource.notes.includes("do not disprove a separate later seller") ||
+  !gamersWikiLimitedItemsLink ||
+  !gameItems.find((item) => item.id === "game-item.silver-gloves")?.sourceIds.includes("gamerswiki-limited-items") ||
+  !gameItems.find((item) => item.id === "game-item.iron-helm")?.sourceIds.includes("gamerswiki-limited-items") ||
+  !summitSilverGlovesPath?.sourceIds.includes("gamerswiki-limited-items") ||
+  !summitSilverGlovesPath.conditions?.includes("Gamers Wiki's Japanese Disc IV shop-loss table lists Silver Gloves at Lindblum (Disc I) and South Gate: Summit Station (Disc II)") ||
+  !summitIronHelmPath?.sourceIds.includes("gamerswiki-limited-items") ||
+  !summitIronHelmPath.conditions?.includes("Gamers Wiki's Japanese Disc IV shop-loss table lists Iron Helm at Lindblum (Disc I) and South Gate: Summit Station (Disc II)") ||
+  southGateSilverGlovesCandidate?.availability !== "window-unverified" ||
+  !southGateSilverGlovesCandidate.sourceIds.includes("gamerswiki-limited-items") ||
+  !southGateSilverGlovesCandidate.conditions.includes("does not list a Disc III shop seller") ||
+  !southGateSilverGlovesCandidate.conditions.includes("not a complete inventory that rules out a separate accessible Disc III counter") ||
+  southGateIronHelmCandidate?.availability !== "window-unverified" ||
+  !southGateIronHelmCandidate.sourceIds.includes("gamerswiki-limited-items") ||
+  !southGateIronHelmCandidate.conditions.includes("does not list a Disc III shop seller") ||
+  !southGateIronHelmCandidate.conditions.includes("not a complete inventory that rules out a separate accessible Disc III counter") ||
+  !summitEquipmentWarning?.sourceIds.includes("gamerswiki-limited-items") ||
+  !summitEquipmentWarning.consequence.includes("Gamers Wiki's item-specific Disc IV shop-loss table lists both items at Lindblum (Disc I) and Summit Station (Disc II)") ||
+  !summitEquipmentObjective?.sourceIds.includes("gamerswiki-limited-items") ||
+  !southGateCandidateObjective?.sourceIds.includes("gamerswiki-limited-items") ||
+  !summitStationWalkthroughSection?.sourceIds.includes("gamerswiki-limited-items") ||
+  !summitShopStockStep?.detail.includes("Gamers Wiki's item-specific list dates both shop rows to Lindblum (Disc I) and Summit Station (Disc II)") ||
+  !southGateCandidateWalkthrough?.section.sourceIds.includes("gamerswiki-limited-items") ||
+  !southGateCandidateWalkthrough.step.detail.includes("Gamers Wiki's item-specific Disc IV shop-loss table lists these items only at Lindblum (Disc I) and Summit Station (Disc II)")
+) {
+  errors.push("Gamers Wiki's item-specific Summit seller rows must link to both item records, Summit paths, unresolved Disc III candidates, the inventory warning/objectives, and both walkthroughs without ruling out another later counter.");
+}
 const ff9MatomeLimitedItemsSource = sources.find((source) => source.id === "ff9matome-limited-items");
 const summitSilverGlovesInventoryTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-2.journey-to-treno.silver-gloves");
 const summitIronHelmInventoryTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-2.journey-to-treno.iron-helm");

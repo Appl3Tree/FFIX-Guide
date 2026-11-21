@@ -4824,8 +4824,8 @@ export const gameItems: GameItem[] = ([
   { id: "game-item.cotton-robe", name: "Cotton Robe", category: "equipment", sourceIds: ["cavesofnarshe-ff9-disc-4-map", ...cottonRobeSynthesisSources, "gamefaqs-equipment-33383", "gamefaqs-item-ability-10332", "gamefaqs-synthesis-perfect-60379", "drslice-black-cat-synthesis-disc4", "icksmehl-armlets", "icksmehl-hats", "icksmehl-shops-disc-4", "ffwiki-armor", "ffwiki-synthesis", "gamerswiki-synthesis", "gorillawiki-treno-shops", "neoseeker-black-mage-village"], verification: "partial" },
   { id: "game-item.mythril-fork", name: "Mythril Fork", category: "equipment", sourceIds: [...mythrilForkReferenceSources, "gamefaqs-synthesis-xiamut-38565", "piggyback-ffix-sample-pages"], verification: "partial" },
   { id: "game-item.steepled-hat", name: "Steepled Hat", category: "equipment", sourceIds: [...new Set([...steepledHatSources, ...blackWaltz2StealSources])], verification: "partial" },
-  { id: "game-item.silver-gloves", name: "Silver Gloves", category: "equipment", sourceIds: [...silverGlovesReferenceSources, "ffuniverse-ff9-guide", "strategywiki-summit-station", "ffdic-escutcheon", "ffdic-south-gate-location", "rapla-ff9-armor", "drslice-summit-station-shop", "ff9-kouryaku-limited-purchases", "bradygames-ffix-official-guide"], verification: "partial" },
-  { id: "game-item.iron-helm", name: "Iron Helm", category: "equipment", sourceIds: [...new Set([...ironHelmReferenceSources, ...daliUndergroundSources, ...plantBrainIronHelmStealSources, "ffuniverse-ff9-guide", "strategywiki-summit-station", "ffdic-iron-helm", "ffdic-south-gate-location", "rapla-ff9-armor", "ff9-kouryaku-limited-purchases", "bradygames-ffix-official-guide"]), "drslice-summit-station-shop"], verification: "partial" },
+  { id: "game-item.silver-gloves", name: "Silver Gloves", category: "equipment", sourceIds: [...silverGlovesReferenceSources, "ffuniverse-ff9-guide", "strategywiki-summit-station", "ffdic-escutcheon", "ffdic-south-gate-location", "rapla-ff9-armor", "drslice-summit-station-shop", "ff9-kouryaku-limited-purchases", "bradygames-ffix-official-guide", "gamerswiki-limited-items"], verification: "partial" },
+  { id: "game-item.iron-helm", name: "Iron Helm", category: "equipment", sourceIds: [...new Set([...ironHelmReferenceSources, ...daliUndergroundSources, ...plantBrainIronHelmStealSources, "ffuniverse-ff9-guide", "strategywiki-summit-station", "ffdic-iron-helm", "ffdic-south-gate-location", "rapla-ff9-armor", "ff9-kouryaku-limited-purchases", "bradygames-ffix-official-guide", "gamerswiki-limited-items"]), "drslice-summit-station-shop"], verification: "partial" },
   { id: "game-item.chain-mail", name: "Chain Mail", category: "equipment", sourceIds: chainMailReferenceSources, verification: "partial" },
   { id: "game-item.power-belt", name: "Power Belt", category: "equipment", sourceIds: [...powerBeltReferenceSources, "gorillawiki-treno-shops", "ffexodus-synthesis"], verification: "partial" },
   { id: "game-item.glass-buckle", name: "Glass Buckle", category: "equipment", sourceIds: [...glassBuckleReferenceSources, "gorillawiki-treno-shops"], verification: "partial" },
@@ -22132,6 +22132,8 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     path.method === "shop" && path.shopId === "alexandria.weapon-shop.disc-3-4";
   const isSouthGateEquipmentCandidate = path.id === "item-path.disc-3.aerial-exploration.south-gate.silver-gloves-candidate" ||
     path.id === "item-path.disc-3.aerial-exploration.south-gate.iron-helm-candidate";
+  const isGamersWikiSouthGatePath = (isSummitStationShopPath || isSouthGateEquipmentCandidate) &&
+    ["game-item.silver-gloves", "game-item.iron-helm"].includes(path.itemId);
   const isLindblumAliceDisc2SupplyPath = path.chapterId === "disc-2.return-to-lindblum" &&
     path.shopId === "lindblum.alice-item-shop.disc-2" && lindblumAliceDisc2SupplyItemIds.has(path.itemId);
   const isLindblumDiscIIShopWindowPath = path.chapterId === "disc-2.return-to-lindblum" &&
@@ -22191,6 +22193,9 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   const bradygamesSummitStationNote = isBradygamesSummitStockPath
     ? ` BradyGames' 2001 official guide has a named Summit Station shop table on page 94 listing ${gameItems.find((item) => item.id === path.itemId)?.name ?? path.itemId} for ${path.cost?.amount?.toLocaleString("en-US") ?? "an unrecorded price"} Gil. The table is not labeled by disc and does not state its access window, so this corroborates the named seller, item, and price only.`
     : "";
+  const gamersWikiSouthGateNote = isGamersWikiSouthGatePath
+    ? ` Gamers Wiki's Japanese Disc IV shop-loss table lists ${gameItems.find((item) => item.id === path.itemId)?.name ?? path.itemId} at Lindblum (Disc I) and South Gate: Summit Station (Disc II), and does not list a Disc III shop seller. Its item-specific seller row is counterevidence to a later sale, not a complete inventory that rules out a separate accessible Disc III counter; it shares a publisher with Gamers Wiki's separately registered synthesis table.`
+    : "";
   const game8SummitStationNote = isSummitStationShopPath
     ? " Game8's direct Japanese Disc II Summit Station route lists this product and price in its 20-product purchase table."
     : isSouthGateEquipmentCandidate
@@ -22226,8 +22231,8 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     ...(isRaplaDragonGateLimitedWindowPath || isLindblumAliceDisc2SupplyPath || isLindblumDiscIIShopWindowPath
       ? { availability: "limited-window" as const, recommendedBeforeChapterId: "disc-2.return-to-lindblum" }
       : {}),
-    ...(xiamutNote || dragonGateRemedyScopeNote || raplaDragonGateEquipmentNote || raplaDragonGateSupplyNote || condePetiePriceNote || condePetieInventoryNote || condePetieWindowNote || bradygamesSummitStationNote || game8SummitStationNote || game8LindblumPostAttackNote || lindblumDiscIIShopWindowNote || lindblumDiscIISynthesisWindowNote || ffmasterDisc4BlackCatNote || eliteGrindLabDisc4BlackCatNote
-      ? { conditions: `${path.conditions ?? ""}${xiamutNote ? ` ${xiamutNote}` : ""}${dragonGateRemedyScopeNote}${raplaDragonGateEquipmentNote}${raplaDragonGateSupplyNote}${condePetiePriceNote}${condePetieInventoryNote}${condePetieWindowNote}${bradygamesSummitStationNote}${game8SummitStationNote}${game8LindblumPostAttackNote}${lindblumDiscIIShopWindowNote}${lindblumDiscIISynthesisWindowNote}${ffmasterDisc4BlackCatNote}${eliteGrindLabDisc4BlackCatNote}`.trim() }
+    ...(xiamutNote || dragonGateRemedyScopeNote || raplaDragonGateEquipmentNote || raplaDragonGateSupplyNote || condePetiePriceNote || condePetieInventoryNote || condePetieWindowNote || bradygamesSummitStationNote || gamersWikiSouthGateNote || game8SummitStationNote || game8LindblumPostAttackNote || lindblumDiscIIShopWindowNote || lindblumDiscIISynthesisWindowNote || ffmasterDisc4BlackCatNote || eliteGrindLabDisc4BlackCatNote
+      ? { conditions: `${path.conditions ?? ""}${xiamutNote ? ` ${xiamutNote}` : ""}${dragonGateRemedyScopeNote}${raplaDragonGateEquipmentNote}${raplaDragonGateSupplyNote}${condePetiePriceNote}${condePetieInventoryNote}${condePetieWindowNote}${bradygamesSummitStationNote}${gamersWikiSouthGateNote}${game8SummitStationNote}${game8LindblumPostAttackNote}${lindblumDiscIIShopWindowNote}${lindblumDiscIISynthesisWindowNote}${ffmasterDisc4BlackCatNote}${eliteGrindLabDisc4BlackCatNote}`.trim() }
       : {}),
     ...(isLindblumAliceDisc2SupplyPath
       ? {
@@ -22275,6 +22280,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
       ...(isCondePetieDisc3ShopPath ? ["gamefaqs-on-the-high-seas-71891", "jegged-blue-narciss", "gamefaqs-preparing-to-leave-71891"] : []),
       ...(isSummitStationShopPath || isSouthGateEquipmentCandidate ? ["game8-south-gate-summit-shop"] : []),
       ...(isBradygamesSummitStockPath || isSouthGateEquipmentCandidate ? ["bradygames-ffix-official-guide"] : []),
+      ...(isGamersWikiSouthGatePath ? ["gamerswiki-limited-items"] : []),
       ...(isGame8LindblumPostAttackShopPath ? ["game8-lindblum-post-attack"] : []),
       ...(isGame8LindblumPostAttackShopPath && path.itemId === "game-item.soft" ? ["game8-gold-needle", "ffwiki-translations"] : []),
       ...(isCondePetieWeaponShopPath && drsliceCondePetieWeaponItemIds.has(path.itemId) ? ["drslice-conde-petie-weapons"] : []),

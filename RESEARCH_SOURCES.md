@@ -92,6 +92,11 @@
 - Opa-Til's directly readable [South Gate: Arbs Summit Station map](https://ff9.opatil.com/map/m25.html) labels a Disc II general-shop table and lists Iron Helm for 450 Gil and エスカッション for 720 Gil. The page describes the station visit at the start of Disc II and the Iron Horse departure toward Alexandria Station.
 - This independently supports the station identity and the two prices behind the Summit checkpoint. Together with FFUniverse's matching “South Gate - Rest Stop” heading, it strengthens the hypothesis that Caves of Narshe's generic Disc III South Gate row may be using the Summit Station inventory. The source does not establish the Caves row's origin or rule out another accessible Disc III counter. Linked Opa-Til to both item records and disputed candidate paths; keep those paths `window-unverified` and Summit as the safe checkpoint. FFIX remains uninstalled; no CrossOver or game access was used.
 
+## Gamers Wiki item-specific South Gate seller rows (2026-11-21)
+
+- [Gamers Wiki's Japanese shop-loss list](https://ff9.gamers-wiki.jp/extra/missable/) lists Silver Gloves at Lindblum (Disc I) and South Gate: Summit Station (Disc II), and Iron Helm at Lindblum (Disc I) and Summit Station (Disc II). It lists the Silver Gloves synthesis pickup and Black Waltz 3 steal separately, and the Iron Helm Dali Underground pickup and Plant Brain steal separately; neither shop row names a Disc III seller.
+- This adds item-specific table counterevidence to Caves of Narshe's generic Disc III South Gate listing. The list does not enumerate every accessible counter, so it cannot rule out another Disc III seller; it is from the same publisher as Gamers Wiki's separately registered synthesis list. Linked it to both item records, Summit routes, disputed Disc III candidates, optional stock objective/warning, and walkthroughs. Keep the later routes `window-unverified` and Summit as the safe checkpoint; no live menu or release/build behavior is established.
+
 # Research sources and method
 
 ## Cotton Robe Disc IV Black Cat table and ingredient-access comparison (2026-11-21)
