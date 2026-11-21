@@ -974,6 +974,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/23306"
   },
   {
+    "id": "gamefaqs-mognet-central-19505",
+    "title": "Secrets/Sidequests FAQ — liberationfront",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/19505"
+  },
+  {
     "id": "gamefaqs-optional-route-47344",
     "title": "Final Fantasy IX walkthrough — Shotgunnova",
     "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/47344"
@@ -1937,6 +1942,11 @@ export const sourceLinks: SourceLink[] = [
     "id": "gamefaqs-treno-79143",
     "title": "Treno and Gargan Roo — alternate walkthrough",
     "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/79143/treno-and-gargan-roo"
+  },
+  {
+    "id": "gamefaqs-supplemental-78369",
+    "title": "FFIX Supplemental Guide by Scizoreon",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/78369"
   },
   {
     "id": "ffextreme-treno",

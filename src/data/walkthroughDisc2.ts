@@ -129,7 +129,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "treno-ate-route",
         title: "First visit — follow the ATE route before exploring",
         summary: "The first six ATEs follow a safe screen route. Avoid the Auction House screen and city item sweep until all six are checked.",
-        sourceIds: ["gamefaqs-treno-71891", "gamefaqs-treno-79143", "jegged-treno", "gamerguides-treno", "elitegrindlab-treno", "trueachievements-treno-ate-walkthrough", "trophieshunter-movie-critic", "steam-treno-ate-discussion"],
+        sourceIds: ["gamefaqs-treno-71891", "gamefaqs-treno-79143", "gamefaqs-supplemental-78369", "jegged-treno", "gamerguides-treno", "elitegrindlab-treno", "trueachievements-treno-ate-walkthrough", "trophieshunter-movie-critic", "steam-treno-ate-discussion"],
         steps: [
           {
             id: "treno-save-and-tradition",
@@ -141,7 +141,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "treno-six-screen-ates",
             kind: "cutoff",
             text: "Follow Dagger's path in order: go west for Pursuit, descend the stairs for Confusion, head south for Ambition, return to the entrance and take the right-hand stairs for Meeting Place, then go north one screen for Unexpected Visitor. Do not enter the Auction House or stop for city pickups before the route reaches Unexpected Visitor.",
-            detail: "GameFAQs, Jegged, Gamer Guides, and EliteGrindLab agree on this screen route. GameFAQs 71891 says entering the Auction House closes unviewed ATEs except Unexpected Visitor and Crime and Punishment. GameFAQs 79143 distinguishes an early selectable viewing opportunity from a forced fallback before the north end if it is skipped; FFExtreme corroborates the fallback, and a Steam discussion calls the later occurrence automatic/mandatory near the Auction House. Jegged calls the scene optional, consistent with the early selectable opportunity. Treat the source-reported mode as context-dependent: select it early, while remembering that sources report a forced automatic fallback if unseen. Prompt color and release behavior remain unverified. Trophies Hunter also includes a guide variant that puts Unexpected Visitor before Ambition; the mirror has conflicting order procedures, not proof of release differences. EliteGrindLab's synthesis relays an unnamed guide's additional tower-return fallback for the sixth ATE; the underlying guide is not identified and no accessed route verifies that fallback. Keep the outside-Treno save until all seven are checked.",
+            detail: "GameFAQs, Jegged, Gamer Guides, and EliteGrindLab agree on this screen route. GameFAQs 71891 says entering the Auction House closes unviewed ATEs except Unexpected Visitor and Crime and Punishment. GameFAQs 79143 distinguishes an early selectable viewing opportunity from a forced fallback before the north end if it is skipped; FFExtreme corroborates the fallback, and a Steam discussion calls the later occurrence automatic/mandatory near the Auction House. The PlayStation GameFAQs Supplemental Guide 78369 also supports early selection but places Unexpected Visitor immediately after Confusion, before Ambition and Meeting Place. Preserve that route-order conflict without treating it as release behavior; use the four-guide order as the conservative sequence. Jegged calls the scene optional, consistent with the early selectable opportunity. Treat the mode as context-dependent: select it early, while remembering that sources report a forced automatic fallback if unseen. Prompt color and release behavior remain unverified. Trophies Hunter also includes a guide variant that puts Unexpected Visitor before Ambition; the mirror has conflicting order procedures, not proof of release differences. EliteGrindLab's synthesis relays an unnamed guide's additional tower-return fallback for the sixth ATE; the underlying guide is not identified and no accessed route verifies that fallback. Keep the outside-Treno save until all seven are checked.",
           },
           {
             id: "treno-power-belt-intercept",
@@ -259,13 +259,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         title: "Gargan Roo — Mochos, chests, and party preparation",
         summary: "Make the Mognet handoff, search both branches, then choose whether optional leveling fits before the outbound ride.",
         preparationGuidance: garganRooLevelingPreparationGuidance,
-        sourceIds: ["gamefaqs-treno-71891", "gamefaqs-perfect-game-41181", "gamefaqs-items-71891", "gamefaqs-shops-71891", "jegged-forks", "elitegrindlab-gargan-roo", "rpgclassics-gargan-roo", "gamerguides-gargan-roo"],
+        sourceIds: ["gamefaqs-treno-71891", "gamefaqs-perfect-game-41181", "gamefaqs-items-71891", "gamefaqs-shops-71891", "jegged-forks", "elitegrindlab-gargan-roo", "rpgclassics-gargan-roo", "gamerguides-gargan-roo", "gamefaqs-mognet-central-19505", "cour89-mognet-letters", "gamerguides-mognet-central"],
         steps: [
           {
             id: "journey-cleyra-mochos-letter",
             kind: "optional",
             text: "At the entrance save point, speak with Mochos, deliver Nazna's letter if you accepted it at Summit Station, equip Antibody on Dagger and Steiner if available, and save.",
-            detail: "Mochos is beside the entrance. This is the final walkable stop for this handoff: the outbound ride ends free exploration, and the later transit is scripted. The letter is an optional Mognet completion objective; whether skipping it blocks a later reward has not been verified.",
+            detail: "Mochos is beside the entrance. This is the final walkable stop for this handoff: the outbound ride ends free exploration, and the later transit is scripted. For Mognet Central, Cour89 says only deliveries #22–27 are required and Gamer Guides says earlier letters have no bearing; an older GameFAQs PlayStation FAQ instead says at least half of the 27 deliveries are needed. That threshold conflict does not identify this letter as an individual prerequisite. Keep it for optional mail completion, and do not count on retrieving this handoff after the ride.",
             objectiveIds: ["disc-2.journey-to-cleyra.nazna-letter"],
           },
           {
@@ -689,7 +689,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "pinnacle-rocks-arrival-and-monty",
         title: "Crash site — Monty, Mognet, and Mythril Vest",
         summary: "Complete the letter handoff before following the forest paths toward the exit.",
-        sourceIds: ["gamefaqs-pinnacle-rocks-71891", "jegged-pinnacle-rocks", "gamerguides-pinnacle-rocks", "rpgclassics-pinnacle-rocks", "flactem-mognet", "gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "jegged-world-map-zaghnol", "gamefaqs-item-locations-54996", "cavesofnarshe-pinnacle-rocks", "cavesofnarshe-enemies", "elitegrindlab-pinnacle-rocks", "rpgclassics-bestiary-n-s", "opatil-steal-list", "opatil-drop-list"],
+        sourceIds: ["gamefaqs-pinnacle-rocks-71891", "jegged-pinnacle-rocks", "gamerguides-pinnacle-rocks", "rpgclassics-pinnacle-rocks", "flactem-mognet", "gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "jegged-world-map-zaghnol", "gamefaqs-item-locations-54996", "cavesofnarshe-pinnacle-rocks", "cavesofnarshe-enemies", "elitegrindlab-pinnacle-rocks", "rpgclassics-bestiary-n-s", "opatil-steal-list", "opatil-drop-list", "gamefaqs-mognet-central-19505", "cour89-mognet-letters", "gamerguides-mognet-central"],
         steps: [
           {
             id: "pinnacle-rocks-monty-mosh-letter",
@@ -758,7 +758,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "pinnacle-rocks-ramuh-and-exit",
         title: "Ramuh's test — Peridot and final departure",
         summary: "Complete the optional summon scene, return to Monty for the new letter, then take the story exit.",
-        sourceIds: ["gamefaqs-pinnacle-rocks-71891", "jegged-pinnacle-rocks", "gamerguides-pinnacle-rocks", "elitegrindlab-pinnacle-rocks", "rpgclassics-pinnacle-rocks"],
+        sourceIds: ["gamefaqs-pinnacle-rocks-71891", "jegged-pinnacle-rocks", "gamerguides-pinnacle-rocks", "elitegrindlab-pinnacle-rocks", "rpgclassics-pinnacle-rocks", "gamefaqs-mognet-central-19505", "cour89-mognet-letters", "gamerguides-mognet-central"],
         steps: [
           {
             id: "pinnacle-rocks-ramuh-story-order",
@@ -771,7 +771,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "pinnacle-rocks-stiltzkin-letter",
             kind: "cutoff",
             text: "After Ramuh's scene, return to Monty and choose Mognet to read the new letter from Stiltzkin. Do this before leaving the area.",
-            detail: "The letter appears after Ramuh's sequence; Monty does not offer it during the initial arrival conversation. Its effect on the later Mognet Central objective has not been verified.",
+            detail: "The letter appears after Ramuh's sequence; Monty does not offer it during the initial arrival conversation. Cour89 says only deliveries #22–27 are needed for Mognet Central and Gamer Guides says earlier letters have no bearing; an older GameFAQs PlayStation FAQ reports a 50% threshold across 27 deliveries. The sources disagree about the count rule, but none names this individual story letter as a required final-chain delivery.",
             objectiveIds: ["disc-2.pinnacle-rocks.stiltzkin-letter"],
           },
           {

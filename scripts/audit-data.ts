@@ -1560,6 +1560,8 @@ const balambGardenTrenoAteSource = sources.find((source) => source.id === "balam
 const kouryakukuukanTrenoAteSource = sources.find((source) => source.id === "kouryakukuukan-treno-ate");
 const kinkomaTrenoAteSource = sources.find((source) => source.id === "kinkoma-ate-guide");
 const atwikiXboxOneAchievementsSource = sources.find((source) => source.id === "atwiki-xboxone-achievements");
+const gamefaqsTrenoSupplementalSource = sources.find((source) => source.id === "gamefaqs-supplemental-78369");
+const gamefaqsTrenoSupplementalLink = sourceLinks.find((source) => source.id === "gamefaqs-supplemental-78369");
 const trenoAteSection = walkthroughChapters
   .flatMap((chapter) => chapter.sections)
   .find((section) => section.id === "treno-ate-route");
@@ -1577,9 +1579,10 @@ if (
   !trenoFirstSixCutoff.trigger.includes("source-reported context-dependent route behavior") ||
   !trenoFirstSixCutoff.trigger.includes("prompt color and release-specific behavior as unverified") ||
   !trenoFirstSixCutoff.trigger.includes("underlying guide is not identified") ||
+  !trenoFirstSixCutoff.trigger.includes("GameFAQs Supplemental Guide 78369") ||
   trenoFirstSixCutoff.missableIds.length !== 1 ||
   trenoFirstSixCutoff.missableIds[0] !== trenoAteWarning?.id ||
-  !["gamefaqs-treno-71891", "gamefaqs-treno-79143", "ffextreme-treno", "jegged-treno", "gamerguides-treno", "elitegrindlab-treno", "trueachievements-treno-ate-walkthrough", "trophieshunter-movie-critic"].every((sourceId) => trenoFirstSixCutoff.sourceIds.includes(sourceId)) ||
+  !["gamefaqs-treno-71891", "gamefaqs-treno-79143", "gamefaqs-supplemental-78369", "ffextreme-treno", "jegged-treno", "gamerguides-treno", "elitegrindlab-treno", "trueachievements-treno-ate-walkthrough", "trophieshunter-movie-critic"].every((sourceId) => trenoFirstSixCutoff.sourceIds.includes(sourceId)) ||
   trenoFinalAteCutoff?.certainty !== "source-supported" ||
   !trenoFinalAteCutoff.trigger.includes("After Doctor Tot opens") ||
   !trenoFinalAteCutoff.trigger.includes("before entering Gargan Roo") ||
@@ -1606,6 +1609,15 @@ if (
   !trenoAteWarning.note.includes("Trophies Hunter checklist repeats it") ||
   !trenoAteWarning.note.includes("neither the mirror nor other inspected routes confirms that fallback") ||
   !trenoAteWarning.note.includes("underlying guide is not identified") ||
+  !trenoAteWarning.note.includes("PlayStation GameFAQs Supplemental Guide 78369") ||
+  !trenoAteWarning.sourceIds.includes("gamefaqs-supplemental-78369") ||
+  !objectivesById.get("disc-2.treno.ates")?.sourceIds.includes("gamefaqs-supplemental-78369") ||
+  !trenoAteSection?.sourceIds.includes("gamefaqs-supplemental-78369") ||
+  !trenoFirstSixStep?.detail.includes("GameFAQs Supplemental Guide 78369") ||
+  !gamefaqsTrenoSupplementalSource?.notes.includes("Unexpected Visitor") ||
+  !gamefaqsTrenoSupplementalSource.notes.includes("Confusion, Unexpected Visitor, Ambition") ||
+  !gamefaqsTrenoSupplementalSource.notes.includes("retain the multi-source conservative order") ||
+  !gamefaqsTrenoSupplementalLink ||
   !trenoAteWarning.recovery.includes("not verified rescue guarantees") ||
   !trenoAteWarning.recovery.includes("one Steam discussion report it is forced/automatic") ||
   !trenoAteWarning.recovery.includes("Kinkoma's PS4 guide lists disappearance at the first Gargant ride") ||
@@ -1975,8 +1987,10 @@ if (
   trenoUnexpectedVisitorEvent?.triggerMode !== "context-dependent" ||
   !trenoUnexpectedVisitorEvent.sourceIds.includes("gamefaqs-treno-79143") ||
   !trenoUnexpectedVisitorEvent.sourceIds.includes("ffextreme-treno") ||
+  !trenoUnexpectedVisitorEvent.sourceIds.includes("gamefaqs-supplemental-78369") ||
   !trenoUnexpectedVisitorEvent.sourceIds.includes("steam-treno-ate-discussion") ||
   !trenoUnexpectedVisitorEvent.note?.includes("Mark the mode context-dependent") ||
+  !trenoUnexpectedVisitorEvent.note.includes("PlayStation Supplemental Guide 78369") ||
   !trenoUnexpectedVisitorEvent.trigger.includes("select Unexpected Visitor at the early prompt") ||
   trenoCrimeAndPunishmentEvent?.triggerMode !== "player-selected" ||
   !trenoCrimeAndPunishmentEvent.sourceIds.includes("rpgclassics-treno") ||
@@ -14707,7 +14721,12 @@ const earlierMognetLetterWarnings = [
 ];
 for (const warningId of earlierMognetLetterWarnings) {
   const warning = missables.find((missable) => missable.id === warningId);
-  if (!warning?.sourceIds.includes("gamerguides-mognet-central") || !warning.note?.includes("Pre-Disc IV letters do not block the Disc IV Mognet Central repair chain")) {
+  if (
+    !warning?.sourceIds.includes("gamerguides-mognet-central")
+    || !warning.sourceIds.includes("cour89-mognet-letters")
+    || !warning.sourceIds.includes("gamefaqs-mognet-central-19505")
+    || !warning.note?.includes("Mognet repair scope is disputed")
+  ) {
     errors.push(`${warningId} must cite the Disc IV-only Mognet chain and keep earlier letters optional to that repair.`);
   }
 }
@@ -14739,9 +14758,12 @@ if (
   || !mogrichLetterWarning?.classification.includes("conditional")
   || !mogrichLetterWarning.consequence.includes("at least level 21")
   || !mogrichLetterWarning.consequence.includes("do not establish the earliest unlock")
-  || !mogrichLetterWarning.consequence.includes("does not block the separate Disc IV Mognet Central repair chain")
+  || !mogrichLetterWarning.consequence.includes("Gamer Guides says earlier mail has no bearing")
+  || !mogrichLetterWarning.consequence.includes("older GameFAQs PlayStation FAQ")
+  || !mogrichLetterWarning.consequence.includes("not named as an individual repair prerequisite")
   || !mogrichLetterWarning.recovery.includes("later Treno visit remains unverified")
   || !mogrichLetterWarning.sourceIds.includes("gamerguides-mognet-central")
+  || !mogrichLetterWarning.sourceIds.includes("gamefaqs-mognet-central-19505")
   || !mogrichLetterWarning.sourceIds.includes("playonline-guide-fr-fhiprace")
   || !mogrichLetterWarning.sourceIds.includes("gamefaqs-hippaul-racing-10181")
   || mogrichLetterCutoff?.certainty !== "conservative"
@@ -14902,12 +14924,16 @@ if (
     "disc-3.aerial-exploration->disc-1.alexandria",
     "disc-1.alexandria->disc-4.return-to-gaia",
   ].join("|")
-  || !mognetRepairRoute?.summary.includes("deliveries #22–27")
-  || !mognetRepairRoute.summary.includes("not all 27")
+  || !mognetRepairRoute?.summary.includes("Protect Ring")
+  || !mognetRepairRoute.summary.includes("Return to the Invincible")
   || !mognetRepairRoute.sourceIds.includes("gamefaqs-return-to-gaia-71891")
-  || mognetRepairRoute.sourceIds.includes("jegged-mognet-central")
-  || mognetRepairRoute.sourceIds.includes("cour89-mognet-letters")
+  || ["jegged-mognet-central", "cour89-mognet-letters", "gamerguides-mognet-central", "gamefaqs-mognet-central-19505"].some((sourceId) => mognetRepairRoute.sourceIds.includes(sourceId))
+  || !mognetRepairSection?.summary.includes("deliveries #22–27")
+  || !mognetRepairSection.summary.includes("Gamer Guides says earlier letters have no bearing")
+  || !mognetRepairSection.summary.includes("at least half of the 27 deliveries are required")
   || !mognetRepairSection?.sourceIds.includes("cour89-mognet-letters")
+  || !mognetRepairSection.sourceIds.includes("gamerguides-mognet-central")
+  || !mognetRepairSection.sourceIds.includes("gamefaqs-mognet-central-19505")
   || !mognetRepairSection.sourceIds.includes("gamefaqs-ipsens-castle-71891")
   || !mognetRepairSection.sourceIds.includes("elitegrindlab-ipsens-castle")
   || mognetLetterObjectiveIds.some((id) => !objectivesById.get(id)?.sourceIds.includes("cour89-mognet-letters")
@@ -14920,7 +14946,9 @@ if (
   || !mognetLetterSteps[2]?.detail?.includes("150 Gil")
   || !mognetLetterSteps[5]?.text.includes("#27")
   || !mognetLetterSteps[3]?.detail?.includes("Quina")
-  || !mognetLetterSteps[5]?.detail?.includes("all 27 numbered letters")
+  || !mognetLetterSteps[5]?.detail?.includes("Cour89 and Gamer Guides say completing letters #22–27 is enough")
+  || !mognetLetterSteps[5]?.detail?.includes("older GameFAQs PlayStation FAQ says at least 50% of the 27 deliveries are needed")
+  || !mognetLetterSteps[5]?.detail?.includes("separate optional maximum-count goal")
   || !objectivesById.get(mognetSuperslickObjectiveId)?.sourceIds.includes("jegged-mognet-central")
   || !mognetSuperslickStep?.objectiveIds?.includes(mognetSuperslickObjectiveId)
   || !wellLubricatedAchievement?.guideObjectiveIds?.includes(mognetSuperslickObjectiveId)
@@ -15005,10 +15033,15 @@ if (
   || !mozmeLetterObjective?.sourceIds.includes("cour89-pandemonium")
   || moorockLetterWarning?.objectiveId !== mozmeLetterObjective?.id
   || !moorockLetterWarning?.classification.includes("recoverable-later")
-  || !moorockLetterWarning.consequence.includes("does not block Mognet Central")
+  || !moorockLetterWarning.consequence.includes("optional maximum-count goal of 27")
+  || !moorockLetterWarning.consequence.includes("Cour89 says deliveries #22–27 suffice")
+  || !moorockLetterWarning.consequence.includes("older GameFAQs PlayStation FAQ reports a 50% threshold across 27 deliveries")
+  || !moorockLetterWarning.consequence.includes("not named as an individual repair prerequisite")
   || !moorockLetterWarning.deadline.includes("before passing through Pandemonium's Maze")
   || !moorockLetterWarning.nextAvailability?.includes("Moorock offers the same letter in the Pandemonium Hall")
   || !moorockLetterWarning.sourceIds.includes("cour89-mognet-letters")
+  || !moorockLetterWarning.sourceIds.includes("gamerguides-mognet-central")
+  || !moorockLetterWarning.sourceIds.includes("gamefaqs-mognet-central-19505")
   || !moorockLetterCutoff?.missableIds.includes(moorockLetterWarning.id)
   || moorockLetterCutoff?.certainty !== "source-supported"
   || !branBalMoorockStep?.detail?.includes("same #21 letter")

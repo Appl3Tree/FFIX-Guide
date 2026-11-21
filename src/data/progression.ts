@@ -1055,7 +1055,7 @@ export const gameRouteEdges: GameRouteEdge[] = [
     fromChapterId: "disc-1.alexandria",
     toChapterId: "disc-4.return-to-gaia",
     relationship: "rejoin",
-    summary: "With Superslick from Ruby, use an Ocean-capable Chocobo and a Dead Pepper to enter Mognet Central, give the item to Artemicion, and claim the Protect Ring. Return to the Invincible to resume Gaia exploration. The optional repair needs only deliveries #22–27, not all 27 Mognet letters.",
+    summary: "With Superslick from Ruby, use an Ocean-capable Chocobo and a Dead Pepper to enter Mognet Central, give the item to Artemicion, and claim the Protect Ring. Return to the Invincible to resume Gaia exploration.",
     sourceIds: ["gamefaqs-return-to-gaia-71891"],
   },
   {
@@ -1566,9 +1566,9 @@ export const gameRouteCutoffs: GameRouteCutoff[] = [
     edgeId: "story.treno-to-journey-to-cleyra",
     title: "Treno first-six ATE safe route",
     certainty: "conservative",
-    trigger: "For the conservative screen-order route, view Treno Tradition, Pursuit, Confusion, Ambition, Meeting Place, and Unexpected Visitor before the city pickup sweep and Doctor Tot's story sequence. GameFAQs 71891 says the Auction House closes unviewed scenes except Unexpected Visitor and Crime and Punishment. GameFAQs 79143 distinguishes an early viewing opportunity from forced playback before the north end of the screen if the scene is skipped; FFExtreme corroborates that fallback, and a Steam discussion and one Trophies Hunter guide variant report automatic playback near the Auction House. This supports source-reported context-dependent route behavior: select the early prompt, while treating prompt color and release-specific behavior as unverified. Trophies Hunter embeds conflicting Treno order variants; its PC/Xbox One page label does not establish release-specific behavior. EliteGrindLab relays an unnamed guide's report that the sixth ATE is forced on tower return, but the underlying guide is not identified and the fallback is not directly verified.",
+    trigger: "For the conservative screen-order route, view Treno Tradition, Pursuit, Confusion, Ambition, Meeting Place, and Unexpected Visitor before the city pickup sweep and Doctor Tot's story sequence. GameFAQs 71891 says the Auction House closes unviewed scenes except Unexpected Visitor and Crime and Punishment. Unexpected Visitor's early selectable opportunity and forced north-screen fallback are source-reported context-dependent route behavior: GameFAQs 79143 describes both phases if the scene is skipped, FFExtreme corroborates the fallback, and a Steam discussion and one Trophies Hunter guide variant report automatic playback near the Auction House. GameFAQs Supplemental Guide 78369 instead directs players to view Unexpected Visitor after Confusion and before Ambition and Meeting Place; preserve this published route-order conflict without treating it as release behavior. Select the early prompt, while treating prompt color and release-specific behavior as unverified. Trophies Hunter embeds conflicting Treno order variants; its PC/Xbox One page label does not establish release-specific behavior. EliteGrindLab relays an unnamed guide's report that the sixth ATE is forced on tower return, but the underlying guide is not identified and the fallback is not directly verified.",
     missableIds: ["missable.disc-2.treno.ates"],
-    sourceIds: ["gamefaqs-treno-71891", "gamefaqs-treno-79143", "ffextreme-treno", "jegged-treno", "gamerguides-treno", "elitegrindlab-treno", "trueachievements-treno-ate-walkthrough", "trophieshunter-movie-critic", "steam-treno-ate-discussion"],
+    sourceIds: ["gamefaqs-treno-71891", "gamefaqs-treno-79143", "gamefaqs-supplemental-78369", "ffextreme-treno", "jegged-treno", "gamerguides-treno", "elitegrindlab-treno", "trueachievements-treno-ate-walkthrough", "trophieshunter-movie-critic", "steam-treno-ate-discussion"],
   },
   {
     id: "cutoff.treno.tower-exit-crime-and-punishment",

@@ -277,8 +277,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
       {
         id: "gaia-return-mognet-central",
         title: "Repair Mognet Central — complete the late letter chain",
-        summary: "Disc IV allows a fresh letter route even if some earlier optional Mognet deliveries were skipped. The final Superslick exchange repairs the machine and awards a Protect Ring.",
-        sourceIds: ["gamefaqs-return-to-gaia-71891", "jegged-mognet-central", "gamefaqs-kupo-nuts-71891", "ff9-kouryaku-disc4", "megane-kangaroo-disc4-burmecia-recovery", "cour89-mognet-letters", "gamefaqs-ipsens-castle-71891", "elitegrindlab-ipsens-castle", "icksmehl-shops-disc-4", "ffwiki-magic-tag", "gamefaqs-moogle-faq-23306", "ffwiki-shops", "ffwiki-translations", "ffdic-mois", "ffuniverse-ff9-guide", "rapla-ff9-shops-disc3-4", "cavesofnarshe-ff9-disc-4-map", "opatil-ipsens-castle-map"],
+        summary: "The repair uses a distinct Disc IV letter route. Cour89 says deliveries #22–27 suffice and Gamer Guides says earlier letters have no bearing, while an older GameFAQs PlayStation FAQ says at least half of the 27 deliveries are required; the guide preserves this source conflict. The final Superslick exchange repairs the machine and awards a Protect Ring.",
+        sourceIds: ["gamefaqs-return-to-gaia-71891", "jegged-mognet-central", "gamefaqs-kupo-nuts-71891", "ff9-kouryaku-disc4", "megane-kangaroo-disc4-burmecia-recovery", "cour89-mognet-letters", "gamerguides-mognet-central", "gamefaqs-mognet-central-19505", "gamefaqs-ipsens-castle-71891", "elitegrindlab-ipsens-castle", "icksmehl-shops-disc-4", "ffwiki-magic-tag", "gamefaqs-moogle-faq-23306", "ffwiki-shops", "ffwiki-translations", "ffdic-mois", "ffuniverse-ff9-guide", "rapla-ff9-shops-disc3-4", "cavesofnarshe-ff9-disc-4-map", "opatil-ipsens-castle-map"],
         steps: [
           {
             id: "gaia-return-burmecia-old-pickups",
@@ -291,7 +291,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "gaia-return-mognet-letter-22",
             kind: "optional",
             text: "Begin the Disc IV chain with Kupo in Alexandria's Steeple, then deliver letter #22 to Atla in Burmecia's back vault. Atla gives you letter #23 for Mogryo.",
-            detail: "Cour89 numbers these six deliveries #22–27 and says they suffice to restore Mognet Central. Earlier optional mail is not required for this new chain. While at Atla, check his Disc IV Mogshop stock; Headgear costs 330 Gil and Steepled Hat costs 260 Gil.",
+            detail: "Cour89 numbers these six deliveries #22–27 and says they suffice to restore Mognet Central; Gamer Guides likewise says earlier letters have no bearing. An older GameFAQs PlayStation side-quest FAQ instead claims at least 50% of the 27 deliveries are required. Keep the published-source conflict visible; no direct game check was performed. While at Atla, check his Disc IV Mogshop stock; Headgear costs 330 Gil and Steepled Hat costs 260 Gil.",
             objectiveIds: ["disc-4.return-to-gaia.mognet-letter-22"],
           },
           {
@@ -325,7 +325,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "gaia-return-mognet-letter-27",
             kind: "optional",
             text: "Return to Kupo in Alexandria's Steeple and deliver Noggy's letter #27. Kupo tells you that Ruby has the item needed to repair Mognet Central.",
-            detail: "Completing letters #22–27 is enough for the repair quest. Deliver all 27 numbered letters only if you are pursuing the separate maximum-count goal.",
+            detail: "Cour89 and Gamer Guides say completing letters #22–27 is enough for the repair quest; an older GameFAQs PlayStation FAQ says at least 50% of the 27 deliveries are needed. The guide preserves this unresolved source conflict. Track all 27 numbered letters as a separate optional maximum-count goal.",
             objectiveIds: ["disc-4.return-to-gaia.mognet-letter-27"],
           },
           {

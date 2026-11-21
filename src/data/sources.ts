@@ -3037,7 +3037,15 @@ export const sources = [
     publisher: "Gamer Guides",
     url: "https://www.gamerguides.com/final-fantasy-ix/guide/side-quests/misc-side-quests/mognet-central",
     accessed: "2026-10-25",
-    notes: "Explicitly says the letters from earlier discs have no bearing on the Disc IV Mognet Central repair quest, then lists its separate Kupo–Atla–Mogryo–Kumool–Mois–Noggy–Kupo chain, Superslick, and Protect Ring reward. This supports treating earlier letters as optional story entries for this quest; direct game/version verification remains open.",
+    notes: "Explicitly says the letters from earlier discs have no bearing on the Disc IV Mognet Central repair quest, then lists its separate Kupo–Atla–Mogryo–Kumool–Mois–Noggy–Kupo chain, Superslick, and Protect Ring reward. Cour89 independently says deliveries #22–27 alone suffice. Both conflict with an older GameFAQs PlayStation side-quest FAQ's claim that at least half of the 27 listed deliveries are needed. Preserve this published-source conflict; direct game/version verification remains open.",
+  },
+  {
+    id: "gamefaqs-mognet-central-19505",
+    title: "Secrets/Sidequests FAQ — liberationfront",
+    publisher: "GameFAQs",
+    url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/19505",
+    accessed: "2026-11-21",
+    notes: "Original PlayStation side-quest FAQ lists the 27 Mognet deliveries and says at least 50% are needed to repair Mognet Central. It lists the six Disc IV chain deliveries separately but does not say which earlier deliveries count toward the threshold. This conflicts with Cour89's statement that deliveries #22–27 alone suffice and Gamer Guides' statement that earlier letters have no bearing. Keep the requirement disputed; the FAQ is published-route evidence, not direct game verification.",
   },
   {
     id: "cour89-mognet-letters",
@@ -3142,6 +3150,14 @@ export const sources = [
     url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/79143/treno-and-gargan-roo",
     accessed: "2026-10-25",
     notes: "An alternate original PlayStation Excalibur II route distinguishes an early optional viewing opportunity from a forced fallback: players may watch Unexpected Visitor on the northward route, but the guide says it will force the player to watch it before they reach the north end of that screen if skipped. FFExtreme independently describes the fallback. Together these support a context-dependent route mode; the exact prompt color and modern-release behavior remain unverified, and this guide does not establish EliteGrindLab's separate tower-return claim.",
+  },
+  {
+    id: "gamefaqs-supplemental-78369",
+    title: "FFIX Supplemental Guide by Scizoreon",
+    publisher: "GameFAQs",
+    url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/78369",
+    accessed: "2026-11-21",
+    notes: "The PlayStation supplemental guide says to choose Treno Tradition, Pursuit, Confusion, Unexpected Visitor, Ambition, then Meeting Place, with Steiner alone. This independently supports an early player-selected Unexpected Visitor opportunity but conflicts with GameFAQs 71891, Jegged, Gamer Guides, and EliteGrindLab, which put Ambition and Meeting Place before Unexpected Visitor. It is a published route variant, not proof of release-specific behavior; retain the multi-source conservative order.",
   },
   {
     id: "ffextreme-treno",
