@@ -16734,6 +16734,7 @@ const strategyWikiSummitStationSource = sources.find((source) => source.id === "
 const drSliceSummitStationSource = sources.find((source) => source.id === "drslice-summit-station-shop");
 const game8SummitStationSource = sources.find((source) => source.id === "game8-south-gate-summit-shop");
 const bradygamesOfficialGuideSource = sources.find((source) => source.id === "bradygames-ffix-official-guide");
+const neoseekerSouthGateSource = sources.find((source) => source.id === "neoseeker-item-locations-182566");
 const cour89SouthGateSource = sources.find((source) => source.id === "cour89-south-gate");
 const cour89LimitedShopsSource = sources.find((source) => source.id === "cour89-limited-shops");
 const cour89SilverGlovesSource = sources.find((source) => source.id === "cour89-silver-gloves");
@@ -17074,17 +17075,25 @@ if (
   southGateSilverGlovesCandidate?.availability !== "window-unverified" ||
   !southGateSilverGlovesCandidate.sourceIds.includes("bradygames-ffix-official-guide") ||
   !southGateSilverGlovesCandidate.conditions.includes("does not rule out a separate accessible Disc III equipment counter") ||
+  !southGateSilverGlovesCandidate.sourceIds.includes("neoseeker-item-locations-182566") ||
   southGateIronHelmCandidate?.availability !== "window-unverified" ||
   !southGateIronHelmCandidate.sourceIds.includes("bradygames-ffix-official-guide") ||
   !southGateIronHelmCandidate.conditions.includes("does not rule out a separate accessible Disc III equipment counter") ||
+  !southGateIronHelmCandidate.sourceIds.includes("neoseeker-item-locations-182566") ||
+  !neoseekerSouthGateSource?.notes.includes("Search-indexed South Gate sections separately label Bohden Station Medicine Shop, Summit Station Shop, and South Gate North Station's Item Shop Vega") ||
+  !neoseekerSouthGateSource.notes.includes("Direct retrieval returned 403; these excerpts provide table-heading context only") ||
+  !southGateSilverGlovesCandidate.conditions.includes("Neoseeker's search-indexed Xenomic Item Location Guide separates the Bohden Station Medicine Shop and North Station Item Shop VEGA consumables from its Summit Station equipment list") ||
+  !southGateIronHelmCandidate.conditions.includes("Neoseeker's search-indexed Xenomic Item Location Guide separates the Bohden Station Medicine Shop and North Station Item Shop VEGA consumables from its Summit Station equipment list") ||
   !summitStationWalkthroughSection?.sourceIds.includes("bradygames-ffix-official-guide") ||
   !summitShopStockStep?.detail.includes("BradyGames' 2001 official guide's table of contents places Summit Station under Disc Two") ||
   !summitShopStockStep.detail.includes("next South Gate, North Station section names Item Shop VEGA") ||
   !southGateCandidateWalkthrough?.section.sourceIds.includes("bradygames-ffix-official-guide") ||
+  !southGateCandidateWalkthrough.section.sourceIds.includes("neoseeker-item-locations-182566") ||
   !southGateCandidateWalkthrough.step.detail.includes("BradyGames' 2001 official guide's table of contents places Summit Station under Disc Two") ||
+  !southGateCandidateWalkthrough.step.detail.includes("Neoseeker's indexed Xenomic Item Location Guide also separates the Bohden Station Medicine Shop and North Station Item Shop VEGA consumables from its Summit Station equipment list") ||
   !southGateCandidateWalkthrough.step.detail.includes("does not rule out a separate accessible Disc III equipment counter")
 ) {
-  errors.push("BradyGames' Disc II Summit and North Station shop context must link its item/price evidence to both Summit paths and both walkthroughs while leaving the exact Summit cutoff and separate Disc III equipment counter unresolved.");
+  errors.push("BradyGames and Neoseeker South Gate shop context must link their scoped station/item evidence to both Summit paths and the aerial walkthrough while leaving the exact Summit cutoff and separate Disc III equipment counter unresolved.");
 }
 if (
   !gamersWikiLimitedItemsSource?.notes.includes("Its separate Disc IV shop-loss table lists Silver Gloves at Lindblum (Disc I) and South Gate: Summit Station (Disc II)") ||

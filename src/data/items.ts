@@ -22217,6 +22217,9 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     : isSouthGateEquipmentCandidate
       ? " Game8's direct Japanese Disc II Summit Station route independently lists the same 20 products and prices as Caves of Narshe's generic Disc III South Gate table, including Silver Gloves (720 Gil) and Iron Helm (450 Gil). BradyGames' 2001 official guide's table of contents places Summit Station under Disc Two; its named table lists both products at matching prices, and its following North Station section names VEGA as an Item Shop with recovery supplies. This is published Disc II route context, not an inventory for the other South Gate stations. Along with Game8, it strengthens a table-attribution inference but does not rule out a separate accessible Disc III equipment counter; keep this candidate window-unverified."
       : "";
+  const neoseekerSouthGateStationNote = isSouthGateEquipmentCandidate
+    ? " Neoseeker's search-indexed Xenomic Item Location Guide separates the Bohden Station Medicine Shop and North Station Item Shop VEGA consumables from its Summit Station equipment list, which includes Silver Gloves and Iron Helm. Direct retrieval returned 403; this is indexed table-heading evidence only and does not date later stock or establish Disc III access."
+    : "";
   const game8LindblumPostAttackNote = isGame8LindblumPostAttackShopPath
     ? path.itemId === "game-item.stardust-rod"
       ? " Game8's Japanese post-attack Lindblum table lists Stardust Rod for 760 Gil, matching Xiamut and differing from the 750-Gil GameFAQs Shops value used here; check the displayed price."
@@ -22247,8 +22250,8 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     ...(isRaplaDragonGateLimitedWindowPath || isLindblumAliceDisc2SupplyPath || isLindblumDiscIIShopWindowPath
       ? { availability: "limited-window" as const, recommendedBeforeChapterId: "disc-2.return-to-lindblum" }
       : {}),
-    ...(xiamutNote || dragonGateRemedyScopeNote || raplaDragonGateEquipmentNote || raplaDragonGateSupplyNote || condePetiePriceNote || condePetieInventoryNote || condePetieWindowNote || bradygamesSummitStationNote || gamersWikiSouthGateNote || game8SummitStationNote || game8LindblumPostAttackNote || lindblumDiscIIShopWindowNote || lindblumDiscIISynthesisWindowNote || ffmasterDisc4BlackCatNote || eliteGrindLabDisc4BlackCatNote
-      ? { conditions: `${path.conditions ?? ""}${xiamutNote ? ` ${xiamutNote}` : ""}${dragonGateRemedyScopeNote}${raplaDragonGateEquipmentNote}${raplaDragonGateSupplyNote}${condePetiePriceNote}${condePetieInventoryNote}${condePetieWindowNote}${bradygamesSummitStationNote}${gamersWikiSouthGateNote}${game8SummitStationNote}${game8LindblumPostAttackNote}${lindblumDiscIIShopWindowNote}${lindblumDiscIISynthesisWindowNote}${ffmasterDisc4BlackCatNote}${eliteGrindLabDisc4BlackCatNote}`.trim() }
+    ...(xiamutNote || dragonGateRemedyScopeNote || raplaDragonGateEquipmentNote || raplaDragonGateSupplyNote || condePetiePriceNote || condePetieInventoryNote || condePetieWindowNote || bradygamesSummitStationNote || gamersWikiSouthGateNote || game8SummitStationNote || neoseekerSouthGateStationNote || game8LindblumPostAttackNote || lindblumDiscIIShopWindowNote || lindblumDiscIISynthesisWindowNote || ffmasterDisc4BlackCatNote || eliteGrindLabDisc4BlackCatNote
+      ? { conditions: `${path.conditions ?? ""}${xiamutNote ? ` ${xiamutNote}` : ""}${dragonGateRemedyScopeNote}${raplaDragonGateEquipmentNote}${raplaDragonGateSupplyNote}${condePetiePriceNote}${condePetieInventoryNote}${condePetieWindowNote}${bradygamesSummitStationNote}${gamersWikiSouthGateNote}${game8SummitStationNote}${neoseekerSouthGateStationNote}${game8LindblumPostAttackNote}${lindblumDiscIIShopWindowNote}${lindblumDiscIISynthesisWindowNote}${ffmasterDisc4BlackCatNote}${eliteGrindLabDisc4BlackCatNote}`.trim() }
       : {}),
     ...(isLindblumAliceDisc2SupplyPath
       ? {

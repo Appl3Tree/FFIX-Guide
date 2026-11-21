@@ -3306,8 +3306,9 @@ test("Summit Station's limited-window shop paths link to the optional stock chec
     ?.walkthroughObjectiveIds?.includes("disc-2.treno.air-racket-purchase"));
 });
 
-test("BradyGames places Summit Station and the North Station item shop in Disc Two", () => {
+test("South Gate shop tables distinguish Summit equipment from consumables shops", () => {
   const source = sources.find((entry) => entry.id === "bradygames-ffix-official-guide");
+  const neoseekerGuide = sources.find((entry) => entry.id === "neoseeker-item-locations-182566");
   const summitSilverGloves = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.journey-to-treno.summit-station-silver-gloves-shop");
   const summitIronHelm = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.journey-to-treno.summit-station-iron-helm-shop");
   const southGateSilverGloves = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.aerial-exploration.south-gate.silver-gloves-candidate");
@@ -3322,14 +3323,19 @@ test("BradyGames places Summit Station and the North Station item shop in Disc T
   assert.match(source?.notes ?? "", /table of contents places Summit Station and South Gate, North Station under Disc Two/);
   assert.match(source?.notes ?? "", /North Station section identifies Item Shop VEGA and lists Potion, Phoenix Down, Antidote, Eye Drops, and Tent/);
   assert.match(source?.notes ?? "", /does not resolve Caves of Narshe's generic Disc III South Gate equipment listing/);
+  assert.match(neoseekerGuide?.notes ?? "", /separately label Bohden Station Medicine Shop, Summit Station Shop, and South Gate North Station's Item Shop Vega/);
+  assert.match(neoseekerGuide?.notes ?? "", /Direct retrieval returned 403; these excerpts provide table-heading context only/);
   assert.equal(summitSilverGloves?.cost?.amount, 720);
   assert.equal(summitIronHelm?.cost?.amount, 450);
   assert.match(summitStep?.detail ?? "", /BradyGames' 2001 official guide's table of contents places Summit Station under Disc Two/);
   assert.match(southGateStep?.detail ?? "", /does not rule out a separate accessible Disc III equipment counter/);
+  assert.match(southGateStep?.detail ?? "", /Neoseeker's indexed Xenomic Item Location Guide also separates the Bohden Station Medicine Shop and North Station Item Shop VEGA consumables from its Summit Station equipment list/);
   assert.equal(southGateSilverGloves?.availability, "window-unverified");
   assert.equal(southGateIronHelm?.availability, "window-unverified");
   assert.ok(southGateSilverGloves?.sourceIds.includes("bradygames-ffix-official-guide"));
   assert.ok(southGateIronHelm?.sourceIds.includes("bradygames-ffix-official-guide"));
+  assert.ok(southGateSilverGloves?.sourceIds.includes("neoseeker-item-locations-182566"));
+  assert.ok(southGateIronHelm?.sourceIds.includes("neoseeker-item-locations-182566"));
 });
 
 test("Cour89's time-limited shop table supports both Summit equipment cutoffs through the item-name mapping", () => {
