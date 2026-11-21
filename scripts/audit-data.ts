@@ -8196,6 +8196,10 @@ const glassArmletAlexandriaPath = itemAcquisitionPaths.find((path) => path.id ==
 const glassArmletPreCleyraPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.lindblum.glass-armlet-shop");
 const glassArmletDisc2TrenoPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.treno.glass-armlet-shop");
 const glassArmletDisc2LindblumPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.glass-armlet-shop");
+const glassArmletBradyGamesSource = sources.find((source) => source.id === "bradygames-ffix-official-guide");
+const glassArmletTrenoObjective = objectivesById.get("disc-2.treno.shop-stock-window");
+const glassArmletAlexandriaObjective = objectivesById.get("disc-3.the-home-front.alexandria-weapon-shop-stock");
+const glassArmletItem = gameItems.find((item) => item.id === "game-item.glass-armlet");
 const glassArmletDisc3TrenoCandidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.card-tournament.glass-armlet-treno-candidate");
 const glassArmletDisc3LindblumCandidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.aerial-exploration.glass-armlet-lindblum-candidate");
 const glassArmletTrenoSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.treno")?.sections.find((section) => section.id === "treno-city-pickups-and-mognet");
@@ -8215,9 +8219,13 @@ if (
   !glassArmletBmvPath.sourceIds.includes("jegged-arm-gear") ||
   !glassArmletBmvPath.sourceIds.includes("drslice-no-239-armory") ||
   !glassArmletAlexandriaPath ||
-  glassArmletAlexandriaPath.availability !== "repeatable"
+  glassArmletAlexandriaPath.availability !== "repeatable" ||
+  !glassArmletAlexandriaPath.sourceIds.includes("bradygames-ffix-official-guide") ||
+  !glassArmletAlexandriaPath.conditions?.includes("Disc Three Alexandria Weapon Supply table") ||
+  !glassArmletAlexandriaObjective?.sourceIds.includes("bradygames-ffix-official-guide") ||
+  !glassArmletBradyGamesSource?.notes.includes("page 138's Disc Three Alexandria Weapon Supply table")
 ) {
-  errors.push("Glass Armlet's Black Mage Village purchase must close with the Disc IV weapon-stock change while preserving Alexandria recovery.");
+  errors.push("Glass Armlet's Black Mage Village purchase must close with the Disc IV weapon-stock change while preserving the BradyGames-supported Alexandria recovery route.");
 }
 if (
   !glassArmletPreCleyraPath ||
@@ -8244,6 +8252,12 @@ if (
   glassArmletDisc2TrenoPath.cost?.amount !== 250 ||
   !glassArmletDisc2TrenoPath.sourceIds.includes("gamefaqs-shops-71891") ||
   !glassArmletDisc2TrenoPath.sourceIds.includes("drslice-treno-armory") ||
+  !glassArmletDisc2TrenoPath.sourceIds.includes("bradygames-ffix-official-guide") ||
+  !glassArmletTrenoObjective?.sourceIds.includes("bradygames-ffix-official-guide") ||
+  !glassArmletTrenoSection?.sourceIds.includes("bradygames-ffix-official-guide") ||
+  !glassArmletItem?.sourceIds.includes("bradygames-ffix-official-guide") ||
+  !glassArmletDisc2TrenoPath.conditions?.includes("Disc Two Treno Weapons & Armor Shop table") ||
+  !glassArmletBradyGamesSource?.notes.includes("page 98's Disc Two Treno Weapons & Armor Shop table") ||
   !glassArmletDisc2TrenoPath.conditions?.includes("DrSlice independently lists it for 250 Gil under Treno (Disk 2)") ||
   !glassArmletDisc2TrenoPath.conditions?.includes("safe purchase point")
 ) {

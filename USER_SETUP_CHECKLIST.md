@@ -1,3 +1,5 @@
+**Latest source-only setup checkpoint (2026-11-21):** FFIX remains uninstalled and will stay that way; no CrossOver access or game session. Linked the official-guide scan's Disc II Treno and Disc III Alexandria Glass Armlet rows to the existing purchase and recovery records. The later Treno and Lindblum stock candidates remain unverified. No tests, audit, or build were run.
+
 **Latest source-only setup checkpoint (2026-11-21):** FFIX remains uninstalled on this Mac and will stay that way; no CrossOver access or game session. Corrected a GameFAQs search-snippet attribution by checking the actual Hi-Potion row and Disc II Dragon's Gate table. The candidate stays unpriced and window-unverified. No tests, audit, or build were run.
 
 **Latest source-only setup checkpoint (2026-11-21):** No owner setup changed. Corrected GameFAQs Items' Sell Value interpretation throughout the synthesis catalog and source notes; the apparent robe/accessory fee conflicts are resolved while actual Rune Tooth, Coral Ring, and Barbut table differences remain. No FFIX/CrossOver or gameplay access was used. Tests, audit, and build were not run.

@@ -1,3 +1,8 @@
+## Glass Armlet BradyGames shop-row cross-check (2026-11-21)
+
+- The text extraction of [BradyGames' scanned 2001 official guide](https://fliphtml5.com/qafok/tsip/Final_Fantasy_IX_Bradygames_Strategy_Guide_text/) transcribes Glass Armlet for 250 Gil in the Disc Two Treno Weapons & Armor Shop table on page 98 and in the Disc Three Alexandria Weapon Supply table on page 138.
+- This supports the existing Disc II Treno purchase and Disc III Alexandria recovery paths. It does not resolve either candidate later shop listing at Treno or Lindblum. The scan's OCR is imperfect and does not verify live menu stock or release/build behavior. FFIX remains uninstalled; no CrossOver or gameplay access was used.
+
 ## GameFAQs Hi-Potion Dragon's Gate scope cross-check (2026-11-21)
 
 - [GameFAQs Items](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/items) describes Hi-Potion as purchasable in most late-game item shops. Its Hi-Potion row does not name Dragon's Gate or establish a Disc II seller route. The indexed excerpt that appeared to associate Hi-Potion with Dragon's Gate combined the item name with seller lists from other equipment rows elsewhere on the page; the directly opened Hi-Potion row is the controlling evidence for that claim.
