@@ -1948,7 +1948,7 @@ const objectiveRecords: GameObjective[] = [
     id: "disc-2.return-to-lindblum.cleyra-recovery-shops",
     title: "Check post-Cleyra Lindblum stock for missed item types",
     category: "collection",
-    sourceIds: ["gamefaqs-return-to-lindblum-71891", "gamefaqs-shops-71891", "gamefaqs-items-71891", "rpgclassics-shops", "ffwiki-lindblum", "neoseeker-lindblum-shops", "cour89-lindblum-shops", "cavesofnarshe-ff9-disc-2-map", "ffuniverse-ff9-guide", "gamefaqs-synthesis-xiamut-38565", "papastew-ff9-armor", "ffdic-linen-cuirass", "rapla-ff9-armor", "syumimania-armor-locations", "ffsky-armor-shops", "game8-lindblum-post-attack", "game8-gold-needle", "ffwiki-translations", "tozanarkand-armor"],
+    sourceIds: ["gamefaqs-return-to-lindblum-71891", "gamefaqs-shops-71891", "gamefaqs-items-71891", "rpgclassics-shops", "ffwiki-lindblum", "neoseeker-lindblum-shops", "cour89-lindblum-shops", "cavesofnarshe-ff9-disc-2-map", "ffuniverse-ff9-guide", "gamefaqs-synthesis-xiamut-38565", "papastew-ff9-armor", "ffdic-linen-cuirass", "rapla-ff9-armor", "syumimania-armor-locations", "ffsky-armor-shops", "game8-lindblum-post-attack", "game8-gold-needle", "ffwiki-translations", "tozanarkand-armor", "bradygames-ffix-official-guide"],
     chapterIds: ["disc-2.return-to-lindblum"],
     profileIds: ["comprehensive", "perfect", "custom"],
     verification: "partial",

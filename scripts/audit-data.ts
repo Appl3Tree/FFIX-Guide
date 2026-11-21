@@ -8885,6 +8885,8 @@ if (
   !linenCuirassDisc2Candidate.conditions.includes("Rapla's Japanese armor table gives the Linen Cuirass sale for 800 Gil at Lindblum on Disc I only") ||
   !linenCuirassDisc2Candidate.conditions.includes("FFSKY's search-indexed 2004 Japanese armor matrix also marks Linen Cuirass at Lindblum's Disc I weapon shop but not its separately labeled Disc II shop") ||
   !linenCuirassDisc2Candidate.conditions.includes("FFUniverse's Swedish PlayStation guide's later post-Brahne Disc II Lindblum weapon table omit it") ||
+  !linenCuirassDisc2Candidate.conditions.includes("BradyGames' official guide page 114 places a Dragoos' Weapon Shop table in its Disc Two Lindblum in Ruins section") ||
+  !linenCuirassDisc2Candidate.sourceIds.includes("bradygames-ffix-official-guide") ||
   !linenCuirassDisc2Candidate.conditions.includes("buy only if the displayed stock confirms it") ||
   !linenCuirassDisc2Candidate.sourceIds.includes("rpgclassics-shops") ||
   !linenCuirassDisc2Candidate.sourceIds.includes("ffwiki-lindblum") ||
@@ -8912,6 +8914,7 @@ if (
   !linenCuirassRecoveryObjective?.sourceIds.includes("papastew-ff9-armor") ||
   !linenCuirassRecoveryObjective?.sourceIds.includes("rapla-ff9-armor") ||
   !linenCuirassRecoveryObjective?.sourceIds.includes("syumimania-armor-locations") ||
+  !linenCuirassRecoveryObjective?.sourceIds.includes("bradygames-ffix-official-guide") ||
   !linenCuirassRecoverySection?.sourceIds.includes("rpgclassics-shops") ||
   !linenCuirassRecoverySection?.sourceIds.includes("ffwiki-lindblum") ||
   !linenCuirassRecoverySection?.sourceIds.includes("neoseeker-lindblum-shops") ||
@@ -8956,7 +8959,10 @@ if (
   !linenCuirassRecoveryObjective?.sourceIds.includes("ffsky-armor-shops") ||
   !linenCuirassRecoverySection?.sourceIds.includes("ffdic-linen-cuirass") ||
   !linenCuirassRecoverySection?.sourceIds.includes("rapla-ff9-armor") ||
-  !linenCuirassRecoverySection?.sourceIds.includes("ffsky-armor-shops")
+  !linenCuirassRecoverySection?.sourceIds.includes("ffsky-armor-shops") ||
+  !linenCuirassRecoverySection?.sourceIds.includes("bradygames-ffix-official-guide") ||
+  !linenCuirassRecoveryStep?.detail?.includes("BradyGames' official guide page 114 places the Dragoos' Weapon Shop table") ||
+  !sources.find((source) => source.id === "bradygames-ffix-official-guide")?.notes.includes("Page 114's Dragoos' Weapon Shop table appears in the Disc Two Lindblum in Ruins section")
 ) {
   errors.push("The post-Cleyra Linen Cuirass candidate must preserve the positive GameFAQs listing against source-table omissions and FFDic/Rapla Disc I-only timing, link the evidence, and leave the Lindblum shop window unresolved.");
 }
