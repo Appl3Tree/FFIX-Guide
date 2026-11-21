@@ -1,3 +1,8 @@
+## GameFAQs Tiger Fangs Disc IV row-scope check (2026-11-21)
+
+- The [GameFAQs PlayStation Equipment List](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/33383) Tiger Fangs row gives 13,500 Gil and lists Daguerreo on Disc III only. Its separate [Disc IV Daguerreo shop table](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops) also omits Tiger Fangs, while [Caves of Narshe's Disc IV map](https://www.cavesofnarshe.com/ff9/map.php?disc=4) lists it for 13,500 Gil.
+- These are conflicting published tables. The item-list row is scoped counterevidence, not proof of live stock or absence; keep the Disc IV purchase `window-unverified` and retain the Disc III copy if planning Duel Claws. No gameplay or newer-release menu check was made; FFIX remains uninstalled.
+
 ## GameFAQs PlayStation robe-location cross-check (2026-11-21)
 
 - The [GameFAQs Equipment List](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/33383) gives item-by-item robe locations: Cotton and Silk Robe list Black Mage Village on Discs II–III; Magician Robe lists Alexandria, Treno, Lindblum, and Daguerreo on Discs III–IV but not Black Mage Village; Glutton's, White, and Black Robes list other Disc IV recovery routes without a Black Mage Village row.

@@ -5032,7 +5032,8 @@ if (!deathguiseWarning?.classification.includes("missable-opportunity") ||
   !deathguiseWarning.classification.includes("recoverable-later") ||
   !deathguiseWarning.nextAvailability?.includes("Treno on Disc IV for 4,000 Gil") ||
   !deathguiseWarning.nextAvailability.includes("only if both materials remain") ||
-  !deathguiseWarning.nextAvailability.includes("Caves of Narshe lists a Disc IV Daguerreo Tiger Fangs purchase") ||
+  !deathguiseWarning.nextAvailability.includes("Caves of Narshe lists a conflicting Disc IV Daguerreo Tiger Fangs purchase") ||
+  !deathguiseWarning.nextAvailability.includes("GameFAQs' directly opened PlayStation Equipment List row lists Daguerreo for Tiger Fangs on Disc III only") ||
   !deathguiseWarning.nextAvailability.includes("Jegged's Fist Weapons page lists the Disc III purchase but is not a Disc IV shop table") ||
   !deathguiseWarning.nextAvailability.includes("Final Fantasy Wiki and Jinsoku also support the Disc III limited purchase") ||
   !deathguiseWarning.nextAvailability.includes("Cour89's Disc III/IV tables list and omit it respectively") ||
@@ -5119,6 +5120,7 @@ if (!deathguiseWarning?.classification.includes("missable-opportunity") ||
   !tigerFangsDisc4CandidatePath.sourceIds.includes("gamefaqs-daguerreo-71891") ||
   !tigerFangsDisc4CandidatePath.sourceIds.includes("skasch-perfect-save-guide") ||
   !tigerFangsDisc4CandidatePath.conditions.includes("DrSlice lists a 13,500-Gil Tiger Fangs in Daguerreo's Disk 3 inventory") ||
+  !tigerFangsDisc4CandidatePath.conditions.includes("GameFAQs' directly opened PlayStation Equipment List row lists Daguerreo on Disc III only") ||
   !tigerFangsDisc4CandidatePath.conditions.includes("Jegged's Fist Weapons item page lists the Disc III purchase but is not a Disc IV inventory table") ||
   !tigerFangsDisc4CandidatePath.conditions.includes("Neoseeker's indexed item guide lists the 13,500-Gil purchase on Disc III") ||
   !tigerFangsDisc4CandidatePath.conditions.includes("Kamigame confirms Daguerreo and the same price without dating stock") ||
@@ -16469,6 +16471,7 @@ if (
   !zorlinShapeItem?.sourceIds.includes("gamerswiki-limited-items") ||
   tigerFangsDisc4CandidatePath?.availability !== "window-unverified" ||
   !tigerFangsDisc4CandidatePath.conditions?.includes("Gamers Wiki's Disc III-only shop-equipment list") ||
+  !tigerFangsDisc4CandidatePath.conditions?.includes("GameFAQs' directly opened PlayStation Equipment List row lists Daguerreo on Disc III only") ||
   !tigerFangsDisc4CandidatePath.sourceIds.includes("gamerswiki-limited-items") ||
   !tigerFangsShopPath?.sourceIds.includes("gamerswiki-limited-items") ||
   !tigerFangsItem?.sourceIds.includes("gamerswiki-limited-items") ||
@@ -16477,6 +16480,7 @@ if (
   !disc4ZorlinShopStep?.text.includes("Tiger Fangs (13,500 Gil)") ||
   !disc4ZorlinShopStep.text.includes("Gamers Wiki is the same publisher") ||
   !gamersWikiLimitedItemsSource?.notes.includes("no independent source lineage is assumed") ||
+  !sources.find((source) => source.id === "gamefaqs-equipment-33383")?.notes.includes("the directly opened item row names Daguerreo on Disc III only") ||
   !gamersWikiLimitedItemsLink
 ) {
   errors.push("Gamers Wiki's Disc III-only Zorlin Shape and Tiger Fangs rows must be linked across the disputed Disc IV candidates, Disc III paths, items, Disc IV objective, walkthrough, citation registry, and audit without promoting the seller windows to verified.");
@@ -16639,9 +16643,11 @@ if (
   !finalStockAbilityWarning.consequence.includes("GameFAQs and RPGClassics PlayStation ability tables both list") ||
   !finalStockAbilityWarning.consequence.includes("not a claim that missing the gear permanently removes an ability") ||
   !finalStockAbilityWarning.nextAvailability.includes("Neither reviewed PlayStation ability table lists alternate equipment for Luna") ||
+  !finalStockAbilityWarning.nextAvailability.includes("GameFAQs' directly opened PlayStation Equipment List row lists Tiger Fangs at Daguerreo on Disc III only") ||
   !finalStockAbilityWarning.note.includes("post-transition and version-specific ability-source audit remains partial") ||
   !finalStockAbilityWarning.note.includes("Final Fantasy Wiki's indexed entry lists Revive/Counter and calls the pre-Shimmering Island purchase missable") ||
   !finalStockAbilityWarning.note.includes("Jinsoku independently lists the Disc III Daguerreo seller under limited items") ||
+  !finalStockAbilityWarning.note.includes("GameFAQs' directly opened PlayStation Equipment List row lists the Daguerreo purchase on Disc III only") ||
   !finalStockAbilityWarning.consequence.includes("Cour89 lists Tiger Fangs in its Disc III table but omits it from the changed Disc IV table") ||
   !finalStockAbilityWarning.nextAvailability.includes("Cour89's Disc III/IV tables list and omit it respectively") ||
   !finalStockAbilityWarning.nextAvailability.includes("without verifying stock separately by build") ||
@@ -16695,6 +16701,7 @@ if (
   !finalStockAbilityWalkthroughStep.detail.includes("Final Fantasy Wiki's indexed item page says the 13,500-Gil Daguerreo purchase ends before the Shimmering Island portal") ||
   !finalStockAbilityWalkthroughStep.detail.includes("Jinsoku's Japanese limited-item list independently places the purchase at Daguerreo on Disc III") ||
   !finalStockAbilityWalkthroughStep.detail.includes("implying a Disc III cutoff from the table context without directly dating that row") ||
+  !finalStockAbilityWalkthroughStep.detail.includes("The directly opened GameFAQs PlayStation Equipment List row also lists Daguerreo only on Disc III") ||
   !["cavesofnarshe-ff9-disc-4-map", "cavesofnarshe-ff9-claws", "rpgclassics-shops", "rpgclassics-weapons"].every((sourceId) =>
     finalStockAbilityWalkthrough?.sourceIds.includes(sourceId) &&
     finalStockAbilityWarning.sourceIds.includes(sourceId) && finalStockAbilityObjective.sourceIds.includes(sourceId)) ||
@@ -19185,6 +19192,7 @@ if (!powerBeltTrenoWarning?.classification.includes("conditional") ||
   errors.push("Power Belt recovery must retain its source-linked Disc IV recipe and the Chain Mail inventory condition.");
 }
 if (!gaiaShopWalkthroughStep?.detail?.includes("Caves of Narshe's Disc IV map lists Tiger Fangs at Daguerreo for 13,500 Gil") ||
+  !gaiaShopWalkthroughStep?.detail.includes("GameFAQs' directly opened PlayStation Equipment List row lists Daguerreo on Disc III only") ||
   !gaiaShopWalkthroughStep.detail.includes("Jegged's Fist Weapons page lists the Disc III purchase but does not provide a Disc IV inventory table") ||
   !gaiaShopWalkthroughStep.detail.includes("Cour89 lists it for 13,500 on Disc III but omits it from its changed Disc IV table") ||
   !gaiaShopWalkthroughStep.detail.includes("compatibility banner names modern releases without verifying stock separately by build") ||
