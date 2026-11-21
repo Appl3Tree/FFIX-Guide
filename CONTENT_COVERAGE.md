@@ -1,3 +1,5 @@
+**Latest Item Reference target semantics update (2026-11-21):** The 15 Excalibur II quantities are labeled “Optional challenge maximum,” separate from ordinary end-inventory targets. They remain source-specific and optional. Source-only; tests, audit, and build were not run. FFIX remains uninstalled.
+
 **Latest item-route labeling correction (2026-11-21):** Fossil Roo Remedy candidate now identifies the separate Treasure Hunter seller in its internal route ID and audit reference. Seller conflict and live stock remain unresolved. Source-only; no tests, audit, or build. FFIX remains uninstalled; no CrossOver or gameplay access.
 
 **Latest Excalibur II unique-item inventory cross-check (2026-11-21):** The Item Reference now includes 14 PS1 Perfect Game unique-item maximums (without synthesis) and the separate one-copy Dragon's Claws preservation rule. Conflicting GameFAQs Items end-inventory figures remain separate source-specific targets. These are optional advanced-route references, not universal completion requirements. Source-only; no tests, audit, or build. FFIX remains uninstalled; no CrossOver or gameplay access was used.

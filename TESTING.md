@@ -1,3 +1,5 @@
+**Latest source-only Item Reference update (2026-11-21):** Added the “Optional challenge maximum” target basis for Excalibur II quantities. No tests, data audit, or production build were run; `git diff --check` remains the only check for this pass. FFIX remains uninstalled.
+
 **Latest source-only route ID correction (2026-11-21):** Renamed the Fossil Roo Remedy candidate ID to Treasure Hunter and updated the audit reference. `git diff --check` is the only validation run; tests, data audit, and build were not run. FFIX remains uninstalled.
 
 # Testing and quality checks

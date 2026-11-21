@@ -57,6 +57,7 @@ const inventoryTargetBasisLabels: Record<ItemInventoryTarget["basis"], string> =
   "purchase-recommendation": "Purchase recommendation",
   "checkpoint-total": "Checkpoint total",
   "buy-column-total": "Buy / synthesis total",
+  "challenge-maximum": "Optional challenge maximum",
 };
 
 const abilityLearningStatusLabels: Record<ItemAbilityLearningNote["status"], string> = {

@@ -84,7 +84,7 @@ export type ItemInventoryTarget = {
   itemId: string;
   chapterId: string;
   targetQuantity: number;
-  basis: "route-need" | "end-inventory" | "purchase-recommendation" | "checkpoint-total" | "buy-column-total";
+  basis: "route-need" | "end-inventory" | "purchase-recommendation" | "checkpoint-total" | "buy-column-total" | "challenge-maximum";
   interpretation: string;
   sourceIds: string[];
 };
@@ -22320,6 +22320,7 @@ const checkpointTotalTargetIds = new Set([
 ]);
 
 function getItemInventoryTargetBasis(target: ItemInventoryTargetDraft): ItemInventoryTarget["basis"] {
+  if (target.id.startsWith("item-target.disc-4.final-preparations.excalibur-ii-")) return "challenge-maximum";
   if (target.id.includes("end-inventory")) return "end-inventory";
   if (target.id.includes("buy-column-total")) return "buy-column-total";
   if (target.id.startsWith("item-target.disc-3.preparing-to-leave.")) return "checkpoint-total";
