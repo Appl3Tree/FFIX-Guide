@@ -2962,7 +2962,7 @@ const objectiveRecords: GameObjective[] = [
     id: "disc-3.aerial-exploration.glass-armlet-lindblum-stock-check",
     title: "Inspect Lindblum's displayed stock for the disputed Glass Armlet sale",
     category: "collection",
-    sourceIds: ["gamefaqs-shops-71891", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-equipment-33383", "gamefaqs-walkthrough-9801", "jegged-arm-gear", "rpgclassics-shops", "ffwiki-shops", "ffwiki-armor", "ffwiki-lindblum", "gameclue-armlets", "ffdq-glass-armlet", "drslice-lindblum-disc3-armory", "neoseeker-lindblum-shops", "cour89-lindblum-shops", "mrbittuot-glass-armlet", "papastew-ff9-armor", "kamigame-glass-armlet", "rapla-ff9-armor", "ffuniverse-ff9-guide", "ffsky-armor-shops", "game8-lindblum-rebuilt", "gamefaqs-item-ability-10332", "syumimania-armor-locations", "tozanarkand-armor", "rpgclassics-armor"],
+    sourceIds: ["gamefaqs-shops-71891", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-equipment-33383", "gamefaqs-walkthrough-9801", "jegged-arm-gear", "rpgclassics-shops", "ffwiki-shops", "ffwiki-armor", "ffwiki-lindblum", "gameclue-armlets", "ffdq-glass-armlet", "drslice-lindblum-disc3-armory", "neoseeker-lindblum-shops", "cour89-lindblum-shops", "mrbittuot-glass-armlet", "papastew-ff9-armor", "kamigame-glass-armlet", "rapla-ff9-armor", "ffuniverse-ff9-guide", "ffsky-armor-shops", "game8-lindblum-rebuilt", "gamefaqs-item-ability-10332", "syumimania-armor-locations", "tozanarkand-armor", "rpgclassics-armor", "bradygames-ffix-official-guide"],
     chapterIds: ["disc-3.aerial-exploration"],
     profileIds: ["perfect", "custom"],
     verification: "partial",

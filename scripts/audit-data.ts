@@ -8662,24 +8662,33 @@ if (
   !glassArmletDisc3LindblumCandidate?.sourceIds.includes("cour89-lindblum-shops") ||
   !glassArmletDisc3LindblumCandidate?.sourceIds.includes("ffwiki-lindblum") ||
   !glassArmletDisc3LindblumCandidate?.sourceIds.includes("papastew-ff9-armor") ||
+  !glassArmletDisc3LindblumCandidate?.sourceIds.includes("bradygames-ffix-official-guide") ||
   !sources.find((source) => source.id === "papastew-ff9-armor")?.notes.includes("Glass Armlet from Treno (Discs II–III), along with Lindblum (undated)") ||
   !sources.find((source) => source.id === "ffwiki-lindblum")?.notes.includes("The same page lists Glass Armlet for 250 Gil in the undated Dragoos' Armory and Disc II weapon-shop tables") ||
   glassArmletDisc3LindblumCandidate?.availability !== "window-unverified" ||
   !glassArmletDisc3LindblumCandidate?.walkthroughObjectiveIds?.includes("disc-3.aerial-exploration.glass-armlet-lindblum-stock-check") ||
   !glassArmletDisc3LindblumCandidate?.conditions.includes("Cour89's current Lindblum table lists the 250-Gil armlet in both Disc I and Disc II but omits it from the combined Disc III–IV table") ||
+  !glassArmletDisc3LindblumCandidate?.conditions.includes("BradyGames' page 147 Dragoos' Weapon/Medicine Shop table in the early Disc Three Lindblum section also omits Glass Armlet") ||
+  !glassArmletDisc3LindblumCandidate?.conditions.includes("it does not document whether stock persists into the later free-flight window represented by this candidate") ||
   !glassArmletDisc3LindblumCandidate?.conditions.includes("Papastew's accessible English armor table also names Lindblum without a disc range or price") ||
   !glassArmletDisc3LindblumCandidate?.conditions.includes("its separate Lindblum page lists Glass Armlet for 250 Gil in the undated Dragoos' Armory and Disc II weapon-shop tables") ||
   !glassArmletDisc3LindblumStockObjective?.sourceIds.includes("cour89-lindblum-shops") ||
   !glassArmletDisc3LindblumStockObjective?.sourceIds.includes("papastew-ff9-armor") ||
+  !glassArmletDisc3LindblumStockObjective?.sourceIds.includes("bradygames-ffix-official-guide") ||
   !glassArmletDisc3LindblumStockObjective?.chapterIds.includes("disc-3.aerial-exploration") ||
   !glassArmletDisc3LindblumSection?.sourceIds.includes("cour89-lindblum-shops") ||
   !glassArmletDisc3LindblumSection?.sourceIds.includes("papastew-ff9-armor") ||
   !glassArmletDisc3LindblumSection?.sourceIds.includes("ffwiki-lindblum") ||
+  !glassArmletDisc3LindblumSection?.sourceIds.includes("bradygames-ffix-official-guide") ||
   !glassArmletDisc3LindblumStockStep?.objectiveIds?.includes("disc-3.aerial-exploration.glass-armlet-lindblum-stock-check") ||
   !glassArmletDisc3LindblumStockStep?.detail?.includes("Cour89's current Japanese Lindblum table lists the 250-Gil armlet in Disc I and Disc II") ||
   !glassArmletDisc3LindblumStockStep?.detail?.includes("Papastew's accessible English armor table also names Lindblum without a disc range or price") ||
   !glassArmletDisc3LindblumStockStep?.detail?.includes("Its separate Lindblum page lists Glass Armlet for 250 Gil in the undated Dragoos' Armory and Disc II shop tables") ||
-  !glassArmletDisc3LindblumStockStep?.detail?.includes("table-only counterevidence, so keep the Disc III candidate unverified")
+  !glassArmletDisc3LindblumStockStep?.detail?.includes("BradyGames' page 147 Dragoos' Weapon/Medicine Shop table in the early Disc III Lindblum section also omits Glass Armlet") ||
+  !glassArmletDisc3LindblumStockStep?.detail?.includes("it does not document whether stock persists into the later free-flight window represented by this route") ||
+  !glassArmletDisc3LindblumStockStep?.detail?.includes("table-only counterevidence, so keep the Disc III candidate unverified") ||
+  !sources.find((source) => source.id === "bradygames-ffix-official-guide")?.notes.includes("Page 147's Dragoos' Weapon/Medicine Shop table in the early Disc Three Lindblum section omits Glass Armlet") ||
+  !sources.find((source) => source.id === "bradygames-ffix-official-guide")?.notes.includes("it does not document whether stock persists into the later free-flight window represented by the candidate")
 ) {
   errors.push("Glass Armlet's Lindblum table comparisons and unverified Disc III candidate must remain linked to the stock-check objective.");
 }
