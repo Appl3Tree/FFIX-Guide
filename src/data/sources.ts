@@ -3164,8 +3164,8 @@ export const sources = [
     title: "Lindblum",
     publisher: "StrategyWiki",
     url: "https://strategywiki.org/wiki/Final_Fantasy_IX/Lindblum",
-    accessed: "2026-11-06",
-    notes: "Search-indexed text for the After the Hunt Dragon's Gate Merchant table lists seven supplies—Potion, Phoenix Down, Echo Screen, Soft, Antidote, Eye Drops, and Tent—and omits both Hi-Potion and Remedy. The Hi-Potion omission is table-scoped counterevidence to Quest Compendium's search-indexed Lindblum seller entry, not proof of no sale. The page's route places this table after the Disc I Festival of the Hunt and before leaving for Gizamaluke's Grotto, so it is earlier Disc I table evidence and does not resolve post-attack Disc II stock. Direct page retrieval returned 403; this is indexed-table comparison, not live-menu or build verification.",
+    accessed: "2026-11-21",
+    notes: "Search-indexed text for the After the Hunt Dragon's Gate Merchant table lists seven supplies—Potion, Phoenix Down, Echo Screen, Soft, Antidote, Eye Drops, and Tent—and omits both Hi-Potion and Remedy. The same page separately identifies a Business District Hi-Potion as a chest pickup; it is not a shop listing. The Hi-Potion omission is table-scoped counterevidence to Quest Compendium's search-indexed Lindblum seller entry, not proof of no sale. The page's route places this table after the Disc I Festival of the Hunt and before leaving for Gizamaluke's Grotto, so it is earlier Disc I table evidence and does not resolve post-attack Disc II stock. Direct page retrieval returned 403; this is indexed-table comparison, not live-menu or build verification.",
   },
   {
     id: "drslice-summit-station-shop",

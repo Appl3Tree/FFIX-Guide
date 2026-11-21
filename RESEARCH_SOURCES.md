@@ -37,6 +37,11 @@
 - [GameFAQs Shops](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops) has a separate Disc II Dragon's Gate table listing 13 equipment products and eight common supplies, with no Hi-Potion. This is table-scoped counterevidence, not proof of the displayed inventory on every release/build.
 - Keep Quest Compendium's unpriced, undated Lindblum seller lead as a `shop-candidate` with `window-unverified` availability. General 200-Gil item timing sources do not identify this counter. Do not add a confirmed Disc II path or assign a price without seller-specific evidence. FFIX remains uninstalled; no CrossOver or gameplay access was used.
 
+## StrategyWiki Lindblum Hi-Potion reference scope (2026-11-21)
+
+- The search-indexed [StrategyWiki Lindblum page](https://strategywiki.org/wiki/Final_Fantasy_IX/Lindblum) names a Hi-Potion in its Business District section as a chest pickup. Separately, its After the Hunt Dragon's Gate Merchant table lists seven supplies and omits Hi-Potion. The chest mention is not a positive seller row. The shop table appears after the Disc I Festival of the Hunt and before the route to Gizamaluke's Grotto; direct page retrieval returned 403, so this remains indexed, table-scoped evidence.
+- Linked the distinction in the StrategyWiki source record and Disc I walkthrough. The omission does not prove absent shop stock; the Quest Compendium seller lead remains disputed, unpriced, and `window-unverified`. No gameplay or release/build behavior was checked. FFIX remains uninstalled; no CrossOver access was used.
+
 ## Synthesis table value interpretation audit (2026-11-21)
 
 - [GameFAQs Items](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/items) separates Buy/Synth quantities from a Sell Value column; its introduction says shop costs are usually about double the sell value. The 2,000-Gil Cotton Robe, 8,000-Gil Glutton's Robe, 3,000-Gil Fairy Earrings, and 4,000/5,000/4,500/25,000-Gil Magician Robe/Extension/Promist Ring/Thief Gloves figures therefore do not establish synthesis fees. Shop-table fees are retained in the recipe catalog.

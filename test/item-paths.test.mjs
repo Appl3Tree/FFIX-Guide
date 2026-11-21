@@ -324,7 +324,9 @@ test("first-visit Dragon's Gate supplies map to separate source-scoped routes", 
   assert.match(source?.notes ?? "", /Direct retrieval on 2026-11-20 shows the Lindblum page labels all 18 listed facts unconfirmed/);
   assert.match(source?.notes ?? "", /positive Hi-Potion row also conflicts/);
   assert.match(source?.notes ?? "", /StrategyWiki's indexed After the Hunt table, and FFUniverse's Disc II Dragon's Gate table/);
-  assert.match(sources.find((entry) => entry.id === "strategywiki-lindblum")?.notes ?? "", /omits both Hi-Potion and Remedy/);
+  const strategyWikiSource = sources.find((entry) => entry.id === "strategywiki-lindblum");
+  assert.match(strategyWikiSource?.notes ?? "", /omits both Hi-Potion and Remedy/);
+  assert.match(strategyWikiSource?.notes ?? "", /Business District Hi-Potion as a chest pickup; it is not a shop listing/);
   assert.match(sources.find((entry) => entry.id === "ffuniverse-ff9-guide")?.notes ?? "", /the Dragon's Gate Merchant also omits Hi-Potion/);
   assert.match(source?.notes ?? "", /Game8 and Jinsoku independently list Hi-Potion at 200 Gil as a general item price/);
   assert.equal(bradyGamesSource?.url, "https://fliphtml5.com/qafok/tsip/Final_Fantasy_IX_Bradygames_Strategy_Guide_text/");
@@ -386,6 +388,7 @@ test("first-visit Dragon's Gate supplies map to separate source-scoped routes", 
   assert.ok(shopSection?.sourceIds.includes("neoseeker-item-locations-182566"));
   assert.ok(step?.objectiveIds?.includes("disc-1.lindblum.dragon-gate-shop-stock"));
   assert.ok(step?.detail?.includes("StrategyWiki's indexed After the Hunt table, and FFUniverse's Disc II Dragon's Gate merchant table omit it"));
+  assert.ok(step?.detail?.includes("StrategyWiki's separate Business District Hi-Potion reference is a chest pickup, not a shop listing"));
   assert.ok(step?.detail?.includes("These are table-scoped counterevidence, not proof that Hi-Potion is absent from every Dragon's Gate stock period"));
   assert.ok(step?.detail?.includes("BradyGames' official 2001 guide places an Alice's Item Shop table immediately after its Disc One Dragon's Gate route and nearby-merchant cue"));
   assert.ok(step?.detail?.includes("The shop heading does not explicitly name Dragon's Gate"));
