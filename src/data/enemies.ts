@@ -3804,11 +3804,11 @@ const battleIifaTreeEncounters: EnemyEncounter[] = [
     location: "Downhill route after Mocchi",
     kind: "random-pool",
     formation: [{ enemyId: "enemy.mistodon-a", quantity: null }],
-    sourceIds: battleIifaTreeEnemySources,
+    sourceIds: [...battleIifaTreeEnemySources, "flactem-iifa-tree"],
     objectiveIds: [battleIifaTreeMistodonStealsObjectiveId, battleIifaTreeAngelSnackObjectiveId],
     missableIds: [battleIifaTreeMistodonStealsMissableId],
     cutoffIds: [battleIifaTreeMistodonStealsCutoffId],
-    notes: ["GameFAQs' Excalibur II route calls one or two fights on the later descent random, and its PS1 walkthrough says Mistodons continue to appear after leaving at the top and returning. Other story guides describe forced Mistodon waves, and EliteGrindLab says those scripted waves cannot be refought or farmed. Keep the random downhill pool separate from the fixed pair/solo encounters; whether the reported repeat offers the same loot table remains unverified."],
+    notes: ["GameFAQs' Excalibur II route calls one or two fights on the later descent random, and its PS1 walkthrough says Mistodons continue to appear after leaving at the top and returning. Other story guides describe forced Mistodon waves. Flactem's Disc II route independently lists Mistodon with Ore/Hi-Potion steals and Angel's Snack, then describes additional fights along the story descent; it does not call those battles random or report a post-exit/re-entry reset. EliteGrindLab says the scripted waves cannot be refought or farmed. Keep the reported random downhill pool separate from the fixed story-route battles; whether the reported repeat offers the same loot table remains unverified."],
   },
 ];
 

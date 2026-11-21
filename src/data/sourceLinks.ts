@@ -2169,6 +2169,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://www.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-2/iifa-tree-2"
   },
   {
+    "id": "flactem-iifa-tree",
+    "title": "Iifa Tree — Disc II walkthrough",
+    "url": "https://guides.flactem.com/final-fantasy-ix/disc-2/iifa-tree/"
+  },
+  {
     "id": "gamefaqs-home-front-71891",
     "title": "The Home Front — Disc III walkthrough",
     "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/the-home-front"

@@ -12397,6 +12397,9 @@ if (
 const battleIifaMistodonPair = enemyEncounters.find((encounter) => encounter.id === "encounter.iifa-tree-return.mistodon-upper-pair");
 const battleIifaMistodonSolo = enemyEncounters.find((encounter) => encounter.id === "encounter.iifa-tree-return.mistodon-after-dagger");
 const battleIifaMistodonDownhillPool = enemyEncounters.find((encounter) => encounter.id === "encounter.iifa-tree-return.mistodon-reported-downhill-pool");
+const battleIifaReturnRouteSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.battle-of-iifa-tree")?.sections.find((section) => section.id === "battle-iifa-return-route");
+const battleIifaMistodonStealStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.battle-of-iifa-tree")?.sections.find((section) => section.id === "battle-iifa-mistodon-pair")?.steps.find((step) => step.id === "battle-iifa-mistodon-steals");
+const flactemIifaTreeSource = sources.find((source) => source.id === "flactem-iifa-tree");
 const battleIifaMistodon = enemyRecords.find((enemy) => enemy.id === "enemy.mistodon-a");
 const battleIifaMistodonWarning = missablesById.get("missable.disc-2.battle-of-iifa-tree.mistodon-steals");
 const battleIifaMistodonCutoff = cutoffsById.get("cutoff.iifa-tree-return.mistodon-steals");
@@ -12411,9 +12414,15 @@ if (
   battleIifaMistodonDownhillPool?.kind !== "random-pool" ||
   battleIifaMistodonDownhillPool.formation[0]?.enemyId !== "enemy.mistodon-a" ||
   battleIifaMistodonDownhillPool.formation[0]?.quantity !== null ||
-  !battleIifaMistodonDownhillPool.notes.some((note) => note.includes("GameFAQs' Excalibur II route calls one or two fights on the later descent random"))
+  !battleIifaMistodonDownhillPool.notes.some((note) => note.includes("GameFAQs' Excalibur II route calls one or two fights on the later descent random")) ||
+  !battleIifaMistodonDownhillPool.sourceIds.includes("flactem-iifa-tree") ||
+  !battleIifaMistodonDownhillPool.notes.some((note) => note.includes("Flactem's Disc II route") && note.includes("does not call those battles random") && note.includes("post-exit/re-entry reset")) ||
+  !flactemIifaTreeSource?.notes.includes("does not classify those battles as random") ||
+  !flactemIifaTreeSource.notes.includes("leaving/re-entering to restore them") ||
+  !battleIifaReturnRouteSection?.sourceIds.includes("flactem-iifa-tree") ||
+  !battleIifaMistodonStealStep?.detail.includes("Flactem's return route lists the same steal item types")
 ) {
-  errors.push("The Disc II return must separate the fixed Mistodon pair/solo fight from the disputed downhill pool reports.");
+  errors.push("The Disc II return must separate the fixed Mistodon pair/solo fight from the disputed downhill pool reports and keep Flactem's story-route-only evidence scoped.");
 }
 if (
   battleIifaMistodon?.name !== "Mistodon [A] (Disc II)" ||
@@ -15806,9 +15815,10 @@ if (
   cachushaDisc4Path.recipeId !== "synthesis-recipe.cachusha" || !cachushaDisc4Path.walkthroughObjectiveIds?.includes("disc-4.return-to-gaia.updated-shops") ||
   !coralRingDisc4Path || coralRingDisc4Path.cost?.amount !== 1200 || coralRingDisc4Path.availability !== "conditional" ||
   coralRingDisc4Path.recipeId !== "synthesis-recipe.coral-ring" || !coralRingDisc4Path.walkthroughObjectiveIds?.includes("disc-4.return-to-gaia.updated-shops") ||
-  !cottonRobeDisc4Candidate?.conditions?.includes("FFMASTER") || cottonRobeDisc4Candidate.availability !== "window-unverified"
+  !cottonRobeDisc4Candidate?.conditions?.includes("FFMASTER") || cottonRobeDisc4Candidate.availability !== "window-unverified" ||
+  (cottonRobeDisc4Candidate.conditions.match(/Gamers Wiki's [Dd]isc-indexed synthesis row places Cotton Robe/g) ?? []).length !== 1
 ) {
-  errors.push("FFMASTER's 34 Disc IV Black Mage Village formulas must resolve to item, recipe, and acquisition sources; Cachusha and Coral Ring need conditional Disc IV routes, while Cotton Robe remains an unverified table omission.");
+  errors.push("FFMASTER's 34 Disc IV Black Mage Village formulas must resolve to item, recipe, and acquisition sources; Cachusha and Coral Ring need conditional Disc IV routes, while Cotton Robe remains an unverified table omission with one consolidated Gamers Wiki counterevidence note.");
 }
 const eliteGrindLabBlackCatItemRecords = gameItems.filter((item) => eliteGrindLabDisc4BlackCatCrosswalkItemIds.has(item.id));
 const eliteGrindLabBlackCatRecipes = synthesisRecipes.filter((recipe) => eliteGrindLabDisc4BlackCatCrosswalkItemIds.has(recipe.resultItemId));

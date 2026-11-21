@@ -2111,7 +2111,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "battle-iifa-return-route",
         title: "Return route — select the party and prepare for sleep",
         summary: "Use the north exit at Conde Petie Mountain Path and enter the Iifa Tree for the Disc II finale.",
-        sourceIds: ["gamefaqs-battle-iifa-tree-71891", "gamefaqs-wrapping-up-disc-2-79143", "gamefaqs-enemy-list-71891", "gamefaqs-abilities-71891", "jegged-iifa-tree-revisited", "gamerguides-iifa-tree-2", "elitegrindlab-iifa-tree-revisited"],
+        sourceIds: ["gamefaqs-battle-iifa-tree-71891", "gamefaqs-wrapping-up-disc-2-79143", "gamefaqs-enemy-list-71891", "gamefaqs-abilities-71891", "jegged-iifa-tree-revisited", "gamerguides-iifa-tree-2", "flactem-iifa-tree", "elitegrindlab-iifa-tree-revisited"],
         preparationGuidance: battleIifaTreePreparationGuidance,
         steps: [
           {
@@ -2150,7 +2150,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "battle-iifa-mistodon-steals",
             kind: "combat",
             text: "Fight the Mistodons and, if you want their encounter steals, try for a Hi-Potion and Ore before defeating them. Mistodons are undead: Life defeats them outright, so complete any desired steals before using that shortcut.",
-            detail: "Prioritize the fixed upper pair and separately reported solo. Cour89 lists Ore at 100% and Hi-Potion at 25%; the older PAL PlayStation Monster List reports 256/256 and 64/256. These are source-reported table rates, not release-verified odds. GameFAQs describes random downhill encounters and says Mistodon continues appearing after leaving at the top and returning, while EliteGrindLab treats the downhill sequence as fixed story waves that cannot be refought. Keep downhill loot repeatability unresolved rather than counting it as recovery. If you miss Ore or Hi-Potion here, GameFAQs lists both steal item types on the different Mistodon [B] in Disc IV world-map pools; see Return to Gaia → Mistodon [B] for that later item recovery.",
+            detail: "Prioritize the fixed upper pair and separately reported solo. Cour89 lists Ore at 100% and Hi-Potion at 25%; the older PAL PlayStation Monster List reports 256/256 and 64/256. These are source-reported table rates, not release-verified odds. Flactem's return route lists the same steal item types and Angel's Snack for Mistodon, and describes additional fights along the story descent without identifying a random pool or post-exit/re-entry reset. GameFAQs describes random downhill encounters and says Mistodon continues appearing after leaving at the top and returning, while EliteGrindLab treats the downhill sequence as fixed story waves that cannot be refought. Keep downhill loot repeatability unresolved rather than counting it as recovery. If you miss Ore or Hi-Potion here, GameFAQs lists both steal item types on the different Mistodon [B] in Disc IV world-map pools; see Return to Gaia → Mistodon [B] for that later item recovery.",
             objectiveIds: ["disc-2.battle-of-iifa-tree.mistodon-steals"],
           },
           {

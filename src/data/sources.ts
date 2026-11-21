@@ -3512,6 +3512,14 @@ export const sources = [
     notes: "Independent route cross-check for Mountain Path access, party prompts, the scripted two-Mistodon fight, Mocchi's save/Mognet stop, additional Mistodon battles, and the Aquamarine at the end of Disc II.",
   },
   {
+    id: "flactem-iifa-tree",
+    title: "Iifa Tree — Disc II walkthrough",
+    publisher: "Flactem Guides",
+    url: "https://guides.flactem.com/final-fantasy-ix/disc-2/iifa-tree/",
+    accessed: "2026-11-21",
+    notes: "Flactem's Disc II return page lists Mistodon with Ore and Hi-Potion steals and Angel's Snack, and describes additional Mistodon battles along the story route. It does not classify those battles as random or report leaving/re-entering to restore them; it gives no exact battle count, platform/build, or loot rates.",
+  },
+  {
     id: "gamefaqs-home-front-71891",
     title: "The Home Front — Disc III walkthrough",
     publisher: "GameFAQs",
