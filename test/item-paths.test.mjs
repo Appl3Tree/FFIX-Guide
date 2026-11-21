@@ -1568,6 +1568,16 @@ test("GameFAQs Items equipment targets cover its numeric end-inventory rows with
   assert.equal(zorlinPurchase?.basis, "purchase-recommendation");
 });
 
+test("Excalibur II unique-item maxima use a separate optional challenge basis", () => {
+  const challengeTargets = sourceInventoryTargets.filter((entry) => entry.basis === "challenge-maximum");
+  const gameFaqsExcaliburTarget = sourceInventoryTargets.find((entry) => entry.id === "item-target.disc-4.final-preparations.excalibur-ii-end-inventory-1");
+
+  assert.equal(challengeTargets.length, 15);
+  assert.ok(challengeTargets.every((entry) => entry.id.startsWith("item-target.disc-4.final-preparations.excalibur-ii-") && entry.sourceIds.includes("gamefaqs-perfect-game-41181")));
+  assert.ok(challengeTargets.every((entry) => /optional source-specific challenge target is not a universal completion requirement/i.test(entry.interpretation)));
+  assert.equal(gameFaqsExcaliburTarget?.basis, "end-inventory");
+});
+
 test("Cleyra's Magician Shoes and rubbish-pit chests have separate item paths", () => {
   const magicianShoes = itemAcquisitionPaths.filter((path) => path.itemId === "game-item.magician-shoes" && path.chapterId === "disc-2.cleyra");
   const silkRobe = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.cleyra.rubbish-pit-silk-robe");

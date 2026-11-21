@@ -1,3 +1,5 @@
+**Latest validation checkpoint (2026-11-21):** `npm test` passes 267/267; lint, TypeScript, data audit (0 errors; 191 coverage warnings), production build, and `git diff --check` pass. Added assertions for the 15 optional challenge maximum targets, preserving the actual Excalibur II sword's end-inventory classification, and keeping the two Burmecia sources distinct. Vite still warns about the 1,231.92 kB app chunk and 1,456.03 kB item-data chunk. No FFIX installation or gameplay access occurred.
+
 **Latest source-only Item Reference update (2026-11-21):** Added the “Optional challenge maximum” target basis for Excalibur II quantities. No tests, data audit, or production build were run; `git diff --check` remains the only check for this pass. FFIX remains uninstalled.
 
 **Latest source-only route ID correction (2026-11-21):** Renamed the Fossil Roo Remedy candidate ID to Treasure Hunter and updated the audit reference. `git diff --check` is the only validation run; tests, data audit, and build were not run. FFIX remains uninstalled.

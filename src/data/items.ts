@@ -22320,7 +22320,7 @@ const checkpointTotalTargetIds = new Set([
 ]);
 
 function getItemInventoryTargetBasis(target: ItemInventoryTargetDraft): ItemInventoryTarget["basis"] {
-  if (target.id.startsWith("item-target.disc-4.final-preparations.excalibur-ii-")) return "challenge-maximum";
+  if (target.id.startsWith("item-target.disc-4.final-preparations.excalibur-ii-") && target.sourceIds.includes("gamefaqs-perfect-game-41181")) return "challenge-maximum";
   if (target.id.includes("end-inventory")) return "end-inventory";
   if (target.id.includes("buy-column-total")) return "buy-column-total";
   if (target.id.startsWith("item-target.disc-3.preparing-to-leave.")) return "checkpoint-total";

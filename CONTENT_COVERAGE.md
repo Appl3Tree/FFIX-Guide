@@ -1,3 +1,5 @@
+**Latest target-semantics and validation update (2026-11-21):** The 15 Excalibur II quantities now display as optional challenge maxima; the sword's separate GameFAQs end-inventory target remains intact. Tests pass 267/267, lint/typecheck/build pass, and the audit reports 0 errors and 191 coverage warnings. Scope: 44 chapters, 144 missables, 1,037 objectives, 635 sources, 332 items, 2,375 paths, 358 inventory targets, 168 enemy records, and 241 encounters. Large app and item-data chunks remain a performance task. FFIX remains uninstalled.
+
 **Latest Item Reference target semantics update (2026-11-21):** The 15 Excalibur II quantities are labeled “Optional challenge maximum,” separate from ordinary end-inventory targets. They remain source-specific and optional. Source-only; tests, audit, and build were not run. FFIX remains uninstalled.
 
 **Latest item-route labeling correction (2026-11-21):** Fossil Roo Remedy candidate now identifies the separate Treasure Hunter seller in its internal route ID and audit reference. Seller conflict and live stock remain unresolved. Source-only; no tests, audit, or build. FFIX remains uninstalled; no CrossOver or gameplay access.

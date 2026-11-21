@@ -217,8 +217,9 @@ test("Excalibur II walkthrough gives sourced EXP recipients for stat-path branch
 test("Excalibur II Burmecia timing distinguishes the full sweep from documented Disc IV recovery", () => {
   const burmecia = disc1WalkthroughChapters.find((chapter) => chapter.areaId === "disc-1.burmecia");
   assert.match(burmecia?.timedRouteNote ?? "", /D1-14 checklist names Ether, Lightning Staff, Mythril Spear, and Germinas Boots/);
-  assert.match(burmecia?.timedRouteNote ?? "", /Cancer, two Softs, the hidden Ether, Phoenix Down, and Tent/);
-  assert.match(burmecia?.timedRouteNote ?? "", /does not enumerate every other pickup \(including the Potion chest\) or verify the same access on all builds/);
+  assert.match(burmecia?.timedRouteNote ?? "", /route prose explains how to collect the listed hidden Ether and also takes the required Protection Bell/);
+  assert.match(burmecia?.timedRouteNote ?? "", /first-hand Disc IV recovery route documents Cancer, two Softs, Ether, Phoenix Down, and Tent/);
+  assert.match(burmecia?.timedRouteNote ?? "", /it does not establish every chest or release\/build/);
   assert.ok(burmecia?.sections.find((section) => section.id === "burmecia-fountain-square-vault")?.sourceIds.includes("gamefaqs-perfect-game-41181"));
 
   const returnToGaia = disc4WalkthroughChapters.find((chapter) => chapter.areaId === "disc-4.return-to-gaia");
