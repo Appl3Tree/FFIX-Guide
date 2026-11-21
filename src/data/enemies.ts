@@ -358,6 +358,7 @@ const firstIifaTreeStealsMissableId = "missable.disc-2.iifa-tree.soulcage-steals
 const firstIifaTreeStealsCutoffId = "cutoff.iifa-tree.soulcage-steals";
 const firstIifaTreeLv5DeathObjectiveId = "disc-2.iifa-tree.lv5-death";
 const battleIifaTreeEnemySources = [enemyListSourceId, "gamefaqs-battle-iifa-tree-71891", "gamefaqs-wrapping-up-disc-2-79143", "jegged-iifa-tree-revisited", "gamerguides-iifa-tree-2", "elitegrindlab-iifa-tree-revisited", "gamefaqs-abilities-71891"];
+const battleIifaTreeMistodonReferenceSources = [...battleIifaTreeEnemySources, "gamefaqs-monster-list-20490", "cour89-mistodon-disc-2-3"];
 const battleIifaTreeMistodonStealsObjectiveId = "disc-2.battle-of-iifa-tree.mistodon-steals";
 const battleIifaTreeMistodonStealsMissableId = "missable.disc-2.battle-of-iifa-tree.mistodon-steals";
 const battleIifaTreeMistodonStealsCutoffId = "cutoff.iifa-tree-return.mistodon-steals";
@@ -4730,20 +4731,21 @@ const battleIifaTreeEnemyRecords: EnemyRecord[] = [
       name: "Mistodon [A] (Disc II)",
       encounterIds: ["encounter.iifa-tree-return.mistodon-upper-pair", "encounter.iifa-tree-return.mistodon-after-dagger", "encounter.iifa-tree-return.mistodon-reported-downhill-pool"],
       stats: [
-        ...crossCheckedStats([["level", 19], ["HP", 1473]], [enemyListSourceId, "jegged-iifa-tree-revisited"]),
-        ...sourcedStats([["MP", 602], ["EXP", 2548], ["AP", 2], ["Gil", 747]], [enemyListSourceId]),
+        ...crossCheckedStats([["level", 19], ["HP", 1473]], [enemyListSourceId, "gamefaqs-monster-list-20490", "jegged-iifa-tree-revisited", "cour89-mistodon-disc-2-3"]),
+        ...crossCheckedStats([["MP", 602], ["EXP", 2548], ["Gil", 747]], [enemyListSourceId, "gamefaqs-monster-list-20490", "cour89-mistodon-disc-2-3"]),
+        ...sourcedStats([["AP", 2]], [enemyListSourceId]),
       ],
       steals: [
-        enemyLoot("common", "game-item.ore"),
-        enemyLoot("uncommon", "game-item.hi-potion"),
+        sourcedLoot("common", "game-item.ore", [enemyListSourceId, "gamefaqs-monster-list-20490", "cour89-mistodon-disc-2-3"]),
+        sourcedLoot("uncommon", "game-item.hi-potion", [enemyListSourceId, "gamefaqs-monster-list-20490", "cour89-mistodon-disc-2-3"]),
         enemyLoot("semi-rare", null, "Nothing"),
         enemyLoot("rare", null, "Nothing"),
       ],
       drops: [
         enemyLoot("always", null, "Nothing"),
-        enemyLoot("common", "game-item.peridot"),
-        enemyLoot("uncommon", "game-item.ether"),
-        enemyLoot("rare", "game-item.peridot"),
+        sourcedLoot("common", "game-item.peridot", [enemyListSourceId, "gamefaqs-monster-list-20490", "cour89-mistodon-disc-2-3"]),
+        sourcedLoot("uncommon", "game-item.ether", [enemyListSourceId, "gamefaqs-monster-list-20490", "cour89-mistodon-disc-2-3"]),
+        sourcedLoot("rare", "game-item.peridot", [enemyListSourceId, "gamefaqs-monster-list-20490", "cour89-mistodon-disc-2-3"]),
       ],
       facts: [
         enemyFact("type", "Undead"),
@@ -4752,12 +4754,12 @@ const battleIifaTreeEnemyRecords: EnemyRecord[] = [
         enemyFact("status-vulnerability", "Berserk, Confuse, Darkness, KO, Doom, Freeze, Heat, Mini, Petrify, Poison, Silence, Sleep, Slow, Stop, Trouble, and Venom"),
         enemyFact("attack", "Mist", "Can inflict Sleep on the party."),
       ],
-      blueMagic: [{ name: "Angel's Snack", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [battleIifaTreeAngelSnackObjectiveId] }],
+      blueMagic: [{ name: "Angel's Snack", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891", "gamefaqs-monster-list-20490"], objectiveIds: [battleIifaTreeAngelSnackObjectiveId] }],
       strategies: [{ title: "Prepare for Sleep and exploit its undead nature", detail: "Mist can put the party to Sleep, so equip Insomniac where available. Life or Phoenix Down defeats Mistodon quickly; use those only after any desired Hi-Potion/Ore steals or Quina's Angel's Snack Eat attempt. Conditional Peridot/Ether drops require a normal KO victory, so do not use an undead-kill shortcut if pursuing those drop slots.", sourceIds: battleIifaTreeEnemySources }],
       preparationGuidance: battleIifaTreePreparationGuidance,
       routeObjectiveIds: [battleIifaTreeMistodonStealsObjectiveId, battleIifaTreeAngelSnackObjectiveId],
-      notes: ["GameFAQs and Jegged agree on the Disc II variant's level and HP. GameFAQs distinguishes this level-19 Mistodon [A] from the stronger Disc IV Mistodon [B]. For drops, GameFAQs assigns Peridot to the Common and Rare slots and Ether to Uncommon; Jegged reports those same item identities at Uncommon Peridot, Rare Ether, and Very Rare Peridot, with differing source-reported rates. Preserve the slot labels and rates by source; none is release-verified. The fixed pair and solo fight are separate from the later random downhill encounters reported by GameFAQs; whether that pool repeats the same loot table after leaving and re-entering remains disputed, so the linked cutoff is not a conclusive permanent-loss claim."],
-    }, battleIifaTreeChapterId, battleIifaTreeEnemySources),
+      notes: ["GameFAQs, Jegged, and Cour89 agree on the Disc II variant's level and HP; Cour89 also matches GameFAQs on MP, EXP, and Gil. GameFAQs reports AP 2, while Cour89 and the older PAL PlayStation Monster List report AP 2–3; retain each published value as a source-specific discrepancy. Cour89's page lists Ore at 100% and Hi-Potion at 25% for steals, then Peridot at 37.5%/approximately 0.4% and Ether at 12.5% for drops; the older PAL table reports corresponding 256/256, 64/256, 96/256, 1/256, and 32/256 values. These are published table rates, not measured or release-verified behavior. GameFAQs assigns Peridot to Common and Rare drop slots and Ether to Uncommon; Jegged reports those same item identities at Uncommon Peridot, Rare Ether, and Very Rare Peridot, with differing source-reported rates. Cour89's table lists no Eat result, while GameFAQs lists Angel's Snack. Preserve these source-scoped disagreements. The fixed pair and solo fight are separate from the later random downhill encounters reported by GameFAQs; whether that pool repeats the same loot table after leaving and re-entering remains disputed, so the linked cutoff is not a conclusive permanent-loss claim."],
+    }, battleIifaTreeChapterId, battleIifaTreeMistodonReferenceSources),
     missableIds: [battleIifaTreeMistodonStealsMissableId],
     cutoffIds: [battleIifaTreeMistodonStealsCutoffId],
   },

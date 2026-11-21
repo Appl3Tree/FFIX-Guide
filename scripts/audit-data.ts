@@ -12361,12 +12361,20 @@ if (
   battleIifaMistodon.preparationGuidance !== iifaTreePreparation ||
   !battleIifaMistodon.stats.some((claim) => claim.field === "HP" && claim.value === 1473 && claim.verification === "cross-checked") ||
   !battleIifaMistodon.stats.some((claim) => claim.field === "level" && claim.value === 19 && claim.verification === "cross-checked") ||
+  !battleIifaMistodon.stats.some((claim) => claim.field === "MP" && claim.value === 602 && claim.verification === "cross-checked" && claim.sourceIds.includes("cour89-mistodon-disc-2-3")) ||
+  !battleIifaMistodon.stats.some((claim) => claim.field === "AP" && claim.value === 2 && claim.sourceIds.includes("gamefaqs-enemy-list-71891")) ||
+  !battleIifaMistodon.sourceIds.includes("cour89-mistodon-disc-2-3") ||
+  !battleIifaMistodon.sourceIds.includes("gamefaqs-monster-list-20490") ||
   !battleIifaMistodon.steals.some((slot) => slot.slot === "common" && slot.itemId === "game-item.ore") ||
+  !battleIifaMistodon.steals.some((slot) => slot.slot === "common" && slot.sourceIds.includes("cour89-mistodon-disc-2-3") && slot.sourceIds.includes("gamefaqs-monster-list-20490")) ||
   !battleIifaMistodon.steals.some((slot) => slot.slot === "uncommon" && slot.itemId === "game-item.hi-potion") ||
+  !battleIifaMistodon.drops.some((slot) => slot.slot === "common" && slot.sourceIds.includes("cour89-mistodon-disc-2-3") && slot.sourceIds.includes("gamefaqs-monster-list-20490")) ||
   !battleIifaMistodon.drops.some((slot) => slot.slot === "common" && slot.itemId === "game-item.peridot") ||
   !battleIifaMistodon.drops.some((slot) => slot.slot === "uncommon" && slot.itemId === "game-item.ether") ||
   !battleIifaMistodon.blueMagic.some((claim) => claim.name === "Angel's Snack" && claim.objectiveIds.includes("disc-2.battle-of-iifa-tree.angel-snack")) ||
-  !battleIifaMistodon.routeObjectiveIds.includes("disc-2.battle-of-iifa-tree.mistodon-steals")
+  !battleIifaMistodon.routeObjectiveIds.includes("disc-2.battle-of-iifa-tree.mistodon-steals") ||
+  !battleIifaMistodon.notes.some((note) => note.includes("Cour89 and the older PAL PlayStation Monster List report AP 2–3")) ||
+  !battleIifaMistodon.notes.some((note) => note.includes("Cour89's table lists no Eat result"))
 ) {
   errors.push("Mistodon [A] needs the cross-checked Disc II stats, its sourced steals/drops, and the Angel's Snack/steal checklist links.");
 }
@@ -12391,6 +12399,7 @@ if (
     !path?.walkthroughObjectiveIds?.includes("disc-2.battle-of-iifa-tree.mistodon-steals")
   ) ||
   battleIifaMistodonStealPaths.some((path) => !path?.conditions?.includes("chance-based")) ||
+  battleIifaMistodonStealPaths.some((path) => !path?.sourceIds.includes("gamefaqs-monster-list-20490") || !path?.sourceIds.includes("cour89-mistodon-disc-2-3")) ||
   !battleIifaMistodonStealPaths.slice(4).every((path) => path?.conditions?.includes("not confirmed as repeatable"))
 ) {
   errors.push("Mistodon [A] Hi-Potion/Ore paths must link the exact fixed encounters and keep the reported downhill pool unverified.");
@@ -12442,6 +12451,7 @@ if (
   battleIifaMistodonDropStep?.kind !== "optional" ||
   !battleIifaMistodonDropStep.text.includes("normal KO") ||
   !battleIifaMistodonDropStep.detail?.includes("GameFAQs assigns Peridot") ||
+  !battleIifaMistodonDropStep.detail?.includes("Cour89 and the older PAL PlayStation Monster List report") ||
   !battleIifaMistodonDropStep.detail?.includes("repeat behavior and loot table remain unverified") ||
   battleIifaMistodonDropStep.objectiveIds?.includes("disc-2.battle-of-iifa-tree.mistodon-steals")
 ) {
@@ -12449,6 +12459,9 @@ if (
 }
 if (
   !battleIifaMistodonWarning?.classification.includes("missable-opportunity") ||
+  !battleIifaMistodonWarning?.sourceIds.includes("cour89-mistodon-disc-2-3") ||
+  !battleIifaMistodonWarning?.sourceIds.includes("gamefaqs-monster-list-20490") ||
+  !battleIifaMistodonWarning?.note.includes("These are table-reported rates") ||
   battleIifaMistodonCutoff?.certainty !== "disputed" ||
   !battleIifaMistodonCutoff.missableIds.includes(battleIifaMistodonWarning.id)
 ) {

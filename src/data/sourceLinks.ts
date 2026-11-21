@@ -1004,6 +1004,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://cour89.com/ff9/maps/ice_cavern.php"
   },
   {
+    "id": "cour89-mistodon-disc-2-3",
+    "title": "霧の魔獣 (Disc 2–3) — FF9 Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/102.php"
+  },
+  {
     "id": "game8-jump-rope",
     "title": "Jump Rope and King of Jump Rope guide",
     "url": "https://game8.jp/ff9/511049"

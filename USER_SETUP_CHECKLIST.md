@@ -1,3 +1,5 @@
+**Latest source-only setup checkpoint (2026-11-21):** No owner-side setup changed. Added a source-only Mistodon [A] reference cross-check to the guide; lint, typecheck, data audit (0 errors; 191 coverage warnings), and production build pass. Automated tests were not run. FFIX remains uninstalled on this Mac as requested; no CrossOver access or gameplay session was used.
+
 **Latest source-only setup checkpoint (2026-11-21):** No setup change was made for this research pass. FFIX remains uninstalled on this Mac as requested; no CrossOver installation/access or gameplay access was used.
 
 **Latest source-only research checkpoint (2026-11-21):** No owner setup changed. Linked Gamers Wiki's Japanese Gold Choker table through the Disc III Daguerreo route review; the route remains `window-unverified` because published tables conflict. Lint, build/typecheck/data audit (0 errors; 191 coverage warnings), and whitespace checks pass; tests were not run. FFIX is not installed on this Mac and is to remain uninstalled; no CrossOver or gameplay access was used.

@@ -2132,7 +2132,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "battle-iifa-mistodon-pair",
         title: "Upper roots — final party choice and Mistodon fight",
         summary: "The route takes control at the fourth screen and starts the first mandatory Mistodon battle.",
-        sourceIds: ["gamefaqs-battle-iifa-tree-71891", "gamefaqs-enemy-list-71891", "gamefaqs-abilities-71891", "jegged-iifa-tree-revisited", "gamerguides-iifa-tree-2", "elitegrindlab-iifa-tree-revisited"],
+        sourceIds: ["gamefaqs-battle-iifa-tree-71891", "gamefaqs-enemy-list-71891", "gamefaqs-abilities-71891", "jegged-iifa-tree-revisited", "gamerguides-iifa-tree-2", "elitegrindlab-iifa-tree-revisited", "gamefaqs-monster-list-20490", "cour89-mistodon-disc-2-3"],
         steps: [
           {
             id: "battle-iifa-upper-perch-party",
@@ -2144,13 +2144,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "battle-iifa-mistodon-drops",
             kind: "optional",
             text: "If you want Mistodon's conditional Peridot or Ether drops, finish the battle with a normal KO; Life and Phoenix Down can defeat undead without awarding KO drops.",
-            detail: "GameFAQs assigns Peridot to the Common and Rare slots and Ether to Uncommon. Jegged lists those items under different rarity tiers and reports rates; keep both reports source-specific. The upper pair and the separately reported solo each give one drop opportunity per Mistodon. The downhill pool's repeat behavior and loot table remain unverified, so it is not a confirmed farming route.",
+            detail: "GameFAQs assigns Peridot to the Common and Rare slots and Ether to Uncommon. Jegged lists those items under different rarity tiers and reports rates; keep both reports source-specific. Cour89 and the older PAL PlayStation Monster List report 37.5%/96 of 256 Common Peridot, 12.5%/32 of 256 Uncommon Ether, and approximately 0.4%/1 of 256 Rare Peridot. These are published table values, not direct measurements or release-verified odds. The upper pair and the separately reported solo each give one drop opportunity per Mistodon. The downhill pool's repeat behavior and loot table remain unverified, so it is not a confirmed farming route.",
           },
           {
             id: "battle-iifa-mistodon-steals",
             kind: "combat",
             text: "Fight the Mistodons and, if you want their encounter steals, try for a Hi-Potion and Ore before defeating them. Mistodons are undead: Life defeats them outright, so complete any desired steals before using that shortcut.",
-            detail: "Prioritize the fixed upper pair and separately reported solo. GameFAQs describes random downhill encounters and says Mistodon continues appearing after leaving at the top and returning, while EliteGrindLab treats the downhill sequence as fixed story waves that cannot be refought. Keep downhill loot repeatability unresolved rather than counting it as recovery. If you miss Ore or Hi-Potion here, GameFAQs lists both steal item types on the different Mistodon [B] in Disc IV world-map pools; see Return to Gaia → Mistodon [B] for that later item recovery.",
+            detail: "Prioritize the fixed upper pair and separately reported solo. Cour89 lists Ore at 100% and Hi-Potion at 25%; the older PAL PlayStation Monster List reports 256/256 and 64/256. These are source-reported table rates, not release-verified odds. GameFAQs describes random downhill encounters and says Mistodon continues appearing after leaving at the top and returning, while EliteGrindLab treats the downhill sequence as fixed story waves that cannot be refought. Keep downhill loot repeatability unresolved rather than counting it as recovery. If you miss Ore or Hi-Potion here, GameFAQs lists both steal item types on the different Mistodon [B] in Disc IV world-map pools; see Return to Gaia → Mistodon [B] for that later item recovery.",
             objectiveIds: ["disc-2.battle-of-iifa-tree.mistodon-steals"],
           },
           {
