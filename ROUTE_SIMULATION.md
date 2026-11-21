@@ -8,7 +8,7 @@ This is a static playthrough simulation using the authored walkthrough data and 
 
 The static standard-route simulation covers all 44 chapters from Alexandria through the ending. The Excalibur II route has a source-based static trace from Alexandria through the pickup after Lich at 11:13:07; it has not been independently timed, and the target schedule below is not evidence of a validated speed route.
 
-The Disc III South Gate Silver Gloves and Iron Helm listings are source-conflicted candidate checks only. The simulation preserves the safe Summit Station checkpoint and does not model a later purchase as confirmed recovery because the Disc III seller is not mapped to an accessible equipment counter.
+The Disc III South Gate Silver Gloves and Iron Helm listings are source-conflicted candidate checks only. RPGClassics lists both at Disc II Summit Station, but its Disc III shop tables name no South Gate counter or later listing for either item; this is scoped counterevidence, not proof that another accessible counter is absent. The simulation preserves Summit as the safe checkpoint and does not model later stock as confirmed recovery.
 
 ## Movie Critic single-save route simulation
 
