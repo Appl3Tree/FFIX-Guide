@@ -1,5 +1,9 @@
 # Research sources and method
 
+## Neoseeker Treno Air Racket quantity cross-check (2026-11-20)
+
+[Neoseeker's PlayStation FAQ/Walkthrough](https://www.neoseeker.com/final-fantasy-ix/faqs/1816852-m.html) has a search-indexed Disc II Missable Item Alert #10 that calls Treno the last Air Racket shop, recommends at least five copies before continuing, and identifies the Ipsen's Castle chest as a later sixth copy. This independently corroborates the optional five-copy purchase checkpoint and later recovery route. Direct retrieval returned HTTP 403, so treat it as indexed-only evidence; it does not establish live shop behavior or version parity. Linked it to the Treno purchase path, Ipsen chest, inventory target, missable warning, cutoff, and walkthrough.
+
 ## Neoseeker Summit Station quantity target cross-check (2026-11-20)
 
 [Neoseeker's PlayStation FAQ/Walkthrough](https://www.neoseeker.com/final-fantasy-ix/faqs/1816852-m.html) has a search-indexed Missable Item Alert #9 that recommends at least four Silver Gloves and three Iron Helms by Summit Station, calling the shop the last purchase chance for both. This independently corroborates the optional quantity targets already listed by GameFAQs and adds a source-reported cutoff claim. Direct retrieval returned HTTP 403, so treat this as indexed-only evidence; it does not verify displayed stock, prove the disputed Disc III South Gate counter is inaccessible, or establish modern-release behavior. Linked it to both Summit purchase paths, the unresolved Disc III candidates, the quantity targets, cutoff warning, and walkthrough.
