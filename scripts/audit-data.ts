@@ -1587,7 +1587,7 @@ if (
   !trenoFirstSixCutoff.trigger.includes("GameFAQs Supplemental Guide 78369") ||
   trenoFirstSixCutoff.missableIds.length !== 1 ||
   trenoFirstSixCutoff.missableIds[0] !== trenoAteWarning?.id ||
-  !["gamefaqs-treno-71891", "gamefaqs-treno-79143", "gamefaqs-supplemental-78369", "ffextreme-treno", "jegged-treno", "gamerguides-treno", "elitegrindlab-treno", "trueachievements-treno-ate-walkthrough", "trophieshunter-movie-critic"].every((sourceId) => trenoFirstSixCutoff.sourceIds.includes(sourceId)) ||
+  !["gamefaqs-treno-71891", "gamefaqs-treno-79143", "gamefaqs-supplemental-78369", "ffextreme-treno", "jegged-treno", "gamerguides-treno", "elitegrindlab-treno", "trueachievements-treno-ate-walkthrough", "trophieshunter-movie-critic", "himatrophy-ps4-ate-guide"].every((sourceId) => trenoFirstSixCutoff.sourceIds.includes(sourceId)) ||
   trenoFinalAteCutoff?.certainty !== "source-supported" ||
   !trenoFinalAteCutoff.trigger.includes("After Doctor Tot opens") ||
   !trenoFinalAteCutoff.trigger.includes("before entering Gargan Roo") ||
@@ -1621,7 +1621,9 @@ if (
   !trenoAteWarning.sourceIds.includes("gamefaqs-supplemental-78369") ||
   !objectivesById.get("disc-2.treno.ates")?.sourceIds.includes("gamefaqs-supplemental-78369") ||
   !trenoAteSection?.sourceIds.includes("gamefaqs-supplemental-78369") ||
+  !trenoAteSection?.sourceIds.includes("himatrophy-ps4-ate-guide") ||
   !trenoFirstSixStep?.detail.includes("GameFAQs Supplemental Guide 78369") ||
+  !trenoFirstSixStep.detail.includes("Hima Trophy's 79-ATE page gives another Japanese route example") ||
   !gamefaqsTrenoSupplementalSource?.notes.includes("Unexpected Visitor") ||
   !gamefaqsTrenoSupplementalSource.notes.includes("Confusion, Unexpected Visitor, Ambition") ||
   !gamefaqsTrenoSupplementalSource.notes.includes("retain the multi-source conservative order") ||
@@ -1660,6 +1662,8 @@ if (
   !himatrophyPs4AteSource?.notes.includes("PS4 trophy page's 79-ATE route") ||
   !himatrophyPs4AteSource.notes.includes("return to Treno, where it triggers in the Corridor") ||
   !himatrophyPs4AteSource.notes.includes("does not establish platform-specific behavior") ||
+  !himatrophyPs4AteSource.notes.includes("Original version' for Disc II") ||
+  !himatrophyPs4AteSource.notes.includes("Card Stadium 存在 (forced)") ||
   !himatrophyPs4AteSourceLink ||
   !cour89TrenoAteSource?.notes.includes("lists Crime and Punishment as available after the Gargan Roo entrance opens") ||
   !cour89TrenoAteSource.notes.includes("disappearing when he rides a Gargant") ||
