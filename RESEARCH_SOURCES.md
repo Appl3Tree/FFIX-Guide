@@ -1,3 +1,9 @@
+## Excalibur II unique-item inventory maxima (2026-11-21)
+
+- The [PS1 Excalibur II Perfect Game guide](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/41181) lists these unique-item maxima without synthesis: Blood Sword 2, Genji Helmet 2, Genji Gloves 2, Genji Armor 2, Ribbon 4, Dark Matter 3, Running Shoes 4, Pumice 1, Pumice Piece 3, Rebirth Ring 2, Diamond 3, Emerald 2, Ruby 2, and Moonstone 3. Its separate Dragon's Claws note says there is only one copy and warns against synthesizing it with Tiger Fangs if retaining both claw weapons is desired.
+- Added 15 distinct source-specific inventory targets. The EII values stay separate from GameFAQs Items end-inventory targets rather than being collapsed into one figure; this preserves differences such as Genji Armor/Gloves, Dark Matter, and Pumice Piece. The source labels these maxima as without synthesis, so they remain optional perfect-save references, not universal completion requirements.
+- These are source-based inventory claims only; no direct gameplay or release check was made. FFIX remains uninstalled and no CrossOver or gameplay access was used.
+
 ## Excalibur II Burmecia timer and post-challenge cleanup (2026-11-21)
 
 - The [GameFAQs PS1 Excalibur II Perfect Game guide](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/41181) gives a D1-14 header listing Ether, Lightning Staff, Mythril Spear, and Germinas Boots, then says to ignore other Burmecia items. The route prose also explicitly collects the required Protection Bell and the hidden Ether. Its intermediate target after the Type A battle is 02:42:22 and its Disc II transition target is 02:51:05, an 8:43 interval by subtraction; this is not a separately measured full-city-sweep budget.
