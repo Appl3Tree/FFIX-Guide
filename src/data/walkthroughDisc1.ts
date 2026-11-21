@@ -478,7 +478,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "gunitas-north-gate-detour",
         title: "Gunitas Basin — North Gate / Melda Arch detour",
         summary: "Before entering the Ice Cavern, the optional North Gate has two chest pickups and a Potion seller.",
-        sourceIds: ["gamefaqs-evil-forest-71891", "gamefaqs-shops-71891", "jegged-evil-forest", "gamerguides-ice-cavern", "rpgclassics-ice-cavern"],
+        sourceIds: ["gamefaqs-evil-forest-71891", "gamefaqs-shops-71891", "jegged-evil-forest", "gamerguides-ice-cavern", "rpgclassics-ice-cavern", "cavesofnarshe-ff9-disc-2-map"],
         steps: [
           {
             id: "north-gate-eye-drops",
@@ -497,7 +497,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "north-gate-potion-shop",
             kind: "optional",
             text: "At the gate, choose to listen and call out to the attendant. The Melda Arch shop lists Potions for 50 Gil; buy one if you want extra healing supplies.",
-            detail: "This is the small Melda Arch seller, separate from the later South Gate/Dali Gate shop. Published tables confirm the Potion price but do not define the seller's later access window or newer-release stock.",
+            detail: "This is the small Melda Arch seller, separate from the later South Gate/Dali Gate shop. Caves of Narshe also lists this 50-Gil Potion shop on its Disc II map, but that page does not establish the exact visit window or newer-release stock.",
             objectiveIds: ["disc-1.ice-cavern.north-gate-detour"],
           },
         ],

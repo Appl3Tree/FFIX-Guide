@@ -333,7 +333,7 @@ const iceCavernBossDropSources = ["gamefaqs-ice-cavern-71891", "jegged-ice-caver
 const iceCavernRegularLootSources = ["gamefaqs-enemy-list-71891", "gamefaqs-ice-cavern-71891", "jegged-ice-cavern"];
 const nolrichHeightsLootSources = ["gamefaqs-enemy-list-71891", "gamefaqs-ice-cavern-71891", "jegged-ice-cavern"];
 const gunitasNorthGatePickupSources = ["gamefaqs-evil-forest-71891", "jegged-evil-forest", "gamerguides-ice-cavern", "rpgclassics-ice-cavern"];
-const gunitasNorthGateShopSources = [...gunitasNorthGatePickupSources, "gamefaqs-shops-71891"];
+const gunitasNorthGateShopSources = [...gunitasNorthGatePickupSources, "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-2-map"];
 const daliUndergroundLootSources = [
   "gamefaqs-enemy-list-71891",
   "gamefaqs-dali-71891",
@@ -7170,7 +7170,7 @@ const gunitasNorthGatePickupPaths: ItemAcquisitionPath[] = [
     shopName: "Melda Arch Shop",
     cost: { currency: "gil", amount: 50 },
     conditions: "At North Gate/Melda Arch, call out to the attendant behind the gate. GameFAQs Shops lists Potion for 50 Gil.",
-    notes: "The sources document the seller on the first Gunitas Basin visit but do not establish its later access window or current-release stock. This route is not treated as a confirmed missable cutoff.",
+    notes: "Caves of Narshe also lists the North Gate Potion shop on its Disc II map, but does not establish the exact access window or current-release stock. This route is not treated as a confirmed missable cutoff.",
     walkthroughObjectiveIds: ["disc-1.ice-cavern.north-gate-detour"],
     sourceIds: gunitasNorthGateShopSources,
   },
