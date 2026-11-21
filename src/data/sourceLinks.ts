@@ -814,6 +814,21 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://ff9.opatil.com/map/m17.html"
   },
   {
+    "id": "opatil-lindblum-disc1-shops",
+    "title": "Lindblum Commercial District Map and Disc I Shop Table",
+    "url": "https://ff9.opatil.com/map/m12.html"
+  },
+  {
+    "id": "opatil-lindblum-disc2-shops",
+    "title": "Post-destruction Lindblum Commercial District Map and Disc II Shop Tables",
+    "url": "https://ff9.opatil.com/map/m35.html"
+  },
+  {
+    "id": "opatil-lindblum-disc3-shops",
+    "title": "Restored Lindblum Commercial District Map and Disc III Shop Table",
+    "url": "https://ff9.opatil.com/map/m50.html"
+  },
+  {
     "id": "opatil-south-gate-summit-station",
     "title": "South Gate: Arbs Summit Station Map and Disc II Shop Table",
     "url": "https://ff9.opatil.com/map/m25.html"

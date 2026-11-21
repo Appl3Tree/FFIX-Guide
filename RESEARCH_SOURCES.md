@@ -10,6 +10,11 @@
 
 # Research sources and method
 
+## Opa-Til Lindblum Disc I–III inventory comparison (2026-11-20)
+
+- Opa-Til's [initial Lindblum Disc I table](https://ff9.opatil.com/map/m12.html) lists Glass Armlet for 250 Gil and Linen Cuirass for 800 Gil. Its [post-attack Disc II table](https://ff9.opatil.com/map/m35.html) lists the Glass Armlet for 250 Gil but omits Linen Cuirass. Its [restored-city Disc III table](https://ff9.opatil.com/map/m50.html) omits Glass Armlet and Linen Cuirass.
+- This gives one publisher's disc-labeled stock progression for both disputed items. It adds counterevidence to GameFAQs Shops' positive Lindblum Disc II Linen Cuirass row and to Jegged's positive Disc III Glass Armlet Lindblum seller claim; omissions do not prove live-menu absence. Linked all three sources to the affected item records and disputed routes. Keep both candidate paths `window-unverified`; no release/build or live-menu behavior is established. FFIX remains uninstalled; no CrossOver or game access was used.
+
 ## _ATadeo_ Alexandria Disc III Linen Cuirass table cross-check (2026-11-20)
 
 - The older [original PlayStation walkthrough](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/9801) gives a priced Alexandria Equipment Shop (Disc 3) inventory that omits Linen Cuirass, while DrSlice's Alexandria Disk 3 armory table lists the armor for 800 Gil. _ATadeo_ lists Linen Cuirass at other sellers, including Treno, so its Alexandria omission is scoped counterevidence rather than evidence that the item does not exist.
