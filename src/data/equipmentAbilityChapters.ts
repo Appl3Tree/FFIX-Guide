@@ -1341,6 +1341,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
   ],
   "game-item.magician-robe": [
     "disc-2.treno",
+    "disc-3.the-home-front",
     "disc-3.card-tournament",
     "disc-3.on-the-high-seas",
     "disc-3.aerial-exploration",

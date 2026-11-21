@@ -804,6 +804,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://finalfantasy.neoseeker.com/wiki/Lindblum_%28FFIX%29"
   },
   {
+    "id": "neoseeker-walkthrough-116471-fr",
+    "title": "Final Fantasy IX FAQ/Walkthrough (French) v0.85",
+    "url": "https://www.neoseeker.com/final-fantasy-ix/faqs/116471-fr.html"
+  },
+  {
     "id": "cour89-lindblum-shops",
     "title": "Lindblum Shops and Synthesis — FF9 Complete Guide",
     "url": "https://cour89.com/ff9/shops/lindbulm_town.php"
@@ -1989,6 +1994,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://www.balambgarden.com.br/ff9/dicas-e-truques"
   },
   {
+    "id": "cour89-ate",
+    "title": "ATE List — Final Fantasy IX",
+    "url": "https://cour89.com/ff9/ate/"
+  },
+  {
     "id": "kouryakukuukan-treno-ate",
     "title": "ATE 79個 — Treno ATE trophy route",
     "url": "https://kouryakukuukan-puki.com/ff9-ate/amp/"
@@ -3067,6 +3077,11 @@ export const sourceLinks: SourceLink[] = [
     "id": "ffmaster-synthesis",
     "title": "FF9 synthesis table",
     "url": "https://www.ffmaster.jp/ff9/gousei.htm"
+  },
+  {
+    "id": "ffmaster-robe-acquisition-list",
+    "title": "FF9 全体防具リスト（ローブ）",
+    "url": "https://www.ffmaster.jp/ff9/bougu3_2.htm"
   },
   {
     "id": "elitegrindlab-synthesis",

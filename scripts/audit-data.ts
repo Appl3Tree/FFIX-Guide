@@ -14672,7 +14672,7 @@ if (
   || !opatilIpsenSource?.notes.includes("Mogshop table listing 21 equipment products and 11 supplies, but no Remedy")
   || !opatilIpsenSource.notes.includes("undated table-scoped counterevidence")
   || !finalFantasyChIpsenSource?.notes.includes("lists Remède for 300 Gil")
-  || !finalFantasyChIpsenSource.notes.includes("does not date this stock by disc")
+  || !finalFantasyChIpsenSource.notes.includes("neither page dates this stock by disc")
   || !nyusukeDisc4RemedySource?.notes.includes("recommends stocking up on Remedies for Angel's Snack")
   || !nyusukeDisc4RemedySource.notes.includes("does not name the shop")
   || !ipsensKumoolObjective?.sourceIds.includes("gamefaqs-moogle-faq-23306")
