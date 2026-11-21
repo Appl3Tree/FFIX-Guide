@@ -11803,20 +11803,27 @@ if (
   errors.push("Cour89's Black Mage Village Disc II–III/IV table comparison must be linked across the source, Cotton Robe records, and stock objective without resolving live Disc IV availability.");
 }
 const ffdicCottonRobeSource = sources.find((source) => source.id === "ffdic-cotton-robe");
+const gamerGuidesFourShrinesTerraSource = sources.find((source) => source.id === "gamerguides-four-shrines-terra");
 const cottonRobeDisc2VillagePath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.outer-continent.cotton-robe-synthesis");
 if (
   !ffdicCottonRobeSource?.notes.includes("Black Mage Village synthesis becomes possible after the black mages return") ||
   !ffdicCottonRobeSource.notes.includes("Disc IV Steepled Hat stock is at Burmecia's Mogshop") ||
+  !gamerGuidesFourShrinesTerraSource?.notes.includes("calls the Cotton Robe money trick easiest before that transition") ||
+  !gamerGuidesFourShrinesTerraSource.notes.includes("not a claim about Black Cat's Disc IV Cotton Robe stock") ||
   !cottonRobeDisc2VillagePath?.sourceIds.includes("ffdic-cotton-robe") ||
   !cottonRobeDisc2VillagePath.sourceIds.includes("cour89-black-mage-village-shops") ||
   !cottonRobeDisc4Path?.sourceIds.includes("ffdic-cotton-robe") ||
+  !cottonRobeDisc4Path.sourceIds.includes("gamerguides-four-shrines-terra") ||
   !cottonRobeDisc4Path.notes?.includes("ingredient-source context") ||
+  !cottonRobeDisc4Path.conditions.includes("that is ingredient-access guidance, not confirmation of Black Cat Cotton Robe availability") ||
   !cottonRobeItem?.sourceIds.includes("ffdic-cotton-robe") ||
   !cottonRobeRecipe?.sourceIds.includes("ffdic-cotton-robe") ||
   !cottonRobeDisc4Objective?.sourceIds.includes("ffdic-cotton-robe") ||
   !cottonRobeDisc4Section?.sourceIds.includes("ffdic-cotton-robe") ||
   !cottonRobeMenuCheckStep?.text.includes("Cotton Robe's Disc IV Black Cat recipe remains source-disputed") ||
   !cottonRobeMenuCheckStep?.detail?.includes("Its Disc IV Steepled Hat listing at Atla is ingredient-source context, not a claim about the Black Cat recipe menu") ||
+  !cottonRobeMenuCheckStep?.detail?.includes("Gamer Guides also calls the Cotton Robe money trick easiest before the Shimmering Island cutoff") ||
+  !cottonRobeMenuCheckStep?.detail?.includes("not evidence that Black Cat lacks or retains the Cotton Robe formula") ||
   !cottonRobeMenuCheckStep?.detail?.includes("GameFAQs' Switch Item + Ability FAQ lists Disc IV synthesis at Daguerreo, Lindblum, and Treno") ||
   !cottonRobeMenuCheckStep?.detail?.includes("PlayStation Equipment List also lists Lindblum on Discs I–IV and Treno on Discs II–IV") ||
   !cottonRobeMenuCheckStep?.detail?.includes("Keep the Black Cat path window-unverified and inspect its displayed recipe in the release you play")
