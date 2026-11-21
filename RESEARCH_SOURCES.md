@@ -10,6 +10,11 @@
 
 # Research sources and method
 
+## Piggyback sample weapon and ability crosswalk (2026-11-20)
+
+- Piggyback's [official strategy-guide sample](https://www.piggyback.com/en/wp-content/uploads/sites/7/2020/04/FFIX_E_SamplePages.pdf) shows 67 weapon entries on pages 114–115 across Zidane, Vivi, Steiner, Garnet/Dagger, Quina, and Freya. Its weapon table defines buy and sell prices and lists item abilities, attack power, status effects, and remarks.
+- Cross-linked all 67 shown entries to the matching catalog item records and all 111 matching equipment-ability claims. The spelling crosswalk maps Flame Sabre to Flame Saber, Armour Break to Armor Break, and Dragon's Breath to Dragon Breath. The sample gives no seller or disc timing for these weapon entries; it supports item-reference data only and does not verify live stock or release behavior. Counts and acquisition states are unchanged. FFIX remains uninstalled; no CrossOver access.
+
 ## Piggyback Zorlin Shape purchase-price cross-check (2026-11-20)
 
 - Piggyback's [official strategy-guide sample](https://www.piggyback.com/en/wp-content/uploads/sites/7/2020/04/FFIX_E_SamplePages.pdf) defines its weapon table's “Price when bought” column and lists Zorlin Shape at 6,000 Gil. This independently supports the buy price shown by DrSlice, RPGClassics, Opa-Til, and other item references.
