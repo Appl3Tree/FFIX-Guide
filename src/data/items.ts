@@ -1,6 +1,6 @@
 import { objectives, type CoverageState } from "./guide.ts";
 import { enemyEncounters, enemyRecords, type EnemyLootSlot, type EnemyTableSlot } from "./enemies.ts";
-import { ffmasterDisc4BlackCatListedItemIds } from "./synthesis.ts";
+import { eliteGrindLabDisc4BlackCatCrosswalkItemIds, ffmasterDisc4BlackCatListedItemIds } from "./synthesis.ts";
 import {
   chocographCatalogSourceIds,
   chocographMapObjectiveId,
@@ -5021,6 +5021,9 @@ export const gameItems: GameItem[] = ([
     : item)
   .map((item) => ffmasterDisc4BlackCatListedItemIds.has(item.id)
     ? { ...item, sourceIds: [...new Set([...item.sourceIds, "ffmaster-synthesis"])] }
+    : item)
+  .map((item) => eliteGrindLabDisc4BlackCatCrosswalkItemIds.has(item.id)
+    ? { ...item, sourceIds: [...new Set([...item.sourceIds, "elitegrindlab-synthesis"])] }
     : item)
   .map((item) => chocographItemRewardItemIds.has(item.id)
     ? { ...item, sourceIds: [...new Set([...item.sourceIds, chocographItemRewardSourceId])] }
@@ -22125,8 +22128,12 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   const isFfmasterDisc4BlackCatPath = path.chapterId === "disc-4.return-to-gaia" && path.method === "synthesis" &&
     ffmasterDisc4BlackCatListedItemIds.has(path.itemId) &&
     (path.shopId === "black-mage-village.synthesis-shop.disc-4" || path.shopId === "black-mage-village.black-cat");
+  const isEliteGrindLabDisc4BlackCatPath = path.chapterId === "disc-4.return-to-gaia" && path.method === "synthesis" &&
+    eliteGrindLabDisc4BlackCatCrosswalkItemIds.has(path.itemId) &&
+    (path.shopId === "black-mage-village.synthesis-shop.disc-4" || path.shopId === "black-mage-village.black-cat");
   if (!isDiscIIDragonGatePath && !isCondePetieShopPath && !isSummitStationShopPath && !isAlexandriaDisc3WeaponStockPath && !isSouthGateEquipmentCandidate &&
-    !isLindblumAliceDisc2SupplyPath && !isLindblumDiscIIShopWindowPath && !isGame8LindblumPostAttackShopPath && !isFfmasterDisc4BlackCatPath) return path;
+    !isLindblumAliceDisc2SupplyPath && !isLindblumDiscIIShopWindowPath && !isGame8LindblumPostAttackShopPath && !isFfmasterDisc4BlackCatPath &&
+    !isEliteGrindLabDisc4BlackCatPath) return path;
 
   const xiamutNote = path.itemId === "game-item.stardust-rod"
     ? undefined
@@ -22188,14 +22195,19 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   const ffmasterDisc4BlackCatNote = isFfmasterDisc4BlackCatPath && !path.conditions?.includes("FFMASTER")
     ? " FFMASTER's Japanese Disc IV Black Mage Village table lists this formula and price; this is published-table evidence, not direct live-menu verification."
     : "";
+  const eliteGrindLabDisc4BlackCatNote = isEliteGrindLabDisc4BlackCatPath
+    ? path.itemId === "game-item.gauntlets" || path.itemId === "game-item.circlet"
+      ? " EliteGrindLab's Disc IV Black Cat list labels a 20,000-Gil Coronet + Rosetta Ring formula as Gauntlets. Those ingredients and price match the Circlet recipe in other reviewed tables, while Gauntlets has a distinct 8,000-Gil Mythril Gloves + Dragon Wrist recipe. Preserve the apparent source label/formula mismatch; this is not live-menu or release/build verification."
+      : " EliteGrindLab's Disc IV Black Cat-only list also reports this recipe and price. This is published-table evidence, not live-menu or release/build verification."
+    : "";
 
   return {
     ...path,
     ...(isRaplaDragonGateLimitedWindowPath || isLindblumAliceDisc2SupplyPath || isLindblumDiscIIShopWindowPath
       ? { availability: "limited-window" as const, recommendedBeforeChapterId: "disc-2.return-to-lindblum" }
       : {}),
-    ...(xiamutNote || dragonGateRemedyScopeNote || raplaDragonGateEquipmentNote || raplaDragonGateSupplyNote || condePetiePriceNote || condePetieInventoryNote || condePetieWindowNote || game8SummitStationNote || game8LindblumPostAttackNote || lindblumDiscIIShopWindowNote || lindblumDiscIISynthesisWindowNote || ffmasterDisc4BlackCatNote
-      ? { conditions: `${path.conditions ?? ""}${xiamutNote ? ` ${xiamutNote}` : ""}${dragonGateRemedyScopeNote}${raplaDragonGateEquipmentNote}${raplaDragonGateSupplyNote}${condePetiePriceNote}${condePetieInventoryNote}${condePetieWindowNote}${game8SummitStationNote}${game8LindblumPostAttackNote}${lindblumDiscIIShopWindowNote}${lindblumDiscIISynthesisWindowNote}${ffmasterDisc4BlackCatNote}`.trim() }
+    ...(xiamutNote || dragonGateRemedyScopeNote || raplaDragonGateEquipmentNote || raplaDragonGateSupplyNote || condePetiePriceNote || condePetieInventoryNote || condePetieWindowNote || game8SummitStationNote || game8LindblumPostAttackNote || lindblumDiscIIShopWindowNote || lindblumDiscIISynthesisWindowNote || ffmasterDisc4BlackCatNote || eliteGrindLabDisc4BlackCatNote
+      ? { conditions: `${path.conditions ?? ""}${xiamutNote ? ` ${xiamutNote}` : ""}${dragonGateRemedyScopeNote}${raplaDragonGateEquipmentNote}${raplaDragonGateSupplyNote}${condePetiePriceNote}${condePetieInventoryNote}${condePetieWindowNote}${game8SummitStationNote}${game8LindblumPostAttackNote}${lindblumDiscIIShopWindowNote}${lindblumDiscIISynthesisWindowNote}${ffmasterDisc4BlackCatNote}${eliteGrindLabDisc4BlackCatNote}`.trim() }
       : {}),
     ...(isLindblumAliceDisc2SupplyPath
       ? {
@@ -22246,6 +22258,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
       ...(isGame8LindblumPostAttackShopPath && path.itemId === "game-item.soft" ? ["game8-gold-needle", "ffwiki-translations"] : []),
       ...(isCondePetieWeaponShopPath && drsliceCondePetieWeaponItemIds.has(path.itemId) ? ["drslice-conde-petie-weapons"] : []),
       ...(isFfmasterDisc4BlackCatPath ? ["ffmaster-synthesis"] : []),
+      ...(isEliteGrindLabDisc4BlackCatPath ? ["elitegrindlab-synthesis"] : []),
     ])],
   };
 });

@@ -32,10 +32,17 @@ export const ffmasterDisc4BlackCatListedItemIds: ReadonlySet<string> = new Set([
   "game-item.lapis-lazuli",
 ]);
 
+export const eliteGrindLabDisc4BlackCatCrosswalkItemIds: ReadonlySet<string> = new Set([
+  "game-item.masamune", "game-item.grand-armor", "game-item.rosetta-ring", "game-item.running-shoes",
+  "game-item.brave-suit", "game-item.light-robe", "game-item.rubber-suit", "game-item.grand-helm",
+  "game-item.gauntlets", "game-item.circlet", "game-item.bracer", "game-item.duel-claws",
+  "game-item.priests-racket",
+]);
+
 const ffmasterDisc4BlackCatTableNote = "FFMASTER's Japanese Disc IV Black Mage Village table lists this formula and price; this is published-table evidence, not direct live-menu verification.";
 
 // This is an initial, source-cross-checked recipe slice, not a complete list.
-export const synthesisRecipes: SynthesisRecipe[] = ([
+const synthesisRecipesWithFfmasterSources: SynthesisRecipe[] = ([
   {
     id: "synthesis-recipe.desert-boots",
     resultItemId: "game-item.desert-boots",
@@ -945,3 +952,17 @@ export const synthesisRecipes: SynthesisRecipe[] = ([
       : `${recipe.notes ?? ""} ${ffmasterDisc4BlackCatTableNote}`.trim(),
   }
   : recipe);
+
+export const synthesisRecipes: SynthesisRecipe[] = synthesisRecipesWithFfmasterSources.map((recipe) => {
+  if (!eliteGrindLabDisc4BlackCatCrosswalkItemIds.has(recipe.resultItemId)) return recipe;
+
+  const eliteGrindLabNote = recipe.resultItemId === "game-item.gauntlets" || recipe.resultItemId === "game-item.circlet"
+    ? "EliteGrindLab's Disc IV Black Cat list labels a 20,000-Gil Coronet + Rosetta Ring formula as Gauntlets. Those ingredients and price match the Circlet recipe in other reviewed tables, while Gauntlets has a distinct 8,000-Gil Mythril Gloves + Dragon Wrist recipe. Preserve the apparent source label/formula mismatch; this is not live-menu or release/build verification."
+    : "EliteGrindLab's Disc IV Black Cat-only list also reports this recipe and price. This is published-table evidence, not live-menu or release/build verification.";
+
+  return {
+    ...recipe,
+    sourceIds: [...new Set([...recipe.sourceIds, "elitegrindlab-synthesis"])],
+    notes: `${recipe.notes ?? ""} ${eliteGrindLabNote}`.trim(),
+  };
+});

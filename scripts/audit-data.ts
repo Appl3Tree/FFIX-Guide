@@ -21,7 +21,7 @@ import { equipmentAbilityChapterIds } from "../src/data/equipmentAbilityChapters
 import { actionAbilityMastery, supportAbilityMastery } from "../src/data/abilityMastery.ts";
 import { blueMagicMastery } from "../src/data/blueMagicMastery.ts";
 import { characterCommandReference } from "../src/data/characterCommands.ts";
-import { ffmasterDisc4BlackCatListedItemIds, synthesisRecipes } from "../src/data/synthesis.ts";
+import { eliteGrindLabDisc4BlackCatCrosswalkItemIds, ffmasterDisc4BlackCatListedItemIds, synthesisRecipes } from "../src/data/synthesis.ts";
 import { walkthroughChapters } from "../src/data/walkthrough.ts";
 import { enemyCatalogCoverage, enemyEncounters, enemyRecords } from "../src/data/enemies.ts";
 import { enemyLootItemNames } from "../src/data/enemyLootNames.ts";
@@ -15702,6 +15702,29 @@ if (
   !cottonRobeDisc4Candidate?.conditions?.includes("FFMASTER") || cottonRobeDisc4Candidate.availability !== "window-unverified"
 ) {
   errors.push("FFMASTER's 34 Disc IV Black Mage Village formulas must resolve to item, recipe, and acquisition sources; Cachusha and Coral Ring need conditional Disc IV routes, while Cotton Robe remains an unverified table omission.");
+}
+const eliteGrindLabBlackCatItemRecords = gameItems.filter((item) => eliteGrindLabDisc4BlackCatCrosswalkItemIds.has(item.id));
+const eliteGrindLabBlackCatRecipes = synthesisRecipes.filter((recipe) => eliteGrindLabDisc4BlackCatCrosswalkItemIds.has(recipe.resultItemId));
+const eliteGrindLabBlackCatPaths = itemAcquisitionPaths.filter((path) => path.chapterId === "disc-4.return-to-gaia" &&
+  path.method === "synthesis" && eliteGrindLabDisc4BlackCatCrosswalkItemIds.has(path.itemId) &&
+  (path.shopId === "black-mage-village.synthesis-shop.disc-4" || path.shopId === "black-mage-village.black-cat"));
+const eliteGrindLabGauntletsRecipe = eliteGrindLabBlackCatRecipes.find((recipe) => recipe.resultItemId === "game-item.gauntlets");
+const eliteGrindLabCircletRecipe = eliteGrindLabBlackCatRecipes.find((recipe) => recipe.resultItemId === "game-item.circlet");
+const eliteGrindLabSource = sources.find((source) => source.id === "elitegrindlab-synthesis");
+if (
+  eliteGrindLabDisc4BlackCatCrosswalkItemIds.size !== 13 ||
+  eliteGrindLabBlackCatItemRecords.length !== 13 || eliteGrindLabBlackCatItemRecords.some((item) => !item.sourceIds.includes("elitegrindlab-synthesis")) ||
+  eliteGrindLabBlackCatRecipes.length !== 13 || eliteGrindLabBlackCatRecipes.some((recipe) => !recipe.sourceIds.includes("elitegrindlab-synthesis")) ||
+  eliteGrindLabBlackCatPaths.length !== 13 || eliteGrindLabBlackCatPaths.some((path) => !path.sourceIds.includes("elitegrindlab-synthesis")) ||
+  !eliteGrindLabGauntletsRecipe || eliteGrindLabGauntletsRecipe.cost.amount !== 8000 ||
+  !eliteGrindLabGauntletsRecipe.ingredients.some((ingredient) => ingredient.itemId === "game-item.mythril-gloves") ||
+  !eliteGrindLabGauntletsRecipe.ingredients.some((ingredient) => ingredient.itemId === "game-item.dragon-wrist") ||
+  !eliteGrindLabCircletRecipe || eliteGrindLabCircletRecipe.cost.amount !== 20000 ||
+  !eliteGrindLabCircletRecipe.ingredients.some((ingredient) => ingredient.itemId === "game-item.coronet") ||
+  !eliteGrindLabCircletRecipe.ingredients.some((ingredient) => ingredient.itemId === "game-item.rosetta-ring") ||
+  !eliteGrindLabSource?.notes.includes("appears under the label Gauntlets") || !eliteGrindLabSource.notes.includes("apparent source label/formula mismatch")
+) {
+  errors.push("EliteGrindLab's Disc IV Black Cat list must link its 11 matching rows and the Gauntlets/Circlet label conflict to the item, recipe, and path records without replacing the corroborated 8,000-Gil Gauntlets recipe.");
 }
 const legacyShopPriceCrossChecks = new Map<string, { itemId: string; price: number }>([
   ["synthesis-recipe.cotton-robe", { itemId: "game-item.cotton-robe", price: 1000 }],

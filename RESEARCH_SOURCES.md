@@ -1,3 +1,9 @@
+## EliteGrindLab Disc IV Black Cat synthesis crosswalk (2026-11-21)
+
+- [EliteGrindLab's synthesis reference](https://elitegrindlab.com/ff9/synthesis/) was updated 2026-09-20 and presents 12 recipes as Black Cat Disc IV exclusives. Eleven of the 12 item/formula/price rows match the guide's records; the source was linked at item, recipe, and acquisition-path level.
+- Its row labeled “Gauntlets” gives Coronet + Rosetta Ring for 20,000 Gil. Those ingredients and fee match the separately named Circlet recipe in GameFAQs, Final Fantasy Wiki, and FFMASTER tables. GameFAQs, Final Fantasy Wiki, Jegged, FFUniverse, and FFMASTER list Gauntlets from Mythril Gloves + Dragon Wrist for 8,000 Gil. The model preserves the latter recipe and links the source row as an apparent label/formula mismatch; it does not recast the 20,000-Gil Circlet recipe as Gauntlets.
+- This is published-table evidence from an unofficial page with no platform/build label. It does not verify a live synthesis menu, release parity, or gameplay. FFIX remains uninstalled per owner preference; no CrossOver or game access was used.
+
 ## Ipsen Mogshop Remedy and Coronet inventory cross-check (2026-11-20)
 
 - [Opa-Til's directly accessible Japanese Ipsen's Castle map and Mogshop table](https://ff9.opatil.com/map/m69.html) lists 21 equipment products and 11 supplies but does not list Remedy (万能薬). This is an undated published table; the page gives no disc or platform/build label.
