@@ -1109,6 +1109,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://questcompendium.com/guides/final-fantasy-ix/dragons-gate/"
   },
   {
+    "id": "bradygames-ffix-official-guide",
+    "title": "FINAL FANTASY IX Official Strategy Guide — A. P. Birlew",
+    "url": "https://fliphtml5.com/qafok/tsip/Final_Fantasy_IX_Bradygames_Strategy_Guide_text/"
+  },
+  {
     "id": "cavesofnarshe-dali-walkthrough",
     "title": "Dali and the Waltz walkthrough",
     "url": "https://www.cavesofnarshe.com/ff9/walkthrough.php?chapter=1-5"

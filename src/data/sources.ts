@@ -1760,6 +1760,14 @@ export const sources = [
     notes: "The Dragon's Gate page says players visit on the route toward Gizamaluke's Grotto after the Festival of the Hunt, and describes the Moon Maiden Merchant's standard restorative supplies as Potions, Phoenix Downs, and Tents. Hi-Potion is omitted from this generic description, but it is not a dated or exhaustive shop table and does not claim those are the complete wares; use only as a scoped same-publisher counter-description to the Lindblum page's Hi-Potion row, not proof of absence. It gives no price or disc-specific stock timing. The Lindblum page separately states that 0 of its 18 facts have been confirmed against sources.",
   },
   {
+    id: "bradygames-ffix-official-guide",
+    title: "FINAL FANTASY IX Official Strategy Guide — A. P. Birlew",
+    publisher: "BradyGames / Brady Publishing",
+    url: "https://fliphtml5.com/qafok/tsip/Final_Fantasy_IX_Bradygames_Strategy_Guide_text/",
+    accessed: "2026-11-21",
+    notes: "Searchable scan of the official guide (©2001 Macmillan USA; ISBN 0-7440-0041-6). Page 81 places an Alice's Item Shop table immediately after the Disc One post-Festival Dragon's Gate route and nearby-merchant cue. It lists Potion, Phoenix Down, Echo Screen, Soft, Antidote, Eye Drops, and Tent, but not Hi-Potion; the shop heading does not itself name Dragon's Gate, so treat this as contextual, table-scoped counterevidence to the undated Quest Compendium seller lead. Do not infer absence from the omission. OCR does not reliably establish every printed price, and the scan does not verify a live menu, release, or build.",
+  },
+  {
     id: "cavesofnarshe-dali-walkthrough",
     title: "Dali and the Waltz walkthrough",
     publisher: "Caves of Narshe",

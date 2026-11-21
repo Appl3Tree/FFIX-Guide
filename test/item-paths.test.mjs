@@ -290,6 +290,7 @@ test("TozAnarkand crosswalk covers Morrison's equipment stock across published D
 
 test("first-visit Dragon's Gate supplies map to separate source-scoped routes", () => {
   const source = sources.find((entry) => entry.id === "questcompendium-lindblum");
+  const bradyGamesSource = sources.find((entry) => entry.id === "bradygames-ffix-official-guide");
   const game8PriceSource = sources.find((entry) => entry.id === "game8-hi-potion");
   const jinsokuPriceSource = sources.find((entry) => entry.id === "jinsoku-consumables");
   const hiPotionItem = gameItems.find((entry) => entry.id === "game-item.hi-potion");
@@ -316,6 +317,12 @@ test("first-visit Dragon's Gate supplies map to separate source-scoped routes", 
   assert.match(sources.find((entry) => entry.id === "strategywiki-lindblum")?.notes ?? "", /omits both Hi-Potion and Remedy/);
   assert.match(sources.find((entry) => entry.id === "ffuniverse-ff9-guide")?.notes ?? "", /the Dragon's Gate Merchant also omits Hi-Potion/);
   assert.match(source?.notes ?? "", /Game8 and Jinsoku independently list Hi-Potion at 200 Gil as a general item price/);
+  assert.equal(bradyGamesSource?.url, "https://fliphtml5.com/qafok/tsip/Final_Fantasy_IX_Bradygames_Strategy_Guide_text/");
+  assert.match(bradyGamesSource?.notes ?? "", /official guide \(©2001 Macmillan USA; ISBN 0-7440-0041-6\)/);
+  assert.match(bradyGamesSource?.notes ?? "", /Disc One post-Festival Dragon's Gate route and nearby-merchant cue/);
+  assert.match(bradyGamesSource?.notes ?? "", /lists Potion, Phoenix Down, Echo Screen, Soft, Antidote, Eye Drops, and Tent, but not Hi-Potion/);
+  assert.match(bradyGamesSource?.notes ?? "", /shop heading does not itself name Dragon's Gate/);
+  assert.match(bradyGamesSource?.notes ?? "", /OCR does not reliably establish every printed price/);
   assert.equal(game8PriceSource?.url, "https://game8.jp/ff9/321288");
   assert.match(game8PriceSource?.notes ?? "", /200-Gil price/);
   assert.equal(jinsokuPriceSource?.url, "https://jinsoku.net/ff9/item/items.html");
@@ -325,6 +332,7 @@ test("first-visit Dragon's Gate supplies map to separate source-scoped routes", 
   assert.ok(objective?.sourceIds.includes("questcompendium-lindblum"));
   assert.ok(objective?.sourceIds.includes("strategywiki-lindblum"));
   assert.ok(objective?.sourceIds.includes("ffuniverse-ff9-guide"));
+  assert.ok(objective?.sourceIds.includes("bradygames-ffix-official-guide"));
   assert.equal(paths.length, 7);
   for (const [index, [slug, price]] of products.entries()) {
     const path = paths[index];
@@ -353,13 +361,17 @@ test("first-visit Dragon's Gate supplies map to separate source-scoped routes", 
   assert.ok(hiPotion?.sourceIds.includes("neoseeker-lindblum-shops"));
   assert.ok(hiPotion?.sourceIds.includes("game8-hi-potion"));
   assert.ok(hiPotion?.sourceIds.includes("jinsoku-consumables"));
+  assert.ok(hiPotion?.sourceIds.includes("bradygames-ffix-official-guide"));
   assert.ok(hiPotionItem?.sourceIds.includes("game8-hi-potion"));
   assert.ok(hiPotionItem?.sourceIds.includes("jinsoku-consumables"));
   assert.ok(hiPotionItem?.sourceIds.includes("strategywiki-lindblum"));
   assert.ok(hiPotionItem?.sourceIds.includes("ffuniverse-ff9-guide"));
+  assert.ok(hiPotionItem?.sourceIds.includes("bradygames-ffix-official-guide"));
   assert.ok(step?.objectiveIds?.includes("disc-1.lindblum.dragon-gate-shop-stock"));
   assert.ok(step?.detail?.includes("StrategyWiki's indexed After the Hunt table, and FFUniverse's Disc II Dragon's Gate merchant table omit it"));
   assert.ok(step?.detail?.includes("These are table-scoped counterevidence, not proof that Hi-Potion is absent from every Dragon's Gate stock period"));
+  assert.ok(step?.detail?.includes("BradyGames' official 2001 guide places an Alice's Item Shop table immediately after its Disc One Dragon's Gate route and nearby-merchant cue"));
+  assert.ok(step?.detail?.includes("The shop heading does not explicitly name Dragon's Gate"));
   assert.ok(step?.detail?.includes("general 200-Gil Hi-Potion price, but do not confirm this Dragon's Gate seller"));
   assert.ok(step?.detail?.includes("inspect the displayed menu"));
 });

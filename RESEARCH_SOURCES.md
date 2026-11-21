@@ -14,6 +14,11 @@
 - [FFDic's Japanese Hi-Potion entry](https://wikiwiki.jp/ffdic/%E3%82%A2%E3%82%A4%E3%83%86%E3%83%A0/%E3%80%90%E3%83%8F%E3%82%A4%E3%83%9D%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%80%91) states that 200-Gil purchases are available from Disc II onward. This corroborates the general timing range in Final Fantasy Wiki's item page but does not name Dragon's Gate, identify its stock, or exclude an earlier transaction.
 - Keep the Quest Compendium Dragon's Gate row as an undated seller candidate: FFDic provides item-level timing context, not a merchant inventory or release/build check. The candidate remains unpriced and window-unverified.
 
+## BradyGames Disc One Lindblum shop-list cross-check (2026-11-21)
+
+- The searchable scan of A. P. Birlew's [BradyGames official guide](https://fliphtml5.com/qafok/tsip/Final_Fantasy_IX_Bradygames_Strategy_Guide_text/) identifies itself as the official strategy guide, credits Brady Publishing/Macmillan USA, and gives ©2001 and ISBN 0-7440-0041-6. Page 81 places an “Alice's Item Shop” table immediately after the Disc One post-Festival route to Dragon's Gate and a note that a merchant is nearby. The table names Potion, Phoenix Down, Echo Screen, Soft, Antidote, Eye Drops, and Tent, but not Hi-Potion.
+- The shop heading does not explicitly identify Dragon's Gate, so treat that link as contextual; the scan's OCR is not reliable enough for price transcription. Registered the source and linked it to the Hi-Potion candidate, its item record, the first-visit stock objective, and walkthrough. It adds table-scoped counterevidence to Quest Compendium's undated positive listing, not proof the live merchant lacks Hi-Potion. Keep the candidate unpriced and `window-unverified`; modern-release/build stock remains unknown.
+
 ## Ipsen Mogshop Remedy undated seller-table cross-check (2026-11-21)
 
 - [Final-Fantasy.ch's French-language Ipsen shop page](https://www.final-fantasy.ch/Ff9/ff9_magasins.php?magasinid=28) lists Remède for 300 Gil at the Magasin du Château d'Ypsen. The site's [shops index](https://www.final-fantasy.ch/Ff9/ff9_magasins.php) invites players to contribute item and price lists after visiting shops, but neither page dates this inventory by disc or identifies a platform/build.
