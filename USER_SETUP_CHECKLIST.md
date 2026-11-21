@@ -1,3 +1,5 @@
+**Latest local QA update (2026-11-21):** Responsive/accessibility audit passes seven views at five widths with no overflow, zero Axe violations at its three checkpoints, and working reduced-motion and tab-key behavior. No owner-side setup changed. FFIX remains uninstalled and will not be installed; no CrossOver or gameplay access occurred.
+
 **Latest local validation update (2026-11-21):** Added optional challenge-maximum labels and source-distinct regression checks. Tests pass 267/267; lint, typecheck, audit, build, and whitespace checks pass. No owner-side setup changed. FFIX remains uninstalled and will not be installed; no CrossOver or gameplay access occurred.
 
 **Latest local source-only update (2026-11-21):** Renamed the disputed Fossil Roo Remedy route ID to identify the separate Treasure Hunter seller and aligned its audit invariant. No owner-side setup changed. FFIX remains uninstalled and will not be installed; no CrossOver or gameplay access was used.
