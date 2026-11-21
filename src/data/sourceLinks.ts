@@ -2019,6 +2019,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://w.atwiki.jp/xboxonescore/pages/685.html"
   },
   {
+    "id": "mizukendayo-gargan-roo-video-guide",
+    "title": "FF9 Walkthrough #17 — Gargan Roo / Ralvurahva",
+    "url": "https://mikotomoki.com/2680/"
+  },
+  {
     "id": "rpgclassics-treno",
     "title": "Dark City Treno — Disc II walkthrough",
     "url": "https://shrines.rpgclassics.com/psx/ffix/treno.shtml"

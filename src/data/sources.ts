@@ -3272,6 +3272,14 @@ export const sources = [
     notes: "Xbox One achievements guide says to return to Treno's Corridor after entering Gargan Roo to trigger Crime and Punishment. This supports a post-entry return route in an Xbox-labeled guide, but does not identify a build or provide a gameplay capture. It conflicts with the PS4-focused Puki guide's entry cutoff; the difference does not prove platform-specific behavior. Use the pre-descent exit as the conservative route and treat recovery as source-disputed.",
   },
   {
+    id: "mizukendayo-gargan-roo-video-guide",
+    title: "FF9 Walkthrough #17 — Gargan Roo / Ralvurahva",
+    publisher: "MIZUKEN (mikotomoki)",
+    url: "https://mikotomoki.com/2680/",
+    accessed: "2026-11-21",
+    notes: "This Japanese walkthrough page identifies its video as a Steam PC Japanese-version playthrough and says to return to Treno from Gargan Roo, leave Doctor Tot's house to trigger Crime and Punishment, then return to Gargan Roo. This explicitly reports a post-entry recovery route and supports checking before the first Gargant ride. It conflicts with Puki's PS4 guide, which says the event cannot be seen after entering. The page does not compare builds or establish release parity, exact prompt behavior, or automatic playback; treat this as a published route report, not a release-wide guarantee.",
+  },
+  {
     id: "rpgclassics-treno",
     title: "Dark City Treno — Disc II walkthrough",
     publisher: "RPGClassics",

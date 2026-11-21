@@ -1560,6 +1560,8 @@ const balambGardenTrenoAteSource = sources.find((source) => source.id === "balam
 const kouryakukuukanTrenoAteSource = sources.find((source) => source.id === "kouryakukuukan-treno-ate");
 const kinkomaTrenoAteSource = sources.find((source) => source.id === "kinkoma-ate-guide");
 const atwikiXboxOneAchievementsSource = sources.find((source) => source.id === "atwiki-xboxone-achievements");
+const mizukendayoGarganRooSource = sources.find((source) => source.id === "mizukendayo-gargan-roo-video-guide");
+const mizukendayoGarganRooSourceLink = sourceLinks.find((source) => source.id === "mizukendayo-gargan-roo-video-guide");
 const cour89TrenoAteSource = sources.find((source) => source.id === "cour89-ate");
 const gamefaqsTrenoSupplementalSource = sources.find((source) => source.id === "gamefaqs-supplemental-78369");
 const gamefaqsTrenoSupplementalLink = sourceLinks.find((source) => source.id === "gamefaqs-supplemental-78369");
@@ -1595,6 +1597,7 @@ if (
   !trenoFinalAteCutoff.sourceIds.includes("kouryakukuukan-treno-ate") ||
   !trenoFinalAteCutoff.sourceIds.includes("kinkoma-ate-guide") ||
   !trenoFinalAteCutoff.sourceIds.includes("atwiki-xboxone-achievements") ||
+  !trenoFinalAteCutoff.sourceIds.includes("mizukendayo-gargan-roo-video-guide") ||
   !trenoFinalAteCutoff.sourceIds.includes("cour89-ate") ||
   trenoFinalAteCutoff.missableIds.length !== 1 ||
   trenoFinalAteCutoff.missableIds[0] !== trenoAteWarning?.id ||
@@ -1624,6 +1627,7 @@ if (
   !trenoAteWarning.recovery.includes("one Steam discussion report it is forced/automatic") ||
   !trenoAteWarning.recovery.includes("Kinkoma's PS4 guide lists disappearance at the first Gargant ride") ||
   !trenoAteWarning.recovery.includes("the Xbox One @wiki guide says to return to the Corridor after entering Gargan Roo") ||
+  !trenoAteWarning.recovery.includes("MIZUKEN's Steam PC Japanese walkthrough says to return to Treno and leave Doctor Tot's house after entering") ||
   !trenoAteWarning.sourceIds.includes("steam-treno-ate-discussion") ||
   !trenoAteWarning.sourceIds.includes("steam-community-ate-guide") ||
   !trenoAteWarning.sourceIds.includes("rpgclassics-treno") ||
@@ -1631,11 +1635,13 @@ if (
   !trenoAteWarning.sourceIds.includes("kouryakukuukan-treno-ate") ||
   !trenoAteWarning.sourceIds.includes("kinkoma-ate-guide") ||
   !trenoAteWarning.sourceIds.includes("atwiki-xboxone-achievements") ||
+  !trenoAteWarning.sourceIds.includes("mizukendayo-gargan-roo-video-guide") ||
   !trenoAteWarning.sourceIds.includes("cour89-ate") ||
   !objectivesById.get("disc-2.treno.ates")?.sourceIds.includes("balambgarden-treno-ate") ||
   !objectivesById.get("disc-2.treno.ates")?.sourceIds.includes("kouryakukuukan-treno-ate") ||
   !objectivesById.get("disc-2.treno.ates")?.sourceIds.includes("kinkoma-ate-guide") ||
   !objectivesById.get("disc-2.treno.ates")?.sourceIds.includes("atwiki-xboxone-achievements") ||
+  !objectivesById.get("disc-2.treno.ates")?.sourceIds.includes("mizukendayo-gargan-roo-video-guide") ||
   !objectivesById.get("disc-2.treno.ates")?.sourceIds.includes("cour89-ate") ||
   !kouryakukuukanTrenoAteSource?.notes.includes("repeated PS4 saves and reloads") ||
   !kouryakukuukanTrenoAteSource.notes.includes("recovery after first entry remains disputed") ||
@@ -1643,6 +1649,10 @@ if (
   !kinkomaTrenoAteSource.notes.includes("conflicts with the PS4-focused Puki guide") ||
   !atwikiXboxOneAchievementsSource?.notes.includes("return to Treno's Corridor after entering Gargan Roo") ||
   !atwikiXboxOneAchievementsSource.notes.includes("difference does not prove platform-specific behavior") ||
+  !mizukendayoGarganRooSource?.notes.includes("Steam PC Japanese-version playthrough") ||
+  !mizukendayoGarganRooSource.notes.includes("return to Treno from Gargan Roo, leave Doctor Tot's house") ||
+  !mizukendayoGarganRooSource.notes.includes("does not compare builds or establish release parity") ||
+  !mizukendayoGarganRooSourceLink ||
   !cour89TrenoAteSource?.notes.includes("lists Crime and Punishment as available after the Gargan Roo entrance opens") ||
   !cour89TrenoAteSource.notes.includes("disappearing when he rides a Gargant") ||
   !cour89TrenoAteSource.notes.includes("does not explicitly describe descending into Gargan Roo and climbing back out") ||
@@ -1652,6 +1662,7 @@ if (
   !trenoCrimeSection?.sourceIds.includes("kouryakukuukan-treno-ate") ||
   !trenoCrimeSection?.sourceIds.includes("kinkoma-ate-guide") ||
   !trenoCrimeSection?.sourceIds.includes("atwiki-xboxone-achievements") ||
+  !trenoCrimeSection?.sourceIds.includes("mizukendayo-gargan-roo-video-guide") ||
   !trenoCrimeSection?.sourceIds.includes("cour89-ate") ||
   !trenoFirstSixStep?.detail.includes("GameFAQs 79143 distinguishes an early selectable viewing opportunity from a forced fallback") ||
   !trenoFirstSixStep.detail.includes("Jegged calls the scene optional") ||
@@ -1666,6 +1677,7 @@ if (
   !trenoCrimeStep.detail.includes("The PS4-focused Puki trophy guide says to return after Supersoft without entering Gargan Roo") ||
   !trenoCrimeStep.detail.includes("Kinkoma's PS4 ATE table says the event becomes available") ||
   !trenoCrimeStep.detail.includes("the Xbox One @wiki guide says to return to the Corridor after entering Gargan Roo") ||
+  !trenoCrimeStep.detail.includes("MIZUKEN's Japanese Steam PC walkthrough says to return from Gargan Roo to Treno") ||
   !trenoCrimeStep.detail.includes("Cour89's compatibility-header ATE table lists the trigger") ||
   !trenoCrimeStep.detail.includes("does not describe descending and climbing back out") ||
   !trenoCrimeStep.detail.includes("possible recovery before the first Gargant ride") ||
@@ -2012,8 +2024,10 @@ if (
   !trenoCrimeAndPunishmentEvent.sourceIds.includes("kouryakukuukan-treno-ate") ||
   !trenoCrimeAndPunishmentEvent.sourceIds.includes("kinkoma-ate-guide") ||
   !trenoCrimeAndPunishmentEvent.sourceIds.includes("atwiki-xboxone-achievements") ||
+  !trenoCrimeAndPunishmentEvent.sourceIds.includes("mizukendayo-gargan-roo-video-guide") ||
   !trenoCrimeAndPunishmentEvent.note?.includes("Kinkoma's PS4 ATE table instead lists the event as available after the route opens") ||
   !trenoCrimeAndPunishmentEvent.note?.includes("the Xbox One @wiki guide says to return to the Corridor after entering Gargan Roo") ||
+  !trenoCrimeAndPunishmentEvent.note?.includes("MIZUKEN's Japanese Steam PC walkthrough explicitly says to return from Gargan Roo to Treno") ||
   !trenoCrimeAndPunishmentEvent.note?.includes("conflict about whether first entry closes the event") ||
   !trenoCrimeAndPunishmentEvent.note?.includes("Final Fantasy Wiki's indexed ATE list says the event may be missed") ||
   !trenoCrimeAndPunishmentEvent.note.includes("supports player-selected mode only by inference") ||
