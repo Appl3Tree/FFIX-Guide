@@ -1304,6 +1304,14 @@ export const sources = [
     notes: "Directly accessible Japanese area map with separate Disc III and Disc IV Daguerreo weapon-shop tables. The Disc III list includes タイガーファング (Tiger Fangs) for 13,500 Gil and ゾーリンシェイプ (Zorlin Shape) for 6,000 Gil; the Disc IV list omits both. The Japanese item names and prices align with the catalog entries. This is published table-level counterevidence to Caves of Narshe's positive Disc IV listings and supports the Disc III seller windows, but does not establish live-menu contents or release/build behavior.",
   },
   {
+    id: "opatil-alexandria-shops",
+    title: "Alexandria Town Map and Shop Tables — FFIX Complete Walkthrough",
+    publisher: "Opa-Til",
+    url: "https://ff9.opatil.com/map/m02.html",
+    accessed: "2026-11-20",
+    notes: "Directly accessible Japanese Alexandria map with separate opening and Disc III item-shop tables plus a Disc III–IV weapon-shop table. The late table includes products such as Brigandine and Glass Armlet but omits Linen Cuirass, which DrSlice lists for 800 Gil in its Alexandria Disk 3 armory. This is scoped table counterevidence, not proof that the live menu lacks the item or verification of modern-release stock.",
+  },
+  {
     id: "drslice-conde-petie-weapons",
     title: "Goldpiler's Weapons Shop — Final Fantasy IX",
     publisher: "DrSlice",

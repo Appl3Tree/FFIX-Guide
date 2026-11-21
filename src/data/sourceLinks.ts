@@ -819,6 +819,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://ff9.opatil.com/map/m68.html"
   },
   {
+    "id": "opatil-alexandria-shops",
+    "title": "Alexandria Town Map and Shop Tables — FFIX Complete Walkthrough",
+    "url": "https://ff9.opatil.com/map/m02.html"
+  },
+  {
     "id": "drslice-conde-petie-weapons",
     "title": "Goldpiler's Weapons Shop — Final Fantasy IX",
     "url": "https://www.drslice.com/games/ff9/shop/17"
