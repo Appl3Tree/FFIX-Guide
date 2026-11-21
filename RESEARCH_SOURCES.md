@@ -8,6 +8,11 @@
 - The [GameFAQs Equipment List](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/33383) gives item-by-item robe locations: Cotton and Silk Robe list Black Mage Village on Discs II–III; Magician Robe lists Alexandria, Treno, Lindblum, and Daguerreo on Discs III–IV but not Black Mage Village; Glutton's, White, and Black Robes list other Disc IV recovery routes without a Black Mage Village row.
 - This PlayStation item-location reference adds scoped counterevidence to Icksmehl's positive Disc IV Black Cat rows. The entries do not state that their route lists are exhaustive and do not verify live stock or other releases. Keep all five Black Cat candidates `window-unverified`; use the separately documented Daguerreo or item recovery routes as applicable. FFIX remains uninstalled; no gameplay/CrossOver access occurred.
 
+## GameFAQs Item Location Guide robe-row scope check (2026-11-21)
+
+- Xenomic's [PlayStation Item Location Guide](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/54996) directly lists White Robe's Sea at Dusk treasure and Gaia Gear + Jade Armlet synthesis at Daguerreo. Its Black Cat Magician Robe + Glass Armlet formula appears under the Light Robe row, not White Robe. The Glutton's Robe row lists Daguerreo synthesis plus the Quale and Kraken steals, with no Black Mage Village row.
+- These item-row omissions add scoped counterevidence to Icksmehl's positive Disc IV Black Cat entries; they are not a complete Disc IV stock table or a live-menu check. Keep both Black Cat candidates `window-unverified` and retain the Sea at Dusk, Daguerreo, and boss-steal routes as separate recovery paths. The guide is linked to both items, relevant acquisition paths and recipes, and the Disc IV walkthrough comparison.
+
 ## DrSlice Disc II Dragon's Gate Hi-Potion cross-check (2026-11-21)
 
 - [DrSlice's shop index](https://drslice.com/games/ff9/shop) labels Dragon's Gate Merchant as Disk 2 at Lindblum. Its [detail table](https://drslice.com/games/ff9/shop/11) says Location: Lindblum (Disk 2) and lists 21 products—12 equipment and nine supplies, including Remedy for 300 Gil—but no Hi-Potion.
