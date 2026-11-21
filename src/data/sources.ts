@@ -3224,6 +3224,14 @@ export const sources = [
     notes: "Directly accessible Portuguese tips say that on the first Treno visit, after obtaining Supersoft in Doctor Tot's Tower and after the hatch opens, the player should not descend the ladder; instead leave the tower and view Crime and Punishment. This independently supports the conservative pre-descent route. The page is undated and gives no platform/build or prompt-versus-automatic playback information; use it for route timing only.",
   },
   {
+    id: "cour89-ate",
+    title: "ATE List — Final Fantasy IX",
+    publisher: "Cour89",
+    url: "https://cour89.com/ff9/ate/",
+    accessed: "2026-11-21",
+    notes: "Cour89's ATE index header lists PS4, Switch, Xbox One, Steam, iOS, and Android compatibility. Its Treno table lists Crime and Punishment as available after the Gargan Roo entrance opens and Steiner returns to the Corridor, and as disappearing when he rides a Gargant. This corroborates the reported Corridor trigger and ride cutoff in Kinkoma, but the table does not explicitly describe descending into Gargan Roo and climbing back out. Its ride-based disappearance conflicts with Puki's PS4 entry cutoff if read as allowing post-entry recovery; keep that recovery uncertain and use the pre-descent tower exit as the safe route. This is not build-specific or prompt/playback verification.",
+  },
+  {
     id: "kouryakukuukan-treno-ate",
     title: "ATE 79個 — Treno ATE trophy route",
     publisher: "攻略空間.Puki",
