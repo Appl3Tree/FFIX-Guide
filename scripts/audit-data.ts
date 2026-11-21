@@ -11599,6 +11599,7 @@ if (
   errors.push("Magician Shoes' post-Cleyra Disc II Lindblum synthesis must use the source-reported limited seller window, link the stock objective, cite both timing sources and preserve live-stock uncertainty without inferring pre-Cleyra availability or item-type loss.");
 }
 const cottonRobeDisc4Path = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.cotton-robe-synthesis");
+const cottonRobeCavesMapSource = sources.find((source) => source.id === "cavesofnarshe-ff9-disc-4-map");
 const cottonRobeItem = gameItems.find((item) => item.id === "game-item.cotton-robe");
 const cottonRobeRecipe = synthesisRecipes.find((recipe) => recipe.id === "synthesis-recipe.cotton-robe");
 const cottonRobeFfmasterSource = sources.find((source) => source.id === "ffmaster-synthesis");
@@ -11629,6 +11630,8 @@ if (
   !cottonRobeDisc4Path.conditions.includes("FFUniverse's Disc II Black Mage Village synthesis table lists Cotton Robe for 1,000 Gil") ||
   !cottonRobeDisc4Path.conditions.includes("Gamers Wiki's disc-indexed synthesis row places Cotton Robe at Black Mage Village on Discs II–III, not Disc IV") ||
   !cottonRobeDisc4Path.conditions.includes("Its Disc IV return passage tells the player to shop for some new stock and presents selected Disc IV shop lists without claiming a complete carried-forward inventory") ||
+  !cottonRobeDisc4Path.conditions.includes("Caves of Narshe's Disc IV map lists Black Mage Village's synthesis stock but omits Cotton Robe; this adds another table-only counterpoint, not proof of live menu absence.") ||
+  !cottonRobeDisc4Path.sourceIds.includes("cavesofnarshe-ff9-disc-4-map") ||
   !cottonRobeDisc4Path.sourceIds.includes("ffuniverse-ff9-guide") ||
   !cottonRobeDisc4Path.sourceIds.includes("jegged-synthesis") ||
   !cottonRobeDisc4Path.sourceIds.includes("elitegrindlab-synthesis") ||
@@ -11638,7 +11641,8 @@ if (
   !cottonRobeDisc4Path.sourceIds.includes("ffwiki-synthesis") ||
   !cottonRobeDisc4Path.sourceIds.includes("gamerswiki-synthesis") ||
   !cottonRobeDisc4Path.sourceIds.includes("gamefaqs-equipment-33383") || !cottonRobeDisc4Path.sourceIds.includes("gamefaqs-item-ability-10332") || !cottonRobeDisc4Path.sourceIds.includes("gamefaqs-synthesis-perfect-60379") ||
-  !cottonRobeItem?.sourceIds.includes("ffmaster-synthesis") ||
+  !cottonRobeItem?.sourceIds.includes("cavesofnarshe-ff9-disc-4-map") ||
+  !cottonRobeItem.sourceIds.includes("ffmaster-synthesis") ||
   !cottonRobeItem?.sourceIds.includes("drslice-black-cat-synthesis-disc4") ||
   !cottonRobeItem?.sourceIds.includes("ffwiki-armor") ||
   !cottonRobeItem?.sourceIds.includes("ffwiki-synthesis") ||
@@ -11646,7 +11650,8 @@ if (
   !cottonRobeItem?.sourceIds.includes("gamefaqs-equipment-33383") || !cottonRobeItem.sourceIds.includes("gamefaqs-item-ability-10332") || !cottonRobeItem.sourceIds.includes("gamefaqs-synthesis-perfect-60379") ||
   !cottonRobeItem.sourceIds.includes("jegged-synthesis") ||
   !cottonRobeItem.sourceIds.includes("ffuniverse-ff9-guide") ||
-  !cottonRobeRecipe?.sourceIds.includes("ffmaster-synthesis") ||
+  !cottonRobeRecipe?.sourceIds.includes("cavesofnarshe-ff9-disc-4-map") ||
+  !cottonRobeRecipe.sourceIds.includes("ffmaster-synthesis") ||
   !cottonRobeRecipe?.sourceIds.includes("drslice-black-cat-synthesis-disc4") ||
   !cottonRobeRecipe?.sourceIds.includes("ffwiki-armor") ||
   !cottonRobeRecipe?.sourceIds.includes("ffwiki-synthesis") ||
@@ -11658,6 +11663,7 @@ if (
   !cottonRobeRecipe.notes?.includes("FFUniverse's Disc II Black Mage Village table also lists this formula for 1,000 Gil") ||
   !cottonRobeRecipe.notes?.includes("Gamers Wiki's disc-indexed synthesis list places Cotton Robe at Black Mage Village on Discs II–III, not Disc IV") ||
   !cottonRobeRecipe.notes?.includes("does not claim a complete carried-forward inventory") ||
+  !cottonRobeRecipe.notes.includes("Caves of Narshe's Disc IV map lists Black Mage Village's synthesis stock but omits Cotton Robe; this adds another table-only counterpoint, not proof of live menu absence.") ||
   !cottonRobeFfmasterSource?.notes?.includes("That Disc IV table enumerates 34 formula-and-price rows but omits Cotton Robe") ||
   !cottonRobeEliteGrindLabSource?.notes?.includes("limits its Black Cat table to recipes it presents as sold only there") ||
   !cottonRobeJeggedSource?.notes?.includes("For Cotton Robe, its complete synthesis list labels Black Mage Village as Discs II–III and gives no Disc IV Black Cat entry") ||
@@ -11667,6 +11673,7 @@ if (
   !sources.find((source) => source.id === "ffwiki-armor")?.notes.includes("search-indexed Cotton Robe row also lists Black Mage Village on Discs II–III") ||
   !sources.find((source) => source.id === "ffwiki-armor")?.notes.includes("Direct retrieval returned 402 Payment Required") ||
   !sources.find((source) => source.id === "ffwiki-synthesis")?.notes.includes("Its Cotton Robe row lists Black Mage Village on Discs II–III") ||
+  !cottonRobeCavesMapSource?.notes.includes("same Black Mage Village synthesis table also omits Cotton Robe") ||
   !cottonRobeDisc4Objective?.sourceIds.includes("gamefaqs-synthesis-perfect-60379") ||
   !cottonRobeDisc4Objective.sourceIds.includes("ffmaster-synthesis") ||
   !cottonRobeDisc4Objective.sourceIds.includes("elitegrindlab-synthesis") ||
@@ -11674,6 +11681,7 @@ if (
   !cottonRobeDisc4Objective.sourceIds.includes("ffwiki-armor") ||
   !cottonRobeDisc4Objective.sourceIds.includes("ffwiki-synthesis") ||
   !cottonRobeDisc4Objective.sourceIds.includes("ffuniverse-ff9-guide") ||
+  !cottonRobeDisc4Objective.sourceIds.includes("cavesofnarshe-ff9-disc-4-map") ||
   !cottonRobeDisc4Section?.sourceIds.includes("gamefaqs-synthesis-perfect-60379") ||
   !cottonRobeDisc4Section.sourceIds.includes("ffmaster-synthesis") ||
   !cottonRobeDisc4Section.sourceIds.includes("elitegrindlab-synthesis") ||
@@ -11681,6 +11689,7 @@ if (
   !cottonRobeDisc4Section.sourceIds.includes("ffwiki-armor") ||
   !cottonRobeDisc4Section.sourceIds.includes("ffwiki-synthesis") ||
   !cottonRobeDisc4Section.sourceIds.includes("ffuniverse-ff9-guide") ||
+  !cottonRobeDisc4Section.sourceIds.includes("cavesofnarshe-ff9-disc-4-map") ||
   !cottonRobeDisc4Section.sourceIds.includes("cour89-black-mage-village-shops") ||
   !cottonRobeDisc4Step?.text.includes("Cotton Robe's Disc IV Black Cat recipe remains source-disputed") ||
   !cottonRobeDisc4Step?.detail?.includes("FFMASTER’s Japanese disc-indexed table enumerates the Disc IV recipes") ||
@@ -11693,6 +11702,7 @@ if (
   !cottonRobeMenuCheckStep?.detail?.includes("Cour89's Disc II–III Black Cat synthesis table lists Wrist + Steepled Hat for 1,000 Gil") ||
   !cottonRobeMenuCheckStep?.detail?.includes("does not verify stock separately by release/build") ||
   !cottonRobeMenuCheckStep?.detail?.includes("without claiming a complete carried-forward inventory") ||
+  !cottonRobeMenuCheckStep?.detail?.includes("Caves of Narshe's Disc IV map lists Black Mage Village's synthesis stock but omits Cotton Robe") ||
   !cottonRobeDisc4Step?.detail?.includes("Direct retrieval returned 402 Payment Required")
 ) {
   errors.push("Cotton Robe's Disc IV Black Cat candidate must distinguish source-table scope from live stock, retain its linked Disc IV evidence, and remain window-unverified.");

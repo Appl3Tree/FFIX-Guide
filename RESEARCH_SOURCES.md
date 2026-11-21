@@ -49,7 +49,7 @@
 ## Black Cat Disc IV robe location-table comparison (2026-11-20)
 
 - [Final Fantasy Wiki's synthesis table](https://finalfantasy.fandom.com/wiki/Synthesis_(Final_Fantasy_IX)) lists Silk Robe at Black Mage Village on Discs II–III, plus Alexandria, Treno/Lindblum on Discs III–IV, and Daguerreo. Its table lists Magician Robe at Alexandria, Treno/Lindblum on Discs III–IV, and Daguerreo; Black Robe, Glutton's Robe, and White Robe are listed at Daguerreo. The table does not report these five as Disc IV Black Cat stock, which is scoped location evidence rather than a completeness guarantee.
-- This secondary location table adds counterevidence to Icksmehl's separate Disc IV Black Cat rows. It does not verify the live menu, release/build stock, or absence. Keep all five paths `window-unverified`; FFIX remains uninstalled and no CrossOver/gameplay access was used.
+- This secondary location table adds counterevidence to Icksmehl's separate Disc IV Black Cat rows. Caves of Narshe's Disc IV map also enumerates the Black Mage Village synthesis table and omits Cotton Robe; this is another scoped omission, not proof of live-menu absence. It does not verify the live menu, release/build stock, or absence. Keep all five robe paths and the Cotton Robe path window-unverified; FFIX remains uninstalled and no CrossOver/gameplay access was used.
 
 ## Balamb Garden Treno Crime and Punishment route cross-check (2026-11-20)
 
