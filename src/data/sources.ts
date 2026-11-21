@@ -2832,6 +2832,14 @@ export const sources = [
     notes: "The FFIX entry lists Plant Brain's steal, the Dali Underground pickup, and shop purchases at Lindblum (Disc I) and Summit Station only, for 450 Gil. Its prose identifies Summit Station as the last acquisition point before the Dali Underground route in the early Disc II sequence; it names no later South Gate equipment counter. This is contrary evidence to Caves of Narshe's generic Disc III South Gate Iron Helm listing, not direct proof about an unidentified accessible counter or modern-release behavior.",
   },
   {
+    id: "ffdic-hi-potion",
+    title: "アイテム/〖ハイポーション〗 — Final Fantasy IX item entry",
+    publisher: "Final Fantasy terminology and strategy wiki (FF用語辞典 Wiki*)",
+    url: "https://wikiwiki.jp/ffdic/%E3%82%A2%E3%82%A4%E3%83%86%E3%83%A0/%E3%80%90%E3%83%8F%E3%82%A4%E3%83%9D%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%80%91",
+    accessed: "2026-11-21",
+    notes: "The FFIX Hi-Potion entry states that 200-Gil purchases are available from Disc II onward. This general purchase-timing statement corroborates the timing range in Final Fantasy Wiki's item entry but does not identify a seller, Dragon's Gate stock, a Disc I transaction, or a platform/build. It adds item-level timing context to the undated Quest Compendium Dragon's Gate candidate; it does not resolve that route.",
+  },
+  {
     id: "ffdic-south-gate-location",
     title: "地名・地形/〖南ゲート〗 — Final Fantasy IX location entry",
     publisher: "Final Fantasy terminology and strategy wiki (FF用語辞典 Wiki*)",

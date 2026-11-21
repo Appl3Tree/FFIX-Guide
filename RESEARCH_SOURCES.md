@@ -1,3 +1,8 @@
+## Hi-Potion general Disc II purchase timing (2026-11-21)
+
+- [FFDic's Japanese Hi-Potion entry](https://wikiwiki.jp/ffdic/%E3%82%A2%E3%82%A4%E3%83%86%E3%83%A0/%E3%80%90%E3%83%8F%E3%82%A4%E3%83%9D%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%80%91) states that 200-Gil purchases are available from Disc II onward. This corroborates the general timing range in Final Fantasy Wiki's item page but does not name Dragon's Gate, identify its stock, or exclude an earlier transaction.
+- Keep the Quest Compendium Dragon's Gate row as an undated seller candidate: FFDic provides item-level timing context, not a merchant inventory or release/build check. The candidate remains unpriced and window-unverified.
+
 ## Ipsen Mogshop Remedy undated seller-table cross-check (2026-11-21)
 
 - [Final-Fantasy.ch's French-language Ipsen shop page](https://www.final-fantasy.ch/Ff9/ff9_magasins.php?magasinid=28) lists Remède for 300 Gil at the Magasin du Château d'Ypsen. The site's [shops index](https://www.final-fantasy.ch/Ff9/ff9_magasins.php) invites players to contribute item and price lists after visiting shops, but neither page dates this inventory by disc or identifies a platform/build.
