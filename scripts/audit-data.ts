@@ -20130,7 +20130,7 @@ if (
   errors.push("Rapla's original-PlayStation weapon acquisition table must remain linked across its 19 item identities, 46 listed routes, related objectives/walkthrough, and five synthesis-material recipes, with the same-publisher and live-stock caveats.");
 }
 
-const fossilRooRemedyPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.journey-to-outer-continent.fossil-roo-mogshop-remedy");
+const fossilRooRemedyPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.journey-to-outer-continent.fossil-roo-treasure-hunter-remedy-candidate");
 const fossilRooRemedyItem = gameItems.find((item) => item.id === "game-item.remedy");
 const fossilRooTreasureSweep = objectivesById.get("disc-2.journey-to-outer-continent.treasure-sweep");
 const fossilRooRemedyTreasureWarning = missablesById.get("missable.disc-2.journey-to-outer-continent.treasure-sweep");

@@ -14131,7 +14131,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     sourceIds: ["gamefaqs-stiltzkin-shopping-71891", ...fossilRooSources, "jegged-stiltzkin"],
   },
   {
-    id: "item-path.disc-2.journey-to-outer-continent.fossil-roo-mogshop-remedy",
+    id: "item-path.disc-2.journey-to-outer-continent.fossil-roo-treasure-hunter-remedy-candidate",
     itemId: "game-item.remedy",
     chapterId: "disc-2.journey-to-outer-continent",
     method: "shop",
