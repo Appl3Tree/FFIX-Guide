@@ -1,5 +1,11 @@
 # Research sources and method
 
+## Ipsen Coronet inventory table conflict (2026-11-20)
+
+- [GameFAQs Shops](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops) lists Coronet for 4,400 Gil in Kumool's Ipsen Mogshop table and does not list Needle Fork there. [Final Fantasy Online](https://ffonline.com/ff9/world/Ipsens-Castle) also lists Coronet at Ipsen, but neither table dates that row by disc. [DrSlice](https://www.drslice.com/games/ff9/shop) places Kumool's Ipsen shop on Disc III, giving the positive seller claim a Disc III location context without resolving its inventory timing.
+- Two directly readable Disc III tables show a concrete product-set disagreement: [FFUniverse's guide](https://guide.ffuniverse.nu/images/ff9/ffuniverse-nu-ff9-guiden.pdf) and [TozAnarkand's shop index](https://www.tozanarkand.it/Final-Fantasy-IX/negozi-e-officine.html) each list 21 equipment products, including Needle Fork, but omit Coronet. [icksmehl's Disc IV Mogshop table](https://www.icksmehl.de/spiele/final-fantasy-9/shops/cd-4/) also omits Coronet; [Caves of Narshe's Disc IV map](https://www.cavesofnarshe.com/ff9/map.php?disc=4) instead labels Ipsen's Castle “No Shops,” which conflicts with icksmehl's explicit Disc IV Mogshop table.
+- These published tables conflict; their omissions do not prove the live Disc III or Disc IV menu lacks Coronet. Linked FFUniverse to the item and Ipsen candidate. Keep the Ipsen route `window-unverified`; the separate Bran Bal/Pandemonium Coronet routes remain available in the source model.
+
 ## Dragon's Gate Hi-Potion Quest Compendium cross-page check (2026-11-20)
 
 - [Quest Compendium's Lindblum page](https://questcompendium.com/guides/final-fantasy-ix/lindblum/) lists Hi-Potion in both the Dragon's Gate Merchant and Alice's Business District Item Shop tables, but the page marks 0 of 18 facts confirmed. It supplies no price or disc timing.
