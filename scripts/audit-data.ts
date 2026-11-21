@@ -15743,6 +15743,7 @@ if (
   !dragonGateDisc1StockObjective.sourceIds.includes("gamefaqs-items-71891") ||
   !dragonGateDisc1StockObjective.sourceIds.includes("ffwiki-hi-potion") ||
   !dragonGateDisc1StockObjective.sourceIds.includes("ffdic-hi-potion") ||
+  !dragonGateDisc1StockObjective.sourceIds.includes("rpgclassics-shops") ||
   !dragonGateDisc1StockObjective.sourceIds.includes("bradygames-ffix-official-guide") ||
   !["gamefaqs-lindblum-71891", "gamefaqs-shops-71891", "icksmehl-shops-disc-1", "gamefaqs-optional-route-47344", "gamerguides-gizamaluke", "elitegrindlab-gizamaluke", "questcompendium-lindblum"].every((sourceId) => dragonGateDisc1StockObjective.sourceIds.includes(sourceId)) ||
   dragonGateDisc1StockPaths.some((path, index) => !path ||
@@ -15780,6 +15781,7 @@ if (
   !dragonGateHiPotionCandidate.conditions.includes("neither establishes the Dragon's Gate purchase or its Disc I price") ||
   !dragonGateHiPotionCandidate.conditions.includes("Neoseeker's search-indexed Lindblum Dragon's Gate Merchant table omits Hi-Potion without a disc label; direct retrieval returned 403") ||
   !dragonGateHiPotionCandidate.conditions.includes("StrategyWiki's indexed After the Hunt table, and FFUniverse's Disc II Dragon's Gate table also omit Hi-Potion") ||
+  !dragonGateHiPotionCandidate.conditions.includes("RPGClassics' named Disc II Dragon's Gate table lists Remedy for 300 Gil but has no Hi-Potion row") ||
   !dragonGateHiPotionCandidate.sourceIds.includes("questcompendium-lindblum") ||
   !dragonGateHiPotionCandidate.sourceIds.includes("ffwiki-hi-potion") ||
   !dragonGateHiPotionCandidate.sourceIds.includes("ffdic-hi-potion") ||
@@ -15787,6 +15789,7 @@ if (
   !dragonGateHiPotionCandidate.sourceIds.includes("icksmehl-shops-disc-1") ||
   !dragonGateHiPotionCandidate.sourceIds.includes("strategywiki-lindblum") ||
   !dragonGateHiPotionCandidate.sourceIds.includes("ffuniverse-ff9-guide") ||
+  !dragonGateHiPotionCandidate.sourceIds.includes("rpgclassics-shops") ||
   !dragonGateHiPotionCandidate.sourceIds.includes("neoseeker-lindblum-shops") ||
   !dragonGateHiPotionCandidate.sourceIds.includes("game8-hi-potion") ||
   !dragonGateHiPotionCandidate.sourceIds.includes("jinsoku-consumables") ||
@@ -15824,12 +15827,15 @@ if (
   !dragonGateDisc1StockSection?.sourceIds.includes("neoseeker-lindblum-shops") ||
   !dragonGateDisc1StockSection.sourceIds.includes("bradygames-ffix-official-guide") ||
   !dragonGateDisc1StockSection.sourceIds.includes("ffwiki-hi-potion") ||
+  !dragonGateDisc1StockSection.sourceIds.includes("rpgclassics-shops") ||
   !strategyWikiLindblumSource?.notes.includes("omits both Hi-Potion and Remedy") ||
   !ffUniverseGuideSource?.notes.includes("Dragon's Gate Merchant also omits Hi-Potion") ||
+  !sources.find((source) => source.id === "rpgclassics-shops")?.notes.includes("named Disc II Dragon's Gate Shop table lists Remedy for 300 Gil but does not include Hi-Potion") ||
   !dragonGateDisc1StockStep?.objectiveIds?.includes("disc-1.lindblum.dragon-gate-shop-stock") ||
   !dragonGateDisc1StockStep.detail?.includes("icksmehl's explicitly Disc I shop table") ||
   !dragonGateDisc1StockStep.detail.includes("exact last reachable transaction") ||
   !dragonGateDisc1StockStep.detail.includes("StrategyWiki's indexed After the Hunt table, and FFUniverse's Disc II Dragon's Gate merchant table omit it") ||
+  !dragonGateDisc1StockStep.detail.includes("RPGClassics' named Disc II Dragon's Gate table also does not list Hi-Potion while listing Remedy for 300 Gil") ||
   !dragonGateDisc1StockStep.detail.includes("not proof that Hi-Potion is absent from every Dragon's Gate stock period") ||
   !dragonGateDisc1StockStep.detail.includes("general 200-Gil Hi-Potion price, but do not confirm this Dragon's Gate seller") ||
   !dragonGateDisc1StockStep.detail.includes("provides no price or disc timing and marks all 18 listed facts unconfirmed") ||
@@ -15932,7 +15938,7 @@ if (
 }
 if (
   !returnLindblumGateShopStep?.detail?.includes("GameFAQs Items' Hi-Potion row says only “Buy in most late-game item shops” and does not name this counter") ||
-  !returnLindblumGateShopStep.detail.includes("detailed Disc II Dragon's Gate table also omits Hi-Potion") ||
+  !returnLindblumGateShopStep.detail.includes("both GameFAQs' and RPGClassics' Disc II Dragon's Gate tables do not list Hi-Potion") ||
   !returnLindblumGateShopStep.detail.includes("rather than counting it as confirmed Disc II stock")
 ) {
   errors.push("The Disc II Dragon's Gate walkthrough must preserve the generic Hi-Potion row, the detailed-table omission, and the unpriced, window-unverified seller status.");
