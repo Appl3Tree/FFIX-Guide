@@ -136,7 +136,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "gaia-return-mistodon-b-loot",
             kind: "optional",
             text: "When Mistodon [B] appears in a Disc IV world-map battle, try to Steal Ore (Common) or Hi-Potion (Uncommon) before defeating it. A normal KO can conditionally drop Peridot (Common) or Ether (Uncommon).",
-            detail: "Life or Phoenix Down defeats this undead enemy without a normal KO drop. GameFAQs assigns the slot tiers; RPGClassics confirms the item identities without tiers. The linked paths cover the 19 modeled Mist Continent terrain pools and four Disc IV continent rosters, without inferring encounter frequency or release-specific odds.",
+            detail: "Mistodon [B] is a different, later variant from Disc II's level-19 Mistodon [A]. GameFAQs lists the same Ore and Hi-Potion steal items on [B], making its Disc IV world-map appearances a later recovery for those item types if their Disc II steals were missed; it does not repeat the [A] fight. Its table has Common Peridot and Uncommon Ether drops but no Rare Peridot slot. Life or Phoenix Down defeats this undead enemy without a normal KO drop. RPGClassics confirms the item identities without tiers. The linked paths cover the 19 modeled Mist Continent terrain pools and four Disc IV continent rosters, without inferring encounter frequency or release-specific odds.",
           },
           {
             id: "gaia-return-malboro-loot",

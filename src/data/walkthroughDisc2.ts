@@ -2150,7 +2150,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "battle-iifa-mistodon-steals",
             kind: "combat",
             text: "Fight the Mistodons and, if you want their encounter steals, try for a Hi-Potion and Ore before defeating them. Mistodons are undead: Life defeats them outright, so complete any desired steals before using that shortcut.",
-            detail: "The route has multiple scripted Mistodon battles. GameFAQs says they keep coming if you leave at the top and return; EliteGrindLab says the story waves cannot be refought or farmed. The repeat behavior and exact count remain unresolved, so do not rely on a later farming chance.",
+            detail: "Prioritize the fixed upper pair and separately reported solo. GameFAQs describes random downhill encounters and says Mistodon continues appearing after leaving at the top and returning, while EliteGrindLab treats the downhill sequence as fixed story waves that cannot be refought. Keep downhill loot repeatability unresolved rather than counting it as recovery. If you miss Ore or Hi-Potion here, GameFAQs lists both steal item types on the different Mistodon [B] in Disc IV world-map pools; see Return to Gaia → Mistodon [B] for that later item recovery.",
             objectiveIds: ["disc-2.battle-of-iifa-tree.mistodon-steals"],
           },
           {
