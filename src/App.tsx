@@ -77,6 +77,7 @@ import {
   type ProgressLibrary,
 } from "./domain/progress";
 import { unmetObjectivePrerequisites } from "./domain/progression";
+import { cutoffWarningsForAdvance } from "./domain/missableGate";
 import { useCloudSync } from "./hooks/useCloudSync.ts";
 import { platformLabels, platformOptions } from "./domain/platform";
 import { loadAllWalkthroughChapters, loadWalkthroughArc } from "./data/walkthroughLoaders.ts";
@@ -398,21 +399,14 @@ function App() {
       updateProfile({ currentAreaId: targetAreaId });
       return;
     }
-    const gateRecords = applicableMissables(activeProfile).filter((record) => {
-      if (record.severity === "info" || activeProfile.marks[record.objectiveId]?.complete === true || warningIsAcknowledged(record, activeProfile)) return false;
-      const hasCutoffClassification = record.classification.some((classification) =>
-        classification === "permanently-missable"
-        || classification === "missable-opportunity"
-        || classification === "limited-quantity"
-        || classification === "mutually-exclusive"
-        || classification === "time-sensitive",
-      );
-      if (!hasCutoffClassification || !record.warningChapterIds?.length) return false;
-      const warningIndexes = record.warningChapterIds.map((chapterId) => guideChapterSequence.indexOf(chapterId)).filter((index) => index >= 0);
-      if (warningIndexes.length === 0) return false;
-      const finalWarningIndex = Math.max(...warningIndexes);
-      return finalWarningIndex >= currentIndex && finalWarningIndex < targetIndex;
-    });
+    const gateRecords = cutoffWarningsForAdvance(
+      applicableMissables(activeProfile),
+      currentAreaId,
+      targetAreaId,
+      guideChapterSequence,
+      (objectiveId) => objectiveIsComplete(activeProfile, objectiveId),
+      (warningId) => activeProfile.acknowledgedWarnings[warningId]?.complete === true,
+    );
     if (gateRecords.length > 0) setPendingGateReview({ profileId: activeProfile.id, targetAreaId, records: gateRecords });
     else updateProfile({ currentAreaId: targetAreaId });
   };
