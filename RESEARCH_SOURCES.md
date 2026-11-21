@@ -1,3 +1,8 @@
+## Neoseeker Fossil Roo Remedy seller-table cross-check (2026-11-21)
+
+- The search-indexed [Neoseeker Fossil Roo page](https://finalfantasy.neoseeker.com/wiki/Fossil_Roo) separates Mogki and Kuppo's eight-item Mogshops from Treasure Hunter's Inventory. Its Mogshop tables omit Remedy, while the separate Treasure Hunter table lists Remedy for 300 Gil. Direct page retrieval returned 403, so this is indexed table evidence only.
+- This independently supports BradyGames and RPGClassics' seller attribution, not a Mogshop sale or live stock. GameFAQs' separately named Fossil Roo tables still omit Remedy. Keep the Treasure Hunter route `window-unverified`; platform/build behavior remains open. FFIX remains uninstalled; no CrossOver or gameplay access was used.
+
 ## GameFAQs Equipment List Linen Cuirass seller-row scope (2026-11-21)
 
 - Opened the [GameFAQs Equipment List's Linen Cuirass entry](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/33383), which lists 800-Gil purchases at Lindblum (Disc I), Summit Station (Disc II), and Treno (Discs II–IV); the entry does not list Alexandria. A search-result fragment that says “Buy from Alexandria (Disc 3/4)” is outside this item row and is not evidence for a Linen Cuirass purchase there.

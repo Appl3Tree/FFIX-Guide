@@ -384,6 +384,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://finalfantasy.neoseeker.com/wiki/Black_Mage_Village"
   },
   {
+    "id": "neoseeker-fossil-roo",
+    "title": "Fossil Roo — shop tables",
+    "url": "https://finalfantasy.neoseeker.com/wiki/Fossil_Roo"
+  },
+  {
     "id": "gamefaqs-journey-to-outer-continent-71891",
     "title": "Journey to the Outer Continent — Disc II walkthrough",
     "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/journey-to-the-outer-continent"

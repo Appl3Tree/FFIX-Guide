@@ -7,6 +7,34 @@ import { chocographItemRewardPaths, equipmentAbilityClaims, gameItems, itemAcqui
 import { synthesisRecipes } from "../src/data/synthesis.ts";
 import { walkthroughChapters } from "../src/data/walkthrough.ts";
 
+test("Fossil Roo Remedy remains a disputed Treasure Hunter listing", () => {
+  const sourceId = "neoseeker-fossil-roo";
+  const source = sources.find((entry) => entry.id === sourceId);
+  const path = itemAcquisitionPaths.find((entry) => entry.id === "item-path.disc-2.journey-to-outer-continent.fossil-roo-treasure-hunter-remedy-candidate");
+  const remedy = gameItems.find((entry) => entry.id === "game-item.remedy");
+  const objective = objectives.find((entry) => entry.id === "disc-2.journey-to-outer-continent.treasure-sweep");
+  const warning = missables.find((entry) => entry.id === "missable.disc-2.journey-to-outer-continent.treasure-sweep");
+  const chapter = walkthroughChapters.find((entry) => entry.areaId === "disc-2.journey-to-outer-continent");
+  const section = chapter?.sections.find((entry) => entry.id === "fossil-roo-near-reaches");
+  const step = section?.steps.find((entry) => entry.id === "fossil-roo-stiltzkin-mogki");
+
+  assert.equal(source?.url, "https://finalfantasy.neoseeker.com/wiki/Fossil_Roo");
+  assert.match(source?.notes ?? "", /separates Mogki's and Kuppo's Mogshops from Treasure Hunter's Inventory/);
+  assert.match(source?.notes ?? "", /Mogshops list eight supplies and omit Remedy/);
+  assert.match(source?.notes ?? "", /Treasure Hunter table lists Remedy for 300 Gil/);
+  assert.match(source?.notes ?? "", /Direct retrieval returned 403/);
+  assert.equal(path?.shopId, "fossil-roo.treasure-hunter-shop");
+  assert.equal(path?.cost?.amount, 300);
+  assert.equal(path?.availability, "window-unverified");
+  assert.ok(path?.sourceIds.includes(sourceId));
+  assert.ok(remedy?.sourceIds.includes(sourceId));
+  assert.ok(objective?.sourceIds.includes(sourceId));
+  assert.ok(warning?.sourceIds.includes(sourceId));
+  assert.ok(section?.sourceIds.includes(sourceId));
+  assert.match(step?.text ?? "", /Neoseeker's indexed Fossil Roo table/);
+  assert.match(step?.detail ?? "", /indexed table evidence only/);
+});
+
 test("consumable inventory advice stays category-level and source-backed", () => {
   const guidance = itemCategoryGuidance.find((entry) => entry.id === "item-guidance.consumables.gamefaqs-items-71891");
   const consumableIds = new Set(gameItems.filter((item) => item.category === "consumable").map((item) => item.id));

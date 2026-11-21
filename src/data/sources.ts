@@ -608,6 +608,14 @@ export const sources = [
     notes: "Search-indexed Black Cat tables list Cotton Robe (1,000 Gil from Wrist + Steepled Hat) in the Disc II–III inventory and omit it from the separately labeled Disc IV table, which lists other recipes. Direct retrieval returned 403. This is a same-publisher, table-scoped difference from Neoseeker's separate item-location guide and other positive Disc IV reports; it does not establish an exhaustive list, live-menu absence, or release/build behavior.",
   },
   {
+    id: "neoseeker-fossil-roo",
+    title: "Fossil Roo — shop tables",
+    publisher: "Neoseeker",
+    url: "https://finalfantasy.neoseeker.com/wiki/Fossil_Roo",
+    accessed: "2026-11-21",
+    notes: "The search-indexed Fossil Roo page separates Mogki's and Kuppo's Mogshops from Treasure Hunter's Inventory. The Mogshops list eight supplies and omit Remedy; the separately labeled Treasure Hunter table lists Remedy for 300 Gil. Direct retrieval returned 403. This independently supports the Remedy seller attribution, not a Mogshop sale, but does not establish active stock or platform/build behavior; GameFAQs' separate Fossil Roo tables still omit Remedy.",
+  },
+  {
     id: "gamefaqs-journey-to-outer-continent-71891",
     title: "Journey to the Outer Continent — Disc II walkthrough",
     publisher: "GameFAQs",
