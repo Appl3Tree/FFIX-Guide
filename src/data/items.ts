@@ -332,6 +332,8 @@ const plantBrainIronHelmStealSources = ["gamefaqs-enemy-list-71891", "gamefaqs-e
 const iceCavernBossDropSources = ["gamefaqs-ice-cavern-71891", "jegged-ice-cavern"];
 const iceCavernRegularLootSources = ["gamefaqs-enemy-list-71891", "gamefaqs-ice-cavern-71891", "jegged-ice-cavern"];
 const nolrichHeightsLootSources = ["gamefaqs-enemy-list-71891", "gamefaqs-ice-cavern-71891", "jegged-ice-cavern"];
+const gunitasNorthGatePickupSources = ["gamefaqs-evil-forest-71891", "jegged-evil-forest", "gamerguides-ice-cavern", "rpgclassics-ice-cavern"];
+const gunitasNorthGateShopSources = [...gunitasNorthGatePickupSources, "gamefaqs-shops-71891"];
 const daliUndergroundLootSources = [
   "gamefaqs-enemy-list-71891",
   "gamefaqs-dali-71891",
@@ -4719,7 +4721,7 @@ export const gameItems: GameItem[] = ([
   { id: "game-item.pisces-stellazzio", name: "Pisces Stellazzio", category: "key-item", sourceIds: [...stellazzioReferenceSources, "gamefaqs-return-to-gaia-71891", "rpgclassics-disc-4-walkthrough"], verification: "partial" },
   { id: "game-item.ophiucus-stellazzio", name: "Ophiucus Stellazzio", category: "key-item", sourceIds: [...stellazzioReferenceSources, "gamefaqs-return-to-gaia-71891", "rpgclassics-disc-4-walkthrough"], verification: "partial" },
   { id: "game-item.hammer", name: "Hammer", category: "key-item", sourceIds: [...stellazzioReferenceSources, "gamefaqs-items-71891", "gamefaqs-return-to-gaia-71891", "jegged-stellazzio", "rpgclassics-disc-4-walkthrough", "gamefaqs-master-synthesist-71891", "rpgclassics-synthesis", "elitegrindlab-synthesis"], verification: "partial" },
-  { id: "game-item.potion", name: "Potion", category: "consumable", sourceIds: [...earlyChocographTreasureSources, ...burmeciaSources, ...daliFirstVisitPickupSources, ...southGateDisc1Sources, ...evilForestPickupSources, "gamefaqs-enemy-list-71891", ...ipsensMogshopReentrySources, "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "icksmehl-shops-disc-1", "rpgclassics-shops", "cavesofnarshe-ff9-disc-2-map", "gamefaqs-synthesis-xiamut-38565", "neoseeker-item-locations-182566", "neoseeker-fossil-roo"], verification: "partial" },
+  { id: "game-item.potion", name: "Potion", category: "consumable", sourceIds: [...earlyChocographTreasureSources, ...burmeciaSources, ...daliFirstVisitPickupSources, ...southGateDisc1Sources, ...evilForestPickupSources, ...gunitasNorthGateShopSources, "gamefaqs-enemy-list-71891", ...ipsensMogshopReentrySources, "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "icksmehl-shops-disc-1", "rpgclassics-shops", "cavesofnarshe-ff9-disc-2-map", "gamefaqs-synthesis-xiamut-38565", "neoseeker-item-locations-182566", "neoseeker-fossil-roo"], verification: "partial" },
   { id: "game-item.antidote", name: "Antidote", category: "consumable", sourceIds: [...daliFirstVisitPickupSources, ...evilForestPickupSources, ...ipsensMogshopReentrySources, "gamefaqs-items-71891", "gamefaqs-enemy-list-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "icksmehl-shops-disc-1", "rpgclassics-shops", "cavesofnarshe-ff9-disc-2-map", "gamefaqs-synthesis-xiamut-38565", "neoseeker-item-locations-182566", "neoseeker-fossil-roo"], verification: "partial" },
   { id: "game-item.soft", name: "Soft", category: "consumable", sourceIds: [...burmeciaSources, "gamefaqs-enemy-list-71891", ...ipsensMogshopReentrySources, "jegged-stiltzkin", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "icksmehl-shops-disc-1", "rpgclassics-shops", "cavesofnarshe-ff9-disc-2-map", "gamefaqs-synthesis-xiamut-38565", "megane-kangaroo-disc4-burmecia-recovery", "ffwiki-translations", "game8-gold-needle", "neoseeker-item-locations-182566", "neoseeker-fossil-roo"], verification: "partial" },
   { id: "game-item.remedy", name: "Remedy", category: "consumable", sourceIds: [...new Set([...fossilRooSources, ...oeilvertSources, ...iifaTreeSources, ...ipsensMogshopReentrySources, "gamefaqs-enemy-list-71891", "gamefaqs-ice-cavern-71891", "jegged-ice-cavern", "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "ffwiki-shops", "gamefaqs-moogle-faq-23306", "ffuniverse-ff9-guide", "cavesofnarshe-ff9-disc-4-map", "ffwiki-remedy-ix", "gamefaqs-walkthrough-9801", "gamefaqs-the-aftermath-71891", "jegged-the-aftermath", "gamerguides-the-aftermath", "flactem-disc-3-lindblum", "strategywiki-lindblum", "opatil-lindblum-lower-shop", "opatil-ipsens-castle-map", "final-fantasy-ch-ipsens-mogshop", "nyusuke-disc4-collector-guide", "neoseeker-fossil-roo"]), "gamefaqs-synthesis-xiamut-38565", "neoseeker-item-locations-182566", "bradygames-ffix-official-guide"], verification: "partial" },
@@ -4990,7 +4992,7 @@ export const gameItems: GameItem[] = ([
   { id: "game-item.thunder-gloves", name: "Thunder Gloves", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "drslice-alexandria-armory", "gamefaqs-cleyra-71891", "jegged-cleyra", "gamerguides-cleyra", "elitegrindlab-cleyra", "gamefaqs-synthesis-xiamut-38565", "neoseeker-fossil-roo"], verification: "partial" },
   { id: "game-item.mages-hat", name: "Mage's Hat", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565", "neoseeker-fossil-roo"], verification: "partial" },
   { id: "game-item.mythril-helm", name: "Mythril Helm", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-2-map", "rpgclassics-shops", "gamefaqs-synthesis-xiamut-38565", "drslice-alexandria-armory", "neoseeker-fossil-roo"], verification: "partial" },
-  { id: "game-item.eye-drops", name: "Eye Drops", category: "consumable", sourceIds: [...new Set([...daliUndergroundSources, ...evilForestPickupSources, ...ipsensMogshopReentrySources, "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "icksmehl-shops-disc-1", "rpgclassics-shops", "cavesofnarshe-ff9-disc-2-map", "gamefaqs-enemy-list-71891", "gamefaqs-ice-cavern-71891", "jegged-ice-cavern", ...plantBrainEyeDropsStealSources]), "gamefaqs-synthesis-xiamut-38565", "neoseeker-item-locations-182566", "neoseeker-fossil-roo"], verification: "partial" },
+  { id: "game-item.eye-drops", name: "Eye Drops", category: "consumable", sourceIds: [...new Set([...daliUndergroundSources, ...evilForestPickupSources, ...gunitasNorthGatePickupSources, ...ipsensMogshopReentrySources, "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "icksmehl-shops-disc-1", "rpgclassics-shops", "cavesofnarshe-ff9-disc-2-map", "gamefaqs-enemy-list-71891", "gamefaqs-ice-cavern-71891", "jegged-ice-cavern", ...plantBrainEyeDropsStealSources]), "gamefaqs-synthesis-xiamut-38565", "neoseeker-item-locations-182566", "neoseeker-fossil-roo"], verification: "partial" },
   { id: "game-item.annoyntment", name: "Annoyntment", category: "consumable", sourceIds: [...ipsensMogshopReentrySources, "gamefaqs-enemy-list-71891", "jegged-bestiary-ogre", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "rpgclassics-shops", "cavesofnarshe-ff9-disc-2-map", "gamefaqs-cleyra-71891", "jegged-cleyra", "gamerguides-cleyra", "elitegrindlab-cleyra", "gamefaqs-synthesis-xiamut-38565", "neoseeker-item-locations-182566", "neoseeker-fossil-roo"], verification: "partial" },
   { id: "game-item.headgear", name: "Headgear", category: "equipment", sourceIds: [...headgearReferenceSources, ...atlaDisc2ShopSources], verification: "partial" },
   { id: "game-item.barbut", name: "Barbut", category: "equipment", sourceIds: [...atlaDisc2ShopSources, "drslice-alexandria-armory", "icksmehl-shops-disc-3", "icksmehl-equipment-helmets"], verification: "partial" },
@@ -7131,6 +7133,46 @@ const daliUndergroundPickupPaths: ItemAcquisitionPath[] = [
     conditions: "In the production room, search behind the machine for the hidden Potion chest.",
     walkthroughObjectiveIds: ["disc-1.village-of-dali.underground-treasure-sweep"],
     sourceIds: daliUndergroundSources,
+  },
+];
+
+const gunitasNorthGatePickupPaths: ItemAcquisitionPath[] = [
+  {
+    id: "item-path.disc-1.ice-cavern.north-gate-eye-drops-chest",
+    itemId: "game-item.eye-drops",
+    chapterId: "disc-1.ice-cavern",
+    method: "chest",
+    quantity: 1,
+    availability: "single-use",
+    conditions: "During the first Gunitas Basin world-map visit, enter North Gate/Melda Arch and open the chest through the broken fence on the right.",
+    walkthroughObjectiveIds: ["disc-1.ice-cavern.north-gate-detour"],
+    sourceIds: gunitasNorthGatePickupSources,
+  },
+  {
+    id: "item-path.disc-1.ice-cavern.north-gate-potion-chest",
+    itemId: "game-item.potion",
+    chapterId: "disc-1.ice-cavern",
+    method: "chest",
+    quantity: 1,
+    availability: "single-use",
+    conditions: "During the first Gunitas Basin world-map visit, enter North Gate/Melda Arch and open the second chest farther along the broken fence.",
+    walkthroughObjectiveIds: ["disc-1.ice-cavern.north-gate-detour"],
+    sourceIds: gunitasNorthGatePickupSources,
+  },
+  {
+    id: "item-path.disc-1.ice-cavern.north-gate-potion-shop",
+    itemId: "game-item.potion",
+    chapterId: "disc-1.ice-cavern",
+    method: "shop",
+    quantity: 1,
+    availability: "window-unverified",
+    shopId: "north-gate.melda-arch-shop",
+    shopName: "Melda Arch Shop",
+    cost: { currency: "gil", amount: 50 },
+    conditions: "At North Gate/Melda Arch, call out to the attendant behind the gate. GameFAQs Shops lists Potion for 50 Gil.",
+    notes: "The sources document the seller on the first Gunitas Basin visit but do not establish its later access window or current-release stock. This route is not treated as a confirmed missable cutoff.",
+    walkthroughObjectiveIds: ["disc-1.ice-cavern.north-gate-detour"],
+    sourceIds: gunitasNorthGateShopSources,
   },
 ];
 
@@ -11248,6 +11290,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...daliFirstVisitChestPaths,
   ...daliItemShopStockPaths,
   ...daliUndergroundPickupPaths,
+  ...gunitasNorthGatePickupPaths,
   ...iceCavernChestPaths,
   ...observatoryMountainPickupPaths,
   ...blackWaltz2EtherDropPaths,

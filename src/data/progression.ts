@@ -503,8 +503,8 @@ export const gameRouteEdges: GameRouteEdge[] = [
     fromChapterId: "disc-1.evil-forest",
     toChapterId: "disc-1.ice-cavern",
     relationship: "required-story",
-    summary: "After Plant Brain and the escape, the party reaches Gunitas Basin and the world map; Ice Cavern is the next story destination. A South Gate stop is optional.",
-    sourceIds: ["gamefaqs-evil-forest-71891", "gamefaqs-ice-cavern-71891", "jegged-evil-forest", "jegged-ice-cavern"],
+    summary: "After Plant Brain and the escape, the party reaches Gunitas Basin and the world map; Ice Cavern is the next story destination. The optional North Gate/Melda Arch detour is separate from the Dali-side South Gate later in the route.",
+    sourceIds: ["gamefaqs-evil-forest-71891", "gamefaqs-ice-cavern-71891", "jegged-evil-forest", "jegged-ice-cavern", "gamerguides-ice-cavern", "rpgclassics-ice-cavern"],
   },
   {
     id: "story.ice-cavern-to-dali",

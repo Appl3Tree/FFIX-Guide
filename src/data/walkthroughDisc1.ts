@@ -471,9 +471,37 @@ export const walkthroughChapters: WalkthroughChapter[] = [
   },
 {
     areaId: "disc-1.ice-cavern",
-    overview: "Cross the Mist Continent's Ice Cavern room by room: collect its eight chests, use Vivi to open the ice paths, free Mois for the Mogster tutorial and Mognet letter, then prepare Zidane for the solo waterfall battle. The cavern can be revisited after the boss until the party leaves Dali, so that departure—not the cave exit—is the final treasure and letter cutoff.",
+    overview: "From Gunitas Basin, consider the optional North Gate/Melda Arch pickup stop before entering the Ice Cavern. Then cross the cavern room by room: collect its eight chests, use Vivi to open the ice paths, free Mois for the Mogster tutorial and Mognet letter, and prepare Zidane for the solo waterfall battle. The cavern can be revisited after the boss until the party leaves Dali, so that departure—not the cave exit—is the final treasure and letter cutoff.",
     timedRouteNote: "The original PlayStation NTSC Perfect Game source targets 01:02:14 after Black Waltz #1 and Sealion, with a 00:54:48 setup/save split at Mois. It takes the cave chests and Mois-to-Gumo letter, avoids the white-wind encounter, and uses extra screen changes to target zero random fights; Zidane must steal the Mythril Dagger and Ether from Sealion. These are source targets, not tested splits or modern-platform guidance.",
     sections: [
+      {
+        id: "gunitas-north-gate-detour",
+        title: "Gunitas Basin — North Gate / Melda Arch detour",
+        summary: "Before entering the Ice Cavern, the optional North Gate has two chest pickups and a Potion seller.",
+        sourceIds: ["gamefaqs-evil-forest-71891", "gamefaqs-shops-71891", "jegged-evil-forest", "gamerguides-ice-cavern", "rpgclassics-ice-cavern"],
+        steps: [
+          {
+            id: "north-gate-eye-drops",
+            kind: "pickup",
+            text: "On the first Gunitas Basin world-map visit, enter the optional North Gate, also called Melda Arch. Open the chest through the broken fence on the right for Eye Drops.",
+            detail: "GameFAQs describes this as a westward arch detour; Jegged, Gamer Guides, and RPGClassics identify it as North Gate/Melda Arch. Compass descriptions vary, so use the named gate on the map. The reviewed sources do not establish a permanent closing point for these chests.",
+            objectiveIds: ["disc-1.ice-cavern.north-gate-detour"],
+          },
+          {
+            id: "north-gate-potion-chest",
+            kind: "pickup",
+            text: "Move farther along the broken fence to the wall and open the second chest for a Potion.",
+            objectiveIds: ["disc-1.ice-cavern.north-gate-detour"],
+          },
+          {
+            id: "north-gate-potion-shop",
+            kind: "optional",
+            text: "At the gate, choose to listen and call out to the attendant. The Melda Arch shop lists Potions for 50 Gil; buy one if you want extra healing supplies.",
+            detail: "This is the small Melda Arch seller, separate from the later South Gate/Dali Gate shop. Published tables confirm the Potion price but do not define the seller's later access window or newer-release stock.",
+            objectiveIds: ["disc-1.ice-cavern.north-gate-detour"],
+          },
+        ],
+      },
       {
         id: "ice-ragtime-mouse-early-window",
         title: "World-map forest detour — Ragtime Mouse's first quiz window",

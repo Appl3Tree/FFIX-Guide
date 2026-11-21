@@ -763,6 +763,15 @@ const objectiveRecords: GameObjective[] = [
     verification: "partial",
   },
   {
+    id: "disc-1.ice-cavern.north-gate-detour",
+    title: "Visit North Gate / Melda Arch and collect its two chests",
+    category: "exploration",
+    sourceIds: ["gamefaqs-evil-forest-71891", "gamefaqs-shops-71891", "jegged-evil-forest", "gamerguides-ice-cavern", "rpgclassics-ice-cavern"],
+    chapterIds: ["disc-1.ice-cavern"],
+    profileIds: ["comprehensive", "custom"],
+    verification: "partial",
+  },
+  {
     id: "disc-1.ice-cavern.mogster-lesson-2",
     title: "View Teach Me, Mogster! Lesson 2",
     category: "side-content",

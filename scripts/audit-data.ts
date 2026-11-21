@@ -6733,6 +6733,48 @@ if (
 }
 const iceCavernTreasureObjectiveId = "disc-1.ice-cavern.treasure-sweep";
 const iceCavernTreasureWarning = missablesById.get("missable.disc-1.ice-cavern.treasures");
+const gunitasNorthGatePickupSources = ["gamefaqs-evil-forest-71891", "jegged-evil-forest", "gamerguides-ice-cavern", "rpgclassics-ice-cavern"];
+const gunitasNorthGateShopSources = [...gunitasNorthGatePickupSources, "gamefaqs-shops-71891"];
+const gunitasNorthGateObjectiveId = "disc-1.ice-cavern.north-gate-detour";
+const gunitasNorthGateObjective = objectivesById.get(gunitasNorthGateObjectiveId);
+const gunitasNorthGateSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-1.ice-cavern")?.sections
+  .find((section) => section.id === "gunitas-north-gate-detour");
+const gunitasNorthGatePaths = [
+  ["item-path.disc-1.ice-cavern.north-gate-eye-drops-chest", "game-item.eye-drops", "chest", "single-use", gunitasNorthGatePickupSources],
+  ["item-path.disc-1.ice-cavern.north-gate-potion-chest", "game-item.potion", "chest", "single-use", gunitasNorthGatePickupSources],
+  ["item-path.disc-1.ice-cavern.north-gate-potion-shop", "game-item.potion", "shop", "window-unverified", gunitasNorthGateShopSources],
+];
+const gunitasNorthGateWalkthroughSteps = [
+  gunitasNorthGateSection?.steps.find((step) => step.id === "north-gate-eye-drops"),
+  gunitasNorthGateSection?.steps.find((step) => step.id === "north-gate-potion-chest"),
+  gunitasNorthGateSection?.steps.find((step) => step.id === "north-gate-potion-shop"),
+];
+const evilForestToIceCavernEdge = gameRouteEdges.find((edge) => edge.id === "story.evil-forest-to-ice-cavern");
+if (!gunitasNorthGateObjective || gunitasNorthGateObjective.category !== "exploration" ||
+  !gunitasNorthGateObjective.chapterIds.includes("disc-1.ice-cavern") ||
+  gunitasNorthGateShopSources.some((sourceId) => !gunitasNorthGateObjective.sourceIds.includes(sourceId)) ||
+  !gunitasNorthGateSection?.title.includes("North Gate / Melda Arch") ||
+  gunitasNorthGatePickupSources.some((sourceId) => !gunitasNorthGateSection.sourceIds.includes(sourceId)) ||
+  !gunitasNorthGateWalkthroughSteps[0]?.text.includes("Eye Drops") ||
+  !gunitasNorthGateWalkthroughSteps[0].detail?.includes("Compass descriptions vary") ||
+  !gunitasNorthGateWalkthroughSteps[1]?.text.includes("second chest") ||
+  !gunitasNorthGateWalkthroughSteps[1].text.includes("Potion") ||
+  !gunitasNorthGateWalkthroughSteps[2]?.text.includes("50 Gil") ||
+  gunitasNorthGateWalkthroughSteps.some((step) => !step?.objectiveIds?.includes(gunitasNorthGateObjectiveId)) ||
+  gunitasNorthGatePaths.some(([pathId, itemId, method, availability, requiredSources]) => {
+    const path = itemAcquisitionPaths.find((candidate) => candidate.id === pathId);
+    const item = gameItems.find((candidate) => candidate.id === itemId);
+    return !path || path.itemId !== itemId || path.chapterId !== "disc-1.ice-cavern" || path.method !== method ||
+      path.availability !== availability || path.quantity !== 1 ||
+      !path.walkthroughObjectiveIds?.includes(gunitasNorthGateObjectiveId) ||
+      requiredSources.some((sourceId) => !path.sourceIds.includes(sourceId) || !item?.sourceIds.includes(sourceId));
+  }) ||
+  itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.ice-cavern.north-gate-potion-shop")?.cost?.amount !== 50 ||
+  itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.ice-cavern.north-gate-potion-shop")?.shopName !== "Melda Arch Shop" ||
+  !evilForestToIceCavernEdge?.summary.includes("North Gate/Melda Arch") ||
+  !evilForestToIceCavernEdge.sourceIds.includes("rpgclassics-ice-cavern")) {
+  errors.push("Gunitas Basin's optional North Gate/Melda Arch must distinguish the Dali-side South Gate and link both pickups and the unverified 50-Gil Potion shop to their sources and checklist.");
+}
 const iceCavernChestPaths = [
   ["item-path.disc-1.ice-cavern.tent-chest", "game-item.tent"],
   ["item-path.disc-1.ice-cavern.ether-chest", "game-item.ether"],

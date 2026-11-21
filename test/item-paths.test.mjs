@@ -4,6 +4,7 @@ import { missables, objectives } from "../src/data/guide.ts";
 import { sources } from "../src/data/sources.ts";
 import { enemyEncounters, enemyRecords } from "../src/data/enemies.ts";
 import { chocographItemRewardPaths, equipmentAbilityClaims, gameItems, itemAcquisitionPaths, itemCategoryGuidance, itemCatalogCoverage, sourceInventoryTargets } from "../src/data/items.ts";
+import { gameRouteEdges } from "../src/data/progression.ts";
 import { synthesisRecipes } from "../src/data/synthesis.ts";
 import { walkthroughChapters } from "../src/data/walkthrough.ts";
 
@@ -4444,6 +4445,54 @@ test("Observatory Mountain's hidden Hi-Potion has a later missed-pickup check", 
   assert.match(iceCavernStep?.detail ?? "", /check this Hi-Potion location again when control switches to Steiner/i);
   assert.ok(daliStep?.objectiveIds.includes(objectiveId));
   assert.match(daliStep?.text ?? "", /check the entrance cart\/barrel area.*if either pickup is still unclaimed/i);
+});
+
+test("Gunitas Basin's North Gate/Melda Arch pickups and Potion shop stay distinct from South Gate", () => {
+  const pickupSources = ["gamefaqs-evil-forest-71891", "jegged-evil-forest", "gamerguides-ice-cavern", "rpgclassics-ice-cavern"];
+  const shopSources = [...pickupSources, "gamefaqs-shops-71891"];
+  const objectiveId = "disc-1.ice-cavern.north-gate-detour";
+  const expected = [
+    ["item-path.disc-1.ice-cavern.north-gate-eye-drops-chest", "game-item.eye-drops", "chest", "single-use", pickupSources],
+    ["item-path.disc-1.ice-cavern.north-gate-potion-chest", "game-item.potion", "chest", "single-use", pickupSources],
+    ["item-path.disc-1.ice-cavern.north-gate-potion-shop", "game-item.potion", "shop", "window-unverified", shopSources],
+  ];
+  const objective = objectives.find((entry) => entry.id === objectiveId);
+  const chapter = walkthroughChapters.find((entry) => entry.areaId === "disc-1.ice-cavern");
+  const section = chapter?.sections.find((entry) => entry.id === "gunitas-north-gate-detour");
+  const routeEdge = gameRouteEdges.find((entry) => entry.id === "story.evil-forest-to-ice-cavern");
+
+  assert.ok(objective);
+  assert.ok(shopSources.every((sourceId) => objective.sourceIds.includes(sourceId)));
+  assert.deepEqual(objective.chapterIds, ["disc-1.ice-cavern"]);
+  assert.match(section?.title ?? "", /North Gate \/ Melda Arch/);
+  assert.match(section?.steps.find((step) => step.id === "north-gate-eye-drops")?.text ?? "", /broken fence.*Eye Drops/);
+  assert.match(section?.steps.find((step) => step.id === "north-gate-potion-chest")?.text ?? "", /second chest.*Potion/);
+  assert.match(section?.steps.find((step) => step.id === "north-gate-potion-shop")?.text ?? "", /50 Gil/);
+  assert.match(routeEdge?.summary ?? "", /North Gate\/Melda Arch.*separate from the Dali-side South Gate/);
+
+  for (const [pathId, itemId, method, availability, sourceIds] of expected) {
+    const path = itemAcquisitionPaths.find((entry) => entry.id === pathId);
+    const item = gameItems.find((entry) => entry.id === itemId);
+    assert.ok(path, `${pathId} is missing`);
+    assert.equal(path.itemId, itemId);
+    assert.equal(path.chapterId, "disc-1.ice-cavern");
+    assert.equal(path.method, method);
+    assert.equal(path.quantity, 1);
+    assert.equal(path.availability, availability);
+    assert.ok(path.walkthroughObjectiveIds?.includes(objectiveId));
+    assert.ok(item, `${itemId} is missing from the item catalog`);
+    for (const sourceId of sourceIds) {
+      assert.ok(path.sourceIds.includes(sourceId), `${pathId} is missing ${sourceId}`);
+      assert.ok(item.sourceIds.includes(sourceId), `${itemId} is missing ${sourceId}`);
+      assert.ok(objective.sourceIds.includes(sourceId), `${objectiveId} is missing ${sourceId}`);
+      assert.ok(sources.some((source) => source.id === sourceId), `unknown source ${sourceId}`);
+    }
+  }
+
+  const meldaPotion = itemAcquisitionPaths.find((entry) => entry.id === "item-path.disc-1.ice-cavern.north-gate-potion-shop");
+  assert.equal(meldaPotion?.shopId, "north-gate.melda-arch-shop");
+  assert.equal(meldaPotion?.shopName, "Melda Arch Shop");
+  assert.deepEqual(meldaPotion?.cost, { currency: "gil", amount: 50 });
 });
 
 test("Black Waltz 2's guaranteed and chance-based Ether drops have separate sourced paths", () => {

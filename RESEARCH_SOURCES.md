@@ -1,3 +1,8 @@
+## Gunitas Basin North Gate / Melda Arch detour (2026-11-21)
+
+- [GameFAQs' Evil Forest walkthrough](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/evil-forest) places an optional arch stop west of the first world-map point and lists Eye Drops and Potion chests near its broken fence. [Jegged](https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-1/04-The-Evil-Forest.html), [Gamer Guides](https://www.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-1/ice-cavern), and [RPGClassics](https://shrines.rpgclassics.com/psx/ffix/icecavern.shtml) identify the stop as North Gate / Melda Arch and describe the Potion seller. GameFAQs' [shops table](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops) lists Potion at 50 Gil.
+- Added the optional route objective, walkthrough steps, two single-use chest paths, and a separate Potion shop path. Corrected the story route label to distinguish this North Gate from the later Dali-side South Gate. These are published PlayStation-source claims; later seller access, current stock, and other release/build behavior remain unverified. No missable cutoff is asserted. FFIX remains uninstalled per owner preference; no CrossOver or gameplay access occurred.
+
 ## Neoseeker Fossil Roo Remedy seller-table cross-check (2026-11-21)
 
 - The search-indexed [Neoseeker Fossil Roo page](https://finalfantasy.neoseeker.com/wiki/Fossil_Roo) separates Mogki and Kuppo's eight-item Mogshops from Treasure Hunter's Inventory. Its Mogshop tables omit Remedy, while the separate Treasure Hunter table lists Remedy for 300 Gil. Direct page retrieval returned 403, so this is indexed table evidence only.
