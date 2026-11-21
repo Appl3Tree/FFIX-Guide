@@ -17062,27 +17062,29 @@ if (
   errors.push("Game8's direct Japanese Summit Station table must link to the Disc II checkpoint and all 20 shop item/path records while supporting only table attribution, not confirmed Disc III access.");
 }
 if (
-  !bradygamesOfficialGuideSource?.notes.includes("The guide's named Summit Station shop table lists Silver Gloves for 720 Gil and Iron Helm for 450 Gil") ||
-  !bradygamesOfficialGuideSource.notes.includes("does not label that stock table by disc or state its access window") ||
+  !bradygamesOfficialGuideSource?.notes.includes("The guide's table of contents places Summit Station and South Gate, North Station under Disc Two") ||
+  !bradygamesOfficialGuideSource.notes.includes("The following North Station section identifies Item Shop VEGA and lists Potion, Phoenix Down, Antidote, Eye Drops, and Tent") ||
+  !bradygamesOfficialGuideSource.notes.includes("does not resolve Caves of Narshe's generic Disc III South Gate equipment listing") ||
   !gameItems.find((item) => item.id === "game-item.silver-gloves")?.sourceIds.includes("bradygames-ffix-official-guide") ||
   !gameItems.find((item) => item.id === "game-item.iron-helm")?.sourceIds.includes("bradygames-ffix-official-guide") ||
   !summitSilverGlovesPath?.sourceIds.includes("bradygames-ffix-official-guide") ||
-  !summitSilverGlovesPath.conditions?.includes("BradyGames' 2001 official guide has a named Summit Station shop table listing Silver Gloves for 720 Gil") ||
+  !summitSilverGlovesPath.conditions?.includes("BradyGames' 2001 official guide places Summit Station under Disc Two") ||
   !summitIronHelmPath?.sourceIds.includes("bradygames-ffix-official-guide") ||
-  !summitIronHelmPath.conditions?.includes("BradyGames' 2001 official guide has a named Summit Station shop table listing Iron Helm for 450 Gil") ||
+  !summitIronHelmPath.conditions?.includes("BradyGames' 2001 official guide places Summit Station under Disc Two") ||
   southGateSilverGlovesCandidate?.availability !== "window-unverified" ||
   !southGateSilverGlovesCandidate.sourceIds.includes("bradygames-ffix-official-guide") ||
-  !southGateSilverGlovesCandidate.conditions.includes("does not label the table by disc or access window") ||
+  !southGateSilverGlovesCandidate.conditions.includes("does not rule out a separate accessible Disc III equipment counter") ||
   southGateIronHelmCandidate?.availability !== "window-unverified" ||
   !southGateIronHelmCandidate.sourceIds.includes("bradygames-ffix-official-guide") ||
-  !southGateIronHelmCandidate.conditions.includes("does not label the table by disc or access window") ||
+  !southGateIronHelmCandidate.conditions.includes("does not rule out a separate accessible Disc III equipment counter") ||
   !summitStationWalkthroughSection?.sourceIds.includes("bradygames-ffix-official-guide") ||
-  !summitShopStockStep?.detail.includes("BradyGames' 2001 official guide also names Summit Station and lists Silver Gloves (720 Gil) and Iron Helm (450 Gil) in its named Summit Station table") ||
-  !summitShopStockStep.detail.includes("does not label that table by disc or access window") ||
+  !summitShopStockStep?.detail.includes("BradyGames' 2001 official guide's table of contents places Summit Station under Disc Two") ||
+  !summitShopStockStep.detail.includes("next South Gate, North Station section names Item Shop VEGA") ||
   !southGateCandidateWalkthrough?.section.sourceIds.includes("bradygames-ffix-official-guide") ||
-  !southGateCandidateWalkthrough.step.detail.includes("BradyGames' 2001 official guide also lists these two products and prices in a named Summit Station table")
+  !southGateCandidateWalkthrough.step.detail.includes("BradyGames' 2001 official guide's table of contents places Summit Station under Disc Two") ||
+  !southGateCandidateWalkthrough.step.detail.includes("does not rule out a separate accessible Disc III equipment counter")
 ) {
-  errors.push("BradyGames' Summit Station stock table must link its item/price evidence to both Summit paths and the walkthrough while leaving disc timing, the Summit cutoff, and the separate Disc III counter unresolved.");
+  errors.push("BradyGames' Disc II Summit and North Station shop context must link its item/price evidence to both Summit paths and both walkthroughs while leaving the exact Summit cutoff and separate Disc III equipment counter unresolved.");
 }
 if (
   !gamersWikiLimitedItemsSource?.notes.includes("Its separate Disc IV shop-loss table lists Silver Gloves at Lindblum (Disc I) and South Gate: Summit Station (Disc II)") ||
