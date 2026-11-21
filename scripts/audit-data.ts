@@ -1557,6 +1557,7 @@ const trenoAteWarning = missablesById.get("missable.disc-2.treno.ates");
 const trenoFirstSixCutoff = cutoffsById.get("cutoff.treno-first-visit.ates");
 const trenoFinalAteCutoff = cutoffsById.get("cutoff.treno.tower-exit-crime-and-punishment");
 const balambGardenTrenoAteSource = sources.find((source) => source.id === "balambgarden-treno-ate");
+const kouryakukuukanTrenoAteSource = sources.find((source) => source.id === "kouryakukuukan-treno-ate");
 const trenoAteSection = walkthroughChapters
   .flatMap((chapter) => chapter.sections)
   .find((section) => section.id === "treno-ate-route");
@@ -1579,20 +1580,23 @@ if (
   !["gamefaqs-treno-71891", "gamefaqs-treno-79143", "ffextreme-treno", "jegged-treno", "gamerguides-treno", "elitegrindlab-treno", "trueachievements-treno-ate-walkthrough", "trophieshunter-movie-critic"].every((sourceId) => trenoFirstSixCutoff.sourceIds.includes(sourceId)) ||
   trenoFinalAteCutoff?.certainty !== "source-supported" ||
   !trenoFinalAteCutoff.trigger.includes("After Doctor Tot opens") ||
-  !trenoFinalAteCutoff.trigger.includes("before continuing through Gargan Roo") ||
+  !trenoFinalAteCutoff.trigger.includes("before entering Gargan Roo") ||
+  !trenoFinalAteCutoff.trigger.includes("safest source-supported route") ||
+  !trenoFinalAteCutoff.trigger.includes("entry closes the event") ||
   !trenoFinalAteCutoff.trigger.includes("descending once, climbing back up") ||
-  !trenoFinalAteCutoff.trigger.includes("leaving the first-visit tower after Supersoft and before descending") ||
+  !trenoFinalAteCutoff.trigger.includes("Treat recovery after first entry as disputed") ||
   !trenoFinalAteCutoff.sourceIds.includes("balambgarden-treno-ate") ||
+  !trenoFinalAteCutoff.sourceIds.includes("kouryakukuukan-treno-ate") ||
   trenoFinalAteCutoff.missableIds.length !== 1 ||
   trenoFinalAteCutoff.missableIds[0] !== trenoAteWarning?.id ||
   !["gamefaqs-treno-71891", "jegged-treno", "gamerguides-treno", "elitegrindlab-treno", "trophieshunter-movie-critic"].every((sourceId) => trenoFinalAteCutoff.sourceIds.includes(sourceId)) ||
   !trenoAteWarning?.deadline.includes("first six") ||
-  !trenoAteWarning.deadline.includes("before continuing through Gargan Roo") ||
+  !trenoAteWarning.deadline.includes("before entering Gargan Roo") ||
   !trenoAteWarning.action.includes("Treno Tradition, Pursuit, Confusion, Ambition, Meeting Place, and Unexpected Visitor") ||
   !trenoAteWarning.action.includes("Crime and Punishment") ||
   !trenoAteWarning.note?.includes("GameFAQs 71891 exempts Unexpected Visitor and Crime and Punishment") ||
   !trenoAteWarning.note.includes("Balamb Garden's Portuguese tips independently support leaving after Supersoft and before descending into Gargan Roo") ||
-  !trenoAteWarning.note.includes("GameFAQs 79143 and FFExtreme describe an early selectable opportunity followed by forced playback") ||
+  !trenoAteWarning.note.includes("GameFAQs 79143 and FFExtreme describe an early selectable Unexpected Visitor opportunity followed by forced playback") ||
   !trenoAteWarning.note.includes("source-reported context-dependent mode") ||
   trenoAteWarning.note.includes("keep the earlier prompt mode unverified") ||
   !trenoAteWarning.note.includes("Trophies Hunter checklist repeats it") ||
@@ -1600,27 +1604,33 @@ if (
   !trenoAteWarning.note.includes("underlying guide is not identified") ||
   !trenoAteWarning.recovery.includes("not verified rescue guarantees") ||
   !trenoAteWarning.recovery.includes("one Steam discussion report it is forced/automatic") ||
-  !trenoAteWarning.recovery.includes("Jegged documents returning up the opened ladder") ||
+  !trenoAteWarning.recovery.includes("Jegged and a Trophies Hunter guide variant document climbing back up and exiting after descending once") ||
   !trenoAteWarning.sourceIds.includes("steam-treno-ate-discussion") ||
   !trenoAteWarning.sourceIds.includes("steam-community-ate-guide") ||
   !trenoAteWarning.sourceIds.includes("rpgclassics-treno") ||
   !trenoAteWarning.sourceIds.includes("balambgarden-treno-ate") ||
+  !trenoAteWarning.sourceIds.includes("kouryakukuukan-treno-ate") ||
   !objectivesById.get("disc-2.treno.ates")?.sourceIds.includes("balambgarden-treno-ate") ||
+  !objectivesById.get("disc-2.treno.ates")?.sourceIds.includes("kouryakukuukan-treno-ate") ||
+  !kouryakukuukanTrenoAteSource?.notes.includes("repeated PS4 saves and reloads") ||
+  !kouryakukuukanTrenoAteSource.notes.includes("recovery after first entry remains disputed") ||
   !balambGardenTrenoAteSource?.notes.includes("after obtaining Supersoft in Doctor Tot's Tower") ||
   !balambGardenTrenoAteSource.notes.includes("gives no platform/build or prompt-versus-automatic playback information") ||
   !trenoCrimeSection?.sourceIds.includes("balambgarden-treno-ate") ||
+  !trenoCrimeSection?.sourceIds.includes("kouryakukuukan-treno-ate") ||
   !trenoFirstSixStep?.detail.includes("GameFAQs 79143 distinguishes an early selectable viewing opportunity from a forced fallback") ||
   !trenoFirstSixStep.detail.includes("Jegged calls the scene optional") ||
   !trenoFirstSixStep.detail.includes("no accessed route verifies that fallback") ||
   !trenoFirstSixStep.detail.includes("unnamed guide's additional tower-return fallback") ||
   trenoCrimeStep?.kind !== "cutoff" ||
   !trenoCrimeStep.text.includes("After Doctor Tot opens the hatch") ||
-  !trenoCrimeStep.text.includes("If you have already descended") ||
+  !trenoCrimeStep.text.includes("If you have already entered") ||
   !trenoCrimeStep.detail.includes("RPGClassics calls it a hidden ATE") ||
-  !trenoCrimeStep.detail.includes("Balamb Garden's Portuguese tips independently say to leave after obtaining Supersoft") ||
-  !trenoCrimeStep.detail.includes("player-selected classification is inferred from that chart convention") ||
-  !trenoCrimeStep.detail.includes("Event-specific sources establish route windows but do not state whether the ATE prompts or plays automatically") ||
-  !trenoCrimeStep.detail.includes("exact prompt behavior and release parity remain unverified")
+  !trenoCrimeStep.detail.includes("The PS4-focused Puki trophy guide says to return after Supersoft without entering Gargan Roo") ||
+  !trenoCrimeStep.detail.includes("first entry closes the route") ||
+  !trenoCrimeStep.detail.includes("without entering Gargan Roo") ||
+  !trenoCrimeStep.detail.includes("supporting player-selected mode only by inference") ||
+  !trenoCrimeStep.detail.includes("Event-specific sources do not directly describe the prompt or establish release/build behavior")
 ) {
   errors.push("Treno's first-six route, source-reported context-dependent Unexpected Visitor mode, unverified tower-return fallback, and inferred Crime and Punishment mode with unresolved prompt behavior must remain explicit.");
 }
@@ -1957,10 +1967,12 @@ if (
   !trenoCrimeAndPunishmentEvent.sourceIds.includes("ffwiki-active-time-event") ||
   !trenoCrimeAndPunishmentEvent.sourceIds.includes("gamerguides-movie-critic-guide") ||
   !trenoCrimeAndPunishmentEvent.sourceIds.includes("balambgarden-treno-ate") ||
-  !trenoCrimeAndPunishmentEvent.note?.includes("Balamb Garden's directly accessible Portuguese tips also advise leaving after Supersoft") ||
-  !trenoCrimeAndPunishmentEvent.note?.includes("chart convention supports the player-selected classification") ||
-  !trenoCrimeAndPunishmentEvent.note.includes("Final Fantasy Wiki's indexed ATE list independently says the event is missable") ||
-  !trenoCrimeAndPunishmentEvent.note.includes("event-specific sources establish route windows, not the exact optional prompt or automatic playback behavior")
+  !trenoCrimeAndPunishmentEvent.sourceIds.includes("kouryakukuukan-treno-ate") ||
+  !trenoCrimeAndPunishmentEvent.note?.includes("The PS4-focused Puki trophy guide says to return to Treno after receiving Supersoft without entering Gargan Roo") ||
+  !trenoCrimeAndPunishmentEvent.note?.includes("recovery after entry is disputed") ||
+  !trenoCrimeAndPunishmentEvent.note?.includes("Final Fantasy Wiki's indexed ATE list says the event may be missed") ||
+  !trenoCrimeAndPunishmentEvent.note.includes("supports player-selected mode only by inference") ||
+  !trenoCrimeAndPunishmentEvent.note.includes("route windows, not the exact optional prompt or automatic playback behavior")
 ) {
   errors.push("Unexpected Visitor must retain its source-backed context-dependent mode, while Crime and Punishment keeps its inferred player-selected classification and unresolved prompt behavior explicit.");
 }

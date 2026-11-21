@@ -3168,6 +3168,14 @@ export const sources = [
     notes: "Directly accessible Portuguese tips say that on the first Treno visit, after obtaining Supersoft in Doctor Tot's Tower and after the hatch opens, the player should not descend the ladder; instead leave the tower and view Crime and Punishment. This independently supports the conservative pre-descent route. The page is undated and gives no platform/build or prompt-versus-automatic playback information; use it for route timing only.",
   },
   {
+    id: "kouryakukuukan-treno-ate",
+    title: "ATE 79個 — Treno ATE trophy route",
+    publisher: "攻略空間.Puki",
+    url: "https://kouryakukuukan-puki.com/ff9-ate/amp/",
+    accessed: "2026-11-21",
+    notes: "The author says the guide was developed after repeated PS4 saves and reloads while pursuing the 79-ATE trophy. It directs the player to obtain Supersoft and return to Treno without entering Gargan Roo, warning that the event cannot be seen after entering. This is PS4-scoped route/cutoff evidence, not prompt-versus-automatic confirmation or a build-specific check. The cutoff conflicts with Jegged and a Trophies Hunter guide variant, which document descending once, climbing back up, and exiting the tower for the event; recovery after first entry remains disputed.",
+  },
+  {
     id: "rpgclassics-treno",
     title: "Dark City Treno — Disc II walkthrough",
     publisher: "RPGClassics",

@@ -1954,6 +1954,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://www.balambgarden.com.br/ff9/dicas-e-truques"
   },
   {
+    "id": "kouryakukuukan-treno-ate",
+    "title": "ATE 79個 — Treno ATE trophy route",
+    "url": "https://kouryakukuukan-puki.com/ff9-ate/amp/"
+  },
+  {
     "id": "rpgclassics-treno",
     "title": "Dark City Treno — Disc II walkthrough",
     "url": "https://shrines.rpgclassics.com/psx/ffix/treno.shtml"
