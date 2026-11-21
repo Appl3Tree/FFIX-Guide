@@ -1296,6 +1296,14 @@ export const sources = [
     notes: "Directly accessible Japanese map for Lindblum Castle's lower level. It labels a general-shop table as Disc II and lists Remedy for 300 Gil. The page uses an area-level shop heading rather than explicitly naming the Dragon's Gate Merchant; mapping the lower-level table to that route is an inference from the location and the matching Disc II stock crosswalk. This is published-table evidence, not live-menu or modern-release verification, and it does not resolve the omissions in GameFAQs Shops and Xiamut.",
   },
   {
+    id: "opatil-daguerreo-shops",
+    title: "Daguerreo Map and Shop Tables — FFIX Complete Walkthrough",
+    publisher: "Opa-Til",
+    url: "https://ff9.opatil.com/map/m68.html",
+    accessed: "2026-11-20",
+    notes: "Directly accessible Japanese area map with separate Disc III and Disc IV Daguerreo weapon-shop tables. The Disc III list includes タイガーファング (Tiger Fangs) for 13,500 Gil; the Disc IV list omits it. This is published table-level counterevidence to Caves of Narshe's positive Disc IV listing and supports the Disc III seller window, but does not establish that the live menu lacks the item or verify release/build behavior.",
+  },
+  {
     id: "drslice-conde-petie-weapons",
     title: "Goldpiler's Weapons Shop — Final Fantasy IX",
     publisher: "DrSlice",

@@ -814,6 +814,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://ff9.opatil.com/map/m17.html"
   },
   {
+    "id": "opatil-daguerreo-shops",
+    "title": "Daguerreo Map and Shop Tables — FFIX Complete Walkthrough",
+    "url": "https://ff9.opatil.com/map/m68.html"
+  },
+  {
     "id": "drslice-conde-petie-weapons",
     "title": "Goldpiler's Weapons Shop — Final Fantasy IX",
     "url": "https://www.drslice.com/games/ff9/shop/17"
