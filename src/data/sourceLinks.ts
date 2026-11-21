@@ -829,6 +829,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://ff9.opatil.com/map/m50.html"
   },
   {
+    "id": "opatil-treno-shops",
+    "title": "Treno Map and Disc II / Disc III–IV Shop Tables",
+    "url": "https://ff9.opatil.com/map/m26.html"
+  },
+  {
     "id": "opatil-south-gate-summit-station",
     "title": "South Gate: Arbs Summit Station Map and Disc II Shop Table",
     "url": "https://ff9.opatil.com/map/m25.html"

@@ -1320,6 +1320,14 @@ export const sources = [
     notes: "Directly readable Japanese map labels the restored Commercial District weapon-shop table Disc III. The enumerated list omits Glass Armlet and Linen Cuirass. These are scoped published-table omissions, not proof of live-menu absence or release/build behavior.",
   },
   {
+    id: "opatil-treno-shops",
+    title: "Treno Map and Disc II / Disc III–IV Shop Tables",
+    publisher: "Opa-Til",
+    url: "https://ff9.opatil.com/map/m26.html",
+    accessed: "2026-11-20",
+    notes: "Directly readable Japanese Treno map contains separate Disc II and Disc III–IV shop tables. Both tables list リネンキュラッサ (Linen Cuirass) for 800 Gil. The Disc II table lists ガラスの腕輪 (Glass Armlet) for 250 Gil; the Disc III–IV table omits it. This supports the later Linen Cuirass recovery seller and adds scoped counterevidence to the positive Disc III Glass Armlet listing, but does not verify live stock or release/build behavior.",
+  },
+  {
     id: "opatil-south-gate-summit-station",
     title: "South Gate: Arbs Summit Station Map and Disc II Shop Table",
     publisher: "Opa-Til",

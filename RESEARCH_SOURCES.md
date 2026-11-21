@@ -10,6 +10,11 @@
 
 # Research sources and method
 
+## Opa-Til Treno Disc II–IV stock cross-check (2026-11-20)
+
+- Opa-Til's directly readable [Treno map](https://ff9.opatil.com/map/m26.html) has separate Disc II and Disc III–IV shop tables. Both list Linen Cuirass for 800 Gil. The Disc II table lists Glass Armlet for 250 Gil; the later table omits it.
+- This supports Treno as a later published recovery seller for Linen Cuirass and adds item-specific table counterevidence to the positive Disc III Glass Armlet listing. The conflict remains: table omission does not establish live-menu absence. Linked the source to both item records, the Treno Linen Cuirass route, and the disputed Treno Glass Armlet route; keep the latter `window-unverified`. FFIX remains uninstalled; no CrossOver or game access was used.
+
 ## Opa-Til Lindblum Disc I–III inventory comparison (2026-11-20)
 
 - Opa-Til's [initial Lindblum Disc I table](https://ff9.opatil.com/map/m12.html) lists Glass Armlet for 250 Gil and Linen Cuirass for 800 Gil. Its [post-attack Disc II table](https://ff9.opatil.com/map/m35.html) lists the Glass Armlet for 250 Gil but omits Linen Cuirass. Its [restored-city Disc III table](https://ff9.opatil.com/map/m50.html) omits Glass Armlet and Linen Cuirass.
