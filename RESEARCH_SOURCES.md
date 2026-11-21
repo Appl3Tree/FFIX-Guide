@@ -124,6 +124,12 @@
 - The [BradyGames official guide scan](https://fliphtml5.com/qafok/tsip/Final_Fantasy_IX_Bradygames_Strategy_Guide_text/) places a Dragoos' Weapon Shop table on page 114 in its Disc Two Lindblum in Ruins section. The table lists adjacent weapon and armor stock but omits Linen Cuirass. [GameFAQs Shops](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops) lists the item for 800 Gil in the Disc II Dragoos' table, so the published tables conflict.
 - Treat the BradyGames omission as table-scoped counterevidence, not proof the live shop lacks the item. The path stays `window-unverified`; the scan does not verify a live menu or current-release behavior. The source is linked to the item path, recovery objective, walkthrough, source catalog, and audit guard. FFIX remains uninstalled; no CrossOver or gameplay access was used.
 
+## BradyGames Disc IV Black Cat robe-table cross-check (2026-11-21)
+
+- The [BradyGames official guide scan](https://fliphtml5.com/qafok/tsip/Final_Fantasy_IX_Bradygames_Strategy_Guide_text/) places its page 184 Black Cat Synthesis Shop table in the Disc Four Black Mage Village section. The table lists many recipes, including Light Robe, but does not list Cotton Robe, Silk Robe, Magician Robe, Glutton's Robe, White Robe, or Black Robe as outputs.
+- [Icksmehl's Disc IV shop table](https://www.icksmehl.de/spiele/final-fantasy-9/shops/cd-4/) lists the six recipes for 1,000, 2,000, 3,000, 6,000, 8,000, and 8,000 Gil. Treat the BradyGames omissions as scoped table counterevidence only. They do not establish absence from a live menu or a particular release/build.
+- The source is linked to the six candidate paths, the updated-shops objective, and the two robe-check steps. FFIX remains uninstalled; no CrossOver or gameplay access was used.
+
 # Research sources and method
 
 ## Cotton Robe Disc IV Black Cat table and ingredient-access comparison (2026-11-21)
