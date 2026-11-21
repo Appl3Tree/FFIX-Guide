@@ -1637,7 +1637,7 @@ export const sources = [
     publisher: "Steam Community Guide",
     url: "https://steamcommunity.com/sharedfiles/filedetails/?id=2988011418",
     accessed: "2026-10-23",
-    notes: "Lists Ice Cavern's forced Teach Me, Mogster! Lesson 2 ATE and says a missed Mois letter can be recovered by backtracking after the boss. Cour89 independently confirms that the Disc I letter remains available before Cargo Ship departure, though its listed boundary is earlier than Game8/Jinsoku's broader Disc I timing; exact release behavior remains untested.",
+    notes: "Lists Ice Cavern's forced Teach Me, Mogster! Lesson 2 ATE and explicitly recommends returning after the boss for a missed Mois letter. Cour89 reports the Disc I letter window through Cargo Ship boarding but does not explicitly describe the post-boss pickup, so it supports the outer timing rather than independently confirming that recovery. Game8/Jinsoku list a later Disc I/Beatrix boundary; exact release behavior remains untested.",
   },
   {
     id: "cour89-ice-cavern",
@@ -1645,7 +1645,7 @@ export const sources = [
     publisher: "Cour89",
     url: "https://cour89.com/ff9/maps/ice_cavern.php",
     accessed: "2026-10-25",
-    notes: "Current-release route reference for PS4, Switch, Xbox One, Steam, iOS, and Android. It says Mois gives the Gumo letter on Disc I, no longer offers it after boarding the Cargo Ship from Dali, and stands at the entrance on Discs II–III where he can save but cannot give the letter. This independently supports a post-boss return before departure and rules out those later entrance visits as recovery; the exact point differs from Game8/Jinsoku's broader Disc I/Beatrix timing.",
+    notes: "Its compatibility header lists PS4, Switch, Xbox One, Steam, iOS, and Android but does not identify a tested build. It says Mois gives the Gumo letter on Disc I, no longer offers it after boarding the Cargo Ship from Dali, and stands at the entrance on Discs II–III where he can save but cannot give letters. This supports the Disc I availability boundary and rules out those later entrance visits as recovery; it does not explicitly describe a post-boss return. The Steam missables guide is the explicit source for that attempt. Cour89's cutoff differs from Game8/Jinsoku's broader Disc I/Beatrix timing.",
   },
   {
     id: "cour89-mistodon-disc-2-3",

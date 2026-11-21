@@ -3716,6 +3716,7 @@ const moisLetterReturnEdge = gameRouteEdgesById.get("return.dali-to-ice-cavern")
 const moisLetterDiscIVSource = "gamefaqs-moogle-faq-23306";
 const moisLetterDiscIVChainSources = ["flactem-mognet", "gamerguides-mognet-central"];
 const moisLetterDiscIVLocationSource = "ffdic-mois";
+const moisLetterCour89Source = sources.find((source) => source.id === "cour89-ice-cavern");
 const moisLetterRecoverySources = ["cour89-ice-cavern", "game8-mognet-letter-list", "jinsoku-mognet-letter-list"];
 const moisLetterReturnSources = [
   "gamefaqs-ice-cavern-71891",
@@ -3730,7 +3731,9 @@ const moisLetterReturnSources = [
 ];
 if (
   !moisLetterWarning?.deadline?.includes("before boarding the Cargo Ship from Dali") ||
-  !moisLetterWarning.recovery?.includes("Cour89 independently says") ||
+  !moisLetterWarning.recovery?.includes("Cour89 says the letter remains available on Disc I until Cargo Ship boarding") ||
+  !moisLetterWarning.recovery.includes("does not explicitly describe this post-boss pickup") ||
+  !moisLetterWarning.recovery.includes("Steam missables guide explicitly recommends returning after the boss") ||
   !moisLetterWarning.recovery.includes("Game8 and Jinsoku") ||
   !moisLetterWarning.consequence?.includes("These sources do not establish whether the original Gumo letter can be recovered during the later encounter") ||
   !moisLetterWarning.consequence.includes("Gamer Guides says earlier-disc letters have no bearing on the Disc IV repair quest") ||
@@ -3738,6 +3741,7 @@ if (
   !moisLetterWarning.recovery.includes("These sources do not say the original Gumo letter can be recovered during that encounter") ||
   !moisLetterWarning.note?.includes("without resolving whether the original letter can be recovered") ||
   !moisLetterWarning.sourceIds.includes(moisLetterDiscIVSource) ||
+  !moisLetterCour89Source?.notes.includes("does not explicitly describe a post-boss return") ||
   moisLetterDiscIVChainSources.some((sourceId) => !moisLetterWarning.sourceIds.includes(sourceId)) ||
   !moisLetterObjective?.sourceIds.includes(moisLetterDiscIVSource) ||
   moisLetterWarning.consequence.includes("later Mois visits do not provide this letter") ||
@@ -3772,8 +3776,9 @@ if (
   errors.push("Mois's letter cutoff must retain the Dali departure boundary and source-specific timing disagreement.");
 }
 if (
-  !moisLetterReturnEdge?.summary.includes("post-boss letter return") ||
-  !moisLetterReturnEdge.summary.includes("treat the Cargo Ship as the safe cutoff") ||
+  !moisLetterReturnEdge?.summary.includes("explicitly recommends this post-boss attempt") ||
+  !moisLetterReturnEdge.summary.includes("does not explicitly describe this return") ||
+  !moisLetterReturnEdge.summary.includes("use Cargo Ship departure as the safe cutoff") ||
   moisLetterReturnSources.some((sourceId) => !moisLetterReturnEdge.sourceIds.includes(sourceId)) ||
   moisLetterReturnEdge.sourceIds.includes("gamefaqs-ice-cavern-79143") ||
   moisLetterReturnEdge.sourceIds.includes("jegged-dali")

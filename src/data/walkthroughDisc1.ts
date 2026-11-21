@@ -600,7 +600,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "ice-mois-letter",
             kind: "optional",
             text: "Speak to Mois and choose Mognet to accept his letter for Gumo, who is in the Dali inn. Save with Mois before returning to the fork.",
-            detail: "The letter begins the next Mognet handoff. Collect it now. One Steam missables guide says to backtrack for a missed letter after the boss, but a completionist review says no other publisher confirms that recovery; if skipped, try returning before boarding without relying on it.",
+            detail: "The letter begins the next Mognet handoff. Collect it now. One Steam guide explicitly recommends returning after the boss if you missed it. Cour89 says the letter remains available during Disc I until Cargo Ship boarding, but does not explicitly describe accepting it on a post-boss return; treat that attempt as best effort, not guaranteed recovery.",
             objectiveIds: ["disc-1.ice-cavern.mois-letter"],
           },
           {
@@ -733,7 +733,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "dali-gumo-letter-and-save",
             kind: "save",
             text: "Exit the bedroom and view the other opening ATE. Speak with Gumo, choose Mognet, and deliver Mois's letter from the Ice Cavern if you accepted it; save at Gumo before leaving the inn.",
-            detail: "If you missed the letter, try returning to the Ice Cavern before Dali's first departure. One Steam missables guide says Mois can give it after the boss, but another completionist review says no other publisher confirms this; deliver it only if Mois offers it.",
+            detail: "If you missed the letter, try returning to the Ice Cavern before Dali's first departure. The Steam guide explicitly recommends a post-boss return; Cour89's Disc I window ends at Cargo Ship boarding but does not directly describe this pickup, so treat it as best effort. Deliver the letter only if Mois offers it.",
             objectiveIds: ["disc-1.ice-cavern.mois-letter", "disc-1.village-of-dali.mois-letter-delivery"],
           },
           {

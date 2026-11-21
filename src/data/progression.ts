@@ -527,7 +527,7 @@ export const gameRouteEdges: GameRouteEdge[] = [
     fromChapterId: "disc-1.village-of-dali",
     toChapterId: "disc-1.ice-cavern",
     relationship: "optional-return",
-    summary: "Before boarding the Cargo Ship, return from Dali to sweep missed Ice Cavern chests and, if needed, ask Mois for his letter to Gumo. The Steam missables guide recommends this post-boss letter return; Cour89 independently says Mois still gives the Disc I letter before Cargo Ship departure and cannot give it from his Disc II–III entrance location. Game8 and Jinsoku list a broader Disc I/Beatrix window, so treat the Cargo Ship as the safe cutoff. Returning from the sweep rejoins the story at the existing Ice Cavern → Dali link.",
+    summary: "Before boarding the Cargo Ship, return from Dali to sweep missed Ice Cavern chests and, if needed, try asking Mois for his letter to Gumo. The Steam missables guide explicitly recommends this post-boss attempt. Cour89 places the letter within the Disc I window until Cargo Ship boarding and says the Disc II–III entrance Mois cannot give letters, but does not explicitly describe this return. Treat it as best effort and use Cargo Ship departure as the safe cutoff; Game8/Jinsoku list a broader Disc I/Beatrix window. Returning from the sweep rejoins the story at the existing Ice Cavern → Dali link.",
     sourceIds: ["gamefaqs-ice-cavern-71891", "steam-missable-content-guide-2988011418", "cour89-ice-cavern", "game8-mognet-letter-list", "jinsoku-mognet-letter-list", "gamefaqs-missables-71891", "gamefaqs-dali-71891", "jegged-ice-cavern", "elitegrindlab-ice-cavern"],
   },
   {
@@ -1296,7 +1296,7 @@ export const gameRouteCutoffs: GameRouteCutoff[] = [
     edgeId: "story.dali-to-cargo-ship",
     title: "Mois letter pickup and delivery",
     certainty: "disputed",
-    trigger: "Accept the letter on the first Ice Cavern visit when possible. If missed, the Steam missables guide recommends a post-boss return, and Cour89 says it remains available on Disc I until Cargo Ship boarding. Game8/Jinsoku place the broad Disc I window later, through the Burmecia/Beatrix segment; use the earlier Dali departure as the conservative cutoff, then deliver the letter to Gumo before boarding.",
+    trigger: "Accept the letter on the first Ice Cavern visit when possible. If missed, the Steam missables guide explicitly recommends a post-boss return. Cour89 says it remains available on Disc I until Cargo Ship boarding but does not explicitly describe that return; treat the attempt as best effort. Game8/Jinsoku place the broad Disc I window later, through the Burmecia/Beatrix segment; use the earlier Dali departure as the conservative cutoff, then deliver the letter to Gumo before boarding.",
     missableIds: ["missable.disc-1.ice-cavern.mois-letter", "missable.disc-1.village-of-dali.mois-letter-delivery"],
     sourceIds: ["gamefaqs-ice-cavern-71891", "steam-missable-content-guide-2988011418", "elitegrindlab-ice-cavern", "cour89-ice-cavern", "game8-mognet-letter-list", "jinsoku-mognet-letter-list", "gamefaqs-dali-71891", "gamerguides-dali"],
   },
