@@ -3600,6 +3600,14 @@ export const sources = [
     notes: "Flactem's Disc II return page lists Mistodon with Ore and Hi-Potion steals and Angel's Snack, and describes additional Mistodon battles along the story route. It does not classify those battles as random or report leaving/re-entering to restore them; it gives no exact battle count, platform/build, or loot rates.",
   },
   {
+    id: "ffwiki-iifa-tree",
+    title: "Iifa Tree (Final Fantasy IX)",
+    publisher: "Final Fantasy Wiki",
+    url: "https://finalfantasy.fandom.com/wiki/Iifa_Tree_(Final_Fantasy_IX)",
+    accessed: "2026-11-21",
+    notes: "The location page says the Tree Trunk sequence has a Mistodon pair followed by a solo encounter, and describes the lower Tree Path Mistodons as fixed encounters. This conflicts with GameFAQs' Excalibur II route, which calls one or two descent fights random, and its PS1 walkthrough's report of additional spawns after leaving and returning. It does not discuss leaving and re-entering or identify a game build, and does not establish whether a separate random pool exists. Treat it as counterevidence about the story-path encounters, not proof that no random pool exists; no direct gameplay verification is identified.",
+  },
+  {
     id: "gamefaqs-home-front-71891",
     title: "The Home Front — Disc III walkthrough",
     publisher: "GameFAQs",

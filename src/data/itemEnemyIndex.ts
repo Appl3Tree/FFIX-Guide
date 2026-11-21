@@ -19135,7 +19135,8 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
       "jegged-iifa-tree-revisited",
       "gamerguides-iifa-tree-2",
       "elitegrindlab-iifa-tree-revisited",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-iifa-tree"
     ],
     "formation": [
       {
@@ -19155,7 +19156,8 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
       "jegged-iifa-tree-revisited",
       "gamerguides-iifa-tree-2",
       "elitegrindlab-iifa-tree-revisited",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-iifa-tree"
     ],
     "formation": [
       {
@@ -19176,7 +19178,8 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
       "gamerguides-iifa-tree-2",
       "elitegrindlab-iifa-tree-revisited",
       "gamefaqs-abilities-71891",
-      "flactem-iifa-tree"
+      "flactem-iifa-tree",
+      "ffwiki-iifa-tree"
     ],
     "formation": [
       {

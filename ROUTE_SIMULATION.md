@@ -741,7 +741,7 @@ The static route collects both hidden-room chests and the two Eidolon Wall gifts
 
 - Return from Madain Sari through Conde Petie Mountain Path and take the north exit to the Iifa Tree. On entry, review gear and choose the active party.
 - Equip Insomniac where available and bring recovery options. Dagger may leave during the sequence, so do not build the descent plan around her remaining active.
-- Mistodon steal opportunities occur during mandatory story fights. Sources disagree on whether the waves can be repeated by exiting and re-entering; do not count on a farming loop.
+- Mistodon steal opportunities occur during mandatory story fights. GameFAQs reports random downhill fights and added spawns after leaving and returning; Final Fantasy Wiki calls the lower Tree Path encounters fixed but does not discuss re-entry, while EliteGrindLab says the scripted story waves cannot be farmed. Do not count on a recovery loop.
 
 ### Trace and checks
 
@@ -753,7 +753,7 @@ The static route collects both hidden-room chests and the two Eidolon Wall gifts
 
 ### Result
 
-The static route accounts for both party prompts, sleep preparation, Dagger's departure, the forced Mistodon encounters and chosen steals, Mocchi's Tent/save/Mognet stop, the Aquamarine, and the Disc III transition. GameFAQs describes the story Mistodon battles as repeatable by leaving and returning; EliteGrindLab reports that the story waves cannot be farmed. This route treats repeat access as unverified and captures desired steals during the forced fights. This is a source-based static trace, not emulator verification. The Home Front is the next checkpoint.
+The static route accounts for both party prompts, sleep preparation, Dagger's departure, the forced Mistodon encounters and chosen steals, Mocchi's Tent/save/Mognet stop, the Aquamarine, and the Disc III transition. GameFAQs describes random downhill fights and additional appearances after leaving and returning; Final Fantasy Wiki calls the lower Tree Path encounters fixed but does not discuss re-entry, and EliteGrindLab says the scripted story waves cannot be refought. This route treats repeat access as unverified and captures desired steals during the forced fights. This is a source-based static trace, not emulator verification. The Home Front is the next checkpoint.
 
 ## Standard route run 21 — The Home Front
 

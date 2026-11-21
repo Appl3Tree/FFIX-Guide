@@ -2224,6 +2224,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://guides.flactem.com/final-fantasy-ix/disc-2/iifa-tree/"
   },
   {
+    "id": "ffwiki-iifa-tree",
+    "title": "Iifa Tree (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Iifa_Tree_(Final_Fantasy_IX)"
+  },
+  {
     "id": "gamefaqs-home-front-71891",
     "title": "The Home Front — Disc III walkthrough",
     "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/the-home-front"

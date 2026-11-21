@@ -12702,6 +12702,7 @@ const battleIifaMistodonDownhillPool = enemyEncounters.find((encounter) => encou
 const battleIifaReturnRouteSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.battle-of-iifa-tree")?.sections.find((section) => section.id === "battle-iifa-return-route");
 const battleIifaMistodonStealStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.battle-of-iifa-tree")?.sections.find((section) => section.id === "battle-iifa-mistodon-pair")?.steps.find((step) => step.id === "battle-iifa-mistodon-steals");
 const flactemIifaTreeSource = sources.find((source) => source.id === "flactem-iifa-tree");
+const ffWikiIifaTreeSource = sources.find((source) => source.id === "ffwiki-iifa-tree");
 const battleIifaMistodon = enemyRecords.find((enemy) => enemy.id === "enemy.mistodon-a");
 const battleIifaMistodonWarning = missablesById.get("missable.disc-2.battle-of-iifa-tree.mistodon-steals");
 const battleIifaMistodonCutoff = cutoffsById.get("cutoff.iifa-tree-return.mistodon-steals");
@@ -12716,13 +12717,21 @@ if (
   battleIifaMistodonDownhillPool?.kind !== "random-pool" ||
   battleIifaMistodonDownhillPool.formation[0]?.enemyId !== "enemy.mistodon-a" ||
   battleIifaMistodonDownhillPool.formation[0]?.quantity !== null ||
+  !battleIifaMistodonPair.sourceIds.includes("ffwiki-iifa-tree") ||
+  !battleIifaMistodonSolo.sourceIds.includes("ffwiki-iifa-tree") ||
+  !battleIifaMistodonDownhillPool.sourceIds.includes("ffwiki-iifa-tree") ||
   !battleIifaMistodonDownhillPool.notes.some((note) => note.includes("GameFAQs' Excalibur II route calls one or two fights on the later descent random")) ||
+  !battleIifaMistodonDownhillPool.notes.some((note) => note.includes("Final Fantasy Wiki's Iifa Tree page calls the lower Tree Path encounters fixed") && note.includes("does not discuss leaving and re-entering")) ||
   !battleIifaMistodonDownhillPool.sourceIds.includes("flactem-iifa-tree") ||
   !battleIifaMistodonDownhillPool.notes.some((note) => note.includes("Flactem's Disc II route") && note.includes("does not call those battles random") && note.includes("post-exit/re-entry reset")) ||
   !flactemIifaTreeSource?.notes.includes("does not classify those battles as random") ||
   !flactemIifaTreeSource.notes.includes("leaving/re-entering to restore them") ||
+  !ffWikiIifaTreeSource?.notes.includes("describes the lower Tree Path Mistodons as fixed encounters") ||
+  !ffWikiIifaTreeSource.notes.includes("does not discuss leaving and re-entering") ||
   !battleIifaReturnRouteSection?.sourceIds.includes("flactem-iifa-tree") ||
-  !battleIifaMistodonStealStep?.detail.includes("Flactem's return route lists the same steal item types")
+  !battleIifaReturnRouteSection?.sourceIds.includes("ffwiki-iifa-tree") ||
+  !battleIifaMistodonStealStep?.detail.includes("Flactem's return route lists the same steal item types") ||
+  !battleIifaMistodonStealStep?.detail.includes("Final Fantasy Wiki calls the lower Tree Path encounters fixed")
 ) {
   errors.push("The Disc II return must separate the fixed Mistodon pair/solo fight from the disputed downhill pool reports and keep Flactem's story-route-only evidence scoped.");
 }
@@ -12831,8 +12840,11 @@ if (
   !battleIifaMistodonWarning?.classification.includes("missable-opportunity") ||
   !battleIifaMistodonWarning?.sourceIds.includes("cour89-mistodon-disc-2-3") ||
   !battleIifaMistodonWarning?.sourceIds.includes("gamefaqs-monster-list-20490") ||
+  !battleIifaMistodonWarning?.sourceIds.includes("ffwiki-iifa-tree") ||
+  !battleIifaMistodonWarning?.note.includes("Final Fantasy Wiki calls lower Tree Path encounters fixed") ||
   !battleIifaMistodonWarning?.note.includes("These are table-reported rates") ||
   battleIifaMistodonCutoff?.certainty !== "disputed" ||
+  !battleIifaMistodonCutoff?.sourceIds.includes("ffwiki-iifa-tree") ||
   !battleIifaMistodonCutoff.missableIds.includes(battleIifaMistodonWarning.id)
 ) {
   errors.push("The Mistodon [A] steal warning must preserve the disputed repeat-access cutoff without claiming permanent item loss.");

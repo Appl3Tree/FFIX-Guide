@@ -423,7 +423,7 @@ const battleIifaMistodonDropPaths: ItemAcquisitionPath[] = battleIifaMistodonDro
     notes: [
       "GameFAQs' Enemy List assigns Peridot to Common and Rare and Ether to Uncommon; Jegged lists the same three item identities as Uncommon Peridot, Rare Ether, and Very Rare Peridot with source-reported rates. The tier/rate mapping remains source-specific and is not release-verified.",
       encounter.slug === "downhill"
-        ? "GameFAQs reports random downhill Mistodon fights and additional spawns after leaving and returning; EliteGrindLab says the scripted story waves cannot be refought or farmed. This path represents one enemy in the reported pool, not a confirmed repeatable recovery route or a total encounter count."
+        ? "GameFAQs reports random downhill Mistodon fights and additional spawns after leaving and returning; Final Fantasy Wiki calls the lower Tree Path encounters fixed but does not discuss leaving and re-entering; EliteGrindLab says the scripted story waves cannot be refought or farmed. This path represents one enemy in the reported pool, not a confirmed repeatable recovery route or a total encounter count."
         : `The quantity records one per-enemy opportunity for each member of ${encounter.encounterName}; it does not guarantee that every Mistodon yields ${drop.itemName}.`,
     ].join(" "),
     enemyId: "enemy.mistodon-a",
@@ -13195,7 +13195,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.mistodon-a",
     enemyLootSlot: "common",
     encounterIds: ["encounter.iifa-tree-return.mistodon-upper-pair"],
-    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-battle-iifa-tree-71891", "jegged-iifa-tree-revisited", "gamerguides-iifa-tree-2", "elitegrindlab-iifa-tree-revisited", "gamefaqs-monster-list-20490", "cour89-mistodon-disc-2-3"],
+    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-battle-iifa-tree-71891", "jegged-iifa-tree-revisited", "gamerguides-iifa-tree-2", "elitegrindlab-iifa-tree-revisited", "gamefaqs-monster-list-20490", "cour89-mistodon-disc-2-3", "ffwiki-iifa-tree"],
   },
   {
     id: "item-path.disc-2.battle-of-iifa-tree.mistodon-upper-pair-hi-potion-uncommon-steal",
@@ -13209,7 +13209,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.mistodon-a",
     enemyLootSlot: "uncommon",
     encounterIds: ["encounter.iifa-tree-return.mistodon-upper-pair"],
-    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-battle-iifa-tree-71891", "jegged-iifa-tree-revisited", "gamerguides-iifa-tree-2", "elitegrindlab-iifa-tree-revisited", "gamefaqs-monster-list-20490", "cour89-mistodon-disc-2-3"],
+    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-battle-iifa-tree-71891", "jegged-iifa-tree-revisited", "gamerguides-iifa-tree-2", "elitegrindlab-iifa-tree-revisited", "gamefaqs-monster-list-20490", "cour89-mistodon-disc-2-3", "ffwiki-iifa-tree"],
   },
   {
     id: "item-path.disc-2.battle-of-iifa-tree.mistodon-after-dagger-ore-common-steal",
@@ -13223,7 +13223,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.mistodon-a",
     enemyLootSlot: "common",
     encounterIds: ["encounter.iifa-tree-return.mistodon-after-dagger"],
-    sourceIds: ["gamefaqs-enemy-list-71891", "jegged-iifa-tree-revisited", "gamerguides-iifa-tree-2", "elitegrindlab-iifa-tree-revisited", "gamefaqs-monster-list-20490", "cour89-mistodon-disc-2-3"],
+    sourceIds: ["gamefaqs-enemy-list-71891", "jegged-iifa-tree-revisited", "gamerguides-iifa-tree-2", "elitegrindlab-iifa-tree-revisited", "gamefaqs-monster-list-20490", "cour89-mistodon-disc-2-3", "ffwiki-iifa-tree"],
   },
   {
     id: "item-path.disc-2.battle-of-iifa-tree.mistodon-after-dagger-hi-potion-uncommon-steal",
@@ -13237,7 +13237,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.mistodon-a",
     enemyLootSlot: "uncommon",
     encounterIds: ["encounter.iifa-tree-return.mistodon-after-dagger"],
-    sourceIds: ["gamefaqs-enemy-list-71891", "jegged-iifa-tree-revisited", "gamerguides-iifa-tree-2", "elitegrindlab-iifa-tree-revisited", "gamefaqs-monster-list-20490", "cour89-mistodon-disc-2-3"],
+    sourceIds: ["gamefaqs-enemy-list-71891", "jegged-iifa-tree-revisited", "gamerguides-iifa-tree-2", "elitegrindlab-iifa-tree-revisited", "gamefaqs-monster-list-20490", "cour89-mistodon-disc-2-3", "ffwiki-iifa-tree"],
   },
   {
     id: "item-path.disc-2.battle-of-iifa-tree.mistodon-downhill-ore-common-steal",
@@ -13246,12 +13246,12 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     method: "steal",
     quantity: 1,
     availability: "window-unverified",
-    conditions: "GameFAQs describes random Mistodon fights on the downhill route and says the enemy continues to appear after leaving and returning. The reported opportunity is not confirmed as repeatable on each build or as recovery of a missed scripted steal; a successful attempt is still chance-based.",
+    conditions: "GameFAQs describes random Mistodon fights on the downhill route and says the enemy continues to appear after leaving and returning. Final Fantasy Wiki calls the lower Tree Path encounters fixed but does not discuss re-entry, so the pool and its reset behavior remain disputed. The reported opportunity is not confirmed as repeatable on each build or as recovery of a missed scripted steal; a successful attempt is still chance-based.",
     walkthroughObjectiveIds: ["disc-2.battle-of-iifa-tree.mistodon-steals"],
     enemyId: "enemy.mistodon-a",
     enemyLootSlot: "common",
     encounterIds: ["encounter.iifa-tree-return.mistodon-reported-downhill-pool"],
-    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-battle-iifa-tree-71891", "gamefaqs-wrapping-up-disc-2-79143", "jegged-iifa-tree-revisited", "gamerguides-iifa-tree-2", "elitegrindlab-iifa-tree-revisited", "gamefaqs-monster-list-20490", "cour89-mistodon-disc-2-3"],
+    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-battle-iifa-tree-71891", "gamefaqs-wrapping-up-disc-2-79143", "jegged-iifa-tree-revisited", "gamerguides-iifa-tree-2", "elitegrindlab-iifa-tree-revisited", "gamefaqs-monster-list-20490", "cour89-mistodon-disc-2-3", "ffwiki-iifa-tree"],
   },
   {
     id: "item-path.disc-2.battle-of-iifa-tree.mistodon-downhill-hi-potion-uncommon-steal",
@@ -13260,12 +13260,12 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     method: "steal",
     quantity: 1,
     availability: "window-unverified",
-    conditions: "GameFAQs describes random Mistodon fights on the downhill route and says the enemy continues to appear after leaving and returning. The reported opportunity is not confirmed as repeatable on each build or as recovery of a missed scripted steal; a successful attempt is still chance-based.",
+    conditions: "GameFAQs describes random Mistodon fights on the downhill route and says the enemy continues to appear after leaving and returning. Final Fantasy Wiki calls the lower Tree Path encounters fixed but does not discuss re-entry, so the pool and its reset behavior remain disputed. The reported opportunity is not confirmed as repeatable on each build or as recovery of a missed scripted steal; a successful attempt is still chance-based.",
     walkthroughObjectiveIds: ["disc-2.battle-of-iifa-tree.mistodon-steals"],
     enemyId: "enemy.mistodon-a",
     enemyLootSlot: "uncommon",
     encounterIds: ["encounter.iifa-tree-return.mistodon-reported-downhill-pool"],
-    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-battle-iifa-tree-71891", "gamefaqs-wrapping-up-disc-2-79143", "jegged-iifa-tree-revisited", "gamerguides-iifa-tree-2", "elitegrindlab-iifa-tree-revisited", "gamefaqs-monster-list-20490", "cour89-mistodon-disc-2-3"],
+    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-battle-iifa-tree-71891", "gamefaqs-wrapping-up-disc-2-79143", "jegged-iifa-tree-revisited", "gamerguides-iifa-tree-2", "elitegrindlab-iifa-tree-revisited", "gamefaqs-monster-list-20490", "cour89-mistodon-disc-2-3", "ffwiki-iifa-tree"],
   },
   ...battleIifaMistodonDropPaths,
   {
