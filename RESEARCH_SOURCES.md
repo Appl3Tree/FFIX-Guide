@@ -1,5 +1,11 @@
 # Research sources and method
 
+## Dragon's Gate Hi-Potion Quest Compendium cross-page check (2026-11-20)
+
+- [Quest Compendium's Lindblum page](https://questcompendium.com/guides/final-fantasy-ix/lindblum/) lists Hi-Potion in both the Dragon's Gate Merchant and Alice's Business District Item Shop tables, but the page marks 0 of 18 facts confirmed. It supplies no price or disc timing.
+- The same publisher's [specific Dragon's Gate page](https://questcompendium.com/guides/final-fantasy-ix/dragons-gate/) describes the Moon Maiden Merchant's generic supplies as Potions, Phoenix Downs, and Tents, without mentioning Hi-Potion. The description does not claim to be exhaustive, so this is a scoped same-publisher discrepancy, not evidence that Hi-Potion is absent.
+- Direct access resolves the former cache-miss limitation, but not the seller, price, disc, or window question. Linked both pages to the Hi-Potion item and candidate path. Keep the route unpriced and `window-unverified`; no direct menu verification was performed.
+
 ## Neoseeker Treno Air Racket quantity cross-check (2026-11-20)
 
 [Neoseeker's PlayStation FAQ/Walkthrough](https://www.neoseeker.com/final-fantasy-ix/faqs/1816852-m.html) has a search-indexed Disc II Missable Item Alert #10 that calls Treno the last Air Racket shop, recommends at least five copies before continuing, and identifies the Ipsen's Castle chest as a later sixth copy. This independently corroborates the optional five-copy purchase checkpoint and later recovery route. Direct retrieval returned HTTP 403, so treat it as indexed-only evidence; it does not establish live shop behavior or version parity. Linked it to the Treno purchase path, Ipsen chest, inventory target, missable warning, cutoff, and walkthrough.

@@ -1625,11 +1625,19 @@ export const sources = [
   },
   {
     id: "questcompendium-lindblum",
-    title: "Lindblum — Final Fantasy IX: Loot & Quest Compendium",
+    title: "Lindblum — Final Fantasy IX: Loot | Quest Compendium",
     publisher: "Quest Compendium",
     url: "https://questcompendium.com/guides/final-fantasy-ix/lindblum/",
-    accessed: "2026-11-06",
-    notes: "The search-indexed Lindblum page lists Dragon's Gate Merchant stock as Potion, Hi-Potion, Phoenix Down, and Tent; it also lists Hi-Potion in Alice's Business District Item Shop table, and neither listing is dated by disc. Its separate Dragon's Gate page describes the route toward Gizamaluke's Grotto after the Festival of the Hunt. Direct retrieval of both pages returned cache misses, so the snippets provide no prices, release/build, or claim that either list is exhaustive. Its Hi-Potion row conflicts with GameFAQs' first-Lindblum and Disc II Dragon's Gate tables, icksmehl's explicit Disc I Dragon's Gate table, StrategyWiki's indexed After the Hunt table, and FFUniverse's Disc II Dragon's Gate table, all of which omit Hi-Potion. Neoseeker's search-indexed Dragon's Gate Merchant table also omits Hi-Potion without a disc label; its direct page returned 403. Final Fantasy Wiki's indexed Dragon's Gate Merchant table likewise omits it without dating the inventory; direct retrieval returned 402. These omissions remain table-scoped, and none establishes the exact Disc I menu. Game8 and Jinsoku independently list Hi-Potion at 200 Gil as a general item price but do not confirm this merchant or a Disc I transaction. Treat Quest Compendium as an undated seller lead and preserve the route as a price-unverified, window-unverified candidate.",
+    accessed: "2026-11-20",
+    notes: "Direct retrieval on 2026-11-20 shows the Lindblum page labels all 18 listed facts unconfirmed; its Business District and Dragon's Gate Merchant tables both list Hi-Potion, with no price or disc/build timing. The same publisher's specific Dragon's Gate page names the Moon Maiden Merchant and generically describes Potion, Phoenix Down, and Tent supplies, omitting Hi-Potion without claiming exhaustive stock. Treat this as an unresolved same-publisher table discrepancy, not proof of absence. The positive Hi-Potion row also conflicts with GameFAQs' first-Lindblum and Disc II Dragon's Gate tables, icksmehl's explicit Disc I Dragon's Gate table, StrategyWiki's indexed After the Hunt table, and FFUniverse's Disc II Dragon's Gate table, all of which omit Hi-Potion. Neoseeker's search-indexed Dragon's Gate Merchant table also omits Hi-Potion without a disc label; its direct page returned 403. Final Fantasy Wiki's indexed Dragon's Gate Merchant table likewise omits it without dating the inventory; direct retrieval returned 402. These omissions remain table-scoped, and none establishes the exact Disc I menu. Game8 and Jinsoku independently list Hi-Potion at 200 Gil as a general item price but do not confirm this merchant or a Disc I transaction. Treat Quest Compendium as an undated seller lead and preserve the route as a price-unverified, window-unverified candidate.",
+  },
+  {
+    id: "questcompendium-dragons-gate",
+    title: "Dragon's Gate — Final Fantasy IX: Loot | Quest Compendium",
+    publisher: "Quest Compendium",
+    url: "https://questcompendium.com/guides/final-fantasy-ix/dragons-gate/",
+    accessed: "2026-11-20",
+    notes: "The Dragon's Gate page says players visit on the route toward Gizamaluke's Grotto after the Festival of the Hunt, and describes the Moon Maiden Merchant's standard restorative supplies as Potions, Phoenix Downs, and Tents. Hi-Potion is omitted from this generic description, but it is not a dated or exhaustive shop table and does not claim those are the complete wares; use only as a scoped same-publisher counter-description to the Lindblum page's Hi-Potion row, not proof of absence. It gives no price or disc-specific stock timing. The Lindblum page separately states that 0 of its 18 facts have been confirmed against sources.",
   },
   {
     id: "cavesofnarshe-dali-walkthrough",

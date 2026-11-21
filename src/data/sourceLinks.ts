@@ -1020,8 +1020,13 @@ export const sourceLinks: SourceLink[] = [
   },
   {
     "id": "questcompendium-lindblum",
-    "title": "Lindblum — Final Fantasy IX: Loot & Quest Compendium",
+    "title": "Lindblum — Final Fantasy IX: Loot | Quest Compendium",
     "url": "https://questcompendium.com/guides/final-fantasy-ix/lindblum/"
+  },
+  {
+    "id": "questcompendium-dragons-gate",
+    "title": "Dragon's Gate — Final Fantasy IX: Loot | Quest Compendium",
+    "url": "https://questcompendium.com/guides/final-fantasy-ix/dragons-gate/"
   },
   {
     "id": "cavesofnarshe-dali-walkthrough",
