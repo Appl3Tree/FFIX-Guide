@@ -1154,7 +1154,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "explore-qs-marsh",
         title: "Qu's Marsh — recruit Quina and start Frog Catching",
         summary: "Take the optional Dragon's Gate detour to the marsh. Recruit Quina now, then learn the pond route before moving on.",
-        sourceIds: ["gamefaqs-exploring-lindblum-71891", "gamefaqs-frog-catching-71891", "arrpeegeez-qus-marsh-chocobo-forest", "elitegrindlab-qus-marsh"],
+        sourceIds: ["gamefaqs-exploring-lindblum-71891", "gamefaqs-frog-catching-71891", "jegged-catching-frogs", "arrpeegeez-qus-marsh-chocobo-forest", "elitegrindlab-qus-marsh"],
         steps: [
           {
             id: "explore-quina-recruit",
@@ -1167,7 +1167,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "explore-frog-catching-start",
             kind: "optional",
             text: "When Quina offers to catch frogs, start the minigame and take the frogs you want from this first pond. Frog progress is a long-term sidequest; there is no need to chase a target count during this visit.",
-            detail: "The 45-frog milestone awards Battle Boots; other rewards have their own listed thresholds. For faster future respawns, leave at least one adult male and one adult female in the pond, and leave the golden frog if one is present. Frog maturation depends on time spent away; repeatedly checking the pond resets its interval. The frog Zidane caught to recruit Quina does not count toward the sidequest total. The marsh itself has no field-item pickup route: nearby Ether, coffee, and treasure are at the separately named locations below.",
+            detail: "The cumulative reward ladder is 2 frogs → Ore, 5 → Ether, 9 → Silk Robe, 15 → Elixir, 23 → Silver Fork, 33 → Bistro Fork, and 45 → Battle Boots. Catching frog 99 immediately starts a fight with Quale; win for Gastro Fork. Leave at least one adult male and one adult female in the pond, and leave the golden frog if one is present, for faster future respawns. Frog maturation depends on time spent away; repeatedly checking the pond resets its interval. The frog Zidane caught to recruit Quina does not count toward the sidequest total. The marsh itself has no field-item pickup route: nearby Ether, coffee, and treasure are at the separately named locations below.",
             objectiveIds: ["disc-1.exploring-lindblum-kingdom.frog-catching"],
           },
           {

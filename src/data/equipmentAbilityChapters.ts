@@ -1280,6 +1280,9 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-3.ipsens-castle",
     "disc-4.return-to-gaia"
   ],
+  "game-item.gastro-fork": [
+    "disc-4.return-to-gaia"
+  ],
   "game-item.egoists-armlet": [
     "disc-3.the-aftermath",
     "disc-3.aerial-exploration",

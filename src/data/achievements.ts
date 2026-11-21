@@ -168,7 +168,11 @@ const steamAchievementGuideMap: Record<string, Pick<SteamAchievement, "guideObje
     guideNote: "Reach Rank S at 340 points: qualifying chests, searched field items, event-sequence items, and Treno Auction House key items are worth one point each; Chocobo world-map treasures are worth two. Hot & Cold digs and Stiltzkin purchases score zero. You do not need every treasure. Check the rank with the Four-Armed Man at Daguerreo; the achievement unlocks at Rank S. GameFAQs excludes Magical Fingertip and Pearl Rouge from the auction category, while Jegged does not name those exceptions.",
     guideSourceIds: ["jegged-treasure-hunter", "gamefaqs-achievements-71891", "gamefaqs-chocobo-hot-cold-ysf-9771", "xboxachievements-FFIX-list", "playstationtrophies-FFIX-list"],
   },
-  "frog-wrangler": { guideObjectiveIds: ["disc-4.return-to-gaia.frog-catching"] },
+  "frog-wrangler": {
+    guideObjectiveIds: ["disc-4.return-to-gaia.frog-catching"],
+    guideNote: "Catch 99 frogs total to trigger Frog Wrangler. The 99th catch starts Quale; the Gastro Fork is a separate reward for winning that battle.",
+    guideSourceIds: ["steam-achievements", "jegged-achievements", "gamefaqs-frog-catching-71891", "jegged-catching-frogs"],
+  },
   "hail-to-the-king": { guideObjectiveIds: ["disc-1.alexandria.jump-rope-king"] },
   "firin-mah-lazer": { guideObjectiveIds: ["disc-4.final-preparations.ozma-rewards"] },
   "the-one-ring": { guideObjectiveIds: ["disc-2.journey-to-outer-continent.one-ring"] },
@@ -332,7 +336,8 @@ const steamAchievementGuideMap: Record<string, Pick<SteamAchievement, "guideObje
   "one-nag-too-many": { guideObjectiveIds: ["disc-1.evil-forest.one-nag-too-many"] },
   "the-ultimate-fork": {
     guideObjectiveIds: ["disc-4.return-to-gaia.frog-catching"],
-    guideNote: "The Gastro Fork is Quina's 99-frog reward. Use the frog-catching route and claim Quale's reward when the counter reaches 99.",
+    guideNote: "The 99th catch starts Quale, and victory awards Quina's Gastro Fork. Use the frog-catching route and complete the fight to claim it.",
+    guideSourceIds: ["steam-achievements", "jegged-achievements", "gamefaqs-items-71891", "gamefaqs-frog-catching-71891", "jegged-catching-frogs", "jegged-forks"],
   },
   "well-lubricated": { guideObjectiveIds: ["disc-4.return-to-gaia.mognet-superslick"] },
   "let-the-bodies-hit-the-floor-ii": {
