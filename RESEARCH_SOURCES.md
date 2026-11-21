@@ -10,6 +10,11 @@
 
 # Research sources and method
 
+## Cotton Robe Disc IV Black Cat table comparison (2026-11-20)
+
+- Neoseeker's search-indexed [Black Mage Village page](https://finalfantasy.neoseeker.com/wiki/Black_Mage_Village) lists Cotton Robe (1,000 Gil from Wrist + Steepled Hat) in its Black Cat Disc II–III table and omits it from the separately labeled Disc IV table, which lists other recipes. Direct retrieval returned 403.
+- This is a same-publisher, table-scoped contrast with Neoseeker's separate item-location guide and other positive Disc IV reports. The tables do not establish an exhaustive carried-forward inventory or prove that the recipe is absent from a live menu; they also do not establish behavior by release/build. Linked the source to the item and Disc IV candidate route, which remains `window-unverified`. FFIX remains uninstalled; no CrossOver or gameplay access was used.
+
 ## Piggyback sample weapon and ability crosswalk (2026-11-20)
 
 - Piggyback's [official strategy-guide sample](https://www.piggyback.com/en/wp-content/uploads/sites/7/2020/04/FFIX_E_SamplePages.pdf) shows 67 weapon entries on pages 114–115 across Zidane, Vivi, Steiner, Garnet/Dagger, Quina, and Freya. Its weapon table defines buy and sell prices and lists item abilities, attack power, status effects, and remarks.

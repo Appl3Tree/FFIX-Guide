@@ -600,6 +600,14 @@ export const sources = [
     notes: "Independent item-location reference for Silver Gloves and Iron Helm sources and abilities, plus the early Chain Mail and Air Racket routes. Its indexed Tiger Fangs entry lists a 13,500-Gil Daguerreo purchase on Disc III and Revive/Counter; its indexed Cotton Robe row lists Black Mage Village synthesis for Discs II–III, not Disc IV. The search-indexed Lindblum (Disc 2) table lists Potion (50 Gil), Phoenix Down (150), Echo Screen (50), Soft (100), Antidote (50), Eye Drops (50), Remedy (300), Annoyntment (150), and Tent (800) at Dragon's Gate Merchant. This independently cross-checks the eight GameFAQs supplies and adds a positive Disc II Remedy row against GameFAQs Shops/Xiamut omissions. Direct retrieval returned 403; the excerpt does not identify a platform/build or verify live stock. Cite as indexed table evidence, not live-menu confirmation.",
   },
   {
+    id: "neoseeker-black-mage-village",
+    title: "Black Mage Village shop tables — Neoseeker Wiki",
+    publisher: "Neoseeker",
+    url: "https://finalfantasy.neoseeker.com/wiki/Black_Mage_Village",
+    accessed: "2026-11-20",
+    notes: "Search-indexed Black Cat tables list Cotton Robe (1,000 Gil from Wrist + Steepled Hat) in the Disc II–III inventory and omit it from the separately labeled Disc IV table, which lists other recipes. Direct retrieval returned 403. This is a same-publisher, table-scoped difference from Neoseeker's separate item-location guide and other positive Disc IV reports; it does not establish an exhaustive list, live-menu absence, or release/build behavior.",
+  },
+  {
     id: "gamefaqs-journey-to-outer-continent-71891",
     title: "Journey to the Outer Continent — Disc II walkthrough",
     publisher: "GameFAQs",

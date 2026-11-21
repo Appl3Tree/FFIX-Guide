@@ -379,6 +379,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://www.neoseeker.com/final-fantasy-ix/faqs/182566-item-location.html"
   },
   {
+    "id": "neoseeker-black-mage-village",
+    "title": "Black Mage Village shop tables — Neoseeker Wiki",
+    "url": "https://finalfantasy.neoseeker.com/wiki/Black_Mage_Village"
+  },
+  {
     "id": "gamefaqs-journey-to-outer-continent-71891",
     "title": "Journey to the Outer Continent — Disc II walkthrough",
     "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/journey-to-the-outer-continent"
