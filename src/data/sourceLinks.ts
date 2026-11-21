@@ -879,6 +879,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://game8.jp/ff9/325670"
   },
   {
+    "id": "gamerswiki-synthesis",
+    "title": "FFIX Synthesis List (Japanese)",
+    "url": "https://ff9.gamers-wiki.jp/items/synthesis/"
+  },
+  {
     "id": "game8-lindblum-post-attack",
     "title": "Lindblum (After Destruction) Story Route — Final Fantasy IX Guide",
     "url": "https://game8.jp/ff9/325671"

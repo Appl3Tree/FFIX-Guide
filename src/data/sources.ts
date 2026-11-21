@@ -1400,6 +1400,14 @@ export const sources = [
     notes: "Game8's directly accessible Japanese Lindblum (Rebuilt) chapter is indexed under its Disc III route and updated 2025-11-20. Its post-restoration Dragoos weapon-shop table lists later equipment stock but omits Glass Armlet, adding table-only counterevidence to the disputed Disc III Lindblum sale. The same page lists Glass Armlet as an ingredient in the Glass Buckle synthesis recipe; that does not establish a shop sale. Its later synthesis table lists Gold Choker for 1,300 Gil from Linen Cuirass + 金の針 (Soft), a positive Disc III recipe-table cross-check. Game8 describes the site generally as covering PS4/Switch but does not identify which release/build its tables represent or verify live menus. Treat both as published-table evidence only; the Glass Armlet's displayed-stock window remains unverified.",
   },
   {
+    id: "gamerswiki-synthesis",
+    title: "FFIX Synthesis List (Japanese)",
+    publisher: "Gamers Wiki",
+    url: "https://ff9.gamers-wiki.jp/items/synthesis/",
+    accessed: "2026-11-21",
+    notes: "The Japanese synthesis list says Daguerreo opens on Disc III. Its Gold Choker (金のチョーカー) row gives Linen Cuirass (800 Gil) + Gold Needle/Soft (100 Gil) for a 1,300-Gil fee and lists Lindblum (Discs II–IV), Treno (II–IV), Black Mage Village (II–IV), and Alexandria (III–IV), but omits Daguerreo. This disc-indexed recipe table adds scoped counterevidence to published Disc III Daguerreo claims, not proof of absent live stock. The page does not identify a platform/build or report a menu check.",
+  },
+  {
     id: "game8-lindblum-post-attack",
     title: "Lindblum (After Destruction) Story Route — Final Fantasy IX Guide",
     publisher: "Game8",

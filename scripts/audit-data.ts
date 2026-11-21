@@ -18755,6 +18755,7 @@ const goldChokerItem = gameItems.find((item) => item.id === "game-item.gold-chok
 const goldChokerRecipe = synthesisRecipes.find((recipe) => recipe.id === "synthesis-recipe.gold-choker");
 const goldChokerDisc2TrenoPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.treno.gold-choker-synthesis");
 const goldChokerDisc3TrenoPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.card-tournament.gold-choker-synthesis");
+const goldChokerLindblumDisc3Path = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.on-the-high-seas.gold-choker-synthesis");
 const goldChokerDaguerreoPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.aerial-exploration.daguerreo-gold-choker-synthesis");
 const goldChokerBlackCatPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.gold-choker-synthesis");
 const goldChokerKamigamePathIds = [
@@ -18803,6 +18804,7 @@ const goldChokerFf9GuideSource = sources.find((source) => source.id === "ff9guid
 const goldChokerMeristationSource = sources.find((source) => source.id === "meristation-ff9-daguerreo-985845699");
 const goldChokerCour89Source = sources.find((source) => source.id === "cour89-daguerreo-shops");
 const goldChokerFfuniverseSource = sources.find((source) => source.id === "ffuniverse-ff9-guide");
+const goldChokerGamersWikiSource = sources.find((source) => source.id === "gamerswiki-synthesis");
 const goldChokerDaguerreoObjective = objectivesById.get("disc-3.aerial-exploration.daguerreo-stock");
 const goldChokerTrenoObjective = objectivesById.get("disc-2.treno.shop-stock-window");
 const goldChokerDisc3TrenoObjective = objectivesById.get("disc-3.card-tournament.gold-choker-stock-check");
@@ -18922,6 +18924,21 @@ if (!goldChokerItem?.sourceIds.includes("gamefaqs-equipment-33383") ||
   !goldChokerDaguerreoStep?.detail?.includes("Kamigame's 2025-updated Japanese item page lists Lindblum, Treno, Black Mage Village, and Alexandria with chapter ranges but omits Daguerreo") ||
   !goldChokerDaguerreoStep?.detail?.includes("keep the candidate window-unverified")) {
   errors.push("Gold Choker must link its Disc III seller claims and counterevidence to the item, recipe, route, objective, and walkthrough, while preserving the unverified window and live-stock caveat.");
+}
+if (!goldChokerGamersWikiSource?.notes?.includes("Daguerreo opens on Disc III") ||
+  !goldChokerGamersWikiSource.notes.includes("omits Daguerreo") ||
+  !goldChokerGamersWikiSource.notes.includes("does not identify a platform/build") ||
+  !goldChokerItem?.sourceIds.includes("gamerswiki-synthesis") ||
+  !goldChokerRecipe?.sourceIds.includes("gamerswiki-synthesis") ||
+  !goldChokerDaguerreoPath?.sourceIds.includes("gamerswiki-synthesis") ||
+  !goldChokerLindblumDisc3Path?.sourceIds.includes("gamerswiki-synthesis") ||
+  !goldChokerLindblumDisc3Path.conditions?.includes("Gamers Wiki's Japanese table also lists Gold Choker at Lindblum on Discs II–IV") ||
+  !goldChokerDaguerreoPath.conditions?.includes("Gamers Wiki's Japanese disc-indexed synthesis table") ||
+  !goldChokerDaguerreoObjective?.sourceIds.includes("gamerswiki-synthesis") ||
+  !goldChokerDaguerreoSection?.sourceIds.includes("gamerswiki-synthesis") ||
+  !goldChokerDaguerreoStep?.detail?.includes("Gamers Wiki's disc-indexed synthesis table also lists the Gold Choker recipe") ||
+  !goldChokerJinsokuStep?.detail?.includes("Gamers Wiki lists the recipe at other Disc III-capable sellers but not Daguerreo")) {
+  errors.push("Gamers Wiki's disc-indexed Gold Choker table must link its Daguerreo omission and Disc III scope through the item, recipe, candidate route, objective, and walkthrough without implying live-menu absence.");
 }
 if (!goldChokerItem?.sourceIds.includes("ffexodus-synthesis") ||
   !goldChokerRecipe?.sourceIds.includes("ffexodus-synthesis") ||
