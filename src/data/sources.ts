@@ -100,8 +100,8 @@ export const sources = [
     title: "Final Fantasy IX — Achievement Walkthrough",
     publisher: "Steam Community Guide",
     url: "https://steamcommunity.com/sharedfiles/filedetails/?id=680623233",
-    accessed: "2026-11-04",
-    notes: "Secondary achievement walkthrough gives Right, Left, Right for the Cleyra evacuation and says the fourth observatory choice does not dictate the outcome; it lists seven survivor rewards, including Phoenix Pinion. It also says Monty forces Lesson 1 onto the party at camp, calls Lesson 2 a forced ATE after freeing Mois, and identifies the Lindblum synthesis tutorial as a forced ATE. At Madain Sari, after Quina appears, returning to the fountain produces a forced Eiko's Feelings ATE. These descriptions support automatic playback for the three tutorials and Eiko's Feelings. The tutorials remain outside Movie Critic; Eiko's Feelings counts. Version-specific behavior remains open.",
+    accessed: "2026-11-20",
+    notes: "Secondary achievement walkthrough gives Right, Left, Right for the Cleyra evacuation and says the fourth observatory choice does not dictate the outcome; it lists seven survivor rewards, including Phoenix Pinion. On direct retrieval 2026-11-20, Steam displayed a removal notice and said the item was visible only to its owner, while the guide text remained in the retrieved page; Steam lists it as published in 2016 and updated in 2020. Treat the retained text as secondary evidence, not first-hand or release-specific verification. It also says Monty forces Lesson 1 onto the party at camp, calls Lesson 2 a forced ATE after freeing Mois, and identifies the Lindblum synthesis tutorial as a forced ATE. At Madain Sari, after Quina appears, returning to the fountain produces a forced Eiko's Feelings ATE. These descriptions support automatic playback for the three tutorials and Eiko's Feelings. The tutorials remain outside Movie Critic; Eiko's Feelings counts. Version-specific behavior remains open.",
   },
   {
     id: "finalfantasywiki-cleyra-evacuation",
