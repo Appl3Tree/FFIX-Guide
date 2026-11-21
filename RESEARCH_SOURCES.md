@@ -1,5 +1,10 @@
 # Research sources and method
 
+## _ATadeo_ Alexandria Disc III Linen Cuirass table cross-check (2026-11-20)
+
+- The older [original PlayStation walkthrough](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/9801) gives a priced Alexandria Equipment Shop (Disc 3) inventory that omits Linen Cuirass, while DrSlice's Alexandria Disk 3 armory table lists the armor for 800 Gil. _ATadeo_ lists Linen Cuirass at other sellers, including Treno, so its Alexandria omission is scoped counterevidence rather than evidence that the item does not exist.
+- Linked the table to the Alexandria candidate path and kept the route `window-unverified`: the source tables conflict and an omission does not establish live stock or modern-release behavior.
+
 ## Final Fantasy Online Dragon's Gate Hi-Potion table cross-check (2026-11-20)
 
 - [Final Fantasy Online's Dragon's Gate area page](https://ffonline.com/ff9/world/Lindblum-Dragons-Gate) says a merchant supplies the gate and its Items & Equipment section lists Potion, Phoenix Down, Antidote, Soft, Eye Drops, Echo Screen, Annoyntment, and Tent, but not Hi-Potion. It does not date the list by disc or say it is a complete merchant inventory.
