@@ -746,6 +746,39 @@ h1, h2, p { margin-top: 0; }
 .chocograph-map-sources a { min-height: 22px; display: inline-flex; align-items: center; gap: 3px; padding-block: 3px; color: #526d5e; font-size: 9px; line-height: 1.4; text-decoration: none; }
 .chocograph-map-sources a:hover, .chocograph-map-sources a:focus-visible { text-decoration: underline; }
 .chocograph-reference-note { max-width: 900px; margin: 10px 0 0; color: #626a62; font-size: 9px; line-height: 1.6; }
+.frog-catching-reference-index { margin: 4px 0 34px; padding-top: 18px; border-top: 1px solid var(--hairline); }
+.frog-catching-reference-index-heading h2, .frog-catching-reference-heading h2 { margin: 6px 0 5px; color: #36433e; font: 500 23px var(--serif); }
+.frog-catching-reference-index-heading p, .frog-catching-reference-heading p { max-width: 760px; margin: 0; color: #676f69; font-size: 10px; line-height: 1.65; }
+.frog-catching-reference { padding: 0 3px 12px; }
+.frog-catching-reference-heading { margin: 3px 0 11px; }
+.frog-catching-warning { margin: 12px 0 8px; padding: 9px 12px; border-left: 3px solid #9a7543; background: #f7f5ed; }
+.frog-catching-warning strong { color: #775c36; font-size: 10px; }
+.frog-catching-warning p, .frog-catching-pond-note p, .frog-catching-reward-body p { margin: 4px 0 0; color: #5e685f; font-size: 10px; line-height: 1.6; overflow-wrap: anywhere; }
+.frog-catching-pond-note { display: grid; gap: 4px; margin: 10px 0 14px; padding-bottom: 10px; border-bottom: 1px solid #edebe4; }
+.frog-catching-note-sources, .frog-catching-reward-sources { display: flex; flex-wrap: wrap; gap: 3px 10px; }
+.frog-catching-note-sources a, .frog-catching-reward-sources a { min-height: 24px; display: inline-flex; align-items: center; gap: 3px; padding-block: 4px; color: #526d5e; font-size: 9px; line-height: 1.4; text-decoration: none; overflow-wrap: anywhere; }
+.frog-catching-note-sources a:hover, .frog-catching-note-sources a:focus-visible, .frog-catching-reward-sources a:hover, .frog-catching-reward-sources a:focus-visible { color: #3f6459; text-decoration: underline; }
+.frog-catching-reward-list { margin: 0; padding: 0; border-top: 1px solid var(--hairline); list-style: none; }
+.frog-catching-reward { min-width: 0; display: grid; grid-template-columns: minmax(190px, .8fr) minmax(0, 1.2fr); align-items: start; gap: 8px 16px; padding: 3px 0; border-bottom: 1px solid var(--hairline); }
+.frog-catching-reward-toggle { position: relative; min-width: 0; min-height: 56px; display: grid; grid-template-columns: 17px minmax(0, 1fr); align-items: center; gap: 8px; padding: 6px 4px; cursor: pointer; }
+.frog-catching-reward-toggle input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.frog-catching-reward-toggle input:checked + .custom-check { color: #fff; border-color: #50746b; background: #50746b; }
+.frog-catching-reward-toggle input:focus-visible + .custom-check { outline: 3px solid #a17f3d; outline-offset: 2px; }
+.frog-catching-reward-toggle:focus-within { outline: 2px solid #a17f3d; outline-offset: -2px; }
+.frog-catching-reward-name { min-width: 0; display: grid; gap: 3px; }
+.frog-catching-reward-name strong { color: #6b624e; font: 10px var(--mono); font-variant-numeric: tabular-nums; }
+.frog-catching-reward-name span { color: #394741; font: 500 15px/1.35 var(--serif); overflow-wrap: anywhere; }
+.frog-catching-reward-details { min-width: 0; }
+.frog-catching-reward-details > summary { min-height: 40px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 4px; color: #52645a; font-size: 10px; font-weight: 600; list-style: none; cursor: pointer; }
+.frog-catching-reward-details > summary::-webkit-details-marker { display: none; }
+.frog-catching-reward-details > summary::marker { content: ""; }
+.frog-catching-reward-details > summary:focus-visible { outline: 2px solid #a17f3d; outline-offset: 2px; }
+.frog-catching-reward-details > summary svg { flex: 0 0 auto; color: #64766c; transition: transform 140ms ease; }
+.frog-catching-reward-details[open] > summary svg { transform: rotate(180deg); }
+.frog-catching-reward-body { min-width: 0; padding: 7px 4px 9px; border-top: 1px solid #edebe4; }
+.frog-catching-reward-body > .inline-link { min-height: 30px; display: inline-flex; align-items: center; color: #526d5e; font-size: 10px; }
+.frog-catching-reward-sources { margin-top: 4px; }
+.frog-catching-reference-note { max-width: 900px; margin: 10px 0 0; color: #626a62; font-size: 9px; line-height: 1.6; }
 .summon-reference-index { margin: 4px 0 34px; padding-top: 18px; border-top: 1px solid var(--hairline); }
 .summon-reference-index-heading h2, .summon-reference-heading h2 { margin: 6px 0 5px; color: #36433e; font: 500 23px var(--serif); }
 .summon-reference-index-heading p, .summon-reference-heading p { max-width: 760px; margin: 0; color: #676f69; font-size: 10px; line-height: 1.65; }
@@ -1122,6 +1155,7 @@ h1, h2, p { margin-top: 0; }
   .route-map-summary { grid-template-columns: 1fr; gap: 6px; padding: 11px 12px; }
   .character-command-detail p { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .chocograph-reference-index-heading h2, .chocograph-reference-heading h2 { font-size: 21px; }
+  .frog-catching-reference-index-heading h2, .frog-catching-reference-heading h2 { font-size: 21px; }
   .chocograph-entry-heading { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .chocograph-map-toggle { min-height: 48px; }
   .chocograph-route-facts, .chocograph-reward-groups { grid-template-columns: minmax(0, 1fr); }
@@ -1132,6 +1166,12 @@ h1, h2, p { margin-top: 0; }
   .summon-facts { grid-template-columns: minmax(0, 1fr); }
   .summon-sources { gap: 4px 12px; }
   .summon-sources a { min-height: 32px; }
+  .frog-catching-reward { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .frog-catching-reward-toggle { min-height: 50px; }
+  .frog-catching-reward-details > summary { min-height: 40px; }
+  .frog-catching-note-sources { gap: 4px 12px; }
+  .frog-catching-note-sources a, .frog-catching-reward-sources a { min-height: 32px; }
+  .frog-catching-reward-body > .inline-link { min-height: 36px; }
   .game-route-section { padding: 14px 12px; }
   .game-route-heading { align-items: flex-start; flex-direction: column; gap: 5px; }
   .game-route-edge-topline { align-items: flex-start; flex-direction: column; gap: 6px; }

@@ -13,6 +13,7 @@ import type { AppView } from "../domain/navigation";
 const LazyItemAbilityReference = lazy(() => import("./ItemAbilityReference"));
 const LazyChocographReference = lazy(() => import("./ChocographReference").then((module) => ({ default: module.ChocographReference })));
 const LazySummonReference = lazy(() => import("./SummonReference").then((module) => ({ default: module.SummonReference })));
+const LazyFrogCatchReference = lazy(() => import("./FrogCatchReference").then((module) => ({ default: module.FrogCatchReference })));
 
 function enemyChapterScope(areaId: string) {
   const area = guideAreas.find((chapter) => chapter.id === areaId);
@@ -49,6 +50,7 @@ const partialReferenceSections = new Set([
   "Abilities and equipment sources",
   "Blue Magic",
   "Summons",
+  "Frog Catching",
   "Synthesis",
   "Treasures and field pickups",
   "ATEs",
@@ -73,6 +75,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
   const [itemReferenceLoaded, setItemReferenceLoaded] = useState(false);
   const [chocographReferenceLoaded, setChocographReferenceLoaded] = useState(false);
   const [summonReferenceLoaded, setSummonReferenceLoaded] = useState(false);
+  const [frogCatchReferenceLoaded, setFrogCatchReferenceLoaded] = useState(false);
   const [abilityReferenceLoaded, setAbilityReferenceLoaded] = useState(false);
   const encounterKindCounts = enemyEncounters.reduce((counts, encounter) => ({ ...counts, [encounter.kind]: counts[encounter.kind] + 1 }), { fixed: 0, boss: 0, "random-pool": 0 });
   const filteredEnemies = enemyRecords.filter((enemy) => {
@@ -340,6 +343,21 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
         </summary>
         {summonReferenceLoaded && <Suspense fallback={<p className="reference-loading" role="status">Loading summon index…</p>}>
           <LazySummonReference profile={profile} onToggleObjective={onToggleObjective} onOpenChapter={onOpenChapter} />
+        </Suspense>}
+      </details>
+      <details className="frog-catching-reference-index reference-lazy-section" onToggle={(event) => {
+        if (event.currentTarget.open) setFrogCatchReferenceLoaded(true);
+      }}>
+        <summary className="reference-lazy-summary">
+          <div className="frog-catching-reference-index-heading">
+            <div className="eyebrow">QU'S MARSH · FROG REWARDS · QUALE CHECKPOINT</div>
+            <h2 id="frog-catching-reference-index-heading">Frog Catching</h2>
+            <p>Track cumulative reward milestones and the separate Gastro Fork reward for defeating Quale.</p>
+          </div>
+          <ChevronDown size={16} aria-hidden="true" />
+        </summary>
+        {frogCatchReferenceLoaded && <Suspense fallback={<p className="reference-loading" role="status">Loading Frog Catching rewards…</p>}>
+          <LazyFrogCatchReference profile={profile} onToggleObjective={onToggleObjective} onOpenChapter={onOpenChapter} isObjectiveComplete={isObjectiveComplete} />
         </Suspense>}
       </details>
       <details className="equipment-ability-index reference-lazy-section" onToggle={(event) => {

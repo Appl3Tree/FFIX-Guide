@@ -96,7 +96,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             kind: "optional",
             text: "Visit any accessible Qu's Marsh pond with Quina to continue Frog Catching. Leave a male and female frog (and the golden frog, if present). Stop at 98 until ready: the 99th catch automatically starts Quale at whichever pond. Defeat Quale to receive the Gastro Fork.",
             detail: "The Disc IV placement is planned route timing, not a game restriction; the fight can trigger earlier. On supported catalogs, the 99th catch triggers Frog Wrangler; winning Quale's fight awards the Gastro Fork and triggers The Ultimate Fork. GameFAQs reports that Quina at Level 99 needs 101 frogs caught for Frog Drop to reach 9,999 damage; extra frogs after the Gastro Fork give no further listed prizes. Quale absorbs Water and is weak to Lightning. Magic Hammer helps Quina drain its MP while Zidane steals; keep the breeding population for future frog growth if you are not making the final push.",
-            objectiveIds: ["disc-4.return-to-gaia.frog-catching"],
+            objectiveIds: ["disc-4.return-to-gaia.frog-catching", "disc-4.return-to-gaia.frog-catching.reward-99-gastro-fork"],
           },
           {
             id: "gaia-return-friendly-creature-recheck",

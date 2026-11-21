@@ -942,9 +942,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "journey-outer-frog-catching",
             kind: "optional",
-            text: "If you want Frog Catching rewards, use this visit to work toward the next milestone: 15 frogs earns an Elixir and 23 earns Quina's Silver Fork. Keep at least one adult male and one adult female in the pond; leave the golden frog too if present to help the pond recover.",
+            text: "If you want Frog Catching rewards, use this visit to work toward the next milestones: 15 frogs earns an Elixir, 23 earns Quina's Silver Fork, and 33 earns the Bistro Fork. Keep at least one adult male and one adult female in the pond; leave the golden frog too if present to help the pond recover.",
             detail: "One Disc II route recommends emptying this pond because the party will be away for a while; the recurring-quest guides instead advise preserving a breeding pair and the golden frog. This guide follows the safer long-term breeding advice. Frog totals persist across ponds, and none of these milestones is required to enter Fossil Roo.",
-            objectiveIds: ["disc-2.journey-to-outer-continent.frog-catching"],
+            objectiveIds: [
+              "disc-2.journey-to-outer-continent.frog-catching",
+              "disc-2.journey-to-outer-continent.frog-catching.reward-23-silver-fork",
+              "disc-2.journey-to-outer-continent.frog-catching.reward-33-bistro-fork",
+            ],
           },
           {
             id: "journey-outer-qualae-house",

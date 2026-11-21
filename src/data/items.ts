@@ -15432,7 +15432,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     quantity: 1,
     availability: "conditional",
     conditions: "Reach a cumulative total of 2 frogs caught across the Qu's Marsh ponds to receive one Ore from Quale.",
-    walkthroughObjectiveIds: ["disc-1.exploring-lindblum-kingdom.frog-catching"],
+    walkthroughObjectiveIds: ["disc-1.exploring-lindblum-kingdom.frog-catching", "disc-1.exploring-lindblum-kingdom.frog-catching.reward-02-ore"],
     sourceIds: ["gamefaqs-items-71891", "gamefaqs-frog-catching-71891", "jegged-catching-frogs"],
   },
   {
@@ -15443,7 +15443,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     quantity: 1,
     availability: "conditional",
     conditions: "Reach a cumulative total of 5 frogs caught across the Qu's Marsh ponds to receive one Ether from Quale.",
-    walkthroughObjectiveIds: ["disc-1.exploring-lindblum-kingdom.frog-catching"],
+    walkthroughObjectiveIds: ["disc-1.exploring-lindblum-kingdom.frog-catching", "disc-1.exploring-lindblum-kingdom.frog-catching.reward-05-ether"],
     sourceIds: ["gamefaqs-items-71891", "gamefaqs-frog-catching-71891", "jegged-catching-frogs"],
   },
   {
@@ -15454,7 +15454,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     quantity: 1,
     availability: "conditional",
     conditions: "Reach a cumulative total of 9 frogs caught across the Qu's Marsh ponds to receive one Silk Robe from Quale.",
-    walkthroughObjectiveIds: ["disc-1.exploring-lindblum-kingdom.frog-catching"],
+    walkthroughObjectiveIds: ["disc-1.exploring-lindblum-kingdom.frog-catching", "disc-1.exploring-lindblum-kingdom.frog-catching.reward-09-silk-robe"],
     sourceIds: ["gamefaqs-items-71891", "gamefaqs-frog-catching-71891", "jegged-catching-frogs"],
   },
   {
@@ -15465,7 +15465,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     quantity: 1,
     availability: "conditional",
     conditions: "Reach a cumulative total of 15 frogs caught across the Qu's Marsh ponds to receive one Elixir from Quale.",
-    walkthroughObjectiveIds: ["disc-1.exploring-lindblum-kingdom.frog-catching"],
+    walkthroughObjectiveIds: ["disc-1.exploring-lindblum-kingdom.frog-catching", "disc-1.exploring-lindblum-kingdom.frog-catching.reward-15-elixir"],
     sourceIds: ["gamefaqs-items-71891", "gamefaqs-frog-catching-71891", "jegged-catching-frogs"],
   },
   {
@@ -15476,7 +15476,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     quantity: 1,
     availability: "conditional",
     conditions: "Catch 23 frogs for Quale's Silver Fork reward. The 33-frog reward is Bistro Fork, not Silver Fork.",
-    walkthroughObjectiveIds: ["disc-2.journey-to-outer-continent.frog-catching"],
+    walkthroughObjectiveIds: ["disc-2.journey-to-outer-continent.frog-catching", "disc-2.journey-to-outer-continent.frog-catching.reward-23-silver-fork"],
     sourceIds: ["gamefaqs-items-71891", "gamefaqs-frog-catching-71891", "game8-frog-catching", "jegged-catching-frogs", "rapla-ff9-weapons"],
   },
   {
@@ -15487,7 +15487,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     quantity: 1,
     availability: "conditional",
     conditions: "Catch 33 frogs for Quale's Bistro Fork reward; Silver Fork is the 23-frog reward.",
-    walkthroughObjectiveIds: ["disc-2.journey-to-outer-continent.frog-catching"],
+    walkthroughObjectiveIds: ["disc-2.journey-to-outer-continent.frog-catching", "disc-2.journey-to-outer-continent.frog-catching.reward-33-bistro-fork"],
     sourceIds: ["gamefaqs-items-71891", "gamefaqs-frog-catching-71891", "game8-frog-catching", "jegged-catching-frogs"],
   },
   {
@@ -19062,7 +19062,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     quantity: 1,
     availability: "single-use",
     conditions: "Reach the 45-frog cumulative reward in Frog Catching; the reward can be claimed at any Qu's Marsh after recruiting Quina.",
-    walkthroughObjectiveIds: ["disc-1.exploring-lindblum-kingdom.frog-catching"],
+    walkthroughObjectiveIds: ["disc-1.exploring-lindblum-kingdom.frog-catching", "disc-1.exploring-lindblum-kingdom.frog-catching.reward-45-battle-boots"],
     sourceIds: ["gamefaqs-frog-catching-71891", "gamefaqs-items-71891", "jegged-catching-frogs"],
   },
   {
@@ -19074,7 +19074,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     availability: "conditional",
     conditions: "Catch a cumulative total of 99 frogs; the 99th catch automatically starts Quale at that pond. Defeat Quale to receive one Gastro Fork.",
     notes: "Disc IV is the walkthrough's planned checkpoint, not a game restriction: the 99-frog encounter can occur earlier if the count is reached. No later copy or shop recovery is listed in the reviewed sources.",
-    walkthroughObjectiveIds: ["disc-4.return-to-gaia.frog-catching"],
+    walkthroughObjectiveIds: ["disc-4.return-to-gaia.frog-catching", "disc-4.return-to-gaia.frog-catching.reward-99-gastro-fork"],
     sourceIds: ["gamefaqs-items-71891", "gamefaqs-frog-catching-71891", "jegged-catching-frogs", "jegged-forks"],
   },
   {

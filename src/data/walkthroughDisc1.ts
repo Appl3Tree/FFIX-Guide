@@ -1168,7 +1168,14 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             kind: "optional",
             text: "When Quina offers to catch frogs, start the minigame and take the frogs you want from this first pond. Frog progress is a long-term sidequest; there is no need to chase a target count during this visit.",
             detail: "The cumulative reward ladder is 2 frogs → Ore, 5 → Ether, 9 → Silk Robe, 15 → Elixir, 23 → Silver Fork, 33 → Bistro Fork, and 45 → Battle Boots. Catching frog 99 immediately starts a fight with Quale; win for Gastro Fork. Leave at least one adult male and one adult female in the pond, and leave the golden frog if one is present, for faster future respawns. Frog maturation depends on time spent away; repeatedly checking the pond resets its interval. The frog Zidane caught to recruit Quina does not count toward the sidequest total. The marsh itself has no field-item pickup route: nearby Ether, coffee, and treasure are at the separately named locations below.",
-            objectiveIds: ["disc-1.exploring-lindblum-kingdom.frog-catching"],
+            objectiveIds: [
+              "disc-1.exploring-lindblum-kingdom.frog-catching",
+              "disc-1.exploring-lindblum-kingdom.frog-catching.reward-02-ore",
+              "disc-1.exploring-lindblum-kingdom.frog-catching.reward-05-ether",
+              "disc-1.exploring-lindblum-kingdom.frog-catching.reward-09-silk-robe",
+              "disc-1.exploring-lindblum-kingdom.frog-catching.reward-15-elixir",
+              "disc-1.exploring-lindblum-kingdom.frog-catching.reward-45-battle-boots",
+            ],
           },
           {
             id: "explore-quina-marsh-blue-magic",

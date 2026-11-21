@@ -1,6 +1,7 @@
 import { androidAchievements, iosAchievements, ps4Trophies, steamAchievements, xboxAchievements } from "./achievements.ts";
 import { activeTimeEventObjectives, activeTimeEvents } from "./ates.ts";
 import { tetraMasterCardObjectives } from "./tetraMasterCards.ts";
+import { frogCatchingRewards } from "./frogCatching.ts";
 import {
   chocoboBeachLocations,
   chocoboBeachObjectiveId,
@@ -4106,6 +4107,19 @@ const objectiveRecords: GameObjective[] = [
     verification: "partial",
   })),
   ...activeTimeEventObjectives,
+  ...frogCatchingRewards.map((reward): GameObjective => ({
+    id: reward.objectiveId,
+    title: reward.catchCount === 99
+      ? "Defeat Quale after the 99th catch and claim Gastro Fork"
+      : `Claim the ${reward.catchCount}-frog ${reward.itemName} reward from Quale`,
+    category: reward.catchCount === 99 ? "achievement" : "collection",
+    ...(reward.catchCount === 99 ? { additionalCategories: ["collection"] as ObjectiveCategory[] } : {}),
+    sourceIds: reward.sourceIds,
+    chapterIds: [reward.chapterId],
+    ...(reward.achievementPlatforms ? { achievementPlatforms: reward.achievementPlatforms } : {}),
+    profileIds: reward.profileIds,
+    verification: "partial",
+  })),
 ];
 
 const activeTimeEventGroupIds = new Set(activeTimeEvents.map((event) => event.groupObjectiveId));
@@ -6410,7 +6424,7 @@ export const sideContentInventory = [
 
 export const referenceInventory = [
   "Enemies and variants", "Bosses", "Items and equipment", "Abilities and equipment sources", "Blue Magic",
-  "Summons", "Synthesis", "Treasures and field pickups", "Tetra Master cards", "ATEs", "Achievements",
+  "Summons", "Frog Catching", "Synthesis", "Treasures and field pickups", "Tetra Master cards", "ATEs", "Achievements",
   "Locations and encounters", "Recommended levels and preparation",
 ];
 

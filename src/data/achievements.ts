@@ -335,7 +335,7 @@ const steamAchievementGuideMap: Record<string, Pick<SteamAchievement, "guideObje
   "my-little-airship": { guideObjectiveIds: ["disc-3.preparing-to-leave.morrid-coffees"] },
   "one-nag-too-many": { guideObjectiveIds: ["disc-1.evil-forest.one-nag-too-many"] },
   "the-ultimate-fork": {
-    guideObjectiveIds: ["disc-4.return-to-gaia.frog-catching"],
+    guideObjectiveIds: ["disc-4.return-to-gaia.frog-catching.reward-99-gastro-fork"],
     guideNote: "The 99th catch starts Quale, and victory awards Quina's Gastro Fork. Use the frog-catching route and complete the fight to claim it.",
     guideSourceIds: ["steam-achievements", "jegged-achievements", "gamefaqs-items-71891", "gamefaqs-frog-catching-71891", "jegged-catching-frogs", "jegged-forks"],
   },
