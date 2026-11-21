@@ -1,5 +1,10 @@
 # Research sources and method
 
+## Caves of Narshe Disc IV Zorlin Shape listing (2026-11-20)
+
+- [Caves of Narshe's Disc IV Daguerreo equipment table](https://www.cavesofnarshe.com/ff9/map.php?disc=4) explicitly lists Zorlin Shape for 6,000 Gil. This matches its [item page](https://www.cavesofnarshe.com/ff9/w_item.php?item=Zorlin+Shape), which lists Daguerreo on Discs III and IV; these pages are same-publisher evidence, not independent corroboration.
+- This strengthens the positive published Disc IV candidate against sources that place the Daguerreo sale only before the Shimmering Island transition. The candidate remains `window-unverified`: published tables conflict, and none verifies the active menu or current-release behavior. Keep Bran Bal and Pandemonium as separate later recovery routes.
+
 ## Conde Petie colored-stone item-path crosswalk (2026-11-20)
 
 - [GameFAQs' Disc II walkthrough](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/codie-petie-mountain-path) explicitly lists all four stones as Key Items and locates Blue by the Remedy chest, Red beside the Tent chest, Yellow after Hilgigars, and Green at the lower fork by the Ether chest. [Jegged's route](https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-2/21-Conde-Petie-Mountain-Path.html) independently gives the same locations. [EliteGrindLab](https://elitegrindlab.com/ff9/walkthrough/conde-petie-mountain-path/) summarizes the four-statue route and Moonstone reward; [Gamer Guides](https://www.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-2/conde-petie-mountain-path/) supplies a further pickup cross-check.
