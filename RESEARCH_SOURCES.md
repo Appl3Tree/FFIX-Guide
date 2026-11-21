@@ -1,3 +1,8 @@
+## Gamers Wiki Disc IV Black Cat robe table comparison (2026-11-21)
+
+- [Gamers Wiki's Japanese synthesis list](https://ff9.gamers-wiki.jp/items/synthesis/) says Daguerreo opens on Disc III. Its disc-indexed table lists Cotton Robe (1,000 Gil) and Silk Robe (2,000 Gil) at Black Mage Village on Discs II–III only. It lists Magician Robe (3,000 Gil) at Lindblum, Treno, Alexandria, and Daguerreo on Discs III–IV, but not Black Mage Village. It lists Glutton's Robe (6,000 Gil), White Robe (8,000 Gil), and Black Robe (8,000 Gil) at Daguerreo on Discs III–IV only.
+- The location rows add scoped counterevidence to the separate Icksmehl Disc IV Black Cat table. The page does not identify a platform/build or report a live menu check, so the five robe candidates remain `window-unverified`; Cotton Robe's positive Black Cat candidate also remains unresolved. FFIX stays uninstalled per owner preference; no CrossOver or gameplay access was used.
+
 ## EliteGrindLab Disc IV Black Cat synthesis crosswalk (2026-11-21)
 
 - [EliteGrindLab's synthesis reference](https://elitegrindlab.com/ff9/synthesis/) was updated 2026-09-20 and presents 12 recipes as Black Cat Disc IV exclusives. Eleven of the 12 item/formula/price rows match the guide's records; the source was linked at item, recipe, and acquisition-path level.

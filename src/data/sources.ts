@@ -1405,7 +1405,7 @@ export const sources = [
     publisher: "Gamers Wiki",
     url: "https://ff9.gamers-wiki.jp/items/synthesis/",
     accessed: "2026-11-21",
-    notes: "The Japanese synthesis list says Daguerreo opens on Disc III. Its Gold Choker (金のチョーカー) row gives Linen Cuirass (800 Gil) + Gold Needle/Soft (100 Gil) for a 1,300-Gil fee and lists Lindblum (Discs II–IV), Treno (II–IV), Black Mage Village (II–IV), and Alexandria (III–IV), but omits Daguerreo. This disc-indexed recipe table adds scoped counterevidence to published Disc III Daguerreo claims, not proof of absent live stock. The page does not identify a platform/build or report a menu check.",
+    notes: "The Japanese synthesis list says Daguerreo opens on Disc III. Its Gold Choker (金のチョーカー) row gives Linen Cuirass (800 Gil) + Gold Needle/Soft (100 Gil) for a 1,300-Gil fee and lists Lindblum (Discs II–IV), Treno (II–IV), Black Mage Village (II–IV), and Alexandria (III–IV), but omits Daguerreo. Its robe rows list Cotton Robe for 1,000 Gil and Silk Robe for 2,000 Gil at Black Mage Village on Discs II–III, with other seller windows shown per row; Magician Robe (3,000 Gil) is listed at Lindblum, Treno, Alexandria, and Daguerreo on Discs III–IV, but not Black Mage Village. Glutton's Robe (6,000), White Robe (8,000), and Black Robe (8,000) are listed at Daguerreo on Discs III–IV only, with no Black Mage Village row. The table's Black Mage Village omissions for the latter four recipes and its Disc II–III timing for Cotton and Silk are scoped counterevidence to the separate positive Disc IV Black Cat table, not proof of absent live stock. The page does not identify a platform/build or report a menu check.",
   },
   {
     id: "game8-lindblum-post-attack",

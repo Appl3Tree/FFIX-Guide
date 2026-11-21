@@ -11557,6 +11557,7 @@ if (
   !cottonRobeDisc4Path.conditions.includes("EliteGrindLab says Black Cat restocks heavily on Disc IV") ||
   !cottonRobeDisc4Path.conditions.includes("Jegged's complete synthesis list locates Cotton Robe at Black Mage Village only for Discs II–III, even as it explicitly labels other Black Mage Village recipes as Disc IV; this is table-only counterevidence and does not verify live stock") ||
   !cottonRobeDisc4Path.conditions.includes("FFUniverse's Disc II Black Mage Village synthesis table lists Cotton Robe for 1,000 Gil") ||
+  !cottonRobeDisc4Path.conditions.includes("Gamers Wiki's disc-indexed synthesis row places Cotton Robe at Black Mage Village on Discs II–III, not Disc IV") ||
   !cottonRobeDisc4Path.conditions.includes("Its Disc IV return passage tells the player to shop for some new stock and presents selected Disc IV shop lists without claiming a complete carried-forward inventory") ||
   !cottonRobeDisc4Path.sourceIds.includes("ffuniverse-ff9-guide") ||
   !cottonRobeDisc4Path.sourceIds.includes("jegged-synthesis") ||
@@ -11565,11 +11566,13 @@ if (
   !cottonRobeDisc4Path.sourceIds.includes("drslice-black-cat-synthesis-disc4") ||
   !cottonRobeDisc4Path.sourceIds.includes("ffwiki-armor") ||
   !cottonRobeDisc4Path.sourceIds.includes("ffwiki-synthesis") ||
+  !cottonRobeDisc4Path.sourceIds.includes("gamerswiki-synthesis") ||
   !cottonRobeDisc4Path.sourceIds.includes("gamefaqs-equipment-33383") || !cottonRobeDisc4Path.sourceIds.includes("gamefaqs-item-ability-10332") || !cottonRobeDisc4Path.sourceIds.includes("gamefaqs-synthesis-perfect-60379") ||
   !cottonRobeItem?.sourceIds.includes("ffmaster-synthesis") ||
   !cottonRobeItem?.sourceIds.includes("drslice-black-cat-synthesis-disc4") ||
   !cottonRobeItem?.sourceIds.includes("ffwiki-armor") ||
   !cottonRobeItem?.sourceIds.includes("ffwiki-synthesis") ||
+  !cottonRobeItem?.sourceIds.includes("gamerswiki-synthesis") ||
   !cottonRobeItem?.sourceIds.includes("gamefaqs-equipment-33383") || !cottonRobeItem.sourceIds.includes("gamefaqs-item-ability-10332") || !cottonRobeItem.sourceIds.includes("gamefaqs-synthesis-perfect-60379") ||
   !cottonRobeItem.sourceIds.includes("jegged-synthesis") ||
   !cottonRobeItem.sourceIds.includes("ffuniverse-ff9-guide") ||
@@ -11577,11 +11580,13 @@ if (
   !cottonRobeRecipe?.sourceIds.includes("drslice-black-cat-synthesis-disc4") ||
   !cottonRobeRecipe?.sourceIds.includes("ffwiki-armor") ||
   !cottonRobeRecipe?.sourceIds.includes("ffwiki-synthesis") ||
+  !cottonRobeRecipe?.sourceIds.includes("gamerswiki-synthesis") ||
   !cottonRobeRecipe?.sourceIds.includes("gamefaqs-synthesis-perfect-60379") || !cottonRobeRecipe.sourceIds.includes("jegged-synthesis") || !cottonRobeRecipe.notes?.includes("does not identify the seller") ||
   !cottonRobeRecipe.notes?.includes("Jegged's complete synthesis list labels Cotton Robe at Black Mage Village for Discs II–III and gives no Disc IV Black Cat entry") ||
   !cottonRobeRecipe.notes?.includes("Cour89 and detailed GameFAQs Shops, RPGClassics, Final Fantasy Exodus, FFMASTER, and DrSlice Disc IV tables omit Cotton Robe") ||
   !cottonRobeRecipe.sourceIds.includes("ffuniverse-ff9-guide") ||
   !cottonRobeRecipe.notes?.includes("FFUniverse's Disc II Black Mage Village table also lists this formula for 1,000 Gil") ||
+  !cottonRobeRecipe.notes?.includes("Gamers Wiki's disc-indexed synthesis list places Cotton Robe at Black Mage Village on Discs II–III, not Disc IV") ||
   !cottonRobeRecipe.notes?.includes("does not claim a complete carried-forward inventory") ||
   !cottonRobeFfmasterSource?.notes?.includes("That Disc IV table enumerates 34 formula-and-price rows but omits Cotton Robe") ||
   !cottonRobeEliteGrindLabSource?.notes?.includes("limits its Black Cat table to recipes it presents as sold only there") ||
@@ -11640,18 +11645,19 @@ if (
   !cottonRobeDisc4Path.notes.includes("conflicts with icksmehl's robe page") ||
   !cottonRobeMenuCheckStep?.detail?.includes("Icksmehl's Disc IV Black Mage Village table explicitly lists Baumwollkleid for 1,000 Gil from Armreif + Zipfelmütze") ||
   !cottonRobeMenuCheckStep.detail.includes("conflicts with icksmehl's robe reference") ||
-  !cottonRobeMenuCheckStep.detail.includes("not a current live-menu or release/build check")
+  !cottonRobeMenuCheckStep.detail.includes("not a current live-menu or release/build check") ||
+  !cottonRobeMenuCheckStep.detail.includes("Gamers Wiki's disc-indexed synthesis list places Cotton Robe at Black Mage Village on Discs II–III, not Disc IV")
 ) {
   errors.push("Icksmehl's positive Disc IV Cotton Robe row and its conflicting item-reference timing must remain source-linked, inferred across languages, and unverified against live stock.");
 }
 const disc4BlackCatRobeSpecs = [
-  { slug: "silk-robe", itemId: "game-item.silk-robe", recipeId: "synthesis-recipe.silk-robe", price: 2000, ingredients: ["game-item.silk-shirt", "game-item.bandana"], germanName: "Seidenkleid", ffwikiEvidence: "Final Fantasy Wiki's secondary synthesis table lists Black Mage Village for Silk Robe on Discs II–III and separately lists Alexandria, Treno and Lindblum (Discs III–IV), and Daguerreo; it does not report Disc IV Black Cat stock." },
-  { slug: "magician-robe", itemId: "game-item.magician-robe", recipeId: "synthesis-recipe.magician-robe", price: 3000, ingredients: ["game-item.mage-staff", "game-item.magician-cloak"], germanName: "Zauberumhang", ffwikiEvidence: "Final Fantasy Wiki's secondary synthesis table lists Alexandria, Treno and Lindblum (Discs III–IV), and Daguerreo, with no Black Mage Village location; its table does not confirm live stock or absence." },
-  { slug: "gluttons-robe", itemId: "game-item.gluttons-robe", recipeId: "synthesis-recipe.gluttons-robe", price: 6000, ingredients: ["game-item.mythril-fork", "game-item.cotton-robe"], germanName: "Fressrobe", ffwikiEvidence: "Final Fantasy Wiki's secondary synthesis table lists Glutton's Robe at Daguerreo and does not list Black Mage Village; this table-only location report does not prove live stock is absent.", extraSources: ["gamefaqs-shop-lists-9772"] },
-  { slug: "white-robe", itemId: "game-item.white-robe", recipeId: "synthesis-recipe.white-robe", price: 8000, ingredients: ["game-item.gaia-gear", "game-item.jade-armlet"], germanName: "Heiligenrobe", ffwikiEvidence: "Final Fantasy Wiki's secondary synthesis table lists White Robe at Daguerreo and does not list Black Mage Village; this table-only location report does not prove live stock is absent." },
-  { slug: "black-robe", itemId: "game-item.black-robe", recipeId: "synthesis-recipe.black-robe", price: 8000, ingredients: ["game-item.gaia-gear", "game-item.n-kai-armlet"], germanName: "Schattenrobe", ffwikiEvidence: "Final Fantasy Wiki's secondary synthesis table lists Black Robe at Daguerreo and does not list Black Mage Village; this table-only location report does not prove live stock is absent.", extraSources: ["icksmehl-armlets"] },
+  { slug: "silk-robe", itemId: "game-item.silk-robe", recipeId: "synthesis-recipe.silk-robe", price: 2000, ingredients: ["game-item.silk-shirt", "game-item.bandana"], germanName: "Seidenkleid", ffwikiEvidence: "Final Fantasy Wiki's secondary synthesis table lists Black Mage Village for Silk Robe on Discs II–III and separately lists Alexandria, Treno and Lindblum (Discs III–IV), and Daguerreo; it does not report Disc IV Black Cat stock.", gamersWikiEvidence: "Gamers Wiki's disc-indexed synthesis list places Silk Robe at Black Mage Village on Discs II–III only and lists Lindblum, Treno, Alexandria, and Daguerreo through Disc IV; this is table-only counterevidence, not a live-menu check." },
+  { slug: "magician-robe", itemId: "game-item.magician-robe", recipeId: "synthesis-recipe.magician-robe", price: 3000, ingredients: ["game-item.mage-staff", "game-item.magician-cloak"], germanName: "Zauberumhang", ffwikiEvidence: "Final Fantasy Wiki's secondary synthesis table lists Alexandria, Treno and Lindblum (Discs III–IV), and Daguerreo, with no Black Mage Village location; its table does not confirm live stock or absence.", gamersWikiEvidence: "Gamers Wiki's disc-indexed synthesis list places Magician Robe at Lindblum, Treno, Alexandria, and Daguerreo on Discs III–IV but has no Black Mage Village row; this is table-only counterevidence, not a live-menu check." },
+  { slug: "gluttons-robe", itemId: "game-item.gluttons-robe", recipeId: "synthesis-recipe.gluttons-robe", price: 6000, ingredients: ["game-item.mythril-fork", "game-item.cotton-robe"], germanName: "Fressrobe", ffwikiEvidence: "Final Fantasy Wiki's secondary synthesis table lists Glutton's Robe at Daguerreo and does not list Black Mage Village; this table-only location report does not prove live stock is absent.", extraSources: ["gamefaqs-shop-lists-9772"], gamersWikiEvidence: "Gamers Wiki's disc-indexed synthesis list places Glutton's Robe at Daguerreo on Discs III–IV only and has no Black Mage Village row; this is table-only counterevidence, not a live-menu check." },
+  { slug: "white-robe", itemId: "game-item.white-robe", recipeId: "synthesis-recipe.white-robe", price: 8000, ingredients: ["game-item.gaia-gear", "game-item.jade-armlet"], germanName: "Heiligenrobe", ffwikiEvidence: "Final Fantasy Wiki's secondary synthesis table lists White Robe at Daguerreo and does not list Black Mage Village; this table-only location report does not prove live stock is absent.", gamersWikiEvidence: "Gamers Wiki's disc-indexed synthesis list places White Robe at Daguerreo on Discs III–IV only and has no Black Mage Village row; this is table-only counterevidence, not a live-menu check." },
+  { slug: "black-robe", itemId: "game-item.black-robe", recipeId: "synthesis-recipe.black-robe", price: 8000, ingredients: ["game-item.gaia-gear", "game-item.n-kai-armlet"], germanName: "Schattenrobe", ffwikiEvidence: "Final Fantasy Wiki's secondary synthesis table lists Black Robe at Daguerreo and does not list Black Mage Village; this table-only location report does not prove live stock is absent.", extraSources: ["icksmehl-armlets"], gamersWikiEvidence: "Gamers Wiki's disc-indexed synthesis list places Black Robe at Daguerreo on Discs III–IV only and has no Black Mage Village row; this is table-only counterevidence, not a live-menu check." },
 ];
-const disc4BlackCatRobeRouteSources = ["icksmehl-shops-disc-4", "icksmehl-equipment-robes", "gamefaqs-shops-71891", "ffmaster-synthesis", "ffwiki-synthesis"];
+const disc4BlackCatRobeRouteSources = ["icksmehl-shops-disc-4", "icksmehl-equipment-robes", "gamefaqs-shops-71891", "ffmaster-synthesis", "ffwiki-synthesis", "gamerswiki-synthesis"];
 const disc4BlackCatRobeObjective = objectives.find((objective) => objective.id === "disc-4.return-to-gaia.updated-shops");
 const disc4BlackCatRobeSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-4.return-to-gaia")?.sections.find((section) => section.id === "gaia-return-and-world-map");
 const disc4BlackCatRobeStep = disc4BlackCatRobeSection?.steps.find((step) => step.id === "gaia-return-black-cat-robe-check");
@@ -11659,6 +11665,7 @@ const disc4BlackCatRobeIcksmehlShopSource = sources.find((source) => source.id =
 const disc4BlackCatRobeIcksmehlItemSource = sources.find((source) => source.id === "icksmehl-equipment-robes");
 const disc4BlackCatRobeFfmasterSource = sources.find((source) => source.id === "ffmaster-synthesis");
 const disc4BlackCatRobeFfwikiSource = sources.find((source) => source.id === "ffwiki-synthesis");
+const disc4BlackCatRobeGamersWikiSource = sources.find((source) => source.id === "gamerswiki-synthesis");
 if (
   disc4BlackCatRobeSpecs.length !== 5 ||
   !disc4BlackCatRobeIcksmehlShopSource?.notes.includes("Seidenkleid (2,000 Gil), Zauberumhang (3,000), Fressrobe (6,000), Heiligenrobe (8,000), and Schattenrobe (8,000)") ||
@@ -11666,10 +11673,15 @@ if (
   !disc4BlackCatRobeIcksmehlItemSource.notes.includes("does not name Black Mage Village for the other four") ||
   !disc4BlackCatRobeFfmasterSource?.notes.includes("omits Cotton Robe, Silk Robe, Magician Robe, Glutton's Robe, White Robe, and Black Robe") ||
   !disc4BlackCatRobeFfwikiSource?.notes.includes("The armor table rows list Black Robe, Glutton's Robe, and White Robe at Daguerreo") ||
+  !disc4BlackCatRobeGamersWikiSource?.notes.includes("Cotton Robe for 1,000 Gil and Silk Robe for 2,000 Gil at Black Mage Village on Discs II–III") ||
+  !disc4BlackCatRobeGamersWikiSource.notes.includes("Magician Robe (3,000 Gil) is listed at Lindblum, Treno, Alexandria, and Daguerreo on Discs III–IV, but not Black Mage Village") ||
+  !disc4BlackCatRobeGamersWikiSource.notes.includes("Glutton's Robe (6,000), White Robe (8,000), and Black Robe (8,000) are listed at Daguerreo on Discs III–IV only") ||
   !disc4BlackCatRobeStep?.text.includes("Silk Robe (2,000 Gil), Magician Robe (3,000), Glutton's Robe (6,000), White Robe (8,000), or Black Robe (8,000)") ||
   !disc4BlackCatRobeStep?.detail?.includes("both omit these five robes") ||
   !disc4BlackCatRobeStep?.detail.includes("Final Fantasy Wiki's secondary synthesis table lists Black Robe, Glutton's Robe, and White Robe at Daguerreo") ||
   !disc4BlackCatRobeStep?.detail.includes("Its location rows do not report the five as Disc IV Black Cat stock") ||
+  !disc4BlackCatRobeStep?.detail.includes("Gamers Wiki's synthesis table also lists Silk Robe at Black Mage Village on Discs II–III only") ||
+  !disc4BlackCatRobeStep?.detail.includes("Those table omissions are scoped counterevidence, not live-menu checks") ||
   !disc4BlackCatRobeStep?.detail.includes("Keep each Black Cat path window-unverified") ||
   !disc4BlackCatRobeStep?.objectiveIds.includes("disc-4.return-to-gaia.updated-shops") ||
   !disc4BlackCatRobeObjective ||
@@ -11692,6 +11704,7 @@ for (const spec of disc4BlackCatRobeSpecs) {
     !path.conditions.includes("GameFAQs Shops and FFMASTER's enumerated Disc IV Black Cat tables omit") ||
     !path.conditions.includes("does not prove that the live menu lacks it") ||
     !path.conditions.includes(spec.ffwikiEvidence) ||
+    !path.conditions.includes(spec.gamersWikiEvidence) ||
     !path.conditions?.includes("cross-source inferences") ||
     !requiredSources.every((sourceId) => path.sourceIds.includes(sourceId)) ||
     !item || !requiredSources.filter((sourceId) => sourceId !== "gamefaqs-shops-71891" && sourceId !== "ffmaster-synthesis").every((sourceId) => item.sourceIds.includes(sourceId)) ||
@@ -11699,17 +11712,20 @@ for (const spec of disc4BlackCatRobeSpecs) {
     !spec.ingredients.every((ingredientId, index) => recipe.ingredients[index]?.itemId === ingredientId) ||
     !requiredSources.every((sourceId) => recipe.sourceIds.includes(sourceId)) ||
     !recipe.notes.includes(spec.ffwikiEvidence) ||
+    !recipe.notes.includes(spec.gamersWikiEvidence) ||
     !recipe.notes.includes("candidate remains window-unverified") ||
     !disc4BlackCatRobeObjective?.sourceIds.includes("icksmehl-shops-disc-4") ||
     !disc4BlackCatRobeObjective.sourceIds.includes("icksmehl-equipment-robes") ||
     !disc4BlackCatRobeObjective.sourceIds.includes("gamefaqs-shops-71891") ||
     !disc4BlackCatRobeObjective.sourceIds.includes("ffmaster-synthesis") ||
     !disc4BlackCatRobeObjective.sourceIds.includes("ffwiki-synthesis") ||
+    !disc4BlackCatRobeObjective.sourceIds.includes("gamerswiki-synthesis") ||
     !disc4BlackCatRobeSection?.sourceIds.includes("icksmehl-shops-disc-4") ||
     !disc4BlackCatRobeSection.sourceIds.includes("icksmehl-equipment-robes") ||
     !disc4BlackCatRobeSection.sourceIds.includes("gamefaqs-shops-71891") ||
     !disc4BlackCatRobeSection.sourceIds.includes("ffmaster-synthesis") ||
-    !disc4BlackCatRobeSection.sourceIds.includes("ffwiki-synthesis")
+    !disc4BlackCatRobeSection.sourceIds.includes("ffwiki-synthesis") ||
+    !disc4BlackCatRobeSection.sourceIds.includes("gamerswiki-synthesis")
   ) {
     errors.push(`${spec.itemId} must have its exact recipe and cost, source-linked Disc IV Black Cat route, and shared unverified-stock checkpoint.`);
   }
