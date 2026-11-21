@@ -8609,12 +8609,14 @@ if (
   !glassArmletDisc3TrenoSection?.sourceIds.includes("ffwiki-armor") ||
   !glassArmletDisc3TrenoSection?.sourceIds.includes("gameclue-armlets") ||
   !glassArmletDisc3TrenoSection?.sourceIds.includes("drslice-treno-disc3-armory") ||
+  !glassArmletDisc3TrenoSection?.sourceIds.includes("bradygames-ffix-official-guide") ||
   !glassArmletDisc3TrenoSection?.sourceIds.includes("mrbittuot-glass-armlet") ||
   !glassArmletDisc3TrenoSection?.sourceIds.includes("cour89-treno-shops") ||
   !glassArmletDisc3TrenoSection?.steps.find((step) => step.id === "card-tournament-queen-stella")?.detail?.includes("inspect Treno's displayed weapon stock") ||
   !glassArmletDisc3TrenoSection?.steps.find((step) => step.id === "card-tournament-queen-stella")?.detail?.includes("FFDQ.com's Japanese disc-indexed armlet table") ||
   !glassArmletDisc3TrenoSection?.steps.find((step) => step.id === "card-tournament-queen-stella")?.detail?.includes("Final Fantasy Wiki's indexed armor row also names Treno only on Disc II") ||
   !glassArmletDisc3TrenoSection?.steps.find((step) => step.id === "card-tournament-queen-stella")?.detail?.includes("DrSlice's Disc III Knight's Residence Armory omit the armlet") ||
+  !glassArmletDisc3TrenoSection?.steps.find((step) => step.id === "card-tournament-queen-stella")?.detail?.includes("BradyGames' page 141 Knight's Residence Armory Shop table in the Disc Three Treno section also omits Glass Armlet") ||
   !glassArmletDisc3TrenoSection?.steps.find((step) => step.id === "card-tournament-queen-stella")?.detail?.includes("older positive listing does not establish the in-game stock window") ||
   !glassArmletDisc3TrenoSection?.steps.find((step) => step.id === "card-tournament-queen-stella")?.detail?.includes("Buy only if it appears")
 ) {
@@ -8630,13 +8632,16 @@ if (
   !glassArmletTrenoSection?.sourceIds.includes("cour89-treno-shops") ||
   !glassArmletTrenoSection?.steps.find((step) => step.id === "treno-mogrich-letter")?.detail?.includes("Cour89's Japanese table likewise lists the 250-Gil Disc II purchase") ||
   !glassArmletDisc3TrenoCandidate?.sourceIds.includes("cour89-treno-shops") ||
+  !glassArmletDisc3TrenoCandidate?.sourceIds.includes("bradygames-ffix-official-guide") ||
   glassArmletDisc3TrenoCandidate?.availability !== "window-unverified" ||
   !glassArmletDisc3TrenoCandidate?.walkthroughObjectiveIds?.includes("disc-3.card-tournament.glass-armlet-treno-stock-check") ||
   !glassArmletDisc3TrenoStockObjective?.sourceIds.includes("papastew-ff9-armor") ||
+  !glassArmletDisc3TrenoStockObjective?.sourceIds.includes("bradygames-ffix-official-guide") ||
   !glassArmletDisc3TrenoStockObjective?.sourceIds.includes("cour89-treno-shops") ||
   !glassArmletDisc3TrenoStockObjective?.chapterIds.includes("disc-3.card-tournament") ||
   !glassArmletDisc3TrenoSection?.sourceIds.includes("cour89-treno-shops") ||
   !glassArmletDisc3TrenoStockStep?.objectiveIds.includes("disc-3.card-tournament.glass-armlet-treno-stock-check") ||
+  !glassArmletDisc3TrenoStockStep?.detail?.includes("BradyGames' page 141 Knight's Residence Armory Shop table in the Disc Three Treno section also omits Glass Armlet") ||
   !glassArmletDisc3TrenoStockStep?.detail?.includes("Cour89's Japanese shop table also lists the 250-Gil Disc II sale") ||
   !glassArmletDisc3TrenoStockStep?.detail?.includes("table-only counterevidence, so keep the Disc III candidate unverified")
 ) {
@@ -19464,20 +19469,26 @@ if (!linenCuirassItem?.sourceIds.includes("gorillawiki-treno-shops") ||
   linenCuirassTrenoPath.cost?.amount !== 800 ||
   !linenCuirassTrenoPath.sourceIds.includes("gorillawiki-treno-shops") ||
   !linenCuirassTrenoPath.sourceIds.includes("syumimania-armor-locations") ||
+  !linenCuirassTrenoPath.sourceIds.includes("bradygames-ffix-official-guide") ||
   !linenCuirassTrenoPath.walkthroughObjectiveIds?.includes("disc-2.treno.shop-stock-window") ||
   !linenCuirassTrenoPath.walkthroughObjectiveIds?.includes("disc-3.card-tournament.linen-cuirass-stock-check") ||
   !linenCuirassTrenoPath.conditions?.includes("Gorilla Wiki's Japanese Treno guide also lists it for 800 Gil in both disc tables") ||
   !linenCuirassTrenoPath.conditions?.includes("Syumimania's PlayStation armor list also dates Treno stock to Discs II–IV") ||
+  !linenCuirassTrenoPath.conditions?.includes("BradyGames' page 141 Knight's Residence Armory Shop table in the Disc Three Treno section also lists Linen Cuirass for 800 Gil") ||
   !linenCuirassDisc2TrenoObjective?.sourceIds.includes("gorillawiki-treno-shops") ||
   !linenCuirassDisc2TrenoObjective?.sourceIds.includes("syumimania-armor-locations") ||
   !linenCuirassDisc3TrenoObjective?.sourceIds.includes("gorillawiki-treno-shops") ||
   !linenCuirassDisc3TrenoObjective?.sourceIds.includes("syumimania-armor-locations") ||
+  !linenCuirassDisc3TrenoObjective?.sourceIds.includes("bradygames-ffix-official-guide") ||
   !linenCuirassDisc2TrenoSection?.sourceIds.includes("syumimania-armor-locations") ||
   !linenCuirassDisc3TrenoSection?.sourceIds.includes("gorillawiki-treno-shops") ||
+  !linenCuirassDisc3TrenoSection?.sourceIds.includes("bradygames-ffix-official-guide") ||
   !linenCuirassDisc3TrenoStep?.text?.includes("inspect Treno's displayed armor stock") ||
   !linenCuirassDisc3TrenoStep?.detail?.includes("both its Disc II and Disc III–IV equipment tables") ||
   !linenCuirassDisc3TrenoStep?.detail?.includes("does not identify a platform/build") ||
   !linenCuirassDisc3TrenoStep?.detail?.includes("Syumimania's PlayStation armor row also lists Treno on Discs II–IV") ||
+  !linenCuirassDisc3TrenoStep?.detail?.includes("BradyGames' page 141 Knight's Residence Armory Shop table in the Disc Three Treno section also lists it for 800 Gil") ||
+  !sources.find((source) => source.id === "bradygames-ffix-official-guide")?.notes.includes("Page 141's Knight's Residence Armory Shop table in the Disc Three Treno section lists Linen Cuirass for 800 Gil and omits Glass Armlet") ||
   !goldChokerGorillaSource?.notes.includes("Its Disc II and Disc III–IV equipment tables also list Linen Cuirass for 800 Gil")) {
   errors.push("Gorilla Wiki's Disc II and III–IV Linen Cuirass listings must link to the item, seller route, stock objectives, and walkthrough check with platform and live-menu limits preserved.");
 }
