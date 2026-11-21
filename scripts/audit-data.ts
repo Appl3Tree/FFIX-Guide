@@ -11716,7 +11716,14 @@ const disc4BlackCatRobeSpecs = [
   { slug: "white-robe", itemId: "game-item.white-robe", recipeId: "synthesis-recipe.white-robe", price: 8000, ingredients: ["game-item.gaia-gear", "game-item.jade-armlet"], germanName: "Heiligenrobe", ffwikiEvidence: "Final Fantasy Wiki's secondary synthesis table lists White Robe at Daguerreo and does not list Black Mage Village; this table-only location report does not prove live stock is absent.", gamersWikiEvidence: "Gamers Wiki's disc-indexed synthesis list places White Robe at Daguerreo on Discs III–IV only and has no Black Mage Village row; this is table-only counterevidence, not a live-menu check." },
   { slug: "black-robe", itemId: "game-item.black-robe", recipeId: "synthesis-recipe.black-robe", price: 8000, ingredients: ["game-item.gaia-gear", "game-item.n-kai-armlet"], germanName: "Schattenrobe", ffwikiEvidence: "Final Fantasy Wiki's secondary synthesis table lists Black Robe at Daguerreo and does not list Black Mage Village; this table-only location report does not prove live stock is absent.", extraSources: ["icksmehl-armlets"], gamersWikiEvidence: "Gamers Wiki's disc-indexed synthesis list places Black Robe at Daguerreo on Discs III–IV only and has no Black Mage Village row; this is table-only counterevidence, not a live-menu check." },
 ];
-const disc4BlackCatRobeRouteSources = ["icksmehl-shops-disc-4", "icksmehl-equipment-robes", "gamefaqs-shops-71891", "ffmaster-synthesis", "ffwiki-synthesis", "gamerswiki-synthesis"];
+const disc4BlackCatRobeRouteSources = ["icksmehl-shops-disc-4", "icksmehl-equipment-robes", "gamefaqs-shops-71891", "ffmaster-synthesis", "ffwiki-synthesis", "gamerswiki-synthesis", "cavesofnarshe-ff9-disc-4-map"];
+const disc4BlackCatRobeDaguerreoRecoverySpecs = [
+  { pathId: "item-path.disc-3.aerial-exploration.silk-robe-daguerreo-synthesis", itemId: "game-item.silk-robe", name: "Silk Robe", price: 2000 },
+  { pathId: "item-path.disc-3.aerial-exploration.magician-robe-daguerreo-synthesis", itemId: "game-item.magician-robe", name: "Magician Robe", price: 3000 },
+  { pathId: "item-path.disc-3.aerial-exploration.daguerreo-gluttons-robe-synthesis", itemId: "game-item.gluttons-robe", name: "Glutton's Robe", price: 6000 },
+  { pathId: "item-path.disc-3.aerial-exploration.white-robe-daguerreo-synthesis", itemId: "game-item.white-robe", name: "White Robe", price: 8000 },
+  { pathId: "item-path.disc-4.return-to-gaia.black-robe-synthesis", itemId: "game-item.black-robe", name: "Black Robe", price: 8000 },
+];
 const disc4BlackCatRobeObjective = objectives.find((objective) => objective.id === "disc-4.return-to-gaia.updated-shops");
 const disc4BlackCatRobeSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-4.return-to-gaia")?.sections.find((section) => section.id === "gaia-return-and-world-map");
 const disc4BlackCatRobeStep = disc4BlackCatRobeSection?.steps.find((step) => step.id === "gaia-return-black-cat-robe-check");
@@ -11725,6 +11732,7 @@ const disc4BlackCatRobeIcksmehlItemSource = sources.find((source) => source.id =
 const disc4BlackCatRobeFfmasterSource = sources.find((source) => source.id === "ffmaster-synthesis");
 const disc4BlackCatRobeFfwikiSource = sources.find((source) => source.id === "ffwiki-synthesis");
 const disc4BlackCatRobeGamersWikiSource = sources.find((source) => source.id === "gamerswiki-synthesis");
+const disc4BlackCatRobeCavesMapSource = sources.find((source) => source.id === "cavesofnarshe-ff9-disc-4-map");
 if (
   disc4BlackCatRobeSpecs.length !== 5 ||
   !disc4BlackCatRobeIcksmehlShopSource?.notes.includes("Seidenkleid (2,000 Gil), Zauberumhang (3,000), Fressrobe (6,000), Heiligenrobe (8,000), and Schattenrobe (8,000)") ||
@@ -11735,12 +11743,17 @@ if (
   !disc4BlackCatRobeGamersWikiSource?.notes.includes("Cotton Robe for 1,000 Gil and Silk Robe for 2,000 Gil at Black Mage Village on Discs II–III") ||
   !disc4BlackCatRobeGamersWikiSource.notes.includes("Magician Robe (3,000 Gil) is listed at Lindblum, Treno, Alexandria, and Daguerreo on Discs III–IV, but not Black Mage Village") ||
   !disc4BlackCatRobeGamersWikiSource.notes.includes("Glutton's Robe (6,000), White Robe (8,000), and Black Robe (8,000) are listed at Daguerreo on Discs III–IV only") ||
+  !disc4BlackCatRobeCavesMapSource?.notes.includes("Black Mage Village synthesis table omits all five robes") ||
+  !disc4BlackCatRobeCavesMapSource.notes.includes("same page lists all five in Daguerreo's Disc IV synthesis table") ||
+  !disc4BlackCatRobeCavesMapSource.notes.includes("not live-menu or release/build verification") ||
   !disc4BlackCatRobeStep?.text.includes("Silk Robe (2,000 Gil), Magician Robe (3,000), Glutton's Robe (6,000), White Robe (8,000), or Black Robe (8,000)") ||
   !disc4BlackCatRobeStep?.detail?.includes("both omit these five robes") ||
   !disc4BlackCatRobeStep?.detail.includes("Final Fantasy Wiki's secondary synthesis table lists Black Robe, Glutton's Robe, and White Robe at Daguerreo") ||
   !disc4BlackCatRobeStep?.detail.includes("Its location rows do not report the five as Disc IV Black Cat stock") ||
   !disc4BlackCatRobeStep?.detail.includes("Gamers Wiki's synthesis table also lists Silk Robe at Black Mage Village on Discs II–III only") ||
   !disc4BlackCatRobeStep?.detail.includes("Those table omissions are scoped counterevidence, not live-menu checks") ||
+  !disc4BlackCatRobeStep?.detail.includes("Caves of Narshe's Disc IV map lists all five robes at Daguerreo") ||
+  !disc4BlackCatRobeStep?.detail.includes("not a live-menu check") ||
   !disc4BlackCatRobeStep?.detail.includes("Keep each Black Cat path window-unverified") ||
   !disc4BlackCatRobeStep?.objectiveIds.includes("disc-4.return-to-gaia.updated-shops") ||
   !disc4BlackCatRobeObjective ||
@@ -11764,6 +11777,7 @@ for (const spec of disc4BlackCatRobeSpecs) {
     !path.conditions.includes("does not prove that the live menu lacks it") ||
     !path.conditions.includes(spec.ffwikiEvidence) ||
     !path.conditions.includes(spec.gamersWikiEvidence) ||
+    !path.conditions.includes("Caves of Narshe's Disc IV map lists this robe in Daguerreo's Disc IV synthesis stock at its matching price and omits it from its Black Mage Village synthesis list; this is table comparison, not live-menu verification.") ||
     !path.conditions?.includes("cross-source inferences") ||
     !requiredSources.every((sourceId) => path.sourceIds.includes(sourceId)) ||
     !item || !requiredSources.filter((sourceId) => sourceId !== "gamefaqs-shops-71891" && sourceId !== "ffmaster-synthesis").every((sourceId) => item.sourceIds.includes(sourceId)) ||
@@ -11772,6 +11786,7 @@ for (const spec of disc4BlackCatRobeSpecs) {
     !requiredSources.every((sourceId) => recipe.sourceIds.includes(sourceId)) ||
     !recipe.notes.includes(spec.ffwikiEvidence) ||
     !recipe.notes.includes(spec.gamersWikiEvidence) ||
+    !recipe.notes.includes("Caves of Narshe's Disc IV map lists this robe in Daguerreo's Disc IV synthesis stock at its matching price and omits it from its Black Mage Village synthesis list; this is table comparison, not live-menu verification.") ||
     !recipe.notes.includes("candidate remains window-unverified") ||
     !disc4BlackCatRobeObjective?.sourceIds.includes("icksmehl-shops-disc-4") ||
     !disc4BlackCatRobeObjective.sourceIds.includes("icksmehl-equipment-robes") ||
@@ -11784,9 +11799,21 @@ for (const spec of disc4BlackCatRobeSpecs) {
     !disc4BlackCatRobeSection.sourceIds.includes("gamefaqs-shops-71891") ||
     !disc4BlackCatRobeSection.sourceIds.includes("ffmaster-synthesis") ||
     !disc4BlackCatRobeSection.sourceIds.includes("ffwiki-synthesis") ||
-    !disc4BlackCatRobeSection.sourceIds.includes("gamerswiki-synthesis")
+    !disc4BlackCatRobeSection.sourceIds.includes("gamerswiki-synthesis") ||
+    !disc4BlackCatRobeSection.sourceIds.includes("cavesofnarshe-ff9-disc-4-map")
   ) {
     errors.push(`${spec.itemId} must have its exact recipe and cost, source-linked Disc IV Black Cat route, and shared unverified-stock checkpoint.`);
+  }
+}
+for (const spec of disc4BlackCatRobeDaguerreoRecoverySpecs) {
+  const path = itemAcquisitionPaths.find((entry) => entry.id === spec.pathId);
+  const expectedEvidence = `Caves of Narshe's Disc IV map lists ${spec.name} at Daguerreo for ${spec.price.toLocaleString("en-US")} Gil, providing a Disc IV recovery route.`;
+  if (
+    !path || path.itemId !== spec.itemId || path.method !== "synthesis" ||
+    path.cost?.amount !== spec.price || !path.sourceIds.includes("cavesofnarshe-ff9-disc-4-map") ||
+    !path.conditions.includes(expectedEvidence)
+  ) {
+    errors.push(`${spec.itemId} must retain its source-linked Disc IV Daguerreo recovery route and listed price.`);
   }
 }
 const cour89BlackMageVillageShops = sources.find((source) => source.id === "cour89-black-mage-village-shops");
