@@ -1296,6 +1296,14 @@ export const sources = [
     notes: "Directly accessible Japanese map for Lindblum Castle's lower level. It labels a general-shop table as Disc II and lists Remedy for 300 Gil. The page uses an area-level shop heading rather than explicitly naming the Dragon's Gate Merchant; mapping the lower-level table to that route is an inference from the location and the matching Disc II stock crosswalk. This is published-table evidence, not live-menu or modern-release verification, and it does not resolve the omissions in GameFAQs Shops and Xiamut.",
   },
   {
+    id: "opatil-south-gate-summit-station",
+    title: "South Gate: Arbs Summit Station Map and Disc II Shop Table",
+    publisher: "Opa-Til",
+    url: "https://ff9.opatil.com/map/m25.html",
+    accessed: "2026-11-20",
+    notes: "Directly readable Japanese map identifies the area as South Gate: Arbs Summit Station and describes the Disc II opening visit, ending when the Iron Horse departs toward Alexandria Station. Its Disc II shop table explicitly lists Iron Helm for 450 Gil and エスカッション (mapped to Silver Gloves through the linked item-name references) for 720 Gil. This independently confirms the named station and prices in the source model, strengthening the hypothesis that Caves of Narshe's generic Disc III South Gate equipment row may reuse this table. It does not establish that row's origin or rule out a separate accessible Disc III counter, and it does not verify live stock or release/build behavior.",
+  },
+  {
     id: "opatil-daguerreo-shops",
     title: "Daguerreo Map and Shop Tables — FFIX Complete Walkthrough",
     publisher: "Opa-Til",

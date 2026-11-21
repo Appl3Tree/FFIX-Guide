@@ -814,6 +814,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://ff9.opatil.com/map/m17.html"
   },
   {
+    "id": "opatil-south-gate-summit-station",
+    "title": "South Gate: Arbs Summit Station Map and Disc II Shop Table",
+    "url": "https://ff9.opatil.com/map/m25.html"
+  },
+  {
     "id": "opatil-daguerreo-shops",
     "title": "Daguerreo Map and Shop Tables — FFIX Complete Walkthrough",
     "url": "https://ff9.opatil.com/map/m68.html"

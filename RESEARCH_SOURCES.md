@@ -3,6 +3,11 @@
 - [FFUniverse's directly readable Disc II guide](https://guide.ffuniverse.nu/images/ff9/ffuniverse-nu-ff9-guiden.pdf) identifies the train stop as Summit Station, directs the party into its waiting room to shop at the stand, and labels the following 20-product, priced inventory “SHOP - SOUTH GATE - REST STOP.” The product names and prices match the generic South Gate equipment row in [Caves of Narshe's Disc III map](https://www.cavesofnarshe.com/ff9/map.php?disc=3), including Silver Gloves (720 Gil) and Iron Helm (450 Gil).
 - This direct location-and-heading link strengthens the hypothesis that Caves of Narshe's Disc III row reuses or misattributes the Disc II Summit Station inventory. It does not establish the Caves row's origin, rule out a separate accessible Disc III counter, or verify live stock. Linked FFUniverse to both candidate paths and item records; retain `window-unverified` and Summit Station as the safe checkpoint. FFIX remains uninstalled; no CrossOver or game access was used.
 
+## Opa-Til South Gate Summit Station stock cross-check (2026-11-20)
+
+- Opa-Til's directly readable [South Gate: Arbs Summit Station map](https://ff9.opatil.com/map/m25.html) labels a Disc II general-shop table and lists Iron Helm for 450 Gil and エスカッション for 720 Gil. The page describes the station visit at the start of Disc II and the Iron Horse departure toward Alexandria Station.
+- This independently supports the station identity and the two prices behind the Summit checkpoint. Together with FFUniverse's matching “South Gate - Rest Stop” heading, it strengthens the hypothesis that Caves of Narshe's generic Disc III South Gate row may be using the Summit Station inventory. The source does not establish the Caves row's origin or rule out another accessible Disc III counter. Linked Opa-Til to both item records and disputed candidate paths; keep those paths `window-unverified` and Summit as the safe checkpoint. FFIX remains uninstalled; no CrossOver or game access was used.
+
 # Research sources and method
 
 ## _ATadeo_ Alexandria Disc III Linen Cuirass table cross-check (2026-11-20)
