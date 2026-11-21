@@ -1015,13 +1015,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "fossil-roo-near-reaches",
         title: "Near Reaches — Stiltzkin, Mogki, and the first treasure loop",
         summary: "Handle the one-time merchant and Mognet checks first, then route through both switch-controlled tracks for the Fairy Earrings and Ether chest; the bundle's second Ether is a separate purchase.",
-        sourceIds: ["gamefaqs-journey-to-outer-continent-71891", "jegged-fossil-roo", "gamerguides-fossil-roo", "rpgclassics-fossil-roo", "elitegrindlab-fossil-roo", "playstationtrophies-fossil-roo", "bradygames-ffix-official-guide"],
+        sourceIds: ["gamefaqs-journey-to-outer-continent-71891", "jegged-fossil-roo", "gamerguides-fossil-roo", "rpgclassics-fossil-roo", "elitegrindlab-fossil-roo", "playstationtrophies-fossil-roo", "bradygames-ffix-official-guide", "rpgclassics-shops", "gamefaqs-shops-71891", "gamefaqs-moogle-faq-23306"],
         steps: [
           {
             id: "fossil-roo-stiltzkin-mogki",
             kind: "cutoff",
-            text: "Speak with Stiltzkin beside Mogki and buy his 555 Gil bundle: Phoenix Pinion, Remedy, and Ether. Then choose Mognet with Mogki to read Kuppo's letter, check the basic Mogshop, and save before starting the maze. BradyGames lists a separate Remedy sale for 300 Gil in its Disc II Fossil Roo Mogshop table.",
-            detail: "This is Stiltzkin's third of eight required purchases for the final Ribbon and the Driving the Hard Bargain achievement/trophy on supported platforms. Keep enough Gil and inventory space for the pack; the purchase cannot be repeated after leaving the story window. BradyGames places the 300-Gil Remedy entry in a paired Mogshop table after saying Mogki sells medicines; that seller mapping uses section context and does not establish later access or current-release stock.",
+            text: "Speak with Stiltzkin beside Mogki and buy his 555 Gil bundle: Phoenix Pinion, Remedy, and Ether. Then choose Mognet with Mogki to read Kuppo's letter, check the Mogshop, and save before starting the maze. Before leaving, check the nearby Treasure Hunter's Shop separately: BradyGames and RPGClassics list Remedy for 300 Gil there, while GameFAQs' named tables omit it from both Fossil Roo shops. Treat this as disputed stock, not a Mogki sale.",
+            detail: "This is Stiltzkin's third of eight required purchases for the final Ribbon and the Driving the Hard Bargain achievement/trophy on supported platforms. Keep enough Gil and inventory space for the pack; the purchase cannot be repeated after leaving the story window. BradyGames' Disc II page separates Mogki and Kuppo's eight-item Mogshops from Treasure Hunter's Inventory, and its 300-Gil Remedy row appears in the Treasure Hunter list. RPGClassics' PlayStation shop table agrees on the seller and price. GameFAQs Shops lists both Fossil Roo sellers separately but omits Remedy from each; its Moogle FAQ lists the eight Mogki/Kuppo items without Remedy. Keep the Treasure Hunter route window-unverified and separate from Stiltzkin's one-time bundle and Mogki's inventory.",
             objectiveIds: ["disc-2.fossil-roo.stiltzkin-3", "disc-2.journey-to-outer-continent.mognet-letters", "disc-2.journey-to-outer-continent.treasure-sweep"],
           },
           {

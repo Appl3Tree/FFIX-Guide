@@ -135,10 +135,11 @@
 - [Icksmehl's Disc IV shop table](https://www.icksmehl.de/spiele/final-fantasy-9/shops/cd-4/) lists the six recipes for 1,000, 2,000, 3,000, 6,000, 8,000, and 8,000 Gil. Treat the BradyGames omissions as scoped table counterevidence only. They do not establish absence from a live menu or a particular release/build.
 - The source is linked to the six candidate paths, the updated-shops objective, and the two robe-check steps. FFIX remains uninstalled; no CrossOver or gameplay access was used.
 
-## BradyGames Disc II Fossil Roo Remedy purchase (2026-11-21)
+## Fossil Roo Remedy seller-attribution correction (2026-11-21)
 
-- In the [BradyGames official guide scan](https://fliphtml5.com/qafok/tsip/Final_Fantasy_IX_Bradygames_Strategy_Guide_text/), the Disc Two Fossil Roo text says Mogki sells medicines; the paired Mogshop table lists Remedy for 300 Gil. The route records the seller connection as section-context evidence, separate from Stiltzkin's one-time 555-Gil bundle.
-- Linked the route to the Remedy item, the Fossil Roo stock objective, and the Mogki step. This Disc II Mogshop row does not identify the Dragon's Gate Merchant, resolve that shop's Remedy stock conflict, or verify later access/current-release stock; keep the new route `window-unverified`.
+- The [BradyGames official guide scan](https://fliphtml5.com/qafok/tsip/Final_Fantasy_IX_Bradygames_Strategy_Guide_text/) separates Mogki and Kuppo's Mogshops from the Treasure Hunter's Inventory. Its 300-Gil Remedy row is under Treasure Hunter, not the Mogshops. [RPGClassics' PlayStation shop tables](https://shrines.rpgclassics.com/psx/ffix/shops.shtml) make the same distinction and list Remedy under Treasure Hunter's Shop.
+- [GameFAQs Shops](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops) separates both Mogshops from Treasure Hunter's Shop but omits Remedy from all three tables. Its [Moogle FAQ](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/23306) also lists the eight Mogki/Kuppo products without Remedy. Preserve this as a disputed Treasure Hunter stock candidate, not Mogki's sale; the purchase is separate from Stiltzkin's 555-Gil bundle.
+- Corrected the item path, Fossil Roo checkpoint, source notes, and audit invariant. The candidate remains `window-unverified`; published tables do not verify a live menu or newer-release behavior. FFIX remains uninstalled; no CrossOver or gameplay access was used.
 
 # Research sources and method
 
