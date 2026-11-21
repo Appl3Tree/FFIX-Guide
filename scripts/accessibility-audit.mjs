@@ -217,6 +217,51 @@ try {
         }
         console.log(JSON.stringify({ route, width, kieraTeacher }));
 
+        const summonIndex = page.locator(".summon-reference-index");
+        await summonIndex.locator(":scope > summary").click();
+        const summonSearch = page.getByRole("searchbox", { name: "Search summons by Eidolon, character, learning item, effect, route, or source" });
+        await summonSearch.waitFor({ state: "visible" });
+        await summonSearch.fill("Carbuncle");
+        const carbuncle = page.locator(".summon-entry").filter({
+          has: page.locator(".summon-name strong").getByText("Carbuncle", { exact: true }),
+        });
+        let summonReference = { matches: await carbuncle.count(), opened: false, learnedToggleWorks: false, routeCount: 0, sourceLinks: 0, document: 0, viewport: 0 };
+        if (await carbuncle.count() === 1) {
+          await carbuncle.locator(":scope > details > summary").click();
+          const learned = page.getByRole("button", { name: "Mark Carbuncle as learned for Eiko" });
+          await learned.click();
+          const learnedPressed = await page.getByRole("button", { name: "Mark Carbuncle as not learned for Eiko" }).getAttribute("aria-pressed");
+          const learnedCount = await summonIndex.locator(".summon-reference-heading p").textContent() ?? "";
+          await page.getByRole("button", { name: "Mark Carbuncle as not learned for Eiko" }).click();
+          const restoredPressed = await page.getByRole("button", { name: "Mark Carbuncle as learned for Eiko" }).getAttribute("aria-pressed");
+          const rubyRoutes = carbuncle.locator(".summon-acquisition-details").first();
+          await rubyRoutes.locator("summary").click();
+          const routeCount = await rubyRoutes.locator(".summon-route-list > li").count();
+          const sourceLinks = await rubyRoutes.locator(".summon-route-list .summon-sources a").count();
+          await summonSearch.fill("");
+          const summonLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
+          summonReference = {
+            matches: await carbuncle.count(),
+            opened: await carbuncle.locator(":scope > details").evaluate((element) => element.open),
+            learnedToggleWorks: learnedPressed === "true" && /1 of 12/.test(learnedCount) && restoredPressed === "false",
+            routeCount,
+            sourceLinks,
+            ...summonLayout,
+          };
+          const summonChecks = {
+            entryExpanded: Boolean(summonReference.opened),
+            learnedToggleWorks: summonReference.learnedToggleWorks,
+            bothRoutesVisible: routeCount === 2,
+            sourcesVisible: sourceLinks > 0,
+            noHorizontalOverflow: summonLayout.document <= summonLayout.viewport,
+          };
+          summonReference.checks = summonChecks;
+          if (Object.values(summonChecks).some((passed) => !passed)) failureCount += 1;
+        } else {
+          failureCount += 1;
+        }
+        console.log(JSON.stringify({ route, width, summonReference }));
+
         if (itemAbilityModuleRequests !== 0) failureCount += 1;
         await page.locator(".item-reference-index.reference-lazy-section > summary").click();
         const itemSearch = page.getByRole("textbox", { name: "Search items, routes, sellers, locations, source advice, or sources" });
