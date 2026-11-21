@@ -746,6 +746,56 @@ h1, h2, p { margin-top: 0; }
 .chocograph-map-sources a { min-height: 22px; display: inline-flex; align-items: center; gap: 3px; padding-block: 3px; color: #526d5e; font-size: 9px; line-height: 1.4; text-decoration: none; }
 .chocograph-map-sources a:hover, .chocograph-map-sources a:focus-visible { text-decoration: underline; }
 .chocograph-reference-note { max-width: 900px; margin: 10px 0 0; color: #626a62; font-size: 9px; line-height: 1.6; }
+.summon-reference-index { margin: 4px 0 34px; padding-top: 18px; border-top: 1px solid var(--hairline); }
+.summon-reference-index-heading h2, .summon-reference-heading h2 { margin: 6px 0 5px; color: #36433e; font: 500 23px var(--serif); }
+.summon-reference-index-heading p, .summon-reference-heading p { max-width: 760px; margin: 0; color: #676f69; font-size: 10px; line-height: 1.65; }
+.summon-reference { padding: 0 3px 12px; }
+.summon-reference-heading { margin: 3px 0 11px; }
+.summon-search { width: 100%; max-width: 480px; min-height: 40px; display: flex; align-items: center; gap: 8px; margin: 4px 0 8px; padding: 0 10px; color: #75847a; border: 1px solid #dedfd6; background: #fbfaf6; }
+.summon-search:focus-within { border-color: #97aa9d; outline: 2px solid #e2e9df; }
+.summon-search input { width: 100%; min-width: 0; height: 38px; color: #394740; border: 0; outline: 0; background: transparent; font: inherit; font-size: 10px; }
+.summon-search input::placeholder { color: #a3a79f; }
+.summon-result-count { margin: 0 0 7px; color: #647269; font-size: 9px; font-variant-numeric: tabular-nums; }
+.summon-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 22px; margin: 0; padding: 0; border-top: 1px solid var(--hairline); list-style: none; }
+.summon-entry { min-width: 0; border-bottom: 1px solid var(--hairline); }
+.summon-entry > details > summary { min-height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 4px; list-style: none; cursor: pointer; }
+.summon-entry > details > summary::-webkit-details-marker { display: none; }
+.summon-entry > details > summary::marker { content: ""; }
+.summon-entry > details > summary:focus-visible, .summon-acquisition-details > summary:focus-visible { outline: 2px solid #a17f3d; outline-offset: 2px; }
+.summon-entry > details[open] > summary .enemy-record-chevron { transform: rotate(180deg); }
+.summon-entry > details > summary .enemy-record-chevron { flex: 0 0 auto; color: #64766c; transition: transform 140ms ease; }
+.summon-name { min-width: 0; display: grid; gap: 4px; }
+.summon-name strong { color: #394741; font: 500 16px var(--serif); }
+.summon-name small { color: #626a62; font-size: 9px; line-height: 1.45; overflow-wrap: anywhere; }
+.summon-entry-body { padding: 0 4px 10px; border-top: 1px solid #edebe4; }
+.summon-character-record { min-width: 0; padding: 10px 0; border-bottom: 1px solid #edebe4; }
+.summon-character-record:last-child { border-bottom: 0; }
+.summon-character-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px 10px; }
+.summon-character-heading h3 { margin: 0; color: #506157; font-size: 11px; font-weight: 650; }
+.summon-character-heading p { margin: 3px 0 0; color: #626a62; font-size: 9px; }
+.summon-character-heading .ability-learning-toggle { min-height: 28px; }
+.summon-facts { display: grid; grid-template-columns: minmax(110px, 0.4fr) minmax(0, 1.6fr); gap: 0 15px; margin: 8px 0 4px; }
+.summon-facts > div { min-width: 0; padding: 7px 0; border-top: 1px solid #f0eee8; }
+.summon-facts dt { margin-bottom: 3px; color: #52645a; font-size: 9px; font-weight: 650; }
+.summon-facts dd { margin: 0; color: #626a62; font-size: 10px; line-height: 1.55; overflow-wrap: anywhere; }
+.summon-research-note, .summon-item-note, .summon-route-list li > p { margin: 5px 0 0; color: #626a62; font-size: 9px; line-height: 1.55; overflow-wrap: anywhere; }
+.summon-research-note { padding: 7px 9px; border-left: 2px solid #bd9e61; background: #f7f4eb; }
+.summon-sources { display: flex; flex-wrap: wrap; gap: 3px 9px; margin-top: 4px; }
+.summon-sources a { min-height: 24px; display: inline-flex; align-items: center; gap: 3px; padding-block: 4px; color: #526d5e; font-size: 9px; line-height: 1.4; text-decoration: none; }
+.summon-sources a:hover, .summon-sources a:focus-visible { color: #3f6459; text-decoration: underline; }
+.summon-acquisition-details { margin-top: 8px; border-top: 1px solid #edebe4; }
+.summon-acquisition-details > summary { min-height: 34px; display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #52645a; font-size: 9px; font-weight: 650; list-style: none; cursor: pointer; }
+.summon-acquisition-details > summary::-webkit-details-marker { display: none; }
+.summon-acquisition-details > summary::marker { content: ""; }
+.summon-acquisition-details > summary svg { flex: 0 0 auto; transition: transform 140ms ease; }
+.summon-acquisition-details[open] > summary svg { transform: rotate(180deg); }
+.summon-route-list { display: grid; gap: 0; margin: 6px 0 0; padding: 0; list-style: none; }
+.summon-route-list > li { min-width: 0; padding: 8px 0; border-top: 1px solid #f0eee8; }
+.summon-route-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 3px 8px; }
+.summon-route-heading strong { color: #506157; font-size: 10px; font-weight: 650; }
+.summon-route-heading .inline-link { color: #526d5e; font-size: 9px; }
+.summon-route-list li > p.summon-route-meta { color: #58695f; }
+.summon-reference-note { max-width: 900px; margin: 10px 0 0; color: #626a62; font-size: 9px; line-height: 1.6; }
 .reference-lazy-section > .reference-lazy-summary { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 3px 12px; list-style: none; cursor: pointer; }
 .reference-lazy-section > .reference-lazy-summary::-webkit-details-marker { display: none; }
 .reference-lazy-section > .reference-lazy-summary::marker { content: ""; }
@@ -1077,6 +1127,11 @@ h1, h2, p { margin-top: 0; }
   .chocograph-route-facts, .chocograph-reward-groups { grid-template-columns: minmax(0, 1fr); }
   .chocograph-map-sources { gap: 4px 12px; }
   .chocograph-map-sources a { min-height: 32px; }
+  .summon-reference-index-heading h2, .summon-reference-heading h2 { font-size: 21px; }
+  .summon-list { grid-template-columns: minmax(0, 1fr); }
+  .summon-facts { grid-template-columns: minmax(0, 1fr); }
+  .summon-sources { gap: 4px 12px; }
+  .summon-sources a { min-height: 32px; }
   .game-route-section { padding: 14px 12px; }
   .game-route-heading { align-items: flex-start; flex-direction: column; gap: 5px; }
   .game-route-edge-topline { align-items: flex-start; flex-direction: column; gap: 6px; }

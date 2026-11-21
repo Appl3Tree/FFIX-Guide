@@ -12,6 +12,7 @@ import type { AppView } from "../domain/navigation";
 
 const LazyItemAbilityReference = lazy(() => import("./ItemAbilityReference"));
 const LazyChocographReference = lazy(() => import("./ChocographReference").then((module) => ({ default: module.ChocographReference })));
+const LazySummonReference = lazy(() => import("./SummonReference").then((module) => ({ default: module.SummonReference })));
 
 function enemyChapterScope(areaId: string) {
   const area = guideAreas.find((chapter) => chapter.id === areaId);
@@ -47,6 +48,7 @@ const partialReferenceSections = new Set([
   "Items and equipment",
   "Abilities and equipment sources",
   "Blue Magic",
+  "Summons",
   "Synthesis",
   "Treasures and field pickups",
   "ATEs",
@@ -70,6 +72,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
   const [enemyKindFilter, setEnemyKindFilter] = useState<"all" | EnemyRecord["kind"]>("all");
   const [itemReferenceLoaded, setItemReferenceLoaded] = useState(false);
   const [chocographReferenceLoaded, setChocographReferenceLoaded] = useState(false);
+  const [summonReferenceLoaded, setSummonReferenceLoaded] = useState(false);
   const [abilityReferenceLoaded, setAbilityReferenceLoaded] = useState(false);
   const encounterKindCounts = enemyEncounters.reduce((counts, encounter) => ({ ...counts, [encounter.kind]: counts[encounter.kind] + 1 }), { fixed: 0, boss: 0, "random-pool": 0 });
   const filteredEnemies = enemyRecords.filter((enemy) => {
@@ -322,6 +325,21 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
         </summary>
         {chocographReferenceLoaded && <Suspense fallback={<p className="reference-loading" role="status">Loading Chocograph routes…</p>}>
           <LazyChocographReference profile={profile} onToggleObjective={onToggleObjective} onOpenChapter={onOpenChapter} isObjectiveComplete={isObjectiveComplete} />
+        </Suspense>}
+      </details>
+      <details className="summon-reference-index reference-lazy-section" onToggle={(event) => {
+        if (event.currentTarget.open) setSummonReferenceLoaded(true);
+      }}>
+        <summary className="reference-lazy-summary">
+          <div className="summon-reference-index-heading">
+            <div className="eyebrow">DAGGER · EIKO · EIDOLON MASTERY</div>
+            <h2 id="summon-reference-index-heading">Summons</h2>
+            <p>Open to search the 12 indexed Eidolons, their learning items, AP and MP requirements, effects, acquisition routes, and citations.</p>
+          </div>
+          <ChevronDown size={16} aria-hidden="true" />
+        </summary>
+        {summonReferenceLoaded && <Suspense fallback={<p className="reference-loading" role="status">Loading summon index…</p>}>
+          <LazySummonReference profile={profile} onToggleObjective={onToggleObjective} onOpenChapter={onOpenChapter} />
         </Suspense>}
       </details>
       <details className="equipment-ability-index reference-lazy-section" onToggle={(event) => {
