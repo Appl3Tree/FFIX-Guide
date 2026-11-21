@@ -1,5 +1,10 @@
 # Research sources and method
 
+## Conde Petie colored-stone item-path crosswalk (2026-11-20)
+
+- [GameFAQs' Disc II walkthrough](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/codie-petie-mountain-path) explicitly lists all four stones as Key Items and locates Blue by the Remedy chest, Red beside the Tent chest, Yellow after Hilgigars, and Green at the lower fork by the Ether chest. [Jegged's route](https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-2/21-Conde-Petie-Mountain-Path.html) independently gives the same locations. [EliteGrindLab](https://elitegrindlab.com/ff9/walkthrough/conde-petie-mountain-path/) summarizes the four-statue route and Moonstone reward; [Gamer Guides](https://www.gamerguides.com/final-fantasy-ix/guide/walkthrough/disc-2/conde-petie-mountain-path/) supplies a further pickup cross-check.
+- Added one source-linked fixed-pickup path and progress objective per colored stone and connected each to its first-pass and post-Madain Sari return steps. The separate Moonstone objective still tracks placing all four at the Suzuna-side monument; the four pickups are not treated as separate missable rewards. Current-build interaction and release parity remain unverified.
+
 ## Silver Gloves and Iron Helm South Gate listing cross-check (2026-11-20)
 
 - Final Fantasy Wiki's search-indexed [Silver Gloves item page](https://finalfantasy.fandom.com/wiki/Silver_Gloves_%28Final_Fantasy_IX%29) lists purchases at Lindblum (Disc I) and Summit Station, plus a separate Lindblum synthesis-shop pickup on Discs I, III, and IV. Its [Iron Helm item page](https://finalfantasy.fandom.com/wiki/Iron_Helm_%28Final_Fantasy_IX%29) lists the Plant Brain steal, Dali Underground pickup, and purchases at Lindblum (Disc I) and Summit Station. Neither item page lists a Disc III South Gate purchase. Direct retrieval of both item pages returned a cache miss.

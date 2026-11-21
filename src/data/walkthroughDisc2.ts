@@ -1496,14 +1496,14 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "mountain-path-remedy-blue-stone",
             kind: "pickup",
             text: "Return to the cliff where Eiko was hanging, climb the nearby vine, and open the Remedy chest. Follow the root to the side statue and take the Blue Stone; then return to the first screen.",
-            objectiveIds: ["disc-2.conde-petie-mountain-path.treasure-sweep"],
+            objectiveIds: ["disc-2.conde-petie-mountain-path.treasure-sweep", "disc-2.conde-petie-mountain-path.blue-stone"],
           },
           {
             id: "mountain-path-tent-red-stone",
             kind: "pickup",
             text: "Take the lower exit to the next screen. Climb the root stairs and follow the raised path to the Tent chest, then take the Red Stone from the nearby statue. Return to the lower route and continue onward.",
             detail: "This Tent is in a chest. It is separate from the Tent included in Stiltzkin's later 666-Gil bundle.",
-            objectiveIds: ["disc-2.conde-petie-mountain-path.treasure-sweep"],
+            objectiveIds: ["disc-2.conde-petie-mountain-path.treasure-sweep", "disc-2.conde-petie-mountain-path.red-stone"],
           },
           {
             id: "mountain-path-oglop-capture",
@@ -1578,12 +1578,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "mountain-path-yellow-stone",
             kind: "pickup",
             text: "After Hilgigars, take the Yellow Stone from the statue beside the battle site, then follow the root path east to the fork.",
+            objectiveIds: ["disc-2.conde-petie-mountain-path.yellow-stone"],
           },
           {
             id: "mountain-path-ether-green-stone",
             kind: "pickup",
             text: "At the fork, take the lower/right branch to the Ether chest and the Green Stone statue. Return to the post-boss fork when both are collected.",
-            objectiveIds: ["disc-2.conde-petie-mountain-path.treasure-sweep"],
+            objectiveIds: ["disc-2.conde-petie-mountain-path.treasure-sweep", "disc-2.conde-petie-mountain-path.green-stone"],
           },
           {
             id: "mountain-path-claim-moonstone",
@@ -1779,9 +1780,15 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "journey-iifa-retrace-path",
             kind: "required",
-            text: "Leave Madain Sari for Lucid Plains and re-enter Conde Petie Mountain Path. If you have not claimed the four-stone Moonstone, retrace the roots to the monument near Suzuna and use the colored stones. Return to the Madain Sari-facing exit, then re-enter and take the north/Iifa Tree exit to the world map.",
-            detail: "GameFAQs' Disc II return route explicitly tells players to collect the Moonstone here if it was missed earlier, then pass back through the Madain Sari-facing exit and continue through the Iifa Tree exit. Its combined enemy list spans two areas: Gnoll, Ochu, and Troll are listed for Mountain Path; Blazer Beetle, Goblin Mage, and Troll are listed for Pualei Plains. Exact formations and encounter rates are not established.",
-            objectiveIds: ["disc-2.conde-petie-mountain-path.moonstone"],
+            text: "Leave Madain Sari for Lucid Plains and re-enter Conde Petie Mountain Path. If you missed the four-stone Moonstone, check the statues for any stones you did not take: Blue by the Remedy chest, Red by the Tent chest, Yellow after Hilgigars, and Green at the lower fork by the Ether chest. Then retrace the roots to Suzuna's monument and use all four stones. Return to the Madain Sari-facing exit, then re-enter and take the north/Iifa Tree exit to the world map.",
+            detail: "GameFAQs' Disc II return route explicitly tells players to collect the Moonstone here if it was missed earlier, then pass back through the Madain Sari-facing exit and continue through the Iifa Tree exit. Jegged, Gamer Guides, and EliteGrindLab identify the four statue locations. The combined enemy list spans two areas: Gnoll, Ochu, and Troll are listed for Mountain Path; Blazer Beetle, Goblin Mage, and Troll are listed for Pualei Plains. Exact formations and encounter rates are not established.",
+            objectiveIds: [
+              "disc-2.conde-petie-mountain-path.blue-stone",
+              "disc-2.conde-petie-mountain-path.red-stone",
+              "disc-2.conde-petie-mountain-path.yellow-stone",
+              "disc-2.conde-petie-mountain-path.green-stone",
+              "disc-2.conde-petie-mountain-path.moonstone",
+            ],
           },
           {
             id: "journey-iifa-nymph",
