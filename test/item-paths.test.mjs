@@ -7133,8 +7133,8 @@ test("later Lindblum synthesis paths crosswalk all 25 GameFAQs Shops and RPGClas
   }
 
   assert.match(shopPaths.find((path) => path.itemId === "game-item.rune-tooth")?.conditions ?? "", /GameFAQs Shops lists 1,000 Gil.*RPGClassics lists 2,000/);
-  assert.match(shopPaths.find((path) => path.itemId === "game-item.magician-robe")?.conditions ?? "", /GameFAQs Items recipe table gives 4,000 Gil/);
-  assert.match(shopPaths.find((path) => path.itemId === "game-item.extension")?.conditions ?? "", /GameFAQs Items recipe table gives 5,000 Gil/);
+  assert.match(shopPaths.find((path) => path.itemId === "game-item.magician-robe")?.conditions ?? "", /GameFAQs Items' 4,000-Gil field is sell value, not a synthesis fee/);
+  assert.match(shopPaths.find((path) => path.itemId === "game-item.extension")?.conditions ?? "", /GameFAQs Items' 5,000-Gil field is sell value, not a synthesis fee/);
 });
 
 test("Disc IV Gold Choker recovery cross-check preserves the Daguerreo uncertainty", () => {
@@ -7296,7 +7296,7 @@ test("initial Lindblum synthesis paths crosswalk all six GameFAQs Shops and RPGC
   assert.ok(objective?.sourceIds.includes("rpgclassics-synthesis"));
   assert.ok(shopStep?.objectiveIds?.includes(objectiveId));
   assert.match(shopStep?.detail ?? "", /six initial synthesis recipes/);
-  assert.match(shopStep?.detail ?? "", /GameFAQs Items lists Cotton Robe at 2,000 Gil/);
+  assert.match(shopStep?.detail ?? "", /GameFAQs Items' 2,000-Gil field is the robe's Sell Value, not a synthesis fee/);
 
   for (const [itemId, recipeId, cost] of expected) {
     const path = shopPaths.find((entry) => entry.itemId === itemId);
@@ -7326,7 +7326,7 @@ test("initial Lindblum synthesis paths crosswalk all six GameFAQs Shops and RPGC
     synthesisRecipes.find((recipe) => recipe.id === "synthesis-recipe.the-ogre")?.ingredients,
     [{ itemId: "game-item.mage-masher", quantity: 2 }],
   );
-  assert.match(shopPaths.find((path) => path.itemId === "game-item.cotton-robe")?.conditions ?? "", /GameFAQs Items table lists 2,000 Gil/);
+  assert.match(shopPaths.find((path) => path.itemId === "game-item.cotton-robe")?.conditions ?? "", /GameFAQs Items' 2,000-Gil field is the robe's Sell Value, not a synthesis fee/);
 });
 
 test("Kiera Desert Antlion [B] and Land Worm loot links the Disc III sand pool", () => {

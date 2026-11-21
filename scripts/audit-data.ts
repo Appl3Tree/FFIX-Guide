@@ -11861,7 +11861,7 @@ if (
   magicianRobeAlexandriaPath.recipeId !== "synthesis-recipe.magician-robe" ||
   magicianRobeAlexandriaPath.shopId !== "alexandria.synthesis-shop.disc-3" ||
   magicianRobeAlexandriaPath.availability !== "repeatable" || magicianRobeAlexandriaPath.cost?.amount !== 3000 ||
-  !magicianRobeAlexandriaPath.conditions.includes("GameFAQs Items lists a conflicting 4,000-Gil recipe field") ||
+  !magicianRobeAlexandriaPath.conditions.includes("GameFAQs Items' 4,000-Gil field and FFMASTER's 4,000 value are both sale-value fields, not competing synthesis fees") ||
   !magicianRobeAlexandriaPath.conditions.includes("sale-price column, not an explicitly stated synthesis fee") ||
   !magicianRobeAlexandriaPath.conditions.includes("not a live-menu or release/build check") ||
   !magicianRobeAlexandriaSourceIds.every((sourceId) => magicianRobeAlexandriaPath.sourceIds.includes(sourceId)) ||
@@ -11871,7 +11871,14 @@ if (
   !magicianRobeAlexandriaStep?.text.includes("Its synthesist can also make Magician Robe") ||
   !magicianRobeAlexandriaStep?.detail.includes("FFMASTER's Japanese robe item list labels Magician Robe's Alexandria synthesis seller as Alexandria (3)")
 ) {
-  errors.push("Magician Robe's source-listed Alexandria Disc III synthesis recovery must preserve its fee conflict and link to the shop checkpoint without implying a live-menu check.");
+  errors.push("Magician Robe's Alexandria Disc III recovery must classify item-table values as sell prices and link the 3,000-Gil recipe to the shop checkpoint without implying live-menu verification.");
+}
+const gamefaqsItemsSource = sources.find((source) => source.id === "gamefaqs-items-71891");
+if (
+  !gamefaqsItemsSource?.notes.includes("The separate Sell Value column records sale proceeds, not a synthesis fee") ||
+  !gamefaqsItemsSource.notes.includes("shop costs are usually double that value")
+) {
+  errors.push("The GameFAQs Items reference must keep its Sell Value and Buy/Synth columns distinct from synthesis fees.");
 }
 const cour89BlackMageVillageShops = sources.find((source) => source.id === "cour89-black-mage-village-shops");
 if (
@@ -19710,9 +19717,9 @@ const laterTrenoExtension = laterTrenoSynthesisPaths.find((path) => path.itemId 
 if (!laterTrenoRuneTooth?.conditions?.includes("GameFAQs Shops lists 1,000 Gil") ||
   !laterTrenoRuneTooth.conditions.includes("RPGClassics and Gorilla Wiki list 2,000 Gil") ||
   !laterTrenoCoralRing?.conditions?.includes("Gorilla Wiki lists the same recipe for 2,300 Gil") ||
-  !laterTrenoMagicianRobe?.conditions?.includes("GameFAQs Items lists 4,000 Gil") ||
-  !laterTrenoExtension?.conditions?.includes("GameFAQs Items lists 5,000 Gil")) {
-  errors.push("Treno synthesis paths must preserve the Rune Tooth, Coral Ring, Magician Robe, and Extension published-price conflicts.");
+  !laterTrenoMagicianRobe?.conditions?.includes("GameFAQs Items' 4,000-Gil field is sell value, not a synthesis fee") ||
+  !laterTrenoExtension?.conditions?.includes("GameFAQs Items' 5,000-Gil field is sell value, not a synthesis fee")) {
+  errors.push("Treno synthesis paths must preserve true Rune Tooth and Coral Ring fee differences and identify Magician Robe and Extension item-table fields as sell values.");
 }
 const laterLindblumSynthesisObjectiveId = "disc-3.on-the-high-seas.lindblum-synthesis";
 const laterLindblumSynthesisExpected = [
@@ -19780,9 +19787,9 @@ for (const [itemId, recipeId, cost] of laterLindblumSynthesisExpected) {
   }
 }
 if (!/GameFAQs Shops lists 1,000 Gil.*RPGClassics lists 2,000/.test(laterLindblumSynthesisPaths.find((path) => path.itemId === "game-item.rune-tooth")?.conditions ?? "") ||
-  !/GameFAQs Items recipe table gives 4,000 Gil/.test(laterLindblumSynthesisPaths.find((path) => path.itemId === "game-item.magician-robe")?.conditions ?? "") ||
-  !/GameFAQs Items recipe table gives 5,000 Gil/.test(laterLindblumSynthesisPaths.find((path) => path.itemId === "game-item.extension")?.conditions ?? "")) {
-  errors.push("Lindblum Rune Tooth, Magician Robe, and Extension paths must preserve their published price conflicts and the need to check displayed costs.");
+  !/GameFAQs Items' 4,000-Gil field is sell value, not a synthesis fee/.test(laterLindblumSynthesisPaths.find((path) => path.itemId === "game-item.magician-robe")?.conditions ?? "") ||
+  !/GameFAQs Items' 5,000-Gil field is sell value, not a synthesis fee/.test(laterLindblumSynthesisPaths.find((path) => path.itemId === "game-item.extension")?.conditions ?? "")) {
+  errors.push("Lindblum paths must preserve the Rune Tooth fee difference and classify Magician Robe and Extension item-table values as sell prices.");
 }
 const initialLindblumSynthesisObjectiveId = "disc-1.lindblum.initial-synthesis";
 const initialLindblumSynthesisExpected = [
@@ -19804,7 +19811,7 @@ if (initialLindblumSynthesisPaths.length !== initialLindblumSynthesisExpected.le
   !["gamefaqs-shops-71891", "rpgclassics-synthesis"].every((sourceId) => initialLindblumSynthesisObjective.sourceIds.includes(sourceId)) ||
   !initialLindblumSynthesisStep?.objectiveIds?.includes(initialLindblumSynthesisObjectiveId) ||
   !initialLindblumSynthesisStep.detail?.includes("six initial synthesis recipes") ||
-  !initialLindblumSynthesisStep.detail.includes("GameFAQs Items lists Cotton Robe at 2,000 Gil")) {
+  !initialLindblumSynthesisStep.detail.includes("GameFAQs Items' 2,000-Gil field is the robe's Sell Value, not a synthesis fee")) {
   errors.push("Torres' initial Lindblum synthesis inventory must crosswalk all six source-listed recipes to repeatable item paths, a shared objective, and the walkthrough's Cotton Robe price caveat.");
 }
 for (const [itemId, recipeId, cost] of initialLindblumSynthesisExpected) {
