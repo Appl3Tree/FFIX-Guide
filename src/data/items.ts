@@ -5976,10 +5976,18 @@ const summitStationAdditionalShopPaths: ItemAcquisitionPath[] = summitStationAdd
   availability: "limited-window",
   shopId: "summit-station.weapon-shop",
   shopName: "Summit Station Shop (Disc II)",
-  conditions: `GameFAQs Shops lists ${itemName} for ${price.toLocaleString("en-US")} Gil in the Summit Station table and says the counter is available only on the first visit. This route represents that seller window; later sellers and item-type recovery are tracked separately.`,
+  conditions: `GameFAQs Shops lists ${itemName} for ${price.toLocaleString("en-US")} Gil in the Summit Station table and says the counter is available only on the first visit. Game8 and DrSlice's Summit tables also list the product for this price. This route represents that seller window; later sellers and item-type recovery are tracked separately.`,
   cost: { currency: "gil", amount: price },
   walkthroughObjectiveIds: ["disc-2.journey-to-treno.station-shop-stock"],
-  sourceIds: ["gamefaqs-shops-71891"],
+  ...(slug === "linen-cuirass"
+    ? { notes: "The older GameFAQs Equipment List independently lists this 800-Gil purchase at Summit Station on Disc II; it dates Lindblum to Disc I, in conflict with the separate positive Disc II Lindblum row in GameFAQs Shops." }
+    : {}),
+  sourceIds: [
+    "gamefaqs-shops-71891",
+    "drslice-summit-station-shop",
+    "game8-south-gate-summit-shop",
+    ...(slug === "linen-cuirass" ? ["gamefaqs-equipment-33383"] : []),
+  ],
 }));
 
 const cleyraShopStockInputs: Array<[slug: string, price: number, shopName: string]> = [
@@ -18693,22 +18701,6 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     cost: { currency: "gil", amount: 720 },
     conditions: "The pre-Cleyra Lindblum stock lists Silver Gloves for 720 Gil. Summit Station is the later documented shop source for the optional four-copy target.",
     sourceIds: silverGlovesReferenceSources,
-  },
-  {
-    id: "item-path.disc-2.journey-to-treno.summit-station-linen-cuirass-shop",
-    itemId: "game-item.linen-cuirass",
-    chapterId: "disc-2.journey-to-treno",
-    method: "shop",
-    quantity: 1,
-    availability: "limited-window",
-    recommendedBeforeChapterId: "disc-2.journey-to-treno",
-    shopId: "summit-station.weapon-shop",
-    shopName: "Summit Station Shop (Disc II)",
-    cost: { currency: "gil", amount: 800 },
-    conditions: "GameFAQs Shops lists Linen Cuirass for 800 Gil in Summit Station's shop, and its first-visit-only note says the counter cannot be revisited. The older GameFAQs Equipment List also lists the purchase at Summit Station on Disc II; Game8 and DrSlice's Summit tables corroborate the priced station stock. This is a limited seller opportunity, not permanent loss of the item type.",
-    notes: "This Summit purchase is a distinct Disc II seller path. The disputed post-Cleyra Lindblum route remains window-unverified and does not change the Summit listing; Treno and other item recovery paths remain separately modeled. Current-release live stock has not been checked.",
-    walkthroughObjectiveIds: ["disc-2.journey-to-treno.station-shop-stock"],
-    sourceIds: ["gamefaqs-shops-71891", "gamefaqs-equipment-33383", "gamefaqs-journey-to-treno-71891", "drslice-summit-station-shop", "game8-south-gate-summit-shop"],
   },
   {
     id: "item-path.disc-2.journey-to-treno.summit-station-silver-gloves-shop",
