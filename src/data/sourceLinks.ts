@@ -2874,6 +2874,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://finalfantasy.fandom.com/wiki/Final_Fantasy_IX_shops"
   },
   {
+    "id": "ffwiki-hi-potion",
+    "title": "Hi-Potion (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Hi-Potion_(Final_Fantasy_IX)"
+  },
+  {
     "id": "ffwiki-pinwheel",
     "title": "Pinwheel (Final Fantasy IX)",
     "url": "https://finalfantasy.fandom.com/wiki/Pinwheel_(Final_Fantasy_IX)"

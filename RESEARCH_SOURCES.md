@@ -1,3 +1,8 @@
+## Dragon's Gate Hi-Potion item-specific timing cross-check (2026-11-20)
+
+- Final Fantasy Wiki's directly accessible [Hi-Potion item page](https://finalfantasy.fandom.com/wiki/Hi-Potion_(Final_Fantasy_IX)) lists the item as purchasable at “Black Mage Village and beyond” and gives a general 200-Gil value. This item-specific availability summary adds timing counterevidence to Quest Compendium's undated positive Dragon's Gate listing.
+- The Hi-Potion page does not name the Dragon's Gate merchant, enumerate that merchant's inventory, or identify platform/build behavior. Do not assign its general price to the candidate route or mark the route unavailable from this source alone; keep it unpriced and `window-unverified`. The seven-product Disc I Dragon's Gate table and its sourced cutoff remain distinct. FFIX remains uninstalled; no CrossOver or gameplay access was used.
+
 ## FFUniverse South Gate rest stop stock attribution (2026-11-20)
 
 - [FFUniverse's directly readable Disc II guide](https://guide.ffuniverse.nu/images/ff9/ffuniverse-nu-ff9-guiden.pdf) identifies the train stop as Summit Station, directs the party into its waiting room to shop at the stand, and labels the following 20-product, priced inventory “SHOP - SOUTH GATE - REST STOP.” The product names and prices match the generic South Gate equipment row in [Caves of Narshe's Disc III map](https://www.cavesofnarshe.com/ff9/map.php?disc=3), including Silver Gloves (720 Gil) and Iron Helm (450 Gil).
