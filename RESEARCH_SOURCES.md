@@ -1,3 +1,8 @@
+## DrSlice Disc II Dragon's Gate Hi-Potion cross-check (2026-11-21)
+
+- [DrSlice's shop index](https://drslice.com/games/ff9/shop) labels Dragon's Gate Merchant as Disk 2 at Lindblum. Its [detail table](https://drslice.com/games/ff9/shop/11) says Location: Lindblum (Disk 2) and lists 21 products—12 equipment and nine supplies, including Remedy for 300 Gil—but no Hi-Potion.
+- This is a named Disc II published-table omission, not proof of absent live stock and not evidence resolving the separate Disc I Quest Compendium lead. Keep that candidate unpriced and `window-unverified`; FFIX remains uninstalled and gameplay/release checks remain open.
+
 ## Ice Cavern Mois-letter post-boss source scope (2026-11-21)
 
 - [Cour89's Ice Cavern guide](https://cour89.com/ff9/maps/ice_cavern.php) says Mois offers the Gumo letter during Disc I until boarding the Cargo Ship from Dali, and that Disc II–III Mois at the entrance can save but cannot give letters. Its compatibility header lists PS4, Switch, Xbox One, Steam, iOS, and Android but names no tested build. The page does not explicitly describe a post-boss pickup.

@@ -4216,6 +4216,14 @@ export const sources = [
     notes: "The shop index classifies Kumool's Mogshop at Ipsen's Castle as Disk 3. It supports the Disc III placement of the shop, but does not expose an item inventory here and cannot independently confirm Coronet stock or Disc IV availability.",
   },
   {
+    id: "drslice-dragons-gate-disc2",
+    title: "Dragon's Gate Merchant (Disk 2)",
+    publisher: "DrSlice",
+    url: "https://drslice.com/games/ff9/shop/11",
+    accessed: "2026-11-21",
+    notes: "DrSlice's shop index labels Dragon's Gate Merchant as Disk 2 at Lindblum, and its detail table says Location: Lindblum (Disk 2). The table lists 21 products—12 equipment and nine supplies, including Remedy for 300 Gil—but no Hi-Potion. This is a Disc II published-table omission, not proof of absence from live stock or evidence resolving the separate Disc I lead; release/build behavior remains unchecked.",
+  },
+  {
     id: "drslice-treno-synthesis-disc2",
     title: "Treno Synth Shop (Disk 2)",
     publisher: "DrSlice",

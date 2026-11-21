@@ -15881,6 +15881,7 @@ const bradyGamesOfficialGuideSource = sources.find((source) => source.id === "br
 const ffUniverseGuideSource = sources.find((source) => source.id === "ffuniverse-ff9-guide");
 const neoseekerHiPotionItemSource = sources.find((source) => source.id === "neoseeker-item-locations-182566");
 const icksmehlDisc1ShopSource = sources.find((source) => source.id === "icksmehl-shops-disc-1");
+const drsliceDragonGateDisc2Source = sources.find((source) => source.id === "drslice-dragons-gate-disc2");
 const dragonGateDisc1StockSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-1.lindblum")
   ?.sections.find((section) => section.id === "lindblum-after-festival-shops");
 const dragonGateDisc1StockStep = dragonGateDisc1StockSection?.steps.find((step) => step.id === "lindblum-base-level-pickups");
@@ -15891,6 +15892,7 @@ if (
   !dragonGateDisc1StockObjective.sourceIds.includes("strategywiki-lindblum") ||
   !dragonGateDisc1StockObjective.sourceIds.includes("ffuniverse-ff9-guide") ||
   !dragonGateDisc1StockObjective.sourceIds.includes("neoseeker-lindblum-shops") ||
+  !dragonGateDisc1StockObjective.sourceIds.includes("drslice-dragons-gate-disc2") ||
   !dragonGateDisc1StockObjective.sourceIds.includes("gamefaqs-items-71891") ||
   !dragonGateDisc1StockObjective.sourceIds.includes("ffwiki-hi-potion") ||
   !dragonGateDisc1StockObjective.sourceIds.includes("ffdic-hi-potion") ||
@@ -15932,6 +15934,7 @@ if (
   !dragonGateHiPotionCandidate.conditions.includes("its OCR is not used for price") ||
   !dragonGateHiPotionCandidate.conditions.includes("neither establishes the Dragon's Gate purchase or its Disc I price") ||
   !dragonGateHiPotionCandidate.conditions.includes("Neoseeker's search-indexed Lindblum Dragon's Gate Merchant table omits Hi-Potion without a disc label; direct retrieval returned 403") ||
+  !dragonGateHiPotionCandidate.conditions.includes("DrSlice's Disk 2 table lists 21 products but omits Hi-Potion, adding a named Disc II table omission without proving live-stock absence or resolving the Disc I lead") ||
   !dragonGateHiPotionCandidate.conditions.includes("Its indexed Hi-Potion item entry lists Lindblum (Disc 3), Treno (Disc 3), Black Mage Village, and Alexandria as sellers but does not name Dragon's Gate") ||
   !dragonGateHiPotionCandidate.conditions.includes("StrategyWiki's indexed After the Hunt table, and FFUniverse's Disc II Dragon's Gate table also omit Hi-Potion") ||
   !dragonGateHiPotionCandidate.conditions.includes("RPGClassics' named Disc II Dragon's Gate table lists Remedy for 300 Gil but has no Hi-Potion row") ||
@@ -15945,6 +15948,7 @@ if (
   !dragonGateHiPotionCandidate.sourceIds.includes("rpgclassics-shops") ||
   !dragonGateHiPotionCandidate.sourceIds.includes("neoseeker-lindblum-shops") ||
   !dragonGateHiPotionCandidate.sourceIds.includes("neoseeker-item-locations-182566") ||
+  !dragonGateHiPotionCandidate.sourceIds.includes("drslice-dragons-gate-disc2") ||
   !dragonGateHiPotionCandidate.sourceIds.includes("game8-hi-potion") ||
   !dragonGateHiPotionCandidate.sourceIds.includes("jinsoku-consumables") ||
   !dragonGateHiPotionCandidate.sourceIds.includes("bradygames-ffix-official-guide") ||
@@ -15956,6 +15960,7 @@ if (
   !gameItems.find((item) => item.id === "game-item.hi-potion")?.sourceIds.includes("ffwiki-hi-potion") ||
   !gameItems.find((item) => item.id === "game-item.hi-potion")?.sourceIds.includes("ffdic-hi-potion") ||
   !gameItems.find((item) => item.id === "game-item.hi-potion")?.sourceIds.includes("neoseeker-item-locations-182566") ||
+  !gameItems.find((item) => item.id === "game-item.hi-potion")?.sourceIds.includes("drslice-dragons-gate-disc2") ||
   !gameItems.find((item) => item.id === "game-item.hi-potion")?.sourceIds.includes("bradygames-ffix-official-guide") ||
   !game8HiPotionSource?.notes.includes("200-Gil price") ||
   !game8HiPotionSource.notes.includes("does not identify the first-visit Dragon's Gate Merchant") ||
@@ -15988,12 +15993,16 @@ if (
   !dragonGateDisc1StockSection.sourceIds.includes("rpgclassics-shops") ||
   !strategyWikiLindblumSource?.notes.includes("omits both Hi-Potion and Remedy") ||
   !ffUniverseGuideSource?.notes.includes("Dragon's Gate Merchant also omits Hi-Potion") ||
+  !drsliceDragonGateDisc2Source?.notes.includes("lists 21 products—12 equipment and nine supplies") ||
+  !drsliceDragonGateDisc2Source.notes.includes("including Remedy for 300 Gil") ||
   !sources.find((source) => source.id === "rpgclassics-shops")?.notes.includes("named Disc II Dragon's Gate Shop table lists Remedy for 300 Gil but does not include Hi-Potion") ||
+  !dragonGateDisc1StockSection?.sourceIds?.includes("drslice-dragons-gate-disc2") ||
   !dragonGateDisc1StockStep?.objectiveIds?.includes("disc-1.lindblum.dragon-gate-shop-stock") ||
   !dragonGateDisc1StockStep.detail?.includes("icksmehl's explicitly Disc I shop table") ||
   !dragonGateDisc1StockStep.detail.includes("exact last reachable transaction") ||
   !dragonGateDisc1StockStep.detail.includes("StrategyWiki's indexed After the Hunt table, and FFUniverse's Disc II Dragon's Gate merchant table omit it") ||
   !dragonGateDisc1StockStep.detail.includes("RPGClassics' named Disc II Dragon's Gate table also does not list Hi-Potion while listing Remedy for 300 Gil") ||
+  !dragonGateDisc1StockStep.detail.includes("DrSlice's shop index labels the merchant Disk 2 and its detail table lists 21 products but no Hi-Potion") ||
   !dragonGateDisc1StockStep.detail.includes("not proof that Hi-Potion is absent from every Dragon's Gate stock period") ||
   !dragonGateDisc1StockStep.detail.includes("general 200-Gil Hi-Potion price, but do not confirm this Dragon's Gate seller") ||
   !dragonGateDisc1StockStep.detail.includes("provides no price or disc timing and marks all 18 listed facts unconfirmed") ||
@@ -16072,11 +16081,12 @@ if (
   !returnLindblumRemedyPath.conditions?.includes("RPGClassics' directly readable Disc II Dragon's Gate shop table and FFUniverse's directly readable Swedish Disc II Dragon's Gate Merchant table each list Remedy for 300 Gil") ||
   !returnLindblumRemedyPath.conditions?.includes("Rapla says this Dragon's Gate counter is usable only before going to the Outer Continent") ||
   !returnLindblumRemedyPath.conditions?.includes("Neoseeker's search-indexed Disc II Lindblum Dragon's Gate table independently lists Remedy for 300 Gil") ||
+  !returnLindblumRemedyPath.conditions?.includes("DrSlice's labeled Disk 2 Dragon's Gate table also lists Remedy for 300 Gil") ||
   returnLindblumRemedyPath.conditions.includes("GameFAQs Items names the Disc II Dragon's Gate Merchant as a Remedy seller") ||
   !returnLindblumRemedyItemsSource?.notes.includes("For Remedy, the item row only says it is bought in most late-game item shops; it does not name Dragon's Gate.") ||
   !returnLindblumRemedyAtadeoSource?.notes.includes("GameFAQs Items says Remedy is bought in most late-game item shops without naming Dragon's Gate") ||
   !returnLindblumRemedyPath.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.optional-shop-stock") ||
-  !["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "rpgclassics-shops", "ffwiki-shops", "ffwiki-remedy-ix", "gamefaqs-walkthrough-9801", "strategywiki-lindblum", "neoseeker-item-locations-182566"].every((sourceId) => returnLindblumRemedyPath.sourceIds.includes(sourceId)) ||
+  !["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "rpgclassics-shops", "ffwiki-shops", "ffwiki-remedy-ix", "gamefaqs-walkthrough-9801", "strategywiki-lindblum", "neoseeker-item-locations-182566", "drslice-dragons-gate-disc2"].every((sourceId) => returnLindblumRemedyPath.sourceIds.includes(sourceId)) ||
   !returnLindblumRemedyPath.sourceIds.every((sourceId) => returnLindblumShopObjective?.sourceIds.includes(sourceId)) ||
   !returnLindblumRemedyPath.sourceIds.includes("rapla-ff9-shops") ||
   !returnLindblumNeoseekerSource?.notes.includes("The search-indexed Lindblum (Disc 2) table lists Potion (50 Gil), Phoenix Down (150), Echo Screen (50), Soft (100), Antidote (50), Eye Drops (50), Remedy (300), Annoyntment (150), and Tent (800) at Dragon's Gate Merchant.") ||
@@ -16084,11 +16094,13 @@ if (
   returnLindblumNeoseekerSupplyPaths.some((path) => !path || path.availability !== "limited-window" || path.recommendedBeforeChapterId !== "disc-2.return-to-lindblum" || !path.sourceIds.includes("neoseeker-item-locations-182566") || !path.sourceIds.includes("rapla-ff9-shops") || !gameItems.find((item) => item.id === path.itemId)?.sourceIds.includes("neoseeker-item-locations-182566")) ||
   !returnLindblumShopObjective?.sourceIds.includes("neoseeker-item-locations-182566") ||
   !returnLindblumDepartureSection?.sourceIds.includes("neoseeker-item-locations-182566") ||
+  !returnLindblumDepartureSection.sourceIds.includes("drslice-dragons-gate-disc2") ||
   !returnLindblumGateShopStep?.text.includes("optional Remedy at 300 Gil") ||
   !returnLindblumGateShopStep.detail?.includes("GameFAQs Items says Remedy is sold in most late-game item shops but does not identify Dragon's Gate") ||
   !returnLindblumGateShopStep.detail?.includes("GameFAQs Shops' and Xiamut's 21-product gate tables, and older _ATadeo_'s post-attack gate list, omit Remedy") ||
   !returnLindblumGateShopStep.detail?.includes("StrategyWiki's search-indexed After the Hunt table also omits Remedy") ||
   !returnLindblumGateShopStep.detail?.includes("Neoseeker's search-indexed Lindblum (Disc 2) Dragon's Gate list independently names the same eight priced supplies and adds Remedy for 300 Gil") ||
+  !returnLindblumGateShopStep.detail?.includes("DrSlice's labeled Disk 2 table also lists 21 products, including Remedy for 300 Gil and no Hi-Potion") ||
   !returnLindblumGateShopStep.detail?.includes("not live-menu confirmation") ||
   !returnLindblumGateShopStep.detail?.includes("RPGClassics maps Remedy to the Dragon's Gate counter covered by Rapla's before-Outer-Continent access note, so classify its seller route as a source-reported limited window") ||
   !returnLindblumGateShopStep.detail?.includes("GameFAQs Shops and Xiamut omit Remedy, so product stock remains disputed; inspect displayed stock and price")

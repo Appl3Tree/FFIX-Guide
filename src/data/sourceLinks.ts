@@ -2599,6 +2599,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://drslice.com/games/ff9/shop"
   },
   {
+    "id": "drslice-dragons-gate-disc2",
+    "title": "Dragon's Gate Merchant (Disk 2)",
+    "url": "https://drslice.com/games/ff9/shop/11"
+  },
+  {
     "id": "drslice-treno-synthesis-disc2",
     "title": "Treno Synth Shop (Disk 2)",
     "url": "https://drslice.com/games/ff9/shop/50?d=1&o=name"
