@@ -1,5 +1,10 @@
 # Research sources and method
 
+## GameFAQs Zorlin Shape price and Disc IV table scope (2026-11-20)
+
+- GameFAQs' [Shops guide](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops) lists Zorlin Shape for 2,300 Gil in the Esto Gaza (after Desert Palace), earlier Daguerreo, and Moorock's Bran Bal tables. Its separately labeled Disc IV Daguerreo weapon table omits Zorlin Shape. The earlier table is not direct evidence for Disc IV stock; its disc timing is not labeled in that section.
+- This differs from Caves of Narshe, Rapla, and other item references that give a 6,000-Gil purchase price, and from sources that say the Daguerreo sale ends before Shimmering Island. The guide keeps the 6,000-Gil routes and the Disc IV candidate source-disputed; an omission is not proof that a live menu lacks the item.
+
 ## Caves of Narshe Disc IV Zorlin Shape listing (2026-11-20)
 
 - [Caves of Narshe's Disc IV Daguerreo equipment table](https://www.cavesofnarshe.com/ff9/map.php?disc=4) explicitly lists Zorlin Shape for 6,000 Gil. This matches its [item page](https://www.cavesofnarshe.com/ff9/w_item.php?item=Zorlin+Shape), which lists Daguerreo on Discs III and IV; these pages are same-publisher evidence, not independent corroboration.
