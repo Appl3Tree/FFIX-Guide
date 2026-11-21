@@ -92,6 +92,11 @@
 - Opa-Til's directly readable [Alexandria town map and shop tables](https://ff9.opatil.com/map/m02.html) labels a combined Disc III–IV weapon-shop inventory and lists products including Brigandine and Glass Armlet, but omits Linen Cuirass. DrSlice's Alexandria Disk 3 armory table is the reviewed positive source for the 800-Gil purchase; _ATadeo_, GameFAQs Shops, Final Fantasy Wiki, icksmehl, and Rapla also omit the item from their Alexandria tables or seller rows.
 - Added Opa-Til to the Linen Cuirass item and disputed Alexandria path and the Disc III shop checkpoint. The late-table omission is scoped counterevidence only; keep the path `window-unverified` and do not infer the active menu or release/build behavior.
 
+## Syumimania Linen Cuirass seller-range cross-check (2026-11-21)
+
+- [Syumimania's PlayStation armor list](https://www.syumimania.com/ff9-ps/bougu-list/) gives Linen Cuirass for 800 Gil at Lindblum on Disc I, Burmecia on Discs I–IV, and Treno on Discs II–IV; its item row does not list Alexandria. This adds item-specific table counterevidence to GameFAQs Shops' positive post-Cleyra Disc II Lindblum listing and DrSlice's positive Disc III Alexandria listing, while adding a published Treno recovery listing.
+- Linked Syumimania to the Linen Cuirass item, the disputed Lindblum and Alexandria candidate paths, the repeatable Treno route, stock objectives, walkthrough checkpoints, and data audit. The Alexandria and post-Cleyra Lindblum candidates remain `window-unverified`; omissions do not prove live-menu absence, and this PlayStation table does not establish modern-release stock.
+
 ## Final Fantasy Online Dragon's Gate Hi-Potion table cross-check (2026-11-20)
 
 - [Final Fantasy Online's Dragon's Gate area page](https://ffonline.com/ff9/world/Lindblum-Dragons-Gate) says a merchant supplies the gate and its Items & Equipment section lists Potion, Phoenix Down, Antidote, Soft, Eye Drops, Echo Screen, Annoyntment, and Tent, but not Hi-Potion. It does not date the list by disc or say it is a complete merchant inventory.

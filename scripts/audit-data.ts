@@ -5933,6 +5933,8 @@ if (
   !["gamefaqs-shops-71891", "gamefaqs-items-71891", "gamefaqs-return-to-lindblum-71891"].every((sourceId) => linenCuirassPostCleyraCandidate.sourceIds.includes(sourceId)) ||
   !linenCuirassPostCleyraCandidate.sourceIds.includes("neoseeker-lindblum-shops") ||
   !linenCuirassPostCleyraCandidate.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
+  !linenCuirassPostCleyraCandidate.sourceIds.includes("syumimania-armor-locations") ||
+  !linenCuirassPostCleyraCandidate.conditions.includes("Syumimania's PlayStation armor list also dates Lindblum to Disc I") ||
   !linenCuirassPostCleyraCandidate.conditions.includes("The detailed Disc II post-attack Lindblum Weapon/Armor table in Xiamut's older PlayStation FAQ also omits Linen Cuirass") ||
   !linenCuirassPostCleyraCandidate.conditions.includes("Neoseeker's indexed Lindblum article lists Linen Cuirass") ||
   !linenCuirassPostCleyraCandidate.conditions.includes("Items table lists Lindblum only before Cleyra") ||
@@ -8465,19 +8467,23 @@ if (
   !alexandriaLinenCuirassCandidate.sourceIds.includes("icksmehl-shops-disc-3") ||
   !alexandriaLinenCuirassCandidate.sourceIds.includes("ffdic-linen-cuirass") ||
   !alexandriaLinenCuirassCandidate.sourceIds.includes("rapla-ff9-armor") ||
+  !alexandriaLinenCuirassCandidate.sourceIds.includes("syumimania-armor-locations") ||
   !alexandriaLinenCuirassCandidate.sourceIds.includes("ffsky-armor-shops") ||
   !alexandriaLinenCuirassCandidate.conditions.includes("GameFAQs Items does not name Alexandria") ||
   !alexandriaLinenCuirassCandidate.conditions.includes("Final Fantasy Wiki's, icksmehl's, and Rapla's original-PlayStation Disc III Alexandria tables omit it too") ||
   !alexandriaLinenCuirassCandidate.conditions.includes("Rapla's direct armor row lists Lindblum on Disc I") ||
+  !alexandriaLinenCuirassCandidate.conditions.includes("Syumimania's PlayStation armor list likewise lists Lindblum on Disc I") ||
   !alexandriaLinenCuirassCandidate.conditions.includes("direct retrieval of those pages returned cache misses") ||
   !alexandriaWeaponShopObjective?.sourceIds.includes("rapla-ff9-armor") ||
   !alexandriaWeaponShopObjective?.sourceIds.includes("ffdic-linen-cuirass") ||
   !alexandriaWeaponShopObjective?.sourceIds.includes("ffsky-armor-shops") ||
+  !alexandriaWeaponShopObjective?.sourceIds.includes("syumimania-armor-locations") ||
   !alexandriaHomeFrontSection?.sourceIds.includes("drslice-alexandria-armory") ||
   !alexandriaHomeFrontSection?.sourceIds.includes("ffwiki-shops") ||
   !alexandriaHomeFrontSection?.sourceIds.includes("icksmehl-shops-disc-3") ||
   !alexandriaHomeFrontSection?.sourceIds.includes("icksmehl-equipment-helmets") ||
   !alexandriaHomeFrontSection?.sourceIds.includes("rapla-ff9-armor") ||
+  !alexandriaHomeFrontSection?.sourceIds.includes("syumimania-armor-locations") ||
   !alexandriaHomeFrontSection?.sourceIds.includes("ffdic-linen-cuirass") ||
   !alexandriaHomeFrontSection?.sourceIds.includes("ffsky-armor-shops") ||
   !alexandriaHomeFrontSection.steps.find((step) => step.id === "home-front-shop-preparation")?.detail?.includes("GameFAQs Shops and icksmehl's Disc III table list 600 Gil") ||
@@ -8487,6 +8493,8 @@ if (
   !alexandriaHomeFrontSection.steps.find((step) => step.id === "home-front-shop-preparation")?.detail?.includes("Rapla lists it at Alexandria, Treno, and Lindblum for 4,300 Gil on Discs III–IV") ||
   !alexandriaHomeFrontSection.steps.find((step) => step.id === "home-front-shop-preparation")?.detail?.includes("FFDic's indexed row and FFSKY's 2004 armor matrix also omit Alexandria") ||
   !alexandriaHomeFrontSection.steps.find((step) => step.id === "home-front-shop-preparation")?.detail?.includes("DrSlice also lists Linen Cuirass for 800 Gil") ||
+  !alexandriaHomeFrontSection.steps.find((step) => step.id === "home-front-shop-preparation")?.detail?.includes("Syumimania's PlayStation armor list gives the same listed windows") ||
+  !sources.find((source) => source.id === "syumimania-armor-locations")?.notes.includes("Its Linen Cuirass (リネンキュラッサ) row gives an 800-Gil price") ||
   !sources.find((source) => source.id === "drslice-alexandria-armory")?.notes.includes("Brigandine for 4,380 Gil") ||
   !sources.find((source) => source.id === "icksmehl-shops-disc-3")?.notes.includes("Alexandria weapon-shop table lists Barbuta for 600 Gil") ||
   !sources.find((source) => source.id === "icksmehl-equipment-helmets")?.notes.includes("Alexandria among its purchase locations") ||
@@ -8833,6 +8841,7 @@ if (
   !linenCuirassDisc2Candidate.sourceIds.includes("ffdic-linen-cuirass") ||
   !linenCuirassDisc2Candidate.sourceIds.includes("ffsky-armor-shops") ||
   !linenCuirassDisc2Candidate.sourceIds.includes("rapla-ff9-armor") ||
+  !linenCuirassDisc2Candidate.sourceIds.includes("syumimania-armor-locations") ||
   !linenCuirassDisc2Candidate.sourceIds.includes("papastew-ff9-armor") ||
   !gameItems.find((item) => item.id === "game-item.linen-cuirass")?.sourceIds.includes("rpgclassics-shops") ||
   !gameItems.find((item) => item.id === "game-item.linen-cuirass")?.sourceIds.includes("ffwiki-lindblum") ||
@@ -8840,6 +8849,7 @@ if (
   !gameItems.find((item) => item.id === "game-item.linen-cuirass")?.sourceIds.includes("cour89-lindblum-shops") ||
   !gameItems.find((item) => item.id === "game-item.linen-cuirass")?.sourceIds.includes("papastew-ff9-armor") ||
   !gameItems.find((item) => item.id === "game-item.linen-cuirass")?.sourceIds.includes("rapla-ff9-armor") ||
+  !gameItems.find((item) => item.id === "game-item.linen-cuirass")?.sourceIds.includes("syumimania-armor-locations") ||
   !linenCuirassRecoveryObjective?.sourceIds.includes("rpgclassics-shops") ||
   !linenCuirassRecoveryObjective?.sourceIds.includes("ffwiki-lindblum") ||
   !linenCuirassRecoveryObjective?.sourceIds.includes("cavesofnarshe-ff9-disc-2-map") ||
@@ -8847,6 +8857,7 @@ if (
   !linenCuirassRecoveryObjective?.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
   !linenCuirassRecoveryObjective?.sourceIds.includes("papastew-ff9-armor") ||
   !linenCuirassRecoveryObjective?.sourceIds.includes("rapla-ff9-armor") ||
+  !linenCuirassRecoveryObjective?.sourceIds.includes("syumimania-armor-locations") ||
   !linenCuirassRecoverySection?.sourceIds.includes("rpgclassics-shops") ||
   !linenCuirassRecoverySection?.sourceIds.includes("ffwiki-lindblum") ||
   !linenCuirassRecoverySection?.sourceIds.includes("neoseeker-lindblum-shops") ||
@@ -8855,11 +8866,13 @@ if (
   !linenCuirassRecoverySection?.sourceIds.includes("cour89-lindblum-shops") ||
   !linenCuirassRecoverySection?.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
   !linenCuirassRecoverySection?.sourceIds.includes("papastew-ff9-armor") ||
+  !linenCuirassRecoverySection?.sourceIds.includes("syumimania-armor-locations") ||
   !linenCuirassRecoveryStep?.detail?.includes("source-disputed, window-unverified candidate and buy only if it appears in the displayed stock") ||
   !linenCuirassRecoveryStep?.detail?.includes("Caves of Narshe's Disc II map also omits Linen Cuirass from its Lindblum listings while listing it for 800 Gil at Atla and Treno") ||
   !linenCuirassRecoveryStep?.detail?.includes("FFUniverse's Swedish PlayStation guide lists Linen Cuirass in its first-visit Lindblum table, then omits it from its detailed post-Brahne Disc II weapon-shop table") ||
   !linenCuirassRecoveryStep?.detail?.includes("Cour89's Japanese Lindblum table lists the 800-Gil item in Disc I but omits it from the Disc II Dragoos inventory") ||
   !linenCuirassRecoveryStep?.detail?.includes("FFDic's Japanese item entry is indexed as an 800-Gil sale at Lindblum (Disc I only)") ||
+  !linenCuirassRecoveryStep?.detail?.includes("Syumimania's PlayStation armor list also dates Lindblum to Disc I") ||
   !linenCuirassRecoveryStep?.detail?.includes("direct retrieval returned a cache miss") ||
   !linenCuirassRecoveryStep?.detail?.includes("Xiamut's detailed Disc II post-attack Lindblum Weapon/Armor table also omits Linen Cuirass while listing Partisan") ||
   !linenCuirassRecoveryStep?.detail?.includes("Papastew's accessible heavy-armour table lists Linen Cuirass at Burmecia, Summit Station, Lindblum, and Treno without price or disc timing") ||
@@ -19191,6 +19204,8 @@ const linenCuirassItem = gameItems.find((item) => item.id === "game-item.linen-c
 const linenCuirassTrenoPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.treno.linen-cuirass-shop");
 const linenCuirassDisc2TrenoObjective = objectivesById.get("disc-2.treno.shop-stock-window");
 const linenCuirassDisc3TrenoObjective = objectivesById.get("disc-3.card-tournament.linen-cuirass-stock-check");
+const linenCuirassDisc2TrenoSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.treno")
+  ?.sections.find((section) => section.id === "treno-city-pickups-and-mognet");
 const linenCuirassDisc3TrenoSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.card-tournament")
   ?.sections.find((section) => section.steps.some((step) => step.id === "card-tournament-linen-cuirass-stock-check"));
 const linenCuirassDisc3TrenoStep = linenCuirassDisc3TrenoSection?.steps.find((step) => step.id === "card-tournament-linen-cuirass-stock-check");
@@ -19198,15 +19213,21 @@ if (!linenCuirassItem?.sourceIds.includes("gorillawiki-treno-shops") ||
   linenCuirassTrenoPath?.availability !== "repeatable" ||
   linenCuirassTrenoPath.cost?.amount !== 800 ||
   !linenCuirassTrenoPath.sourceIds.includes("gorillawiki-treno-shops") ||
+  !linenCuirassTrenoPath.sourceIds.includes("syumimania-armor-locations") ||
   !linenCuirassTrenoPath.walkthroughObjectiveIds?.includes("disc-2.treno.shop-stock-window") ||
   !linenCuirassTrenoPath.walkthroughObjectiveIds?.includes("disc-3.card-tournament.linen-cuirass-stock-check") ||
   !linenCuirassTrenoPath.conditions?.includes("Gorilla Wiki's Japanese Treno guide also lists it for 800 Gil in both disc tables") ||
+  !linenCuirassTrenoPath.conditions?.includes("Syumimania's PlayStation armor list also dates Treno stock to Discs II–IV") ||
   !linenCuirassDisc2TrenoObjective?.sourceIds.includes("gorillawiki-treno-shops") ||
+  !linenCuirassDisc2TrenoObjective?.sourceIds.includes("syumimania-armor-locations") ||
   !linenCuirassDisc3TrenoObjective?.sourceIds.includes("gorillawiki-treno-shops") ||
+  !linenCuirassDisc3TrenoObjective?.sourceIds.includes("syumimania-armor-locations") ||
+  !linenCuirassDisc2TrenoSection?.sourceIds.includes("syumimania-armor-locations") ||
   !linenCuirassDisc3TrenoSection?.sourceIds.includes("gorillawiki-treno-shops") ||
   !linenCuirassDisc3TrenoStep?.text?.includes("inspect Treno's displayed armor stock") ||
   !linenCuirassDisc3TrenoStep?.detail?.includes("both its Disc II and Disc III–IV equipment tables") ||
   !linenCuirassDisc3TrenoStep?.detail?.includes("does not identify a platform/build") ||
+  !linenCuirassDisc3TrenoStep?.detail?.includes("Syumimania's PlayStation armor row also lists Treno on Discs II–IV") ||
   !goldChokerGorillaSource?.notes.includes("Its Disc II and Disc III–IV equipment tables also list Linen Cuirass for 800 Gil")) {
   errors.push("Gorilla Wiki's Disc II and III–IV Linen Cuirass listings must link to the item, seller route, stock objectives, and walkthrough check with platform and live-menu limits preserved.");
 }

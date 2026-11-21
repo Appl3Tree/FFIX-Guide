@@ -1,3 +1,5 @@
+**Latest source-only setup checkpoint (2026-11-21):** No owner-side setup changed. Linked Syumimania's PlayStation Linen Cuirass seller-range table into the item and route audit; lint, typecheck, data audit (0 errors; 191 coverage warnings), production build, and `git diff --check` pass. Tests and gameplay checks were not run. FFIX remains uninstalled on this Mac as requested; no CrossOver access or game session was used.
+
 **Latest source-only setup checkpoint (2026-11-21):** No owner-side setup changed. Added a source-only Mistodon [A] reference cross-check to the guide; lint, typecheck, data audit (0 errors; 191 coverage warnings), and production build pass. Automated tests were not run. FFIX remains uninstalled on this Mac as requested; no CrossOver access or gameplay session was used.
 
 **Latest source-only setup checkpoint (2026-11-21):** No setup change was made for this research pass. FFIX remains uninstalled on this Mac as requested; no CrossOver installation/access or gameplay access was used.

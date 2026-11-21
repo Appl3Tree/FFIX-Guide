@@ -2604,8 +2604,8 @@ export const sources = [
     title: "Armor locations, stats, and learned abilities",
     publisher: "Syumimania (PlayStation version)",
     url: "https://www.syumimania.com/ff9-ps/bougu-list/",
-    accessed: "2026-11-06",
-    notes: "Japanese PlayStation armor list. Its Glass Armlet (ガラスの腕輪) row gives a 250-Gil price and lists Lindblum on Discs I–II and Burmecia on Discs I–IV; it has no Treno seller entry. The source labels these as disc-specific locations, but the Treno omission is not proof that a live menu lacks stock. Its Rubber Helm (ラバーヘルム) entry gives a 250-Gil price and lists Dali Village on Discs I–IV. Direct gameplay and modern-release displayed stock have not been verified.",
+    accessed: "2026-11-21",
+    notes: "Japanese PlayStation armor list. Its Linen Cuirass (リネンキュラッサ) row gives an 800-Gil price and lists Lindblum on Disc I, Burmecia on Discs I–IV, and Treno on Discs II–IV, with no Alexandria entry; this item-table omission is counterevidence, not proof of absent live stock. Its Glass Armlet (ガラスの腕輪) row gives a 250-Gil price and lists Lindblum on Discs I–II and Burmecia on Discs I–IV; it has no Treno seller entry. The source labels these as disc-specific locations, but the Treno omission is not proof that a live menu lacks stock. Its Rubber Helm (ラバーヘルム) entry gives a 250-Gil price and lists Dali Village on Discs I–IV. Direct gameplay and modern-release displayed stock have not been verified.",
   },
   {
     id: "jinsoku-rubber-helm",
