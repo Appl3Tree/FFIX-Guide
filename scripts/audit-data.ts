@@ -5553,7 +5553,7 @@ if (
         !path.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
         !path.conditions?.includes("Xiamut's older PlayStation FAQ explicitly labels the Dragoos' Lindblum Weapon/Armor Shop as Disc II, after attack")
       )) ||
-      !path.conditions?.includes("newer-release stock has not been independently verified");
+      !path.conditions?.includes("newer-release stock remain unverified");
   }) ||
   cleyraLindblumRecoveryExpectations.some(([slug]) => {
     const item = gameItems.find((candidate) => candidate.id === `game-item.${slug}`);
@@ -11484,7 +11484,8 @@ if (!game8LindblumPostAttackSource?.url.includes("game8.jp/ff9/325671") ||
   !game8LindblumShopStep.text.includes("Game8 lists supplies in a generic item-shop table but does not name Alice") ||
   !game8LindblumShopStep?.detail?.includes("Game8 omits Linen Cuirass") ||
   !game8LindblumLinenCuirass || game8LindblumLinenCuirass.availability !== "window-unverified" ||
-  game8LindblumLinenCuirass.sourceIds.includes("game8-lindblum-post-attack")) {
+  !game8LindblumLinenCuirass.sourceIds.includes("game8-lindblum-post-attack") ||
+  !game8LindblumLinenCuirass.conditions?.includes("Game8's directly accessible post-attack Disc II table also omits Linen Cuirass from weapon/armor sales")) {
   errors.push("Game8's post-attack Lindblum table must crosswalk its 28 equipment products and eight supplies to sourced paths, retain the Stardust Rod price conflict, and keep Linen Cuirass and displayed stock unresolved.");
 }
 const ritualHatItem = gameItems.find((item) => item.id === "game-item.ritual-hat" && item.category === "equipment");
@@ -14003,7 +14004,7 @@ if (
   !mountainMoonstoneFirstPass.missableIds.includes(mountainMoonstoneWarning.id) ||
   !mountainMoonstoneFirstPass.sourceIds.includes("gamefaqs-mountain-path-return-29957") ||
   !mountainMoonstoneReturnStep?.objectiveIds?.includes(mountainMoonstoneObjectiveId) ||
-  !mountainMoonstoneReturnStep.text.includes("monument near Suzuna") ||
+  !mountainMoonstoneReturnStep.text.includes("Suzuna's monument") ||
   !gameRouteEdgesById.get("story.journey-to-iifa-tree-to-iifa-tree")?.sourceIds.includes("gamefaqs-mountain-path-return-29957") ||
   !mountainMoonstoneFinalWarning?.consequence.includes("Shimmering Island transition") ||
   !mountainMoonstoneFinalWarning.sourceIds.includes("gamefaqs-preparing-to-leave-71891") ||
@@ -15208,13 +15209,13 @@ const gamefaqsEndInventoryItemIds = new Set(sourceInventoryTargets
   .map((target) => target.itemId));
 const equipmentItemsWithoutGamefaqsEndInventory = new Set(gamefaqsEquipmentItems.filter((item) => !gamefaqsEndInventoryItemIds.has(item.id)).map((item) => item.id));
 if (
-  gamefaqsEquipmentItems.length !== 200 ||
-  gamefaqsEndInventoryItemIds.size !== 186 ||
+  gamefaqsEquipmentItems.length !== 201 ||
+  gamefaqsEndInventoryItemIds.size !== 187 ||
   gamefaqsItemsWithoutInventoryColumns.size !== 14 ||
   equipmentItemsWithoutGamefaqsEndInventory.size !== gamefaqsItemsWithoutInventoryColumns.size ||
   [...equipmentItemsWithoutGamefaqsEndInventory].some((itemId) => !gamefaqsItemsWithoutInventoryColumns.has(itemId))
 ) {
-  errors.push("All 186 equipment rows with GameFAQs Items # values must have source-specific end-inventory targets; the remaining 14 jewelry and throwable rows have no # / Buy columns in that source.");
+  errors.push("All 187 equipment rows with GameFAQs Items # values must have source-specific end-inventory targets; the remaining 14 jewelry and throwable rows have no # / Buy columns in that source.");
 }
 const disc3InventoryCheckpointTargets = sourceInventoryTargets.filter((target) => target.id.startsWith("item-target.disc-3.preparing-to-leave."));
 if (disc3InventoryCheckpointTargets.length !== 24 || disc3InventoryCheckpointTargets.some((target) => target.basis !== "checkpoint-total")) {
@@ -15411,14 +15412,14 @@ if (
   dragonGateHiPotionCandidate.method !== "shop-candidate" ||
   dragonGateHiPotionCandidate.cost !== undefined ||
   dragonGateHiPotionCandidate.availability !== "window-unverified" ||
-  !dragonGateHiPotionCandidate.conditions?.includes("These omissions are counterevidence, not proof of absence") ||
+  !dragonGateHiPotionCandidate.conditions?.includes("These omissions are scoped counterevidence, not proof of absence") ||
   !dragonGateHiPotionCandidate.conditions.includes("source-disputed, price-unverified, window-unverified candidate") ||
-  !dragonGateHiPotionCandidate.conditions.includes("neither listing is dated by disc") ||
+  !dragonGateHiPotionCandidate.conditions.includes("gives no price or disc timing") ||
   !dragonGateHiPotionCandidate.conditions.includes("not a confirmed Disc I purchase route") ||
   !dragonGateHiPotionCandidate.conditions.includes("general item price") ||
   !dragonGateHiPotionCandidate.conditions.includes("neither establishes the Dragon's Gate purchase or its Disc I price") ||
-  !dragonGateHiPotionCandidate.conditions.includes("Neoseeker's search-indexed Lindblum Dragon's Gate Merchant table also omits Hi-Potion without a disc label; direct retrieval returned 403") ||
-  !dragonGateHiPotionCandidate.conditions.includes("StrategyWiki's indexed After the Hunt table, and FFUniverse's Disc II Dragon's Gate table omit Hi-Potion") ||
+  !dragonGateHiPotionCandidate.conditions.includes("Neoseeker's search-indexed Lindblum Dragon's Gate Merchant table omits Hi-Potion without a disc label; direct retrieval returned 403") ||
+  !dragonGateHiPotionCandidate.conditions.includes("StrategyWiki's indexed After the Hunt table, and FFUniverse's Disc II Dragon's Gate table also omit Hi-Potion") ||
   !dragonGateHiPotionCandidate.sourceIds.includes("questcompendium-lindblum") ||
   !dragonGateHiPotionCandidate.sourceIds.includes("gamefaqs-shops-71891") ||
   !dragonGateHiPotionCandidate.sourceIds.includes("icksmehl-shops-disc-1") ||
@@ -15441,24 +15442,24 @@ if (
   !icksmehlDisc1ShopSource.notes.includes("omits Hi-Potion") ||
   !icksmehlDisc1ShopSource.notes.includes("not proof of unavailable stock") ||
   !icksmehlDisc1ShopSource.notes.includes("exact last-access timing") ||
-  !dragonGateDisc1StockSource?.notes.includes("Direct retrieval of both pages returned cache misses") ||
-  !dragonGateDisc1StockSource.notes.includes("it also lists Hi-Potion in Alice's Business District Item Shop table, and neither listing is dated by disc") ||
-  !dragonGateDisc1StockSource.notes.includes("Hi-Potion row conflicts") ||
+  !dragonGateDisc1StockSource?.notes.includes("Direct retrieval on 2026-11-20 shows the Lindblum page labels all 18 listed facts unconfirmed") ||
+  !dragonGateDisc1StockSource.notes.includes("its Business District and Dragon's Gate Merchant tables both list Hi-Potion, with no price or disc/build timing") ||
+  !dragonGateDisc1StockSource.notes.includes("positive Hi-Potion row also conflicts") ||
   !dragonGateDisc1StockSource.notes.includes("StrategyWiki's indexed After the Hunt table, and FFUniverse's Disc II Dragon's Gate table") ||
   !sources.find((source) => source.id === "neoseeker-lindblum-shops")?.notes.includes("Dragon's Gate Merchant table omits Hi-Potion") ||
   !dragonGateDisc1StockSection?.sourceIds.includes("neoseeker-lindblum-shops") ||
   !strategyWikiLindblumSource?.notes.includes("omits both Hi-Potion and Remedy") ||
   !ffUniverseGuideSource?.notes.includes("Dragon's Gate Merchant also omits Hi-Potion") ||
   !dragonGateDisc1StockStep?.objectiveIds?.includes("disc-1.lindblum.dragon-gate-shop-stock") ||
-  !dragonGateDisc1StockStep.detail?.includes("icksmehl's explicit Disc I table") ||
+  !dragonGateDisc1StockStep.detail?.includes("icksmehl's explicitly Disc I shop table") ||
   !dragonGateDisc1StockStep.detail.includes("exact last reachable transaction") ||
   !dragonGateDisc1StockStep.detail.includes("StrategyWiki's indexed After the Hunt table, and FFUniverse's Disc II Dragon's Gate merchant table omit it") ||
   !dragonGateDisc1StockStep.detail.includes("not proof that Hi-Potion is absent from every Dragon's Gate stock period") ||
   !dragonGateDisc1StockStep.detail.includes("general 200-Gil Hi-Potion price, but do not confirm this Dragon's Gate seller") ||
   !dragonGateDisc1StockStep.detail.includes("neither listing is dated by disc") ||
   !dragonGateDisc1StockStep.detail.includes("candidate price- and window-unverified rather than counting it as a confirmed Disc I route") ||
-  !dragonGateDisc1StockStep.detail?.includes("GameFAQs says these opening Lindblum inventories are available until Cleyra is completed") ||
-  !dragonGateDisc1StockStep.detail.includes("check the displayed menu")
+  !dragonGateDisc1StockStep.detail?.includes("GameFAQs' initial Lindblum shop section says its listed inventories remain available until Cleyra is completed") ||
+  !dragonGateDisc1StockStep.detail.includes("inspect the displayed menu")
 ) {
   errors.push("The first-visit Dragon's Gate routes must retain seven priced GameFAQs/icksmehl Disc I listings and keep the Hi-Potion seller route price-unverified while linking independent general 200-Gil item-price sources and scoped table counterevidence.");
 }
@@ -15522,9 +15523,9 @@ if (
   returnLindblumRemedyPath.shopName !== "Dragon's Gate Merchant (Disc II; Remedy stock conflict)" ||
   returnLindblumRemedyPath.cost?.amount !== 300 ||
   !returnLindblumRemedyPath.conditions?.includes("GameFAQs Items says Remedy is sold in most late-game item shops but does not name Dragon's Gate") ||
-  !returnLindblumRemedyPath.conditions?.includes("RPGClassics' directly readable Disc II Dragon's Gate shop table lists Remedy for 300 Gil") ||
+  !returnLindblumRemedyPath.conditions?.includes("RPGClassics' directly readable Disc II Dragon's Gate shop table and FFUniverse's directly readable Swedish Disc II Dragon's Gate Merchant table each list Remedy for 300 Gil") ||
   !returnLindblumRemedyPath.conditions?.includes("Rapla says this Dragon's Gate counter is usable only before going to the Outer Continent") ||
-  !returnLindblumRemedyPath.conditions?.includes("Neoseeker's search-indexed Disc II Lindblum Dragon's Gate table also lists Remedy for 300 Gil") ||
+  !returnLindblumRemedyPath.conditions?.includes("Neoseeker's search-indexed Disc II Lindblum Dragon's Gate table independently lists Remedy for 300 Gil") ||
   returnLindblumRemedyPath.conditions.includes("GameFAQs Items names the Disc II Dragon's Gate Merchant as a Remedy seller") ||
   !returnLindblumRemedyItemsSource?.notes.includes("For Remedy, the item row only says it is bought in most late-game item shops; it does not name Dragon's Gate.") ||
   !returnLindblumRemedyAtadeoSource?.notes.includes("GameFAQs Items says Remedy is bought in most late-game item shops without naming Dragon's Gate") ||
@@ -16427,8 +16428,8 @@ if (
   !summitIronHelmTarget?.sourceIds.includes("strategywiki-summit-station") ||
   !summitSilverGlovesPath?.sourceIds.includes("strategywiki-summit-station") ||
   !summitIronHelmPath?.sourceIds.includes("strategywiki-summit-station") ||
-  !southGateSilverGlovesCandidate?.conditions.includes("match Caves' generic Disc III South Gate table across all 20 products and prices") ||
-  !southGateIronHelmCandidate?.conditions.includes("match Caves' generic Disc III South Gate table across all 20 products and prices") ||
+  !southGateSilverGlovesCandidate?.conditions.includes("this matches Caves of Narshe's generic Disc III South Gate table by product and price") ||
+  !southGateIronHelmCandidate?.conditions.includes("this matches Caves of Narshe's generic Disc III South Gate table by product and price") ||
   !southGateSilverGlovesCandidate?.sourceIds.includes("strategywiki-summit-station") ||
   !southGateIronHelmCandidate?.sourceIds.includes("strategywiki-summit-station") ||
   !southGateCandidateObjective?.sourceIds.includes("strategywiki-summit-station") ||
@@ -18896,16 +18897,16 @@ const ffexodusDaguerreoWalkthroughStep = walkthroughChapters
   ?.sections.flatMap((section) => section.steps)
   .find((step) => step.id === "aerial-daguerreo-rank-and-synthesis");
 if (ffexodusDaguerreoTableItemIds.length !== 32 ||
-  blackRobeDisc3SynthesisPath?.availability !== "window-unverified" ||
+  blackRobeDisc3SynthesisPath?.availability !== "repeatable" ||
   !blackRobeDisc3SynthesisPath.sourceIds.includes("ffexodus-synthesis") ||
   !blackRobeDisc3SynthesisPath.conditions?.includes("Final Fantasy Exodus's Disc III Daguerreo table lists Black Robe") ||
-  !blackRobeDisc3SynthesisPath.conditions.includes("live menu and release/build availability remain unverified") ||
+  !blackRobeDisc3SynthesisPath.conditions.includes("The Disc III route is repeatable in these published tables; current-release live stock remains unverified") ||
   blackRobeDisc4SynthesisPath?.sourceIds.includes("ffexodus-synthesis") ||
   !ffexodusDaguerreoWalkthroughStep?.detail?.includes("Final Fantasy Exodus's Disc III Daguerreo table also lists Black Robe") ||
-  !ffexodusDaguerreoWalkthroughStep.detail.includes("keep this published-table route window-unverified") ||
+  !ffexodusDaguerreoWalkthroughStep.detail.includes("source-reported and repeatable, though live-menu and release/build stock remain unverified") ||
   !goldChokerDaguerreoPath?.conditions?.includes("Final Fantasy Exodus also lists Gold Choker") ||
   !goldChokerDaguerreoPath.conditions.includes("table-only counterevidence")) {
-  errors.push("Final Fantasy Exodus's Disc III Daguerreo crosswalk must cover 32 listed recipes, add the cautious Black Robe path, keep its Disc IV path separate, and preserve Gold Choker's table-only omission.");
+  errors.push("Final Fantasy Exodus's Disc III Daguerreo crosswalk must cover 32 listed recipes, add the repeatable Black Robe path, keep its Disc IV path separate, and preserve Gold Choker's table-only omission.");
 }
 if (!goldChokerItem?.sourceIds.includes("ffmaster-synthesis") ||
   !goldChokerRecipe?.sourceIds.includes("ffmaster-synthesis") ||

@@ -310,11 +310,11 @@ test("first-visit Dragon's Gate supplies map to separate source-scoped routes", 
   const hiPotion = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.lindblum.dragon-gate-hi-potion-shop-candidate");
 
   assert.equal(source?.url, "https://questcompendium.com/guides/final-fantasy-ix/lindblum/");
-  assert.match(source?.notes ?? "", /Direct retrieval of both pages returned cache misses/);
-  assert.match(source?.notes ?? "", /Hi-Potion row conflicts/);
+  assert.match(source?.notes ?? "", /Direct retrieval on 2026-11-20 shows the Lindblum page labels all 18 listed facts unconfirmed/);
+  assert.match(source?.notes ?? "", /positive Hi-Potion row also conflicts/);
   assert.match(source?.notes ?? "", /StrategyWiki's indexed After the Hunt table, and FFUniverse's Disc II Dragon's Gate table/);
   assert.match(sources.find((entry) => entry.id === "strategywiki-lindblum")?.notes ?? "", /omits both Hi-Potion and Remedy/);
-  assert.match(sources.find((entry) => entry.id === "ffuniverse-ff9-guide")?.notes ?? "", /Dragon's Gate Merchant also omits Hi-Potion/);
+  assert.match(sources.find((entry) => entry.id === "ffuniverse-ff9-guide")?.notes ?? "", /the Dragon's Gate Merchant also omits Hi-Potion/);
   assert.match(source?.notes ?? "", /Game8 and Jinsoku independently list Hi-Potion at 200 Gil as a general item price/);
   assert.equal(game8PriceSource?.url, "https://game8.jp/ff9/321288");
   assert.match(game8PriceSource?.notes ?? "", /200-Gil price/);
@@ -333,7 +333,7 @@ test("first-visit Dragon's Gate supplies map to separate source-scoped routes", 
     assert.equal(path?.chapterId, "disc-1.lindblum");
     assert.equal(path?.shopId, "lindblum.dragons-gate-merchant");
     assert.equal(path?.cost?.amount, price);
-    assert.equal(path?.availability, "window-unverified");
+    assert.equal(path?.availability, "limited-window");
     assert.ok(path?.walkthroughObjectiveIds?.includes("disc-1.lindblum.dragon-gate-shop-stock"));
     assert.ok(path?.sourceIds.includes("gamefaqs-shops-71891"));
   }
@@ -344,8 +344,8 @@ test("first-visit Dragon's Gate supplies map to separate source-scoped routes", 
   assert.equal(hiPotion?.availability, "window-unverified");
   assert.match(hiPotion?.conditions ?? "", /source-disputed, price-unverified, window-unverified candidate, not a confirmed (?:Disc I )?purchase route/);
   assert.match(hiPotion?.conditions ?? "", /general item price, but neither establishes the Dragon's Gate purchase or its Disc I price/);
-  assert.match(hiPotion?.conditions ?? "", /StrategyWiki's indexed After the Hunt table, and FFUniverse's Disc II Dragon's Gate table omit Hi-Potion/);
-  assert.match(hiPotion?.conditions ?? "", /Neoseeker's search-indexed Lindblum Dragon's Gate Merchant table also omits Hi-Potion without a disc label; direct retrieval returned 403/);
+  assert.match(hiPotion?.conditions ?? "", /StrategyWiki's indexed After the Hunt table, and FFUniverse's Disc II Dragon's Gate table also omit Hi-Potion/);
+  assert.match(hiPotion?.conditions ?? "", /Neoseeker's search-indexed Lindblum Dragon's Gate Merchant table omits Hi-Potion without a disc label; direct retrieval returned 403/);
   assert.ok(hiPotion?.sourceIds.includes("questcompendium-lindblum"));
   assert.ok(hiPotion?.sourceIds.includes("gamefaqs-shops-71891"));
   assert.ok(hiPotion?.sourceIds.includes("strategywiki-lindblum"));
@@ -359,9 +359,9 @@ test("first-visit Dragon's Gate supplies map to separate source-scoped routes", 
   assert.ok(hiPotionItem?.sourceIds.includes("ffuniverse-ff9-guide"));
   assert.ok(step?.objectiveIds?.includes("disc-1.lindblum.dragon-gate-shop-stock"));
   assert.ok(step?.detail?.includes("StrategyWiki's indexed After the Hunt table, and FFUniverse's Disc II Dragon's Gate merchant table omit it"));
-  assert.ok(step?.detail?.includes("not proof of no sale or that the Disc I window is closed"));
+  assert.ok(step?.detail?.includes("These are table-scoped counterevidence, not proof that Hi-Potion is absent from every Dragon's Gate stock period"));
   assert.ok(step?.detail?.includes("general 200-Gil Hi-Potion price, but do not confirm this Dragon's Gate seller"));
-  assert.ok(step?.detail?.includes("check the displayed menu"));
+  assert.ok(step?.detail?.includes("inspect the displayed menu"));
 });
 
 test("Game8's post-attack Lindblum table crosswalks all 36 listed shop products", () => {
@@ -457,7 +457,8 @@ test("Game8's post-attack Lindblum table crosswalks all 36 listed shop products"
   assert.ok(softPath?.sourceIds.includes("game8-gold-needle"));
   assert.ok(softPath?.sourceIds.includes("ffwiki-translations"));
   assert.equal(linenCuirass?.availability, "window-unverified");
-  assert.equal(linenCuirass?.sourceIds.includes("game8-lindblum-post-attack"), false);
+  assert.equal(linenCuirass?.sourceIds.includes("game8-lindblum-post-attack"), true);
+  assert.match(linenCuirass?.conditions ?? "", /Game8's directly accessible post-attack Disc II table also omits Linen Cuirass.*table-only counterevidence/);
   assert.equal(lindblumObjectives.length, 2);
   assert.ok(lindblumObjectives.every((objective) => objective.sourceIds.includes("game8-lindblum-post-attack")));
   assert.ok(section?.sourceIds.includes("game8-lindblum-post-attack"));
@@ -546,7 +547,7 @@ test("Dali Disc III/IV Rubber Helm routes use explicit PlayStation seller listin
     ?.sections.flatMap((section) => section.steps)
     .find((step) => step.id === "card-tournament-dali-mayor-key");
 
-  assert.equal(equipmentList?.accessed, "2026-11-06");
+  assert.equal(equipmentList?.accessed, "2026-11-20");
   assert.match(equipmentList?.notes ?? "", /Bronze Gloves entry lists Dali on Discs I–IV at 480 Gil/);
   assert.match(equipmentList?.notes ?? "", /Rubber Helm entry lists Dali on Discs I–IV at 250 Gil/);
   assert.match(jinsokuHeadgear?.notes ?? "", /original PlayStation 1 release/);
@@ -1530,8 +1531,8 @@ test("GameFAQs Items equipment targets cover its numeric end-inventory rows with
     .map((item) => item.id.replace("game-item.", ""))
     .sort();
 
-  assert.equal(gameFaqsEquipment.length, 200);
-  assert.equal(new Set(gameFaqsEndTargets.map((entry) => entry.itemId).filter((itemId) => gameFaqsEquipment.some((item) => item.id === itemId))).size, 186);
+  assert.equal(gameFaqsEquipment.length, 201);
+  assert.equal(new Set(gameFaqsEndTargets.map((entry) => entry.itemId).filter((itemId) => gameFaqsEquipment.some((item) => item.id === itemId))).size, 187);
   assert.deepEqual(uncovered, excludedSlugs.sort());
   assert.equal(asuraTargets.find((entry) => entry.basis === "end-inventory")?.targetQuantity, 2);
   assert.equal(asuraTargets.find((entry) => entry.basis === "buy-column-total")?.targetQuantity, 2);
@@ -1977,7 +1978,7 @@ test("Rebirth Ring records its acquisition sources and synthesis ingredients", (
   assert.equal(blackCatPeridot?.availability, "repeatable");
   assert.ok(blackCatPeridot?.sourceIds.includes("gamefaqs-shops-71891"));
   assert.equal(peridotPaths.length, 29);
-  assert.equal(orePaths.length, 83);
+  assert.equal(orePaths.length, 84);
   for (const id of [
     "item-path.disc-2.battle-of-iifa-tree.mistodon-upper-pair-ore-common-steal",
     "item-path.disc-2.battle-of-iifa-tree.mistodon-after-dagger-ore-common-steal",
@@ -2490,7 +2491,7 @@ test("Silk Robe has its frog reward, synthesis recovery, and sourced ingredients
   const recipe = synthesisRecipes.find((entry) => entry.id === "synthesis-recipe.silk-robe");
 
   assert.equal(gameItems.find((item) => item.id === "game-item.silk-shirt")?.name, "Silk Shirt");
-  assert.equal(silkRobePaths.length, 9);
+  assert.equal(silkRobePaths.length, 10);
   assert.equal(blackCatCandidate?.availability, "window-unverified");
   assert.equal(blackCatCandidate?.cost?.amount, 2000);
   assert.ok(blackCatCandidate?.sourceIds.includes("icksmehl-shops-disc-4"));
@@ -3748,8 +3749,8 @@ test("Disc II Lindblum and Dragon's Gate shop paths link to the departure stock 
   assert.equal(remedyPath?.availability, "limited-window");
   assert.equal(remedyPath?.recommendedBeforeChapterId, "disc-2.return-to-lindblum");
   assert.match(remedyPath?.conditions ?? "", /GameFAQs Items says Remedy is sold in most late-game item shops but does not name Dragon's Gate/);
-  assert.match(remedyPath?.conditions ?? "", /RPGClassics' directly readable Disc II Dragon's Gate shop table lists Remedy for 300 Gil/);
-  assert.match(remedyPath?.conditions ?? "", /Neoseeker's search-indexed Disc II Lindblum Dragon's Gate table also lists Remedy for 300 Gil/);
+  assert.match(remedyPath?.conditions ?? "", /RPGClassics' directly readable Disc II Dragon's Gate shop table and FFUniverse's directly readable Swedish Disc II Dragon's Gate Merchant table each list Remedy for 300 Gil/);
+  assert.match(remedyPath?.conditions ?? "", /Neoseeker's search-indexed Disc II Lindblum Dragon's Gate table independently lists Remedy for 300 Gil/);
   assert.doesNotMatch(remedyPath?.conditions ?? "", /GameFAQs Items names the Disc II Dragon's Gate Merchant as a Remedy seller/);
   assert.match(remedyItemsSource?.notes ?? "", /For Remedy, the item row only says it is bought in most late-game item shops; it does not name Dragon's Gate\./);
   assert.match(remedyAtadeoSource?.notes ?? "", /GameFAQs Items says Remedy is bought in most late-game item shops without naming Dragon's Gate/);
@@ -7250,12 +7251,12 @@ test("Final Fantasy Exodus Disc III Daguerreo table links every listed synthesis
   const daguerreoStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.aerial-exploration")
     ?.sections.flatMap((section) => section.steps)
     .find((step) => step.id === "aerial-daguerreo-rank-and-synthesis");
-  assert.equal(blackRobeDisc3?.availability, "window-unverified");
-  assert.match(blackRobeDisc3?.conditions ?? "", /Final Fantasy Exodus's Disc III Daguerreo table lists Black Robe.*live menu and release\/build availability remain unverified/);
+  assert.equal(blackRobeDisc3?.availability, "repeatable");
+  assert.match(blackRobeDisc3?.conditions ?? "", /Final Fantasy Exodus's Disc III Daguerreo table lists Black Robe.*The Disc III route is repeatable in these published tables; current-release live stock remains unverified/);
   assert.ok(!blackRobeDisc4?.sourceIds.includes("ffexodus-synthesis"), "Disc III table evidence is not attached to the Disc IV path");
   assert.equal(goldChokerDaguerreo?.availability, "window-unverified");
   assert.match(goldChokerDaguerreo?.conditions ?? "", /Final Fantasy Exodus.*omits it from its detailed Disc III Daguerreo table.*disc-scoped table-only counterevidence/);
-  assert.match(daguerreoStep?.detail ?? "", /Final Fantasy Exodus's Disc III Daguerreo table also lists Black Robe.*window-unverified/);
+  assert.match(daguerreoStep?.detail ?? "", /Final Fantasy Exodus's Disc III Daguerreo table also lists Black Robe.*source-reported and repeatable, though live-menu and release\/build stock remain unverified/);
 });
 
 test("initial Lindblum synthesis paths crosswalk all six GameFAQs Shops and RPGClassics recipes", () => {

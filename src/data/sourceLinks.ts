@@ -2992,5 +2992,40 @@ export const sourceLinks: SourceLink[] = [
     "id": "memoriasff-ff9-shops",
     "title": "Tiendas — Final Fantasy IX",
     "url": "https://www.memoriasff.com/saga/ff9/tiendas"
+  },
+  {
+    "id": "jegged-catching-frogs",
+    "title": "Final Fantasy IX Side Quests: Catching Frogs",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Side-Quests/Catching-Frogs.html"
+  },
+  {
+    "id": "cavesofnarshe-ff9-zorlin-shape",
+    "title": "Zorlin Shape — item locations and price",
+    "url": "https://www.cavesofnarshe.com/ff9/w_item.php?item=Zorlin+Shape"
+  },
+  {
+    "id": "ffwiki-zorlin-shape",
+    "title": "Zorlin Shape — Final Fantasy IX item entry",
+    "url": "https://finalfantasy.fandom.com/wiki/Zorlin_Shape_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-silver-gloves",
+    "title": "Silver Gloves — Final Fantasy IX item reference",
+    "url": "https://finalfantasy.fandom.com/wiki/Silver_Gloves_%28Final_Fantasy_IX%29"
+  },
+  {
+    "id": "ffwiki-iron-helm",
+    "title": "Iron Helm — Final Fantasy IX item reference",
+    "url": "https://finalfantasy.fandom.com/wiki/Iron_Helm_%28Final_Fantasy_IX%29"
+  },
+  {
+    "id": "ff9-kouryaku-limited-purchases",
+    "title": "Missable purchase periods and locations — Japanese list",
+    "url": "https://ff9.kouryaku.red/mame.html"
+  },
+  {
+    "id": "ffonline-lindblum-dragons-gate",
+    "title": "Lindblum Dragon's Gate — Final Fantasy IX",
+    "url": "https://ffonline.com/ff9/world/Lindblum-Dragons-Gate"
   }
 ];
