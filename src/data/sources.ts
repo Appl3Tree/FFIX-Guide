@@ -588,8 +588,8 @@ export const sources = [
     title: "Final Fantasy IX FAQ/Walkthrough — Neoseeker",
     publisher: "Neoseeker",
     url: "https://www.neoseeker.com/final-fantasy-ix/faqs/1816852-m.html",
-    accessed: "2026-10-26",
-    notes: "Cross-check for the Disc II Chain Mail stock recommendation and synthesis routes. Its search-indexed Tantarian section recommends Devil Killer, Antibody, and Counter if available before the final library fight; direct page retrieval returned 403, so these tips remain secondary and not independently verified. The exact 15-copy Chain Mail preparation remains a partial, route-specific perfect-inventory claim.",
+    accessed: "2026-11-20",
+    notes: "Cross-check for the Disc II Chain Mail stock recommendation and synthesis routes. Its search-indexed Tantarian section recommends Devil Killer, Antibody, and Counter if available before the final library fight; direct page retrieval returned 403, so these tips remain secondary and not independently verified. The exact 15-copy Chain Mail preparation remains a partial, route-specific perfect-inventory claim. Its search-indexed Missable Item Alert #9 also recommends at least four Silver Gloves and three Iron Helms by Summit Station, calling it the last chance for both; direct retrieval returned 403, so this is indexed-only corroboration and does not verify displayed stock or release behavior.",
   },
   {
     id: "neoseeker-item-locations-182566",
