@@ -11,6 +11,7 @@ import { objectiveAppliesToProfile, type PlaythroughProfile } from "../domain/pr
 import type { AppView } from "../domain/navigation";
 
 const LazyItemAbilityReference = lazy(() => import("./ItemAbilityReference"));
+const LazyChocographReference = lazy(() => import("./ChocographReference").then((module) => ({ default: module.ChocographReference })));
 
 function enemyChapterScope(areaId: string) {
   const area = guideAreas.find((chapter) => chapter.id === areaId);
@@ -68,6 +69,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
   const [cardQuery, setCardQuery] = useState("");
   const [enemyKindFilter, setEnemyKindFilter] = useState<"all" | EnemyRecord["kind"]>("all");
   const [itemReferenceLoaded, setItemReferenceLoaded] = useState(false);
+  const [chocographReferenceLoaded, setChocographReferenceLoaded] = useState(false);
   const [abilityReferenceLoaded, setAbilityReferenceLoaded] = useState(false);
   const encounterKindCounts = enemyEncounters.reduce((counts, encounter) => ({ ...counts, [encounter.kind]: counts[encounter.kind] + 1 }), { fixed: 0, boss: 0, "random-pool": 0 });
   const filteredEnemies = enemyRecords.filter((enemy) => {
@@ -305,6 +307,21 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
         </summary>
         {itemReferenceLoaded && <Suspense fallback={<p className="reference-loading" role="status">Loading item catalog…</p>}>
           <LazyItemAbilityReference section="items" profile={profile} onToggleObjective={onToggleObjective} onOpenChapter={onOpenChapter} />
+        </Suspense>}
+      </details>
+      <details className="chocograph-reference-index reference-lazy-section" onToggle={(event) => {
+        if (event.currentTarget.open) setChocographReferenceLoaded(true);
+      }}>
+        <summary className="reference-lazy-summary">
+          <div className="chocograph-reference-index-heading">
+            <div className="eyebrow">CHOCOBO EXPLORATION · MAPS · TREASURE ROUTES</div>
+            <h2 id="chocograph-reference-index-heading">Chocographs</h2>
+            <p>Open to search all 24 maps, their Choco requirements, treasure locations, reward bundles, and shared walkthrough progress.</p>
+          </div>
+          <ChevronDown size={16} aria-hidden="true" />
+        </summary>
+        {chocographReferenceLoaded && <Suspense fallback={<p className="reference-loading" role="status">Loading Chocograph routes…</p>}>
+          <LazyChocographReference profile={profile} onToggleObjective={onToggleObjective} onOpenChapter={onOpenChapter} isObjectiveComplete={isObjectiveComplete} />
         </Suspense>}
       </details>
       <details className="equipment-ability-index reference-lazy-section" onToggle={(event) => {

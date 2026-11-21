@@ -17036,6 +17036,7 @@ if (
   errors.push("The early Lindblum exploration sweep must catalog all rewards from the first two Chocographs and both Pinnacle Rocks chests with their existing objectives and source links.");
 }
 const expectedChocographNumbers = Array.from({ length: 24 }, (_, index) => index + 1);
+const expectedChocographAbilityRewards: Record<number, string> = { 4: "Reef", 12: "Mountain", 14: "Ocean", 20: "Sky" };
 const chocographMapItems = chocographMaps.map((map) => gameItems.find((item) => item.id === `game-item.chocograph-${map.number}`));
 const chocographMapPaths = chocographMaps.map((map) => itemAcquisitionPaths.find((path) => path.id === `item-path.${map.chapterId}.chocograph-${map.number}-map`));
 const chocographMapObjectiveIds = chocographMaps.map(({ number }) => chocographMapObjectiveId(number));
@@ -17053,6 +17054,7 @@ const expectedLagoonMapObjectives = [7, 9, 12, 17, 18, 22].map(chocographMapObje
 if (
   chocographMaps.length !== 24 || chocographMaps.some((map, index) => map.number !== expectedChocographNumbers[index]) ||
   new Set(chocographMaps.map((map) => map.slug)).size !== 24 ||
+  chocographMaps.some((map) => !map.mapClue.trim() || !map.meneHint.trim() || map.rewardAbility !== (expectedChocographAbilityRewards[map.number] ?? null)) ||
   chocographItemRewardPaths.length !== 38 || new Set(chocographItemRewardPaths.map((path) => path.id)).size !== 38 ||
   chocographItemRewardPaths.some((path) => path.method !== "chocograph" || path.quantity < 1 || !path.itemId.startsWith("game-item.") || !gameItems.find((item) => item.id === path.itemId)?.sourceIds.includes("gamefaqs-chocobo-hot-cold-71891") || !path.sourceIds.includes("gamefaqs-chocobo-hot-cold-71891") || !path.conditions?.includes("one-time Chocograph") || !path.walkthroughObjectiveIds?.length || path.walkthroughObjectiveIds.some((objectiveId) => !objectives.some((objective) => objective.id === objectiveId))) ||
   physicalChocographRewardPaths.length !== 72 ||
@@ -17073,7 +17075,7 @@ if (
   !chocographSkyStep?.objectiveIds?.includes(chocographPieceObjectiveId) || !chocographSkyStep?.objectiveIds?.includes(chocographMapObjectiveId(20)) ||
   ![21, 23, 24].every((number) => chocographAirGardenStep?.objectiveIds?.includes(chocographMapObjectiveId(number)))
 ) {
-  errors.push("The Chocograph collection must keep all 24 excavated maps distinct from their world-map treasures, catalog six staged Chocograph Pieces and all 72 physical treasure rewards, and link each record to its objective, walkthrough step, and sources while preserving ability disputes.");
+  errors.push("The Chocograph collection must keep all 24 excavated maps distinct from their world-map treasures, include a clue, Mene hint, and correct Choco ability reward for each map, catalog six staged Chocograph Pieces and all 72 physical treasure rewards, and link each record to its objective, walkthrough step, and sources while preserving ability disputes.");
 }
 const trenoShopWindowObjective = objectivesById.get("disc-2.treno.shop-stock-window");
 const trenoShopWindowStep = walkthroughChapters
