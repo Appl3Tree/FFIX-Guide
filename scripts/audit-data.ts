@@ -1558,6 +1558,8 @@ const trenoFirstSixCutoff = cutoffsById.get("cutoff.treno-first-visit.ates");
 const trenoFinalAteCutoff = cutoffsById.get("cutoff.treno.tower-exit-crime-and-punishment");
 const balambGardenTrenoAteSource = sources.find((source) => source.id === "balambgarden-treno-ate");
 const kouryakukuukanTrenoAteSource = sources.find((source) => source.id === "kouryakukuukan-treno-ate");
+const kinkomaTrenoAteSource = sources.find((source) => source.id === "kinkoma-ate-guide");
+const atwikiXboxOneAchievementsSource = sources.find((source) => source.id === "atwiki-xboxone-achievements");
 const trenoAteSection = walkthroughChapters
   .flatMap((chapter) => chapter.sections)
   .find((section) => section.id === "treno-ate-route");
@@ -1581,12 +1583,14 @@ if (
   trenoFinalAteCutoff?.certainty !== "source-supported" ||
   !trenoFinalAteCutoff.trigger.includes("After Doctor Tot opens") ||
   !trenoFinalAteCutoff.trigger.includes("before entering Gargan Roo") ||
-  !trenoFinalAteCutoff.trigger.includes("safest source-supported route") ||
-  !trenoFinalAteCutoff.trigger.includes("entry closes the event") ||
-  !trenoFinalAteCutoff.trigger.includes("descending once, climbing back up") ||
-  !trenoFinalAteCutoff.trigger.includes("Treat recovery after first entry as disputed") ||
+  !trenoFinalAteCutoff.trigger.includes("this is the safest route") ||
+  !trenoFinalAteCutoff.trigger.includes("first Gargant ride") ||
+  !trenoFinalAteCutoff.trigger.includes("Puki guide instead warns that entry closes the event") ||
+  !trenoFinalAteCutoff.trigger.includes("post-entry recovery window is disputed") ||
   !trenoFinalAteCutoff.sourceIds.includes("balambgarden-treno-ate") ||
   !trenoFinalAteCutoff.sourceIds.includes("kouryakukuukan-treno-ate") ||
+  !trenoFinalAteCutoff.sourceIds.includes("kinkoma-ate-guide") ||
+  !trenoFinalAteCutoff.sourceIds.includes("atwiki-xboxone-achievements") ||
   trenoFinalAteCutoff.missableIds.length !== 1 ||
   trenoFinalAteCutoff.missableIds[0] !== trenoAteWarning?.id ||
   !["gamefaqs-treno-71891", "jegged-treno", "gamerguides-treno", "elitegrindlab-treno", "trophieshunter-movie-critic"].every((sourceId) => trenoFinalAteCutoff.sourceIds.includes(sourceId)) ||
@@ -1604,20 +1608,31 @@ if (
   !trenoAteWarning.note.includes("underlying guide is not identified") ||
   !trenoAteWarning.recovery.includes("not verified rescue guarantees") ||
   !trenoAteWarning.recovery.includes("one Steam discussion report it is forced/automatic") ||
-  !trenoAteWarning.recovery.includes("Jegged and a Trophies Hunter guide variant document climbing back up and exiting after descending once") ||
+  !trenoAteWarning.recovery.includes("Kinkoma's PS4 guide lists disappearance at the first Gargant ride") ||
+  !trenoAteWarning.recovery.includes("the Xbox One @wiki guide says to return to the Corridor after entering Gargan Roo") ||
   !trenoAteWarning.sourceIds.includes("steam-treno-ate-discussion") ||
   !trenoAteWarning.sourceIds.includes("steam-community-ate-guide") ||
   !trenoAteWarning.sourceIds.includes("rpgclassics-treno") ||
   !trenoAteWarning.sourceIds.includes("balambgarden-treno-ate") ||
   !trenoAteWarning.sourceIds.includes("kouryakukuukan-treno-ate") ||
+  !trenoAteWarning.sourceIds.includes("kinkoma-ate-guide") ||
+  !trenoAteWarning.sourceIds.includes("atwiki-xboxone-achievements") ||
   !objectivesById.get("disc-2.treno.ates")?.sourceIds.includes("balambgarden-treno-ate") ||
   !objectivesById.get("disc-2.treno.ates")?.sourceIds.includes("kouryakukuukan-treno-ate") ||
+  !objectivesById.get("disc-2.treno.ates")?.sourceIds.includes("kinkoma-ate-guide") ||
+  !objectivesById.get("disc-2.treno.ates")?.sourceIds.includes("atwiki-xboxone-achievements") ||
   !kouryakukuukanTrenoAteSource?.notes.includes("repeated PS4 saves and reloads") ||
   !kouryakukuukanTrenoAteSource.notes.includes("recovery after first entry remains disputed") ||
+  !kinkomaTrenoAteSource?.notes.includes("disappearance point as boarding the Gargant") ||
+  !kinkomaTrenoAteSource.notes.includes("conflicts with the PS4-focused Puki guide") ||
+  !atwikiXboxOneAchievementsSource?.notes.includes("return to Treno's Corridor after entering Gargan Roo") ||
+  !atwikiXboxOneAchievementsSource.notes.includes("difference does not prove platform-specific behavior") ||
   !balambGardenTrenoAteSource?.notes.includes("after obtaining Supersoft in Doctor Tot's Tower") ||
   !balambGardenTrenoAteSource.notes.includes("gives no platform/build or prompt-versus-automatic playback information") ||
   !trenoCrimeSection?.sourceIds.includes("balambgarden-treno-ate") ||
   !trenoCrimeSection?.sourceIds.includes("kouryakukuukan-treno-ate") ||
+  !trenoCrimeSection?.sourceIds.includes("kinkoma-ate-guide") ||
+  !trenoCrimeSection?.sourceIds.includes("atwiki-xboxone-achievements") ||
   !trenoFirstSixStep?.detail.includes("GameFAQs 79143 distinguishes an early selectable viewing opportunity from a forced fallback") ||
   !trenoFirstSixStep.detail.includes("Jegged calls the scene optional") ||
   !trenoFirstSixStep.detail.includes("no accessed route verifies that fallback") ||
@@ -1625,10 +1640,12 @@ if (
   trenoCrimeStep?.kind !== "cutoff" ||
   !trenoCrimeStep.text.includes("After Doctor Tot opens the hatch") ||
   !trenoCrimeStep.text.includes("If you have already entered") ||
+  !trenoCrimeStep.text.includes("before boarding a Gargant") ||
   !trenoCrimeStep.detail.includes("RPGClassics calls it a hidden ATE") ||
   !trenoCrimeStep.detail.includes("The PS4-focused Puki trophy guide says to return after Supersoft without entering Gargan Roo") ||
-  !trenoCrimeStep.detail.includes("first entry closes the route") ||
-  !trenoCrimeStep.detail.includes("without entering Gargan Roo") ||
+  !trenoCrimeStep.detail.includes("Kinkoma's PS4 ATE table says the event becomes available") ||
+  !trenoCrimeStep.detail.includes("the Xbox One @wiki guide says to return to the Corridor after entering Gargan Roo") ||
+  !trenoCrimeStep.detail.includes("possible recovery before the first Gargant ride") ||
   !trenoCrimeStep.detail.includes("supporting player-selected mode only by inference") ||
   !trenoCrimeStep.detail.includes("Event-specific sources do not directly describe the prompt or establish release/build behavior")
 ) {
@@ -1968,8 +1985,11 @@ if (
   !trenoCrimeAndPunishmentEvent.sourceIds.includes("gamerguides-movie-critic-guide") ||
   !trenoCrimeAndPunishmentEvent.sourceIds.includes("balambgarden-treno-ate") ||
   !trenoCrimeAndPunishmentEvent.sourceIds.includes("kouryakukuukan-treno-ate") ||
-  !trenoCrimeAndPunishmentEvent.note?.includes("The PS4-focused Puki trophy guide says to return to Treno after receiving Supersoft without entering Gargan Roo") ||
-  !trenoCrimeAndPunishmentEvent.note?.includes("recovery after entry is disputed") ||
+  !trenoCrimeAndPunishmentEvent.sourceIds.includes("kinkoma-ate-guide") ||
+  !trenoCrimeAndPunishmentEvent.sourceIds.includes("atwiki-xboxone-achievements") ||
+  !trenoCrimeAndPunishmentEvent.note?.includes("Kinkoma's PS4 ATE table instead lists the event as available after the route opens") ||
+  !trenoCrimeAndPunishmentEvent.note?.includes("the Xbox One @wiki guide says to return to the Corridor after entering Gargan Roo") ||
+  !trenoCrimeAndPunishmentEvent.note?.includes("conflict about whether first entry closes the event") ||
   !trenoCrimeAndPunishmentEvent.note?.includes("Final Fantasy Wiki's indexed ATE list says the event may be missed") ||
   !trenoCrimeAndPunishmentEvent.note.includes("supports player-selected mode only by inference") ||
   !trenoCrimeAndPunishmentEvent.note.includes("route windows, not the exact optional prompt or automatic playback behavior")

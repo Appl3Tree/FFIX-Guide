@@ -1959,6 +1959,16 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://kouryakukuukan-puki.com/ff9-ate/amp/"
   },
   {
+    "id": "kinkoma-ate-guide",
+    "title": "Everyone's Actions trophy guide — 79 ATE route",
+    "url": "https://kinkoma.com/ff9-ate/"
+  },
+  {
+    "id": "atwiki-xboxone-achievements",
+    "title": "Final Fantasy IX — Xbox One achievements guide",
+    "url": "https://w.atwiki.jp/xboxonescore/pages/685.html"
+  },
+  {
     "id": "rpgclassics-treno",
     "title": "Dark City Treno — Disc II walkthrough",
     "url": "https://shrines.rpgclassics.com/psx/ffix/treno.shtml"

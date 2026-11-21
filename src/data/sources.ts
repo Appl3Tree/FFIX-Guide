@@ -3176,6 +3176,22 @@ export const sources = [
     notes: "The author says the guide was developed after repeated PS4 saves and reloads while pursuing the 79-ATE trophy. It directs the player to obtain Supersoft and return to Treno without entering Gargan Roo, warning that the event cannot be seen after entering. This is PS4-scoped route/cutoff evidence, not prompt-versus-automatic confirmation or a build-specific check. The cutoff conflicts with Jegged and a Trophies Hunter guide variant, which document descending once, climbing back up, and exiting the tower for the event; recovery after first entry remains disputed.",
   },
   {
+    id: "kinkoma-ate-guide",
+    title: "Everyone's Actions trophy guide — 79 ATE route",
+    publisher: "Kinkoma",
+    url: "https://kinkoma.com/ff9-ate/",
+    accessed: "2026-11-21",
+    notes: "PS4 trophy guide (published 2017-10-07; updated 2018-12-03). Its Crime and Punishment row says it becomes available after the Gargan Roo route opens and Steiner returns to the Corridor; it says the event cannot be viewed inside Tot's house or its stairs and lists its disappearance point as boarding the Gargant in Gargan Roo. This supports an apparent post-descent return window until that ride, but it conflicts with the PS4-focused Puki guide's warning that entering Gargan Roo closes the event. Keep pre-descent as the safe route; the row does not establish prompt mode or build-specific behavior.",
+  },
+  {
+    id: "atwiki-xboxone-achievements",
+    title: "Final Fantasy IX — Xbox One achievements guide",
+    publisher: "@wiki (atwiki)",
+    url: "https://w.atwiki.jp/xboxonescore/pages/685.html",
+    accessed: "2026-11-21",
+    notes: "Xbox One achievements guide says to return to Treno's Corridor after entering Gargan Roo to trigger Crime and Punishment. This supports a post-entry return route in an Xbox-labeled guide, but does not identify a build or provide a gameplay capture. It conflicts with the PS4-focused Puki guide's entry cutoff; the difference does not prove platform-specific behavior. Use the pre-descent exit as the conservative route and treat recovery as source-disputed.",
+  },
+  {
     id: "rpgclassics-treno",
     title: "Dark City Treno — Disc II walkthrough",
     publisher: "RPGClassics",
