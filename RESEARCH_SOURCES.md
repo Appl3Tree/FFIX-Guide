@@ -1,3 +1,8 @@
+## Alexandria Disc III Linen Cuirass French PAL table cross-check (2026-11-21)
+
+- [Seven Heavens' French PAL walkthrough hosted by Neoseeker](https://www.neoseeker.com/final-fantasy-ix/faqs/116471-fr.html) has a Disc III Alexandria armory table listing Armure de lin (Linen Cuirass) for 800 Gil. The table adds an indexed positive listing alongside DrSlice's Alexandria Disc III row. Direct page retrieval returned 403, so this remains search-indexed published-table evidence, not a live-menu result.
+- GameFAQs Items/Shops, Final Fantasy Wiki, icksmehl, _ATadeo_, Rapla, Opa-Til, FFDic, FFSKY, and Syumimania omit Alexandria from their reviewed seller/location tables. Those differences do not prove the live shop lacks the item. Keep the path `window-unverified` and confirm only from the displayed menu if playing; current-release behavior remains unknown. FFIX remains uninstalled; no CrossOver or game access was used.
+
 ## Magician Robe Alexandria Disc III synthesis route (2026-11-21)
 
 - [FFMASTER's Japanese robe item list](https://www.ffmaster.jp/ff9/bougu3_2.htm) names Alexandria (3) as a Magician Robe synthesis seller. Its item row displays a 4,000 value under the sale-price heading; it does not state the synthesis fee. The page calls its entries main acquisition methods and warns that shop/synthesis timing can vary with story progression.

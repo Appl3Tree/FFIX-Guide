@@ -1280,6 +1280,14 @@ export const sources = [
     notes: "The search-indexed article lists Glass Armlet for 250 Gil in Dragoos' Armory and the Disc II table, but omits it from the Disc III–IV Weapon/Medicine Shop table. It also lists Linen Cuirass for 800 Gil in the general Dragoos' Armory table but omits it from the separate Disc II Dragoos' Weapon Shop table. Its search-indexed Lindblum page's separate Dragon's Gate Merchant table omits Hi-Potion; the section does not label the disc, and direct page retrieval returned 403. Treat these as published-table differences, not proof of shop availability or absence on a particular build.",
   },
   {
+    id: "neoseeker-walkthrough-116471-fr",
+    title: "Final Fantasy IX FAQ/Walkthrough (French) v0.85",
+    publisher: "Seven Heavens (hosted by Neoseeker)",
+    url: "https://www.neoseeker.com/final-fantasy-ix/faqs/116471-fr.html",
+    accessed: "2026-11-21",
+    notes: "The search-indexed French guide by Seven Heavens identifies the game version as PAL and lists Armure de lin for 800 Gil in its Alexandria Disc III armory table. The localized item maps to Linen Cuirass by name and price. Direct page retrieval returned 403, so treat this as indexed published-table evidence only; it does not verify live stock or current-release behavior.",
+  },
+  {
     id: "cour89-lindblum-shops",
     title: "Lindblum Shops and Synthesis — FF9 Complete Guide",
     publisher: "Cour89",
