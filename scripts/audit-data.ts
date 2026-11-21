@@ -16466,8 +16466,14 @@ const gamersWikiLimitedItemsLink = sourceLinks.find((source) => source.id === "g
 if (
   zorlinShapeDisc4Candidate?.availability !== "window-unverified" ||
   !zorlinShapeDisc4Candidate.conditions?.includes("Gamers Wiki's Disc III-only shop-equipment list") ||
+  !zorlinShapeDisc4Candidate.sourceIds.includes("gamefaqs-equipment-33383") ||
+  !zorlinShapeDisc4Candidate.conditions.includes("GameFAQs' directly opened PlayStation Equipment List row prices Zorlin Shape at 6,000 Gil") ||
+  !zorlinShapeDisc4Candidate.conditions.includes("this item-list omission is table-only counterevidence, not a live-menu check") ||
   !zorlinShapeDisc4Candidate.sourceIds.includes("gamerswiki-limited-items") ||
+  !zorlinShapeDisc3Path?.sourceIds.includes("gamefaqs-equipment-33383") ||
+  !zorlinShapeDisc3Path.conditions.includes("directly opened PlayStation Equipment List also prices Zorlin Shape at 6,000 Gil") ||
   !zorlinShapeDisc3Path?.sourceIds.includes("gamerswiki-limited-items") ||
+  !zorlinShapeItem?.sourceIds.includes("gamefaqs-equipment-33383") ||
   !zorlinShapeItem?.sourceIds.includes("gamerswiki-limited-items") ||
   tigerFangsDisc4CandidatePath?.availability !== "window-unverified" ||
   !tigerFangsDisc4CandidatePath.conditions?.includes("Gamers Wiki's Disc III-only shop-equipment list") ||
@@ -16478,7 +16484,10 @@ if (
   !disc4UpdatedShopsObjective?.sourceIds.includes("gamerswiki-limited-items") ||
   !disc4ReturnShopSection?.sourceIds.includes("gamerswiki-limited-items") ||
   !disc4ZorlinShopStep?.text.includes("Tiger Fangs (13,500 Gil)") ||
+  !disc4ZorlinShopStep.text.includes("GameFAQs' PlayStation Equipment List row lists Zorlin Shape's 6,000-Gil Disc III sellers only") ||
   !disc4ZorlinShopStep.text.includes("Gamers Wiki is the same publisher") ||
+  !disc4ZorlinShopStep.detail?.includes("Esto Gaza after Desert Palace, Daguerreo, and Moorock's Mogshop in Bran Bal on Disc III only") ||
+  !sources.find((source) => source.id === "gamefaqs-equipment-33383")?.notes.includes("Its Zorlin Shape row prices the item at 6,000 Gil") ||
   !gamersWikiLimitedItemsSource?.notes.includes("no independent source lineage is assumed") ||
   !sources.find((source) => source.id === "gamefaqs-equipment-33383")?.notes.includes("the directly opened item row names Daguerreo on Disc III only") ||
   !gamersWikiLimitedItemsLink

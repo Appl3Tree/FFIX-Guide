@@ -2170,3 +2170,9 @@ Item-target quantity correction (2026-10-30): GameFAQs' Need heading groups two 
 
 - The original-PlayStation GameFAQs walkthrough identifies Zidane's opening naming prompt but does not say this is the only rename opportunity. GameFAQs' [PlayStation Supplemental Guide](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/78369) and [RPGClassics' Secrets reference](https://shrines.rpgclassics.com/psx/ffix/secrets.shtml) both document using the later Namingway Card with Daguerreo's researcher to rename a character, including Zidane.
 - Removed the unsupported “changeable only here” statement from the Alexandria opening and kept the later route explicitly scoped to published PlayStation guidance. Newer-release behavior remains unverified; no gameplay or install was used.
+
+## Zorlin Shape's disputed Disc IV Daguerreo listing (2026-11-21)
+
+- [GameFAQs' PlayStation Equipment List](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/33383) directly lists Zorlin Shape at 6,000 Gil and names Esto Gaza after Desert Palace, Daguerreo, and Moorock's Mogshop in Bran Bal on Disc III. Its item row does not name a Disc IV seller.
+- The separate [GameFAQs Shops guide](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops) has an earlier generic Daguerreo row at 2,300 Gil, but the later explicit Disc IV Daguerreo weapon table omits Zorlin Shape. The earlier row does not establish Disc IV stock.
+- [Caves of Narshe's Disc IV map](https://www.cavesofnarshe.com/ff9/map.php?disc=4) lists Zorlin Shape at Daguerreo for 6,000 Gil. Its map and item page are from the same publisher. Keep this as conflicting published-table evidence; the acquisition candidate remains `window-unverified`, and no source here verifies a live menu or stock by modern release/build. No game or CrossOver access was used.
