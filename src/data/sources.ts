@@ -2244,8 +2244,8 @@ export const sources = [
     title: "Final Fantasy IX Official Strategy Guide — sample pages",
     publisher: "Piggyback",
     url: "https://www.piggyback.com/en/wp-content/uploads/sites/7/2020/04/FFIX_E_SamplePages.pdf",
-    accessed: "2026-10-30",
-    notes: "Official strategy-guide sample pages list Zidane's and Garnet/Dagger's action-ability AP requirements, including 85 AP for Lucky Seven, and the weapon pages list related equipment abilities. Almar's Guide instead lists Lucky Seven at 55 AP; the value conflict is retained in the action-ability reference. The sample does not establish release-by-release behavior or the player's current mastery state.",
+    accessed: "2026-11-20",
+    notes: "Official strategy-guide sample pages list Zidane's and Garnet/Dagger's action-ability AP requirements, including 85 AP for Lucky Seven, and the weapon pages list related equipment abilities. The weapon table defines its buy-price column and lists Zorlin Shape at 6,000 Gil, corroborating that item price without identifying a seller, disc, or live inventory. Almar's Guide instead lists Lucky Seven at 55 AP; the value conflict is retained in the action-ability reference. The sample does not establish release-by-release behavior or the player's current mastery state.",
   },
   {
     id: "almar-ffix-abilities",

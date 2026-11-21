@@ -10,6 +10,11 @@
 
 # Research sources and method
 
+## Piggyback Zorlin Shape purchase-price cross-check (2026-11-20)
+
+- Piggyback's [official strategy-guide sample](https://www.piggyback.com/en/wp-content/uploads/sites/7/2020/04/FFIX_E_SamplePages.pdf) defines its weapon table's “Price when bought” column and lists Zorlin Shape at 6,000 Gil. This independently supports the buy price shown by DrSlice, RPGClassics, Opa-Til, and other item references.
+- Piggyback does not identify a seller or disc in this table, so it does not resolve GameFAQs Shops' 2,300-Gil seller rows or the disputed Disc IV Daguerreo route. Linked it only as price evidence to the item and relevant Zorlin Shape paths; keep the Disc IV candidate `window-unverified`.
+
 ## Opa-Til Treno Disc II–IV stock cross-check (2026-11-20)
 
 - Opa-Til's directly readable [Treno map](https://ff9.opatil.com/map/m26.html) has separate Disc II and Disc III–IV shop tables. Both list Linen Cuirass for 800 Gil. The Disc II table lists Glass Armlet for 250 Gil; the later table omits it.
