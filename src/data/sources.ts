@@ -1413,7 +1413,7 @@ export const sources = [
     publisher: "Gamers Wiki",
     url: "https://ff9.gamers-wiki.jp/extra/missable/",
     accessed: "2026-11-21",
-    notes: "The page's Disc III-only shop-equipment section says Daguerreo's stock changes on Disc IV and lists Zorlin Shape at Esto Gaza, Daguerreo, Bran Bal, and Pandemonium on Disc III. This adds a table-scoped conflict with Caves of Narshe's positive Disc IV Daguerreo listing. The same publisher has a separately registered synthesis table, so no independent source lineage is assumed. The page does not identify a platform/build or report a live menu check.",
+    notes: "The page's Disc III-only shop-equipment section says Daguerreo's stock changes on Disc IV and lists Zorlin Shape at Esto Gaza, Daguerreo, Bran Bal, and Pandemonium on Disc III, and Tiger Fangs at Daguerreo on Disc III. These item rows add table-scoped conflicts with Caves of Narshe's positive Disc IV Daguerreo listings. The same publisher has a separately registered synthesis table, so no independent source lineage is assumed. The page does not identify a platform/build or report a live menu check.",
   },
   {
     id: "game8-lindblum-post-attack",

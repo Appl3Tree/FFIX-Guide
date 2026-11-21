@@ -16033,13 +16033,19 @@ if (
   !zorlinShapeDisc4Candidate.sourceIds.includes("gamerswiki-limited-items") ||
   !zorlinShapeDisc3Path?.sourceIds.includes("gamerswiki-limited-items") ||
   !zorlinShapeItem?.sourceIds.includes("gamerswiki-limited-items") ||
+  tigerFangsDisc4CandidatePath?.availability !== "window-unverified" ||
+  !tigerFangsDisc4CandidatePath.conditions?.includes("Gamers Wiki's Disc III-only shop-equipment list") ||
+  !tigerFangsDisc4CandidatePath.sourceIds.includes("gamerswiki-limited-items") ||
+  !tigerFangsShopPath?.sourceIds.includes("gamerswiki-limited-items") ||
+  !tigerFangsItem?.sourceIds.includes("gamerswiki-limited-items") ||
   !disc4UpdatedShopsObjective?.sourceIds.includes("gamerswiki-limited-items") ||
   !disc4ReturnShopSection?.sourceIds.includes("gamerswiki-limited-items") ||
-  !disc4ZorlinShopStep?.text.includes("Gamers Wiki is the same publisher") ||
+  !disc4ZorlinShopStep?.text.includes("Tiger Fangs (13,500 Gil)") ||
+  !disc4ZorlinShopStep.text.includes("Gamers Wiki is the same publisher") ||
   !gamersWikiLimitedItemsSource?.notes.includes("no independent source lineage is assumed") ||
   !gamersWikiLimitedItemsLink
 ) {
-  errors.push("Gamers Wiki's Disc III-only Zorlin Shape table must be linked across the disputed Disc IV candidate, Disc III path, item, Disc IV objective, walkthrough, citation registry, and audit without promoting the seller window to verified.");
+  errors.push("Gamers Wiki's Disc III-only Zorlin Shape and Tiger Fangs rows must be linked across the disputed Disc IV candidates, Disc III paths, items, Disc IV objective, walkthrough, citation registry, and audit without promoting the seller windows to verified.");
 }
 const finalStockAbilityWarning = missablesById.get("missable.disc-3.preparing-to-leave.final-stock-ability-review");
 const finalStockAbilityObjective = objectives.find((objective) => objective.id === "disc-3.preparing-to-leave.final-stock-ability-review");
