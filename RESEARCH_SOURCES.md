@@ -200,6 +200,8 @@
 - Final Fantasy Wiki's [indexed ATE list](https://finalfantasy.fandom.com/wiki/Active_Time_Event) says Crime And Punishment is missable if the player descends to Gargan Roo without leaving the tower. It corroborates the cutoff, but the indexed event entry does not resolve prompt versus automatic playback or whether the first descent alone closes the window. Direct retrieval was blocked by robots.txt, so use it as indexed secondary evidence only.
 - The walkthrough now says to leave the tower, view the event if prompted, and confirm it before continuing through Gargan Roo. Direct prompt, gameplay, and release verification remain open; no game installation or CrossOver access was used.
 
+- The readable [VGR no-spoiler walkthrough mirror](https://github.com/dammit9x/vgr/blob/master/faqs/Final-Fantasy-IX-no-spoiler-walkthrough.txt) says to exit the tower back to the Walkway after Doctor Tot invites Steiner down the ladder; it calls the event Crime and Punishment. This independently supports the route cue but does not specify a prompt or automatic playback, and the mirror does not identify a release. The event remains `player-selected` by Gamer Guides' chart convention, not direct playback evidence.
+
 ## Disc II Lindblum Ice Brand item-label reconciliation (2026-11-06)
 
 - Final Fantasy Wiki's [Lindblum shop page](https://finalfantasy.fandom.com/wiki/Lindblum_(Final_Fantasy_IX)) labels the Disc II 3,780-Gil row Iron Sword, though its initial Dragoos' Armory list prices Iron Sword at 660 Gil. Its [Ice Brand entry](https://finalfantasy.fandom.com/wiki/Ice_Brand_(Final_Fantasy_IX)) instead lists a 3,780-Gil Disc II Lindblum purchase. This establishes an internal page conflict; the item page is not independent corroboration.
