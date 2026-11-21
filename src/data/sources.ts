@@ -3136,6 +3136,14 @@ export const sources = [
     notes: "Independent ATE route and item sweep; covers Power Belt capture, fountain Gemini, slum Yeti Card and Taurus, Mogrich, shop and synthesis stock, Griffin challenge reward, Mythril Dagger, Supersoft, and final Crime and Punishment ATE. Its route has Steiner descend the newly opened Gargan Roo ladder, climb back up, and leave Doctor Tot's Tower for the final ATE before descending to continue. For the Griffin it recommends Steiner with Blood Sword, Gold Choker, and Bird Killer; it says the setup can win in two or three hits even at lower levels and does not set a party-level requirement. Its route calls the first five Treno events ATEs to activate/view and directs players to watch them; it separately says Crime and Punishment appears after exiting the tower.",
   },
   {
+    id: "balambgarden-treno-ate",
+    title: "Dicas e truques — Final Fantasy IX",
+    publisher: "Balamb Garden",
+    url: "https://www.balambgarden.com.br/ff9/dicas-e-truques",
+    accessed: "2026-11-20",
+    notes: "Directly accessible Portuguese tips say that on the first Treno visit, after obtaining Supersoft in Doctor Tot's Tower and after the hatch opens, the player should not descend the ladder; instead leave the tower and view Crime and Punishment. This independently supports the conservative pre-descent route. The page is undated and gives no platform/build or prompt-versus-automatic playback information; use it for route timing only.",
+  },
+  {
     id: "rpgclassics-treno",
     title: "Dark City Treno — Disc II walkthrough",
     publisher: "RPGClassics",

@@ -1,3 +1,8 @@
+## Balamb Garden Treno Crime and Punishment route cross-check (2026-11-20)
+
+- [Balamb Garden's Portuguese tips](https://www.balambgarden.com.br/ff9/dicas-e-truques) say that on Treno's first visit, after obtaining Supersoft and opening Doctor Tot's hatch, the player should leave the tower rather than descend the ladder, then view Crime and Punishment. This independently supports the conservative pre-descent route.
+- The page is undated and identifies no platform/build or prompt-versus-automatic behavior. Use it for route timing only; it does not confirm live behavior or release parity. FFIX remains uninstalled per owner preference; no CrossOver or gameplay access was used.
+
 ## Dragon's Gate Hi-Potion item-specific timing cross-check (2026-11-20)
 
 - Final Fantasy Wiki's directly accessible [Hi-Potion item page](https://finalfantasy.fandom.com/wiki/Hi-Potion_(Final_Fantasy_IX)) lists the item as purchasable at “Black Mage Village and beyond” and gives a general 200-Gil value. This item-specific availability summary adds timing counterevidence to Quest Compendium's undated positive Dragon's Gate listing.

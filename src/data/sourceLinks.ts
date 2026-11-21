@@ -1934,6 +1934,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://jegged.com/Games/Final-Fantasy-IX/Walkthrough/Disc-2/12-Treno.html"
   },
   {
+    "id": "balambgarden-treno-ate",
+    "title": "Dicas e truques — Final Fantasy IX",
+    "url": "https://www.balambgarden.com.br/ff9/dicas-e-truques"
+  },
+  {
     "id": "rpgclassics-treno",
     "title": "Dark City Treno — Disc II walkthrough",
     "url": "https://shrines.rpgclassics.com/psx/ffix/treno.shtml"
