@@ -3544,7 +3544,7 @@ const objectiveRecords: GameObjective[] = [
     id: "disc-4.return-to-gaia.burmecia-pickup-sweep",
     title: "Recover the documented old Burmecia pickups while visiting Atla on Disc IV",
     category: "collection",
-    sourceIds: ["megane-kangaroo-disc4-burmecia-recovery", "ffwiki-translations", "ff9-kouryaku-disc4", "gamefaqs-return-to-gaia-71891"],
+    sourceIds: ["megane-kangaroo-disc4-burmecia-recovery", "ffwiki-translations", "ff9-kouryaku-disc4", "gamefaqs-return-to-gaia-71891", "gamefaqs-perfect-game-41181"],
     chapterIds: ["disc-4.return-to-gaia"],
     profileIds: ["comprehensive", "custom", "perfect"],
     verification: "partial",

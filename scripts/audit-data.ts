@@ -4033,9 +4033,12 @@ if (
   || !japaneseSoftSource.notes.includes("lists a 100-Gil price")
   || !burmeciaDisc4PickupObjective?.sourceIds.includes("megane-kangaroo-disc4-burmecia-recovery")
   || !burmeciaDisc4PickupObjective.sourceIds.includes("ffwiki-translations")
+  || !burmeciaDisc4PickupObjective.sourceIds.includes("gamefaqs-perfect-game-41181")
   || !burmeciaDisc4PickupObjective.chapterIds?.includes("disc-4.return-to-gaia")
   || burmeciaDisc4PickupSteps.length !== 1
   || !burmeciaDisc4PickupSteps[0].text.includes("Cancer, two Soft items, Ether, Phoenix Down, and Tent")
+  || !burmeciaDisc4PickupSteps[0].detail?.includes("Potion in the left Residence, Mythril Spear in the Armory, Lightning Staff in the Vault, and Germinas Boots")
+  || !burmeciaDisc4PickupSteps[0].detail?.includes("not a complete Disc IV recovery checklist")
   || burmeciaDisc4PickupPaths.some((path) =>
     !path
     || path.chapterId !== "disc-4.return-to-gaia"
