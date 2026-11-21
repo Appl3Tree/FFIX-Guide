@@ -485,7 +485,7 @@ export const sourceLinks: SourceLink[] = [
   },
   {
     "id": "gamefaqs-boss-guide-37182",
-    "title": "Battle Arena — Final Fantasy IX walkthrough",
+    "title": "Guide and Walkthrough — Final Fantasy IX",
     "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/37182"
   },
   {

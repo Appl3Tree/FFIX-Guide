@@ -156,6 +156,11 @@
 - The [BradyGames official guide scan](https://fliphtml5.com/qafok/tsip/Final_Fantasy_IX_Bradygames_Strategy_Guide_text/) places a Dragoos' Weapon Shop table on page 114 in its Disc Two Lindblum in Ruins section. The table lists adjacent weapon and armor stock but omits Linen Cuirass. [GameFAQs Shops](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops) lists the item for 800 Gil in the Disc II Dragoos' table, so the published tables conflict.
 - Treat the BradyGames omission as table-scoped counterevidence, not proof the live shop lacks the item. The path stays `window-unverified`; the scan does not verify a live menu or current-release behavior. The source is linked to the item path, recovery objective, walkthrough, source catalog, and audit guard. FFIX remains uninstalled; no CrossOver or gameplay access was used.
 
+## GameFAQs Masvega Disc IV Black Cat synthesis-table cross-check (2026-11-21)
+
+- Masvega's [PlayStation guide and walkthrough on GameFAQs](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/37182) has a separately labeled “Black Mage Village Synthesis Shop (Disc 4)” table. It lists many products, including Light Robe, and omits Cotton Robe, Silk Robe, Magician Robe, Glutton's Robe, White Robe, and Black Robe.
+- Linked this table-scoped comparison to all six Disc IV Black Cat candidate paths and the shared stock walkthrough/objective. The omission is counterevidence only; these routes remain `window-unverified` because the table does not prove the live menu is exhaustive or verify another release/build.
+
 ## BradyGames Disc IV Black Cat robe-table cross-check (2026-11-21)
 
 - The [BradyGames official guide scan](https://fliphtml5.com/qafok/tsip/Final_Fantasy_IX_Bradygames_Strategy_Guide_text/) places its page 184 Black Cat Synthesis Shop table in the Disc Four Black Mage Village section. The table lists many recipes, including Light Robe, but does not list Cotton Robe, Silk Robe, Magician Robe, Glutton's Robe, White Robe, or Black Robe as outputs.

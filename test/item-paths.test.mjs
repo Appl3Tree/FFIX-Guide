@@ -7472,3 +7472,40 @@ test("Disc II Lindblum's 3,780-Gil weapon is cataloged as Ice Brand, not a secon
   assert.ok(lindblumObjective?.sourceIds.includes("gorillawiki-lindblum-shops"));
   assert.match(shoppingStep?.detail ?? "", /Treat this as an internal page-label conflict, not a second Iron Sword route/);
 });
+
+test("Masvega's Disc IV Black Cat table adds scoped counterevidence to all six robe candidates", () => {
+  const source = sources.find((entry) => entry.id === "gamefaqs-boss-guide-37182");
+  const objective = objectives.find((entry) => entry.id === "disc-4.return-to-gaia.updated-shops");
+  const section = walkthroughChapters
+    .find((chapter) => chapter.areaId === "disc-4.return-to-gaia")
+    ?.sections.find((entry) => entry.id === "gaia-return-and-world-map");
+  const cottonStep = section?.steps.find((step) => step.id === "gaia-return-cotton-robe-check");
+  const robeStep = section?.steps.find((step) => step.id === "gaia-return-black-cat-robe-check");
+  const candidates = [
+    ["item-path.disc-4.return-to-gaia.cotton-robe-synthesis", "Cotton Robe"],
+    ["item-path.disc-4.return-to-gaia.silk-robe-black-cat-synthesis", "Silk Robe"],
+    ["item-path.disc-4.return-to-gaia.magician-robe-black-cat-synthesis", "Magician Robe"],
+    ["item-path.disc-4.return-to-gaia.gluttons-robe-black-cat-synthesis", "Glutton's Robe"],
+    ["item-path.disc-4.return-to-gaia.white-robe-black-cat-synthesis", "White Robe"],
+    ["item-path.disc-4.return-to-gaia.black-robe-black-cat-synthesis", "Black Robe"],
+  ];
+
+  assert.equal(source?.accessed, "2026-11-21");
+  assert.match(source?.notes ?? "", /Disc 4 appendix explicitly labels a Black Mage Village Synthesis Shop table/);
+  assert.match(source?.notes ?? "", /lists many recipes including Light Robe/);
+  assert.match(source?.notes ?? "", /omits Cotton Robe, Silk Robe, Magician Robe, Glutton's Robe, White Robe, and Black Robe/);
+  assert.ok(objective?.sourceIds.includes("gamefaqs-boss-guide-37182"));
+  assert.ok(section?.sourceIds.includes("gamefaqs-boss-guide-37182"));
+  assert.match(cottonStep?.detail ?? "", /Masvega's PlayStation GameFAQs guide also labels a Disc 4 Black Mage Village synthesis table/);
+  assert.match(robeStep?.detail ?? "", /Masvega's PlayStation GameFAQs guide separately labels a Disc 4 Black Mage Village Synthesis Shop table/);
+
+  for (const [pathId, itemName] of candidates) {
+    const path = itemAcquisitionPaths.find((entry) => entry.id === pathId);
+    assert.equal(path?.availability, "window-unverified", `${itemName} stays live-menu unverified`);
+    assert.ok(path?.sourceIds.includes("gamefaqs-boss-guide-37182"), `${itemName} links the GameFAQs table`);
+    assert.ok(
+      path?.conditions.includes(`Masvega's PlayStation GameFAQs guide separately labels a Disc 4 Black Mage Village synthesis table, lists many recipes including Light Robe, but omits ${itemName}; this table-only counterevidence does not prove the live menu lacks it.`),
+      `${itemName} records its item-specific table omission`,
+    );
+  }
+});

@@ -769,11 +769,11 @@ export const sources = [
   },
   {
     id: "gamefaqs-boss-guide-37182",
-    title: "Battle Arena — Final Fantasy IX walkthrough",
+    title: "Guide and Walkthrough — Final Fantasy IX",
     publisher: "GameFAQs (Masvega)",
     url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/37182",
-    accessed: "2026-10-28",
-    notes: "Older PlayStation arena guide that recommends Steiner for the Griffin and says Level 15–16 can probably win, especially with Blood Sword; otherwise it advises attacks, healing, and Minus Strike. Its entry labels the Knight's House Griffin Disc I, while the reviewed current routes identify this first arena stage as Disc II, so the party-level benchmark stays optional and the disc label is not adopted.",
+    accessed: "2026-11-21",
+    notes: "Older PlayStation guide. Its Battle Arena entry recommends Steiner for the Griffin and says Level 15–16 can probably win, especially with Blood Sword; otherwise it advises attacks, healing, and Minus Strike. That entry labels the Knight's House Griffin Disc I, while the reviewed current routes identify this first arena stage as Disc II, so the party-level benchmark stays optional and the disc label is not adopted. Its Disc 4 appendix explicitly labels a Black Mage Village Synthesis Shop table, lists many recipes including Light Robe, and omits Cotton Robe, Silk Robe, Magician Robe, Glutton's Robe, White Robe, and Black Robe. This is scoped PlayStation table counterevidence, not proof of absent live stock or release/build behavior.",
   },
   {
     id: "gamefaqs-conde-petie-colored-stones-71891",
