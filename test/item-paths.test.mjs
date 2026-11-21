@@ -97,6 +97,7 @@ test("Memoria repeatable enemy loot paths cover the source tables and preserve t
 test("Rapla's armor table cross-checks Brigandine sellers and Linen Cuirass counterevidence", () => {
   const rapla = sources.find((entry) => entry.id === "rapla-ff9-armor");
   const gamefaqsItems = sources.find((entry) => entry.id === "gamefaqs-items-71891");
+  const gamefaqsEquipment = sources.find((entry) => entry.id === "gamefaqs-equipment-33383");
   const brigandine = gameItems.find((item) => item.id === "game-item.brigandine");
   const brigandinePaths = [
     "item-path.disc-3.the-home-front.brigandine-alexandria-shop",
@@ -113,9 +114,11 @@ test("Rapla's armor table cross-checks Brigandine sellers and Linen Cuirass coun
   const step = section?.steps.find((entry) => entry.id === "home-front-shop-preparation");
 
   assert.equal(rapla?.accessed, "2026-11-06");
+  assert.equal(gamefaqsEquipment?.accessed, "2026-11-21");
   assert.match(rapla?.notes ?? "", /Brigandine entry lists 4,300 Gil at Alexandria \(Discs III–IV\)/);
   assert.match(gamefaqsItems?.notes ?? "", /2,150 Gil under Sell Value; the reference says shop prices are usually double that value, so 2,150 is not a listed buy price/);
   assert.match(rapla?.notes ?? "", /Linen Cuirass entry gives an 800-Gil purchase price.*omitting Alexandria/);
+  assert.match(gamefaqsEquipment?.notes ?? "", /Linen Cuirass entry gives 800 Gil.*but not Alexandria.*search-result fragment.*outside the Linen Cuirass row/);
   assert.ok(brigandine?.sourceIds.includes("rapla-ff9-armor"));
   assert.equal(brigandinePaths.length, 5);
   assert.ok(brigandinePaths.every((path) => path?.cost?.amount === 4300 && path.sourceIds.includes("rapla-ff9-armor")));
@@ -129,12 +132,16 @@ test("Rapla's armor table cross-checks Brigandine sellers and Linen Cuirass coun
   assert.match(alexandriaBrigandine?.conditions ?? "", /newer-release behavior remain unverified/);
   assert.ok(linenAlexandria);
   assert.equal(linenAlexandria.availability, "window-unverified");
-  assert.ok(["ffdic-linen-cuirass", "rapla-ff9-armor", "ffsky-armor-shops"].every((id) => linenAlexandria.sourceIds.includes(id)));
+  assert.ok(["ffdic-linen-cuirass", "rapla-ff9-armor", "ffsky-armor-shops", "gamefaqs-equipment-33383"].every((id) => linenAlexandria.sourceIds.includes(id)));
+  assert.match(linenAlexandria.conditions ?? "", /GameFAQs' older Equipment List's opened Linen Cuirass row likewise lists Lindblum \(Disc 1\), Summit Station \(Disc 2\), and Treno \(Discs 2–4\), but no Alexandria/);
+  assert.match(linenAlexandria.conditions ?? "", /search-result fragment saying Buy from Alexandria \(Disc 3\/4\) is outside that item row/);
   assert.match(linenAlexandria.conditions ?? "", /table-scoped omissions counter DrSlice's positive listing but do not prove absent live stock/);
   assert.ok(["rapla-ff9-armor", "ffdic-linen-cuirass", "ffsky-armor-shops"].every((id) => objective?.sourceIds.includes(id)));
   assert.ok(["rapla-ff9-armor", "ffdic-linen-cuirass", "ffsky-armor-shops"].every((id) => section?.sourceIds.includes(id)));
   assert.match(step?.detail ?? "", /Rapla lists it at Alexandria, Treno, and Lindblum for 4,300 Gil on Discs III–IV/);
   assert.match(step?.detail ?? "", /FFDic's indexed row and FFSKY's 2004 armor matrix also omit Alexandria/);
+  assert.ok(section?.sourceIds.includes("gamefaqs-equipment-33383"));
+  assert.match(step?.detail ?? "", /GameFAQs' older Equipment List's opened Linen Cuirass row also lists Lindblum \(Disc 1\), Summit Station \(Disc 2\), and Treno \(Discs 2–4\), but not Alexandria/);
   assert.equal(step?.detailSummary, "Alexandria shop listings and source differences");
 });
 
@@ -570,7 +577,7 @@ test("Dali Disc III/IV Rubber Helm routes use explicit PlayStation seller listin
     ?.sections.flatMap((section) => section.steps)
     .find((step) => step.id === "card-tournament-dali-mayor-key");
 
-  assert.equal(equipmentList?.accessed, "2026-11-20");
+  assert.equal(equipmentList?.accessed, "2026-11-21");
   assert.match(equipmentList?.notes ?? "", /Bronze Gloves entry lists Dali on Discs I–IV at 480 Gil/);
   assert.match(equipmentList?.notes ?? "", /Rubber Helm entry lists Dali on Discs I–IV at 250 Gil/);
   assert.match(jinsokuHeadgear?.notes ?? "", /original PlayStation 1 release/);

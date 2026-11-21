@@ -8570,6 +8570,7 @@ if (
   !alexandriaLinenCuirassCandidate.sourceIds.includes("neoseeker-walkthrough-116471-fr") ||
   !alexandriaLinenCuirassCandidate.sourceIds.includes("bradygames-ffix-official-guide") ||
   !alexandriaLinenCuirassCandidate.sourceIds.includes("gamefaqs-shops-71891") ||
+  !alexandriaLinenCuirassCandidate.sourceIds.includes("gamefaqs-equipment-33383") ||
   !alexandriaLinenCuirassCandidate.sourceIds.includes("ffwiki-shops") ||
   !alexandriaLinenCuirassCandidate.sourceIds.includes("icksmehl-shops-disc-3") ||
   !alexandriaLinenCuirassCandidate.sourceIds.includes("ffdic-linen-cuirass") ||
@@ -8580,6 +8581,8 @@ if (
   !alexandriaLinenCuirassCandidate.conditions.includes("BradyGames' 2001 official guide scan also has a Disc Three Alexandria Weapon Supply table that omits Linen Cuirass") ||
   !alexandriaLinenCuirassCandidate.conditions.includes("direct retrieval returned 403") ||
   !alexandriaLinenCuirassCandidate.conditions.includes("GameFAQs Items does not name Alexandria") ||
+  !alexandriaLinenCuirassCandidate.conditions.includes("GameFAQs' older Equipment List's opened Linen Cuirass row likewise lists Lindblum (Disc 1), Summit Station (Disc 2), and Treno (Discs 2–4), but no Alexandria") ||
+  !alexandriaLinenCuirassCandidate.conditions.includes("search-result fragment saying Buy from Alexandria (Disc 3/4) is outside that item row and is not positive evidence for this item") ||
   !alexandriaLinenCuirassCandidate.conditions.includes("Final Fantasy Wiki's, icksmehl's, and Rapla's original-PlayStation Disc III Alexandria tables omit it too") ||
   !alexandriaLinenCuirassCandidate.conditions.includes("Rapla's direct armor row lists Lindblum on Disc I") ||
   !alexandriaLinenCuirassCandidate.conditions.includes("Syumimania's PlayStation armor list likewise lists Lindblum on Disc I") ||
@@ -8593,6 +8596,7 @@ if (
   !alexandriaHomeFrontSection?.sourceIds.includes("drslice-alexandria-armory") ||
   !alexandriaHomeFrontSection?.sourceIds.includes("neoseeker-walkthrough-116471-fr") ||
   !alexandriaHomeFrontSection?.sourceIds.includes("bradygames-ffix-official-guide") ||
+  !alexandriaHomeFrontSection?.sourceIds.includes("gamefaqs-equipment-33383") ||
   !alexandriaHomeFrontSection?.sourceIds.includes("ffwiki-shops") ||
   !alexandriaHomeFrontSection?.sourceIds.includes("icksmehl-shops-disc-3") ||
   !alexandriaHomeFrontSection?.sourceIds.includes("icksmehl-equipment-helmets") ||
@@ -8608,6 +8612,8 @@ if (
   !alexandriaHomeFrontSection.steps.find((step) => step.id === "home-front-shop-preparation")?.detail?.includes("FFDic's indexed row and FFSKY's 2004 armor matrix also omit Alexandria") ||
   !alexandriaHomeFrontSection.steps.find((step) => step.id === "home-front-shop-preparation")?.detail?.includes("Neoseeker's search-indexed French PAL guide by Seven Heavens likewise lists Armure de lin for 800 Gil") ||
   !alexandriaHomeFrontSection.steps.find((step) => step.id === "home-front-shop-preparation")?.detail?.includes("BradyGames' page 138 Disc Three Alexandria Weapon Supply table also omits Linen Cuirass") ||
+  !alexandriaHomeFrontSection.steps.find((step) => step.id === "home-front-shop-preparation")?.detail?.includes("GameFAQs' older Equipment List's opened Linen Cuirass row also lists Lindblum (Disc 1), Summit Station (Disc 2), and Treno (Discs 2–4), but not Alexandria") ||
+  !sources.find((source) => source.id === "gamefaqs-equipment-33383")?.notes.includes("search-result fragment saying “Buy from Alexandria (Disc 3/4)” is outside the Linen Cuirass row") ||
   !alexandriaHomeFrontSection.steps.find((step) => step.id === "home-front-shop-preparation")?.detail?.includes("DrSlice also lists Linen Cuirass for 800 Gil") ||
   !alexandriaHomeFrontSection.steps.find((step) => step.id === "home-front-shop-preparation")?.detail?.includes("Syumimania's PlayStation armor list gives the same listed windows") ||
   !sources.find((source) => source.id === "neoseeker-walkthrough-116471-fr")?.notes.includes("Armure de lin for 800 Gil in its Alexandria Disc III armory table") ||

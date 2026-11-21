@@ -107,10 +107,14 @@ test("each supported Movie Critic catalog has an ordered 79-view single-save rou
   assert.ok(trenoFirstSixStep?.detail.includes("GameFAQs 79143 distinguishes an early selectable viewing opportunity from a forced fallback"));
   assert.ok(trenoCrimeAndPunishment?.sourceIds.includes("gamerguides-movie-critic-guide"));
   assert.ok(trenoCrimeAndPunishment?.sourceIds.includes("ffwiki-active-time-event"));
-  assert.ok(ffWikiActiveTimeEventSource?.notes.includes("corroborates the cutoff only"));
-  assert.ok(ffWikiActiveTimeEventSource?.notes.includes("does not identify prompt or automatic playback behavior"));
+  assert.ok(ffWikiActiveTimeEventSource?.notes.includes("search-indexed Treno ATE list says Crime And Punishment is missable"));
+  assert.ok(ffWikiActiveTimeEventSource?.notes.includes("does not identify this event's prompt or playback behavior"));
+  assert.ok(ffWikiActiveTimeEventSource?.notes.includes("optional events are viewed with Select while mandatory events activate automatically"));
+  assert.ok(ffWikiActiveTimeEventSource?.notes.includes("does not classify Crime And Punishment"));
   assert.equal(trenoCrimeAndPunishment?.triggerMode, "player-selected");
   assert.ok(trenoCrimeAndPunishment?.note?.includes("event-specific sources establish route windows, not the exact optional prompt or automatic playback behavior"));
+  assert.ok(trenoCrimeAndPunishment?.note?.includes("indexed article says optional ATEs are viewed with Select and mandatory ones activate automatically"));
+  assert.ok(trenoCrimeAndPunishment?.note?.includes("does not classify Crime and Punishment"));
   assert.ok(trenoCrimeAndPunishment?.note?.includes("Gamer Guides' Movie Critic chart explicitly labels automatic scenes"));
   assert.ok(trenoCrimeAndPunishment?.note?.includes("its Crime and Punishment row gives a return route without an automatic label"));
   assert.ok(trenoCrimeAndPunishment?.note?.includes("supports player-selected mode only by inference, not direct playback confirmation"));
@@ -119,6 +123,8 @@ test("each supported Movie Critic catalog has an ordered 79-view single-save rou
   assert.ok(gameGuidesMovieCriticSource?.notes.includes("supports a player-selected classification by the chart's convention"));
   assert.ok(trenoCrimeStep?.text.includes("View the ATE if a prompt appears"));
   assert.ok(trenoCrimeStep?.detail.includes("supporting player-selected mode only by inference"));
+  assert.ok(trenoCrimeStep?.detail.includes("general ATE mechanics say optional events use Select while mandatory events activate automatically"));
+  assert.ok(trenoCrimeStep?.detail.includes("do not classify Crime and Punishment"));
   assert.ok(trenoCrimeStep?.detail.includes("Event-specific sources do not directly describe the prompt or establish release/build behavior"));
   assert.ok(trenoCrimeStep?.detail.includes("Gamer Guides' Movie Critic chart"));
   assert.ok(trenoCrimeStep?.detail.includes("Final Fantasy Wiki's indexed ATE list"));
