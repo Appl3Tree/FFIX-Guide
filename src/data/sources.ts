@@ -1301,7 +1301,7 @@ export const sources = [
     publisher: "Opa-Til",
     url: "https://ff9.opatil.com/map/m68.html",
     accessed: "2026-11-20",
-    notes: "Directly accessible Japanese area map with separate Disc III and Disc IV Daguerreo weapon-shop tables. The Disc III list includes タイガーファング (Tiger Fangs) for 13,500 Gil; the Disc IV list omits it. This is published table-level counterevidence to Caves of Narshe's positive Disc IV listing and supports the Disc III seller window, but does not establish that the live menu lacks the item or verify release/build behavior.",
+    notes: "Directly accessible Japanese area map with separate Disc III and Disc IV Daguerreo weapon-shop tables. The Disc III list includes タイガーファング (Tiger Fangs) for 13,500 Gil and ゾーリンシェイプ (Zorlin Shape) for 6,000 Gil; the Disc IV list omits both. The Japanese item names and prices align with the catalog entries. This is published table-level counterevidence to Caves of Narshe's positive Disc IV listings and supports the Disc III seller windows, but does not establish live-menu contents or release/build behavior.",
   },
   {
     id: "drslice-conde-petie-weapons",
