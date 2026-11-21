@@ -155,10 +155,16 @@ try {
 
       if (route === "reference" && width === 320) {
         let itemAbilityModuleRequests = 0;
+        let enemyReferenceModuleRequests = 0;
         page.on("request", (request) => {
           if (request.url().includes("ItemAbilityReference")) itemAbilityModuleRequests += 1;
+          if (request.url().includes("EnemyReference") || /\/assets\/enemies-[^/]+\.js/.test(request.url())) enemyReferenceModuleRequests += 1;
         });
+        if (enemyReferenceModuleRequests !== 0) failureCount += 1;
+        await page.locator(".enemy-reference-index.reference-lazy-section > summary").click();
         const enemySearch = page.getByRole("searchbox", { name: "Search enemy records" });
+        await enemySearch.waitFor({ state: "visible" });
+        if (enemyReferenceModuleRequests === 0) failureCount += 1;
         await enemySearch.fill("Zidane only");
         const subjectSearchText = (await page.locator(".enemy-record").allTextContents()).join(" ");
         const subjectSearch = {
