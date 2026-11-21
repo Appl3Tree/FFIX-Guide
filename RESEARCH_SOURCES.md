@@ -43,7 +43,7 @@
 
 ## BradyGames Summit Station equipment table cross-check (2026-11-21)
 
-- Page 94 of the same [BradyGames official guide](https://fliphtml5.com/qafok/tsip/Final_Fantasy_IX_Bradygames_Strategy_Guide_text/) has a named Summit Station shop table listing Silver Gloves for 720 Gil and Iron Helm for 450 Gil. This independently corroborates those products and prices at the named station.
+- The same [BradyGames official guide](https://fliphtml5.com/qafok/tsip/Final_Fantasy_IX_Bradygames_Strategy_Guide_text/) has a named Summit Station shop table listing Silver Gloves for 720 Gil and Iron Helm for 450 Gil. The OCR page-boundary markers are ambiguous, so this register identifies the table without a printed-page number. This independently corroborates those products and prices at the named station.
 - The table is not explicitly labeled by disc and gives no shop access cutoff. It does not map Caves of Narshe's generic Disc III South Gate listing to an accessible counter or rule out another later counter. Linked the guide to both item records, their Summit paths, the disputed Disc III candidates, and the Summit walkthrough stock check; keep those candidates `window-unverified` and the Summit stop as the safe checkpoint. No live menu or release/build behavior was verified.
 
 ## Ipsen Mogshop Remedy undated seller-table cross-check (2026-11-21)

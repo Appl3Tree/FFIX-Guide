@@ -16957,14 +16957,14 @@ if (
   errors.push("Game8's direct Japanese Summit Station table must link to the Disc II checkpoint and all 20 shop item/path records while supporting only table attribution, not confirmed Disc III access.");
 }
 if (
-  !bradygamesOfficialGuideSource?.notes.includes("Page 94 separately has a named Summit Station shop table listing Silver Gloves for 720 Gil and Iron Helm for 450 Gil") ||
+  !bradygamesOfficialGuideSource?.notes.includes("The guide's named Summit Station shop table lists Silver Gloves for 720 Gil and Iron Helm for 450 Gil") ||
   !bradygamesOfficialGuideSource.notes.includes("does not label that stock table by disc or state its access window") ||
   !gameItems.find((item) => item.id === "game-item.silver-gloves")?.sourceIds.includes("bradygames-ffix-official-guide") ||
   !gameItems.find((item) => item.id === "game-item.iron-helm")?.sourceIds.includes("bradygames-ffix-official-guide") ||
   !summitSilverGlovesPath?.sourceIds.includes("bradygames-ffix-official-guide") ||
-  !summitSilverGlovesPath.conditions?.includes("BradyGames' 2001 official guide has a named Summit Station shop table on page 94 listing Silver Gloves for 720 Gil") ||
+  !summitSilverGlovesPath.conditions?.includes("BradyGames' 2001 official guide has a named Summit Station shop table listing Silver Gloves for 720 Gil") ||
   !summitIronHelmPath?.sourceIds.includes("bradygames-ffix-official-guide") ||
-  !summitIronHelmPath.conditions?.includes("BradyGames' 2001 official guide has a named Summit Station shop table on page 94 listing Iron Helm for 450 Gil") ||
+  !summitIronHelmPath.conditions?.includes("BradyGames' 2001 official guide has a named Summit Station shop table listing Iron Helm for 450 Gil") ||
   southGateSilverGlovesCandidate?.availability !== "window-unverified" ||
   !southGateSilverGlovesCandidate.sourceIds.includes("bradygames-ffix-official-guide") ||
   !southGateSilverGlovesCandidate.conditions.includes("does not label the table by disc or access window") ||
@@ -16972,10 +16972,10 @@ if (
   !southGateIronHelmCandidate.sourceIds.includes("bradygames-ffix-official-guide") ||
   !southGateIronHelmCandidate.conditions.includes("does not label the table by disc or access window") ||
   !summitStationWalkthroughSection?.sourceIds.includes("bradygames-ffix-official-guide") ||
-  !summitShopStockStep?.detail.includes("BradyGames' 2001 official guide also names Summit Station and lists Silver Gloves (720 Gil) and Iron Helm (450 Gil) on page 94") ||
+  !summitShopStockStep?.detail.includes("BradyGames' 2001 official guide also names Summit Station and lists Silver Gloves (720 Gil) and Iron Helm (450 Gil) in its named Summit Station table") ||
   !summitShopStockStep.detail.includes("does not label that table by disc or access window") ||
   !southGateCandidateWalkthrough?.section.sourceIds.includes("bradygames-ffix-official-guide") ||
-  !southGateCandidateWalkthrough.step.detail.includes("BradyGames' 2001 official guide page 94 also names Summit Station and lists Silver Gloves (720 Gil) and Iron Helm (450 Gil)")
+  !southGateCandidateWalkthrough.step.detail.includes("BradyGames' 2001 official guide also lists these two products and prices in a named Summit Station table")
 ) {
   errors.push("BradyGames' Summit Station stock table must link its item/price evidence to both Summit paths and the walkthrough while leaving disc timing, the Summit cutoff, and the separate Disc III counter unresolved.");
 }

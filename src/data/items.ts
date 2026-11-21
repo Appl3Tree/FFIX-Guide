@@ -22205,7 +22205,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     ? " Opa-Til's Japanese Conde Petie map explicitly labels its item and weapon/armor tables Disc II–III; Game8's Japanese Disc II chapter independently lists the same 14 equipment products and eight supplies. These published tables do not verify the active release's live menu, exact within-disc stock-change point, or Disc IV stock."
     : "";
   const bradygamesSummitStationNote = isBradygamesSummitStockPath
-    ? ` BradyGames' 2001 official guide has a named Summit Station shop table on page 94 listing ${gameItems.find((item) => item.id === path.itemId)?.name ?? path.itemId} for ${path.cost?.amount?.toLocaleString("en-US") ?? "an unrecorded price"} Gil. The table is not labeled by disc and does not state its access window, so this corroborates the named seller, item, and price only.`
+    ? ` BradyGames' 2001 official guide has a named Summit Station shop table listing ${gameItems.find((item) => item.id === path.itemId)?.name ?? path.itemId} for ${path.cost?.amount?.toLocaleString("en-US") ?? "an unrecorded price"} Gil. The table is not labeled by disc and does not state its access window, so this corroborates the named seller, item, and price only.`
     : "";
   const gamersWikiSouthGateNote = isGamersWikiSouthGatePath
     ? ` Gamers Wiki's Japanese Disc IV shop-loss table lists ${gameItems.find((item) => item.id === path.itemId)?.name ?? path.itemId} at Lindblum (Disc I) and South Gate: Summit Station (Disc II), and does not list a Disc III shop seller. Its item-specific seller row is counterevidence to a later sale, not a complete inventory that rules out a separate accessible Disc III counter; it shares a publisher with Gamers Wiki's separately registered synthesis table.`
@@ -22213,7 +22213,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   const game8SummitStationNote = isSummitStationShopPath
     ? " Game8's direct Japanese Disc II Summit Station route lists this product and price in its 20-product purchase table."
     : isSouthGateEquipmentCandidate
-      ? " Game8's direct Japanese Disc II Summit Station route independently lists the same 20 products and prices as Caves of Narshe's generic Disc III South Gate table, including Silver Gloves (720 Gil) and Iron Helm (450 Gil). BradyGames' 2001 official guide also names Summit Station and lists these two prices on page 94, but does not label the table by disc or access window. These tables strengthen a table-attribution inference but do not rule out a separate accessible Disc III counter; keep this candidate window-unverified."
+      ? " Game8's direct Japanese Disc II Summit Station route independently lists the same 20 products and prices as Caves of Narshe's generic Disc III South Gate table, including Silver Gloves (720 Gil) and Iron Helm (450 Gil). BradyGames' 2001 official guide also lists these two products and prices in a named Summit Station table, but does not label the table by disc or access window. These tables strengthen a table-attribution inference but do not rule out a separate accessible Disc III counter; keep this candidate window-unverified."
       : "";
   const game8LindblumPostAttackNote = isGame8LindblumPostAttackShopPath
     ? path.itemId === "game-item.stardust-rod"
