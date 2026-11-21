@@ -1232,6 +1232,14 @@ export const sources = [
     notes: "The Japanese arm-gear table lists Glass Armlet as a Lindblum Castle guest-room pickup (Disc 2) and says it can be bought in Alexandria for 250 Gil. It does not date the Alexandria purchase, identify a platform/build, or give a stock-change trigger. Use it as an item/price cross-check only; the separate Disc III–IV seller window remains supported by sources that explicitly date it.",
   },
   {
+    id: "nyusuke-disc4-collector-guide",
+    title: "ファイナルファンタジー９ DISC4-2 (コレクター魂) — item-completion guide",
+    publisher: "NYUSUKE",
+    url: "https://nyusuke.com/game/ff9/ff9_0402.html",
+    accessed: "2026-11-21",
+    notes: "In its Disc IV Qu's Marsh/Frog Catching advice, this Japanese item-completion guide recommends stocking up on Remedies for Angel's Snack. It does not name the shop, so this supports general late-game Remedy purchase context, not Disc IV availability at Kumool's Ipsen Mogshop. The page does not identify a platform/build.",
+  },
+  {
     id: "drslice-lindblum-disc3-armory",
     title: "Dragoos's Armory (Disk 3) — Final Fantasy IX shop table",
     publisher: "DrSlice",
@@ -1302,6 +1310,14 @@ export const sources = [
     url: "https://ff9.opatil.com/map/m69.html",
     accessed: "2026-11-20",
     notes: "The directly accessible Japanese Ipsen's Castle map presents a Mogshop table listing 21 equipment products and 11 supplies, but no Remedy (万能薬) or Coronet. The 21 equipment rows omit the Coronet entry found in several other Ipsen tables. The page does not label the table with a disc or platform/build; these are undated table-scoped counterevidence to positive Remedy and Coronet listings, not proof of Disc III/IV or live-menu absence.",
+  },
+  {
+    id: "final-fantasy-ch-ipsens-mogshop",
+    title: "Magasin du Château d'Ypsen — Final-Fantasy.ch",
+    publisher: "Final-Fantasy.ch",
+    url: "https://www.final-fantasy.ch/Ff9/ff9_magasins.php?magasinid=28",
+    accessed: "2026-11-21",
+    notes: "The directly accessible French-language Ipsen Mogshop page lists Remède for 300 Gil. The site's shop index invites players to contribute item and price lists after visiting shops, but neither page dates this stock by disc or identifies a platform/build. This is an undated seller listing, not Disc IV stock evidence.",
   },
   {
     id: "opatil-lindblum-lower-shop",

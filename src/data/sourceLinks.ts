@@ -774,6 +774,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://nyusuke.com/game/ff9/ff9itemArm.html"
   },
   {
+    "id": "nyusuke-disc4-collector-guide",
+    "title": "ファイナルファンタジー９ DISC4-2 (コレクター魂) — item-completion guide",
+    "url": "https://nyusuke.com/game/ff9/ff9_0402.html"
+  },
+  {
     "id": "drslice-lindblum-disc3-armory",
     "title": "Dragoos's Armory (Disk 3) — Final Fantasy IX shop table",
     "url": "https://www.drslice.com/games/ff9/shop/14"
@@ -817,6 +822,11 @@ export const sourceLinks: SourceLink[] = [
     "id": "opatil-ipsens-castle-map",
     "title": "Ipsen's Castle Map and Mogshop Inventory — FFIX Complete Walkthrough",
     "url": "https://ff9.opatil.com/map/m69.html"
+  },
+  {
+    "id": "final-fantasy-ch-ipsens-mogshop",
+    "title": "Magasin du Château d'Ypsen — Final-Fantasy.ch",
+    "url": "https://www.final-fantasy.ch/Ff9/ff9_magasins.php?magasinid=28"
   },
   {
     "id": "opatil-lindblum-lower-shop",

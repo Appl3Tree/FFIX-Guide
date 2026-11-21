@@ -14568,6 +14568,8 @@ const ipsensMognetReturnStep = ipsensMognetReturnSection?.steps.find((step) => s
 const ffwikiMagicTagSource = sources.find((source) => source.id === "ffwiki-magic-tag");
 const ffuniverseIpsenSource = sources.find((source) => source.id === "ffuniverse-ff9-guide");
 const opatilIpsenSource = sources.find((source) => source.id === "opatil-ipsens-castle-map");
+const finalFantasyChIpsenSource = sources.find((source) => source.id === "final-fantasy-ch-ipsens-mogshop");
+const nyusukeDisc4RemedySource = sources.find((source) => source.id === "nyusuke-disc4-collector-guide");
 const ipsensDisc3RemedyPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.ipsens-castle.kumool-mogshop.remedy");
 const ipsensDisc4RemedyPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.kumool-mogshop.remedy");
 const ipsensRemedyItem = gameItems.find((item) => item.id === "game-item.remedy");
@@ -14585,16 +14587,20 @@ if (
   || !sources.find((source) => source.id === "ffwiki-shops")?.notes.includes("indexed general Ipsen Mogshop table also lists Remedy for 300 Gil without a disc label")
   || !opatilIpsenSource?.notes.includes("Mogshop table listing 21 equipment products and 11 supplies, but no Remedy")
   || !opatilIpsenSource.notes.includes("undated table-scoped counterevidence")
+  || !finalFantasyChIpsenSource?.notes.includes("lists Remède for 300 Gil")
+  || !finalFantasyChIpsenSource.notes.includes("does not date this stock by disc")
+  || !nyusukeDisc4RemedySource?.notes.includes("recommends stocking up on Remedies for Angel's Snack")
+  || !nyusukeDisc4RemedySource.notes.includes("does not name the shop")
   || !ipsensKumoolObjective?.sourceIds.includes("gamefaqs-moogle-faq-23306")
   || !ipsensKumoolSection?.sourceIds.includes("gamefaqs-moogle-faq-23306")
   || !ipsensKumoolSection?.sourceIds.includes("ffwiki-shops")
   || !ipsensKumoolShopStep?.detail.includes("Moogle FAQ gives a general Kumool inventory of 21 products but also omits Coronet")
   || !ipsensKumoolShopStep.detail.includes("Moorock's Bran Bal shop for 4,400 Gil")
-  || !ipsensKumoolShopStep.detail.includes("general Ipsen tables in Final Fantasy Wiki and the PlayStation Moogle FAQ list Remedy for 300 Gil")
+  || !ipsensKumoolShopStep.detail.includes("general Ipsen tables in Final Fantasy Wiki, the PlayStation Moogle FAQ, and Final-Fantasy.ch list Remedy for 300 Gil")
   || !ipsensMognetReturnObjective?.sourceIds.includes("gamefaqs-moogle-faq-23306")
   || !ipsensMognetReturnSection?.sourceIds.includes("gamefaqs-moogle-faq-23306")
   || !ipsensMognetReturnSection?.sourceIds.includes("ffwiki-shops")
-  || !ipsensMognetReturnStep?.detail.includes("undated general Ipsen tables in Final Fantasy Wiki and the PlayStation Moogle FAQ list Remedy for 300 Gil")
+  || !ipsensMognetReturnStep?.detail.includes("undated general Ipsen tables in Final Fantasy Wiki, the PlayStation Moogle FAQ, and Final-Fantasy.ch list Remedy for 300 Gil")
   || !ipsensMognetReturnStep.detail.includes("do not resolve whether Remedy remains in stock after the Mognet return")
   || !ffuniverseIpsenSource?.notes.includes("describes its guide as containing complete shop lists")
   || !ffuniverseIpsenSource.notes.includes("Its Ipsen's Castle Mogshop table following the Hilda Garde III route lists eleven supplies and omits Remedy")
@@ -14621,6 +14627,23 @@ if (
   || !ipsensMognetReturnStep?.detail.includes("does not establish Disc IV stock")
   || !ipsensMognetReturnStep?.detail.includes("Caves of Narshe's Disc IV map area index labels Ipsen's Castle 'No Shops', conflicting with icksmehl's explicit Disc IV Ipsen Mogshop table")
   || !ipsensMognetReturnStep?.detail.includes("Opa-Til's directly readable Japanese Ipsen map lists a 21-equipment/11-supply Mogshop table without Remedy")
+  || !ipsensDisc3RemedyPath?.sourceIds.includes("final-fantasy-ch-ipsens-mogshop")
+  || !ipsensDisc3RemedyPath?.conditions.includes("Final-Fantasy.ch's French-language Ipsen Mogshop table likewise lists Remède for 300 Gil without a disc label")
+  || !ipsensDisc4RemedyPath?.sourceIds.includes("final-fantasy-ch-ipsens-mogshop")
+  || !ipsensDisc4RemedyPath?.conditions.includes("Final-Fantasy.ch's French-language Ipsen shop table list Remedy/Remède for 300 Gil")
+  || !ipsensRemedyItem?.sourceIds.includes("final-fantasy-ch-ipsens-mogshop")
+  || !ipsensKumoolObjective?.sourceIds.includes("final-fantasy-ch-ipsens-mogshop")
+  || !ipsensKumoolSection?.sourceIds.includes("final-fantasy-ch-ipsens-mogshop")
+  || !ipsensKumoolShopStep?.detail.includes("Final-Fantasy.ch list Remedy for 300 Gil")
+  || !ipsensMognetReturnObjective?.sourceIds.includes("final-fantasy-ch-ipsens-mogshop")
+  || !ipsensMognetReturnSection?.sourceIds.includes("final-fantasy-ch-ipsens-mogshop")
+  || !ipsensMognetReturnStep?.detail.includes("the PlayStation Moogle FAQ, and Final-Fantasy.ch list Remedy for 300 Gil")
+  || !ipsensDisc4RemedyPath?.sourceIds.includes("nyusuke-disc4-collector-guide")
+  || !ipsensDisc4RemedyPath?.conditions.includes("NYUSUKE's Disc IV item-completion guide advises stocking up on Remedies for Frog Catching, but does not name a seller")
+  || !ipsensRemedyItem?.sourceIds.includes("nyusuke-disc4-collector-guide")
+  || !ipsensMognetReturnObjective?.sourceIds.includes("nyusuke-disc4-collector-guide")
+  || !ipsensMognetReturnSection?.sourceIds.includes("nyusuke-disc4-collector-guide")
+  || !ipsensMognetReturnStep?.detail.includes("NYUSUKE's Disc IV item-completion guide recommends buying many Remedies for Frog Catching but does not name the shop")
   || !icksmehlIpsenSource?.notes.includes("21 equipment products")
   || !icksmehlIpsenSource.notes.includes("Kains Armreif")
   || !icksmehlIpsenSource.notes.includes("Disc III Ipsen table omits the Kains Armreif/N-Kai row")

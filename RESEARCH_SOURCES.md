@@ -1,3 +1,9 @@
+## Ipsen Mogshop Remedy undated seller-table cross-check (2026-11-21)
+
+- [Final-Fantasy.ch's French-language Ipsen shop page](https://www.final-fantasy.ch/Ff9/ff9_magasins.php?magasinid=28) lists Remède for 300 Gil at the Magasin du Château d'Ypsen. The site's [shops index](https://www.final-fantasy.ch/Ff9/ff9_magasins.php) invites players to contribute item and price lists after visiting shops, but neither page dates this inventory by disc or identifies a platform/build.
+- [NYUSUKE's Disc IV item-completion guide](https://nyusuke.com/game/ff9/ff9_0402.html) recommends stocking up on Remedies for Angel's Snack in its Qu's Marsh/Frog Catching advice. It does not name the shop, so this is generic late-game purchase context, not evidence for Kumool's Ipsen stock.
+- Final-Fantasy.ch adds an undated positive seller listing alongside the general Final Fantasy Wiki and PlayStation Moogle FAQ tables. None establishes Disc IV Ipsen stock; icksmehl's Disc IV omission and the other published inventory differences remain unresolved. Keep Kumool's Disc IV Remedy path `window-unverified`. FFIX remains uninstalled on the Mac; no CrossOver or gameplay access was used.
+
 ## FFDic South Gate access and Summit Station shop window (2026-11-21)
 
 - [FFDic's South Gate location entry](https://wikiwiki.jp/ffdic/%E5%9C%B0%E5%90%8D%E3%83%BB%E5%9C%B0%E5%BD%A2/%E3%80%90%E5%8D%97%E3%82%B2%E3%83%BC%E3%83%88%E3%80%91) says the low Lindblum-side passage remains unavailable for story travel in Disc III. It says the highland gate areas require a mountain chocobo or airship after the rail service stops, names shops at Bohden Station, Summit Station, and Alexandria Station, and describes Disc III story access through South Gate on the Treno card-tournament trip toward Dali.
