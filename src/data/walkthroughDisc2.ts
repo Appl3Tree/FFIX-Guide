@@ -1014,14 +1014,14 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "fossil-roo-near-reaches",
         title: "Near Reaches — Stiltzkin, Mogki, and the first treasure loop",
         summary: "Handle the one-time merchant and Mognet checks first, then route through both switch-controlled tracks for the Fairy Earrings and Ether chest; the bundle's second Ether is a separate purchase.",
-        sourceIds: ["gamefaqs-journey-to-outer-continent-71891", "jegged-fossil-roo", "gamerguides-fossil-roo", "rpgclassics-fossil-roo", "elitegrindlab-fossil-roo", "playstationtrophies-fossil-roo"],
+        sourceIds: ["gamefaqs-journey-to-outer-continent-71891", "jegged-fossil-roo", "gamerguides-fossil-roo", "rpgclassics-fossil-roo", "elitegrindlab-fossil-roo", "playstationtrophies-fossil-roo", "bradygames-ffix-official-guide"],
         steps: [
           {
             id: "fossil-roo-stiltzkin-mogki",
             kind: "cutoff",
-            text: "Speak with Stiltzkin beside Mogki and buy his 555 Gil bundle: Phoenix Pinion, Remedy, and Ether. Then choose Mognet with Mogki to read Kuppo's letter, check the basic Mogshop, and save before starting the maze.",
-            detail: "This is Stiltzkin's third of eight required purchases for the final Ribbon and the Driving the Hard Bargain achievement/trophy on supported platforms. Keep enough Gil and inventory space for the pack; the purchase cannot be repeated after leaving the story window.",
-            objectiveIds: ["disc-2.fossil-roo.stiltzkin-3", "disc-2.journey-to-outer-continent.mognet-letters"],
+            text: "Speak with Stiltzkin beside Mogki and buy his 555 Gil bundle: Phoenix Pinion, Remedy, and Ether. Then choose Mognet with Mogki to read Kuppo's letter, check the basic Mogshop, and save before starting the maze. BradyGames lists a separate Remedy sale for 300 Gil in its Disc II Fossil Roo Mogshop table.",
+            detail: "This is Stiltzkin's third of eight required purchases for the final Ribbon and the Driving the Hard Bargain achievement/trophy on supported platforms. Keep enough Gil and inventory space for the pack; the purchase cannot be repeated after leaving the story window. BradyGames places the 300-Gil Remedy entry in a paired Mogshop table after saying Mogki sells medicines; that seller mapping uses section context and does not establish later access or current-release stock.",
+            objectiveIds: ["disc-2.fossil-roo.stiltzkin-3", "disc-2.journey-to-outer-continent.mognet-letters", "disc-2.journey-to-outer-continent.treasure-sweep"],
           },
           {
             id: "fossil-roo-fairy-earrings",

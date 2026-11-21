@@ -1541,7 +1541,7 @@ const objectiveRecords: GameObjective[] = [
     id: "disc-2.journey-to-outer-continent.treasure-sweep",
     title: "Collect Fossil Roo's treasure and check the Treasure Hunter's shop",
     category: "exploration",
-    sourceIds: ["gamefaqs-journey-to-outer-continent-71891", "gamefaqs-shops-71891", "gamefaqs-missables-71891", "jegged-fossil-roo", "jegged-missables", "gamerguides-fossil-roo", "rpgclassics-fossil-roo", "elitegrindlab-fossil-roo", "ffwiki-unrevisitable-locations"],
+    sourceIds: ["gamefaqs-journey-to-outer-continent-71891", "gamefaqs-shops-71891", "gamefaqs-missables-71891", "jegged-fossil-roo", "jegged-missables", "gamerguides-fossil-roo", "rpgclassics-fossil-roo", "elitegrindlab-fossil-roo", "ffwiki-unrevisitable-locations", "bradygames-ffix-official-guide"],
     chapterIds: ["disc-2.journey-to-outer-continent"],
     profileIds: ["comprehensive", "custom", "perfect"],
     verification: "partial",

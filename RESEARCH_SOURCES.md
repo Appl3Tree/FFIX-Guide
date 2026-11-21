@@ -130,6 +130,11 @@
 - [Icksmehl's Disc IV shop table](https://www.icksmehl.de/spiele/final-fantasy-9/shops/cd-4/) lists the six recipes for 1,000, 2,000, 3,000, 6,000, 8,000, and 8,000 Gil. Treat the BradyGames omissions as scoped table counterevidence only. They do not establish absence from a live menu or a particular release/build.
 - The source is linked to the six candidate paths, the updated-shops objective, and the two robe-check steps. FFIX remains uninstalled; no CrossOver or gameplay access was used.
 
+## BradyGames Disc II Fossil Roo Remedy purchase (2026-11-21)
+
+- In the [BradyGames official guide scan](https://fliphtml5.com/qafok/tsip/Final_Fantasy_IX_Bradygames_Strategy_Guide_text/), the Disc Two Fossil Roo text says Mogki sells medicines; the paired Mogshop table lists Remedy for 300 Gil. The route records the seller connection as section-context evidence, separate from Stiltzkin's one-time 555-Gil bundle.
+- Linked the route to the Remedy item, the Fossil Roo stock objective, and the Mogki step. This Disc II Mogshop row does not identify the Dragon's Gate Merchant, resolve that shop's Remedy stock conflict, or verify later access/current-release stock; keep the new route `window-unverified`.
+
 # Research sources and method
 
 ## Cotton Robe Disc IV Black Cat table and ingredient-access comparison (2026-11-21)
