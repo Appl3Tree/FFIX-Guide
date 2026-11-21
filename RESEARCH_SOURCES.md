@@ -1,5 +1,10 @@
 # Research sources and method
 
+## Final Fantasy Online Dragon's Gate Hi-Potion table cross-check (2026-11-20)
+
+- [Final Fantasy Online's Dragon's Gate area page](https://ffonline.com/ff9/world/Lindblum-Dragons-Gate) says a merchant supplies the gate and its Items & Equipment section lists Potion, Phoenix Down, Antidote, Soft, Eye Drops, Echo Screen, Annoyntment, and Tent, but not Hi-Potion. It does not date the list by disc or say it is a complete merchant inventory.
+- Added this as scoped table counterevidence to Quest Compendium's unpriced positive seller lead. It does not settle the discrepancy or establish Disc I timing, price, active menu contents, or release behavior; retain the route as a price-unverified, window-unverified candidate.
+
 ## GameFAQs Zorlin Shape price and Disc IV table scope (2026-11-20)
 
 - GameFAQs' [Shops guide](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops) lists Zorlin Shape for 2,300 Gil in the Esto Gaza (after Desert Palace), earlier Daguerreo, and Moorock's Bran Bal tables. Its separately labeled Disc IV Daguerreo weapon table omits Zorlin Shape. The earlier table is not direct evidence for Disc IV stock; its disc timing is not labeled in that section.

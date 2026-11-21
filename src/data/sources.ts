@@ -3960,6 +3960,14 @@ export const sources = [
     notes: "Its Esto Gaza equipment list includes Mythril Dagger for 950 Gil. The page describes the shop as useful before Mount Gulug but does not date the Dagger stock relative to the Desert Palace, so use it for price/location corroboration only. It does not verify live stock or release-specific behavior.",
   },
   {
+    id: "ffonline-lindblum-dragons-gate",
+    title: "Lindblum Dragon's Gate — Final Fantasy IX",
+    publisher: "Final Fantasy Online",
+    url: "https://ffonline.com/ff9/world/Lindblum-Dragons-Gate",
+    accessed: "2026-11-20",
+    notes: "The directly readable area page says a merchant near the gate provides supplies and its Items & Equipment section lists Potion, Phoenix Down, Antidote, Soft, Eye Drops, Echo Screen, Annoyntment, and Tent, but omits Hi-Potion. The section does not identify a disc or explicitly claim its product list is the merchant's complete stock. This is table-scoped counterevidence to Quest Compendium's unpriced Hi-Potion seller lead, not proof of absent stock or a Disc I cutoff; live menu and build behavior remain unverified.",
+  },
+  {
     id: "drslice-ff9-shops",
     title: "Final Fantasy IX Shops",
     publisher: "DrSlice",
