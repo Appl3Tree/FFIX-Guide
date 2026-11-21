@@ -1,3 +1,9 @@
+## GameFAQs Hi-Potion Dragon's Gate scope cross-check (2026-11-21)
+
+- [GameFAQs Items](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/items) describes Hi-Potion as purchasable in most late-game item shops. Its Hi-Potion row does not name Dragon's Gate or establish a Disc II seller route. The indexed excerpt that appeared to associate Hi-Potion with Dragon's Gate combined the item name with seller lists from other equipment rows elsewhere on the page; the directly opened Hi-Potion row is the controlling evidence for that claim.
+- [GameFAQs Shops](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops) has a separate Disc II Dragon's Gate table listing 13 equipment products and eight common supplies, with no Hi-Potion. This is table-scoped counterevidence, not proof of the displayed inventory on every release/build.
+- Keep Quest Compendium's unpriced, undated Lindblum seller lead as a `shop-candidate` with `window-unverified` availability. General 200-Gil item timing sources do not identify this counter. Do not add a confirmed Disc II path or assign a price without seller-specific evidence. FFIX remains uninstalled; no CrossOver or gameplay access was used.
+
 ## Synthesis table value interpretation audit (2026-11-21)
 
 - [GameFAQs Items](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/items) separates Buy/Synth quantities from a Sell Value column; its introduction says shop costs are usually about double the sell value. The 2,000-Gil Cotton Robe, 8,000-Gil Glutton's Robe, 3,000-Gil Fairy Earrings, and 4,000/5,000/4,500/25,000-Gil Magician Robe/Extension/Promist Ring/Thief Gloves figures therefore do not establish synthesis fees. Shop-table fees are retained in the recipe catalog.

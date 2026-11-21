@@ -15653,6 +15653,7 @@ const dragonGateHiPotionCandidate = itemAcquisitionPaths.find((path) => path.id 
 const dragonGateDisc1StockSource = sources.find((source) => source.id === "questcompendium-lindblum");
 const ffWikiHiPotionSource = sources.find((source) => source.id === "ffwiki-hi-potion");
 const ffdicHiPotionSource = sources.find((source) => source.id === "ffdic-hi-potion");
+const gamefaqsItemsHiPotionSource = sources.find((source) => source.id === "gamefaqs-items-71891");
 const game8HiPotionSource = sources.find((source) => source.id === "game8-hi-potion");
 const jinsokuConsumablesSource = sources.find((source) => source.id === "jinsoku-consumables");
 const bradyGamesOfficialGuideSource = sources.find((source) => source.id === "bradygames-ffix-official-guide");
@@ -15668,6 +15669,7 @@ if (
   !dragonGateDisc1StockObjective.sourceIds.includes("strategywiki-lindblum") ||
   !dragonGateDisc1StockObjective.sourceIds.includes("ffuniverse-ff9-guide") ||
   !dragonGateDisc1StockObjective.sourceIds.includes("neoseeker-lindblum-shops") ||
+  !dragonGateDisc1StockObjective.sourceIds.includes("gamefaqs-items-71891") ||
   !dragonGateDisc1StockObjective.sourceIds.includes("ffwiki-hi-potion") ||
   !dragonGateDisc1StockObjective.sourceIds.includes("ffdic-hi-potion") ||
   !dragonGateDisc1StockObjective.sourceIds.includes("bradygames-ffix-official-guide") ||
@@ -15698,6 +15700,9 @@ if (
   !dragonGateHiPotionCandidate.conditions.includes("gives no price or disc timing") ||
   !dragonGateHiPotionCandidate.conditions.includes("not a confirmed Disc I purchase route") ||
   !dragonGateHiPotionCandidate.conditions.includes("general item price") ||
+  !dragonGateHiPotionCandidate.conditions.includes("GameFAQs Items' own Hi-Potion row says only that it is bought in most late-game item shops and does not name Dragon's Gate or establish a Disc II seller route") ||
+  !dragonGateHiPotionCandidate.sourceIds.includes("gamefaqs-items-71891") ||
+  !gamefaqsItemsHiPotionSource?.notes.includes("For Hi-Potion, the row likewise says it is bought in most late-game item shops and does not identify Dragon's Gate or confirm a Disc II seller route") ||
   !dragonGateHiPotionCandidate.conditions.includes("BradyGames' official 2001 guide places an Alice's Item Shop list directly after its Disc One Dragon's Gate route and nearby-merchant cue") ||
   !dragonGateHiPotionCandidate.conditions.includes("The heading does not explicitly name Dragon's Gate") ||
   !dragonGateHiPotionCandidate.conditions.includes("its OCR is not used for price") ||
@@ -15757,6 +15762,7 @@ if (
   !dragonGateDisc1StockStep.detail.includes("not proof that Hi-Potion is absent from every Dragon's Gate stock period") ||
   !dragonGateDisc1StockStep.detail.includes("general 200-Gil Hi-Potion price, but do not confirm this Dragon's Gate seller") ||
   !dragonGateDisc1StockStep.detail.includes("provides no price or disc timing and marks all 18 listed facts unconfirmed") ||
+  !dragonGateDisc1StockStep.detail.includes("GameFAQs Items' Hi-Potion row says only that it is bought in most late-game item shops; it does not name Dragon's Gate or establish a Disc II seller route") ||
   !dragonGateDisc1StockStep.detail.includes("item-specific timing counterevidence to Quest Compendium's undated Dragon's Gate lead") ||
   !dragonGateDisc1StockStep.detail.includes("FFDic's Japanese Hi-Potion entry states that ordinary 200-Gil purchases begin from Disc II onward") ||
   !dragonGateDisc1StockStep.detail.includes("BradyGames' official 2001 guide places an Alice's Item Shop table immediately after its Disc One Dragon's Gate route and nearby-merchant cue") ||
@@ -15765,7 +15771,7 @@ if (
   !dragonGateDisc1StockStep.detail?.includes("GameFAQs' initial Lindblum shop section says its listed inventories remain available until Cleyra is completed") ||
   !dragonGateDisc1StockStep.detail.includes("inspect the displayed menu")
 ) {
-  errors.push("The first-visit Dragon's Gate routes must retain seven priced GameFAQs/icksmehl Disc I listings and keep the Hi-Potion seller route price-unverified while linking independent general 200-Gil item-price sources and scoped table counterevidence.");
+  errors.push("The first-visit Dragon's Gate routes must retain seven priced GameFAQs/icksmehl Disc I listings, keep Hi-Potion unpriced and window-unverified, and distinguish GameFAQs Items' generic late-game row from seller-specific evidence.");
 }
 const returnLindblumShopObjective = objectivesById.get("disc-2.return-to-lindblum.optional-shop-stock");
 const returnLindblumShopSpecs: [string, string, number, string][] = [
@@ -15852,6 +15858,13 @@ if (
   !returnLindblumGateShopStep.detail?.includes("GameFAQs Shops and Xiamut omit Remedy, so product stock remains disputed; inspect displayed stock and price")
 ) {
   errors.push("The Disc II Dragon's Gate Remedy path must retain its 300-Gil source conflict, source-reported seller cutoff, displayed-stock caveat, evidence links, and objective linkage.");
+}
+if (
+  !returnLindblumGateShopStep?.detail?.includes("GameFAQs Items' Hi-Potion row says only “Buy in most late-game item shops” and does not name this counter") ||
+  !returnLindblumGateShopStep.detail.includes("detailed Disc II Dragon's Gate table also omits Hi-Potion") ||
+  !returnLindblumGateShopStep.detail.includes("rather than counting it as confirmed Disc II stock")
+) {
+  errors.push("The Disc II Dragon's Gate walkthrough must preserve the generic Hi-Potion row, the detailed-table omission, and the unpriced, window-unverified seller status.");
 }
 const linkedLimitedShopSpecs = [
   { pathId: "item-path.disc-1.burmecia.magus-hat-atla-shop", itemId: "game-item.magus-hat", chapterId: "disc-1.burmecia", method: "mogshop", shopId: "burmecia.atla-mogshop", price: 400, objectiveId: "disc-1.burmecia.atla-mogshop-stock", stepId: "burmecia-atla-vault-mognet" },
