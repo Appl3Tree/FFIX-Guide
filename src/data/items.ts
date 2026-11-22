@@ -106,7 +106,7 @@ export type EquipmentAbilityClaim = {
   sourceIds: string[];
 };
 
-const ipsensMogshopReentrySources = ["gamefaqs-ipsens-castle-71891", "elitegrindlab-ipsens-castle"];
+const ipsensMogshopReentrySources = ["gamefaqs-ipsens-castle-71891", "elitegrindlab-ipsens-castle", "flactem-shops-disc-4"];
 const ipsensTaharkaStealPathSources = [
   "gamefaqs-enemy-list-71891",
   "gamefaqs-ipsens-castle-71891",
@@ -6674,6 +6674,9 @@ const ipsensMogshopDisc4SupplyPaths: ItemAcquisitionPath[] = ipsensMogshopSupply
     : slug === "magic-tag"
       ? "The Disc III and Disc IV Ipsen inventory tables from icksmehl.de list Talisman for 150 Gil. The Final Fantasy Wiki item page glosses Magic Tag's Japanese name as Talisman, supporting this item match. GameFAQs Shops and RPGClassics list Magic Tag for 100 Gil, so the catalog keeps 100 Gil and records the icksmehl price discrepancy. GameFAQs and EliteGrindLab document the Disc IV Mognet return to Kumool; cross-release behavior remains unverified."
       : `The Disc IV Ipsen inventory table from icksmehl.de lists ${itemName} for ${price.toLocaleString("en-US")} Gil at Kumool's Mogshop. GameFAQs and EliteGrindLab document the Disc IV Mognet return to Kumool; cross-release behavior remains unverified.`,
+  notes: slug === "remedy"
+    ? "Flactem's explicitly labeled Disc IV Shops guide lists eleven supplies at Ipsen's Castle but omits Remedy, while its same-page Black Mage Village and Daguerreo lists include it. This adds Disc IV table counterevidence to the undated positive Kumool listings; it does not prove live stock is absent, so check the displayed inventory."
+    : undefined,
   walkthroughObjectiveIds: ["disc-4.return-to-gaia.mognet-letter-24"],
   sourceIds: ["icksmehl-shops-disc-4", "gamefaqs-return-to-gaia-71891", ...ipsensMogshopReentrySources, "gamefaqs-shops-71891", "rpgclassics-shops", ...(slug === "magic-tag" ? ["icksmehl-shops-disc-3", "ffwiki-magic-tag"] : []), ...(slug === "remedy" ? ["ffwiki-shops", "gamefaqs-moogle-faq-23306", "ffuniverse-ff9-guide", "cavesofnarshe-ff9-disc-4-map", "opatil-ipsens-castle-map", "final-fantasy-ch-ipsens-mogshop", "nyusuke-disc4-collector-guide", "neoseeker-item-locations-182566"] : [])],
 }));

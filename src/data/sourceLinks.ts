@@ -2649,6 +2649,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://guides.flactem.com/final-fantasy-ix/disc-3/ipsens-castle-elemental-shrines/"
   },
   {
+    "id": "flactem-shops-disc-4",
+    "title": "Final Fantasy IX Disc 4 Shops",
+    "url": "https://guides.flactem.com/final-fantasy-ix/shops/disc-4/"
+  },
+  {
     "id": "elitegrindlab-ipsens-castle",
     "title": "Ipsen's Castle — completionist walkthrough",
     "url": "https://elitegrindlab.com/ff9/walkthrough/ipsens-castle/"

@@ -4304,6 +4304,14 @@ export const sources = [
     notes: "Independent room-by-room route for the ladder chests, fresco sequence, four mirrors, Taharka steals and weaknesses, Blue Magic enemies, trapdoor treasure, pot puzzle, and exit. Its combined chapter also introduces the next four-shrine section.",
   },
   {
+    id: "flactem-shops-disc-4",
+    title: "Final Fantasy IX Disc 4 Shops",
+    publisher: "Flactem Guides",
+    url: "https://guides.flactem.com/final-fantasy-ix/shops/disc-4/",
+    accessed: "2026-11-22",
+    notes: "The explicitly labeled Disc 4 Shops guide says shops have new stock after obtaining the Invincible and gives a dedicated Ipsen's Castle Mogshop list. It names 11 supplies—Potion, Hi-Potion, Phoenix Down, Echo Screen, Soft, Antidote, Eye Drops, Magic Tag, Vaccine, Annoyntment, and Tent—but omits Remedy; the same page lists Remedy at Black Mage Village and Daguerreo. This is a Disc IV table-scoped omission, not proof the table is exhaustive or that live stock is absent. It does not identify a tested platform/build.",
+  },
+  {
     id: "elitegrindlab-ipsens-castle",
     title: "Ipsen's Castle — completionist walkthrough",
     publisher: "EliteGrindLab",
