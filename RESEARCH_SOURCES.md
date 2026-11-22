@@ -18,6 +18,11 @@
 - Xenomic's [PlayStation Item Location Guide](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/54996) has an earlier Black Cat table under a general Black Mage Village heading that lists Cotton Robe (1,000 Gil) and Silk Robe (2,000 Gil), without a disc label. Its separate section headed Black Mage Village (Disc 4) lists Light Robe (20,000 Gil) in the Black Cat table and omits Cotton, Silk, Magician, Glutton's, White, and Black Robes. The same guide's item rows separately place Magician Robe + Glass Armlet under Light Robe, list White Robe's Sea at Dusk and Daguerreo sources, and list Glutton's Robe's Daguerreo synthesis and Quale/Kraken steals.
 - This is scoped within-guide table and item-row evidence, not a claim that the published inventories are exhaustive or that the live menu lacks these recipes. The earlier list does not specify a disc; no live menu or release/build behavior was checked. Keep all six Black Cat candidates `window-unverified` and use their separately modeled recovery routes where available. FFIX remains uninstalled; no CrossOver or gameplay access occurred.
 
+## Neoseeker Remedy item-row scope cross-check (2026-11-21)
+
+- Neoseeker's [Xenomic Item Location Guide v1.5](https://www.neoseeker.com/final-fantasy-ix/faqs/182566-item-location.html) has a search-indexed Remedy row with the 300-Gil item value and seller locations Lindblum (Discs II–IV), Treno (Discs III–IV), Fossil Roo, and Black Mage Village; the row does not name Ipsen. Direct retrieval returned 403.
+- The indexed item row does not state that its seller list is exhaustive, so the Ipsen omission is scoped counterevidence to the positive general/Disc III and icksmehl Disc IV Kumool listings, not evidence that the live shop lacks Remedy. Linked it to both item paths and walkthrough comparisons; retain Disc III as source-reported and Disc IV as window-unverified. FFIX remains uninstalled; no CrossOver or gameplay access occurred.
+
 ## DrSlice Disc II Dragon's Gate Hi-Potion cross-check (2026-11-21)
 
 - [DrSlice's shop index](https://drslice.com/games/ff9/shop) labels Dragon's Gate Merchant as Disk 2 at Lindblum. Its [detail table](https://drslice.com/games/ff9/shop/11) says Location: Lindblum (Disk 2) and lists 21 products—12 equipment and nine supplies, including Remedy for 300 Gil—but no Hi-Potion.
