@@ -657,7 +657,7 @@ test("Dali keeps the Ice Cavern return open until the Cargo Ship departure", () 
   assert.equal(returnToCavern.relationship, "optional-return");
   assert.match(returnToCavern.summary, /sweep missed Ice Cavern chests/);
   assert.match(returnToCavern.summary, /boarding the Cargo Ship/);
-  assert.match(returnToCavern.summary, /Game8 and Jinsoku list a broader Disc I\/Beatrix window/);
+  assert.match(returnToCavern.summary, /Game8\/Jinsoku list a broader Disc I\/Beatrix window/);
 
   for (const sourceId of [
     "gamefaqs-ice-cavern-71891",
