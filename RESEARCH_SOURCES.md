@@ -40,10 +40,11 @@
 - The search-indexed [Neoseeker Fossil Roo page](https://finalfantasy.neoseeker.com/wiki/Fossil_Roo) separates Mogki and Kuppo's eight-item Mogshops from Treasure Hunter's Inventory. Its Mogshop tables omit Remedy, while the separate Treasure Hunter table lists Remedy for 300 Gil. Direct page retrieval returned 403, so this is indexed table evidence only.
 - This independently supports BradyGames and RPGClassics' seller attribution, not a Mogshop sale or live stock. GameFAQs' separately named Fossil Roo tables still omit Remedy. Keep the Treasure Hunter route `window-unverified`; platform/build behavior remains open. FFIX remains uninstalled; no CrossOver or gameplay access was used.
 
-## GameFAQs Equipment List Linen Cuirass seller-row scope (2026-11-21)
+## Linen Cuirass item-row seller-scope cross-checks (2026-11-21)
 
 - Opened the [GameFAQs Equipment List's Linen Cuirass entry](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/33383), which lists 800-Gil purchases at Lindblum (Disc I), Summit Station (Disc II), and Treno (Discs II–IV); the entry does not list Alexandria. A search-result fragment that says “Buy from Alexandria (Disc 3/4)” is outside this item row and is not evidence for a Linen Cuirass purchase there.
-- Linked the exact row scope to the disputed Alexandria candidate and its walkthrough/source record. It adds item-specific counterevidence alongside the Alexandria table omissions; DrSlice and Seven Heavens remain the positive published sellers, and live stock is unresolved. The candidate stays `window-unverified`; no game or release behavior was checked. FFIX remains uninstalled; no CrossOver or gameplay access occurred.
+- Xenomic's [PlayStation Item Location Guide's Linen Cuirass row](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/54996) lists Lindblum (Discs I–II), Burmecia, Summit Station (Disc II), and Treno, but not Alexandria. This is another item-row omission, not proof the Alexandria shop lacks live stock; the row gives no disc timing for Treno.
+- Linked both item-row scopes to the disputed Alexandria candidate, shop objective, and walkthrough/source record. DrSlice and Seven Heavens remain positive published sellers, and live stock is unresolved. The candidate stays `window-unverified`; no game or release behavior was checked. FFIX remains uninstalled; no CrossOver or gameplay access occurred.
 
 ## Neoseeker Hi-Potion item-specific seller-list cross-check (2026-11-21)
 

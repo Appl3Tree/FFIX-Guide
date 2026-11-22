@@ -2206,7 +2206,7 @@ const objectiveRecords: GameObjective[] = [
     id: "disc-3.the-home-front.alexandria-weapon-shop-stock",
     title: "Review Alexandria's Disc III–IV shops for equipment, synthesis, abilities, and inventory needs",
     category: "collection",
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-shops", "rpgclassics-armor", "drslice-alexandria-armory", "ffwiki-shops", "icksmehl-shops-disc-3", "icksmehl-equipment-helmets", "rapla-ff9-armor", "syumimania-armor-locations", "ffdic-linen-cuirass", "ffsky-armor-shops", "ffmaster-robe-acquisition-list", "gamerswiki-synthesis", "ffwiki-synthesis", "rpgclassics-synthesis", "gorillawiki-treno-shops", "neoseeker-walkthrough-116471-fr", "bradygames-ffix-official-guide"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "gamefaqs-item-locations-54996", "rpgclassics-shops", "rpgclassics-armor", "drslice-alexandria-armory", "ffwiki-shops", "icksmehl-shops-disc-3", "icksmehl-equipment-helmets", "rapla-ff9-armor", "syumimania-armor-locations", "ffdic-linen-cuirass", "ffsky-armor-shops", "ffmaster-robe-acquisition-list", "gamerswiki-synthesis", "ffwiki-synthesis", "rpgclassics-synthesis", "gorillawiki-treno-shops", "neoseeker-walkthrough-116471-fr", "bradygames-ffix-official-guide"],
     chapterIds: ["disc-3.the-home-front"],
     profileIds: ["comprehensive", "custom", "perfect"],
     verification: "partial",
