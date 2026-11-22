@@ -4309,7 +4309,7 @@ export const sources = [
     publisher: "Flactem Guides",
     url: "https://guides.flactem.com/final-fantasy-ix/shops/disc-4/",
     accessed: "2026-11-22",
-    notes: "The explicitly labeled Disc 4 Shops guide says shops have new stock after obtaining the Invincible and gives a dedicated Ipsen's Castle Mogshop list. It names 11 supplies—Potion, Hi-Potion, Phoenix Down, Echo Screen, Soft, Antidote, Eye Drops, Magic Tag, Vaccine, Annoyntment, and Tent—but omits Remedy; the same page lists Remedy at Black Mage Village and Daguerreo. This is a Disc IV table-scoped omission, not proof the table is exhaustive or that live stock is absent. It does not identify a tested platform/build.",
+    notes: "The explicitly labeled Disc 4 Shops guide says shops have new stock after obtaining the Invincible and gives a dedicated Ipsen's Castle Mogshop list. It lists 21 equipment products that crosswalk to the guide's 21 modeled non-Coronet items, but gives no prices; it omits Coronet from the equipment rows. It also names 11 supplies—Potion, Hi-Potion, Phoenix Down, Echo Screen, Soft, Antidote, Eye Drops, Magic Tag, Vaccine, Annoyntment, and Tent—but omits Remedy; the same page lists Remedy at Black Mage Village and Daguerreo. These are table-scoped inclusions and omissions, not proof the table is exhaustive or that live stock is present or absent. It does not identify a tested platform/build.",
   },
   {
     id: "elitegrindlab-ipsens-castle",

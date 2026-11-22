@@ -3640,6 +3640,66 @@ test("Ipsen's disputed Coronet seller candidate has a dedicated displayed-stock 
   }
 });
 
+test("Flactem's Disc IV Ipsen inventory crosswalks the 21 equipment rows and preserves scoped omissions", () => {
+  const sourceId = "flactem-shops-disc-4";
+  const source = sources.find((entry) => entry.id === sourceId);
+  const expectedEquipmentItemIds = [
+    "game-item.mage-masher",
+    "game-item.iron-sword",
+    "game-item.mythril-spear",
+    "game-item.poison-knuckles",
+    "game-item.multina-racket",
+    "game-item.mythril-rod",
+    "game-item.lamias-flute",
+    "game-item.oak-staff",
+    "game-item.needle-fork",
+    "game-item.rising-sun",
+    "game-item.n-kai-armlet",
+    "game-item.jade-armlet",
+    "game-item.venetia-shield",
+    "game-item.red-hat",
+    "game-item.golden-hairpin",
+    "game-item.cross-helm",
+    "game-item.diamond-helm",
+    "game-item.power-vest",
+    "game-item.gaia-gear",
+    "game-item.shield-armor",
+    "game-item.demons-mail",
+  ];
+  const expectedEquipmentSet = new Set(expectedEquipmentItemIds);
+  const equipmentPaths = itemAcquisitionPaths.filter((path) =>
+    path.shopId === "ipsens-castle.kumool-mogshop" && expectedEquipmentSet.has(path.itemId),
+  );
+  const coronetPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.ipsens-castle.kumool-mogshop.coronet");
+  const disc4SupplyPaths = itemAcquisitionPaths.filter((path) => path.id.startsWith("item-path.disc-4.return-to-gaia.kumool-mogshop."));
+  const objective = objectives.find((entry) => entry.id === "disc-4.return-to-gaia.mognet-letter-24");
+  const section = walkthroughChapters
+    .find((chapter) => chapter.areaId === "disc-4.return-to-gaia")
+    ?.sections.find((entry) => entry.id === "gaia-return-mognet-central");
+  const mognetStep = section?.steps.find((entry) => entry.id === "gaia-return-mognet-letter-24");
+
+  assert.equal(source?.url, "https://guides.flactem.com/final-fantasy-ix/shops/disc-4/");
+  assert.match(source?.notes ?? "", /21 equipment products/);
+  assert.match(source?.notes ?? "", /gives no prices/);
+  assert.match(source?.notes ?? "", /omits Coronet/);
+  assert.match(source?.notes ?? "", /omits Remedy/);
+  assert.equal(new Set(equipmentPaths.map((path) => path.itemId)).size, 21);
+  assert.ok(expectedEquipmentItemIds.every((itemId) => equipmentPaths.some((path) => path.itemId === itemId)));
+  assert.ok(equipmentPaths.every((path) => path.sourceIds.includes(sourceId)));
+  assert.equal(disc4SupplyPaths.length, 12);
+  assert.ok(disc4SupplyPaths.every((path) => path.sourceIds.includes(sourceId)));
+  assert.equal(coronetPath?.availability, "window-unverified");
+  assert.ok(coronetPath?.sourceIds.includes(sourceId));
+  assert.ok(objective?.sourceIds.includes(sourceId));
+  assert.ok(section?.sourceIds.includes(sourceId));
+  assert.match(mognetStep?.detail ?? "", /Flactem’s explicitly labeled Disc IV Shops table also lists 21 equipment products/);
+  for (const path of [...equipmentPaths, ...disc4SupplyPaths, ...(coronetPath ? [coronetPath] : [])]) {
+    for (const linkedSourceId of path.sourceIds) {
+      assert.ok(sources.some((entry) => entry.id === linkedSourceId), `${path.id} references source ${linkedSourceId}`);
+    }
+  }
+});
+
 test("Atla, Treno, Lindblum, Black Mage Village, and Esto Gaza shop paths link to their walkthrough stock checks", () => {
   const expected = [
     ["item-path.disc-1.burmecia.magus-hat-atla-shop", "game-item.magus-hat", "disc-1.burmecia", "mogshop", "burmecia.atla-mogshop", 400, "disc-1.burmecia.atla-mogshop-stock", "burmecia-atla-vault-mognet"],

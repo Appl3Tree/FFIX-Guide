@@ -14935,6 +14935,10 @@ const opatilIpsenSource = sources.find((source) => source.id === "opatil-ipsens-
 const finalFantasyChIpsenSource = sources.find((source) => source.id === "final-fantasy-ch-ipsens-mogshop");
 const nyusukeDisc4RemedySource = sources.find((source) => source.id === "nyusuke-disc4-collector-guide");
 const neoseekerRemedySource = sources.find((source) => source.id === "neoseeker-item-locations-182566");
+const flactemIpsenDisc4Source = sources.find((source) => source.id === "flactem-shops-disc-4");
+const ipsensDisc4SupplyPaths = itemAcquisitionPaths.filter((path) =>
+  path.id.startsWith("item-path.disc-4.return-to-gaia.kumool-mogshop."),
+);
 const ipsensDisc3RemedyPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.ipsens-castle.kumool-mogshop.remedy");
 const ipsensDisc4RemedyPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.kumool-mogshop.remedy");
 const ipsensRemedyItem = gameItems.find((item) => item.id === "game-item.remedy");
@@ -14959,6 +14963,12 @@ if (
   || !neoseekerRemedySource?.notes.includes("search-indexed Remedy row gives 300 Gil")
   || !neoseekerRemedySource.notes.includes("does not name Ipsen")
   || !neoseekerRemedySource.notes.includes("seller list is not labeled exhaustive")
+  || !flactemIpsenDisc4Source?.notes.includes("21 equipment products that crosswalk to the guide's 21 modeled non-Coronet items")
+  || !flactemIpsenDisc4Source.notes.includes("gives no prices")
+  || !flactemIpsenDisc4Source.notes.includes("omits Coronet")
+  || !flactemIpsenDisc4Source.notes.includes("omits Remedy")
+  || ipsensDisc4SupplyPaths.length !== 12
+  || ipsensDisc4SupplyPaths.some((path) => !path.sourceIds.includes("flactem-shops-disc-4"))
   || !ipsensKumoolObjective?.sourceIds.includes("gamefaqs-moogle-faq-23306")
   || !ipsensKumoolSection?.sourceIds.includes("gamefaqs-moogle-faq-23306")
   || !ipsensKumoolSection?.sourceIds.includes("ffwiki-shops")
@@ -14999,6 +15009,9 @@ if (
   || !ipsensMognetReturnSection?.sourceIds.includes("ffuniverse-ff9-guide")
   || !ipsensMognetReturnSection?.sourceIds.includes("cavesofnarshe-ff9-disc-4-map")
   || !ipsensMognetReturnSection?.sourceIds.includes("opatil-ipsens-castle-map")
+  || !ipsensMognetReturnObjective?.sourceIds.includes("flactem-shops-disc-4")
+  || !ipsensMognetReturnSection?.sourceIds.includes("flactem-shops-disc-4")
+  || !ipsensMognetReturnStep?.detail.includes("Flactem’s explicitly labeled Disc IV Shops table also lists 21 equipment products")
   || !ipsensMognetReturnStep?.detail.includes("does not establish Disc IV stock")
   || !ipsensMognetReturnStep?.detail.includes("Caves of Narshe's Disc IV map area index labels Ipsen's Castle 'No Shops', conflicting with icksmehl's explicit Disc IV Ipsen Mogshop table")
   || !ipsensMognetReturnStep?.detail.includes("Opa-Til's directly readable Japanese Ipsen map lists a 21-equipment/11-supply Mogshop table without Remedy")
@@ -15075,11 +15088,15 @@ const tozanarkandIpsenEquipmentPaths = itemAcquisitionPaths.filter((path) =>
 const tozanarkandIpsenShopSource = sources.find((source) => source.id === "tozanarkand-ipsen-shops");
 const tozanarkandWeaponsSource = sources.find((source) => source.id === "tozanarkand-weapons");
 const tozanarkandArmorSource = sources.find((source) => source.id === "tozanarkand-armor");
+const flactemIpsenDisc4CrossHelmPath = itemAcquisitionPaths.find((path) =>
+  path.id === "item-path.disc-4.return-to-gaia.cross-helm-ipsen-mogshop",
+);
 if (
   tozanarkandIpsenEquipmentPaths.length !== 21
   || Object.keys(tozanarkandIpsenExpectedPrices).some((itemId) => !tozanarkandIpsenEquipmentPaths.some((path) => path.itemId === itemId))
   || tozanarkandIpsenEquipmentPaths.some((path) =>
     !path.sourceIds.includes("tozanarkand-ipsen-shops")
+    || !path.sourceIds.includes("flactem-shops-disc-4")
     || !path.notes?.includes("TozAnarkand's Disc III")
     || (path.itemId !== "game-item.poison-knuckles" && path.cost?.amount !== tozanarkandIpsenExpectedPrices[path.itemId])
     || (tozanarkandIpsenWeaponItemIds.has(path.itemId) && !path.sourceIds.includes("tozanarkand-weapons"))
@@ -15090,7 +15107,9 @@ if (
   || !tozanarkandIpsenShopSource.notes.includes("Poison Knuckles: TozAnarkand lists 5,000 Gil")
   || !tozanarkandWeaponsSource?.notes.includes("Oak Staff (Manganello, 2,400 with Stop/Bio/Drain)")
   || !tozanarkandArmorSource?.notes.includes("Bomber/Power Vest (7,200)")
+  || !flactemIpsenDisc4CrossHelmPath?.sourceIds.includes("flactem-shops-disc-4")
   || !ipsensCoronetPath || ipsensCoronetPath.availability !== "window-unverified"
+  || !ipsensCoronetPath.sourceIds.includes("flactem-shops-disc-4")
   || !ipsensCoronetPath.sourceIds.includes("tozanarkand-ipsen-shops")
   || !ipsensCoronetPath.sourceIds.includes("opatil-ipsens-castle-map")
   || !ipsensCoronetPath.notes?.includes("without the Coronet-equivalent candidate")
