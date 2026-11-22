@@ -478,7 +478,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "gunitas-north-gate-detour",
         title: "Gunitas Basin — North Gate / Melda Arch detour",
         summary: "Before entering the Ice Cavern, the optional North Gate has two chest pickups and a Potion seller.",
-        sourceIds: ["gamefaqs-evil-forest-71891", "gamefaqs-shops-71891", "jegged-evil-forest", "gamerguides-ice-cavern", "rpgclassics-ice-cavern", "icksmehl-shops-disc-1", "icksmehl-shops-disc-2", "cavesofnarshe-ff9-disc-2-map"],
+        sourceIds: ["gamefaqs-evil-forest-71891", "gamefaqs-shops-71891", "gamefaqs-item-locations-54996", "jegged-evil-forest", "gamerguides-ice-cavern", "rpgclassics-ice-cavern", "icksmehl-shops-disc-1", "icksmehl-shops-disc-2", "cavesofnarshe-ff9-disc-2-map"],
         steps: [
           {
             id: "north-gate-eye-drops",
@@ -491,6 +491,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "north-gate-potion-chest",
             kind: "pickup",
             text: "Move farther along the broken fence to the wall and open the second chest for a Potion.",
+            detail: "Xenomic's PlayStation Potion row lists North Gate under Find, not Shops, and does not identify which North Gate pickup it means; this is pickup context only.",
             objectiveIds: ["disc-1.ice-cavern.north-gate-detour"],
           },
           {
