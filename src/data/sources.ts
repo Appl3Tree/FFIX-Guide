@@ -1656,6 +1656,14 @@ export const sources = [
     notes: "The Japanese location page says the North Gate itself stays closed and Melda Arch and Burmecia Arch are separate areas that cannot be traversed between. It lists two Melda Arch chests containing Eye Drops and Potion. The Melda Arch shop is used by inspecting the gate; it lists Potion for 50 Gil. The page says both arch areas become inaccessible on Disc IV. Its compatibility banner names PS4, Switch, Xbox One, Steam, iOS, and Android but does not identify a tested build. This gives source-reported location-access timing, not a disc-labeled shop inventory or proof of Disc II stock.",
   },
   {
+    id: "kouryaku-red-disc-1-walkthrough",
+    title: "DISC1(～氷の洞窟) — FF9攻略情報サイト！",
+    publisher: "FF9攻略情報サイト！ (Kouryaku.red)",
+    url: "https://ff9.kouryaku.red/entry1.html",
+    accessed: "2026-11-22",
+    notes: "Its Disc I walkthrough places the North Gate/Melda Arch detour after the Evil Forest escape and before Ice Cavern. It instructs the player to inspect the gate, listen, call out, and choose to buy medicine; after the first purchase, later purchases use the first two choices. It does not give the Potion price, describe Disc II shop stock, or identify/test a current release.",
+  },
+  {
     id: "cour89-mistodon-disc-2-3",
     title: "霧の魔獣 (Disc 2–3) — FF9 Complete Guide",
     publisher: "Cour89",

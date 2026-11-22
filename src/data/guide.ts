@@ -766,7 +766,7 @@ const objectiveRecords: GameObjective[] = [
     id: "disc-1.ice-cavern.north-gate-detour",
     title: "Visit North Gate / Melda Arch and collect its two chests",
     category: "exploration",
-    sourceIds: ["gamefaqs-evil-forest-71891", "gamefaqs-shops-71891", "gamefaqs-item-locations-54996", "jegged-evil-forest", "gamerguides-ice-cavern", "rpgclassics-ice-cavern", "icksmehl-shops-disc-1", "icksmehl-shops-disc-2", "cavesofnarshe-ff9-disc-2-map", "cour89-north-gate"],
+    sourceIds: ["gamefaqs-evil-forest-71891", "gamefaqs-shops-71891", "gamefaqs-item-locations-54996", "jegged-evil-forest", "gamerguides-ice-cavern", "rpgclassics-ice-cavern", "icksmehl-shops-disc-1", "icksmehl-shops-disc-2", "cavesofnarshe-ff9-disc-2-map", "cour89-north-gate", "kouryaku-red-disc-1-walkthrough"],
     chapterIds: ["disc-1.ice-cavern"],
     profileIds: ["comprehensive", "custom"],
     verification: "partial",

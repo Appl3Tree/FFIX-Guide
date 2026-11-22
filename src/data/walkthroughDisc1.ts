@@ -478,7 +478,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "gunitas-north-gate-detour",
         title: "Gunitas Basin — North Gate / Melda Arch detour",
         summary: "Before entering the Ice Cavern, the optional North Gate has two chest pickups and a Potion seller.",
-        sourceIds: ["gamefaqs-evil-forest-71891", "gamefaqs-shops-71891", "gamefaqs-item-locations-54996", "jegged-evil-forest", "gamerguides-ice-cavern", "rpgclassics-ice-cavern", "icksmehl-shops-disc-1", "icksmehl-shops-disc-2", "cavesofnarshe-ff9-disc-2-map", "cour89-north-gate"],
+        sourceIds: ["gamefaqs-evil-forest-71891", "gamefaqs-shops-71891", "gamefaqs-item-locations-54996", "jegged-evil-forest", "gamerguides-ice-cavern", "rpgclassics-ice-cavern", "icksmehl-shops-disc-1", "icksmehl-shops-disc-2", "cavesofnarshe-ff9-disc-2-map", "cour89-north-gate", "kouryaku-red-disc-1-walkthrough"],
         steps: [
           {
             id: "north-gate-eye-drops",
@@ -498,7 +498,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "north-gate-potion-shop",
             kind: "optional",
             text: "At the gate, choose to listen and call out to the attendant. The Melda Arch shop lists Potions for 50 Gil; buy one if you want extra healing supplies.",
-            detail: "This is the small Melda Arch seller, separate from the later South Gate/Dali Gate shop. Icksmehl's Disc I table labels it Nordentor and lists Potion for 50 Gil. Its Disc II table lists Südentor but omits Nordentor, while Caves of Narshe's Disc II map lists North Gate; this published-table conflict leaves Disc II access and newer-release stock unresolved. Cour89 says the gate stays shut, the two arch areas are separate, and both become inaccessible on Disc IV; this is source-reported area timing, not a disc-labeled shop-stock table or tested build.",
+            detail: "This is the small Melda Arch seller, separate from the later South Gate/Dali Gate shop. Kouryaku.red's Disc I walkthrough gives the inspect/listen/call-out/purchase sequence and says later purchases use a shorter interaction. Icksmehl's Disc I table labels it Nordentor and lists Potion for 50 Gil. Its Disc II table lists Südentor but omits Nordentor, while Caves of Narshe's Disc II map lists North Gate; this published-table conflict leaves Disc II access and newer-release stock unresolved. Cour89 says the gate stays shut, the two arch areas are separate, and both become inaccessible on Disc IV; this is source-reported area timing, not a disc-labeled shop-stock table or tested build.",
             objectiveIds: ["disc-1.ice-cavern.north-gate-detour"],
           },
         ],

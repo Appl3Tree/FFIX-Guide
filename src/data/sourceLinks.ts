@@ -1044,6 +1044,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://cour89.com/ff9/maps/north_gate.php"
   },
   {
+    "id": "kouryaku-red-disc-1-walkthrough",
+    "title": "DISC1(～氷の洞窟) — FF9攻略情報サイト！",
+    "url": "https://ff9.kouryaku.red/entry1.html"
+  },
+  {
     "id": "cour89-mistodon-disc-2-3",
     "title": "霧の魔獣 (Disc 2–3) — FF9 Complete Guide",
     "url": "https://cour89.com/ff9/monsters/102.php"
