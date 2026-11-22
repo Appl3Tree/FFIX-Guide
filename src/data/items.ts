@@ -332,7 +332,7 @@ const plantBrainIronHelmStealSources = ["gamefaqs-enemy-list-71891", "gamefaqs-e
 const iceCavernBossDropSources = ["gamefaqs-ice-cavern-71891", "jegged-ice-cavern"];
 const iceCavernRegularLootSources = ["gamefaqs-enemy-list-71891", "gamefaqs-ice-cavern-71891", "jegged-ice-cavern"];
 const nolrichHeightsLootSources = ["gamefaqs-enemy-list-71891", "gamefaqs-ice-cavern-71891", "jegged-ice-cavern"];
-const gunitasNorthGatePickupSources = ["gamefaqs-evil-forest-71891", "jegged-evil-forest", "gamerguides-ice-cavern", "rpgclassics-ice-cavern"];
+const gunitasNorthGatePickupSources = ["gamefaqs-evil-forest-71891", "jegged-evil-forest", "gamerguides-ice-cavern", "rpgclassics-ice-cavern", "cour89-north-gate"];
 const gunitasNorthGatePotionPickupSources = [...gunitasNorthGatePickupSources, "gamefaqs-item-locations-54996"];
 const gunitasNorthGateShopSources = [...gunitasNorthGatePickupSources, "gamefaqs-shops-71891", "icksmehl-shops-disc-1", "icksmehl-shops-disc-2", "cavesofnarshe-ff9-disc-2-map"];
 const daliUndergroundLootSources = [
@@ -7171,7 +7171,7 @@ const gunitasNorthGatePickupPaths: ItemAcquisitionPath[] = [
     shopName: "Melda Arch Shop",
     cost: { currency: "gil", amount: 50 },
     conditions: "At North Gate/Melda Arch, call out to the attendant behind the gate. GameFAQs Shops and Icksmehl's Disc I table list Potion for 50 Gil.",
-    notes: "Icksmehl's Disc I table explicitly names Nordentor (North Gate) and lists Potion for 50 Gil. Its Disc II shop table lists Südentor but omits Nordentor, while Caves of Narshe lists a North Gate General Store for 50 Gil on its Disc II map. Treat this as conflicting published table coverage: it does not establish actual Disc II access, a cutoff, live stock, or newer-release behavior. No missable cutoff is assigned.",
+    notes: "Icksmehl's Disc I table explicitly names Nordentor (North Gate) and lists Potion for 50 Gil. Its Disc II shop table lists Südentor but omits Nordentor, while Caves of Narshe lists a North Gate General Store for 50 Gil on its Disc II map. Treat this as conflicting published table coverage. It does not prove the Disc II seller is unavailable. Cour89's Japanese North Gate page says both arch areas become inaccessible on Disc IV, providing a source-reported late-area cutoff; it does not label the Melda Arch shop inventory by disc, name a tested build, or settle whether the Disc II map's store reflects live stock. No item-loss cutoff is assigned because Potions remain available elsewhere.",
     walkthroughObjectiveIds: ["disc-1.ice-cavern.north-gate-detour"],
     sourceIds: gunitasNorthGateShopSources,
   },

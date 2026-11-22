@@ -1648,6 +1648,14 @@ export const sources = [
     notes: "Its compatibility header lists PS4, Switch, Xbox One, Steam, iOS, and Android but does not identify a tested build. It says Mois gives the Gumo letter on Disc I, no longer offers it after boarding the Cargo Ship from Dali, and stands at the entrance on Discs II–III where he can save but cannot give letters. This supports the Disc I availability boundary and rules out those later entrance visits as recovery; it does not explicitly describe a post-boss return. The Steam missables guide is the explicit source for that attempt. Cour89's cutoff differs from Game8/Jinsoku's broader Disc I/Beatrix timing.",
   },
   {
+    id: "cour89-north-gate",
+    title: "北ゲート (North Gate) — FF9 Complete Guide",
+    publisher: "Cour89",
+    url: "https://cour89.com/ff9/maps/north_gate.php",
+    accessed: "2026-11-21",
+    notes: "The Japanese location page says the North Gate itself stays closed and Melda Arch and Burmecia Arch are separate areas that cannot be traversed between. It lists two Melda Arch chests containing Eye Drops and Potion. The Melda Arch shop is used by inspecting the gate; it lists Potion for 50 Gil. The page says both arch areas become inaccessible on Disc IV. Its compatibility banner names PS4, Switch, Xbox One, Steam, iOS, and Android but does not identify a tested build. This gives source-reported location-access timing, not a disc-labeled shop inventory or proof of Disc II stock.",
+  },
+  {
     id: "cour89-mistodon-disc-2-3",
     title: "霧の魔獣 (Disc 2–3) — FF9 Complete Guide",
     publisher: "Cour89",
