@@ -58,9 +58,23 @@ export function createDefaultLibrary(now = Date.now()): ProgressLibrary {
   return { schemaVersion: LIBRARY_SCHEMA_VERSION, deviceId, profiles: [profile], selectedProfileId: profile.id };
 }
 
+function normalizeProfileName(name: string) {
+  return name.trim().slice(0, 40);
+}
+
+export function isProfileNameAvailable(library: Pick<ProgressLibrary, "profiles">, name: string, exceptProfileId?: string) {
+  const normalizedName = normalizeProfileName(name);
+  if (!normalizedName) return false;
+  const normalizedKey = normalizedName.toLowerCase();
+  return library.profiles.every((profile) => profile.id === exceptProfileId
+    || normalizeProfileName(profile.name).toLowerCase() !== normalizedKey);
+}
+
 export function renameProfile(library: ProgressLibrary, profileId: string, name: string, now = Date.now()): ProgressLibrary {
-  const normalizedName = name.trim().slice(0, 40);
-  if (!normalizedName || !library.profiles.some((profile) => profile.id === profileId)) return library;
+  const normalizedName = normalizeProfileName(name);
+  if (!normalizedName
+    || !library.profiles.some((profile) => profile.id === profileId)
+    || !isProfileNameAvailable(library, normalizedName, profileId)) return library;
   return {
     ...library,
     profiles: library.profiles.map((profile) => profile.id === profileId

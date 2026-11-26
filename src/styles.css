@@ -279,6 +279,7 @@ h1, h2, p { margin-top: 0; }
 .delete-profile-button { flex: 0 0 auto; border-color: #9a5a4a; border-radius: 3px; background: #9a5a4a; }
 .rename-profile-form button:disabled, .delete-profile-button:disabled { cursor: not-allowed; opacity: .5; }
 .profile-retention-note { width: 100%; max-width: 360px; color: #646b64; font-size: 9px; text-align: right; }
+.profile-validation-message { width: 100%; max-width: 360px; color: #8a3d32; font-size: 10px; line-height: 1.4; text-align: right; }
 .new-profile-form { display: flex; width: 100%; max-width: 360px; }
 .new-profile-form input { min-width: 0; flex: 1; height: 32px; padding: 0 9px; color: var(--ink); border: 1px solid #dad9d1; border-right: 0; border-radius: 3px 0 0 3px; background: #fbfaf6; font-size: 10px; }
 .new-profile-form button, .secondary-button { min-height: 32px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 11px; border: 1px solid #486d65; border-radius: 0 3px 3px 0; color: #fff; background: #486d65; font-size: 10px; cursor: pointer; }
@@ -1212,6 +1213,7 @@ h1, h2, p { margin-top: 0; }
   .profile-tools-actions { min-width: 0; width: 100%; justify-items: start; }
   .profile-maintenance { max-width: none; }
   .profile-retention-note { text-align: left; }
+  .profile-validation-message { text-align: left; }
   .custom-category-grid { grid-template-columns: 1fr; }
   .new-profile-form { max-width: none; }
   .research-banner { align-items: flex-start; }

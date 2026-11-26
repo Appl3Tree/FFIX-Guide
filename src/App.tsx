@@ -69,6 +69,7 @@ import {
   STORAGE_KEY,
   newId,
   deleteProfile,
+  isProfileNameAvailable,
   objectiveAppliesToProfile,
   renameProfile,
   setMark,
@@ -259,6 +260,12 @@ function makeProfile(name: string, now = Date.now()): PlaythroughProfile {
   };
 }
 
+function profileOptionLabel(profile: PlaythroughProfile, profiles: PlaythroughProfile[]) {
+  const matchingProfiles = profiles.filter((candidate) => candidate.name.trim().toLowerCase() === profile.name.trim().toLowerCase());
+  if (matchingProfiles.length < 2) return profile.name;
+  return `${profile.name} (${matchingProfiles.findIndex((candidate) => candidate.id === profile.id) + 1})`;
+}
+
 function App() {
   const [library, setLibrary] = useState<ProgressLibrary>(() => readLibrary());
   const sync = useCloudSync(library, setLibrary);
@@ -278,6 +285,7 @@ function App() {
   const searchInput = useRef<HTMLInputElement>(null);
 
   const activeProfile = library.profiles.find((profile) => profile.id === library.selectedProfileId) ?? library.profiles[0];
+  const isNewProfileNameDuplicate = Boolean(profileName.trim()) && !isProfileNameAvailable(library, profileName);
   const shouldLoadSources = view === "route" || view === "walkthrough" || view === "ates" || view === "missables";
   const shouldLoadWalkthrough = search.trim().length > 0;
   const searchResults = useMemo(() => {
@@ -439,9 +447,13 @@ function App() {
   };
 
   const addProfile = () => {
-    const normalizedName = profileName.trim();
+    const normalizedName = profileName.trim().slice(0, 40);
     if (!normalizedName) {
       setProfileMessage("Enter a profile name of 1–40 characters.");
+      return;
+    }
+    if (!isProfileNameAvailable(library, normalizedName)) {
+      setProfileMessage("A profile with that name already exists. Choose a different name.");
       return;
     }
     const nextProfile = makeProfile(normalizedName);
@@ -455,9 +467,18 @@ function App() {
   };
 
   const renameActiveProfile = (name: string) => {
+    const normalizedName = name.trim().slice(0, 40);
+    if (!normalizedName) {
+      setProfileMessage("Enter a profile name of 1–40 characters.");
+      return;
+    }
+    if (!isProfileNameAvailable(library, normalizedName, activeProfile.id)) {
+      setProfileMessage("A profile with that name already exists. Choose a different name.");
+      return;
+    }
     const nextLibrary = renameProfile(library, activeProfile.id, name);
     if (nextLibrary === library) {
-      setProfileMessage("Enter a profile name of 1–40 characters.");
+      setProfileMessage("That profile name could not be saved.");
       return;
     }
     setLibrary(nextLibrary);
@@ -470,7 +491,10 @@ function App() {
       return;
     }
     const confirmed = window.confirm(`Delete “${activeProfile.name}” and all progress saved in that profile? This cannot be undone.`);
-    if (!confirmed) return;
+    if (!confirmed) {
+      setProfileMessage(`Deletion canceled. “${activeProfile.name}” and its progress were kept.`);
+      return;
+    }
     const nextLibrary = deleteProfile(library, activeProfile.id);
     if (nextLibrary === library) return;
     setLibrary(nextLibrary);
@@ -614,7 +638,7 @@ function App() {
                 value={activeProfile.id}
                 onChange={(event) => setLibrary((current) => ({ ...current, selectedProfileId: event.target.value }))}
               >
-                {library.profiles.map((profile) => <option value={profile.id} key={profile.id}>{profile.name}</option>)}
+                {library.profiles.map((profile) => <option value={profile.id} key={profile.id}>{profileOptionLabel(profile, library.profiles)}</option>)}
               </select>
               <ChevronDown size={15} aria-hidden="true" />
             </label>
@@ -630,6 +654,7 @@ function App() {
             activeProfileId={activeProfile.id}
             profileName={profileName}
             profileMessage={profileMessage}
+            isNewProfileNameDuplicate={isNewProfileNameDuplicate}
             onNameChange={setProfileName}
             onProfileChange={(selectedProfileId) => setLibrary((current) => ({ ...current, selectedProfileId }))}
             onAddProfile={addProfile}
@@ -793,6 +818,7 @@ function Overview({
   activeProfileId,
   profileName,
   profileMessage,
+  isNewProfileNameDuplicate,
   onNameChange,
   onProfileChange,
   onAddProfile,
@@ -817,6 +843,7 @@ function Overview({
   activeProfileId: string;
   profileName: string;
   profileMessage: string;
+  isNewProfileNameDuplicate: boolean;
   onNameChange: (value: string) => void;
   onProfileChange: (id: string) => void;
   onAddProfile: () => void;
@@ -848,6 +875,8 @@ function Overview({
     : 0;
   const [clockInput, setClockInput] = useState(profile.playtimeSeconds === null ? "" : formatClock(profile.playtimeSeconds));
   const [profileNameDraft, setProfileNameDraft] = useState(profile.name);
+  const isRenameProfileNameDuplicate = Boolean(profileNameDraft.trim() && profileNameDraft.trim() !== profile.name)
+    && !isProfileNameAvailable({ profiles }, profileNameDraft, profile.id);
 
   useEffect(() => {
     setClockInput(profile.playtimeSeconds === null ? "" : formatClock(profile.playtimeSeconds));
@@ -865,7 +894,7 @@ function Overview({
           <p className="page-lead">Choose a goal and version, then update your current area. The guide will show the cutoffs that still lie ahead.</p>
         </div>
         <div className="overview-profile-tools">
-          <label className="overview-profile-select"><span className="label-muted">ACTIVE PROFILE</span><select value={activeProfileId} onChange={(event) => onProfileChange(event.target.value)}>{profiles.map((item) => <option value={item.id} key={item.id}>{item.name}</option>)}</select></label>
+          <label className="overview-profile-select"><span className="label-muted">ACTIVE PROFILE</span><select value={activeProfileId} onChange={(event) => onProfileChange(event.target.value)}>{profiles.map((item) => <option value={item.id} key={item.id}>{profileOptionLabel(item, profiles)}</option>)}</select></label>
           <div className="local-state"><span className="local-state-dot" /> Saved on this device</div>
         </div>
       </div>
@@ -1007,17 +1036,19 @@ function Overview({
           <div className="profile-maintenance">
             <form className="rename-profile-form" onSubmit={(event) => { event.preventDefault(); onRenameProfile(profileNameDraft); }}>
               <label className="sr-only" htmlFor="active-profile-name">Active profile name</label>
-              <input id="active-profile-name" aria-label="Active profile name" value={profileNameDraft} onChange={(event) => setProfileNameDraft(event.target.value)} maxLength={40} />
-              <button type="submit" aria-label="Rename active profile" disabled={!profileNameDraft.trim() || profileNameDraft.trim() === profile.name}>Rename</button>
+              <input id="active-profile-name" aria-label="Active profile name" value={profileNameDraft} onChange={(event) => setProfileNameDraft(event.target.value)} maxLength={40} aria-invalid={isRenameProfileNameDuplicate} aria-describedby={isRenameProfileNameDuplicate ? "rename-profile-name-error" : undefined} />
+              <button type="submit" aria-label="Rename active profile" disabled={!profileNameDraft.trim() || profileNameDraft.trim() === profile.name || isRenameProfileNameDuplicate}>Rename</button>
             </form>
             <button className="delete-profile-button" type="button" onClick={onDeleteProfile} disabled={profileCount <= 1}>Delete profile</button>
           </div>
+          {isRenameProfileNameDuplicate && <small id="rename-profile-name-error" className="profile-validation-message" role="status">That name is already in use. Choose a different name.</small>}
           {profileCount <= 1 && <small className="profile-retention-note">At least one profile must remain.</small>}
           <form className="new-profile-form" onSubmit={(event) => { event.preventDefault(); onAddProfile(); }}>
             <label className="sr-only" htmlFor="new-profile-name">New playthrough name</label>
-            <input id="new-profile-name" value={profileName} onChange={(event) => onNameChange(event.target.value)} placeholder="Name a new playthrough" maxLength={40} />
-            <button type="submit" disabled={!profileName.trim()}>Add profile</button>
+            <input id="new-profile-name" value={profileName} onChange={(event) => onNameChange(event.target.value)} placeholder="Name a new playthrough" maxLength={40} aria-invalid={isNewProfileNameDuplicate} aria-describedby={isNewProfileNameDuplicate ? "new-profile-name-error" : undefined} />
+            <button type="submit" disabled={!profileName.trim() || isNewProfileNameDuplicate}>Add profile</button>
           </form>
+          {isNewProfileNameDuplicate && <small id="new-profile-name-error" className="profile-validation-message" role="status">That name is already in use. Choose a different name.</small>}
           <div className="backup-actions">
             <button className="secondary-button" onClick={onExport}><ArrowDownToLine size={15} /> Export</button>
             <button className="secondary-button" onClick={onImport}><ArrowUpFromLine size={15} /> Restore</button>

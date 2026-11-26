@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createDefaultLibrary, deleteProfile, mergeMarks, normalizeLibrary, objectiveAppliesToProfile, parseProgressBackup, renameProfile, setMark, setWarningAcknowledgement } from "../src/domain/progress.ts";
+import { createDefaultLibrary, deleteProfile, isProfileNameAvailable, mergeMarks, normalizeLibrary, objectiveAppliesToProfile, parseProgressBackup, renameProfile, setMark, setWarningAcknowledgement } from "../src/domain/progress.ts";
 import { excalibur2Checkpoints, excalibur2StatPathBudgets, EXCALIBUR_II_CUTOFF_SECONDS, formatClock, parseClock } from "../src/data/excalibur2.ts";
 import { objectiveCategories } from "../src/data/guide.ts";
 import { walkthroughChapters as disc1WalkthroughChapters } from "../src/data/walkthroughDisc1.ts";
@@ -79,6 +79,19 @@ test("renaming rejects blank or missing profiles and caps profile names", () => 
   assert.equal(renameProfile(library, "missing", "Other"), library);
   const renamed = renameProfile(library, library.profiles[0].id, "x".repeat(45), 12);
   assert.equal(renamed.profiles[0].name, "x".repeat(40));
+});
+
+test("profile names are unique after trimming and case folding", () => {
+  const library = createDefaultLibrary(10);
+  const second = { ...library.profiles[0], id: "profile.second", name: "Reunion run" };
+  const withProfiles = { ...library, profiles: [...library.profiles, second] };
+
+  assert.equal(isProfileNameAvailable(withProfiles, "  FIRST PLAYTHROUGH  "), false);
+  assert.equal(isProfileNameAvailable(withProfiles, "reunion RUN"), false);
+  assert.equal(isProfileNameAvailable(withProfiles, "  Reunion run  ", second.id), true);
+  assert.equal(isProfileNameAvailable(withProfiles, "Another run"), true);
+  assert.equal(isProfileNameAvailable(withProfiles, "  "), false);
+  assert.equal(renameProfile(withProfiles, second.id, " FIRST PLAYTHROUGH "), withProfiles);
 });
 
 test("deleting the active profile selects its next neighbor and preserves other profiles", () => {
