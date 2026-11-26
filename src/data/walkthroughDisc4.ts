@@ -248,7 +248,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "gaia-return-behemoth",
             kind: "combat",
             text: "In Treno's Weapon Shop, fight the Disc IV Behemoth for its Circlet reward. For Dragon Lady on supported versions, select Dagger as the character who defeats it.",
-            detail: "Behemoth replaces the earlier Amdusias opponent, whose Running Shoes reward window has passed. The fight is optional; the guide does not treat Amdusias's missable reward opportunity as proof that the Running Shoes item type is permanently lost.",
+            detail: "Behemoth replaces the earlier Amdusias opponent, whose Running Shoes reward window has passed. The reviewed arena sources give no level or HP for this modified form; do not copy the separate Memoria Behemoth [B] values. The fight is optional, and the missed Amdusias reward does not make Running Shoes permanently unavailable.",
             objectiveIds: ["disc-4.return-to-gaia.behemoth"],
           },
           {

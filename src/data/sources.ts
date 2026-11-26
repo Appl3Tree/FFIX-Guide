@@ -3813,7 +3813,7 @@ export const sources = [
     publisher: "Flactem Guides",
     url: "https://guides.flactem.com/final-fantasy-ix/disc-3/alexandria-treno/",
     accessed: "2026-10-25",
-    notes: "Disc III Alexandria and Treno route cross-check. In Alexandria it places Mosh in the Knights of Pluto dressing room after control returns to Zidane's group and before the library/Tantarian sequence. This confirms the Disc III visit and its timing, not that the 50-jump letter remains available; its Mognet list does not identify a Jump Rope reread. It also covers the Treno Catoblepas encounter and its steals/reward, tournament preparation, and the Dali detour, listing the Mayor's Key, Mini-Brahne, Burman Coffee, 30,000 Gil, Cachusha, and Elixir without a dependable HP value for the Treno Catoblepas.",
+    notes: "Disc III Alexandria and Treno route cross-check. In Alexandria it places Mosh in the Knights of Pluto dressing room after control returns to Zidane's group and before the library/Tantarian sequence. This confirms the Disc III visit and its timing, not that the 50-jump letter remains available; its Mognet list does not identify a Jump Rope reread. It also covers the Treno Catoblepas challenge, lists its Soft, Hi-Potion, Phoenix Pinion, and Ether steals and the 15,000-Gil reward, and gives no dependable HP or arena-specific steal rates; it also covers tournament preparation and the Dali detour, listing the Mayor's Key, Mini-Brahne, Burman Coffee, 30,000 Gil, Cachusha, and Elixir.",
   },
   {
     id: "gamefaqs-picking-up-trail-71891",

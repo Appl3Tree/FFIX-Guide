@@ -335,6 +335,14 @@ export const trenoCatoblepasChallengePreparationGuidance: ChapterPreparationGuid
   sourceIds: ["gamefaqs-card-tournament-71891", "flactem-disc-3-treno"],
 };
 
+export const trenoBehemothChallengePreparationGuidance: ChapterPreparationGuidance = {
+  levelRationale: "The reviewed Treno arena sources do not give this Disc IV Behemoth's level or HP. Do not use the separate Memoria Behemoth [B] or another Behemoth form as a substitute.",
+  optionalGrinding: "No reviewed source sets a party-level target or recommends grinding for this optional arena reward. The Circlet is a fixed reward; use the existing objective to track the supported Dragon Lady character condition.",
+  setupAdvice: "Restore the party and save before entering Treno's Weapon Shop. The Disc IV form replaces the earlier Amdusias arena stage. No challenge-specific stats, steal table, or tactical requirements are published in the reviewed arena guide; the fixed Circlet reward is not an item drop.",
+  confidence: "partial",
+  sourceIds: ["gamefaqs-return-to-gaia-71891", "gamefaqs-weapon-shop-monsters-71891"],
+};
+
 export const trenoAmdusiasChallengePreparationGuidance: ChapterPreparationGuidance = {
   levelRationale: "The original PlayStation Weapon Shop Monsters guide gives no level or HP figure for Treno's Amdusias and says detailed arena stats are unnecessary. Do not borrow Level 42/54 claims from the separate Pandemonium story encounter; no party-level target is established for this arena fight.",
   difficultyAssessment: "GameFAQs presents Petrify and several status-control approaches as easy ways to win. This is advice in one PlayStation guide, not a gameplay-tested difficulty rating or a claim about modern releases.",

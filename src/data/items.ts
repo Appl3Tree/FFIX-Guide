@@ -3546,7 +3546,9 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     availability: "single-use",
     conditions: "Defeat Treno's Disc IV Behemoth to receive a Circlet.",
     walkthroughObjectiveIds: ["disc-4.return-to-gaia.behemoth"],
-    sourceIds: ["gamefaqs-return-to-gaia-71891", "gamefaqs-weapon-shop-monsters-71891", "gamefaqs-items-71891", "gamefaqs-item-ability-10332"],
+    enemyId: "enemy.behemoth-treno-arena",
+    encounterIds: ["encounter.treno.behemoth-challenge"],
+    sourceIds: ["gamefaqs-return-to-gaia-71891", "gamefaqs-weapon-shop-monsters-71891", "rpgclassics-treno-monsters", "gamefaqs-items-71891", "gamefaqs-item-ability-10332"],
   },
   {
     id: "item-path.disc-1.alexandria.dagger-zidane-starting-equipment",
@@ -8020,6 +8022,28 @@ const catoblepasRepeatableLootPaths: ItemAcquisitionPath[] = [
   })),
 ];
 
+const trenoCatoblepasArenaLootSlots = [
+  { slot: "common", itemId: "game-item.soft" },
+  { slot: "uncommon", itemId: "game-item.hi-potion" },
+  { slot: "semi-rare", itemId: "game-item.phoenix-pinion" },
+  { slot: "rare", itemId: "game-item.ether" },
+] as const;
+const trenoCatoblepasArenaLootPaths: ItemAcquisitionPath[] = trenoCatoblepasArenaLootSlots.map((entry) => ({
+  id: `item-path.disc-3.card-tournament.treno-catoblepas-${entry.itemId.replace("game-item.", "")}-${entry.slot}-steal`,
+  itemId: entry.itemId,
+  chapterId: "disc-3.card-tournament",
+  method: "steal",
+  quantity: 1,
+  availability: "one-time-encounter",
+  conditions: `Attempt before defeating Treno's one-time Catoblepas challenge. Flactem lists this steal but reports no arena-specific rate; the slot label is only an ordered-table crosswalk, not a probability claim.`,
+  notes: "The Knight's House challenge has its own enemy record. Do not use ordinary field Catoblepas rates or drops for this one-time arena fight; current-release behavior is unverified.",
+  walkthroughObjectiveIds: ["disc-3.card-tournament.catoblepas"],
+  enemyId: "enemy.catoblepas-treno-arena",
+  enemyLootSlot: entry.slot,
+  encounterIds: ["encounter.treno.catoblepas-challenge"],
+  sourceIds: repeatableEnemyLootPathSources(["flactem-disc-3-treno", "gamefaqs-enemy-list-71891"], "enemy.catoblepas-treno-arena", "steal", entry.slot, ["encounter.treno.catoblepas-challenge"]),
+}));
+
 const jabberwockRepeatableLootSlots = {
   steals: [
     { slot: "common", itemId: "game-item.echo-screen" },
@@ -11322,6 +11346,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...pandemoniumMoverLootPaths,
   ...adamantoiseRepeatableLootPaths,
   ...catoblepasRepeatableLootPaths,
+  ...trenoCatoblepasArenaLootPaths,
   ...jabberwockRepeatableLootPaths,
   ...armstrongRepeatableLootPaths,
   ...garudaRepeatableLootPaths,

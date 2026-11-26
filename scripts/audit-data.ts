@@ -13818,6 +13818,90 @@ if (
 ) {
   errors.push("Treno Amdusias needs its own source-scoped arena record and preparation checkpoint, with no copied Pandemonium stats and with the existing optional reward/cutoff links intact.");
 }
+const trenoCatoblepasArena = enemyRecords.find((enemy) => enemy.id === "enemy.catoblepas-treno-arena");
+const trenoCatoblepasEncounter = enemyEncounters.find((encounter) => encounter.id === "encounter.treno.catoblepas-challenge");
+const trenoCatoblepasSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.card-tournament")
+  ?.sections.find((section) => section.id === "card-tournament-treno-sweep");
+const trenoCatoblepasLootExpectations = [
+  ["common", "game-item.soft"],
+  ["uncommon", "game-item.hi-potion"],
+  ["semi-rare", "game-item.phoenix-pinion"],
+  ["rare", "game-item.ether"],
+] as const;
+const trenoCatoblepasLootPaths = trenoCatoblepasLootExpectations.map(([slot, itemId]) => itemAcquisitionPaths.find((path) =>
+  path.id === `item-path.disc-3.card-tournament.treno-catoblepas-${itemId.replace("game-item.", "")}-${slot}-steal`));
+if (
+  !trenoCatoblepasArena
+  || trenoCatoblepasArena.chapterId !== "disc-3.card-tournament"
+  || trenoCatoblepasArena.kind !== "boss"
+  || trenoCatoblepasArena.stats.some((claim) => claim.field === "level" || claim.field === "HP")
+  || !["EXP", "AP", "Gil"].every((field) => trenoCatoblepasArena.stats.some((claim) => claim.field === field && claim.value === 0))
+  || trenoCatoblepasArena.steals.map((slot) => [slot.slot, slot.itemId]).some(([slot, itemId], index) => slot !== trenoCatoblepasLootExpectations[index]?.[0] || itemId !== trenoCatoblepasLootExpectations[index]?.[1])
+  || trenoCatoblepasArena.steals.length !== trenoCatoblepasLootExpectations.length
+  || trenoCatoblepasArena.steals.some((slot) => !slot.sourceIds.includes("flactem-disc-3-treno") || !slot.sourceIds.includes("gamefaqs-enemy-list-71891"))
+  || trenoCatoblepasArena.drops.length !== 4
+  || trenoCatoblepasArena.drops.some((drop, index) => drop.slot !== ["always", "common", "uncommon", "rare"][index] || drop.itemId !== null || drop.itemName !== "Nothing")
+  || !trenoCatoblepasArena.routeObjectiveIds.includes("disc-3.card-tournament.catoblepas")
+  || !trenoCatoblepasArena.missableIds.includes("missable.disc-3.card-tournament.catoblepas")
+  || !trenoCatoblepasArena.cutoffIds.includes("cutoff.card-tournament.treno-prizes")
+  || !trenoCatoblepasArena.preparationGuidance
+  || trenoCatoblepasSection?.preparationGuidance !== trenoCatoblepasArena.preparationGuidance
+  || !trenoCatoblepasEncounter
+  || trenoCatoblepasEncounter.kind !== "boss"
+  || trenoCatoblepasEncounter.chapterId !== "disc-3.card-tournament"
+  || trenoCatoblepasEncounter.formation.length !== 1
+  || trenoCatoblepasEncounter.formation[0]?.enemyId !== "enemy.catoblepas-treno-arena"
+  || trenoCatoblepasEncounter.missableIds[0] !== "missable.disc-3.card-tournament.catoblepas"
+  || !trenoCatoblepasEncounter.cutoffIds.includes("cutoff.card-tournament.treno-prizes")
+  || !enemyCatalogCoverage.chapterIds.includes("disc-3.card-tournament")
+  || trenoCatoblepasLootPaths.some((path, index) => !path
+    || path.itemId !== trenoCatoblepasLootExpectations[index]?.[1]
+    || path.method !== "steal"
+    || path.availability !== "one-time-encounter"
+    || path.enemyId !== "enemy.catoblepas-treno-arena"
+    || path.enemyLootSlot !== trenoCatoblepasLootExpectations[index]?.[0]
+    || path.encounterIds?.[0] !== "encounter.treno.catoblepas-challenge"
+    || !path.walkthroughObjectiveIds?.includes("disc-3.card-tournament.catoblepas")
+    || !path.conditions?.includes("no arena-specific rate"))
+) {
+  errors.push("Treno Catoblepas must remain a separate one-time challenge with unknown level/HP, source-scoped steal slots, empty drops, and exact item paths.");
+}
+const trenoBehemothArena = enemyRecords.find((enemy) => enemy.id === "enemy.behemoth-treno-arena");
+const trenoBehemothEncounter = enemyEncounters.find((encounter) => encounter.id === "encounter.treno.behemoth-challenge");
+const trenoBehemothCircletPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.circlet-behemoth-reward");
+const trenoBehemothStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-4.return-to-gaia")
+  ?.sections.find((section) => section.id === "gaia-return-alexandria-and-treno")
+  ?.steps.find((step) => step.id === "gaia-return-behemoth");
+if (
+  !trenoBehemothArena
+  || trenoBehemothArena.chapterId !== "disc-4.return-to-gaia"
+  || trenoBehemothArena.kind !== "boss"
+  || trenoBehemothArena.stats.some((claim) => claim.field === "level" || claim.field === "HP")
+  || !["EXP", "AP", "Gil"].every((field) => trenoBehemothArena.stats.some((claim) => claim.field === field && claim.value === 0))
+  || trenoBehemothArena.steals.length !== 0
+  || !trenoBehemothArena.preparationGuidance
+  || trenoBehemothArena.preparationGuidance.suggestedLevelRange !== undefined
+  || !trenoBehemothArena.preparationGuidance.levelRationale.includes("Do not use")
+  || trenoBehemothArena.drops.length !== 4
+  || trenoBehemothArena.drops.some((drop, index) => drop.slot !== ["always", "common", "uncommon", "rare"][index] || drop.itemId !== null || drop.itemName !== "Nothing")
+  || !trenoBehemothArena.routeObjectiveIds.includes("disc-4.return-to-gaia.behemoth")
+  || !trenoBehemothEncounter
+  || trenoBehemothEncounter.kind !== "boss"
+  || trenoBehemothEncounter.chapterId !== "disc-4.return-to-gaia"
+  || trenoBehemothEncounter.formation.length !== 1
+  || trenoBehemothEncounter.formation[0]?.enemyId !== "enemy.behemoth-treno-arena"
+  || !trenoBehemothEncounter.objectiveIds.includes("disc-4.return-to-gaia.behemoth")
+  || !trenoBehemothStep
+  || trenoBehemothStep.kind !== "combat"
+  || !trenoBehemothStep.objectiveIds?.includes("disc-4.return-to-gaia.behemoth")
+  || !trenoBehemothCircletPath
+  || trenoBehemothCircletPath.enemyId !== "enemy.behemoth-treno-arena"
+  || !trenoBehemothCircletPath.encounterIds?.includes("encounter.treno.behemoth-challenge")
+  || !trenoBehemothCircletPath.walkthroughObjectiveIds?.includes("disc-4.return-to-gaia.behemoth")
+  || trenoBehemothEncounter.sourceIds.some((sourceId) => !trenoBehemothCircletPath.sourceIds.includes(sourceId))
+) {
+  errors.push("Treno Behemoth must remain distinct from the Memoria form, with unknown stats, empty loot, the fixed Circlet reward, and the Dragon Lady objective link.");
+}
 const shimmeringIslandDeparture = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.preparing-to-leave")
   ?.sections.find((section) => section.id === "preparing-leave-departure");
 const shimmeringIslandDeparturePreparation = shimmeringIslandDeparture?.preparationGuidance;

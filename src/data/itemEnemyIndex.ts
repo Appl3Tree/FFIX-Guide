@@ -4349,6 +4349,136 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     ]
   },
   {
+    "id": "enemy.catoblepas-treno-arena",
+    "name": "Catoblepas (Treno arena)",
+    "sourceIds": [
+      "gamefaqs-card-tournament-71891",
+      "gamefaqs-weapon-shop-monsters-71891",
+      "elitegrindlab-treno-tournament",
+      "flactem-disc-3-treno",
+      "rpgclassics-treno-monsters",
+      "gamefaqs-enemy-list-71891"
+    ],
+    "encounterIds": [
+      "encounter.treno.catoblepas-challenge"
+    ],
+    "steals": [
+      {
+        "slot": "common",
+        "itemId": "game-item.soft",
+        "sourceIds": [
+          "flactem-disc-3-treno",
+          "gamefaqs-enemy-list-71891"
+        ]
+      },
+      {
+        "slot": "uncommon",
+        "itemId": "game-item.hi-potion",
+        "sourceIds": [
+          "flactem-disc-3-treno",
+          "gamefaqs-enemy-list-71891"
+        ]
+      },
+      {
+        "slot": "semi-rare",
+        "itemId": "game-item.phoenix-pinion",
+        "sourceIds": [
+          "flactem-disc-3-treno",
+          "gamefaqs-enemy-list-71891"
+        ]
+      },
+      {
+        "slot": "rare",
+        "itemId": "game-item.ether",
+        "sourceIds": [
+          "flactem-disc-3-treno",
+          "gamefaqs-enemy-list-71891"
+        ]
+      }
+    ],
+    "drops": [
+      {
+        "slot": "always",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "gamefaqs-weapon-shop-monsters-71891"
+        ]
+      },
+      {
+        "slot": "common",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "gamefaqs-weapon-shop-monsters-71891"
+        ]
+      },
+      {
+        "slot": "uncommon",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "gamefaqs-weapon-shop-monsters-71891"
+        ]
+      },
+      {
+        "slot": "rare",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "gamefaqs-weapon-shop-monsters-71891"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "enemy.behemoth-treno-arena",
+    "name": "Behemoth (Treno arena)",
+    "sourceIds": [
+      "gamefaqs-return-to-gaia-71891",
+      "gamefaqs-weapon-shop-monsters-71891",
+      "rpgclassics-treno-monsters"
+    ],
+    "encounterIds": [
+      "encounter.treno.behemoth-challenge"
+    ],
+    "steals": [],
+    "drops": [
+      {
+        "slot": "always",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "gamefaqs-weapon-shop-monsters-71891"
+        ]
+      },
+      {
+        "slot": "common",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "gamefaqs-weapon-shop-monsters-71891"
+        ]
+      },
+      {
+        "slot": "uncommon",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "gamefaqs-weapon-shop-monsters-71891"
+        ]
+      },
+      {
+        "slot": "rare",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "gamefaqs-weapon-shop-monsters-71891"
+        ]
+      }
+    ]
+  },
+  {
     "id": "enemy.black-waltz-3-rematch",
     "name": "Black Waltz 3 (Summit Station rematch)",
     "sourceIds": [
@@ -14696,6 +14826,41 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
     "formation": [
       {
         "enemyId": "enemy.amdusias-treno-arena",
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": "encounter.treno.catoblepas-challenge",
+    "chapterId": "disc-3.card-tournament",
+    "location": "Knight's House beneath Treno's Weapon Shop during the Disc III card tournament",
+    "sourceIds": [
+      "gamefaqs-card-tournament-71891",
+      "gamefaqs-weapon-shop-monsters-71891",
+      "elitegrindlab-treno-tournament",
+      "flactem-disc-3-treno",
+      "rpgclassics-treno-monsters",
+      "gamefaqs-enemy-list-71891"
+    ],
+    "formation": [
+      {
+        "enemyId": "enemy.catoblepas-treno-arena",
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": "encounter.treno.behemoth-challenge",
+    "chapterId": "disc-4.return-to-gaia",
+    "location": "Treno Weapon Shop after the Shimmering Island transition, Disc IV",
+    "sourceIds": [
+      "gamefaqs-return-to-gaia-71891",
+      "gamefaqs-weapon-shop-monsters-71891",
+      "rpgclassics-treno-monsters"
+    ],
+    "formation": [
+      {
+        "enemyId": "enemy.behemoth-treno-arena",
         "quantity": 1
       }
     ]
