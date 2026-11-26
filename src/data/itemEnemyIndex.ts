@@ -4307,7 +4307,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-aerial-exploration-71891",
       "gamefaqs-shops-71891",
       "rpgclassics-synthesis",
-      "gamefaqs-preparing-to-leave-71891"
+      "gamefaqs-preparing-to-leave-71891",
+      "elitegrindlab-treno"
     ],
     "encounterIds": [
       "encounter.treno.amdusias-challenge"
@@ -4355,6 +4356,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-card-tournament-71891",
       "gamefaqs-weapon-shop-monsters-71891",
       "elitegrindlab-treno-tournament",
+      "elitegrindlab-treno",
       "flactem-disc-3-treno",
       "rpgclassics-treno-monsters",
       "gamefaqs-enemy-list-71891"
@@ -4437,7 +4439,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "gamefaqs-return-to-gaia-71891",
       "gamefaqs-weapon-shop-monsters-71891",
-      "rpgclassics-treno-monsters"
+      "rpgclassics-treno-monsters",
+      "elitegrindlab-treno"
     ],
     "encounterIds": [
       "encounter.treno.behemoth-challenge"
@@ -14821,7 +14824,8 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
       "gamefaqs-aerial-exploration-71891",
       "gamefaqs-shops-71891",
       "rpgclassics-synthesis",
-      "gamefaqs-preparing-to-leave-71891"
+      "gamefaqs-preparing-to-leave-71891",
+      "elitegrindlab-treno"
     ],
     "formation": [
       {
@@ -14838,6 +14842,7 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
       "gamefaqs-card-tournament-71891",
       "gamefaqs-weapon-shop-monsters-71891",
       "elitegrindlab-treno-tournament",
+      "elitegrindlab-treno",
       "flactem-disc-3-treno",
       "rpgclassics-treno-monsters",
       "gamefaqs-enemy-list-71891"
@@ -14856,7 +14861,8 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
     "sourceIds": [
       "gamefaqs-return-to-gaia-71891",
       "gamefaqs-weapon-shop-monsters-71891",
-      "rpgclassics-treno-monsters"
+      "rpgclassics-treno-monsters",
+      "elitegrindlab-treno"
     ],
     "formation": [
       {

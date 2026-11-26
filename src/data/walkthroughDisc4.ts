@@ -228,7 +228,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "gaia-return-alexandria-and-treno",
         title: "Alexandria and Treno — Stiltzkin #8, Behemoth, and auctions",
         summary: "Stiltzkin has returned to Alexandria's steeple for his final bundle. Treno's Weapon Shop has advanced to Behemoth, and the auction adds late Disc IV items.",
-        sourceIds: ["gamefaqs-return-to-gaia-71891", "gamefaqs-card-locations-24067", "cour89-card-players", "rpgclassics-alexandria-ruins", "steam-tetra-disc4-opponents-729676856", "steam-tetra-endgame-opponents-687154254", "steam-tetra-opponents-disc4-2804532988", "trueachievements-tetra-master-guide", "jegged-stiltzkin", "gamefaqs-stiltzkin-shopping-71891", "gamefaqs-weapon-shop-monsters-71891", "gamefaqs-treno-auction-71891", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "jegged-synthesis", "elitegrindlab-synthesis", "gamefaqs-synthesis-xiamut-38565", "gamefaqs-synthesis-correction-25681"],
+        sourceIds: ["gamefaqs-return-to-gaia-71891", "elitegrindlab-treno", "gamefaqs-card-locations-24067", "cour89-card-players", "rpgclassics-alexandria-ruins", "steam-tetra-disc4-opponents-729676856", "steam-tetra-endgame-opponents-687154254", "steam-tetra-opponents-disc4-2804532988", "trueachievements-tetra-master-guide", "jegged-stiltzkin", "gamefaqs-stiltzkin-shopping-71891", "gamefaqs-weapon-shop-monsters-71891", "gamefaqs-treno-auction-71891", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "jegged-synthesis", "elitegrindlab-synthesis", "gamefaqs-synthesis-xiamut-38565", "gamefaqs-synthesis-correction-25681"],
         steps: [
           {
             id: "gaia-return-alexandria-first-visit-card-players",
@@ -248,7 +248,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "gaia-return-behemoth",
             kind: "combat",
             text: "In Treno's Weapon Shop, fight the Disc IV Behemoth for its Circlet reward. For Dragon Lady on supported versions, select Dagger as the character who defeats it.",
-            detail: "Behemoth replaces the earlier Amdusias opponent, whose Running Shoes reward window has passed. The reviewed arena sources give no level or HP for this modified form; do not copy the separate Memoria Behemoth [B] values. The fight is optional, and the missed Amdusias reward does not make Running Shoes permanently unavailable.",
+            detail: "Behemoth replaces the earlier Amdusias opponent, whose Running Shoes reward window has passed. EliteGrindLab lists Level 71 and 24,123 HP as single-source enemy stats, not a party target. GameFAQs says the arena awards no EXP/AP/Gil beyond its fixed prize, while EliteGrindLab reports 53,168 EXP; preserve that unresolved conflict and do not copy another Behemoth form. The fight is optional, and the missed Amdusias reward does not make Running Shoes permanently unavailable.",
             objectiveIds: ["disc-4.return-to-gaia.behemoth"],
           },
           {

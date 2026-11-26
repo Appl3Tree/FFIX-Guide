@@ -1,3 +1,10 @@
+## Treno weapon-shop arena enemy-stat cross-check (2026-11-25)
+
+- [EliteGrindLab's Treno walkthrough](https://www.elitegrindlab.com/ff9/walkthrough/treno/) lists Catoblepas at Level 32/3,727 HP, Amdusias at Level 42/6,578 HP, and Behemoth at Level 71/24,123 HP, alongside their fixed arena prizes. These are enemy values from one source, not party-level recommendations.
+- The same page reports 53,168 EXP for the Treno Behemoth. [GameFAQs' Weapon Shop Monsters guide](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/weapon-shop-monsters) says arena monsters award no EXP, AP, or Gil beyond the fixed prize. Keep both EXP claims source-scoped and unresolved; the Circlet remains a fixed reward, not a drop.
+- [Piggyback's official guide sample](https://www.piggyback.com/en/wp-content/uploads/sites/7/2020/04/FFIX_E_SamplePages.pdf) has a shared Behemoth row labeled Treno and Memoria with Level 71, 24,123 HP, 53,166 EXP, 4 AP, and 2,764 Gil, and notes that the Treno Behemoth drops no items. Because the table combines locations, it does not isolate arena payout; retain its values as context rather than a resolved arena claim.
+- Updated enemy stats, route details, source notes, and the data audit. No game or CrossOver access was used; FFIX remains uninstalled on the owner's Mac.
+
 ## Hi-Potion Dragon's Gate Disc II cross-check (2026-11-25)
 
 - [GameFAQs Shops](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops) labels a Disc II Dragon's Gate Merchant table with 13 equipment products and eight common supplies; it omits Hi-Potion. [RPGClassics' shop reference](https://shrines.rpgclassics.com/psx/ffix/shops.shtml) likewise lists Remedy for 300 Gil but no Hi-Potion in its named Disc II Dragon's Gate table.

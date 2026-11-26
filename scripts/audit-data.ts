@@ -13788,7 +13788,8 @@ if (
   !trenoAmdusiasArena
   || trenoAmdusiasArena.kind !== "boss"
   || trenoAmdusiasArena.chapterId !== "disc-3.aerial-exploration"
-  || trenoAmdusiasArena.stats.some((claim) => claim.field === "level" || claim.field === "HP")
+  || !trenoAmdusiasArena.stats.some((claim) => claim.field === "level" && claim.value === 42 && claim.sourceIds.includes("elitegrindlab-treno") && claim.verification === "single-source")
+  || !trenoAmdusiasArena.stats.some((claim) => claim.field === "HP" && claim.value === 6578 && claim.sourceIds.includes("elitegrindlab-treno") && claim.verification === "single-source")
   || !["EXP", "AP", "Gil"].every((field) => trenoAmdusiasArena.stats.some((claim) => claim.field === field && claim.value === 0))
   || trenoAmdusiasArena.steals.length !== 0
   || trenoAmdusiasArena.drops.length !== 4
@@ -13807,8 +13808,8 @@ if (
   || !trenoAmdusiasPreparation
   || trenoAmdusiasPreparation.suggestedLevelRange !== undefined
   || trenoAmdusiasSection?.preparationGuidance !== trenoAmdusiasPreparation
-  || !trenoAmdusiasPreparation.levelRationale.includes("gives no level or HP figure for Treno's Amdusias")
-  || !trenoAmdusiasPreparation.levelRationale.includes("separate Pandemonium story encounter")
+  || !trenoAmdusiasPreparation.levelRationale.includes("Level 42 and 6,578 HP")
+  || !trenoAmdusiasPreparation.levelRationale.includes("Pandemonium story encounter remains a separate form")
   || !trenoAmdusiasPreparation.setupAdvice.includes("Sargatanas")
   || !trenoAmdusiasPreparation.setupAdvice.includes("Quina's Bad Breath")
   || trenoAmdusiasPreparation.sourceIds.some((sourceId) => !sourceIds.has(sourceId))
@@ -13834,7 +13835,8 @@ if (
   !trenoCatoblepasArena
   || trenoCatoblepasArena.chapterId !== "disc-3.card-tournament"
   || trenoCatoblepasArena.kind !== "boss"
-  || trenoCatoblepasArena.stats.some((claim) => claim.field === "level" || claim.field === "HP")
+  || !trenoCatoblepasArena.stats.some((claim) => claim.field === "level" && claim.value === 32 && claim.sourceIds.includes("elitegrindlab-treno") && claim.verification === "single-source")
+  || !trenoCatoblepasArena.stats.some((claim) => claim.field === "HP" && claim.value === 3727 && claim.sourceIds.includes("elitegrindlab-treno") && claim.verification === "single-source")
   || !["EXP", "AP", "Gil"].every((field) => trenoCatoblepasArena.stats.some((claim) => claim.field === field && claim.value === 0))
   || trenoCatoblepasArena.steals.map((slot) => [slot.slot, slot.itemId]).some(([slot, itemId], index) => slot !== trenoCatoblepasLootExpectations[index]?.[0] || itemId !== trenoCatoblepasLootExpectations[index]?.[1])
   || trenoCatoblepasArena.steals.length !== trenoCatoblepasLootExpectations.length
@@ -13864,7 +13866,7 @@ if (
     || !path.walkthroughObjectiveIds?.includes("disc-3.card-tournament.catoblepas")
     || !path.conditions?.includes("no arena-specific rate"))
 ) {
-  errors.push("Treno Catoblepas must remain a separate one-time challenge with unknown level/HP, source-scoped steal slots, empty drops, and exact item paths.");
+  errors.push("Treno Catoblepas must remain a separate one-time challenge with EliteGrindLab-scoped level/HP, source-scoped steal slots, empty drops, and exact item paths.");
 }
 const trenoBehemothArena = enemyRecords.find((enemy) => enemy.id === "enemy.behemoth-treno-arena");
 const trenoBehemothEncounter = enemyEncounters.find((encounter) => encounter.id === "encounter.treno.behemoth-challenge");
@@ -13876,12 +13878,15 @@ if (
   !trenoBehemothArena
   || trenoBehemothArena.chapterId !== "disc-4.return-to-gaia"
   || trenoBehemothArena.kind !== "boss"
-  || trenoBehemothArena.stats.some((claim) => claim.field === "level" || claim.field === "HP")
+  || !trenoBehemothArena.stats.some((claim) => claim.field === "level" && claim.value === 71 && claim.sourceIds.includes("elitegrindlab-treno") && claim.verification === "single-source")
+  || !trenoBehemothArena.stats.some((claim) => claim.field === "HP" && claim.value === 24123 && claim.sourceIds.includes("elitegrindlab-treno") && claim.verification === "single-source")
+  || !trenoBehemothArena.stats.some((claim) => claim.field === "EXP" && claim.value === 53168 && claim.sourceIds.includes("elitegrindlab-treno") && claim.verification === "disputed")
+  || !trenoBehemothArena.stats.some((claim) => claim.field === "EXP" && claim.value === 0 && claim.sourceIds.includes("gamefaqs-weapon-shop-monsters-71891") && claim.verification === "disputed")
   || !["EXP", "AP", "Gil"].every((field) => trenoBehemothArena.stats.some((claim) => claim.field === field && claim.value === 0))
   || trenoBehemothArena.steals.length !== 0
   || !trenoBehemothArena.preparationGuidance
   || trenoBehemothArena.preparationGuidance.suggestedLevelRange !== undefined
-  || !trenoBehemothArena.preparationGuidance.levelRationale.includes("Do not use")
+  || !trenoBehemothArena.preparationGuidance.levelRationale.includes("Do not use another Behemoth form")
   || trenoBehemothArena.drops.length !== 4
   || trenoBehemothArena.drops.some((drop, index) => drop.slot !== ["always", "common", "uncommon", "rare"][index] || drop.itemId !== null || drop.itemName !== "Nothing")
   || !trenoBehemothArena.routeObjectiveIds.includes("disc-4.return-to-gaia.behemoth")
@@ -13900,7 +13905,7 @@ if (
   || !trenoBehemothCircletPath.walkthroughObjectiveIds?.includes("disc-4.return-to-gaia.behemoth")
   || trenoBehemothEncounter.sourceIds.some((sourceId) => !trenoBehemothCircletPath.sourceIds.includes(sourceId))
 ) {
-  errors.push("Treno Behemoth must remain distinct from the Memoria form, with unknown stats, empty loot, the fixed Circlet reward, and the Dragon Lady objective link.");
+  errors.push("Treno Behemoth must retain source-scoped enemy stats and its EXP disagreement, stay distinct from the Memoria form, and link empty loot, the fixed Circlet reward, and Dragon Lady objective.");
 }
 const shimmeringIslandDeparture = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.preparing-to-leave")
   ?.sections.find((section) => section.id === "preparing-leave-departure");
@@ -18973,11 +18978,13 @@ const trenoCatoblepasPreparationSection = walkthroughChapters.find((chapter) => 
 const trenoCatoblepasChallengePreparation = trenoCatoblepasPreparationSection?.preparationGuidance;
 if (!trenoCatoblepasChallenge || trenoCatoblepasChallenge.stats.find((claim) => claim.field === "level")?.value !== 32 ||
   !trenoCatoblepasChallengePreparation || trenoCatoblepasChallengePreparation.suggestedLevelRange !== undefined ||
-  !trenoCatoblepasChallengePreparation.levelRationale.includes("do not treat it as the Knight's House version's stat") ||
+  !trenoCatoblepasChallengePreparation.levelRationale.includes("single-source enemy-stat entry") ||
+  !trenoCatoblepasChallengePreparation.levelRationale.includes("does not establish a party-level target") ||
+  !trenoCatoblepasChallengePreparation.sourceIds.includes("elitegrindlab-treno") ||
   !trenoCatoblepasChallengePreparation.setupAdvice.includes("Coral Ring, Auto-Reflect, or Auto-Float") ||
   !trenoCatoblepasChallengePreparation.setupAdvice.includes("Soft, Hi-Potion, Phoenix Pinion, and Ether") ||
   trenoCatoblepasChallengePreparation.sourceIds.some((sourceId) => !trenoCatoblepasPreparationSection.sourceIds.includes(sourceId) || !sourceIds.has(sourceId))) {
-  errors.push("The Treno Catoblepas challenge needs separate source-linked preparation without borrowing the field enemy's Level 32 stat.");
+  errors.push("The Treno Catoblepas challenge needs source-linked preparation that identifies the arena stats as enemy data, not a party-level target.");
 }
 
 for (const expected of earthGuardianStealExpectations) {

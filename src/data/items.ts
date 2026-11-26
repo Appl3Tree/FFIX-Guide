@@ -3548,7 +3548,7 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     walkthroughObjectiveIds: ["disc-4.return-to-gaia.behemoth"],
     enemyId: "enemy.behemoth-treno-arena",
     encounterIds: ["encounter.treno.behemoth-challenge"],
-    sourceIds: ["gamefaqs-return-to-gaia-71891", "gamefaqs-weapon-shop-monsters-71891", "rpgclassics-treno-monsters", "gamefaqs-items-71891", "gamefaqs-item-ability-10332"],
+    sourceIds: ["gamefaqs-return-to-gaia-71891", "gamefaqs-weapon-shop-monsters-71891", "rpgclassics-treno-monsters", "elitegrindlab-treno", "gamefaqs-items-71891", "gamefaqs-item-ability-10332"],
   },
   {
     id: "item-path.disc-1.alexandria.dagger-zidane-starting-equipment",

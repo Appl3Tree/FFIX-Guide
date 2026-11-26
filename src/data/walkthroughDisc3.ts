@@ -302,7 +302,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "card-tournament-treno-sweep",
         title: "Treno side stops — mail, Catoblepas, Stellazzio, and auction",
         summary: "Return to Treno and complete the optional errands before entering the third match.",
-        sourceIds: ["gamefaqs-card-tournament-71891", "gamefaqs-perfect-game-41181", "jegged-treno-tournament", "elitegrindlab-treno-tournament", "rpgclassics-treno-tournament", "flactem-disc-3-treno", "cour89-mognet-letters", "playonline-guide-fr-fhiprace", "gamefaqs-hippaul-racing-10181", "gamefaqs-moogle-faq-23306", "gamefaqs-treno-auction-71891", "gamefaqs-shops-71891", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-equipment-33383", "gamefaqs-walkthrough-9801", "jegged-arm-gear", "rpgclassics-shops", "ffwiki-shops", "ffwiki-armor", "gameclue-armlets", "ffdq-glass-armlet", "drslice-treno-disc3-armory", "neoseeker-treno-shops", "cour89-treno-shops", "jegged-stellazzio", "mrbittuot-glass-armlet", "papastew-ff9-armor", "kamigame-glass-armlet", "rapla-ff9-armor", "gorillawiki-treno-shops", "ffuniverse-ff9-guide", "ffsky-armor-shops", "game8-treno-card-tournament", "syumimania-armor-locations", "tozanarkand-armor", "bradygames-ffix-official-guide"],
+        sourceIds: ["gamefaqs-card-tournament-71891", "gamefaqs-perfect-game-41181", "jegged-treno-tournament", "elitegrindlab-treno", "elitegrindlab-treno-tournament", "rpgclassics-treno-tournament", "flactem-disc-3-treno", "cour89-mognet-letters", "playonline-guide-fr-fhiprace", "gamefaqs-hippaul-racing-10181", "gamefaqs-moogle-faq-23306", "gamefaqs-treno-auction-71891", "gamefaqs-shops-71891", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-equipment-33383", "gamefaqs-walkthrough-9801", "jegged-arm-gear", "rpgclassics-shops", "ffwiki-shops", "ffwiki-armor", "gameclue-armlets", "ffdq-glass-armlet", "drslice-treno-disc3-armory", "neoseeker-treno-shops", "cour89-treno-shops", "jegged-stellazzio", "mrbittuot-glass-armlet", "papastew-ff9-armor", "kamigame-glass-armlet", "rapla-ff9-armor", "gorillawiki-treno-shops", "ffuniverse-ff9-guide", "ffsky-armor-shops", "game8-treno-card-tournament", "syumimania-armor-locations", "tozanarkand-armor", "bradygames-ffix-official-guide"],
         preparationGuidance: trenoCatoblepasChallengePreparationGuidance,
         steps: [
           {
@@ -330,7 +330,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "card-tournament-catoblepas",
             kind: "combat",
             text: "In Treno's Knight's House, accept the Catoblepas challenge before the stage advances. Attempt steals of Soft, Hi-Potion, Phoenix Pinion, and Ether before defeating it, then speak to the shopkeeper for 15,000 Gil.",
-            detail: "Jelly protects against Petrify, Beast Killer helps against this beast, and Float/Reflect support can help with Earth/Thunder attacks. No verified HP value is available for this arena version, so use the in-game battle rather than field stats for planning.",
+            detail: "Jelly protects against Petrify, Beast Killer helps against this beast, and Float/Reflect support can help with Earth/Thunder attacks. EliteGrindLab lists this arena enemy at Level 32 and 3,727 HP as a single-source stat; this is enemy data, not a party-level recommendation.",
             objectiveIds: ["disc-3.card-tournament.catoblepas"],
           },
           {
@@ -1956,14 +1956,14 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "aerial-treno-amdusias-preparation",
         title: "Treno Weapon Shop — Amdusias arena challenge",
         summary: "This optional Disc III stage awards a second Running Shoes copy and is replaced by Behemoth after the Shimmering Island transition.",
-        sourceIds: ["gamefaqs-aerial-exploration-71891", "gamefaqs-weapon-shop-monsters-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "gamefaqs-preparing-to-leave-71891"],
+        sourceIds: ["gamefaqs-aerial-exploration-71891", "gamefaqs-weapon-shop-monsters-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "gamefaqs-preparing-to-leave-71891", "elitegrindlab-treno"],
         preparationGuidance: trenoAmdusiasChallengePreparationGuidance,
         steps: [
           {
             id: "aerial-treno-amdusias",
             kind: "combat",
             text: "If you want the arena reward, return to Treno after Mount Gulug and challenge Amdusias in the Weapon Shop. Winning awards a pair of Running Shoes.",
-            detail: "GameFAQs recommends Zidane's Sargatanas + Soul Blade Petrify setup, or the listed Tent, Silence, Blind, and Bad Breath alternatives. Its PlayStation arena guide supplies no Amdusias level or HP; keep this form separate from the Pandemonium story encounter. The Running Shoes item also has the Quan's Dwelling source above.",
+            detail: "GameFAQs recommends Zidane's Sargatanas + Soul Blade Petrify setup, or the listed Tent, Silence, Blind, and Bad Breath alternatives. EliteGrindLab lists the arena enemy at Level 42 and 6,578 HP as a single-source stat, not a party-level target; keep it separate from the Pandemonium story encounter. The Running Shoes item also has the Quan's Dwelling source above.",
             objectiveIds: ["disc-3.aerial-exploration.treno-return"],
           },
         ],

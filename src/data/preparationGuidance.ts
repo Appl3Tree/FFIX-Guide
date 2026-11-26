@@ -328,28 +328,28 @@ export const ozmaPreparationGuidance: ChapterPreparationGuidance = {
 };
 
 export const trenoCatoblepasChallengePreparationGuidance: ChapterPreparationGuidance = {
-  levelRationale: "The reviewed Treno challenge sources give no party-level target or reliable HP for this encounter. Level 32 is the ordinary Forgotten Continent Catoblepas's field stat; do not treat it as the Knight's House version's stat or a party recommendation.",
+  levelRationale: "EliteGrindLab lists the Treno arena Catoblepas at Level 32 and 3,727 HP as a single-source enemy-stat entry. This does not establish a party-level target or independent confirmation of the arena values.",
   optionalGrinding: "This is an optional, one-time challenge during the Disc III Treno visit; no reviewed source recommends extra grinding. Use the town's save and shops to prepare before accepting it, and keep any Excalibur II or low-EXP route plan separate.",
-  setupAdvice: "Flactem recommends Jelly to protect against Petrify and Beast Killer for extra damage. A Coral Ring, Auto-Reflect, or Auto-Float can help against the challenge's Thunder and Earth attacks. Zidane can attempt the listed Soft, Hi-Potion, Phoenix Pinion, and Ether steals, but protect and heal him before spending turns on optional steals. The shopkeeper pays 15,000 Gil after victory; the challenge's reliable HP and party-level target remain unknown.",
+  setupAdvice: "Flactem recommends Jelly to protect against Petrify and Beast Killer for extra damage. A Coral Ring, Auto-Reflect, or Auto-Float can help against the challenge's Thunder and Earth attacks. Zidane can attempt the listed Soft, Hi-Potion, Phoenix Pinion, and Ether steals, but protect and heal him before spending turns on optional steals. EliteGrindLab lists Level 32 and 3,727 HP for this enemy; no party-level target or arena steal rates are established. The shopkeeper pays 15,000 Gil after victory.",
   confidence: "partial",
-  sourceIds: ["gamefaqs-card-tournament-71891", "flactem-disc-3-treno"],
+  sourceIds: ["gamefaqs-card-tournament-71891", "flactem-disc-3-treno", "elitegrindlab-treno"],
 };
 
 export const trenoBehemothChallengePreparationGuidance: ChapterPreparationGuidance = {
-  levelRationale: "The reviewed Treno arena sources do not give this Disc IV Behemoth's level or HP. Do not use the separate Memoria Behemoth [B] or another Behemoth form as a substitute.",
+  levelRationale: "EliteGrindLab lists the Treno Behemoth at Level 71 and 24,123 HP as a single-source enemy-stat entry, not a party-level target. Keep the separate disagreement over its experience payout visible. Do not use another Behemoth form as a stat or party-level substitute.",
   optionalGrinding: "No reviewed source sets a party-level target or recommends grinding for this optional arena reward. The Circlet is a fixed reward; use the existing objective to track the supported Dragon Lady character condition.",
-  setupAdvice: "Restore the party and save before entering Treno's Weapon Shop. The Disc IV form replaces the earlier Amdusias arena stage. No challenge-specific stats, steal table, or tactical requirements are published in the reviewed arena guide; the fixed Circlet reward is not an item drop.",
+  setupAdvice: "Restore the party and save before entering Treno's Weapon Shop. The Disc IV form replaces the earlier Amdusias arena stage. EliteGrindLab lists Level 71 and 24,123 HP; GameFAQs says the arena gives no EXP, AP, or Gil beyond the fixed prize, while EliteGrindLab reports 53,168 EXP. Treat that payout conflict as unresolved. The fixed Circlet reward is not an item drop.",
   confidence: "partial",
-  sourceIds: ["gamefaqs-return-to-gaia-71891", "gamefaqs-weapon-shop-monsters-71891"],
+  sourceIds: ["gamefaqs-return-to-gaia-71891", "gamefaqs-weapon-shop-monsters-71891", "elitegrindlab-treno"],
 };
 
 export const trenoAmdusiasChallengePreparationGuidance: ChapterPreparationGuidance = {
-  levelRationale: "The original PlayStation Weapon Shop Monsters guide gives no level or HP figure for Treno's Amdusias and says detailed arena stats are unnecessary. Do not borrow Level 42/54 claims from the separate Pandemonium story encounter; no party-level target is established for this arena fight.",
+  levelRationale: "EliteGrindLab lists Treno's arena Amdusias at Level 42 and 6,578 HP as a single-source enemy-stat entry. These figures do not establish a party-level target; the Pandemonium story encounter remains a separate form.",
   difficultyAssessment: "GameFAQs presents Petrify and several status-control approaches as easy ways to win. This is advice in one PlayStation guide, not a gameplay-tested difficulty rating or a claim about modern releases.",
   optionalGrinding: "No reviewed source gives a party-level target or recommends grinding for this optional arena reward. The Running Shoes item has a separate Quan's Dwelling pickup, so the Amdusias reward is optional; challenge it before the Shimmering Island transition if you want this copy.",
-  setupAdvice: "If Sargatanas is already available, GameFAQs recommends equipping it on Zidane and using Soul Blade to Petrify Amdusias. The same guide lists the Tent trick, Dagger's single-target Silence or Blind, and Quina's Bad Breath as status-control alternatives. Heal and save in town before entering the Weapon Shop. No arena level, HP, or steal table is supplied; do not reuse the stats or loot from the distinct Pandemonium Amdusias encounter.",
+  setupAdvice: "If Sargatanas is already available, GameFAQs recommends equipping it on Zidane and using Soul Blade to Petrify Amdusias. The same guide lists the Tent trick, Dagger's single-target Silence or Blind, and Quina's Bad Breath as status-control alternatives. Heal and save in town before entering the Weapon Shop. The single-source Level 42/6,578-HP entry describes the arena enemy, not a recommended party level; no arena steal table is supplied, and the Pandemonium encounter remains distinct.",
   confidence: "partial",
-  sourceIds: ["gamefaqs-weapon-shop-monsters-71891", "gamefaqs-aerial-exploration-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "gamefaqs-preparing-to-leave-71891"],
+  sourceIds: ["gamefaqs-weapon-shop-monsters-71891", "gamefaqs-aerial-exploration-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "gamefaqs-preparing-to-leave-71891", "elitegrindlab-treno"],
 };
 
 export const shimmeringIslandDeparturePreparationGuidance: ChapterPreparationGuidance = {

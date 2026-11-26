@@ -144,13 +144,13 @@ const trenoGriffinSources = ["gamefaqs-treno-71891", "gamefaqs-weapon-shop-monst
 const trenoAmdusiasObjectiveId = "disc-3.aerial-exploration.treno-return";
 const trenoAmdusiasMissableId = "missable.disc-3.preparing-to-leave.amdasias-running-shoes";
 const trenoAmdusiasCutoffId = "cutoff.shimmering-island.disc-iii-departure";
-const trenoAmdusiasSources = ["gamefaqs-weapon-shop-monsters-71891", "gamefaqs-aerial-exploration-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "gamefaqs-preparing-to-leave-71891"];
+const trenoAmdusiasSources = ["gamefaqs-weapon-shop-monsters-71891", "gamefaqs-aerial-exploration-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "gamefaqs-preparing-to-leave-71891", "elitegrindlab-treno"];
 const trenoCatoblepasObjectiveId = "disc-3.card-tournament.catoblepas";
 const trenoCatoblepasMissableId = "missable.disc-3.card-tournament.catoblepas";
 const trenoCatoblepasCutoffId = "cutoff.card-tournament.treno-prizes";
-const trenoCatoblepasSources = ["gamefaqs-card-tournament-71891", "gamefaqs-weapon-shop-monsters-71891", "elitegrindlab-treno-tournament", "flactem-disc-3-treno", "rpgclassics-treno-monsters", enemyListSourceId];
+const trenoCatoblepasSources = ["gamefaqs-card-tournament-71891", "gamefaqs-weapon-shop-monsters-71891", "elitegrindlab-treno-tournament", "elitegrindlab-treno", "flactem-disc-3-treno", "rpgclassics-treno-monsters", enemyListSourceId];
 const trenoBehemothObjectiveId = "disc-4.return-to-gaia.behemoth";
-const trenoBehemothSources = ["gamefaqs-return-to-gaia-71891", "gamefaqs-weapon-shop-monsters-71891", "rpgclassics-treno-monsters"];
+const trenoBehemothSources = ["gamefaqs-return-to-gaia-71891", "gamefaqs-weapon-shop-monsters-71891", "rpgclassics-treno-monsters", "elitegrindlab-treno"];
 const outerContinentChapterId = "disc-2.outer-continent";
 const magdaleneForestChapterId = "disc-2.magdalene-forest";
 const outerContinentMarshChapterId = "disc-2.journey-to-outer-continent";
@@ -6852,7 +6852,10 @@ const trenoAmdusiasEnemyRecords: EnemyRecord[] = [
     id: "enemy.amdusias-treno-arena",
     name: "Amdusias (Treno arena)",
     encounterIds: ["encounter.treno.amdusias-challenge"],
-    stats: sourcedStats([["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-weapon-shop-monsters-71891"]),
+    stats: [
+      ...sourcedStats([["level", 42], ["HP", 6578]], ["elitegrindlab-treno"]),
+      ...sourcedStats([["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-weapon-shop-monsters-71891"]),
+    ],
     steals: [],
     drops: [
       sourcedLoot("always", null, ["gamefaqs-weapon-shop-monsters-71891"], "Nothing"),
@@ -6865,13 +6868,13 @@ const trenoAmdusiasEnemyRecords: EnemyRecord[] = [
     ],
     blueMagic: [],
     strategies: [
-      { title: "Petrify or use the listed status tactics", detail: "GameFAQs recommends Sargatanas with Zidane's Soul Blade, or a Tent, Dagger's Silence or Blind, or Quina's Bad Breath. It provides no detailed arena stats or separate steal table.", sourceIds: ["gamefaqs-weapon-shop-monsters-71891"] },
+      { title: "Petrify or use the listed status tactics", detail: "GameFAQs recommends Sargatanas with Zidane's Soul Blade, or a Tent, Dagger's Silence or Blind, or Quina's Bad Breath. EliteGrindLab lists Level 42 and 6,578 HP as single-source enemy stats, not a party-level target; no separate steal table is published.", sourceIds: ["gamefaqs-weapon-shop-monsters-71891", "elitegrindlab-treno"] },
     ],
     preparationGuidance: trenoAmdusiasChallengePreparationGuidance,
     routeObjectiveIds: [trenoAmdusiasObjectiveId],
     notes: [
       "GameFAQs places this arena stage after Mount Gulug and lists Running Shoes as its fixed victory reward. It says arena monsters give no EXP, AP, Gil, or item drops aside from the fixed prize.",
-      "The reviewed arena guide supplies no level or HP for this form and no separate steal table. Keep it separate from the fixed Pandemonium Amdusias encounter; that story form's stats and battle setup do not describe Treno's modified arena opponent.",
+      "EliteGrindLab lists the arena Amdusias at Level 42 and 6,578 HP; this is a single-source enemy-stat claim, not a party-level target. Keep it separate from the Pandemonium Amdusias encounter; no arena-specific steal table is published.",
     ],
   }, aerialExplorationChapterId, trenoAmdusiasSources, [trenoAmdusiasMissableId], [trenoAmdusiasCutoffId]),
 ];
@@ -6881,7 +6884,10 @@ const trenoCatoblepasEnemyRecords: EnemyRecord[] = [
     id: "enemy.catoblepas-treno-arena",
     name: "Catoblepas (Treno arena)",
     encounterIds: ["encounter.treno.catoblepas-challenge"],
-    stats: sourcedStats([["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-weapon-shop-monsters-71891"]),
+    stats: [
+      ...sourcedStats([["level", 32], ["HP", 3727]], ["elitegrindlab-treno"]),
+      ...sourcedStats([["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-weapon-shop-monsters-71891"]),
+    ],
     steals: [
       sourcedLoot("common", "game-item.soft", ["flactem-disc-3-treno", enemyListSourceId]),
       sourcedLoot("uncommon", "game-item.hi-potion", ["flactem-disc-3-treno", enemyListSourceId]),
@@ -6901,12 +6907,12 @@ const trenoCatoblepasEnemyRecords: EnemyRecord[] = [
     preparationGuidance: trenoCatoblepasChallengePreparationGuidance,
     blueMagic: [],
     strategies: [
-      { title: "Prevent Petrify and bring beast damage", detail: "The Treno route suggests Jelly protection and Beast Killer; Coral Ring, Auto-Reflect, or Auto-Float are listed as support options. No reliable arena level or HP is given.", sourceIds: ["gamefaqs-card-tournament-71891", "flactem-disc-3-treno", "elitegrindlab-treno-tournament"] },
+      { title: "Prevent Petrify and bring beast damage", detail: "The Treno route suggests Jelly protection and Beast Killer; Coral Ring, Auto-Reflect, or Auto-Float are listed as support options. EliteGrindLab lists Level 32 and 3,727 HP for the arena form as a single-source entry; these are enemy stats, not a party-level recommendation.", sourceIds: ["gamefaqs-card-tournament-71891", "flactem-disc-3-treno", "elitegrindlab-treno-tournament", "elitegrindlab-treno"] },
     ],
     routeObjectiveIds: [trenoCatoblepasObjectiveId],
     notes: [
       "Flactem lists Soft, Hi-Potion, Phoenix Pinion, and Ether as steals for this challenge but gives no challenge-specific rates. The standard slot labels follow the ordered Catoblepas entries in the Enemy List for crosswalk purposes; they are not arena-specific probability claims.",
-      "The reviewed arena source reports no EXP, AP, Gil, or item drops beyond its fixed victory prize. The 15,000-Gil prize is collected from the shopkeeper and is linked to the separate objective. Do not copy Level 32, HP, or field loot from ordinary Catoblepas, and do not infer the arena form's HP or level.",
+      "EliteGrindLab lists the arena Catoblepas at Level 32 and 3,727 HP as single-source stats; they are enemy values, not a party-level recommendation. GameFAQs reports no EXP, AP, Gil, or item drops beyond the fixed victory prize. The 15,000-Gil prize is collected from the shopkeeper and remains linked to the separate objective; the arena steal rates are still unknown.",
     ],
   }, "disc-3.card-tournament", trenoCatoblepasSources, [trenoCatoblepasMissableId], [trenoCatoblepasCutoffId]),
 ];
@@ -6916,7 +6922,12 @@ const trenoBehemothEnemyRecords: EnemyRecord[] = [
     id: "enemy.behemoth-treno-arena",
     name: "Behemoth (Treno arena)",
     encounterIds: ["encounter.treno.behemoth-challenge"],
-    stats: sourcedStats([["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-weapon-shop-monsters-71891"]),
+    stats: [
+      ...sourcedStats([["level", 71], ["HP", 24123]], ["elitegrindlab-treno"]),
+      { field: "EXP", value: 53168, sourceIds: ["elitegrindlab-treno"], verification: "disputed" },
+      { field: "EXP", value: 0, sourceIds: ["gamefaqs-weapon-shop-monsters-71891"], verification: "disputed" },
+      ...sourcedStats([["AP", 0], ["Gil", 0]], ["gamefaqs-weapon-shop-monsters-71891"]),
+    ],
     steals: [],
     drops: [
       sourcedLoot("always", null, ["gamefaqs-weapon-shop-monsters-71891"], "Nothing"),
@@ -6931,7 +6942,7 @@ const trenoBehemothEnemyRecords: EnemyRecord[] = [
     routeObjectiveIds: [trenoBehemothObjectiveId],
     notes: [
       "The Disc IV Weapon Shop stage replaces Treno's earlier Amdusias challenge and awards a fixed Circlet prize. It gives no EXP, AP, Gil, or item drops beyond that reward.",
-      "The reviewed arena references provide no detailed level, HP, or separate steal table. Keep this modified Treno form distinct from the Memoria Behemoth [B] profile; no ordinary-form stats or loot are copied.",
+      "EliteGrindLab lists Level 71 and 24,123 HP for the Treno form as single-source enemy stats. Its 53,168-EXP claim conflicts with GameFAQs' report of no EXP, AP, or Gil beyond the fixed reward; keep both EXP claims source-scoped. The fixed Circlet is not a drop, and no arena steal table is published. Keep this form distinct from Memoria Behemoth [B].",
     ],
   }, returnToGaiaChapterId, trenoBehemothSources),
 ];
