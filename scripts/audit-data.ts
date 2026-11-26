@@ -2076,8 +2076,10 @@ if (
   !trenoUnexpectedVisitorEvent.sourceIds.includes("ffextreme-treno") ||
   !trenoUnexpectedVisitorEvent.sourceIds.includes("gamefaqs-supplemental-78369") ||
   !trenoUnexpectedVisitorEvent.sourceIds.includes("steam-treno-ate-discussion") ||
+  !trenoUnexpectedVisitorEvent.sourceIds.includes("steam-pc-manual") ||
   !trenoUnexpectedVisitorEvent.note?.includes("Mark the mode context-dependent") ||
   !trenoUnexpectedVisitorEvent.note.includes("PlayStation Supplemental Guide 78369") ||
+  !trenoUnexpectedVisitorEvent.note.includes("general control note does not establish this scene's prompt colors or behavior across releases") ||
   !trenoUnexpectedVisitorEvent.trigger.includes("select Unexpected Visitor at the early prompt") ||
   trenoCrimeAndPunishmentEvent?.triggerMode !== "player-selected" ||
   !trenoCrimeAndPunishmentEvent.sourceIds.includes("rpgclassics-treno") ||
@@ -2099,7 +2101,7 @@ if (
   !trenoCrimeAndPunishmentEvent.note.includes("supports player-selected mode only by inference") ||
   !trenoCrimeAndPunishmentEvent.note.includes("route windows, not the exact optional prompt or automatic playback behavior")
 ) {
-  errors.push("Unexpected Visitor must retain its source-backed context-dependent mode, while Crime and Punishment keeps its inferred player-selected classification and unresolved prompt behavior explicit.");
+  errors.push("Unexpected Visitor must retain its source-backed context-dependent mode and general-manual scope, while Crime and Punishment keeps its inferred player-selected classification and unresolved prompt behavior explicit.");
 }
 if (
   activeTimeEvents.filter((event) => event.triggerMode === "context-dependent").length !== 1 ||
