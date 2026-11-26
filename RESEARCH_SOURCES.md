@@ -1,3 +1,9 @@
+## Fossil Roo Remedy cross-check against FFUniverse (2026-11-25)
+
+- [FFUniverse’s Swedish FFIX guide, page 41](https://guide.ffuniverse.nu/images/ff9/ffuniverse-nu-ff9-guiden.pdf) places Remedy (300 Gil) under the separately labeled “WEAPON & ITEM SHOP - FOSSIL ROO/NEST - (TREASURE HUNTER)” table. The preceding Mogki table lists eight supplies and omits Remedy.
+- This adds a printed-table source to the seller attribution also supported by BradyGames and RPGClassics and Neoseeker’s indexed table. GameFAQs Shops still omits Remedy from its separately named Fossil Roo sellers. Preserve the conflict.
+- Linked FFUniverse to the candidate path, item provenance, treasure-sweep objective and warning, walkthrough, route simulation, and audit guard. Keep the candidate `window-unverified`: the table does not prove live menu stock or a precise access cutoff, and newer-release behavior remains unknown. No game or CrossOver access was used; FFIX remains uninstalled.
+
 ## Iifa Tree lower Mistodon trigger-point cross-check (2026-11-25)
 
 - [Kouryaku.red's Disc II walkthrough](https://ff9.kouryaku.red/entry4.html) places one Mistodon [A] fight halfway down the path to the Summoning Mound and another immediately before reaching it; each trigger has one or two Mistodons. It identifies the upper pair and the solo after Dagger leaves separately, and recommends saving/healing at Mocchi before the descent. It does not discuss leaving and re-entering or identify a loot table for the lower fights.

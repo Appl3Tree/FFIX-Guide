@@ -20576,10 +20576,12 @@ const fossilRooGameFaqsShops = sources.find((source) => source.id === "gamefaqs-
 const fossilRooGameFaqsMoogle = sources.find((source) => source.id === "gamefaqs-moogle-faq-23306");
 const fossilRooRpgClassicsShops = sources.find((source) => source.id === "rpgclassics-shops");
 const fossilRooNeoseeker = sources.find((source) => source.id === "neoseeker-fossil-roo");
+const fossilRooFfuniverse = sources.find((source) => source.id === "ffuniverse-ff9-guide");
 const fossilRooRemedySources = [
   "bradygames-ffix-official-guide",
   "rpgclassics-shops",
   "neoseeker-fossil-roo",
+  "ffuniverse-ff9-guide",
   "gamefaqs-shops-71891",
   "gamefaqs-moogle-faq-23306",
   "gamefaqs-fossil-roo-reentry-qa",
@@ -20596,23 +20598,30 @@ if (
   fossilRooRemedyPath.availability !== "window-unverified" ||
   fossilRooRemedySources.some((sourceId) => !fossilRooRemedyPath.sourceIds.includes(sourceId)) ||
   !fossilRooRemedyPath.conditions?.includes("not the Mogshops") ||
+  !fossilRooRemedyPath.conditions?.includes("FFUniverse's Swedish guide page 41 table") ||
   !fossilRooRemedyPath.conditions?.includes("GameFAQs Shops") ||
   !fossilRooRemedyPath.conditions?.includes("newer-release access and stock remain unverified") ||
   !fossilRooRemedyItem?.sourceIds.includes("bradygames-ffix-official-guide") ||
   !fossilRooRemedyItem.sourceIds.includes("rpgclassics-shops") ||
   !fossilRooRemedyItem.sourceIds.includes("neoseeker-fossil-roo") ||
+  !fossilRooRemedyItem.sourceIds.includes("ffuniverse-ff9-guide") ||
   !fossilRooTreasureSweep?.sourceIds.includes("gamefaqs-moogle-faq-23306") ||
   !fossilRooTreasureSweep.sourceIds.includes("rpgclassics-shops") ||
   !fossilRooTreasureSweep.sourceIds.includes("neoseeker-fossil-roo") ||
+  !fossilRooTreasureSweep.sourceIds.includes("ffuniverse-ff9-guide") ||
   !fossilRooRemedyTreasureWarning?.sourceIds.includes("bradygames-ffix-official-guide") ||
   !fossilRooRemedyTreasureWarning.sourceIds.includes("rpgclassics-shops") ||
   !fossilRooRemedyTreasureWarning.sourceIds.includes("neoseeker-fossil-roo") ||
+  !fossilRooRemedyTreasureWarning.sourceIds.includes("ffuniverse-ff9-guide") ||
+  !fossilRooRemedyTreasureWarning.action.includes("FFUniverse's page 41") ||
   !fossilRooNearReaches?.sourceIds.includes("gamefaqs-shops-71891") ||
   !fossilRooNearReaches.sourceIds.includes("rpgclassics-shops") ||
   !fossilRooNearReaches.sourceIds.includes("neoseeker-fossil-roo") ||
+  !fossilRooNearReaches.sourceIds.includes("ffuniverse-ff9-guide") ||
   !fossilRooMogkiStep?.text.includes("not a Mogki sale") ||
   !fossilRooMogkiStep.detail?.includes("Treasure Hunter's Inventory") ||
   !fossilRooMogkiStep.detail?.includes("Neoseeker's indexed Treasure Hunter's Inventory adds Remedy") ||
+  !fossilRooMogkiStep.detail?.includes("FFUniverse's page 41 table") ||
   !fossilRooBradyGames?.notes.includes("not a Mogshop sale") ||
   !fossilRooGameFaqsShops?.notes.includes("neither list includes Remedy") ||
   !fossilRooGameFaqsMoogle?.notes.includes("omitting Remedy") ||
@@ -20621,7 +20630,9 @@ if (
   !fossilRooNeoseeker.notes.includes("13 equipment products and nine supplies") ||
   !fossilRooNeoseeker.notes.includes("Neoseeker lists 760 Gil and GameFAQs lists 750") ||
   !fossilRooNeoseeker.notes.includes("independently supports the Remedy seller attribution") ||
-  !fossilRooNeoseeker.notes.includes("Direct retrieval returned 403")
+  !fossilRooNeoseeker.notes.includes("Direct retrieval returned 403") ||
+  !fossilRooFfuniverse?.notes.includes("page 41 table") ||
+  !fossilRooFfuniverse.notes.includes("directly lists Remedy for 300 Gil")
 ) {
   errors.push("Fossil Roo's 300-Gil Remedy candidate must be attributed to the Treasure Hunter's Shop, preserve the separate Mogshop tables and their source conflict, and remain window-unverified.");
 }
