@@ -1,3 +1,9 @@
+## Hi-Potion Dragon's Gate Disc II cross-check (2026-11-25)
+
+- [GameFAQs Shops](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops) labels a Disc II Dragon's Gate Merchant table with 13 equipment products and eight common supplies; it omits Hi-Potion. [RPGClassics' shop reference](https://shrines.rpgclassics.com/psx/ffix/shops.shtml) likewise lists Remedy for 300 Gil but no Hi-Potion in its named Disc II Dragon's Gate table.
+- [RPGClassics' Disc II walkthrough](https://shrines.rpgclassics.com/psx/ffix/walkthrough2np.shtml) says the first Hi-Potions become purchasable at Black Mage Village for 200 Gil. [Caves of Narshe's Disc II map](https://www.cavesofnarshe.com/ff9/map.php?disc=2) labels Dragon's Gate as having no shops. These references weigh against a Disc II Dragon's Gate purchase, but the map/table omissions do not verify live menus or resolve Quest Compendium's undated positive seller row for an earlier visit.
+- Keep the Dragon's Gate candidate unpriced and `window-unverified`; do not count it as a confirmed Disc I or Disc II purchase. No game or CrossOver access was used; FFIX remains uninstalled.
+
 ## GameFAQs Tiger Fangs Disc IV row-scope check (2026-11-21)
 
 - The [GameFAQs PlayStation Equipment List](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/33383) Tiger Fangs row gives 13,500 Gil and lists Daguerreo on Disc III only. Its separate [Disc IV Daguerreo shop table](https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/shops) also omits Tiger Fangs, while [Caves of Narshe's Disc IV map](https://www.cavesofnarshe.com/ff9/map.php?disc=4) lists it for 13,500 Gil.
