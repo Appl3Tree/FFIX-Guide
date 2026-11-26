@@ -87,7 +87,7 @@ export type EnemyEncounter = {
   chapterId: string;
   location: string;
   kind: "fixed" | "boss" | "random-pool";
-  formation: { enemyId: string; quantity: number | null }[];
+  formation: { enemyId: string; quantity: number | null; quantityRange?: { min: number; max: number } }[];
   sourceFormations?: { terrain: string; members: { enemyId: string; quantity: number }[] }[];
   sourceIds: string[];
   objectiveIds: string[];
@@ -3836,6 +3836,32 @@ const battleIifaTreeEncounters: EnemyEncounter[] = [
     notes: ["Jegged describes one solo Mistodon battle after Dagger leaves. Other guides group the following waves differently, so this fixed encounter records only the separately described solo battle."],
   },
   {
+    id: "encounter.iifa-tree-return.mistodon-kouryaku-midpoint",
+    title: "Mistodon [A] — reported midpoint descent trigger",
+    chapterId: battleIifaTreeChapterId,
+    location: "Halfway down the path toward the Summoning Mound",
+    kind: "fixed",
+    formation: [{ enemyId: "enemy.mistodon-a", quantity: null, quantityRange: { min: 1, max: 2 } }],
+    sourceIds: ["ff9-kouryaku-disc2-iifa-tree"],
+    objectiveIds: [battleIifaTreeMistodonStealsObjectiveId, battleIifaTreeAngelSnackObjectiveId],
+    missableIds: [battleIifaTreeMistodonStealsMissableId],
+    cutoffIds: [battleIifaTreeMistodonStealsCutoffId],
+    notes: ["Kouryaku.red describes a story-triggered fight at this point with one or two Mistodon [A], preserved as a 1–2 formation range. The source does not say whether this is the same pool GameFAQs calls random or whether it resets after leaving and re-entering."],
+  },
+  {
+    id: "encounter.iifa-tree-return.mistodon-kouryaku-before-summoning-mound",
+    title: "Mistodon [A] — reported final descent trigger",
+    chapterId: battleIifaTreeChapterId,
+    location: "Immediately before reaching the Summoning Mound",
+    kind: "fixed",
+    formation: [{ enemyId: "enemy.mistodon-a", quantity: null, quantityRange: { min: 1, max: 2 } }],
+    sourceIds: ["ff9-kouryaku-disc2-iifa-tree"],
+    objectiveIds: [battleIifaTreeMistodonStealsObjectiveId, battleIifaTreeAngelSnackObjectiveId],
+    missableIds: [battleIifaTreeMistodonStealsMissableId],
+    cutoffIds: [battleIifaTreeMistodonStealsCutoffId],
+    notes: ["Kouryaku.red describes a second story-triggered fight immediately before the Summoning Mound, with one or two Mistodon [A], preserved as a 1–2 formation range. The source does not say whether this is the same pool GameFAQs calls random or whether it resets after leaving and re-entering."],
+  },
+  {
     id: "encounter.iifa-tree-return.mistodon-reported-downhill-pool",
     title: "Mistodon [A] — reported downhill encounter pool",
     chapterId: battleIifaTreeChapterId,
@@ -3846,7 +3872,7 @@ const battleIifaTreeEncounters: EnemyEncounter[] = [
     objectiveIds: [battleIifaTreeMistodonStealsObjectiveId, battleIifaTreeAngelSnackObjectiveId],
     missableIds: [battleIifaTreeMistodonStealsMissableId],
     cutoffIds: [battleIifaTreeMistodonStealsCutoffId],
-    notes: ["GameFAQs' Excalibur II route calls one or two fights on the later descent random, and its PS1 walkthrough says Mistodons continue to appear after leaving at the top and returning. Other story guides describe forced Mistodon waves. Final Fantasy Wiki's Iifa Tree page calls the lower Tree Path encounters fixed, adding counterevidence to the random-pool report, but does not discuss leaving and re-entering. Flactem's Disc II route independently lists Mistodon with Ore/Hi-Potion steals and Angel's Snack, then describes additional fights along the story descent; it does not call those battles random or report a post-exit/re-entry reset. EliteGrindLab says the scripted waves cannot be refought or farmed. Keep the reported downhill pool separate from the fixed story-route battles; whether it exists as a repeatable pool or offers the same loot table remains unverified."],
+    notes: ["GameFAQs' Excalibur II route calls one or two fights on the later descent random, and its PS1 walkthrough says Mistodons continue to appear after leaving at the top and returning. Kouryaku.red instead describes two lower-route trigger points, each with one or two Mistodon [A], without discussing re-entry or whether they are the same pool. Other story guides describe forced Mistodon waves. Final Fantasy Wiki's Iifa Tree page calls the lower Tree Path encounters fixed, adding counterevidence to the random-pool report, but does not discuss leaving and re-entering. Flactem's Disc II route independently lists Mistodon with Ore/Hi-Potion steals and Angel's Snack, then describes additional fights along the story descent; it does not call those battles random or report a post-exit/re-entry reset. EliteGrindLab says the scripted waves cannot be refought or farmed. Keep the reported downhill pool separate from Kouryaku.red's two source-scoped trigger points and the fixed upper pair/solo; whether any lower encounter repeats or offers the same loot table remains unverified."],
   },
 ];
 
@@ -4767,7 +4793,7 @@ const battleIifaTreeEnemyRecords: EnemyRecord[] = [
     ...chapterEnemy({
       id: "enemy.mistodon-a",
       name: "Mistodon [A] (Disc II)",
-      encounterIds: ["encounter.iifa-tree-return.mistodon-upper-pair", "encounter.iifa-tree-return.mistodon-after-dagger", "encounter.iifa-tree-return.mistodon-reported-downhill-pool"],
+      encounterIds: ["encounter.iifa-tree-return.mistodon-upper-pair", "encounter.iifa-tree-return.mistodon-after-dagger", "encounter.iifa-tree-return.mistodon-kouryaku-midpoint", "encounter.iifa-tree-return.mistodon-kouryaku-before-summoning-mound", "encounter.iifa-tree-return.mistodon-reported-downhill-pool"],
       stats: [
         ...crossCheckedStats([["level", 19], ["HP", 1473]], [enemyListSourceId, "gamefaqs-monster-list-20490", "jegged-iifa-tree-revisited", "cour89-mistodon-disc-2-3"]),
         ...crossCheckedStats([["MP", 602], ["EXP", 2548], ["Gil", 747]], [enemyListSourceId, "gamefaqs-monster-list-20490", "cour89-mistodon-disc-2-3"]),

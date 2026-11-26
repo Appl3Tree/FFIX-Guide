@@ -2151,7 +2151,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "battle-iifa-mistodon-steals",
             kind: "combat",
             text: "Fight the Mistodons and, if you want their encounter steals, try for a Hi-Potion and Ore before defeating them. Mistodons are undead: Life defeats them outright, so complete any desired steals before using that shortcut.",
-            detail: "Prioritize the fixed upper pair and separately reported solo. Cour89 lists Ore at 100% and Hi-Potion at 25%; the older PAL PlayStation Monster List reports 256/256 and 64/256. These are source-reported table rates, not release-verified odds. Flactem's return route lists the same steal item types and Angel's Snack for Mistodon, and describes additional fights along the story descent without identifying a random pool or post-exit/re-entry reset. GameFAQs describes random downhill encounters and says Mistodon continues appearing after leaving at the top and returning. Final Fantasy Wiki calls the lower Tree Path encounters fixed but does not discuss re-entry, while EliteGrindLab treats the downhill sequence as fixed story waves that cannot be refought. Keep downhill loot repeatability unresolved rather than counting it as recovery. If you miss Ore or Hi-Potion here, GameFAQs lists both steal item types on the different Mistodon [B] in Disc IV world-map pools; see Return to Gaia → Mistodon [B] for that later item recovery.",
+            detail: "Prioritize the fixed upper pair and separately reported solo. Kouryaku.red describes two additional lower-route trigger points, each with one or two Mistodons; the guide links those as one-time story encounters but does not treat them as repeatable recovery. Cour89 lists Ore at 100% and Hi-Potion at 25%; the older PAL PlayStation Monster List reports 256/256 and 64/256. These are source-reported table rates, not release-verified odds. Flactem's return route lists the same steal item types and Angel's Snack for Mistodon, and describes additional fights along the story descent without identifying a random pool or post-exit/re-entry reset. GameFAQs describes random downhill encounters and says Mistodon continues appearing after leaving at the top and returning. Final Fantasy Wiki calls the lower Tree Path encounters fixed but does not discuss re-entry, while EliteGrindLab treats the downhill sequence as fixed story waves that cannot be refought. Keep the relationship between those reports and any repeated loot table unresolved. If you miss Ore or Hi-Potion here, GameFAQs lists both steal item types on the different Mistodon [B] in Disc IV world-map pools; see Return to Gaia → Mistodon [B] for that later item recovery.",
             objectiveIds: ["disc-2.battle-of-iifa-tree.mistodon-steals"],
           },
           {
@@ -2182,13 +2182,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "battle-iifa-descent-and-aquamarine",
         title: "Tree path — descend to the Leviathan statue",
         summary: "Continue through the fixed undead battles; the Aquamarine is awarded automatically at the end.",
-        sourceIds: ["gamefaqs-battle-iifa-tree-71891", "jegged-iifa-tree-revisited", "gamerguides-iifa-tree-2", "elitegrindlab-iifa-tree-revisited", "ffwiki-iifa-tree"],
+        sourceIds: ["gamefaqs-battle-iifa-tree-71891", "gamefaqs-wrapping-up-disc-2-79143", "ff9-kouryaku-disc2-iifa-tree", "jegged-iifa-tree-revisited", "gamerguides-iifa-tree-2", "elitegrindlab-iifa-tree-revisited", "ffwiki-iifa-tree"],
         steps: [
           {
             id: "battle-iifa-descend-mistodons",
             kind: "combat",
             text: "When ready, follow the only path downhill and continue through the scripted Mistodon battles. Use Life or curative magic for fast damage if you have finished the steals you want; keep Insomniac active where possible to prevent Sleep.",
-            detail: "The guides describe the sequence with different battle counts. Mistodon is undead and can inflict Sleep; there are no route branches or chest pickups on the descent.",
+            detail: "Kouryaku.red describes two lower descent triggers, one halfway down and another immediately before the Summoning Mound, each with one or two Mistodons. GameFAQs' Excalibur II route instead calls one or two downhill fights random; the PlayStation walkthrough separately reports more Mistodons after leaving at the top and returning. Final Fantasy Wiki calls the lower encounters fixed, while EliteGrindLab treats the story waves as non-repeatable. These reports do not establish whether they describe the same encounter state or whether the exact steal table repeats. Mistodon is undead and can inflict Sleep; there are no route branches or chest pickups on the descent.",
           },
           {
             id: "battle-iifa-aquamarine",

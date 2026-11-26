@@ -14,7 +14,11 @@ const itemEnemyEncounters = enemyEncounters.map(({ id, chapterId, location, sour
   chapterId,
   location,
   sourceIds,
-  formation: formation.map(({ enemyId, quantity }) => ({ enemyId, quantity })),
+  formation: formation.map(({ enemyId, quantity, quantityRange }) => ({
+    enemyId,
+    quantity,
+    ...(quantityRange ? { quantityRange } : {}),
+  })),
 }));
 
 const blueMagicTeachersByAbility = new Map();

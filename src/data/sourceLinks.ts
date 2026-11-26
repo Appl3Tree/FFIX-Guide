@@ -1864,6 +1864,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://ff9.kouryaku.red/entry7.html"
   },
   {
+    "id": "ff9-kouryaku-disc2-iifa-tree",
+    "title": "Disc II route through the Iifa Tree — Japanese walkthrough",
+    "url": "https://ff9.kouryaku.red/entry4.html"
+  },
+  {
     "id": "megane-kangaroo-disc4-burmecia-recovery",
     "title": "Disc IV item-recovery run — Dali and Burmecia sections",
     "url": "https://megane-kangaroo.blog/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%8A%E3%83%AB%E3%83%95%E3%82%A1%E3%83%B3%E3%82%BF%E3%82%B8%E3%83%BC%EF%BC%99%E3%81%AE%E3%82%84%E3%82%8A%E3%81%93%E3%81%BF%E6%94%BB%E7%95%A5%EF%BD%9E%E3%82%B9%E3%83%AB/"

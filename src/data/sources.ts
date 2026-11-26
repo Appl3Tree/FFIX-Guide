@@ -3016,6 +3016,14 @@ export const sources = [
     notes: "Under a heading for items that become unavailable for purchase after their last period/location, lists Iron Helm and Escutcheon at Disc II South Gate Summit Station. This independently supports Summit Station as a reported Disc II purchase cutoff for Iron Helm; it does not identify or rule out a separate accessible Disc III South Gate equipment counter, enumerate a complete stock table, or verify a live menu or release build.",
   },
   {
+    id: "ff9-kouryaku-disc2-iifa-tree",
+    title: "Disc II route through the Iifa Tree — Japanese walkthrough",
+    publisher: "FF9攻略情報サイト",
+    url: "https://ff9.kouryaku.red/entry4.html",
+    accessed: "2026-11-25",
+    notes: "For the Disc II return to the Iifa Tree, it describes a fixed Mistodon [A] pair, a solo after Dagger leaves, then two lower-route trigger points: halfway down and immediately before the Summoning Mound, each with one or two Mistodons. It recommends saving/healing at Mocchi before the final descent. It does not discuss leaving and re-entering, a repeatable random pool, or Mistodon loot; those remain sourced separately and unresolved.",
+  },
+  {
     id: "megane-kangaroo-disc4-burmecia-recovery",
     title: "Disc IV item-recovery run — Dali and Burmecia sections",
     publisher: "眼鏡カンガルーの趣味",

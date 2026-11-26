@@ -95,7 +95,11 @@ const expectedItemEnemyRecords = enemyRecords.map(({ id, name, sourceIds, encoun
 }));
 const expectedItemEnemyEncounters = enemyEncounters.map(({ id, chapterId, location, sourceIds, formation }) => ({
   id, chapterId, location, sourceIds,
-  formation: formation.map(({ enemyId, quantity }) => ({ enemyId, quantity })),
+  formation: formation.map(({ enemyId, quantity, quantityRange }) => ({
+    enemyId,
+    quantity,
+    ...(quantityRange ? { quantityRange } : {}),
+  })),
 }));
 if (JSON.stringify(itemEnemyRecords) !== JSON.stringify(expectedItemEnemyRecords) ||
     JSON.stringify(itemEnemyEncounters) !== JSON.stringify(expectedItemEnemyEncounters)) {
@@ -1935,13 +1939,14 @@ for (const encounter of enemyEncounters) {
   if (encounter.formation.length === 0) errors.push(`Enemy encounter ${encounter.id} has an empty formation.`);
   for (const member of encounter.formation) {
     const enemy = enemyRecords.find((record) => record.id === member.enemyId);
+    const hasValidQuantityRange = member.quantityRange && Number.isInteger(member.quantityRange.min) && Number.isInteger(member.quantityRange.max) && member.quantityRange.min >= 1 && member.quantityRange.max >= member.quantityRange.min;
     if (!enemy) errors.push(`Enemy encounter ${encounter.id} references unknown enemy ${member.enemyId}.`);
     else if (!enemy.encounterIds.includes(encounter.id)) errors.push(`Enemy encounter ${encounter.id} is missing from ${member.enemyId}'s encounter links.`);
     if (encounter.kind === "random-pool") {
-      if (member.quantity !== null) errors.push(`Random encounter pool ${encounter.id} must not claim an exact quantity for ${member.enemyId}.`);
+      if (member.quantity !== null || member.quantityRange) errors.push(`Random encounter pool ${encounter.id} must not claim an exact or ranged quantity for ${member.enemyId}.`);
       if (enemy?.kind === "boss" || enemy?.kind === "component") errors.push(`Random encounter pool ${encounter.id} cannot contain boss or component ${member.enemyId}.`);
     } else {
-      if (!Number.isInteger(member.quantity) || member.quantity === null || member.quantity < 1) errors.push(`Enemy encounter ${encounter.id} has an invalid quantity for ${member.enemyId}.`);
+      if (member.quantity === null ? !hasValidQuantityRange : !Number.isInteger(member.quantity) || member.quantity < 1 || member.quantityRange) errors.push(`Enemy encounter ${encounter.id} has an invalid quantity or range for ${member.enemyId}.`);
       if (encounter.kind === "boss" && enemy?.kind !== "boss" && enemy?.kind !== "component") errors.push(`Boss encounter ${encounter.id} contains non-boss enemy ${member.enemyId}.`);
       if (encounter.kind === "fixed" && (enemy?.kind === "boss" || enemy?.kind === "component")) errors.push(`Fixed encounter ${encounter.id} contains boss or component enemy ${member.enemyId}.`);
     }
@@ -12757,11 +12762,15 @@ if (
 }
 const battleIifaMistodonPair = enemyEncounters.find((encounter) => encounter.id === "encounter.iifa-tree-return.mistodon-upper-pair");
 const battleIifaMistodonSolo = enemyEncounters.find((encounter) => encounter.id === "encounter.iifa-tree-return.mistodon-after-dagger");
+const battleIifaMistodonKouryakuMidpoint = enemyEncounters.find((encounter) => encounter.id === "encounter.iifa-tree-return.mistodon-kouryaku-midpoint");
+const battleIifaMistodonKouryakuFinal = enemyEncounters.find((encounter) => encounter.id === "encounter.iifa-tree-return.mistodon-kouryaku-before-summoning-mound");
 const battleIifaMistodonDownhillPool = enemyEncounters.find((encounter) => encounter.id === "encounter.iifa-tree-return.mistodon-reported-downhill-pool");
 const battleIifaReturnRouteSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.battle-of-iifa-tree")?.sections.find((section) => section.id === "battle-iifa-return-route");
+const battleIifaDescentSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.battle-of-iifa-tree")?.sections.find((section) => section.id === "battle-iifa-descent-and-aquamarine");
 const battleIifaMistodonStealStep = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.battle-of-iifa-tree")?.sections.find((section) => section.id === "battle-iifa-mistodon-pair")?.steps.find((step) => step.id === "battle-iifa-mistodon-steals");
 const flactemIifaTreeSource = sources.find((source) => source.id === "flactem-iifa-tree");
 const ffWikiIifaTreeSource = sources.find((source) => source.id === "ffwiki-iifa-tree");
+const kouryakuIifaTreeSource = sources.find((source) => source.id === "ff9-kouryaku-disc2-iifa-tree");
 const battleIifaMistodon = enemyRecords.find((enemy) => enemy.id === "enemy.mistodon-a");
 const battleIifaMistodonWarning = missablesById.get("missable.disc-2.battle-of-iifa-tree.mistodon-steals");
 const battleIifaMistodonCutoff = cutoffsById.get("cutoff.iifa-tree-return.mistodon-steals");
@@ -12773,6 +12782,21 @@ if (
   battleIifaMistodonSolo?.kind !== "fixed" ||
   battleIifaMistodonSolo.formation[0]?.enemyId !== "enemy.mistodon-a" ||
   battleIifaMistodonSolo.formation[0]?.quantity !== 1 ||
+  battleIifaMistodonKouryakuMidpoint?.kind !== "fixed" ||
+  battleIifaMistodonKouryakuMidpoint.formation[0]?.enemyId !== "enemy.mistodon-a" ||
+  battleIifaMistodonKouryakuMidpoint.formation[0]?.quantity !== null ||
+  battleIifaMistodonKouryakuMidpoint.formation[0]?.quantityRange?.min !== 1 ||
+  battleIifaMistodonKouryakuMidpoint.formation[0]?.quantityRange?.max !== 2 ||
+  !battleIifaMistodonKouryakuMidpoint.sourceIds.includes("ff9-kouryaku-disc2-iifa-tree") ||
+  !battleIifaMistodonKouryakuMidpoint.notes.some((note) => note.includes("one or two Mistodon") && note.includes("preserved as a 1–2 formation range")) ||
+  battleIifaMistodonKouryakuFinal?.kind !== "fixed" ||
+  battleIifaMistodonKouryakuFinal.formation[0]?.enemyId !== "enemy.mistodon-a" ||
+  battleIifaMistodonKouryakuFinal.formation[0]?.quantity !== null ||
+  battleIifaMistodonKouryakuFinal.formation[0]?.quantityRange?.min !== 1 ||
+  battleIifaMistodonKouryakuFinal.formation[0]?.quantityRange?.max !== 2 ||
+  !battleIifaMistodonKouryakuFinal.sourceIds.includes("ff9-kouryaku-disc2-iifa-tree") ||
+  !battleIifaMistodonKouryakuFinal.location.includes("before reaching the Summoning Mound") ||
+  !battleIifaMistodonKouryakuFinal.notes.some((note) => note.includes("one or two Mistodon") && note.includes("preserved as a 1–2 formation range")) ||
   battleIifaMistodonDownhillPool?.kind !== "random-pool" ||
   battleIifaMistodonDownhillPool.formation[0]?.enemyId !== "enemy.mistodon-a" ||
   battleIifaMistodonDownhillPool.formation[0]?.quantity !== null ||
@@ -12783,16 +12807,22 @@ if (
   !battleIifaMistodonDownhillPool.notes.some((note) => note.includes("Final Fantasy Wiki's Iifa Tree page calls the lower Tree Path encounters fixed") && note.includes("does not discuss leaving and re-entering")) ||
   !battleIifaMistodonDownhillPool.sourceIds.includes("flactem-iifa-tree") ||
   !battleIifaMistodonDownhillPool.notes.some((note) => note.includes("Flactem's Disc II route") && note.includes("does not call those battles random") && note.includes("post-exit/re-entry reset")) ||
+  !battleIifaMistodonDownhillPool.notes.some((note) => note.includes("Kouryaku.red instead describes two lower-route trigger points") && note.includes("Keep the reported downhill pool separate")) ||
   !flactemIifaTreeSource?.notes.includes("does not classify those battles as random") ||
   !flactemIifaTreeSource.notes.includes("leaving/re-entering to restore them") ||
   !ffWikiIifaTreeSource?.notes.includes("describes the lower Tree Path Mistodons as fixed encounters") ||
   !ffWikiIifaTreeSource.notes.includes("does not discuss leaving and re-entering") ||
+  !kouryakuIifaTreeSource?.notes.includes("two lower-route trigger points") ||
+  !kouryakuIifaTreeSource.notes.includes("It does not discuss leaving and re-entering") ||
   !battleIifaReturnRouteSection?.sourceIds.includes("flactem-iifa-tree") ||
   !battleIifaReturnRouteSection?.sourceIds.includes("ffwiki-iifa-tree") ||
+  !battleIifaDescentSection?.sourceIds.includes("ff9-kouryaku-disc2-iifa-tree") ||
   !battleIifaMistodonStealStep?.detail.includes("Flactem's return route lists the same steal item types") ||
-  !battleIifaMistodonStealStep?.detail.includes("Final Fantasy Wiki calls the lower Tree Path encounters fixed")
+  !battleIifaMistodonStealStep?.detail.includes("two additional lower-route trigger points") ||
+  !battleIifaMistodonStealStep?.detail.includes("Final Fantasy Wiki calls the lower Tree Path encounters fixed") ||
+  !battleIifaDescentSection?.steps.find((step) => step.id === "battle-iifa-descend-mistodons")?.detail.includes("one halfway down")
 ) {
-  errors.push("The Disc II return must separate the fixed Mistodon pair/solo fight from the disputed downhill pool reports and keep Flactem's story-route-only evidence scoped.");
+  errors.push("The Disc II return must separate the fixed Mistodon pair/solo, Kouryaku.red's two scoped descent triggers, and the disputed downhill pool while preserving source scope.");
 }
 if (
   battleIifaMistodon?.name !== "Mistodon [A] (Disc II)" ||
@@ -12821,6 +12851,10 @@ const battleIifaMistodonStealPathExpectations = [
   ["item-path.disc-2.battle-of-iifa-tree.mistodon-upper-pair-hi-potion-uncommon-steal", "game-item.hi-potion", "uncommon", "encounter.iifa-tree-return.mistodon-upper-pair", "one-time-encounter"],
   ["item-path.disc-2.battle-of-iifa-tree.mistodon-after-dagger-ore-common-steal", "game-item.ore", "common", "encounter.iifa-tree-return.mistodon-after-dagger", "one-time-encounter"],
   ["item-path.disc-2.battle-of-iifa-tree.mistodon-after-dagger-hi-potion-uncommon-steal", "game-item.hi-potion", "uncommon", "encounter.iifa-tree-return.mistodon-after-dagger", "one-time-encounter"],
+  ["item-path.disc-2.battle-of-iifa-tree.mistodon-kouryaku-midpoint-ore-common-steal", "game-item.ore", "common", "encounter.iifa-tree-return.mistodon-kouryaku-midpoint", "one-time-encounter"],
+  ["item-path.disc-2.battle-of-iifa-tree.mistodon-kouryaku-midpoint-hi-potion-uncommon-steal", "game-item.hi-potion", "uncommon", "encounter.iifa-tree-return.mistodon-kouryaku-midpoint", "one-time-encounter"],
+  ["item-path.disc-2.battle-of-iifa-tree.mistodon-kouryaku-before-summoning-mound-ore-common-steal", "game-item.ore", "common", "encounter.iifa-tree-return.mistodon-kouryaku-before-summoning-mound", "one-time-encounter"],
+  ["item-path.disc-2.battle-of-iifa-tree.mistodon-kouryaku-before-summoning-mound-hi-potion-uncommon-steal", "game-item.hi-potion", "uncommon", "encounter.iifa-tree-return.mistodon-kouryaku-before-summoning-mound", "one-time-encounter"],
   ["item-path.disc-2.battle-of-iifa-tree.mistodon-downhill-ore-common-steal", "game-item.ore", "common", "encounter.iifa-tree-return.mistodon-reported-downhill-pool", "window-unverified"],
   ["item-path.disc-2.battle-of-iifa-tree.mistodon-downhill-hi-potion-uncommon-steal", "game-item.hi-potion", "uncommon", "encounter.iifa-tree-return.mistodon-reported-downhill-pool", "window-unverified"],
 ] as const;
@@ -12838,9 +12872,10 @@ if (
   ) ||
   battleIifaMistodonStealPaths.some((path) => !path?.conditions?.includes("chance-based")) ||
   battleIifaMistodonStealPaths.some((path) => !path?.sourceIds.includes("gamefaqs-monster-list-20490") || !path?.sourceIds.includes("cour89-mistodon-disc-2-3")) ||
-  !battleIifaMistodonStealPaths.slice(4).every((path) => path?.conditions?.includes("not confirmed as repeatable"))
+  !battleIifaMistodonStealPaths.slice(4, 8).every((path) => path?.availability === "one-time-encounter" && path?.sourceIds.includes("ff9-kouryaku-disc2-iifa-tree")) ||
+  !battleIifaMistodonStealPaths.slice(8).every((path) => path?.conditions?.includes("not confirmed as repeatable"))
 ) {
-  errors.push("Mistodon [A] Hi-Potion/Ore paths must link the exact fixed encounters and keep the reported downhill pool unverified.");
+  errors.push("Mistodon [A] Hi-Potion/Ore paths must link the fixed pair/solo, Kouryaku.red descent triggers, and separately unverified downhill pool.");
 }
 const battleIifaMistodonDropPathExpectations = [
   ["item-path.disc-2.battle-of-iifa-tree.mistodon-upper-pair-peridot-common-drop", "game-item.peridot", "common", "encounter.iifa-tree-return.mistodon-upper-pair", "one-time-encounter", 2],
@@ -12849,6 +12884,12 @@ const battleIifaMistodonDropPathExpectations = [
   ["item-path.disc-2.battle-of-iifa-tree.mistodon-after-dagger-peridot-common-drop", "game-item.peridot", "common", "encounter.iifa-tree-return.mistodon-after-dagger", "one-time-encounter", 1],
   ["item-path.disc-2.battle-of-iifa-tree.mistodon-after-dagger-ether-uncommon-drop", "game-item.ether", "uncommon", "encounter.iifa-tree-return.mistodon-after-dagger", "one-time-encounter", 1],
   ["item-path.disc-2.battle-of-iifa-tree.mistodon-after-dagger-peridot-rare-drop", "game-item.peridot", "rare", "encounter.iifa-tree-return.mistodon-after-dagger", "one-time-encounter", 1],
+  ["item-path.disc-2.battle-of-iifa-tree.mistodon-kouryaku-midpoint-peridot-common-drop", "game-item.peridot", "common", "encounter.iifa-tree-return.mistodon-kouryaku-midpoint", "one-time-encounter", 2],
+  ["item-path.disc-2.battle-of-iifa-tree.mistodon-kouryaku-midpoint-ether-uncommon-drop", "game-item.ether", "uncommon", "encounter.iifa-tree-return.mistodon-kouryaku-midpoint", "one-time-encounter", 2],
+  ["item-path.disc-2.battle-of-iifa-tree.mistodon-kouryaku-midpoint-peridot-rare-drop", "game-item.peridot", "rare", "encounter.iifa-tree-return.mistodon-kouryaku-midpoint", "one-time-encounter", 2],
+  ["item-path.disc-2.battle-of-iifa-tree.mistodon-kouryaku-before-summoning-mound-peridot-common-drop", "game-item.peridot", "common", "encounter.iifa-tree-return.mistodon-kouryaku-before-summoning-mound", "one-time-encounter", 2],
+  ["item-path.disc-2.battle-of-iifa-tree.mistodon-kouryaku-before-summoning-mound-ether-uncommon-drop", "game-item.ether", "uncommon", "encounter.iifa-tree-return.mistodon-kouryaku-before-summoning-mound", "one-time-encounter", 2],
+  ["item-path.disc-2.battle-of-iifa-tree.mistodon-kouryaku-before-summoning-mound-peridot-rare-drop", "game-item.peridot", "rare", "encounter.iifa-tree-return.mistodon-kouryaku-before-summoning-mound", "one-time-encounter", 2],
   ["item-path.disc-2.battle-of-iifa-tree.mistodon-downhill-peridot-common-drop", "game-item.peridot", "common", "encounter.iifa-tree-return.mistodon-reported-downhill-pool", "window-unverified", 1],
   ["item-path.disc-2.battle-of-iifa-tree.mistodon-downhill-ether-uncommon-drop", "game-item.ether", "uncommon", "encounter.iifa-tree-return.mistodon-reported-downhill-pool", "window-unverified", 1],
   ["item-path.disc-2.battle-of-iifa-tree.mistodon-downhill-peridot-rare-drop", "game-item.peridot", "rare", "encounter.iifa-tree-return.mistodon-reported-downhill-pool", "window-unverified", 1],
@@ -12863,7 +12904,7 @@ const battleIifaMistodonDropStep = walkthroughChapters
   ?.sections.find((section) => section.id === "battle-iifa-mistodon-pair")
   ?.steps.find((step) => step.id === "battle-iifa-mistodon-drops");
 if (
-  battleIifaMistodonActualDropPaths.length !== 9 ||
+  battleIifaMistodonActualDropPaths.length !== 15 ||
   itemAcquisitionPaths.some((path) => path.id === "item-path.disc-2.battle-of-iifa-tree.mistodon-a-peridot-drop") ||
   battleIifaMistodonDropPaths.some((path, index) => {
     const expected = battleIifaMistodonDropPathExpectations[index];
@@ -12885,7 +12926,8 @@ if (
       !requiredSources.every((sourceId) => path?.sourceIds.includes(sourceId));
   }) ||
   !battleIifaMistodon?.notes.some((note) => note.includes("Jegged reports those same item identities at Uncommon Peridot, Rare Ether, and Very Rare Peridot")) ||
-  !battleIifaMistodonDropPaths.slice(6).every((path) => path?.availability === "window-unverified" && path.notes?.includes("not a confirmed repeatable recovery route")) ||
+  !battleIifaMistodonDropPaths.slice(6, 12).every((path) => path?.availability === "one-time-encounter" && path.notes?.includes("quantity 2 records the reported maximum")) ||
+  !battleIifaMistodonDropPaths.slice(12).every((path) => path?.availability === "window-unverified" && path.notes?.includes("not a confirmed repeatable recovery route")) ||
   battleIifaMistodonDropStep?.kind !== "optional" ||
   !battleIifaMistodonDropStep.text.includes("normal KO") ||
   !battleIifaMistodonDropStep.detail?.includes("GameFAQs assigns Peridot") ||
@@ -12899,10 +12941,13 @@ if (
   !battleIifaMistodonWarning?.classification.includes("missable-opportunity") ||
   !battleIifaMistodonWarning?.sourceIds.includes("cour89-mistodon-disc-2-3") ||
   !battleIifaMistodonWarning?.sourceIds.includes("gamefaqs-monster-list-20490") ||
+  !battleIifaMistodonWarning?.sourceIds.includes("ff9-kouryaku-disc2-iifa-tree") ||
   !battleIifaMistodonWarning?.sourceIds.includes("ffwiki-iifa-tree") ||
   !battleIifaMistodonWarning?.note.includes("Final Fantasy Wiki calls lower Tree Path encounters fixed") ||
+  !battleIifaMistodonWarning?.note.includes("Kouryaku.red lower triggers as additional one-time story chances") ||
   !battleIifaMistodonWarning?.note.includes("These are table-reported rates") ||
   battleIifaMistodonCutoff?.certainty !== "disputed" ||
+  !battleIifaMistodonCutoff?.sourceIds.includes("ff9-kouryaku-disc2-iifa-tree") ||
   !battleIifaMistodonCutoff?.sourceIds.includes("ffwiki-iifa-tree") ||
   !battleIifaMistodonCutoff.missableIds.includes(battleIifaMistodonWarning.id)
 ) {

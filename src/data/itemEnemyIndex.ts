@@ -9822,6 +9822,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "encounterIds": [
       "encounter.iifa-tree-return.mistodon-upper-pair",
       "encounter.iifa-tree-return.mistodon-after-dagger",
+      "encounter.iifa-tree-return.mistodon-kouryaku-midpoint",
+      "encounter.iifa-tree-return.mistodon-kouryaku-before-summoning-mound",
       "encounter.iifa-tree-return.mistodon-reported-downhill-pool"
     ],
     "steals": [
@@ -19334,6 +19336,42 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
       {
         "enemyId": "enemy.mistodon-a",
         "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": "encounter.iifa-tree-return.mistodon-kouryaku-midpoint",
+    "chapterId": "disc-2.battle-of-iifa-tree",
+    "location": "Halfway down the path toward the Summoning Mound",
+    "sourceIds": [
+      "ff9-kouryaku-disc2-iifa-tree"
+    ],
+    "formation": [
+      {
+        "enemyId": "enemy.mistodon-a",
+        "quantity": null,
+        "quantityRange": {
+          "min": 1,
+          "max": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "encounter.iifa-tree-return.mistodon-kouryaku-before-summoning-mound",
+    "chapterId": "disc-2.battle-of-iifa-tree",
+    "location": "Immediately before reaching the Summoning Mound",
+    "sourceIds": [
+      "ff9-kouryaku-disc2-iifa-tree"
+    ],
+    "formation": [
+      {
+        "enemyId": "enemy.mistodon-a",
+        "quantity": null,
+        "quantityRange": {
+          "min": 1,
+          "max": 2
+        }
       }
     ]
   },
