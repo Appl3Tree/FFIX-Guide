@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-04
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** B05 source provenance deduplication and shared-array mutation fix (295/295 full test suite passing)
+- **Latest content/QA milestone:** B09 mobile keyboard drawer focus/order fix with persistent skip-link and drawer regression checks
 
 ## Goal and constraints
 
@@ -14,13 +14,13 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 ## Remote and local state
 
-The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `0d7ff47` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `a0426a8` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
 ## Latest completed content and verification work
 
-1. **Source provenance integrity:** Fixed `moorockProductSources()` returning the shared mutable `moorockCommonShopSources` array for supplies. Building Bran Bal/Pandemonium Mogshop paths had repeatedly appended `gamefaqs-portal-to-another-world-71891` to that shared array. Supply paths now receive a copy; final catalog normalization preserves first-seen source order while removing pre-existing duplicates from all 332 game items and 2,404 acquisition paths.
-2. **Permanent guards:** `scripts/audit-data.ts` and `test/item-paths.test.mjs` now reject duplicate source IDs in every game item and acquisition path. Before the fix, 17 item records and 39 acquisition paths had duplicates; current counts are 0/0.
-3. **Verification:** Full `npm test` passes 295/295 (0 failures); `npm run generate:reference-data`, lint, typecheck, 0-error audit (191 warnings; 802/802 enemy loot slots), production build, and `git diff --check` pass. This changes citation deduplication only; no item availability, source role, gameplay, or release claim changed.
+1. **Mobile keyboard navigation:** Closed off-canvas navigation is now `visibility: hidden`, removing its visually hidden links/close button from sequential focus; opening the drawer focuses its Close navigation button, and closing via that button or the scrim restores focus to the mobile menu opener. The drawer's close button now precedes route links in DOM focus order.
+2. **Persistent browser regression:** `scripts/accessibility-audit.mjs` now verifies at 320 px that `Tab`/`Enter` uses the skip link without changing `#walkthrough`, closed drawer focus reaches Open navigation rather than hidden links, opening focuses Close navigation with `aria-expanded=true`, and closing restores Open navigation with `aria-expanded=false`.
+3. **Verification:** Live Chromium production-preview proof passed the skip-link and drawer open/close keyboard flows, zero WCAG A/AA `axe-core` violations, and no horizontal overflow at 320 px. Full `npm test` passes 295/295; lint, typecheck, 0-error audit (191 warnings), build, and `git diff --check` pass. Playwright's pinned browser remains uncached, so `npm run test:a11y` itself was not launched; manual screen-reader, true zoom, and physical-device review remain open.
 
 ## Checks already run
 
@@ -29,9 +29,9 @@ The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.gi
 - `npm run typecheck` — passed.
 - `npm run lint` — passed.
 - `npm test` — passed (295/295 tests, 0 failures).
-- `npm run build` — passed (main 1,042.93 kB / 254.83 kB gzip; items 1,792.96 kB / 244.80 kB gzip; existing large-chunk advisory remains).
+- `npm run build` — passed (main 1,043.44 kB / 254.96 kB gzip; CSS 108.73 kB / 19.51 kB gzip; existing large-chunk advisory remains).
 - `git diff --check` — passed.
-- Live Chromium accessibility & reflow audit (via local `vite preview` + repo `axe-core`) — passed: 35/35 route × viewport checks (`320/375/768/1024/1440` px) with zero horizontal overflow; 21/21 WCAG 2.0/2.1 A/AA `axe-core` runs (`320/768/1440` × 7 views) with zero violations; 7/7 expanded lazy Reference panels at 320 px with zero overflow/axe violations; `Tab` -> `Enter` skip-link verified on `#walkthrough` without changing hash/view; walkthrough objective reload persistence verified; zero console/page errors. `npm run test:a11y` remains blocked only on Playwright's uncached binary; manual screen-reader, true zoom, physical-device, and gameplay/release checks remain open.
+- Live Chromium mobile keyboard audit — passed at 320 px: closed drawer hidden from Tab order; Open navigation -> Close navigation focus on Enter; Close navigation -> Open navigation focus restoration on Enter; skip link focuses `#main-content` while preserving `#walkthrough`; zero WCAG A/AA axe violations and zero horizontal overflow.
 - B10 cloud schema/reconciliation tests — passed (14/14). `npm run test:rules` did not start because Java is unavailable; prior 5/5 Firestore emulator evidence is historical and production Rules remain unverified.
 
 Note: Direct outbound HTTP fetches to external FFIX guide domains fail with `ECONNRESET` in the current Linux environment; new external source cross-checks require reachable web access.

@@ -821,6 +821,54 @@ try {
     }
     await page.close();
   }
+  const keyboardPage = await context.newPage();
+  await keyboardPage.setViewportSize({ width: 320, height: 900 });
+  await keyboardPage.goto(`${baseUrl}#walkthrough`, { waitUntil: "networkidle" });
+  await keyboardPage.locator(".breadcrumb strong").getByText("Walkthrough", { exact: true }).waitFor({ state: "visible", timeout: 10_000 });
+  await keyboardPage.keyboard.press("Tab");
+  const skipLinkBefore = await keyboardPage.evaluate(`({
+    tag: document.activeElement?.tagName,
+    className: document.activeElement?.className,
+    text: document.activeElement?.textContent?.trim(),
+  })`);
+  await keyboardPage.keyboard.press("Enter");
+  const skipLinkAfter = await keyboardPage.evaluate(`({
+    activeId: document.activeElement?.id,
+    hash: window.location.hash,
+    breadcrumb: document.querySelector(".breadcrumb strong")?.textContent?.trim(),
+  })`);
+  const skipLinkPass = skipLinkBefore.tag === "A" && skipLinkBefore.className === "skip-link" && skipLinkBefore.text === "Skip to main content" &&
+    skipLinkAfter.activeId === "main-content" && skipLinkAfter.hash === "#walkthrough" && skipLinkAfter.breadcrumb === "Walkthrough";
+  if (!skipLinkPass) failureCount += 1;
+  await keyboardPage.goto(`${baseUrl}#overview`, { waitUntil: "networkidle" });
+  await keyboardPage.locator(".breadcrumb strong").getByText("Overview", { exact: true }).waitFor({ state: "visible", timeout: 10_000 });
+  await keyboardPage.focus("body");
+  await keyboardPage.keyboard.press("Tab");
+  await keyboardPage.keyboard.press("Tab");
+  const mobileClosedFocus = await keyboardPage.evaluate(`({
+    label: document.activeElement?.getAttribute("aria-label"),
+    drawerVisibility: getComputedStyle(document.querySelector(".sidebar")).visibility,
+  })`);
+  await keyboardPage.keyboard.press("Enter");
+  await keyboardPage.locator(".sidebar.is-open").waitFor({ state: "visible", timeout: 10_000 });
+  const mobileOpenFocus = await keyboardPage.evaluate(`({
+    label: document.activeElement?.getAttribute("aria-label"),
+    expanded: document.querySelector(".mobile-menu")?.getAttribute("aria-expanded"),
+    drawerVisibility: getComputedStyle(document.querySelector(".sidebar")).visibility,
+  })`);
+  await keyboardPage.keyboard.press("Enter");
+  const mobileCloseFocus = await keyboardPage.evaluate(`({
+    label: document.activeElement?.getAttribute("aria-label"),
+    expanded: document.querySelector(".mobile-menu")?.getAttribute("aria-expanded"),
+    drawerVisibility: getComputedStyle(document.querySelector(".sidebar")).visibility,
+  })`);
+  const mobileDrawerPass = mobileClosedFocus.label === "Open navigation" && mobileClosedFocus.drawerVisibility === "hidden" &&
+    mobileOpenFocus.label === "Close navigation" && mobileOpenFocus.expanded === "true" && mobileOpenFocus.drawerVisibility === "visible" &&
+    mobileCloseFocus.label === "Open navigation" && mobileCloseFocus.expanded === "false";
+  if (!mobileDrawerPass) failureCount += 1;
+  console.log(JSON.stringify({ route: "keyboard-bypass-and-mobile-drawer", width: 320, skipLinkPass, mobileDrawerPass, skipLinkBefore, skipLinkAfter, mobileClosedFocus, mobileOpenFocus, mobileCloseFocus }));
+  await keyboardPage.close();
+
 
   await context.close();
   if (failureCount > 0) {
