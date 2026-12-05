@@ -5066,9 +5066,10 @@ export const gameItems: GameItem[] = ([
   .map((item) => chocographItemRewardItemIds.has(item.id)
     ? { ...item, sourceIds: [...new Set([...item.sourceIds, chocographItemRewardSourceId])] }
     : item)
-  .map((item) => item.sourceIds.length === new Set(item.sourceIds).size
-    ? item
-    : { ...item, sourceIds: [...new Set(item.sourceIds)] });
+  .map((item) => {
+    const sourceIds = [...new Set(item.sourceIds)];
+    return { ...item, sourceIds };
+  });
 
 export const chocographItemRewardPaths: ItemAcquisitionPath[] = chocographItemRewardInputs.map((reward) => {
   const map = chocographMaps.find(({ number }) => number === reward.mapNumber);

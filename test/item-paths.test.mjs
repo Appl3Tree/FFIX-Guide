@@ -7,7 +7,8 @@ import { chocographItemRewardPaths, equipmentAbilityClaims, gameItems, itemAcqui
 import { gameRouteEdges } from "../src/data/progression.ts";
 import { synthesisRecipes } from "../src/data/synthesis.ts";
 import { walkthroughChapters } from "../src/data/walkthrough.ts";
-test("all game items and acquisition paths list each source once", () => {
+test("all game items and acquisition paths own unique source lists and list each source once", () => {
+  assert.equal(new Set(gameItems.map((item) => item.sourceIds)).size, gameItems.length);
   for (const item of gameItems) assert.equal(new Set(item.sourceIds).size, item.sourceIds.length, item.id);
   for (const path of itemAcquisitionPaths) assert.equal(new Set(path.sourceIds).size, path.sourceIds.length, path.id);
 });
