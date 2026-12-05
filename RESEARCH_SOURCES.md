@@ -1,3 +1,8 @@
+## Friendly Nymph form-specific stat cross-check (2026-12-05)
+
+- Cour89's direct Friendly Nymph page lists Level 9, blank HP, 344 MP, 0 EXP, 30 AP, and 0 Gil. Promoted Level/MP/EXP/Gil only; it confirms the friendly form without borrowing normal-Nymph data.
+- Retained 463 HP as a single-source Final Fantasy Wiki claim because Cour89 leaves HP blank. The established cross-source three-Ore/30-AP Emerald quest reward remains unchanged.
+
 ## Friendly Yan form-specific stat cross-check (2026-12-05)
 
 - Cour89 and Jinsoku each identify the spirit/friendly form at Level 61 with 2,588 MP, 0 EXP, 0 Gil, and 50 AP. Promoted Level/MP/EXP/Gil without borrowing hostile Yan data.

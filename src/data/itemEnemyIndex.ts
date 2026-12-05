@@ -9321,6 +9321,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-journey-to-iifa-tree-71891",
       "gamefaqs-friendly-creatures-71891",
       "jegged-friendly-monsters",
+      "cour89-friendly-nymph",
       "ffwiki-nymph"
     ],
     "encounterIds": [

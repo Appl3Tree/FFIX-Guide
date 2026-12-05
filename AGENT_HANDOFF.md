@@ -16,6 +16,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` contains later unpushed source-research and QA commits. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
+## Latest B04 Friendly Nymph stat cross-check
+
+Registered Cour89's form-specific Friendly Nymph table and cross-checked Level 9, 344 MP, 0 EXP, and 0 Gil. Cour89 leaves HP blank, so the 463 HP model remains FFWiki-only. Friendly Nymph stays a separate non-hostile three-Ore/30-AP quest form.
+
 ## Latest B04 Friendly Yan stat cross-check
 
 Registered Cour89 and Jinsoku's form-specific Friendly Yan tables and cross-checked Level 61, 2,588 MP, 0 EXP, and 0 Gil. HP remains disputed: Final Fantasy Wiki reports 65,535, Jinsoku prints 0, and Cour89 leaves it blank. The model preserves 65,535 as a disputed single-source value; the non-hostile quest form and 50-AP exchange remain separate from hostile Yan.

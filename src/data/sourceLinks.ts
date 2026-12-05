@@ -1919,6 +1919,12 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://finalfantasy.fandom.com/wiki/Nymph_(Final_Fantasy_IX)"
   },
   {
+    "id": "cour89-friendly-nymph",
+    "title": "Nymph (Friendly) — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/170.php"
+  },
+  {
     "id": "ffwiki-sand-scorpion",
     "title": "Sand Scorpion",
     "publisher": "Final Fantasy Wiki",

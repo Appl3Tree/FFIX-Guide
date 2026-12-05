@@ -1438,11 +1438,14 @@ test("Final Fantasy Wiki cross-checks Grotto, Burmecia, and Friendly Yeti/Nymph 
   assert.ok(friendlyYetiHp?.sourceIds.includes("ffwiki-yeti"));
   const friendlyNymph = enemyRecords.find((entry) => entry.id === "enemy.friendly-nymph");
   assert.ok(friendlyNymph?.sourceIds.includes("ffwiki-nymph"));
-  for (const [field, value] of [["level", 9], ["HP", 463], ["MP", 344], ["EXP", 0], ["Gil", 0]]) {
+  for (const [field, value] of [["level", 9], ["MP", 344], ["EXP", 0], ["Gil", 0]]) {
     const claim = friendlyNymph?.stats.find((entry) => entry.field === field && entry.value === value);
-    assert.equal(claim?.verification, "single-source", `enemy.friendly-nymph ${field}`);
-    assert.ok(claim?.sourceIds.includes("ffwiki-nymph"), `enemy.friendly-nymph ${field} omits ffwiki-nymph`);
+    assert.equal(claim?.verification, "cross-checked", `enemy.friendly-nymph ${field}`);
+    assert.deepEqual(claim?.sourceIds, ["ffwiki-nymph", "cour89-friendly-nymph"]);
   }
+  const friendlyNymphHp = friendlyNymph?.stats.find((entry) => entry.field === "HP" && entry.value === 463);
+  assert.equal(friendlyNymphHp?.verification, "single-source");
+  assert.deepEqual(friendlyNymphHp?.sourceIds, ["ffwiki-nymph"]);
   const friendlyNymphAp = friendlyNymph?.stats.find((entry) => entry.field === "AP" && entry.value === 30);
   assert.equal(friendlyNymphAp?.verification, "cross-checked");
   assert.deepEqual(friendlyNymphAp?.sourceIds, ["gamefaqs-journey-to-iifa-tree-71891", "gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters"]);
@@ -1831,7 +1834,7 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
   const newWikiOnlyClaims = claims.filter(({ enemy }) => newlyAddedWikiOnlyEnemyIds.has(enemy.id));
   const grouped = Object.fromEntries(Object.entries(Object.groupBy(baselineClaims, ({ enemy }) => `${enemy.kind}:${enemy.chapterId.split(".")[0]}`))
     .map(([key, entries]) => [key, entries.length]));
-  assert.equal(baselineClaims.length, 75);
+  assert.equal(baselineClaims.length, 71);
   assert.equal(newWikiOnlyClaims.length, 62);
   assert.ok(newWikiOnlyClaims.every(({ stat }) => stat.sourceIds.length === 1 && stat.sourceIds[0].startsWith("ffwiki-")));
   const ringLeader = enemyRecords.find((entry) => entry.id === "enemy.ring-leader");
@@ -1900,7 +1903,7 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
     "boss:disc-3": 2,
     "boss:disc-4": 2,
     "friendly:disc-1": 1,
-    "friendly:disc-2": 8,
+    "friendly:disc-2": 4,
     "friendly:disc-3": 1,
     "ordinary:disc-3": 8,
     "ordinary:disc-4": 8,
@@ -1925,11 +1928,7 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
     "enemy.friendly-ghost:HP=347",
     "enemy.friendly-ladybird:HP=244",
     "enemy.friendly-mu:HP=78",
-    "enemy.friendly-nymph:EXP=0",
-    "enemy.friendly-nymph:Gil=0",
     "enemy.friendly-nymph:HP=463",
-    "enemy.friendly-nymph:MP=344",
-    "enemy.friendly-nymph:level=9",
     "enemy.friendly-yan:HP=65535",
     "enemy.friendly-yeti:HP=246",
     "enemy.griffin-treno-arena:MP=602",

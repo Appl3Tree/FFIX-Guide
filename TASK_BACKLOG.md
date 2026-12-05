@@ -1,3 +1,5 @@
+**Latest B04 Friendly Nymph stat cross-check (2026-12-05):** Cross-checked four friendly-form fields with Cour89 while retaining FFWiki-only HP and the separate three-Ore/30-AP quest model.
+
 **Latest B04 Friendly Yan stat cross-check (2026-12-05):** Cross-checked four form-specific fields and preserved the conflicting Friendly HP publications without conflating hostile Yan or KO loot.
 
 **Latest B04 Type C core-stat completion (2026-12-05):** Added Game8 support for EXP/Gil; all five core stats are now cross-checked without widening AP, facts, or loot provenance.

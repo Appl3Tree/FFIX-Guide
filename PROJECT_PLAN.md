@@ -1,3 +1,5 @@
+**Latest B04 Friendly Nymph stat cross-check (2026-12-05):** Cour89 corroborates Level/MP/EXP/Gil for the Friendly Nymph form. Its blank HP leaves the FFWiki 463 value single-source; the 30-AP quest reward and normal-Nymph separation remain unchanged.
+
 **Latest B04 Friendly Yan stat cross-check (2026-12-05):** Cour89 and Jinsoku corroborate Level/MP/EXP/Gil. Friendly HP remains an explicit 65,535/0/blank publication conflict; quest-form separation and the independently corroborated 50 AP reward remain intact.
 
 **Latest B04 Type C core-stat completion (2026-12-05):** Game8 corroborates EXP/Gil, completing second-source coverage for all five modeled fields alongside GameFAQs' Level/HP/MP evidence. AP, combat facts, and ordered loot remain separately bounded.

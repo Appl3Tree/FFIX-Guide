@@ -2552,6 +2552,15 @@ export const sources = [
     notes: "Independent page covering Normal Nymph (Level 9, 458 HP, 345 MP, 329 EXP, 303 Gil, 1–2 AP range) and Friendly Nymph (Level 9, 463 HP, 344 MP, 0 EXP, 0 Gil; AP omitted in stat box, 30 AP for three Ores noted in prose). Corroborates Normal Level/HP/MP/EXP/Gil and adds Friendly Nymph's single-source stat-box values while leaving both AP claims single-source.",
   },
   {
+    id: "cour89-friendly-nymph",
+    title: "Nymph (Friendly) — monster data",
+    publisher: "Cour89 Final Fantasy IX Complete Guide",
+    url: "https://cour89.com/ff9/monsters/170.php",
+    accessed: "2026-12-05",
+    notes: "Form-specific Friendly Nymph table listing Level 9, blank HP, 344 MP, 0 EXP, 30 AP, and 0 Gil. Used to corroborate Level, MP, EXP, and Gil only. Its blank HP does not corroborate Final Fantasy Wiki's 463 value; the Friendly Creature form remains separate from normal Nymph.",
+  },
+
+  {
     id: "ffwiki-sand-scorpion",
     title: "Sand Scorpion",
     publisher: "Final Fantasy Wiki",
