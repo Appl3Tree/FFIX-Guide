@@ -2641,7 +2641,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "cavesofnarshe-enemies",
       "gamefaqs-boss-guide-31490",
       "kamigame-antlion",
-      "gamefaqs-perfect-game-41181"
+      "gamefaqs-perfect-game-41181",
+      "ffwiki-antlion-ix"
     ],
     "encounterIds": [
       "encounter.cleyra.antlion"
@@ -7649,7 +7650,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-conde-petie-mountain-path",
       "gamefaqs-boss-guide-31490",
       "kamigame-hilgigars",
-      "gamerguides-conde-petie-mountain-path"
+      "gamerguides-conde-petie-mountain-path",
+      "ffwiki-hilgigars"
     ],
     "encounterIds": [
       "encounter.conde-petie-mountain-path.hilgigars"
@@ -9652,6 +9654,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "elitegrindlab-iifa-tree",
       "gamefaqs-boss-guide-31490",
       "kamigame-soulcage",
+      "ffwiki-soulcage",
       "opatil-drop-list"
     ],
     "encounterIds": [
@@ -10065,7 +10068,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "elitegrindlab-mount-gulug",
       "gamefaqs-boss-guide-31490",
       "gamefaqs-walkthrough-gbness-26505",
-      "kamigame-meltigemini"
+      "kamigame-meltigemini",
+      "ffwiki-meltigemini"
     ],
     "encounterIds": [
       "encounter.mount-gulug.meltigemini"
@@ -12440,7 +12444,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "name": "Nova Dragon",
     "sourceIds": [
       "gamefaqs-second-battle-iifa-tree-71891",
-      "jegged-memoria-nova-dragon"
+      "jegged-memoria-nova-dragon",
+      "ffwiki-nova-dragon"
     ],
     "encounterIds": [
       "encounter.iifa-tree.nova-dragon"

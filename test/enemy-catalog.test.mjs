@@ -1231,6 +1231,27 @@ test("Final Fantasy Wiki cross-checks Memoria and final-battle core stats while 
   assert.ok(kraken?.stats.some((entry) => entry.field === "Gil" && entry.value === 8628 && entry.verification === "disputed"));
   assert.equal(enemyRecords.find((entry) => entry.id === "enemy.necron")?.stats.find((entry) => entry.field === "level")?.sourceIds.includes("ffwiki-necron-boss"), false);
 });
+test("Final Fantasy Wiki cross-checks remaining major boss core stats without collapsing HP conflicts", () => {
+  const checks = [
+    ["enemy.soulcage", "ffwiki-soulcage", [["level", 26], ["HP", 9765], ["MP", 862], ["EXP", 0], ["AP", 9], ["Gil", 3800]]],
+    ["enemy.nova-dragon", "ffwiki-nova-dragon", [["level", 67], ["MP", 9999], ["EXP", 0], ["AP", 13], ["Gil", 9506]]],
+    ["enemy.antlion-cleyra", "ffwiki-antlion-ix", [["level", 16], ["HP", 3938], ["MP", 3950], ["EXP", 0], ["AP", 5], ["Gil", 1616]]],
+    ["enemy.hilgigars", "ffwiki-hilgigars", [["level", 28], ["HP", 8106], ["MP", 908], ["EXP", 0], ["AP", 9], ["Gil", 2136]]],
+    ["enemy.meltigemini", "ffwiki-meltigemini", [["level", 42], ["HP", 24348], ["MP", 1570], ["EXP", 0], ["AP", 11], ["Gil", 6428]]],
+  ];
+  for (const [enemyId, sourceId, stats] of checks) {
+    const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    assert.ok(enemy?.sourceIds.includes(sourceId), `${enemyId} omits ${sourceId}`);
+    for (const [field, value] of stats) {
+      const claim = enemy?.stats.find((entry) => entry.field === field && entry.value === value);
+      assert.equal(claim?.verification, "cross-checked", `${enemyId} ${field}`);
+      assert.ok(claim?.sourceIds.includes(sourceId), `${enemyId} ${field} omits ${sourceId}`);
+    }
+  }
+  const nova = enemyRecords.find((entry) => entry.id === "enemy.nova-dragon");
+  assert.ok(nova?.stats.some((entry) => entry.field === "HP" && entry.value === 54940 && entry.verification === "disputed" && entry.sourceIds.includes("ffwiki-nova-dragon")));
+  assert.ok(nova?.stats.some((entry) => entry.field === "HP" && entry.value === 54941 && entry.verification === "disputed"));
+});
 
 
 

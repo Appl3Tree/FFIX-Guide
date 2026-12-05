@@ -1404,6 +1404,31 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://finalfantasy.fandom.com/wiki/Necron_(boss)"
   },
   {
+    "id": "ffwiki-nova-dragon",
+    "title": "Nova Dragon (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Nova_Dragon_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-hilgigars",
+    "title": "Hilgigars",
+    "url": "https://finalfantasy.fandom.com/wiki/Hilgigars"
+  },
+  {
+    "id": "ffwiki-soulcage",
+    "title": "Soulcage",
+    "url": "https://finalfantasy.fandom.com/wiki/Soulcage"
+  },
+  {
+    "id": "ffwiki-meltigemini",
+    "title": "Meltigemini",
+    "url": "https://finalfantasy.fandom.com/wiki/Meltigemini"
+  },
+  {
+    "id": "ffwiki-antlion-ix",
+    "title": "Antlion (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Antlion_(Final_Fantasy_IX)"
+  },
+  {
     "id": "cavesofnarshe-lindblum-walkthrough",
     "title": "Back on the World Map — Lindblum Plateau walkthrough",
     "url": "https://www.cavesofnarshe.com/ff9/walkthrough.php?chapter=1-7"

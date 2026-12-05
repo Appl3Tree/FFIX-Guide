@@ -4821,8 +4821,8 @@ const firstIifaTreeEnemyRecords: EnemyRecord[] = [
     name: "Soulcage",
     encounterIds: ["encounter.iifa-tree.soulcage"],
     stats: [
-      ...crossCheckedStats([["level", 26], ["HP", 9765]], ["gamefaqs-iifa-tree-71891", "jegged-iifa-tree", "elitegrindlab-iifa-tree"]),
-      ...sourcedStats([["MP", 862], ["EXP", 0], ["AP", 9], ["Gil", 3800]], ["gamefaqs-iifa-tree-71891"]),
+      ...crossCheckedStats([["level", 26], ["HP", 9765]], ["gamefaqs-iifa-tree-71891", "jegged-iifa-tree", "elitegrindlab-iifa-tree", "ffwiki-soulcage"]),
+      ...crossCheckedStats([["MP", 862], ["EXP", 0], ["AP", 9], ["Gil", 3800]], ["gamefaqs-iifa-tree-71891", "ffwiki-soulcage"]),
     ],
     steals: [
       sourcedLoot("common", "game-item.oak-staff", firstIifaTreeEnemySources),
@@ -4854,8 +4854,8 @@ const firstIifaTreeEnemyRecords: EnemyRecord[] = [
     ],
     preparationGuidance: soulcagePreparationGuidance,
     routeObjectiveIds: [firstIifaTreeStealsObjectiveId],
-    notes: ["GameFAQs, Jegged, and EliteGrindLab agree on level 26 and 9,765 HP. Published steal odds vary by rarity and rounding convention and are intentionally omitted. GameFAQs lists three separate conditional Elixir drop slots; Opa-Til lists the Always Phoenix Pinion and one Common Elixir slot only. The Fire weakness is a tactical trap because Fire triggers the Fire Blades counter."],
-  }, firstIifaTreeChapterId, [...soulcagePreparationSources, "opatil-drop-list"], [firstIifaTreeStealsMissableId], [firstIifaTreeStealsCutoffId]),
+    notes: ["GameFAQs, Jegged, EliteGrindLab, and Final Fantasy Wiki agree on Level 26 and 9,765 HP; Final Fantasy Wiki also corroborates MP, EXP, AP, and Gil. Published steal odds vary by rarity and rounding convention and are intentionally omitted. GameFAQs lists three separate conditional Elixir drop slots; Opa-Til lists the Always Phoenix Pinion and one Common Elixir slot only. The Fire weakness is a tactical trap because Fire triggers the Fire Blades counter."],
+  }, firstIifaTreeChapterId, [...soulcagePreparationSources, "ffwiki-soulcage", "opatil-drop-list"], [firstIifaTreeStealsMissableId], [firstIifaTreeStealsCutoffId]),
 ];
 
 const battleIifaTreeEnemyRecords: EnemyRecord[] = [
@@ -4952,9 +4952,9 @@ const iifaTreeEnemyRecords: EnemyRecord[] = [
     name: "Nova Dragon",
     encounterIds: ["encounter.iifa-tree.nova-dragon"],
     stats: [
-      ...sourcedStats([["level", 67], ["MP", 9999], ["EXP", 0], ["AP", 13], ["Gil", 9506]], ["gamefaqs-second-battle-iifa-tree-71891"]),
+      ...crossCheckedStats([["level", 67], ["MP", 9999], ["EXP", 0], ["AP", 13], ["Gil", 9506]], ["gamefaqs-second-battle-iifa-tree-71891", "ffwiki-nova-dragon"]),
       { field: "HP", value: 54941, sourceIds: ["gamefaqs-second-battle-iifa-tree-71891"], verification: "disputed" },
-      { field: "HP", value: 54940, sourceIds: ["jegged-memoria-nova-dragon"], verification: "disputed" },
+      { field: "HP", value: 54940, sourceIds: ["jegged-memoria-nova-dragon", "ffwiki-nova-dragon"], verification: "disputed" },
     ],
     steals: [
       sourcedLoot("common", "game-item.remedy", novaDragonSources),
@@ -4988,10 +4988,10 @@ const iifaTreeEnemyRecords: EnemyRecord[] = [
     preparationGuidance: novaDragonPreparationGuidance,
     routeObjectiveIds: [novaDragonStealsObjectiveId, memoriaEntryObjectiveId],
     notes: [
-      "HP claims conflict by one point: GameFAQs lists 54,941 and Jegged lists 54,940. The conflict remains visible pending direct game verification.",
+      "HP claims conflict by one point: GameFAQs lists 54,941, while Jegged and Final Fantasy Wiki list 54,940. Both values remain disputed; Final Fantasy Wiki corroborates all remaining core stats.",
       "The encounter is one-time. The linked Grand Armor warning describes the conditional Black Mage Village synthesis fallback when a Mythril Sword was retained.",
     ],
-  }, iifaTreeChapterId, novaDragonSources, [novaDragonMissableId], [novaDragonCutoffId]),
+  }, iifaTreeChapterId, [...novaDragonSources, "ffwiki-nova-dragon"], [novaDragonMissableId], [novaDragonCutoffId]),
 ];
 
 const memoriaEnemyRecords: EnemyRecord[] = [
@@ -6597,8 +6597,8 @@ const cleyraEnemyRecords: EnemyRecord[] = [
     name: "Antlion (Cleyra)",
     encounterIds: ["encounter.cleyra.antlion"],
     stats: [
-      ...crossCheckedStats([["level", 16], ["HP", 3938], ["MP", 3950]], ["gamefaqs-cleyra-71891", "elitegrindlab-cleyra"]),
-      ...sourcedStats([["EXP", 0], ["AP", 5], ["Gil", 1616]], cleyraBossSources),
+      ...crossCheckedStats([["level", 16], ["HP", 3938], ["MP", 3950]], ["gamefaqs-cleyra-71891", "elitegrindlab-cleyra", "ffwiki-antlion-ix"]),
+      ...crossCheckedStats([["EXP", 0], ["AP", 5], ["Gil", 1616]], [...cleyraBossSources, "ffwiki-antlion-ix"]),
     ],
     steals: [
       sourcedLoot("common", "game-item.annoyntment", cleyraBossSources),
@@ -6627,8 +6627,8 @@ const cleyraEnemyRecords: EnemyRecord[] = [
     ],
     preparationGuidance: antlionPreparationGuidance,
     routeObjectiveIds: [cleyraAntlionStealsObjectiveId],
-    notes: ["The boss table's three named steal targets remain linked to the existing one-time objective and recovery paths. GameFAQs and independent sources differ on steal probabilities; this record stores the item slots without publishing odds. Caves of Narshe reports Ether in all three conditional drop slots."],
-  }, cleyraChapterId, antlionPreparationGuidance.sourceIds, [cleyraAntlionStealsMissableId], [cleyraAntlionStealsCutoffId]),
+    notes: ["Final Fantasy Wiki independently corroborates all six Cleyra boss stats and separates this fight from stronger field Antlions. The boss table's three named steal targets remain linked to the existing one-time objective and recovery paths. GameFAQs and independent sources differ on steal probabilities; this record stores the item slots without publishing odds. Caves of Narshe reports Ether in all three conditional drop slots."],
+  }, cleyraChapterId, [...antlionPreparationGuidance.sourceIds, "ffwiki-antlion-ix"], [cleyraAntlionStealsMissableId], [cleyraAntlionStealsCutoffId]),
   chapterBoss({
     id: "enemy.beatrix-cleyra",
     name: "Beatrix (Cleyra)",
@@ -8245,8 +8245,8 @@ const mountainPathEnemyRecords: EnemyRecord[] = [
     name: "Hilgigars",
     encounterIds: ["encounter.conde-petie-mountain-path.hilgigars"],
     stats: [
-      ...crossCheckedStats([["level", 28], ["HP", 8106]], ["gamefaqs-conde-petie-mountain-path-71891", "jegged-conde-petie-mountain-path"]),
-      ...sourcedStats([["MP", 908], ["EXP", 0], ["AP", 9], ["Gil", 2136]], ["gamefaqs-conde-petie-mountain-path-71891"]),
+      ...crossCheckedStats([["level", 28], ["HP", 8106]], ["gamefaqs-conde-petie-mountain-path-71891", "jegged-conde-petie-mountain-path", "ffwiki-hilgigars"]),
+      ...crossCheckedStats([["MP", 908], ["EXP", 0], ["AP", 9], ["Gil", 2136]], ["gamefaqs-conde-petie-mountain-path-71891", "ffwiki-hilgigars"]),
     ],
     steals: [
       sourcedLoot("common", "game-item.phoenix-down", ["gamefaqs-conde-petie-mountain-path-71891", "jegged-conde-petie-mountain-path"]),
@@ -8276,8 +8276,8 @@ const mountainPathEnemyRecords: EnemyRecord[] = [
     ],
     preparationGuidance: hilgigarsPreparationGuidance,
     routeObjectiveIds: [hilgigarsStealsObjectiveId],
-    notes: ["The GameFAQs walkthrough's boss table lists Always Tent and three Elixir drop slots. Jegged's prose instead names Phoenix Down and Elixir without assigning slots, so the published drop-table disagreement is retained; this entry does not turn the conflict into a guaranteed extra item."],
-  }, mountainPathChapterId, [...hilgigarsPreparationSources, "gamerguides-conde-petie-mountain-path"], [hilgigarsStealsMissableId], [hilgigarsStealsCutoffId]),
+    notes: ["Final Fantasy Wiki independently corroborates all six core stats. The GameFAQs walkthrough's boss table lists Always Tent and three Elixir drop slots. Jegged's prose instead names Phoenix Down and Elixir without assigning slots, so the published drop-table disagreement is retained; this entry does not turn the conflict into a guaranteed extra item."],
+  }, mountainPathChapterId, [...hilgigarsPreparationSources, "gamerguides-conde-petie-mountain-path", "ffwiki-hilgigars"], [hilgigarsStealsMissableId], [hilgigarsStealsCutoffId]),
   {
     ...chapterEnemy({
       id: "enemy.friendly-yeti",
@@ -8801,12 +8801,8 @@ const allEnemyRecords: EnemyRecord[] = [
     versionScope: "PlayStation walkthrough data; parity with remastered releases has not been audited.",
     encounterIds: ["encounter.mount-gulug.meltigemini"],
     stats: [
-      { field: "level", value: 42, sourceIds: ["gamefaqs-lost-continent-71891", "jegged-mount-gulug", "elitegrindlab-mount-gulug"], verification: "cross-checked" },
-      { field: "HP", value: 24348, sourceIds: ["gamefaqs-lost-continent-71891", "jegged-mount-gulug", "elitegrindlab-mount-gulug"], verification: "cross-checked" },
-      { field: "MP", value: 1570, sourceIds: ["gamefaqs-lost-continent-71891"], verification: "single-source" },
-      { field: "EXP", value: 0, sourceIds: ["gamefaqs-lost-continent-71891"], verification: "single-source" },
-      { field: "AP", value: 11, sourceIds: ["gamefaqs-lost-continent-71891"], verification: "single-source" },
-      { field: "Gil", value: 6428, sourceIds: ["gamefaqs-lost-continent-71891"], verification: "single-source" },
+      ...crossCheckedStats([["level", 42], ["HP", 24348]], ["gamefaqs-lost-continent-71891", "jegged-mount-gulug", "elitegrindlab-mount-gulug", "ffwiki-meltigemini"]),
+      ...crossCheckedStats([["MP", 1570], ["EXP", 0], ["AP", 11], ["Gil", 6428]], ["gamefaqs-lost-continent-71891", "ffwiki-meltigemini"]),
     ],
     steals: [
       { slot: "common", itemId: "game-item.vaccine", sourceIds: ["gamefaqs-lost-continent-71891", "jegged-mount-gulug"] },
@@ -8842,7 +8838,7 @@ const allEnemyRecords: EnemyRecord[] = [
     routeObjectiveIds: [meltigeminiObjectiveId],
     missableIds: [meltigeminiMissableId],
     cutoffIds: [meltigeminiCutoffId],
-    sourceIds: ["gamefaqs-enemy-list-71891", ...gulugSources, "gamefaqs-boss-guide-31490", "gamefaqs-walkthrough-gbness-26505", "kamigame-meltigemini"],
+    sourceIds: ["gamefaqs-enemy-list-71891", ...gulugSources, "gamefaqs-boss-guide-31490", "gamefaqs-walkthrough-gbness-26505", "kamigame-meltigemini", "ffwiki-meltigemini"],
     coverage: "partial",
     notes: [
       "The Vaccine table has four slots: one guaranteed copy plus up to three chance-based additional copies. Exact drop probabilities are left to the source enemy table and are not required for the route.",

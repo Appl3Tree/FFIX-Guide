@@ -1,3 +1,9 @@
+## Nova Dragon, Soulcage, Hilgigars, Cleyra Antlion, and Meltigemini Final Fantasy Wiki stat cross-check (2026-12-04)
+
+- Registered Final Fantasy Wiki pages for [Nova Dragon](https://finalfantasy.fandom.com/wiki/Nova_Dragon_(Final_Fantasy_IX)), [Soulcage](https://finalfantasy.fandom.com/wiki/Soulcage), [Hilgigars](https://finalfantasy.fandom.com/wiki/Hilgigars), [Antlion](https://finalfantasy.fandom.com/wiki/Antlion_(Final_Fantasy_IX)), and [Meltigemini](https://finalfantasy.fandom.com/wiki/Meltigemini).
+- Upgraded 29 core stats from single-source or incompletely cross-checked to `cross-checked`. Final Fantasy Wiki corroborates Jegged's `54,940 HP` Nova Dragon claim against GameFAQs' `54,941`; both remain `disputed`. It corroborates all six core stats for Soulcage, Hilgigars, Cleyra Antlion, and Meltigemini.
+- Kept this as a stat-focused slice. The pages' loot tables were reviewed but did not replace existing GameFAQs slot labels or source-reported rates. New source IDs propagated only where linked item paths must include every enemy/encounter/slot source. No live gameplay or release-specific verification occurred.
+
 ## Memoria guardians and final bosses Final Fantasy Wiki stat cross-check (2026-12-04)
 
 - Registered Final Fantasy Wiki pages for [Maliris](https://finalfantasy.fandom.com/wiki/Maliris), [Tiamat](https://finalfantasy.fandom.com/wiki/Tiamat_(Final_Fantasy_IX)), [Kraken](https://finalfantasy.fandom.com/wiki/Kraken_(Final_Fantasy_IX)), [Lich](https://finalfantasy.fandom.com/wiki/Lich_(Final_Fantasy_IX)), [Deathguise](https://finalfantasy.fandom.com/wiki/Deathguise), [Trance Kuja](https://finalfantasy.fandom.com/wiki/Trance_Kuja), and [Necron](https://finalfantasy.fandom.com/wiki/Necron_(boss)).

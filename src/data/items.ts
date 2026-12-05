@@ -964,6 +964,7 @@ const hilgigarsStealSources = [
   "gamefaqs-items-71891",
   "gamefaqs-boss-guide-31490",
   "kamigame-hilgigars",
+  "ffwiki-hilgigars",
 ];
 const valiaPiraLootSources = [
   "gamefaqs-desert-palace-71891",
@@ -1998,7 +1999,7 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     enemyId: "enemy.hilgigars",
     enemyLootSlot: "uncommon",
     encounterIds: ["encounter.conde-petie-mountain-path.hilgigars"],
-    sourceIds: [...new Set([...mythrilForkReferenceSources, ...hilgigarsEncounterSources, "gamefaqs-boss-guide-31490", "kamigame-hilgigars"])],
+    sourceIds: [...new Set([...mythrilForkReferenceSources, ...hilgigarsEncounterSources, "gamefaqs-boss-guide-31490", "kamigame-hilgigars", "ffwiki-hilgigars"])],
   },
   {
     id: "item-path.disc-2.conde-petie-mountain-path.hilgigars-phoenix-down-steal",
@@ -7873,7 +7874,7 @@ const novaDragonConditionalDropSlots = [
   { slot: "common", itemId: "game-item.ether", itemName: "Ether" },
   { slot: "uncommon", itemId: "game-item.elixir", itemName: "Elixir" },
 ] as const;
-const novaDragonItemLootSources = ["gamefaqs-second-battle-iifa-tree-71891", "jegged-memoria-nova-dragon"];
+const novaDragonItemLootSources = ["gamefaqs-second-battle-iifa-tree-71891", "jegged-memoria-nova-dragon", "ffwiki-nova-dragon"];
 const novaDragonConditionalDropPaths: ItemAcquisitionPath[] = novaDragonConditionalDropSlots.map((entry) => ({
   id: `item-path.disc-4.second-battle-of-iifa-tree.nova-dragon-${entry.itemName.toLowerCase()}-${entry.slot}-drop`,
   itemId: entry.itemId,
@@ -15610,7 +15611,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.nova-dragon",
     enemyLootSlot: "rare",
     encounterIds: ["encounter.iifa-tree.nova-dragon"],
-    sourceIds: ["gamefaqs-second-battle-iifa-tree-71891", "jegged-memoria-nova-dragon", "gamefaqs-items-71891", "rpgclassics-armor"],
+    sourceIds: ["gamefaqs-second-battle-iifa-tree-71891", "jegged-memoria-nova-dragon", "gamefaqs-items-71891", "rpgclassics-armor", "ffwiki-nova-dragon"],
   },
   {
     id: "item-path.disc-4.return-to-gaia.black-mage-village-grand-armor-synthesis",
@@ -16912,7 +16913,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.nova-dragon",
     enemyLootSlot: "always",
     encounterIds: ["encounter.iifa-tree.nova-dragon"],
-    sourceIds: ["gamefaqs-second-battle-iifa-tree-71891", "jegged-memoria-nova-dragon", "gamefaqs-item-locations-54996", "gamefaqs-items-71891"],
+    sourceIds: ["gamefaqs-second-battle-iifa-tree-71891", "jegged-memoria-nova-dragon", "gamefaqs-item-locations-54996", "gamefaqs-items-71891", "ffwiki-nova-dragon"],
   },
   {
     id: "item-path.disc-4.memoria.tiamat-wing-edge-drop",

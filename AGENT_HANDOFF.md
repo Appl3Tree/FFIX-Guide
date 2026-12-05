@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-04
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** B04/B05 Memoria guardians & final bosses Final Fantasy Wiki stat cross-check (665 sources; 302/302 tests)
+- **Latest content/QA milestone:** B04/B05 Nova Dragon/Soulcage/Hilgigars/Antlion/Meltigemini Final Fantasy Wiki stat cross-check (670 sources; 303/303 tests)
 
 ## Goal and constraints
 
@@ -14,13 +14,13 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 ## Remote and local state
 
-The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `28768ab` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `2fa1303` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
 ## Latest completed content and verification work
 
-1. **Seven boss stat cross-checks:** Registered and mirrored `ffwiki-maliris`, `ffwiki-tiamat`, `ffwiki-kraken`, `ffwiki-lich`, `ffwiki-deathguise`, `ffwiki-trance-kuja`, and `ffwiki-necron-boss`. Upgraded 33 previously single-source core stats to `cross-checked`; preserved Maliris/Tiamat/Kraken/Trance Kuja HP disputes and added explicit Tiamat/Kraken Gil disagreements where Final Fantasy Wiki differs.
-2. **Source boundaries:** Final Fantasy Wiki's blank Necron Level field is explicitly excluded from Level 69 provenance; Deathguise's missing AP display leaves AP single-source. The new pages' loot tables were reviewed but this milestone links them only where item paths already require complete enemy/encounter provenance, without changing slot tiers or Opa-Til rate roles.
-3. **Verification:** Propagated source additions through item path source arrays, regenerated `itemEnemyIndex.ts`, and added regression coverage. Full verification passes: 302/302 tests, lint, typecheck, 0-error audit (191 warnings; 665 sources; 802/802 loot slots), build, and diff check.
+1. **Five major boss sources:** Registered and mirrored `ffwiki-nova-dragon`, `ffwiki-soulcage`, `ffwiki-hilgigars`, `ffwiki-antlion-ix`, and `ffwiki-meltigemini`. Upgraded 29 core stats to `cross-checked`; Nova Dragon's `54,941`/`54,940` HP alternatives remain `disputed`, now with independent support for `54,940`.
+2. **Scope discipline:** Final Fantasy Wiki pages also publish loot tables, but this milestone uses them for core stats only except where existing item-path completeness guards require the enemy's new source to propagate to Hilgigars/Nova Dragon linked paths. Existing tier, probability, and recovery-path semantics are unchanged.
+3. **Verification:** Regenerated `itemEnemyIndex.ts`, propagated exact path provenance, and added regression coverage. Full verification passes: 303/303 tests, lint, typecheck, 0-error audit (191 warnings; 670 sources; 802/802 loot slots), build, and diff check.
 
 ## Checks already run
 
@@ -28,7 +28,7 @@ The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.gi
 - `npm run audit:data` — passed (0 errors, 191 coverage warnings; 802/802 enemy item slots linked).
 - `npm run typecheck` — passed.
 - `npm run lint` — passed.
-- `npm test` — passed (302/302 tests, 0 failures).
+- `npm test` — passed (303/303 tests, 0 failures).
 - `npm run build` — passed (main 1,043.87 kB / 255.16 kB gzip; existing large-chunk advisory remains).
 - `git diff --check` — passed.
 - Live Chromium background-inertness proof — passed at 320 px: main column inert while drawer open; inert removed and opener focus restored after Escape and scrim close; zero axe violations/overflow.
