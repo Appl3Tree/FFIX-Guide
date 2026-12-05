@@ -16,6 +16,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` contains later unpushed source-research and QA commits. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
+## Latest B04 Friendly Jabberwock AP cross-check
+
+Upgraded Friendly Jabberwock's exact 40 AP quest reward to `cross-checked` using the dedicated GameFAQs Friendly Creatures table and Jegged Friendly Monsters guide. The older Monster List remains form/location evidence only; no HP, combat loot, or normal-battle fields were added. The Emerald-for-Moonstone quest path and hostile Jabberwock remain separate.
+
 ## Latest B04 Friendly Nymph AP cross-check
 
 Upgraded Friendly Nymph's exact 30 AP quest reward from a nominal single-source claim to `cross-checked`. The Journey to the Iifa Tree route, GameFAQs Friendly Creatures table, and Jegged Friendly Monsters guide all explicitly give the 3-Ore → 30 AP + Emerald exchange. Final Fantasy Wiki remains excluded from numeric AP provenance because its stat box omits AP, though its prose notes the exchange. No item path or gameplay behavior changed.

@@ -1,3 +1,8 @@
+## Friendly Jabberwock 40 AP reward cross-check (2026-12-05)
+
+- GameFAQs' Friendly Creatures table and Jegged's Friendly Monsters guide both state that Friendly Jabberwock accepts an Emerald and awards 40 AP plus a Moonstone.
+- Promoted only the numeric AP reward. The older Monster List continues to support the `(F)` forest form and terrain placement; it is not treated as reward provenance. Hostile Jabberwock stats/loot and the existing Moonstone quest path remain separate.
+
 ## Friendly Nymph 30 AP reward cross-check (2026-12-05)
 
 - GameFAQs' Journey to the Iifa Tree route identifies the forest-only Friendly Nymph and its three-Ore, 30-AP, Emerald reward. Its dedicated Friendly Creatures table and Jegged's Friendly Monsters guide independently state the same exchange.

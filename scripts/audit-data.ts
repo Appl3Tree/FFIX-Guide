@@ -10989,7 +10989,7 @@ if (!forgottenJabberwock || forgottenJabberwock.kind !== "ordinary" ||
   !forgottenJabberwock.stats.some((stat) => stat.field === "EXP" && stat.value === 4675 && stat.verification === "disputed") ||
   !forgottenJabberwock.stats.some((stat) => stat.field === "EXP" && stat.value === 4685 && stat.verification === "disputed") ||
   !friendlyJabberwock || friendlyJabberwock.kind !== "friendly" || friendlyJabberwock.stats.some((stat) => stat.field === "HP") ||
-  !friendlyJabberwock.stats.some((stat) => stat.field === "AP" && stat.value === 40) || friendlyJabberwock.steals.length !== 0 || friendlyJabberwock.drops.length !== 0 ||
+  !friendlyJabberwock.stats.some((stat) => stat.field === "AP" && stat.value === 40 && stat.verification === "cross-checked" && ["gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters"].every((sourceId) => stat.sourceIds.includes(sourceId))) || friendlyJabberwock.steals.length !== 0 || friendlyJabberwock.drops.length !== 0 ||
   !friendlyJabberwock.routeObjectiveIds.includes("disc-3.forgotten-continent.jabberwock") ||
   forgottenContinentPools.some((pool) => pool?.formation.some((entry) => entry.enemyId === "enemy.jabberwock" && pool.id.includes("forest"))) ||
   !forgottenContinentBlueMagicObjective?.title.includes("Limit Glove") || !forgottenContinentBlueMagicObjective.title.includes("Matra Magic") ||

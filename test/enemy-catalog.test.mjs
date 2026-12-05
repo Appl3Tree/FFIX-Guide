@@ -1829,7 +1829,7 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
   const newWikiOnlyClaims = claims.filter(({ enemy }) => newlyAddedWikiOnlyEnemyIds.has(enemy.id));
   const grouped = Object.fromEntries(Object.entries(Object.groupBy(baselineClaims, ({ enemy }) => `${enemy.kind}:${enemy.chapterId.split(".")[0]}`))
     .map(([key, entries]) => [key, entries.length]));
-  assert.equal(baselineClaims.length, 85);
+  assert.equal(baselineClaims.length, 84);
   assert.equal(newWikiOnlyClaims.length, 86);
   assert.ok(newWikiOnlyClaims.every(({ stat }) => stat.sourceIds.length === 1 && stat.sourceIds[0].startsWith("ffwiki-")));
   assert.deepEqual(grouped, {
@@ -1841,12 +1841,15 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
     "boss:disc-4": 2,
     "friendly:disc-1": 2,
     "friendly:disc-2": 11,
-    "friendly:disc-3": 7,
+    "friendly:disc-3": 6,
     "ordinary:disc-3": 8,
     "ordinary:disc-4": 8,
     "component:disc-4": 2,
     "component:disc-2": 1,
   });
+  const friendlyJabberwockAp = enemyRecords.find((entry) => entry.id === "enemy.friendly-jabberwock")?.stats.find((entry) => entry.field === "AP" && entry.value === 40);
+  assert.equal(friendlyJabberwockAp?.verification, "cross-checked");
+  assert.deepEqual(friendlyJabberwockAp?.sourceIds, ["gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters"]);
   assert.deepEqual(baselineClaims.filter(({ stat }) => stat.field !== "AP").map(({ enemy, stat }) => `${enemy.id}:${stat.field}=${stat.value}`).sort(), [
     "enemy.amdusias-treno-arena:MP=1568",
     "enemy.behemoth-treno-arena:MP=3338",

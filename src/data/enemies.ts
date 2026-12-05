@@ -8555,7 +8555,7 @@ const forgottenContinentEnemyRecords: EnemyRecord[] = [
     chapterId: forgottenContinentChapterId,
     versionScope: "PlayStation Friendly Creature route data; release and region parity have not been audited.",
     encounterIds: ["encounter.forgotten-continent.blairsurpass-forest-pool", "encounter.forgotten-continent.pilkiras-island-forest-pool", "encounter.forgotten-continent.seaways-sunrise-grass-pool", "encounter.forgotten-continent.seaways-forest-pool"],
-    stats: sourcedStats([["AP", 40]], ["gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters"]),
+    stats: crossCheckedStats([["AP", 40]], ["gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters"]),
     steals: [],
     drops: [],
     facts: [],
@@ -8566,7 +8566,7 @@ const forgottenContinentEnemyRecords: EnemyRecord[] = [
     cutoffIds: [],
     sourceIds: forgottenContinentFriendlyJabberwockSources,
     coverage: "partial",
-    notes: ["The Monster List marks the forest form as Jabberwock (F). This record models the non-hostile creature and quest reward only; it has no HP, steals, drops, or normal combat strategy."],
+    notes: ["The Monster List marks the forest form as Jabberwock (F). This record models the non-hostile creature and quest reward only; it has no HP, steals, drops, or normal combat strategy. GameFAQs' Friendly Creatures table and Jegged independently cross-check the Emerald-for-40-AP-and-Moonstone exchange."],
   },
 ];
 
