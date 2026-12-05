@@ -17377,7 +17377,7 @@ if (
   !summitEquipmentWarning ||
   !summitEquipmentWarning.classification.includes("limited-quantity") ||
   !summitEquipmentWarning.consequence.includes("separates the consumables-only South (Dali) Gate item shop from Summit Station's equipment shop") ||
-  !summitEquipmentWarning.recovery.includes("Separate window-unverified candidate paths prompt an optional stock check") ||
+  !summitEquipmentWarning.recovery.includes("Separate source-reported limited-window paths preserve the optional displayed-stock check") ||
   !summitEquipmentWarning.note.includes("item table gives end-inventory #3") ||
   !summitEquipmentWarning.sourceIds.includes("gamefaqs-shops-71891") ||
   !summitEquipmentWarning.sourceIds.includes("neoseeker-item-locations-182566") ||
@@ -17452,7 +17452,7 @@ if (
   !summitIronHelmPath.sourceIds.includes("rpgclassics-shops") ||
   !southGateSilverGlovesCandidate || southGateSilverGlovesCandidate.itemId !== "game-item.silver-gloves" ||
   southGateSilverGlovesCandidate.chapterId !== "disc-3.aerial-exploration" ||
-  southGateSilverGlovesCandidate.method !== "shop" || southGateSilverGlovesCandidate.availability !== "window-unverified" ||
+  southGateSilverGlovesCandidate.method !== "shop" || southGateSilverGlovesCandidate.availability !== "limited-window" ||
   southGateSilverGlovesCandidate.cost?.amount !== 720 ||
   southGateSilverGlovesCandidate.shopId !== "south-gate.unmapped-equipment-counter.disc-3" ||
   !southGateSilverGlovesCandidate.conditions.includes("do not rely on it for the optional four-copy target") ||
@@ -17461,7 +17461,7 @@ if (
   !["cavesofnarshe-ff9-silver-gloves", "cavesofnarshe-ff9-disc-3-map", "cour89-south-gate", "cour89-limited-shops", "cour89-silver-gloves", "gamefaqs-equipment-translation-8240", "ffwiki-translations", "gamefaqs-walkthrough-9801", "gamefaqs-south-gate-station-79143", "ffdic-escutcheon", "rapla-ff9-armor"].every((sourceId) => southGateSilverGlovesCandidate.sourceIds.includes(sourceId)) ||
   !southGateIronHelmCandidate || southGateIronHelmCandidate.itemId !== "game-item.iron-helm" ||
   southGateIronHelmCandidate.chapterId !== "disc-3.aerial-exploration" ||
-  southGateIronHelmCandidate.method !== "shop" || southGateIronHelmCandidate.availability !== "window-unverified" ||
+  southGateIronHelmCandidate.method !== "shop" || southGateIronHelmCandidate.availability !== "limited-window" ||
   southGateIronHelmCandidate.cost?.amount !== 450 ||
   southGateIronHelmCandidate.shopId !== "south-gate.unmapped-equipment-counter.disc-3" ||
   !southGateIronHelmCandidate.conditions.includes("do not rely on it for the optional three-copy target or Bright Eyes access") ||
@@ -17491,7 +17491,7 @@ if (
   !summitStationWalkthroughStep.detail.includes("lists only two recommended purchases rather than complete stock") ||
   !summitStationWalkthroughStep.detail.includes("consumables-only South Gate Citadel shop") ||
   !summitStationWalkthroughStep.detail.includes("FFDic lists the Japanese Silver Gloves purchase at South Gate on Disc II only") ||
-  !summitStationWalkthroughStep.detail.includes("Keep those candidates window-unverified") ||
+  !summitStationWalkthroughStep.detail.includes("Treat Caves of Narshe's positive Disc III listing as a source-reported limited window") ||
   !southGateCandidateWalkthrough?.step.text.includes("inspect any equipment counter you find") ||
   !southGateCandidateWalkthrough.step.detail.includes("FFDic lists Silver Gloves' Japanese-name South Gate purchase on Disc II only") ||
   !southGateCandidateWalkthrough.step.detail.includes("These tables counter Caves' generic Disc III listing") ||
@@ -17499,7 +17499,7 @@ if (
   !southGateCandidateWalkthrough.step.detail.includes("RPGClassics' Disc III shop tables also name no South Gate counter") ||
   !southGateCandidateWalkthrough.step.objectiveIds.includes("disc-3.aerial-exploration.south-gate-equipment-candidate-check") ||
   !["cavesofnarshe-ff9-disc-3-map", "cavesofnarshe-ff9-silver-gloves", "cavesofnarshe-ff9-iron-helm", "cour89-south-gate", "cour89-limited-shops", "cour89-silver-gloves", "gamefaqs-equipment-translation-8240", "ffwiki-translations", "gamefaqs-walkthrough-9801", "gamefaqs-south-gate-station-79143", "neoseeker-item-locations-182566", "ffdic-escutcheon", "ffdic-iron-helm", "rapla-ff9-armor", "rpgclassics-shops"].every((sourceId) => southGateCandidateWalkthrough.section.sourceIds.includes(sourceId)) ||
-  !cavesDisc3SouthGateSource?.notes.includes("retain the separate candidates as window-unverified") ||
+  !cavesDisc3SouthGateSource?.notes.includes("retain the separate candidates as source-reported limited windows") ||
   !cour89SouthGateSource?.url.includes("/ff9/maps/south_gate.php") ||
   !cour89SouthGateSource.notes.includes("does not list Silver Gloves or Iron Helm stock") ||
   !cour89LimitedShopsSource?.url.includes("/ff9/tips/goods.php") ||
@@ -17525,7 +17525,7 @@ if (
   !southGateCandidateWalkthrough?.section.sourceIds.includes("ffdic-south-gate-location") ||
   !raplaArmorSource?.notes.includes("lists Escutcheon/Silver Gloves for 720 Gil and Iron Helm for 450 Gil") ||
   !raplaArmorSource.notes.includes("each sold at Lindblum (Disc I) and South Gate (Disc II)") ||
-  !summitEquipmentCutoff?.trigger.includes("Keep those paths window-unverified") ||
+  !summitEquipmentCutoff?.trigger.includes("Keep those paths as source-reported limited windows") ||
   !summitEquipmentCutoff.sourceIds.includes("cavesofnarshe-ff9-disc-3-map") ||
   !summitEquipmentCutoff.sourceIds.includes("cavesofnarshe-ff9-silver-gloves") ||
   !summitEquipmentCutoff.sourceIds.includes("cavesofnarshe-ff9-iron-helm") ||
@@ -17553,7 +17553,7 @@ if (
   !gameItems.find((item) => item.id === "game-item.silver-gloves")?.sourceIds.includes("rpgclassics-shops") ||
   !gameItems.find((item) => item.id === "game-item.iron-helm")?.sourceIds.includes("rpgclassics-shops")
 ) {
-  errors.push("The Summit Station inventory warning must preserve the safe checkpoint while linking Caves of Narshe's Disc III/item-page claims to both window-unverified candidate paths and the optional aerial counter check, without presenting later recovery as confirmed.");
+  errors.push("The Summit Station inventory warning must preserve the safe checkpoint while linking Caves of Narshe's Disc III/item-page claims to both source-reported limited-window paths and the optional aerial counter check, without presenting later recovery as confirmed.");
 }
 if (
   !strategyWikiSummitStationSource?.notes.includes("20-product Rest Stop Shop table") ||
@@ -17565,7 +17565,7 @@ if (
   !drSliceSummitStationSource.notes.includes("does not rule out a separate accessible Disc III counter") ||
   !cavesDisc3SouthGateSource?.notes.includes("complete 20-product/price set") ||
   !cavesDisc3SouthGateSource.notes.includes("DrSlice's directly readable Summit Station Shop table") ||
-  !cavesDisc3SouthGateSource.notes.includes("retain the separate candidates as window-unverified") ||
+  !cavesDisc3SouthGateSource.notes.includes("retain the separate candidates as source-reported limited windows") ||
   !summitEquipmentWarning?.sourceIds.includes("strategywiki-summit-station") ||
   !summitEquipmentWarning.note.includes("tables match that generic Caves entry item-for-item and price-for-price across 20 products") ||
   !summitEquipmentObjective?.sourceIds.includes("strategywiki-summit-station") ||
@@ -17595,7 +17595,7 @@ if (
   !southGateCandidateWalkthrough?.step.detail.includes("DrSlice labels its list Summit Station (Disk 2)") ||
   !southGateCandidateWalkthrough.section.sourceIds.includes("drslice-summit-station-shop")
 ) {
-  errors.push("The StrategyWiki/DrSlice/Caves South Gate table comparison must be source-linked across both candidate paths, their Summit checkpoint, cutoff, and walkthrough while retaining the Disc III window as unverified.");
+  errors.push("The StrategyWiki/DrSlice/Caves South Gate table comparison must remain source-linked across both limited-window paths, their Summit checkpoint, cutoff, and walkthrough while preserving the unresolved Disc III counter attribution.");
 }
 const summitShopStockObjective = objectivesById.get("disc-2.journey-to-treno.station-shop-stock");
 const summitShopStockPathExpectations: [string, string, number, string, string][] = [
@@ -17689,11 +17689,11 @@ if (
   !summitSilverGlovesPath.conditions?.includes("BradyGames' 2001 official guide places Summit Station under Disc Two") ||
   !summitIronHelmPath?.sourceIds.includes("bradygames-ffix-official-guide") ||
   !summitIronHelmPath.conditions?.includes("BradyGames' 2001 official guide places Summit Station under Disc Two") ||
-  southGateSilverGlovesCandidate?.availability !== "window-unverified" ||
+  southGateSilverGlovesCandidate?.availability !== "limited-window" ||
   !southGateSilverGlovesCandidate.sourceIds.includes("bradygames-ffix-official-guide") ||
   !southGateSilverGlovesCandidate.conditions.includes("does not rule out a separate accessible Disc III equipment counter") ||
   !southGateSilverGlovesCandidate.sourceIds.includes("neoseeker-item-locations-182566") ||
-  southGateIronHelmCandidate?.availability !== "window-unverified" ||
+  southGateIronHelmCandidate?.availability !== "limited-window" ||
   !southGateIronHelmCandidate.sourceIds.includes("bradygames-ffix-official-guide") ||
   !southGateIronHelmCandidate.conditions.includes("does not rule out a separate accessible Disc III equipment counter") ||
   !southGateIronHelmCandidate.sourceIds.includes("neoseeker-item-locations-182566") ||
@@ -17710,7 +17710,7 @@ if (
   !southGateCandidateWalkthrough.step.detail.includes("Neoseeker's indexed Xenomic Item Location Guide also separates the Bohden Station Medicine Shop and North Station Item Shop VEGA consumables from its Summit Station equipment list") ||
   !southGateCandidateWalkthrough.step.detail.includes("does not rule out a separate accessible Disc III equipment counter")
 ) {
-  errors.push("BradyGames and Neoseeker South Gate shop context must link their scoped station/item evidence to both Summit paths and the aerial walkthrough while leaving the exact Summit cutoff and separate Disc III equipment counter unresolved.");
+  errors.push("BradyGames and Neoseeker South Gate shop context must link their scoped station/item evidence to both Summit paths and the aerial walkthrough while preserving the exact Summit cutoff and separate source-reported Disc III counter question.");
 }
 if (
   !gamersWikiLimitedItemsSource?.notes.includes("Its separate Disc IV shop-loss table lists Silver Gloves at Lindblum (Disc I) and South Gate: Summit Station (Disc II)") ||
@@ -17723,11 +17723,11 @@ if (
   !summitSilverGlovesPath.conditions?.includes("Gamers Wiki's Japanese Disc IV shop-loss table lists Silver Gloves at Lindblum (Disc I) and South Gate: Summit Station (Disc II)") ||
   !summitIronHelmPath?.sourceIds.includes("gamerswiki-limited-items") ||
   !summitIronHelmPath.conditions?.includes("Gamers Wiki's Japanese Disc IV shop-loss table lists Iron Helm at Lindblum (Disc I) and South Gate: Summit Station (Disc II)") ||
-  southGateSilverGlovesCandidate?.availability !== "window-unverified" ||
+  southGateSilverGlovesCandidate?.availability !== "limited-window" ||
   !southGateSilverGlovesCandidate.sourceIds.includes("gamerswiki-limited-items") ||
   !southGateSilverGlovesCandidate.conditions.includes("does not list a Disc III shop seller") ||
   !southGateSilverGlovesCandidate.conditions.includes("not a complete inventory that rules out a separate accessible Disc III counter") ||
-  southGateIronHelmCandidate?.availability !== "window-unverified" ||
+  southGateIronHelmCandidate?.availability !== "limited-window" ||
   !southGateIronHelmCandidate.sourceIds.includes("gamerswiki-limited-items") ||
   !southGateIronHelmCandidate.conditions.includes("does not list a Disc III shop seller") ||
   !southGateIronHelmCandidate.conditions.includes("not a complete inventory that rules out a separate accessible Disc III counter") ||
@@ -17740,7 +17740,7 @@ if (
   !southGateCandidateWalkthrough?.section.sourceIds.includes("gamerswiki-limited-items") ||
   !southGateCandidateWalkthrough.step.detail.includes("Gamers Wiki's item-specific Disc IV shop-loss table lists these items only at Lindblum (Disc I) and Summit Station (Disc II)")
 ) {
-  errors.push("Gamers Wiki's item-specific Summit seller rows must link to both item records, Summit paths, unresolved Disc III candidates, the inventory warning/objectives, and both walkthroughs without ruling out another later counter.");
+  errors.push("Gamers Wiki's item-specific Summit seller rows must link to both item records, Summit paths, disputed Disc III limited-window paths, the inventory warning/objectives, and both walkthroughs without ruling out another later counter.");
 }
 const ff9MatomeLimitedItemsSource = sources.find((source) => source.id === "ff9matome-limited-items");
 const summitSilverGlovesInventoryTarget = sourceInventoryTargets.find((target) => target.id === "item-target.disc-2.journey-to-treno.silver-gloves");

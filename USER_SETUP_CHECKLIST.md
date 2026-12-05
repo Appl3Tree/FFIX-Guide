@@ -1,3 +1,5 @@
+**Latest published-source South Gate equipment checkpoint (2026-12-05):** No owner setup changed. Reclassified Caves of Narshe's Disc III Silver Gloves and Iron Helm rows as `limited-window` while preserving unresolved counter attribution, Summit as the safe checkpoint, the displayed-stock check, and unverified live stock/release parity. FFIX remains uninstalled with no CrossOver or gameplay access.
+
 **Latest published-source Cotton Robe checkpoint (2026-12-05):** No owner setup changed. Reclassified Icksmehl's Disc IV Black Cat Cotton Robe row as `limited-window` while preserving cross-language mappings, same-publisher timing conflict, table omissions, alternate synthesis, and unverified live stock/release parity. FFIX remains uninstalled with no CrossOver or gameplay access.
 
 **Latest Side-content Reference checkpoint (2026-12-05):** No owner setup changed. Replaced the 23-heading side-content seed stub with a lazy-loaded, searchable, profile-aware Side-content index and updated ReferenceView status labels (`Tetra Master cards` and `Recommended levels and preparation` -> `Partial`). FFIX remains uninstalled with no CrossOver or gameplay access.

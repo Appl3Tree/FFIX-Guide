@@ -1,3 +1,5 @@
+**Latest B02/B05 Disc III South Gate equipment timing resolution (2026-12-05):** Caves of Narshe's Silver Gloves and Iron Helm rows now carry source-reported Disc III `limited-window` status. The unresolved counter attribution and extensive Summit-only counterevidence remain visible, and neither route is counted as confirmed recovery.
+
 **Latest B02/B05 Disc IV Cotton Robe timing resolution (2026-12-05):** Icksmehl's positive 1,000-Gil Black Cat row now has source-reported Disc IV `limited-window` status; its CD 2 robe-page conflict, other detailed table omissions, alternate Disc IV sellers, and ingredient guidance remain visible.
 
 **Latest B06 Side-content index and Reference status alignment (2026-12-05):** All 23 side-content activities are now source-linked in `src/data/sideContent.ts` with audited 1:1 parity against `sideContentInventory`, valid chapter/objective/missable/source pointers, and a lazy-loaded Reference browser; all 14 Reference domains now accurately report `Partial`.

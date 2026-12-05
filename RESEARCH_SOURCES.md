@@ -1,3 +1,9 @@
+## Disc III South Gate equipment timing resolution (2026-12-05)
+
+- Caves of Narshe's item pages and directly labeled Disc III map list Silver Gloves (720 Gil) and Iron Helm (450 Gil) in a generic South Gate equipment-stock row, supporting published Disc III opportunities.
+- Reclassified both paths as `limited-window` while preserving the unresolved counter attribution: the 20-product row matches FFUniverse, StrategyWiki, DrSlice, Game8, BradyGames, Opa-Til, and Final Fantasy Online's Summit Station inventory, while GameFAQs, Cour89, FFDic, Rapla, RPGClassics, FF9まとめ, and FF9攻略情報サイト date the relevant purchases/cutoff to Disc II or omit a Disc III equipment counter.
+- Summit Station remains the safe purchase checkpoint. The Disc III routes require a displayed-stock check and are not counted as confirmed recovery; active stock and release/build parity remain unverified. No gameplay or CrossOver access occurred.
+
 ## Disc IV Cotton Robe timing resolution (2026-12-05)
 
 - Icksmehl's directly labeled Disc IV Black Mage Village table lists Baumwollkleid for 1,000 Gil from Armreif + Zipfelmütze; its robe, armlet, and hat references plus English FFIX item tables support mapping these to Cotton Robe, Wrist, and Steepled Hat.

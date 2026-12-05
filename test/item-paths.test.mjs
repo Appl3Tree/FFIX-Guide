@@ -3462,8 +3462,8 @@ test("South Gate shop tables distinguish Summit equipment from consumables shops
   assert.match(summitStep?.detail ?? "", /BradyGames' 2001 official guide's table of contents places Summit Station under Disc Two/);
   assert.match(southGateStep?.detail ?? "", /does not rule out a separate accessible Disc III equipment counter/);
   assert.match(southGateStep?.detail ?? "", /Neoseeker's indexed Xenomic Item Location Guide also separates the Bohden Station Medicine Shop and North Station Item Shop VEGA consumables from its Summit Station equipment list/);
-  assert.equal(southGateSilverGloves?.availability, "window-unverified");
-  assert.equal(southGateIronHelm?.availability, "window-unverified");
+  assert.equal(southGateSilverGloves?.availability, "limited-window");
+  assert.equal(southGateIronHelm?.availability, "limited-window");
   assert.ok(southGateSilverGloves?.sourceIds.includes("bradygames-ffix-official-guide"));
   assert.ok(southGateIronHelm?.sourceIds.includes("bradygames-ffix-official-guide"));
   assert.ok(southGateSilverGloves?.sourceIds.includes("neoseeker-item-locations-182566"));
@@ -3497,10 +3497,10 @@ test("Cour89's time-limited shop table supports both Summit equipment cutoffs th
   assert.ok(summitSilverGloves?.sourceIds.includes("cour89-silver-gloves"));
   assert.ok(summitSilverGloves?.sourceIds.includes("gamefaqs-equipment-translation-8240"));
   assert.ok(summitSilverGloves?.sourceIds.includes("ffwiki-translations"));
-  assert.equal(southGateIronHelm?.availability, "window-unverified");
+  assert.equal(southGateIronHelm?.availability, "limited-window");
   assert.ok(southGateIronHelm?.sourceIds.includes("cour89-limited-shops"));
   assert.match(southGateIronHelm?.conditions ?? "", /do not identify or disprove an accessible counter behind Caves' Disc III listing/);
-  assert.equal(southGateSilverGloves?.availability, "window-unverified");
+  assert.equal(southGateSilverGloves?.availability, "limited-window");
   assert.ok(southGateSilverGloves?.sourceIds.includes("cour89-limited-shops"));
   assert.ok(southGateSilverGloves?.sourceIds.includes("ffwiki-translations"));
   assert.ok(warning?.sourceIds.includes("cour89-limited-shops"));
