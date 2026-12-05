@@ -1,3 +1,8 @@
+## King Leo Prima Vista stage-boss slice (2026-12-05)
+
+- Final Fantasy Wiki identifies King Leo as Baku's scripted stage-boss role in a fixed formation with Benero/Zenero. Its table gives Level 1, 186 HP, 373 MP, 0 EXP, 0 Gil, no AP field, no loot, no rewards, no escape, and the no-damage SFX boundary.
+- A published PlayStation walkthrough reports King Leo at 188 HP and no steal. Both HP values are structured as disputed. Benero and Zenero remain source-described companions rather than modeled records until their individual tables are inspected.
+
 ## Friendly Mu form-specific stat conflicts (2026-12-05)
 
 - Cour89 lists Friendly Mu Level 2, blank HP, 186 MP, 0 EXP, 10 AP, and 0 Gil, matching the established non-HP fields.

@@ -1125,6 +1125,19 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     ]
   },
   {
+    "id": "enemy.king-leo-stage",
+    "name": "King Leo (Prima Vista stage)",
+    "sourceIds": [
+      "ffwiki-king-leo",
+      "video-games-museum-king-leo-26767"
+    ],
+    "encounterIds": [
+      "encounter.alexandria.king-leo-stage"
+    ],
+    "steals": [],
+    "drops": []
+  },
+  {
     "id": "enemy.prison-cage-garnet",
     "name": "Prison Cage (Garnet)",
     "sourceIds": [
@@ -15865,6 +15878,21 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
     "formation": [
       {
         "enemyId": "enemy.masked-man-opening",
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": "encounter.alexandria.king-leo-stage",
+    "chapterId": "disc-1.alexandria",
+    "location": "Prima Vista stage during I Want to Be Your Canary",
+    "sourceIds": [
+      "ffwiki-king-leo",
+      "gamefaqs-alexandria-71891"
+    ],
+    "formation": [
+      {
+        "enemyId": "enemy.king-leo-stage",
         "quantity": 1
       }
     ]

@@ -74,6 +74,19 @@ test("Evil Forest tactical notes preserve the GameFAQs Enemy List guidance", () 
   }
   assert.match(enemyRecords.find((entry) => entry.id === "enemy.plant-spider").strategies[0].detail, /much weaker than Plant Brain's/);
 });
+test("King Leo stage record preserves the forced formation, empty loot, and HP conflict", () => {
+  const encounter = enemyEncounters.find((entry) => entry.id === "encounter.alexandria.king-leo-stage");
+  const kingLeo = enemyRecords.find((entry) => entry.id === "enemy.king-leo-stage");
+  assert.deepEqual(encounter?.formation, [{ enemyId: "enemy.king-leo-stage", quantity: 1 }]);
+  assert.match(encounter?.notes.join(" ") ?? "", /Benero and Zenero/);
+  assert.equal(kingLeo?.kind, "boss");
+  assert.deepEqual(kingLeo?.steals, []);
+  assert.deepEqual(kingLeo?.drops, []);
+  assert.ok(kingLeo?.stats.some((claim) => claim.field === "HP" && claim.value === 186 && claim.verification === "disputed" && claim.sourceIds.includes("ffwiki-king-leo")));
+  assert.ok(kingLeo?.stats.some((claim) => claim.field === "HP" && claim.value === 188 && claim.verification === "disputed" && claim.sourceIds.includes("video-games-museum-king-leo-26767")));
+  assert.equal(kingLeo?.stats.some((claim) => claim.field === "AP"), false);
+  assert.match(kingLeo?.strategies[0]?.detail ?? "", /SFX.*do not damage/i);
+});
 
 test("Cleyra Antlion preparation is shared by the bestiary and pre-fight chapter section", () => {
   const antlion = enemyRecords.find((entry) => entry.id === "enemy.antlion-cleyra");

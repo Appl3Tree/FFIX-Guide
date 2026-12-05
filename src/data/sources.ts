@@ -2289,6 +2289,23 @@ export const sources = [
     notes: "Independent opening-boss page reporting Level 1, 188 HP, 223 MP, 0 EXP, 805 Gil, no displayed AP, ordered steals (Potion, Wrist, Mage Masher, Nothing), and no drops. Corroborates 188 HP against an older FAQ's 160, Level/MP/EXP, and all three item-bearing steals; its 805 Gil conflicts with 0 Gil and AP is absent.",
   },
   {
+    id: "ffwiki-king-leo",
+    title: "King Leo (Final Fantasy IX)",
+    publisher: "Final Fantasy Wiki",
+    url: "https://finalfantasy.fandom.com/wiki/King_Leo_(Final_Fantasy_IX)",
+    accessed: "2026-12-05",
+    notes: "Stage-battle page reporting King Leo at Level 1, 186 HP, 373 MP, 0 EXP, and 0 Gil with no displayed AP, no steal/drop items, no rewards, and a fixed formation with Benero and Zenero. It identifies Taste steel! and Poly, says SFX does no damage, and notes the party cannot escape. Used for the King Leo component only; Benero and Zenero need independently inspected profiles before modeling.",
+  },
+  {
+    id: "video-games-museum-king-leo-26767",
+    title: "Final Fantasy IX FAQ/Walkthrough — King Leo battle",
+    publisher: "Video Games Museum / GameFAQs archival copy",
+    url: "https://www.video-games-museum.com/en/faqs/Playstation/26767-Final-Fantasy-IX.pdf",
+    accessed: "2026-12-05",
+    notes: "Published PlayStation walkthrough calls King Leo a 188-HP battle with no steal. This conflicts with Final Fantasy Wiki's 186 HP table value, so both values remain source-scoped rather than being merged.",
+  },
+
+  {
     id: "ffwiki-prison-cage",
     title: "Prison Cage",
     publisher: "Final Fantasy Wiki",

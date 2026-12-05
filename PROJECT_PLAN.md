@@ -1,3 +1,5 @@
+**Latest B04 King Leo stage-boss slice (2026-12-05):** Added the previously absent Prima Vista King Leo profile and fixed encounter. FFWiki supplies its no-loot/no-reward stat/mechanic boundary; a published PlayStation walkthrough's 188 HP conflicts with FFWiki's 186. Benero/Zenero remain named but unmodeled companions.
+
 **Latest B04 Friendly Mu stat conflicts (2026-12-05):** Cour89 corroborates Level/MP/EXP/Gil and leaves HP blank; Jinsoku conflicts on both HP (0 vs. 78) and MP (265 vs. 186). The existing model remains explicit and unmerged.
 
 **Latest B04 Friendly Ghost HP conflict (2026-12-05):** OpaTil’s 65,535 HP Friendly Ghost row conflicts with FFWiki’s 347. The guide records both publication claims, retains 347 as disputed single-source, and changes no matching stat provenance.

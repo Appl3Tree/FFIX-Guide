@@ -1,3 +1,5 @@
+**Latest B04 King Leo stage-boss slice (2026-12-05):** King Leo is now an explicit Prima Vista stage-boss record with a fixed encounter, no loot/rewards, no scalar AP, and preserved 186/188 HP source conflict. Benero/Zenero remain outside the modeled roster.
+
 **Latest B04 Friendly Mu stat conflicts (2026-12-05):** Friendly Mu HP and MP now have explicit published disagreement (HP: 78/0/blank; MP: 186/265); existing route/reward boundaries remain unchanged.
 
 **Latest B04 Friendly Ghost HP conflict (2026-12-05):** Friendly Ghost HP is now an explicit source conflict (FFWiki 347; OpaTil 65,535), rather than falsely represented as unchallenged single-source data.

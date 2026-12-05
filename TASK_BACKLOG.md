@@ -1,3 +1,5 @@
+**Latest B04 King Leo stage-boss slice (2026-12-05):** Added King Leo’s fixed stage encounter, no-loot profile, structured 186/188 HP conflict, and preparation boundary. Companion combat profiles remain unmodeled until individually sourced.
+
 **Latest B04 Friendly Mu stat conflicts (2026-12-05):** Added Cour89 corroboration and Jinsoku’s HP/MP counterevidence while retaining the 78 HP and 186 MP model under its existing, narrower provenance.
 
 **Latest B04 Friendly Ghost HP conflict (2026-12-05):** Added OpaTil’s conflicting 65,535 HP as scoped counterevidence; retained 347 as the disputed FFWiki-only model and preserved form boundaries.

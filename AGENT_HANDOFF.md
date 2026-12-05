@@ -16,6 +16,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` contains later unpushed source-research and QA commits. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
+## Latest B04 King Leo stage-boss slice
+
+Added the missing King Leo Prima Vista stage-boss profile and its fixed encounter. Final Fantasy Wiki supplies Level 1, 186 HP, 373 MP, 0 EXP/Gil, no AP, no loot, no rewards, and the SFX/Taste steel!/Poly boundary; a PlayStation walkthrough reports 188 HP. Both HP values remain disputed. Benero and Zenero are named formation companions but remain unmodeled pending independently inspected combat tables.
+
 ## Latest B04 Friendly Mu stat conflicts
 
 Registered Cour89 and Jinsoku’s form-specific Friendly Mu tables. Cour89 confirms Level 2, 186 MP, 0 EXP, and 0 Gil but omits HP; Jinsoku instead reports 0 HP and 265 MP. The guide retains FFWiki’s 78 HP as disputed single-source and keeps the independently corroborated 186 MP model without merging incompatible claims.

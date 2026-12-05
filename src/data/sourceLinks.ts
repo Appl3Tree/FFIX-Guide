@@ -1721,6 +1721,18 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://finalfantasy.fandom.com/wiki/Masked_Man_(boss)"
   },
   {
+    "id": "ffwiki-king-leo",
+    "title": "King Leo (Final Fantasy IX)",
+    "publisher": "Final Fantasy Wiki",
+    "url": "https://finalfantasy.fandom.com/wiki/King_Leo_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "video-games-museum-king-leo-26767",
+    "title": "Final Fantasy IX FAQ/Walkthrough — King Leo battle",
+    "publisher": "Video Games Museum / GameFAQs archival copy",
+    "url": "https://www.video-games-museum.com/en/faqs/Playstation/26767-Final-Fantasy-IX.pdf"
+  },
+  {
     "id": "ffwiki-prison-cage",
     "title": "Prison Cage",
     "publisher": "Final Fantasy Wiki",
