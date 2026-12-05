@@ -170,15 +170,17 @@ try {
         await abilitySummary.click();
         await itemIsolationPage.getByRole("textbox", { name: "Search ability, character, or equipment" }).waitFor({ state: "visible" });
         await itemIsolationPage.waitForLoadState("networkidle");
+        const abilityRequestsComponent = itemPageRequests.filter((url) => url.includes("AbilityReference")).length;
         const abilityRequestsBestiary = itemPageRequests.filter((url) =>
           url.includes("/src/data/enemies.ts") || /\/assets\/enemies-[^/]+\.js/.test(url),
         ).length;
         const referencePayloadIsolation = {
           itemCatalogLoaded: itemRequestsComponent > 0,
+          abilityReferenceLoaded: abilityRequestsComponent > 0,
           itemCatalogBestiaryRequests: itemRequestsBestiary,
           abilityReferenceBestiaryRequests: abilityRequestsBestiary,
         };
-        if (!referencePayloadIsolation.itemCatalogLoaded || itemRequestsBestiary !== 0 || abilityRequestsBestiary !== 0) failureCount += 1;
+        if (!referencePayloadIsolation.itemCatalogLoaded || !referencePayloadIsolation.abilityReferenceLoaded || itemRequestsBestiary !== 0 || abilityRequestsBestiary !== 0) failureCount += 1;
         console.log(JSON.stringify({ route, width, referencePayloadIsolation }));
         await itemIsolationPage.close();
 

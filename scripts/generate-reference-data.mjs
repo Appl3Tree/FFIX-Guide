@@ -1,5 +1,8 @@
 import { writeFile } from "node:fs/promises";
 import { enemyEncounters, enemyRecords } from "../src/data/enemies.ts";
+import { actionAbilityMastery } from "../src/data/abilityMastery.ts";
+import { equipmentAbilityChapterIds } from "../src/data/equipmentAbilityChapters.ts";
+import { equipmentAbilityClaims, gameItems, itemAcquisitionPaths } from "../src/data/items.ts";
 
 const itemEnemyRecords = enemyRecords.map(({ id, name, sourceIds, encounterIds, steals, drops }) => ({
   id,
@@ -61,4 +64,42 @@ const blueMagicIndexSource = `// Generated from enemies.ts. Run npm run generate
 
 await writeFile(new URL("../src/data/itemEnemyIndex.ts", import.meta.url), itemIndexSource);
 await writeFile(new URL("../src/data/blueMagicTeacherIndex.ts", import.meta.url), blueMagicIndexSource);
-console.log(`Generated item enemy index (${itemEnemyRecords.length} enemies, ${itemEnemyEncounters.length} encounters) and Blue Magic teacher index (${blueMagicTeachersByAbility.size} spells).`);
+const claimItemIds = new Set(equipmentAbilityClaims.map((claim) => claim.itemId));
+const actionEquipmentNames = new Set(actionAbilityMastery.flatMap((entry) => entry.equipmentNames));
+const abilityEquipmentItems = gameItems
+  .filter((item) => claimItemIds.has(item.id) || actionEquipmentNames.has(item.name))
+  .map(({ id, name }) => ({ id, name }));
+const relevantAbilityItemIds = new Set(abilityEquipmentItems.map((item) => item.id));
+const actionEquipmentItemIds = new Set(
+  abilityEquipmentItems.filter((item) => actionEquipmentNames.has(item.name)).map((item) => item.id),
+);
+const abilityEquipmentClaimRecords = equipmentAbilityClaims.map(({ itemId, abilityName, sourceIds }) => ({
+  itemId,
+  abilityName,
+  sourceIds,
+}));
+const abilityEquipmentChapters = Object.fromEntries(
+  Object.entries(equipmentAbilityChapterIds).filter(([itemId]) => relevantAbilityItemIds.has(itemId)),
+);
+const actionAbilityRouteSummaries = [];
+const seenRouteSummaries = new Set();
+for (const path of itemAcquisitionPaths) {
+  if (!actionEquipmentItemIds.has(path.itemId)) continue;
+  const chapterIds = abilityEquipmentChapters[path.itemId];
+  if (!chapterIds || !chapterIds.includes(path.chapterId)) continue;
+  const summaryKey = `${path.itemId}\0${path.chapterId}\0${path.method}\0${path.availability}`;
+  if (seenRouteSummaries.has(summaryKey)) continue;
+  seenRouteSummaries.add(summaryKey);
+  actionAbilityRouteSummaries.push({
+    itemId: path.itemId,
+    chapterId: path.chapterId,
+    method: path.method,
+    availability: path.availability,
+  });
+}
+
+const abilityEquipmentIndexSource = `// Generated from items.ts, abilityMastery.ts, and equipmentAbilityChapters.ts. Run npm run generate:reference-data after changing equipment ability claims, mastery, or item routes.\nimport type { EquipmentAbilityClaim, GameItem, ItemAcquisitionPath } from "./items.ts";\n\nexport type AbilityEquipmentClaim = Pick<EquipmentAbilityClaim, "itemId" | "abilityName" | "sourceIds">;\nexport type AbilityEquipmentItem = Pick<GameItem, "id" | "name">;\nexport type ActionAbilityRouteSummary = Pick<ItemAcquisitionPath, "itemId" | "chapterId" | "method" | "availability">;\n\nexport const abilityEquipmentClaims: AbilityEquipmentClaim[] = ${JSON.stringify(abilityEquipmentClaimRecords, null, 2)};\n\nexport const abilityEquipmentItems: AbilityEquipmentItem[] = ${JSON.stringify(abilityEquipmentItems, null, 2)};\n\nexport const abilityEquipmentChapterIds: Record<string, string[]> = ${JSON.stringify(abilityEquipmentChapters, null, 2)};\n\nexport const actionAbilityRouteSummaries: ActionAbilityRouteSummary[] = ${JSON.stringify(actionAbilityRouteSummaries, null, 2)};\n`;
+await writeFile(new URL("../src/data/abilityEquipmentIndex.ts", import.meta.url), abilityEquipmentIndexSource);
+console.log(
+  `Generated item enemy index (${itemEnemyRecords.length} enemies, ${itemEnemyEncounters.length} encounters), Blue Magic teacher index (${blueMagicTeachersByAbility.size} spells), and ability equipment index (${abilityEquipmentClaimRecords.length} claims, ${abilityEquipmentItems.length} items, ${actionAbilityRouteSummaries.length} route summaries).`,
+);

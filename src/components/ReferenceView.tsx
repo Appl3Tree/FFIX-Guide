@@ -8,6 +8,7 @@ import type { PlaythroughProfile } from "../domain/progress";
 import type { AppView } from "../domain/navigation";
 
 const LazyItemAbilityReference = lazy(() => import("./ItemAbilityReference"));
+const LazyAbilityReference = lazy(() => import("./AbilityReference"));
 const LazyChocographReference = lazy(() => import("./ChocographReference").then((module) => ({ default: module.ChocographReference })));
 const LazySummonReference = lazy(() => import("./SummonReference").then((module) => ({ default: module.SummonReference })));
 const LazyFrogCatchReference = lazy(() => import("./FrogCatchReference").then((module) => ({ default: module.FrogCatchReference })));
@@ -81,7 +82,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
           <ChevronDown size={16} aria-hidden="true" />
         </summary>
         {itemReferenceLoaded && <Suspense fallback={<p className="reference-loading" role="status">Loading item catalog…</p>}>
-          <LazyItemAbilityReference section="items" profile={profile} onToggleObjective={onToggleObjective} onOpenChapter={onOpenChapter} />
+          <LazyItemAbilityReference onOpenChapter={onOpenChapter} />
         </Suspense>}
       </details>
       <details className="chocograph-reference-index reference-lazy-section" onToggle={(event) => {
@@ -141,7 +142,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
           <ChevronDown size={16} aria-hidden="true" />
         </summary>
         {abilityReferenceLoaded && <Suspense fallback={<p className="reference-loading" role="status">Loading ability reference…</p>}>
-          <LazyItemAbilityReference section="abilities" profile={profile} onToggleObjective={onToggleObjective} onOpenChapter={onOpenChapter} />
+          <LazyAbilityReference profile={profile} onToggleObjective={onToggleObjective} onOpenChapter={onOpenChapter} />
         </Suspense>}
       </details>
       <section className="character-command-index" aria-labelledby="character-command-index-heading">

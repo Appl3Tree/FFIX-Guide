@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-05
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Sand Golem body/Core split (188 enemies, 252 encounters, 880/880 loot slots, 2,493 paths, 803 sources)
+- **Latest content/QA milestone:** Compact Ability Reference index (188 enemies, 252 encounters, 880/880 loot slots, 2,493 paths, 803 sources)
 
 ## Goal and constraints
 
@@ -14,7 +14,11 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 ## Remote and local state
 
-The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `e79f21f` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` contains later unpushed source-research and QA commits. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+
+## Latest B09 compact Ability Reference index
+
+Generated `abilityEquipmentIndex.ts` from canonical item, mastery, and chapter data (420 claims, 228 minimal item records, 228 chapter mappings, and 639 action-route summaries), then split Item and Ability Reference components. Ability Reference now requests a 212.69-kB raw / 22.48-kB gzip chunk instead of the 1.82-MB raw item-data chunk; Items still requests the complete catalog. Browser smoke confirmed ability search and next-route content without the item chunk, while item search still resolves Coronet without the Ability chunk or horizontal overflow. Generation, typecheck, focused index/reference tests, data audit (0 errors, 191 coverage warnings), production build, and whitespace checks pass. The automated Playwright accessibility matrix remains unrun because its pinned browser is unavailable.
 
 ## Latest B09 item-reference dependency review
 

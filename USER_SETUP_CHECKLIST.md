@@ -1,3 +1,5 @@
+**Latest B09 compact Ability Reference index (2026-12-05):** No owner setup changed. Ability Reference now uses a generated compact equipment/route index instead of loading the complete item catalog; Items remains separately demand-loaded. Browser smoke confirmed Ability search/next routes and Coronet item search without overflow. Generation, typecheck, focused tests, audit, build, and whitespace checks pass; the automated Playwright browser remains unavailable.
+
 **Latest B09 item-reference dependency review (2026-12-05):** No owner setup changed. Both Item and Ability Reference disclosures intentionally load the shared deferred item-data chunk because ability guidance depends on equipment and route data. No safe component-only split exists; a future compact generated index is needed for granular loading.
 
 **Latest B09 deferred-item bundle check (2026-12-05):** No owner setup changed. Built-preview browser network evidence confirms the large item-data chunk is deferred until Reference's Items and equipment disclosure opens; it is not requested by the initial Overview. No loading-boundary defect was found.
