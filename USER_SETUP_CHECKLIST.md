@@ -1,3 +1,5 @@
+**Latest B02/B05 Disc IV Black Cat Cachusha/Coral Ring cross-check (2026-12-05):** No owner setup changed. Added published table evidence/counterevidence to two conditional synthesis paths; no gameplay, live-menu, or CrossOver access occurred.
+
 **Latest B04 Type C, Epitaph, Yan, and Ring Leader cross-check (2026-12-05):** No owner setup changed. Added four directly read Cour89 bestiary sources for Type C, Epitaph, Yan, and Ring Leader; no gameplay or CrossOver access occurred.
 
 **Latest B04 Oeilvert character mirrors cross-check (2026-12-05):** No owner setup changed. Added eight directly read Cour89 bestiary sources for the eight Oeilvert character mirror forms; no gameplay or CrossOver access occurred.

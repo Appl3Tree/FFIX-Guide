@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-05
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Cour89 cross-check of Type C, Epitaph, Yan, and Ring Leader (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 860 sources)
+- **Latest content/QA milestone:** Disc IV Black Cat Cachusha/Coral Ring table conflict cross-check (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 860 sources)
 
 ## Goal and constraints
 
@@ -15,6 +15,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 ## Remote and local state
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` contains later unpushed source-research and QA commits. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+
+## Latest B02/B05 Disc IV Black Cat Cachusha and Coral Ring table cross-check
+
+Cour89's directly read Black Mage Village synthesis page lists Cachusha (Magus Hat + Rubber Helm, 1,000 Gil) and Coral Ring (Lightning Staff + Rod, 1,200 Gil) in its Disc II–III table, but omits both from its separately labeled Disc IV table. Linked that exact formula/price corroboration and Disc IV table-only counterevidence to the two FFMASTER-positive Disc IV candidate paths. Both routes remain `conditional`: table omission is not proof of live-menu absence, and no release/build menu was tested. The single-source item-path boundary drops from 16 to 14; Cour89's Burmecia page lists the relevant pickups but dates only the Disc I visit, so it was not used to widen Disc IV recovery provenance.
 
 ## Latest B04 Type C, Epitaph, Yan, and Ring Leader cross-check
 

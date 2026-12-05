@@ -1,3 +1,9 @@
+## Disc IV Black Cat Cachusha and Coral Ring table cross-check (2026-12-05)
+
+- Cour89's directly read Black Mage Village synthesis page lists Cachusha (Magus Hat + Rubber Helm, 1,000 Gil) and Coral Ring (Lightning Staff + Rod, 1,200 Gil) in the Disc II–III table, then omits both from the separately labeled Disc IV table while listing many other formulas.
+- FFMASTER positively lists both formulas in its Disc IV Black Mage Village table. Preserve the publication conflict: Cour89 corroborates formula identity/price and supplies table-only counterevidence to Disc IV availability, but neither source proves current live-menu behavior across releases.
+- Cour89's Burmecia page lists Ether, Phoenix Down, and Tent locations but labels only the Disc I visit. It does not corroborate the separate Disc IV recovery-access claim and was not attached to those paths.
+
 ## Cour89 Type C, Epitaph, Yan, and Ring Leader cross-check (2026-12-05)
 
 - `cour89-type-c` (`078.php`), `cour89-epitaph` (`117.php`), `cour89-yan` (`141.php`), and `cour89-ring-leader` (`150.php`): corroborate all five modeled core stats, all 32 ordered steal/drop slots (upgrading all 20 item-bearing slots and linked item acquisition paths to multi-source), the 1–3 / 2–4 / 2–3 AP ranges (Epitaph's 2 AP remains unmodeled against FFWiki's blank AP), and three Blue Magic Eat lessons (`Angel's Snack`, `Auto-Life`, `Magic Hammer`).

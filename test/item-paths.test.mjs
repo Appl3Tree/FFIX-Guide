@@ -4509,8 +4509,6 @@ test("remaining single-source item paths are limited to explicit starting-equipm
     "item-path.disc-4.return-to-gaia.burmecia-ether-bedroom",
     "item-path.disc-4.return-to-gaia.burmecia-phoenix-down-uptown",
     "item-path.disc-4.return-to-gaia.burmecia-tent-uptown",
-    "item-path.disc-4.return-to-gaia.cachusha-black-mage-village-synthesis",
-    "item-path.disc-4.return-to-gaia.coral-ring-black-mage-village-synthesis",
     "item-path.disc-2.cleyra.beatrix-iron-helm-equipped",
     "item-path.disc-2.cleyra.beatrix-mythril-gloves-equipped",
     "item-path.disc-2.cleyra.beatrix-desert-boots-equipped",
@@ -4522,7 +4520,7 @@ test("remaining single-source item paths are limited to explicit starting-equipm
   const singleSourcePaths = itemAcquisitionPaths.filter((path) => path.sourceIds.length === 1);
   assert.deepEqual(singleSourcePaths.map((path) => path.id).sort(), expected);
   assert.ok(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.alexandria.dagger-zidane-starting-equipment")?.sourceIds.includes("ffwiki-dagger-weapon"));
-  assert.deepEqual(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.cachusha-black-mage-village-synthesis")?.sourceIds, ["ffmaster-synthesis"]);
+  assert.deepEqual(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.cachusha-black-mage-village-synthesis")?.sourceIds, ["ffmaster-synthesis", "cour89-black-mage-village-shops"]);
 });
 test("complete equipment inventory includes the nine formerly missing records with source-backed acquisition and ability routes", () => {
   const expectedItems = [
@@ -7320,7 +7318,8 @@ test("Coral Ring keeps its Festival prize, synthesis recovery routes, abilities,
   assert.equal(disc4BlackMagePath?.availability, "conditional");
   assert.equal(disc4BlackMagePath?.shopId, "black-mage-village.synthesis-shop.disc-4");
   assert.equal(disc4BlackMagePath?.cost?.amount, 1200);
-  assert.deepEqual(disc4BlackMagePath?.sourceIds, ["ffmaster-synthesis"]);
+  assert.deepEqual(disc4BlackMagePath?.sourceIds, ["ffmaster-synthesis", "cour89-black-mage-village-shops"]);
+  assert.match(disc4BlackMagePath?.conditions ?? "", /Disc II–III table.*omits Coral Ring.*Disc IV table/);
 
   assert.equal(recipe?.resultItemId, "game-item.coral-ring");
   assert.equal(recipe?.cost.amount, 1200);

@@ -12269,8 +12269,10 @@ if (
 }
 const cour89BlackMageVillageShops = sources.find((source) => source.id === "cour89-black-mage-village-shops");
 if (
-  !cour89BlackMageVillageShops?.notes.includes("Disc II–III Black Cat synthesis table lists Wrist + Steepled Hat for Cotton Robe at 1,000 Gil") ||
-  !cour89BlackMageVillageShops.notes.includes("separate Disc IV recipe table lists numerous old and new formulas but omits Cotton Robe") ||
+  !cour89BlackMageVillageShops?.notes.includes("Disc II–III Black Cat synthesis table lists Cachusha") ||
+  !cour89BlackMageVillageShops.notes.includes("Coral Ring") ||
+  !cour89BlackMageVillageShops.notes.includes("Cotton Robe") ||
+  !cour89BlackMageVillageShops.notes.includes("separate Disc IV recipe table lists numerous old and new formulas but omits all three") ||
   !cour89BlackMageVillageShops.notes.includes("does not verify live stock by release/build") ||
   cottonRobeDisc4Path?.availability !== "limited-window" ||
   !cottonRobeDisc4Path.sourceIds.includes("cour89-black-mage-village-shops") ||

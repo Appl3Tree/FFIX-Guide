@@ -3952,7 +3952,7 @@ export const sources = [
     publisher: "Cour89",
     url: "https://cour89.com/ff9/shops/black_mage_village.php",
     accessed: "2026-11-05",
-    notes: "Cour89's compatibility header names PS4, Switch, Xbox One, Steam, iOS, and Android. Its Disc II–III Black Cat synthesis table lists Wrist + Steepled Hat for Cotton Robe at 1,000 Gil. Its separate Disc IV recipe table lists numerous old and new formulas but omits Cotton Robe. This is published-table counterevidence only; the page does not verify live stock by release/build, and the omission does not prove that the recipe is absent from the Black Cat menu.",
+    notes: "Cour89's compatibility header names PS4, Switch, Xbox One, Steam, iOS, and Android. Its Disc II–III Black Cat synthesis table lists Cachusha (Magus Hat + Rubber Helm, 1,000 Gil), Coral Ring (Lightning Staff + Rod, 1,200 Gil), and Cotton Robe (Wrist + Steepled Hat, 1,000 Gil). Its separate Disc IV recipe table lists numerous old and new formulas but omits all three. These are published-table formula evidence and Disc IV counterevidence only; the page does not verify live stock by release/build, and an omission does not prove a recipe is absent from the active menu.",
   },
   {
     id: "cavesofnarshe-cleyra-walkthrough",

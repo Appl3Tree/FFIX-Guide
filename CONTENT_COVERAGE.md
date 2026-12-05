@@ -1,3 +1,5 @@
+**Latest B02/B05 Disc IV Black Cat Cachusha/Coral Ring cross-check (2026-12-05):** Both candidate paths now carry FFMASTER's positive Disc IV table and Cour89's matching Disc II–III formula plus Disc IV omission. Status remains conditional/window-unverified in substance; single-source item paths dropped to 14.
+
 **Latest B04 Type C, Epitaph, Yan, and Ring Leader cross-check (2026-12-05):** Eliminated the last 20 FFWiki-only new-enemy single-source loot slots/item paths (0 enemy-loot item paths remain single-source catalog-wide; only the 38 baseline documented conflict/omission enemy loot slots and 8 FFWiki-only new-enemy stats—stage Bomb + 3 Ragtime HPs—remain single-source). Total registered sources: 860.
 
 **Latest B04 Oeilvert character mirrors cross-check (2026-12-05):** All eight Oeilvert mirror forms now have multi-source core stats and ordered loot tables (40 stats and 45 item-bearing slots/paths upgraded; only 8 FFWiki-only new-enemy single-source stats and 20 FFWiki-only new-enemy loot slots remain). Total registered sources: 856.

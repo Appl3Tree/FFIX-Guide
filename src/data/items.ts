@@ -4486,9 +4486,9 @@ const ffmasterDisc4BlackCatAdditionalPaths: ItemAcquisitionPath[] = [
     shopId: "black-mage-village.synthesis-shop.disc-4",
     shopName: "Black Cat Synthesis Shop (Disc IV)",
     cost: { currency: "gil", amount: 1000 },
-    conditions: "Requires one Magus Hat, one Rubber Helm, and 1,000 Gil. FFMASTER's Japanese Disc IV Black Mage Village table lists Magus Hat + Rubber Helm for Cachusha at this price. The catalog lists no later Magus Hat source and keeps the Disc IV Dali Rubber Helm listing window-unverified, so retain the ingredients and check displayed stock before relying on this route.",
+    conditions: "Requires one Magus Hat, one Rubber Helm, and 1,000 Gil. FFMASTER's Japanese Disc IV Black Mage Village table lists this formula and price. Cour89 lists the same formula and price in its Disc II–III table but omits Cachusha from its separate Disc IV table; preserve the table conflict and check displayed stock. The catalog lists no later Magus Hat source and keeps the Disc IV Dali Rubber Helm listing window-unverified.",
     walkthroughObjectiveIds: ["disc-4.return-to-gaia.updated-shops"],
-    sourceIds: ["ffmaster-synthesis"],
+    sourceIds: ["ffmaster-synthesis", "cour89-black-mage-village-shops"],
   },
   {
     id: "item-path.disc-4.return-to-gaia.coral-ring-black-mage-village-synthesis",
@@ -4501,9 +4501,9 @@ const ffmasterDisc4BlackCatAdditionalPaths: ItemAcquisitionPath[] = [
     shopId: "black-mage-village.synthesis-shop.disc-4",
     shopName: "Black Cat Synthesis Shop (Disc IV)",
     cost: { currency: "gil", amount: 1200 },
-    conditions: "Requires one Lightning Staff, one Rod, and 1,200 Gil. FFMASTER's Japanese Disc IV Black Mage Village table lists Lightning Staff + Rod for Coral Ring at this price. Alexandria's Disc IV weapon shop can replace the Lightning Staff, but the catalog lists no Disc IV Rod source; retain a Rod and verify the displayed recipe and price.",
+    conditions: "Requires one Lightning Staff, one Rod, and 1,200 Gil. FFMASTER's Japanese Disc IV Black Mage Village table lists this formula and price. Cour89 lists the same formula and price in its Disc II–III table but omits Coral Ring from its separate Disc IV table; preserve the table conflict and check displayed stock. Alexandria's Disc IV weapon shop can replace the Lightning Staff, but the catalog lists no Disc IV Rod source.",
     walkthroughObjectiveIds: ["disc-4.return-to-gaia.updated-shops"],
-    sourceIds: ["ffmaster-synthesis"],
+    sourceIds: ["ffmaster-synthesis", "cour89-black-mage-village-shops"],
   },
 ];
 
