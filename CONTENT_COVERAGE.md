@@ -1,3 +1,5 @@
+**Latest B04 Cour89 exact AP index cross-check (2026-12-05):** Four exact boss AP claims are now independently cross-checked; baseline single-source stat claims dropped from 66 to 62. Formation-range/scalar boundaries remain explicit. Total registered sources: 867; audit: 0 errors, 191 warnings.
+
 **Latest B09 automated profile workflow accessibility coverage (2026-12-05):** Added deterministic browser coverage for the complete reachable profile create/rename/delete error/cancel/protection flow; responsive/axe audit remains green. Manual assistive-technology and physical-device acceptance remain open.
 
 **Latest B02/B05 Disc III Lindblum studio Ore recovery conflict (2026-12-05):** The candidate now preserves GameFAQs' positive route and Cour89's visit-specific counterevidence; eight single-source item paths remain. Total sources: 866.

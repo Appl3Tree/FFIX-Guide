@@ -1,3 +1,9 @@
+## Cour89 exact boss AP index cross-check (2026-12-05)
+
+- Cour89's numbered monster index exactly matches GameFAQs for Masked Man 0 AP (#001), Prison Cage's second/Vivi form 3 AP (#014), Plant Brain 5 AP (#018), and Deathguise 0 AP (#195).
+- Compared all 60 baseline single-source AP claims. Cour89 rows that print formation ranges such as `1–2` or `2–4` were not used to corroborate narrower modeled scalar values.
+- The index is stat evidence only. Loot-path provenance continues to use exact encounter and loot-slot sources rather than every source attached to an enemy record.
+
 ## Disc III Lindblum studio Ore recovery conflict (2026-12-05)
 
 - GameFAQs says to collect the earlier studio Ore during the Disc III return if it was missed.

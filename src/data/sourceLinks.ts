@@ -5165,6 +5165,12 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://finalfantasy.fandom.com/wiki/False"
   },
   {
+    "id": "cour89-monster-index",
+    "title": "Final Fantasy IX monsters — numbered index",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/"
+  },
+  {
     "id": "cour89-ragtime-mouse",
     "title": "Ragtime Mouse — monster data",
     "publisher": "Cour89 Final Fantasy IX Complete Guide",

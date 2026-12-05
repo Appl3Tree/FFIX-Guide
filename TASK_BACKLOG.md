@@ -1,3 +1,5 @@
+**Latest B04 Cour89 exact AP index cross-check (2026-12-05):** Upgraded four exact boss AP claims—Masked Man 0, Prison Cage (Vivi) 3, Plant Brain 5, Deathguise 0—to cross-checked. Compared all 60 baseline single-source AP claims; retained scalar claims where Cour89 prints only a formation range. Data audit remains 0 errors / 191 warnings.
+
 **Latest B09 automated profile workflow accessibility coverage (2026-12-05):** `test:a11y` now exercises duplicate create/rename errors, cancellation announcement, confirmed deletion selection, and final-profile protection in isolated storage. Seven routes still pass at five widths with zero audited axe violations/overflow. Manual screen-reader, true zoom/reflow, physical-device, and warning-semantics review remain.
 
 **Latest B02/B05 Disc III Lindblum studio Ore recovery conflict (2026-12-05):** Linked Cour89's timing-specific Disc III–IV omission against GameFAQs' positive missed-Ore recovery claim. Candidate remains conditional and direct release/build verification stays open. Remaining single-source item paths: 8 (5 guest equipment; 3 Disc IV Burmecia recovery).

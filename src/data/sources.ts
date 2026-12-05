@@ -6762,6 +6762,14 @@ export const sources = [
     notes: "Exact blue-cross answer-target profile: Level 11, 594 HP, 376 MP, 23,852 EXP, 0 Gil, Wind weakness, Earth immunity, and no ordinary loot. Attacking it selects False even if the attack misses; group-casting invalidates the response. The EXP field is retained as a source-table stat, not promised per answer encounter.",
   },
   {
+    id: "cour89-monster-index",
+    title: "Final Fantasy IX monsters — numbered index",
+    publisher: "Cour89 Final Fantasy IX Complete Guide",
+    url: "https://cour89.com/ff9/monsters/",
+    accessed: "2026-12-05",
+    notes: "Directly read numbered monster index with Level/HP/EXP/AP/Gil columns. Used for exact scalar AP corroboration only where the row is form-specific and matches the modeled claim: Masked Man 0 AP (#001), Prison Cage second form 3 AP (#014), Plant Brain 5 AP (#018), and Deathguise 0 AP (#195). Rows that print formation ranges (such as 1–2 or 2–4) do not corroborate narrower modeled scalar AP values.",
+  },
+  {
     id: "cour89-ragtime-mouse",
     title: "Ragtime Mouse — monster data",
     publisher: "Cour89 Final Fantasy IX Complete Guide",

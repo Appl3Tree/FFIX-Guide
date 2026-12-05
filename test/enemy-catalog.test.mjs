@@ -1876,14 +1876,16 @@ test("remaining single-source boss stats stay single-source only where published
   assert.equal(ap?.verification, "cross-checked");
   assert.ok(["gamefaqs-dali-71891", "ffwiki-black-waltz-2"].every((sourceId) => ap?.sourceIds.includes(sourceId)));
 
-  const expectedMissingFields = [
-    ["enemy.masked-man-opening", "AP", 0],
-    ["enemy.prison-cage-vivi", "AP", 3],
-    ["enemy.plant-brain", "AP", 5],
-    ["enemy.deathguise", "AP", 0],
+  const exactCour89ApClaims = [
+    ["enemy.masked-man-opening", 0],
+    ["enemy.prison-cage-vivi", 3],
+    ["enemy.plant-brain", 5],
+    ["enemy.deathguise", 0],
   ];
-  for (const [enemyId, field, value] of expectedMissingFields) {
-    assert.equal(enemyRecords.find((entry) => entry.id === enemyId)?.stats.find((entry) => entry.field === field && entry.value === value)?.verification, "single-source");
+  for (const [enemyId, value] of exactCour89ApClaims) {
+    const claim = enemyRecords.find((entry) => entry.id === enemyId)?.stats.find((entry) => entry.field === "AP" && entry.value === value);
+    assert.equal(claim?.verification, "cross-checked");
+    assert.ok(claim?.sourceIds.includes("cour89-monster-index"));
   }
 
   for (const [arenaId, fieldId] of [
@@ -1911,7 +1913,7 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
   const newWikiOnlyClaims = claims.filter(({ enemy }) => newlyAddedWikiOnlyEnemyIds.has(enemy.id));
   const grouped = Object.fromEntries(Object.entries(Object.groupBy(baselineClaims, ({ enemy }) => `${enemy.kind}:${enemy.chapterId.split(".")[0]}`))
     .map(([key, entries]) => [key, entries.length]));
-  assert.equal(baselineClaims.length, 66);
+  assert.equal(baselineClaims.length, 62);
   assert.equal(newWikiOnlyClaims.length, 8);
   assert.ok(newWikiOnlyClaims.every(({ stat }) => stat.sourceIds.length === 1 && stat.sourceIds[0].startsWith("ffwiki-")));
   const ringLeader = enemyRecords.find((entry) => entry.id === "enemy.ring-leader");
@@ -1971,10 +1973,8 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
   assert.deepEqual(armodullahan?.stats.filter((entry) => entry.field === "EXP").map((entry) => [entry.value, entry.verification]), [[809, "disputed"], [0, "disputed"]]);
   assert.ok(armodullahan?.steals.filter((slot) => slot.itemId).every((slot) => slot.sourceIds.includes("cour89-armodullahan")));
   assert.deepEqual(grouped, {
-    "boss:disc-1": 3,
     "ordinary:disc-1": 27,
     "ordinary:disc-2": 11,
-    "boss:disc-4": 1,
     "friendly:disc-1": 1,
     "friendly:disc-2": 4,
     "friendly:disc-3": 1,

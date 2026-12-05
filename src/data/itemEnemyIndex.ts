@@ -1170,7 +1170,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-prima-vista",
       "rpgclassics-primavista",
       "gamefaqs-walkthrough-15690",
-      "ffwiki-masked-man"
+      "ffwiki-masked-man",
+      "cour89-monster-index"
     ],
     "encounterIds": [
       "encounter.alexandria.masked-man-opening"
@@ -1491,7 +1492,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-evil-forest-71891",
       "jegged-evil-forest",
       "opatil-steal-list",
-      "ffwiki-prison-cage"
+      "ffwiki-prison-cage",
+      "cour89-monster-index"
     ],
     "encounterIds": [
       "encounter.evil-forest.prison-cage-vivi"
@@ -1581,7 +1583,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamerguides-evil-forest",
       "vgkami-evil-forest",
       "gamefaqs-no-equipment-29826",
-      "gamefaqs-perfect-game-41181"
+      "gamefaqs-perfect-game-41181",
+      "cour89-monster-index"
     ],
     "encounterIds": [
       "encounter.evil-forest.plant-brain"
@@ -15843,7 +15846,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-crystal-world",
       "ffwiki-deathguise",
       "opatil-steal-list",
-      "opatil-drop-list"
+      "opatil-drop-list",
+      "cour89-monster-index"
     ],
     "encounterIds": [
       "encounter.memoria.deathguise"

@@ -1,3 +1,5 @@
+**Latest B04 Cour89 exact AP index cross-check (2026-12-05):** Cross-checked Masked Man 0 AP, Prison Cage (Vivi) 3 AP, Plant Brain 5 AP, and Deathguise 0 AP against Cour89's numbered index. Formation-range rows do not corroborate narrower scalar AP claims. Stat-only sources remain excluded from unrelated loot provenance. Audit remains 0 errors / 191 coverage warnings.
+
 **Latest B09 automated profile workflow accessibility coverage (2026-12-05):** Added isolated-browser coverage for duplicate profile create/rename validation, deletion cancellation announcement, confirmed deletion/remaining-profile selection, and final-profile protection. Responsive/axe audit passes 7 routes × 5 widths plus this workflow; manual screen-reader, true zoom, physical-device, and AT warning review remain open.
 
 **Latest B02/B05 Disc III Lindblum studio Ore recovery conflict (2026-12-05):** GameFAQs positively reports recovery of a missed studio Ore during the Disc III return; Cour89's visit-indexed tables list studio Ore on Disc I/II but Lapis Lazuli and no Ore on Disc III–IV. Preserve the conditional conflict; live pickup/release behavior remains unverified. Single-source paths: 8.

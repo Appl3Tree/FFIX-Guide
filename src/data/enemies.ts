@@ -5809,7 +5809,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
       { field: "level", value: 74, sourceIds: [...deathguiseEnemySources], verification: "cross-checked" },
       { field: "HP", value: 55535, sourceIds: [...deathguiseEnemySources], verification: "cross-checked" },
       ...crossCheckedStats([["MP", 9999], ["EXP", 0], ["Gil", 8916]], ["gamefaqs-memoria-71891", "ffwiki-deathguise"]),
-      { field: "AP", value: 0, sourceIds: ["gamefaqs-memoria-71891"], verification: "single-source" },
+      { field: "AP", value: 0, sourceIds: ["gamefaqs-memoria-71891", "cour89-monster-index"], verification: "cross-checked" },
     ],
     steals: [
       sourcedLoot("common", "game-item.elixir", ["gamefaqs-memoria-71891", "opatil-steal-list"]),
@@ -5845,7 +5845,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
       "GameFAQs, Jegged, and Final Fantasy Wiki agree on 55,535 HP and Level 74; Final Fantasy Wiki also corroborates MP, EXP, and Gil but displays no AP value. The attack pattern changes between open and closed forms.",
       "Steal and drop slot labels follow GameFAQs's four-slot table. Jegged labels Duel Claws Very Rare and uses different rarity terms for the Phoenix Down, Ether, and Elixir drops; the steal opportunity closes after this one-time battle.",
     ],
-  }, "missable.disc-4.memoria.deathguise-steals", "cutoff.memoria.deathguise-steals", [...deathguiseEnemySources, "opatil-steal-list", "opatil-drop-list"]),
+  }, "missable.disc-4.memoria.deathguise-steals", "cutoff.memoria.deathguise-steals", [...deathguiseEnemySources, "opatil-steal-list", "opatil-drop-list", "cour89-monster-index"]),
 ];
 
 const finalBattleEnemyRecords: EnemyRecord[] = [
@@ -5993,7 +5993,7 @@ const alexandriaEnemyRecords: EnemyRecord[] = [
       { field: "HP", value: 188, sourceIds: ["gamefaqs-alexandria-71891", "jegged-prima-vista", "ffwiki-masked-man"], verification: "disputed" },
       { field: "HP", value: 160, sourceIds: ["gamefaqs-walkthrough-15690"], verification: "disputed" },
       ...crossCheckedStats([["MP", 223], ["EXP", 0]], ["gamefaqs-alexandria-71891", "ffwiki-masked-man"]),
-      { field: "AP", value: 0, sourceIds: ["gamefaqs-alexandria-71891"], verification: "single-source" },
+      { field: "AP", value: 0, sourceIds: ["gamefaqs-alexandria-71891", "cour89-monster-index"], verification: "cross-checked" },
       { field: "Gil", value: 0, sourceIds: ["gamefaqs-alexandria-71891"], verification: "disputed" },
       { field: "Gil", value: 805, sourceIds: ["ffwiki-masked-man"], verification: "disputed" },
     ],
@@ -6028,7 +6028,7 @@ const alexandriaEnemyRecords: EnemyRecord[] = [
       "GameFAQs 71891, Jegged, and Final Fantasy Wiki list 188 HP, while GheddonLN's older FAQ lists 160 HP; both claims remain disputed. Final Fantasy Wiki corroborates Level 1, 223 MP, and 0 EXP but reports 805 Gil against GameFAQs' 0; AP remains unsupported by the wiki table.",
       "RPGClassics identifies the Masked Man as Baku after this encounter. Its later Crash Site fight has its own profile and different steal table.",
     ],
-  }, alexandriaChapterId, [...maskedManSources, "ffwiki-masked-man"], ["missable.disc-1.alexandria.masked-man-steals"], ["cutoff.alexandria.masked-man-steals"]),
+  }, alexandriaChapterId, [...maskedManSources, "ffwiki-masked-man", "cour89-monster-index"], ["missable.disc-1.alexandria.masked-man-steals"], ["cutoff.alexandria.masked-man-steals"]),
 ];
 const kingLeoEnemyRecords: EnemyRecord[] = [
   chapterBoss({
@@ -6180,7 +6180,7 @@ const evilForestEnemyRecords: EnemyRecord[] = [
       ...crossCheckedStats([["level", 2], ["MP", 1186], ["EXP", 0], ["Gil", 436]], ["gamefaqs-evil-forest-71891", "ffwiki-prison-cage"]),
       { field: "HP", value: 533, sourceIds: ["gamefaqs-evil-forest-71891", "ffwiki-prison-cage"], verification: "disputed" },
       { field: "HP", value: 513, sourceIds: ["jegged-evil-forest"], verification: "disputed" },
-      { field: "AP", value: 3, sourceIds: ["gamefaqs-evil-forest-71891"], verification: "single-source" },
+      { field: "AP", value: 3, sourceIds: ["gamefaqs-evil-forest-71891", "cour89-monster-index"], verification: "cross-checked" },
     ],
     steals: [
       sourcedLoot("common", "game-item.broadsword", prisonCageViviStealSources),
@@ -6203,10 +6203,10 @@ const evilForestEnemyRecords: EnemyRecord[] = [
     preparationGuidance: prisonCageSequencePreparationGuidance,
     routeObjectiveIds: ["disc-1.evil-forest.prison-cage-steals"],
     notes: [
-      "GameFAQs and Final Fantasy Wiki list 533 HP for the second form, while Jegged repeats 513; both values remain disputed. Final Fantasy Wiki corroborates Level 2, 1,186 MP, 0 EXP, and 436 Gil but displays no AP value.",
+      "GameFAQs and Final Fantasy Wiki list 533 HP for the second form, while Jegged repeats 513; both values remain disputed. Final Fantasy Wiki corroborates Level 2, 1,186 MP, 0 EXP, and 436 Gil but displays no AP value; Cour89's numbered index independently matches GameFAQs' exact 3 AP.",
       "GameFAQs and enemy tables list Broadsword as Common and Leather Wrist as Uncommon. Jegged reports 70%/23% per connected attempt, while Opa-Til lists 100%/25%; these rates remain source-specific.",
     ],
-  }, evilForestChapterId, [...prisonCageViviStealSources, "ffwiki-prison-cage"], ["missable.disc-1.evil-forest.prison-cage-steals"], ["cutoff.evil-forest.escape"]),
+  }, evilForestChapterId, [...prisonCageViviStealSources, "ffwiki-prison-cage", "cour89-monster-index"], ["missable.disc-1.evil-forest.prison-cage-steals"], ["cutoff.evil-forest.escape"]),
 
   chapterBoss({
     id: "enemy.plant-brain",
@@ -6214,7 +6214,7 @@ const evilForestEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.evil-forest.plant-brain"],
     stats: [
       ...crossCheckedStats([["level", 7], ["HP", 916], ["MP", 1431], ["EXP", 0], ["Gil", 468]], ["gamefaqs-evil-forest-71891", "ffwiki-plant-brain"]),
-      { field: "AP", value: 5, sourceIds: ["gamefaqs-evil-forest-71891"], verification: "single-source" },
+      { field: "AP", value: 5, sourceIds: ["gamefaqs-evil-forest-71891", "cour89-monster-index"], verification: "cross-checked" },
     ],
     steals: [
       sourcedLoot("common", "game-item.eye-drops", plantBrainEyeDropsStealSources),
@@ -6241,7 +6241,7 @@ const evilForestEnemyRecords: EnemyRecord[] = [
     preparationGuidance: plantBrainPreparationGuidance,
     routeObjectiveIds: ["disc-1.evil-forest.plant-brain-steals", "disc-1.evil-forest.plant-brain-drops"],
     notes: ["GameFAQs and Jegged agree on 916 HP. The Hellplant/Plant Brain type is not assigned because the inspected boss table does not list a type.", "GameFAQs lists one guaranteed Phoenix Down and Common/Uncommon/Rare Potion slots. Jegged lists a guaranteed Phoenix Down and conditional Potion rates of 37.5%, 12.5%, and 0.4% under different rarity labels; the extra drops remain chance-based and exact slot mapping is unresolved.", "GameFAQs and Gamer Guides label Plant Brain's Iron Helm steal Uncommon; Jegged labels it Rare and reports 6% per connected attempt. The Eye Drops Common label is consistent across the inspected tables. Keep the Iron Helm rarity and odds source-scoped; no normalized rate is asserted."],
-  }, evilForestChapterId, [...evilForestBossSources, "ffwiki-plant-brain", "gamefaqs-evil-forest-79143", "gamerguides-evil-forest", "vgkami-evil-forest", "gamefaqs-no-equipment-29826", "gamefaqs-perfect-game-41181"], ["missable.disc-1.evil-forest.plant-brain-steals"], ["cutoff.evil-forest.escape"]),
+  }, evilForestChapterId, [...evilForestBossSources, "ffwiki-plant-brain", "gamefaqs-evil-forest-79143", "gamerguides-evil-forest", "vgkami-evil-forest", "gamefaqs-no-equipment-29826", "gamefaqs-perfect-game-41181", "cour89-monster-index"], ["missable.disc-1.evil-forest.plant-brain-steals"], ["cutoff.evil-forest.escape"]),
   chapterBoss({
     id: "enemy.baku-crash-site",
     name: "Baku (Prima Vista Crash Site)",

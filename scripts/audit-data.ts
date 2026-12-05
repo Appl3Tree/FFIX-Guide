@@ -6478,10 +6478,7 @@ for (const expected of prisonCageStealExpectations) {
   const slot = broadswordEnemy?.steals.find((entry) => entry.itemId === expected.itemId && entry.slot === expected.slot);
   const path = itemAcquisitionPaths.find((entry) => entry.id === expected.pathId);
   const item = gameItems.find((entry) => entry.id === expected.itemId);
-  const expectedSources = new Set([
-    ...(broadswordEnemy?.sourceIds ?? []),
-    ...(slot?.sourceIds ?? []),
-  ]);
+  const expectedSources = new Set(slot?.sourceIds ?? []);
   if (!slot || !path || path.itemId !== expected.itemId || path.method !== "steal" ||
     path.availability !== "one-time-encounter" || path.quantity !== 1 ||
     path.enemyId !== "enemy.prison-cage-vivi" || path.enemyLootSlot !== expected.slot ||
@@ -7071,7 +7068,7 @@ if (!plantBrainDropsObjective || !plantBrainDropsEncounter?.objectiveIds.include
     const path = itemAcquisitionPaths.find((entry) => entry.id === pathId);
     const item = gameItems.find((entry) => entry.id === plantBrainDropItemIds[index]);
     const lootSlot = plantBrainDropsRecord?.drops[index];
-    const requiredProvenance = new Set([...(plantBrainDropsRecord?.sourceIds ?? []), ...(plantBrainDropsEncounter?.sourceIds ?? []), ...(lootSlot?.sourceIds ?? [])]);
+    const requiredProvenance = new Set([...(plantBrainDropsEncounter?.sourceIds ?? []), ...(lootSlot?.sourceIds ?? [])]);
     return !path || !plantBrainDropsRecord?.drops[index] ||
       plantBrainDropsRecord.drops[index].itemId !== plantBrainDropItemIds[index] || path.itemId !== plantBrainDropItemIds[index] ||
       path.chapterId !== "disc-1.evil-forest" || path.method !== "drop" || path.quantity !== 1 ||
@@ -13613,7 +13610,7 @@ for (const expected of deathguiseBossLootPaths) {
   const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
   const lootTable = expected.method === "steal" ? deathguiseEnemy?.steals : deathguiseEnemy?.drops;
   const slot = lootTable?.find((entry) => entry.itemId === expected.itemId && entry.slot === expected.slot);
-  const requiredSources = new Set([...(deathguiseEnemy?.sourceIds ?? []).filter((id) => id !== "opatil-steal-list" && id !== "opatil-drop-list"), ...(deathguiseEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+  const requiredSources = new Set([...(deathguiseEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
   if (
     !path ||
     !slot ||
