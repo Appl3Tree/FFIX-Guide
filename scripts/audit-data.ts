@@ -7601,7 +7601,7 @@ for (const [enemyId, method, slotName, itemId, pathSuffix] of evilForestRegularL
   const lootSlot = slots?.find((entry) => entry.slot === slotName && entry.itemId === itemId);
   const item = gameItems.find((entry) => entry.id === itemId);
   const path = itemAcquisitionPaths.find((entry) => entry.id === `item-path.disc-1.evil-forest.${pathSuffix}`);
-  const requiredSources = new Set([...(enemy?.sourceIds ?? []), ...(evilForestEncounter?.sourceIds ?? []), ...(lootSlot?.sourceIds ?? [])]);
+  const requiredSources = new Set([...(evilForestEncounter?.sourceIds ?? []), ...(lootSlot?.sourceIds ?? [])]);
   if (!lootSlot ||
     !path || path.itemId !== itemId || path.chapterId !== "disc-1.evil-forest" || path.method !== method ||
     path.quantity !== 1 || path.availability !== "limited-window" || path.walkthroughObjectiveIds?.length ||
@@ -7661,7 +7661,7 @@ for (const [method, slotName, itemId, pathSuffix] of evilForestGoblinLootExpecta
   const lootSlot = slots?.find((entry) => entry.slot === slotName && entry.itemId === itemId);
   const item = gameItems.find((entry) => entry.id === itemId);
   const path = itemAcquisitionPaths.find((entry) => entry.id === `item-path.disc-1.evil-forest.goblin-${pathSuffix}`);
-  const requiredSources = new Set([...(goblin?.sourceIds ?? []), ...(evilForestEncounter?.sourceIds ?? []), ...(lootSlot?.sourceIds ?? [])]);
+  const requiredSources = new Set([...(evilForestEncounter?.sourceIds ?? []), ...(lootSlot?.sourceIds ?? [])]);
   if (!lootSlot ||
     !path || path.itemId !== itemId || path.chapterId !== "disc-1.evil-forest" || path.method !== method ||
     path.quantity !== 1 || path.availability !== "limited-window" || path.walkthroughObjectiveIds?.length ||
@@ -13659,7 +13659,7 @@ for (const expected of krakenBossLootPaths) {
   const lootTable = expected.method === "steal" ? enemy?.steals : enemy?.drops;
   const slot = lootTable?.find((entry) => entry.slot === expected.slot &&
     (entry.itemId === expected.itemId || entry.itemId === expected.alternateSlotItemId));
-  const requiredSources = new Set([...(enemy?.sourceIds ?? []).filter((id) => id !== "opatil-steal-list" && id !== "opatil-drop-list"), ...(krakenEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+  const requiredSources = new Set([...(krakenEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
   if (
     !path ||
     !slot ||
@@ -14678,7 +14678,7 @@ for (const expected of desertPalaceLootExpectations) {
     path.enemyLootSlot !== expected.slot || JSON.stringify(path.encounterIds) !== JSON.stringify([encounter.id]) ||
     !encounter.formation.some((member) => member.enemyId === expected.enemyId) ||
     !path.sourceIds.includes("gamefaqs-enemy-list-71891") || !path.sourceIds.includes(expected.sourceId) ||
-    [...new Set([...enemy.sourceIds, ...encounter.sourceIds, ...slot.sourceIds])].some((sourceId) => !path.sourceIds.includes(sourceId)) ||
+    [...new Set([...encounter.sourceIds, ...slot.sourceIds])].some((sourceId) => !path.sourceIds.includes(sourceId)) ||
     (expected.method === "steal" && !path.conditions.includes("attempt can fail")) ||
     (expected.method === "drop" && (!path.conditions.includes("normal KO victory") || !path.conditions.includes("conditional"))) ||
     !path.notes?.includes("without assigning a tier") || !sources.some((source) => source.id === expected.sourceId)) {

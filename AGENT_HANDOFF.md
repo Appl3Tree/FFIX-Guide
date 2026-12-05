@@ -2,9 +2,9 @@
 
 - **As of:** 2026-12-05
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Cour89 exact boss AP cross-check (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 867 sources)
+- **Latest content/QA milestone:** Expanded Cour89 exact AP index cross-check (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 867 sources)
 
-**Latest B04 Cour89 exact AP index cross-check (2026-12-05):** Cour89's numbered monster index independently matches GameFAQs' exact AP claims for Masked Man (0), Prison Cage's Vivi form (3), Plant Brain (5), and Deathguise (0). Those four claims are now cross-checked; scalar claims whose Cour89 rows show formation ranges remain single-source. Audit guards now keep stat-only record sources out of unrelated loot-path provenance. Data audit: 0 errors, 191 coverage warnings.
+**Latest B04 expanded Cour89 exact AP index cross-check (2026-12-05):** Cour89's numbered index now cross-checks 19 exact scalar AP claims: the prior four bosses plus 15 ordinary/component records (Goblin, Fang, Dendrobium, Flan, Sand Golem Core, Bandersnatch, Whale Zombie, Grand Dragon, Land Worm, Disc III Antlion, Grimlock, Tonberry, Hecteyes, and both Kraken tentacles). It also corroborates GameFAQs' disputed 7,887 Tonberry HP and both tentacles' 10,001 HP/0 Gil alternatives. Remaining single-source stats: 55 total / 47 baseline, including 41 AP. Formation-range rows remain excluded. Audit guards keep stat-only record sources out of loot-path provenance. Data audit: 0 errors, 191 warnings.
 
 ## Goal and constraints
 

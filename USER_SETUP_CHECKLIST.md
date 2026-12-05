@@ -1,4 +1,4 @@
-**Latest B04 Cour89 exact AP index cross-check (2026-12-05):** No owner setup changed. Added published index evidence for four exact boss AP values; no gameplay, FFIX, or CrossOver access occurred.
+**Latest B04 expanded Cour89 exact AP index cross-check (2026-12-05):** No owner setup changed. Added published index evidence for fifteen additional exact ordinary/component AP values and scoped HP/Gil alternatives; no gameplay, FFIX, or CrossOver access occurred.
 
 **Latest B09 automated profile workflow accessibility coverage (2026-12-05):** No owner setup changed. The profile workflow was exercised only in a fresh isolated browser context; no saved user profiles were altered. Manual screen-reader/true-zoom and physical-device checks remain owner-side acceptance work.
 

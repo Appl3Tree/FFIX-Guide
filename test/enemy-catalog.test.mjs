@@ -514,7 +514,7 @@ test("Kiera Desert separates the Disc III sand pool from the wrong-sinkhole Antl
   assert.deepEqual(antlion.stats.map(({ field, value }) => [field, value]), [
     ["level", 35], ["HP", 4522], ["MP", 1216], ["EXP", 332], ["Gil", 54], ["AP", 1],
   ]);
-  assert.equal(antlion.stats.find((entry) => entry.field === "AP")?.verification, "single-source");
+  assert.equal(antlion.stats.find((entry) => entry.field === "AP")?.verification, "cross-checked");
   assert.deepEqual(antlion.steals.map(({ slot, itemId }) => [slot, itemId]), [
     ["common", "game-item.annoyntment"], ["uncommon", "game-item.hi-potion"], ["semi-rare", null], ["rare", "game-item.ether"],
   ]);
@@ -1383,11 +1383,11 @@ test("Final Fantasy Wiki cross-checks remaining boss stats and preserves HP alte
 });
 test("Final Fantasy Wiki cross-checks early ordinary-enemy stats without inferring omitted AP", () => {
   const checks = [
-    ["enemy.dendrobium", "ffwiki-dendrobium", [["level", 2], ["HP", 174], ["MP", 186], ["EXP", 39], ["Gil", 99]], 2],
-    ["enemy.fang-a", "ffwiki-fang-enemy", [["level", 1], ["HP", 68], ["MP", 170], ["EXP", 23], ["Gil", 90]], 1],
+    ["enemy.dendrobium", "ffwiki-dendrobium", [["level", 2], ["HP", 174], ["MP", 186], ["EXP", 39], ["Gil", 99]], null],
+    ["enemy.fang-a", "ffwiki-fang-enemy", [["level", 1], ["HP", 68], ["MP", 170], ["EXP", 23], ["Gil", 90]], null],
     ["enemy.plant-spider", "ffwiki-plant-spider", [["level", 1], ["HP", 33], ["MP", 173], ["EXP", 22], ["Gil", 91]], 1],
     ["enemy.cave-imp", "ffwiki-cave-imp", [["level", 2], ["HP", 74], ["MP", 186], ["EXP", 35], ["Gil", 118]], 1],
-    ["enemy.flan-ice-cavern", "ffwiki-flan-ix", [["level", 2], ["HP", 75], ["MP", 183], ["EXP", 41], ["Gil", 110]], 2],
+    ["enemy.flan-ice-cavern", "ffwiki-flan-ix", [["level", 2], ["HP", 75], ["MP", 183], ["EXP", 41], ["Gil", 110]], null],
     ["enemy.wyerd", "ffwiki-wyerd", [["level", 2], ["HP", 129], ["MP", 183], ["EXP", 45], ["AP", 1], ["Gil", 116]], null],
   ];
   for (const [enemyId, sourceId, stats, omittedAp] of checks) {
@@ -1407,7 +1407,7 @@ test("Final Fantasy Wiki cross-checks early ordinary-enemy stats without inferri
 });
 test("Final Fantasy Wiki cross-checks Nolrich, Dali, and Friendly Mu/Ghost stats while preserving Carve Spider HP dispute and AP boundaries", () => {
   const checks = [
-    ["enemy.goblin", "ffwiki-goblin", [["level", 5], ["HP", 33], ["MP", 172], ["EXP", 23], ["Gil", 88]], 1],
+    ["enemy.goblin", "ffwiki-goblin", [["level", 5], ["HP", 33], ["MP", 172], ["EXP", 23], ["Gil", 88]], null],
     ["enemy.carve-spider", "ffwiki-carve-spider", [["level", 3], ["MP", 199], ["EXP", 48], ["Gil", 124]], 1],
     ["enemy.mu", "ffwiki-mu", [["level", 2], ["HP", 77], ["MP", 183], ["EXP", 34], ["Gil", 104]], 1],
     ["enemy.python", "ffwiki-python", [["level", 2], ["HP", 75], ["MP", 184], ["EXP", 40], ["Gil", 106]], 1],
@@ -1544,7 +1544,7 @@ test("Final Fantasy Wiki cross-checks Early Disc II ordinary-enemy stats while p
     ["enemy.crawler", "ffwiki-crawler-ix", [["level", 10], ["HP", 625], ["MP", 358], ["EXP", 480], ["Gil", 323]], 2],
     ["enemy.carrion-worm", "ffwiki-carrion-worm", [["level", 9], ["HP", 259], ["MP", 345], ["EXP", 329], ["AP", 2], ["Gil", 319]], null],
     ["enemy.dragonfly", "ffwiki-dragonfly", [["level", 8], ["HP", 348], ["MP", 295], ["EXP", 249], ["Gil", 307]], 1],
-    ["enemy.sand-golem-core", "ffwiki-core-ix", [["level", 11], ["HP", 1091], ["MP", 377], ["EXP", 0], ["Gil", 0]], 0],
+    ["enemy.sand-golem-core", "ffwiki-core-ix", [["level", 11], ["HP", 1091], ["MP", 377], ["EXP", 0], ["Gil", 0]], null],
     ["enemy.zuu", "ffwiki-zuu", [["level", 8], ["HP", 1149], ["MP", 293], ["EXP", 320], ["AP", 2], ["Gil", 384]], null],
     ["enemy.soldier-a", "ffwiki-soldier-ix", [["level", 10], ["HP", 523], ["MP", 358], ["EXP", 400], ["Gil", 311]], 1],
     ["enemy.type-b", "ffwiki-type-b", [["level", 10], ["HP", 526], ["MP", 361], ["EXP", 373], ["Gil", 321]], 1],
@@ -1607,9 +1607,9 @@ test("Final Fantasy Wiki cross-checks Early/Mid Disc III stats while preserving 
     ["enemy.gimme-cat", "ffwiki-gimme-cat", [["level", 36], ["HP", 4683], ["MP", 1240], ["EXP", 4], ["AP", 3], ["Gil", 5000]]],
     ["enemy.agares", "ffwiki-agares", [["level", 43], ["HP", 6775], ["MP", 1596], ["EXP", 14279], ["AP", 3], ["Gil", 1945]]],
     ["enemy.gargoyle", "ffwiki-gargoyle-ix", [["level", 44], ["HP", 6977], ["MP", 1628], ["EXP", 15181], ["AP", 3], ["Gil", 1958]]],
+    ["enemy.grimlock", "ffwiki-grimlock", [["level", 30], ["HP", 3292], ["MP", 1018], ["EXP", 6610], ["Gil", 1363]]],
   ];
   const ranged = [
-    ["enemy.grimlock", "ffwiki-grimlock", [["level", 30], ["HP", 3292], ["MP", 1018], ["EXP", 6610], ["Gil", 1363]], 2],
     ["enemy.torama", "ffwiki-torama-ix", [["level", 30], ["HP", 3292], ["MP", 1018], ["EXP", 5675], ["Gil", 1118]], 2],
     ["enemy.grenade", "ffwiki-grenade-ix", [["level", 36], ["HP", 4685], ["MP", 1240], ["EXP", 7459], ["Gil", 1336]], 2],
   ];
@@ -1706,7 +1706,9 @@ test("Final Fantasy Wiki cross-checks Disc IV Memoria, Crystal World, and Kraken
     for (const value of values) assert.equal(enemy?.stats.find((entry) => entry.field === field && entry.value === value)?.verification, "disputed", `${enemyId} ${field} ${value}`);
   }
   for (const id of ["enemy.kraken-left-tentacle", "enemy.kraken-right-tentacle"]) {
-    assert.equal(enemyRecords.find((entry) => entry.id === id)?.stats.find((entry) => entry.field === "AP" && entry.value === 0)?.verification, "single-source");
+    const claim = enemyRecords.find((entry) => entry.id === id)?.stats.find((entry) => entry.field === "AP" && entry.value === 0);
+    assert.equal(claim?.verification, "cross-checked");
+    assert.ok(claim?.sourceIds.includes("cour89-monster-index"));
   }
 });
 test("every item-bearing boss loot slot across the catalog has multi-source provenance", () => {
@@ -1877,10 +1879,11 @@ test("remaining single-source boss stats stay single-source only where published
   assert.ok(["gamefaqs-dali-71891", "ffwiki-black-waltz-2"].every((sourceId) => ap?.sourceIds.includes(sourceId)));
 
   const exactCour89ApClaims = [
-    ["enemy.masked-man-opening", 0],
-    ["enemy.prison-cage-vivi", 3],
-    ["enemy.plant-brain", 5],
-    ["enemy.deathguise", 0],
+    ["enemy.masked-man-opening", 0], ["enemy.prison-cage-vivi", 3], ["enemy.plant-brain", 5], ["enemy.deathguise", 0],
+    ["enemy.goblin", 1], ["enemy.fang-a", 1], ["enemy.dendrobium", 2], ["enemy.flan-ice-cavern", 2], ["enemy.sand-golem-core", 0],
+    ["enemy.bandersnatch", 2], ["enemy.whale-zombie", 3], ["enemy.grand-dragon", 3], ["enemy.land-worm", 3],
+    ["enemy.antlion-kiera-desert", 1], ["enemy.grimlock", 2], ["enemy.tonberry", 4], ["enemy.hecteyes", 3],
+    ["enemy.kraken-left-tentacle", 0], ["enemy.kraken-right-tentacle", 0],
   ];
   for (const [enemyId, value] of exactCour89ApClaims) {
     const claim = enemyRecords.find((entry) => entry.id === enemyId)?.stats.find((entry) => entry.field === "AP" && entry.value === value);
@@ -1913,7 +1916,7 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
   const newWikiOnlyClaims = claims.filter(({ enemy }) => newlyAddedWikiOnlyEnemyIds.has(enemy.id));
   const grouped = Object.fromEntries(Object.entries(Object.groupBy(baselineClaims, ({ enemy }) => `${enemy.kind}:${enemy.chapterId.split(".")[0]}`))
     .map(([key, entries]) => [key, entries.length]));
-  assert.equal(baselineClaims.length, 62);
+  assert.equal(baselineClaims.length, 47);
   assert.equal(newWikiOnlyClaims.length, 8);
   assert.ok(newWikiOnlyClaims.every(({ stat }) => stat.sourceIds.length === 1 && stat.sourceIds[0].startsWith("ffwiki-")));
   const ringLeader = enemyRecords.find((entry) => entry.id === "enemy.ring-leader");
@@ -1973,15 +1976,13 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
   assert.deepEqual(armodullahan?.stats.filter((entry) => entry.field === "EXP").map((entry) => [entry.value, entry.verification]), [[809, "disputed"], [0, "disputed"]]);
   assert.ok(armodullahan?.steals.filter((slot) => slot.itemId).every((slot) => slot.sourceIds.includes("cour89-armodullahan")));
   assert.deepEqual(grouped, {
-    "ordinary:disc-1": 27,
+    "ordinary:disc-1": 23,
     "ordinary:disc-2": 11,
     "friendly:disc-1": 1,
     "friendly:disc-2": 4,
     "friendly:disc-3": 1,
-    "ordinary:disc-3": 8,
-    "ordinary:disc-4": 7,
-    "component:disc-4": 2,
-    "component:disc-2": 1,
+    "ordinary:disc-3": 5,
+    "ordinary:disc-4": 2,
   });
   const friendlyJabberwockAp = enemyRecords.find((entry) => entry.id === "enemy.friendly-jabberwock")?.stats.find((entry) => entry.field === "AP" && entry.value === 40);
   assert.equal(friendlyJabberwockAp?.verification, "cross-checked");

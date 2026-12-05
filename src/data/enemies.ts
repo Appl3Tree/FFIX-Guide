@@ -424,10 +424,12 @@ function disc4WorldMapEnemy(record: LocalEnemyInput, bestiarySourceId: string, a
   return chapterEnemy(record, returnToGaiaChapterId, [enemyListSourceId, "gamefaqs-abilities-71891", bestiarySourceId, ...additionalSourceIds]);
 }
 
-function disc4WorldMapStats(entries: [EnemyStatField, number][], bestiarySourceId: string): EnemyStatClaim[] {
+function disc4WorldMapStats(entries: [EnemyStatField, number][], bestiarySourceId: string, exactApSourceId?: string): EnemyStatClaim[] {
   return [
     ...crossCheckedStats(entries.filter(([field]) => field !== "AP"), [enemyListSourceId, bestiarySourceId]),
-    ...enemyStats(entries.filter(([field]) => field === "AP")),
+    ...(exactApSourceId
+      ? crossCheckedStats(entries.filter(([field]) => field === "AP"), [enemyListSourceId, exactApSourceId])
+      : enemyStats(entries.filter(([field]) => field === "AP"))),
   ];
 }
 
@@ -2420,7 +2422,7 @@ const pickingUpTrailEnemyRecords: EnemyRecord[] = [
     ],
     stats: [
       ...crossCheckedStats([["level", 35], ["HP", 4522], ["MP", 1216], ["EXP", 332], ["Gil", 54]], [enemyListSourceId, "rpgclassics-bestiary-a-c"]),
-      ...enemyStats([["AP", 1]]),
+      ...crossCheckedStats([["AP", 1]], [enemyListSourceId, "cour89-monster-index"]),
     ],
     steals: [
       sourcedLoot("common", "game-item.annoyntment", [enemyListSourceId, "rpgclassics-bestiary-a-c"]),
@@ -2445,9 +2447,9 @@ const pickingUpTrailEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Eat for Mighty Guard or use the quiet sinkhole", detail: "Quina can learn Mighty Guard with Eat before Antlion is defeated. This is the Level 35 Kiera Desert variant, distinct from Cleyra's Level 16 boss; Ice is listed as a weakness and Water is absorbed. The story route says to use the sinkhole without rising sand to avoid the wrong-pit battle.", sourceIds: kieraDesertEnemySources }],
     routeObjectiveIds: [desertPalaceBlueMagicObjectiveId],
     notes: [
-      "GameFAQs names this Kiera Desert form Antlion [B]; it is distinct from the Level 16 Cleyra storyline boss. GameFAQs and RPGClassics agree on its Level 35, 4,522 HP, 1,216 MP, 332 EXP, and 54 Gil; GameFAQs supplies the AP value and slot tiers. Its PAL Monster List also reports 256/256, 64/256, 16/256, and 1/256 steal slots, plus 256/256 Always Nothing, 96/256 Sapphire, 32/256 Phoenix Down, and 1/256 Rare Nothing drop slots. These are source-reported probabilities, not live battle measurements or release-parity verification.",
+      "GameFAQs names this Kiera Desert form Antlion [B]; it is distinct from the Level 16 Cleyra storyline boss. GameFAQs and RPGClassics agree on its Level 35, 4,522 HP, 1,216 MP, 332 EXP, and 54 Gil; Cour89 independently matches GameFAQs' exact 1 AP, while GameFAQs supplies the slot tiers. Its PAL Monster List also reports 256/256, 64/256, 16/256, and 1/256 steal slots, plus 256/256 Always Nothing, 96/256 Sapphire, 32/256 Phoenix Down, and 1/256 Rare Nothing drop slots. These are source-reported probabilities, not live battle measurements or release-parity verification.",
     ],
-  }, pickingUpTheTrailChapterId, kieraDesertEnemySources),
+  }, pickingUpTheTrailChapterId, [...kieraDesertEnemySources, "cour89-monster-index"]),
 ];
 
 const desertPalaceEnemyRecords: EnemyRecord[] = [
@@ -2498,7 +2500,7 @@ const desertPalaceEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.desert-palace.random-pool"],
     stats: [
       ...crossCheckedStats([["level", 30], ["HP", 3292], ["MP", 1018], ["EXP", 6610]], [enemyListSourceId, "ffwiki-grimlock"]),
-      ...sourcedStats([["AP", 2]], [enemyListSourceId]),
+      ...crossCheckedStats([["AP", 2]], [enemyListSourceId, "cour89-monster-index"]),
       ...crossCheckedStats([["Gil", 1363]], [enemyListSourceId, "ffwiki-grimlock"]),
     ],
     steals: [
@@ -2521,8 +2523,8 @@ const desertPalaceEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Night", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [desertPalaceBlueMagicObjectiveId] }],
     strategies: [{ title: "Match attacks to Grimlock's form", detail: "Use magic against the physical red-top form and physical attacks against the magical blue-top form. Quina can use Eat for Night; the source reports different steal and drop tables for the two forms.", sourceIds: desertPalaceEnemySources }],
     routeObjectiveIds: [desertPalaceBlueMagicObjectiveId],
-    notes: ["Stats are shared by both forms. Loot rows above show the physical red-top form; each row's note records the corresponding magical blue-top result so the two variant tables are not merged. Final Fantasy Wiki's Red table corroborates Level, HP, MP, EXP, and Gil but displays no AP; GameFAQs' exact 2 AP remains single-source."],
-  }, desertPalaceChapterId, [...desertPalaceEnemySources, "ffwiki-grimlock"]),
+    notes: ["Stats are shared by both forms. Loot rows above show the physical red-top form; each row's note records the corresponding magical blue-top result so the two variant tables are not merged. Final Fantasy Wiki's Red table corroborates Level, HP, MP, EXP, and Gil but displays no AP; Cour89 independently matches GameFAQs' exact 2 AP."],
+  }, desertPalaceChapterId, [...desertPalaceEnemySources, "ffwiki-grimlock", "cour89-monster-index"]),
   chapterEnemy({
     id: "enemy.ogre",
     name: "Ogre",
@@ -2830,11 +2832,11 @@ const ipsensCastleEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.ipsens-castle.stairwell-lift-pool", "encounter.ipsens-castle.mural-room-pool", "encounter.ipsens-castle.treasure-hunting-pool"],
     stats: [
       { field: "level", value: 46, sourceIds: [enemyListSourceId, "rpgclassics-bestiary-t-z"], verification: "cross-checked" },
-      { field: "HP", value: 7887, sourceIds: [enemyListSourceId], verification: "disputed" },
+      { field: "HP", value: 7887, sourceIds: [enemyListSourceId, "cour89-monster-index"], verification: "disputed" },
       { field: "HP", value: 7886, sourceIds: ["rpgclassics-bestiary-t-z"], verification: "disputed" },
       { field: "MP", value: 1779, sourceIds: [enemyListSourceId, "rpgclassics-bestiary-t-z"], verification: "cross-checked" },
       { field: "EXP", value: 13297, sourceIds: [enemyListSourceId, "rpgclassics-bestiary-t-z"], verification: "cross-checked" },
-      { field: "AP", value: 4, sourceIds: [enemyListSourceId], verification: "single-source" },
+      { field: "AP", value: 4, sourceIds: [enemyListSourceId, "cour89-monster-index"], verification: "cross-checked" },
       { field: "Gil", value: 1513, sourceIds: [enemyListSourceId, "rpgclassics-bestiary-t-z"], verification: "cross-checked" },
     ],
     steals: [
@@ -2859,8 +2861,8 @@ const ipsensCastleEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [{ title: "Defeat Tonberry before it reaches the party", detail: "Use strong attacks against Tonberry while it advances. If it reaches a character, Knife can deal 9,999 damage or Everyone's Grudge can scale with the number of Tonberries defeated. The sources disagree on HP by 1 and on whether Ice is a weakness.", sourceIds: [enemyListSourceId, "rpgclassics-bestiary-t-z", "elitegrindlab-ipsens-castle"] }],
     routeObjectiveIds: [],
-    notes: ["GameFAQs reports 7,887 HP and no elemental weakness; RPGClassics reports 7,886 HP and Ice weakness. Both source readings are retained. GameFAQs and RPGClassics list a Tonberry card drop; RPGClassics also lists Tonberry in Memoria, while this profile is scoped to its Ipsen encounter."],
-  }, ipsensCastleChapterId, [...ipsensCastleEnemySources, "rpgclassics-bestiary-t-z"]),
+    notes: ["GameFAQs and Cour89 report 7,887 HP and no elemental weakness; RPGClassics reports 7,886 HP and Ice weakness. Both HP readings are retained, while Cour89 independently matches GameFAQs' exact 4 AP. GameFAQs and RPGClassics list a Tonberry card drop; RPGClassics also lists Tonberry in Memoria, while this profile is scoped to its Ipsen encounter."],
+  }, ipsensCastleChapterId, [...ipsensCastleEnemySources, "rpgclassics-bestiary-t-z", "cour89-monster-index"]),
   chapterEnemy({
     id: "enemy.veteran",
     name: "Veteran",
@@ -4287,7 +4289,7 @@ const disc4WorldMapEnemyRecords: EnemyRecord[] = [
     id: "enemy.bandersnatch",
     name: "Bandersnatch",
     encounterIds: [],
-    stats: disc4WorldMapStats([["level", 14], ["HP", 899], ["MP", 464], ["EXP", 787], ["AP", 2], ["Gil", 347]], "rpgclassics-bestiary-a-c"),
+    stats: disc4WorldMapStats([["level", 14], ["HP", 899], ["MP", 464], ["EXP", 787], ["AP", 2], ["Gil", 347]], "rpgclassics-bestiary-a-c", "cour89-monster-index"),
     steals: [
       sourcedLoot("common", "game-item.potion", [enemyListSourceId, "rpgclassics-bestiary-a-c", "opatil-steal-list"]),
       sourcedLoot("uncommon", "game-item.tent", [enemyListSourceId, "rpgclassics-bestiary-a-c", "opatil-steal-list"]),
@@ -4308,8 +4310,8 @@ const disc4WorldMapEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Pumpkin Head", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [disc4WorldMapBlueMagicObjectiveId] }],
     strategies: [{ title: "Guard against Sleep and exploit Beast Killer", detail: "Tongue can put a character to sleep; Rush and Thundara deal damage. The source recommends Beast Killer.", sourceIds: [enemyListSourceId] }],
     routeObjectiveIds: [disc4WorldMapBlueMagicObjectiveId],
-    notes: ["GameFAQs and RPGClassics agree on Level 14, HP 899, MP 464, 787 EXP, 347 Gil, Pumpkin Head, and the listed item identities. RPGClassics calls out Alexandria Castle and Alexandria Plateau; GameFAQs includes the plateau version in the Disc IV Mist Continent roster."],
-  }, "rpgclassics-bestiary-a-c", ["opatil-steal-list", "opatil-drop-list"]),
+    notes: ["GameFAQs and RPGClassics agree on Level 14, HP 899, MP 464, 787 EXP, 347 Gil, Pumpkin Head, and the listed item identities; Cour89 independently matches GameFAQs' exact 2 AP. RPGClassics calls out Alexandria Castle and Alexandria Plateau; GameFAQs includes the plateau version in the Disc IV Mist Continent roster."],
+  }, "rpgclassics-bestiary-a-c", ["opatil-steal-list", "opatil-drop-list", "cour89-monster-index"]),
   disc4WorldMapEnemy({
     id: "enemy.gigan-octopus",
     name: "Gigan Octopus",
@@ -4334,7 +4336,7 @@ const disc4WorldMapEnemyRecords: EnemyRecord[] = [
     id: "enemy.grand-dragon",
     name: "Grand Dragon",
     encounterIds: [],
-    stats: disc4WorldMapStats([["level", 60], ["HP", 13206], ["MP", 2550], ["EXP", 35208], ["AP", 3], ["Gil", 2604]], "rpgclassics-bestiary-c-g"),
+    stats: disc4WorldMapStats([["level", 60], ["HP", 13206], ["MP", 2550], ["EXP", 35208], ["AP", 3], ["Gil", 2604]], "rpgclassics-bestiary-c-g", "cour89-monster-index"),
     steals: [sourcedLoot("common", "game-item.tent", [enemyListSourceId, "rpgclassics-bestiary-c-g"]), sourcedLoot("uncommon", "game-item.ether", [enemyListSourceId, "rpgclassics-bestiary-c-g"]), enemyLoot("semi-rare", null, "Nothing"), sourcedLoot("rare", "game-item.rising-sun", [enemyListSourceId, "rpgclassics-bestiary-c-g"])],
     drops: [enemyLoot("always", null, "Nothing"), sourcedLoot("common", "game-item.phoenix-down", [enemyListSourceId, "rpgclassics-bestiary-c-g"]), sourcedLoot("uncommon", "game-item.ether", [enemyListSourceId, "rpgclassics-bestiary-c-g"]), sourcedLoot("rare", "game-item.ether", [enemyListSourceId, "rpgclassics-bestiary-c-g"])],
     facts: [
@@ -4346,13 +4348,13 @@ const disc4WorldMapEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "LV3 Def-less", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [disc4WorldMapBlueMagicObjectiveId] }],
     strategies: [{ title: "Use LV5 Death if its level condition is met", detail: "GameFAQs recommends Quina's LV5 Death as a safe way to defeat Grand Dragon; its Level 60 is divisible by five. Otherwise exploit Ice and prepare for Thundaga and party-wide Venom.", sourceIds: [enemyListSourceId] }],
     routeObjectiveIds: [disc4WorldMapBlueMagicObjectiveId],
-    notes: ["GameFAQs and RPGClassics agree on the stat profile, LV3 Def-less, and listed steal/drop item identities. RPGClassics gives Popos Heights, Salvage Archipelago, and Sacrobless Island as locations; the GameFAQs Disc IV continent rosters place the enemy on three continents."],
-  }, "rpgclassics-bestiary-c-g"),
+    notes: ["GameFAQs and RPGClassics agree on the stat profile, LV3 Def-less, and listed steal/drop item identities; Cour89 independently matches GameFAQs' exact 3 AP. RPGClassics gives Popos Heights, Salvage Archipelago, and Sacrobless Island as locations; the GameFAQs Disc IV continent rosters place the enemy on three continents."],
+  }, "rpgclassics-bestiary-c-g", ["cour89-monster-index"]),
   disc4WorldMapEnemy({
     id: "enemy.whale-zombie",
     name: "Whale Zombie",
     encounterIds: ["encounter.outer-continent.disc-2-3-beach-pool", "encounter.lost-continent.disc-3.beach-pool", "encounter.return-to-gaia.lost-continent-beach-pool"],
-    stats: disc4WorldMapStats([["level", 32], ["HP", 3730], ["MP", 1066], ["EXP", 6609], ["AP", 3], ["Gil", 1528]], "rpgclassics-bestiary-t-z"),
+    stats: disc4WorldMapStats([["level", 32], ["HP", 3730], ["MP", 1066], ["EXP", 6609], ["AP", 3], ["Gil", 1528]], "rpgclassics-bestiary-t-z", "cour89-monster-index"),
     steals: [sourcedLoot("common", "game-item.antidote", [enemyListSourceId, "rpgclassics-bestiary-t-z"]), sourcedLoot("uncommon", "game-item.magic-tag", [enemyListSourceId, "rpgclassics-bestiary-t-z"]), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", null, "Nothing")],
     drops: [enemyLoot("always", null, "Nothing"), sourcedLoot("common", "game-item.hi-potion", [enemyListSourceId, "rpgclassics-bestiary-t-z"]), enemyLoot("uncommon", null, "Nothing"), sourcedLoot("rare", "game-item.ether", [enemyListSourceId, "rpgclassics-bestiary-t-z"])],
     facts: [
@@ -4365,13 +4367,13 @@ const disc4WorldMapEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "LV5 Death", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [disc4WorldMapBlueMagicObjectiveId] }],
     strategies: [{ title: "Use curative damage and learn LV5 Death", detail: "Whale Zombie is Undead, so healing effects damage it. Quina can use Eat to learn LV5 Death; protect the party from its Death, Zombie, Venom, and Mini effects.", sourceIds: [enemyListSourceId] }],
     routeObjectiveIds: [disc4WorldMapBlueMagicObjectiveId],
-    notes: ["GameFAQs' [Out1], [Lst1], and [Lst2] terrain tables list Whale Zombie at named Disc II/III Outer Continent and Disc III/IV Lost Continent beaches; the scoped beach encounters preserve those earlier opportunities alongside Disc IV world-map rosters. RPGClassics agrees on the core stats, steal/drop item identities, and LV5 Death; it lists broad world-beach locations across Discs III and IV rather than exact tiles or formations."],
-  }, "rpgclassics-bestiary-t-z"),
+    notes: ["GameFAQs' [Out1], [Lst1], and [Lst2] terrain tables list Whale Zombie at named Disc II/III Outer Continent and Disc III/IV Lost Continent beaches; the scoped beach encounters preserve those earlier opportunities alongside Disc IV world-map rosters. RPGClassics agrees on the core stats, steal/drop item identities, and LV5 Death; Cour89 independently matches GameFAQs' exact 3 AP. RPGClassics lists broad world-beach locations across Discs III and IV rather than exact tiles or formations."],
+  }, "rpgclassics-bestiary-t-z", ["cour89-monster-index"]),
   disc4WorldMapEnemy({
     id: "enemy.hecteyes",
     name: "Hecteyes",
     encounterIds: [],
-    stats: disc4WorldMapStats([["level", 51], ["HP", 9567], ["MP", 2033], ["EXP", 17096], ["AP", 3], ["Gil", 2049]], "rpgclassics-kraken-bestiary"),
+    stats: disc4WorldMapStats([["level", 51], ["HP", 9567], ["MP", 2033], ["EXP", 17096], ["AP", 3], ["Gil", 2049]], "rpgclassics-kraken-bestiary", "cour89-monster-index"),
     steals: [sourcedLoot("common", "game-item.hi-potion", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), sourcedLoot("uncommon", "game-item.vaccine", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), sourcedLoot("semi-rare", "game-item.phoenix-pinion", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), enemyLoot("rare", null, "Nothing")],
     drops: [enemyLoot("always", null, "Nothing"), sourcedLoot("common", "game-item.phoenix-down", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), sourcedLoot("uncommon", "game-item.vaccine", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), sourcedLoot("rare", "game-item.ether", [enemyListSourceId, "rpgclassics-kraken-bestiary"])],
     facts: [
@@ -4384,13 +4386,13 @@ const disc4WorldMapEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Roulette", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [disc4WorldMapBlueMagicObjectiveId] }],
     strategies: [{ title: "Exploit Fire and Holy while watching for Roulette", detail: "Fire and Holy are listed weaknesses. Hypnotize can put a character to sleep, and Roulette can KO one random target.", sourceIds: [enemyListSourceId] }],
     routeObjectiveIds: [disc4WorldMapBlueMagicObjectiveId],
-    notes: ["RPGClassics cross-checks the profile, Roulette lesson, and listed loot, and says Hecteyes appears at various Disc IV locations; GameFAQs separately lists it on the Outer, Lost, and Forgotten Continents."],
-  }, "rpgclassics-kraken-bestiary"),
+    notes: ["RPGClassics cross-checks the profile, Roulette lesson, and listed loot, and says Hecteyes appears at various Disc IV locations; Cour89 independently matches GameFAQs' exact 3 AP. GameFAQs separately lists Hecteyes on the Outer, Lost, and Forgotten Continents."],
+  }, "rpgclassics-kraken-bestiary", ["cour89-monster-index"]),
   disc4WorldMapEnemy({
     id: "enemy.land-worm",
     name: "Land Worm",
     encounterIds: ["encounter.picking-up-trail.kiera-desert-sand-pool"],
-    stats: disc4WorldMapStats([["level", 29], ["HP", 5296], ["MP", 997], ["EXP", 5151], ["AP", 3], ["Gil", 1316]], "rpgclassics-kraken-bestiary"),
+    stats: disc4WorldMapStats([["level", 29], ["HP", 5296], ["MP", 997], ["EXP", 5151], ["AP", 3], ["Gil", 1316]], "rpgclassics-kraken-bestiary", "cour89-monster-index"),
     steals: [sourcedLoot("common", "game-item.ore", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), sourcedLoot("uncommon", "game-item.hi-potion", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), enemyLoot("semi-rare", null, "Nothing"), sourcedLoot("rare", "game-item.phoenix-pinion", [enemyListSourceId, "rpgclassics-kraken-bestiary"])],
     drops: [sourcedLoot("always", "game-item.ore", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), sourcedLoot("common", "game-item.hi-potion", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), sourcedLoot("uncommon", "game-item.phoenix-down", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), sourcedLoot("rare", "game-item.ether", [enemyListSourceId, "rpgclassics-kraken-bestiary"])],
     facts: [
@@ -4413,8 +4415,8 @@ const disc4WorldMapEnemyRecords: EnemyRecord[] = [
     }],
     strategies: [{ title: "Watch for Maelstrom and learn Matra Magic", detail: "Heal a character reduced to single-digit HP by Maelstrom. Quina can learn Matra Magic with Eat; Water is absorbed, so do not use it as an attack element.", sourceIds: [enemyListSourceId] }],
     routeObjectiveIds: [disc4WorldMapBlueMagicObjectiveId],
-    notes: ["GameFAQs spells the name Land Worm; RPGClassics writes Landworm. The references agree on the core stats, loot, and Matra Magic. GameFAQs' terrain table and RPGClassics list Kiera Desert; the GameFAQs Enemy List separately places it in the Disc IV Outer Continent roster. GameFAQs' Monster List reports Matra Magic as the Kiera Desert form's Eat result, so the Quina tracker links both its Disc III Kiera Desert and Disc IV teacher locations."],
-  }, "rpgclassics-kraken-bestiary", ["gamefaqs-monster-list-20490"]),
+    notes: ["GameFAQs spells the name Land Worm; RPGClassics writes Landworm. The references agree on the core stats, loot, and Matra Magic; Cour89 independently matches GameFAQs' exact 3 AP. GameFAQs' terrain table and RPGClassics list Kiera Desert; the GameFAQs Enemy List separately places it in the Disc IV Outer Continent roster. GameFAQs' Monster List reports Matra Magic as the Kiera Desert form's Eat result, so the Quina tracker links both its Disc III Kiera Desert and Disc IV teacher locations."],
+  }, "rpgclassics-kraken-bestiary", ["gamefaqs-monster-list-20490", "cour89-monster-index"]),
   disc4WorldMapEnemy({
     id: "enemy.vepal-green",
     name: "Vepal [Green]",
@@ -5681,11 +5683,11 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.memoria.kraken"],
     stats: [
       { field: "level", value: 71, sourceIds: ["gamefaqs-monster-list-20490", "ffwiki-kraken-left-tentacle"], verification: "cross-checked" },
-      { field: "HP", value: 10001, sourceIds: ["gamefaqs-memoria-71891", "gamefaqs-monster-list-20490", "ffwiki-kraken-left-tentacle"], verification: "disputed" },
+      { field: "HP", value: 10001, sourceIds: ["gamefaqs-memoria-71891", "gamefaqs-monster-list-20490", "ffwiki-kraken-left-tentacle", "cour89-monster-index"], verification: "disputed" },
       { field: "HP", value: 18169, sourceIds: ["rpgclassics-kraken-bestiary"], verification: "disputed" },
       ...crossCheckedStats([["MP", 3339], ["EXP", 0]], ["gamefaqs-monster-list-20490", "ffwiki-kraken-left-tentacle"]),
-      { field: "AP", value: 0, sourceIds: ["gamefaqs-monster-list-20490"], verification: "single-source" },
-      { field: "Gil", value: 0, sourceIds: ["gamefaqs-monster-list-20490"], verification: "disputed" },
+      { field: "AP", value: 0, sourceIds: ["gamefaqs-monster-list-20490", "cour89-monster-index"], verification: "cross-checked" },
+      { field: "Gil", value: 0, sourceIds: ["gamefaqs-monster-list-20490", "cour89-monster-index"], verification: "disputed" },
       { field: "Gil", value: 4386, sourceIds: ["ffwiki-kraken-left-tentacle"], verification: "disputed" },
     ],
     steals: [
@@ -5711,21 +5713,21 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     strategies: [],
     routeObjectiveIds: [],
     notes: [
-      "GameFAQs and Final Fantasy Wiki list 10,001 HP (Final Fantasy Wiki footnotes 18,169 programmed HP with an early AI-script KO), while RPGClassics lists 18,169 HP; Gil also conflicts between the Monster List's 0 and Final Fantasy Wiki's 4,386, and Final Fantasy Wiki omits AP. Preserve both HP and Gil values pending direct verification.",
+      "GameFAQs, Final Fantasy Wiki, and Cour89 list 10,001 HP (Final Fantasy Wiki footnotes 18,169 programmed HP with an early AI-script KO), while RPGClassics lists 18,169 HP. Gil also conflicts between the Monster List/Cour89 value of 0 and Final Fantasy Wiki's 4,386. Cour89 independently matches GameFAQs' exact 0 AP. Preserve both HP and Gil values pending direct verification.",
       "The older GameFAQs monster list and Opa-Til give the Left Tentacle a Common Elixir steal; Opa-Til lists a 100% table rate. The current GameFAQs walkthrough reports a Common Elixir steal with shared tentacle details but does not print side-specific tables. The PAL PlayStation Monster List shows all four item-drop tiers blank for this tentacle; modern-release behavior is not verified.",
     ],
-  }, [...memoriaTentacleSources, "ffwiki-kraken-left-tentacle"]),
+  }, [...memoriaTentacleSources, "ffwiki-kraken-left-tentacle", "cour89-monster-index"]),
   memoriaComponent({
     id: "enemy.kraken-right-tentacle",
     name: "Kraken — Right Tentacle",
     encounterIds: ["encounter.memoria.kraken"],
     stats: [
       { field: "level", value: 71, sourceIds: ["gamefaqs-monster-list-20490", "ffwiki-kraken-right-tentacle"], verification: "cross-checked" },
-      { field: "HP", value: 10001, sourceIds: ["gamefaqs-memoria-71891", "gamefaqs-monster-list-20490", "ffwiki-kraken-right-tentacle"], verification: "disputed" },
+      { field: "HP", value: 10001, sourceIds: ["gamefaqs-memoria-71891", "gamefaqs-monster-list-20490", "ffwiki-kraken-right-tentacle", "cour89-monster-index"], verification: "disputed" },
       { field: "HP", value: 18168, sourceIds: ["rpgclassics-kraken-bestiary"], verification: "disputed" },
       ...crossCheckedStats([["MP", 3338], ["EXP", 0]], ["gamefaqs-monster-list-20490", "ffwiki-kraken-right-tentacle"]),
-      { field: "AP", value: 0, sourceIds: ["gamefaqs-monster-list-20490"], verification: "single-source" },
-      { field: "Gil", value: 0, sourceIds: ["gamefaqs-monster-list-20490"], verification: "disputed" },
+      { field: "AP", value: 0, sourceIds: ["gamefaqs-monster-list-20490", "cour89-monster-index"], verification: "cross-checked" },
+      { field: "Gil", value: 0, sourceIds: ["gamefaqs-monster-list-20490", "cour89-monster-index"], verification: "disputed" },
       { field: "Gil", value: 4362, sourceIds: ["ffwiki-kraken-right-tentacle"], verification: "disputed" },
     ],
     steals: [
@@ -5751,11 +5753,11 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     strategies: [],
     routeObjectiveIds: [],
     notes: [
-      "GameFAQs and Final Fantasy Wiki list 10,001 HP (Final Fantasy Wiki footnotes 18,168 programmed HP with an early AI-script KO), while RPGClassics lists 18,168 HP; Gil also conflicts between the Monster List's 0 and Final Fantasy Wiki's 4,362, and Final Fantasy Wiki omits AP. Preserve both HP and Gil values pending direct verification.",
+      "GameFAQs, Final Fantasy Wiki, and Cour89 list 10,001 HP (Final Fantasy Wiki footnotes 18,168 programmed HP with an early AI-script KO), while RPGClassics lists 18,168 HP. Gil also conflicts between the Monster List/Cour89 value of 0 and Final Fantasy Wiki's 4,362. Cour89 independently matches GameFAQs' exact 0 AP. Preserve both HP and Gil values pending direct verification.",
       "The Right Tentacle's normalized Common steal is disputed: the GameFAQs Memoria walkthrough reports an Elixir steal alongside shared tentacle details but does not name a side; its older Monster List calls the Right Wing Edge slot Very Common, and RPGClassics/Opa-Til also list Wing Edge for Right. Opa-Til's 100% rate is a source-reported table value, not game-verified.",
       "The PAL PlayStation Monster List shows all four item-drop tiers blank for this tentacle; modern-release behavior is not verified.",
     ],
-  }, [...memoriaTentacleSources, "ffwiki-kraken-right-tentacle"]),
+  }, [...memoriaTentacleSources, "ffwiki-kraken-right-tentacle", "cour89-monster-index"]),
   memoriaBoss({
     id: "enemy.lich-memoria",
     name: "Lich",
@@ -6291,7 +6293,7 @@ const evilForestEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.evil-forest.random-pool"],
     stats: [
       ...crossCheckedStats([["level", 2], ["HP", 174], ["MP", 186], ["EXP", 39]], [enemyListSourceId, "ffwiki-dendrobium"]),
-      ...enemyStats([["AP", 2]]),
+      ...crossCheckedStats([["AP", 2]], [enemyListSourceId, "cour89-monster-index"]),
       ...crossCheckedStats([["Gil", 99]], [enemyListSourceId, "ffwiki-dendrobium"]),
     ],
     steals: [evilForestLoot("common", "game-item.eye-drops"), evilForestLoot("uncommon", "game-item.tent"), evilForestLoot("semi-rare", "game-item.ore"), evilForestLoot("rare", null, "Nothing")],
@@ -6304,15 +6306,15 @@ const evilForestEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [{ title: "Watch for its early Wind spell", detail: "GameFAQs notes that Wind is stronger than the magic you have likely faced this early; keep the party's HP in view. It otherwise describes Dendrobium as uncomplicated.", sourceIds: [enemyListSourceId] }],
     routeObjectiveIds: [],
-    notes: ["Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil but displays no AP value; the 2 AP claim remains single-source."],
-  }, evilForestChapterId, [...evilForestEnemySources, "ffwiki-dendrobium"]),
+    notes: ["Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil but displays no AP value; Cour89 independently matches GameFAQs' exact 2 AP."],
+  }, evilForestChapterId, [...evilForestEnemySources, "ffwiki-dendrobium", "cour89-monster-index"]),
   chapterEnemy({
     id: "enemy.fang-a",
     name: "Fang [A]",
     encounterIds: ["encounter.evil-forest.random-pool"],
     stats: [
       ...crossCheckedStats([["level", 1], ["HP", 68], ["MP", 170], ["EXP", 23]], [enemyListSourceId, "ffwiki-fang-enemy"]),
-      ...enemyStats([["AP", 1]]),
+      ...crossCheckedStats([["AP", 1]], [enemyListSourceId, "cour89-monster-index"]),
       ...crossCheckedStats([["Gil", 90]], [enemyListSourceId, "ffwiki-fang-enemy"]),
     ],
     steals: [evilForestLoot("common", "game-item.potion"), evilForestLoot("uncommon", "game-item.phoenix-down"), evilForestLoot("semi-rare", "game-item.hi-potion"), evilForestLoot("rare", "game-item.phoenix-pinion")],
@@ -6327,16 +6329,16 @@ const evilForestEnemyRecords: EnemyRecord[] = [
     routeObjectiveIds: [],
     notes: [
       "Fang [A] is kept separate from the later Festival of the Hunt variant Fang [B].",
-      "Final Fantasy Wiki's #11 early Fang table corroborates Level, HP, MP, EXP, and Gil but displays no AP value; the 1 AP claim remains single-source.",
+      "Final Fantasy Wiki's #11 early Fang table corroborates Level, HP, MP, EXP, and Gil but displays no AP value; Cour89 independently matches GameFAQs' exact 1 AP.",
     ],
-  }, evilForestChapterId, [...evilForestEnemySources, "ffwiki-fang-enemy"]),
+  }, evilForestChapterId, [...evilForestEnemySources, "ffwiki-fang-enemy", "cour89-monster-index"]),
   chapterEnemy({
     id: "enemy.goblin",
     name: "Goblin",
     encounterIds: ["encounter.evil-forest.random-pool", "encounter.gunitas-basin.world-map-pool"],
     stats: [
       ...crossCheckedStats([["level", 5], ["HP", 33], ["MP", 172], ["EXP", 23]], [enemyListSourceId, "ffwiki-goblin"]),
-      ...enemyStats([["AP", 1]]),
+      ...crossCheckedStats([["AP", 1]], [enemyListSourceId, "cour89-monster-index"]),
       ...crossCheckedStats([["Gil", 88]], [enemyListSourceId, "ffwiki-goblin"]),
     ],
     steals: [evilForestLoot("common", "game-item.potion"), evilForestLoot("uncommon", null, "Nothing"), evilForestLoot("semi-rare", null, "Nothing"), evilForestLoot("rare", null, "Nothing")],
@@ -6347,9 +6349,9 @@ const evilForestEnemyRecords: EnemyRecord[] = [
     routeObjectiveIds: [],
     notes: [
       "Goblin's Eat result is Goblin Punch. Quina is not yet available in the Evil Forest, so the early record is a bestiary source; GameFAQs also lists Goblin in Gunitas Basin.",
-      "Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil but displays no AP value; the 1 AP claim remains single-source.",
+      "Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil but displays no AP value; Cour89 independently matches GameFAQs' exact 1 AP.",
     ],
-  }, evilForestChapterId, [...new Set([...evilForestEnemySources, ...gunitasBasinSources, "elitegrindlab-evil-forest", "ffwiki-goblin"])]),
+  }, evilForestChapterId, [...new Set([...evilForestEnemySources, ...gunitasBasinSources, "elitegrindlab-evil-forest", "ffwiki-goblin", "cour89-monster-index"])]),
   chapterEnemy({
     id: "enemy.plant-spider",
     name: "Plant Spider",
@@ -6412,7 +6414,7 @@ const iceCavernEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.ice-cavern.mist-jet-pool"],
     stats: [
       ...crossCheckedStats([["level", 2], ["HP", 75], ["MP", 183], ["EXP", 41]], [enemyListSourceId, "ffwiki-flan-ix"]),
-      ...enemyStats([["AP", 2]]),
+      ...crossCheckedStats([["AP", 2]], [enemyListSourceId, "cour89-monster-index"]),
       ...crossCheckedStats([["Gil", 110]], [enemyListSourceId, "ffwiki-flan-ix"]),
     ],
     steals: [
@@ -6433,9 +6435,9 @@ const iceCavernEnemyRecords: EnemyRecord[] = [
     routeObjectiveIds: [],
     notes: [
       "The Ice Cavern route lists Flan among mist-jet encounters; no encounter frequency or formation rate is inferred.",
-      "Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil but displays no AP value; the 2 AP claim remains single-source.",
+      "Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil but displays no AP value; Cour89 independently matches GameFAQs' exact 2 AP.",
     ],
-  }, iceCavernChapterId, [...iceCavernEnemySources, "ffwiki-flan-ix"]),
+  }, iceCavernChapterId, [...iceCavernEnemySources, "ffwiki-flan-ix", "cour89-monster-index"]),
   chapterEnemy({
     id: "enemy.wyerd",
     name: "Wyerd",
@@ -6967,7 +6969,7 @@ const cleyraEnemyRecords: EnemyRecord[] = [
     ],
     stats: [
       ...crossCheckedStats([["level", 11], ["HP", 1091], ["MP", 377], ["EXP", 0]], [enemyListSourceId, "ffwiki-core-ix"]),
-      ...enemyStats([["AP", 0]]),
+      ...crossCheckedStats([["AP", 0]], [enemyListSourceId, "cour89-monster-index"]),
       ...crossCheckedStats([["Gil", 0]], [enemyListSourceId, "ffwiki-core-ix"]),
     ],
     steals: [enemyLoot("common", "game-item.ore"), enemyLoot("uncommon", "game-item.hi-potion"), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", null, "Nothing")],
@@ -6983,10 +6985,10 @@ const cleyraEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Destroy this target to end the battle", detail: "Immobilize the Sand Golem body first, then use Ice magic against the Core before it revives the body. Destroying the Core ends the encounter.", sourceIds: [enemyListSourceId, "ffwiki-core-ix", "ffwiki-sand-golem", "jegged-cleyra"] }],
     routeObjectiveIds: [],
     notes: [
-      "GameFAQs explicitly labels 1,091 HP, 377 MP, Level 11, and zero individual rewards as Core statistics. Final Fantasy Wiki corroborates those displayed fields but shows no AP; the exact 0 AP claim remains single-source.",
+      "GameFAQs explicitly labels 1,091 HP, 377 MP, Level 11, and zero individual rewards as Core statistics. Final Fantasy Wiki corroborates those displayed fields but shows no AP; Cour89 independently matches GameFAQs' exact 0 AP.",
       "The Core is a targetable component inside Sand Golem, not an independent random encounter. Its own Ore/Hi-Potion steals and three Hi-Potion drop slots remain distinct from the body's loot and battle rewards.",
     ],
-  }, cleyraChapterId, [...cleyraEnemySources, "ffwiki-core-ix", "ffwiki-sand-golem"]),
+  }, cleyraChapterId, [...cleyraEnemySources, "ffwiki-core-ix", "ffwiki-sand-golem", "cour89-monster-index"]),
   chapterEnemy({
     id: "enemy.zuu",
     name: "Zuu",

@@ -1,8 +1,8 @@
-## Cour89 exact boss AP index cross-check (2026-12-05)
+## Cour89 expanded exact AP index cross-check (2026-12-05)
 
-- Cour89's numbered monster index exactly matches GameFAQs for Masked Man 0 AP (#001), Prison Cage's second/Vivi form 3 AP (#014), Plant Brain 5 AP (#018), and Deathguise 0 AP (#195).
-- Compared all 60 baseline single-source AP claims. Cour89 rows that print formation ranges such as `1–2` or `2–4` were not used to corroborate narrower modeled scalar values.
-- The index is stat evidence only. Loot-path provenance continues to use exact encounter and loot-slot sources rather than every source attached to an enemy record.
+- Cour89's numbered monster index exactly matches GameFAQs for 19 modeled scalar AP claims: Masked Man 0 (#001), Goblin 1 (#010), Fang 1 (#011), Prison Cage's second/Vivi form 3 (#014), Dendrobium 2 (#017), Plant Brain 5 (#018), Flan 2 (#022), Sand Golem Core 0 (#065), Bandersnatch 2 (#077), Whale Zombie 3 (#105), Grand Dragon 3 (#106), Land Worm 3 (#109), Disc III Antlion 1 (#110), Grimlock 2 (#112), Tonberry 4 (#147), Hecteyes 3 (#151), both Kraken tentacles 0 (#187–188), and Deathguise 0 (#195).
+- The same index supports GameFAQs' disputed 7,887 Tonberry HP and both tentacles' 10,001 HP/0 Gil alternatives; it does not erase the RPGClassics/Final Fantasy Wiki alternatives.
+- Compared all prior baseline single-source AP claims. Cour89 rows that print formation ranges such as `1–2` or `2–4` still do not corroborate narrower modeled scalar values. The index is stat evidence only; loot paths use exact encounter and loot-slot provenance.
 
 ## Disc III Lindblum studio Ore recovery conflict (2026-12-05)
 

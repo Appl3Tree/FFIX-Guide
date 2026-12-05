@@ -6767,7 +6767,7 @@ export const sources = [
     publisher: "Cour89 Final Fantasy IX Complete Guide",
     url: "https://cour89.com/ff9/monsters/",
     accessed: "2026-12-05",
-    notes: "Directly read numbered monster index with Level/HP/EXP/AP/Gil columns. Used for exact scalar AP corroboration only where the row is form-specific and matches the modeled claim: Masked Man 0 AP (#001), Prison Cage second form 3 AP (#014), Plant Brain 5 AP (#018), and Deathguise 0 AP (#195). Rows that print formation ranges (such as 1–2 or 2–4) do not corroborate narrower modeled scalar AP values.",
+    notes: "Directly read numbered monster index with Level/HP/EXP/AP/Gil columns. Used for exact scalar AP corroboration only where a form-specific row matches the modeled claim. Boss matches: Masked Man 0 (#001), Prison Cage second form 3 (#014), Plant Brain 5 (#018), and Deathguise 0 (#195). Ordinary/component matches: Goblin 1 (#010), Fang 1 (#011), Dendrobium 2 (#017), Flan 2 (#022), Sand Golem Core 0 (#065), Bandersnatch 2 (#077), Whale Zombie 3 (#105), Grand Dragon 3 (#106), Land Worm 3 (#109), Disc III Antlion 1 (#110), Grimlock 2 (#112), Tonberry 4 (#147), Hecteyes 3 (#151), and both Kraken tentacles 0 (#187–188). The index also independently matches GameFAQs' 7,887 Tonberry HP and both tentacles' 10,001 HP/0 Gil alternatives. Rows that print formation ranges (such as 1–2 or 2–4) do not corroborate narrower modeled scalar AP values. This source is stat evidence only, not loot provenance.",
   },
   {
     id: "cour89-ragtime-mouse",

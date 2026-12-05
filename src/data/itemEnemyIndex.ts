@@ -1758,7 +1758,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-evil-forest-71891",
       "jegged-evil-forest",
-      "ffwiki-dendrobium"
+      "ffwiki-dendrobium",
+      "cour89-monster-index"
     ],
     "encounterIds": [
       "encounter.evil-forest.random-pool"
@@ -1841,7 +1842,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-evil-forest-71891",
       "jegged-evil-forest",
-      "ffwiki-fang-enemy"
+      "ffwiki-fang-enemy",
+      "cour89-monster-index"
     ],
     "encounterIds": [
       "encounter.evil-forest.random-pool"
@@ -1925,7 +1927,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-evil-forest-71891",
       "jegged-evil-forest",
       "elitegrindlab-evil-forest",
-      "ffwiki-goblin"
+      "ffwiki-goblin",
+      "cour89-monster-index"
     ],
     "encounterIds": [
       "encounter.evil-forest.random-pool",
@@ -2211,7 +2214,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-ice-cavern-71891",
       "jegged-ice-cavern",
-      "ffwiki-flan-ix"
+      "ffwiki-flan-ix",
+      "cour89-monster-index"
     ],
     "encounterIds": [
       "encounter.ice-cavern.mist-jet-pool"
@@ -3934,7 +3938,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "cavesofnarshe-cleyra-walkthrough",
       "gamefaqs-abilities-71891",
       "ffwiki-core-ix",
-      "ffwiki-sand-golem"
+      "ffwiki-sand-golem",
+      "cour89-monster-index"
     ],
     "encounterIds": [
       "encounter.cleyra-trunk.bottom-sand-base.random-pool",
@@ -9751,7 +9756,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-picking-up-trail-71891",
       "gamefaqs-monster-list-20490",
       "rpgclassics-bestiary-a-c",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "cour89-monster-index"
     ],
     "encounterIds": [
       "encounter.picking-up-trail.kiera-desert-sand-pool",
@@ -9919,7 +9925,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-monster-list-20490",
       "gamefaqs-abilities-71891",
-      "ffwiki-grimlock"
+      "ffwiki-grimlock",
+      "cour89-monster-index"
     ],
     "encounterIds": [
       "encounter.desert-palace.random-pool"
@@ -10525,7 +10532,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "flactem-ipsens-castle",
       "elitegrindlab-ipsens-castle",
       "gamefaqs-abilities-71891",
-      "rpgclassics-bestiary-t-z"
+      "rpgclassics-bestiary-t-z",
+      "cour89-monster-index"
     ],
     "encounterIds": [
       "encounter.ipsens-castle.stairwell-lift-pool",
@@ -12693,7 +12701,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-bestiary-a-c",
       "opatil-steal-list",
-      "opatil-drop-list"
+      "opatil-drop-list",
+      "cour89-monster-index"
     ],
     "encounterIds": [
       "encounter.mist-continent-disc-3.edgecry-coast",
@@ -12883,7 +12892,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-abilities-71891",
-      "rpgclassics-bestiary-c-g"
+      "rpgclassics-bestiary-c-g",
+      "cour89-monster-index"
     ],
     "encounterIds": [
       "encounter.mist-continent-disc-1-2.popos-heights",
@@ -12968,7 +12978,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-abilities-71891",
-      "rpgclassics-bestiary-t-z"
+      "rpgclassics-bestiary-t-z",
+      "cour89-monster-index"
     ],
     "encounterIds": [
       "encounter.outer-continent.disc-2-3-beach-pool",
@@ -13062,7 +13073,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-abilities-71891",
-      "rpgclassics-kraken-bestiary"
+      "rpgclassics-kraken-bestiary",
+      "cour89-monster-index"
     ],
     "encounterIds": [
       "encounter.return-to-gaia.outer-continent-world-map",
@@ -13145,7 +13157,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-kraken-bestiary",
-      "gamefaqs-monster-list-20490"
+      "gamefaqs-monster-list-20490",
+      "cour89-monster-index"
     ],
     "encounterIds": [
       "encounter.picking-up-trail.kiera-desert-sand-pool",
@@ -15640,7 +15653,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-monster-list-20490",
       "rpgclassics-kraken-bestiary",
       "opatil-steal-list",
-      "ffwiki-kraken-left-tentacle"
+      "ffwiki-kraken-left-tentacle",
+      "cour89-monster-index"
     ],
     "encounterIds": [
       "encounter.memoria.kraken"
@@ -15703,7 +15717,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-monster-list-20490",
       "rpgclassics-kraken-bestiary",
       "opatil-steal-list",
-      "ffwiki-kraken-right-tentacle"
+      "ffwiki-kraken-right-tentacle",
+      "cour89-monster-index"
     ],
     "encounterIds": [
       "encounter.memoria.kraken"

@@ -1,4 +1,4 @@
-**Latest B04 Cour89 exact AP index cross-check (2026-12-05):** Four exact boss AP claims are now independently cross-checked; baseline single-source stat claims dropped from 66 to 62. Formation-range/scalar boundaries remain explicit. Total registered sources: 867; audit: 0 errors, 191 warnings.
+**Latest B04 expanded Cour89 exact AP index cross-check (2026-12-05):** Fifteen additional ordinary/component AP claims are independently cross-checked, reducing baseline single-source stat claims from 62 to 47 (55 total including 8 FFWiki-only new-enemy claims; 41 remaining AP). Exact Tonberry/tentacle HP/Gil alternatives gained Cour89 provenance without collapsing disputes. Total sources: 867; audit: 0 errors, 191 warnings.
 
 **Latest B09 automated profile workflow accessibility coverage (2026-12-05):** Added deterministic browser coverage for the complete reachable profile create/rename/delete error/cancel/protection flow; responsive/axe audit remains green. Manual assistive-technology and physical-device acceptance remain open.
 
