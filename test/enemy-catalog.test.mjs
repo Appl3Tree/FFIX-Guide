@@ -1796,6 +1796,44 @@ test("remaining single-source boss stats stay single-source only where published
   }
   assert.equal(enemyRecords.find((entry) => entry.id === "enemy.amdusias-treno-arena")?.stats.find((entry) => entry.field === "MP")?.verification, "single-source");
 });
+test("catalog-wide single-source stat boundaries stay limited to documented AP, friendly-form, arena-form, and omitted-field claims", () => {
+  const claims = enemyRecords.flatMap((enemy) => enemy.stats
+    .filter((stat) => stat.verification === "single-source")
+    .map((stat) => ({ enemy, stat })));
+  const grouped = Object.fromEntries(Object.entries(Object.groupBy(claims, ({ enemy }) => `${enemy.kind}:${enemy.chapterId.split(".")[0]}`))
+    .map(([key, entries]) => [key, entries.length]));
+  assert.equal(claims.length, 81);
+  assert.deepEqual(grouped, {
+    "boss:disc-1": 3,
+    "ordinary:disc-1": 27,
+    "ordinary:disc-2": 12,
+    "boss:disc-2": 1,
+    "boss:disc-3": 2,
+    "boss:disc-4": 2,
+    "friendly:disc-2": 12,
+    "friendly:disc-3": 2,
+    "ordinary:disc-3": 8,
+    "friendly:disc-1": 2,
+    "ordinary:disc-4": 8,
+    "component:disc-4": 2,
+  });
+  assert.deepEqual(claims.filter(({ stat }) => stat.field !== "AP").map(({ enemy, stat }) => `${enemy.id}:${stat.field}=${stat.value}`).sort(), [
+    "enemy.amdusias-treno-arena:MP=1568",
+    "enemy.behemoth-treno-arena:MP=3338",
+    "enemy.catoblepas-treno-arena:MP=1069",
+    "enemy.friendly-ghost:HP=347",
+    "enemy.friendly-ladybird:HP=244",
+    "enemy.friendly-mu:HP=78",
+    "enemy.friendly-nymph:EXP=0",
+    "enemy.friendly-nymph:Gil=0",
+    "enemy.friendly-nymph:HP=463",
+    "enemy.friendly-nymph:MP=344",
+    "enemy.friendly-nymph:level=9",
+    "enemy.friendly-yeti:HP=246",
+    "enemy.griffin-treno-arena:MP=602",
+    "enemy.memoria-maliris-b:level=69",
+  ]);
+});
 
 
 
