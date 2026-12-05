@@ -6806,7 +6806,7 @@ const earlyDaliEnemyRecords: EnemyRecord[] = [
       { field: "HP", value: 1030, sourceIds: ["gamefaqs-dali-71891", "jegged-dali", "gamerguides-dali", "cavesofnarshe-dali-enemies", "elitegrindlab-dali"], verification: "cross-checked" },
       { field: "MP", value: 3017, sourceIds: ["gamefaqs-dali-71891", "cavesofnarshe-dali-enemies"], verification: "cross-checked" },
       { field: "EXP", value: 0, sourceIds: ["gamefaqs-dali-71891", "cavesofnarshe-dali-enemies"], verification: "cross-checked" },
-      { field: "AP", value: 5, sourceIds: ["gamefaqs-dali-71891"], verification: "single-source" },
+      { field: "AP", value: 5, sourceIds: ["gamefaqs-dali-71891", "ffwiki-black-waltz-2"], verification: "cross-checked" },
       { field: "Gil", value: 441, sourceIds: ["gamefaqs-dali-71891", "cavesofnarshe-dali-enemies"], verification: "cross-checked" },
     ],
     steals: [

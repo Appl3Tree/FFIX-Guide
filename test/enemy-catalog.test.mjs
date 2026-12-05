@@ -1300,6 +1300,34 @@ test("Final Fantasy Wiki cross-checks remaining boss stats and preserves HP alte
     }
   }
 });
+test("remaining single-source boss stats stay single-source only where published tables omit the field", () => {
+  const blackWaltz2 = enemyRecords.find((entry) => entry.id === "enemy.black-waltz-2");
+  const ap = blackWaltz2?.stats.find((entry) => entry.field === "AP" && entry.value === 5);
+  assert.equal(ap?.verification, "cross-checked");
+  assert.ok(["gamefaqs-dali-71891", "ffwiki-black-waltz-2"].every((sourceId) => ap?.sourceIds.includes(sourceId)));
+
+  const expectedMissingFields = [
+    ["enemy.masked-man-opening", "AP", 0],
+    ["enemy.prison-cage-vivi", "AP", 3],
+    ["enemy.plant-brain", "AP", 5],
+    ["enemy.deathguise", "AP", 0],
+  ];
+  for (const [enemyId, field, value] of expectedMissingFields) {
+    assert.equal(enemyRecords.find((entry) => entry.id === enemyId)?.stats.find((entry) => entry.field === field && entry.value === value)?.verification, "single-source");
+  }
+
+  for (const [arenaId, fieldId] of [
+    ["enemy.griffin-treno-arena", "enemy.griffin"],
+    ["enemy.catoblepas-treno-arena", "enemy.catoblepas"],
+    ["enemy.behemoth-treno-arena", "enemy.memoria-behemoth-b"],
+  ]) {
+    const arenaMp = enemyRecords.find((entry) => entry.id === arenaId)?.stats.find((entry) => entry.field === "MP");
+    const fieldMp = enemyRecords.find((entry) => entry.id === fieldId)?.stats.find((entry) => entry.field === "MP");
+    assert.equal(arenaMp?.value, fieldMp?.value);
+    assert.equal(arenaMp?.verification, "single-source");
+  }
+  assert.equal(enemyRecords.find((entry) => entry.id === "enemy.amdusias-treno-arena")?.stats.find((entry) => entry.field === "MP")?.verification, "single-source");
+});
 
 
 

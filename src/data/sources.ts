@@ -1821,7 +1821,7 @@ export const sources = [
     publisher: "Final Fantasy Wiki (Fandom)",
     url: "https://finalfantasy.fandom.com/wiki/Black_Waltz_2",
     accessed: "2026-10-25",
-    notes: "Cross-check for the cargo-ship loading-area encounter location, Mini immunity, and four separate Ether drop slots. Mini immunity conflicts with GameFAQs' listed vulnerability; the guide keeps the conflict open.",
+    notes: "Cross-check for the cargo-ship loading-area encounter location, Level 6, 1,030 HP, 3,017 MP, 0 EXP, 5 AP, 441 Gil, Mini immunity, and four separate Ether drop slots. Mini immunity conflicts with GameFAQs' listed vulnerability; the guide keeps the conflict open.",
   },
   {
     id: "ffwiki-ghost",
