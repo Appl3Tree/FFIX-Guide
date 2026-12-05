@@ -89,6 +89,8 @@ checkUnique("game route cutoff", gameRouteCutoffs.map((cutoff) => cutoff.id));
 checkUnique("story party sequence", storyPartySequences.map((sequence) => sequence.id));
 checkUnique("enemy", enemyRecords.map((enemy) => enemy.id));
 for (const enemy of enemyRecords) checkUnique(`enemy source link ${enemy.id}`, enemy.sourceIds);
+for (const item of gameItems) checkUnique(`game item source link ${item.id}`, item.sourceIds);
+for (const path of itemAcquisitionPaths) checkUnique(`item acquisition path source link ${path.id}`, path.sourceIds);
 checkUnique("enemy encounter", enemyEncounters.map((encounter) => encounter.id));
 const expectedItemEnemyRecords = enemyRecords.map(({ id, name, sourceIds, encounterIds, steals, drops }) => ({
   id, name, sourceIds, encounterIds, steals, drops,

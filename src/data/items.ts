@@ -4751,7 +4751,7 @@ export const gameItems: GameItem[] = ([
   { id: "game-item.ruby", name: "Ruby", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-iifa-tree-71891", "gamefaqs-stiltzkin-shopping-71891", "gamefaqs-return-to-gaia-71891", "gamefaqs-perfect-game-41181"], verification: "partial" },
   { id: "game-item.pearl-rouge", name: "Pearl Rouge", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-treno-auction-71891", "gamefaqs-chocobo-hot-cold-ysf-9771", "cavesofnarshe-pearl-rouge", "gorillawiki-treno-shops", "rpgclassics-synthesis", "ffexodus-synthesis"], verification: "partial" },
   { id: "game-item.echo-screen", name: "Echo Screen", category: "consumable", sourceIds: [...ipsensMogshopReentrySources, ...lindblumFirstVisitPickupSources, "gamefaqs-items-71891", "gamefaqs-enemy-list-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "icksmehl-shops-disc-1", "rpgclassics-shops", "cavesofnarshe-ff9-disc-2-map", "gamefaqs-synthesis-xiamut-38565", "neoseeker-item-locations-182566", "neoseeker-fossil-roo"], verification: "partial" },
-  { id: "game-item.red-hat", name: "Red Hat", category: "equipment", sourceIds: ["gamefaqs-equipment-33383", ...mountGulugSources, "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "jegged-head-gear"], verification: "partial" },
+  { id: "game-item.red-hat", name: "Red Hat", category: "equipment", sourceIds: [...new Set(["gamefaqs-equipment-33383", ...mountGulugSources, "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "jegged-head-gear"])], verification: "partial" },
   { id: "game-item.wing-edge", name: "Wing Edge", category: "equipment", sourceIds: [...mountGulugSources, "jegged-esto-gaza", ...wingEdgeReferenceSources, "gamefaqs-equipment-33383", "gamefaqs-on-the-high-seas-71891", "gamefaqs-portal-to-another-world-71891", "gamefaqs-memoria-71891", "gamefaqs-second-battle-iifa-tree-71891", "gamefaqs-master-synthesist-71891"], verification: "partial", abilityLearningNote: { status: "not-equippable", interpretation: "The item reference groups Wing Edge with Throw ammunition, and the equipment list says throwing weapons cannot be equipped. It is therefore not a learnable equipment-ability source.", sourceIds: ["gamefaqs-items-71891", "gamefaqs-equipment-33383"] } },
   { id: "game-item.madain-ring", name: "Madain's Ring", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-treno-auction-71891", "gamefaqs-journey-to-outer-continent-71891", "gamefaqs-forgotten-continent-71891", "gamefaqs-chocobo-hot-cold-71891", "jegged-chocobo-mountain-cracks", "jegged-treno-auction", "jegged-synthesis", "rpgclassics-synthesis", "rpgclassics-addons", "gorillawiki-treno-shops", "ffexodus-synthesis"], verification: "partial" },
   { id: "game-item.reflect-ring", name: "Reflect Ring", category: "equipment", sourceIds: ["gamefaqs-master-synthesist-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-treno-auction-71891", "gamefaqs-abilities-71891", "rpgclassics-memoria", "rpgclassics-synthesis", "jegged-synthesis", "jegged-treno-auction", "gorillawiki-treno-shops", "ffexodus-synthesis"], verification: "partial" },
@@ -5065,7 +5065,10 @@ export const gameItems: GameItem[] = ([
     : item)
   .map((item) => chocographItemRewardItemIds.has(item.id)
     ? { ...item, sourceIds: [...new Set([...item.sourceIds, chocographItemRewardSourceId])] }
-    : item);
+    : item)
+  .map((item) => item.sourceIds.length === new Set(item.sourceIds).size
+    ? item
+    : { ...item, sourceIds: [...new Set(item.sourceIds)] });
 
 export const chocographItemRewardPaths: ItemAcquisitionPath[] = chocographItemRewardInputs.map((reward) => {
   const map = chocographMaps.find(({ number }) => number === reward.mapNumber);
@@ -9364,7 +9367,7 @@ const moorockProductSources = (product: MoorockProduct): string[] => {
     return ["rpgclassics-shops", "elitegrindlab-bran-bal", "ffwiki-shops", "ff9-irodori-shops"];
   }
   if (product.sourceGroup === "magic-tag") return ["gamefaqs-shops-71891", "ffwiki-shops"];
-  if (product.sourceGroup === "supply") return moorockCommonShopSources;
+  if (product.sourceGroup === "supply") return [...moorockCommonShopSources];
   return [...moorockCommonShopSources, "ff9-irodori-shops", ...(product.slug === "coronet" ? ["gamefaqs-moogle-faq-23306"] : [])];
 };
 
@@ -22468,7 +22471,9 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
       ...(isEliteGrindLabDisc4BlackCatPath ? ["elitegrindlab-synthesis"] : []),
     ])],
   };
-});
+}).map((path) => path.sourceIds.length === new Set(path.sourceIds).size
+  ? path
+  : { ...path, sourceIds: [...new Set(path.sourceIds)] });
 
 type ItemInventoryTargetDraft = Omit<ItemInventoryTarget, "basis">;
 
