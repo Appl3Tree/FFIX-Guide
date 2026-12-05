@@ -5280,7 +5280,7 @@ const burmeciaMimicLootPaths: ItemAcquisitionPath[] = burmeciaMimicChests.flatMa
     enemyId: "enemy.mimic",
     enemyLootSlot: loot.enemyLootSlot,
     encounterIds: [chest.encounterId],
-    sourceIds: [...burmeciaMimicLootSources, ...burmeciaMimicEncounterSources, ...(loot.method === "drop" ? ["opatil-drop-list"] : [])],
+    sourceIds: [...new Set([...burmeciaMimicLootSources, ...burmeciaMimicEncounterSources, "ffwiki-mimic", ...(loot.method === "drop" ? ["opatil-drop-list"] : [])])],
   })),
 );
 

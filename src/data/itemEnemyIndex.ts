@@ -1148,7 +1148,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-gizamaluke",
       "gamefaqs-grotto-south-gate-79143",
       "rpgclassics-gizamaluke",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-hornet"
     ],
     "encounterIds": [
       "encounter.gizamaluke-grotto.random-pool"
@@ -1228,7 +1229,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-gizamaluke",
       "gamefaqs-grotto-south-gate-79143",
       "rpgclassics-gizamaluke",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-lamia"
     ],
     "encounterIds": [
       "encounter.gizamaluke-grotto.random-pool"
@@ -1311,7 +1313,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-burmecia",
       "gamerguides-burmecia",
       "elitegrindlab-burmecia",
-      "cavesofnarshe-enemies"
+      "cavesofnarshe-enemies",
+      "ffwiki-type-a"
     ],
     "encounterIds": [
       "encounter.gizamaluke-grotto.type-a-first-pair",
@@ -1458,7 +1461,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-burmecia",
       "gamerguides-burmecia",
       "elitegrindlab-burmecia",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-basilisk"
     ],
     "encounterIds": [
       "encounter.burmecia.city-random-pool"
@@ -1535,7 +1539,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-burmecia",
       "gamerguides-burmecia",
       "elitegrindlab-burmecia",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-magic-vice"
     ],
     "encounterIds": [
       "encounter.burmecia.city-random-pool"
@@ -1615,7 +1620,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamerguides-burmecia",
       "elitegrindlab-burmecia",
       "megane-kangaroo-disc4-burmecia-recovery",
-      "opatil-drop-list"
+      "opatil-drop-list",
+      "ffwiki-mimic"
     ],
     "encounterIds": [
       "encounter.burmecia.suburb.mimic-chest-1",
@@ -1701,7 +1707,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-gizamaluke",
       "cavesofnarshe-enemies",
       "elitegrindlab-burmecia",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-lizard-man"
     ],
     "encounterIds": [
       "encounter.burmecia-region.world-map-pool",
@@ -1793,7 +1800,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-gizamaluke",
       "cavesofnarshe-enemies",
       "elitegrindlab-burmecia",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-nymph"
     ],
     "encounterIds": [
       "encounter.burmecia-region.world-map-pool",
@@ -1878,7 +1886,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-cleyra",
       "gamerguides-cleyra",
       "elitegrindlab-cleyra",
-      "cavesofnarshe-cleyra-walkthrough"
+      "cavesofnarshe-cleyra-walkthrough",
+      "ffwiki-sand-scorpion"
     ],
     "encounterIds": [
       "encounter.burmecia-region.world-map-pool",
@@ -1964,7 +1973,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-gizamaluke",
       "cavesofnarshe-enemies",
       "elitegrindlab-burmecia",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-yeti"
     ],
     "encounterIds": [
       "encounter.burmecia-region.world-map-pool",
@@ -7763,7 +7773,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-conde-petie-mountain-path-71891",
       "jegged-conde-petie-mountain-path",
       "gamefaqs-friendly-creatures-71891",
-      "jegged-friendly-monsters"
+      "jegged-friendly-monsters",
+      "ffwiki-yeti"
     ],
     "encounterIds": [
       "encounter.conde-petie-mountain-path.friendly-yeti",
@@ -7782,7 +7793,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "gamefaqs-journey-to-iifa-tree-71891",
       "gamefaqs-friendly-creatures-71891",
-      "jegged-friendly-monsters"
+      "jegged-friendly-monsters",
+      "ffwiki-nymph"
     ],
     "encounterIds": [
       "encounter.journey-to-iifa-tree.friendly-nymph",

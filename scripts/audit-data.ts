@@ -11040,7 +11040,9 @@ if (!hilgigarsEncounter || !hilgigarsRecord || hilgigarsRecord.kind !== "boss" |
 const friendlyYeti = enemyRecords.find((enemy) => enemy.id === "enemy.friendly-yeti");
 const ordinaryYeti = enemyRecords.find((enemy) => enemy.id === "enemy.yeti");
 const lucidPlainsPool = enemyEncounters.find((encounter) => encounter.id === "encounter.conde-petie-mountain-path.lucid-plains-pool");
-if (!friendlyYeti || friendlyYeti.kind !== "friendly" || friendlyYeti.stats.some((stat) => stat.field === "HP") ||
+if (!friendlyYeti || friendlyYeti.kind !== "friendly" ||
+  !friendlyYeti.stats.some((stat) => stat.field === "HP" && stat.value === 246 && stat.verification === "single-source" && stat.sourceIds.length === 1 && stat.sourceIds[0] === "ffwiki-yeti") ||
+  friendlyYeti.stats.some((stat) => stat.sourceIds.includes("gamefaqs-enemy-list-71891")) ||
   !friendlyYeti.stats.some((stat) => stat.field === "AP" && stat.value === 20) || friendlyYeti.steals.length !== 0 || friendlyYeti.drops.length !== 0 ||
   !friendlyYeti.routeObjectiveIds.includes("disc-2.conde-petie-mountain-path.friendly-yeti") ||
   !ordinaryYeti || ordinaryYeti.kind !== "ordinary" || ordinaryYeti.id === friendlyYeti.id ||

@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-04
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** B04 Lindblum/Qu's Marsh/Friendly Ladybird stat cross-check (12 enemies; 309/309 tests)
+- **Latest content/QA milestone:** B04 Grotto/Burmecia/Friendly Yeti & Nymph stat cross-check — Disc I ordinary enemies complete (12 enemies; 310/310 tests)
 
 ## Goal and constraints
 
@@ -18,15 +18,15 @@ The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.gi
 
 ## Latest completed content and verification work
 
-1. **Lindblum, Qu's Marsh, and Friendly Ladybird:** Registered ten Final Fantasy Wiki pages (`ffwiki-axe-beak`, `ffwiki-bomb-ix`, `ffwiki-clipper`, `ffwiki-hedgehog-pie`, `ffwiki-ironite`, `ffwiki-ladybug`, `ffwiki-mandragora`, `ffwiki-serpion`, `ffwiki-axolotl`, `ffwiki-gigan-toad`; 703 sources). Cross-checked 56 displayed core stats across 12 records (Axe Beak, Bomb, Clipper, Hedgehog Pie, Ironite, Ladybird/Ladybug, Friendly Ladybird, Mandragora, Serpion, Axolotl, Gigan Toad [A], and Gigan Toad [B]).
-2. **Conflicts and boundaries:** Preserved Mandragora's MP conflict (`342` GameFAQs vs `344` Final Fantasy Wiki) and Gigan Toad [B]'s EXP (`0` vs `178`) and Gil (`0` vs `288`) conflicts as `disputed`. Added Friendly Ladybird's single-source `244 HP` figure. Bomb (`1 AP`) and Ironite (`2 AP`) are fully cross-checked; AP stays `single-source` on the ten records where tables omit AP or print a `1–2` range.
-3. **Verification:** Regenerated references. Full verification passes: 309/309 tests, lint, typecheck, 0-error audit (191 warnings; 703 sources; 802/802 loot slots), build, and diff check.
+1. **Grotto, Burmecia, and Friendly Yeti/Nymph (Disc I ordinary-enemy completion):** Registered ten Final Fantasy Wiki pages (`ffwiki-hornet`, `ffwiki-lamia`, `ffwiki-type-a`, `ffwiki-basilisk`, `ffwiki-magic-vice`, `ffwiki-mimic`, `ffwiki-lizard-man`, `ffwiki-nymph`, `ffwiki-sand-scorpion`, `ffwiki-yeti`; 713 sources). Cross-checked 56 displayed core stats across 11 records (Hornet, Lamia, Type A, Basilisk, Magic Vice, Mimic, Lizard Man, Nymph, Sand Scorpion, Yeti, and Friendly Yeti) and added Friendly Nymph's five single-source stat-box values (`Level 9, 463 HP, 344 MP, 0 EXP, 0 Gil`).
+2. **Conflicts and boundaries:** Preserved Magic Vice's EXP conflict (`212` GameFAQs vs `213` Final Fantasy Wiki) as `disputed`, added Friendly Yeti's single-source `246 HP` with a provenance guard, corroborated all six stats on Lamia, Type A, and Mimic, and kept AP `single-source` on the remaining nine records where tables omit AP or print a `1–2` range. Every Disc I ordinary enemy now has independent published stat cross-checks for all displayed agreeing fields.
+3. **Verification:** Regenerated references. Full verification passes: 310/310 tests, lint, typecheck, 0-error audit (191 warnings; 713 sources; 802/802 loot slots), build, and diff check.
 
 ### Previous milestone
 
-1. **Nolrich, Dali, and Friendly Mu/Ghost:** Registered five Final Fantasy Wiki pages (`ffwiki-goblin`, `ffwiki-carve-spider`, `ffwiki-mu`, `ffwiki-python`, `ffwiki-vice`; 693 sources) and reopened `ffwiki-ghost` and `ffwiki-skeleton` via direct retrieval. Cross-checked 42 displayed core stats across nine records (Goblin, Carve Spider, Mu, Python, Ghost, Vice, Skeleton, Friendly Mu, and Friendly Ghost).
-2. **Conflicts and boundaries:** Preserved Carve Spider's published HP conflict (`129` GameFAQs vs `123` Final Fantasy Wiki) as `disputed`. Added single-source HP claims for Friendly Mu (`78`) and Friendly Ghost (`347`) from their stat boxes. Kept AP `single-source` on all nine records where the inspected stat boxes omit AP or print a range (`1–2` for Skeleton).
-3. **Verification:** Regenerated references. Full verification passes: 308/308 tests, lint, typecheck, 0-error audit (191 warnings; 693 sources; 802/802 loot slots), build, and diff check.
+1. **Lindblum, Qu's Marsh, and Friendly Ladybird:** Registered ten Final Fantasy Wiki pages (`ffwiki-axe-beak`, `ffwiki-bomb-ix`, `ffwiki-clipper`, `ffwiki-hedgehog-pie`, `ffwiki-ironite`, `ffwiki-ladybug`, `ffwiki-mandragora`, `ffwiki-serpion`, `ffwiki-axolotl`, `ffwiki-gigan-toad`; 703 sources). Cross-checked 56 displayed core stats across 12 records (Axe Beak, Bomb, Clipper, Hedgehog Pie, Ironite, Ladybird/Ladybug, Friendly Ladybird, Mandragora, Serpion, Axolotl, Gigan Toad [A], and Gigan Toad [B]).
+2. **Conflicts and boundaries:** Preserved Mandragora's MP conflict (`342` GameFAQs vs `344` Final Fantasy Wiki) and Gigan Toad [B]'s EXP (`0` vs `178`) and Gil (`0` vs `288`) conflicts as `disputed`. Added Friendly Ladybird's single-source `244 HP` figure. Bomb (`1 AP`) and Ironite (`2 AP`) are fully cross-checked; AP stays `single-source` on the ten records where tables omit AP or print a `1–2` range.
+3. **Verification:** Regenerated references. Full verification passes: 309/309 tests, lint, typecheck, 0-error audit (191 warnings; 703 sources; 802/802 loot slots), build, and diff check.
 
 ## Checks already run
 
@@ -34,7 +34,7 @@ The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.gi
 - `npm run audit:data` — passed (0 errors, 191 coverage warnings; 802/802 enemy item slots linked).
 - `npm run typecheck` — passed.
 - `npm run lint` — passed.
-- `npm test` — passed (309/309 tests, 0 failures).
+- `npm test` — passed (310/310 tests, 0 failures).
 - `npm run build` — passed (main 1,043.91 kB / 255.17 kB gzip; existing large-chunk advisory remains).
 - `git diff --check` — passed.
 - Live Chromium background-inertness proof — passed at 320 px: main column inert while drawer open; inert removed and opener focus restored after Escape and scrim close; zero axe violations/overflow.

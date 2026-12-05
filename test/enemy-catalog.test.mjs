@@ -1399,6 +1399,48 @@ test("Final Fantasy Wiki cross-checks Lindblum, Qu's Marsh, and Friendly Ladybir
   assert.equal(friendlyLadybirdHp?.verification, "single-source");
   assert.ok(friendlyLadybirdHp?.sourceIds.includes("ffwiki-ladybug"));
 });
+test("Final Fantasy Wiki cross-checks Grotto, Burmecia, and Friendly Yeti/Nymph stats while preserving Magic Vice EXP conflict and AP boundaries", () => {
+  const checks = [
+    ["enemy.hornet", "ffwiki-hornet", [["level", 7], ["HP", 293], ["MP", 281], ["EXP", 89], ["Gil", 194]], 1],
+    ["enemy.lamia", "ffwiki-lamia", [["level", 10], ["HP", 994], ["MP", 358], ["EXP", 204], ["AP", 2], ["Gil", 494]], null],
+    ["enemy.type-a", "ffwiki-type-a", [["level", 8], ["HP", 398], ["MP", 293], ["EXP", 115], ["AP", 2], ["Gil", 199]], null],
+    ["enemy.basilisk", "ffwiki-basilisk", [["level", 6], ["HP", 346], ["MP", 267], ["EXP", 167], ["Gil", 233]], 1],
+    ["enemy.magic-vice", "ffwiki-magic-vice", [["level", 7], ["HP", 297], ["MP", 278], ["Gil", 239]], 1],
+    ["enemy.mimic", "ffwiki-mimic", [["level", 8], ["HP", 346], ["MP", 295], ["EXP", 320], ["AP", 2], ["Gil", 777]], null],
+    ["enemy.lizard-man", "ffwiki-lizard-man", [["level", 10], ["HP", 589], ["MP", 359], ["EXP", 173], ["Gil", 218]], 1],
+    ["enemy.nymph", "ffwiki-nymph", [["level", 9], ["HP", 458], ["MP", 345], ["EXP", 329], ["Gil", 303]], 1],
+    ["enemy.sand-scorpion", "ffwiki-sand-scorpion", [["level", 10], ["HP", 526], ["MP", 360], ["EXP", 400], ["Gil", 315]], 1],
+    ["enemy.yeti", "ffwiki-yeti", [["level", 9], ["HP", 463], ["MP", 342], ["EXP", 133], ["Gil", 221]], 1],
+    ["enemy.friendly-yeti", "ffwiki-yeti", [["level", 6], ["MP", 265], ["EXP", 0], ["Gil", 0]], 20],
+  ];
+  for (const [enemyId, sourceId, stats, singleAp] of checks) {
+    const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    assert.ok(enemy?.sourceIds.includes(sourceId), `${enemyId} omits ${sourceId}`);
+    for (const [field, value] of stats) {
+      const claim = enemy?.stats.find((entry) => entry.field === field && entry.value === value);
+      assert.equal(claim?.verification, "cross-checked", `${enemyId} ${field}`);
+      assert.ok(claim?.sourceIds.includes(sourceId), `${enemyId} ${field} omits ${sourceId}`);
+    }
+    if (singleAp !== null) {
+      const apClaim = enemy?.stats.find((entry) => entry.field === "AP" && entry.value === singleAp);
+      assert.equal(apClaim?.verification, "single-source", `${enemyId} AP should remain single-source`);
+      assert.ok(!apClaim?.sourceIds.includes(sourceId), `${enemyId} AP should omit ${sourceId}`);
+    }
+  }
+  const magicVice = enemyRecords.find((entry) => entry.id === "enemy.magic-vice");
+  assert.ok(magicVice?.stats.some((entry) => entry.field === "EXP" && entry.value === 212 && entry.verification === "disputed"));
+  assert.ok(magicVice?.stats.some((entry) => entry.field === "EXP" && entry.value === 213 && entry.verification === "disputed" && entry.sourceIds.includes("ffwiki-magic-vice")));
+  const friendlyYetiHp = enemyRecords.find((entry) => entry.id === "enemy.friendly-yeti")?.stats.find((entry) => entry.field === "HP" && entry.value === 246);
+  assert.equal(friendlyYetiHp?.verification, "single-source");
+  assert.ok(friendlyYetiHp?.sourceIds.includes("ffwiki-yeti"));
+  const friendlyNymph = enemyRecords.find((entry) => entry.id === "enemy.friendly-nymph");
+  assert.ok(friendlyNymph?.sourceIds.includes("ffwiki-nymph"));
+  for (const [field, value] of [["level", 9], ["HP", 463], ["MP", 344], ["EXP", 0], ["Gil", 0]]) {
+    const claim = friendlyNymph?.stats.find((entry) => entry.field === field && entry.value === value);
+    assert.equal(claim?.verification, "single-source", `enemy.friendly-nymph ${field}`);
+    assert.ok(claim?.sourceIds.includes("ffwiki-nymph"), `enemy.friendly-nymph ${field} omits ffwiki-nymph`);
+  }
+});
 test("remaining single-source boss stats stay single-source only where published tables omit the field", () => {
   const blackWaltz2 = enemyRecords.find((entry) => entry.id === "enemy.black-waltz-2");
   const ap = blackWaltz2?.stats.find((entry) => entry.field === "AP" && entry.value === 5);

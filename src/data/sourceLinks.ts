@@ -1564,6 +1564,56 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://finalfantasy.fandom.com/wiki/Gigan_Toad_(Final_Fantasy_IX)"
   },
   {
+    "id": "ffwiki-hornet",
+    "title": "Hornet (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Hornet_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-lamia",
+    "title": "Lamia (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Lamia_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-type-a",
+    "title": "Type A",
+    "url": "https://finalfantasy.fandom.com/wiki/Type_A"
+  },
+  {
+    "id": "ffwiki-basilisk",
+    "title": "Basilisk (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Basilisk_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-magic-vice",
+    "title": "Magic Vice",
+    "url": "https://finalfantasy.fandom.com/wiki/Magic_Vice"
+  },
+  {
+    "id": "ffwiki-mimic",
+    "title": "Mimic (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Mimic_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-lizard-man",
+    "title": "Lizard Man (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Lizard_Man_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-nymph",
+    "title": "Nymph (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Nymph_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-sand-scorpion",
+    "title": "Sand Scorpion",
+    "url": "https://finalfantasy.fandom.com/wiki/Sand_Scorpion"
+  },
+  {
+    "id": "ffwiki-yeti",
+    "title": "Yeti (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Yeti_(Final_Fantasy_IX)"
+  },
+  {
     "id": "ffwiki-ralvurahva",
     "title": "Ralvurahva",
     "url": "https://finalfantasy.fandom.com/wiki/Ralvurahva"
