@@ -5039,6 +5039,15 @@ export const gameItems: GameItem[] = ([
   { id: "game-item.ragnarok", name: "Ragnarok", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "rpgclassics-weapons", "piggyback-ffix-sample-pages"], verification: "partial" },
   { id: "game-item.ice-lance", name: "Ice Lance", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-abilities-71891", "gamefaqs-item-locations-54996", "rpgclassics-weapons", "piggyback-ffix-sample-pages"], verification: "partial" },
   { id: "game-item.dragons-hair", name: "Dragon's Hair", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "gamefaqs-item-locations-54996", "gamefaqs-chocobo-hot-cold-71891", "jegged-chocobo-mountain-cracks", "rpgclassics-weapons", "piggyback-ffix-sample-pages"], verification: "partial" },
+  { id: "game-item.straw-hat", name: "Straw Hat", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-on-the-high-seas-71891", "gamefaqs-chocobo-hot-cold-71891", "jegged-chocobo-dive-spots", "ffwiki-southern-tropical-outfits"], verification: "partial", abilityLearningNote: { status: "none-listed", interpretation: "The cited equipment reference lists no abilities for Straw Hat.", sourceIds: ["ffwiki-southern-tropical-outfits"] } },
+  { id: "game-item.mantra-band", name: "Mantra Band", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-armor", "rpgclassics-shops", "ffwiki-mantra-band"], verification: "partial" },
+  { id: "game-item.dark-hat", name: "Dark Hat", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-equipment-33383", "rpgclassics-armor", "rpgclassics-shops", "ffwiki-dark-hat"], verification: "partial" },
+  { id: "game-item.pearl-armlet", name: "Pearl Armlet", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-on-the-high-seas-71891", "gamefaqs-chocobo-hot-cold-71891", "jegged-chocobo-dive-spots", "ffwiki-southern-tropical-outfits"], verification: "partial", abilityLearningNote: { status: "none-listed", interpretation: "The cited equipment reference lists no abilities for Pearl Armlet.", sourceIds: ["ffwiki-southern-tropical-outfits"] } },
+  { id: "game-item.aloha-t-shirt", name: "Aloha T-shirt", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-on-the-high-seas-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-return-to-gaia-71891", "gamefaqs-kupo-nuts-71891", "jegged-chocobo-dive-spots", "ffwiki-southern-tropical-outfits"], verification: "partial", abilityLearningNote: { status: "none-listed", interpretation: "The cited equipment reference lists no abilities for Aloha T-shirt.", sourceIds: ["ffwiki-southern-tropical-outfits"] } },
+  { id: "game-item.maximillian", name: "Maximillian", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-return-to-gaia-71891", "jegged-chocobo-dive-spots", "ffwiki-maximillian"], verification: "partial" },
+  { id: "game-item.ancient-aroma", name: "Ancient Aroma", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-ipsens-castle-71891", "jegged-ipsens-castle", "flactem-ipsens-castle", "ffwiki-ancient-aroma"], verification: "partial" },
+  { id: "game-item.maiden-prayer", name: "Maiden Prayer", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-forgotten-continent-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-ipsens-castle-71891", "jegged-chocobo-mountain-cracks", "jegged-ipsens-castle", "flactem-ipsens-castle", "ffwiki-maiden-prayer"], verification: "partial" },
+  { id: "game-item.sandals", name: "Sandals", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-on-the-high-seas-71891", "gamefaqs-chocobo-hot-cold-71891", "jegged-chocobo-dive-spots", "ffwiki-southern-tropical-outfits"], verification: "partial", abilityLearningNote: { status: "none-listed", interpretation: "The cited equipment reference lists no abilities for Sandals.", sourceIds: ["ffwiki-southern-tropical-outfits"] } },
 ] as GameItem[])
   .map((item) => drsliceCondePetieWeaponItemIds.has(item.id)
     ? { ...item, sourceIds: [...new Set([...item.sourceIds, "drslice-conde-petie-weapons"])] }
@@ -11264,6 +11273,53 @@ const memoriaEnemyLootPaths: ItemAcquisitionPath[] = enemyRecords
       } satisfies ItemAcquisitionPath];
     });
   });
+const previouslyMissingEquipmentPaths: ItemAcquisitionPath[] = [
+  ...[
+    ["straw-hat", "game-item.straw-hat", 8],
+    ["pearl-armlet", "game-item.pearl-armlet", 8],
+    ["aloha-t-shirt", "game-item.aloha-t-shirt", 7],
+    ["sandals", "game-item.sandals", 8],
+  ].map(([slug, itemId, quantity]) => ({
+    id: `item-path.disc-3.on-the-high-seas.${slug}-dive-spot-three`,
+    itemId: itemId as string,
+    chapterId: "disc-3.on-the-high-seas",
+    method: "fixed-pickup" as const,
+    quantity: quantity as number,
+    availability: "single-use" as const,
+    conditions: "Use a Dead Pepper at Dive Spot #3, the foaming water between the Mist and Outer Continents, with Choco's Ocean ability. This one-time cache contains the complete Southern Tropical Outfit bundle.",
+    walkthroughObjectiveIds: ["disc-3.on-the-high-seas.dive-spots"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-on-the-high-seas-71891", "gamefaqs-chocobo-hot-cold-71891", "jegged-chocobo-dive-spots", "ffwiki-southern-tropical-outfits"],
+  })),
+  ...[
+    ["mantra-band", "game-item.mantra-band", 1500, "ffwiki-mantra-band"],
+    ["dark-hat", "game-item.dark-hat", 1800, "ffwiki-dark-hat"],
+  ].flatMap(([slug, itemId, price, wikiSource]) => [
+    {
+      id: `item-path.disc-3.on-the-high-seas.${slug}-lindblum-shop`, itemId: itemId as string, chapterId: "disc-3.on-the-high-seas", method: "shop" as const, quantity: 1, availability: "repeatable" as const,
+      shopId: "lindblum.weapon-shop.disc-3-4", shopName: "Lindblum Weapon Shop (Discs III–IV)", cost: { currency: "gil" as const, amount: price as number },
+      conditions: `Buy this item from Lindblum's Disc III–IV stock for ${Number(price).toLocaleString("en-US")} Gil.`, walkthroughObjectiveIds: ["disc-3.on-the-high-seas.lindblum-later-shop-stock"],
+      sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-on-the-high-seas-71891", wikiSource as string],
+    },
+    {
+      id: `item-path.disc-3.forgotten-continent.${slug}-oeilvert-mogshop`, itemId: itemId as string, chapterId: "disc-3.forgotten-continent", method: "mogshop" as const, quantity: 1, availability: "limited-window" as const,
+      shopId: "oeilvert.mogshop", shopName: "Oeilvert Mogshop", cost: { currency: "gil" as const, amount: price as number },
+      conditions: `Buy this item from the Oeilvert Mogshop for ${Number(price).toLocaleString("en-US")} Gil before the Shimmering Island transition.`, walkthroughObjectiveIds: ["disc-3.preparing-to-leave.final-stock-ability-review"],
+      sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", wikiSource as string],
+    },
+    {
+      id: `item-path.disc-3.desert-palace.${slug}-mogshop`, itemId: itemId as string, chapterId: "disc-3.desert-palace", method: "mogshop" as const, quantity: 1, availability: "limited-window" as const,
+      shopId: "desert-palace.mogshop", shopName: "Desert Palace Mogshop", cost: { currency: "gil" as const, amount: price as number },
+      conditions: `Buy this item from the Desert Palace Mogshop for ${Number(price).toLocaleString("en-US")} Gil before the Shimmering Island transition.`, walkthroughObjectiveIds: ["disc-3.preparing-to-leave.final-stock-ability-review"],
+      sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", wikiSource as string],
+    },
+  ]),
+  { id: "item-path.disc-4.return-to-gaia.aloha-t-shirt-kupo-nut-reward", itemId: "game-item.aloha-t-shirt", chapterId: "disc-4.return-to-gaia", method: "quest-reward", quantity: 1, availability: "conditional", conditions: "After obtaining the Invincible, give Moguta the conditional Kupo Nut from Mozme in Pandemonium to receive the eighth Aloha T-shirt.", walkthroughObjectiveIds: ["disc-4.return-to-gaia.kupo-nut-delivery"], sourceIds: ["gamefaqs-return-to-gaia-71891", "gamefaqs-kupo-nuts-71891", "ffwiki-southern-tropical-outfits"] },
+  { id: "item-path.disc-4.return-to-gaia.maximillian-dive-spot-five", itemId: "game-item.maximillian", chapterId: "disc-4.return-to-gaia", method: "fixed-pickup", quantity: 1, availability: "single-use", conditions: "Use a Dead Pepper at Dive Spot #5, the former Shimmering Island location, with Choco's Ocean ability to recover Maximillian.", walkthroughObjectiveIds: ["disc-3.on-the-high-seas.dive-spots"], sourceIds: ["gamefaqs-items-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-return-to-gaia-71891", "jegged-chocobo-dive-spots", "ffwiki-maximillian"] },
+  { id: "item-path.disc-3.ipsens-castle.ancient-aroma-sword-room", itemId: "game-item.ancient-aroma", chapterId: "disc-3.ipsens-castle", method: "fixed-pickup", quantity: 1, availability: "single-use", conditions: "After opening the sword room via the fresco puzzle, move both pots counterclockwise until the sword's energy transfers and collect Ancient Aroma.", walkthroughObjectiveIds: ["disc-3.ipsens-castle.fresco-puzzle", "disc-3.ipsens-castle.treasure-sweep"], sourceIds: ["gamefaqs-items-71891", "gamefaqs-ipsens-castle-71891", "jegged-ipsens-castle", "flactem-ipsens-castle", "ffwiki-ancient-aroma"] },
+  { id: "item-path.disc-3.forgotten-continent.maiden-prayer-mountain-crack", itemId: "game-item.maiden-prayer", chapterId: "disc-3.forgotten-continent", method: "fixed-pickup", quantity: 1, availability: "single-use", conditions: "Use a Dead Pepper at the southwestern Forgotten Continent mountain crack near Oeilvert. Sources number the cracks differently; follow the landmark and reward bundle.", walkthroughObjectiveIds: ["disc-3.forgotten-continent.mountain-cracks"], sourceIds: ["gamefaqs-items-71891", "gamefaqs-forgotten-continent-71891", "gamefaqs-chocobo-hot-cold-71891", "jegged-chocobo-mountain-cracks", "gamerguides-chocobo-hot-cold", "ffwiki-maiden-prayer"] },
+  { id: "item-path.disc-3.ipsens-castle.maiden-prayer-chest", itemId: "game-item.maiden-prayer", chapterId: "disc-3.ipsens-castle", method: "chest", quantity: 1, availability: "single-use", conditions: "After Taharka, use the trapdoor and lower ledges reached from Kumool's room to open the Maiden Prayer chest.", walkthroughObjectiveIds: ["disc-3.ipsens-castle.pickups", "disc-3.ipsens-castle.treasure-sweep"], sourceIds: ["gamefaqs-items-71891", "gamefaqs-ipsens-castle-71891", "jegged-ipsens-castle", "flactem-ipsens-castle", "ffwiki-maiden-prayer"] },
+];
+
 const singleSourcePathCorroborationByItemId: Readonly<Partial<Record<string, string>>> = {
   "game-item.barette": "ffwiki-barette",
   "game-item.broadsword": "ffwiki-broadsword",
@@ -11288,6 +11344,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...trenoDisc2SynthesisPaths,
   ...mistodonBRepeatableLootPaths,
   ...malboroRepeatableLootPaths,
+  ...previouslyMissingEquipmentPaths,
   ...condePetieSupplementPaths,
   ...condePetieDisc3Paths,
   ...ritualHatRecoveryPaths,
@@ -24662,6 +24719,13 @@ export const equipmentAbilityClaims: EquipmentAbilityClaim[] = [
   { id: "item-ability.extension.level-up", itemId: "game-item.extension", abilityName: "Level Up", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities"] },
   { id: "item-ability.extension.mp-10-percent", itemId: "game-item.extension", abilityName: "MP+10%", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities"] },
   { id: "item-ability.magician-robe.auto-potion", itemId: "game-item.magician-robe", abilityName: "Auto-Potion", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities"] },
+  { id: "item-ability.mantra-band.antibody", itemId: "game-item.mantra-band", abilityName: "Antibody", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "ffwiki-mantra-band"] },
+  { id: "item-ability.mantra-band.hp-20-percent", itemId: "game-item.mantra-band", abilityName: "HP+20%", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "ffwiki-mantra-band"] },
+  { id: "item-ability.dark-hat.high-tide", itemId: "game-item.dark-hat", abilityName: "High Tide", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "ffwiki-dark-hat"] },
+  { id: "item-ability.dark-hat.jelly", itemId: "game-item.dark-hat", abilityName: "Jelly", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "ffwiki-dark-hat"] },
+  { id: "item-ability.maximillian.hp-20-percent", itemId: "game-item.maximillian", abilityName: "HP+20%", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "ffwiki-maximillian"] },
+  { id: "item-ability.ancient-aroma.odins-sword", itemId: "game-item.ancient-aroma", abilityName: "Odin's Sword", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "ffwiki-ancient-aroma"] },
+  { id: "item-ability.maiden-prayer.auto-regen", itemId: "game-item.maiden-prayer", abilityName: "Auto-Regen", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "ffwiki-maiden-prayer"] },
   { id: "item-ability.magician-robe.mp-10-percent", itemId: "game-item.magician-robe", abilityName: "MP+10%", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities"] },
   { id: "item-ability.promist-ring.absorb-mp", itemId: "game-item.promist-ring", abilityName: "Absorb MP", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities"] },
   { id: "item-ability.promist-ring.mag-elem-null", itemId: "game-item.promist-ring", abilityName: "Mag Elem Null", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities"] },

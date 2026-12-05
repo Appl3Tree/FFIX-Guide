@@ -1,8 +1,8 @@
 # FFIX Guide — Agent Handoff
 
-- **As of:** 2026-12-04
+- **As of:** 2026-12-05
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** B05 strict item-path provenance correction & Zidane Dagger corroboration (14/30 paths corroborated; exact 16 single-source boundaries including Disc IV FFMASTER-only Cachusha/Coral Ring; 780 sources; 324/324 tests)
+- **Latest content/QA milestone:** Complete equipment inventory baseline (9 previously missing records; 341 items, 2,419 paths, 420 ability claims, 786 sources; 325/325 tests)
 
 ## Goal and constraints
 
@@ -15,6 +15,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 ## Remote and local state
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `e79f21f` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+
+## Latest complete-equipment milestone
+
+Added the nine equipment identities that were genuinely absent from the catalog: Straw Hat, Mantra Band, Dark Hat, Pearl Armlet, Aloha T-shirt, Maximillian, Ancient Aroma, Maiden Prayer, and Sandals. Added 15 published-source-backed acquisition routes, seven positive ability claims, explicit no-ability dispositions for the four Southern Tropical Outfit pieces, six independent Final Fantasy Wiki source registrations, and regression/audit guards. The catalog now contains 341 partial items, 2,419 acquisition paths, and 420 equipment ability claims. Regenerated references; 325/325 tests, lint, typecheck, 0-error audit (191 warnings; 786 sources; 802/802 enemy loot slots), build, and diff check pass. No gameplay or CrossOver access occurred.
 
 ## Latest completed content and verification work
 

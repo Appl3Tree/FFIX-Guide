@@ -16174,9 +16174,10 @@ if (gamefaqsEquipmentTargetExpectations.length !== 78 || gamefaqsEquipmentTarget
   errors.push("The 78 new GameFAQs Items equipment crosswalks must preserve their exact PlayStation # and Buy/Synth values, keep those bases separate, and retain zero and N/A source values.");
 }
 const gamefaqsItemsWithoutInventoryColumns = new Set([
-  "game-item.moonstone", "game-item.ruby", "game-item.lapis-lazuli", "game-item.aquamarine", "game-item.garnet",
-  "game-item.amethyst", "game-item.sapphire", "game-item.diamond", "game-item.peridot", "game-item.opal",
-  "game-item.topaz", "game-item.wing-edge", "game-item.pinwheel", "game-item.rising-sun",
+  "game-item.aloha-t-shirt", "game-item.amethyst", "game-item.ancient-aroma", "game-item.aquamarine", "game-item.dark-hat",
+  "game-item.diamond", "game-item.garnet", "game-item.lapis-lazuli", "game-item.maiden-prayer", "game-item.mantra-band",
+  "game-item.maximillian", "game-item.moonstone", "game-item.opal", "game-item.pearl-armlet", "game-item.peridot", "game-item.pinwheel",
+  "game-item.rising-sun", "game-item.ruby", "game-item.sandals", "game-item.sapphire", "game-item.straw-hat", "game-item.topaz", "game-item.wing-edge",
 ]);
 const gamefaqsEquipmentItems = gameItems.filter((item) => item.category === "equipment" && item.sourceIds.includes("gamefaqs-items-71891"));
 const gamefaqsEndInventoryItemIds = new Set(sourceInventoryTargets
@@ -16184,13 +16185,13 @@ const gamefaqsEndInventoryItemIds = new Set(sourceInventoryTargets
   .map((target) => target.itemId));
 const equipmentItemsWithoutGamefaqsEndInventory = new Set(gamefaqsEquipmentItems.filter((item) => !gamefaqsEndInventoryItemIds.has(item.id)).map((item) => item.id));
 if (
-  gamefaqsEquipmentItems.length !== 201 ||
+  gamefaqsEquipmentItems.length !== 210 ||
   gamefaqsEndInventoryItemIds.size !== 187 ||
-  gamefaqsItemsWithoutInventoryColumns.size !== 14 ||
+  gamefaqsItemsWithoutInventoryColumns.size !== 23 ||
   equipmentItemsWithoutGamefaqsEndInventory.size !== gamefaqsItemsWithoutInventoryColumns.size ||
   [...equipmentItemsWithoutGamefaqsEndInventory].some((itemId) => !gamefaqsItemsWithoutInventoryColumns.has(itemId))
 ) {
-  errors.push("All 187 equipment rows with GameFAQs Items # values must have source-specific end-inventory targets; the remaining 14 jewelry and throwable rows have no # / Buy columns in that source.");
+  errors.push("All 187 equipment rows with modeled GameFAQs Items # values must have source-specific end-inventory targets; the remaining 23 catalog rows have no modeled # / Buy columns in that source.");
 }
 const disc3InventoryCheckpointTargets = sourceInventoryTargets.filter((target) => target.id.startsWith("item-target.disc-3.preparing-to-leave."));
 if (disc3InventoryCheckpointTargets.length !== 24 || disc3InventoryCheckpointTargets.some((target) => target.basis !== "checkpoint-total")) {
@@ -16827,13 +16828,17 @@ const expectedItemAbilityLearningNotes: Record<string, { status: "not-equippable
   "game-item.rising-sun": { status: "not-equippable", sourceIds: ["gamefaqs-items-71891", "gamefaqs-equipment-33383"] },
   "game-item.save-the-queen": { status: "none-listed", sourceIds: ["gamefaqs-items-71891"] },
   "game-item.tin-armor": { status: "none-listed", sourceIds: ["gamefaqs-items-71891"] },
+  "game-item.straw-hat": { status: "none-listed", sourceIds: ["ffwiki-southern-tropical-outfits"] },
+  "game-item.pearl-armlet": { status: "none-listed", sourceIds: ["ffwiki-southern-tropical-outfits"] },
+  "game-item.aloha-t-shirt": { status: "none-listed", sourceIds: ["ffwiki-southern-tropical-outfits"] },
+  "game-item.sandals": { status: "none-listed", sourceIds: ["ffwiki-southern-tropical-outfits"] },
 };
 const itemsWithAbilityLearningNotes = gameItems.filter((item) => item.abilityLearningNote);
 if (
   itemsWithAbilityLearningNotes.length !== Object.keys(expectedItemAbilityLearningNotes).length ||
   itemsWithAbilityLearningNotes.some((item) => !expectedItemAbilityLearningNotes[item.id])
 ) {
-  errors.push("Item ability-learning disposition notes must remain limited to the five explicitly reviewed equipment exceptions.");
+  errors.push("Item ability-learning disposition notes must remain limited to the nine explicitly reviewed equipment exceptions.");
 }
 for (const [itemId, expected] of Object.entries(expectedItemAbilityLearningNotes)) {
   const item = gameItems.find((entry) => entry.id === itemId);

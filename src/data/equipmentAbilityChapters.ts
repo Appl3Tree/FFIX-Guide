@@ -1,5 +1,25 @@
 // Compact chapter links for the equipment ability reference. The data audit checks these against item acquisition paths.
 export const equipmentAbilityChapterIds: Record<string, string[]> = {
+  "game-item.ancient-aroma": [
+    "disc-3.ipsens-castle"
+  ],
+  "game-item.dark-hat": [
+    "disc-3.on-the-high-seas",
+    "disc-3.forgotten-continent",
+    "disc-3.desert-palace"
+  ],
+  "game-item.maiden-prayer": [
+    "disc-3.forgotten-continent",
+    "disc-3.ipsens-castle"
+  ],
+  "game-item.mantra-band": [
+    "disc-3.on-the-high-seas",
+    "disc-3.forgotten-continent",
+    "disc-3.desert-palace"
+  ],
+  "game-item.maximillian": [
+    "disc-4.return-to-gaia"
+  ],
   "game-item.adaman-hat": [
     "disc-3.portal-to-another-world",
     "disc-4.return-to-gaia"

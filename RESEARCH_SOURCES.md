@@ -1,3 +1,10 @@
+## Complete equipment inventory baseline (2026-12-05)
+
+- Registered six independent Final Fantasy Wiki references for Southern Tropical Outfits, Mantra Band, Dark Hat, Maximillian, Ancient Aroma, and Maiden Prayer, bringing the source register to 786.
+- Added the nine equipment identities previously absent from the catalog, with 15 source-backed paths: Dive Spot #3's eight Straw Hats, eight Pearl Armlets, seven Aloha T-shirts, and eight Sandals; Moguta's conditional eighth Aloha T-shirt; Mantra Band and Dark Hat seller routes in Lindblum, Oeilvert, and Desert Palace; Maximillian at the former Shimmering Island dive spot; Ancient Aroma in Ipsen's Castle; and Maiden Prayer at the Forgotten Continent mountain crack and in Ipsen's Castle.
+- Added seven published ability claims (Mantra Band Antibody/HP+20%, Dark Hat High Tide/Jelly, Maximillian HP+20%, Ancient Aroma Odin's Sword, Maiden Prayer Auto-Regen). The Southern Tropical Outfit source lists no abilities for Straw Hat, Pearl Armlet, Aloha T-shirt, or Sandals; these are explicit source dispositions, not live-game verification.
+- Regenerated references; 325/325 tests, lint, typecheck, 0-error audit (191 warnings; 341 items; 2,419 paths; 420 ability claims; 802/802 enemy loot slots), build, and diff check pass. No game or CrossOver access occurred.
+
 ## Strict Disc IV synthesis provenance correction & Zidane Dagger corroboration (2026-12-04)
 
 - Removed `ffwiki-cachusha` and `ffwiki-coral-ring` from `item-path.disc-4.return-to-gaia.cachusha-black-mage-village-synthesis` and `item-path.disc-4.return-to-gaia.coral-ring-black-mage-village-synthesis`: both inspected Final Fantasy Wiki pages explicitly scope Black Mage Village synthesis to Discs II–III ("before entering the Shimmering Island portal"), so they corroborate the shared recipe/item definitions (`synthesisRecipes` and `gameItems`) rather than Disc IV Black Mage Village seller scope. Both Disc IV paths now cite `["ffmaster-synthesis"]` alone.

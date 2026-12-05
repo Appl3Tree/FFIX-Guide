@@ -1653,14 +1653,14 @@ test("GameFAQs Items equipment targets cover its numeric end-inventory rows with
   const gameFaqsEquipment = gameItems.filter((item) => item.category === "equipment" && item.sourceIds.includes("gamefaqs-items-71891"));
   const gameFaqsEndTargets = sourceInventoryTargets.filter((target) => target.basis === "end-inventory" && target.sourceIds.includes("gamefaqs-items-71891"));
   const target = (id) => sourceInventoryTargets.find((entry) => entry.id === id);
-  const excludedSlugs = ["amethyst", "aquamarine", "diamond", "garnet", "lapis-lazuli", "moonstone", "opal", "peridot", "pinwheel", "rising-sun", "ruby", "sapphire", "topaz", "wing-edge"];
+  const excludedSlugs = ["aloha-t-shirt", "amethyst", "ancient-aroma", "aquamarine", "dark-hat", "diamond", "garnet", "lapis-lazuli", "maiden-prayer", "mantra-band", "maximillian", "moonstone", "opal", "pearl-armlet", "peridot", "pinwheel", "rising-sun", "ruby", "sandals", "sapphire", "straw-hat", "topaz", "wing-edge"];
   const asuraTargets = sourceInventoryTargets.filter((entry) => entry.itemId === "game-item.asuras-rod" && entry.sourceIds.includes("gamefaqs-items-71891"));
   const uncovered = gameFaqsEquipment
     .filter((item) => !gameFaqsEndTargets.some((entry) => entry.itemId === item.id))
     .map((item) => item.id.replace("game-item.", ""))
     .sort();
 
-  assert.equal(gameFaqsEquipment.length, 201);
+  assert.equal(gameFaqsEquipment.length, 210);
   assert.equal(new Set(gameFaqsEndTargets.map((entry) => entry.itemId).filter((itemId) => gameFaqsEquipment.some((item) => item.id === itemId))).size, 187);
   assert.deepEqual(uncovered, excludedSlugs.sort());
   assert.equal(asuraTargets.find((entry) => entry.basis === "end-inventory")?.targetQuantity, 2);
@@ -4512,6 +4512,24 @@ test("remaining single-source item paths are limited to explicit starting-equipm
   assert.deepEqual(itemAcquisitionPaths.filter((path) => path.sourceIds.length === 1).map((path) => path.id).sort(), expected);
   assert.ok(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.alexandria.dagger-zidane-starting-equipment")?.sourceIds.includes("ffwiki-dagger-weapon"));
   assert.deepEqual(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.cachusha-black-mage-village-synthesis")?.sourceIds, ["ffmaster-synthesis"]);
+});
+test("complete equipment inventory includes the nine formerly missing records with source-backed acquisition and ability routes", () => {
+  const expectedItems = [
+    "game-item.straw-hat", "game-item.mantra-band", "game-item.dark-hat", "game-item.pearl-armlet", "game-item.aloha-t-shirt",
+    "game-item.maximillian", "game-item.ancient-aroma", "game-item.maiden-prayer", "game-item.sandals",
+  ];
+  for (const itemId of expectedItems) {
+    const item = gameItems.find((entry) => entry.id === itemId);
+    assert.ok(item, `missing ${itemId}`);
+    assert.equal(item.category, "equipment");
+    assert.ok(item.sourceIds.length >= 2, `${itemId} needs independent provenance`);
+    assert.ok(itemAcquisitionPaths.some((path) => path.itemId === itemId), `${itemId} needs an acquisition path`);
+  }
+  assert.equal(gameItems.filter((item) => item.category === "equipment").length, 235);
+  assert.equal(itemAcquisitionPaths.filter((path) => expectedItems.includes(path.itemId)).length, 15);
+  assert.equal(equipmentAbilityClaims.filter((claim) => expectedItems.includes(claim.itemId)).length, 7);
+  assert.deepEqual(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.on-the-high-seas.aloha-t-shirt-dive-spot-three")?.quantity, 7);
+  assert.deepEqual(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.aloha-t-shirt-kupo-nut-reward")?.quantity, 1);
 });
 
 test("Burmecia Arch's Hi-Potion and Tent chests have item paths", () => {

@@ -3762,5 +3762,35 @@ export const sourceLinks: SourceLink[] = [
     "id": "ffwiki-dagger-weapon",
     "title": "Dagger (Final Fantasy IX weapon)",
     "url": "https://finalfantasy.fandom.com/wiki/Dagger_(Final_Fantasy_IX_weapon)"
+  },
+  {
+    "id": "ffwiki-southern-tropical-outfits",
+    "title": "Southern Tropical Outfits — Final Fantasy IX",
+    "url": "https://finalfantasy.fandom.com/wiki/Southern_Tropical_Outfits"
+  },
+  {
+    "id": "ffwiki-mantra-band",
+    "title": "Mantra Band (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Mantra_Band_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-dark-hat",
+    "title": "Dark Hat (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Dark_Hat_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-maximillian",
+    "title": "Maximillian (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Maximillian_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-ancient-aroma",
+    "title": "Ancient Aroma — Final Fantasy IX",
+    "url": "https://finalfantasy.fandom.com/wiki/Ancient_Aroma"
+  },
+  {
+    "id": "ffwiki-maiden-prayer",
+    "title": "Maiden Prayer — Final Fantasy IX",
+    "url": "https://finalfantasy.fandom.com/wiki/Maiden_Prayer"
   }
 ];
