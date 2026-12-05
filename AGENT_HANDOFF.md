@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-04
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** B09 Tetra Master objective/catalog split (main chunk 1,042.31 kB / 254.53 kB gzip)
+- **Latest content/QA milestone:** B04/B05 Kraken body loot identity reconciliation (76/76 focused tests passing)
 
 ## Goal and constraints
 
@@ -14,13 +14,13 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 ## Remote and local state
 
-`origin/main` contains work through `3c9a5bb`; local `main` includes milestones through `31312c4` plus this milestone commit. Do not redo the remote merge, and do not push or run GitHub Actions unless requested.
+`origin/main` contains work through `3c9a5bb`; local `main` includes milestones through `0905236` plus this milestone commit. Do not redo the remote merge, and do not push or run GitHub Actions unless requested.
 
 ## Latest completed content and verification work
 
-1. **Tetra Master loading split:** Moved the 100 lightweight card names, source IDs, and progress-objective records into `src/data/tetraMasterObjectives.ts`. `guide.ts` no longer imports the 2,022-route `tetraMasterCards` catalog during initial app startup; the detailed catalog remains lazy behind the Reference disclosure.
-2. **Bundle impact:** The main chunk fell from 1,237.44 kB / 265.41 kB gzip to 1,042.31 kB / 254.53 kB gzip. The deferred route catalog is 195.21 kB / 10.31 kB gzip. Existing `tetraMasterCards.ts` objective/source exports remain available for audit consumers.
-3. **Verification:** Typecheck, lint, 75 focused enemy/Tetra tests, data audit (0 errors; 191 warnings), production build, and diff check pass. Browser/a11y verification was not run; no user-visible behavior was changed.
+1. **Kraken body provenance:** Added `rpgclassics-kraken-bestiary` identity evidence to all seven item-bearing Kraken body slots: three steals and four drops. GameFAQs remains the exact slot-tier source; Opa-Til and Jegged retain rate/rarity scope.
+2. **Source register and guards:** Expanded the H–M source note, data-audit invariant, and enemy-catalog regression. Tentacle HP/side-loot conflicts remain separate and unchanged.
+3. **Scope:** Existing acquisition paths already cited RPGClassics, so catalog counts, availability, and encounter scope are unchanged. No gameplay/current-release verification occurred.
 
 ## Checks already run
 

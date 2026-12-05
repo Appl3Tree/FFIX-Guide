@@ -13635,6 +13635,12 @@ for (const expected of krakenBossLootPaths) {
     errors.push(`Kraken path ${expected.id} must match its one-time enemy slot, source rates, conditional outcome, and encounter provenance.`);
   }
 }
+const krakenBodyRecord = enemyRecords.find((enemy) => enemy.id === "enemy.kraken-memoria");
+const krakenBodySlots = [...(krakenBodyRecord?.steals ?? []), ...(krakenBodyRecord?.drops ?? [])].filter((slot) => slot.itemId);
+if (krakenBodySlots.length !== 7 || krakenBodySlots.some((slot) =>
+  !slot.sourceIds.includes("rpgclassics-kraken-bestiary") || !slot.sourceIds.includes("gamefaqs-memoria-71891"))) {
+  errors.push("Kraken's seven item-bearing body slots must preserve RPGClassics identity provenance and GameFAQs tier provenance.");
+}
 const krakenRightTentacle = enemyRecords.find((enemy) => enemy.id === "enemy.kraken-right-tentacle");
 const krakenLeftTentacle = enemyRecords.find((enemy) => enemy.id === "enemy.kraken-left-tentacle");
 const krakenLeftElixirSlot = krakenLeftTentacle?.steals.find((slot) => slot.itemId === "game-item.elixir" && slot.slot === "common");

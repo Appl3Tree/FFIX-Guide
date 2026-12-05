@@ -1037,6 +1037,16 @@ test("Kraken Left Tentacle retains RPGClassics Elixir identity without borrowing
   assert.match(slot?.note ?? "", /Very Common/);
   assert.match(slot?.note ?? "", /normalizes/);
 });
+test("RPGClassics cross-checks all Kraken body loot identities without supplying tiers", () => {
+  const enemy = enemyRecords.find((entry) => entry.id === "enemy.kraken-memoria");
+  const slots = [...(enemy?.steals ?? []), ...(enemy?.drops ?? [])].filter((entry) => entry.itemId);
+  assert.equal(slots.length, 7);
+  for (const slot of slots) {
+    assert.ok(slot.sourceIds.includes("rpgclassics-kraken-bestiary"));
+    assert.ok(slot.sourceIds.includes("gamefaqs-memoria-71891"));
+  }
+});
+
 
 
 

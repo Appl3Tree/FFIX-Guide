@@ -1,3 +1,5 @@
+**Latest source-only QA checkpoint (2026-12-04):** No owner setup changed. Added indexed RPGClassics identity evidence to all seven Kraken body item slots without borrowing tiers or changing tentacle conflicts. Generation, audit (0 errors; 191 warnings), typecheck, lint, 76/76 focused tests, build, and diff check pass. FFIX remains uninstalled with no CrossOver access.
+
 **Latest local performance checkpoint (2026-12-04):** No owner setup changed. Split lightweight Tetra Master progress records from the detailed route catalog, reducing the main chunk by 195.13 kB raw / 10.88 kB gzip. Typecheck, lint, 75/75 focused tests, audit (0 errors; 191 warnings), build, and diff check pass. Browser/a11y was not run; FFIX remains uninstalled with no CrossOver access.
 
 **Latest source-only QA checkpoint (2026-12-04):** No owner setup changed. Reconciled 33 registered RPGClassics loot identities plus Kraken Left Tentacle's Elixir and corrected Ipsen's bestiary-page scope without borrowing tiers or rates. Generation, audit (0 errors; 191 warnings), typecheck, lint, 288/288 tests, build, and diff check pass. FFIX remains uninstalled with no CrossOver access.

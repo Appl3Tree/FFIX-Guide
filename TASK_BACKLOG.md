@@ -1,3 +1,5 @@
+**Latest B04/B05 Kraken body loot identity reconciliation (2026-12-04):** Added indexed RPGClassics identity provenance to all seven item-bearing body slots, retaining GameFAQs tiers and separate tentacle conflicts. Audit/test guards pass with 76/76 focused tests and 802/802 linked slots.
+
 **Latest B09 Tetra Master objective/catalog split (2026-12-04):** Moved the lightweight 100-card progress objective list out of the 2,022-route catalog, eliminating the heavy catalog from initial `guide.ts` loading while preserving its public exports and lazy Reference UI. Main chunk dropped 195.13 kB raw and 10.88 kB gzip to 1,042.31/254.53 kB; detailed routes are a deferred 195.21/10.31 kB chunk. Typecheck, lint, 75/75 focused tests, 0-error audit, build, and diff check pass.
 
 **Latest B04/B05 registered RPGClassics loot/source-scope reconciliation (2026-12-04):** Added RPGClassics identity provenance to 33 item-bearing Bandersnatch/Cerberus/Hecteyes/Land Worm/Mistodon [B]/Abadon [B] slots and Kraken Left Tentacle's Elixir. Fixed Ipsen's shared T–Z source leak so each profile cites only its matching alphabetic page. GameFAQs tiers and Opa-Til rates remain distinct. Audit/test guards pass with 288/288 tests and 802/802 linked slots.
@@ -1288,6 +1290,7 @@ Alexandria North Street count review: added Kyokugen's Japanese town map, which 
 - **Dependencies:** B01 and B06.
 
 ### B04 — Build the enemy, encounter, and boss reference
+- **Latest milestone (2026-12-04):** Linked indexed RPGClassics item identities to all seven Kraken body loot slots while preserving GameFAQs tiers and separate tentacle conflicts; audit/test guards pass.
 - **Latest milestone (2026-12-04):** Reconciled 33 registered RPGClassics item identities plus Kraken Left Tentacle's Elixir, and corrected Ipsen's shared T–Z source leak so each enemy cites its matching alphabetic page; audit/test guards pass with 288/288 tests.
 - **Latest milestone (2026-12-04):** Linked RPGClassics item identities to all six Grand Dragon loot slots while preserving GameFAQs tier scope and existing encounter caveats; audit/test guards pass with 286/286 tests.
 - **Latest milestone (2026-12-04):** Linked RPGClassics item identities to all five Vepal Green loot slots while preserving GameFAQs tier scope and the separate Red Vepal profile; audit/test guards pass with 285/285 tests.

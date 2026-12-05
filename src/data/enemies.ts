@@ -5355,16 +5355,16 @@ const memoriaEnemyRecords: EnemyRecord[] = [
       ...sourcedStats([["MP", 3380], ["EXP", 0], ["AP", 10], ["Gil", 17376]], ["gamefaqs-memoria-71891"]),
     ],
     steals: [
-      memoriaLoot("common", "game-item.genji-helmet"),
-      memoriaLoot("uncommon", "game-item.wizard-rod"),
+      sourcedLoot("common", "game-item.genji-helmet", ["gamefaqs-memoria-71891", "rpgclassics-kraken-bestiary"]),
+      sourcedLoot("uncommon", "game-item.wizard-rod", ["gamefaqs-memoria-71891", "rpgclassics-kraken-bestiary"]),
       memoriaLoot("semi-rare", null, "Nothing"),
-      memoriaLoot("rare", "game-item.gluttons-robe"),
+      sourcedLoot("rare", "game-item.gluttons-robe", ["gamefaqs-memoria-71891", "rpgclassics-kraken-bestiary"]),
     ],
     drops: [
-      memoriaLoot("always", "game-item.phoenix-pinion"),
-      memoriaLoot("common", "game-item.phoenix-down"),
-      memoriaLoot("uncommon", "game-item.ether"),
-      memoriaLoot("rare", "game-item.elixir"),
+      sourcedLoot("always", "game-item.phoenix-pinion", ["gamefaqs-memoria-71891", "rpgclassics-kraken-bestiary"]),
+      sourcedLoot("common", "game-item.phoenix-down", ["gamefaqs-memoria-71891", "rpgclassics-kraken-bestiary"]),
+      sourcedLoot("uncommon", "game-item.ether", ["gamefaqs-memoria-71891", "rpgclassics-kraken-bestiary"]),
+      sourcedLoot("rare", "game-item.elixir", ["gamefaqs-memoria-71891", "rpgclassics-kraken-bestiary"]),
     ],
     facts: [
       memoriaFact("type", "Dragon"),

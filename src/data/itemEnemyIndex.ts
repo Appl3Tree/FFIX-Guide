@@ -13332,14 +13332,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.genji-helmet",
         "sourceIds": [
-          "gamefaqs-memoria-71891"
+          "gamefaqs-memoria-71891",
+          "rpgclassics-kraken-bestiary"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.wizard-rod",
         "sourceIds": [
-          "gamefaqs-memoria-71891"
+          "gamefaqs-memoria-71891",
+          "rpgclassics-kraken-bestiary"
         ]
       },
       {
@@ -13354,7 +13356,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "rare",
         "itemId": "game-item.gluttons-robe",
         "sourceIds": [
-          "gamefaqs-memoria-71891"
+          "gamefaqs-memoria-71891",
+          "rpgclassics-kraken-bestiary"
         ]
       }
     ],
@@ -13363,28 +13366,32 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "always",
         "itemId": "game-item.phoenix-pinion",
         "sourceIds": [
-          "gamefaqs-memoria-71891"
+          "gamefaqs-memoria-71891",
+          "rpgclassics-kraken-bestiary"
         ]
       },
       {
         "slot": "common",
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
-          "gamefaqs-memoria-71891"
+          "gamefaqs-memoria-71891",
+          "rpgclassics-kraken-bestiary"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "gamefaqs-memoria-71891"
+          "gamefaqs-memoria-71891",
+          "rpgclassics-kraken-bestiary"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.elixir",
         "sourceIds": [
-          "gamefaqs-memoria-71891"
+          "gamefaqs-memoria-71891",
+          "rpgclassics-kraken-bestiary"
         ]
       }
     ]

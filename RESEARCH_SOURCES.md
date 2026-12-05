@@ -1,3 +1,8 @@
+## Kraken body loot identity cross-check (2026-12-04)
+
+- The indexed [RPGClassics H–M bestiary](https://shrines.rpgclassics.com/psx/ffix/bestiary3.shtml) result lists Kraken's Genji Helmet, Wizard Rod, and Glutton's Robe steals plus Phoenix Pinion, Phoenix Down, Ether, and Elixir drops. Linked those identities to all seven item-bearing body slots.
+- RPGClassics does not provide the structured Common/Uncommon/Rare positions used here; GameFAQs' Memoria table remains the exact tier source. Opa-Til and Jegged retain their rate/rarity roles in item paths. Tentacle evidence and side conflicts remain separate.
+
 ## Registered RPGClassics loot identity and Ipsen source-scope reconciliation (2026-12-04)
 
 - Linked existing RPGClassics item-identity evidence to all item-bearing Bandersnatch (4), Cerberus (6), Hecteyes (6), Land Worm (7), Mistodon [B] (4), and Abadon [B] (6) structured slots. GameFAQs remains the exact slot/tier source; Opa-Til remains the rate source where present.
