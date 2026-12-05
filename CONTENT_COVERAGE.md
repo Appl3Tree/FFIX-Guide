@@ -1,3 +1,5 @@
+**Latest B02/B05 Disc IV Zorlin Shape timing resolution (2026-12-05):** The positive Caves of Narshe Disc IV Daguerreo listing now has a source-reported `limited-window`. Conflicting Disc III-only/omission tables and both published prices remain visible; the guide still requires displayed-stock confirmation.
+
 **Latest B02/B05 Daguerreo Gold Choker timing resolution (2026-12-05):** The disputed Gold Choker recipe now has a source-reported Disc III `limited-window` at Daguerreo. Positive dated rows and extensive seller-table omissions remain visible together; the guide does not claim current live stock or release/build parity.
 
 **Latest B02/B05 Fossil Roo Remedy timing resolution (2026-12-05):** The source-conflicted 300-Gil Treasure Hunter Remedy route now uses the same published pre-final-Gargant `limited-window` as the other inner-shop copies. Positive seller tables and GameFAQs omissions remain visible; the route is not attributed to Mogki/Kuppo or Stiltzkin, and live stock/release parity remain unverified.

@@ -1,3 +1,5 @@
+**Latest published-source Zorlin Shape checkpoint (2026-12-05):** No owner setup changed. Reclassified Caves of Narshe's Disc IV Daguerreo listing as `limited-window` while preserving seller-table and price conflicts plus unverified live stock/release parity. FFIX remains uninstalled with no CrossOver or gameplay access.
+
 **Latest published-source Gold Choker checkpoint (2026-12-05):** No owner setup changed. Reclassified the disputed Daguerreo recipe as a source-reported Disc III `limited-window` while preserving seller-table omissions and unverified active stock/release parity. FFIX remains uninstalled with no CrossOver or gameplay access.
 
 **Latest published-source Fossil Roo checkpoint (2026-12-05):** No owner setup changed. Reclassified the disputed Treasure Hunter Remedy route as source-reported `limited-window` before the final Gargant while preserving GameFAQs' seller-table omissions. FFIX remains uninstalled with no CrossOver or gameplay access.

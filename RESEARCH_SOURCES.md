@@ -1,3 +1,9 @@
+## Disc IV Zorlin Shape timing resolution (2026-12-05)
+
+- Caves of Narshe's item page and directly labeled Disc IV Daguerreo map table both list Zorlin Shape for 6,000 Gil; they are same-publisher evidence rather than independent corroboration.
+- Reclassified that published opportunity as `limited-window`. Gamers Wiki, Final Fantasy Wiki, Rapla, Opa-Til, GameFAQs, RPGClassics, Cour89, and Gamer Guides date the Daguerreo sale to Disc III or omit it from changed Disc IV stock.
+- Preserved GameFAQs' 2,300-Gil shop-table conflict against the 6,000-Gil item/other-source price. Active stock and release/build parity remain unverified. No gameplay or CrossOver access occurred.
+
 ## Daguerreo Gold Choker timing resolution (2026-12-05)
 
 - Separated timing evidence from seller certainty. Jegged, Final Fantasy Wiki, VGKAMI, and Vriske explicitly list Gold Choker at Daguerreo on Disc III; FF9Guide.info identifies Final Fantasy Wiki as its lineage.

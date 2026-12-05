@@ -16935,7 +16935,7 @@ if (
 ) {
   errors.push("Daguerreo must preserve EliteGrindLab's source-reported stock cutoff separately from its disputed Obelisk ability claim, isolate Rune Blade's documented Iai Strike opportunity, and link Kain's Lance/Battle Boots alternatives.");
 }
-const zorlinShapeDisc4Candidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.zorlin-shape-daguerreo-candidate");
+const zorlinShapeDisc4Candidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.zorlin-shape-daguerreo-shop");
 const zorlinShapeItem = gameItems.find((item) => item.id === "game-item.zorlin-shape");
 const disc4UpdatedShopsObjective = objectivesById.get("disc-4.return-to-gaia.updated-shops");
 const disc4ReturnShopSection = walkthroughChapters
@@ -16945,11 +16945,11 @@ const disc4ZorlinShopStep = disc4ReturnShopSection?.steps.find((step) => step.id
 const gamersWikiLimitedItemsSource = sources.find((source) => source.id === "gamerswiki-limited-items");
 const gamersWikiLimitedItemsLink = sourceLinks.find((source) => source.id === "gamerswiki-limited-items");
 if (
-  zorlinShapeDisc4Candidate?.availability !== "window-unverified" ||
-  !zorlinShapeDisc4Candidate.conditions?.includes("Gamers Wiki's Disc III-only shop-equipment list") ||
+  zorlinShapeDisc4Candidate?.availability !== "limited-window" ||
+  !zorlinShapeDisc4Candidate.conditions?.includes("source-reported Disc IV opportunity") ||
+  !zorlinShapeDisc4Candidate.conditions.includes("seller and price conflicts") ||
+  !zorlinShapeDisc4Candidate.conditions.includes("active stock and release/build parity remain unverified") ||
   !zorlinShapeDisc4Candidate.sourceIds.includes("gamefaqs-equipment-33383") ||
-  !zorlinShapeDisc4Candidate.conditions.includes("GameFAQs' directly opened PlayStation Equipment List row prices Zorlin Shape at 6,000 Gil") ||
-  !zorlinShapeDisc4Candidate.conditions.includes("this item-list omission is table-only counterevidence, not a live-menu check") ||
   !zorlinShapeDisc4Candidate.sourceIds.includes("gamerswiki-limited-items") ||
   !zorlinShapeDisc3Path?.sourceIds.includes("gamefaqs-equipment-33383") ||
   !zorlinShapeDisc3Path.conditions.includes("directly opened PlayStation Equipment List also prices Zorlin Shape at 6,000 Gil") ||
@@ -16973,7 +16973,7 @@ if (
   !sources.find((source) => source.id === "gamefaqs-equipment-33383")?.notes.includes("the directly opened item row names Daguerreo on Disc III only") ||
   !gamersWikiLimitedItemsLink
 ) {
-  errors.push("Gamers Wiki's Disc III-only Zorlin Shape and Tiger Fangs rows must be linked across the disputed Disc IV candidates, Disc III paths, items, Disc IV objective, walkthrough, citation registry, and audit without promoting the seller windows to verified.");
+  errors.push("Gamers Wiki's Disc III-only Zorlin Shape and Tiger Fangs rows must remain linked across the conflicted Disc IV routes, Disc III paths, items, objective, walkthrough, and citations; Zorlin Shape may retain Caves of Narshe's limited Disc IV window without claiming live stock.");
 }
 const finalStockAbilityWarning = missablesById.get("missable.disc-3.preparing-to-leave.final-stock-ability-review");
 const finalStockAbilityObjective = objectives.find((objective) => objective.id === "disc-3.preparing-to-leave.final-stock-ability-review");

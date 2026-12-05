@@ -16,6 +16,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `e79f21f` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
+## Latest Disc IV Zorlin Shape timing milestone
+
+Reclassified Caves of Narshe's 6,000-Gil Disc IV Daguerreo Zorlin Shape route from `window-unverified` to `limited-window`. Its item page and directly labeled Disc IV map table agree but share one publisher. Numerous other published tables date the sale to Disc III or omit it from changed Disc IV stock, and GameFAQs has a 2,300/6,000-Gil price conflict. The guide preserves those seller and price conflicts and requires a displayed-stock check; active stock and release/build parity remain unverified. FFIX remains uninstalled with no CrossOver or gameplay access.
+
 ## Latest Daguerreo Gold Choker timing milestone
 
 Reclassified the disputed 1,300-Gil Gold Choker synthesis route from `window-unverified` to `limited-window`. Jegged, Final Fantasy Wiki, VGKAMI, and Vriske explicitly date the positive Daguerreo claim to Disc III; FF9Guide.info is derivative of the Wiki row. Numerous detailed tables omit Daguerreo while listing other sellers, so active stock remains disputed and the walkthrough retains a displayed-menu check. Release/build parity remains unverified. FFIX remains uninstalled with no CrossOver or gameplay access.

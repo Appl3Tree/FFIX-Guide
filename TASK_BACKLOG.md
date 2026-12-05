@@ -1,3 +1,5 @@
+**Latest B02/B05 Disc IV Zorlin Shape timing resolution (2026-12-05):** Modeled Caves of Narshe's directly dated Disc IV Daguerreo claim as a `limited-window` route while preserving same-publisher lineage, extensive Disc III/omission counterevidence, and the 2,300/6,000-Gil price conflict. Active stock and release/build parity remain unverified.
+
 **Latest B02/B05 Daguerreo Gold Choker timing resolution (2026-12-05):** Separated dated opportunity from live-stock certainty. Explicit Disc III positive rows support a `limited-window` Daguerreo route; extensive table omissions preserve the seller conflict and displayed-menu check. FF9Guide.info remains marked derivative of Final Fantasy Wiki.
 
 **Latest B02/B05 Fossil Roo Remedy timing resolution (2026-12-05):** Separated seller certainty from route timing. Remedy's Treasure Hunter listing remains disputed against GameFAQs omissions, but four positive Disc II tables and the existing inner-route cutoff support a `limited-window` classification before the final Gargant. The route remains separate from Mogki/Kuppo and Stiltzkin.
