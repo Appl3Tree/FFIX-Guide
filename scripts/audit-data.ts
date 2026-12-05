@@ -16789,7 +16789,14 @@ const newlyIndexedEquipmentAbilities: Record<string, string[]> = {
   "game-item.mythril-helm": ["Antibody", "Insomniac"],
   "game-item.barbut": ["Alert", "Dragon Killer"],
   "game-item.bronze-vest": ["Jelly"],
+  "game-item.running-shoes": ["Auto-Haste", "Auto-Potion", "Haste"],
 };
+const supportAbilityNames = new Set(supportAbilityMastery.map((entry) => entry.abilityName));
+const claimedAbilityNames = new Set(equipmentAbilityClaims.map((claim) => claim.abilityName));
+for (const abilityName of supportAbilityNames) {
+  if (!claimedAbilityNames.has(abilityName)) errors.push(`Support ability ${abilityName} needs at least one source-backed equipment ability claim.`);
+}
+
 for (const [itemId, abilityNames] of Object.entries(newlyIndexedEquipmentAbilities)) {
   for (const abilityName of abilityNames) {
     if (!equipmentAbilityClaims.some((claim) => claim.itemId === itemId && claim.abilityName === abilityName)) {

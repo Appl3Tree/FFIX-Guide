@@ -6292,6 +6292,15 @@ export const sources = [
     accessed: "2026-12-05",
     notes: "Exact blue-cross answer-target profile: Level 11, 594 HP, 376 MP, 23,852 EXP, 0 Gil, Wind weakness, Earth immunity, and no ordinary loot. Attacking it selects False even if the attack misses; group-casting invalidates the response. The EXP field is retained as a source-table stat, not promised per answer encounter.",
   },
+  {
+    id: "ffwiki-running-shoes",
+    title: "Running Shoes (Final Fantasy IX)",
+    publisher: "Final Fantasy Wiki",
+    url: "https://finalfantasy.fandom.com/wiki/Running_Shoes_(Final_Fantasy_IX)",
+    accessed: "2026-12-05",
+    notes: "Equipment cross-check listing Running Shoes as teaching Auto-Haste, Auto-Potion, and Haste. RPGClassics independently lists Running Shoes for Auto-Haste, while GameFAQs/Xenomic lists all three abilities; these are published equipment-table claims, not direct current-release verification.",
+  },
+
 ] as const;
 
 export type GuideSource = (typeof sources)[number];

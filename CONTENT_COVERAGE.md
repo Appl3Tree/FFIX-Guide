@@ -1,3 +1,5 @@
+**Latest B05/B06 Running Shoes ability completion (2026-12-05):** Running Shoes now carries Auto-Haste and Auto-Potion claims in addition to Haste, using GameFAQs/Xenomic, RPGClassics, and Final Fantasy Wiki with source-specific roles. All 63 modeled Support Ability names now have at least one equipment claim. The compact Ability index contains 422 claims; focused tests and the 0-error audit pass.
+
 **Latest B04/B05 Epitaph-mirror Peridot provenance (2026-12-05):** Four Vivi/Quina Epitaph mirror Peridot slots now have source-scoped identity corroboration from GameFAQs and Caves of Narshe. Final Fantasy Wiki remains the exact tier/stat source, and the other 45 mirror item-bearing slots remain single-source boundaries. Generated references, typecheck, and focused tests pass.
 
 **Latest B10 Firestore Rules emulator verification (2026-12-05):** Installed a user-local Java runtime and ran the previously blocked Firestore emulator suite. All 5 Rules checks pass, covering owner access/revision and rejection of unauthenticated, cross-user, malformed-envelope, invalid-schema/timestamp, and wrong-guide operations. Production sync remains unverified.

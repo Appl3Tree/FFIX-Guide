@@ -1,3 +1,5 @@
+**Latest B05/B06 Running Shoes ability completion (2026-12-05):** Filled the catalog's only Support Ability name with no equipment claim: Running Shoes now teaches source-backed Auto-Haste and Auto-Potion as well as Haste. New audit/test coverage enforces at least one equipment source for all 63 modeled Support Abilities. Scope is 422 ability claims across 804 sources; generation, focused tests, typecheck, and audit pass.
+
 **Latest B04/B05 Epitaph-mirror Peridot provenance (2026-12-05):** Cross-checked Vivi and Quina mirror Peridot steals/drops with registered GameFAQs and Caves of Narshe evidence, preserving FFWiki's tier/stat role and all 45 non-Peridot mirror slots as FFWiki-only boundaries. Generation, typecheck, and focused tests pass.
 
 **Latest B10 Firestore Rules emulator verification (2026-12-05):** The Firestore emulator suite is now locally runnable with a user-local Temurin 21 runtime. `npm run test:rules` passes 5/5 access/envelope validation checks. Production Firebase configuration, auth, deployed Rules, and real multi-device verification remain open.

@@ -2678,6 +2678,25 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     ]
   },
   {
+    "itemId": "game-item.running-shoes",
+    "abilityName": "Auto-Haste",
+    "sourceIds": [
+      "gamefaqs-items-71891",
+      "gamefaqs-item-locations-54996",
+      "rpgclassics-abilities",
+      "ffwiki-running-shoes"
+    ]
+  },
+  {
+    "itemId": "game-item.running-shoes",
+    "abilityName": "Auto-Potion",
+    "sourceIds": [
+      "gamefaqs-items-71891",
+      "gamefaqs-item-locations-54996",
+      "ffwiki-running-shoes"
+    ]
+  },
+  {
     "itemId": "game-item.emerald",
     "abilityName": "Haste",
     "sourceIds": [

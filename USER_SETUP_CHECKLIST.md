@@ -1,3 +1,5 @@
+**Latest B05/B06 Running Shoes ability completion (2026-12-05):** No owner setup changed. Added source-backed Running Shoes Auto-Haste/Auto-Potion claims and a guard requiring equipment coverage for every modeled Support Ability. Generated index, focused tests, typecheck, and audit pass; no gameplay occurred.
+
 **Latest B04/B05 Epitaph-mirror Peridot provenance (2026-12-05):** No owner setup changed. GameFAQs and Caves of Narshe now corroborate item identity only for Vivi/Quina Epitaph mirror Peridot steals/drops; Final Fantasy Wiki remains exact tier/stat provenance. Generated references, typecheck, and focused tests pass; no gameplay occurred.
 
 **Latest B10 Firestore Rules emulator verification (2026-12-05):** No owner setup changed. A user-local Temurin 21 runtime unblocked the local Firestore emulator suite; `npm run test:rules` passes 5/5. Owner-controlled production Firebase config/auth/deployment and real multi-device behavior remain pending.

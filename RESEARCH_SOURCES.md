@@ -1,3 +1,8 @@
+## Running Shoes support-ability cross-check (2026-12-05)
+
+- GameFAQs' item references and Xenomic's PlayStation Item Location Guide list Running Shoes with Auto-Haste, Auto-Potion, and Haste. Final Fantasy Wiki independently lists all three; RPGClassics' Support Ability table specifically lists Running Shoes as Auto-Haste's equipment source.
+- Added the two missing support claims without changing acquisition or mastery semantics. These are published original-game equipment-table claims; current-release behavior remains unverified. A completeness guard now requires all 63 modeled Support Ability names to have an equipment claim.
+
 ## Epitaph mirror Peridot source reconciliation (2026-12-05)
 
 - Existing registered GameFAQs Enemy List and Caves of Narshe Peridot list both name Vivi and Quina's Epitaph mirrors as Peridot steal/drop sources. Added them only to each form's uncommon steal and common drop Peridot slots and the generated acquisition paths.

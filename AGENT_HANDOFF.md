@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-05
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Compact Ability Reference index (188 enemies, 252 encounters, 880/880 loot slots, 2,493 paths, 803 sources)
+- **Latest content/QA milestone:** Running Shoes support-ability completion (188 enemies, 252 encounters, 880/880 loot slots, 2,493 paths, 422 ability claims, 804 sources)
 
 ## Goal and constraints
 
@@ -15,6 +15,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 ## Remote and local state
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` contains later unpushed source-research and QA commits. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+
+## Latest B05/B06 Running Shoes ability milestone
+
+Added the missing Auto-Haste and Auto-Potion equipment claims to Running Shoes alongside Haste. GameFAQs/Xenomic and Final Fantasy Wiki list all three; RPGClassics independently names Running Shoes for Auto-Haste. A repository-wide audit and regression test now require every one of the 63 modeled Support Ability names to have at least one source-backed equipment claim. The generated compact Ability index now carries 422 claims; focused tests, typecheck, audit, and whitespace checks pass. No gameplay or current-release verification occurred.
 
 ## Latest B04/B05 Epitaph-mirror Peridot provenance
 

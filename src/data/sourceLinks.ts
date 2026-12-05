@@ -3878,4 +3878,10 @@ export const sourceLinks: SourceLink[] = [
     "title": "False — Ragtime Mouse answer target",
     "url": "https://finalfantasy.fandom.com/wiki/False"
   },
+  {
+    "id": "ffwiki-running-shoes",
+    "title": "Running Shoes (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Running_Shoes_(Final_Fantasy_IX)"
+  },
+
 ];
