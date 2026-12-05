@@ -16,6 +16,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `e79f21f` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
+## Latest B09 deferred-item bundle check
+
+Built-preview network evidence: the Overview requested only the main JS/CSS bundle; opening Reference added `ReferenceView`; opening Items and equipment then added `ItemAbilityReference`, `abilityMastery`, and the `items` data chunk. The 1.82-MB raw item chunk remains large once requested, but it is not part of the initial Overview load. No loading-boundary defect was found; granular item-data splitting remains an optional performance improvement.
+
 ## Latest B09 true-browser-zoom capability check
 
 Tried Chromium's `Control++` shortcut five times against the built local preview. `innerWidth`, `outerWidth`, `devicePixelRatio`, and `visualViewport.scale` remained `1365`, `1365`, `1.25`, and `1`; the headless browser does not expose browser-UI zoom. This is not a true 200% browser-zoom result and no layout defect was observed. The existing 200% root-text-resize/reflow review remains the available local evidence; manual browser-UI zoom, screen-reader, and physical-device verification still require an interactive environment.

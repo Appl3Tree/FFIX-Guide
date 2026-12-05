@@ -1,3 +1,5 @@
+**Latest B09 deferred-item bundle check (2026-12-05):** In the built local preview, Overview requested only main JS/CSS; Reference added its view chunk; expanding Items and equipment then requested `ItemAbilityReference`, `abilityMastery`, and the item-data chunk. The large deferred chunk is not an initial-load cost. No loading-boundary defect was observed.
+
 **Latest B09 true-browser-zoom capability check (2026-12-05):** Headless Chromium ignored five `Control++` attempts (all viewport/scale metrics unchanged), so it cannot provide true browser-UI 200% zoom evidence. Existing root-text-resize reflow remains valid but distinct; interactive zoom, screen-reader, and physical-device review remain open.
 
 **Latest B02/B05 Disc III Ipsen Coronet timing resolution (2026-12-05):** Kumool's 4,400-Gil Coronet now carries source-reported Disc III `limited-window` status. Detailed omission tables, the incomplete TozAnarkand mapping, the displayed-stock check, and separate Moorock recovery remain visible; Disc IV continuation is unverified.
