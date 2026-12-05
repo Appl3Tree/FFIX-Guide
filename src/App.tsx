@@ -269,7 +269,6 @@ function profileOptionLabel(profile: PlaythroughProfile, profiles: PlaythroughPr
 function App() {
   const [library, setLibrary] = useState<ProgressLibrary>(() => readLibrary());
   const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
-  const [isMobileLayout, setIsMobileLayout] = useState(() => typeof window.matchMedia === "function" && window.matchMedia("(max-width: 800px)").matches);
   const sync = useCloudSync(library, setLibrary);
   const [view, setView] = useState<View>(() => readView());
   const [guideSources, setGuideSources] = useState<readonly GuideSource[] | null>(null);
@@ -336,16 +335,6 @@ function App() {
     const handleHash = () => setView(readView());
     window.addEventListener("hashchange", handleHash);
     return () => window.removeEventListener("hashchange", handleHash);
-  }, []);
-  useEffect(() => {
-    const query = window.matchMedia("(max-width: 800px)");
-    const updateLayout = () => {
-      setIsMobileLayout(query.matches);
-      if (!query.matches) setMobileNavOpen(false);
-    };
-    updateLayout();
-    query.addEventListener("change", updateLayout);
-    return () => query.removeEventListener("change", updateLayout);
   }, []);
 
   useEffect(() => {
@@ -630,7 +619,6 @@ function App() {
       </a>
       <Sidebar
         activeView={view}
-        isMobileLayout={isMobileLayout}
         mobileOpen={mobileNavOpen}
         onNavigate={navigate}
         onClose={() => {
@@ -806,24 +794,22 @@ function AteBranchChoiceDialog({ events, onCancel, onConfirm }: {
 
 function Sidebar({
   activeView,
-  isMobileLayout,
   mobileOpen,
   onNavigate,
   onClose,
 }: {
   activeView: View;
-  isMobileLayout: boolean;
   mobileOpen: boolean;
   onNavigate: (view: View) => void;
   onClose: () => void;
 }) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    if (isMobileLayout && mobileOpen) closeButtonRef.current?.focus();
-  }, [isMobileLayout, mobileOpen]);
+    if (mobileOpen) closeButtonRef.current?.focus();
+  }, [mobileOpen]);
 
   return (
-    <aside className={`sidebar ${mobileOpen ? "is-open" : ""}`} aria-label="Main navigation" inert={isMobileLayout && !mobileOpen ? true : undefined}>
+    <aside className={`sidebar ${mobileOpen ? "is-open" : ""}`} aria-label="Main navigation">
       <button ref={closeButtonRef} className="mobile-close" aria-label="Close navigation" onClick={onClose}><X size={18} /></button>
       <div className="brand-lockup">
         <div className="brand-crest" aria-hidden="true"><span>IX</span><i /></div>
