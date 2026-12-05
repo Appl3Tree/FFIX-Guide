@@ -1429,6 +1429,36 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://finalfantasy.fandom.com/wiki/Antlion_(Final_Fantasy_IX)"
   },
   {
+    "id": "ffwiki-masked-man",
+    "title": "Masked Man (boss)",
+    "url": "https://finalfantasy.fandom.com/wiki/Masked_Man_(boss)"
+  },
+  {
+    "id": "ffwiki-prison-cage",
+    "title": "Prison Cage",
+    "url": "https://finalfantasy.fandom.com/wiki/Prison_Cage"
+  },
+  {
+    "id": "ffwiki-plant-brain",
+    "title": "Plant Brain",
+    "url": "https://finalfantasy.fandom.com/wiki/Plant_Brain"
+  },
+  {
+    "id": "ffwiki-black-waltz-1",
+    "title": "Black Waltz 1",
+    "url": "https://finalfantasy.fandom.com/wiki/Black_Waltz_1"
+  },
+  {
+    "id": "ffwiki-sealion",
+    "title": "Sealion (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Sealion_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-beatrix-boss",
+    "title": "Beatrix (Final Fantasy IX boss)",
+    "url": "https://finalfantasy.fandom.com/wiki/Beatrix_(Final_Fantasy_IX_boss)"
+  },
+  {
     "id": "cavesofnarshe-lindblum-walkthrough",
     "title": "Back on the World Map — Lindblum Plateau walkthrough",
     "url": "https://www.cavesofnarshe.com/ff9/walkthrough.php?chapter=1-7"

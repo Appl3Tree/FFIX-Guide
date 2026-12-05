@@ -13,7 +13,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-alexandria-79143",
       "jegged-prima-vista",
       "rpgclassics-primavista",
-      "gamefaqs-walkthrough-15690"
+      "gamefaqs-walkthrough-15690",
+      "ffwiki-masked-man"
     ],
     "encounterIds": [
       "encounter.alexandria.masked-man-opening"
@@ -91,6 +92,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-evil-forest-71891",
       "jegged-evil-forest",
+      "ffwiki-prison-cage",
       "steam-achievements"
     ],
     "encounterIds": [
@@ -172,7 +174,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-evil-forest-71891",
       "jegged-evil-forest",
-      "opatil-steal-list"
+      "opatil-steal-list",
+      "ffwiki-prison-cage"
     ],
     "encounterIds": [
       "encounter.evil-forest.prison-cage-vivi"
@@ -255,6 +258,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-evil-forest-71891",
       "jegged-evil-forest",
+      "ffwiki-plant-brain",
       "gamefaqs-evil-forest-79143",
       "gamerguides-evil-forest",
       "vgkami-evil-forest",
@@ -968,7 +972,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "rpgclassics-ice-cavern",
       "gamefaqs-ice-cavern-79143",
       "kamigame-ice-cavern-boss",
-      "gamerguides-ice-cavern"
+      "gamerguides-ice-cavern",
+      "ffwiki-black-waltz-1"
     ],
     "encounterIds": [
       "encounter.ice-cavern.black-waltz-1-sealion"
@@ -1051,7 +1056,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-ice-cavern",
       "rpgclassics-ice-cavern",
       "gamefaqs-ice-cavern-79143",
-      "kamigame-ice-cavern-boss"
+      "kamigame-ice-cavern-boss",
+      "ffwiki-sealion"
     ],
     "encounterIds": [
       "encounter.ice-cavern.black-waltz-1-sealion"
@@ -3208,7 +3214,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-return-to-alexandria-castle",
       "gamerguides-alexandria-castle-2",
       "elitegrindlab-missables",
-      "gamefaqs-boss-guide-31490"
+      "gamefaqs-boss-guide-31490",
+      "ffwiki-beatrix-boss"
     ],
     "encounterIds": [
       "encounter.return-to-alexandria.beatrix"

@@ -1,3 +1,9 @@
+## Early bosses Final Fantasy Wiki stat cross-check (2026-12-04)
+
+- Registered Final Fantasy Wiki pages for [Masked Man](https://finalfantasy.fandom.com/wiki/Masked_Man_(boss)), [Prison Cage](https://finalfantasy.fandom.com/wiki/Prison_Cage), [Plant Brain](https://finalfantasy.fandom.com/wiki/Plant_Brain), [Black Waltz 1](https://finalfantasy.fandom.com/wiki/Black_Waltz_1), [Sealion](https://finalfantasy.fandom.com/wiki/Sealion_(Final_Fantasy_IX)), and [Beatrix](https://finalfantasy.fandom.com/wiki/Beatrix_(Final_Fantasy_IX_boss)).
+- Upgraded 28 core stats to `cross-checked` while preserving Masked Man (`188`/`160` HP), Prison Cage Vivi (`533`/`513` HP), and Alexandria Beatrix (`3,352`/`5,709` HP) disagreements. Added explicit payout disputes: Masked Man `0`/`805 Gil`, Black Waltz 1 `339`/`134 Gil`, and Sealion `0`/`5 AP` plus `0`/`205 Gil`.
+- Preserved missing-field boundaries: Masked Man, Prison Cage Vivi, and Plant Brain pages do not display AP where the current record has a value, so those AP claims remain single-source. Final Fantasy Wiki loot tables were reviewed but did not replace existing tier/rate semantics. No live gameplay or release-specific verification occurred.
+
 ## Nova Dragon, Soulcage, Hilgigars, Cleyra Antlion, and Meltigemini Final Fantasy Wiki stat cross-check (2026-12-04)
 
 - Registered Final Fantasy Wiki pages for [Nova Dragon](https://finalfantasy.fandom.com/wiki/Nova_Dragon_(Final_Fantasy_IX)), [Soulcage](https://finalfantasy.fandom.com/wiki/Soulcage), [Hilgigars](https://finalfantasy.fandom.com/wiki/Hilgigars), [Antlion](https://finalfantasy.fandom.com/wiki/Antlion_(Final_Fantasy_IX)), and [Meltigemini](https://finalfantasy.fandom.com/wiki/Meltigemini).

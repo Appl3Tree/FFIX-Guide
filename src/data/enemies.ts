@@ -5759,13 +5759,13 @@ const alexandriaEnemyRecords: EnemyRecord[] = [
     name: "Masked Man (opening Baku)",
     encounterIds: ["encounter.alexandria.masked-man-opening"],
     stats: [
-      { field: "level", value: 1, sourceIds: ["gamefaqs-alexandria-71891", "jegged-prima-vista"], verification: "cross-checked" },
-      { field: "HP", value: 188, sourceIds: ["gamefaqs-alexandria-71891", "jegged-prima-vista"], verification: "disputed" },
+      { field: "level", value: 1, sourceIds: ["gamefaqs-alexandria-71891", "jegged-prima-vista", "ffwiki-masked-man"], verification: "cross-checked" },
+      { field: "HP", value: 188, sourceIds: ["gamefaqs-alexandria-71891", "jegged-prima-vista", "ffwiki-masked-man"], verification: "disputed" },
       { field: "HP", value: 160, sourceIds: ["gamefaqs-walkthrough-15690"], verification: "disputed" },
-      { field: "MP", value: 223, sourceIds: ["gamefaqs-alexandria-71891"], verification: "single-source" },
-      { field: "EXP", value: 0, sourceIds: ["gamefaqs-alexandria-71891"], verification: "single-source" },
+      ...crossCheckedStats([["MP", 223], ["EXP", 0]], ["gamefaqs-alexandria-71891", "ffwiki-masked-man"]),
       { field: "AP", value: 0, sourceIds: ["gamefaqs-alexandria-71891"], verification: "single-source" },
-      { field: "Gil", value: 0, sourceIds: ["gamefaqs-alexandria-71891"], verification: "single-source" },
+      { field: "Gil", value: 0, sourceIds: ["gamefaqs-alexandria-71891"], verification: "disputed" },
+      { field: "Gil", value: 805, sourceIds: ["ffwiki-masked-man"], verification: "disputed" },
     ],
     steals: [
       sourcedLoot("common", "game-item.potion", ["gamefaqs-alexandria-71891"]),
@@ -5795,10 +5795,10 @@ const alexandriaEnemyRecords: EnemyRecord[] = [
     preparationGuidance: maskedManPreparationGuidance,
     routeObjectiveIds: ["disc-1.alexandria.masked-man-steals"],
     notes: [
-      "GameFAQs 71891 and Jegged list 188 HP, while GheddonLN's older FAQ lists 160 HP for the opening Baku battle. The discrepancy is preserved; the older guide does not establish whether it reflects a different release or a table error.",
+      "GameFAQs 71891, Jegged, and Final Fantasy Wiki list 188 HP, while GheddonLN's older FAQ lists 160 HP; both claims remain disputed. Final Fantasy Wiki corroborates Level 1, 223 MP, and 0 EXP but reports 805 Gil against GameFAQs' 0; AP remains unsupported by the wiki table.",
       "RPGClassics identifies the Masked Man as Baku after this encounter. Its later Crash Site fight has its own profile and different steal table.",
     ],
-  }, alexandriaChapterId, maskedManSources, ["missable.disc-1.alexandria.masked-man-steals"], ["cutoff.alexandria.masked-man-steals"]),
+  }, alexandriaChapterId, [...maskedManSources, "ffwiki-masked-man"], ["missable.disc-1.alexandria.masked-man-steals"], ["cutoff.alexandria.masked-man-steals"]),
 ];
 
 const evilForestEnemyRecords: EnemyRecord[] = [
@@ -5807,12 +5807,8 @@ const evilForestEnemyRecords: EnemyRecord[] = [
     name: "Prison Cage (Garnet)",
     encounterIds: ["encounter.evil-forest.prison-cage-garnet"],
     stats: [
-      { field: "level", value: 2, sourceIds: ["gamefaqs-evil-forest-71891"], verification: "single-source" },
-      { field: "HP", value: 513, sourceIds: evilForestBossSources, verification: "cross-checked" },
-      { field: "MP", value: 1083, sourceIds: ["gamefaqs-evil-forest-71891"], verification: "single-source" },
-      { field: "EXP", value: 0, sourceIds: ["gamefaqs-evil-forest-71891"], verification: "single-source" },
-      { field: "AP", value: 0, sourceIds: ["gamefaqs-evil-forest-71891"], verification: "single-source" },
-      { field: "Gil", value: 0, sourceIds: ["gamefaqs-evil-forest-71891"], verification: "single-source" },
+      ...crossCheckedStats([["level", 2], ["MP", 1083], ["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-evil-forest-71891", "ffwiki-prison-cage"]),
+      { field: "HP", value: 513, sourceIds: [...evilForestBossSources, "ffwiki-prison-cage"], verification: "cross-checked" },
     ],
     steals: [
       evilForestLoot("common", null, "Nothing"), evilForestLoot("uncommon", null, "Nothing"),
@@ -5834,19 +5830,16 @@ const evilForestEnemyRecords: EnemyRecord[] = [
     preparationGuidance: prisonCageSequencePreparationGuidance,
     routeObjectiveIds: ["disc-1.evil-forest.getting-emotional"],
     notes: ["The first scripted boss fight begins with Zidane in Trance and is the supported Steam Getting Emotional trigger."],
-  }, evilForestChapterId, [...evilForestBossSources, "steam-achievements"]),
+  }, evilForestChapterId, [...evilForestBossSources, "ffwiki-prison-cage", "steam-achievements"]),
   chapterBoss({
     id: "enemy.prison-cage-vivi",
     name: "Prison Cage (Vivi)",
     encounterIds: ["encounter.evil-forest.prison-cage-vivi"],
     stats: [
-      { field: "level", value: 2, sourceIds: ["gamefaqs-evil-forest-71891"], verification: "single-source" },
-      { field: "HP", value: 533, sourceIds: ["gamefaqs-evil-forest-71891"], verification: "disputed" },
+      ...crossCheckedStats([["level", 2], ["MP", 1186], ["EXP", 0], ["Gil", 436]], ["gamefaqs-evil-forest-71891", "ffwiki-prison-cage"]),
+      { field: "HP", value: 533, sourceIds: ["gamefaqs-evil-forest-71891", "ffwiki-prison-cage"], verification: "disputed" },
       { field: "HP", value: 513, sourceIds: ["jegged-evil-forest"], verification: "disputed" },
-      { field: "MP", value: 1186, sourceIds: ["gamefaqs-evil-forest-71891"], verification: "single-source" },
-      { field: "EXP", value: 0, sourceIds: ["gamefaqs-evil-forest-71891"], verification: "single-source" },
       { field: "AP", value: 3, sourceIds: ["gamefaqs-evil-forest-71891"], verification: "single-source" },
-      { field: "Gil", value: 436, sourceIds: ["gamefaqs-evil-forest-71891"], verification: "single-source" },
     ],
     steals: [
       sourcedLoot("common", "game-item.broadsword", prisonCageViviStealSources),
@@ -5869,21 +5862,17 @@ const evilForestEnemyRecords: EnemyRecord[] = [
     preparationGuidance: prisonCageSequencePreparationGuidance,
     routeObjectiveIds: ["disc-1.evil-forest.prison-cage-steals"],
     notes: [
-      "The two sources disagree on the second battle's HP: GameFAQs lists 533 and Jegged repeats 513. Both values are preserved without assuming cross-release parity.",
+      "GameFAQs and Final Fantasy Wiki list 533 HP for the second form, while Jegged repeats 513; both values remain disputed. Final Fantasy Wiki corroborates Level 2, 1,186 MP, 0 EXP, and 436 Gil but displays no AP value.",
       "GameFAQs and enemy tables list Broadsword as Common and Leather Wrist as Uncommon. Jegged reports 70%/23% per connected attempt, while Opa-Til lists 100%/25%; these rates remain source-specific.",
     ],
-  }, evilForestChapterId, prisonCageViviStealSources, ["missable.disc-1.evil-forest.prison-cage-steals"], ["cutoff.evil-forest.escape"]),
+  }, evilForestChapterId, [...prisonCageViviStealSources, "ffwiki-prison-cage"], ["missable.disc-1.evil-forest.prison-cage-steals"], ["cutoff.evil-forest.escape"]),
   chapterBoss({
     id: "enemy.plant-brain",
     name: "Plant Brain",
     encounterIds: ["encounter.evil-forest.plant-brain"],
     stats: [
-      { field: "level", value: 7, sourceIds: ["gamefaqs-evil-forest-71891"], verification: "single-source" },
-      { field: "HP", value: 916, sourceIds: evilForestBossSources, verification: "cross-checked" },
-      { field: "MP", value: 1431, sourceIds: ["gamefaqs-evil-forest-71891"], verification: "single-source" },
-      { field: "EXP", value: 0, sourceIds: ["gamefaqs-evil-forest-71891"], verification: "single-source" },
+      ...crossCheckedStats([["level", 7], ["HP", 916], ["MP", 1431], ["EXP", 0], ["Gil", 468]], ["gamefaqs-evil-forest-71891", "ffwiki-plant-brain"]),
       { field: "AP", value: 5, sourceIds: ["gamefaqs-evil-forest-71891"], verification: "single-source" },
-      { field: "Gil", value: 468, sourceIds: ["gamefaqs-evil-forest-71891"], verification: "single-source" },
     ],
     steals: [
       sourcedLoot("common", "game-item.eye-drops", plantBrainEyeDropsStealSources),
@@ -5910,7 +5899,7 @@ const evilForestEnemyRecords: EnemyRecord[] = [
     preparationGuidance: plantBrainPreparationGuidance,
     routeObjectiveIds: ["disc-1.evil-forest.plant-brain-steals", "disc-1.evil-forest.plant-brain-drops"],
     notes: ["GameFAQs and Jegged agree on 916 HP. The Hellplant/Plant Brain type is not assigned because the inspected boss table does not list a type.", "GameFAQs lists one guaranteed Phoenix Down and Common/Uncommon/Rare Potion slots. Jegged lists a guaranteed Phoenix Down and conditional Potion rates of 37.5%, 12.5%, and 0.4% under different rarity labels; the extra drops remain chance-based and exact slot mapping is unresolved.", "GameFAQs and Gamer Guides label Plant Brain's Iron Helm steal Uncommon; Jegged labels it Rare and reports 6% per connected attempt. The Eye Drops Common label is consistent across the inspected tables. Keep the Iron Helm rarity and odds source-scoped; no normalized rate is asserted."],
-  }, evilForestChapterId, [...evilForestBossSources, "gamefaqs-evil-forest-79143", "gamerguides-evil-forest", "vgkami-evil-forest", "gamefaqs-no-equipment-29826", "gamefaqs-perfect-game-41181"], ["missable.disc-1.evil-forest.plant-brain-steals"], ["cutoff.evil-forest.escape"]),
+  }, evilForestChapterId, [...evilForestBossSources, "ffwiki-plant-brain", "gamefaqs-evil-forest-79143", "gamerguides-evil-forest", "vgkami-evil-forest", "gamefaqs-no-equipment-29826", "gamefaqs-perfect-game-41181"], ["missable.disc-1.evil-forest.plant-brain-steals"], ["cutoff.evil-forest.escape"]),
   chapterBoss({
     id: "enemy.baku-crash-site",
     name: "Baku (Prima Vista Crash Site)",
@@ -6093,12 +6082,9 @@ const iceCavernEnemyRecords: EnemyRecord[] = [
     name: "Black Waltz 1",
     encounterIds: ["encounter.ice-cavern.black-waltz-1-sealion"],
     stats: [
-      { field: "level", value: 2, sourceIds: ["gamefaqs-ice-cavern-71891", "jegged-ice-cavern"], verification: "cross-checked" },
-      { field: "HP", value: 229, sourceIds: ["gamefaqs-ice-cavern-71891", "jegged-ice-cavern"], verification: "cross-checked" },
-      { field: "MP", value: 9999, sourceIds: ["gamefaqs-ice-cavern-71891"], verification: "single-source" },
-      { field: "EXP", value: 0, sourceIds: ["gamefaqs-ice-cavern-71891"], verification: "single-source" },
-      { field: "AP", value: 5, sourceIds: ["gamefaqs-ice-cavern-71891"], verification: "single-source" },
-      { field: "Gil", value: 339, sourceIds: ["gamefaqs-ice-cavern-71891"], verification: "single-source" },
+      ...crossCheckedStats([["level", 2], ["HP", 229], ["MP", 9999], ["EXP", 0], ["AP", 5]], ["gamefaqs-ice-cavern-71891", "ffwiki-black-waltz-1"]),
+      { field: "Gil", value: 339, sourceIds: ["gamefaqs-ice-cavern-71891"], verification: "disputed" },
+      { field: "Gil", value: 134, sourceIds: ["ffwiki-black-waltz-1"], verification: "disputed" },
     ],
     steals: [
       sourcedLoot("common", "game-item.remedy", ["gamefaqs-ice-cavern-71891", "jegged-ice-cavern"]),
@@ -6126,19 +6112,18 @@ const iceCavernEnemyRecords: EnemyRecord[] = [
     ],
     preparationGuidance: iceCavernBossPreparationGuidance,
     routeObjectiveIds: [iceCavernStealsObjectiveId, iceCavernDropsObjectiveId],
-    notes: ["The regular battle guides agree on level 2 and 229 HP. The checked sources identify this as a solo Zidane fight; the original PlayStation data has not been compared against remastered releases."],
-  }, iceCavernChapterId, iceCavernPreparationSources, [iceCavernStealsMissableId], [iceCavernStealsCutoffId]),
+    notes: ["GameFAQs, Jegged, and Final Fantasy Wiki agree on Level 2 and 229 HP; Final Fantasy Wiki also corroborates MP, EXP, and AP but reports 134 Gil against GameFAQs' 339. Both Gil claims remain source-scoped. The checked sources identify this as a solo Zidane fight; original PlayStation data has not been compared against remastered releases."],
+  }, iceCavernChapterId, [...iceCavernPreparationSources, "ffwiki-black-waltz-1"], [iceCavernStealsMissableId], [iceCavernStealsCutoffId]),
   chapterBoss({
     id: "enemy.sealion",
     name: "Sealion",
     encounterIds: ["encounter.ice-cavern.black-waltz-1-sealion"],
     stats: [
-      { field: "level", value: 3, sourceIds: ["gamefaqs-ice-cavern-71891", "jegged-ice-cavern"], verification: "cross-checked" },
-      { field: "HP", value: 472, sourceIds: ["gamefaqs-ice-cavern-71891", "jegged-ice-cavern"], verification: "cross-checked" },
-      { field: "MP", value: 9999, sourceIds: ["gamefaqs-ice-cavern-71891"], verification: "single-source" },
-      { field: "EXP", value: 0, sourceIds: ["gamefaqs-ice-cavern-71891"], verification: "single-source" },
-      { field: "AP", value: 0, sourceIds: ["gamefaqs-ice-cavern-71891"], verification: "single-source" },
-      { field: "Gil", value: 0, sourceIds: ["gamefaqs-ice-cavern-71891"], verification: "single-source" },
+      ...crossCheckedStats([["level", 3], ["HP", 472], ["MP", 9999], ["EXP", 0]], ["gamefaqs-ice-cavern-71891", "ffwiki-sealion"]),
+      { field: "AP", value: 0, sourceIds: ["gamefaqs-ice-cavern-71891"], verification: "disputed" },
+      { field: "AP", value: 5, sourceIds: ["ffwiki-sealion"], verification: "disputed" },
+      { field: "Gil", value: 0, sourceIds: ["gamefaqs-ice-cavern-71891"], verification: "disputed" },
+      { field: "Gil", value: 205, sourceIds: ["ffwiki-sealion"], verification: "disputed" },
     ],
     steals: [
       sourcedLoot("common", "game-item.ether", ["gamefaqs-ice-cavern-71891", "jegged-ice-cavern"]),
@@ -6169,7 +6154,7 @@ const iceCavernEnemyRecords: EnemyRecord[] = [
     preparationGuidance: iceCavernBossPreparationGuidance,
     routeObjectiveIds: [iceCavernStealsObjectiveId, iceCavernDropsObjectiveId],
     notes: ["Orb-color behavior differs between the two walkthroughs: GameFAQs lists Blizzard and then Blizzara across phases, while Jegged gives regular attacks in blue and Blizzard in yellow. The exact spell timing is left source-specific."],
-  }, iceCavernChapterId, iceCavernSealionSources, [iceCavernStealsMissableId], [iceCavernStealsCutoffId]),
+  }, iceCavernChapterId, [...iceCavernSealionSources, "ffwiki-sealion"], [iceCavernStealsMissableId], [iceCavernStealsCutoffId]),
 ];
 
 const grottoEnemyRecords: EnemyRecord[] = [
@@ -8585,7 +8570,11 @@ const allEnemyRecords: EnemyRecord[] = [
     id: "enemy.beatrix-alexandria",
     name: "Beatrix (Alexandria)",
     encounterIds: ["encounter.return-to-alexandria.beatrix"],
-    stats: sourcedStats([["HP", 3352], ["MP", 4203], ["level", 19], ["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-return-to-alexandria-71891"]),
+    stats: [
+      ...crossCheckedStats([["MP", 4203], ["level", 19], ["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-return-to-alexandria-71891", "ffwiki-beatrix-boss"]),
+      { field: "HP", value: 3352, sourceIds: ["gamefaqs-return-to-alexandria-71891"], verification: "disputed" },
+      { field: "HP", value: 5709, sourceIds: ["ffwiki-beatrix-boss"], verification: "disputed" },
+    ],
     steals: [
       sourcedLoot("common", "game-item.phoenix-down", alexandriaBeatrixBossSources),
       sourcedLoot("uncommon", "game-item.ice-brand", alexandriaBeatrixBossSources),
@@ -8615,8 +8604,8 @@ const allEnemyRecords: EnemyRecord[] = [
       sourceIds: alexandriaBeatrixPreparationSources,
     },
     routeObjectiveIds: [alexandriaBeatrixStealsObjectiveId],
-    notes: ["The published HP, MP, level, and steal tiers here come from GameFAQs' PlayStation walkthrough table. The older GameFAQs Boss Guide reuses Cleyra's Thunder Gloves instead of Alexandria's Survival Vest; its Medium rating is retained only as a subjective difficulty label. The other linked walkthroughs support the encounter and steal targets; release-specific battle behavior has not been audited."],
-  }, returnToAlexandriaChapterId, alexandriaBeatrixPreparationSources, [alexandriaBeatrixStealsMissableId], [alexandriaBeatrixStealsCutoffId]),
+    notes: ["Final Fantasy Wiki independently corroborates Alexandria Beatrix's Level 19, 4,203 MP, and 0 EXP/AP/Gil but reports 5,709 HP against GameFAQs' 3,352; both HP claims remain disputed. The older GameFAQs Boss Guide reuses Cleyra's Thunder Gloves instead of Alexandria's Survival Vest; its Medium rating is retained only as a subjective difficulty label. The other linked walkthroughs support the encounter and steal targets; release-specific battle behavior has not been audited."],
+  }, returnToAlexandriaChapterId, [...alexandriaBeatrixPreparationSources, "ffwiki-beatrix-boss"], [alexandriaBeatrixStealsMissableId], [alexandriaBeatrixStealsCutoffId]),
   chapterBoss({
     id: "enemy.ralvuimago",
     name: "Ralvuimago",

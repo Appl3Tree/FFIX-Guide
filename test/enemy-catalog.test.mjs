@@ -1252,6 +1252,30 @@ test("Final Fantasy Wiki cross-checks remaining major boss core stats without co
   assert.ok(nova?.stats.some((entry) => entry.field === "HP" && entry.value === 54940 && entry.verification === "disputed" && entry.sourceIds.includes("ffwiki-nova-dragon")));
   assert.ok(nova?.stats.some((entry) => entry.field === "HP" && entry.value === 54941 && entry.verification === "disputed"));
 });
+test("Final Fantasy Wiki cross-checks early boss stats and preserves payout/HP source conflicts", () => {
+  const checks = [
+    ["enemy.masked-man-opening", "ffwiki-masked-man", [["level", 1], ["MP", 223], ["EXP", 0]]],
+    ["enemy.prison-cage-garnet", "ffwiki-prison-cage", [["level", 2], ["HP", 513], ["MP", 1083], ["EXP", 0], ["AP", 0], ["Gil", 0]]],
+    ["enemy.prison-cage-vivi", "ffwiki-prison-cage", [["level", 2], ["MP", 1186], ["EXP", 0], ["Gil", 436]]],
+    ["enemy.plant-brain", "ffwiki-plant-brain", [["level", 7], ["HP", 916], ["MP", 1431], ["EXP", 0], ["Gil", 468]]],
+    ["enemy.black-waltz-1", "ffwiki-black-waltz-1", [["level", 2], ["HP", 229], ["MP", 9999], ["EXP", 0], ["AP", 5]]],
+    ["enemy.sealion", "ffwiki-sealion", [["level", 3], ["HP", 472], ["MP", 9999], ["EXP", 0]]],
+    ["enemy.beatrix-alexandria", "ffwiki-beatrix-boss", [["level", 19], ["MP", 4203], ["EXP", 0], ["AP", 0], ["Gil", 0]]],
+  ];
+  for (const [enemyId, sourceId, stats] of checks) {
+    const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    assert.ok(enemy?.sourceIds.includes(sourceId), `${enemyId} omits ${sourceId}`);
+    for (const [field, value] of stats) {
+      const claim = enemy?.stats.find((entry) => entry.field === field && entry.value === value);
+      assert.equal(claim?.verification, "cross-checked", `${enemyId} ${field}`);
+      assert.ok(claim?.sourceIds.includes(sourceId), `${enemyId} ${field} omits ${sourceId}`);
+    }
+  }
+  assert.ok(enemyRecords.find((entry) => entry.id === "enemy.masked-man-opening")?.stats.some((entry) => entry.field === "Gil" && entry.value === 805 && entry.verification === "disputed"));
+  assert.ok(enemyRecords.find((entry) => entry.id === "enemy.prison-cage-vivi")?.stats.some((entry) => entry.field === "HP" && entry.value === 533 && entry.sourceIds.includes("ffwiki-prison-cage") && entry.verification === "disputed"));
+  assert.ok(enemyRecords.find((entry) => entry.id === "enemy.sealion")?.stats.some((entry) => entry.field === "AP" && entry.value === 5 && entry.verification === "disputed"));
+  assert.ok(enemyRecords.find((entry) => entry.id === "enemy.beatrix-alexandria")?.stats.some((entry) => entry.field === "HP" && entry.value === 5709 && entry.verification === "disputed"));
+});
 
 
 
