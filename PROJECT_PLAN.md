@@ -1,3 +1,5 @@
+**Latest B04 published enemy-list identity coverage (2026-12-05):** Normalized comparison of the 51 named identities on Final Fantasy Wiki’s main FFIX enemy/boss list against 197 model records found zero missing names. This is an identity-list boundary, not complete encounter, loot, stat, or release verification.
+
 **Latest B04 remaining Steiner forms and stage Bomb (2026-12-05):** Added Pole Room Steiner, final-escape Steiner, the distinct scripted Bomb, two exact first-form steal paths, and their fixed encounters. IGN corroborates the three Steiner forms' Level/HP/MP; other fields remain source-scoped and no AP was inferred.
 
 **Latest B04 Steiner stage-rematch trio (2026-12-05):** Added the absent second Prima Vista stage fight with separate Steiner #6, Haagen, and Weimar profiles. All fields retain FFWiki-only provenance; blank AP and no-loot table boundaries remain explicit.

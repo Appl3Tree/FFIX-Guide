@@ -1,3 +1,8 @@
+## Published FFIX enemy/boss identity-list coverage check (2026-12-05)
+
+- Compared 51 named identities from Final Fantasy Wiki's main FFIX enemy/boss list against the 197 modeled records after the Prima Vista stage additions. Normalized-name comparison returned no missing identity.
+- This is list-coverage evidence only. It does not establish every encounter, form, stat, loot slot, platform variant, or current-release behavior.
+
 ## Remaining Steiner forms and Prima Vista Bomb slice (2026-12-05)
 
 - Final Fantasy Wiki distinguishes Steiner #5 Pole Room (1/169/523; Leather Hat and Silk Shirt steals), #6 stage rematch (1/167/620), and #9 final escape (1/162/770), each with 0 EXP/Gil where displayed and blank AP. IGN independently corroborates all three Level/HP/MP triples.

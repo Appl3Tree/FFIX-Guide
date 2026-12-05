@@ -1,3 +1,5 @@
+**Latest B04 published enemy-list identity coverage (2026-12-05):** The current 197-record bestiary now covers every named identity in the reviewed 51-name Final Fantasy Wiki main enemy/boss list. Continue encounter, provenance, and version-scope reconciliation.
+
 **Latest B04 remaining Steiner forms and stage Bomb (2026-12-05):** Completed all three opening Steiner forms and the separate stage Bomb, plus Leather Hat/Silk Shirt Pole Room steal paths. Strict source and blank-AP boundaries remain intact.
 
 **Latest B04 Steiner stage-rematch trio (2026-12-05):** Added the full fixed Steiner/Haagen/Weimar stage formation and three no-loot profiles; kept their table-only stats and blank AP boundaries strict.

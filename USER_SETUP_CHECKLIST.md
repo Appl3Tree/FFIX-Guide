@@ -1,3 +1,5 @@
+**Latest B04 published enemy-list identity coverage (2026-12-05):** No owner setup changed. The reviewed published enemy/boss identity list now has no modeled-name gaps; gameplay verification remains open.
+
 **Latest B04 remaining Steiner forms and stage Bomb (2026-12-05):** No owner setup changed. Added source-only distinct stage forms and linked Pole Room steals; no gameplay occurred.
 
 **Latest B04 Steiner stage-rematch trio (2026-12-05):** No owner setup changed. Added source-only stage-rematch records with strict blank-AP/no-loot boundaries; no gameplay occurred.
