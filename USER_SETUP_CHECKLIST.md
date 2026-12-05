@@ -1,3 +1,5 @@
+**Latest B09 keyboard accessibility QA checkpoint (2026-12-04):** No owner setup changed. Added mobile drawer Tab/Shift+Tab focus wrapping and Escape close with opener-focus restoration, plus persistent audit checks. Live Chromium at 320 px passes with zero WCAG A/AA axe violations and no overflow; 295/295 tests, lint, typecheck, audit, build, and diff check pass. Manual screen-reader, true zoom, and physical-device review remain open.
+
 **Latest source-data QA checkpoint (2026-12-04):** No owner setup changed. All 2,404 acquisition paths now own independent deduplicated source arrays (87 alias groups / 521 records removed), with audit/regression guards. Runtime identity check, 132/132 focused tests, lint, typecheck, 0-error audit (191 warnings), build, and diff check pass. No gameplay or release claim changed.
 
 **Latest source-data QA checkpoint (2026-12-04):** No owner setup changed. All 332 game items now own independent deduplicated source arrays; audit/regression guards reject shared mutable lists. Runtime identity check, 295/295 tests, lint, typecheck, 0-error audit (191 warnings), build, and diff check pass. No gameplay or release claim changed.

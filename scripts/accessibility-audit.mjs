@@ -856,6 +856,16 @@ try {
     expanded: document.querySelector(".mobile-menu")?.getAttribute("aria-expanded"),
     drawerVisibility: getComputedStyle(document.querySelector(".sidebar")).visibility,
   })`);
+  await keyboardPage.keyboard.press("Shift+Tab");
+  const mobileLoopBackwardFocus = await keyboardPage.evaluate(`document.activeElement?.className`);
+  await keyboardPage.keyboard.press("Tab");
+  const mobileLoopForwardFocus = await keyboardPage.evaluate(`document.activeElement?.getAttribute("aria-label")`);
+  await keyboardPage.keyboard.press("Escape");
+  const mobileEscapeFocus = await keyboardPage.evaluate(`({
+    label: document.activeElement?.getAttribute("aria-label"),
+    expanded: document.querySelector(".mobile-menu")?.getAttribute("aria-expanded"),
+  })`);
+  await keyboardPage.keyboard.press("Enter");
   await keyboardPage.keyboard.press("Enter");
   const mobileCloseFocus = await keyboardPage.evaluate(`({
     label: document.activeElement?.getAttribute("aria-label"),
@@ -864,9 +874,11 @@ try {
   })`);
   const mobileDrawerPass = mobileClosedFocus.label === "Open navigation" && mobileClosedFocus.drawerVisibility === "hidden" &&
     mobileOpenFocus.label === "Close navigation" && mobileOpenFocus.expanded === "true" && mobileOpenFocus.drawerVisibility === "visible" &&
+    mobileLoopBackwardFocus === "nav-link " && mobileLoopForwardFocus === "Close navigation" &&
+    mobileEscapeFocus.label === "Open navigation" && mobileEscapeFocus.expanded === "false" &&
     mobileCloseFocus.label === "Open navigation" && mobileCloseFocus.expanded === "false";
   if (!mobileDrawerPass) failureCount += 1;
-  console.log(JSON.stringify({ route: "keyboard-bypass-and-mobile-drawer", width: 320, skipLinkPass, mobileDrawerPass, skipLinkBefore, skipLinkAfter, mobileClosedFocus, mobileOpenFocus, mobileCloseFocus }));
+  console.log(JSON.stringify({ route: "keyboard-bypass-and-mobile-drawer", width: 320, skipLinkPass, mobileDrawerPass, skipLinkBefore, skipLinkAfter, mobileClosedFocus, mobileOpenFocus, mobileLoopBackwardFocus, mobileLoopForwardFocus, mobileEscapeFocus, mobileCloseFocus }));
   await keyboardPage.close();
 
 

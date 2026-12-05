@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-04
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** B05 acquisition-path source-array ownership guard (2,404/2,404 independent source lists)
+- **Latest content/QA milestone:** B09 mobile drawer focus containment and Escape close regression
 
 ## Goal and constraints
 
@@ -14,13 +14,13 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 ## Remote and local state
 
-The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `a9c86a8` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `1984ded` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
 ## Latest completed content and verification work
 
-1. **Acquisition-path source ownership:** Runtime audit found 87 shared `sourceIds` array identities spanning 521 of 2,404 acquisition paths. Final path normalization now copies/deduplicates every source list; all 2,404 paths own independent arrays.
-2. **Permanent guards:** `scripts/audit-data.ts` and `test/item-paths.test.mjs` reject shared mutable path source arrays and duplicate source IDs. This extends the existing 332/332 game-item ownership guard across the complete item model.
-3. **Verification:** Direct runtime check reports 2,404 paths and 2,404 source-array identities with zero duplicate IDs. Focused item-path tests pass 132/132; lint, typecheck, 0-error audit (191 warnings), production build, and `git diff --check` pass. No acquisition fact, source role, or availability changed.
+1. **Mobile focus containment:** Open mobile navigation now traps Tab/Shift+Tab within its Close button and seven route buttons; Escape closes the drawer and restores focus to Open navigation. This prevents keyboard focus from moving into obscured page controls behind the scrim.
+2. **Persistent regression:** `scripts/accessibility-audit.mjs` now checks backward/forward focus wrapping and Escape restoration in addition to skip-link, closed-drawer ordering, and open/close focus transfer at 320 px.
+3. **Verification:** Live Chromium production-preview proof observed Close navigation -> last route -> Close navigation wrapping, then Escape -> Open navigation with `aria-expanded=false`; zero WCAG A/AA axe violations and no overflow. Full tests pass 295/295; lint, typecheck, 0-error audit (191 warnings), build, and diff check pass. Manual screen-reader, true zoom, and physical-device review remain open.
 
 ## Checks already run
 
@@ -29,9 +29,9 @@ The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.gi
 - `npm run typecheck` — passed.
 - `npm run lint` — passed.
 - Focused item-path tests — passed (132/132 tests, 0 failures); prior full suite remains 295/295.
-- `npm run build` — passed (main 1,043.07 kB / 254.86 kB gzip; items 1,792.89 kB / 244.76 kB gzip; existing large-chunk advisory remains).
+- `npm run build` — passed (main 1,043.60 kB / 255.06 kB gzip; CSS 108.73 kB / 19.51 kB gzip; existing large-chunk advisory remains).
 - `git diff --check` — passed.
-- Live Chromium mobile keyboard audit — passed at 320 px: closed drawer hidden from Tab order; Open navigation -> Close navigation focus on Enter; Close navigation -> Open navigation focus restoration on Enter; skip link focuses `#main-content` while preserving `#walkthrough`; zero WCAG A/AA axe violations and zero horizontal overflow.
+- Live Chromium focus-containment proof — passed at 320 px: Shift+Tab wraps Close navigation to the final route, Tab wraps back to Close navigation, Escape closes and restores Open navigation; zero WCAG A/AA axe violations and zero overflow.
 - B10 cloud schema/reconciliation tests — passed (14/14). `npm run test:rules` did not start because Java is unavailable; prior 5/5 Firestore emulator evidence is historical and production Rules remain unverified.
 
 Note: Direct outbound HTTP fetches to external FFIX guide domains fail with `ECONNRESET` in the current Linux environment; new external source cross-checks require reachable web access.
