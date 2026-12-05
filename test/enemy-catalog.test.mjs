@@ -77,8 +77,8 @@ test("Evil Forest tactical notes preserve the GameFAQs Enemy List guidance", () 
 test("King Leo stage record preserves the forced formation, empty loot, and HP conflict", () => {
   const encounter = enemyEncounters.find((entry) => entry.id === "encounter.alexandria.king-leo-stage");
   const kingLeo = enemyRecords.find((entry) => entry.id === "enemy.king-leo-stage");
-  assert.deepEqual(encounter?.formation, [{ enemyId: "enemy.king-leo-stage", quantity: 1 }]);
-  assert.match(encounter?.notes.join(" ") ?? "", /Benero and Zenero/);
+  assert.deepEqual(encounter?.formation, [{ enemyId: "enemy.king-leo-stage", quantity: 1 }, { enemyId: "enemy.zenero-stage", quantity: 1 }, { enemyId: "enemy.benero-stage", quantity: 1 }]);
+  assert.match(encounter?.notes.join(" ") ?? "", /All three now have separately inspected combat tables/);
   assert.equal(kingLeo?.kind, "boss");
   assert.deepEqual(kingLeo?.steals, []);
   assert.deepEqual(kingLeo?.drops, []);
@@ -86,6 +86,15 @@ test("King Leo stage record preserves the forced formation, empty loot, and HP c
   assert.ok(kingLeo?.stats.some((claim) => claim.field === "HP" && claim.value === 188 && claim.verification === "disputed" && claim.sourceIds.includes("video-games-museum-king-leo-26767")));
   assert.equal(kingLeo?.stats.some((claim) => claim.field === "AP"), false);
   assert.match(kingLeo?.strategies[0]?.detail ?? "", /SFX.*do not damage/i);
+  for (const [id, hp, sourceId] of [["enemy.zenero-stage", 32, "ffwiki-zenero-stage"], ["enemy.benero-stage", 28, "ffwiki-benero-stage"]]) {
+    const component = enemyRecords.find((entry) => entry.id === id);
+    assert.equal(component?.kind, "boss");
+    assert.equal(component?.stats.find((claim) => claim.field === "HP" && claim.value === hp)?.sourceIds.includes(sourceId), true);
+    assert.deepEqual(component?.steals, []);
+    assert.deepEqual(component?.drops, []);
+    assert.equal(component?.stats.some((claim) => claim.field === "AP"), false);
+  }
+  assert.equal(enemyRecords.find((entry) => entry.id === "enemy.zenero-stage")?.stats.every((claim) => claim.verification === "cross-checked"), true);
 });
 
 test("Cleyra Antlion preparation is shared by the bestiary and pre-fight chapter section", () => {
@@ -1842,7 +1851,7 @@ test("remaining single-source boss stats stay single-source only where published
 });
 test("catalog-wide single-source stat boundaries stay limited to documented AP, friendly-form, arena-form, omitted-field, and FFWiki-only new-enemy claims", () => {
   const newlyAddedWikiOnlyEnemyIds = new Set([
-    "enemy.type-c", "enemy.epitaph", "enemy.yan", "enemy.ring-leader", "enemy.armodullahan",
+    "enemy.type-c", "enemy.epitaph", "enemy.yan", "enemy.ring-leader", "enemy.armodullahan", "enemy.king-leo-stage", "enemy.benero-stage",
     "enemy.zidane-mirror", "enemy.dagger-mirror", "enemy.vivi-mirror", "enemy.steiner-mirror",
     "enemy.freya-mirror", "enemy.quina-mirror", "enemy.eiko-mirror", "enemy.amarant-mirror",
     "enemy.ragtime-mouse", "enemy.ragtime-true", "enemy.ragtime-false",
@@ -1856,7 +1865,7 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
   const grouped = Object.fromEntries(Object.entries(Object.groupBy(baselineClaims, ({ enemy }) => `${enemy.kind}:${enemy.chapterId.split(".")[0]}`))
     .map(([key, entries]) => [key, entries.length]));
   assert.equal(baselineClaims.length, 71);
-  assert.equal(newWikiOnlyClaims.length, 62);
+  assert.equal(newWikiOnlyClaims.length, 71);
   assert.ok(newWikiOnlyClaims.every(({ stat }) => stat.sourceIds.length === 1 && stat.sourceIds[0].startsWith("ffwiki-")));
   const ringLeader = enemyRecords.find((entry) => entry.id === "enemy.ring-leader");
   for (const [field, value] of [["level", 51], ["HP", 9569]]) {

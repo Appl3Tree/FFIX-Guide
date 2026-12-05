@@ -1,3 +1,8 @@
+## Prima Vista King Leo/Zenero/Benero stage-trio completion (2026-12-05)
+
+- Final Fantasy Wiki's three component pages identify the forced Prima Vista stage formation and individually list King Leo (Level 1, 186 HP, 373 MP), Zenero (1/32/149), and Benero (1/28/149), with 0 EXP/Gil, blank AP, no loot, no rewards, no escape, and non-damaging SFX.
+- OpaTil independently matches all five modeled Zenero core fields but lists 0 AP where Wiki is blank; AP is not modeled. King Leo retains the separate published 188-HP walkthrough claim. Benero awaits an independent table cross-check.
+
 ## King Leo Prima Vista stage-boss slice (2026-12-05)
 
 - Final Fantasy Wiki identifies King Leo as Baku's scripted stage-boss role in a fixed formation with Benero/Zenero. Its table gives Level 1, 186 HP, 373 MP, 0 EXP, 0 Gil, no AP field, no loot, no rewards, no escape, and the no-damage SFX boundary.

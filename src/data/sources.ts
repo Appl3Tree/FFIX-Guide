@@ -2306,6 +2306,31 @@ export const sources = [
   },
 
   {
+    id: "ffwiki-zenero-stage",
+    title: "Zenero (boss)",
+    publisher: "Final Fantasy Wiki",
+    url: "https://finalfantasy.fandom.com/wiki/Zenero_(boss)",
+    accessed: "2026-12-05",
+    notes: "Stage-battle profile reporting Zenero at Level 1, 32 HP, 149 MP, 0 EXP, and 0 Gil with no displayed AP, nothing to steal or drop, no rewards, and no escape. It identifies the fixed Prima Vista formation with King Leo and Benero and says SFX does no damage.",
+  },
+  {
+    id: "opatil-zenero-stage",
+    title: "Zenero — FF9 monster details",
+    publisher: "OpaTil FF9 Walkthrough and Strategy Guide",
+    url: "http://ff9.opatil.com/mons/003.html",
+    accessed: "2026-12-05",
+    notes: "Indexed Zenero entry independently lists Level 1, 32 HP, 149 MP, 0 AP, 0 EXP, 0 Gil, no steal items, and the Scissors/Fighter actions. Used to corroborate the five fields shared with Final Fantasy Wiki; its 0 AP cannot corroborate Wiki's blank AP field.",
+  },
+  {
+    id: "ffwiki-benero-stage",
+    title: "Benero (boss)",
+    publisher: "Final Fantasy Wiki",
+    url: "https://finalfantasy.fandom.com/wiki/Benero_(boss)",
+    accessed: "2026-12-05",
+    notes: "Stage-battle profile reporting Benero at Level 1, 28 HP, 149 MP, 0 EXP, and 0 Gil with no displayed AP, nothing to steal or drop, no rewards, and no escape. It identifies the fixed Prima Vista formation with King Leo and Zenero and says SFX does no damage.",
+  },
+
+  {
     id: "ffwiki-prison-cage",
     title: "Prison Cage",
     publisher: "Final Fantasy Wiki",

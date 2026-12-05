@@ -640,12 +640,12 @@ const alexandriaEncounters: EnemyEncounter[] = [
     chapterId: alexandriaChapterId,
     location: "Prima Vista stage during I Want to Be Your Canary",
     kind: "boss",
-    formation: [{ enemyId: "enemy.king-leo-stage", quantity: 1 }],
-    sourceIds: ["ffwiki-king-leo", "gamefaqs-alexandria-71891"],
+    formation: [{ enemyId: "enemy.king-leo-stage", quantity: 1 }, { enemyId: "enemy.zenero-stage", quantity: 1 }, { enemyId: "enemy.benero-stage", quantity: 1 }],
+    sourceIds: ["ffwiki-king-leo", "ffwiki-zenero-stage", "ffwiki-benero-stage", "gamefaqs-alexandria-71891"],
     objectiveIds: [],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The stage formation includes King Leo with Benero and Zenero. Only King Leo has an independently inspected combat table in this slice; the attendant names do not imply separate modeled profiles or loot."],
+    notes: ["The source-described fixed stage formation contains King Leo, Zenero, and Benero. All three now have separately inspected combat tables; no source establishes ordinary loot or a post-battle reward."],
   },
 
 ];
@@ -6017,8 +6017,35 @@ const kingLeoEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Use regular attacks; SFX is performance only", detail: "King Leo's stage battle ends after ordinary attacks. SFX options are performance effects and do not damage the enemy; there are no modeled steals, drops, or normal battle rewards.", sourceIds: ["ffwiki-king-leo"] }],
     preparationGuidance: { levelRationale: "King Leo's Level 1 is a stage-enemy stat, not a party-level recommendation. The forced opening performance gives no separate preparation window.", optionalGrinding: "No reviewed source recommends grinding for this scripted stage encounter.", setupAdvice: "Use ordinary attacks to end the mock battle. Do not spend turns on SFX expecting damage, and do not expect steal, drop, EXP, AP, or Gil rewards.", confidence: "partial", sourceIds: ["ffwiki-king-leo"] },
     routeObjectiveIds: [],
-    notes: ["Final Fantasy Wiki lists Level 1, 186 HP, 373 MP, 0 EXP, 0 Gil, no displayed AP, and no rewards. A published PlayStation walkthrough reports 188 HP; both HP claims remain disputed. Benero and Zenero share this forced stage formation but are not modeled in this slice because their independent combat tables have not been inspected."],
+    notes: ["Final Fantasy Wiki lists Level 1, 186 HP, 373 MP, 0 EXP, 0 Gil, no displayed AP, and no rewards. A published PlayStation walkthrough reports 188 HP; both HP claims remain disputed. King Leo, Zenero, and Benero are distinct components of the same forced stage formation; each has a separate profile with no modeled loot."],
   }, alexandriaChapterId, ["ffwiki-king-leo", "video-games-museum-king-leo-26767"]),
+  chapterBoss({
+    id: "enemy.zenero-stage",
+    name: "Zenero (Prima Vista stage)",
+    encounterIds: ["encounter.alexandria.king-leo-stage"],
+    stats: crossCheckedStats([["level", 1], ["HP", 32], ["MP", 149], ["EXP", 0], ["Gil", 0]], ["ffwiki-zenero-stage", "opatil-zenero-stage"]),
+    steals: [], drops: [],
+    facts: [sourcedFact("type", "Humanoid and Heavy", ["ffwiki-zenero-stage"]), sourcedFact("elemental-resistance", "Healing is absorbed; all listed attack elements take normal damage", ["ffwiki-zenero-stage"])],
+    blueMagic: [],
+    strategies: [{ title: "Use regular attacks; SFX is performance only", detail: "Zenero is part of the forced stage trio. SFX options do not deal damage; the published tables list no steals, drops, or normal battle rewards.", sourceIds: ["ffwiki-zenero-stage"] }],
+    preparationGuidance: { levelRationale: "Zenero's Level 1 is a stage-enemy stat, not a party-level recommendation. The forced opening performance gives no separate preparation window.", optionalGrinding: "No reviewed source recommends grinding for this scripted stage encounter.", setupAdvice: "Use ordinary attacks to finish the stage fight. Do not use SFX expecting damage, and do not expect loot, EXP, AP, or Gil rewards.", confidence: "partial", sourceIds: ["ffwiki-zenero-stage"] },
+    routeObjectiveIds: [],
+    notes: ["Final Fantasy Wiki and OpaTil corroborate Level 1, 32 HP, 149 MP, 0 EXP, and 0 Gil. OpaTil lists 0 AP while Final Fantasy Wiki leaves the field blank, so no scalar AP is modeled. The component remains distinct from King Leo and Benero."],
+  }, alexandriaChapterId, ["ffwiki-zenero-stage", "opatil-zenero-stage"]),
+  chapterBoss({
+    id: "enemy.benero-stage",
+    name: "Benero (Prima Vista stage)",
+    encounterIds: ["encounter.alexandria.king-leo-stage"],
+    stats: sourcedStats([["level", 1], ["HP", 28], ["MP", 149], ["EXP", 0], ["Gil", 0]], ["ffwiki-benero-stage"]),
+    steals: [], drops: [],
+    facts: [sourcedFact("type", "Humanoid and Heavy", ["ffwiki-benero-stage"]), sourcedFact("elemental-resistance", "Healing is absorbed; all listed attack elements take normal damage", ["ffwiki-benero-stage"])],
+    blueMagic: [],
+    strategies: [{ title: "Use regular attacks; SFX is performance only", detail: "Benero is part of the forced stage trio. SFX options do not deal damage; the published table lists no steals, drops, or normal battle rewards.", sourceIds: ["ffwiki-benero-stage"] }],
+    preparationGuidance: { levelRationale: "Benero's Level 1 is a stage-enemy stat, not a party-level recommendation. The forced opening performance gives no separate preparation window.", optionalGrinding: "No reviewed source recommends grinding for this scripted stage encounter.", setupAdvice: "Use ordinary attacks to finish the stage fight. Do not use SFX expecting damage, and do not expect loot, EXP, AP, or Gil rewards.", confidence: "partial", sourceIds: ["ffwiki-benero-stage"] },
+    routeObjectiveIds: [],
+    notes: ["Final Fantasy Wiki lists Level 1, 28 HP, 149 MP, 0 EXP, 0 Gil, no displayed AP, nothing to steal/drop, and no rewards. The component remains distinct from King Leo and Zenero until a second independent Benero table is inspected."],
+  }, alexandriaChapterId, ["ffwiki-benero-stage"]),
+
 ];
 
 

@@ -1,3 +1,5 @@
+**Latest B04 Prima Vista stage-trio completion (2026-12-05):** Completed King Leo/Zenero/Benero as distinct forced-stage boss records with empty loot tables, no-reward boundaries, Zenero core cross-checking, and preserved King Leo HP conflict.
+
 **Latest B04 King Leo stage-boss slice (2026-12-05):** Added King Leo’s fixed stage encounter, no-loot profile, structured 186/188 HP conflict, and preparation boundary. Companion combat profiles remain unmodeled until individually sourced.
 
 **Latest B04 Friendly Mu stat conflicts (2026-12-05):** Added Cour89 corroboration and Jinsoku’s HP/MP counterevidence while retaining the 78 HP and 186 MP model under its existing, narrower provenance.

@@ -16,6 +16,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` contains later unpushed source-research and QA commits. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
+## Latest B04 Prima Vista stage-trio completion
+
+Completed the fixed King Leo/Zenero/Benero Prima Vista stage encounter as three separate boss records. FFWiki supplies all three no-loot/no-reward tables; OpaTil independently corroborates Zenero’s five modeled core fields. King Leo’s 186 versus 188 HP publication conflict remains explicit, while Benero’s five fields remain single-source. No scalar AP is inferred from Wiki’s blank fields.
+
 ## Latest B04 King Leo stage-boss slice
 
 Added the missing King Leo Prima Vista stage-boss profile and its fixed encounter. Final Fantasy Wiki supplies Level 1, 186 HP, 373 MP, 0 EXP/Gil, no AP, no loot, no rewards, and the SFX/Taste steel!/Poly boundary; a PlayStation walkthrough reports 188 HP. Both HP values remain disputed. Benero and Zenero are named formation companions but remain unmodeled pending independently inspected combat tables.

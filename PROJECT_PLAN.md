@@ -1,3 +1,5 @@
+**Latest B04 Prima Vista stage-trio completion (2026-12-05):** Added individually sourced Zenero and Benero profiles to complete the King Leo fixed stage formation. Zenero's five modeled core fields are cross-checked by OpaTil; Benero remains single-source and King Leo's 186/188 HP conflict remains explicit. No AP or loot was invented.
+
 **Latest B04 King Leo stage-boss slice (2026-12-05):** Added the previously absent Prima Vista King Leo profile and fixed encounter. FFWiki supplies its no-loot/no-reward stat/mechanic boundary; a published PlayStation walkthrough's 188 HP conflicts with FFWiki's 186. Benero/Zenero remain named but unmodeled companions.
 
 **Latest B04 Friendly Mu stat conflicts (2026-12-05):** Cour89 corroborates Level/MP/EXP/Gil and leaves HP blank; Jinsoku conflicts on both HP (0 vs. 78) and MP (265 vs. 186). The existing model remains explicit and unmerged.

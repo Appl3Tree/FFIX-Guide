@@ -1733,6 +1733,24 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://www.video-games-museum.com/en/faqs/Playstation/26767-Final-Fantasy-IX.pdf"
   },
   {
+    "id": "ffwiki-zenero-stage",
+    "title": "Zenero (boss)",
+    "publisher": "Final Fantasy Wiki",
+    "url": "https://finalfantasy.fandom.com/wiki/Zenero_(boss)"
+  },
+  {
+    "id": "opatil-zenero-stage",
+    "title": "Zenero — FF9 monster details",
+    "publisher": "OpaTil FF9 Walkthrough and Strategy Guide",
+    "url": "http://ff9.opatil.com/mons/003.html"
+  },
+  {
+    "id": "ffwiki-benero-stage",
+    "title": "Benero (boss)",
+    "publisher": "Final Fantasy Wiki",
+    "url": "https://finalfantasy.fandom.com/wiki/Benero_(boss)"
+  },
+  {
     "id": "ffwiki-prison-cage",
     "title": "Prison Cage",
     "publisher": "Final Fantasy Wiki",

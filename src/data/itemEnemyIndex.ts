@@ -1138,6 +1138,31 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "drops": []
   },
   {
+    "id": "enemy.zenero-stage",
+    "name": "Zenero (Prima Vista stage)",
+    "sourceIds": [
+      "ffwiki-zenero-stage",
+      "opatil-zenero-stage"
+    ],
+    "encounterIds": [
+      "encounter.alexandria.king-leo-stage"
+    ],
+    "steals": [],
+    "drops": []
+  },
+  {
+    "id": "enemy.benero-stage",
+    "name": "Benero (Prima Vista stage)",
+    "sourceIds": [
+      "ffwiki-benero-stage"
+    ],
+    "encounterIds": [
+      "encounter.alexandria.king-leo-stage"
+    ],
+    "steals": [],
+    "drops": []
+  },
+  {
     "id": "enemy.prison-cage-garnet",
     "name": "Prison Cage (Garnet)",
     "sourceIds": [
@@ -15888,11 +15913,21 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
     "location": "Prima Vista stage during I Want to Be Your Canary",
     "sourceIds": [
       "ffwiki-king-leo",
+      "ffwiki-zenero-stage",
+      "ffwiki-benero-stage",
       "gamefaqs-alexandria-71891"
     ],
     "formation": [
       {
         "enemyId": "enemy.king-leo-stage",
+        "quantity": 1
+      },
+      {
+        "enemyId": "enemy.zenero-stage",
+        "quantity": 1
+      },
+      {
+        "enemyId": "enemy.benero-stage",
         "quantity": 1
       }
     ]
