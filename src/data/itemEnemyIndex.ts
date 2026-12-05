@@ -86,6 +86,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "gamefaqs-forgotten-continent-71891",
       "jegged-oeilvert",
+      "jegged-bestiary-epitaph",
       "ffwiki-epitaph"
     ],
     "encounterIds": [

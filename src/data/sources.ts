@@ -6173,6 +6173,15 @@ export const sources = [
     notes: "Independent Oeilvert enemy page reporting Level 32, 3,732 HP, 300 MP, 0 EXP, 0 Gil, and no displayed AP; lists Phoenix Down/Soft steals and Hi-Potion/Opal/Phoenix Down drops, Angel's Snack Eat result, Soft defeat behavior, Mirror copies, and the 9,999 damage warning for a mirrored party character. Independent bestiary table corroboration remains open.",
   },
   {
+    id: "jegged-bestiary-epitaph",
+    title: "Epitaph — Final Fantasy IX Bestiary",
+    publisher: "Jegged",
+    url: "https://jegged.com/Games/Final-Fantasy-IX/Bestiary/Forgotten-Continent/Epitaph.html",
+    accessed: "2026-12-05",
+    notes: "Dedicated Oeilvert bestiary vital-stat table listing Level 32, 3,732 HP, 300 MP, 0 EXP, 0 Gil, and 2 AP. Used to corroborate the five already modeled core values. Its AP value conflicts with Final Fantasy Wiki's blank displayed AP field, so no scalar AP claim is added without further reconciliation.",
+  },
+
+  {
     id: "ffwiki-type-c",
     title: "Type C",
     publisher: "Final Fantasy Wiki",

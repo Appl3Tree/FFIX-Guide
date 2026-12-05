@@ -1832,7 +1832,7 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
   const grouped = Object.fromEntries(Object.entries(Object.groupBy(baselineClaims, ({ enemy }) => `${enemy.kind}:${enemy.chapterId.split(".")[0]}`))
     .map(([key, entries]) => [key, entries.length]));
   assert.equal(baselineClaims.length, 79);
-  assert.equal(newWikiOnlyClaims.length, 84);
+  assert.equal(newWikiOnlyClaims.length, 79);
   assert.ok(newWikiOnlyClaims.every(({ stat }) => stat.sourceIds.length === 1 && stat.sourceIds[0].startsWith("ffwiki-")));
   const ringLeader = enemyRecords.find((entry) => entry.id === "enemy.ring-leader");
   for (const [field, value] of [["level", 51], ["HP", 9569]]) {
@@ -1841,6 +1841,13 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
     assert.deepEqual(claim?.sourceIds, ["ffwiki-ring-leader", "jegged-bestiary-ring-leader"]);
   }
   for (const field of ["MP", "EXP", "Gil"]) assert.equal(ringLeader?.stats.find((entry) => entry.field === field)?.verification, "single-source");
+  const epitaph = enemyRecords.find((entry) => entry.id === "enemy.epitaph");
+  for (const [field, value] of [["level", 32], ["HP", 3732], ["MP", 300], ["EXP", 0], ["Gil", 0]]) {
+    const claim = epitaph?.stats.find((entry) => entry.field === field && entry.value === value);
+    assert.equal(claim?.verification, "cross-checked", `enemy.epitaph ${field}`);
+    assert.deepEqual(claim?.sourceIds, ["ffwiki-epitaph", "jegged-bestiary-epitaph"]);
+  }
+  assert.equal(epitaph?.stats.some((entry) => entry.field === "AP"), false);
   assert.deepEqual(grouped, {
     "boss:disc-1": 3,
     "ordinary:disc-1": 27,

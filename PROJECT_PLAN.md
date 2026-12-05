@@ -1,3 +1,5 @@
+**Latest B04 Epitaph core-stat cross-check (2026-12-05):** Jegged independently corroborates all five modeled Epitaph core values (Level 32, 3,732 HP, 300 MP, 0 EXP, 0 Gil). Loot and Eat provenance stay FFWiki-only. Jegged's 2 AP versus FFWiki's blank field remains explicit, with no scalar AP modeled.
+
 **Latest B04 Ring Leader core-stat cross-check (2026-12-05):** Jegged's Terra bestiary independently corroborates Ring Leader Level 51 and 9,569 HP. Only those fields were promoted; MP/EXP/Gil, AP range, loot tiers, facts, and Magic Hammer remain FFWiki-only. No encounter or gameplay claim changed.
 
 **Latest B09 compact route-citation payload (2026-12-05):** Made `sourceLinks.ts` canonical-generated with ID/title/publisher/URL and switched App's Route/Walkthrough/ATE/Missables runtime citations off the full source register. Route views now request a 141.95-kB raw / 24.33-kB gzip citation chunk instead of 634.09 kB raw research data. Browser proof shows publisher/title links, no full `sources` request, and no overflow; generation/audit enforce exact parity.

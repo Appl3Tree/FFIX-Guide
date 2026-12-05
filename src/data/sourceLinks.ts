@@ -4733,6 +4733,12 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://finalfantasy.fandom.com/wiki/Epitaph_(Final_Fantasy_IX)"
   },
   {
+    "id": "jegged-bestiary-epitaph",
+    "title": "Epitaph — Final Fantasy IX Bestiary",
+    "publisher": "Jegged",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Bestiary/Forgotten-Continent/Epitaph.html"
+  },
+  {
     "id": "ffwiki-type-c",
     "title": "Type C",
     "publisher": "Final Fantasy Wiki",

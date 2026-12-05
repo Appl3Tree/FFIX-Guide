@@ -9027,7 +9027,7 @@ const targetEnemyRecords: EnemyRecord[] = [
   }, returnToAlexandriaChapterId, ["gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "ffwiki-type-c"]),
   chapterEnemy({
     id: "enemy.epitaph", name: "Epitaph", encounterIds: ["encounter.oeilvert.epitaph-pool"],
-    stats: sourcedStats([["level", 32], ["HP", 3732], ["MP", 300], ["EXP", 0], ["Gil", 0]], ["ffwiki-epitaph"]),
+    stats: crossCheckedStats([["level", 32], ["HP", 3732], ["MP", 300], ["EXP", 0], ["Gil", 0]], ["ffwiki-epitaph", "jegged-bestiary-epitaph"]),
     steals: [sourcedLoot("common", "game-item.phoenix-down", ["ffwiki-epitaph"]), sourcedLoot("uncommon", "game-item.soft", ["ffwiki-epitaph"]), sourcedLoot("semi-rare", null, ["ffwiki-epitaph"], "Nothing"), sourcedLoot("rare", null, ["ffwiki-epitaph"], "Nothing")],
     drops: [sourcedLoot("always", "game-item.hi-potion", ["ffwiki-epitaph"]), sourcedLoot("common", "game-item.opal", ["ffwiki-epitaph"]), sourcedLoot("uncommon", "game-item.phoenix-down", ["ffwiki-epitaph"]), sourcedLoot("rare", "game-item.phoenix-down", ["ffwiki-epitaph"])],
     facts: [
@@ -9040,8 +9040,8 @@ const targetEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Angel's Snack", command: "Eat", sourceIds: ["ffwiki-epitaph"], objectiveIds: ["disc-3.forgotten-continent.blue-magic-recovery"] }],
     strategies: [{ title: "Use Soft or destroy the mirrors quickly", detail: "A Soft defeats Epitaph immediately but yields AP rather than EXP. Otherwise use Stone Killer and Man Eater, and attack a Mirror as soon as it appears to prevent the 9,999-damage copy from acting.", sourceIds: ["ffwiki-epitaph", "gamefaqs-forgotten-continent-71891", "jegged-oeilvert"] }],
     routeObjectiveIds: ["disc-3.forgotten-continent.oeilvert-treasures"],
-    notes: ["Stats, Eat result, and ordered steal/drop slots are currently single-source from Final Fantasy Wiki; independent bestiary table corroboration remains open. Final Fantasy Wiki omits AP in its stat box, so no scalar AP claim is inferred. Oeilvert's anti-magic seal, Soft shortcut, and 9,999-damage mirror warning are corroborated across route sources."],
-  }, forgottenContinentChapterId, ["gamefaqs-forgotten-continent-71891", "jegged-oeilvert", "ffwiki-epitaph"]),
+    notes: ["Jegged independently corroborates Level 32, 3,732 HP, 300 MP, 0 EXP, and 0 Gil. Eat result and ordered steal/drop slots remain FFWiki-only. Jegged lists 2 AP while Final Fantasy Wiki's inspected stat box is blank, so the discrepancy is retained without adding a scalar AP claim. Oeilvert's anti-magic seal, Soft shortcut, and 9,999-damage mirror warning are corroborated across route sources."],
+  }, forgottenContinentChapterId, ["gamefaqs-forgotten-continent-71891", "jegged-oeilvert", "jegged-bestiary-epitaph", "ffwiki-epitaph"]),
   chapterEnemy({
     id: "enemy.yan", name: "Yan (normal)", encounterIds: ["encounter.aerial-exploration.vile-island-yan-pool"],
     stats: sourcedStats([["level", 72], ["HP", 19465], ["MP", 3378], ["EXP", 42673], ["Gil", 2218]], ["ffwiki-yan"]),

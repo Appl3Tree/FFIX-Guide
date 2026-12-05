@@ -1,3 +1,8 @@
+## Epitaph core-stat cross-check (2026-12-05)
+
+- Jegged's Oeilvert Epitaph vital-stat table lists Level 32, 3,732 HP, 300 MP, 0 EXP, and 0 Gil, independently matching Final Fantasy Wiki. Promoted all five modeled fields.
+- Jegged also prints 2 AP while the inspected Final Fantasy Wiki stat box has no displayed AP. Preserved that publication difference without adding a scalar AP claim. Loot tiers, Angel's Snack, and other enemy mechanics remain FFWiki-only unless separately sourced.
+
 ## Ring Leader Level/HP cross-check (2026-12-05)
 
 - Jegged's dedicated Terra bestiary page lists Ring Leader at Level 51 with 9,569 HP, independently matching Final Fantasy Wiki.
