@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-05
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Complete equipment inventory baseline (9 previously missing records; 341 items, 2,419 paths, 420 ability claims, 786 sources; 325/325 tests)
+- **Latest content/QA milestone:** First missing-enemy catalog slice (Type C, Epitaph, normal/Friendly Yan, Ring Leader, Armodullahan; 176 enemies, 251 encounters, 825/825 loot slots; 326/326 tests)
 
 ## Goal and constraints
 
@@ -15,6 +15,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 ## Remote and local state
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `e79f21f` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+
+## Latest missing-enemy milestone
+
+Added distinct published-source-backed profiles and encounters for Type C, Epitaph, normal Yan, Friendly Yan, Ring Leader, and Armodullahan. Registered five Final Fantasy Wiki references, added 23 exact item-bearing loot paths, and preserved Friendly Yan's Rosetta Ring as a non-hostile quest gift rather than a KO drop. AP ranges were not collapsed into unsupported scalar claims; Epitaph, Type C, and Ring Leader therefore omit scalar AP. Current totals: 176 partial enemy records, 251 encounters, 825/825 linked loot slots, 2,442 item paths, and 791 sources. Regenerated references; 326/326 tests, lint, typecheck, 0-error audit (191 warnings), build, and diff check pass. No gameplay or CrossOver access occurred.
 
 ## Latest complete-equipment milestone
 

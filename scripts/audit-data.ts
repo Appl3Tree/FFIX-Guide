@@ -11127,7 +11127,7 @@ if (seekerBatLootPaths.length !== seekerBatLootPathIds.length ||
   seekerBatLootPaths.some((path) => !path.notes.includes("Caves of Narshe transposes Eye Drops and Echo Screen"))) {
   errors.push("Seeker Bat's five repeatable item paths must retain both area sources, item-slot provenance, and the explicit Caves of Narshe table conflict without using that table to assign the disputed slots.");
 }
-const fossilRooPools = enemyEncounters.filter((encounter) => encounter.chapterId === "disc-2.journey-to-outer-continent");
+const fossilRooPools = enemyEncounters.filter((encounter) => encounter.chapterId === "disc-2.journey-to-outer-continent" && encounter.id !== "encounter.fossil-roo.armodullahan-chase");
 const fossilRooPool = enemyEncounters.find((encounter) => encounter.id === "encounter.fossil-roo.random-pool");
 const abomination = enemyRecords.find((enemy) => enemy.id === "enemy.abomination");
 const featherCircle = enemyRecords.find((enemy) => enemy.id === "enemy.feather-circle");

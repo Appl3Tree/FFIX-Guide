@@ -6156,6 +6156,46 @@ export const sources = [
     accessed: "2026-12-04",
     notes: "Independent add-on page documenting both the Oeilvert-area Mountain Crack and Ipsen's Castle copies, Auto-Regen, and Eiko's Fenrir attack change.",
   },
+  {
+    id: "ffwiki-epitaph",
+    title: "Epitaph (Final Fantasy IX)",
+    publisher: "Final Fantasy Wiki",
+    url: "https://finalfantasy.fandom.com/wiki/Epitaph_(Final_Fantasy_IX)",
+    accessed: "2026-12-05",
+    notes: "Independent Oeilvert enemy page reporting Level 32, 3,732 HP, 300 MP, 0 EXP, 0 Gil, and no displayed AP; lists Phoenix Down/Soft steals and Hi-Potion/Opal/Phoenix Down drops, Soft defeat behavior, Mirror copies, and the 9,999 damage warning for a mirrored party character. AP and slot tiers remain scoped to the GameFAQs table.",
+  },
+  {
+    id: "ffwiki-type-c",
+    title: "Type C",
+    publisher: "Final Fantasy Wiki",
+    url: "https://finalfantasy.fandom.com/wiki/Type_C",
+    accessed: "2026-12-05",
+    notes: "Independent Alexandria Castle enemy page reporting Level 13, 623 HP, 447 MP, 629 EXP, 336 Gil, and a 1–3 AP range; lists Potion/Tent steals and Hi-Potion/Echo Screen/Ether drops, second-level elemental spells, and Silence/Man Eater strategy. The AP range is preserved rather than collapsed to a scalar.",
+  },
+  {
+    id: "ffwiki-yan",
+    title: "Yan (Final Fantasy IX)",
+    publisher: "Final Fantasy Wiki",
+    url: "https://finalfantasy.fandom.com/wiki/Yan_(Final_Fantasy_IX)",
+    accessed: "2026-12-05",
+    notes: "Independent Vile Island page separating Normal Yan (Level 72, 19,465 HP, 3,378 MP, 42,673 EXP, 2,218 Gil, 2–4 AP by formation) from Friendly Yan (Level 61, 65,535 HP, 2,588 MP, 0 EXP, 0 Gil; 50 AP and Rosetta Ring are documented in the quest/battle prose). It lists Normal Yan Ore steal, Phoenix Down/Hi-Potion/Ether drops, and the Comet, Virus Powder, Aera, Float, and Snort mechanics; Friendly Yan's Diamond exchange and hostile KO route remain distinct.",
+  },
+  {
+    id: "ffwiki-ring-leader",
+    title: "Ring Leader",
+    publisher: "Final Fantasy Wiki",
+    url: "https://finalfantasy.fandom.com/wiki/Ring_Leader",
+    accessed: "2026-12-05",
+    notes: "Independent Terra enemy page reporting Level 51, 9,569 HP, 2,030 MP, 18,816 EXP, 1,868 Gil, and a 2–3 AP range; lists Echo Screen/Vaccine steals and Amethyst/Eye Drops drops, Wind weakness, Earth immunity, Virus Powder, and its Magic Hammer/reflective counter behavior.",
+  },
+  {
+    id: "ffwiki-armodullahan",
+    title: "Armodullahan (Final Fantasy IX)",
+    publisher: "Final Fantasy Wiki",
+    url: "https://finalfantasy.fandom.com/wiki/Armodullahan_(Final_Fantasy_IX)",
+    accessed: "2026-12-05",
+    notes: "Independent Fossil Roo chase boss page reporting Level 13, 818 HP, 4,598 MP, 0 EXP, 474 Gil, and no AP/rewards; lists Ore/Hi-Potion/Ether steals and no drops, the always-back-attack chase, LV5 Death, and the Thundara or Silence strategy. The source describes temporary immobilization and the bridge-gap escape rather than a normal reward-bearing boss battle.",
+  },
 ] as const;
 
 export type GuideSource = (typeof sources)[number];

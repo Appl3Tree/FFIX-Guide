@@ -6,6 +6,444 @@ export type ItemEnemyEncounter = Pick<EnemyEncounter, "id" | "chapterId" | "loca
 
 export const itemEnemyRecords: ItemEnemyRecord[] = [
   {
+    "id": "enemy.type-c",
+    "name": "Type C",
+    "sourceIds": [
+      "gamefaqs-enemy-list-71891",
+      "gamefaqs-return-to-alexandria-71891",
+      "jegged-return-to-alexandria-castle",
+      "ffwiki-type-c"
+    ],
+    "encounterIds": [
+      "encounter.return-to-alexandria.type-c-escape"
+    ],
+    "steals": [
+      {
+        "slot": "common",
+        "itemId": "game-item.potion",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-type-c"
+        ]
+      },
+      {
+        "slot": "uncommon",
+        "itemId": "game-item.tent",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-type-c"
+        ]
+      },
+      {
+        "slot": "semi-rare",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-type-c"
+        ]
+      },
+      {
+        "slot": "rare",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-type-c"
+        ]
+      }
+    ],
+    "drops": [
+      {
+        "slot": "always",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-type-c"
+        ]
+      },
+      {
+        "slot": "common",
+        "itemId": "game-item.hi-potion",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-type-c"
+        ]
+      },
+      {
+        "slot": "uncommon",
+        "itemId": "game-item.echo-screen",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-type-c"
+        ]
+      },
+      {
+        "slot": "rare",
+        "itemId": "game-item.ether",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-type-c"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "enemy.epitaph",
+    "name": "Epitaph",
+    "sourceIds": [
+      "gamefaqs-enemy-list-71891",
+      "gamefaqs-forgotten-continent-71891",
+      "jegged-oeilvert",
+      "gamefaqs-abilities-71891",
+      "ffwiki-epitaph"
+    ],
+    "encounterIds": [
+      "encounter.oeilvert.epitaph-pool"
+    ],
+    "steals": [
+      {
+        "slot": "common",
+        "itemId": "game-item.phoenix-down",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-epitaph"
+        ]
+      },
+      {
+        "slot": "uncommon",
+        "itemId": "game-item.soft",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-epitaph"
+        ]
+      },
+      {
+        "slot": "semi-rare",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-epitaph"
+        ]
+      },
+      {
+        "slot": "rare",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-epitaph"
+        ]
+      }
+    ],
+    "drops": [
+      {
+        "slot": "always",
+        "itemId": "game-item.hi-potion",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-epitaph"
+        ]
+      },
+      {
+        "slot": "common",
+        "itemId": "game-item.opal",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-epitaph"
+        ]
+      },
+      {
+        "slot": "uncommon",
+        "itemId": "game-item.phoenix-down",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-epitaph"
+        ]
+      },
+      {
+        "slot": "rare",
+        "itemId": "game-item.phoenix-down",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-epitaph"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "enemy.yan",
+    "name": "Yan (normal)",
+    "sourceIds": [
+      "gamefaqs-enemy-list-71891",
+      "gamefaqs-aerial-exploration-71891",
+      "gamefaqs-abilities-71891",
+      "ffwiki-yan"
+    ],
+    "encounterIds": [
+      "encounter.aerial-exploration.vile-island-yan-pool"
+    ],
+    "steals": [
+      {
+        "slot": "common",
+        "itemId": "game-item.ore",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-yan"
+        ]
+      },
+      {
+        "slot": "uncommon",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-yan"
+        ]
+      },
+      {
+        "slot": "semi-rare",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-yan"
+        ]
+      },
+      {
+        "slot": "rare",
+        "itemId": "game-item.elixir",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-yan"
+        ]
+      }
+    ],
+    "drops": [
+      {
+        "slot": "always",
+        "itemId": "game-item.phoenix-down",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-yan"
+        ]
+      },
+      {
+        "slot": "common",
+        "itemId": "game-item.hi-potion",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-yan"
+        ]
+      },
+      {
+        "slot": "uncommon",
+        "itemId": "game-item.ether",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-yan"
+        ]
+      },
+      {
+        "slot": "rare",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-yan"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "enemy.friendly-yan",
+    "name": "Friendly Yan",
+    "sourceIds": [
+      "gamefaqs-friendly-creatures-71891",
+      "gamefaqs-aerial-exploration-71891",
+      "jegged-friendly-monsters",
+      "ffwiki-yan"
+    ],
+    "encounterIds": [
+      "encounter.aerial-exploration.vile-island-friendly-yan"
+    ],
+    "steals": [],
+    "drops": []
+  },
+  {
+    "id": "enemy.ring-leader",
+    "name": "Ring Leader",
+    "sourceIds": [
+      "gamefaqs-enemy-list-71891",
+      "gamefaqs-portal-to-another-world-71891",
+      "jegged-four-shrines-terra",
+      "gamefaqs-abilities-71891",
+      "ffwiki-ring-leader"
+    ],
+    "encounterIds": [
+      "encounter.portal-to-another-world.ring-leader-pool"
+    ],
+    "steals": [
+      {
+        "slot": "common",
+        "itemId": "game-item.echo-screen",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-ring-leader"
+        ]
+      },
+      {
+        "slot": "uncommon",
+        "itemId": "game-item.vaccine",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-ring-leader"
+        ]
+      },
+      {
+        "slot": "semi-rare",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-ring-leader"
+        ]
+      },
+      {
+        "slot": "rare",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-ring-leader"
+        ]
+      }
+    ],
+    "drops": [
+      {
+        "slot": "always",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-ring-leader"
+        ]
+      },
+      {
+        "slot": "common",
+        "itemId": "game-item.amethyst",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-ring-leader"
+        ]
+      },
+      {
+        "slot": "uncommon",
+        "itemId": "game-item.eye-drops",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-ring-leader"
+        ]
+      },
+      {
+        "slot": "rare",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-ring-leader"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "enemy.armodullahan",
+    "name": "Armodullahan",
+    "sourceIds": [
+      "gamefaqs-journey-to-outer-continent-71891",
+      "jegged-fossil-roo",
+      "ffwiki-armodullahan"
+    ],
+    "encounterIds": [
+      "encounter.fossil-roo.armodullahan-chase"
+    ],
+    "steals": [
+      {
+        "slot": "common",
+        "itemId": "game-item.ore",
+        "sourceIds": [
+          "gamefaqs-journey-to-outer-continent-71891",
+          "ffwiki-armodullahan"
+        ]
+      },
+      {
+        "slot": "uncommon",
+        "itemId": "game-item.hi-potion",
+        "sourceIds": [
+          "gamefaqs-journey-to-outer-continent-71891",
+          "ffwiki-armodullahan"
+        ]
+      },
+      {
+        "slot": "semi-rare",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "gamefaqs-journey-to-outer-continent-71891",
+          "ffwiki-armodullahan"
+        ]
+      },
+      {
+        "slot": "rare",
+        "itemId": "game-item.ether",
+        "sourceIds": [
+          "gamefaqs-journey-to-outer-continent-71891",
+          "ffwiki-armodullahan"
+        ]
+      }
+    ],
+    "drops": [
+      {
+        "slot": "always",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "gamefaqs-journey-to-outer-continent-71891",
+          "ffwiki-armodullahan"
+        ]
+      },
+      {
+        "slot": "common",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "gamefaqs-journey-to-outer-continent-71891",
+          "ffwiki-armodullahan"
+        ]
+      },
+      {
+        "slot": "uncommon",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "gamefaqs-journey-to-outer-continent-71891",
+          "ffwiki-armodullahan"
+        ]
+      },
+      {
+        "slot": "rare",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "gamefaqs-journey-to-outer-continent-71891",
+          "ffwiki-armodullahan"
+        ]
+      }
+    ]
+  },
+  {
     "id": "enemy.masked-man-opening",
     "name": "Masked Man (opening Baku)",
     "sourceIds": [
@@ -19402,6 +19840,25 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
     ]
   },
   {
+    "id": "encounter.return-to-gaia.sacrobless-gimme-cat",
+    "chapterId": "disc-4.return-to-gaia",
+    "location": "Sacrobless Island near Daguerreo; exact grass tile is unspecified",
+    "sourceIds": [
+      "gamefaqs-enemy-list-71891",
+      "gamefaqs-on-the-high-seas-71891",
+      "rpgclassics-bestiary-c-g",
+      "gamefaqs-abilities-71891",
+      "opatil-steal-list",
+      "opatil-drop-list"
+    ],
+    "formation": [
+      {
+        "enemyId": "enemy.gimme-cat",
+        "quantity": null
+      }
+    ]
+  },
+  {
     "id": "encounter.return-to-gaia.mist-continent-world-map",
     "chapterId": "disc-4.return-to-gaia",
     "location": "Mist Continent world map; the source does not identify exact tiles",
@@ -19725,25 +20182,6 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
       },
       {
         "enemyId": "enemy.worm-hydra",
-        "quantity": null
-      }
-    ]
-  },
-  {
-    "id": "encounter.return-to-gaia.sacrobless-gimme-cat",
-    "chapterId": "disc-4.return-to-gaia",
-    "location": "Sacrobless Island near Daguerreo; exact grass tile is unspecified",
-    "sourceIds": [
-      "gamefaqs-enemy-list-71891",
-      "gamefaqs-on-the-high-seas-71891",
-      "rpgclassics-bestiary-c-g",
-      "gamefaqs-abilities-71891",
-      "opatil-steal-list",
-      "opatil-drop-list"
-    ],
-    "formation": [
-      {
-        "enemyId": "enemy.gimme-cat",
         "quantity": null
       }
     ]
@@ -20583,6 +21021,106 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
     "formation": [
       {
         "enemyId": "enemy.necron",
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": "encounter.return-to-alexandria.type-c-escape",
+    "chapterId": "disc-2.return-to-alexandria",
+    "location": "Alexandria Castle escape route after the rescue begins",
+    "sourceIds": [
+      "gamefaqs-enemy-list-71891",
+      "gamefaqs-return-to-alexandria-71891",
+      "jegged-return-to-alexandria-castle",
+      "ffwiki-type-c"
+    ],
+    "formation": [
+      {
+        "enemyId": "enemy.type-c",
+        "quantity": null
+      }
+    ]
+  },
+  {
+    "id": "encounter.oeilvert.epitaph-pool",
+    "chapterId": "disc-3.forgotten-continent",
+    "location": "Oeilvert planetarium and interior rooms",
+    "sourceIds": [
+      "gamefaqs-enemy-list-71891",
+      "gamefaqs-forgotten-continent-71891",
+      "jegged-oeilvert",
+      "ffwiki-epitaph"
+    ],
+    "formation": [
+      {
+        "enemyId": "enemy.epitaph",
+        "quantity": null
+      }
+    ]
+  },
+  {
+    "id": "encounter.aerial-exploration.vile-island-yan-pool",
+    "chapterId": "disc-3.aerial-exploration",
+    "location": "Vile Island forest and world-map terrain",
+    "sourceIds": [
+      "gamefaqs-enemy-list-71891",
+      "gamefaqs-aerial-exploration-71891",
+      "ffwiki-yan"
+    ],
+    "formation": [
+      {
+        "enemyId": "enemy.yan",
+        "quantity": null
+      }
+    ]
+  },
+  {
+    "id": "encounter.aerial-exploration.vile-island-friendly-yan",
+    "chapterId": "disc-3.aerial-exploration",
+    "location": "Vile Island forest after the other eight Friendly Creatures",
+    "sourceIds": [
+      "gamefaqs-friendly-creatures-71891",
+      "gamefaqs-aerial-exploration-71891",
+      "jegged-friendly-monsters",
+      "ffwiki-yan"
+    ],
+    "formation": [
+      {
+        "enemyId": "enemy.friendly-yan",
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": "encounter.portal-to-another-world.ring-leader-pool",
+    "chapterId": "disc-3.portal-to-another-world",
+    "location": "Terra route screens before Bran Bal",
+    "sourceIds": [
+      "gamefaqs-enemy-list-71891",
+      "gamefaqs-portal-to-another-world-71891",
+      "jegged-four-shrines-terra",
+      "ffwiki-ring-leader"
+    ],
+    "formation": [
+      {
+        "enemyId": "enemy.ring-leader",
+        "quantity": null
+      }
+    ]
+  },
+  {
+    "id": "encounter.fossil-roo.armodullahan-chase",
+    "chapterId": "disc-2.journey-to-outer-continent",
+    "location": "Fossil Roo passage where Armodullahan gives chase",
+    "sourceIds": [
+      "gamefaqs-journey-to-outer-continent-71891",
+      "jegged-fossil-roo",
+      "ffwiki-armodullahan"
+    ],
+    "formation": [
+      {
+        "enemyId": "enemy.armodullahan",
         "quantity": 1
       }
     ]

@@ -3791,6 +3791,31 @@ export const sourceLinks: SourceLink[] = [
   {
     "id": "ffwiki-maiden-prayer",
     "title": "Maiden Prayer — Final Fantasy IX",
-    "url": "https://finalfantasy.fandom.com/wiki/Maiden_Prayer"
+    "url": "https://finalfantasy.fandom.com/wiki/Maiden_Prayer",
+  },
+  {
+    "id": "ffwiki-epitaph",
+    "title": "Epitaph (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Epitaph_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-type-c",
+    "title": "Type C",
+    "url": "https://finalfantasy.fandom.com/wiki/Type_C"
+  },
+  {
+    "id": "ffwiki-yan",
+    "title": "Yan (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Yan_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-ring-leader",
+    "title": "Ring Leader",
+    "url": "https://finalfantasy.fandom.com/wiki/Ring_Leader"
+  },
+  {
+    "id": "ffwiki-armodullahan",
+    "title": "Armodullahan (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Armodullahan_(Final_Fantasy_IX)"
   }
 ];

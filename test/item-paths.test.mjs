@@ -1739,7 +1739,7 @@ test("Soft acquisition paths include repeatable shops and late-game recovery rou
     ["item-path.disc-3.on-the-high-seas.soft-alexandria-shop", "alexandria.item-shop.disc-3-4", "shop"],
   ];
 
-  assert.equal(softPaths.length, 39);
+  assert.equal(softPaths.length, 40);
   const trenoCatoblepasSoft = softPaths.find((entry) => entry.id === "item-path.disc-3.card-tournament.treno-catoblepas-soft-common-steal");
   assert.equal(trenoCatoblepasSoft?.availability, "one-time-encounter");
   assert.equal(trenoCatoblepasSoft?.enemyId, "enemy.catoblepas-treno-arena");
@@ -2120,7 +2120,7 @@ test("Rebirth Ring records its acquisition sources and synthesis ingredients", (
   assert.equal(blackCatPeridot?.availability, "repeatable");
   assert.ok(blackCatPeridot?.sourceIds.includes("gamefaqs-shops-71891"));
   assert.equal(peridotPaths.length, 33);
-  assert.equal(orePaths.length, 86);
+  assert.equal(orePaths.length, 88);
   for (const id of [
     "item-path.disc-2.battle-of-iifa-tree.mistodon-upper-pair-ore-common-steal",
     "item-path.disc-2.battle-of-iifa-tree.mistodon-after-dagger-ore-common-steal",

@@ -30,6 +30,18 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       ]
     },
     {
+      "enemyName": "Epitaph",
+      "chapterId": "disc-3.forgotten-continent",
+      "objectiveIds": [
+        "disc-3.forgotten-continent.blue-magic-recovery"
+      ],
+      "sourceIds": [
+        "gamefaqs-enemy-list-71891",
+        "gamefaqs-abilities-71891",
+        "ffwiki-epitaph"
+      ]
+    },
+    {
       "enemyName": "Ironite",
       "chapterId": "disc-1.exploring-lindblum-kingdom",
       "objectiveIds": [
@@ -155,6 +167,18 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       "sourceIds": [
         "gamefaqs-enemy-list-71891",
         "gamefaqs-abilities-71891"
+      ]
+    },
+    {
+      "enemyName": "Yan (normal)",
+      "chapterId": "disc-3.aerial-exploration",
+      "objectiveIds": [
+        "disc-3.aerial-exploration.friendly-yan"
+      ],
+      "sourceIds": [
+        "gamefaqs-enemy-list-71891",
+        "gamefaqs-abilities-71891",
+        "ffwiki-yan"
       ]
     }
   ],
@@ -560,6 +584,18 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
       "sourceIds": [
         "gamefaqs-enemy-list-71891",
         "gamefaqs-abilities-71891"
+      ]
+    },
+    {
+      "enemyName": "Ring Leader",
+      "chapterId": "disc-3.portal-to-another-world",
+      "objectiveIds": [
+        "disc-3.portal-to-another-world.pandemonium-blue-magic"
+      ],
+      "sourceIds": [
+        "gamefaqs-enemy-list-71891",
+        "gamefaqs-abilities-71891",
+        "ffwiki-ring-leader"
       ]
     }
   ],

@@ -1,3 +1,10 @@
+## First missing-enemy catalog slice (2026-12-05)
+
+- Registered Final Fantasy Wiki profiles for Epitaph, Type C, Yan, Ring Leader, and Armodullahan, bringing the source register to 791.
+- Added six distinct bestiary records and encounters: Type C during the Alexandria Castle escape, Epitaph in Oeilvert, normal Yan and Friendly Yan on Vile Island, Ring Leader on Terra, and Armodullahan's Fossil Roo chase. Normal and Friendly Yan remain separate forms.
+- Added 23 exact item-bearing steal/drop paths. Friendly Yan retains the independently documented Diamond-for-Rosetta-Ring quest path and has no modeled hostile loot slots. AP ranges for Type C and Ring Leader are not represented as scalar stats; Epitaph likewise has no unsupported scalar AP claim. Armodullahan's chase/no-normal-reward description remains distinct from its published steal table.
+- Regenerated references; 326/326 tests, lint, typecheck, 0-error audit (191 warnings; 176 enemies; 251 encounters; 825/825 loot slots; 2,442 item paths), build, and diff check pass. No game or CrossOver access occurred.
+
 ## Complete equipment inventory baseline (2026-12-05)
 
 - Registered six independent Final Fantasy Wiki references for Southern Tropical Outfits, Mantra Band, Dark Hat, Maximillian, Ancient Aroma, and Maiden Prayer, bringing the source register to 786.

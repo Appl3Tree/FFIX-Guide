@@ -11335,7 +11335,37 @@ const singleSourcePathCorroborationByItemId: Readonly<Partial<Record<string, str
   "game-item.the-ogre": "ffwiki-the-ogre",
 };
 
+const targetEnemyLootPathSpecs = [
+  ["enemy.type-c", "encounter.return-to-alexandria.type-c-escape", "disc-2.return-to-alexandria", "limited-window"],
+  ["enemy.epitaph", "encounter.oeilvert.epitaph-pool", "disc-3.forgotten-continent", "limited-window"],
+  ["enemy.yan", "encounter.aerial-exploration.vile-island-yan-pool", "disc-3.aerial-exploration", "repeatable"],
+  ["enemy.ring-leader", "encounter.portal-to-another-world.ring-leader-pool", "disc-3.portal-to-another-world", "repeatable"],
+  ["enemy.armodullahan", "encounter.fossil-roo.armodullahan-chase", "disc-2.journey-to-outer-continent", "one-time-encounter"],
+] as const;
+const targetEnemyLootPaths: ItemAcquisitionPath[] = targetEnemyLootPathSpecs.flatMap(([enemyId, encounterId, chapterId, availability]) => {
+  const enemy = enemyRecords.find((entry) => entry.id === enemyId)!;
+  const encounter = enemyEncounters.find((entry) => entry.id === encounterId)!;
+  return [...enemy.steals.map((slot) => ({ method: "steal" as const, slot })), ...enemy.drops.map((slot) => ({ method: "drop" as const, slot }))]
+    .filter(({ slot }) => slot.itemId !== null)
+    .map(({ method, slot }) => {
+      const item = gameItems.find((entry) => entry.id === slot.itemId)!;
+      return {
+        id: `item-path.${chapterId}.${enemyId.replace("enemy.", "")}-${slot.itemId!.replace("game-item.", "")}-${slot.slot}-${method}`,
+        itemId: slot.itemId!, chapterId, method, quantity: 1, availability,
+        conditions: method === "steal"
+          ? `Before defeating ${enemy.name}, attempt to Steal one ${item.name} from its ${slot.slot} slot; each attempt can fail.`
+          : slot.slot === "always"
+            ? `After a normal KO victory against ${enemy.name}, collect its guaranteed ${item.name} drop.`
+            : `After a normal KO victory against ${enemy.name}, its ${slot.slot} drop slot can award one ${item.name}; this slot is conditional.`,
+        notes: `This path follows the source-scoped ${enemy.name} table. Formation quantity and release-specific rates are not inferred.`,
+        enemyId, enemyLootSlot: slot.slot, encounterIds: [encounterId],
+        sourceIds: [...new Set([...enemy.sourceIds, ...encounter.sourceIds, ...slot.sourceIds])],
+      };
+    });
+});
+
 export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
+  ...targetEnemyLootPaths,
   ...chocographMapPaths,
   ...chocographPiecePaths,
   ...chocographItemRewardPaths,

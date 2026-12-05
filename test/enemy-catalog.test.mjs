@@ -1802,18 +1802,18 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
     .map((stat) => ({ enemy, stat })));
   const grouped = Object.fromEntries(Object.entries(Object.groupBy(claims, ({ enemy }) => `${enemy.kind}:${enemy.chapterId.split(".")[0]}`))
     .map(([key, entries]) => [key, entries.length]));
-  assert.equal(claims.length, 81);
+  assert.equal(claims.length, 88);
   assert.deepEqual(grouped, {
     "boss:disc-1": 3,
     "ordinary:disc-1": 27,
     "ordinary:disc-2": 12,
-    "boss:disc-2": 1,
+    "boss:disc-2": 2,
     "boss:disc-3": 2,
     "boss:disc-4": 2,
-    "friendly:disc-2": 12,
-    "friendly:disc-3": 2,
-    "ordinary:disc-3": 8,
     "friendly:disc-1": 2,
+    "friendly:disc-2": 12,
+    "friendly:disc-3": 8,
+    "ordinary:disc-3": 8,
     "ordinary:disc-4": 8,
     "component:disc-4": 2,
   });
@@ -1829,6 +1829,11 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
     "enemy.friendly-nymph:HP=463",
     "enemy.friendly-nymph:MP=344",
     "enemy.friendly-nymph:level=9",
+    "enemy.friendly-yan:EXP=0",
+    "enemy.friendly-yan:Gil=0",
+    "enemy.friendly-yan:HP=65535",
+    "enemy.friendly-yan:MP=2588",
+    "enemy.friendly-yan:level=61",
     "enemy.friendly-yeti:HP=246",
     "enemy.griffin-treno-arena:MP=602",
     "enemy.memoria-maliris-b:level=69",
@@ -2685,4 +2690,30 @@ test("Prison Cage preparation prioritizes captive survival across the back-to-ba
   assert.match(viviStep?.text ?? "", /no preparation pause/);
   assert.match(viviStep?.text ?? "", /after two Absorbs/);
   assert.match(viviStep?.detail ?? "", /70%\/23% per connected steal attempt/);
+});
+
+test("new combat records keep distinct forms, route encounters, core stats, and exact item paths", () => {
+  const expected = {
+    "enemy.type-c": [13, 623, 447, 629, 336],
+    "enemy.epitaph": [32, 3732, 300, 0, 0],
+    "enemy.yan": [72, 19465, 3378, 42673, 2218],
+    "enemy.friendly-yan": [61, 65535, 2588, 0, 0],
+    "enemy.ring-leader": [51, 9569, 2030, 18816, 1868],
+    "enemy.armodullahan": [13, 818, 4598, 0, 474],
+  };
+  for (const [id, values] of Object.entries(expected)) {
+    const record = enemyRecords.find((entry) => entry.id === id);
+    assert.ok(record, id);
+    assert.deepEqual(["level", "HP", "MP", "EXP", "Gil"].map((field) => record.stats.find((stat) => stat.field === field)?.value), values, id);
+    for (const encounterId of record.encounterIds) assert.ok(enemyEncounters.find((entry) => entry.id === encounterId), `${id} encounter`);
+    for (const slot of [...record.steals, ...record.drops].filter((entry) => entry.itemId)) {
+      const method = record.steals.includes(slot) ? "steal" : "drop";
+      assert.ok(itemAcquisitionPaths.some((path) => path.enemyId === id && path.method === method && path.enemyLootSlot === slot.slot && path.itemId === slot.itemId), `${id} ${method} ${slot.slot}`);
+    }
+  }
+  assert.equal(enemyRecords.find((entry) => entry.id === "enemy.yan")?.kind, "ordinary");
+  assert.equal(enemyRecords.find((entry) => entry.id === "enemy.friendly-yan")?.kind, "friendly");
+  assert.deepEqual(enemyRecords.find((entry) => entry.id === "enemy.friendly-yan")?.steals, []);
+  assert.deepEqual(enemyRecords.find((entry) => entry.id === "enemy.friendly-yan")?.drops, []);
+  assert.ok(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.aerial-exploration.rosetta-ring-friendly-yan-gift"));
 });
