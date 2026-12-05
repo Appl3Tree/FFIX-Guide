@@ -4757,6 +4757,18 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://finalfantasy.fandom.com/wiki/Yan_(Final_Fantasy_IX)"
   },
   {
+    "id": "cour89-friendly-yan",
+    "title": "Yan (Friendly) — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/174.php"
+  },
+  {
+    "id": "jinsoku-friendly-yan",
+    "title": "Yan (Friendly) — monster details and drops",
+    "publisher": "FF9 Strategy @ Jinsoku",
+    "url": "https://jinsoku.net/ff9/monster/detail/194.html"
+  },
+  {
     "id": "jegged-bestiary-yan",
     "title": "Final Fantasy IX Bestiary: Yan",
     "publisher": "Jegged",

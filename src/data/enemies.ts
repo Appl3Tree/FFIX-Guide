@@ -9065,7 +9065,8 @@ const targetEnemyRecords: EnemyRecord[] = [
     ...chapterEnemy({
       id: "enemy.friendly-yan", name: "Friendly Yan", encounterIds: ["encounter.aerial-exploration.vile-island-friendly-yan"],
       stats: [
-        ...sourcedStats([["level", 61], ["HP", 65535], ["MP", 2588], ["EXP", 0], ["Gil", 0]], ["ffwiki-yan"]),
+        ...crossCheckedStats([["level", 61], ["MP", 2588], ["EXP", 0], ["Gil", 0]], ["ffwiki-yan", "cour89-friendly-yan", "jinsoku-friendly-yan"]),
+        ...sourcedStats([["HP", 65535]], ["ffwiki-yan"]),
         ...crossCheckedStats([["AP", 50]], ["gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters", "ffwiki-yan"]),
       ],
       steals: [],
@@ -9079,8 +9080,9 @@ const targetEnemyRecords: EnemyRecord[] = [
       blueMagic: [],
       strategies: [{ title: "Give the Diamond for the Friendly Creatures reward", detail: "After the other eight Friendly Creatures, give Friendly Yan the Diamond on Vile Island for the documented Rosetta Ring and 50 AP reward. This quest exchange is separate from the optional hostile KO behavior described by the wiki.", sourceIds: ["gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters", "ffwiki-yan"] }],
       routeObjectiveIds: ["disc-3.aerial-exploration.friendly-yan"],
-      notes: ["Friendly Yan is modeled as a non-hostile quest form with no hostile loot slots. The existing Rosetta Ring gift path remains the acquisition route; it is not conflated with a KO drop. Combat stats other than the corroborated 50 AP quest reward are single-source from Final Fantasy Wiki."],
-    }, aerialExplorationChapterId, ["gamefaqs-friendly-creatures-71891", "gamefaqs-aerial-exploration-71891", "jegged-friendly-monsters", "ffwiki-yan"]),
+      notes: ["Cour89 and Jinsoku independently corroborate Friendly Yan Level 61, 2,588 MP, 0 EXP, and 0 Gil. HP remains disputed: Final Fantasy Wiki lists 65,535, Jinsoku lists 0, and Cour89 leaves the field blank; the model retains 65,535 as a disputed single-source value. Friendly Yan remains a non-hostile quest form with no hostile loot slots. The Rosetta Ring gift path is not conflated with a KO drop."],
+    }, aerialExplorationChapterId, ["gamefaqs-friendly-creatures-71891", "gamefaqs-aerial-exploration-71891", "jegged-friendly-monsters", "cour89-friendly-yan", "jinsoku-friendly-yan", "ffwiki-yan"]),
+
     kind: "friendly",
     versionScope: "Original PlayStation Friendly Creature quest data; release and region parity have not been audited.",
   },

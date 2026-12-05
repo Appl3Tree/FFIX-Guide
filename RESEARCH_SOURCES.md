@@ -1,3 +1,9 @@
+## Friendly Yan form-specific stat cross-check (2026-12-05)
+
+- Cour89 and Jinsoku each identify the spirit/friendly form at Level 61 with 2,588 MP, 0 EXP, 0 Gil, and 50 AP. Promoted Level/MP/EXP/Gil without borrowing hostile Yan data.
+- HP does not reconcile: Final Fantasy Wiki reports 65,535, Jinsoku prints 0, and Cour89 displays no HP value. Retained 65,535 as a disputed single-source modeled field and preserved all three publication states in notes.
+- Friendly Yan remains a non-hostile Diamond exchange with no modeled hostile loot slots. No direct gameplay or per-release parity claim was made.
+
 ## Type C remaining core-stat cross-check (2026-12-05)
 
 - Game8's dedicated Type C result exposes 629 EXP and 336 Gil, matching Final Fantasy Wiki. Added exact support for those two fields; GameFAQs continues to corroborate Level, HP, and MP.

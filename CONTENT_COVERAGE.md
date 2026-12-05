@@ -1,3 +1,5 @@
+**Latest B04 Friendly Yan stat cross-check (2026-12-05):** Level/MP/EXP/Gil now have form-specific multi-source provenance. HP remains disputed (FFWiki 65,535; Jinsoku 0; Cour89 blank).
+
 **Latest B04 Type C core-stat completion (2026-12-05):** All five core stats now have exact two-source provenance. AP range, combat facts, and ordered loot remain partial.
 
 **Latest B04 Ring Leader core-stat completion (2026-12-05):** All five core stats now have exact two-source provenance. AP range, ordered loot, and mechanics remain partial.

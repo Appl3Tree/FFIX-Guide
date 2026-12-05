@@ -238,6 +238,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-friendly-creatures-71891",
       "gamefaqs-aerial-exploration-71891",
       "jegged-friendly-monsters",
+      "cour89-friendly-yan",
+      "jinsoku-friendly-yan",
       "ffwiki-yan"
     ],
     "encounterIds": [

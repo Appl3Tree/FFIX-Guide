@@ -1831,7 +1831,7 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
   const newWikiOnlyClaims = claims.filter(({ enemy }) => newlyAddedWikiOnlyEnemyIds.has(enemy.id));
   const grouped = Object.fromEntries(Object.entries(Object.groupBy(baselineClaims, ({ enemy }) => `${enemy.kind}:${enemy.chapterId.split(".")[0]}`))
     .map(([key, entries]) => [key, entries.length]));
-  assert.equal(baselineClaims.length, 79);
+  assert.equal(baselineClaims.length, 75);
   assert.equal(newWikiOnlyClaims.length, 62);
   assert.ok(newWikiOnlyClaims.every(({ stat }) => stat.sourceIds.length === 1 && stat.sourceIds[0].startsWith("ffwiki-")));
   const ringLeader = enemyRecords.find((entry) => entry.id === "enemy.ring-leader");
@@ -1870,6 +1870,17 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
     assert.deepEqual(claim?.sourceIds, ["ffwiki-yan", "jegged-bestiary-yan"]);
   }
   assert.equal(normalYan?.stats.some((entry) => entry.field === "AP"), false);
+  const friendlyYan = enemyRecords.find((entry) => entry.id === "enemy.friendly-yan");
+  for (const [field, value] of [["level", 61], ["MP", 2588], ["EXP", 0], ["Gil", 0]]) {
+    const claim = friendlyYan?.stats.find((entry) => entry.field === field && entry.value === value);
+    assert.equal(claim?.verification, "cross-checked", `enemy.friendly-yan ${field}`);
+    assert.deepEqual(claim?.sourceIds, ["ffwiki-yan", "cour89-friendly-yan", "jinsoku-friendly-yan"]);
+  }
+  const friendlyYanHp = friendlyYan?.stats.find((entry) => entry.field === "HP");
+  assert.equal(friendlyYanHp?.value, 65535);
+  assert.equal(friendlyYanHp?.verification, "single-source");
+  assert.deepEqual(friendlyYanHp?.sourceIds, ["ffwiki-yan"]);
+  assert.match(friendlyYan?.notes.join(" ") ?? "", /Jinsoku lists 0.*Cour89 leaves the field blank/s);
   const armodullahan = enemyRecords.find((entry) => entry.id === "enemy.armodullahan");
   for (const [field, value] of [["level", 13], ["HP", 818], ["MP", 4598], ["Gil", 474]]) {
     const claim = armodullahan?.stats.find((entry) => entry.field === field && entry.value === value);
@@ -1890,7 +1901,7 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
     "boss:disc-4": 2,
     "friendly:disc-1": 1,
     "friendly:disc-2": 8,
-    "friendly:disc-3": 5,
+    "friendly:disc-3": 1,
     "ordinary:disc-3": 8,
     "ordinary:disc-4": 8,
     "component:disc-4": 2,
@@ -1919,11 +1930,7 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
     "enemy.friendly-nymph:HP=463",
     "enemy.friendly-nymph:MP=344",
     "enemy.friendly-nymph:level=9",
-    "enemy.friendly-yan:EXP=0",
-    "enemy.friendly-yan:Gil=0",
     "enemy.friendly-yan:HP=65535",
-    "enemy.friendly-yan:MP=2588",
-    "enemy.friendly-yan:level=61",
     "enemy.friendly-yeti:HP=246",
     "enemy.griffin-treno-arena:MP=602",
     "enemy.memoria-maliris-b:level=69",

@@ -16,6 +16,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` contains later unpushed source-research and QA commits. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
+## Latest B04 Friendly Yan stat cross-check
+
+Registered Cour89 and Jinsoku's form-specific Friendly Yan tables and cross-checked Level 61, 2,588 MP, 0 EXP, and 0 Gil. HP remains disputed: Final Fantasy Wiki reports 65,535, Jinsoku prints 0, and Cour89 leaves it blank. The model preserves 65,535 as a disputed single-source value; the non-hostile quest form and 50-AP exchange remain separate from hostile Yan.
+
 ## Latest B04 Type C core-stat completion
 
 Registered Game8's Type C profile and cross-checked 629 EXP and 336 Gil. Together with GameFAQs' Level/HP/MP row, all five modeled core fields now have second-source support. The 1–3 AP range remains non-scalar; facts and ordered loot remain FFWiki-only.

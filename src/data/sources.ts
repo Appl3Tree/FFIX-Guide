@@ -6207,6 +6207,23 @@ export const sources = [
     notes: "Independent Vile Island page separating Normal Yan (Level 72, 19,465 HP, 3,378 MP, 42,673 EXP, 2,218 Gil, 2–4 AP by formation) from Friendly Yan (Level 61, 65,535 HP, 2,588 MP, 0 EXP, 0 Gil; 50 AP and Rosetta Ring are documented in the quest/battle prose). It lists Normal Yan Ore steal, Phoenix Down/Hi-Potion/Ether drops, and the Comet, Virus Powder, Aera, Float, and Snort mechanics; Friendly Yan's Diamond exchange and hostile KO route remain distinct.",
   },
   {
+    id: "cour89-friendly-yan",
+    title: "Yan (Friendly) — monster data",
+    publisher: "Cour89 Final Fantasy IX Complete Guide",
+    url: "https://cour89.com/ff9/monsters/174.php",
+    accessed: "2026-12-05",
+    notes: "Form-specific Friendly Yan table listing Level 61, blank HP, 2,588 MP, 0 EXP, 50 AP, and 0 Gil. Used to corroborate Level, MP, EXP, and Gil; its blank HP does not corroborate Final Fantasy Wiki's 65,535 value. The page identifies modern platforms broadly but does not prove per-release parity or direct current-build behavior.",
+  },
+  {
+    id: "jinsoku-friendly-yan",
+    title: "Yan (Friendly) — monster details and drops",
+    publisher: "FF9 Strategy @ Jinsoku",
+    url: "https://jinsoku.net/ff9/monster/detail/194.html",
+    accessed: "2026-12-05",
+    notes: "Form-specific Friendly Yan table listing Level 61, HP 0, 2,588 MP, 0 EXP, 0 Gil, and 50 AP. Used to corroborate Level, MP, EXP, and Gil only. Its HP 0 conflicts with Final Fantasy Wiki's 65,535 stat, so the guide preserves the latter as a disputed single-source value rather than merging the claims.",
+  },
+
+  {
     id: "jegged-bestiary-yan",
     title: "Final Fantasy IX Bestiary: Yan",
     publisher: "Jegged",
