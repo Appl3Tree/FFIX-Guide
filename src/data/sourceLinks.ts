@@ -3692,5 +3692,70 @@ export const sourceLinks: SourceLink[] = [
     "id": "ffwiki-achievements-trophies",
     "title": "Final Fantasy IX achievements and trophies",
     "url": "https://finalfantasy.fandom.com/wiki/Final_Fantasy_IX_achievements_and_trophies"
+  },
+  {
+    "id": "ffwiki-rod",
+    "title": "Rod (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Rod_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-bronze-armor",
+    "title": "Bronze Armor (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Bronze_Armor_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-iron-sword",
+    "title": "Iron Sword (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Iron_Sword_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-broadsword",
+    "title": "Broadsword (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Broadsword_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-hammer",
+    "title": "Hammer (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Hammer_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-cats-claws",
+    "title": "Cat's Claws (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Cat%27s_Claws_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-save-the-queen",
+    "title": "Save the Queen (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Save_the_Queen_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-butterfly-sword",
+    "title": "Butterfly Sword (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Butterfly_Sword_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-the-ogre",
+    "title": "The Ogre (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/The_Ogre_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-exploda",
+    "title": "Exploda (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Exploda_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-barette",
+    "title": "Barette (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Barette_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-cachusha",
+    "title": "Cachusha (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Cachusha_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-coral-ring",
+    "title": "Coral Ring (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Coral_Ring_(Final_Fantasy_IX)"
   }
 ];

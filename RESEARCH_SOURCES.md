@@ -1,3 +1,9 @@
+## Remaining item-path provenance reconciliation (2026-12-04)
+
+- Registered 13 Final Fantasy Wiki item/synthesis pages (`ffwiki-rod`, `ffwiki-bronze-armor`, `ffwiki-iron-sword`, `ffwiki-broadsword`, `ffwiki-hammer`, `ffwiki-cats-claws`, `ffwiki-save-the-queen`, `ffwiki-butterfly-sword`, `ffwiki-the-ogre`, `ffwiki-exploda`, `ffwiki-barette`, `ffwiki-cachusha`, `ffwiki-coral-ring`; 779 total sources).
+- Independently corroborated 15 formerly single-source acquisition paths: Cat's Claws; Rod; Bronze Armor; Blank and Marcus Iron Swords; Steiner Broadsword; Cinna Hammer; Beatrix Save the Queen; Butterfly Sword; The Ogre; Exploda; two Alexandria Barette recipe paths; and the Disc IV Black Mage Village Cachusha and Coral Ring formulas (the item pages support recipe identities/ingredients/prices, while FFMASTER remains the source for candidate Disc IV seller scope).
+- Exhaustively retained exactly 15 single-source boundaries. Reviewed item pages omit or conflict with the modeled Bronze Helm, Garnet/Eiko Silk Shirt, Zidane Dagger, three Leather Hat, Leather Shirt, and Beatrix Iron Helm/Mythril Gloves/Desert Boots starting/guest copies. Alexandria's studio Ore recovery and three Disc IV Burmecia pickups remain first-hand route claims with no independent support found. No false provenance was attached.
+
 ## Complete platform achievement catalog cross-check (2026-12-04)
 
 - Registered [Final Fantasy IX achievements and trophies](https://finalfantasy.fandom.com/wiki/Final_Fantasy_IX_achievements_and_trophies) as `ffwiki-achievements-trophies` (766 total sources), then compared its 85 Steam/Mobile rows and 52 PS4/51 shared Xbox criteria against every modeled platform record.
