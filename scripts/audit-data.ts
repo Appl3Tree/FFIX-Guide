@@ -78,6 +78,8 @@ checkUnique("walkthrough chapter", walkthroughChapters.map((chapter) => chapter.
 checkUnique("Excalibur II checkpoint", excalibur2Checkpoints.map((checkpoint) => checkpoint.id));
 checkUnique("ATE", activeTimeEvents.map((event) => event.id));
 checkUnique("ATE progress objective", activeTimeEvents.map((event) => event.objectiveId));
+for (const objective of objectives) checkUnique(`objective source link ${objective.id}`, objective.sourceIds);
+if (new Set(objectives.map((objective) => objective.sourceIds)).size !== objectives.length) errors.push("Objectives must not share mutable sourceIds array instances.");
 for (const event of activeTimeEvents) checkUnique(`ATE source link ${event.id}`, event.sourceIds);
 checkUnique("objective dependency edge", objectiveDependencies.map((edge) => `${edge.prerequisiteObjectiveId}->${edge.dependentObjectiveId}`));
 checkUnique("guide sequence chapter", guideChapterSequence);

@@ -1,3 +1,5 @@
+**Latest source-data QA checkpoint (2026-12-04):** No owner setup changed. All 1,038 objectives now own independent deduplicated source arrays, with audit/regression guards. Runtime identity check, 298/298 tests, lint, typecheck, 0-error audit (191 warnings), build, and diff check pass. No gameplay or release claim changed.
+
 **Latest source-data QA checkpoint (2026-12-04):** No owner setup changed. All 3,583 normalized nested enemy claim source lists now own independent deduplicated arrays, preserving shared preparation guidance. Runtime identity check, regenerated references, 297/297 tests, lint, typecheck, 0-error audit (191 warnings), build, and diff check pass. No gameplay or release claim changed.
 
 **Latest source-data QA checkpoint (2026-12-04):** No owner setup changed. All 245 enemy encounters now own independent deduplicated source arrays (15 alias groups / 141 records removed), with audit/regression guards and regenerated reference data. Runtime identity check, 296/296 tests, lint, typecheck, 0-error audit (191 warnings), build, and diff check pass. No gameplay or release claim changed.

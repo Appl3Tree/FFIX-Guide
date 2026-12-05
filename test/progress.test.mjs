@@ -15,6 +15,11 @@ test("every objective has at least one valid guide chapter pointer", () => {
     assert.ok(objective.chapterIds.every((chapterId) => chapterIds.has(chapterId)), objective.id);
   }
 });
+test("every objective owns a unique source list and lists each source once", () => {
+  assert.equal(new Set(objectives.map((objective) => objective.sourceIds)).size, objectives.length);
+  for (const objective of objectives) assert.equal(new Set(objective.sourceIds).size, objective.sourceIds.length, objective.id);
+});
+
 
 test("the initial profile has a stable ID independent of list position", () => {
   const profile = createDefaultLibrary(10).profiles[0];

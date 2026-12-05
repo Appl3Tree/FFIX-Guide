@@ -1,3 +1,5 @@
+**Latest B01/B06 objective source-array ownership guard (2026-12-04):** All 1,038 objectives now own independent deduplicated source arrays, removing the five-record frog-reward alias group. Audit/regression guards reject shared mutable lists and duplicate IDs. Runtime identity check, 298/298 tests, lint, typecheck, 0-error audit (191 warnings), build, and diff check pass.
+
 **Latest B04 nested enemy claim source-array ownership guard (2026-12-04):** All 3,583 stat/loot/fact/Blue Magic/strategy source lists now own independent deduplicated arrays; shared preparation guidance remains intact. Audit/regression guards and regenerated references pass with 297/297 tests, lint, typecheck, 0-error audit (191 warnings), build, and diff check.
 
 **Latest B04 enemy encounter source-array ownership guard (2026-12-04):** Replaced 15 shared `sourceIds` alias groups spanning 141 encounters with independent arrays for all 245 records. Audit/regression guards reject shared mutable lists and duplicate IDs; reference data regenerated. Runtime identity check, 296/296 tests, lint, typecheck, 0-error audit (191 warnings), build, and diff check pass.

@@ -4142,9 +4142,12 @@ const objectiveRecordsWithAchievementChapters = objectiveRecords.map((objective)
     objectiveRecords.find((record) => record.id === objectiveId)?.chapterIds ?? []);
   return { ...objective, chapterIds: [...new Set([...(achievement.guideChapterIds ?? []), ...sharedObjectiveChapterIds])] };
 });
-export const objectives = objectiveRecordsWithAchievementChapters.map((objective) => activeTimeEventGroupIds.has(objective.id) && objective.category !== "side-content"
-  ? { ...objective, additionalCategories: [...new Set<ObjectiveCategory>([...(objective.additionalCategories ?? []), "side-content"])] }
-  : objective);
+export const objectives = objectiveRecordsWithAchievementChapters.map((objective) => ({
+  ...(activeTimeEventGroupIds.has(objective.id) && objective.category !== "side-content"
+    ? { ...objective, additionalCategories: [...new Set<ObjectiveCategory>([...(objective.additionalCategories ?? []), "side-content"])] }
+    : objective),
+  sourceIds: [...new Set(objective.sourceIds)],
+}));
 
 export const missables: MissableRecord[] = [
   {
