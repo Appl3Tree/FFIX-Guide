@@ -1,3 +1,7 @@
+## Cour89 Type C, Epitaph, Yan, and Ring Leader cross-check (2026-12-05)
+
+- `cour89-type-c` (`078.php`), `cour89-epitaph` (`117.php`), `cour89-yan` (`141.php`), and `cour89-ring-leader` (`150.php`): corroborate all five modeled core stats, all 32 ordered steal/drop slots (upgrading all 20 item-bearing slots and linked item acquisition paths to multi-source), the 1–3 / 2–4 / 2–3 AP ranges (Epitaph's 2 AP remains unmodeled against FFWiki's blank AP), and three Blue Magic Eat lessons (`Angel's Snack`, `Auto-Life`, `Magic Hammer`).
+
 ## Cour89 Oeilvert character mirrors cross-check (2026-12-05)
 
 - `cour89-zidane-mirror` (`118.php`), `cour89-vivi-mirror` (`119.php`), `cour89-dagger-mirror` (`120.php`), `cour89-steiner-mirror` (`121.php`), `cour89-freya-mirror` (`122.php`), `cour89-quina-mirror` (`123.php`), `cour89-eiko-mirror` (`124.php`), and `cour89-amarant-mirror` (`125.php`): corroborate Level 32, 1,867 HP, 1,066 MP, 9,913 EXP, 2,218 Gil, 9,999 character-target declaration, and all 64 ordered steal/drop slots across the eight Oeilvert doppelgangers (plus Dagger's Hilda Garde III return-only availability). Cour89 lists 0 AP where Final Fantasy Wiki leaves AP blank, so scalar AP remains unmodeled.

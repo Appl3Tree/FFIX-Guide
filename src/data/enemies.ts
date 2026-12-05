@@ -9178,9 +9178,9 @@ const targetMirrorEnemyRecords: EnemyRecord[] = mirrorEnemySpecs.map((spec) => (
 const targetEnemyRecords: EnemyRecord[] = [
   chapterEnemy({
     id: "enemy.type-c", name: "Type C", encounterIds: ["encounter.return-to-alexandria.type-c-escape"],
-    stats: [...crossCheckedStats([["level", 13], ["HP", 623], ["MP", 447]], ["ffwiki-type-c", "gamefaqs-return-to-alexandria-71891"]), ...crossCheckedStats([["EXP", 629], ["Gil", 336]], ["ffwiki-type-c", "game8-type-c"])],
-    steals: [sourcedLoot("common", "game-item.potion", ["ffwiki-type-c"]), sourcedLoot("uncommon", "game-item.tent", ["ffwiki-type-c"]), sourcedLoot("semi-rare", null, ["ffwiki-type-c"], "Nothing"), sourcedLoot("rare", null, ["ffwiki-type-c"], "Nothing")],
-    drops: [sourcedLoot("always", null, ["ffwiki-type-c"], "Nothing"), sourcedLoot("common", "game-item.hi-potion", ["ffwiki-type-c"]), sourcedLoot("uncommon", "game-item.echo-screen", ["ffwiki-type-c"]), sourcedLoot("rare", "game-item.ether", ["ffwiki-type-c"])],
+    stats: [...crossCheckedStats([["level", 13], ["HP", 623], ["MP", 447]], ["ffwiki-type-c", "gamefaqs-return-to-alexandria-71891", "cour89-type-c"]), ...crossCheckedStats([["EXP", 629], ["Gil", 336]], ["ffwiki-type-c", "game8-type-c", "cour89-type-c"])],
+    steals: [sourcedLoot("common", "game-item.potion", ["ffwiki-type-c", "cour89-type-c"]), sourcedLoot("uncommon", "game-item.tent", ["ffwiki-type-c", "cour89-type-c"]), sourcedLoot("semi-rare", null, ["ffwiki-type-c", "cour89-type-c"], "Nothing"), sourcedLoot("rare", null, ["ffwiki-type-c", "cour89-type-c"], "Nothing")],
+    drops: [sourcedLoot("always", null, ["ffwiki-type-c", "cour89-type-c"], "Nothing"), sourcedLoot("common", "game-item.hi-potion", ["ffwiki-type-c", "cour89-type-c"]), sourcedLoot("uncommon", "game-item.echo-screen", ["ffwiki-type-c", "cour89-type-c"]), sourcedLoot("rare", "game-item.ether", ["ffwiki-type-c", "cour89-type-c"])],
     facts: [
       sourcedFact("type", "Humanoid", ["ffwiki-type-c"]),
       sourcedFact("elemental-weakness", "None listed", ["ffwiki-type-c"]),
@@ -9191,15 +9191,15 @@ const targetEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [{ title: "Silence the black mage doll", detail: "Type C's Fira, Blizzara, and Thundara are second-level spells. Silence is an effective answer; Mage Masher with Add Status can inflict it, while Man Eater improves physical damage against its Humanoid type.", sourceIds: ["ffwiki-type-c"] }],
     routeObjectiveIds: [],
-    notes: ["GameFAQs independently corroborates Level 13, 623 HP, and 447 MP; Game8 independently corroborates 629 EXP and 336 Gil. Elemental/status profile and ordered steal/drop slots remain FFWiki-only. The published 1–3 AP range is not collapsed to a scalar. Alexandria Castle escape formation rates and exact counts are not inferred."],
-  }, returnToAlexandriaChapterId, ["gamefaqs-return-to-alexandria-71891", "game8-type-c", "jegged-return-to-alexandria-castle", "ffwiki-type-c"]),
+    notes: ["GameFAQs, Game8, Final Fantasy Wiki, and Cour89 corroborate all five modeled core stats, and Final Fantasy Wiki and Cour89 corroborate all eight ordered steal/drop slots and the 1–3 AP range (not collapsed to a scalar). Alexandria Castle escape formation rates and exact counts are not inferred."],
+  }, returnToAlexandriaChapterId, ["gamefaqs-return-to-alexandria-71891", "game8-type-c", "jegged-return-to-alexandria-castle", "ffwiki-type-c", "cour89-type-c"]),
 
 
   chapterEnemy({
     id: "enemy.epitaph", name: "Epitaph", encounterIds: ["encounter.oeilvert.epitaph-pool"],
-    stats: crossCheckedStats([["level", 32], ["HP", 3732], ["MP", 300], ["EXP", 0], ["Gil", 0]], ["ffwiki-epitaph", "jegged-bestiary-epitaph"]),
-    steals: [sourcedLoot("common", "game-item.phoenix-down", ["ffwiki-epitaph"]), sourcedLoot("uncommon", "game-item.soft", ["ffwiki-epitaph"]), sourcedLoot("semi-rare", null, ["ffwiki-epitaph"], "Nothing"), sourcedLoot("rare", null, ["ffwiki-epitaph"], "Nothing")],
-    drops: [sourcedLoot("always", "game-item.hi-potion", ["ffwiki-epitaph"]), sourcedLoot("common", "game-item.opal", ["ffwiki-epitaph"]), sourcedLoot("uncommon", "game-item.phoenix-down", ["ffwiki-epitaph"]), sourcedLoot("rare", "game-item.phoenix-down", ["ffwiki-epitaph"])],
+    stats: crossCheckedStats([["level", 32], ["HP", 3732], ["MP", 300], ["EXP", 0], ["Gil", 0]], ["ffwiki-epitaph", "jegged-bestiary-epitaph", "cour89-epitaph"]),
+    steals: [sourcedLoot("common", "game-item.phoenix-down", ["ffwiki-epitaph", "cour89-epitaph"]), sourcedLoot("uncommon", "game-item.soft", ["ffwiki-epitaph", "cour89-epitaph"]), sourcedLoot("semi-rare", null, ["ffwiki-epitaph", "cour89-epitaph"], "Nothing"), sourcedLoot("rare", null, ["ffwiki-epitaph", "cour89-epitaph"], "Nothing")],
+    drops: [sourcedLoot("always", "game-item.hi-potion", ["ffwiki-epitaph", "cour89-epitaph"]), sourcedLoot("common", "game-item.opal", ["ffwiki-epitaph", "cour89-epitaph"]), sourcedLoot("uncommon", "game-item.phoenix-down", ["ffwiki-epitaph", "cour89-epitaph"]), sourcedLoot("rare", "game-item.phoenix-down", ["ffwiki-epitaph", "cour89-epitaph"])],
     facts: [
       sourcedFact("type", "Stone", ["ffwiki-epitaph"]),
       sourcedFact("elemental-weakness", "None listed", ["ffwiki-epitaph"]),
@@ -9207,16 +9207,16 @@ const targetEnemyRecords: EnemyRecord[] = [
       sourcedFact("status-vulnerability", "Silence, Darkness, Death, Sleep, and Slow (defeated instantly by Soft; immune to Petrify, Venom, Virus, Trouble, Zombie, Confuse, Berserk, Stop, Auto-Life, Poison, Regen, Float, Heat, Freeze, Vanish, Doom, Mini, and Gradual Petrify)", ["ffwiki-epitaph"]),
       sourcedFact("attack", "Mirror and Petrify", ["ffwiki-epitaph", "gamefaqs-forgotten-continent-71891"], "Mirror creates character copies; a copy of a party character can deal 9,999 damage to that character."),
     ],
-    blueMagic: [{ name: "Angel's Snack", command: "Eat", sourceIds: ["ffwiki-epitaph"], objectiveIds: ["disc-3.forgotten-continent.blue-magic-recovery"] }],
+    blueMagic: [{ name: "Angel's Snack", command: "Eat", sourceIds: ["ffwiki-epitaph", "cour89-epitaph"], objectiveIds: ["disc-3.forgotten-continent.blue-magic-recovery"] }],
     strategies: [{ title: "Use Soft or destroy the mirrors quickly", detail: "A Soft defeats Epitaph immediately but yields AP rather than EXP. Otherwise use Stone Killer and Man Eater, and attack a Mirror as soon as it appears to prevent the 9,999-damage copy from acting.", sourceIds: ["ffwiki-epitaph", "gamefaqs-forgotten-continent-71891", "jegged-oeilvert"] }],
     routeObjectiveIds: ["disc-3.forgotten-continent.oeilvert-treasures"],
-    notes: ["Jegged independently corroborates Level 32, 3,732 HP, 300 MP, 0 EXP, and 0 Gil. Eat result and ordered steal/drop slots remain FFWiki-only. Jegged lists 2 AP while Final Fantasy Wiki's inspected stat box is blank, so the discrepancy is retained without adding a scalar AP claim. Oeilvert's anti-magic seal, Soft shortcut, and 9,999-damage mirror warning are corroborated across route sources."],
-  }, forgottenContinentChapterId, ["gamefaqs-forgotten-continent-71891", "jegged-oeilvert", "jegged-bestiary-epitaph", "ffwiki-epitaph"]),
+    notes: ["Jegged, Final Fantasy Wiki, and Cour89 corroborate Level 32, 3,732 HP, 300 MP, 0 EXP, and 0 Gil, and Final Fantasy Wiki and Cour89 corroborate Angel's Snack Eat and all eight ordered steal/drop slots. Jegged and Cour89 list 2 AP while Final Fantasy Wiki's inspected stat box is blank, so the discrepancy is retained without adding a scalar AP claim. Oeilvert's anti-magic seal, Soft shortcut, and 9,999-damage mirror warning are corroborated across route sources."],
+  }, forgottenContinentChapterId, ["gamefaqs-forgotten-continent-71891", "jegged-oeilvert", "jegged-bestiary-epitaph", "ffwiki-epitaph", "cour89-epitaph"]),
   chapterEnemy({
     id: "enemy.yan", name: "Yan (normal)", encounterIds: ["encounter.aerial-exploration.vile-island-yan-pool"],
-    stats: crossCheckedStats([["level", 72], ["HP", 19465], ["MP", 3378], ["EXP", 42673], ["Gil", 2218]], ["ffwiki-yan", "jegged-bestiary-yan"]),
-    steals: [sourcedLoot("common", "game-item.ore", ["ffwiki-yan"]), sourcedLoot("uncommon", null, ["ffwiki-yan"], "Nothing"), sourcedLoot("semi-rare", null, ["ffwiki-yan"], "Nothing"), sourcedLoot("rare", "game-item.elixir", ["ffwiki-yan"])],
-    drops: [sourcedLoot("always", "game-item.phoenix-down", ["ffwiki-yan"]), sourcedLoot("common", "game-item.hi-potion", ["ffwiki-yan"]), sourcedLoot("uncommon", "game-item.ether", ["ffwiki-yan"]), sourcedLoot("rare", null, ["ffwiki-yan"], "Nothing")],
+    stats: crossCheckedStats([["level", 72], ["HP", 19465], ["MP", 3378], ["EXP", 42673], ["Gil", 2218]], ["ffwiki-yan", "jegged-bestiary-yan", "cour89-yan"]),
+    steals: [sourcedLoot("common", "game-item.ore", ["ffwiki-yan", "cour89-yan"]), sourcedLoot("uncommon", null, ["ffwiki-yan", "cour89-yan"], "Nothing"), sourcedLoot("semi-rare", null, ["ffwiki-yan", "cour89-yan"], "Nothing"), sourcedLoot("rare", "game-item.elixir", ["ffwiki-yan", "cour89-yan"])],
+    drops: [sourcedLoot("always", "game-item.phoenix-down", ["ffwiki-yan", "cour89-yan"]), sourcedLoot("common", "game-item.hi-potion", ["ffwiki-yan", "cour89-yan"]), sourcedLoot("uncommon", "game-item.ether", ["ffwiki-yan", "cour89-yan"]), sourcedLoot("rare", null, ["ffwiki-yan", "cour89-yan"], "Nothing")],
     facts: [
       sourcedFact("type", "None listed", ["ffwiki-yan"]),
       sourcedFact("elemental-weakness", "Shadow", ["ffwiki-yan"]),
@@ -9224,11 +9224,11 @@ const targetEnemyRecords: EnemyRecord[] = [
       sourcedFact("status-vulnerability", "Petrify, Venom, Darkness, Trouble, Zombie, Death, Stop, Poison, Sleep, Slow, Float, Heat, Freeze, Doom, Mini, and Gradual Petrify (immune to Virus, Silence, Confuse, Berserk, Auto-Life, and Vanish)", ["ffwiki-yan"]),
       sourcedFact("attack", "Snort, Comet, Aera, Float, and Virus Powder", ["ffwiki-yan", "gamefaqs-aerial-exploration-71891"], "Snort can eject a party member; Comet deals heavy single-target damage; Virus prevents EXP/AP gain."),
     ],
-    blueMagic: [{ name: "Auto-Life", command: "Eat", sourceIds: ["ffwiki-yan"], objectiveIds: ["disc-3.aerial-exploration.friendly-yan"] }],
+    blueMagic: [{ name: "Auto-Life", command: "Eat", sourceIds: ["ffwiki-yan", "cour89-yan"], objectiveIds: ["disc-3.aerial-exploration.friendly-yan"] }],
     strategies: [{ title: "Put Yans to sleep before attacking", detail: "Quina's Night can sleep Yans, but the party should equip Insomniac. Sleep prevents counterattacks while instant-death or concentrated damage is attempted; normal groups can contain up to three Yans.", sourceIds: ["ffwiki-yan", "gamefaqs-aerial-exploration-71891"] }],
     routeObjectiveIds: [],
-    notes: ["Jegged independently corroborates Level 72, 19,465 HP, 3,378 MP, 42,673 EXP, and 2,218 Gil for hostile Yan. Eat result and ordered steal/drop slots remain FFWiki-only. Final Fantasy Wiki reports 2–4 AP across one-, two-, and three-Yan formations, so no scalar AP claim is modeled. This hostile form is distinct from Friendly Yan."],
-  }, aerialExplorationChapterId, ["gamefaqs-aerial-exploration-71891", "ffwiki-yan", "jegged-bestiary-yan"]),
+    notes: ["Jegged, Final Fantasy Wiki, and Cour89 corroborate Level 72, 19,465 HP, 3,378 MP, 42,673 EXP, and 2,218 Gil for hostile Yan, and Final Fantasy Wiki and Cour89 corroborate Auto-Life Eat, all eight ordered steal/drop slots, and the 2–4 AP formation range (not collapsed to a scalar). This hostile form is distinct from Friendly Yan."],
+  }, aerialExplorationChapterId, ["gamefaqs-aerial-exploration-71891", "ffwiki-yan", "jegged-bestiary-yan", "cour89-yan"]),
   {
     ...chapterEnemy({
       id: "enemy.friendly-yan", name: "Friendly Yan", encounterIds: ["encounter.aerial-exploration.vile-island-friendly-yan"],
@@ -9256,9 +9256,9 @@ const targetEnemyRecords: EnemyRecord[] = [
   },
   chapterEnemy({
     id: "enemy.ring-leader", name: "Ring Leader", encounterIds: ["encounter.portal-to-another-world.ring-leader-pool"],
-    stats: [...crossCheckedStats([["level", 51], ["HP", 9569]], ["ffwiki-ring-leader", "jegged-bestiary-ring-leader"]), ...crossCheckedStats([["MP", 2030], ["EXP", 18816], ["Gil", 1868]], ["ffwiki-ring-leader", "ign-ring-leader"])],
-    steals: [sourcedLoot("common", "game-item.echo-screen", ["ffwiki-ring-leader"]), sourcedLoot("uncommon", "game-item.vaccine", ["ffwiki-ring-leader"]), sourcedLoot("semi-rare", null, ["ffwiki-ring-leader"], "Nothing"), sourcedLoot("rare", null, ["ffwiki-ring-leader"], "Nothing")],
-    drops: [sourcedLoot("always", null, ["ffwiki-ring-leader"], "Nothing"), sourcedLoot("common", "game-item.amethyst", ["ffwiki-ring-leader"]), sourcedLoot("uncommon", "game-item.eye-drops", ["ffwiki-ring-leader"]), sourcedLoot("rare", null, ["ffwiki-ring-leader"], "Nothing")],
+    stats: [...crossCheckedStats([["level", 51], ["HP", 9569]], ["ffwiki-ring-leader", "jegged-bestiary-ring-leader", "cour89-ring-leader"]), ...crossCheckedStats([["MP", 2030], ["EXP", 18816], ["Gil", 1868]], ["ffwiki-ring-leader", "ign-ring-leader", "cour89-ring-leader"])],
+    steals: [sourcedLoot("common", "game-item.echo-screen", ["ffwiki-ring-leader", "cour89-ring-leader"]), sourcedLoot("uncommon", "game-item.vaccine", ["ffwiki-ring-leader", "cour89-ring-leader"]), sourcedLoot("semi-rare", null, ["ffwiki-ring-leader", "cour89-ring-leader"], "Nothing"), sourcedLoot("rare", null, ["ffwiki-ring-leader", "cour89-ring-leader"], "Nothing")],
+    drops: [sourcedLoot("always", null, ["ffwiki-ring-leader", "cour89-ring-leader"], "Nothing"), sourcedLoot("common", "game-item.amethyst", ["ffwiki-ring-leader", "cour89-ring-leader"]), sourcedLoot("uncommon", "game-item.eye-drops", ["ffwiki-ring-leader", "cour89-ring-leader"]), sourcedLoot("rare", null, ["ffwiki-ring-leader", "cour89-ring-leader"], "Nothing")],
     facts: [
       sourcedFact("type", "Demon and Aerial", ["ffwiki-ring-leader"]),
       sourcedFact("elemental-weakness", "Wind", ["ffwiki-ring-leader"]),
@@ -9266,11 +9266,11 @@ const targetEnemyRecords: EnemyRecord[] = [
       sourcedFact("status-vulnerability", "Petrify, Venom, Silence, Darkness, Trouble, Zombie, Death, Stop, Poison, Sleep, Slow, Heat, Freeze, Vanish, Doom, Mini, and Gradual Petrify (immune to Virus, Confuse, Berserk, Auto-Life, and Float)", ["ffwiki-ring-leader"]),
       sourcedFact("attack", "Bio, Blind, Silence, Virus Powder, Osmose, and Reflect", ["ffwiki-ring-leader"], "Its counter can cast Osmose against magical attackers; Reflect may be used at the start."),
     ],
-    blueMagic: [{ name: "Magic Hammer", command: "Eat", sourceIds: ["ffwiki-ring-leader"], objectiveIds: ["disc-3.portal-to-another-world.pandemonium-blue-magic"] }],
+    blueMagic: [{ name: "Magic Hammer", command: "Eat", sourceIds: ["ffwiki-ring-leader", "cour89-ring-leader"], objectiveIds: ["disc-3.portal-to-another-world.pandemonium-blue-magic"] }],
     strategies: [{ title: "Prepare for Virus Powder and exploit Wind", detail: "Wind exploits Ring Leader's weakness while Earth is nullified. If Virus Powder inflicts Virus, the Vaccine in its Uncommon steal slot is the direct remedy; Quina can learn Magic Hammer with Eat.", sourceIds: ["ffwiki-ring-leader"] }],
     routeObjectiveIds: ["disc-3.portal-to-another-world.pandemonium-blue-magic"],
-    notes: ["Jegged independently corroborates Level 51 and 9,569 HP; IGN independently corroborates 2,030 MP, 18,816 EXP, and 1,868 Gil. Eat result and ordered steal/drop slots remain FFWiki-only; its 2–3 AP range is preserved without inventing a scalar AP claim. Terra screen formations and encounter rates remain unspecified."],
-  }, pandemoniumChapterId, ["gamefaqs-portal-to-another-world-71891", "jegged-four-shrines-terra", "jegged-bestiary-ring-leader", "ign-ring-leader", "ffwiki-ring-leader"]),
+    notes: ["Jegged, IGN, Final Fantasy Wiki, and Cour89 corroborate all five modeled core stats, and Final Fantasy Wiki and Cour89 corroborate Magic Hammer Eat, all eight ordered steal/drop slots, and the 2–3 AP range (not collapsed to a scalar). Terra screen formations and encounter rates remain unspecified."],
+  }, pandemoniumChapterId, ["gamefaqs-portal-to-another-world-71891", "jegged-four-shrines-terra", "jegged-bestiary-ring-leader", "ign-ring-leader", "ffwiki-ring-leader", "cour89-ring-leader"]),
 
   chapterBoss({
     id: "enemy.armodullahan", name: "Armodullahan", encounterIds: ["encounter.fossil-roo.armodullahan-chase"],

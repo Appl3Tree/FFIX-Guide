@@ -1864,15 +1864,11 @@ test("Disc I ordinary loot tables cross-check all 32 agreeing enemies and preser
   assert.ok([...serpion.steals.filter((slot) => slot.slot !== "rare"), ...serpion.drops].filter((slot) => slot.itemId).every((slot) => slot.sourceIds.includes("ffwiki-serpion")));
   const serpionRarePath = itemAcquisitionPaths.find((entry) => entry.id === "item-path.disc-1.exploring-lindblum-kingdom.field-serpion-ether-rare-steal");
   assert.ok(serpionRarePath && !serpionRarePath.sourceIds.includes("ffwiki-serpion"));
-  const newlyAddedWikiOnlyEnemyIds = new Set([
-    "enemy.type-c", "enemy.epitaph", "enemy.yan", "enemy.ring-leader",
-  ]);
   const singleSourceItemSlots = enemyRecords.flatMap((enemy) => [
     ...enemy.steals.map((slot) => ({ enemyId: enemy.id, method: "steal", slot })),
     ...enemy.drops.map((slot) => ({ enemyId: enemy.id, method: "drop", slot })),
   ]).filter(({ slot }) => slot.itemId && slot.sourceIds.length === 1);
-  assert.equal(singleSourceItemSlots.filter(({ enemyId }) => !newlyAddedWikiOnlyEnemyIds.has(enemyId)).length, 38);
-  assert.equal(singleSourceItemSlots.filter(({ enemyId }) => newlyAddedWikiOnlyEnemyIds.has(enemyId)).length, 20);
+  assert.equal(singleSourceItemSlots.length, 38);
 });
 test("remaining single-source boss stats stay single-source only where published tables omit the field", () => {
   const blackWaltz2 = enemyRecords.find((entry) => entry.id === "enemy.black-waltz-2");
@@ -1922,36 +1918,36 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
   for (const [field, value] of [["level", 51], ["HP", 9569]]) {
     const claim = ringLeader?.stats.find((entry) => entry.field === field && entry.value === value);
     assert.equal(claim?.verification, "cross-checked", `enemy.ring-leader ${field}`);
-    assert.deepEqual(claim?.sourceIds, ["ffwiki-ring-leader", "jegged-bestiary-ring-leader"]);
+    assert.deepEqual(claim?.sourceIds, ["ffwiki-ring-leader", "jegged-bestiary-ring-leader", "cour89-ring-leader"]);
   }
   for (const [field, value] of [["MP", 2030], ["EXP", 18816], ["Gil", 1868]]) {
     const claim = ringLeader?.stats.find((entry) => entry.field === field && entry.value === value);
     assert.equal(claim?.verification, "cross-checked", `enemy.ring-leader ${field}`);
-    assert.deepEqual(claim?.sourceIds, ["ffwiki-ring-leader", "ign-ring-leader"]);
+    assert.deepEqual(claim?.sourceIds, ["ffwiki-ring-leader", "ign-ring-leader", "cour89-ring-leader"]);
   }
   const typeC = enemyRecords.find((entry) => entry.id === "enemy.type-c");
   for (const [field, value] of [["level", 13], ["HP", 623], ["MP", 447]]) {
     const claim = typeC?.stats.find((entry) => entry.field === field && entry.value === value);
     assert.equal(claim?.verification, "cross-checked", `enemy.type-c ${field}`);
-    assert.deepEqual(claim?.sourceIds, ["ffwiki-type-c", "gamefaqs-return-to-alexandria-71891"]);
+    assert.deepEqual(claim?.sourceIds, ["ffwiki-type-c", "gamefaqs-return-to-alexandria-71891", "cour89-type-c"]);
   }
   for (const [field, value] of [["EXP", 629], ["Gil", 336]]) {
     const claim = typeC?.stats.find((entry) => entry.field === field && entry.value === value);
     assert.equal(claim?.verification, "cross-checked", `enemy.type-c ${field}`);
-    assert.deepEqual(claim?.sourceIds, ["ffwiki-type-c", "game8-type-c"]);
+    assert.deepEqual(claim?.sourceIds, ["ffwiki-type-c", "game8-type-c", "cour89-type-c"]);
   }
   const epitaph = enemyRecords.find((entry) => entry.id === "enemy.epitaph");
   for (const [field, value] of [["level", 32], ["HP", 3732], ["MP", 300], ["EXP", 0], ["Gil", 0]]) {
     const claim = epitaph?.stats.find((entry) => entry.field === field && entry.value === value);
     assert.equal(claim?.verification, "cross-checked", `enemy.epitaph ${field}`);
-    assert.deepEqual(claim?.sourceIds, ["ffwiki-epitaph", "jegged-bestiary-epitaph"]);
+    assert.deepEqual(claim?.sourceIds, ["ffwiki-epitaph", "jegged-bestiary-epitaph", "cour89-epitaph"]);
   }
   assert.equal(epitaph?.stats.some((entry) => entry.field === "AP"), false);
   const normalYan = enemyRecords.find((entry) => entry.id === "enemy.yan");
   for (const [field, value] of [["level", 72], ["HP", 19465], ["MP", 3378], ["EXP", 42673], ["Gil", 2218]]) {
     const claim = normalYan?.stats.find((entry) => entry.field === field && entry.value === value);
     assert.equal(claim?.verification, "cross-checked", `enemy.yan ${field}`);
-    assert.deepEqual(claim?.sourceIds, ["ffwiki-yan", "jegged-bestiary-yan"]);
+    assert.deepEqual(claim?.sourceIds, ["ffwiki-yan", "jegged-bestiary-yan", "cour89-yan"]);
   }
   assert.equal(normalYan?.stats.some((entry) => entry.field === "AP"), false);
   const friendlyYan = enemyRecords.find((entry) => entry.id === "enemy.friendly-yan");
@@ -2862,11 +2858,11 @@ test("Prison Cage preparation prioritizes captive survival across the back-to-ba
 
 test("new combat records keep distinct forms, route encounters, core stats, strict slot provenance, and exact item paths", () => {
   const expected = {
-    "enemy.type-c": { stats: [13, 623, 447, 629, 336], wikiSource: "ffwiki-type-c" },
-    "enemy.epitaph": { stats: [32, 3732, 300, 0, 0], wikiSource: "ffwiki-epitaph" },
-    "enemy.yan": { stats: [72, 19465, 3378, 42673, 2218], wikiSource: "ffwiki-yan" },
+    "enemy.type-c": { stats: [13, 623, 447, 629, 336], wikiSource: "ffwiki-type-c", slotSources: ["ffwiki-type-c", "cour89-type-c"] },
+    "enemy.epitaph": { stats: [32, 3732, 300, 0, 0], wikiSource: "ffwiki-epitaph", slotSources: ["ffwiki-epitaph", "cour89-epitaph"] },
+    "enemy.yan": { stats: [72, 19465, 3378, 42673, 2218], wikiSource: "ffwiki-yan", slotSources: ["ffwiki-yan", "cour89-yan"] },
     "enemy.friendly-yan": { stats: [61, 65535, 2588, 0, 0], wikiSource: "ffwiki-yan" },
-    "enemy.ring-leader": { stats: [51, 9569, 2030, 18816, 1868], wikiSource: "ffwiki-ring-leader" },
+    "enemy.ring-leader": { stats: [51, 9569, 2030, 18816, 1868], wikiSource: "ffwiki-ring-leader", slotSources: ["ffwiki-ring-leader", "cour89-ring-leader"] },
     "enemy.armodullahan": { stats: [13, 818, 4598, 809, 474], wikiSource: "ffwiki-armodullahan", slotSources: ["ffwiki-armodullahan", "cour89-armodullahan"] },
   };
   for (const [id, { stats: values, wikiSource, slotSources }] of Object.entries(expected)) {

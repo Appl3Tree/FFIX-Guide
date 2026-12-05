@@ -6477,6 +6477,30 @@ export const sources = [
     accessed: "2026-12-05",
     notes: "Dedicated hostile Yan profile listing Level 72, 19,465 HP, 3,378 MP, 42,673 EXP, and 2,218 Gil. Used to corroborate those five core fields only; the distinct Friendly Yan quest form, formation-dependent AP, Eat result, and ordered loot retain their existing narrower provenance.",
   },
+  {
+    id: "cour89-type-c",
+    title: "Black Mage Type C — monster data",
+    publisher: "Cour89 Final Fantasy IX Complete Guide",
+    url: "https://cour89.com/ff9/monsters/078.php",
+    accessed: "2026-12-05",
+    notes: "Directly read Japanese Black Mage Type C table listing Level 13, 623 HP, 447 MP, 629 EXP, 1~3 AP, 336 Gil, Potion/Tent steals, and Hi-Potion/Echo Screen/Ether drops. Corroborates all five modeled core stats, the 1–3 AP range, and all eight ordered loot slots alongside Final Fantasy Wiki.",
+  },
+  {
+    id: "cour89-epitaph",
+    title: "Epitaph — monster data",
+    publisher: "Cour89 Final Fantasy IX Complete Guide",
+    url: "https://cour89.com/ff9/monsters/117.php",
+    accessed: "2026-12-05",
+    notes: "Directly read Japanese Epitaph table listing Level 32, 3,732 HP, 300 MP, 0 EXP, 2 AP, 0 Gil, Angel's Snack Eat, Phoenix Down/Soft steals, and Hi-Potion/Opal/Phoenix Down/Phoenix Down drops. Corroborates all five modeled core stats, Angel's Snack Eat, and all eight ordered loot slots alongside Final Fantasy Wiki; AP remains unmodeled because Final Fantasy Wiki leaves AP blank.",
+  },
+  {
+    id: "cour89-yan",
+    title: "Yan — monster data",
+    publisher: "Cour89 Final Fantasy IX Complete Guide",
+    url: "https://cour89.com/ff9/monsters/141.php",
+    accessed: "2026-12-05",
+    notes: "Directly read Japanese hostile Yan table listing Level 72, 19,465 HP, 3,378 MP, 42,673 EXP, 2~4 AP, 2,218 Gil, Auto-Life Eat, Ore/Elixir steals, and Phoenix Down/Hi-Potion/Ether drops. Corroborates all five modeled core stats, the 2–4 AP range, Auto-Life Eat, and all eight ordered loot slots alongside Final Fantasy Wiki.",
+  },
 
   {
     id: "ffwiki-ring-leader",
@@ -6501,6 +6525,14 @@ export const sources = [
     url: "https://www.ign.com/articles/2008/10/31/final-fantasy-ix-walkthroughguide-863545",
     accessed: "2026-12-05",
     notes: "Published Ring Leader row listing Level 51, 9,569 HP, 2,030 MP, 18,816 EXP, and 1,868 Gil, plus Echo Screen/Vaccine steals, Terra, Wind weakness, and Magic Hammer. Used to corroborate MP, EXP, and Gil; Level/HP already have Jegged corroboration. It does not establish ordered rarity slots, drop ordering, AP range, or current-release behavior.",
+  },
+  {
+    id: "cour89-ring-leader",
+    title: "Ring Leader — monster data",
+    publisher: "Cour89 Final Fantasy IX Complete Guide",
+    url: "https://cour89.com/ff9/monsters/150.php",
+    accessed: "2026-12-05",
+    notes: "Directly read Japanese Ring Leader table listing Level 51, 9,569 HP, 2,030 MP, 18,816 EXP, 2~3 AP, 1,868 Gil, Magic Hammer Eat, Echo Screen/Vaccine steals, and Amethyst/Eye Drops drops. Corroborates all five modeled core stats, the 2–3 AP range, Magic Hammer Eat, and all eight ordered loot slots alongside Final Fantasy Wiki.",
   },
 
 

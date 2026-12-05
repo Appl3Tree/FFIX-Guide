@@ -4500,10 +4500,7 @@ test("Chocograph rewards, Hot & Cold Ore, Venetia Shield chest, Kupo Nut ATE, an
   const singleSourceNonAchievementObjectives = objectives.filter((objective) => objective.category !== "achievement" && objective.sourceIds.length === 1);
   assert.deepEqual(singleSourceNonAchievementObjectives, []);
 });
-test("remaining single-source item paths are limited to explicit starting-equipment omissions, Disc IV FFMASTER-only candidates, unsupported recovery claims, and FFWiki-only new-enemy loot slots", () => {
-  const newlyAddedWikiOnlyEnemyIds = new Set([
-    "enemy.type-c", "enemy.epitaph", "enemy.yan", "enemy.ring-leader",
-  ]);
+test("remaining single-source item paths are limited to explicit starting-equipment omissions, Disc IV FFMASTER-only candidates, and unsupported recovery claims", () => {
   const expected = [
     "item-path.disc-1.alexandria.steiner-bronze-helm-starting-equipment",
     "item-path.disc-1.ice-cavern.garnet-starting-silk-shirt",
@@ -4523,11 +4520,7 @@ test("remaining single-source item paths are limited to explicit starting-equipm
     "item-path.disc-1.alexandria.leather-shirt-starting-equipment",
   ].sort();
   const singleSourcePaths = itemAcquisitionPaths.filter((path) => path.sourceIds.length === 1);
-  const nonNewEnemySingleSourcePaths = singleSourcePaths.filter((path) => !path.enemyId || !newlyAddedWikiOnlyEnemyIds.has(path.enemyId));
-  const newEnemySingleSourcePaths = singleSourcePaths.filter((path) => path.enemyId && newlyAddedWikiOnlyEnemyIds.has(path.enemyId));
-  assert.deepEqual(nonNewEnemySingleSourcePaths.map((path) => path.id).sort(), expected);
-  assert.equal(newEnemySingleSourcePaths.length, 20);
-  assert.ok(newEnemySingleSourcePaths.every((path) => path.sourceIds[0].startsWith("ffwiki-")));
+  assert.deepEqual(singleSourcePaths.map((path) => path.id).sort(), expected);
   assert.ok(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.alexandria.dagger-zidane-starting-equipment")?.sourceIds.includes("ffwiki-dagger-weapon"));
   assert.deepEqual(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.cachusha-black-mage-village-synthesis")?.sourceIds, ["ffmaster-synthesis"]);
 });

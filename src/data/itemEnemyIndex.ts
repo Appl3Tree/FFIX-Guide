@@ -12,7 +12,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-return-to-alexandria-71891",
       "game8-type-c",
       "jegged-return-to-alexandria-castle",
-      "ffwiki-type-c"
+      "ffwiki-type-c",
+      "cour89-type-c"
     ],
     "encounterIds": [
       "encounter.return-to-alexandria.type-c-escape"
@@ -22,14 +23,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.potion",
         "sourceIds": [
-          "ffwiki-type-c"
+          "ffwiki-type-c",
+          "cour89-type-c"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.tent",
         "sourceIds": [
-          "ffwiki-type-c"
+          "ffwiki-type-c",
+          "cour89-type-c"
         ]
       },
       {
@@ -37,7 +40,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "ffwiki-type-c"
+          "ffwiki-type-c",
+          "cour89-type-c"
         ]
       },
       {
@@ -45,7 +49,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "ffwiki-type-c"
+          "ffwiki-type-c",
+          "cour89-type-c"
         ]
       }
     ],
@@ -55,28 +60,32 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "ffwiki-type-c"
+          "ffwiki-type-c",
+          "cour89-type-c"
         ]
       },
       {
         "slot": "common",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "ffwiki-type-c"
+          "ffwiki-type-c",
+          "cour89-type-c"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.echo-screen",
         "sourceIds": [
-          "ffwiki-type-c"
+          "ffwiki-type-c",
+          "cour89-type-c"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "ffwiki-type-c"
+          "ffwiki-type-c",
+          "cour89-type-c"
         ]
       }
     ]
@@ -88,7 +97,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-forgotten-continent-71891",
       "jegged-oeilvert",
       "jegged-bestiary-epitaph",
-      "ffwiki-epitaph"
+      "ffwiki-epitaph",
+      "cour89-epitaph"
     ],
     "encounterIds": [
       "encounter.oeilvert.epitaph-pool"
@@ -98,14 +108,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
-          "ffwiki-epitaph"
+          "ffwiki-epitaph",
+          "cour89-epitaph"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.soft",
         "sourceIds": [
-          "ffwiki-epitaph"
+          "ffwiki-epitaph",
+          "cour89-epitaph"
         ]
       },
       {
@@ -113,7 +125,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "ffwiki-epitaph"
+          "ffwiki-epitaph",
+          "cour89-epitaph"
         ]
       },
       {
@@ -121,7 +134,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "ffwiki-epitaph"
+          "ffwiki-epitaph",
+          "cour89-epitaph"
         ]
       }
     ],
@@ -130,28 +144,32 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "always",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "ffwiki-epitaph"
+          "ffwiki-epitaph",
+          "cour89-epitaph"
         ]
       },
       {
         "slot": "common",
         "itemId": "game-item.opal",
         "sourceIds": [
-          "ffwiki-epitaph"
+          "ffwiki-epitaph",
+          "cour89-epitaph"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
-          "ffwiki-epitaph"
+          "ffwiki-epitaph",
+          "cour89-epitaph"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
-          "ffwiki-epitaph"
+          "ffwiki-epitaph",
+          "cour89-epitaph"
         ]
       }
     ]
@@ -162,7 +180,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "gamefaqs-aerial-exploration-71891",
       "ffwiki-yan",
-      "jegged-bestiary-yan"
+      "jegged-bestiary-yan",
+      "cour89-yan"
     ],
     "encounterIds": [
       "encounter.aerial-exploration.vile-island-yan-pool"
@@ -172,7 +191,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.ore",
         "sourceIds": [
-          "ffwiki-yan"
+          "ffwiki-yan",
+          "cour89-yan"
         ]
       },
       {
@@ -180,7 +200,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "ffwiki-yan"
+          "ffwiki-yan",
+          "cour89-yan"
         ]
       },
       {
@@ -188,14 +209,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "ffwiki-yan"
+          "ffwiki-yan",
+          "cour89-yan"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.elixir",
         "sourceIds": [
-          "ffwiki-yan"
+          "ffwiki-yan",
+          "cour89-yan"
         ]
       }
     ],
@@ -204,21 +227,24 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "always",
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
-          "ffwiki-yan"
+          "ffwiki-yan",
+          "cour89-yan"
         ]
       },
       {
         "slot": "common",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "ffwiki-yan"
+          "ffwiki-yan",
+          "cour89-yan"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "ffwiki-yan"
+          "ffwiki-yan",
+          "cour89-yan"
         ]
       },
       {
@@ -226,7 +252,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "ffwiki-yan"
+          "ffwiki-yan",
+          "cour89-yan"
         ]
       }
     ]
@@ -256,7 +283,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-four-shrines-terra",
       "jegged-bestiary-ring-leader",
       "ign-ring-leader",
-      "ffwiki-ring-leader"
+      "ffwiki-ring-leader",
+      "cour89-ring-leader"
     ],
     "encounterIds": [
       "encounter.portal-to-another-world.ring-leader-pool"
@@ -266,14 +294,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.echo-screen",
         "sourceIds": [
-          "ffwiki-ring-leader"
+          "ffwiki-ring-leader",
+          "cour89-ring-leader"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.vaccine",
         "sourceIds": [
-          "ffwiki-ring-leader"
+          "ffwiki-ring-leader",
+          "cour89-ring-leader"
         ]
       },
       {
@@ -281,7 +311,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "ffwiki-ring-leader"
+          "ffwiki-ring-leader",
+          "cour89-ring-leader"
         ]
       },
       {
@@ -289,7 +320,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "ffwiki-ring-leader"
+          "ffwiki-ring-leader",
+          "cour89-ring-leader"
         ]
       }
     ],
@@ -299,21 +331,24 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "ffwiki-ring-leader"
+          "ffwiki-ring-leader",
+          "cour89-ring-leader"
         ]
       },
       {
         "slot": "common",
         "itemId": "game-item.amethyst",
         "sourceIds": [
-          "ffwiki-ring-leader"
+          "ffwiki-ring-leader",
+          "cour89-ring-leader"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.eye-drops",
         "sourceIds": [
-          "ffwiki-ring-leader"
+          "ffwiki-ring-leader",
+          "cour89-ring-leader"
         ]
       },
       {
@@ -321,7 +356,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "ffwiki-ring-leader"
+          "ffwiki-ring-leader",
+          "cour89-ring-leader"
         ]
       }
     ]

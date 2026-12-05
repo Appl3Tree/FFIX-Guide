@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-05
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Cour89 cross-check of all eight Oeilvert character mirrors (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 856 sources)
+- **Latest content/QA milestone:** Cour89 cross-check of Type C, Epitaph, Yan, and Ring Leader (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 860 sources)
 
 ## Goal and constraints
 
@@ -15,6 +15,12 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 ## Remote and local state
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` contains later unpushed source-research and QA commits. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+
+## Latest B04 Type C, Epitaph, Yan, and Ring Leader cross-check
+
+Directly read four Cour89 Japanese monster pages (`078`, `117`, `141`, `150`) to eliminate the final 20 FFWiki-only new-enemy single-source loot slots and item paths:
+- Corroborated all five modeled core stats, AP ranges (`1–3`, `2–4`, `2–3`; Epitaph's 2 AP vs. FFWiki blank stays unmodeled), all 32 ordered steal/drop slots (20 item-bearing slots + linked paths upgraded to multi-source), and three Blue Magic Eat teachers (`Angel's Snack`, `Auto-Life`, `Magic Hammer`).
+- Across the entire 2,495-path item catalog, **0 enemy-loot item paths remain single-source** (only the 16 explicit starting-equipment/FFMASTER/recovery paths stay single-source); across the 199-enemy bestiary, only the 38 baseline documented conflict/table-difference slots remain single-source.
 
 ## Latest B04 Oeilvert character mirrors cross-check
 

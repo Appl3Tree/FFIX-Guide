@@ -4955,6 +4955,24 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://jegged.com/Games/Final-Fantasy-IX/Bestiary/World-Map/Yan.html"
   },
   {
+    "id": "cour89-type-c",
+    "title": "Black Mage Type C — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/078.php"
+  },
+  {
+    "id": "cour89-epitaph",
+    "title": "Epitaph — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/117.php"
+  },
+  {
+    "id": "cour89-yan",
+    "title": "Yan — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/141.php"
+  },
+  {
     "id": "ffwiki-ring-leader",
     "title": "Ring Leader",
     "publisher": "Final Fantasy Wiki",
@@ -4971,6 +4989,12 @@ export const sourceLinks: SourceLink[] = [
     "title": "Walkthrough/guide — Ring Leader enemy row",
     "publisher": "IGN",
     "url": "https://www.ign.com/articles/2008/10/31/final-fantasy-ix-walkthroughguide-863545"
+  },
+  {
+    "id": "cour89-ring-leader",
+    "title": "Ring Leader — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/150.php"
   },
   {
     "id": "ffwiki-armodullahan",

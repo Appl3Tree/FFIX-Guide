@@ -1,3 +1,5 @@
+**Latest B04 Type C, Epitaph, Yan, and Ring Leader cross-check (2026-12-05):** Eliminated the last 20 FFWiki-only new-enemy single-source loot slots/item paths (0 enemy-loot item paths remain single-source catalog-wide; only the 38 baseline documented conflict/omission enemy loot slots and 8 FFWiki-only new-enemy stats—stage Bomb + 3 Ragtime HPs—remain single-source). Total registered sources: 860.
+
 **Latest B04 Oeilvert character mirrors cross-check (2026-12-05):** All eight Oeilvert mirror forms now have multi-source core stats and ordered loot tables (40 stats and 45 item-bearing slots/paths upgraded; only 8 FFWiki-only new-enemy single-source stats and 20 FFWiki-only new-enemy loot slots remain). Total registered sources: 856.
 
 **Latest B04 Armodullahan and Ragtime Mouse/True/False cross-check (2026-12-05):** Every item-bearing boss loot slot across the entire 199-record bestiary now has multi-source provenance (0 single-source boss loot slots remain); FFWiki-only new-enemy single-source stats dropped from 61 to 48 (40 of which are the eight Oeilvert character mirrors). Total registered sources: 848.
