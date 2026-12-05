@@ -1,3 +1,5 @@
+**Latest B02/B05 Disc III Ipsen Coronet timing resolution (2026-12-05):** Kumool's 4,400-Gil Coronet now carries source-reported Disc III `limited-window` status. Detailed omission tables, the incomplete TozAnarkand mapping, the displayed-stock check, and separate Moorock recovery remain visible; Disc IV continuation is unverified.
+
 **Latest B04/B05 Disc II Mistodon downhill timing resolution (2026-12-05):** The five GameFAQs-reported downhill Mistodon paths now have source-reported `limited-window` status. Random/fixed encounter disagreement, trigger-count alternatives, and unverified re-entry/reset behavior remain visible; the guide does not present a confirmed farming route.
 
 **Latest B02/B05 Disc III South Gate equipment timing resolution (2026-12-05):** Caves of Narshe's Silver Gloves and Iron Helm rows now carry source-reported Disc III `limited-window` status. The unresolved counter attribution and extensive Summit-only counterevidence remain visible, and neither route is counted as confirmed recovery.

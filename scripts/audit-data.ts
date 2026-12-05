@@ -15101,14 +15101,14 @@ const ipsensStockRouteMismatch = ipsensEquipmentPaths.some(({ slug, item, paths 
     return !path.conditions.includes("GameFAQs Shops omits");
   }
   if (slug === "coronet") {
-    return path.availability !== "window-unverified"
+    return path.availability !== "limited-window"
       || !path.conditions.includes("GameFAQs Shops and Final Fantasy Online")
       || !path.conditions.includes("Moogle FAQ's Kumool inventory lists 21 products but omits Coronet")
       || !path.conditions.includes("MemoriasFF's directly readable general Ipsen table also lists 21 equipment products and omits Coronet")
       || !path.conditions.includes("same FAQ lists Coronet at Moorock's Bran Bal Mogshop for 4,400 Gil")
       || !path.sourceIds.includes("gamefaqs-moogle-faq-23306")
-      || !path.conditions.includes("DrSlice classifies Kumool's Mogshop there as a Disc III shop")
-      || !path.conditions.includes("do not establish exact stock timing or whether Coronet remains in stock on the Disc IV return")
+      || !path.conditions.includes("DrSlice directly classifies Kumool's Mogshop as Disc III")
+      || !path.conditions.includes("supporting a source-reported limited Disc III opportunity")
       || !path.conditions.includes("icksmehl.de's Disc III/IV Ipsen tables")
       || !path.conditions.includes("in conflict with icksmehl.de's explicit Disc IV Ipsen Mogshop table")
       || !path.conditions.includes("These published-source differences are counterevidence, not proof that the live Disc III menu lacks Coronet")
@@ -15179,7 +15179,7 @@ const ipsensAbilityMismatch = ipsensAbilityClaims.some(([slug, abilityName]) => 
   && claim.sourceIds.includes("gamefaqs-abilities-71891")
 ));
 if (ipsensEquipmentStock.length !== 22 || ipsensEquipmentPaths.length !== 22 || ipsensDisc3And4EquipmentSlugs.size !== 21 || ipsensDisc3And4EquipmentMismatch || ipsensStockRouteMismatch || ipsensTargetMismatch || ipsensAbilityMismatch) {
-  errors.push("Ipsen's Castle equipment stock must retain 22 source-linked Mogshop routes, Disc III/IV evidence for the 21 GameFAQs Equipment List sellers, the N-Kai/Kains Armreif identity inference and Disc III table omission caveat, the unverified Coronet exception, GameFAQs/RPGClassics Poison Knuckles and stock-table differences, each positive end-inventory target and Buy/Synth total, zero-count Buy/Synth source notes, and the listed equipment abilities.");
+  errors.push("Ipsen's Castle equipment stock must retain 22 source-linked Mogshop routes, Disc III/IV evidence for the 21 GameFAQs Equipment List sellers, the N-Kai/Kains Armreif identity inference and Disc III table omission caveat, the source-reported limited Disc III Coronet route with unresolved Disc IV continuation, GameFAQs/RPGClassics Poison Knuckles and stock-table differences, each positive end-inventory target and Buy/Synth total, zero-count Buy/Synth source notes, and the listed equipment abilities.");
 }
 const nKaiAcquisitionPathExpectations = [
   { id: "item-path.disc-3.desert-palace.n-kai-armlet-bloodstone", chapterId: "disc-3.desert-palace", method: "fixed-pickup", availability: "single-use", objectiveId: "disc-3.desert-palace.bloodstones" },
@@ -15487,7 +15487,7 @@ if (
   || !tozanarkandWeaponsSource?.notes.includes("Oak Staff (Manganello, 2,400 with Stop/Bio/Drain)")
   || !tozanarkandArmorSource?.notes.includes("Bomber/Power Vest (7,200)")
   || !flactemIpsenDisc4CrossHelmPath?.sourceIds.includes("flactem-shops-disc-4")
-  || !ipsensCoronetPath || ipsensCoronetPath.availability !== "window-unverified"
+  || !ipsensCoronetPath || ipsensCoronetPath.availability !== "limited-window"
   || !ipsensCoronetPath.sourceIds.includes("flactem-shops-disc-4")
   || !ipsensCoronetPath.sourceIds.includes("tozanarkand-ipsen-shops")
   || !ipsensCoronetPath.sourceIds.includes("opatil-ipsens-castle-map")
@@ -15498,7 +15498,7 @@ if (
   || !ipsensKumoolSection?.sourceIds.includes("tozanarkand-ipsen-shops")
   || !ipsensKumoolShopStep?.detail.includes("21 priced equipment rows that crosswalk to the catalog's 21 non-Coronet items")
 ) {
-  errors.push("TozAnarkand's Disc III Ipsen table must link its 21 crosswalked equipment rows to the matching source-backed paths, preserve the 5,000/7,000-Gil Poison Knuckles conflict and Coronet omission, and remain limited to published table evidence.");
+  errors.push("TozAnarkand's Disc III Ipsen table must link its 21 crosswalked equipment rows to matching source-backed paths, preserve the 5,000/7,000-Gil Poison Knuckles conflict and Coronet omission, and retain the separate source-reported limited Disc III Coronet opportunity.");
 }
 if (
   !ipsensCoronetCheckObjective ||
@@ -15510,7 +15510,7 @@ if (
   !sources.find((source) => source.id === "cavesofnarshe-ff9-disc-3-map")?.notes.includes("search-indexed Disc III Ipsen shop list includes Needle Fork but omits Coronet") ||
   !sources.find((source) => source.id === "cavesofnarshe-ff9-disc-4-map")?.notes.includes("Disc IV area index labels Ipsen's Castle 'No Shops', which conflicts with icksmehl's explicit Disc IV Ipsen Mogshop table") ||
   !["gamefaqs-shops-71891", "gamefaqs-ipsens-castle-71891", "ffonline-ipsens-castle", "drslice-ff9-shops", "gamefaqs-equipment-33383", "rpgclassics-shops", "icksmehl-shops-disc-3", "icksmehl-shops-disc-4", "gamefaqs-moogle-faq-23306", "cavesofnarshe-ff9-disc-3-map", "cavesofnarshe-ff9-disc-4-map", "opatil-ipsens-castle-map"].every((sourceId) => ipsensCoronetCheckObjective.sourceIds.includes(sourceId)) ||
-  ipsensCoronetPath?.availability !== "window-unverified" ||
+  ipsensCoronetPath?.availability !== "limited-window" ||
   ipsensCoronetPath?.method !== "mogshop" ||
   ipsensCoronetPath?.cost?.amount !== 4400 ||
   !ipsensCoronetPath?.walkthroughObjectiveIds?.includes("disc-3.ipsens-castle.coronet-mogshop-check") ||
@@ -15533,7 +15533,7 @@ if (
   !ipsensKumoolShopStep.detail.includes("Disc IV map area index labels Ipsen's Castle 'No Shops', conflicting with icksmehl's explicit Disc IV Ipsen Mogshop table") ||
   !ipsensKumoolShopStep.detail.includes("Moorock's Bran Bal shop for 4,400 Gil")
 ) {
-  errors.push("Ipsen's disputed 4,400-Gil Coronet candidate must remain window-unverified, link Opa-Til's undated equipment-table omission across the source, item, route, walkthrough, and objective, and preserve the separate Bran Bal recovery route.");
+  errors.push("Ipsen's 4,400-Gil Coronet route must retain its source-reported limited Disc III opportunity, Opa-Til's undated equipment-table omission, active-stock/Disc-IV caveats, displayed-stock check, and separate Bran Bal recovery route.");
 }
 const earlierMognetLetterWarnings = [
   "missable.disc-1.village-of-dali.kumop-letter",

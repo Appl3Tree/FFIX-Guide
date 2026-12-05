@@ -1,3 +1,5 @@
+**Latest published-source Ipsen Coronet checkpoint (2026-12-05):** No owner setup changed. Reclassified the 4,400-Gil Disc III Kumool route as `limited-window` while preserving seller conflicts, mapping limitations, Moorock recovery, the displayed-stock check, and unverified Disc IV/live-stock behavior. FFIX remains uninstalled with no CrossOver or gameplay access.
+
 **Latest published-source Mistodon checkpoint (2026-12-05):** No owner setup changed. Reclassified the GameFAQs-reported Disc II downhill Mistodon loot paths as `limited-window` while preserving random/fixed and repeatability conflicts; the guide does not claim a farming or missed-steal recovery route. FFIX remains uninstalled with no CrossOver or gameplay access.
 
 **Latest published-source South Gate equipment checkpoint (2026-12-05):** No owner setup changed. Reclassified Caves of Narshe's Disc III Silver Gloves and Iron Helm rows as `limited-window` while preserving unresolved counter attribution, Summit as the safe checkpoint, the displayed-stock check, and unverified live stock/release parity. FFIX remains uninstalled with no CrossOver or gameplay access.

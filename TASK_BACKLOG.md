@@ -1,3 +1,5 @@
+**Latest B02/B05 Disc III Ipsen Coronet timing resolution (2026-12-05):** Separated the directly dated Disc III opportunity from active stock and Disc IV certainty. The route is now `limited-window`, preserving seller conflicts, cross-language mapping limits, the displayed-stock check, and Moorock recovery.
+
 **Latest B04/B05 Disc II Mistodon downhill timing resolution (2026-12-05):** Separated GameFAQs' reported downhill opportunity from repeatability certainty. Its five steal/drop paths now use `limited-window`; Final Fantasy Wiki, Kouryaku.red, and EliteGrindLab conflicts remain explicit, and no farming, reset, total-encounter, or missed-steal recovery claim is added.
 
 **Latest B02/B05 Disc III South Gate equipment timing resolution (2026-12-05):** Separated Caves of Narshe's dated Disc III opportunity from counter identity and active-menu certainty. Both routes are now `limited-window`; the Summit-table attribution evidence, Disc II cutoff reports, optional displayed-stock check, safe Summit purchase checkpoint, and unverified release parity remain explicit.

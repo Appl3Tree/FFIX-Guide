@@ -1,3 +1,9 @@
+## Disc III Ipsen Coronet timing resolution (2026-12-05)
+
+- GameFAQs Shops and Final Fantasy Online list Coronet for 4,400 Gil at Kumool's Ipsen Mogshop; DrSlice directly classifies the shop as Disc III, supporting a published Disc III opportunity.
+- Reclassified the route as `limited-window` while preserving GameFAQs Items/RPGClassics, FFUniverse, Opa-Til, MemoriasFF, Rapla, Flactem, icksmehl, Caves of Narshe, and TozAnarkand omission counterevidence. TozAnarkand's `Turbante` match is an item-identity inference and names Daguerreo rather than Ipsen.
+- Preserve the displayed-stock check, Disc IV uncertainty, and the separate 4,400-Gil Moorock Bran Bal/Pandemonium recovery. No gameplay or CrossOver access occurred.
+
 ## Disc II Mistodon downhill timing resolution (2026-12-05)
 
 - GameFAQs' PS1 route reports random downhill Mistodon fights after Mocchi and says the enemy appears again after leaving and returning, supporting a published Disc II opportunity for Ore/Hi-Potion steals and Peridot/Ether/Peridot drops.

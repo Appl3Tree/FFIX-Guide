@@ -3631,7 +3631,7 @@ test("Dragoos' pre-Cleyra stock paths link to the post-Festival purchase checkpo
   assert.ok(javelinDragonKillerClaim?.sourceIds.includes("gamefaqs-abilities-71891"));
 });
 
-test("Ipsen's disputed Coronet seller candidate has a dedicated displayed-stock check", () => {
+test("Ipsen's source-reported limited Disc III Coronet route retains its displayed-stock check", () => {
   const objectiveId = "disc-3.ipsens-castle.coronet-mogshop-check";
   const objective = objectives.find((entry) => entry.id === objectiveId);
   const path = itemAcquisitionPaths.find((entry) =>
@@ -3660,9 +3660,12 @@ test("Ipsen's disputed Coronet seller candidate has a dedicated displayed-stock 
     "cavesofnarshe-ff9-disc-4-map",
     "memoriasff-ff9-shops",
   ].every((sourceId) => objective?.sourceIds.includes(sourceId)));
-  assert.equal(path?.availability, "window-unverified");
+  assert.equal(path?.availability, "limited-window");
   assert.equal(path?.method, "mogshop");
   assert.equal(path?.cost?.amount, 4400);
+  assert.match(path?.conditions ?? "", /source-reported limited Disc III opportunity/);
+  assert.match(path?.notes ?? "", /source-reported limited Disc III window/);
+  assert.match(path?.conditions ?? "", /active stock and Disc IV continuation remain unverified/);
   assert.ok(path?.walkthroughObjectiveIds?.includes(objectiveId));
   assert.ok(path?.sourceIds.includes("gamefaqs-moogle-faq-23306"));
   assert.ok(path?.sourceIds.includes("memoriasff-ff9-shops"));
@@ -3733,7 +3736,7 @@ test("Flactem's Disc IV Ipsen inventory crosswalks the 21 equipment rows and pre
   assert.ok(equipmentPaths.every((path) => path.sourceIds.includes(sourceId)));
   assert.equal(disc4SupplyPaths.length, 12);
   assert.ok(disc4SupplyPaths.every((path) => path.sourceIds.includes(sourceId)));
-  assert.equal(coronetPath?.availability, "window-unverified");
+  assert.equal(coronetPath?.availability, "limited-window");
   assert.ok(coronetPath?.sourceIds.includes(sourceId));
   assert.ok(objective?.sourceIds.includes(sourceId));
   assert.ok(section?.sourceIds.includes(sourceId));
