@@ -436,7 +436,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-evil-forest-71891",
-      "jegged-evil-forest"
+      "jegged-evil-forest",
+      "ffwiki-dendrobium"
     ],
     "encounterIds": [
       "encounter.evil-forest.random-pool"
@@ -510,7 +511,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-evil-forest-71891",
-      "jegged-evil-forest"
+      "jegged-evil-forest",
+      "ffwiki-fang-enemy"
     ],
     "encounterIds": [
       "encounter.evil-forest.random-pool"
@@ -669,7 +671,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-evil-forest-71891",
-      "jegged-evil-forest"
+      "jegged-evil-forest",
+      "ffwiki-plant-spider"
     ],
     "encounterIds": [
       "encounter.evil-forest.escape-plant-spiders"
@@ -743,7 +746,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-ice-cavern-71891",
-      "jegged-ice-cavern"
+      "jegged-ice-cavern",
+      "ffwiki-cave-imp"
     ],
     "encounterIds": [
       "encounter.ice-cavern.mist-jet-pool"
@@ -818,7 +822,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-ice-cavern-71891",
-      "jegged-ice-cavern"
+      "jegged-ice-cavern",
+      "ffwiki-flan-ix"
     ],
     "encounterIds": [
       "encounter.ice-cavern.mist-jet-pool"
@@ -894,7 +899,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-ice-cavern-71891",
-      "jegged-ice-cavern"
+      "jegged-ice-cavern",
+      "ffwiki-wyerd"
     ],
     "encounterIds": [
       "encounter.ice-cavern.mist-jet-pool"

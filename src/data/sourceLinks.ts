@@ -1459,6 +1459,36 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://finalfantasy.fandom.com/wiki/Beatrix_(Final_Fantasy_IX_boss)"
   },
   {
+    "id": "ffwiki-dendrobium",
+    "title": "Dendrobium (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Dendrobium_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-fang-enemy",
+    "title": "Fang (Final Fantasy IX enemy)",
+    "url": "https://finalfantasy.fandom.com/wiki/Fang_(Final_Fantasy_IX_enemy)"
+  },
+  {
+    "id": "ffwiki-plant-spider",
+    "title": "Plant Spider (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Plant_Spider_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-cave-imp",
+    "title": "Cave Imp",
+    "url": "https://finalfantasy.fandom.com/wiki/Cave_Imp"
+  },
+  {
+    "id": "ffwiki-flan-ix",
+    "title": "Flan (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Flan_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-wyerd",
+    "title": "Wyerd (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Wyerd_(Final_Fantasy_IX)"
+  },
+  {
     "id": "ffwiki-ralvurahva",
     "title": "Ralvurahva",
     "url": "https://finalfantasy.fandom.com/wiki/Ralvurahva"

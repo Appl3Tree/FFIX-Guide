@@ -1,3 +1,9 @@
+## Early ordinary-enemy Final Fantasy Wiki stat cross-check (2026-12-04)
+
+- Registered Final Fantasy Wiki pages for [Dendrobium](https://finalfantasy.fandom.com/wiki/Dendrobium_(Final_Fantasy_IX)), [Fang](https://finalfantasy.fandom.com/wiki/Fang_(Final_Fantasy_IX_enemy)), [Plant Spider](https://finalfantasy.fandom.com/wiki/Plant_Spider_(Final_Fantasy_IX)), [Cave Imp](https://finalfantasy.fandom.com/wiki/Cave_Imp), [Flan](https://finalfantasy.fandom.com/wiki/Flan_(Final_Fantasy_IX)), and [Wyerd](https://finalfantasy.fandom.com/wiki/Wyerd_(Final_Fantasy_IX)).
+- Cross-checked 31 exact displayed core stats. The first five pages omit AP, so those AP claims remain single-source; Wyerd explicitly displays 1 AP and now has all six core stats cross-checked.
+- Kept the pages in a stat-only role: no loot tiers, encounter frequencies, gameplay behavior, or release parity were inferred from them.
+
 ## Final boss-stat provenance boundary audit (2026-12-04)
 
 - Reopened the registered [Final Fantasy Wiki Black Waltz 2 page](https://finalfantasy.fandom.com/wiki/Black_Waltz_2), whose table explicitly lists 5 AP, and upgraded that claim to `cross-checked` with GameFAQs.

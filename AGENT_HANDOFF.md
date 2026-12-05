@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-04
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** B04 final boss-stat boundary audit (8 intentional single-source claims; 306/306 tests)
+- **Latest content/QA milestone:** B04 early ordinary-enemy stat cross-check (6 enemies; 307/307 tests)
 
 ## Goal and constraints
 
@@ -17,6 +17,12 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `d10611f` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
 ## Latest completed content and verification work
+
+1. **Early ordinary enemies:** Registered Final Fantasy Wiki pages for Dendrobium, early Fang, Plant Spider, Cave Imp, Flan, and Wyerd. Cross-checked 31 displayed core stats; AP remains single-source for the five pages that omit it, while Wyerd's displayed AP is independently corroborated.
+2. **Source boundaries:** Kept the new pages stat-only. Existing GameFAQs loot tiers, route placement, and strategy roles remain unchanged; no gameplay or current-release behavior was inferred.
+3. **Verification:** Regenerated references. Full verification passes: 307/307 tests, lint, typecheck, 0-error audit (191 warnings; 688 sources; 802/802 loot slots), build, and diff check.
+
+### Previous milestone
 
 1. **Black Waltz 2 AP:** Reopened the already-registered `ffwiki-black-waltz-2` table and cross-checked its 5 AP claim. The source note now records the page's full numeric profile.
 2. **Eight intentional boundaries:** Exhaustively audited the remaining boss `single-source` claims. Masked Man, Prison Cage (Vivi), Plant Brain, and Deathguise pages omit AP. Griffin, Amdusias, Catoblepas, and Behemoth arena MP claims come from the same combined arena/ordinary-form wiki pages; the matching ordinary records are not independent publications. These eight claims remain `single-source` by design and now have a regression guard.

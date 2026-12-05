@@ -5937,7 +5937,11 @@ const evilForestEnemyRecords: EnemyRecord[] = [
     id: "enemy.dendrobium",
     name: "Dendrobium",
     encounterIds: ["encounter.evil-forest.random-pool"],
-    stats: enemyStats([["level", 2], ["HP", 174], ["MP", 186], ["EXP", 39], ["AP", 2], ["Gil", 99]]),
+    stats: [
+      ...crossCheckedStats([["level", 2], ["HP", 174], ["MP", 186], ["EXP", 39]], [enemyListSourceId, "ffwiki-dendrobium"]),
+      ...enemyStats([["AP", 2]]),
+      ...crossCheckedStats([["Gil", 99]], [enemyListSourceId, "ffwiki-dendrobium"]),
+    ],
     steals: [evilForestLoot("common", "game-item.eye-drops"), evilForestLoot("uncommon", "game-item.tent"), evilForestLoot("semi-rare", "game-item.ore"), evilForestLoot("rare", null, "Nothing")],
     drops: [evilForestLoot("always", null, "Nothing"), evilForestLoot("common", "game-item.eye-drops"), evilForestLoot("uncommon", "game-item.potion"), evilForestLoot("rare", "game-item.phoenix-down")],
     facts: [
@@ -5948,13 +5952,17 @@ const evilForestEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [{ title: "Watch for its early Wind spell", detail: "GameFAQs notes that Wind is stronger than the magic you have likely faced this early; keep the party's HP in view. It otherwise describes Dendrobium as uncomplicated.", sourceIds: [enemyListSourceId] }],
     routeObjectiveIds: [],
-    notes: [],
-  }, evilForestChapterId, evilForestEnemySources),
+    notes: ["Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil but displays no AP value; the 2 AP claim remains single-source."],
+  }, evilForestChapterId, [...evilForestEnemySources, "ffwiki-dendrobium"]),
   chapterEnemy({
     id: "enemy.fang-a",
     name: "Fang [A]",
     encounterIds: ["encounter.evil-forest.random-pool"],
-    stats: enemyStats([["level", 1], ["HP", 68], ["MP", 170], ["EXP", 23], ["AP", 1], ["Gil", 90]]),
+    stats: [
+      ...crossCheckedStats([["level", 1], ["HP", 68], ["MP", 170], ["EXP", 23]], [enemyListSourceId, "ffwiki-fang-enemy"]),
+      ...enemyStats([["AP", 1]]),
+      ...crossCheckedStats([["Gil", 90]], [enemyListSourceId, "ffwiki-fang-enemy"]),
+    ],
     steals: [evilForestLoot("common", "game-item.potion"), evilForestLoot("uncommon", "game-item.phoenix-down"), evilForestLoot("semi-rare", "game-item.hi-potion"), evilForestLoot("rare", "game-item.phoenix-pinion")],
     drops: [evilForestLoot("always", null, "Nothing"), evilForestLoot("common", "game-item.eye-drops"), evilForestLoot("uncommon", "game-item.phoenix-down"), evilForestLoot("rare", null, "Nothing")],
     facts: [
@@ -5965,8 +5973,11 @@ const evilForestEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [{ title: "Use Fire or Beast Killer", detail: "Fang has low HP and is vulnerable to Fire; Beast Killer is also effective.", sourceIds: [enemyListSourceId] }],
     routeObjectiveIds: [],
-    notes: ["Fang [A] is kept separate from the later Festival of the Hunt variant Fang [B]."],
-  }, evilForestChapterId, evilForestEnemySources),
+    notes: [
+      "Fang [A] is kept separate from the later Festival of the Hunt variant Fang [B].",
+      "Final Fantasy Wiki's #11 early Fang table corroborates Level, HP, MP, EXP, and Gil but displays no AP value; the 1 AP claim remains single-source.",
+    ],
+  }, evilForestChapterId, [...evilForestEnemySources, "ffwiki-fang-enemy"]),
   chapterEnemy({
     id: "enemy.goblin",
     name: "Goblin",
@@ -5984,7 +5995,11 @@ const evilForestEnemyRecords: EnemyRecord[] = [
     id: "enemy.plant-spider",
     name: "Plant Spider",
     encounterIds: ["encounter.evil-forest.escape-plant-spiders"],
-    stats: enemyStats([["level", 1], ["HP", 33], ["MP", 173], ["EXP", 22], ["AP", 1], ["Gil", 91]]),
+    stats: [
+      ...crossCheckedStats([["level", 1], ["HP", 33], ["MP", 173], ["EXP", 22]], [enemyListSourceId, "ffwiki-plant-spider"]),
+      ...enemyStats([["AP", 1]]),
+      ...crossCheckedStats([["Gil", 91]], [enemyListSourceId, "ffwiki-plant-spider"]),
+    ],
     steals: [evilForestLoot("common", "game-item.potion"), evilForestLoot("uncommon", "game-item.ore"), evilForestLoot("semi-rare", "game-item.hi-potion"), evilForestLoot("rare", null, "Nothing")],
     drops: [evilForestLoot("always", null, "Nothing"), evilForestLoot("common", "game-item.potion"), evilForestLoot("uncommon", "game-item.eye-drops"), evilForestLoot("rare", "game-item.potion")],
     facts: [
@@ -5994,8 +6009,11 @@ const evilForestEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [{ title: "Finish each spider quickly", detail: "GameFAQs says one attack from any party member should defeat a Plant Spider. They use Thunder, but their spells are much weaker than Plant Brain's.", sourceIds: [enemyListSourceId] }],
     routeObjectiveIds: [],
-    notes: ["Jegged lists a mandatory escape battle against three Plant Spiders after Plant Brain."],
-  }, evilForestChapterId, evilForestEnemySources),
+    notes: [
+      "Jegged lists a mandatory escape battle against three Plant Spiders after Plant Brain.",
+      "Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil but displays no AP value; the 1 AP claim remains single-source.",
+    ],
+  }, evilForestChapterId, [...evilForestEnemySources, "ffwiki-plant-spider"]),
 ];
 
 const iceCavernEnemyRecords: EnemyRecord[] = [
@@ -6003,7 +6021,11 @@ const iceCavernEnemyRecords: EnemyRecord[] = [
     id: "enemy.cave-imp",
     name: "Cave Imp",
     encounterIds: ["encounter.ice-cavern.mist-jet-pool"],
-    stats: enemyStats([["level", 2], ["HP", 74], ["MP", 186], ["EXP", 35], ["AP", 1], ["Gil", 118]]),
+    stats: [
+      ...crossCheckedStats([["level", 2], ["HP", 74], ["MP", 186], ["EXP", 35]], [enemyListSourceId, "ffwiki-cave-imp"]),
+      ...enemyStats([["AP", 1]]),
+      ...crossCheckedStats([["Gil", 118]], [enemyListSourceId, "ffwiki-cave-imp"]),
+    ],
     steals: [
       enemyLoot("common", "game-item.potion"), enemyLoot("uncommon", "game-item.phoenix-down"),
       enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", null, "Nothing"),
@@ -6020,13 +6042,20 @@ const iceCavernEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [{ title: "Use physical attacks or Fire", detail: "Cave Imp is vulnerable to ordinary physical damage; Vivi's Fire is effective. Watch for Sleeping Juice against a solo or low-status-resistance party member.", sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-ice-cavern-71891"] }],
     routeObjectiveIds: [],
-    notes: ["The Ice Cavern area list places Cave Imp among the mist-jet encounters; no encounter frequency or formation rate is inferred."],
-  }, iceCavernChapterId, iceCavernEnemySources),
+    notes: [
+      "The Ice Cavern area list places Cave Imp among the mist-jet encounters; no encounter frequency or formation rate is inferred.",
+      "Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil but displays no AP value; the 1 AP claim remains single-source.",
+    ],
+  }, iceCavernChapterId, [...iceCavernEnemySources, "ffwiki-cave-imp"]),
   chapterEnemy({
     id: "enemy.flan-ice-cavern",
     name: "Flan",
     encounterIds: ["encounter.ice-cavern.mist-jet-pool"],
-    stats: enemyStats([["level", 2], ["HP", 75], ["MP", 183], ["EXP", 41], ["AP", 2], ["Gil", 110]]),
+    stats: [
+      ...crossCheckedStats([["level", 2], ["HP", 75], ["MP", 183], ["EXP", 41]], [enemyListSourceId, "ffwiki-flan-ix"]),
+      ...enemyStats([["AP", 2]]),
+      ...crossCheckedStats([["Gil", 110]], [enemyListSourceId, "ffwiki-flan-ix"]),
+    ],
     steals: [
       enemyLoot("common", "game-item.potion"), enemyLoot("uncommon", "game-item.ore"),
       enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", null, "Nothing"),
@@ -6043,13 +6072,16 @@ const iceCavernEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [{ title: "Exploit its Fire weakness", detail: "Vivi's Fire is effective against Flan and avoids spending attacks into its ice resistance. Keep Vivi's MP for the boss route and other ice cavern enemies.", sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-ice-cavern-71891"] }],
     routeObjectiveIds: [],
-    notes: ["The Ice Cavern route lists Flan among mist-jet encounters; no encounter frequency or formation rate is inferred."],
-  }, iceCavernChapterId, iceCavernEnemySources),
+    notes: [
+      "The Ice Cavern route lists Flan among mist-jet encounters; no encounter frequency or formation rate is inferred.",
+      "Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil but displays no AP value; the 2 AP claim remains single-source.",
+    ],
+  }, iceCavernChapterId, [...iceCavernEnemySources, "ffwiki-flan-ix"]),
   chapterEnemy({
     id: "enemy.wyerd",
     name: "Wyerd",
     encounterIds: ["encounter.ice-cavern.mist-jet-pool"],
-    stats: enemyStats([["level", 2], ["HP", 129], ["MP", 183], ["EXP", 45], ["AP", 1], ["Gil", 116]]),
+    stats: crossCheckedStats([["level", 2], ["HP", 129], ["MP", 183], ["EXP", 45], ["AP", 1], ["Gil", 116]], [enemyListSourceId, "ffwiki-wyerd"]),
     steals: [
       enemyLoot("common", "game-item.potion"), enemyLoot("uncommon", "game-item.tent"),
       enemyLoot("semi-rare", "game-item.phoenix-down"), enemyLoot("rare", null, "Nothing"),
@@ -6065,8 +6097,8 @@ const iceCavernEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [{ title: "Use Fire or physical attacks", detail: "GameFAQs describes Wyerd as a straightforward brawler and recommends Fire or a few physical hits.", sourceIds: ["gamefaqs-enemy-list-71891"] }],
     routeObjectiveIds: [],
-    notes: ["The Ice Cavern area list places Wyerd among the mist-jet encounters; no encounter frequency or formation rate is inferred."],
-  }, iceCavernChapterId, iceCavernEnemySources),
+    notes: ["The Ice Cavern area list places Wyerd among the mist-jet encounters; no encounter frequency or formation rate is inferred. Final Fantasy Wiki independently corroborates all six core stats."],
+  }, iceCavernChapterId, [...iceCavernEnemySources, "ffwiki-wyerd"]),
   chapterBoss({
     id: "enemy.black-waltz-1",
     name: "Black Waltz 1",

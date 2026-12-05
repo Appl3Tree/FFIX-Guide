@@ -1300,6 +1300,30 @@ test("Final Fantasy Wiki cross-checks remaining boss stats and preserves HP alte
     }
   }
 });
+test("Final Fantasy Wiki cross-checks early ordinary-enemy stats without inferring omitted AP", () => {
+  const checks = [
+    ["enemy.dendrobium", "ffwiki-dendrobium", [["level", 2], ["HP", 174], ["MP", 186], ["EXP", 39], ["Gil", 99]], 2],
+    ["enemy.fang-a", "ffwiki-fang-enemy", [["level", 1], ["HP", 68], ["MP", 170], ["EXP", 23], ["Gil", 90]], 1],
+    ["enemy.plant-spider", "ffwiki-plant-spider", [["level", 1], ["HP", 33], ["MP", 173], ["EXP", 22], ["Gil", 91]], 1],
+    ["enemy.cave-imp", "ffwiki-cave-imp", [["level", 2], ["HP", 74], ["MP", 186], ["EXP", 35], ["Gil", 118]], 1],
+    ["enemy.flan-ice-cavern", "ffwiki-flan-ix", [["level", 2], ["HP", 75], ["MP", 183], ["EXP", 41], ["Gil", 110]], 2],
+    ["enemy.wyerd", "ffwiki-wyerd", [["level", 2], ["HP", 129], ["MP", 183], ["EXP", 45], ["AP", 1], ["Gil", 116]], null],
+  ];
+  for (const [enemyId, sourceId, stats, omittedAp] of checks) {
+    const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    assert.ok(enemy?.sourceIds.includes(sourceId), `${enemyId} omits ${sourceId}`);
+    for (const [field, value] of stats) {
+      const claim = enemy?.stats.find((entry) => entry.field === field && entry.value === value);
+      assert.equal(claim?.verification, "cross-checked", `${enemyId} ${field}`);
+      assert.ok(claim?.sourceIds.includes(sourceId), `${enemyId} ${field} omits ${sourceId}`);
+    }
+    if (omittedAp !== null) {
+      const claim = enemy?.stats.find((entry) => entry.field === "AP" && entry.value === omittedAp);
+      assert.equal(claim?.verification, "single-source", `${enemyId} AP should remain single-source`);
+      assert.ok(!claim?.sourceIds.includes(sourceId), `${enemyId} AP should omit ${sourceId}`);
+    }
+  }
+});
 test("remaining single-source boss stats stay single-source only where published tables omit the field", () => {
   const blackWaltz2 = enemyRecords.find((entry) => entry.id === "enemy.black-waltz-2");
   const ap = blackWaltz2?.stats.find((entry) => entry.field === "AP" && entry.value === 5);
