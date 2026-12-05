@@ -269,6 +269,7 @@ function profileOptionLabel(profile: PlaythroughProfile, profiles: PlaythroughPr
 function App() {
   const [library, setLibrary] = useState<ProgressLibrary>(() => readLibrary());
   const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
+  const mainColumnRef = useRef<HTMLDivElement>(null);
   const sync = useCloudSync(library, setLibrary);
   const [view, setView] = useState<View>(() => readView());
   const [guideSources, setGuideSources] = useState<readonly GuideSource[] | null>(null);
@@ -336,6 +337,10 @@ function App() {
     window.addEventListener("hashchange", handleHash);
     return () => window.removeEventListener("hashchange", handleHash);
   }, []);
+
+  useEffect(() => {
+    if (mainColumnRef.current) mainColumnRef.current.inert = mobileNavOpen;
+  }, [mobileNavOpen]);
 
   useEffect(() => {
     const handleShortcut = (event: KeyboardEvent) => {
@@ -625,11 +630,11 @@ function App() {
         onNavigate={navigate}
         onClose={() => {
           setMobileNavOpen(false);
-          mobileMenuButtonRef.current?.focus();
+          requestAnimationFrame(() => mobileMenuButtonRef.current?.focus());
         }}
       />
-      {mobileNavOpen && <button className="mobile-scrim" aria-label="Close navigation" onClick={() => { setMobileNavOpen(false); mobileMenuButtonRef.current?.focus(); }} />}
-      <div className="main-column">
+      {mobileNavOpen && <button className="mobile-scrim" aria-label="Close navigation" onClick={() => { setMobileNavOpen(false); requestAnimationFrame(() => mobileMenuButtonRef.current?.focus()); }} />}
+      <div ref={mainColumnRef} className="main-column">
         <header className="topbar">
           <button
             ref={mobileMenuButtonRef}

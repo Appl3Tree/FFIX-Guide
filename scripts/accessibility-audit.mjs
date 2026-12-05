@@ -855,6 +855,7 @@ try {
     label: document.activeElement?.getAttribute("aria-label"),
     expanded: document.querySelector(".mobile-menu")?.getAttribute("aria-expanded"),
     drawerVisibility: getComputedStyle(document.querySelector(".sidebar")).visibility,
+    backgroundInert: document.querySelector(".main-column")?.hasAttribute("inert"),
   })`);
   await keyboardPage.keyboard.press("Shift+Tab");
   const mobileLoopBackwardFocus = await keyboardPage.evaluate(`document.activeElement?.className`);
@@ -876,6 +877,7 @@ try {
     hash: window.location.hash,
     breadcrumb: document.querySelector(".breadcrumb strong")?.textContent?.trim(),
     expanded: document.querySelector(".mobile-menu")?.getAttribute("aria-expanded"),
+    backgroundInert: document.querySelector(".main-column")?.hasAttribute("inert"),
   })`);
   await keyboardPage.focus(".mobile-menu");
   await keyboardPage.keyboard.press("Enter");
@@ -886,10 +888,10 @@ try {
     drawerVisibility: getComputedStyle(document.querySelector(".sidebar")).visibility,
   })`);
   const mobileDrawerPass = mobileClosedFocus.label === "Open navigation" && mobileClosedFocus.drawerVisibility === "hidden" &&
-    mobileOpenFocus.label === "Close navigation" && mobileOpenFocus.expanded === "true" && mobileOpenFocus.drawerVisibility === "visible" &&
+    mobileOpenFocus.label === "Close navigation" && mobileOpenFocus.expanded === "true" && mobileOpenFocus.drawerVisibility === "visible" && mobileOpenFocus.backgroundInert === true &&
     mobileLoopBackwardFocus === "nav-link " && mobileLoopForwardFocus === "Close navigation" &&
     mobileEscapeFocus.label === "Open navigation" && mobileEscapeFocus.expanded === "false" &&
-    mobileRouteFocus.activeId === "main-content" && mobileRouteFocus.hash === "#walkthrough" && mobileRouteFocus.breadcrumb === "Walkthrough" && mobileRouteFocus.expanded === "false" &&
+    mobileRouteFocus.activeId === "main-content" && mobileRouteFocus.hash === "#walkthrough" && mobileRouteFocus.breadcrumb === "Walkthrough" && mobileRouteFocus.expanded === "false" && mobileRouteFocus.backgroundInert === false &&
     mobileCloseFocus.label === "Open navigation" && mobileCloseFocus.expanded === "false";
   if (!mobileDrawerPass) failureCount += 1;
   console.log(JSON.stringify({ route: "keyboard-bypass-and-mobile-drawer", width: 320, skipLinkPass, mobileDrawerPass, skipLinkBefore, skipLinkAfter, mobileClosedFocus, mobileOpenFocus, mobileLoopBackwardFocus, mobileLoopForwardFocus, mobileEscapeFocus, mobileRouteFocus, mobileCloseFocus }));
