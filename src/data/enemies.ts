@@ -8907,9 +8907,10 @@ const disc3MistContinentEnemyRecords: EnemyRecord[] = [
       routeObjectiveIds: [friendlyCreatureObjectiveIdsByEnemyId["enemy.friendly-mu"]],
       notes: [
         "The PAL Monster List gives Level 2, 186 MP, 10 AP, and no HP value. It lists the Friendly Mu at Nolrich Heights on Disc III; the original route places the first optional meeting between the Ice Cavern and Dali.",
-        "Final Fantasy Wiki's #166 Friendly Mu table corroborates Level, MP, EXP, and Gil and adds a single-source 78 HP figure; its stat box omits AP. The exact 10 AP/Ore reward is cross-checked by the older Monster List and RPGClassics' Friendly Monsters table.",
+        "Cour89 corroborates Level 2, 186 MP, 0 EXP, and 0 Gil but leaves HP blank. Final Fantasy Wiki's #166 table supplies 78 HP and matches the other four fields. Jinsoku instead prints HP 0 and MP 265, so 78 HP remains disputed single-source and 186 MP remains cross-checked without merging its contradictory row. The exact 10 AP/Ore reward is cross-checked by the older Monster List and RPGClassics' Friendly Monsters table.",
       ],
-    }, iceCavernChapterId, [...friendlyMuSources, "rpgclassics-friendly-monsters", "ffwiki-mu"]),
+    }, iceCavernChapterId, [...friendlyMuSources, "rpgclassics-friendly-monsters", "cour89-friendly-mu", "jinsoku-friendly-mu", "ffwiki-mu"]),
+
     kind: "friendly",
     versionScope: "Original PlayStation Friendly Creature route data; release and region parity have not been audited.",
   },

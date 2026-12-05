@@ -12298,6 +12298,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "flactem-friendly-monsters",
       "jegged-friendly-monsters",
       "rpgclassics-friendly-monsters",
+      "cour89-friendly-mu",
+      "jinsoku-friendly-mu",
       "ffwiki-mu"
     ],
     "encounterIds": [

@@ -1357,6 +1357,11 @@ test("Final Fantasy Wiki cross-checks Nolrich, Dali, and Friendly Mu/Ghost stats
   const friendlyMuHp = enemyRecords.find((entry) => entry.id === "enemy.friendly-mu")?.stats.find((entry) => entry.field === "HP" && entry.value === 78);
   assert.equal(friendlyMuHp?.verification, "single-source");
   assert.ok(friendlyMuHp?.sourceIds.includes("ffwiki-mu"));
+  const friendlyMu = enemyRecords.find((entry) => entry.id === "enemy.friendly-mu");
+  assert.ok(friendlyMu?.sourceIds.includes("cour89-friendly-mu"));
+  assert.ok(friendlyMu?.sourceIds.includes("jinsoku-friendly-mu"));
+  assert.equal(friendlyMu?.stats.find((entry) => entry.field === "MP" && entry.value === 186)?.verification, "cross-checked");
+  assert.match(friendlyMu?.notes.join(" ") ?? "", /HP 0 and MP 265/);
   const friendlyGhostHp = enemyRecords.find((entry) => entry.id === "enemy.friendly-ghost")?.stats.find((entry) => entry.field === "HP" && entry.value === 347);
   assert.equal(friendlyGhostHp?.verification, "single-source");
   assert.ok(friendlyGhostHp?.sourceIds.includes("ffwiki-ghost"));

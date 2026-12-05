@@ -2401,6 +2401,23 @@ export const sources = [
     notes: "Independent page covering normal Mu #20 (Level 2, 77 HP, 183 MP, 34 EXP, 104 Gil; AP omitted), Festival of the Hunt Mu #34, and Friendly Mu #166 (Level 2, 78 HP, 186 MP, 0 EXP, 0 Gil; AP omitted in stat box, 10 AP Ore reward noted in prose). Corroborates normal Mu Level/HP/MP/EXP/Gil and Friendly Mu Level/MP/EXP/Gil while adding Friendly Mu's single-source 78 HP claim.",
   },
   {
+    id: "cour89-friendly-mu",
+    title: "Mu (Friendly) — monster data",
+    publisher: "Cour89 Final Fantasy IX Complete Guide",
+    url: "https://cour89.com/ff9/monsters/166.php",
+    accessed: "2026-12-05",
+    notes: "Form-specific Friendly Mu table listing Level 2, blank HP, 186 MP, 0 EXP, 10 AP, and 0 Gil. It corroborates the existing Level/MP/EXP/Gil values but leaves HP unverified; it does not establish current-build behavior.",
+  },
+  {
+    id: "jinsoku-friendly-mu",
+    title: "Mu (Friendly) — monster details and drops",
+    publisher: "FF9 Strategy @ Jinsoku",
+    url: "https://jinsoku.net/ff9/monster/detail/186.html",
+    accessed: "2026-12-05",
+    notes: "Form-specific Friendly Mu table listing Level 2, HP 0, MP 265, 0 EXP, 0 Gil, and 10 AP. HP and MP conflict with Final Fantasy Wiki's 78/186 values and Cour89's matching 186 MP; those conflicting values are preserved as source-scoped counterevidence rather than merged into the model.",
+  },
+
+  {
     id: "ffwiki-python",
     title: "Python (Final Fantasy IX)",
     publisher: "Final Fantasy Wiki",

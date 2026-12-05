@@ -16,6 +16,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` contains later unpushed source-research and QA commits. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
+## Latest B04 Friendly Mu stat conflicts
+
+Registered Cour89 and Jinsoku’s form-specific Friendly Mu tables. Cour89 confirms Level 2, 186 MP, 0 EXP, and 0 Gil but omits HP; Jinsoku instead reports 0 HP and 265 MP. The guide retains FFWiki’s 78 HP as disputed single-source and keeps the independently corroborated 186 MP model without merging incompatible claims.
+
 ## Latest B04 Friendly Ghost HP conflict
 
 Registered OpaTil's form-specific Friendly Ghost row as counterevidence: it reports 65,535 HP versus Final Fantasy Wiki's modeled 347. The guide retains 347 as a disputed single-source value, keeps matching Level/MP/EXP/Gil provenance unchanged, and does not conflate the friendly creature with normal Ghost.

@@ -1,3 +1,8 @@
+## Friendly Mu form-specific stat conflicts (2026-12-05)
+
+- Cour89 lists Friendly Mu Level 2, blank HP, 186 MP, 0 EXP, 10 AP, and 0 Gil, matching the established non-HP fields.
+- Jinsoku instead lists HP 0 and MP 265 alongside the same Level/EXP/Gil/AP pattern. Preserved HP 78 as a disputed FFWiki-only value and retained the independently corroborated 186 MP claim; no incompatible values were merged.
+
 ## Friendly Ghost HP source conflict (2026-12-05)
 
 - OpaTil's indexed form-specific Ghost Friendly row lists 65,535 HP, conflicting with Final Fantasy Wiki's 347 HP table value. Registered the source as counterevidence, without choosing or merging claims.

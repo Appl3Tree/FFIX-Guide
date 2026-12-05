@@ -1805,6 +1805,18 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://finalfantasy.fandom.com/wiki/Mu_(Final_Fantasy_IX)"
   },
   {
+    "id": "cour89-friendly-mu",
+    "title": "Mu (Friendly) — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/166.php"
+  },
+  {
+    "id": "jinsoku-friendly-mu",
+    "title": "Mu (Friendly) — monster details and drops",
+    "publisher": "FF9 Strategy @ Jinsoku",
+    "url": "https://jinsoku.net/ff9/monster/detail/186.html"
+  },
+  {
     "id": "ffwiki-python",
     "title": "Python (Final Fantasy IX)",
     "publisher": "Final Fantasy Wiki",
