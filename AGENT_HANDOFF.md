@@ -36,7 +36,7 @@ The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.gi
 - `npm test` — passed (323/323 tests, 0 failures).
 - `npm run build` — passed (main 1,043.91 kB / 255.17 kB gzip; existing large-chunk advisory remains).
 - `git diff --check` — passed.
-- Live Chromium background-inertness proof — passed at 320 px: main column inert while drawer open; inert removed and opener focus restored after Escape and scrim close; zero axe violations/overflow.
+- Live Chromium accessibility review — keyboard-only primary navigation, skip link, Disc tab arrow navigation, 320px mobile drawer focus entry/trap/Escape/restoration, background inertness, and 200% root-text resize/reflow passed with no horizontal overflow across all seven primary views at 1280px and Overview/Walkthrough/Reference at 320px. No code defect found. CDP page scale confirmed 2× visual scaling but did not emulate browser layout zoom; true browser-UI zoom, screen-reader announcements, and physical-device behavior remain open.
 - B10 cloud schema/reconciliation tests — passed (14/14). `npm run test:rules` did not start because Java is unavailable; prior 5/5 Firestore emulator evidence is historical and production Rules remain unverified.
 
 Note: Direct outbound HTTP fetches to external FFIX guide domains fail with `ECONNRESET` in the current Linux environment; new external source cross-checks require reachable web access.
@@ -49,4 +49,4 @@ Continue source-only B04/B05 enemy and loot reconciliation when a new source mat
 
 The current audit reports 191 coverage warnings. All 44 walkthrough chapters have authored content but remain partial. The item catalog has 332 partial item records; the bestiary has 170 partial enemy records across 245 encounter groups. Route/prerequisite coverage, exact missable and cutoff research, achievement trigger/missability and version differences, complete inventories and enemy coverage, and source disputes remain unfinished.
 
-Manual screen-reader and true-zoom review, physical-device checks, production Firebase configuration/authentication, Pages enablement/deployment, publication of newer local commits, and owner acceptance remain open in the project records. The public repository itself is verified. These are separate from the no-game-install constraint; do not treat it as permission to install anything.
+Manual screen-reader and true browser-UI zoom review, physical-device checks, production Firebase configuration/authentication, Pages enablement/deployment, publication of newer local commits, and owner acceptance remain open in the project records. Keyboard-only primary navigation/mobile drawer behavior and 200% text-resize reflow are now browser-verified; no defect was found. The public repository itself is verified. These are separate from the no-game-install constraint; do not treat it as permission to install anything.
