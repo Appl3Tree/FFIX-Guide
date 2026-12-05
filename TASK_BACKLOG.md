@@ -1,3 +1,5 @@
+**Latest B04 Friendly Feather Circle AP modeling (2026-12-05):** Modeled the cross-checked 30 AP friendly quest reward from two dedicated sources without adding unsupported combat stats or merging the hostile form.
+
 **Latest B04 Friendly Jabberwock AP cross-check (2026-12-05):** Cross-checked the exact 40 AP friendly reward across two dedicated quest sources, preserving the hostile/friendly form boundary and the Monster List's location-only role.
 
 **Latest B04 Friendly Nymph AP cross-check (2026-12-05):** Reconciled the Friendly Nymph's 30 AP reward across three registered route/quest sources, retaining FFWiki-only boundaries for its Level/HP/MP/EXP/Gil stat-box fields. Exact stat-boundary guards were updated.

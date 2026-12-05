@@ -1,3 +1,5 @@
+**Latest B04 Friendly Feather Circle AP modeling (2026-12-05):** Added the exact Moonstone → Lapis Lazuli + 30 AP friendly reward as a cross-checked structured AP claim using GameFAQs and Jegged. No HP or combat table was inferred; hostile Feather Circle and the existing quest path remain separate.
+
 **Latest B04 Friendly Jabberwock AP cross-check (2026-12-05):** Promoted the exact Emerald → 40 AP + Moonstone friendly exchange to `cross-checked` using GameFAQs' dedicated Friendly Creatures table and Jegged's Friendly Monsters guide. Monster List form/location evidence stays separate; no HP/combat data or gameplay claim was added.
 
 **Latest B04 Friendly Nymph AP cross-check (2026-12-05):** Promoted the exact 30 AP Friendly Nymph reward to `cross-checked` using the GameFAQs route, dedicated Friendly Creatures table, and Jegged Friendly Monsters guide. Final Fantasy Wiki remains excluded from numeric AP provenance because its stat box omits AP. The 3-Ore/Emerald path is unchanged; no gameplay claim was added.

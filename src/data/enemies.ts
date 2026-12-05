@@ -3514,7 +3514,7 @@ const fossilRooEnemyRecords: EnemyRecord[] = [
     chapterId: mountGulugChapterId,
     versionScope: "Original PlayStation Friendly Creature quest data; release and region parity have not been audited.",
     encounterIds: ["encounter.lost-continent.friendly-feather-circle"],
-    stats: [],
+    stats: crossCheckedStats([["AP", 30]], ["gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters"]),
     steals: [],
     drops: [],
     facts: [],
@@ -3525,7 +3525,7 @@ const fossilRooEnemyRecords: EnemyRecord[] = [
     cutoffIds: [],
     sourceIds: friendlyFeatherCircleSources,
     coverage: "partial",
-    notes: ["The hostile Feather Circle is a separate battle record with stats, steals, drops, and LV4 Holy. Friendly Feather Circle has no modeled battle table; its item request and quest reward are kept in the strategy note."],
+    notes: ["The hostile Feather Circle is a separate battle record with stats, steals, drops, and LV4 Holy. Friendly Feather Circle has no modeled HP or combat table; its Moonstone-for-Lapis-Lazuli-and-30-AP quest reward is cross-checked by GameFAQs and Jegged."],
   },
 ];
 

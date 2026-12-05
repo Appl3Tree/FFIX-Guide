@@ -11155,7 +11155,8 @@ if (fossilRooPools.length !== 3 || !fossilRooPool || fossilRooPool.kind !== "ran
   !lostContinentFeatherTeacher.notes.some((note) => note.includes("not a complete Lost Continent encounter roster")) ||
   !friendlyFeatherEncounter || !sameSortedValues(friendlyFeatherEncounter.formation.map((member) => member.enemyId), ["enemy.friendly-feather-circle"]) ||
   !friendlyFeatherEncounter.objectiveIds.includes("disc-3.lost-continent.feather-circle") ||
-  !friendlyFeather || friendlyFeather.kind !== "friendly" || friendlyFeather.stats.length !== 0 ||
+  !friendlyFeather || friendlyFeather.kind !== "friendly" || friendlyFeather.stats.length !== 1 ||
+  !friendlyFeather.stats.some((stat) => stat.field === "AP" && stat.value === 30 && stat.verification === "cross-checked" && ["gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters"].every((sourceId) => stat.sourceIds.includes(sourceId))) ||
   !friendlyFeather.routeObjectiveIds.includes("disc-3.lost-continent.feather-circle") ||
   !friendlyFeather.strategies.some((strategy) => strategy.detail.includes("Moonstone") && strategy.detail.includes("Lapis Lazuli") && strategy.detail.includes("30 AP")) ||
   fossilRooPool?.formation.some((member) => member.enemyId === "enemy.friendly-feather-circle") ||

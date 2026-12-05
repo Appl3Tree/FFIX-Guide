@@ -16,6 +16,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` contains later unpushed source-research and QA commits. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
+## Latest B04 Friendly Feather Circle AP modeling
+
+Added Friendly Feather Circle's exact 30 AP quest reward as a cross-checked structured stat using the GameFAQs Friendly Creatures table and Jegged Friendly Monsters guide. The record still has no HP, steals, drops, or combat strategy; the hostile Feather Circle and LV4 Holy teacher remain separate. The existing Moonstone request/Lapis Lazuli reward route is unchanged.
+
 ## Latest B04 Friendly Jabberwock AP cross-check
 
 Upgraded Friendly Jabberwock's exact 40 AP quest reward to `cross-checked` using the dedicated GameFAQs Friendly Creatures table and Jegged Friendly Monsters guide. The older Monster List remains form/location evidence only; no HP, combat loot, or normal-battle fields were added. The Emerald-for-Moonstone quest path and hostile Jabberwock remain separate.

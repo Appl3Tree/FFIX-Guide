@@ -1,3 +1,5 @@
+**Latest B04 Friendly Feather Circle AP modeling (2026-12-05):** No owner setup changed. Two published quest sources now structure the exact 30 AP reward without adding unsupported combat data. No gameplay occurred.
+
 **Latest B04 Friendly Jabberwock AP cross-check (2026-12-05):** No owner setup changed. Two dedicated published quest sources now cross-check the Emerald-for-40-AP-and-Moonstone exchange; hostile/friendly records remain separate. No gameplay occurred.
 
 **Latest B04 Friendly Nymph AP cross-check (2026-12-05):** No owner setup changed. Three published route/quest sources now cross-check the exact 30 AP reward; FFWiki remains excluded from numeric AP provenance because its stat box omits that field. No gameplay occurred.

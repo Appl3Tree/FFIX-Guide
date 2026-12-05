@@ -1,3 +1,8 @@
+## Friendly Feather Circle 30 AP reward modeling (2026-12-05)
+
+- GameFAQs' Friendly Creatures table and Jegged's Friendly Monsters guide both place Friendly Feather Circle in the Lost Continent/Mitmakis Ice Field route and state its Moonstone request, Lapis Lazuli reward, and 30 AP.
+- Added only that exact AP reward as structured cross-checked data. No HP, steals, drops, or normal combat semantics were inferred; the hostile Feather Circle's bestiary and LV4 Holy route remain separate.
+
 ## Friendly Jabberwock 40 AP reward cross-check (2026-12-05)
 
 - GameFAQs' Friendly Creatures table and Jegged's Friendly Monsters guide both state that Friendly Jabberwock accepts an Emerald and awards 40 AP plus a Moonstone.

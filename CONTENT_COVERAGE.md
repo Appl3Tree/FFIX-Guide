@@ -1,3 +1,5 @@
+**Latest B04 Friendly Feather Circle AP modeling (2026-12-05):** Friendly Feather Circle now has a cross-checked 30 AP quest-reward claim; it retains no HP or loot table, and the hostile form remains separate.
+
 **Latest B04 Friendly Jabberwock AP cross-check (2026-12-05):** Friendly Jabberwock's 40 AP reward is now cross-checked by two dedicated quest sources. The form remains non-hostile with no modeled HP or loot; its Moonstone path is unchanged.
 
 **Latest B04 Friendly Nymph AP cross-check (2026-12-05):** Friendly Nymph's 30 AP exchange is now cross-checked by three published route/quest sources. Its five displayed core stats remain FFWiki-only, and the Emerald route is unchanged.

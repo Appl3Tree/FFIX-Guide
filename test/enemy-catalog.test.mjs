@@ -1850,6 +1850,9 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
   const friendlyJabberwockAp = enemyRecords.find((entry) => entry.id === "enemy.friendly-jabberwock")?.stats.find((entry) => entry.field === "AP" && entry.value === 40);
   assert.equal(friendlyJabberwockAp?.verification, "cross-checked");
   assert.deepEqual(friendlyJabberwockAp?.sourceIds, ["gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters"]);
+  const friendlyFeatherCircleAp = enemyRecords.find((entry) => entry.id === "enemy.friendly-feather-circle")?.stats.find((entry) => entry.field === "AP" && entry.value === 30);
+  assert.equal(friendlyFeatherCircleAp?.verification, "cross-checked");
+  assert.deepEqual(friendlyFeatherCircleAp?.sourceIds, ["gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters"]);
   assert.deepEqual(baselineClaims.filter(({ stat }) => stat.field !== "AP").map(({ enemy, stat }) => `${enemy.id}:${stat.field}=${stat.value}`).sort(), [
     "enemy.amdusias-treno-arena:MP=1568",
     "enemy.behemoth-treno-arena:MP=3338",
