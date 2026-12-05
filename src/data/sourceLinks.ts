@@ -1319,6 +1319,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://ffonline.com/ff9/enemies/optional-bosses"
   },
   {
+    "id": "ffwiki-hades",
+    "title": "Hades (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Hades_(Final_Fantasy_IX)"
+  },
+  {
     "id": "cavesofnarshe-lindblum-walkthrough",
     "title": "Back on the World Map — Lindblum Plateau walkthrough",
     "url": "https://www.cavesofnarshe.com/ff9/walkthrough.php?chapter=1-7"
@@ -2942,6 +2947,11 @@ export const sourceLinks: SourceLink[] = [
     "id": "rpgclassics-ozma",
     "title": "Optional Boss: Ozma",
     "url": "https://shrines.rpgclassics.com/psx/ffix/ozma.shtml"
+  },
+  {
+    "id": "ffwiki-ozma",
+    "title": "Ozma (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Ozma_(Final_Fantasy_IX)"
   },
   {
     "id": "elitegrindlab-memoria",

@@ -5060,8 +5060,8 @@ const hadesStatRecord = enemyRecords.find((enemy) => enemy.id === "enemy.hades")
 const hadesHpClaims = hadesStatRecord?.stats.filter((claim) => claim.field === "HP") ?? [];
 const hadesReportedHp = (value: number, sourceIds: string[]) => hadesHpClaims.some((claim) => claim.value === value && claim.verification === "disputed" && sourceIds.every((sourceId) => claim.sourceIds.includes(sourceId)));
 if (!hadesStatRecord ||
-  !hadesStatRecord.stats.some((claim) => claim.field === "level" && claim.value === 92 && claim.verification === "cross-checked" && ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades", "ffonline-hades-optional-boss"].every((sourceId) => claim.sourceIds.includes(sourceId))) ||
-  !hadesReportedHp(55535, ["gamefaqs-master-synthesist-71891", "ffonline-hades-optional-boss"]) ||
+  !hadesStatRecord.stats.some((claim) => claim.field === "level" && claim.value === 92 && claim.verification === "cross-checked" && ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades", "ffonline-hades-optional-boss", "ffwiki-hades"].every((sourceId) => claim.sourceIds.includes(sourceId))) ||
+  !hadesReportedHp(55535, ["gamefaqs-master-synthesist-71891", "ffonline-hades-optional-boss", "ffwiki-hades"]) ||
   !hadesReportedHp(65535, ["cavesofnarshe-hades"]) ||
   !hadesStatRecord.notes.some((note) => note.includes("55,535 HP") && note.includes("65,535 HP") && note.includes("no direct game")) ||
   !hadesStatRecord.notes.some((note) => note.includes("numbered slot order") && note.includes("named Common, Uncommon, Semi-Rare, and Rare labels follow GameFAQs")) ||

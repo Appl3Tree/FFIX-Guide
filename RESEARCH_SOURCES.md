@@ -1,3 +1,8 @@
+## Ozma and Hades Final Fantasy Wiki stat and loot cross-check (2026-12-04)
+
+- Registered [Final Fantasy Wiki — Ozma](https://finalfantasy.fandom.com/wiki/Ozma_(Final_Fantasy_IX)) (`ffwiki-ozma`), independently corroborating GameFAQs on all six core stats (Level 99, 55,535 HP, 9,999 MP, 65,535 EXP, 100 AP, 18,312 Gil) and all eight ordered steal/drop slots (Elixir/Robe of Lords/Dark Matter/Pumice Piece steals; Pumice and three Dark Matter drop slots). Upgraded all six Ozma stats from `single-source` to `cross-checked` and linked `ffwiki-ozma` to the bestiary record, encounter, and all eight Ozma item paths while keeping GameFAQs as the named rarity-label source.
+- Registered [Final Fantasy Wiki — Hades](https://finalfantasy.fandom.com/wiki/Hades_(Final_Fantasy_IX)) (`ffwiki-hades`), independently corroborating Level 92, 9,999 MP, 65,535 EXP, 30 AP, 9,638 Gil, all eight steal/drop slots, and `55,535 HP` alongside GameFAQs and Final Fantasy Online against Caves of Narshe's `65,535 HP`. Recorded the published `HP <= 10,000` battle-end script note as a source-reported explanation for the 10,000-HP split while keeping both HP figures `disputed` and unverified in live gameplay.
+
 ## Zemzelett and fixed Shell Dragon RPGClassics bestiary reconciliation (2026-12-04)
 
 - Linked registered [RPGClassics T–Z bestiary](https://shrines.rpgclassics.com/psx/ffix/bestiary5.shtml) item-identity provenance to all five item-bearing `enemy.zemzelett` slots (Ore, Hi-Potion, and Ether steals; Hi-Potion and Eye Drops drops) while keeping GameFAQs as the slot-tier source.

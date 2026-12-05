@@ -1130,6 +1130,25 @@ test("RPGClassics item identities cross-check Zemzelett and fixed Shell Dragon d
     ["uncommon"],
   );
 });
+test("Final Fantasy Wiki cross-checks Ozma's six core stats and Hades's stats/loot while preserving Hades's HP conflict", () => {
+  const ozma = enemyRecords.find((entry) => entry.id === "enemy.ozma");
+  assert.ok(ozma?.sourceIds.includes("ffwiki-ozma"));
+  for (const [field, value] of [["level", 99], ["HP", 55535], ["MP", 9999], ["EXP", 65535], ["AP", 100], ["Gil", 18312]]) {
+    const claim = ozma?.stats.find((entry) => entry.field === field && entry.value === value);
+    assert.equal(claim?.verification, "cross-checked", `Ozma ${field} should be cross-checked`);
+    assert.ok(["gamefaqs-ultimate-monster-71891", "ffwiki-ozma"].every((id) => claim?.sourceIds.includes(id)));
+  }
+  for (const slot of [...(ozma?.steals ?? []), ...(ozma?.drops ?? [])]) {
+    assert.ok(slot.sourceIds.includes("ffwiki-ozma"), `Ozma ${slot.slot} lacks ffwiki-ozma`);
+  }
+  const hades = enemyRecords.find((entry) => entry.id === "enemy.hades");
+  assert.ok(hades?.sourceIds.includes("ffwiki-hades"));
+  assert.ok(hades?.stats.some((entry) => entry.field === "HP" && entry.value === 55535 && entry.verification === "disputed" && entry.sourceIds.includes("ffwiki-hades")));
+  assert.ok(hades?.stats.some((entry) => entry.field === "HP" && entry.value === 65535 && entry.verification === "disputed" && entry.sourceIds.includes("cavesofnarshe-hades")));
+  for (const slot of [...(hades?.steals ?? []), ...(hades?.drops ?? [])]) {
+    assert.ok(slot.sourceIds.includes("ffwiki-hades"), `Hades ${slot.slot} lacks ffwiki-hades`);
+  }
+});
 
 
 

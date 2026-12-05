@@ -2096,6 +2096,14 @@ export const sources = [
     notes: "Optional-boss table reports Hades at Level 92, 55,535 HP, 9,999 MP, 65,535 EXP, 30 AP, and 9,638 Gil. It corroborates GameFAQs' HP value while Caves of Narshe lists 65,535 HP; the remaining listed numeric fields agree. No current-release gameplay check was made.",
   },
   {
+    id: "ffwiki-hades",
+    title: "Hades (Final Fantasy IX)",
+    publisher: "Final Fantasy Wiki",
+    url: "https://finalfantasy.fandom.com/wiki/Hades_(Final_Fantasy_IX)",
+    accessed: "2026-12-04",
+    notes: "Independent enemy page reporting Hades at Level 92, 55,535 HP, 9,999 MP, 65,535 EXP, 30 AP, and 9,638 Gil, corroborating GameFAQs and Final Fantasy Online against Caves of Narshe's 65,535 HP. Its published AI script ends the battle when HP drops to 10,000 or less, which is a source-reported explanation for the 10,000-HP split rather than live gameplay verification. Also lists the ordered steal slots (Reflect Ring 100%, Running Shoes 25%, Battle Boots 6.25%, Robe of Lords 0.39%) and drop slots (Wing Edge 100%, Elixir 37.5%/12.5%/0.39%). Does not verify release-specific differences.",
+  },
+  {
     id: "cavesofnarshe-lindblum-walkthrough",
     title: "Back on the World Map — Lindblum Plateau walkthrough",
     publisher: "Caves of Narshe",
@@ -4774,6 +4782,14 @@ export const sources = [
     url: "https://shrines.rpgclassics.com/psx/ffix/ozma.shtml",
     accessed: "2026-10-26",
     notes: "Independent PSX walkthrough that suggests party levels around 80–90 or higher, advises avoiding levels divisible by five, and lists equipment and ability preparation. This is a source-specific comfort recommendation, not a verified minimum.",
+  },
+  {
+    id: "ffwiki-ozma",
+    title: "Ozma (Final Fantasy IX)",
+    publisher: "Final Fantasy Wiki",
+    url: "https://finalfantasy.fandom.com/wiki/Ozma_(Final_Fantasy_IX)",
+    accessed: "2026-12-04",
+    notes: "Independent enemy page reporting Ozma at Level 99, 55,535 HP, 9,999 MP, 65,535 EXP, 100 AP, and 18,312 Gil, corroborating GameFAQs across all six core stats. Lists the ordered steal slots (Elixir 100%, Robe of Lords 25%, Dark Matter 6.25%, Pumice Piece 0.39%), drop slots (Pumice 100%, Dark Matter 37.5%/12.5%/0.39%), 12.5% Ozma card drop, Friendly Monsters reach/Shadow-affinity rules, and instant-ATB behavior. Does not verify release-specific differences or live gameplay.",
   },
   {
     id: "elitegrindlab-memoria",

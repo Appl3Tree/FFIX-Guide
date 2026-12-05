@@ -134,6 +134,7 @@ const ozmaEncounterPathSources = [
   "gamefaqs-boss-guide-31490",
   "cavesofnarshe-ozma",
   "rpgclassics-ozma",
+  "ffwiki-ozma",
 ];
 const finalBattleKujaStealPathSources = [
   "gamefaqs-the-final-battle-71891",
@@ -208,6 +209,7 @@ const hadesEncounterPathSources = [
   "gamefaqs-final-preparations-71891",
   "gamefaqs-items-71891",
   "cavesofnarshe-hades",
+  "ffwiki-hades",
 ];
 const hadesStealPathSources = [...hadesEncounterPathSources, "opatil-steal-list"];
 

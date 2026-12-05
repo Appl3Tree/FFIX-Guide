@@ -13098,6 +13098,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-final-preparations-71891",
       "cavesofnarshe-hades",
       "ffonline-hades-optional-boss",
+      "ffwiki-hades",
       "opatil-steal-list"
     ],
     "encounterIds": [
@@ -13110,6 +13111,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "sourceIds": [
           "gamefaqs-master-synthesist-71891",
           "cavesofnarshe-hades",
+          "ffwiki-hades",
           "opatil-steal-list"
         ]
       },
@@ -13119,6 +13121,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "sourceIds": [
           "gamefaqs-master-synthesist-71891",
           "cavesofnarshe-hades",
+          "ffwiki-hades",
           "opatil-steal-list"
         ]
       },
@@ -13128,6 +13131,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "sourceIds": [
           "gamefaqs-master-synthesist-71891",
           "cavesofnarshe-hades",
+          "ffwiki-hades",
           "opatil-steal-list"
         ]
       },
@@ -13137,6 +13141,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "sourceIds": [
           "gamefaqs-master-synthesist-71891",
           "cavesofnarshe-hades",
+          "ffwiki-hades",
           "opatil-steal-list"
         ]
       }
@@ -13147,7 +13152,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.wing-edge",
         "sourceIds": [
           "gamefaqs-master-synthesist-71891",
-          "cavesofnarshe-hades"
+          "cavesofnarshe-hades",
+          "ffwiki-hades"
         ]
       },
       {
@@ -13155,7 +13161,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.elixir",
         "sourceIds": [
           "gamefaqs-master-synthesist-71891",
-          "cavesofnarshe-hades"
+          "cavesofnarshe-hades",
+          "ffwiki-hades"
         ]
       },
       {
@@ -13163,7 +13170,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.elixir",
         "sourceIds": [
           "gamefaqs-master-synthesist-71891",
-          "cavesofnarshe-hades"
+          "cavesofnarshe-hades",
+          "ffwiki-hades"
         ]
       },
       {
@@ -13171,7 +13179,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.elixir",
         "sourceIds": [
           "gamefaqs-master-synthesist-71891",
-          "cavesofnarshe-hades"
+          "cavesofnarshe-hades",
+          "ffwiki-hades"
         ]
       }
     ]
@@ -13902,7 +13911,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-final-preparations-71891",
       "gamefaqs-boss-guide-31490",
       "cavesofnarshe-ozma",
-      "rpgclassics-ozma"
+      "rpgclassics-ozma",
+      "ffwiki-ozma"
     ],
     "encounterIds": [
       "encounter.final-preparations.ozma"
@@ -13913,7 +13923,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.elixir",
         "sourceIds": [
           "gamefaqs-ultimate-monster-71891",
-          "gamefaqs-items-71891"
+          "gamefaqs-items-71891",
+          "ffwiki-ozma"
         ]
       },
       {
@@ -13921,7 +13932,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.robe-of-lords",
         "sourceIds": [
           "gamefaqs-ultimate-monster-71891",
-          "gamefaqs-items-71891"
+          "gamefaqs-items-71891",
+          "ffwiki-ozma"
         ]
       },
       {
@@ -13929,7 +13941,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.dark-matter",
         "sourceIds": [
           "gamefaqs-ultimate-monster-71891",
-          "gamefaqs-items-71891"
+          "gamefaqs-items-71891",
+          "ffwiki-ozma"
         ]
       },
       {
@@ -13937,7 +13950,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.pumice-piece",
         "sourceIds": [
           "gamefaqs-ultimate-monster-71891",
-          "gamefaqs-items-71891"
+          "gamefaqs-items-71891",
+          "ffwiki-ozma"
         ]
       }
     ],
@@ -13947,7 +13961,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.pumice",
         "sourceIds": [
           "gamefaqs-ultimate-monster-71891",
-          "gamefaqs-items-71891"
+          "gamefaqs-items-71891",
+          "ffwiki-ozma"
         ]
       },
       {
@@ -13955,7 +13970,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.dark-matter",
         "sourceIds": [
           "gamefaqs-ultimate-monster-71891",
-          "gamefaqs-items-71891"
+          "gamefaqs-items-71891",
+          "ffwiki-ozma"
         ]
       },
       {
@@ -13963,7 +13979,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.dark-matter",
         "sourceIds": [
           "gamefaqs-ultimate-monster-71891",
-          "gamefaqs-items-71891"
+          "gamefaqs-items-71891",
+          "ffwiki-ozma"
         ]
       },
       {
@@ -13971,7 +13988,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.dark-matter",
         "sourceIds": [
           "gamefaqs-ultimate-monster-71891",
-          "gamefaqs-items-71891"
+          "gamefaqs-items-71891",
+          "ffwiki-ozma"
         ]
       }
     ]
@@ -19787,7 +19805,8 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
       "gamefaqs-final-preparations-71891",
       "gamefaqs-boss-guide-31490",
       "cavesofnarshe-ozma",
-      "rpgclassics-ozma"
+      "rpgclassics-ozma",
+      "ffwiki-ozma"
     ],
     "formation": [
       {

@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-04
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** B01/B06 objective source-array ownership guard (1,038/1,038 independent lists; 298/298 tests)
+- **Latest content/QA milestone:** B04/B05 Ozma & Hades Final Fantasy Wiki stat/loot cross-check (649 sources; 299/299 tests)
 
 ## Goal and constraints
 
@@ -14,13 +14,13 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 ## Remote and local state
 
-The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `ce53156` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `1bd7e95` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
 ## Latest completed content and verification work
 
-1. **Objective source ownership:** Final objective generation now copies/deduplicates every source list after achievement chapter derivation and ATE category augmentation. All 1,038 objective records own independent arrays, removing the shared frog-reward list across five objectives.
-2. **Permanent guards:** `scripts/audit-data.ts` and `test/progress.test.mjs` reject shared mutable objective source arrays and duplicate source IDs.
-3. **Verification:** Direct runtime check reports 1,038 objectives / 1,038 identities / 0 duplicate IDs. Full tests pass 298/298; lint, typecheck, 0-error audit (191 warnings), build, and diff check pass. Objective criteria, categories, and route pointers are unchanged.
+1. **Ozma cross-check (`ffwiki-ozma`):** Registered Final Fantasy Wiki's Ozma page and upgraded all six core Ozma stats (`Level 99`, `HP 55,535`, `MP 9,999`, `EXP 65,535`, `AP 100`, `Gil 18,312`) from `single-source` to `cross-checked`, linking `ffwiki-ozma` to all four steal slots, all four drop slots, and all eight Ozma item acquisition paths while keeping GameFAQs as the named rarity-label source.
+2. **Hades cross-check (`ffwiki-hades`):** Registered Final Fantasy Wiki's Hades page, corroborating `55,535 HP` alongside GameFAQs and Final Fantasy Online against Caves of Narshe's `65,535 HP` (both claims stay `disputed`), noting the published `HP <= 10,000` battle-end script explanation without claiming live gameplay verification, and linking `ffwiki-hades` across Hades's five agreed core stats, four steal slots, four drop slots, and eight loot paths.
+3. **Verification:** Regenerated reference data (`enemyIndex.ts`, `blueMagicTeacherIndex.ts`), added regression test and updated audit checks. Full verification passes: 299/299 tests, lint, typecheck, 0-error audit (191 warnings; 649 sources; 802/802 loot slots), build, and diff check.
 
 ## Checks already run
 
@@ -28,8 +28,8 @@ The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.gi
 - `npm run audit:data` — passed (0 errors, 191 coverage warnings; 802/802 enemy item slots linked).
 - `npm run typecheck` — passed.
 - `npm run lint` — passed.
-- `npm test` — passed (298/298 tests, 0 failures).
-- `npm run build` — passed (main 1,043.87 kB / 255.15 kB gzip; existing large-chunk advisory remains).
+- `npm test` — passed (299/299 tests, 0 failures).
+- `npm run build` — passed (main 1,043.87 kB / 255.16 kB gzip; existing large-chunk advisory remains).
 - `git diff --check` — passed.
 - Live Chromium background-inertness proof — passed at 320 px: main column inert while drawer open; inert removed and opener focus restored after Escape and scrim close; zero axe violations/overflow.
 - B10 cloud schema/reconciliation tests — passed (14/14). `npm run test:rules` did not start because Java is unavailable; prior 5/5 Firestore emulator evidence is historical and production Rules remain unverified.

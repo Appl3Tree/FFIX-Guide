@@ -395,10 +395,10 @@ const memoriaGuardianReanimationPoolId = "encounter.memoria.guardian-reanimation
 const memoriaQuinaBlueMagicObjectiveId = "disc-4.memoria.quina-blue-magic";
 const memoriaMalirisSources = [...memoriaEnemySources, "rpgclassics-bestiary-t-z"];
 const hadesEncounterSources = ["gamefaqs-master-synthesist-71891", "rpgclassics-memoria", "gamefaqs-final-preparations-71891"];
-const hadesEnemySources = [...hadesEncounterSources, "cavesofnarshe-hades", "ffonline-hades-optional-boss", "opatil-steal-list"];
+const hadesEnemySources = [...hadesEncounterSources, "cavesofnarshe-hades", "ffonline-hades-optional-boss", "ffwiki-hades", "opatil-steal-list"];
 const finalBattleEnemySources = ["gamefaqs-the-final-battle-71891", "jegged-kuja-necron-final-showdown", "rpgclassics-memoria"];
 const finalBattleStatsSources = ["gamefaqs-the-final-battle-71891", "jegged-kuja-necron-final-showdown"];
-const ozmaEnemySources = ["gamefaqs-ultimate-monster-71891", "gamefaqs-items-71891", "gamefaqs-final-preparations-71891", "gamefaqs-boss-guide-31490", "cavesofnarshe-ozma", "rpgclassics-ozma"];
+const ozmaEnemySources = ["gamefaqs-ultimate-monster-71891", "gamefaqs-items-71891", "gamefaqs-final-preparations-71891", "gamefaqs-boss-guide-31490", "cavesofnarshe-ozma", "rpgclassics-ozma", "ffwiki-ozma"];
 type LocalEnemyInput = Pick<EnemyRecord, "id" | "name" | "encounterIds" | "stats" | "steals" | "drops" | "facts" | "blueMagic" | "strategies" | "preparationGuidance" | "routeObjectiveIds" | "notes">;
 
 function chapterEnemy(record: LocalEnemyInput, chapterId: string, sourceIds: string[]): EnemyRecord {
@@ -5213,21 +5213,21 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     name: "Hades",
     encounterIds: ["encounter.memoria.hades"],
     stats: [
-      ...crossCheckedStats([["level", 92], ["MP", 9999], ["EXP", 65535], ["AP", 30], ["Gil", 9638]], ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades", "ffonline-hades-optional-boss"]),
-      { field: "HP", value: 55535, sourceIds: ["gamefaqs-master-synthesist-71891", "ffonline-hades-optional-boss"], verification: "disputed" },
+      ...crossCheckedStats([["level", 92], ["MP", 9999], ["EXP", 65535], ["AP", 30], ["Gil", 9638]], ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades", "ffonline-hades-optional-boss", "ffwiki-hades"]),
+      { field: "HP", value: 55535, sourceIds: ["gamefaqs-master-synthesist-71891", "ffonline-hades-optional-boss", "ffwiki-hades"], verification: "disputed" },
       { field: "HP", value: 65535, sourceIds: ["cavesofnarshe-hades"], verification: "disputed" },
     ],
     steals: [
-      sourcedLoot("common", "game-item.reflect-ring", ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades", "opatil-steal-list"]),
-      sourcedLoot("uncommon", "game-item.running-shoes", ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades", "opatil-steal-list"]),
-      sourcedLoot("semi-rare", "game-item.battle-boots", ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades", "opatil-steal-list"]),
-      sourcedLoot("rare", "game-item.robe-of-lords", ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades", "opatil-steal-list"]),
+      sourcedLoot("common", "game-item.reflect-ring", ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades", "ffwiki-hades", "opatil-steal-list"]),
+      sourcedLoot("uncommon", "game-item.running-shoes", ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades", "ffwiki-hades", "opatil-steal-list"]),
+      sourcedLoot("semi-rare", "game-item.battle-boots", ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades", "ffwiki-hades", "opatil-steal-list"]),
+      sourcedLoot("rare", "game-item.robe-of-lords", ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades", "ffwiki-hades", "opatil-steal-list"]),
     ],
     drops: [
-      sourcedLoot("always", "game-item.wing-edge", ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades"]),
-      sourcedLoot("common", "game-item.elixir", ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades"]),
-      sourcedLoot("uncommon", "game-item.elixir", ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades"]),
-      sourcedLoot("rare", "game-item.elixir", ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades"]),
+      sourcedLoot("always", "game-item.wing-edge", ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades", "ffwiki-hades"]),
+      sourcedLoot("common", "game-item.elixir", ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades", "ffwiki-hades"]),
+      sourcedLoot("uncommon", "game-item.elixir", ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades", "ffwiki-hades"]),
+      sourcedLoot("rare", "game-item.elixir", ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades", "ffwiki-hades"]),
     ],
     facts: [
       sourcedFact("type", "Demon", ["gamefaqs-master-synthesist-71891"]),
@@ -5254,7 +5254,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     notes: [
       "GameFAQs lists Elixir in the Common, Uncommon, and Rare drop slots as well as an Always Wing Edge drop. The item-path record captures the Elixir source without assuming a drop probability or total quantity.",
       "Caves of Narshe independently lists the same steal/drop item identities in numbered slot order; the named Common, Uncommon, Semi-Rare, and Rare labels follow GameFAQs, and Opa-Til supplies the source-reported rates.",
-      "GameFAQs and Final Fantasy Online list Hades at 55,535 HP; Caves of Narshe lists 65,535 HP. Level 92, MP 9,999, EXP 65,535, AP 30, and Gil 9,638 match across the three tables. Preserve both HP claims; no direct game or release-specific verification was made.",
+      "GameFAQs, Final Fantasy Online, and Final Fantasy Wiki list Hades at 55,535 HP (with Final Fantasy Wiki's published AI script ending the fight at HP <= 10,000); Caves of Narshe lists 65,535 HP. Level 92, MP 9,999, EXP 65,535, AP 30, and Gil 9,638 match across all four tables. Preserve both HP claims; no direct game or release-specific verification was made.",
       "RPGClassics confirms Hades's location and four steals but describes a two-Pumice-Piece handoff before shop access; GameFAQs says the shop opens after victory. The source register preserves this trigger difference pending direct game verification.",
     ],
   }, memoriaChapterId, hadesEnemySources, ["missable.disc-4.memoria.hades-shop", "missable.disc-4.memoria.hades-running-shoes"], ["cutoff.final-preparations.final-battle"]),
@@ -5650,18 +5650,18 @@ const ozmaEnemyRecords: EnemyRecord[] = [
     id: "enemy.ozma",
     name: "Ozma",
     encounterIds: ["encounter.final-preparations.ozma"],
-    stats: sourcedStats([["level", 99], ["HP", 55535], ["MP", 9999], ["EXP", 65535], ["AP", 100], ["Gil", 18312]], ["gamefaqs-ultimate-monster-71891"]),
+    stats: crossCheckedStats([["level", 99], ["HP", 55535], ["MP", 9999], ["EXP", 65535], ["AP", 100], ["Gil", 18312]], ["gamefaqs-ultimate-monster-71891", "ffwiki-ozma"]),
     steals: [
-      sourcedLoot("common", "game-item.elixir", ["gamefaqs-ultimate-monster-71891", "gamefaqs-items-71891"]),
-      sourcedLoot("uncommon", "game-item.robe-of-lords", ["gamefaqs-ultimate-monster-71891", "gamefaqs-items-71891"]),
-      sourcedLoot("semi-rare", "game-item.dark-matter", ["gamefaqs-ultimate-monster-71891", "gamefaqs-items-71891"]),
-      sourcedLoot("rare", "game-item.pumice-piece", ["gamefaqs-ultimate-monster-71891", "gamefaqs-items-71891"]),
+      sourcedLoot("common", "game-item.elixir", ["gamefaqs-ultimate-monster-71891", "gamefaqs-items-71891", "ffwiki-ozma"]),
+      sourcedLoot("uncommon", "game-item.robe-of-lords", ["gamefaqs-ultimate-monster-71891", "gamefaqs-items-71891", "ffwiki-ozma"]),
+      sourcedLoot("semi-rare", "game-item.dark-matter", ["gamefaqs-ultimate-monster-71891", "gamefaqs-items-71891", "ffwiki-ozma"]),
+      sourcedLoot("rare", "game-item.pumice-piece", ["gamefaqs-ultimate-monster-71891", "gamefaqs-items-71891", "ffwiki-ozma"]),
     ],
     drops: [
-      sourcedLoot("always", "game-item.pumice", ["gamefaqs-ultimate-monster-71891", "gamefaqs-items-71891"]),
-      sourcedLoot("common", "game-item.dark-matter", ["gamefaqs-ultimate-monster-71891", "gamefaqs-items-71891"]),
-      sourcedLoot("uncommon", "game-item.dark-matter", ["gamefaqs-ultimate-monster-71891", "gamefaqs-items-71891"]),
-      sourcedLoot("rare", "game-item.dark-matter", ["gamefaqs-ultimate-monster-71891", "gamefaqs-items-71891"]),
+      sourcedLoot("always", "game-item.pumice", ["gamefaqs-ultimate-monster-71891", "gamefaqs-items-71891", "ffwiki-ozma"]),
+      sourcedLoot("common", "game-item.dark-matter", ["gamefaqs-ultimate-monster-71891", "gamefaqs-items-71891", "ffwiki-ozma"]),
+      sourcedLoot("uncommon", "game-item.dark-matter", ["gamefaqs-ultimate-monster-71891", "gamefaqs-items-71891", "ffwiki-ozma"]),
+      sourcedLoot("rare", "game-item.dark-matter", ["gamefaqs-ultimate-monster-71891", "gamefaqs-items-71891", "ffwiki-ozma"]),
     ],
     facts: [
       sourcedFact("type", "Aerial", ["gamefaqs-ultimate-monster-71891"]),
@@ -5690,6 +5690,7 @@ const ozmaEnemyRecords: EnemyRecord[] = [
     notes: [
       "The GameFAQs table lists Dark Matter in all three conditional drop slots in addition to a Semi-Rare steal and the one-time Treno auction. The separate drop paths preserve the slots without treating any conditional drop as guaranteed.",
       "Friendly Creatures changes physical reach and Shadow affinity. Exact character level is not required by the route; level-multiple warnings describe Ozma's LV4 Holy and LV5 Death targeting rules.",
+      "Final Fantasy Wiki independently corroborates Ozma's six core stats (Level 99, 55,535 HP, 9,999 MP, 65,535 EXP, 100 AP, 18,312 Gil) and ordered steal/drop identities; GameFAQs supplies the named rarity labels, and no direct game or release-specific verification was made.",
     ],
   }, finalPreparationsChapterId, ozmaEnemySources, ["missable.disc-4.final-preparations.ozma-steals"], ["cutoff.final-preparations.final-battle"]),
 ];
