@@ -605,7 +605,7 @@ test("Game8's Treno chapter cross-checks later stock while Glass Armlet stays un
   const source = sources.find((entry) => entry.id === "game8-treno-card-tournament");
   const itemById = new Map(gameItems.map((item) => [item.id, item]));
   const glassDisc2 = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.treno.glass-armlet-shop");
-  const glassDisc3 = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.card-tournament.glass-armlet-treno-candidate");
+  const glassDisc3 = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.card-tournament.glass-armlet-treno-shop");
   const linenCuirass = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.treno.linen-cuirass-shop");
   const goldChoker = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.card-tournament.gold-choker-synthesis");
   const goldChokerRecipe = synthesisRecipes.find((recipe) => recipe.id === "synthesis-recipe.gold-choker");
@@ -622,7 +622,7 @@ test("Game8's Treno chapter cross-checks later stock while Glass Armlet stays un
   assert.match(source?.notes ?? "", /Linen Cuirass for 800 Gil/);
   assert.match(source?.notes ?? "", /Gold Choker at 1,300 Gil/);
   assert.ok(glassDisc2?.sourceIds.includes("game8-treno-card-tournament"));
-  assert.equal(glassDisc3?.availability, "window-unverified");
+  assert.equal(glassDisc3?.availability, "limited-window");
   assert.ok(glassDisc3?.sourceIds.includes("game8-treno-card-tournament"));
   assert.match(glassDisc3?.notes ?? "", /table-only counterevidence/);
   assert.ok(itemById.get("game-item.glass-armlet")?.sourceIds.includes("game8-treno-card-tournament"));
@@ -646,7 +646,7 @@ test("Game8's Treno chapter cross-checks later stock while Glass Armlet stays un
 test("Game8's restored-Lindblum table adds counterevidence without resolving Glass Armlet stock", () => {
   const source = sources.find((entry) => entry.id === "game8-lindblum-rebuilt");
   const item = gameItems.find((entry) => entry.id === "game-item.glass-armlet");
-  const path = itemAcquisitionPaths.find((entry) => entry.id === "item-path.disc-3.aerial-exploration.glass-armlet-lindblum-candidate");
+  const path = itemAcquisitionPaths.find((entry) => entry.id === "item-path.disc-3.aerial-exploration.glass-armlet-lindblum-shop");
   const objective = objectives.find((entry) => entry.id === "disc-3.aerial-exploration.glass-armlet-lindblum-stock-check");
   const section = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.aerial-exploration")
     ?.sections.find((entry) => entry.id === "aerial-lindblum-and-airship");
@@ -656,7 +656,7 @@ test("Game8's restored-Lindblum table adds counterevidence without resolving Gla
   assert.match(source?.notes ?? "", /indexed under its Disc III route/);
   assert.match(source?.notes ?? "", /Glass Buckle synthesis recipe/);
   assert.match(source?.notes ?? "", /does not identify which release\/build/);
-  assert.equal(path?.availability, "window-unverified");
+  assert.equal(path?.availability, "limited-window");
   assert.ok(path?.sourceIds.includes("game8-lindblum-rebuilt"));
   assert.match(path?.notes ?? "", /table-only counterevidence/);
   assert.ok(item?.sourceIds.includes("game8-lindblum-rebuilt"));
@@ -3789,8 +3789,8 @@ test("Atla, Treno, Lindblum, Black Mage Village, and Esto Gaza shop paths link t
     assert.match(`${step?.text ?? ""} ${step?.detail ?? ""}`, phrase);
   }
   const trenoGlassArmletPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.treno.glass-armlet-shop");
-  const trenoGlassArmletCandidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.card-tournament.glass-armlet-treno-candidate");
-  const lindblumGlassArmletCandidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.aerial-exploration.glass-armlet-lindblum-candidate");
+  const trenoGlassArmletCandidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.card-tournament.glass-armlet-treno-shop");
+  const lindblumGlassArmletCandidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.aerial-exploration.glass-armlet-lindblum-shop");
   const lindblumGlassArmletObjective = objectives.find((objective) => objective.id === "disc-3.aerial-exploration.glass-armlet-lindblum-stock-check");
   const lindblumGlassArmletSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.aerial-exploration")
     ?.sections.find((section) => section.id === "aerial-lindblum-and-airship");
@@ -3812,7 +3812,7 @@ test("Atla, Treno, Lindblum, Black Mage Village, and Esto Gaza shop paths link t
   assert.ok(trenoGlassArmletCandidate?.sourceIds.includes("neoseeker-treno-shops"));
   assert.ok(trenoGlassArmletPath?.sourceIds.includes("cour89-treno-shops"));
   assert.ok(trenoGlassArmletCandidate?.sourceIds.includes("cour89-treno-shops"));
-  assert.equal(trenoGlassArmletCandidate?.availability, "window-unverified");
+  assert.equal(trenoGlassArmletCandidate?.availability, "limited-window");
   assert.ok(trenoGlassArmletCandidate?.walkthroughObjectiveIds?.includes("disc-3.card-tournament.glass-armlet-treno-stock-check"));
   assert.match(trenoGlassArmletPath?.conditions ?? "", /DrSlice independently lists it for 250 Gil under Treno \(Disk 2\)/);
   assert.match(trenoGlassArmletPath?.conditions ?? "", /Cour89 and Opa-Til's directly readable Japanese Treno map also list the 250-Gil Disc II purchase/);
@@ -3832,7 +3832,7 @@ test("Atla, Treno, Lindblum, Black Mage Village, and Esto Gaza shop paths link t
   assert.match(alexandriaGlassArmletPath?.conditions ?? "", /NYUSUKE's Japanese arm-gear list also says the item can be bought in Alexandria for 250 Gil but gives no disc/);
   assert.match(nyusukeArmGear?.url ?? "", /nyusuke\.com\/game\/ff9\/ff9itemArm\.html/);
   assert.match(nyusukeArmGear?.notes ?? "", /Glass Armlet.*Alexandria for 250 Gil.*does not date the Alexandria purchase/);
-  assert.equal(lindblumGlassArmletCandidate?.availability, "window-unverified");
+  assert.equal(lindblumGlassArmletCandidate?.availability, "limited-window");
   assert.ok(lindblumGlassArmletCandidate?.sourceIds.includes("drslice-lindblum-disc3-armory"));
   assert.ok(lindblumGlassArmletCandidate?.sourceIds.includes("neoseeker-lindblum-shops"));
   assert.ok(lindblumGlassArmletCandidate?.sourceIds.includes("cour89-lindblum-shops"));

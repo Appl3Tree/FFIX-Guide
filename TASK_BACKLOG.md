@@ -1,3 +1,5 @@
+**Latest B02/B05 Glass Armlet Disc III timing and prose alignment (2026-12-05):** Separated the dated Disc III Treno and Lindblum opportunities from live-menu certainty (`limited-window`), preserving every source comparison and displayed-stock check, and aligned stale walkthrough/synthesis prose for previously resolved `limited-window` routes.
+
 **Latest B02/B05 post-Cleyra Linen Cuirass timing resolution (2026-12-05):** Separated GameFAQs' dated Disc II opportunity from seller certainty. The route is now `limited-window`, with extensive omission counterevidence, later recovery routes, and the displayed-stock check preserved.
 
 **Latest B02/B05 Alexandria Linen Cuirass timing resolution (2026-12-05):** Separated the dated Disc III opportunity from seller certainty. The route is now `limited-window`, with DrSlice positive evidence, Seven Heavens indexed support, extensive omission counterevidence, and the displayed-menu check preserved.

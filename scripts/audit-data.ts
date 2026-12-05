@@ -8470,8 +8470,8 @@ const glassArmletBradyGamesSource = sources.find((source) => source.id === "brad
 const glassArmletTrenoObjective = objectivesById.get("disc-2.treno.shop-stock-window");
 const glassArmletAlexandriaObjective = objectivesById.get("disc-3.the-home-front.alexandria-weapon-shop-stock");
 const glassArmletItem = gameItems.find((item) => item.id === "game-item.glass-armlet");
-const glassArmletDisc3TrenoCandidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.card-tournament.glass-armlet-treno-candidate");
-const glassArmletDisc3LindblumCandidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.aerial-exploration.glass-armlet-lindblum-candidate");
+const glassArmletDisc3TrenoCandidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.card-tournament.glass-armlet-treno-shop");
+const glassArmletDisc3LindblumCandidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.aerial-exploration.glass-armlet-lindblum-shop");
 const glassArmletTrenoSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.treno")?.sections.find((section) => section.id === "treno-city-pickups-and-mognet");
 const glassArmletDisc3TrenoSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.card-tournament")?.sections.find((section) => section.id === "card-tournament-treno-sweep");
 const glassArmletDisc3LindblumSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.aerial-exploration")?.sections.find((section) => section.id === "aerial-lindblum-and-airship");
@@ -8541,8 +8541,8 @@ for (const [path, chapterId, city] of [
     !path ||
     path.itemId !== "game-item.glass-armlet" ||
     path.chapterId !== chapterId ||
-    path.availability !== "window-unverified" ||
-    !path.shopName?.includes("possible Disc III sale") ||
+    path.availability !== "limited-window" ||
+    !path.shopName?.includes("reported Disc III stock") ||
     path.cost?.amount !== 250 ||
     !path.sourceIds.includes("gamefaqs-shops-71891") ||
     !path.sourceIds.includes("gamefaqs-items-71891") ||
@@ -8572,7 +8572,7 @@ for (const [path, chapterId, city] of [
       !path.sourceIds.includes("drslice-treno-armory") ||
       !/DrSlice independently labels its Treno Armory listing as Disk 2/i.test(path.conditions ?? "")
     )) ||
-    !/unverified candidate route/i.test(path.conditions ?? "") ||
+    !/source-reported Disc III limited window/i.test(path.conditions ?? "") ||
     !/(?:does not prove|do not (?:prove|establish))/i.test(path.conditions ?? "") ||
     !/GameClue's iPhone\/Android\/PS1 armlet list/i.test(path.conditions ?? "") ||
     !path.conditions.includes("FFDQ.com's disc-indexed table") ||
@@ -8590,7 +8590,7 @@ for (const [path, chapterId, city] of [
       !path.conditions.includes("Neoseeker's search-indexed Lindblum page")
     ))
   ) {
-    errors.push(`Glass Armlet's ${city} Disc III sale must remain a source-scoped, unverified candidate separate from Alexandria recovery.`);
+    errors.push(`Glass Armlet's ${city} Disc III sale must retain its source-reported limited window, seller conflict, and separation from Alexandria recovery.`);
   }
 }
 for (const pathId of [
@@ -8910,7 +8910,7 @@ if (
   !glassArmletTrenoSection?.steps.find((step) => step.id === "treno-mogrich-letter")?.detail?.includes("Cour89's Japanese table likewise lists the 250-Gil Disc II purchase") ||
   !glassArmletDisc3TrenoCandidate?.sourceIds.includes("cour89-treno-shops") ||
   !glassArmletDisc3TrenoCandidate?.sourceIds.includes("bradygames-ffix-official-guide") ||
-  glassArmletDisc3TrenoCandidate?.availability !== "window-unverified" ||
+  glassArmletDisc3TrenoCandidate?.availability !== "limited-window" ||
   !glassArmletDisc3TrenoCandidate?.walkthroughObjectiveIds?.includes("disc-3.card-tournament.glass-armlet-treno-stock-check") ||
   !glassArmletDisc3TrenoStockObjective?.sourceIds.includes("papastew-ff9-armor") ||
   !glassArmletDisc3TrenoStockObjective?.sourceIds.includes("bradygames-ffix-official-guide") ||
@@ -8920,7 +8920,7 @@ if (
   !glassArmletDisc3TrenoStockStep?.objectiveIds.includes("disc-3.card-tournament.glass-armlet-treno-stock-check") ||
   !glassArmletDisc3TrenoStockStep?.detail?.includes("BradyGames' page 141 Knight's Residence Armory Shop table in the Disc Three Treno section also omits Glass Armlet") ||
   !glassArmletDisc3TrenoStockStep?.detail?.includes("Cour89's Japanese shop table also lists the 250-Gil Disc II sale") ||
-  !glassArmletDisc3TrenoStockStep?.detail?.includes("table-only counterevidence, so keep the Disc III candidate unverified")
+  !glassArmletDisc3TrenoStockStep?.detail?.includes("table-only counterevidence; treat the published Disc III listing as a source-reported limited window while preserving the seller conflict and inspecting displayed stock")
 ) {
   errors.push("Cour89's Treno stock tables must remain linked to the Disc II purchase and the unverified Disc III menu-check objective.");
 }
@@ -8942,7 +8942,7 @@ if (
   !glassArmletDisc3LindblumCandidate?.sourceIds.includes("bradygames-ffix-official-guide") ||
   !sources.find((source) => source.id === "papastew-ff9-armor")?.notes.includes("Glass Armlet from Treno (Discs II–III), along with Lindblum (undated)") ||
   !sources.find((source) => source.id === "ffwiki-lindblum")?.notes.includes("The same page lists Glass Armlet for 250 Gil in the undated Dragoos' Armory and Disc II weapon-shop tables") ||
-  glassArmletDisc3LindblumCandidate?.availability !== "window-unverified" ||
+  glassArmletDisc3LindblumCandidate?.availability !== "limited-window" ||
   !glassArmletDisc3LindblumCandidate?.walkthroughObjectiveIds?.includes("disc-3.aerial-exploration.glass-armlet-lindblum-stock-check") ||
   !glassArmletDisc3LindblumCandidate?.conditions.includes("Cour89's current Lindblum table lists the 250-Gil armlet in both Disc I and Disc II but omits it from the combined Disc III–IV table") ||
   !glassArmletDisc3LindblumCandidate?.conditions.includes("BradyGames' page 147 Dragoos' Weapon/Medicine Shop table in the early Disc Three Lindblum section also omits Glass Armlet") ||
@@ -8963,7 +8963,7 @@ if (
   !glassArmletDisc3LindblumStockStep?.detail?.includes("Its separate Lindblum page lists Glass Armlet for 250 Gil in the undated Dragoos' Armory and Disc II shop tables") ||
   !glassArmletDisc3LindblumStockStep?.detail?.includes("BradyGames' page 147 Dragoos' Weapon/Medicine Shop table in the early Disc III Lindblum section also omits Glass Armlet") ||
   !glassArmletDisc3LindblumStockStep?.detail?.includes("it does not document whether stock persists into the later free-flight window represented by this route") ||
-  !glassArmletDisc3LindblumStockStep?.detail?.includes("table-only counterevidence, so keep the Disc III candidate unverified") ||
+  !glassArmletDisc3LindblumStockStep?.detail?.includes("table-only counterevidence; treat the published Disc III listing as a source-reported limited window while preserving the seller conflict and inspecting displayed stock") ||
   !sources.find((source) => source.id === "bradygames-ffix-official-guide")?.notes.includes("Page 147's Dragoos' Weapon/Medicine Shop table in the early Disc Three Lindblum section omits Glass Armlet") ||
   !sources.find((source) => source.id === "bradygames-ffix-official-guide")?.notes.includes("it does not document whether stock persists into the later free-flight window represented by the candidate")
 ) {
@@ -8990,8 +8990,8 @@ if (
   !gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("kamigame-glass-armlet") ||
   !glassArmletDisc3TrenoCandidate?.sourceIds.includes("kamigame-glass-armlet") ||
   !glassArmletDisc3LindblumCandidate?.sourceIds.includes("kamigame-glass-armlet") ||
-  glassArmletDisc3TrenoCandidate?.availability !== "window-unverified" ||
-  glassArmletDisc3LindblumCandidate?.availability !== "window-unverified" ||
+  glassArmletDisc3TrenoCandidate?.availability !== "limited-window" ||
+  glassArmletDisc3LindblumCandidate?.availability !== "limited-window" ||
   !glassArmletDisc3TrenoStockObjective?.sourceIds.includes("kamigame-glass-armlet") ||
   !glassArmletDisc3LindblumStockObjective?.sourceIds.includes("kamigame-glass-armlet") ||
   !glassArmletDisc3TrenoSection?.sourceIds.includes("kamigame-glass-armlet") ||
@@ -9027,8 +9027,8 @@ if (
   !ffuniverseGlassArmletSource.notes.includes("its detailed Disc III post-Alexandria Lindblum and card-tournament Treno weapon-shop tables omit it") ||
   !ffuniverseGlassArmletSource.notes.includes("does not say its lists are exhaustive or identify a precise platform/build") ||
   !gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("ffuniverse-ff9-guide") ||
-  glassArmletDisc3TrenoCandidate?.availability !== "window-unverified" ||
-  glassArmletDisc3LindblumCandidate?.availability !== "window-unverified" ||
+  glassArmletDisc3TrenoCandidate?.availability !== "limited-window" ||
+  glassArmletDisc3LindblumCandidate?.availability !== "limited-window" ||
   !glassArmletDisc3TrenoCandidate?.sourceIds.includes("ffuniverse-ff9-guide") ||
   !glassArmletDisc3LindblumCandidate?.sourceIds.includes("ffuniverse-ff9-guide") ||
   !glassArmletDisc3TrenoCandidate?.conditions.includes("FFUniverse’s Swedish guide lists the 250-Gil item in its Disc II Treno table but omits it from the detailed Disc III card-tournament Treno table") ||
@@ -9051,8 +9051,8 @@ if (
   !ffskyGlassArmletSource.notes.includes("includes Alexandria as a Disc III–IV seller") ||
   !ffskyGlassArmletSource.notes.includes("Direct page retrieval returned a cache miss") ||
   !gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("ffsky-armor-shops") ||
-  glassArmletDisc3TrenoCandidate?.availability !== "window-unverified" ||
-  glassArmletDisc3LindblumCandidate?.availability !== "window-unverified" ||
+  glassArmletDisc3TrenoCandidate?.availability !== "limited-window" ||
+  glassArmletDisc3LindblumCandidate?.availability !== "limited-window" ||
   !glassArmletDisc3TrenoCandidate?.sourceIds.includes("ffsky-armor-shops") ||
   !glassArmletDisc3LindblumCandidate?.sourceIds.includes("ffsky-armor-shops") ||
   !glassArmletDisc3TrenoCandidate?.conditions.includes("FFSKY's search-indexed 2004 Japanese armor matrix also lists Glass Armlet in its Disc II Treno column but not the separate Disc III–IV Treno column") ||
@@ -9074,7 +9074,7 @@ if (
   !game8RebuiltLindblumSource.notes.includes("Gold Choker for 1,300 Gil from Linen Cuirass + 金の針 (Soft)") ||
   !game8RebuiltLindblumSource.notes.includes("does not identify which release/build") ||
   !gameItems.find((item) => item.id === "game-item.glass-armlet")?.sourceIds.includes("game8-lindblum-rebuilt") ||
-  glassArmletDisc3LindblumCandidate?.availability !== "window-unverified" ||
+  glassArmletDisc3LindblumCandidate?.availability !== "limited-window" ||
   !glassArmletDisc3LindblumCandidate?.sourceIds.includes("game8-lindblum-rebuilt") ||
   !glassArmletDisc3LindblumCandidate?.notes?.includes("table-only counterevidence") ||
   !glassArmletDisc3LindblumStockObjective?.sourceIds.includes("game8-lindblum-rebuilt") ||
@@ -12201,7 +12201,7 @@ for (const spec of disc4BlackCatRobeSpecs) {
     !recipe.notes.includes(spec.gamersWikiEvidence) ||
     (itemLocationEvidence !== undefined && !recipe.notes.includes(itemLocationEvidence)) ||
     !recipe.notes.includes("Caves of Narshe's Disc IV map lists this robe in Daguerreo's Disc IV synthesis stock at its matching price and omits it from its Black Mage Village synthesis list; this is table comparison, not live-menu verification.") ||
-    !recipe.notes.includes("candidate remains window-unverified") ||
+    !recipe.notes.includes("modeled as a source-reported limited window while preserving the seller conflict and displayed-stock check") ||
     !disc4BlackCatRobeObjective?.sourceIds.includes("icksmehl-shops-disc-4") ||
     !disc4BlackCatRobeObjective.sourceIds.includes("icksmehl-equipment-robes") ||
     !disc4BlackCatRobeObjective.sourceIds.includes("gamefaqs-shops-71891") ||
@@ -20663,7 +20663,7 @@ if (mappedCatalogAchievements < achievementRecordCount) {
 if (guideAreas.some((area) => area.state === "verified")) warnings.push("A chapter is marked verified; ensure it has passed the manual walkthrough audit.");
 
 const game8TrenoSource = sources.find((source) => source.id === "game8-treno-card-tournament");
-const game8TrenoGlassCandidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.card-tournament.glass-armlet-treno-candidate");
+const game8TrenoGlassCandidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.card-tournament.glass-armlet-treno-shop");
 const game8TrenoGlassDisc2Path = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.treno.glass-armlet-shop");
 const game8TrenoLinenPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.treno.linen-cuirass-shop");
 const game8TrenoGoldPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.card-tournament.gold-choker-synthesis");
@@ -20681,7 +20681,7 @@ if (
   !game8TrenoGlassDisc2Path?.sourceIds.includes("game8-treno-card-tournament") ||
   !game8TrenoDisc2Section?.sourceIds.includes("game8-treno-card-tournament") ||
   !objectivesById.get("disc-2.treno.shop-stock-window")?.sourceIds.includes("game8-treno-card-tournament") ||
-  game8TrenoGlassCandidate?.availability !== "window-unverified" ||
+  game8TrenoGlassCandidate?.availability !== "limited-window" ||
   !game8TrenoGlassCandidate?.sourceIds.includes("game8-treno-card-tournament") ||
   !game8TrenoGlassCandidate?.notes?.includes("table-only counterevidence") ||
   !objectivesById.get("disc-3.card-tournament.glass-armlet-treno-stock-check")?.sourceIds.includes("game8-treno-card-tournament") ||

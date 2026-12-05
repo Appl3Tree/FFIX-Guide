@@ -1,3 +1,5 @@
+**Latest B02/B05 Glass Armlet Disc III timing and prose alignment (2026-12-05):** Both 250-Gil Disc III Glass Armlet routes (Treno and Lindblum) now carry source-reported `limited-window` status with seller conflicts and Alexandria recovery preserved, and walkthrough/synthesis prose matches current route classifications.
+
 **Latest B02/B05 post-Cleyra Linen Cuirass timing resolution (2026-12-05):** The disputed 800-Gil Lindblum route now has a published Disc II `limited-window`. Detailed seller conflicts remain visible, and Atla, South Gate, and Treno remain documented item-type recovery.
 
 **Latest B02/B05 Alexandria Linen Cuirass timing resolution (2026-12-05):** The source-conflicted 800-Gil Alexandria route now has a published Disc III `limited-window`. Detailed omission tables remain visible, and Treno remains documented later item-type recovery.

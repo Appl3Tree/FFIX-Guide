@@ -1,3 +1,9 @@
+## Glass Armlet Disc III timing and prose alignment (2026-12-05)
+
+- Jegged and `_ATadeo_` directly list Glass Armlet for 250 Gil in Disc III Treno; Jegged and Xenomic directly list Disc III Lindblum (with Papastew and Mr. Bít Tuốt kept as unknown-lineage/indexed context).
+- Reclassified both published Disc III opportunities as `limited-window` while preserving extensive Disc II-only and later-table omissions across GameFAQs, RPGClassics, Final Fantasy Wiki, DrSlice, BradyGames, Cour89, Neoseeker, GameClue, FFDQ, Rapla, Gorilla Wiki, FFUniverse, FFSKY, Syumimania, TozAnarkand, Game8, and Opa-Til.
+- Aligned stale `window-unverified` walkthrough and synthesis notes for already-resolved routes (Alexandria Linen Cuirass, Daguerreo Gold Choker, Disc IV Zorlin Shape, and five Disc IV Black Cat robes). Active stock and release/build parity remain unverified; no gameplay or CrossOver access occurred.
+
 ## Post-Cleyra Linen Cuirass timing resolution (2026-12-05)
 
 - GameFAQs' directly labeled Disc II Lindblum shop table lists Linen Cuirass for 800 Gil on the post-Cleyra return, supporting a published opportunity before leaving Middle Lindblum.
