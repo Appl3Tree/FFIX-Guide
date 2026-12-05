@@ -1,3 +1,8 @@
+## Grand Dragon loot identity cross-check (2026-12-04)
+
+- [RPGClassics' C–G bestiary](https://shrines.rpgclassics.com/psx/ffix/enemies2.shtml) lists Grand Dragon's Tent, Ether, and Rising Sun steals plus Phoenix Down and Ether drops without slot tiers. Linked that identity evidence to all six item-bearing structured slots, including both GameFAQs Ether drop positions.
+- GameFAQs remains the exact Common/Uncommon/Rare source. Existing paths already preserve Popos Heights and Disc IV encounter scopes plus the no-tier caveat; no availability, formation, rate, or current-release claim changed.
+
 ## Vepal Green loot identity cross-check (2026-12-04)
 
 - [RPGClassics' T–Z bestiary](https://shrines.rpgclassics.com/psx/ffix/enemies5.shtml) lists Vepal [Green]'s Hi-Potion, Phoenix Pinion, and Ether steals plus Hi-Potion and Echo Screen drops without slot tiers. Linked those identities to all five item-bearing structured slots.

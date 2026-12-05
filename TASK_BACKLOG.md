@@ -1,3 +1,5 @@
+**Latest B04/B05 Grand Dragon loot identity reconciliation (2026-12-04):** Added RPGClassics identity provenance to all six item-bearing slots while retaining GameFAQs tiers and existing encounter-scope caveats. Audit/test guards pass with 286/286 tests and 802/802 linked slots.
+
 **Latest B04/B05 Vepal Green loot identity reconciliation (2026-12-04):** Added RPGClassics identity provenance to all five item-bearing slots, retaining GameFAQs tiers and the Green/Red variant boundary. Existing paths already cite RPGClassics. Audit/test guards pass with 285/285 tests and 802/802 linked slots.
 
 **Latest B04/B05 Gigan Octopus loot identity/conflict reconciliation (2026-12-04):** Added RPGClassics identity provenance to three steals and the matching Phoenix Down drop, retaining GameFAQs tiers and keeping the conflicting GameFAQs Hi-Potion slot free of RPGClassics provenance. Audit/test guards pass with 284/284 tests and 802/802 linked slots.
@@ -1282,6 +1284,7 @@ Alexandria North Street count review: added Kyokugen's Japanese town map, which 
 - **Dependencies:** B01 and B06.
 
 ### B04 — Build the enemy, encounter, and boss reference
+- **Latest milestone (2026-12-04):** Linked RPGClassics item identities to all six Grand Dragon loot slots while preserving GameFAQs tier scope and existing encounter caveats; audit/test guards pass with 286/286 tests.
 - **Latest milestone (2026-12-04):** Linked RPGClassics item identities to all five Vepal Green loot slots while preserving GameFAQs tier scope and the separate Red Vepal profile; audit/test guards pass with 285/285 tests.
 - **Latest milestone (2026-12-04):** Linked four matching RPGClassics Gigan Octopus loot identities while preserving its Ether-versus-Hi-Potion drop conflict and GameFAQs tier scope; audit/test guards pass with 284/284 tests.
 - **Latest milestone (2026-12-04):** Linked RPGClassics' unranked Ether evidence to Red Dragon's guaranteed Ether slot while preserving GameFAQs' `Always` placement and fixed Mount Gulug encounter scope; audit/test guards pass with 283/283 tests.

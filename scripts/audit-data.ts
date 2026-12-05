@@ -9986,6 +9986,12 @@ if (grandDragonLootPaths.length !== 6 || grandDragonLootPaths.some((path) =>
   (path.method === "steal" ? !path.conditions?.includes("Before Grand Dragon is defeated") : !path.conditions?.includes("normal KO victory")))) {
   errors.push("Grand Dragon's repeatable loot crosswalk must link all six item-bearing slots to the modeled Popos Heights and Disc IV pools with source caveats and conditional loot instructions.");
 }
+const grandDragonRecord = enemyRecords.find((enemy) => enemy.id === "enemy.grand-dragon");
+if ([...(grandDragonRecord?.steals ?? []), ...(grandDragonRecord?.drops ?? [])]
+  .filter((slot) => slot.itemId)
+  .some((slot) => !slot.sourceIds.includes("rpgclassics-bestiary-c-g") || !slot.sourceIds.includes("gamefaqs-enemy-list-71891"))) {
+  errors.push("Grand Dragon's six item-bearing slots must preserve RPGClassics identity provenance and GameFAQs tier provenance.");
+}
 const dracozombieLootPaths = itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.dracozombie");
 const dracozombieFixedLootPaths = dracozombieLootPaths.filter((path) => path.availability === "one-time-encounter");
 const dracozombieFixedEncounter = enemyEncounters.find((encounter) => encounter.id === "encounter.iifa-tree.fixed-dracozombie");

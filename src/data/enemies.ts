@@ -4146,8 +4146,8 @@ const disc4WorldMapEnemyRecords: EnemyRecord[] = [
     name: "Grand Dragon",
     encounterIds: [],
     stats: disc4WorldMapStats([["level", 60], ["HP", 13206], ["MP", 2550], ["EXP", 35208], ["AP", 3], ["Gil", 2604]], "rpgclassics-bestiary-c-g"),
-    steals: [enemyLoot("common", "game-item.tent"), enemyLoot("uncommon", "game-item.ether"), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", "game-item.rising-sun")],
-    drops: [enemyLoot("always", null, "Nothing"), enemyLoot("common", "game-item.phoenix-down"), enemyLoot("uncommon", "game-item.ether"), enemyLoot("rare", "game-item.ether")],
+    steals: [sourcedLoot("common", "game-item.tent", [enemyListSourceId, "rpgclassics-bestiary-c-g"]), sourcedLoot("uncommon", "game-item.ether", [enemyListSourceId, "rpgclassics-bestiary-c-g"]), enemyLoot("semi-rare", null, "Nothing"), sourcedLoot("rare", "game-item.rising-sun", [enemyListSourceId, "rpgclassics-bestiary-c-g"])],
+    drops: [enemyLoot("always", null, "Nothing"), sourcedLoot("common", "game-item.phoenix-down", [enemyListSourceId, "rpgclassics-bestiary-c-g"]), sourcedLoot("uncommon", "game-item.ether", [enemyListSourceId, "rpgclassics-bestiary-c-g"]), sourcedLoot("rare", "game-item.ether", [enemyListSourceId, "rpgclassics-bestiary-c-g"])],
     facts: [
       enemyFact("type", "Dragon"),
       enemyFact("elemental-weakness", "Ice"),

@@ -988,6 +988,16 @@ test("RPGClassics cross-checks all Vepal Green loot identities without supplying
     assert.ok(slot.sourceIds.includes("gamefaqs-enemy-list-71891"));
   }
 });
+test("RPGClassics cross-checks all Grand Dragon loot identities without supplying tiers", () => {
+  const enemy = enemyRecords.find((entry) => entry.id === "enemy.grand-dragon");
+  const itemSlots = [...(enemy?.steals ?? []), ...(enemy?.drops ?? [])].filter((entry) => entry.itemId);
+  assert.equal(itemSlots.length, 6);
+  for (const slot of itemSlots) {
+    assert.ok(slot.sourceIds.includes("rpgclassics-bestiary-c-g"));
+    assert.ok(slot.sourceIds.includes("gamefaqs-enemy-list-71891"));
+  }
+});
+
 
 
 
