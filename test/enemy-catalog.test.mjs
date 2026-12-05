@@ -1360,6 +1360,9 @@ test("Final Fantasy Wiki cross-checks Nolrich, Dali, and Friendly Mu/Ghost stats
   const friendlyGhostHp = enemyRecords.find((entry) => entry.id === "enemy.friendly-ghost")?.stats.find((entry) => entry.field === "HP" && entry.value === 347);
   assert.equal(friendlyGhostHp?.verification, "single-source");
   assert.ok(friendlyGhostHp?.sourceIds.includes("ffwiki-ghost"));
+  assert.ok(enemyRecords.find((entry) => entry.id === "enemy.friendly-ghost")?.sourceIds.includes("opatil-friendly-ghost"));
+  assert.match(friendlyGhostHp?.sourceIds.join(" ") ?? "", /ffwiki-ghost/);
+  assert.match(enemyRecords.find((entry) => entry.id === "enemy.friendly-ghost")?.notes.join(" ") ?? "", /65,535 HP/);
 });
 test("Final Fantasy Wiki cross-checks Lindblum, Qu's Marsh, and Friendly Ladybird stats while preserving MP/payout conflicts and AP boundaries", () => {
   const checks = [

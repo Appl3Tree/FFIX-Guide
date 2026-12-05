@@ -1832,6 +1832,15 @@ export const sources = [
     notes: "Enemy table and elemental cross-check for the normal (Level 4, 118 HP, 9,999 MP, 48 EXP, 126 Gil; AP omitted) and friendly (Level 8, 347 HP, 293 MP, 0 EXP, 0 Gil; AP omitted in stat box, 10 AP Ore reward noted in prose) Ghost variants. Its Dali location and Undead/Aerial types agree with the route references; it lists Wind and Shadow weakness, while the GameFAQs enemy list only calls out Shadow.",
   },
   {
+    id: "opatil-friendly-ghost",
+    title: "Enemies List 6 — Ghost Friendly",
+    publisher: "OpaTil FF9 Walkthrough and Strategy Guide",
+    url: "http://ff9.opatil.com/eng/data/mons06.html",
+    accessed: "2026-12-05",
+    notes: "Indexed form-specific Friendly Ghost row lists Level 8, 65,535 HP, 293 MP, 10 AP, 0 EXP, and 0 Gil. Its HP conflicts with Final Fantasy Wiki's 347, so it is recorded as source-scoped counterevidence rather than a replacement or cross-check. The matching non-HP values are already corroborated by existing sources.",
+  },
+
+  {
     id: "ffwiki-skeleton",
     title: "Skeleton — Final Fantasy IX",
     publisher: "Final Fantasy Wiki (Fandom)",

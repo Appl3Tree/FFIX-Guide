@@ -1379,6 +1379,12 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://finalfantasy.fandom.com/wiki/Ghost_(Final_Fantasy_IX)"
   },
   {
+    "id": "opatil-friendly-ghost",
+    "title": "Enemies List 6 — Ghost Friendly",
+    "publisher": "OpaTil FF9 Walkthrough and Strategy Guide",
+    "url": "http://ff9.opatil.com/eng/data/mons06.html"
+  },
+  {
     "id": "ffwiki-skeleton",
     "title": "Skeleton — Final Fantasy IX",
     "publisher": "Final Fantasy Wiki (Fandom)",

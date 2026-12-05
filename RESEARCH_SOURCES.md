@@ -1,3 +1,8 @@
+## Friendly Ghost HP source conflict (2026-12-05)
+
+- OpaTil's indexed form-specific Ghost Friendly row lists 65,535 HP, conflicting with Final Fantasy Wiki's 347 HP table value. Registered the source as counterevidence, without choosing or merging claims.
+- Level 8, 293 MP, 0 EXP, 0 Gil, and the 10-AP Ore reward already have separate corroboration. Normal Ghost data remains distinct.
+
 ## Friendly Nymph form-specific stat cross-check (2026-12-05)
 
 - Cour89's direct Friendly Nymph page lists Level 9, blank HP, 344 MP, 0 EXP, 30 AP, and 0 Gil. Promoted Level/MP/EXP/Gil only; it confirms the friendly form without borrowing normal-Nymph data.

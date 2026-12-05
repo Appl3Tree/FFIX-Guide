@@ -1,3 +1,5 @@
+**Latest B04 Friendly Ghost HP conflict (2026-12-05):** No owner setup changed. A 347-versus-65,535 HP source conflict is now explicit; no gameplay occurred.
+
 **Latest B04 Friendly Nymph stat cross-check (2026-12-05):** No owner setup changed. Four friendly-form fields now have two-source support; HP remains explicitly single-source. No gameplay occurred.
 
 **Latest B04 Friendly Yan stat cross-check (2026-12-05):** No owner setup changed. Four form-specific fields now have multi-source support; the HP conflict remains explicit. No gameplay occurred.

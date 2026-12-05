@@ -1,3 +1,5 @@
+**Latest B04 Friendly Ghost HP conflict (2026-12-05):** Friendly Ghost HP is now an explicit source conflict (FFWiki 347; OpaTil 65,535), rather than falsely represented as unchallenged single-source data.
+
 **Latest B04 Friendly Nymph stat cross-check (2026-12-05):** Level/MP/EXP/Gil now have form-specific two-source provenance. HP remains FFWiki-only because Cour89 leaves it blank.
 
 **Latest B04 Friendly Yan stat cross-check (2026-12-05):** Level/MP/EXP/Gil now have form-specific multi-source provenance. HP remains disputed (FFWiki 65,535; Jinsoku 0; Cour89 blank).

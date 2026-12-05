@@ -8933,9 +8933,10 @@ const disc3MistContinentEnemyRecords: EnemyRecord[] = [
       routeObjectiveIds: [friendlyCreatureObjectiveIdsByEnemyId["enemy.friendly-ghost"]],
       notes: [
         "The PAL Monster List gives Level 8, 293 MP, 10 AP, and no HP value. It lists the Friendly Ghost in Bentini Heights; the Disc III map also places it in Bohden Heights.",
-        "Final Fantasy Wiki's Friendly Ghost table corroborates Level, MP, EXP, and Gil and adds a single-source 347 HP figure; its stat box omits AP. The exact 10 AP/Ore reward is cross-checked by the older Monster List and RPGClassics' Friendly Monsters table.",
+        "Final Fantasy Wiki's Friendly Ghost table corroborates Level, MP, EXP, and Gil and adds a single-source 347 HP figure; its stat box omits AP. OpaTil's indexed Friendly Ghost row instead prints 65,535 HP, so the guide preserves 347 as a disputed single-source value rather than merging incompatible figures. The exact 10 AP/Ore reward is cross-checked by the older Monster List and RPGClassics' Friendly Monsters table.",
       ],
-    }, summitStationChapterId, [...friendlyGhostSources, "rpgclassics-friendly-monsters", "ffwiki-ghost"]),
+    }, summitStationChapterId, [...friendlyGhostSources, "rpgclassics-friendly-monsters", "opatil-friendly-ghost", "ffwiki-ghost"]),
+
     kind: "friendly",
     versionScope: "Original PlayStation Friendly Creature route data; release and region parity have not been audited.",
   },
