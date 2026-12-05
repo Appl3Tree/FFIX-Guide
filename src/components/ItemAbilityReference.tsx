@@ -118,7 +118,7 @@ function ItemReferenceEntry({ entry, onOpenChapter }: {
       {entry.abilities.length > 0 && <section className="item-reference-group" aria-label={`${entry.item.name} ability claims`}>
         <h3>Equipment ability claims</h3>
         <ul className="item-reference-target-list">{entry.abilities.map((claim) => <li key={claim.id}>
-          <strong>{claim.abilityName}</strong><p>Coverage: {claim.verification}.</p><div className="item-reference-sources">{sourceLinks(claim.sourceIds)}</div>
+          <strong>{claim.abilityName}</strong><p>Coverage: {claim.verification}.</p>{claim.sourceConflict && <p className="equipment-ability-research-note"><strong>Source conflict.</strong> {claim.sourceConflict}</p>}<div className="item-reference-sources">{sourceLinks(claim.sourceIds)}</div>
         </li>)}</ul>
       </section>}
       {entry.abilityLearningNote && <section className="item-reference-group" aria-label={`${entry.item.name} ability-learning status`}>
@@ -177,7 +177,7 @@ export function ItemAbilityReference({ onOpenChapter }: ItemAbilityReferenceProp
         ]),
         ...targets.flatMap((target) => [target.targetQuantity, inventoryTargetBasisLabels[target.basis], target.interpretation, enemyChapterScope(target.chapterId), ...target.sourceIds.map((sourceId) => sourceById.get(sourceId)?.title ?? sourceId)]),
         ...categoryGuidance.flatMap((guidance) => [guidance.title, guidance.interpretation, ...guidance.sourceIds.map((sourceId) => sourceById.get(sourceId)?.title ?? sourceId)]),
-        ...abilities.flatMap((claim) => [claim.abilityName, ...claim.sourceIds.map((sourceId) => sourceById.get(sourceId)?.title ?? sourceId)]),
+        ...abilities.flatMap((claim) => [claim.abilityName, claim.verification, claim.sourceConflict, ...claim.sourceIds.map((sourceId) => sourceById.get(sourceId)?.title ?? sourceId)]),
       ].filter(Boolean).join(" ").toLowerCase();
       return { item, paths, targets, categoryGuidance, abilities, abilityLearningNote, searchText };
     }).sort((left, right) => left.item.name.localeCompare(right.item.name));

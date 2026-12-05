@@ -1,3 +1,5 @@
+**Latest B06/B09 Trident/Six Dragons conflict UI (2026-12-05):** All 422 equipment-ability claims now expose coverage in the Ability reference; the sole single-source conflict has an explicit visible warning and Heavy Lance route recommendation in both ability and item views. Browser review found no overflow. Total sources: 869; audit: 0 errors, 191 warnings.
+
 **Latest B05 Disc IV Burmecia recovery boundary review (2026-12-05):** Exactly two single-source item paths remain—Disc IV Burmecia bedroom Ether and Uptown Tent—and both now carry explicit exhaustive-review and release-verification caveats. Total sources: 869; audit: 0 errors, 191 warnings.
 
 **Latest B05 Disc IV Burmecia Phoenix Down recovery cross-check (2026-12-05):** The conditional late Phoenix Down recovery now has two independent route sources; Ether and Tent remain the only two single-source item paths. Total sources: 869; audit: 0 errors, 191 warnings.

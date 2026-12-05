@@ -1,7 +1,7 @@
 // Generated from items.ts, abilityMastery.ts, and equipmentAbilityChapters.ts. Run npm run generate:reference-data after changing equipment ability claims, mastery, or item routes.
 import type { EquipmentAbilityClaim, GameItem, ItemAcquisitionPath } from "./items.ts";
 
-export type AbilityEquipmentClaim = Pick<EquipmentAbilityClaim, "itemId" | "abilityName" | "sourceIds">;
+export type AbilityEquipmentClaim = Pick<EquipmentAbilityClaim, "itemId" | "abilityName" | "sourceIds" | "verification" | "sourceConflict">;
 export type AbilityEquipmentItem = Pick<GameItem, "id" | "name">;
 export type ActionAbilityRouteSummary = Pick<ItemAcquisitionPath, "itemId" | "chapterId" | "method" | "availability">;
 
@@ -12,7 +12,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.golems-flute",
@@ -22,7 +23,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-weapons",
       "cavesofnarshe-ff9-flutes"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.golems-flute",
@@ -32,7 +34,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-weapons",
       "cavesofnarshe-ff9-flutes"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.whale-whisker",
@@ -42,7 +45,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-weapons",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.whale-whisker",
@@ -52,7 +56,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-weapons",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.angels-flute",
@@ -62,7 +67,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-weapons",
       "cavesofnarshe-ff9-flutes"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.opal",
@@ -70,7 +76,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.topaz",
@@ -78,7 +85,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.amethyst",
@@ -86,7 +94,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.garnet",
@@ -94,7 +103,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.magic-racket",
@@ -103,7 +113,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.silk-shirt",
@@ -111,7 +122,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.wizard-rod",
@@ -120,7 +132,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.hamelin",
@@ -129,7 +142,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "ffdic-hamelin"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.wizard-rod",
@@ -138,7 +152,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.wizard-rod",
@@ -147,7 +162,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.asuras-rod",
@@ -156,7 +172,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.magic-armlet",
@@ -164,7 +181,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.magic-racket",
@@ -173,7 +191,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.asuras-rod",
@@ -182,7 +201,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.feather-boots",
@@ -190,7 +210,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.asuras-rod",
@@ -199,7 +220,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.magic-racket",
@@ -208,7 +230,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.feather-boots",
@@ -216,7 +239,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.mage-staff",
@@ -225,7 +249,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.broadsword",
@@ -234,7 +259,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.flame-staff",
@@ -244,7 +270,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-equipment-33383",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.flame-staff",
@@ -254,7 +281,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-equipment-33383",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.ice-brand",
@@ -263,7 +291,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.javelin",
@@ -272,7 +301,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.partisan",
@@ -281,7 +311,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.partisan",
@@ -290,7 +321,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.stardust-rod",
@@ -299,7 +331,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.stardust-rod",
@@ -308,7 +341,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.stardust-rod",
@@ -317,7 +351,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.mythril-armor",
@@ -325,7 +360,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.mythril-armor",
@@ -333,7 +369,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.mythril-armlet",
@@ -341,7 +378,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.anklet",
@@ -349,7 +387,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.anklet",
@@ -357,7 +396,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.anklet",
@@ -365,7 +405,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.peridot",
@@ -373,7 +414,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.peridot",
@@ -381,7 +423,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.gold-choker",
@@ -389,7 +432,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.gold-choker",
@@ -397,7 +441,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.gold-choker",
@@ -405,7 +450,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.linen-cuirass",
@@ -413,7 +459,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.rebirth-ring",
@@ -421,7 +468,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.rebirth-ring",
@@ -429,7 +477,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.rebirth-ring",
@@ -437,7 +486,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.chimera-armlet",
@@ -446,7 +496,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "jegged-arm-gear"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.chimera-armlet",
@@ -455,7 +506,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "jegged-arm-gear"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.silk-robe",
@@ -464,7 +516,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-cleyra-71891",
       "gamefaqs-abilities-71891",
       "cavesofnarshe-ff9-robes"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.trident",
@@ -476,7 +529,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "rpgclassics-abilities",
       "piggyback-ffix-sample-pages",
       "ffwiki-trident"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.mythril-spear",
@@ -486,7 +540,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "gamefaqs-item-locations-54996",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.lightning-staff",
@@ -496,7 +551,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "gamefaqs-item-locations-54996",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.lightning-staff",
@@ -506,7 +562,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "gamefaqs-item-locations-54996",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.air-racket",
@@ -518,7 +575,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "neoseeker-item-locations-182566",
       "cour89-air-racket",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.air-racket",
@@ -530,7 +588,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "neoseeker-item-locations-182566",
       "cour89-air-racket",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.silver-gloves",
@@ -539,7 +598,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "neoseeker-item-locations-182566"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.headgear",
@@ -548,7 +608,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-equipment-33383",
       "gamefaqs-abilities-71891",
       "ff9-irodori-items-armor"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.iron-helm",
@@ -557,7 +618,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "neoseeker-item-locations-182566"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.iron-helm",
@@ -566,7 +628,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "neoseeker-item-locations-182566"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.chain-mail",
@@ -576,7 +639,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "neoseeker-item-locations-182566",
       "rpgclassics-armor"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.chain-mail",
@@ -586,7 +650,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "neoseeker-item-locations-182566",
       "rpgclassics-armor"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.battle-boots",
@@ -595,7 +660,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.battle-boots",
@@ -603,7 +669,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.battle-boots",
@@ -611,7 +678,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.grand-armor",
@@ -619,7 +687,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "rpgclassics-armor"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.grand-armor",
@@ -627,7 +696,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "rpgclassics-armor"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.diamond-armor",
@@ -635,7 +705,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "rpgclassics-armor"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.diamond-sword",
@@ -646,7 +717,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.flame-saber",
@@ -658,7 +730,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "rpgclassics-abilities",
       "rpgclassics-weapons",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.heavy-lance",
@@ -671,7 +744,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "rpgclassics-weapons",
       "piggyback-ffix-sample-pages",
       "ffwiki-six-dragons"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.scissor-fangs",
@@ -681,7 +755,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "rpgclassics-weapons"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.scissor-fangs",
@@ -691,7 +766,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "rpgclassics-weapons"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.tiger-fangs",
@@ -705,7 +781,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "neoseeker-item-locations-182566",
       "kamigame-tiger-fangs",
       "jegged-fist-weapons"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.tiger-fangs",
@@ -719,7 +796,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "neoseeker-item-locations-182566",
       "kamigame-tiger-fangs",
       "jegged-fist-weapons"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.black-hood",
@@ -730,7 +808,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-item-ability-10332",
       "rpgclassics-abilities",
       "rpgclassics-armor"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.fairy-earrings",
@@ -738,7 +817,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "rpgclassics-addons"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.fairy-earrings",
@@ -746,7 +826,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "rpgclassics-addons"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.fairy-earrings",
@@ -754,7 +835,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "rpgclassics-addons"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.barette",
@@ -764,7 +846,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "jegged-add-ons",
       "rpgclassics-addons"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.barette",
@@ -774,7 +857,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "jegged-add-ons",
       "rpgclassics-addons"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.barette",
@@ -784,7 +868,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "jegged-add-ons",
       "rpgclassics-addons"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.angel-earrings",
@@ -795,7 +880,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "jegged-add-ons",
       "rpgclassics-addons",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.angel-earrings",
@@ -806,7 +892,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "jegged-add-ons",
       "rpgclassics-addons",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.angel-earrings",
@@ -817,7 +904,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "jegged-add-ons",
       "rpgclassics-addons",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.lamias-tiara",
@@ -825,7 +913,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "rpgclassics-armor"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.lamias-tiara",
@@ -833,7 +922,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "rpgclassics-armor"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.lamias-tiara",
@@ -841,7 +931,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "rpgclassics-armor"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.survival-vest",
@@ -849,7 +940,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "rpgclassics-armor"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.survival-vest",
@@ -857,7 +949,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "rpgclassics-armor"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.survival-vest",
@@ -865,7 +958,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "rpgclassics-armor"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.hamelin",
@@ -875,7 +969,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "ffdic-hamelin"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.octagon-rod",
@@ -885,7 +980,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.octagon-rod",
@@ -895,7 +991,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.octagon-rod",
@@ -905,7 +1002,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.rune-blade",
@@ -916,7 +1014,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "jegged-daguerreo",
       "rpgclassics-abilities",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.obelisk",
@@ -927,7 +1026,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "jegged-daguerreo",
       "rpgclassics-abilities",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.obelisk",
@@ -938,7 +1038,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "jegged-daguerreo",
       "rpgclassics-abilities",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.kains-lance",
@@ -948,7 +1049,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.kains-lance",
@@ -958,7 +1060,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.kains-lance",
@@ -968,7 +1071,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.bone-wrist",
@@ -977,7 +1081,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "jegged-arm-gear"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.magician-shoes",
@@ -985,7 +1090,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.magician-shoes",
@@ -993,7 +1099,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.magician-shoes",
@@ -1001,7 +1108,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.desert-boots",
@@ -1009,7 +1117,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.desert-boots",
@@ -1017,7 +1126,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.desert-boots",
@@ -1025,7 +1135,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.germinas-boots",
@@ -1033,7 +1144,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.germinas-boots",
@@ -1041,7 +1153,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.thief-hat",
@@ -1050,7 +1163,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.germinas-boots",
@@ -1058,7 +1172,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.phoenix-pinion",
@@ -1067,7 +1182,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "cavesofnarshe-ff9-items"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.steepled-hat",
@@ -1075,7 +1191,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.power-belt",
@@ -1083,7 +1200,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.power-belt",
@@ -1091,7 +1209,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.power-belt",
@@ -1099,7 +1218,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.glass-buckle",
@@ -1107,7 +1227,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.glass-buckle",
@@ -1115,7 +1236,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.glass-buckle",
@@ -1123,7 +1245,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.glass-armlet",
@@ -1131,7 +1254,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.glass-armlet",
@@ -1139,7 +1263,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.leather-wrist",
@@ -1147,7 +1272,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.leather-wrist",
@@ -1155,7 +1281,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.wrist",
@@ -1163,7 +1290,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.mythril-fork",
@@ -1173,7 +1301,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "jegged-forks",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.cotton-robe",
@@ -1181,7 +1310,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.cotton-robe",
@@ -1189,7 +1319,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.gluttons-robe",
@@ -1197,7 +1328,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.gluttons-robe",
@@ -1205,7 +1337,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.gluttons-robe",
@@ -1213,7 +1346,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.feather-hat",
@@ -1221,7 +1355,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.feather-hat",
@@ -1229,7 +1364,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.yellow-scarf",
@@ -1237,7 +1373,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.yellow-scarf",
@@ -1245,7 +1382,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.yellow-scarf",
@@ -1253,7 +1391,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.magus-hat",
@@ -1261,7 +1400,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.rubber-helm",
@@ -1269,7 +1409,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.bronze-gloves",
@@ -1277,7 +1418,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.bronze-helm",
@@ -1285,7 +1427,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.bronze-armor",
@@ -1293,7 +1436,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.cachusha",
@@ -1301,7 +1445,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.cachusha",
@@ -1309,7 +1454,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.cachusha",
@@ -1317,7 +1463,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.priests-racket",
@@ -1326,7 +1473,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.priests-racket",
@@ -1335,7 +1483,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.butterfly-sword",
@@ -1344,7 +1493,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.butterfly-sword",
@@ -1353,7 +1503,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.the-ogre",
@@ -1362,7 +1513,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.exploda",
@@ -1371,7 +1523,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.exploda",
@@ -1380,7 +1533,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.angel-bless",
@@ -1389,7 +1543,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.sargatanas",
@@ -1398,7 +1553,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.masamune",
@@ -1407,7 +1563,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.duel-claws",
@@ -1415,7 +1572,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.duel-claws",
@@ -1423,7 +1581,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.duel-claws",
@@ -1431,7 +1590,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.bracer",
@@ -1439,7 +1599,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.grand-helm",
@@ -1447,7 +1608,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.rubber-suit",
@@ -1455,7 +1617,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.rubber-suit",
@@ -1463,7 +1626,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.light-robe",
@@ -1471,7 +1635,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.light-robe",
@@ -1479,7 +1644,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.light-robe",
@@ -1487,7 +1653,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.dark-matter",
@@ -1495,7 +1662,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.pumice-piece",
@@ -1503,7 +1671,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.pumice",
@@ -1511,7 +1680,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.circlet",
@@ -1519,7 +1689,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-item-ability-10332"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.circlet",
@@ -1527,7 +1698,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-item-ability-10332"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.golden-skullcap",
@@ -1535,7 +1707,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-item-ability-10332"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.golden-skullcap",
@@ -1543,7 +1716,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-item-ability-10332"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.rune-tooth",
@@ -1552,7 +1726,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.gauntlets",
@@ -1560,7 +1735,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.brave-suit",
@@ -1568,7 +1744,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.brave-suit",
@@ -1576,7 +1753,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.adaman-vest",
@@ -1585,7 +1763,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-armor"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.adaman-vest",
@@ -1594,7 +1773,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-armor"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.oak-staff",
@@ -1605,7 +1785,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "rpgclassics-weapons",
       "rpgclassics-abilities",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.oak-staff",
@@ -1616,7 +1797,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "rpgclassics-weapons",
       "rpgclassics-abilities",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.oak-staff",
@@ -1627,7 +1809,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "rpgclassics-weapons",
       "rpgclassics-abilities",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.ribbon",
@@ -1636,7 +1819,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "jegged-add-ons"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.ribbon",
@@ -1645,7 +1829,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "jegged-add-ons"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.ribbon",
@@ -1654,7 +1839,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "jegged-add-ons"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.gladius",
@@ -1667,7 +1853,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "rpgclassics-abilities",
       "cavesofnarshe-ff9-daggers",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.gladius",
@@ -1680,7 +1867,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "rpgclassics-abilities",
       "cavesofnarshe-ff9-daggers",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.coral-sword",
@@ -1693,7 +1881,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "rpgclassics-abilities",
       "cavesofnarshe-ff9-swords",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.healing-rod",
@@ -1703,7 +1892,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "cavesofnarshe-ff9-rods",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.healing-rod",
@@ -1713,7 +1903,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "cavesofnarshe-ff9-rods",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.healing-rod",
@@ -1723,7 +1914,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "cavesofnarshe-ff9-rods",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.lamias-flute",
@@ -1732,7 +1924,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "cavesofnarshe-ff9-flutes"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.lamias-flute",
@@ -1741,7 +1934,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "cavesofnarshe-ff9-flutes"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.lamias-flute",
@@ -1750,7 +1944,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "cavesofnarshe-ff9-flutes"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.brigandine",
@@ -1759,7 +1954,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "cavesofnarshe-ff9-brigandine"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.brigandine",
@@ -1768,7 +1964,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "cavesofnarshe-ff9-brigandine"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.magician-cloak",
@@ -1778,7 +1975,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "gamefaqs-equipment-33383",
       "ffwiki-magician-cloak"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.magician-cloak",
@@ -1788,7 +1986,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "gamefaqs-equipment-33383",
       "ffwiki-magician-cloak"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.poison-knuckles",
@@ -1796,7 +1995,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.poison-knuckles",
@@ -1804,7 +2004,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.mythril-rod",
@@ -1815,7 +2016,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-item-ability-10332",
       "rpgclassics-abilities",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.mythril-rod",
@@ -1826,7 +2028,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-item-ability-10332",
       "rpgclassics-abilities",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.mythril-rod",
@@ -1837,7 +2040,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-item-ability-10332",
       "rpgclassics-abilities",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.mage-masher",
@@ -1848,7 +2052,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "rpgclassics-weapons",
       "tozanarkand-weapons",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.mage-masher",
@@ -1859,7 +2064,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "rpgclassics-weapons",
       "tozanarkand-weapons",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.iron-sword",
@@ -1868,7 +2074,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.multina-racket",
@@ -1877,7 +2084,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.multina-racket",
@@ -1886,7 +2094,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.multina-racket",
@@ -1895,7 +2104,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.needle-fork",
@@ -1904,7 +2114,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.n-kai-armlet",
@@ -1912,7 +2123,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.n-kai-armlet",
@@ -1920,7 +2132,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.n-kai-armlet",
@@ -1928,7 +2141,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.jade-armlet",
@@ -1936,7 +2150,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.jade-armlet",
@@ -1944,7 +2159,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.venetia-shield",
@@ -1952,7 +2168,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.venetia-shield",
@@ -1960,7 +2177,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.red-hat",
@@ -1968,7 +2186,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.red-hat",
@@ -1976,7 +2195,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.golden-hairpin",
@@ -1984,7 +2204,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.golden-hairpin",
@@ -1992,7 +2213,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.coronet",
@@ -2000,7 +2222,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.coronet",
@@ -2008,7 +2231,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.cross-helm",
@@ -2016,7 +2240,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.cross-helm",
@@ -2024,7 +2249,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.diamond-helm",
@@ -2032,7 +2258,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.diamond-helm",
@@ -2040,7 +2267,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.power-vest",
@@ -2048,7 +2276,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.power-vest",
@@ -2056,7 +2285,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.power-vest",
@@ -2064,7 +2294,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.gaia-gear",
@@ -2072,7 +2303,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.gaia-gear",
@@ -2080,7 +2312,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.gaia-gear",
@@ -2088,7 +2321,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.shield-armor",
@@ -2096,7 +2330,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.demons-mail",
@@ -2104,7 +2339,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.moonstone",
@@ -2113,7 +2349,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-item-locations-54996",
       "cavesofnarshe-moonstone"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.moonstone",
@@ -2122,7 +2359,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-item-locations-54996",
       "cavesofnarshe-moonstone"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.ruby",
@@ -2130,7 +2368,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-item-locations-54996"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.ruby",
@@ -2138,7 +2377,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-item-locations-54996"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.pearl-rouge",
@@ -2146,7 +2386,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "cavesofnarshe-pearl-rouge"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.pearl-rouge",
@@ -2154,7 +2395,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "cavesofnarshe-pearl-rouge"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.pearl-rouge",
@@ -2162,7 +2404,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "cavesofnarshe-pearl-rouge"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.carabini-mail",
@@ -2171,7 +2414,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-portal-to-another-world-71891",
       "jegged-pandemonium"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.dagger",
@@ -2181,7 +2425,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.mythril-dagger",
@@ -2191,7 +2436,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.zorlin-shape",
@@ -2201,7 +2447,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.orichalcon",
@@ -2211,7 +2458,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.defender",
@@ -2220,7 +2468,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.holy-lance",
@@ -2229,7 +2478,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.holy-lance",
@@ -2238,7 +2488,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.avenger",
@@ -2246,7 +2497,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.avenger",
@@ -2255,7 +2507,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.mythril-racket",
@@ -2265,7 +2518,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.mythril-racket",
@@ -2275,7 +2529,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.mythril-racket",
@@ -2285,7 +2540,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.bistro-fork",
@@ -2295,7 +2551,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.gastro-fork",
@@ -2305,7 +2562,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "jegged-forks",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.dragon-wrist",
@@ -2314,7 +2572,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.dragon-wrist",
@@ -2322,7 +2581,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.defense-gloves",
@@ -2331,7 +2591,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.flash-hat",
@@ -2340,7 +2601,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.flash-hat",
@@ -2349,7 +2611,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.adaman-hat",
@@ -2358,7 +2621,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.adaman-hat",
@@ -2367,7 +2631,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.platinum-helm",
@@ -2376,7 +2641,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.platinum-helm",
@@ -2385,7 +2651,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.demons-vest",
@@ -2394,7 +2661,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.demons-vest",
@@ -2403,7 +2671,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.demons-vest",
@@ -2412,7 +2681,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.minervas-plate",
@@ -2421,7 +2691,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.minervas-plate",
@@ -2430,7 +2701,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.platina-armor",
@@ -2439,7 +2711,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.white-robe",
@@ -2447,7 +2720,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.white-robe",
@@ -2455,7 +2729,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.white-robe",
@@ -2463,7 +2738,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.reflect-ring",
@@ -2472,7 +2748,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-addons"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.reflect-ring",
@@ -2481,7 +2758,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-addons"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.reflect-ring",
@@ -2490,7 +2768,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-addons"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.madain-ring",
@@ -2499,7 +2778,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-addons"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.madain-ring",
@@ -2508,7 +2788,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-addons"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.madain-ring",
@@ -2517,7 +2798,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-addons"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.rosetta-ring",
@@ -2526,7 +2808,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-addons"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.rosetta-ring",
@@ -2535,7 +2818,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-addons"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.rosetta-ring",
@@ -2544,7 +2828,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-addons"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.rod",
@@ -2553,7 +2838,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.rod",
@@ -2562,7 +2848,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.rod",
@@ -2571,7 +2858,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.coral-ring",
@@ -2579,7 +2867,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.coral-ring",
@@ -2587,7 +2876,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.coral-ring",
@@ -2595,7 +2885,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.sapphire",
@@ -2605,7 +2896,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "icksmehl-ffix-action-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.fairy-flute",
@@ -2615,7 +2907,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "icksmehl-ffix-action-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.sirens-flute",
@@ -2625,7 +2918,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "icksmehl-ffix-action-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.fairy-flute",
@@ -2635,7 +2929,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "icksmehl-ffix-action-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.sirens-flute",
@@ -2645,7 +2940,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "icksmehl-ffix-action-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.angels-flute",
@@ -2655,7 +2951,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "icksmehl-ffix-action-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.fairy-flute",
@@ -2665,7 +2962,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "icksmehl-ffix-action-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.running-shoes",
@@ -2675,7 +2973,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "icksmehl-ffix-action-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.running-shoes",
@@ -2685,7 +2984,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-item-locations-54996",
       "rpgclassics-abilities",
       "ffwiki-running-shoes"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.running-shoes",
@@ -2694,7 +2994,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-item-locations-54996",
       "ffwiki-running-shoes"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.emerald",
@@ -2704,7 +3005,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "icksmehl-ffix-action-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.tiger-racket",
@@ -2714,7 +3016,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "gamefaqs-on-the-high-seas-71891",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.sirens-flute",
@@ -2724,7 +3027,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "icksmehl-ffix-action-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.hamelin",
@@ -2734,7 +3038,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "icksmehl-ffix-action-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.angels-flute",
@@ -2744,7 +3049,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "icksmehl-ffix-action-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.leather-hat",
@@ -2754,7 +3060,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "icksmehl-ffix-action-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.mages-hat",
@@ -2764,7 +3071,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "icksmehl-ffix-action-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.topaz",
@@ -2774,7 +3082,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "icksmehl-ffix-action-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.ice-staff",
@@ -2785,7 +3094,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "rpgclassics-abilities",
       "icksmehl-ffix-action-abilities",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.opal",
@@ -2795,7 +3105,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "icksmehl-ffix-action-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.ice-staff",
@@ -2806,7 +3117,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "rpgclassics-abilities",
       "icksmehl-ffix-action-abilities",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.silk-shirt",
@@ -2816,7 +3128,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "icksmehl-ffix-action-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.high-mage-staff",
@@ -2827,7 +3140,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "rpgclassics-abilities",
       "icksmehl-ffix-action-abilities",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.cypress-pile",
@@ -2838,7 +3152,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "rpgclassics-abilities",
       "icksmehl-ffix-action-abilities",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.black-belt",
@@ -2848,7 +3163,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "icksmehl-ffix-action-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.amethyst",
@@ -2858,7 +3174,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "icksmehl-ffix-action-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.cypress-pile",
@@ -2869,7 +3186,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "rpgclassics-abilities",
       "icksmehl-ffix-action-abilities",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.cypress-pile",
@@ -2880,7 +3198,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "rpgclassics-abilities",
       "icksmehl-ffix-action-abilities",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.high-mage-staff",
@@ -2891,7 +3210,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "rpgclassics-abilities",
       "icksmehl-ffix-action-abilities",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.black-robe",
@@ -2901,7 +3221,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "icksmehl-ffix-action-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.mace-of-zeus",
@@ -2912,7 +3233,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-memoria-71891",
       "rpgclassics-abilities",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.blood-sword",
@@ -2923,7 +3245,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "rpgclassics-abilities",
       "icksmehl-ffix-action-abilities",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.excalibur-ii",
@@ -2934,7 +3257,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "rpgclassics-abilities",
       "rpgclassics-excalibur",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.mythril-sword",
@@ -2945,7 +3269,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "rpgclassics-abilities",
       "gamefaqs-steiner-abilities-9401",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.gold-helm",
@@ -2954,7 +3279,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "rpgclassics-abilities",
       "gamefaqs-steiner-abilities-9401"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.aegis-gloves",
@@ -2964,7 +3290,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "icksmehl-ffix-action-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.ragnarok",
@@ -2975,7 +3302,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "rpgclassics-abilities",
       "rpgclassics-weapons",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.ragnarok",
@@ -2987,7 +3315,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "rpgclassics-weapons",
       "gamefaqs-steiner-abilities-9401",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.ultima-sword",
@@ -2998,7 +3327,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "rpgclassics-abilities",
       "icksmehl-ffix-action-abilities",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.excalibur-ii",
@@ -3009,7 +3339,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "rpgclassics-abilities",
       "rpgclassics-excalibur",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.excalibur",
@@ -3020,7 +3351,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "rpgclassics-abilities",
       "rpgclassics-excalibur",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.excalibur-ii",
@@ -3031,7 +3363,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "rpgclassics-abilities",
       "rpgclassics-excalibur",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.gold-helm",
@@ -3041,7 +3374,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "jegged-abilities-dragon"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.emerald",
@@ -3051,7 +3385,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "jegged-abilities-dragon"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.ice-lance",
@@ -3063,7 +3398,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "rpgclassics-abilities",
       "jegged-abilities-dragon",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.dragons-hair",
@@ -3075,14 +3411,17 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "rpgclassics-abilities",
       "jegged-abilities-dragon",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.trident",
     "abilityName": "Six Dragons",
     "sourceIds": [
       "jegged-abilities-dragon"
-    ]
+    ],
+    "verification": "partial",
+    "sourceConflict": "Single-source conflict: Jegged pairs Six Dragons with Trident, while GameFAQs, RPGClassics, Piggyback, and Final Fantasy Wiki pair Six Dragons with Heavy Lance and list Luna as Trident's only taught ability. Use Heavy Lance for route planning; direct release verification remains open."
   },
   {
     "itemId": "game-item.cats-claws",
@@ -3093,7 +3432,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "rpgclassics-abilities",
       "icksmehl-ffix-action-abilities",
       "jegged-abilities-flair"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.ultima-weapon",
@@ -3104,7 +3444,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-return-to-gaia-71891",
       "rpgclassics-abilities",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.the-tower",
@@ -3115,7 +3456,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-memoria-71891",
       "rpgclassics-abilities",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.the-tower",
@@ -3126,7 +3468,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-memoria-71891",
       "rpgclassics-abilities",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.leather-plate",
@@ -3137,7 +3480,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "rpgclassics-abilities",
       "icksmehl-ffix-action-abilities",
       "jegged-abilities-flair"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.kaiser-knuckles",
@@ -3148,7 +3492,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "rpgclassics-abilities",
       "icksmehl-ffix-action-abilities",
       "jegged-abilities-flair"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.kaiser-knuckles",
@@ -3159,7 +3504,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "rpgclassics-abilities",
       "icksmehl-ffix-action-abilities",
       "jegged-abilities-flair"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.mythril-claws",
@@ -3170,7 +3516,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "rpgclassics-abilities",
       "icksmehl-ffix-action-abilities",
       "jegged-abilities-flair"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.rune-claws",
@@ -3182,7 +3529,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "rpgclassics-abilities",
       "icksmehl-ffix-action-abilities",
       "jegged-abilities-flair"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.dragons-claws",
@@ -3193,7 +3541,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "rpgclassics-abilities",
       "icksmehl-ffix-action-abilities",
       "jegged-abilities-flair"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.rune-claws",
@@ -3205,7 +3554,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "rpgclassics-abilities",
       "icksmehl-ffix-action-abilities",
       "jegged-abilities-flair"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.rune-claws",
@@ -3217,7 +3567,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "rpgclassics-abilities",
       "icksmehl-ffix-action-abilities",
       "jegged-abilities-flair"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.robe-of-lords",
@@ -3226,7 +3577,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.robe-of-lords",
@@ -3235,7 +3587,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.leather-shirt",
@@ -3244,7 +3597,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.lapis-lazuli",
@@ -3253,7 +3607,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.lapis-lazuli",
@@ -3262,7 +3617,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.diamond",
@@ -3271,7 +3627,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.diamond",
@@ -3280,7 +3637,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.protect-ring",
@@ -3289,7 +3647,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.protect-ring",
@@ -3298,7 +3657,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.protect-ring",
@@ -3307,7 +3667,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.chain-plate",
@@ -3316,7 +3677,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.chain-plate",
@@ -3325,7 +3687,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.bandana",
@@ -3334,7 +3697,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.bandana",
@@ -3343,7 +3707,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.mythril-vest",
@@ -3352,7 +3717,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.green-beret",
@@ -3361,7 +3727,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.green-beret",
@@ -3370,7 +3737,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.gold-armor",
@@ -3379,7 +3747,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.plate-mail",
@@ -3387,7 +3756,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "rpgclassics-armor"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.plate-mail",
@@ -3395,7 +3765,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "rpgclassics-armor"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.judo-uniform",
@@ -3404,7 +3775,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.judo-uniform",
@@ -3413,7 +3785,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.diamond-gloves",
@@ -3422,7 +3795,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.diamond-gloves",
@@ -3431,7 +3805,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.silver-fork",
@@ -3441,7 +3816,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.fork",
@@ -3451,7 +3827,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "piggyback-ffix-sample-pages"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.egoists-armlet",
@@ -3460,7 +3837,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.egoists-armlet",
@@ -3469,7 +3847,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.power-wrist",
@@ -3478,7 +3857,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.kaiser-helm",
@@ -3487,7 +3867,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.ninja-gear",
@@ -3496,7 +3877,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.ninja-gear",
@@ -3505,7 +3887,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.ninja-gear",
@@ -3513,7 +3896,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
     "sourceIds": [
       "gamefaqs-items-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.dragon-mail",
@@ -3522,7 +3906,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.holy-miter",
@@ -3531,7 +3916,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.holy-miter",
@@ -3540,7 +3926,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.dark-gear",
@@ -3549,7 +3936,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.dark-gear",
@@ -3558,7 +3946,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.genji-armor",
@@ -3567,7 +3956,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.genji-armor",
@@ -3576,7 +3966,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.genji-gloves",
@@ -3585,7 +3976,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.twist-headband",
@@ -3594,7 +3986,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.twist-headband",
@@ -3603,7 +3996,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.genji-helmet",
@@ -3612,7 +4006,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.extension",
@@ -3621,7 +4016,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.extension",
@@ -3630,7 +4026,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.extension",
@@ -3639,7 +4036,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.magician-robe",
@@ -3648,7 +4046,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.mantra-band",
@@ -3658,7 +4057,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "ffwiki-mantra-band"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.mantra-band",
@@ -3668,7 +4068,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "ffwiki-mantra-band"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.dark-hat",
@@ -3678,7 +4079,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "ffwiki-dark-hat"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.dark-hat",
@@ -3688,7 +4090,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "ffwiki-dark-hat"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.maximillian",
@@ -3698,7 +4101,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "ffwiki-maximillian"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.ancient-aroma",
@@ -3708,7 +4112,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "ffwiki-ancient-aroma"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.maiden-prayer",
@@ -3718,7 +4123,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "ffwiki-maiden-prayer"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.magician-robe",
@@ -3727,7 +4133,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.promist-ring",
@@ -3736,7 +4143,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.promist-ring",
@@ -3745,7 +4153,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.promist-ring",
@@ -3754,7 +4163,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.thief-gloves",
@@ -3763,7 +4173,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.mythril-gloves",
@@ -3772,7 +4183,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.mythril-gloves",
@@ -3781,7 +4193,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.thunder-gloves",
@@ -3790,7 +4203,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.thunder-gloves",
@@ -3799,7 +4213,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.mythril-helm",
@@ -3808,7 +4223,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.mythril-helm",
@@ -3817,7 +4233,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.barbut",
@@ -3827,7 +4244,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "icksmehl-equipment-helmets"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.barbut",
@@ -3837,7 +4255,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities",
       "icksmehl-equipment-helmets"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.bronze-vest",
@@ -3846,7 +4265,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-abilities"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.ritual-hat",
@@ -3855,7 +4275,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-armor"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.ritual-hat",
@@ -3864,7 +4285,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-armor"
-    ]
+    ],
+    "verification": "partial"
   },
   {
     "itemId": "game-item.ritual-hat",
@@ -3873,7 +4295,8 @@ export const abilityEquipmentClaims: AbilityEquipmentClaim[] = [
       "gamefaqs-items-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-armor"
-    ]
+    ],
+    "verification": "partial"
   }
 ];
 

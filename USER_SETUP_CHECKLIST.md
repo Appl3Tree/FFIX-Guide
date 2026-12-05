@@ -1,3 +1,5 @@
+**Latest B06/B09 Trident/Six Dragons conflict UI (2026-12-05):** No owner setup changed. Production-browser review used repository data only and changed no saved profile state; no gameplay, FFIX, or CrossOver access occurred.
+
 **Latest B05 Disc IV Burmecia recovery boundary review (2026-12-05):** No owner setup changed. Source-only review preserved two unresolved late-recovery claims with explicit caveats; no gameplay, FFIX, or CrossOver access occurred.
 
 **Latest B05 Disc IV Burmecia Phoenix Down recovery cross-check (2026-12-05):** No owner setup changed. Added an independent original-PlayStation route source with prior-unopened-state caveat; no gameplay, FFIX, or CrossOver access occurred.

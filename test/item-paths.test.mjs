@@ -4496,6 +4496,10 @@ test("Chocograph rewards, Hot & Cold Ore, Venetia Shield chest, Kupo Nut ATE, an
   assert.deepEqual(singleSourceAbilities.map((claim) => claim.id), ["item-ability.trident.six-dragons"]);
   assert.ok(equipmentAbilityClaims.find((claim) => claim.id === "item-ability.trident.luna")?.sourceIds.includes("ffwiki-trident"));
   assert.ok(equipmentAbilityClaims.find((claim) => claim.id === "item-ability.heavy-lance.six-dragons")?.sourceIds.includes("ffwiki-six-dragons"));
+  const disputedTridentClaim = equipmentAbilityClaims.find((claim) => claim.id === "item-ability.trident.six-dragons");
+  assert.match(disputedTridentClaim?.sourceConflict ?? "", /Single-source conflict/);
+  assert.match(disputedTridentClaim?.sourceConflict ?? "", /Heavy Lance/);
+  assert.match(disputedTridentClaim?.sourceConflict ?? "", /Use Heavy Lance for route planning/);
 
   const singleSourceNonAchievementObjectives = objectives.filter((objective) => objective.category !== "achievement" && objective.sourceIds.length === 1);
   assert.deepEqual(singleSourceNonAchievementObjectives, []);

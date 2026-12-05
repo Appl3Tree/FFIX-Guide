@@ -2,9 +2,9 @@
 
 - **As of:** 2026-12-05
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Disc IV Burmecia Phoenix Down recovery cross-check (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 869 sources)
+- **Latest content/QA milestone:** Explicit Trident/Six Dragons conflict UI (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 869 sources)
 
-**Latest B05 Disc IV Burmecia recovery boundary review (2026-12-05):** Exhaustive source-only comparison found no independent Disc IV support for Megane Kangaroo's bedroom Ether or Uptown Tent. Land Island explicitly omits both while listing other late Burmecia recoveries; Cour89/Opa-Til room tables are Disc I-scoped, and indexed Disc IV completion routes add no exact match. Both paths remain single-source, source-reported candidates with platform/build and prior-collection behavior unverified. Focused item tests pass 135/135; audit: 0 errors, 191 warnings.
+**Latest B06/B09 Trident/Six Dragons conflict UI (2026-12-05):** Added structured `sourceConflict` metadata to the sole single-source equipment-ability claim. Both the item catalog and ability reference now visibly state that Jegged pairs Six Dragons with Trident while GameFAQs, RPGClassics, Piggyback, and Final Fantasy Wiki pair it with Heavy Lance and list Luna alone on Trident; route planning explicitly uses Heavy Lance. Production-browser review confirmed both disclosures render, remain searchable, and do not overflow. Item tests pass 135/135; ability tests and build/static checks pass; audit: 0 errors, 191 warnings.
 
 ## Goal and constraints
 

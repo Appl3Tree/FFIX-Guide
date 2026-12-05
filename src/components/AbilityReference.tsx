@@ -7,6 +7,7 @@ import {
   abilityEquipmentClaims,
   abilityEquipmentItems,
   actionAbilityRouteSummaries,
+  type AbilityEquipmentClaim,
   type AbilityEquipmentItem,
 } from "../data/abilityEquipmentIndex";
 import { gameRouteEdges, guideChapterSequence } from "../data/progression";
@@ -104,21 +105,23 @@ export function AbilityReference({ profile, onToggleObjective, onOpenChapter }: 
 
   const equipmentAbilityIndex = useMemo(() => {
     const itemById = new globalThis.Map(abilityEquipmentItems.map((item) => [item.id, item] as const));
-    const byAbility = new globalThis.Map<string, globalThis.Map<string, { item: AbilityEquipmentItem; sourceIds: Set<string> }>>();
+    const byAbility = new globalThis.Map<string, globalThis.Map<string, { item: AbilityEquipmentItem; sourceIds: Set<string>; verification: AbilityEquipmentClaim["verification"]; sourceConflict?: string }>>();
     for (const claim of abilityEquipmentClaims) {
       const item = itemById.get(claim.itemId);
       if (!item) continue;
-      const equipment = byAbility.get(claim.abilityName) ?? new globalThis.Map<string, { item: AbilityEquipmentItem; sourceIds: Set<string> }>();
-      const entry = equipment.get(item.id) ?? { item, sourceIds: new Set<string>() };
+      const equipment = byAbility.get(claim.abilityName) ?? new globalThis.Map<string, { item: AbilityEquipmentItem; sourceIds: Set<string>; verification: AbilityEquipmentClaim["verification"]; sourceConflict?: string }>();
+      const entry = equipment.get(item.id) ?? { item, sourceIds: new Set<string>(), verification: claim.verification, sourceConflict: claim.sourceConflict };
       claim.sourceIds.forEach((sourceId) => entry.sourceIds.add(sourceId));
       equipment.set(item.id, entry);
       byAbility.set(claim.abilityName, equipment);
     }
     return [...byAbility.entries()].map(([name, equipment]) => ({
       name,
-      equipment: [...equipment.values()].map(({ item, sourceIds }) => ({
+      equipment: [...equipment.values()].map(({ item, sourceIds, verification, sourceConflict }) => ({
         item,
         sourceIds: [...sourceIds],
+        verification,
+        sourceConflict,
         chapterIds: abilityEquipmentChapterIds[item.id] ?? [],
       })).sort((left, right) => left.item.name.localeCompare(right.item.name)),
     })).sort((left, right) => left.name.localeCompare(right.name));
@@ -415,8 +418,10 @@ export function AbilityReference({ profile, onToggleObjective, onOpenChapter }: 
             </div>)}
           </section>}
           {ability.equipment.length > 0 ? <ul className="equipment-ability-items">
-            {ability.equipment.map(({ item, sourceIds, chapterIds }) => <li className="equipment-ability-item" key={item.id}>
+            {ability.equipment.map(({ item, sourceIds, verification, sourceConflict, chapterIds }) => <li className="equipment-ability-item" key={item.id}>
               <strong>{item.name}</strong>
+              <small className="equipment-ability-coverage">Coverage: {verification}</small>
+              {sourceConflict && <p className="equipment-ability-research-note"><strong>Source conflict.</strong> {sourceConflict}</p>}
               {chapterIds.length > 0 && <div className="equipment-ability-chapters">
                 <span>Acquisition chapters</span>
                 {chapterIds.map((chapterId) => {

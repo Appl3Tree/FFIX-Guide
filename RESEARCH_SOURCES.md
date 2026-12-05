@@ -1,3 +1,9 @@
+## Trident and Six Dragons visible conflict handling (2026-12-05)
+
+- Jegged's Dragon table lists Six Dragons on Trident. GameFAQs, RPGClassics, Piggyback, and Final Fantasy Wiki instead list Six Dragons on Heavy Lance and Luna as Trident's only taught ability.
+- Preserve Jegged as the sole single-source conflicting claim rather than deleting it. Structured conflict metadata now appears in both searchable Reference indexes and tells route planning to use Heavy Lance pending direct release verification.
+- Production-browser review expanded Six Dragons and Trident separately, confirmed the conflict text and citations are visible, and found no horizontal overflow.
+
 ## Disc IV Burmecia Ether and Tent boundary review (2026-12-05)
 
 - Searched original-PlayStation completion routes and indexed Japanese/English Disc IV guides using both location and item terms. No independent route exactly corroborated Megane Kangaroo's bedroom Ether or Uptown Tent recovery.

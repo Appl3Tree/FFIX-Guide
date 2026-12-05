@@ -1,3 +1,5 @@
+**Latest B06/B09 Trident/Six Dragons conflict UI (2026-12-05):** The catalog's sole single-source equipment-ability claim now carries structured conflict metadata rendered in both item and ability references. Jegged's Trident claim remains visible, but Heavy Lance is explicitly recommended from four matching tables. Production browser review passed with no overflow.
+
 **Latest B05 Disc IV Burmecia recovery boundary review (2026-12-05):** No independent exact source was found for the bedroom Ether or Uptown Tent after comparing original-PlayStation completion routes, room maps, and indexed Disc IV guides. Both remain the only single-source item paths and are explicitly labeled source-reported, not release-verified.
 
 **Latest B05 Disc IV Burmecia Phoenix Down recovery cross-check (2026-12-05):** Land Island independently corroborates the late original-PlayStation Phoenix Down chest when left unopened. It does not list the bedroom Ether or Uptown Tent; those two remain single-source. No chest refill or modern-release parity is claimed.

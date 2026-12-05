@@ -104,6 +104,7 @@ export type EquipmentAbilityClaim = {
   abilityName: string;
   verification: CoverageState;
   sourceIds: string[];
+  sourceConflict?: string;
 };
 
 const ipsensMogshopReentrySources = ["gamefaqs-ipsens-castle-71891", "elitegrindlab-ipsens-castle", "flactem-shops-disc-4"];
@@ -24701,7 +24702,7 @@ export const equipmentAbilityClaims: EquipmentAbilityClaim[] = [
   { id: "item-ability.emerald.white-draw", itemId: "game-item.emerald", abilityName: "White Draw", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "jegged-abilities-dragon"] },
   { id: "item-ability.ice-lance.white-draw", itemId: "game-item.ice-lance", abilityName: "White Draw", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "gamefaqs-item-locations-54996", "rpgclassics-abilities", "jegged-abilities-dragon", "piggyback-ffix-sample-pages"] },
   { id: "item-ability.dragons-hair.dragon-breath", itemId: "game-item.dragons-hair", abilityName: "Dragon Breath", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "gamefaqs-item-locations-54996", "rpgclassics-abilities", "jegged-abilities-dragon", "piggyback-ffix-sample-pages"] },
-  { id: "item-ability.trident.six-dragons", itemId: "game-item.trident", abilityName: "Six Dragons", verification: "partial", sourceIds: ["jegged-abilities-dragon"] },
+  { id: "item-ability.trident.six-dragons", itemId: "game-item.trident", abilityName: "Six Dragons", verification: "partial", sourceIds: ["jegged-abilities-dragon"], sourceConflict: "Single-source conflict: Jegged pairs Six Dragons with Trident, while GameFAQs, RPGClassics, Piggyback, and Final Fantasy Wiki pair Six Dragons with Heavy Lance and list Luna as Trident's only taught ability. Use Heavy Lance for route planning; direct release verification remains open." },
   { id: "item-ability.cats-claws.chakra", itemId: "game-item.cats-claws", abilityName: "Chakra", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "icksmehl-ffix-action-abilities", "jegged-abilities-flair"] },
   { id: "item-ability.ultima-weapon.flee", itemId: "game-item.ultima-weapon", abilityName: "Flee", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "gamefaqs-return-to-gaia-71891", "rpgclassics-abilities", "piggyback-ffix-sample-pages"] },
   { id: "item-ability.the-tower.lucky-seven", itemId: "game-item.the-tower", abilityName: "Lucky Seven", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "gamefaqs-memoria-71891", "rpgclassics-abilities", "piggyback-ffix-sample-pages"] },
