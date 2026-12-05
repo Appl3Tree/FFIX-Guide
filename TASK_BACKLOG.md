@@ -1,3 +1,5 @@
+**Latest B04 Type C core-stat cross-check (2026-12-05):** Cross-checked Level/HP/MP from the GameFAQs enemy row; kept EXP/Gil, AP, facts, and loot ordering FFWiki-only.
+
 **Latest B04 normal Yan core-stat cross-check (2026-12-05):** Cross-checked all five hostile-form core stats with Jegged while preserving formation AP, FFWiki-only Eat/loot, and Friendly Yan separation.
 
 **Latest B04 Armodullahan stat cross-check (2026-12-05):** Promoted four matching IGN/FFWiki fields while retaining the 0-versus-809 EXP conflict and FFWiki-only ordered steal slots.

@@ -1,3 +1,5 @@
+**Latest B04 Type C core-stat cross-check (2026-12-05):** Promoted Level 13, 623 HP, and 447 MP with exact GameFAQs/FFWiki provenance. EXP/Gil, AP range, combat facts, and ordered loot retain narrower FFWiki-only support.
+
 **Latest B04 normal Yan core-stat cross-check (2026-12-05):** Jegged independently corroborates all five modeled hostile-Yan core values. Formation-dependent AP is still not collapsed to a scalar; Eat/loot provenance and the separate Friendly Yan form remain unchanged.
 
 **Latest B04 Armodullahan stat cross-check (2026-12-05):** IGN corroborates Level 13, 818 HP, 4,598 MP, and 474 Gil. Its 0 EXP/0 AP conflicts with Final Fantasy Wiki's 809 EXP/blank AP and no-reward prose; only matching fields were promoted, and the conflict remains explicit.

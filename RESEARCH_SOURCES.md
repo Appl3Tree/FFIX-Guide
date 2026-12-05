@@ -1,3 +1,8 @@
+## Type C core-stat cross-check (2026-12-05)
+
+- GameFAQs' Return to Alexandria enemy row explicitly lists Type C at Level 13 with 623 HP and 447 MP, matching Final Fantasy Wiki. Promoted exactly those three fields.
+- Searchable evidence did not expose the row's EXP/Gil values. Those, the 1–3 AP range, elemental/status claims, and ordered loot remain tied to the inspected FFWiki table; no scalar AP or formation count was inferred.
+
 ## Normal Yan core-stat cross-check (2026-12-05)
 
 - Jegged's Vile Island Yan profile independently matches Final Fantasy Wiki on Level 72, 19,465 HP, 3,378 MP, 42,673 EXP, and 2,218 Gil. Promoted those five hostile-form fields.

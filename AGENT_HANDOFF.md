@@ -16,6 +16,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` contains later unpushed source-research and QA commits. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
+## Latest B04 Type C core-stat cross-check
+
+GameFAQs' Return to Alexandria enemy row independently corroborates Type C Level 13, 623 HP, and 447 MP. EXP/Gil, the 1–3 AP range, elemental/status data, and ordered loot remain FFWiki-only; no formation count or rate was inferred.
+
 ## Latest B04 normal Yan core-stat cross-check
 
 Registered Jegged's dedicated hostile Yan page and cross-checked Level 72, 19,465 HP, 3,378 MP, 42,673 EXP, and 2,218 Gil. Formation-dependent AP remains unmodeled; Eat and ordered loot remain FFWiki-only. Friendly Yan remains a separate quest-form record.

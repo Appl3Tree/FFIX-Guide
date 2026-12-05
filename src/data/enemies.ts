@@ -9010,7 +9010,7 @@ const targetMirrorEnemyRecords: EnemyRecord[] = mirrorEnemySpecs.map((spec) => (
 const targetEnemyRecords: EnemyRecord[] = [
   chapterEnemy({
     id: "enemy.type-c", name: "Type C", encounterIds: ["encounter.return-to-alexandria.type-c-escape"],
-    stats: sourcedStats([["level", 13], ["HP", 623], ["MP", 447], ["EXP", 629], ["Gil", 336]], ["ffwiki-type-c"]),
+    stats: [...crossCheckedStats([["level", 13], ["HP", 623], ["MP", 447]], ["ffwiki-type-c", "gamefaqs-return-to-alexandria-71891"]), ...sourcedStats([["EXP", 629], ["Gil", 336]], ["ffwiki-type-c"])],
     steals: [sourcedLoot("common", "game-item.potion", ["ffwiki-type-c"]), sourcedLoot("uncommon", "game-item.tent", ["ffwiki-type-c"]), sourcedLoot("semi-rare", null, ["ffwiki-type-c"], "Nothing"), sourcedLoot("rare", null, ["ffwiki-type-c"], "Nothing")],
     drops: [sourcedLoot("always", null, ["ffwiki-type-c"], "Nothing"), sourcedLoot("common", "game-item.hi-potion", ["ffwiki-type-c"]), sourcedLoot("uncommon", "game-item.echo-screen", ["ffwiki-type-c"]), sourcedLoot("rare", "game-item.ether", ["ffwiki-type-c"])],
     facts: [
@@ -9023,8 +9023,9 @@ const targetEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [{ title: "Silence the black mage doll", detail: "Type C's Fira, Blizzara, and Thundara are second-level spells. Silence is an effective answer; Mage Masher with Add Status can inflict it, while Man Eater improves physical damage against its Humanoid type.", sourceIds: ["ffwiki-type-c"] }],
     routeObjectiveIds: [],
-    notes: ["Stats, elemental/status profile, and ordered steal/drop slots are currently single-source from Final Fantasy Wiki; independent bestiary table corroboration remains open. Final Fantasy Wiki prints a 1–3 AP range, so no scalar AP claim is modeled. Alexandria Castle escape formation rates and exact counts are not inferred."],
+    notes: ["GameFAQs independently corroborates Level 13, 623 HP, and 447 MP. EXP, Gil, elemental/status profile, and ordered steal/drop slots remain FFWiki-only. Final Fantasy Wiki prints a 1–3 AP range, so no scalar AP claim is modeled. Alexandria Castle escape formation rates and exact counts are not inferred."],
   }, returnToAlexandriaChapterId, ["gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "ffwiki-type-c"]),
+
   chapterEnemy({
     id: "enemy.epitaph", name: "Epitaph", encounterIds: ["encounter.oeilvert.epitaph-pool"],
     stats: crossCheckedStats([["level", 32], ["HP", 3732], ["MP", 300], ["EXP", 0], ["Gil", 0]], ["ffwiki-epitaph", "jegged-bestiary-epitaph"]),
