@@ -1,3 +1,10 @@
+## Sand Golem body/Core split (2026-12-05)
+
+- Registered and read the separate Final Fantasy Wiki Sand Golem body template and retained the existing Core template (803 total sources).
+- Split body and Core stats, rewards, tactics, and loot: body Level 11 / 342 HP / 376 MP / 677 EXP / 2 AP / 589 Gil; Core Level 11 / 1,091 HP / 377 MP / zero individual EXP/Gil, with its displayed AP omission preserved.
+- Modeled six body and five Core item-bearing slots as distinct Cleyra Trunk routes. Destroying Core ends the formation and awards body battle rewards; Core is not an independent random spawn.
+- The published enemy-category inventory now has no unmatched identity after normalizing known variant names; broader route/release verification remains open. No gameplay or CrossOver access occurred.
+
 ## Ragtime Mouse quiz bestiary slice (2026-12-05)
 
 - Registered and read exact Final Fantasy Wiki templates for Ragtime Mouse, True, and False (802 total sources).

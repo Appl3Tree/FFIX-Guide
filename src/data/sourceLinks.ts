@@ -1639,6 +1639,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://finalfantasy.fandom.com/wiki/Core_(Final_Fantasy_IX)"
   },
   {
+    "id": "ffwiki-sand-golem",
+    "title": "Sand Golem (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Sand_Golem"
+  },
+  {
     "id": "ffwiki-zuu",
     "title": "Zuu (Final Fantasy IX)",
     "url": "https://finalfantasy.fandom.com/wiki/Zuu_(Final_Fantasy_IX)"

@@ -3515,8 +3515,91 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "elitegrindlab-cleyra",
       "cavesofnarshe-enemies",
       "cavesofnarshe-cleyra-walkthrough",
-      "gamefaqs-abilities-71891",
+      "ffwiki-sand-golem",
       "ffwiki-core-ix"
+    ],
+    "encounterIds": [
+      "encounter.cleyra-trunk.bottom-sand-base.random-pool",
+      "encounter.cleyra-trunk.sandfall.random-pool",
+      "encounter.cleyra-trunk.sand-fork.random-pool"
+    ],
+    "steals": [
+      {
+        "slot": "common",
+        "itemId": "game-item.hi-potion",
+        "sourceIds": [
+          "ffwiki-sand-golem"
+        ]
+      },
+      {
+        "slot": "uncommon",
+        "itemId": "game-item.eye-drops",
+        "sourceIds": [
+          "ffwiki-sand-golem"
+        ]
+      },
+      {
+        "slot": "semi-rare",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "ffwiki-sand-golem"
+        ]
+      },
+      {
+        "slot": "rare",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "ffwiki-sand-golem"
+        ]
+      }
+    ],
+    "drops": [
+      {
+        "slot": "always",
+        "itemId": "game-item.potion",
+        "sourceIds": [
+          "ffwiki-sand-golem"
+        ]
+      },
+      {
+        "slot": "common",
+        "itemId": "game-item.phoenix-down",
+        "sourceIds": [
+          "ffwiki-sand-golem"
+        ]
+      },
+      {
+        "slot": "uncommon",
+        "itemId": "game-item.annoyntment",
+        "sourceIds": [
+          "ffwiki-sand-golem"
+        ]
+      },
+      {
+        "slot": "rare",
+        "itemId": "game-item.ether",
+        "sourceIds": [
+          "ffwiki-sand-golem"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "enemy.sand-golem-core",
+    "name": "Core (Sand Golem)",
+    "sourceIds": [
+      "gamefaqs-enemy-list-71891",
+      "gamefaqs-cleyra-71891",
+      "jegged-cleyra",
+      "gamerguides-cleyra",
+      "elitegrindlab-cleyra",
+      "cavesofnarshe-enemies",
+      "cavesofnarshe-cleyra-walkthrough",
+      "gamefaqs-abilities-71891",
+      "ffwiki-core-ix",
+      "ffwiki-sand-golem"
     ],
     "encounterIds": [
       "encounter.cleyra-trunk.bottom-sand-base.random-pool",
@@ -16204,6 +16287,10 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
         "quantity": null
       },
       {
+        "enemyId": "enemy.sand-golem-core",
+        "quantity": null
+      },
+      {
         "enemyId": "enemy.zuu",
         "quantity": null
       }
@@ -16229,6 +16316,10 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
       },
       {
         "enemyId": "enemy.sand-golem",
+        "quantity": null
+      },
+      {
+        "enemyId": "enemy.sand-golem-core",
         "quantity": null
       }
     ]
@@ -16281,6 +16372,10 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
       },
       {
         "enemyId": "enemy.sand-golem",
+        "quantity": null
+      },
+      {
+        "enemyId": "enemy.sand-golem-core",
         "quantity": null
       }
     ]

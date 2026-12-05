@@ -157,7 +157,7 @@ export function EnemyReference({ profile, onToggleObjective, onOpenChapter, onNa
             return <details className="enemy-record" key={enemy.id}>
               <summary className="enemy-record-summary">
                 <span className="reference-index">{String(index + 1).padStart(2, "0")}</span>
-                <span className="enemy-record-name"><strong>{enemy.name}</strong><small>{enemy.kind === "friendly" ? "Friendly creature" : enemy.kind === "boss" ? "Story boss" : enemy.kind === "component" ? "Boss component" : encounterTitles.some((encounter) => encounter.kind === "random-pool") ? "Random encounter enemy" : "Fixed encounter enemy"} · {encounterTitles.length} linked {encounterTitles.length === 1 ? "encounter group" : "encounter groups"}</small></span>
+                <span className="enemy-record-name"><strong>{enemy.name}</strong><small>{enemy.kind === "friendly" ? "Friendly creature" : enemy.kind === "boss" ? "Story boss" : enemy.kind === "component" ? "Targetable component" : encounterTitles.some((encounter) => encounter.kind === "random-pool") ? "Random encounter enemy" : "Fixed encounter enemy"} · {encounterTitles.length} linked {encounterTitles.length === 1 ? "encounter group" : "encounter groups"}</small></span>
                 <span className="enemy-record-scope">{enemyChapterScope(enemy.chapterId)}</span>
                 <ChevronDown className="enemy-record-chevron" size={16} aria-hidden="true" />
               </summary>

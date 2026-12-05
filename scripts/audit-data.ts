@@ -1966,7 +1966,7 @@ for (const encounter of enemyEncounters) {
     else if (!enemy.encounterIds.includes(encounter.id)) errors.push(`Enemy encounter ${encounter.id} is missing from ${member.enemyId}'s encounter links.`);
     if (encounter.kind === "random-pool") {
       if (member.quantity !== null || member.quantityRange) errors.push(`Random encounter pool ${encounter.id} must not claim an exact or ranged quantity for ${member.enemyId}.`);
-      if (enemy?.kind === "boss" || enemy?.kind === "component") errors.push(`Random encounter pool ${encounter.id} cannot contain boss or component ${member.enemyId}.`);
+      if (enemy?.kind === "boss") errors.push(`Random encounter pool ${encounter.id} cannot contain boss ${member.enemyId}.`);
     } else {
       if (member.quantity === null ? !hasValidQuantityRange : !Number.isInteger(member.quantity) || member.quantity < 1 || member.quantityRange) errors.push(`Enemy encounter ${encounter.id} has an invalid quantity or range for ${member.enemyId}.`);
       if (encounter.kind === "boss" && enemy?.kind !== "boss" && enemy?.kind !== "component") errors.push(`Boss encounter ${encounter.id} contains non-boss enemy ${member.enemyId}.`);
@@ -10700,11 +10700,17 @@ const cleyraTrunkLootExpectations = [
   ["enemy.dragonfly", "steal", "uncommon", "game-item.tent"],
   ["enemy.dragonfly", "drop", "common", "game-item.ore"],
   ["enemy.dragonfly", "drop", "uncommon", "game-item.echo-screen"],
-  ["enemy.sand-golem", "steal", "common", "game-item.ore"],
-  ["enemy.sand-golem", "steal", "uncommon", "game-item.hi-potion"],
-  ["enemy.sand-golem", "drop", "common", "game-item.hi-potion"],
-  ["enemy.sand-golem", "drop", "uncommon", "game-item.hi-potion"],
-  ["enemy.sand-golem", "drop", "rare", "game-item.hi-potion"],
+  ["enemy.sand-golem", "steal", "common", "game-item.hi-potion"],
+  ["enemy.sand-golem", "steal", "uncommon", "game-item.eye-drops"],
+  ["enemy.sand-golem", "drop", "always", "game-item.potion"],
+  ["enemy.sand-golem", "drop", "common", "game-item.phoenix-down"],
+  ["enemy.sand-golem", "drop", "uncommon", "game-item.annoyntment"],
+  ["enemy.sand-golem", "drop", "rare", "game-item.ether"],
+  ["enemy.sand-golem-core", "steal", "common", "game-item.ore"],
+  ["enemy.sand-golem-core", "steal", "uncommon", "game-item.hi-potion"],
+  ["enemy.sand-golem-core", "drop", "common", "game-item.hi-potion"],
+  ["enemy.sand-golem-core", "drop", "uncommon", "game-item.hi-potion"],
+  ["enemy.sand-golem-core", "drop", "rare", "game-item.hi-potion"],
   ["enemy.zuu", "steal", "common", "game-item.potion"],
   ["enemy.zuu", "steal", "uncommon", "game-item.ore"],
   ["enemy.zuu", "steal", "semi-rare", "game-item.hi-potion"],
@@ -10737,14 +10743,14 @@ const cleyraTrunkLootPrefix = "item-path.disc-2.cleyra.trunk-loot-";
 const cleyraTrunkLootSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.cleyra")?.sections
   .find((section) => section.id === "cleyra-trunk");
 const cleyraTrunkLootStep = cleyraTrunkLootSection?.steps.find((step) => step.id === "cleyra-trunk-enemy-loot");
-if (cleyraTrunkLootExpectations.length !== 30 ||
+if (cleyraTrunkLootExpectations.length !== 36 ||
   itemAcquisitionPaths.filter((path) => path.id.startsWith(cleyraTrunkLootPrefix)).length !== cleyraTrunkLootExpectations.length ||
   !cleyraTrunkLootStep?.text.includes("every drop requires a KO victory") ||
   !cleyraTrunkLootStep.detail?.includes("does not say whether random encounters recur there") ||
   !cleyraTrunkLootStep.detail.includes("Cleyra and its Trunk close after the post-Beatrix departure to the Red Rose") ||
   cleyraTrunkLootStep.objectiveIds?.length ||
   cleyraTrunkLootSources.some((sourceId) => !cleyraTrunkLootSection?.sourceIds.includes(sourceId))) {
-  errors.push("Cleyra Trunk loot guidance must expose all 30 enemy slots, preserve its limited story window, and avoid treating chance-based loot as required completion.");
+  errors.push("Cleyra Trunk loot guidance must expose all 36 body/component enemy slots, preserve its limited story window, and avoid treating chance-based loot as required completion.");
 }
 for (const [enemyId, method, slotName, itemId] of cleyraTrunkLootExpectations) {
   const enemy = enemyRecords.find((record) => record.id === enemyId);
@@ -10775,8 +10781,8 @@ for (const [enemyId, method, slotName, itemId] of cleyraTrunkLootExpectations) {
     cleyraTrunkLootSources.slice(7).some((sourceId) => !cleyraTrunkLootSection?.sourceIds.includes(sourceId))) {
     errors.push(`Cleyra Trunk ${enemyId} ${method} route ${pathSuffix} must match its enemy slot, limited window, KO rule, and source chain.`);
   }
-  if (enemyId === "enemy.sand-golem" && method === "drop" && !path?.notes?.includes("Core")) {
-    errors.push("Sand Golem's Cleyra drop paths must preserve the Core/body reward distinction.");
+  if (["enemy.sand-golem", "enemy.sand-golem-core"].includes(enemyId) && method === "drop" && !path?.notes?.includes("Core")) {
+    errors.push("Sand Golem body/Core Cleyra drop paths must preserve their reward distinction.");
   }
 }
 const burmeciaTypeARecord = enemyRecords.find((enemy) => enemy.id === "enemy.type-a");
@@ -10878,10 +10884,10 @@ if (
 }
 const cleyraChapterEncounters = enemyEncounters.filter((encounter) => encounter.chapterId === "disc-2.cleyra");
 const cleyraPoolExpectations = [
-  { id: "encounter.cleyra-trunk.bottom-sand-base.random-pool", roster: ["enemy.dragonfly", "enemy.sand-golem", "enemy.zuu"] },
-  { id: "encounter.cleyra-trunk.sandfall.random-pool", roster: ["enemy.dragonfly", "enemy.sand-golem"] },
+  { id: "encounter.cleyra-trunk.bottom-sand-base.random-pool", roster: ["enemy.dragonfly", "enemy.sand-golem", "enemy.sand-golem-core", "enemy.zuu"] },
+  { id: "encounter.cleyra-trunk.sandfall.random-pool", roster: ["enemy.dragonfly", "enemy.sand-golem", "enemy.sand-golem-core"] },
   { id: "encounter.cleyra-trunk.path-to-cleyra.random-pool", roster: ["enemy.carrion-worm", "enemy.dragonfly"] },
-  { id: "encounter.cleyra-trunk.sand-fork.random-pool", roster: ["enemy.carrion-worm", "enemy.dragonfly", "enemy.sand-golem"] },
+  { id: "encounter.cleyra-trunk.sand-fork.random-pool", roster: ["enemy.carrion-worm", "enemy.dragonfly", "enemy.sand-golem", "enemy.sand-golem-core"] },
   { id: "encounter.cleyra-trunk.quicksand.random-pool", roster: ["enemy.carrion-worm", "enemy.dragonfly", "enemy.sand-scorpion", "enemy.zuu"] },
 ];
 const sameSortedValues = (left: string[], right: string[]) => [...left].sort().join("|") === [...right].sort().join("|");

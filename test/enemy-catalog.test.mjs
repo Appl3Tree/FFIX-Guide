@@ -1448,7 +1448,7 @@ test("Final Fantasy Wiki cross-checks Early Disc II ordinary-enemy stats while p
     ["enemy.crawler", "ffwiki-crawler-ix", [["level", 10], ["HP", 625], ["MP", 358], ["EXP", 480], ["Gil", 323]], 2],
     ["enemy.carrion-worm", "ffwiki-carrion-worm", [["level", 9], ["HP", 259], ["MP", 345], ["EXP", 329], ["AP", 2], ["Gil", 319]], null],
     ["enemy.dragonfly", "ffwiki-dragonfly", [["level", 8], ["HP", 348], ["MP", 295], ["EXP", 249], ["Gil", 307]], 1],
-    ["enemy.sand-golem", "ffwiki-core-ix", [["level", 11], ["HP", 1091], ["MP", 377], ["EXP", 0], ["Gil", 0]], 0],
+    ["enemy.sand-golem-core", "ffwiki-core-ix", [["level", 11], ["HP", 1091], ["MP", 377], ["EXP", 0], ["Gil", 0]], 0],
     ["enemy.zuu", "ffwiki-zuu", [["level", 8], ["HP", 1149], ["MP", 293], ["EXP", 320], ["AP", 2], ["Gil", 384]], null],
     ["enemy.soldier-a", "ffwiki-soldier-ix", [["level", 10], ["HP", 523], ["MP", 358], ["EXP", 400], ["Gil", 311]], 1],
     ["enemy.type-b", "ffwiki-type-b", [["level", 10], ["HP", 526], ["MP", 361], ["EXP", 373], ["Gil", 321]], 1],
@@ -1469,8 +1469,11 @@ test("Final Fantasy Wiki cross-checks Early Disc II ordinary-enemy stats while p
       assert.ok(!apClaim?.sourceIds.includes(sourceId), `${enemyId} AP should omit ${sourceId}`);
     }
   }
-  const core = enemyRecords.find((entry) => entry.id === "enemy.sand-golem");
-  assert.ok(core?.notes.some((note) => /Core page/.test(note) && /body/.test(note) && /342 HP/.test(note)));
+  const body = enemyRecords.find((entry) => entry.id === "enemy.sand-golem");
+  const core = enemyRecords.find((entry) => entry.id === "enemy.sand-golem-core");
+  assert.deepEqual(body?.stats.map(({ field, value }) => [field, value]), [["level", 11], ["HP", 342], ["MP", 376], ["EXP", 677], ["AP", 2], ["Gil", 589]]);
+  assert.ok(body?.sourceIds.includes("ffwiki-sand-golem"));
+  assert.ok(core?.notes.some((note) => /targetable component/.test(note) && /not an independent random encounter/.test(note)));
 });
 test("Final Fantasy Wiki cross-checks remaining Disc II ordinary-enemy stats and preserves Zombie AP conflict", () => {
   const full = [
@@ -1693,7 +1696,7 @@ test("Disc II ordinary loot tables cross-check agreeing slots and keep conflicti
   const fullyCrossChecked = [
     ["enemy.abomination", "ffwiki-abomination"], ["enemy.dracozombie", "ffwiki-dracozombie"],
     ["enemy.carrion-worm", "ffwiki-carrion-worm"], ["enemy.dragonfly", "ffwiki-dragonfly"],
-    ["enemy.sand-golem", "ffwiki-core-ix"], ["enemy.zuu", "ffwiki-zuu"],
+    ["enemy.sand-golem-core", "ffwiki-core-ix"], ["enemy.zuu", "ffwiki-zuu"],
     ["enemy.type-b", "ffwiki-type-b"], ["enemy.trick-sparrow", "ffwiki-trick-sparrow"],
     ["enemy.crawler", "ffwiki-crawler-ix"], ["enemy.gnoll", "ffwiki-gnoll"],
     ["enemy.ochu", "ffwiki-ochu-ix"], ["enemy.troll", "ffwiki-troll-ix"],
@@ -1702,7 +1705,8 @@ test("Disc II ordinary loot tables cross-check agreeing slots and keep conflicti
     const enemy = enemyRecords.find((entry) => entry.id === enemyId);
     assert.ok([...enemy.steals, ...enemy.drops].filter((slot) => slot.itemId).every((slot) => slot.sourceIds.includes(sourceId) && slot.sourceIds.length >= 2), enemyId);
   }
-  assert.ok(enemyRecords.find((entry) => entry.id === "enemy.sand-golem")?.notes.some((note) => note.includes("Core") && note.includes("body")));
+  assert.ok(enemyRecords.find((entry) => entry.id === "enemy.sand-golem")?.notes.some((note) => note.includes("body's own stats")));
+  assert.ok(enemyRecords.find((entry) => entry.id === "enemy.sand-golem-core")?.notes.some((note) => note.includes("targetable component")));
 
   const soldier = enemyRecords.find((entry) => entry.id === "enemy.soldier-a");
   const soldierCommon = soldier?.steals.find((slot) => slot.slot === "common");
@@ -1770,13 +1774,14 @@ test("Disc I ordinary loot tables cross-check all 32 agreeing enemies and preser
     "enemy.type-c", "enemy.epitaph", "enemy.yan", "enemy.ring-leader", "enemy.armodullahan",
     "enemy.zidane-mirror", "enemy.dagger-mirror", "enemy.vivi-mirror", "enemy.steiner-mirror",
     "enemy.freya-mirror", "enemy.quina-mirror", "enemy.eiko-mirror", "enemy.amarant-mirror",
+    "enemy.sand-golem",
   ]);
   const singleSourceItemSlots = enemyRecords.flatMap((enemy) => [
     ...enemy.steals.map((slot) => ({ enemyId: enemy.id, method: "steal", slot })),
     ...enemy.drops.map((slot) => ({ enemyId: enemy.id, method: "drop", slot })),
   ]).filter(({ slot }) => slot.itemId && slot.sourceIds.length === 1);
   assert.equal(singleSourceItemSlots.filter(({ enemyId }) => !newlyAddedWikiOnlyEnemyIds.has(enemyId)).length, 38);
-  assert.equal(singleSourceItemSlots.filter(({ enemyId }) => newlyAddedWikiOnlyEnemyIds.has(enemyId)).length, 72);
+  assert.equal(singleSourceItemSlots.filter(({ enemyId }) => newlyAddedWikiOnlyEnemyIds.has(enemyId)).length, 78);
 });
 test("remaining single-source boss stats stay single-source only where published tables omit the field", () => {
   const blackWaltz2 = enemyRecords.find((entry) => entry.id === "enemy.black-waltz-2");
@@ -1812,6 +1817,7 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
     "enemy.zidane-mirror", "enemy.dagger-mirror", "enemy.vivi-mirror", "enemy.steiner-mirror",
     "enemy.freya-mirror", "enemy.quina-mirror", "enemy.eiko-mirror", "enemy.amarant-mirror",
     "enemy.ragtime-mouse", "enemy.ragtime-true", "enemy.ragtime-false",
+    "enemy.sand-golem",
   ]);
   const claims = enemyRecords.flatMap((enemy) => enemy.stats
     .filter((stat) => stat.verification === "single-source")
@@ -1821,12 +1827,12 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
   const grouped = Object.fromEntries(Object.entries(Object.groupBy(baselineClaims, ({ enemy }) => `${enemy.kind}:${enemy.chapterId.split(".")[0]}`))
     .map(([key, entries]) => [key, entries.length]));
   assert.equal(baselineClaims.length, 86);
-  assert.equal(newWikiOnlyClaims.length, 80);
+  assert.equal(newWikiOnlyClaims.length, 86);
   assert.ok(newWikiOnlyClaims.every(({ stat }) => stat.sourceIds.length === 1 && stat.sourceIds[0].startsWith("ffwiki-")));
   assert.deepEqual(grouped, {
     "boss:disc-1": 3,
     "ordinary:disc-1": 27,
-    "ordinary:disc-2": 12,
+    "ordinary:disc-2": 11,
     "boss:disc-2": 1,
     "boss:disc-3": 2,
     "boss:disc-4": 2,
@@ -1836,6 +1842,7 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
     "ordinary:disc-3": 8,
     "ordinary:disc-4": 8,
     "component:disc-4": 2,
+    "component:disc-2": 1,
   });
   assert.deepEqual(baselineClaims.filter(({ stat }) => stat.field !== "AP").map(({ enemy, stat }) => `${enemy.id}:${stat.field}=${stat.value}`).sort(), [
     "enemy.amdusias-treno-arena:MP=1568",

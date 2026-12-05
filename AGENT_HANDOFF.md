@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-05
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Ragtime Mouse quiz bestiary slice (Ragtime/True/False; 187 enemies, 252 encounters, 874/874 loot slots, 2,487 paths, 802 sources)
+- **Latest content/QA milestone:** Sand Golem body/Core split (188 enemies, 252 encounters, 880/880 loot slots, 2,493 paths, 803 sources)
 
 ## Goal and constraints
 
@@ -15,6 +15,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 ## Remote and local state
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `e79f21f` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+
+## Latest Sand Golem body/Core milestone
+
+Split the prior combined Sand Golem record into the body and its targetable Core component. The body now retains its own 342 HP, 677 EXP, 2 AP, 589 Gil, six item-bearing slots, and battle rewards; the Core retains 1,091 HP, zero individual rewards, five item-bearing slots, and the battle-ending target semantics. Every modeled Sand Golem formation includes both linked records without presenting the Core as an independent random spawn. Added six Cleyra Trunk routes and exact source provenance. Current totals: 188 partial enemies, 252 encounters, 880/880 linked item slots, 2,493 item paths, and 803 sources. FFIX remains uninstalled with no CrossOver or gameplay access.
 
 ## Latest Ragtime Mouse bestiary milestone
 

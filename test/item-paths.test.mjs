@@ -6209,11 +6209,17 @@ test("Cleyra Trunk enemies have limited-window paths for all item-bearing loot s
     ["enemy.dragonfly", "steal", "uncommon", "game-item.tent"],
     ["enemy.dragonfly", "drop", "common", "game-item.ore"],
     ["enemy.dragonfly", "drop", "uncommon", "game-item.echo-screen"],
-    ["enemy.sand-golem", "steal", "common", "game-item.ore"],
-    ["enemy.sand-golem", "steal", "uncommon", "game-item.hi-potion"],
-    ["enemy.sand-golem", "drop", "common", "game-item.hi-potion"],
-    ["enemy.sand-golem", "drop", "uncommon", "game-item.hi-potion"],
-    ["enemy.sand-golem", "drop", "rare", "game-item.hi-potion"],
+    ["enemy.sand-golem", "steal", "common", "game-item.hi-potion"],
+    ["enemy.sand-golem", "steal", "uncommon", "game-item.eye-drops"],
+    ["enemy.sand-golem", "drop", "always", "game-item.potion"],
+    ["enemy.sand-golem", "drop", "common", "game-item.phoenix-down"],
+    ["enemy.sand-golem", "drop", "uncommon", "game-item.annoyntment"],
+    ["enemy.sand-golem", "drop", "rare", "game-item.ether"],
+    ["enemy.sand-golem-core", "steal", "common", "game-item.ore"],
+    ["enemy.sand-golem-core", "steal", "uncommon", "game-item.hi-potion"],
+    ["enemy.sand-golem-core", "drop", "common", "game-item.hi-potion"],
+    ["enemy.sand-golem-core", "drop", "uncommon", "game-item.hi-potion"],
+    ["enemy.sand-golem-core", "drop", "rare", "game-item.hi-potion"],
     ["enemy.zuu", "steal", "common", "game-item.potion"],
     ["enemy.zuu", "steal", "uncommon", "game-item.ore"],
     ["enemy.zuu", "steal", "semi-rare", "game-item.hi-potion"],
@@ -6235,7 +6241,7 @@ test("Cleyra Trunk enemies have limited-window paths for all item-bearing loot s
     ?.sections.find((entry) => entry.id === "cleyra-trunk");
   const step = section?.steps.find((entry) => entry.id === "cleyra-trunk-enemy-loot");
 
-  assert.equal(expected.length, 30);
+  assert.equal(expected.length, 36);
   assert.match(step?.text ?? "", /every drop requires a KO victory/);
   assert.match(step?.detail ?? "", /does not say whether random encounters recur there/);
   assert.match(step?.detail ?? "", /Cleyra and its Trunk close after the post-Beatrix departure to the Red Rose/);
@@ -6279,7 +6285,7 @@ test("Cleyra Trunk enemies have limited-window paths for all item-bearing loot s
     } else {
       assert.match(path.conditions ?? "", /success is not guaranteed/);
     }
-    if (enemyId === "enemy.sand-golem" && method === "drop") {
+    if (["enemy.sand-golem", "enemy.sand-golem-core"].includes(enemyId) && method === "drop") {
       assert.match(path.notes ?? "", /Core/);
     }
     for (const sourceId of sourceIds) {

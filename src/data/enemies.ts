@@ -412,6 +412,9 @@ function chapterEnemy(record: LocalEnemyInput, chapterId: string, sourceIds: str
     coverage: "partial",
   };
 }
+function componentEnemy(record: LocalEnemyInput, chapterId: string, sourceIds: string[]): EnemyRecord {
+  return { ...chapterEnemy(record, chapterId, sourceIds), kind: "component" };
+}
 
 function localEnemy(record: LocalEnemyInput, additionalSourceIds: string[] = []): EnemyRecord {
   return chapterEnemy(record, mountGulugChapterId, [...mountGulugEnemySources, ...additionalSourceIds]);
@@ -966,13 +969,14 @@ const cleyraEncounters: EnemyEncounter[] = [
     formation: [
       { enemyId: "enemy.dragonfly", quantity: null },
       { enemyId: "enemy.sand-golem", quantity: null },
+      { enemyId: "enemy.sand-golem-core", quantity: null },
       { enemyId: "enemy.zuu", quantity: null },
     ],
     sourceIds: cleyraEncounterSources,
     objectiveIds: [cleyraBlueMagicObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The GameFAQs route gives this room group Dragonfly, Sand Golem, and Zuu. Exact formation combinations and encounter rates are not published; the Sand Golem record's listed stats belong to its Core."],
+    notes: ["The GameFAQs route gives this room group Dragonfly, Sand Golem, and Zuu. Exact formation combinations and encounter rates are not published; the separately modeled Core is targetable inside every Sand Golem and is not an independent random encounter."],
   },
   {
     id: "encounter.cleyra-trunk.sandfall.random-pool",
@@ -983,6 +987,7 @@ const cleyraEncounters: EnemyEncounter[] = [
     formation: [
       { enemyId: "enemy.dragonfly", quantity: null },
       { enemyId: "enemy.sand-golem", quantity: null },
+      { enemyId: "enemy.sand-golem-core", quantity: null },
     ],
     sourceIds: cleyraEncounterSources,
     objectiveIds: [cleyraBlueMagicObjectiveId],
@@ -1016,12 +1021,13 @@ const cleyraEncounters: EnemyEncounter[] = [
       { enemyId: "enemy.carrion-worm", quantity: null },
       { enemyId: "enemy.dragonfly", quantity: null },
       { enemyId: "enemy.sand-golem", quantity: null },
+      { enemyId: "enemy.sand-golem-core", quantity: null },
     ],
     sourceIds: cleyraEncounterSources,
     objectiveIds: [cleyraBlueMagicObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The route lists Carrion Worm, Dragonfly, and Sand Golem here. The Sand Golem Core can be targeted directly with Ice magic; striking its body can trigger counters."],
+    notes: ["The route lists Carrion Worm, Dragonfly, and Sand Golem here. The separately modeled Core is targetable inside every Sand Golem; immobilize the body before attacking the Core to avoid counters."],
   },
   {
     id: "encounter.cleyra-trunk.quicksand.random-pool",
@@ -6761,6 +6767,39 @@ const cleyraEnemyRecords: EnemyRecord[] = [
       "encounter.cleyra-trunk.sandfall.random-pool",
       "encounter.cleyra-trunk.sand-fork.random-pool",
     ],
+    stats: sourcedStats([["level", 11], ["HP", 342], ["MP", 376], ["EXP", 677], ["AP", 2], ["Gil", 589]], ["ffwiki-sand-golem"]),
+    steals: [
+      sourcedLoot("common", "game-item.hi-potion", ["ffwiki-sand-golem"]),
+      sourcedLoot("uncommon", "game-item.eye-drops", ["ffwiki-sand-golem"]),
+      sourcedLoot("semi-rare", null, ["ffwiki-sand-golem"], "Nothing"),
+      sourcedLoot("rare", null, ["ffwiki-sand-golem"], "Nothing"),
+    ],
+    drops: [
+      sourcedLoot("always", "game-item.potion", ["ffwiki-sand-golem"]),
+      sourcedLoot("common", "game-item.phoenix-down", ["ffwiki-sand-golem"]),
+      sourcedLoot("uncommon", "game-item.annoyntment", ["ffwiki-sand-golem"]),
+      sourcedLoot("rare", "game-item.ether", ["ffwiki-sand-golem"]),
+    ],
+    facts: [
+      sourcedFact("type", "Heavy", ["ffwiki-sand-golem"]),
+      sourcedFact("elemental-weakness", "Ice", ["ffwiki-sand-golem"]),
+      sourcedFact("elemental-resistance", "Water (absorbs)", ["ffwiki-sand-golem"]),
+      sourcedFact("status-vulnerability", "None listed", ["ffwiki-sand-golem"]),
+      sourcedFact("attack", "Fira, Sandstorm, and Counter", ["ffwiki-sand-golem"], "The body can counter physical and magical attacks against its Core while animate."),
+    ],
+    blueMagic: [],
+    strategies: [{ title: "Immobilize the body, then destroy the Core", detail: "Reducing the body to zero HP only immobilizes it temporarily. Attack the separately targetable Core while the body is down; destroying the Core ends the battle.", sourceIds: ["ffwiki-sand-golem", "ffwiki-core-ix", "jegged-cleyra"] }],
+    routeObjectiveIds: [],
+    notes: ["This record preserves the Sand Golem body's own stats, rewards, and loot from its dedicated source table. It is paired with enemy.sand-golem-core in every modeled encounter; the Core is not a separate random spawn."],
+  }, cleyraChapterId, [...cleyraEncounterSources, "ffwiki-sand-golem", "ffwiki-core-ix"]),
+  componentEnemy({
+    id: "enemy.sand-golem-core",
+    name: "Core (Sand Golem)",
+    encounterIds: [
+      "encounter.cleyra-trunk.bottom-sand-base.random-pool",
+      "encounter.cleyra-trunk.sandfall.random-pool",
+      "encounter.cleyra-trunk.sand-fork.random-pool",
+    ],
     stats: [
       ...crossCheckedStats([["level", 11], ["HP", 1091], ["MP", 377], ["EXP", 0]], [enemyListSourceId, "ffwiki-core-ix"]),
       ...enemyStats([["AP", 0]]),
@@ -6769,20 +6808,20 @@ const cleyraEnemyRecords: EnemyRecord[] = [
     steals: [enemyLoot("common", "game-item.ore"), enemyLoot("uncommon", "game-item.hi-potion"), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", null, "Nothing")],
     drops: [enemyLoot("always", null, "Nothing"), enemyLoot("common", "game-item.hi-potion"), enemyLoot("uncommon", "game-item.hi-potion"), enemyLoot("rare", "game-item.hi-potion")],
     facts: [
-      enemyFact("type", "None"),
+      enemyFact("type", "Heavy component"),
       enemyFact("elemental-weakness", "Ice"),
       enemyFact("elemental-resistance", "Water (absorbs)"),
       enemyFact("status-vulnerability", "None listed"),
-      sourcedFact("attack", "Body counters", [enemyListSourceId], "Attacking the main body triggers counters; target the Core with Ice-elemental magic."),
+      sourcedFact("attack", "No independent attacks", ["ffwiki-core-ix"], "Attacking the Core while its body is animate can trigger the Sand Golem's counterattack."),
     ],
     blueMagic: [],
-    strategies: [{ title: "Target the Core with Ice magic", detail: "The published stats are for the Core, not the main body. Select the Core directly and use Ice magic; attacking the body can trigger counters. Defeating the Core ends the encounter and grants the body's listed EXP, AP, and Gil rewards.", sourceIds: [enemyListSourceId, "jegged-cleyra"] }],
+    strategies: [{ title: "Destroy this target to end the battle", detail: "Immobilize the Sand Golem body first, then use Ice magic against the Core before it revives the body. Destroying the Core ends the encounter.", sourceIds: [enemyListSourceId, "ffwiki-core-ix", "ffwiki-sand-golem", "jegged-cleyra"] }],
     routeObjectiveIds: [],
     notes: [
-      "GameFAQs explicitly labels 1,091 HP, 377 MP, Level 11, and zero individual rewards as Core statistics; defeating it also defeats the Sand Golem body and awards 677 EXP, 2 AP, and 589 Gil plus possible drops. The record preserves the component/table distinction in its strategy.",
-      "Final Fantasy Wiki's separate Core page corroborates Level, HP, MP, EXP, and Gil but displays no AP; the exact 0 AP claim remains single-source. Its Sand Golem body page's 342 HP and battle rewards are not merged into this Core record.",
+      "GameFAQs explicitly labels 1,091 HP, 377 MP, Level 11, and zero individual rewards as Core statistics. Final Fantasy Wiki corroborates those displayed fields but shows no AP; the exact 0 AP claim remains single-source.",
+      "The Core is a targetable component inside Sand Golem, not an independent random encounter. Its own Ore/Hi-Potion steals and three Hi-Potion drop slots remain distinct from the body's loot and battle rewards.",
     ],
-  }, cleyraChapterId, [...cleyraEnemySources, "ffwiki-core-ix"]),
+  }, cleyraChapterId, [...cleyraEnemySources, "ffwiki-core-ix", "ffwiki-sand-golem"]),
   chapterEnemy({
     id: "enemy.zuu",
     name: "Zuu",
@@ -9554,7 +9593,7 @@ const ordinaryLootCrossCheckSourceIds: Record<string, string> = {
   "enemy.dragonfly": "ffwiki-dragonfly",
   "enemy.gnoll": "ffwiki-gnoll",
   "enemy.ochu": "ffwiki-ochu-ix",
-  "enemy.sand-golem": "ffwiki-core-ix",
+  "enemy.sand-golem-core": "ffwiki-core-ix",
   "enemy.soldier-a": "ffwiki-soldier-ix",
   "enemy.stroper": "ffwiki-stroper-ix",
   "enemy.trick-sparrow": "ffwiki-trick-sparrow",

@@ -9050,6 +9050,20 @@ const cleyraTrunkLootSlots = [
     enemySlug: "sand-golem",
     enemyName: "Sand Golem",
     steals: [
+      { slot: "common", itemId: "game-item.hi-potion" },
+      { slot: "uncommon", itemId: "game-item.eye-drops" },
+    ],
+    drops: [
+      { slot: "always", itemId: "game-item.potion" },
+      { slot: "common", itemId: "game-item.phoenix-down" },
+      { slot: "uncommon", itemId: "game-item.annoyntment" },
+      { slot: "rare", itemId: "game-item.ether" },
+    ],
+  },
+  {
+    enemySlug: "sand-golem-core",
+    enemyName: "Sand Golem Core",
+    steals: [
       { slot: "common", itemId: "game-item.ore" },
       { slot: "uncommon", itemId: "game-item.hi-potion" },
     ],
@@ -9100,6 +9114,11 @@ const cleyraTrunkEncounterIdsFor = (enemySlug: string) => {
       encounter.formation.some((member) => member.enemyId === enemyId))
     .map((encounter) => encounter.id);
 };
+const cleyraTrunkLootPathSources = (enemySlug: string, method: "steal" | "drop", slotName: EnemyTableSlot) => {
+  const enemy = enemyRecords.find((entry) => entry.id === `enemy.${enemySlug}`);
+  const slot = (method === "steal" ? enemy?.steals : enemy?.drops)?.find((entry) => entry.slot === slotName);
+  return [...new Set([...cleyraTrunkLootSources, ...(enemy?.sourceIds ?? []), ...(slot?.sourceIds ?? [])])];
+};
 const cleyraTrunkLootPaths: ItemAcquisitionPath[] = cleyraTrunkLootSlots.flatMap((enemy) => [
   ...enemy.steals.map((entry) => ({
     id: `item-path.disc-2.cleyra.trunk-loot-${enemy.enemySlug}-${entry.itemId.replace("game-item.", "")}-${entry.slot}-steal`,
@@ -9113,7 +9132,7 @@ const cleyraTrunkLootPaths: ItemAcquisitionPath[] = cleyraTrunkLootSlots.flatMap
     enemyId: `enemy.${enemy.enemySlug}`,
     enemyLootSlot: entry.slot,
     encounterIds: cleyraTrunkEncounterIdsFor(enemy.enemySlug),
-    sourceIds: cleyraTrunkLootSources,
+    sourceIds: cleyraTrunkLootPathSources(enemy.enemySlug, "steal", entry.slot),
   })),
   ...enemy.drops.map((entry) => ({
     id: `item-path.disc-2.cleyra.trunk-loot-${enemy.enemySlug}-${entry.itemId.replace("game-item.", "")}-${entry.slot}-drop`,
@@ -9125,15 +9144,17 @@ const cleyraTrunkLootPaths: ItemAcquisitionPath[] = cleyraTrunkLootSlots.flatMap
     conditions: entry.slot === "always"
       ? `On a KO victory during the Cleyra story visit, ${enemy.enemyName}'s Always drop slot yields this item in the Trunk.`
       : `On a KO victory during the Cleyra story visit, ${enemy.enemyName}'s ${entry.slot} Trunk drop slot can yield this item; the slot is conditional.`,
-    notes: enemy.enemySlug === "sand-golem"
-      ? "The enemy table states that Sand Golem's listed statistics are for its Core; defeating the Core also defeats the body, which can award the listed drops. All enemy drops require KO, and the Trunk closes after the post-Beatrix departure to the Red Rose."
-      : entry.slot === "always"
-        ? "The enemy table marks this as an Always drop, subject to the KO requirement for enemy drops. The Trunk closes after the post-Beatrix departure to the Red Rose."
-        : "The enemy table marks this as a conditional drop; non-KO victories award no drops. The Trunk closes after the post-Beatrix departure to the Red Rose.",
+    notes: enemy.enemySlug === "sand-golem-core"
+      ? "This loot belongs to the targetable Core inside Sand Golem. Destroying the Core ends the encounter; its slots are distinct from the body's loot and rewards. All enemy drops require KO, and the Trunk closes after the post-Beatrix departure to the Red Rose."
+      : enemy.enemySlug === "sand-golem"
+        ? "This loot belongs to the Sand Golem body table. Destroying its separately modeled Core ends the encounter and awards the body's battle rewards. All enemy drops require KO, and the Trunk closes after the post-Beatrix departure to the Red Rose."
+        : entry.slot === "always"
+          ? "The enemy table marks this as an Always drop, subject to the KO requirement for enemy drops. The Trunk closes after the post-Beatrix departure to the Red Rose."
+          : "The enemy table marks this as a conditional drop; non-KO victories award no drops. The Trunk closes after the post-Beatrix departure to the Red Rose.",
     enemyId: `enemy.${enemy.enemySlug}`,
     enemyLootSlot: entry.slot,
     encounterIds: cleyraTrunkEncounterIdsFor(enemy.enemySlug),
-    sourceIds: cleyraTrunkLootSources,
+    sourceIds: cleyraTrunkLootPathSources(enemy.enemySlug, "drop", entry.slot),
   })),
 ]);
 

@@ -2608,6 +2608,14 @@ export const sources = [
     notes: "Independent Sand Golem Core page reporting Level 11, 1,091 HP, 377 MP, 0 EXP, and 0 Gil, with no displayed AP. Corroborates the five displayed Core stats; the existing 0 AP claim remains single-source. The separate Sand Golem body page reports Level 11, 342 HP, 376 MP, 677 EXP, 2 AP, and 589 Gil and is not merged into the Core record.",
   },
   {
+    id: "ffwiki-sand-golem",
+    title: "Sand Golem (Final Fantasy IX)",
+    publisher: "Final Fantasy Wiki",
+    url: "https://finalfantasy.fandom.com/wiki/Sand_Golem",
+    accessed: "2026-12-05",
+    notes: "Separate Sand Golem body table reporting Level 11, 342 HP, 376 MP, 677 EXP, 2 AP, 589 Gil, and body-specific loot. The body can be immobilized but not permanently defeated directly; destroying its separately modeled Core ends the battle.",
+  },
+  {
     id: "ffwiki-zuu",
     title: "Zuu (Final Fantasy IX)",
     publisher: "Final Fantasy Wiki",
