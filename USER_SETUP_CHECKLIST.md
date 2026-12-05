@@ -1,3 +1,5 @@
+**Latest published-source Tiger Fangs checkpoint (2026-12-05):** No owner setup changed. Reclassified Caves of Narshe's Disc IV Daguerreo listing as `limited-window` while preserving the safe Disc III checkpoint, seller/price conflicts, and unverified live stock/release parity. FFIX remains uninstalled with no CrossOver or gameplay access.
+
 **Latest published-source Zorlin Shape checkpoint (2026-12-05):** No owner setup changed. Reclassified Caves of Narshe's Disc IV Daguerreo listing as `limited-window` while preserving seller-table and price conflicts plus unverified live stock/release parity. FFIX remains uninstalled with no CrossOver or gameplay access.
 
 **Latest published-source Gold Choker checkpoint (2026-12-05):** No owner setup changed. Reclassified the disputed Daguerreo recipe as a source-reported Disc III `limited-window` while preserving seller-table omissions and unverified active stock/release parity. FFIX remains uninstalled with no CrossOver or gameplay access.

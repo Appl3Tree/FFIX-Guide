@@ -1,3 +1,5 @@
+**Latest B02/B05 Disc IV Tiger Fangs timing resolution (2026-12-05):** Modeled the directly dated Caves of Narshe Disc IV opportunity as `limited-window` while retaining all pre-Terra/Disc III cutoff evidence, the price conflict, and the safe Disc III purchase instruction. This is published-source timing, not verified live stock.
+
 **Latest B02/B05 Disc IV Zorlin Shape timing resolution (2026-12-05):** Modeled Caves of Narshe's directly dated Disc IV Daguerreo claim as a `limited-window` route while preserving same-publisher lineage, extensive Disc III/omission counterevidence, and the 2,300/6,000-Gil price conflict. Active stock and release/build parity remain unverified.
 
 **Latest B02/B05 Daguerreo Gold Choker timing resolution (2026-12-05):** Separated dated opportunity from live-stock certainty. Explicit Disc III positive rows support a `limited-window` Daguerreo route; extensive table omissions preserve the seller conflict and displayed-menu check. FF9Guide.info remains marked derivative of Final Fantasy Wiki.

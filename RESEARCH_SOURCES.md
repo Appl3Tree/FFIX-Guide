@@ -1,3 +1,9 @@
+## Disc IV Tiger Fangs timing resolution (2026-12-05)
+
+- Caves of Narshe's directly labeled Disc IV Daguerreo map lists Tiger Fangs for 13,500 Gil, supporting a published Disc IV opportunity; its claws page is same-publisher support.
+- Reclassified that opportunity as `limited-window`. GameFAQs, RPGClassics, Cour89, Rapla, Opa-Til, Gamers Wiki, Final Fantasy Wiki, Jinsoku, TozAnarkand, Gamer Guides, FFUniverse, DrSlice, Jegged, Neoseeker, and skasch date the sale to Disc III, omit it from changed Disc IV stock, or infer a pre-Disc-IV cutoff.
+- Preserved GameFAQs' 8,000-Gil conflict against the 13,500-Gil item/weapon-table price. Disc III remains the safe checkpoint; active stock and release/build parity remain unverified. No gameplay or CrossOver access occurred.
+
 ## Disc IV Zorlin Shape timing resolution (2026-12-05)
 
 - Caves of Narshe's item page and directly labeled Disc IV Daguerreo map table both list Zorlin Shape for 6,000 Gil; they are same-publisher evidence rather than independent corroboration.

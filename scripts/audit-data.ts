@@ -5068,7 +5068,7 @@ const duelClawsRecipe = synthesisRecipes.find((recipe) => recipe.id === "synthes
 const duelClawsSynthesisPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.duel-claws-synthesis");
 const dragonClawsChocographPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.on-the-high-seas.dragons-claws-chocograph-7");
 const tigerFangsShopPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3-stock.daguerreo.tiger-fangs");
-const tigerFangsDisc4CandidatePath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.tiger-fangs-daguerreo-candidate");
+const tigerFangsDisc4CandidatePath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.tiger-fangs-daguerreo-shop");
 const ffwikiTigerFangsSource = sources.find((source) => source.id === "ffwiki-tiger-fangs");
 const jinsokuTigerFangsSource = sources.find((source) => source.id === "jinsoku-limited-items");
 const skaschTigerFangsSource = sources.find((source) => source.id === "skasch-perfect-save-guide");
@@ -5173,7 +5173,7 @@ if (!deathguiseWarning?.classification.includes("missable-opportunity") ||
   !tigerFangsShopPath.sourceIds.includes("kamigame-tiger-fangs") ||
   !tigerFangsDisc4CandidatePath || tigerFangsDisc4CandidatePath.itemId !== "game-item.tiger-fangs" ||
   tigerFangsDisc4CandidatePath.chapterId !== "disc-4.return-to-gaia" || tigerFangsDisc4CandidatePath.method !== "shop" ||
-  tigerFangsDisc4CandidatePath.availability !== "window-unverified" || tigerFangsDisc4CandidatePath.cost?.amount !== 13500 ||
+  tigerFangsDisc4CandidatePath.availability !== "limited-window" || tigerFangsDisc4CandidatePath.cost?.amount !== 13500 ||
   !tigerFangsDisc4CandidatePath.sourceIds.includes("cavesofnarshe-ff9-disc-4-map") ||
   !tigerFangsDisc4CandidatePath.sourceIds.includes("jegged-fist-weapons") ||
   !tigerFangsDisc4CandidatePath.sourceIds.includes("cour89-daguerreo-shops") ||
@@ -5186,16 +5186,14 @@ if (!deathguiseWarning?.classification.includes("missable-opportunity") ||
   !tigerFangsDisc4CandidatePath.sourceIds.includes("kamigame-tiger-fangs") ||
   !tigerFangsDisc4CandidatePath.sourceIds.includes("gamefaqs-daguerreo-71891") ||
   !tigerFangsDisc4CandidatePath.sourceIds.includes("skasch-perfect-save-guide") ||
-  !tigerFangsDisc4CandidatePath.conditions.includes("DrSlice lists a 13,500-Gil Tiger Fangs in Daguerreo's Disk 3 inventory") ||
-  !tigerFangsDisc4CandidatePath.conditions.includes("GameFAQs' directly opened PlayStation Equipment List row lists Daguerreo on Disc III only") ||
-  !tigerFangsDisc4CandidatePath.conditions.includes("Jegged's Fist Weapons item page lists the Disc III purchase but is not a Disc IV inventory table") ||
-  !tigerFangsDisc4CandidatePath.conditions.includes("Neoseeker's indexed item guide lists the 13,500-Gil purchase on Disc III") ||
-  !tigerFangsDisc4CandidatePath.conditions.includes("Kamigame confirms Daguerreo and the same price without dating stock") ||
-  !tigerFangsDisc4CandidatePath.conditions.includes("Cour89's Disc III table lists the item at 13,500 Gil, then its Disc IV table lists changed stock without Tiger Fangs") ||
-  !tigerFangsDisc4CandidatePath.conditions.includes("does not verify this stock behavior by release/build") ||
-  !tigerFangsDisc4CandidatePath.conditions.includes("Rapla's Japanese shop_03 table marks the 13,500-Gil Daguerreo sale as limited to before entering Terra") ||
-  !tigerFangsDisc4CandidatePath.conditions.includes("none resolves the positive Caves of Narshe Disc IV listing") ||
-  !tigerFangsDisc4CandidatePath.conditions.includes("this implies a Disc III cutoff, but it is an inference from the table context rather than direct stock evidence") ||
+  !tigerFangsDisc4CandidatePath.conditions.includes("DrSlice") ||
+  !tigerFangsDisc4CandidatePath.conditions.includes("GameFAQs") ||
+  !tigerFangsDisc4CandidatePath.conditions.includes("Jegged") ||
+  !tigerFangsDisc4CandidatePath.conditions.includes("Neoseeker") ||
+  !tigerFangsDisc4CandidatePath.conditions.includes("Cour89") ||
+  !tigerFangsDisc4CandidatePath.conditions.includes("Rapla") ||
+  !tigerFangsDisc4CandidatePath.conditions.includes("source-reported Disc IV opportunity") ||
+  !tigerFangsDisc4CandidatePath.conditions.includes("Disc III remains the safe purchase checkpoint") ||
   !tigerFangsDisc4CandidatePath.walkthroughObjectiveIds?.includes("disc-4.return-to-gaia.updated-shops") ||
   !tigerFangsDisc4CandidatePath.walkthroughObjectiveIds.includes("disc-4.memoria.deathguise-steals") ||
   !hadesElixirDropPath?.walkthroughObjectiveIds?.includes("disc-4.memoria.deathguise-steals") ||
@@ -16956,9 +16954,9 @@ if (
   !zorlinShapeDisc3Path?.sourceIds.includes("gamerswiki-limited-items") ||
   !zorlinShapeItem?.sourceIds.includes("gamefaqs-equipment-33383") ||
   !zorlinShapeItem?.sourceIds.includes("gamerswiki-limited-items") ||
-  tigerFangsDisc4CandidatePath?.availability !== "window-unverified" ||
-  !tigerFangsDisc4CandidatePath.conditions?.includes("Gamers Wiki's Disc III-only shop-equipment list") ||
-  !tigerFangsDisc4CandidatePath.conditions?.includes("GameFAQs' directly opened PlayStation Equipment List row lists Daguerreo on Disc III only") ||
+  tigerFangsDisc4CandidatePath?.availability !== "limited-window" ||
+  !tigerFangsDisc4CandidatePath.conditions?.includes("source-reported Disc IV opportunity") ||
+  !tigerFangsDisc4CandidatePath.conditions?.includes("Disc III remains the safe purchase checkpoint") ||
   !tigerFangsDisc4CandidatePath.sourceIds.includes("gamerswiki-limited-items") ||
   !tigerFangsShopPath?.sourceIds.includes("gamerswiki-limited-items") ||
   !tigerFangsItem?.sourceIds.includes("gamerswiki-limited-items") ||
@@ -16973,7 +16971,7 @@ if (
   !sources.find((source) => source.id === "gamefaqs-equipment-33383")?.notes.includes("the directly opened item row names Daguerreo on Disc III only") ||
   !gamersWikiLimitedItemsLink
 ) {
-  errors.push("Gamers Wiki's Disc III-only Zorlin Shape and Tiger Fangs rows must remain linked across the conflicted Disc IV routes, Disc III paths, items, objective, walkthrough, and citations; Zorlin Shape may retain Caves of Narshe's limited Disc IV window without claiming live stock.");
+  errors.push("Gamers Wiki's Disc III-only Zorlin Shape and Tiger Fangs rows must remain linked across the conflicted Disc IV routes, Disc III paths, items, objective, walkthrough, and citations; both Caves of Narshe routes may retain limited Disc IV windows without claiming live stock.");
 }
 const finalStockAbilityWarning = missablesById.get("missable.disc-3.preparing-to-leave.final-stock-ability-review");
 const finalStockAbilityObjective = objectives.find((objective) => objective.id === "disc-3.preparing-to-leave.final-stock-ability-review");
@@ -17051,7 +17049,7 @@ const finalStockAbilityPaths = [
   { id: "item-path.disc-3.forgotten-continent.oeilvert-diamond-sword", itemId: "game-item.diamond-sword" },
   { id: "item-path.disc-3-stock.esto-gaza.scissor-fangs", itemId: "game-item.scissor-fangs" },
   { id: "item-path.disc-3-stock.daguerreo.tiger-fangs", itemId: "game-item.tiger-fangs" },
-  { id: "item-path.disc-4.return-to-gaia.tiger-fangs-daguerreo-candidate", itemId: "game-item.tiger-fangs" },
+  { id: "item-path.disc-4.return-to-gaia.tiger-fangs-daguerreo-shop", itemId: "game-item.tiger-fangs" },
 ].map(({ id, itemId }) => ({ id, itemId, path: itemAcquisitionPaths.find((candidate) => candidate.id === id) }));
 const finalStockWeaponRoutes = [
   { id: "item-path.disc-3-stock.esto-gaza.flame-saber", itemId: "game-item.flame-saber" },
@@ -20779,7 +20777,7 @@ const raplaWeaponCrosswalkPathIds = new Set([
   "item-path.disc-3.forgotten-continent.magic-racket-oeilvert-mogshop",
   "item-path.disc-3.desert-palace.magic-racket-mogshop",
   "item-path.disc-3.lost-continent.magic-racket-esto-gaza-shop",
-  "item-path.disc-4.return-to-gaia.tiger-fangs-daguerreo-candidate",
+  "item-path.disc-4.return-to-gaia.tiger-fangs-daguerreo-shop",
   "item-path.disc-3.portal-to-another-world.zorlin-shape-pandemonium-mogshop",
   "item-path.disc-3.ipsens-castle.taharka-mythril-claws-steal",
   "item-path.disc-1.lindblum.freya-starting-javelin",

@@ -7373,7 +7373,7 @@ test("Cour89's Daguerreo tables add modern-guide counterevidence without resolvi
   const skaschSource = sources.find((entry) => entry.id === "skasch-perfect-save-guide");
   const item = gameItems.find((entry) => entry.id === "game-item.tiger-fangs");
   const disc3Path = itemAcquisitionPaths.find((entry) => entry.id === "item-path.disc-3-stock.daguerreo.tiger-fangs");
-  const disc4Path = itemAcquisitionPaths.find((entry) => entry.id === "item-path.disc-4.return-to-gaia.tiger-fangs-daguerreo-candidate");
+  const disc4Path = itemAcquisitionPaths.find((entry) => entry.id === "item-path.disc-4.return-to-gaia.tiger-fangs-daguerreo-shop");
   const shopObjective = objectives.find((entry) => entry.id === "disc-4.return-to-gaia.updated-shops");
   const finalStockObjective = objectives.find((entry) => entry.id === "disc-3.preparing-to-leave.final-stock-ability-review");
   const deathguiseWarning = missables.find((entry) => entry.id === "missable.disc-4.memoria.deathguise-steals");
@@ -7398,13 +7398,13 @@ test("Cour89's Daguerreo tables add modern-guide counterevidence without resolvi
   assert.ok(disc3Path?.sourceIds.includes("cour89-daguerreo-shops"));
   assert.ok(disc3Path?.sourceIds.includes("skasch-perfect-save-guide"));
   assert.match(disc3Path?.conditions ?? "", /skasch's perfect-save guide defines items unavailable to buy on Disc IV as missable/);
-  assert.equal(disc4Path?.availability, "window-unverified");
+  assert.equal(disc4Path?.availability, "limited-window");
   assert.ok(disc4Path?.sourceIds.includes("cavesofnarshe-ff9-disc-4-map"));
   assert.ok(disc4Path?.sourceIds.includes("cour89-daguerreo-shops"));
   assert.ok(disc4Path?.sourceIds.includes("gamefaqs-daguerreo-71891"));
   assert.ok(disc4Path?.sourceIds.includes("skasch-perfect-save-guide"));
-  assert.match(disc4Path?.conditions ?? "", /Cour89's Disc III table lists the item at 13,500 Gil, then its Disc IV table lists changed stock without Tiger Fangs/);
-  assert.match(disc4Path?.conditions ?? "", /this implies a Disc III cutoff, but it is an inference from the table context rather than direct stock evidence/);
+  assert.match(disc4Path?.conditions ?? "", /Cour89.*omit it from changed Disc IV stock/);
+  assert.match(disc4Path?.conditions ?? "", /Disc III remains the safe purchase checkpoint/);
   assert.ok(item?.sourceIds.includes("cour89-daguerreo-shops"));
   assert.ok(shopObjective?.sourceIds.includes("cour89-daguerreo-shops"));
   assert.ok(finalStockObjective?.sourceIds.includes("cour89-daguerreo-shops"));

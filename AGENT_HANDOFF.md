@@ -16,6 +16,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `e79f21f` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
+## Latest Disc IV Tiger Fangs timing milestone
+
+Reclassified Caves of Narshe's 13,500-Gil Disc IV Daguerreo Tiger Fangs route from `window-unverified` to `limited-window`. Its directly labeled map supports a published Disc IV opportunity, while numerous sources date the sale to Disc III or omit it from changed Disc IV stock. GameFAQs also reports 8,000 Gil against the 13,500-Gil item/weapon-table price. The guide preserves seller and price conflicts, keeps Disc III as the safe purchase checkpoint, and requires a displayed-stock check. FFIX remains uninstalled with no CrossOver or gameplay access.
+
 ## Latest Disc IV Zorlin Shape timing milestone
 
 Reclassified Caves of Narshe's 6,000-Gil Disc IV Daguerreo Zorlin Shape route from `window-unverified` to `limited-window`. Its item page and directly labeled Disc IV map table agree but share one publisher. Numerous other published tables date the sale to Disc III or omit it from changed Disc IV stock, and GameFAQs has a 2,300/6,000-Gil price conflict. The guide preserves those seller and price conflicts and requires a displayed-stock check; active stock and release/build parity remain unverified. FFIX remains uninstalled with no CrossOver or gameplay access.
