@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-04
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** B05 game item source-array ownership guard (332/332 independent source lists; 295/295 tests)
+- **Latest content/QA milestone:** B05 acquisition-path source-array ownership guard (2,404/2,404 independent source lists)
 
 ## Goal and constraints
 
@@ -14,13 +14,13 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 ## Remote and local state
 
-The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `125bdd4` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `a9c86a8` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
 ## Latest completed content and verification work
 
-1. **Game-item source ownership:** Audit found two shared `sourceIds` array identities covering 12 item records (Green Beret/Gold Armor/Judo Uniform and nine Disc IV shop items). `gameItems` now copies and deduplicates every final source list, so all 332 item records own independent arrays.
-2. **Permanent guards:** `scripts/audit-data.ts` and `test/item-paths.test.mjs` reject any two game items sharing a mutable `sourceIds` instance, in addition to the existing duplicate-value checks. This prevents one item enrichment from mutating unrelated records.
-3. **Verification:** A direct runtime check reports 332 items and 332 source-array identities with zero duplicate source IDs. Full `npm test` passes 295/295; lint, typecheck, 0-error audit (191 warnings), production build, and `git diff --check` pass. No catalog fact or source role changed.
+1. **Acquisition-path source ownership:** Runtime audit found 87 shared `sourceIds` array identities spanning 521 of 2,404 acquisition paths. Final path normalization now copies/deduplicates every source list; all 2,404 paths own independent arrays.
+2. **Permanent guards:** `scripts/audit-data.ts` and `test/item-paths.test.mjs` reject shared mutable path source arrays and duplicate source IDs. This extends the existing 332/332 game-item ownership guard across the complete item model.
+3. **Verification:** Direct runtime check reports 2,404 paths and 2,404 source-array identities with zero duplicate IDs. Focused item-path tests pass 132/132; lint, typecheck, 0-error audit (191 warnings), production build, and `git diff --check` pass. No acquisition fact, source role, or availability changed.
 
 ## Checks already run
 
@@ -28,8 +28,8 @@ The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.gi
 - `npm run audit:data` — passed (0 errors, 191 coverage warnings; 802/802 enemy item slots linked).
 - `npm run typecheck` — passed.
 - `npm run lint` — passed.
-- `npm test` — passed (295/295 tests, 0 failures).
-- `npm run build` — passed (main 1,043.07 kB / 254.86 kB gzip; items 1,792.93 kB / 244.77 kB gzip; existing large-chunk advisory remains).
+- Focused item-path tests — passed (132/132 tests, 0 failures); prior full suite remains 295/295.
+- `npm run build` — passed (main 1,043.07 kB / 254.86 kB gzip; items 1,792.89 kB / 244.76 kB gzip; existing large-chunk advisory remains).
 - `git diff --check` — passed.
 - Live Chromium mobile keyboard audit — passed at 320 px: closed drawer hidden from Tab order; Open navigation -> Close navigation focus on Enter; Close navigation -> Open navigation focus restoration on Enter; skip link focuses `#main-content` while preserving `#walkthrough`; zero WCAG A/AA axe violations and zero horizontal overflow.
 - B10 cloud schema/reconciliation tests — passed (14/14). `npm run test:rules` did not start because Java is unavailable; prior 5/5 Firestore emulator evidence is historical and production Rules remain unverified.

@@ -9,6 +9,7 @@ import { synthesisRecipes } from "../src/data/synthesis.ts";
 import { walkthroughChapters } from "../src/data/walkthrough.ts";
 test("all game items and acquisition paths own unique source lists and list each source once", () => {
   assert.equal(new Set(gameItems.map((item) => item.sourceIds)).size, gameItems.length);
+  assert.equal(new Set(itemAcquisitionPaths.map((path) => path.sourceIds)).size, itemAcquisitionPaths.length);
   for (const item of gameItems) assert.equal(new Set(item.sourceIds).size, item.sourceIds.length, item.id);
   for (const path of itemAcquisitionPaths) assert.equal(new Set(path.sourceIds).size, path.sourceIds.length, path.id);
 });

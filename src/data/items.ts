@@ -22472,9 +22472,10 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
       ...(isEliteGrindLabDisc4BlackCatPath ? ["elitegrindlab-synthesis"] : []),
     ])],
   };
-}).map((path) => path.sourceIds.length === new Set(path.sourceIds).size
-  ? path
-  : { ...path, sourceIds: [...new Set(path.sourceIds)] });
+}).map((path) => {
+  const sourceIds = [...new Set(path.sourceIds)];
+  return { ...path, sourceIds };
+});
 
 type ItemInventoryTargetDraft = Omit<ItemInventoryTarget, "basis">;
 
