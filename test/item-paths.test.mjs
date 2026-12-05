@@ -4502,7 +4502,7 @@ test("Chocograph rewards, Hot & Cold Ore, Venetia Shield chest, Kupo Nut ATE, an
 });
 test("remaining single-source item paths are limited to explicit starting-equipment omissions, Disc IV FFMASTER-only candidates, unsupported recovery claims, and FFWiki-only new-enemy loot slots", () => {
   const newlyAddedWikiOnlyEnemyIds = new Set([
-    "enemy.type-c", "enemy.epitaph", "enemy.yan", "enemy.ring-leader", "enemy.armodullahan",
+    "enemy.type-c", "enemy.epitaph", "enemy.yan", "enemy.ring-leader",
     "enemy.zidane-mirror", "enemy.dagger-mirror", "enemy.vivi-mirror", "enemy.steiner-mirror",
     "enemy.freya-mirror", "enemy.quina-mirror", "enemy.eiko-mirror", "enemy.amarant-mirror",
   ]);
@@ -4528,7 +4528,7 @@ test("remaining single-source item paths are limited to explicit starting-equipm
   const nonNewEnemySingleSourcePaths = singleSourcePaths.filter((path) => !path.enemyId || !newlyAddedWikiOnlyEnemyIds.has(path.enemyId));
   const newEnemySingleSourcePaths = singleSourcePaths.filter((path) => path.enemyId && newlyAddedWikiOnlyEnemyIds.has(path.enemyId));
   assert.deepEqual(nonNewEnemySingleSourcePaths.map((path) => path.id).sort(), expected);
-  assert.equal(newEnemySingleSourcePaths.length, 68);
+  assert.equal(newEnemySingleSourcePaths.length, 65);
   assert.ok(newEnemySingleSourcePaths.every((path) => path.sourceIds[0].startsWith("ffwiki-")));
   assert.ok(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.alexandria.dagger-zidane-starting-equipment")?.sourceIds.includes("ffwiki-dagger-weapon"));
   assert.deepEqual(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.cachusha-black-mage-village-synthesis")?.sourceIds, ["ffmaster-synthesis"]);

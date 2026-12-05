@@ -333,7 +333,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-journey-to-outer-continent-71891",
       "jegged-fossil-roo",
       "ffwiki-armodullahan",
-      "ign-armodullahan"
+      "ign-armodullahan",
+      "cour89-armodullahan"
     ],
     "encounterIds": [
       "encounter.fossil-roo.armodullahan-chase"
@@ -343,14 +344,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.ore",
         "sourceIds": [
-          "ffwiki-armodullahan"
+          "ffwiki-armodullahan",
+          "cour89-armodullahan"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "ffwiki-armodullahan"
+          "ffwiki-armodullahan",
+          "cour89-armodullahan"
         ]
       },
       {
@@ -358,14 +361,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "ffwiki-armodullahan"
+          "ffwiki-armodullahan",
+          "cour89-armodullahan"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "ffwiki-armodullahan"
+          "ffwiki-armodullahan",
+          "cour89-armodullahan"
         ]
       }
     ],
@@ -375,7 +380,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "ffwiki-armodullahan"
+          "ffwiki-armodullahan",
+          "cour89-armodullahan"
         ]
       },
       {
@@ -383,7 +389,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "ffwiki-armodullahan"
+          "ffwiki-armodullahan",
+          "cour89-armodullahan"
         ]
       },
       {
@@ -391,7 +398,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "ffwiki-armodullahan"
+          "ffwiki-armodullahan",
+          "cour89-armodullahan"
         ]
       },
       {
@@ -399,7 +407,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "ffwiki-armodullahan"
+          "ffwiki-armodullahan",
+          "cour89-armodullahan"
         ]
       }
     ]
@@ -1007,7 +1016,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "rpgsite-ragtime-mouse",
       "rpgclassics-ragtime-mouse",
       "cour89-ragtime-quiz",
-      "ffwiki-ragtime-mouse"
+      "ffwiki-ragtime-mouse",
+      "cour89-ragtime-mouse"
     ],
     "encounterIds": [
       "encounter.ragtime-mouse.world-map-forest-quiz"
@@ -1020,7 +1030,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "name": "True (Ragtime answer target)",
     "sourceIds": [
       "ffwiki-ragtime-mouse",
-      "ffwiki-ragtime-true"
+      "ffwiki-ragtime-true",
+      "cour89-ragtime-true"
     ],
     "encounterIds": [
       "encounter.ragtime-mouse.world-map-forest-quiz"
@@ -1033,7 +1044,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "name": "False (Ragtime answer target)",
     "sourceIds": [
       "ffwiki-ragtime-mouse",
-      "ffwiki-ragtime-false"
+      "ffwiki-ragtime-false",
+      "cour89-ragtime-false"
     ],
     "encounterIds": [
       "encounter.ragtime-mouse.world-map-forest-quiz"

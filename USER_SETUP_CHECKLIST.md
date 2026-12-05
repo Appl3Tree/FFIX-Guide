@@ -1,3 +1,5 @@
+**Latest B04 Armodullahan and Ragtime Mouse/True/False cross-check (2026-12-05):** No owner setup changed. Added four directly read Cour89 bestiary sources for Armodullahan and the Ragtime Mouse trio; no gameplay or CrossOver access occurred.
+
 **Latest B04 opening-stage and Prison Cage captive cross-check (2026-12-05):** No owner setup changed. Added nine directly read Cour89 bestiary sources for opening-stage and Prison Cage captive records; no gameplay or CrossOver access occurred.
 
 **Latest B04 Sand Golem, Maliris [B], and Treno arena cross-check (2026-12-05):** No owner setup changed. Added six directly read Cour89 bestiary sources to cross-check Sand Golem, Crystal Maliris [B], and all four Treno arena forms; no gameplay or CrossOver access occurred.

@@ -4985,6 +4985,12 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://www.ign.com/wikis/final-fantasy-ix/Armodullahan"
   },
   {
+    "id": "cour89-armodullahan",
+    "title": "Armodullahan — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/082.php"
+  },
+  {
     "id": "ffwiki-zidane-mirror",
     "title": "Zidane (Mirror)",
     "publisher": "Final Fantasy Wiki",
@@ -5049,6 +5055,24 @@ export const sourceLinks: SourceLink[] = [
     "title": "False — Ragtime Mouse answer target",
     "publisher": "Final Fantasy Wiki",
     "url": "https://finalfantasy.fandom.com/wiki/False"
+  },
+  {
+    "id": "cour89-ragtime-mouse",
+    "title": "Ragtime Mouse — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/163.php"
+  },
+  {
+    "id": "cour89-ragtime-true",
+    "title": "True (Maru) — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/164.php"
+  },
+  {
+    "id": "cour89-ragtime-false",
+    "title": "False (Batsu) — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/165.php"
   },
   {
     "id": "ffwiki-running-shoes",

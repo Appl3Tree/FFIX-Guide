@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-05
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Cour89 cross-check of opening-stage and Prison Cage captive forms (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 844 sources)
+- **Latest content/QA milestone:** Cour89 cross-check of Armodullahan and Ragtime Mouse/True/False (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 848 sources)
 
 ## Goal and constraints
 
@@ -15,6 +15,12 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 ## Remote and local state
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` contains later unpushed source-research and QA commits. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+
+## Latest B04 Armodullahan and Ragtime Mouse/True/False cross-check
+
+Directly read four Cour89 Japanese monster pages (`082`, `163`, `164`, `165`) to eliminate all remaining single-source boss loot slots across the entire catalog and resolve 13 more single-source stats:
+- `enemy.armodullahan` (`082`): cross-checked Level 13, 4,598 MP, 474 Gil, and all three steals (Ore/Hi-Potion/Ether + linked item paths), leaving **0 single-source item-bearing boss loot slots** catalog-wide; recorded disputed HP (`818` FFWiki/IGN vs. `819` Cour89) and disputed EXP (`809` FFWiki vs. `0` IGN/Cour89).
+- `enemy.ragtime-mouse` (`163`), `enemy.ragtime-true` (`164`), `enemy.ragtime-false` (`165`): cross-checked Level, MP, Gil, and Mouse/True EXP; recorded False's disputed EXP (`23,852` FFWiki vs. `0` Cour89); kept all three HPs single-source because Cour89 displays `-`.
 
 ## Latest B04 opening-stage and Prison Cage captive cross-check
 

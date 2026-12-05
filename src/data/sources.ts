@@ -6520,6 +6520,14 @@ export const sources = [
     accessed: "2026-12-05",
     notes: "Published enemy profile listing Level 13, 818 HP, 4,598 MP, 474 Gil, 0 EXP, 0 AP, Ore/Hi-Potion/Ether steals, and no drop. Used to corroborate the four matching modeled fields only. Its 0 EXP conflicts with Final Fantasy Wiki's internal 809 EXP stat-box value; the guide retains the latter as a disputed single-source field alongside the no-normal-reward chase context.",
   },
+  {
+    id: "cour89-armodullahan",
+    title: "Armodullahan — monster data",
+    publisher: "Cour89 Final Fantasy IX Complete Guide",
+    url: "https://cour89.com/ff9/monsters/082.php",
+    accessed: "2026-12-05",
+    notes: "Directly read Japanese Armodullahan table listing Level 13, 819 HP, 4,598 MP, 0 EXP, 0 AP, 474 Gil, steals Ore (100%)/Hi-Potion (High/25%)/Ether (Rare/0.4%), and no drops. Corroborates Level/MP/Gil and all three steals alongside Final Fantasy Wiki while conflicting on HP (819 vs. 818) and reinforcing IGN's 0 EXP against Final Fantasy Wiki's 809 EXP.",
+  },
 
   {
     id: "ffwiki-zidane-mirror",
@@ -6608,6 +6616,30 @@ export const sources = [
     url: "https://finalfantasy.fandom.com/wiki/False",
     accessed: "2026-12-05",
     notes: "Exact blue-cross answer-target profile: Level 11, 594 HP, 376 MP, 23,852 EXP, 0 Gil, Wind weakness, Earth immunity, and no ordinary loot. Attacking it selects False even if the attack misses; group-casting invalidates the response. The EXP field is retained as a source-table stat, not promised per answer encounter.",
+  },
+  {
+    id: "cour89-ragtime-mouse",
+    title: "Ragtime Mouse — monster data",
+    publisher: "Cour89 Final Fantasy IX Complete Guide",
+    url: "https://cour89.com/ff9/monsters/163.php",
+    accessed: "2026-12-05",
+    notes: "Directly read Japanese Ragtime Mouse table listing Level 31, blank HP ('-'), 1,045 MP, 23,852 EXP, 0 AP, 59,630 Gil, and Protect Ring 100% drop. Corroborates Level/MP/EXP/Gil alongside Final Fantasy Wiki; 3,584 HP stays single-source and AP stays unmodeled because Final Fantasy Wiki leaves AP blank.",
+  },
+  {
+    id: "cour89-ragtime-true",
+    title: "True (Maru) — monster data",
+    publisher: "Cour89 Final Fantasy IX Complete Guide",
+    url: "https://cour89.com/ff9/monsters/164.php",
+    accessed: "2026-12-05",
+    notes: "Directly read Japanese Ragtime True answer-target table listing Level 11, blank HP ('-'), 377 MP, 0 EXP, 0 AP, 0 Gil, and no loot. Corroborates Level/MP/EXP/Gil alongside Final Fantasy Wiki; 589 HP stays single-source and AP stays unmodeled.",
+  },
+  {
+    id: "cour89-ragtime-false",
+    title: "False (Batsu) — monster data",
+    publisher: "Cour89 Final Fantasy IX Complete Guide",
+    url: "https://cour89.com/ff9/monsters/165.php",
+    accessed: "2026-12-05",
+    notes: "Directly read Japanese Ragtime False answer-target table listing Level 11, blank HP ('-'), 376 MP, 0 EXP, 0 AP, 0 Gil, and no loot. Corroborates Level/MP/Gil alongside Final Fantasy Wiki while conflicting on EXP (0 vs. 23,852); 594 HP stays single-source and AP stays unmodeled.",
   },
   {
     id: "ffwiki-running-shoes",

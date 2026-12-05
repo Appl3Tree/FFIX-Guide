@@ -1,3 +1,8 @@
+## Cour89 Armodullahan and Ragtime Mouse/True/False cross-check (2026-12-05)
+
+- `cour89-armodullahan` (`082.php`): Level 13, **819 HP** (conflicting with FFWiki/IGN's 818), 4,598 MP, **0 EXP** (corroborating IGN against FFWiki's 809), 0 AP, 474 Gil, and steals Ore (100%), Hi-Potion (High/25%), Ether (Rare/0.4%), no drops. Upgrades Armodullahan's three steals and linked item paths to multi-source.
+- `cour89-ragtime-mouse` (`163.php`), `cour89-ragtime-true` (`164.php`), `cour89-ragtime-false` (`165.php`): corroborate Level/MP/Gil across all three plus Mouse EXP `23,852` and True EXP `0`; expose False EXP conflict (`0` vs. FFWiki `23,852`); leave HP blank (`-`), keeping all three FFWiki HPs single-source.
+
 ## Cour89 opening-stage and Prison Cage captive cross-check (2026-12-05)
 
 - `cour89-king-leo` (`002.php`): Level 1, 186 HP, 373 MP, 0 EXP, 0 AP, 0 Gil; corroborates Level/MP/EXP/Gil and 186 HP against the 188-HP PlayStation walkthrough claim.

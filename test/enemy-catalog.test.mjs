@@ -1709,7 +1709,7 @@ test("Final Fantasy Wiki cross-checks Disc IV Memoria, Crystal World, and Kraken
     assert.equal(enemyRecords.find((entry) => entry.id === id)?.stats.find((entry) => entry.field === "AP" && entry.value === 0)?.verification, "single-source");
   }
 });
-test("every item-bearing boss loot slot across the catalog has multi-source provenance except FFWiki-only Armodullahan steals", () => {
+test("every item-bearing boss loot slot across the catalog has multi-source provenance", () => {
   const targeted = [
     ["enemy.masked-man-opening", "steals", "common", "game-item.potion", "ffwiki-masked-man"],
     ["enemy.masked-man-opening", "steals", "uncommon", "game-item.wrist", "ffwiki-masked-man"],
@@ -1731,11 +1731,7 @@ test("every item-bearing boss loot slot across the catalog has multi-source prov
   const singleSourceBossLoot = enemyRecords
     .filter((enemy) => enemy.kind === "boss")
     .flatMap((enemy) => [...enemy.steals, ...enemy.drops].filter((row) => row.itemId !== null && row.sourceIds.length < 2).map((row) => `${enemy.id}:${row.slot}:${row.itemId}`));
-  assert.deepEqual(singleSourceBossLoot, [
-    "enemy.armodullahan:common:game-item.ore",
-    "enemy.armodullahan:uncommon:game-item.hi-potion",
-    "enemy.armodullahan:rare:game-item.ether",
-  ]);
+  assert.deepEqual(singleSourceBossLoot, []);
 });
 test("Disc IV ordinary-enemy loot cross-check preserves Behemoth and Iron Man conflicts", () => {
   const fullyCrossChecked = [
@@ -1869,7 +1865,7 @@ test("Disc I ordinary loot tables cross-check all 32 agreeing enemies and preser
   const serpionRarePath = itemAcquisitionPaths.find((entry) => entry.id === "item-path.disc-1.exploring-lindblum-kingdom.field-serpion-ether-rare-steal");
   assert.ok(serpionRarePath && !serpionRarePath.sourceIds.includes("ffwiki-serpion"));
   const newlyAddedWikiOnlyEnemyIds = new Set([
-    "enemy.type-c", "enemy.epitaph", "enemy.yan", "enemy.ring-leader", "enemy.armodullahan",
+    "enemy.type-c", "enemy.epitaph", "enemy.yan", "enemy.ring-leader",
     "enemy.zidane-mirror", "enemy.dagger-mirror", "enemy.vivi-mirror", "enemy.steiner-mirror",
     "enemy.freya-mirror", "enemy.quina-mirror", "enemy.eiko-mirror", "enemy.amarant-mirror",
   ]);
@@ -1878,7 +1874,7 @@ test("Disc I ordinary loot tables cross-check all 32 agreeing enemies and preser
     ...enemy.drops.map((slot) => ({ enemyId: enemy.id, method: "drop", slot })),
   ]).filter(({ slot }) => slot.itemId && slot.sourceIds.length === 1);
   assert.equal(singleSourceItemSlots.filter(({ enemyId }) => !newlyAddedWikiOnlyEnemyIds.has(enemyId)).length, 38);
-  assert.equal(singleSourceItemSlots.filter(({ enemyId }) => newlyAddedWikiOnlyEnemyIds.has(enemyId)).length, 68);
+  assert.equal(singleSourceItemSlots.filter(({ enemyId }) => newlyAddedWikiOnlyEnemyIds.has(enemyId)).length, 65);
 });
 test("remaining single-source boss stats stay single-source only where published tables omit the field", () => {
   const blackWaltz2 = enemyRecords.find((entry) => entry.id === "enemy.black-waltz-2");
@@ -1910,7 +1906,7 @@ test("remaining single-source boss stats stay single-source only where published
 });
 test("catalog-wide single-source stat boundaries stay limited to documented AP, friendly-form, arena-form, omitted-field, and FFWiki-only new-enemy claims", () => {
   const newlyAddedWikiOnlyEnemyIds = new Set([
-    "enemy.type-c", "enemy.epitaph", "enemy.yan", "enemy.ring-leader", "enemy.armodullahan",
+    "enemy.type-c", "enemy.epitaph", "enemy.yan", "enemy.ring-leader",
     "enemy.bomb-prima-vista-stage",
     "enemy.zidane-mirror", "enemy.dagger-mirror", "enemy.vivi-mirror", "enemy.steiner-mirror",
     "enemy.freya-mirror", "enemy.quina-mirror", "enemy.eiko-mirror", "enemy.amarant-mirror",
@@ -1924,7 +1920,7 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
   const grouped = Object.fromEntries(Object.entries(Object.groupBy(baselineClaims, ({ enemy }) => `${enemy.kind}:${enemy.chapterId.split(".")[0]}`))
     .map(([key, entries]) => [key, entries.length]));
   assert.equal(baselineClaims.length, 66);
-  assert.equal(newWikiOnlyClaims.length, 61);
+  assert.equal(newWikiOnlyClaims.length, 48);
   assert.ok(newWikiOnlyClaims.every(({ stat }) => stat.sourceIds.length === 1 && stat.sourceIds[0].startsWith("ffwiki-")));
   const ringLeader = enemyRecords.find((entry) => entry.id === "enemy.ring-leader");
   for (const [field, value] of [["level", 51], ["HP", 9569]]) {
@@ -1974,16 +1970,14 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
   assert.deepEqual(friendlyYanHp?.sourceIds, ["ffwiki-yan"]);
   assert.match(friendlyYan?.notes.join(" ") ?? "", /Jinsoku lists 0.*Cour89 leaves the field blank/s);
   const armodullahan = enemyRecords.find((entry) => entry.id === "enemy.armodullahan");
-  for (const [field, value] of [["level", 13], ["HP", 818], ["MP", 4598], ["Gil", 474]]) {
+  for (const [field, value] of [["level", 13], ["MP", 4598], ["Gil", 474]]) {
     const claim = armodullahan?.stats.find((entry) => entry.field === field && entry.value === value);
     assert.equal(claim?.verification, "cross-checked", `enemy.armodullahan ${field}`);
-    assert.deepEqual(claim?.sourceIds, ["ffwiki-armodullahan", "ign-armodullahan"]);
+    assert.deepEqual(claim?.sourceIds, ["ffwiki-armodullahan", "ign-armodullahan", "cour89-armodullahan"]);
   }
-  const armodullahanExp = armodullahan?.stats.find((entry) => entry.field === "EXP");
-  assert.equal(armodullahanExp?.value, 809);
-  assert.equal(armodullahanExp?.verification, "single-source");
-  assert.deepEqual(armodullahanExp?.sourceIds, ["ffwiki-armodullahan"]);
-  assert.match(armodullahan?.notes.join(" ") ?? "", /IGN reports 0 EXP.*809 EXP/s);
+  assert.deepEqual(armodullahan?.stats.filter((entry) => entry.field === "HP").map((entry) => [entry.value, entry.verification]), [[818, "disputed"], [819, "disputed"]]);
+  assert.deepEqual(armodullahan?.stats.filter((entry) => entry.field === "EXP").map((entry) => [entry.value, entry.verification]), [[809, "disputed"], [0, "disputed"]]);
+  assert.ok(armodullahan?.steals.filter((slot) => slot.itemId).every((slot) => slot.sourceIds.includes("cour89-armodullahan")));
   assert.deepEqual(grouped, {
     "boss:disc-1": 3,
     "ordinary:disc-1": 27,
@@ -2877,19 +2871,20 @@ test("new combat records keep distinct forms, route encounters, core stats, stri
     "enemy.yan": { stats: [72, 19465, 3378, 42673, 2218], wikiSource: "ffwiki-yan" },
     "enemy.friendly-yan": { stats: [61, 65535, 2588, 0, 0], wikiSource: "ffwiki-yan" },
     "enemy.ring-leader": { stats: [51, 9569, 2030, 18816, 1868], wikiSource: "ffwiki-ring-leader" },
-    "enemy.armodullahan": { stats: [13, 818, 4598, 809, 474], wikiSource: "ffwiki-armodullahan" },
+    "enemy.armodullahan": { stats: [13, 818, 4598, 809, 474], wikiSource: "ffwiki-armodullahan", slotSources: ["ffwiki-armodullahan", "cour89-armodullahan"] },
   };
-  for (const [id, { stats: values, wikiSource }] of Object.entries(expected)) {
+  for (const [id, { stats: values, wikiSource, slotSources }] of Object.entries(expected)) {
+    const expectedSlotSources = slotSources ?? [wikiSource];
     const record = enemyRecords.find((entry) => entry.id === id);
     assert.ok(record, id);
     assert.deepEqual(["level", "HP", "MP", "EXP", "Gil"].map((field) => record.stats.find((stat) => stat.field === field)?.value), values, id);
     for (const encounterId of record.encounterIds) assert.ok(enemyEncounters.find((entry) => entry.id === encounterId), `${id} encounter`);
     for (const slot of [...record.steals, ...record.drops].filter((entry) => entry.itemId)) {
       const method = record.steals.includes(slot) ? "steal" : "drop";
-      assert.deepEqual(slot.sourceIds, [wikiSource], `${id} ${method} ${slot.slot} provenance`);
+      assert.deepEqual(slot.sourceIds, expectedSlotSources, `${id} ${method} ${slot.slot} provenance`);
       const path = itemAcquisitionPaths.find((entry) => entry.enemyId === id && entry.method === method && entry.enemyLootSlot === slot.slot && entry.itemId === slot.itemId);
       assert.ok(path, `${id} ${method} ${slot.slot}`);
-      assert.deepEqual(path.sourceIds, [wikiSource], `${id} ${method} ${slot.slot} path provenance must stay strictly slot-scoped`);
+      assert.deepEqual(path.sourceIds, expectedSlotSources, `${id} ${method} ${slot.slot} path provenance must stay strictly slot-scoped`);
     }
   }
   const yan = enemyRecords.find((entry) => entry.id === "enemy.yan");
@@ -2960,6 +2955,11 @@ test("Ragtime Mouse quiz profiles preserve answer-target and reward semantics", 
   assert.deepEqual(["level", "HP", "MP", "EXP", "Gil"].map((field) => mouse?.stats.find((stat) => stat.field === field)?.value), [31, 3584, 1045, 23852, 59630]);
   assert.deepEqual(["level", "HP", "MP", "EXP", "Gil"].map((field) => truth?.stats.find((stat) => stat.field === field)?.value), [11, 589, 377, 0, 0]);
   assert.deepEqual(["level", "HP", "MP", "EXP", "Gil"].map((field) => falsehood?.stats.find((stat) => stat.field === field)?.value), [11, 594, 376, 23852, 0]);
+  assert.deepEqual(falsehood?.stats.filter((stat) => stat.field === "EXP").map((stat) => [stat.value, stat.verification]), [[23852, "disputed"], [0, "disputed"]]);
+  for (const record of [mouse, truth, falsehood]) {
+    assert.equal(record?.stats.find((stat) => stat.field === "HP")?.verification, "single-source");
+    assert.equal(record?.stats.find((stat) => stat.field === "MP")?.verification, "cross-checked");
+  }
   assert.ok([mouse, truth, falsehood].every((record) => record?.steals.length === 0 && record.drops.length === 0));
   assert.match(mouse?.notes.join(" ") ?? "", /quiz reward; no ordinary KO loot slot/);
   assert.match(truth?.notes.join(" ") ?? "", /no separate True-target drop/);
