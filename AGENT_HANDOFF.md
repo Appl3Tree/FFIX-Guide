@@ -2,9 +2,9 @@
 
 - **As of:** 2026-12-05
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Expanded Cour89 exact AP index cross-check (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 867 sources)
+- **Latest content/QA milestone:** Cinna/Blank Leather Hat equipment cross-check (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 867 sources)
 
-**Latest B04 expanded Cour89 exact AP index cross-check (2026-12-05):** Cour89's numbered index now cross-checks 19 exact scalar AP claims: the prior four bosses plus 15 ordinary/component records (Goblin, Fang, Dendrobium, Flan, Sand Golem Core, Bandersnatch, Whale Zombie, Grand Dragon, Land Worm, Disc III Antlion, Grimlock, Tonberry, Hecteyes, and both Kraken tentacles). It also corroborates GameFAQs' disputed 7,887 Tonberry HP and both tentacles' 10,001 HP/0 Gil alternatives. Remaining single-source stats: 55 total / 47 baseline, including 41 AP. Formation-range rows remain excluded. Audit guards keep stat-only record sources out of loot-path provenance. Data audit: 0 errors, 191 warnings.
+**Latest B05 Cinna/Blank guest headgear cross-check (2026-12-05):** The original PlayStation GameFAQs Equipment List independently matches GameFAQs Items' Leather Hat starting-equipment entries for Cinna and Blank. Both paths now have two-source provenance but remain conditional: neither source establishes removal or transfer into shared inventory. Remaining single-source item paths dropped from 8 to 6 (three Beatrix guest-equipment references and three Disc IV Burmecia recovery claims). Focused item tests pass 135/135; audit: 0 errors, 191 warnings.
 
 ## Goal and constraints
 

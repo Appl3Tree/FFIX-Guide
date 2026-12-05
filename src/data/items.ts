@@ -19619,8 +19619,8 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     method: "starting-equipment",
     quantity: 1,
     availability: "conditional",
-    conditions: "GameFAQs lists a Leather Hat initially equipped on Cinna but does not say whether this guest copy is removable or transferable. Keep it as a conditional equipment reference, separate from the player inventory routes.",
-    sourceIds: ["gamefaqs-items-71891"],
+    conditions: "GameFAQs Items and the original PlayStation Equipment List independently list a Leather Hat initially equipped on Cinna. Neither says whether this guest copy is removable or transferable. Keep it as a conditional equipment reference, separate from player inventory routes.",
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-equipment-33383"],
   },
   {
     id: "item-path.disc-1.evil-forest.blank-leather-hat-equipped",
@@ -19629,8 +19629,8 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     method: "starting-equipment",
     quantity: 1,
     availability: "conditional",
-    conditions: "GameFAQs lists a Leather Hat initially equipped on Blank but does not say whether this guest copy is removable or transferable. Keep it as a conditional equipment reference, separate from the player inventory routes.",
-    sourceIds: ["gamefaqs-items-71891"],
+    conditions: "GameFAQs Items and the original PlayStation Equipment List independently list a Leather Hat initially equipped on Blank. Neither says whether this guest copy is removable or transferable. Keep it as a conditional equipment reference, separate from player inventory routes.",
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-equipment-33383"],
   },
   {
     id: "item-path.disc-1.village-of-dali.leather-hat-shop",

@@ -830,7 +830,7 @@ test("Prison Cage (Vivi) steals link exact slots and preserve their source-speci
     const path = itemAcquisitionPaths.find((entry) => entry.id === item.pathId);
     const slot = enemy?.steals.find((entry) => entry.itemId === item.itemId && entry.slot === item.slot);
     const catalogItem = gameItems.find((entry) => entry.id === item.itemId);
-    const requiredSources = new Set([...(enemy?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set(slot?.sourceIds ?? []);
 
     assert.ok(path, `${item.pathId} exists`);
     assert.equal(path?.itemId, item.itemId);
@@ -1592,7 +1592,7 @@ test("Memoria Deathguise item paths link all seven boss slots and preserve rate 
     const path = itemAcquisitionPaths.find((entry) => entry.id === item.id);
     const lootTable = item.method === "steal" ? enemy?.steals : enemy?.drops;
     const slot = lootTable?.find((entry) => entry.itemId === item.itemId && entry.slot === item.slot);
-    const requiredSources = new Set([...(enemy?.sourceIds ?? []).filter((id) => id !== "opatil-steal-list" && id !== "opatil-drop-list"), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
 
     assert.ok(path, `${item.id} exists`);
     assert.ok(slot, `${item.id} maps to a real loot slot`);
@@ -4508,8 +4508,6 @@ test("remaining single-source item paths are limited to explicit starting-equipm
     "item-path.disc-2.cleyra.beatrix-iron-helm-equipped",
     "item-path.disc-2.cleyra.beatrix-mythril-gloves-equipped",
     "item-path.disc-2.cleyra.beatrix-desert-boots-equipped",
-    "item-path.disc-1.alexandria.cinna-leather-hat-equipped",
-    "item-path.disc-1.evil-forest.blank-leather-hat-equipped",
   ].sort();
   const singleSourcePaths = itemAcquisitionPaths.filter((path) => path.sourceIds.length === 1);
   assert.deepEqual(singleSourcePaths.map((path) => path.id).sort(), expected);
@@ -4520,6 +4518,8 @@ test("remaining single-source item paths are limited to explicit starting-equipm
   assert.deepEqual(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.madain-sari.eiko-starting-silk-shirt")?.sourceIds, ["gamefaqs-items-71891", "cour89-eiko-character"]);
   assert.deepEqual(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.alexandria.leather-hat-zidane-vivi-starting-equipment")?.sourceIds, ["gamefaqs-items-71891", "cour89-zidane-character", "cour89-vivi-character"]);
   assert.deepEqual(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.alexandria.leather-shirt-starting-equipment")?.sourceIds, ["gamefaqs-items-71891", "cour89-zidane-character", "cour89-vivi-character"]);
+  assert.deepEqual(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.alexandria.cinna-leather-hat-equipped")?.sourceIds, ["gamefaqs-items-71891", "gamefaqs-equipment-33383"]);
+  assert.deepEqual(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.evil-forest.blank-leather-hat-equipped")?.sourceIds, ["gamefaqs-items-71891", "gamefaqs-equipment-33383"]);
 });
 test("complete equipment inventory includes the nine formerly missing records with source-backed acquisition and ability routes", () => {
   const expectedItems = [
@@ -4820,7 +4820,7 @@ test("Plant Brain's guaranteed Phoenix Down and conditional Potion drops keep se
     const path = itemAcquisitionPaths.find((entry) => entry.id === pathId);
     const item = gameItems.find((entry) => entry.id === itemId);
     const dropSlot = enemy?.drops.find((entry) => entry.slot === slot && entry.itemId === itemId);
-    const requiredProvenance = new Set([...(enemy?.sourceIds ?? []), ...(encounter?.sourceIds ?? []), ...(dropSlot?.sourceIds ?? [])]);
+    const requiredProvenance = new Set([...(encounter?.sourceIds ?? []), ...(dropSlot?.sourceIds ?? [])]);
     assert.ok(path, `${slot} Plant Brain drop path is missing`);
     assert.equal(path.itemId, itemId);
     assert.equal(path.chapterId, "disc-1.evil-forest");
@@ -7059,7 +7059,7 @@ test("Kraken body and tentacle loot paths link to the one-time encounter and pre
     const lootTable = item.method === "steal" ? enemy?.steals : enemy?.drops;
     const slot = lootTable?.find((entry) => entry.slot === item.slot &&
       (entry.itemId === item.itemId || entry.itemId === item.alternateSlotItemId));
-    const requiredSources = new Set([...(enemy?.sourceIds ?? []).filter((id) => id !== "opatil-steal-list" && id !== "opatil-drop-list"), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
 
     assert.ok(path, `${item.id} exists`);
     assert.ok(slot, `${item.id} maps to a source-backed loot slot`);

@@ -1,3 +1,8 @@
+## Cinna and Blank Leather Hat equipment cross-check (2026-12-05)
+
+- GameFAQs Items and Revival_Flame's original PlayStation Equipment List independently list Leather Hat initially equipped on Cinna and Blank on Disc I.
+- Neither equipment list says these guest copies can be removed or transferred into shared inventory. The two acquisition paths remain `conditional`, are excluded from inventory counts, and stay separate from Steiner's steal, the crash-site pickup, and repeatable shops.
+
 ## Cour89 expanded exact AP index cross-check (2026-12-05)
 
 - Cour89's numbered monster index exactly matches GameFAQs for 19 modeled scalar AP claims: Masked Man 0 (#001), Goblin 1 (#010), Fang 1 (#011), Prison Cage's second/Vivi form 3 (#014), Dendrobium 2 (#017), Plant Brain 5 (#018), Flan 2 (#022), Sand Golem Core 0 (#065), Bandersnatch 2 (#077), Whale Zombie 3 (#105), Grand Dragon 3 (#106), Land Worm 3 (#109), Disc III Antlion 1 (#110), Grimlock 2 (#112), Tonberry 4 (#147), Hecteyes 3 (#151), both Kraken tentacles 0 (#187–188), and Deathguise 0 (#195).
