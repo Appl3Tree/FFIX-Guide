@@ -1,3 +1,8 @@
+## Zemzelett and fixed Shell Dragon RPGClassics bestiary reconciliation (2026-12-04)
+
+- Linked registered [RPGClassics T–Z bestiary](https://shrines.rpgclassics.com/psx/ffix/bestiary5.shtml) item-identity provenance to all five item-bearing `enemy.zemzelett` slots (Ore, Hi-Potion, and Ether steals; Hi-Potion and Eye Drops drops) while keeping GameFAQs as the slot-tier source.
+- Linked registered [RPGClassics N–S bestiary](https://shrines.rpgclassics.com/psx/ffix/bestiary4.shtml) item-identity provenance to the three explicitly documented `enemy.shell-dragon-fixed` slots (Phoenix Down and Elixir steals; Vaccine drop) without claiming RPGClassics corroboration for GameFAQs' Always Elixir or Common Hi-Potion drops, and keeping GameFAQs/Jegged tier reports separate. No current-release or gameplay behavior was inferred.
+
 ## Opa-Til bestiary steal/drop rate-table reconciliation (2026-12-04)
 
 - Reconciled already-registered [Opa-Til steal](https://ff9.opatil.com/eng/data/steal.html) and [Opa-Til drop](https://ff9.opatil.com/eng/data/drop.html) provenance across 10 bestiary profiles (`enemy.kuja`, `enemy.hades`, `enemy.maliris`, `enemy.tiamat-memoria`, `enemy.kraken-memoria`, `enemy.lich-memoria`, `enemy.deathguise`, `enemy.trance-kuja`, `enemy.necron`, and `enemy.mimic`) covering 47 matching structured loot slots.

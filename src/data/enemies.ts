@@ -4533,8 +4533,8 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
       { field: "HP", value: 12500, sourceIds: ["gamefaqs-pandemonium-29957"], verification: "disputed" },
       { field: "HP", value: 20921, sourceIds: ["elitegrindlab-pandemonium"], verification: "disputed" },
     ],
-    steals: [pandemoniumLoot("common", "game-item.phoenix-down"), pandemoniumLoot("uncommon", "game-item.elixir"), pandemoniumLoot("semi-rare", null, "Nothing"), pandemoniumLoot("rare", null, "Nothing")],
-    drops: [pandemoniumLoot("always", "game-item.elixir"), pandemoniumLoot("common", "game-item.hi-potion"), pandemoniumLoot("uncommon", "game-item.vaccine"), pandemoniumLoot("rare", null, "Nothing")],
+    steals: [sourcedLoot("common", "game-item.phoenix-down", ["gamefaqs-portal-to-another-world-71891", "rpgclassics-bestiary-n-s"]), sourcedLoot("uncommon", "game-item.elixir", ["gamefaqs-portal-to-another-world-71891", "rpgclassics-bestiary-n-s"]), pandemoniumLoot("semi-rare", null, "Nothing"), pandemoniumLoot("rare", null, "Nothing")],
+    drops: [pandemoniumLoot("always", "game-item.elixir"), pandemoniumLoot("common", "game-item.hi-potion"), sourcedLoot("uncommon", "game-item.vaccine", ["gamefaqs-portal-to-another-world-71891", "rpgclassics-bestiary-n-s"]), pandemoniumLoot("rare", null, "Nothing")],
     facts: [
       pandemoniumFact("type", "Dragon"),
       pandemoniumFact("elemental-weakness", "Ice"),
@@ -4554,7 +4554,7 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
     },
     routeObjectiveIds: [pandemoniumClimaxObjectiveId],
     notes: ["GameFAQs 71891 and Jegged list 10,921 HP, Andrew_Testa lists 12,500, and EliteGrindLab lists 20,921; preserve all as source-specific disputed reports. The structured fixed-fight item slots follow GameFAQs 71891: Jegged agrees on the steals but assigns the drops to different tiers, while Andrew_Testa lists a different steal table and later says there is nothing worth stealing. RPGClassics lists the steal item names and a Vaccine drop without tiers. Keep these source reports separate; no item rates are inferred. The fixed roster is Zidane and Dagger; Quina is absent and cannot Eat this version. The repeatable random Shell Dragon [B] is the documented Earth Shake teacher."],
-  }, [], [], [...pandemoniumEnemySources, "gamefaqs-pandemonium-29957"]),
+  }, [], [], [...pandemoniumEnemySources, "gamefaqs-pandemonium-29957", "rpgclassics-bestiary-n-s"]),
   pandemoniumBoss({
     id: "enemy.silver-dragon",
     name: "Silver Dragon",
@@ -7758,15 +7758,15 @@ const outerContinentEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.magdalene-forest.dead-forest-pool"],
     stats: sourcedStats([["level", 20], ["HP", 1571], ["MP", 625], ["EXP", 2093], ["AP", 2], ["Gil", 889]], [enemyListSourceId]),
     steals: [
-      sourcedLoot("common", "game-item.ore", [enemyListSourceId]),
-      sourcedLoot("uncommon", "game-item.hi-potion", [enemyListSourceId]),
+      sourcedLoot("common", "game-item.ore", [enemyListSourceId, "rpgclassics-bestiary-t-z"]),
+      sourcedLoot("uncommon", "game-item.hi-potion", [enemyListSourceId, "rpgclassics-bestiary-t-z"]),
       sourcedLoot("semi-rare", null, [enemyListSourceId], "Nothing"),
-      sourcedLoot("rare", "game-item.ether", [enemyListSourceId]),
+      sourcedLoot("rare", "game-item.ether", [enemyListSourceId, "rpgclassics-bestiary-t-z"]),
     ],
     drops: [
       sourcedLoot("always", null, [enemyListSourceId], "Nothing"),
-      sourcedLoot("common", "game-item.hi-potion", [enemyListSourceId]),
-      sourcedLoot("uncommon", "game-item.eye-drops", [enemyListSourceId]),
+      sourcedLoot("common", "game-item.hi-potion", [enemyListSourceId, "rpgclassics-bestiary-t-z"]),
+      sourcedLoot("uncommon", "game-item.eye-drops", [enemyListSourceId, "rpgclassics-bestiary-t-z"]),
       sourcedLoot("rare", null, [enemyListSourceId], "Nothing"),
     ],
     facts: [
@@ -7783,7 +7783,7 @@ const outerContinentEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Use Wind and eat one for White Wind", detail: "Wind exploits Zemzelett's listed weakness. It can counter physical attacks with Psychokinesis and can heal itself with White Wind; Quina can learn the spell with Eat.", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"] }],
     routeObjectiveIds: [outerContinentBlueMagicObjectiveId],
     notes: ["The Dead Forest table lists Ore, Hi-Potion, and Ether steals, Hi-Potion and Eye Drops drop slots, and White Wind as its Eat result. Its printed status list includes Silence among its vulnerabilities."],
-  }, magdaleneForestChapterId, deadForestEnemySources),
+  }, magdaleneForestChapterId, [...deadForestEnemySources, "rpgclassics-bestiary-t-z"]),
   chapterEnemy({
     id: "enemy.zaghnol-b",
     name: "Zaghnol [B] (regular world-map form)",

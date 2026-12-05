@@ -6629,7 +6629,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-magdalene-forest-71891",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "rpgclassics-bestiary-t-z"
     ],
     "encounterIds": [
       "encounter.magdalene-forest.dead-forest-pool"
@@ -6639,14 +6640,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.ore",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-bestiary-t-z"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-bestiary-t-z"
         ]
       },
       {
@@ -6661,7 +6664,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "rare",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-bestiary-t-z"
         ]
       }
     ],
@@ -6678,14 +6682,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-bestiary-t-z"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.eye-drops",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-bestiary-t-z"
         ]
       },
       {
@@ -12040,7 +12046,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-pandemonium",
       "elitegrindlab-pandemonium",
       "flactem-pandemonium",
-      "gamefaqs-pandemonium-29957"
+      "gamefaqs-pandemonium-29957",
+      "rpgclassics-bestiary-n-s"
     ],
     "encounterIds": [
       "encounter.pandemonium.fixed-shell-dragon"
@@ -12050,14 +12057,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "rpgclassics-bestiary-n-s"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.elixir",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "rpgclassics-bestiary-n-s"
         ]
       },
       {
@@ -12096,7 +12105,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "uncommon",
         "itemId": "game-item.vaccine",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "rpgclassics-bestiary-n-s"
         ]
       },
       {

@@ -1092,6 +1092,26 @@ test("Opa-Til rate-table provenance stays separated across Pandemonium, Memoria,
   const hades = enemyRecords.find((entry) => entry.id === "enemy.hades");
   assert.ok(!hades?.sourceIds.includes("opatil-drop-list"));
 });
+test("RPGClassics item identities cross-check Zemzelett and fixed Shell Dragon documented slots without supplying tiers", () => {
+  const zemzelett = enemyRecords.find((entry) => entry.id === "enemy.zemzelett");
+  assert.ok(zemzelett?.sourceIds.includes("rpgclassics-bestiary-t-z"));
+  const zemSlots = [...(zemzelett?.steals ?? []), ...(zemzelett?.drops ?? [])].filter((entry) => entry.itemId);
+  assert.equal(zemSlots.length, 5);
+  for (const slot of zemSlots) {
+    assert.ok(slot.sourceIds.includes("rpgclassics-bestiary-t-z"), `zemzelett ${slot.slot} lacks rpgclassics-bestiary-t-z`);
+    assert.ok(slot.sourceIds.includes("gamefaqs-enemy-list-71891"), `zemzelett ${slot.slot} lacks GameFAQs tier provenance`);
+  }
+  const shellDragon = enemyRecords.find((entry) => entry.id === "enemy.shell-dragon-fixed");
+  assert.ok(shellDragon?.sourceIds.includes("rpgclassics-bestiary-n-s"));
+  assert.deepEqual(
+    shellDragon?.steals.filter((entry) => entry.sourceIds.includes("rpgclassics-bestiary-n-s")).map((entry) => entry.slot),
+    ["common", "uncommon"],
+  );
+  assert.deepEqual(
+    shellDragon?.drops.filter((entry) => entry.sourceIds.includes("rpgclassics-bestiary-n-s")).map((entry) => entry.slot),
+    ["uncommon"],
+  );
+});
 
 
 

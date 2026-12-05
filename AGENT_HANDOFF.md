@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-04
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** B09 WCAG 2.4.1 skip-to-main-content link, reduced-motion view scroll, and live Chromium axe-core + 7-view × 5-width reflow verification
+- **Latest content/QA milestone:** B04/B05 Zemzelett & fixed Shell Dragon RPGClassics bestiary reconciliation (294/294 full test suite passing)
 
 ## Goal and constraints
 
@@ -14,13 +14,13 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 ## Remote and local state
 
-The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `23f9b8b` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `8d9d305` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
 ## Latest completed content and verification work
 
-1. **Keyboard bypass-blocks & reduced-motion scroll:** Added a focus-visible `<a class="skip-link" href="#main-content">Skip to main content</a>` as the first focusable control in `src/App.tsx` (with `tabIndex={-1}` on `<main id="main-content">` and non-destructive `preventDefault()` focus jump so hash-routed views stay intact) and updated `navigate()` to use `behavior: "auto"` under `prefers-reduced-motion: reduce`.
-2. **Live Chromium WCAG + reflow audit:** Against the rebuilt production bundle via local `vite preview`, verified 35/35 view × viewport checks (all 7 routes × `320/375/768/1024/1440` px) with zero horizontal overflow, 21/21 WCAG 2.0/2.1 A/AA `axe-core` runs (`320/768/1440` × 7 views) with zero violations, all 7 lazy Reference panels expanded at 320 px with zero overflow and zero axe violations, walkthrough objective reload persistence, and zero console/page errors. Verified `Tab` reveals the skip link at `top: 12px` and `Enter` moves focus to `#main-content` while staying on `#walkthrough`.
-3. **Scope boundary:** `npm run test:a11y` (Playwright's pinned Chromium binary) remains unavailable because Playwright browsers are not cached; manual screen-reader, true 200% browser zoom, physical-device, gameplay, and release-specific checks remain open.
+1. **RPGClassics bestiary provenance completion:** Linked registered `rpgclassics-bestiary-t-z` to all five item-bearing `enemy.zemzelett` slots and registered `rpgclassics-bestiary-n-s` to the three explicitly documented `enemy.shell-dragon-fixed` slots (Phoenix Down and Elixir steals; Vaccine drop), keeping GameFAQs/Jegged tier sources separate and leaving undocumented fixed Shell Dragon drops (Always Elixir, Common Hi-Potion) unattributed to RPGClassics. Regenerated `src/data/itemEnemyIndex.ts`.
+2. **Verification:** Full `npm test` passes 294/294 (0 failures); `npm run generate:reference-data`, `npm run lint`, `npm run typecheck`, `npm run audit:data` (0 errors, 191 coverage warnings; 802/802 enemy loot slots), `npm run build`, and `git diff --check` all pass. No gameplay or current-release behavior was claimed.
+3. **Previous B09 browser QA:** Live Chromium verification on the rebuilt production preview passed 35/35 route × viewport checks (`320/375/768/1024/1440` px, zero overflow), 21/21 WCAG A/AA `axe-core` runs (zero violations), 7/7 expanded lazy Reference panels at 320 px, and `Tab` -> `Enter` skip-link focus jump on `#walkthrough`. Manual screen-reader, true zoom, physical-device, gameplay, and release checks remain open.
 
 ## Checks already run
 
@@ -28,8 +28,8 @@ The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.gi
 - `npm run audit:data` — passed (0 errors, 191 coverage warnings; 802/802 enemy item slots linked).
 - `npm run typecheck` — passed.
 - `npm run lint` — passed.
-- `npm test` — passed (293/293 tests, 0 failures).
-- `npm run build` — passed (main 1,042.93 kB / 254.84 kB gzip; CSS 108.65 kB / 19.48 kB gzip; existing large-chunk advisory remains).
+- `npm test` — passed (294/294 tests, 0 failures).
+- `npm run build` — passed (main 1,042.93 kB / 254.84 kB gzip; `enemies` 532.74 kB / 109.21 kB gzip; CSS 108.65 kB / 19.48 kB gzip; existing large-chunk advisory remains).
 - `git diff --check` — passed.
 - Live Chromium accessibility & reflow audit (via local `vite preview` + repo `axe-core`) — passed: 35/35 route × viewport checks (`320/375/768/1024/1440` px) with zero horizontal overflow; 21/21 WCAG 2.0/2.1 A/AA `axe-core` runs (`320/768/1440` × 7 views) with zero violations; 7/7 expanded lazy Reference panels at 320 px with zero overflow/axe violations; `Tab` -> `Enter` skip-link verified on `#walkthrough` without changing hash/view; walkthrough objective reload persistence verified; zero console/page errors. `npm run test:a11y` remains blocked only on Playwright's uncached binary; manual screen-reader, true zoom, physical-device, and gameplay/release checks remain open.
 - B10 cloud schema/reconciliation tests — passed (14/14). `npm run test:rules` did not start because Java is unavailable; prior 5/5 Firestore emulator evidence is historical and production Rules remain unverified.
