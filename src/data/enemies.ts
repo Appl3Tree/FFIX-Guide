@@ -5458,20 +5458,20 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     name: "Maliris [B]",
     encounterIds: [memoriaGuardianReanimationPoolId],
     stats: [
-      { field: "level", value: 69, sourceIds: [enemyListSourceId], verification: "single-source" },
-      ...crossCheckedStats([["HP", 22535], ["MP", 3127], ["EXP", 0], ["AP", 7], ["Gil", 2860]], [enemyListSourceId, "ffwiki-maliris"]),
+      { field: "level", value: 69, sourceIds: [enemyListSourceId, "cour89-maliris-crystal"], verification: "cross-checked" },
+      ...crossCheckedStats([["HP", 22535], ["MP", 3127], ["EXP", 0], ["AP", 7], ["Gil", 2860]], [enemyListSourceId, "ffwiki-maliris", "cour89-maliris-crystal"]),
     ],
     steals: [
-      sourcedLoot("common", "game-item.phoenix-down", [enemyListSourceId, "ffwiki-maliris"]),
-      sourcedLoot("uncommon", "game-item.phoenix-down", [enemyListSourceId, "ffwiki-maliris"]),
-      sourcedLoot("semi-rare", "game-item.phoenix-pinion", [enemyListSourceId, "ffwiki-maliris"]),
-      sourcedLoot("rare", "game-item.phoenix-pinion", [enemyListSourceId, "ffwiki-maliris"]),
+      sourcedLoot("common", "game-item.phoenix-down", [enemyListSourceId, "ffwiki-maliris", "cour89-maliris-crystal"]),
+      sourcedLoot("uncommon", "game-item.phoenix-down", [enemyListSourceId, "ffwiki-maliris", "cour89-maliris-crystal"]),
+      sourcedLoot("semi-rare", "game-item.phoenix-pinion", [enemyListSourceId, "ffwiki-maliris", "cour89-maliris-crystal"]),
+      sourcedLoot("rare", "game-item.phoenix-pinion", [enemyListSourceId, "ffwiki-maliris", "cour89-maliris-crystal"]),
     ],
     drops: [
-      sourcedLoot("always", "game-item.phoenix-down", [enemyListSourceId, "ffwiki-maliris"]),
-      sourcedLoot("common", "game-item.opal", [enemyListSourceId, "ffwiki-maliris"]),
-      sourcedLoot("uncommon", "game-item.ether", [enemyListSourceId, "ffwiki-maliris"]),
-      sourcedLoot("rare", "game-item.elixir", [enemyListSourceId, "ffwiki-maliris"]),
+      sourcedLoot("always", "game-item.phoenix-down", [enemyListSourceId, "ffwiki-maliris", "cour89-maliris-crystal"]),
+      sourcedLoot("common", "game-item.opal", [enemyListSourceId, "ffwiki-maliris", "cour89-maliris-crystal"]),
+      sourcedLoot("uncommon", "game-item.ether", [enemyListSourceId, "ffwiki-maliris", "cour89-maliris-crystal"]),
+      sourcedLoot("rare", "game-item.elixir", [enemyListSourceId, "ffwiki-maliris", "cour89-maliris-crystal"]),
     ],
     facts: [
       enemyFact("type", "Demon"),
@@ -5483,8 +5483,8 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Mustard Bomb", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [memoriaQuinaBlueMagicObjectiveId] }],
     strategies: [],
     routeObjectiveIds: [memoriaQuinaBlueMagicObjectiveId],
-    notes: ["This ordinary reanimation is separate from the one-time Maliris boss and lacks Raining Swords. Final Fantasy Wiki's Crystal table corroborates HP, MP, EXP, AP, Gil, and all eight loot slots while displaying '**' for Level. GameFAQs' Memoria prose says reanimated guardians lack loot; retain that unresolved conflict and do not claim release parity."],
-  }, memoriaChapterId, [...crystalTiamatSources, "ffwiki-maliris"]),
+    notes: ["This ordinary reanimation is separate from the one-time Maliris boss and lacks Raining Swords. Cour89's Crystal table corroborates Level 69 alongside GameFAQs Enemy List (Final Fantasy Wiki displays '**' for Level), and all three sources agree on HP, MP, EXP, AP, Gil, and all eight loot slots. GameFAQs' Memoria prose says reanimated guardians lack loot; retain that unresolved conflict and do not claim release parity."],
+  }, memoriaChapterId, [...crystalTiamatSources, "ffwiki-maliris", "cour89-maliris-crystal"]),
   chapterBoss({
     id: "enemy.hades",
     name: "Hades",
@@ -6929,18 +6929,22 @@ const cleyraEnemyRecords: EnemyRecord[] = [
       "encounter.cleyra-trunk.sandfall.random-pool",
       "encounter.cleyra-trunk.sand-fork.random-pool",
     ],
-    stats: sourcedStats([["level", 11], ["HP", 342], ["MP", 376], ["EXP", 677], ["AP", 2], ["Gil", 589]], ["ffwiki-sand-golem"]),
+    stats: [
+      ...crossCheckedStats([["level", 11], ["MP", 376], ["EXP", 677], ["AP", 2], ["Gil", 589]], ["ffwiki-sand-golem", "cour89-sand-golem"]),
+      { field: "HP", value: 342, sourceIds: ["ffwiki-sand-golem"], verification: "disputed" },
+      { field: "HP", value: 343, sourceIds: ["cour89-sand-golem"], verification: "disputed" },
+    ],
     steals: [
-      sourcedLoot("common", "game-item.hi-potion", ["ffwiki-sand-golem"]),
-      sourcedLoot("uncommon", "game-item.eye-drops", ["ffwiki-sand-golem"]),
-      sourcedLoot("semi-rare", null, ["ffwiki-sand-golem"], "Nothing"),
-      sourcedLoot("rare", null, ["ffwiki-sand-golem"], "Nothing"),
+      sourcedLoot("common", "game-item.hi-potion", ["ffwiki-sand-golem", "cour89-sand-golem"]),
+      sourcedLoot("uncommon", "game-item.eye-drops", ["ffwiki-sand-golem", "cour89-sand-golem"]),
+      sourcedLoot("semi-rare", null, ["ffwiki-sand-golem", "cour89-sand-golem"], "Nothing"),
+      sourcedLoot("rare", null, ["ffwiki-sand-golem", "cour89-sand-golem"], "Nothing"),
     ],
     drops: [
-      sourcedLoot("always", "game-item.potion", ["ffwiki-sand-golem"]),
-      sourcedLoot("common", "game-item.phoenix-down", ["ffwiki-sand-golem"]),
-      sourcedLoot("uncommon", "game-item.annoyntment", ["ffwiki-sand-golem"]),
-      sourcedLoot("rare", "game-item.ether", ["ffwiki-sand-golem"]),
+      sourcedLoot("always", "game-item.potion", ["ffwiki-sand-golem", "cour89-sand-golem"]),
+      sourcedLoot("common", "game-item.phoenix-down", ["ffwiki-sand-golem", "cour89-sand-golem"]),
+      sourcedLoot("uncommon", "game-item.annoyntment", ["ffwiki-sand-golem", "cour89-sand-golem"]),
+      sourcedLoot("rare", "game-item.ether", ["ffwiki-sand-golem", "cour89-sand-golem"]),
     ],
     facts: [
       sourcedFact("type", "Heavy", ["ffwiki-sand-golem"]),
@@ -6952,8 +6956,8 @@ const cleyraEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [{ title: "Immobilize the body, then destroy the Core", detail: "Reducing the body to zero HP only immobilizes it temporarily. Attack the separately targetable Core while the body is down; destroying the Core ends the battle.", sourceIds: ["ffwiki-sand-golem", "ffwiki-core-ix", "jegged-cleyra"] }],
     routeObjectiveIds: [],
-    notes: ["This record preserves the Sand Golem body's own stats, rewards, and loot from its dedicated source table. It is paired with enemy.sand-golem-core in every modeled encounter; the Core is not a separate random spawn."],
-  }, cleyraChapterId, [...cleyraEncounterSources, "ffwiki-sand-golem", "ffwiki-core-ix"]),
+    notes: ["This record preserves the Sand Golem body's own stats, rewards, and loot separately from enemy.sand-golem-core. Final Fantasy Wiki and Cour89 corroborate Level 11, 376 MP, 677 EXP, 2 AP, 589 Gil, and all six body loot slots, while disagreeing on HP (342 vs. 343); both HP claims remain disputed. It is paired with enemy.sand-golem-core in every modeled encounter; the Core is not a separate random spawn."],
+  }, cleyraChapterId, [...cleyraEncounterSources, "ffwiki-sand-golem", "cour89-sand-golem", "ffwiki-core-ix"]),
   componentEnemy({
     id: "enemy.sand-golem-core",
     name: "Core (Sand Golem)",
@@ -7451,8 +7455,8 @@ const trenoGriffinEnemyRecords: EnemyRecord[] = [
     name: "Griffin (Treno arena)",
     encounterIds: ["encounter.treno.griffin-challenge"],
     stats: [
-      ...crossCheckedStats([["level", 16], ["HP", 1470]], ["elitegrindlab-treno", "ffwiki-griffin"]),
-      { field: "MP", value: 602, sourceIds: ["ffwiki-griffin"], verification: "single-source" },
+      ...crossCheckedStats([["level", 16], ["HP", 1470]], ["elitegrindlab-treno", "ffwiki-griffin", "cour89-griffin"]),
+      { field: "MP", value: 602, sourceIds: ["ffwiki-griffin", "cour89-griffin"], verification: "cross-checked" },
       ...crossCheckedStats([["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-weapon-shop-monsters-71891", "ffwiki-griffin"]),
     ],
     steals: [],
@@ -7471,11 +7475,11 @@ const trenoGriffinEnemyRecords: EnemyRecord[] = [
     preparationGuidance: trenoGriffinPreparationGuidance,
     routeObjectiveIds: [trenoGriffinObjectiveId],
     notes: [
-      "EliteGrindLab and Final Fantasy Wiki corroborate the arena form at Level 16 and 1,470 HP (Final Fantasy Wiki also lists 602 MP and explicitly notes Treno Griffin shares regular Griffin combat stats while giving no battle rewards). Keep this as a separate arena record because its reward and battle-result behavior differ.",
+      "EliteGrindLab, Final Fantasy Wiki, and Cour89 corroborate the arena combat profile at Level 16 and 1,470 HP, and Final Fantasy Wiki and Cour89 corroborate 602 MP (Cour89's shared Griffin table prints field EXP/AP/Gil, so it is excluded from the 0 EXP/AP/Gil arena reward claims). Keep this as a separate arena record because its reward and battle-result behavior differ.",
       "GameFAQs says Treno arena monsters award no EXP, AP, Gil, or item drops beyond their fixed victory prize. The Tonberry Card is linked to the separate card objective; the normal Griffin's Ore steal and Peridot/Hi-Potion/Ether drops are not copied here. The reviewed arena sources do not provide a separate steal table.",
       "This is the first, Disc II Knight's House challenge. Skipping it permanently removes the arena fight and its direct reward event; the Tonberry Card type remains recoverable from other sources.",
     ],
-  }, trenoChapterId, trenoGriffinSources, [trenoGriffinMissableId], [trenoGriffinCutoffId]),
+  }, trenoChapterId, [...trenoGriffinSources, "cour89-griffin"], [trenoGriffinMissableId], [trenoGriffinCutoffId]),
 ];
 
 const trenoAmdusiasEnemyRecords: EnemyRecord[] = [
@@ -7484,9 +7488,9 @@ const trenoAmdusiasEnemyRecords: EnemyRecord[] = [
     name: "Amdusias (Treno arena)",
     encounterIds: ["encounter.treno.amdusias-challenge"],
     stats: [
-      ...crossCheckedStats([["level", 42], ["HP", 6578]], ["elitegrindlab-treno", "ffwiki-amdusias"]),
-      { field: "MP", value: 1568, sourceIds: ["ffwiki-amdusias"], verification: "single-source" },
-      ...crossCheckedStats([["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-weapon-shop-monsters-71891", "ffwiki-amdusias"]),
+      ...crossCheckedStats([["level", 42], ["HP", 6578]], ["elitegrindlab-treno", "ffwiki-amdusias", "cour89-amdusias-treno-arena"]),
+      { field: "MP", value: 1568, sourceIds: ["ffwiki-amdusias", "cour89-amdusias-treno-arena"], verification: "cross-checked" },
+      ...crossCheckedStats([["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-weapon-shop-monsters-71891", "ffwiki-amdusias", "cour89-amdusias-treno-arena"]),
     ],
     steals: [],
     drops: [
@@ -7506,9 +7510,9 @@ const trenoAmdusiasEnemyRecords: EnemyRecord[] = [
     routeObjectiveIds: [trenoAmdusiasObjectiveId],
     notes: [
       "GameFAQs places this arena stage after Mount Gulug and lists Running Shoes as its fixed victory reward. It says arena monsters give no EXP, AP, Gil, or item drops aside from the fixed prize.",
-      "EliteGrindLab and Final Fantasy Wiki corroborate the arena Amdusias at Level 42 and 6,578 HP (Final Fantasy Wiki also lists 1,568 MP, 0 EXP/AP/Gil, and uncorroborated Treno steals Hi-Potion/Antidote/Phoenix Pinion/Ether); these are enemy stats, not a party-level target. Keep it separate from the Pandemonium Amdusias encounter; GameFAQs publishes no arena steal table.",
+      "EliteGrindLab, Final Fantasy Wiki, and Cour89's arena-specific Amdusias table corroborate Level 42 and 6,578 HP; Final Fantasy Wiki and Cour89 also corroborate 1,568 MP and 0 EXP/AP/Gil (and both list Hi-Potion/Antidote/Phoenix Pinion/Ether steals, whereas GameFAQs publishes no arena steal table). These are enemy stats, not a party-level target. Keep this record separate from the Pandemonium Amdusias encounter.",
     ],
-  }, aerialExplorationChapterId, trenoAmdusiasSources, [trenoAmdusiasMissableId], [trenoAmdusiasCutoffId]),
+  }, aerialExplorationChapterId, [...trenoAmdusiasSources, "cour89-amdusias-treno-arena"], [trenoAmdusiasMissableId], [trenoAmdusiasCutoffId]),
 ];
 
 const trenoCatoblepasEnemyRecords: EnemyRecord[] = [
@@ -7517,8 +7521,8 @@ const trenoCatoblepasEnemyRecords: EnemyRecord[] = [
     name: "Catoblepas (Treno arena)",
     encounterIds: ["encounter.treno.catoblepas-challenge"],
     stats: [
-      ...crossCheckedStats([["level", 32], ["HP", 3727]], ["elitegrindlab-treno", "ffwiki-catoblepas"]),
-      { field: "MP", value: 1069, sourceIds: ["ffwiki-catoblepas"], verification: "single-source" },
+      ...crossCheckedStats([["level", 32], ["HP", 3727]], ["elitegrindlab-treno", "ffwiki-catoblepas", "cour89-catoblepas"]),
+      { field: "MP", value: 1069, sourceIds: ["ffwiki-catoblepas", "cour89-catoblepas"], verification: "cross-checked" },
       ...crossCheckedStats([["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-weapon-shop-monsters-71891", "ffwiki-catoblepas"]),
     ],
     steals: [
@@ -7545,9 +7549,9 @@ const trenoCatoblepasEnemyRecords: EnemyRecord[] = [
     routeObjectiveIds: [trenoCatoblepasObjectiveId],
     notes: [
       "Flactem lists Soft, Hi-Potion, Phoenix Pinion, and Ether as steals for this challenge but gives no challenge-specific rates. The standard slot labels follow the ordered Catoblepas entries in the Enemy List for crosswalk purposes; they are not arena-specific probability claims.",
-      "EliteGrindLab and Final Fantasy Wiki corroborate the arena Catoblepas at Level 32 and 3,727 HP (Final Fantasy Wiki also lists 1,069 MP); they are enemy values, not a party-level recommendation. GameFAQs and Final Fantasy Wiki report no EXP, AP, Gil, or item drops beyond the fixed victory prize. The 15,000-Gil prize is collected from the shopkeeper and remains linked to the separate objective; arena-specific steal rates remain unverified.",
+      "EliteGrindLab, Final Fantasy Wiki, and Cour89 corroborate Level 32 and 3,727 HP, and Final Fantasy Wiki and Cour89 corroborate 1,069 MP (Cour89's shared Catoblepas table prints field EXP/AP/Gil, so it is excluded from the 0 EXP/AP/Gil arena reward claims); they are enemy values, not a party-level recommendation. GameFAQs and Final Fantasy Wiki report no EXP, AP, Gil, or item drops beyond the fixed victory prize. The 15,000-Gil prize is collected from the shopkeeper and remains linked to the separate objective; arena-specific steal rates remain unverified.",
     ],
-  }, "disc-3.card-tournament", trenoCatoblepasSources, [trenoCatoblepasMissableId], [trenoCatoblepasCutoffId]),
+  }, "disc-3.card-tournament", [...trenoCatoblepasSources, "cour89-catoblepas"], [trenoCatoblepasMissableId], [trenoCatoblepasCutoffId]),
 ];
 
 const trenoBehemothEnemyRecords: EnemyRecord[] = [
@@ -7556,11 +7560,11 @@ const trenoBehemothEnemyRecords: EnemyRecord[] = [
     name: "Behemoth (Treno arena)",
     encounterIds: ["encounter.treno.behemoth-challenge"],
     stats: [
-      ...crossCheckedStats([["level", 71], ["HP", 24123]], ["elitegrindlab-treno", "ffwiki-behemoth"]),
-      { field: "MP", value: 3338, sourceIds: ["ffwiki-behemoth"], verification: "single-source" },
+      ...crossCheckedStats([["level", 71], ["HP", 24123]], ["elitegrindlab-treno", "ffwiki-behemoth", "cour89-behemoth-treno-arena"]),
+      { field: "MP", value: 3338, sourceIds: ["ffwiki-behemoth", "cour89-behemoth-treno-arena"], verification: "cross-checked" },
       { field: "EXP", value: 53168, sourceIds: ["elitegrindlab-treno"], verification: "disputed" },
-      { field: "EXP", value: 0, sourceIds: ["gamefaqs-weapon-shop-monsters-71891", "ffwiki-behemoth"], verification: "disputed" },
-      ...crossCheckedStats([["AP", 0], ["Gil", 0]], ["gamefaqs-weapon-shop-monsters-71891", "ffwiki-behemoth"]),
+      { field: "EXP", value: 0, sourceIds: ["gamefaqs-weapon-shop-monsters-71891", "ffwiki-behemoth", "cour89-behemoth-treno-arena"], verification: "disputed" },
+      ...crossCheckedStats([["AP", 0], ["Gil", 0]], ["gamefaqs-weapon-shop-monsters-71891", "ffwiki-behemoth", "cour89-behemoth-treno-arena"]),
     ],
     steals: [],
     drops: [
@@ -7576,9 +7580,9 @@ const trenoBehemothEnemyRecords: EnemyRecord[] = [
     routeObjectiveIds: [trenoBehemothObjectiveId],
     notes: [
       "The Disc IV Weapon Shop stage replaces Treno's earlier Amdusias challenge and awards a fixed Circlet prize. It gives no EXP, AP, Gil, or item drops beyond that reward.",
-      "EliteGrindLab and Final Fantasy Wiki corroborate Level 71 and 24,123 HP for the Treno form (Final Fantasy Wiki also lists 3,338 MP). GameFAQs and Final Fantasy Wiki report 0 EXP, AP, and Gil beyond the fixed Circlet reward (Final Fantasy Wiki assigns 53,168 EXP only to regular Memoria Behemoths), conflicting with EliteGrindLab's 53,168-EXP arena claim; keep both EXP claims source-scoped. The fixed Circlet is not a drop, and no arena steal table is published. Keep this form distinct from Memoria Behemoth [B].",
+      "EliteGrindLab, Final Fantasy Wiki, and Cour89's arena-specific Behemoth table corroborate Level 71 and 24,123 HP, and Final Fantasy Wiki and Cour89 corroborate 3,338 MP. GameFAQs, Final Fantasy Wiki, and Cour89 report 0 EXP, AP, and Gil beyond the fixed Circlet reward (Final Fantasy Wiki and Cour89 assign 53,168 EXP only to regular Memoria Behemoths), conflicting with EliteGrindLab's 53,168-EXP arena claim; keep both EXP claims source-scoped. The fixed Circlet is not a drop, and no arena steal table is published. Keep this form distinct from Memoria Behemoth [B].",
     ],
-  }, returnToGaiaChapterId, trenoBehemothSources),
+  }, returnToGaiaChapterId, [...trenoBehemothSources, "cour89-behemoth-treno-arena"]),
 ];
 
 const summitStationEnemyRecords: EnemyRecord[] = [

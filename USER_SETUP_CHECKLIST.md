@@ -1,3 +1,5 @@
+**Latest B04 Sand Golem, Maliris [B], and Treno arena cross-check (2026-12-05):** No owner setup changed. Added six directly read Cour89 bestiary sources to cross-check Sand Golem, Crystal Maliris [B], and all four Treno arena forms; no gameplay or CrossOver access occurred.
+
 **Latest B04 Prison Cage captive components (2026-12-05):** No owner setup changed. Added source-only Garnet and Vivi captive components to the two Prison Cage formations while preserving no-loot/no-AP and steal-provenance boundaries; no gameplay occurred.
 
 **Latest B04 published enemy-list identity coverage (2026-12-05):** No owner setup changed. The reviewed published enemy/boss identity list now has no modeled-name gaps; gameplay verification remains open.

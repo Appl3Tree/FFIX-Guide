@@ -1,3 +1,5 @@
+**Latest B04 Sand Golem, Maliris [B], and Treno arena cross-check (2026-12-05):** Six more records eliminated single-source core-stat gaps (`enemy.sand-golem`, `enemy.memoria-maliris-b`, and all four Treno arena forms); Sand Golem HP is now an explicit 342 vs. 343 published conflict. Total registered sources: 835.
+
 **Latest B04 Prison Cage captive components (2026-12-05):** Garnet and Vivi are modeled as distinct no-loot captive components in their respective Prison Cage formations. Their table-only stats and KO/Game Over conditions remain source-scoped; cage-form loot provenance remains separate.
 
 **Latest B04 published enemy-list identity coverage (2026-12-05):** The modeled 197-record bestiary has zero missing normalized identities against the reviewed 51-name Final Fantasy Wiki main enemy/boss list. This does not upgrade the catalog above partial coverage.

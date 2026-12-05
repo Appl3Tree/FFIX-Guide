@@ -3706,6 +3706,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "cavesofnarshe-enemies",
       "cavesofnarshe-cleyra-walkthrough",
       "ffwiki-sand-golem",
+      "cour89-sand-golem",
       "ffwiki-core-ix"
     ],
     "encounterIds": [
@@ -3718,14 +3719,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "ffwiki-sand-golem"
+          "ffwiki-sand-golem",
+          "cour89-sand-golem"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.eye-drops",
         "sourceIds": [
-          "ffwiki-sand-golem"
+          "ffwiki-sand-golem",
+          "cour89-sand-golem"
         ]
       },
       {
@@ -3733,7 +3736,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "ffwiki-sand-golem"
+          "ffwiki-sand-golem",
+          "cour89-sand-golem"
         ]
       },
       {
@@ -3741,7 +3745,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "ffwiki-sand-golem"
+          "ffwiki-sand-golem",
+          "cour89-sand-golem"
         ]
       }
     ],
@@ -3750,28 +3755,32 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "always",
         "itemId": "game-item.potion",
         "sourceIds": [
-          "ffwiki-sand-golem"
+          "ffwiki-sand-golem",
+          "cour89-sand-golem"
         ]
       },
       {
         "slot": "common",
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
-          "ffwiki-sand-golem"
+          "ffwiki-sand-golem",
+          "cour89-sand-golem"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.annoyntment",
         "sourceIds": [
-          "ffwiki-sand-golem"
+          "ffwiki-sand-golem",
+          "cour89-sand-golem"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "ffwiki-sand-golem"
+          "ffwiki-sand-golem",
+          "cour89-sand-golem"
         ]
       }
     ]
@@ -5841,7 +5850,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "elitegrindlab-treno",
       "rpgclassics-treno-monsters",
       "gamefaqs-enemy-list-71891",
-      "ffwiki-griffin"
+      "ffwiki-griffin",
+      "cour89-griffin"
     ],
     "encounterIds": [
       "encounter.treno.griffin-challenge"
@@ -5896,7 +5906,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "rpgclassics-synthesis",
       "gamefaqs-preparing-to-leave-71891",
       "elitegrindlab-treno",
-      "ffwiki-amdusias"
+      "ffwiki-amdusias",
+      "cour89-amdusias-treno-arena"
     ],
     "encounterIds": [
       "encounter.treno.amdusias-challenge"
@@ -5952,7 +5963,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "flactem-disc-3-treno",
       "rpgclassics-treno-monsters",
       "gamefaqs-enemy-list-71891",
-      "ffwiki-catoblepas"
+      "ffwiki-catoblepas",
+      "cour89-catoblepas"
     ],
     "encounterIds": [
       "encounter.treno.catoblepas-challenge"
@@ -6042,7 +6054,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-weapon-shop-monsters-71891",
       "rpgclassics-treno-monsters",
       "elitegrindlab-treno",
-      "ffwiki-behemoth"
+      "ffwiki-behemoth",
+      "cour89-behemoth-treno-arena"
     ],
     "encounterIds": [
       "encounter.treno.behemoth-challenge"
@@ -15030,7 +15043,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-memoria-71891",
       "gamefaqs-abilities-71891",
-      "ffwiki-maliris"
+      "ffwiki-maliris",
+      "cour89-maliris-crystal"
     ],
     "encounterIds": [
       "encounter.memoria.guardian-reanimation-pool"
@@ -15041,7 +15055,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
           "gamefaqs-enemy-list-71891",
-          "ffwiki-maliris"
+          "ffwiki-maliris",
+          "cour89-maliris-crystal"
         ]
       },
       {
@@ -15049,7 +15064,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
           "gamefaqs-enemy-list-71891",
-          "ffwiki-maliris"
+          "ffwiki-maliris",
+          "cour89-maliris-crystal"
         ]
       },
       {
@@ -15057,7 +15073,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.phoenix-pinion",
         "sourceIds": [
           "gamefaqs-enemy-list-71891",
-          "ffwiki-maliris"
+          "ffwiki-maliris",
+          "cour89-maliris-crystal"
         ]
       },
       {
@@ -15065,7 +15082,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.phoenix-pinion",
         "sourceIds": [
           "gamefaqs-enemy-list-71891",
-          "ffwiki-maliris"
+          "ffwiki-maliris",
+          "cour89-maliris-crystal"
         ]
       }
     ],
@@ -15075,7 +15093,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
           "gamefaqs-enemy-list-71891",
-          "ffwiki-maliris"
+          "ffwiki-maliris",
+          "cour89-maliris-crystal"
         ]
       },
       {
@@ -15083,7 +15102,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.opal",
         "sourceIds": [
           "gamefaqs-enemy-list-71891",
-          "ffwiki-maliris"
+          "ffwiki-maliris",
+          "cour89-maliris-crystal"
         ]
       },
       {
@@ -15091,7 +15111,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.ether",
         "sourceIds": [
           "gamefaqs-enemy-list-71891",
-          "ffwiki-maliris"
+          "ffwiki-maliris",
+          "cour89-maliris-crystal"
         ]
       },
       {
@@ -15099,7 +15120,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.elixir",
         "sourceIds": [
           "gamefaqs-enemy-list-71891",
-          "ffwiki-maliris"
+          "ffwiki-maliris",
+          "cour89-maliris-crystal"
         ]
       }
     ]

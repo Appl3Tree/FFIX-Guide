@@ -2057,6 +2057,42 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://finalfantasy.fandom.com/wiki/Sand_Golem"
   },
   {
+    "id": "cour89-sand-golem",
+    "title": "Sand Golem — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/064.php"
+  },
+  {
+    "id": "cour89-maliris-crystal",
+    "title": "Maliris (Crystal) — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/191.php"
+  },
+  {
+    "id": "cour89-griffin",
+    "title": "Griffin — monster data (including Treno arena)",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/084.php"
+  },
+  {
+    "id": "cour89-catoblepas",
+    "title": "Catoblepas — monster data (including Treno arena)",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/115.php"
+  },
+  {
+    "id": "cour89-amdusias-treno-arena",
+    "title": "Amdusias (Treno arena) — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/142.php"
+  },
+  {
+    "id": "cour89-behemoth-treno-arena",
+    "title": "Behemoth (Treno arena) — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/175.php"
+  },
+  {
     "id": "ffwiki-zuu",
     "title": "Zuu (Final Fantasy IX)",
     "publisher": "Final Fantasy Wiki",

@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-05
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Prison Cage captive components (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 829 sources)
+- **Latest content/QA milestone:** Cour89 cross-check of Sand Golem, Maliris [B], and Treno arena forms (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 835 sources)
 
 ## Goal and constraints
 
@@ -15,6 +15,13 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 ## Remote and local state
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` contains later unpushed source-research and QA commits. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+
+## Latest B04 Sand Golem, Maliris [B], and Treno arena cross-check
+
+Directly read six Cour89 Japanese bestiary pages (`064`, `084`, `115`, `142`, `175`, `191`) to resolve single-source core stats across six enemy records:
+- `enemy.sand-golem`: cross-checked Level 11, 376 MP, 677 EXP, 2 AP, 589 Gil, and all six body loot slots against Final Fantasy Wiki, and exposed a published HP conflict (342 vs. 343, both disputed).
+- `enemy.memoria-maliris-b`: cross-checked Level 69 alongside GameFAQs Enemy List (Final Fantasy Wiki prints `**`) plus HP/MP/EXP/AP/Gil and all eight loot slots; GameFAQs' Memoria no-loot prose conflict stays explicit.
+- All four Treno arena forms (`enemy.griffin-treno-arena`, `enemy.catoblepas-treno-arena`, `enemy.amdusias-treno-arena`, `enemy.behemoth-treno-arena`): cross-checked MP (`602`, `1,069`, `1,568`, `3,338`), Level, and HP; arena-isolated Cour89 pages (`142`, `175`) also corroborate 0 EXP/AP/Gil (reinforcing Behemoth's 0 vs. 53,168 EXP dispute), while shared field+arena pages (`084`, `115`) are excluded from 0 EXP/AP/Gil arena reward claims.
 
 ## Latest B04 Prison Cage captive components
 

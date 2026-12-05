@@ -1217,21 +1217,30 @@ test("Final Fantasy Wiki cross-checks Ozma's six core stats and Hades's stats/lo
 });
 test("Final Fantasy Wiki cross-checks all four Treno arena monsters and Pandemonium Amdusias/Abadon while preserving stat disputes", () => {
   const arenaChecks = [
-    ["enemy.griffin-treno-arena", "ffwiki-griffin", 16, 1470, 602, true],
-    ["enemy.catoblepas-treno-arena", "ffwiki-catoblepas", 32, 3727, 1069, true],
-    ["enemy.amdusias-treno-arena", "ffwiki-amdusias", 42, 6578, 1568, true],
-    ["enemy.behemoth-treno-arena", "ffwiki-behemoth", 71, 24123, 3338, false],
+    ["enemy.griffin-treno-arena", "ffwiki-griffin", "cour89-griffin", 16, 1470, 602, true, false],
+    ["enemy.catoblepas-treno-arena", "ffwiki-catoblepas", "cour89-catoblepas", 32, 3727, 1069, true, false],
+    ["enemy.amdusias-treno-arena", "ffwiki-amdusias", "cour89-amdusias-treno-arena", 42, 6578, 1568, true, true],
+    ["enemy.behemoth-treno-arena", "ffwiki-behemoth", "cour89-behemoth-treno-arena", 71, 24123, 3338, false, true],
   ];
-  for (const [enemyId, sourceId, level, hp, mp, expCrossChecked] of arenaChecks) {
+  for (const [enemyId, sourceId, cour89Id, level, hp, mp, expCrossChecked, cour89ZeroRewards] of arenaChecks) {
     const enemy = enemyRecords.find((entry) => entry.id === enemyId);
     assert.ok(enemy?.sourceIds.includes(sourceId), `${enemyId} omits ${sourceId}`);
+    assert.ok(enemy?.sourceIds.includes(cour89Id), `${enemyId} omits ${cour89Id}`);
     assert.equal(enemy?.stats.find((entry) => entry.field === "level" && entry.value === level)?.verification, "cross-checked", `${enemyId} level`);
     assert.equal(enemy?.stats.find((entry) => entry.field === "HP" && entry.value === hp)?.verification, "cross-checked", `${enemyId} HP`);
-    assert.equal(enemy?.stats.find((entry) => entry.field === "MP" && entry.value === mp)?.verification, "single-source", `${enemyId} MP`);
-    assert.equal(enemy?.stats.find((entry) => entry.field === "AP" && entry.value === 0)?.verification, "cross-checked", `${enemyId} AP`);
-    assert.equal(enemy?.stats.find((entry) => entry.field === "Gil" && entry.value === 0)?.verification, "cross-checked", `${enemyId} Gil`);
+    const mpClaim = enemy?.stats.find((entry) => entry.field === "MP" && entry.value === mp);
+    assert.equal(mpClaim?.verification, "cross-checked", `${enemyId} MP`);
+    assert.ok(mpClaim?.sourceIds.includes(cour89Id), `${enemyId} MP omits ${cour89Id}`);
+    const apClaim = enemy?.stats.find((entry) => entry.field === "AP" && entry.value === 0);
+    const gilClaim = enemy?.stats.find((entry) => entry.field === "Gil" && entry.value === 0);
+    assert.equal(apClaim?.verification, "cross-checked", `${enemyId} AP`);
+    assert.equal(gilClaim?.verification, "cross-checked", `${enemyId} Gil`);
+    assert.equal(apClaim?.sourceIds.includes(cour89Id), cour89ZeroRewards, `${enemyId} AP Cour89 scope`);
+    assert.equal(gilClaim?.sourceIds.includes(cour89Id), cour89ZeroRewards, `${enemyId} Gil Cour89 scope`);
     if (expCrossChecked) {
-      assert.equal(enemy?.stats.find((entry) => entry.field === "EXP" && entry.value === 0)?.verification, "cross-checked", `${enemyId} EXP`);
+      const expClaim = enemy?.stats.find((entry) => entry.field === "EXP" && entry.value === 0);
+      assert.equal(expClaim?.verification, "cross-checked", `${enemyId} EXP`);
+      assert.equal(expClaim?.sourceIds.includes(cour89Id), cour89ZeroRewards, `${enemyId} EXP Cour89 scope`);
     }
   }
   const amdusias = enemyRecords.find((entry) => entry.id === "enemy.amdusias-fixed");
@@ -1552,8 +1561,8 @@ test("Final Fantasy Wiki cross-checks Early Disc II ordinary-enemy stats while p
   }
   const body = enemyRecords.find((entry) => entry.id === "enemy.sand-golem");
   const core = enemyRecords.find((entry) => entry.id === "enemy.sand-golem-core");
-  assert.deepEqual(body?.stats.map(({ field, value }) => [field, value]), [["level", 11], ["HP", 342], ["MP", 376], ["EXP", 677], ["AP", 2], ["Gil", 589]]);
-  assert.ok(body?.sourceIds.includes("ffwiki-sand-golem"));
+  assert.deepEqual(body?.stats.map(({ field, value, verification }) => [field, value, verification]), [["level", 11, "cross-checked"], ["MP", 376, "cross-checked"], ["EXP", 677, "cross-checked"], ["AP", 2, "cross-checked"], ["Gil", 589, "cross-checked"], ["HP", 342, "disputed"], ["HP", 343, "disputed"]]);
+  assert.ok(body?.sourceIds.includes("ffwiki-sand-golem") && body?.sourceIds.includes("cour89-sand-golem"));
   assert.ok(core?.notes.some((note) => /targetable component/.test(note) && /not an independent random encounter/.test(note)));
 });
 test("Final Fantasy Wiki cross-checks remaining Disc II ordinary-enemy stats and preserves Zombie AP conflict", () => {
@@ -1677,7 +1686,9 @@ test("Final Fantasy Wiki cross-checks Disc IV Memoria, Crystal World, and Kraken
       assert.ok(claim?.sourceIds.includes(sourceId), `${enemyId} ${field} missing ${sourceId}`);
     }
   }
-  assert.equal(enemyRecords.find((entry) => entry.id === "enemy.memoria-maliris-b")?.stats.find((entry) => entry.field === "level" && entry.value === 69)?.verification, "single-source");
+  const malirisBLevel = enemyRecords.find((entry) => entry.id === "enemy.memoria-maliris-b")?.stats.find((entry) => entry.field === "level" && entry.value === 69);
+  assert.equal(malirisBLevel?.verification, "cross-checked");
+  assert.ok(malirisBLevel?.sourceIds.includes("cour89-maliris-crystal") && !malirisBLevel?.sourceIds.includes("ffwiki-maliris"));
   for (const [enemyId, field, values] of [
     ["enemy.memoria-stilva", "Gil", [2785, 2780]],
     ["enemy.kraken-left-tentacle", "HP", [10001, 18169]],
@@ -1692,7 +1703,7 @@ test("Final Fantasy Wiki cross-checks Disc IV Memoria, Crystal World, and Kraken
     assert.equal(enemyRecords.find((entry) => entry.id === id)?.stats.find((entry) => entry.field === "AP" && entry.value === 0)?.verification, "single-source");
   }
 });
-test("every item-bearing boss loot slot across the catalog has multi-source provenance except FFWiki-only Armodullahan steals", () => {
+test("every item-bearing boss loot slot across the catalog has multi-source provenance except FFWiki-only Armodullahan and Steiner Pole Room steals", () => {
   const targeted = [
     ["enemy.masked-man-opening", "steals", "common", "game-item.potion", "ffwiki-masked-man"],
     ["enemy.masked-man-opening", "steals", "uncommon", "game-item.wrist", "ffwiki-masked-man"],
@@ -1718,6 +1729,8 @@ test("every item-bearing boss loot slot across the catalog has multi-source prov
     "enemy.armodullahan:common:game-item.ore",
     "enemy.armodullahan:uncommon:game-item.hi-potion",
     "enemy.armodullahan:rare:game-item.ether",
+    "enemy.steiner-pole-room:common:game-item.leather-hat",
+    "enemy.steiner-pole-room:uncommon:game-item.silk-shirt",
   ]);
 });
 test("Disc IV ordinary-enemy loot cross-check preserves Behemoth and Iron Man conflicts", () => {
@@ -1853,16 +1866,16 @@ test("Disc I ordinary loot tables cross-check all 32 agreeing enemies and preser
   assert.ok(serpionRarePath && !serpionRarePath.sourceIds.includes("ffwiki-serpion"));
   const newlyAddedWikiOnlyEnemyIds = new Set([
     "enemy.type-c", "enemy.epitaph", "enemy.yan", "enemy.ring-leader", "enemy.armodullahan",
+    "enemy.steiner-pole-room",
     "enemy.zidane-mirror", "enemy.dagger-mirror", "enemy.vivi-mirror", "enemy.steiner-mirror",
     "enemy.freya-mirror", "enemy.quina-mirror", "enemy.eiko-mirror", "enemy.amarant-mirror",
-    "enemy.sand-golem",
   ]);
   const singleSourceItemSlots = enemyRecords.flatMap((enemy) => [
     ...enemy.steals.map((slot) => ({ enemyId: enemy.id, method: "steal", slot })),
     ...enemy.drops.map((slot) => ({ enemyId: enemy.id, method: "drop", slot })),
   ]).filter(({ slot }) => slot.itemId && slot.sourceIds.length === 1);
   assert.equal(singleSourceItemSlots.filter(({ enemyId }) => !newlyAddedWikiOnlyEnemyIds.has(enemyId)).length, 38);
-  assert.equal(singleSourceItemSlots.filter(({ enemyId }) => newlyAddedWikiOnlyEnemyIds.has(enemyId)).length, 74);
+  assert.equal(singleSourceItemSlots.filter(({ enemyId }) => newlyAddedWikiOnlyEnemyIds.has(enemyId)).length, 70);
 });
 test("remaining single-source boss stats stay single-source only where published tables omit the field", () => {
   const blackWaltz2 = enemyRecords.find((entry) => entry.id === "enemy.black-waltz-2");
@@ -1888,17 +1901,18 @@ test("remaining single-source boss stats stay single-source only where published
     const arenaMp = enemyRecords.find((entry) => entry.id === arenaId)?.stats.find((entry) => entry.field === "MP");
     const fieldMp = enemyRecords.find((entry) => entry.id === fieldId)?.stats.find((entry) => entry.field === "MP");
     assert.equal(arenaMp?.value, fieldMp?.value);
-    assert.equal(arenaMp?.verification, "single-source");
+    assert.equal(arenaMp?.verification, "cross-checked");
   }
-  assert.equal(enemyRecords.find((entry) => entry.id === "enemy.amdusias-treno-arena")?.stats.find((entry) => entry.field === "MP")?.verification, "single-source");
+  assert.equal(enemyRecords.find((entry) => entry.id === "enemy.amdusias-treno-arena")?.stats.find((entry) => entry.field === "MP")?.verification, "cross-checked");
 });
 test("catalog-wide single-source stat boundaries stay limited to documented AP, friendly-form, arena-form, omitted-field, and FFWiki-only new-enemy claims", () => {
   const newlyAddedWikiOnlyEnemyIds = new Set([
     "enemy.type-c", "enemy.epitaph", "enemy.yan", "enemy.ring-leader", "enemy.armodullahan", "enemy.king-leo-stage", "enemy.benero-stage",
-    "enemy.steiner-stage-rematch", "enemy.haagen-stage", "enemy.weimar-stage", "enemy.steiner-pole-room", "enemy.steiner-final-stage", "enemy.bomb-prima-vista-stage", "enemy.zidane-mirror", "enemy.dagger-mirror", "enemy.vivi-mirror", "enemy.steiner-mirror",
+    "enemy.steiner-stage-rematch", "enemy.haagen-stage", "enemy.weimar-stage", "enemy.steiner-pole-room", "enemy.steiner-final-stage", "enemy.bomb-prima-vista-stage",
+    "enemy.garnet-prison-cage-captive", "enemy.vivi-prison-cage-captive",
+    "enemy.zidane-mirror", "enemy.dagger-mirror", "enemy.vivi-mirror", "enemy.steiner-mirror",
     "enemy.freya-mirror", "enemy.quina-mirror", "enemy.eiko-mirror", "enemy.amarant-mirror",
     "enemy.ragtime-mouse", "enemy.ragtime-true", "enemy.ragtime-false",
-    "enemy.sand-golem",
   ]);
   const claims = enemyRecords.flatMap((enemy) => enemy.stats
     .filter((stat) => stat.verification === "single-source")
@@ -1907,8 +1921,8 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
   const newWikiOnlyClaims = claims.filter(({ enemy }) => newlyAddedWikiOnlyEnemyIds.has(enemy.id));
   const grouped = Object.fromEntries(Object.entries(Object.groupBy(baselineClaims, ({ enemy }) => `${enemy.kind}:${enemy.chapterId.split(".")[0]}`))
     .map(([key, entries]) => [key, entries.length]));
-  assert.equal(baselineClaims.length, 71);
-  assert.equal(newWikiOnlyClaims.length, 95);
+  assert.equal(baselineClaims.length, 66);
+  assert.equal(newWikiOnlyClaims.length, 99);
   assert.ok(newWikiOnlyClaims.every(({ stat }) => stat.sourceIds.length === 1 && stat.sourceIds[0].startsWith("ffwiki-")));
   const ringLeader = enemyRecords.find((entry) => entry.id === "enemy.ring-leader");
   for (const [field, value] of [["level", 51], ["HP", 9569]]) {
@@ -1972,14 +1986,12 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
     "boss:disc-1": 3,
     "ordinary:disc-1": 27,
     "ordinary:disc-2": 11,
-    "boss:disc-2": 1,
-    "boss:disc-3": 2,
-    "boss:disc-4": 2,
+    "boss:disc-4": 1,
     "friendly:disc-1": 1,
     "friendly:disc-2": 4,
     "friendly:disc-3": 1,
     "ordinary:disc-3": 8,
-    "ordinary:disc-4": 8,
+    "ordinary:disc-4": 7,
     "component:disc-4": 2,
     "component:disc-2": 1,
   });
@@ -1995,17 +2007,12 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
     assert.ok(claim?.sourceIds.includes("rpgclassics-friendly-monsters"), `${enemyId} AP omits RPGClassics`);
   }
   assert.deepEqual(baselineClaims.filter(({ stat }) => stat.field !== "AP").map(({ enemy, stat }) => `${enemy.id}:${stat.field}=${stat.value}`).sort(), [
-    "enemy.amdusias-treno-arena:MP=1568",
-    "enemy.behemoth-treno-arena:MP=3338",
-    "enemy.catoblepas-treno-arena:MP=1069",
     "enemy.friendly-ghost:HP=347",
     "enemy.friendly-ladybird:HP=244",
     "enemy.friendly-mu:HP=78",
     "enemy.friendly-nymph:HP=463",
     "enemy.friendly-yan:HP=65535",
     "enemy.friendly-yeti:HP=246",
-    "enemy.griffin-treno-arena:MP=602",
-    "enemy.memoria-maliris-b:level=69",
   ]);
 });
 

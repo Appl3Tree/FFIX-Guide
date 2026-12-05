@@ -1,3 +1,10 @@
+## Cour89 Sand Golem, Maliris [B], and Treno arena cross-check (2026-12-05)
+
+- `cour89-sand-golem` (`https://cour89.com/ff9/monsters/064.php`): lists Level 11, **343 HP** (conflicting with Final Fantasy Wiki's 342 HP), 376 MP, 677 EXP, 2 AP, 589 Gil, Hi-Potion/Eye Drops steals, and Potion/Phoenix Down/Annoyntment/Ether drops. Both HP claims remain disputed; the other five stats and six loot slots are now cross-checked.
+- `cour89-maliris-crystal` (`https://cour89.com/ff9/monsters/191.php`): lists Level 69, 22,535 HP, 3,127 MP, 0 EXP, 7 AP, 2,860 Gil, and all eight loot slots, corroborating GameFAQs Enemy List's Level 69 where Final Fantasy Wiki prints `**`.
+- `cour89-griffin` (`084.php`) and `cour89-catoblepas` (`115.php`): explicitly place those combat stats in Treno's Weapon Shop arena alongside field areas, corroborating arena Level/HP/MP (`16/1,470/602` and `32/3,727/1,069`), but print field EXP/AP/Gil rows and are therefore excluded from 0 EXP/AP/Gil arena reward provenance.
+- `cour89-amdusias-treno-arena` (`142.php`) and `cour89-behemoth-treno-arena` (`175.php`): isolate the arena encounters from Pandemonium/Memoria, corroborating Level/HP/MP (`42/6,578/1,568` and `71/24,123/3,338`) and 0 EXP/AP/Gil (reinforcing Behemoth's 0 vs. 53,168 EXP conflict against EliteGrindLab).
+
 ## Prison Cage captive components (Garnet and Vivi) (2026-12-05)
 
 - Final Fantasy Wiki's separate `Garnet (boss)` and `Vivi (boss)` pages provide table-only stats for the two Prison Cage captive targets: Garnet (Level 2, 68 HP, 1,135 MP, 0 EXP/Gil) and Vivi (Level 2, 67 HP, 1,651 MP, 0 EXP/Gil), both with no AP, no steals/drops, no normal rewards, and Game Over if their HP reaches 0 (with Vivi casting automatic Fire).

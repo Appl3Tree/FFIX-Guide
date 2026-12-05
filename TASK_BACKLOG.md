@@ -1,3 +1,5 @@
+**Latest B04 Sand Golem, Maliris [B], and Treno arena cross-check (2026-12-05):** Cross-checked Sand Golem (exposing 342 vs. 343 HP), Crystal World Maliris [B] Level 69, and MP across all four Treno arena forms from directly read Cour89 pages while keeping Griffin/Catoblepas shared field-reward tables out of arena 0 EXP/AP/Gil provenance. Continue remaining single-source B04 records (opening stage forms, mirror forms, Ragtime Mouse).
+
 **Latest B04 Prison Cage captive components (2026-12-05):** Added separately sourced Garnet/Vivi no-loot captive components to the two Prison Cage formations. Continue B04 enemy/form reconciliation and retain component evidence separately from cage loot paths.
 
 **Latest B04 published enemy-list identity coverage (2026-12-05):** The current 197-record bestiary now covers every named identity in the reviewed 51-name Final Fantasy Wiki main enemy/boss list. Continue encounter, provenance, and version-scope reconciliation.
