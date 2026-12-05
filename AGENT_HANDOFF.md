@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-05
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Complete Oeilvert mirror-form slice (8 character forms; 184 enemies, 251 encounters, 874/874 loot slots, 2,487 paths, 799 sources; 327/327 tests)
+- **Latest content/QA milestone:** Ragtime Mouse quiz bestiary slice (Ragtime/True/False; 187 enemies, 252 encounters, 874/874 loot slots, 2,487 paths, 802 sources)
 
 ## Goal and constraints
 
@@ -15,6 +15,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 ## Remote and local state
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `e79f21f` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+
+## Latest Ragtime Mouse bestiary milestone
+
+Added Ragtime Mouse, True, and False as distinct source-scoped records in one fixed world-map forest quiz encounter. The answer symbols are modeled as quiz controls, not ordinary loot-bearing enemies; the existing Protect Ring path remains the quest reward instead of becoming three apparent KO drops. Exact source-table stats remain single-source, with notes preventing the False target's 23,852 EXP field from being promised per answer. The encounter links both all-correct cutoffs and preserves the published attack/timeout disagreement. Current totals: 187 partial enemies, 252 encounters, 874/874 linked item slots, 2,487 item paths, and 802 sources.
 
 ## Latest Oeilvert mirror-form milestone
 

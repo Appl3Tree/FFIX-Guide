@@ -1,3 +1,11 @@
+## Ragtime Mouse quiz bestiary slice (2026-12-05)
+
+- Registered and read exact Final Fantasy Wiki templates for Ragtime Mouse, True, and False (802 total sources).
+- Modeled the encounter as one fixed world-map forest quiz formation. True and False select an answer even if the attack misses; group-casting invalidates the response. Published guides still disagree on the result of striking Ragtime Mouse, so the route retains the conservative do-not-hit instruction.
+- Preserved Ragtime's Level 31 / 3,584 HP / 1,045 MP / 23,852 EXP / 59,630 Gil source table and the Level 11 True/False tables. False's 23,852 EXP field is explicitly not promised for each answer encounter.
+- Did not convert template Protect Ring rows into ordinary drops. The independently cross-checked `protect-ring-ragtime-reward` quest path remains the sole modeled ring acquisition, and True/False have no loot slots.
+- Linked both all-correct cutoff records and added regression guards for formation, stats, no-loot semantics, and reward separation. No gameplay or CrossOver access occurred.
+
 ## Complete Oeilvert mirror-form slice (2026-12-05)
 
 - Registered and read the exact Final Fantasy Wiki templates for Zidane, Dagger, Vivi, Steiner, Freya, Quina, Eiko, and Amarant mirror forms (799 total sources).

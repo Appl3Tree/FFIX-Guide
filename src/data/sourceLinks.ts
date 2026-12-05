@@ -3858,4 +3858,19 @@ export const sourceLinks: SourceLink[] = [
     "title": "Amarant (Mirror)",
     "url": "https://finalfantasy.fandom.com/wiki/Amarant_(Mirror)"
   },
+  {
+    "id": "ffwiki-ragtime-mouse",
+    "title": "Ragtime Mouse",
+    "url": "https://finalfantasy.fandom.com/wiki/Ragtime_Mouse"
+  },
+  {
+    "id": "ffwiki-ragtime-true",
+    "title": "True — Ragtime Mouse answer target",
+    "url": "https://finalfantasy.fandom.com/wiki/True"
+  },
+  {
+    "id": "ffwiki-ragtime-false",
+    "title": "False — Ragtime Mouse answer target",
+    "url": "https://finalfantasy.fandom.com/wiki/False"
+  },
 ];

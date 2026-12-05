@@ -6260,6 +6260,30 @@ export const sources = [
     accessed: "2026-12-05",
     notes: "Exact Oeilvert mirror-form table with Amarant-specific Soft/Topaz/Phoenix Pinion steals and Topaz/Hi-Potion/Phoenix Down drops; shared mirror stats and elemental/status profile remain single-source.",
   },
+  {
+    id: "ffwiki-ragtime-mouse",
+    title: "Ragtime Mouse",
+    publisher: "Final Fantasy Wiki",
+    url: "https://finalfantasy.fandom.com/wiki/Ragtime_Mouse",
+    accessed: "2026-12-05",
+    notes: "Exact special-encounter profile: Level 31, 3,584 HP, 1,045 MP, 23,852 EXP, and 59,630 Gil; world-map forest windows, sixteen-question sequence, True/False answer targets, timeout/group-cast caveats, and final Protect Ring reward. The stat template's Protect Ring row is not modeled as ordinary KO loot because the prose and existing cross-checked item path define it as a quest reward after the quiz threshold/final encounter.",
+  },
+  {
+    id: "ffwiki-ragtime-true",
+    title: "True — Ragtime Mouse answer target",
+    publisher: "Final Fantasy Wiki",
+    url: "https://finalfantasy.fandom.com/wiki/True",
+    accessed: "2026-12-05",
+    notes: "Exact red-circle answer-target profile: Level 11, 589 HP, 377 MP, 0 EXP/Gil, Wind weakness, Earth immunity, and no ordinary combat reward. Attacking it selects True even if the attack misses; group-casting invalidates the response. Its Protect Ring template row is not treated as a separate drop because the quest awards one ring through Ragtime Mouse's completion threshold.",
+  },
+  {
+    id: "ffwiki-ragtime-false",
+    title: "False — Ragtime Mouse answer target",
+    publisher: "Final Fantasy Wiki",
+    url: "https://finalfantasy.fandom.com/wiki/False",
+    accessed: "2026-12-05",
+    notes: "Exact blue-cross answer-target profile: Level 11, 594 HP, 376 MP, 23,852 EXP, 0 Gil, Wind weakness, Earth immunity, and no ordinary loot. Attacking it selects False even if the attack misses; group-casting invalidates the response. The EXP field is retained as a source-table stat, not promised per answer encounter.",
+  },
 ] as const;
 
 export type GuideSource = (typeof sources)[number];

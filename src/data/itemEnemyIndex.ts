@@ -980,6 +980,48 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     ]
   },
   {
+    "id": "enemy.ragtime-mouse",
+    "name": "Ragtime Mouse (Ragtimer)",
+    "sourceIds": [
+      "gamefaqs-ragtime-mouse-71891",
+      "rpgsite-ragtime-mouse",
+      "rpgclassics-ragtime-mouse",
+      "cour89-ragtime-quiz",
+      "ffwiki-ragtime-mouse"
+    ],
+    "encounterIds": [
+      "encounter.ragtime-mouse.world-map-forest-quiz"
+    ],
+    "steals": [],
+    "drops": []
+  },
+  {
+    "id": "enemy.ragtime-true",
+    "name": "True (Ragtime answer target)",
+    "sourceIds": [
+      "ffwiki-ragtime-mouse",
+      "ffwiki-ragtime-true"
+    ],
+    "encounterIds": [
+      "encounter.ragtime-mouse.world-map-forest-quiz"
+    ],
+    "steals": [],
+    "drops": []
+  },
+  {
+    "id": "enemy.ragtime-false",
+    "name": "False (Ragtime answer target)",
+    "sourceIds": [
+      "ffwiki-ragtime-mouse",
+      "ffwiki-ragtime-false"
+    ],
+    "encounterIds": [
+      "encounter.ragtime-mouse.world-map-forest-quiz"
+    ],
+    "steals": [],
+    "drops": []
+  },
+  {
     "id": "enemy.masked-man-opening",
     "name": "Masked Man (opening Baku)",
     "sourceIds": [
@@ -21693,6 +21735,34 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
     "formation": [
       {
         "enemyId": "enemy.armodullahan",
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": "encounter.ragtime-mouse.world-map-forest-quiz",
+    "chapterId": "disc-1.ice-cavern",
+    "location": "World-map forests from the first post-Evil-Forest window through endgame",
+    "sourceIds": [
+      "gamefaqs-ragtime-mouse-71891",
+      "rpgsite-ragtime-mouse",
+      "rpgclassics-ragtime-mouse",
+      "cour89-ragtime-quiz",
+      "ffwiki-ragtime-mouse",
+      "ffwiki-ragtime-true",
+      "ffwiki-ragtime-false"
+    ],
+    "formation": [
+      {
+        "enemyId": "enemy.ragtime-mouse",
+        "quantity": 1
+      },
+      {
+        "enemyId": "enemy.ragtime-true",
+        "quantity": 1
+      },
+      {
+        "enemyId": "enemy.ragtime-false",
         "quantity": 1
       }
     ]

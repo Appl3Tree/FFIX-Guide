@@ -1811,6 +1811,7 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
     "enemy.type-c", "enemy.epitaph", "enemy.yan", "enemy.ring-leader", "enemy.armodullahan",
     "enemy.zidane-mirror", "enemy.dagger-mirror", "enemy.vivi-mirror", "enemy.steiner-mirror",
     "enemy.freya-mirror", "enemy.quina-mirror", "enemy.eiko-mirror", "enemy.amarant-mirror",
+    "enemy.ragtime-mouse", "enemy.ragtime-true", "enemy.ragtime-false",
   ]);
   const claims = enemyRecords.flatMap((enemy) => enemy.stats
     .filter((stat) => stat.verification === "single-source")
@@ -1820,7 +1821,7 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
   const grouped = Object.fromEntries(Object.entries(Object.groupBy(baselineClaims, ({ enemy }) => `${enemy.kind}:${enemy.chapterId.split(".")[0]}`))
     .map(([key, entries]) => [key, entries.length]));
   assert.equal(baselineClaims.length, 86);
-  assert.equal(newWikiOnlyClaims.length, 65);
+  assert.equal(newWikiOnlyClaims.length, 80);
   assert.ok(newWikiOnlyClaims.every(({ stat }) => stat.sourceIds.length === 1 && stat.sourceIds[0].startsWith("ffwiki-")));
   assert.deepEqual(grouped, {
     "boss:disc-1": 3,
@@ -2777,4 +2778,27 @@ test("all eight Oeilvert character mirrors preserve conditional form boundaries 
   assert.ok(dagger?.notes.some((note) => /later Hilda Garde III return.*cuts her hair/i.test(note)));
   assert.ok(daggerPaths.every((path) => /later Hilda Garde III return.*haircut/i.test(path.conditions)));
   assert.match(encounter?.notes.join(" ") ?? "", /conditional summons, not a claim that all forms appear together/);
+});
+test("Ragtime Mouse quiz profiles preserve answer-target and reward semantics", () => {
+  const encounter = enemyEncounters.find((entry) => entry.id === "encounter.ragtime-mouse.world-map-forest-quiz");
+  const mouse = enemyRecords.find((entry) => entry.id === "enemy.ragtime-mouse");
+  const truth = enemyRecords.find((entry) => entry.id === "enemy.ragtime-true");
+  const falsehood = enemyRecords.find((entry) => entry.id === "enemy.ragtime-false");
+  assert.ok(encounter);
+  assert.equal(encounter.kind, "fixed");
+  assert.deepEqual(encounter.formation, [
+    { enemyId: "enemy.ragtime-mouse", quantity: 1 },
+    { enemyId: "enemy.ragtime-true", quantity: 1 },
+    { enemyId: "enemy.ragtime-false", quantity: 1 },
+  ]);
+  assert.deepEqual(["level", "HP", "MP", "EXP", "Gil"].map((field) => mouse?.stats.find((stat) => stat.field === field)?.value), [31, 3584, 1045, 23852, 59630]);
+  assert.deepEqual(["level", "HP", "MP", "EXP", "Gil"].map((field) => truth?.stats.find((stat) => stat.field === field)?.value), [11, 589, 377, 0, 0]);
+  assert.deepEqual(["level", "HP", "MP", "EXP", "Gil"].map((field) => falsehood?.stats.find((stat) => stat.field === field)?.value), [11, 594, 376, 23852, 0]);
+  assert.ok([mouse, truth, falsehood].every((record) => record?.steals.length === 0 && record.drops.length === 0));
+  assert.match(mouse?.notes.join(" ") ?? "", /quiz reward; no ordinary KO loot slot/);
+  assert.match(truth?.notes.join(" ") ?? "", /no separate True-target drop/);
+  assert.match(falsehood?.notes.join(" ") ?? "", /not promised for selecting False/);
+  assert.ok(itemAcquisitionPaths.some((path) => path.id === "item-path.disc-3.aerial-exploration.protect-ring-ragtime-reward" && path.method === "quest-reward"));
+  assert.ok(encounter.cutoffIds.includes("cutoff.ragtime-mouse.first-quiz-window"));
+  assert.ok(encounter.cutoffIds.includes("cutoff.ragtime-mouse.before-final-battle"));
 });
