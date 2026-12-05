@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-04
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** B04 Late Disc III ordinary/Friendly Garuda stat cross-check (11 enemies; 314/314 tests)
+- **Latest content/QA milestone:** B04 Disc IV Memoria, Crystal World, and Kraken Tentacle stat cross-check (11 enemies; catalog-wide Final Fantasy Wiki stat sweep complete; 315/315 tests)
 
 ## Goal and constraints
 
@@ -14,19 +14,19 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 ## Remote and local state
 
-The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `d10611f` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `e9ed9f4` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
 ## Latest completed content and verification work
 
-1. **Late Disc III and Friendly Garuda:** Registered six Final Fantasy Wiki pages (`ffwiki-vepal`, `ffwiki-worm-hydra`, `ffwiki-wraith-ix`, `ffwiki-malboro-ix`, `ffwiki-mover-ix`, `ffwiki-garuda-ix`; 748 sources) and expanded existing `ffwiki-abadon`/`ffwiki-shell-dragon` form notes. Cross-checked agreeing exact fields across Vepal (Red), Worm Hydra, both Wraiths, random Abadon/Shell Dragon, Malboro, three Movers, and Friendly Garuda.
-2. **Conflicts and boundaries:** Preserved Worm Hydra `4,846`/`4,486 HP`; added Mover Middle `7,353`/`7,352 HP`, Right `3,677`/`3,268 HP`, and Left/Right individual reward (`23,801 EXP/2,300 Gil` vs `0/0`) conflicts. Friendly Garuda's Level/HP/MP/EXP/Gil are cross-checked while exact `40 AP` remains source-scoped because the wiki stat box omits AP. All Disc III ordinary enemies now have independent evidence for every agreeing exact non-AP core stat.
-3. **Verification:** Regenerated references. Full verification passes: 314/314 tests, lint, typecheck, 0-error audit (191 warnings; 748 sources; 802/802 loot slots), build, and diff check.
+1. **Disc IV Memoria, Crystal World, and Kraken Tentacles:** Registered six Final Fantasy Wiki pages (`ffwiki-ash`, `ffwiki-chimera`, `ffwiki-iron-man`, `ffwiki-stilva`, `ffwiki-kraken-left-tentacle`, `ffwiki-kraken-right-tentacle`; 754 sources), linked existing `ffwiki-behemoth` to Memoria Behemoth [B], and expanded existing `ffwiki-maliris`/`ffwiki-tiamat`/`ffwiki-kraken`/`ffwiki-lich` notes for Crystal World forms. Cross-checked all agreeing exact stats across all 11 remaining Disc IV ordinary and component records.
+2. **Conflicts and catalog-wide boundary summary:** Preserved Stilva's `2,785`/`2,780 Gil` conflict and Kraken Left/Right Tentacle `10,001`/`18,169` & `18,168 HP` plus `0`/`4,386` & `4,362 Gil` conflicts; retained Maliris [B] Level 69 (`**` on wiki) and tentacle `0 AP` (omitted on wiki) as `single-source`. Across all 170 enemies (1,090 displayed stat claims), 852 are now `cross-checked`, 156 are `disputed`, and all 82 remaining `single-source` claims are explicit table-omission/ranged-AP/shared-page boundaries (68 AP, 5 MP, 5 HP, 2 level, 1 EXP, 1 Gil).
+3. **Verification:** Regenerated references. Full verification passes: 315/315 tests, lint, typecheck, 0-error audit (191 warnings; 754 sources; 802/802 loot slots), build, and diff check.
 
 ### Previous milestone
 
-1. **Early/Mid Disc III ordinary enemies:** Registered ten Final Fantasy Wiki pages (742 sources) and cross-checked agreeing exact fields across ten records.
-2. **Boundaries:** Preserved Drakan payout, Ogre/Cerberus MP, and Red Dragon EXP conflicts plus omitted/ranged AP boundaries.
-3. **Verification:** Regenerated references. Full verification passes: 313/313 tests, lint, typecheck, 0-error audit (191 warnings; 742 sources; 802/802 loot slots), build, and diff check.
+1. **Late Disc III and Friendly Garuda:** Registered six Final Fantasy Wiki pages (748 sources) and expanded existing Abadon/Shell Dragon form notes. Cross-checked agreeing exact fields across 11 records.
+2. **Conflicts and boundaries:** Preserved Worm Hydra HP and Mover HP/reward conflicts plus Friendly Garuda's omitted-AP boundary.
+3. **Verification:** Regenerated references. Full verification passes: 314/314 tests, lint, typecheck, 0-error audit (191 warnings; 748 sources; 802/802 loot slots), build, and diff check.
 
 ## Checks already run
 
@@ -34,7 +34,7 @@ The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.gi
 - `npm run audit:data` — passed (0 errors, 191 coverage warnings; 802/802 enemy item slots linked).
 - `npm run typecheck` — passed.
 - `npm run lint` — passed.
-- `npm test` — passed (314/314 tests, 0 failures).
+- `npm test` — passed (315/315 tests, 0 failures).
 - `npm run build` — passed (main 1,043.91 kB / 255.17 kB gzip; existing large-chunk advisory remains).
 - `git diff --check` — passed.
 - Live Chromium background-inertness proof — passed at 320 px: main column inert while drawer open; inert removed and opener focus restored after Escape and scrim close; zero axe violations/overflow.

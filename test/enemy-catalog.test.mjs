@@ -1569,6 +1569,44 @@ test("Final Fantasy Wiki cross-checks Late Disc III and Friendly Garuda stats wh
     for (const value of values) assert.equal(enemy?.stats.find((entry) => entry.field === field && entry.value === value)?.verification, "disputed", `${enemyId} ${field} ${value}`);
   }
 });
+test("Final Fantasy Wiki cross-checks Disc IV Memoria, Crystal World, and Kraken Tentacle stats while preserving conflicts and omissions", () => {
+  const checks = [
+    ["enemy.tiamat-crystal-world", "ffwiki-tiamat", [["level", 71], ["HP", 24127], ["MP", 3338], ["EXP", 0], ["AP", 7], ["Gil", 2956]]],
+    ["enemy.memoria-ash", "ffwiki-ash", [["level", 66], ["HP", 21591], ["MP", 3014], ["EXP", 40329], ["AP", 4], ["Gil", 2748]]],
+    ["enemy.memoria-behemoth-b", "ffwiki-behemoth", [["level", 71], ["HP", 24123], ["MP", 3338], ["EXP", 53168], ["AP", 4], ["Gil", 2764]]],
+    ["enemy.memoria-chimera", "ffwiki-chimera", [["level", 67], ["HP", 21901], ["MP", 3053], ["EXP", 42785], ["AP", 4], ["Gil", 2732]]],
+    ["enemy.memoria-iron-man", "ffwiki-iron-man", [["level", 68], ["HP", 21217], ["MP", 3091], ["EXP", 42996], ["AP", 4], ["Gil", 2796]]],
+    ["enemy.memoria-stilva", "ffwiki-stilva", [["level", 67], ["HP", 21906], ["MP", 3053], ["EXP", 42785], ["AP", 4]]],
+    ["enemy.memoria-kraken-b", "ffwiki-kraken", [["level", 72], ["HP", 23354], ["MP", 3381], ["EXP", 0], ["AP", 7], ["Gil", 4338]]],
+    ["enemy.memoria-lich-b", "ffwiki-lich", [["level", 68], ["HP", 22218], ["MP", 3091], ["EXP", 0], ["AP", 7], ["Gil", 2828]]],
+    ["enemy.memoria-maliris-b", "ffwiki-maliris", [["HP", 22535], ["MP", 3127], ["EXP", 0], ["AP", 7], ["Gil", 2860]]],
+    ["enemy.kraken-left-tentacle", "ffwiki-kraken-left-tentacle", [["level", 71], ["MP", 3339], ["EXP", 0]]],
+    ["enemy.kraken-right-tentacle", "ffwiki-kraken-right-tentacle", [["level", 71], ["MP", 3338], ["EXP", 0]]],
+  ];
+  for (const [enemyId, sourceId, stats] of checks) {
+    const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    assert.ok(enemy?.sourceIds.includes(sourceId), `${enemyId} missing ${sourceId}`);
+    for (const [field, value] of stats) {
+      const claim = enemy?.stats.find((entry) => entry.field === field && entry.value === value);
+      assert.equal(claim?.verification, "cross-checked", `${enemyId} ${field}`);
+      assert.ok(claim?.sourceIds.includes(sourceId), `${enemyId} ${field} missing ${sourceId}`);
+    }
+  }
+  assert.equal(enemyRecords.find((entry) => entry.id === "enemy.memoria-maliris-b")?.stats.find((entry) => entry.field === "level" && entry.value === 69)?.verification, "single-source");
+  for (const [enemyId, field, values] of [
+    ["enemy.memoria-stilva", "Gil", [2785, 2780]],
+    ["enemy.kraken-left-tentacle", "HP", [10001, 18169]],
+    ["enemy.kraken-left-tentacle", "Gil", [0, 4386]],
+    ["enemy.kraken-right-tentacle", "HP", [10001, 18168]],
+    ["enemy.kraken-right-tentacle", "Gil", [0, 4362]],
+  ]) {
+    const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    for (const value of values) assert.equal(enemy?.stats.find((entry) => entry.field === field && entry.value === value)?.verification, "disputed", `${enemyId} ${field} ${value}`);
+  }
+  for (const id of ["enemy.kraken-left-tentacle", "enemy.kraken-right-tentacle"]) {
+    assert.equal(enemyRecords.find((entry) => entry.id === id)?.stats.find((entry) => entry.field === "AP" && entry.value === 0)?.verification, "single-source");
+  }
+});
 test("remaining single-source boss stats stay single-source only where published tables omit the field", () => {
   const blackWaltz2 = enemyRecords.find((entry) => entry.id === "enemy.black-waltz-2");
   const ap = blackWaltz2?.stats.find((entry) => entry.field === "AP" && entry.value === 5);

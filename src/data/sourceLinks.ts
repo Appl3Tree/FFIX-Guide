@@ -1688,6 +1688,12 @@ export const sourceLinks: SourceLink[] = [
   { "id": "ffwiki-malboro-ix", "title": "Malboro (Final Fantasy IX)", "url": "https://finalfantasy.fandom.com/wiki/Malboro_(Final_Fantasy_IX)" },
   { "id": "ffwiki-mover-ix", "title": "Mover (Final Fantasy IX)", "url": "https://finalfantasy.fandom.com/wiki/Mover_(Final_Fantasy_IX)" },
   { "id": "ffwiki-garuda-ix", "title": "Garuda (Final Fantasy IX)", "url": "https://finalfantasy.fandom.com/wiki/Garuda_(Final_Fantasy_IX)" },
+  { "id": "ffwiki-ash", "title": "Ash (Final Fantasy IX)", "url": "https://finalfantasy.fandom.com/wiki/Ash_(Final_Fantasy_IX)" },
+  { "id": "ffwiki-chimera", "title": "Chimera (Final Fantasy IX)", "url": "https://finalfantasy.fandom.com/wiki/Chimera_(Final_Fantasy_IX)" },
+  { "id": "ffwiki-iron-man", "title": "Iron Man (Final Fantasy IX)", "url": "https://finalfantasy.fandom.com/wiki/Iron_Man_(Final_Fantasy_IX)" },
+  { "id": "ffwiki-stilva", "title": "Stilva (Final Fantasy IX)", "url": "https://finalfantasy.fandom.com/wiki/Stilva_(Final_Fantasy_IX)" },
+  { "id": "ffwiki-kraken-left-tentacle", "title": "Left tentacle (Final Fantasy IX)", "url": "https://finalfantasy.fandom.com/wiki/Left_tentacle_(Final_Fantasy_IX)" },
+  { "id": "ffwiki-kraken-right-tentacle", "title": "Right tentacle (Final Fantasy IX)", "url": "https://finalfantasy.fandom.com/wiki/Right_tentacle_(Final_Fantasy_IX)" },
   {
     "id": "ffwiki-ralvurahva",
     "title": "Ralvurahva",

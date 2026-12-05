@@ -12617,7 +12617,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-memoria-71891",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-tiamat"
     ],
     "encounterIds": [
       "encounter.memoria.tiamat-crystal-world",
@@ -12690,7 +12691,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-abilities-71891",
-      "gamefaqs-memoria-71891"
+      "gamefaqs-memoria-71891",
+      "ffwiki-ash"
     ],
     "encounterIds": [
       "encounter.memoria.main-and-late-enemy-pool"
@@ -12762,7 +12764,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-abilities-71891",
-      "gamefaqs-memoria-71891"
+      "gamefaqs-memoria-71891",
+      "ffwiki-behemoth"
     ],
     "encounterIds": [
       "encounter.memoria.main-and-late-enemy-pool"
@@ -12834,7 +12837,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-abilities-71891",
-      "gamefaqs-memoria-71891"
+      "gamefaqs-memoria-71891",
+      "ffwiki-chimera"
     ],
     "encounterIds": [
       "encounter.memoria.main-and-late-enemy-pool"
@@ -12907,7 +12911,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-abilities-71891",
-      "gamefaqs-memoria-71891"
+      "gamefaqs-memoria-71891",
+      "ffwiki-iron-man"
     ],
     "encounterIds": [
       "encounter.memoria.main-and-late-enemy-pool"
@@ -12980,7 +12985,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-abilities-71891",
-      "gamefaqs-memoria-71891"
+      "gamefaqs-memoria-71891",
+      "ffwiki-stilva"
     ],
     "encounterIds": [
       "encounter.memoria.main-and-late-enemy-pool"
@@ -13052,7 +13058,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-memoria-71891",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-kraken"
     ],
     "encounterIds": [
       "encounter.memoria.guardian-reanimation-pool"
@@ -13124,7 +13131,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-memoria-71891",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-lich"
     ],
     "encounterIds": [
       "encounter.memoria.guardian-reanimation-pool"
@@ -13196,7 +13204,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-memoria-71891",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-maliris"
     ],
     "encounterIds": [
       "encounter.memoria.guardian-reanimation-pool"
@@ -13639,7 +13648,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamerguides-memoria-kraken",
       "gamefaqs-monster-list-20490",
       "rpgclassics-kraken-bestiary",
-      "opatil-steal-list"
+      "opatil-steal-list",
+      "ffwiki-kraken-left-tentacle"
     ],
     "encounterIds": [
       "encounter.memoria.kraken"
@@ -13701,7 +13711,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamerguides-memoria-kraken",
       "gamefaqs-monster-list-20490",
       "rpgclassics-kraken-bestiary",
-      "opatil-steal-list"
+      "opatil-steal-list",
+      "ffwiki-kraken-right-tentacle"
     ],
     "encounterIds": [
       "encounter.memoria.kraken"

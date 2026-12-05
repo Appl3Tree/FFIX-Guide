@@ -5057,7 +5057,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     id: "enemy.tiamat-crystal-world",
     name: "Tiamat [B]",
     encounterIds: [crystalTiamatEncounterId, memoriaGuardianReanimationPoolId],
-    stats: enemyStats([["level", 71], ["HP", 24127], ["MP", 3338], ["EXP", 0], ["AP", 7], ["Gil", 2956]]),
+    stats: crossCheckedStats([["level", 71], ["HP", 24127], ["MP", 3338], ["EXP", 0], ["AP", 7], ["Gil", 2956]], [enemyListSourceId, "ffwiki-tiamat"]),
     steals: [
       sourcedLoot("common", "game-item.ether", [enemyListSourceId]),
       sourcedLoot("uncommon", "game-item.ether", [enemyListSourceId]),
@@ -5083,15 +5083,15 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Recover Twister with Quina", detail: "If Quina missed Twister from the fixed Red Dragon fights in Mount Gulug, use Eat on a weakened Tiamat [B] before Deathguise. The Crystal World opportunity is repeatable, but its optional loot table remains disputed against GameFAQs' Memoria prose.", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891", "gamefaqs-memoria-71891"] }],
     routeObjectiveIds: [memoriaQuinaBlueMagicObjectiveId, twisterObjectiveId],
     notes: [
-      "The GameFAQs Enemy List gives this Crystal World Tiamat [B] a separate profile: Level 71, 24,127 HP, 3,338 MP, 0 EXP, 7 AP, and 2,956 Gil. It says this version lacks Float and Snort, so those Time Interval boss attacks are not copied here.",
+      "GameFAQs and Final Fantasy Wiki's Crystal World table both list Tiamat [B] at Level 71, 24,127 HP, 3,338 MP, 0 EXP, 7 AP, and 2,956 Gil. GameFAQs says this version lacks Float and Snort, so those Time Interval boss attacks are not copied here.",
       "The Enemy List supplies Ether and Wing Edge steal slots plus Remedy, Peridot, Phoenix Down, and Echo Screen drop slots. GameFAQs' Memoria prose says revived guardians lack steals and drops; both reports remain visible, and this table has not been verified in-game or across releases.",
     ],
-  }, memoriaChapterId, crystalTiamatSources),
+  }, memoriaChapterId, [...crystalTiamatSources, "ffwiki-tiamat"]),
   chapterEnemy({
     id: "enemy.memoria-ash",
     name: "Ash",
     encounterIds: [memoriaMainEnemyPoolId],
-    stats: enemyStats([["level", 66], ["HP", 21591], ["MP", 3014], ["EXP", 40329], ["AP", 4], ["Gil", 2748]]),
+    stats: crossCheckedStats([["level", 66], ["HP", 21591], ["MP", 3014], ["EXP", 40329], ["AP", 4], ["Gil", 2748]], [enemyListSourceId, "ffwiki-ash"]),
     steals: [
       enemyLoot("common", "game-item.tent"),
       enemyLoot("uncommon", "game-item.tent"),
@@ -5115,12 +5115,12 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     strategies: [],
     routeObjectiveIds: [memoriaQuinaBlueMagicObjectiveId],
     notes: ["GameFAQs lists Ash among the ordinary Memoria pool and identifies Doom as its Eat result. The source describes this pool by area, not exact formations or encounter rates."],
-  }, memoriaChapterId, memoriaAreaEnemySources),
+  }, memoriaChapterId, [...memoriaAreaEnemySources, "ffwiki-ash"]),
   chapterEnemy({
     id: "enemy.memoria-behemoth-b",
     name: "Behemoth [B]",
     encounterIds: [memoriaMainEnemyPoolId],
-    stats: enemyStats([["level", 71], ["HP", 24123], ["MP", 3338], ["EXP", 53168], ["AP", 4], ["Gil", 2764]]),
+    stats: crossCheckedStats([["level", 71], ["HP", 24123], ["MP", 3338], ["EXP", 53168], ["AP", 4], ["Gil", 2764]], [enemyListSourceId, "ffwiki-behemoth"]),
     steals: [
       enemyLoot("common", "game-item.phoenix-pinion"),
       enemyLoot("uncommon", "game-item.phoenix-pinion"),
@@ -5144,12 +5144,12 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     strategies: [],
     routeObjectiveIds: [memoriaQuinaBlueMagicObjectiveId],
     notes: ["GameFAQs says this Behemoth form begins appearing on some late Memoria screens and teaches Angel's Snack. It is a separate ordinary enemy record, not a boss profile; exact screen and encounter rates are not supplied."],
-  }, memoriaChapterId, memoriaAreaEnemySources),
+  }, memoriaChapterId, [...memoriaAreaEnemySources, "ffwiki-behemoth"]),
   chapterEnemy({
     id: "enemy.memoria-chimera",
     name: "Chimera",
     encounterIds: [memoriaMainEnemyPoolId],
-    stats: enemyStats([["level", 67], ["HP", 21901], ["MP", 3053], ["EXP", 42785], ["AP", 4], ["Gil", 2732]]),
+    stats: crossCheckedStats([["level", 67], ["HP", 21901], ["MP", 3053], ["EXP", 42785], ["AP", 4], ["Gil", 2732]], [enemyListSourceId, "ffwiki-chimera"]),
     steals: [
       enemyLoot("common", "game-item.vaccine"),
       enemyLoot("uncommon", "game-item.garnet"),
@@ -5173,12 +5173,12 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     strategies: [],
     routeObjectiveIds: [memoriaQuinaBlueMagicObjectiveId],
     notes: ["GameFAQs lists Chimera among the ordinary Memoria pool and identifies Frost as its Eat result. The source describes this pool by area, not exact formations or encounter rates."],
-  }, memoriaChapterId, memoriaAreaEnemySources),
+  }, memoriaChapterId, [...memoriaAreaEnemySources, "ffwiki-chimera"]),
   chapterEnemy({
     id: "enemy.memoria-iron-man",
     name: "Iron Man",
     encounterIds: [memoriaMainEnemyPoolId],
-    stats: enemyStats([["level", 68], ["HP", 21217], ["MP", 3091], ["EXP", 42996], ["AP", 4], ["Gil", 2796]]),
+    stats: crossCheckedStats([["level", 68], ["HP", 21217], ["MP", 3091], ["EXP", 42996], ["AP", 4], ["Gil", 2796]], [enemyListSourceId, "ffwiki-iron-man"]),
     steals: [
       enemyLoot("common", "game-item.phoenix-down"),
       enemyLoot("uncommon", "game-item.phoenix-down"),
@@ -5202,12 +5202,16 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     strategies: [],
     routeObjectiveIds: [memoriaQuinaBlueMagicObjectiveId],
     notes: ["GameFAQs lists Iron Man among the ordinary Memoria pool. Its Enemy List entry says Eat defeats it without granting a Blue Magic spell."],
-  }, memoriaChapterId, memoriaAreaEnemySources),
+  }, memoriaChapterId, [...memoriaAreaEnemySources, "ffwiki-iron-man"]),
   chapterEnemy({
     id: "enemy.memoria-stilva",
     name: "Stilva",
     encounterIds: [memoriaMainEnemyPoolId],
-    stats: enemyStats([["level", 67], ["HP", 21906], ["MP", 3053], ["EXP", 42785], ["AP", 4], ["Gil", 2785]]),
+    stats: [
+      ...crossCheckedStats([["level", 67], ["HP", 21906], ["MP", 3053], ["EXP", 42785], ["AP", 4]], [enemyListSourceId, "ffwiki-stilva"]),
+      { field: "Gil", value: 2785, sourceIds: [enemyListSourceId], verification: "disputed" },
+      { field: "Gil", value: 2780, sourceIds: ["ffwiki-stilva"], verification: "disputed" },
+    ],
     steals: [
       enemyLoot("common", "game-item.ether"),
       enemyLoot("uncommon", "game-item.ether"),
@@ -5230,13 +5234,13 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Auto-Life", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [memoriaQuinaBlueMagicObjectiveId] }],
     strategies: [],
     routeObjectiveIds: [memoriaQuinaBlueMagicObjectiveId],
-    notes: ["GameFAQs says Stilva begins appearing on some late Memoria screens and teaches Auto-Life. The source does not specify an exact screen or encounter rate."],
-  }, memoriaChapterId, memoriaAreaEnemySources),
+    notes: ["GameFAQs says Stilva begins appearing on some late Memoria screens and teaches Auto-Life. Final Fantasy Wiki corroborates Level, HP, MP, EXP, and AP, but lists 2,780 Gil against GameFAQs' 2,785 Gil; both Gil figures stay disputed. Neither source specifies exact screen formations or encounter rates."],
+  }, memoriaChapterId, [...memoriaAreaEnemySources, "ffwiki-stilva"]),
   chapterEnemy({
     id: "enemy.memoria-kraken-b",
     name: "Kraken [B]",
     encounterIds: [memoriaGuardianReanimationPoolId],
-    stats: enemyStats([["level", 72], ["HP", 23354], ["MP", 3381], ["EXP", 0], ["AP", 7], ["Gil", 4338]]),
+    stats: crossCheckedStats([["level", 72], ["HP", 23354], ["MP", 3381], ["EXP", 0], ["AP", 7], ["Gil", 4338]], [enemyListSourceId, "ffwiki-kraken"]),
     steals: [
       enemyLoot("common", "game-item.annoyntment"),
       enemyLoot("uncommon", "game-item.annoyntment"),
@@ -5260,12 +5264,12 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     strategies: [],
     routeObjectiveIds: [memoriaQuinaBlueMagicObjectiveId],
     notes: ["This ordinary reanimation is separate from the one-time Kraken boss. The Enemy List supplies steal/drop tables while its Memoria prose says reanimated guardians lack them; retain that unresolved source conflict and do not claim release parity."],
-  }, memoriaChapterId, crystalTiamatSources),
+  }, memoriaChapterId, [...crystalTiamatSources, "ffwiki-kraken"]),
   chapterEnemy({
     id: "enemy.memoria-lich-b",
     name: "Lich [B]",
     encounterIds: [memoriaGuardianReanimationPoolId],
-    stats: enemyStats([["level", 68], ["HP", 22218], ["MP", 3091], ["EXP", 0], ["AP", 7], ["Gil", 2828]]),
+    stats: crossCheckedStats([["level", 68], ["HP", 22218], ["MP", 3091], ["EXP", 0], ["AP", 7], ["Gil", 2828]], [enemyListSourceId, "ffwiki-lich"]),
     steals: [
       enemyLoot("common", "game-item.ore"),
       enemyLoot("uncommon", "game-item.ore"),
@@ -5289,12 +5293,15 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     strategies: [],
     routeObjectiveIds: [memoriaQuinaBlueMagicObjectiveId],
     notes: ["This ordinary reanimation is separate from the one-time Lich boss. The Enemy List supplies steal/drop tables while its Memoria prose says reanimated guardians lack them; retain that unresolved source conflict and do not claim release parity."],
-  }, memoriaChapterId, crystalTiamatSources),
+  }, memoriaChapterId, [...crystalTiamatSources, "ffwiki-lich"]),
   chapterEnemy({
     id: "enemy.memoria-maliris-b",
     name: "Maliris [B]",
     encounterIds: [memoriaGuardianReanimationPoolId],
-    stats: enemyStats([["level", 69], ["HP", 22535], ["MP", 3127], ["EXP", 0], ["AP", 7], ["Gil", 2860]]),
+    stats: [
+      { field: "level", value: 69, sourceIds: [enemyListSourceId], verification: "single-source" },
+      ...crossCheckedStats([["HP", 22535], ["MP", 3127], ["EXP", 0], ["AP", 7], ["Gil", 2860]], [enemyListSourceId, "ffwiki-maliris"]),
+    ],
     steals: [
       enemyLoot("common", "game-item.phoenix-down"),
       enemyLoot("uncommon", "game-item.phoenix-down"),
@@ -5317,8 +5324,8 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Mustard Bomb", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [memoriaQuinaBlueMagicObjectiveId] }],
     strategies: [],
     routeObjectiveIds: [memoriaQuinaBlueMagicObjectiveId],
-    notes: ["This ordinary reanimation is separate from the one-time Maliris boss and lacks Raining Swords. The Enemy List supplies steal/drop tables while its Memoria prose says reanimated guardians lack them; retain that unresolved source conflict and do not claim release parity."],
-  }, memoriaChapterId, crystalTiamatSources),
+    notes: ["This ordinary reanimation is separate from the one-time Maliris boss and lacks Raining Swords. Final Fantasy Wiki's Crystal World table corroborates HP, MP, EXP, AP, and Gil while displaying '**' for Level (leaving Level 69 single-source). The Enemy List supplies steal/drop tables while its Memoria prose says reanimated guardians lack them; retain that unresolved source conflict and do not claim release parity."],
+  }, memoriaChapterId, [...crystalTiamatSources, "ffwiki-maliris"]),
   chapterBoss({
     id: "enemy.hades",
     name: "Hades",
@@ -5514,10 +5521,13 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     name: "Kraken — Left Tentacle",
     encounterIds: ["encounter.memoria.kraken"],
     stats: [
-      { field: "level", value: 71, sourceIds: ["gamefaqs-monster-list-20490"], verification: "single-source" },
-      { field: "HP", value: 10001, sourceIds: ["gamefaqs-memoria-71891", "gamefaqs-monster-list-20490"], verification: "disputed" },
+      { field: "level", value: 71, sourceIds: ["gamefaqs-monster-list-20490", "ffwiki-kraken-left-tentacle"], verification: "cross-checked" },
+      { field: "HP", value: 10001, sourceIds: ["gamefaqs-memoria-71891", "gamefaqs-monster-list-20490", "ffwiki-kraken-left-tentacle"], verification: "disputed" },
       { field: "HP", value: 18169, sourceIds: ["rpgclassics-kraken-bestiary"], verification: "disputed" },
-      ...sourcedStats([["MP", 3339], ["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-monster-list-20490"]),
+      ...crossCheckedStats([["MP", 3339], ["EXP", 0]], ["gamefaqs-monster-list-20490", "ffwiki-kraken-left-tentacle"]),
+      { field: "AP", value: 0, sourceIds: ["gamefaqs-monster-list-20490"], verification: "single-source" },
+      { field: "Gil", value: 0, sourceIds: ["gamefaqs-monster-list-20490"], verification: "disputed" },
+      { field: "Gil", value: 4386, sourceIds: ["ffwiki-kraken-left-tentacle"], verification: "disputed" },
     ],
     steals: [
       {
@@ -5542,19 +5552,22 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     strategies: [],
     routeObjectiveIds: [],
     notes: [
-      "GameFAQs lists 10,001 HP, but RPGClassics lists 18,169 HP. Preserve both values pending direct verification.",
+      "GameFAQs and Final Fantasy Wiki list 10,001 HP (Final Fantasy Wiki footnotes 18,169 programmed HP with an early AI-script KO), while RPGClassics lists 18,169 HP; Gil also conflicts between the Monster List's 0 and Final Fantasy Wiki's 4,386, and Final Fantasy Wiki omits AP. Preserve both HP and Gil values pending direct verification.",
       "The older GameFAQs monster list and Opa-Til give the Left Tentacle a Common Elixir steal; Opa-Til lists a 100% table rate. The current GameFAQs walkthrough reports a Common Elixir steal with shared tentacle details but does not print side-specific tables. The PAL PlayStation Monster List shows all four item-drop tiers blank for this tentacle; modern-release behavior is not verified.",
     ],
-  }, memoriaTentacleSources),
+  }, [...memoriaTentacleSources, "ffwiki-kraken-left-tentacle"]),
   memoriaComponent({
     id: "enemy.kraken-right-tentacle",
     name: "Kraken — Right Tentacle",
     encounterIds: ["encounter.memoria.kraken"],
     stats: [
-      { field: "level", value: 71, sourceIds: ["gamefaqs-monster-list-20490"], verification: "single-source" },
-      { field: "HP", value: 10001, sourceIds: ["gamefaqs-memoria-71891", "gamefaqs-monster-list-20490"], verification: "disputed" },
+      { field: "level", value: 71, sourceIds: ["gamefaqs-monster-list-20490", "ffwiki-kraken-right-tentacle"], verification: "cross-checked" },
+      { field: "HP", value: 10001, sourceIds: ["gamefaqs-memoria-71891", "gamefaqs-monster-list-20490", "ffwiki-kraken-right-tentacle"], verification: "disputed" },
       { field: "HP", value: 18168, sourceIds: ["rpgclassics-kraken-bestiary"], verification: "disputed" },
-      ...sourcedStats([["MP", 3338], ["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-monster-list-20490"]),
+      ...crossCheckedStats([["MP", 3338], ["EXP", 0]], ["gamefaqs-monster-list-20490", "ffwiki-kraken-right-tentacle"]),
+      { field: "AP", value: 0, sourceIds: ["gamefaqs-monster-list-20490"], verification: "single-source" },
+      { field: "Gil", value: 0, sourceIds: ["gamefaqs-monster-list-20490"], verification: "disputed" },
+      { field: "Gil", value: 4362, sourceIds: ["ffwiki-kraken-right-tentacle"], verification: "disputed" },
     ],
     steals: [
       {
@@ -5579,11 +5592,11 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     strategies: [],
     routeObjectiveIds: [],
     notes: [
-      "GameFAQs lists 10,001 HP, but RPGClassics lists 18,168 HP. Preserve both values pending direct verification.",
+      "GameFAQs and Final Fantasy Wiki list 10,001 HP (Final Fantasy Wiki footnotes 18,168 programmed HP with an early AI-script KO), while RPGClassics lists 18,168 HP; Gil also conflicts between the Monster List's 0 and Final Fantasy Wiki's 4,362, and Final Fantasy Wiki omits AP. Preserve both HP and Gil values pending direct verification.",
       "The Right Tentacle's normalized Common steal is disputed: the GameFAQs Memoria walkthrough reports an Elixir steal alongside shared tentacle details but does not name a side; its older Monster List calls the Right Wing Edge slot Very Common, and RPGClassics/Opa-Til also list Wing Edge for Right. Opa-Til's 100% rate is a source-reported table value, not game-verified.",
       "The PAL PlayStation Monster List shows all four item-drop tiers blank for this tentacle; modern-release behavior is not verified.",
     ],
-  }, memoriaTentacleSources),
+  }, [...memoriaTentacleSources, "ffwiki-kraken-right-tentacle"]),
   memoriaBoss({
     id: "enemy.lich-memoria",
     name: "Lich",

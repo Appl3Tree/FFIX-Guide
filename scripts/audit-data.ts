@@ -13420,8 +13420,8 @@ if (
 }
 const expectedCrystalTiamatStats = [["level", 71], ["HP", 24127], ["MP", 3338], ["EXP", 0], ["AP", 7], ["Gil", 2956]] as const;
 for (const [field, value] of expectedCrystalTiamatStats) {
-  if (!crystalTiamat?.stats.some((entry) => entry.field === field && entry.value === value && entry.verification === "single-source" && entry.sourceIds.includes("gamefaqs-enemy-list-71891"))) {
-    errors.push(`Crystal World Tiamat [B] must retain its GameFAQs ${field} value of ${value}.`);
+  if (!crystalTiamat?.stats.some((entry) => entry.field === field && entry.value === value && entry.verification === "cross-checked" && ["gamefaqs-enemy-list-71891", "ffwiki-tiamat"].every((sourceId) => entry.sourceIds.includes(sourceId)))) {
+    errors.push(`Crystal World Tiamat [B] must retain its cross-checked ${field} value of ${value}.`);
   }
 }
 for (const expected of crystalTiamatLootPaths) {

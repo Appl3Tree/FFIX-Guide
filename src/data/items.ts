@@ -160,7 +160,7 @@ const tiamatBossPathSources = [
 const tiamatBossStealPathSources = [...tiamatBossPathSources, "opatil-steal-list"];
 const tiamatBossDropPathSources = [...tiamatBossPathSources, "opatil-drop-list"];
 const earthGuardianLootPathSources = ["gamefaqs-breaking-the-seal-71891", "jegged-four-shrines-terra", "cavesofnarshe-earth-guardian", "rpgclassics-disc-3-walkthrough", "gamefaqs-items-71891", "gamefaqs-shops-71891"];
-const crystalTiamatPathSources = ["gamefaqs-enemy-list-71891", "gamefaqs-memoria-71891", "gamefaqs-abilities-71891"];
+const crystalTiamatPathSources = ["gamefaqs-enemy-list-71891", "gamefaqs-memoria-71891", "gamefaqs-abilities-71891", "ffwiki-tiamat"];
 const crystalTiamatWingEdgePathSources = [...crystalTiamatPathSources, "gamefaqs-item-locations-54996", "gamefaqs-items-71891"];
 const crystalTiamatPeridotPathSources = [...crystalTiamatPathSources, "cavesofnarshe-peridot"];
 const crystalTiamatLootConflictNote = "The GameFAQs Enemy List has this slot, while its Memoria prose says revived guardians lack Steals and Drops. This source conflict is unresolved; the table entry is not release-verified.";
@@ -17087,7 +17087,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.kraken-right-tentacle",
     enemyLootSlot: "common",
     encounterIds: ["encounter.memoria.kraken"],
-    sourceIds: krakenTentaclePathSources,
+    sourceIds: [...krakenTentaclePathSources, "ffwiki-kraken-right-tentacle"],
   },
   {
     id: "item-path.disc-4.memoria.kraken-left-tentacle-elixir-steal",
@@ -17102,7 +17102,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.kraken-left-tentacle",
     enemyLootSlot: "common",
     encounterIds: ["encounter.memoria.kraken"],
-    sourceIds: krakenTentaclePathSources,
+    sourceIds: [...krakenTentaclePathSources, "ffwiki-kraken-left-tentacle"],
   },
   {
     id: "item-path.disc-4.memoria.kraken-right-tentacle-elixir-steal",
@@ -17117,7 +17117,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.kraken-right-tentacle",
     enemyLootSlot: "common",
     encounterIds: ["encounter.memoria.kraken"],
-    sourceIds: krakenTentaclePathSources,
+    sourceIds: [...krakenTentaclePathSources, "ffwiki-kraken-right-tentacle"],
   },
   {
     id: "item-path.disc-4.memoria.deathguise-wing-edge-drop",

@@ -2181,7 +2181,7 @@ export const sources = [
     publisher: "Final Fantasy Wiki",
     url: "https://finalfantasy.fandom.com/wiki/Maliris",
     accessed: "2026-12-04",
-    notes: "Independent Memoria boss page reporting Level 72, 59,497 HP, 3,381 MP, 0 EXP, 10 AP, and 8,532 Gil. Corroborates Jegged's 59,497 HP against GameFAQs' 56,497 while corroborating the remaining core stats. Also publishes the ordered steal/drop table; this milestone uses it for stats only.",
+    notes: "Independent Memoria boss page reporting boss Level 72, 59,497 HP, 3,381 MP, 0 EXP, 10 AP, and 8,532 Gil (corroborating Jegged's 59,497 HP against GameFAQs' 56,497) plus Crystal World form HP 22,535, MP 3,127, 0 EXP, 7 AP, and 2,860 Gil (Level displayed as '**', leaving GameFAQs' Level 69 single-source). Also publishes ordered loot tables; used for stats only.",
   },
   {
     id: "ffwiki-tiamat",
@@ -2189,7 +2189,7 @@ export const sources = [
     publisher: "Final Fantasy Wiki",
     url: "https://finalfantasy.fandom.com/wiki/Tiamat_(Final_Fantasy_IX)",
     accessed: "2026-12-04",
-    notes: "Independent Memoria boss page reporting Level 72, 59,494 HP, 3,381 MP, 0 EXP, 10 AP, and 8,820 Gil. Corroborates Jegged's 59,494 HP against GameFAQs' 56,497; its Gil differs from the current GameFAQs-derived 8,532 claim, so the guide does not merge that field. Also publishes the ordered loot table; this milestone uses it for stats only.",
+    notes: "Independent Memoria boss page reporting boss Level 72, 59,494 HP, 3,381 MP, 0 EXP, 10 AP, and 8,820 Gil (corroborating Jegged's 59,494 HP against GameFAQs' 56,497 while leaving Gil 8,532 unmerged) plus Crystal World form Level 71, 24,127 HP, 3,338 MP, 0 EXP, 7 AP, and 2,956 Gil (corroborating all six Crystal stats). Also publishes ordered loot tables; used for stats only.",
   },
   {
     id: "ffwiki-kraken",
@@ -2197,7 +2197,7 @@ export const sources = [
     publisher: "Final Fantasy Wiki",
     url: "https://finalfantasy.fandom.com/wiki/Kraken_(Final_Fantasy_IX)",
     accessed: "2026-12-04",
-    notes: "Independent Memoria boss page reporting Level 72, 55,536 HP, 3,380 MP, 0 EXP, 10 AP, and 8,628 Gil. Corroborates GameFAQs' 55,536 HP against Jegged's 59,496; its Gil differs from the current GameFAQs-derived 17,376 claim, so the guide does not merge that field. Also publishes the ordered loot table; this milestone uses it for stats only.",
+    notes: "Independent Memoria boss page reporting boss Level 72, 55,536 HP, 3,380 MP, 0 EXP, 10 AP, and 8,628 Gil (corroborating GameFAQs' 55,536 HP against Jegged's 59,496 while leaving Gil 17,376 unmerged) plus Crystal World form Level 72, 23,354 HP, 3,381 MP, 0 EXP, 7 AP, and 4,338 Gil (corroborating all six Crystal stats). Also publishes ordered loot tables; used for stats only.",
   },
   {
     id: "ffwiki-lich",
@@ -2205,7 +2205,7 @@ export const sources = [
     publisher: "Final Fantasy Wiki",
     url: "https://finalfantasy.fandom.com/wiki/Lich_(Final_Fantasy_IX)",
     accessed: "2026-12-04",
-    notes: "Independent Memoria boss page reporting Level 71, 58,554 HP, 9,999 MP, 0 EXP, 10 AP, and 8,436 Gil, corroborating the existing core stat profile. Also publishes the ordered loot table; this milestone uses it for stats only.",
+    notes: "Independent Memoria boss page reporting boss Level 71, 58,554 HP, 9,999 MP, 0 EXP, 10 AP, and 8,436 Gil plus Crystal World form Level 68, 22,218 HP, 3,091 MP, 0 EXP, 7 AP, and 2,828 Gil, corroborating all six core stats for both forms. Also publishes ordered loot tables; used for stats only.",
   },
   {
     id: "ffwiki-deathguise",
@@ -2755,6 +2755,30 @@ export const sources = [
   {
     id: "ffwiki-garuda-ix", title: "Garuda (Final Fantasy IX)", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Garuda_(Final_Fantasy_IX)", accessed: "2026-12-04",
     notes: "Independent page separating Normal and Friendly forms. Friendly reports Level 42, 6,583 HP, 1,570 MP, 0 EXP/Gil, and omits AP from its stat box while prose states the 40-AP Lapis Lazuli exchange. Corroborates Friendly Level/HP/MP/EXP/Gil; exact AP remains source-scoped.",
+  },
+  {
+    id: "ffwiki-ash", title: "Ash (Final Fantasy IX)", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Ash_(Final_Fantasy_IX)", accessed: "2026-12-04",
+    notes: "Independent Memoria ordinary-enemy page reporting Level 66, 21,591 HP, 3,014 MP, 40,329 EXP, 4 AP, and 2,748 Gil, corroborating all six core stats.",
+  },
+  {
+    id: "ffwiki-chimera", title: "Chimera (Final Fantasy IX)", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Chimera_(Final_Fantasy_IX)", accessed: "2026-12-04",
+    notes: "Independent Memoria ordinary-enemy page reporting Level 67, 21,901 HP, 3,053 MP, 42,785 EXP, 4 AP, and 2,732 Gil, corroborating all six core stats.",
+  },
+  {
+    id: "ffwiki-iron-man", title: "Iron Man (Final Fantasy IX)", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Iron_Man_(Final_Fantasy_IX)", accessed: "2026-12-04",
+    notes: "Independent Memoria ordinary-enemy page reporting Level 68, 21,217 HP, 3,091 MP, 42,996 EXP, 4 AP, and 2,796 Gil, corroborating all six core stats.",
+  },
+  {
+    id: "ffwiki-stilva", title: "Stilva (Final Fantasy IX)", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Stilva_(Final_Fantasy_IX)", accessed: "2026-12-04",
+    notes: "Independent Memoria ordinary-enemy page reporting Level 67, 21,906 HP, 3,053 MP, 42,785 EXP, 4 AP, and 2,780 Gil. Corroborates five stats while preserving the 2,785 vs 2,780 Gil disagreement against GameFAQs.",
+  },
+  {
+    id: "ffwiki-kraken-left-tentacle", title: "Left tentacle (Final Fantasy IX)", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Left_tentacle_(Final_Fantasy_IX)", accessed: "2026-12-04",
+    notes: "Independent Kraken component page reporting Level 71, 10,001 effective HP (footnote notes 18,169 programmed HP with an early AI-script KO), 3,339 MP, 0 EXP, 4,386 Gil, and no AP figure in the stat box. Corroborates Level/MP/EXP and the 10,001-HP side while preserving the 18,169-HP and 0 vs 4,386 Gil conflicts and leaving AP single-source.",
+  },
+  {
+    id: "ffwiki-kraken-right-tentacle", title: "Right tentacle (Final Fantasy IX)", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Right_tentacle_(Final_Fantasy_IX)", accessed: "2026-12-04",
+    notes: "Independent Kraken component page reporting Level 71, 10,001 effective HP (footnote notes 18,168 programmed HP with an early AI-script KO), 3,338 MP, 0 EXP, 4,362 Gil, and no AP figure in the stat box. Corroborates Level/MP/EXP and the 10,001-HP side while preserving the 18,168-HP and 0 vs 4,362 Gil conflicts and leaving AP single-source.",
   },
   {
     id: "ffwiki-ralvurahva",
