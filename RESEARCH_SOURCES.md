@@ -1,3 +1,8 @@
+## Type C remaining core-stat cross-check (2026-12-05)
+
+- Game8's dedicated Type C result exposes 629 EXP and 336 Gil, matching Final Fantasy Wiki. Added exact support for those two fields; GameFAQs continues to corroborate Level, HP, and MP.
+- Kept the published 1–3 AP range non-scalar. Ordered loot, elemental/status data, and live/current-release behavior remain outside the Game8 evidence boundary.
+
 ## Ring Leader remaining core-stat cross-check (2026-12-05)
 
 - IGN's published enemy row lists Level 51, 9,569 HP, 2,030 MP, 18,816 EXP, and 1,868 Gil. Added it as independent support for MP, EXP, and Gil; Jegged continues to corroborate Level and HP.

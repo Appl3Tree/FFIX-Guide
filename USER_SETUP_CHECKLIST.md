@@ -1,3 +1,5 @@
+**Latest B04 Type C core-stat completion (2026-12-05):** No owner setup changed. All five modeled core stats now have second-source support; narrower claims remain bounded. No gameplay occurred.
+
 **Latest B04 Ring Leader core-stat completion (2026-12-05):** No owner setup changed. All five modeled core stats now have second-source support; narrower loot/mechanic claims remain bounded. No gameplay occurred.
 
 **Latest B04 Type C core-stat cross-check (2026-12-05):** No owner setup changed. Level/HP/MP now have two-source provenance; all narrower claims remain bounded. No gameplay occurred.

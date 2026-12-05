@@ -10,6 +10,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "name": "Type C",
     "sourceIds": [
       "gamefaqs-return-to-alexandria-71891",
+      "game8-type-c",
       "jegged-return-to-alexandria-castle",
       "ffwiki-type-c"
     ],

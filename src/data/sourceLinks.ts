@@ -4745,6 +4745,12 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://finalfantasy.fandom.com/wiki/Type_C"
   },
   {
+    "id": "game8-type-c",
+    "title": "Type C Stats and Locations",
+    "publisher": "Game8",
+    "url": "https://game8.co/games/Final-Fantasy-IX/archives/280035"
+  },
+  {
     "id": "ffwiki-yan",
     "title": "Yan (Final Fantasy IX)",
     "publisher": "Final Fantasy Wiki",

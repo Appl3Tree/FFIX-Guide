@@ -6190,6 +6190,15 @@ export const sources = [
     notes: "Independent Alexandria Castle enemy page reporting Level 13, 623 HP, 447 MP, 629 EXP, 336 Gil, and a 1–3 AP range; lists Potion/Tent steals and Hi-Potion/Echo Screen/Ether drops, second-level elemental spells, and Silence/Man Eater strategy. The AP range is preserved rather than collapsed to a scalar.",
   },
   {
+    id: "game8-type-c",
+    title: "Type C Stats and Locations",
+    publisher: "Game8",
+    url: "https://game8.co/games/Final-Fantasy-IX/archives/280035",
+    accessed: "2026-12-05",
+    notes: "Dedicated Type C profile whose published stat result gives 629 EXP and 336 Gil alongside the matching Level/HP context and a 1–3 AP range. Used only to corroborate EXP and Gil; the AP range remains non-scalar, and ordered loot, elemental/status data, and current-release behavior remain outside this source boundary.",
+  },
+
+  {
     id: "ffwiki-yan",
     title: "Yan (Final Fantasy IX)",
     publisher: "Final Fantasy Wiki",

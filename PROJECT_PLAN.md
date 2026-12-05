@@ -1,3 +1,5 @@
+**Latest B04 Type C core-stat completion (2026-12-05):** Game8 corroborates EXP/Gil, completing second-source coverage for all five modeled fields alongside GameFAQs' Level/HP/MP evidence. AP, combat facts, and ordered loot remain separately bounded.
+
 **Latest B04 Ring Leader core-stat completion (2026-12-05):** IGN corroborates MP/EXP/Gil, completing second-source coverage for all five modeled core values alongside Jegged's Level/HP evidence. AP, ordered loot, and mechanic claims remain separately bounded.
 
 **Latest B04 Type C core-stat cross-check (2026-12-05):** Promoted Level 13, 623 HP, and 447 MP with exact GameFAQs/FFWiki provenance. EXP/Gil, AP range, combat facts, and ordered loot retain narrower FFWiki-only support.

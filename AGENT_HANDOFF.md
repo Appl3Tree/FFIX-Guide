@@ -16,6 +16,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` contains later unpushed source-research and QA commits. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
+## Latest B04 Type C core-stat completion
+
+Registered Game8's Type C profile and cross-checked 629 EXP and 336 Gil. Together with GameFAQs' Level/HP/MP row, all five modeled core fields now have second-source support. The 1–3 AP range remains non-scalar; facts and ordered loot remain FFWiki-only.
+
 ## Latest B04 Ring Leader core-stat completion
 
 Registered IGN's published Ring Leader row and cross-checked 2,030 MP, 18,816 EXP, and 1,868 Gil. Together with Jegged's Level/HP corroboration, all five modeled core fields now have exact second-source support. AP range, ordered loot, and Magic Hammer retain their narrower provenance.
