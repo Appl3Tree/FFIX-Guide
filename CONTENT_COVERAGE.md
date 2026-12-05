@@ -1,3 +1,5 @@
+**Latest B04 Ring Leader core-stat completion (2026-12-05):** All five core stats now have exact two-source provenance. AP range, ordered loot, and mechanics remain partial.
+
 **Latest B04 Type C core-stat cross-check (2026-12-05):** Level/HP/MP now have two-source provenance. EXP/Gil, AP range, combat facts, and loot remain explicitly partial.
 
 **Latest B04 normal Yan core-stat cross-check (2026-12-05):** All five hostile-Yan core stats now have exact two-source provenance; AP, Eat, ordered loot, and Friendly Yan retain their narrower boundaries.

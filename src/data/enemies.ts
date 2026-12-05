@@ -9085,7 +9085,7 @@ const targetEnemyRecords: EnemyRecord[] = [
   },
   chapterEnemy({
     id: "enemy.ring-leader", name: "Ring Leader", encounterIds: ["encounter.portal-to-another-world.ring-leader-pool"],
-    stats: [...crossCheckedStats([["level", 51], ["HP", 9569]], ["ffwiki-ring-leader", "jegged-bestiary-ring-leader"]), ...sourcedStats([["MP", 2030], ["EXP", 18816], ["Gil", 1868]], ["ffwiki-ring-leader"])],
+    stats: [...crossCheckedStats([["level", 51], ["HP", 9569]], ["ffwiki-ring-leader", "jegged-bestiary-ring-leader"]), ...crossCheckedStats([["MP", 2030], ["EXP", 18816], ["Gil", 1868]], ["ffwiki-ring-leader", "ign-ring-leader"])],
     steals: [sourcedLoot("common", "game-item.echo-screen", ["ffwiki-ring-leader"]), sourcedLoot("uncommon", "game-item.vaccine", ["ffwiki-ring-leader"]), sourcedLoot("semi-rare", null, ["ffwiki-ring-leader"], "Nothing"), sourcedLoot("rare", null, ["ffwiki-ring-leader"], "Nothing")],
     drops: [sourcedLoot("always", null, ["ffwiki-ring-leader"], "Nothing"), sourcedLoot("common", "game-item.amethyst", ["ffwiki-ring-leader"]), sourcedLoot("uncommon", "game-item.eye-drops", ["ffwiki-ring-leader"]), sourcedLoot("rare", null, ["ffwiki-ring-leader"], "Nothing")],
     facts: [
@@ -9098,8 +9098,9 @@ const targetEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Magic Hammer", command: "Eat", sourceIds: ["ffwiki-ring-leader"], objectiveIds: ["disc-3.portal-to-another-world.pandemonium-blue-magic"] }],
     strategies: [{ title: "Prepare for Virus Powder and exploit Wind", detail: "Wind exploits Ring Leader's weakness while Earth is nullified. If Virus Powder inflicts Virus, the Vaccine in its Uncommon steal slot is the direct remedy; Quina can learn Magic Hammer with Eat.", sourceIds: ["ffwiki-ring-leader"] }],
     routeObjectiveIds: ["disc-3.portal-to-another-world.pandemonium-blue-magic"],
-    notes: ["Jegged independently corroborates Level 51 and 9,569 HP. MP/EXP/Gil, Eat result, and ordered steal/drop slots remain single-source from Final Fantasy Wiki; its 2–3 AP range is preserved without inventing a scalar AP claim. Terra screen formations and encounter rates remain unspecified."],
-  }, pandemoniumChapterId, ["gamefaqs-portal-to-another-world-71891", "jegged-four-shrines-terra", "jegged-bestiary-ring-leader", "ffwiki-ring-leader"]),
+    notes: ["Jegged independently corroborates Level 51 and 9,569 HP; IGN independently corroborates 2,030 MP, 18,816 EXP, and 1,868 Gil. Eat result and ordered steal/drop slots remain FFWiki-only; its 2–3 AP range is preserved without inventing a scalar AP claim. Terra screen formations and encounter rates remain unspecified."],
+  }, pandemoniumChapterId, ["gamefaqs-portal-to-another-world-71891", "jegged-four-shrines-terra", "jegged-bestiary-ring-leader", "ign-ring-leader", "ffwiki-ring-leader"]),
+
   chapterBoss({
     id: "enemy.armodullahan", name: "Armodullahan", encounterIds: ["encounter.fossil-roo.armodullahan-chase"],
     stats: [...crossCheckedStats([["level", 13], ["HP", 818], ["MP", 4598], ["Gil", 474]], ["ffwiki-armodullahan", "ign-armodullahan"]), ...sourcedStats([["EXP", 809]], ["ffwiki-armodullahan"])],

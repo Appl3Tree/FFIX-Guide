@@ -4769,6 +4769,12 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://jegged.com/Games/Final-Fantasy-IX/Bestiary/Terra/Ring-Leader.html"
   },
   {
+    "id": "ign-ring-leader",
+    "title": "Walkthrough/guide — Ring Leader enemy row",
+    "publisher": "IGN",
+    "url": "https://www.ign.com/articles/2008/10/31/final-fantasy-ix-walkthroughguide-863545"
+  },
+  {
     "id": "ffwiki-armodullahan",
     "title": "Armodullahan (Final Fantasy IX)",
     "publisher": "Final Fantasy Wiki",

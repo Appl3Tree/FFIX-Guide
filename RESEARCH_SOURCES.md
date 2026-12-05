@@ -1,3 +1,8 @@
+## Ring Leader remaining core-stat cross-check (2026-12-05)
+
+- IGN's published enemy row lists Level 51, 9,569 HP, 2,030 MP, 18,816 EXP, and 1,868 Gil. Added it as independent support for MP, EXP, and Gil; Jegged continues to corroborate Level and HP.
+- Did not widen ordered rarity slots, drop ordering, the 2–3 AP range, or Magic Hammer provenance from the broad IGN row. No gameplay or current-release claim was made.
+
 ## Type C core-stat cross-check (2026-12-05)
 
 - GameFAQs' Return to Alexandria enemy row explicitly lists Type C at Level 13 with 623 HP and 447 MP, matching Final Fantasy Wiki. Promoted exactly those three fields.

@@ -6222,6 +6222,15 @@ export const sources = [
     accessed: "2026-12-05",
     notes: "Dedicated Terra bestiary page whose published vital-stat table identifies Ring Leader at Level 51 with 9,569 HP. Used only to corroborate those two exact fields; MP, EXP, Gil, AP range, loot tiers, facts, and Magic Hammer remain sourced to the separately inspected Final Fantasy Wiki table.",
   },
+  {
+    id: "ign-ring-leader",
+    title: "Walkthrough/guide — Ring Leader enemy row",
+    publisher: "IGN",
+    url: "https://www.ign.com/articles/2008/10/31/final-fantasy-ix-walkthroughguide-863545",
+    accessed: "2026-12-05",
+    notes: "Published Ring Leader row listing Level 51, 9,569 HP, 2,030 MP, 18,816 EXP, and 1,868 Gil, plus Echo Screen/Vaccine steals, Terra, Wind weakness, and Magic Hammer. Used to corroborate MP, EXP, and Gil; Level/HP already have Jegged corroboration. It does not establish ordered rarity slots, drop ordering, AP range, or current-release behavior.",
+  },
+
 
   {
     id: "ffwiki-armodullahan",

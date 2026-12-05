@@ -1,3 +1,5 @@
+**Latest B04 Ring Leader core-stat completion (2026-12-05):** Added IGN corroboration for MP/EXP/Gil; all five core stats are now cross-checked without widening AP, loot-slot, or Magic Hammer provenance.
+
 **Latest B04 Type C core-stat cross-check (2026-12-05):** Cross-checked Level/HP/MP from the GameFAQs enemy row; kept EXP/Gil, AP, facts, and loot ordering FFWiki-only.
 
 **Latest B04 normal Yan core-stat cross-check (2026-12-05):** Cross-checked all five hostile-form core stats with Jegged while preserving formation AP, FFWiki-only Eat/loot, and Friendly Yan separation.

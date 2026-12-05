@@ -1,3 +1,5 @@
+**Latest B04 Ring Leader core-stat completion (2026-12-05):** IGN corroborates MP/EXP/Gil, completing second-source coverage for all five modeled core values alongside Jegged's Level/HP evidence. AP, ordered loot, and mechanic claims remain separately bounded.
+
 **Latest B04 Type C core-stat cross-check (2026-12-05):** Promoted Level 13, 623 HP, and 447 MP with exact GameFAQs/FFWiki provenance. EXP/Gil, AP range, combat facts, and ordered loot retain narrower FFWiki-only support.
 
 **Latest B04 normal Yan core-stat cross-check (2026-12-05):** Jegged independently corroborates all five modeled hostile-Yan core values. Formation-dependent AP is still not collapsed to a scalar; Eat/loot provenance and the separate Friendly Yan form remain unchanged.

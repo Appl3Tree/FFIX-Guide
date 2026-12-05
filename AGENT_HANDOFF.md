@@ -16,6 +16,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` contains later unpushed source-research and QA commits. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
+## Latest B04 Ring Leader core-stat completion
+
+Registered IGN's published Ring Leader row and cross-checked 2,030 MP, 18,816 EXP, and 1,868 Gil. Together with Jegged's Level/HP corroboration, all five modeled core fields now have exact second-source support. AP range, ordered loot, and Magic Hammer retain their narrower provenance.
+
 ## Latest B04 Type C core-stat cross-check
 
 GameFAQs' Return to Alexandria enemy row independently corroborates Type C Level 13, 623 HP, and 447 MP. EXP/Gil, the 1–3 AP range, elemental/status data, and ordered loot remain FFWiki-only; no formation count or rate was inferred.
