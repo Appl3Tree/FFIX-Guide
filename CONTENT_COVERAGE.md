@@ -1,3 +1,5 @@
+**Latest B04/B05 Disc II Mistodon downhill timing resolution (2026-12-05):** The five GameFAQs-reported downhill Mistodon paths now have source-reported `limited-window` status. Random/fixed encounter disagreement, trigger-count alternatives, and unverified re-entry/reset behavior remain visible; the guide does not present a confirmed farming route.
+
 **Latest B02/B05 Disc III South Gate equipment timing resolution (2026-12-05):** Caves of Narshe's Silver Gloves and Iron Helm rows now carry source-reported Disc III `limited-window` status. The unresolved counter attribution and extensive Summit-only counterevidence remain visible, and neither route is counted as confirmed recovery.
 
 **Latest B02/B05 Disc IV Cotton Robe timing resolution (2026-12-05):** Icksmehl's positive 1,000-Gil Black Cat row now has source-reported Disc IV `limited-window` status; its CD 2 robe-page conflict, other detailed table omissions, alternate Disc IV sellers, and ingredient guidance remain visible.

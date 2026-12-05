@@ -12971,8 +12971,8 @@ const battleIifaMistodonStealPathExpectations = [
   ["item-path.disc-2.battle-of-iifa-tree.mistodon-kouryaku-midpoint-hi-potion-uncommon-steal", "game-item.hi-potion", "uncommon", "encounter.iifa-tree-return.mistodon-kouryaku-midpoint", "one-time-encounter"],
   ["item-path.disc-2.battle-of-iifa-tree.mistodon-kouryaku-before-summoning-mound-ore-common-steal", "game-item.ore", "common", "encounter.iifa-tree-return.mistodon-kouryaku-before-summoning-mound", "one-time-encounter"],
   ["item-path.disc-2.battle-of-iifa-tree.mistodon-kouryaku-before-summoning-mound-hi-potion-uncommon-steal", "game-item.hi-potion", "uncommon", "encounter.iifa-tree-return.mistodon-kouryaku-before-summoning-mound", "one-time-encounter"],
-  ["item-path.disc-2.battle-of-iifa-tree.mistodon-downhill-ore-common-steal", "game-item.ore", "common", "encounter.iifa-tree-return.mistodon-reported-downhill-pool", "window-unverified"],
-  ["item-path.disc-2.battle-of-iifa-tree.mistodon-downhill-hi-potion-uncommon-steal", "game-item.hi-potion", "uncommon", "encounter.iifa-tree-return.mistodon-reported-downhill-pool", "window-unverified"],
+  ["item-path.disc-2.battle-of-iifa-tree.mistodon-downhill-ore-common-steal", "game-item.ore", "common", "encounter.iifa-tree-return.mistodon-reported-downhill-pool", "limited-window"],
+  ["item-path.disc-2.battle-of-iifa-tree.mistodon-downhill-hi-potion-uncommon-steal", "game-item.hi-potion", "uncommon", "encounter.iifa-tree-return.mistodon-reported-downhill-pool", "limited-window"],
 ] as const;
 const battleIifaMistodonStealPaths = battleIifaMistodonStealPathExpectations.map(([id]) => itemAcquisitionPaths.find((path) => path.id === id));
 if (
@@ -12989,9 +12989,9 @@ if (
   battleIifaMistodonStealPaths.some((path) => !path?.conditions?.includes("chance-based")) ||
   battleIifaMistodonStealPaths.some((path) => !path?.sourceIds.includes("gamefaqs-monster-list-20490") || !path?.sourceIds.includes("cour89-mistodon-disc-2-3")) ||
   !battleIifaMistodonStealPaths.slice(4, 8).every((path) => path?.availability === "one-time-encounter" && path?.sourceIds.includes("ff9-kouryaku-disc2-iifa-tree")) ||
-  !battleIifaMistodonStealPaths.slice(8).every((path) => path?.conditions?.includes("not confirmed as repeatable"))
+  !battleIifaMistodonStealPaths.slice(8).every((path) => path?.conditions?.includes("source-reported limited downhill opportunity") && path.conditions.includes("not confirmed as repeatable"))
 ) {
-  errors.push("Mistodon [A] Hi-Potion/Ore paths must link the fixed pair/solo, Kouryaku.red descent triggers, and separately unverified downhill pool.");
+  errors.push("Mistodon [A] Hi-Potion/Ore paths must link the fixed pair/solo, Kouryaku.red descent triggers, and the source-reported limited downhill pool while preserving the repeatability dispute.");
 }
 const battleIifaMistodonDropPathExpectations = [
   ["item-path.disc-2.battle-of-iifa-tree.mistodon-upper-pair-peridot-common-drop", "game-item.peridot", "common", "encounter.iifa-tree-return.mistodon-upper-pair", "one-time-encounter", 2],
@@ -13006,9 +13006,9 @@ const battleIifaMistodonDropPathExpectations = [
   ["item-path.disc-2.battle-of-iifa-tree.mistodon-kouryaku-before-summoning-mound-peridot-common-drop", "game-item.peridot", "common", "encounter.iifa-tree-return.mistodon-kouryaku-before-summoning-mound", "one-time-encounter", 2],
   ["item-path.disc-2.battle-of-iifa-tree.mistodon-kouryaku-before-summoning-mound-ether-uncommon-drop", "game-item.ether", "uncommon", "encounter.iifa-tree-return.mistodon-kouryaku-before-summoning-mound", "one-time-encounter", 2],
   ["item-path.disc-2.battle-of-iifa-tree.mistodon-kouryaku-before-summoning-mound-peridot-rare-drop", "game-item.peridot", "rare", "encounter.iifa-tree-return.mistodon-kouryaku-before-summoning-mound", "one-time-encounter", 2],
-  ["item-path.disc-2.battle-of-iifa-tree.mistodon-downhill-peridot-common-drop", "game-item.peridot", "common", "encounter.iifa-tree-return.mistodon-reported-downhill-pool", "window-unverified", 1],
-  ["item-path.disc-2.battle-of-iifa-tree.mistodon-downhill-ether-uncommon-drop", "game-item.ether", "uncommon", "encounter.iifa-tree-return.mistodon-reported-downhill-pool", "window-unverified", 1],
-  ["item-path.disc-2.battle-of-iifa-tree.mistodon-downhill-peridot-rare-drop", "game-item.peridot", "rare", "encounter.iifa-tree-return.mistodon-reported-downhill-pool", "window-unverified", 1],
+  ["item-path.disc-2.battle-of-iifa-tree.mistodon-downhill-peridot-common-drop", "game-item.peridot", "common", "encounter.iifa-tree-return.mistodon-reported-downhill-pool", "limited-window", 1],
+  ["item-path.disc-2.battle-of-iifa-tree.mistodon-downhill-ether-uncommon-drop", "game-item.ether", "uncommon", "encounter.iifa-tree-return.mistodon-reported-downhill-pool", "limited-window", 1],
+  ["item-path.disc-2.battle-of-iifa-tree.mistodon-downhill-peridot-rare-drop", "game-item.peridot", "rare", "encounter.iifa-tree-return.mistodon-reported-downhill-pool", "limited-window", 1],
 ] as const;
 const battleIifaMistodonDropPaths = battleIifaMistodonDropPathExpectations.map(([id]) => itemAcquisitionPaths.find((path) => path.id === id));
 const battleIifaMistodonDropEncounterIds = new Set(battleIifaMistodonDropPathExpectations.map(([, , , encounterId]) => encounterId));
@@ -13043,12 +13043,12 @@ if (
   }) ||
   !battleIifaMistodon?.notes.some((note) => note.includes("Jegged reports those same item identities at Uncommon Peridot, Rare Ether, and Very Rare Peridot")) ||
   !battleIifaMistodonDropPaths.slice(6, 12).every((path) => path?.availability === "one-time-encounter" && path.notes?.includes("quantity 2 records the reported maximum")) ||
-  !battleIifaMistodonDropPaths.slice(12).every((path) => path?.availability === "window-unverified" && path.notes?.includes("not a confirmed repeatable recovery route")) ||
+  !battleIifaMistodonDropPaths.slice(12).every((path) => path?.availability === "limited-window" && path.notes?.includes("source-reported limited downhill pool") && path.notes.includes("not a confirmed repeatable recovery route")) ||
   battleIifaMistodonDropStep?.kind !== "optional" ||
   !battleIifaMistodonDropStep.text.includes("normal KO") ||
   !battleIifaMistodonDropStep.detail?.includes("GameFAQs assigns Peridot") ||
   !battleIifaMistodonDropStep.detail?.includes("Cour89 and the older PAL PlayStation Monster List report") ||
-  !battleIifaMistodonDropStep.detail?.includes("repeat behavior and loot table remain unverified") ||
+  !battleIifaMistodonDropStep.detail?.includes("source-reported limited window; repeat behavior and the exact loot table remain unverified") ||
   battleIifaMistodonDropStep.objectiveIds?.includes("disc-2.battle-of-iifa-tree.mistodon-steals")
 ) {
   errors.push("Mistodon [A] drops must link all three conditional slots to each fixed or disputed encounter, require normal KO, preserve tier/repeat caveats, and stay separate from the steal checklist objective.");

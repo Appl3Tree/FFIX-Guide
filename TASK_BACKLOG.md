@@ -1,3 +1,5 @@
+**Latest B04/B05 Disc II Mistodon downhill timing resolution (2026-12-05):** Separated GameFAQs' reported downhill opportunity from repeatability certainty. Its five steal/drop paths now use `limited-window`; Final Fantasy Wiki, Kouryaku.red, and EliteGrindLab conflicts remain explicit, and no farming, reset, total-encounter, or missed-steal recovery claim is added.
+
 **Latest B02/B05 Disc III South Gate equipment timing resolution (2026-12-05):** Separated Caves of Narshe's dated Disc III opportunity from counter identity and active-menu certainty. Both routes are now `limited-window`; the Summit-table attribution evidence, Disc II cutoff reports, optional displayed-stock check, safe Summit purchase checkpoint, and unverified release parity remain explicit.
 
 **Latest B02/B05 Disc IV Cotton Robe timing resolution (2026-12-05):** Separated Icksmehl's directly dated Disc IV opportunity from live-menu certainty. Cotton Robe now joins the other five Icksmehl-listed robes as `limited-window`, with cross-language mapping, same-publisher timing conflict, extensive omission counterevidence, alternate Disc IV synthesis, and displayed-stock checks preserved.

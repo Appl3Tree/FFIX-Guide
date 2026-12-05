@@ -2217,7 +2217,7 @@ test("Peridot enemy routes record their source, repeatability, and conditional w
   assert.equal(griffin.availability, "repeatable");
   assert.match(griffin.conditions ?? "", /Always slot awards one Peridot/i);
   assert.ok(mistodonA);
-  assert.equal(mistodonA.availability, "window-unverified");
+  assert.equal(mistodonA.availability, "limited-window");
   assert.match(mistodonA.conditions ?? "", /published rates remain source-specific/i);
   for (const id of [
     "item-path.disc-2.battle-of-iifa-tree.mistodon-upper-pair-peridot-common-drop",
@@ -2587,14 +2587,14 @@ test("Soulcage item paths link every sourced steal and drop slot to its one-time
   }
 });
 
-test("Disc II Mistodon steals separate fixed fights from the unverified downhill pool", () => {
+test("Disc II Mistodon steals separate fixed fights from the source-reported limited downhill pool", () => {
   const expected = [
     { id: "item-path.disc-2.battle-of-iifa-tree.mistodon-upper-pair-ore-common-steal", itemId: "game-item.ore", slot: "common", encounterId: "encounter.iifa-tree-return.mistodon-upper-pair", availability: "one-time-encounter", routeSourceId: "gamefaqs-battle-iifa-tree-71891" },
     { id: "item-path.disc-2.battle-of-iifa-tree.mistodon-upper-pair-hi-potion-uncommon-steal", itemId: "game-item.hi-potion", slot: "uncommon", encounterId: "encounter.iifa-tree-return.mistodon-upper-pair", availability: "one-time-encounter", routeSourceId: "gamefaqs-battle-iifa-tree-71891" },
     { id: "item-path.disc-2.battle-of-iifa-tree.mistodon-after-dagger-ore-common-steal", itemId: "game-item.ore", slot: "common", encounterId: "encounter.iifa-tree-return.mistodon-after-dagger", availability: "one-time-encounter", routeSourceId: "jegged-iifa-tree-revisited" },
     { id: "item-path.disc-2.battle-of-iifa-tree.mistodon-after-dagger-hi-potion-uncommon-steal", itemId: "game-item.hi-potion", slot: "uncommon", encounterId: "encounter.iifa-tree-return.mistodon-after-dagger", availability: "one-time-encounter", routeSourceId: "jegged-iifa-tree-revisited" },
-    { id: "item-path.disc-2.battle-of-iifa-tree.mistodon-downhill-ore-common-steal", itemId: "game-item.ore", slot: "common", encounterId: "encounter.iifa-tree-return.mistodon-reported-downhill-pool", availability: "window-unverified", routeSourceId: "gamefaqs-wrapping-up-disc-2-79143" },
-    { id: "item-path.disc-2.battle-of-iifa-tree.mistodon-downhill-hi-potion-uncommon-steal", itemId: "game-item.hi-potion", slot: "uncommon", encounterId: "encounter.iifa-tree-return.mistodon-reported-downhill-pool", availability: "window-unverified", routeSourceId: "gamefaqs-wrapping-up-disc-2-79143" },
+    { id: "item-path.disc-2.battle-of-iifa-tree.mistodon-downhill-ore-common-steal", itemId: "game-item.ore", slot: "common", encounterId: "encounter.iifa-tree-return.mistodon-reported-downhill-pool", availability: "limited-window", routeSourceId: "gamefaqs-wrapping-up-disc-2-79143" },
+    { id: "item-path.disc-2.battle-of-iifa-tree.mistodon-downhill-hi-potion-uncommon-steal", itemId: "game-item.hi-potion", slot: "uncommon", encounterId: "encounter.iifa-tree-return.mistodon-reported-downhill-pool", availability: "limited-window", routeSourceId: "gamefaqs-wrapping-up-disc-2-79143" },
   ];
 
   for (const expectedPath of expected) {
@@ -2620,9 +2620,9 @@ test("Disc II Mistodon steals separate fixed fights from the unverified downhill
     for (const sourceId of path?.sourceIds ?? []) assert.ok(sources.some((source) => source.id === sourceId), `${expectedPath.id} references known source ${sourceId}`);
   }
 
-  const downhillPaths = expected.filter((entry) => entry.availability === "window-unverified");
+  const downhillPaths = expected.filter((entry) => entry.encounterId === "encounter.iifa-tree-return.mistodon-reported-downhill-pool");
   assert.equal(downhillPaths.length, 2);
-  assert.ok(downhillPaths.every((entry) => itemAcquisitionPaths.find((path) => path.id === entry.id)?.conditions?.includes("not confirmed as repeatable")));
+  assert.ok(downhillPaths.every((entry) => itemAcquisitionPaths.find((path) => path.id === entry.id)?.conditions?.includes("source-reported limited downhill opportunity") && itemAcquisitionPaths.find((path) => path.id === entry.id)?.conditions?.includes("not confirmed as repeatable")));
   assert.equal(missables.find((entry) => entry.id === "missable.disc-2.battle-of-iifa-tree.mistodon-steals")?.classification.includes("permanent"), false);
 });
 

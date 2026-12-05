@@ -1,3 +1,9 @@
+## Disc II Mistodon downhill timing resolution (2026-12-05)
+
+- GameFAQs' PS1 route reports random downhill Mistodon fights after Mocchi and says the enemy appears again after leaving and returning, supporting a published Disc II opportunity for Ore/Hi-Potion steals and Peridot/Ether/Peridot drops.
+- Reclassified the five downhill paths as `limited-window`. Final Fantasy Wiki calls lower Tree Path fights fixed; Kouryaku.red instead reports two separate story triggers with one or two Mistodons; Flactem does not classify the extra fights as random; EliteGrindLab says scripted waves cannot be refought/farmed.
+- The guide preserves the unresolved encounter identity, reset behavior, loot-pool equivalence, and total count. No live gameplay or CrossOver access occurred.
+
 ## Disc III South Gate equipment timing resolution (2026-12-05)
 
 - Caves of Narshe's item pages and directly labeled Disc III map list Silver Gloves (720 Gil) and Iron Helm (450 Gil) in a generic South Gate equipment-stock row, supporting published Disc III opportunities.

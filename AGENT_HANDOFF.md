@@ -16,6 +16,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `e79f21f` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
+## Latest Disc II Mistodon downhill timing milestone
+
+Reclassified five GameFAQs-reported Disc II Iifa Tree downhill Mistodon [A] steal/drop paths from `window-unverified` to `limited-window`. GameFAQs describes random downhill encounters and re-entry; Final Fantasy Wiki calls the lower Tree Path encounters fixed, Kouryaku.red specifies two separate 1–2 enemy story triggers, and EliteGrindLab says scripted waves cannot be farmed. The guide models the published downhill opportunity without claiming a repeatable pool, reset behavior, exact total, or missed-steal recovery. FFIX remains uninstalled with no CrossOver or gameplay access.
+
 ## Latest Disc III South Gate equipment timing milestone
 
 Reclassified Caves of Narshe's directly dated Disc III South Gate Silver Gloves (720 Gil) and Iron Helm (450 Gil) listings from `window-unverified` to `limited-window`. The exact counter remains unresolved: the product/price table matches Summit Station's Disc II inventory, while many Japanese/English sources identify Summit as a one-visit Disc II equipment shop and the other South Gate stations as consumables counters. The guide preserves Summit as the safe purchase checkpoint, does not count these routes as confirmed recovery, and requires a displayed-stock check. Active stock and release/build parity remain unverified. FFIX remains uninstalled with no CrossOver or gameplay access.
