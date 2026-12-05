@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-04
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** B04 Disc III ordinary-enemy loot cross-check (48 slots upgraded; 525/802 item-bearing slots multi-source; 758 sources; 318/318 tests)
+- **Latest content/QA milestone:** B04 Disc II ordinary-enemy loot cross-check complete (72 slots upgraded; 597/802 item-bearing slots multi-source; 758 sources; 319/319 tests)
 
 ## Goal and constraints
 
@@ -14,19 +14,19 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 ## Remote and local state
 
-The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `a0f163e` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `411fd8f` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
 ## Latest completed content and verification work
 
-1. **Disc III ordinary-enemy loot:** Registered `ffwiki-armstrong` and `ffwiki-jabberwock`, expanded existing Catoblepas/Grenade/Vepal/Worm Hydra/Wraith/Mover sources (758 total), and upgraded 48 item-bearing slots across Armstrong, Catoblepas, Jabberwock, Grenade, Vepal (Red), Worm Hydra, both Wraiths, and Mover Middle.
-2. **Conflicts retained:** Final Fantasy Wiki lists Jabberwock Common Ore where GameFAQs lists Common Echo Screen; the slot keeps both sources and names the alternative. Final Fantasy Wiki gives Mover Middle's loot but no loot for Left/Right; GameFAQs' 14 Left/Right item slots remain single-source. Grimlock's wiki table is for the magical blue-top form while the modeled rows are the physical red-top form, leaving five slots source-scoped. Shell Dragon's wiki table reports a different Phoenix Down/Elixir and Elixir/Hi-Potion/Vaccine profile, leaving seven GameFAQs [B] slots source-scoped. Disc III now has 26 explicit form-conflict slots remaining single-source.
-3. **Coverage:** Across 802 modeled item-bearing slots, 525 are multi-source and 277 remain single-source (Disc I 172, Disc II 72, Disc III 26, Disc IV 7). All boss slots remain multi-source.
-4. **Verification:** Regenerated references. Full verification passes: 318/318 tests, lint, typecheck, 0-error audit (191 warnings; 758 sources; 802/802 loot slots), build, and diff check.
+1. **Disc II ordinary-enemy loot:** Applied 14 existing Final Fantasy Wiki tables to Carrion Worm, Dragonfly, Core/Sand Golem, Zuu, Soldier [A], Type B, Crawler, Trick Sparrow, Gnoll, Ochu, Troll, Abomination, Dracozombie, and Stroper. All 72 formerly single-source item-bearing Disc II slots now carry independent page provenance.
+2. **Conflicts retained:** Soldier [A]'s Common Hi-Potion (GameFAQs) vs Potion (Final Fantasy Wiki) and Stroper's Rare Peridot vs Phoenix Pinion steal and Peridot vs Ether drop alternatives remain named on their single modeled slots. The Sand Golem record remains explicitly scoped to the separately published Core table, not the body profile.
+3. **Coverage:** Across 802 modeled item-bearing slots, 597 are multi-source and 205 remain single-source: Disc I 172, Disc III 26, Disc IV 7; Disc II 0. All boss slots remain multi-source.
+4. **Verification:** Regenerated references. Full verification passes: 319/319 tests, lint, typecheck, 0-error audit (191 warnings; 758 sources; 802/802 loot slots), build, and diff check.
 
 ### Previous milestone
 
-1. **Disc IV ordinary-enemy loot:** Registered `ffwiki-gigan-octopus` (756 sources) and upgraded 63 agreeing slots. Only Behemoth's seven explicit conflict slots remain single-source in Disc IV.
-2. **Verification:** Regenerated references. Full verification passes: 317/317 tests, lint, typecheck, 0-error audit (191 warnings; 756 sources; 802/802 loot slots), build, and diff check.
+1. **Disc III ordinary-enemy loot:** Registered two sources and upgraded 48 slots. Twenty-six explicit form-conflict slots remain single-source in Disc III.
+2. **Verification:** Regenerated references. Full verification passes: 318/318 tests, lint, typecheck, 0-error audit (191 warnings; 758 sources; 802/802 loot slots), build, and diff check.
 
 ## Checks already run
 
@@ -34,7 +34,7 @@ The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.gi
 - `npm run audit:data` — passed (0 errors, 191 coverage warnings; 802/802 enemy item slots linked).
 - `npm run typecheck` — passed.
 - `npm run lint` — passed.
-- `npm test` — passed (318/318 tests, 0 failures).
+- `npm test` — passed (319/319 tests, 0 failures).
 - `npm run build` — passed (main 1,043.91 kB / 255.17 kB gzip; existing large-chunk advisory remains).
 - `git diff --check` — passed.
 - Live Chromium background-inertness proof — passed at 320 px: main column inert while drawer open; inert removed and opener focus restored after Escape and scrim close; zero axe violations/overflow.

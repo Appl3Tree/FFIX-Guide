@@ -9179,7 +9179,7 @@ const cleyraAssaultLootPaths: ItemAcquisitionPath[] = cleyraAssaultLootGroups.fl
       enemyId: enemy.enemyId,
       enemyLootSlot: entry.slot,
       encounterIds: [`encounter.cleyra-assault.${encounterSlug}`],
-      sourceIds: cleyraAssaultLootSources,
+      sourceIds: [...cleyraAssaultLootSources, group.enemyKey === "soldier-a" ? "ffwiki-soldier-ix" : "ffwiki-type-b"],
     })),
     ...enemy.drops.map((entry) => ({
       id: `item-path.disc-2.cleyra.assault-loot-${encounterSlug}-${enemySlug}-${entry.itemId.replace("game-item.", "")}-${entry.slot}-drop`,
@@ -9193,7 +9193,7 @@ const cleyraAssaultLootPaths: ItemAcquisitionPath[] = cleyraAssaultLootGroups.fl
       enemyId: enemy.enemyId,
       enemyLootSlot: entry.slot,
       encounterIds: [`encounter.cleyra-assault.${encounterSlug}`],
-      sourceIds: cleyraAssaultLootSources,
+      sourceIds: [...cleyraAssaultLootSources, group.enemyKey === "soldier-a" ? "ffwiki-soldier-ix" : "ffwiki-type-b"],
     })),
   ];
 });
@@ -9233,7 +9233,7 @@ const cleyraReturnLootPaths: ItemAcquisitionPath[] = cleyraReturnLootGroups.flat
       enemyId: enemy.enemyId,
       enemyLootSlot: entry.slot,
       encounterIds: [group.encounterId],
-      sourceIds: cleyraTrunkLootSources,
+      sourceIds: [...cleyraTrunkLootSources, "ffwiki-soldier-ix"],
     })),
     ...enemy.drops.map((entry) => ({
       id: `item-path.disc-2.cleyra.trunk-return-loot-${group.encounterSlug}-soldier-a-${entry.itemId.replace("game-item.", "")}-${entry.slot}-drop`,
@@ -9247,7 +9247,7 @@ const cleyraReturnLootPaths: ItemAcquisitionPath[] = cleyraReturnLootGroups.flat
       enemyId: enemy.enemyId,
       enemyLootSlot: entry.slot,
       encounterIds: [group.encounterId],
-      sourceIds: cleyraTrunkLootSources,
+      sourceIds: [...cleyraTrunkLootSources, "ffwiki-soldier-ix"],
     })),
   ];
 });
@@ -10549,6 +10549,7 @@ const dracozombieLootPathSources = [
   "gamefaqs-monster-list-20490",
   "jegged-iifa-tree",
   "rpgclassics-bestiary-c-g",
+  "ffwiki-dracozombie",
 ];
 const zombieRepeatableLootEncounterIds = [
   "encounter.iifa-tree.tree-roots-pool",
@@ -10595,6 +10596,7 @@ const abominationLootPathSources = [
   "gamefaqs-abilities-71891",
   "gamefaqs-monster-list-20490",
   "rpgclassics-bestiary-a-c",
+  "ffwiki-abomination",
 ];
 const anemoneLootEncounterIds = [
   "encounter.lanar-island.qus-marsh.anemone-opportunity",
@@ -13401,7 +13403,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.stroper",
     enemyLootSlot: "common",
     encounterIds: ["encounter.iifa-tree.tree-roots-pool", "encounter.iifa-tree.inner-roots-pool"],
-    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-iifa-tree-71891", "jegged-iifa-tree", "cavesofnarshe-peridot"],
+    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-iifa-tree-71891", "jegged-iifa-tree", "cavesofnarshe-peridot", "ffwiki-stroper-ix"],
   },
   {
     id: "item-path.disc-2.iifa-tree.stroper-peridot-steal",
@@ -13414,7 +13416,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.stroper",
     enemyLootSlot: "uncommon",
     encounterIds: ["encounter.iifa-tree.tree-roots-pool", "encounter.iifa-tree.inner-roots-pool"],
-    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-iifa-tree-71891", "jegged-iifa-tree", "cavesofnarshe-peridot"],
+    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-iifa-tree-71891", "jegged-iifa-tree", "cavesofnarshe-peridot", "ffwiki-stroper-ix"],
   },
   {
     id: "item-path.disc-2.iifa-tree.stroper-soft-steal",
@@ -13427,7 +13429,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.stroper",
     enemyLootSlot: "common",
     encounterIds: ["encounter.iifa-tree.tree-roots-pool", "encounter.iifa-tree.inner-roots-pool"],
-    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-iifa-tree-71891", "jegged-iifa-tree"],
+    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-iifa-tree-71891", "jegged-iifa-tree", "ffwiki-stroper-ix"],
   },
   {
     id: "item-path.disc-2.iifa-tree.stroper-phoenix-down-semi-rare-steal",
@@ -13440,7 +13442,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.stroper",
     enemyLootSlot: "semi-rare",
     encounterIds: ["encounter.iifa-tree.tree-roots-pool", "encounter.iifa-tree.inner-roots-pool"],
-    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-iifa-tree-71891", "jegged-iifa-tree"],
+    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-iifa-tree-71891", "jegged-iifa-tree", "ffwiki-stroper-ix"],
   },
   {
     id: "item-path.disc-2.iifa-tree.stroper-peridot-rare-steal",
@@ -13453,7 +13455,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.stroper",
     enemyLootSlot: "rare",
     encounterIds: ["encounter.iifa-tree.tree-roots-pool", "encounter.iifa-tree.inner-roots-pool"],
-    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-iifa-tree-71891", "jegged-iifa-tree", "cavesofnarshe-peridot"],
+    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-iifa-tree-71891", "jegged-iifa-tree", "cavesofnarshe-peridot", "ffwiki-stroper-ix"],
   },
   {
     id: "item-path.disc-2.iifa-tree.stroper-phoenix-down-uncommon-drop",
@@ -13466,7 +13468,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.stroper",
     enemyLootSlot: "uncommon",
     encounterIds: ["encounter.iifa-tree.tree-roots-pool", "encounter.iifa-tree.inner-roots-pool"],
-    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-iifa-tree-71891", "jegged-iifa-tree"],
+    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-iifa-tree-71891", "jegged-iifa-tree", "ffwiki-stroper-ix"],
   },
   {
     id: "item-path.disc-2.iifa-tree.stroper-peridot-rare-drop",
@@ -13479,7 +13481,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.stroper",
     enemyLootSlot: "rare",
     encounterIds: ["encounter.iifa-tree.tree-roots-pool", "encounter.iifa-tree.inner-roots-pool"],
-    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-iifa-tree-71891", "jegged-iifa-tree", "cavesofnarshe-peridot"],
+    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-iifa-tree-71891", "jegged-iifa-tree", "cavesofnarshe-peridot", "ffwiki-stroper-ix"],
   },
   {
     id: "item-path.disc-3.lost-continent.grenade-peridot-drop",

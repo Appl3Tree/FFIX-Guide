@@ -1680,6 +1680,25 @@ test("Disc III ordinary loot cross-check preserves form-specific conflicts", () 
     assert.ok(enemyRecords.find((entry) => entry.id === id)?.notes.some((note) => note.includes("no loot for Left/Right")));
   }
 });
+test("Disc II ordinary loot tables are independently cross-checked without merging Core and body", () => {
+  const checks = [
+    ["enemy.abomination", "ffwiki-abomination"], ["enemy.dracozombie", "ffwiki-dracozombie"],
+    ["enemy.carrion-worm", "ffwiki-carrion-worm"], ["enemy.dragonfly", "ffwiki-dragonfly"],
+    ["enemy.sand-golem", "ffwiki-core-ix"], ["enemy.zuu", "ffwiki-zuu"],
+    ["enemy.soldier-a", "ffwiki-soldier-ix"], ["enemy.type-b", "ffwiki-type-b"],
+    ["enemy.trick-sparrow", "ffwiki-trick-sparrow"], ["enemy.crawler", "ffwiki-crawler-ix"],
+    ["enemy.gnoll", "ffwiki-gnoll"], ["enemy.ochu", "ffwiki-ochu-ix"],
+    ["enemy.troll", "ffwiki-troll-ix"], ["enemy.stroper", "ffwiki-stroper-ix"],
+  ];
+  for (const [enemyId, sourceId] of checks) {
+    const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    assert.ok([...enemy.steals, ...enemy.drops].filter((slot) => slot.itemId).every((slot) => slot.sourceIds.includes(sourceId)), enemyId);
+  }
+  assert.ok(enemyRecords.find((entry) => entry.id === "enemy.sand-golem")?.notes.some((note) => note.includes("Core") && note.includes("body")));
+  assert.match(enemyRecords.find((entry) => entry.id === "enemy.soldier-a")?.steals.find((slot) => slot.slot === "common")?.note ?? "", /Final Fantasy Wiki lists Potion/);
+  assert.match(enemyRecords.find((entry) => entry.id === "enemy.stroper")?.steals.find((slot) => slot.slot === "rare")?.note ?? "", /Phoenix Pinion/);
+  assert.match(enemyRecords.find((entry) => entry.id === "enemy.stroper")?.drops.find((slot) => slot.slot === "rare")?.note ?? "", /Ether/);
+});
 test("remaining single-source boss stats stay single-source only where published tables omit the field", () => {
   const blackWaltz2 = enemyRecords.find((entry) => entry.id === "enemy.black-waltz-2");
   const ap = blackWaltz2?.stats.find((entry) => entry.field === "AP" && entry.value === 5);

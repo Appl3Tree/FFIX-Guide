@@ -1,3 +1,9 @@
+## Disc II ordinary-enemy loot Final Fantasy Wiki cross-check (2026-12-04)
+
+- Reused 14 registered Final Fantasy Wiki pages to cross-check Carrion Worm, Dragonfly, Core/Sand Golem, Zuu, Soldier [A], Type B, Crawler, Trick Sparrow, Gnoll, Ochu, Troll, Abomination, Dracozombie, and Stroper, upgrading all 72 formerly single-source item-bearing Disc II slots.
+- Preserved exact source boundaries: Soldier [A]'s Common Hi-Potion (GameFAQs) vs Potion (Final Fantasy Wiki); Stroper's Rare Peridot vs Phoenix Pinion steal and Peridot vs Ether drop; and Sand Golem's modeled loot/stats as the separate Core table rather than the body profile.
+- Disc II now has zero single-source item-bearing loot slots. No live gameplay or release-specific behavior was inferred.
+
 ## Disc III ordinary-enemy loot Final Fantasy Wiki cross-check (2026-12-04)
 
 - Registered [Armstrong](https://finalfantasy.fandom.com/wiki/Armstrong_(Final_Fantasy_IX)) and [Jabberwock](https://finalfantasy.fandom.com/wiki/Jabberwock_(Final_Fantasy_IX)) (`ffwiki-*`) and expanded the existing Catoblepas, Grenade, Vepal, Worm Hydra, Wraith, and Mover page roles (758 sources).
