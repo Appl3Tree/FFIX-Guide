@@ -12089,7 +12089,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "elitegrindlab-pandemonium",
       "flactem-pandemonium",
       "gamefaqs-pandemonium-29957",
-      "rpgclassics-bestiary-n-s"
+      "rpgclassics-bestiary-n-s",
+      "ffwiki-shell-dragon"
     ],
     "encounterIds": [
       "encounter.pandemonium.fixed-shell-dragon"
@@ -12100,7 +12101,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
           "gamefaqs-portal-to-another-world-71891",
-          "rpgclassics-bestiary-n-s"
+          "rpgclassics-bestiary-n-s",
+          "ffwiki-shell-dragon"
         ]
       },
       {
@@ -12108,7 +12110,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.elixir",
         "sourceIds": [
           "gamefaqs-portal-to-another-world-71891",
-          "rpgclassics-bestiary-n-s"
+          "rpgclassics-bestiary-n-s",
+          "ffwiki-shell-dragon"
         ]
       },
       {
@@ -12116,7 +12119,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-shell-dragon"
         ]
       },
       {
@@ -12124,7 +12128,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-shell-dragon"
         ]
       }
     ],
@@ -12133,14 +12138,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "always",
         "itemId": "game-item.elixir",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-shell-dragon"
         ]
       },
       {
         "slot": "common",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-shell-dragon"
         ]
       },
       {
@@ -12148,7 +12155,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.vaccine",
         "sourceIds": [
           "gamefaqs-portal-to-another-world-71891",
-          "rpgclassics-bestiary-n-s"
+          "rpgclassics-bestiary-n-s",
+          "ffwiki-shell-dragon"
         ]
       },
       {
@@ -12156,7 +12164,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-shell-dragon"
         ]
       }
     ]
@@ -12170,7 +12179,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-pandemonium-79143",
       "jegged-pandemonium",
       "elitegrindlab-pandemonium",
-      "flactem-pandemonium"
+      "flactem-pandemonium",
+      "ffwiki-silver-dragon"
     ],
     "encounterIds": [
       "encounter.pandemonium.silver-dragon"
@@ -12180,21 +12190,24 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.elixir",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-silver-dragon"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.dragon-mail",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-silver-dragon"
         ]
       },
       {
         "slot": "semi-rare",
         "itemId": "game-item.kaiser-knuckles",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-silver-dragon"
         ]
       },
       {
@@ -12202,7 +12215,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-silver-dragon"
         ]
       }
     ],
@@ -12211,28 +12225,32 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "always",
         "itemId": "game-item.wing-edge",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-silver-dragon"
         ]
       },
       {
         "slot": "common",
         "itemId": "game-item.elixir",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-silver-dragon"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.elixir",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-silver-dragon"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.elixir",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-silver-dragon"
         ]
       }
     ]
@@ -12246,7 +12264,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-pandemonium-79143",
       "jegged-pandemonium",
       "elitegrindlab-pandemonium",
-      "flactem-pandemonium"
+      "flactem-pandemonium",
+      "ffwiki-garland-boss"
     ],
     "encounterIds": [
       "encounter.pandemonium.garland"
@@ -12256,21 +12275,24 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.battle-boots",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-garland-boss"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.ninja-gear",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-garland-boss"
         ]
       },
       {
         "slot": "semi-rare",
         "itemId": "game-item.dark-gear",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-garland-boss"
         ]
       },
       {
@@ -12278,7 +12300,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-garland-boss"
         ]
       }
     ],
@@ -12288,7 +12311,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-garland-boss"
         ]
       },
       {
@@ -12296,7 +12320,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-garland-boss"
         ]
       },
       {
@@ -12304,7 +12329,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-garland-boss"
         ]
       },
       {
@@ -12312,7 +12338,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-garland-boss"
         ]
       }
     ]
@@ -12327,7 +12354,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-pandemonium",
       "elitegrindlab-pandemonium",
       "flactem-pandemonium",
-      "opatil-steal-list"
+      "opatil-steal-list",
+      "ffwiki-kuja-boss"
     ],
     "encounterIds": [
       "encounter.pandemonium.kuja"
@@ -12337,14 +12365,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-kuja-boss"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.carabini-mail",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-kuja-boss"
         ]
       },
       {
@@ -12352,7 +12382,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-kuja-boss"
         ]
       },
       {
@@ -12360,6 +12391,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.light-robe",
         "sourceIds": [
           "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-kuja-boss",
           "opatil-steal-list"
         ]
       }
@@ -12370,7 +12402,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-kuja-boss"
         ]
       },
       {
@@ -12378,7 +12411,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-kuja-boss"
         ]
       },
       {
@@ -12386,7 +12420,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-kuja-boss"
         ]
       },
       {
@@ -12394,7 +12429,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-kuja-boss"
         ]
       }
     ]
@@ -19320,7 +19356,8 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
       "gamefaqs-portal-to-another-world-71891",
       "jegged-pandemonium",
       "gamefaqs-pandemonium-29957",
-      "flactem-pandemonium"
+      "flactem-pandemonium",
+      "ffwiki-shell-dragon"
     ],
     "formation": [
       {
@@ -19384,7 +19421,8 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
       "gamefaqs-portal-to-another-world-71891",
       "jegged-pandemonium",
       "elitegrindlab-pandemonium",
-      "flactem-pandemonium"
+      "flactem-pandemonium",
+      "ffwiki-silver-dragon"
     ],
     "formation": [
       {
@@ -19401,7 +19439,8 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
       "gamefaqs-portal-to-another-world-71891",
       "jegged-pandemonium",
       "elitegrindlab-pandemonium",
-      "flactem-pandemonium"
+      "flactem-pandemonium",
+      "ffwiki-garland-boss"
     ],
     "formation": [
       {
@@ -19418,7 +19457,8 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
       "gamefaqs-portal-to-another-world-71891",
       "jegged-pandemonium",
       "elitegrindlab-pandemonium",
-      "flactem-pandemonium"
+      "flactem-pandemonium",
+      "ffwiki-kuja-boss"
     ],
     "formation": [
       {

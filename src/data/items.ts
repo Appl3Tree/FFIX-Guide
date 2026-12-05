@@ -7725,6 +7725,7 @@ const pandemoniumSilverDragonDropSources = [
   "jegged-pandemonium",
   "elitegrindlab-pandemonium",
   "flactem-pandemonium",
+  "ffwiki-silver-dragon",
 ];
 const pandemoniumShellDragonBLootPaths: ItemAcquisitionPath[] = pandemoniumShellDragonBLootSlots.map((entry) => ({
   id: `item-path.disc-3.portal-to-another-world.shell-dragon-b-${entry.itemId.replace("game-item.", "")}-${entry.slot}-${entry.method}`,
@@ -7763,6 +7764,7 @@ const pandemoniumFixedShellDragonLootSources = [
   "jegged-pandemonium",
   "gamefaqs-pandemonium-29957",
   "rpgclassics-bestiary-n-s",
+  "ffwiki-shell-dragon",
 ];
 const pandemoniumFixedShellDragonLootPaths: ItemAcquisitionPath[] = pandemoniumFixedShellDragonLootSlots.map((entry) => ({
   id: `item-path.disc-3.portal-to-another-world.shell-dragon-fixed-${entry.itemId.replace("game-item.", "")}-${entry.slot}-${entry.method}`,
@@ -10135,7 +10137,7 @@ const amarantActionLearningEquipmentPaths: ItemAcquisitionPath[] = [
     enemyId: "enemy.silver-dragon",
     enemyLootSlot: "common",
     encounterIds: ["encounter.pandemonium.silver-dragon"],
-    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-portal-to-another-world-71891", "gamefaqs-pandemonium-79143", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium"],
+    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-portal-to-another-world-71891", "gamefaqs-pandemonium-79143", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium", "ffwiki-silver-dragon"],
   },
   {
     id: "item-path.disc-3.portal-to-another-world.silver-dragon-dragon-mail-steal",
@@ -10149,7 +10151,7 @@ const amarantActionLearningEquipmentPaths: ItemAcquisitionPath[] = [
     enemyId: "enemy.silver-dragon",
     enemyLootSlot: "uncommon",
     encounterIds: ["encounter.pandemonium.silver-dragon"],
-    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-portal-to-another-world-71891", "gamefaqs-pandemonium-79143", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium"],
+    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-portal-to-another-world-71891", "gamefaqs-pandemonium-79143", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium", "ffwiki-silver-dragon"],
   },
   {
     id: "item-path.disc-3.portal-to-another-world.silver-dragon-kaiser-knuckles-steal",
@@ -10163,7 +10165,7 @@ const amarantActionLearningEquipmentPaths: ItemAcquisitionPath[] = [
     enemyId: "enemy.silver-dragon",
     enemyLootSlot: "semi-rare",
     encounterIds: ["encounter.pandemonium.silver-dragon"],
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-portal-to-another-world-71891", "gamefaqs-pandemonium-79143", "gamefaqs-enemy-list-71891", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-portal-to-another-world-71891", "gamefaqs-pandemonium-79143", "gamefaqs-enemy-list-71891", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium", "ffwiki-silver-dragon"],
   },
 ];
 
@@ -16721,7 +16723,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.silver-dragon",
     enemyLootSlot: "always",
     encounterIds: ["encounter.pandemonium.silver-dragon"],
-    sourceIds: ["gamefaqs-portal-to-another-world-71891", "gamefaqs-pandemonium-79143", "gamefaqs-item-locations-54996", "gamefaqs-items-71891", "gamefaqs-enemy-list-71891", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium"],
+    sourceIds: ["gamefaqs-portal-to-another-world-71891", "gamefaqs-pandemonium-79143", "gamefaqs-item-locations-54996", "gamefaqs-items-71891", "gamefaqs-enemy-list-71891", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium", "ffwiki-silver-dragon"],
   },
   {
     id: "item-path.disc-3.portal-to-another-world.silver-dragon-elixir-common-drop",
@@ -19334,7 +19336,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.kuja",
     enemyLootSlot: "common",
     encounterIds: ["encounter.pandemonium.kuja"],
-    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-portal-to-another-world-71891", "gamefaqs-pandemonium-79143", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium", "gamefaqs-items-71891"],
+    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-portal-to-another-world-71891", "gamefaqs-pandemonium-79143", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium", "gamefaqs-items-71891", "ffwiki-kuja-boss"],
   },
   {
     id: "item-path.disc-3.portal-to-another-world.pandemonium-carabini-mail-kuja-steal",
@@ -19348,7 +19350,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.kuja",
     enemyLootSlot: "uncommon",
     encounterIds: ["encounter.pandemonium.kuja"],
-    sourceIds: ["gamefaqs-portal-to-another-world-71891", "gamefaqs-pandemonium-79143", "jegged-pandemonium", "elitegrindlab-pandemonium", "gamefaqs-items-71891", "gamefaqs-enemy-list-71891", "flactem-pandemonium"],
+    sourceIds: ["gamefaqs-portal-to-another-world-71891", "gamefaqs-pandemonium-79143", "jegged-pandemonium", "elitegrindlab-pandemonium", "gamefaqs-items-71891", "gamefaqs-enemy-list-71891", "flactem-pandemonium", "ffwiki-kuja-boss"],
   },
   {
     id: "item-path.disc-3.portal-to-another-world.pandemonium-kuja-light-robe-steal",
@@ -19362,7 +19364,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.kuja",
     enemyLootSlot: "rare",
     encounterIds: ["encounter.pandemonium.kuja"],
-    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-portal-to-another-world-71891", "gamefaqs-pandemonium-79143", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium", "opatil-steal-list", "gamefaqs-items-71891"],
+    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-portal-to-another-world-71891", "gamefaqs-pandemonium-79143", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium", "opatil-steal-list", "gamefaqs-items-71891", "ffwiki-kuja-boss"],
   },
   {
     id: "item-path.disc-3.portal-to-another-world.pandemonium-elixir-chest",
@@ -19399,7 +19401,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.garland",
     enemyLootSlot: "uncommon",
     encounterIds: ["encounter.pandemonium.garland"],
-    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-portal-to-another-world-71891", "gamefaqs-pandemonium-79143", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium", "gamefaqs-items-71891"],
+    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-portal-to-another-world-71891", "gamefaqs-pandemonium-79143", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium", "gamefaqs-items-71891", "ffwiki-garland-boss"],
   },
   {
     id: "item-path.disc-3.portal-to-another-world.garland-dark-gear-steal",
@@ -19413,7 +19415,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.garland",
     enemyLootSlot: "semi-rare",
     encounterIds: ["encounter.pandemonium.garland"],
-    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-portal-to-another-world-71891", "gamefaqs-pandemonium-79143", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium", "gamefaqs-items-71891"],
+    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-portal-to-another-world-71891", "gamefaqs-pandemonium-79143", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium", "gamefaqs-items-71891", "ffwiki-garland-boss"],
   },
   {
     id: "item-path.disc-3.portal-to-another-world.garland-battle-boots-steal",
@@ -19427,7 +19429,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.garland",
     enemyLootSlot: "common",
     encounterIds: ["encounter.pandemonium.garland"],
-    sourceIds: ["gamefaqs-portal-to-another-world-71891", "gamefaqs-pandemonium-79143", "jegged-pandemonium", "gamefaqs-items-71891", "gamefaqs-enemy-list-71891", "elitegrindlab-pandemonium", "flactem-pandemonium"],
+    sourceIds: ["gamefaqs-portal-to-another-world-71891", "gamefaqs-pandemonium-79143", "jegged-pandemonium", "gamefaqs-items-71891", "gamefaqs-enemy-list-71891", "elitegrindlab-pandemonium", "flactem-pandemonium", "ffwiki-garland-boss"],
   },
   {
     id: "item-path.disc-4.memoria.hades-battle-boots-steal",

@@ -1349,6 +1349,26 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://finalfantasy.fandom.com/wiki/Abadon_(Final_Fantasy_IX)"
   },
   {
+    "id": "ffwiki-shell-dragon",
+    "title": "Shell Dragon",
+    "url": "https://finalfantasy.fandom.com/wiki/Shell_Dragon"
+  },
+  {
+    "id": "ffwiki-silver-dragon",
+    "title": "Silver Dragon (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Silver_Dragon_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-garland-boss",
+    "title": "Garland (Final Fantasy IX boss)",
+    "url": "https://finalfantasy.fandom.com/wiki/Garland_(Final_Fantasy_IX_boss)"
+  },
+  {
+    "id": "ffwiki-kuja-boss",
+    "title": "Kuja (boss)",
+    "url": "https://finalfantasy.fandom.com/wiki/Kuja_(boss)"
+  },
+  {
     "id": "cavesofnarshe-lindblum-walkthrough",
     "title": "Back on the World Map — Lindblum Plateau walkthrough",
     "url": "https://www.cavesofnarshe.com/ff9/walkthrough.php?chapter=1-7"

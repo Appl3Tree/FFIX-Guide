@@ -1181,6 +1181,29 @@ test("Final Fantasy Wiki cross-checks all four Treno arena monsters and Pandemon
     assert.ok(claim?.sourceIds.includes("ffwiki-abadon"));
   }
 });
+test("Final Fantasy Wiki cross-checks Pandemonium's Shell Dragon/Silver Dragon/Garland/Kuja stats and loot without erasing HP disputes", () => {
+  const checks = [
+    ["enemy.shell-dragon-fixed", "ffwiki-shell-dragon", [["level", 54], ["MP", 9335], ["EXP", 26376], ["AP", 4], ["Gil", 2332]], 10921],
+    ["enemy.silver-dragon", "ffwiki-silver-dragon", [["level", 58], ["MP", 9999], ["EXP", 0], ["AP", 13], ["Gil", 5240]], 24055],
+    ["enemy.garland", "ffwiki-garland-boss", [["level", 62], ["MP", 9999], ["EXP", 0], ["AP", 0], ["Gil", 0]], 40728],
+    ["enemy.kuja", "ffwiki-kuja-boss", [["level", 64], ["MP", 9999], ["EXP", 0], ["AP", 0], ["Gil", 0]], 42382],
+  ];
+  for (const [enemyId, sourceId, stats, corroboratedHp] of checks) {
+    const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    assert.ok(enemy?.sourceIds.includes(sourceId), `${enemyId} omits ${sourceId}`);
+    for (const [field, value] of stats) {
+      const claim = enemy?.stats.find((entry) => entry.field === field && entry.value === value);
+      assert.equal(claim?.verification, "cross-checked", `${enemyId} ${field}`);
+      assert.ok(claim?.sourceIds.includes(sourceId), `${enemyId} ${field} omits ${sourceId}`);
+    }
+    const hpClaim = enemy?.stats.find((entry) => entry.field === "HP" && entry.value === corroboratedHp);
+    assert.equal(hpClaim?.verification, "disputed", `${enemyId} HP must remain disputed`);
+    assert.ok(hpClaim?.sourceIds.includes(sourceId), `${enemyId} HP omits ${sourceId}`);
+    for (const slot of [...(enemy?.steals ?? []), ...(enemy?.drops ?? [])]) {
+      assert.ok(slot.sourceIds.includes(sourceId), `${enemyId} ${slot.slot} omits ${sourceId}`);
+    }
+  }
+});
 
 
 

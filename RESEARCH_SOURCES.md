@@ -1,3 +1,9 @@
+## Pandemonium Shell Dragon, Silver Dragon, Garland, and Kuja Final Fantasy Wiki cross-check (2026-12-04)
+
+- Registered [Final Fantasy Wiki — Shell Dragon](https://finalfantasy.fandom.com/wiki/Shell_Dragon) (`ffwiki-shell-dragon`), [Silver Dragon](https://finalfantasy.fandom.com/wiki/Silver_Dragon_(Final_Fantasy_IX)) (`ffwiki-silver-dragon`), [Garland](https://finalfantasy.fandom.com/wiki/Garland_(Final_Fantasy_IX_boss)) (`ffwiki-garland-boss`), and [Kuja](https://finalfantasy.fandom.com/wiki/Kuja_(boss)) (`ffwiki-kuja-boss`).
+- Upgraded five core stats (`Level`, `MP`, `EXP`, `AP`, `Gil`) on each boss from single-source to `cross-checked`. Kept every HP claim `disputed`: Final Fantasy Wiki independently corroborates `10,921` for fixed Shell Dragon, `24,055` for Silver Dragon, `40,728` for Garland, and `42,382` for Kuja, without erasing GameFAQs/Andrew_Testa/EliteGrindLab alternatives.
+- Linked the new sources across all 32 structured steal/drop slots, 6 fixed Shell Dragon paths, 7 Silver Dragon paths, 3 Garland paths, and 3 Kuja paths. GameFAQs continues to supply normalized tier labels where source tables differ; Opa-Til remains Kuja's rare Light Robe rate source. No live gameplay, exact-rate, or release-specific claim was inferred.
+
 ## Treno weapon-shop arena quartet and Pandemonium Amdusias/Abadon Final Fantasy Wiki cross-check (2026-12-04)
 
 - Registered [Final Fantasy Wiki — Griffin](https://finalfantasy.fandom.com/wiki/Griffin_(Final_Fantasy_IX)) (`ffwiki-griffin`), [Catoblepas](https://finalfantasy.fandom.com/wiki/Catoblepas_(Final_Fantasy_IX)) (`ffwiki-catoblepas`), [Amdusias](https://finalfantasy.fandom.com/wiki/Amdusias_(Final_Fantasy_IX)) (`ffwiki-amdusias`), [Behemoth](https://finalfantasy.fandom.com/wiki/Behemoth_(Final_Fantasy_IX)) (`ffwiki-behemoth`), and [Abadon](https://finalfantasy.fandom.com/wiki/Abadon_(Final_Fantasy_IX)) (`ffwiki-abadon`).

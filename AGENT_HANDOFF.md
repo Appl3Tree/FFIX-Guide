@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-04
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** B04/B05 Treno arena quartet & Pandemonium Amdusias/Abadon Final Fantasy Wiki cross-check (654 sources; 300/300 tests)
+- **Latest content/QA milestone:** B04/B05 Pandemonium Shell Dragon/Silver Dragon/Garland/Kuja Final Fantasy Wiki cross-check (658 sources; 301/301 tests)
 
 ## Goal and constraints
 
@@ -14,13 +14,13 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 ## Remote and local state
 
-The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `730c215` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `c1f4107` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
 ## Latest completed content and verification work
 
-1. **Treno arena quartet (`ffwiki-griffin`, `ffwiki-catoblepas`, `ffwiki-amdusias`, `ffwiki-behemoth`):** Upgraded 19 single-source arena stats to `cross-checked` across all four Treno weapon-shop challenges (`Level`/`HP`/`EXP`/`AP`/`Gil` for Griffin, Catoblepas, and Amdusias; `Level`/`HP`/`AP`/`Gil` for Behemoth), added single-source `MP` claims (`602`, `1,069`, `1,568`, `3,338`), corroborated GameFAQs' `0 EXP` arena claim on Behemoth while preserving EliteGrindLab's conflicting `53,168 EXP` claim as `disputed`, and linked `ffwiki-*` provenance across arena drops, Catoblepas steals/paths, Behemoth's Circlet reward path, and preparation guidance.
-2. **Pandemonium Amdusias & Abadon (`ffwiki-amdusias`, `ffwiki-abadon`):** Upgraded 8 single-source stats (`MP`/`EXP`/`AP`/`Gil` on both fixed encounters) to `cross-checked`, corroborated disputed `Level 54` / `20,926 HP` (Amdusias) and `Level 54` / `10,926 HP` (Abadon) claims without resolving the Jegged/EliteGrindLab/GameFAQs conflicts, and linked all fixed-boss steals, drops, encounters, and item paths.
-3. **Verification:** Regenerated reference data (`itemEnemyIndex.ts`), updated audit/test guards and added regression coverage. Full verification passes: 300/300 tests, lint, typecheck, 0-error audit (191 warnings; 654 sources; 802/802 loot slots), build, and diff check.
+1. **Pandemonium climax sources:** Registered and mirrored `ffwiki-shell-dragon`, `ffwiki-silver-dragon`, `ffwiki-garland-boss`, and `ffwiki-kuja-boss`. Upgraded 20 single-source core stats (`Level`/`MP`/`EXP`/`AP`/`Gil` on all four bosses) to `cross-checked`; all HP alternatives remain `disputed`, now with independent corroboration for `10,921` (Shell Dragon), `24,055` (Silver Dragon), `40,728` (Garland), and `42,382` (Kuja).
+2. **Loot/item provenance:** Linked Final Fantasy Wiki evidence across all 32 structured steal/drop slots, 6 fixed Shell Dragon item paths, 7 Silver Dragon item paths, 3 Garland steal paths, and 3 Kuja steal paths. GameFAQs retains normalized slot labels where needed; Opa-Til retains Kuja's rare Light Robe rate role; no rates or release parity were inferred.
+3. **Verification:** Removed obsolete `pandemoniumStats`/`pandemoniumLoot` helpers, regenerated `itemEnemyIndex.ts`, and added regression coverage. Full verification passes: 301/301 tests, lint, typecheck, 0-error audit (191 warnings; 658 sources; 802/802 loot slots), build, and diff check.
 
 ## Checks already run
 
@@ -28,7 +28,7 @@ The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.gi
 - `npm run audit:data` — passed (0 errors, 191 coverage warnings; 802/802 enemy item slots linked).
 - `npm run typecheck` — passed.
 - `npm run lint` — passed.
-- `npm test` — passed (300/300 tests, 0 failures).
+- `npm test` — passed (301/301 tests, 0 failures).
 - `npm run build` — passed (main 1,043.87 kB / 255.16 kB gzip; existing large-chunk advisory remains).
 - `git diff --check` — passed.
 - Live Chromium background-inertness proof — passed at 320 px: main column inert while drawer open; inert removed and opener focus restored after Escape and scrim close; zero axe violations/overflow.

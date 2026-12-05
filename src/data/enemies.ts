@@ -601,13 +601,6 @@ function enemyStats(entries: [EnemyStatField, number][]): EnemyStatClaim[] {
   return sourcedStats(entries, [enemyListSourceId]);
 }
 
-function pandemoniumStats(entries: [EnemyStatField, number][]): EnemyStatClaim[] {
-  return sourcedStats(entries, ["gamefaqs-portal-to-another-world-71891"]);
-}
-
-function pandemoniumLoot(slot: EnemyTableSlot, itemId: string | null, itemName?: string): EnemyLootSlot {
-  return sourcedLoot(slot, itemId, ["gamefaqs-portal-to-another-world-71891"], itemName);
-}
 
 function pandemoniumFact(category: EnemyFact["category"], label: string, detail?: string): EnemyFact {
   return sourcedFact(category, label, ["gamefaqs-portal-to-another-world-71891"], detail);
@@ -3652,7 +3645,7 @@ const pandemoniumEncounters: EnemyEncounter[] = [
     location: "Mind-control chamber, third scripted fight",
     kind: "boss",
     formation: [{ enemyId: "enemy.shell-dragon-fixed", quantity: 1 }],
-    sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "gamefaqs-pandemonium-29957", "flactem-pandemonium"],
+    sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "gamefaqs-pandemonium-29957", "flactem-pandemonium", "ffwiki-shell-dragon"],
     objectiveIds: [pandemoniumClimaxObjectiveId],
     missableIds: [],
     cutoffIds: [],
@@ -3699,7 +3692,7 @@ const pandemoniumEncounters: EnemyEncounter[] = [
     location: "Observatory boss arena",
     kind: "boss",
     formation: [{ enemyId: "enemy.silver-dragon", quantity: 1 }],
-    sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium"],
+    sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium", "ffwiki-silver-dragon"],
     objectiveIds: [pandemoniumStealsObjectiveId, pandemoniumClimaxObjectiveId],
     missableIds: [pandemoniumStealsMissableId],
     cutoffIds: [pandemoniumCutoffId],
@@ -3712,7 +3705,7 @@ const pandemoniumEncounters: EnemyEncounter[] = [
     location: "Observatory boss arena",
     kind: "boss",
     formation: [{ enemyId: "enemy.garland", quantity: 1 }],
-    sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium"],
+    sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium", "ffwiki-garland-boss"],
     objectiveIds: [pandemoniumStealsObjectiveId, pandemoniumClimaxObjectiveId],
     missableIds: [pandemoniumStealsMissableId],
     cutoffIds: [pandemoniumCutoffId],
@@ -3725,7 +3718,7 @@ const pandemoniumEncounters: EnemyEncounter[] = [
     location: "Observatory boss arena",
     kind: "boss",
     formation: [{ enemyId: "enemy.kuja", quantity: 1 }],
-    sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium"],
+    sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium", "ffwiki-kuja-boss"],
     objectiveIds: [pandemoniumStealsObjectiveId, pandemoniumClimaxObjectiveId],
     missableIds: [pandemoniumStealsMissableId],
     cutoffIds: [pandemoniumCutoffId],
@@ -4553,13 +4546,23 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
     name: "Shell Dragon (fixed fight)",
     encounterIds: ["encounter.pandemonium.fixed-shell-dragon"],
     stats: [
-      ...pandemoniumStats([["level", 54], ["MP", 9335], ["EXP", 26376], ["AP", 4], ["Gil", 2332]]),
-      { field: "HP", value: 10921, sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium"], verification: "disputed" },
+      ...crossCheckedStats([["level", 54], ["MP", 9335], ["EXP", 26376], ["AP", 4], ["Gil", 2332]], ["gamefaqs-portal-to-another-world-71891", "ffwiki-shell-dragon"]),
+      { field: "HP", value: 10921, sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "ffwiki-shell-dragon"], verification: "disputed" },
       { field: "HP", value: 12500, sourceIds: ["gamefaqs-pandemonium-29957"], verification: "disputed" },
       { field: "HP", value: 20921, sourceIds: ["elitegrindlab-pandemonium"], verification: "disputed" },
     ],
-    steals: [sourcedLoot("common", "game-item.phoenix-down", ["gamefaqs-portal-to-another-world-71891", "rpgclassics-bestiary-n-s"]), sourcedLoot("uncommon", "game-item.elixir", ["gamefaqs-portal-to-another-world-71891", "rpgclassics-bestiary-n-s"]), pandemoniumLoot("semi-rare", null, "Nothing"), pandemoniumLoot("rare", null, "Nothing")],
-    drops: [pandemoniumLoot("always", "game-item.elixir"), pandemoniumLoot("common", "game-item.hi-potion"), sourcedLoot("uncommon", "game-item.vaccine", ["gamefaqs-portal-to-another-world-71891", "rpgclassics-bestiary-n-s"]), pandemoniumLoot("rare", null, "Nothing")],
+    steals: [
+      sourcedLoot("common", "game-item.phoenix-down", ["gamefaqs-portal-to-another-world-71891", "rpgclassics-bestiary-n-s", "ffwiki-shell-dragon"]),
+      sourcedLoot("uncommon", "game-item.elixir", ["gamefaqs-portal-to-another-world-71891", "rpgclassics-bestiary-n-s", "ffwiki-shell-dragon"]),
+      sourcedLoot("semi-rare", null, ["gamefaqs-portal-to-another-world-71891", "ffwiki-shell-dragon"], "Nothing"),
+      sourcedLoot("rare", null, ["gamefaqs-portal-to-another-world-71891", "ffwiki-shell-dragon"], "Nothing"),
+    ],
+    drops: [
+      sourcedLoot("always", "game-item.elixir", ["gamefaqs-portal-to-another-world-71891", "ffwiki-shell-dragon"]),
+      sourcedLoot("common", "game-item.hi-potion", ["gamefaqs-portal-to-another-world-71891", "ffwiki-shell-dragon"]),
+      sourcedLoot("uncommon", "game-item.vaccine", ["gamefaqs-portal-to-another-world-71891", "rpgclassics-bestiary-n-s", "ffwiki-shell-dragon"]),
+      sourcedLoot("rare", null, ["gamefaqs-portal-to-another-world-71891", "ffwiki-shell-dragon"], "Nothing"),
+    ],
     facts: [
       pandemoniumFact("type", "Dragon"),
       pandemoniumFact("elemental-weakness", "Ice"),
@@ -4578,21 +4581,31 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
       sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium", "gamefaqs-pandemonium-29957"],
     },
     routeObjectiveIds: [pandemoniumClimaxObjectiveId],
-    notes: ["GameFAQs 71891 and Jegged list 10,921 HP, Andrew_Testa lists 12,500, and EliteGrindLab lists 20,921; preserve all as source-specific disputed reports. The structured fixed-fight item slots follow GameFAQs 71891: Jegged agrees on the steals but assigns the drops to different tiers, while Andrew_Testa lists a different steal table and later says there is nothing worth stealing. RPGClassics lists the steal item names and a Vaccine drop without tiers. Keep these source reports separate; no item rates are inferred. The fixed roster is Zidane and Dagger; Quina is absent and cannot Eat this version. The repeatable random Shell Dragon [B] is the documented Earth Shake teacher."],
-  }, [], [], [...pandemoniumEnemySources, "gamefaqs-pandemonium-29957", "rpgclassics-bestiary-n-s"]),
+    notes: ["GameFAQs 71891, Jegged, and Final Fantasy Wiki list the scripted boss at 10,921 HP; Andrew_Testa lists 12,500 and EliteGrindLab lists 20,921, so all three HP figures remain disputed. Final Fantasy Wiki separately lists random Shell Dragon at Level 58/12,661 HP. The structured fixed-fight item slots follow GameFAQs 71891 and are independently corroborated by Final Fantasy Wiki; Jegged agrees on the steals but assigns the drops to different tiers, Andrew_Testa lists a different steal table and later says there is nothing worth stealing, and RPGClassics lists identities without tiers. Keep these reports separate; no item rates are inferred. The fixed roster is Zidane and Dagger; Quina is absent and cannot Eat this version. The repeatable random Shell Dragon [B] is the documented Earth Shake teacher."],
+  }, [], [], [...pandemoniumEnemySources, "gamefaqs-pandemonium-29957", "rpgclassics-bestiary-n-s", "ffwiki-shell-dragon"]),
   pandemoniumBoss({
     id: "enemy.silver-dragon",
     name: "Silver Dragon",
     encounterIds: ["encounter.pandemonium.silver-dragon"],
     stats: [
-      { field: "level", value: 58, sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium"], verification: "cross-checked" },
-      ...pandemoniumStats([["MP", 9999], ["EXP", 0], ["AP", 13], ["Gil", 5240]]),
+      { field: "level", value: 58, sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "ffwiki-silver-dragon"], verification: "cross-checked" },
+      ...crossCheckedStats([["MP", 9999], ["EXP", 0], ["AP", 13], ["Gil", 5240]], ["gamefaqs-portal-to-another-world-71891", "ffwiki-silver-dragon"]),
       { field: "HP", value: 24056, sourceIds: ["gamefaqs-portal-to-another-world-71891"], verification: "disputed" },
-      { field: "HP", value: 24055, sourceIds: ["jegged-pandemonium"], verification: "disputed" },
+      { field: "HP", value: 24055, sourceIds: ["jegged-pandemonium", "ffwiki-silver-dragon"], verification: "disputed" },
       { field: "HP", value: 34055, sourceIds: ["elitegrindlab-pandemonium"], verification: "disputed" },
     ],
-    steals: [pandemoniumLoot("common", "game-item.elixir"), pandemoniumLoot("uncommon", "game-item.dragon-mail"), pandemoniumLoot("semi-rare", "game-item.kaiser-knuckles"), pandemoniumLoot("rare", null, "Nothing")],
-    drops: [pandemoniumLoot("always", "game-item.wing-edge"), pandemoniumLoot("common", "game-item.elixir"), pandemoniumLoot("uncommon", "game-item.elixir"), pandemoniumLoot("rare", "game-item.elixir")],
+    steals: [
+      sourcedLoot("common", "game-item.elixir", ["gamefaqs-portal-to-another-world-71891", "ffwiki-silver-dragon"]),
+      sourcedLoot("uncommon", "game-item.dragon-mail", ["gamefaqs-portal-to-another-world-71891", "ffwiki-silver-dragon"]),
+      sourcedLoot("semi-rare", "game-item.kaiser-knuckles", ["gamefaqs-portal-to-another-world-71891", "ffwiki-silver-dragon"]),
+      sourcedLoot("rare", null, ["gamefaqs-portal-to-another-world-71891", "ffwiki-silver-dragon"], "Nothing"),
+    ],
+    drops: [
+      sourcedLoot("always", "game-item.wing-edge", ["gamefaqs-portal-to-another-world-71891", "ffwiki-silver-dragon"]),
+      sourcedLoot("common", "game-item.elixir", ["gamefaqs-portal-to-another-world-71891", "ffwiki-silver-dragon"]),
+      sourcedLoot("uncommon", "game-item.elixir", ["gamefaqs-portal-to-another-world-71891", "ffwiki-silver-dragon"]),
+      sourcedLoot("rare", "game-item.elixir", ["gamefaqs-portal-to-another-world-71891", "ffwiki-silver-dragon"]),
+    ],
     facts: [
       pandemoniumFact("type", "Dragon and Aerial"),
       pandemoniumFact("elemental-weakness", "Ice and Wind"),
@@ -4612,21 +4625,31 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
       sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium"],
     },
     routeObjectiveIds: [pandemoniumStealsObjectiveId, pandemoniumClimaxObjectiveId],
-    notes: ["HP claims are disputed: GameFAQs lists 24,056, Jegged 24,055, and EliteGrindLab 34,055. The guaranteed Wing Edge drop is separate from the listed conditional Elixir slots."],
-  }, [pandemoniumStealsMissableId], [pandemoniumCutoffId]),
+    notes: ["HP claims remain disputed: GameFAQs lists 24,056; Jegged and Final Fantasy Wiki list 24,055; EliteGrindLab lists 34,055. Final Fantasy Wiki independently corroborates all other stats and ordered steal/drop identities. The guaranteed Wing Edge drop remains separate from the listed conditional Elixir slots."],
+  }, [pandemoniumStealsMissableId], [pandemoniumCutoffId], [...pandemoniumEnemySources, "ffwiki-silver-dragon"]),
   pandemoniumBoss({
     id: "enemy.garland",
     name: "Garland",
     encounterIds: ["encounter.pandemonium.garland"],
     stats: [
-      { field: "level", value: 62, sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium"], verification: "cross-checked" },
-      ...pandemoniumStats([["MP", 9999], ["EXP", 0], ["AP", 0], ["Gil", 0]]),
+      { field: "level", value: 62, sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium", "ffwiki-garland-boss"], verification: "cross-checked" },
+      ...crossCheckedStats([["MP", 9999], ["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-portal-to-another-world-71891", "ffwiki-garland-boss"]),
       { field: "HP", value: 40729, sourceIds: ["gamefaqs-portal-to-another-world-71891"], verification: "disputed" },
-      { field: "HP", value: 40728, sourceIds: ["jegged-pandemonium", "elitegrindlab-pandemonium"], verification: "disputed" },
+      { field: "HP", value: 40728, sourceIds: ["jegged-pandemonium", "elitegrindlab-pandemonium", "ffwiki-garland-boss"], verification: "disputed" },
       { field: "HP", value: 50728, sourceIds: ["elitegrindlab-pandemonium"], verification: "disputed" },
     ],
-    steals: [pandemoniumLoot("common", "game-item.battle-boots"), pandemoniumLoot("uncommon", "game-item.ninja-gear"), pandemoniumLoot("semi-rare", "game-item.dark-gear"), pandemoniumLoot("rare", null, "Nothing")],
-    drops: [pandemoniumLoot("always", null, "Nothing"), pandemoniumLoot("common", null, "Nothing"), pandemoniumLoot("uncommon", null, "Nothing"), pandemoniumLoot("rare", null, "Nothing")],
+    steals: [
+      sourcedLoot("common", "game-item.battle-boots", ["gamefaqs-portal-to-another-world-71891", "ffwiki-garland-boss"]),
+      sourcedLoot("uncommon", "game-item.ninja-gear", ["gamefaqs-portal-to-another-world-71891", "ffwiki-garland-boss"]),
+      sourcedLoot("semi-rare", "game-item.dark-gear", ["gamefaqs-portal-to-another-world-71891", "ffwiki-garland-boss"]),
+      sourcedLoot("rare", null, ["gamefaqs-portal-to-another-world-71891", "ffwiki-garland-boss"], "Nothing"),
+    ],
+    drops: [
+      sourcedLoot("always", null, ["gamefaqs-portal-to-another-world-71891", "ffwiki-garland-boss"], "Nothing"),
+      sourcedLoot("common", null, ["gamefaqs-portal-to-another-world-71891", "ffwiki-garland-boss"], "Nothing"),
+      sourcedLoot("uncommon", null, ["gamefaqs-portal-to-another-world-71891", "ffwiki-garland-boss"], "Nothing"),
+      sourcedLoot("rare", null, ["gamefaqs-portal-to-another-world-71891", "ffwiki-garland-boss"], "Nothing"),
+    ],
     facts: [
       pandemoniumFact("type", "Human"),
       pandemoniumFact("status-vulnerability", "Darkness, Silence, and Slow"),
@@ -4644,21 +4667,31 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
       sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium"],
     },
     routeObjectiveIds: [pandemoniumStealsObjectiveId, pandemoniumClimaxObjectiveId],
-    notes: ["HP claims are disputed: GameFAQs lists 40,729, Jegged 40,728, and EliteGrindLab 50,728."],
-  }, [pandemoniumStealsMissableId], [pandemoniumCutoffId]),
+    notes: ["HP claims remain disputed: GameFAQs lists 40,729; Jegged, EliteGrindLab's lower report, and Final Fantasy Wiki list 40,728; EliteGrindLab also lists 50,728. Final Fantasy Wiki independently corroborates all other stats, the three ordered steals, and no drops."],
+  }, [pandemoniumStealsMissableId], [pandemoniumCutoffId], [...pandemoniumEnemySources, "ffwiki-garland-boss"]),
   pandemoniumBoss({
     id: "enemy.kuja",
     name: "Kuja",
     encounterIds: ["encounter.pandemonium.kuja"],
     stats: [
-      { field: "level", value: 64, sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium"], verification: "cross-checked" },
-      ...pandemoniumStats([["MP", 9999], ["EXP", 0], ["AP", 0], ["Gil", 0]]),
+      { field: "level", value: 64, sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium", "ffwiki-kuja-boss"], verification: "cross-checked" },
+      ...crossCheckedStats([["MP", 9999], ["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-portal-to-another-world-71891", "ffwiki-kuja-boss"]),
       { field: "HP", value: 42383, sourceIds: ["gamefaqs-portal-to-another-world-71891"], verification: "disputed" },
-      { field: "HP", value: 42382, sourceIds: ["jegged-pandemonium", "elitegrindlab-pandemonium"], verification: "disputed" },
+      { field: "HP", value: 42382, sourceIds: ["jegged-pandemonium", "elitegrindlab-pandemonium", "ffwiki-kuja-boss"], verification: "disputed" },
       { field: "HP", value: 52382, sourceIds: ["elitegrindlab-pandemonium"], verification: "disputed" },
     ],
-    steals: [pandemoniumLoot("common", "game-item.ether"), pandemoniumLoot("uncommon", "game-item.carabini-mail"), pandemoniumLoot("semi-rare", null, "Nothing"), sourcedLoot("rare", "game-item.light-robe", ["gamefaqs-portal-to-another-world-71891", "opatil-steal-list"])],
-    drops: [pandemoniumLoot("always", null, "Nothing"), pandemoniumLoot("common", null, "Nothing"), pandemoniumLoot("uncommon", null, "Nothing"), pandemoniumLoot("rare", null, "Nothing")],
+    steals: [
+      sourcedLoot("common", "game-item.ether", ["gamefaqs-portal-to-another-world-71891", "ffwiki-kuja-boss"]),
+      sourcedLoot("uncommon", "game-item.carabini-mail", ["gamefaqs-portal-to-another-world-71891", "ffwiki-kuja-boss"]),
+      sourcedLoot("semi-rare", null, ["gamefaqs-portal-to-another-world-71891", "ffwiki-kuja-boss"], "Nothing"),
+      sourcedLoot("rare", "game-item.light-robe", ["gamefaqs-portal-to-another-world-71891", "ffwiki-kuja-boss", "opatil-steal-list"]),
+    ],
+    drops: [
+      sourcedLoot("always", null, ["gamefaqs-portal-to-another-world-71891", "ffwiki-kuja-boss"], "Nothing"),
+      sourcedLoot("common", null, ["gamefaqs-portal-to-another-world-71891", "ffwiki-kuja-boss"], "Nothing"),
+      sourcedLoot("uncommon", null, ["gamefaqs-portal-to-another-world-71891", "ffwiki-kuja-boss"], "Nothing"),
+      sourcedLoot("rare", null, ["gamefaqs-portal-to-another-world-71891", "ffwiki-kuja-boss"], "Nothing"),
+    ],
     facts: [
       pandemoniumFact("type", "Human"),
       pandemoniumFact("status-vulnerability", "Darkness and Slow"),
@@ -4677,8 +4710,8 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
       sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium"],
     },
     routeObjectiveIds: [pandemoniumStealsObjectiveId, pandemoniumClimaxObjectiveId],
-    notes: ["HP claims are disputed: GameFAQs lists 42,383, Jegged 42,382, and EliteGrindLab cites both 42,382 and a 52,382 field value. Ultima is part of the scripted ending rather than a continuing attack pattern."],
-  }, [pandemoniumStealsMissableId], [pandemoniumCutoffId], [...pandemoniumEnemySources, "opatil-steal-list"]),
+    notes: ["HP claims remain disputed: GameFAQs lists 42,383; Jegged, EliteGrindLab's lower report, and Final Fantasy Wiki list 42,382; EliteGrindLab also lists 52,382. Final Fantasy Wiki independently corroborates all other stats, the ordered steal table, no drops, and the scripted battle ending."],
+  }, [pandemoniumStealsMissableId], [pandemoniumCutoffId], [...pandemoniumEnemySources, "opatil-steal-list", "ffwiki-kuja-boss"]),
 ];
 
 const firstIifaTreeEnemyRecords: EnemyRecord[] = [
