@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-04
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** B05 remaining item-path provenance reconciliation (15/30 paths independently corroborated; final 15 single-source paths are explicit starting/guest-equipment omissions or unsupported recovery claims; 779 sources; 323/323 tests)
+- **Latest content/QA milestone:** B05 strict item-path provenance correction & Zidane Dagger corroboration (14/30 paths corroborated; exact 16 single-source boundaries including Disc IV FFMASTER-only Cachusha/Coral Ring; 780 sources; 324/324 tests)
 
 ## Goal and constraints
 
@@ -14,13 +14,13 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 ## Remote and local state
 
-The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `4e0132f` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `e79f21f` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
 ## Latest completed content and verification work
 
-1. **Remaining item-path reconciliation:** Registered 13 Final Fantasy Wiki equipment/synthesis pages (779 sources total) and independently corroborated 15 of the 30 remaining single-source acquisition paths: Cat's Claws, Rod, Bronze Armor, Blank/Marcus Iron Swords, Steiner Broadsword, Cinna Hammer, Beatrix Save the Queen, Butterfly Sword, The Ogre, Exploda, two Barette routes, Cachusha, and Coral Ring.
-2. **Final 15 source boundaries:** Exhaustively reviewed the other paths and retained exactly 15 as single-source. Eight reviewed equipment pages omit or conflict with the modeled starting/guest copies (Bronze Helm, Garnet/Eiko Silk Shirts, Zidane Dagger, three Leather Hats, Leather Shirts, Beatrix Iron Helm/Mythril Gloves/Desert Boots); two first-hand recovery claims remain independently unsupported (Alexandria studio Ore and three Disc IV Burmecia pickups). A regression assertion fixes the exact boundary and prevents false provenance.
-3. **Verification:** Regenerated references. Full verification passes: 323/323 tests, lint, typecheck, 0-error audit (191 warnings; 779 sources; 802/802 loot slots), build, and diff check.
+1. **Strict Disc IV seller-window provenance & Dagger corroboration:** Removed `ffwiki-cachusha` and `ffwiki-coral-ring` from the two `disc-4.return-to-gaia` Black Mage Village candidate synthesis paths because those wiki pages explicitly scope Black Mage Village to Discs II–III (before Shimmering Island), retaining them strictly on recipe/item records while restoring both Disc IV paths to `["ffmaster-synthesis"]`. Registered `ffwiki-dagger-weapon` (780 sources total) to corroborate Zidane's starting Dagger (`item-path.disc-1.alexandria.dagger-zidane-starting-equipment`).
+2. **Exact 16-path single-source boundary:** Across all 2,404 acquisition paths, exactly 16 remain single-source and are regression-guarded: 10 starting/guest-equipment routes omitted or contradicted by reviewed item pages (Bronze Helm, Garnet/Eiko Silk Shirts, three Leather Hats, Leather Shirts, Beatrix Iron Helm/Mythril Gloves/Desert Boots), 2 Disc IV Black Mage Village candidate synthesis paths supported only by FFMASTER (Cachusha and Coral Ring), and 4 recovery claims with no second independent source (Alexandria studio Ore and three Disc IV Burmecia pickups).
+3. **Verification:** Regenerated references. Full verification passes: 324/324 tests, lint, typecheck, 0-error audit (191 warnings; 780 sources; 802/802 loot slots), build, and diff check.
 
 ### Previous milestone
 
@@ -33,7 +33,7 @@ The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.gi
 - `npm run audit:data` — passed (0 errors, 191 coverage warnings; 802/802 enemy item slots linked).
 - `npm run typecheck` — passed.
 - `npm run lint` — passed.
-- `npm test` — passed (323/323 tests, 0 failures).
+- `npm test` — passed (324/324 tests, 0 failures).
 - `npm run build` — passed (main 1,043.91 kB / 255.17 kB gzip; existing large-chunk advisory remains).
 - `git diff --check` — passed.
 - Live Chromium accessibility review — keyboard-only primary navigation, skip link, Disc tab arrow navigation, 320px mobile drawer focus entry/trap/Escape/restoration, background inertness, and 200% root-text resize/reflow passed with no horizontal overflow across all seven primary views at 1280px and Overview/Walkthrough/Reference at 320px. No code defect found. CDP page scale confirmed 2× visual scaling but did not emulate browser layout zoom; true browser-UI zoom, screen-reader announcements, and physical-device behavior remain open.

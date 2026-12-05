@@ -6090,7 +6090,7 @@ export const sources = [
     publisher: "Final Fantasy Wiki",
     url: "https://finalfantasy.fandom.com/wiki/Cachusha_(Final_Fantasy_IX)",
     accessed: "2026-12-04",
-    notes: "Independent synthesis page listing the 1,000-Gil Magus Hat + Rubber Helm formula and Black Mage Village among its sellers; its table only labels Black Mage Village Discs II-III, while FFMASTER supplies the candidate Disc IV recipe scope.",
+    notes: "Independent synthesis page listing the 1,000-Gil Magus Hat + Rubber Helm formula and scoping Black Mage Village strictly to Discs II–III ('before entering the Shimmering Island portal'). Used for recipe and item corroboration only; deliberately excluded from the candidate Disc IV Black Mage Village path, which remains source-scoped to FFMASTER.",
   },
   {
     id: "ffwiki-coral-ring",
@@ -6098,7 +6098,15 @@ export const sources = [
     publisher: "Final Fantasy Wiki",
     url: "https://finalfantasy.fandom.com/wiki/Coral_Ring_(Final_Fantasy_IX)",
     accessed: "2026-12-04",
-    notes: "Independent synthesis page listing the 1,200-Gil Lightning Staff + Rod formula and Black Mage Village among its sellers; its table only labels Black Mage Village Discs II-III, while FFMASTER supplies the candidate Disc IV recipe scope.",
+    notes: "Independent synthesis page listing the 1,200-Gil Lightning Staff + Rod formula and scoping Black Mage Village strictly to Discs II–III ('before entering the Shimmering Island portal'). Used for recipe and item corroboration only; deliberately excluded from the candidate Disc IV Black Mage Village path, which remains source-scoped to FFMASTER.",
+  },
+  {
+    id: "ffwiki-dagger-weapon",
+    title: "Dagger (Final Fantasy IX weapon)",
+    publisher: "Final Fantasy Wiki",
+    url: "https://finalfantasy.fandom.com/wiki/Dagger_(Final_Fantasy_IX_weapon)",
+    accessed: "2026-12-04",
+    notes: "Independent weapon page explicitly identifying Dagger as Zidane's initial weapon ('Zidane starts with the Dagger already equipped to him').",
   },
 ] as const;
 

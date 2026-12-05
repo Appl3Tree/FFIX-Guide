@@ -3757,5 +3757,10 @@ export const sourceLinks: SourceLink[] = [
     "id": "ffwiki-coral-ring",
     "title": "Coral Ring (Final Fantasy IX)",
     "url": "https://finalfantasy.fandom.com/wiki/Coral_Ring_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-dagger-weapon",
+    "title": "Dagger (Final Fantasy IX weapon)",
+    "url": "https://finalfantasy.fandom.com/wiki/Dagger_(Final_Fantasy_IX_weapon)"
   }
 ];

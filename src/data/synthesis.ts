@@ -329,7 +329,7 @@ const synthesisRecipesWithFfmasterSources: SynthesisRecipe[] = ([
     shopId: "treno.synthesis-shop.disc-2",
     shopName: "Treno Synthesis Shop (Disc II)",
     cost: { currency: "gil", amount: 1000 },
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "jegged-synthesis", "gorillawiki-treno-shops", "ffexodus-synthesis"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "jegged-synthesis", "gorillawiki-treno-shops", "ffexodus-synthesis", "ffwiki-cachusha"],
     notes: "Magus Hat + Rubber Helm makes Cachusha for 1,000 Gil. GameFAQs lists Treno, Lindblum after Cleyra, Black Mage Village (Discs II–III), Alexandria, and Daguerreo as synthesis sources; RPGClassics and Gorilla Wiki also list the later Treno recipe. The item also appears in Hot & Cold and the Dali windmill; sources disagree on the earliest Disc II/III access to that chest.",
   },
   {
@@ -399,7 +399,7 @@ const synthesisRecipesWithFfmasterSources: SynthesisRecipe[] = ([
     shopId: "lindblum.synthesis-shop.post-cleyra",
     shopName: "Lindblum Synthesis Shop (post-Cleyra, Disc II)",
     cost: { currency: "gil", amount: 1200 },
-    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "drslice-treno-synthesis-disc2", "ffwiki-treno", "gamerguides-treno", "cour89-coral-ring", "kamigame-coral-ring", "ffexodus-synthesis", "gorillawiki-treno-shops"],
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "drslice-treno-synthesis-disc2", "ffwiki-treno", "ffwiki-coral-ring", "gamerguides-treno", "cour89-coral-ring", "kamigame-coral-ring", "ffexodus-synthesis", "gorillawiki-treno-shops"],
     notes: "Lightning Staff + Rod synthesizes Coral Ring for 1,200 Gil in the cross-checked catalog. GameFAQs lists the recipe at Lindblum after Cleyra, Black Mage Village, Alexandria, Treno, and Daguerreo; RPGClassics also lists the Alexandria Alley Synthesist and Disc II Treno. DrSlice, Gamer Guides, Final Fantasy Wiki, Cour89, Kamigame, and FFExodus also document the Disc II Treno recipe. GameFAQs Shops omits it from its Disc II Treno recipe list but includes it in the separate Disc III–IV Treno table. Gorilla Wiki lists the same ingredients for 2,300 Gil in both Treno tables, conflicting with the 1,200-Gil route reports; inspect the displayed recipe price because neither table verifies a live menu. The Festival of the Hunt is a separate one-time Freya prize.",
   },
   {

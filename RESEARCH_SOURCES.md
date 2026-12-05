@@ -1,3 +1,9 @@
+## Strict Disc IV synthesis provenance correction & Zidane Dagger corroboration (2026-12-04)
+
+- Removed `ffwiki-cachusha` and `ffwiki-coral-ring` from `item-path.disc-4.return-to-gaia.cachusha-black-mage-village-synthesis` and `item-path.disc-4.return-to-gaia.coral-ring-black-mage-village-synthesis`: both inspected Final Fantasy Wiki pages explicitly scope Black Mage Village synthesis to Discs II–III ("before entering the Shimmering Island portal"), so they corroborate the shared recipe/item definitions (`synthesisRecipes` and `gameItems`) rather than Disc IV Black Mage Village seller scope. Both Disc IV paths now cite `["ffmaster-synthesis"]` alone.
+- Registered [Dagger (Final Fantasy IX weapon)](https://finalfantasy.fandom.com/wiki/Dagger_(Final_Fantasy_IX_weapon)) (`ffwiki-dagger-weapon`; 780 total sources), which explicitly confirms Zidane starts with Dagger equipped (`item-path.disc-1.alexandria.dagger-zidane-starting-equipment`).
+- Across all 2,404 acquisition paths, exactly 16 remain single-source: 10 starting/guest-equipment omissions/conflicts, 2 Disc IV FFMASTER-only Black Mage Village candidates (Cachusha and Coral Ring), and 4 unsupported recovery claims (Alexandria studio Ore and three Disc IV Burmecia pickups).
+
 ## Remaining item-path provenance reconciliation (2026-12-04)
 
 - Registered 13 Final Fantasy Wiki item/synthesis pages (`ffwiki-rod`, `ffwiki-bronze-armor`, `ffwiki-iron-sword`, `ffwiki-broadsword`, `ffwiki-hammer`, `ffwiki-cats-claws`, `ffwiki-save-the-queen`, `ffwiki-butterfly-sword`, `ffwiki-the-ogre`, `ffwiki-exploda`, `ffwiki-barette`, `ffwiki-cachusha`, `ffwiki-coral-ring`; 779 total sources).

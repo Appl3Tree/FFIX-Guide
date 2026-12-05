@@ -4490,7 +4490,7 @@ test("Chocograph rewards, Hot & Cold Ore, Venetia Shield chest, Kupo Nut ATE, an
   const singleSourceNonAchievementObjectives = objectives.filter((objective) => objective.category !== "achievement" && objective.sourceIds.length === 1);
   assert.deepEqual(singleSourceNonAchievementObjectives, []);
 });
-test("remaining single-source item paths are limited to explicit starting-equipment omissions and recovery claims without independent support", () => {
+test("remaining single-source item paths are limited to explicit starting-equipment omissions, Disc IV FFMASTER-only candidates, and unsupported recovery claims", () => {
   const expected = [
     "item-path.disc-1.alexandria.steiner-bronze-helm-starting-equipment",
     "item-path.disc-1.ice-cavern.garnet-starting-silk-shirt",
@@ -4499,9 +4499,10 @@ test("remaining single-source item paths are limited to explicit starting-equipm
     "item-path.disc-4.return-to-gaia.burmecia-ether-bedroom",
     "item-path.disc-4.return-to-gaia.burmecia-phoenix-down-uptown",
     "item-path.disc-4.return-to-gaia.burmecia-tent-uptown",
+    "item-path.disc-4.return-to-gaia.cachusha-black-mage-village-synthesis",
+    "item-path.disc-4.return-to-gaia.coral-ring-black-mage-village-synthesis",
     "item-path.disc-2.cleyra.beatrix-iron-helm-equipped",
     "item-path.disc-2.cleyra.beatrix-mythril-gloves-equipped",
-    "item-path.disc-1.alexandria.dagger-zidane-starting-equipment",
     "item-path.disc-2.cleyra.beatrix-desert-boots-equipped",
     "item-path.disc-1.alexandria.leather-hat-zidane-vivi-starting-equipment",
     "item-path.disc-1.alexandria.cinna-leather-hat-equipped",
@@ -4509,6 +4510,8 @@ test("remaining single-source item paths are limited to explicit starting-equipm
     "item-path.disc-1.alexandria.leather-shirt-starting-equipment",
   ].sort();
   assert.deepEqual(itemAcquisitionPaths.filter((path) => path.sourceIds.length === 1).map((path) => path.id).sort(), expected);
+  assert.ok(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.alexandria.dagger-zidane-starting-equipment")?.sourceIds.includes("ffwiki-dagger-weapon"));
+  assert.deepEqual(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.cachusha-black-mage-village-synthesis")?.sourceIds, ["ffmaster-synthesis"]);
 });
 
 test("Burmecia Arch's Hi-Potion and Tent chests have item paths", () => {
@@ -7280,7 +7283,7 @@ test("Coral Ring keeps its Festival prize, synthesis recovery routes, abilities,
   assert.equal(disc4BlackMagePath?.availability, "conditional");
   assert.equal(disc4BlackMagePath?.shopId, "black-mage-village.synthesis-shop.disc-4");
   assert.equal(disc4BlackMagePath?.cost?.amount, 1200);
-  assert.deepEqual(disc4BlackMagePath?.sourceIds, ["ffmaster-synthesis", "ffwiki-coral-ring"]);
+  assert.deepEqual(disc4BlackMagePath?.sourceIds, ["ffmaster-synthesis"]);
 
   assert.equal(recipe?.resultItemId, "game-item.coral-ring");
   assert.equal(recipe?.cost.amount, 1200);
