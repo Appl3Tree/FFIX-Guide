@@ -2064,6 +2064,14 @@ export const sources = [
     notes: "Direct boss record cross-checking Tantarian's Level 41, 21,997 HP, 1,456 MP, 12,585 EXP, 30 AP, 4,472 Gil, four steal items, Running Shoes drop, Ramuh card, Demon type, Shadow resistance, Holy weakness, and status immunity list.",
   },
   {
+    id: "cavesofnarshe-hades",
+    title: "Hades — enemy and boss data",
+    publisher: "Caves of Narshe",
+    url: "https://www.cavesofnarshe.com/ff9/w_enemy.php?enemy=Hades",
+    accessed: "2026-11-27",
+    notes: "Direct Hades profile reports Level 92, 65,535 HP, 9,999 MP, 65,535 EXP, 30 AP, and 9,638 Gil. Its HP value conflicts with GameFAQs and Final Fantasy Online, which list 55,535; the other listed numeric fields agree. Its steal/drop entries use numbered slots and support item identities/order, not GameFAQs' named rarity labels or Opa-Til's rates. No current-release gameplay check was made.",
+  },
+  {
     id: "squareenix-tantarian",
     title: "FF Weekly: April 23rd Remember When...",
     publisher: "Square Enix",
@@ -2078,6 +2086,14 @@ export const sources = [
     url: "https://ffonline.com/ff9/enemies/bosses",
     accessed: "2026-10-25",
     notes: "Independent boss-table and strategy cross-check for Gizamaluke's stats, Tent drop, elemental and status traits, and Crash/Water/Silent Voice attacks.",
+  },
+  {
+    id: "ffonline-hades-optional-boss",
+    title: "Hades — optional boss reference",
+    publisher: "Final Fantasy Online",
+    url: "https://ffonline.com/ff9/enemies/optional-bosses",
+    accessed: "2026-11-27",
+    notes: "Optional-boss table reports Hades at Level 92, 55,535 HP, 9,999 MP, 65,535 EXP, 30 AP, and 9,638 Gil. It corroborates GameFAQs' HP value while Caves of Narshe lists 65,535 HP; the remaining listed numeric fields agree. No current-release gameplay check was made.",
   },
   {
     id: "cavesofnarshe-lindblum-walkthrough",

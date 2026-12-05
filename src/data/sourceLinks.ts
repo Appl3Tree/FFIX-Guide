@@ -1299,6 +1299,11 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://www.cavesofnarshe.com/ff9/w_enemy.php?enemy=Tantarian"
   },
   {
+    "id": "cavesofnarshe-hades",
+    "title": "Hades — enemy and boss data",
+    "url": "https://www.cavesofnarshe.com/ff9/w_enemy.php?enemy=Hades"
+  },
+  {
     "id": "squareenix-tantarian",
     "title": "FF Weekly: April 23rd Remember When...",
     "url": "https://eu.finalfantasy.com/topics/172"
@@ -1307,6 +1312,11 @@ export const sourceLinks: SourceLink[] = [
     "id": "ffonline-gizamaluke-boss",
     "title": "Gizamaluke — boss reference",
     "url": "https://ffonline.com/ff9/enemies/bosses"
+  },
+  {
+    "id": "ffonline-hades-optional-boss",
+    "title": "Hades — optional boss reference",
+    "url": "https://ffonline.com/ff9/enemies/optional-bosses"
   },
   {
     "id": "cavesofnarshe-lindblum-walkthrough",

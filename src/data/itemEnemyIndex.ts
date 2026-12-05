@@ -13004,7 +13004,9 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "gamefaqs-master-synthesist-71891",
       "rpgclassics-memoria",
-      "gamefaqs-final-preparations-71891"
+      "gamefaqs-final-preparations-71891",
+      "cavesofnarshe-hades",
+      "ffonline-hades-optional-boss"
     ],
     "encounterIds": [
       "encounter.memoria.hades"
@@ -13014,28 +13016,32 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.reflect-ring",
         "sourceIds": [
-          "gamefaqs-master-synthesist-71891"
+          "gamefaqs-master-synthesist-71891",
+          "cavesofnarshe-hades"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.running-shoes",
         "sourceIds": [
-          "gamefaqs-master-synthesist-71891"
+          "gamefaqs-master-synthesist-71891",
+          "cavesofnarshe-hades"
         ]
       },
       {
         "slot": "semi-rare",
         "itemId": "game-item.battle-boots",
         "sourceIds": [
-          "gamefaqs-master-synthesist-71891"
+          "gamefaqs-master-synthesist-71891",
+          "cavesofnarshe-hades"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.robe-of-lords",
         "sourceIds": [
-          "gamefaqs-master-synthesist-71891"
+          "gamefaqs-master-synthesist-71891",
+          "cavesofnarshe-hades"
         ]
       }
     ],
@@ -13044,28 +13050,32 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "always",
         "itemId": "game-item.wing-edge",
         "sourceIds": [
-          "gamefaqs-master-synthesist-71891"
+          "gamefaqs-master-synthesist-71891",
+          "cavesofnarshe-hades"
         ]
       },
       {
         "slot": "common",
         "itemId": "game-item.elixir",
         "sourceIds": [
-          "gamefaqs-master-synthesist-71891"
+          "gamefaqs-master-synthesist-71891",
+          "cavesofnarshe-hades"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.elixir",
         "sourceIds": [
-          "gamefaqs-master-synthesist-71891"
+          "gamefaqs-master-synthesist-71891",
+          "cavesofnarshe-hades"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.elixir",
         "sourceIds": [
-          "gamefaqs-master-synthesist-71891"
+          "gamefaqs-master-synthesist-71891",
+          "cavesofnarshe-hades"
         ]
       }
     ]

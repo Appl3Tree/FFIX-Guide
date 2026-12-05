@@ -207,6 +207,7 @@ const hadesEncounterPathSources = [
   "rpgclassics-memoria",
   "gamefaqs-final-preparations-71891",
   "gamefaqs-items-71891",
+  "cavesofnarshe-hades",
 ];
 const hadesStealPathSources = [...hadesEncounterPathSources, "opatil-steal-list"];
 

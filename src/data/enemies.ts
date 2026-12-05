@@ -394,7 +394,8 @@ const memoriaMainEnemyPoolId = "encounter.memoria.main-and-late-enemy-pool";
 const memoriaGuardianReanimationPoolId = "encounter.memoria.guardian-reanimation-pool";
 const memoriaQuinaBlueMagicObjectiveId = "disc-4.memoria.quina-blue-magic";
 const memoriaMalirisSources = [...memoriaEnemySources, "rpgclassics-bestiary-t-z"];
-const hadesEnemySources = ["gamefaqs-master-synthesist-71891", "rpgclassics-memoria", "gamefaqs-final-preparations-71891"];
+const hadesEncounterSources = ["gamefaqs-master-synthesist-71891", "rpgclassics-memoria", "gamefaqs-final-preparations-71891"];
+const hadesEnemySources = [...hadesEncounterSources, "cavesofnarshe-hades", "ffonline-hades-optional-boss"];
 const finalBattleEnemySources = ["gamefaqs-the-final-battle-71891", "jegged-kuja-necron-final-showdown", "rpgclassics-memoria"];
 const finalBattleStatsSources = ["gamefaqs-the-final-battle-71891", "jegged-kuja-necron-final-showdown"];
 const ozmaEnemySources = ["gamefaqs-ultimate-monster-71891", "gamefaqs-items-71891", "gamefaqs-final-preparations-71891", "gamefaqs-boss-guide-31490", "cavesofnarshe-ozma", "rpgclassics-ozma"];
@@ -3916,7 +3917,7 @@ const memoriaEncounters: EnemyEncounter[] = [
     location: "Birth (underwater room), behind the rock formation",
     kind: "boss",
     formation: [{ enemyId: "enemy.hades", quantity: 1 }],
-    sourceIds: hadesEnemySources,
+    sourceIds: hadesEncounterSources,
     objectiveIds: ["disc-4.memoria.hades", "disc-4.memoria.hades-steals"],
     missableIds: ["missable.disc-4.memoria.hades-shop", "missable.disc-4.memoria.hades-running-shoes"],
     cutoffIds: ["cutoff.final-preparations.final-battle"],
@@ -5195,18 +5196,22 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     id: "enemy.hades",
     name: "Hades",
     encounterIds: ["encounter.memoria.hades"],
-    stats: sourcedStats([["level", 92], ["HP", 55535], ["MP", 9999], ["EXP", 65535], ["AP", 30], ["Gil", 9638]], ["gamefaqs-master-synthesist-71891"]),
+    stats: [
+      ...crossCheckedStats([["level", 92], ["MP", 9999], ["EXP", 65535], ["AP", 30], ["Gil", 9638]], ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades", "ffonline-hades-optional-boss"]),
+      { field: "HP", value: 55535, sourceIds: ["gamefaqs-master-synthesist-71891", "ffonline-hades-optional-boss"], verification: "disputed" },
+      { field: "HP", value: 65535, sourceIds: ["cavesofnarshe-hades"], verification: "disputed" },
+    ],
     steals: [
-      sourcedLoot("common", "game-item.reflect-ring", ["gamefaqs-master-synthesist-71891"]),
-      sourcedLoot("uncommon", "game-item.running-shoes", ["gamefaqs-master-synthesist-71891"]),
-      sourcedLoot("semi-rare", "game-item.battle-boots", ["gamefaqs-master-synthesist-71891"]),
-      sourcedLoot("rare", "game-item.robe-of-lords", ["gamefaqs-master-synthesist-71891"]),
+      sourcedLoot("common", "game-item.reflect-ring", ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades"]),
+      sourcedLoot("uncommon", "game-item.running-shoes", ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades"]),
+      sourcedLoot("semi-rare", "game-item.battle-boots", ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades"]),
+      sourcedLoot("rare", "game-item.robe-of-lords", ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades"]),
     ],
     drops: [
-      sourcedLoot("always", "game-item.wing-edge", ["gamefaqs-master-synthesist-71891"]),
-      sourcedLoot("common", "game-item.elixir", ["gamefaqs-master-synthesist-71891"]),
-      sourcedLoot("uncommon", "game-item.elixir", ["gamefaqs-master-synthesist-71891"]),
-      sourcedLoot("rare", "game-item.elixir", ["gamefaqs-master-synthesist-71891"]),
+      sourcedLoot("always", "game-item.wing-edge", ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades"]),
+      sourcedLoot("common", "game-item.elixir", ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades"]),
+      sourcedLoot("uncommon", "game-item.elixir", ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades"]),
+      sourcedLoot("rare", "game-item.elixir", ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades"]),
     ],
     facts: [
       sourcedFact("type", "Demon", ["gamefaqs-master-synthesist-71891"]),
@@ -5226,12 +5231,14 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [
       { title: "Nullify or absorb Shadow", detail: "Doomsday deals heavy Shadow damage and can heal Hades. Use equipment that nullifies or absorbs Shadow; halving Shadow damage is not enough according to the source strategy.", sourceIds: ["gamefaqs-master-synthesist-71891"] },
-      { title: "Steal before finishing the fight", detail: "The four equipment steals are available only during this optional one-time encounter. Slow can help control Hades while Zidane attempts the selected steals; protect against Heat and status effects.", sourceIds: hadesEnemySources },
+      { title: "Steal before finishing the fight", detail: "The four equipment steals are available only during this optional one-time encounter. Slow can help control Hades while Zidane attempts the selected steals; protect against Heat and status effects.", sourceIds: hadesEncounterSources },
     ],
     preparationGuidance: hadesPreparationGuidance,
     routeObjectiveIds: ["disc-4.memoria.hades", "disc-4.memoria.hades-steals"],
     notes: [
       "GameFAQs lists Elixir in the Common, Uncommon, and Rare drop slots as well as an Always Wing Edge drop. The item-path record captures the Elixir source without assuming a drop probability or total quantity.",
+      "Caves of Narshe independently lists the same steal/drop item identities in numbered slot order; the named Common, Uncommon, Semi-Rare, and Rare labels follow GameFAQs, and Opa-Til supplies the source-reported rates.",
+      "GameFAQs and Final Fantasy Online list Hades at 55,535 HP; Caves of Narshe lists 65,535 HP. Level 92, MP 9,999, EXP 65,535, AP 30, and Gil 9,638 match across the three tables. Preserve both HP claims; no direct game or release-specific verification was made.",
       "RPGClassics confirms Hades's location and four steals but describes a two-Pumice-Piece handoff before shop access; GameFAQs says the shop opens after victory. The source register preserves this trigger difference pending direct game verification.",
     ],
   }, memoriaChapterId, hadesEnemySources, ["missable.disc-4.memoria.hades-shop", "missable.disc-4.memoria.hades-running-shoes"], ["cutoff.final-preparations.final-battle"]),

@@ -5028,6 +5028,18 @@ const raplaTigerFangsSource = sources.find((source) => source.id === "rapla-ff9-
 const cour89DaguerreoShopsSource = sources.find((source) => source.id === "cour89-daguerreo-shops");
 const tigerFangsItem = gameItems.find((item) => item.id === "game-item.tiger-fangs");
 const tigerFangsAbilityClaims = equipmentAbilityClaims.filter((claim) => claim.itemId === "game-item.tiger-fangs");
+const hadesStatRecord = enemyRecords.find((enemy) => enemy.id === "enemy.hades");
+const hadesHpClaims = hadesStatRecord?.stats.filter((claim) => claim.field === "HP") ?? [];
+const hadesReportedHp = (value: number, sourceIds: string[]) => hadesHpClaims.some((claim) => claim.value === value && claim.verification === "disputed" && sourceIds.every((sourceId) => claim.sourceIds.includes(sourceId)));
+if (!hadesStatRecord ||
+  !hadesStatRecord.stats.some((claim) => claim.field === "level" && claim.value === 92 && claim.verification === "cross-checked" && ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades", "ffonline-hades-optional-boss"].every((sourceId) => claim.sourceIds.includes(sourceId))) ||
+  !hadesReportedHp(55535, ["gamefaqs-master-synthesist-71891", "ffonline-hades-optional-boss"]) ||
+  !hadesReportedHp(65535, ["cavesofnarshe-hades"]) ||
+  !hadesStatRecord.notes.some((note) => note.includes("55,535 HP") && note.includes("65,535 HP") && note.includes("no direct game")) ||
+  !hadesStatRecord.notes.some((note) => note.includes("numbered slot order") && note.includes("named Common, Uncommon, Semi-Rare, and Rare labels follow GameFAQs")) ||
+  hadesStatRecord.strategies.some((strategy) => strategy.title === "Steal before finishing the fight" && strategy.sourceIds.includes("ffonline-hades-optional-boss"))) {
+  errors.push("Hades enemy stats must preserve the source-scoped 55,535/65,535 HP disagreement and corroborated Level 92 claim.");
+}
 const hadesElixirDropPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.memoria.hades-elixir-drop");
 const necronElixirStealPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.the-final-battle.necron-elixir-common-steal");
 const deathguiseWalkthroughSection = walkthroughChapters
@@ -13200,7 +13212,7 @@ for (const expected of hadesLootPaths) {
   const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
   const lootTable = expected.method === "steal" ? hadesEnemy?.steals : hadesEnemy?.drops;
   const slot = lootTable?.find((entry) => entry.itemId === expected.itemId && entry.slot === expected.slot);
-  const requiredSources = new Set([...(hadesEnemy?.sourceIds ?? []), ...(hadesEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+  const requiredSources = new Set([...(hadesEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
   if (
     !path ||
     !slot ||
