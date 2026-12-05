@@ -432,6 +432,14 @@ export const sources = [
     notes: "Original PlayStation Disc III route for the eight Lindblum ATE slots, castle/city pickups, and three key-item potions for Regent Cid. It lists the guest-room Elixir and Egoist's Armlet, Dragon's Gate Remedy, Serpent's Gate Chimera Armlet, refreshed Card Freak Gon Elixir/Remedy chests, Sagittarius, Alice's Beautiful Potion, Lapis Lazuli, Michael's Strange Potion, Cinna's Unusual Potion, and Ore if the earlier studio copy was missed. Other reviewed Disc III routes omit that Ore recovery, so keep it conditional and GameFAQs-only pending direct-game verification. Its ATE list records Something Washed Ashore's Treno Hallucination prerequisite, My Bad's Where's Dagger?/telescope route, My Hammer in the potion-search sequence, and No Free Lunch after the potion handoff. The route explicitly tells players to watch No Free Lunch and visit the Town Square before the harbor, then board the Blue Narciss for Give Me My Money; the last event plays automatically. It does not document the later Disc IV return from Lindblum to the Invincible. The renewed Tantalus Gil chests stay closed until that ATE has triggered.",
   },
   {
+    id: "cour89-lindblum-town",
+    title: "Lindblum Town — visit-specific pickups",
+    publisher: "Cour89 Final Fantasy IX Complete Guide",
+    url: "https://cour89.com/ff9/maps/lindbulm_town.php",
+    accessed: "2026-12-05",
+    notes: "Directly read visit-indexed Lindblum town page separating Disc I, Disc II, and Disc III–IV pickups. It lists Ore in the studio chest on Disc I and again on Disc II, but its Disc III–IV pickup table lists Lapis Lazuli in the studio and no Ore. This is table-only counterevidence to GameFAQs' claim that a missed earlier studio Ore can be recovered during the Disc III return; it does not prove active pickup absence across releases.",
+  },
+  {
     id: "jegged-the-aftermath",
     title: "Return to Lindblum Castle — Disc III walkthrough",
     publisher: "Jegged",

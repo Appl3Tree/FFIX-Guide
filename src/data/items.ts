@@ -18192,9 +18192,9 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     method: "hidden-pickup",
     quantity: 1,
     availability: "conditional",
-    conditions: "If the earlier studio Ore was not collected, search the table near the bottom of the stairs during this Disc III return. GameFAQs 71891 explicitly says to grab it if it was missed; other reviewed Disc III walkthroughs omit this recovery, so direct-game verification remains open.",
+    conditions: "If the earlier studio Ore was not collected, search the table near the bottom of the stairs during this Disc III return. GameFAQs 71891 explicitly says to grab it if missed. Cour89's visit-indexed page instead lists studio Ore on Disc I and Disc II, then lists Lapis Lazuli—but no Ore—in its Disc III–IV pickup table. Preserve the publication conflict; table omission does not prove live pickup absence and direct release/build verification remains open.",
     walkthroughObjectiveIds: ["disc-3.the-aftermath.pickups"],
-    sourceIds: ["gamefaqs-the-aftermath-71891"],
+    sourceIds: ["gamefaqs-the-aftermath-71891", "cour89-lindblum-town"],
   },
   {
     id: "item-path.disc-3.aerial-exploration.capricorn-stellazzio",

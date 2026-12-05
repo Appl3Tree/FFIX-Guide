@@ -1,3 +1,5 @@
+**Latest B02/B05 Disc III Lindblum studio Ore recovery conflict (2026-12-05):** GameFAQs positively reports recovery of a missed studio Ore during the Disc III return; Cour89's visit-indexed tables list studio Ore on Disc I/II but Lapis Lazuli and no Ore on Disc III–IV. Preserve the conditional conflict; live pickup/release behavior remains unverified. Single-source paths: 8.
+
 **Latest B05 party starting-equipment cross-check (2026-12-05):** Cour89's directly read Zidane, Vivi, Garnet, Eiko, and Steiner pages corroborate five existing party-owned starting-equipment paths (Bronze Helm, two Silk Shirts, two Leather Hats, two Leather Shirts). Guest-copy transferability was not widened. Remaining single-source item paths: 9.
 
 **Latest B02/B05 Disc IV Black Cat Cachusha/Coral Ring cross-check (2026-12-05):** Cour89 corroborates the Cachusha and Coral Ring formulas/prices in its Disc II–III table but omits both from its separate Disc IV table. Added this scoped counterevidence to the FFMASTER-positive Disc IV candidates; both remain conditional and window/live-menu behavior remains unverified. Single-source item paths: 14.

@@ -5492,8 +5492,10 @@ for (const itemId of ["game-item.beautiful-potion", "game-item.strange-potion", 
   }
 }
 const aftermathOreRecovery = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.the-aftermath.ore-studio-recovery-candidate");
-if (!aftermathOreRecovery?.conditions?.includes("other reviewed Disc III walkthroughs omit") || aftermathOreRecovery.sourceIds.length !== 1 || aftermathOreRecovery.sourceIds[0] !== "gamefaqs-the-aftermath-71891") {
-  errors.push("Ore's Disc III studio recovery must remain a conditional, GameFAQs-only candidate rather than a confirmed extra copy.");
+if (aftermathOreRecovery?.availability !== "conditional" ||
+  !aftermathOreRecovery.conditions?.includes("table omission does not prove live pickup absence") ||
+  JSON.stringify(aftermathOreRecovery.sourceIds) !== JSON.stringify(["gamefaqs-the-aftermath-71891", "cour89-lindblum-town"])) {
+  errors.push("Ore's Disc III studio recovery must remain a conditional published-source conflict rather than a confirmed extra copy or absence.");
 }
 const atlaDisc2ShopPrices = new Map<string, number>([
   ["game-item.needle-fork", 3100],

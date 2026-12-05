@@ -1,3 +1,5 @@
+**Latest B02/B05 Disc III Lindblum studio Ore recovery conflict (2026-12-05):** The candidate now preserves GameFAQs' positive route and Cour89's visit-specific counterevidence; eight single-source item paths remain. Total sources: 866.
+
 **Latest B05 party starting-equipment cross-check (2026-12-05):** Five party-owned starting-equipment routes now have direct two-source provenance; nine single-source item paths remain, all explicitly bounded guest-copy/recovery claims. Total registered sources: 865.
 
 **Latest B02/B05 Disc IV Black Cat Cachusha/Coral Ring cross-check (2026-12-05):** Both candidate paths now carry FFMASTER's positive Disc IV table and Cour89's matching Disc II–III formula plus Disc IV omission. Status remains conditional/window-unverified in substance; single-source item paths dropped to 14.

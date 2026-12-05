@@ -4268,8 +4268,8 @@ test("The Aftermath pickups and three potion quest items link to the shared chec
 
   const oreCandidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.the-aftermath.ore-studio-recovery-candidate");
   assert.equal(oreCandidate?.availability, "conditional");
-  assert.deepEqual(oreCandidate?.sourceIds, ["gamefaqs-the-aftermath-71891"]);
-  assert.match(oreCandidate?.conditions ?? "", /other reviewed Disc III walkthroughs omit this recovery/);
+  assert.deepEqual(oreCandidate?.sourceIds, ["gamefaqs-the-aftermath-71891", "cour89-lindblum-town"]);
+  assert.match(oreCandidate?.conditions ?? "", /lists studio Ore on Disc I and Disc II.*Lapis Lazuli.*no Ore.*Disc III–IV pickup table/);
   const oreStep = walkthroughChapters
     .find((chapter) => chapter.areaId === "disc-3.the-aftermath")
     ?.sections.flatMap((section) => section.steps)
@@ -4502,7 +4502,6 @@ test("Chocograph rewards, Hot & Cold Ore, Venetia Shield chest, Kupo Nut ATE, an
 });
 test("remaining single-source item paths are limited to explicit starting-equipment omissions, Disc IV FFMASTER-only candidates, and unsupported recovery claims", () => {
   const expected = [
-    "item-path.disc-3.the-aftermath.ore-studio-recovery-candidate",
     "item-path.disc-4.return-to-gaia.burmecia-ether-bedroom",
     "item-path.disc-4.return-to-gaia.burmecia-phoenix-down-uptown",
     "item-path.disc-4.return-to-gaia.burmecia-tent-uptown",

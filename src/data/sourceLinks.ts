@@ -329,6 +329,12 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/71891/the-aftermath"
   },
   {
+    "id": "cour89-lindblum-town",
+    "title": "Lindblum Town — visit-specific pickups",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/maps/lindbulm_town.php"
+  },
+  {
     "id": "jegged-the-aftermath",
     "title": "Return to Lindblum Castle — Disc III walkthrough",
     "publisher": "Jegged",

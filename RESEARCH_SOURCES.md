@@ -1,3 +1,8 @@
+## Disc III Lindblum studio Ore recovery conflict (2026-12-05)
+
+- GameFAQs says to collect the earlier studio Ore during the Disc III return if it was missed.
+- Cour89's directly read, visit-indexed Lindblum page lists Ore in the studio on Disc I and Disc II, but its Disc III–IV pickup table lists Lapis Lazuli in the studio and no Ore. This is scoped table counterevidence, not proof that the active pickup is absent across releases.
+
 ## Cour89 party starting-equipment cross-check (2026-12-05)
 
 - Cour89's directly read character pages list Zidane (Leather Hat, Leather Shirt), Vivi (Leather Hat, Leather Shirt), Garnet (Silk Shirt), Eiko (Silk Shirt), and Steiner (Bronze Helm) in their initial equipment.

@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-05
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Cour89 party starting-equipment cross-check (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 865 sources)
+- **Latest content/QA milestone:** Disc III Lindblum studio Ore recovery conflict (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 866 sources)
 
 ## Goal and constraints
 
@@ -15,6 +15,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 ## Remote and local state
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` contains later unpushed source-research and QA commits. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+
+## Latest B02/B05 Disc III Lindblum studio Ore recovery conflict
+
+Cour89's visit-indexed Lindblum page lists the studio Ore on Disc I and Disc II, then lists Lapis Lazuli—but no Ore—in the Disc III–IV pickup table. Linked this timing-specific omission as counterevidence to GameFAQs' positive claim that a missed earlier studio Ore can be recovered during the Disc III return. The candidate remains `conditional`: table omission does not prove live pickup absence and release/build behavior remains unverified. Single-source item paths drop from 9 to 8; the remaining paths are five guest-equipment references and three Disc IV Burmecia recovery claims.
 
 ## Latest B05 party starting-equipment cross-check
 
