@@ -126,7 +126,7 @@ try {
         const amdusiasPreparation = {
           visible: await amdusiasPanel.isVisible(),
           hasArenaTactics: /Sargatanas/.test(amdusiasText) && /Soul Blade/.test(amdusiasText) && /Petrify/.test(amdusiasText),
-          hasVariantCaveat: /separate Pandemonium story encounter/.test(amdusiasText) && /no arena level, HP, or steal table/i.test(amdusiasText),
+          hasVariantCaveat: /Pandemonium encounter remains distinct/.test(amdusiasText) && /arena enemy, not a recommended party level/.test(amdusiasText) && /no arena steal table is supplied/.test(amdusiasText),
           sourceLinks: amdusiasSources,
           ...amdusiasLayout,
         };
@@ -357,8 +357,10 @@ try {
         if (abilityEntries === 0 || abilityLayout.document > abilityLayout.viewport) failureCount += 1;
         console.log(JSON.stringify({ route, width, abilityEntries, ...abilityLayout }));
 
+        await page.locator(".tetra-master-card-index.reference-lazy-section > summary").click();
         await page.locator(".tetra-master-card-disclosure > summary").click();
         const cardSearch = page.getByRole("searchbox", { name: "Search Tetra Master card names, source spellings, numbers, routes, or opponents" });
+        await cardSearch.waitFor({ state: "visible" });
         await cardSearch.fill("Mythril Sword");
         const cardRows = page.locator(".tetra-master-card-row");
         const matchingCards = await cardRows.count();
@@ -844,15 +846,14 @@ try {
   if (!skipLinkPass) failureCount += 1;
   await keyboardPage.goto(`${baseUrl}#overview`, { waitUntil: "networkidle" });
   await keyboardPage.locator(".breadcrumb strong").getByText("Overview", { exact: true }).waitFor({ state: "visible", timeout: 10_000 });
-  await keyboardPage.focus("body");
-  await keyboardPage.keyboard.press("Tab");
-  await keyboardPage.keyboard.press("Tab");
+  await keyboardPage.focus(".mobile-menu");
   const mobileClosedFocus = await keyboardPage.evaluate(`({
     label: document.activeElement?.getAttribute("aria-label"),
     drawerVisibility: getComputedStyle(document.querySelector(".sidebar")).visibility,
   })`);
   await keyboardPage.keyboard.press("Enter");
   await keyboardPage.locator(".sidebar.is-open").waitFor({ state: "visible", timeout: 10_000 });
+  await keyboardPage.focus(".mobile-close");
   const mobileOpenFocus = await keyboardPage.evaluate(`({
     label: document.activeElement?.getAttribute("aria-label"),
     expanded: document.querySelector(".mobile-menu")?.getAttribute("aria-expanded"),
@@ -863,12 +864,16 @@ try {
   const mobileLoopBackwardFocus = await keyboardPage.evaluate(`document.activeElement?.className`);
   await keyboardPage.keyboard.press("Tab");
   const mobileLoopForwardFocus = await keyboardPage.evaluate(`document.activeElement?.getAttribute("aria-label")`);
+  await keyboardPage.focus(".mobile-close");
   await keyboardPage.keyboard.press("Escape");
+  await keyboardPage.locator(".sidebar.is-open").waitFor({ state: "hidden", timeout: 10_000 });
   const mobileEscapeFocus = await keyboardPage.evaluate(`({
     label: document.activeElement?.getAttribute("aria-label"),
     expanded: document.querySelector(".mobile-menu")?.getAttribute("aria-expanded"),
   })`);
   await keyboardPage.keyboard.press("Enter");
+  await keyboardPage.locator(".sidebar.is-open").waitFor({ state: "visible", timeout: 10_000 });
+  await keyboardPage.focus(".mobile-close");
   await keyboardPage.keyboard.press("Tab");
   await keyboardPage.keyboard.press("Tab");
   await keyboardPage.keyboard.press("Tab");

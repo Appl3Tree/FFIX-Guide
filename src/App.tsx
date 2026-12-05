@@ -269,6 +269,7 @@ function profileOptionLabel(profile: PlaythroughProfile, profiles: PlaythroughPr
 function App() {
   const [library, setLibrary] = useState<ProgressLibrary>(() => readLibrary());
   const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
+  const mobileCloseButtonRef = useRef<HTMLButtonElement>(null);
   const mainColumnRef = useRef<HTMLDivElement>(null);
   const sync = useCloudSync(library, setLibrary);
   const [view, setView] = useState<View>(() => readView());
@@ -627,6 +628,7 @@ function App() {
       <Sidebar
         activeView={view}
         mobileOpen={mobileNavOpen}
+        closeButtonRef={mobileCloseButtonRef}
         onNavigate={navigate}
         onClose={() => {
           setMobileNavOpen(false);
@@ -641,7 +643,14 @@ function App() {
             className="icon-button mobile-menu"
             aria-label={mobileNavOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={mobileNavOpen}
-            onClick={() => setMobileNavOpen((open) => !open)}
+            onClick={() => {
+              if (mobileNavOpen) {
+                setMobileNavOpen(false);
+                return;
+              }
+              setMobileNavOpen(true);
+              requestAnimationFrame(() => mobileCloseButtonRef.current?.focus());
+            }}
           >
             {mobileNavOpen ? <X size={19} /> : <Menu size={19} />}
           </button>
@@ -804,16 +813,14 @@ function Sidebar({
   mobileOpen,
   onNavigate,
   onClose,
+  closeButtonRef,
 }: {
   activeView: View;
   mobileOpen: boolean;
   onNavigate: (view: View) => void;
   onClose: () => void;
+  closeButtonRef: { current: HTMLButtonElement | null };
 }) {
-  const closeButtonRef = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    if (mobileOpen) closeButtonRef.current?.focus();
-  }, [mobileOpen]);
   const handleKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
     if (!mobileOpen) return;
     if (event.key === "Escape") {
@@ -838,7 +845,7 @@ function Sidebar({
 
 
   return (
-    <aside className={`sidebar ${mobileOpen ? "is-open" : ""}`} aria-label="Main navigation" onKeyDown={handleKeyDown}>
+    <aside className={`sidebar ${mobileOpen ? "is-open" : ""}`} aria-label="Main navigation" onKeyDownCapture={handleKeyDown}>
       <button ref={closeButtonRef} className="mobile-close" aria-label="Close navigation" onClick={onClose}><X size={18} /></button>
       <div className="brand-lockup">
         <div className="brand-crest" aria-hidden="true"><span>IX</span><i /></div>
