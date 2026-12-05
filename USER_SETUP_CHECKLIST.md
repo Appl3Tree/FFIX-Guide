@@ -1,3 +1,5 @@
+**Latest B04 Prison Cage captive components (2026-12-05):** No owner setup changed. Added source-only Garnet and Vivi captive components to the two Prison Cage formations while preserving no-loot/no-AP and steal-provenance boundaries; no gameplay occurred.
+
 **Latest B04 published enemy-list identity coverage (2026-12-05):** No owner setup changed. The reviewed published enemy/boss identity list now has no modeled-name gaps; gameplay verification remains open.
 
 **Latest B04 remaining Steiner forms and stage Bomb (2026-12-05):** No owner setup changed. Added source-only distinct stage forms and linked Pole Room steals; no gameplay occurred.

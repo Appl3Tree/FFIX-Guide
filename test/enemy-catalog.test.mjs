@@ -122,6 +122,22 @@ test("remaining Steiner forms and stage Bomb keep form-specific loot and scripte
   assert.match(stageBomb?.strategies[0]?.detail ?? "", /not the ordinary world-map Bomb/);
   for (const pathId of ["item-path.disc-1.alexandria.steiner-pole-room-leather-hat-steal", "item-path.disc-1.alexandria.steiner-pole-room-silk-shirt-steal"]) assert.ok(itemAcquisitionPaths.some((path) => path.id === pathId));
 });
+test("Prison Cage captive components remain non-loot Game Over targets", () => {
+  const garnetEncounter = enemyEncounters.find((entry) => entry.id === "encounter.evil-forest.prison-cage-garnet");
+  const viviEncounter = enemyEncounters.find((entry) => entry.id === "encounter.evil-forest.prison-cage-vivi");
+  assert.deepEqual(garnetEncounter?.formation, [{ enemyId: "enemy.prison-cage-garnet", quantity: 1 }, { enemyId: "enemy.garnet-prison-cage-captive", quantity: 1 }]);
+  assert.deepEqual(viviEncounter?.formation, [{ enemyId: "enemy.prison-cage-vivi", quantity: 1 }, { enemyId: "enemy.vivi-prison-cage-captive", quantity: 1 }]);
+  for (const [id, hp, mp] of [["enemy.garnet-prison-cage-captive", 68, 1135], ["enemy.vivi-prison-cage-captive", 67, 1651]]) {
+    const captive = enemyRecords.find((entry) => entry.id === id);
+    assert.equal(captive?.kind, "component");
+    assert.equal(captive?.stats.find((claim) => claim.field === "HP")?.value, hp);
+    assert.equal(captive?.stats.find((claim) => claim.field === "MP")?.value, mp);
+    assert.deepEqual(captive?.steals, []);
+    assert.deepEqual(captive?.drops, []);
+    assert.equal(captive?.stats.some((claim) => claim.field === "AP"), false);
+    assert.match(captive?.strategies[0]?.detail ?? "", /Game Over/);
+  }
+});
 
 
 test("Cleyra Antlion preparation is shared by the bestiary and pre-fight chapter section", () => {

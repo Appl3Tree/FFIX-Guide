@@ -1,3 +1,8 @@
+## Prison Cage captive components (Garnet and Vivi) (2026-12-05)
+
+- Final Fantasy Wiki's separate `Garnet (boss)` and `Vivi (boss)` pages provide table-only stats for the two Prison Cage captive targets: Garnet (Level 2, 68 HP, 1,135 MP, 0 EXP/Gil) and Vivi (Level 2, 67 HP, 1,651 MP, 0 EXP/Gil), both with no AP, no steals/drops, no normal rewards, and Game Over if their HP reaches 0 (with Vivi casting automatic Fire).
+- Modeled both as `component` records inside `encounter.evil-forest.prison-cage-garnet` and `encounter.evil-forest.prison-cage-vivi` without inferring AP or loot and without contaminating the Vivi cage form's Broadsword/Leather Wrist steal provenance.
+
 ## Published FFIX enemy/boss identity-list coverage check (2026-12-05)
 
 - Compared 51 named identities from Final Fantasy Wiki's main FFIX enemy/boss list against the 197 modeled records after the Prima Vista stage additions. Normalized-name comparison returned no missing identity.

@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-05
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Running Shoes support-ability completion (188 enemies, 252 encounters, 880/880 loot slots, 2,493 paths, 422 ability claims, 804 sources)
+- **Latest content/QA milestone:** Prison Cage captive components (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 829 sources)
 
 ## Goal and constraints
 
