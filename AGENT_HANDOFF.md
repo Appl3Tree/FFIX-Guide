@@ -16,6 +16,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` contains later unpushed source-research and QA commits. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
+## Latest B04 Prison Cage captive components
+
+Added distinct Garnet and Vivi captive components to their respective Prison Cage formations. Final Fantasy Wiki supplies the table-only Level/HP/MP/EXP/Gil values and the no-AP/no-loot/Game Over boundaries; the existing cage forms retain their own stats and steal/drop provenance. Captive citations are deliberately excluded from the Vivi equipment-steal path invariant.
+
 ## Latest B04 published enemy-list identity coverage
 
 Compared the 197 modeled records against Final Fantasy Wiki’s named main FFIX enemy/boss list after completing the opening stage forms. The normalized 51-name comparison reports no absent identity. This closes only that publication-list boundary; encounter completeness, source corroboration, loot tiers, and release behavior remain partial.

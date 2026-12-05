@@ -1,3 +1,5 @@
+**Latest B04 Prison Cage captive components (2026-12-05):** Garnet and Vivi are modeled as distinct no-loot captive components in their respective Prison Cage formations. Their table-only stats and KO/Game Over conditions remain source-scoped; cage-form loot provenance remains separate.
+
 **Latest B04 published enemy-list identity coverage (2026-12-05):** The modeled 197-record bestiary has zero missing normalized identities against the reviewed 51-name Final Fantasy Wiki main enemy/boss list. This does not upgrade the catalog above partial coverage.
 
 **Latest B04 remaining Steiner forms and stage Bomb (2026-12-05):** All three opening Steiner encounters now have distinct records; the third encounter uses a separate scripted Bomb rather than the regular field form. Two Pole Room steals now have exact linked paths.

@@ -709,8 +709,8 @@ const evilForestEncounters: EnemyEncounter[] = [
     chapterId: evilForestChapterId,
     location: "Crash-site trail after Zidane reaches Vivi and Steiner",
     kind: "boss",
-    formation: [{ enemyId: "enemy.prison-cage-garnet", quantity: 1 }],
-    sourceIds: evilForestBossSources,
+    formation: [{ enemyId: "enemy.prison-cage-garnet", quantity: 1 }, { enemyId: "enemy.garnet-prison-cage-captive", quantity: 1 }],
+    sourceIds: [...evilForestBossSources, "ffwiki-garnet-captive"],
     objectiveIds: ["disc-1.evil-forest.getting-emotional"],
     missableIds: [],
     cutoffIds: [],
@@ -722,8 +722,8 @@ const evilForestEncounters: EnemyEncounter[] = [
     chapterId: evilForestChapterId,
     location: "Immediately after the Garnet rescue battle",
     kind: "boss",
-    formation: [{ enemyId: "enemy.prison-cage-vivi", quantity: 1 }],
-    sourceIds: prisonCageViviStealSources,
+    formation: [{ enemyId: "enemy.prison-cage-vivi", quantity: 1 }, { enemyId: "enemy.vivi-prison-cage-captive", quantity: 1 }],
+    sourceIds: [...prisonCageViviStealSources, "ffwiki-vivi-captive"],
     objectiveIds: ["disc-1.evil-forest.prison-cage-steals"],
     missableIds: ["missable.disc-1.evil-forest.prison-cage-steals"],
     cutoffIds: ["cutoff.evil-forest.escape"],
@@ -6139,6 +6139,10 @@ const remainingSteinerStageEnemyRecords: EnemyRecord[] = [
 
 
 
+const prisonCageCaptiveComponents: EnemyRecord[] = [
+  componentEnemy({ id: "enemy.garnet-prison-cage-captive", name: "Garnet (Prison Cage captive)", encounterIds: ["encounter.evil-forest.prison-cage-garnet"], stats: sourcedStats([["level", 2], ["HP", 68], ["MP", 1135], ["EXP", 0], ["Gil", 0]], ["ffwiki-garnet-captive"]), steals: [], drops: [], facts: [sourcedFact("type", "Humanoid and Heavy captive", ["ffwiki-garnet-captive"]), sourcedFact("attack", "KO causes Game Over", ["ffwiki-garnet-captive"])], blueMagic: [], strategies: [{ title: "Keep Garnet alive", detail: "Garnet is the first Prison Cage captive target. Restore her HP if Absorb drains it; her KO ends the battle in Game Over.", sourceIds: ["ffwiki-garnet-captive"] }], routeObjectiveIds: [], notes: ["Component only: no AP, loot, drop, or ordinary battle reward is modeled."], }, evilForestChapterId, ["ffwiki-garnet-captive"]),
+  componentEnemy({ id: "enemy.vivi-prison-cage-captive", name: "Vivi (Prison Cage captive)", encounterIds: ["encounter.evil-forest.prison-cage-vivi"], stats: sourcedStats([["level", 2], ["HP", 67], ["MP", 1651], ["EXP", 0], ["Gil", 0]], ["ffwiki-vivi-captive"]), steals: [], drops: [], facts: [sourcedFact("type", "Humanoid and Heavy captive", ["ffwiki-vivi-captive"]), sourcedFact("attack", "Automatic Fire; KO causes Game Over", ["ffwiki-vivi-captive"])], blueMagic: [], strategies: [{ title: "Keep Vivi alive", detail: "Vivi automatically casts Fire during the second Prison Cage battle. Restore his HP if Absorb drains it; his KO ends the battle in Game Over.", sourceIds: ["ffwiki-vivi-captive"] }], routeObjectiveIds: [], notes: ["Component only: no AP, loot, drop, or ordinary battle reward is modeled."], }, evilForestChapterId, ["ffwiki-vivi-captive"]),
+];
 const evilForestEnemyRecords: EnemyRecord[] = [
   chapterBoss({
     id: "enemy.prison-cage-garnet",
@@ -6204,6 +6208,7 @@ const evilForestEnemyRecords: EnemyRecord[] = [
       "GameFAQs and enemy tables list Broadsword as Common and Leather Wrist as Uncommon. Jegged reports 70%/23% per connected attempt, while Opa-Til lists 100%/25%; these rates remain source-specific.",
     ],
   }, evilForestChapterId, [...prisonCageViviStealSources, "ffwiki-prison-cage"], ["missable.disc-1.evil-forest.prison-cage-steals"], ["cutoff.evil-forest.escape"]),
+
   chapterBoss({
     id: "enemy.plant-brain",
     name: "Plant Brain",
@@ -9347,6 +9352,8 @@ const allEnemyRecords: EnemyRecord[] = [
 
 
   ...evilForestEnemyRecords,
+  ...prisonCageCaptiveComponents,
+
   ...iceCavernEnemyRecords,
   ...grottoEnemyRecords,
   ...burmeciaEnemyRecords,
@@ -9830,6 +9837,7 @@ export const enemyCatalogCoverage = {
     ...remainingSteinerStageEnemyRecords.map((enemy) => enemy.id),
 
     ...evilForestEnemyRecords.map((enemy) => enemy.id),
+    ...prisonCageCaptiveComponents.map((enemy) => enemy.id),
     ...iceCavernEnemyRecords.map((enemy) => enemy.id),
     ...grottoEnemyRecords.map((enemy) => enemy.id),
     ...burmeciaEnemyRecords.map((enemy) => enemy.id),

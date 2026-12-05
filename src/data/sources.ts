@@ -2364,6 +2364,22 @@ export const sources = [
     notes: "Independent page separating Prison Cage #12 (Garnet: Level 2, 513 HP, 1,083 MP, 0 EXP/Gil/AP, no steals/drops) and #14 (Vivi: Level 2, 533 HP, 1,186 MP, 0 EXP, 436 Gil, no displayed AP; Broadsword/Leather Wrist steals; Eye Drops 100% and Phoenix Down 37.5% drops). Corroborates both forms' Level/MP/EXP/Gil, 533 HP against Jegged's 513, and #14's drop table while leaving #14 AP single-source.",
   },
   {
+    id: "ffwiki-garnet-captive",
+    title: "Garnet (boss)",
+    publisher: "Final Fantasy Wiki",
+    url: "https://finalfantasy.fandom.com/wiki/Garnet_(boss)",
+    accessed: "2026-12-05",
+    notes: "Prison Cage captive-component table listing Garnet at Level 2, 68 HP, 1,135 MP, 0 EXP/Gil, no AP, no loot/reward, and Game Over on her KO. Used only for the captive component, not a normal hostile encounter.",
+  },
+  {
+    id: "ffwiki-vivi-captive",
+    title: "Vivi (boss)",
+    publisher: "Final Fantasy Wiki",
+    url: "https://finalfantasy.fandom.com/wiki/Vivi_(boss)",
+    accessed: "2026-12-05",
+    notes: "Prison Cage captive-component table listing Vivi at Level 2, 67 HP, 1,651 MP, 0 EXP/Gil, no AP, no loot, automatic Fire, and Game Over on his KO. Used only for the captive component, not a normal hostile encounter.",
+  },
+  {
     id: "ffwiki-plant-brain",
     title: "Plant Brain",
     publisher: "Final Fantasy Wiki",

@@ -1775,6 +1775,18 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://finalfantasy.fandom.com/wiki/Prison_Cage"
   },
   {
+    "id": "ffwiki-garnet-captive",
+    "title": "Garnet (boss)",
+    "publisher": "Final Fantasy Wiki",
+    "url": "https://finalfantasy.fandom.com/wiki/Garnet_(boss)"
+  },
+  {
+    "id": "ffwiki-vivi-captive",
+    "title": "Vivi (boss)",
+    "publisher": "Final Fantasy Wiki",
+    "url": "https://finalfantasy.fandom.com/wiki/Vivi_(boss)"
+  },
+  {
     "id": "ffwiki-plant-brain",
     "title": "Plant Brain",
     "publisher": "Final Fantasy Wiki",

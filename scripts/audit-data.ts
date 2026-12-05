@@ -6478,7 +6478,6 @@ for (const expected of prisonCageStealExpectations) {
   const item = gameItems.find((entry) => entry.id === expected.itemId);
   const expectedSources = new Set([
     ...(broadswordEnemy?.sourceIds ?? []),
-    ...(prisonCageViviEncounter?.sourceIds ?? []),
     ...(slot?.sourceIds ?? []),
   ]);
   if (!slot || !path || path.itemId !== expected.itemId || path.method !== "steal" ||

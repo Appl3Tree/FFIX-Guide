@@ -1961,6 +1961,30 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     ]
   },
   {
+    "id": "enemy.garnet-prison-cage-captive",
+    "name": "Garnet (Prison Cage captive)",
+    "sourceIds": [
+      "ffwiki-garnet-captive"
+    ],
+    "encounterIds": [
+      "encounter.evil-forest.prison-cage-garnet"
+    ],
+    "steals": [],
+    "drops": []
+  },
+  {
+    "id": "enemy.vivi-prison-cage-captive",
+    "name": "Vivi (Prison Cage captive)",
+    "sourceIds": [
+      "ffwiki-vivi-captive"
+    ],
+    "encounterIds": [
+      "encounter.evil-forest.prison-cage-vivi"
+    ],
+    "steals": [],
+    "drops": []
+  },
+  {
     "id": "enemy.cave-imp",
     "name": "Cave Imp",
     "sourceIds": [
@@ -16134,11 +16158,16 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
     "sourceIds": [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-evil-forest-71891",
-      "jegged-evil-forest"
+      "jegged-evil-forest",
+      "ffwiki-garnet-captive"
     ],
     "formation": [
       {
         "enemyId": "enemy.prison-cage-garnet",
+        "quantity": 1
+      },
+      {
+        "enemyId": "enemy.garnet-prison-cage-captive",
         "quantity": 1
       }
     ]
@@ -16151,11 +16180,16 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-evil-forest-71891",
       "jegged-evil-forest",
-      "opatil-steal-list"
+      "opatil-steal-list",
+      "ffwiki-vivi-captive"
     ],
     "formation": [
       {
         "enemyId": "enemy.prison-cage-vivi",
+        "quantity": 1
+      },
+      {
+        "enemyId": "enemy.vivi-prison-cage-captive",
         "quantity": 1
       }
     ]
