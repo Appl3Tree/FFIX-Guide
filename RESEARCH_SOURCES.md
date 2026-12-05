@@ -1,3 +1,9 @@
+## Post-Cleyra Linen Cuirass timing resolution (2026-12-05)
+
+- GameFAQs' directly labeled Disc II Lindblum shop table lists Linen Cuirass for 800 Gil on the post-Cleyra return, supporting a published opportunity before leaving Middle Lindblum.
+- Reclassified the route as `limited-window`. RPGClassics, Final Fantasy Wiki, FFUniverse, Xiamut, Neoseeker, Cour89, FFDic, Rapla, Syumimania, FFSKY, Game8, TozAnarkand, Opa-Til, and BradyGames omit the post-attack row, date Lindblum to Disc I, or lack disc timing.
+- Preserved the displayed-stock check, later Atla/South Gate/Treno item-type recovery, and unverified active-stock/release parity. No gameplay or CrossOver access occurred.
+
 ## Alexandria Linen Cuirass timing resolution (2026-12-05)
 
 - DrSlice's directly labeled Alexandria Disk 3 armory table lists Linen Cuirass for 800 Gil; Seven Heavens' search-indexed French PAL Disc III table independently reports the same localized item and price, though direct retrieval returned 403.

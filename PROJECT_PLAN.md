@@ -1,3 +1,5 @@
+**Latest B02/B05 post-Cleyra Linen Cuirass timing resolution (2026-12-05):** Reclassified GameFAQs' directly labeled 800-Gil Disc II Lindblum claim as `limited-window`. Extensive post-attack omissions and Disc I-only rows remain visible; later item-type recovery and the displayed-menu check are preserved, with active stock and release/build parity unverified.
+
 **Latest B02/B05 Alexandria Linen Cuirass timing resolution (2026-12-05):** Reclassified the 800-Gil Disc III Alexandria claim as `limited-window` using DrSlice's directly labeled table plus indexed PAL support. Extensive item/shop table omissions remain visible; active stock and release/build parity are unverified, and Treno remains documented later recovery.
 
 **Latest B02/B05 Disc IV Black Cat robe timing resolution (2026-12-05):** Reclassified Icksmehl's directly listed Silk, Magician, Glutton's, White, and Black Robe rows as source-reported `limited-window` opportunities. Cross-source English mappings and extensive table omissions remain explicit; active stock and release/build parity are unverified. Cotton Robe remains separately `window-unverified`.

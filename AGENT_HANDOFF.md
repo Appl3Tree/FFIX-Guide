@@ -16,6 +16,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `e79f21f` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
+## Latest post-Cleyra Linen Cuirass timing milestone
+
+Reclassified GameFAQs' 800-Gil Disc II post-Cleyra Lindblum Linen Cuirass route from `window-unverified` to `limited-window`. Its directly labeled shop table supports a published seller window before leaving Middle Lindblum, while many detailed item and shop tables omit the row or date Lindblum to Disc I. The guide preserves the seller conflict, displayed-stock check, and later item-type recovery at Atla, South Gate, and Treno. Active stock and release/build parity remain unverified. FFIX remains uninstalled with no CrossOver or gameplay access.
+
 ## Latest Alexandria Linen Cuirass timing milestone
 
 Reclassified the source-conflicted 800-Gil Disc III Alexandria Linen Cuirass route from `window-unverified` to `limited-window`. DrSlice directly lists the Disc III stock and Seven Heavens supplies indexed PAL corroboration; many detailed item/shop tables omit Alexandria while listing other sellers. The guide preserves that seller conflict, requires displayed-stock confirmation, and retains Treno as documented later recovery. Active stock and release/build parity remain unverified. FFIX remains uninstalled with no CrossOver or gameplay access.

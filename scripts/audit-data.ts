@@ -6113,25 +6113,25 @@ if (
 ) {
   errors.push("Needle Fork must not be attributed to the post-Cleyra Lindblum stock; preserve the source-backed Ipsen recovery route and table caveats.");
 }
-const linenCuirassPostCleyraCandidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.linen-cuirass-disc-ii-candidate");
+const linenCuirassPostCleyraPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.linen-cuirass-disc-ii-shop");
 if (
-  !linenCuirassPostCleyraCandidate || linenCuirassPostCleyraCandidate.itemId !== "game-item.linen-cuirass" ||
-  linenCuirassPostCleyraCandidate.chapterId !== "disc-2.return-to-lindblum" || linenCuirassPostCleyraCandidate.method !== "shop" ||
-  linenCuirassPostCleyraCandidate.availability !== "window-unverified" || linenCuirassPostCleyraCandidate.cost?.amount !== 800 ||
-  linenCuirassPostCleyraCandidate.shopId !== "lindblum.weapon-shop.disc-2" ||
-  !linenCuirassPostCleyraCandidate.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.cleyra-recovery-shops") ||
-  !["gamefaqs-shops-71891", "gamefaqs-items-71891", "gamefaqs-return-to-lindblum-71891"].every((sourceId) => linenCuirassPostCleyraCandidate.sourceIds.includes(sourceId)) ||
-  !linenCuirassPostCleyraCandidate.sourceIds.includes("neoseeker-lindblum-shops") ||
-  !linenCuirassPostCleyraCandidate.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
-  !linenCuirassPostCleyraCandidate.sourceIds.includes("syumimania-armor-locations") ||
-  !linenCuirassPostCleyraCandidate.conditions.includes("Syumimania's PlayStation armor list also dates Lindblum to Disc I") ||
-  !linenCuirassPostCleyraCandidate.conditions.includes("The detailed Disc II post-attack Lindblum Weapon/Armor table in Xiamut's older PlayStation FAQ also omits Linen Cuirass") ||
-  !linenCuirassPostCleyraCandidate.conditions.includes("Neoseeker's indexed Lindblum article lists Linen Cuirass") ||
-  !linenCuirassPostCleyraCandidate.conditions.includes("Items table lists Lindblum only before Cleyra") ||
-  !linenCuirassPostCleyraCandidate.conditions.includes("window-unverified candidate") ||
-  !linenCuirassPostCleyraCandidate.conditions.includes("Newer-release stock is not independently verified")
+  !linenCuirassPostCleyraPath || linenCuirassPostCleyraPath.itemId !== "game-item.linen-cuirass" ||
+  linenCuirassPostCleyraPath.chapterId !== "disc-2.return-to-lindblum" || linenCuirassPostCleyraPath.method !== "shop" ||
+  linenCuirassPostCleyraPath.availability !== "limited-window" || linenCuirassPostCleyraPath.cost?.amount !== 800 ||
+  linenCuirassPostCleyraPath.shopId !== "lindblum.weapon-shop.disc-2" ||
+  !linenCuirassPostCleyraPath.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.cleyra-recovery-shops") ||
+  !["gamefaqs-shops-71891", "gamefaqs-items-71891", "gamefaqs-return-to-lindblum-71891"].every((sourceId) => linenCuirassPostCleyraPath.sourceIds.includes(sourceId)) ||
+  !linenCuirassPostCleyraPath.sourceIds.includes("neoseeker-lindblum-shops") ||
+  !linenCuirassPostCleyraPath.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
+  !linenCuirassPostCleyraPath.sourceIds.includes("syumimania-armor-locations") ||
+  !linenCuirassPostCleyraPath.conditions.includes("directly labeled Disc II Shops table") ||
+  !linenCuirassPostCleyraPath.conditions.includes("source-reported limited seller window") ||
+  !linenCuirassPostCleyraPath.conditions.includes("substantial seller conflict") ||
+  !linenCuirassPostCleyraPath.conditions.includes("buy only if the displayed stock confirms it") ||
+  !linenCuirassPostCleyraPath.conditions.includes("Atla, South Gate, and Treno remain documented item-type recovery") ||
+  !linenCuirassPostCleyraPath.conditions.includes("active stock and release/build parity remain unverified")
 ) {
-  errors.push("The post-Cleyra Linen Cuirass Lindblum listing must remain a source-conflict candidate at 800 Gil and link to the displayed-stock checkpoint.");
+  errors.push("The post-Cleyra Linen Cuirass Lindblum listing must retain its source-reported limited window, seller conflict, recovery routes, and displayed-stock checkpoint.");
 }
 const cleyraGoldHelmRecovery = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.card-tournament.cleyra-recovery.gold-helm-treno-shop");
 if (!cleyraGoldHelmRecovery || cleyraGoldHelmRecovery.itemId !== "game-item.gold-helm" || cleyraGoldHelmRecovery.chapterId !== "disc-3.card-tournament" || cleyraGoldHelmRecovery.availability !== "repeatable" || cleyraGoldHelmRecovery.cost?.amount !== 1800 || !cleyraGoldHelmRecovery.sourceIds.includes("gamefaqs-shops-71891") || !cleyraGoldHelmRecovery.sourceIds.includes("rpgclassics-shops") || !cleyraGoldHelmRecovery.conditions.includes("newer releases")) {
@@ -9144,37 +9144,32 @@ if (discIIGateWindowPathSpecs.some(([pathId, itemId, price]) => {
 })) {
   errors.push("The four GameFAQs Disc II Dragon's Gate equipment routes must retain their source-reported seller window, return-stock objective, price, and item/source links while leaving live stock uncertain.");
 }
-const linenCuirassDisc2Candidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.linen-cuirass-disc-ii-candidate");
+const linenCuirassDisc2Path = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.linen-cuirass-disc-ii-shop");
 const linenCuirassRecoveryObjective = objectivesById.get("disc-2.return-to-lindblum.cleyra-recovery-shops");
 const linenCuirassRecoverySection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.return-to-lindblum")?.sections.find((section) => section.id === "return-lindblum-business-district");
 const linenCuirassRecoveryStep = linenCuirassRecoverySection?.steps.find((step) => step.id === "return-lindblum-shop-preparation");
 const multinaRacketDisc2RecoveryPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.cleyra-recovery.multina-racket");
 if (
-  !linenCuirassDisc2Candidate ||
-  linenCuirassDisc2Candidate.availability !== "window-unverified" ||
-  linenCuirassDisc2Candidate.cost?.amount !== 800 ||
-  !linenCuirassDisc2Candidate.conditions.includes("GameFAQs' Disc II Shops table lists Linen Cuirass for 800 Gil") ||
-  !linenCuirassDisc2Candidate.conditions.includes("RPGClassics' post-attack Lindblum Dragoos table, Final Fantasy Wiki's Disc II Dragoos table, and FFUniverse's Swedish PlayStation guide's later post-Brahne Disc II Lindblum weapon table omit it") ||
-  !linenCuirassDisc2Candidate.conditions.includes("Caves of Narshe's Disc II Lindblum listings also omit it, while its Atla and Treno lists include the item for 800 Gil") ||
-  !linenCuirassDisc2Candidate.conditions.includes("Cour89's Japanese Lindblum table lists Linen Cuirass for 800 Gil in Disc I but omits it from the Disc II Dragoos inventory") ||
-  !linenCuirassDisc2Candidate.conditions.includes("FFDic's Japanese item entry gives 800 Gil and lists Lindblum as Disc I only") ||
-  !linenCuirassDisc2Candidate.conditions.includes("direct retrieval returned a cache miss") ||
-  !linenCuirassDisc2Candidate.conditions.includes("Rapla's Japanese armor table gives the Linen Cuirass sale for 800 Gil at Lindblum on Disc I only") ||
-  !linenCuirassDisc2Candidate.conditions.includes("FFSKY's search-indexed 2004 Japanese armor matrix also marks Linen Cuirass at Lindblum's Disc I weapon shop but not its separately labeled Disc II shop") ||
-  !linenCuirassDisc2Candidate.conditions.includes("FFUniverse's Swedish PlayStation guide's later post-Brahne Disc II Lindblum weapon table omit it") ||
-  !linenCuirassDisc2Candidate.conditions.includes("BradyGames' official guide page 114 places a Dragoos' Weapon Shop table in its Disc Two Lindblum in Ruins section") ||
-  !linenCuirassDisc2Candidate.sourceIds.includes("bradygames-ffix-official-guide") ||
-  !linenCuirassDisc2Candidate.conditions.includes("buy only if the displayed stock confirms it") ||
-  !linenCuirassDisc2Candidate.sourceIds.includes("rpgclassics-shops") ||
-  !linenCuirassDisc2Candidate.sourceIds.includes("ffwiki-lindblum") ||
-  !linenCuirassDisc2Candidate.sourceIds.includes("cavesofnarshe-ff9-disc-2-map") ||
-  !linenCuirassDisc2Candidate.sourceIds.includes("ffuniverse-ff9-guide") ||
-  !linenCuirassDisc2Candidate.sourceIds.includes("cour89-lindblum-shops") ||
-  !linenCuirassDisc2Candidate.sourceIds.includes("ffdic-linen-cuirass") ||
-  !linenCuirassDisc2Candidate.sourceIds.includes("ffsky-armor-shops") ||
-  !linenCuirassDisc2Candidate.sourceIds.includes("rapla-ff9-armor") ||
-  !linenCuirassDisc2Candidate.sourceIds.includes("syumimania-armor-locations") ||
-  !linenCuirassDisc2Candidate.sourceIds.includes("papastew-ff9-armor") ||
+  !linenCuirassDisc2Path ||
+  linenCuirassDisc2Path.availability !== "limited-window" ||
+  linenCuirassDisc2Path.cost?.amount !== 800 ||
+  !linenCuirassDisc2Path.conditions.includes("directly labeled Disc II Shops table lists Linen Cuirass for 800 Gil") ||
+  !linenCuirassDisc2Path.conditions.includes("source-reported limited seller window") ||
+  !linenCuirassDisc2Path.conditions.includes("substantial seller conflict") ||
+  !linenCuirassDisc2Path.conditions.includes("Atla, South Gate, and Treno remain documented item-type recovery") ||
+  !linenCuirassDisc2Path.conditions.includes("active stock and release/build parity remain unverified") ||
+  !linenCuirassDisc2Path.sourceIds.includes("bradygames-ffix-official-guide") ||
+  !linenCuirassDisc2Path.conditions.includes("buy only if the displayed stock confirms it") ||
+  !linenCuirassDisc2Path.sourceIds.includes("rpgclassics-shops") ||
+  !linenCuirassDisc2Path.sourceIds.includes("ffwiki-lindblum") ||
+  !linenCuirassDisc2Path.sourceIds.includes("cavesofnarshe-ff9-disc-2-map") ||
+  !linenCuirassDisc2Path.sourceIds.includes("ffuniverse-ff9-guide") ||
+  !linenCuirassDisc2Path.sourceIds.includes("cour89-lindblum-shops") ||
+  !linenCuirassDisc2Path.sourceIds.includes("ffdic-linen-cuirass") ||
+  !linenCuirassDisc2Path.sourceIds.includes("ffsky-armor-shops") ||
+  !linenCuirassDisc2Path.sourceIds.includes("rapla-ff9-armor") ||
+  !linenCuirassDisc2Path.sourceIds.includes("syumimania-armor-locations") ||
+  !linenCuirassDisc2Path.sourceIds.includes("papastew-ff9-armor") ||
   !gameItems.find((item) => item.id === "game-item.linen-cuirass")?.sourceIds.includes("rpgclassics-shops") ||
   !gameItems.find((item) => item.id === "game-item.linen-cuirass")?.sourceIds.includes("bradygames-ffix-official-guide") ||
   !gameItems.find((item) => item.id === "game-item.linen-cuirass")?.sourceIds.includes("ffwiki-lindblum") ||
@@ -9201,7 +9196,7 @@ if (
   !linenCuirassRecoverySection?.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
   !linenCuirassRecoverySection?.sourceIds.includes("papastew-ff9-armor") ||
   !linenCuirassRecoverySection?.sourceIds.includes("syumimania-armor-locations") ||
-  !linenCuirassRecoveryStep?.detail?.includes("source-disputed, window-unverified candidate and buy only if it appears in the displayed stock") ||
+  !linenCuirassRecoveryStep?.detail?.includes("source-reported limited window before leaving Middle Lindblum, while preserving the substantial seller conflict; buy only if it appears in the displayed stock") ||
   !linenCuirassRecoveryStep?.detail?.includes("Caves of Narshe's Disc II map also omits Linen Cuirass from its Lindblum listings while listing it for 800 Gil at Atla and Treno") ||
   !linenCuirassRecoveryStep?.detail?.includes("FFUniverse's Swedish PlayStation guide lists Linen Cuirass in its first-visit Lindblum table, then omits it from its detailed post-Brahne Disc II weapon-shop table") ||
   !linenCuirassRecoveryStep?.detail?.includes("Cour89's Japanese Lindblum table lists the 800-Gil item in Disc I but omits it from the Disc II Dragoos inventory") ||
@@ -11889,7 +11884,7 @@ const game8LindblumShopObjectives = game8LindblumShopObjectiveIds.map((objective
 const game8LindblumShopSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.return-to-lindblum")
   ?.sections.find((section) => section.id === "return-lindblum-business-district");
 const game8LindblumShopStep = game8LindblumShopSection?.steps.find((step) => step.id === "return-lindblum-shop-preparation");
-const game8LindblumLinenCuirass = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.linen-cuirass-disc-ii-candidate");
+const game8LindblumLinenCuirass = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.linen-cuirass-disc-ii-shop");
 if (!game8LindblumPostAttackSource?.url.includes("game8.jp/ff9/325671") ||
   !game8LindblumPostAttackSource.notes.includes("28 weapon/armor products and eight supplies") ||
   !game8LindblumPostAttackSource.notes.includes("Game8 does not name Alice as the seller") ||
@@ -11929,9 +11924,9 @@ if (!game8LindblumPostAttackSource?.url.includes("game8.jp/ff9/325671") ||
   !game8LindblumShopStep?.text.includes("GameFAQs lists eight supplies in Alice's Disc II stock") ||
   !game8LindblumShopStep.text.includes("Game8 lists supplies in a generic item-shop table but does not name Alice") ||
   !game8LindblumShopStep?.detail?.includes("Game8 omits Linen Cuirass") ||
-  !game8LindblumLinenCuirass || game8LindblumLinenCuirass.availability !== "window-unverified" ||
+  !game8LindblumLinenCuirass || game8LindblumLinenCuirass.availability !== "limited-window" ||
   !game8LindblumLinenCuirass.sourceIds.includes("game8-lindblum-post-attack") ||
-  !game8LindblumLinenCuirass.conditions?.includes("Game8's directly accessible post-attack Disc II table also omits Linen Cuirass from weapon/armor sales")) {
+  !game8LindblumLinenCuirass.conditions?.includes("Game8") || !game8LindblumLinenCuirass.conditions.includes("omits this row from post-attack stock")) {
   errors.push("Game8's post-attack Lindblum table must crosswalk its 28 equipment products and eight supplies to sourced paths, retain the Stardust Rod price conflict, and keep Linen Cuirass and displayed stock unresolved.");
 }
 const ritualHatItem = gameItems.find((item) => item.id === "game-item.ritual-hat" && item.category === "equipment");

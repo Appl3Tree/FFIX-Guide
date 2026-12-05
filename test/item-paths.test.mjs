@@ -532,7 +532,7 @@ test("Game8's post-attack Lindblum table crosswalks all 36 listed shop products"
     "game-item.chain-plate", "game-item.mythril-vest", "game-item.chain-mail", "game-item.mythril-armor",
   ];
   const lindblumDiscIIShopWindowPaths = shopPaths.filter((path) => lindblumDiscIIShopWindowItemIds.includes(path.itemId));
-  const linenCuirass = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.linen-cuirass-disc-ii-candidate");
+  const linenCuirass = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.return-to-lindblum.linen-cuirass-disc-ii-shop");
   const objectiveIds = ["disc-2.return-to-lindblum.optional-shop-stock", "disc-2.return-to-lindblum.cleyra-recovery-shops"];
   const lindblumObjectives = objectives.filter((objective) => objectiveIds.includes(objective.id));
   const section = walkthroughChapters.find((chapter) => chapter.areaId === "disc-2.return-to-lindblum")
@@ -586,9 +586,9 @@ test("Game8's post-attack Lindblum table crosswalks all 36 listed shop products"
   const softPath = shopPaths.find((path) => path.itemId === "game-item.soft");
   assert.ok(softPath?.sourceIds.includes("game8-gold-needle"));
   assert.ok(softPath?.sourceIds.includes("ffwiki-translations"));
-  assert.equal(linenCuirass?.availability, "window-unverified");
+  assert.equal(linenCuirass?.availability, "limited-window");
   assert.equal(linenCuirass?.sourceIds.includes("game8-lindblum-post-attack"), true);
-  assert.match(linenCuirass?.conditions ?? "", /Game8's directly accessible post-attack Disc II table also omits Linen Cuirass.*table-only counterevidence/);
+  assert.match(linenCuirass?.conditions ?? "", /Game8.*omits this row from post-attack stock/);
   assert.equal(lindblumObjectives.length, 2);
   assert.ok(lindblumObjectives.every((objective) => objective.sourceIds.includes("game8-lindblum-post-attack")));
   assert.ok(section?.sourceIds.includes("game8-lindblum-post-attack"));
@@ -3896,7 +3896,7 @@ test("Atla, Treno, Lindblum, Black Mage Village, and Esto Gaza shop paths link t
 });
 
 test("post-Cleyra Linen Cuirass stock preserves the Lindblum source conflict", () => {
-  const path = itemAcquisitionPaths.find((entry) => entry.id === "item-path.disc-2.return-to-lindblum.linen-cuirass-disc-ii-candidate");
+  const path = itemAcquisitionPaths.find((entry) => entry.id === "item-path.disc-2.return-to-lindblum.linen-cuirass-disc-ii-shop");
   const item = gameItems.find((entry) => entry.id === "game-item.linen-cuirass");
   const objective = objectives.find((entry) => entry.id === "disc-2.return-to-lindblum.cleyra-recovery-shops");
   const chapter = walkthroughChapters.find((entry) => entry.areaId === "disc-2.return-to-lindblum");
@@ -3910,14 +3910,14 @@ test("post-Cleyra Linen Cuirass stock preserves the Lindblum source conflict", (
 
   assert.ok(path);
   assert.equal(path?.itemId, "game-item.linen-cuirass");
-  assert.equal(path?.availability, "window-unverified");
+  assert.equal(path?.availability, "limited-window");
   assert.equal(path?.chapterId, "disc-2.return-to-lindblum");
   assert.equal(path?.shopId, "lindblum.weapon-shop.disc-2");
   assert.equal(path?.cost?.amount, 800);
-  assert.match(path?.conditions ?? "", /GameFAQs' Disc II Shops table lists Linen Cuirass for 800 Gil/);
-  assert.match(path?.conditions ?? "", /RPGClassics' post-attack Lindblum Dragoos table, Final Fantasy Wiki's Disc II Dragoos table, and FFUniverse's Swedish PlayStation guide's later post-Brahne Disc II Lindblum weapon table omit it/);
-  assert.match(path?.conditions ?? "", /Cour89's Japanese Lindblum table lists Linen Cuirass for 800 Gil in Disc I but omits it from the Disc II Dragoos inventory/);
+  assert.match(path?.conditions ?? "", /directly labeled Disc II Shops table lists Linen Cuirass for 800 Gil/);
+  assert.match(path?.conditions ?? "", /substantial seller conflict/);
   assert.match(path?.conditions ?? "", /buy only if the displayed stock confirms it/);
+  assert.match(path?.conditions ?? "", /active stock and release\/build parity remain unverified/);
   assert.ok(path?.walkthroughObjectiveIds?.includes("disc-2.return-to-lindblum.cleyra-recovery-shops"));
   assert.ok(requiredSources.every((sourceId) => path?.sourceIds.includes(sourceId)));
   assert.ok(requiredSources.every((sourceId) => item?.sourceIds.includes(sourceId)));
@@ -3925,13 +3925,13 @@ test("post-Cleyra Linen Cuirass stock preserves the Lindblum source conflict", (
   assert.ok(requiredSources.every((sourceId) => section?.sourceIds.includes(sourceId)));
   assert.match(rpgClassics?.notes ?? "", /post-attack Disc II Lindblum Dragoos table omits Linen Cuirass/);
   assert.match(ffwiki?.notes ?? "", /omits it from the Disc II Dragoos' Weapon Shop list/);
-  assert.match(path?.conditions ?? "", /Neoseeker's indexed Lindblum article lists Linen Cuirass.*separate Disc II Dragoos' Weapon Shop table/);
+  assert.match(path?.conditions ?? "", /Neoseeker.*omits this row from post-attack stock/);
   assert.match(neoseeker?.notes ?? "", /lists Linen Cuirass for 800 Gil in the general Dragoos' Armory table but omits it from the separate Disc II/);
   assert.match(neoseeker?.notes ?? "", /returned 403/);
   assert.match(cour89?.notes ?? "", /Disc I table also lists Linen Cuirass for 800 Gil, while the Disc II table omits it/);
   assert.match(cour89?.notes ?? "", /omission does not prove absence/);
   assert.match(step?.detail ?? "", /Cour89's Japanese Lindblum table lists the 800-Gil item in Disc I but omits it from the Disc II Dragoos inventory/);
-  assert.match(step?.detail ?? "", /source-disputed, window-unverified candidate and buy only if it appears in the displayed stock/);
+  assert.match(step?.detail ?? "", /source-reported limited window before leaving Middle Lindblum, while preserving the substantial seller conflict; buy only if it appears in the displayed stock/);
   for (const sourceId of path?.sourceIds ?? []) {
     assert.ok(sources.some((source) => source.id === sourceId), `${path?.id} references known source ${sourceId}`);
   }
