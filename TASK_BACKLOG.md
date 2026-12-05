@@ -1,3 +1,5 @@
+**Latest B09 compact route-citation payload (2026-12-05):** Route/Walkthrough/ATE/Missables now load generated 141.95-kB compact citations rather than the 634.09-kB full source register. Publisher labels are retained; browser network proof rejects the full source chunk. Generator/audit parity covers ID/title/publisher/URL.
+
 **Latest B04 Friendly Creature AP completion (2026-12-05):** Cross-checked the remaining Mu/Ghost/Ladybird/Yeti/Garuda AP rewards with RPGClassics' request/reward table. All nine friendly exchanges now have structured multi-source AP claims without importing unsupported battle stats.
 
 **Latest B04 Friendly Feather Circle AP modeling (2026-12-05):** Modeled the cross-checked 30 AP friendly quest reward from two dedicated sources without adding unsupported combat stats or merging the hostile form.

@@ -162,9 +162,9 @@ const missableIds = new Set(missables.map((missable) => missable.id));
 const sourceLinkById = new Map(sourceLinks.map((source) => [source.id, source] as const));
 if (sourceLinks.length !== sources.length || sources.some((source) => {
   const link = sourceLinkById.get(source.id);
-  return !link || link.title !== source.title || link.url !== source.url;
+  return !link || link.title !== source.title || link.publisher !== source.publisher || link.url !== source.url;
 })) {
-  errors.push("Compact citation links must mirror every source ID, title, and URL in the full source register.");
+  errors.push("Compact citation links must mirror every source ID, title, publisher, and URL in the full source register.");
 }
 const gameItemById = new Map(gameItems.map((item) => [item.id, item] as const));
 const enemyLootItemIds = new Set(enemyRecords.flatMap((enemy) => [

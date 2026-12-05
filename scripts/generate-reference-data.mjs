@@ -3,6 +3,8 @@ import { enemyEncounters, enemyRecords } from "../src/data/enemies.ts";
 import { actionAbilityMastery } from "../src/data/abilityMastery.ts";
 import { equipmentAbilityChapterIds } from "../src/data/equipmentAbilityChapters.ts";
 import { equipmentAbilityClaims, gameItems, itemAcquisitionPaths } from "../src/data/items.ts";
+import { sources } from "../src/data/sources.ts";
+
 
 const itemEnemyRecords = enemyRecords.map(({ id, name, sourceIds, encounterIds, steals, drops }) => ({
   id,
@@ -61,9 +63,13 @@ const sortedBlueMagicTeachersByAbility = Object.fromEntries(
 
 const itemIndexSource = `// Generated from enemies.ts. Run npm run generate:reference-data after changing bestiary records.\nimport type { EnemyEncounter, EnemyRecord } from "./enemies.ts";\n\nexport type ItemEnemyRecord = Pick<EnemyRecord, "id" | "name" | "sourceIds" | "encounterIds" | "steals" | "drops">;\nexport type ItemEnemyEncounter = Pick<EnemyEncounter, "id" | "chapterId" | "location" | "sourceIds" | "formation">;\n\nexport const itemEnemyRecords: ItemEnemyRecord[] = ${JSON.stringify(itemEnemyRecords, null, 2)};\n\nexport const itemEnemyEncounters: ItemEnemyEncounter[] = ${JSON.stringify(itemEnemyEncounters, null, 2)};\n`;
 const blueMagicIndexSource = `// Generated from enemies.ts. Run npm run generate:reference-data after changing Blue Magic teachers.\nimport type { BlueMagicTeacher } from "./blueMagicMastery.ts";\n\nexport const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = ${JSON.stringify(sortedBlueMagicTeachersByAbility, null, 2)};\n`;
+const sourceLinkRecords = sources.map(({ id, title, publisher, url }) => ({ id, title, publisher, url }));
+const sourceLinksSource = `// Generated from sources.ts. Run npm run generate:reference-data after changing the source register.\nimport type { GuideSource } from "./sources.ts";\n\n/** Compact citation labels for views that need display links but not full research notes. */\nexport type SourceLink = Pick<GuideSource, "id" | "title" | "publisher" | "url">;\nexport const sourceLinks: SourceLink[] = ${JSON.stringify(sourceLinkRecords, null, 2)};\n`;
+
 
 await writeFile(new URL("../src/data/itemEnemyIndex.ts", import.meta.url), itemIndexSource);
 await writeFile(new URL("../src/data/blueMagicTeacherIndex.ts", import.meta.url), blueMagicIndexSource);
+await writeFile(new URL("../src/data/sourceLinks.ts", import.meta.url), sourceLinksSource);
 const claimItemIds = new Set(equipmentAbilityClaims.map((claim) => claim.itemId));
 const actionEquipmentNames = new Set(actionAbilityMastery.flatMap((entry) => entry.equipmentNames));
 const abilityEquipmentItems = gameItems

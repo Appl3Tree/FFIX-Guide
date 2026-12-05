@@ -59,7 +59,7 @@ import {
   type WalkthroughChapter,
   type WalkthroughStepKind,
 } from "./data/guide";
-import type { GuideSource } from "./data/sources";
+import type { SourceLink } from "./data/sourceLinks";
 import { CloudSyncControl } from "./components/CloudSyncControl.tsx";
 import { PageHeading } from "./components/PageHeading";
 import type { AppView } from "./domain/navigation";
@@ -273,7 +273,7 @@ function App() {
   const mainColumnRef = useRef<HTMLDivElement>(null);
   const sync = useCloudSync(library, setLibrary);
   const [view, setView] = useState<View>(() => readView());
-  const [guideSources, setGuideSources] = useState<readonly GuideSource[] | null>(null);
+  const [guideSources, setGuideSources] = useState<readonly SourceLink[] | null>(null);
   const [sourceLoadError, setSourceLoadError] = useState(false);
   const [search, setSearch] = useState("");
   const [walkthroughChapters, setWalkthroughChapters] = useState<WalkthroughChapter[] | null>(null);
@@ -318,7 +318,7 @@ function App() {
 
   useEffect(() => {
     if (!shouldLoadSources || guideSources || sourceLoadError) return;
-    import("./data/sources").then(({ sources: records }) => {
+    import("./data/sourceLinks").then(({ sourceLinks: records }) => {
       setGuideSources(records);
     }).catch(() => {
       setSourceLoadError(true);
@@ -1235,7 +1235,7 @@ function ExcaliburTimer({ profile, onRecordCheckpoint }: {
 
 function AteTracker({ profile, sources, onToggle, onOpenChapter }: {
   profile: PlaythroughProfile;
-  sources: readonly GuideSource[];
+  sources: readonly SourceLink[];
   onToggle: (id: string) => void;
   onOpenChapter: (chapterId: string) => void;
 }) {
@@ -1374,7 +1374,7 @@ function AteTracker({ profile, sources, onToggle, onOpenChapter }: {
 
 function RouteMap({ profile, sources, onOpenChapter, onSetCurrentArea }: {
   profile: PlaythroughProfile;
-  sources: readonly GuideSource[];
+  sources: readonly SourceLink[];
   onOpenChapter: (chapterId: string) => void;
   onSetCurrentArea: (chapterId: string) => void;
 }) {
@@ -1514,7 +1514,7 @@ function RouteMap({ profile, sources, onOpenChapter, onSetCurrentArea }: {
 function Walkthrough({ searchChapters, profile, sources, search, onClearSearch, onNavigate, onToggleObjective, onSetCurrentArea, onAcknowledgeWarning }: {
   searchChapters: WalkthroughChapter[];
   profile: PlaythroughProfile;
-  sources: readonly GuideSource[];
+  sources: readonly SourceLink[];
   search: string;
   onClearSearch: () => void;
   onNavigate: (view: View) => void;
@@ -1702,7 +1702,7 @@ function Walkthrough({ searchChapters, profile, sources, search, onClearSearch, 
   );
 }
 
-function Missables({ profile, sources, onToggle, onAcknowledgeWarning }: { profile: PlaythroughProfile; sources: readonly GuideSource[]; onToggle: (id: string) => void; onAcknowledgeWarning: (warningId: string) => void }) {
+function Missables({ profile, sources, onToggle, onAcknowledgeWarning }: { profile: PlaythroughProfile; sources: readonly SourceLink[]; onToggle: (id: string) => void; onAcknowledgeWarning: (warningId: string) => void }) {
   const records = applicableMissables(profile);
   const excludedRecords = missables.filter((record) => !missableAppliesToProfile(record, profile));
   const trackedObjectiveIds = new Set(records.map((record) => record.objectiveId));
