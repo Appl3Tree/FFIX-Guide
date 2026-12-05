@@ -1,3 +1,5 @@
+**Latest B09 true-browser-zoom capability check (2026-12-05):** Tested `Control++` five times in headless Chromium. No layout or scale metric changed, so the environment cannot exercise actual browser-UI zoom. This confirms neither a true-zoom pass nor a defect; retain existing root-text reflow evidence and keep interactive zoom/screen-reader/device review open.
+
 **Latest B02/B05 Disc III Ipsen Coronet timing resolution (2026-12-05):** Separated the directly dated Disc III opportunity from active stock and Disc IV certainty. The route is now `limited-window`, preserving seller conflicts, cross-language mapping limits, the displayed-stock check, and Moorock recovery.
 
 **Latest B04/B05 Disc II Mistodon downhill timing resolution (2026-12-05):** Separated GameFAQs' reported downhill opportunity from repeatability certainty. Its five steal/drop paths now use `limited-window`; Final Fantasy Wiki, Kouryaku.red, and EliteGrindLab conflicts remain explicit, and no farming, reset, total-encounter, or missed-steal recovery claim is added.

@@ -16,6 +16,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `e79f21f` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
+## Latest B09 true-browser-zoom capability check
+
+Tried Chromium's `Control++` shortcut five times against the built local preview. `innerWidth`, `outerWidth`, `devicePixelRatio`, and `visualViewport.scale` remained `1365`, `1365`, `1.25`, and `1`; the headless browser does not expose browser-UI zoom. This is not a true 200% browser-zoom result and no layout defect was observed. The existing 200% root-text-resize/reflow review remains the available local evidence; manual browser-UI zoom, screen-reader, and physical-device verification still require an interactive environment.
+
 ## Latest Disc III Ipsen Coronet timing milestone
 
 Reclassified the 4,400-Gil Kumool's Mogshop Coronet route from `window-unverified` to `limited-window`. GameFAQs Shops and Final Fantasy Online list the seller/price, and DrSlice directly classifies Kumool's shop as Disc III. The guide preserves GameFAQs Items/RPGClassics and other Disc III/IV shop-table omissions, the cross-language TozAnarkand mapping caveat, the displayed-stock check, and Moorock's Bran Bal/Pandemonium recovery. Active stock and Disc IV continuation remain unverified. FFIX remains uninstalled with no CrossOver or gameplay access.
