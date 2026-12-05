@@ -4700,13 +4700,16 @@ for (const record of androidAchievements) {
     errors.push(`${record.objectiveId} must preserve the 83-vs-85 mobile catalog source boundary.`);
   }
 }
+const androidScopedCorroborationSourceId = "gamefaqs-android-achievements";
+for (const record of [androidBackstabber, androidMovieCritic]) {
+  if (!record?.corroboratingSourceIds?.includes(androidScopedCorroborationSourceId)) {
+    errors.push(`${record?.objectiveId ?? "Android scoped achievement"} must retain Android-specific GameFAQs corroboration.`);
+  }
+}
 const platformAchievementObjectives = objectives.filter((objective) => objective.id.startsWith("achievement."));
 const singleSourcePlatformObjectives = platformAchievementObjectives.filter((objective) => objective.sourceIds.length === 1);
-if (JSON.stringify(singleSourcePlatformObjectives.map((objective) => objective.id).sort()) !== JSON.stringify([
-  "achievement.android.backstabber",
-  "achievement.android.movie-critic",
-])) {
-  errors.push("Only Android Backstabber and Movie Critic may remain single-source platform achievement objectives because Final Fantasy Wiki reports 83 generic mobile criteria while Exophase reports 85 Android criteria.");
+if (singleSourcePlatformObjectives.length !== 0) {
+  errors.push(`All platform achievement objectives need multi-source provenance; found ${singleSourcePlatformObjectives.map((objective) => objective.id).join(", ")}.`);
 }
 
 for (const objective of objectives) {

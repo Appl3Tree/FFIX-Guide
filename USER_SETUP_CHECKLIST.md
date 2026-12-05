@@ -1,3 +1,5 @@
+**Latest B03 Android achievement provenance completion (2026-12-05):** No owner setup changed. GameFAQs' Android catalog now independently corroborates Backstabber and Movie Critic alongside Exophase, closing the final two single-source platform objectives while preserving the generic-mobile conflict. Direct Android unlock testing remains open.
+
 **Latest B03 Steam native-identifier boundary review (2026-12-05):** No owner setup changed. Public Steam/SteamDB and guide pages still expose display names only. Closing native Steamworks IDs requires owner-authorized Steam Web API schema access; local guide IDs remain intentionally distinct.
 
 **Latest B05/B06 Running Shoes ability completion (2026-12-05):** No owner setup changed. Added source-backed Running Shoes Auto-Haste/Auto-Potion claims and a guard requiring equipment coverage for every modeled Support Ability. Generated index, focused tests, typecheck, and audit pass; no gameplay occurred.

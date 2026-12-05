@@ -6301,6 +6301,15 @@ export const sources = [
     notes: "Equipment cross-check listing Running Shoes as teaching Auto-Haste, Auto-Potion, and Haste. RPGClassics independently lists Running Shoes for Auto-Haste, while GameFAQs/Xenomic lists all three abilities; these are published equipment-table claims, not direct current-release verification.",
   },
 
+  {
+    id: "gamefaqs-android-achievements",
+    title: "Final Fantasy IX Android achievements",
+    publisher: "GameFAQs",
+    url: "https://gamefaqs.gamespot.com/android/184918-final-fantasy-ix/cheats",
+    accessed: "2026-12-05",
+    notes: "Android-specific achievement catalog listing Backstabber (receive 30 back attacks) and Movie Critic (view 79 Active Time Events) alongside the shared mobile/Steam criteria. This independently corroborates the two Exophase Android rows that the generic Final Fantasy Wiki mobile table omits; it does not verify sign-in, unlock timing, or current-device behavior.",
+  },
+
 ] as const;
 
 export type GuideSource = (typeof sources)[number];

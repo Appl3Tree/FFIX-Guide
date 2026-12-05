@@ -3884,4 +3884,10 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://finalfantasy.fandom.com/wiki/Running_Shoes_(Final_Fantasy_IX)"
   },
 
+  {
+    "id": "gamefaqs-android-achievements",
+    "title": "Final Fantasy IX Android achievements",
+    "url": "https://gamefaqs.gamespot.com/android/184918-final-fantasy-ix/cheats"
+  },
+
 ];

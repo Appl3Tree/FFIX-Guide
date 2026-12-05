@@ -1,3 +1,8 @@
+## Android Backstabber/Movie Critic catalog reconciliation (2026-12-05)
+
+- GameFAQs' Android-specific FFIX achievements page independently lists Backstabber (receive 30 back attacks) and Movie Critic (view 79 ATEs), matching Exophase's 85-entry Google Play catalog.
+- Added this only to those two Android records. Final Fantasy Wiki's generic mobile table still reports 83 criteria and calls the pair Steam additions, so it remains excluded rather than falsely resolving the publisher disagreement. This closes provenance, not direct Android sign-in or unlock verification.
+
 ## Steam native achievement identifier boundary (2026-12-05)
 
 - Rechecked Steam Community's FFIX achievement page, SteamDB's indexed stats page, GameFAQs, Gamer Guides, and the registered Steamworks documentation. Publicly retrievable results expose displayed names/descriptions and the 85-entry count, not the per-achievement Steamworks API names.

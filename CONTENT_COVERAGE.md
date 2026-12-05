@@ -1,3 +1,5 @@
+**Latest B03 Android achievement provenance completion (2026-12-05):** Android Backstabber and Movie Critic now have platform-specific corroboration from GameFAQs alongside Exophase. The conflicting Final Fantasy Wiki generic-mobile table stays excluded. All 356 platform achievement objectives now have multi-source provenance; direct service unlock behavior remains open.
+
 **Latest B03 Steam native-identifier boundary review (2026-12-05):** Public sources still support the 85-entry display catalog but do not expose authoritative Steamworks API names. Stable local IDs remain deliberately separate; authenticated owner/API metadata is required to close native-ID verification.
 
 **Latest B05/B06 Running Shoes ability completion (2026-12-05):** Running Shoes now carries Auto-Haste and Auto-Potion claims in addition to Haste, using GameFAQs/Xenomic, RPGClassics, and Final Fantasy Wiki with source-specific roles. All 63 modeled Support Ability names now have at least one equipment claim. The compact Ability index contains 422 claims; focused tests and the 0-error audit pass.

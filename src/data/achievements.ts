@@ -397,8 +397,9 @@ function buildMobileCatalog(platform: "ios" | "android", sourceId: string): Plat
     objectiveId: `achievement.${platform}.${achievement.id}`,
     sourceId,
     corroboratingSourceIds: platform === "android" && iosExcludedAchievementIds.has(achievement.id)
-      ? []
+      ? ["gamefaqs-android-achievements"]
       : ["ffwiki-achievements-trophies"],
+
     guideSourceIds: [...new Set([...(achievement.guideSourceIds ?? []), sourceId])],
     parityId: achievement.id,
   }));

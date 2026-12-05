@@ -57,10 +57,7 @@ test("platform achievement catalogs preserve service sources and add Final Fanta
 
   const achievementObjectives = objectives.filter((objective) => objective.category === "achievement" && objective.id.startsWith("achievement."));
   const singleSourceAchievementObjectives = achievementObjectives.filter((objective) => objective.sourceIds.length === 1);
-  assert.deepEqual(singleSourceAchievementObjectives.map((objective) => objective.id).sort(), [
-    "achievement.android.backstabber",
-    "achievement.android.movie-critic",
-  ]);
+  assert.deepEqual(singleSourceAchievementObjectives, []);
 });
 test("platform achievement progress objectives inherit direct and shared-objective chapter pointers", () => {
   const objectivesById = new Map(objectives.map((objective) => [objective.id, objective]));
@@ -108,5 +105,14 @@ test("item routes point to the correct Chocobo, Mountain Crack, and Hippaul obje
   ]) {
     const guardianPath = itemAcquisitionPaths.find((path) => path.itemId === itemId && path.walkthroughObjectiveIds?.includes(objectiveId));
     assert.ok(guardianPath, `${itemId} must keep its one-time Memoria steal route`);
+  }
+});
+
+test("Android Backstabber and Movie Critic retain platform-specific corroboration without borrowing the generic mobile table", () => {
+  for (const id of ["backstabber", "movie-critic"]) {
+    const achievement = androidAchievements.find((entry) => entry.id === id);
+    assert.ok(achievement);
+    assert.deepEqual(achievement.corroboratingSourceIds, ["gamefaqs-android-achievements"]);
+    assert.ok(!achievement.corroboratingSourceIds.includes("ffwiki-achievements-trophies"));
   }
 });

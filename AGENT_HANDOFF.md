@@ -16,6 +16,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` contains later unpushed source-research and QA commits. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
+## Latest B03 Android achievement provenance completion
+
+Registered GameFAQs' Android-specific achievement catalog as independent criterion evidence for Backstabber and Movie Critic. Those two Android rows now cite Exophase for the Google Play service catalog and GameFAQs for matching Android criteria; the disagreeing Final Fantasy Wiki generic-mobile source remains excluded. All 356 platform progress objectives now have multi-source provenance. Focused achievement tests, typecheck, and the 0-error audit pass; direct Android sign-in/unlock behavior remains unverified.
+
 ## Latest B03 Steam native-identifier boundary review
 
 Rechecked the public Steam Community achievements page, SteamDB's indexed FFIX stats surface, GameFAQs/Gamer Guides catalogs, and the registered Steamworks documentation. The public pages expose the 85 displayed names/descriptions but no retrievable per-achievement Steamworks API names. Valve's schema endpoint requires an authenticated Web API key; the community translation-library index identifies an 85-entry schema snapshot but its catalog/binary remains unavailable and is not authoritative. Keep the 85 stable local checklist IDs distinct from unverified native IDs. No catalog data changed.
