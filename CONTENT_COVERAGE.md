@@ -1,3 +1,5 @@
+**Latest B05 Disc IV Burmecia recovery boundary review (2026-12-05):** Exactly two single-source item paths remain—Disc IV Burmecia bedroom Ether and Uptown Tent—and both now carry explicit exhaustive-review and release-verification caveats. Total sources: 869; audit: 0 errors, 191 warnings.
+
 **Latest B05 Disc IV Burmecia Phoenix Down recovery cross-check (2026-12-05):** The conditional late Phoenix Down recovery now has two independent route sources; Ether and Tent remain the only two single-source item paths. Total sources: 869; audit: 0 errors, 191 warnings.
 
 **Latest B05 Beatrix Disc II equipment cross-check (2026-12-05):** All three remaining guest-equipment paths now have direct two-source provenance while retaining locked/transfer-unverified semantics. Three single-source item paths remain, all first-hand Disc IV Burmecia recovery claims. Total sources: 868; audit: 0 errors, 191 warnings.

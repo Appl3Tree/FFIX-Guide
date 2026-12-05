@@ -4520,6 +4520,11 @@ test("remaining single-source item paths are limited to unsupported Disc IV Burm
   assert.deepEqual(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.cleyra.beatrix-mythril-gloves-equipped")?.sourceIds, ["gamefaqs-items-71891", "gamefaqs-beatrix-challenge-36934"]);
   assert.deepEqual(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.cleyra.beatrix-desert-boots-equipped")?.sourceIds, ["gamefaqs-items-71891", "gamefaqs-beatrix-challenge-36934"]);
   assert.deepEqual(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.burmecia-phoenix-down-uptown")?.sourceIds, ["megane-kangaroo-disc4-burmecia-recovery", "land-island-ff9-ps-route"]);
+  for (const pathId of expected) {
+    const path = itemAcquisitionPaths.find((entry) => entry.id === pathId);
+    assert.match(path?.notes ?? "", /Still single-source/);
+    assert.match(path?.notes ?? "", /not release-verified recovery/);
+  }
 });
 test("complete equipment inventory includes the nine formerly missing records with source-backed acquisition and ability routes", () => {
   const expectedItems = [

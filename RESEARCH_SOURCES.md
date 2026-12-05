@@ -1,3 +1,9 @@
+## Disc IV Burmecia Ether and Tent boundary review (2026-12-05)
+
+- Searched original-PlayStation completion routes and indexed Japanese/English Disc IV guides using both location and item terms. No independent route exactly corroborated Megane Kangaroo's bedroom Ether or Uptown Tent recovery.
+- Land Island's explicit Disc IV Burmecia list includes Cancer, two Softs, Phoenix Down, and unopened Mimics, but omits both Ether and Tent. Cour89 and Opa-Til list the same room item identities under the Disc I visit, not late availability.
+- Preserve these as the catalog's only two single-source item paths. They are source-reported candidates; platform/build scope and behavior after prior collection remain unverified.
+
 ## Disc IV Burmecia Phoenix Down recovery cross-check (2026-12-05)
 
 - Land Island's original PlayStation completion/low-level/Excalibur II route explicitly revisits Burmecia on Disc IV and collects Cancer, two Gold Needles (English Soft), Phoenix Down, and optional unopened Mimic chests.

@@ -1,3 +1,5 @@
+**Latest B05 Disc IV Burmecia recovery boundary review (2026-12-05):** Preserved the final two single-source item paths after source-only review: Megane Kangaroo's bedroom Ether and Uptown Tent. Land Island omits both; Cour89/Opa-Til room tables have Disc I scope; no indexed Disc IV completion route supplied an exact match. Regression checks now require the unresolved labels.
+
 **Latest B05 Disc IV Burmecia Phoenix Down recovery cross-check (2026-12-05):** Added Land Island's original PlayStation completion route to the Uptown Phoenix Down recovery with explicit prior-unopened-state and release caveats. Single-source item paths dropped from 3 to 2: the bedroom Ether and Uptown Tent claims remain Megane Kangaroo-only.
 
 **Latest B05 Beatrix Disc II equipment cross-check (2026-12-05):** Registered Majutsuko's original PlayStation challenge FAQ and linked its Beatrix status/equipment display to Iron Helm, Mythril Gloves, and Desert Boots without inferring inventory transfer. Single-source item paths dropped from 6 to 3: Disc IV Burmecia Ether, Phoenix Down, and Tent recovery claims.

@@ -4,7 +4,7 @@
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
 - **Latest content/QA milestone:** Disc IV Burmecia Phoenix Down recovery cross-check (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 869 sources)
 
-**Latest B05 Disc IV Burmecia Phoenix Down recovery cross-check (2026-12-05):** Land Island's original PlayStation completion route independently matches Megane Kangaroo's late Phoenix Down recovery and explicitly treats the route as collecting previously left items. The path now requires the original chest remain unopened; no refill or cross-release behavior is claimed. Land Island omits the bedroom Ether and Uptown Tent, so those two remain single-source. Focused item tests pass 135/135; audit: 0 errors, 191 warnings.
+**Latest B05 Disc IV Burmecia recovery boundary review (2026-12-05):** Exhaustive source-only comparison found no independent Disc IV support for Megane Kangaroo's bedroom Ether or Uptown Tent. Land Island explicitly omits both while listing other late Burmecia recoveries; Cour89/Opa-Til room tables are Disc I-scoped, and indexed Disc IV completion routes add no exact match. Both paths remain single-source, source-reported candidates with platform/build and prior-collection behavior unverified. Focused item tests pass 135/135; audit: 0 errors, 191 warnings.
 
 ## Goal and constraints
 

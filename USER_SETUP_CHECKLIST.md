@@ -1,3 +1,5 @@
+**Latest B05 Disc IV Burmecia recovery boundary review (2026-12-05):** No owner setup changed. Source-only review preserved two unresolved late-recovery claims with explicit caveats; no gameplay, FFIX, or CrossOver access occurred.
+
 **Latest B05 Disc IV Burmecia Phoenix Down recovery cross-check (2026-12-05):** No owner setup changed. Added an independent original-PlayStation route source with prior-unopened-state caveat; no gameplay, FFIX, or CrossOver access occurred.
 
 **Latest B05 Beatrix Disc II equipment cross-check (2026-12-05):** No owner setup changed. Added a published original-PlayStation challenge status screen to three conditional guest-equipment paths; no gameplay, FFIX, or CrossOver access occurred.

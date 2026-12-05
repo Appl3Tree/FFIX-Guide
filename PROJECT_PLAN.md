@@ -1,3 +1,5 @@
+**Latest B05 Disc IV Burmecia recovery boundary review (2026-12-05):** No independent exact source was found for the bedroom Ether or Uptown Tent after comparing original-PlayStation completion routes, room maps, and indexed Disc IV guides. Both remain the only single-source item paths and are explicitly labeled source-reported, not release-verified.
+
 **Latest B05 Disc IV Burmecia Phoenix Down recovery cross-check (2026-12-05):** Land Island independently corroborates the late original-PlayStation Phoenix Down chest when left unopened. It does not list the bedroom Ether or Uptown Tent; those two remain single-source. No chest refill or modern-release parity is claimed.
 
 **Latest B05 Beatrix Disc II equipment cross-check (2026-12-05):** An original PlayStation Beatrix challenge status screen independently corroborates Iron Helm, Mythril Gloves, and Desert Boots. Locked/transfer-unverified boundaries remain; none count as player inventory. Remaining single-source item paths: 3, all Disc IV Burmecia recovery claims.
