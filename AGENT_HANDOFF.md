@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-04
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** B09 mobile drawer background inertness and safe focus restoration
+- **Latest content/QA milestone:** B04 enemy encounter source-array ownership guard (245/245 independent lists; 296/296 tests)
 
 ## Goal and constraints
 
@@ -14,13 +14,13 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 ## Remote and local state
 
-The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `b33e5d0` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `743b575` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
 ## Latest completed content and verification work
 
-1. **Background inertness:** While mobile navigation is open, `.main-column` is set inert through its DOM property, removing obscured header/content controls from focus and accessibility interaction behind the scrim. Close/Escape/scrim focus restoration is deferred until inertness clears.
-2. **Persistent regression:** `scripts/accessibility-audit.mjs` now requires background inertness while the drawer is open and removal after route activation, in addition to route focus, focus looping, Escape, and skip-link checks.
-3. **Verification:** Live Chromium production-preview proof observed `inert=true` while open and `false` after Escape and scrim close, with focus restored to Open navigation, zero WCAG A/AA axe violations, and no overflow at 320 px. Full tests pass 295/295; lint, typecheck, 0-error audit (191 warnings), build, and diff check pass.
+1. **Encounter source ownership:** Runtime audit found 15 shared `sourceIds` array identities spanning 141 of 245 enemy encounters. Export normalization now copies/deduplicates every encounter source list; all 245 records own independent arrays.
+2. **Permanent guards:** `scripts/audit-data.ts` and `test/enemy-catalog.test.mjs` reject shared mutable encounter source arrays and duplicate IDs. Regenerated `src/data/itemEnemyIndex.ts` reflects the normalized records.
+3. **Verification:** Direct runtime check reports 245 encounters and 245 source-array identities with zero duplicates. Full tests pass 296/296; reference generation, lint, typecheck, 0-error audit (191 warnings; 802/802 enemy slots), build, and diff check pass. Encounter facts are unchanged.
 
 ## Checks already run
 
@@ -28,8 +28,8 @@ The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.gi
 - `npm run audit:data` — passed (0 errors, 191 coverage warnings; 802/802 enemy item slots linked).
 - `npm run typecheck` — passed.
 - `npm run lint` — passed.
-- Focused item-path tests — passed (132/132 tests, 0 failures); prior full suite remains 295/295.
-- `npm run build` — passed (main 1,043.83 kB / 255.14 kB gzip; CSS 108.73 kB / 19.51 kB gzip; existing large-chunk advisory remains).
+- `npm test` — passed (296/296 tests, 0 failures).
+- `npm run build` — passed (main 1,043.83 kB / 255.14 kB gzip; enemies 532.80 kB / 109.25 kB gzip; existing large-chunk advisory remains).
 - `git diff --check` — passed.
 - Live Chromium background-inertness proof — passed at 320 px: main column inert while drawer open; inert removed and opener focus restored after Escape and scrim close; zero axe violations/overflow.
 - B10 cloud schema/reconciliation tests — passed (14/14). `npm run test:rules` did not start because Java is unavailable; prior 5/5 Firestore emulator evidence is historical and production Rules remain unverified.

@@ -1,3 +1,5 @@
+**Latest B04 enemy encounter source-array ownership guard (2026-12-04):** Replaced 15 shared `sourceIds` alias groups spanning 141 encounters with independent arrays for all 245 records. Audit/regression guards reject shared mutable lists and duplicate IDs; reference data regenerated. Runtime identity check, 296/296 tests, lint, typecheck, 0-error audit (191 warnings), build, and diff check pass.
+
 **Latest B09 mobile drawer background inertness (2026-12-04):** Main content is now inert behind open mobile navigation; Escape/button/scrim closes restore focus after inertness clears. Persistent audit checks cover open/post-route states. Live Chromium at 320 px passes with zero axe violations/overflow; 295/295 tests, lint, typecheck, audit, build, and diff check pass.
 
 **Latest B09 mobile route focus handoff (2026-12-04):** Mobile drawer route activation now closes navigation and focuses rendered `#main-content`, with permanent Walkthrough hash/breadcrumb/focus checks. Live Chromium at 320 px passes with zero axe violations/overflow; 295/295 tests, lint, typecheck, 0-error audit (191 warnings), build, and diff check pass.

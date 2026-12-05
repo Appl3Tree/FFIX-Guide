@@ -94,6 +94,8 @@ for (const path of itemAcquisitionPaths) checkUnique(`item acquisition path sour
 if (new Set(gameItems.map((item) => item.sourceIds)).size !== gameItems.length) errors.push("Game items must not share mutable sourceIds array instances.");
 if (new Set(itemAcquisitionPaths.map((path) => path.sourceIds)).size !== itemAcquisitionPaths.length) errors.push("Item acquisition paths must not share mutable sourceIds array instances.");
 checkUnique("enemy encounter", enemyEncounters.map((encounter) => encounter.id));
+for (const encounter of enemyEncounters) checkUnique(`enemy encounter source link ${encounter.id}`, encounter.sourceIds);
+if (new Set(enemyEncounters.map((encounter) => encounter.sourceIds)).size !== enemyEncounters.length) errors.push("Enemy encounters must not share mutable sourceIds array instances.");
 const expectedItemEnemyRecords = enemyRecords.map(({ id, name, sourceIds, encounterIds, steals, drops }) => ({
   id, name, sourceIds, encounterIds, steals, drops,
 }));

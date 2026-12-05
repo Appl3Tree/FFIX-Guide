@@ -14,6 +14,11 @@ const rosters = {
   "encounter.return-to-gaia.lost-continent-world-map": ["enemy.dracozombie", "enemy.feather-circle", "enemy.gigan-octopus", "enemy.hecteyes", "enemy.malboro-pandemonium", "enemy.mistodon-b", "enemy.vepal-green", "enemy.whale-zombie"],
   "encounter.return-to-gaia.forgotten-continent-world-map": ["enemy.adamantoise", "enemy.armstrong", "enemy.cactuar", "enemy.dracozombie", "enemy.gigan-octopus", "enemy.gimme-cat", "enemy.grand-dragon", "enemy.hecteyes", "enemy.jabberwock", "enemy.malboro-pandemonium", "enemy.mistodon-b", "enemy.worm-hydra"],
 };
+test("enemy encounters own unique source lists and list each source once", () => {
+  assert.equal(new Set(enemyEncounters.map((encounter) => encounter.sourceIds)).size, enemyEncounters.length);
+  for (const encounter of enemyEncounters) assert.equal(new Set(encounter.sourceIds).size, encounter.sourceIds.length, encounter.id);
+});
+
 
 test("enemy records list each source once", () => {
   for (const enemy of enemyRecords) {
