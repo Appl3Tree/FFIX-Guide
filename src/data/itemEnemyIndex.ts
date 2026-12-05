@@ -418,7 +418,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "name": "Zidane (Mirror)",
     "sourceIds": [
       "ffwiki-epitaph",
-      "ffwiki-zidane-mirror"
+      "ffwiki-zidane-mirror",
+      "cour89-zidane-mirror"
     ],
     "encounterIds": [
       "encounter.oeilvert.epitaph-pool"
@@ -428,14 +429,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.soft",
         "sourceIds": [
-          "ffwiki-zidane-mirror"
+          "ffwiki-zidane-mirror",
+          "cour89-zidane-mirror"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.amethyst",
         "sourceIds": [
-          "ffwiki-zidane-mirror"
+          "ffwiki-zidane-mirror",
+          "cour89-zidane-mirror"
         ]
       },
       {
@@ -443,7 +446,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "ffwiki-zidane-mirror"
+          "ffwiki-zidane-mirror",
+          "cour89-zidane-mirror"
         ]
       },
       {
@@ -451,7 +455,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "ffwiki-zidane-mirror"
+          "ffwiki-zidane-mirror",
+          "cour89-zidane-mirror"
         ]
       }
     ],
@@ -460,28 +465,32 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "always",
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
-          "ffwiki-zidane-mirror"
+          "ffwiki-zidane-mirror",
+          "cour89-zidane-mirror"
         ]
       },
       {
         "slot": "common",
         "itemId": "game-item.amethyst",
         "sourceIds": [
-          "ffwiki-zidane-mirror"
+          "ffwiki-zidane-mirror",
+          "cour89-zidane-mirror"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.amethyst",
         "sourceIds": [
-          "ffwiki-zidane-mirror"
+          "ffwiki-zidane-mirror",
+          "cour89-zidane-mirror"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
-          "ffwiki-zidane-mirror"
+          "ffwiki-zidane-mirror",
+          "cour89-zidane-mirror"
         ]
       }
     ]
@@ -491,7 +500,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "name": "Dagger (Mirror)",
     "sourceIds": [
       "ffwiki-epitaph",
-      "ffwiki-dagger-mirror"
+      "ffwiki-dagger-mirror",
+      "cour89-dagger-mirror"
     ],
     "encounterIds": [
       "encounter.oeilvert.epitaph-pool"
@@ -501,14 +511,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.soft",
         "sourceIds": [
-          "ffwiki-dagger-mirror"
+          "ffwiki-dagger-mirror",
+          "cour89-dagger-mirror"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.lapis-lazuli",
         "sourceIds": [
-          "ffwiki-dagger-mirror"
+          "ffwiki-dagger-mirror",
+          "cour89-dagger-mirror"
         ]
       },
       {
@@ -516,14 +528,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "ffwiki-dagger-mirror"
+          "ffwiki-dagger-mirror",
+          "cour89-dagger-mirror"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "ffwiki-dagger-mirror"
+          "ffwiki-dagger-mirror",
+          "cour89-dagger-mirror"
         ]
       }
     ],
@@ -533,28 +547,32 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "ffwiki-dagger-mirror"
+          "ffwiki-dagger-mirror",
+          "cour89-dagger-mirror"
         ]
       },
       {
         "slot": "common",
         "itemId": "game-item.lapis-lazuli",
         "sourceIds": [
-          "ffwiki-dagger-mirror"
+          "ffwiki-dagger-mirror",
+          "cour89-dagger-mirror"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "ffwiki-dagger-mirror"
+          "ffwiki-dagger-mirror",
+          "cour89-dagger-mirror"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
-          "ffwiki-dagger-mirror"
+          "ffwiki-dagger-mirror",
+          "cour89-dagger-mirror"
         ]
       }
     ]
@@ -565,6 +583,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "ffwiki-epitaph",
       "ffwiki-vivi-mirror",
+      "cour89-vivi-mirror",
       "gamefaqs-enemy-list-71891",
       "cavesofnarshe-peridot"
     ],
@@ -576,7 +595,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "ffwiki-vivi-mirror"
+          "ffwiki-vivi-mirror",
+          "cour89-vivi-mirror"
         ]
       },
       {
@@ -584,6 +604,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.peridot",
         "sourceIds": [
           "ffwiki-vivi-mirror",
+          "cour89-vivi-mirror",
           "gamefaqs-enemy-list-71891",
           "cavesofnarshe-peridot"
         ]
@@ -592,7 +613,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "semi-rare",
         "itemId": "game-item.phoenix-pinion",
         "sourceIds": [
-          "ffwiki-vivi-mirror"
+          "ffwiki-vivi-mirror",
+          "cour89-vivi-mirror"
         ]
       },
       {
@@ -600,7 +622,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "ffwiki-vivi-mirror"
+          "ffwiki-vivi-mirror",
+          "cour89-vivi-mirror"
         ]
       }
     ],
@@ -609,7 +632,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "always",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "ffwiki-vivi-mirror"
+          "ffwiki-vivi-mirror",
+          "cour89-vivi-mirror"
         ]
       },
       {
@@ -617,6 +641,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.peridot",
         "sourceIds": [
           "ffwiki-vivi-mirror",
+          "cour89-vivi-mirror",
           "gamefaqs-enemy-list-71891",
           "cavesofnarshe-peridot"
         ]
@@ -625,14 +650,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "uncommon",
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
-          "ffwiki-vivi-mirror"
+          "ffwiki-vivi-mirror",
+          "cour89-vivi-mirror"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
-          "ffwiki-vivi-mirror"
+          "ffwiki-vivi-mirror",
+          "cour89-vivi-mirror"
         ]
       }
     ]
@@ -642,7 +669,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "name": "Steiner (Mirror)",
     "sourceIds": [
       "ffwiki-epitaph",
-      "ffwiki-steiner-mirror"
+      "ffwiki-steiner-mirror",
+      "cour89-steiner-mirror"
     ],
     "encounterIds": [
       "encounter.oeilvert.epitaph-pool"
@@ -652,14 +680,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.soft",
         "sourceIds": [
-          "ffwiki-steiner-mirror"
+          "ffwiki-steiner-mirror",
+          "cour89-steiner-mirror"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.lapis-lazuli",
         "sourceIds": [
-          "ffwiki-steiner-mirror"
+          "ffwiki-steiner-mirror",
+          "cour89-steiner-mirror"
         ]
       },
       {
@@ -667,7 +697,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "ffwiki-steiner-mirror"
+          "ffwiki-steiner-mirror",
+          "cour89-steiner-mirror"
         ]
       },
       {
@@ -675,7 +706,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "ffwiki-steiner-mirror"
+          "ffwiki-steiner-mirror",
+          "cour89-steiner-mirror"
         ]
       }
     ],
@@ -685,28 +717,32 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "ffwiki-steiner-mirror"
+          "ffwiki-steiner-mirror",
+          "cour89-steiner-mirror"
         ]
       },
       {
         "slot": "common",
         "itemId": "game-item.lapis-lazuli",
         "sourceIds": [
-          "ffwiki-steiner-mirror"
+          "ffwiki-steiner-mirror",
+          "cour89-steiner-mirror"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "ffwiki-steiner-mirror"
+          "ffwiki-steiner-mirror",
+          "cour89-steiner-mirror"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
-          "ffwiki-steiner-mirror"
+          "ffwiki-steiner-mirror",
+          "cour89-steiner-mirror"
         ]
       }
     ]
@@ -716,7 +752,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "name": "Freya (Mirror)",
     "sourceIds": [
       "ffwiki-epitaph",
-      "ffwiki-freya-mirror"
+      "ffwiki-freya-mirror",
+      "cour89-freya-mirror"
     ],
     "encounterIds": [
       "encounter.oeilvert.epitaph-pool"
@@ -726,21 +763,24 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.soft",
         "sourceIds": [
-          "ffwiki-freya-mirror"
+          "ffwiki-freya-mirror",
+          "cour89-freya-mirror"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.opal",
         "sourceIds": [
-          "ffwiki-freya-mirror"
+          "ffwiki-freya-mirror",
+          "cour89-freya-mirror"
         ]
       },
       {
         "slot": "semi-rare",
         "itemId": "game-item.phoenix-pinion",
         "sourceIds": [
-          "ffwiki-freya-mirror"
+          "ffwiki-freya-mirror",
+          "cour89-freya-mirror"
         ]
       },
       {
@@ -748,7 +788,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "ffwiki-freya-mirror"
+          "ffwiki-freya-mirror",
+          "cour89-freya-mirror"
         ]
       }
     ],
@@ -757,28 +798,32 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "always",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "ffwiki-freya-mirror"
+          "ffwiki-freya-mirror",
+          "cour89-freya-mirror"
         ]
       },
       {
         "slot": "common",
         "itemId": "game-item.opal",
         "sourceIds": [
-          "ffwiki-freya-mirror"
+          "ffwiki-freya-mirror",
+          "cour89-freya-mirror"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "ffwiki-freya-mirror"
+          "ffwiki-freya-mirror",
+          "cour89-freya-mirror"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
-          "ffwiki-freya-mirror"
+          "ffwiki-freya-mirror",
+          "cour89-freya-mirror"
         ]
       }
     ]
@@ -789,6 +834,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "ffwiki-epitaph",
       "ffwiki-quina-mirror",
+      "cour89-quina-mirror",
       "gamefaqs-enemy-list-71891",
       "cavesofnarshe-peridot"
     ],
@@ -800,7 +846,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.soft",
         "sourceIds": [
-          "ffwiki-quina-mirror"
+          "ffwiki-quina-mirror",
+          "cour89-quina-mirror"
         ]
       },
       {
@@ -808,6 +855,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.peridot",
         "sourceIds": [
           "ffwiki-quina-mirror",
+          "cour89-quina-mirror",
           "gamefaqs-enemy-list-71891",
           "cavesofnarshe-peridot"
         ]
@@ -817,7 +865,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "ffwiki-quina-mirror"
+          "ffwiki-quina-mirror",
+          "cour89-quina-mirror"
         ]
       },
       {
@@ -825,7 +874,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "ffwiki-quina-mirror"
+          "ffwiki-quina-mirror",
+          "cour89-quina-mirror"
         ]
       }
     ],
@@ -834,7 +884,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "always",
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
-          "ffwiki-quina-mirror"
+          "ffwiki-quina-mirror",
+          "cour89-quina-mirror"
         ]
       },
       {
@@ -842,6 +893,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.peridot",
         "sourceIds": [
           "ffwiki-quina-mirror",
+          "cour89-quina-mirror",
           "gamefaqs-enemy-list-71891",
           "cavesofnarshe-peridot"
         ]
@@ -850,14 +902,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "uncommon",
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
-          "ffwiki-quina-mirror"
+          "ffwiki-quina-mirror",
+          "cour89-quina-mirror"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
-          "ffwiki-quina-mirror"
+          "ffwiki-quina-mirror",
+          "cour89-quina-mirror"
         ]
       }
     ]
@@ -867,7 +921,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "name": "Eiko (Mirror)",
     "sourceIds": [
       "ffwiki-epitaph",
-      "ffwiki-eiko-mirror"
+      "ffwiki-eiko-mirror",
+      "cour89-eiko-mirror"
     ],
     "encounterIds": [
       "encounter.oeilvert.epitaph-pool"
@@ -877,14 +932,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.soft",
         "sourceIds": [
-          "ffwiki-eiko-mirror"
+          "ffwiki-eiko-mirror",
+          "cour89-eiko-mirror"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.sapphire",
         "sourceIds": [
-          "ffwiki-eiko-mirror"
+          "ffwiki-eiko-mirror",
+          "cour89-eiko-mirror"
         ]
       },
       {
@@ -892,14 +949,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "ffwiki-eiko-mirror"
+          "ffwiki-eiko-mirror",
+          "cour89-eiko-mirror"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "ffwiki-eiko-mirror"
+          "ffwiki-eiko-mirror",
+          "cour89-eiko-mirror"
         ]
       }
     ],
@@ -909,28 +968,32 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "ffwiki-eiko-mirror"
+          "ffwiki-eiko-mirror",
+          "cour89-eiko-mirror"
         ]
       },
       {
         "slot": "common",
         "itemId": "game-item.sapphire",
         "sourceIds": [
-          "ffwiki-eiko-mirror"
+          "ffwiki-eiko-mirror",
+          "cour89-eiko-mirror"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "ffwiki-eiko-mirror"
+          "ffwiki-eiko-mirror",
+          "cour89-eiko-mirror"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
-          "ffwiki-eiko-mirror"
+          "ffwiki-eiko-mirror",
+          "cour89-eiko-mirror"
         ]
       }
     ]
@@ -940,7 +1003,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "name": "Amarant (Mirror)",
     "sourceIds": [
       "ffwiki-epitaph",
-      "ffwiki-amarant-mirror"
+      "ffwiki-amarant-mirror",
+      "cour89-amarant-mirror"
     ],
     "encounterIds": [
       "encounter.oeilvert.epitaph-pool"
@@ -950,14 +1014,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.soft",
         "sourceIds": [
-          "ffwiki-amarant-mirror"
+          "ffwiki-amarant-mirror",
+          "cour89-amarant-mirror"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.topaz",
         "sourceIds": [
-          "ffwiki-amarant-mirror"
+          "ffwiki-amarant-mirror",
+          "cour89-amarant-mirror"
         ]
       },
       {
@@ -965,14 +1031,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "ffwiki-amarant-mirror"
+          "ffwiki-amarant-mirror",
+          "cour89-amarant-mirror"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.phoenix-pinion",
         "sourceIds": [
-          "ffwiki-amarant-mirror"
+          "ffwiki-amarant-mirror",
+          "cour89-amarant-mirror"
         ]
       }
     ],
@@ -982,28 +1050,32 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "ffwiki-amarant-mirror"
+          "ffwiki-amarant-mirror",
+          "cour89-amarant-mirror"
         ]
       },
       {
         "slot": "common",
         "itemId": "game-item.topaz",
         "sourceIds": [
-          "ffwiki-amarant-mirror"
+          "ffwiki-amarant-mirror",
+          "cour89-amarant-mirror"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "ffwiki-amarant-mirror"
+          "ffwiki-amarant-mirror",
+          "cour89-amarant-mirror"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
-          "ffwiki-amarant-mirror"
+          "ffwiki-amarant-mirror",
+          "cour89-amarant-mirror"
         ]
       }
     ]

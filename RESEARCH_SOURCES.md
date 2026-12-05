@@ -1,3 +1,7 @@
+## Cour89 Oeilvert character mirrors cross-check (2026-12-05)
+
+- `cour89-zidane-mirror` (`118.php`), `cour89-vivi-mirror` (`119.php`), `cour89-dagger-mirror` (`120.php`), `cour89-steiner-mirror` (`121.php`), `cour89-freya-mirror` (`122.php`), `cour89-quina-mirror` (`123.php`), `cour89-eiko-mirror` (`124.php`), and `cour89-amarant-mirror` (`125.php`): corroborate Level 32, 1,867 HP, 1,066 MP, 9,913 EXP, 2,218 Gil, 9,999 character-target declaration, and all 64 ordered steal/drop slots across the eight Oeilvert doppelgangers (plus Dagger's Hilda Garde III return-only availability). Cour89 lists 0 AP where Final Fantasy Wiki leaves AP blank, so scalar AP remains unmodeled.
+
 ## Cour89 Armodullahan and Ragtime Mouse/True/False cross-check (2026-12-05)
 
 - `cour89-armodullahan` (`082.php`): Level 13, **819 HP** (conflicting with FFWiki/IGN's 818), 4,598 MP, **0 EXP** (corroborating IGN against FFWiki's 809), 0 AP, 474 Gil, and steals Ore (100%), Hi-Potion (High/25%), Ether (Rare/0.4%), no drops. Upgrades Armodullahan's three steals and linked item paths to multi-source.

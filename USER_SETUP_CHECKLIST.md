@@ -1,3 +1,5 @@
+**Latest B04 Oeilvert character mirrors cross-check (2026-12-05):** No owner setup changed. Added eight directly read Cour89 bestiary sources for the eight Oeilvert character mirror forms; no gameplay or CrossOver access occurred.
+
 **Latest B04 Armodullahan and Ragtime Mouse/True/False cross-check (2026-12-05):** No owner setup changed. Added four directly read Cour89 bestiary sources for Armodullahan and the Ragtime Mouse trio; no gameplay or CrossOver access occurred.
 
 **Latest B04 opening-stage and Prison Cage captive cross-check (2026-12-05):** No owner setup changed. Added nine directly read Cour89 bestiary sources for opening-stage and Prison Cage captive records; no gameplay or CrossOver access occurred.

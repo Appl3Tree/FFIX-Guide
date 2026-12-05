@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-05
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Cour89 cross-check of Armodullahan and Ragtime Mouse/True/False (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 848 sources)
+- **Latest content/QA milestone:** Cour89 cross-check of all eight Oeilvert character mirrors (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 856 sources)
 
 ## Goal and constraints
 
@@ -15,6 +15,12 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 ## Remote and local state
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` contains later unpushed source-research and QA commits. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+
+## Latest B04 Oeilvert character mirrors cross-check
+
+Directly read all eight Cour89 Japanese Oeilvert doppelganger pages (`118`–`125`) to cross-check `enemy.zidane-mirror`, `enemy.vivi-mirror`, `enemy.dagger-mirror`, `enemy.steiner-mirror`, `enemy.freya-mirror`, `enemy.quina-mirror`, `enemy.eiko-mirror`, and `enemy.amarant-mirror`:
+- Corroborated all 40 modeled core stats (`Level 32`, `1,867 HP`, `1,066 MP`, `9,913 EXP`, `2,218 Gil` across all eight forms; AP stays unmodeled because FFWiki leaves it blank) and all 64 ordered steal/drop slots (45 previously single-source item-bearing slots and linked conditional item paths upgraded to multi-source).
+- Corroborated Dagger's Hilda Garde III return-only availability. FFWiki-only new-enemy single-source stats dropped from 48 to 8 (`enemy.bomb-prima-vista-stage` plus the three Ragtime HPs left blank on Cour89); FFWiki-only new-enemy single-source loot slots/paths dropped from 65 to 20 (`type-c`, `epitaph`, `yan`, `ring-leader`).
 
 ## Latest B04 Armodullahan and Ragtime Mouse/True/False cross-check
 

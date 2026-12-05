@@ -2263,7 +2263,7 @@ test("Peridot enemy routes record their source, repeatability, and conditional w
       assert.ok(sources.some((source) => source.id === sourceId), `${path.id} references unknown source ${sourceId}`);
     }
   }
-  assert.ok(mirrorPaths.every((path) => JSON.stringify(path.sourceIds) === JSON.stringify([path.enemyId === "enemy.quina-mirror" ? "ffwiki-quina-mirror" : "ffwiki-vivi-mirror", "gamefaqs-enemy-list-71891", "cavesofnarshe-peridot"])));
+  assert.ok(mirrorPaths.every((path) => JSON.stringify(path.sourceIds) === JSON.stringify(path.enemyId === "enemy.quina-mirror" ? ["ffwiki-quina-mirror", "cour89-quina-mirror", "gamefaqs-enemy-list-71891", "cavesofnarshe-peridot"] : ["ffwiki-vivi-mirror", "cour89-vivi-mirror", "gamefaqs-enemy-list-71891", "cavesofnarshe-peridot"])));
 
   assert.equal(itemAcquisitionPaths.filter((path) => path.itemId === "game-item.peridot").length, 33);
   assert.ok(objectives.some((objective) => objective.id === "disc-4.memoria.tiamat-achievement"));
@@ -4503,8 +4503,6 @@ test("Chocograph rewards, Hot & Cold Ore, Venetia Shield chest, Kupo Nut ATE, an
 test("remaining single-source item paths are limited to explicit starting-equipment omissions, Disc IV FFMASTER-only candidates, unsupported recovery claims, and FFWiki-only new-enemy loot slots", () => {
   const newlyAddedWikiOnlyEnemyIds = new Set([
     "enemy.type-c", "enemy.epitaph", "enemy.yan", "enemy.ring-leader",
-    "enemy.zidane-mirror", "enemy.dagger-mirror", "enemy.vivi-mirror", "enemy.steiner-mirror",
-    "enemy.freya-mirror", "enemy.quina-mirror", "enemy.eiko-mirror", "enemy.amarant-mirror",
   ]);
   const expected = [
     "item-path.disc-1.alexandria.steiner-bronze-helm-starting-equipment",
@@ -4528,7 +4526,7 @@ test("remaining single-source item paths are limited to explicit starting-equipm
   const nonNewEnemySingleSourcePaths = singleSourcePaths.filter((path) => !path.enemyId || !newlyAddedWikiOnlyEnemyIds.has(path.enemyId));
   const newEnemySingleSourcePaths = singleSourcePaths.filter((path) => path.enemyId && newlyAddedWikiOnlyEnemyIds.has(path.enemyId));
   assert.deepEqual(nonNewEnemySingleSourcePaths.map((path) => path.id).sort(), expected);
-  assert.equal(newEnemySingleSourcePaths.length, 65);
+  assert.equal(newEnemySingleSourcePaths.length, 20);
   assert.ok(newEnemySingleSourcePaths.every((path) => path.sourceIds[0].startsWith("ffwiki-")));
   assert.ok(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.alexandria.dagger-zidane-starting-equipment")?.sourceIds.includes("ffwiki-dagger-weapon"));
   assert.deepEqual(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.cachusha-black-mage-village-synthesis")?.sourceIds, ["ffmaster-synthesis"]);

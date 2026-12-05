@@ -1,3 +1,5 @@
+**Latest B04 Oeilvert character mirrors cross-check (2026-12-05):** All eight Oeilvert mirror forms now have multi-source core stats and ordered loot tables (40 stats and 45 item-bearing slots/paths upgraded; only 8 FFWiki-only new-enemy single-source stats and 20 FFWiki-only new-enemy loot slots remain). Total registered sources: 856.
+
 **Latest B04 Armodullahan and Ragtime Mouse/True/False cross-check (2026-12-05):** Every item-bearing boss loot slot across the entire 199-record bestiary now has multi-source provenance (0 single-source boss loot slots remain); FFWiki-only new-enemy single-source stats dropped from 61 to 48 (40 of which are the eight Oeilvert character mirrors). Total registered sources: 848.
 
 **Latest B04 opening-stage and Prison Cage captive cross-check (2026-12-05):** Eliminated 38 single-source stats and both Pole Room single-source boss steals across nine records (only Armodullahan's 3 steals remain single-source among boss loot slots; FFWiki-only new-enemy single-source stats dropped from 99 to 61). Total registered sources: 844.

@@ -1866,15 +1866,13 @@ test("Disc I ordinary loot tables cross-check all 32 agreeing enemies and preser
   assert.ok(serpionRarePath && !serpionRarePath.sourceIds.includes("ffwiki-serpion"));
   const newlyAddedWikiOnlyEnemyIds = new Set([
     "enemy.type-c", "enemy.epitaph", "enemy.yan", "enemy.ring-leader",
-    "enemy.zidane-mirror", "enemy.dagger-mirror", "enemy.vivi-mirror", "enemy.steiner-mirror",
-    "enemy.freya-mirror", "enemy.quina-mirror", "enemy.eiko-mirror", "enemy.amarant-mirror",
   ]);
   const singleSourceItemSlots = enemyRecords.flatMap((enemy) => [
     ...enemy.steals.map((slot) => ({ enemyId: enemy.id, method: "steal", slot })),
     ...enemy.drops.map((slot) => ({ enemyId: enemy.id, method: "drop", slot })),
   ]).filter(({ slot }) => slot.itemId && slot.sourceIds.length === 1);
   assert.equal(singleSourceItemSlots.filter(({ enemyId }) => !newlyAddedWikiOnlyEnemyIds.has(enemyId)).length, 38);
-  assert.equal(singleSourceItemSlots.filter(({ enemyId }) => newlyAddedWikiOnlyEnemyIds.has(enemyId)).length, 65);
+  assert.equal(singleSourceItemSlots.filter(({ enemyId }) => newlyAddedWikiOnlyEnemyIds.has(enemyId)).length, 20);
 });
 test("remaining single-source boss stats stay single-source only where published tables omit the field", () => {
   const blackWaltz2 = enemyRecords.find((entry) => entry.id === "enemy.black-waltz-2");
@@ -1908,8 +1906,6 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
   const newlyAddedWikiOnlyEnemyIds = new Set([
     "enemy.type-c", "enemy.epitaph", "enemy.yan", "enemy.ring-leader",
     "enemy.bomb-prima-vista-stage",
-    "enemy.zidane-mirror", "enemy.dagger-mirror", "enemy.vivi-mirror", "enemy.steiner-mirror",
-    "enemy.freya-mirror", "enemy.quina-mirror", "enemy.eiko-mirror", "enemy.amarant-mirror",
     "enemy.ragtime-mouse", "enemy.ragtime-true", "enemy.ragtime-false",
   ]);
   const claims = enemyRecords.flatMap((enemy) => enemy.stats
@@ -1920,7 +1916,7 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
   const grouped = Object.fromEntries(Object.entries(Object.groupBy(baselineClaims, ({ enemy }) => `${enemy.kind}:${enemy.chapterId.split(".")[0]}`))
     .map(([key, entries]) => [key, entries.length]));
   assert.equal(baselineClaims.length, 66);
-  assert.equal(newWikiOnlyClaims.length, 48);
+  assert.equal(newWikiOnlyClaims.length, 8);
   assert.ok(newWikiOnlyClaims.every(({ stat }) => stat.sourceIds.length === 1 && stat.sourceIds[0].startsWith("ffwiki-")));
   const ringLeader = enemyRecords.find((entry) => entry.id === "enemy.ring-leader");
   for (const [field, value] of [["level", 51], ["HP", 9569]]) {
@@ -2913,25 +2909,26 @@ test("all eight Oeilvert character mirrors preserve conditional form boundaries 
   ];
   const encounter = enemyEncounters.find((entry) => entry.id === "encounter.oeilvert.epitaph-pool");
   for (const [enemyId, sourceId, itemSlotCount] of expected) {
+    const cour89Id = sourceId.replace("ffwiki-", "cour89-");
     const record = enemyRecords.find((entry) => entry.id === enemyId);
     assert.ok(record, enemyId);
     assert.equal(record.kind, "ordinary");
     assert.deepEqual(["level", "HP", "MP", "EXP", "Gil"].map((field) => record.stats.find((stat) => stat.field === field)?.value), [32, 1867, 1066, 9913, 2218]);
-    assert.ok(record.stats.every((stat) => stat.verification === "single-source" && stat.sourceIds[0] === sourceId));
+    assert.ok(record.stats.every((stat) => stat.verification === "cross-checked" && stat.sourceIds[0] === sourceId && stat.sourceIds[1] === cour89Id));
     assert.ok(encounter?.formation.some((member) => member.enemyId === enemyId && member.quantity === null));
     const slots = [...record.steals, ...record.drops].filter((slot) => slot.itemId);
     assert.equal(slots.length, itemSlotCount);
     assert.ok(slots.every((slot) => JSON.stringify(slot.sourceIds) === JSON.stringify(
       ["enemy.vivi-mirror", "enemy.quina-mirror"].includes(enemyId) && slot.itemId === "game-item.peridot"
-        ? [sourceId, "gamefaqs-enemy-list-71891", "cavesofnarshe-peridot"]
-        : [sourceId],
+        ? [sourceId, cour89Id, "gamefaqs-enemy-list-71891", "cavesofnarshe-peridot"]
+        : [sourceId, cour89Id],
     )));
     const paths = itemAcquisitionPaths.filter((path) => path.enemyId === enemyId);
     assert.equal(paths.length, itemSlotCount);
     assert.ok(paths.every((path) => path.availability === "conditional" && path.encounterIds?.includes("encounter.oeilvert.epitaph-pool") && JSON.stringify(path.sourceIds) === JSON.stringify(
       ["enemy.vivi-mirror", "enemy.quina-mirror"].includes(enemyId) && path.itemId === "game-item.peridot"
-        ? [sourceId, "gamefaqs-enemy-list-71891", "cavesofnarshe-peridot"]
-        : [sourceId],
+        ? [sourceId, cour89Id, "gamefaqs-enemy-list-71891", "cavesofnarshe-peridot"]
+        : [sourceId, cour89Id],
     )));
   }
   const dagger = enemyRecords.find((entry) => entry.id === "enemy.dagger-mirror");

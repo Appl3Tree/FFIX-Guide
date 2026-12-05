@@ -5039,6 +5039,54 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://finalfantasy.fandom.com/wiki/Amarant_(Mirror)"
   },
   {
+    "id": "cour89-zidane-mirror",
+    "title": "Zidane (Doppelganger) — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/118.php"
+  },
+  {
+    "id": "cour89-vivi-mirror",
+    "title": "Vivi (Doppelganger) — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/119.php"
+  },
+  {
+    "id": "cour89-dagger-mirror",
+    "title": "Dagger (Doppelganger) — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/120.php"
+  },
+  {
+    "id": "cour89-steiner-mirror",
+    "title": "Steiner (Doppelganger) — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/121.php"
+  },
+  {
+    "id": "cour89-freya-mirror",
+    "title": "Freya (Doppelganger) — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/122.php"
+  },
+  {
+    "id": "cour89-quina-mirror",
+    "title": "Quina (Doppelganger) — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/123.php"
+  },
+  {
+    "id": "cour89-eiko-mirror",
+    "title": "Eiko (Doppelganger) — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/124.php"
+  },
+  {
+    "id": "cour89-amarant-mirror",
+    "title": "Amarant (Doppelganger) — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/125.php"
+  },
+  {
     "id": "ffwiki-ragtime-mouse",
     "title": "Ragtime Mouse",
     "publisher": "Final Fantasy Wiki",
