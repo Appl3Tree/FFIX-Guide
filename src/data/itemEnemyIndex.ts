@@ -4263,7 +4263,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-treno",
       "elitegrindlab-treno",
       "rpgclassics-treno-monsters",
-      "gamefaqs-enemy-list-71891"
+      "gamefaqs-enemy-list-71891",
+      "ffwiki-griffin"
     ],
     "encounterIds": [
       "encounter.treno.griffin-challenge"
@@ -4275,7 +4276,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-weapon-shop-monsters-71891"
+          "gamefaqs-weapon-shop-monsters-71891",
+          "ffwiki-griffin"
         ]
       },
       {
@@ -4283,7 +4285,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-weapon-shop-monsters-71891"
+          "gamefaqs-weapon-shop-monsters-71891",
+          "ffwiki-griffin"
         ]
       },
       {
@@ -4291,7 +4294,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-weapon-shop-monsters-71891"
+          "gamefaqs-weapon-shop-monsters-71891",
+          "ffwiki-griffin"
         ]
       },
       {
@@ -4299,7 +4303,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-weapon-shop-monsters-71891"
+          "gamefaqs-weapon-shop-monsters-71891",
+          "ffwiki-griffin"
         ]
       }
     ]
@@ -4313,7 +4318,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-shops-71891",
       "rpgclassics-synthesis",
       "gamefaqs-preparing-to-leave-71891",
-      "elitegrindlab-treno"
+      "elitegrindlab-treno",
+      "ffwiki-amdusias"
     ],
     "encounterIds": [
       "encounter.treno.amdusias-challenge"
@@ -4325,7 +4331,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-weapon-shop-monsters-71891"
+          "gamefaqs-weapon-shop-monsters-71891",
+          "ffwiki-amdusias"
         ]
       },
       {
@@ -4333,7 +4340,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-weapon-shop-monsters-71891"
+          "gamefaqs-weapon-shop-monsters-71891",
+          "ffwiki-amdusias"
         ]
       },
       {
@@ -4341,7 +4349,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-weapon-shop-monsters-71891"
+          "gamefaqs-weapon-shop-monsters-71891",
+          "ffwiki-amdusias"
         ]
       },
       {
@@ -4349,7 +4358,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-weapon-shop-monsters-71891"
+          "gamefaqs-weapon-shop-monsters-71891",
+          "ffwiki-amdusias"
         ]
       }
     ]
@@ -4364,7 +4374,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "elitegrindlab-treno",
       "flactem-disc-3-treno",
       "rpgclassics-treno-monsters",
-      "gamefaqs-enemy-list-71891"
+      "gamefaqs-enemy-list-71891",
+      "ffwiki-catoblepas"
     ],
     "encounterIds": [
       "encounter.treno.catoblepas-challenge"
@@ -4375,7 +4386,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.soft",
         "sourceIds": [
           "flactem-disc-3-treno",
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-catoblepas"
         ]
       },
       {
@@ -4383,7 +4395,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.hi-potion",
         "sourceIds": [
           "flactem-disc-3-treno",
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-catoblepas"
         ]
       },
       {
@@ -4391,7 +4404,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.phoenix-pinion",
         "sourceIds": [
           "flactem-disc-3-treno",
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-catoblepas"
         ]
       },
       {
@@ -4399,7 +4413,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.ether",
         "sourceIds": [
           "flactem-disc-3-treno",
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-catoblepas"
         ]
       }
     ],
@@ -4409,7 +4424,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-weapon-shop-monsters-71891"
+          "gamefaqs-weapon-shop-monsters-71891",
+          "ffwiki-catoblepas"
         ]
       },
       {
@@ -4417,7 +4433,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-weapon-shop-monsters-71891"
+          "gamefaqs-weapon-shop-monsters-71891",
+          "ffwiki-catoblepas"
         ]
       },
       {
@@ -4425,7 +4442,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-weapon-shop-monsters-71891"
+          "gamefaqs-weapon-shop-monsters-71891",
+          "ffwiki-catoblepas"
         ]
       },
       {
@@ -4433,7 +4451,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-weapon-shop-monsters-71891"
+          "gamefaqs-weapon-shop-monsters-71891",
+          "ffwiki-catoblepas"
         ]
       }
     ]
@@ -4445,7 +4464,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-return-to-gaia-71891",
       "gamefaqs-weapon-shop-monsters-71891",
       "rpgclassics-treno-monsters",
-      "elitegrindlab-treno"
+      "elitegrindlab-treno",
+      "ffwiki-behemoth"
     ],
     "encounterIds": [
       "encounter.treno.behemoth-challenge"
@@ -4457,7 +4477,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-weapon-shop-monsters-71891"
+          "gamefaqs-weapon-shop-monsters-71891",
+          "ffwiki-behemoth"
         ]
       },
       {
@@ -4465,7 +4486,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-weapon-shop-monsters-71891"
+          "gamefaqs-weapon-shop-monsters-71891",
+          "ffwiki-behemoth"
         ]
       },
       {
@@ -4473,7 +4495,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-weapon-shop-monsters-71891"
+          "gamefaqs-weapon-shop-monsters-71891",
+          "ffwiki-behemoth"
         ]
       },
       {
@@ -4481,7 +4504,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-weapon-shop-monsters-71891"
+          "gamefaqs-weapon-shop-monsters-71891",
+          "ffwiki-behemoth"
         ]
       }
     ]
@@ -11885,7 +11909,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-pandemonium-79143",
       "jegged-pandemonium",
       "elitegrindlab-pandemonium",
-      "flactem-pandemonium"
+      "flactem-pandemonium",
+      "ffwiki-amdusias"
     ],
     "encounterIds": [
       "encounter.pandemonium.fixed-amdusias"
@@ -11895,14 +11920,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.tent",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-amdusias"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-amdusias"
         ]
       },
       {
@@ -11910,7 +11937,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-amdusias"
         ]
       },
       {
@@ -11918,7 +11946,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-amdusias"
         ]
       }
     ],
@@ -11927,7 +11956,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "always",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-amdusias"
         ]
       },
       {
@@ -11935,7 +11965,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-amdusias"
         ]
       },
       {
@@ -11943,7 +11974,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-amdusias"
         ]
       },
       {
@@ -11951,7 +11983,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-amdusias"
         ]
       }
     ]
@@ -11965,7 +11998,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-pandemonium-79143",
       "jegged-pandemonium",
       "elitegrindlab-pandemonium",
-      "flactem-pandemonium"
+      "flactem-pandemonium",
+      "ffwiki-abadon"
     ],
     "encounterIds": [
       "encounter.pandemonium.fixed-abadon"
@@ -11975,14 +12009,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.vaccine",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-abadon"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-abadon"
         ]
       },
       {
@@ -11990,7 +12026,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-abadon"
         ]
       },
       {
@@ -11998,7 +12035,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-abadon"
         ]
       }
     ],
@@ -12007,7 +12045,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "always",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-abadon"
         ]
       },
       {
@@ -12015,7 +12054,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-abadon"
         ]
       },
       {
@@ -12023,7 +12063,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-abadon"
         ]
       },
       {
@@ -12031,7 +12072,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "ffwiki-abadon"
         ]
       }
     ]
@@ -15008,7 +15050,8 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
       "jegged-treno",
       "elitegrindlab-treno",
       "rpgclassics-treno-monsters",
-      "gamefaqs-enemy-list-71891"
+      "gamefaqs-enemy-list-71891",
+      "ffwiki-griffin"
     ],
     "formation": [
       {
@@ -15027,7 +15070,8 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
       "gamefaqs-shops-71891",
       "rpgclassics-synthesis",
       "gamefaqs-preparing-to-leave-71891",
-      "elitegrindlab-treno"
+      "elitegrindlab-treno",
+      "ffwiki-amdusias"
     ],
     "formation": [
       {
@@ -15047,7 +15091,8 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
       "elitegrindlab-treno",
       "flactem-disc-3-treno",
       "rpgclassics-treno-monsters",
-      "gamefaqs-enemy-list-71891"
+      "gamefaqs-enemy-list-71891",
+      "ffwiki-catoblepas"
     ],
     "formation": [
       {
@@ -15064,7 +15109,8 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
       "gamefaqs-return-to-gaia-71891",
       "gamefaqs-weapon-shop-monsters-71891",
       "rpgclassics-treno-monsters",
-      "elitegrindlab-treno"
+      "elitegrindlab-treno",
+      "ffwiki-behemoth"
     ],
     "formation": [
       {
@@ -19240,7 +19286,8 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
     "sourceIds": [
       "gamefaqs-portal-to-another-world-71891",
       "jegged-pandemonium",
-      "elitegrindlab-pandemonium"
+      "elitegrindlab-pandemonium",
+      "ffwiki-amdusias"
     ],
     "formation": [
       {
@@ -19255,7 +19302,8 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
     "location": "Mind-control chamber, second scripted fight",
     "sourceIds": [
       "gamefaqs-portal-to-another-world-71891",
-      "flactem-pandemonium"
+      "flactem-pandemonium",
+      "ffwiki-abadon"
     ],
     "formation": [
       {

@@ -140,17 +140,17 @@ const tantarianPreparationSources = ["gamefaqs-boss-guide-31490", "neoseeker-ffi
 const trenoGriffinObjectiveId = "disc-2.treno.griffin-challenge";
 const trenoGriffinMissableId = "missable.disc-2.treno.griffin-challenge";
 const trenoGriffinCutoffId = "cutoff.treno-griffin.stage";
-const trenoGriffinSources = ["gamefaqs-treno-71891", "gamefaqs-weapon-shop-monsters-71891", "jegged-treno", "elitegrindlab-treno", "rpgclassics-treno-monsters", enemyListSourceId];
+const trenoGriffinSources = ["gamefaqs-treno-71891", "gamefaqs-weapon-shop-monsters-71891", "jegged-treno", "elitegrindlab-treno", "rpgclassics-treno-monsters", enemyListSourceId, "ffwiki-griffin"];
 const trenoAmdusiasObjectiveId = "disc-3.aerial-exploration.treno-return";
 const trenoAmdusiasMissableId = "missable.disc-3.preparing-to-leave.amdasias-running-shoes";
 const trenoAmdusiasCutoffId = "cutoff.shimmering-island.disc-iii-departure";
-const trenoAmdusiasSources = ["gamefaqs-weapon-shop-monsters-71891", "gamefaqs-aerial-exploration-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "gamefaqs-preparing-to-leave-71891", "elitegrindlab-treno"];
+const trenoAmdusiasSources = ["gamefaqs-weapon-shop-monsters-71891", "gamefaqs-aerial-exploration-71891", "gamefaqs-shops-71891", "rpgclassics-synthesis", "gamefaqs-preparing-to-leave-71891", "elitegrindlab-treno", "ffwiki-amdusias"];
 const trenoCatoblepasObjectiveId = "disc-3.card-tournament.catoblepas";
 const trenoCatoblepasMissableId = "missable.disc-3.card-tournament.catoblepas";
 const trenoCatoblepasCutoffId = "cutoff.card-tournament.treno-prizes";
-const trenoCatoblepasSources = ["gamefaqs-card-tournament-71891", "gamefaqs-weapon-shop-monsters-71891", "elitegrindlab-treno-tournament", "elitegrindlab-treno", "flactem-disc-3-treno", "rpgclassics-treno-monsters", enemyListSourceId];
+const trenoCatoblepasSources = ["gamefaqs-card-tournament-71891", "gamefaqs-weapon-shop-monsters-71891", "elitegrindlab-treno-tournament", "elitegrindlab-treno", "flactem-disc-3-treno", "rpgclassics-treno-monsters", enemyListSourceId, "ffwiki-catoblepas"];
 const trenoBehemothObjectiveId = "disc-4.return-to-gaia.behemoth";
-const trenoBehemothSources = ["gamefaqs-return-to-gaia-71891", "gamefaqs-weapon-shop-monsters-71891", "rpgclassics-treno-monsters", "elitegrindlab-treno"];
+const trenoBehemothSources = ["gamefaqs-return-to-gaia-71891", "gamefaqs-weapon-shop-monsters-71891", "rpgclassics-treno-monsters", "elitegrindlab-treno", "ffwiki-behemoth"];
 const outerContinentChapterId = "disc-2.outer-continent";
 const magdaleneForestChapterId = "disc-2.magdalene-forest";
 const outerContinentMarshChapterId = "disc-2.journey-to-outer-continent";
@@ -3626,7 +3626,7 @@ const pandemoniumEncounters: EnemyEncounter[] = [
     location: "Mind-control chamber, first scripted fight",
     kind: "boss",
     formation: [{ enemyId: "enemy.amdusias-fixed", quantity: 1 }],
-    sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium"],
+    sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium", "ffwiki-amdusias"],
     objectiveIds: [pandemoniumClimaxObjectiveId],
     missableIds: [],
     cutoffIds: [],
@@ -3639,7 +3639,7 @@ const pandemoniumEncounters: EnemyEncounter[] = [
     location: "Mind-control chamber, second scripted fight",
     kind: "boss",
     formation: [{ enemyId: "enemy.abadon-fixed", quantity: 1 }],
-    sourceIds: ["gamefaqs-portal-to-another-world-71891", "flactem-pandemonium"],
+    sourceIds: ["gamefaqs-portal-to-another-world-71891", "flactem-pandemonium", "ffwiki-abadon"],
     objectiveIds: [pandemoniumClimaxObjectiveId, pandemoniumBlueMagicObjectiveId],
     missableIds: [],
     cutoffIds: [],
@@ -4469,14 +4469,24 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
     name: "Amdusias",
     encounterIds: ["encounter.pandemonium.fixed-amdusias"],
     stats: [
-      { field: "level", value: 54, sourceIds: ["gamefaqs-portal-to-another-world-71891"], verification: "disputed" },
+      { field: "level", value: 54, sourceIds: ["gamefaqs-portal-to-another-world-71891", "ffwiki-amdusias"], verification: "disputed" },
       { field: "level", value: 42, sourceIds: ["jegged-pandemonium"], verification: "disputed" },
       { field: "HP", value: 10926, sourceIds: ["gamefaqs-portal-to-another-world-71891"], verification: "disputed" },
-      { field: "HP", value: 20926, sourceIds: ["jegged-pandemonium", "elitegrindlab-pandemonium"], verification: "disputed" },
-      ...pandemoniumStats([["MP", 9282], ["EXP", 26376], ["AP", 3], ["Gil", 2316]]),
+      { field: "HP", value: 20926, sourceIds: ["jegged-pandemonium", "elitegrindlab-pandemonium", "ffwiki-amdusias"], verification: "disputed" },
+      ...crossCheckedStats([["MP", 9282], ["EXP", 26376], ["AP", 3], ["Gil", 2316]], ["gamefaqs-portal-to-another-world-71891", "ffwiki-amdusias"]),
     ],
-    steals: [pandemoniumLoot("common", "game-item.tent"), pandemoniumLoot("uncommon", "game-item.ether"), pandemoniumLoot("semi-rare", null, "Nothing"), pandemoniumLoot("rare", null, "Nothing")],
-    drops: [pandemoniumLoot("always", "game-item.ether"), pandemoniumLoot("common", null, "Nothing"), pandemoniumLoot("uncommon", null, "Nothing"), pandemoniumLoot("rare", null, "Nothing")],
+    steals: [
+      sourcedLoot("common", "game-item.tent", ["gamefaqs-portal-to-another-world-71891", "ffwiki-amdusias"]),
+      sourcedLoot("uncommon", "game-item.ether", ["gamefaqs-portal-to-another-world-71891", "ffwiki-amdusias"]),
+      sourcedLoot("semi-rare", null, ["gamefaqs-portal-to-another-world-71891", "ffwiki-amdusias"], "Nothing"),
+      sourcedLoot("rare", null, ["gamefaqs-portal-to-another-world-71891", "ffwiki-amdusias"], "Nothing"),
+    ],
+    drops: [
+      sourcedLoot("always", "game-item.ether", ["gamefaqs-portal-to-another-world-71891", "ffwiki-amdusias"]),
+      sourcedLoot("common", null, ["gamefaqs-portal-to-another-world-71891", "ffwiki-amdusias"], "Nothing"),
+      sourcedLoot("uncommon", null, ["gamefaqs-portal-to-another-world-71891", "ffwiki-amdusias"], "Nothing"),
+      sourcedLoot("rare", null, ["gamefaqs-portal-to-another-world-71891", "ffwiki-amdusias"], "Nothing"),
+    ],
     facts: [
       pandemoniumFact("type", "Aerial and Demon"),
       pandemoniumFact("elemental-weakness", "Wind"),
@@ -4494,21 +4504,31 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
       sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium"],
     },
     routeObjectiveIds: [pandemoniumClimaxObjectiveId],
-    notes: ["GameFAQs lists Level 54 and 10,926 HP; Jegged lists Level 42 and 20,926 HP; EliteGrindLab also lists 20,926 HP. GameFAQs assigns Common Tent/Uncommon Ether steals while Jegged reverses them. These source-specific differences are preserved without selecting a level, HP value, or steal-slot mapping as settled."],
-  }),
+    notes: ["GameFAQs lists Level 54 and 10,926 HP; Final Fantasy Wiki lists Level 54, 20,926 HP, 9,282 MP, 26,376 EXP, 3 AP, and 2,316 Gil (separately placing Level 42 on the Treno arena form); Jegged lists Level 42 and 20,926 HP; EliteGrindLab also lists 20,926 HP. GameFAQs and Final Fantasy Wiki place Tent before Ether in steals while Jegged reverses them. These source-specific differences are preserved without selecting a level, HP value, or steal-slot mapping as settled."],
+  }, [], [], [...pandemoniumEnemySources, "ffwiki-amdusias"]),
   pandemoniumBoss({
     id: "enemy.abadon-fixed",
     name: "Abadon (fixed fight)",
     encounterIds: ["encounter.pandemonium.fixed-abadon"],
     stats: [
-      { field: "level", value: 54, sourceIds: ["gamefaqs-portal-to-another-world-71891"], verification: "disputed" },
+      { field: "level", value: 54, sourceIds: ["gamefaqs-portal-to-another-world-71891", "ffwiki-abadon"], verification: "disputed" },
       { field: "level", value: 58, sourceIds: ["jegged-pandemonium", "elitegrindlab-pandemonium"], verification: "disputed" },
-      { field: "HP", value: 10926, sourceIds: ["gamefaqs-portal-to-another-world-71891", "gamefaqs-pandemonium-79143"], verification: "disputed" },
+      { field: "HP", value: 10926, sourceIds: ["gamefaqs-portal-to-another-world-71891", "gamefaqs-pandemonium-79143", "ffwiki-abadon"], verification: "disputed" },
       { field: "HP", value: 12658, sourceIds: ["jegged-pandemonium", "elitegrindlab-pandemonium"], verification: "disputed" },
-      ...pandemoniumStats([["MP", 9383], ["EXP", 26376], ["AP", 4], ["Gil", 2348]]),
+      ...crossCheckedStats([["MP", 9383], ["EXP", 26376], ["AP", 4], ["Gil", 2348]], ["gamefaqs-portal-to-another-world-71891", "ffwiki-abadon"]),
     ],
-    steals: [pandemoniumLoot("common", "game-item.vaccine"), pandemoniumLoot("uncommon", "game-item.ether"), pandemoniumLoot("semi-rare", null, "Nothing"), pandemoniumLoot("rare", null, "Nothing")],
-    drops: [pandemoniumLoot("always", "game-item.ether"), pandemoniumLoot("common", null, "Nothing"), pandemoniumLoot("uncommon", null, "Nothing"), pandemoniumLoot("rare", null, "Nothing")],
+    steals: [
+      sourcedLoot("common", "game-item.vaccine", ["gamefaqs-portal-to-another-world-71891", "ffwiki-abadon"]),
+      sourcedLoot("uncommon", "game-item.ether", ["gamefaqs-portal-to-another-world-71891", "ffwiki-abadon"]),
+      sourcedLoot("semi-rare", null, ["gamefaqs-portal-to-another-world-71891", "ffwiki-abadon"], "Nothing"),
+      sourcedLoot("rare", null, ["gamefaqs-portal-to-another-world-71891", "ffwiki-abadon"], "Nothing"),
+    ],
+    drops: [
+      sourcedLoot("always", "game-item.ether", ["gamefaqs-portal-to-another-world-71891", "ffwiki-abadon"]),
+      sourcedLoot("common", null, ["gamefaqs-portal-to-another-world-71891", "ffwiki-abadon"], "Nothing"),
+      sourcedLoot("uncommon", null, ["gamefaqs-portal-to-another-world-71891", "ffwiki-abadon"], "Nothing"),
+      sourcedLoot("rare", null, ["gamefaqs-portal-to-another-world-71891", "ffwiki-abadon"], "Nothing"),
+    ],
     facts: [
       pandemoniumFact("type", "Aerial and Bug"),
       pandemoniumFact("elemental-weakness", "Wind"),
@@ -4526,8 +4546,8 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
       sourceIds: ["gamefaqs-portal-to-another-world-71891", "gamefaqs-pandemonium-79143", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium"],
     },
     routeObjectiveIds: [pandemoniumClimaxObjectiveId],
-    notes: ["GameFAQs 71891 lists the scripted fight at Level 54 and 10,926 HP; GameFAQs 79143 also reports 10,926 HP. Jegged and EliteGrindLab list Level 58 and 12,658 HP for the boss entry, matching the separate random Abadon [B]; the source evidence does not resolve whether they refer to the scripted fight. Preserve both records and claims without substituting the random encounter's stats into the fixed profile."],
-  }),
+    notes: ["GameFAQs 71891 and Final Fantasy Wiki list the scripted boss fight at Level 54, 10,926 HP, 9,383 MP, 26,376 EXP, 4 AP, and 2,348 Gil (GameFAQs 79143 also reports 10,926 HP), while Final Fantasy Wiki separately lists random-encounter Abadon at Level 58 and 12,658 HP. Jegged and EliteGrindLab print Level 58 and 12,658 HP under the boss entry, matching the separate random Abadon [B]. Preserve both records and claims without substituting random-encounter stats into the fixed profile."],
+  }, [], [], [...pandemoniumEnemySources, "ffwiki-abadon"]),
   pandemoniumBoss({
     id: "enemy.shell-dragon-fixed",
     name: "Shell Dragon (fixed fight)",
@@ -6871,18 +6891,16 @@ const trenoGriffinEnemyRecords: EnemyRecord[] = [
     name: "Griffin (Treno arena)",
     encounterIds: ["encounter.treno.griffin-challenge"],
     stats: [
-      { field: "level", value: 16, sourceIds: ["elitegrindlab-treno"], verification: "single-source" },
-      { field: "HP", value: 1470, sourceIds: ["elitegrindlab-treno"], verification: "single-source" },
-      { field: "EXP", value: 0, sourceIds: ["gamefaqs-weapon-shop-monsters-71891"], verification: "single-source" },
-      { field: "AP", value: 0, sourceIds: ["gamefaqs-weapon-shop-monsters-71891"], verification: "single-source" },
-      { field: "Gil", value: 0, sourceIds: ["gamefaqs-weapon-shop-monsters-71891"], verification: "single-source" },
+      ...crossCheckedStats([["level", 16], ["HP", 1470]], ["elitegrindlab-treno", "ffwiki-griffin"]),
+      { field: "MP", value: 602, sourceIds: ["ffwiki-griffin"], verification: "single-source" },
+      ...crossCheckedStats([["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-weapon-shop-monsters-71891", "ffwiki-griffin"]),
     ],
     steals: [],
     drops: [
-      sourcedLoot("always", null, ["gamefaqs-weapon-shop-monsters-71891"], "Nothing"),
-      sourcedLoot("common", null, ["gamefaqs-weapon-shop-monsters-71891"], "Nothing"),
-      sourcedLoot("uncommon", null, ["gamefaqs-weapon-shop-monsters-71891"], "Nothing"),
-      sourcedLoot("rare", null, ["gamefaqs-weapon-shop-monsters-71891"], "Nothing"),
+      sourcedLoot("always", null, ["gamefaqs-weapon-shop-monsters-71891", "ffwiki-griffin"], "Nothing"),
+      sourcedLoot("common", null, ["gamefaqs-weapon-shop-monsters-71891", "ffwiki-griffin"], "Nothing"),
+      sourcedLoot("uncommon", null, ["gamefaqs-weapon-shop-monsters-71891", "ffwiki-griffin"], "Nothing"),
+      sourcedLoot("rare", null, ["gamefaqs-weapon-shop-monsters-71891", "ffwiki-griffin"], "Nothing"),
     ],
     facts: [],
     blueMagic: [],
@@ -6893,7 +6911,7 @@ const trenoGriffinEnemyRecords: EnemyRecord[] = [
     preparationGuidance: trenoGriffinPreparationGuidance,
     routeObjectiveIds: [trenoGriffinObjectiveId],
     notes: [
-      "EliteGrindLab gives the arena form Level 16 and 1,470 HP. These match the ordinary Griffin's Enemy List profile, but this is a separate arena record because the arena version has different reward and battle-result behavior.",
+      "EliteGrindLab and Final Fantasy Wiki corroborate the arena form at Level 16 and 1,470 HP (Final Fantasy Wiki also lists 602 MP and explicitly notes Treno Griffin shares regular Griffin combat stats while giving no battle rewards). Keep this as a separate arena record because its reward and battle-result behavior differ.",
       "GameFAQs says Treno arena monsters award no EXP, AP, Gil, or item drops beyond their fixed victory prize. The Tonberry Card is linked to the separate card objective; the normal Griffin's Ore steal and Peridot/Hi-Potion/Ether drops are not copied here. The reviewed arena sources do not provide a separate steal table.",
       "This is the first, Disc II Knight's House challenge. Skipping it permanently removes the arena fight and its direct reward event; the Tonberry Card type remains recoverable from other sources.",
     ],
@@ -6906,28 +6924,29 @@ const trenoAmdusiasEnemyRecords: EnemyRecord[] = [
     name: "Amdusias (Treno arena)",
     encounterIds: ["encounter.treno.amdusias-challenge"],
     stats: [
-      ...sourcedStats([["level", 42], ["HP", 6578]], ["elitegrindlab-treno"]),
-      ...sourcedStats([["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-weapon-shop-monsters-71891"]),
+      ...crossCheckedStats([["level", 42], ["HP", 6578]], ["elitegrindlab-treno", "ffwiki-amdusias"]),
+      { field: "MP", value: 1568, sourceIds: ["ffwiki-amdusias"], verification: "single-source" },
+      ...crossCheckedStats([["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-weapon-shop-monsters-71891", "ffwiki-amdusias"]),
     ],
     steals: [],
     drops: [
-      sourcedLoot("always", null, ["gamefaqs-weapon-shop-monsters-71891"], "Nothing"),
-      sourcedLoot("common", null, ["gamefaqs-weapon-shop-monsters-71891"], "Nothing"),
-      sourcedLoot("uncommon", null, ["gamefaqs-weapon-shop-monsters-71891"], "Nothing"),
-      sourcedLoot("rare", null, ["gamefaqs-weapon-shop-monsters-71891"], "Nothing"),
+      sourcedLoot("always", null, ["gamefaqs-weapon-shop-monsters-71891", "ffwiki-amdusias"], "Nothing"),
+      sourcedLoot("common", null, ["gamefaqs-weapon-shop-monsters-71891", "ffwiki-amdusias"], "Nothing"),
+      sourcedLoot("uncommon", null, ["gamefaqs-weapon-shop-monsters-71891", "ffwiki-amdusias"], "Nothing"),
+      sourcedLoot("rare", null, ["gamefaqs-weapon-shop-monsters-71891", "ffwiki-amdusias"], "Nothing"),
     ],
     facts: [
       sourcedFact("status-vulnerability", "Petrify, Silence, Blind, and Bad Breath", ["gamefaqs-weapon-shop-monsters-71891"], "The arena guide recommends these status tactics for this form."),
     ],
     blueMagic: [],
     strategies: [
-      { title: "Petrify or use the listed status tactics", detail: "GameFAQs recommends Sargatanas with Zidane's Soul Blade, or a Tent, Dagger's Silence or Blind, or Quina's Bad Breath. EliteGrindLab lists Level 42 and 6,578 HP as single-source enemy stats, not a party-level target; no separate steal table is published.", sourceIds: ["gamefaqs-weapon-shop-monsters-71891", "elitegrindlab-treno"] },
+      { title: "Petrify or use the listed status tactics", detail: "GameFAQs recommends Sargatanas with Zidane's Soul Blade, or a Tent, Dagger's Silence or Blind, or Quina's Bad Breath. EliteGrindLab and Final Fantasy Wiki cross-check Level 42 and 6,578 HP as arena enemy stats, not a party-level target; GameFAQs publishes no separate arena steal table.", sourceIds: ["gamefaqs-weapon-shop-monsters-71891", "elitegrindlab-treno", "ffwiki-amdusias"] },
     ],
     preparationGuidance: trenoAmdusiasChallengePreparationGuidance,
     routeObjectiveIds: [trenoAmdusiasObjectiveId],
     notes: [
       "GameFAQs places this arena stage after Mount Gulug and lists Running Shoes as its fixed victory reward. It says arena monsters give no EXP, AP, Gil, or item drops aside from the fixed prize.",
-      "EliteGrindLab lists the arena Amdusias at Level 42 and 6,578 HP; this is a single-source enemy-stat claim, not a party-level target. Keep it separate from the Pandemonium Amdusias encounter; no arena-specific steal table is published.",
+      "EliteGrindLab and Final Fantasy Wiki corroborate the arena Amdusias at Level 42 and 6,578 HP (Final Fantasy Wiki also lists 1,568 MP, 0 EXP/AP/Gil, and uncorroborated Treno steals Hi-Potion/Antidote/Phoenix Pinion/Ether); these are enemy stats, not a party-level target. Keep it separate from the Pandemonium Amdusias encounter; GameFAQs publishes no arena steal table.",
     ],
   }, aerialExplorationChapterId, trenoAmdusiasSources, [trenoAmdusiasMissableId], [trenoAmdusiasCutoffId]),
 ];
@@ -6938,20 +6957,21 @@ const trenoCatoblepasEnemyRecords: EnemyRecord[] = [
     name: "Catoblepas (Treno arena)",
     encounterIds: ["encounter.treno.catoblepas-challenge"],
     stats: [
-      ...sourcedStats([["level", 32], ["HP", 3727]], ["elitegrindlab-treno"]),
-      ...sourcedStats([["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-weapon-shop-monsters-71891"]),
+      ...crossCheckedStats([["level", 32], ["HP", 3727]], ["elitegrindlab-treno", "ffwiki-catoblepas"]),
+      { field: "MP", value: 1069, sourceIds: ["ffwiki-catoblepas"], verification: "single-source" },
+      ...crossCheckedStats([["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-weapon-shop-monsters-71891", "ffwiki-catoblepas"]),
     ],
     steals: [
-      sourcedLoot("common", "game-item.soft", ["flactem-disc-3-treno", enemyListSourceId]),
-      sourcedLoot("uncommon", "game-item.hi-potion", ["flactem-disc-3-treno", enemyListSourceId]),
-      sourcedLoot("semi-rare", "game-item.phoenix-pinion", ["flactem-disc-3-treno", enemyListSourceId]),
-      sourcedLoot("rare", "game-item.ether", ["flactem-disc-3-treno", enemyListSourceId]),
+      sourcedLoot("common", "game-item.soft", ["flactem-disc-3-treno", enemyListSourceId, "ffwiki-catoblepas"]),
+      sourcedLoot("uncommon", "game-item.hi-potion", ["flactem-disc-3-treno", enemyListSourceId, "ffwiki-catoblepas"]),
+      sourcedLoot("semi-rare", "game-item.phoenix-pinion", ["flactem-disc-3-treno", enemyListSourceId, "ffwiki-catoblepas"]),
+      sourcedLoot("rare", "game-item.ether", ["flactem-disc-3-treno", enemyListSourceId, "ffwiki-catoblepas"]),
     ],
     drops: [
-      sourcedLoot("always", null, ["gamefaqs-weapon-shop-monsters-71891"], "Nothing"),
-      sourcedLoot("common", null, ["gamefaqs-weapon-shop-monsters-71891"], "Nothing"),
-      sourcedLoot("uncommon", null, ["gamefaqs-weapon-shop-monsters-71891"], "Nothing"),
-      sourcedLoot("rare", null, ["gamefaqs-weapon-shop-monsters-71891"], "Nothing"),
+      sourcedLoot("always", null, ["gamefaqs-weapon-shop-monsters-71891", "ffwiki-catoblepas"], "Nothing"),
+      sourcedLoot("common", null, ["gamefaqs-weapon-shop-monsters-71891", "ffwiki-catoblepas"], "Nothing"),
+      sourcedLoot("uncommon", null, ["gamefaqs-weapon-shop-monsters-71891", "ffwiki-catoblepas"], "Nothing"),
+      sourcedLoot("rare", null, ["gamefaqs-weapon-shop-monsters-71891", "ffwiki-catoblepas"], "Nothing"),
     ],
     facts: [
       sourcedFact("elemental-weakness", "None listed", ["flactem-disc-3-treno"]),
@@ -6960,12 +6980,12 @@ const trenoCatoblepasEnemyRecords: EnemyRecord[] = [
     preparationGuidance: trenoCatoblepasChallengePreparationGuidance,
     blueMagic: [],
     strategies: [
-      { title: "Prevent Petrify and bring beast damage", detail: "The Treno route suggests Jelly protection and Beast Killer; Coral Ring, Auto-Reflect, or Auto-Float are listed as support options. EliteGrindLab lists Level 32 and 3,727 HP for the arena form as a single-source entry; these are enemy stats, not a party-level recommendation.", sourceIds: ["gamefaqs-card-tournament-71891", "flactem-disc-3-treno", "elitegrindlab-treno-tournament", "elitegrindlab-treno"] },
+      { title: "Prevent Petrify and bring beast damage", detail: "The Treno route suggests Jelly protection and Beast Killer; Coral Ring, Auto-Reflect, or Auto-Float are listed as support options. EliteGrindLab and Final Fantasy Wiki cross-check Level 32 and 3,727 HP for the arena form; these are enemy stats, not a party-level recommendation.", sourceIds: ["gamefaqs-card-tournament-71891", "flactem-disc-3-treno", "elitegrindlab-treno-tournament", "elitegrindlab-treno", "ffwiki-catoblepas"] },
     ],
     routeObjectiveIds: [trenoCatoblepasObjectiveId],
     notes: [
       "Flactem lists Soft, Hi-Potion, Phoenix Pinion, and Ether as steals for this challenge but gives no challenge-specific rates. The standard slot labels follow the ordered Catoblepas entries in the Enemy List for crosswalk purposes; they are not arena-specific probability claims.",
-      "EliteGrindLab lists the arena Catoblepas at Level 32 and 3,727 HP as single-source stats; they are enemy values, not a party-level recommendation. GameFAQs reports no EXP, AP, Gil, or item drops beyond the fixed victory prize. The 15,000-Gil prize is collected from the shopkeeper and remains linked to the separate objective; the arena steal rates are still unknown.",
+      "EliteGrindLab and Final Fantasy Wiki corroborate the arena Catoblepas at Level 32 and 3,727 HP (Final Fantasy Wiki also lists 1,069 MP); they are enemy values, not a party-level recommendation. GameFAQs and Final Fantasy Wiki report no EXP, AP, Gil, or item drops beyond the fixed victory prize. The 15,000-Gil prize is collected from the shopkeeper and remains linked to the separate objective; arena-specific steal rates remain unverified.",
     ],
   }, "disc-3.card-tournament", trenoCatoblepasSources, [trenoCatoblepasMissableId], [trenoCatoblepasCutoffId]),
 ];
@@ -6976,17 +6996,18 @@ const trenoBehemothEnemyRecords: EnemyRecord[] = [
     name: "Behemoth (Treno arena)",
     encounterIds: ["encounter.treno.behemoth-challenge"],
     stats: [
-      ...sourcedStats([["level", 71], ["HP", 24123]], ["elitegrindlab-treno"]),
+      ...crossCheckedStats([["level", 71], ["HP", 24123]], ["elitegrindlab-treno", "ffwiki-behemoth"]),
+      { field: "MP", value: 3338, sourceIds: ["ffwiki-behemoth"], verification: "single-source" },
       { field: "EXP", value: 53168, sourceIds: ["elitegrindlab-treno"], verification: "disputed" },
-      { field: "EXP", value: 0, sourceIds: ["gamefaqs-weapon-shop-monsters-71891"], verification: "disputed" },
-      ...sourcedStats([["AP", 0], ["Gil", 0]], ["gamefaqs-weapon-shop-monsters-71891"]),
+      { field: "EXP", value: 0, sourceIds: ["gamefaqs-weapon-shop-monsters-71891", "ffwiki-behemoth"], verification: "disputed" },
+      ...crossCheckedStats([["AP", 0], ["Gil", 0]], ["gamefaqs-weapon-shop-monsters-71891", "ffwiki-behemoth"]),
     ],
     steals: [],
     drops: [
-      sourcedLoot("always", null, ["gamefaqs-weapon-shop-monsters-71891"], "Nothing"),
-      sourcedLoot("common", null, ["gamefaqs-weapon-shop-monsters-71891"], "Nothing"),
-      sourcedLoot("uncommon", null, ["gamefaqs-weapon-shop-monsters-71891"], "Nothing"),
-      sourcedLoot("rare", null, ["gamefaqs-weapon-shop-monsters-71891"], "Nothing"),
+      sourcedLoot("always", null, ["gamefaqs-weapon-shop-monsters-71891", "ffwiki-behemoth"], "Nothing"),
+      sourcedLoot("common", null, ["gamefaqs-weapon-shop-monsters-71891", "ffwiki-behemoth"], "Nothing"),
+      sourcedLoot("uncommon", null, ["gamefaqs-weapon-shop-monsters-71891", "ffwiki-behemoth"], "Nothing"),
+      sourcedLoot("rare", null, ["gamefaqs-weapon-shop-monsters-71891", "ffwiki-behemoth"], "Nothing"),
     ],
     facts: [],
     preparationGuidance: trenoBehemothChallengePreparationGuidance,
@@ -6995,7 +7016,7 @@ const trenoBehemothEnemyRecords: EnemyRecord[] = [
     routeObjectiveIds: [trenoBehemothObjectiveId],
     notes: [
       "The Disc IV Weapon Shop stage replaces Treno's earlier Amdusias challenge and awards a fixed Circlet prize. It gives no EXP, AP, Gil, or item drops beyond that reward.",
-      "EliteGrindLab lists Level 71 and 24,123 HP for the Treno form as single-source enemy stats. Its 53,168-EXP claim conflicts with GameFAQs' report of no EXP, AP, or Gil beyond the fixed reward; keep both EXP claims source-scoped. The fixed Circlet is not a drop, and no arena steal table is published. Keep this form distinct from Memoria Behemoth [B].",
+      "EliteGrindLab and Final Fantasy Wiki corroborate Level 71 and 24,123 HP for the Treno form (Final Fantasy Wiki also lists 3,338 MP). GameFAQs and Final Fantasy Wiki report 0 EXP, AP, and Gil beyond the fixed Circlet reward (Final Fantasy Wiki assigns 53,168 EXP only to regular Memoria Behemoths), conflicting with EliteGrindLab's 53,168-EXP arena claim; keep both EXP claims source-scoped. The fixed Circlet is not a drop, and no arena steal table is published. Keep this form distinct from Memoria Behemoth [B].",
     ],
   }, returnToGaiaChapterId, trenoBehemothSources),
 ];

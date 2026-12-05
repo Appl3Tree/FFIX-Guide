@@ -3567,7 +3567,7 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     walkthroughObjectiveIds: ["disc-4.return-to-gaia.behemoth"],
     enemyId: "enemy.behemoth-treno-arena",
     encounterIds: ["encounter.treno.behemoth-challenge"],
-    sourceIds: ["gamefaqs-return-to-gaia-71891", "gamefaqs-weapon-shop-monsters-71891", "rpgclassics-treno-monsters", "elitegrindlab-treno", "gamefaqs-items-71891", "gamefaqs-item-ability-10332"],
+    sourceIds: ["gamefaqs-return-to-gaia-71891", "gamefaqs-weapon-shop-monsters-71891", "rpgclassics-treno-monsters", "elitegrindlab-treno", "ffwiki-behemoth", "gamefaqs-items-71891", "gamefaqs-item-ability-10332"],
   },
   {
     id: "item-path.disc-1.alexandria.dagger-zidane-starting-equipment",
@@ -7799,6 +7799,7 @@ const pandemoniumFixedAmdusiasLootSources = [
   "gamefaqs-enemy-list-71891",
   "gamefaqs-pandemonium-79143",
   "jegged-pandemonium",
+  "ffwiki-amdusias",
 ];
 const pandemoniumFixedAmdusiasLootPaths: ItemAcquisitionPath[] = pandemoniumFixedAmdusiasLootSlots.map((entry) => ({
   id: `item-path.disc-3.portal-to-another-world.amdusias-fixed-${entry.itemName.toLowerCase()}-${entry.slot}-${entry.method}`,
@@ -7834,6 +7835,7 @@ const pandemoniumFixedAbadonLootSources = [
   "gamefaqs-enemy-list-71891",
   "gamefaqs-pandemonium-79143",
   "flactem-pandemonium",
+  "ffwiki-abadon",
 ];
 const pandemoniumFixedAbadonLootPaths: ItemAcquisitionPath[] = pandemoniumFixedAbadonLootSlots.map((entry) => ({
   id: `item-path.disc-3.portal-to-another-world.abadon-fixed-${entry.itemName.toLowerCase()}-${entry.slot}-${entry.method}`,
@@ -8064,7 +8066,7 @@ const trenoCatoblepasArenaLootPaths: ItemAcquisitionPath[] = trenoCatoblepasAren
   enemyId: "enemy.catoblepas-treno-arena",
   enemyLootSlot: entry.slot,
   encounterIds: ["encounter.treno.catoblepas-challenge"],
-  sourceIds: repeatableEnemyLootPathSources(["flactem-disc-3-treno", "gamefaqs-enemy-list-71891"], "enemy.catoblepas-treno-arena", "steal", entry.slot, ["encounter.treno.catoblepas-challenge"]),
+  sourceIds: repeatableEnemyLootPathSources(["flactem-disc-3-treno", "gamefaqs-enemy-list-71891", "ffwiki-catoblepas"], "enemy.catoblepas-treno-arena", "steal", entry.slot, ["encounter.treno.catoblepas-challenge"]),
 }));
 
 const jabberwockRepeatableLootSlots = {

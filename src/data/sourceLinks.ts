@@ -1324,6 +1324,31 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://finalfantasy.fandom.com/wiki/Hades_(Final_Fantasy_IX)"
   },
   {
+    "id": "ffwiki-griffin",
+    "title": "Griffin (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Griffin_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-catoblepas",
+    "title": "Catoblepas (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Catoblepas_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-amdusias",
+    "title": "Amdusias (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Amdusias_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-behemoth",
+    "title": "Behemoth (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Behemoth_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-abadon",
+    "title": "Abadon (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Abadon_(Final_Fantasy_IX)"
+  },
+  {
     "id": "cavesofnarshe-lindblum-walkthrough",
     "title": "Back on the World Map — Lindblum Plateau walkthrough",
     "url": "https://www.cavesofnarshe.com/ff9/walkthrough.php?chapter=1-7"

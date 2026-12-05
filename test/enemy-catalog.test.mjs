@@ -1149,6 +1149,38 @@ test("Final Fantasy Wiki cross-checks Ozma's six core stats and Hades's stats/lo
     assert.ok(slot.sourceIds.includes("ffwiki-hades"), `Hades ${slot.slot} lacks ffwiki-hades`);
   }
 });
+test("Final Fantasy Wiki cross-checks all four Treno arena monsters and Pandemonium Amdusias/Abadon while preserving stat disputes", () => {
+  const arenaChecks = [
+    ["enemy.griffin-treno-arena", "ffwiki-griffin", 16, 1470, 602, true],
+    ["enemy.catoblepas-treno-arena", "ffwiki-catoblepas", 32, 3727, 1069, true],
+    ["enemy.amdusias-treno-arena", "ffwiki-amdusias", 42, 6578, 1568, true],
+    ["enemy.behemoth-treno-arena", "ffwiki-behemoth", 71, 24123, 3338, false],
+  ];
+  for (const [enemyId, sourceId, level, hp, mp, expCrossChecked] of arenaChecks) {
+    const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    assert.ok(enemy?.sourceIds.includes(sourceId), `${enemyId} omits ${sourceId}`);
+    assert.equal(enemy?.stats.find((entry) => entry.field === "level" && entry.value === level)?.verification, "cross-checked", `${enemyId} level`);
+    assert.equal(enemy?.stats.find((entry) => entry.field === "HP" && entry.value === hp)?.verification, "cross-checked", `${enemyId} HP`);
+    assert.equal(enemy?.stats.find((entry) => entry.field === "MP" && entry.value === mp)?.verification, "single-source", `${enemyId} MP`);
+    assert.equal(enemy?.stats.find((entry) => entry.field === "AP" && entry.value === 0)?.verification, "cross-checked", `${enemyId} AP`);
+    assert.equal(enemy?.stats.find((entry) => entry.field === "Gil" && entry.value === 0)?.verification, "cross-checked", `${enemyId} Gil`);
+    if (expCrossChecked) {
+      assert.equal(enemy?.stats.find((entry) => entry.field === "EXP" && entry.value === 0)?.verification, "cross-checked", `${enemyId} EXP`);
+    }
+  }
+  const amdusias = enemyRecords.find((entry) => entry.id === "enemy.amdusias-fixed");
+  for (const [field, value] of [["MP", 9282], ["EXP", 26376], ["AP", 3], ["Gil", 2316]]) {
+    const claim = amdusias?.stats.find((entry) => entry.field === field && entry.value === value);
+    assert.equal(claim?.verification, "cross-checked", `amdusias-fixed ${field}`);
+    assert.ok(claim?.sourceIds.includes("ffwiki-amdusias"));
+  }
+  const abadon = enemyRecords.find((entry) => entry.id === "enemy.abadon-fixed");
+  for (const [field, value] of [["MP", 9383], ["EXP", 26376], ["AP", 4], ["Gil", 2348]]) {
+    const claim = abadon?.stats.find((entry) => entry.field === field && entry.value === value);
+    assert.equal(claim?.verification, "cross-checked", `abadon-fixed ${field}`);
+    assert.ok(claim?.sourceIds.includes("ffwiki-abadon"));
+  }
+});
 
 
 
@@ -1719,10 +1751,10 @@ test("Treno Catoblepas arena profile and preparation keep single-source stats an
   assert.equal(encounter.kind, "boss");
   assert.deepEqual(encounter.formation, [{ enemyId: arenaEnemy.id, quantity: 1 }]);
   assert.equal(arenaEnemy.stats.find((entry) => entry.field === "level")?.value, 32);
-  assert.equal(arenaEnemy.stats.find((entry) => entry.field === "level")?.verification, "single-source");
-  assert.ok(arenaEnemy.stats.find((entry) => entry.field === "level")?.sourceIds.includes("elitegrindlab-treno"));
+  assert.equal(arenaEnemy.stats.find((entry) => entry.field === "level")?.verification, "cross-checked");
+  assert.ok(["elitegrindlab-treno", "ffwiki-catoblepas"].every((id) => arenaEnemy.stats.find((entry) => entry.field === "level")?.sourceIds.includes(id)));
   assert.equal(arenaEnemy.stats.find((entry) => entry.field === "HP")?.value, 3727);
-  assert.equal(arenaEnemy.stats.find((entry) => entry.field === "HP")?.verification, "single-source");
+  assert.equal(arenaEnemy.stats.find((entry) => entry.field === "HP")?.verification, "cross-checked");
   assert.deepEqual(arenaEnemy.stats.filter((entry) => ["EXP", "AP", "Gil"].includes(entry.field)).map((entry) => [entry.field, entry.value]), [["EXP", 0], ["AP", 0], ["Gil", 0]]);
   assert.deepEqual(arenaEnemy.steals.map((slot) => [slot.slot, slot.itemId]), [
     ["common", "game-item.soft"],
@@ -1734,7 +1766,7 @@ test("Treno Catoblepas arena profile and preparation keep single-source stats an
   assert.equal(fieldEnemy.stats.find((entry) => entry.field === "level")?.value, 32);
   assert.equal(guidance.suggestedLevelRange, undefined);
   assert.match(guidance.levelRationale, /Level 32 and 3,727 HP/);
-  assert.match(guidance.levelRationale, /single-source enemy-stat entry/);
+  assert.match(guidance.levelRationale, /cross-check the Treno arena Catoblepas/);
   assert.match(guidance.levelRationale, /does not establish a party-level target/);
   assert.match(guidance.optionalGrinding, /optional, one-time challenge/);
   assert.match(guidance.setupAdvice, /Jelly/);
@@ -1763,10 +1795,10 @@ test("Treno Amdusias is a distinct optional arena encounter with source-linked p
   assert.strictEqual(arenaEnemy.preparationGuidance, guidance);
   assert.equal(arenaEnemy.chapterId, "disc-3.aerial-exploration");
   assert.equal(arenaEnemy.stats.find((entry) => entry.field === "level")?.value, 42);
-  assert.equal(arenaEnemy.stats.find((entry) => entry.field === "level")?.verification, "single-source");
-  assert.ok(arenaEnemy.stats.find((entry) => entry.field === "level")?.sourceIds.includes("elitegrindlab-treno"));
+  assert.equal(arenaEnemy.stats.find((entry) => entry.field === "level")?.verification, "cross-checked");
+  assert.ok(["elitegrindlab-treno", "ffwiki-amdusias"].every((id) => arenaEnemy.stats.find((entry) => entry.field === "level")?.sourceIds.includes(id)));
   assert.equal(arenaEnemy.stats.find((entry) => entry.field === "HP")?.value, 6578);
-  assert.equal(arenaEnemy.stats.find((entry) => entry.field === "HP")?.verification, "single-source");
+  assert.equal(arenaEnemy.stats.find((entry) => entry.field === "HP")?.verification, "cross-checked");
   assert.deepEqual(arenaEnemy.stats.filter((entry) => ["EXP", "AP", "Gil"].includes(entry.field)).map((entry) => [entry.field, entry.value]), [["EXP", 0], ["AP", 0], ["Gil", 0]]);
   assert.deepEqual(arenaEnemy.steals, []);
   assert.ok(arenaEnemy.drops.every((entry) => entry.itemId === null && entry.itemName === "Nothing"));
@@ -1803,14 +1835,14 @@ test("Treno Disc IV Behemoth arena profile preserves single-source stats and dis
   assert.equal(encounter.kind, "boss");
   assert.deepEqual(encounter.formation, [{ enemyId: arenaEnemy.id, quantity: 1 }]);
   assert.equal(arenaEnemy.stats.find((entry) => entry.field === "level")?.value, 71);
-  assert.equal(arenaEnemy.stats.find((entry) => entry.field === "level")?.verification, "single-source");
+  assert.equal(arenaEnemy.stats.find((entry) => entry.field === "level")?.verification, "cross-checked");
   assert.equal(arenaEnemy.stats.find((entry) => entry.field === "HP")?.value, 24123);
-  assert.equal(arenaEnemy.stats.find((entry) => entry.field === "HP")?.verification, "single-source");
+  assert.equal(arenaEnemy.stats.find((entry) => entry.field === "HP")?.verification, "cross-checked");
   const expClaims = arenaEnemy.stats.filter((entry) => entry.field === "EXP");
   assert.equal(expClaims.find((entry) => entry.value === 53168)?.verification, "disputed");
   assert.ok(expClaims.find((entry) => entry.value === 53168)?.sourceIds.includes("elitegrindlab-treno"));
   assert.equal(expClaims.find((entry) => entry.value === 0)?.verification, "disputed");
-  assert.ok(expClaims.find((entry) => entry.value === 0)?.sourceIds.includes("gamefaqs-weapon-shop-monsters-71891"));
+  assert.ok(["gamefaqs-weapon-shop-monsters-71891", "ffwiki-behemoth"].every((id) => expClaims.find((entry) => entry.value === 0)?.sourceIds.includes(id)));
   assert.deepEqual(arenaEnemy.steals, []);
   assert.ok(arenaEnemy.drops.every((entry) => entry.itemId === null && entry.itemName === "Nothing"));
   assert.ok(arenaEnemy.routeObjectiveIds.includes("disc-4.return-to-gaia.behemoth"));

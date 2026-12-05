@@ -13945,8 +13945,8 @@ if (
   !trenoAmdusiasArena
   || trenoAmdusiasArena.kind !== "boss"
   || trenoAmdusiasArena.chapterId !== "disc-3.aerial-exploration"
-  || !trenoAmdusiasArena.stats.some((claim) => claim.field === "level" && claim.value === 42 && claim.sourceIds.includes("elitegrindlab-treno") && claim.verification === "single-source")
-  || !trenoAmdusiasArena.stats.some((claim) => claim.field === "HP" && claim.value === 6578 && claim.sourceIds.includes("elitegrindlab-treno") && claim.verification === "single-source")
+  || !trenoAmdusiasArena.stats.some((claim) => claim.field === "level" && claim.value === 42 && claim.sourceIds.includes("elitegrindlab-treno") && claim.sourceIds.includes("ffwiki-amdusias") && claim.verification === "cross-checked")
+  || !trenoAmdusiasArena.stats.some((claim) => claim.field === "HP" && claim.value === 6578 && claim.sourceIds.includes("elitegrindlab-treno") && claim.sourceIds.includes("ffwiki-amdusias") && claim.verification === "cross-checked")
   || !["EXP", "AP", "Gil"].every((field) => trenoAmdusiasArena.stats.some((claim) => claim.field === field && claim.value === 0))
   || trenoAmdusiasArena.steals.length !== 0
   || trenoAmdusiasArena.drops.length !== 4
@@ -13992,8 +13992,8 @@ if (
   !trenoCatoblepasArena
   || trenoCatoblepasArena.chapterId !== "disc-3.card-tournament"
   || trenoCatoblepasArena.kind !== "boss"
-  || !trenoCatoblepasArena.stats.some((claim) => claim.field === "level" && claim.value === 32 && claim.sourceIds.includes("elitegrindlab-treno") && claim.verification === "single-source")
-  || !trenoCatoblepasArena.stats.some((claim) => claim.field === "HP" && claim.value === 3727 && claim.sourceIds.includes("elitegrindlab-treno") && claim.verification === "single-source")
+  || !trenoCatoblepasArena.stats.some((claim) => claim.field === "level" && claim.value === 32 && claim.sourceIds.includes("elitegrindlab-treno") && claim.sourceIds.includes("ffwiki-catoblepas") && claim.verification === "cross-checked")
+  || !trenoCatoblepasArena.stats.some((claim) => claim.field === "HP" && claim.value === 3727 && claim.sourceIds.includes("elitegrindlab-treno") && claim.sourceIds.includes("ffwiki-catoblepas") && claim.verification === "cross-checked")
   || !["EXP", "AP", "Gil"].every((field) => trenoCatoblepasArena.stats.some((claim) => claim.field === field && claim.value === 0))
   || trenoCatoblepasArena.steals.map((slot) => [slot.slot, slot.itemId]).some(([slot, itemId], index) => slot !== trenoCatoblepasLootExpectations[index]?.[0] || itemId !== trenoCatoblepasLootExpectations[index]?.[1])
   || trenoCatoblepasArena.steals.length !== trenoCatoblepasLootExpectations.length
@@ -14035,10 +14035,10 @@ if (
   !trenoBehemothArena
   || trenoBehemothArena.chapterId !== "disc-4.return-to-gaia"
   || trenoBehemothArena.kind !== "boss"
-  || !trenoBehemothArena.stats.some((claim) => claim.field === "level" && claim.value === 71 && claim.sourceIds.includes("elitegrindlab-treno") && claim.verification === "single-source")
-  || !trenoBehemothArena.stats.some((claim) => claim.field === "HP" && claim.value === 24123 && claim.sourceIds.includes("elitegrindlab-treno") && claim.verification === "single-source")
+  || !trenoBehemothArena.stats.some((claim) => claim.field === "level" && claim.value === 71 && claim.sourceIds.includes("elitegrindlab-treno") && claim.sourceIds.includes("ffwiki-behemoth") && claim.verification === "cross-checked")
+  || !trenoBehemothArena.stats.some((claim) => claim.field === "HP" && claim.value === 24123 && claim.sourceIds.includes("elitegrindlab-treno") && claim.sourceIds.includes("ffwiki-behemoth") && claim.verification === "cross-checked")
   || !trenoBehemothArena.stats.some((claim) => claim.field === "EXP" && claim.value === 53168 && claim.sourceIds.includes("elitegrindlab-treno") && claim.verification === "disputed")
-  || !trenoBehemothArena.stats.some((claim) => claim.field === "EXP" && claim.value === 0 && claim.sourceIds.includes("gamefaqs-weapon-shop-monsters-71891") && claim.verification === "disputed")
+  || !trenoBehemothArena.stats.some((claim) => claim.field === "EXP" && claim.value === 0 && claim.sourceIds.includes("gamefaqs-weapon-shop-monsters-71891") && claim.sourceIds.includes("ffwiki-behemoth") && claim.verification === "disputed")
   || !["EXP", "AP", "Gil"].every((field) => trenoBehemothArena.stats.some((claim) => claim.field === field && claim.value === 0))
   || trenoBehemothArena.steals.length !== 0
   || !trenoBehemothArena.preparationGuidance
@@ -19257,9 +19257,10 @@ const trenoCatoblepasPreparationSection = walkthroughChapters.find((chapter) => 
 const trenoCatoblepasChallengePreparation = trenoCatoblepasPreparationSection?.preparationGuidance;
 if (!trenoCatoblepasChallenge || trenoCatoblepasChallenge.stats.find((claim) => claim.field === "level")?.value !== 32 ||
   !trenoCatoblepasChallengePreparation || trenoCatoblepasChallengePreparation.suggestedLevelRange !== undefined ||
-  !trenoCatoblepasChallengePreparation.levelRationale.includes("single-source enemy-stat entry") ||
+  !trenoCatoblepasChallengePreparation.levelRationale.includes("cross-check the Treno arena Catoblepas") ||
   !trenoCatoblepasChallengePreparation.levelRationale.includes("does not establish a party-level target") ||
   !trenoCatoblepasChallengePreparation.sourceIds.includes("elitegrindlab-treno") ||
+  !trenoCatoblepasChallengePreparation.sourceIds.includes("ffwiki-catoblepas") ||
   !trenoCatoblepasChallengePreparation.setupAdvice.includes("Coral Ring, Auto-Reflect, or Auto-Float") ||
   !trenoCatoblepasChallengePreparation.setupAdvice.includes("Soft, Hi-Potion, Phoenix Pinion, and Ether") ||
   trenoCatoblepasChallengePreparation.sourceIds.some((sourceId) => !trenoCatoblepasPreparationSection.sourceIds.includes(sourceId) || !sourceIds.has(sourceId))) {
