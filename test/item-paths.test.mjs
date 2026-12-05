@@ -7798,12 +7798,10 @@ test("Masvega's Disc IV Black Cat table adds scoped counterevidence to all six r
 
   for (const [pathId, itemName] of candidates) {
     const path = itemAcquisitionPaths.find((entry) => entry.id === pathId);
-    assert.equal(path?.availability, itemName === "Cotton Robe" ? "window-unverified" : "limited-window", `${itemName} preserves its strongest published timing classification`);
+    assert.equal(path?.availability, "limited-window", `${itemName} preserves its strongest published timing classification`);
     assert.ok(path?.sourceIds.includes("gamefaqs-boss-guide-37182"), `${itemName} links the GameFAQs table`);
     assert.match(path?.conditions ?? "", new RegExp(`Masvega.*omit(?:s)?(?: the Black Cat row| ${itemName})`), `${itemName} records Masvega's scoped table omission`);
-    if (itemName !== "Cotton Robe") {
-      assert.match(path?.notes ?? "", /directly labeled Disc IV Black Mage Village table supports a source-reported opportunity/);
-      assert.match(path?.notes ?? "", /active-menu and release\/build parity remain unverified/);
-    }
+    assert.match(path?.notes ?? "", /source-reported (?:limited )?(?:Disc IV|opportunity|limited window)/);
+    assert.match(path?.notes ?? "", /release\/build parity remain unverified|release\/build parity remains unverified/);
   }
 });

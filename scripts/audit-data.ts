@@ -11978,7 +11978,7 @@ const cottonRobeMenuCheckStep = cottonRobeDisc4Section?.steps.find((step) => ste
 if (
   !cottonRobeMasvegaSource?.notes.includes("Its Disc 4 appendix explicitly labels a Black Mage Village Synthesis Shop table") ||
   !cottonRobeMasvegaSource.notes.includes("omits Cotton Robe, Silk Robe, Magician Robe, Glutton's Robe, White Robe, and Black Robe") ||
-  !cottonRobeDisc4Path || cottonRobeDisc4Path.availability !== "window-unverified" || cottonRobeDisc4Path.cost?.amount !== 1000 ||
+  !cottonRobeDisc4Path || cottonRobeDisc4Path.availability !== "limited-window" || cottonRobeDisc4Path.cost?.amount !== 1000 ||
   !cottonRobeDisc4Path.conditions?.includes("older GameFAQs Equipment List also lists Black Mage Village for Discs II–III but not Disc IV") ||
   !cottonRobeDisc4Path.conditions.includes("Item + Ability FAQ lists this recipe at Daguerreo, Lindblum, and Treno on Disc IV but omits Black Mage Village") ||
   !cottonRobeDisc4Path.conditions.includes("Magicxgame's older original PlayStation FAQ reports that Cotton Robes can be synthesized and sold on Disc IV, but does not name the shop") ||
@@ -12076,7 +12076,7 @@ if (
   !cottonRobeMenuCheckStep?.detail?.includes("Masvega's PlayStation GameFAQs guide also labels a Disc 4 Black Mage Village synthesis table and omits Cotton Robe while listing other recipes, including Light Robe") ||
   !cottonRobeDisc4Step?.detail?.includes("Direct retrieval returned 402 Payment Required")
 ) {
-  errors.push("Cotton Robe's Disc IV Black Cat candidate must distinguish source-table scope from live stock, retain its linked Disc IV evidence, and remain window-unverified.");
+  errors.push("Cotton Robe's Disc IV Black Cat route must preserve its source-reported limited window, source-table conflicts, displayed-stock check, and unverified active stock/release parity.");
 }
 if (
   !cottonRobeIcksmehlDisc4Source?.notes.includes("explicitly lists Baumwollkleid for 1,000 Gil from Armreif + Zipfelmütze") ||
@@ -12085,7 +12085,7 @@ if (
   !cottonRobeIcksmehlRobeSource?.notes.includes("Dorf der Schwarzmagier (Black Mage Village) for CD 2 only") ||
   !cottonRobeIcksmehlArmletSource?.notes.includes("basic Armreif for 130 Gil at Dali") ||
   !cottonRobeIcksmehlHatSource?.notes.includes("Zipfelmütze entry lists 260 Gil, Protect, +1 Strength") ||
-  cottonRobeDisc4Path?.availability !== "window-unverified" ||
+  cottonRobeDisc4Path?.availability !== "limited-window" ||
   !cottonRobeIcksmehlEvidenceIds.every((sourceId) => cottonRobeDisc4Path?.sourceIds.includes(sourceId)) ||
   !cottonRobeIcksmehlEvidenceIds.every((sourceId) => cottonRobeItem?.sourceIds.includes(sourceId)) ||
   !cottonRobeIcksmehlEvidenceIds.every((sourceId) => cottonRobeRecipe?.sourceIds.includes(sourceId)) ||
@@ -12269,13 +12269,13 @@ if (
   !cour89BlackMageVillageShops?.notes.includes("Disc II–III Black Cat synthesis table lists Wrist + Steepled Hat for Cotton Robe at 1,000 Gil") ||
   !cour89BlackMageVillageShops.notes.includes("separate Disc IV recipe table lists numerous old and new formulas but omits Cotton Robe") ||
   !cour89BlackMageVillageShops.notes.includes("does not verify live stock by release/build") ||
-  cottonRobeDisc4Path?.availability !== "window-unverified" ||
+  cottonRobeDisc4Path?.availability !== "limited-window" ||
   !cottonRobeDisc4Path.sourceIds.includes("cour89-black-mage-village-shops") ||
   !cottonRobeItem?.sourceIds.includes("cour89-black-mage-village-shops") ||
   !cottonRobeRecipe?.sourceIds.includes("cour89-black-mage-village-shops") ||
   !cottonRobeDisc4Objective?.sourceIds.includes("cour89-black-mage-village-shops")
 ) {
-  errors.push("Cour89's Black Mage Village Disc II–III/IV table comparison must be linked across the source, Cotton Robe records, and stock objective without resolving live Disc IV availability.");
+  errors.push("Cour89's Black Mage Village Disc II–III/IV table comparison must remain linked across the source, Cotton Robe records, and stock objective while preserving Icksmehl's source-reported Disc IV opportunity and unresolved active stock.");
 }
 const ffdicCottonRobeSource = sources.find((source) => source.id === "ffdic-cotton-robe");
 const gamerGuidesFourShrinesTerraSource = sources.find((source) => source.id === "gamerguides-four-shrines-terra");
@@ -12301,7 +12301,7 @@ if (
   !cottonRobeMenuCheckStep?.detail?.includes("not evidence that Black Cat lacks or retains the Cotton Robe formula") ||
   !cottonRobeMenuCheckStep?.detail?.includes("GameFAQs' Switch Item + Ability FAQ lists Disc IV synthesis at Daguerreo, Lindblum, and Treno") ||
   !cottonRobeMenuCheckStep?.detail?.includes("PlayStation Equipment List also lists Lindblum on Discs I–IV and Treno on Discs II–IV") ||
-  !cottonRobeMenuCheckStep?.detail?.includes("Keep the Black Cat path window-unverified and inspect its displayed recipe in the release you play")
+  !cottonRobeMenuCheckStep?.detail?.includes("Treat Icksmehl's directly labeled Disc IV Black Cat row as a source-reported limited window while preserving the seller conflict; inspect its displayed recipe in the release you play")
 ) {
   errors.push("FFDic's Cotton Robe timing and Disc IV Steepled Hat evidence must be linked through the item, synthesis route, objective, and walkthrough without resolving the Black Cat menu conflict.");
 }
@@ -16681,10 +16681,10 @@ if (
   cachushaDisc4Path.recipeId !== "synthesis-recipe.cachusha" || !cachushaDisc4Path.walkthroughObjectiveIds?.includes("disc-4.return-to-gaia.updated-shops") ||
   !coralRingDisc4Path || coralRingDisc4Path.cost?.amount !== 1200 || coralRingDisc4Path.availability !== "conditional" ||
   coralRingDisc4Path.recipeId !== "synthesis-recipe.coral-ring" || !coralRingDisc4Path.walkthroughObjectiveIds?.includes("disc-4.return-to-gaia.updated-shops") ||
-  !cottonRobeDisc4Candidate?.conditions?.includes("FFMASTER") || cottonRobeDisc4Candidate.availability !== "window-unverified" ||
+  !cottonRobeDisc4Candidate?.conditions?.includes("FFMASTER") || cottonRobeDisc4Candidate.availability !== "limited-window" ||
   (cottonRobeDisc4Candidate.conditions.match(/Gamers Wiki's [Dd]isc-indexed synthesis row places Cotton Robe/g) ?? []).length !== 1
 ) {
-  errors.push("FFMASTER's 34 Disc IV Black Mage Village formulas must resolve to item, recipe, and acquisition sources; Cachusha and Coral Ring need conditional Disc IV routes, while Cotton Robe remains an unverified table omission with one consolidated Gamers Wiki counterevidence note.");
+  errors.push("FFMASTER's 34 Disc IV Black Mage Village formulas must resolve to item, recipe, and acquisition sources; Cachusha and Coral Ring need conditional Disc IV routes, while Cotton Robe keeps its source-reported limited window and one consolidated Gamers Wiki counterevidence note.");
 }
 const eliteGrindLabBlackCatItemRecords = gameItems.filter((item) => eliteGrindLabDisc4BlackCatCrosswalkItemIds.has(item.id));
 const eliteGrindLabBlackCatRecipes = synthesisRecipes.filter((recipe) => eliteGrindLabDisc4BlackCatCrosswalkItemIds.has(recipe.resultItemId));

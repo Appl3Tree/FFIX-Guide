@@ -1,3 +1,5 @@
+**Latest B02/B05 Disc IV Cotton Robe timing resolution (2026-12-05):** Icksmehl's positive 1,000-Gil Black Cat row now has source-reported Disc IV `limited-window` status; its CD 2 robe-page conflict, other detailed table omissions, alternate Disc IV sellers, and ingredient guidance remain visible.
+
 **Latest B06 Side-content index and Reference status alignment (2026-12-05):** All 23 side-content activities are now source-linked in `src/data/sideContent.ts` with audited 1:1 parity against `sideContentInventory`, valid chapter/objective/missable/source pointers, and a lazy-loaded Reference browser; all 14 Reference domains now accurately report `Partial`.
 
 **Latest B02/B05 Glass Armlet Disc III timing and prose alignment (2026-12-05):** Both 250-Gil Disc III Glass Armlet routes (Treno and Lindblum) now carry source-reported `limited-window` status with seller conflicts and Alexandria recovery preserved, and walkthrough/synthesis prose matches current route classifications.

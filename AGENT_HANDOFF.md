@@ -16,6 +16,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `e79f21f` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
+## Latest Disc IV Cotton Robe timing milestone
+
+Reclassified Icksmehl's directly labeled 1,000-Gil Disc IV Black Cat Cotton Robe route from `window-unverified` to `limited-window`. Its German row explicitly lists Baumwollkleid from Armreif + Zipfelmütze; the English item and ingredient mappings remain cross-source inferences. The guide preserves Icksmehl's own CD 2 robe-page conflict plus extensive English/Japanese Disc IV table omissions, the displayed-stock check, alternate Disc IV Daguerreo/Lindblum/Treno synthesis, and Burmecia's Steepled Hat ingredient route. Active stock and release/build parity remain unverified. FFIX remains uninstalled with no CrossOver or gameplay access.
+
 ## Latest Side-Content Reference and Reference-status milestone
 
 Replaced the static 23-heading "Side-content inventory seed" placeholder in Reference with a lazy-loaded, searchable, profile-aware Side-content index (`src/data/sideContent.ts`, `src/components/SideContentReference.tsx`) linking all 23 sidequests, minigames, collections, and optional bosses to their shared objective IDs, walkthrough chapter jumps, missable-warning links, and registered citations. Updated `ReferenceView.tsx` so `"Tetra Master cards"` and `"Recommended levels and preparation"` accurately report `Partial` instead of `Planned`, and aligned the Character commands note to point to the modeled Ability reference above. Added audit invariants (`scripts/audit-data.ts`) and regression tests (`test/side-content-reference.test.mjs`). FFIX remains uninstalled with no CrossOver or gameplay access.

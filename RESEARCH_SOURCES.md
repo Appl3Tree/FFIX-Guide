@@ -1,3 +1,9 @@
+## Disc IV Cotton Robe timing resolution (2026-12-05)
+
+- Icksmehl's directly labeled Disc IV Black Mage Village table lists Baumwollkleid for 1,000 Gil from Armreif + Zipfelmütze; its robe, armlet, and hat references plus English FFIX item tables support mapping these to Cotton Robe, Wrist, and Steepled Hat.
+- Reclassified the route as `limited-window` while preserving Icksmehl's separate CD 2-only robe-page claim and omissions in GameFAQs, RPGClassics, Final Fantasy Exodus, FFMASTER, Jegged, DrSlice, Cour89, Final Fantasy Wiki, Gamers Wiki, Caves of Narshe, BradyGames, Masvega, Xenomic, and Neoseeker tables.
+- Alternate Disc IV Daguerreo/Lindblum/Treno synthesis and Burmecia's Steepled Hat route remain documented. Active stock and release/build parity remain unverified; no gameplay or CrossOver access occurred.
+
 ## Side-content index cross-linking (2026-12-05)
 
 - Replaced the static 23-heading side-content seed with structured, citation-backed records in `src/data/sideContent.ts`, reusing existing registered sources, shared objectives, walkthrough chapters, and missable records.
