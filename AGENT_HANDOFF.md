@@ -16,6 +16,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `e79f21f` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
+## Latest B09 item-reference dependency review
+
+Both Items and equipment and Ability reference request the same deferred `ItemAbilityReference`, `abilityMastery`, and `items` chunks. This is intentional: ability equipment sources and next-learning-route suggestions require the complete item catalog plus acquisition paths. Splitting the component alone would duplicate or retain the 1.82-MB data dependency, so no safe behavior-preserving split exists at the current data boundary. A future optimization must first derive a compact ability-equipment/route index; no UI defect was found.
+
 ## Latest B09 deferred-item bundle check
 
 Built-preview network evidence: the Overview requested only the main JS/CSS bundle; opening Reference added `ReferenceView`; opening Items and equipment then added `ItemAbilityReference`, `abilityMastery`, and the `items` data chunk. The 1.82-MB raw item chunk remains large once requested, but it is not part of the initial Overview load. No loading-boundary defect was found; granular item-data splitting remains an optional performance improvement.

@@ -1,3 +1,5 @@
+**Latest B09 item-reference dependency review (2026-12-05):** Both item and ability disclosures load the same deferred `ItemAbilityReference`, `abilityMastery`, and item-data chunks. The Ability UI genuinely needs complete equipment claims and acquisition paths; a component-only split would not reduce data loading. Defer granular splitting until a compact generated ability-equipment/route index exists.
+
 **Latest B09 deferred-item bundle check (2026-12-05):** Browser network evidence confirms the 1.82-MB raw item-data chunk is requested only after opening Reference's Items and equipment disclosure, not on initial Overview load. No boundary defect was found; further granular item-data splitting is optional optimization work.
 
 **Latest B09 true-browser-zoom capability check (2026-12-05):** Tested `Control++` five times in headless Chromium. No layout or scale metric changed, so the environment cannot exercise actual browser-UI zoom. This confirms neither a true-zoom pass nor a defect; retain existing root-text reflow evidence and keep interactive zoom/screen-reader/device review open.

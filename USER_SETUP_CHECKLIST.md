@@ -1,3 +1,5 @@
+**Latest B09 item-reference dependency review (2026-12-05):** No owner setup changed. Both Item and Ability Reference disclosures intentionally load the shared deferred item-data chunk because ability guidance depends on equipment and route data. No safe component-only split exists; a future compact generated index is needed for granular loading.
+
 **Latest B09 deferred-item bundle check (2026-12-05):** No owner setup changed. Built-preview browser network evidence confirms the large item-data chunk is deferred until Reference's Items and equipment disclosure opens; it is not requested by the initial Overview. No loading-boundary defect was found.
 
 **Latest B09 true-browser-zoom capability check (2026-12-05):** No owner setup changed. Headless Chromium ignored five `Control++` attempts with no viewport or scale change, so this environment cannot validate real browser-UI 200% zoom. Root-text reflow remains separate evidence; interactive zoom, screen-reader, and physical-device checks remain pending.

@@ -1,3 +1,5 @@
+**Latest B09 item-reference dependency review (2026-12-05):** Network inspection shows Item and Ability reference both require the shared deferred item-data chunk. Ability guidance consumes complete equipment claims and acquisition paths, so splitting only the React component would not improve loading; a future compact generated ability-equipment/route index is required.
+
 **Latest B09 deferred-item bundle check (2026-12-05):** In the built local preview, Overview requested only main JS/CSS; Reference added its view chunk; expanding Items and equipment then requested `ItemAbilityReference`, `abilityMastery`, and the item-data chunk. The large deferred chunk is not an initial-load cost. No loading-boundary defect was observed.
 
 **Latest B09 true-browser-zoom capability check (2026-12-05):** Headless Chromium ignored five `Control++` attempts (all viewport/scale metrics unchanged), so it cannot provide true browser-UI 200% zoom evidence. Existing root-text-resize reflow remains valid but distinct; interactive zoom, screen-reader, and physical-device review remain open.
