@@ -8762,7 +8762,7 @@ const pualeiPlainsFriendlyEnemyRecords: EnemyRecord[] = [
       encounterIds: ["encounter.journey-to-iifa-tree.friendly-nymph"],
       stats: [
         ...sourcedStats([["level", 9], ["HP", 463], ["MP", 344], ["EXP", 0]], ["ffwiki-nymph"]),
-        ...sourcedStats([["AP", 30]], pualeiFriendlyNymphSources),
+        ...crossCheckedStats([["AP", 30]], pualeiFriendlyNymphSources),
         ...sourcedStats([["Gil", 0]], ["ffwiki-nymph"]),
       ],
       steals: [],
@@ -8773,7 +8773,7 @@ const pualeiPlainsFriendlyEnemyRecords: EnemyRecord[] = [
       routeObjectiveIds: [pualeiFriendlyNymphObjectiveId],
       notes: [
         "This forest-only non-hostile form is separate from the ordinary Nymph battle record. The route says greeting the Friendly Yeti changes the Nymph's dialogue but does not make that greeting a prerequisite.",
-        "Final Fantasy Wiki's Friendly Nymph table adds single-source Level 9, 463 HP, 344 MP, 0 EXP, and 0 Gil values; its stat box omits AP while its prose notes the 30-AP reward for three Ores, so the AP stat claim remains sourced to the Friendly Nymph route references.",
+        "Final Fantasy Wiki's Friendly Nymph table adds single-source Level 9, 463 HP, 344 MP, 0 EXP, and 0 Gil values; its stat box omits AP while its prose notes the 30-AP reward for three Ores. The exact AP reward is cross-checked by the dedicated GameFAQs route/Friendly Creature references and Jegged's Friendly Monsters guide.",
       ],
     }, pualeiPlainsChapterId, [...pualeiFriendlyNymphSources, "ffwiki-nymph"]),
     kind: "friendly",

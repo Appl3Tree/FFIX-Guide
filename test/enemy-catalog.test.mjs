@@ -1441,6 +1441,9 @@ test("Final Fantasy Wiki cross-checks Grotto, Burmecia, and Friendly Yeti/Nymph 
     assert.equal(claim?.verification, "single-source", `enemy.friendly-nymph ${field}`);
     assert.ok(claim?.sourceIds.includes("ffwiki-nymph"), `enemy.friendly-nymph ${field} omits ffwiki-nymph`);
   }
+  const friendlyNymphAp = friendlyNymph?.stats.find((entry) => entry.field === "AP" && entry.value === 30);
+  assert.equal(friendlyNymphAp?.verification, "cross-checked");
+  assert.deepEqual(friendlyNymphAp?.sourceIds, ["gamefaqs-journey-to-iifa-tree-71891", "gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters"]);
 });
 test("Final Fantasy Wiki cross-checks Early Disc II ordinary-enemy stats while preserving Core/body and AP boundaries", () => {
   const checks = [
@@ -1826,7 +1829,7 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
   const newWikiOnlyClaims = claims.filter(({ enemy }) => newlyAddedWikiOnlyEnemyIds.has(enemy.id));
   const grouped = Object.fromEntries(Object.entries(Object.groupBy(baselineClaims, ({ enemy }) => `${enemy.kind}:${enemy.chapterId.split(".")[0]}`))
     .map(([key, entries]) => [key, entries.length]));
-  assert.equal(baselineClaims.length, 86);
+  assert.equal(baselineClaims.length, 85);
   assert.equal(newWikiOnlyClaims.length, 86);
   assert.ok(newWikiOnlyClaims.every(({ stat }) => stat.sourceIds.length === 1 && stat.sourceIds[0].startsWith("ffwiki-")));
   assert.deepEqual(grouped, {
@@ -1837,7 +1840,7 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
     "boss:disc-3": 2,
     "boss:disc-4": 2,
     "friendly:disc-1": 2,
-    "friendly:disc-2": 12,
+    "friendly:disc-2": 11,
     "friendly:disc-3": 7,
     "ordinary:disc-3": 8,
     "ordinary:disc-4": 8,

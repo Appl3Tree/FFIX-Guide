@@ -1,3 +1,8 @@
+## Friendly Nymph 30 AP reward cross-check (2026-12-05)
+
+- GameFAQs' Journey to the Iifa Tree route identifies the forest-only Friendly Nymph and its three-Ore, 30-AP, Emerald reward. Its dedicated Friendly Creatures table and Jegged's Friendly Monsters guide independently state the same exchange.
+- Promoted only the numeric 30 AP reward to cross-checked. Final Fantasy Wiki's stat box omits AP, so it remains excluded from numeric AP provenance; its single-source Level/HP/MP/EXP/Gil fields and the existing Emerald quest path are unchanged.
+
 ## Android Backstabber/Movie Critic catalog reconciliation (2026-12-05)
 
 - GameFAQs' Android-specific FFIX achievements page independently lists Backstabber (receive 30 back attacks) and Movie Critic (view 79 ATEs), matching Exophase's 85-entry Google Play catalog.

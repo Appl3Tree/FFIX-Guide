@@ -14117,7 +14117,7 @@ if (
   || pualeiFriendlyNymph.chapterId !== "disc-2.journey-to-iifa-tree"
   || pualeiFriendlyNymph.steals.length !== 0
   || pualeiFriendlyNymph.drops.length !== 0
-  || !pualeiFriendlyNymph.stats.some((claim) => claim.field === "AP" && claim.value === 30)
+  || !pualeiFriendlyNymph.stats.some((claim) => claim.field === "AP" && claim.value === 30 && claim.verification === "cross-checked" && ["gamefaqs-journey-to-iifa-tree-71891", "gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters"].every((sourceId) => claim.sourceIds.includes(sourceId)))
   || !pualeiFriendlyNymph.strategies.some((strategy) => strategy.title.includes("3 Ore") && strategy.detail.includes("Emerald"))
   || !pualeiFriendlyNymph.routeObjectiveIds.includes("disc-2.journey-to-iifa-tree.nymph")
   || !hostileNymph

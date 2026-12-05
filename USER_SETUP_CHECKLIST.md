@@ -1,3 +1,5 @@
+**Latest B04 Friendly Nymph AP cross-check (2026-12-05):** No owner setup changed. Three published route/quest sources now cross-check the exact 30 AP reward; FFWiki remains excluded from numeric AP provenance because its stat box omits that field. No gameplay occurred.
+
 **Latest B03 Android achievement provenance completion (2026-12-05):** No owner setup changed. GameFAQs' Android catalog now independently corroborates Backstabber and Movie Critic alongside Exophase, closing the final two single-source platform objectives while preserving the generic-mobile conflict. Direct Android unlock testing remains open.
 
 **Latest B03 Steam native-identifier boundary review (2026-12-05):** No owner setup changed. Public Steam/SteamDB and guide pages still expose display names only. Closing native Steamworks IDs requires owner-authorized Steam Web API schema access; local guide IDs remain intentionally distinct.

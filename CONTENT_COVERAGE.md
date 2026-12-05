@@ -1,3 +1,5 @@
+**Latest B04 Friendly Nymph AP cross-check (2026-12-05):** Friendly Nymph's 30 AP exchange is now cross-checked by three published route/quest sources. Its five displayed core stats remain FFWiki-only, and the Emerald route is unchanged.
+
 **Latest B03 Android achievement provenance completion (2026-12-05):** Android Backstabber and Movie Critic now have platform-specific corroboration from GameFAQs alongside Exophase. The conflicting Final Fantasy Wiki generic-mobile table stays excluded. All 356 platform achievement objectives now have multi-source provenance; direct service unlock behavior remains open.
 
 **Latest B03 Steam native-identifier boundary review (2026-12-05):** Public sources still support the 85-entry display catalog but do not expose authoritative Steamworks API names. Stable local IDs remain deliberately separate; authenticated owner/API metadata is required to close native-ID verification.

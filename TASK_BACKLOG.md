@@ -1,3 +1,5 @@
+**Latest B04 Friendly Nymph AP cross-check (2026-12-05):** Reconciled the Friendly Nymph's 30 AP reward across three registered route/quest sources, retaining FFWiki-only boundaries for its Level/HP/MP/EXP/Gil stat-box fields. Exact stat-boundary guards were updated.
+
 **Latest B03 Android achievement provenance completion (2026-12-05):** Closed the final two single-source platform objectives using GameFAQs' Android-specific Backstabber/Movie Critic list, while preserving Final Fantasy Wiki's conflicting 83-entry generic-mobile boundary. All 356 platform objectives are now multi-source; focused tests and audit pass.
 
 **Latest B03 Steam native-identifier boundary review (2026-12-05):** Rechecked public Steam/SteamDB and guide surfaces. They expose all 85 displayed achievements but not Steamworks API names; Valve's schema endpoint requires authenticated Web API access, and the community schema lead is unavailable/non-authoritative. Keep local IDs distinct and native identifiers open rather than inventing a mapping.
