@@ -1,3 +1,5 @@
+**Latest source-only QA checkpoint (2026-12-04):** No owner setup changed. Added RPGClassics identity evidence to Red Dragon's guaranteed Ether drop while preserving GameFAQs slot/route scope. Generation, audit (0 errors; 191 warnings), typecheck, lint, 283/283 tests, build, and diff check pass. FFIX remains uninstalled with no CrossOver access.
+
 **Latest source-only QA checkpoint (2026-12-04):** No owner setup changed. Added RPGClassics item-identity provenance to ordinary Feather Circle and Whale Zombie loot while preserving source tiers and variant boundaries. Generation, audit (0 errors; 191 warnings), typecheck, lint, 282/282 tests, build, and diff check pass. FFIX remains uninstalled with no CrossOver access.
 
 **Latest source-only QA checkpoint (2026-12-04):** No owner setup changed. Added independent RPGClassics item-identity provenance to all 14 Maliris/Tiamat item slots, preserving GameFAQs tier scope. Generation, audit (0 errors; 191 warnings), typecheck, lint, 281/281 tests, build, and diff check pass. FFIX remains uninstalled with no CrossOver access.

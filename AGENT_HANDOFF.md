@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-04
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** B04/B05 Feather Circle and Whale Zombie loot identity reconciliation (282/282 tests passing)
+- **Latest content/QA milestone:** B04/B05 Red Dragon guaranteed Ether identity reconciliation (283/283 tests passing)
 
 ## Goal and constraints
 
@@ -14,13 +14,13 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 ## Remote and local state
 
-`origin/main` contains work through `3c9a5bb`; local `main` includes milestones through `c547425` plus this milestone commit. Do not redo the remote merge, and do not push or run GitHub Actions unless requested.
+`origin/main` contains work through `3c9a5bb`; local `main` includes milestones through `49bd7c8` plus this milestone commit. Do not redo the remote merge, and do not push or run GitHub Actions unless requested.
 
 ## Latest completed content and verification work
 
-1. **World-enemy loot identities (`src/data/enemies.ts`):** Added `rpgclassics-bestiary-c-g` to ordinary Feather Circle's four steals and Phoenix Down drop, and `rpgclassics-bestiary-t-z` to Whale Zombie's Antidote/Magic Tag steals and Hi-Potion/Ether drops: nine item-bearing slots total. RPGClassics supports identities; GameFAQs remains the tier source.
-2. **Audit/test coverage:** Added source-scope guards in `scripts/audit-data.ts` and a regression test in `test/enemy-catalog.test.mjs`. Existing paths already carried these sources, so catalog totals and availability are unchanged.
-3. **Scope:** Friendly Feather Circle stays distinct from the ordinary hostile record. This is published original-PlayStation source evidence, not current-release or direct gameplay verification.
+1. **Red Dragon drop provenance (`src/data/enemies.ts`):** Added `rpgclassics-bestiary-n-s` item-identity evidence to Red Dragon's guaranteed Ether drop. GameFAQs remains the source for its `Always` slot and fixed Mount Gulug encounter scope; all other Red Dragon item-bearing slots already cited RPGClassics.
+2. **Audit/test coverage:** Added source-role guards in `scripts/audit-data.ts` and `test/enemy-catalog.test.mjs`. The generated item index inherits the source; catalog totals and availability remain unchanged.
+3. **Scope:** No total Ether copy count is inferred from disputed encounter quantities. This is published original-PlayStation source evidence, not current-release or direct gameplay verification.
 
 ## Checks already run
 
@@ -28,7 +28,7 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 - `npm run audit:data` — passed with 0 errors and 191 coverage warnings (44 partial chapters, 144 missables, 1,038 objectives, 647 sources, 332 partial items, 2,404 acquisition paths, 170 partial enemies, 245 encounters, 802/802 item-bearing enemy slots linked).
 - `npm run typecheck` — passed.
 - `npm run lint` — passed.
-- `npm test` — passed (282/282 tests, 0 failures).
+- `npm test` — passed (283/283 tests, 0 failures).
 - `npm run build` — passed (`ReferenceView` 117.58 kB / 24.66 kB gzip; `TetraMasterReference` 7.32 kB / 2.74 kB gzip; main 1,237.44 kB / 265.41 kB gzip; items 1,789.02 kB / 244.49 kB gzip; Vite large-chunk advisory remains).
 - `git diff --check` — passed.
 - Browser/accessibility audit (`npm run test:a11y`; Playwright browsers not cached here), gameplay, and release checks were not run.

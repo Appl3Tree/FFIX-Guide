@@ -1,3 +1,8 @@
+## Red Dragon guaranteed Ether identity cross-check (2026-12-04)
+
+- [RPGClassics' N–S bestiary](https://shrines.rpgclassics.com/psx/ffix/bestiary4.shtml) lists Ether and Sapphire as Red Dragon drops but does not assign slot tiers. Linked that source to the structured guaranteed Ether drop; the existing Sapphire slots and all four steals already carried its identity evidence.
+- GameFAQs' Mount Gulug walkthrough remains the source for the `Always` placement and fixed-encounter route. The source addition does not change encounter scope, inferred copy totals, or release verification.
+
 ## Feather Circle and Whale Zombie loot identity cross-check (2026-12-04)
 
 - [RPGClassics' C–G bestiary](https://shrines.rpgclassics.com/psx/ffix/enemies2.shtml) lists ordinary Feather Circle's Ore, Annoyntment, Hi-Potion, and Ether steals plus Phoenix Down drop. [RPGClassics' T–Z bestiary](https://shrines.rpgclassics.com/psx/ffix/enemies5.shtml) lists Whale Zombie's Antidote and Magic Tag steals plus Hi-Potion and Ether drops. Linked those item identities to all nine corresponding structured slots.

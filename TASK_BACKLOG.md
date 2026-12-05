@@ -1,3 +1,5 @@
+**Latest B04/B05 Red Dragon guaranteed Ether identity reconciliation (2026-12-04):** Added RPGClassics item-identity provenance to Red Dragon's guaranteed Ether drop while preserving GameFAQs as the `Always` slot and fixed-route source. All other Red Dragon item slots already cite RPGClassics. Audit/test guards pass with 283/283 tests and 802/802 linked slots.
+
 **Latest B04/B05 Feather Circle and Whale Zombie loot identity reconciliation (2026-12-04):** Added RPGClassics item-identity provenance to all nine item-bearing ordinary Feather Circle/Whale Zombie slots while preserving GameFAQs tier labels and the ordinary/friendly Feather Circle boundary. Existing paths already cite the sources. Audit/test guards pass with 282/282 tests and 802/802 linked slots.
 
 **Latest B04/B05 Memoria guardian loot identity reconciliation (2026-12-04):** Added `rpgclassics-bestiary-t-z` item-identity provenance to all 14 item-bearing Maliris/Tiamat slots while preserving GameFAQs as the exact rarity/tier source. Existing item paths already cite RPGClassics, so path counts and availability are unchanged. Audit/test guards pass; generation, 0-error audit (191 warnings), typecheck, lint, 281/281 tests, build, and diff check are green.
@@ -1276,6 +1278,7 @@ Alexandria North Street count review: added Kyokugen's Japanese town map, which 
 - **Dependencies:** B01 and B06.
 
 ### B04 — Build the enemy, encounter, and boss reference
+- **Latest milestone (2026-12-04):** Linked RPGClassics' unranked Ether evidence to Red Dragon's guaranteed Ether slot while preserving GameFAQs' `Always` placement and fixed Mount Gulug encounter scope; audit/test guards pass with 283/283 tests.
 - **Latest milestone (2026-12-04):** Linked RPGClassics item identities to ordinary Feather Circle's five and Whale Zombie's four item-bearing slots, preserving GameFAQs tier placement and the separate Friendly Feather Circle record; audit/test guards pass with 282/282 tests.
 - **Latest milestone (2026-12-04):** Linked RPGClassics T–Z item identities to all seven Maliris and seven Tiamat loot slots, preserving GameFAQs tier placement; audit/test guards pass with 281/281 tests and 802/802 item-bearing slots linked.
 - **Latest milestone (2026-12-04):** Added registered RPGClassics item-identity provenance to 21 Blazer Beetle/Agares/Gargoyle/Malboro loot slots while preserving GameFAQs tier labels, and propagated every structured HP/MP/EXP dispute into ten boss preparation rationales (Burmecia/Cleyra Beatrix, Ralvurahva, Zorn, Thorn, Ralvuimago, Treno Behemoth, Lani, Scarlet Hair, Pandemonium Amdusias). Validation passes: 280/280 tests, lint, typecheck, data audit (0 errors; 191 coverage warnings), production build, and `git diff --check`.

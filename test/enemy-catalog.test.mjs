@@ -957,6 +957,13 @@ test("RPGClassics item identities cross-check ordinary Feather Circle and Whale 
     assert.ok(slot?.sourceIds.includes("gamefaqs-enemy-list-71891"), `${enemyId} ${method} ${slotName} lacks GameFAQs tier provenance`);
   }
 });
+test("RPGClassics cross-checks Red Dragon's guaranteed Ether identity without supplying the Always slot", () => {
+  const enemy = enemyRecords.find((entry) => entry.id === "enemy.red-dragon");
+  const slot = enemy?.drops.find((entry) => entry.slot === "always" && entry.itemId === "game-item.ether");
+  assert.ok(slot?.sourceIds.includes("rpgclassics-bestiary-n-s"));
+  assert.ok(slot?.sourceIds.includes("gamefaqs-lost-continent-71891"));
+});
+
 
 test("Nova Dragon preparation protects the one-time steal attempt without inventing a party level", () => {
   const enemy = enemyRecords.find((entry) => entry.id === "enemy.nova-dragon");

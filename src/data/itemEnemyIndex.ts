@@ -9982,7 +9982,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "always",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "gamefaqs-lost-continent-71891"
+          "gamefaqs-lost-continent-71891",
+          "rpgclassics-bestiary-n-s"
         ]
       },
       {

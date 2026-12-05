@@ -19347,6 +19347,11 @@ if (!redDragonLootRecord || !redDragonEtherSlot || !redDragonEtherPath ||
     .some((sourceId) => !redDragonEtherPath.sourceIds.includes(sourceId))) {
   errors.push("Red Dragon's guaranteed Ether path must link its Always slot to each fixed Mount Gulug encounter without asserting the disputed total yield.");
 }
+if (!redDragonEtherSlot?.sourceIds.includes("rpgclassics-bestiary-n-s") ||
+  !redDragonEtherSlot.sourceIds.includes("gamefaqs-lost-continent-71891") ||
+  !redDragonEtherPath?.sourceIds.includes("rpgclassics-bestiary-n-s")) {
+  errors.push("Red Dragon's guaranteed Ether slot and path must preserve RPGClassics item-identity provenance and GameFAQs guaranteed-slot provenance.");
+}
 const redDragonStealExpectations = [
   { slot: "common", itemId: "game-item.tent", pathId: "item-path.disc-3.lost-continent.red-dragon-tent-common-steal" },
   { slot: "uncommon", itemId: "game-item.ether", pathId: "item-path.disc-3.lost-continent.red-dragon-ether-uncommon-steal" },

@@ -8695,7 +8695,7 @@ const allEnemyRecords: EnemyRecord[] = [
       sourcedLoot("rare", "game-item.elixir", ["gamefaqs-lost-continent-71891", "gamefaqs-enemy-list-71891", "rpgclassics-bestiary-n-s"]),
     ],
     drops: [
-      { slot: "always", itemId: "game-item.ether", sourceIds: ["gamefaqs-lost-continent-71891"] },
+      { slot: "always", itemId: "game-item.ether", sourceIds: ["gamefaqs-lost-continent-71891", "rpgclassics-bestiary-n-s"] },
       sourcedLoot("common", "game-item.sapphire", ["gamefaqs-lost-continent-71891", "gamefaqs-enemy-list-71891", "rpgclassics-bestiary-n-s"]),
       sourcedLoot("uncommon", "game-item.sapphire", ["gamefaqs-lost-continent-71891", "gamefaqs-enemy-list-71891", "rpgclassics-bestiary-n-s"]),
       sourcedLoot("rare", "game-item.sapphire", ["gamefaqs-lost-continent-71891", "gamefaqs-enemy-list-71891", "rpgclassics-bestiary-n-s"]),
