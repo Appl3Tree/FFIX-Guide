@@ -1781,7 +1781,7 @@ test("Disc I ordinary loot tables cross-check all 32 agreeing enemies and preser
     ...enemy.drops.map((slot) => ({ enemyId: enemy.id, method: "drop", slot })),
   ]).filter(({ slot }) => slot.itemId && slot.sourceIds.length === 1);
   assert.equal(singleSourceItemSlots.filter(({ enemyId }) => !newlyAddedWikiOnlyEnemyIds.has(enemyId)).length, 38);
-  assert.equal(singleSourceItemSlots.filter(({ enemyId }) => newlyAddedWikiOnlyEnemyIds.has(enemyId)).length, 78);
+  assert.equal(singleSourceItemSlots.filter(({ enemyId }) => newlyAddedWikiOnlyEnemyIds.has(enemyId)).length, 74);
 });
 test("remaining single-source boss stats stay single-source only where published tables omit the field", () => {
   const blackWaltz2 = enemyRecords.find((entry) => entry.id === "enemy.black-waltz-2");
@@ -2775,10 +2775,18 @@ test("all eight Oeilvert character mirrors preserve conditional form boundaries 
     assert.ok(encounter?.formation.some((member) => member.enemyId === enemyId && member.quantity === null));
     const slots = [...record.steals, ...record.drops].filter((slot) => slot.itemId);
     assert.equal(slots.length, itemSlotCount);
-    assert.ok(slots.every((slot) => JSON.stringify(slot.sourceIds) === JSON.stringify([sourceId])));
+    assert.ok(slots.every((slot) => JSON.stringify(slot.sourceIds) === JSON.stringify(
+      ["enemy.vivi-mirror", "enemy.quina-mirror"].includes(enemyId) && slot.itemId === "game-item.peridot"
+        ? [sourceId, "gamefaqs-enemy-list-71891", "cavesofnarshe-peridot"]
+        : [sourceId],
+    )));
     const paths = itemAcquisitionPaths.filter((path) => path.enemyId === enemyId);
     assert.equal(paths.length, itemSlotCount);
-    assert.ok(paths.every((path) => path.availability === "conditional" && path.encounterIds?.includes("encounter.oeilvert.epitaph-pool") && JSON.stringify(path.sourceIds) === JSON.stringify([sourceId])));
+    assert.ok(paths.every((path) => path.availability === "conditional" && path.encounterIds?.includes("encounter.oeilvert.epitaph-pool") && JSON.stringify(path.sourceIds) === JSON.stringify(
+      ["enemy.vivi-mirror", "enemy.quina-mirror"].includes(enemyId) && path.itemId === "game-item.peridot"
+        ? [sourceId, "gamefaqs-enemy-list-71891", "cavesofnarshe-peridot"]
+        : [sourceId],
+    )));
   }
   const dagger = enemyRecords.find((entry) => entry.id === "enemy.dagger-mirror");
   const daggerPaths = itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.dagger-mirror");

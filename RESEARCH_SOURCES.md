@@ -1,3 +1,8 @@
+## Epitaph mirror Peridot source reconciliation (2026-12-05)
+
+- Existing registered GameFAQs Enemy List and Caves of Narshe Peridot list both name Vivi and Quina's Epitaph mirrors as Peridot steal/drop sources. Added them only to each form's uncommon steal and common drop Peridot slots and the generated acquisition paths.
+- Final Fantasy Wiki remains the sole exact source for mirror stats, elemental/status facts, and slot-tier placement. The remaining 45 item-bearing mirror slots remain FFWiki-only; no source here establishes all mirror loot identities, rates, summons, or gameplay behavior.
+
 ## Disc III Ipsen Coronet timing resolution (2026-12-05)
 
 - GameFAQs Shops and Final Fantasy Online list Coronet for 4,400 Gil at Kumool's Ipsen Mogshop; DrSlice directly classifies the shop as Disc III, supporting a published Disc III opportunity.

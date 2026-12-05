@@ -1,3 +1,5 @@
+**Latest B04/B05 Epitaph-mirror Peridot provenance (2026-12-05):** No owner setup changed. GameFAQs and Caves of Narshe now corroborate item identity only for Vivi/Quina Epitaph mirror Peridot steals/drops; Final Fantasy Wiki remains exact tier/stat provenance. Generated references, typecheck, and focused tests pass; no gameplay occurred.
+
 **Latest B10 Firestore Rules emulator verification (2026-12-05):** No owner setup changed. A user-local Temurin 21 runtime unblocked the local Firestore emulator suite; `npm run test:rules` passes 5/5. Owner-controlled production Firebase config/auth/deployment and real multi-device behavior remain pending.
 
 **Latest B09 automated accessibility repair (2026-12-05):** No owner setup changed. Installed the project-pinned Playwright Chromium locally and used it to run the full accessibility matrix. Fixed the 42 Route Map 320-px source-disclosure target-size failures and verified zero Axe violations/overflow, lazy Reference content, keyboard skip, and mobile drawer focus/Escape behavior across the matrix. Generation, typecheck, full unit suite (332/332), data audit, build, and whitespace checks pass.

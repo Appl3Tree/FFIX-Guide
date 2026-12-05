@@ -8980,6 +8980,8 @@ const mirrorEnemySpecs: readonly MirrorEnemySpec[] = [
   { id: "enemy.eiko-mirror", name: "Eiko (Mirror)", sourceId: "ffwiki-eiko-mirror", steals: [["common", "game-item.soft"], ["uncommon", "game-item.sapphire"], ["semi-rare", null], ["rare", "game-item.ether"]], drops: [["always", null], ["common", "game-item.sapphire"], ["uncommon", "game-item.hi-potion"], ["rare", "game-item.phoenix-down"]] },
   { id: "enemy.amarant-mirror", name: "Amarant (Mirror)", sourceId: "ffwiki-amarant-mirror", steals: [["common", "game-item.soft"], ["uncommon", "game-item.topaz"], ["semi-rare", null], ["rare", "game-item.phoenix-pinion"]], drops: [["always", null], ["common", "game-item.topaz"], ["uncommon", "game-item.hi-potion"], ["rare", "game-item.phoenix-down"]] },
 ];
+const peridotMirrorEnemyIds = new Set(["enemy.vivi-mirror", "enemy.quina-mirror"]);
+
 
 const targetMirrorEnemyRecords: EnemyRecord[] = mirrorEnemySpecs.map((spec) => ({
   ...chapterEnemy({
@@ -8987,8 +8989,8 @@ const targetMirrorEnemyRecords: EnemyRecord[] = mirrorEnemySpecs.map((spec) => (
     name: spec.name,
     encounterIds: ["encounter.oeilvert.epitaph-pool"],
     stats: sourcedStats([["level", 32], ["HP", 1867], ["MP", 1066], ["EXP", 9913], ["Gil", 2218]], [spec.sourceId]),
-    steals: spec.steals.map(([slot, itemId]) => sourcedLoot(slot, itemId, [spec.sourceId], itemId ? undefined : "Nothing")),
-    drops: spec.drops.map(([slot, itemId]) => sourcedLoot(slot, itemId, [spec.sourceId], itemId ? undefined : "Nothing")),
+    steals: spec.steals.map(([slot, itemId]) => sourcedLoot(slot, itemId, itemId === "game-item.peridot" && (spec.id === "enemy.vivi-mirror" || spec.id === "enemy.quina-mirror") ? [spec.sourceId, "gamefaqs-enemy-list-71891", "cavesofnarshe-peridot"] : [spec.sourceId], itemId ? undefined : "Nothing")),
+    drops: spec.drops.map(([slot, itemId]) => sourcedLoot(slot, itemId, itemId === "game-item.peridot" && (spec.id === "enemy.vivi-mirror" || spec.id === "enemy.quina-mirror") ? [spec.sourceId, "gamefaqs-enemy-list-71891", "cavesofnarshe-peridot"] : [spec.sourceId], itemId ? undefined : "Nothing")),
     facts: [
       sourcedFact("type", "Humanoid", [spec.sourceId]),
       sourcedFact("elemental-weakness", "Holy", [spec.sourceId]),
@@ -9000,9 +9002,9 @@ const targetMirrorEnemyRecords: EnemyRecord[] = mirrorEnemySpecs.map((spec) => (
     strategies: [{ title: "Destroy the mirror before it acts", detail: "Target the summoned mirror immediately. Iai Strike can defeat it in one blow, and Man Eater increases physical damage against its Humanoid type. The form's item slots are conditional on Epitaph summoning this character.", sourceIds: [spec.sourceId] }],
     routeObjectiveIds: ["disc-3.forgotten-continent.oeilvert-treasures"],
     notes: [
-      `Stats and ordered loot slots are currently single-source from Final Fantasy Wiki; no scalar AP is displayed.${spec.laterOnly ? " This Dagger form is source-reported only on a later Hilda Garde III return after Dagger cuts her hair, not during the first Oeilvert visit." : ""}`,
+      `Stats and non-Peridot ordered loot slots are currently single-source from Final Fantasy Wiki; no scalar AP is displayed.${peridotMirrorEnemyIds.has(spec.id) ? " GameFAQs Enemy List and Caves of Narshe corroborate Peridot item identity only; Final Fantasy Wiki remains the exact tier source." : ""}${spec.laterOnly ? " This Dagger form is source-reported only on a later Hilda Garde III return after Dagger cuts her hair, not during the first Oeilvert visit." : ""}`,
     ],
-  }, forgottenContinentChapterId, ["ffwiki-epitaph", spec.sourceId]),
+  }, forgottenContinentChapterId, ["ffwiki-epitaph", spec.sourceId, ...(peridotMirrorEnemyIds.has(spec.id) ? ["gamefaqs-enemy-list-71891", "cavesofnarshe-peridot"] : [])]),
 }));
 
 const targetEnemyRecords: EnemyRecord[] = [

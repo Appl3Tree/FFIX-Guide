@@ -2201,6 +2201,10 @@ test("Peridot enemy routes record their source, repeatability, and conditional w
     "item-path.disc-3.lost-continent.grenade-peridot-common-drop",
     "item-path.disc-3.ipsens-castle.tonberry-peridot-drop",
     "item-path.disc-4.return-to-gaia.mistodon-b-peridot-drop",
+    "item-path.disc-3.forgotten-continent.vivi-mirror-peridot-uncommon-steal",
+    "item-path.disc-3.forgotten-continent.vivi-mirror-peridot-common-drop",
+    "item-path.disc-3.forgotten-continent.quina-mirror-peridot-uncommon-steal",
+    "item-path.disc-3.forgotten-continent.quina-mirror-peridot-common-drop",
   ];
   const byId = new Map(enemyPaths.map((path) => [path.id, path]));
   const griffin = byId.get(expectedIds[0]);
@@ -2209,7 +2213,7 @@ test("Peridot enemy routes record their source, repeatability, and conditional w
   const tiamat = byId.get(expectedIds[7]);
   const mirrorPaths = itemAcquisitionPaths.filter((path) => ["enemy.quina-mirror", "enemy.vivi-mirror"].includes(path.enemyId ?? "") && path.itemId === "game-item.peridot");
 
-  assert.equal(enemyPaths.length, 22);
+  assert.equal(enemyPaths.length, 26);
   assert.deepEqual([...byId.keys()].sort(), [...expectedIds].sort());
   assert.deepEqual(expectedIds.filter((id) => !byId.has(id)), []);
   assert.ok(griffin);
@@ -2247,6 +2251,7 @@ test("Peridot enemy routes record their source, repeatability, and conditional w
   assert.equal(mirrorPaths.length, 4);
   assert.ok(mirrorPaths.every((path) => path.availability === "conditional"));
   assert.ok(mirrorPaths.every((path) => /Quina|Vivi/.test(path.conditions ?? "")));
+  assert.ok(mirrorPaths.every((path) => path.sourceIds.includes("gamefaqs-enemy-list-71891") && path.sourceIds.includes("cavesofnarshe-peridot")));
   assert.deepEqual(
     ["disc-2.iifa-tree", "disc-2.battle-of-iifa-tree", "disc-3.ipsens-castle"].filter((id) => !itemCatalogCoverage.chapterIds.includes(id)),
     [],
@@ -2258,7 +2263,7 @@ test("Peridot enemy routes record their source, repeatability, and conditional w
       assert.ok(sources.some((source) => source.id === sourceId), `${path.id} references unknown source ${sourceId}`);
     }
   }
-  assert.ok(mirrorPaths.every((path) => path.sourceIds.length === 1 && ["ffwiki-quina-mirror", "ffwiki-vivi-mirror"].includes(path.sourceIds[0])));
+  assert.ok(mirrorPaths.every((path) => JSON.stringify(path.sourceIds) === JSON.stringify([path.enemyId === "enemy.quina-mirror" ? "ffwiki-quina-mirror" : "ffwiki-vivi-mirror", "gamefaqs-enemy-list-71891", "cavesofnarshe-peridot"])));
 
   assert.equal(itemAcquisitionPaths.filter((path) => path.itemId === "game-item.peridot").length, 33);
   assert.ok(objectives.some((objective) => objective.id === "disc-4.memoria.tiamat-achievement"));
@@ -4522,7 +4527,7 @@ test("remaining single-source item paths are limited to explicit starting-equipm
   const nonNewEnemySingleSourcePaths = singleSourcePaths.filter((path) => !path.enemyId || !newlyAddedWikiOnlyEnemyIds.has(path.enemyId));
   const newEnemySingleSourcePaths = singleSourcePaths.filter((path) => path.enemyId && newlyAddedWikiOnlyEnemyIds.has(path.enemyId));
   assert.deepEqual(nonNewEnemySingleSourcePaths.map((path) => path.id).sort(), expected);
-  assert.equal(newEnemySingleSourcePaths.length, 72);
+  assert.equal(newEnemySingleSourcePaths.length, 68);
   assert.ok(newEnemySingleSourcePaths.every((path) => path.sourceIds[0].startsWith("ffwiki-")));
   assert.ok(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.alexandria.dagger-zidane-starting-equipment")?.sourceIds.includes("ffwiki-dagger-weapon"));
   assert.deepEqual(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.cachusha-black-mage-village-synthesis")?.sourceIds, ["ffmaster-synthesis"]);

@@ -547,7 +547,9 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "name": "Vivi (Mirror)",
     "sourceIds": [
       "ffwiki-epitaph",
-      "ffwiki-vivi-mirror"
+      "ffwiki-vivi-mirror",
+      "gamefaqs-enemy-list-71891",
+      "cavesofnarshe-peridot"
     ],
     "encounterIds": [
       "encounter.oeilvert.epitaph-pool"
@@ -564,7 +566,9 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "uncommon",
         "itemId": "game-item.peridot",
         "sourceIds": [
-          "ffwiki-vivi-mirror"
+          "ffwiki-vivi-mirror",
+          "gamefaqs-enemy-list-71891",
+          "cavesofnarshe-peridot"
         ]
       },
       {
@@ -595,7 +599,9 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.peridot",
         "sourceIds": [
-          "ffwiki-vivi-mirror"
+          "ffwiki-vivi-mirror",
+          "gamefaqs-enemy-list-71891",
+          "cavesofnarshe-peridot"
         ]
       },
       {
@@ -765,7 +771,9 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "name": "Quina (Mirror)",
     "sourceIds": [
       "ffwiki-epitaph",
-      "ffwiki-quina-mirror"
+      "ffwiki-quina-mirror",
+      "gamefaqs-enemy-list-71891",
+      "cavesofnarshe-peridot"
     ],
     "encounterIds": [
       "encounter.oeilvert.epitaph-pool"
@@ -782,7 +790,9 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "uncommon",
         "itemId": "game-item.peridot",
         "sourceIds": [
-          "ffwiki-quina-mirror"
+          "ffwiki-quina-mirror",
+          "gamefaqs-enemy-list-71891",
+          "cavesofnarshe-peridot"
         ]
       },
       {
@@ -814,7 +824,9 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.peridot",
         "sourceIds": [
-          "ffwiki-quina-mirror"
+          "ffwiki-quina-mirror",
+          "gamefaqs-enemy-list-71891",
+          "cavesofnarshe-peridot"
         ]
       },
       {

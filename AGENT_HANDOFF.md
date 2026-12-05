@@ -16,6 +16,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` contains later unpushed source-research and QA commits. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
+## Latest B04/B05 Epitaph-mirror Peridot provenance
+
+Cross-checked the four Peridot slots on Vivi and Quina's Oeilvert Epitaph mirror forms using existing registered GameFAQs Enemy List and Caves of Narshe Peridot lists. Those sources now corroborate item identity for the two uncommon steals and two common drops; Final Fantasy Wiki remains the exact slot-tier and mirror-stat source. The other 45 mirror item-bearing slots remain FFWiki-only boundaries. Generated references, typecheck, and focused mirror/Peridot regression tests pass. No gameplay or external source access occurred.
+
 ## Latest B10 Firestore Rules emulator verification
 
 Installed a user-local Temurin 21 runtime at `~/.local/lib/temurin-21` solely to satisfy the Firebase emulator prerequisite; no owner setup or FFIX access changed. With `JAVA_HOME`/`PATH` set for that runtime, `npm run test:rules` passed all 5 checks: owner create/read/revision advancement, unauthenticated/other-user denial, malformed-envelope/revision/profile-count rejection, and wrong-writer/schema/timestamp/guide-ID denial. Production Firebase credentials, authentication, deployed Rules, and multi-device behavior remain unverified.
