@@ -1,3 +1,5 @@
+**Latest local performance checkpoint (2026-12-04):** No owner setup changed. Split lightweight Tetra Master progress records from the detailed route catalog, reducing the main chunk by 195.13 kB raw / 10.88 kB gzip. Typecheck, lint, 75/75 focused tests, audit (0 errors; 191 warnings), build, and diff check pass. Browser/a11y was not run; FFIX remains uninstalled with no CrossOver access.
+
 **Latest source-only QA checkpoint (2026-12-04):** No owner setup changed. Reconciled 33 registered RPGClassics loot identities plus Kraken Left Tentacle's Elixir and corrected Ipsen's bestiary-page scope without borrowing tiers or rates. Generation, audit (0 errors; 191 warnings), typecheck, lint, 288/288 tests, build, and diff check pass. FFIX remains uninstalled with no CrossOver access.
 
 **Latest source-only QA checkpoint (2026-12-04):** No owner setup changed. Added RPGClassics identity evidence to all six Grand Dragon item slots while preserving GameFAQs tiers and scoped location claims. Generation, audit (0 errors; 191 warnings), typecheck, lint, 286/286 tests, build, and diff check pass. FFIX remains uninstalled with no CrossOver access.

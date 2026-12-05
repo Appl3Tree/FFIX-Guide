@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-04
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** B04/B05 registered RPGClassics loot/source-scope reconciliation (288/288 tests passing)
+- **Latest content/QA milestone:** B09 Tetra Master objective/catalog split (main chunk 1,042.31 kB / 254.53 kB gzip)
 
 ## Goal and constraints
 
@@ -14,22 +14,22 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 ## Remote and local state
 
-`origin/main` contains work through `3c9a5bb`; local `main` includes milestones through `68d86ef` plus this milestone commit. Do not redo the remote merge, and do not push or run GitHub Actions unless requested.
+`origin/main` contains work through `3c9a5bb`; local `main` includes milestones through `31312c4` plus this milestone commit. Do not redo the remote merge, and do not push or run GitHub Actions unless requested.
 
 ## Latest completed content and verification work
 
-1. **Registered loot provenance (`src/data/enemies.ts`):** Linked RPGClassics identity evidence to 33 item-bearing slots across Bandersnatch, Cerberus, Hecteyes, Land Worm, Mistodon [B], and Abadon [B], plus Kraken Left Tentacle's Elixir slot. GameFAQs retains exact tier/side scope; Opa-Til retains reported-rate scope.
-2. **Ipsen source correction:** Removed the shared T–Z bestiary source from Agares, Cerberus, and Gargoyle. Ipsen profiles now cite only their alphabetically matching RPGClassics pages; Taharka retains T–Z explicitly.
-3. **Audit/test coverage:** Added source-role, exact-page, and Kraken normalization guards. Existing acquisition paths already carried the correct item-identity sources, so catalog counts, availability, and encounter scope are unchanged. No gameplay/current-release verification occurred.
+1. **Tetra Master loading split:** Moved the 100 lightweight card names, source IDs, and progress-objective records into `src/data/tetraMasterObjectives.ts`. `guide.ts` no longer imports the 2,022-route `tetraMasterCards` catalog during initial app startup; the detailed catalog remains lazy behind the Reference disclosure.
+2. **Bundle impact:** The main chunk fell from 1,237.44 kB / 265.41 kB gzip to 1,042.31 kB / 254.53 kB gzip. The deferred route catalog is 195.21 kB / 10.31 kB gzip. Existing `tetraMasterCards.ts` objective/source exports remain available for audit consumers.
+3. **Verification:** Typecheck, lint, 75 focused enemy/Tetra tests, data audit (0 errors; 191 warnings), production build, and diff check pass. Browser/a11y verification was not run; no user-visible behavior was changed.
 
 ## Checks already run
 
-- `npm run generate:reference-data` — passed (170 enemies, 245 encounters, 24 Blue Magic spells).
-- `npm run audit:data` — passed with 0 errors and 191 coverage warnings (44 partial chapters, 144 missables, 1,038 objectives, 647 sources, 332 partial items, 2,404 acquisition paths, 170 partial enemies, 245 encounters, 802/802 item-bearing enemy slots linked).
+- `npm run generate:reference-data` — passed (170 enemies, 245 encounters, 24 Blue Magic spells) before this behavior-preserving split.
+- `npm run audit:data` — passed (0 errors, 191 coverage warnings; 802/802 enemy item slots linked).
 - `npm run typecheck` — passed.
 - `npm run lint` — passed.
-- `npm test` — passed (288/288 tests, 0 failures).
-- `npm run build` — passed (`ReferenceView` 117.58 kB / 24.66 kB gzip; `TetraMasterReference` 7.32 kB / 2.74 kB gzip; main 1,237.44 kB / 265.41 kB gzip; items 1,789.02 kB / 244.49 kB gzip; Vite large-chunk advisory remains).
+- Focused `enemy-catalog` + `tetra-master-cards` tests — passed (75/75 tests, 0 failures).
+- `npm run build` — passed (main 1,042.31 kB / 254.53 kB gzip; deferred `tetraMasterCards` 195.21 kB / 10.31 kB gzip; existing large-chunk advisory remains).
 - `git diff --check` — passed.
 - Browser/accessibility audit (`npm run test:a11y`; Playwright browsers not cached here), gameplay, and release checks were not run.
 

@@ -1,4 +1,5 @@
-import type { GameObjective } from "./guide.ts";
+import { tetraMasterCardNames, tetraMasterCardSourceIds } from "./tetraMasterObjectives.ts";
+export { tetraMasterCardObjectives, tetraMasterCardSourceIds } from "./tetraMasterObjectives.ts";
 
 export type TetraMasterCard = {
   id: string;
@@ -20,114 +21,6 @@ export type TetraMasterCard = {
   missableIds?: string[];
 };
 
-export const tetraMasterCardSourceIds = [
-  "gamefaqs-card-locations-24067",
-  "rpgclassics-tetra-master",
-  "gamefaqs-tetra-master-71891",
-] as const;
-
-const cardNames = [
-  "Goblin",
-  "Fang",
-  "Skeleton",
-  "Flan",
-  "Zaghnol",
-  "Lizard Man",
-  "Zombie",
-  "Bomb",
-  "Ironite",
-  "Sahagin",
-  "Yeti",
-  "Mimic",
-  "Wyerd",
-  "Mandragora",
-  "Crawler",
-  "Sand Scorpion",
-  "Nymph",
-  "Sand Golem",
-  "Zuu",
-  "Dragonfly",
-  "Carrion Worm",
-  "Cerberus",
-  "Antlion",
-  "Cactuar",
-  "Gimme Cat",
-  "Ragtimer",
-  "Hedgehog Pie",
-  "Ralvuimahgo",
-  "Ochu",
-  "Troll",
-  "Blazer Beetle",
-  "Abomination",
-  "Zemzelett",
-  "Stroper",
-  "Tantarian",
-  "Grand Dragon",
-  "Feather Circle",
-  "Hecteyes",
-  "Ogre",
-  "Armstrong",
-  "Ash",
-  "Wraith",
-  "Gargoyle",
-  "Vepal",
-  "Grimlock",
-  "Tonberry",
-  "Veteran",
-  "Garuda",
-  "Malboro",
-  "Mover",
-  "Abadon",
-  "Behemoth",
-  "Iron Man",
-  "Nova Dragon",
-  "Ozma",
-  "Hades",
-  "Holy",
-  "Meteor",
-  "Flare",
-  "Shiva",
-  "Ifrit",
-  "Ramuh",
-  "Atomos",
-  "Odin",
-  "Leviathan",
-  "Bahamut",
-  "Ark",
-  "Fenrir",
-  "Madeen",
-  "Alexander",
-  "Excalibur II",
-  "Ultima Weapon",
-  "Masamune",
-  "Elixir",
-  "Dark Matter",
-  "Ribbon",
-  "Tiger Racket",
-  "Save the Queen",
-  "Genji",
-  "Mythril Sword",
-  "Blue Narciss",
-  "Hilda Garde 3",
-  "Invincible",
-  "Cargo Ship",
-  "Hilda Garde 1",
-  "Red Rose",
-  "Theater Ship",
-  "Viltgance",
-  "Chocobo",
-  "Fat Chocobo",
-  "Mog",
-  "Frog",
-  "Oglop",
-  "Alexandria",
-  "Lindblum",
-  "Two Moons",
-  "Gargant",
-  "Namingway",
-  "Boco",
-  "Airship",
-] as const;
 
 // This is the first entry in each card section of the linked PlayStation FAQ.
 // It preserves source order; some entries are source notes rather than acquisition routes.
@@ -2370,7 +2263,7 @@ Win from Retired Boatman at Alexandria/By the Steeple :: Disc 3-4
   ],
 };
 
-export const tetraMasterCards: TetraMasterCard[] = cardNames.map((name, index) => {
+export const tetraMasterCards: TetraMasterCard[] = tetraMasterCardNames.map((name, index) => {
   const number = index + 1;
   const numberKey = String(number).padStart(3, "0");
   const firstListedOpportunity = firstListedOpportunities[index];
@@ -2389,13 +2282,3 @@ export const tetraMasterCards: TetraMasterCard[] = cardNames.map((name, index) =
     ...(name === "Namingway" ? { missableIds: ["missable.disc-3.card-tournament.namingway-card"] } : {}),
   };
 });
-
-export const tetraMasterCardObjectives: GameObjective[] = tetraMasterCards.map((card) => ({
-  id: card.objectiveId,
-  title: `Hold the ${card.name} card in the current collection`,
-  category: "collection",
-  sourceIds: card.sourceIds,
-  chapterIds: ["disc-4.final-preparations"],
-  profileIds: ["comprehensive", "perfect", "custom"],
-  verification: "partial",
-}));

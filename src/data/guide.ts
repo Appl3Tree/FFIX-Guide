@@ -1,6 +1,6 @@
 import { androidAchievements, iosAchievements, ps4Trophies, steamAchievements, xboxAchievements } from "./achievements.ts";
 import { activeTimeEventObjectives, activeTimeEvents } from "./ates.ts";
-import { tetraMasterCardObjectives } from "./tetraMasterCards.ts";
+import { tetraMasterCardObjectives } from "./tetraMasterObjectives.ts";
 import { frogCatchingRewards } from "./frogCatching.ts";
 import {
   chocoboBeachLocations,
