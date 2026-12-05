@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-04
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** B04 final boss-stat corroboration audit (8 intentional single-source claims; 306/306 tests)
+- **Latest content/QA milestone:** B04 final boss-stat boundary audit (8 intentional single-source claims; 306/306 tests)
 
 ## Goal and constraints
 
@@ -18,9 +18,9 @@ The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.gi
 
 ## Latest completed content and verification work
 
-1. **Black Waltz 2 AP:** The already-registered `ffwiki-black-waltz-2` page explicitly reports 5 AP, so the last source-supported boss claim was upgraded from `single-source` to `cross-checked`; its source note now records all six numeric fields.
-2. **Eight intentional boundaries:** Audited every remaining single-source boss stat. Four are absent from their inspected page tables (Masked Man AP, Prison Cage Vivi AP, Plant Brain AP, Deathguise AP). Four are Treno-arena MP fields sourced from Final Fantasy Wiki's combined arena/field pages; matching ordinary-form records do not constitute a second independent publication, so they remain single-source (`602`, `1,568`, `1,069`, `3,338`). Regression coverage preserves these boundaries.
-3. **Verification:** Boss single-source stat count is now 8 across 8 records, all with documented source-boundary reasons. Regenerated references; 306/306 tests, lint, typecheck, 0-error audit (191 warnings; 682 sources; 802/802 loot slots), build, and diff check pass.
+1. **Black Waltz 2 AP:** Reopened the already-registered `ffwiki-black-waltz-2` table and cross-checked its 5 AP claim. The source note now records the page's full numeric profile.
+2. **Eight intentional boundaries:** Exhaustively audited the remaining boss `single-source` claims. Masked Man, Prison Cage (Vivi), Plant Brain, and Deathguise pages omit AP. Griffin, Amdusias, Catoblepas, and Behemoth arena MP claims come from the same combined arena/ordinary-form wiki pages; the matching ordinary records are not independent publications. These eight claims remain `single-source` by design and now have a regression guard.
+3. **Verification:** Regenerated references. Full verification passes: 306/306 tests, lint, typecheck, 0-error audit (191 warnings; 682 sources; 802/802 loot slots), build, and diff check.
 
 ## Checks already run
 

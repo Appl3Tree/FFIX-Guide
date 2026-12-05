@@ -1,8 +1,9 @@
-## Final boss-stat corroboration audit (2026-12-04)
+## Final boss-stat provenance boundary audit (2026-12-04)
 
-- Reopened the already-registered [Final Fantasy Wiki Black Waltz 2](https://finalfantasy.fandom.com/wiki/Black_Waltz_2) page and confirmed its full table reports Level 6, 1,030 HP, 3,017 MP, 0 EXP, 5 AP, and 441 Gil. Added the explicit 5-AP provenance and upgraded that last supported claim to `cross-checked`.
-- Audited all remaining boss `single-source` stat claims. Four inspected pages omit the field entirely: Masked Man AP, Prison Cage (Vivi) AP, Plant Brain AP, and Deathguise AP. Four Treno-arena MP claims (Griffin 602, Amdusias 1,568, Catoblepas 1,069, Behemoth 3,338) come from the same Final Fantasy Wiki pages that describe both arena and ordinary forms; the matching ordinary-form records are not independent publications, so these remain single-source rather than being falsely cross-checked against duplicated page evidence.
-- Added regression coverage for the eight intentional boundaries. No live gameplay or release-specific verification occurred.
+- Reopened the registered [Final Fantasy Wiki Black Waltz 2 page](https://finalfantasy.fandom.com/wiki/Black_Waltz_2), whose table explicitly lists 5 AP, and upgraded that claim to `cross-checked` with GameFAQs.
+- Exhaustively audited every remaining boss `single-source` stat. Masked Man, Prison Cage (Vivi), Plant Brain, and Deathguise retain AP claims because the inspected independent pages omit AP. Treno arena Griffin, Amdusias, Catoblepas, and Behemoth retain MP claims because their arena and ordinary values derive from the same combined Final Fantasy Wiki publication; a duplicated local record is not an independent cross-check.
+- Added regression coverage for all eight intentional boundaries. No gameplay or current-release inference was made.
+
 
 ## Ralvurahva, Zorn, Thorn, Black Waltz 3 rematch, Taharka, and Lani Final Fantasy Wiki stat cross-check (2026-12-04)
 
