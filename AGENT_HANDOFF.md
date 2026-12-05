@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-04
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** B04/B05 Pandemonium Shell Dragon/Silver Dragon/Garland/Kuja Final Fantasy Wiki cross-check (658 sources; 301/301 tests)
+- **Latest content/QA milestone:** B04/B05 Memoria guardians & final bosses Final Fantasy Wiki stat cross-check (665 sources; 302/302 tests)
 
 ## Goal and constraints
 
@@ -14,13 +14,13 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 ## Remote and local state
 
-The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `c1f4107` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `28768ab` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
 ## Latest completed content and verification work
 
-1. **Pandemonium climax sources:** Registered and mirrored `ffwiki-shell-dragon`, `ffwiki-silver-dragon`, `ffwiki-garland-boss`, and `ffwiki-kuja-boss`. Upgraded 20 single-source core stats (`Level`/`MP`/`EXP`/`AP`/`Gil` on all four bosses) to `cross-checked`; all HP alternatives remain `disputed`, now with independent corroboration for `10,921` (Shell Dragon), `24,055` (Silver Dragon), `40,728` (Garland), and `42,382` (Kuja).
-2. **Loot/item provenance:** Linked Final Fantasy Wiki evidence across all 32 structured steal/drop slots, 6 fixed Shell Dragon item paths, 7 Silver Dragon item paths, 3 Garland steal paths, and 3 Kuja steal paths. GameFAQs retains normalized slot labels where needed; Opa-Til retains Kuja's rare Light Robe rate role; no rates or release parity were inferred.
-3. **Verification:** Removed obsolete `pandemoniumStats`/`pandemoniumLoot` helpers, regenerated `itemEnemyIndex.ts`, and added regression coverage. Full verification passes: 301/301 tests, lint, typecheck, 0-error audit (191 warnings; 658 sources; 802/802 loot slots), build, and diff check.
+1. **Seven boss stat cross-checks:** Registered and mirrored `ffwiki-maliris`, `ffwiki-tiamat`, `ffwiki-kraken`, `ffwiki-lich`, `ffwiki-deathguise`, `ffwiki-trance-kuja`, and `ffwiki-necron-boss`. Upgraded 33 previously single-source core stats to `cross-checked`; preserved Maliris/Tiamat/Kraken/Trance Kuja HP disputes and added explicit Tiamat/Kraken Gil disagreements where Final Fantasy Wiki differs.
+2. **Source boundaries:** Final Fantasy Wiki's blank Necron Level field is explicitly excluded from Level 69 provenance; Deathguise's missing AP display leaves AP single-source. The new pages' loot tables were reviewed but this milestone links them only where item paths already require complete enemy/encounter provenance, without changing slot tiers or Opa-Til rate roles.
+3. **Verification:** Propagated source additions through item path source arrays, regenerated `itemEnemyIndex.ts`, and added regression coverage. Full verification passes: 302/302 tests, lint, typecheck, 0-error audit (191 warnings; 665 sources; 802/802 loot slots), build, and diff check.
 
 ## Checks already run
 
@@ -28,7 +28,7 @@ The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.gi
 - `npm run audit:data` — passed (0 errors, 191 coverage warnings; 802/802 enemy item slots linked).
 - `npm run typecheck` — passed.
 - `npm run lint` — passed.
-- `npm test` — passed (301/301 tests, 0 failures).
+- `npm test` — passed (302/302 tests, 0 failures).
 - `npm run build` — passed (main 1,043.87 kB / 255.16 kB gzip; existing large-chunk advisory remains).
 - `git diff --check` — passed.
 - Live Chromium background-inertness proof — passed at 320 px: main column inert while drawer open; inert removed and opener focus restored after Escape and scrim close; zero axe violations/overflow.

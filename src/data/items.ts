@@ -142,16 +142,19 @@ const finalBattleKujaStealPathSources = [
   "jegged-kuja-necron-final-showdown",
   "rpgclassics-memoria",
   "opatil-steal-list",
+  "ffwiki-trance-kuja",
 ];
 const finalBattleNecronStealPathSources = [
   ...finalBattleKujaStealPathSources,
   "gamefaqs-final-battle-79143",
+  "ffwiki-necron-boss",
 ];
 const tiamatBossPathSources = [
   "gamefaqs-memoria-71891",
   "jegged-memoria-nova-dragon",
   "rpgclassics-bestiary-t-z",
   "gamefaqs-items-71891",
+  "ffwiki-tiamat",
 ];
 const tiamatBossStealPathSources = [...tiamatBossPathSources, "opatil-steal-list"];
 const tiamatBossDropPathSources = [...tiamatBossPathSources, "opatil-drop-list"];
@@ -165,6 +168,7 @@ const malirisBossPathSources = [
   "jegged-memoria-nova-dragon",
   "rpgclassics-bestiary-t-z",
   "gamefaqs-items-71891",
+  "ffwiki-maliris",
 ];
 const malirisBossStealPathSources = [...malirisBossPathSources, "opatil-steal-list"];
 const malirisBossDropPathSources = [...malirisBossPathSources, "opatil-drop-list"];
@@ -172,6 +176,7 @@ const lichBossPathSources = [
   "gamefaqs-memoria-71891",
   "jegged-memoria-nova-dragon",
   "gamefaqs-items-71891",
+  "ffwiki-lich",
 ];
 const lichBossStealPathSources = [...lichBossPathSources, "opatil-steal-list"];
 const lichBossDropPathSources = [...lichBossPathSources, "opatil-drop-list"];
@@ -179,6 +184,7 @@ const deathguiseBossPathSources = [
   "gamefaqs-memoria-71891",
   "jegged-crystal-world",
   "gamefaqs-items-71891",
+  "ffwiki-deathguise",
 ];
 const deathguiseBossStealPathSources = [...deathguiseBossPathSources, "opatil-steal-list"];
 const deathguiseBossDropPathSources = [...deathguiseBossPathSources, "opatil-drop-list"];
@@ -191,6 +197,7 @@ const krakenBossPathSources = [
   "gamerguides-memoria-kraken",
   "rpgclassics-kraken-bestiary",
   "rpgclassics-memoria",
+  "ffwiki-kraken",
 ];
 const krakenBossStealPathSources = [...krakenBossPathSources, "opatil-steal-list"];
 const krakenBossDropPathSources = [...krakenBossPathSources, "opatil-drop-list"];

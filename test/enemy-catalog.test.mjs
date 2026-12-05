@@ -1204,6 +1204,33 @@ test("Final Fantasy Wiki cross-checks Pandemonium's Shell Dragon/Silver Dragon/G
     }
   }
 });
+test("Final Fantasy Wiki cross-checks Memoria and final-battle core stats while preserving HP/Gil disagreements and absent fields", () => {
+  const crossChecks = [
+    ["enemy.maliris", "ffwiki-maliris", [["level", 72], ["MP", 3381], ["EXP", 0], ["AP", 10], ["Gil", 8532]]],
+    ["enemy.tiamat-memoria", "ffwiki-tiamat", [["level", 72], ["MP", 3381], ["EXP", 0], ["AP", 10]]],
+    ["enemy.kraken-memoria", "ffwiki-kraken", [["level", 72], ["MP", 3380], ["EXP", 0], ["AP", 10]]],
+    ["enemy.lich-memoria", "ffwiki-lich", [["level", 71], ["HP", 58554], ["MP", 9999], ["EXP", 0], ["AP", 10], ["Gil", 8436]]],
+    ["enemy.deathguise", "ffwiki-deathguise", [["level", 74], ["HP", 55535], ["MP", 9999], ["EXP", 0], ["Gil", 8916]]],
+    ["enemy.trance-kuja", "ffwiki-trance-kuja", [["level", 76], ["MP", 9999], ["EXP", 0], ["AP", 0], ["Gil", 0]]],
+    ["enemy.necron", "ffwiki-necron-boss", [["HP", 54100], ["MP", 9999], ["EXP", 0], ["AP", 0], ["Gil", 0]]],
+  ];
+  for (const [enemyId, sourceId, stats] of crossChecks) {
+    const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    assert.ok(enemy?.sourceIds.includes(sourceId), `${enemyId} omits ${sourceId}`);
+    for (const [field, value] of stats) {
+      const claim = enemy?.stats.find((entry) => entry.field === field && entry.value === value);
+      assert.equal(claim?.verification, "cross-checked", `${enemyId} ${field}`);
+      assert.ok(claim?.sourceIds.includes(sourceId), `${enemyId} ${field} omits ${sourceId}`);
+    }
+  }
+  const tiamat = enemyRecords.find((entry) => entry.id === "enemy.tiamat-memoria");
+  assert.ok(tiamat?.stats.some((entry) => entry.field === "Gil" && entry.value === 8532 && entry.verification === "disputed"));
+  assert.ok(tiamat?.stats.some((entry) => entry.field === "Gil" && entry.value === 8820 && entry.verification === "disputed"));
+  const kraken = enemyRecords.find((entry) => entry.id === "enemy.kraken-memoria");
+  assert.ok(kraken?.stats.some((entry) => entry.field === "Gil" && entry.value === 17376 && entry.verification === "disputed"));
+  assert.ok(kraken?.stats.some((entry) => entry.field === "Gil" && entry.value === 8628 && entry.verification === "disputed"));
+  assert.equal(enemyRecords.find((entry) => entry.id === "enemy.necron")?.stats.find((entry) => entry.field === "level")?.sourceIds.includes("ffwiki-necron-boss"), false);
+});
 
 
 

@@ -1,3 +1,9 @@
+## Memoria guardians and final bosses Final Fantasy Wiki stat cross-check (2026-12-04)
+
+- Registered Final Fantasy Wiki pages for [Maliris](https://finalfantasy.fandom.com/wiki/Maliris), [Tiamat](https://finalfantasy.fandom.com/wiki/Tiamat_(Final_Fantasy_IX)), [Kraken](https://finalfantasy.fandom.com/wiki/Kraken_(Final_Fantasy_IX)), [Lich](https://finalfantasy.fandom.com/wiki/Lich_(Final_Fantasy_IX)), [Deathguise](https://finalfantasy.fandom.com/wiki/Deathguise), [Trance Kuja](https://finalfantasy.fandom.com/wiki/Trance_Kuja), and [Necron](https://finalfantasy.fandom.com/wiki/Necron_(boss)).
+- Upgraded 33 single-source core stats to `cross-checked`. Final Fantasy Wiki corroborates the existing HP alternatives for Maliris (`59,497`), Tiamat (`59,494`), Kraken (`55,536`), and Trance Kuja (`55,535`) without erasing their conflicts, and corroborates Lich/Deathguise/Necron HP. Added explicit Gil disputes where the new tables differ: Tiamat `8,532` vs `8,820`, Kraken `17,376` vs `8,628`.
+- Preserved absent-field boundaries: Necron's page displays `**` instead of a numeric level, so it does not support Level 69; Deathguise's page displays no AP value, so AP remains single-source. Reviewed loot tables but did not use these pages to replace existing GameFAQs tiers or Opa-Til rates. No live gameplay or release-specific verification occurred.
+
 ## Pandemonium Shell Dragon, Silver Dragon, Garland, and Kuja Final Fantasy Wiki cross-check (2026-12-04)
 
 - Registered [Final Fantasy Wiki — Shell Dragon](https://finalfantasy.fandom.com/wiki/Shell_Dragon) (`ffwiki-shell-dragon`), [Silver Dragon](https://finalfantasy.fandom.com/wiki/Silver_Dragon_(Final_Fantasy_IX)) (`ffwiki-silver-dragon`), [Garland](https://finalfantasy.fandom.com/wiki/Garland_(Final_Fantasy_IX_boss)) (`ffwiki-garland-boss`), and [Kuja](https://finalfantasy.fandom.com/wiki/Kuja_(boss)) (`ffwiki-kuja-boss`).

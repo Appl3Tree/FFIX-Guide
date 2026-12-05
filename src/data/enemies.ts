@@ -386,14 +386,14 @@ const novaDragonCutoffId = "cutoff.nova-dragon.grand-armor";
 const memoriaEnemySources = ["gamefaqs-memoria-71891", "jegged-memoria-nova-dragon"];
 const memoriaAreaEnemySources = [enemyListSourceId, "gamefaqs-abilities-71891", "gamefaqs-memoria-71891"];
 const memoriaTentacleSources = ["gamefaqs-memoria-71891", "jegged-memoria-nova-dragon", "gamerguides-memoria-kraken", "gamefaqs-monster-list-20490", "rpgclassics-kraken-bestiary", "opatil-steal-list"];
-const deathguiseEnemySources = ["gamefaqs-memoria-71891", "jegged-crystal-world"];
-const memoriaTiamatSources = [...memoriaEnemySources, "rpgclassics-bestiary-t-z"];
+const deathguiseEnemySources = ["gamefaqs-memoria-71891", "jegged-crystal-world", "ffwiki-deathguise"];
+const memoriaTiamatSources = [...memoriaEnemySources, "rpgclassics-bestiary-t-z", "ffwiki-tiamat"];
 const crystalTiamatSources = ["gamefaqs-enemy-list-71891", "gamefaqs-memoria-71891", "gamefaqs-abilities-71891"];
 const crystalTiamatEncounterId = "encounter.memoria.tiamat-crystal-world";
 const memoriaMainEnemyPoolId = "encounter.memoria.main-and-late-enemy-pool";
 const memoriaGuardianReanimationPoolId = "encounter.memoria.guardian-reanimation-pool";
 const memoriaQuinaBlueMagicObjectiveId = "disc-4.memoria.quina-blue-magic";
-const memoriaMalirisSources = [...memoriaEnemySources, "rpgclassics-bestiary-t-z"];
+const memoriaMalirisSources = [...memoriaEnemySources, "rpgclassics-bestiary-t-z", "ffwiki-maliris"];
 const hadesEncounterSources = ["gamefaqs-master-synthesist-71891", "rpgclassics-memoria", "gamefaqs-final-preparations-71891"];
 const hadesEnemySources = [...hadesEncounterSources, "cavesofnarshe-hades", "ffonline-hades-optional-boss", "ffwiki-hades", "opatil-steal-list"];
 const finalBattleEnemySources = ["gamefaqs-the-final-battle-71891", "jegged-kuja-necron-final-showdown", "rpgclassics-memoria"];
@@ -5316,10 +5316,10 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     name: "Maliris",
     encounterIds: ["encounter.memoria.maliris"],
     stats: [
-      { field: "level", value: 72, sourceIds: memoriaEnemySources, verification: "cross-checked" },
+      { field: "level", value: 72, sourceIds: [...memoriaEnemySources, "ffwiki-maliris"], verification: "cross-checked" },
       { field: "HP", value: 56497, sourceIds: ["gamefaqs-memoria-71891"], verification: "disputed" },
-      { field: "HP", value: 59497, sourceIds: ["jegged-memoria-nova-dragon"], verification: "disputed" },
-      ...sourcedStats([["MP", 3381], ["EXP", 0], ["AP", 10], ["Gil", 8532]], ["gamefaqs-memoria-71891"]),
+      { field: "HP", value: 59497, sourceIds: ["jegged-memoria-nova-dragon", "ffwiki-maliris"], verification: "disputed" },
+      ...crossCheckedStats([["MP", 3381], ["EXP", 0], ["AP", 10], ["Gil", 8532]], ["gamefaqs-memoria-71891", "ffwiki-maliris"]),
     ],
     steals: [
       sourcedLoot("common", "game-item.genji-armor", ["gamefaqs-memoria-71891", "rpgclassics-bestiary-t-z", "opatil-steal-list"]),
@@ -5352,7 +5352,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     preparationGuidance: malirisMemoriaPreparationGuidance,
     routeObjectiveIds: ["disc-4.memoria.maliris-steals"],
     notes: [
-      "HP claims conflict: GameFAQs lists 56,497 while Jegged lists 59,497. Both are retained pending direct game verification.",
+      "HP claims conflict: GameFAQs lists 56,497 while Jegged and Final Fantasy Wiki list 59,497. Both values remain disputed pending direct game verification; Final Fantasy Wiki corroborates the remaining core stats.",
       "Steal and drop slot labels follow GameFAQs's four-slot table. Jegged labels Masamune as Rare rather than Semi-Rare and uses different rarity terms for the Phoenix Down, Ether, and Elixir drops.",
     ],
   }, "missable.disc-4.memoria.maliris-steals", "cutoff.memoria.maliris-steals", [...memoriaMalirisSources, "opatil-steal-list", "opatil-drop-list"]),
@@ -5361,10 +5361,12 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     name: "Tiamat",
     encounterIds: ["encounter.memoria.tiamat"],
     stats: [
-      { field: "level", value: 72, sourceIds: memoriaEnemySources, verification: "cross-checked" },
+      { field: "level", value: 72, sourceIds: [...memoriaEnemySources, "ffwiki-tiamat"], verification: "cross-checked" },
       { field: "HP", value: 56497, sourceIds: ["gamefaqs-memoria-71891"], verification: "disputed" },
-      { field: "HP", value: 59494, sourceIds: ["jegged-memoria-nova-dragon"], verification: "disputed" },
-      ...sourcedStats([["MP", 3381], ["EXP", 0], ["AP", 10], ["Gil", 8532]], ["gamefaqs-memoria-71891"]),
+      { field: "HP", value: 59494, sourceIds: ["jegged-memoria-nova-dragon", "ffwiki-tiamat"], verification: "disputed" },
+      ...crossCheckedStats([["MP", 3381], ["EXP", 0], ["AP", 10]], ["gamefaqs-memoria-71891", "ffwiki-tiamat"]),
+      { field: "Gil", value: 8532, sourceIds: ["gamefaqs-memoria-71891"], verification: "disputed" },
+      { field: "Gil", value: 8820, sourceIds: ["ffwiki-tiamat"], verification: "disputed" },
     ],
     steals: [
       sourcedLoot("common", "game-item.blood-sword", ["gamefaqs-memoria-71891", "rpgclassics-bestiary-t-z", "opatil-steal-list"]),
@@ -5398,7 +5400,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     preparationGuidance: tiamatMemoriaPreparationGuidance,
     routeObjectiveIds: ["disc-4.memoria.tiamat-steals"],
     notes: [
-      "HP claims conflict: GameFAQs lists 56,497 while Jegged lists 59,494. Both are retained pending direct game verification.",
+      "HP claims conflict: GameFAQs lists 56,497 while Jegged and Final Fantasy Wiki list 59,494. Gil reports also differ: GameFAQs lists 8,532 and Final Fantasy Wiki lists 8,820. Preserve both source-scoped disputes; no direct gameplay verification was made.",
       "Steal and drop slot labels follow GameFAQs's four-slot table. Jegged labels Grand Helm Very Rare and uses different rarity terms for the Phoenix Down, Ether, and Elixir drops.",
     ],
   }, "missable.disc-4.memoria.tiamat-steals", "cutoff.memoria.tiamat-steals", [...memoriaTiamatSources, "opatil-steal-list", "opatil-drop-list"]),
@@ -5407,10 +5409,12 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     name: "Kraken",
     encounterIds: ["encounter.memoria.kraken"],
     stats: [
-      { field: "level", value: 72, sourceIds: memoriaEnemySources, verification: "cross-checked" },
-      { field: "HP", value: 55536, sourceIds: ["gamefaqs-memoria-71891"], verification: "disputed" },
+      { field: "level", value: 72, sourceIds: [...memoriaEnemySources, "ffwiki-kraken"], verification: "cross-checked" },
+      { field: "HP", value: 55536, sourceIds: ["gamefaqs-memoria-71891", "ffwiki-kraken"], verification: "disputed" },
       { field: "HP", value: 59496, sourceIds: ["jegged-memoria-nova-dragon"], verification: "disputed" },
-      ...sourcedStats([["MP", 3380], ["EXP", 0], ["AP", 10], ["Gil", 17376]], ["gamefaqs-memoria-71891"]),
+      ...crossCheckedStats([["MP", 3380], ["EXP", 0], ["AP", 10]], ["gamefaqs-memoria-71891", "ffwiki-kraken"]),
+      { field: "Gil", value: 17376, sourceIds: ["gamefaqs-memoria-71891"], verification: "disputed" },
+      { field: "Gil", value: 8628, sourceIds: ["ffwiki-kraken"], verification: "disputed" },
     ],
     steals: [
       sourcedLoot("common", "game-item.genji-helmet", ["gamefaqs-memoria-71891", "rpgclassics-kraken-bestiary", "opatil-steal-list"]),
@@ -5443,10 +5447,10 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     preparationGuidance: krakenMemoriaPreparationGuidance,
     routeObjectiveIds: ["disc-4.memoria.kraken-steals"],
     notes: [
-      "HP claims conflict: GameFAQs lists 55,536 while Jegged lists 59,496. Both are retained pending direct game verification.",
+      "HP claims conflict: GameFAQs and Final Fantasy Wiki list 55,536 while Jegged lists 59,496. Gil reports also differ: GameFAQs lists 17,376 and Final Fantasy Wiki lists 8,628. Preserve both source-scoped disputes; no direct gameplay verification was made.",
       "Steal and drop slot labels follow GameFAQs's four-slot table. The GameFAQs item reference calls Genji Helmet Genji Helm, while the walkthroughs use Genji Helmet. Jegged labels Glutton's Robe Very Rare and gives percentages for the conditional Phoenix Down, Ether, and Elixir drops. Tentacle HP and right-side steal claims conflict across the GameFAQs walkthrough, its older monster list, and RPGClassics; the component dossiers preserve those claims separately.",
     ],
-  }, "missable.disc-4.memoria.kraken-steals", "cutoff.memoria.kraken-steals", [...memoriaEnemySources, "gamerguides-memoria-kraken", "gamefaqs-monster-list-20490", "rpgclassics-kraken-bestiary", "opatil-steal-list", "opatil-drop-list"]),
+  }, "missable.disc-4.memoria.kraken-steals", "cutoff.memoria.kraken-steals", [...memoriaEnemySources, "ffwiki-kraken", "gamerguides-memoria-kraken", "gamefaqs-monster-list-20490", "rpgclassics-kraken-bestiary", "opatil-steal-list", "opatil-drop-list"]),
   memoriaComponent({
     id: "enemy.kraken-left-tentacle",
     name: "Kraken — Left Tentacle",
@@ -5527,9 +5531,9 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     name: "Lich",
     encounterIds: ["encounter.memoria.lich"],
     stats: [
-      { field: "level", value: 71, sourceIds: memoriaEnemySources, verification: "cross-checked" },
-      { field: "HP", value: 58554, sourceIds: memoriaEnemySources, verification: "cross-checked" },
-      ...sourcedStats([["MP", 9999], ["EXP", 0], ["AP", 10], ["Gil", 8436]], ["gamefaqs-memoria-71891"]),
+      { field: "level", value: 71, sourceIds: [...memoriaEnemySources, "ffwiki-lich"], verification: "cross-checked" },
+      { field: "HP", value: 58554, sourceIds: [...memoriaEnemySources, "ffwiki-lich"], verification: "cross-checked" },
+      ...crossCheckedStats([["MP", 9999], ["EXP", 0], ["AP", 10], ["Gil", 8436]], ["gamefaqs-memoria-71891", "ffwiki-lich"]),
     ],
     steals: [
       sourcedLoot("common", "game-item.genji-gloves", ["gamefaqs-memoria-71891", "opatil-steal-list"]),
@@ -5563,18 +5567,19 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     preparationGuidance: lichMemoriaPreparationGuidance,
     routeObjectiveIds: ["disc-4.memoria.lich-steals"],
     notes: [
-      "GameFAQs and Jegged agree on Lich's 58,554 HP, level 71, and Earth absorption. The separate checkpoint 14 warning is linked to the approach immediately before this encounter.",
+      "GameFAQs, Jegged, and Final Fantasy Wiki agree on Lich's 58,554 HP and Level 71; Final Fantasy Wiki also corroborates MP, EXP, AP, and Gil. The separate checkpoint 14 warning is linked to the approach immediately before this encounter.",
       "Steal and drop slot labels follow GameFAQs's four-slot table. Jegged labels Black Robe Rare rather than Semi-Rare and uses different rarity terms for the Phoenix Down, Ether, and Elixir drops.",
     ],
-  }, "missable.disc-4.memoria.lich-steals", "cutoff.memoria.lich-steals", [...memoriaEnemySources, "opatil-steal-list", "opatil-drop-list"]),
+  }, "missable.disc-4.memoria.lich-steals", "cutoff.memoria.lich-steals", [...memoriaEnemySources, "ffwiki-lich", "opatil-steal-list", "opatil-drop-list"]),
   memoriaBoss({
     id: "enemy.deathguise",
     name: "Deathguise",
     encounterIds: ["encounter.memoria.deathguise"],
     stats: [
-      { field: "level", value: 74, sourceIds: deathguiseEnemySources, verification: "cross-checked" },
-      { field: "HP", value: 55535, sourceIds: deathguiseEnemySources, verification: "cross-checked" },
-      ...sourcedStats([["MP", 9999], ["EXP", 0], ["AP", 0], ["Gil", 8916]], ["gamefaqs-memoria-71891"]),
+      { field: "level", value: 74, sourceIds: [...deathguiseEnemySources], verification: "cross-checked" },
+      { field: "HP", value: 55535, sourceIds: [...deathguiseEnemySources], verification: "cross-checked" },
+      ...crossCheckedStats([["MP", 9999], ["EXP", 0], ["Gil", 8916]], ["gamefaqs-memoria-71891", "ffwiki-deathguise"]),
+      { field: "AP", value: 0, sourceIds: ["gamefaqs-memoria-71891"], verification: "single-source" },
     ],
     steals: [
       sourcedLoot("common", "game-item.elixir", ["gamefaqs-memoria-71891", "opatil-steal-list"]),
@@ -5607,7 +5612,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     preparationGuidance: deathguisePreparationGuidance,
     routeObjectiveIds: ["disc-4.memoria.deathguise-steals"],
     notes: [
-      "GameFAQs and Jegged agree on 55,535 HP and level 74. The attack pattern changes between open and closed forms.",
+      "GameFAQs, Jegged, and Final Fantasy Wiki agree on 55,535 HP and Level 74; Final Fantasy Wiki also corroborates MP, EXP, and Gil but displays no AP value. The attack pattern changes between open and closed forms.",
       "Steal and drop slot labels follow GameFAQs's four-slot table. Jegged labels Duel Claws Very Rare and uses different rarity terms for the Phoenix Down, Ether, and Elixir drops; the steal opportunity closes after this one-time battle.",
     ],
   }, "missable.disc-4.memoria.deathguise-steals", "cutoff.memoria.deathguise-steals", [...deathguiseEnemySources, "opatil-steal-list", "opatil-drop-list"]),
@@ -5619,10 +5624,10 @@ const finalBattleEnemyRecords: EnemyRecord[] = [
     name: "Trance Kuja",
     encounterIds: ["encounter.final-battle.trance-kuja"],
     stats: [
-      { field: "level", value: 76, sourceIds: finalBattleStatsSources, verification: "cross-checked" },
+      { field: "level", value: 76, sourceIds: [...finalBattleStatsSources, "ffwiki-trance-kuja"], verification: "cross-checked" },
       { field: "HP", value: 55536, sourceIds: ["gamefaqs-the-final-battle-71891"], verification: "disputed" },
-      { field: "HP", value: 55535, sourceIds: ["jegged-kuja-necron-final-showdown"], verification: "disputed" },
-      ...sourcedStats([["MP", 9999], ["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-the-final-battle-71891"]),
+      { field: "HP", value: 55535, sourceIds: ["jegged-kuja-necron-final-showdown", "ffwiki-trance-kuja"], verification: "disputed" },
+      ...crossCheckedStats([["MP", 9999], ["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-the-final-battle-71891", "ffwiki-trance-kuja"]),
     ],
     steals: [
       sourcedLoot("common", "game-item.ether", ["gamefaqs-the-final-battle-71891", "opatil-steal-list"]),
@@ -5653,16 +5658,16 @@ const finalBattleEnemyRecords: EnemyRecord[] = [
     ],
     preparationGuidance: tranceKujaPreparationGuidance,
     routeObjectiveIds: ["disc-4.the-final-battle.trance-kuja", "disc-4.the-final-battle.trance-kuja-steals"],
-    notes: ["HP reports differ by one point: GameFAQs lists 55,536 and Jegged lists 55,535. Both claims are retained pending direct game verification."],
-  }, finalBattleChapterId, [...finalBattleEnemySources, "opatil-steal-list"], ["missable.disc-4.the-final-battle.trance-kuja-steals"], ["cutoff.final-battle.trance-kuja-steals"]),
+    notes: ["HP reports differ by one point: GameFAQs lists 55,536, while Jegged and Final Fantasy Wiki list 55,535. Both values remain disputed; Final Fantasy Wiki corroborates all remaining core stats."],
+  }, finalBattleChapterId, [...finalBattleEnemySources, "ffwiki-trance-kuja", "opatil-steal-list"], ["missable.disc-4.the-final-battle.trance-kuja-steals"], ["cutoff.final-battle.trance-kuja-steals"]),
   chapterBoss({
     id: "enemy.necron",
     name: "Necron",
     encounterIds: ["encounter.final-battle.necron"],
     stats: [
       { field: "level", value: 69, sourceIds: finalBattleEnemySources, verification: "cross-checked" },
-      { field: "HP", value: 54100, sourceIds: finalBattleStatsSources, verification: "cross-checked" },
-      ...sourcedStats([["MP", 9999], ["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-the-final-battle-71891"]),
+      { field: "HP", value: 54100, sourceIds: [...finalBattleStatsSources, "ffwiki-necron-boss"], verification: "cross-checked" },
+      ...crossCheckedStats([["MP", 9999], ["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-the-final-battle-71891", "ffwiki-necron-boss"]),
     ],
     steals: [
       sourcedLoot("common", "game-item.elixir", ["gamefaqs-the-final-battle-71891", "opatil-steal-list"]),
@@ -5694,8 +5699,8 @@ const finalBattleEnemyRecords: EnemyRecord[] = [
     ],
     preparationGuidance: necronPreparationGuidance,
     routeObjectiveIds: ["disc-4.the-final-battle.necron-steals"],
-    notes: ["The steal tables disagree: GameFAQs lists Elixir in Common, Uncommon, Semi-Rare, and Rare slots; Jegged lists one Common Elixir steal at 70%. Both source claims remain visible."],
-  }, finalBattleChapterId, [...finalBattleEnemySources, "opatil-steal-list"], ["missable.disc-4.the-final-battle.necron-steals"], ["cutoff.final-battle.necron-steals"]),
+    notes: ["The steal tables disagree: GameFAQs and Final Fantasy Wiki list Elixir in Common, Uncommon, Semi-Rare, and Rare slots; Jegged lists one Common Elixir steal at 70%. Final Fantasy Wiki displays no numeric enemy level and therefore does not corroborate the guide's Level 69 claim."],
+  }, finalBattleChapterId, [...finalBattleEnemySources, "ffwiki-necron-boss", "opatil-steal-list"], ["missable.disc-4.the-final-battle.necron-steals"], ["cutoff.final-battle.necron-steals"]),
 ];
 
 const ozmaEnemyRecords: EnemyRecord[] = [

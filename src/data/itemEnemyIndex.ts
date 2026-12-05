@@ -13270,6 +13270,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-memoria-71891",
       "jegged-memoria-nova-dragon",
       "rpgclassics-bestiary-t-z",
+      "ffwiki-maliris",
       "opatil-steal-list",
       "opatil-drop-list"
     ],
@@ -13359,6 +13360,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-memoria-71891",
       "jegged-memoria-nova-dragon",
       "rpgclassics-bestiary-t-z",
+      "ffwiki-tiamat",
       "opatil-steal-list",
       "opatil-drop-list"
     ],
@@ -13447,6 +13449,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "gamefaqs-memoria-71891",
       "jegged-memoria-nova-dragon",
+      "ffwiki-kraken",
       "gamerguides-memoria-kraken",
       "gamefaqs-monster-list-20490",
       "rpgclassics-kraken-bestiary",
@@ -13662,6 +13665,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "gamefaqs-memoria-71891",
       "jegged-memoria-nova-dragon",
+      "ffwiki-lich",
       "opatil-steal-list",
       "opatil-drop-list"
     ],
@@ -13743,6 +13747,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "gamefaqs-memoria-71891",
       "jegged-crystal-world",
+      "ffwiki-deathguise",
       "opatil-steal-list",
       "opatil-drop-list"
     ],
@@ -13825,6 +13830,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-the-final-battle-71891",
       "jegged-kuja-necron-final-showdown",
       "rpgclassics-memoria",
+      "ffwiki-trance-kuja",
       "opatil-steal-list"
     ],
     "encounterIds": [
@@ -13906,6 +13912,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-the-final-battle-71891",
       "jegged-kuja-necron-final-showdown",
       "rpgclassics-memoria",
+      "ffwiki-necron-boss",
       "opatil-steal-list"
     ],
     "encounterIds": [
@@ -19723,7 +19730,8 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
     "sourceIds": [
       "gamefaqs-memoria-71891",
       "jegged-memoria-nova-dragon",
-      "rpgclassics-bestiary-t-z"
+      "rpgclassics-bestiary-t-z",
+      "ffwiki-maliris"
     ],
     "formation": [
       {
@@ -19739,7 +19747,8 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
     "sourceIds": [
       "gamefaqs-memoria-71891",
       "jegged-memoria-nova-dragon",
-      "rpgclassics-bestiary-t-z"
+      "rpgclassics-bestiary-t-z",
+      "ffwiki-tiamat"
     ],
     "formation": [
       {
@@ -19874,7 +19883,8 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
     "location": "Crystal World",
     "sourceIds": [
       "gamefaqs-memoria-71891",
-      "jegged-crystal-world"
+      "jegged-crystal-world",
+      "ffwiki-deathguise"
     ],
     "formation": [
       {

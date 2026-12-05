@@ -1369,6 +1369,41 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://finalfantasy.fandom.com/wiki/Kuja_(boss)"
   },
   {
+    "id": "ffwiki-maliris",
+    "title": "Maliris",
+    "url": "https://finalfantasy.fandom.com/wiki/Maliris"
+  },
+  {
+    "id": "ffwiki-tiamat",
+    "title": "Tiamat (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Tiamat_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-kraken",
+    "title": "Kraken (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Kraken_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-lich",
+    "title": "Lich (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Lich_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-deathguise",
+    "title": "Deathguise",
+    "url": "https://finalfantasy.fandom.com/wiki/Deathguise"
+  },
+  {
+    "id": "ffwiki-trance-kuja",
+    "title": "Trance Kuja",
+    "url": "https://finalfantasy.fandom.com/wiki/Trance_Kuja"
+  },
+  {
+    "id": "ffwiki-necron-boss",
+    "title": "Necron (boss)",
+    "url": "https://finalfantasy.fandom.com/wiki/Necron_(boss)"
+  },
+  {
     "id": "cavesofnarshe-lindblum-walkthrough",
     "title": "Back on the World Map — Lindblum Plateau walkthrough",
     "url": "https://www.cavesofnarshe.com/ff9/walkthrough.php?chapter=1-7"
