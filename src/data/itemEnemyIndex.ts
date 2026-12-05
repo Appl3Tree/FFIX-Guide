@@ -10308,7 +10308,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-lost-continent-71891",
       "jegged-mount-gulug",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-vepal"
     ],
     "encounterIds": [
       "encounter.mount-gulug.common-pool"
@@ -10384,7 +10385,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-lost-continent-71891",
       "jegged-mount-gulug",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-worm-hydra"
     ],
     "encounterIds": [
       "encounter.mount-gulug.building-pool",
@@ -10476,7 +10478,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-lost-continent-71891",
       "jegged-mount-gulug",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-wraith-ix"
     ],
     "encounterIds": [
       "encounter.mount-gulug.outside-pool"
@@ -10554,7 +10557,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-lost-continent-71891",
       "jegged-mount-gulug",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-wraith-ix"
     ],
     "encounterIds": [
       "encounter.mount-gulug.outside-pool"
@@ -10766,7 +10770,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-aerial-exploration-71891",
       "rpgclassics-bestiary-c-g",
       "flactem-friendly-monsters",
-      "jegged-friendly-monsters"
+      "jegged-friendly-monsters",
+      "ffwiki-garuda-ix"
     ],
     "encounterIds": [
       "encounter.mist-continent-disc-1-2.popos-heights",
@@ -11498,7 +11503,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-pandemonium",
       "elitegrindlab-pandemonium",
       "flactem-pandemonium",
-      "rpgclassics-bestiary-a-c"
+      "rpgclassics-bestiary-a-c",
+      "ffwiki-abadon"
     ],
     "encounterIds": [
       "encounter.pandemonium.random-pool"
@@ -11582,7 +11588,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-pandemonium",
       "elitegrindlab-pandemonium",
       "flactem-pandemonium",
-      "rpgclassics-kraken-bestiary"
+      "rpgclassics-kraken-bestiary",
+      "ffwiki-malboro-ix"
     ],
     "encounterIds": [
       "encounter.pandemonium.random-pool",
@@ -11688,7 +11695,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-pandemonium-79143",
       "jegged-pandemonium",
       "elitegrindlab-pandemonium",
-      "flactem-pandemonium"
+      "flactem-pandemonium",
+      "ffwiki-shell-dragon"
     ],
     "encounterIds": [
       "encounter.pandemonium.random-pool"
@@ -11764,7 +11772,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-pandemonium-79143",
       "jegged-pandemonium",
       "elitegrindlab-pandemonium",
-      "flactem-pandemonium"
+      "flactem-pandemonium",
+      "ffwiki-mover-ix"
     ],
     "encounterIds": [
       "encounter.pandemonium.mover-trio"
@@ -11840,7 +11849,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-pandemonium-79143",
       "jegged-pandemonium",
       "elitegrindlab-pandemonium",
-      "flactem-pandemonium"
+      "flactem-pandemonium",
+      "ffwiki-mover-ix"
     ],
     "encounterIds": [
       "encounter.pandemonium.mover-trio"
@@ -11916,7 +11926,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-pandemonium-79143",
       "jegged-pandemonium",
       "elitegrindlab-pandemonium",
-      "flactem-pandemonium"
+      "flactem-pandemonium",
+      "ffwiki-mover-ix"
     ],
     "encounterIds": [
       "encounter.pandemonium.mover-trio"

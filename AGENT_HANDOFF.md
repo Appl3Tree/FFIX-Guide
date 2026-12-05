@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-04
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** B04 Early/Mid Disc III ordinary-enemy stat cross-check (10 enemies; 313/313 tests)
+- **Latest content/QA milestone:** B04 Late Disc III ordinary/Friendly Garuda stat cross-check (11 enemies; 314/314 tests)
 
 ## Goal and constraints
 
@@ -18,15 +18,15 @@ The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.gi
 
 ## Latest completed content and verification work
 
-1. **Early/Mid Disc III ordinary enemies:** Registered ten Final Fantasy Wiki pages (`ffwiki-gimme-cat`, `ffwiki-drakan`, `ffwiki-grimlock`, `ffwiki-ogre-ix`, `ffwiki-torama-ix`, `ffwiki-agares`, `ffwiki-cerberus-ix`, `ffwiki-gargoyle-ix`, `ffwiki-red-dragon-ix`, `ffwiki-grenade-ix`; 742 sources). Cross-checked all agreeing exact fields across Gimme Cat, Drakan, Grimlock, Ogre, Torama, Agares, Cerberus, Gargoyle, Red Dragon, and Grenade.
-2. **Conflicts and boundaries:** Added Drakan's conflicting payout profile (`0/0/0` vs `5,675 EXP/2 AP/1,118 Gil`), Ogre's `966`/`996 MP`, and Cerberus's `1,623`/`1,625 MP` as explicit disputes. Final Fantasy Wiki independently supports Red Dragon's `22,377 EXP` alternative while preserving GameFAQs' `23,377`; Grimlock/Torama/Grenade exact AP remains single-source where the wiki omits AP or prints a range.
-3. **Verification:** Regenerated references. Full verification passes: 313/313 tests, lint, typecheck, 0-error audit (191 warnings; 742 sources; 802/802 loot slots), build, and diff check.
+1. **Late Disc III and Friendly Garuda:** Registered six Final Fantasy Wiki pages (`ffwiki-vepal`, `ffwiki-worm-hydra`, `ffwiki-wraith-ix`, `ffwiki-malboro-ix`, `ffwiki-mover-ix`, `ffwiki-garuda-ix`; 748 sources) and expanded existing `ffwiki-abadon`/`ffwiki-shell-dragon` form notes. Cross-checked agreeing exact fields across Vepal (Red), Worm Hydra, both Wraiths, random Abadon/Shell Dragon, Malboro, three Movers, and Friendly Garuda.
+2. **Conflicts and boundaries:** Preserved Worm Hydra `4,846`/`4,486 HP`; added Mover Middle `7,353`/`7,352 HP`, Right `3,677`/`3,268 HP`, and Left/Right individual reward (`23,801 EXP/2,300 Gil` vs `0/0`) conflicts. Friendly Garuda's Level/HP/MP/EXP/Gil are cross-checked while exact `40 AP` remains source-scoped because the wiki stat box omits AP. All Disc III ordinary enemies now have independent evidence for every agreeing exact non-AP core stat.
+3. **Verification:** Regenerated references. Full verification passes: 314/314 tests, lint, typecheck, 0-error audit (191 warnings; 748 sources; 802/802 loot slots), build, and diff check.
 
 ### Previous milestone
 
-1. **Remaining Disc II ordinary enemies:** Registered nine Final Fantasy Wiki pages (732 sources) and upgraded 49 exact claims across nine records.
-2. **Boundaries:** Preserved Zombie's `2`/`1 AP` conflict and range-only exact-AP boundaries; all Disc II ordinary enemies now have independent evidence for agreeing exact non-AP stats.
-3. **Verification:** Regenerated references. Full verification passes: 312/312 tests, lint, typecheck, 0-error audit (191 warnings; 732 sources; 802/802 loot slots), build, and diff check.
+1. **Early/Mid Disc III ordinary enemies:** Registered ten Final Fantasy Wiki pages (742 sources) and cross-checked agreeing exact fields across ten records.
+2. **Boundaries:** Preserved Drakan payout, Ogre/Cerberus MP, and Red Dragon EXP conflicts plus omitted/ranged AP boundaries.
+3. **Verification:** Regenerated references. Full verification passes: 313/313 tests, lint, typecheck, 0-error audit (191 warnings; 742 sources; 802/802 loot slots), build, and diff check.
 
 ## Checks already run
 
@@ -34,7 +34,7 @@ The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.gi
 - `npm run audit:data` — passed (0 errors, 191 coverage warnings; 802/802 enemy item slots linked).
 - `npm run typecheck` — passed.
 - `npm run lint` — passed.
-- `npm test` — passed (313/313 tests, 0 failures).
+- `npm test` — passed (314/314 tests, 0 failures).
 - `npm run build` — passed (main 1,043.91 kB / 255.17 kB gzip; existing large-chunk advisory remains).
 - `git diff --check` — passed.
 - Live Chromium background-inertness proof — passed at 320 px: main column inert while drawer open; inert removed and opener focus restored after Escape and scrim close; zero axe violations/overflow.

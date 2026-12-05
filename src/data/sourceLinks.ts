@@ -1682,6 +1682,12 @@ export const sourceLinks: SourceLink[] = [
   { "id": "ffwiki-gargoyle-ix", "title": "Gargoyle (Final Fantasy IX)", "url": "https://finalfantasy.fandom.com/wiki/Gargoyle_(Final_Fantasy_IX)" },
   { "id": "ffwiki-red-dragon-ix", "title": "Red Dragon (Final Fantasy IX)", "url": "https://finalfantasy.fandom.com/wiki/Red_Dragon_(Final_Fantasy_IX)" },
   { "id": "ffwiki-grenade-ix", "title": "Grenade (Final Fantasy IX)", "url": "https://finalfantasy.fandom.com/wiki/Grenade_(Final_Fantasy_IX)" },
+  { "id": "ffwiki-vepal", "title": "Vepal", "url": "https://finalfantasy.fandom.com/wiki/Vepal" },
+  { "id": "ffwiki-worm-hydra", "title": "Worm Hydra", "url": "https://finalfantasy.fandom.com/wiki/Worm_Hydra" },
+  { "id": "ffwiki-wraith-ix", "title": "Wraith (Final Fantasy IX)", "url": "https://finalfantasy.fandom.com/wiki/Wraith_(Final_Fantasy_IX)" },
+  { "id": "ffwiki-malboro-ix", "title": "Malboro (Final Fantasy IX)", "url": "https://finalfantasy.fandom.com/wiki/Malboro_(Final_Fantasy_IX)" },
+  { "id": "ffwiki-mover-ix", "title": "Mover (Final Fantasy IX)", "url": "https://finalfantasy.fandom.com/wiki/Mover_(Final_Fantasy_IX)" },
+  { "id": "ffwiki-garuda-ix", "title": "Garuda (Final Fantasy IX)", "url": "https://finalfantasy.fandom.com/wiki/Garuda_(Final_Fantasy_IX)" },
   {
     "id": "ffwiki-ralvurahva",
     "title": "Ralvurahva",

@@ -4321,7 +4321,11 @@ const localEnemyRecords: EnemyRecord[] = [
     id: "enemy.vepal-red",
     name: "Vepal (Red)",
     encounterIds: ["encounter.mount-gulug.common-pool"],
-    stats: enemyStats([["level", 35], ["HP", 4022], ["MP", 1214], ["EXP", 6933], ["AP", 2], ["Gil", 1326]]),
+    stats: [
+      ...crossCheckedStats([["level", 35], ["HP", 4022], ["MP", 1214], ["EXP", 6933]], [enemyListSourceId, "ffwiki-vepal"]),
+      ...enemyStats([["AP", 2]]),
+      ...crossCheckedStats([["Gil", 1326]], [enemyListSourceId, "ffwiki-vepal"]),
+    ],
     steals: [enemyLoot("common", "game-item.hi-potion"), enemyLoot("uncommon", null, "Nothing"), enemyLoot("semi-rare", "game-item.phoenix-pinion"), enemyLoot("rare", "game-item.ether")],
     drops: [enemyLoot("always", null, "Nothing"), enemyLoot("common", "game-item.topaz"), enemyLoot("uncommon", "game-item.phoenix-down"), enemyLoot("rare", null, "Nothing")],
     facts: [
@@ -4334,15 +4338,15 @@ const localEnemyRecords: EnemyRecord[] = [
     blueMagic: [quinaSkill("Mustard Bomb")],
     strategies: [{ title: "Use Ice or Wind damage", detail: "Both elements exploit Vepal's weaknesses. Quina can learn Mustard Bomb with Eat.", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"] }],
     routeObjectiveIds: [],
-    notes: ["Vepal (Red) is listed throughout the dungeon; this record refers to the red Mount Gulug form, not the later Vepal (Green)."],
-  }),
+    notes: ["Vepal (Red) is listed throughout the dungeon; this record refers to the red Mount Gulug form, not the later Vepal (Green). Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil while printing a 2–3 AP range; exact 2 AP remains single-source."],
+  }, ["ffwiki-vepal"]),
   localEnemy({
     id: "enemy.worm-hydra",
     name: "Worm Hydra",
     encounterIds: ["encounter.mount-gulug.building-pool"],
     stats: [
-      ...enemyStats([["level", 37], ["MP", 1268], ["EXP", 8010], ["AP", 3], ["Gil", 1345]]),
-      { field: "HP", value: 4846, sourceIds: [enemyListSourceId, "jegged-mount-gulug"], verification: "disputed" },
+      ...crossCheckedStats([["level", 37], ["MP", 1268], ["EXP", 8010], ["AP", 3], ["Gil", 1345]], [enemyListSourceId, "ffwiki-worm-hydra"]),
+      { field: "HP", value: 4846, sourceIds: [enemyListSourceId, "jegged-mount-gulug", "ffwiki-worm-hydra"], verification: "disputed" },
       { field: "HP", value: 4486, sourceIds: ["gamefaqs-lost-continent-71891"], verification: "disputed" },
     ],
     steals: [enemyLoot("common", "game-item.hi-potion"), enemyLoot("uncommon", "game-item.antidote"), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", null, "Nothing")],
@@ -4357,13 +4361,13 @@ const localEnemyRecords: EnemyRecord[] = [
     blueMagic: [quinaSkill("Bad Breath")],
     strategies: [{ title: "Prepare for status and percentage damage", detail: "Antibody helps against Venom, Body Temp against Freeze, and Ice attacks exploit its weakness. Quina can learn Bad Breath with Eat.", sourceIds: [enemyListSourceId, "gamefaqs-lost-continent-71891", "gamefaqs-abilities-71891"] }],
     routeObjectiveIds: [],
-    notes: ["HP is disputed: the GameFAQs enemy table and Jegged list 4,846, while the GameFAQs Lost Continent walkthrough lists 4,486. It appears only inside the Mount Gulug buildings in the documented local encounter pool."],
-  }),
+    notes: ["HP is disputed: the GameFAQs enemy table, Jegged, and Final Fantasy Wiki list 4,846, while the GameFAQs Lost Continent walkthrough lists 4,486. Final Fantasy Wiki corroborates all remaining stats. It appears only inside the Mount Gulug buildings in the documented local encounter pool."],
+  }, ["ffwiki-worm-hydra"]),
   localEnemy({
     id: "enemy.wraith-blue",
     name: "Wraith (Blue)",
     encounterIds: ["encounter.mount-gulug.outside-pool"],
-    stats: enemyStats([["level", 36], ["HP", 4686], ["MP", 1239], ["EXP", 8950], ["AP", 2], ["Gil", 1654]]),
+    stats: crossCheckedStats([["level", 36], ["HP", 4686], ["MP", 1239], ["EXP", 8950], ["AP", 2], ["Gil", 1654]], [enemyListSourceId, "ffwiki-wraith-ix"]),
     steals: [enemyLoot("common", "game-item.ore"), enemyLoot("uncommon", null, "Nothing"), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", null, "Nothing")],
     drops: [enemyLoot("always", "game-item.opal"), enemyLoot("common", null, "Nothing"), enemyLoot("uncommon", "game-item.echo-screen"), enemyLoot("rare", null, "Nothing")],
     facts: [
@@ -4376,13 +4380,13 @@ const localEnemyRecords: EnemyRecord[] = [
     blueMagic: [quinaSkill("Frost")],
     strategies: [{ title: "Use its Undead weakness", detail: "Healing effects and Fire attacks are especially effective. Quina can learn Frost with Eat.", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"] }],
     routeObjectiveIds: [],
-    notes: ["Both Wraith color forms are listed outside the buildings."],
-  }),
+    notes: ["Both Wraith color forms are listed outside the buildings. Final Fantasy Wiki independently corroborates all six Blue-form core stats."],
+  }, ["ffwiki-wraith-ix"]),
   localEnemy({
     id: "enemy.wraith-red",
     name: "Wraith (Red)",
     encounterIds: ["encounter.mount-gulug.outside-pool"],
-    stats: enemyStats([["level", 37], ["HP", 4846], ["MP", 1268], ["EXP", 8010], ["AP", 2], ["Gil", 1345]]),
+    stats: crossCheckedStats([["level", 37], ["HP", 4846], ["MP", 1268], ["EXP", 8010], ["AP", 2], ["Gil", 1345]], [enemyListSourceId, "ffwiki-wraith-ix"]),
     steals: [enemyLoot("common", "game-item.topaz"), enemyLoot("uncommon", "game-item.hi-potion"), enemyLoot("semi-rare", "game-item.phoenix-pinion"), enemyLoot("rare", null, "Nothing")],
     drops: [enemyLoot("always", null, "Nothing"), enemyLoot("common", "game-item.topaz"), enemyLoot("uncommon", "game-item.hi-potion"), enemyLoot("rare", "game-item.ether")],
     facts: [
@@ -4395,16 +4399,36 @@ const localEnemyRecords: EnemyRecord[] = [
     blueMagic: [quinaSkill("Mustard Bomb")],
     strategies: [{ title: "Use Ice, Wind, or healing", detail: "Its Undead nature makes healing effective; Ice and Wind are listed weaknesses. Quina can learn Mustard Bomb with Eat.", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"] }],
     routeObjectiveIds: [],
-    notes: ["Wraith (Red) is one of the two color variants listed outside the buildings."],
-  }),
+    notes: ["Wraith (Red) is one of the two color variants listed outside the buildings. Final Fantasy Wiki independently corroborates all six Red-form core stats."],
+  }, ["ffwiki-wraith-ix"]),
 ];
 
 function pandemoniumMover(id: string, name: string, hp: number, mp: number): EnemyRecord {
+  const isMiddle = id === "enemy.mover-middle";
+  const isLeft = id === "enemy.mover-left";
+  const wikiHp = isMiddle ? 7352 : isLeft ? 7353 : 3268;
+  const stats = [
+    ...crossCheckedStats([["level", 52], ["MP", mp], ["AP", 3]], [enemyListSourceId, "ffwiki-mover-ix"]),
+    ...(hp === wikiHp
+      ? crossCheckedStats([["HP", hp]], [enemyListSourceId, "ffwiki-mover-ix"])
+      : [
+          { field: "HP" as const, value: hp, sourceIds: [enemyListSourceId], verification: "disputed" as const },
+          { field: "HP" as const, value: wikiHp, sourceIds: ["ffwiki-mover-ix"], verification: "disputed" as const },
+        ]),
+    ...(isMiddle
+      ? crossCheckedStats([["EXP", 23801], ["Gil", 2300]], [enemyListSourceId, "ffwiki-mover-ix"])
+      : [
+          { field: "EXP" as const, value: 23801, sourceIds: [enemyListSourceId], verification: "disputed" as const },
+          { field: "EXP" as const, value: 0, sourceIds: ["ffwiki-mover-ix"], verification: "disputed" as const },
+          { field: "Gil" as const, value: 2300, sourceIds: [enemyListSourceId], verification: "disputed" as const },
+          { field: "Gil" as const, value: 0, sourceIds: ["ffwiki-mover-ix"], verification: "disputed" as const },
+        ]),
+  ];
   return pandemoniumEnemy({
     id,
     name,
     encounterIds: ["encounter.pandemonium.mover-trio"],
-    stats: enemyStats([["level", 52], ["HP", hp], ["MP", mp], ["EXP", 23801], ["AP", 3], ["Gil", 2300]]),
+    stats,
     steals: [enemyLoot("common", "game-item.opal"), enemyLoot("uncommon", "game-item.vaccine"), enemyLoot("semi-rare", "game-item.tent"), enemyLoot("rare", null, "Nothing")],
     drops: [enemyLoot("always", "game-item.opal"), enemyLoot("common", "game-item.phoenix-down"), enemyLoot("uncommon", "game-item.vaccine"), enemyLoot("rare", "game-item.ether")],
     facts: [
@@ -4418,8 +4442,8 @@ function pandemoniumMover(id: string, name: string, hp: number, mp: number): Ene
     blueMagic: [],
     strategies: [{ title: "Break the trio before it can coordinate", detail: "Two living Movers can use Virus Combo; all three can use Delta Attack. Their broad elemental weaknesses make area attacks effective, while Earth damage is nullified.", sourceIds: [enemyListSourceId] }],
     routeObjectiveIds: [],
-    notes: ["GameFAQs records Left, Middle, and Right variants with separate stats; the encounter reference models one of each in the documented trio."],
-  });
+    notes: ["GameFAQs and Final Fantasy Wiki record Left, Middle, and Right variants separately. Middle agrees except for 7,353 vs 7,352 HP; Left and Right disagree on individual EXP/Gil, and Right also disagrees on 3,677 vs 3,268 HP. All alternatives remain source-scoped."],
+  }, [...pandemoniumEnemySources, "ffwiki-mover-ix"]);
 }
 
 const pandemoniumEnemyRecords: EnemyRecord[] = [
@@ -4427,11 +4451,7 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
     id: "enemy.abadon-b",
     name: "Abadon [B]",
     encounterIds: ["encounter.pandemonium.random-pool"],
-    stats: [
-      { field: "level", value: 58, sourceIds: [enemyListSourceId, "rpgclassics-bestiary-a-c", "elitegrindlab-pandemonium"], verification: "cross-checked" },
-      { field: "HP", value: 12658, sourceIds: [enemyListSourceId, "elitegrindlab-pandemonium"], verification: "cross-checked" },
-      ...enemyStats([["MP", 2479], ["EXP", 32073], ["AP", 4], ["Gil", 2604]]),
-    ],
+    stats: crossCheckedStats([["level", 58], ["HP", 12658], ["MP", 2479], ["EXP", 32073], ["AP", 4], ["Gil", 2604]], [enemyListSourceId, "rpgclassics-bestiary-a-c", "elitegrindlab-pandemonium", "ffwiki-abadon"]),
     steals: [sourcedLoot("common", "game-item.garnet", [enemyListSourceId, "rpgclassics-bestiary-a-c"]), sourcedLoot("uncommon", "game-item.vaccine", [enemyListSourceId, "rpgclassics-bestiary-a-c"]), sourcedLoot("semi-rare", "game-item.phoenix-pinion", [enemyListSourceId, "rpgclassics-bestiary-a-c"]), sourcedLoot("rare", "game-item.phoenix-pinion", [enemyListSourceId, "rpgclassics-bestiary-a-c"])],
     drops: [enemyLoot("always", null, "Nothing"), sourcedLoot("common", "game-item.garnet", [enemyListSourceId, "rpgclassics-bestiary-a-c"]), sourcedLoot("uncommon", "game-item.vaccine", [enemyListSourceId, "rpgclassics-bestiary-a-c"]), enemyLoot("rare", null, "Nothing")],
     facts: [
@@ -4447,15 +4467,12 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Learn Twister here if needed", detail: "Quina can Eat the repeatable Abadon [B]. The scripted Abadon is a separate encounter and is not listed as this Blue Magic source.", sourceIds: [enemyListSourceId, "flactem-pandemonium"] }],
     routeObjectiveIds: [pandemoniumBlueMagicObjectiveId],
     notes: ["The enemy list labels this random form Abadon [B]. It has different stats and loot from the level-54 scripted Abadon fought earlier in the area. RPGClassics separately lists the level-58 form and reports its Garnet/Vaccine drops plus Garnet/Vaccine/Phoenix Pinion steals without slot tiers; GameFAQs assigns those slots, including the separate Semi-Rare and Rare Phoenix Pinion slots."],
-  }, [...pandemoniumEnemySources, "rpgclassics-bestiary-a-c"]),
+  }, [...pandemoniumEnemySources, "rpgclassics-bestiary-a-c", "ffwiki-abadon"]),
   pandemoniumEnemy({
     id: "enemy.malboro-pandemonium",
     name: "Malboro",
     encounterIds: ["encounter.pandemonium.random-pool"],
-    stats: [
-      { field: "level", value: 57, sourceIds: [enemyListSourceId, "rpgclassics-kraken-bestiary"], verification: "cross-checked" },
-      ...enemyStats([["HP", 11687], ["MP", 2334], ["EXP", 30579], ["AP", 3], ["Gil", 2572]]),
-    ],
+    stats: crossCheckedStats([["level", 57], ["HP", 11687], ["MP", 2334], ["EXP", 30579], ["AP", 3], ["Gil", 2572]], [enemyListSourceId, "rpgclassics-kraken-bestiary", "ffwiki-malboro-ix"]),
     steals: [sourcedLoot("common", "game-item.ore", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), sourcedLoot("uncommon", "game-item.vaccine", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", null, "Nothing")],
     drops: [sourcedLoot("always", "game-item.ore", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), enemyLoot("common", null, "Nothing"), enemyLoot("uncommon", null, "Nothing"), sourcedLoot("rare", "game-item.ether", [enemyListSourceId, "rpgclassics-kraken-bestiary"])],
     facts: [
@@ -4468,12 +4485,12 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Disable it or finish quickly", detail: "Bad Breath and Virus Tentacle can disrupt the party. The source lists many status vulnerabilities; strong offense limits the number of turns it gets.", sourceIds: [enemyListSourceId] }],
     routeObjectiveIds: [pandemoniumBlueMagicObjectiveId],
     notes: ["GameFAQs lists Ore and Vaccine steals plus Ore and Ether drops; its enemy table supplies the slot tiers. RPGClassics' H–M bestiary independently lists the same items and places Malboro in Pandemonium and various Disc IV locations, without assigning item tiers. GameFAQs gives no creature type or elemental weakness/resistance for this entry."],
-  }, [...pandemoniumEnemySources, "rpgclassics-kraken-bestiary"]),
+  }, [...pandemoniumEnemySources, "rpgclassics-kraken-bestiary", "ffwiki-malboro-ix"]),
   pandemoniumEnemy({
     id: "enemy.shell-dragon-b",
     name: "Shell Dragon [B]",
     encounterIds: ["encounter.pandemonium.random-pool"],
-    stats: enemyStats([["level", 58], ["HP", 12661], ["MP", 2482], ["EXP", 32073], ["AP", 4], ["Gil", 2588]]),
+    stats: crossCheckedStats([["level", 58], ["HP", 12661], ["MP", 2482], ["EXP", 32073], ["AP", 4], ["Gil", 2588]], [enemyListSourceId, "ffwiki-shell-dragon"]),
     steals: [enemyLoot("common", "game-item.hi-potion"), enemyLoot("uncommon", "game-item.vaccine"), enemyLoot("semi-rare", "game-item.tent"), enemyLoot("rare", "game-item.phoenix-pinion")],
     drops: [enemyLoot("always", "game-item.ore"), enemyLoot("common", "game-item.topaz"), enemyLoot("uncommon", null, "Nothing"), enemyLoot("rare", "game-item.ether")],
     facts: [
@@ -4489,7 +4506,7 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Protect against its strongest attacks", detail: "Ice exploits its weakness. Prepare healing for Smash, and defend against Earth Shake; status attacks can also subdue it.", sourceIds: [enemyListSourceId] }],
     routeObjectiveIds: [pandemoniumBlueMagicObjectiveId],
     notes: ["This repeatable random form is listed separately from the fixed Shell Dragon story fight."],
-  }),
+  }, [...pandemoniumEnemySources, "ffwiki-shell-dragon"]),
   pandemoniumMover("enemy.mover-left", "Mover [Left]", 7353, 2062),
   pandemoniumMover("enemy.mover-middle", "Mover [Middle]", 7353, 2064),
   pandemoniumMover("enemy.mover-right", "Mover [Right]", 3677, 2065),
@@ -8771,8 +8788,9 @@ const disc3MistContinentEnemyRecords: EnemyRecord[] = [
       name: "Friendly Garuda",
       encounterIds: [],
       stats: [
-        ...sourcedStats([["level", 42], ["MP", 1570], ["EXP", 0], ["AP", 40], ["Gil", 0]], ["gamefaqs-monster-list-20490"]),
-        ...sourcedStats([["HP", 6583]], ["rpgclassics-bestiary-c-g"]),
+        ...crossCheckedStats([["level", 42], ["MP", 1570], ["EXP", 0], ["Gil", 0]], ["gamefaqs-monster-list-20490", "ffwiki-garuda-ix"]),
+        ...sourcedStats([["AP", 40]], ["gamefaqs-monster-list-20490"]),
+        ...crossCheckedStats([["HP", 6583]], ["rpgclassics-bestiary-c-g", "ffwiki-garuda-ix"]),
       ],
       steals: [],
       drops: [],
@@ -8780,8 +8798,8 @@ const disc3MistContinentEnemyRecords: EnemyRecord[] = [
       blueMagic: [],
       strategies: [{ title: "Give a Lapis Lazuli and keep the Diamond", detail: "Friendly Garuda rewards a Diamond and 40 AP for a Lapis Lazuli. Reserve the Diamond for Friendly Yan; do not confuse this exchange with the ordinary Garuda battle.", sourceIds: friendlyGarudaSources }],
       routeObjectiveIds: [friendlyCreatureObjectiveIdsByEnemyId["enemy.friendly-garuda"]],
-      notes: ["The PAL Monster List gives Level 42, 1,570 MP, and 40 AP but prints HP as blank. RPGClassics supplies a single-source HP value of 6,583; no conflicting HP number was found."],
-    }, aerialExplorationChapterId, friendlyGarudaSources),
+      notes: ["The PAL Monster List gives Level 42, 1,570 MP, and 40 AP but prints HP as blank. RPGClassics and Final Fantasy Wiki corroborate 6,583 HP; the wiki also corroborates Level/MP/EXP/Gil, while its stat box omits AP and prose states the 40-AP exchange."],
+    }, aerialExplorationChapterId, [...friendlyGarudaSources, "ffwiki-garuda-ix"]),
     kind: "friendly",
     versionScope: "Original PlayStation Friendly Creature route data; release and region parity have not been audited.",
   },

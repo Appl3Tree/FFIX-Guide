@@ -285,7 +285,7 @@ test("Disc III Mist Continent records all 27 Mst2 areas and separates ordinary G
   assert.ok(ordinary?.encounterIds.includes(popos?.id ?? ""));
   assert.equal(friendly?.kind, "friendly");
   assert.equal(friendly?.stats.find((entry) => entry.field === "HP")?.value, 6583);
-  assert.equal(friendly?.stats.find((entry) => entry.field === "HP")?.verification, "single-source");
+  assert.equal(friendly?.stats.find((entry) => entry.field === "HP")?.verification, "cross-checked");
   assert.ok(friendly?.routeObjectiveIds.includes("disc-3.aerial-exploration.garuda"));
   assert.ok(recheckStep?.text.includes("Mu") && recheckStep.text.includes("Eunorus"));
   assert.ok(friendlyObjectives.slice(0, 5).every((id) => recheckStep?.objectiveIds.includes(id)));
@@ -1532,6 +1532,40 @@ test("Final Fantasy Wiki cross-checks Early/Mid Disc III stats while preserving 
     ["enemy.ogre", "MP", [966, 996]], ["enemy.cerberus", "MP", [1623, 1625]], ["enemy.red-dragon", "EXP", [23377, 22377]],
   ]) {
     const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    for (const value of values) assert.equal(enemy?.stats.find((entry) => entry.field === field && entry.value === value)?.verification, "disputed", `${enemyId} ${field} ${value}`);
+  }
+});
+test("Final Fantasy Wiki cross-checks Late Disc III and Friendly Garuda stats while preserving Mover conflicts", () => {
+  const checks = [
+    ["enemy.vepal-red", "ffwiki-vepal", [["level", 35], ["HP", 4022], ["MP", 1214], ["EXP", 6933], ["Gil", 1326]]],
+    ["enemy.worm-hydra", "ffwiki-worm-hydra", [["level", 37], ["MP", 1268], ["EXP", 8010], ["AP", 3], ["Gil", 1345]]],
+    ["enemy.wraith-blue", "ffwiki-wraith-ix", [["level", 36], ["HP", 4686], ["MP", 1239], ["EXP", 8950], ["AP", 2], ["Gil", 1654]]],
+    ["enemy.wraith-red", "ffwiki-wraith-ix", [["level", 37], ["HP", 4846], ["MP", 1268], ["EXP", 8010], ["AP", 2], ["Gil", 1345]]],
+    ["enemy.abadon-b", "ffwiki-abadon", [["level", 58], ["HP", 12658], ["MP", 2479], ["EXP", 32073], ["AP", 4], ["Gil", 2604]]],
+    ["enemy.malboro-pandemonium", "ffwiki-malboro-ix", [["level", 57], ["HP", 11687], ["MP", 2334], ["EXP", 30579], ["AP", 3], ["Gil", 2572]]],
+    ["enemy.shell-dragon-b", "ffwiki-shell-dragon", [["level", 58], ["HP", 12661], ["MP", 2482], ["EXP", 32073], ["AP", 4], ["Gil", 2588]]],
+    ["enemy.friendly-garuda", "ffwiki-garuda-ix", [["level", 42], ["HP", 6583], ["MP", 1570], ["EXP", 0], ["Gil", 0]]],
+  ];
+  for (const [enemyId, sourceId, stats] of checks) {
+    const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    assert.ok(enemy?.sourceIds.includes(sourceId));
+    for (const [field, value] of stats) {
+      const claim = enemy?.stats.find((entry) => entry.field === field && entry.value === value);
+      assert.equal(claim?.verification, "cross-checked", `${enemyId} ${field}`);
+      assert.ok(claim?.sourceIds.includes(sourceId));
+    }
+  }
+  const wormHydra = enemyRecords.find((entry) => entry.id === "enemy.worm-hydra");
+  assert.ok(wormHydra?.stats.some((entry) => entry.field === "HP" && entry.value === 4846 && entry.verification === "disputed" && entry.sourceIds.includes("ffwiki-worm-hydra")));
+  assert.ok(wormHydra?.stats.some((entry) => entry.field === "HP" && entry.value === 4486 && entry.verification === "disputed"));
+  const moverConflicts = [
+    ["enemy.mover-left", "EXP", [23801, 0]], ["enemy.mover-left", "Gil", [2300, 0]],
+    ["enemy.mover-middle", "HP", [7353, 7352]], ["enemy.mover-right", "HP", [3677, 3268]],
+    ["enemy.mover-right", "EXP", [23801, 0]], ["enemy.mover-right", "Gil", [2300, 0]],
+  ];
+  for (const [enemyId, field, values] of moverConflicts) {
+    const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    assert.ok(enemy?.sourceIds.includes("ffwiki-mover-ix"));
     for (const value of values) assert.equal(enemy?.stats.find((entry) => entry.field === field && entry.value === value)?.verification, "disputed", `${enemyId} ${field} ${value}`);
   }
 });

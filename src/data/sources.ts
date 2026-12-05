@@ -2141,7 +2141,7 @@ export const sources = [
     publisher: "Final Fantasy Wiki",
     url: "https://finalfantasy.fandom.com/wiki/Abadon_(Final_Fantasy_IX)",
     accessed: "2026-12-04",
-    notes: "Independent enemy page separating Pandemonium Boss Abadon (Level 54, 10,926 HP, 9,383 MP, 26,376 EXP, 2,348 Gil, 4 AP; Vaccine 100% and Ether 25% steals; Always Ether drop; cannot be eaten) from random-encounter Pandemonium Abadon (Level 58, 12,658 HP, 2,479 MP). Corroborates GameFAQs' fixed-fight stats and loot while keeping Jegged/EliteGrindLab's Level 58 / 12,658 HP disagreement explicit. Does not verify live gameplay.",
+    notes: "Independent enemy page separating Pandemonium Boss Abadon (Level 54, 10,926 HP, 9,383 MP, 26,376 EXP, 2,348 Gil, 4 AP) from random-encounter Pandemonium Abadon (Level 58, 12,658 HP, 2,479 MP, 32,073 EXP, 2,604 Gil, 4 AP). Corroborates all six random-form core stats and the fixed-fight profile while keeping form-specific loot distinct. Does not verify live gameplay.",
   },
   {
     id: "ffwiki-shell-dragon",
@@ -2149,7 +2149,7 @@ export const sources = [
     publisher: "Final Fantasy Wiki",
     url: "https://finalfantasy.fandom.com/wiki/Shell_Dragon",
     accessed: "2026-12-04",
-    notes: "Independent enemy page separating the scripted Pandemonium boss (Level 54, 10,921 HP, 9,335 MP, 26,376 EXP, 2,332 Gil, 4 AP; Phoenix Down/Elixir steals; Always Elixir plus Hi-Potion/Vaccine conditional drops) from random-encounter Shell Dragon (Level 58, 12,661 HP, 2,482 MP). Corroborates GameFAQs/Jegged's 10,921 boss HP and all five other boss stats plus all item identities while preserving Andrew_Testa's 12,500 and EliteGrindLab's 20,921 boss-page HP claims. Does not verify live gameplay.",
+    notes: "Independent enemy page separating the scripted Pandemonium boss from random-encounter Shell Dragon (Level 58, 12,661 HP, 2,482 MP, 32,073 EXP, 2,588 Gil, 4 AP). Corroborates all six random-form core stats and the fixed boss's GameFAQs/Jegged profile while preserving alternate boss HP reports. Does not verify live gameplay.",
   },
   {
     id: "ffwiki-silver-dragon",
@@ -2731,6 +2731,30 @@ export const sources = [
   {
     id: "ffwiki-grenade-ix", title: "Grenade (Final Fantasy IX)", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Grenade_(Final_Fantasy_IX)", accessed: "2026-12-04",
     notes: "Independent page reporting Level 36, 4,685 HP, 1,240 MP, 7,459 EXP, 1,336 Gil, and a 2–3 AP range. Corroborates five fields; GameFAQs' exact 2 AP remains single-source.",
+  },
+  {
+    id: "ffwiki-vepal", title: "Vepal", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Vepal", accessed: "2026-12-04",
+    notes: "Independent page separating Green and Red forms. Red reports Level 35, 4,022 HP, 1,214 MP, 6,933 EXP, 1,326 Gil, and a 2–3 AP range; corroborates five exact fields while exact 2 AP remains single-source.",
+  },
+  {
+    id: "ffwiki-worm-hydra", title: "Worm Hydra", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Worm_Hydra", accessed: "2026-12-04",
+    notes: "Independent page reporting Level 37, 4,846 HP, 1,268 MP, 8,010 EXP, 3 AP, and 1,345 Gil. Corroborates the 4,846-HP claim and all remaining stats while preserving the Lost Continent walkthrough's 4,486 HP alternative.",
+  },
+  {
+    id: "ffwiki-wraith-ix", title: "Wraith (Final Fantasy IX)", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Wraith_(Final_Fantasy_IX)", accessed: "2026-12-04",
+    notes: "Independent page separating Blue Fire (Level 36, 4,686 HP, 1,239 MP, 8,950 EXP, 2 AP, 1,654 Gil) and Red Fire (Level 37, 4,846 HP, 1,268 MP, 8,010 EXP, 2 AP, 1,345 Gil), corroborating all six stats for both records.",
+  },
+  {
+    id: "ffwiki-malboro-ix", title: "Malboro (Final Fantasy IX)", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Malboro_(Final_Fantasy_IX)", accessed: "2026-12-04",
+    notes: "Independent page reporting Level 57, 11,687 HP, 2,334 MP, 30,579 EXP, 3 AP, and 2,572 Gil, corroborating all six Pandemonium Malboro core stats.",
+  },
+  {
+    id: "ffwiki-mover-ix", title: "Mover (Final Fantasy IX)", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Mover_(Final_Fantasy_IX)", accessed: "2026-12-04",
+    notes: "Independent page separating Middle (Level 52, 7,352 HP, 2,064 MP, 23,801 EXP, 3 AP, 2,300 Gil), Left (Level 52, 7,353 HP, 2,062 MP, 0 EXP/Gil, 3 AP), and Right (Level 52, 3,268 HP, 2,065 MP, 0 EXP/Gil, 3 AP). Corroborates shared exact fields while preserving Middle HP and Left/Right reward/Right HP conflicts against GameFAQs.",
+  },
+  {
+    id: "ffwiki-garuda-ix", title: "Garuda (Final Fantasy IX)", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Garuda_(Final_Fantasy_IX)", accessed: "2026-12-04",
+    notes: "Independent page separating Normal and Friendly forms. Friendly reports Level 42, 6,583 HP, 1,570 MP, 0 EXP/Gil, and omits AP from its stat box while prose states the 40-AP Lapis Lazuli exchange. Corroborates Friendly Level/HP/MP/EXP/Gil; exact AP remains source-scoped.",
   },
   {
     id: "ffwiki-ralvurahva",
