@@ -16,6 +16,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `e79f21f` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
+## Latest Daguerreo Gold Choker timing milestone
+
+Reclassified the disputed 1,300-Gil Gold Choker synthesis route from `window-unverified` to `limited-window`. Jegged, Final Fantasy Wiki, VGKAMI, and Vriske explicitly date the positive Daguerreo claim to Disc III; FF9Guide.info is derivative of the Wiki row. Numerous detailed tables omit Daguerreo while listing other sellers, so active stock remains disputed and the walkthrough retains a displayed-menu check. Release/build parity remains unverified. FFIX remains uninstalled with no CrossOver or gameplay access.
+
 ## Latest Fossil Roo Remedy timing milestone
 
 Reclassified the disputed 300-Gil Treasure Hunter Remedy route from `window-unverified` to `limited-window`. BradyGames, RPGClassics, FFUniverse, and Neoseeker place the row in Treasure Hunter's Disc II inventory, while GameFAQs omits Remedy from all three Fossil Roo seller tables. The seller identity therefore remains disputed, but the opportunity shares the existing source-reported pre-final-Gargant cutoff for the inner shop. Active stock and newer-release parity remain unverified. FFIX remains uninstalled with no CrossOver or gameplay access.

@@ -19986,7 +19986,6 @@ const goldChokerLindblumDisc2Objective = objectivesById.get("disc-2.return-to-li
 const goldChokerLindblumDisc3Objective = objectivesById.get("disc-3.on-the-high-seas.lindblum-synthesis");
 const goldChokerDaguerreoSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.aerial-exploration")
   ?.sections.find((section) => section.steps.some((step) => step.id === "aerial-daguerreo-rank-and-synthesis"));
-const goldChokerDaguerreoStep = goldChokerDaguerreoSection?.steps.find((step) => step.id === "aerial-daguerreo-rank-and-synthesis");
 const goldChokerJinsokuStep = goldChokerDaguerreoSection?.steps.find((step) => step.id === "aerial-gold-choker-menu-check");
 const goldChokerDisc4Objective = objectivesById.get("disc-4.return-to-gaia.updated-shops");
 const goldChokerDisc4Section = walkthroughChapters.find((chapter) => chapter.areaId === "disc-4.return-to-gaia")
@@ -20022,17 +20021,15 @@ if (!goldChokerItem?.sourceIds.includes("gamefaqs-equipment-33383") ||
   !goldChokerRecipe.sourceIds.includes("cour89-daguerreo-shops") ||
   !goldChokerRecipe.sourceIds.includes("ffuniverse-ff9-guide") ||
   !goldChokerRecipe.sourceIds.includes("drslice-daguerreo-synthesis-disc3") ||
-  !goldChokerDaguerreoPath || goldChokerDaguerreoPath.availability !== "window-unverified" ||
+  !goldChokerDaguerreoPath || goldChokerDaguerreoPath.availability !== "limited-window" ||
   goldChokerDaguerreoPath.cost?.amount !== 1300 ||
   !["jegged-synthesis", "ffwiki-synthesis", "vgkami-synthesis", "vriske-synthesis", "ff9guide-eidolons", "meristation-ff9-daguerreo-985845699", "cour89-daguerreo-shops", "gamefaqs-item-locations-54996", "gamefaqs-equipment-33383", "gamefaqs-synthesis-xiamut-38565", "ffuniverse-ff9-guide"].every((sourceId) => goldChokerDaguerreoPath.sourceIds.includes(sourceId)) ||
   !goldChokerDaguerreoPath.conditions?.includes("check displayed stock before relying on it") ||
-  !goldChokerDaguerreoPath.conditions.includes("Kamigame's 2025-updated Japanese item page") ||
-  !goldChokerDaguerreoPath.conditions.includes("omits Daguerreo") ||
-  !goldChokerDaguerreoPath.conditions.includes("FFUniverse's Swedish guide lists Gold Choker in its Disc III Treno and Disc IV Black Mage Village tables but omits it from its detailed Disc III Daguerreo synthesis table") ||
+  !goldChokerDaguerreoPath.conditions.includes("explicitly list Daguerreo as a Disc III seller") ||
+  !goldChokerDaguerreoPath.conditions.includes("support a source-reported Disc III window") ||
+  !goldChokerDaguerreoPath.conditions.includes("substantial table conflict") ||
+  !goldChokerDaguerreoPath.conditions.includes("seller identity, active menu, and release/build parity remain unverified") ||
   !goldChokerDaguerreoPath.sourceIds.includes("drslice-daguerreo-synthesis-disc3") ||
-  !goldChokerDaguerreoPath.conditions.includes("DrSlice's search-indexed Disk 3 Daguerreo synthesis table also omits Gold Choker") ||
-  !goldChokerDaguerreoPath.conditions.includes("direct retrieval returned a cache miss") ||
-  !goldChokerDaguerreoPath.conditions.includes("indirect table-only counterevidence") ||
   !goldChokerDaguerreoObjective?.sourceIds.includes("drslice-daguerreo-synthesis-disc3") ||
   !goldChokerDaguerreoObjective?.sourceIds.includes("vgkami-synthesis") ||
   !goldChokerDaguerreoObjective.sourceIds.includes("gamefaqs-synthesis-xiamut-38565") ||
@@ -20088,16 +20085,12 @@ if (!goldChokerItem?.sourceIds.includes("gamefaqs-equipment-33383") ||
   !goldChokerDaguerreoSection?.sourceIds.includes("kamigame-gold-choker") ||
   !goldChokerDaguerreoSection?.sourceIds.includes("ffuniverse-ff9-guide") ||
   !goldChokerDaguerreoSection?.sourceIds.includes("drslice-daguerreo-synthesis-disc3") ||
-  !goldChokerDaguerreoStep?.detail?.includes("Jegged, Final Fantasy Wiki, VGKAMI, and Vriske list Gold Choker") ||
-  !goldChokerDaguerreoStep?.detail?.includes("FF9Guide.info repeats the Wiki location") ||
-  !goldChokerDaguerreoStep?.detail?.includes("Meristation list Daguerreo without dating it") ||
-  !goldChokerDaguerreoStep?.detail?.includes("Xiamut Daguerreo tables also omit it") ||
-  !goldChokerDaguerreoStep?.detail?.includes("Cour89's general Daguerreo synthesis table also omits the recipe without labeling stock by disc") ||
-  !goldChokerDaguerreoStep?.detail?.includes("FFUniverse's Swedish guide lists Gold Choker at Treno on Disc III and Black Mage Village on Disc IV but omits it from its detailed Disc III Daguerreo synthesis table") ||
-  !goldChokerDaguerreoStep?.detail?.includes("DrSlice's search-indexed Disk 3 Daguerreo synthesis table also omits Gold Choker") ||
-  !goldChokerDaguerreoStep?.detail?.includes("Kamigame's 2025-updated Japanese item page lists Lindblum, Treno, Black Mage Village, and Alexandria with chapter ranges but omits Daguerreo") ||
-  !goldChokerDaguerreoStep?.detail?.includes("keep the candidate window-unverified")) {
-  errors.push("Gold Choker must link its Disc III seller claims and counterevidence to the item, recipe, route, objective, and walkthrough, while preserving the unverified window and live-stock caveat.");
+  !goldChokerJinsokuStep?.detail?.includes("Jegged, Final Fantasy Wiki, VGKAMI, and Vriske explicitly list Gold Choker at Daguerreo on Disc III") ||
+  !goldChokerJinsokuStep.detail.includes("FF9Guide.info repeats the Wiki location") ||
+  !goldChokerJinsokuStep.detail.includes("Jinsoku, FFUniverse, DrSlice, FFMASTER, Final Fantasy Exodus, Gamers Wiki") ||
+  !goldChokerJinsokuStep.detail.includes("limited to its published Disc III opportunity") ||
+  !goldChokerJinsokuStep.detail.includes("newer-release parity remains unverified")) {
+  errors.push("Gold Choker must link its conflicting Disc III Daguerreo seller evidence across the item, recipe, route, objective, and walkthrough, while preserving the source-reported limited window and unverified live stock/release parity.");
 }
 if (!goldChokerGamersWikiSource?.notes?.includes("Daguerreo opens on Disc III") ||
   !goldChokerGamersWikiSource.notes.includes("omits Daguerreo") ||
@@ -20107,18 +20100,18 @@ if (!goldChokerGamersWikiSource?.notes?.includes("Daguerreo opens on Disc III") 
   !goldChokerDaguerreoPath?.sourceIds.includes("gamerswiki-synthesis") ||
   !goldChokerLindblumDisc3Path?.sourceIds.includes("gamerswiki-synthesis") ||
   !goldChokerLindblumDisc3Path.conditions?.includes("Gamers Wiki's Japanese table also lists Gold Choker at Lindblum on Discs II–IV") ||
-  !goldChokerDaguerreoPath.conditions?.includes("Gamers Wiki's Japanese disc-indexed synthesis table") ||
+  !goldChokerDaguerreoPath.conditions?.includes("Gamers Wiki tables omit the Daguerreo row") ||
   !goldChokerDaguerreoObjective?.sourceIds.includes("gamerswiki-synthesis") ||
   !goldChokerDaguerreoSection?.sourceIds.includes("gamerswiki-synthesis") ||
-  !goldChokerDaguerreoStep?.detail?.includes("Gamers Wiki's disc-indexed synthesis table also lists the Gold Choker recipe") ||
-  !goldChokerJinsokuStep?.detail?.includes("Gamers Wiki lists the recipe at other Disc III-capable sellers but not Daguerreo")) {
-  errors.push("Gamers Wiki's disc-indexed Gold Choker table must link its Daguerreo omission and Disc III scope through the item, recipe, candidate route, objective, and walkthrough without implying live-menu absence.");
+  !goldChokerJinsokuStep?.detail?.includes("Gamers Wiki") ||
+  !goldChokerJinsokuStep.detail.includes("omit Daguerreo")) {
+  errors.push("Gamers Wiki's disc-indexed Gold Choker table must link its Daguerreo omission and Disc III scope through the item, recipe, limited-window route, objective, and walkthrough without implying live-menu absence.");
 }
 if (!goldChokerItem?.sourceIds.includes("ffexodus-synthesis") ||
   !goldChokerRecipe?.sourceIds.includes("ffexodus-synthesis") ||
   goldChokerExodusPaths.length !== goldChokerExodusPathIds.length ||
   goldChokerExodusPaths.some((path) => !path?.sourceIds.includes("ffexodus-synthesis")) ||
-  !goldChokerDaguerreoPath?.conditions?.includes("Final Fantasy Exodus also lists Gold Choker at Disc II/III sellers and Disc IV Black Cat") ||
+  !goldChokerDaguerreoPath?.conditions?.includes("Final Fantasy Exodus") || !goldChokerDaguerreoPath.conditions.includes("omit the Daguerreo row") ||
   !goldChokerBlackCatPath?.sourceIds.includes("ffexodus-synthesis") ||
   !goldChokerExodusSource?.notes?.includes("Its detailed Disc III Daguerreo table lists many recipes but omits Gold Choker") ||
   !goldChokerExodusSource.notes.includes("Disc IV Black Cat lists the 1,300-Gil Linen Cuirass + Soft recipe") ||
@@ -20127,7 +20120,7 @@ if (!goldChokerItem?.sourceIds.includes("ffexodus-synthesis") ||
   !goldChokerDisc4Objective?.sourceIds.includes("ffexodus-synthesis") ||
   !goldChokerDisc4Section?.sourceIds.includes("ffexodus-synthesis") ||
   !goldChokerDisc4Step?.detail?.includes("GameFAQs Item + Ability FAQ, RPGClassics, DrSlice, and Final Fantasy Exodus list the Linen Cuirass + Soft recipe at Black Cat for 1,300 Gil") ||
-  !goldChokerJinsokuStep?.detail?.includes("Final Fantasy Exodus also lists Disc II/III sellers and the Disc IV Black Cat recipe but omits Gold Choker")) {
+  !goldChokerJinsokuStep?.detail?.includes("Final Fantasy Exodus") || !goldChokerJinsokuStep.detail.includes("omit Daguerreo")) {
   errors.push("Final Fantasy Exodus Gold Choker seller lists and the scoped Disc III Daguerreo omission must link to matching paths, source evidence, objective, and walkthrough without resolving live stock.");
 }
 const ffexodusDaguerreoTableItemIds = [
@@ -20166,8 +20159,8 @@ if (ffexodusDaguerreoTableItemIds.length !== 32 ||
   blackRobeDisc4SynthesisPath?.sourceIds.includes("ffexodus-synthesis") ||
   !ffexodusDaguerreoWalkthroughStep?.detail?.includes("Final Fantasy Exodus's Disc III Daguerreo table also lists Black Robe") ||
   !ffexodusDaguerreoWalkthroughStep.detail.includes("source-reported and repeatable, though live-menu and release/build stock remain unverified") ||
-  !goldChokerDaguerreoPath?.conditions?.includes("Final Fantasy Exodus also lists Gold Choker") ||
-  !goldChokerDaguerreoPath.conditions.includes("table-only counterevidence")) {
+  !goldChokerDaguerreoPath?.conditions?.includes("Final Fantasy Exodus") ||
+  !goldChokerDaguerreoPath.conditions.includes("omit the Daguerreo row")) {
   errors.push("Final Fantasy Exodus's Disc III Daguerreo crosswalk must cover 32 listed recipes, add the repeatable Black Robe path, keep its Disc IV path separate, and preserve Gold Choker's table-only omission.");
 }
 if (!goldChokerItem?.sourceIds.includes("ffmaster-synthesis") ||
@@ -20175,16 +20168,16 @@ if (!goldChokerItem?.sourceIds.includes("ffmaster-synthesis") ||
   goldChokerFfmasterPaths.length !== goldChokerFfmasterPathIds.length ||
   goldChokerFfmasterPaths.some((path) => !path?.sourceIds.includes("ffmaster-synthesis")) ||
   !goldChokerDaguerreoPath?.sourceIds.includes("ffmaster-synthesis") ||
-  !goldChokerDaguerreoPath.conditions?.includes("FFMASTER's Japanese disc-indexed tables list Gold Choker") ||
-  !goldChokerDaguerreoPath.conditions.includes("the page has no Daguerreo shop table") ||
-  !goldChokerDaguerreoPath.conditions.includes("table-scope counterevidence") ||
+  !goldChokerDaguerreoPath.conditions?.includes("FFMASTER") ||
+  !goldChokerDaguerreoPath.conditions.includes("omit the Daguerreo row") ||
+  !goldChokerDaguerreoPath.conditions.includes("substantial table conflict") ||
   !goldChokerFfmasterSource?.notes?.includes("Disc II Treno, Lindblum, and Black Mage Village") ||
   !goldChokerFfmasterSource.notes.includes("Disc III Alexandria and Treno") ||
   !goldChokerFfmasterSource.notes.includes("Disc IV Black Mage Village") ||
   !goldChokerFfmasterSource.notes.includes("no Daguerreo shop table") ||
   !goldChokerDaguerreoObjective?.sourceIds.includes("ffmaster-synthesis") ||
   !goldChokerDaguerreoSection?.sourceIds.includes("ffmaster-synthesis") ||
-  !goldChokerJinsokuStep?.detail?.includes("FFMASTER's Japanese disc-indexed tables list Gold Choker")) {
+  !goldChokerJinsokuStep?.detail?.includes("FFMASTER")) {
   errors.push("FFMASTER's Gold Choker Disc II–IV seller listings and scoped Daguerreo table omission must link to the matching paths, candidate warning, objective, walkthrough, and source record.");
 }
 const goldChokerJinsokuSource = sources.find((source) => source.id === "jinsoku-accessory-list");
@@ -20196,19 +20189,17 @@ if (!goldChokerItem?.sourceIds.includes("jinsoku-accessory-list") ||
   !goldChokerJinsokuSource.notes.includes("lists Linen Cuirass + Gold Needle (Soft)") ||
   !goldChokerJinsokuSource.notes.includes("gives no fee") ||
   !goldChokerJinsokuSource.notes.includes("lists no Daguerreo seller") ||
-  goldChokerDaguerreoPath?.availability !== "window-unverified" ||
-  !goldChokerDaguerreoPath.conditions?.includes("Jinsoku's original PlayStation accessory table") ||
-  !goldChokerDaguerreoPath.conditions.includes("Kamigame's accessible table leaves the ingredients blank") ||
+  goldChokerDaguerreoPath?.availability !== "limited-window" ||
+  !goldChokerDaguerreoPath.conditions?.includes("Jinsoku") ||
+  !goldChokerDaguerreoPath.conditions.includes("release/build parity remain unverified") ||
   !goldChokerDaguerreoObjective?.sourceIds.includes("jinsoku-accessory-list") ||
   !goldChokerDaguerreoSection?.sourceIds.includes("jinsoku-accessory-list") ||
   !goldChokerTrenoObjective?.sourceIds.includes("jinsoku-accessory-list") ||
   !goldChokerLindblumDisc2Objective?.sourceIds.includes("jinsoku-accessory-list") ||
   !goldChokerLindblumDisc3Objective?.sourceIds.includes("jinsoku-accessory-list") ||
-  !goldChokerJinsokuStep?.text?.includes("inspect the displayed menu for Gold Choker") ||
-  !goldChokerJinsokuStep?.detail?.includes("Black Mage Village on Discs II–IV") ||
-  !goldChokerJinsokuStep?.detail?.includes("DrSlice's search-indexed Disk 3 Daguerreo synthesis table also omits it") ||
-  !goldChokerJinsokuStep?.detail?.includes("omits Daguerreo and gives no fee") ||
-  !goldChokerJinsokuStep?.detail?.includes("Keep the Daguerreo candidate window-unverified") ||
+  !goldChokerJinsokuStep?.text?.includes("source-reported Disc III Daguerreo window") ||
+  !goldChokerJinsokuStep?.detail?.includes("Jinsoku") ||
+  !goldChokerJinsokuStep?.detail?.includes("newer-release parity remains unverified") ||
   !goldChokerDisc4Objective?.sourceIds.includes("jinsoku-accessory-list") ||
   !goldChokerDisc4Section?.sourceIds.includes("jinsoku-accessory-list") ||
   !goldChokerBlackCatPath?.sourceIds.includes("jinsoku-accessory-list") ||

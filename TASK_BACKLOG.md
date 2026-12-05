@@ -1,3 +1,5 @@
+**Latest B02/B05 Daguerreo Gold Choker timing resolution (2026-12-05):** Separated dated opportunity from live-stock certainty. Explicit Disc III positive rows support a `limited-window` Daguerreo route; extensive table omissions preserve the seller conflict and displayed-menu check. FF9Guide.info remains marked derivative of Final Fantasy Wiki.
+
 **Latest B02/B05 Fossil Roo Remedy timing resolution (2026-12-05):** Separated seller certainty from route timing. Remedy's Treasure Hunter listing remains disputed against GameFAQs omissions, but four positive Disc II tables and the existing inner-route cutoff support a `limited-window` classification before the final Gargant. The route remains separate from Mogki/Kuppo and Stiltzkin.
 
 **Latest B02/B05 North Gate Potion window resolution (2026-12-05):** Closed the modeled Disc I candidate status for Melda Arch's 50-Gil Potion seller using published route and table evidence. The first-visit path is now `limited-window`; later access remains disputed between Disc II tables, with exact cutoff and release parity still open. Potion remains recoverable elsewhere, so this does not create a missable item warning.

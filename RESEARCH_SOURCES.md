@@ -1,3 +1,9 @@
+## Daguerreo Gold Choker timing resolution (2026-12-05)
+
+- Separated timing evidence from seller certainty. Jegged, Final Fantasy Wiki, VGKAMI, and Vriske explicitly list Gold Choker at Daguerreo on Disc III; FF9Guide.info identifies Final Fantasy Wiki as its lineage.
+- Reclassified the path to `limited-window` for that published Disc III opportunity. Detailed GameFAQs, RPGClassics, Xiamut, Cour89, FFUniverse, DrSlice, FFMASTER, Final Fantasy Exodus, Jinsoku, Kamigame, and Gamers Wiki evidence omits Daguerreo while naming other sellers.
+- Preserved the displayed-menu check, source-lineage caveat, and unverified active-stock/release parity. No gameplay or CrossOver access occurred.
+
 ## Fossil Roo Remedy timing resolution (2026-12-05)
 
 - Reconciled four positive Treasure Hunter Remedy tables with GameFAQs' omissions from the Treasure Hunter and both Mogshops. Seller identity remains disputed; no source disagreement was erased.

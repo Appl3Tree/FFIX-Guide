@@ -7557,17 +7557,17 @@ test("Disc IV Gold Choker recovery cross-check preserves the Daguerreo uncertain
   assert.ok(shopStep?.detail?.includes("For Gold Choker, the GameFAQs Item + Ability FAQ, RPGClassics, DrSlice, and Final Fantasy Exodus"));
   assert.match(ffmaster?.notes ?? "", /Disc II Treno, Lindblum, and Black Mage Village.*Disc III Alexandria and Treno.*Disc IV Black Mage Village/);
   assert.match(ffmaster?.notes ?? "", /no Daguerreo shop table/);
-  assert.equal(daguerreoPath?.availability, "window-unverified");
+  assert.equal(daguerreoPath?.availability, "limited-window");
   assert.match(daguerreoPath?.conditions ?? "", /check displayed stock before relying on it/);
   assert.ok(daguerreoPath?.sourceIds.includes("ffmaster-synthesis"));
-  assert.match(daguerreoPath?.conditions ?? "", /FFMASTER's Japanese disc-indexed tables.*no Daguerreo shop table.*table-scope counterevidence/);
-  assert.match(daguerreoPath?.conditions ?? "", /Final Fantasy Exodus also lists Gold Choker at Disc II\/III sellers.*disc-scoped table-only counterevidence/);
+  assert.match(daguerreoPath?.conditions ?? "", /FFMASTER.*omit the Daguerreo row.*substantial table conflict/);
+  assert.match(daguerreoPath?.conditions ?? "", /Final Fantasy Exodus.*omit the Daguerreo row/);
   assert.ok(daguerreoObjective?.sourceIds.includes("ffexodus-synthesis"));
   assert.ok(daguerreoSection?.sourceIds.includes("ffexodus-synthesis"));
-  assert.match(daguerreoMenuStep?.detail ?? "", /Final Fantasy Exodus also lists Disc II\/III sellers and the Disc IV Black Cat recipe but omits Gold Choker/);
+  assert.match(daguerreoMenuStep?.detail ?? "", /Final Fantasy Exodus.*omit Daguerreo/);
   assert.ok(daguerreoObjective?.sourceIds.includes("ffmaster-synthesis"));
   assert.ok(daguerreoSection?.sourceIds.includes("ffmaster-synthesis"));
-  assert.match(daguerreoMenuStep?.detail ?? "", /FFMASTER's Japanese disc-indexed tables.*no Daguerreo shop table/);
+  assert.match(daguerreoMenuStep?.detail ?? "", /FFMASTER.*omit Daguerreo/);
 });
 
 test("Final Fantasy Exodus Disc III Daguerreo table links every listed synthesis result", () => {
@@ -7623,9 +7623,10 @@ test("Final Fantasy Exodus Disc III Daguerreo table links every listed synthesis
   assert.equal(blackRobeDisc3?.availability, "repeatable");
   assert.match(blackRobeDisc3?.conditions ?? "", /Final Fantasy Exodus's Disc III Daguerreo table lists Black Robe.*The Disc III route is repeatable in these published tables; current-release live stock remains unverified/);
   assert.ok(!blackRobeDisc4?.sourceIds.includes("ffexodus-synthesis"), "Disc III table evidence is not attached to the Disc IV path");
-  assert.equal(goldChokerDaguerreo?.availability, "window-unverified");
-  assert.match(goldChokerDaguerreo?.conditions ?? "", /Final Fantasy Exodus.*omits it from its detailed Disc III Daguerreo table.*disc-scoped table-only counterevidence/);
+  assert.equal(goldChokerDaguerreo?.availability, "limited-window");
+  assert.match(goldChokerDaguerreo?.conditions ?? "", /Final Fantasy Exodus.*omit the Daguerreo row.*substantial table conflict/);
   assert.match(daguerreoStep?.detail ?? "", /Final Fantasy Exodus's Disc III Daguerreo table also lists Black Robe.*source-reported and repeatable, though live-menu and release\/build stock remain unverified/);
+  assert.match(goldChokerDaguerreo?.conditions ?? "", /source-reported Disc III window.*seller identity, active menu, and release\/build parity remain unverified/);
 });
 
 test("initial Lindblum synthesis paths crosswalk all six GameFAQs Shops and RPGClassics recipes", () => {
