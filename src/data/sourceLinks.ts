@@ -1514,6 +1514,56 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://finalfantasy.fandom.com/wiki/Vice_(Final_Fantasy_IX)"
   },
   {
+    "id": "ffwiki-axe-beak",
+    "title": "Axe Beak (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Axe_Beak_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-bomb-ix",
+    "title": "Bomb (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Bomb_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-clipper",
+    "title": "Clipper (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Clipper_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-hedgehog-pie",
+    "title": "Hedgehog Pie (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Hedgehog_Pie_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-ironite",
+    "title": "Ironite (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Ironite_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-ladybug",
+    "title": "Ladybug (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Ladybug_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-mandragora",
+    "title": "Mandragora (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Mandragora_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-serpion",
+    "title": "Serpion",
+    "url": "https://finalfantasy.fandom.com/wiki/Serpion"
+  },
+  {
+    "id": "ffwiki-axolotl",
+    "title": "Axolotl (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Axolotl_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-gigan-toad",
+    "title": "Gigan Toad (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Gigan_Toad_(Final_Fantasy_IX)"
+  },
+  {
     "id": "ffwiki-ralvurahva",
     "title": "Ralvurahva",
     "url": "https://finalfantasy.fandom.com/wiki/Ralvurahva"

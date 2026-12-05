@@ -10998,7 +10998,9 @@ if (!hasDisputedStatValues(outerCactuar, "level", [1, 30]) || !hasDisputedStatVa
   errors.push("Outer Continent Cactuar, Goblin Mage, and Zaghnol stat disagreements must remain separate disputed claims.");
 }
 const friendlyLadybird = enemyRecords.find((enemy) => enemy.id === "enemy.friendly-ladybird");
-if (!friendlyLadybird || friendlyLadybird.kind !== "friendly" || friendlyLadybird.stats.some((stat) => stat.field === "HP") ||
+if (!friendlyLadybird || friendlyLadybird.kind !== "friendly" ||
+  !friendlyLadybird.stats.some((stat) => stat.field === "HP" && stat.value === 244 && stat.verification === "single-source" && stat.sourceIds.length === 1 && stat.sourceIds[0] === "ffwiki-ladybug") ||
+  friendlyLadybird.stats.some((stat) => stat.sourceIds.includes("gamefaqs-enemy-list-71891")) ||
   !friendlyLadybird.stats.some((stat) => stat.field === "AP" && stat.value === 20) || friendlyLadybird.steals.length !== 0 || friendlyLadybird.drops.length !== 0 ||
   !friendlyLadybird.routeObjectiveIds.includes("disc-2.outer-continent.friendly-ladybug") ||
   outerContinentPools.some((pool) => pool.formation.some((member) => member.enemyId === "enemy.ladybird"))) {

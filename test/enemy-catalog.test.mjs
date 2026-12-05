@@ -1358,6 +1358,47 @@ test("Final Fantasy Wiki cross-checks Nolrich, Dali, and Friendly Mu/Ghost stats
   assert.equal(friendlyGhostHp?.verification, "single-source");
   assert.ok(friendlyGhostHp?.sourceIds.includes("ffwiki-ghost"));
 });
+test("Final Fantasy Wiki cross-checks Lindblum, Qu's Marsh, and Friendly Ladybird stats while preserving MP/payout conflicts and AP boundaries", () => {
+  const checks = [
+    ["enemy.axe-beak", "ffwiki-axe-beak", [["level", 6], ["HP", 241], ["MP", 267], ["EXP", 123], ["Gil", 224]], 1],
+    ["enemy.bomb", "ffwiki-bomb-ix", [["level", 10], ["HP", 526], ["MP", 359], ["EXP", 178], ["AP", 1], ["Gil", 235]], null],
+    ["enemy.clipper", "ffwiki-clipper", [["level", 7], ["HP", 294], ["MP", 278], ["EXP", 80], ["Gil", 190]], 1],
+    ["enemy.hedgehog-pie", "ffwiki-hedgehog-pie", [["level", 7], ["HP", 295], ["MP", 281], ["EXP", 119], ["Gil", 187]], 1],
+    ["enemy.ironite", "ffwiki-ironite", [["level", 11], ["HP", 889], ["MP", 374], ["EXP", 577], ["AP", 2], ["Gil", 269]], null],
+    ["enemy.ladybird", "ffwiki-ladybug", [["level", 6], ["HP", 244], ["MP", 266], ["EXP", 89], ["Gil", 193]], 1],
+    ["enemy.friendly-ladybird", "ffwiki-ladybug", [["level", 6], ["MP", 267], ["EXP", 0], ["Gil", 0]], 20],
+    ["enemy.mandragora", "ffwiki-mandragora", [["level", 9], ["HP", 662], ["EXP", 307], ["Gil", 595]], 1],
+    ["enemy.serpion", "ffwiki-serpion", [["level", 8], ["HP", 397], ["MP", 295], ["EXP", 139], ["Gil", 184]], 1],
+    ["enemy.axolotl", "ffwiki-axolotl", [["level", 6], ["HP", 211], ["MP", 266], ["EXP", 106], ["Gil", 236]], 1],
+    ["enemy.gigan-toad-a", "ffwiki-gigan-toad", [["level", 6], ["HP", 242], ["MP", 264], ["EXP", 139], ["Gil", 292]], 1],
+    ["enemy.gigan-toad-b", "ffwiki-gigan-toad", [["level", 7], ["HP", 297], ["MP", 280]], 0],
+  ];
+  for (const [enemyId, sourceId, stats, singleAp] of checks) {
+    const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    assert.ok(enemy?.sourceIds.includes(sourceId), `${enemyId} omits ${sourceId}`);
+    for (const [field, value] of stats) {
+      const claim = enemy?.stats.find((entry) => entry.field === field && entry.value === value);
+      assert.equal(claim?.verification, "cross-checked", `${enemyId} ${field}`);
+      assert.ok(claim?.sourceIds.includes(sourceId), `${enemyId} ${field} omits ${sourceId}`);
+    }
+    if (singleAp !== null) {
+      const apClaim = enemy?.stats.find((entry) => entry.field === "AP" && entry.value === singleAp);
+      assert.equal(apClaim?.verification, "single-source", `${enemyId} AP should remain single-source`);
+      assert.ok(!apClaim?.sourceIds.includes(sourceId), `${enemyId} AP should omit ${sourceId}`);
+    }
+  }
+  const mandragora = enemyRecords.find((entry) => entry.id === "enemy.mandragora");
+  assert.ok(mandragora?.stats.some((entry) => entry.field === "MP" && entry.value === 342 && entry.verification === "disputed"));
+  assert.ok(mandragora?.stats.some((entry) => entry.field === "MP" && entry.value === 344 && entry.verification === "disputed" && entry.sourceIds.includes("ffwiki-mandragora")));
+  const giganToadB = enemyRecords.find((entry) => entry.id === "enemy.gigan-toad-b");
+  assert.ok(giganToadB?.stats.some((entry) => entry.field === "EXP" && entry.value === 0 && entry.verification === "disputed"));
+  assert.ok(giganToadB?.stats.some((entry) => entry.field === "EXP" && entry.value === 178 && entry.verification === "disputed" && entry.sourceIds.includes("ffwiki-gigan-toad")));
+  assert.ok(giganToadB?.stats.some((entry) => entry.field === "Gil" && entry.value === 0 && entry.verification === "disputed"));
+  assert.ok(giganToadB?.stats.some((entry) => entry.field === "Gil" && entry.value === 288 && entry.verification === "disputed" && entry.sourceIds.includes("ffwiki-gigan-toad")));
+  const friendlyLadybirdHp = enemyRecords.find((entry) => entry.id === "enemy.friendly-ladybird")?.stats.find((entry) => entry.field === "HP" && entry.value === 244);
+  assert.equal(friendlyLadybirdHp?.verification, "single-source");
+  assert.ok(friendlyLadybirdHp?.sourceIds.includes("ffwiki-ladybug"));
+});
 test("remaining single-source boss stats stay single-source only where published tables omit the field", () => {
   const blackWaltz2 = enemyRecords.find((entry) => entry.id === "enemy.black-waltz-2");
   const ap = blackWaltz2?.stats.find((entry) => entry.field === "AP" && entry.value === 5);

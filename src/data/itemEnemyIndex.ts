@@ -4711,7 +4711,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-exploring-lindblum-71891",
       "cavesofnarshe-lindblum-walkthrough",
-      "ffwiki-lindblum"
+      "ffwiki-lindblum",
+      "ffwiki-axe-beak"
     ],
     "encounterIds": [
       "encounter.lindblum-plateau.mountain-pool",
@@ -4798,7 +4799,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-exploring-lindblum-71891",
       "cavesofnarshe-lindblum-walkthrough",
-      "ffwiki-lindblum"
+      "ffwiki-lindblum",
+      "ffwiki-bomb-ix"
     ],
     "encounterIds": [
       "encounter.lindblum-plateau.forest-pool",
@@ -5239,7 +5241,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "cavesofnarshe-enemies",
       "cavesofnarshe-lindblum-walkthrough",
       "gamefaqs-exploring-lindblum-71891",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-clipper"
     ],
     "encounterIds": [
       "encounter.lindblum-area.lowlands-pool",
@@ -5323,7 +5326,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "cavesofnarshe-enemies",
       "cavesofnarshe-lindblum-walkthrough",
       "gamefaqs-exploring-lindblum-71891",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-hedgehog-pie"
     ],
     "encounterIds": [
       "encounter.lindblum-area.lowlands-pool",
@@ -5417,7 +5421,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-burmecia-71891",
       "jegged-burmecia",
       "gamerguides-burmecia",
-      "elitegrindlab-burmecia"
+      "elitegrindlab-burmecia",
+      "ffwiki-ironite"
     ],
     "encounterIds": [
       "encounter.lindblum-area.lowlands-pool",
@@ -5517,7 +5522,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "cavesofnarshe-enemies",
       "cavesofnarshe-lindblum-walkthrough",
       "gamefaqs-exploring-lindblum-71891",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-ladybug"
     ],
     "encounterIds": [
       "encounter.lindblum-area.lowlands-pool",
@@ -5600,7 +5606,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "cavesofnarshe-enemies",
       "cavesofnarshe-lindblum-walkthrough",
       "gamefaqs-exploring-lindblum-71891",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-mandragora"
     ],
     "encounterIds": [
       "encounter.lindblum-area.lowlands-pool",
@@ -5690,7 +5697,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "cavesofnarshe-enemies",
       "cavesofnarshe-lindblum-walkthrough",
       "gamefaqs-exploring-lindblum-71891",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-serpion"
     ],
     "encounterIds": [
       "encounter.lindblum-area.lowlands-pool",
@@ -5806,7 +5814,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "cavesofnarshe-lindblum-walkthrough",
       "gamefaqs-exploring-lindblum-71891",
       "elitegrindlab-qus-marsh",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-axolotl"
     ],
     "encounterIds": [
       "encounter.qus-marsh.disc-1-interior-pool"
@@ -5884,7 +5893,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "cavesofnarshe-lindblum-walkthrough",
       "gamefaqs-exploring-lindblum-71891",
       "elitegrindlab-qus-marsh",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-gigan-toad"
     ],
     "encounterIds": [
       "encounter.qus-marsh.disc-1-interior-pool"
@@ -6046,7 +6056,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "elitegrindlab-qus-marsh",
       "flactem-disc-2-fossil-roo-outer-continent",
       "gamefaqs-abilities-71891",
-      "rpgclassics-bestiary-c-g"
+      "rpgclassics-bestiary-c-g",
+      "ffwiki-gigan-toad"
     ],
     "encounterIds": [
       "encounter.qus-marsh.outer-continent-disc-ii-pool"
@@ -6860,7 +6871,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-outer-continent-71891",
       "gamefaqs-magdalene-forest-71891",
       "flactem-friendly-monsters",
-      "jegged-friendly-monsters"
+      "jegged-friendly-monsters",
+      "ffwiki-ladybug"
     ],
     "encounterIds": [
       "encounter.outer-continent.grass-pool",

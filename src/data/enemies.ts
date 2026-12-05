@@ -7304,7 +7304,11 @@ const lindblumEnemyRecords: EnemyRecord[] = [
     id: "enemy.axe-beak",
     name: "Axe Beak",
     encounterIds: ["encounter.lindblum-plateau.mountain-pool", "encounter.lindblum-plateau.forest-pool"],
-    stats: enemyStats([["level", 6], ["HP", 241], ["MP", 267], ["EXP", 123], ["AP", 1], ["Gil", 224]]),
+    stats: [
+      ...crossCheckedStats([["level", 6], ["HP", 241], ["MP", 267], ["EXP", 123]], [enemyListSourceId, "ffwiki-axe-beak"]),
+      ...enemyStats([["AP", 1]]),
+      ...crossCheckedStats([["Gil", 224]], [enemyListSourceId, "ffwiki-axe-beak"]),
+    ],
     steals: [enemyLoot("common", "game-item.ore"), enemyLoot("uncommon", "game-item.hi-potion"), enemyLoot("semi-rare", "game-item.ether"), enemyLoot("rare", null, "Nothing")],
     drops: [enemyLoot("always", null, "Nothing"), enemyLoot("common", "game-item.potion"), enemyLoot("uncommon", "game-item.echo-screen"), enemyLoot("rare", null, "Nothing")],
     facts: [
@@ -7317,13 +7321,16 @@ const lindblumEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Limit Glove", command: "Eat", sourceIds: [enemyListSourceId], objectiveIds: ["disc-1.exploring-lindblum-kingdom.blue-magic"] }],
     strategies: [{ title: "Watch for Sleep and Thundara", detail: "Beast Killer helps against Axe Beak. Glowing Eyes can put a character to Sleep; Quina can learn Limit Glove by eating it after it is weakened.", sourceIds: [enemyListSourceId, "cavesofnarshe-lindblum-walkthrough"] }],
     routeObjectiveIds: ["disc-1.exploring-lindblum-kingdom.blue-magic"],
-    notes: ["Axe Beak appears on both mountain and forest terrain on the plateau; it shares the same table as the later Treno-area enemy entry."],
-  }, exploringLindblumChapterId, lindblumPlateauSources),
+    notes: [
+      "Axe Beak appears on both mountain and forest terrain on the plateau; it shares the same table as the later Treno-area enemy entry.",
+      "Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil but displays no AP value; the 1 AP claim remains single-source.",
+    ],
+  }, exploringLindblumChapterId, [...lindblumPlateauSources, "ffwiki-axe-beak"]),
   chapterEnemy({
     id: "enemy.bomb",
     name: "Bomb",
     encounterIds: ["encounter.lindblum-plateau.forest-pool"],
-    stats: enemyStats([["level", 10], ["HP", 526], ["MP", 359], ["EXP", 178], ["AP", 1], ["Gil", 235]]),
+    stats: crossCheckedStats([["level", 10], ["HP", 526], ["MP", 359], ["EXP", 178], ["AP", 1], ["Gil", 235]], [enemyListSourceId, "ffwiki-bomb-ix"]),
     steals: [enemyLoot("common", "game-item.ore"), enemyLoot("uncommon", "game-item.hi-potion"), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", "game-item.ether")],
     drops: [enemyLoot("always", "game-item.potion"), enemyLoot("common", "game-item.hi-potion"), enemyLoot("uncommon", "game-item.phoenix-down"), enemyLoot("rare", null, "Nothing")],
     facts: [
@@ -7337,8 +7344,8 @@ const lindblumEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Mustard Bomb", command: "Eat", sourceIds: [enemyListSourceId], objectiveIds: ["disc-1.exploring-lindblum-kingdom.blue-magic"] }],
     strategies: [{ title: "Use Ice, Water, or Wind and finish quickly", detail: "Bomb absorbs Fire and nullifies Earth. Its Grow sequence can lead into Blow Up for damage based on its remaining HP; Quina can learn Mustard Bomb by eating it in the plateau forests.", sourceIds: [enemyListSourceId, "cavesofnarshe-lindblum-walkthrough"] }],
     routeObjectiveIds: ["disc-1.exploring-lindblum-kingdom.blue-magic"],
-    notes: ["Bomb is limited to forest terrain on Lindblum Plateau; it is not part of the plateau mountain pool."],
-  }, exploringLindblumChapterId, lindblumPlateauSources),
+    notes: ["Bomb is limited to forest terrain on Lindblum Plateau; it is not part of the plateau mountain pool. Final Fantasy Wiki's regular Enemy table independently corroborates all six core stats."],
+  }, exploringLindblumChapterId, [...lindblumPlateauSources, "ffwiki-bomb-ix"]),
   chapterEnemy({
     id: "enemy.fang-b",
     name: "Fang [B] (Festival of the Hunt)",
@@ -7460,7 +7467,11 @@ const lindblumAreaEnemyRecords: EnemyRecord[] = [
     id: "enemy.clipper",
     name: "Clipper",
     encounterIds: ["encounter.lindblum-area.lowlands-pool"],
-    stats: enemyStats([["level", 7], ["HP", 294], ["MP", 278], ["EXP", 80], ["AP", 1], ["Gil", 190]]),
+    stats: [
+      ...crossCheckedStats([["level", 7], ["HP", 294], ["MP", 278], ["EXP", 80]], [enemyListSourceId, "ffwiki-clipper"]),
+      ...enemyStats([["AP", 1]]),
+      ...crossCheckedStats([["Gil", 190]], [enemyListSourceId, "ffwiki-clipper"]),
+    ],
     steals: [enemyLoot("common", "game-item.ore"), enemyLoot("uncommon", "game-item.hi-potion"), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", null, "Nothing")],
     drops: [enemyLoot("always", null, "Nothing"), enemyLoot("common", "game-item.ore"), enemyLoot("uncommon", "game-item.echo-screen"), enemyLoot("rare", null, "Nothing")],
     facts: [
@@ -7471,13 +7482,20 @@ const lindblumAreaEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Aqua Breath", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: ["disc-1.exploring-lindblum-kingdom.blue-magic"] }],
     strategies: [{ title: "Use Lightning", detail: "Clipper is weak to Lightning and only partly resists Water; its modest HP and Bubbles/Crush/Water moves make it less threatening than Ironite.", sourceIds: [enemyListSourceId] }],
     routeObjectiveIds: ["disc-1.exploring-lindblum-kingdom.blue-magic"],
-    notes: ["Clipper is listed in the Lindblum lowlands and around Qu's Marsh; its regional appearances share this battle table."],
-  }, exploringLindblumChapterId, lindblumLowlandSources),
+    notes: [
+      "Clipper is listed in the Lindblum lowlands and around Qu's Marsh; its regional appearances share this battle table.",
+      "Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil while printing a 1–2 AP range; GameFAQs' exact 1 AP claim remains single-source.",
+    ],
+  }, exploringLindblumChapterId, [...lindblumLowlandSources, "ffwiki-clipper"]),
   chapterEnemy({
     id: "enemy.hedgehog-pie",
     name: "Hedgehog Pie",
     encounterIds: ["encounter.lindblum-area.lowlands-pool"],
-    stats: enemyStats([["level", 7], ["HP", 295], ["MP", 281], ["EXP", 119], ["AP", 1], ["Gil", 187]]),
+    stats: [
+      ...crossCheckedStats([["level", 7], ["HP", 295], ["MP", 281], ["EXP", 119]], [enemyListSourceId, "ffwiki-hedgehog-pie"]),
+      ...enemyStats([["AP", 1]]),
+      ...crossCheckedStats([["Gil", 187]], [enemyListSourceId, "ffwiki-hedgehog-pie"]),
+    ],
     steals: [enemyLoot("common", "game-item.ore"), enemyLoot("uncommon", "game-item.hi-potion"), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", "game-item.phoenix-pinion")],
     drops: [enemyLoot("always", null, "Nothing"), enemyLoot("common", "game-item.phoenix-down"), enemyLoot("uncommon", null, "Nothing"), enemyLoot("rare", "game-item.ether")],
     facts: [
@@ -7488,13 +7506,16 @@ const lindblumAreaEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Pumpkin Head", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: ["disc-1.exploring-lindblum-kingdom.blue-magic"] }],
     strategies: [{ title: "Finish it before Fat Press adds pressure", detail: "Hedgehog Pie has no listed elemental defense; ordinary attacks are sufficient, and Quina can learn Pumpkin Head by eating it.", sourceIds: [enemyListSourceId] }],
     routeObjectiveIds: ["disc-1.exploring-lindblum-kingdom.blue-magic"],
-    notes: ["GameFAQs lists Hedgehog Pie around the Lindblum lowlands and in forests near Qu's Marsh."],
-  }, exploringLindblumChapterId, lindblumLowlandSources),
+    notes: [
+      "GameFAQs lists Hedgehog Pie around the Lindblum lowlands and in forests near Qu's Marsh.",
+      "Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil while printing a 1–2 AP range; GameFAQs' exact 1 AP claim remains single-source.",
+    ],
+  }, exploringLindblumChapterId, [...lindblumLowlandSources, "ffwiki-hedgehog-pie"]),
   chapterEnemy({
     id: "enemy.ironite",
     name: "Ironite",
     encounterIds: ["encounter.lindblum-area.lowlands-pool", "encounter.burmecia.city-random-pool"],
-    stats: enemyStats([["level", 11], ["HP", 889], ["MP", 374], ["EXP", 577], ["AP", 2], ["Gil", 269]]),
+    stats: crossCheckedStats([["level", 11], ["HP", 889], ["MP", 374], ["EXP", 577], ["AP", 2], ["Gil", 269]], [enemyListSourceId, "ffwiki-ironite"]),
     steals: [enemyLoot("common", "game-item.hi-potion"), enemyLoot("uncommon", "game-item.soft"), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", null, "Nothing")],
     drops: [enemyLoot("always", "game-item.hi-potion"), enemyLoot("common", "game-item.phoenix-down"), enemyLoot("uncommon", "game-item.soft"), enemyLoot("rare", "game-item.ether")],
     facts: [
@@ -7505,13 +7526,17 @@ const lindblumAreaEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Angel's Snack", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: ["disc-1.exploring-lindblum-kingdom.blue-magic"] }],
     strategies: [{ title: "Treat Ironite as the high-risk lowland encounter", detail: "Flame deals percentage-based Fire damage, while Wings and Thundara add pressure. Ice/Wind attacks, Dragon Killer, Bird Killer, and status effects are recommended by GameFAQs.", sourceIds: [enemyListSourceId] }],
     routeObjectiveIds: ["disc-1.exploring-lindblum-kingdom.blue-magic"],
-    notes: ["Ironite appears in both Lindblum's lowland pool and Burmecia's city pool; the same stat and battle table is used for both appearances."],
-  }, exploringLindblumChapterId, [...lindblumLowlandSources, ...burmeciaEnemySources]),
+    notes: ["Ironite appears in both Lindblum's lowland pool and Burmecia's city pool; the same stat and battle table is used for both appearances. Final Fantasy Wiki independently corroborates all six core stats."],
+  }, exploringLindblumChapterId, [...lindblumLowlandSources, ...burmeciaEnemySources, "ffwiki-ironite"]),
   chapterEnemy({
     id: "enemy.ladybird",
     name: "Ladybird (Ladybug in non-PAL versions)",
     encounterIds: ["encounter.lindblum-area.lowlands-pool", "encounter.bentini-heights.world-map-pool"],
-    stats: enemyStats([["level", 6], ["HP", 244], ["MP", 266], ["EXP", 89], ["AP", 1], ["Gil", 193]]),
+    stats: [
+      ...crossCheckedStats([["level", 6], ["HP", 244], ["MP", 266], ["EXP", 89]], [enemyListSourceId, "ffwiki-ladybug"]),
+      ...enemyStats([["AP", 1]]),
+      ...crossCheckedStats([["Gil", 193]], [enemyListSourceId, "ffwiki-ladybug"]),
+    ],
     steals: [enemyLoot("common", "game-item.eye-drops"), enemyLoot("uncommon", "game-item.tent"), enemyLoot("semi-rare", "game-item.hi-potion"), enemyLoot("rare", "game-item.phoenix-pinion")],
     drops: [enemyLoot("always", null, "Nothing"), enemyLoot("common", "game-item.potion"), enemyLoot("uncommon", "game-item.tent"), enemyLoot("rare", "game-item.ether")],
     facts: [
@@ -7522,13 +7547,23 @@ const lindblumAreaEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Pumpkin Head", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: ["disc-1.exploring-lindblum-kingdom.blue-magic"] }],
     strategies: [{ title: "Exploit Wind and killer abilities", detail: "Wind is effective; Bird Killer and Bug Killer both apply. The enemy is otherwise a low-threat encounter in this area.", sourceIds: [enemyListSourceId] }],
     routeObjectiveIds: ["disc-1.exploring-lindblum-kingdom.blue-magic"],
-    notes: ["GameFAQs calls the enemy Ladybird and notes that it is called Ladybug in non-PAL versions; the display name preserves both forms."],
-  }, exploringLindblumChapterId, lindblumLowlandSources),
+    notes: [
+      "GameFAQs calls the enemy Ladybird and notes that it is called Ladybug in non-PAL versions; the display name preserves both forms.",
+      "Final Fantasy Wiki's Normal table corroborates Level, HP, MP, EXP, and Gil while printing a 1–2 AP range; GameFAQs' exact 1 AP claim remains single-source.",
+    ],
+  }, exploringLindblumChapterId, [...lindblumLowlandSources, "ffwiki-ladybug"]),
   chapterEnemy({
     id: "enemy.mandragora",
     name: "Mandragora",
     encounterIds: ["encounter.lindblum-area.lowlands-pool", "encounter.bentini-heights.world-map-pool"],
-    stats: enemyStats([["level", 9], ["HP", 662], ["MP", 342], ["EXP", 307], ["AP", 1], ["Gil", 595]]),
+    stats: [
+      ...crossCheckedStats([["level", 9], ["HP", 662]], [enemyListSourceId, "ffwiki-mandragora"]),
+      { field: "MP", value: 342, sourceIds: [enemyListSourceId], verification: "disputed" },
+      { field: "MP", value: 344, sourceIds: ["ffwiki-mandragora"], verification: "disputed" },
+      ...crossCheckedStats([["EXP", 307]], [enemyListSourceId, "ffwiki-mandragora"]),
+      ...enemyStats([["AP", 1]]),
+      ...crossCheckedStats([["Gil", 595]], [enemyListSourceId, "ffwiki-mandragora"]),
+    ],
     steals: [enemyLoot("common", "game-item.echo-screen"), enemyLoot("uncommon", "game-item.tent"), enemyLoot("semi-rare", "game-item.hi-potion"), enemyLoot("rare", "game-item.phoenix-pinion")],
     drops: [enemyLoot("always", null, "Nothing"), enemyLoot("common", "game-item.potion"), enemyLoot("uncommon", "game-item.tent"), enemyLoot("rare", "game-item.ether")],
     facts: [
@@ -7540,13 +7575,20 @@ const lindblumAreaEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Limit Glove", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: ["disc-1.exploring-lindblum-kingdom.blue-magic"] }],
     strategies: [{ title: "Use Fire and protect spellcasters from Silence", detail: "Fire is effective. Shriek can silence Vivi or Dagger, and Chestnut's damage increases with the HP Mandragora has lost.", sourceIds: [enemyListSourceId] }],
     routeObjectiveIds: ["disc-1.exploring-lindblum-kingdom.blue-magic"],
-    notes: ["GameFAQs lists Mandragora among the lowland enemies below Lindblum; it is distinct from plant-family enemies in the Evil Forest."],
-  }, exploringLindblumChapterId, lindblumLowlandSources),
+    notes: [
+      "GameFAQs lists Mandragora among the lowland enemies below Lindblum; it is distinct from plant-family enemies in the Evil Forest.",
+      "Published MP claims conflict: GameFAQs lists 342 MP while Final Fantasy Wiki lists 344 MP. Both values remain disputed; Final Fantasy Wiki corroborates Level, HP, EXP, and Gil but displays no AP value, leaving 1 AP single-source.",
+    ],
+  }, exploringLindblumChapterId, [...lindblumLowlandSources, "ffwiki-mandragora"]),
   chapterEnemy({
     id: "enemy.serpion",
     name: "Serpion",
     encounterIds: ["encounter.lindblum-area.lowlands-pool"],
-    stats: enemyStats([["level", 8], ["HP", 397], ["MP", 295], ["EXP", 139], ["AP", 1], ["Gil", 184]]),
+    stats: [
+      ...crossCheckedStats([["level", 8], ["HP", 397], ["MP", 295], ["EXP", 139]], [enemyListSourceId, "ffwiki-serpion"]),
+      ...enemyStats([["AP", 1]]),
+      ...crossCheckedStats([["Gil", 184]], [enemyListSourceId, "ffwiki-serpion"]),
+    ],
     steals: [enemyLoot("common", "game-item.antidote"), enemyLoot("uncommon", null, "Nothing"), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", "game-item.ether")],
     drops: [enemyLoot("always", null, "Nothing"), enemyLoot("common", "game-item.eye-drops"), enemyLoot("uncommon", null, "Nothing"), enemyLoot("rare", "game-item.ether")],
     facts: [
@@ -7558,13 +7600,20 @@ const lindblumAreaEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Mighty Guard", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: ["disc-1.exploring-lindblum-kingdom.blue-magic"] }],
     strategies: [{ title: "Eat one for Mighty Guard", detail: "Quina can learn Mighty Guard from Serpion. Ice attacks exploit its weakness; watch for Poison Stab counters while it is in Attacking Stance.", sourceIds: [enemyListSourceId] }],
     routeObjectiveIds: ["disc-1.exploring-lindblum-kingdom.blue-magic"],
-    notes: ["Serpion appears in the Lindblum lowlands and around Qu's Marsh; its battle table is shared across those areas."],
-  }, exploringLindblumChapterId, lindblumLowlandSources),
+    notes: [
+      "Serpion appears in the Lindblum lowlands and around Qu's Marsh; its battle table is shared across those areas.",
+      "Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil while printing a 1–2 AP range; GameFAQs' exact 1 AP claim remains single-source.",
+    ],
+  }, exploringLindblumChapterId, [...lindblumLowlandSources, "ffwiki-serpion"]),
   chapterEnemy({
     id: "enemy.axolotl",
     name: "Axolotl",
     encounterIds: ["encounter.qus-marsh.disc-1-interior-pool"],
-    stats: enemyStats([["level", 6], ["HP", 211], ["MP", 266], ["EXP", 106], ["AP", 1], ["Gil", 236]]),
+    stats: [
+      ...crossCheckedStats([["level", 6], ["HP", 211], ["MP", 266], ["EXP", 106]], [enemyListSourceId, "ffwiki-axolotl"]),
+      ...enemyStats([["AP", 1]]),
+      ...crossCheckedStats([["Gil", 236]], [enemyListSourceId, "ffwiki-axolotl"]),
+    ],
     steals: [enemyLoot("common", "game-item.potion"), enemyLoot("uncommon", "game-item.hi-potion"), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", "game-item.phoenix-pinion")],
     drops: [enemyLoot("always", null, "Nothing"), enemyLoot("common", "game-item.potion"), enemyLoot("uncommon", "game-item.phoenix-down"), enemyLoot("rare", null, "Nothing")],
     facts: [
@@ -7576,13 +7625,20 @@ const lindblumAreaEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Aqua Breath", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: ["disc-1.exploring-lindblum-kingdom.blue-magic"] }],
     strategies: [{ title: "Learn Aqua Breath and exploit Lightning", detail: "Axolotl is the early Qu's Marsh source for Aqua Breath. It nullifies Water and is weak to Lightning; Aqua Breath itself deals percentage-based damage if it connects.", sourceIds: [enemyListSourceId, "elitegrindlab-qus-marsh"] }],
     routeObjectiveIds: ["disc-1.exploring-lindblum-kingdom.blue-magic"],
-    notes: ["Axolotl appears only in the first, Mist Continent Qu's Marsh. Later marshes contain other enemy forms, so this record is scoped to the Disc I pool."],
-  }, exploringLindblumChapterId, qusMarshSources),
+    notes: [
+      "Axolotl appears only in the first, Mist Continent Qu's Marsh. Later marshes contain other enemy forms, so this record is scoped to the Disc I pool.",
+      "Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil while printing a 1–2 AP range; GameFAQs' exact 1 AP claim remains single-source.",
+    ],
+  }, exploringLindblumChapterId, [...qusMarshSources, "ffwiki-axolotl"]),
   chapterEnemy({
     id: "enemy.gigan-toad-a",
     name: "Gigan Toad [A]",
     encounterIds: ["encounter.qus-marsh.disc-1-interior-pool"],
-    stats: enemyStats([["level", 6], ["HP", 242], ["MP", 264], ["EXP", 139], ["AP", 1], ["Gil", 292]]),
+    stats: [
+      ...crossCheckedStats([["level", 6], ["HP", 242], ["MP", 264], ["EXP", 139]], [enemyListSourceId, "ffwiki-gigan-toad"]),
+      ...enemyStats([["AP", 1]]),
+      ...crossCheckedStats([["Gil", 292]], [enemyListSourceId, "ffwiki-gigan-toad"]),
+    ],
     steals: [enemyLoot("common", "game-item.potion"), enemyLoot("uncommon", "game-item.tent"), enemyLoot("semi-rare", "game-item.hi-potion"), enemyLoot("rare", "game-item.phoenix-pinion")],
     drops: [enemyLoot("always", null, "Nothing"), enemyLoot("common", "game-item.potion"), enemyLoot("uncommon", "game-item.ore"), enemyLoot("rare", "game-item.ether")],
     facts: [
@@ -7594,8 +7650,11 @@ const lindblumAreaEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Frog Drop", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: ["disc-1.exploring-lindblum-kingdom.blue-magic"] }],
     strategies: [{ title: "Learn Frog Drop and use Lightning", detail: "Quina learns Frog Drop by eating Gigan Toad [A]. Lightning exploits its weakness; leave Water-absorbing equipment off the enemy-facing action plan.", sourceIds: [enemyListSourceId, "elitegrindlab-qus-marsh"] }],
     routeObjectiveIds: ["disc-1.exploring-lindblum-kingdom.blue-magic"],
-    notes: ["GameFAQs distinguishes this 242-HP Disc I form from a later level-7 Gigan Toad [B] with 297 HP and a different steal/drop table. Other guides conflate the forms; this bestiary keeps the first-marsh variant separate."],
-  }, exploringLindblumChapterId, qusMarshSources),
+    notes: [
+      "GameFAQs distinguishes this 242-HP Disc I form from a later level-7 Gigan Toad [B] with 297 HP and a different steal/drop table. Other guides conflate the forms; this bestiary keeps the first-marsh variant separate.",
+      "Final Fantasy Wiki's #45 table corroborates Level, HP, MP, EXP, and Gil while printing a 1–2 AP range; GameFAQs' exact 1 AP claim remains single-source.",
+    ],
+  }, exploringLindblumChapterId, [...qusMarshSources, "ffwiki-gigan-toad"]),
   chapterEnemy({
     id: "enemy.sahagin",
     name: "Sahagin",
@@ -7633,8 +7692,13 @@ const lindblumAreaEnemyRecords: EnemyRecord[] = [
     name: "Gigan Toad [B]",
     encounterIds: ["encounter.qus-marsh.outer-continent-disc-ii-pool"],
     stats: [
-      ...crossCheckedStats([["level", 7], ["HP", 297]], [enemyListSourceId, "elitegrindlab-qus-marsh", "rpgclassics-bestiary-c-g"]),
-      ...sourcedStats([["MP", 280], ["EXP", 0], ["AP", 0], ["Gil", 0]], [enemyListSourceId]),
+      ...crossCheckedStats([["level", 7], ["HP", 297]], [enemyListSourceId, "elitegrindlab-qus-marsh", "rpgclassics-bestiary-c-g", "ffwiki-gigan-toad"]),
+      ...crossCheckedStats([["MP", 280]], [enemyListSourceId, "ffwiki-gigan-toad"]),
+      { field: "EXP", value: 0, sourceIds: [enemyListSourceId], verification: "disputed" },
+      { field: "EXP", value: 178, sourceIds: ["ffwiki-gigan-toad"], verification: "disputed" },
+      ...sourcedStats([["AP", 0]], [enemyListSourceId]),
+      { field: "Gil", value: 0, sourceIds: [enemyListSourceId], verification: "disputed" },
+      { field: "Gil", value: 288, sourceIds: ["ffwiki-gigan-toad"], verification: "disputed" },
     ],
     steals: [sourcedLoot("common", "game-item.ore", [enemyListSourceId, "rpgclassics-bestiary-c-g"]), enemyLoot("uncommon", null, "Nothing"), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", null, "Nothing")],
     drops: [enemyLoot("always", null, "Nothing"), sourcedLoot("common", "game-item.potion", [enemyListSourceId, "rpgclassics-bestiary-c-g"]), sourcedLoot("uncommon", "game-item.echo-screen", [enemyListSourceId, "rpgclassics-bestiary-c-g"]), enemyLoot("rare", null, "Nothing")],
@@ -7647,8 +7711,11 @@ const lindblumAreaEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Frog Drop", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891", "flactem-disc-2-fossil-roo-outer-continent"], objectiveIds: [outerContinentMarshBlueMagicObjectiveId] }],
     strategies: [{ title: "Learn Frog Drop and use Lightning", detail: "This stronger, level-7 table is a later variant of Gigan Toad [A], not a replacement for the first-marsh form. It is weak to Lightning, absorbs Water, and can put a character to sleep with Glowing Eyes. Quina can learn Frog Drop by eating it if the skill is still missing.", sourceIds: [enemyListSourceId, "elitegrindlab-qus-marsh", "flactem-disc-2-fossil-roo-outer-continent"] }],
     routeObjectiveIds: [outerContinentMarshBlueMagicObjectiveId],
-    notes: ["GameFAQs identifies Gigan Toad [B] as a distinct level-7 variant with 297 HP and a different steal/drop table from the level-6, 242-HP Gigan Toad [A]. RPGClassics independently lists a level-7, 297-HP Gigan Toad with an Ore steal plus Potion/Echo Screen drops, but does not identify the [A]/[B] label or slot tiers; EliteGrindLab distinguishes the higher-level later-marsh form. This record is scoped to the Outer Continent marsh encounter."],
-  }, outerContinentMarshChapterId, [...outerContinentMarshSources, "rpgclassics-bestiary-c-g"]),
+    notes: [
+      "GameFAQs identifies Gigan Toad [B] as a distinct level-7 variant with 297 HP and a different steal/drop table from the level-6, 242-HP Gigan Toad [A]. RPGClassics independently lists a level-7, 297-HP Gigan Toad with an Ore steal plus Potion/Echo Screen drops, but does not identify the [A]/[B] label or slot tiers; EliteGrindLab distinguishes the higher-level later-marsh form. This record is scoped to the Outer Continent marsh encounter.",
+      "Final Fantasy Wiki's #46 table corroborates Level 7, 297 HP, and 280 MP, but lists 178 EXP, 288 Gil, and a 1–2 AP range against GameFAQs' 0 EXP, 0 Gil, and 0 AP. Both EXP and Gil disagreements remain disputed, and GameFAQs' 0 AP claim stays single-source.",
+    ],
+  }, outerContinentMarshChapterId, [...outerContinentMarshSources, "rpgclassics-bestiary-c-g", "ffwiki-gigan-toad"]),
   chapterBoss({
     id: "enemy.quale",
     name: "Quale",
@@ -7953,7 +8020,13 @@ const outerContinentEnemyRecords: EnemyRecord[] = [
     chapterId: outerContinentChapterId,
     versionScope: "PlayStation walkthrough data; the Friendly Creature label and name vary by version. Remastered parity has not been audited.",
     encounterIds: ["encounter.outer-continent.grass-pool", "encounter.outer-continent.forest-pool", "encounter.magdalene-forest.outer-forest-pool"],
-    stats: sourcedStats([["level", 6], ["MP", 267], ["EXP", 0], ["AP", 20], ["Gil", 0]], ["gamefaqs-monster-list-20490"]),
+    stats: [
+      ...crossCheckedStats([["level", 6]], ["gamefaqs-monster-list-20490", "ffwiki-ladybug"]),
+      ...sourcedStats([["HP", 244]], ["ffwiki-ladybug"]),
+      ...crossCheckedStats([["MP", 267], ["EXP", 0]], ["gamefaqs-monster-list-20490", "ffwiki-ladybug"]),
+      ...sourcedStats([["AP", 20]], ["gamefaqs-monster-list-20490"]),
+      ...crossCheckedStats([["Gil", 0]], ["gamefaqs-monster-list-20490", "ffwiki-ladybug"]),
+    ],
     steals: [],
     drops: [],
     facts: [],
@@ -7962,9 +8035,12 @@ const outerContinentEnemyRecords: EnemyRecord[] = [
     routeObjectiveIds: [outerContinentFriendlyLadybugObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    sourceIds: outerContinentFriendlySources,
+    sourceIds: [...outerContinentFriendlySources, "ffwiki-ladybug"],
     coverage: "partial",
-    notes: ["The Out1 terrain roster labels this form Ladybird (F). The older Monster List prints no HP, 0 EXP/Gil, and 20 AP; its extra item/card result rows are not mapped to ordinary steal/drop slots because their exact trigger is not established here."],
+    notes: [
+      "The Out1 terrain roster labels this form Ladybird (F). The older Monster List prints no HP, 0 EXP/Gil, and 20 AP; its extra item/card result rows are not mapped to ordinary steal/drop slots because their exact trigger is not established here.",
+      "Final Fantasy Wiki's Friendly Ladybug table corroborates Level, MP, EXP, and Gil and adds a single-source 244 HP figure; its stat box omits AP while its prose notes the 20-AP reward for two Ores, so the AP stat claim remains single-source.",
+    ],
   },
 ];
 
