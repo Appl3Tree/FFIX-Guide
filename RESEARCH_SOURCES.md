@@ -1,3 +1,9 @@
+## Fossil Roo Remedy timing resolution (2026-12-05)
+
+- Reconciled four positive Treasure Hunter Remedy tables with GameFAQs' omissions from the Treasure Hunter and both Mogshops. Seller identity remains disputed; no source disagreement was erased.
+- Classified the modeled opportunity as `limited-window` because every positive row is in Disc II Fossil Roo and the existing PlayStation route evidence closes the inner shop after the final Gargant.
+- Kept the route separate from Mogki/Kuppo and Stiltzkin. Active stock and newer-release parity remain unverified. No gameplay or CrossOver access occurred.
+
 ## North Gate Potion seller-window resolution (2026-12-05)
 
 - Reconciled the existing Kouryaku.red Disc I route with GameFAQs Shops and Icksmehl's Disc I North Gate table. Together they support the pre-Ice-Cavern interaction and 50-Gil Potion sale.

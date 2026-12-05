@@ -1,3 +1,5 @@
+**Latest published-source Fossil Roo checkpoint (2026-12-05):** No owner setup changed. Reclassified the disputed Treasure Hunter Remedy route as source-reported `limited-window` before the final Gargant while preserving GameFAQs' seller-table omissions. FFIX remains uninstalled with no CrossOver or gameplay access.
+
 **Latest published-source North Gate checkpoint (2026-12-05):** No owner setup changed. Reclassified the Disc I Melda Arch 50-Gil Potion route as source-reported `limited-window`; conflicting Disc II tables leave later access and release parity unresolved. FFIX remains uninstalled with no CrossOver or gameplay access.
 
 **Latest published-source Sand Golem checkpoint (2026-12-05):** No owner setup changed. Split Sand Golem's body from its targetable Core with separate source stats, rewards, loot, and Cleyra routes. Totals are 188 enemies, 252 encounters, 880/880 linked loot slots, 2,493 paths, and 803 sources. FFIX remains uninstalled with no CrossOver or gameplay access.

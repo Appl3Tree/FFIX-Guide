@@ -51,7 +51,7 @@ test("Fossil Roo Treasure Hunter table maps its full stock and preserves dispute
     ["item-path.disc-2.journey-to-outer-continent.fossil-roo-eye-drops-shop", "game-item.eye-drops", 50],
     ["item-path.disc-2.journey-to-outer-continent.fossil-roo-annoyntment-shop", "game-item.annoyntment", 150],
     ["item-path.disc-2.journey-to-outer-continent.fossil-roo-tent-shop", "game-item.tent", 800],
-    ["item-path.disc-2.journey-to-outer-continent.fossil-roo-treasure-hunter-remedy-candidate", "game-item.remedy", 300],
+    ["item-path.disc-2.journey-to-outer-continent.fossil-roo-treasure-hunter-remedy-shop", "game-item.remedy", 300],
   ];
   const paths = itemAcquisitionPaths.filter((entry) => entry.shopId === "fossil-roo.treasure-hunter-shop");
   const objective = objectives.find((entry) => entry.id === "disc-2.journey-to-outer-continent.treasure-sweep");
@@ -77,17 +77,19 @@ test("Fossil Roo Treasure Hunter table maps its full stock and preserves dispute
     assert.ok(path?.sourceIds.includes(sourceId), `${pathId} source`);
     assert.ok(item?.sourceIds.includes(sourceId), `${itemId} source`);
   }
-  const remedy = paths.find((entry) => entry.id.endsWith("fossil-roo-treasure-hunter-remedy-candidate"));
+  const remedy = paths.find((entry) => entry.id.endsWith("fossil-roo-treasure-hunter-remedy-shop"));
   const stardust = paths.find((entry) => entry.id.endsWith("stardust-rod-fossil-roo-shop"));
   const ffuniverseId = "ffuniverse-ff9-guide";
   const ffuniverse = sources.find((entry) => entry.id === ffuniverseId);
-  assert.equal(remedy?.availability, "window-unverified");
-  assert.equal(paths.filter((entry) => entry.availability === "limited-window").length, 21);
+  assert.equal(remedy?.availability, "limited-window");
+  assert.equal(paths.filter((entry) => entry.availability === "limited-window").length, 22);
   assert.match(remedy?.conditions ?? "", /GameFAQs Shops.*omits Remedy/);
-  assert.match(remedy?.conditions ?? "", /FFUniverse's Swedish guide page 41 table/);
+  assert.match(remedy?.conditions ?? "", /FFUniverse's Swedish guide page 41/);
   assert.ok(remedy?.sourceIds.includes(ffuniverseId));
   assert.ok(gameItems.find((entry) => entry.id === "game-item.remedy")?.sourceIds.includes(ffuniverseId));
   assert.match(ffuniverse?.notes ?? "", /page 41 table.*directly lists Remedy for 300 Gil/);
+  assert.match(remedy?.notes ?? "", /seller identity is disputed/);
+  assert.match(remedy?.notes ?? "", /pre-exit inner route/);
   assert.match(stardust?.conditions ?? "", /Neoseeker's indexed Treasure Hunter table lists Stardust Rod for 760 Gil, while GameFAQs Shops lists this Fossil Roo path at 750 Gil/);
   assert.ok(objective?.sourceIds.includes(sourceId));
   assert.ok(objective?.sourceIds.includes(ffuniverseId));
@@ -97,8 +99,9 @@ test("Fossil Roo Treasure Hunter table maps its full stock and preserves dispute
   assert.ok(section?.sourceIds.includes(ffuniverseId));
   assert.match(step?.text ?? "", /13 equipment items and nine supplies/);
   assert.match(step?.detail ?? "", /Direct retrieval returned 403/);
-  assert.match(step?.detail ?? "", /indexed table evidence only/);
-  assert.match(step?.detail ?? "", /FFUniverse's page 41 table/);
+  assert.match(step?.detail ?? "", /indexed evidence only/);
+  assert.match(step?.detail ?? "", /FFUniverse's page 41.*list Remedy/);
+  assert.match(step?.detail ?? "", /pre-final-Gargant window/);
 });
 
 test("consumable inventory advice stays category-level and source-backed", () => {

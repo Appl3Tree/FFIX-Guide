@@ -20843,7 +20843,7 @@ if (
   errors.push("Rapla's original-PlayStation weapon acquisition table must remain linked across its 19 item identities, 46 listed routes, related objectives/walkthrough, and five synthesis-material recipes, with the same-publisher and live-stock caveats.");
 }
 
-const fossilRooRemedyPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.journey-to-outer-continent.fossil-roo-treasure-hunter-remedy-candidate");
+const fossilRooRemedyPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.journey-to-outer-continent.fossil-roo-treasure-hunter-remedy-shop");
 const fossilRooRemedyItem = gameItems.find((item) => item.id === "game-item.remedy");
 const fossilRooTreasureSweep = objectivesById.get("disc-2.journey-to-outer-continent.treasure-sweep");
 const fossilRooRemedyTreasureWarning = missablesById.get("missable.disc-2.journey-to-outer-continent.treasure-sweep");
@@ -20875,12 +20875,14 @@ if (
   fossilRooRemedyPath.shopId !== "fossil-roo.treasure-hunter-shop" ||
   !fossilRooRemedyPath.shopName?.includes("Treasure Hunter's Shop") ||
   fossilRooRemedyPath.cost?.amount !== 300 ||
-  fossilRooRemedyPath.availability !== "window-unverified" ||
+  fossilRooRemedyPath.availability !== "limited-window" ||
   fossilRooRemedySources.some((sourceId) => !fossilRooRemedyPath.sourceIds.includes(sourceId)) ||
   !fossilRooRemedyPath.conditions?.includes("not the Mogshops") ||
-  !fossilRooRemedyPath.conditions?.includes("FFUniverse's Swedish guide page 41 table") ||
+  !fossilRooRemedyPath.conditions?.includes("FFUniverse's Swedish guide page 41") ||
   !fossilRooRemedyPath.conditions?.includes("GameFAQs Shops") ||
-  !fossilRooRemedyPath.conditions?.includes("newer-release access and stock remain unverified") ||
+  !fossilRooRemedyPath.conditions?.includes("active stock and newer-release parity remain unverified") ||
+  !fossilRooRemedyPath.notes?.includes("seller identity is disputed") ||
+  !fossilRooRemedyPath.notes?.includes("pre-exit inner route") ||
   !fossilRooRemedyItem?.sourceIds.includes("bradygames-ffix-official-guide") ||
   !fossilRooRemedyItem.sourceIds.includes("rpgclassics-shops") ||
   !fossilRooRemedyItem.sourceIds.includes("neoseeker-fossil-roo") ||
@@ -20898,10 +20900,10 @@ if (
   !fossilRooNearReaches.sourceIds.includes("rpgclassics-shops") ||
   !fossilRooNearReaches.sourceIds.includes("neoseeker-fossil-roo") ||
   !fossilRooNearReaches.sourceIds.includes("ffuniverse-ff9-guide") ||
-  !fossilRooMogkiStep?.text.includes("not a Mogki sale") ||
-  !fossilRooMogkiStep.detail?.includes("Treasure Hunter's Inventory") ||
-  !fossilRooMogkiStep.detail?.includes("Neoseeker's indexed Treasure Hunter's Inventory adds Remedy") ||
-  !fossilRooMogkiStep.detail?.includes("FFUniverse's page 41 table") ||
+  !fossilRooMogkiStep?.text.includes("not Mogki") ||
+  !fossilRooMogkiStep.detail?.includes("Treasure Hunter's Inventory adds Remedy") ||
+  !fossilRooMogkiStep.detail?.includes("FFUniverse's page 41") ||
+  !fossilRooMogkiStep.detail?.includes("pre-final-Gargant window") ||
   !fossilRooBradyGames?.notes.includes("not a Mogshop sale") ||
   !fossilRooGameFaqsShops?.notes.includes("neither list includes Remedy") ||
   !fossilRooGameFaqsMoogle?.notes.includes("omitting Remedy") ||
@@ -20914,7 +20916,7 @@ if (
   !fossilRooFfuniverse?.notes.includes("page 41 table") ||
   !fossilRooFfuniverse.notes.includes("directly lists Remedy for 300 Gil")
 ) {
-  errors.push("Fossil Roo's 300-Gil Remedy candidate must be attributed to the Treasure Hunter's Shop, preserve the separate Mogshop tables and their source conflict, and remain window-unverified.");
+  errors.push("Fossil Roo's 300-Gil Remedy route must remain attributed to the Treasure Hunter's Shop, preserve the separate Mogshop-table conflict, and share the source-reported limited pre-exit window without claiming active stock or release parity.");
 }
 
 const objectiveAccessDependencyCount = objectiveDependencies.filter((dependency) => dependency.kind === "objective-access").length;

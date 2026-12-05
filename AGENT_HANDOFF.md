@@ -16,6 +16,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `e79f21f` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
+## Latest Fossil Roo Remedy timing milestone
+
+Reclassified the disputed 300-Gil Treasure Hunter Remedy route from `window-unverified` to `limited-window`. BradyGames, RPGClassics, FFUniverse, and Neoseeker place the row in Treasure Hunter's Disc II inventory, while GameFAQs omits Remedy from all three Fossil Roo seller tables. The seller identity therefore remains disputed, but the opportunity shares the existing source-reported pre-final-Gargant cutoff for the inner shop. Active stock and newer-release parity remain unverified. FFIX remains uninstalled with no CrossOver or gameplay access.
+
 ## Latest North Gate Potion window milestone
 
 Reclassified the Disc I North Gate/Melda Arch 50-Gil Potion route from `window-unverified` to `limited-window`. Kouryaku.red directly places the attendant interaction before Ice Cavern, while GameFAQs Shops and Icksmehl's Disc I table support the item and price. This resolves the modeled Disc I opportunity only: Disc II table coverage conflicts, exact final access remains unknown, and newer-release parity is unverified. No item-loss warning is added because Potion has later repeatable sources. FFIX remains uninstalled with no CrossOver or gameplay access.
