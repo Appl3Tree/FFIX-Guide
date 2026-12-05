@@ -1,3 +1,9 @@
+## Disc IV ordinary-enemy loot Final Fantasy Wiki cross-check (2026-12-04)
+
+- Registered [Gigan Octopus](https://finalfantasy.fandom.com/wiki/Gigan_Octopus) (`ffwiki-gigan-octopus`; 756 sources) and reused the registered Final Fantasy Wiki tables for Crystal Tiamat, Ash, Behemoth, Chimera, Iron Man, Stilva, and Crystal Kraken/Lich/Maliris.
+- Upgraded 63 existing item-bearing slots. Gigan Octopus's page independently corroborates GameFAQs' Uncommon Hi-Potion against RPGClassics' unranked Ether report. Seven Memoria/Crystal records have all item-bearing slots cross-checked, and Iron Man has all seven GameFAQs item slots corroborated.
+- Preserved exact conflicts: Final Fantasy Wiki gives Behemoth only a Rare Phoenix Pinion steal and no drops (leaving seven additional GameFAQs slots single-source); Final Fantasy Wiki gives Iron Man a Rare Ether where GameFAQs lists Rare Nothing (both retained); and the independently matching Crystal Guardian tables still conflict with GameFAQs' Memoria prose saying reanimations lack loot. No gameplay or release-specific behavior was inferred.
+
 ## Final 10 single-source boss loot slots Final Fantasy Wiki cross-check (2026-12-04)
 
 - Registered [Ralvuimago](https://finalfantasy.fandom.com/wiki/Ralvuimago) (`ffwiki-ralvuimago`; 755 total sources) and expanded existing Final Fantasy Wiki notes for [Masked Man](https://finalfantasy.fandom.com/wiki/Masked_Man_(boss)), [Prison Cage](https://finalfantasy.fandom.com/wiki/Prison_Cage), and [Hilgigars](https://finalfantasy.fandom.com/wiki/Hilgigars).

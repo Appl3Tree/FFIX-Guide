@@ -1695,6 +1695,7 @@ export const sourceLinks: SourceLink[] = [
   { "id": "ffwiki-kraken-left-tentacle", "title": "Left tentacle (Final Fantasy IX)", "url": "https://finalfantasy.fandom.com/wiki/Left_tentacle_(Final_Fantasy_IX)" },
   { "id": "ffwiki-kraken-right-tentacle", "title": "Right tentacle (Final Fantasy IX)", "url": "https://finalfantasy.fandom.com/wiki/Right_tentacle_(Final_Fantasy_IX)" },
   { "id": "ffwiki-ralvuimago", "title": "Ralvuimago", "url": "https://finalfantasy.fandom.com/wiki/Ralvuimago" },
+  { "id": "ffwiki-gigan-octopus", "title": "Gigan Octopus", "url": "https://finalfantasy.fandom.com/wiki/Gigan_Octopus" },
   {
     "id": "ffwiki-ralvurahva",
     "title": "Ralvurahva",

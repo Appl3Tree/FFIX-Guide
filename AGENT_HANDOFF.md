@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-04
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** B04 final 10 single-source boss loot slots cross-checked (100% of item-bearing boss loot slots multi-source; 755 sources; 316/316 tests)
+- **Latest content/QA milestone:** B04 Disc IV ordinary-enemy loot cross-check (63 slots upgraded; 477/802 item-bearing slots multi-source; 756 sources; 317/317 tests)
 
 ## Goal and constraints
 
@@ -14,18 +14,18 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 ## Remote and local state
 
-The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `f58caf7` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `9c7ffe9` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
 ## Latest completed content and verification work
 
-1. **Final 10 single-source boss loot slots:** Registered `ffwiki-ralvuimago` (755 sources) and expanded existing `ffwiki-masked-man`, `ffwiki-prison-cage`, and `ffwiki-hilgigars` loot provenance. Cross-checked Masked Man's three steals (Potion, Wrist, Mage Masher), Prison Cage (Vivi)'s two drops (Eye Drops, Phoenix Down), Ralvuimago's Semi-Rare Oak Staff steal (plus its 3,352-HP side, remaining core stats, and both Ether drops), and Hilgigars's four drops (Always Tent and Common/Uncommon/Rare Elixirs).
-2. **Coverage milestone:** Every item-bearing boss loot slot across the entire 170-enemy bestiary now has multi-source provenance (0 single-source boss loot slots remaining), while preserving Hilgigars's Jegged drop-prose conflict and Ralvuimago's 3,352/5,709 HP and Oak Staff tier-wording conflicts. Added regression test enforcing zero single-source item-bearing boss loot slots catalog-wide.
-3. **Verification:** Regenerated references. Full verification passes: 316/316 tests, lint, typecheck, 0-error audit (191 warnings; 755 sources; 802/802 loot slots), build, and diff check.
+1. **Disc IV ordinary-enemy loot:** Registered `ffwiki-gigan-octopus` (756 sources) and applied the existing Final Fantasy Wiki tables for Crystal Tiamat, Ash, Behemoth, Chimera, Iron Man, Stilva, Crystal Kraken/Lich/Maliris. Upgraded 63 item-bearing slots to multi-source provenance, including every agreeing Gigan Octopus, Crystal Guardian, Ash, Chimera, Iron Man, and Stilva slot.
+2. **Conflicts retained:** Behemoth's wiki table has only a Rare Phoenix Pinion and no drops, so its seven additional GameFAQs item slots stay single-source. Iron Man's seven GameFAQs item slots are corroborated, but Final Fantasy Wiki lists Rare Ether where GameFAQs lists Rare Nothing; the single Rare slot retains both sources and names the alternative rather than modeling simultaneous outcomes. The Chaos Guardian tables are independently corroborated while GameFAQs Memoria prose still says reanimations lack loot. Across 802 modeled item-bearing slots, 477 are now multi-source and 325 remain single-source; Disc IV has only Behemoth's seven explicit conflict slots left single-source.
+3. **Verification:** Regenerated references. Full verification passes: 317/317 tests, lint, typecheck, 0-error audit (191 warnings; 756 sources; 802/802 loot slots), build, and diff check.
 
 ### Previous milestone
 
-1. **Disc IV Memoria, Crystal World, and Kraken Tentacles:** Registered six Final Fantasy Wiki pages (754 sources), linked existing Behemoth, and expanded four Chaos Guardian entries with Crystal World tables. Cross-checked all 11 remaining Disc IV ordinary/component records, completing the catalog-wide 170-enemy Final Fantasy Wiki core-stat sweep (852 `cross-checked`, 156 `disputed`, 82 explicit boundary `single-source`).
-2. **Verification:** Regenerated references. Full verification passes: 315/315 tests, lint, typecheck, 0-error audit (191 warnings; 754 sources; 802/802 loot slots), build, and diff check.
+1. **Final 10 single-source boss loot slots:** Registered `ffwiki-ralvuimago` (755 sources) and expanded Masked Man, Prison Cage, and Hilgigars loot provenance. Every item-bearing boss loot slot now has multi-source provenance while preserving published conflicts.
+2. **Verification:** Regenerated references. Full verification passes: 316/316 tests, lint, typecheck, 0-error audit (191 warnings; 755 sources; 802/802 loot slots), build, and diff check.
 
 ## Checks already run
 
@@ -33,7 +33,7 @@ The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.gi
 - `npm run audit:data` — passed (0 errors, 191 coverage warnings; 802/802 enemy item slots linked).
 - `npm run typecheck` — passed.
 - `npm run lint` — passed.
-- `npm test` — passed (316/316 tests, 0 failures).
+- `npm test` — passed (317/317 tests, 0 failures).
 - `npm run build` — passed (main 1,043.91 kB / 255.17 kB gzip; existing large-chunk advisory remains).
 - `git diff --check` — passed.
 - Live Chromium background-inertness proof — passed at 320 px: main column inert while drawer open; inert removed and opener focus restored after Escape and scrim close; zero axe violations/overflow.

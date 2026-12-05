@@ -1631,6 +1631,36 @@ test("every item-bearing boss loot slot across the catalog has multi-source prov
     .flatMap((enemy) => [...enemy.steals, ...enemy.drops].filter((row) => row.itemId !== null && row.sourceIds.length < 2).map((row) => `${enemy.id}:${row.slot}:${row.itemId}`));
   assert.deepEqual(singleSourceBossLoot, []);
 });
+test("Disc IV ordinary-enemy loot cross-check preserves Behemoth and Iron Man conflicts", () => {
+  const fullyCrossChecked = [
+    ["enemy.tiamat-crystal-world", "ffwiki-tiamat"],
+    ["enemy.memoria-ash", "ffwiki-ash"],
+    ["enemy.memoria-chimera", "ffwiki-chimera"],
+    ["enemy.memoria-stilva", "ffwiki-stilva"],
+    ["enemy.memoria-kraken-b", "ffwiki-kraken"],
+    ["enemy.memoria-lich-b", "ffwiki-lich"],
+    ["enemy.memoria-maliris-b", "ffwiki-maliris"],
+  ];
+  for (const [enemyId, sourceId] of fullyCrossChecked) {
+    const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    const itemSlots = [...(enemy?.steals ?? []), ...(enemy?.drops ?? [])].filter((slot) => slot.itemId);
+    assert.ok(itemSlots.length > 0);
+    assert.ok(itemSlots.every((slot) => slot.sourceIds.includes(sourceId) && slot.sourceIds.length >= 2), enemyId);
+  }
+  const gigan = enemyRecords.find((entry) => entry.id === "enemy.gigan-octopus");
+  assert.ok([...gigan.steals, ...gigan.drops].filter((slot) => slot.itemId).every((slot) => slot.sourceIds.includes("ffwiki-gigan-octopus")));
+  assert.ok(gigan.drops.find((slot) => slot.slot === "uncommon" && slot.itemId === "game-item.hi-potion")?.sourceIds.includes("ffwiki-gigan-octopus"));
+  assert.ok(!gigan.drops.find((slot) => slot.slot === "uncommon" && slot.itemId === "game-item.hi-potion")?.sourceIds.includes("rpgclassics-bestiary-c-g"));
+
+  const behemoth = enemyRecords.find((entry) => entry.id === "enemy.memoria-behemoth-b");
+  assert.ok(behemoth?.steals.find((slot) => slot.slot === "rare" && slot.itemId === "game-item.phoenix-pinion")?.sourceIds.includes("ffwiki-behemoth"));
+  assert.ok(behemoth?.notes.some((note) => note.includes("first three steal slots are Nothing") && note.includes("no drops")));
+
+  const ironManRare = enemyRecords.find((entry) => entry.id === "enemy.memoria-iron-man")?.drops.find((slot) => slot.slot === "rare");
+  assert.equal(ironManRare?.itemId, null);
+  assert.ok(["gamefaqs-enemy-list-71891", "ffwiki-iron-man"].every((sourceId) => ironManRare?.sourceIds.includes(sourceId)));
+  assert.match(ironManRare?.note ?? "", /Final Fantasy Wiki lists Ether/);
+});
 test("remaining single-source boss stats stay single-source only where published tables omit the field", () => {
   const blackWaltz2 = enemyRecords.find((entry) => entry.id === "enemy.black-waltz-2");
   const ap = blackWaltz2?.stats.find((entry) => entry.field === "AP" && entry.value === 5);

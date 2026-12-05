@@ -10797,6 +10797,7 @@ const giganOctopusLootPathSources = [
   "gamefaqs-monster-list-20490",
   "rpgclassics-bestiary-c-g",
   "rpgclassics-bestiary-t-z",
+  "ffwiki-gigan-octopus",
 ];
 const whaleZombieLootPathSources = [
   "gamefaqs-enemy-list-71891",
@@ -11237,7 +11238,6 @@ const memoriaEnemyLootPaths: ItemAcquisitionPath[] = enemyRecords
       const pool = reanimation
         ? "the repeatable Chaos Guardian reanimation pool beyond the space screen"
         : "the repeatable main/late-screen Memoria enemy pool";
-
       return [{
         id: pathId,
         itemId: slot.itemId,

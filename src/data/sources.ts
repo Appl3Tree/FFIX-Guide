@@ -2133,7 +2133,7 @@ export const sources = [
     publisher: "Final Fantasy Wiki",
     url: "https://finalfantasy.fandom.com/wiki/Behemoth_(Final_Fantasy_IX)",
     accessed: "2026-12-04",
-    notes: "Independent enemy page listing Behemoth at Level 71, 24,123 HP, and 3,338 MP (with 53,168 EXP, 2,764 Gil, and 4 AP for the Memoria form) and explicitly stating that the Treno weapon-shop Behemoth shares those combat stats, awards a fixed Circlet (and Dragon Lady with Dagger in modern releases), cannot be escaped, and gives no EXP, Gil, or item drops. Corroborates EliteGrindLab's Level/HP and GameFAQs' 0 EXP/AP/Gil arena claim while explaining EliteGrindLab's conflicting 53,168 EXP figure without erasing the dispute.",
+    notes: "Independent enemy page listing Behemoth at Level 71, 24,123 HP, and 3,338 MP (with 53,168 EXP, 2,764 Gil, and 4 AP for the Memoria form), a Rare Phoenix Pinion steal with the first three steal slots empty, and no drops. It states that the Treno weapon-shop Behemoth shares combat stats, awards a fixed Circlet (and Dragon Lady with Dagger in modern releases), cannot be escaped, and gives no EXP, Gil, or item drops. Corroborates Memoria's Rare steal, EliteGrindLab's Level/HP, and GameFAQs' arena zero-reward rule while preserving the Memoria loot-table and arena EXP disputes.",
   },
   {
     id: "ffwiki-abadon",
@@ -2181,7 +2181,7 @@ export const sources = [
     publisher: "Final Fantasy Wiki",
     url: "https://finalfantasy.fandom.com/wiki/Maliris",
     accessed: "2026-12-04",
-    notes: "Independent Memoria boss page reporting boss Level 72, 59,497 HP, 3,381 MP, 0 EXP, 10 AP, and 8,532 Gil (corroborating Jegged's 59,497 HP against GameFAQs' 56,497) plus Crystal World form HP 22,535, MP 3,127, 0 EXP, 7 AP, and 2,860 Gil (Level displayed as '**', leaving GameFAQs' Level 69 single-source). Also publishes ordered loot tables; used for stats only.",
+    notes: "Independent Memoria boss page reporting boss Level 72, 59,497 HP, 3,381 MP, 0 EXP, 10 AP, and 8,532 Gil (corroborating Jegged's 59,497 HP against GameFAQs' 56,497) plus Crystal World form HP 22,535, MP 3,127, 0 EXP, 7 AP, and 2,860 Gil (Level displayed as '**', leaving GameFAQs' Level 69 single-source). The Crystal table corroborates Phoenix Down/Phoenix Pinion steals and Phoenix Down/Opal/Ether/Elixir drops while GameFAQs Memoria prose says reanimations lack loot.",
   },
   {
     id: "ffwiki-tiamat",
@@ -2189,7 +2189,7 @@ export const sources = [
     publisher: "Final Fantasy Wiki",
     url: "https://finalfantasy.fandom.com/wiki/Tiamat_(Final_Fantasy_IX)",
     accessed: "2026-12-04",
-    notes: "Independent Memoria boss page reporting boss Level 72, 59,494 HP, 3,381 MP, 0 EXP, 10 AP, and 8,820 Gil (corroborating Jegged's 59,494 HP against GameFAQs' 56,497 while leaving Gil 8,532 unmerged) plus Crystal World form Level 71, 24,127 HP, 3,338 MP, 0 EXP, 7 AP, and 2,956 Gil (corroborating all six Crystal stats). Also publishes ordered loot tables; used for stats only.",
+    notes: "Independent Memoria boss page reporting boss Level 72, 59,494 HP, 3,381 MP, 0 EXP, 10 AP, and 8,820 Gil (corroborating Jegged's 59,494 HP against GameFAQs' 56,497 while leaving Gil 8,532 unmerged) plus Crystal World form Level 71, 24,127 HP, 3,338 MP, 0 EXP, 7 AP, and 2,956 Gil. The Crystal table corroborates all six stats and all eight Ether/Wing Edge steal and Remedy/Peridot/Phoenix Down/Echo Screen drop slots while GameFAQs Memoria prose says reanimations lack loot.",
   },
   {
     id: "ffwiki-kraken",
@@ -2197,7 +2197,7 @@ export const sources = [
     publisher: "Final Fantasy Wiki",
     url: "https://finalfantasy.fandom.com/wiki/Kraken_(Final_Fantasy_IX)",
     accessed: "2026-12-04",
-    notes: "Independent Memoria boss page reporting boss Level 72, 55,536 HP, 3,380 MP, 0 EXP, 10 AP, and 8,628 Gil (corroborating GameFAQs' 55,536 HP against Jegged's 59,496 while leaving Gil 17,376 unmerged) plus Crystal World form Level 72, 23,354 HP, 3,381 MP, 0 EXP, 7 AP, and 4,338 Gil (corroborating all six Crystal stats). Also publishes ordered loot tables; used for stats only.",
+    notes: "Independent Memoria boss page reporting boss Level 72, 55,536 HP, 3,380 MP, 0 EXP, 10 AP, and 8,628 Gil (corroborating GameFAQs' 55,536 HP against Jegged's 59,496 while leaving Gil 17,376 unmerged) plus Crystal World form Level 72, 23,354 HP, 3,381 MP, 0 EXP, 7 AP, and 4,338 Gil. The Crystal table corroborates all six stats and all eight Annoyntment/Eye Drops steals and Remedy/Amethyst/Annoyntment/Elixir drops while GameFAQs Memoria prose says reanimations lack loot.",
   },
   {
     id: "ffwiki-lich",
@@ -2205,7 +2205,7 @@ export const sources = [
     publisher: "Final Fantasy Wiki",
     url: "https://finalfantasy.fandom.com/wiki/Lich_(Final_Fantasy_IX)",
     accessed: "2026-12-04",
-    notes: "Independent Memoria boss page reporting boss Level 71, 58,554 HP, 9,999 MP, 0 EXP, 10 AP, and 8,436 Gil plus Crystal World form Level 68, 22,218 HP, 3,091 MP, 0 EXP, 7 AP, and 2,828 Gil, corroborating all six core stats for both forms. Also publishes ordered loot tables; used for stats only.",
+    notes: "Independent Memoria boss page reporting boss Level 71, 58,554 HP, 9,999 MP, 0 EXP, 10 AP, and 8,436 Gil plus Crystal World form Level 68, 22,218 HP, 3,091 MP, 0 EXP, 7 AP, and 2,828 Gil. Corroborates all six stats for both forms and all eight Crystal-form Ore steals and Tent/Topaz/Ether/Elixir drops while GameFAQs Memoria prose says reanimations lack loot.",
   },
   {
     id: "ffwiki-deathguise",
@@ -2758,19 +2758,19 @@ export const sources = [
   },
   {
     id: "ffwiki-ash", title: "Ash (Final Fantasy IX)", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Ash_(Final_Fantasy_IX)", accessed: "2026-12-04",
-    notes: "Independent Memoria ordinary-enemy page reporting Level 66, 21,591 HP, 3,014 MP, 40,329 EXP, 4 AP, and 2,748 Gil, corroborating all six core stats.",
+    notes: "Independent Memoria ordinary-enemy page reporting Level 66, 21,591 HP, 3,014 MP, 40,329 EXP, 4 AP, and 2,748 Gil plus four Tent steals and Hi-Potion/Lapis Lazuli/Vaccine/Ether drops, corroborating all six core stats and all eight item-bearing loot slots.",
   },
   {
     id: "ffwiki-chimera", title: "Chimera (Final Fantasy IX)", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Chimera_(Final_Fantasy_IX)", accessed: "2026-12-04",
-    notes: "Independent Memoria ordinary-enemy page reporting Level 67, 21,901 HP, 3,053 MP, 42,785 EXP, 4 AP, and 2,732 Gil, corroborating all six core stats.",
+    notes: "Independent Memoria ordinary-enemy page reporting Level 67, 21,901 HP, 3,053 MP, 42,785 EXP, 4 AP, and 2,732 Gil plus Vaccine/Garnet/Remedy/Remedy steals and Phoenix Down/Antidote/Vaccine/Nothing drops, corroborating all six core stats and seven item-bearing loot slots.",
   },
   {
     id: "ffwiki-iron-man", title: "Iron Man (Final Fantasy IX)", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Iron_Man_(Final_Fantasy_IX)", accessed: "2026-12-04",
-    notes: "Independent Memoria ordinary-enemy page reporting Level 68, 21,217 HP, 3,091 MP, 42,996 EXP, 4 AP, and 2,796 Gil, corroborating all six core stats.",
+    notes: "Independent Memoria ordinary-enemy page reporting Level 68, 21,217 HP, 3,091 MP, 42,996 EXP, 4 AP, and 2,796 Gil plus four Phoenix Down steals and Phoenix Down/Sapphire/Phoenix Down/Ether drops. Corroborates all six stats and seven GameFAQs item-bearing slots; its Rare Ether drop conflicts with GameFAQs' Rare Nothing and is retained separately.",
   },
   {
     id: "ffwiki-stilva", title: "Stilva (Final Fantasy IX)", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Stilva_(Final_Fantasy_IX)", accessed: "2026-12-04",
-    notes: "Independent Memoria ordinary-enemy page reporting Level 67, 21,906 HP, 3,053 MP, 42,785 EXP, 4 AP, and 2,780 Gil. Corroborates five stats while preserving the 2,785 vs 2,780 Gil disagreement against GameFAQs.",
+    notes: "Independent Memoria ordinary-enemy page reporting Level 67, 21,906 HP, 3,053 MP, 42,785 EXP, 4 AP, and 2,780 Gil plus four Ether steals and Tent/Garnet/Antidote/Tent drops. Corroborates five stats and all eight loot slots while preserving the 2,785 vs 2,780 Gil disagreement against GameFAQs.",
   },
   {
     id: "ffwiki-kraken-left-tentacle", title: "Left tentacle (Final Fantasy IX)", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Left_tentacle_(Final_Fantasy_IX)", accessed: "2026-12-04",
@@ -2783,6 +2783,10 @@ export const sources = [
   {
     id: "ffwiki-ralvuimago", title: "Ralvuimago", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Ralvuimago", accessed: "2026-12-04",
     notes: "Independent boss page reporting Level 18, 3,352 HP, 584 MP, 0 EXP, 7 AP, and 1,404 Gil; ordered steals (100% Phoenix Down, 25% Adaman Vest, 6.25% Oak Staff, 0.39% Nothing); and ordered drops (100% Ether, 37.5% Ether, Nothing, Nothing). Corroborates the 3,352-HP side against GameFAQs' 5,709, all remaining core stats, the third-slot Oak Staff steal, and both Ether drops.",
+  },
+  {
+    id: "ffwiki-gigan-octopus", title: "Gigan Octopus", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Gigan_Octopus", accessed: "2026-12-04",
+    notes: "Independent enemy page reporting Level 31, 3,584 HP, 1,044 MP, 6,096 EXP, 3 AP, and 1,840 Gil; Eye Drops/Phoenix Down/Nothing/Ether steals; and Nothing/Phoenix Down/Hi-Potion/Nothing drops. Corroborates all six stats and all five item-bearing GameFAQs slots, including the Uncommon Hi-Potion disputed by RPGClassics' unranked Ether drop report.",
   },
   {
     id: "ffwiki-ralvurahva",
