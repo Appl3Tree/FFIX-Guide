@@ -1,3 +1,8 @@
+## Steam native achievement identifier boundary (2026-12-05)
+
+- Rechecked Steam Community's FFIX achievement page, SteamDB's indexed stats page, GameFAQs, Gamer Guides, and the registered Steamworks documentation. Publicly retrievable results expose displayed names/descriptions and the 85-entry count, not the per-achievement Steamworks API names.
+- Valve's schema endpoint requires an authenticated Steam Web API key. The community translation-library index still identifies an 85-entry FFIX schema snapshot, but the referenced catalog/binary was not retrievable and is not authoritative metadata. Do not equate the guide's stable local IDs with native IDs; owner-authorized schema access remains the exact pending action.
+
 ## Running Shoes support-ability cross-check (2026-12-05)
 
 - GameFAQs' item references and Xenomic's PlayStation Item Location Guide list Running Shoes with Auto-Haste, Auto-Potion, and Haste. Final Fantasy Wiki independently lists all three; RPGClassics' Support Ability table specifically lists Running Shoes as Auto-Haste's equipment source.
