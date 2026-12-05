@@ -8327,7 +8327,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "flactem-ipsens-castle",
       "elitegrindlab-ipsens-castle",
       "gamefaqs-abilities-71891",
-      "rpgclassics-bestiary-t-z",
       "rpgclassics-bestiary-a-c"
     ],
     "encounterIds": [
@@ -8415,7 +8414,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "flactem-ipsens-castle",
       "elitegrindlab-ipsens-castle",
       "gamefaqs-abilities-71891",
-      "rpgclassics-bestiary-t-z"
+      "rpgclassics-bestiary-c-g"
     ],
     "encounterIds": [
       "encounter.ipsens-castle.initial-area-pool",
@@ -8427,14 +8426,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.ore",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-bestiary-c-g"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.tent",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-bestiary-c-g"
         ]
       },
       {
@@ -8449,7 +8450,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "rare",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-bestiary-c-g"
         ]
       }
     ],
@@ -8466,21 +8468,24 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.opal",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-bestiary-c-g"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-bestiary-c-g"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.opal",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-bestiary-c-g"
         ]
       }
     ]
@@ -8495,7 +8500,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "flactem-ipsens-castle",
       "elitegrindlab-ipsens-castle",
       "gamefaqs-abilities-71891",
-      "rpgclassics-bestiary-t-z",
       "rpgclassics-bestiary-c-g"
     ],
     "encounterIds": [
@@ -10680,6 +10684,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.potion",
         "sourceIds": [
           "gamefaqs-enemy-list-71891",
+          "rpgclassics-bestiary-a-c",
           "opatil-steal-list"
         ]
       },
@@ -10688,6 +10693,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.tent",
         "sourceIds": [
           "gamefaqs-enemy-list-71891",
+          "rpgclassics-bestiary-a-c",
           "opatil-steal-list"
         ]
       },
@@ -10714,6 +10720,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
           "gamefaqs-enemy-list-71891",
+          "rpgclassics-bestiary-a-c",
           "opatil-drop-list"
         ]
       },
@@ -10722,6 +10729,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.ore",
         "sourceIds": [
           "gamefaqs-enemy-list-71891",
+          "rpgclassics-bestiary-a-c",
           "opatil-drop-list"
         ]
       },
@@ -11034,21 +11042,24 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-kraken-bestiary"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.vaccine",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-kraken-bestiary"
         ]
       },
       {
         "slot": "semi-rare",
         "itemId": "game-item.phoenix-pinion",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-kraken-bestiary"
         ]
       },
       {
@@ -11073,21 +11084,24 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-kraken-bestiary"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.vaccine",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-kraken-bestiary"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-kraken-bestiary"
         ]
       }
     ]
@@ -11110,14 +11124,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.ore",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-kraken-bestiary"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-kraken-bestiary"
         ]
       },
       {
@@ -11132,7 +11148,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "rare",
         "itemId": "game-item.phoenix-pinion",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-kraken-bestiary"
         ]
       }
     ],
@@ -11141,28 +11158,32 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "always",
         "itemId": "game-item.ore",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-kraken-bestiary"
         ]
       },
       {
         "slot": "common",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-kraken-bestiary"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-kraken-bestiary"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-kraken-bestiary"
         ]
       }
     ]
@@ -11285,14 +11306,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.ore",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-kraken-bestiary"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-kraken-bestiary"
         ]
       },
       {
@@ -11325,14 +11348,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.peridot",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-kraken-bestiary"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-kraken-bestiary"
         ]
       },
       {
@@ -11373,21 +11398,24 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "uncommon",
         "itemId": "game-item.vaccine",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-bestiary-a-c"
         ]
       },
       {
         "slot": "semi-rare",
         "itemId": "game-item.phoenix-pinion",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-bestiary-a-c"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.phoenix-pinion",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-bestiary-a-c"
         ]
       }
     ],
@@ -11412,7 +11440,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "uncommon",
         "itemId": "game-item.vaccine",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-bestiary-a-c"
         ]
       },
       {
@@ -13381,6 +13410,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "sourceIds": [
           "gamefaqs-memoria-71891",
           "gamefaqs-monster-list-20490",
+          "rpgclassics-kraken-bestiary",
           "opatil-steal-list"
         ],
         "note": "The older GameFAQs Monster List calls this Very Common; the newer Memoria walkthrough calls the shared tentacle steal Common. The profile normalizes the slot to Common."

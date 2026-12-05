@@ -1,3 +1,9 @@
+## Registered RPGClassics loot identity and Ipsen source-scope reconciliation (2026-12-04)
+
+- Linked existing RPGClassics item-identity evidence to all item-bearing Bandersnatch (4), Cerberus (6), Hecteyes (6), Land Worm (7), Mistodon [B] (4), and Abadon [B] (6) structured slots. GameFAQs remains the exact slot/tier source; Opa-Til remains the rate source where present.
+- Corrected the shared Ipsen enemy-source set, which had accidentally attached the T–Z bestiary page to Agares, Cerberus, and Gargoyle. Each profile now cites only its alphabetically matching RPGClassics page: Agares A–C, Cerberus/Gargoyle C–G, and Tonberry/Veteran T–Z. Taharka retains T–Z explicitly.
+- Linked RPGClassics' Elixir identity to Kraken's Left Tentacle Common-normalized slot. GameFAQs' older Monster List remains the side-specific `Very Common` source and the newer walkthrough remains the normalized `Common` source. No tiers, rates, formations, or current-release behavior were borrowed from RPGClassics.
+
 ## Grand Dragon loot identity cross-check (2026-12-04)
 
 - [RPGClassics' C–G bestiary](https://shrines.rpgclassics.com/psx/ffix/enemies2.shtml) lists Grand Dragon's Tent, Ether, and Rising Sun steals plus Phoenix Down and Ether drops without slot tiers. Linked that identity evidence to all six item-bearing structured slots, including both GameFAQs Ether drop positions.

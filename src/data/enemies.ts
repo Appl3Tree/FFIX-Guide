@@ -223,7 +223,7 @@ const ogreEnemySources = [...desertPalaceEnemySources, "jegged-bestiary-ogre"];
 const desertPalaceBossSources = ["gamefaqs-desert-palace-71891", "jegged-returning-desert-palace", "flactem-desert-palace", "elitegrindlab-desert-palace", "gamefaqs-monster-list-20490"];
 const valiaPiraPreparationSources = [...desertPalaceBossSources, "gamefaqs-boss-guide-31490"];
 const desertPalaceBossTableSources = ["gamefaqs-desert-palace-71891", "gamefaqs-monster-list-20490"];
-const ipsensCastleEnemySources = [enemyListSourceId, "gamefaqs-ipsens-castle-71891", "jegged-ipsens-castle", "flactem-ipsens-castle", "elitegrindlab-ipsens-castle", "gamefaqs-abilities-71891", "rpgclassics-bestiary-t-z"];
+const ipsensCastleEnemySources = [enemyListSourceId, "gamefaqs-ipsens-castle-71891", "jegged-ipsens-castle", "flactem-ipsens-castle", "elitegrindlab-ipsens-castle", "gamefaqs-abilities-71891"];
 const ipsensCastleEncounterSources = [enemyListSourceId, "gamefaqs-ipsens-castle-71891", "jegged-ipsens-castle", "flactem-ipsens-castle"];
 const ipsensTaharkaTableSources = ["gamefaqs-ipsens-castle-71891", "rpgclassics-bestiary-t-z"];
 const pinnacleRocksEnemySources = [enemyListSourceId, "gamefaqs-pinnacle-rocks-71891", "jegged-pinnacle-rocks", "cavesofnarshe-pinnacle-rocks", "cavesofnarshe-enemies", "gamefaqs-item-locations-54996", "elitegrindlab-pinnacle-rocks", "gamefaqs-abilities-71891", "rpgclassics-bestiary-n-s", "opatil-steal-list", "opatil-drop-list"];
@@ -2644,7 +2644,7 @@ const ipsensCastleEncounters: EnemyEncounter[] = [
     location: "Mural room when attempting to leave after collecting the four mirrors",
     kind: "boss",
     formation: [{ enemyId: "enemy.taharka", quantity: 1 }],
-    sourceIds: ipsensCastleEnemySources,
+    sourceIds: [...ipsensCastleEnemySources, "rpgclassics-bestiary-t-z"],
     objectiveIds: [ipsensCastleMirrorsObjectiveId, ipsensTaharkaStealsObjectiveId, ipsensTaharkaRamuhCardObjectiveId],
     missableIds: [ipsensTaharkaStealsMissableId],
     cutoffIds: [ipsensTaharkaStealsCutoffId],
@@ -2688,16 +2688,16 @@ const ipsensCastleEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.ipsens-castle.initial-area-pool", "encounter.ipsens-castle.stairwell-lift-pool", "encounter.ipsens-castle.treasure-hunting-pool"],
     stats: sourcedStats([["level", 44], ["HP", 6977], ["MP", 1623], ["EXP", 15181], ["AP", 3], ["Gil", 1984]], [enemyListSourceId]),
     steals: [
-      sourcedLoot("common", "game-item.ore", [enemyListSourceId]),
-      sourcedLoot("uncommon", "game-item.tent", [enemyListSourceId]),
+      sourcedLoot("common", "game-item.ore", [enemyListSourceId, "rpgclassics-bestiary-c-g"]),
+      sourcedLoot("uncommon", "game-item.tent", [enemyListSourceId, "rpgclassics-bestiary-c-g"]),
       sourcedLoot("semi-rare", null, [enemyListSourceId], "Nothing"),
-      sourcedLoot("rare", "game-item.ether", [enemyListSourceId]),
+      sourcedLoot("rare", "game-item.ether", [enemyListSourceId, "rpgclassics-bestiary-c-g"]),
     ],
     drops: [
       sourcedLoot("always", null, [enemyListSourceId], "Nothing"),
-      sourcedLoot("common", "game-item.opal", [enemyListSourceId]),
-      sourcedLoot("uncommon", "game-item.ether", [enemyListSourceId]),
-      sourcedLoot("rare", "game-item.opal", [enemyListSourceId]),
+      sourcedLoot("common", "game-item.opal", [enemyListSourceId, "rpgclassics-bestiary-c-g"]),
+      sourcedLoot("uncommon", "game-item.ether", [enemyListSourceId, "rpgclassics-bestiary-c-g"]),
+      sourcedLoot("rare", "game-item.opal", [enemyListSourceId, "rpgclassics-bestiary-c-g"]),
     ],
     facts: [
       sourcedFact("type", "Beast", [enemyListSourceId]),
@@ -2710,8 +2710,8 @@ const ipsensCastleEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Auto-Life", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891", "jegged-ipsens-castle"], objectiveIds: [ipsensCastleBlueMagicObjectiveId] }],
     strategies: [{ title: "Learn Auto-Life if Quina still needs it", detail: "Use Eat on Cerberus before defeating it if Auto-Life is missing. Flame removes 30% of a target's maximum HP, so heal through that fixed damage alongside Firaga and Strike.", sourceIds: ipsensCastleEnemySources }],
     routeObjectiveIds: [ipsensCastleBlueMagicObjectiveId],
-    notes: ["GameFAQs records Cerberus's card as Cerberus. Item drop slots follow the enemy table; no acquisition odds are inferred here."],
-  }, ipsensCastleChapterId, ipsensCastleEnemySources),
+    notes: ["GameFAQs records Cerberus's card as Cerberus. RPGClassics corroborates the six item identities without assigning slot tiers; GameFAQs supplies the tiers. No acquisition odds are inferred here."],
+  }, ipsensCastleChapterId, [...ipsensCastleEnemySources, "rpgclassics-bestiary-c-g"]),
   chapterEnemy({
     id: "enemy.gargoyle",
     name: "Gargoyle",
@@ -2778,7 +2778,7 @@ const ipsensCastleEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Defeat Tonberry before it reaches the party", detail: "Use strong attacks against Tonberry while it advances. If it reaches a character, Knife can deal 9,999 damage or Everyone's Grudge can scale with the number of Tonberries defeated. The sources disagree on HP by 1 and on whether Ice is a weakness.", sourceIds: [enemyListSourceId, "rpgclassics-bestiary-t-z", "elitegrindlab-ipsens-castle"] }],
     routeObjectiveIds: [],
     notes: ["GameFAQs reports 7,887 HP and no elemental weakness; RPGClassics reports 7,886 HP and Ice weakness. Both source readings are retained. GameFAQs and RPGClassics list a Tonberry card drop; RPGClassics also lists Tonberry in Memoria, while this profile is scoped to its Ipsen encounter."],
-  }, ipsensCastleChapterId, ipsensCastleEnemySources),
+  }, ipsensCastleChapterId, [...ipsensCastleEnemySources, "rpgclassics-bestiary-t-z"]),
   chapterEnemy({
     id: "enemy.veteran",
     name: "Veteran",
@@ -2818,7 +2818,7 @@ const ipsensCastleEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Use Eat for Doom and protect against status attacks", detail: "If Quina still needs Doom, use Eat on Veteran before finishing it. Its attacks include Blaster, Doom, and Roulette; Wind, Water, and Holy are listed weaknesses, while Earth is nullified and Lightning and Shadow are halved.", sourceIds: ipsensCastleEnemySources }],
     routeObjectiveIds: [ipsensCastleBlueMagicObjectiveId],
     notes: ["GameFAQs reports 1,672 MP; RPGClassics reports 1,627 MP. Other shared listed stats agree, and both list Veteran as its card. GameFAQs also lists Veteran in Memoria; this record now links that separate Doom opportunity to Memoria's late-screen enemy pool."],
-  }, ipsensCastleChapterId, [...ipsensCastleEnemySources, "gamefaqs-memoria-71891"]),
+  }, ipsensCastleChapterId, [...ipsensCastleEnemySources, "rpgclassics-bestiary-t-z", "gamefaqs-memoria-71891"]),
   chapterBoss({
     id: "enemy.taharka",
     name: "Taharka",
@@ -2866,7 +2866,7 @@ const ipsensCastleEnemyRecords: EnemyRecord[] = [
     },
     routeObjectiveIds: [ipsensCastleMirrorsObjectiveId, ipsensTaharkaStealsObjectiveId, ipsensTaharkaRamuhCardObjectiveId],
     notes: ["GameFAQs and RPGClassics agree on Level 46, 29,186 HP, 1,776 MP, 0 EXP, and 8,092 Gil; GameFAQs also lists 11 AP. GameFAQs names a Ramuh Card drop while RPGClassics records Ramuh in its card field. GameFAQs and RPGClassics label Orichalcon Semi-Rare, while Jegged calls it Rare and reports 6% per connected attempt; no rate is normalized. Published references inspected here do not support the generic HP-variance note previously attached to the Taharka steal warning."],
-  }, ipsensCastleChapterId, ipsensCastleEnemySources, [ipsensTaharkaStealsMissableId], [ipsensTaharkaStealsCutoffId]),
+  }, ipsensCastleChapterId, [...ipsensCastleEnemySources, "rpgclassics-bestiary-t-z"], [ipsensTaharkaStealsMissableId], [ipsensTaharkaStealsCutoffId]),
 ];
 
 const earthGuardianEncounters: EnemyEncounter[] = [
@@ -4100,13 +4100,13 @@ const disc4WorldMapEnemyRecords: EnemyRecord[] = [
     encounterIds: [],
     stats: disc4WorldMapStats([["level", 14], ["HP", 899], ["MP", 464], ["EXP", 787], ["AP", 2], ["Gil", 347]], "rpgclassics-bestiary-a-c"),
     steals: [
-      sourcedLoot("common", "game-item.potion", [enemyListSourceId, "opatil-steal-list"]),
-      sourcedLoot("uncommon", "game-item.tent", [enemyListSourceId, "opatil-steal-list"]),
+      sourcedLoot("common", "game-item.potion", [enemyListSourceId, "rpgclassics-bestiary-a-c", "opatil-steal-list"]),
+      sourcedLoot("uncommon", "game-item.tent", [enemyListSourceId, "rpgclassics-bestiary-a-c", "opatil-steal-list"]),
       enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", null, "Nothing"),
     ],
     drops: [
-      sourcedLoot("always", "game-item.phoenix-down", [enemyListSourceId, "opatil-drop-list"]),
-      sourcedLoot("common", "game-item.ore", [enemyListSourceId, "opatil-drop-list"]),
+      sourcedLoot("always", "game-item.phoenix-down", [enemyListSourceId, "rpgclassics-bestiary-a-c", "opatil-drop-list"]),
+      sourcedLoot("common", "game-item.ore", [enemyListSourceId, "rpgclassics-bestiary-a-c", "opatil-drop-list"]),
       enemyLoot("uncommon", null, "Nothing"), enemyLoot("rare", null, "Nothing"),
     ],
     facts: [
@@ -4183,8 +4183,8 @@ const disc4WorldMapEnemyRecords: EnemyRecord[] = [
     name: "Hecteyes",
     encounterIds: [],
     stats: disc4WorldMapStats([["level", 51], ["HP", 9567], ["MP", 2033], ["EXP", 17096], ["AP", 3], ["Gil", 2049]], "rpgclassics-kraken-bestiary"),
-    steals: [enemyLoot("common", "game-item.hi-potion"), enemyLoot("uncommon", "game-item.vaccine"), enemyLoot("semi-rare", "game-item.phoenix-pinion"), enemyLoot("rare", null, "Nothing")],
-    drops: [enemyLoot("always", null, "Nothing"), enemyLoot("common", "game-item.phoenix-down"), enemyLoot("uncommon", "game-item.vaccine"), enemyLoot("rare", "game-item.ether")],
+    steals: [sourcedLoot("common", "game-item.hi-potion", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), sourcedLoot("uncommon", "game-item.vaccine", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), sourcedLoot("semi-rare", "game-item.phoenix-pinion", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), enemyLoot("rare", null, "Nothing")],
+    drops: [enemyLoot("always", null, "Nothing"), sourcedLoot("common", "game-item.phoenix-down", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), sourcedLoot("uncommon", "game-item.vaccine", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), sourcedLoot("rare", "game-item.ether", [enemyListSourceId, "rpgclassics-kraken-bestiary"])],
     facts: [
       enemyFact("type", "Demon and Undead"),
       enemyFact("elemental-weakness", "Fire and Holy"),
@@ -4202,8 +4202,8 @@ const disc4WorldMapEnemyRecords: EnemyRecord[] = [
     name: "Land Worm",
     encounterIds: ["encounter.picking-up-trail.kiera-desert-sand-pool"],
     stats: disc4WorldMapStats([["level", 29], ["HP", 5296], ["MP", 997], ["EXP", 5151], ["AP", 3], ["Gil", 1316]], "rpgclassics-kraken-bestiary"),
-    steals: [enemyLoot("common", "game-item.ore"), enemyLoot("uncommon", "game-item.hi-potion"), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", "game-item.phoenix-pinion")],
-    drops: [enemyLoot("always", "game-item.ore"), enemyLoot("common", "game-item.hi-potion"), enemyLoot("uncommon", "game-item.phoenix-down"), enemyLoot("rare", "game-item.ether")],
+    steals: [sourcedLoot("common", "game-item.ore", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), sourcedLoot("uncommon", "game-item.hi-potion", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), enemyLoot("semi-rare", null, "Nothing"), sourcedLoot("rare", "game-item.phoenix-pinion", [enemyListSourceId, "rpgclassics-kraken-bestiary"])],
+    drops: [sourcedLoot("always", "game-item.ore", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), sourcedLoot("common", "game-item.hi-potion", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), sourcedLoot("uncommon", "game-item.phoenix-down", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), sourcedLoot("rare", "game-item.ether", [enemyListSourceId, "rpgclassics-kraken-bestiary"])],
     facts: [
       enemyFact("type", "Bug"),
       enemyFact("elemental-weakness", "None listed"),
@@ -4249,8 +4249,8 @@ const disc4WorldMapEnemyRecords: EnemyRecord[] = [
     name: "Mistodon [B]",
     encounterIds: [],
     stats: disc4WorldMapStats([["level", 56], ["HP", 11434], ["MP", 2301], ["EXP", 24276], ["AP", 2], ["Gil", 2023]], "rpgclassics-kraken-bestiary"),
-    steals: [enemyLoot("common", "game-item.ore"), enemyLoot("uncommon", "game-item.hi-potion"), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", null, "Nothing")],
-    drops: [enemyLoot("always", null, "Nothing"), enemyLoot("common", "game-item.peridot"), enemyLoot("uncommon", "game-item.ether"), enemyLoot("rare", null, "Nothing")],
+    steals: [sourcedLoot("common", "game-item.ore", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), sourcedLoot("uncommon", "game-item.hi-potion", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", null, "Nothing")],
+    drops: [enemyLoot("always", null, "Nothing"), sourcedLoot("common", "game-item.peridot", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), sourcedLoot("uncommon", "game-item.ether", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), enemyLoot("rare", null, "Nothing")],
     facts: [
       enemyFact("type", "Undead"),
       enemyFact("elemental-weakness", "Fire and Holy"),
@@ -4398,8 +4398,8 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
       { field: "HP", value: 12658, sourceIds: [enemyListSourceId, "elitegrindlab-pandemonium"], verification: "cross-checked" },
       ...enemyStats([["MP", 2479], ["EXP", 32073], ["AP", 4], ["Gil", 2604]]),
     ],
-    steals: [sourcedLoot("common", "game-item.garnet", [enemyListSourceId, "rpgclassics-bestiary-a-c"]), enemyLoot("uncommon", "game-item.vaccine"), enemyLoot("semi-rare", "game-item.phoenix-pinion"), enemyLoot("rare", "game-item.phoenix-pinion")],
-    drops: [enemyLoot("always", null, "Nothing"), sourcedLoot("common", "game-item.garnet", [enemyListSourceId, "rpgclassics-bestiary-a-c"]), enemyLoot("uncommon", "game-item.vaccine"), enemyLoot("rare", null, "Nothing")],
+    steals: [sourcedLoot("common", "game-item.garnet", [enemyListSourceId, "rpgclassics-bestiary-a-c"]), sourcedLoot("uncommon", "game-item.vaccine", [enemyListSourceId, "rpgclassics-bestiary-a-c"]), sourcedLoot("semi-rare", "game-item.phoenix-pinion", [enemyListSourceId, "rpgclassics-bestiary-a-c"]), sourcedLoot("rare", "game-item.phoenix-pinion", [enemyListSourceId, "rpgclassics-bestiary-a-c"])],
+    drops: [enemyLoot("always", null, "Nothing"), sourcedLoot("common", "game-item.garnet", [enemyListSourceId, "rpgclassics-bestiary-a-c"]), sourcedLoot("uncommon", "game-item.vaccine", [enemyListSourceId, "rpgclassics-bestiary-a-c"]), enemyLoot("rare", null, "Nothing")],
     facts: [
       enemyFact("type", "Aerial and Bug"),
       enemyFact("elemental-weakness", "Wind"),
@@ -5401,7 +5401,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     ],
     steals: [
       {
-        ...sourcedLoot("common", "game-item.elixir", ["gamefaqs-memoria-71891", "gamefaqs-monster-list-20490", "opatil-steal-list"]),
+        ...sourcedLoot("common", "game-item.elixir", ["gamefaqs-memoria-71891", "gamefaqs-monster-list-20490", "rpgclassics-kraken-bestiary", "opatil-steal-list"]),
         note: "The older GameFAQs Monster List calls this Very Common; the newer Memoria walkthrough calls the shared tentacle steal Common. The profile normalizes the slot to Common.",
       },
     ],

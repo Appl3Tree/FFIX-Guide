@@ -8016,6 +8016,35 @@ for (const [enemyId, method, slotName, itemId] of ipsensCastleLootExpectations) 
     errors.push(`Ipsen's Castle ${enemyId} ${method} slot ${slotName} must link its exact item to every matching room pool with source provenance and KO/drop rules.`);
   }
 }
+const rpgClassicsIdentityChecks = [
+  { enemyId: "enemy.bandersnatch", sourceId: "rpgclassics-bestiary-a-c", expected: 4 },
+  { enemyId: "enemy.cerberus", sourceId: "rpgclassics-bestiary-c-g", expected: 6 },
+  { enemyId: "enemy.hecteyes", sourceId: "rpgclassics-kraken-bestiary", expected: 6 },
+  { enemyId: "enemy.land-worm", sourceId: "rpgclassics-kraken-bestiary", expected: 7 },
+  { enemyId: "enemy.mistodon-b", sourceId: "rpgclassics-kraken-bestiary", expected: 4 },
+  { enemyId: "enemy.abadon-b", sourceId: "rpgclassics-bestiary-a-c", expected: 6 },
+] as const;
+for (const { enemyId, sourceId, expected } of rpgClassicsIdentityChecks) {
+  const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+  const slots = [...(enemy?.steals ?? []), ...(enemy?.drops ?? [])].filter((slot) => slot.itemId);
+  if (slots.length !== expected || slots.some((slot) => !slot.sourceIds.includes(sourceId) || !slot.sourceIds.includes("gamefaqs-enemy-list-71891"))) {
+    errors.push(`${enemyId} must preserve ${expected} RPGClassics item identities while GameFAQs supplies exact slot tiers.`);
+  }
+}
+const ipsensSourceScopes = [
+  ["enemy.agares", "rpgclassics-bestiary-a-c"],
+  ["enemy.cerberus", "rpgclassics-bestiary-c-g"],
+  ["enemy.gargoyle", "rpgclassics-bestiary-c-g"],
+  ["enemy.tonberry", "rpgclassics-bestiary-t-z"],
+  ["enemy.veteran", "rpgclassics-bestiary-t-z"],
+] as const;
+for (const [enemyId, expectedSourceId] of ipsensSourceScopes) {
+  const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+  const wrongRpgClassicsSources = (enemy?.sourceIds ?? []).filter((sourceId) => sourceId.startsWith("rpgclassics-bestiary-") && sourceId !== expectedSourceId);
+  if (!enemy?.sourceIds.includes(expectedSourceId) || wrongRpgClassicsSources.length) {
+    errors.push(`${enemyId} must cite only its alphabetically matching RPGClassics bestiary page.`);
+  }
+}
 const ipsensGemDropSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.ipsens-castle")?.sections
   .find((section) => section.id === "ipsens-enemies-and-blue-magic");
 const ipsensGemDropStep = ipsensGemDropSection?.steps.find((step) => step.id === "ipsens-optional-gem-drops");
@@ -13616,6 +13645,7 @@ if (
   !krakenLeftElixirSlot?.note?.includes("Very Common") ||
   !krakenLeftElixirSlot?.note?.includes("normalizes") ||
   !krakenLeftElixirSlot?.sourceIds.includes("gamefaqs-monster-list-20490") ||
+  !krakenLeftElixirSlot?.sourceIds.includes("rpgclassics-kraken-bestiary") ||
   !krakenRightWingEdgeSlot ||
   krakenRightWingEdgeSlot.itemId !== "game-item.elixir" ||
   !krakenRightWingEdgeSlot.note?.includes("Wing Edge") ||

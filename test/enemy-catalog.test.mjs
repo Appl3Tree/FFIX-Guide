@@ -997,6 +997,47 @@ test("RPGClassics cross-checks all Grand Dragon loot identities without supplyin
     assert.ok(slot.sourceIds.includes("gamefaqs-enemy-list-71891"));
   }
 });
+test("registered RPGClassics item identities stay on the correct enemy pages without supplying tiers", () => {
+  const checks = [
+    ["enemy.bandersnatch", "rpgclassics-bestiary-a-c", 4],
+    ["enemy.cerberus", "rpgclassics-bestiary-c-g", 6],
+    ["enemy.hecteyes", "rpgclassics-kraken-bestiary", 6],
+    ["enemy.land-worm", "rpgclassics-kraken-bestiary", 7],
+    ["enemy.mistodon-b", "rpgclassics-kraken-bestiary", 4],
+    ["enemy.abadon-b", "rpgclassics-bestiary-a-c", 6],
+  ];
+  for (const [enemyId, sourceId, expected] of checks) {
+    const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    const slots = [...(enemy?.steals ?? []), ...(enemy?.drops ?? [])].filter((entry) => entry.itemId);
+    assert.equal(slots.length, expected, enemyId);
+    for (const slot of slots) {
+      assert.ok(slot.sourceIds.includes(sourceId), `${enemyId} ${slot.slot} lacks ${sourceId}`);
+      assert.ok(slot.sourceIds.includes("gamefaqs-enemy-list-71891"), `${enemyId} ${slot.slot} lacks GameFAQs tier provenance`);
+    }
+  }
+
+  const ipsensScopes = [
+    ["enemy.agares", "rpgclassics-bestiary-a-c"],
+    ["enemy.cerberus", "rpgclassics-bestiary-c-g"],
+    ["enemy.gargoyle", "rpgclassics-bestiary-c-g"],
+    ["enemy.tonberry", "rpgclassics-bestiary-t-z"],
+    ["enemy.veteran", "rpgclassics-bestiary-t-z"],
+  ];
+  for (const [enemyId, sourceId] of ipsensScopes) {
+    const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    assert.deepEqual(enemy?.sourceIds.filter((id) => id.startsWith("rpgclassics-bestiary-")).sort(), [sourceId]);
+  }
+});
+
+test("Kraken Left Tentacle retains RPGClassics Elixir identity without borrowing its slot label", () => {
+  const enemy = enemyRecords.find((entry) => entry.id === "enemy.kraken-left-tentacle");
+  const slot = enemy?.steals.find((entry) => entry.slot === "common" && entry.itemId === "game-item.elixir");
+  assert.ok(slot?.sourceIds.includes("rpgclassics-kraken-bestiary"));
+  assert.ok(slot?.sourceIds.includes("gamefaqs-monster-list-20490"));
+  assert.match(slot?.note ?? "", /Very Common/);
+  assert.match(slot?.note ?? "", /normalizes/);
+});
+
 
 
 

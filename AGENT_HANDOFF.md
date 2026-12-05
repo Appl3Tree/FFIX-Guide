@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-04
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** B04/B05 Grand Dragon loot identity reconciliation (286/286 tests passing)
+- **Latest content/QA milestone:** B04/B05 registered RPGClassics loot/source-scope reconciliation (288/288 tests passing)
 
 ## Goal and constraints
 
@@ -14,13 +14,13 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 ## Remote and local state
 
-`origin/main` contains work through `3c9a5bb`; local `main` includes milestones through `59dc338` plus this milestone commit. Do not redo the remote merge, and do not push or run GitHub Actions unless requested.
+`origin/main` contains work through `3c9a5bb`; local `main` includes milestones through `68d86ef` plus this milestone commit. Do not redo the remote merge, and do not push or run GitHub Actions unless requested.
 
 ## Latest completed content and verification work
 
-1. **Grand Dragon loot provenance (`src/data/enemies.ts`):** Added `rpgclassics-bestiary-c-g` identity evidence to all six item-bearing steal/drop slots, including both Ether drop slots. GameFAQs remains the exact tier source.
-2. **Audit/test coverage:** Added source-role guards in `scripts/audit-data.ts` and `test/enemy-catalog.test.mjs`. Existing paths already cited RPGClassics and preserve Popos Heights/Disc IV encounter scopes.
-3. **Scope:** Catalog totals and availability did not change; no exact formations, encounter rates, or current-release behavior are inferred from the source.
+1. **Registered loot provenance (`src/data/enemies.ts`):** Linked RPGClassics identity evidence to 33 item-bearing slots across Bandersnatch, Cerberus, Hecteyes, Land Worm, Mistodon [B], and Abadon [B], plus Kraken Left Tentacle's Elixir slot. GameFAQs retains exact tier/side scope; Opa-Til retains reported-rate scope.
+2. **Ipsen source correction:** Removed the shared T–Z bestiary source from Agares, Cerberus, and Gargoyle. Ipsen profiles now cite only their alphabetically matching RPGClassics pages; Taharka retains T–Z explicitly.
+3. **Audit/test coverage:** Added source-role, exact-page, and Kraken normalization guards. Existing acquisition paths already carried the correct item-identity sources, so catalog counts, availability, and encounter scope are unchanged. No gameplay/current-release verification occurred.
 
 ## Checks already run
 
@@ -28,7 +28,7 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 - `npm run audit:data` — passed with 0 errors and 191 coverage warnings (44 partial chapters, 144 missables, 1,038 objectives, 647 sources, 332 partial items, 2,404 acquisition paths, 170 partial enemies, 245 encounters, 802/802 item-bearing enemy slots linked).
 - `npm run typecheck` — passed.
 - `npm run lint` — passed.
-- `npm test` — passed (286/286 tests, 0 failures).
+- `npm test` — passed (288/288 tests, 0 failures).
 - `npm run build` — passed (`ReferenceView` 117.58 kB / 24.66 kB gzip; `TetraMasterReference` 7.32 kB / 2.74 kB gzip; main 1,237.44 kB / 265.41 kB gzip; items 1,789.02 kB / 244.49 kB gzip; Vite large-chunk advisory remains).
 - `git diff --check` — passed.
 - Browser/accessibility audit (`npm run test:a11y`; Playwright browsers not cached here), gameplay, and release checks were not run.

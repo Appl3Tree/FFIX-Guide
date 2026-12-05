@@ -1,3 +1,5 @@
+**Latest B04/B05 registered RPGClassics loot/source-scope reconciliation (2026-12-04):** Added RPGClassics identity provenance to 33 item-bearing Bandersnatch/Cerberus/Hecteyes/Land Worm/Mistodon [B]/Abadon [B] slots and Kraken Left Tentacle's Elixir. Fixed Ipsen's shared T–Z source leak so each profile cites only its matching alphabetic page. GameFAQs tiers and Opa-Til rates remain distinct. Audit/test guards pass with 288/288 tests and 802/802 linked slots.
+
 **Latest B04/B05 Grand Dragon loot identity reconciliation (2026-12-04):** Added RPGClassics identity provenance to all six item-bearing slots while retaining GameFAQs tiers and existing encounter-scope caveats. Audit/test guards pass with 286/286 tests and 802/802 linked slots.
 
 **Latest B04/B05 Vepal Green loot identity reconciliation (2026-12-04):** Added RPGClassics identity provenance to all five item-bearing slots, retaining GameFAQs tiers and the Green/Red variant boundary. Existing paths already cite RPGClassics. Audit/test guards pass with 285/285 tests and 802/802 linked slots.
@@ -1284,6 +1286,7 @@ Alexandria North Street count review: added Kyokugen's Japanese town map, which 
 - **Dependencies:** B01 and B06.
 
 ### B04 — Build the enemy, encounter, and boss reference
+- **Latest milestone (2026-12-04):** Reconciled 33 registered RPGClassics item identities plus Kraken Left Tentacle's Elixir, and corrected Ipsen's shared T–Z source leak so each enemy cites its matching alphabetic page; audit/test guards pass with 288/288 tests.
 - **Latest milestone (2026-12-04):** Linked RPGClassics item identities to all six Grand Dragon loot slots while preserving GameFAQs tier scope and existing encounter caveats; audit/test guards pass with 286/286 tests.
 - **Latest milestone (2026-12-04):** Linked RPGClassics item identities to all five Vepal Green loot slots while preserving GameFAQs tier scope and the separate Red Vepal profile; audit/test guards pass with 285/285 tests.
 - **Latest milestone (2026-12-04):** Linked four matching RPGClassics Gigan Octopus loot identities while preserving its Ether-versus-Hi-Potion drop conflict and GameFAQs tier scope; audit/test guards pass with 284/284 tests.
