@@ -96,6 +96,19 @@ test("King Leo stage record preserves the forced formation, empty loot, and HP c
   }
   assert.equal(enemyRecords.find((entry) => entry.id === "enemy.zenero-stage")?.stats.every((claim) => claim.verification === "cross-checked"), true);
 });
+test("Steiner's stage rematch models the fixed Knight components without inventing AP or loot", () => {
+  const encounter = enemyEncounters.find((entry) => entry.id === "encounter.alexandria.steiner-stage-rematch");
+  assert.deepEqual(encounter?.formation, [{ enemyId: "enemy.steiner-stage-rematch", quantity: 1 }, { enemyId: "enemy.haagen-stage", quantity: 1 }, { enemyId: "enemy.weimar-stage", quantity: 1 }]);
+  for (const [id, hp] of [["enemy.steiner-stage-rematch", 167], ["enemy.haagen-stage", 33], ["enemy.weimar-stage", 38]]) {
+    const component = enemyRecords.find((entry) => entry.id === id);
+    assert.equal(component?.kind, "boss");
+    assert.equal(component?.stats.find((claim) => claim.field === "HP")?.value, hp);
+    assert.equal(component?.stats.some((claim) => claim.field === "AP"), false);
+    assert.deepEqual(component?.steals, []);
+    assert.deepEqual(component?.drops, []);
+  }
+  assert.match(enemyRecords.find((entry) => entry.id === "enemy.haagen-stage")?.strategies[0]?.detail ?? "", /flee/);
+});
 
 test("Cleyra Antlion preparation is shared by the bestiary and pre-fight chapter section", () => {
   const antlion = enemyRecords.find((entry) => entry.id === "enemy.antlion-cleyra");
@@ -1852,7 +1865,7 @@ test("remaining single-source boss stats stay single-source only where published
 test("catalog-wide single-source stat boundaries stay limited to documented AP, friendly-form, arena-form, omitted-field, and FFWiki-only new-enemy claims", () => {
   const newlyAddedWikiOnlyEnemyIds = new Set([
     "enemy.type-c", "enemy.epitaph", "enemy.yan", "enemy.ring-leader", "enemy.armodullahan", "enemy.king-leo-stage", "enemy.benero-stage",
-    "enemy.zidane-mirror", "enemy.dagger-mirror", "enemy.vivi-mirror", "enemy.steiner-mirror",
+    "enemy.steiner-stage-rematch", "enemy.haagen-stage", "enemy.weimar-stage", "enemy.zidane-mirror", "enemy.dagger-mirror", "enemy.vivi-mirror", "enemy.steiner-mirror",
     "enemy.freya-mirror", "enemy.quina-mirror", "enemy.eiko-mirror", "enemy.amarant-mirror",
     "enemy.ragtime-mouse", "enemy.ragtime-true", "enemy.ragtime-false",
     "enemy.sand-golem",
@@ -1865,7 +1878,7 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
   const grouped = Object.fromEntries(Object.entries(Object.groupBy(baselineClaims, ({ enemy }) => `${enemy.kind}:${enemy.chapterId.split(".")[0]}`))
     .map(([key, entries]) => [key, entries.length]));
   assert.equal(baselineClaims.length, 71);
-  assert.equal(newWikiOnlyClaims.length, 71);
+  assert.equal(newWikiOnlyClaims.length, 86);
   assert.ok(newWikiOnlyClaims.every(({ stat }) => stat.sourceIds.length === 1 && stat.sourceIds[0].startsWith("ffwiki-")));
   const ringLeader = enemyRecords.find((entry) => entry.id === "enemy.ring-leader");
   for (const [field, value] of [["level", 51], ["HP", 9569]]) {

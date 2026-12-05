@@ -1,3 +1,8 @@
+## Steiner/Haagen/Weimar Prima Vista stage-rematch slice (2026-12-05)
+
+- Final Fantasy Wiki's Steiner #6, Haagen, and Weimar tables establish the fixed second stage formation: Steiner 1/167/620/0/355, Haagen 1/33/673/0/72, and Weimar 1/38/721/0/73 (Level/HP/MP/EXP/Gil).
+- The tables show no AP value and no steal/drop item. Haagen and Weimar flee after physical attacks. The stage form remains separate from Steiner #5 Pole Room and #9 final escape forms; no current-release behavior is claimed.
+
 ## Prima Vista King Leo/Zenero/Benero stage-trio completion (2026-12-05)
 
 - Final Fantasy Wiki's three component pages identify the forced Prima Vista stage formation and individually list King Leo (Level 1, 186 HP, 373 MP), Zenero (1/32/149), and Benero (1/28/149), with 0 EXP/Gil, blank AP, no loot, no rewards, no escape, and non-damaging SFX.

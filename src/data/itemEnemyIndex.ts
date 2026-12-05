@@ -1163,6 +1163,44 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "drops": []
   },
   {
+    "id": "enemy.steiner-stage-rematch",
+    "name": "Steiner (Prima Vista stage rematch)",
+    "sourceIds": [
+      "ffwiki-steiner-stage-rematch",
+      "ffwiki-haagen-stage",
+      "ffwiki-weimar-stage"
+    ],
+    "encounterIds": [
+      "encounter.alexandria.steiner-stage-rematch"
+    ],
+    "steals": [],
+    "drops": []
+  },
+  {
+    "id": "enemy.haagen-stage",
+    "name": "Haagen (Prima Vista stage)",
+    "sourceIds": [
+      "ffwiki-haagen-stage"
+    ],
+    "encounterIds": [
+      "encounter.alexandria.steiner-stage-rematch"
+    ],
+    "steals": [],
+    "drops": []
+  },
+  {
+    "id": "enemy.weimar-stage",
+    "name": "Weimar (Prima Vista stage)",
+    "sourceIds": [
+      "ffwiki-weimar-stage"
+    ],
+    "encounterIds": [
+      "encounter.alexandria.steiner-stage-rematch"
+    ],
+    "steals": [],
+    "drops": []
+  },
+  {
     "id": "enemy.prison-cage-garnet",
     "name": "Prison Cage (Garnet)",
     "sourceIds": [
@@ -15928,6 +15966,31 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
       },
       {
         "enemyId": "enemy.benero-stage",
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": "encounter.alexandria.steiner-stage-rematch",
+    "chapterId": "disc-1.alexandria",
+    "location": "Prima Vista stage after Vivi and Garnet join",
+    "sourceIds": [
+      "ffwiki-steiner-stage-rematch",
+      "ffwiki-haagen-stage",
+      "ffwiki-weimar-stage",
+      "gamefaqs-alexandria-71891"
+    ],
+    "formation": [
+      {
+        "enemyId": "enemy.steiner-stage-rematch",
+        "quantity": 1
+      },
+      {
+        "enemyId": "enemy.haagen-stage",
+        "quantity": 1
+      },
+      {
+        "enemyId": "enemy.weimar-stage",
         "quantity": 1
       }
     ]

@@ -1,3 +1,5 @@
+**Latest B04 Steiner stage-rematch trio (2026-12-05):** The second Prima Vista stage encounter and its three component records are now modeled. Steiner’s three opening forms remain distinct; no AP or loot was invented.
+
 **Latest B04 Prima Vista stage-trio completion (2026-12-05):** The full fixed Prima Vista stage trio is now modeled as three separate boss records in one encounter. King Leo HP remains disputed; Benero remains single-source; no AP/loot claims were inferred.
 
 **Latest B04 King Leo stage-boss slice (2026-12-05):** King Leo is now an explicit Prima Vista stage-boss record with a fixed encounter, no loot/rewards, no scalar AP, and preserved 186/188 HP source conflict. Benero/Zenero remain outside the modeled roster.

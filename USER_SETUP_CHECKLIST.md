@@ -1,3 +1,5 @@
+**Latest B04 Steiner stage-rematch trio (2026-12-05):** No owner setup changed. Added source-only stage-rematch records with strict blank-AP/no-loot boundaries; no gameplay occurred.
+
 **Latest B04 Prima Vista stage-trio completion (2026-12-05):** No owner setup changed. All three forced stage components are now modeled with source boundaries preserved; no gameplay occurred.
 
 **Latest B04 King Leo stage-boss slice (2026-12-05):** No owner setup changed. Added a source-only stage-boss record with explicit HP conflict; no gameplay occurred.

@@ -2331,6 +2331,31 @@ export const sources = [
   },
 
   {
+    id: "ffwiki-steiner-stage-rematch",
+    title: "Steiner (boss) — stage form #6",
+    publisher: "Final Fantasy Wiki",
+    url: "https://finalfantasy.fandom.com/wiki/Steiner_(boss)",
+    accessed: "2026-12-05",
+    notes: "The #6 stage-form table immediately preceding the Haagen formation entry reports Steiner at Level 1, 167 HP, 620 MP, 0 EXP, and 355 Gil, with no displayed AP, no steals/drops, and no escape. It is distinct from the #5 Pole Room and #9 final-escape Steiner forms.",
+  },
+  {
+    id: "ffwiki-haagen-stage",
+    title: "Haagen (boss)",
+    publisher: "Final Fantasy Wiki",
+    url: "https://finalfantasy.fandom.com/wiki/Haagen_(boss)",
+    accessed: "2026-12-05",
+    notes: "Stage-battle profile reporting Haagen at Level 1, 33 HP, 673 MP, 0 EXP, and 72 Gil with no displayed AP and nothing to steal/drop. It identifies the fixed formation Haagen + Steiner + Weimar and says one physical attack makes Haagen flee.",
+  },
+  {
+    id: "ffwiki-weimar-stage",
+    title: "Weimar (boss)",
+    publisher: "Final Fantasy Wiki",
+    url: "https://finalfantasy.fandom.com/wiki/Weimar_(boss)",
+    accessed: "2026-12-05",
+    notes: "Stage-battle profile reporting Weimar at Level 1, 38 HP, 721 MP, 0 EXP, and 73 Gil with no displayed AP and nothing to steal/drop. It identifies the fixed formation Haagen + Steiner + Weimar and says one physical attack normally makes Weimar flee.",
+  },
+
+  {
     id: "ffwiki-prison-cage",
     title: "Prison Cage",
     publisher: "Final Fantasy Wiki",

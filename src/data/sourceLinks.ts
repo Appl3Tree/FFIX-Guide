@@ -1751,6 +1751,24 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://finalfantasy.fandom.com/wiki/Benero_(boss)"
   },
   {
+    "id": "ffwiki-steiner-stage-rematch",
+    "title": "Steiner (boss) — stage form #6",
+    "publisher": "Final Fantasy Wiki",
+    "url": "https://finalfantasy.fandom.com/wiki/Steiner_(boss)"
+  },
+  {
+    "id": "ffwiki-haagen-stage",
+    "title": "Haagen (boss)",
+    "publisher": "Final Fantasy Wiki",
+    "url": "https://finalfantasy.fandom.com/wiki/Haagen_(boss)"
+  },
+  {
+    "id": "ffwiki-weimar-stage",
+    "title": "Weimar (boss)",
+    "publisher": "Final Fantasy Wiki",
+    "url": "https://finalfantasy.fandom.com/wiki/Weimar_(boss)"
+  },
+  {
     "id": "ffwiki-prison-cage",
     "title": "Prison Cage",
     "publisher": "Final Fantasy Wiki",
