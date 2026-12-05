@@ -3817,5 +3817,45 @@ export const sourceLinks: SourceLink[] = [
     "id": "ffwiki-armodullahan",
     "title": "Armodullahan (Final Fantasy IX)",
     "url": "https://finalfantasy.fandom.com/wiki/Armodullahan_(Final_Fantasy_IX)"
-  }
+  },
+  {
+    "id": "ffwiki-zidane-mirror",
+    "title": "Zidane (Mirror)",
+    "url": "https://finalfantasy.fandom.com/wiki/Zidane_(Mirror)"
+  },
+  {
+    "id": "ffwiki-dagger-mirror",
+    "title": "Dagger (Mirror)",
+    "url": "https://finalfantasy.fandom.com/wiki/Dagger_(Mirror)"
+  },
+  {
+    "id": "ffwiki-vivi-mirror",
+    "title": "Vivi (Mirror)",
+    "url": "https://finalfantasy.fandom.com/wiki/Vivi_(Mirror)"
+  },
+  {
+    "id": "ffwiki-steiner-mirror",
+    "title": "Steiner (Mirror)",
+    "url": "https://finalfantasy.fandom.com/wiki/Steiner_(Mirror)"
+  },
+  {
+    "id": "ffwiki-freya-mirror",
+    "title": "Freya (Mirror)",
+    "url": "https://finalfantasy.fandom.com/wiki/Freya_(Mirror)"
+  },
+  {
+    "id": "ffwiki-quina-mirror",
+    "title": "Quina (Mirror)",
+    "url": "https://finalfantasy.fandom.com/wiki/Quina_(Mirror)"
+  },
+  {
+    "id": "ffwiki-eiko-mirror",
+    "title": "Eiko (Mirror)",
+    "url": "https://finalfantasy.fandom.com/wiki/Eiko_(Mirror)"
+  },
+  {
+    "id": "ffwiki-amarant-mirror",
+    "title": "Amarant (Mirror)",
+    "url": "https://finalfantasy.fandom.com/wiki/Amarant_(Mirror)"
+  },
 ];

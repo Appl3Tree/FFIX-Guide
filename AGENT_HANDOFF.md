@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-05
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Strict provenance/factual correction for first missing-enemy slice (23 loot paths slot-scoped; Armodullahan 809 EXP stat-box value; 176 enemies, 251 encounters, 825/825 loot slots; 326/326 tests)
+- **Latest content/QA milestone:** Complete Oeilvert mirror-form slice (8 character forms; 184 enemies, 251 encounters, 874/874 loot slots, 2,487 paths, 799 sources; 327/327 tests)
 
 ## Goal and constraints
 
@@ -15,6 +15,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 ## Remote and local state
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `e79f21f` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+
+## Latest Oeilvert mirror-form milestone
+
+Added Zidane, Dagger, Vivi, Steiner, Freya, Quina, Eiko, and Amarant mirror forms as distinct source-scoped enemy records tied conditionally to Epitaph's Oeilvert pool. Added 49 exact steal/drop paths and replaced the four earlier aggregate Peridot routes. All shared mirror stats and ordered loot slots remain single-source to their exact Final Fantasy Wiki pages; no unsupported AP scalar is modeled. Dagger's form is explicitly later-return-only after her haircut, and the encounter does not claim all forms appear together. Current totals: 184 partial enemies, 251 encounters, 874/874 linked item slots, 2,487 item paths, and 799 sources. Regenerated references; 327/327 tests, lint, typecheck, 0-error audit (191 warnings), build, and diff check pass.
 
 ## Latest strict-provenance correction
 

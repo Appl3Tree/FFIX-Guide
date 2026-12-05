@@ -1,3 +1,11 @@
+## Complete Oeilvert mirror-form slice (2026-12-05)
+
+- Registered and read the exact Final Fantasy Wiki templates for Zidane, Dagger, Vivi, Steiner, Freya, Quina, Eiko, and Amarant mirror forms (799 total sources).
+- All eight share source-listed Level 32, 1,867 HP, 1,066 MP, 9,913 EXP, 2,218 Gil, Holy weakness, halved Shadow, and a declaration attack that deals 9,999 damage to the matching real character. No page displays scalar AP, so none is inferred.
+- Modeled every character-specific ordered steal/drop table and generated 49 conditional, slot-linked paths. Removed the prior four aggregate Quina/Vivi Peridot routes so each path now resolves to a real enemy ID and exact slot source.
+- Dagger's page uniquely says her mirror is unavailable during the first Oeilvert visit and appears only on a later Hilda Garde III return after her haircut; records and every Dagger-mirror path preserve that boundary. The shared encounter explicitly treats mirrors as conditional Epitaph summons, not simultaneous pool members.
+- Regenerated references; 327/327 tests, lint, typecheck, 0-error audit (191 warnings; 184 enemies; 251 encounters; 874/874 linked slots; 2,487 paths), build, and diff check pass. No gameplay or CrossOver access occurred.
+
 ## Strict provenance/factual correction for first missing-enemy slice (2026-12-05)
 
 - Re-read the exact Final Fantasy Wiki wikitext templates for Type C, Epitaph, Yan, Ring Leader, and Armodullahan. The earlier implementation over-attributed GameFAQs/route citations to stat and loot claims that were only inspected on those wiki tables.

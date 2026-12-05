@@ -4134,10 +4134,20 @@ const targetEnemyEncounters: EnemyEncounter[] = [
     chapterId: forgottenContinentChapterId,
     location: "Oeilvert planetarium and interior rooms",
     kind: "random-pool",
-    formation: [{ enemyId: "enemy.epitaph", quantity: null }],
-    sourceIds: ["gamefaqs-forgotten-continent-71891", "jegged-oeilvert", "ffwiki-epitaph"],
+    formation: [
+      { enemyId: "enemy.epitaph", quantity: null },
+      { enemyId: "enemy.zidane-mirror", quantity: null },
+      { enemyId: "enemy.dagger-mirror", quantity: null },
+      { enemyId: "enemy.vivi-mirror", quantity: null },
+      { enemyId: "enemy.steiner-mirror", quantity: null },
+      { enemyId: "enemy.freya-mirror", quantity: null },
+      { enemyId: "enemy.quina-mirror", quantity: null },
+      { enemyId: "enemy.eiko-mirror", quantity: null },
+      { enemyId: "enemy.amarant-mirror", quantity: null },
+    ],
+    sourceIds: ["gamefaqs-forgotten-continent-71891", "jegged-oeilvert", "ffwiki-epitaph", "ffwiki-zidane-mirror", "ffwiki-dagger-mirror", "ffwiki-vivi-mirror", "ffwiki-steiner-mirror", "ffwiki-freya-mirror", "ffwiki-quina-mirror", "ffwiki-eiko-mirror", "ffwiki-amarant-mirror"],
     objectiveIds: ["disc-3.forgotten-continent.oeilvert-treasures"], missableIds: [], cutoffIds: [],
-    notes: ["Oeilvert route sources identify Epitaph in the interior encounter pool. Exact formations and encounter rates are not published here."],
+    notes: ["Oeilvert route sources identify Epitaph in the interior encounter pool. Its Mirror action can create one of eight character-specific components; these are conditional summons, not a claim that all forms appear together. Dagger's form is source-reported only on a later Hilda Garde III return after her haircut. Exact formations and encounter rates are not inferred."],
   },
   {
     id: "encounter.aerial-exploration.vile-island-yan-pool",
@@ -8887,6 +8897,50 @@ const disc3MistContinentEnemyRecords: EnemyRecord[] = [
   },
 ];
 
+type MirrorEnemySpec = {
+  id: string;
+  name: string;
+  sourceId: string;
+  steals: readonly (readonly [EnemyTableSlot, string | null])[];
+  drops: readonly (readonly [EnemyTableSlot, string | null])[];
+  laterOnly?: boolean;
+};
+
+const mirrorEnemySpecs: readonly MirrorEnemySpec[] = [
+  { id: "enemy.zidane-mirror", name: "Zidane (Mirror)", sourceId: "ffwiki-zidane-mirror", steals: [["common", "game-item.soft"], ["uncommon", "game-item.amethyst"], ["semi-rare", null], ["rare", null]], drops: [["always", "game-item.phoenix-down"], ["common", "game-item.amethyst"], ["uncommon", "game-item.amethyst"], ["rare", "game-item.phoenix-down"]] },
+  { id: "enemy.dagger-mirror", name: "Dagger (Mirror)", sourceId: "ffwiki-dagger-mirror", laterOnly: true, steals: [["common", "game-item.soft"], ["uncommon", "game-item.lapis-lazuli"], ["semi-rare", null], ["rare", "game-item.ether"]], drops: [["always", null], ["common", "game-item.lapis-lazuli"], ["uncommon", "game-item.hi-potion"], ["rare", "game-item.phoenix-down"]] },
+  { id: "enemy.vivi-mirror", name: "Vivi (Mirror)", sourceId: "ffwiki-vivi-mirror", steals: [["common", "game-item.hi-potion"], ["uncommon", "game-item.peridot"], ["semi-rare", "game-item.phoenix-pinion"], ["rare", null]], drops: [["always", "game-item.hi-potion"], ["common", "game-item.peridot"], ["uncommon", "game-item.phoenix-down"], ["rare", "game-item.phoenix-down"]] },
+  { id: "enemy.steiner-mirror", name: "Steiner (Mirror)", sourceId: "ffwiki-steiner-mirror", steals: [["common", "game-item.soft"], ["uncommon", "game-item.lapis-lazuli"], ["semi-rare", null], ["rare", null]], drops: [["always", null], ["common", "game-item.lapis-lazuli"], ["uncommon", "game-item.hi-potion"], ["rare", "game-item.phoenix-down"]] },
+  { id: "enemy.freya-mirror", name: "Freya (Mirror)", sourceId: "ffwiki-freya-mirror", steals: [["common", "game-item.soft"], ["uncommon", "game-item.opal"], ["semi-rare", "game-item.phoenix-pinion"], ["rare", null]], drops: [["always", "game-item.hi-potion"], ["common", "game-item.opal"], ["uncommon", "game-item.hi-potion"], ["rare", "game-item.phoenix-down"]] },
+  { id: "enemy.quina-mirror", name: "Quina (Mirror)", sourceId: "ffwiki-quina-mirror", steals: [["common", "game-item.soft"], ["uncommon", "game-item.peridot"], ["semi-rare", null], ["rare", null]], drops: [["always", "game-item.phoenix-down"], ["common", "game-item.peridot"], ["uncommon", "game-item.phoenix-down"], ["rare", "game-item.phoenix-down"]] },
+  { id: "enemy.eiko-mirror", name: "Eiko (Mirror)", sourceId: "ffwiki-eiko-mirror", steals: [["common", "game-item.soft"], ["uncommon", "game-item.sapphire"], ["semi-rare", null], ["rare", "game-item.ether"]], drops: [["always", null], ["common", "game-item.sapphire"], ["uncommon", "game-item.hi-potion"], ["rare", "game-item.phoenix-down"]] },
+  { id: "enemy.amarant-mirror", name: "Amarant (Mirror)", sourceId: "ffwiki-amarant-mirror", steals: [["common", "game-item.soft"], ["uncommon", "game-item.topaz"], ["semi-rare", null], ["rare", "game-item.phoenix-pinion"]], drops: [["always", null], ["common", "game-item.topaz"], ["uncommon", "game-item.hi-potion"], ["rare", "game-item.phoenix-down"]] },
+];
+
+const targetMirrorEnemyRecords: EnemyRecord[] = mirrorEnemySpecs.map((spec) => ({
+  ...chapterEnemy({
+    id: spec.id,
+    name: spec.name,
+    encounterIds: ["encounter.oeilvert.epitaph-pool"],
+    stats: sourcedStats([["level", 32], ["HP", 1867], ["MP", 1066], ["EXP", 9913], ["Gil", 2218]], [spec.sourceId]),
+    steals: spec.steals.map(([slot, itemId]) => sourcedLoot(slot, itemId, [spec.sourceId], itemId ? undefined : "Nothing")),
+    drops: spec.drops.map(([slot, itemId]) => sourcedLoot(slot, itemId, [spec.sourceId], itemId ? undefined : "Nothing")),
+    facts: [
+      sourcedFact("type", "Humanoid", [spec.sourceId]),
+      sourcedFact("elemental-weakness", "Holy", [spec.sourceId]),
+      sourcedFact("elemental-resistance", "Shadow (half damage)", [spec.sourceId]),
+      sourcedFact("status-vulnerability", "Petrify, Venom, Silence, Darkness, Trouble, Zombie, Death, Stop, Poison, Sleep, Slow, Float, Heat, Freeze, Vanish, Doom, Mini, and Gradual Petrify (immune to Virus, Confuse, Berserk, and Auto-Life)", [spec.sourceId]),
+      sourcedFact("attack", `Character declaration targeting ${spec.name.replace(" (Mirror)", "")}`, [spec.sourceId], "Deals 9,999 damage to the matching real party character; against other characters it is an ordinary physical attack."),
+    ],
+    blueMagic: [],
+    strategies: [{ title: "Destroy the mirror before it acts", detail: "Target the summoned mirror immediately. Iai Strike can defeat it in one blow, and Man Eater increases physical damage against its Humanoid type. The form's item slots are conditional on Epitaph summoning this character.", sourceIds: [spec.sourceId] }],
+    routeObjectiveIds: ["disc-3.forgotten-continent.oeilvert-treasures"],
+    notes: [
+      `Stats and ordered loot slots are currently single-source from Final Fantasy Wiki; no scalar AP is displayed.${spec.laterOnly ? " This Dagger form is source-reported only on a later Hilda Garde III return after Dagger cuts her hair, not during the first Oeilvert visit." : ""}`,
+    ],
+  }, forgottenContinentChapterId, ["ffwiki-epitaph", spec.sourceId]),
+}));
+
 const targetEnemyRecords: EnemyRecord[] = [
   chapterEnemy({
     id: "enemy.type-c", name: "Type C", encounterIds: ["encounter.return-to-alexandria.type-c-escape"],
@@ -8997,6 +9051,7 @@ const targetEnemyRecords: EnemyRecord[] = [
     routeObjectiveIds: [],
     notes: ["Stats and steal slots are currently single-source from Final Fantasy Wiki; independent bestiary table corroboration remains open. Final Fantasy Wiki prints internal stat-box values of 809 EXP and 474 Gil while stating 'No rewards given' and omitting AP; route sources likewise treat the avoidable chase as yielding no normal battle rewards. This chase is separate from the one-time Lani battle."],
   }, fossilRooChapterId, ["gamefaqs-journey-to-outer-continent-71891", "jegged-fossil-roo", "ffwiki-armodullahan"]),
+  ...targetMirrorEnemyRecords,
 ];
 
 const allEnemyRecords: EnemyRecord[] = [

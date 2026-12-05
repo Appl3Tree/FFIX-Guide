@@ -1739,7 +1739,7 @@ test("Soft acquisition paths include repeatable shops and late-game recovery rou
     ["item-path.disc-3.on-the-high-seas.soft-alexandria-shop", "alexandria.item-shop.disc-3-4", "shop"],
   ];
 
-  assert.equal(softPaths.length, 40);
+  assert.equal(softPaths.length, 47);
   const trenoCatoblepasSoft = softPaths.find((entry) => entry.id === "item-path.disc-3.card-tournament.treno-catoblepas-soft-common-steal");
   assert.equal(trenoCatoblepasSoft?.availability, "one-time-encounter");
   assert.equal(trenoCatoblepasSoft?.enemyId, "enemy.catoblepas-treno-arena");
@@ -2184,10 +2184,6 @@ test("Peridot enemy routes record their source, repeatability, and conditional w
     "item-path.disc-3.ipsens-castle.tonberry-peridot-common-drop",
     "item-path.disc-4.return-to-gaia.mistodon-b-peridot-common-drop",
     "item-path.disc-4.memoria.tiamat-crystal-peridot-drop",
-    "item-path.disc-3.forgotten-continent.epitaph-quina-mirror-peridot-drop",
-    "item-path.disc-3.forgotten-continent.epitaph-quina-mirror-peridot-steal",
-    "item-path.disc-3.forgotten-continent.epitaph-vivi-mirror-peridot-drop",
-    "item-path.disc-3.forgotten-continent.epitaph-vivi-mirror-peridot-steal",
     "item-path.disc-2.iifa-tree.stroper-peridot-rare-drop",
     "item-path.disc-2.iifa-tree.stroper-peridot-rare-steal",
     "item-path.disc-2.battle-of-iifa-tree.mistodon-upper-pair-peridot-common-drop",
@@ -2208,9 +2204,9 @@ test("Peridot enemy routes record their source, repeatability, and conditional w
   const mistodonA = byId.get(expectedIds[1]);
   const grenade = byId.get(expectedIds[4]);
   const tiamat = byId.get(expectedIds[7]);
-  const mirrorPaths = expectedIds.slice(8, 12).map((id) => byId.get(id));
+  const mirrorPaths = itemAcquisitionPaths.filter((path) => ["enemy.quina-mirror", "enemy.vivi-mirror"].includes(path.enemyId ?? "") && path.itemId === "game-item.peridot");
 
-  assert.equal(enemyPaths.length, 26);
+  assert.equal(enemyPaths.length, 22);
   assert.deepEqual([...byId.keys()].sort(), [...expectedIds].sort());
   assert.deepEqual(expectedIds.filter((id) => !byId.has(id)), []);
   assert.ok(griffin);
@@ -2245,8 +2241,9 @@ test("Peridot enemy routes record their source, repeatability, and conditional w
   assert.match(tiamat.conditions ?? "", /not guaranteed/i);
   assert.match(tiamat.notes ?? "", /revived guardians lack Steals and Drops/);
   assert.ok(!tiamat.walkthroughObjectiveIds?.includes("disc-4.memoria.tiamat-achievement"));
-  assert.ok(mirrorPaths.every((path) => path?.availability === "conditional"));
-  assert.ok(mirrorPaths.every((path) => /Quina|Vivi/.test(path?.conditions ?? "")));
+  assert.equal(mirrorPaths.length, 4);
+  assert.ok(mirrorPaths.every((path) => path.availability === "conditional"));
+  assert.ok(mirrorPaths.every((path) => /Quina|Vivi/.test(path.conditions ?? "")));
   assert.deepEqual(
     ["disc-2.iifa-tree", "disc-2.battle-of-iifa-tree", "disc-3.ipsens-castle"].filter((id) => !itemCatalogCoverage.chapterIds.includes(id)),
     [],
@@ -2258,6 +2255,7 @@ test("Peridot enemy routes record their source, repeatability, and conditional w
       assert.ok(sources.some((source) => source.id === sourceId), `${path.id} references unknown source ${sourceId}`);
     }
   }
+  assert.ok(mirrorPaths.every((path) => path.sourceIds.length === 1 && ["ffwiki-quina-mirror", "ffwiki-vivi-mirror"].includes(path.sourceIds[0])));
 
   assert.equal(itemAcquisitionPaths.filter((path) => path.itemId === "game-item.peridot").length, 33);
   assert.ok(objectives.some((objective) => objective.id === "disc-4.memoria.tiamat-achievement"));
@@ -2697,7 +2695,7 @@ test("Phoenix Pinion and Gysahl Greens have source-backed acquisition and recipe
   const cavesItems = sources.find((source) => source.id === "cavesofnarshe-ff9-items");
   const cavesChocobo = sources.find((source) => source.id === "cavesofnarshe-ff9-chocobo-guide");
 
-  assert.equal(pinionPaths.length, 71);
+  assert.equal(pinionPaths.length, 74);
   assert.equal(pinionsById.get("item-path.disc-3.card-tournament.treno-catoblepas-phoenix-pinion-semi-rare-steal")?.availability, "one-time-encounter");
   for (const id of [
     "item-path.disc-4.memoria.behemoth-b.phoenix-pinion-common-steal",
@@ -4491,7 +4489,11 @@ test("Chocograph rewards, Hot & Cold Ore, Venetia Shield chest, Kupo Nut ATE, an
   assert.deepEqual(singleSourceNonAchievementObjectives, []);
 });
 test("remaining single-source item paths are limited to explicit starting-equipment omissions, Disc IV FFMASTER-only candidates, unsupported recovery claims, and FFWiki-only new-enemy loot slots", () => {
-  const newlyAddedWikiOnlyEnemyIds = new Set(["enemy.type-c", "enemy.epitaph", "enemy.yan", "enemy.ring-leader", "enemy.armodullahan"]);
+  const newlyAddedWikiOnlyEnemyIds = new Set([
+    "enemy.type-c", "enemy.epitaph", "enemy.yan", "enemy.ring-leader", "enemy.armodullahan",
+    "enemy.zidane-mirror", "enemy.dagger-mirror", "enemy.vivi-mirror", "enemy.steiner-mirror",
+    "enemy.freya-mirror", "enemy.quina-mirror", "enemy.eiko-mirror", "enemy.amarant-mirror",
+  ]);
   const expected = [
     "item-path.disc-1.alexandria.steiner-bronze-helm-starting-equipment",
     "item-path.disc-1.ice-cavern.garnet-starting-silk-shirt",
@@ -4514,7 +4516,7 @@ test("remaining single-source item paths are limited to explicit starting-equipm
   const nonNewEnemySingleSourcePaths = singleSourcePaths.filter((path) => !path.enemyId || !newlyAddedWikiOnlyEnemyIds.has(path.enemyId));
   const newEnemySingleSourcePaths = singleSourcePaths.filter((path) => path.enemyId && newlyAddedWikiOnlyEnemyIds.has(path.enemyId));
   assert.deepEqual(nonNewEnemySingleSourcePaths.map((path) => path.id).sort(), expected);
-  assert.equal(newEnemySingleSourcePaths.length, 23);
+  assert.equal(newEnemySingleSourcePaths.length, 72);
   assert.ok(newEnemySingleSourcePaths.every((path) => path.sourceIds[0].startsWith("ffwiki-")));
   assert.ok(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.alexandria.dagger-zidane-starting-equipment")?.sourceIds.includes("ffwiki-dagger-weapon"));
   assert.deepEqual(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.cachusha-black-mage-village-synthesis")?.sourceIds, ["ffmaster-synthesis"]);

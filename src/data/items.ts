@@ -11335,15 +11335,27 @@ const singleSourcePathCorroborationByItemId: Readonly<Partial<Record<string, str
   "game-item.the-ogre": "ffwiki-the-ogre",
 };
 
-const targetEnemyLootPathSpecs = [
+const targetEnemyLootPathSpecs: ReadonlyArray<readonly [enemyId: string, encounterId: string, chapterId: string, availability: ItemAcquisitionAvailability]> = [
   ["enemy.type-c", "encounter.return-to-alexandria.type-c-escape", "disc-2.return-to-alexandria", "limited-window"],
   ["enemy.epitaph", "encounter.oeilvert.epitaph-pool", "disc-3.forgotten-continent", "limited-window"],
   ["enemy.yan", "encounter.aerial-exploration.vile-island-yan-pool", "disc-3.aerial-exploration", "repeatable"],
   ["enemy.ring-leader", "encounter.portal-to-another-world.ring-leader-pool", "disc-3.portal-to-another-world", "repeatable"],
   ["enemy.armodullahan", "encounter.fossil-roo.armodullahan-chase", "disc-2.journey-to-outer-continent", "one-time-encounter"],
-] as const;
+  ["enemy.zidane-mirror", "encounter.oeilvert.epitaph-pool", "disc-3.forgotten-continent", "conditional"],
+  ["enemy.dagger-mirror", "encounter.oeilvert.epitaph-pool", "disc-3.forgotten-continent", "conditional"],
+  ["enemy.vivi-mirror", "encounter.oeilvert.epitaph-pool", "disc-3.forgotten-continent", "conditional"],
+  ["enemy.steiner-mirror", "encounter.oeilvert.epitaph-pool", "disc-3.forgotten-continent", "conditional"],
+  ["enemy.freya-mirror", "encounter.oeilvert.epitaph-pool", "disc-3.forgotten-continent", "conditional"],
+  ["enemy.quina-mirror", "encounter.oeilvert.epitaph-pool", "disc-3.forgotten-continent", "conditional"],
+  ["enemy.eiko-mirror", "encounter.oeilvert.epitaph-pool", "disc-3.forgotten-continent", "conditional"],
+  ["enemy.amarant-mirror", "encounter.oeilvert.epitaph-pool", "disc-3.forgotten-continent", "conditional"],
+];
 const targetEnemyLootPaths: ItemAcquisitionPath[] = targetEnemyLootPathSpecs.flatMap(([enemyId, encounterId, chapterId, availability]) => {
   const enemy = enemyRecords.find((entry) => entry.id === enemyId)!;
+  const mirrorForm = enemyId.endsWith("-mirror");
+  const mirrorCondition = mirrorForm
+    ? `This opportunity exists only if an Epitaph summons ${enemy.name}.${enemyId === "enemy.dagger-mirror" ? " Final Fantasy Wiki reports that Dagger's form is available only on a later Hilda Garde III return after her haircut." : ""} `
+    : "";
   return [...enemy.steals.map((slot) => ({ method: "steal" as const, slot })), ...enemy.drops.map((slot) => ({ method: "drop" as const, slot }))]
     .filter(({ slot }) => slot.itemId !== null)
     .map(({ method, slot }) => {
@@ -11352,11 +11364,13 @@ const targetEnemyLootPaths: ItemAcquisitionPath[] = targetEnemyLootPathSpecs.fla
         id: `item-path.${chapterId}.${enemyId.replace("enemy.", "")}-${slot.itemId!.replace("game-item.", "")}-${slot.slot}-${method}`,
         itemId: slot.itemId!, chapterId, method, quantity: 1, availability,
         conditions: method === "steal"
-          ? `Before defeating ${enemy.name}, attempt to Steal one ${item.name} from its ${slot.slot} slot; each attempt can fail.`
+          ? `${mirrorCondition}Before defeating ${enemy.name}, attempt to Steal one ${item.name} from its ${slot.slot} slot; each attempt can fail.`
           : slot.slot === "always"
-            ? `After a normal KO victory against ${enemy.name}, collect its guaranteed ${item.name} drop.`
-            : `After a normal KO victory against ${enemy.name}, its ${slot.slot} drop slot can award one ${item.name}; this slot is conditional.`,
-        notes: `This path follows the source-scoped ${enemy.name} table. Formation quantity and release-specific rates are not inferred.`,
+            ? `${mirrorCondition}After a normal KO victory against ${enemy.name}, collect its guaranteed ${item.name} drop.`
+            : `${mirrorCondition}After a normal KO victory against ${enemy.name}, its ${slot.slot} drop slot can award one ${item.name}; this slot is conditional.`,
+        notes: mirrorForm
+          ? "This path follows the source-scoped character-mirror table. The mirror form itself is conditional on Epitaph's action; release-specific rates are not inferred."
+          : `This path follows the source-scoped ${enemy.name} table. Formation quantity and release-specific rates are not inferred.`,
         enemyId, enemyLootSlot: slot.slot, encounterIds: [encounterId],
         sourceIds: [...slot.sourceIds],
       };
@@ -13643,46 +13657,6 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     conditions: "After reaching the save point in Memoria's first room, follow the right wall to the off-screen nook and examine the field icon.",
     walkthroughObjectiveIds: ["disc-4.memoria.kains-lance"],
     sourceIds: ["gamefaqs-memoria-71891", "gamefaqs-items-71891", "jegged-memoria-nova-dragon", "rpgclassics-memoria"],
-  },
-  {
-    id: "item-path.disc-3.forgotten-continent.epitaph-quina-mirror-peridot-drop",
-    itemId: "game-item.peridot",
-    chapterId: "disc-3.forgotten-continent",
-    method: "drop",
-    quantity: 1,
-    availability: "conditional",
-    conditions: "In Oeilvert, if an Epitaph produces Quina (Mirrored), that character-specific enemy can drop Peridot. The Peridot drop depends on which mirror appears.",
-    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-forgotten-continent-71891", "cavesofnarshe-peridot"],
-  },
-  {
-    id: "item-path.disc-3.forgotten-continent.epitaph-quina-mirror-peridot-steal",
-    itemId: "game-item.peridot",
-    chapterId: "disc-3.forgotten-continent",
-    method: "steal",
-    quantity: 1,
-    availability: "conditional",
-    conditions: "In Oeilvert, if an Epitaph produces Quina (Mirrored), Peridot is one of that enemy's listed stealable jewels.",
-    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-forgotten-continent-71891", "cavesofnarshe-peridot"],
-  },
-  {
-    id: "item-path.disc-3.forgotten-continent.epitaph-vivi-mirror-peridot-drop",
-    itemId: "game-item.peridot",
-    chapterId: "disc-3.forgotten-continent",
-    method: "drop",
-    quantity: 1,
-    availability: "conditional",
-    conditions: "In Oeilvert, if an Epitaph produces Vivi (Mirrored), that character-specific enemy can drop Peridot. The Peridot drop depends on which mirror appears.",
-    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-forgotten-continent-71891", "cavesofnarshe-peridot"],
-  },
-  {
-    id: "item-path.disc-3.forgotten-continent.epitaph-vivi-mirror-peridot-steal",
-    itemId: "game-item.peridot",
-    chapterId: "disc-3.forgotten-continent",
-    method: "steal",
-    quantity: 1,
-    availability: "conditional",
-    conditions: "In Oeilvert, if an Epitaph produces Vivi (Mirrored), Peridot is one of that enemy's listed stealable jewels.",
-    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-forgotten-continent-71891", "cavesofnarshe-peridot"],
   },
   {
     id: "item-path.disc-3.desert-palace.anklet-fire-chamber",

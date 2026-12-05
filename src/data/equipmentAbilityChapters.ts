@@ -1004,6 +1004,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
   ],
   "game-item.topaz": [
     "disc-3.on-the-high-seas",
+    "disc-3.forgotten-continent",
     "disc-3.lost-continent",
     "disc-3.aerial-exploration",
     "disc-3.ipsens-castle",
@@ -1012,6 +1013,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-4.memoria"
   ],
   "game-item.amethyst": [
+    "disc-3.forgotten-continent",
     "disc-3.desert-palace",
     "disc-3.aerial-exploration",
     "disc-3.ipsens-castle",
@@ -1070,6 +1072,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
     "disc-2.conde-petie-mountain-path",
     "disc-3.on-the-high-seas",
     "disc-3.picking-up-the-trail",
+    "disc-3.forgotten-continent",
     "disc-3.desert-palace",
     "disc-3.lost-continent",
     "disc-3.aerial-exploration",
@@ -1228,6 +1231,7 @@ export const equipmentAbilityChapterIds: Record<string, string[]> = {
   "game-item.lapis-lazuli": [
     "disc-3.the-home-front",
     "disc-3.the-aftermath",
+    "disc-3.forgotten-continent",
     "disc-4.return-to-gaia",
     "disc-4.memoria"
   ],

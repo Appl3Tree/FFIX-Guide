@@ -1766,13 +1766,17 @@ test("Disc I ordinary loot tables cross-check all 32 agreeing enemies and preser
   assert.ok([...serpion.steals.filter((slot) => slot.slot !== "rare"), ...serpion.drops].filter((slot) => slot.itemId).every((slot) => slot.sourceIds.includes("ffwiki-serpion")));
   const serpionRarePath = itemAcquisitionPaths.find((entry) => entry.id === "item-path.disc-1.exploring-lindblum-kingdom.field-serpion-ether-rare-steal");
   assert.ok(serpionRarePath && !serpionRarePath.sourceIds.includes("ffwiki-serpion"));
-  const newlyAddedWikiOnlyEnemyIds = new Set(["enemy.type-c", "enemy.epitaph", "enemy.yan", "enemy.ring-leader", "enemy.armodullahan"]);
+  const newlyAddedWikiOnlyEnemyIds = new Set([
+    "enemy.type-c", "enemy.epitaph", "enemy.yan", "enemy.ring-leader", "enemy.armodullahan",
+    "enemy.zidane-mirror", "enemy.dagger-mirror", "enemy.vivi-mirror", "enemy.steiner-mirror",
+    "enemy.freya-mirror", "enemy.quina-mirror", "enemy.eiko-mirror", "enemy.amarant-mirror",
+  ]);
   const singleSourceItemSlots = enemyRecords.flatMap((enemy) => [
     ...enemy.steals.map((slot) => ({ enemyId: enemy.id, method: "steal", slot })),
     ...enemy.drops.map((slot) => ({ enemyId: enemy.id, method: "drop", slot })),
   ]).filter(({ slot }) => slot.itemId && slot.sourceIds.length === 1);
   assert.equal(singleSourceItemSlots.filter(({ enemyId }) => !newlyAddedWikiOnlyEnemyIds.has(enemyId)).length, 38);
-  assert.equal(singleSourceItemSlots.filter(({ enemyId }) => newlyAddedWikiOnlyEnemyIds.has(enemyId)).length, 23);
+  assert.equal(singleSourceItemSlots.filter(({ enemyId }) => newlyAddedWikiOnlyEnemyIds.has(enemyId)).length, 72);
 });
 test("remaining single-source boss stats stay single-source only where published tables omit the field", () => {
   const blackWaltz2 = enemyRecords.find((entry) => entry.id === "enemy.black-waltz-2");
@@ -1803,7 +1807,11 @@ test("remaining single-source boss stats stay single-source only where published
   assert.equal(enemyRecords.find((entry) => entry.id === "enemy.amdusias-treno-arena")?.stats.find((entry) => entry.field === "MP")?.verification, "single-source");
 });
 test("catalog-wide single-source stat boundaries stay limited to documented AP, friendly-form, arena-form, omitted-field, and FFWiki-only new-enemy claims", () => {
-  const newlyAddedWikiOnlyEnemyIds = new Set(["enemy.type-c", "enemy.epitaph", "enemy.yan", "enemy.ring-leader", "enemy.armodullahan"]);
+  const newlyAddedWikiOnlyEnemyIds = new Set([
+    "enemy.type-c", "enemy.epitaph", "enemy.yan", "enemy.ring-leader", "enemy.armodullahan",
+    "enemy.zidane-mirror", "enemy.dagger-mirror", "enemy.vivi-mirror", "enemy.steiner-mirror",
+    "enemy.freya-mirror", "enemy.quina-mirror", "enemy.eiko-mirror", "enemy.amarant-mirror",
+  ]);
   const claims = enemyRecords.flatMap((enemy) => enemy.stats
     .filter((stat) => stat.verification === "single-source")
     .map((stat) => ({ enemy, stat })));
@@ -1812,7 +1820,7 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
   const grouped = Object.fromEntries(Object.entries(Object.groupBy(baselineClaims, ({ enemy }) => `${enemy.kind}:${enemy.chapterId.split(".")[0]}`))
     .map(([key, entries]) => [key, entries.length]));
   assert.equal(baselineClaims.length, 86);
-  assert.equal(newWikiOnlyClaims.length, 25);
+  assert.equal(newWikiOnlyClaims.length, 65);
   assert.ok(newWikiOnlyClaims.every(({ stat }) => stat.sourceIds.length === 1 && stat.sourceIds[0].startsWith("ffwiki-")));
   assert.deepEqual(grouped, {
     "boss:disc-1": 3,
@@ -2736,4 +2744,37 @@ test("new combat records keep distinct forms, route encounters, core stats, stri
   assert.deepEqual(friendlyYan?.steals, []);
   assert.deepEqual(friendlyYan?.drops, []);
   assert.ok(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.aerial-exploration.rosetta-ring-friendly-yan-gift"));
+});
+
+test("all eight Oeilvert character mirrors preserve conditional form boundaries and strict slot provenance", () => {
+  const expected = [
+    ["enemy.zidane-mirror", "ffwiki-zidane-mirror", 6],
+    ["enemy.dagger-mirror", "ffwiki-dagger-mirror", 6],
+    ["enemy.vivi-mirror", "ffwiki-vivi-mirror", 7],
+    ["enemy.steiner-mirror", "ffwiki-steiner-mirror", 5],
+    ["enemy.freya-mirror", "ffwiki-freya-mirror", 7],
+    ["enemy.quina-mirror", "ffwiki-quina-mirror", 6],
+    ["enemy.eiko-mirror", "ffwiki-eiko-mirror", 6],
+    ["enemy.amarant-mirror", "ffwiki-amarant-mirror", 6],
+  ];
+  const encounter = enemyEncounters.find((entry) => entry.id === "encounter.oeilvert.epitaph-pool");
+  for (const [enemyId, sourceId, itemSlotCount] of expected) {
+    const record = enemyRecords.find((entry) => entry.id === enemyId);
+    assert.ok(record, enemyId);
+    assert.equal(record.kind, "ordinary");
+    assert.deepEqual(["level", "HP", "MP", "EXP", "Gil"].map((field) => record.stats.find((stat) => stat.field === field)?.value), [32, 1867, 1066, 9913, 2218]);
+    assert.ok(record.stats.every((stat) => stat.verification === "single-source" && stat.sourceIds[0] === sourceId));
+    assert.ok(encounter?.formation.some((member) => member.enemyId === enemyId && member.quantity === null));
+    const slots = [...record.steals, ...record.drops].filter((slot) => slot.itemId);
+    assert.equal(slots.length, itemSlotCount);
+    assert.ok(slots.every((slot) => JSON.stringify(slot.sourceIds) === JSON.stringify([sourceId])));
+    const paths = itemAcquisitionPaths.filter((path) => path.enemyId === enemyId);
+    assert.equal(paths.length, itemSlotCount);
+    assert.ok(paths.every((path) => path.availability === "conditional" && path.encounterIds?.includes("encounter.oeilvert.epitaph-pool") && JSON.stringify(path.sourceIds) === JSON.stringify([sourceId])));
+  }
+  const dagger = enemyRecords.find((entry) => entry.id === "enemy.dagger-mirror");
+  const daggerPaths = itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.dagger-mirror");
+  assert.ok(dagger?.notes.some((note) => /later Hilda Garde III return.*cuts her hair/i.test(note)));
+  assert.ok(daggerPaths.every((path) => /later Hilda Garde III return.*haircut/i.test(path.conditions)));
+  assert.match(encounter?.notes.join(" ") ?? "", /conditional summons, not a claim that all forms appear together/);
 });

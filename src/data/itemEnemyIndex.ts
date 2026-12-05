@@ -397,6 +397,589 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     ]
   },
   {
+    "id": "enemy.zidane-mirror",
+    "name": "Zidane (Mirror)",
+    "sourceIds": [
+      "ffwiki-epitaph",
+      "ffwiki-zidane-mirror"
+    ],
+    "encounterIds": [
+      "encounter.oeilvert.epitaph-pool"
+    ],
+    "steals": [
+      {
+        "slot": "common",
+        "itemId": "game-item.soft",
+        "sourceIds": [
+          "ffwiki-zidane-mirror"
+        ]
+      },
+      {
+        "slot": "uncommon",
+        "itemId": "game-item.amethyst",
+        "sourceIds": [
+          "ffwiki-zidane-mirror"
+        ]
+      },
+      {
+        "slot": "semi-rare",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "ffwiki-zidane-mirror"
+        ]
+      },
+      {
+        "slot": "rare",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "ffwiki-zidane-mirror"
+        ]
+      }
+    ],
+    "drops": [
+      {
+        "slot": "always",
+        "itemId": "game-item.phoenix-down",
+        "sourceIds": [
+          "ffwiki-zidane-mirror"
+        ]
+      },
+      {
+        "slot": "common",
+        "itemId": "game-item.amethyst",
+        "sourceIds": [
+          "ffwiki-zidane-mirror"
+        ]
+      },
+      {
+        "slot": "uncommon",
+        "itemId": "game-item.amethyst",
+        "sourceIds": [
+          "ffwiki-zidane-mirror"
+        ]
+      },
+      {
+        "slot": "rare",
+        "itemId": "game-item.phoenix-down",
+        "sourceIds": [
+          "ffwiki-zidane-mirror"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "enemy.dagger-mirror",
+    "name": "Dagger (Mirror)",
+    "sourceIds": [
+      "ffwiki-epitaph",
+      "ffwiki-dagger-mirror"
+    ],
+    "encounterIds": [
+      "encounter.oeilvert.epitaph-pool"
+    ],
+    "steals": [
+      {
+        "slot": "common",
+        "itemId": "game-item.soft",
+        "sourceIds": [
+          "ffwiki-dagger-mirror"
+        ]
+      },
+      {
+        "slot": "uncommon",
+        "itemId": "game-item.lapis-lazuli",
+        "sourceIds": [
+          "ffwiki-dagger-mirror"
+        ]
+      },
+      {
+        "slot": "semi-rare",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "ffwiki-dagger-mirror"
+        ]
+      },
+      {
+        "slot": "rare",
+        "itemId": "game-item.ether",
+        "sourceIds": [
+          "ffwiki-dagger-mirror"
+        ]
+      }
+    ],
+    "drops": [
+      {
+        "slot": "always",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "ffwiki-dagger-mirror"
+        ]
+      },
+      {
+        "slot": "common",
+        "itemId": "game-item.lapis-lazuli",
+        "sourceIds": [
+          "ffwiki-dagger-mirror"
+        ]
+      },
+      {
+        "slot": "uncommon",
+        "itemId": "game-item.hi-potion",
+        "sourceIds": [
+          "ffwiki-dagger-mirror"
+        ]
+      },
+      {
+        "slot": "rare",
+        "itemId": "game-item.phoenix-down",
+        "sourceIds": [
+          "ffwiki-dagger-mirror"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "enemy.vivi-mirror",
+    "name": "Vivi (Mirror)",
+    "sourceIds": [
+      "ffwiki-epitaph",
+      "ffwiki-vivi-mirror"
+    ],
+    "encounterIds": [
+      "encounter.oeilvert.epitaph-pool"
+    ],
+    "steals": [
+      {
+        "slot": "common",
+        "itemId": "game-item.hi-potion",
+        "sourceIds": [
+          "ffwiki-vivi-mirror"
+        ]
+      },
+      {
+        "slot": "uncommon",
+        "itemId": "game-item.peridot",
+        "sourceIds": [
+          "ffwiki-vivi-mirror"
+        ]
+      },
+      {
+        "slot": "semi-rare",
+        "itemId": "game-item.phoenix-pinion",
+        "sourceIds": [
+          "ffwiki-vivi-mirror"
+        ]
+      },
+      {
+        "slot": "rare",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "ffwiki-vivi-mirror"
+        ]
+      }
+    ],
+    "drops": [
+      {
+        "slot": "always",
+        "itemId": "game-item.hi-potion",
+        "sourceIds": [
+          "ffwiki-vivi-mirror"
+        ]
+      },
+      {
+        "slot": "common",
+        "itemId": "game-item.peridot",
+        "sourceIds": [
+          "ffwiki-vivi-mirror"
+        ]
+      },
+      {
+        "slot": "uncommon",
+        "itemId": "game-item.phoenix-down",
+        "sourceIds": [
+          "ffwiki-vivi-mirror"
+        ]
+      },
+      {
+        "slot": "rare",
+        "itemId": "game-item.phoenix-down",
+        "sourceIds": [
+          "ffwiki-vivi-mirror"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "enemy.steiner-mirror",
+    "name": "Steiner (Mirror)",
+    "sourceIds": [
+      "ffwiki-epitaph",
+      "ffwiki-steiner-mirror"
+    ],
+    "encounterIds": [
+      "encounter.oeilvert.epitaph-pool"
+    ],
+    "steals": [
+      {
+        "slot": "common",
+        "itemId": "game-item.soft",
+        "sourceIds": [
+          "ffwiki-steiner-mirror"
+        ]
+      },
+      {
+        "slot": "uncommon",
+        "itemId": "game-item.lapis-lazuli",
+        "sourceIds": [
+          "ffwiki-steiner-mirror"
+        ]
+      },
+      {
+        "slot": "semi-rare",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "ffwiki-steiner-mirror"
+        ]
+      },
+      {
+        "slot": "rare",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "ffwiki-steiner-mirror"
+        ]
+      }
+    ],
+    "drops": [
+      {
+        "slot": "always",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "ffwiki-steiner-mirror"
+        ]
+      },
+      {
+        "slot": "common",
+        "itemId": "game-item.lapis-lazuli",
+        "sourceIds": [
+          "ffwiki-steiner-mirror"
+        ]
+      },
+      {
+        "slot": "uncommon",
+        "itemId": "game-item.hi-potion",
+        "sourceIds": [
+          "ffwiki-steiner-mirror"
+        ]
+      },
+      {
+        "slot": "rare",
+        "itemId": "game-item.phoenix-down",
+        "sourceIds": [
+          "ffwiki-steiner-mirror"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "enemy.freya-mirror",
+    "name": "Freya (Mirror)",
+    "sourceIds": [
+      "ffwiki-epitaph",
+      "ffwiki-freya-mirror"
+    ],
+    "encounterIds": [
+      "encounter.oeilvert.epitaph-pool"
+    ],
+    "steals": [
+      {
+        "slot": "common",
+        "itemId": "game-item.soft",
+        "sourceIds": [
+          "ffwiki-freya-mirror"
+        ]
+      },
+      {
+        "slot": "uncommon",
+        "itemId": "game-item.opal",
+        "sourceIds": [
+          "ffwiki-freya-mirror"
+        ]
+      },
+      {
+        "slot": "semi-rare",
+        "itemId": "game-item.phoenix-pinion",
+        "sourceIds": [
+          "ffwiki-freya-mirror"
+        ]
+      },
+      {
+        "slot": "rare",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "ffwiki-freya-mirror"
+        ]
+      }
+    ],
+    "drops": [
+      {
+        "slot": "always",
+        "itemId": "game-item.hi-potion",
+        "sourceIds": [
+          "ffwiki-freya-mirror"
+        ]
+      },
+      {
+        "slot": "common",
+        "itemId": "game-item.opal",
+        "sourceIds": [
+          "ffwiki-freya-mirror"
+        ]
+      },
+      {
+        "slot": "uncommon",
+        "itemId": "game-item.hi-potion",
+        "sourceIds": [
+          "ffwiki-freya-mirror"
+        ]
+      },
+      {
+        "slot": "rare",
+        "itemId": "game-item.phoenix-down",
+        "sourceIds": [
+          "ffwiki-freya-mirror"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "enemy.quina-mirror",
+    "name": "Quina (Mirror)",
+    "sourceIds": [
+      "ffwiki-epitaph",
+      "ffwiki-quina-mirror"
+    ],
+    "encounterIds": [
+      "encounter.oeilvert.epitaph-pool"
+    ],
+    "steals": [
+      {
+        "slot": "common",
+        "itemId": "game-item.soft",
+        "sourceIds": [
+          "ffwiki-quina-mirror"
+        ]
+      },
+      {
+        "slot": "uncommon",
+        "itemId": "game-item.peridot",
+        "sourceIds": [
+          "ffwiki-quina-mirror"
+        ]
+      },
+      {
+        "slot": "semi-rare",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "ffwiki-quina-mirror"
+        ]
+      },
+      {
+        "slot": "rare",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "ffwiki-quina-mirror"
+        ]
+      }
+    ],
+    "drops": [
+      {
+        "slot": "always",
+        "itemId": "game-item.phoenix-down",
+        "sourceIds": [
+          "ffwiki-quina-mirror"
+        ]
+      },
+      {
+        "slot": "common",
+        "itemId": "game-item.peridot",
+        "sourceIds": [
+          "ffwiki-quina-mirror"
+        ]
+      },
+      {
+        "slot": "uncommon",
+        "itemId": "game-item.phoenix-down",
+        "sourceIds": [
+          "ffwiki-quina-mirror"
+        ]
+      },
+      {
+        "slot": "rare",
+        "itemId": "game-item.phoenix-down",
+        "sourceIds": [
+          "ffwiki-quina-mirror"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "enemy.eiko-mirror",
+    "name": "Eiko (Mirror)",
+    "sourceIds": [
+      "ffwiki-epitaph",
+      "ffwiki-eiko-mirror"
+    ],
+    "encounterIds": [
+      "encounter.oeilvert.epitaph-pool"
+    ],
+    "steals": [
+      {
+        "slot": "common",
+        "itemId": "game-item.soft",
+        "sourceIds": [
+          "ffwiki-eiko-mirror"
+        ]
+      },
+      {
+        "slot": "uncommon",
+        "itemId": "game-item.sapphire",
+        "sourceIds": [
+          "ffwiki-eiko-mirror"
+        ]
+      },
+      {
+        "slot": "semi-rare",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "ffwiki-eiko-mirror"
+        ]
+      },
+      {
+        "slot": "rare",
+        "itemId": "game-item.ether",
+        "sourceIds": [
+          "ffwiki-eiko-mirror"
+        ]
+      }
+    ],
+    "drops": [
+      {
+        "slot": "always",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "ffwiki-eiko-mirror"
+        ]
+      },
+      {
+        "slot": "common",
+        "itemId": "game-item.sapphire",
+        "sourceIds": [
+          "ffwiki-eiko-mirror"
+        ]
+      },
+      {
+        "slot": "uncommon",
+        "itemId": "game-item.hi-potion",
+        "sourceIds": [
+          "ffwiki-eiko-mirror"
+        ]
+      },
+      {
+        "slot": "rare",
+        "itemId": "game-item.phoenix-down",
+        "sourceIds": [
+          "ffwiki-eiko-mirror"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "enemy.amarant-mirror",
+    "name": "Amarant (Mirror)",
+    "sourceIds": [
+      "ffwiki-epitaph",
+      "ffwiki-amarant-mirror"
+    ],
+    "encounterIds": [
+      "encounter.oeilvert.epitaph-pool"
+    ],
+    "steals": [
+      {
+        "slot": "common",
+        "itemId": "game-item.soft",
+        "sourceIds": [
+          "ffwiki-amarant-mirror"
+        ]
+      },
+      {
+        "slot": "uncommon",
+        "itemId": "game-item.topaz",
+        "sourceIds": [
+          "ffwiki-amarant-mirror"
+        ]
+      },
+      {
+        "slot": "semi-rare",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "ffwiki-amarant-mirror"
+        ]
+      },
+      {
+        "slot": "rare",
+        "itemId": "game-item.phoenix-pinion",
+        "sourceIds": [
+          "ffwiki-amarant-mirror"
+        ]
+      }
+    ],
+    "drops": [
+      {
+        "slot": "always",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "ffwiki-amarant-mirror"
+        ]
+      },
+      {
+        "slot": "common",
+        "itemId": "game-item.topaz",
+        "sourceIds": [
+          "ffwiki-amarant-mirror"
+        ]
+      },
+      {
+        "slot": "uncommon",
+        "itemId": "game-item.hi-potion",
+        "sourceIds": [
+          "ffwiki-amarant-mirror"
+        ]
+      },
+      {
+        "slot": "rare",
+        "itemId": "game-item.phoenix-down",
+        "sourceIds": [
+          "ffwiki-amarant-mirror"
+        ]
+      }
+    ]
+  },
+  {
     "id": "enemy.masked-man-opening",
     "name": "Masked Man (opening Baku)",
     "sourceIds": [
@@ -21001,11 +21584,51 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
     "sourceIds": [
       "gamefaqs-forgotten-continent-71891",
       "jegged-oeilvert",
-      "ffwiki-epitaph"
+      "ffwiki-epitaph",
+      "ffwiki-zidane-mirror",
+      "ffwiki-dagger-mirror",
+      "ffwiki-vivi-mirror",
+      "ffwiki-steiner-mirror",
+      "ffwiki-freya-mirror",
+      "ffwiki-quina-mirror",
+      "ffwiki-eiko-mirror",
+      "ffwiki-amarant-mirror"
     ],
     "formation": [
       {
         "enemyId": "enemy.epitaph",
+        "quantity": null
+      },
+      {
+        "enemyId": "enemy.zidane-mirror",
+        "quantity": null
+      },
+      {
+        "enemyId": "enemy.dagger-mirror",
+        "quantity": null
+      },
+      {
+        "enemyId": "enemy.vivi-mirror",
+        "quantity": null
+      },
+      {
+        "enemyId": "enemy.steiner-mirror",
+        "quantity": null
+      },
+      {
+        "enemyId": "enemy.freya-mirror",
+        "quantity": null
+      },
+      {
+        "enemyId": "enemy.quina-mirror",
+        "quantity": null
+      },
+      {
+        "enemyId": "enemy.eiko-mirror",
+        "quantity": null
+      },
+      {
+        "enemyId": "enemy.amarant-mirror",
         "quantity": null
       }
     ]
