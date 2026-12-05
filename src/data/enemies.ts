@@ -3453,15 +3453,15 @@ const fossilRooEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.fossil-roo.random-pool", "encounter.lost-continent.feather-circle-teacher"],
     stats: sourcedStats([["level", 13], ["HP", 619], ["MP", 448], ["EXP", 629], ["AP", 2], ["Gil", 378]], [enemyListSourceId]),
     steals: [
-      sourcedLoot("common", "game-item.ore", [enemyListSourceId]),
-      sourcedLoot("uncommon", "game-item.annoyntment", [enemyListSourceId]),
-      sourcedLoot("semi-rare", "game-item.hi-potion", [enemyListSourceId]),
-      sourcedLoot("rare", "game-item.ether", [enemyListSourceId]),
+      sourcedLoot("common", "game-item.ore", [enemyListSourceId, "rpgclassics-bestiary-c-g"]),
+      sourcedLoot("uncommon", "game-item.annoyntment", [enemyListSourceId, "rpgclassics-bestiary-c-g"]),
+      sourcedLoot("semi-rare", "game-item.hi-potion", [enemyListSourceId, "rpgclassics-bestiary-c-g"]),
+      sourcedLoot("rare", "game-item.ether", [enemyListSourceId, "rpgclassics-bestiary-c-g"]),
     ],
     drops: [
       sourcedLoot("always", null, [enemyListSourceId], "Nothing"),
       sourcedLoot("common", null, [enemyListSourceId], "Nothing"),
-      sourcedLoot("uncommon", "game-item.phoenix-down", [enemyListSourceId]),
+      sourcedLoot("uncommon", "game-item.phoenix-down", [enemyListSourceId, "rpgclassics-bestiary-c-g"]),
       sourcedLoot("rare", null, [enemyListSourceId], "Nothing"),
     ],
     facts: [
@@ -3474,8 +3474,8 @@ const fossilRooEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "LV4 Holy", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891", "rpgclassics-lost-continent"], objectiveIds: [fossilRooBlueMagicObjectiveId] }],
     strategies: [{ title: "Use Lightning or Wind; cure Trouble", detail: "It is weak to Lightning and Wind and nullifies Earth. Feather Circles are listed in large groups, so defeat them quickly and cure Trouble before an affected character is struck. Quina can learn LV4 Holy with Eat in Fossil Roo or from a later Lost Continent opportunity.", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891", "rpgclassics-lost-continent"] }],
     routeObjectiveIds: [fossilRooBlueMagicObjectiveId],
-    notes: ["GameFAQs reports Earth nullification and does not list Water resistance; Caves of Narshe reports Water resistance. The Water claim is preserved as a source disagreement rather than merged into a single elemental profile. The friendly form is a distinct quest encounter and record."],
-  }, fossilRooChapterId, [...fossilRooEnemySources, "cavesofnarshe-enemies", "rpgclassics-lost-continent"]),
+    notes: ["GameFAQs reports Earth nullification and does not list Water resistance; Caves of Narshe reports Water resistance. The Water claim is preserved as a source disagreement rather than merged into a single elemental profile. RPGClassics corroborates the four steal identities and Phoenix Down drop without assigning tiers; GameFAQs supplies tier placement. The friendly form is a distinct quest encounter and record."],
+  }, fossilRooChapterId, [...fossilRooEnemySources, "cavesofnarshe-enemies", "rpgclassics-lost-continent", "rpgclassics-bestiary-c-g"]),
   {
     id: "enemy.friendly-feather-circle",
     name: "Friendly Feather Circle",
@@ -4164,8 +4164,8 @@ const disc4WorldMapEnemyRecords: EnemyRecord[] = [
     name: "Whale Zombie",
     encounterIds: ["encounter.outer-continent.disc-2-3-beach-pool", "encounter.lost-continent.disc-3.beach-pool", "encounter.return-to-gaia.lost-continent-beach-pool"],
     stats: disc4WorldMapStats([["level", 32], ["HP", 3730], ["MP", 1066], ["EXP", 6609], ["AP", 3], ["Gil", 1528]], "rpgclassics-bestiary-t-z"),
-    steals: [enemyLoot("common", "game-item.antidote"), enemyLoot("uncommon", "game-item.magic-tag"), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", null, "Nothing")],
-    drops: [enemyLoot("always", null, "Nothing"), enemyLoot("common", "game-item.hi-potion"), enemyLoot("uncommon", null, "Nothing"), enemyLoot("rare", "game-item.ether")],
+    steals: [sourcedLoot("common", "game-item.antidote", [enemyListSourceId, "rpgclassics-bestiary-t-z"]), sourcedLoot("uncommon", "game-item.magic-tag", [enemyListSourceId, "rpgclassics-bestiary-t-z"]), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", null, "Nothing")],
+    drops: [enemyLoot("always", null, "Nothing"), sourcedLoot("common", "game-item.hi-potion", [enemyListSourceId, "rpgclassics-bestiary-t-z"]), enemyLoot("uncommon", null, "Nothing"), sourcedLoot("rare", "game-item.ether", [enemyListSourceId, "rpgclassics-bestiary-t-z"])],
     facts: [
       enemyFact("type", "Aerial and Undead"),
       enemyFact("elemental-weakness", "Fire, Lightning, Wind, and Holy"),

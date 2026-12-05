@@ -937,6 +937,27 @@ test("RPGClassics item identities cross-check every item-bearing Maliris and Tia
 });
 
 
+test("RPGClassics item identities cross-check ordinary Feather Circle and Whale Zombie loot without supplying tiers", () => {
+  const checks = [
+    ["enemy.feather-circle", "steal", "common", "game-item.ore", "rpgclassics-bestiary-c-g"],
+    ["enemy.feather-circle", "steal", "uncommon", "game-item.annoyntment", "rpgclassics-bestiary-c-g"],
+    ["enemy.feather-circle", "steal", "semi-rare", "game-item.hi-potion", "rpgclassics-bestiary-c-g"],
+    ["enemy.feather-circle", "steal", "rare", "game-item.ether", "rpgclassics-bestiary-c-g"],
+    ["enemy.feather-circle", "drop", "uncommon", "game-item.phoenix-down", "rpgclassics-bestiary-c-g"],
+    ["enemy.whale-zombie", "steal", "common", "game-item.antidote", "rpgclassics-bestiary-t-z"],
+    ["enemy.whale-zombie", "steal", "uncommon", "game-item.magic-tag", "rpgclassics-bestiary-t-z"],
+    ["enemy.whale-zombie", "drop", "common", "game-item.hi-potion", "rpgclassics-bestiary-t-z"],
+    ["enemy.whale-zombie", "drop", "rare", "game-item.ether", "rpgclassics-bestiary-t-z"],
+  ];
+  for (const [enemyId, method, slotName, itemId, sourceId] of checks) {
+    const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    const slots = method === "steal" ? enemy?.steals : enemy?.drops;
+    const slot = slots?.find((entry) => entry.slot === slotName && entry.itemId === itemId);
+    assert.ok(slot?.sourceIds.includes(sourceId), `${enemyId} ${method} ${slotName} lacks ${sourceId}`);
+    assert.ok(slot?.sourceIds.includes("gamefaqs-enemy-list-71891"), `${enemyId} ${method} ${slotName} lacks GameFAQs tier provenance`);
+  }
+});
+
 test("Nova Dragon preparation protects the one-time steal attempt without inventing a party level", () => {
   const enemy = enemyRecords.find((entry) => entry.id === "enemy.nova-dragon");
   const chapter = walkthroughChapters.find((entry) => entry.areaId === "disc-4.second-battle-of-iifa-tree");

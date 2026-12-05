@@ -1,3 +1,8 @@
+## Feather Circle and Whale Zombie loot identity cross-check (2026-12-04)
+
+- [RPGClassics' C–G bestiary](https://shrines.rpgclassics.com/psx/ffix/enemies2.shtml) lists ordinary Feather Circle's Ore, Annoyntment, Hi-Potion, and Ether steals plus Phoenix Down drop. [RPGClassics' T–Z bestiary](https://shrines.rpgclassics.com/psx/ffix/enemies5.shtml) lists Whale Zombie's Antidote and Magic Tag steals plus Hi-Potion and Ether drops. Linked those item identities to all nine corresponding structured slots.
+- RPGClassics does not assign the exact tiers; GameFAQs remains the Common/Uncommon/Semi-Rare/Rare source. Existing item paths already carried the RPGClassics source IDs, so path counts, encounter scope, and availability did not change. Friendly Feather Circle remains a separate quest record. No direct gameplay or release check was made.
+
 ## Memoria guardian loot identity cross-check (2026-12-04)
 
 - [RPGClassics' T–Z bestiary](https://shrines.rpgclassics.com/psx/ffix/enemies5.shtml) lists Maliris's Genji Armor, Ultima Sword, and Masamune steals plus Phoenix Pinion, Phoenix Down, Ether, and Elixir drops; it separately lists Tiamat's Blood Sword, Feather Boots, and Grand Helm steals plus Wing Edge, Phoenix Down, Ether, and Elixir drops. Linked this independent item-identity evidence to all 14 item-bearing slots.

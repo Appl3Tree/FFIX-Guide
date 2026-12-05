@@ -14435,6 +14435,25 @@ for (const check of memoriaRpgClassicsLootChecks) {
     errors.push(`${check.enemyId} ${check.method} ${check.slot} ${check.itemId} must retain RPGClassics item-identity provenance.`);
   }
 }
+const worldLootIdentityChecks: { enemyId: string; method: "steal" | "drop"; slot: string; itemId: string; sourceId: string }[] = [
+  { enemyId: "enemy.feather-circle", method: "steal", slot: "common", itemId: "game-item.ore", sourceId: "rpgclassics-bestiary-c-g" },
+  { enemyId: "enemy.feather-circle", method: "steal", slot: "uncommon", itemId: "game-item.annoyntment", sourceId: "rpgclassics-bestiary-c-g" },
+  { enemyId: "enemy.feather-circle", method: "steal", slot: "semi-rare", itemId: "game-item.hi-potion", sourceId: "rpgclassics-bestiary-c-g" },
+  { enemyId: "enemy.feather-circle", method: "steal", slot: "rare", itemId: "game-item.ether", sourceId: "rpgclassics-bestiary-c-g" },
+  { enemyId: "enemy.feather-circle", method: "drop", slot: "uncommon", itemId: "game-item.phoenix-down", sourceId: "rpgclassics-bestiary-c-g" },
+  { enemyId: "enemy.whale-zombie", method: "steal", slot: "common", itemId: "game-item.antidote", sourceId: "rpgclassics-bestiary-t-z" },
+  { enemyId: "enemy.whale-zombie", method: "steal", slot: "uncommon", itemId: "game-item.magic-tag", sourceId: "rpgclassics-bestiary-t-z" },
+  { enemyId: "enemy.whale-zombie", method: "drop", slot: "common", itemId: "game-item.hi-potion", sourceId: "rpgclassics-bestiary-t-z" },
+  { enemyId: "enemy.whale-zombie", method: "drop", slot: "rare", itemId: "game-item.ether", sourceId: "rpgclassics-bestiary-t-z" },
+];
+for (const check of worldLootIdentityChecks) {
+  const enemy = enemyRecords.find((record) => record.id === check.enemyId);
+  const slots = check.method === "steal" ? enemy?.steals : enemy?.drops;
+  const slot = slots?.find((entry) => entry.slot === check.slot && entry.itemId === check.itemId);
+  if (!slot?.sourceIds.includes(check.sourceId)) {
+    errors.push(`${check.enemyId} ${check.method} ${check.slot} ${check.itemId} must retain ${check.sourceId} item-identity provenance.`);
+  }
+}
 const ogreLootExpectations = [
   ["steal", "common", "game-item.annoyntment", "annoyntment-common-steal"],
   ["steal", "semi-rare", "game-item.phoenix-pinion", "phoenix-pinion-semi-rare-steal"],

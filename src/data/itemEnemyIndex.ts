@@ -9236,7 +9236,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "elitegrindlab-fossil-roo",
       "gamefaqs-abilities-71891",
       "cavesofnarshe-enemies",
-      "rpgclassics-lost-continent"
+      "rpgclassics-lost-continent",
+      "rpgclassics-bestiary-c-g"
     ],
     "encounterIds": [
       "encounter.fossil-roo.random-pool",
@@ -9248,28 +9249,32 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.ore",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-bestiary-c-g"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.annoyntment",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-bestiary-c-g"
         ]
       },
       {
         "slot": "semi-rare",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-bestiary-c-g"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-bestiary-c-g"
         ]
       }
     ],
@@ -9294,7 +9299,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "uncommon",
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-bestiary-c-g"
         ]
       },
       {
@@ -10935,14 +10941,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.antidote",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-bestiary-t-z"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.magic-tag",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-bestiary-t-z"
         ]
       },
       {
@@ -10975,7 +10983,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-bestiary-t-z"
         ]
       },
       {
@@ -10990,7 +10999,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "rare",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-bestiary-t-z"
         ]
       }
     ]
