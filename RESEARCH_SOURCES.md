@@ -1,3 +1,9 @@
+## Disc I ordinary-enemy loot Final Fantasy Wiki cross-check — full catalog completion (2026-12-04)
+
+- Reused 33 registered Final Fantasy Wiki pages across Evil Forest, Ice Cavern, Nolrich Heights, Dali, Lindblum Plateau/Lowlands, Qu's Marsh, Gizamaluke's Grotto, and Burmecia (`ffwiki-*`; 758 total registered sources), upgrading 171 agreeing Disc I item-bearing loot slots to multi-source provenance.
+- Preserved Serpion's Rare Steal conflict: GameFAQs lists Ether while Final Fantasy Wiki lists Nothing (`0.39% Nothing`); `ffwiki-serpion` is excluded from both the slot and `item-path.disc-1.exploring-lindblum-kingdom.field-serpion-ether-rare-steal`.
+- All 802 modeled item-bearing enemy loot slots across all 170 enemies (bosses and Discs I–IV ordinary enemies) have now been cross-checked against independent published tables: 764 multi-source and 38 explicit single-source conflicts or form boundaries (Bosses 0, Disc I 1, Disc II 3, Disc III 27, Disc IV 7). No live gameplay or release-specific behavior was inferred.
+
 ## Disc II ordinary-enemy loot Final Fantasy Wiki cross-check (2026-12-04)
 
 - Reused 14 registered Final Fantasy Wiki pages to cross-check Carrion Worm, Dragonfly, Core/Sand Golem, Zuu, Soldier [A], Type B, Crawler, Trick Sparrow, Gnoll, Ochu, Troll, Abomination, Dracozombie, and Stroper, upgrading 69 agreeing item-bearing Disc II slots.

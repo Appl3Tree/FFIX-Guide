@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { enemyCatalogCoverage, enemyEncounters, enemyRecords } from "../src/data/enemies.ts";
 import { objectives } from "../src/data/guide.ts";
+import { itemAcquisitionPaths } from "../src/data/items.ts";
 import { blueMagicMastery } from "../src/data/blueMagicMastery.ts";
 import { sources } from "../src/data/sources.ts";
 import { walkthroughChapters } from "../src/data/walkthrough.ts";
@@ -1713,6 +1714,59 @@ test("Disc II ordinary loot tables cross-check agreeing slots and keep conflicti
   assert.match(stroperRareSteal?.note ?? "", /Phoenix Pinion/);
   assert.match(stroperRareDrop?.note ?? "", /Ether/);
   assert.ok([...stroper.steals.filter((s) => s.slot !== "rare"), ...stroper.drops.filter((s) => s.slot !== "rare")].filter((s) => s.itemId).every((s) => s.sourceIds.includes("ffwiki-stroper-ix")));
+});
+test("Disc I ordinary loot tables cross-check all 32 agreeing enemies and preserve Serpion Rare Ether vs Nothing conflict", () => {
+  const agreeingDisc1 = [
+    ["enemy.dendrobium", "ffwiki-dendrobium"],
+    ["enemy.fang-a", "ffwiki-fang-enemy"],
+    ["enemy.goblin", "ffwiki-goblin"],
+    ["enemy.plant-spider", "ffwiki-plant-spider"],
+    ["enemy.cave-imp", "ffwiki-cave-imp"],
+    ["enemy.flan-ice-cavern", "ffwiki-flan-ix"],
+    ["enemy.wyerd", "ffwiki-wyerd"],
+    ["enemy.carve-spider", "ffwiki-carve-spider"],
+    ["enemy.mu", "ffwiki-mu"],
+    ["enemy.python", "ffwiki-python"],
+    ["enemy.ghost", "ffwiki-ghost"],
+    ["enemy.vice", "ffwiki-vice"],
+    ["enemy.skeleton", "ffwiki-skeleton"],
+    ["enemy.axe-beak", "ffwiki-axe-beak"],
+    ["enemy.bomb", "ffwiki-bomb-ix"],
+    ["enemy.clipper", "ffwiki-clipper"],
+    ["enemy.hedgehog-pie", "ffwiki-hedgehog-pie"],
+    ["enemy.ironite", "ffwiki-ironite"],
+    ["enemy.ladybird", "ffwiki-ladybug"],
+    ["enemy.mandragora", "ffwiki-mandragora"],
+    ["enemy.axolotl", "ffwiki-axolotl"],
+    ["enemy.gigan-toad-a", "ffwiki-gigan-toad"],
+    ["enemy.hornet", "ffwiki-hornet"],
+    ["enemy.lamia", "ffwiki-lamia"],
+    ["enemy.type-a", "ffwiki-type-a"],
+    ["enemy.basilisk", "ffwiki-basilisk"],
+    ["enemy.magic-vice", "ffwiki-magic-vice"],
+    ["enemy.mimic", "ffwiki-mimic"],
+    ["enemy.lizard-man", "ffwiki-lizard-man"],
+    ["enemy.nymph", "ffwiki-nymph"],
+    ["enemy.sand-scorpion", "ffwiki-sand-scorpion"],
+    ["enemy.yeti", "ffwiki-yeti"],
+  ];
+  for (const [enemyId, sourceId] of agreeingDisc1) {
+    const record = enemyRecords.find((entry) => entry.id === enemyId);
+    assert.ok(record, `missing ${enemyId}`);
+    assert.ok([...record.steals, ...record.drops].filter((slot) => slot.itemId).every((slot) => slot.sourceIds.includes(sourceId)), `${enemyId} missing ${sourceId}`);
+  }
+  const serpion = enemyRecords.find((entry) => entry.id === "enemy.serpion");
+  const serpionRareSteal = serpion?.steals.find((slot) => slot.slot === "rare");
+  assert.ok(!serpionRareSteal?.sourceIds.includes("ffwiki-serpion"));
+  assert.match(serpionRareSteal?.note ?? "", /Final Fantasy Wiki lists Nothing/);
+  assert.ok([...serpion.steals.filter((slot) => slot.slot !== "rare"), ...serpion.drops].filter((slot) => slot.itemId).every((slot) => slot.sourceIds.includes("ffwiki-serpion")));
+  const serpionRarePath = itemAcquisitionPaths.find((entry) => entry.id === "item-path.disc-1.exploring-lindblum-kingdom.field-serpion-ether-rare-steal");
+  assert.ok(serpionRarePath && !serpionRarePath.sourceIds.includes("ffwiki-serpion"));
+  const singleSourceItemSlots = enemyRecords.flatMap((enemy) => [
+    ...enemy.steals.map((slot) => ({ enemyId: enemy.id, method: "steal", slot })),
+    ...enemy.drops.map((slot) => ({ enemyId: enemy.id, method: "drop", slot })),
+  ]).filter(({ slot }) => slot.itemId && slot.sourceIds.length === 1);
+  assert.equal(singleSourceItemSlots.length, 38);
 });
 test("remaining single-source boss stats stay single-source only where published tables omit the field", () => {
   const blackWaltz2 = enemyRecords.find((entry) => entry.id === "enemy.black-waltz-2");

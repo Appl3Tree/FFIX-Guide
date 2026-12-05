@@ -7306,17 +7306,21 @@ for (const expected of lindblumKingdomLootExpected) {
     entry.method === expected.method && entry.enemyLootSlot === expected.slot.slot && entry.itemId === expected.slot.itemId);
   const relatedEncounters = lindblumKingdomLootEncounters.filter((entry) =>
     entry?.formation.some((member) => member.enemyId === expected.enemyId));
+  const excludedDisagreeingSources = expected.enemyId === "enemy.serpion" && expected.method === "steal" && expected.slot.slot === "rare"
+    ? new Set(["ffwiki-serpion"])
+    : new Set<string>();
   const requiredSources = [...new Set([
     ...expected.slot.sourceIds,
     ...(enemy?.sourceIds ?? []),
     ...relatedEncounters.flatMap((entry) => entry?.sourceIds ?? []),
-  ])];
+  ])].filter((sourceId) => !excludedDisagreeingSources.has(sourceId));
   if (!path || path.quantity !== 1 || path.availability !== "repeatable" ||
     !path.encounterIds || path.encounterIds.join("|") !== relatedEncounters.map((entry) => entry?.id).join("|") ||
     !path.conditions?.includes("chance-based") || path.walkthroughObjectiveIds?.length ||
     (expected.method === "drop" && (!path.conditions.includes("by KO") || !path.conditions.includes("not guaranteed"))) ||
     (expected.method === "steal" && !path.conditions.includes("may fail")) ||
     requiredSources.some((sourceId) => !path.sourceIds.includes(sourceId)) ||
+    [...excludedDisagreeingSources].some((sourceId) => path.sourceIds.includes(sourceId)) ||
     path.sourceIds.some((sourceId) => !sources.some((source) => source.id === sourceId))) {
     errors.push(`Lindblum Kingdom ${expected.enemyId} ${expected.method} ${expected.slot.slot} path must match its enemy slot, encounters, chance conditions, and source links.`);
   }

@@ -1491,7 +1491,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "burmecia-lower-streets",
         title: "Burmecia's streets — Cancer, Blue Magic, and the first houses",
         summary: "Check the first street before moving north, then clear the ground-floor rooms and the upper house route without opening Mimic chests by mistake.",
-        sourceIds: ["gamefaqs-burmecia-71891", "jegged-burmecia", "gamerguides-burmecia", "elitegrindlab-burmecia", "gamefaqs-perfect-game-41181", "jegged-stellazzio", "gamefaqs-enemy-list-71891", "drslice-mimic", "opatil-drop-list", "megane-kangaroo-disc4-burmecia-recovery"],
+        sourceIds: ["gamefaqs-burmecia-71891", "jegged-burmecia", "gamerguides-burmecia", "elitegrindlab-burmecia", "gamefaqs-perfect-game-41181", "jegged-stellazzio", "gamefaqs-enemy-list-71891", "drslice-mimic", "opatil-drop-list", "megane-kangaroo-disc4-burmecia-recovery", "ffwiki-type-a"],
         steps: [
           {
             id: "burmecia-cancer-blue-magic",

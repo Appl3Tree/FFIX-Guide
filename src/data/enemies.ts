@@ -857,7 +857,7 @@ const burmeciaEncounters: EnemyEncounter[] = [
     location: "Street beyond the Burmecia entrance, after Zorn and Thorn's scene",
     kind: "fixed",
     formation: [{ enemyId: "enemy.type-a", quantity: 2 }],
-    sourceIds: burmeciaEnemySources,
+    sourceIds: [...burmeciaEnemySources, "ffwiki-type-a"],
     objectiveIds: [],
     missableIds: [],
     cutoffIds: [],
@@ -9196,7 +9196,42 @@ const allEnemyRecords: EnemyRecord[] = [
   ...ozmaEnemyRecords,
 ];
 
-const disc2LootCrossCheckSourceIds: Record<string, string> = {
+const ordinaryLootCrossCheckSourceIds: Record<string, string> = {
+  // Disc I ordinary enemies
+  "enemy.axe-beak": "ffwiki-axe-beak",
+  "enemy.axolotl": "ffwiki-axolotl",
+  "enemy.basilisk": "ffwiki-basilisk",
+  "enemy.bomb": "ffwiki-bomb-ix",
+  "enemy.carve-spider": "ffwiki-carve-spider",
+  "enemy.cave-imp": "ffwiki-cave-imp",
+  "enemy.clipper": "ffwiki-clipper",
+  "enemy.dendrobium": "ffwiki-dendrobium",
+  "enemy.fang-a": "ffwiki-fang-enemy",
+  "enemy.flan-ice-cavern": "ffwiki-flan-ix",
+  "enemy.ghost": "ffwiki-ghost",
+  "enemy.gigan-toad-a": "ffwiki-gigan-toad",
+  "enemy.goblin": "ffwiki-goblin",
+  "enemy.hedgehog-pie": "ffwiki-hedgehog-pie",
+  "enemy.hornet": "ffwiki-hornet",
+  "enemy.ironite": "ffwiki-ironite",
+  "enemy.ladybird": "ffwiki-ladybug",
+  "enemy.lamia": "ffwiki-lamia",
+  "enemy.lizard-man": "ffwiki-lizard-man",
+  "enemy.magic-vice": "ffwiki-magic-vice",
+  "enemy.mandragora": "ffwiki-mandragora",
+  "enemy.mimic": "ffwiki-mimic",
+  "enemy.mu": "ffwiki-mu",
+  "enemy.nymph": "ffwiki-nymph",
+  "enemy.plant-spider": "ffwiki-plant-spider",
+  "enemy.python": "ffwiki-python",
+  "enemy.sand-scorpion": "ffwiki-sand-scorpion",
+  "enemy.serpion": "ffwiki-serpion",
+  "enemy.skeleton": "ffwiki-skeleton",
+  "enemy.type-a": "ffwiki-type-a",
+  "enemy.vice": "ffwiki-vice",
+  "enemy.wyerd": "ffwiki-wyerd",
+  "enemy.yeti": "ffwiki-yeti",
+  // Disc II ordinary enemies
   "enemy.abomination": "ffwiki-abomination",
   "enemy.carrion-worm": "ffwiki-carrion-worm",
   "enemy.crawler": "ffwiki-crawler-ix",
@@ -9213,7 +9248,10 @@ const disc2LootCrossCheckSourceIds: Record<string, string> = {
   "enemy.zuu": "ffwiki-zuu",
 };
 
-function disc2LootConflict(enemyId: string, method: "steal" | "drop", slot: EnemyTableSlot): string | undefined {
+function ordinaryLootConflict(enemyId: string, method: "steal" | "drop", slot: EnemyTableSlot): string | undefined {
+  if (enemyId === "enemy.serpion" && method === "steal" && slot === "rare") {
+    return "GameFAQs lists Ether; Final Fantasy Wiki lists Nothing in this Rare slot. Both published claims remain visible without merging them.";
+  }
   if (enemyId === "enemy.soldier-a" && method === "steal" && slot === "common") {
     return "GameFAQs lists Hi-Potion; Final Fantasy Wiki lists Potion in this Common slot. Both source identities remain visible.";
   }
@@ -9232,13 +9270,13 @@ export const enemyRecords: EnemyRecord[] = allEnemyRecords.map((enemy) => {
   const disc4EncounterIds = disc4WorldMapEncounterIdsByEnemy.get(enemy.id) ?? [];
   const disc3MistEncounterIds = disc3MistContinentEncounterIdsByEnemy.get(enemy.id) ?? [];
   const additionalEncounterIds = [...disc12MistEncounterIds, ...disc3MistEncounterIds, ...disc4MistEncounterIds, ...disc4EncounterIds];
-  const disc2LootSourceId = disc2LootCrossCheckSourceIds[enemy.id];
+  const ordinaryLootSourceId = ordinaryLootCrossCheckSourceIds[enemy.id];
   const crossCheckedLoot = (method: "steal" | "drop", slots: EnemyLootSlot[]) => slots.map((slot) => {
-    const conflict = disc2LootConflict(enemy.id, method, slot.slot);
+    const conflict = ordinaryLootConflict(enemy.id, method, slot.slot);
     const note = [slot.note, conflict].filter(Boolean).join(" ") || undefined;
     return {
       ...slot,
-      sourceIds: [...new Set([...slot.sourceIds, ...(disc2LootSourceId && !conflict ? [disc2LootSourceId] : [])])],
+      sourceIds: [...new Set([...slot.sourceIds, ...(ordinaryLootSourceId && !conflict ? [ordinaryLootSourceId] : [])])],
       ...(note ? { note } : {}),
     };
   });
