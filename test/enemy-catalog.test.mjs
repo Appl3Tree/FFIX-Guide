@@ -910,6 +910,32 @@ test("registered source loot provenance and disputed boss stats remain visible i
     for (const fragment of fragments) assert.match(rationale, new RegExp(fragment.replace(",", ",")), `${enemyId} omits ${fragment}`);
   }
 });
+test("RPGClassics item identities cross-check every item-bearing Maliris and Tiamat slot without supplying tiers", () => {
+  const checks = [
+    ["enemy.maliris", "steal", "common", "game-item.genji-armor"],
+    ["enemy.maliris", "steal", "uncommon", "game-item.ultima-sword"],
+    ["enemy.maliris", "steal", "semi-rare", "game-item.masamune"],
+    ["enemy.maliris", "drop", "always", "game-item.phoenix-pinion"],
+    ["enemy.maliris", "drop", "common", "game-item.phoenix-down"],
+    ["enemy.maliris", "drop", "uncommon", "game-item.ether"],
+    ["enemy.maliris", "drop", "rare", "game-item.elixir"],
+    ["enemy.tiamat-memoria", "steal", "common", "game-item.blood-sword"],
+    ["enemy.tiamat-memoria", "steal", "uncommon", "game-item.feather-boots"],
+    ["enemy.tiamat-memoria", "steal", "rare", "game-item.grand-helm"],
+    ["enemy.tiamat-memoria", "drop", "always", "game-item.wing-edge"],
+    ["enemy.tiamat-memoria", "drop", "common", "game-item.phoenix-down"],
+    ["enemy.tiamat-memoria", "drop", "uncommon", "game-item.ether"],
+    ["enemy.tiamat-memoria", "drop", "rare", "game-item.elixir"],
+  ];
+  for (const [enemyId, method, slotName, itemId] of checks) {
+    const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    const slots = method === "steal" ? enemy?.steals : enemy?.drops;
+    const slot = slots?.find((entry) => entry.slot === slotName && entry.itemId === itemId);
+    assert.ok(slot?.sourceIds.includes("rpgclassics-bestiary-t-z"), `${enemyId} ${method} ${slotName} lacks RPGClassics provenance`);
+    assert.ok(slot?.sourceIds.includes("gamefaqs-memoria-71891"), `${enemyId} ${method} ${slotName} lacks GameFAQs tier provenance`);
+  }
+});
+
 
 test("Nova Dragon preparation protects the one-time steal attempt without inventing a party level", () => {
   const enemy = enemyRecords.find((entry) => entry.id === "enemy.nova-dragon");

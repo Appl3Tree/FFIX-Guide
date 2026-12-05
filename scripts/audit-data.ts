@@ -14411,6 +14411,30 @@ for (const check of disputedPreparationChecks) {
     errors.push(`${check.enemyId} preparation rationale must preserve disputed stat values: ${check.fragments.join(", ")}.`);
   }
 }
+const memoriaRpgClassicsLootChecks: { enemyId: string; method: "steal" | "drop"; slot: string; itemId: string }[] = [
+  { enemyId: "enemy.maliris", method: "steal", slot: "common", itemId: "game-item.genji-armor" },
+  { enemyId: "enemy.maliris", method: "steal", slot: "uncommon", itemId: "game-item.ultima-sword" },
+  { enemyId: "enemy.maliris", method: "steal", slot: "semi-rare", itemId: "game-item.masamune" },
+  { enemyId: "enemy.maliris", method: "drop", slot: "always", itemId: "game-item.phoenix-pinion" },
+  { enemyId: "enemy.maliris", method: "drop", slot: "common", itemId: "game-item.phoenix-down" },
+  { enemyId: "enemy.maliris", method: "drop", slot: "uncommon", itemId: "game-item.ether" },
+  { enemyId: "enemy.maliris", method: "drop", slot: "rare", itemId: "game-item.elixir" },
+  { enemyId: "enemy.tiamat-memoria", method: "steal", slot: "common", itemId: "game-item.blood-sword" },
+  { enemyId: "enemy.tiamat-memoria", method: "steal", slot: "uncommon", itemId: "game-item.feather-boots" },
+  { enemyId: "enemy.tiamat-memoria", method: "steal", slot: "rare", itemId: "game-item.grand-helm" },
+  { enemyId: "enemy.tiamat-memoria", method: "drop", slot: "always", itemId: "game-item.wing-edge" },
+  { enemyId: "enemy.tiamat-memoria", method: "drop", slot: "common", itemId: "game-item.phoenix-down" },
+  { enemyId: "enemy.tiamat-memoria", method: "drop", slot: "uncommon", itemId: "game-item.ether" },
+  { enemyId: "enemy.tiamat-memoria", method: "drop", slot: "rare", itemId: "game-item.elixir" },
+];
+for (const check of memoriaRpgClassicsLootChecks) {
+  const enemy = enemyRecords.find((record) => record.id === check.enemyId);
+  const slots = check.method === "steal" ? enemy?.steals : enemy?.drops;
+  const slot = slots?.find((entry) => entry.slot === check.slot && entry.itemId === check.itemId);
+  if (!slot?.sourceIds.includes("rpgclassics-bestiary-t-z")) {
+    errors.push(`${check.enemyId} ${check.method} ${check.slot} ${check.itemId} must retain RPGClassics item-identity provenance.`);
+  }
+}
 const ogreLootExpectations = [
   ["steal", "common", "game-item.annoyntment", "annoyntment-common-steal"],
   ["steal", "semi-rare", "game-item.phoenix-pinion", "phoenix-pinion-semi-rare-steal"],

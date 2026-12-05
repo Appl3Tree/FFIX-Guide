@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-04
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** B09 lazy Tetra Master Reference payload split (280/280 tests passing; card catalog deferred until disclosure opens)
+- **Latest content/QA milestone:** B04/B05 Memoria Maliris/Tiamat loot identity reconciliation (281/281 tests passing)
 
 ## Goal and constraints
 
@@ -14,13 +14,13 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 ## Remote and local state
 
-`origin/main` contains work through `3c9a5bb`; local `main` includes `946d367`, `660265b`, and `a5f4d7d` plus this milestone commit. Do not redo the remote merge, and do not push or run GitHub Actions unless requested.
+`origin/main` contains work through `3c9a5bb`; local `main` includes milestones through `4f1879a` plus this milestone commit. Do not redo the remote merge, and do not push or run GitHub Actions unless requested.
 
 ## Latest completed content and verification work
 
-1. **Lazy Tetra Master payload (`src/components/ReferenceView.tsx`, `src/components/TetraMasterReference.tsx`):** Moved the 100-card route catalog, profile filtering, alerts, search, source links, ownership controls, and collection rules into a lazy-loaded component. Opening Reference now renders a summary disclosure without importing `src/data/tetraMasterCards.ts`; opening that disclosure loads the complete unchanged tracker.
-2. **Bundle result:** `ReferenceView` fell from 123.69 kB raw / 26.69 kB gzip to 117.58 kB / 24.66 kB. The new `TetraMasterReference` UI shell is 7.32 kB / 2.74 kB, and the 210.3 kB source catalog is deferred with it. Main, items, sources, and enemies chunks are unchanged; the Vite advisory remains.
-3. **Behavior/coverage:** Existing Tetra Master data tests remain green; no objective IDs or catalog records changed. Browser/a11y verification remains unavailable here because Playwright browsers are not cached.
+1. **Memoria guardian loot identities (`src/data/enemies.ts`):** Added `rpgclassics-bestiary-t-z` to every item-bearing Maliris and Tiamat slot: seven each, fourteen total. RPGClassics supports the item identities; GameFAQs remains the source for exact rarity/tier placement.
+2. **Audit/test coverage (`scripts/audit-data.ts`, `test/enemy-catalog.test.mjs`):** Added guards requiring both RPGClassics identity provenance and GameFAQs tier provenance on all fourteen slots. Existing item paths already carried RPGClassics; counts and availability are unchanged.
+3. **Scope:** This is published original-PlayStation source reconciliation, not gameplay/current-release verification. Soulcage's registered `rpgclassics-iifa-tree` route source covers location pickups rather than a full enemy loot table, so it was not over-attributed to Soulcage slots.
 
 ## Checks already run
 
@@ -28,7 +28,7 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 - `npm run audit:data` — passed with 0 errors and 191 coverage warnings (44 partial chapters, 144 missables, 1,038 objectives, 647 sources, 332 partial items, 2,404 acquisition paths, 170 partial enemies, 245 encounters, 802/802 item-bearing enemy slots linked).
 - `npm run typecheck` — passed.
 - `npm run lint` — passed.
-- `npm test` — passed (280/280 tests, 0 failures).
+- `npm test` — passed (281/281 tests, 0 failures).
 - `npm run build` — passed (`ReferenceView` 117.58 kB / 24.66 kB gzip; `TetraMasterReference` 7.32 kB / 2.74 kB gzip; main 1,237.44 kB / 265.41 kB gzip; items 1,789.02 kB / 244.49 kB gzip; Vite large-chunk advisory remains).
 - `git diff --check` — passed.
 - Browser/accessibility audit (`npm run test:a11y`; Playwright browsers not cached here), gameplay, and release checks were not run.

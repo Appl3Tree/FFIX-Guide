@@ -13115,21 +13115,24 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.genji-armor",
         "sourceIds": [
-          "gamefaqs-memoria-71891"
+          "gamefaqs-memoria-71891",
+          "rpgclassics-bestiary-t-z"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.ultima-sword",
         "sourceIds": [
-          "gamefaqs-memoria-71891"
+          "gamefaqs-memoria-71891",
+          "rpgclassics-bestiary-t-z"
         ]
       },
       {
         "slot": "semi-rare",
         "itemId": "game-item.masamune",
         "sourceIds": [
-          "gamefaqs-memoria-71891"
+          "gamefaqs-memoria-71891",
+          "rpgclassics-bestiary-t-z"
         ]
       },
       {
@@ -13146,28 +13149,32 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "always",
         "itemId": "game-item.phoenix-pinion",
         "sourceIds": [
-          "gamefaqs-memoria-71891"
+          "gamefaqs-memoria-71891",
+          "rpgclassics-bestiary-t-z"
         ]
       },
       {
         "slot": "common",
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
-          "gamefaqs-memoria-71891"
+          "gamefaqs-memoria-71891",
+          "rpgclassics-bestiary-t-z"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "gamefaqs-memoria-71891"
+          "gamefaqs-memoria-71891",
+          "rpgclassics-bestiary-t-z"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.elixir",
         "sourceIds": [
-          "gamefaqs-memoria-71891"
+          "gamefaqs-memoria-71891",
+          "rpgclassics-bestiary-t-z"
         ]
       }
     ]
@@ -13188,14 +13195,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.blood-sword",
         "sourceIds": [
-          "gamefaqs-memoria-71891"
+          "gamefaqs-memoria-71891",
+          "rpgclassics-bestiary-t-z"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.feather-boots",
         "sourceIds": [
-          "gamefaqs-memoria-71891"
+          "gamefaqs-memoria-71891",
+          "rpgclassics-bestiary-t-z"
         ]
       },
       {
@@ -13210,7 +13219,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "rare",
         "itemId": "game-item.grand-helm",
         "sourceIds": [
-          "gamefaqs-memoria-71891"
+          "gamefaqs-memoria-71891",
+          "rpgclassics-bestiary-t-z"
         ]
       }
     ],
@@ -13219,28 +13229,32 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "always",
         "itemId": "game-item.wing-edge",
         "sourceIds": [
-          "gamefaqs-memoria-71891"
+          "gamefaqs-memoria-71891",
+          "rpgclassics-bestiary-t-z"
         ]
       },
       {
         "slot": "common",
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
-          "gamefaqs-memoria-71891"
+          "gamefaqs-memoria-71891",
+          "rpgclassics-bestiary-t-z"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "gamefaqs-memoria-71891"
+          "gamefaqs-memoria-71891",
+          "rpgclassics-bestiary-t-z"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.elixir",
         "sourceIds": [
-          "gamefaqs-memoria-71891"
+          "gamefaqs-memoria-71891",
+          "rpgclassics-bestiary-t-z"
         ]
       }
     ]

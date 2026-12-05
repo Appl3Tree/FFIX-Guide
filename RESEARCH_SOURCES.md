@@ -1,3 +1,8 @@
+## Memoria guardian loot identity cross-check (2026-12-04)
+
+- [RPGClassics' T–Z bestiary](https://shrines.rpgclassics.com/psx/ffix/enemies5.shtml) lists Maliris's Genji Armor, Ultima Sword, and Masamune steals plus Phoenix Pinion, Phoenix Down, Ether, and Elixir drops; it separately lists Tiamat's Blood Sword, Feather Boots, and Grand Helm steals plus Wing Edge, Phoenix Down, Ether, and Elixir drops. Linked this independent item-identity evidence to all 14 item-bearing slots.
+- GameFAQs remains the source for the exact Common/Uncommon/Semi-Rare/Rare and Always slot positions; the RPGClassics source does not supply tier labels. Existing item paths already cite RPGClassics, so path counts and availability did not change. No direct gameplay or release check was made.
+
 ## Registered-source enemy loot and preparation reconciliation (2026-12-04)
 
 - [RPGClassics' A–C bestiary](https://shrines.rpgclassics.com/psx/ffix/enemies1.shtml) lists Blazer Beetle's Hi-Potion/Phoenix Down/Ether steals and Phoenix Down/Ether drops, and Agares's Tent/Soft/Ore steals plus Amethyst/Phoenix Down/Ether drops, without assigning GameFAQs' slot tiers. Linked that item-identity provenance to every corresponding bestiary slot; GameFAQs remains the source for tier labels.
