@@ -4505,9 +4505,6 @@ test("remaining single-source item paths are limited to explicit starting-equipm
     "item-path.disc-4.return-to-gaia.burmecia-ether-bedroom",
     "item-path.disc-4.return-to-gaia.burmecia-phoenix-down-uptown",
     "item-path.disc-4.return-to-gaia.burmecia-tent-uptown",
-    "item-path.disc-2.cleyra.beatrix-iron-helm-equipped",
-    "item-path.disc-2.cleyra.beatrix-mythril-gloves-equipped",
-    "item-path.disc-2.cleyra.beatrix-desert-boots-equipped",
   ].sort();
   const singleSourcePaths = itemAcquisitionPaths.filter((path) => path.sourceIds.length === 1);
   assert.deepEqual(singleSourcePaths.map((path) => path.id).sort(), expected);
@@ -4520,6 +4517,9 @@ test("remaining single-source item paths are limited to explicit starting-equipm
   assert.deepEqual(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.alexandria.leather-shirt-starting-equipment")?.sourceIds, ["gamefaqs-items-71891", "cour89-zidane-character", "cour89-vivi-character"]);
   assert.deepEqual(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.alexandria.cinna-leather-hat-equipped")?.sourceIds, ["gamefaqs-items-71891", "gamefaqs-equipment-33383"]);
   assert.deepEqual(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.evil-forest.blank-leather-hat-equipped")?.sourceIds, ["gamefaqs-items-71891", "gamefaqs-equipment-33383"]);
+  assert.deepEqual(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.cleyra.beatrix-iron-helm-equipped")?.sourceIds, ["gamefaqs-items-71891", "gamefaqs-beatrix-challenge-36934"]);
+  assert.deepEqual(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.cleyra.beatrix-mythril-gloves-equipped")?.sourceIds, ["gamefaqs-items-71891", "gamefaqs-beatrix-challenge-36934"]);
+  assert.deepEqual(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.cleyra.beatrix-desert-boots-equipped")?.sourceIds, ["gamefaqs-items-71891", "gamefaqs-beatrix-challenge-36934"]);
 });
 test("complete equipment inventory includes the nine formerly missing records with source-backed acquisition and ability routes", () => {
   const expectedItems = [

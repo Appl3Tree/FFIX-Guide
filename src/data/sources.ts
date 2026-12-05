@@ -6803,6 +6803,15 @@ export const sources = [
   },
 
   {
+    id: "gamefaqs-beatrix-challenge-36934",
+    title: "Final Fantasy IX — Beatrix Challenge Walkthrough",
+    publisher: "GameFAQs",
+    url: "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/36934",
+    accessed: "2026-12-05",
+    notes: "Original PlayStation challenge FAQ with a directly indexed Disc II Beatrix status/equipment display: Save the Queen, Iron Helm, Mythril Gloves, Chain Mail, and Desert Boots. Used to corroborate the three formerly single-source guest-equipment entries only. It does not establish removal or transfer into shared inventory; GameFAQs Items separately marks Iron Helm and Desert Boots unequippable and leaves Mythril Gloves transfer unstated.",
+  },
+
+  {
     id: "gamefaqs-android-achievements",
     title: "Final Fantasy IX Android achievements",
     publisher: "GameFAQs",

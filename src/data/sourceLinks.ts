@@ -5195,6 +5195,12 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://finalfantasy.fandom.com/wiki/Running_Shoes_(Final_Fantasy_IX)"
   },
   {
+    "id": "gamefaqs-beatrix-challenge-36934",
+    "title": "Final Fantasy IX — Beatrix Challenge Walkthrough",
+    "publisher": "GameFAQs",
+    "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/36934"
+  },
+  {
     "id": "gamefaqs-android-achievements",
     "title": "Final Fantasy IX Android achievements",
     "publisher": "GameFAQs",

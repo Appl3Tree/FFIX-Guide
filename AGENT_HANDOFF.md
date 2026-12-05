@@ -2,9 +2,9 @@
 
 - **As of:** 2026-12-05
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Cinna/Blank Leather Hat equipment cross-check (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 867 sources)
+- **Latest content/QA milestone:** Beatrix Disc II equipment cross-check (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 868 sources)
 
-**Latest B05 Cinna/Blank guest headgear cross-check (2026-12-05):** The original PlayStation GameFAQs Equipment List independently matches GameFAQs Items' Leather Hat starting-equipment entries for Cinna and Blank. Both paths now have two-source provenance but remain conditional: neither source establishes removal or transfer into shared inventory. Remaining single-source item paths dropped from 8 to 6 (three Beatrix guest-equipment references and three Disc IV Burmecia recovery claims). Focused item tests pass 135/135; audit: 0 errors, 191 warnings.
+**Latest B05 Beatrix Disc II equipment cross-check (2026-12-05):** Majutsuko's original PlayStation Beatrix challenge status screen independently matches GameFAQs Items' Iron Helm, Mythril Gloves, and Desert Boots equipment entries. Iron Helm and Desert Boots remain locked; Mythril Gloves remains transfer-unverified. All three paths stay conditional and outside player inventory. Only three single-source item paths remain, all Megane Kangaroo's Disc IV Burmecia recovery claims. Focused item tests pass 135/135; audit: 0 errors, 191 warnings.
 
 ## Goal and constraints
 

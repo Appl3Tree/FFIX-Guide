@@ -1,3 +1,5 @@
+**Latest B05 Beatrix Disc II equipment cross-check (2026-12-05):** All three remaining guest-equipment paths now have direct two-source provenance while retaining locked/transfer-unverified semantics. Three single-source item paths remain, all first-hand Disc IV Burmecia recovery claims. Total sources: 868; audit: 0 errors, 191 warnings.
+
 **Latest B05 Cinna/Blank guest headgear cross-check (2026-12-05):** Both conditional Leather Hat guest-equipment paths now have direct two-source provenance; six single-source item paths remain. Transferability and collectible inventory quantity were not widened. Total sources: 867; audit: 0 errors, 191 warnings.
 
 **Latest B04 expanded Cour89 exact AP index cross-check (2026-12-05):** Fifteen additional ordinary/component AP claims are independently cross-checked, reducing baseline single-source stat claims from 62 to 47 (55 total including 8 FFWiki-only new-enemy claims; 41 remaining AP). Exact Tonberry/tentacle HP/Gil alternatives gained Cour89 provenance without collapsing disputes. Total sources: 867; audit: 0 errors, 191 warnings.

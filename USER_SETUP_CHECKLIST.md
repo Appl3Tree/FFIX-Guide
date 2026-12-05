@@ -1,3 +1,5 @@
+**Latest B05 Beatrix Disc II equipment cross-check (2026-12-05):** No owner setup changed. Added a published original-PlayStation challenge status screen to three conditional guest-equipment paths; no gameplay, FFIX, or CrossOver access occurred.
+
 **Latest B05 Cinna/Blank guest headgear cross-check (2026-12-05):** No owner setup changed. Added a second published original-PlayStation equipment source to two conditional guest-copy paths; no gameplay, FFIX, or CrossOver access occurred.
 
 **Latest B04 expanded Cour89 exact AP index cross-check (2026-12-05):** No owner setup changed. Added published index evidence for fifteen additional exact ordinary/component AP values and scoped HP/Gil alternatives; no gameplay, FFIX, or CrossOver access occurred.

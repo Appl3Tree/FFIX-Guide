@@ -1,3 +1,8 @@
+## Beatrix Disc II equipment cross-check (2026-12-05)
+
+- Majutsuko's original PlayStation Beatrix challenge FAQ prints a Disc II status/equipment display with Save the Queen, Iron Helm, Mythril Gloves, Chain Mail, and Desert Boots, independently matching GameFAQs Items.
+- GameFAQs Items marks Iron Helm and Desert Boots unequippable; the challenge display does not establish removal or shared-inventory transfer. Mythril Gloves transfer also remains unstated. These three paths stay `conditional`, outside inventory counts, and separate from collectible pickups/shops.
+
 ## Cinna and Blank Leather Hat equipment cross-check (2026-12-05)
 
 - GameFAQs Items and Revival_Flame's original PlayStation Equipment List independently list Leather Hat initially equipped on Cinna and Blank on Disc I.

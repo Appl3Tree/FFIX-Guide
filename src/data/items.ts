@@ -19217,8 +19217,8 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     method: "starting-equipment",
     quantity: 1,
     availability: "conditional",
-    conditions: "GameFAQs lists Iron Helm equipped on Beatrix during Disc II and says it cannot be unequipped. This locked guest-character copy is not in the player's inventory; Dali Underground, Plant Brain, and shops are separate item sources.",
-    sourceIds: ["gamefaqs-items-71891"],
+    conditions: "GameFAQs Items and the original PlayStation Beatrix challenge FAQ list Iron Helm equipped on Beatrix during Disc II; GameFAQs Items says it cannot be unequipped. This locked guest-character copy is not in player inventory. Dali Underground, Plant Brain, and shops are separate item sources.",
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-beatrix-challenge-36934"],
   },
   {
     id: "item-path.disc-2.treno.chain-mail-shop",
@@ -19278,8 +19278,8 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     method: "starting-equipment",
     quantity: 1,
     availability: "conditional",
-    conditions: "GameFAQs lists Mythril Gloves initially equipped on Beatrix (Disc II) but does not say whether this guest copy is removable or transferable. Keep it as a conditional equipment reference, separate from the documented player pickup, steal, and shop routes.",
-    sourceIds: ["gamefaqs-items-71891"],
+    conditions: "GameFAQs Items and the original PlayStation Beatrix challenge FAQ list Mythril Gloves equipped on Beatrix during Disc II. Neither establishes that this guest copy is removable or transferable. Keep it as a conditional equipment reference, separate from documented player pickups, steals, and shops.",
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-beatrix-challenge-36934"],
   },
   {
     id: "item-path.disc-3.the-home-front.beatrix-thunder-gloves-equipped",
@@ -19581,8 +19581,8 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     method: "starting-equipment",
     quantity: 1,
     availability: "conditional",
-    conditions: "GameFAQs lists Desert Boots equipped on Beatrix during Disc II and says they cannot be removed. This locked guest-character copy is not in the player's inventory; Cleyra's Sand Fork pickup and synthesis shops are separate sources.",
-    sourceIds: ["gamefaqs-items-71891"],
+    conditions: "GameFAQs Items and the original PlayStation Beatrix challenge FAQ list Desert Boots equipped on Beatrix during Disc II; GameFAQs Items says they cannot be removed. This locked guest-character copy is not in player inventory. Cleyra's Sand Fork pickup and synthesis shops are separate sources.",
+    sourceIds: ["gamefaqs-items-71891", "gamefaqs-beatrix-challenge-36934"],
   },
   {
     id: "item-path.disc-2.cleyra.desert-boots-chest",
