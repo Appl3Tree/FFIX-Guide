@@ -16,6 +16,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` contains later unpushed source-research and QA commits. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
+## Latest B04 remaining Steiner forms and stage Bomb
+
+Completed Steiner’s remaining two opening forms: the Pole Room (Leather Hat and Silk Shirt steals) and Bomb-assisted final escape. Added the distinct 38-HP Prima Vista Bomb component rather than reusing the regular field Bomb. IGN corroborates Level/HP/MP across all three Steiner forms; EXP/Gil, ordered loot, and every blank AP boundary retain their narrower source roles.
+
 ## Latest B04 Steiner stage-rematch trio
 
 Added the missing second Prima Vista stage encounter and all three sourced components: Steiner’s stage form (#6), Haagen, and Weimar. Each has a separate no-loot record and no inferred AP; Haagen/Weimar are source-described one-hit flee components. This is distinct from Steiner’s Pole Room and final escape forms.

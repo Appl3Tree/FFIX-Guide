@@ -7943,6 +7943,12 @@ export const actionAbilityRouteSummaries: ActionAbilityRouteSummary[] = [
   {
     "itemId": "game-item.silk-shirt",
     "chapterId": "disc-1.alexandria",
+    "method": "steal",
+    "availability": "one-time-encounter"
+  },
+  {
+    "itemId": "game-item.silk-shirt",
+    "chapterId": "disc-1.alexandria",
     "method": "quest-reward",
     "availability": "conditional"
   },
@@ -9451,6 +9457,12 @@ export const actionAbilityRouteSummaries: ActionAbilityRouteSummary[] = [
     "chapterId": "disc-1.alexandria",
     "method": "starting-equipment",
     "availability": "conditional"
+  },
+  {
+    "itemId": "game-item.leather-hat",
+    "chapterId": "disc-1.alexandria",
+    "method": "steal",
+    "availability": "one-time-encounter"
   },
   {
     "itemId": "game-item.leather-hat",

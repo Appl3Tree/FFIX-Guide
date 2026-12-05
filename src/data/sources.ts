@@ -2332,11 +2332,11 @@ export const sources = [
 
   {
     id: "ffwiki-steiner-stage-rematch",
-    title: "Steiner (boss) — stage form #6",
+    title: "Steiner (boss) — opening stage forms",
     publisher: "Final Fantasy Wiki",
     url: "https://finalfantasy.fandom.com/wiki/Steiner_(boss)",
     accessed: "2026-12-05",
-    notes: "The #6 stage-form table immediately preceding the Haagen formation entry reports Steiner at Level 1, 167 HP, 620 MP, 0 EXP, and 355 Gil, with no displayed AP, no steals/drops, and no escape. It is distinct from the #5 Pole Room and #9 final-escape Steiner forms.",
+    notes: "Separates three opening Steiner forms: #5 Pole Room (Level 1, 169 HP, 523 MP, 0 EXP/Gil, blank AP; Leather Hat and Silk Shirt steals), #6 stage rematch (1/167/620/0/355; blank AP and no loot), and #9 final escape (1/162/770/0/0; blank AP and no loot). It defines their fixed formations and says the third battle ends when its Bomb explodes.",
   },
   {
     id: "ffwiki-haagen-stage",
@@ -2514,7 +2514,15 @@ export const sources = [
     publisher: "Final Fantasy Wiki",
     url: "https://finalfantasy.fandom.com/wiki/Bomb_(Final_Fantasy_IX)",
     accessed: "2026-12-04",
-    notes: "Independent page separating the opening Prima Vista Boss form from the regular Enemy form (Level 10, 526 HP, 359 MP, 178 EXP, 1 AP, and 235 Gil). Corroborates all six regular Bomb core stats.",
+    notes: "Separates the predetermined Prima Vista Boss form (Level 1, 38 HP, 823 MP, 0 EXP/Gil, blank AP, no loot/rewards) from the regular Enemy form (Level 10, 526 HP, 359 MP, 178 EXP, 1 AP, and 235 Gil). The stage Bomb explodes after a duration and sufficient damage to Steiner; only the regular form corroborates the existing field-enemy core stats.",
+  },
+  {
+    id: "ign-steiner-boss-faq",
+    title: "Boss FAQ — Steiner",
+    publisher: "IGN",
+    url: "https://www.ign.com/articles/2004/07/28/final-fantasy-ix-boss-faq-433507",
+    accessed: "2026-12-05",
+    notes: "Published boss summary lists Steiner's three opening HP values as 169/167/162 and MP values as 523/620/770, all at Level 1, with no AP and Leather Hat/Silk Shirt steals. Used only to corroborate each form's Level/HP/MP values; it does not expose form-specific EXP/Gil, ordered loot tiers, or Bomb data.",
   },
   {
     id: "ffwiki-clipper",

@@ -12511,6 +12511,12 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     sourceIds: ["gamefaqs-items-71891", "gamefaqs-ice-cavern-71891", "gamefaqs-enemy-list-71891", "jegged-ice-cavern", "rpgclassics-ice-cavern"],
   },
   {
+    id: "item-path.disc-1.alexandria.steiner-pole-room-silk-shirt-steal",
+    itemId: "game-item.silk-shirt", chapterId: "disc-1.alexandria", method: "steal", quantity: 1, availability: "one-time-encounter",
+    conditions: "Attempt Steiner's Uncommon Silk Shirt steal during the one-time Prima Vista Pole Room fight before defeating him; success is chance-based.",
+    enemyId: "enemy.steiner-pole-room", enemyLootSlot: "uncommon", encounterIds: ["encounter.alexandria.steiner-pole-room"], sourceIds: ["ffwiki-steiner-stage-rematch"],
+  },
+  {
     id: "item-path.disc-1.ice-cavern.black-waltz-1-remedy-steal",
     itemId: "game-item.remedy",
     chapterId: "disc-1.ice-cavern",
@@ -19599,6 +19605,13 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     conditions: "GameFAQs lists Leather Hats initially equipped on Zidane and Vivi. These two party-member copies are separate from the Cinna and Blank guest-equipment references, Steiner's steal, the Evil Forest chest, and shop stock.",
     sourceIds: ["gamefaqs-items-71891"],
   },
+  {
+    id: "item-path.disc-1.alexandria.steiner-pole-room-leather-hat-steal",
+    itemId: "game-item.leather-hat", chapterId: "disc-1.alexandria", method: "steal", quantity: 1, availability: "one-time-encounter",
+    conditions: "Attempt Steiner's guaranteed Common Leather Hat steal during the one-time Prima Vista Pole Room fight before defeating him.",
+    enemyId: "enemy.steiner-pole-room", enemyLootSlot: "common", encounterIds: ["encounter.alexandria.steiner-pole-room"], sourceIds: ["ffwiki-steiner-stage-rematch"],
+  },
+
   {
     id: "item-path.disc-1.alexandria.cinna-leather-hat-equipped",
     itemId: "game-item.leather-hat",

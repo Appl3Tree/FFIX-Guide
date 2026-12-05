@@ -109,6 +109,20 @@ test("Steiner's stage rematch models the fixed Knight components without inventi
   }
   assert.match(enemyRecords.find((entry) => entry.id === "enemy.haagen-stage")?.strategies[0]?.detail ?? "", /flee/);
 });
+test("remaining Steiner forms and stage Bomb keep form-specific loot and scripted boundaries", () => {
+  const poleRoom = enemyRecords.find((entry) => entry.id === "enemy.steiner-pole-room");
+  const finalSteiner = enemyRecords.find((entry) => entry.id === "enemy.steiner-final-stage");
+  const stageBomb = enemyRecords.find((entry) => entry.id === "enemy.bomb-prima-vista-stage");
+  assert.deepEqual(poleRoom?.steals.map((slot) => [slot.slot, slot.itemId]), [["common", "game-item.leather-hat"], ["uncommon", "game-item.silk-shirt"], ["semi-rare", null], ["rare", null]]);
+  assert.equal(poleRoom?.stats.find((claim) => claim.field === "HP")?.verification, "cross-checked");
+  assert.equal(finalSteiner?.stats.find((claim) => claim.field === "HP")?.value, 162);
+  assert.deepEqual(finalSteiner?.steals, []);
+  assert.equal(stageBomb?.stats.find((claim) => claim.field === "HP")?.value, 38);
+  assert.equal(stageBomb?.stats.some((claim) => claim.field === "AP"), false);
+  assert.match(stageBomb?.strategies[0]?.detail ?? "", /not the ordinary world-map Bomb/);
+  for (const pathId of ["item-path.disc-1.alexandria.steiner-pole-room-leather-hat-steal", "item-path.disc-1.alexandria.steiner-pole-room-silk-shirt-steal"]) assert.ok(itemAcquisitionPaths.some((path) => path.id === pathId));
+});
+
 
 test("Cleyra Antlion preparation is shared by the bestiary and pre-fight chapter section", () => {
   const antlion = enemyRecords.find((entry) => entry.id === "enemy.antlion-cleyra");
@@ -1865,7 +1879,7 @@ test("remaining single-source boss stats stay single-source only where published
 test("catalog-wide single-source stat boundaries stay limited to documented AP, friendly-form, arena-form, omitted-field, and FFWiki-only new-enemy claims", () => {
   const newlyAddedWikiOnlyEnemyIds = new Set([
     "enemy.type-c", "enemy.epitaph", "enemy.yan", "enemy.ring-leader", "enemy.armodullahan", "enemy.king-leo-stage", "enemy.benero-stage",
-    "enemy.steiner-stage-rematch", "enemy.haagen-stage", "enemy.weimar-stage", "enemy.zidane-mirror", "enemy.dagger-mirror", "enemy.vivi-mirror", "enemy.steiner-mirror",
+    "enemy.steiner-stage-rematch", "enemy.haagen-stage", "enemy.weimar-stage", "enemy.steiner-pole-room", "enemy.steiner-final-stage", "enemy.bomb-prima-vista-stage", "enemy.zidane-mirror", "enemy.dagger-mirror", "enemy.vivi-mirror", "enemy.steiner-mirror",
     "enemy.freya-mirror", "enemy.quina-mirror", "enemy.eiko-mirror", "enemy.amarant-mirror",
     "enemy.ragtime-mouse", "enemy.ragtime-true", "enemy.ragtime-false",
     "enemy.sand-golem",
@@ -1878,7 +1892,7 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
   const grouped = Object.fromEntries(Object.entries(Object.groupBy(baselineClaims, ({ enemy }) => `${enemy.kind}:${enemy.chapterId.split(".")[0]}`))
     .map(([key, entries]) => [key, entries.length]));
   assert.equal(baselineClaims.length, 71);
-  assert.equal(newWikiOnlyClaims.length, 86);
+  assert.equal(newWikiOnlyClaims.length, 95);
   assert.ok(newWikiOnlyClaims.every(({ stat }) => stat.sourceIds.length === 1 && stat.sourceIds[0].startsWith("ffwiki-")));
   const ringLeader = enemyRecords.find((entry) => entry.id === "enemy.ring-leader");
   for (const [field, value] of [["level", 51], ["HP", 9569]]) {

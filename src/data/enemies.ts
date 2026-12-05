@@ -658,6 +658,29 @@ const alexandriaEncounters: EnemyEncounter[] = [
     objectiveIds: [], missableIds: [], cutoffIds: [],
     notes: ["This is the second stage fight, distinct from Steiner's Pole Room and final Bomb-assisted forms. The source describes Haagen and Weimar fleeing after a physical attack; no loot or AP is inferred from the tables' blank fields."],
   },
+  {
+    id: "encounter.alexandria.steiner-pole-room",
+    title: "Steiner — Prima Vista Pole Room",
+    chapterId: alexandriaChapterId,
+    location: "Prima Vista Pole Room",
+    kind: "boss",
+    formation: [{ enemyId: "enemy.steiner-pole-room", quantity: 1 }],
+    sourceIds: ["ffwiki-steiner-stage-rematch", "ign-steiner-boss-faq", "gamefaqs-alexandria-71891"],
+    objectiveIds: [], missableIds: [], cutoffIds: [],
+    notes: ["The first of three separately modeled opening Steiner forms. Its Leather Hat and Silk Shirt steals are source-listed; no AP is inferred from the blank table field."],
+  },
+  {
+    id: "encounter.alexandria.steiner-final-bomb",
+    title: "Steiner and Bomb — Prima Vista final escape",
+    chapterId: alexandriaChapterId,
+    location: "Prima Vista stage during the final escape",
+    kind: "boss",
+    formation: [{ enemyId: "enemy.steiner-final-stage", quantity: 1 }, { enemyId: "enemy.bomb-prima-vista-stage", quantity: 1 }],
+    sourceIds: ["ffwiki-steiner-stage-rematch", "ffwiki-bomb-ix", "ign-steiner-boss-faq", "gamefaqs-alexandria-71891"],
+    objectiveIds: [], missableIds: [], cutoffIds: [],
+    notes: ["The third opening Steiner form is paired with the separately modeled stage Bomb. The scripted battle ends when the Bomb explodes; it is not the regular world-map Bomb encounter."],
+  },
+
 
 
 ];
@@ -6085,6 +6108,34 @@ const steinerStageRematchEnemyRecords: EnemyRecord[] = [
     routeObjectiveIds: [], notes: ["Final Fantasy Wiki lists Weimar as the 38-HP component of the fixed stage rematch. It says a physical attack normally makes him flee and lists no steal/drop item; AP remains unmodeled because the field is blank."],
   }, alexandriaChapterId, ["ffwiki-weimar-stage"]),
 ];
+const remainingSteinerStageEnemyRecords: EnemyRecord[] = [
+  chapterBoss({
+    id: "enemy.steiner-pole-room", name: "Steiner (Prima Vista Pole Room)", encounterIds: ["encounter.alexandria.steiner-pole-room"],
+    stats: [...crossCheckedStats([["level", 1], ["HP", 169], ["MP", 523]], ["ffwiki-steiner-stage-rematch", "ign-steiner-boss-faq"]), ...sourcedStats([["EXP", 0], ["Gil", 0]], ["ffwiki-steiner-stage-rematch"])],
+    steals: [sourcedLoot("common", "game-item.leather-hat", ["ffwiki-steiner-stage-rematch"]), sourcedLoot("uncommon", "game-item.silk-shirt", ["ffwiki-steiner-stage-rematch"]), sourcedLoot("semi-rare", null, ["ffwiki-steiner-stage-rematch"], "Nothing"), sourcedLoot("rare", null, ["ffwiki-steiner-stage-rematch"], "Nothing")],
+    drops: [], facts: [sourcedFact("type", "Humanoid and Heavy", ["ffwiki-steiner-stage-rematch"]), sourcedFact("elemental-resistance", "Healing is absorbed; all listed attack elements take normal damage", ["ffwiki-steiner-stage-rematch"]), sourcedFact("attack", "Attack and Moonlight Slash", ["ffwiki-steiner-stage-rematch"])], blueMagic: [],
+    strategies: [{ title: "Steal the Leather Hat and Silk Shirt before finishing", detail: "The Pole Room is the only opening Steiner form with modeled steals. Take its guaranteed Leather Hat and chance-based Silk Shirt before using ordinary attacks to finish the scripted fight.", sourceIds: ["ffwiki-steiner-stage-rematch"] }],
+    preparationGuidance: { levelRationale: "This Steiner form's Level 1 is an enemy stat, not a party-level target.", optionalGrinding: "No reviewed source recommends grinding for the scripted Pole Room battle.", setupAdvice: "Use the starting party's Steal command for Leather Hat and Silk Shirt before attacking. The item types have later routes, so this is an early-copy opportunity rather than a permanent item-type loss.", confidence: "partial", sourceIds: ["ffwiki-steiner-stage-rematch"] },
+    routeObjectiveIds: [], notes: ["Final Fantasy Wiki and IGN corroborate Level 1, 169 HP, and 523 MP. Final Fantasy Wiki supplies 0 EXP/Gil and the ordered steal table; AP is blank and remains unmodeled. This form is distinct from Steiner's stage rematch and Bomb-assisted final escape."],
+  }, alexandriaChapterId, ["ffwiki-steiner-stage-rematch", "ign-steiner-boss-faq"]),
+  chapterBoss({
+    id: "enemy.steiner-final-stage", name: "Steiner (Prima Vista final escape)", encounterIds: ["encounter.alexandria.steiner-final-bomb"],
+    stats: [...crossCheckedStats([["level", 1], ["HP", 162], ["MP", 770]], ["ffwiki-steiner-stage-rematch", "ign-steiner-boss-faq"]), ...sourcedStats([["EXP", 0], ["Gil", 0]], ["ffwiki-steiner-stage-rematch"])],
+    steals: [], drops: [], facts: [sourcedFact("type", "Humanoid and Heavy", ["ffwiki-steiner-stage-rematch"]), sourcedFact("elemental-resistance", "Healing is absorbed; all listed attack elements take normal damage", ["ffwiki-steiner-stage-rematch"]), sourcedFact("attack", "Attack and Freaked out", ["ffwiki-steiner-stage-rematch"])], blueMagic: [],
+    strategies: [{ title: "Attack Steiner or wait for the Bomb", detail: "The third Steiner battle ends when the paired Bomb detonates after a duration and sufficient damage to Steiner. Steiner has no source-listed steals in this form; SFX is not part of this combat boundary.", sourceIds: ["ffwiki-steiner-stage-rematch", "ffwiki-bomb-ix"] }],
+    preparationGuidance: { levelRationale: "This Steiner form's Level 1 is a scripted enemy stat, not a party-level target.", optionalGrinding: "No reviewed source recommends grinding for the timed final escape fight.", setupAdvice: "Focus ordinary attacks on Steiner or defend until the paired Bomb explodes. Do not expect steals, drops, or AP from blank table fields.", confidence: "partial", sourceIds: ["ffwiki-steiner-stage-rematch", "ffwiki-bomb-ix"] },
+    routeObjectiveIds: [], notes: ["Final Fantasy Wiki and IGN corroborate Level 1, 162 HP, and 770 MP. Final Fantasy Wiki supplies 0 EXP/Gil, blank AP, and no steal/drop table. This final form is distinct from the Pole Room and Knight-rematch Steiner profiles."],
+  }, alexandriaChapterId, ["ffwiki-steiner-stage-rematch", "ffwiki-bomb-ix", "ign-steiner-boss-faq"]),
+  chapterBoss({
+    id: "enemy.bomb-prima-vista-stage", name: "Bomb (Prima Vista stage)", encounterIds: ["encounter.alexandria.steiner-final-bomb"],
+    stats: sourcedStats([["level", 1], ["HP", 38], ["MP", 823], ["EXP", 0], ["Gil", 0]], ["ffwiki-bomb-ix"]),
+    steals: [], drops: [], facts: [sourcedFact("type", "Heavy", ["ffwiki-bomb-ix"]), sourcedFact("elemental-weakness", "Ice, Water, and Wind", ["ffwiki-bomb-ix"]), sourcedFact("elemental-resistance", "Fire (absorbed), Earth (nullified), and Healing (absorbed)", ["ffwiki-bomb-ix"]), sourcedFact("attack", "Grow", ["ffwiki-bomb-ix"])], blueMagic: [],
+    strategies: [{ title: "Let the scripted Bomb detonate", detail: "This predetermined stage Bomb grows behind Steiner. The battle ends after a duration and sufficient damage to Steiner when the Bomb explodes; it is not the ordinary world-map Bomb form.", sourceIds: ["ffwiki-bomb-ix"] }],
+    preparationGuidance: { levelRationale: "The stage Bomb's Level 1 is a scripted enemy stat, not a party-level target.", optionalGrinding: "No reviewed source recommends grinding for this predetermined sequence.", setupAdvice: "Attack Steiner or defend while waiting for the stage Bomb to explode. Do not treat this as the ordinary Bomb Blue Magic or loot encounter.", confidence: "partial", sourceIds: ["ffwiki-bomb-ix"] },
+    routeObjectiveIds: [], notes: ["Final Fantasy Wiki separates this 38-HP Prima Vista Boss form from the 526-HP regular Bomb enemy. It lists no AP, loot, or rewards; the form is modeled only for the forced final Steiner encounter."],
+  }, alexandriaChapterId, ["ffwiki-bomb-ix"]),
+];
+
 
 
 
@@ -9292,6 +9343,8 @@ const allEnemyRecords: EnemyRecord[] = [
   ...alexandriaEnemyRecords,
   ...kingLeoEnemyRecords,
   ...steinerStageRematchEnemyRecords,
+  ...remainingSteinerStageEnemyRecords,
+
 
   ...evilForestEnemyRecords,
   ...iceCavernEnemyRecords,
@@ -9774,6 +9827,8 @@ export const enemyCatalogCoverage = {
     ...alexandriaEnemyRecords.map((enemy) => enemy.id),
     ...kingLeoEnemyRecords.map((enemy) => enemy.id),
     ...steinerStageRematchEnemyRecords.map((enemy) => enemy.id),
+    ...remainingSteinerStageEnemyRecords.map((enemy) => enemy.id),
+
     ...evilForestEnemyRecords.map((enemy) => enemy.id),
     ...iceCavernEnemyRecords.map((enemy) => enemy.id),
     ...grottoEnemyRecords.map((enemy) => enemy.id),

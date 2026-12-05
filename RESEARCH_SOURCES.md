@@ -1,3 +1,8 @@
+## Remaining Steiner forms and Prima Vista Bomb slice (2026-12-05)
+
+- Final Fantasy Wiki distinguishes Steiner #5 Pole Room (1/169/523; Leather Hat and Silk Shirt steals), #6 stage rematch (1/167/620), and #9 final escape (1/162/770), each with 0 EXP/Gil where displayed and blank AP. IGN independently corroborates all three Level/HP/MP triples.
+- Final Fantasy Wiki separately identifies the predetermined Prima Vista Bomb (1/38/823, no rewards) and the regular field Bomb (10/526/359/178/1/235). Modeled them separately. The stage fight ends with Bomb’s timed/damage-conditioned explosion; no field loot/Blue Magic semantics were borrowed.
+
 ## Steiner/Haagen/Weimar Prima Vista stage-rematch slice (2026-12-05)
 
 - Final Fantasy Wiki's Steiner #6, Haagen, and Weimar tables establish the fixed second stage formation: Steiner 1/167/620/0/355, Haagen 1/33/673/0/72, and Weimar 1/38/721/0/73 (Level/HP/MP/EXP/Gil).

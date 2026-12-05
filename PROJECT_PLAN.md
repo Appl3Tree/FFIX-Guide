@@ -1,3 +1,5 @@
+**Latest B04 remaining Steiner forms and stage Bomb (2026-12-05):** Added Pole Room Steiner, final-escape Steiner, the distinct scripted Bomb, two exact first-form steal paths, and their fixed encounters. IGN corroborates the three Steiner forms' Level/HP/MP; other fields remain source-scoped and no AP was inferred.
+
 **Latest B04 Steiner stage-rematch trio (2026-12-05):** Added the absent second Prima Vista stage fight with separate Steiner #6, Haagen, and Weimar profiles. All fields retain FFWiki-only provenance; blank AP and no-loot table boundaries remain explicit.
 
 **Latest B04 Prima Vista stage-trio completion (2026-12-05):** Added individually sourced Zenero and Benero profiles to complete the King Leo fixed stage formation. Zenero's five modeled core fields are cross-checked by OpaTil; Benero remains single-source and King Leo's 186/188 HP conflict remains explicit. No AP or loot was invented.

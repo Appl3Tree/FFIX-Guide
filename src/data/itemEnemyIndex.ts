@@ -1201,6 +1201,76 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "drops": []
   },
   {
+    "id": "enemy.steiner-pole-room",
+    "name": "Steiner (Prima Vista Pole Room)",
+    "sourceIds": [
+      "ffwiki-steiner-stage-rematch",
+      "ign-steiner-boss-faq"
+    ],
+    "encounterIds": [
+      "encounter.alexandria.steiner-pole-room"
+    ],
+    "steals": [
+      {
+        "slot": "common",
+        "itemId": "game-item.leather-hat",
+        "sourceIds": [
+          "ffwiki-steiner-stage-rematch"
+        ]
+      },
+      {
+        "slot": "uncommon",
+        "itemId": "game-item.silk-shirt",
+        "sourceIds": [
+          "ffwiki-steiner-stage-rematch"
+        ]
+      },
+      {
+        "slot": "semi-rare",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "ffwiki-steiner-stage-rematch"
+        ]
+      },
+      {
+        "slot": "rare",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "ffwiki-steiner-stage-rematch"
+        ]
+      }
+    ],
+    "drops": []
+  },
+  {
+    "id": "enemy.steiner-final-stage",
+    "name": "Steiner (Prima Vista final escape)",
+    "sourceIds": [
+      "ffwiki-steiner-stage-rematch",
+      "ffwiki-bomb-ix",
+      "ign-steiner-boss-faq"
+    ],
+    "encounterIds": [
+      "encounter.alexandria.steiner-final-bomb"
+    ],
+    "steals": [],
+    "drops": []
+  },
+  {
+    "id": "enemy.bomb-prima-vista-stage",
+    "name": "Bomb (Prima Vista stage)",
+    "sourceIds": [
+      "ffwiki-bomb-ix"
+    ],
+    "encounterIds": [
+      "encounter.alexandria.steiner-final-bomb"
+    ],
+    "steals": [],
+    "drops": []
+  },
+  {
     "id": "enemy.prison-cage-garnet",
     "name": "Prison Cage (Garnet)",
     "sourceIds": [
@@ -15991,6 +16061,43 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
       },
       {
         "enemyId": "enemy.weimar-stage",
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": "encounter.alexandria.steiner-pole-room",
+    "chapterId": "disc-1.alexandria",
+    "location": "Prima Vista Pole Room",
+    "sourceIds": [
+      "ffwiki-steiner-stage-rematch",
+      "ign-steiner-boss-faq",
+      "gamefaqs-alexandria-71891"
+    ],
+    "formation": [
+      {
+        "enemyId": "enemy.steiner-pole-room",
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": "encounter.alexandria.steiner-final-bomb",
+    "chapterId": "disc-1.alexandria",
+    "location": "Prima Vista stage during the final escape",
+    "sourceIds": [
+      "ffwiki-steiner-stage-rematch",
+      "ffwiki-bomb-ix",
+      "ign-steiner-boss-faq",
+      "gamefaqs-alexandria-71891"
+    ],
+    "formation": [
+      {
+        "enemyId": "enemy.steiner-final-stage",
+        "quantity": 1
+      },
+      {
+        "enemyId": "enemy.bomb-prima-vista-stage",
         "quantity": 1
       }
     ]

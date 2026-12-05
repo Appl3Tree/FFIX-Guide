@@ -1,3 +1,5 @@
+**Latest B04 remaining Steiner forms and stage Bomb (2026-12-05):** Completed all three opening Steiner forms and the separate stage Bomb, plus Leather Hat/Silk Shirt Pole Room steal paths. Strict source and blank-AP boundaries remain intact.
+
 **Latest B04 Steiner stage-rematch trio (2026-12-05):** Added the full fixed Steiner/Haagen/Weimar stage formation and three no-loot profiles; kept their table-only stats and blank AP boundaries strict.
 
 **Latest B04 Prima Vista stage-trio completion (2026-12-05):** Completed King Leo/Zenero/Benero as distinct forced-stage boss records with empty loot tables, no-reward boundaries, Zenero core cross-checking, and preserved King Leo HP conflict.

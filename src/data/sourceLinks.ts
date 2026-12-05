@@ -1752,7 +1752,7 @@ export const sourceLinks: SourceLink[] = [
   },
   {
     "id": "ffwiki-steiner-stage-rematch",
-    "title": "Steiner (boss) — stage form #6",
+    "title": "Steiner (boss) — opening stage forms",
     "publisher": "Final Fantasy Wiki",
     "url": "https://finalfantasy.fandom.com/wiki/Steiner_(boss)"
   },
@@ -1887,6 +1887,12 @@ export const sourceLinks: SourceLink[] = [
     "title": "Bomb (Final Fantasy IX)",
     "publisher": "Final Fantasy Wiki",
     "url": "https://finalfantasy.fandom.com/wiki/Bomb_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ign-steiner-boss-faq",
+    "title": "Boss FAQ — Steiner",
+    "publisher": "IGN",
+    "url": "https://www.ign.com/articles/2004/07/28/final-fantasy-ix-boss-faq-433507"
   },
   {
     "id": "ffwiki-clipper",

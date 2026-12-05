@@ -1,3 +1,5 @@
+**Latest B04 remaining Steiner forms and stage Bomb (2026-12-05):** No owner setup changed. Added source-only distinct stage forms and linked Pole Room steals; no gameplay occurred.
+
 **Latest B04 Steiner stage-rematch trio (2026-12-05):** No owner setup changed. Added source-only stage-rematch records with strict blank-AP/no-loot boundaries; no gameplay occurred.
 
 **Latest B04 Prima Vista stage-trio completion (2026-12-05):** No owner setup changed. All three forced stage components are now modeled with source boundaries preserved; no gameplay occurred.

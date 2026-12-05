@@ -1,3 +1,5 @@
+**Latest B04 remaining Steiner forms and stage Bomb (2026-12-05):** All three opening Steiner encounters now have distinct records; the third encounter uses a separate scripted Bomb rather than the regular field form. Two Pole Room steals now have exact linked paths.
+
 **Latest B04 Steiner stage-rematch trio (2026-12-05):** The second Prima Vista stage encounter and its three component records are now modeled. Steiner’s three opening forms remain distinct; no AP or loot was invented.
 
 **Latest B04 Prima Vista stage-trio completion (2026-12-05):** The full fixed Prima Vista stage trio is now modeled as three separate boss records in one encounter. King Leo HP remains disputed; Benero remains single-source; no AP/loot claims were inferred.
