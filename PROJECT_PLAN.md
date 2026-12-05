@@ -1,4 +1,4 @@
-**Latest B06 achievement objective chapter propagation (2026-12-04):** Added catalog chapter pointers to all 356 platform-specific achievement progress objectives, enabling chapter-aware filtering/navigation without changing criteria or platform applicability. Audit and regression checks require exact catalog/objective parity.
+**Latest B06 achievement objective chapter propagation (2026-12-04):** Derived route chapters for all 356 platform-specific achievement progress objectives from direct catalog pointers and linked shared objectives, enabling chapter-aware filtering/navigation without changing criteria or platform applicability. Audit and regression checks pass with 16/16 focused tests, lint, typecheck, 0-error audit (191 warnings), build, and diff check.
 
 **Latest B10 local sync verification (2026-12-04):** Cloud schema/reconciliation tests pass 14/14. The Firestore Rules emulator test could not start because Java is unavailable, so prior 5/5 emulator evidence is not claimed as current. Production Firebase authentication, deployed Rules, account isolation, and physical multi-device acceptance remain blocked on owner setup.
 

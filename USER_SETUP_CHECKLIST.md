@@ -1,4 +1,4 @@
-**Latest source-only achievement checkpoint (2026-12-04):** No owner setup changed. All 356 platform achievement progress objectives now inherit their catalog's source-backed guide chapter pointers; audit/regression guards enforce exact parity. No gameplay or current-release unlock verification was inferred.
+**Latest source-only achievement checkpoint (2026-12-04):** No owner setup changed. All 356 platform achievement progress objectives now derive route chapters from direct catalog pointers and linked shared objectives; audit/regression guards pass with 16/16 focused tests. No gameplay or current-release unlock verification was inferred.
 
 **Latest local sync checkpoint (2026-12-04):** No owner setup changed. Current cloud schema/reconciliation tests pass 14/14. The Firestore Rules emulator suite could not start because Java is unavailable on this workstation; prior 5/5 emulator evidence remains historical. Production auth/rules/multi-device checks remain blocked on Firebase setup.
 

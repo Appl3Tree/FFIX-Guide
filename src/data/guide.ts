@@ -231,10 +231,8 @@ const chocographCollectionObjectives: GameObjective[] = [
   },
 ];
 
-const achievementObjectiveChapterIds = new Map(
-  [...steamAchievements, ...ps4Trophies, ...xboxAchievements, ...iosAchievements, ...androidAchievements]
-    .map((achievement) => [achievement.objectiveId, achievement.guideChapterIds ?? []]),
-);
+const achievementRouteRecords = [...steamAchievements, ...ps4Trophies, ...xboxAchievements, ...iosAchievements, ...androidAchievements];
+const achievementsByObjectiveId = new Map(achievementRouteRecords.map((achievement) => [achievement.objectiveId, achievement]));
 
 const objectiveRecords: GameObjective[] = [
   ...chocographCollectionObjectives,
@@ -4080,7 +4078,6 @@ const objectiveRecords: GameObjective[] = [
     title: `Mark Steam achievement unlocked: ${achievement.name}`,
     category: "achievement",
     sourceIds: ["steam-achievements"],
-    chapterIds: achievementObjectiveChapterIds.get(achievement.objectiveId),
     achievementPlatforms: ["steam"],
     profileIds: ["achievements", "custom"],
     verification: "partial",
@@ -4090,7 +4087,6 @@ const objectiveRecords: GameObjective[] = [
     title: `Mark PS4 trophy unlocked: ${achievement.name}`,
     category: "achievement",
     sourceIds: [achievement.sourceId],
-    chapterIds: achievementObjectiveChapterIds.get(achievement.objectiveId),
     achievementPlatforms: ["ps4"],
     profileIds: ["achievements", "custom"],
     verification: "partial",
@@ -4100,7 +4096,6 @@ const objectiveRecords: GameObjective[] = [
     title: `Mark Xbox achievement unlocked: ${achievement.name}`,
     category: "achievement",
     sourceIds: [achievement.sourceId],
-    chapterIds: achievementObjectiveChapterIds.get(achievement.objectiveId),
     achievementPlatforms: ["xbox"],
     profileIds: ["achievements", "custom"],
     verification: "partial",
@@ -4110,7 +4105,6 @@ const objectiveRecords: GameObjective[] = [
     title: `Mark iOS Game Center achievement unlocked: ${achievement.name}`,
     category: "achievement",
     sourceIds: [achievement.sourceId],
-    chapterIds: achievementObjectiveChapterIds.get(achievement.objectiveId),
     achievementPlatforms: ["ios"],
     profileIds: ["achievements", "custom"],
     verification: "partial",
@@ -4120,7 +4114,6 @@ const objectiveRecords: GameObjective[] = [
     title: `Mark Android Google Play achievement unlocked: ${achievement.name}`,
     category: "achievement",
     sourceIds: [achievement.sourceId],
-    chapterIds: achievementObjectiveChapterIds.get(achievement.objectiveId),
     achievementPlatforms: ["android"],
     profileIds: ["achievements", "custom"],
     verification: "partial",
@@ -4142,7 +4135,14 @@ const objectiveRecords: GameObjective[] = [
 ];
 
 const activeTimeEventGroupIds = new Set(activeTimeEvents.map((event) => event.groupObjectiveId));
-export const objectives = objectiveRecords.map((objective) => activeTimeEventGroupIds.has(objective.id) && objective.category !== "side-content"
+const objectiveRecordsWithAchievementChapters = objectiveRecords.map((objective) => {
+  const achievement = achievementsByObjectiveId.get(objective.id);
+  if (!achievement) return objective;
+  const sharedObjectiveChapterIds = (achievement.guideObjectiveIds ?? []).flatMap((objectiveId) =>
+    objectiveRecords.find((record) => record.id === objectiveId)?.chapterIds ?? []);
+  return { ...objective, chapterIds: [...new Set([...(achievement.guideChapterIds ?? []), ...sharedObjectiveChapterIds])] };
+});
+export const objectives = objectiveRecordsWithAchievementChapters.map((objective) => activeTimeEventGroupIds.has(objective.id) && objective.category !== "side-content"
   ? { ...objective, additionalCategories: [...new Set<ObjectiveCategory>([...(objective.additionalCategories ?? []), "side-content"])] }
   : objective);
 

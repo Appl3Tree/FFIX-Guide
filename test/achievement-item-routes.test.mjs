@@ -46,15 +46,16 @@ test("equipment and Hippaul achievements map to their source-backed routes on ev
     }
   }
 });
-test("platform achievement progress objectives inherit their catalog chapter pointers", () => {
+test("platform achievement progress objectives inherit direct and shared-objective chapter pointers", () => {
   const objectivesById = new Map(objectives.map((objective) => [objective.id, objective]));
   for (const [platform, catalog] of catalogs) {
     for (const achievement of catalog) {
-      assert.deepEqual(
-        objectivesById.get(achievement.objectiveId)?.chapterIds ?? [],
-        achievement.guideChapterIds ?? [],
-        `${platform} ${achievement.id}`,
-      );
+      const expectedChapterIds = [...new Set([
+        ...(achievement.guideChapterIds ?? []),
+        ...(achievement.guideObjectiveIds ?? []).flatMap((objectiveId) => objectivesById.get(objectiveId)?.chapterIds ?? []),
+      ])];
+      assert.ok(expectedChapterIds.length > 0, `${platform} ${achievement.id} has no route chapters`);
+      assert.deepEqual(objectivesById.get(achievement.objectiveId)?.chapterIds ?? [], expectedChapterIds, `${platform} ${achievement.id}`);
     }
   }
 });

@@ -18,9 +18,9 @@ The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.gi
 
 ## Latest completed content and verification work
 
-1. **Achievement objective chapters (`src/data/guide.ts`):** All 356 Steam/PS4/Xbox/iOS/Android progress objectives inherit their achievement record's `guideChapterIds`, closing the prior chapterless-progress-object gap.
-2. **Scope:** Existing `guideObjectiveIds`, route notes, criteria, platform applicability, and source records remain unchanged. Entries with only shared-objective pointers intentionally retain no duplicate chapter list.
-3. **Guards:** Data audit and `achievement-item-routes` regression require exact chapter parity for every platform catalog record. No release-specific unlock behavior was inferred.
+1. **Achievement objective chapters (`src/data/guide.ts`):** All 356 Steam/PS4/Xbox/iOS/Android progress objectives derive route chapters from their achievement record's direct `guideChapterIds` and linked shared objectives, closing the prior chapterless-progress-object gap.
+2. **Scope:** Existing route notes, criteria, platform applicability, and source records remain unchanged; no release-specific unlock behavior was inferred.
+3. **Guards:** Data audit and `achievement-item-routes` regression require exact derived chapter parity for every platform catalog record. Focused achievement tests pass 16/16.
 
 ## Checks already run
 
