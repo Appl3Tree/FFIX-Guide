@@ -1,3 +1,5 @@
+**Latest B04 Friendly Creature AP completion (2026-12-05):** All nine modeled Friendly Creature AP rewards are now structured and multi-source. The final five upgrades use RPGClassics only for request/reward values; single-source friendly HP fields and Wiki stat-box omissions remain intact.
+
 **Latest B04 Friendly Feather Circle AP modeling (2026-12-05):** Friendly Feather Circle now has a cross-checked 30 AP quest-reward claim; it retains no HP or loot table, and the hostile form remains separate.
 
 **Latest B04 Friendly Jabberwock AP cross-check (2026-12-05):** Friendly Jabberwock's 40 AP reward is now cross-checked by two dedicated quest sources. The form remains non-hostile with no modeled HP or loot; its Moonstone path is unchanged.

@@ -1,3 +1,8 @@
+## Friendly Creature AP reward table completion (2026-12-05)
+
+- RPGClassics' original PlayStation Friendly Monsters table lists the request/reward pairs for Friendly Mu (Ore → 10 AP/Potion), Ghost (Ore → 10 AP/Hi-Potion), Ladybird (two Ores → 20 AP/Ether), Yeti (two Ores → 20 AP/Elixir), and Garuda (Lapis Lazuli → 40 AP/Diamond).
+- Used it only to corroborate those exact quest AP values against the existing Monster List claims. Final Fantasy Wiki stat boxes still omit AP, and their single-source friendly HP figures remain separate. With existing Nymph, Jabberwock, Feather Circle, and Yan evidence, all nine friendly AP rewards are multi-source.
+
 ## Friendly Feather Circle 30 AP reward modeling (2026-12-05)
 
 - GameFAQs' Friendly Creatures table and Jegged's Friendly Monsters guide both place Friendly Feather Circle in the Lost Continent/Mitmakis Ice Field route and state its Moonstone request, Lapis Lazuli reward, and 30 AP.

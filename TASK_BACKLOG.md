@@ -1,3 +1,5 @@
+**Latest B04 Friendly Creature AP completion (2026-12-05):** Cross-checked the remaining Mu/Ghost/Ladybird/Yeti/Garuda AP rewards with RPGClassics' request/reward table. All nine friendly exchanges now have structured multi-source AP claims without importing unsupported battle stats.
+
 **Latest B04 Friendly Feather Circle AP modeling (2026-12-05):** Modeled the cross-checked 30 AP friendly quest reward from two dedicated sources without adding unsupported combat stats or merging the hostile form.
 
 **Latest B04 Friendly Jabberwock AP cross-check (2026-12-05):** Cross-checked the exact 40 AP friendly reward across two dedicated quest sources, preserving the hostile/friendly form boundary and the Monster List's location-only role.

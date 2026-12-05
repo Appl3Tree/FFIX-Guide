@@ -1334,8 +1334,8 @@ test("Final Fantasy Wiki cross-checks Nolrich, Dali, and Friendly Mu/Ghost stats
     ["enemy.ghost", "ffwiki-ghost", [["level", 4], ["HP", 118], ["MP", 9999], ["EXP", 48], ["Gil", 126]], 1],
     ["enemy.vice", "ffwiki-vice", [["level", 4], ["HP", 129], ["MP", 209], ["EXP", 48], ["Gil", 128]], 1],
     ["enemy.skeleton", "ffwiki-skeleton", [["level", 8], ["HP", 400], ["MP", 293], ["EXP", 104], ["Gil", 209]], 1],
-    ["enemy.friendly-mu", "ffwiki-mu", [["level", 2], ["MP", 186], ["EXP", 0], ["Gil", 0]], 10],
-    ["enemy.friendly-ghost", "ffwiki-ghost", [["level", 8], ["MP", 293], ["EXP", 0], ["Gil", 0]], 10],
+    ["enemy.friendly-mu", "ffwiki-mu", [["level", 2], ["MP", 186], ["EXP", 0], ["Gil", 0]], null],
+    ["enemy.friendly-ghost", "ffwiki-ghost", [["level", 8], ["MP", 293], ["EXP", 0], ["Gil", 0]], null],
   ];
   for (const [enemyId, sourceId, stats, singleAp] of checks) {
     const enemy = enemyRecords.find((entry) => entry.id === enemyId);
@@ -1345,9 +1345,11 @@ test("Final Fantasy Wiki cross-checks Nolrich, Dali, and Friendly Mu/Ghost stats
       assert.equal(claim?.verification, "cross-checked", `${enemyId} ${field}`);
       assert.ok(claim?.sourceIds.includes(sourceId), `${enemyId} ${field} omits ${sourceId}`);
     }
-    const apClaim = enemy?.stats.find((entry) => entry.field === "AP" && entry.value === singleAp);
-    assert.equal(apClaim?.verification, "single-source", `${enemyId} AP should remain single-source`);
-    assert.ok(!apClaim?.sourceIds.includes(sourceId), `${enemyId} AP should omit ${sourceId}`);
+    if (singleAp !== null) {
+      const apClaim = enemy?.stats.find((entry) => entry.field === "AP" && entry.value === singleAp);
+      assert.equal(apClaim?.verification, "single-source", `${enemyId} AP should remain single-source`);
+      assert.ok(!apClaim?.sourceIds.includes(sourceId), `${enemyId} AP should omit ${sourceId}`);
+    }
   }
   const carveSpider = enemyRecords.find((entry) => entry.id === "enemy.carve-spider");
   assert.ok(carveSpider?.stats.some((entry) => entry.field === "HP" && entry.value === 129 && entry.verification === "disputed"));
@@ -1367,7 +1369,7 @@ test("Final Fantasy Wiki cross-checks Lindblum, Qu's Marsh, and Friendly Ladybir
     ["enemy.hedgehog-pie", "ffwiki-hedgehog-pie", [["level", 7], ["HP", 295], ["MP", 281], ["EXP", 119], ["Gil", 187]], 1],
     ["enemy.ironite", "ffwiki-ironite", [["level", 11], ["HP", 889], ["MP", 374], ["EXP", 577], ["AP", 2], ["Gil", 269]], null],
     ["enemy.ladybird", "ffwiki-ladybug", [["level", 6], ["HP", 244], ["MP", 266], ["EXP", 89], ["Gil", 193]], 1],
-    ["enemy.friendly-ladybird", "ffwiki-ladybug", [["level", 6], ["MP", 267], ["EXP", 0], ["Gil", 0]], 20],
+    ["enemy.friendly-ladybird", "ffwiki-ladybug", [["level", 6], ["MP", 267], ["EXP", 0], ["Gil", 0]], null],
     ["enemy.mandragora", "ffwiki-mandragora", [["level", 9], ["HP", 662], ["EXP", 307], ["Gil", 595]], 1],
     ["enemy.serpion", "ffwiki-serpion", [["level", 8], ["HP", 397], ["MP", 295], ["EXP", 139], ["Gil", 184]], 1],
     ["enemy.axolotl", "ffwiki-axolotl", [["level", 6], ["HP", 211], ["MP", 266], ["EXP", 106], ["Gil", 236]], 1],
@@ -1412,7 +1414,7 @@ test("Final Fantasy Wiki cross-checks Grotto, Burmecia, and Friendly Yeti/Nymph 
     ["enemy.nymph", "ffwiki-nymph", [["level", 9], ["HP", 458], ["MP", 345], ["EXP", 329], ["Gil", 303]], 1],
     ["enemy.sand-scorpion", "ffwiki-sand-scorpion", [["level", 10], ["HP", 526], ["MP", 360], ["EXP", 400], ["Gil", 315]], 1],
     ["enemy.yeti", "ffwiki-yeti", [["level", 9], ["HP", 463], ["MP", 342], ["EXP", 133], ["Gil", 221]], 1],
-    ["enemy.friendly-yeti", "ffwiki-yeti", [["level", 6], ["MP", 265], ["EXP", 0], ["Gil", 0]], 20],
+    ["enemy.friendly-yeti", "ffwiki-yeti", [["level", 6], ["MP", 265], ["EXP", 0], ["Gil", 0]], null],
   ];
   for (const [enemyId, sourceId, stats, singleAp] of checks) {
     const enemy = enemyRecords.find((entry) => entry.id === enemyId);
@@ -1829,7 +1831,7 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
   const newWikiOnlyClaims = claims.filter(({ enemy }) => newlyAddedWikiOnlyEnemyIds.has(enemy.id));
   const grouped = Object.fromEntries(Object.entries(Object.groupBy(baselineClaims, ({ enemy }) => `${enemy.kind}:${enemy.chapterId.split(".")[0]}`))
     .map(([key, entries]) => [key, entries.length]));
-  assert.equal(baselineClaims.length, 84);
+  assert.equal(baselineClaims.length, 79);
   assert.equal(newWikiOnlyClaims.length, 86);
   assert.ok(newWikiOnlyClaims.every(({ stat }) => stat.sourceIds.length === 1 && stat.sourceIds[0].startsWith("ffwiki-")));
   assert.deepEqual(grouped, {
@@ -1839,9 +1841,9 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
     "boss:disc-2": 1,
     "boss:disc-3": 2,
     "boss:disc-4": 2,
-    "friendly:disc-1": 2,
-    "friendly:disc-2": 11,
-    "friendly:disc-3": 6,
+    "friendly:disc-1": 1,
+    "friendly:disc-2": 8,
+    "friendly:disc-3": 5,
     "ordinary:disc-3": 8,
     "ordinary:disc-4": 8,
     "component:disc-4": 2,
@@ -1853,6 +1855,11 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
   const friendlyFeatherCircleAp = enemyRecords.find((entry) => entry.id === "enemy.friendly-feather-circle")?.stats.find((entry) => entry.field === "AP" && entry.value === 30);
   assert.equal(friendlyFeatherCircleAp?.verification, "cross-checked");
   assert.deepEqual(friendlyFeatherCircleAp?.sourceIds, ["gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters"]);
+  for (const [enemyId, value] of [["enemy.friendly-ladybird", 20], ["enemy.friendly-yeti", 20], ["enemy.friendly-mu", 10], ["enemy.friendly-ghost", 10], ["enemy.friendly-garuda", 40]]) {
+    const claim = enemyRecords.find((entry) => entry.id === enemyId)?.stats.find((entry) => entry.field === "AP" && entry.value === value);
+    assert.equal(claim?.verification, "cross-checked", `${enemyId} AP`);
+    assert.ok(claim?.sourceIds.includes("rpgclassics-friendly-monsters"), `${enemyId} AP omits RPGClassics`);
+  }
   assert.deepEqual(baselineClaims.filter(({ stat }) => stat.field !== "AP").map(({ enemy, stat }) => `${enemy.id}:${stat.field}=${stat.value}`).sort(), [
     "enemy.amdusias-treno-arena:MP=1568",
     "enemy.behemoth-treno-arena:MP=3338",

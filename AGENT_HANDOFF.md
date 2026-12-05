@@ -16,6 +16,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` contains later unpushed source-research and QA commits. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
+## Latest B04 Friendly Creature AP completion
+
+Registered RPGClassics' original PlayStation Friendly Monsters request/reward table and cross-checked the remaining exact AP rewards: Friendly Mu 10, Ghost 10, Ladybird 20, Yeti 20, and Garuda 40. The source is used only for non-hostile item/AP exchanges; Wiki stat-box AP omissions and all single-source friendly HP fields remain unchanged. Together with Nymph, Jabberwock, Feather Circle, and Yan, all nine modeled Friendly Creature AP rewards are now structured and multi-source.
+
 ## Latest B04 Friendly Feather Circle AP modeling
 
 Added Friendly Feather Circle's exact 30 AP quest reward as a cross-checked structured stat using the GameFAQs Friendly Creatures table and Jegged Friendly Monsters guide. The record still has no HP, steals, drops, or combat strategy; the hostile Feather Circle and LV4 Holy teacher remain separate. The existing Moonstone request/Lapis Lazuli reward route is unchanged.

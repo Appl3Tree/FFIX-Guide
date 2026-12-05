@@ -8341,6 +8341,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-magdalene-forest-71891",
       "flactem-friendly-monsters",
       "jegged-friendly-monsters",
+      "rpgclassics-friendly-monsters",
       "ffwiki-ladybug"
     ],
     "encounterIds": [
@@ -9291,6 +9292,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-conde-petie-mountain-path",
       "gamefaqs-friendly-creatures-71891",
       "jegged-friendly-monsters",
+      "rpgclassics-friendly-monsters",
       "ffwiki-yeti"
     ],
     "encounterIds": [
@@ -12286,6 +12288,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-walkthrough-71891",
       "flactem-friendly-monsters",
       "jegged-friendly-monsters",
+      "rpgclassics-friendly-monsters",
       "ffwiki-mu"
     ],
     "encounterIds": [
@@ -12314,6 +12317,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamerguides-summit-station",
       "flactem-friendly-monsters",
       "jegged-friendly-monsters",
+      "rpgclassics-friendly-monsters",
       "ffwiki-ghost"
     ],
     "encounterIds": [
@@ -12338,6 +12342,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "rpgclassics-bestiary-c-g",
       "flactem-friendly-monsters",
       "jegged-friendly-monsters",
+      "rpgclassics-friendly-monsters",
       "ffwiki-garuda-ix"
     ],
     "encounterIds": [

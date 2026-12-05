@@ -3890,4 +3890,10 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://gamefaqs.gamespot.com/android/184918-final-fantasy-ix/cheats"
   },
 
+  {
+    "id": "rpgclassics-friendly-monsters",
+    "title": "Final Fantasy IX — Friendly Monsters",
+    "url": "https://shrines.rpgclassics.com/psx/ffix/friendly.shtml"
+  },
+
 ];

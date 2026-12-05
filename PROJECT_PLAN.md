@@ -1,3 +1,5 @@
+**Latest B04 Friendly Creature AP completion (2026-12-05):** Registered RPGClassics' Friendly Monsters table and used it to cross-check the final five exact AP rewards (Mu 10, Ghost 10, Ladybird 20, Yeti 20, Garuda 40). Source scope stays on non-hostile request/reward exchanges; Wiki AP omissions and friendly HP boundaries remain explicit. All nine modeled Friendly Creature AP rewards are now structured and multi-source.
+
 **Latest B04 Friendly Feather Circle AP modeling (2026-12-05):** Added the exact Moonstone → Lapis Lazuli + 30 AP friendly reward as a cross-checked structured AP claim using GameFAQs and Jegged. No HP or combat table was inferred; hostile Feather Circle and the existing quest path remain separate.
 
 **Latest B04 Friendly Jabberwock AP cross-check (2026-12-05):** Promoted the exact Emerald → 40 AP + Moonstone friendly exchange to `cross-checked` using GameFAQs' dedicated Friendly Creatures table and Jegged's Friendly Monsters guide. Monster List form/location evidence stays separate; no HP/combat data or gameplay claim was added.

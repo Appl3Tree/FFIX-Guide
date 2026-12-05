@@ -6310,6 +6310,15 @@ export const sources = [
     notes: "Android-specific achievement catalog listing Backstabber (receive 30 back attacks) and Movie Critic (view 79 Active Time Events) alongside the shared mobile/Steam criteria. This independently corroborates the two Exophase Android rows that the generic Final Fantasy Wiki mobile table omits; it does not verify sign-in, unlock timing, or current-device behavior.",
   },
 
+  {
+    id: "rpgclassics-friendly-monsters",
+    title: "Final Fantasy IX — Friendly Monsters",
+    publisher: "RPGClassics",
+    url: "https://shrines.rpgclassics.com/psx/ffix/friendly.shtml",
+    accessed: "2026-12-05",
+    notes: "Original PlayStation Friendly Monsters request/reward table. It lists Friendly Mu (Ore → 10 AP/Potion), Ghost (Ore → 10 AP/Hi-Potion), Ladybird (two Ores → 20 AP/Ether), Yeti (two Ores → 20 AP/Elixir), and Garuda (Lapis Lazuli → 40 AP/Diamond), along with the later friendly exchanges. Used for exact quest-reward AP/item corroboration, not hostile enemy stat boxes or release parity.",
+  },
+
 ] as const;
 
 export type GuideSource = (typeof sources)[number];
