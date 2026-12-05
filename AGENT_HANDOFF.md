@@ -1,8 +1,8 @@
 # FFIX Guide — Agent Handoff
 
 - **As of:** 2026-12-04
-- **Repository:** `/Users/forrest/Repos/FFIX-Guide`
-- **Latest content milestone:** `76a43cc Record Hades HP source conflict and handoff`
+- **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
+- **Latest content/QA milestone:** Hades preparation/walkthrough HP-conflict sync and unit test reconciliation (278/278 passing)
 
 ## Goal and constraints
 
@@ -14,28 +14,29 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 ## Remote and local state
 
-The user asked to merge the accumulated work into the GitHub remote. The current branch was pushed to `Appl3Tree/FFIX-Guide` `main` as a fast-forward from `b36ac40` to `76a43cc`; the push succeeded and GitHub returned the handoff file from `main`. The push included the accumulated guide/app work (616 commits and 94 changed paths relative to that remote base). This handoff revision records the push and supersedes the stale pre-push handoff text. No force push, pull request, or GitHub Actions run was used.
+`origin/main` already contains the accumulated work through `3c9a5bb` (`Update FFIX guide remote handoff`). Do not redo that merge. Keep local milestone commits; do not push or run GitHub Actions unless requested.
 
-The working branch is `codex/ffextreme-kupo-nut-rejoin`. The local `origin/main` tracking ref had not been refreshed after the successful push, so fetch before relying on local remote-tracking status. The latest content milestone is committed; the handoff correction is included with this continuation record.
+## Latest completed content and verification work
 
-## Latest completed content work
-
-Hades's published stat tables disagree on HP: GameFAQs and Final Fantasy Online report 55,535 HP; Caves of Narshe reports 65,535 HP. All three report Level 92, MP 9,999, EXP 65,535, AP 30, and Gil 9,638. The bestiary preserves both HP claims as a source dispute rather than choosing one.
-
-Loot attribution remains source-scoped: Caves of Narshe supports the ordered item identities from its numbered slots; GameFAQs supplies named rarity labels; Opa-Til supplies source-reported rates. Final Fantasy Online supports the stat comparison, not steal strategy. Keep those distinctions intact.
-
-The milestone touched `src/data/enemies.ts`, `src/data/items.ts`, `src/data/sources.ts`, `src/data/sourceLinks.ts`, generated `src/data/itemEnemyIndex.ts`, `scripts/audit-data.ts`, `RESEARCH_SOURCES.md`, `TASK_BACKLOG.md`, `CONTENT_COVERAGE.md`, `PROJECT_PLAN.md`, and this handoff. The audit guard checks the Hades HP disagreement and requires encounter plus loot-slot provenance for those item paths.
+1. **Hades HP source-conflict sync:** Propagated the 55,535 HP (GameFAQs, Final Fantasy Online) vs. 65,535 HP (Caves of Narshe) disagreement and corroborated Level 92 stat into `hadesPreparationGuidance` (`src/data/preparationGuidance.ts`), the Memoria Hades walkthrough section (`src/data/walkthroughDisc4.ts`), and the Hades preparation audit guard (`scripts/audit-data.ts`). Kept source roles distinct: Caves of Narshe supports ordered loot identities from numbered slots, GameFAQs supplies named rarity labels, Opa-Til supplies source-reported rates, and Final Fantasy Online remains stats-only (excluded from Hades steal/drop paths and steal strategy).
+2. **Unit test reconciliation and regression coverage (`test/enemy-catalog.test.mjs`, `test/item-paths.test.mjs`):** Fixed all 7 unit tests left stale by prior source-only milestones (`267361b`, `41341a4`, `047d0c9`, `76a43cc`) and added regression coverage for:
+   - Hades disputed HP, corroborated stats, source-scoped loot paths, and updated shared preparation/walkthrough guidance.
+   - Treno arena Catoblepas, Amdusias, and Disc IV Behemoth profiles (EliteGrindLab single-source stats, Behemoth disputed EXP 53,168 vs. 0, Catoblepas four one-time Flactem steals, distinct from field/Memoria forms).
+   - Iifa Tree Mistodon lower-route Kouryaku.red fixed triggers (`1–2` `quantityRange`, 4 Peridot drops, 2 Ore steals, separate from the disputed downhill pool).
+   - FFUniverse page 41 Fossil Roo Remedy Treasure Hunter table linkage (`ffuniverse-ff9-guide`).
 
 ## Checks already run
 
-- `npm run generate:reference-data` — passed; generated indexes for 170 enemies and 245 encounters.
-- `npm run audit:data` — passed with 0 errors and 191 coverage warnings; 647 source records, 332 partial item records, 2,404 acquisition paths, 170 partial enemy records, 245 encounters, and 802/802 modeled item-bearing enemy slots linked.
+- `npm run generate:reference-data` — passed (170 enemies, 245 encounters, 24 Blue Magic spells).
+- `npm run audit:data` — passed with 0 errors and 191 coverage warnings (44 partial chapters, 144 missables, 1,038 objectives, 647 sources, 332 partial items, 2,404 acquisition paths, 170 partial enemies, 245 encounters, 802/802 item-bearing enemy slots linked).
 - `npm run typecheck` — passed.
 - `npm run lint` — passed.
+- `npm test` — passed (278/278 tests, 0 failures).
+- `npm run build` — passed (main JS 1,237.44 kB / 265.41 kB gzip; items 1,788.50 kB / 244.44 kB gzip; sources 564.92 kB / 161.01 kB gzip; enemies 525.17 kB / 108.44 kB gzip; Vite large-chunk advisory remains).
 - `git diff --check` — passed.
-- Unit tests, production build, gameplay, browser, and release checks were not run for this milestone.
+- Browser/accessibility audit (`npm run test:a11y`; Playwright browsers not cached here), gameplay, and release checks were not run.
 
-The first audit run flagged a stale generated enemy index and overbroad Hades path provenance. Regenerating the index and narrowing path provenance to encounter/loot-slot sources resolved the errors.
+Note: Direct outbound HTTP fetches to external FFIX guide domains fail with `ECONNRESET` in the current Linux environment; new external source cross-checks require reachable web access.
 
 ## Immediate next work
 

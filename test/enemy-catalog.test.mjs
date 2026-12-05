@@ -933,17 +933,25 @@ test("Memoria and final-boss preparation covers every remaining boss without fla
   }
 
   const hades = enemyRecords.find((entry) => entry.id === "enemy.hades");
+  const hadesSection = walkthroughChapters.find((entry) => entry.areaId === "disc-4.memoria")?.sections
+    .find((section) => section.id === "memoria-ruins-and-hades");
   assert.deepEqual(hades?.preparationGuidance?.suggestedLevelRange, { min: 60, max: 70 });
   assert.equal(hades?.preparationGuidance?.suggestedLevelSubject, "the party");
+  assert.match(hades?.preparationGuidance?.levelRationale ?? "", /55,535 HP/);
+  assert.match(hades?.preparationGuidance?.levelRationale ?? "", /65,535 HP/);
   assert.match(hades?.preparationGuidance?.levelRationale ?? "", /optional benchmark has a cross-source lower bound/);
   assert.match(hades?.preparationGuidance?.levelRationale ?? "", /not a requirement or proven minimum/);
   assert.match(hades?.preparationGuidance?.levelRationale ?? "", /platform or build/);
-  assert.ok(hades?.preparationGuidance?.sourceIds.includes("game8-jp-hades"));
-  assert.ok(hades?.preparationGuidance?.sourceIds.includes("kamigame-hades"));
-  assert.ok(hades?.preparationGuidance?.sourceIds.includes("game-dog-leveling-guide"));
-  assert.ok(hades?.preparationGuidance?.sourceIds.includes("icksmehl-boss-guide-part-4"));
-  assert.ok(walkthroughChapters.find((entry) => entry.areaId === "disc-4.memoria")?.sections
-    .find((section) => section.id === "memoria-ruins-and-hades")?.sourceIds.includes("game8-jp-hades"));
+  for (const sourceId of ["cavesofnarshe-hades", "ffonline-hades-optional-boss", "game8-jp-hades", "kamigame-hades", "game-dog-leveling-guide", "icksmehl-boss-guide-part-4"]) {
+    assert.ok(hades?.preparationGuidance?.sourceIds.includes(sourceId), `Hades guidance omits ${sourceId}`);
+    assert.ok(hadesSection?.sourceIds.includes(sourceId), `Hades walkthrough section omits ${sourceId}`);
+  }
+  for (const [field, value] of [["level", 92], ["MP", 9999], ["EXP", 65535], ["AP", 30], ["Gil", 9638]]) {
+    const claim = hades?.stats.find((entry) => entry.field === field && entry.value === value);
+    assert.equal(claim?.verification, "cross-checked", `Hades ${field} should be cross-checked`);
+    assert.ok(["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades", "ffonline-hades-optional-boss"].every((id) => claim?.sourceIds.includes(id)));
+  }
+  assert.equal(hades?.strategies.some((strategy) => strategy.title === "Steal before finishing the fight" && strategy.sourceIds.includes("ffonline-hades-optional-boss")), false);
   assert.ok(enemyRecords.find((entry) => entry.id === "enemy.deathguise")?.preparationGuidance?.sourceIds.includes("rpgclassics-memoria"));
   assert.ok(walkthroughChapters.find((entry) => entry.areaId === "disc-4.memoria")?.sections
     .find((section) => section.id === "memoria-crystal-world-and-deathguise")?.sourceIds.includes("rpgclassics-memoria"));
@@ -963,6 +971,7 @@ test("Memoria and final-boss preparation covers every remaining boss without fla
   assert.match(sources.find((entry) => entry.id === "kamigame-necron")?.notes ?? "", /average party level of at least 60/);
   assert.match(sources.find((entry) => entry.id === "game-dog-leveling-guide")?.notes ?? "", /Level 55–60 for the final boss \(Necron\)/);
   for (const [enemyId, values] of [
+    ["enemy.hades", [55535, 65535]],
     ["enemy.maliris", [56497, 59497]],
     ["enemy.tiamat-memoria", [56497, 59494]],
     ["enemy.kraken-memoria", [55536, 59496]],
@@ -1357,24 +1366,46 @@ test("Crash Site Baku preparation keeps the solo duel, level guidance, and steal
   assert.match(guidance.setupAdvice, /Jegged reports Rare at 6%/);
 });
 
-test("Treno Catoblepas challenge preparation keeps unknown arena stats separate from the field enemy", () => {
+test("Treno Catoblepas arena profile and preparation keep single-source stats and Flactem steals scoped", () => {
+  const arenaEnemy = enemyRecords.find((entry) => entry.id === "enemy.catoblepas-treno-arena");
   const fieldEnemy = enemyRecords.find((entry) => entry.id === "enemy.catoblepas");
+  const encounter = enemyEncounters.find((entry) => entry.id === "encounter.treno.catoblepas-challenge");
   const chapter = walkthroughChapters.find((entry) => entry.areaId === "disc-3.card-tournament");
   const section = chapter?.sections.find((entry) => entry.id === "card-tournament-treno-sweep");
   const guidance = section?.preparationGuidance;
 
+  assert.ok(arenaEnemy);
   assert.ok(fieldEnemy);
+  assert.ok(encounter);
   assert.ok(guidance);
+  assert.strictEqual(arenaEnemy.preparationGuidance, guidance);
+  assert.equal(arenaEnemy.chapterId, "disc-3.card-tournament");
+  assert.equal(encounter.kind, "boss");
+  assert.deepEqual(encounter.formation, [{ enemyId: arenaEnemy.id, quantity: 1 }]);
+  assert.equal(arenaEnemy.stats.find((entry) => entry.field === "level")?.value, 32);
+  assert.equal(arenaEnemy.stats.find((entry) => entry.field === "level")?.verification, "single-source");
+  assert.ok(arenaEnemy.stats.find((entry) => entry.field === "level")?.sourceIds.includes("elitegrindlab-treno"));
+  assert.equal(arenaEnemy.stats.find((entry) => entry.field === "HP")?.value, 3727);
+  assert.equal(arenaEnemy.stats.find((entry) => entry.field === "HP")?.verification, "single-source");
+  assert.deepEqual(arenaEnemy.stats.filter((entry) => ["EXP", "AP", "Gil"].includes(entry.field)).map((entry) => [entry.field, entry.value]), [["EXP", 0], ["AP", 0], ["Gil", 0]]);
+  assert.deepEqual(arenaEnemy.steals.map((slot) => [slot.slot, slot.itemId]), [
+    ["common", "game-item.soft"],
+    ["uncommon", "game-item.hi-potion"],
+    ["semi-rare", "game-item.phoenix-pinion"],
+    ["rare", "game-item.ether"],
+  ]);
+  assert.ok(arenaEnemy.drops.every((entry) => entry.itemId === null && entry.itemName === "Nothing"));
   assert.equal(fieldEnemy.stats.find((entry) => entry.field === "level")?.value, 32);
   assert.equal(guidance.suggestedLevelRange, undefined);
-  assert.match(guidance.levelRationale, /Level 32 is the ordinary Forgotten Continent Catoblepas's field stat/);
-  assert.match(guidance.levelRationale, /no party-level target or reliable HP/);
+  assert.match(guidance.levelRationale, /Level 32 and 3,727 HP/);
+  assert.match(guidance.levelRationale, /single-source enemy-stat entry/);
+  assert.match(guidance.levelRationale, /does not establish a party-level target/);
   assert.match(guidance.optionalGrinding, /optional, one-time challenge/);
   assert.match(guidance.setupAdvice, /Jelly/);
   assert.match(guidance.setupAdvice, /Beast Killer/);
   assert.match(guidance.setupAdvice, /Coral Ring, Auto-Reflect, or Auto-Float/);
   assert.match(guidance.setupAdvice, /Soft, Hi-Potion, Phoenix Pinion, and Ether/);
-  assert.ok(["gamefaqs-card-tournament-71891", "flactem-disc-3-treno"]
+  assert.ok(["gamefaqs-card-tournament-71891", "flactem-disc-3-treno", "elitegrindlab-treno"]
     .every((sourceId) => guidance.sourceIds.includes(sourceId) && section.sourceIds.includes(sourceId) && sources.some((source) => source.id === sourceId)));
 });
 
@@ -1395,7 +1426,11 @@ test("Treno Amdusias is a distinct optional arena encounter with source-linked p
   assert.ok(guidance);
   assert.strictEqual(arenaEnemy.preparationGuidance, guidance);
   assert.equal(arenaEnemy.chapterId, "disc-3.aerial-exploration");
-  assert.equal(arenaEnemy.stats.some((entry) => entry.field === "level" || entry.field === "HP"), false);
+  assert.equal(arenaEnemy.stats.find((entry) => entry.field === "level")?.value, 42);
+  assert.equal(arenaEnemy.stats.find((entry) => entry.field === "level")?.verification, "single-source");
+  assert.ok(arenaEnemy.stats.find((entry) => entry.field === "level")?.sourceIds.includes("elitegrindlab-treno"));
+  assert.equal(arenaEnemy.stats.find((entry) => entry.field === "HP")?.value, 6578);
+  assert.equal(arenaEnemy.stats.find((entry) => entry.field === "HP")?.verification, "single-source");
   assert.deepEqual(arenaEnemy.stats.filter((entry) => ["EXP", "AP", "Gil"].includes(entry.field)).map((entry) => [entry.field, entry.value]), [["EXP", 0], ["AP", 0], ["Gil", 0]]);
   assert.deepEqual(arenaEnemy.steals, []);
   assert.ok(arenaEnemy.drops.every((entry) => entry.itemId === null && entry.itemName === "Nothing"));
@@ -1408,13 +1443,64 @@ test("Treno Amdusias is a distinct optional arena encounter with source-linked p
   assert.equal(step?.kind, "combat");
   assert.ok(step?.objectiveIds?.includes("disc-3.aerial-exploration.treno-return"));
   assert.equal(guidance.suggestedLevelRange, undefined);
-  assert.match(guidance.levelRationale, /no level or HP figure for Treno's Amdusias/);
-  assert.match(guidance.levelRationale, /separate Pandemonium story encounter/);
+  assert.match(guidance.levelRationale, /Level 42 and 6,578 HP/);
+  assert.match(guidance.levelRationale, /Pandemonium story encounter remains a separate form/);
   assert.match(guidance.setupAdvice, /Sargatanas.*Soul Blade to Petrify/);
   assert.match(guidance.setupAdvice, /Dagger's single-target Silence or Blind/);
   assert.match(guidance.setupAdvice, /Quina's Bad Breath/);
+  assert.ok(guidance.sourceIds.includes("elitegrindlab-treno"));
   assert.ok(guidance.sourceIds.every((sourceId) => section.sourceIds.includes(sourceId) && sources.some((source) => source.id === sourceId)));
   assert.match(gameFAQs?.notes ?? "", /no detailed arena stats or separate steal table/);
+});
+
+test("Treno Disc IV Behemoth arena profile preserves single-source stats and disputed EXP", () => {
+  const arenaEnemy = enemyRecords.find((entry) => entry.id === "enemy.behemoth-treno-arena");
+  const memoriaEnemy = enemyRecords.find((entry) => entry.id === "enemy.memoria-behemoth-b");
+  const encounter = enemyEncounters.find((entry) => entry.id === "encounter.treno.behemoth-challenge");
+  const guidance = arenaEnemy?.preparationGuidance;
+
+  assert.ok(arenaEnemy);
+  assert.ok(memoriaEnemy);
+  assert.ok(encounter);
+  assert.ok(guidance);
+  assert.equal(arenaEnemy.chapterId, "disc-4.return-to-gaia");
+  assert.equal(encounter.kind, "boss");
+  assert.deepEqual(encounter.formation, [{ enemyId: arenaEnemy.id, quantity: 1 }]);
+  assert.equal(arenaEnemy.stats.find((entry) => entry.field === "level")?.value, 71);
+  assert.equal(arenaEnemy.stats.find((entry) => entry.field === "level")?.verification, "single-source");
+  assert.equal(arenaEnemy.stats.find((entry) => entry.field === "HP")?.value, 24123);
+  assert.equal(arenaEnemy.stats.find((entry) => entry.field === "HP")?.verification, "single-source");
+  const expClaims = arenaEnemy.stats.filter((entry) => entry.field === "EXP");
+  assert.equal(expClaims.find((entry) => entry.value === 53168)?.verification, "disputed");
+  assert.ok(expClaims.find((entry) => entry.value === 53168)?.sourceIds.includes("elitegrindlab-treno"));
+  assert.equal(expClaims.find((entry) => entry.value === 0)?.verification, "disputed");
+  assert.ok(expClaims.find((entry) => entry.value === 0)?.sourceIds.includes("gamefaqs-weapon-shop-monsters-71891"));
+  assert.deepEqual(arenaEnemy.steals, []);
+  assert.ok(arenaEnemy.drops.every((entry) => entry.itemId === null && entry.itemName === "Nothing"));
+  assert.ok(arenaEnemy.routeObjectiveIds.includes("disc-4.return-to-gaia.behemoth"));
+  assert.equal(guidance.suggestedLevelRange, undefined);
+  assert.match(guidance.levelRationale, /Level 71 and 24,123 HP/);
+  assert.match(guidance.levelRationale, /Do not use another Behemoth form/);
+});
+
+test("Iifa Tree Mistodon lower-route triggers preserve 1-2 formation ranges separately from the downhill pool", () => {
+  const midpoint = enemyEncounters.find((entry) => entry.id === "encounter.iifa-tree-return.mistodon-kouryaku-midpoint");
+  const finalTrigger = enemyEncounters.find((entry) => entry.id === "encounter.iifa-tree-return.mistodon-kouryaku-before-summoning-mound");
+  const downhillPool = enemyEncounters.find((entry) => entry.id === "encounter.iifa-tree-return.mistodon-reported-downhill-pool");
+  const mistodonA = enemyRecords.find((entry) => entry.id === "enemy.mistodon-a");
+
+  assert.ok(midpoint);
+  assert.ok(finalTrigger);
+  assert.ok(downhillPool);
+  assert.ok(mistodonA);
+  for (const trigger of [midpoint, finalTrigger]) {
+    assert.equal(trigger.kind, "fixed");
+    assert.deepEqual(trigger.formation, [{ enemyId: "enemy.mistodon-a", quantity: null, quantityRange: { min: 1, max: 2 } }]);
+    assert.ok(trigger.sourceIds.includes("ff9-kouryaku-disc2-iifa-tree"));
+    assert.ok(mistodonA.encounterIds.includes(trigger.id));
+  }
+  assert.equal(downhillPool.kind, "random-pool");
+  assert.deepEqual(downhillPool.formation, [{ enemyId: "enemy.mistodon-a", quantity: null }]);
 });
 
 test("Treno Griffin preparation keeps the enemy stat separate from optional Steiner benchmarks", () => {

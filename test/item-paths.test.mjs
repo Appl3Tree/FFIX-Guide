@@ -61,16 +61,26 @@ test("Fossil Roo Treasure Hunter table maps its full stock and preserves dispute
   }
   const remedy = paths.find((entry) => entry.id.endsWith("fossil-roo-treasure-hunter-remedy-candidate"));
   const stardust = paths.find((entry) => entry.id.endsWith("stardust-rod-fossil-roo-shop"));
+  const ffuniverseId = "ffuniverse-ff9-guide";
+  const ffuniverse = sources.find((entry) => entry.id === ffuniverseId);
   assert.equal(remedy?.availability, "window-unverified");
   assert.equal(paths.filter((entry) => entry.availability === "limited-window").length, 21);
   assert.match(remedy?.conditions ?? "", /GameFAQs Shops.*omits Remedy/);
+  assert.match(remedy?.conditions ?? "", /FFUniverse's Swedish guide page 41 table/);
+  assert.ok(remedy?.sourceIds.includes(ffuniverseId));
+  assert.ok(gameItems.find((entry) => entry.id === "game-item.remedy")?.sourceIds.includes(ffuniverseId));
+  assert.match(ffuniverse?.notes ?? "", /page 41 table.*directly lists Remedy for 300 Gil/);
   assert.match(stardust?.conditions ?? "", /Neoseeker's indexed Treasure Hunter table lists Stardust Rod for 760 Gil, while GameFAQs Shops lists this Fossil Roo path at 750 Gil/);
   assert.ok(objective?.sourceIds.includes(sourceId));
+  assert.ok(objective?.sourceIds.includes(ffuniverseId));
   assert.ok(warning?.sourceIds.includes(sourceId));
+  assert.ok(warning?.sourceIds.includes(ffuniverseId));
   assert.ok(section?.sourceIds.includes(sourceId));
+  assert.ok(section?.sourceIds.includes(ffuniverseId));
   assert.match(step?.text ?? "", /13 equipment items and nine supplies/);
   assert.match(step?.detail ?? "", /Direct retrieval returned 403/);
   assert.match(step?.detail ?? "", /indexed table evidence only/);
+  assert.match(step?.detail ?? "", /FFUniverse's page 41 table/);
 });
 
 test("consumable inventory advice stays category-level and source-backed", () => {
@@ -1336,7 +1346,7 @@ test("Hades item paths link all steal and drop slots without collapsing its thre
     const path = itemAcquisitionPaths.find((entry) => entry.id === item.id);
     const lootTable = item.method === "steal" ? enemy?.steals : enemy?.drops;
     const slot = lootTable?.find((entry) => entry.itemId === item.itemId && entry.slot === item.slot);
-    const requiredSources = new Set([...(enemy?.sourceIds ?? []), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
 
     assert.ok(path, `${item.id} exists`);
     assert.ok(slot, `${item.id} maps to a real loot slot`);
@@ -1359,7 +1369,9 @@ test("Hades item paths link all steal and drop slots without collapsing its thre
       assert.match(path?.conditions ?? "", /conditional/);
       assert.match(path?.notes ?? "", /do not assert three guaranteed Elixirs/);
     }
-    assert.ok([...requiredSources].every((sourceId) => path?.sourceIds.includes(sourceId)), `${item.id} includes enemy, encounter, and slot sources`);
+    assert.ok([...requiredSources].every((sourceId) => path?.sourceIds.includes(sourceId)), `${item.id} includes encounter and slot sources`);
+    assert.ok(path?.sourceIds.includes("cavesofnarshe-hades"), `${item.id} includes Caves of Narshe ordered slot evidence`);
+    assert.equal(path?.sourceIds.includes("ffonline-hades-optional-boss"), false, `${item.id} keeps stats-only Final Fantasy Online off loot paths`);
     assert.ok(path?.sourceIds.every((sourceId) => sources.some((source) => source.id === sourceId)), `${item.id} has known sources`);
   }
 });
@@ -1709,7 +1721,10 @@ test("Soft acquisition paths include repeatable shops and late-game recovery rou
     ["item-path.disc-3.on-the-high-seas.soft-alexandria-shop", "alexandria.item-shop.disc-3-4", "shop"],
   ];
 
-  assert.equal(softPaths.length, 38);
+  assert.equal(softPaths.length, 39);
+  const trenoCatoblepasSoft = softPaths.find((entry) => entry.id === "item-path.disc-3.card-tournament.treno-catoblepas-soft-common-steal");
+  assert.equal(trenoCatoblepasSoft?.availability, "one-time-encounter");
+  assert.equal(trenoCatoblepasSoft?.enemyId, "enemy.catoblepas-treno-arena");
   assert.ok(gameItems.find((item) => item.id === "game-item.soft")?.sourceIds.includes("gamefaqs-shops-71891"));
   assert.ok(gameItems.find((item) => item.id === "game-item.soft")?.sourceIds.includes("game8-lindblum-post-attack"));
   for (const [pathId, shopId, method] of shops) {
@@ -2086,11 +2101,13 @@ test("Rebirth Ring records its acquisition sources and synthesis ingredients", (
   assert.equal(blackCatPeridot?.recipeId, "synthesis-recipe.peridot");
   assert.equal(blackCatPeridot?.availability, "repeatable");
   assert.ok(blackCatPeridot?.sourceIds.includes("gamefaqs-shops-71891"));
-  assert.equal(peridotPaths.length, 29);
-  assert.equal(orePaths.length, 84);
+  assert.equal(peridotPaths.length, 33);
+  assert.equal(orePaths.length, 86);
   for (const id of [
     "item-path.disc-2.battle-of-iifa-tree.mistodon-upper-pair-ore-common-steal",
     "item-path.disc-2.battle-of-iifa-tree.mistodon-after-dagger-ore-common-steal",
+    "item-path.disc-2.battle-of-iifa-tree.mistodon-kouryaku-midpoint-ore-common-steal",
+    "item-path.disc-2.battle-of-iifa-tree.mistodon-kouryaku-before-summoning-mound-ore-common-steal",
     "item-path.disc-2.battle-of-iifa-tree.mistodon-downhill-ore-common-steal",
   ]) assert.ok(orePaths.some((path) => path.id === id));
   assert.equal(orePaths.filter((path) => path.enemyId === "enemy.memoria-lich-b" && path.method === "steal").length, 4);
@@ -2159,6 +2176,10 @@ test("Peridot enemy routes record their source, repeatability, and conditional w
     "item-path.disc-2.battle-of-iifa-tree.mistodon-upper-pair-peridot-rare-drop",
     "item-path.disc-2.battle-of-iifa-tree.mistodon-after-dagger-peridot-common-drop",
     "item-path.disc-2.battle-of-iifa-tree.mistodon-after-dagger-peridot-rare-drop",
+    "item-path.disc-2.battle-of-iifa-tree.mistodon-kouryaku-midpoint-peridot-common-drop",
+    "item-path.disc-2.battle-of-iifa-tree.mistodon-kouryaku-midpoint-peridot-rare-drop",
+    "item-path.disc-2.battle-of-iifa-tree.mistodon-kouryaku-before-summoning-mound-peridot-common-drop",
+    "item-path.disc-2.battle-of-iifa-tree.mistodon-kouryaku-before-summoning-mound-peridot-rare-drop",
     "item-path.disc-2.battle-of-iifa-tree.mistodon-downhill-peridot-rare-drop",
     "item-path.disc-3.lost-continent.grenade-peridot-common-drop",
     "item-path.disc-3.ipsens-castle.tonberry-peridot-drop",
@@ -2171,7 +2192,7 @@ test("Peridot enemy routes record their source, repeatability, and conditional w
   const tiamat = byId.get(expectedIds[7]);
   const mirrorPaths = expectedIds.slice(8, 12).map((id) => byId.get(id));
 
-  assert.equal(enemyPaths.length, 22);
+  assert.equal(enemyPaths.length, 26);
   assert.deepEqual([...byId.keys()].sort(), [...expectedIds].sort());
   assert.deepEqual(expectedIds.filter((id) => !byId.has(id)), []);
   assert.ok(griffin);
@@ -2186,6 +2207,10 @@ test("Peridot enemy routes record their source, repeatability, and conditional w
     "item-path.disc-2.battle-of-iifa-tree.mistodon-upper-pair-peridot-rare-drop",
     "item-path.disc-2.battle-of-iifa-tree.mistodon-after-dagger-peridot-common-drop",
     "item-path.disc-2.battle-of-iifa-tree.mistodon-after-dagger-peridot-rare-drop",
+    "item-path.disc-2.battle-of-iifa-tree.mistodon-kouryaku-midpoint-peridot-common-drop",
+    "item-path.disc-2.battle-of-iifa-tree.mistodon-kouryaku-midpoint-peridot-rare-drop",
+    "item-path.disc-2.battle-of-iifa-tree.mistodon-kouryaku-before-summoning-mound-peridot-common-drop",
+    "item-path.disc-2.battle-of-iifa-tree.mistodon-kouryaku-before-summoning-mound-peridot-rare-drop",
   ]) {
     assert.equal(byId.get(id)?.availability, "one-time-encounter");
     assert.equal(byId.get(id)?.encounterIds?.length, 1);
@@ -2216,7 +2241,7 @@ test("Peridot enemy routes record their source, repeatability, and conditional w
     }
   }
 
-  assert.equal(itemAcquisitionPaths.filter((path) => path.itemId === "game-item.peridot").length, 29);
+  assert.equal(itemAcquisitionPaths.filter((path) => path.itemId === "game-item.peridot").length, 33);
   assert.ok(objectives.some((objective) => objective.id === "disc-4.memoria.tiamat-achievement"));
 });
 
@@ -2654,7 +2679,8 @@ test("Phoenix Pinion and Gysahl Greens have source-backed acquisition and recipe
   const cavesItems = sources.find((source) => source.id === "cavesofnarshe-ff9-items");
   const cavesChocobo = sources.find((source) => source.id === "cavesofnarshe-ff9-chocobo-guide");
 
-  assert.equal(pinionPaths.length, 70);
+  assert.equal(pinionPaths.length, 71);
+  assert.equal(pinionsById.get("item-path.disc-3.card-tournament.treno-catoblepas-phoenix-pinion-semi-rare-steal")?.availability, "one-time-encounter");
   for (const id of [
     "item-path.disc-4.memoria.behemoth-b.phoenix-pinion-common-steal",
     "item-path.disc-4.memoria.behemoth-b.phoenix-pinion-uncommon-steal",

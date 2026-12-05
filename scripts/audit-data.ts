@@ -18925,10 +18925,12 @@ const hadesPreparationSection = walkthroughChapters.find((chapter) => chapter.ar
   ?.sections.find((section) => section.id === "memoria-ruins-and-hades");
 if (!hadesOptionalLevel?.suggestedLevelRange || hadesOptionalLevel.suggestedLevelRange.min !== 60 ||
   hadesOptionalLevel.suggestedLevelRange.max !== 70 || hadesOptionalLevel.suggestedLevelSubject !== "the party" ||
+  !hadesOptionalLevel.levelRationale.includes("55,535 HP") ||
+  !hadesOptionalLevel.levelRationale.includes("65,535 HP") ||
   !hadesOptionalLevel.levelRationale.includes("optional benchmark has a cross-source lower bound") ||
   !hadesOptionalLevel.levelRationale.includes("not a requirement or proven minimum") ||
   !hadesOptionalLevel.levelRationale.includes("platform or build") ||
-  !["game8-jp-hades", "kamigame-hades", "game-dog-leveling-guide", "icksmehl-boss-guide-part-4"].every((sourceId) => hadesOptionalLevel.sourceIds.includes(sourceId) && sourceIds.has(sourceId)) ||
+  !["cavesofnarshe-hades", "ffonline-hades-optional-boss", "game8-jp-hades", "kamigame-hades", "game-dog-leveling-guide", "icksmehl-boss-guide-part-4"].every((sourceId) => hadesOptionalLevel.sourceIds.includes(sourceId) && sourceIds.has(sourceId)) ||
   hadesPreparationSection?.preparationGuidance !== hadesOptionalLevel ||
   hadesOptionalLevel.sourceIds.some((sourceId) => !hadesPreparationSection.sourceIds.includes(sourceId)) ||
   !sources.some((entry) => entry.id === "game8-jp-hades" && entry.notes.includes("optional benchmark with a cross-source lower bound")) ||
