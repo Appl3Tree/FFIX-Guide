@@ -1,3 +1,5 @@
+**Latest B04 Armodullahan stat cross-check (2026-12-05):** No owner setup changed. Four core stats now have two-source provenance; the EXP/AP publication discrepancy remains explicit. No gameplay occurred.
+
 **Latest B04 Epitaph core-stat cross-check (2026-12-05):** No owner setup changed. Jegged now corroborates all five modeled Epitaph core stats; loot/Eat and the AP discrepancy remain explicitly bounded. No gameplay occurred.
 
 **Latest B04 Ring Leader core-stat cross-check (2026-12-05):** No owner setup changed. Jegged now corroborates only Level 51 and 9,569 HP; unshown stats, loot, and mechanics remain FFWiki-only. No gameplay occurred.

@@ -1,3 +1,5 @@
+**Latest B04 Armodullahan stat cross-check (2026-12-05):** Level/HP/MP/Gil now have exact two-source provenance. EXP remains a preserved publication conflict (IGN 0; FFWiki stat box 809) and loot ordering remains FFWiki-only.
+
 **Latest B04 Epitaph core-stat cross-check (2026-12-05):** Epitaph's five modeled core stats now have exact two-source provenance; its loot/Eat claims remain FFWiki-only and no scalar AP is inferred.
 
 **Latest B04 Ring Leader core-stat cross-check (2026-12-05):** Ring Leader Level and HP now have exact two-source provenance; all other stats/loot/mechanics retain their narrower FFWiki boundary.

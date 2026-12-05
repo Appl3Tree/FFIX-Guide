@@ -1,3 +1,5 @@
+**Latest B04 Armodullahan stat cross-check (2026-12-05):** IGN corroborates Level 13, 818 HP, 4,598 MP, and 474 Gil. Its 0 EXP/0 AP conflicts with Final Fantasy Wiki's 809 EXP/blank AP and no-reward prose; only matching fields were promoted, and the conflict remains explicit.
+
 **Latest B04 Epitaph core-stat cross-check (2026-12-05):** Jegged independently corroborates all five modeled Epitaph core values (Level 32, 3,732 HP, 300 MP, 0 EXP, 0 Gil). Loot and Eat provenance stay FFWiki-only. Jegged's 2 AP versus FFWiki's blank field remains explicit, with no scalar AP modeled.
 
 **Latest B04 Ring Leader core-stat cross-check (2026-12-05):** Jegged's Terra bestiary independently corroborates Ring Leader Level 51 and 9,569 HP. Only those fields were promoted; MP/EXP/Gil, AP range, loot tiers, facts, and Magic Hammer remain FFWiki-only. No encounter or gameplay claim changed.

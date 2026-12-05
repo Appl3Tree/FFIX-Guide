@@ -327,7 +327,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "gamefaqs-journey-to-outer-continent-71891",
       "jegged-fossil-roo",
-      "ffwiki-armodullahan"
+      "ffwiki-armodullahan",
+      "ign-armodullahan"
     ],
     "encounterIds": [
       "encounter.fossil-roo.armodullahan-chase"

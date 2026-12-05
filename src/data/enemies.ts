@@ -9101,7 +9101,7 @@ const targetEnemyRecords: EnemyRecord[] = [
   }, pandemoniumChapterId, ["gamefaqs-portal-to-another-world-71891", "jegged-four-shrines-terra", "jegged-bestiary-ring-leader", "ffwiki-ring-leader"]),
   chapterBoss({
     id: "enemy.armodullahan", name: "Armodullahan", encounterIds: ["encounter.fossil-roo.armodullahan-chase"],
-    stats: sourcedStats([["level", 13], ["HP", 818], ["MP", 4598], ["EXP", 809], ["Gil", 474]], ["ffwiki-armodullahan"]),
+    stats: [...crossCheckedStats([["level", 13], ["HP", 818], ["MP", 4598], ["Gil", 474]], ["ffwiki-armodullahan", "ign-armodullahan"]), ...sourcedStats([["EXP", 809]], ["ffwiki-armodullahan"])],
     steals: [sourcedLoot("common", "game-item.ore", ["ffwiki-armodullahan"]), sourcedLoot("uncommon", "game-item.hi-potion", ["ffwiki-armodullahan"]), sourcedLoot("semi-rare", null, ["ffwiki-armodullahan"], "Nothing"), sourcedLoot("rare", "game-item.ether", ["ffwiki-armodullahan"])],
     drops: [sourcedLoot("always", null, ["ffwiki-armodullahan"], "Nothing"), sourcedLoot("common", null, ["ffwiki-armodullahan"], "Nothing"), sourcedLoot("uncommon", null, ["ffwiki-armodullahan"], "Nothing"), sourcedLoot("rare", null, ["ffwiki-armodullahan"], "Nothing")],
     facts: [
@@ -9115,8 +9115,8 @@ const targetEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Outrun the chase or silence it", detail: "The party can remain ahead of Armodullahan and avoid the battle. If caught, Silence nullifies its Death spells and Thundara can defeat its low HP; the bridge gap ultimately ends the chase.", sourceIds: ["ffwiki-armodullahan", "jegged-fossil-roo"] }],
     preparationGuidance: { levelRationale: "Armodullahan's Level 13 is an enemy stat, not a party-level recommendation. The chase can be avoided and reviewed route sources publish no normal party-level target.", optionalGrinding: "No grinding is needed for an avoidable chase. If the party chooses to fight, the source-backed Silence and Thundara options matter more than a level benchmark.", setupAdvice: "Keep moving around the swinging axes. If caught, protect against LV5 Death where possible, silence Armodullahan, and use Thundara; its temporary immobilization is not a normal victory reward.", confidence: "partial", sourceIds: ["gamefaqs-journey-to-outer-continent-71891", "jegged-fossil-roo", "ffwiki-armodullahan"] },
     routeObjectiveIds: [],
-    notes: ["Stats and steal slots are currently single-source from Final Fantasy Wiki; independent bestiary table corroboration remains open. Final Fantasy Wiki prints internal stat-box values of 809 EXP and 474 Gil while stating 'No rewards given' and omitting AP; route sources likewise treat the avoidable chase as yielding no normal battle rewards. This chase is separate from the one-time Lani battle."],
-  }, fossilRooChapterId, ["gamefaqs-journey-to-outer-continent-71891", "jegged-fossil-roo", "ffwiki-armodullahan"]),
+    notes: ["IGN independently corroborates Level 13, 818 HP, 4,598 MP, and 474 Gil. IGN reports 0 EXP and 0 AP, while Final Fantasy Wiki prints an internal 809 EXP stat-box value, omits AP, and separately states ‘No rewards given’; the guide retains 809 EXP as a disputed single-source field rather than merging these incompatible publication claims. Ordered steal slots remain FFWiki-only. Route sources treat the avoidable chase as yielding no normal battle rewards; this chase is separate from the one-time Lani battle."],
+  }, fossilRooChapterId, ["gamefaqs-journey-to-outer-continent-71891", "jegged-fossil-roo", "ffwiki-armodullahan", "ign-armodullahan"]),
   ...targetMirrorEnemyRecords,
 ];
 

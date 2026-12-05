@@ -1832,7 +1832,7 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
   const grouped = Object.fromEntries(Object.entries(Object.groupBy(baselineClaims, ({ enemy }) => `${enemy.kind}:${enemy.chapterId.split(".")[0]}`))
     .map(([key, entries]) => [key, entries.length]));
   assert.equal(baselineClaims.length, 79);
-  assert.equal(newWikiOnlyClaims.length, 79);
+  assert.equal(newWikiOnlyClaims.length, 75);
   assert.ok(newWikiOnlyClaims.every(({ stat }) => stat.sourceIds.length === 1 && stat.sourceIds[0].startsWith("ffwiki-")));
   const ringLeader = enemyRecords.find((entry) => entry.id === "enemy.ring-leader");
   for (const [field, value] of [["level", 51], ["HP", 9569]]) {
@@ -1848,6 +1848,17 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
     assert.deepEqual(claim?.sourceIds, ["ffwiki-epitaph", "jegged-bestiary-epitaph"]);
   }
   assert.equal(epitaph?.stats.some((entry) => entry.field === "AP"), false);
+  const armodullahan = enemyRecords.find((entry) => entry.id === "enemy.armodullahan");
+  for (const [field, value] of [["level", 13], ["HP", 818], ["MP", 4598], ["Gil", 474]]) {
+    const claim = armodullahan?.stats.find((entry) => entry.field === field && entry.value === value);
+    assert.equal(claim?.verification, "cross-checked", `enemy.armodullahan ${field}`);
+    assert.deepEqual(claim?.sourceIds, ["ffwiki-armodullahan", "ign-armodullahan"]);
+  }
+  const armodullahanExp = armodullahan?.stats.find((entry) => entry.field === "EXP");
+  assert.equal(armodullahanExp?.value, 809);
+  assert.equal(armodullahanExp?.verification, "single-source");
+  assert.deepEqual(armodullahanExp?.sourceIds, ["ffwiki-armodullahan"]);
+  assert.match(armodullahan?.notes.join(" ") ?? "", /IGN reports 0 EXP.*809 EXP/s);
   assert.deepEqual(grouped, {
     "boss:disc-1": 3,
     "ordinary:disc-1": 27,

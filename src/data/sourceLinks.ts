@@ -4769,6 +4769,12 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://finalfantasy.fandom.com/wiki/Armodullahan_(Final_Fantasy_IX)"
   },
   {
+    "id": "ign-armodullahan",
+    "title": "Armodullahan — Final Fantasy IX Guide",
+    "publisher": "IGN",
+    "url": "https://www.ign.com/wikis/final-fantasy-ix/Armodullahan"
+  },
+  {
     "id": "ffwiki-zidane-mirror",
     "title": "Zidane (Mirror)",
     "publisher": "Final Fantasy Wiki",

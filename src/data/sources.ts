@@ -6223,6 +6223,15 @@ export const sources = [
     notes: "Independent Fossil Roo chase boss page reporting Level 13, 818 HP, 4,598 MP, 809 EXP, and 474 Gil in its stat box while stating 'No rewards given' and omitting AP; lists Ore/Hi-Potion/Ether steals and no drops, Thunder/Holy weaknesses, halved Shadow, the always-back-attack chase, LV5 Death, and the Thundara or Silence strategy. The source describes temporary immobilization and the bridge-gap escape rather than a normal reward-bearing boss battle.",
   },
   {
+    id: "ign-armodullahan",
+    title: "Armodullahan — Final Fantasy IX Guide",
+    publisher: "IGN",
+    url: "https://www.ign.com/wikis/final-fantasy-ix/Armodullahan",
+    accessed: "2026-12-05",
+    notes: "Published enemy profile listing Level 13, 818 HP, 4,598 MP, 474 Gil, 0 EXP, 0 AP, Ore/Hi-Potion/Ether steals, and no drop. Used to corroborate the four matching modeled fields only. Its 0 EXP conflicts with Final Fantasy Wiki's internal 809 EXP stat-box value; the guide retains the latter as a disputed single-source field alongside the no-normal-reward chase context.",
+  },
+
+  {
     id: "ffwiki-zidane-mirror",
     title: "Zidane (Mirror)",
     publisher: "Final Fantasy Wiki",

@@ -1,3 +1,9 @@
+## Armodullahan stat conflict cross-check (2026-12-05)
+
+- IGN's published profile matches Final Fantasy Wiki on Level 13, 818 HP, 4,598 MP, and 474 Gil; those four fields are now cross-checked.
+- IGN lists 0 EXP and 0 AP. Final Fantasy Wiki's stat box lists 809 EXP and no AP while its prose says the temporary chase battle gives no rewards. Kept 809 EXP as a disputed single-source stat and did not invent a scalar AP reconciliation.
+- IGN names the same three steal items, but the guide's ordered rarity slots remain tied to the inspected Final Fantasy Wiki slot table.
+
 ## Epitaph core-stat cross-check (2026-12-05)
 
 - Jegged's Oeilvert Epitaph vital-stat table lists Level 32, 3,732 HP, 300 MP, 0 EXP, and 0 Gil, independently matching Final Fantasy Wiki. Promoted all five modeled fields.

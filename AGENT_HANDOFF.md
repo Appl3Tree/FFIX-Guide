@@ -16,6 +16,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` contains later unpushed source-research and QA commits. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
+## Latest B04 Armodullahan stat cross-check
+
+Registered IGN's Armodullahan profile and cross-checked Level 13, 818 HP, 4,598 MP, and 474 Gil. IGN reports 0 EXP/0 AP while Final Fantasy Wiki prints 809 EXP, omits AP, and separately says no rewards are given. The guide retains 809 EXP as a disputed single-source stat, records the conflict, and keeps ordered steal provenance FFWiki-only.
+
 ## Latest B04 Epitaph core-stat cross-check
 
 Registered Jegged's dedicated Oeilvert Epitaph bestiary page and cross-checked all five modeled core values: Level 32, 3,732 HP, 300 MP, 0 EXP, and 0 Gil. Ordered loot and Angel's Snack remain FFWiki-only. Jegged lists 2 AP while the inspected FFWiki stat box is blank; the guide preserves that discrepancy and does not add a scalar AP claim.
