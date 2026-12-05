@@ -1,3 +1,5 @@
+**Latest B02/B05 Alexandria Linen Cuirass timing resolution (2026-12-05):** Separated the dated Disc III opportunity from seller certainty. The route is now `limited-window`, with DrSlice positive evidence, Seven Heavens indexed support, extensive omission counterevidence, and the displayed-menu check preserved.
+
 **Latest B02/B05 Disc IV Black Cat robe timing resolution (2026-12-05):** Separated Icksmehl's directly dated five-robe opportunity from live-menu certainty. The five routes are now `limited-window`, with cross-language mapping and omission conflicts preserved; Cotton Robe remains unresolved under its distinct evidence set.
 
 **Latest B02/B05 Disc IV Tiger Fangs timing resolution (2026-12-05):** Modeled the directly dated Caves of Narshe Disc IV opportunity as `limited-window` while retaining all pre-Terra/Disc III cutoff evidence, the price conflict, and the safe Disc III purchase instruction. This is published-source timing, not verified live stock.

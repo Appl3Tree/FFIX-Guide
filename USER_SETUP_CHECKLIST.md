@@ -1,3 +1,5 @@
+**Latest published-source Alexandria checkpoint (2026-12-05):** No owner setup changed. Reclassified the disputed Disc III Linen Cuirass route as `limited-window` while preserving omission counterevidence, later Treno recovery, and unverified live stock/release parity. FFIX remains uninstalled with no CrossOver or gameplay access.
+
 **Latest published-source Black Cat checkpoint (2026-12-05):** No owner setup changed. Reclassified five Icksmehl-listed Disc IV robe routes as `limited-window` while preserving cross-language mappings, table omissions, and unverified active stock/release parity; Cotton Robe remains unresolved. FFIX remains uninstalled with no CrossOver or gameplay access.
 
 **Latest published-source Tiger Fangs checkpoint (2026-12-05):** No owner setup changed. Reclassified Caves of Narshe's Disc IV Daguerreo listing as `limited-window` while preserving the safe Disc III checkpoint, seller/price conflicts, and unverified live stock/release parity. FFIX remains uninstalled with no CrossOver or gameplay access.

@@ -1,3 +1,9 @@
+## Alexandria Linen Cuirass timing resolution (2026-12-05)
+
+- DrSlice's directly labeled Alexandria Disk 3 armory table lists Linen Cuirass for 800 Gil; Seven Heavens' search-indexed French PAL Disc III table independently reports the same localized item and price, though direct retrieval returned 403.
+- Reclassified the published Disc III opportunity as `limited-window`. GameFAQs, Xenomic, Final Fantasy Wiki, icksmehl, Rapla, FFDic, Syumimania, FFSKY, Opa-Til, and BradyGames omit Alexandria while listing other sellers.
+- Preserved the displayed-stock check and unverified active-stock/release parity. Treno remains documented later item-type recovery. No gameplay or CrossOver access occurred.
+
 ## Disc IV Black Cat robe timing resolution (2026-12-05)
 
 - Icksmehl's directly labeled Disc IV Black Mage Village table lists Silk Robe (2,000 Gil), Magician Robe (3,000), Glutton's Robe (6,000), White Robe (8,000), and Black Robe (8,000).

@@ -203,7 +203,7 @@ test("Rapla's armor table cross-checks Brigandine sellers and Linen Cuirass coun
     "item-path.disc-3.forgotten-continent.brigandine-oeilvert-mogshop",
     "item-path.disc-3.desert-palace.brigandine-mogshop",
   ].map((id) => itemAcquisitionPaths.find((path) => path.id === id));
-  const linenAlexandria = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.the-home-front.linen-cuirass-alexandria-candidate");
+  const linenAlexandria = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.the-home-front.linen-cuirass-alexandria-shop");
   const alexandriaBrigandine = brigandinePaths[0];
   const objective = objectives.find((entry) => entry.id === "disc-3.the-home-front.alexandria-weapon-shop-stock");
   const section = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.the-home-front")?.sections
@@ -228,11 +228,11 @@ test("Rapla's armor table cross-checks Brigandine sellers and Linen Cuirass coun
   assert.match(alexandriaBrigandine?.conditions ?? "", /DrSlice's Disc III armory lists 4,380 Gil/);
   assert.match(alexandriaBrigandine?.conditions ?? "", /newer-release behavior remain unverified/);
   assert.ok(linenAlexandria);
-  assert.equal(linenAlexandria.availability, "window-unverified");
+  assert.equal(linenAlexandria.availability, "limited-window");
   assert.ok(["ffdic-linen-cuirass", "rapla-ff9-armor", "ffsky-armor-shops", "gamefaqs-equipment-33383"].every((id) => linenAlexandria.sourceIds.includes(id)));
-  assert.match(linenAlexandria.conditions ?? "", /GameFAQs' older Equipment List's opened Linen Cuirass row likewise lists Lindblum \(Disc 1\), Summit Station \(Disc 2\), and Treno \(Discs 2–4\), but no Alexandria/);
-  assert.match(linenAlexandria.conditions ?? "", /search-result fragment saying Buy from Alexandria \(Disc 3\/4\) is outside that item row/);
-  assert.match(linenAlexandria.conditions ?? "", /table-scoped omissions counter DrSlice's positive listing but do not prove absent live stock/);
+  assert.match(linenAlexandria.conditions ?? "", /DrSlice's directly labeled.*Neoseeker's search-indexed.*source-reported Disc III opportunity/);
+  assert.match(linenAlexandria.conditions ?? "", /substantial seller conflict.*active stock and release\/build parity remain unverified/);
+  assert.match(linenAlexandria.conditions ?? "", /Treno remains a documented later item-type source/);
   assert.ok(["rapla-ff9-armor", "ffdic-linen-cuirass", "ffsky-armor-shops"].every((id) => objective?.sourceIds.includes(id)));
   assert.ok(["rapla-ff9-armor", "ffdic-linen-cuirass", "ffsky-armor-shops"].every((id) => section?.sourceIds.includes(id)));
   assert.match(step?.detail ?? "", /Rapla lists it at Alexandria, Treno, and Lindblum for 4,300 Gil on Discs III–IV/);

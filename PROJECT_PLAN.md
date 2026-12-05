@@ -1,3 +1,5 @@
+**Latest B02/B05 Alexandria Linen Cuirass timing resolution (2026-12-05):** Reclassified the 800-Gil Disc III Alexandria claim as `limited-window` using DrSlice's directly labeled table plus indexed PAL support. Extensive item/shop table omissions remain visible; active stock and release/build parity are unverified, and Treno remains documented later recovery.
+
 **Latest B02/B05 Disc IV Black Cat robe timing resolution (2026-12-05):** Reclassified Icksmehl's directly listed Silk, Magician, Glutton's, White, and Black Robe rows as source-reported `limited-window` opportunities. Cross-source English mappings and extensive table omissions remain explicit; active stock and release/build parity are unverified. Cotton Robe remains separately `window-unverified`.
 
 **Latest B02/B05 Disc IV Tiger Fangs timing resolution (2026-12-05):** Reclassified Caves of Narshe's 13,500-Gil Disc IV Daguerreo listing as `limited-window`. Extensive Disc III-only/changed-stock counterevidence and GameFAQs' 8,000/13,500-Gil conflict remain explicit. Disc III stays the safe purchase checkpoint; live stock and release/build parity remain unverified.

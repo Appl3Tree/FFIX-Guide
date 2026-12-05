@@ -16,6 +16,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `e79f21f` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
+## Latest Alexandria Linen Cuirass timing milestone
+
+Reclassified the source-conflicted 800-Gil Disc III Alexandria Linen Cuirass route from `window-unverified` to `limited-window`. DrSlice directly lists the Disc III stock and Seven Heavens supplies indexed PAL corroboration; many detailed item/shop tables omit Alexandria while listing other sellers. The guide preserves that seller conflict, requires displayed-stock confirmation, and retains Treno as documented later recovery. Active stock and release/build parity remain unverified. FFIX remains uninstalled with no CrossOver or gameplay access.
+
 ## Latest Disc IV Black Cat robe timing milestone
 
 Reclassified five Icksmehl-listed Disc IV Black Cat robe routes—Silk, Magician, Glutton's, White, and Black Robes—from `window-unverified` to `limited-window`. Icksmehl's directly labeled table supports the opportunities, but English item/ingredient mappings are cross-source and numerous detailed tables omit these rows or list alternate sellers. Displayed stock and release/build parity remain unverified. Cotton Robe stays `window-unverified` because its evidence has different timing and ingredient-scope conflicts. FFIX remains uninstalled with no CrossOver or gameplay access.

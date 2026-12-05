@@ -8723,7 +8723,7 @@ const raplaBrigandineSellerPathIds = [
   "item-path.disc-3.desert-palace.brigandine-mogshop",
 ];
 const raplaBrigandineSellerPaths = raplaBrigandineSellerPathIds.map((id) => itemAcquisitionPaths.find((path) => path.id === id));
-const alexandriaLinenCuirassCandidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.the-home-front.linen-cuirass-alexandria-candidate");
+const alexandriaLinenCuirassCandidate = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.the-home-front.linen-cuirass-alexandria-shop");
 const alexandriaHomeFrontSection = walkthroughChapters.find((chapter) => chapter.areaId === "disc-3.the-home-front")?.sections
   .find((section) => section.steps.some((step) => step.id === "home-front-shop-preparation"));
 if (
@@ -8754,7 +8754,7 @@ if (
   raplaBrigandineSellerPaths.some((path) => !path || !path.sourceIds.includes("rapla-ff9-armor") || path.cost?.amount !== 4300) ||
   !gameItems.find((item) => item.id === "game-item.brigandine")?.sourceIds.includes("rapla-ff9-armor") ||
   !alexandriaLinenCuirassCandidate ||
-  alexandriaLinenCuirassCandidate.availability !== "window-unverified" ||
+  alexandriaLinenCuirassCandidate.availability !== "limited-window" ||
   alexandriaLinenCuirassCandidate.cost?.amount !== 800 ||
   !alexandriaLinenCuirassCandidate.sourceIds.includes("drslice-alexandria-armory") ||
   !alexandriaLinenCuirassCandidate.sourceIds.includes("neoseeker-walkthrough-116471-fr") ||
@@ -8768,17 +8768,12 @@ if (
   !alexandriaLinenCuirassCandidate.sourceIds.includes("rapla-ff9-armor") ||
   !alexandriaLinenCuirassCandidate.sourceIds.includes("syumimania-armor-locations") ||
   !alexandriaLinenCuirassCandidate.sourceIds.includes("ffsky-armor-shops") ||
-  !alexandriaLinenCuirassCandidate.conditions.includes("Neoseeker's search-indexed French PAL guide by Seven Heavens also lists Armure de lin") ||
-  !alexandriaLinenCuirassCandidate.conditions.includes("BradyGames' 2001 official guide scan also has a Disc Three Alexandria Weapon Supply table that omits Linen Cuirass") ||
-  !alexandriaLinenCuirassCandidate.conditions.includes("direct retrieval returned 403") ||
-  !alexandriaLinenCuirassCandidate.conditions.includes("GameFAQs Items does not name Alexandria") ||
-  !alexandriaLinenCuirassCandidate.conditions.includes("GameFAQs' older Equipment List's opened Linen Cuirass row likewise lists Lindblum (Disc 1), Summit Station (Disc 2), and Treno (Discs 2–4), but no Alexandria") ||
-  !alexandriaLinenCuirassCandidate.conditions.includes("Xenomic's PlayStation Item Location Guide's Linen Cuirass row lists Lindblum (Discs 1 & 2), Burmecia, Summit Station (Disc 2), and Treno, but not Alexandria") ||
-  !alexandriaLinenCuirassCandidate.conditions.includes("search-result fragment saying Buy from Alexandria (Disc 3/4) is outside that item row and is not positive evidence for this item") ||
-  !alexandriaLinenCuirassCandidate.conditions.includes("Final Fantasy Wiki's, icksmehl's, and Rapla's original-PlayStation Disc III Alexandria tables omit it too") ||
-  !alexandriaLinenCuirassCandidate.conditions.includes("Rapla's direct armor row lists Lindblum on Disc I") ||
-  !alexandriaLinenCuirassCandidate.conditions.includes("Syumimania's PlayStation armor list likewise lists Lindblum on Disc I") ||
-  !alexandriaLinenCuirassCandidate.conditions.includes("direct retrieval of those pages returned cache misses") ||
+  !alexandriaLinenCuirassCandidate.conditions.includes("DrSlice's directly labeled Alexandria (Disk 3) armory table") ||
+  !alexandriaLinenCuirassCandidate.conditions.includes("Neoseeker's search-indexed French PAL Disc III table") ||
+  !alexandriaLinenCuirassCandidate.conditions.includes("source-reported Disc III opportunity") ||
+  !alexandriaLinenCuirassCandidate.conditions.includes("substantial seller conflict") ||
+  !alexandriaLinenCuirassCandidate.conditions.includes("active stock and release/build parity remain unverified") ||
+  !alexandriaLinenCuirassCandidate.conditions.includes("Treno remains a documented later item-type source") ||
   !alexandriaWeaponShopObjective?.sourceIds.includes("neoseeker-walkthrough-116471-fr") ||
   !alexandriaWeaponShopObjective?.sourceIds.includes("gamefaqs-item-locations-54996") ||
   !alexandriaWeaponShopObjective?.sourceIds.includes("rapla-ff9-armor") ||

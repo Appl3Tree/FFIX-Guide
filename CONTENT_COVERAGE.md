@@ -1,3 +1,5 @@
+**Latest B02/B05 Alexandria Linen Cuirass timing resolution (2026-12-05):** The source-conflicted 800-Gil Alexandria route now has a published Disc III `limited-window`. Detailed omission tables remain visible, and Treno remains documented later item-type recovery.
+
 **Latest B02/B05 Disc IV Black Cat robe timing resolution (2026-12-05):** Five Icksmehl-positive robe routes now carry source-reported Disc IV `limited-window` status. Other detailed tables omit the rows or list alternate sellers, so displayed-stock checks remain. Cotton Robe remains `window-unverified`.
 
 **Latest B02/B05 Disc IV Tiger Fangs timing resolution (2026-12-05):** Caves of Narshe's positive Disc IV Daguerreo listing now has a source-reported `limited-window`. Conflicting pre-Terra/Disc III tables and both published prices remain visible; Disc III remains the safe purchase checkpoint.
