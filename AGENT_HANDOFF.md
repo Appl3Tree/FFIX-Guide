@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-04
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Hades preparation/walkthrough HP-conflict sync and unit test reconciliation (278/278 passing)
+- **Latest content/QA milestone:** B04 registered-source stat reconciliation across 9 enemy dossiers (Valia Pira HP attribution fix, Kuja stale note cleanup, 279/279 tests passing)
 
 ## Goal and constraints
 
@@ -14,16 +14,19 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 ## Remote and local state
 
-`origin/main` already contains the accumulated work through `3c9a5bb` (`Update FFIX guide remote handoff`). Do not redo that merge. Keep local milestone commits; do not push or run GitHub Actions unless requested.
+`origin/main` contains work through `3c9a5bb`; local `main` includes `946d367` (`Sync Hades HP conflict and reconcile unit tests`) plus this milestone commit. Do not redo the remote merge, and do not push or run GitHub Actions unless requested.
 
 ## Latest completed content and verification work
 
-1. **Hades HP source-conflict sync:** Propagated the 55,535 HP (GameFAQs, Final Fantasy Online) vs. 65,535 HP (Caves of Narshe) disagreement and corroborated Level 92 stat into `hadesPreparationGuidance` (`src/data/preparationGuidance.ts`), the Memoria Hades walkthrough section (`src/data/walkthroughDisc4.ts`), and the Hades preparation audit guard (`scripts/audit-data.ts`). Kept source roles distinct: Caves of Narshe supports ordered loot identities from numbered slots, GameFAQs supplies named rarity labels, Opa-Til supplies source-reported rates, and Final Fantasy Online remains stats-only (excluded from Hades steal/drop paths and steal strategy).
-2. **Unit test reconciliation and regression coverage (`test/enemy-catalog.test.mjs`, `test/item-paths.test.mjs`):** Fixed all 7 unit tests left stale by prior source-only milestones (`267361b`, `41341a4`, `047d0c9`, `76a43cc`) and added regression coverage for:
-   - Hades disputed HP, corroborated stats, source-scoped loot paths, and updated shared preparation/walkthrough guidance.
-   - Treno arena Catoblepas, Amdusias, and Disc IV Behemoth profiles (EliteGrindLab single-source stats, Behemoth disputed EXP 53,168 vs. 0, Catoblepas four one-time Flactem steals, distinct from field/Memoria forms).
-   - Iifa Tree Mistodon lower-route Kouryaku.red fixed triggers (`1–2` `quantityRange`, 4 Peridot drops, 2 Ore steals, separate from the disputed downhill pool).
-   - FFUniverse page 41 Fossil Roo Remedy Treasure Hunter table linkage (`ffuniverse-ff9-guide`).
+1. **Valia Pira HP attribution fix (`src/data/enemies.ts`, `src/data/preparationGuidance.ts`):** `jegged-returning-desert-palace` reports Level 36 and 12,119 HP (not 12,120 HP); it had been erroneously attached to the `12120` HP claim while `12119` had no structured stat entry. Split `12120` (GameFAQs walkthrough + PAL Monster List) and `12119` (Jegged) into separate `disputed` HP claims, added Jegged to cross-checked Level 36, and surfaced the 12,120/12,119 HP split in `valiaPiraPreparationGuidance.levelRationale`.
+2. **Registered-source stat cross-checks across 8 additional enemy records (`src/data/enemies.ts`):** Promoted already-documented registered sources from `src/data/sources.ts` into structured `stats` entries:
+   - `enemy.masked-man-opening`: Level 1 `cross-checked` and 188 HP `disputed` now include `jegged-prima-vista` (alongside 160 HP from `gamefaqs-walkthrough-15690`).
+   - `enemy.soldier-a`: Level 10 and 523 HP `cross-checked` with `cavesofnarshe-enemies`.
+   - `enemy.blazer-beetle`: all 6 numeric stats (`19`/`1,468`/`603`/`1,548`/`1`/`740`) `cross-checked` with `rpgclassics-bestiary-a-c`.
+   - `enemy.abadon-b`: Level 58 `cross-checked` (`rpgclassics-bestiary-a-c`, `elitegrindlab-pandemonium`) and 12,658 HP `cross-checked` (`elitegrindlab-pandemonium`).
+   - `enemy.malboro-pandemonium`: Level 57 `cross-checked` (`rpgclassics-kraken-bestiary`).
+   - `enemy.silver-dragon`, `enemy.garland`, `enemy.kuja`: Level 58/62/64 `cross-checked` with `jegged-pandemonium` (plus `elitegrindlab-pandemonium` on Garland/Kuja Level and published 40,728/42,382 HP alongside their 50,728/52,382 field reports); removed Kuja's obsolete `"Light Robe remains source text"` note now that `game-item.light-robe` is linked.
+3. **Audit guards and regression tests (`scripts/audit-data.ts`, `test/enemy-catalog.test.mjs`):** Guarded Valia Pira's split 12,120/12,119 HP attribution, all 9 reconciled enemy stat records, and Kuja's cleaned note.
 
 ## Checks already run
 
@@ -31,8 +34,8 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 - `npm run audit:data` — passed with 0 errors and 191 coverage warnings (44 partial chapters, 144 missables, 1,038 objectives, 647 sources, 332 partial items, 2,404 acquisition paths, 170 partial enemies, 245 encounters, 802/802 item-bearing enemy slots linked).
 - `npm run typecheck` — passed.
 - `npm run lint` — passed.
-- `npm test` — passed (278/278 tests, 0 failures).
-- `npm run build` — passed (main JS 1,237.44 kB / 265.41 kB gzip; items 1,788.50 kB / 244.44 kB gzip; sources 564.92 kB / 161.01 kB gzip; enemies 525.17 kB / 108.44 kB gzip; Vite large-chunk advisory remains).
+- `npm test` — passed (279/279 tests, 0 failures).
+- `npm run build` — passed (main JS 1,237.44 kB / 265.41 kB gzip; items 1,788.50 kB / 244.44 kB gzip; sources 564.92 kB / 161.01 kB gzip; enemies 526.18 kB / 108.56 kB gzip; Vite large-chunk advisory remains).
 - `git diff --check` — passed.
 - Browser/accessibility audit (`npm run test:a11y`; Playwright browsers not cached here), gameplay, and release checks were not run.
 

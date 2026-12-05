@@ -2522,8 +2522,9 @@ const desertPalaceEnemyRecords: EnemyRecord[] = [
     name: "Valia Pira",
     encounterIds: ["encounter.desert-palace.valia-pira"],
     stats: [
-      { field: "level", value: 36, sourceIds: desertPalaceBossTableSources, verification: "cross-checked" },
-      { field: "HP", value: 12120, sourceIds: [...desertPalaceBossTableSources, "jegged-returning-desert-palace"], verification: "disputed" },
+      { field: "level", value: 36, sourceIds: [...desertPalaceBossTableSources, "jegged-returning-desert-palace"], verification: "cross-checked" },
+      { field: "HP", value: 12120, sourceIds: desertPalaceBossTableSources, verification: "disputed" },
+      { field: "HP", value: 12119, sourceIds: ["jegged-returning-desert-palace"], verification: "disputed" },
       { field: "MP", value: 9999, sourceIds: desertPalaceBossTableSources, verification: "cross-checked" },
       { field: "EXP", value: 0, sourceIds: desertPalaceBossTableSources, verification: "cross-checked" },
       { field: "AP", value: 11, sourceIds: desertPalaceBossTableSources, verification: "cross-checked" },
@@ -4392,7 +4393,11 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
     id: "enemy.abadon-b",
     name: "Abadon [B]",
     encounterIds: ["encounter.pandemonium.random-pool"],
-    stats: enemyStats([["level", 58], ["HP", 12658], ["MP", 2479], ["EXP", 32073], ["AP", 4], ["Gil", 2604]]),
+    stats: [
+      { field: "level", value: 58, sourceIds: [enemyListSourceId, "rpgclassics-bestiary-a-c", "elitegrindlab-pandemonium"], verification: "cross-checked" },
+      { field: "HP", value: 12658, sourceIds: [enemyListSourceId, "elitegrindlab-pandemonium"], verification: "cross-checked" },
+      ...enemyStats([["MP", 2479], ["EXP", 32073], ["AP", 4], ["Gil", 2604]]),
+    ],
     steals: [sourcedLoot("common", "game-item.garnet", [enemyListSourceId, "rpgclassics-bestiary-a-c"]), enemyLoot("uncommon", "game-item.vaccine"), enemyLoot("semi-rare", "game-item.phoenix-pinion"), enemyLoot("rare", "game-item.phoenix-pinion")],
     drops: [enemyLoot("always", null, "Nothing"), sourcedLoot("common", "game-item.garnet", [enemyListSourceId, "rpgclassics-bestiary-a-c"]), enemyLoot("uncommon", "game-item.vaccine"), enemyLoot("rare", null, "Nothing")],
     facts: [
@@ -4413,7 +4418,10 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
     id: "enemy.malboro-pandemonium",
     name: "Malboro",
     encounterIds: ["encounter.pandemonium.random-pool"],
-    stats: enemyStats([["level", 57], ["HP", 11687], ["MP", 2334], ["EXP", 30579], ["AP", 3], ["Gil", 2572]]),
+    stats: [
+      { field: "level", value: 57, sourceIds: [enemyListSourceId, "rpgclassics-kraken-bestiary"], verification: "cross-checked" },
+      ...enemyStats([["HP", 11687], ["MP", 2334], ["EXP", 30579], ["AP", 3], ["Gil", 2572]]),
+    ],
     steals: [enemyLoot("common", "game-item.ore"), enemyLoot("uncommon", "game-item.vaccine"), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", null, "Nothing")],
     drops: [enemyLoot("always", "game-item.ore"), enemyLoot("common", null, "Nothing"), enemyLoot("uncommon", null, "Nothing"), enemyLoot("rare", "game-item.ether")],
     facts: [
@@ -4552,7 +4560,8 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
     name: "Silver Dragon",
     encounterIds: ["encounter.pandemonium.silver-dragon"],
     stats: [
-      ...pandemoniumStats([["level", 58], ["MP", 9999], ["EXP", 0], ["AP", 13], ["Gil", 5240]]),
+      { field: "level", value: 58, sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium"], verification: "cross-checked" },
+      ...pandemoniumStats([["MP", 9999], ["EXP", 0], ["AP", 13], ["Gil", 5240]]),
       { field: "HP", value: 24056, sourceIds: ["gamefaqs-portal-to-another-world-71891"], verification: "disputed" },
       { field: "HP", value: 24055, sourceIds: ["jegged-pandemonium"], verification: "disputed" },
       { field: "HP", value: 34055, sourceIds: ["elitegrindlab-pandemonium"], verification: "disputed" },
@@ -4585,9 +4594,10 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
     name: "Garland",
     encounterIds: ["encounter.pandemonium.garland"],
     stats: [
-      ...pandemoniumStats([["level", 62], ["MP", 9999], ["EXP", 0], ["AP", 0], ["Gil", 0]]),
+      { field: "level", value: 62, sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium"], verification: "cross-checked" },
+      ...pandemoniumStats([["MP", 9999], ["EXP", 0], ["AP", 0], ["Gil", 0]]),
       { field: "HP", value: 40729, sourceIds: ["gamefaqs-portal-to-another-world-71891"], verification: "disputed" },
-      { field: "HP", value: 40728, sourceIds: ["jegged-pandemonium"], verification: "disputed" },
+      { field: "HP", value: 40728, sourceIds: ["jegged-pandemonium", "elitegrindlab-pandemonium"], verification: "disputed" },
       { field: "HP", value: 50728, sourceIds: ["elitegrindlab-pandemonium"], verification: "disputed" },
     ],
     steals: [pandemoniumLoot("common", "game-item.battle-boots"), pandemoniumLoot("uncommon", "game-item.ninja-gear"), pandemoniumLoot("semi-rare", "game-item.dark-gear"), pandemoniumLoot("rare", null, "Nothing")],
@@ -4616,9 +4626,10 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
     name: "Kuja",
     encounterIds: ["encounter.pandemonium.kuja"],
     stats: [
-      ...pandemoniumStats([["level", 64], ["MP", 9999], ["EXP", 0], ["AP", 0], ["Gil", 0]]),
+      { field: "level", value: 64, sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium"], verification: "cross-checked" },
+      ...pandemoniumStats([["MP", 9999], ["EXP", 0], ["AP", 0], ["Gil", 0]]),
       { field: "HP", value: 42383, sourceIds: ["gamefaqs-portal-to-another-world-71891"], verification: "disputed" },
-      { field: "HP", value: 42382, sourceIds: ["jegged-pandemonium"], verification: "disputed" },
+      { field: "HP", value: 42382, sourceIds: ["jegged-pandemonium", "elitegrindlab-pandemonium"], verification: "disputed" },
       { field: "HP", value: 52382, sourceIds: ["elitegrindlab-pandemonium"], verification: "disputed" },
     ],
     steals: [pandemoniumLoot("common", "game-item.ether"), pandemoniumLoot("uncommon", "game-item.carabini-mail"), pandemoniumLoot("semi-rare", null, "Nothing"), pandemoniumLoot("rare", "game-item.light-robe")],
@@ -4641,7 +4652,7 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
       sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium", "flactem-pandemonium"],
     },
     routeObjectiveIds: [pandemoniumStealsObjectiveId, pandemoniumClimaxObjectiveId],
-    notes: ["HP claims are disputed: GameFAQs lists 42,383, Jegged 42,382, and EliteGrindLab 52,382. Ultima is part of the scripted ending rather than a continuing attack pattern. Light Robe remains source text because the current item catalog has not normalized it."],
+    notes: ["HP claims are disputed: GameFAQs lists 42,383, Jegged 42,382, and EliteGrindLab cites both 42,382 and a 52,382 field value. Ultima is part of the scripted ending rather than a continuing attack pattern."],
   }, [pandemoniumStealsMissableId], [pandemoniumCutoffId]),
 ];
 
@@ -5684,8 +5695,8 @@ const alexandriaEnemyRecords: EnemyRecord[] = [
     name: "Masked Man (opening Baku)",
     encounterIds: ["encounter.alexandria.masked-man-opening"],
     stats: [
-      { field: "level", value: 1, sourceIds: ["gamefaqs-alexandria-71891"], verification: "single-source" },
-      { field: "HP", value: 188, sourceIds: ["gamefaqs-alexandria-71891"], verification: "disputed" },
+      { field: "level", value: 1, sourceIds: ["gamefaqs-alexandria-71891", "jegged-prima-vista"], verification: "cross-checked" },
+      { field: "HP", value: 188, sourceIds: ["gamefaqs-alexandria-71891", "jegged-prima-vista"], verification: "disputed" },
       { field: "HP", value: 160, sourceIds: ["gamefaqs-walkthrough-15690"], verification: "disputed" },
       { field: "MP", value: 223, sourceIds: ["gamefaqs-alexandria-71891"], verification: "single-source" },
       { field: "EXP", value: 0, sourceIds: ["gamefaqs-alexandria-71891"], verification: "single-source" },
@@ -5720,7 +5731,7 @@ const alexandriaEnemyRecords: EnemyRecord[] = [
     preparationGuidance: maskedManPreparationGuidance,
     routeObjectiveIds: ["disc-1.alexandria.masked-man-steals"],
     notes: [
-      "GameFAQs 71891 lists 188 HP, while GheddonLN's older FAQ lists 160 HP for the opening Baku battle. The discrepancy is preserved; the older guide does not establish whether it reflects a different release or a table error.",
+      "GameFAQs 71891 and Jegged list 188 HP, while GheddonLN's older FAQ lists 160 HP for the opening Baku battle. The discrepancy is preserved; the older guide does not establish whether it reflects a different release or a table error.",
       "RPGClassics identifies the Masked Man as Baku after this encounter. Its later Crash Site fight has its own profile and different steal table.",
     ],
   }, alexandriaChapterId, maskedManSources, ["missable.disc-1.alexandria.masked-man-steals"], ["cutoff.alexandria.masked-man-steals"]),
@@ -6478,7 +6489,10 @@ const cleyraEnemyRecords: EnemyRecord[] = [
       "encounter.cleyra-assault.soldiers-and-type-b",
       "encounter.cleyra-assault.final-soldiers",
     ],
-    stats: enemyStats([["level", 10], ["HP", 523], ["MP", 358], ["EXP", 400], ["AP", 1], ["Gil", 311]]),
+    stats: [
+      ...crossCheckedStats([["level", 10], ["HP", 523]], [enemyListSourceId, "cavesofnarshe-enemies"]),
+      ...enemyStats([["MP", 358], ["EXP", 400], ["AP", 1], ["Gil", 311]]),
+    ],
     steals: [enemyLoot("common", "game-item.hi-potion"), enemyLoot("uncommon", "game-item.phoenix-down"), enemyLoot("semi-rare", "game-item.echo-screen"), enemyLoot("rare", "game-item.phoenix-pinion")],
     drops: [enemyLoot("always", null, "Nothing"), enemyLoot("common", "game-item.potion"), enemyLoot("uncommon", "game-item.hi-potion"), enemyLoot("rare", "game-item.ether")],
     facts: [
@@ -8139,7 +8153,7 @@ const mountainPathEnemyRecords: EnemyRecord[] = [
     id: "enemy.blazer-beetle",
     name: "Blazer Beetle",
     encounterIds: ["encounter.conde-petie-mountain-path.lucid-plains-pool", "encounter.journey-to-iifa-tree.pualei-plains-pool", "encounter.madain-sari.banyano-shores-pool"],
-    stats: enemyStats([["level", 19], ["HP", 1468], ["MP", 603], ["EXP", 1548], ["AP", 1], ["Gil", 740]]),
+    stats: crossCheckedStats([["level", 19], ["HP", 1468], ["MP", 603], ["EXP", 1548], ["AP", 1], ["Gil", 740]], [enemyListSourceId, "rpgclassics-bestiary-a-c"]),
     steals: [
       enemyLoot("common", "game-item.hi-potion"), enemyLoot("uncommon", null, "Nothing"),
       enemyLoot("semi-rare", "game-item.phoenix-down"), enemyLoot("rare", "game-item.ether"),
@@ -8159,7 +8173,7 @@ const mountainPathEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Limit Glove", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [] }],
     strategies: [{ title: "Use Bug Killer and check Limit Glove", detail: "The Enemy List recommends Bug Killer against Blazer Beetle. Quina can learn Limit Glove with Eat if the skill is still missing, though Mandragora is an earlier teacher on the Lindblum Plateau.", sourceIds: mountainPathEnemySources }],
     routeObjectiveIds: [],
-    notes: ["The Enemy List provides the stat, steal/drop, elemental, status, and attack table. RPGClassics also places Blazer Beetle on Banyano Shores and Pualei Plains; the Disc II route lists it on Lucid Plains. The shoreline roster is not claimed as complete."],
+    notes: ["The Enemy List and RPGClassics agree on Blazer Beetle's six numeric stats, steal/drop items, card, and Limit Glove lesson; GameFAQs supplies the slot tiers and attack details. RPGClassics places Blazer Beetle on Banyano Shores and Pualei Plains, while the Disc II route lists it on Lucid Plains. The shoreline roster is not claimed as complete."],
   }, mountainPathChapterId, [...lucidPlainsEnemySources, "rpgclassics-bestiary-a-c"]),
   chapterBoss({
     id: "enemy.hilgigars",

@@ -123,6 +123,17 @@ test("Valia Pira preparation is shared by the bestiary and Desert Palace boss ch
   assert.strictEqual(preparationSection.preparationGuidance, valiaPira.preparationGuidance);
   assert.equal(valiaPira.preparationGuidance.suggestedLevelRange, undefined);
   assert.match(valiaPira.preparationGuidance.levelRationale, /Level 36 is the boss's stat/);
+  assert.match(valiaPira.preparationGuidance.levelRationale, /12,120.*12,119/);
+  const valiaLevel = valiaPira.stats.find((entry) => entry.field === "level");
+  assert.equal(valiaLevel?.value, 36);
+  assert.equal(valiaLevel?.verification, "cross-checked");
+  assert.ok(valiaLevel?.sourceIds.includes("jegged-returning-desert-palace"));
+  const valiaHp12120 = valiaPira.stats.find((entry) => entry.field === "HP" && entry.value === 12120);
+  const valiaHp12119 = valiaPira.stats.find((entry) => entry.field === "HP" && entry.value === 12119);
+  assert.equal(valiaHp12120?.verification, "disputed");
+  assert.equal(valiaHp12120?.sourceIds.includes("jegged-returning-desert-palace"), false);
+  assert.equal(valiaHp12119?.verification, "disputed");
+  assert.deepEqual(valiaHp12119?.sourceIds, ["jegged-returning-desert-palace"]);
   assert.match(valiaPira.preparationGuidance.optionalGrinding, /No reviewed route gives a party-level target/);
   assert.match(valiaPira.preparationGuidance.setupAdvice, /collect all six bloodstones/);
   assert.match(valiaPira.preparationGuidance.setupAdvice, /Reflect or Eiko's Carbuncle/);
@@ -711,7 +722,10 @@ test("Silver Dragon preparation separates its Level 58 stat from party level and
   assert.ok(enemy);
   assert.ok(encounter);
   assert.ok(guidance);
-  assert.equal(enemy.stats.find((entry) => entry.field === "level")?.value, 58);
+  const silverDragonLevel = enemy.stats.find((entry) => entry.field === "level");
+  assert.equal(silverDragonLevel?.value, 58);
+  assert.equal(silverDragonLevel?.verification, "cross-checked");
+  assert.ok(["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium"].every((id) => silverDragonLevel?.sourceIds.includes(id)));
   assert.equal(guidance.suggestedLevelRange, undefined);
   assert.match(guidance.levelRationale, /Level 58 as Silver Dragon's enemy stat/);
   assert.match(guidance.levelRationale, /neither sets a party-level target/);
@@ -753,7 +767,10 @@ test("Garland preparation separates its Level 62 stat from party level and prior
   assert.ok(enemy);
   assert.ok(encounter);
   assert.ok(guidance);
-  assert.equal(enemy.stats.find((entry) => entry.field === "level")?.value, 62);
+  const garlandLevel = enemy.stats.find((entry) => entry.field === "level");
+  assert.equal(garlandLevel?.value, 62);
+  assert.equal(garlandLevel?.verification, "cross-checked");
+  assert.ok(["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium"].every((id) => garlandLevel?.sourceIds.includes(id)));
   assert.equal(guidance.suggestedLevelRange, undefined);
   assert.match(guidance.levelRationale, /Level 62 as Garland's enemy stat/);
   assert.match(guidance.levelRationale, /neither sets a party-level target/);
@@ -795,7 +812,11 @@ test("Kuja preparation blocks Reflect and zero-MP Flare Star triggers without in
   assert.ok(encounter);
   assert.ok(guidance);
   assert.ok(enemy?.steals.some((slot) => slot.slot === "rare" && slot.itemId === "game-item.light-robe"));
-  assert.equal(enemy.stats.find((entry) => entry.field === "level")?.value, 64);
+  const kujaLevel = enemy.stats.find((entry) => entry.field === "level");
+  assert.equal(kujaLevel?.value, 64);
+  assert.equal(kujaLevel?.verification, "cross-checked");
+  assert.ok(["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium"].every((id) => kujaLevel?.sourceIds.includes(id)));
+  assert.equal(enemy.notes.some((note) => note.includes("not normalized")), false);
   assert.equal(guidance.suggestedLevelRange, undefined);
   assert.match(guidance.levelRationale, /Level 64 as Kuja's enemy stat/);
   assert.match(guidance.levelRationale, /neither sets a party-level target/);
@@ -818,6 +839,39 @@ test("Kuja preparation blocks Reflect and zero-MP Flare Star triggers without in
     assert.ok(enemy.sourceIds.includes(sourceId));
     assert.ok(sources.some((source) => source.id === sourceId));
   }
+});
+
+test("registered source cross-checks upgrade Masked Man, Soldier [A], Blazer Beetle, Abadon [B], and Malboro stats", () => {
+  const maskedMan = enemyRecords.find((entry) => entry.id === "enemy.masked-man-opening");
+  assert.equal(maskedMan?.stats.find((entry) => entry.field === "level")?.verification, "cross-checked");
+  assert.ok(maskedMan?.stats.find((entry) => entry.field === "level")?.sourceIds.includes("jegged-prima-vista"));
+  assert.ok(maskedMan?.stats.find((entry) => entry.field === "HP" && entry.value === 188)?.sourceIds.includes("jegged-prima-vista"));
+  assert.equal(maskedMan?.stats.find((entry) => entry.field === "HP" && entry.value === 160)?.verification, "disputed");
+
+  const soldierA = enemyRecords.find((entry) => entry.id === "enemy.soldier-a");
+  for (const [field, value] of [["level", 10], ["HP", 523]]) {
+    const claim = soldierA?.stats.find((entry) => entry.field === field && entry.value === value);
+    assert.equal(claim?.verification, "cross-checked");
+    assert.ok(claim?.sourceIds.includes("cavesofnarshe-enemies"));
+  }
+
+  const blazerBeetle = enemyRecords.find((entry) => entry.id === "enemy.blazer-beetle");
+  for (const field of ["level", "HP", "MP", "EXP", "AP", "Gil"]) {
+    const claim = blazerBeetle?.stats.find((entry) => entry.field === field);
+    assert.equal(claim?.verification, "cross-checked");
+    assert.ok(claim?.sourceIds.includes("rpgclassics-bestiary-a-c"));
+  }
+
+  const abadonB = enemyRecords.find((entry) => entry.id === "enemy.abadon-b");
+  assert.equal(abadonB?.stats.find((entry) => entry.field === "level" && entry.value === 58)?.verification, "cross-checked");
+  assert.ok(abadonB?.stats.find((entry) => entry.field === "level")?.sourceIds.includes("rpgclassics-bestiary-a-c"));
+  assert.ok(abadonB?.stats.find((entry) => entry.field === "level")?.sourceIds.includes("elitegrindlab-pandemonium"));
+  assert.equal(abadonB?.stats.find((entry) => entry.field === "HP" && entry.value === 12658)?.verification, "cross-checked");
+  assert.ok(abadonB?.stats.find((entry) => entry.field === "HP")?.sourceIds.includes("elitegrindlab-pandemonium"));
+
+  const malboro = enemyRecords.find((entry) => entry.id === "enemy.malboro-pandemonium");
+  assert.equal(malboro?.stats.find((entry) => entry.field === "level" && entry.value === 57)?.verification, "cross-checked");
+  assert.ok(malboro?.stats.find((entry) => entry.field === "level")?.sourceIds.includes("rpgclassics-kraken-bestiary"));
 });
 
 test("Nova Dragon preparation protects the one-time steal attempt without inventing a party level", () => {

@@ -7700,7 +7700,8 @@ if (!openingMaskedManEncounter || openingMaskedManEncounter.chapterId !== "disc-
   !openingMaskedManEncounter.formation.some((entry) => entry.enemyId === "enemy.masked-man-opening" && entry.quantity === 1) ||
   !openingMaskedManEncounter.objectiveIds.includes("disc-1.alexandria.masked-man-steals") ||
   !openingMaskedManEncounter.missableIds.includes("missable.disc-1.alexandria.masked-man-steals") ||
-  !openingMaskedManHpClaims.some((stat) => stat.value === 188 && stat.verification === "disputed") ||
+  !openingMaskedManRecord?.stats.some((stat) => stat.field === "level" && stat.value === 1 && stat.verification === "cross-checked" && stat.sourceIds.includes("gamefaqs-alexandria-71891") && stat.sourceIds.includes("jegged-prima-vista")) ||
+  !openingMaskedManHpClaims.some((stat) => stat.value === 188 && stat.verification === "disputed" && stat.sourceIds.includes("gamefaqs-alexandria-71891") && stat.sourceIds.includes("jegged-prima-vista")) ||
   !openingMaskedManHpClaims.some((stat) => stat.value === 160 && stat.verification === "disputed" && stat.sourceIds.includes("gamefaqs-walkthrough-15690")) ||
   !openingMaskedManRecord?.notes.some((note) => note.includes("188 HP") && note.includes("160 HP")) ||
   !crashSiteBakuEncounter || crashSiteBakuEncounter.chapterId !== "disc-1.evil-forest" ||
@@ -14324,7 +14325,9 @@ if (
   || !valiaPira
   || valiaPira.kind !== "boss"
   || !valiaPira.routeObjectiveIds.includes("disc-3.desert-palace.valia-pira")
-  || !valiaPira.stats.some((claim) => claim.field === "HP" && claim.value === 12120 && claim.verification === "disputed")
+  || !valiaPira.stats.some((claim) => claim.field === "level" && claim.value === 36 && claim.verification === "cross-checked" && claim.sourceIds.includes("jegged-returning-desert-palace"))
+  || !valiaPira.stats.some((claim) => claim.field === "HP" && claim.value === 12120 && claim.verification === "disputed" && !claim.sourceIds.includes("jegged-returning-desert-palace"))
+  || !valiaPira.stats.some((claim) => claim.field === "HP" && claim.value === 12119 && claim.verification === "disputed" && claim.sourceIds.includes("jegged-returning-desert-palace"))
   || !valiaPira.notes.some((note) => note.includes("12,119") && note.includes("12,120"))
   || valiaPira.steals.length !== 4
   || valiaPira.steals.some((slot) => slot.itemName !== "Nothing")
@@ -14332,6 +14335,32 @@ if (
   || valiaPira.drops.slice(1).some((slot) => slot.itemId !== "game-item.ether")
 ) {
   errors.push("Desert Palace needs its four sourced ordinary enemies and Eat teachers, a separate Valia Pira boss, and source-marked boss stat and loot disagreements.");
+}
+const reconciledEnemyStatChecks: { enemyId: string; field: "level" | "HP" | "MP" | "EXP" | "AP" | "Gil"; value: number; sourceIds: string[] }[] = [
+  { enemyId: "enemy.soldier-a", field: "level", value: 10, sourceIds: ["gamefaqs-enemy-list-71891", "cavesofnarshe-enemies"] },
+  { enemyId: "enemy.soldier-a", field: "HP", value: 523, sourceIds: ["gamefaqs-enemy-list-71891", "cavesofnarshe-enemies"] },
+  { enemyId: "enemy.blazer-beetle", field: "level", value: 19, sourceIds: ["gamefaqs-enemy-list-71891", "rpgclassics-bestiary-a-c"] },
+  { enemyId: "enemy.blazer-beetle", field: "HP", value: 1468, sourceIds: ["gamefaqs-enemy-list-71891", "rpgclassics-bestiary-a-c"] },
+  { enemyId: "enemy.blazer-beetle", field: "MP", value: 603, sourceIds: ["gamefaqs-enemy-list-71891", "rpgclassics-bestiary-a-c"] },
+  { enemyId: "enemy.blazer-beetle", field: "EXP", value: 1548, sourceIds: ["gamefaqs-enemy-list-71891", "rpgclassics-bestiary-a-c"] },
+  { enemyId: "enemy.blazer-beetle", field: "AP", value: 1, sourceIds: ["gamefaqs-enemy-list-71891", "rpgclassics-bestiary-a-c"] },
+  { enemyId: "enemy.blazer-beetle", field: "Gil", value: 740, sourceIds: ["gamefaqs-enemy-list-71891", "rpgclassics-bestiary-a-c"] },
+  { enemyId: "enemy.abadon-b", field: "level", value: 58, sourceIds: ["gamefaqs-enemy-list-71891", "rpgclassics-bestiary-a-c", "elitegrindlab-pandemonium"] },
+  { enemyId: "enemy.abadon-b", field: "HP", value: 12658, sourceIds: ["gamefaqs-enemy-list-71891", "elitegrindlab-pandemonium"] },
+  { enemyId: "enemy.malboro-pandemonium", field: "level", value: 57, sourceIds: ["gamefaqs-enemy-list-71891", "rpgclassics-kraken-bestiary"] },
+  { enemyId: "enemy.silver-dragon", field: "level", value: 58, sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium"] },
+  { enemyId: "enemy.garland", field: "level", value: 62, sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium"] },
+  { enemyId: "enemy.kuja", field: "level", value: 64, sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium"] },
+];
+for (const check of reconciledEnemyStatChecks) {
+  const enemy = enemyRecords.find((record) => record.id === check.enemyId);
+  const claim = enemy?.stats.find((stat) => stat.field === check.field && stat.value === check.value);
+  if (!claim || claim.verification !== "cross-checked" || check.sourceIds.some((sourceId) => !claim.sourceIds.includes(sourceId))) {
+    errors.push(`${check.enemyId} ${check.field} (${check.value}) must stay cross-checked across ${check.sourceIds.join(", ")}.`);
+  }
+}
+if (enemyRecords.find((record) => record.id === "enemy.kuja")?.notes.some((note) => note.includes("not normalized"))) {
+  errors.push("Pandemonium Kuja notes must not claim Light Robe is unnormalized once game-item.light-robe is linked.");
 }
 const ogreLootExpectations = [
   ["steal", "common", "game-item.annoyntment", "annoyntment-common-steal"],
