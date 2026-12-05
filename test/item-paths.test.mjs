@@ -8,6 +8,17 @@ import { gameRouteEdges } from "../src/data/progression.ts";
 import { synthesisRecipes } from "../src/data/synthesis.ts";
 import { walkthroughChapters } from "../src/data/walkthrough.ts";
 
+test("every synthesis recipe has cataloged inputs, output, and a matching acquisition path", () => {
+  const itemIds = new Set(gameItems.map((item) => item.id));
+  assert.equal(synthesisRecipes.length, 64);
+  for (const recipe of synthesisRecipes) {
+    assert.ok(itemIds.has(recipe.resultItemId), `${recipe.id} output`);
+    for (const ingredient of recipe.ingredients) assert.ok(itemIds.has(ingredient.itemId), `${recipe.id} ingredient ${ingredient.itemId}`);
+    assert.ok(itemAcquisitionPaths.some((path) =>
+      path.method === "synthesis" && path.recipeId === recipe.id && path.itemId === recipe.resultItemId), `${recipe.id} path`);
+  }
+});
+
 test("Fossil Roo Treasure Hunter table maps its full stock and preserves disputed rows", () => {
   const sourceId = "neoseeker-fossil-roo";
   const source = sources.find((entry) => entry.id === sourceId);

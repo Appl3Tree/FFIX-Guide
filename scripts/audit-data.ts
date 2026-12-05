@@ -5291,6 +5291,17 @@ const sourceDisputedOneTimeLootPathExceptions = [
   },
 ];
 const observedOneTimeLootPathExceptions = new Set<string>();
+for (const recipe of synthesisRecipes) {
+  if (!gameItemIds.has(recipe.resultItemId)) {
+    errors.push(`Synthesis recipe ${recipe.id} references unknown output item ${recipe.resultItemId}.`);
+  }
+  for (const ingredient of recipe.ingredients) {
+    if (!gameItemIds.has(ingredient.itemId)) errors.push(`Synthesis recipe ${recipe.id} references unknown ingredient ${ingredient.itemId}.`);
+  }
+  if (!itemAcquisitionPaths.some((path) => path.method === "synthesis" && path.recipeId === recipe.id && path.itemId === recipe.resultItemId)) {
+    errors.push(`Synthesis recipe ${recipe.id} needs at least one matching acquisition path.`);
+  }
+}
 for (const path of itemAcquisitionPaths) {
   if (!gameItemIds.has(path.itemId)) errors.push(`Item acquisition path ${path.id} references unknown item ${path.itemId}.`);
   if (!areaIds.has(path.chapterId)) errors.push(`Item acquisition path ${path.id} references unknown chapter ${path.chapterId}.`);
