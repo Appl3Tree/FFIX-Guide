@@ -7,6 +7,8 @@ export type SteamAchievement = {
   objectiveId: string;
   sourceId: string;
   name: string;
+  /** Independent catalogs that corroborate this platform's displayed criterion. */
+  corroboratingSourceIds?: string[];
   criteria: string;
   guideObjectiveIds?: string[];
   guideChapterIds?: string[];
@@ -379,6 +381,7 @@ export const steamAchievements: SteamAchievement[] = steamAchievementSource.map(
   ...achievement,
   objectiveId: `achievement.steam.${achievement.id}`,
   sourceId: "steam-achievements",
+  corroboratingSourceIds: ["ffwiki-achievements-trophies"],
   ...steamAchievementGuideMap[achievement.id],
 }));
 
@@ -393,6 +396,9 @@ function buildMobileCatalog(platform: "ios" | "android", sourceId: string): Plat
     platform,
     objectiveId: `achievement.${platform}.${achievement.id}`,
     sourceId,
+    corroboratingSourceIds: platform === "android" && iosExcludedAchievementIds.has(achievement.id)
+      ? []
+      : ["ffwiki-achievements-trophies"],
     guideSourceIds: [...new Set([...(achievement.guideSourceIds ?? []), sourceId])],
     parityId: achievement.id,
   }));
@@ -471,6 +477,7 @@ function buildConsoleCatalog(platform: "ps4" | "xbox", sourceId: string): Platfo
       id,
       objectiveId: `achievement.${platform}.${id}`,
       sourceId,
+      corroboratingSourceIds: ["ffwiki-achievements-trophies"],
       name: isConsoleBloodlust ? "Bloodlust" : sharedRecord.name,
       guideSourceIds: [...new Set([
         ...(sharedRecord.guideSourceIds ?? []),
@@ -494,6 +501,7 @@ const ps4Platinum: PlatformAchievement = {
   guideChapterIds: ["disc-4.the-final-battle"],
   guideNote: "The Platinum trophy is awarded automatically after earning the other 51 PS4 trophies.",
   guideSourceIds: ["playstationtrophies-FFIX-list", "gamefaqs-achievements-71891"],
+  corroboratingSourceIds: ["ffwiki-achievements-trophies"],
 };
 
 export const ps4Trophies: PlatformAchievement[] = [...ps4GameplayTrophies, ps4Platinum];

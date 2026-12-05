@@ -3687,5 +3687,10 @@ export const sourceLinks: SourceLink[] = [
     "id": "ffwiki-six-dragons",
     "title": "Six Dragons — Final Fantasy IX",
     "url": "https://finalfantasy.fandom.com/wiki/Six_Dragons"
+  },
+  {
+    "id": "ffwiki-achievements-trophies",
+    "title": "Final Fantasy IX achievements and trophies",
+    "url": "https://finalfantasy.fandom.com/wiki/Final_Fantasy_IX_achievements_and_trophies"
   }
 ];

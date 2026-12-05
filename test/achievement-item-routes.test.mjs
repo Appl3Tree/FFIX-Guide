@@ -46,6 +46,22 @@ test("equipment and Hippaul achievements map to their source-backed routes on ev
     }
   }
 });
+test("platform achievement catalogs preserve service sources and add Final Fantasy Wiki corroboration only where its tables agree", () => {
+  for (const catalog of [steamAchievements, iosAchievements, ps4Trophies, xboxAchievements]) {
+    assert.ok(catalog.every((record) => record.corroboratingSourceIds?.includes("ffwiki-achievements-trophies")));
+  }
+  const androidScopedConflicts = new Set(["backstabber", "movie-critic"]);
+  assert.ok(androidAchievements.every((record) => androidScopedConflicts.has(record.id)
+    ? !record.corroboratingSourceIds?.includes("ffwiki-achievements-trophies")
+    : record.corroboratingSourceIds?.includes("ffwiki-achievements-trophies")));
+
+  const achievementObjectives = objectives.filter((objective) => objective.category === "achievement" && objective.id.startsWith("achievement."));
+  const singleSourceAchievementObjectives = achievementObjectives.filter((objective) => objective.sourceIds.length === 1);
+  assert.deepEqual(singleSourceAchievementObjectives.map((objective) => objective.id).sort(), [
+    "achievement.android.backstabber",
+    "achievement.android.movie-critic",
+  ]);
+});
 test("platform achievement progress objectives inherit direct and shared-objective chapter pointers", () => {
   const objectivesById = new Map(objectives.map((objective) => [objective.id, objective]));
   for (const [platform, catalog] of catalogs) {

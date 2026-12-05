@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-04
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** B04/B05 Chocograph, item-path, ability-conflict, and objective provenance cross-check (42 paths + all 5 remaining non-achievement objectives upgraded; 0 non-achievement single-source objectives; 765 sources; 321/321 tests)
+- **Latest content/QA milestone:** B03 complete platform achievement catalog cross-check (354/356 records independently corroborated; Android Backstabber/Movie Critic remain source-scoped due 83-vs-85 mobile conflict; 766 sources; 322/322 tests)
 
 ## Goal and constraints
 
@@ -14,18 +14,18 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 ## Remote and local state
 
-The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `b4bb072` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `6821816` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
 ## Latest completed content and verification work
 
-1. **Chocograph, pickup, redemption, and ability-conflict provenance:** Registered seven Final Fantasy Wiki references (`ffwiki-chocograph`, `ffwiki-chocobo-hot-and-cold`, `ffwiki-venetia-shield`, `ffwiki-kupo-nut`, `ffwiki-level-grinding`, `ffwiki-trident`, `ffwiki-six-dragons`; 765 sources total). Corroborated all 39 formerly single-source Chocograph item reward paths (including Chocograph #10 Magician Robe), Hot & Cold 250-point Ore redemption, Desert Palace Shadow Chamber Venetia Shield chest, and Vivi's Shopping ATE Kupo Nut path (42 item acquisition paths upgraded; 30 single-source paths remain across starting-equipment, single-source synthesis disputes, studio Ore, and Disc IV Burmecia recovery). Corroborated Trident → Luna and Heavy Lance → Six Dragons while preserving Jegged's conflicting `item-ability.trident.six-dragons` as the sole single-source equipment-ability claim out of 413.
-2. **Zero non-achievement single-source objectives:** Cross-checked all five remaining non-achievement single-source objectives (`disc-1.lindblum.kupo-nut`, `disc-4.final-preparations.level-ap-gil`, `disc-4.final-preparations.ozma-rewards`, `disc-4.the-final-battle.trance-kuja`, `disc-4.the-final-battle.necron`) against Final Fantasy Wiki and Jegged. All 682 non-achievement objectives across the guide now have multi-source provenance.
-3. **Verification:** Regenerated references. Full verification passes: 321/321 tests, lint, typecheck, 0-error audit (191 warnings; 765 sources; 802/802 loot slots), build, and diff check.
+1. **Complete cross-platform achievement catalog:** Registered `ffwiki-achievements-trophies` (766 sources total) after row-by-row comparison with all 85 Steam records and all 52 PS4/51 shared Xbox criteria. Applied it to all 85 Steam, 83 iOS, 52 PS4, 51 Xbox, and 83 agreeing Android objectives: **354/356** platform achievement records are now independently corroborated.
+2. **Mobile count conflict preserved:** Final Fantasy Wiki reports 83 generic mobile criteria and identifies Backstabber/Movie Critic as Steam additions, while Exophase reports both in the 85-entry Android Google Play catalog. `achievement.android.backstabber` and `achievement.android.movie-critic` remain the only single-source platform achievement objectives; the disagreeing wiki ID is absent. The wiki also leaves the 100-jump title blank and uses singular “Beating the Ragtime Blue”; platform-native catalog titles remain unchanged.
+3. **Verification:** Regenerated references. Full verification passes: 322/322 tests, lint, typecheck, 0-error audit (191 warnings; 766 sources; 802/802 loot slots), build, and diff check.
 
 ### Previous milestone
 
-1. **Complete Disc I–IV enemy loot cross-check (`b4bb072`):** Reused 33 Final Fantasy Wiki pages to upgrade 171 Disc I slots while preserving Serpion's Rare Steal conflict; 764/802 item-bearing enemy loot slots are multi-source and all 38 remaining single-source slots are explicit conflicts or form boundaries.
-2. **Verification:** Regenerated references. Full verification passes: 320/320 tests, lint, typecheck, 0-error audit (191 warnings; 758 sources; 802/802 loot slots), build, and diff check.
+1. **Chocograph/item-path/non-achievement objective provenance (`6821816`):** Registered seven Final Fantasy Wiki references, upgraded 42 item paths and all five remaining non-achievement single-source objectives, and preserved the Trident/Six Dragons source conflict.
+2. **Verification:** Regenerated references. Full verification passes: 321/321 tests, lint, typecheck, 0-error audit (191 warnings; 765 sources; 802/802 loot slots), build, and diff check.
 
 ## Checks already run
 
@@ -33,7 +33,7 @@ The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.gi
 - `npm run audit:data` — passed (0 errors, 191 coverage warnings; 802/802 enemy item slots linked).
 - `npm run typecheck` — passed.
 - `npm run lint` — passed.
-- `npm test` — passed (321/321 tests, 0 failures).
+- `npm test` — passed (322/322 tests, 0 failures).
 - `npm run build` — passed (main 1,043.91 kB / 255.17 kB gzip; existing large-chunk advisory remains).
 - `git diff --check` — passed.
 - Live Chromium background-inertness proof — passed at 320 px: main column inert while drawer open; inert removed and opener focus restored after Escape and scrim close; zero axe violations/overflow.

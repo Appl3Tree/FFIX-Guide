@@ -1,3 +1,10 @@
+## Complete platform achievement catalog cross-check (2026-12-04)
+
+- Registered [Final Fantasy IX achievements and trophies](https://finalfantasy.fandom.com/wiki/Final_Fantasy_IX_achievements_and_trophies) as `ffwiki-achievements-trophies` (766 total sources), then compared its 85 Steam/Mobile rows and 52 PS4/51 shared Xbox criteria against every modeled platform record.
+- Added independent source provenance to all 85 Steam, 83 iOS, 52 PS4, 51 Xbox, and 83 agreeing Android records: 354/356 platform achievement objectives are now multi-source.
+- Preserved the unresolved mobile catalog conflict: Final Fantasy Wiki reports 83 generic mobile criteria and calls Backstabber/Movie Critic Steam additions, while Exophase lists both in Android's 85-entry Google Play catalog. `achievement.android.backstabber` and `achievement.android.movie-critic` remain source-scoped to Exophase, without attaching the disagreeing wiki ID.
+- Preserved two title-transcription boundaries: Final Fantasy Wiki leaves the 100-jump title blank where platform catalogs name `Skip to My Lou`, and uses singular `Beating the Ragtime Blue` where platform catalogs use `Blues`. No direct current-service unlock or sync behavior was inferred.
+
 ## Chocograph rewards, item paths, Trident/Six Dragons, and non-achievement objectives cross-check (2026-12-04)
 
 - Registered seven Final Fantasy Wiki references (`ffwiki-chocograph`, `ffwiki-chocobo-hot-and-cold`, `ffwiki-venetia-shield`, `ffwiki-kupo-nut`, `ffwiki-level-grinding`, `ffwiki-trident`, `ffwiki-six-dragons`; 765 total sources) and reused `ffwiki-ozma`, `ffwiki-trance-kuja`, `ffwiki-necron-boss`, and `jegged-kuja-necron-final-showdown`.

@@ -4686,6 +4686,26 @@ if (!androidMovieCritic || !androidBackstabber || iosMovieCritic || iosBackstabb
 if (androidMovieCritic && activeTimeEvents.some((event) => !event.sourceIds.includes("android-google-play-achievements"))) {
   errors.push("Android Movie Critic event routes must cite the Google Play achievement catalog.");
 }
+const achievementWikiSourceId = "ffwiki-achievements-trophies";
+for (const record of [...steamAchievements, ...iosAchievements, ...ps4Trophies, ...xboxAchievements]) {
+  if (!record.corroboratingSourceIds?.includes(achievementWikiSourceId)) {
+    errors.push(`${record.objectiveId} must retain independent Final Fantasy Wiki criterion provenance.`);
+  }
+}
+for (const record of androidAchievements) {
+  const scopedConflict = ["backstabber", "movie-critic"].includes(record.id);
+  if (scopedConflict === Boolean(record.corroboratingSourceIds?.includes(achievementWikiSourceId))) {
+    errors.push(`${record.objectiveId} must preserve the 83-vs-85 mobile catalog source boundary.`);
+  }
+}
+const platformAchievementObjectives = objectives.filter((objective) => objective.id.startsWith("achievement."));
+const singleSourcePlatformObjectives = platformAchievementObjectives.filter((objective) => objective.sourceIds.length === 1);
+if (JSON.stringify(singleSourcePlatformObjectives.map((objective) => objective.id).sort()) !== JSON.stringify([
+  "achievement.android.backstabber",
+  "achievement.android.movie-critic",
+])) {
+  errors.push("Only Android Backstabber and Movie Critic may remain single-source platform achievement objectives because Final Fantasy Wiki reports 83 generic mobile criteria while Exophase reports 85 Android criteria.");
+}
 
 for (const objective of objectives) {
   if (!objective.title.trim()) errors.push(`Objective ${objective.id} is missing a title.`);

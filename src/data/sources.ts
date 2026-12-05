@@ -5988,6 +5988,14 @@ export const sources = [
     accessed: "2026-12-04",
     notes: "Independent ability reference pairing Six Dragons (25 AP) with Heavy Lance rather than Trident, preserving Jegged's conflicting Trident claim as single-source.",
   },
+  {
+    id: "ffwiki-achievements-trophies",
+    title: "Final Fantasy IX achievements and trophies",
+    publisher: "Final Fantasy Wiki",
+    url: "https://finalfantasy.fandom.com/wiki/Final_Fantasy_IX_achievements_and_trophies",
+    accessed: "2026-12-04",
+    notes: "Independent cross-platform catalog listing all 85 Steam criteria (the 83 mobile criteria plus Steam-only Backstabber and Movie Critic) and all 52 PS4 trophies/51 shared Xbox gameplay criteria. It independently corroborates every Steam, iOS, PS4, and Xbox record. Its generic 'mobile' count is 83, conflicting with Exophase's 85-entry Android Google Play catalog; Android Backstabber and Movie Critic therefore remain source-scoped to Exophase rather than falsely citing this page. Two title transcriptions differ: the wiki leaves the 100-jump title blank where platform catalogs name Skip to My Lou, and uses singular 'Beating the Ragtime Blue' where platform catalogs use 'Blues'.",
+  },
 ] as const;
 
 export type GuideSource = (typeof sources)[number];
