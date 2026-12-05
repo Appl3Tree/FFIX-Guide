@@ -1,4 +1,4 @@
-import { achievementSourceCounts, arcs, guideAreas, missables, objectives, objectiveCategories } from "../src/data/guide.ts";
+import { achievementSourceCounts, arcs, guideAreas, missables, objectives, objectiveCategories, sideContentInventory } from "../src/data/guide.ts";
 import { sources } from "../src/data/sources.ts";
 import { sourceLinks } from "../src/data/sourceLinks.ts";
 import { androidAchievements, iosAchievements, ps4Trophies, steamAchievements, xboxAchievements } from "../src/data/achievements.ts";
@@ -30,6 +30,7 @@ import { enemyLootItemNames } from "../src/data/enemyLootNames.ts";
 import { ragtimeMouseFinalRewardObjectiveId, ragtimeMouseQuestions, ragtimeQuestionSourceIds } from "../src/data/ragtimeMouse.ts";
 import { aCleanBillStatusChecklist } from "../src/data/statusAchievementChecklist.ts";
 import { tetraMasterCards, tetraMasterCardObjectives, tetraMasterCardSourceIds } from "../src/data/tetraMasterCards.ts";
+import { sideContentRecords } from "../src/data/sideContent.ts";
 
 const errors: string[] = [];
 const warnings: string[] = [];
@@ -157,6 +158,7 @@ checkUnique("Tetra Master card progress ID", tetraMasterCards.map((card) => card
 checkUnique("Tetra Master card name", tetraMasterCards.map((card) => card.name));
 
 const sourceIds = new Set(sources.map((source) => source.id));
+const missableIds = new Set(missables.map((missable) => missable.id));
 const sourceLinkById = new Map(sourceLinks.map((source) => [source.id, source] as const));
 if (sourceLinks.length !== sources.length || sources.some((source) => {
   const link = sourceLinkById.get(source.id);
@@ -20883,6 +20885,31 @@ if (
 ) {
   errors.push("Fossil Roo's 300-Gil Remedy route must remain attributed to the Treasure Hunter's Shop, preserve the separate Mogshop-table conflict, and share the source-reported limited pre-exit window without claiming active stock or release parity.");
 }
+checkUnique("side-content", sideContentRecords.map((record) => record.id));
+if (
+  sideContentRecords.length !== sideContentInventory.length ||
+  sideContentRecords.some((record, index) => record.name !== sideContentInventory[index])
+) {
+  errors.push("Side-content reference records must maintain exact 1:1 order and naming parity with sideContentInventory.");
+}
+for (const record of sideContentRecords) {
+  if (record.chapterIds.length === 0 || record.objectiveIds.length === 0 || record.sourceIds.length === 0) {
+    errors.push(`Side-content record ${record.id} must link chapters, objectives, and sources.`);
+  }
+  for (const chapterId of record.chapterIds) {
+    if (!areaIds.has(chapterId)) errors.push(`Side-content record ${record.id} references unknown chapter ${chapterId}.`);
+  }
+  for (const objectiveId of record.objectiveIds) {
+    if (!objectivesById.has(objectiveId)) errors.push(`Side-content record ${record.id} references unknown objective ${objectiveId}.`);
+  }
+  for (const missableId of record.missableIds) {
+    if (!missableIds.has(missableId)) errors.push(`Side-content record ${record.id} references unknown missable ${missableId}.`);
+  }
+  for (const sourceId of record.sourceIds) {
+    if (!sourceIds.has(sourceId)) errors.push(`Side-content record ${record.id} references unknown source ${sourceId}.`);
+  }
+}
+
 
 const objectiveAccessDependencyCount = objectiveDependencies.filter((dependency) => dependency.kind === "objective-access").length;
 const questPrerequisiteDependencyCount = objectiveDependencies.filter((dependency) => dependency.kind === "quest-prerequisite").length;

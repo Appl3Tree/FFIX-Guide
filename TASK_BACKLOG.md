@@ -1,3 +1,5 @@
+**Latest B06 Side-content index and Reference status alignment (2026-12-05):** Replaced the name-only 23-heading side-content seed with a lazy-loaded, source-linked, profile-aware Side-content index covering all 23 activities (with live progress counts, inline objective toggles for focused quests, chapter jumps, missable-warning links, and search/type filters), and corrected `Tetra Master cards` and `Recommended levels and preparation` from `Planned` to `Partial` in ReferenceView.
+
 **Latest B02/B05 Glass Armlet Disc III timing and prose alignment (2026-12-05):** Separated the dated Disc III Treno and Lindblum opportunities from live-menu certainty (`limited-window`), preserving every source comparison and displayed-stock check, and aligned stale walkthrough/synthesis prose for previously resolved `limited-window` routes.
 
 **Latest B02/B05 post-Cleyra Linen Cuirass timing resolution (2026-12-05):** Separated GameFAQs' dated Disc II opportunity from seller certainty. The route is now `limited-window`, with extensive omission counterevidence, later recovery routes, and the displayed-stock check preserved.

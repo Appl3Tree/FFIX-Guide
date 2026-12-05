@@ -1,3 +1,8 @@
+## Side-content index cross-linking (2026-12-05)
+
+- Replaced the static 23-heading side-content seed with structured, citation-backed records in `src/data/sideContent.ts`, reusing existing registered sources, shared objectives, walkthrough chapters, and missable records.
+- Preserved existing source conflicts and unverified live-release caveats across Jump Rope, Ragtime Mouse, Hades, Daguerreo, and Mognet. No new gameplay claims were introduced; FFIX remains uninstalled with no CrossOver or gameplay access.
+
 ## Glass Armlet Disc III timing and prose alignment (2026-12-05)
 
 - Jegged and `_ATadeo_` directly list Glass Armlet for 250 Gil in Disc III Treno; Jegged and Xenomic directly list Disc III Lindblum (with Papastew and Mr. Bít Tuốt kept as unknown-lineage/indexed context).

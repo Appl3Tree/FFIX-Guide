@@ -13,6 +13,7 @@ const LazySummonReference = lazy(() => import("./SummonReference").then((module)
 const LazyFrogCatchReference = lazy(() => import("./FrogCatchReference").then((module) => ({ default: module.FrogCatchReference })));
 const LazyEnemyReference = lazy(() => import("./EnemyReference").then((module) => ({ default: module.EnemyReference })));
 const LazyTetraMasterReference = lazy(() => import("./TetraMasterReference").then((module) => ({ default: module.TetraMasterReference })));
+const LazySideContentReference = lazy(() => import("./SideContentReference").then((module) => ({ default: module.SideContentReference })));
 
 const partialReferenceSections = new Set([
   "Enemies and variants",
@@ -24,9 +25,11 @@ const partialReferenceSections = new Set([
   "Frog Catching",
   "Synthesis",
   "Treasures and field pickups",
+  "Tetra Master cards",
   "ATEs",
   "Achievements",
   "Locations and encounters",
+  "Recommended levels and preparation",
 ]);
 
 export function ReferenceView({ profile, profileCount, profileMessage, onExport, onImport, onToggleObjective, onOpenChapter, onNavigate, isObjectiveComplete }: {
@@ -47,6 +50,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
   const [frogCatchReferenceLoaded, setFrogCatchReferenceLoaded] = useState(false);
   const [abilityReferenceLoaded, setAbilityReferenceLoaded] = useState(false);
   const [tetraMasterReferenceLoaded, setTetraMasterReferenceLoaded] = useState(false);
+  const [sideContentReferenceLoaded, setSideContentReferenceLoaded] = useState(false);
   return (
     <>
       <PageHeading eyebrow="SYSTEMS & DATA" title="Reference" lead="Browse the source-linked combat and collection records now available." />
@@ -179,7 +183,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
             </details>
           ))}
         </div>
-        <p className="equipment-ability-index-note">This index documents command assignment and Trance behavior from the original PlayStation guide. The detailed action abilities, learned-from equipment, AP requirements, and version-specific behavior remain incomplete; the Steal note also preserves the guide’s three temporary users.</p>
+        <p className="equipment-ability-index-note">This index documents command assignment and Trance behavior from the original PlayStation guide; the Steal note preserves the guide’s three temporary users. See the Ability reference above for modeled action abilities, learning equipment, AP requirements, and Blue Magic; current-release and version-specific behavior remain unverified.</p>
       </section>
       <details className="tetra-master-card-index reference-lazy-section" onToggle={(event) => {
         if (event.currentTarget.open) setTetraMasterReferenceLoaded(true);
@@ -206,7 +210,21 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
         <div><div className="eyebrow">CONTENT RELATIONSHIPS</div><h2>One objective, one progress ID.</h2><p>Walkthrough checklists and global reference trackers will point to the same stable objective IDs. Updating chapter text will not reset saved progress.</p></div>
         <div className="profile-backup-panel"><div className="backup-heading"><Archive size={17} /><div><strong>Progress backup</strong><span>{profileCount} profile{profileCount === 1 ? "" : "s"} · local export available</span></div></div><div className="backup-actions"><button className="secondary-button" onClick={onExport}><ArrowDownToLine size={15} /> Export all</button><button className="secondary-button" onClick={onImport}><ArrowUpFromLine size={15} /> Restore backup</button></div><span className="sr-only" aria-live="polite">{profileMessage}</span></div>
       </section>
-      <div className="inventory-strip"><strong>Side-content inventory seed</strong><span>{sideContentInventory.length} activity headings identified for later verification.</span></div>
+      <details className="side-content-reference-index reference-lazy-section" onToggle={(event) => {
+        if (event.currentTarget.open) setSideContentReferenceLoaded(true);
+      }}>
+        <summary className="reference-lazy-summary">
+          <div className="side-content-reference-index-heading">
+            <div className="eyebrow">SIDEQUESTS · MINIGAMES · OPTIONAL BOSSES</div>
+            <h2 id="side-content-reference-index-heading">Side-content index</h2>
+            <p>Open to browse all {sideContentInventory.length} source-linked sidequests, minigames, and optional bosses with live profile progress, chapter jumps, and cutoff links.</p>
+          </div>
+          <ChevronDown size={16} aria-hidden="true" />
+        </summary>
+        {sideContentReferenceLoaded && <Suspense fallback={<p className="reference-loading" role="status">Loading side-content index…</p>}>
+          <LazySideContentReference profile={profile} onToggleObjective={onToggleObjective} onOpenChapter={onOpenChapter} onNavigate={onNavigate} isObjectiveComplete={isObjectiveComplete} />
+        </Suspense>}
+      </details>
     </>
   );
 }

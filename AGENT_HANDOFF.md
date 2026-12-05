@@ -16,6 +16,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `e79f21f` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
+## Latest Side-Content Reference and Reference-status milestone
+
+Replaced the static 23-heading "Side-content inventory seed" placeholder in Reference with a lazy-loaded, searchable, profile-aware Side-content index (`src/data/sideContent.ts`, `src/components/SideContentReference.tsx`) linking all 23 sidequests, minigames, collections, and optional bosses to their shared objective IDs, walkthrough chapter jumps, missable-warning links, and registered citations. Updated `ReferenceView.tsx` so `"Tetra Master cards"` and `"Recommended levels and preparation"` accurately report `Partial` instead of `Planned`, and aligned the Character commands note to point to the modeled Ability reference above. Added audit invariants (`scripts/audit-data.ts`) and regression tests (`test/side-content-reference.test.mjs`). FFIX remains uninstalled with no CrossOver or gameplay access.
+
 ## Latest Glass Armlet Disc III timing and prose alignment milestone
 
 Reclassified both disputed 250-Gil Disc III Glass Armlet routes—Treno (`Jegged`, `_ATadeo_`) and Lindblum (`Jegged`, Xenomic)—from `window-unverified` to `limited-window`, preserving all detailed seller-table omissions, displayed-stock checks, and Alexandria Discs III–IV recovery. Aligned remaining stale `window-unverified` prose in Disc III/IV walkthrough details and synthesis recipe notes for already-resolved routes (Alexandria Linen Cuirass, Daguerreo Gold Choker, Disc IV Zorlin Shape, and the five Disc IV Black Cat robes). Active stock and release/build parity remain unverified. FFIX remains uninstalled with no CrossOver or gameplay access.

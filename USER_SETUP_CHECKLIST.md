@@ -1,3 +1,5 @@
+**Latest Side-content Reference checkpoint (2026-12-05):** No owner setup changed. Replaced the 23-heading side-content seed stub with a lazy-loaded, searchable, profile-aware Side-content index and updated ReferenceView status labels (`Tetra Master cards` and `Recommended levels and preparation` -> `Partial`). FFIX remains uninstalled with no CrossOver or gameplay access.
+
 **Latest published-source Glass Armlet checkpoint (2026-12-05):** No owner setup changed. Reclassified the disputed Disc III Treno and Lindblum Glass Armlet routes as `limited-window` while preserving omission counterevidence, Alexandria recovery, and unverified live stock/release parity, and aligned stale walkthrough/synthesis notes for resolved routes. FFIX remains uninstalled with no CrossOver or gameplay access.
 
 **Latest published-source post-Cleyra Linen Cuirass checkpoint (2026-12-05):** No owner setup changed. Reclassified the disputed Disc II Lindblum route as `limited-window` while preserving omission counterevidence, later recovery routes, and unverified live stock/release parity. FFIX remains uninstalled with no CrossOver or gameplay access.
