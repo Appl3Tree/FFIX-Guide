@@ -4126,8 +4126,8 @@ const disc4WorldMapEnemyRecords: EnemyRecord[] = [
     name: "Gigan Octopus",
     encounterIds: ["encounter.outer-continent.disc-2-3-beach-pool", "encounter.lost-continent.disc-3.beach-pool", "encounter.return-to-gaia.lost-continent-beach-pool"],
     stats: disc4WorldMapStats([["level", 31], ["HP", 3584], ["MP", 1044], ["EXP", 6096], ["AP", 3], ["Gil", 1840]], "rpgclassics-bestiary-c-g"),
-    steals: [enemyLoot("common", "game-item.eye-drops"), enemyLoot("uncommon", "game-item.phoenix-down"), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", "game-item.ether")],
-    drops: [enemyLoot("always", null, "Nothing"), enemyLoot("common", "game-item.phoenix-down"), enemyLoot("uncommon", "game-item.hi-potion"), enemyLoot("rare", null, "Nothing")],
+    steals: [sourcedLoot("common", "game-item.eye-drops", [enemyListSourceId, "rpgclassics-bestiary-c-g"]), sourcedLoot("uncommon", "game-item.phoenix-down", [enemyListSourceId, "rpgclassics-bestiary-c-g"]), enemyLoot("semi-rare", null, "Nothing"), sourcedLoot("rare", "game-item.ether", [enemyListSourceId, "rpgclassics-bestiary-c-g"])],
+    drops: [enemyLoot("always", null, "Nothing"), sourcedLoot("common", "game-item.phoenix-down", [enemyListSourceId, "rpgclassics-bestiary-c-g"]), enemyLoot("uncommon", "game-item.hi-potion"), enemyLoot("rare", null, "Nothing")],
     facts: [
       enemyFact("type", "Aerial"),
       enemyFact("elemental-weakness", "Lightning and Wind"),

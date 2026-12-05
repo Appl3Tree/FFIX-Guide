@@ -963,6 +963,23 @@ test("RPGClassics cross-checks Red Dragon's guaranteed Ether identity without su
   assert.ok(slot?.sourceIds.includes("rpgclassics-bestiary-n-s"));
   assert.ok(slot?.sourceIds.includes("gamefaqs-lost-continent-71891"));
 });
+test("RPGClassics cross-checks only matching Gigan Octopus loot identities and preserves its drop conflict", () => {
+  const enemy = enemyRecords.find((entry) => entry.id === "enemy.gigan-octopus");
+  const matchingSlots = [
+    enemy?.steals.find((entry) => entry.slot === "common" && entry.itemId === "game-item.eye-drops"),
+    enemy?.steals.find((entry) => entry.slot === "uncommon" && entry.itemId === "game-item.phoenix-down"),
+    enemy?.steals.find((entry) => entry.slot === "rare" && entry.itemId === "game-item.ether"),
+    enemy?.drops.find((entry) => entry.slot === "common" && entry.itemId === "game-item.phoenix-down"),
+  ];
+  for (const slot of matchingSlots) {
+    assert.ok(slot?.sourceIds.includes("rpgclassics-bestiary-c-g"));
+    assert.ok(slot?.sourceIds.includes("gamefaqs-enemy-list-71891"));
+  }
+  const conflictingSlot = enemy?.drops.find((entry) => entry.slot === "uncommon" && entry.itemId === "game-item.hi-potion");
+  assert.ok(conflictingSlot?.sourceIds.includes("gamefaqs-enemy-list-71891"));
+  assert.ok(!conflictingSlot?.sourceIds.includes("rpgclassics-bestiary-c-g"));
+});
+
 
 
 test("Nova Dragon preparation protects the one-time steal attempt without inventing a party level", () => {

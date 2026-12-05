@@ -1,3 +1,8 @@
+## Gigan Octopus loot identity and drop conflict cross-check (2026-12-04)
+
+- [RPGClassics' C–G bestiary](https://shrines.rpgclassics.com/psx/ffix/enemies2.shtml) corroborates Gigan Octopus's Eye Drops, Phoenix Down, and Ether steals and its Phoenix Down drop without tiers. Linked those four matching identities to their structured slots; GameFAQs remains the tier source.
+- RPGClassics' unranked second drop is Ether, while GameFAQs explicitly places Hi-Potion in the Uncommon drop slot. The structured Hi-Potion slot therefore remains GameFAQs-only, and the existing item-path notes preserve the conflict rather than merging the incompatible claims. No rates or current-release parity are inferred.
+
 ## Red Dragon guaranteed Ether identity cross-check (2026-12-04)
 
 - [RPGClassics' N–S bestiary](https://shrines.rpgclassics.com/psx/ffix/bestiary4.shtml) lists Ether and Sapphire as Red Dragon drops but does not assign slot tiers. Linked that source to the structured guaranteed Ether drop; the existing Sapphire slots and all four steals already carried its identity evidence.

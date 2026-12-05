@@ -10065,6 +10065,18 @@ if (giganOctopusLootPaths.length !== 5 || giganOctopusLootPaths.some((path) =>
   !giganOctopusLootPaths.some((path) => path.method === "drop" && path.notes?.includes("Uncommon Hi-Potion slot"))) {
   errors.push("Gigan Octopus's repeatable loot crosswalk must include its five item-bearing slots, all scoped beach/continent encounters, conditional outcome guidance, and the GameFAQs/RPGClassics drop-table conflict.");
 }
+const giganOctopusRecord = enemyRecords.find((enemy) => enemy.id === "enemy.gigan-octopus");
+const giganOctopusRpgClassicsSlots = [
+  giganOctopusRecord?.steals.find((slot) => slot.slot === "common" && slot.itemId === "game-item.eye-drops"),
+  giganOctopusRecord?.steals.find((slot) => slot.slot === "uncommon" && slot.itemId === "game-item.phoenix-down"),
+  giganOctopusRecord?.steals.find((slot) => slot.slot === "rare" && slot.itemId === "game-item.ether"),
+  giganOctopusRecord?.drops.find((slot) => slot.slot === "common" && slot.itemId === "game-item.phoenix-down"),
+];
+const giganOctopusConflictingHiPotionSlot = giganOctopusRecord?.drops.find((slot) => slot.slot === "uncommon" && slot.itemId === "game-item.hi-potion");
+if (giganOctopusRpgClassicsSlots.some((slot) => !slot?.sourceIds.includes("rpgclassics-bestiary-c-g") || !slot.sourceIds.includes("gamefaqs-enemy-list-71891")) ||
+  giganOctopusConflictingHiPotionSlot?.sourceIds.includes("rpgclassics-bestiary-c-g")) {
+  errors.push("Gigan Octopus must link RPGClassics only to its three matching steal identities and Phoenix Down drop, not GameFAQs' conflicting Hi-Potion drop slot.");
+}
 const whaleZombieLootPaths = itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.whale-zombie");
 if (whaleZombieLootPaths.length !== 4 || whaleZombieLootPaths.some((path) =>
   !path.sourceIds.includes("gamefaqs-enemy-list-71891") ||
