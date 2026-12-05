@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-05
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Disc IV Black Cat Cachusha/Coral Ring table conflict cross-check (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 860 sources)
+- **Latest content/QA milestone:** Cour89 party starting-equipment cross-check (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 865 sources)
 
 ## Goal and constraints
 
@@ -15,6 +15,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 ## Remote and local state
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` contains later unpushed source-research and QA commits. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+
+## Latest B05 party starting-equipment cross-check
+
+Directly read Cour89's Zidane, Vivi, Garnet, Eiko, and Steiner character pages and linked only their explicit initial-equipment lists to five existing item paths: Steiner's Bronze Helm; Garnet's Silk Shirt; Eiko's Silk Shirt; Zidane/Vivi's two Leather Hats; and Zidane/Vivi's two Leather Shirts. These are party-owned copies, not evidence about Cinna/Blank/Beatrix guest-copy transferability. Remaining single-source item paths drop from 14 to 9 (three Beatrix guest equipment references, Cinna/Blank Leather Hats, Disc III studio Ore recovery, and three Disc IV Burmecia recovery paths).
 
 ## Latest B02/B05 Disc IV Black Cat Cachusha and Coral Ring table cross-check
 

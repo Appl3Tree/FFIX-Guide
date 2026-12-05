@@ -4502,9 +4502,6 @@ test("Chocograph rewards, Hot & Cold Ore, Venetia Shield chest, Kupo Nut ATE, an
 });
 test("remaining single-source item paths are limited to explicit starting-equipment omissions, Disc IV FFMASTER-only candidates, and unsupported recovery claims", () => {
   const expected = [
-    "item-path.disc-1.alexandria.steiner-bronze-helm-starting-equipment",
-    "item-path.disc-1.ice-cavern.garnet-starting-silk-shirt",
-    "item-path.disc-2.madain-sari.eiko-starting-silk-shirt",
     "item-path.disc-3.the-aftermath.ore-studio-recovery-candidate",
     "item-path.disc-4.return-to-gaia.burmecia-ether-bedroom",
     "item-path.disc-4.return-to-gaia.burmecia-phoenix-down-uptown",
@@ -4512,15 +4509,18 @@ test("remaining single-source item paths are limited to explicit starting-equipm
     "item-path.disc-2.cleyra.beatrix-iron-helm-equipped",
     "item-path.disc-2.cleyra.beatrix-mythril-gloves-equipped",
     "item-path.disc-2.cleyra.beatrix-desert-boots-equipped",
-    "item-path.disc-1.alexandria.leather-hat-zidane-vivi-starting-equipment",
     "item-path.disc-1.alexandria.cinna-leather-hat-equipped",
     "item-path.disc-1.evil-forest.blank-leather-hat-equipped",
-    "item-path.disc-1.alexandria.leather-shirt-starting-equipment",
   ].sort();
   const singleSourcePaths = itemAcquisitionPaths.filter((path) => path.sourceIds.length === 1);
   assert.deepEqual(singleSourcePaths.map((path) => path.id).sort(), expected);
   assert.ok(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.alexandria.dagger-zidane-starting-equipment")?.sourceIds.includes("ffwiki-dagger-weapon"));
   assert.deepEqual(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.cachusha-black-mage-village-synthesis")?.sourceIds, ["ffmaster-synthesis", "cour89-black-mage-village-shops"]);
+  assert.deepEqual(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.alexandria.steiner-bronze-helm-starting-equipment")?.sourceIds, ["gamefaqs-items-71891", "cour89-steiner-character"]);
+  assert.deepEqual(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.ice-cavern.garnet-starting-silk-shirt")?.sourceIds, ["gamefaqs-items-71891", "cour89-garnet-character"]);
+  assert.deepEqual(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.madain-sari.eiko-starting-silk-shirt")?.sourceIds, ["gamefaqs-items-71891", "cour89-eiko-character"]);
+  assert.deepEqual(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.alexandria.leather-hat-zidane-vivi-starting-equipment")?.sourceIds, ["gamefaqs-items-71891", "cour89-zidane-character", "cour89-vivi-character"]);
+  assert.deepEqual(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.alexandria.leather-shirt-starting-equipment")?.sourceIds, ["gamefaqs-items-71891", "cour89-zidane-character", "cour89-vivi-character"]);
 });
 test("complete equipment inventory includes the nine formerly missing records with source-backed acquisition and ability routes", () => {
   const expectedItems = [

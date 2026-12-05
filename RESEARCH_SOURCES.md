@@ -1,3 +1,8 @@
+## Cour89 party starting-equipment cross-check (2026-12-05)
+
+- Cour89's directly read character pages list Zidane (Leather Hat, Leather Shirt), Vivi (Leather Hat, Leather Shirt), Garnet (Silk Shirt), Eiko (Silk Shirt), and Steiner (Bronze Helm) in their initial equipment.
+- Linked those pages to the five existing party-owned paths only. The pages do not establish whether Cinna, Blank, or Beatrix guest equipment transfers into shared inventory, so those claims remain separately source-scoped.
+
 ## Disc IV Black Cat Cachusha and Coral Ring table cross-check (2026-12-05)
 
 - Cour89's directly read Black Mage Village synthesis page lists Cachusha (Magus Hat + Rubber Helm, 1,000 Gil) and Coral Ring (Lightning Staff + Rod, 1,200 Gil) in the Disc II–III table, then omits both from the separately labeled Disc IV table while listing many other formulas.

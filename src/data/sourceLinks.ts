@@ -5111,6 +5111,36 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://cour89.com/ff9/monsters/125.php"
   },
   {
+    "id": "cour89-zidane-character",
+    "title": "Zidane — character and initial equipment",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/characters/zidane.php"
+  },
+  {
+    "id": "cour89-vivi-character",
+    "title": "Vivi — character and initial equipment",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/characters/vivi.php"
+  },
+  {
+    "id": "cour89-garnet-character",
+    "title": "Garnet (Dagger) — character and initial equipment",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/characters/garnet.php"
+  },
+  {
+    "id": "cour89-eiko-character",
+    "title": "Eiko — character and initial equipment",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/characters/eiko.php"
+  },
+  {
+    "id": "cour89-steiner-character",
+    "title": "Steiner — character and initial equipment",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/characters/steiner.php"
+  },
+  {
     "id": "ffwiki-ragtime-mouse",
     "title": "Ragtime Mouse",
     "publisher": "Final Fantasy Wiki",

@@ -1,3 +1,5 @@
+**Latest B05 party starting-equipment cross-check (2026-12-05):** Added Cour89's explicit initial-equipment evidence to five party-owned paths; Cinna/Blank/Beatrix guest-copy references stay source-scoped. Remaining single-source paths: 9 (5 guest equipment, 1 Disc III studio Ore candidate, 3 Disc IV Burmecia recovery paths).
+
 **Latest B02/B05 Disc IV Black Cat Cachusha/Coral Ring cross-check (2026-12-05):** Linked Cour89's matching Disc II–III formulas/prices and separate Disc IV omissions to the two FFMASTER-positive candidate paths. Keep both routes conditional; printed-table omission does not establish live-menu absence. Remaining single-source item paths dropped from 16 to 14.
 
 **Latest B04 Type C, Epitaph, Yan, and Ring Leader cross-check (2026-12-05):** Cross-checked Type C (`078`), Epitaph (`117`), Yan (`141`), and Ring Leader (`150`) via Cour89, eliminating the last 20 FFWiki-only new-enemy single-source loot slots/item paths and cross-checking three Blue Magic Eat entries (`Angel's Snack`, `Auto-Life`, `Magic Hammer`). Zero enemy-loot item paths remain single-source across all 2,495 modeled paths.

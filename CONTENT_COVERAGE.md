@@ -1,3 +1,5 @@
+**Latest B05 party starting-equipment cross-check (2026-12-05):** Five party-owned starting-equipment routes now have direct two-source provenance; nine single-source item paths remain, all explicitly bounded guest-copy/recovery claims. Total registered sources: 865.
+
 **Latest B02/B05 Disc IV Black Cat Cachusha/Coral Ring cross-check (2026-12-05):** Both candidate paths now carry FFMASTER's positive Disc IV table and Cour89's matching Disc II–III formula plus Disc IV omission. Status remains conditional/window-unverified in substance; single-source item paths dropped to 14.
 
 **Latest B04 Type C, Epitaph, Yan, and Ring Leader cross-check (2026-12-05):** Eliminated the last 20 FFWiki-only new-enemy single-source loot slots/item paths (0 enemy-loot item paths remain single-source catalog-wide; only the 38 baseline documented conflict/omission enemy loot slots and 8 FFWiki-only new-enemy stats—stage Bomb + 3 Ragtime HPs—remain single-source). Total registered sources: 860.
