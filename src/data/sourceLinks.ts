@@ -1614,6 +1614,56 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://finalfantasy.fandom.com/wiki/Yeti_(Final_Fantasy_IX)"
   },
   {
+    "id": "ffwiki-trick-sparrow",
+    "title": "Trick Sparrow",
+    "url": "https://finalfantasy.fandom.com/wiki/Trick_Sparrow"
+  },
+  {
+    "id": "ffwiki-crawler-ix",
+    "title": "Crawler (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Crawler_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-carrion-worm",
+    "title": "Carrion Worm (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Carrion_Worm_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-dragonfly",
+    "title": "Dragonfly (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Dragonfly_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-core-ix",
+    "title": "Core (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Core_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-zuu",
+    "title": "Zuu (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Zuu_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-soldier-ix",
+    "title": "Soldier (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Soldier_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-type-b",
+    "title": "Type B",
+    "url": "https://finalfantasy.fandom.com/wiki/Type_B"
+  },
+  {
+    "id": "ffwiki-abomination",
+    "title": "Abomination (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Abomination_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-feather-circle",
+    "title": "Feather Circle",
+    "url": "https://finalfantasy.fandom.com/wiki/Feather_Circle"
+  },
+  {
     "id": "ffwiki-ralvurahva",
     "title": "Ralvurahva",
     "url": "https://finalfantasy.fandom.com/wiki/Ralvurahva"

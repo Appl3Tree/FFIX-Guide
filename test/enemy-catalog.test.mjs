@@ -1441,6 +1441,36 @@ test("Final Fantasy Wiki cross-checks Grotto, Burmecia, and Friendly Yeti/Nymph 
     assert.ok(claim?.sourceIds.includes("ffwiki-nymph"), `enemy.friendly-nymph ${field} omits ffwiki-nymph`);
   }
 });
+test("Final Fantasy Wiki cross-checks Early Disc II ordinary-enemy stats while preserving Core/body and AP boundaries", () => {
+  const checks = [
+    ["enemy.trick-sparrow", "ffwiki-trick-sparrow", [["level", 5], ["HP", 191], ["MP", 250], ["EXP", 65], ["Gil", 198]], 1],
+    ["enemy.crawler", "ffwiki-crawler-ix", [["level", 10], ["HP", 625], ["MP", 358], ["EXP", 480], ["Gil", 323]], 2],
+    ["enemy.carrion-worm", "ffwiki-carrion-worm", [["level", 9], ["HP", 259], ["MP", 345], ["EXP", 329], ["AP", 2], ["Gil", 319]], null],
+    ["enemy.dragonfly", "ffwiki-dragonfly", [["level", 8], ["HP", 348], ["MP", 295], ["EXP", 249], ["Gil", 307]], 1],
+    ["enemy.sand-golem", "ffwiki-core-ix", [["level", 11], ["HP", 1091], ["MP", 377], ["EXP", 0], ["Gil", 0]], 0],
+    ["enemy.zuu", "ffwiki-zuu", [["level", 8], ["HP", 1149], ["MP", 293], ["EXP", 320], ["AP", 2], ["Gil", 384]], null],
+    ["enemy.soldier-a", "ffwiki-soldier-ix", [["level", 10], ["HP", 523], ["MP", 358], ["EXP", 400], ["Gil", 311]], 1],
+    ["enemy.type-b", "ffwiki-type-b", [["level", 10], ["HP", 526], ["MP", 361], ["EXP", 373], ["Gil", 321]], 1],
+    ["enemy.abomination", "ffwiki-abomination", [["level", 15], ["HP", 879], ["MP", 482], ["EXP", 913], ["AP", 1], ["Gil", 388]], null],
+    ["enemy.feather-circle", "ffwiki-feather-circle", [["level", 13], ["HP", 619], ["MP", 448], ["EXP", 629], ["Gil", 378]], 2],
+  ];
+  for (const [enemyId, sourceId, stats, singleAp] of checks) {
+    const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    assert.ok(enemy?.sourceIds.includes(sourceId), `${enemyId} omits ${sourceId}`);
+    for (const [field, value] of stats) {
+      const claim = enemy?.stats.find((entry) => entry.field === field && entry.value === value);
+      assert.equal(claim?.verification, "cross-checked", `${enemyId} ${field}`);
+      assert.ok(claim?.sourceIds.includes(sourceId), `${enemyId} ${field} omits ${sourceId}`);
+    }
+    if (singleAp !== null) {
+      const apClaim = enemy?.stats.find((entry) => entry.field === "AP" && entry.value === singleAp);
+      assert.equal(apClaim?.verification, "single-source", `${enemyId} AP should remain single-source`);
+      assert.ok(!apClaim?.sourceIds.includes(sourceId), `${enemyId} AP should omit ${sourceId}`);
+    }
+  }
+  const core = enemyRecords.find((entry) => entry.id === "enemy.sand-golem");
+  assert.ok(core?.notes.some((note) => /Core page/.test(note) && /body/.test(note) && /342 HP/.test(note)));
+});
 test("remaining single-source boss stats stay single-source only where published tables omit the field", () => {
   const blackWaltz2 = enemyRecords.find((entry) => entry.id === "enemy.black-waltz-2");
   const ap = blackWaltz2?.stats.find((entry) => entry.field === "AP" && entry.value === 5);

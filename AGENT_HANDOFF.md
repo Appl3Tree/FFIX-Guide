@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-04
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** B04 Grotto/Burmecia/Friendly Yeti & Nymph stat cross-check — Disc I ordinary enemies complete (12 enemies; 310/310 tests)
+- **Latest content/QA milestone:** B04 Early Disc II ordinary-enemy stat cross-check (10 enemies; 311/311 tests)
 
 ## Goal and constraints
 
@@ -18,15 +18,15 @@ The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.gi
 
 ## Latest completed content and verification work
 
-1. **Grotto, Burmecia, and Friendly Yeti/Nymph (Disc I ordinary-enemy completion):** Registered ten Final Fantasy Wiki pages (`ffwiki-hornet`, `ffwiki-lamia`, `ffwiki-type-a`, `ffwiki-basilisk`, `ffwiki-magic-vice`, `ffwiki-mimic`, `ffwiki-lizard-man`, `ffwiki-nymph`, `ffwiki-sand-scorpion`, `ffwiki-yeti`; 713 sources). Cross-checked 56 displayed core stats across 11 records (Hornet, Lamia, Type A, Basilisk, Magic Vice, Mimic, Lizard Man, Nymph, Sand Scorpion, Yeti, and Friendly Yeti) and added Friendly Nymph's five single-source stat-box values (`Level 9, 463 HP, 344 MP, 0 EXP, 0 Gil`).
-2. **Conflicts and boundaries:** Preserved Magic Vice's EXP conflict (`212` GameFAQs vs `213` Final Fantasy Wiki) as `disputed`, added Friendly Yeti's single-source `246 HP` with a provenance guard, corroborated all six stats on Lamia, Type A, and Mimic, and kept AP `single-source` on the remaining nine records where tables omit AP or print a `1–2` range. Every Disc I ordinary enemy now has independent published stat cross-checks for all displayed agreeing fields.
-3. **Verification:** Regenerated references. Full verification passes: 310/310 tests, lint, typecheck, 0-error audit (191 warnings; 713 sources; 802/802 loot slots), build, and diff check.
+1. **Early Disc II ordinary enemies:** Registered ten Final Fantasy Wiki pages (`ffwiki-trick-sparrow`, `ffwiki-crawler-ix`, `ffwiki-carrion-worm`, `ffwiki-dragonfly`, `ffwiki-core-ix`, `ffwiki-zuu`, `ffwiki-soldier-ix`, `ffwiki-type-b`, `ffwiki-abomination`, `ffwiki-feather-circle`; 723 sources). Cross-checked 53 displayed core-stat claims across Trick Sparrow, Crawler, Carrion Worm, Dragonfly, Sand Golem's Core profile, Zuu, Soldier [A], Type B, Abomination, and ordinary Feather Circle; 52 prior `single-source` claims were upgraded because Soldier [A] Level/HP were already cross-checked.
+2. **Boundaries and scope correction:** Kept the Sand Golem body (`342 HP`, `677 EXP`, `2 AP`, `589 Gil`) distinct from the modeled Core (`1,091 HP`, zero individual rewards); AP remains `single-source` where inspected pages omit AP or print a range. The prior milestone completes **Disc I ordinary-enemy** agreeing-field cross-checks, not all friendly records: Friendly Mu intentionally retains single-source `78 HP` (Final Fantasy Wiki stat box) and `10 AP` (PAL Monster List/reward evidence), so the broad remainder query still correctly includes `disc-1:friendly`.
+3. **Verification:** Regenerated references. Full verification passes: 311/311 tests, lint, typecheck, 0-error audit (191 warnings; 723 sources; 802/802 loot slots), build, and diff check.
 
 ### Previous milestone
 
-1. **Lindblum, Qu's Marsh, and Friendly Ladybird:** Registered ten Final Fantasy Wiki pages (`ffwiki-axe-beak`, `ffwiki-bomb-ix`, `ffwiki-clipper`, `ffwiki-hedgehog-pie`, `ffwiki-ironite`, `ffwiki-ladybug`, `ffwiki-mandragora`, `ffwiki-serpion`, `ffwiki-axolotl`, `ffwiki-gigan-toad`; 703 sources). Cross-checked 56 displayed core stats across 12 records (Axe Beak, Bomb, Clipper, Hedgehog Pie, Ironite, Ladybird/Ladybug, Friendly Ladybird, Mandragora, Serpion, Axolotl, Gigan Toad [A], and Gigan Toad [B]).
-2. **Conflicts and boundaries:** Preserved Mandragora's MP conflict (`342` GameFAQs vs `344` Final Fantasy Wiki) and Gigan Toad [B]'s EXP (`0` vs `178`) and Gil (`0` vs `288`) conflicts as `disputed`. Added Friendly Ladybird's single-source `244 HP` figure. Bomb (`1 AP`) and Ironite (`2 AP`) are fully cross-checked; AP stays `single-source` on the ten records where tables omit AP or print a `1–2` range.
-3. **Verification:** Regenerated references. Full verification passes: 309/309 tests, lint, typecheck, 0-error audit (191 warnings; 703 sources; 802/802 loot slots), build, and diff check.
+1. **Grotto, Burmecia, and Friendly Yeti/Nymph:** Registered ten Final Fantasy Wiki pages (`ffwiki-hornet`, `ffwiki-lamia`, `ffwiki-type-a`, `ffwiki-basilisk`, `ffwiki-magic-vice`, `ffwiki-mimic`, `ffwiki-lizard-man`, `ffwiki-nymph`, `ffwiki-sand-scorpion`, `ffwiki-yeti`; 713 sources). Cross-checked 56 displayed core stats across 11 records and added Friendly Nymph's five single-source stat-box values.
+2. **Conflicts and boundaries:** Preserved Magic Vice's EXP conflict (`212`/`213`), added Friendly Yeti's single-source `246 HP`, and kept omitted/ranged AP claims `single-source`. This completed independent agreeing-field cross-checks for all Disc I **ordinary** enemies; Friendly Mu remains an intentional friendly-record boundary.
+3. **Verification:** Regenerated references. Full verification passes: 310/310 tests, lint, typecheck, 0-error audit (191 warnings; 713 sources; 802/802 loot slots), build, and diff check.
 
 ## Checks already run
 
@@ -34,7 +34,7 @@ The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.gi
 - `npm run audit:data` — passed (0 errors, 191 coverage warnings; 802/802 enemy item slots linked).
 - `npm run typecheck` — passed.
 - `npm run lint` — passed.
-- `npm test` — passed (310/310 tests, 0 failures).
+- `npm test` — passed (311/311 tests, 0 failures).
 - `npm run build` — passed (main 1,043.91 kB / 255.17 kB gzip; existing large-chunk advisory remains).
 - `git diff --check` — passed.
 - Live Chromium background-inertness proof — passed at 320 px: main column inert while drawer open; inert removed and opener focus restored after Escape and scrim close; zero axe violations/overflow.

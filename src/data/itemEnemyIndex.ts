@@ -2168,7 +2168,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "elitegrindlab-cleyra",
       "cavesofnarshe-enemies",
       "cavesofnarshe-cleyra-walkthrough",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-carrion-worm"
     ],
     "encounterIds": [
       "encounter.cleyra-trunk.path-to-cleyra.random-pool",
@@ -2254,7 +2255,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-gargan-roo",
       "elitegrindlab-gargan-roo",
       "rpgclassics-gargan-roo",
-      "gamerguides-gargan-roo"
+      "gamerguides-gargan-roo",
+      "ffwiki-dragonfly"
     ],
     "encounterIds": [
       "encounter.cleyra-trunk.bottom-sand-base.random-pool",
@@ -2340,7 +2342,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "elitegrindlab-cleyra",
       "cavesofnarshe-enemies",
       "cavesofnarshe-cleyra-walkthrough",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-core-ix"
     ],
     "encounterIds": [
       "encounter.cleyra-trunk.bottom-sand-base.random-pool",
@@ -2422,7 +2425,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "elitegrindlab-cleyra",
       "cavesofnarshe-enemies",
       "cavesofnarshe-cleyra-walkthrough",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-zuu"
     ],
     "encounterIds": [
       "encounter.cleyra-trunk.bottom-sand-base.random-pool",
@@ -2500,7 +2504,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "elitegrindlab-cleyra",
       "cavesofnarshe-enemies",
       "cavesofnarshe-cleyra-walkthrough",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-soldier-ix"
     ],
     "encounterIds": [
       "encounter.cleyra-trunk.return.whirlpool-soldiers",
@@ -2583,7 +2588,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "elitegrindlab-cleyra",
       "cavesofnarshe-enemies",
       "cavesofnarshe-cleyra-walkthrough",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-type-b"
     ],
     "encounterIds": [
       "encounter.cleyra-assault.entrance-type-b",
@@ -2885,7 +2891,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-gargan-roo",
       "elitegrindlab-gargan-roo",
       "rpgclassics-gargan-roo",
-      "gamerguides-gargan-roo"
+      "gamerguides-gargan-roo",
+      "ffwiki-crawler-ix"
     ],
     "encounterIds": [
       "encounter.gargan-roo.random-pool"
@@ -4636,7 +4643,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-journey-to-treno-71891",
       "jegged-summit-station",
       "gamerguides-summit-station",
-      "gamefaqs-monster-list-20490"
+      "gamefaqs-monster-list-20490",
+      "ffwiki-trick-sparrow"
     ],
     "encounterIds": [
       "encounter.bentini-heights.world-map-pool",
@@ -9243,7 +9251,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamerguides-fossil-roo",
       "rpgclassics-fossil-roo",
       "elitegrindlab-fossil-roo",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-abomination"
     ],
     "encounterIds": [
       "encounter.fossil-roo.random-pool",
@@ -9326,7 +9335,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-abilities-71891",
       "cavesofnarshe-enemies",
       "rpgclassics-lost-continent",
-      "rpgclassics-bestiary-c-g"
+      "rpgclassics-bestiary-c-g",
+      "ffwiki-feather-circle"
     ],
     "encounterIds": [
       "encounter.fossil-roo.random-pool",

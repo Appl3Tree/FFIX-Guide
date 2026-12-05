@@ -3403,7 +3403,7 @@ const fossilRooEnemyRecords: EnemyRecord[] = [
     id: "enemy.abomination",
     name: "Abomination",
     encounterIds: ["encounter.fossil-roo.random-pool"],
-    stats: sourcedStats([["level", 15], ["HP", 879], ["MP", 482], ["EXP", 913], ["AP", 1], ["Gil", 388]], [enemyListSourceId]),
+    stats: crossCheckedStats([["level", 15], ["HP", 879], ["MP", 482], ["EXP", 913], ["AP", 1], ["Gil", 388]], [enemyListSourceId, "ffwiki-abomination"]),
     steals: [
       sourcedLoot("common", "game-item.ore", [enemyListSourceId]),
       sourcedLoot("uncommon", "game-item.hi-potion", [enemyListSourceId]),
@@ -3428,13 +3428,17 @@ const fossilRooEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Night", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [nightBlueMagicObjectiveId] }],
     strategies: [{ title: "Eat one for Night if it is still missing", detail: "Abomination is a second documented Night teacher after Nymph. Silent Slap can silence a character, so keep healing available while Quina weakens it enough for Eat.", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"] }],
     routeObjectiveIds: [nightBlueMagicObjectiveId],
-    notes: ["The enemy-table profile is shared with the Fossil Roo walkthrough. Its common Annoyntment drop is separate from its steal slots."],
-  }, fossilRooChapterId, fossilRooEnemySources),
+    notes: ["The enemy-table profile is shared with the Fossil Roo walkthrough. Its common Annoyntment drop is separate from its steal slots. Final Fantasy Wiki independently corroborates all six core stats."],
+  }, fossilRooChapterId, [...fossilRooEnemySources, "ffwiki-abomination"]),
   chapterEnemy({
     id: "enemy.feather-circle",
     name: "Feather Circle (ordinary)",
     encounterIds: ["encounter.fossil-roo.random-pool", "encounter.lost-continent.feather-circle-teacher"],
-    stats: sourcedStats([["level", 13], ["HP", 619], ["MP", 448], ["EXP", 629], ["AP", 2], ["Gil", 378]], [enemyListSourceId]),
+    stats: [
+      ...crossCheckedStats([["level", 13], ["HP", 619], ["MP", 448], ["EXP", 629]], [enemyListSourceId, "ffwiki-feather-circle"]),
+      ...sourcedStats([["AP", 2]], [enemyListSourceId]),
+      ...crossCheckedStats([["Gil", 378]], [enemyListSourceId, "ffwiki-feather-circle"]),
+    ],
     steals: [
       sourcedLoot("common", "game-item.ore", [enemyListSourceId, "rpgclassics-bestiary-c-g"]),
       sourcedLoot("uncommon", "game-item.annoyntment", [enemyListSourceId, "rpgclassics-bestiary-c-g"]),
@@ -3457,8 +3461,11 @@ const fossilRooEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "LV4 Holy", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891", "rpgclassics-lost-continent"], objectiveIds: [fossilRooBlueMagicObjectiveId] }],
     strategies: [{ title: "Use Lightning or Wind; cure Trouble", detail: "It is weak to Lightning and Wind and nullifies Earth. Feather Circles are listed in large groups, so defeat them quickly and cure Trouble before an affected character is struck. Quina can learn LV4 Holy with Eat in Fossil Roo or from a later Lost Continent opportunity.", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891", "rpgclassics-lost-continent"] }],
     routeObjectiveIds: [fossilRooBlueMagicObjectiveId],
-    notes: ["GameFAQs reports Earth nullification and does not list Water resistance; Caves of Narshe reports Water resistance. The Water claim is preserved as a source disagreement rather than merged into a single elemental profile. RPGClassics corroborates the four steal identities and Phoenix Down drop without assigning tiers; GameFAQs supplies tier placement. The friendly form is a distinct quest encounter and record."],
-  }, fossilRooChapterId, [...fossilRooEnemySources, "cavesofnarshe-enemies", "rpgclassics-lost-continent", "rpgclassics-bestiary-c-g"]),
+    notes: [
+      "GameFAQs reports Earth nullification and does not list Water resistance; Caves of Narshe reports Water resistance. The Water claim is preserved as a source disagreement rather than merged into a single elemental profile. RPGClassics corroborates the four steal identities and Phoenix Down drop without assigning tiers; GameFAQs supplies tier placement. The friendly form is a distinct quest encounter and record.",
+      "Final Fantasy Wiki's ordinary Enemy table corroborates Level, HP, MP, EXP, and Gil while printing a 2–3 AP range; GameFAQs' exact 2 AP claim remains single-source.",
+    ],
+  }, fossilRooChapterId, [...fossilRooEnemySources, "cavesofnarshe-enemies", "rpgclassics-lost-continent", "rpgclassics-bestiary-c-g", "ffwiki-feather-circle"]),
   {
     id: "enemy.friendly-feather-circle",
     name: "Friendly Feather Circle",
@@ -6519,7 +6526,7 @@ const cleyraEnemyRecords: EnemyRecord[] = [
       "encounter.cleyra-trunk.sand-fork.random-pool",
       "encounter.cleyra-trunk.quicksand.random-pool",
     ],
-    stats: enemyStats([["level", 9], ["HP", 259], ["MP", 345], ["EXP", 329], ["AP", 2], ["Gil", 319]]),
+    stats: crossCheckedStats([["level", 9], ["HP", 259], ["MP", 345], ["EXP", 329], ["AP", 2], ["Gil", 319]], [enemyListSourceId, "ffwiki-carrion-worm"]),
     steals: [enemyLoot("common", "game-item.annoyntment"), enemyLoot("uncommon", "game-item.tent"), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", null, "Nothing")],
     drops: [enemyLoot("always", "game-item.potion"), enemyLoot("common", "game-item.eye-drops"), enemyLoot("uncommon", "game-item.phoenix-down"), enemyLoot("rare", "game-item.phoenix-down")],
     facts: [
@@ -6532,8 +6539,8 @@ const cleyraEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Auto-Life", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [cleyraBlueMagicObjectiveId] }],
     strategies: [{ title: "Use Ice or Water and learn Auto-Life", detail: "Carrion Worm is weak to Ice and Water. Quina can learn Auto-Life with Eat; cure Trouble with an Annoyntment because Trouble can remain after the fight.", sourceIds: [enemyListSourceId, "gamefaqs-cleyra-71891", "jegged-cleyra"] }],
     routeObjectiveIds: [cleyraBlueMagicObjectiveId],
-    notes: ["Carrion Worm's Cleyra data is taken from the GameFAQs enemy table; its Blue Magic and HP are also called out by the chapter walkthroughs. No encounter odds or formation counts are inferred."],
-  }, cleyraChapterId, cleyraEnemySources),
+    notes: ["Carrion Worm's Cleyra data is taken from the GameFAQs enemy table; its Blue Magic and HP are also called out by the chapter walkthroughs. No encounter odds or formation counts are inferred. Final Fantasy Wiki independently corroborates all six core stats."],
+  }, cleyraChapterId, [...cleyraEnemySources, "ffwiki-carrion-worm"]),
   chapterEnemy({
     id: "enemy.dragonfly",
     name: "Dragonfly",
@@ -6545,7 +6552,11 @@ const cleyraEnemyRecords: EnemyRecord[] = [
       "encounter.cleyra-trunk.quicksand.random-pool",
       "encounter.gargan-roo.random-pool",
     ],
-    stats: enemyStats([["level", 8], ["HP", 348], ["MP", 295], ["EXP", 249], ["AP", 1], ["Gil", 307]]),
+    stats: [
+      ...crossCheckedStats([["level", 8], ["HP", 348], ["MP", 295], ["EXP", 249]], [enemyListSourceId, "ffwiki-dragonfly"]),
+      ...enemyStats([["AP", 1]]),
+      ...crossCheckedStats([["Gil", 307]], [enemyListSourceId, "ffwiki-dragonfly"]),
+    ],
     steals: [enemyLoot("common", "game-item.eye-drops"), enemyLoot("uncommon", "game-item.tent"), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", null, "Nothing")],
     drops: [enemyLoot("always", null, "Nothing"), enemyLoot("common", "game-item.ore"), enemyLoot("uncommon", "game-item.echo-screen"), enemyLoot("rare", null, "Nothing")],
     facts: [
@@ -6559,8 +6570,11 @@ const cleyraEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Matra Magic", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [cleyraBlueMagicObjectiveId] }],
     strategies: [{ title: "Use Ice or Wind and learn Matra Magic", detail: "Ice and Wind exploit Dragonfly's weaknesses. Quina can learn Matra Magic with Eat; watch for Buzz's Berserk and its Fira spell.", sourceIds: [enemyListSourceId, "gamefaqs-cleyra-71891", "jegged-cleyra"] }],
     routeObjectiveIds: [cleyraBlueMagicObjectiveId],
-    notes: ["Dragonfly appears in every listed Cleyra Trunk pool and the Gargan Roo random pool. GameFAQs lists it alongside Carrion Worm and Sand Scorpion in the wider Cleyra reference, while room-specific routes distinguish the Trunk pools. Quina is absent during the Gargan Roo passage, so learn Matra Magic earlier in Cleyra if desired."],
-  }, cleyraChapterId, [...cleyraEnemySources, ...garganRooEnemySources]),
+    notes: [
+      "Dragonfly appears in every listed Cleyra Trunk pool and the Gargan Roo random pool. GameFAQs lists it alongside Carrion Worm and Sand Scorpion in the wider Cleyra reference, while room-specific routes distinguish the Trunk pools. Quina is absent during the Gargan Roo passage, so learn Matra Magic earlier in Cleyra if desired.",
+      "Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil while printing a 1–2 AP range; GameFAQs' exact 1 AP claim remains single-source.",
+    ],
+  }, cleyraChapterId, [...cleyraEnemySources, ...garganRooEnemySources, "ffwiki-dragonfly"]),
   chapterEnemy({
     id: "enemy.sand-golem",
     name: "Sand Golem",
@@ -6569,7 +6583,11 @@ const cleyraEnemyRecords: EnemyRecord[] = [
       "encounter.cleyra-trunk.sandfall.random-pool",
       "encounter.cleyra-trunk.sand-fork.random-pool",
     ],
-    stats: enemyStats([["level", 11], ["HP", 1091], ["MP", 377], ["EXP", 0], ["AP", 0], ["Gil", 0]]),
+    stats: [
+      ...crossCheckedStats([["level", 11], ["HP", 1091], ["MP", 377], ["EXP", 0]], [enemyListSourceId, "ffwiki-core-ix"]),
+      ...enemyStats([["AP", 0]]),
+      ...crossCheckedStats([["Gil", 0]], [enemyListSourceId, "ffwiki-core-ix"]),
+    ],
     steals: [enemyLoot("common", "game-item.ore"), enemyLoot("uncommon", "game-item.hi-potion"), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", null, "Nothing")],
     drops: [enemyLoot("always", null, "Nothing"), enemyLoot("common", "game-item.hi-potion"), enemyLoot("uncommon", "game-item.hi-potion"), enemyLoot("rare", "game-item.hi-potion")],
     facts: [
@@ -6582,8 +6600,11 @@ const cleyraEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [{ title: "Target the Core with Ice magic", detail: "The published stats are for the Core, not the main body. Select the Core directly and use Ice magic; attacking the body can trigger counters. Defeating the Core ends the encounter and grants the body's listed EXP, AP, and Gil rewards.", sourceIds: [enemyListSourceId, "jegged-cleyra"] }],
     routeObjectiveIds: [],
-    notes: ["GameFAQs explicitly labels 1,091 HP, 377 MP, Level 11, and zero individual rewards as Core statistics; defeating it also defeats the Sand Golem body and awards 677 EXP, 2 AP, and 589 Gil plus possible drops. The record preserves the component/table distinction in its strategy."],
-  }, cleyraChapterId, cleyraEnemySources),
+    notes: [
+      "GameFAQs explicitly labels 1,091 HP, 377 MP, Level 11, and zero individual rewards as Core statistics; defeating it also defeats the Sand Golem body and awards 677 EXP, 2 AP, and 589 Gil plus possible drops. The record preserves the component/table distinction in its strategy.",
+      "Final Fantasy Wiki's separate Core page corroborates Level, HP, MP, EXP, and Gil but displays no AP; the exact 0 AP claim remains single-source. Its Sand Golem body page's 342 HP and battle rewards are not merged into this Core record.",
+    ],
+  }, cleyraChapterId, [...cleyraEnemySources, "ffwiki-core-ix"]),
   chapterEnemy({
     id: "enemy.zuu",
     name: "Zuu",
@@ -6591,7 +6612,7 @@ const cleyraEnemyRecords: EnemyRecord[] = [
       "encounter.cleyra-trunk.bottom-sand-base.random-pool",
       "encounter.cleyra-trunk.quicksand.random-pool",
     ],
-    stats: enemyStats([["level", 8], ["HP", 1149], ["MP", 293], ["EXP", 320], ["AP", 2], ["Gil", 384]]),
+    stats: crossCheckedStats([["level", 8], ["HP", 1149], ["MP", 293], ["EXP", 320], ["AP", 2], ["Gil", 384]], [enemyListSourceId, "ffwiki-zuu"]),
     steals: [enemyLoot("common", "game-item.potion"), enemyLoot("uncommon", "game-item.ore"), enemyLoot("semi-rare", "game-item.hi-potion"), enemyLoot("rare", "game-item.phoenix-pinion")],
     drops: [enemyLoot("always", "game-item.potion"), enemyLoot("common", "game-item.phoenix-down"), enemyLoot("uncommon", "game-item.ether"), enemyLoot("rare", "game-item.hi-potion")],
     facts: [
@@ -6605,8 +6626,8 @@ const cleyraEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "White Wind", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [cleyraBlueMagicObjectiveId] }],
     strategies: [{ title: "Use Ice, Wind, or Water and learn White Wind", detail: "Zuu is weak to Ice, Wind, and Water but nullifies Earth. Quina can learn White Wind with Eat; beware Aera damage and Swallow's eject effect.", sourceIds: [enemyListSourceId, "gamefaqs-cleyra-71891", "jegged-cleyra"] }],
     routeObjectiveIds: [cleyraBlueMagicObjectiveId],
-    notes: ["Zuu is listed in the bottom/sand-base and quicksand/upper-climb Cleyra pools. The Cleyra walkthroughs identify it as Quina's White Wind teacher."],
-  }, cleyraChapterId, cleyraEnemySources),
+    notes: ["Zuu is listed in the bottom/sand-base and quicksand/upper-climb Cleyra pools. The Cleyra walkthroughs identify it as Quina's White Wind teacher. Final Fantasy Wiki independently corroborates all six core stats."],
+  }, cleyraChapterId, [...cleyraEnemySources, "ffwiki-zuu"]),
   chapterEnemy({
     id: "enemy.soldier-a",
     name: "Soldier [A]",
@@ -6619,8 +6640,10 @@ const cleyraEnemyRecords: EnemyRecord[] = [
       "encounter.cleyra-assault.final-soldiers",
     ],
     stats: [
-      ...crossCheckedStats([["level", 10], ["HP", 523]], [enemyListSourceId, "cavesofnarshe-enemies"]),
-      ...enemyStats([["MP", 358], ["EXP", 400], ["AP", 1], ["Gil", 311]]),
+      ...crossCheckedStats([["level", 10], ["HP", 523]], [enemyListSourceId, "cavesofnarshe-enemies", "ffwiki-soldier-ix"]),
+      ...crossCheckedStats([["MP", 358], ["EXP", 400]], [enemyListSourceId, "ffwiki-soldier-ix"]),
+      ...enemyStats([["AP", 1]]),
+      ...crossCheckedStats([["Gil", 311]], [enemyListSourceId, "ffwiki-soldier-ix"]),
     ],
     steals: [enemyLoot("common", "game-item.hi-potion"), enemyLoot("uncommon", "game-item.phoenix-down"), enemyLoot("semi-rare", "game-item.echo-screen"), enemyLoot("rare", "game-item.phoenix-pinion")],
     drops: [enemyLoot("always", null, "Nothing"), enemyLoot("common", "game-item.potion"), enemyLoot("uncommon", "game-item.hi-potion"), enemyLoot("rare", "game-item.ether")],
@@ -6633,8 +6656,11 @@ const cleyraEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [{ title: "Use Man Eater or status control", detail: "The Cleyra Soldier is a Human-type enemy and appears in fixed groups during the Trunk return and settlement assault. Man Eater and status control help shorten these fights; conserve MP and healing for Antlion and Beatrix.", sourceIds: [enemyListSourceId, "gamefaqs-cleyra-71891", "cavesofnarshe-cleyra-walkthrough"] }],
     routeObjectiveIds: [],
-    notes: ["This is the Level 10, 523-HP Cleyra variant (Soldier [A]), distinct from Soldier [B], the Level 9, 459-HP Alexandria variant. GameFAQs enemy list and independent tables place Soldier [A] in Cleyra; settlement fight guides often shorten its name to Soldier."],
-  }, cleyraChapterId, cleyraEnemySources),
+    notes: [
+      "This is the Level 10, 523-HP Cleyra variant (Soldier [A]), distinct from Soldier [B], the Level 9, 459-HP Alexandria variant. GameFAQs enemy list and independent tables place Soldier [A] in Cleyra; settlement fight guides often shorten its name to Soldier.",
+      "Final Fantasy Wiki's Cleyra table corroborates Level, HP, MP, EXP, and Gil but displays no AP; GameFAQs' exact 1 AP claim remains single-source.",
+    ],
+  }, cleyraChapterId, [...cleyraEnemySources, "ffwiki-soldier-ix"]),
   chapterEnemy({
     id: "enemy.type-b",
     name: "Type B",
@@ -6643,7 +6669,11 @@ const cleyraEnemyRecords: EnemyRecord[] = [
       "encounter.cleyra-assault.first-type-b-pair",
       "encounter.cleyra-assault.soldiers-and-type-b",
     ],
-    stats: enemyStats([["level", 10], ["HP", 526], ["MP", 361], ["EXP", 373], ["AP", 1], ["Gil", 321]]),
+    stats: [
+      ...crossCheckedStats([["level", 10], ["HP", 526], ["MP", 361], ["EXP", 373]], [enemyListSourceId, "ffwiki-type-b"]),
+      ...enemyStats([["AP", 1]]),
+      ...crossCheckedStats([["Gil", 321]], [enemyListSourceId, "ffwiki-type-b"]),
+    ],
     steals: [enemyLoot("common", "game-item.ore"), enemyLoot("uncommon", "game-item.hi-potion"), enemyLoot("semi-rare", "game-item.ether"), enemyLoot("rare", null, "Nothing")],
     drops: [enemyLoot("always", null, "Nothing"), enemyLoot("common", "game-item.potion"), enemyLoot("uncommon", "game-item.remedy"), enemyLoot("rare", "game-item.phoenix-down")],
     facts: [
@@ -6655,8 +6685,11 @@ const cleyraEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [{ title: "Finish the scripted waves efficiently", detail: "Type B is a Human-type Black Mage and cannot be eaten by Quina. The Cleyra assault uses it in three fixed groups; Man Eater and ordinary attacks are effective options.", sourceIds: [enemyListSourceId, "gamefaqs-cleyra-71891", "jegged-cleyra"] }],
     routeObjectiveIds: [],
-    notes: ["The Type B record uses the Cleyra enemy table's stats and loot. Its appearances are modeled as fixed assault groups rather than a random settlement pool."],
-  }, cleyraChapterId, cleyraEnemySources),
+    notes: [
+      "The Type B record uses the Cleyra enemy table's stats and loot. Its appearances are modeled as fixed assault groups rather than a random settlement pool.",
+      "Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil while printing a 1–2 AP range; GameFAQs' exact 1 AP claim remains single-source.",
+    ],
+  }, cleyraChapterId, [...cleyraEnemySources, "ffwiki-type-b"]),
   chapterBoss({
     id: "enemy.antlion-cleyra",
     name: "Antlion (Cleyra)",
@@ -7227,12 +7260,9 @@ const summitStationEnemyRecords: EnemyRecord[] = [
       "encounter.return-to-gaia.mist-continent-world-map",
     ],
     stats: [
-      { field: "level", value: 5, sourceIds: [enemyListSourceId], verification: "single-source" },
-      { field: "HP", value: 191, sourceIds: [enemyListSourceId], verification: "single-source" },
-      { field: "MP", value: 250, sourceIds: [enemyListSourceId], verification: "single-source" },
-      { field: "EXP", value: 65, sourceIds: [enemyListSourceId], verification: "single-source" },
-      { field: "AP", value: 1, sourceIds: [enemyListSourceId], verification: "single-source" },
-      { field: "Gil", value: 198, sourceIds: [enemyListSourceId], verification: "single-source" },
+      ...crossCheckedStats([["level", 5], ["HP", 191], ["MP", 250], ["EXP", 65]], [enemyListSourceId, "ffwiki-trick-sparrow"]),
+      ...enemyStats([["AP", 1]]),
+      ...crossCheckedStats([["Gil", 198]], [enemyListSourceId, "ffwiki-trick-sparrow"]),
     ],
     steals: [
       sourcedLoot("common", "game-item.ore", [enemyListSourceId]),
@@ -7258,8 +7288,11 @@ const summitStationEnemyRecords: EnemyRecord[] = [
       { title: "Use Wind and watch for Drain", detail: "Wind exploits Trick Sparrow's listed weakness, while its Drain spell can recover HP. Quina can learn Matra Magic by eating it when she is in the party; she is not part of the immediate Summit Station team.", sourceIds: [enemyListSourceId, "gamefaqs-journey-to-treno-71891"] },
     ],
     routeObjectiveIds: [],
-    notes: ["GameFAQs describes Trick Sparrow as the same enemy across areas and says the Festival version differs only in drops. Its ordinary table is linked to the Bentini Heights pool and the PAL Monster List's Disc III/IV terrain pools; the separate Hunt record preserves the event-specific reward and steal disagreement."],
-  }, summitStationChapterId, [...bentiniHeightsEnemySources, "gamefaqs-monster-list-20490"]),
+    notes: [
+      "GameFAQs describes Trick Sparrow as the same enemy across areas and says the Festival version differs only in drops. Its ordinary table is linked to the Bentini Heights pool and the PAL Monster List's Disc III/IV terrain pools; the separate Hunt record preserves the event-specific reward and steal disagreement.",
+      "Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil but displays no AP; GameFAQs' exact 1 AP claim remains single-source.",
+    ],
+  }, summitStationChapterId, [...bentiniHeightsEnemySources, "gamefaqs-monster-list-20490", "ffwiki-trick-sparrow"]),
 ];
 
 const garganRooEnemyRecords: EnemyRecord[] = [
@@ -7267,7 +7300,11 @@ const garganRooEnemyRecords: EnemyRecord[] = [
     id: "enemy.crawler",
     name: "Crawler",
     encounterIds: ["encounter.gargan-roo.random-pool"],
-    stats: enemyStats([["level", 10], ["HP", 625], ["MP", 358], ["EXP", 480], ["AP", 2], ["Gil", 323]]),
+    stats: [
+      ...crossCheckedStats([["level", 10], ["HP", 625], ["MP", 358], ["EXP", 480]], [enemyListSourceId, "ffwiki-crawler-ix"]),
+      ...enemyStats([["AP", 2]]),
+      ...crossCheckedStats([["Gil", 323]], [enemyListSourceId, "ffwiki-crawler-ix"]),
+    ],
     steals: [
       enemyLoot("common", "game-item.antidote"),
       enemyLoot("uncommon", "game-item.phoenix-down"),
@@ -7292,8 +7329,11 @@ const garganRooEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [{ title: "Use Ice and defeat it before its attacks add up", detail: "Crawler is weak to Ice. Its Claws, Stomach, and Drain attacks can each deal roughly 100 damage, so remove it promptly if the party is under-geared.", sourceIds: [enemyListSourceId, "gamefaqs-treno-71891", "jegged-gargan-roo"] }],
     routeObjectiveIds: [],
-    notes: ["The GameFAQs enemy table supplies the stat, steal, drop, type, and weakness profile. Gargan Roo is also described as an optional grinding area; its Crawler formations and encounter rates are not modeled here."],
-  }, garganRooChapterId, garganRooEnemySources),
+    notes: [
+      "The GameFAQs enemy table supplies the stat, steal, drop, type, and weakness profile. Gargan Roo is also described as an optional grinding area; its Crawler formations and encounter rates are not modeled here.",
+      "Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil but displays no AP; GameFAQs' exact 2 AP claim remains single-source.",
+    ],
+  }, garganRooChapterId, [...garganRooEnemySources, "ffwiki-crawler-ix"]),
   chapterBoss({
     id: "enemy.ralvurahva",
     name: "Ralvurahva",
