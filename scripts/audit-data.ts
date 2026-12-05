@@ -13001,7 +13001,7 @@ if (
   scarletHairChapterPreparation !== scarletHairPreparation ||
   !scarletHairPrepSection ||
   scarletHairPreparation.suggestedLevelRange !== undefined ||
-  !scarletHairPreparation.levelRationale.includes("Level 22 is Scarlet Hair's enemy stat") ||
+  !scarletHairPreparation.levelRationale.includes("Scarlet Hair's cross-checked Level 22") ||
   !scarletHairPreparation.levelRationale.includes("not a Zidane target") ||
   !scarletHairPreparation.setupAdvice.includes("Man Eater and Counter if learned") ||
   !scarletHairPreparation.setupAdvice.includes("Common Ether and Uncommon Poison Knuckles") ||
@@ -14361,6 +14361,55 @@ for (const check of reconciledEnemyStatChecks) {
 }
 if (enemyRecords.find((record) => record.id === "enemy.kuja")?.notes.some((note) => note.includes("not normalized"))) {
   errors.push("Pandemonium Kuja notes must not claim Light Robe is unnormalized once game-item.light-robe is linked.");
+}
+const registeredLootSourceChecks: { enemyId: string; method: "steal" | "drop"; slot: string; itemId: string; sourceId: string }[] = [
+  { enemyId: "enemy.blazer-beetle", method: "steal", slot: "common", itemId: "game-item.hi-potion", sourceId: "rpgclassics-bestiary-a-c" },
+  { enemyId: "enemy.blazer-beetle", method: "steal", slot: "semi-rare", itemId: "game-item.phoenix-down", sourceId: "rpgclassics-bestiary-a-c" },
+  { enemyId: "enemy.blazer-beetle", method: "steal", slot: "rare", itemId: "game-item.ether", sourceId: "rpgclassics-bestiary-a-c" },
+  { enemyId: "enemy.blazer-beetle", method: "drop", slot: "uncommon", itemId: "game-item.phoenix-down", sourceId: "rpgclassics-bestiary-a-c" },
+  { enemyId: "enemy.blazer-beetle", method: "drop", slot: "rare", itemId: "game-item.ether", sourceId: "rpgclassics-bestiary-a-c" },
+  { enemyId: "enemy.malboro-pandemonium", method: "steal", slot: "common", itemId: "game-item.ore", sourceId: "rpgclassics-kraken-bestiary" },
+  { enemyId: "enemy.malboro-pandemonium", method: "steal", slot: "uncommon", itemId: "game-item.vaccine", sourceId: "rpgclassics-kraken-bestiary" },
+  { enemyId: "enemy.malboro-pandemonium", method: "drop", slot: "always", itemId: "game-item.ore", sourceId: "rpgclassics-kraken-bestiary" },
+  { enemyId: "enemy.malboro-pandemonium", method: "drop", slot: "rare", itemId: "game-item.ether", sourceId: "rpgclassics-kraken-bestiary" },
+  { enemyId: "enemy.agares", method: "steal", slot: "common", itemId: "game-item.tent", sourceId: "rpgclassics-bestiary-a-c" },
+  { enemyId: "enemy.agares", method: "steal", slot: "uncommon", itemId: "game-item.soft", sourceId: "rpgclassics-bestiary-a-c" },
+  { enemyId: "enemy.agares", method: "steal", slot: "semi-rare", itemId: "game-item.ore", sourceId: "rpgclassics-bestiary-a-c" },
+  { enemyId: "enemy.agares", method: "drop", slot: "common", itemId: "game-item.amethyst", sourceId: "rpgclassics-bestiary-a-c" },
+  { enemyId: "enemy.agares", method: "drop", slot: "uncommon", itemId: "game-item.phoenix-down", sourceId: "rpgclassics-bestiary-a-c" },
+  { enemyId: "enemy.agares", method: "drop", slot: "rare", itemId: "game-item.ether", sourceId: "rpgclassics-bestiary-a-c" },
+  { enemyId: "enemy.gargoyle", method: "steal", slot: "common", itemId: "game-item.hi-potion", sourceId: "rpgclassics-bestiary-c-g" },
+  { enemyId: "enemy.gargoyle", method: "steal", slot: "uncommon", itemId: "game-item.tent", sourceId: "rpgclassics-bestiary-c-g" },
+  { enemyId: "enemy.gargoyle", method: "steal", slot: "semi-rare", itemId: "game-item.phoenix-pinion", sourceId: "rpgclassics-bestiary-c-g" },
+  { enemyId: "enemy.gargoyle", method: "steal", slot: "rare", itemId: "game-item.ether", sourceId: "rpgclassics-bestiary-c-g" },
+  { enemyId: "enemy.gargoyle", method: "drop", slot: "common", itemId: "game-item.sapphire", sourceId: "rpgclassics-bestiary-c-g" },
+  { enemyId: "enemy.gargoyle", method: "drop", slot: "uncommon", itemId: "game-item.phoenix-down", sourceId: "rpgclassics-bestiary-c-g" },
+];
+for (const check of registeredLootSourceChecks) {
+  const enemy = enemyRecords.find((record) => record.id === check.enemyId);
+  const slots = check.method === "steal" ? enemy?.steals : enemy?.drops;
+  const slot = slots?.find((entry) => entry.slot === check.slot && entry.itemId === check.itemId);
+  if (!slot?.sourceIds.includes(check.sourceId)) {
+    errors.push(`${check.enemyId} ${check.method} ${check.slot} ${check.itemId} must retain ${check.sourceId} provenance.`);
+  }
+}
+const disputedPreparationChecks: { enemyId: string; fragments: string[] }[] = [
+  { enemyId: "enemy.beatrix-burmecia", fragments: ["3,630 HP", "3,360 HP", "3,467 MP", "3,367 MP"] },
+  { enemyId: "enemy.beatrix-cleyra", fragments: ["3,964", "3,694"] },
+  { enemyId: "enemy.ralvurahva", fragments: ["2,296", "2,200", "2,500"] },
+  { enemyId: "enemy.zorn", fragments: ["4,897", "4,896"] },
+  { enemyId: "enemy.thorn", fragments: ["2,985", "2,984"] },
+  { enemyId: "enemy.ralvuimago", fragments: ["3,352", "5,709"] },
+  { enemyId: "enemy.behemoth-treno-arena", fragments: ["53,168 EXP", "0 EXP"] },
+  { enemyId: "enemy.lani", fragments: ["5,709", "5,708"] },
+  { enemyId: "enemy.scarlet-hair", fragments: ["8,985", "8,986", "18,985", "6,800", "5,865", "5,685"] },
+  { enemyId: "enemy.amdusias-fixed", fragments: ["10,926 HP", "20,926 HP"] },
+];
+for (const check of disputedPreparationChecks) {
+  const rationale = enemyRecords.find((record) => record.id === check.enemyId)?.preparationGuidance?.levelRationale ?? "";
+  if (check.fragments.some((fragment) => !rationale.includes(fragment))) {
+    errors.push(`${check.enemyId} preparation rationale must preserve disputed stat values: ${check.fragments.join(", ")}.`);
+  }
 }
 const ogreLootExpectations = [
   ["steal", "common", "game-item.annoyntment", "annoyntment-common-steal"],
@@ -18529,7 +18578,7 @@ const amdusiasPrepSources = ["gamefaqs-portal-to-another-world-71891", "jegged-p
 if (!amdusiasRecord || amdusiasRecord.kind !== "boss" || !amdusiasEncounter || amdusiasEncounter.kind !== "boss" ||
   !amdusiasEncounter.formation.some((member) => member.enemyId === "enemy.amdusias-fixed" && member.quantity === 1) ||
   !amdusiasPreparation || amdusiasPreparation.suggestedLevelRange !== undefined ||
-  !amdusiasPreparation.levelRationale.includes("Neither source sets a party-level target") ||
+  !amdusiasPreparation.levelRationale.includes("not party-level targets") ||
   !amdusiasPreparation.optionalGrinding.includes("without an equipment-change break") ||
   !amdusiasPreparation.setupAdvice.includes("Lightning reduction against Thundara and Antibody against Bio") ||
   !amdusiasPreparation.setupAdvice.includes("defend or heal as needed until Freya and Amarant join") ||

@@ -1,3 +1,10 @@
+## Registered-source enemy loot and preparation reconciliation (2026-12-04)
+
+- [RPGClassics' A–C bestiary](https://shrines.rpgclassics.com/psx/ffix/enemies1.shtml) lists Blazer Beetle's Hi-Potion/Phoenix Down/Ether steals and Phoenix Down/Ether drops, and Agares's Tent/Soft/Ore steals plus Amethyst/Phoenix Down/Ether drops, without assigning GameFAQs' slot tiers. Linked that item-identity provenance to every corresponding bestiary slot; GameFAQs remains the source for tier labels.
+- [RPGClassics' C–G bestiary](https://shrines.rpgclassics.com/psx/ffix/enemies2.shtml) lists Gargoyle's Hi-Potion/Tent/Phoenix Pinion/Ether steals and Sapphire/Phoenix Down drops without tiers. Linked the identities across all six slots while keeping GameFAQs' exact tier order separate.
+- [RPGClassics' H–M bestiary](https://shrines.rpgclassics.com/psx/ffix/enemies3.shtml) lists Malboro's Ore/Vaccine steals and Ore/Ether drops without tiers. Linked it to those four slots; GameFAQs remains the tier source.
+- Propagated existing structured stat disputes into preparation guidance for Burmecia and Cleyra Beatrix, Ralvurahva, Zorn, Thorn, Ralvuimago, Treno Behemoth, Lani, Scarlet Hair, and Pandemonium Amdusias. These are published-source disagreements, not party-level targets, direct gameplay measurements, or current-release checks. Added data-audit and unit-test guards; no FFIX or CrossOver access was used.
+
 ## Fossil Roo Remedy cross-check against FFUniverse (2026-11-25)
 
 - [FFUniverse’s Swedish FFIX guide, page 41](https://guide.ffuniverse.nu/images/ff9/ffuniverse-nu-ff9-guiden.pdf) places Remedy (300 Gil) under the separately labeled “WEAPON & ITEM SHOP - FOSSIL ROO/NEST - (TREASURE HUNTER)” table. The preceding Mogki table lists eight supplies and omits Remedy.

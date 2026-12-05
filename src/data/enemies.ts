@@ -2659,16 +2659,16 @@ const ipsensCastleEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.ipsens-castle.initial-area-pool", "encounter.ipsens-castle.stairwell-lift-pool", "encounter.ipsens-castle.mural-room-pool", "encounter.ipsens-castle.treasure-hunting-pool"],
     stats: sourcedStats([["level", 43], ["HP", 6775], ["MP", 1596], ["EXP", 14279], ["AP", 3], ["Gil", 1945]], [enemyListSourceId]),
     steals: [
-      sourcedLoot("common", "game-item.tent", [enemyListSourceId]),
-      sourcedLoot("uncommon", "game-item.soft", [enemyListSourceId]),
-      sourcedLoot("semi-rare", "game-item.ore", [enemyListSourceId]),
+      sourcedLoot("common", "game-item.tent", [enemyListSourceId, "rpgclassics-bestiary-a-c"]),
+      sourcedLoot("uncommon", "game-item.soft", [enemyListSourceId, "rpgclassics-bestiary-a-c"]),
+      sourcedLoot("semi-rare", "game-item.ore", [enemyListSourceId, "rpgclassics-bestiary-a-c"]),
       sourcedLoot("rare", null, [enemyListSourceId], "Nothing"),
     ],
     drops: [
       sourcedLoot("always", null, [enemyListSourceId], "Nothing"),
       sourcedLoot("common", "game-item.amethyst", [enemyListSourceId, "rpgclassics-bestiary-a-c"]),
-      sourcedLoot("uncommon", "game-item.phoenix-down", [enemyListSourceId]),
-      sourcedLoot("rare", "game-item.ether", [enemyListSourceId]),
+      sourcedLoot("uncommon", "game-item.phoenix-down", [enemyListSourceId, "rpgclassics-bestiary-a-c"]),
+      sourcedLoot("rare", "game-item.ether", [enemyListSourceId, "rpgclassics-bestiary-a-c"]),
     ],
     facts: [
       sourcedFact("type", "Demon", [enemyListSourceId]),
@@ -2718,15 +2718,15 @@ const ipsensCastleEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.ipsens-castle.initial-area-pool", "encounter.ipsens-castle.stairwell-lift-pool", "encounter.ipsens-castle.mural-room-pool", "encounter.ipsens-castle.treasure-hunting-pool"],
     stats: sourcedStats([["level", 44], ["HP", 6977], ["MP", 1628], ["EXP", 15181], ["AP", 3], ["Gil", 1958]], [enemyListSourceId]),
     steals: [
-      sourcedLoot("common", "game-item.hi-potion", [enemyListSourceId]),
-      sourcedLoot("uncommon", "game-item.tent", [enemyListSourceId]),
-      sourcedLoot("semi-rare", "game-item.phoenix-pinion", [enemyListSourceId]),
-      sourcedLoot("rare", "game-item.ether", [enemyListSourceId]),
+      sourcedLoot("common", "game-item.hi-potion", [enemyListSourceId, "rpgclassics-bestiary-c-g"]),
+      sourcedLoot("uncommon", "game-item.tent", [enemyListSourceId, "rpgclassics-bestiary-c-g"]),
+      sourcedLoot("semi-rare", "game-item.phoenix-pinion", [enemyListSourceId, "rpgclassics-bestiary-c-g"]),
+      sourcedLoot("rare", "game-item.ether", [enemyListSourceId, "rpgclassics-bestiary-c-g"]),
     ],
     drops: [
       sourcedLoot("always", null, [enemyListSourceId], "Nothing"),
       sourcedLoot("common", "game-item.sapphire", [enemyListSourceId, "rpgclassics-bestiary-c-g"]),
-      sourcedLoot("uncommon", "game-item.phoenix-down", [enemyListSourceId]),
+      sourcedLoot("uncommon", "game-item.phoenix-down", [enemyListSourceId, "rpgclassics-bestiary-c-g"]),
       sourcedLoot("rare", null, [enemyListSourceId], "Nothing"),
     ],
     facts: [
@@ -4422,8 +4422,8 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
       { field: "level", value: 57, sourceIds: [enemyListSourceId, "rpgclassics-kraken-bestiary"], verification: "cross-checked" },
       ...enemyStats([["HP", 11687], ["MP", 2334], ["EXP", 30579], ["AP", 3], ["Gil", 2572]]),
     ],
-    steals: [enemyLoot("common", "game-item.ore"), enemyLoot("uncommon", "game-item.vaccine"), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", null, "Nothing")],
-    drops: [enemyLoot("always", "game-item.ore"), enemyLoot("common", null, "Nothing"), enemyLoot("uncommon", null, "Nothing"), enemyLoot("rare", "game-item.ether")],
+    steals: [sourcedLoot("common", "game-item.ore", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), sourcedLoot("uncommon", "game-item.vaccine", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", null, "Nothing")],
+    drops: [sourcedLoot("always", "game-item.ore", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), enemyLoot("common", null, "Nothing"), enemyLoot("uncommon", null, "Nothing"), sourcedLoot("rare", "game-item.ether", [enemyListSourceId, "rpgclassics-kraken-bestiary"])],
     facts: [
       enemyFact("status-vulnerability", "Darkness, KO, Doom, Freeze, Heat, Mini, Petrify, Poison, Silence, Sleep, Slow, Stop, Trouble, and Venom"),
       enemyFact("attack", "Bad Breath", "Malboro's signature attack can inflict multiple status effects."),
@@ -4481,7 +4481,7 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [{ title: "Stay alive until allies arrive", detail: "Zidane starts alone. Heal or defend until Freya and Amarant join, then use Jump and focused attacks.", sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium"] }],
     preparationGuidance: {
-      levelRationale: "Level 54 is the enemy stat printed by GameFAQs, while Jegged prints Level 42 for this encounter. Neither source sets a party-level target; keep the figures source-scoped rather than treating either as a recommendation.",
+      levelRationale: "GameFAQs lists Level 54 and 10,926 HP for this encounter; Jegged lists Level 42 and 20,926 HP, and EliteGrindLab also reports 20,926 HP. These disputed enemy figures are not party-level targets; keep them source-scoped rather than treating either profile as a recommendation.",
       difficultyAssessment: "GameFAQs and Jegged describe the fight as manageable but caution that Zidane begins alone. The opening can be more demanding if Zidane is poorly equipped or injured; the sources provide no level threshold.",
       optionalGrinding: "No reviewed source gives an Amdusias-specific party-level or grind target. EliteGrindLab describes Pandemonium grinding as optional; prepare in Bran Bal because the fixed fights run consecutively without an equipment-change break.",
       setupAdvice: "Before entering Pandemonium, heal and check Zidane's equipment and healing items in Bran Bal; the forced sequence does not offer an equipment-change break between fights. As optional defense, consider Lightning reduction against Thundara and Antibody against Bio; this combines GameFAQs' general Pandemonium equipment advice with Amdusias' listed attacks. Zidane begins alone, so defend or heal as needed until Freya and Amarant join. Then Freya can Jump, Zidane can attack, and Amarant can use support or attack. Amdusias is weak to Wind and nullifies Earth. If you choose to steal, keep the source disagreement visible: GameFAQs assigns Common Tent/Uncommon Ether, while Jegged reverses those items; no slot label or attempt count is normalized. The next fixed fight begins immediately after victory.",
@@ -6600,7 +6600,7 @@ const cleyraEnemyRecords: EnemyRecord[] = [
       { title: "Treat Ice Brand as a meaningful one-time target", detail: "Ice Brand is in the Semi-Rare steal slot for this encounter. The window is still short, but the route sources consider it a reasonable target; the item remains obtainable later if missed.", sourceIds: ["gamefaqs-cleyra-71891", "gamefaqs-boss-guide-31490", "elitegrindlab-cleyra"] },
     ],
     preparationGuidance: {
-      levelRationale: "Beatrix's listed Level 17 is her enemy stat, not a party-level target. The reviewed normal-route sources do not recommend a standard party level, and this scripted encounter has no normal victory condition.",
+      levelRationale: "Beatrix's Level 17 and 4,736 HP are cross-checked enemy stats, not party-level targets. MP reports conflict: 3,964 from GameFAQs, Caves of Narshe, and EliteGrindLab versus 3,694 from the older GameFAQs Boss Guide. The reviewed normal-route sources do not recommend a standard party level, and this scripted encounter has no normal victory condition.",
       difficultyAssessment: "One PlayStation boss FAQ labels this fight Rough. This is a subjective single-source rating of the encounter's pressure, not a level recommendation or a claim that Beatrix can be defeated.",
       optionalGrinding: "No reviewed route prescribes grinding for this encounter. The battle ends after ten turns or when Beatrix reaches 0 HP, followed by Stock Break; neither leveling nor damage creates a normal victory, so extra grinding is not a supported preparation goal.",
       setupAdvice: "Treat this as a scripted survival and steal window. If pursuing the one-time encounter steals, Slow Beatrix, place vulnerable characters in the back row, and have Zidane try for Phoenix Down, Thunder Gloves, and Ice Brand; Ice Brand is Semi-Rare and is the most patience-intensive target. Keep healing and revival available. The fight ends after ten turns or at 0 HP, then Stock Break leaves the party at 1 HP. Cleyra closes after this sequence, so finish the steal attempt before the battle ends; item-type recovery routes remain separate from these encounter copies.",
@@ -7163,7 +7163,7 @@ const garganRooEnemyRecords: EnemyRecord[] = [
       { title: "Protect the temporary party from status effects", detail: "Equip Antibody on Dagger and Steiner if available. Blind and Slow are listed vulnerabilities; the boss can inflict Slow with String and Poison with Devil's Kiss.", sourceIds: ["gamefaqs-treno-71891", "jegged-gargan-roo", "gamerguides-gargan-roo"] },
     ],
     preparationGuidance: {
-      levelRationale: "Ralvurahva's Level 13 is the enemy stat, not a party-level target. Gamer Guides' Lv. 12–13 advice is a single-source optional stopping point for the earlier Gargan Roo segment with Dagger, Steiner, and Marcus; it does not set a separate level for this return-ride fight or a universal minimum. The source does not say whether its number is an average or a target for each character.",
+      levelRationale: "Ralvurahva's Level 13 is the enemy stat, not a party-level target. HP reports remain source-scoped: GameFAQs, Jegged, and EliteGrindLab list 2,296, while EliteGrindLab also preserves 2,200 and 2,500 readings from compared sources. Gamer Guides' Lv. 12–13 advice is a single-source optional stopping point for the earlier Gargan Roo segment with Dagger, Steiner, and Marcus; it does not set a separate level for this return-ride fight or a universal minimum. The source does not say whether its number is an average or a target for each character.",
       difficultyAssessment: "Gamer Guides characterizes the fight as simple. That is a subjective, single-source description, not a gameplay-tested difficulty rating.",
       optionalGrinding: "Gargan Roo's Crawler and Dragonfly encounters provide an optional grind before the one-way ride. Gamer Guides suggests party Lv. 12–13 as a stopping point for Dagger, Steiner, and Marcus at that earlier checkpoint; it is not required preparation for this return-ride fight. As a separate advanced stat-growth detour, GameFAQs says Marcus's stat gains transfer to a later character but his level does not, and recommends KO'ing Dagger and Steiner to focus EXP on Marcus; Gamer Guides also reports that Marcus's level influences a later character's stats. This source-reported effect is not gameplay-tested here or confirmed across releases, and the detour costs time. Skip it for ordinary completion or follow the selected timer/low-EXP plan instead.",
       setupAdvice: "Before the outbound ride, equip Antibody on Dagger and Steiner if available. During the fight, Marcus has only Attack, Steal, and Item and cannot equip abilities; keep Dagger ready to apply Blind and heal with Cure. Blind can make attacks miss, but Marcus remains vulnerable to Poison from Devil's Kiss. Have Marcus attempt Bone Wrist and Mythril Fork before Steiner reduces Ralvurahva to 0 HP; it escapes without spoils, so prioritize survival over repeated failed attempts.",
@@ -8155,12 +8155,12 @@ const mountainPathEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.conde-petie-mountain-path.lucid-plains-pool", "encounter.journey-to-iifa-tree.pualei-plains-pool", "encounter.madain-sari.banyano-shores-pool"],
     stats: crossCheckedStats([["level", 19], ["HP", 1468], ["MP", 603], ["EXP", 1548], ["AP", 1], ["Gil", 740]], [enemyListSourceId, "rpgclassics-bestiary-a-c"]),
     steals: [
-      enemyLoot("common", "game-item.hi-potion"), enemyLoot("uncommon", null, "Nothing"),
-      enemyLoot("semi-rare", "game-item.phoenix-down"), enemyLoot("rare", "game-item.ether"),
+      sourcedLoot("common", "game-item.hi-potion", [enemyListSourceId, "rpgclassics-bestiary-a-c"]), enemyLoot("uncommon", null, "Nothing"),
+      sourcedLoot("semi-rare", "game-item.phoenix-down", [enemyListSourceId, "rpgclassics-bestiary-a-c"]), sourcedLoot("rare", "game-item.ether", [enemyListSourceId, "rpgclassics-bestiary-a-c"]),
     ],
     drops: [
       enemyLoot("always", null, "Nothing"), enemyLoot("common", null, "Nothing"),
-      enemyLoot("uncommon", "game-item.phoenix-down"), enemyLoot("rare", "game-item.ether"),
+      sourcedLoot("uncommon", "game-item.phoenix-down", [enemyListSourceId, "rpgclassics-bestiary-a-c"]), sourcedLoot("rare", "game-item.ether", [enemyListSourceId, "rpgclassics-bestiary-a-c"]),
     ],
     facts: [
       enemyFact("type", "Bug"),
@@ -8454,7 +8454,7 @@ const allEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [{ title: "Steal Zorn's two items", detail: "Use Zidane's turns to try for the Partisan and Stardust Rod before defeating either clown. When Zorn receives power, any damaging hit interrupts the charged spell; keep another character ready to act while Zidane steals.", sourceIds: alexandriaZornThornSources }],
     preparationGuidance: {
-      levelRationale: "Zorn's Level 16 is his enemy stat, not a party-level recommendation. The reviewed normal-route sources give no standard party target; the active rescue timer and the paired spell-interrupt mechanic matter more than matching his level.",
+      levelRationale: "Zorn's Level 16 is his enemy stat, not a party-level recommendation. HP reports differ by one point: 4,897 from GameFAQs and 4,896 from Jegged plus the older GameFAQs Boss Guide. The reviewed normal-route sources give no standard party target; the active rescue timer and paired spell-interrupt mechanic matter more than matching his level.",
       difficultyAssessment: "One 2004 PlayStation boss FAQ calls the pair Easy. This is a subjective single-source rating for the battle; the 30-minute rescue deadline is separate route pressure.",
       optionalGrinding: "No normal route sets a party-level target. If desired, the pre-timer Alexandrian Soldier loop is documented as an optional way to level Steiner; it is an EXP detour, not a requirement for this scripted escape sequence.",
       setupAdvice: "Have recovery items accessible because Dagger is absent and the escape party has no healer. Zidane should try for the Partisan and Stardust Rod; Slow can hinder both clowns, and a ready attacker should hit whichever one just received power to cancel its spell. Do not defeat either twin before the desired steals, and keep the rescue countdown in view because it continues through the battle.",
@@ -8501,7 +8501,7 @@ const allEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [{ title: "Steal Thorn's two items", detail: "Use Zidane's turns to try for the Mythril Armor and Mythril Armlet before defeating either clown. When Thorn receives power, any damaging hit interrupts the charged spell; keep another character ready to act while Zidane steals.", sourceIds: alexandriaZornThornSources }],
     preparationGuidance: {
-      levelRationale: "Thorn's Level 16 is his enemy stat, not a party-level recommendation. The reviewed normal-route sources give no standard party target; the active rescue timer and the paired spell-interrupt mechanic matter more than matching his level.",
+      levelRationale: "Thorn's Level 16 is his enemy stat, not a party-level recommendation. HP reports differ by one point: 2,985 from GameFAQs and 2,984 from Jegged plus the older GameFAQs Boss Guide. The reviewed normal-route sources give no standard party target; the active rescue timer and paired spell-interrupt mechanic matter more than matching his level.",
       difficultyAssessment: "One 2004 PlayStation boss FAQ calls the pair Easy. This is a subjective single-source rating for the battle; the 30-minute rescue deadline is separate route pressure.",
       optionalGrinding: "No normal route sets a party-level target. If desired, the pre-timer Alexandrian Soldier loop is documented as an optional way to level Steiner; it is an EXP detour, not a requirement for this scripted escape sequence.",
       setupAdvice: "Have recovery items accessible because Dagger is absent and the escape party has no healer. Zidane should try for the Mythril Armor and Mythril Armlet; Slow can hinder both clowns, and a ready attacker should hit whichever one just received power to cancel its spell. Do not defeat either twin before the desired steals, and keep the rescue countdown in view because it continues through the battle.",

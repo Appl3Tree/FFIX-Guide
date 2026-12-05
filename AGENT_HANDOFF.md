@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-04
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** B04 registered-source stat reconciliation across 9 enemy dossiers (Valia Pira HP attribution fix, Kuja stale note cleanup, 279/279 tests passing)
+- **Latest content/QA milestone:** B04/B05 registered-source loot provenance and B07 disputed-stat preparation reconciliation (280/280 tests passing)
 
 ## Goal and constraints
 
@@ -14,19 +14,13 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 ## Remote and local state
 
-`origin/main` contains work through `3c9a5bb`; local `main` includes `946d367` (`Sync Hades HP conflict and reconcile unit tests`) plus this milestone commit. Do not redo the remote merge, and do not push or run GitHub Actions unless requested.
+`origin/main` contains work through `3c9a5bb`; local `main` includes `946d367` (`Sync Hades HP conflict and reconcile unit tests`) and `660265b` (`Reconcile registered-source enemy stats across 9 dossiers`) plus this milestone commit. Do not redo the remote merge, and do not push or run GitHub Actions unless requested.
 
 ## Latest completed content and verification work
 
-1. **Valia Pira HP attribution fix (`src/data/enemies.ts`, `src/data/preparationGuidance.ts`):** `jegged-returning-desert-palace` reports Level 36 and 12,119 HP (not 12,120 HP); it had been erroneously attached to the `12120` HP claim while `12119` had no structured stat entry. Split `12120` (GameFAQs walkthrough + PAL Monster List) and `12119` (Jegged) into separate `disputed` HP claims, added Jegged to cross-checked Level 36, and surfaced the 12,120/12,119 HP split in `valiaPiraPreparationGuidance.levelRationale`.
-2. **Registered-source stat cross-checks across 8 additional enemy records (`src/data/enemies.ts`):** Promoted already-documented registered sources from `src/data/sources.ts` into structured `stats` entries:
-   - `enemy.masked-man-opening`: Level 1 `cross-checked` and 188 HP `disputed` now include `jegged-prima-vista` (alongside 160 HP from `gamefaqs-walkthrough-15690`).
-   - `enemy.soldier-a`: Level 10 and 523 HP `cross-checked` with `cavesofnarshe-enemies`.
-   - `enemy.blazer-beetle`: all 6 numeric stats (`19`/`1,468`/`603`/`1,548`/`1`/`740`) `cross-checked` with `rpgclassics-bestiary-a-c`.
-   - `enemy.abadon-b`: Level 58 `cross-checked` (`rpgclassics-bestiary-a-c`, `elitegrindlab-pandemonium`) and 12,658 HP `cross-checked` (`elitegrindlab-pandemonium`).
-   - `enemy.malboro-pandemonium`: Level 57 `cross-checked` (`rpgclassics-kraken-bestiary`).
-   - `enemy.silver-dragon`, `enemy.garland`, `enemy.kuja`: Level 58/62/64 `cross-checked` with `jegged-pandemonium` (plus `elitegrindlab-pandemonium` on Garland/Kuja Level and published 40,728/42,382 HP alongside their 50,728/52,382 field reports); removed Kuja's obsolete `"Light Robe remains source text"` note now that `game-item.light-robe` is linked.
-3. **Audit guards and regression tests (`scripts/audit-data.ts`, `test/enemy-catalog.test.mjs`):** Guarded Valia Pira's split 12,120/12,119 HP attribution, all 9 reconciled enemy stat records, and Kuja's cleaned note.
+1. **Registered-source loot provenance (`src/data/enemies.ts`):** Added item-identity provenance from `rpgclassics-bestiary-a-c` to Blazer Beetle's five item-bearing slots and Agares's six item-bearing slots; from `rpgclassics-bestiary-c-g` to Gargoyle's six item-bearing slots; and from `rpgclassics-kraken-bestiary` to Malboro's four item-bearing slots. GameFAQs remains the source for exact slot-tier labels. Existing `src/data/items.ts` paths already carried these source IDs, so no path counts changed.
+2. **Disputed boss stats in preparation guidance (`src/data/preparationGuidance.ts`, inline records in `src/data/enemies.ts`):** Surfaced every structured HP/MP/EXP dispute in ten preparation rationales: Burmecia Beatrix (Level 14/16, HP 3,630/3,360, MP 3,467/3,367), Cleyra Beatrix (MP 3,964/3,694), Ralvurahva (HP 2,296/2,200/2,500), Zorn (HP 4,897/4,896), Thorn (HP 2,985/2,984), Ralvuimago (HP 3,352/5,709), Treno Behemoth (EXP 53,168/0), Lani (HP 5,709/5,708), Scarlet Hair (HP 8,985/8,986/18,985/6,800; MP 5,865/5,685), and Pandemonium Amdusias (Level 54/42; HP 10,926/20,926). These remain enemy stat claims, not party-level targets.
+3. **Audit/test coverage (`scripts/audit-data.ts`, `test/enemy-catalog.test.mjs`):** Added guards for 21 loot-source links and all ten preparation conflicts. The suite now passes 280/280.
 
 ## Checks already run
 
@@ -34,8 +28,8 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 - `npm run audit:data` — passed with 0 errors and 191 coverage warnings (44 partial chapters, 144 missables, 1,038 objectives, 647 sources, 332 partial items, 2,404 acquisition paths, 170 partial enemies, 245 encounters, 802/802 item-bearing enemy slots linked).
 - `npm run typecheck` — passed.
 - `npm run lint` — passed.
-- `npm test` — passed (279/279 tests, 0 failures).
-- `npm run build` — passed (main JS 1,237.44 kB / 265.41 kB gzip; items 1,788.50 kB / 244.44 kB gzip; sources 564.92 kB / 161.01 kB gzip; enemies 526.18 kB / 108.56 kB gzip; Vite large-chunk advisory remains).
+- `npm test` — passed (280/280 tests, 0 failures).
+- `npm run build` — passed (main JS 1,237.44 kB / 265.41 kB gzip; items 1,789.02 kB / 244.49 kB gzip; sources 564.92 kB / 161.01 kB gzip; enemies 527.32 kB / 108.75 kB gzip; Vite large-chunk advisory remains).
 - `git diff --check` — passed.
 - Browser/accessibility audit (`npm run test:a11y`; Playwright browsers not cached here), gameplay, and release checks were not run.
 

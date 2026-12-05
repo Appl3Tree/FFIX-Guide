@@ -91,7 +91,7 @@ test("Ralvuimago preparation is shared by the bestiary and return-ride checkpoin
   assert.ok(preparationSection?.preparationGuidance);
   assert.strictEqual(preparationSection.preparationGuidance, ralvuimago.preparationGuidance);
   assert.equal(ralvuimago.preparationGuidance.suggestedLevelRange, undefined);
-  assert.match(ralvuimago.preparationGuidance.levelRationale, /Level 18 is Ralvuimago's enemy stat/);
+  assert.match(ralvuimago.preparationGuidance.levelRationale, /Ralvuimago's Level 18 is the enemy stat/);
   assert.match(ralvuimago.preparationGuidance.optionalGrinding, /return ride moves directly into this boss/);
   assert.match(ralvuimago.preparationGuidance.setupAdvice, /whether all damage or only physical hits trigger Earth Power/);
   assert.ok(ralvuimago.preparationGuidance.sourceIds.every((sourceId) => preparationSection.sourceIds.includes(sourceId)));
@@ -596,8 +596,9 @@ test("Amdusias preparation preserves Pandemonium's forced solo opening and sourc
   assert.equal(enemy.stats.find((entry) => entry.field === "HP" && entry.value === 10926)?.verification, "disputed");
   assert.equal(enemy.stats.find((entry) => entry.field === "HP" && entry.value === 20926)?.verification, "disputed");
   assert.equal(guidance.suggestedLevelRange, undefined);
-  assert.match(guidance.levelRationale, /GameFAQs, while Jegged prints Level 42/);
-  assert.match(guidance.levelRationale, /Neither source sets a party-level target/);
+  assert.match(guidance.levelRationale, /GameFAQs lists Level 54 and 10,926 HP/);
+  assert.match(guidance.levelRationale, /Jegged lists Level 42 and 20,926 HP/);
+  assert.match(guidance.levelRationale, /not party-level targets/);
   assert.match(guidance.difficultyAssessment ?? "", /Zidane begins alone/);
   assert.match(guidance.optionalGrinding, /No reviewed source gives an Amdusias-specific party-level or grind target/);
   assert.match(guidance.optionalGrinding, /prepare in Bran Bal/);
@@ -872,6 +873,42 @@ test("registered source cross-checks upgrade Masked Man, Soldier [A], Blazer Bee
   const malboro = enemyRecords.find((entry) => entry.id === "enemy.malboro-pandemonium");
   assert.equal(malboro?.stats.find((entry) => entry.field === "level" && entry.value === 57)?.verification, "cross-checked");
   assert.ok(malboro?.stats.find((entry) => entry.field === "level")?.sourceIds.includes("rpgclassics-kraken-bestiary"));
+});
+
+test("registered source loot provenance and disputed boss stats remain visible in the bestiary", () => {
+  const lootChecks = [
+    ["enemy.blazer-beetle", "steal", "common", "game-item.hi-potion", "rpgclassics-bestiary-a-c"],
+    ["enemy.blazer-beetle", "drop", "rare", "game-item.ether", "rpgclassics-bestiary-a-c"],
+    ["enemy.malboro-pandemonium", "steal", "uncommon", "game-item.vaccine", "rpgclassics-kraken-bestiary"],
+    ["enemy.malboro-pandemonium", "drop", "always", "game-item.ore", "rpgclassics-kraken-bestiary"],
+    ["enemy.agares", "steal", "semi-rare", "game-item.ore", "rpgclassics-bestiary-a-c"],
+    ["enemy.agares", "drop", "rare", "game-item.ether", "rpgclassics-bestiary-a-c"],
+    ["enemy.gargoyle", "steal", "rare", "game-item.ether", "rpgclassics-bestiary-c-g"],
+    ["enemy.gargoyle", "drop", "uncommon", "game-item.phoenix-down", "rpgclassics-bestiary-c-g"],
+  ];
+  for (const [enemyId, method, slotName, itemId, sourceId] of lootChecks) {
+    const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    const slots = method === "steal" ? enemy?.steals : enemy?.drops;
+    const slot = slots?.find((entry) => entry.slot === slotName && entry.itemId === itemId);
+    assert.ok(slot?.sourceIds.includes(sourceId), `${enemyId} ${method} ${slotName} omits ${sourceId}`);
+  }
+
+  const disputedPreparationChecks = [
+    ["enemy.beatrix-burmecia", ["3,630 HP", "3,360 HP", "3,467 MP", "3,367 MP"]],
+    ["enemy.beatrix-cleyra", ["3,964", "3,694"]],
+    ["enemy.ralvurahva", ["2,296", "2,200", "2,500"]],
+    ["enemy.zorn", ["4,897", "4,896"]],
+    ["enemy.thorn", ["2,985", "2,984"]],
+    ["enemy.ralvuimago", ["3,352", "5,709"]],
+    ["enemy.behemoth-treno-arena", ["53,168 EXP", "0 EXP"]],
+    ["enemy.lani", ["5,709", "5,708"]],
+    ["enemy.scarlet-hair", ["8,985", "8,986", "18,985", "6,800", "5,865", "5,685"]],
+    ["enemy.amdusias-fixed", ["10,926 HP", "20,926 HP"]],
+  ];
+  for (const [enemyId, fragments] of disputedPreparationChecks) {
+    const rationale = enemyRecords.find((entry) => entry.id === enemyId)?.preparationGuidance?.levelRationale ?? "";
+    for (const fragment of fragments) assert.match(rationale, new RegExp(fragment.replace(",", ",")), `${enemyId} omits ${fragment}`);
+  }
 });
 
 test("Nova Dragon preparation protects the one-time steal attempt without inventing a party level", () => {
@@ -1193,7 +1230,7 @@ test("Lani preparation distinguishes her enemy stat from party level and preserv
   assert.ok(guidance);
   assert.equal(enemy.stats.find((entry) => entry.field === "level")?.value, 19);
   assert.equal(guidance.suggestedLevelRange, undefined);
-  assert.match(guidance.levelRationale, /Level 19 is Lani's enemy stat/);
+  assert.match(guidance.levelRationale, /Level 19 and 4,802 MP are cross-checked Lani enemy stats/);
   assert.match(guidance.levelRationale, /no standard party-level target/);
   assert.match(guidance.difficultyAssessment ?? "", /GameFAQs boss guide calls Lani Medium/);
   assert.match(guidance.difficultyAssessment ?? "", /Gamer Guides describes her as tough/);
@@ -1623,7 +1660,7 @@ test("Scarlet Hair preparation keeps Zidane's level open and preserves the movem
   assert.equal(enemy.stats.find((entry) => entry.field === "level")?.value, 22);
   assert.equal(guidance.suggestedLevelRange, undefined);
   assert.equal(guidance.confidence, "disputed");
-  assert.match(guidance.levelRationale, /Level 22 is Scarlet Hair's enemy stat, not a Zidane target/);
+  assert.match(guidance.levelRationale, /Scarlet Hair's cross-checked Level 22 is an enemy stat, not a Zidane target/);
   assert.match(guidance.levelRationale, /do not establish a required or recommended party-level range/);
   assert.match(guidance.optionalGrinding, /No reviewed standard route prescribes extra battles/);
   assert.match(guidance.setupAdvice, /Morrison's free healing/);
