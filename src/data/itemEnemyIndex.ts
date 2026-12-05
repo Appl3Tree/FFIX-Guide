@@ -1129,6 +1129,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "name": "King Leo (Prima Vista stage)",
     "sourceIds": [
       "ffwiki-king-leo",
+      "cour89-king-leo",
       "video-games-museum-king-leo-26767"
     ],
     "encounterIds": [
@@ -1154,7 +1155,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "id": "enemy.benero-stage",
     "name": "Benero (Prima Vista stage)",
     "sourceIds": [
-      "ffwiki-benero-stage"
+      "ffwiki-benero-stage",
+      "cour89-benero-stage"
     ],
     "encounterIds": [
       "encounter.alexandria.king-leo-stage"
@@ -1167,6 +1169,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "name": "Steiner (Prima Vista stage rematch)",
     "sourceIds": [
       "ffwiki-steiner-stage-rematch",
+      "cour89-steiner-stage-rematch",
       "ffwiki-haagen-stage",
       "ffwiki-weimar-stage"
     ],
@@ -1180,7 +1183,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "id": "enemy.haagen-stage",
     "name": "Haagen (Prima Vista stage)",
     "sourceIds": [
-      "ffwiki-haagen-stage"
+      "ffwiki-haagen-stage",
+      "cour89-haagen-stage"
     ],
     "encounterIds": [
       "encounter.alexandria.steiner-stage-rematch"
@@ -1192,7 +1196,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "id": "enemy.weimar-stage",
     "name": "Weimar (Prima Vista stage)",
     "sourceIds": [
-      "ffwiki-weimar-stage"
+      "ffwiki-weimar-stage",
+      "cour89-weimar-stage"
     ],
     "encounterIds": [
       "encounter.alexandria.steiner-stage-rematch"
@@ -1205,7 +1210,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "name": "Steiner (Prima Vista Pole Room)",
     "sourceIds": [
       "ffwiki-steiner-stage-rematch",
-      "ign-steiner-boss-faq"
+      "ign-steiner-boss-faq",
+      "cour89-steiner-pole-room"
     ],
     "encounterIds": [
       "encounter.alexandria.steiner-pole-room"
@@ -1215,14 +1221,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.leather-hat",
         "sourceIds": [
-          "ffwiki-steiner-stage-rematch"
+          "ffwiki-steiner-stage-rematch",
+          "cour89-steiner-pole-room"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.silk-shirt",
         "sourceIds": [
-          "ffwiki-steiner-stage-rematch"
+          "ffwiki-steiner-stage-rematch",
+          "cour89-steiner-pole-room"
         ]
       },
       {
@@ -1230,7 +1238,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "ffwiki-steiner-stage-rematch"
+          "ffwiki-steiner-stage-rematch",
+          "cour89-steiner-pole-room"
         ]
       },
       {
@@ -1238,7 +1247,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "ffwiki-steiner-stage-rematch"
+          "ffwiki-steiner-stage-rematch",
+          "cour89-steiner-pole-room"
         ]
       }
     ],
@@ -1250,7 +1260,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "ffwiki-steiner-stage-rematch",
       "ffwiki-bomb-ix",
-      "ign-steiner-boss-faq"
+      "ign-steiner-boss-faq",
+      "cour89-steiner-final-stage"
     ],
     "encounterIds": [
       "encounter.alexandria.steiner-final-bomb"
@@ -1964,7 +1975,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "id": "enemy.garnet-prison-cage-captive",
     "name": "Garnet (Prison Cage captive)",
     "sourceIds": [
-      "ffwiki-garnet-captive"
+      "ffwiki-garnet-captive",
+      "cour89-garnet-captive"
     ],
     "encounterIds": [
       "encounter.evil-forest.prison-cage-garnet"
@@ -1976,7 +1988,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "id": "enemy.vivi-prison-cage-captive",
     "name": "Vivi (Prison Cage captive)",
     "sourceIds": [
-      "ffwiki-vivi-captive"
+      "ffwiki-vivi-captive",
+      "cour89-vivi-captive"
     ],
     "encounterIds": [
       "encounter.evil-forest.prison-cage-vivi"

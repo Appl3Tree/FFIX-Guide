@@ -12514,7 +12514,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     id: "item-path.disc-1.alexandria.steiner-pole-room-silk-shirt-steal",
     itemId: "game-item.silk-shirt", chapterId: "disc-1.alexandria", method: "steal", quantity: 1, availability: "one-time-encounter",
     conditions: "Attempt Steiner's Uncommon Silk Shirt steal during the one-time Prima Vista Pole Room fight before defeating him; success is chance-based.",
-    enemyId: "enemy.steiner-pole-room", enemyLootSlot: "uncommon", encounterIds: ["encounter.alexandria.steiner-pole-room"], sourceIds: ["ffwiki-steiner-stage-rematch"],
+    enemyId: "enemy.steiner-pole-room", enemyLootSlot: "uncommon", encounterIds: ["encounter.alexandria.steiner-pole-room"], sourceIds: ["ffwiki-steiner-stage-rematch", "cour89-steiner-pole-room"],
   },
   {
     id: "item-path.disc-1.ice-cavern.black-waltz-1-remedy-steal",
@@ -19609,7 +19609,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     id: "item-path.disc-1.alexandria.steiner-pole-room-leather-hat-steal",
     itemId: "game-item.leather-hat", chapterId: "disc-1.alexandria", method: "steal", quantity: 1, availability: "one-time-encounter",
     conditions: "Attempt Steiner's guaranteed Common Leather Hat steal during the one-time Prima Vista Pole Room fight before defeating him.",
-    enemyId: "enemy.steiner-pole-room", enemyLootSlot: "common", encounterIds: ["encounter.alexandria.steiner-pole-room"], sourceIds: ["ffwiki-steiner-stage-rematch"],
+    enemyId: "enemy.steiner-pole-room", enemyLootSlot: "common", encounterIds: ["encounter.alexandria.steiner-pole-room"], sourceIds: ["ffwiki-steiner-stage-rematch", "cour89-steiner-pole-room"],
   },
 
   {

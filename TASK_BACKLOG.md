@@ -1,3 +1,5 @@
+**Latest B04 opening-stage and Prison Cage captive cross-check (2026-12-05):** Cross-checked nine opening-stage and captive records via Cour89 (`002`, `004`–`009`, `013`, `015`), eliminating 38 single-source stats and both Pole Room boss steals while recording six HP/Gil conflicts on Steiner #6, Haagen, and Weimar. Next single-source B04 records: eight Oeilvert character mirrors (`118`–`125`), Ragtime Mouse/True/False (`163`–`165`), and Armodullahan (`082`).
+
 **Latest B04 Sand Golem, Maliris [B], and Treno arena cross-check (2026-12-05):** Cross-checked Sand Golem (exposing 342 vs. 343 HP), Crystal World Maliris [B] Level 69, and MP across all four Treno arena forms from directly read Cour89 pages while keeping Griffin/Catoblepas shared field-reward tables out of arena 0 EXP/AP/Gil provenance. Continue remaining single-source B04 records (opening stage forms, mirror forms, Ragtime Mouse).
 
 **Latest B04 Prison Cage captive components (2026-12-05):** Added separately sourced Garnet/Vivi no-loot captive components to the two Prison Cage formations. Continue B04 enemy/form reconciliation and retain component evidence separately from cage loot paths.

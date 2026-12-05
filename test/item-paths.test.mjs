@@ -819,7 +819,7 @@ test("Prison Cage (Vivi) steals link exact slots and preserve their source-speci
   const warning = missables.find((entry) => entry.id === warningId);
 
   assert.equal(encounter?.kind, "boss");
-  assert.deepEqual(encounter?.formation, [{ enemyId, quantity: 1 }]);
+  assert.deepEqual(encounter?.formation, [{ enemyId, quantity: 1 }, { enemyId: "enemy.vivi-prison-cage-captive", quantity: 1 }]);
   assert.ok(encounter?.objectiveIds.includes(objectiveId));
   assert.ok(encounter?.missableIds.includes(warningId));
   assert.ok(enemy?.routeObjectiveIds.includes(objectiveId));
@@ -830,7 +830,7 @@ test("Prison Cage (Vivi) steals link exact slots and preserve their source-speci
     const path = itemAcquisitionPaths.find((entry) => entry.id === item.pathId);
     const slot = enemy?.steals.find((entry) => entry.itemId === item.itemId && entry.slot === item.slot);
     const catalogItem = gameItems.find((entry) => entry.id === item.itemId);
-    const requiredSources = new Set([...(enemy?.sourceIds ?? []), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...(enemy?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
 
     assert.ok(path, `${item.pathId} exists`);
     assert.equal(path?.itemId, item.itemId);
@@ -863,7 +863,7 @@ test("Prison Cage (Vivi) drops link the Always and Common slots without merging 
   const encounterId = "encounter.evil-forest.prison-cage-vivi";
   const encounter = enemyEncounters.find((entry) => entry.id === encounterId);
 
-  assert.deepEqual(encounter?.formation, [{ enemyId: "enemy.prison-cage-vivi", quantity: 1 }]);
+  assert.deepEqual(encounter?.formation, [{ enemyId: "enemy.prison-cage-vivi", quantity: 1 }, { enemyId: "enemy.vivi-prison-cage-captive", quantity: 1 }]);
   assert.equal(itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.prison-cage-vivi" && path.method === "drop").length, 2);
   for (const [slotName, itemId, pathId, condition] of expected) {
     const slot = enemy?.drops.find((entry) => entry.slot === slotName && entry.itemId === itemId);
@@ -2807,7 +2807,8 @@ test("Silk Shirt has source-backed starting, encounter, reward, and shop routes"
     "item-path.disc-2.outer-continent.silk-shirt-black-mage-village-shop",
   ].map((id) => pathsById.get(id));
 
-  assert.equal(silkShirtPaths.length, 9);
+  assert.equal(silkShirtPaths.length, 10);
+  assert.equal(pathsById.get("item-path.disc-1.alexandria.steiner-pole-room-silk-shirt-steal")?.method, "steal");
   assert.equal(pathsById.get("item-path.disc-1.ice-cavern.garnet-starting-silk-shirt")?.method, "starting-equipment");
   assert.equal(pathsById.get("item-path.disc-2.madain-sari.eiko-starting-silk-shirt")?.method, "starting-equipment");
   assert.equal(blankCopy?.availability, "limited-window");
@@ -4501,7 +4502,7 @@ test("Chocograph rewards, Hot & Cold Ore, Venetia Shield chest, Kupo Nut ATE, an
 });
 test("remaining single-source item paths are limited to explicit starting-equipment omissions, Disc IV FFMASTER-only candidates, unsupported recovery claims, and FFWiki-only new-enemy loot slots", () => {
   const newlyAddedWikiOnlyEnemyIds = new Set([
-    "enemy.type-c", "enemy.epitaph", "enemy.yan", "enemy.ring-leader", "enemy.armodullahan", "enemy.steiner-pole-room",
+    "enemy.type-c", "enemy.epitaph", "enemy.yan", "enemy.ring-leader", "enemy.armodullahan",
     "enemy.zidane-mirror", "enemy.dagger-mirror", "enemy.vivi-mirror", "enemy.steiner-mirror",
     "enemy.freya-mirror", "enemy.quina-mirror", "enemy.eiko-mirror", "enemy.amarant-mirror",
   ]);
@@ -4527,7 +4528,7 @@ test("remaining single-source item paths are limited to explicit starting-equipm
   const nonNewEnemySingleSourcePaths = singleSourcePaths.filter((path) => !path.enemyId || !newlyAddedWikiOnlyEnemyIds.has(path.enemyId));
   const newEnemySingleSourcePaths = singleSourcePaths.filter((path) => path.enemyId && newlyAddedWikiOnlyEnemyIds.has(path.enemyId));
   assert.deepEqual(nonNewEnemySingleSourcePaths.map((path) => path.id).sort(), expected);
-  assert.equal(newEnemySingleSourcePaths.length, 70);
+  assert.equal(newEnemySingleSourcePaths.length, 68);
   assert.ok(newEnemySingleSourcePaths.every((path) => path.sourceIds[0].startsWith("ffwiki-")));
   assert.ok(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.alexandria.dagger-zidane-starting-equipment")?.sourceIds.includes("ffwiki-dagger-weapon"));
   assert.deepEqual(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.cachusha-black-mage-village-synthesis")?.sourceIds, ["ffmaster-synthesis"]);

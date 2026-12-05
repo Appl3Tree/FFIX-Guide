@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-05
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Cour89 cross-check of Sand Golem, Maliris [B], and Treno arena forms (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 835 sources)
+- **Latest content/QA milestone:** Cour89 cross-check of opening-stage and Prison Cage captive forms (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 844 sources)
 
 ## Goal and constraints
 
@@ -15,6 +15,14 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 ## Remote and local state
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` contains later unpushed source-research and QA commits. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+
+## Latest B04 opening-stage and Prison Cage captive cross-check
+
+Directly read nine Cour89 Japanese monster pages (`002`, `004`, `005`, `006`, `007`, `008`, `009`, `013`, `015`) to cross-check nine opening-stage and captive records, eliminating 38 single-source stats and both remaining Steiner Pole Room single-source boss steals:
+- `enemy.king-leo-stage` (`002`), `enemy.benero-stage` (`004`), `enemy.garnet-prison-cage-captive` (`013`), `enemy.vivi-prison-cage-captive` (`015`): all modeled core stats cross-checked (King Leo's 186 vs. 188 HP conflict stays disputed with Cour89 backing 186; blank-AP boundaries kept).
+- `enemy.steiner-pole-room` (`005`): EXP/Gil and both Leather Hat/Silk Shirt steals (plus linked item paths) are now multi-source.
+- `enemy.steiner-final-stage` (`009`): Level/MP/EXP/Gil corroborated; 162 HP remains scoped to FFWiki/IGN because Cour89 displays `-`.
+- `enemy.steiner-stage-rematch` (`006`), `enemy.haagen-stage` (`007`), `enemy.weimar-stage` (`008`): Level/MP/EXP cross-checked and six published HP/Gil conflicts exposed (`167/168 HP` & `355/0 Gil`, `33/34 HP` & `72/0 Gil`, `38/39 HP` & `73/0 Gil`, all disputed).
 
 ## Latest B04 Sand Golem, Maliris [B], and Treno arena cross-check
 

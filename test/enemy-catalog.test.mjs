@@ -82,7 +82,7 @@ test("King Leo stage record preserves the forced formation, empty loot, and HP c
   assert.equal(kingLeo?.kind, "boss");
   assert.deepEqual(kingLeo?.steals, []);
   assert.deepEqual(kingLeo?.drops, []);
-  assert.ok(kingLeo?.stats.some((claim) => claim.field === "HP" && claim.value === 186 && claim.verification === "disputed" && claim.sourceIds.includes("ffwiki-king-leo")));
+  assert.ok(kingLeo?.stats.some((claim) => claim.field === "HP" && claim.value === 186 && claim.verification === "disputed" && claim.sourceIds.includes("ffwiki-king-leo") && claim.sourceIds.includes("cour89-king-leo")));
   assert.ok(kingLeo?.stats.some((claim) => claim.field === "HP" && claim.value === 188 && claim.verification === "disputed" && claim.sourceIds.includes("video-games-museum-king-leo-26767")));
   assert.equal(kingLeo?.stats.some((claim) => claim.field === "AP"), false);
   assert.match(kingLeo?.strategies[0]?.detail ?? "", /SFX.*do not damage/i);
@@ -95,14 +95,16 @@ test("King Leo stage record preserves the forced formation, empty loot, and HP c
     assert.equal(component?.stats.some((claim) => claim.field === "AP"), false);
   }
   assert.equal(enemyRecords.find((entry) => entry.id === "enemy.zenero-stage")?.stats.every((claim) => claim.verification === "cross-checked"), true);
+  assert.equal(enemyRecords.find((entry) => entry.id === "enemy.benero-stage")?.stats.every((claim) => claim.verification === "cross-checked"), true);
 });
 test("Steiner's stage rematch models the fixed Knight components without inventing AP or loot", () => {
   const encounter = enemyEncounters.find((entry) => entry.id === "encounter.alexandria.steiner-stage-rematch");
   assert.deepEqual(encounter?.formation, [{ enemyId: "enemy.steiner-stage-rematch", quantity: 1 }, { enemyId: "enemy.haagen-stage", quantity: 1 }, { enemyId: "enemy.weimar-stage", quantity: 1 }]);
-  for (const [id, hp] of [["enemy.steiner-stage-rematch", 167], ["enemy.haagen-stage", 33], ["enemy.weimar-stage", 38]]) {
+  for (const [id, hpPair, gilPair] of [["enemy.steiner-stage-rematch", [167, 168], [355, 0]], ["enemy.haagen-stage", [33, 34], [72, 0]], ["enemy.weimar-stage", [38, 39], [73, 0]]]) {
     const component = enemyRecords.find((entry) => entry.id === id);
     assert.equal(component?.kind, "boss");
-    assert.equal(component?.stats.find((claim) => claim.field === "HP")?.value, hp);
+    assert.deepEqual(component?.stats.filter((claim) => claim.field === "HP").map((claim) => [claim.value, claim.verification]), hpPair.map((v) => [v, "disputed"]));
+    assert.deepEqual(component?.stats.filter((claim) => claim.field === "Gil").map((claim) => [claim.value, claim.verification]), gilPair.map((v) => [v, "disputed"]));
     assert.equal(component?.stats.some((claim) => claim.field === "AP"), false);
     assert.deepEqual(component?.steals, []);
     assert.deepEqual(component?.drops, []);
@@ -114,8 +116,11 @@ test("remaining Steiner forms and stage Bomb keep form-specific loot and scripte
   const finalSteiner = enemyRecords.find((entry) => entry.id === "enemy.steiner-final-stage");
   const stageBomb = enemyRecords.find((entry) => entry.id === "enemy.bomb-prima-vista-stage");
   assert.deepEqual(poleRoom?.steals.map((slot) => [slot.slot, slot.itemId]), [["common", "game-item.leather-hat"], ["uncommon", "game-item.silk-shirt"], ["semi-rare", null], ["rare", null]]);
-  assert.equal(poleRoom?.stats.find((claim) => claim.field === "HP")?.verification, "cross-checked");
+  assert.ok(poleRoom?.steals.every((slot) => slot.sourceIds.includes("cour89-steiner-pole-room")));
+  assert.equal(poleRoom?.stats.every((claim) => claim.verification === "cross-checked"), true);
+  assert.equal(finalSteiner?.stats.every((claim) => claim.verification === "cross-checked"), true);
   assert.equal(finalSteiner?.stats.find((claim) => claim.field === "HP")?.value, 162);
+  assert.ok(!finalSteiner?.stats.find((claim) => claim.field === "HP")?.sourceIds.includes("cour89-steiner-final-stage"));
   assert.deepEqual(finalSteiner?.steals, []);
   assert.equal(stageBomb?.stats.find((claim) => claim.field === "HP")?.value, 38);
   assert.equal(stageBomb?.stats.some((claim) => claim.field === "AP"), false);
@@ -130,6 +135,7 @@ test("Prison Cage captive components remain non-loot Game Over targets", () => {
   for (const [id, hp, mp] of [["enemy.garnet-prison-cage-captive", 68, 1135], ["enemy.vivi-prison-cage-captive", 67, 1651]]) {
     const captive = enemyRecords.find((entry) => entry.id === id);
     assert.equal(captive?.kind, "component");
+    assert.equal(captive?.stats.every((claim) => claim.verification === "cross-checked"), true);
     assert.equal(captive?.stats.find((claim) => claim.field === "HP")?.value, hp);
     assert.equal(captive?.stats.find((claim) => claim.field === "MP")?.value, mp);
     assert.deepEqual(captive?.steals, []);
@@ -1703,7 +1709,7 @@ test("Final Fantasy Wiki cross-checks Disc IV Memoria, Crystal World, and Kraken
     assert.equal(enemyRecords.find((entry) => entry.id === id)?.stats.find((entry) => entry.field === "AP" && entry.value === 0)?.verification, "single-source");
   }
 });
-test("every item-bearing boss loot slot across the catalog has multi-source provenance except FFWiki-only Armodullahan and Steiner Pole Room steals", () => {
+test("every item-bearing boss loot slot across the catalog has multi-source provenance except FFWiki-only Armodullahan steals", () => {
   const targeted = [
     ["enemy.masked-man-opening", "steals", "common", "game-item.potion", "ffwiki-masked-man"],
     ["enemy.masked-man-opening", "steals", "uncommon", "game-item.wrist", "ffwiki-masked-man"],
@@ -1729,8 +1735,6 @@ test("every item-bearing boss loot slot across the catalog has multi-source prov
     "enemy.armodullahan:common:game-item.ore",
     "enemy.armodullahan:uncommon:game-item.hi-potion",
     "enemy.armodullahan:rare:game-item.ether",
-    "enemy.steiner-pole-room:common:game-item.leather-hat",
-    "enemy.steiner-pole-room:uncommon:game-item.silk-shirt",
   ]);
 });
 test("Disc IV ordinary-enemy loot cross-check preserves Behemoth and Iron Man conflicts", () => {
@@ -1866,7 +1870,6 @@ test("Disc I ordinary loot tables cross-check all 32 agreeing enemies and preser
   assert.ok(serpionRarePath && !serpionRarePath.sourceIds.includes("ffwiki-serpion"));
   const newlyAddedWikiOnlyEnemyIds = new Set([
     "enemy.type-c", "enemy.epitaph", "enemy.yan", "enemy.ring-leader", "enemy.armodullahan",
-    "enemy.steiner-pole-room",
     "enemy.zidane-mirror", "enemy.dagger-mirror", "enemy.vivi-mirror", "enemy.steiner-mirror",
     "enemy.freya-mirror", "enemy.quina-mirror", "enemy.eiko-mirror", "enemy.amarant-mirror",
   ]);
@@ -1875,7 +1878,7 @@ test("Disc I ordinary loot tables cross-check all 32 agreeing enemies and preser
     ...enemy.drops.map((slot) => ({ enemyId: enemy.id, method: "drop", slot })),
   ]).filter(({ slot }) => slot.itemId && slot.sourceIds.length === 1);
   assert.equal(singleSourceItemSlots.filter(({ enemyId }) => !newlyAddedWikiOnlyEnemyIds.has(enemyId)).length, 38);
-  assert.equal(singleSourceItemSlots.filter(({ enemyId }) => newlyAddedWikiOnlyEnemyIds.has(enemyId)).length, 70);
+  assert.equal(singleSourceItemSlots.filter(({ enemyId }) => newlyAddedWikiOnlyEnemyIds.has(enemyId)).length, 68);
 });
 test("remaining single-source boss stats stay single-source only where published tables omit the field", () => {
   const blackWaltz2 = enemyRecords.find((entry) => entry.id === "enemy.black-waltz-2");
@@ -1907,9 +1910,8 @@ test("remaining single-source boss stats stay single-source only where published
 });
 test("catalog-wide single-source stat boundaries stay limited to documented AP, friendly-form, arena-form, omitted-field, and FFWiki-only new-enemy claims", () => {
   const newlyAddedWikiOnlyEnemyIds = new Set([
-    "enemy.type-c", "enemy.epitaph", "enemy.yan", "enemy.ring-leader", "enemy.armodullahan", "enemy.king-leo-stage", "enemy.benero-stage",
-    "enemy.steiner-stage-rematch", "enemy.haagen-stage", "enemy.weimar-stage", "enemy.steiner-pole-room", "enemy.steiner-final-stage", "enemy.bomb-prima-vista-stage",
-    "enemy.garnet-prison-cage-captive", "enemy.vivi-prison-cage-captive",
+    "enemy.type-c", "enemy.epitaph", "enemy.yan", "enemy.ring-leader", "enemy.armodullahan",
+    "enemy.bomb-prima-vista-stage",
     "enemy.zidane-mirror", "enemy.dagger-mirror", "enemy.vivi-mirror", "enemy.steiner-mirror",
     "enemy.freya-mirror", "enemy.quina-mirror", "enemy.eiko-mirror", "enemy.amarant-mirror",
     "enemy.ragtime-mouse", "enemy.ragtime-true", "enemy.ragtime-false",
@@ -1922,7 +1924,7 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
   const grouped = Object.fromEntries(Object.entries(Object.groupBy(baselineClaims, ({ enemy }) => `${enemy.kind}:${enemy.chapterId.split(".")[0]}`))
     .map(([key, entries]) => [key, entries.length]));
   assert.equal(baselineClaims.length, 66);
-  assert.equal(newWikiOnlyClaims.length, 99);
+  assert.equal(newWikiOnlyClaims.length, 61);
   assert.ok(newWikiOnlyClaims.every(({ stat }) => stat.sourceIds.length === 1 && stat.sourceIds[0].startsWith("ffwiki-")));
   const ringLeader = enemyRecords.find((entry) => entry.id === "enemy.ring-leader");
   for (const [field, value] of [["level", 51], ["HP", 9569]]) {

@@ -1787,6 +1787,60 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://finalfantasy.fandom.com/wiki/Vivi_(boss)"
   },
   {
+    "id": "cour89-king-leo",
+    "title": "King Leo — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/002.php"
+  },
+  {
+    "id": "cour89-benero-stage",
+    "title": "Benero — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/004.php"
+  },
+  {
+    "id": "cour89-steiner-pole-room",
+    "title": "Steiner (1st battle) — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/005.php"
+  },
+  {
+    "id": "cour89-steiner-stage-rematch",
+    "title": "Steiner (2nd battle) — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/006.php"
+  },
+  {
+    "id": "cour89-haagen-stage",
+    "title": "Haagen — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/007.php"
+  },
+  {
+    "id": "cour89-weimar-stage",
+    "title": "Weimar — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/008.php"
+  },
+  {
+    "id": "cour89-steiner-final-stage",
+    "title": "Steiner (3rd battle) — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/009.php"
+  },
+  {
+    "id": "cour89-garnet-captive",
+    "title": "Garnet (Prison Cage captive) — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/013.php"
+  },
+  {
+    "id": "cour89-vivi-captive",
+    "title": "Vivi (Prison Cage captive) — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/015.php"
+  },
+  {
     "id": "ffwiki-plant-brain",
     "title": "Plant Brain",
     "publisher": "Final Fantasy Wiki",

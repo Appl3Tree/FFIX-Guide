@@ -1,3 +1,11 @@
+## Cour89 opening-stage and Prison Cage captive cross-check (2026-12-05)
+
+- `cour89-king-leo` (`002.php`): Level 1, 186 HP, 373 MP, 0 EXP, 0 AP, 0 Gil; corroborates Level/MP/EXP/Gil and 186 HP against the 188-HP PlayStation walkthrough claim.
+- `cour89-benero-stage` (`004.php`), `cour89-garnet-captive` (`013.php`), `cour89-vivi-captive` (`015.php`): corroborate all five modeled core stats (Benero `1/28/149/0/0`, Garnet `2/68/1,135/0/0`, Vivi `2/67/1,651/0/0`) and empty loot; AP remains unmodeled against FFWiki's blank AP fields.
+- `cour89-steiner-pole-room` (`005.php`): corroborates `1/169/523/0/0` and Leather Hat (100%) / Silk Shirt (High, 25%) steals, upgrading both steals and their linked item paths to multi-source.
+- `cour89-steiner-final-stage` (`009.php`): corroborates `1/-/770/0/0` (HP left blank because he cannot be KO'd before Bomb explodes, keeping 162 HP scoped to FFWiki/IGN).
+- `cour89-steiner-stage-rematch` (`006.php`), `cour89-haagen-stage` (`007.php`), `cour89-weimar-stage` (`008.php`): corroborate Level/MP/EXP and empty loot while exposing HP and Gil conflicts against FFWiki (`168` vs. `167` HP and `0` vs. `355` Gil; `34` vs. `33` HP and `0` vs. `72` Gil; `39` vs. `38` HP and `0` vs. `73` Gil).
+
 ## Cour89 Sand Golem, Maliris [B], and Treno arena cross-check (2026-12-05)
 
 - `cour89-sand-golem` (`https://cour89.com/ff9/monsters/064.php`): lists Level 11, **343 HP** (conflicting with Final Fantasy Wiki's 342 HP), 376 MP, 677 EXP, 2 AP, 589 Gil, Hi-Potion/Eye Drops steals, and Potion/Phoenix Down/Annoyntment/Ether drops. Both HP claims remain disputed; the other five stats and six loot slots are now cross-checked.

@@ -1,3 +1,5 @@
+**Latest B04 opening-stage and Prison Cage captive cross-check (2026-12-05):** Eliminated 38 single-source stats and both Pole Room single-source boss steals across nine records (only Armodullahan's 3 steals remain single-source among boss loot slots; FFWiki-only new-enemy single-source stats dropped from 99 to 61). Total registered sources: 844.
+
 **Latest B04 Sand Golem, Maliris [B], and Treno arena cross-check (2026-12-05):** Six more records eliminated single-source core-stat gaps (`enemy.sand-golem`, `enemy.memoria-maliris-b`, and all four Treno arena forms); Sand Golem HP is now an explicit 342 vs. 343 published conflict. Total registered sources: 835.
 
 **Latest B04 Prison Cage captive components (2026-12-05):** Garnet and Vivi are modeled as distinct no-loot captive components in their respective Prison Cage formations. Their table-only stats and KO/Game Over conditions remain source-scoped; cage-form loot provenance remains separate.
