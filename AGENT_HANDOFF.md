@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-04
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** B04 complete Disc I–IV enemy loot cross-check (171 agreeing Disc I slots upgraded; 764/802 item-bearing slots multi-source; all 38 remaining single-source slots are explicit conflicts/form boundaries; 758 sources; 320/320 tests)
+- **Latest content/QA milestone:** B04/B05 Chocograph, item-path, ability-conflict, and objective provenance cross-check (42 paths + all 5 remaining non-achievement objectives upgraded; 0 non-achievement single-source objectives; 765 sources; 321/321 tests)
 
 ## Goal and constraints
 
@@ -14,18 +14,18 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 ## Remote and local state
 
-The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `b9a7483` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `b4bb072` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
 ## Latest completed content and verification work
 
-1. **Complete Disc I ordinary-enemy loot:** Reused 33 registered Final Fantasy Wiki tables across Evil Forest, Ice Cavern, Nolrich Heights, Dali, Lindblum Plateau/Lowlands, Qu's Marsh, Gizamaluke's Grotto, and Burmecia. All 32 fully agreeing enemies plus Serpion's three agreeing slots upgraded **171** formerly single-source item-bearing slots to multi-source provenance.
-2. **Serpion conflict & catalog-wide provenance invariant:** Preserved `enemy.serpion`'s Rare Steal disagreement (GameFAQs lists Ether; Final Fantasy Wiki lists Nothing) with `ffwiki-serpion` intentionally excluded from both the slot and `item-path.disc-1.exploring-lindblum-kingdom.field-serpion-ether-rare-steal`. Across all **802** modeled item-bearing enemy loot slots (170 enemies), **764** are multi-source and **38** remain single-source exclusively due to explicit published conflicts or form boundaries (Bosses 0, Disc I 1, Disc II 3, Disc III 27, Disc IV 7).
-3. **Verification:** Regenerated references. Full verification passes: 320/320 tests, lint, typecheck, 0-error audit (191 warnings; 758 sources; 802/802 loot slots), build, and diff check.
+1. **Chocograph, pickup, redemption, and ability-conflict provenance:** Registered seven Final Fantasy Wiki references (`ffwiki-chocograph`, `ffwiki-chocobo-hot-and-cold`, `ffwiki-venetia-shield`, `ffwiki-kupo-nut`, `ffwiki-level-grinding`, `ffwiki-trident`, `ffwiki-six-dragons`; 765 sources total). Corroborated all 39 formerly single-source Chocograph item reward paths (including Chocograph #10 Magician Robe), Hot & Cold 250-point Ore redemption, Desert Palace Shadow Chamber Venetia Shield chest, and Vivi's Shopping ATE Kupo Nut path (42 item acquisition paths upgraded; 30 single-source paths remain across starting-equipment, single-source synthesis disputes, studio Ore, and Disc IV Burmecia recovery). Corroborated Trident → Luna and Heavy Lance → Six Dragons while preserving Jegged's conflicting `item-ability.trident.six-dragons` as the sole single-source equipment-ability claim out of 413.
+2. **Zero non-achievement single-source objectives:** Cross-checked all five remaining non-achievement single-source objectives (`disc-1.lindblum.kupo-nut`, `disc-4.final-preparations.level-ap-gil`, `disc-4.final-preparations.ozma-rewards`, `disc-4.the-final-battle.trance-kuja`, `disc-4.the-final-battle.necron`) against Final Fantasy Wiki and Jegged. All 682 non-achievement objectives across the guide now have multi-source provenance.
+3. **Verification:** Regenerated references. Full verification passes: 321/321 tests, lint, typecheck, 0-error audit (191 warnings; 765 sources; 802/802 loot slots), build, and diff check.
 
 ### Previous milestone
 
-1. **Disc II ordinary-enemy loot & strict conflict provenance (`216de67`, `b9a7483`):** Reused 14 Final Fantasy Wiki tables to upgrade 69 agreeing Disc II slots and enforced that disagreeing source IDs never appear on conflicting modeled identities or acquisition paths.
-2. **Verification:** Regenerated references. Full verification passes: 319/319 tests, lint, typecheck, 0-error audit (191 warnings; 758 sources; 802/802 loot slots), build, and diff check.
+1. **Complete Disc I–IV enemy loot cross-check (`b4bb072`):** Reused 33 Final Fantasy Wiki pages to upgrade 171 Disc I slots while preserving Serpion's Rare Steal conflict; 764/802 item-bearing enemy loot slots are multi-source and all 38 remaining single-source slots are explicit conflicts or form boundaries.
+2. **Verification:** Regenerated references. Full verification passes: 320/320 tests, lint, typecheck, 0-error audit (191 warnings; 758 sources; 802/802 loot slots), build, and diff check.
 
 ## Checks already run
 
@@ -33,7 +33,7 @@ The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.gi
 - `npm run audit:data` — passed (0 errors, 191 coverage warnings; 802/802 enemy item slots linked).
 - `npm run typecheck` — passed.
 - `npm run lint` — passed.
-- `npm test` — passed (320/320 tests, 0 failures).
+- `npm test` — passed (321/321 tests, 0 failures).
 - `npm run build` — passed (main 1,043.91 kB / 255.17 kB gzip; existing large-chunk advisory remains).
 - `git diff --check` — passed.
 - Live Chromium background-inertness proof — passed at 320 px: main column inert while drawer open; inert removed and opener focus restored after Escape and scrim close; zero axe violations/overflow.

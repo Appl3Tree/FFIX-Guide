@@ -1,3 +1,10 @@
+## Chocograph rewards, item paths, Trident/Six Dragons, and non-achievement objectives cross-check (2026-12-04)
+
+- Registered seven Final Fantasy Wiki references (`ffwiki-chocograph`, `ffwiki-chocobo-hot-and-cold`, `ffwiki-venetia-shield`, `ffwiki-kupo-nut`, `ffwiki-level-grinding`, `ffwiki-trident`, `ffwiki-six-dragons`; 765 total sources) and reused `ffwiki-ozma`, `ffwiki-trance-kuja`, `ffwiki-necron-boss`, and `jegged-kuja-necron-final-showdown`.
+- Upgraded 42 formerly single-source item acquisition paths to multi-source provenance (all 39 Chocograph item reward paths including #10 Magician Robe, 250-point Hot & Cold Ore redemption, Desert Palace Shadow Chamber Venetia Shield chest, and Vivi's Shopping ATE Kupo Nut reward), leaving 30 single-source item paths across starting equipment, single-source synthesis disputes, studio Ore recovery, and Disc IV Burmecia recovery.
+- Upgraded all five remaining non-achievement single-source objectives (`disc-1.lindblum.kupo-nut`, `disc-4.final-preparations.level-ap-gil`, `disc-4.final-preparations.ozma-rewards`, `disc-4.the-final-battle.trance-kuja`, `disc-4.the-final-battle.necron`); all 682 non-achievement objectives are now multi-source.
+- Corroborated Trident → Luna and Heavy Lance → Six Dragons while preserving Jegged's conflicting `item-ability.trident.six-dragons` as the sole single-source equipment-ability claim out of 413. No live gameplay or release-specific behavior was inferred.
+
 ## Disc I ordinary-enemy loot Final Fantasy Wiki cross-check — full catalog completion (2026-12-04)
 
 - Reused 33 registered Final Fantasy Wiki pages across Evil Forest, Ice Cavern, Nolrich Heights, Dali, Lindblum Plateau/Lowlands, Qu's Marsh, Gizamaluke's Grotto, and Burmecia (`ffwiki-*`; 758 total registered sources), upgrading 171 agreeing Disc I item-bearing loot slots to multi-source provenance.

@@ -4475,6 +4475,21 @@ test("all remaining GameFAQs Chocograph physical rewards have source-linked item
   assert.ok(chocographItemRewardPaths.find((path) => path.itemId === "game-item.antidote")?.notes?.includes("GameFAQs lists no ability requirement"));
   assert.ok(chocographItemRewardPaths.find((path) => path.itemId === "game-item.echo-screen")?.notes?.includes("RPG Site lists Reef"));
 });
+test("Chocograph rewards, Hot & Cold Ore, Venetia Shield chest, Kupo Nut ATE, and non-achievement objectives carry multi-source provenance while Trident/Six Dragons remains source-scoped", () => {
+  assert.ok(chocographItemRewardPaths.every((path) => path.sourceIds.includes("ffwiki-chocograph")));
+  assert.ok(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.on-the-high-seas.magician-robe-chocograph-10")?.sourceIds.includes("ffwiki-chocograph"));
+  assert.ok(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.exploring-lindblum-kingdom.ore-hot-cold-redemption")?.sourceIds.includes("ffwiki-chocobo-hot-and-cold"));
+  assert.ok(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.desert-palace.venetia-shield-chest")?.sourceIds.includes("ffwiki-venetia-shield"));
+  assert.ok(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.lindblum.kupo-nut-vivi-shopping-ate")?.sourceIds.includes("ffwiki-kupo-nut"));
+
+  const singleSourceAbilities = equipmentAbilityClaims.filter((claim) => claim.sourceIds.length === 1);
+  assert.deepEqual(singleSourceAbilities.map((claim) => claim.id), ["item-ability.trident.six-dragons"]);
+  assert.ok(equipmentAbilityClaims.find((claim) => claim.id === "item-ability.trident.luna")?.sourceIds.includes("ffwiki-trident"));
+  assert.ok(equipmentAbilityClaims.find((claim) => claim.id === "item-ability.heavy-lance.six-dragons")?.sourceIds.includes("ffwiki-six-dragons"));
+
+  const singleSourceNonAchievementObjectives = objectives.filter((objective) => objective.category !== "achievement" && objective.sourceIds.length === 1);
+  assert.deepEqual(singleSourceNonAchievementObjectives, []);
+});
 
 test("Burmecia Arch's Hi-Potion and Tent chests have item paths", () => {
   const sourceIds = ["gamefaqs-journey-to-burmecia-71891", "jegged-gizamaluke"];

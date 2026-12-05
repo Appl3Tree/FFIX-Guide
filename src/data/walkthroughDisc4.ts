@@ -799,7 +799,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "final-preparations-growth-and-supplies",
         title: "Optional leveling, AP, and Gil",
         summary: "There is no required level threshold. Use these only if you want more ability coverage, stats, or supplies before the ending.",
-        sourceIds: ["gamefaqs-final-preparations-71891"],
+        sourceIds: ["gamefaqs-final-preparations-71891", "ffwiki-level-grinding"],
         steps: [
           {
             id: "final-preparations-leveling",

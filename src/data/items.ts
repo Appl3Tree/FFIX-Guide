@@ -3937,7 +3937,7 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     availability: "single-use",
     conditions: "Find Venetia Shield in the Desert Palace Shadow Chamber; it is an ingredient in Bracer synthesis.",
     walkthroughObjectiveIds: ["disc-3.desert-palace.bloodstones"],
-    sourceIds: ["gamefaqs-items-71891"],
+    sourceIds: ["gamefaqs-items-71891", "ffwiki-venetia-shield"],
   },
   {
     id: "item-path.disc-3.forgotten-continent.cross-helm-oeilvert-mogshop",
@@ -3976,7 +3976,7 @@ const powerBeltDependencyPaths: ItemAcquisitionPath[] = [
     availability: "single-use",
     conditions: "Chocograph #10: Bird's-Eye Lagoon rewards Magician Robe, an ingredient in Light Robe synthesis.",
     walkthroughObjectiveIds: ["disc-3.on-the-high-seas.chocographs"],
-    sourceIds: ["gamefaqs-items-71891"],
+    sourceIds: ["gamefaqs-items-71891", "ffwiki-chocograph"],
   },
 ];
 
@@ -4843,7 +4843,7 @@ export const gameItems: GameItem[] = ([
   { id: "game-item.topaz", name: "Topaz", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-enemy-list-71891", "rpgclassics-synthesis", "ffexodus-synthesis"], verification: "partial" },
   { id: "game-item.linen-cuirass", name: "Linen Cuirass", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-equipment-33383", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "cavesofnarshe-ff9-disc-2-map", "gamefaqs-cargo-ship-71891", "jegged-cargo-ship", "rpgclassics-bestiary-a-c", "rpgclassics-shops", "ffwiki-lindblum", "ffwiki-shops", "drslice-alexandria-armory", "bradygames-ffix-official-guide", "neoseeker-walkthrough-116471-fr", "neoseeker-lindblum-shops", "elitegrindlab-cargo-ship", "ffuniverse-ff9-guide", "cour89-lindblum-shops", "gamefaqs-synthesis-xiamut-38565", "papastew-ff9-armor", "ffdic-linen-cuirass", "rapla-ff9-armor", "syumimania-armor-locations", "ffsky-armor-shops", "opatil-alexandria-shops", "gorillawiki-treno-shops", "game8-treno-card-tournament", "game8-lindblum-post-attack", "tozanarkand-armor", "opatil-lindblum-disc1-shops", "opatil-lindblum-disc2-shops", "opatil-lindblum-disc3-shops", "opatil-treno-shops"], verification: "partial" },
   { id: "game-item.gold-choker", name: "Gold Choker", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "gamefaqs-item-ability-10332", "gamefaqs-equipment-33383", "gamefaqs-synthesis-xiamut-38565", "rpgclassics-synthesis", "drslice-black-cat-synthesis-disc4", "jegged-synthesis", "ffwiki-synthesis", "vgkami-synthesis", "vriske-synthesis", "ff9guide-eidolons", "meristation-ff9-daguerreo-985845699", "drslice-daguerreo-synthesis-disc3", "cour89-daguerreo-shops", "kamigame-gold-choker", "jinsoku-accessory-list", "gorillawiki-treno-shops", "ffuniverse-ff9-guide", "ffmaster-synthesis", "game8-treno-card-tournament", "game8-lindblum-rebuilt", "gamerswiki-synthesis", "ffexodus-synthesis", "gamefaqs-synthesis-9572", "gamefaqs-walkthrough-9801"], verification: "partial" },
-  { id: "game-item.ore", name: "Ore", category: "consumable", sourceIds: ["gamefaqs-items-71891", "gamefaqs-enemy-list-71891", "gamefaqs-chocobo-hot-cold-71891", ...lindblumFirstVisitPickupSources, "rpgclassics-synthesis", "jegged-synthesis", "gamefaqs-the-aftermath-71891", "gamefaqs-frog-catching-71891", "jegged-catching-frogs", "cour89-mistodon-disc-2-3"], verification: "partial" },
+  { id: "game-item.ore", name: "Ore", category: "consumable", sourceIds: ["gamefaqs-items-71891", "gamefaqs-enemy-list-71891", "gamefaqs-chocobo-hot-cold-71891", "ffwiki-chocobo-hot-and-cold", ...lindblumFirstVisitPickupSources, "rpgclassics-synthesis", "jegged-synthesis", "gamefaqs-the-aftermath-71891", "gamefaqs-frog-catching-71891", "jegged-catching-frogs", "cour89-mistodon-disc-2-3"], verification: "partial" },
   { id: "game-item.anklet", name: "Anklet", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-shops-71891", "gamefaqs-desert-palace-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-treno-auction-71891", "jegged-returning-desert-palace", "rpgclassics-synthesis", "jegged-synthesis", "gorillawiki-treno-shops", "ffexodus-synthesis"], verification: "partial" },
   { id: "game-item.rebirth-ring", name: "Rebirth Ring", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-locations-54996", "gamefaqs-abilities-71891", "gamefaqs-card-tournament-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-aerial-exploration-71891", "gamefaqs-the-final-battle-71891", "gamefaqs-missables-21725", "jegged-treno-tournament", "jegged-chocographs", "jegged-kuja-necron-final-showdown", "rpgclassics-synthesis", "jegged-synthesis", "elitegrindlab-synthesis", "ffexodus-synthesis", "gamefaqs-perfect-game-41181"], verification: "partial" },
   { id: "game-item.protect-ring", name: "Protect Ring", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-ragtime-mouse-71891", "gamefaqs-on-the-high-seas-71891", "gamefaqs-nero-brothers-71891", "jegged-chocobo-mountain-cracks", "rpgsite-ragtime-mouse", "cour89-ragtime-quiz", "cavesofnarshe-nero-family", "rpgclassics-synthesis", "elitegrindlab-synthesis"], verification: "partial" },
@@ -4866,7 +4866,7 @@ export const gameItems: GameItem[] = ([
   { id: "game-item.glass-buckle", name: "Glass Buckle", category: "equipment", sourceIds: [...glassBuckleReferenceSources, "gorillawiki-treno-shops"], verification: "partial" },
   { id: "game-item.glass-armlet", name: "Glass Armlet", category: "equipment", sourceIds: [...glassArmletReferenceSources, "ffwiki-armor", "ffwiki-lindblum", "drslice-no-239-armory", "drslice-treno-armory", "drslice-alexandria-armory", "nyusuke-arm-gear", "drslice-lindblum-disc3-armory", "drslice-treno-disc3-armory", "gameclue-armlets", "gamefaqs-walkthrough-9801", "bradygames-ffix-official-guide", "ffdq-glass-armlet", "neoseeker-lindblum-shops", "neoseeker-treno-shops", "cour89-treno-shops", "cour89-lindblum-shops", "mrbittuot-glass-armlet", "papastew-ff9-armor", "kamigame-glass-armlet", "rapla-ff9-armor", "gorillawiki-treno-shops", "ffuniverse-ff9-guide", "ffsky-armor-shops", "game8-lindblum-rebuilt", "gamefaqs-item-ability-10332", "syumimania-armor-locations", "opatil-lindblum-disc1-shops", "opatil-lindblum-disc2-shops", "opatil-lindblum-disc3-shops", "opatil-treno-shops"], verification: "partial" },
   { id: "game-item.leather-wrist", name: "Leather Wrist", category: "equipment", sourceIds: [...new Set([...leatherWristReferenceSources, ...daliUndergroundSources, ...prisonCageViviStealPathSources])], verification: "partial" },
-  { id: "game-item.kupo-nut", name: "Kupo Nut", category: "key-item", sourceIds: [...burmeciaSources, ...lindblumFirstVisitPickupSources, "gamefaqs-kupo-nuts-71891", "gamefaqs-moogle-faq-23306", ...mountGulugSources], verification: "partial" },
+  { id: "game-item.kupo-nut", name: "Kupo Nut", category: "key-item", sourceIds: [...burmeciaSources, ...lindblumFirstVisitPickupSources, "gamefaqs-kupo-nuts-71891", "gamefaqs-moogle-faq-23306", ...mountGulugSources, "ffwiki-kupo-nut"], verification: "partial" },
   { id: "game-item.holy-bell", name: "Holy Bell", category: "key-item", sourceIds: grottoHolyBellSources, verification: "partial" },
   { id: "game-item.hi-potion", name: "Hi-Potion", category: "consumable", sourceIds: [...new Set([...earlyChocographTreasureSources, ...burmeciaSources, ...burmeciaArchPickupSources, ...observatoryMountainPickupSources, ...lindblumFirstVisitPickupSources, ...iifaTreeSources, ...ipsensMogshopReentrySources, "jegged-stiltzkin", ...oeilvertSources, ...iceCavernBossDropSources, "gamefaqs-enemy-list-71891", "jegged-bestiary-ogre", "gamefaqs-items-71891", "ffwiki-hi-potion", "ffdic-hi-potion", "gamefaqs-shops-71891", "icksmehl-shops-disc-1", "rpgclassics-shops", "questcompendium-lindblum", "questcompendium-dragons-gate", "ffwiki-shops", "strategywiki-lindblum", "ffuniverse-ff9-guide", "game8-hi-potion", "jinsoku-consumables", "cour89-mistodon-disc-2-3", "neoseeker-item-locations-182566", "bradygames-ffix-official-guide", "drslice-dragons-gate-disc2"])], verification: "partial" },
   { id: "game-item.shield-armor", name: "Shield Armor", category: "equipment", sourceIds: ["gamefaqs-equipment-33383", ...oeilvertSources, "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops"], verification: "partial" },
@@ -4997,10 +4997,10 @@ export const gameItems: GameItem[] = ([
   { id: "game-item.zorlin-shape", name: "Zorlin Shape", category: "equipment", sourceIds: [...disc4BlackCatRecipeSources, "drslice-daguerreo-armory", "elitegrindlab-daguerreo", "rapla-ff9-weapons", "rapla-ff9-shops-disc3-4", "gamerguides-four-shrines-terra", "gamefaqs-items-71891", "gamefaqs-equipment-33383", "cavesofnarshe-ff9-zorlin-shape", "ffwiki-zorlin-shape", "opatil-daguerreo-shops", "gamerswiki-limited-items", "piggyback-ffix-sample-pages"], verification: "partial" },
   { id: "game-item.dragons-claws", name: "Dragon's Claws", category: "equipment", sourceIds: [...new Set([...disc4BlackCatRecipeSources, "gamefaqs-items-71891", "gamefaqs-chocobo-hot-cold-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "jegged-abilities-flair", "gamefaqs-perfect-game-41181"])], verification: "partial" },
   { id: "game-item.rune-claws", name: "Rune Claws", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "gamefaqs-memoria-71891", "rpgclassics-abilities", "rpgclassics-weapons", "jegged-abilities-flair"], verification: "partial" },
-  { id: "game-item.venetia-shield", name: "Venetia Shield", category: "equipment", sourceIds: ["gamefaqs-equipment-33383", ...disc4BlackCatRecipeSources, "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "drslice-daguerreo-armory"], verification: "partial" },
+  { id: "game-item.venetia-shield", name: "Venetia Shield", category: "equipment", sourceIds: ["gamefaqs-equipment-33383", ...disc4BlackCatRecipeSources, "gamefaqs-items-71891", "gamefaqs-shops-71891", "rpgclassics-shops", "drslice-daguerreo-armory", "ffwiki-venetia-shield"], verification: "partial" },
   { id: "game-item.cross-helm", name: "Cross Helm", category: "equipment", sourceIds: [...disc4BlackCatRecipeSources, "gamefaqs-items-71891", "gamefaqs-equipment-33383", "gamefaqs-item-ability-10332", "gamefaqs-shops-71891", "rpgclassics-shops"], verification: "partial" },
   { id: "game-item.extension", name: "Extension", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-kupo-nuts-71891", "gamefaqs-chocobo-hot-cold-71891", "rpgclassics-synthesis", "gorillawiki-treno-shops", "ffexodus-synthesis"], verification: "partial" },
-  { id: "game-item.magician-robe", name: "Magician Robe", category: "equipment", sourceIds: ["cavesofnarshe-ff9-disc-4-map", ...disc4BlackCatRecipeSources, "gamefaqs-treno-auction-71891", "jegged-treno-auction", "gorillawiki-treno-shops", "ffexodus-synthesis", "icksmehl-shops-disc-4", "icksmehl-equipment-robes", "ffwiki-synthesis", "gamerswiki-synthesis", "ffmaster-robe-acquisition-list", "gamefaqs-equipment-33383", "gamefaqs-item-locations-54996"], verification: "partial" },
+  { id: "game-item.magician-robe", name: "Magician Robe", category: "equipment", sourceIds: ["cavesofnarshe-ff9-disc-4-map", ...disc4BlackCatRecipeSources, "gamefaqs-treno-auction-71891", "jegged-treno-auction", "gorillawiki-treno-shops", "ffexodus-synthesis", "icksmehl-shops-disc-4", "icksmehl-equipment-robes", "ffwiki-synthesis", "ffwiki-chocograph", "gamerswiki-synthesis", "ffmaster-robe-acquisition-list", "gamefaqs-equipment-33383", "gamefaqs-item-locations-54996"], verification: "partial" },
   { id: "game-item.promist-ring", name: "Promist Ring", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-treno-auction-71891", "gamefaqs-desert-palace-71891", "gamefaqs-on-the-high-seas-71891", "jegged-returning-desert-palace", "flactem-desert-palace", "rpgclassics-synthesis", "ffexodus-synthesis"], verification: "partial" },
   { id: "game-item.thief-gloves", name: "Thief Gloves", category: "equipment", sourceIds: ["gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-treno-auction-71891", "gamefaqs-on-the-high-seas-71891", "rpgclassics-synthesis", "ffexodus-synthesis"], verification: "partial" },
   { id: "game-item.circlet", name: "Circlet", category: "equipment", sourceIds: resolvedDisc4BlackCatRecipeSources, verification: "partial" },
@@ -5076,7 +5076,7 @@ export const gameItems: GameItem[] = ([
     ? { ...item, sourceIds: [...new Set([...item.sourceIds, "elitegrindlab-synthesis"])] }
     : item)
   .map((item) => chocographItemRewardItemIds.has(item.id)
-    ? { ...item, sourceIds: [...new Set([...item.sourceIds, chocographItemRewardSourceId])] }
+    ? { ...item, sourceIds: [...new Set([...item.sourceIds, chocographItemRewardSourceId, "ffwiki-chocograph"])] }
     : item)
   .map((item) => {
     const sourceIds = [...new Set(item.sourceIds)];
@@ -5104,7 +5104,7 @@ export const chocographItemRewardPaths: ItemAcquisitionPath[] = chocographItemRe
     conditions: `The GameFAQs PlayStation table lists ${reward.quantity} × ${item.name} in the one-time Chocograph #${map.number}: ${map.name} bundle (${chocographItemRewardBundleDescriptions[map.number]}). Reach the treasure at ${map.treasureLocation}. ${abilityNote}`,
     ...(reward.notes ? { notes: reward.notes } : {}),
     walkthroughObjectiveIds: reward.walkthroughObjectiveIds,
-    sourceIds: [chocographItemRewardSourceId],
+    sourceIds: [chocographItemRewardSourceId, "ffwiki-chocograph"],
   };
 });
 
@@ -9796,7 +9796,7 @@ const lindblumFirstVisitItemPaths: ItemAcquisitionPath[] = [
     availability: "single-use",
     conditions: "View Vivi's Shopping ATE at the Business District Air Cab station to receive the Kupo Nut Key Item.",
     walkthroughObjectiveIds: ["disc-1.lindblum.kupo-nut"],
-    sourceIds: ["gamefaqs-lindblum-71891"],
+    sourceIds: ["gamefaqs-lindblum-71891", "ffwiki-kupo-nut"],
   },
   {
     id: "item-path.disc-1.lindblum.master-hunter-festival-reward",
@@ -12846,7 +12846,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     shopName: "Mene's Hot & Cold Point Redemption",
     conditions: "Redeem 250 Hot & Cold points for one Ore. GameFAQs lists unlimited quantities at the redemption counter.",
     walkthroughObjectiveIds: ["disc-1.exploring-lindblum-kingdom.choco-recruit"],
-    sourceIds: ["gamefaqs-chocobo-hot-cold-71891"],
+    sourceIds: ["gamefaqs-chocobo-hot-cold-71891", "ffwiki-chocobo-hot-and-cold"],
   },
   {
     id: "item-path.disc-3.aerial-exploration.ore-jewel-extraction",
@@ -24301,7 +24301,7 @@ export const equipmentAbilityClaims: EquipmentAbilityClaim[] = [
   { id: "item-ability.chimera-armlet.add-status", itemId: "game-item.chimera-armlet", abilityName: "Add Status", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "jegged-arm-gear"] },
   { id: "item-ability.chimera-armlet.mug", itemId: "game-item.chimera-armlet", abilityName: "Mug", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "jegged-arm-gear"] },
   { id: "item-ability.silk-robe.ability-up", itemId: "game-item.silk-robe", abilityName: "Ability Up", verification: "partial", sourceIds: ["gamefaqs-cleyra-71891", "gamefaqs-abilities-71891", "cavesofnarshe-ff9-robes"] },
-  { id: "item-ability.trident.luna", itemId: "game-item.trident", abilityName: "Luna", verification: "partial", sourceIds: ["gamefaqs-preparing-to-leave-71891", "gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "piggyback-ffix-sample-pages"] },
+  { id: "item-ability.trident.luna", itemId: "game-item.trident", abilityName: "Luna", verification: "partial", sourceIds: ["gamefaqs-preparing-to-leave-71891", "gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "piggyback-ffix-sample-pages", "ffwiki-trident"] },
   { id: "item-ability.mythril-spear.reis-wind", itemId: "game-item.mythril-spear", abilityName: "Reis's Wind", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "gamefaqs-item-locations-54996", "piggyback-ffix-sample-pages"] },
   { id: "item-ability.lightning-staff.thundara", itemId: "game-item.lightning-staff", abilityName: "Thundara", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "gamefaqs-item-locations-54996", "piggyback-ffix-sample-pages"] },
   { id: "item-ability.lightning-staff.poison", itemId: "game-item.lightning-staff", abilityName: "Poison", verification: "partial", sourceIds: ["gamefaqs-items-71891", "gamefaqs-abilities-71891", "gamefaqs-item-locations-54996", "piggyback-ffix-sample-pages"] },
@@ -24321,7 +24321,7 @@ export const equipmentAbilityClaims: EquipmentAbilityClaim[] = [
   { id: "item-ability.diamond-armor.ability-up", itemId: "game-item.diamond-armor", abilityName: "Ability Up", verification: "partial", sourceIds: ["gamefaqs-items-71891", "rpgclassics-armor"] },
   { id: "item-ability.diamond-sword.power-break", itemId: "game-item.diamond-sword", abilityName: "Power Break", verification: "partial", sourceIds: ["gamefaqs-preparing-to-leave-71891", "gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "piggyback-ffix-sample-pages"] },
   { id: "item-ability.flame-saber.magic-break", itemId: "game-item.flame-saber", abilityName: "Magic Break", verification: "partial", sourceIds: ["gamefaqs-preparing-to-leave-71891", "gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "rpgclassics-weapons", "piggyback-ffix-sample-pages"] },
-  { id: "item-ability.heavy-lance.six-dragons", itemId: "game-item.heavy-lance", abilityName: "Six Dragons", verification: "partial", sourceIds: ["gamefaqs-preparing-to-leave-71891", "gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "rpgclassics-weapons", "piggyback-ffix-sample-pages"] },
+  { id: "item-ability.heavy-lance.six-dragons", itemId: "game-item.heavy-lance", abilityName: "Six Dragons", verification: "partial", sourceIds: ["gamefaqs-preparing-to-leave-71891", "gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "rpgclassics-weapons", "piggyback-ffix-sample-pages", "ffwiki-six-dragons"] },
   { id: "item-ability.scissor-fangs.aura", itemId: "game-item.scissor-fangs", abilityName: "Aura", verification: "partial", sourceIds: ["gamefaqs-equipment-33383", "gamefaqs-abilities-71891", "rpgclassics-abilities", "rpgclassics-weapons"] },
   { id: "item-ability.scissor-fangs.counter", itemId: "game-item.scissor-fangs", abilityName: "Counter", verification: "partial", sourceIds: ["gamefaqs-equipment-33383", "gamefaqs-abilities-71891", "rpgclassics-abilities", "rpgclassics-weapons"] },
   { id: "item-ability.tiger-fangs.revive", itemId: "game-item.tiger-fangs", abilityName: "Revive", verification: "partial", sourceIds: ["gamefaqs-equipment-33383", "gamefaqs-abilities-71891", "rpgclassics-abilities", "rpgclassics-weapons", "ffwiki-tiger-fangs", "neoseeker-item-locations-182566", "kamigame-tiger-fangs", "jegged-fist-weapons"] },

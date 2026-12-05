@@ -3652,5 +3652,40 @@ export const sourceLinks: SourceLink[] = [
     "id": "ffonline-south-gate-summit-station",
     "title": "South Gate — Summit Station — Final Fantasy IX",
     "url": "https://ffonline.com/ff9/world/South-Gate-Summit-Station"
+  },
+  {
+    "id": "ffwiki-chocograph",
+    "title": "Chocograph — Final Fantasy IX",
+    "url": "https://finalfantasy.fandom.com/wiki/Chocograph"
+  },
+  {
+    "id": "ffwiki-chocobo-hot-and-cold",
+    "title": "Chocobo Hot and Cold — Final Fantasy IX",
+    "url": "https://finalfantasy.fandom.com/wiki/Chocobo_Hot_and_Cold"
+  },
+  {
+    "id": "ffwiki-venetia-shield",
+    "title": "Venetia Shield (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Venetia_Shield_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-kupo-nut",
+    "title": "Kupo Nut — Final Fantasy IX",
+    "url": "https://finalfantasy.fandom.com/wiki/Kupo_Nut"
+  },
+  {
+    "id": "ffwiki-level-grinding",
+    "title": "Level grinding — Final Fantasy IX",
+    "url": "https://finalfantasy.fandom.com/wiki/Level_grinding#Final_Fantasy_IX"
+  },
+  {
+    "id": "ffwiki-trident",
+    "title": "Trident (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Trident_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-six-dragons",
+    "title": "Six Dragons — Final Fantasy IX",
+    "url": "https://finalfantasy.fandom.com/wiki/Six_Dragons"
   }
 ];
