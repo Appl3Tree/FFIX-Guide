@@ -1489,6 +1489,31 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://finalfantasy.fandom.com/wiki/Wyerd_(Final_Fantasy_IX)"
   },
   {
+    "id": "ffwiki-goblin",
+    "title": "Goblin (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Goblin_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-carve-spider",
+    "title": "Carve Spider (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Carve_Spider_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-mu",
+    "title": "Mu (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Mu_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-python",
+    "title": "Python (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Python_(Final_Fantasy_IX)"
+  },
+  {
+    "id": "ffwiki-vice",
+    "title": "Vice (Final Fantasy IX)",
+    "url": "https://finalfantasy.fandom.com/wiki/Vice_(Final_Fantasy_IX)"
+  },
+  {
     "id": "ffwiki-ralvurahva",
     "title": "Ralvurahva",
     "url": "https://finalfantasy.fandom.com/wiki/Ralvurahva"

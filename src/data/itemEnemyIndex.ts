@@ -587,7 +587,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-evil-forest-71891",
       "jegged-evil-forest",
-      "elitegrindlab-evil-forest"
+      "elitegrindlab-evil-forest",
+      "ffwiki-goblin"
     ],
     "encounterIds": [
       "encounter.evil-forest.random-pool",
@@ -3532,7 +3533,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-ice-cavern-71891",
       "jegged-ice-cavern",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-carve-spider"
     ],
     "encounterIds": [
       "encounter.nolrich-heights.world-map-pool",
@@ -3626,7 +3628,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-ice-cavern",
       "gamefaqs-abilities-71891",
       "gamefaqs-evil-forest-71891",
-      "jegged-evil-forest"
+      "jegged-evil-forest",
+      "ffwiki-mu"
     ],
     "encounterIds": [
       "encounter.nolrich-heights.world-map-pool",
@@ -3714,7 +3717,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-ice-cavern",
       "gamefaqs-abilities-71891",
       "gamefaqs-evil-forest-71891",
-      "jegged-evil-forest"
+      "jegged-evil-forest",
+      "ffwiki-python"
     ],
     "encounterIds": [
       "encounter.nolrich-heights.world-map-pool",
@@ -3890,7 +3894,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamerguides-dali",
       "cavesofnarshe-dali-walkthrough",
       "elitegrindlab-dali",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-vice"
     ],
     "encounterIds": [
       "encounter.dali-underground.random-pool",
@@ -10656,7 +10661,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-friendly-creatures-71891",
       "gamefaqs-walkthrough-71891",
       "flactem-friendly-monsters",
-      "jegged-friendly-monsters"
+      "jegged-friendly-monsters",
+      "ffwiki-mu"
     ],
     "encounterIds": [
       "encounter.nolrich-heights.friendly-mu",
@@ -10683,7 +10689,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-journey-to-treno-71891",
       "gamerguides-summit-station",
       "flactem-friendly-monsters",
-      "jegged-friendly-monsters"
+      "jegged-friendly-monsters",
+      "ffwiki-ghost"
     ],
     "encounterIds": [
       "encounter.bentini-heights.friendly-ghost",

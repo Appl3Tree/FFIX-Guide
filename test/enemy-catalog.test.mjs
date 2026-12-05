@@ -1324,6 +1324,40 @@ test("Final Fantasy Wiki cross-checks early ordinary-enemy stats without inferri
     }
   }
 });
+test("Final Fantasy Wiki cross-checks Nolrich, Dali, and Friendly Mu/Ghost stats while preserving Carve Spider HP dispute and AP boundaries", () => {
+  const checks = [
+    ["enemy.goblin", "ffwiki-goblin", [["level", 5], ["HP", 33], ["MP", 172], ["EXP", 23], ["Gil", 88]], 1],
+    ["enemy.carve-spider", "ffwiki-carve-spider", [["level", 3], ["MP", 199], ["EXP", 48], ["Gil", 124]], 1],
+    ["enemy.mu", "ffwiki-mu", [["level", 2], ["HP", 77], ["MP", 183], ["EXP", 34], ["Gil", 104]], 1],
+    ["enemy.python", "ffwiki-python", [["level", 2], ["HP", 75], ["MP", 184], ["EXP", 40], ["Gil", 106]], 1],
+    ["enemy.ghost", "ffwiki-ghost", [["level", 4], ["HP", 118], ["MP", 9999], ["EXP", 48], ["Gil", 126]], 1],
+    ["enemy.vice", "ffwiki-vice", [["level", 4], ["HP", 129], ["MP", 209], ["EXP", 48], ["Gil", 128]], 1],
+    ["enemy.skeleton", "ffwiki-skeleton", [["level", 8], ["HP", 400], ["MP", 293], ["EXP", 104], ["Gil", 209]], 1],
+    ["enemy.friendly-mu", "ffwiki-mu", [["level", 2], ["MP", 186], ["EXP", 0], ["Gil", 0]], 10],
+    ["enemy.friendly-ghost", "ffwiki-ghost", [["level", 8], ["MP", 293], ["EXP", 0], ["Gil", 0]], 10],
+  ];
+  for (const [enemyId, sourceId, stats, singleAp] of checks) {
+    const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    assert.ok(enemy?.sourceIds.includes(sourceId), `${enemyId} omits ${sourceId}`);
+    for (const [field, value] of stats) {
+      const claim = enemy?.stats.find((entry) => entry.field === field && entry.value === value);
+      assert.equal(claim?.verification, "cross-checked", `${enemyId} ${field}`);
+      assert.ok(claim?.sourceIds.includes(sourceId), `${enemyId} ${field} omits ${sourceId}`);
+    }
+    const apClaim = enemy?.stats.find((entry) => entry.field === "AP" && entry.value === singleAp);
+    assert.equal(apClaim?.verification, "single-source", `${enemyId} AP should remain single-source`);
+    assert.ok(!apClaim?.sourceIds.includes(sourceId), `${enemyId} AP should omit ${sourceId}`);
+  }
+  const carveSpider = enemyRecords.find((entry) => entry.id === "enemy.carve-spider");
+  assert.ok(carveSpider?.stats.some((entry) => entry.field === "HP" && entry.value === 129 && entry.verification === "disputed"));
+  assert.ok(carveSpider?.stats.some((entry) => entry.field === "HP" && entry.value === 123 && entry.verification === "disputed" && entry.sourceIds.includes("ffwiki-carve-spider")));
+  const friendlyMuHp = enemyRecords.find((entry) => entry.id === "enemy.friendly-mu")?.stats.find((entry) => entry.field === "HP" && entry.value === 78);
+  assert.equal(friendlyMuHp?.verification, "single-source");
+  assert.ok(friendlyMuHp?.sourceIds.includes("ffwiki-mu"));
+  const friendlyGhostHp = enemyRecords.find((entry) => entry.id === "enemy.friendly-ghost")?.stats.find((entry) => entry.field === "HP" && entry.value === 347);
+  assert.equal(friendlyGhostHp?.verification, "single-source");
+  assert.ok(friendlyGhostHp?.sourceIds.includes("ffwiki-ghost"));
+});
 test("remaining single-source boss stats stay single-source only where published tables omit the field", () => {
   const blackWaltz2 = enemyRecords.find((entry) => entry.id === "enemy.black-waltz-2");
   const ap = blackWaltz2?.stats.find((entry) => entry.field === "AP" && entry.value === 5);

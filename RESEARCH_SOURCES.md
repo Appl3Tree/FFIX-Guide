@@ -1,3 +1,9 @@
+## Nolrich, Dali, and Friendly Mu/Ghost Final Fantasy Wiki stat cross-check (2026-12-04)
+
+- Registered Final Fantasy Wiki pages for [Goblin](https://finalfantasy.fandom.com/wiki/Goblin_(Final_Fantasy_IX)), [Carve Spider](https://finalfantasy.fandom.com/wiki/Carve_Spider_(Final_Fantasy_IX)), [Mu](https://finalfantasy.fandom.com/wiki/Mu_(Final_Fantasy_IX)), [Python](https://finalfantasy.fandom.com/wiki/Python_(Final_Fantasy_IX)), and [Vice](https://finalfantasy.fandom.com/wiki/Vice_(Final_Fantasy_IX)), and directly retrieved the already-registered [Ghost](https://finalfantasy.fandom.com/wiki/Ghost_(Final_Fantasy_IX)) and [Skeleton](https://finalfantasy.fandom.com/wiki/Skeleton_(Final_Fantasy_IX)) pages.
+- Cross-checked 42 displayed core stats across nine records (Goblin, Carve Spider, Mu, Python, Ghost, Vice, Skeleton, Friendly Mu, and Friendly Ghost). Preserved Carve Spider's `129` (GameFAQs) vs `123` (Final Fantasy Wiki) HP disagreement as `disputed`, and added single-source Friendly HP values (`78` for Friendly Mu, `347` for Friendly Ghost).
+- Kept AP `single-source` across all nine records because the inspected stat boxes omit AP (and Skeleton displays a `1–2` range rather than an exact `1`). Skeleton's Dali location omission remains preserved as conflict evidence, and no gameplay or current-release behavior was inferred.
+
 ## Early ordinary-enemy Final Fantasy Wiki stat cross-check (2026-12-04)
 
 - Registered Final Fantasy Wiki pages for [Dendrobium](https://finalfantasy.fandom.com/wiki/Dendrobium_(Final_Fantasy_IX)), [Fang](https://finalfantasy.fandom.com/wiki/Fang_(Final_Fantasy_IX_enemy)), [Plant Spider](https://finalfantasy.fandom.com/wiki/Plant_Spider_(Final_Fantasy_IX)), [Cave Imp](https://finalfantasy.fandom.com/wiki/Cave_Imp), [Flan](https://finalfantasy.fandom.com/wiki/Flan_(Final_Fantasy_IX)), and [Wyerd](https://finalfantasy.fandom.com/wiki/Wyerd_(Final_Fantasy_IX)).

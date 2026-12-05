@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-04
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** B04 early ordinary-enemy stat cross-check (6 enemies; 307/307 tests)
+- **Latest content/QA milestone:** B04 Nolrich/Dali/Friendly ordinary-enemy stat cross-check (9 enemies; 308/308 tests)
 
 ## Goal and constraints
 
@@ -18,15 +18,15 @@ The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.gi
 
 ## Latest completed content and verification work
 
-1. **Early ordinary enemies:** Registered Final Fantasy Wiki pages for Dendrobium, early Fang, Plant Spider, Cave Imp, Flan, and Wyerd. Cross-checked 31 displayed core stats; AP remains single-source for the five pages that omit it, while Wyerd's displayed AP is independently corroborated.
-2. **Source boundaries:** Kept the new pages stat-only. Existing GameFAQs loot tiers, route placement, and strategy roles remain unchanged; no gameplay or current-release behavior was inferred.
-3. **Verification:** Regenerated references. Full verification passes: 307/307 tests, lint, typecheck, 0-error audit (191 warnings; 688 sources; 802/802 loot slots), build, and diff check.
+1. **Nolrich, Dali, and Friendly Mu/Ghost:** Registered five Final Fantasy Wiki pages (`ffwiki-goblin`, `ffwiki-carve-spider`, `ffwiki-mu`, `ffwiki-python`, `ffwiki-vice`; 693 sources) and reopened `ffwiki-ghost` and `ffwiki-skeleton` via direct retrieval. Cross-checked 42 displayed core stats across nine records (Goblin, Carve Spider, Mu, Python, Ghost, Vice, Skeleton, Friendly Mu, and Friendly Ghost).
+2. **Conflicts and boundaries:** Preserved Carve Spider's published HP conflict (`129` GameFAQs vs `123` Final Fantasy Wiki) as `disputed`. Added single-source HP claims for Friendly Mu (`78`) and Friendly Ghost (`347`) from their stat boxes. Kept AP `single-source` on all nine records where the inspected stat boxes omit AP or print a range (`1–2` for Skeleton).
+3. **Verification:** Regenerated references. Full verification passes: 308/308 tests, lint, typecheck, 0-error audit (191 warnings; 693 sources; 802/802 loot slots), build, and diff check.
 
 ### Previous milestone
 
-1. **Black Waltz 2 AP:** Reopened the already-registered `ffwiki-black-waltz-2` table and cross-checked its 5 AP claim. The source note now records the page's full numeric profile.
-2. **Eight intentional boundaries:** Exhaustively audited the remaining boss `single-source` claims. Masked Man, Prison Cage (Vivi), Plant Brain, and Deathguise pages omit AP. Griffin, Amdusias, Catoblepas, and Behemoth arena MP claims come from the same combined arena/ordinary-form wiki pages; the matching ordinary records are not independent publications. These eight claims remain `single-source` by design and now have a regression guard.
-3. **Verification:** Regenerated references. Full verification passes: 306/306 tests, lint, typecheck, 0-error audit (191 warnings; 682 sources; 802/802 loot slots), build, and diff check.
+1. **Early ordinary enemies:** Registered Final Fantasy Wiki pages for Dendrobium, early Fang, Plant Spider, Cave Imp, Flan, and Wyerd. Cross-checked 31 displayed core stats; AP remains single-source for the five pages that omit it, while Wyerd's displayed AP is independently corroborated.
+2. **Source boundaries:** Kept the new pages stat-only. Existing GameFAQs loot tiers, route placement, and strategy roles remain unchanged; no gameplay or current-release behavior was inferred.
+3. **Verification:** Regenerated references. Full verification passes: 307/307 tests, lint, typecheck, 0-error audit (191 warnings; 688 sources; 802/802 loot slots), build, and diff check.
 
 ## Checks already run
 
@@ -34,7 +34,7 @@ The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.gi
 - `npm run audit:data` — passed (0 errors, 191 coverage warnings; 802/802 enemy item slots linked).
 - `npm run typecheck` — passed.
 - `npm run lint` — passed.
-- `npm test` — passed (306/306 tests, 0 failures).
+- `npm test` — passed (308/308 tests, 0 failures).
 - `npm run build` — passed (main 1,043.91 kB / 255.17 kB gzip; existing large-chunk advisory remains).
 - `git diff --check` — passed.
 - Live Chromium background-inertness proof — passed at 320 px: main column inert while drawer open; inert removed and opener focus restored after Escape and scrim close; zero axe violations/overflow.
