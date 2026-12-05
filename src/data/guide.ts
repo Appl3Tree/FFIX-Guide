@@ -231,6 +231,11 @@ const chocographCollectionObjectives: GameObjective[] = [
   },
 ];
 
+const achievementObjectiveChapterIds = new Map(
+  [...steamAchievements, ...ps4Trophies, ...xboxAchievements, ...iosAchievements, ...androidAchievements]
+    .map((achievement) => [achievement.objectiveId, achievement.guideChapterIds ?? []]),
+);
+
 const objectiveRecords: GameObjective[] = [
   ...chocographCollectionObjectives,
   ...tetraMasterCardObjectives,
@@ -4075,6 +4080,7 @@ const objectiveRecords: GameObjective[] = [
     title: `Mark Steam achievement unlocked: ${achievement.name}`,
     category: "achievement",
     sourceIds: ["steam-achievements"],
+    chapterIds: achievementObjectiveChapterIds.get(achievement.objectiveId),
     achievementPlatforms: ["steam"],
     profileIds: ["achievements", "custom"],
     verification: "partial",
@@ -4084,6 +4090,7 @@ const objectiveRecords: GameObjective[] = [
     title: `Mark PS4 trophy unlocked: ${achievement.name}`,
     category: "achievement",
     sourceIds: [achievement.sourceId],
+    chapterIds: achievementObjectiveChapterIds.get(achievement.objectiveId),
     achievementPlatforms: ["ps4"],
     profileIds: ["achievements", "custom"],
     verification: "partial",
@@ -4093,6 +4100,7 @@ const objectiveRecords: GameObjective[] = [
     title: `Mark Xbox achievement unlocked: ${achievement.name}`,
     category: "achievement",
     sourceIds: [achievement.sourceId],
+    chapterIds: achievementObjectiveChapterIds.get(achievement.objectiveId),
     achievementPlatforms: ["xbox"],
     profileIds: ["achievements", "custom"],
     verification: "partial",
@@ -4102,6 +4110,7 @@ const objectiveRecords: GameObjective[] = [
     title: `Mark iOS Game Center achievement unlocked: ${achievement.name}`,
     category: "achievement",
     sourceIds: [achievement.sourceId],
+    chapterIds: achievementObjectiveChapterIds.get(achievement.objectiveId),
     achievementPlatforms: ["ios"],
     profileIds: ["achievements", "custom"],
     verification: "partial",
@@ -4111,6 +4120,7 @@ const objectiveRecords: GameObjective[] = [
     title: `Mark Android Google Play achievement unlocked: ${achievement.name}`,
     category: "achievement",
     sourceIds: [achievement.sourceId],
+    chapterIds: achievementObjectiveChapterIds.get(achievement.objectiveId),
     achievementPlatforms: ["android"],
     profileIds: ["achievements", "custom"],
     verification: "partial",

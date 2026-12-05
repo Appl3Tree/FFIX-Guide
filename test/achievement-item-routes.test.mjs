@@ -46,6 +46,19 @@ test("equipment and Hippaul achievements map to their source-backed routes on ev
     }
   }
 });
+test("platform achievement progress objectives inherit their catalog chapter pointers", () => {
+  const objectivesById = new Map(objectives.map((objective) => [objective.id, objective]));
+  for (const [platform, catalog] of catalogs) {
+    for (const achievement of catalog) {
+      assert.deepEqual(
+        objectivesById.get(achievement.objectiveId)?.chapterIds ?? [],
+        achievement.guideChapterIds ?? [],
+        `${platform} ${achievement.id}`,
+      );
+    }
+  }
+});
+
 
 test("item routes point to the correct Chocobo, Mountain Crack, and Hippaul objectives", () => {
   const expectedPaths = [

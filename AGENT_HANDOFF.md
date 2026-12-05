@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-04
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** B04/B05 Kraken body loot identity reconciliation (76/76 focused tests passing)
+- **Latest content/QA milestone:** B06 achievement objective chapter propagation (356 records guarded)
 
 ## Goal and constraints
 
@@ -14,13 +14,13 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 ## Remote and local state
 
-The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `78d7839`. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `a9a0e2f` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
 ## Latest completed content and verification work
 
-1. **Kraken body provenance:** Added `rpgclassics-kraken-bestiary` identity evidence to all seven item-bearing Kraken body slots: three steals and four drops. GameFAQs remains the exact slot-tier source; Opa-Til and Jegged retain rate/rarity scope.
-2. **Source register and guards:** Expanded the H–M source note, data-audit invariant, and enemy-catalog regression. Tentacle HP/side-loot conflicts remain separate and unchanged.
-3. **Scope:** Existing acquisition paths already cited RPGClassics, so catalog counts, availability, and encounter scope are unchanged. No gameplay/current-release verification occurred.
+1. **Achievement objective chapters (`src/data/guide.ts`):** All 356 Steam/PS4/Xbox/iOS/Android progress objectives inherit their achievement record's `guideChapterIds`, closing the prior chapterless-progress-object gap.
+2. **Scope:** Existing `guideObjectiveIds`, route notes, criteria, platform applicability, and source records remain unchanged. Entries with only shared-objective pointers intentionally retain no duplicate chapter list.
+3. **Guards:** Data audit and `achievement-item-routes` regression require exact chapter parity for every platform catalog record. No release-specific unlock behavior was inferred.
 
 ## Checks already run
 

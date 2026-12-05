@@ -1,3 +1,5 @@
+**Latest B06 achievement objective chapter propagation (2026-12-04):** Added catalog chapter pointers to all 356 platform-specific achievement progress objectives, enabling chapter-aware filtering/navigation without changing criteria or platform applicability. Audit and regression checks require exact catalog/objective parity.
+
 **Latest B10 local sync verification (2026-12-04):** Cloud schema/reconciliation tests pass 14/14. The Firestore Rules emulator test could not start because Java is unavailable, so prior 5/5 emulator evidence is not claimed as current. Production Firebase authentication, deployed Rules, account isolation, and physical multi-device acceptance remain blocked on owner setup.
 
 **Latest B09 lazy Reference browser smoke (2026-12-04):** Verified all seven views at desktop width and the fully expanded lazy 100-card tracker at 320×800 with no horizontal overflow; all 100 controls rendered, reduced-motion matched, and main/nav landmarks were present. The pinned Playwright browser for the automated axe/reflow matrix is not cached; true zoom, screen-reader, and device review remain open.

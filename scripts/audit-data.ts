@@ -4494,6 +4494,9 @@ for (const { platform, records, expectedCount } of achievementCatalogs) {
     const objective = objectives.find((item) => item.id === achievement.objectiveId);
     if (!objective) errors.push(`${platform} achievement ${achievement.id} references unknown progress objective ${achievement.objectiveId}.`);
     else if (!objective.achievementPlatforms?.includes(platform)) errors.push(`${platform} achievement ${achievement.id} objective is not marked for ${platform}.`);
+    else if (JSON.stringify(objective.chapterIds ?? []) !== JSON.stringify(achievement.guideChapterIds ?? [])) {
+      errors.push(`${platform} achievement ${achievement.id} objective must inherit its guide chapter pointers.`);
+    }
     if (!achievement.name.trim() || !achievement.criteria.trim()) errors.push(`${platform} achievement ${achievement.id} needs a name and criteria.`);
     if (!sourceIds.has(achievement.sourceId)) errors.push(`${platform} achievement ${achievement.id} references unknown source ${achievement.sourceId}.`);
     for (const objectiveId of achievement.guideObjectiveIds ?? []) {
