@@ -4622,7 +4622,7 @@ test("Gunitas Basin's North Gate/Melda Arch pickups and Potion shop stay distinc
   const expected = [
     ["item-path.disc-1.ice-cavern.north-gate-eye-drops-chest", "game-item.eye-drops", "chest", "single-use", pickupSources],
     ["item-path.disc-1.ice-cavern.north-gate-potion-chest", "game-item.potion", "chest", "single-use", pickupSources],
-    ["item-path.disc-1.ice-cavern.north-gate-potion-shop", "game-item.potion", "shop", "window-unverified", shopSources],
+    ["item-path.disc-1.ice-cavern.north-gate-potion-shop", "game-item.potion", "shop", "limited-window", shopSources],
   ];
   const objective = objectives.find((entry) => entry.id === objectiveId);
   const chapter = walkthroughChapters.find((entry) => entry.areaId === "disc-1.ice-cavern");
@@ -4661,6 +4661,8 @@ test("Gunitas Basin's North Gate/Melda Arch pickups and Potion shop stay distinc
   assert.equal(meldaPotion?.shopId, "north-gate.melda-arch-shop");
   assert.equal(meldaPotion?.shopName, "Melda Arch Shop");
   assert.deepEqual(meldaPotion?.cost, { currency: "gil", amount: 50 });
+  assert.match(meldaPotion?.notes ?? "", /source-reported limited window/);
+  assert.match(meldaPotion?.notes ?? "", /precise final transaction cutoff.*newer-release parity/);
 });
 
 test("Black Waltz 2's guaranteed and chance-based Ether drops have separate sourced paths", () => {

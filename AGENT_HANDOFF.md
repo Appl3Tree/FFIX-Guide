@@ -16,6 +16,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `e79f21f` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
+## Latest North Gate Potion window milestone
+
+Reclassified the Disc I North Gate/Melda Arch 50-Gil Potion route from `window-unverified` to `limited-window`. Kouryaku.red directly places the attendant interaction before Ice Cavern, while GameFAQs Shops and Icksmehl's Disc I table support the item and price. This resolves the modeled Disc I opportunity only: Disc II table coverage conflicts, exact final access remains unknown, and newer-release parity is unverified. No item-loss warning is added because Potion has later repeatable sources. FFIX remains uninstalled with no CrossOver or gameplay access.
+
 ## Latest Sand Golem body/Core milestone
 
 Split the prior combined Sand Golem record into the body and its targetable Core component. The body now retains its own 342 HP, 677 EXP, 2 AP, 589 Gil, six item-bearing slots, and battle rewards; the Core retains 1,091 HP, zero individual rewards, five item-bearing slots, and the battle-ending target semantics. Every modeled Sand Golem formation includes both linked records without presenting the Core as an independent random spawn. Added six Cleyra Trunk routes and exact source provenance. Current totals: 188 partial enemies, 252 encounters, 880/880 linked item slots, 2,493 item paths, and 803 sources. FFIX remains uninstalled with no CrossOver or gameplay access.

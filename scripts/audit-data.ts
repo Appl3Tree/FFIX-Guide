@@ -6833,7 +6833,7 @@ const gunitasNorthGateSection = walkthroughChapters.find((chapter) => chapter.ar
 const gunitasNorthGatePaths = [
   ["item-path.disc-1.ice-cavern.north-gate-eye-drops-chest", "game-item.eye-drops", "chest", "single-use", gunitasNorthGatePickupSources],
   ["item-path.disc-1.ice-cavern.north-gate-potion-chest", "game-item.potion", "chest", "single-use", gunitasNorthGatePotionPickupSources],
-  ["item-path.disc-1.ice-cavern.north-gate-potion-shop", "game-item.potion", "shop", "window-unverified", gunitasNorthGateShopSources],
+  ["item-path.disc-1.ice-cavern.north-gate-potion-shop", "game-item.potion", "shop", "limited-window", gunitasNorthGateShopSources],
 ];
 const gunitasNorthGateWalkthroughSteps = [
   gunitasNorthGateSection?.steps.find((step) => step.id === "north-gate-eye-drops"),
@@ -6859,8 +6859,8 @@ if (!gunitasNorthGateObjective || gunitasNorthGateObjective.category !== "explor
   !gunitasNorthGateWalkthroughSteps[2]?.text.includes("50 Gil") ||
   !gunitasNorthGateWalkthroughSteps[2].detail?.includes("Disc I table") ||
   !gunitasNorthGateWalkthroughSteps[2].detail?.includes("Disc II map") ||
-  !gunitasNorthGateWalkthroughSteps[2].detail.includes("Cour89 says the gate stays shut") ||
-  !gunitasNorthGateWalkthroughSteps[2].detail.includes("both become inaccessible on Disc IV") ||
+  !gunitasNorthGateWalkthroughSteps[2].detail?.includes("both arch areas become inaccessible on Disc IV") ||
+  !gunitasNorthGateWalkthroughSteps[2].detail?.includes("Exact last access and newer-release parity remain unverified") ||
   gunitasNorthGateWalkthroughSteps.some((step) => !step?.objectiveIds?.includes(gunitasNorthGateObjectiveId)) ||
   gunitasNorthGatePaths.some(([pathId, itemId, method, availability, requiredSources]) => {
     const path = itemAcquisitionPaths.find((candidate) => candidate.id === pathId);
@@ -6872,10 +6872,11 @@ if (!gunitasNorthGateObjective || gunitasNorthGateObjective.category !== "explor
   }) ||
   itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.ice-cavern.north-gate-potion-shop")?.cost?.amount !== 50 ||
   itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.ice-cavern.north-gate-potion-shop")?.shopName !== "Melda Arch Shop" ||
+  !itemAcquisitionPaths.find((path) => path.id === "item-path.disc-1.ice-cavern.north-gate-potion-shop")?.notes?.includes("source-reported limited window") ||
   !gamefaqsPotionLocationSource?.notes.includes("lists North Gate under Find, not Shops") ||
   !evilForestToIceCavernEdge?.summary.includes("North Gate/Melda Arch") ||
   !evilForestToIceCavernEdge.sourceIds.includes("rpgclassics-ice-cavern")) {
-  errors.push("Gunitas Basin's optional North Gate/Melda Arch must distinguish the Dali-side South Gate, record Cour89's source-reported Disc IV area cutoff without inventing Disc II shop stock, and link both pickups and the unverified 50-Gil Potion shop to their sources and checklist.");
+  errors.push("Gunitas Basin's optional North Gate/Melda Arch must distinguish the Dali-side South Gate, preserve the source-reported Disc I Potion window and unresolved later cutoff/release parity, and link both pickups and the 50-Gil shop to their sources and checklist.");
 }
 const iceCavernChestPaths = [
   ["item-path.disc-1.ice-cavern.tent-chest", "game-item.tent"],

@@ -1,3 +1,9 @@
+## North Gate Potion seller-window resolution (2026-12-05)
+
+- Reconciled the existing Kouryaku.red Disc I route with GameFAQs Shops and Icksmehl's Disc I North Gate table. Together they support the pre-Ice-Cavern interaction and 50-Gil Potion sale.
+- Changed only the modeled Disc I path to `limited-window`. Icksmehl omits North Gate from its Disc II table while Caves of Narshe lists it, so later access, precise final transaction timing, and newer-release parity remain unresolved.
+- Did not add a missable cutoff: Potion remains available from later repeatable sellers. No gameplay or CrossOver access occurred.
+
 ## Sand Golem body/Core split (2026-12-05)
 
 - Registered and read the separate Final Fantasy Wiki Sand Golem body template and retained the existing Core template (803 total sources).

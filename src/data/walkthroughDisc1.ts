@@ -498,7 +498,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "north-gate-potion-shop",
             kind: "optional",
             text: "At the gate, choose to listen and call out to the attendant. The Melda Arch shop lists Potions for 50 Gil; buy one if you want extra healing supplies.",
-            detail: "This is the small Melda Arch seller, separate from the later South Gate/Dali Gate shop. Kouryaku.red's Disc I walkthrough gives the inspect/listen/call-out/purchase sequence and says later purchases use a shorter interaction. Icksmehl's Disc I table labels it Nordentor and lists Potion for 50 Gil. Its Disc II table lists Südentor but omits Nordentor, while Caves of Narshe's Disc II map lists North Gate; this published-table conflict leaves Disc II access and newer-release stock unresolved. Cour89 says the gate stays shut, the two arch areas are separate, and both become inaccessible on Disc IV; this is source-reported area timing, not a disc-labeled shop-stock table or tested build.",
+            detail: "This is the small Melda Arch seller, separate from the later South Gate/Dali Gate shop. Kouryaku.red places the interaction on the Disc I route before Ice Cavern and gives the inspect/listen/call-out/purchase sequence; GameFAQs Shops and Icksmehl's Disc I table support the 50-Gil Potion sale, so this first-visit opportunity is source-reported rather than a candidate. Later access remains disputed: Icksmehl's Disc II table lists Südentor but omits Nordentor, while Caves of Narshe's Disc II map lists North Gate. Cour89 says both arch areas become inaccessible on Disc IV. Exact last access and newer-release parity remain unverified.",
             objectiveIds: ["disc-1.ice-cavern.north-gate-detour"],
           },
         ],
