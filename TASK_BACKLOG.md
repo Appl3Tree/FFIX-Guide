@@ -1600,10 +1600,10 @@ Alexandria North Street count review: added Kyokugen's Japanese town map, which 
 - **Milestone update (2026-10-28):** Reduced redundant CI work in `.github/workflows/deploy.yml`: removed standalone TypeScript and data-audit steps because `npm run build` already runs both; separated concurrency groups by PR/ref and cancel only superseded pull-request validation, keeping main and manual deployment runs uncancelled. The Pages triggers and deployment jobs remain intact. Validation: `npm run lint`, `npm test` (125/125), and `npm run build` pass; build includes TypeScript and the data audit (0 errors; 189 coverage warnings). Coverage remains 44 chapters, 143 missables, 871 objectives, 450 sources, and 103 cutoff windows; catalog remains 245 items, 1,598 paths, 60 recipes, 135 inventory targets, and 262 ability claims. Production bundle: 2,634.49 kB JavaScript (635.09 kB gzip), 61.11 kB CSS (12.91 kB gzip); Vite's chunk-size advisory remains. Workflow YAML parses locally and `git diff --check` passes. No GitHub Actions run, push, or deployment was triggered.
 
 - **Priority:** Required for public delivery
-- **Status:** Blocked on repository owner setup
+- **Status:** Blocked on owner enabling GitHub Pages and authorizing publication of reviewed local commits
 - **Owner:** Codex and user
-- **Current evidence:** GitHub Pages workflow and base path exist locally. Its local YAML syntax parses, and the full lint/test/build pipeline passes. No remote repository or live deployment has been verified.
-- **Next work:** Codex completes and tests autonomous implementation first. User creates the documented public repository and configures Pages when the setup checklist marks each action Ready for User; Codex then pushes/verifies the existing history, CI, deployed site, and release smoke tests.
+- **Current evidence:** The public repository and configured `origin` are verified; remote `main` is at handoff commit `3c9a5bb`. The Pages workflow/base path parse locally and the lint/test/build pipeline passes, but the expected Pages URL returns HTTP 404. Newer local commits have not been pushed and no Actions run was triggered.
+- **Next work:** The owner sets Pages source to GitHub Actions and authorizes publication; Codex then pushes the reviewed local commits, verifies remote `main`, inspects the deployment workflow, and runs release smoke checks. Firebase-enabled production remains separately blocked on Tasks 3–6 in the setup checklist.
 - **Completion evidence:** Green deployment workflow, live Pages URL serving the verified build, end-to-end product/auth/sync/mobile acceptance, and no required setup tasks left undocumented.
 - **Dependencies:** B01–B10; user actions are sequenced in [USER_SETUP_CHECKLIST.md](USER_SETUP_CHECKLIST.md).
 

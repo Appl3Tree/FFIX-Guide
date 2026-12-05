@@ -686,8 +686,8 @@ The preceding B01 cutoff slice links all 133 missable warnings to 85 cutoff wind
 
 | Order | Task | Priority | Status | Dependency |
 | --- | --- | --- | --- | --- |
-| 1 | Create the GitHub repository | Required | Ready for User | None |
-| 2 | Enable GitHub Pages | Required | Blocked | Task 1 and a deployable commit |
+| 1 | Verify the GitHub repository | Required | Complete | Public repository and configured `origin` verified at remote `main` commit `3c9a5bb` |
+| 2 | Enable GitHub Pages | Required | Ready for User | Repository exists; expected Pages URL currently returns HTTP 404 |
 | 3 | Create the Firebase project and web app | Required for cross-device sync | Ready for User | Core local Firebase initialization, schema, and synchronization checks pass |
 | 4 | Enable Google Authentication and authorized domains | Required for cross-device sync | Blocked | Task 3 and Codex's tested Google sign-in flow |
 | 5 | Create Firestore and apply reviewed rules | Required for cross-device sync | Blocked | Task 3 and Codex's emulator-tested `firestore.rules` |
@@ -697,42 +697,33 @@ The preceding B01 cutoff slice links all 133 missable warnings to 85 cutoff wind
 
 ## 1. Create the GitHub repository
 
-**Priority:** Required before push and deployment
+**Priority:** Required before deployment
 
-**Status:** Ready for User
+**Status:** Complete
 
-**Purpose:** The checkout contains the guide's local Git history on `main`, but no remote is configured. GitHub API lookup and a direct push attempt to the expected `Appl3Tree/FFIX-Guide` URL returned 404. That response does not establish whether the repository is missing or the connected account lacks access; the owner needs to create the repository or grant access.
+**Purpose:** Confirm the public repository and this checkout's remote before deployment.
 
-### Exact instructions
+**Verified state (2026-12-04):** The public repository opens at `https://github.com/Appl3Tree/FFIX-Guide`; this checkout's `origin` fetch/push URL is `https://github.com/appl3tree/FFIX-Guide.git`; and remote `main` resolves to handoff commit `3c9a5bb`. Newer reviewed commits remain local because no push or GitHub Actions run was requested.
 
-1. Open [GitHub's new repository page](https://github.com/new) while signed into the `Appl3Tree` account.
-2. Set **Owner** to `Appl3Tree` and **Repository name** to `FFIX-Guide`.
-3. Set visibility to **Public** so the repository matches the expected public Pages URL: [https://appl3tree.github.io/FFIX-Guide/](https://appl3tree.github.io/FFIX-Guide/).
-4. Leave **Add a README**, **.gitignore**, and **license** unchecked. The local checkout already contains these files; an empty remote avoids unrelated initial-commit conflicts.
-5. Create the repository. Do not paste a personal access token into chat or a Git remote URL.
-6. Tell Codex `Continue`. Codex will connect the repository to the existing local history, push the reviewed commits, verify the remote, and inspect Actions. Do not initialize another local repository or create a competing first commit.
-
-**Required values:** Owner `Appl3Tree`; repository `FFIX-Guide`; public visibility; empty repository; intended default branch `main`. No credential value is needed in this file.  
-**Depends on:** None.  
-**Verification:** The repository opens at `https://github.com/Appl3Tree/FFIX-Guide`, and Codex confirms it can read the repository and publish a commit.  
-**Codex follow-up:** Once the repository is created or visible to the connected account, add it as the remote, push the existing local commit history, verify the remote commit, and inspect Actions. Do not create another local repository or competing first commit.
+**Required values:** Owner `Appl3Tree`; repository `FFIX-Guide`; public visibility; default branch `main`.
+**Verification:** Complete for repository existence, configured remote, and readable `main`.
+**Codex follow-up:** When authorized to publish, push the reviewed local commits selectively, verify remote `main`, and inspect the resulting Actions run. Do not recreate the repository or rewrite its existing history.
 
 ## 2. Enable GitHub Pages
 
 **Priority:** Required for a live guide  
-**Status:** Blocked  
-**Purpose:** The repository includes a GitHub Actions workflow that validates the app and deploys the `main` branch to Pages.
+**Status:** Ready for User
+**Purpose:** The repository includes a GitHub Actions workflow that validates the app and deploys the `main` branch to Pages. The expected Pages URL currently returns HTTP 404, so Pages is not live.
 
 ### Exact instructions
 
-1. After task 1 and Codex's first push, open `Appl3Tree/FFIX-Guide` on GitHub.
+1. Open `Appl3Tree/FFIX-Guide` on GitHub.
 2. Go to **Settings → Pages**.
 3. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-4. Open **Actions → Build and deploy FFIX Guide** and confirm the `main` run succeeds after Codex has confirmed the workflow's checks.
-5. Open [https://appl3tree.github.io/FFIX-Guide/](https://appl3tree.github.io/FFIX-Guide/) and confirm the guide loads.
+4. Tell Codex `Continue`. Codex will push the reviewed local commits when authorized, inspect **Actions → Build and deploy FFIX Guide**, and diagnose the deployment.
+5. Open [https://appl3tree.github.io/FFIX-Guide/](https://appl3tree.github.io/FFIX-Guide/) only after the workflow succeeds.
 
-**Required values:** Pages source `GitHub Actions`; deployment branch `main`; expected URL `https://appl3tree.github.io/FFIX-Guide/`. No GitHub secret is required for the current Pages workflow.  
-**Depends on:** Task 1 and a deployable commit.  
+**Required values:** Pages source `GitHub Actions`; deployment branch `main`; expected URL `https://appl3tree.github.io/FFIX-Guide/`. No GitHub secret is required for the local-only Pages build.
 **Verification:** A green `Build and deploy FFIX Guide` run and a working published URL.  
 **Codex follow-up:** Confirm the deployed version and run the release smoke checks; repair any workflow or base-path issue.
 

@@ -107,7 +107,7 @@ For local development, copy the required values from your Firebase web app into 
 
 `.github/workflows/deploy.yml` validates pull requests and deploys the `main` branch to GitHub Pages. It runs lint, typecheck, unit tests, data audit, and production build before uploading `dist/`.
 
-Enable GitHub Pages with **GitHub Actions** as the source. The checkout has local Git history on `main`, including baseline commit `0cec689`, but no remote. GitHub API lookup and a direct push attempt to the expected `Appl3Tree/FFIX-Guide` URL returned 404, which does not distinguish a missing repository from an account access issue. The owner-side repository creation or access step is documented in [USER_SETUP_CHECKLIST.md](USER_SETUP_CHECKLIST.md). No push or live deployment is claimed.
+The public repository exists at `https://github.com/Appl3Tree/FFIX-Guide`, and this checkout's `origin` points to it. Remote `main` is still at handoff commit `3c9a5bb`; newer reviewed local commits have not been pushed because no push or Actions run was requested. The expected Pages URL currently returns HTTP 404, so Pages configuration/deployment and release verification remain open. Follow [USER_SETUP_CHECKLIST.md](USER_SETUP_CHECKLIST.md) for the remaining owner-controlled Pages and Firebase steps.
 
 ## Architecture
 
