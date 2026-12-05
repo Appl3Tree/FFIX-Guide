@@ -354,7 +354,8 @@ function App() {
     setMobileNavOpen(false);
     setSearchOpen(false);
     if (window.location.hash !== `#${nextView}`) window.location.hash = nextView;
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const prefersReducedMotion = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
   };
 
   const openChapter = (chapterId: string) => {
@@ -601,6 +602,20 @@ function App() {
 
   return (
     <div className="app-shell">
+      <a
+        className="skip-link"
+        href="#main-content"
+        onClick={(event) => {
+          event.preventDefault();
+          const main = document.getElementById("main-content");
+          if (main) {
+            main.focus();
+            main.scrollIntoView({ block: "start" });
+          }
+        }}
+      >
+        Skip to main content
+      </a>
       <Sidebar
         activeView={view}
         mobileOpen={mobileNavOpen}
@@ -646,7 +661,7 @@ function App() {
           </div>
         </header>
 
-        <main id="main-content" className="content-area">
+        <main id="main-content" tabIndex={-1} className="content-area">
           {view === "overview" && <Overview
             profile={activeProfile}
             profileCount={library.profiles.length}

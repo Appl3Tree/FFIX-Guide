@@ -31,6 +31,24 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 }
 a { color: inherit; }
 .app-shell { min-height: 100vh; }
+.skip-link {
+  position: fixed;
+  z-index: 60;
+  top: -120px;
+  left: 12px;
+  padding: 10px 14px;
+  color: #f5f4ef;
+  border: 1px solid #d3b878;
+  border-radius: 4px;
+  background: var(--navy);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(19,35,45,.28);
+}
+.skip-link:focus, .skip-link:focus-visible { top: 12px; }
+#main-content:focus { outline: none; }
+#main-content:focus-visible { outline: 3px solid #a17f3d; outline-offset: -3px; }
 .sidebar {
   position: fixed;
   z-index: 30;
