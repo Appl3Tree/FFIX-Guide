@@ -7105,7 +7105,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-monster-list-20490",
       "gamefaqs-forgotten-continent-71891",
       "jegged-desert-palace",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-armstrong"
     ],
     "encounterIds": [
       "encounter.forgotten-continent.yuanshao-peninsula-dirt-pool",
@@ -7139,21 +7140,24 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.ore",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-armstrong"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-armstrong"
         ]
       },
       {
         "slot": "semi-rare",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-armstrong"
         ]
       },
       {
@@ -7161,7 +7165,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-armstrong"
         ]
       }
     ],
@@ -7171,28 +7176,32 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-armstrong"
         ]
       },
       {
         "slot": "common",
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-armstrong"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.soft",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-armstrong"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-armstrong"
         ]
       }
     ]
@@ -7205,7 +7214,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-monster-list-20490",
       "gamefaqs-forgotten-continent-71891",
       "jegged-desert-palace",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-catoblepas"
     ],
     "encounterIds": [
       "encounter.forgotten-continent.yuanshao-peninsula-dirt-pool",
@@ -7227,28 +7237,32 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.soft",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-catoblepas"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-catoblepas"
         ]
       },
       {
         "slot": "semi-rare",
         "itemId": "game-item.phoenix-pinion",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-catoblepas"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-catoblepas"
         ]
       }
     ],
@@ -7258,28 +7272,32 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-catoblepas"
         ]
       },
       {
         "slot": "common",
         "itemId": "game-item.soft",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-catoblepas"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-catoblepas"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-catoblepas"
         ]
       }
     ]
@@ -7292,7 +7310,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-monster-list-20490",
       "gamefaqs-forgotten-continent-71891",
       "jegged-desert-palace",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-jabberwock"
     ],
     "encounterIds": [
       "encounter.forgotten-continent.yuanshao-peninsula-dirt-pool",
@@ -7307,14 +7326,17 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.echo-screen",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
-        ]
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-jabberwock"
+        ],
+        "note": "Final Fantasy Wiki instead lists Ore in this Common slot; both identities remain source-scoped."
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-jabberwock"
         ]
       },
       {
@@ -7322,7 +7344,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-jabberwock"
         ]
       },
       {
@@ -7330,7 +7353,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-jabberwock"
         ]
       }
     ],
@@ -7339,28 +7363,32 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "always",
         "itemId": "game-item.potion",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-jabberwock"
         ]
       },
       {
         "slot": "common",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-jabberwock"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-jabberwock"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.echo-screen",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-jabberwock"
         ]
       }
     ]
@@ -10256,14 +10284,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.ore",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-grenade-ix"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.tent",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-grenade-ix"
         ]
       },
       {
@@ -10271,14 +10301,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-grenade-ix"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-grenade-ix"
         ]
       }
     ],
@@ -10288,28 +10320,32 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-grenade-ix"
         ]
       },
       {
         "slot": "common",
         "itemId": "game-item.peridot",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-grenade-ix"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-grenade-ix"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-grenade-ix"
         ]
       }
     ]
@@ -10332,7 +10368,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-vepal"
         ]
       },
       {
@@ -10340,21 +10377,24 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-vepal"
         ]
       },
       {
         "slot": "semi-rare",
         "itemId": "game-item.phoenix-pinion",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-vepal"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-vepal"
         ]
       }
     ],
@@ -10364,21 +10404,24 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-vepal"
         ]
       },
       {
         "slot": "common",
         "itemId": "game-item.topaz",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-vepal"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-vepal"
         ]
       },
       {
@@ -10386,7 +10429,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-vepal"
         ]
       }
     ]
@@ -10422,14 +10466,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-worm-hydra"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.antidote",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-worm-hydra"
         ]
       },
       {
@@ -10437,7 +10483,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-worm-hydra"
         ]
       },
       {
@@ -10445,7 +10492,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-worm-hydra"
         ]
       }
     ],
@@ -10455,7 +10503,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-worm-hydra"
         ]
       },
       {
@@ -10463,7 +10512,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-worm-hydra"
         ]
       },
       {
@@ -10471,7 +10521,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-worm-hydra"
         ]
       },
       {
@@ -10479,7 +10530,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-worm-hydra"
         ]
       }
     ]
@@ -10502,7 +10554,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.ore",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-wraith-ix"
         ]
       },
       {
@@ -10510,7 +10563,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-wraith-ix"
         ]
       },
       {
@@ -10518,7 +10572,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-wraith-ix"
         ]
       },
       {
@@ -10526,7 +10581,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-wraith-ix"
         ]
       }
     ],
@@ -10535,7 +10591,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "always",
         "itemId": "game-item.opal",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-wraith-ix"
         ]
       },
       {
@@ -10543,14 +10600,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-wraith-ix"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.echo-screen",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-wraith-ix"
         ]
       },
       {
@@ -10558,7 +10617,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-wraith-ix"
         ]
       }
     ]
@@ -10581,21 +10641,24 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.topaz",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-wraith-ix"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-wraith-ix"
         ]
       },
       {
         "slot": "semi-rare",
         "itemId": "game-item.phoenix-pinion",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-wraith-ix"
         ]
       },
       {
@@ -10603,7 +10666,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-wraith-ix"
         ]
       }
     ],
@@ -10613,28 +10677,32 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-wraith-ix"
         ]
       },
       {
         "slot": "common",
         "itemId": "game-item.topaz",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-wraith-ix"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-wraith-ix"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-wraith-ix"
         ]
       }
     ]
@@ -11879,21 +11947,24 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.opal",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-mover-ix"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.vaccine",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-mover-ix"
         ]
       },
       {
         "slot": "semi-rare",
         "itemId": "game-item.tent",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-mover-ix"
         ]
       },
       {
@@ -11901,7 +11972,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-mover-ix"
         ]
       }
     ],
@@ -11910,28 +11982,32 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "always",
         "itemId": "game-item.opal",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-mover-ix"
         ]
       },
       {
         "slot": "common",
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-mover-ix"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.vaccine",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-mover-ix"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-mover-ix"
         ]
       }
     ]

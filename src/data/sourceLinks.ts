@@ -1688,6 +1688,8 @@ export const sourceLinks: SourceLink[] = [
   { "id": "ffwiki-malboro-ix", "title": "Malboro (Final Fantasy IX)", "url": "https://finalfantasy.fandom.com/wiki/Malboro_(Final_Fantasy_IX)" },
   { "id": "ffwiki-mover-ix", "title": "Mover (Final Fantasy IX)", "url": "https://finalfantasy.fandom.com/wiki/Mover_(Final_Fantasy_IX)" },
   { "id": "ffwiki-garuda-ix", "title": "Garuda (Final Fantasy IX)", "url": "https://finalfantasy.fandom.com/wiki/Garuda_(Final_Fantasy_IX)" },
+  { "id": "ffwiki-armstrong", "title": "Armstrong (Final Fantasy IX)", "url": "https://finalfantasy.fandom.com/wiki/Armstrong_(Final_Fantasy_IX)" },
+  { "id": "ffwiki-jabberwock", "title": "Jabberwock (Final Fantasy IX)", "url": "https://finalfantasy.fandom.com/wiki/Jabberwock_(Final_Fantasy_IX)" },
   { "id": "ffwiki-ash", "title": "Ash (Final Fantasy IX)", "url": "https://finalfantasy.fandom.com/wiki/Ash_(Final_Fantasy_IX)" },
   { "id": "ffwiki-chimera", "title": "Chimera (Final Fantasy IX)", "url": "https://finalfantasy.fandom.com/wiki/Chimera_(Final_Fantasy_IX)" },
   { "id": "ffwiki-iron-man", "title": "Iron Man (Final Fantasy IX)", "url": "https://finalfantasy.fandom.com/wiki/Iron_Man_(Final_Fantasy_IX)" },

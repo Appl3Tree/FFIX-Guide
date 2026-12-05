@@ -2117,7 +2117,7 @@ export const sources = [
     publisher: "Final Fantasy Wiki",
     url: "https://finalfantasy.fandom.com/wiki/Catoblepas_(Final_Fantasy_IX)",
     accessed: "2026-12-04",
-    notes: "Independent enemy page listing Catoblepas at Level 32, 3,727 HP, and 1,069 MP, with ordered steals (Soft 100%, Hi-Potion 25%, Phoenix Pinion 6.25%, Ether 0.39%), and explicitly stating that Treno's weapon-shop Catoblepas shares those stats, awards 15,000 Gil as its fixed victory prize, cannot be escaped, does not cause Game Over on defeat, and gives no battle-result EXP, Gil, or item drops. Does not verify release-specific differences.",
+    notes: "Independent enemy page listing ordinary Catoblepas at Level 32, 3,727 HP, 1,069 MP, 6,609 EXP, 2 AP, and 1,421 Gil; ordered Soft/Hi-Potion/Phoenix Pinion/Ether steals and Nothing/Soft/Hi-Potion/Hi-Potion drops, corroborating all six field stats and seven item-bearing slots. It states that Treno's weapon-shop Catoblepas shares combat stats, awards 15,000 Gil as its fixed prize, cannot be escaped, does not cause Game Over on defeat, and gives no battle-result rewards or item drops.",
   },
   {
     id: "ffwiki-amdusias",
@@ -2730,19 +2730,19 @@ export const sources = [
   },
   {
     id: "ffwiki-grenade-ix", title: "Grenade (Final Fantasy IX)", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Grenade_(Final_Fantasy_IX)", accessed: "2026-12-04",
-    notes: "Independent page reporting Level 36, 4,685 HP, 1,240 MP, 7,459 EXP, 1,336 Gil, and a 2–3 AP range. Corroborates five fields; GameFAQs' exact 2 AP remains single-source.",
+    notes: "Independent page reporting Level 36, 4,685 HP, 1,240 MP, 7,459 EXP, 1,336 Gil, a 2–3 AP range, Ore/Tent/Nothing/Ether steals, and Nothing/Peridot/Phoenix Down/Ether drops. Corroborates five exact stats and all six item-bearing slots; GameFAQs' exact 2 AP remains single-source.",
   },
   {
     id: "ffwiki-vepal", title: "Vepal", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Vepal", accessed: "2026-12-04",
-    notes: "Independent page separating Green and Red forms. Red reports Level 35, 4,022 HP, 1,214 MP, 6,933 EXP, 1,326 Gil, and a 2–3 AP range; corroborates five exact fields while exact 2 AP remains single-source.",
+    notes: "Independent page separating Green and Red forms. Red reports Level 35, 4,022 HP, 1,214 MP, 6,933 EXP, 1,326 Gil, a 2–3 AP range, Hi-Potion/Nothing/Phoenix Pinion/Ether steals, and Nothing/Topaz/Phoenix Down/Nothing drops. Corroborates five exact stats and all five item-bearing slots; exact 2 AP remains single-source.",
   },
   {
     id: "ffwiki-worm-hydra", title: "Worm Hydra", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Worm_Hydra", accessed: "2026-12-04",
-    notes: "Independent page reporting Level 37, 4,846 HP, 1,268 MP, 8,010 EXP, 3 AP, and 1,345 Gil. Corroborates the 4,846-HP claim and all remaining stats while preserving the Lost Continent walkthrough's 4,486 HP alternative.",
+    notes: "Independent page reporting Level 37, 4,846 HP, 1,268 MP, 8,010 EXP, 3 AP, 1,345 Gil, Hi-Potion/Antidote/Nothing/Nothing steals, and no drops. Corroborates the 4,846-HP claim, all remaining stats, and both item-bearing steals while preserving the Lost Continent walkthrough's 4,486 HP alternative.",
   },
   {
     id: "ffwiki-wraith-ix", title: "Wraith (Final Fantasy IX)", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Wraith_(Final_Fantasy_IX)", accessed: "2026-12-04",
-    notes: "Independent page separating Blue Fire (Level 36, 4,686 HP, 1,239 MP, 8,950 EXP, 2 AP, 1,654 Gil) and Red Fire (Level 37, 4,846 HP, 1,268 MP, 8,010 EXP, 2 AP, 1,345 Gil), corroborating all six stats for both records.",
+    notes: "Independent page separating Blue Fire (Level 36, 4,686 HP, 1,239 MP, 8,950 EXP, 2 AP, 1,654 Gil; Ore steal; Opal/Echo Screen drops) and Red Fire (Level 37, 4,846 HP, 1,268 MP, 8,010 EXP, 2 AP, 1,345 Gil; Topaz/Hi-Potion/Phoenix Pinion steals; Topaz/Hi-Potion/Ether drops), corroborating all six stats and all nine item-bearing slots across both records.",
   },
   {
     id: "ffwiki-malboro-ix", title: "Malboro (Final Fantasy IX)", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Malboro_(Final_Fantasy_IX)", accessed: "2026-12-04",
@@ -2750,7 +2750,7 @@ export const sources = [
   },
   {
     id: "ffwiki-mover-ix", title: "Mover (Final Fantasy IX)", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Mover_(Final_Fantasy_IX)", accessed: "2026-12-04",
-    notes: "Independent page separating Middle (Level 52, 7,352 HP, 2,064 MP, 23,801 EXP, 3 AP, 2,300 Gil), Left (Level 52, 7,353 HP, 2,062 MP, 0 EXP/Gil, 3 AP), and Right (Level 52, 3,268 HP, 2,065 MP, 0 EXP/Gil, 3 AP). Corroborates shared exact fields while preserving Middle HP and Left/Right reward/Right HP conflicts against GameFAQs.",
+    notes: "Independent page separating Middle (Level 52, 7,352 HP, 2,064 MP, 23,801 EXP, 3 AP, 2,300 Gil; Opal/Vaccine/Tent steals and Opal/Phoenix Down/Vaccine/Ether drops), Left (Level 52, 7,353 HP, 2,062 MP, 0 EXP/Gil, no loot), and Right (Level 52, 3,268 HP, 2,065 MP, 0 EXP/Gil, no loot). Corroborates Middle's seven item slots and shared exact stats while preserving HP/reward conflicts and GameFAQs' Left/Right loot tables.",
   },
   {
     id: "ffwiki-garuda-ix", title: "Garuda (Final Fantasy IX)", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Garuda_(Final_Fantasy_IX)", accessed: "2026-12-04",
@@ -2787,6 +2787,14 @@ export const sources = [
   {
     id: "ffwiki-gigan-octopus", title: "Gigan Octopus", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Gigan_Octopus", accessed: "2026-12-04",
     notes: "Independent enemy page reporting Level 31, 3,584 HP, 1,044 MP, 6,096 EXP, 3 AP, and 1,840 Gil; Eye Drops/Phoenix Down/Nothing/Ether steals; and Nothing/Phoenix Down/Hi-Potion/Nothing drops. Corroborates all six stats and all five item-bearing GameFAQs slots, including the Uncommon Hi-Potion disputed by RPGClassics' unranked Ether drop report.",
+  },
+  {
+    id: "ffwiki-armstrong", title: "Armstrong (Final Fantasy IX)", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Armstrong_(Final_Fantasy_IX)", accessed: "2026-12-04",
+    notes: "Independent page reporting Level 33, 4,204 HP, 1,165 MP, 7,150 EXP, 2 AP, 1,456 Gil; Ore/Hi-Potion/Ether/Nothing steals; and Nothing/Phoenix Down/Soft/Ether drops, corroborating all six stats and six item-bearing slots.",
+  },
+  {
+    id: "ffwiki-jabberwock", title: "Jabberwock (Final Fantasy IX)", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Jabberwock_(Final_Fantasy_IX)", accessed: "2026-12-04",
+    notes: "Independent hostile-form page reporting an Ore/Hi-Potion/Nothing/Nothing steal table and Potion/Hi-Potion/Phoenix Down/Echo Screen drops. Corroborates the Uncommon steal and all four drops; its Common Ore conflicts with GameFAQs' Common Echo Screen. The Friendly Jabberwock remains a distinct non-hostile form.",
   },
   {
     id: "ffwiki-ralvurahva",

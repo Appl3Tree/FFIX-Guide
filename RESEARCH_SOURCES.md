@@ -1,3 +1,9 @@
+## Disc III ordinary-enemy loot Final Fantasy Wiki cross-check (2026-12-04)
+
+- Registered [Armstrong](https://finalfantasy.fandom.com/wiki/Armstrong_(Final_Fantasy_IX)) and [Jabberwock](https://finalfantasy.fandom.com/wiki/Jabberwock_(Final_Fantasy_IX)) (`ffwiki-*`) and expanded the existing Catoblepas, Grenade, Vepal, Worm Hydra, Wraith, and Mover page roles (758 sources).
+- Upgraded 48 item-bearing slots: all modeled slots for Armstrong, Catoblepas, Grenade, Vepal (Red), Worm Hydra, both Wraith forms, and Mover Middle, plus Jabberwock's Uncommon steal and four drops.
+- Preserved source-form boundaries: Jabberwock's Common Echo Screen (GameFAQs) vs Ore (Final Fantasy Wiki); Grimlock's modeled physical red-top table vs the wiki's displayed magical blue-top table; Shell Dragon [B]'s GameFAQs table vs the wiki's different form table; and Mover Left/Right's GameFAQs loot vs the wiki's explicit no-loot tables. No gameplay or release-specific behavior was inferred.
+
 ## Disc IV ordinary-enemy loot Final Fantasy Wiki cross-check (2026-12-04)
 
 - Registered [Gigan Octopus](https://finalfantasy.fandom.com/wiki/Gigan_Octopus) (`ffwiki-gigan-octopus`; 756 sources) and reused the registered Final Fantasy Wiki tables for Crystal Tiamat, Ash, Behemoth, Chimera, Iron Man, Stilva, and Crystal Kraken/Lich/Maliris.

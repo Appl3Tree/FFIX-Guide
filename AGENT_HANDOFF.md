@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-04
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** B04 Disc IV ordinary-enemy loot cross-check (63 slots upgraded; 477/802 item-bearing slots multi-source; 756 sources; 317/317 tests)
+- **Latest content/QA milestone:** B04 Disc III ordinary-enemy loot cross-check (48 slots upgraded; 525/802 item-bearing slots multi-source; 758 sources; 318/318 tests)
 
 ## Goal and constraints
 
@@ -14,18 +14,19 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 ## Remote and local state
 
-The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `9c7ffe9` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `a0f163e` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
 ## Latest completed content and verification work
 
-1. **Disc IV ordinary-enemy loot:** Registered `ffwiki-gigan-octopus` (756 sources) and applied the existing Final Fantasy Wiki tables for Crystal Tiamat, Ash, Behemoth, Chimera, Iron Man, Stilva, Crystal Kraken/Lich/Maliris. Upgraded 63 item-bearing slots to multi-source provenance, including every agreeing Gigan Octopus, Crystal Guardian, Ash, Chimera, Iron Man, and Stilva slot.
-2. **Conflicts retained:** Behemoth's wiki table has only a Rare Phoenix Pinion and no drops, so its seven additional GameFAQs item slots stay single-source. Iron Man's seven GameFAQs item slots are corroborated, but Final Fantasy Wiki lists Rare Ether where GameFAQs lists Rare Nothing; the single Rare slot retains both sources and names the alternative rather than modeling simultaneous outcomes. The Chaos Guardian tables are independently corroborated while GameFAQs Memoria prose still says reanimations lack loot. Across 802 modeled item-bearing slots, 477 are now multi-source and 325 remain single-source; Disc IV has only Behemoth's seven explicit conflict slots left single-source.
-3. **Verification:** Regenerated references. Full verification passes: 317/317 tests, lint, typecheck, 0-error audit (191 warnings; 756 sources; 802/802 loot slots), build, and diff check.
+1. **Disc III ordinary-enemy loot:** Registered `ffwiki-armstrong` and `ffwiki-jabberwock`, expanded existing Catoblepas/Grenade/Vepal/Worm Hydra/Wraith/Mover sources (758 total), and upgraded 48 item-bearing slots across Armstrong, Catoblepas, Jabberwock, Grenade, Vepal (Red), Worm Hydra, both Wraiths, and Mover Middle.
+2. **Conflicts retained:** Final Fantasy Wiki lists Jabberwock Common Ore where GameFAQs lists Common Echo Screen; the slot keeps both sources and names the alternative. Final Fantasy Wiki gives Mover Middle's loot but no loot for Left/Right; GameFAQs' 14 Left/Right item slots remain single-source. Grimlock's wiki table is for the magical blue-top form while the modeled rows are the physical red-top form, leaving five slots source-scoped. Shell Dragon's wiki table reports a different Phoenix Down/Elixir and Elixir/Hi-Potion/Vaccine profile, leaving seven GameFAQs [B] slots source-scoped. Disc III now has 26 explicit form-conflict slots remaining single-source.
+3. **Coverage:** Across 802 modeled item-bearing slots, 525 are multi-source and 277 remain single-source (Disc I 172, Disc II 72, Disc III 26, Disc IV 7). All boss slots remain multi-source.
+4. **Verification:** Regenerated references. Full verification passes: 318/318 tests, lint, typecheck, 0-error audit (191 warnings; 758 sources; 802/802 loot slots), build, and diff check.
 
 ### Previous milestone
 
-1. **Final 10 single-source boss loot slots:** Registered `ffwiki-ralvuimago` (755 sources) and expanded Masked Man, Prison Cage, and Hilgigars loot provenance. Every item-bearing boss loot slot now has multi-source provenance while preserving published conflicts.
-2. **Verification:** Regenerated references. Full verification passes: 316/316 tests, lint, typecheck, 0-error audit (191 warnings; 755 sources; 802/802 loot slots), build, and diff check.
+1. **Disc IV ordinary-enemy loot:** Registered `ffwiki-gigan-octopus` (756 sources) and upgraded 63 agreeing slots. Only Behemoth's seven explicit conflict slots remain single-source in Disc IV.
+2. **Verification:** Regenerated references. Full verification passes: 317/317 tests, lint, typecheck, 0-error audit (191 warnings; 756 sources; 802/802 loot slots), build, and diff check.
 
 ## Checks already run
 
@@ -33,7 +34,7 @@ The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.gi
 - `npm run audit:data` — passed (0 errors, 191 coverage warnings; 802/802 enemy item slots linked).
 - `npm run typecheck` — passed.
 - `npm run lint` — passed.
-- `npm test` — passed (317/317 tests, 0 failures).
+- `npm test` — passed (318/318 tests, 0 failures).
 - `npm run build` — passed (main 1,043.91 kB / 255.17 kB gzip; existing large-chunk advisory remains).
 - `git diff --check` — passed.
 - Live Chromium background-inertness proof — passed at 320 px: main column inert while drawer open; inert removed and opener focus restored after Escape and scrim close; zero axe violations/overflow.

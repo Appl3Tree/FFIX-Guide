@@ -1661,6 +1661,25 @@ test("Disc IV ordinary-enemy loot cross-check preserves Behemoth and Iron Man co
   assert.ok(["gamefaqs-enemy-list-71891", "ffwiki-iron-man"].every((sourceId) => ironManRare?.sourceIds.includes(sourceId)));
   assert.match(ironManRare?.note ?? "", /Final Fantasy Wiki lists Ether/);
 });
+test("Disc III ordinary loot cross-check preserves form-specific conflicts", () => {
+  const fullyCrossChecked = [
+    ["enemy.armstrong", "ffwiki-armstrong"], ["enemy.catoblepas", "ffwiki-catoblepas"],
+    ["enemy.grenade", "ffwiki-grenade-ix"], ["enemy.vepal-red", "ffwiki-vepal"],
+    ["enemy.worm-hydra", "ffwiki-worm-hydra"], ["enemy.wraith-blue", "ffwiki-wraith-ix"],
+    ["enemy.wraith-red", "ffwiki-wraith-ix"], ["enemy.mover-middle", "ffwiki-mover-ix"],
+  ];
+  for (const [enemyId, sourceId] of fullyCrossChecked) {
+    const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    const itemSlots = [...enemy.steals, ...enemy.drops].filter((slot) => slot.itemId);
+    assert.ok(itemSlots.every((slot) => slot.sourceIds.includes(sourceId) && slot.sourceIds.length >= 2), enemyId);
+  }
+  const jabberwock = enemyRecords.find((entry) => entry.id === "enemy.jabberwock");
+  assert.ok(jabberwock?.steals.find((slot) => slot.slot === "uncommon")?.sourceIds.includes("ffwiki-jabberwock"));
+  assert.match(jabberwock?.steals.find((slot) => slot.slot === "common")?.note ?? "", /lists Ore/);
+  for (const id of ["enemy.mover-left", "enemy.mover-right"]) {
+    assert.ok(enemyRecords.find((entry) => entry.id === id)?.notes.some((note) => note.includes("no loot for Left/Right")));
+  }
+});
 test("remaining single-source boss stats stay single-source only where published tables omit the field", () => {
   const blackWaltz2 = enemyRecords.find((entry) => entry.id === "enemy.black-waltz-2");
   const ap = blackWaltz2?.stats.find((entry) => entry.field === "AP" && entry.value === 5);
