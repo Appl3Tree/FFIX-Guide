@@ -11264,6 +11264,21 @@ const memoriaEnemyLootPaths: ItemAcquisitionPath[] = enemyRecords
       } satisfies ItemAcquisitionPath];
     });
   });
+const singleSourcePathCorroborationByItemId: Readonly<Partial<Record<string, string>>> = {
+  "game-item.barette": "ffwiki-barette",
+  "game-item.broadsword": "ffwiki-broadsword",
+  "game-item.bronze-armor": "ffwiki-bronze-armor",
+  "game-item.butterfly-sword": "ffwiki-butterfly-sword",
+  "game-item.cachusha": "ffwiki-cachusha",
+  "game-item.cats-claws": "ffwiki-cats-claws",
+  "game-item.coral-ring": "ffwiki-coral-ring",
+  "game-item.exploda": "ffwiki-exploda",
+  "game-item.hammer": "ffwiki-hammer",
+  "game-item.iron-sword": "ffwiki-iron-sword",
+  "game-item.rod": "ffwiki-rod",
+  "game-item.save-the-queen": "ffwiki-save-the-queen",
+  "game-item.the-ogre": "ffwiki-the-ogre",
+};
 
 export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   ...chocographMapPaths,
@@ -22501,22 +22516,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
   return { ...path, sourceIds };
 }).map((path) => {
   if (path.sourceIds.length !== 1) return path;
-  const corroboratingSourcesByItemId: Partial<Record<string, string>> = {
-    "game-item.barette": "ffwiki-barette",
-    "game-item.broadsword": "ffwiki-broadsword",
-    "game-item.bronze-armor": "ffwiki-bronze-armor",
-    "game-item.butterfly-sword": "ffwiki-butterfly-sword",
-    "game-item.cachusha": "ffwiki-cachusha",
-    "game-item.cats-claws": "ffwiki-cats-claws",
-    "game-item.coral-ring": "ffwiki-coral-ring",
-    "game-item.exploda": "ffwiki-exploda",
-    "game-item.hammer": "ffwiki-hammer",
-    "game-item.iron-sword": "ffwiki-iron-sword",
-    "game-item.rod": "ffwiki-rod",
-    "game-item.save-the-queen": "ffwiki-save-the-queen",
-    "game-item.the-ogre": "ffwiki-the-ogre",
-  };
-  const sourceId = corroboratingSourcesByItemId[path.itemId];
+  const sourceId = singleSourcePathCorroborationByItemId[path.itemId];
   return sourceId ? { ...path, sourceIds: [...path.sourceIds, sourceId] } : path;
 });
 
