@@ -32,6 +32,7 @@ The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.gi
 - `npm run build` — passed (main 1,042.31 kB / 254.53 kB gzip; deferred `tetraMasterCards` 195.21 kB / 10.31 kB gzip; existing large-chunk advisory remains).
 - `git diff --check` — passed.
 - Browser smoke — passed for all seven views at desktop width with no horizontal overflow; at 320×800, Reference and the fully expanded 100-card Tetra Master tracker render without horizontal overflow and expose 100 checkboxes. Reduced-motion media state, main/nav landmarks, and lazy-load interaction were observed. `npm run test:a11y` could not run because its pinned Playwright Chromium executable is not cached. Gameplay/release checks were not run.
+- B10 cloud schema/reconciliation tests — passed (14/14). `npm run test:rules` did not start because Java is unavailable; prior 5/5 Firestore emulator evidence is historical and production Rules remain unverified.
 
 Note: Direct outbound HTTP fetches to external FFIX guide domains fail with `ECONNRESET` in the current Linux environment; new external source cross-checks require reachable web access.
 

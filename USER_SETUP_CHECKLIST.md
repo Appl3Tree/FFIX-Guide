@@ -1,3 +1,5 @@
+**Latest local sync checkpoint (2026-12-04):** No owner setup changed. Current cloud schema/reconciliation tests pass 14/14. The Firestore Rules emulator suite could not start because Java is unavailable on this workstation; prior 5/5 emulator evidence remains historical. Production auth/rules/multi-device checks remain blocked on Firebase setup.
+
 **Latest local browser checkpoint (2026-12-04):** No owner setup changed. Browser-smoked all seven views and the expanded lazy 100-card tracker; desktop views and the 320×800 Reference surface had no horizontal overflow, all 100 card checkboxes rendered, and reduced-motion/landmarks were present. The automated axe/reflow matrix could not run because its pinned Playwright Chromium executable is not cached. No FFIX/CrossOver access.
 
 **Latest source-only QA checkpoint (2026-12-04):** No owner setup changed. Added indexed RPGClassics identity evidence to all seven Kraken body item slots without borrowing tiers or changing tentacle conflicts. Generation, audit (0 errors; 191 warnings), typecheck, lint, 76/76 focused tests, build, and diff check pass. FFIX remains uninstalled with no CrossOver access.

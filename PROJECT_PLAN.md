@@ -1,3 +1,5 @@
+**Latest B10 local sync verification (2026-12-04):** Cloud schema/reconciliation tests pass 14/14. The Firestore Rules emulator test could not start because Java is unavailable, so prior 5/5 emulator evidence is not claimed as current. Production Firebase authentication, deployed Rules, account isolation, and physical multi-device acceptance remain blocked on owner setup.
+
 **Latest B09 lazy Reference browser smoke (2026-12-04):** Verified all seven views at desktop width and the fully expanded lazy 100-card tracker at 320×800 with no horizontal overflow; all 100 controls rendered, reduced-motion matched, and main/nav landmarks were present. The pinned Playwright browser for the automated axe/reflow matrix is not cached; true zoom, screen-reader, and device review remain open.
 
 **Latest B04/B05 Kraken body loot identity reconciliation (2026-12-04):** Added indexed RPGClassics identity provenance to all seven item-bearing Kraken body slots, retaining GameFAQs tier placement and separate tentacle conflicts. No counts or availability changed. Generation, 0-error audit (191 warnings), typecheck, lint, 76/76 focused tests, build, and diff check pass.
