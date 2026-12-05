@@ -1,3 +1,5 @@
+**Latest B09 automated profile workflow accessibility coverage (2026-12-05):** Added deterministic browser coverage for the complete reachable profile create/rename/delete error/cancel/protection flow; responsive/axe audit remains green. Manual assistive-technology and physical-device acceptance remain open.
+
 **Latest B02/B05 Disc III Lindblum studio Ore recovery conflict (2026-12-05):** The candidate now preserves GameFAQs' positive route and Cour89's visit-specific counterevidence; eight single-source item paths remain. Total sources: 866.
 
 **Latest B05 party starting-equipment cross-check (2026-12-05):** Five party-owned starting-equipment routes now have direct two-source provenance; nine single-source item paths remain, all explicitly bounded guest-copy/recovery claims. Total registered sources: 865.

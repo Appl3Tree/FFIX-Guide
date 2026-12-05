@@ -1,3 +1,5 @@
+**Latest B09 automated profile workflow accessibility coverage (2026-12-05):** No owner setup changed. The profile workflow was exercised only in a fresh isolated browser context; no saved user profiles were altered. Manual screen-reader/true-zoom and physical-device checks remain owner-side acceptance work.
+
 **Latest B02/B05 Disc III Lindblum studio Ore recovery conflict (2026-12-05):** No owner setup changed. Added published timing-specific counterevidence to the conditional recovery candidate; no gameplay or CrossOver access occurred.
 
 **Latest B05 party starting-equipment cross-check (2026-12-05):** No owner setup changed. Added five directly read Cour89 character/equipment sources; no gameplay or CrossOver access occurred.

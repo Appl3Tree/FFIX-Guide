@@ -825,6 +825,58 @@ try {
     }
     await page.close();
   }
+  const profileContext = await browser.newContext({ reducedMotion: "reduce" });
+  const profilePage = await profileContext.newPage();
+  await profilePage.setViewportSize({ width: 1024, height: 900 });
+  await profilePage.goto(`${baseUrl}#overview`, { waitUntil: "networkidle" });
+  await profilePage.locator(".breadcrumb strong").getByText("Overview", { exact: true }).waitFor({ state: "visible", timeout: 10_000 });
+  const initialProfileName = await profilePage.locator("#active-profile-name").inputValue();
+  const newProfileName = profilePage.locator("#new-profile-name");
+  await newProfileName.fill("Second Run");
+  await profilePage.getByRole("button", { name: "Add profile" }).click();
+  await profilePage.locator(".current-run #run-heading").getByText("Second Run", { exact: true }).waitFor({ state: "visible" });
+
+  await newProfileName.fill(` ${initialProfileName.toUpperCase()} `);
+  const duplicateCreate = {
+    invalid: await newProfileName.getAttribute("aria-invalid"),
+    describedBy: await newProfileName.getAttribute("aria-describedby"),
+    message: await profilePage.locator("#new-profile-name-error").textContent() ?? "",
+    disabled: await profilePage.getByRole("button", { name: "Add profile" }).isDisabled(),
+  };
+  const activeName = profilePage.locator("#active-profile-name");
+  await activeName.fill(initialProfileName.toUpperCase());
+  const duplicateRename = {
+    invalid: await activeName.getAttribute("aria-invalid"),
+    describedBy: await activeName.getAttribute("aria-describedby"),
+    message: await profilePage.locator("#rename-profile-name-error").textContent() ?? "",
+    disabled: await profilePage.getByRole("button", { name: "Rename active profile" }).isDisabled(),
+  };
+
+  profilePage.once("dialog", (dialog) => dialog.dismiss());
+  await profilePage.getByRole("button", { name: "Delete profile" }).click();
+  const profileAnnouncement = profilePage.locator(".profile-tools [aria-live='polite']");
+  await profileAnnouncement.getByText(/Deletion canceled.*Second Run.*kept/, { exact: false }).waitFor({ state: "attached" });
+  const cancellationAnnouncement = await profileAnnouncement.textContent() ?? "";
+
+  profilePage.once("dialog", (dialog) => dialog.accept());
+  await profilePage.getByRole("button", { name: "Delete profile" }).click();
+  await profilePage.locator(".current-run #run-heading").getByText(initialProfileName, { exact: true }).waitFor({ state: "visible" });
+  const confirmedDelete = {
+    heading: await profilePage.locator(".current-run #run-heading").textContent() ?? "",
+    message: await profileAnnouncement.textContent() ?? "",
+    disabled: await profilePage.getByRole("button", { name: "Delete profile" }).isDisabled(),
+    retentionNote: await profilePage.locator(".profile-retention-note").textContent() ?? "",
+  };
+  const profileLayout = await profilePage.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
+  const profileWorkflowPass = duplicateCreate.invalid === "true" && duplicateCreate.describedBy === "new-profile-name-error" && /already in use/i.test(duplicateCreate.message) && duplicateCreate.disabled &&
+    duplicateRename.invalid === "true" && duplicateRename.describedBy === "rename-profile-name-error" && /already in use/i.test(duplicateRename.message) && duplicateRename.disabled &&
+    /Deletion canceled.*Second Run.*kept/i.test(cancellationAnnouncement) && confirmedDelete.heading === initialProfileName && /Deleted.*Second Run/i.test(confirmedDelete.message) && confirmedDelete.disabled &&
+    /At least one profile must remain/i.test(confirmedDelete.retentionNote) && profileLayout.document <= profileLayout.viewport;
+  if (!profileWorkflowPass) failureCount += 1;
+  console.log(JSON.stringify({ route: "profile-workflow", width: 1024, profileWorkflowPass, duplicateCreate, duplicateRename, cancellationAnnouncement, confirmedDelete, ...profileLayout }));
+  await profilePage.close();
+  await profileContext.close();
+
   const keyboardPage = await context.newPage();
   await keyboardPage.setViewportSize({ width: 320, height: 900 });
   await keyboardPage.goto(`${baseUrl}#walkthrough`, { waitUntil: "networkidle" });

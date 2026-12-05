@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-05
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Disc III Lindblum studio Ore recovery conflict (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 866 sources)
+- **Latest content/QA milestone:** Automated isolated profile workflow accessibility coverage (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 866 sources)
 
 ## Goal and constraints
 
@@ -15,6 +15,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 ## Remote and local state
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` contains later unpushed source-research and QA commits. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+
+## Latest B09 automated profile workflow accessibility coverage
+
+Extended `scripts/accessibility-audit.mjs` with an isolated browser context that creates a second profile, verifies duplicate create/rename rejection after trimming and case-folding (`aria-invalid`, `aria-describedby`, visible status copy, disabled submission), dismisses deletion and verifies the polite cancellation announcement, confirms deletion and selection of the remaining profile, and verifies final-profile deletion protection. The context has independent storage and does not alter user browser state. `npm run test:a11y` passes all seven routes at 320/375/768/1024/1440 px with zero audited axe violations or horizontal overflow, plus the new 1024px profile workflow and existing keyboard/mobile drawer checks. Manual screen-reader, true browser zoom/reflow, physical-device review, and assistive-technology warning semantics remain open.
 
 ## Latest B02/B05 Disc III Lindblum studio Ore recovery conflict
 
