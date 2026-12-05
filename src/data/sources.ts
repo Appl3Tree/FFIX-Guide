@@ -2693,6 +2693,46 @@ export const sources = [
     notes: "Independent page reporting Level 19, 973 HP, 603 MP, 1,445 EXP, 1 AP, and 708 Gil. Corroborates five fields but conflicts with GameFAQs' 2 AP; both AP values remain disputed.",
   },
   {
+    id: "ffwiki-gimme-cat", title: "Gimme Cat", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Gimme_Cat", accessed: "2026-12-04",
+    notes: "Independent page reporting Level 36, 4,683 HP, 1,240 MP, 4 EXP, 3 AP, and 5,000 Gil, corroborating all six core stats.",
+  },
+  {
+    id: "ffwiki-drakan", title: "Drakan", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Drakan", accessed: "2026-12-04",
+    notes: "Independent page reporting Level 30, 3,292 HP, 1,018 MP, 5,675 EXP, 2 AP, and 1,118 Gil. Corroborates Level/HP/MP but conflicts with GameFAQs' zero EXP/AP/Gil; payout claims remain disputed.",
+  },
+  {
+    id: "ffwiki-grimlock", title: "Grimlock", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Grimlock", accessed: "2026-12-04",
+    notes: "Independent page whose Red form table reports Level 30, 3,292 HP, 1,018 MP, 6,610 EXP, and 1,363 Gil, with no displayed AP. Corroborates five fields; GameFAQs' 2 AP remains single-source.",
+  },
+  {
+    id: "ffwiki-ogre-ix", title: "Ogre (Final Fantasy IX)", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Ogre_(Final_Fantasy_IX)", accessed: "2026-12-04",
+    notes: "Independent page whose #116 table reports Level 29, 3,300 HP, 996 MP, 5,151 EXP, 1,281 Gil, and a 2–3 AP range. Corroborates Level/HP/EXP/Gil; conflicts with GameFAQs' 966 MP, and leaves exact 2 AP single-source.",
+  },
+  {
+    id: "ffwiki-torama-ix", title: "Torama (Final Fantasy IX)", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Torama_(Final_Fantasy_IX)", accessed: "2026-12-04",
+    notes: "Independent page reporting Level 30, 3,292 HP, 1,018 MP, 5,675 EXP, 1,118 Gil, and a 2–3 AP range. Corroborates five fields; GameFAQs' exact 2 AP remains single-source.",
+  },
+  {
+    id: "ffwiki-agares", title: "Agares", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Agares", accessed: "2026-12-04",
+    notes: "Independent page reporting Level 43, 6,775 HP, 1,596 MP, 14,279 EXP, 3 AP, and 1,945 Gil, corroborating all six core stats.",
+  },
+  {
+    id: "ffwiki-cerberus-ix", title: "Cerberus (Final Fantasy IX)", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Cerberus_(Final_Fantasy_IX)", accessed: "2026-12-04",
+    notes: "Independent page reporting Level 44, 6,977 HP, 1,625 MP, 15,181 EXP, 3 AP, and 1,984 Gil. Corroborates five fields but conflicts with GameFAQs' 1,623 MP; both MP values remain disputed.",
+  },
+  {
+    id: "ffwiki-gargoyle-ix", title: "Gargoyle (Final Fantasy IX)", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Gargoyle_(Final_Fantasy_IX)", accessed: "2026-12-04",
+    notes: "Independent page reporting Level 44, 6,977 HP, 1,628 MP, 15,181 EXP, 3 AP, and 1,958 Gil, corroborating all six core stats.",
+  },
+  {
+    id: "ffwiki-red-dragon-ix", title: "Red Dragon (Final Fantasy IX)", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Red_Dragon_(Final_Fantasy_IX)", accessed: "2026-12-04",
+    notes: "Independent page reporting Level 36, 8,000 HP, 1,242 MP, 22,377 EXP, 3 AP, and 5,156 Gil. Corroborates EliteGrindLab's 22,377-EXP claim and every remaining core stat while preserving GameFAQs' conflicting 23,377 EXP.",
+  },
+  {
+    id: "ffwiki-grenade-ix", title: "Grenade (Final Fantasy IX)", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Grenade_(Final_Fantasy_IX)", accessed: "2026-12-04",
+    notes: "Independent page reporting Level 36, 4,685 HP, 1,240 MP, 7,459 EXP, 1,336 Gil, and a 2–3 AP range. Corroborates five fields; GameFAQs' exact 2 AP remains single-source.",
+  },
+  {
     id: "ffwiki-ralvurahva",
     title: "Ralvurahva",
     publisher: "Final Fantasy Wiki",

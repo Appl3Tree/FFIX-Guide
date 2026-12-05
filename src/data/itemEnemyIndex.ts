@@ -7830,7 +7830,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "rpgclassics-bestiary-c-g",
       "gamefaqs-abilities-71891",
       "opatil-steal-list",
-      "opatil-drop-list"
+      "opatil-drop-list",
+      "ffwiki-gimme-cat"
     ],
     "encounterIds": [
       "encounter.on-the-high-seas.gimme-cat-island-grass",
@@ -8001,7 +8002,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-monster-list-20490",
       "gamefaqs-abilities-71891",
-      "rpgclassics-bestiary-c-g"
+      "rpgclassics-bestiary-c-g",
+      "ffwiki-drakan"
     ],
     "encounterIds": [
       "encounter.desert-palace.random-pool"
@@ -8083,7 +8085,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-returning-desert-palace",
       "gamefaqs-enemy-list-71891",
       "gamefaqs-monster-list-20490",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-grimlock"
     ],
     "encounterIds": [
       "encounter.desert-palace.random-pool"
@@ -8169,7 +8172,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-monster-list-20490",
       "gamefaqs-abilities-71891",
-      "jegged-bestiary-ogre"
+      "jegged-bestiary-ogre",
+      "ffwiki-ogre-ix"
     ],
     "encounterIds": [
       "encounter.desert-palace.random-pool",
@@ -8253,7 +8257,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-monster-list-20490",
       "gamefaqs-abilities-71891",
-      "rpgclassics-bestiary-t-z"
+      "rpgclassics-bestiary-t-z",
+      "ffwiki-torama-ix"
     ],
     "encounterIds": [
       "encounter.desert-palace.random-pool"
@@ -8424,7 +8429,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "flactem-ipsens-castle",
       "elitegrindlab-ipsens-castle",
       "gamefaqs-abilities-71891",
-      "rpgclassics-bestiary-a-c"
+      "rpgclassics-bestiary-a-c",
+      "ffwiki-agares"
     ],
     "encounterIds": [
       "encounter.ipsens-castle.initial-area-pool",
@@ -8511,7 +8517,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "flactem-ipsens-castle",
       "elitegrindlab-ipsens-castle",
       "gamefaqs-abilities-71891",
-      "rpgclassics-bestiary-c-g"
+      "rpgclassics-bestiary-c-g",
+      "ffwiki-cerberus-ix"
     ],
     "encounterIds": [
       "encounter.ipsens-castle.initial-area-pool",
@@ -8597,7 +8604,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "flactem-ipsens-castle",
       "elitegrindlab-ipsens-castle",
       "gamefaqs-abilities-71891",
-      "rpgclassics-bestiary-c-g"
+      "rpgclassics-bestiary-c-g",
+      "ffwiki-gargoyle-ix"
     ],
     "encounterIds": [
       "encounter.ipsens-castle.initial-area-pool",
@@ -10041,7 +10049,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-enemy-list-71891",
       "rpgclassics-bestiary-n-s",
       "gamefaqs-abilities-71891",
-      "gamefaqs-memoria-71891"
+      "gamefaqs-memoria-71891",
+      "ffwiki-red-dragon-ix"
     ],
     "encounterIds": [
       "encounter.mount-gulug.red-dragon-return-pair",
@@ -10223,7 +10232,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-lost-continent-71891",
       "jegged-mount-gulug",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-grenade-ix"
     ],
     "encounterIds": [
       "encounter.mount-gulug.common-pool"

@@ -1502,6 +1502,39 @@ test("Final Fantasy Wiki cross-checks remaining Disc II ordinary-enemy stats and
   assert.ok(zombie?.stats.some((entry) => entry.field === "AP" && entry.value === 2 && entry.verification === "disputed"));
   assert.ok(zombie?.stats.some((entry) => entry.field === "AP" && entry.value === 1 && entry.verification === "disputed" && entry.sourceIds.includes("ffwiki-zombie-ix")));
 });
+test("Final Fantasy Wiki cross-checks Early/Mid Disc III stats while preserving payout and MP conflicts", () => {
+  const complete = [
+    ["enemy.gimme-cat", "ffwiki-gimme-cat", [["level", 36], ["HP", 4683], ["MP", 1240], ["EXP", 4], ["AP", 3], ["Gil", 5000]]],
+    ["enemy.agares", "ffwiki-agares", [["level", 43], ["HP", 6775], ["MP", 1596], ["EXP", 14279], ["AP", 3], ["Gil", 1945]]],
+    ["enemy.gargoyle", "ffwiki-gargoyle-ix", [["level", 44], ["HP", 6977], ["MP", 1628], ["EXP", 15181], ["AP", 3], ["Gil", 1958]]],
+  ];
+  const ranged = [
+    ["enemy.grimlock", "ffwiki-grimlock", [["level", 30], ["HP", 3292], ["MP", 1018], ["EXP", 6610], ["Gil", 1363]], 2],
+    ["enemy.torama", "ffwiki-torama-ix", [["level", 30], ["HP", 3292], ["MP", 1018], ["EXP", 5675], ["Gil", 1118]], 2],
+    ["enemy.grenade", "ffwiki-grenade-ix", [["level", 36], ["HP", 4685], ["MP", 1240], ["EXP", 7459], ["Gil", 1336]], 2],
+  ];
+  for (const [enemyId, sourceId, stats] of [...complete, ...ranged]) {
+    const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    assert.ok(enemy?.sourceIds.includes(sourceId));
+    for (const [field, value] of stats) {
+      const claim = enemy?.stats.find((entry) => entry.field === field && entry.value === value);
+      assert.equal(claim?.verification, "cross-checked", `${enemyId} ${field}`);
+      assert.ok(claim?.sourceIds.includes(sourceId));
+    }
+  }
+  for (const [enemyId, sourceId, , ap] of ranged) {
+    const claim = enemyRecords.find((entry) => entry.id === enemyId)?.stats.find((entry) => entry.field === "AP" && entry.value === ap);
+    assert.equal(claim?.verification, "single-source");
+    assert.ok(!claim?.sourceIds.includes(sourceId));
+  }
+  for (const [enemyId, field, values] of [
+    ["enemy.drakan", "EXP", [0, 5675]], ["enemy.drakan", "AP", [0, 2]], ["enemy.drakan", "Gil", [0, 1118]],
+    ["enemy.ogre", "MP", [966, 996]], ["enemy.cerberus", "MP", [1623, 1625]], ["enemy.red-dragon", "EXP", [23377, 22377]],
+  ]) {
+    const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    for (const value of values) assert.equal(enemy?.stats.find((entry) => entry.field === field && entry.value === value)?.verification, "disputed", `${enemyId} ${field} ${value}`);
+  }
+});
 test("remaining single-source boss stats stay single-source only where published tables omit the field", () => {
   const blackWaltz2 = enemyRecords.find((entry) => entry.id === "enemy.black-waltz-2");
   const ap = blackWaltz2?.stats.find((entry) => entry.field === "AP" && entry.value === 5);

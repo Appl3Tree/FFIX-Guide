@@ -413,8 +413,8 @@ function chapterEnemy(record: LocalEnemyInput, chapterId: string, sourceIds: str
   };
 }
 
-function localEnemy(record: LocalEnemyInput): EnemyRecord {
-  return chapterEnemy(record, mountGulugChapterId, mountGulugEnemySources);
+function localEnemy(record: LocalEnemyInput, additionalSourceIds: string[] = []): EnemyRecord {
+  return chapterEnemy(record, mountGulugChapterId, [...mountGulugEnemySources, ...additionalSourceIds]);
 }
 
 function disc4WorldMapEnemy(record: LocalEnemyInput, bestiarySourceId: string, additionalSourceIds: string[] = []): EnemyRecord {
@@ -2400,7 +2400,15 @@ const desertPalaceEnemyRecords: EnemyRecord[] = [
     id: "enemy.drakan",
     name: "Drakan",
     encounterIds: ["encounter.desert-palace.random-pool"],
-    stats: sourcedStats([["level", 30], ["HP", 3292], ["MP", 1018], ["EXP", 0], ["AP", 0], ["Gil", 0]], [enemyListSourceId]),
+    stats: [
+      ...crossCheckedStats([["level", 30], ["HP", 3292], ["MP", 1018]], [enemyListSourceId, "ffwiki-drakan"]),
+      { field: "EXP", value: 0, sourceIds: [enemyListSourceId], verification: "disputed" },
+      { field: "EXP", value: 5675, sourceIds: ["ffwiki-drakan"], verification: "disputed" },
+      { field: "AP", value: 0, sourceIds: [enemyListSourceId], verification: "disputed" },
+      { field: "AP", value: 2, sourceIds: ["ffwiki-drakan"], verification: "disputed" },
+      { field: "Gil", value: 0, sourceIds: [enemyListSourceId], verification: "disputed" },
+      { field: "Gil", value: 1118, sourceIds: ["ffwiki-drakan"], verification: "disputed" },
+    ],
     steals: [
       sourcedLoot("common", null, [enemyListSourceId], "Nothing"),
       sourcedLoot("uncommon", "game-item.antidote", [enemyListSourceId, "rpgclassics-bestiary-c-g"]),
@@ -2424,13 +2432,20 @@ const desertPalaceEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Vanish", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [desertPalaceBlueMagicObjectiveId] }],
     strategies: [{ title: "Eat Drakan for Vanish", detail: "If Quina is in the selected Desert Palace party and still needs Vanish, use Eat before defeating Drakan. Mind Blast can damage and confuse one target; Wind is listed as a weakness and Earth is nullified.", sourceIds: desertPalaceEnemySources }],
     routeObjectiveIds: [desertPalaceBlueMagicObjectiveId],
-    notes: ["The GameFAQs Enemy List reports no EXP, AP, or Gil for Drakan. RPGClassics corroborates its Antidote steal and Sapphire, Phoenix Down, and Ether drops without assigning slot tiers; GameFAQs supplies those tiers. Its card drop is Stroper, outside this bestiary's item-loot fields."],
-  }, desertPalaceChapterId, drakanEnemySources),
+    notes: [
+      "The GameFAQs Enemy List reports no EXP, AP, or Gil for Drakan. RPGClassics corroborates its Antidote steal and Sapphire, Phoenix Down, and Ether drops without assigning slot tiers; GameFAQs supplies those tiers. Its card drop is Stroper, outside this bestiary's item-loot fields.",
+      "Final Fantasy Wiki corroborates Level, HP, and MP but reports 5,675 EXP, 2 AP, and 1,118 Gil; both payout profiles remain disputed rather than merged.",
+    ],
+  }, desertPalaceChapterId, [...drakanEnemySources, "ffwiki-drakan"]),
   chapterEnemy({
     id: "enemy.grimlock",
     name: "Grimlock",
     encounterIds: ["encounter.desert-palace.random-pool"],
-    stats: sourcedStats([["level", 30], ["HP", 3292], ["MP", 1018], ["EXP", 6610], ["AP", 2], ["Gil", 1363]], [enemyListSourceId]),
+    stats: [
+      ...crossCheckedStats([["level", 30], ["HP", 3292], ["MP", 1018], ["EXP", 6610]], [enemyListSourceId, "ffwiki-grimlock"]),
+      ...sourcedStats([["AP", 2]], [enemyListSourceId]),
+      ...crossCheckedStats([["Gil", 1363]], [enemyListSourceId, "ffwiki-grimlock"]),
+    ],
     steals: [
       { ...sourcedLoot("common", "game-item.ore", [enemyListSourceId]), note: "Physical red-top form; the magical blue-top form lists Hi-Potion." },
       { ...sourcedLoot("uncommon", "game-item.tent", [enemyListSourceId]), note: "Physical red-top form; the magical blue-top form lists Nothing." },
@@ -2451,13 +2466,20 @@ const desertPalaceEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Night", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [desertPalaceBlueMagicObjectiveId] }],
     strategies: [{ title: "Match attacks to Grimlock's form", detail: "Use magic against the physical red-top form and physical attacks against the magical blue-top form. Quina can use Eat for Night; the source reports different steal and drop tables for the two forms.", sourceIds: desertPalaceEnemySources }],
     routeObjectiveIds: [desertPalaceBlueMagicObjectiveId],
-    notes: ["Stats are shared by both forms. Loot rows above show the physical red-top form; each row's note records the corresponding magical blue-top result so the two variant tables are not merged."],
-  }, desertPalaceChapterId, desertPalaceEnemySources),
+    notes: ["Stats are shared by both forms. Loot rows above show the physical red-top form; each row's note records the corresponding magical blue-top result so the two variant tables are not merged. Final Fantasy Wiki's Red table corroborates Level, HP, MP, EXP, and Gil but displays no AP; GameFAQs' exact 2 AP remains single-source."],
+  }, desertPalaceChapterId, [...desertPalaceEnemySources, "ffwiki-grimlock"]),
   chapterEnemy({
     id: "enemy.ogre",
     name: "Ogre",
     encounterIds: ["encounter.desert-palace.random-pool"],
-    stats: sourcedStats([["level", 29], ["HP", 3300], ["MP", 966], ["EXP", 5151], ["AP", 2], ["Gil", 1281]], [enemyListSourceId]),
+    stats: [
+      ...crossCheckedStats([["level", 29], ["HP", 3300]], [enemyListSourceId, "ffwiki-ogre-ix"]),
+      { field: "MP", value: 966, sourceIds: [enemyListSourceId], verification: "disputed" },
+      { field: "MP", value: 996, sourceIds: ["ffwiki-ogre-ix"], verification: "disputed" },
+      ...crossCheckedStats([["EXP", 5151]], [enemyListSourceId, "ffwiki-ogre-ix"]),
+      ...sourcedStats([["AP", 2]], [enemyListSourceId]),
+      ...crossCheckedStats([["Gil", 1281]], [enemyListSourceId, "ffwiki-ogre-ix"]),
+    ],
     steals: [
       sourcedLoot("common", "game-item.annoyntment", [enemyListSourceId, "jegged-bestiary-ogre"]),
       sourcedLoot("uncommon", null, [enemyListSourceId], "Nothing"),
@@ -2478,13 +2500,21 @@ const desertPalaceEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Matra Magic", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [desertPalaceBlueMagicObjectiveId] }],
     strategies: [{ title: "Eat Ogre for Matra Magic", detail: "If Quina needs Matra Magic, use Eat before defeating Ogre. It is level 29, so the palace guide's LV5 Death advice for the other level-30 enemies does not apply to Ogre.", sourceIds: desertPalaceEnemySources }],
     routeObjectiveIds: [desertPalaceBlueMagicObjectiveId],
-    notes: ["GameFAQs says Ogre is encountered especially in the dock area; the encounter record does not infer a numerical rate.", "Jegged gives source-reported loot chances and calls Phoenix Pinion Rare and Ether Very Rare, while GameFAQs labels those slots Semi-Rare and Rare. Keep the published labels and rates source-specific; neither settles release-specific behavior."],
-  }, desertPalaceChapterId, ogreEnemySources),
+    notes: [
+      "GameFAQs says Ogre is encountered especially in the dock area; the encounter record does not infer a numerical rate.",
+      "Jegged gives source-reported loot chances and calls Phoenix Pinion Rare and Ether Very Rare, while GameFAQs labels those slots Semi-Rare and Rare. Keep the published labels and rates source-specific; neither settles release-specific behavior.",
+      "Final Fantasy Wiki's #116 table corroborates Level, HP, EXP, and Gil but reports 996 MP against GameFAQs' 966 and a 2–3 AP range rather than exact 2; both MP claims remain disputed and exact AP stays single-source.",
+    ],
+  }, desertPalaceChapterId, [...ogreEnemySources, "ffwiki-ogre-ix"]),
   chapterEnemy({
     id: "enemy.torama",
     name: "Torama",
     encounterIds: ["encounter.desert-palace.random-pool"],
-    stats: sourcedStats([["level", 30], ["HP", 3292], ["MP", 1018], ["EXP", 5675], ["AP", 2], ["Gil", 1118]], [enemyListSourceId]),
+    stats: [
+      ...crossCheckedStats([["level", 30], ["HP", 3292], ["MP", 1018], ["EXP", 5675]], [enemyListSourceId, "ffwiki-torama-ix"]),
+      ...sourcedStats([["AP", 2]], [enemyListSourceId]),
+      ...crossCheckedStats([["Gil", 1118]], [enemyListSourceId, "ffwiki-torama-ix"]),
+    ],
     steals: [
       sourcedLoot("common", null, [enemyListSourceId], "Nothing"),
       sourcedLoot("uncommon", "game-item.antidote", [enemyListSourceId, "rpgclassics-bestiary-t-z"]),
@@ -2507,8 +2537,8 @@ const desertPalaceEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "LV4 Holy", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [desertPalaceBlueMagicObjectiveId] }],
     strategies: [{ title: "Silence Torama and Eat for LV4 Holy", detail: "Torama is a spellcaster with no physical attacks; Silence prevents its spells. Use Eat if Quina still needs LV4 Holy. Water is its listed weakness and it absorbs Lightning.", sourceIds: desertPalaceEnemySources }],
     routeObjectiveIds: [desertPalaceBlueMagicObjectiveId],
-    notes: ["The GameFAQs Enemy List identifies Silence as an effective way to stop Torama's spellcasting. RPGClassics corroborates the Antidote and Phoenix Pinion steals and Amethyst drop without assigning slot tiers; GameFAQs supplies those tiers."],
-  }, desertPalaceChapterId, toramaEnemySources),
+    notes: ["The GameFAQs Enemy List identifies Silence as an effective way to stop Torama's spellcasting. RPGClassics corroborates the Antidote and Phoenix Pinion steals and Amethyst drop without assigning slot tiers; GameFAQs supplies those tiers. Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil while printing a 2–3 AP range; exact 2 AP remains single-source."],
+  }, desertPalaceChapterId, [...toramaEnemySources, "ffwiki-torama-ix"]),
   chapterBoss({
     id: "enemy.valia-pira",
     name: "Valia Pira",
@@ -2649,7 +2679,7 @@ const ipsensCastleEnemyRecords: EnemyRecord[] = [
     id: "enemy.agares",
     name: "Agares",
     encounterIds: ["encounter.ipsens-castle.initial-area-pool", "encounter.ipsens-castle.stairwell-lift-pool", "encounter.ipsens-castle.mural-room-pool", "encounter.ipsens-castle.treasure-hunting-pool"],
-    stats: sourcedStats([["level", 43], ["HP", 6775], ["MP", 1596], ["EXP", 14279], ["AP", 3], ["Gil", 1945]], [enemyListSourceId]),
+    stats: crossCheckedStats([["level", 43], ["HP", 6775], ["MP", 1596], ["EXP", 14279], ["AP", 3], ["Gil", 1945]], [enemyListSourceId, "ffwiki-agares"]),
     steals: [
       sourcedLoot("common", "game-item.tent", [enemyListSourceId, "rpgclassics-bestiary-a-c"]),
       sourcedLoot("uncommon", "game-item.soft", [enemyListSourceId, "rpgclassics-bestiary-a-c"]),
@@ -2672,13 +2702,18 @@ const ipsensCastleEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [{ title: "Stop Agares from reviving a Gargoyle", detail: "If an Agares and Gargoyle appear together, prioritize Agares before the Gargoyle can be revived; the Enemy List warns that Agares then adds -ra magic, Freeze, Osmose, and Paper Storm. Quina's Eat reports that Agares tastes bad.", sourceIds: ipsensCastleEnemySources }],
     routeObjectiveIds: [],
-    notes: ["GameFAQs reports that Agares tastes bad to Quina and has a Ragtime Mouse card drop; neither is an item-loot row in this bestiary."],
-  }, ipsensCastleChapterId, [...ipsensCastleEnemySources, "rpgclassics-bestiary-a-c"]),
+    notes: ["GameFAQs reports that Agares tastes bad to Quina and has a Ragtime Mouse card drop; neither is an item-loot row in this bestiary. Final Fantasy Wiki independently corroborates all six core stats."],
+  }, ipsensCastleChapterId, [...ipsensCastleEnemySources, "rpgclassics-bestiary-a-c", "ffwiki-agares"]),
   chapterEnemy({
     id: "enemy.cerberus",
     name: "Cerberus",
     encounterIds: ["encounter.ipsens-castle.initial-area-pool", "encounter.ipsens-castle.stairwell-lift-pool", "encounter.ipsens-castle.treasure-hunting-pool"],
-    stats: sourcedStats([["level", 44], ["HP", 6977], ["MP", 1623], ["EXP", 15181], ["AP", 3], ["Gil", 1984]], [enemyListSourceId]),
+    stats: [
+      ...crossCheckedStats([["level", 44], ["HP", 6977]], [enemyListSourceId, "ffwiki-cerberus-ix"]),
+      { field: "MP", value: 1623, sourceIds: [enemyListSourceId], verification: "disputed" },
+      { field: "MP", value: 1625, sourceIds: ["ffwiki-cerberus-ix"], verification: "disputed" },
+      ...crossCheckedStats([["EXP", 15181], ["AP", 3], ["Gil", 1984]], [enemyListSourceId, "ffwiki-cerberus-ix"]),
+    ],
     steals: [
       sourcedLoot("common", "game-item.ore", [enemyListSourceId, "rpgclassics-bestiary-c-g"]),
       sourcedLoot("uncommon", "game-item.tent", [enemyListSourceId, "rpgclassics-bestiary-c-g"]),
@@ -2702,13 +2737,13 @@ const ipsensCastleEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Auto-Life", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891", "jegged-ipsens-castle"], objectiveIds: [ipsensCastleBlueMagicObjectiveId] }],
     strategies: [{ title: "Learn Auto-Life if Quina still needs it", detail: "Use Eat on Cerberus before defeating it if Auto-Life is missing. Flame removes 30% of a target's maximum HP, so heal through that fixed damage alongside Firaga and Strike.", sourceIds: ipsensCastleEnemySources }],
     routeObjectiveIds: [ipsensCastleBlueMagicObjectiveId],
-    notes: ["GameFAQs records Cerberus's card as Cerberus. RPGClassics corroborates the six item identities without assigning slot tiers; GameFAQs supplies the tiers. No acquisition odds are inferred here."],
-  }, ipsensCastleChapterId, [...ipsensCastleEnemySources, "rpgclassics-bestiary-c-g"]),
+    notes: ["GameFAQs records Cerberus's card as Cerberus. RPGClassics corroborates the six item identities without assigning slot tiers; GameFAQs supplies the tiers. Published MP differs by two points: GameFAQs lists 1,623 while Final Fantasy Wiki lists 1,625; both remain disputed. The other five core stats are cross-checked."],
+  }, ipsensCastleChapterId, [...ipsensCastleEnemySources, "rpgclassics-bestiary-c-g", "ffwiki-cerberus-ix"]),
   chapterEnemy({
     id: "enemy.gargoyle",
     name: "Gargoyle",
     encounterIds: ["encounter.ipsens-castle.initial-area-pool", "encounter.ipsens-castle.stairwell-lift-pool", "encounter.ipsens-castle.mural-room-pool", "encounter.ipsens-castle.treasure-hunting-pool"],
-    stats: sourcedStats([["level", 44], ["HP", 6977], ["MP", 1628], ["EXP", 15181], ["AP", 3], ["Gil", 1958]], [enemyListSourceId]),
+    stats: crossCheckedStats([["level", 44], ["HP", 6977], ["MP", 1628], ["EXP", 15181], ["AP", 3], ["Gil", 1958]], [enemyListSourceId, "ffwiki-gargoyle-ix"]),
     steals: [
       sourcedLoot("common", "game-item.hi-potion", [enemyListSourceId, "rpgclassics-bestiary-c-g"]),
       sourcedLoot("uncommon", "game-item.tent", [enemyListSourceId, "rpgclassics-bestiary-c-g"]),
@@ -2732,8 +2767,8 @@ const ipsensCastleEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Mighty Guard", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891", "jegged-ipsens-castle"], objectiveIds: [ipsensCastleBlueMagicObjectiveId] }],
     strategies: [{ title: "Use Soft before it wakes", detail: "GameFAQs recommends Soft on a sleeping Gargoyle for an easy defeat. It can also use Break or Gradual Petrify; if Quina needs Mighty Guard, use Eat before finishing the enemy.", sourceIds: ipsensCastleEnemySources }],
     routeObjectiveIds: [ipsensCastleBlueMagicObjectiveId],
-    notes: ["GameFAQs lists Gargoyle's card as Gargoyle. RPGClassics corroborates Sapphire and Phoenix Down drops without assigning slot tiers; GameFAQs supplies those tiers."],
-  }, ipsensCastleChapterId, [...ipsensCastleEnemySources, "rpgclassics-bestiary-c-g"]),
+    notes: ["GameFAQs lists Gargoyle's card as Gargoyle. RPGClassics corroborates Sapphire and Phoenix Down drops without assigning slot tiers; GameFAQs supplies those tiers. Final Fantasy Wiki independently corroborates all six core stats."],
+  }, ipsensCastleChapterId, [...ipsensCastleEnemySources, "rpgclassics-bestiary-c-g", "ffwiki-gargoyle-ix"]),
   chapterEnemy({
     id: "enemy.tonberry",
     name: "Tonberry",
@@ -4263,7 +4298,11 @@ const localEnemyRecords: EnemyRecord[] = [
     id: "enemy.grenade",
     name: "Grenade",
     encounterIds: ["encounter.mount-gulug.common-pool"],
-    stats: enemyStats([["level", 36], ["HP", 4685], ["MP", 1240], ["EXP", 7459], ["AP", 2], ["Gil", 1336]]),
+    stats: [
+      ...crossCheckedStats([["level", 36], ["HP", 4685], ["MP", 1240], ["EXP", 7459]], [enemyListSourceId, "ffwiki-grenade-ix"]),
+      ...enemyStats([["AP", 2]]),
+      ...crossCheckedStats([["Gil", 1336]], [enemyListSourceId, "ffwiki-grenade-ix"]),
+    ],
     steals: [enemyLoot("common", "game-item.ore"), enemyLoot("uncommon", "game-item.tent"), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", "game-item.ether")],
     drops: [enemyLoot("always", null, "Nothing"), enemyLoot("common", "game-item.peridot"), enemyLoot("uncommon", "game-item.phoenix-down"), enemyLoot("rare", "game-item.ether")],
     facts: [
@@ -4276,8 +4315,8 @@ const localEnemyRecords: EnemyRecord[] = [
     blueMagic: [quinaSkill("Mustard Bomb")],
     strategies: [{ title: "Exploit its elemental weaknesses", detail: "Ice and Wind attacks are effective. Quina can learn Mustard Bomb with Eat.", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"] }],
     routeObjectiveIds: [],
-    notes: ["Grenade appears in the common Mount Gulug random pool. The source table lists no always-drop item and three conditional drop slots."],
-  }),
+    notes: ["Grenade appears in the common Mount Gulug random pool. The source table lists no always-drop item and three conditional drop slots. Final Fantasy Wiki corroborates Level, HP, MP, EXP, and Gil while printing a 2–3 AP range; GameFAQs' exact 2 AP remains single-source."],
+  }, ["ffwiki-grenade-ix"]),
   localEnemy({
     id: "enemy.vepal-red",
     name: "Vepal (Red)",
@@ -8574,7 +8613,7 @@ const gimmeCatEnemyRecords: EnemyRecord[] = [
     id: "enemy.gimme-cat",
     name: "Gimme Cat",
     encounterIds: ["encounter.on-the-high-seas.gimme-cat-island-grass", "encounter.return-to-gaia.sacrobless-gimme-cat"],
-    stats: enemyStats([["level", 36], ["HP", 4683], ["MP", 1240], ["EXP", 4], ["AP", 3], ["Gil", 5000]]),
+    stats: crossCheckedStats([["level", 36], ["HP", 4683], ["MP", 1240], ["EXP", 4], ["AP", 3], ["Gil", 5000]], [enemyListSourceId, "ffwiki-gimme-cat"]),
     steals: [
       sourcedLoot("common", "game-item.echo-screen", [enemyListSourceId, "rpgclassics-bestiary-c-g", "opatil-steal-list"]),
       sourcedLoot("uncommon", "game-item.tent", [enemyListSourceId, "rpgclassics-bestiary-c-g", "opatil-steal-list"]),
@@ -8605,8 +8644,9 @@ const gimmeCatEnemyRecords: EnemyRecord[] = [
       "GameFAQs lists the enemy under Daguerreo-area enemies; its Disc III route reports grass near Lanar Island/Salvage Archipelago, and RPGClassics lists Sacrobless Island. These broad location descriptions do not identify an exact encounter tile or complete local roster.",
       "GameFAQs and Opa-Til list Phoenix Down and Ether as drops. RPGClassics lists the three steal item identities but marks Gimme Cat's drops N/A; the drop-table conflict remains explicit.",
       "GameFAQs also lists the Gimme Cat card. The Diamond request does not make this a Friendly Creature; the normal Friendly Creature records remain separate.",
+      "Final Fantasy Wiki independently corroborates all six core stats.",
     ],
-  }, lanarMarshChapterId, gimmeCatSources),
+  }, lanarMarshChapterId, [...gimmeCatSources, "ffwiki-gimme-cat"]),
 ];
 
 const disc4WorldMapEncounterIdsByEnemy = new Map<string, string[]>();
@@ -9015,13 +9055,10 @@ const allEnemyRecords: EnemyRecord[] = [
       "encounter.mount-gulug.red-dragon-lower-pair",
     ],
     stats: [
-      { field: "level", value: 36, sourceIds: ["gamefaqs-lost-continent-71891"], verification: "single-source" },
-      { field: "HP", value: 8000, sourceIds: gulugSources, verification: "cross-checked" },
-      { field: "MP", value: 1242, sourceIds: ["gamefaqs-lost-continent-71891"], verification: "single-source" },
+      ...crossCheckedStats([["level", 36], ["HP", 8000], ["MP", 1242]], [...gulugSources, "ffwiki-red-dragon-ix"]),
       { field: "EXP", value: 23377, sourceIds: ["gamefaqs-lost-continent-71891"], verification: "disputed" },
-      { field: "EXP", value: 22377, sourceIds: ["elitegrindlab-mount-gulug"], verification: "disputed" },
-      { field: "AP", value: 3, sourceIds: ["gamefaqs-lost-continent-71891"], verification: "single-source" },
-      { field: "Gil", value: 5156, sourceIds: ["gamefaqs-lost-continent-71891"], verification: "single-source" },
+      { field: "EXP", value: 22377, sourceIds: ["elitegrindlab-mount-gulug", "ffwiki-red-dragon-ix"], verification: "disputed" },
+      ...crossCheckedStats([["AP", 3], ["Gil", 5156]], ["gamefaqs-lost-continent-71891", "ffwiki-red-dragon-ix"]),
     ],
     steals: [
       sourcedLoot("common", "game-item.tent", ["gamefaqs-lost-continent-71891", "gamefaqs-enemy-list-71891", "rpgclassics-bestiary-n-s"]),
@@ -9055,11 +9092,11 @@ const allEnemyRecords: EnemyRecord[] = [
     routeObjectiveIds: [twisterObjectiveId, sweepObjectiveId],
     missableIds: [twisterMissableId, sweepMissableId],
     cutoffIds: [twisterCutoffId, storyExitCutoffId],
-    sourceIds: [...gulugSources, "gamefaqs-enemy-list-71891", "rpgclassics-bestiary-n-s", "gamefaqs-abilities-71891", "gamefaqs-memoria-71891"],
+    sourceIds: [...gulugSources, "gamefaqs-enemy-list-71891", "rpgclassics-bestiary-n-s", "gamefaqs-abilities-71891", "gamefaqs-memoria-71891", "ffwiki-red-dragon-ix"],
     coverage: "partial",
     notes: [
       "GameFAQs and Jegged describe a two-dragon ambush, the solo mineshaft fight, and a final pair. EliteGrindLab reports roughly five dragons across three ambushes while noting that its reviewed sources disagree on whether there are three or four encounter groups; the exact grouping remains unresolved.",
-      "The EXP tables conflict: GameFAQs lists 23,377, while EliteGrindLab lists 22,377. Both values are preserved rather than selected.",
+      "The EXP tables conflict: GameFAQs lists 23,377, while EliteGrindLab and Final Fantasy Wiki list 22,377. Both values are preserved rather than selected; Final Fantasy Wiki corroborates all remaining core stats.",
       "GameFAQs assigns Tent, Ether, and two separate Elixir slots across the Common, Uncommon, Semi-Rare, and Rare steals. RPGClassics confirms those item identities without tier labels; the item catalog links each slot separately and does not infer steal odds.",
     ],
   },
