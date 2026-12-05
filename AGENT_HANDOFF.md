@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-04
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** B04/B05 registered-source loot provenance and B07 disputed-stat preparation reconciliation (280/280 tests passing)
+- **Latest content/QA milestone:** B09 lazy Tetra Master Reference payload split (280/280 tests passing; card catalog deferred until disclosure opens)
 
 ## Goal and constraints
 
@@ -14,13 +14,13 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 ## Remote and local state
 
-`origin/main` contains work through `3c9a5bb`; local `main` includes `946d367` (`Sync Hades HP conflict and reconcile unit tests`) and `660265b` (`Reconcile registered-source enemy stats across 9 dossiers`) plus this milestone commit. Do not redo the remote merge, and do not push or run GitHub Actions unless requested.
+`origin/main` contains work through `3c9a5bb`; local `main` includes `946d367`, `660265b`, and `a5f4d7d` plus this milestone commit. Do not redo the remote merge, and do not push or run GitHub Actions unless requested.
 
 ## Latest completed content and verification work
 
-1. **Registered-source loot provenance (`src/data/enemies.ts`):** Added item-identity provenance from `rpgclassics-bestiary-a-c` to Blazer Beetle's five item-bearing slots and Agares's six item-bearing slots; from `rpgclassics-bestiary-c-g` to Gargoyle's six item-bearing slots; and from `rpgclassics-kraken-bestiary` to Malboro's four item-bearing slots. GameFAQs remains the source for exact slot-tier labels. Existing `src/data/items.ts` paths already carried these source IDs, so no path counts changed.
-2. **Disputed boss stats in preparation guidance (`src/data/preparationGuidance.ts`, inline records in `src/data/enemies.ts`):** Surfaced every structured HP/MP/EXP dispute in ten preparation rationales: Burmecia Beatrix (Level 14/16, HP 3,630/3,360, MP 3,467/3,367), Cleyra Beatrix (MP 3,964/3,694), Ralvurahva (HP 2,296/2,200/2,500), Zorn (HP 4,897/4,896), Thorn (HP 2,985/2,984), Ralvuimago (HP 3,352/5,709), Treno Behemoth (EXP 53,168/0), Lani (HP 5,709/5,708), Scarlet Hair (HP 8,985/8,986/18,985/6,800; MP 5,865/5,685), and Pandemonium Amdusias (Level 54/42; HP 10,926/20,926). These remain enemy stat claims, not party-level targets.
-3. **Audit/test coverage (`scripts/audit-data.ts`, `test/enemy-catalog.test.mjs`):** Added guards for 21 loot-source links and all ten preparation conflicts. The suite now passes 280/280.
+1. **Lazy Tetra Master payload (`src/components/ReferenceView.tsx`, `src/components/TetraMasterReference.tsx`):** Moved the 100-card route catalog, profile filtering, alerts, search, source links, ownership controls, and collection rules into a lazy-loaded component. Opening Reference now renders a summary disclosure without importing `src/data/tetraMasterCards.ts`; opening that disclosure loads the complete unchanged tracker.
+2. **Bundle result:** `ReferenceView` fell from 123.69 kB raw / 26.69 kB gzip to 117.58 kB / 24.66 kB. The new `TetraMasterReference` UI shell is 7.32 kB / 2.74 kB, and the 210.3 kB source catalog is deferred with it. Main, items, sources, and enemies chunks are unchanged; the Vite advisory remains.
+3. **Behavior/coverage:** Existing Tetra Master data tests remain green; no objective IDs or catalog records changed. Browser/a11y verification remains unavailable here because Playwright browsers are not cached.
 
 ## Checks already run
 
@@ -29,7 +29,7 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 - `npm run typecheck` — passed.
 - `npm run lint` — passed.
 - `npm test` — passed (280/280 tests, 0 failures).
-- `npm run build` — passed (main JS 1,237.44 kB / 265.41 kB gzip; items 1,789.02 kB / 244.49 kB gzip; sources 564.92 kB / 161.01 kB gzip; enemies 527.32 kB / 108.75 kB gzip; Vite large-chunk advisory remains).
+- `npm run build` — passed (`ReferenceView` 117.58 kB / 24.66 kB gzip; `TetraMasterReference` 7.32 kB / 2.74 kB gzip; main 1,237.44 kB / 265.41 kB gzip; items 1,789.02 kB / 244.49 kB gzip; Vite large-chunk advisory remains).
 - `git diff --check` — passed.
 - Browser/accessibility audit (`npm run test:a11y`; Playwright browsers not cached here), gameplay, and release checks were not run.
 
