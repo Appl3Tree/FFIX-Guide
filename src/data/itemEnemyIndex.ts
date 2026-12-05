@@ -24,21 +24,24 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.potion",
         "sourceIds": [
-          "gamefaqs-alexandria-71891"
+          "gamefaqs-alexandria-71891",
+          "ffwiki-masked-man"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.wrist",
         "sourceIds": [
-          "gamefaqs-alexandria-71891"
+          "gamefaqs-alexandria-71891",
+          "ffwiki-masked-man"
         ]
       },
       {
         "slot": "semi-rare",
         "itemId": "game-item.mage-masher",
         "sourceIds": [
-          "gamefaqs-alexandria-71891"
+          "gamefaqs-alexandria-71891",
+          "ffwiki-masked-man"
         ]
       },
       {
@@ -223,14 +226,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "always",
         "itemId": "game-item.eye-drops",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-prison-cage"
         ]
       },
       {
         "slot": "common",
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-prison-cage"
         ]
       },
       {
@@ -3349,7 +3354,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "rpgclassics-bestiary-n-s",
       "gamefaqs-boss-guide-31490",
       "kamigame-ralvuimago",
-      "gamefaqs-treno-71891"
+      "gamefaqs-treno-71891",
+      "ffwiki-ralvuimago"
     ],
     "encounterIds": [
       "encounter.return-to-alexandria.ralvuimago"
@@ -3383,7 +3389,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "semi-rare",
         "itemId": "game-item.oak-staff",
         "sourceIds": [
-          "gamefaqs-return-to-alexandria-71891"
+          "gamefaqs-return-to-alexandria-71891",
+          "ffwiki-ralvuimago"
         ]
       },
       {
@@ -3401,7 +3408,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.ether",
         "sourceIds": [
           "gamefaqs-return-to-alexandria-71891",
-          "cavesofnarshe-enemies"
+          "cavesofnarshe-enemies",
+          "ffwiki-ralvuimago"
         ]
       },
       {
@@ -3409,7 +3417,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.ether",
         "sourceIds": [
           "gamefaqs-return-to-alexandria-71891",
-          "elitegrindlab-gargan-roo"
+          "elitegrindlab-gargan-roo",
+          "ffwiki-ralvuimago"
         ]
       },
       {
@@ -7753,28 +7762,32 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "always",
         "itemId": "game-item.tent",
         "sourceIds": [
-          "gamefaqs-conde-petie-mountain-path-71891"
+          "gamefaqs-conde-petie-mountain-path-71891",
+          "ffwiki-hilgigars"
         ]
       },
       {
         "slot": "common",
         "itemId": "game-item.elixir",
         "sourceIds": [
-          "gamefaqs-conde-petie-mountain-path-71891"
+          "gamefaqs-conde-petie-mountain-path-71891",
+          "ffwiki-hilgigars"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.elixir",
         "sourceIds": [
-          "gamefaqs-conde-petie-mountain-path-71891"
+          "gamefaqs-conde-petie-mountain-path-71891",
+          "ffwiki-hilgigars"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.elixir",
         "sourceIds": [
-          "gamefaqs-conde-petie-mountain-path-71891"
+          "gamefaqs-conde-petie-mountain-path-71891",
+          "ffwiki-hilgigars"
         ]
       }
     ]

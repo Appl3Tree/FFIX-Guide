@@ -1238,7 +1238,7 @@ const trickSparrowHuntStealPathSources = repeatableEnemyLootPathSources(
 const tantarianSources = ["gamefaqs-return-to-alexandria-71891", "gamefaqs-trouble-on-home-front-71891", "gamefaqs-items-71891", "rpgclassics-bestiary-t-z", "jegged-return-to-alexandria-castle", "jegged-trouble-on-home-front", "gamerguides-alexandria-castle-2"];
 const tantarianEncounterLinkSources = [...new Set([...tantarianSources, "cavesofnarshe-tantarian", "gamefaqs-boss-guide-31490", "neoseeker-ffix-walkthrough-1816852", "squareenix-tantarian"])];
 const alexandriaBeatrixEncounterSources = ["gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "elitegrindlab-missables", "gamefaqs-boss-guide-31490", "ffwiki-beatrix-boss"];
-const alexandriaRalvuimagoEncounterSources = ["gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "elitegrindlab-gargan-roo", "cavesofnarshe-enemies", "rpgclassics-bestiary-n-s", "gamefaqs-boss-guide-31490", "kamigame-ralvuimago", "gamefaqs-treno-71891"];
+const alexandriaRalvuimagoEncounterSources = ["gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "elitegrindlab-gargan-roo", "cavesofnarshe-enemies", "rpgclassics-bestiary-n-s", "gamefaqs-boss-guide-31490", "kamigame-ralvuimago", "gamefaqs-treno-71891", "ffwiki-ralvuimago"];
 const cleyraAntlionLootSources = ["gamefaqs-cleyra-71891", "jegged-cleyra", "gamerguides-cleyra", "elitegrindlab-cleyra", "cavesofnarshe-enemies"];
 const cleyraSources = ["gamefaqs-cleyra-71891", "jegged-cleyra", "gamerguides-cleyra", "elitegrindlab-cleyra"];
 const iifaTreeSources = ["gamefaqs-iifa-tree-71891", "jegged-iifa-tree", "gamerguides-iifa-tree-1", "elitegrindlab-iifa-tree", "rpgclassics-iifa-tree"];
@@ -7438,7 +7438,7 @@ const prisonCageViviDropPaths: ItemAcquisitionPath[] = [
     enemyId: "enemy.prison-cage-vivi",
     enemyLootSlot: "always",
     encounterIds: ["encounter.evil-forest.prison-cage-vivi"],
-    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-evil-forest-71891"],
+    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-evil-forest-71891", "ffwiki-prison-cage"],
   },
   {
     id: "item-path.disc-1.evil-forest.prison-cage-vivi-phoenix-down-common-drop",
@@ -7452,7 +7452,7 @@ const prisonCageViviDropPaths: ItemAcquisitionPath[] = [
     enemyId: "enemy.prison-cage-vivi",
     enemyLootSlot: "common",
     encounterIds: ["encounter.evil-forest.prison-cage-vivi"],
-    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-evil-forest-71891"],
+    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-evil-forest-71891", "ffwiki-prison-cage"],
   },
 ];
 

@@ -1607,6 +1607,30 @@ test("Final Fantasy Wiki cross-checks Disc IV Memoria, Crystal World, and Kraken
     assert.equal(enemyRecords.find((entry) => entry.id === id)?.stats.find((entry) => entry.field === "AP" && entry.value === 0)?.verification, "single-source");
   }
 });
+test("every item-bearing boss loot slot across the catalog has multi-source provenance", () => {
+  const targeted = [
+    ["enemy.masked-man-opening", "steals", "common", "game-item.potion", "ffwiki-masked-man"],
+    ["enemy.masked-man-opening", "steals", "uncommon", "game-item.wrist", "ffwiki-masked-man"],
+    ["enemy.masked-man-opening", "steals", "semi-rare", "game-item.mage-masher", "ffwiki-masked-man"],
+    ["enemy.prison-cage-vivi", "drops", "always", "game-item.eye-drops", "ffwiki-prison-cage"],
+    ["enemy.prison-cage-vivi", "drops", "common", "game-item.phoenix-down", "ffwiki-prison-cage"],
+    ["enemy.ralvuimago", "steals", "semi-rare", "game-item.oak-staff", "ffwiki-ralvuimago"],
+    ["enemy.hilgigars", "drops", "always", "game-item.tent", "ffwiki-hilgigars"],
+    ["enemy.hilgigars", "drops", "common", "game-item.elixir", "ffwiki-hilgigars"],
+    ["enemy.hilgigars", "drops", "uncommon", "game-item.elixir", "ffwiki-hilgigars"],
+    ["enemy.hilgigars", "drops", "rare", "game-item.elixir", "ffwiki-hilgigars"],
+  ];
+  for (const [enemyId, table, slot, itemId, sourceId] of targeted) {
+    const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    const entry = enemy?.[table].find((row) => row.slot === slot && row.itemId === itemId);
+    assert.ok(entry?.sourceIds.includes(sourceId), `${enemyId} ${table} ${slot} missing ${sourceId}`);
+    assert.ok((entry?.sourceIds.length ?? 0) >= 2, `${enemyId} ${table} ${slot} should be multi-source`);
+  }
+  const singleSourceBossLoot = enemyRecords
+    .filter((enemy) => enemy.kind === "boss")
+    .flatMap((enemy) => [...enemy.steals, ...enemy.drops].filter((row) => row.itemId !== null && row.sourceIds.length < 2).map((row) => `${enemy.id}:${row.slot}:${row.itemId}`));
+  assert.deepEqual(singleSourceBossLoot, []);
+});
 test("remaining single-source boss stats stay single-source only where published tables omit the field", () => {
   const blackWaltz2 = enemyRecords.find((entry) => entry.id === "enemy.black-waltz-2");
   const ap = blackWaltz2?.stats.find((entry) => entry.field === "AP" && entry.value === 5);

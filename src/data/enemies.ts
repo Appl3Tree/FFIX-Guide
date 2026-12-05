@@ -5839,9 +5839,9 @@ const alexandriaEnemyRecords: EnemyRecord[] = [
       { field: "Gil", value: 805, sourceIds: ["ffwiki-masked-man"], verification: "disputed" },
     ],
     steals: [
-      sourcedLoot("common", "game-item.potion", ["gamefaqs-alexandria-71891"]),
-      sourcedLoot("uncommon", "game-item.wrist", ["gamefaqs-alexandria-71891"]),
-      sourcedLoot("semi-rare", "game-item.mage-masher", ["gamefaqs-alexandria-71891"]),
+      sourcedLoot("common", "game-item.potion", ["gamefaqs-alexandria-71891", "ffwiki-masked-man"]),
+      sourcedLoot("uncommon", "game-item.wrist", ["gamefaqs-alexandria-71891", "ffwiki-masked-man"]),
+      sourcedLoot("semi-rare", "game-item.mage-masher", ["gamefaqs-alexandria-71891", "ffwiki-masked-man"]),
       sourcedLoot("rare", null, ["gamefaqs-alexandria-71891"], "Nothing"),
     ],
     drops: [
@@ -5918,7 +5918,7 @@ const evilForestEnemyRecords: EnemyRecord[] = [
       evilForestLoot("semi-rare", null, "Nothing"), evilForestLoot("rare", null, "Nothing"),
     ],
     drops: [
-      evilForestLoot("always", "game-item.eye-drops"), evilForestLoot("common", "game-item.phoenix-down"),
+      sourcedLoot("always", "game-item.eye-drops", [enemyListSourceId, "ffwiki-prison-cage"]), sourcedLoot("common", "game-item.phoenix-down", [enemyListSourceId, "ffwiki-prison-cage"]),
       evilForestLoot("uncommon", null, "Nothing"), evilForestLoot("rare", null, "Nothing"),
     ],
     facts: [
@@ -8558,10 +8558,10 @@ const mountainPathEnemyRecords: EnemyRecord[] = [
       sourcedLoot("rare", "game-item.fairy-flute", ["gamefaqs-conde-petie-mountain-path-71891", "jegged-conde-petie-mountain-path"]),
     ],
     drops: [
-      sourcedLoot("always", "game-item.tent", ["gamefaqs-conde-petie-mountain-path-71891"]),
-      sourcedLoot("common", "game-item.elixir", ["gamefaqs-conde-petie-mountain-path-71891"]),
-      sourcedLoot("uncommon", "game-item.elixir", ["gamefaqs-conde-petie-mountain-path-71891"]),
-      sourcedLoot("rare", "game-item.elixir", ["gamefaqs-conde-petie-mountain-path-71891"]),
+      sourcedLoot("always", "game-item.tent", ["gamefaqs-conde-petie-mountain-path-71891", "ffwiki-hilgigars"]),
+      sourcedLoot("common", "game-item.elixir", ["gamefaqs-conde-petie-mountain-path-71891", "ffwiki-hilgigars"]),
+      sourcedLoot("uncommon", "game-item.elixir", ["gamefaqs-conde-petie-mountain-path-71891", "ffwiki-hilgigars"]),
+      sourcedLoot("rare", "game-item.elixir", ["gamefaqs-conde-petie-mountain-path-71891", "ffwiki-hilgigars"]),
     ],
     facts: [
       sourcedFact("type", "Human", ["gamefaqs-conde-petie-mountain-path-71891"]),
@@ -8579,7 +8579,7 @@ const mountainPathEnemyRecords: EnemyRecord[] = [
     ],
     preparationGuidance: hilgigarsPreparationGuidance,
     routeObjectiveIds: [hilgigarsStealsObjectiveId],
-    notes: ["Final Fantasy Wiki independently corroborates all six core stats. The GameFAQs walkthrough's boss table lists Always Tent and three Elixir drop slots. Jegged's prose instead names Phoenix Down and Elixir without assigning slots, so the published drop-table disagreement is retained; this entry does not turn the conflict into a guaranteed extra item."],
+    notes: ["Final Fantasy Wiki independently corroborates all six core stats as well as GameFAQs' Always Tent and three Elixir drop slots. Jegged's prose instead names Phoenix Down and Elixir without assigning slots, so the published drop-table disagreement is retained; this entry does not turn the conflict into a guaranteed extra item."],
   }, mountainPathChapterId, [...hilgigarsPreparationSources, "gamerguides-conde-petie-mountain-path", "ffwiki-hilgigars"], [hilgigarsStealsMissableId], [hilgigarsStealsCutoffId]),
   {
     ...chapterEnemy({
@@ -8963,23 +8963,23 @@ const allEnemyRecords: EnemyRecord[] = [
     name: "Ralvuimago",
     encounterIds: ["encounter.return-to-alexandria.ralvuimago"],
     stats: [
-      { field: "level", value: 18, sourceIds: ["gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "elitegrindlab-gargan-roo", "cavesofnarshe-enemies"], verification: "cross-checked" },
-      { field: "HP", value: 3352, sourceIds: ["jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "elitegrindlab-gargan-roo", "cavesofnarshe-enemies"], verification: "disputed" },
+      { field: "level", value: 18, sourceIds: ["gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "elitegrindlab-gargan-roo", "cavesofnarshe-enemies", "ffwiki-ralvuimago"], verification: "cross-checked" },
+      { field: "HP", value: 3352, sourceIds: ["jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "elitegrindlab-gargan-roo", "cavesofnarshe-enemies", "ffwiki-ralvuimago"], verification: "disputed" },
       { field: "HP", value: 5709, sourceIds: ["gamefaqs-return-to-alexandria-71891"], verification: "disputed" },
-      { field: "MP", value: 584, sourceIds: ["gamefaqs-return-to-alexandria-71891", "cavesofnarshe-enemies"], verification: "cross-checked" },
-      { field: "EXP", value: 0, sourceIds: ["gamefaqs-return-to-alexandria-71891", "cavesofnarshe-enemies"], verification: "cross-checked" },
-      { field: "AP", value: 7, sourceIds: ["gamefaqs-return-to-alexandria-71891", "cavesofnarshe-enemies"], verification: "cross-checked" },
-      { field: "Gil", value: 1404, sourceIds: ["gamefaqs-return-to-alexandria-71891", "cavesofnarshe-enemies"], verification: "cross-checked" },
+      { field: "MP", value: 584, sourceIds: ["gamefaqs-return-to-alexandria-71891", "cavesofnarshe-enemies", "ffwiki-ralvuimago"], verification: "cross-checked" },
+      { field: "EXP", value: 0, sourceIds: ["gamefaqs-return-to-alexandria-71891", "cavesofnarshe-enemies", "ffwiki-ralvuimago"], verification: "cross-checked" },
+      { field: "AP", value: 7, sourceIds: ["gamefaqs-return-to-alexandria-71891", "cavesofnarshe-enemies", "ffwiki-ralvuimago"], verification: "cross-checked" },
+      { field: "Gil", value: 1404, sourceIds: ["gamefaqs-return-to-alexandria-71891", "cavesofnarshe-enemies", "ffwiki-ralvuimago"], verification: "cross-checked" },
     ],
     steals: [
       sourcedLoot("common", "game-item.phoenix-down", ralvuimagoSources),
       sourcedLoot("uncommon", "game-item.adaman-vest", ralvuimagoSources),
-      sourcedLoot("semi-rare", "game-item.oak-staff", ["gamefaqs-return-to-alexandria-71891"]),
+      sourcedLoot("semi-rare", "game-item.oak-staff", ["gamefaqs-return-to-alexandria-71891", "ffwiki-ralvuimago"]),
       sourcedLoot("rare", null, ["gamefaqs-return-to-alexandria-71891"], "Nothing"),
     ],
     drops: [
-      sourcedLoot("always", "game-item.ether", ["gamefaqs-return-to-alexandria-71891", "cavesofnarshe-enemies"]),
-      sourcedLoot("common", "game-item.ether", ["gamefaqs-return-to-alexandria-71891", "elitegrindlab-gargan-roo"]),
+      sourcedLoot("always", "game-item.ether", ["gamefaqs-return-to-alexandria-71891", "cavesofnarshe-enemies", "ffwiki-ralvuimago"]),
+      sourcedLoot("common", "game-item.ether", ["gamefaqs-return-to-alexandria-71891", "elitegrindlab-gargan-roo", "ffwiki-ralvuimago"]),
       sourcedLoot("uncommon", null, ["gamefaqs-return-to-alexandria-71891"], "Nothing"),
       sourcedLoot("rare", null, ["gamefaqs-return-to-alexandria-71891"], "Nothing"),
     ],
@@ -9000,14 +9000,14 @@ const allEnemyRecords: EnemyRecord[] = [
     preparationGuidance: ralvuimagoPreparationGuidance,
     routeObjectiveIds: [ralvuimagoStealsObjectiveId],
     notes: [
-      "HP differs substantially across the inspected PlayStation references: GameFAQs 71891 lists 5,709, while Jegged, Gamer Guides, Caves of Narshe, and EliteGrindLab list 3,352. Both values are kept as disputed claims rather than silently selecting one.",
-      "GameFAQs 71891 labels Oak Staff Semi-Rare; Jegged calls it the Rare steal and prints a 6% rate. The catalog keeps the GameFAQs slot in its table and records the tier/rate disagreement here without normalizing odds.",
-      "GameFAQs' table lists Ether in both the Always and Common drop slots, while some route prose names one Ether. Both source-listed slots are shown without promising the same realized quantity in every fight.",
+      "HP differs substantially across the inspected PlayStation references: GameFAQs 71891 lists 5,709, while Jegged, Gamer Guides, Caves of Narshe, EliteGrindLab, and Final Fantasy Wiki list 3,352. Both values are kept as disputed claims rather than silently selecting one.",
+      "GameFAQs 71891 labels Oak Staff Semi-Rare and Final Fantasy Wiki places it in the matching third (6.25%) steal slot; Jegged calls it the Rare steal and prints a 6% rate. The catalog keeps the GameFAQs slot in its table and records the tier/rate disagreement here without normalizing odds.",
+      "GameFAQs' table and Final Fantasy Wiki both list Ether in the Always and Common drop slots (100% and 37.5% on Final Fantasy Wiki), while some route prose names one Ether. Both source-listed slots are shown without promising the same realized quantity in every fight.",
       "Guides differ on whether all damage or only physical hits during the compact phase trigger Earth Power: GameFAQs, Jegged, and EliteGrindLab tie the counter to physical hits or the compact phase, while Kamigame recommends non-damaging actions. The route uses the conservative steal/heal approach while compact and reserves Ice damage for the open phase.",
       "RPGClassics' bestiary index spells the name Ralvuimahgo; this profile follows the common Ralvuimago spelling used by the walkthrough sources.",
       "The profile is based on PlayStation sources; modern-release parity has not been audited.",
     ],
-  }, returnToAlexandriaChapterId, ralvuimagoPreparationSources, [ralvuimagoStealsMissableId], [ralvuimagoStealsCutoffId]),
+  }, returnToAlexandriaChapterId, [...ralvuimagoPreparationSources, "ffwiki-ralvuimago"], [ralvuimagoStealsMissableId], [ralvuimagoStealsCutoffId]),
   chapterBoss({
     id: "enemy.tantarian",
     name: "Tantarian",

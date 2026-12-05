@@ -2245,7 +2245,7 @@ export const sources = [
     publisher: "Final Fantasy Wiki",
     url: "https://finalfantasy.fandom.com/wiki/Hilgigars",
     accessed: "2026-12-04",
-    notes: "Independent boss page reporting Level 28, 8,106 HP, 908 MP, 0 EXP, 9 AP, and 2,136 Gil, corroborating all six existing core stats. Loot tables were reviewed but are outside this stat-only slice.",
+    notes: "Independent boss page reporting Level 28, 8,106 HP, 908 MP, 0 EXP, 9 AP, and 2,136 Gil plus ordered steals (Phoenix Down, Mythril Fork, Nothing, Fairy Flute) and drops (100% Tent, 37.5%/12.5%/0.39% Elixir), corroborating all six core stats and the four-slot drop table while leaving Jegged's prose disagreement intact.",
   },
   {
     id: "ffwiki-soulcage",
@@ -2277,7 +2277,7 @@ export const sources = [
     publisher: "Final Fantasy Wiki",
     url: "https://finalfantasy.fandom.com/wiki/Masked_Man_(boss)",
     accessed: "2026-12-04",
-    notes: "Independent opening-boss page reporting Level 1, 188 HP, 223 MP, 0 EXP, 805 Gil, and no displayed AP. Corroborates the 188-HP claim against an older FAQ's 160, plus Level/MP/EXP; its Gil conflicts with the current 0-Gil record and AP is absent, so neither is merged as corroboration.",
+    notes: "Independent opening-boss page reporting Level 1, 188 HP, 223 MP, 0 EXP, 805 Gil, no displayed AP, ordered steals (Potion, Wrist, Mage Masher, Nothing), and no drops. Corroborates 188 HP against an older FAQ's 160, Level/MP/EXP, and all three item-bearing steals; its 805 Gil conflicts with 0 Gil and AP is absent.",
   },
   {
     id: "ffwiki-prison-cage",
@@ -2285,7 +2285,7 @@ export const sources = [
     publisher: "Final Fantasy Wiki",
     url: "https://finalfantasy.fandom.com/wiki/Prison_Cage",
     accessed: "2026-12-04",
-    notes: "Independent page separating Prison Cage #12 (Garnet: Level 2, 513 HP, 1,083 MP, 0 EXP/Gil/AP) and #14 (Vivi: Level 2, 533 HP, 1,186 MP, 0 EXP, 436 Gil, with no displayed AP). Corroborates both forms' Level/MP/EXP/Gil and the 533-HP Vivi claim while preserving Jegged's 513-HP Vivi claim; no AP corroboration is inferred for form #14.",
+    notes: "Independent page separating Prison Cage #12 (Garnet: Level 2, 513 HP, 1,083 MP, 0 EXP/Gil/AP, no steals/drops) and #14 (Vivi: Level 2, 533 HP, 1,186 MP, 0 EXP, 436 Gil, no displayed AP; Broadsword/Leather Wrist steals; Eye Drops 100% and Phoenix Down 37.5% drops). Corroborates both forms' Level/MP/EXP/Gil, 533 HP against Jegged's 513, and #14's drop table while leaving #14 AP single-source.",
   },
   {
     id: "ffwiki-plant-brain",
@@ -2779,6 +2779,10 @@ export const sources = [
   {
     id: "ffwiki-kraken-right-tentacle", title: "Right tentacle (Final Fantasy IX)", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Right_tentacle_(Final_Fantasy_IX)", accessed: "2026-12-04",
     notes: "Independent Kraken component page reporting Level 71, 10,001 effective HP (footnote notes 18,168 programmed HP with an early AI-script KO), 3,338 MP, 0 EXP, 4,362 Gil, and no AP figure in the stat box. Corroborates Level/MP/EXP and the 10,001-HP side while preserving the 18,168-HP and 0 vs 4,362 Gil conflicts and leaving AP single-source.",
+  },
+  {
+    id: "ffwiki-ralvuimago", title: "Ralvuimago", publisher: "Final Fantasy Wiki", url: "https://finalfantasy.fandom.com/wiki/Ralvuimago", accessed: "2026-12-04",
+    notes: "Independent boss page reporting Level 18, 3,352 HP, 584 MP, 0 EXP, 7 AP, and 1,404 Gil; ordered steals (100% Phoenix Down, 25% Adaman Vest, 6.25% Oak Staff, 0.39% Nothing); and ordered drops (100% Ether, 37.5% Ether, Nothing, Nothing). Corroborates the 3,352-HP side against GameFAQs' 5,709, all remaining core stats, the third-slot Oak Staff steal, and both Ether drops.",
   },
   {
     id: "ffwiki-ralvurahva",
