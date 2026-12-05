@@ -10509,7 +10509,7 @@ for (const chest of burmeciaMimicEncounterExpectations) {
     const item = gameItems.find((entry) => entry.id === expected.itemId);
     const path = itemAcquisitionPaths.find((entry) => entry.id === `${burmeciaMimicLootPathPrefix}${chest.slug}.${expected.id}`);
     const expectedSources = new Set([
-      ...(enemy?.sourceIds ?? []), ...(encounter?.sourceIds ?? []), ...(lootSlot?.sourceIds ?? []), "drslice-mimic",
+      ...(enemy?.sourceIds ?? []).filter((id) => id !== "opatil-steal-list" && id !== "opatil-drop-list"), ...(encounter?.sourceIds ?? []), ...(lootSlot?.sourceIds ?? []), "drslice-mimic",
       ...(expected.method === "drop" ? ["opatil-drop-list"] : []),
     ]);
     if (!encounter || encounter.kind !== "fixed" ||
@@ -13329,7 +13329,7 @@ for (const expected of tiamatBossLootPaths) {
   const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
   const lootTable = expected.method === "steal" ? tiamatEnemy?.steals : tiamatEnemy?.drops;
   const slot = lootTable?.find((entry) => entry.itemId === expected.itemId && entry.slot === expected.slot);
-  const requiredSources = new Set([...(tiamatEnemy?.sourceIds ?? []), ...(tiamatEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+  const requiredSources = new Set([...(tiamatEnemy?.sourceIds ?? []).filter((id) => id !== "opatil-steal-list" && id !== "opatil-drop-list"), ...(tiamatEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
   if (
     !path ||
     !slot ||
@@ -13492,7 +13492,7 @@ for (const expected of malirisBossLootPaths) {
   const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
   const lootTable = expected.method === "steal" ? malirisEnemy?.steals : malirisEnemy?.drops;
   const slot = lootTable?.find((entry) => entry.itemId === expected.itemId && entry.slot === expected.slot);
-  const requiredSources = new Set([...(malirisEnemy?.sourceIds ?? []), ...(malirisEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+  const requiredSources = new Set([...(malirisEnemy?.sourceIds ?? []).filter((id) => id !== "opatil-steal-list" && id !== "opatil-drop-list"), ...(malirisEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
   if (
     !path ||
     !slot ||
@@ -13534,7 +13534,7 @@ for (const expected of lichBossLootPaths) {
   const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
   const lootTable = expected.method === "steal" ? lichEnemy?.steals : lichEnemy?.drops;
   const slot = lootTable?.find((entry) => entry.itemId === expected.itemId && entry.slot === expected.slot);
-  const requiredSources = new Set([...(lichEnemy?.sourceIds ?? []), ...(lichEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+  const requiredSources = new Set([...(lichEnemy?.sourceIds ?? []).filter((id) => id !== "opatil-steal-list" && id !== "opatil-drop-list"), ...(lichEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
   if (
     !path ||
     !slot ||
@@ -13577,7 +13577,7 @@ for (const expected of deathguiseBossLootPaths) {
   const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
   const lootTable = expected.method === "steal" ? deathguiseEnemy?.steals : deathguiseEnemy?.drops;
   const slot = lootTable?.find((entry) => entry.itemId === expected.itemId && entry.slot === expected.slot);
-  const requiredSources = new Set([...(deathguiseEnemy?.sourceIds ?? []), ...(deathguiseEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+  const requiredSources = new Set([...(deathguiseEnemy?.sourceIds ?? []).filter((id) => id !== "opatil-steal-list" && id !== "opatil-drop-list"), ...(deathguiseEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
   if (
     !path ||
     !slot ||
@@ -13626,7 +13626,7 @@ for (const expected of krakenBossLootPaths) {
   const lootTable = expected.method === "steal" ? enemy?.steals : enemy?.drops;
   const slot = lootTable?.find((entry) => entry.slot === expected.slot &&
     (entry.itemId === expected.itemId || entry.itemId === expected.alternateSlotItemId));
-  const requiredSources = new Set([...(enemy?.sourceIds ?? []), ...(krakenEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+  const requiredSources = new Set([...(enemy?.sourceIds ?? []).filter((id) => id !== "opatil-steal-list" && id !== "opatil-drop-list"), ...(krakenEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
   if (
     !path ||
     !slot ||
@@ -18637,7 +18637,7 @@ for (const expected of pandemoniumLootExpectations) {
   const lootTable = expected.method === "steal" ? enemy?.steals : enemy?.drops;
   const slot = lootTable?.find((entry) => entry.itemId === expected.itemId && entry.slot === expected.slot);
   const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
-  const requiredSources = new Set([...(enemy?.sourceIds ?? []), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+  const requiredSources = new Set([...(enemy?.sourceIds ?? []).filter((id) => id !== "opatil-steal-list" && id !== "opatil-drop-list"), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
   if (!enemy || enemy.kind !== "boss" || !enemy.encounterIds.includes(expected.encounterId) || !encounter ||
     encounter.kind !== "boss" || !encounter.formation.some((member) => member.enemyId === expected.enemyId && member.quantity === 1) ||
     !encounter.objectiveIds.includes(expected.objectiveId) || !slot || !path || path.itemId !== expected.itemId ||

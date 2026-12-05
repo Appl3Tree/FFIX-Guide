@@ -1601,7 +1601,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-burmecia",
       "gamerguides-burmecia",
       "elitegrindlab-burmecia",
-      "megane-kangaroo-disc4-burmecia-recovery"
+      "megane-kangaroo-disc4-burmecia-recovery",
+      "opatil-drop-list"
     ],
     "encounterIds": [
       "encounter.burmecia.suburb.mimic-chest-1",
@@ -1648,28 +1649,32 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "always",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "opatil-drop-list"
         ]
       },
       {
         "slot": "common",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "opatil-drop-list"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "opatil-drop-list"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "opatil-drop-list"
         ]
       }
     ]
@@ -12269,7 +12274,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-pandemonium-79143",
       "jegged-pandemonium",
       "elitegrindlab-pandemonium",
-      "flactem-pandemonium"
+      "flactem-pandemonium",
+      "opatil-steal-list"
     ],
     "encounterIds": [
       "encounter.pandemonium.kuja"
@@ -12301,7 +12307,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "rare",
         "itemId": "game-item.light-robe",
         "sourceIds": [
-          "gamefaqs-portal-to-another-world-71891"
+          "gamefaqs-portal-to-another-world-71891",
+          "opatil-steal-list"
         ]
       }
     ],
@@ -13080,7 +13087,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "rpgclassics-memoria",
       "gamefaqs-final-preparations-71891",
       "cavesofnarshe-hades",
-      "ffonline-hades-optional-boss"
+      "ffonline-hades-optional-boss",
+      "opatil-steal-list"
     ],
     "encounterIds": [
       "encounter.memoria.hades"
@@ -13091,7 +13099,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.reflect-ring",
         "sourceIds": [
           "gamefaqs-master-synthesist-71891",
-          "cavesofnarshe-hades"
+          "cavesofnarshe-hades",
+          "opatil-steal-list"
         ]
       },
       {
@@ -13099,7 +13108,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.running-shoes",
         "sourceIds": [
           "gamefaqs-master-synthesist-71891",
-          "cavesofnarshe-hades"
+          "cavesofnarshe-hades",
+          "opatil-steal-list"
         ]
       },
       {
@@ -13107,7 +13117,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.battle-boots",
         "sourceIds": [
           "gamefaqs-master-synthesist-71891",
-          "cavesofnarshe-hades"
+          "cavesofnarshe-hades",
+          "opatil-steal-list"
         ]
       },
       {
@@ -13115,7 +13126,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.robe-of-lords",
         "sourceIds": [
           "gamefaqs-master-synthesist-71891",
-          "cavesofnarshe-hades"
+          "cavesofnarshe-hades",
+          "opatil-steal-list"
         ]
       }
     ],
@@ -13160,7 +13172,9 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "gamefaqs-memoria-71891",
       "jegged-memoria-nova-dragon",
-      "rpgclassics-bestiary-t-z"
+      "rpgclassics-bestiary-t-z",
+      "opatil-steal-list",
+      "opatil-drop-list"
     ],
     "encounterIds": [
       "encounter.memoria.maliris"
@@ -13171,7 +13185,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.genji-armor",
         "sourceIds": [
           "gamefaqs-memoria-71891",
-          "rpgclassics-bestiary-t-z"
+          "rpgclassics-bestiary-t-z",
+          "opatil-steal-list"
         ]
       },
       {
@@ -13179,7 +13194,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.ultima-sword",
         "sourceIds": [
           "gamefaqs-memoria-71891",
-          "rpgclassics-bestiary-t-z"
+          "rpgclassics-bestiary-t-z",
+          "opatil-steal-list"
         ]
       },
       {
@@ -13187,7 +13203,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.masamune",
         "sourceIds": [
           "gamefaqs-memoria-71891",
-          "rpgclassics-bestiary-t-z"
+          "rpgclassics-bestiary-t-z",
+          "opatil-steal-list"
         ]
       },
       {
@@ -13205,7 +13222,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.phoenix-pinion",
         "sourceIds": [
           "gamefaqs-memoria-71891",
-          "rpgclassics-bestiary-t-z"
+          "rpgclassics-bestiary-t-z",
+          "opatil-drop-list"
         ]
       },
       {
@@ -13213,7 +13231,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
           "gamefaqs-memoria-71891",
-          "rpgclassics-bestiary-t-z"
+          "rpgclassics-bestiary-t-z",
+          "opatil-drop-list"
         ]
       },
       {
@@ -13221,7 +13240,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.ether",
         "sourceIds": [
           "gamefaqs-memoria-71891",
-          "rpgclassics-bestiary-t-z"
+          "rpgclassics-bestiary-t-z",
+          "opatil-drop-list"
         ]
       },
       {
@@ -13229,7 +13249,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.elixir",
         "sourceIds": [
           "gamefaqs-memoria-71891",
-          "rpgclassics-bestiary-t-z"
+          "rpgclassics-bestiary-t-z",
+          "opatil-drop-list"
         ]
       }
     ]
@@ -13240,7 +13261,9 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "gamefaqs-memoria-71891",
       "jegged-memoria-nova-dragon",
-      "rpgclassics-bestiary-t-z"
+      "rpgclassics-bestiary-t-z",
+      "opatil-steal-list",
+      "opatil-drop-list"
     ],
     "encounterIds": [
       "encounter.memoria.tiamat"
@@ -13251,7 +13274,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.blood-sword",
         "sourceIds": [
           "gamefaqs-memoria-71891",
-          "rpgclassics-bestiary-t-z"
+          "rpgclassics-bestiary-t-z",
+          "opatil-steal-list"
         ]
       },
       {
@@ -13259,7 +13283,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.feather-boots",
         "sourceIds": [
           "gamefaqs-memoria-71891",
-          "rpgclassics-bestiary-t-z"
+          "rpgclassics-bestiary-t-z",
+          "opatil-steal-list"
         ]
       },
       {
@@ -13275,7 +13300,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.grand-helm",
         "sourceIds": [
           "gamefaqs-memoria-71891",
-          "rpgclassics-bestiary-t-z"
+          "rpgclassics-bestiary-t-z",
+          "opatil-steal-list"
         ]
       }
     ],
@@ -13285,7 +13311,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.wing-edge",
         "sourceIds": [
           "gamefaqs-memoria-71891",
-          "rpgclassics-bestiary-t-z"
+          "rpgclassics-bestiary-t-z",
+          "opatil-drop-list"
         ]
       },
       {
@@ -13293,7 +13320,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
           "gamefaqs-memoria-71891",
-          "rpgclassics-bestiary-t-z"
+          "rpgclassics-bestiary-t-z",
+          "opatil-drop-list"
         ]
       },
       {
@@ -13301,7 +13329,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.ether",
         "sourceIds": [
           "gamefaqs-memoria-71891",
-          "rpgclassics-bestiary-t-z"
+          "rpgclassics-bestiary-t-z",
+          "opatil-drop-list"
         ]
       },
       {
@@ -13309,7 +13338,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.elixir",
         "sourceIds": [
           "gamefaqs-memoria-71891",
-          "rpgclassics-bestiary-t-z"
+          "rpgclassics-bestiary-t-z",
+          "opatil-drop-list"
         ]
       }
     ]
@@ -13322,7 +13352,9 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-memoria-nova-dragon",
       "gamerguides-memoria-kraken",
       "gamefaqs-monster-list-20490",
-      "rpgclassics-kraken-bestiary"
+      "rpgclassics-kraken-bestiary",
+      "opatil-steal-list",
+      "opatil-drop-list"
     ],
     "encounterIds": [
       "encounter.memoria.kraken"
@@ -13333,7 +13365,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.genji-helmet",
         "sourceIds": [
           "gamefaqs-memoria-71891",
-          "rpgclassics-kraken-bestiary"
+          "rpgclassics-kraken-bestiary",
+          "opatil-steal-list"
         ]
       },
       {
@@ -13341,7 +13374,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.wizard-rod",
         "sourceIds": [
           "gamefaqs-memoria-71891",
-          "rpgclassics-kraken-bestiary"
+          "rpgclassics-kraken-bestiary",
+          "opatil-steal-list"
         ]
       },
       {
@@ -13357,7 +13391,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.gluttons-robe",
         "sourceIds": [
           "gamefaqs-memoria-71891",
-          "rpgclassics-kraken-bestiary"
+          "rpgclassics-kraken-bestiary",
+          "opatil-steal-list"
         ]
       }
     ],
@@ -13367,7 +13402,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.phoenix-pinion",
         "sourceIds": [
           "gamefaqs-memoria-71891",
-          "rpgclassics-kraken-bestiary"
+          "rpgclassics-kraken-bestiary",
+          "opatil-drop-list"
         ]
       },
       {
@@ -13375,7 +13411,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
           "gamefaqs-memoria-71891",
-          "rpgclassics-kraken-bestiary"
+          "rpgclassics-kraken-bestiary",
+          "opatil-drop-list"
         ]
       },
       {
@@ -13383,7 +13420,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.ether",
         "sourceIds": [
           "gamefaqs-memoria-71891",
-          "rpgclassics-kraken-bestiary"
+          "rpgclassics-kraken-bestiary",
+          "opatil-drop-list"
         ]
       },
       {
@@ -13391,7 +13429,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": "game-item.elixir",
         "sourceIds": [
           "gamefaqs-memoria-71891",
-          "rpgclassics-kraken-bestiary"
+          "rpgclassics-kraken-bestiary",
+          "opatil-drop-list"
         ]
       }
     ]
@@ -13525,7 +13564,9 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "name": "Lich",
     "sourceIds": [
       "gamefaqs-memoria-71891",
-      "jegged-memoria-nova-dragon"
+      "jegged-memoria-nova-dragon",
+      "opatil-steal-list",
+      "opatil-drop-list"
     ],
     "encounterIds": [
       "encounter.memoria.lich"
@@ -13535,21 +13576,24 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.genji-gloves",
         "sourceIds": [
-          "gamefaqs-memoria-71891"
+          "gamefaqs-memoria-71891",
+          "opatil-steal-list"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.sirens-flute",
         "sourceIds": [
-          "gamefaqs-memoria-71891"
+          "gamefaqs-memoria-71891",
+          "opatil-steal-list"
         ]
       },
       {
         "slot": "semi-rare",
         "itemId": "game-item.black-robe",
         "sourceIds": [
-          "gamefaqs-memoria-71891"
+          "gamefaqs-memoria-71891",
+          "opatil-steal-list"
         ]
       },
       {
@@ -13566,28 +13610,32 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "always",
         "itemId": "game-item.phoenix-pinion",
         "sourceIds": [
-          "gamefaqs-memoria-71891"
+          "gamefaqs-memoria-71891",
+          "opatil-drop-list"
         ]
       },
       {
         "slot": "common",
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
-          "gamefaqs-memoria-71891"
+          "gamefaqs-memoria-71891",
+          "opatil-drop-list"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "gamefaqs-memoria-71891"
+          "gamefaqs-memoria-71891",
+          "opatil-drop-list"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.elixir",
         "sourceIds": [
-          "gamefaqs-memoria-71891"
+          "gamefaqs-memoria-71891",
+          "opatil-drop-list"
         ]
       }
     ]
@@ -13597,7 +13645,9 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "name": "Deathguise",
     "sourceIds": [
       "gamefaqs-memoria-71891",
-      "jegged-crystal-world"
+      "jegged-crystal-world",
+      "opatil-steal-list",
+      "opatil-drop-list"
     ],
     "encounterIds": [
       "encounter.memoria.deathguise"
@@ -13607,14 +13657,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.elixir",
         "sourceIds": [
-          "gamefaqs-memoria-71891"
+          "gamefaqs-memoria-71891",
+          "opatil-steal-list"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.black-belt",
         "sourceIds": [
-          "gamefaqs-memoria-71891"
+          "gamefaqs-memoria-71891",
+          "opatil-steal-list"
         ]
       },
       {
@@ -13629,7 +13681,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "rare",
         "itemId": "game-item.duel-claws",
         "sourceIds": [
-          "gamefaqs-memoria-71891"
+          "gamefaqs-memoria-71891",
+          "opatil-steal-list"
         ]
       }
     ],
@@ -13638,28 +13691,32 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "always",
         "itemId": "game-item.wing-edge",
         "sourceIds": [
-          "gamefaqs-memoria-71891"
+          "gamefaqs-memoria-71891",
+          "opatil-drop-list"
         ]
       },
       {
         "slot": "common",
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
-          "gamefaqs-memoria-71891"
+          "gamefaqs-memoria-71891",
+          "opatil-drop-list"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "gamefaqs-memoria-71891"
+          "gamefaqs-memoria-71891",
+          "opatil-drop-list"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.elixir",
         "sourceIds": [
-          "gamefaqs-memoria-71891"
+          "gamefaqs-memoria-71891",
+          "opatil-drop-list"
         ]
       }
     ]
@@ -13670,7 +13727,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "gamefaqs-the-final-battle-71891",
       "jegged-kuja-necron-final-showdown",
-      "rpgclassics-memoria"
+      "rpgclassics-memoria",
+      "opatil-steal-list"
     ],
     "encounterIds": [
       "encounter.final-battle.trance-kuja"
@@ -13680,14 +13738,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "gamefaqs-the-final-battle-71891"
+          "gamefaqs-the-final-battle-71891",
+          "opatil-steal-list"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.white-robe",
         "sourceIds": [
-          "gamefaqs-the-final-battle-71891"
+          "gamefaqs-the-final-battle-71891",
+          "opatil-steal-list"
         ]
       },
       {
@@ -13702,7 +13762,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "rare",
         "itemId": "game-item.rebirth-ring",
         "sourceIds": [
-          "gamefaqs-the-final-battle-71891"
+          "gamefaqs-the-final-battle-71891",
+          "opatil-steal-list"
         ]
       }
     ],
@@ -13747,7 +13808,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "gamefaqs-the-final-battle-71891",
       "jegged-kuja-necron-final-showdown",
-      "rpgclassics-memoria"
+      "rpgclassics-memoria",
+      "opatil-steal-list"
     ],
     "encounterIds": [
       "encounter.final-battle.necron"
@@ -13757,28 +13819,32 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.elixir",
         "sourceIds": [
-          "gamefaqs-the-final-battle-71891"
+          "gamefaqs-the-final-battle-71891",
+          "opatil-steal-list"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.elixir",
         "sourceIds": [
-          "gamefaqs-the-final-battle-71891"
+          "gamefaqs-the-final-battle-71891",
+          "opatil-steal-list"
         ]
       },
       {
         "slot": "semi-rare",
         "itemId": "game-item.elixir",
         "sourceIds": [
-          "gamefaqs-the-final-battle-71891"
+          "gamefaqs-the-final-battle-71891",
+          "opatil-steal-list"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.elixir",
         "sourceIds": [
-          "gamefaqs-the-final-battle-71891"
+          "gamefaqs-the-final-battle-71891",
+          "opatil-steal-list"
         ]
       }
     ],

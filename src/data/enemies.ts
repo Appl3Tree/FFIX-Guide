@@ -395,7 +395,7 @@ const memoriaGuardianReanimationPoolId = "encounter.memoria.guardian-reanimation
 const memoriaQuinaBlueMagicObjectiveId = "disc-4.memoria.quina-blue-magic";
 const memoriaMalirisSources = [...memoriaEnemySources, "rpgclassics-bestiary-t-z"];
 const hadesEncounterSources = ["gamefaqs-master-synthesist-71891", "rpgclassics-memoria", "gamefaqs-final-preparations-71891"];
-const hadesEnemySources = [...hadesEncounterSources, "cavesofnarshe-hades", "ffonline-hades-optional-boss"];
+const hadesEnemySources = [...hadesEncounterSources, "cavesofnarshe-hades", "ffonline-hades-optional-boss", "opatil-steal-list"];
 const finalBattleEnemySources = ["gamefaqs-the-final-battle-71891", "jegged-kuja-necron-final-showdown", "rpgclassics-memoria"];
 const finalBattleStatsSources = ["gamefaqs-the-final-battle-71891", "jegged-kuja-necron-final-showdown"];
 const ozmaEnemySources = ["gamefaqs-ultimate-monster-71891", "gamefaqs-items-71891", "gamefaqs-final-preparations-71891", "gamefaqs-boss-guide-31490", "cavesofnarshe-ozma", "rpgclassics-ozma"];
@@ -4632,7 +4632,7 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
       { field: "HP", value: 42382, sourceIds: ["jegged-pandemonium", "elitegrindlab-pandemonium"], verification: "disputed" },
       { field: "HP", value: 52382, sourceIds: ["elitegrindlab-pandemonium"], verification: "disputed" },
     ],
-    steals: [pandemoniumLoot("common", "game-item.ether"), pandemoniumLoot("uncommon", "game-item.carabini-mail"), pandemoniumLoot("semi-rare", null, "Nothing"), pandemoniumLoot("rare", "game-item.light-robe")],
+    steals: [pandemoniumLoot("common", "game-item.ether"), pandemoniumLoot("uncommon", "game-item.carabini-mail"), pandemoniumLoot("semi-rare", null, "Nothing"), sourcedLoot("rare", "game-item.light-robe", ["gamefaqs-portal-to-another-world-71891", "opatil-steal-list"])],
     drops: [pandemoniumLoot("always", null, "Nothing"), pandemoniumLoot("common", null, "Nothing"), pandemoniumLoot("uncommon", null, "Nothing"), pandemoniumLoot("rare", null, "Nothing")],
     facts: [
       pandemoniumFact("type", "Human"),
@@ -4653,7 +4653,7 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
     },
     routeObjectiveIds: [pandemoniumStealsObjectiveId, pandemoniumClimaxObjectiveId],
     notes: ["HP claims are disputed: GameFAQs lists 42,383, Jegged 42,382, and EliteGrindLab cites both 42,382 and a 52,382 field value. Ultima is part of the scripted ending rather than a continuing attack pattern."],
-  }, [pandemoniumStealsMissableId], [pandemoniumCutoffId]),
+  }, [pandemoniumStealsMissableId], [pandemoniumCutoffId], [...pandemoniumEnemySources, "opatil-steal-list"]),
 ];
 
 const firstIifaTreeEnemyRecords: EnemyRecord[] = [
@@ -5213,10 +5213,10 @@ const memoriaEnemyRecords: EnemyRecord[] = [
       { field: "HP", value: 65535, sourceIds: ["cavesofnarshe-hades"], verification: "disputed" },
     ],
     steals: [
-      sourcedLoot("common", "game-item.reflect-ring", ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades"]),
-      sourcedLoot("uncommon", "game-item.running-shoes", ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades"]),
-      sourcedLoot("semi-rare", "game-item.battle-boots", ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades"]),
-      sourcedLoot("rare", "game-item.robe-of-lords", ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades"]),
+      sourcedLoot("common", "game-item.reflect-ring", ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades", "opatil-steal-list"]),
+      sourcedLoot("uncommon", "game-item.running-shoes", ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades", "opatil-steal-list"]),
+      sourcedLoot("semi-rare", "game-item.battle-boots", ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades", "opatil-steal-list"]),
+      sourcedLoot("rare", "game-item.robe-of-lords", ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades", "opatil-steal-list"]),
     ],
     drops: [
       sourcedLoot("always", "game-item.wing-edge", ["gamefaqs-master-synthesist-71891", "cavesofnarshe-hades"]),
@@ -5264,16 +5264,16 @@ const memoriaEnemyRecords: EnemyRecord[] = [
       ...sourcedStats([["MP", 3381], ["EXP", 0], ["AP", 10], ["Gil", 8532]], ["gamefaqs-memoria-71891"]),
     ],
     steals: [
-      sourcedLoot("common", "game-item.genji-armor", ["gamefaqs-memoria-71891", "rpgclassics-bestiary-t-z"]),
-      sourcedLoot("uncommon", "game-item.ultima-sword", ["gamefaqs-memoria-71891", "rpgclassics-bestiary-t-z"]),
-      sourcedLoot("semi-rare", "game-item.masamune", ["gamefaqs-memoria-71891", "rpgclassics-bestiary-t-z"]),
+      sourcedLoot("common", "game-item.genji-armor", ["gamefaqs-memoria-71891", "rpgclassics-bestiary-t-z", "opatil-steal-list"]),
+      sourcedLoot("uncommon", "game-item.ultima-sword", ["gamefaqs-memoria-71891", "rpgclassics-bestiary-t-z", "opatil-steal-list"]),
+      sourcedLoot("semi-rare", "game-item.masamune", ["gamefaqs-memoria-71891", "rpgclassics-bestiary-t-z", "opatil-steal-list"]),
       memoriaLoot("rare", null, "Nothing"),
     ],
     drops: [
-      sourcedLoot("always", "game-item.phoenix-pinion", ["gamefaqs-memoria-71891", "rpgclassics-bestiary-t-z"]),
-      sourcedLoot("common", "game-item.phoenix-down", ["gamefaqs-memoria-71891", "rpgclassics-bestiary-t-z"]),
-      sourcedLoot("uncommon", "game-item.ether", ["gamefaqs-memoria-71891", "rpgclassics-bestiary-t-z"]),
-      sourcedLoot("rare", "game-item.elixir", ["gamefaqs-memoria-71891", "rpgclassics-bestiary-t-z"]),
+      sourcedLoot("always", "game-item.phoenix-pinion", ["gamefaqs-memoria-71891", "rpgclassics-bestiary-t-z", "opatil-drop-list"]),
+      sourcedLoot("common", "game-item.phoenix-down", ["gamefaqs-memoria-71891", "rpgclassics-bestiary-t-z", "opatil-drop-list"]),
+      sourcedLoot("uncommon", "game-item.ether", ["gamefaqs-memoria-71891", "rpgclassics-bestiary-t-z", "opatil-drop-list"]),
+      sourcedLoot("rare", "game-item.elixir", ["gamefaqs-memoria-71891", "rpgclassics-bestiary-t-z", "opatil-drop-list"]),
     ],
     facts: [
       memoriaFact("type", "Demon"),
@@ -5297,7 +5297,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
       "HP claims conflict: GameFAQs lists 56,497 while Jegged lists 59,497. Both are retained pending direct game verification.",
       "Steal and drop slot labels follow GameFAQs's four-slot table. Jegged labels Masamune as Rare rather than Semi-Rare and uses different rarity terms for the Phoenix Down, Ether, and Elixir drops.",
     ],
-  }, "missable.disc-4.memoria.maliris-steals", "cutoff.memoria.maliris-steals", memoriaMalirisSources),
+  }, "missable.disc-4.memoria.maliris-steals", "cutoff.memoria.maliris-steals", [...memoriaMalirisSources, "opatil-steal-list", "opatil-drop-list"]),
   memoriaBoss({
     id: "enemy.tiamat-memoria",
     name: "Tiamat",
@@ -5309,16 +5309,16 @@ const memoriaEnemyRecords: EnemyRecord[] = [
       ...sourcedStats([["MP", 3381], ["EXP", 0], ["AP", 10], ["Gil", 8532]], ["gamefaqs-memoria-71891"]),
     ],
     steals: [
-      sourcedLoot("common", "game-item.blood-sword", ["gamefaqs-memoria-71891", "rpgclassics-bestiary-t-z"]),
-      sourcedLoot("uncommon", "game-item.feather-boots", ["gamefaqs-memoria-71891", "rpgclassics-bestiary-t-z"]),
+      sourcedLoot("common", "game-item.blood-sword", ["gamefaqs-memoria-71891", "rpgclassics-bestiary-t-z", "opatil-steal-list"]),
+      sourcedLoot("uncommon", "game-item.feather-boots", ["gamefaqs-memoria-71891", "rpgclassics-bestiary-t-z", "opatil-steal-list"]),
       memoriaLoot("semi-rare", null, "Nothing"),
-      sourcedLoot("rare", "game-item.grand-helm", ["gamefaqs-memoria-71891", "rpgclassics-bestiary-t-z"]),
+      sourcedLoot("rare", "game-item.grand-helm", ["gamefaqs-memoria-71891", "rpgclassics-bestiary-t-z", "opatil-steal-list"]),
     ],
     drops: [
-      sourcedLoot("always", "game-item.wing-edge", ["gamefaqs-memoria-71891", "rpgclassics-bestiary-t-z"]),
-      sourcedLoot("common", "game-item.phoenix-down", ["gamefaqs-memoria-71891", "rpgclassics-bestiary-t-z"]),
-      sourcedLoot("uncommon", "game-item.ether", ["gamefaqs-memoria-71891", "rpgclassics-bestiary-t-z"]),
-      sourcedLoot("rare", "game-item.elixir", ["gamefaqs-memoria-71891", "rpgclassics-bestiary-t-z"]),
+      sourcedLoot("always", "game-item.wing-edge", ["gamefaqs-memoria-71891", "rpgclassics-bestiary-t-z", "opatil-drop-list"]),
+      sourcedLoot("common", "game-item.phoenix-down", ["gamefaqs-memoria-71891", "rpgclassics-bestiary-t-z", "opatil-drop-list"]),
+      sourcedLoot("uncommon", "game-item.ether", ["gamefaqs-memoria-71891", "rpgclassics-bestiary-t-z", "opatil-drop-list"]),
+      sourcedLoot("rare", "game-item.elixir", ["gamefaqs-memoria-71891", "rpgclassics-bestiary-t-z", "opatil-drop-list"]),
     ],
     facts: [
       memoriaFact("type", "Dragon"),
@@ -5343,7 +5343,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
       "HP claims conflict: GameFAQs lists 56,497 while Jegged lists 59,494. Both are retained pending direct game verification.",
       "Steal and drop slot labels follow GameFAQs's four-slot table. Jegged labels Grand Helm Very Rare and uses different rarity terms for the Phoenix Down, Ether, and Elixir drops.",
     ],
-  }, "missable.disc-4.memoria.tiamat-steals", "cutoff.memoria.tiamat-steals", memoriaTiamatSources),
+  }, "missable.disc-4.memoria.tiamat-steals", "cutoff.memoria.tiamat-steals", [...memoriaTiamatSources, "opatil-steal-list", "opatil-drop-list"]),
   memoriaBoss({
     id: "enemy.kraken-memoria",
     name: "Kraken",
@@ -5355,16 +5355,16 @@ const memoriaEnemyRecords: EnemyRecord[] = [
       ...sourcedStats([["MP", 3380], ["EXP", 0], ["AP", 10], ["Gil", 17376]], ["gamefaqs-memoria-71891"]),
     ],
     steals: [
-      sourcedLoot("common", "game-item.genji-helmet", ["gamefaqs-memoria-71891", "rpgclassics-kraken-bestiary"]),
-      sourcedLoot("uncommon", "game-item.wizard-rod", ["gamefaqs-memoria-71891", "rpgclassics-kraken-bestiary"]),
+      sourcedLoot("common", "game-item.genji-helmet", ["gamefaqs-memoria-71891", "rpgclassics-kraken-bestiary", "opatil-steal-list"]),
+      sourcedLoot("uncommon", "game-item.wizard-rod", ["gamefaqs-memoria-71891", "rpgclassics-kraken-bestiary", "opatil-steal-list"]),
       memoriaLoot("semi-rare", null, "Nothing"),
-      sourcedLoot("rare", "game-item.gluttons-robe", ["gamefaqs-memoria-71891", "rpgclassics-kraken-bestiary"]),
+      sourcedLoot("rare", "game-item.gluttons-robe", ["gamefaqs-memoria-71891", "rpgclassics-kraken-bestiary", "opatil-steal-list"]),
     ],
     drops: [
-      sourcedLoot("always", "game-item.phoenix-pinion", ["gamefaqs-memoria-71891", "rpgclassics-kraken-bestiary"]),
-      sourcedLoot("common", "game-item.phoenix-down", ["gamefaqs-memoria-71891", "rpgclassics-kraken-bestiary"]),
-      sourcedLoot("uncommon", "game-item.ether", ["gamefaqs-memoria-71891", "rpgclassics-kraken-bestiary"]),
-      sourcedLoot("rare", "game-item.elixir", ["gamefaqs-memoria-71891", "rpgclassics-kraken-bestiary"]),
+      sourcedLoot("always", "game-item.phoenix-pinion", ["gamefaqs-memoria-71891", "rpgclassics-kraken-bestiary", "opatil-drop-list"]),
+      sourcedLoot("common", "game-item.phoenix-down", ["gamefaqs-memoria-71891", "rpgclassics-kraken-bestiary", "opatil-drop-list"]),
+      sourcedLoot("uncommon", "game-item.ether", ["gamefaqs-memoria-71891", "rpgclassics-kraken-bestiary", "opatil-drop-list"]),
+      sourcedLoot("rare", "game-item.elixir", ["gamefaqs-memoria-71891", "rpgclassics-kraken-bestiary", "opatil-drop-list"]),
     ],
     facts: [
       memoriaFact("type", "Dragon"),
@@ -5388,7 +5388,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
       "HP claims conflict: GameFAQs lists 55,536 while Jegged lists 59,496. Both are retained pending direct game verification.",
       "Steal and drop slot labels follow GameFAQs's four-slot table. The GameFAQs item reference calls Genji Helmet Genji Helm, while the walkthroughs use Genji Helmet. Jegged labels Glutton's Robe Very Rare and gives percentages for the conditional Phoenix Down, Ether, and Elixir drops. Tentacle HP and right-side steal claims conflict across the GameFAQs walkthrough, its older monster list, and RPGClassics; the component dossiers preserve those claims separately.",
     ],
-  }, "missable.disc-4.memoria.kraken-steals", "cutoff.memoria.kraken-steals", [...memoriaEnemySources, "gamerguides-memoria-kraken", "gamefaqs-monster-list-20490", "rpgclassics-kraken-bestiary"]),
+  }, "missable.disc-4.memoria.kraken-steals", "cutoff.memoria.kraken-steals", [...memoriaEnemySources, "gamerguides-memoria-kraken", "gamefaqs-monster-list-20490", "rpgclassics-kraken-bestiary", "opatil-steal-list", "opatil-drop-list"]),
   memoriaComponent({
     id: "enemy.kraken-left-tentacle",
     name: "Kraken — Left Tentacle",
@@ -5474,16 +5474,16 @@ const memoriaEnemyRecords: EnemyRecord[] = [
       ...sourcedStats([["MP", 9999], ["EXP", 0], ["AP", 10], ["Gil", 8436]], ["gamefaqs-memoria-71891"]),
     ],
     steals: [
-      memoriaLoot("common", "game-item.genji-gloves"),
-      memoriaLoot("uncommon", "game-item.sirens-flute"),
-      memoriaLoot("semi-rare", "game-item.black-robe"),
+      sourcedLoot("common", "game-item.genji-gloves", ["gamefaqs-memoria-71891", "opatil-steal-list"]),
+      sourcedLoot("uncommon", "game-item.sirens-flute", ["gamefaqs-memoria-71891", "opatil-steal-list"]),
+      sourcedLoot("semi-rare", "game-item.black-robe", ["gamefaqs-memoria-71891", "opatil-steal-list"]),
       memoriaLoot("rare", null, "Nothing"),
     ],
     drops: [
-      memoriaLoot("always", "game-item.phoenix-pinion"),
-      memoriaLoot("common", "game-item.phoenix-down"),
-      memoriaLoot("uncommon", "game-item.ether"),
-      memoriaLoot("rare", "game-item.elixir"),
+      sourcedLoot("always", "game-item.phoenix-pinion", ["gamefaqs-memoria-71891", "opatil-drop-list"]),
+      sourcedLoot("common", "game-item.phoenix-down", ["gamefaqs-memoria-71891", "opatil-drop-list"]),
+      sourcedLoot("uncommon", "game-item.ether", ["gamefaqs-memoria-71891", "opatil-drop-list"]),
+      sourcedLoot("rare", "game-item.elixir", ["gamefaqs-memoria-71891", "opatil-drop-list"]),
     ],
     facts: [
       memoriaFact("type", "Demon"),
@@ -5508,7 +5508,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
       "GameFAQs and Jegged agree on Lich's 58,554 HP, level 71, and Earth absorption. The separate checkpoint 14 warning is linked to the approach immediately before this encounter.",
       "Steal and drop slot labels follow GameFAQs's four-slot table. Jegged labels Black Robe Rare rather than Semi-Rare and uses different rarity terms for the Phoenix Down, Ether, and Elixir drops.",
     ],
-  }, "missable.disc-4.memoria.lich-steals", "cutoff.memoria.lich-steals"),
+  }, "missable.disc-4.memoria.lich-steals", "cutoff.memoria.lich-steals", [...memoriaEnemySources, "opatil-steal-list", "opatil-drop-list"]),
   memoriaBoss({
     id: "enemy.deathguise",
     name: "Deathguise",
@@ -5519,16 +5519,16 @@ const memoriaEnemyRecords: EnemyRecord[] = [
       ...sourcedStats([["MP", 9999], ["EXP", 0], ["AP", 0], ["Gil", 8916]], ["gamefaqs-memoria-71891"]),
     ],
     steals: [
-      memoriaLoot("common", "game-item.elixir"),
-      memoriaLoot("uncommon", "game-item.black-belt"),
+      sourcedLoot("common", "game-item.elixir", ["gamefaqs-memoria-71891", "opatil-steal-list"]),
+      sourcedLoot("uncommon", "game-item.black-belt", ["gamefaqs-memoria-71891", "opatil-steal-list"]),
       memoriaLoot("semi-rare", null, "Nothing"),
-      memoriaLoot("rare", "game-item.duel-claws"),
+      sourcedLoot("rare", "game-item.duel-claws", ["gamefaqs-memoria-71891", "opatil-steal-list"]),
     ],
     drops: [
-      memoriaLoot("always", "game-item.wing-edge"),
-      memoriaLoot("common", "game-item.phoenix-down"),
-      memoriaLoot("uncommon", "game-item.ether"),
-      memoriaLoot("rare", "game-item.elixir"),
+      sourcedLoot("always", "game-item.wing-edge", ["gamefaqs-memoria-71891", "opatil-drop-list"]),
+      sourcedLoot("common", "game-item.phoenix-down", ["gamefaqs-memoria-71891", "opatil-drop-list"]),
+      sourcedLoot("uncommon", "game-item.ether", ["gamefaqs-memoria-71891", "opatil-drop-list"]),
+      sourcedLoot("rare", "game-item.elixir", ["gamefaqs-memoria-71891", "opatil-drop-list"]),
     ],
     facts: [
       memoriaFact("type", "Demon and Aerial", undefined, deathguiseEnemySources),
@@ -5552,7 +5552,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
       "GameFAQs and Jegged agree on 55,535 HP and level 74. The attack pattern changes between open and closed forms.",
       "Steal and drop slot labels follow GameFAQs's four-slot table. Jegged labels Duel Claws Very Rare and uses different rarity terms for the Phoenix Down, Ether, and Elixir drops; the steal opportunity closes after this one-time battle.",
     ],
-  }, "missable.disc-4.memoria.deathguise-steals", "cutoff.memoria.deathguise-steals", deathguiseEnemySources),
+  }, "missable.disc-4.memoria.deathguise-steals", "cutoff.memoria.deathguise-steals", [...deathguiseEnemySources, "opatil-steal-list", "opatil-drop-list"]),
 ];
 
 const finalBattleEnemyRecords: EnemyRecord[] = [
@@ -5567,10 +5567,10 @@ const finalBattleEnemyRecords: EnemyRecord[] = [
       ...sourcedStats([["MP", 9999], ["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-the-final-battle-71891"]),
     ],
     steals: [
-      sourcedLoot("common", "game-item.ether", ["gamefaqs-the-final-battle-71891"]),
-      sourcedLoot("uncommon", "game-item.white-robe", ["gamefaqs-the-final-battle-71891"]),
+      sourcedLoot("common", "game-item.ether", ["gamefaqs-the-final-battle-71891", "opatil-steal-list"]),
+      sourcedLoot("uncommon", "game-item.white-robe", ["gamefaqs-the-final-battle-71891", "opatil-steal-list"]),
       sourcedLoot("semi-rare", null, ["gamefaqs-the-final-battle-71891"], "Nothing"),
-      sourcedLoot("rare", "game-item.rebirth-ring", ["gamefaqs-the-final-battle-71891"]),
+      sourcedLoot("rare", "game-item.rebirth-ring", ["gamefaqs-the-final-battle-71891", "opatil-steal-list"]),
     ],
     drops: [
       sourcedLoot("always", null, ["gamefaqs-the-final-battle-71891"], "Nothing"),
@@ -5596,7 +5596,7 @@ const finalBattleEnemyRecords: EnemyRecord[] = [
     preparationGuidance: tranceKujaPreparationGuidance,
     routeObjectiveIds: ["disc-4.the-final-battle.trance-kuja", "disc-4.the-final-battle.trance-kuja-steals"],
     notes: ["HP reports differ by one point: GameFAQs lists 55,536 and Jegged lists 55,535. Both claims are retained pending direct game verification."],
-  }, finalBattleChapterId, finalBattleEnemySources, ["missable.disc-4.the-final-battle.trance-kuja-steals"], ["cutoff.final-battle.trance-kuja-steals"]),
+  }, finalBattleChapterId, [...finalBattleEnemySources, "opatil-steal-list"], ["missable.disc-4.the-final-battle.trance-kuja-steals"], ["cutoff.final-battle.trance-kuja-steals"]),
   chapterBoss({
     id: "enemy.necron",
     name: "Necron",
@@ -5607,10 +5607,10 @@ const finalBattleEnemyRecords: EnemyRecord[] = [
       ...sourcedStats([["MP", 9999], ["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-the-final-battle-71891"]),
     ],
     steals: [
-      sourcedLoot("common", "game-item.elixir", ["gamefaqs-the-final-battle-71891"]),
-      sourcedLoot("uncommon", "game-item.elixir", ["gamefaqs-the-final-battle-71891"]),
-      sourcedLoot("semi-rare", "game-item.elixir", ["gamefaqs-the-final-battle-71891"]),
-      sourcedLoot("rare", "game-item.elixir", ["gamefaqs-the-final-battle-71891"]),
+      sourcedLoot("common", "game-item.elixir", ["gamefaqs-the-final-battle-71891", "opatil-steal-list"]),
+      sourcedLoot("uncommon", "game-item.elixir", ["gamefaqs-the-final-battle-71891", "opatil-steal-list"]),
+      sourcedLoot("semi-rare", "game-item.elixir", ["gamefaqs-the-final-battle-71891", "opatil-steal-list"]),
+      sourcedLoot("rare", "game-item.elixir", ["gamefaqs-the-final-battle-71891", "opatil-steal-list"]),
     ],
     drops: [
       sourcedLoot("always", null, ["gamefaqs-the-final-battle-71891"], "Nothing"),
@@ -5637,7 +5637,7 @@ const finalBattleEnemyRecords: EnemyRecord[] = [
     preparationGuidance: necronPreparationGuidance,
     routeObjectiveIds: ["disc-4.the-final-battle.necron-steals"],
     notes: ["The steal tables disagree: GameFAQs lists Elixir in Common, Uncommon, Semi-Rare, and Rare slots; Jegged lists one Common Elixir steal at 70%. Both source claims remain visible."],
-  }, finalBattleChapterId, finalBattleEnemySources, ["missable.disc-4.the-final-battle.necron-steals"], ["cutoff.final-battle.necron-steals"]),
+  }, finalBattleChapterId, [...finalBattleEnemySources, "opatil-steal-list"], ["missable.disc-4.the-final-battle.necron-steals"], ["cutoff.final-battle.necron-steals"]),
 ];
 
 const ozmaEnemyRecords: EnemyRecord[] = [
@@ -6254,7 +6254,7 @@ const burmeciaEnemyRecords: EnemyRecord[] = [
     ],
     stats: enemyStats([["level", 8], ["HP", 346], ["MP", 295], ["EXP", 320], ["AP", 2], ["Gil", 777]]),
     steals: [enemyLoot("common", "game-item.hi-potion"), enemyLoot("uncommon", "game-item.antidote"), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", null, "Nothing")],
-    drops: [enemyLoot("always", "game-item.ether"), enemyLoot("common", "game-item.hi-potion"), enemyLoot("uncommon", "game-item.phoenix-down"), enemyLoot("rare", "game-item.ether")],
+    drops: [sourcedLoot("always", "game-item.ether", [enemyListSourceId, "opatil-drop-list"]), sourcedLoot("common", "game-item.hi-potion", [enemyListSourceId, "opatil-drop-list"]), sourcedLoot("uncommon", "game-item.phoenix-down", [enemyListSourceId, "opatil-drop-list"]), sourcedLoot("rare", "game-item.ether", [enemyListSourceId, "opatil-drop-list"])],
     facts: [
       enemyFact("type", "None"), enemyFact("elemental-weakness", "Holy"), enemyFact("elemental-resistance", "Shadow (half damage)"),
       enemyFact("status-vulnerability", "Darkness, Doom, Freeze, Heat, Mini, Petrify, Poison, Silence, Sleep, Slow, Stop, Trouble, and Venom"),
@@ -6265,7 +6265,7 @@ const burmeciaEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Treat the chests as optional fights", detail: "Three Burmecia chests are Mimics. If opened, the Mimic can summon a Magic Vice; focus it promptly to reduce the chance of an item being stolen.", sourceIds: [enemyListSourceId, "gamefaqs-burmecia-71891", "elitegrindlab-burmecia"] }],
     routeObjectiveIds: [],
     notes: ["Burmecia's three chest-triggered Mimics are modeled as separate fixed optional encounters, not as members of its ordinary random pool. A first-hand Disc IV run also records those chests as available on the return route when still unopened; prior-open and release-specific behavior is not established."],
-  }, burmeciaChapterId, [...burmeciaEnemySources, "megane-kangaroo-disc4-burmecia-recovery"]),
+  }, burmeciaChapterId, [...burmeciaEnemySources, "megane-kangaroo-disc4-burmecia-recovery", "opatil-drop-list"]),
   chapterEnemy({
     id: "enemy.lizard-man",
     name: "Lizard Man",

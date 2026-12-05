@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-04
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** B01/B06 objective chapter completeness guard (1,038/1,038)
+- **Latest content/QA milestone:** B04/B05 Opa-Til bestiary steal/drop rate-table reconciliation across 10 enemies / 47 slots (293/293 full test suite passing)
 
 ## Goal and constraints
 
@@ -14,22 +14,22 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 ## Remote and local state
 
-The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `edcf0bf` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `cb9bcb6` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
 ## Latest completed content and verification work
 
-1. **Objective route integrity:** All 1,038 objectives have at least one registered guide chapter pointer after deriving platform achievement chapters from direct/shared route mappings.
-2. **Audit guard:** `scripts/audit-data.ts` rejects any chapterless objective or unknown chapter ID.
-3. **Regression:** `test/progress.test.mjs` independently checks all 1,038 records; focused progress/achievement tests pass 24/24. Lint, typecheck, 0-error audit (191 warnings), build, and diff check pass. No route fact, cutoff, or release behavior changed.
+1. **Opa-Til bestiary provenance reconciliation:** Linked already-registered `opatil-steal-list` and `opatil-drop-list` provenance across 10 bestiary records (`enemy.kuja`, `enemy.hades`, `enemy.maliris`, `enemy.tiamat-memoria`, `enemy.kraken-memoria`, `enemy.lich-memoria`, `enemy.deathguise`, `enemy.trance-kuja`, `enemy.necron`, and `enemy.mimic`) covering 47 matching structured loot slots, regenerating `src/data/itemEnemyIndex.ts`.
+2. **Strict steal/drop source separation:** Filtered method-specific Opa-Til table IDs out of enemy-wide item-path provenance inheritance in `scripts/audit-data.ts` and `test/item-paths.test.mjs` while keeping slot-level `slot.sourceIds` enforcement intact, so steal paths never inherit `opatil-drop-list` and drop paths never inherit `opatil-steal-list`. Fixed stale `enemies*.shtml` RPGClassics links in `RESEARCH_SOURCES.md` to `bestiary*.shtml`.
+3. **Verification:** Full `npm test` passes 293/293 (0 failures); `npm run generate:reference-data`, `npm run lint`, `npm run typecheck`, `npm run audit:data` (0 errors, 191 coverage warnings; 802/802 enemy loot slots), `npm run build`, and `git diff --check` all pass. No gameplay or current-release behavior was claimed.
 
 ## Checks already run
 
-- `npm run generate:reference-data` — passed (170 enemies, 245 encounters, 24 Blue Magic spells) before this behavior-preserving split.
+- `npm run generate:reference-data` — passed (170 enemies, 245 encounters, 24 Blue Magic spells).
 - `npm run audit:data` — passed (0 errors, 191 coverage warnings; 802/802 enemy item slots linked).
 - `npm run typecheck` — passed.
 - `npm run lint` — passed.
-- Focused `enemy-catalog` + `tetra-master-cards` tests — passed (75/75 tests, 0 failures).
-- `npm run build` — passed (main 1,042.31 kB / 254.53 kB gzip; deferred `tetraMasterCards` 195.21 kB / 10.31 kB gzip; existing large-chunk advisory remains).
+- `npm test` — passed (293/293 tests, 0 failures).
+- `npm run build` — passed (main 1,042.59 kB / 254.70 kB gzip; `enemies` 532.34 kB / 109.16 kB gzip; deferred `tetraMasterCards` 195.21 kB / 10.31 kB gzip; existing large-chunk advisory remains).
 - `git diff --check` — passed.
 - Browser smoke — passed for all seven views at desktop width with no horizontal overflow; at 320×800, Reference and the fully expanded 100-card Tetra Master tracker render without horizontal overflow and expose 100 checkboxes. Reduced-motion media state, main/nav landmarks, and lazy-load interaction were observed. `npm run test:a11y` could not run because its pinned Playwright Chromium executable is not cached. Gameplay/release checks were not run.
 - B10 cloud schema/reconciliation tests — passed (14/14). `npm run test:rules` did not start because Java is unavailable; prior 5/5 Firestore emulator evidence is historical and production Rules remain unverified.

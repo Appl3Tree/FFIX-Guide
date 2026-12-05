@@ -1047,6 +1047,51 @@ test("RPGClassics cross-checks all Kraken body loot identities without supplying
     assert.ok(slot.sourceIds.includes("gamefaqs-memoria-71891"));
   }
 });
+test("Opa-Til rate-table provenance stays separated across Pandemonium, Memoria, final-battle, and Mimic slots", () => {
+  const expectedStealSlots = [
+    ["enemy.kuja", ["rare"]],
+    ["enemy.hades", ["common", "uncommon", "semi-rare", "rare"]],
+    ["enemy.maliris", ["common", "uncommon", "semi-rare"]],
+    ["enemy.tiamat-memoria", ["common", "uncommon", "rare"]],
+    ["enemy.kraken-memoria", ["common", "uncommon", "rare"]],
+    ["enemy.lich-memoria", ["common", "uncommon", "semi-rare"]],
+    ["enemy.deathguise", ["common", "uncommon", "rare"]],
+    ["enemy.trance-kuja", ["common", "uncommon", "rare"]],
+    ["enemy.necron", ["common", "uncommon", "semi-rare", "rare"]],
+  ];
+  for (const [enemyId, slots] of expectedStealSlots) {
+    const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    assert.ok(enemy?.sourceIds.includes("opatil-steal-list"), `${enemyId} lacks opatil-steal-list`);
+    assert.deepEqual(
+      enemy.steals.filter((entry) => entry.sourceIds.includes("opatil-steal-list")).map((entry) => entry.slot),
+      slots,
+      `${enemyId} steal slots`,
+    );
+    assert.ok(enemy.steals.every((entry) => !entry.sourceIds.includes("opatil-drop-list")), `${enemyId} steals leaked opatil-drop-list`);
+  }
+  const expectedDropSlots = [
+    ["enemy.maliris", ["always", "common", "uncommon", "rare"]],
+    ["enemy.tiamat-memoria", ["always", "common", "uncommon", "rare"]],
+    ["enemy.kraken-memoria", ["always", "common", "uncommon", "rare"]],
+    ["enemy.lich-memoria", ["always", "common", "uncommon", "rare"]],
+    ["enemy.deathguise", ["always", "common", "uncommon", "rare"]],
+    ["enemy.mimic", ["always", "common", "uncommon", "rare"]],
+  ];
+  for (const [enemyId, slots] of expectedDropSlots) {
+    const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    assert.ok(enemy?.sourceIds.includes("opatil-drop-list"), `${enemyId} lacks opatil-drop-list`);
+    assert.deepEqual(
+      enemy.drops.filter((entry) => entry.sourceIds.includes("opatil-drop-list")).map((entry) => entry.slot),
+      slots,
+      `${enemyId} drop slots`,
+    );
+    assert.ok(enemy.drops.every((entry) => !entry.sourceIds.includes("opatil-steal-list")), `${enemyId} drops leaked opatil-steal-list`);
+  }
+  const mimic = enemyRecords.find((entry) => entry.id === "enemy.mimic");
+  assert.ok(!mimic?.sourceIds.includes("opatil-steal-list"));
+  const hades = enemyRecords.find((entry) => entry.id === "enemy.hades");
+  assert.ok(!hades?.sourceIds.includes("opatil-drop-list"));
+});
 
 
 

@@ -1,3 +1,8 @@
+## Opa-Til bestiary steal/drop rate-table reconciliation (2026-12-04)
+
+- Reconciled already-registered [Opa-Til steal](https://ff9.opatil.com/eng/data/steal.html) and [Opa-Til drop](https://ff9.opatil.com/eng/data/drop.html) provenance across 10 bestiary profiles (`enemy.kuja`, `enemy.hades`, `enemy.maliris`, `enemy.tiamat-memoria`, `enemy.kraken-memoria`, `enemy.lich-memoria`, `enemy.deathguise`, `enemy.trance-kuja`, `enemy.necron`, and `enemy.mimic`) covering 47 matching structured loot slots.
+- Kept source roles strictly separated: `opatil-steal-list` attaches only to Opa-Til-documented steal slots (including Pandemonium Kuja's Rare Light Robe, Hades's four steals, Trance Kuja's three steals, Necron's four Elixir steals, and the five Memoria guardian/Deathguise steal tables) and `opatil-drop-list` attaches only to Opa-Til-documented drop slots (the five Memoria guardian/Deathguise drop tables plus Mimic's four drops). GameFAQs retains named rarity tiers, Caves of Narshe retains Hades's ordered numbered-slot identities, and Final Fantasy Online remains a stats-only source. No current-release rates or direct gameplay claims were inferred.
+
 ## Kraken body loot identity cross-check (2026-12-04)
 
 - The indexed [RPGClassics H–M bestiary](https://shrines.rpgclassics.com/psx/ffix/bestiary3.shtml) result lists Kraken's Genji Helmet, Wizard Rod, and Glutton's Robe steals plus Phoenix Pinion, Phoenix Down, Ether, and Elixir drops. Linked those identities to all seven item-bearing body slots.
@@ -11,17 +16,17 @@
 
 ## Grand Dragon loot identity cross-check (2026-12-04)
 
-- [RPGClassics' C–G bestiary](https://shrines.rpgclassics.com/psx/ffix/enemies2.shtml) lists Grand Dragon's Tent, Ether, and Rising Sun steals plus Phoenix Down and Ether drops without slot tiers. Linked that identity evidence to all six item-bearing structured slots, including both GameFAQs Ether drop positions.
+- [RPGClassics' C–G bestiary](https://shrines.rpgclassics.com/psx/ffix/bestiary2.shtml) lists Grand Dragon's Tent, Ether, and Rising Sun steals plus Phoenix Down and Ether drops without slot tiers. Linked that identity evidence to all six item-bearing structured slots, including both GameFAQs Ether drop positions.
 - GameFAQs remains the exact Common/Uncommon/Rare source. Existing paths already preserve Popos Heights and Disc IV encounter scopes plus the no-tier caveat; no availability, formation, rate, or current-release claim changed.
 
 ## Vepal Green loot identity cross-check (2026-12-04)
 
-- [RPGClassics' T–Z bestiary](https://shrines.rpgclassics.com/psx/ffix/enemies5.shtml) lists Vepal [Green]'s Hi-Potion, Phoenix Pinion, and Ether steals plus Hi-Potion and Echo Screen drops without slot tiers. Linked those identities to all five item-bearing structured slots.
+- [RPGClassics' T–Z bestiary](https://shrines.rpgclassics.com/psx/ffix/bestiary5.shtml) lists Vepal [Green]'s Hi-Potion, Phoenix Pinion, and Ether steals plus Hi-Potion and Echo Screen drops without slot tiers. Linked those identities to all five item-bearing structured slots.
 - GameFAQs remains the source for exact Common/Semi-Rare/Rare and Common/Uncommon positions. The green Disc IV Lost Continent form remains distinct from Red Vepal at Mount Gulug; no location, availability, or current-release claim changed.
 
 ## Gigan Octopus loot identity and drop conflict cross-check (2026-12-04)
 
-- [RPGClassics' C–G bestiary](https://shrines.rpgclassics.com/psx/ffix/enemies2.shtml) corroborates Gigan Octopus's Eye Drops, Phoenix Down, and Ether steals and its Phoenix Down drop without tiers. Linked those four matching identities to their structured slots; GameFAQs remains the tier source.
+- [RPGClassics' C–G bestiary](https://shrines.rpgclassics.com/psx/ffix/bestiary2.shtml) corroborates Gigan Octopus's Eye Drops, Phoenix Down, and Ether steals and its Phoenix Down drop without tiers. Linked those four matching identities to their structured slots; GameFAQs remains the tier source.
 - RPGClassics' unranked second drop is Ether, while GameFAQs explicitly places Hi-Potion in the Uncommon drop slot. The structured Hi-Potion slot therefore remains GameFAQs-only, and the existing item-path notes preserve the conflict rather than merging the incompatible claims. No rates or current-release parity are inferred.
 
 ## Red Dragon guaranteed Ether identity cross-check (2026-12-04)
@@ -31,19 +36,19 @@
 
 ## Feather Circle and Whale Zombie loot identity cross-check (2026-12-04)
 
-- [RPGClassics' C–G bestiary](https://shrines.rpgclassics.com/psx/ffix/enemies2.shtml) lists ordinary Feather Circle's Ore, Annoyntment, Hi-Potion, and Ether steals plus Phoenix Down drop. [RPGClassics' T–Z bestiary](https://shrines.rpgclassics.com/psx/ffix/enemies5.shtml) lists Whale Zombie's Antidote and Magic Tag steals plus Hi-Potion and Ether drops. Linked those item identities to all nine corresponding structured slots.
+- [RPGClassics' C–G bestiary](https://shrines.rpgclassics.com/psx/ffix/bestiary2.shtml) lists ordinary Feather Circle's Ore, Annoyntment, Hi-Potion, and Ether steals plus Phoenix Down drop. [RPGClassics' T–Z bestiary](https://shrines.rpgclassics.com/psx/ffix/bestiary5.shtml) lists Whale Zombie's Antidote and Magic Tag steals plus Hi-Potion and Ether drops. Linked those item identities to all nine corresponding structured slots.
 - RPGClassics does not assign the exact tiers; GameFAQs remains the Common/Uncommon/Semi-Rare/Rare source. Existing item paths already carried the RPGClassics source IDs, so path counts, encounter scope, and availability did not change. Friendly Feather Circle remains a separate quest record. No direct gameplay or release check was made.
 
 ## Memoria guardian loot identity cross-check (2026-12-04)
 
-- [RPGClassics' T–Z bestiary](https://shrines.rpgclassics.com/psx/ffix/enemies5.shtml) lists Maliris's Genji Armor, Ultima Sword, and Masamune steals plus Phoenix Pinion, Phoenix Down, Ether, and Elixir drops; it separately lists Tiamat's Blood Sword, Feather Boots, and Grand Helm steals plus Wing Edge, Phoenix Down, Ether, and Elixir drops. Linked this independent item-identity evidence to all 14 item-bearing slots.
+- [RPGClassics' T–Z bestiary](https://shrines.rpgclassics.com/psx/ffix/bestiary5.shtml) lists Maliris's Genji Armor, Ultima Sword, and Masamune steals plus Phoenix Pinion, Phoenix Down, Ether, and Elixir drops; it separately lists Tiamat's Blood Sword, Feather Boots, and Grand Helm steals plus Wing Edge, Phoenix Down, Ether, and Elixir drops. Linked this independent item-identity evidence to all 14 item-bearing slots.
 - GameFAQs remains the source for the exact Common/Uncommon/Semi-Rare/Rare and Always slot positions; the RPGClassics source does not supply tier labels. Existing item paths already cite RPGClassics, so path counts and availability did not change. No direct gameplay or release check was made.
 
 ## Registered-source enemy loot and preparation reconciliation (2026-12-04)
 
-- [RPGClassics' A–C bestiary](https://shrines.rpgclassics.com/psx/ffix/enemies1.shtml) lists Blazer Beetle's Hi-Potion/Phoenix Down/Ether steals and Phoenix Down/Ether drops, and Agares's Tent/Soft/Ore steals plus Amethyst/Phoenix Down/Ether drops, without assigning GameFAQs' slot tiers. Linked that item-identity provenance to every corresponding bestiary slot; GameFAQs remains the source for tier labels.
-- [RPGClassics' C–G bestiary](https://shrines.rpgclassics.com/psx/ffix/enemies2.shtml) lists Gargoyle's Hi-Potion/Tent/Phoenix Pinion/Ether steals and Sapphire/Phoenix Down drops without tiers. Linked the identities across all six slots while keeping GameFAQs' exact tier order separate.
-- [RPGClassics' H–M bestiary](https://shrines.rpgclassics.com/psx/ffix/enemies3.shtml) lists Malboro's Ore/Vaccine steals and Ore/Ether drops without tiers. Linked it to those four slots; GameFAQs remains the tier source.
+- [RPGClassics' A–C bestiary](https://shrines.rpgclassics.com/psx/ffix/bestiary1.shtml) lists Blazer Beetle's Hi-Potion/Phoenix Down/Ether steals and Phoenix Down/Ether drops, and Agares's Tent/Soft/Ore steals plus Amethyst/Phoenix Down/Ether drops, without assigning GameFAQs' slot tiers. Linked that item-identity provenance to every corresponding bestiary slot; GameFAQs remains the source for tier labels.
+- [RPGClassics' C–G bestiary](https://shrines.rpgclassics.com/psx/ffix/bestiary2.shtml) lists Gargoyle's Hi-Potion/Tent/Phoenix Pinion/Ether steals and Sapphire/Phoenix Down drops without tiers. Linked the identities across all six slots while keeping GameFAQs' exact tier order separate.
+- [RPGClassics' H–M bestiary](https://shrines.rpgclassics.com/psx/ffix/bestiary3.shtml) lists Malboro's Ore/Vaccine steals and Ore/Ether drops without tiers. Linked it to those four slots; GameFAQs remains the tier source.
 - Propagated existing structured stat disputes into preparation guidance for Burmecia and Cleyra Beatrix, Ralvurahva, Zorn, Thorn, Ralvuimago, Treno Behemoth, Lani, Scarlet Hair, and Pandemonium Amdusias. These are published-source disagreements, not party-level targets, direct gameplay measurements, or current-release checks. Added data-audit and unit-test guards; no FFIX or CrossOver access was used.
 
 ## Fossil Roo Remedy cross-check against FFUniverse (2026-11-25)

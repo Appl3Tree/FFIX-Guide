@@ -1,3 +1,5 @@
+**Latest source-data QA checkpoint (2026-12-04):** No owner setup changed. Reconciled registered Opa-Til steal/drop rate-table provenance across 10 bestiary profiles (47 slots) with strict method separation, regenerated reference indices, and ran the full test suite (293/293 passing), lint, typecheck, 0-error audit (191 warnings), production build, and `git diff --check`. FFIX remains uninstalled per owner preference; no gameplay or current-release claims were inferred.
+
 **Latest source-data QA checkpoint (2026-12-04):** No owner setup changed. Added repository-wide audit/regression guards requiring all 1,038 objectives to link at least one valid guide chapter. Focused tests pass 24/24; lint, typecheck, audit, build, and diff check pass. No gameplay or release claim changed.
 
 **Latest source-data QA checkpoint (2026-12-04):** No owner setup changed. Added bidirectional integrity guards for all 64 synthesis recipes, their cataloged outputs/ingredients, and matching acquisition paths. Item-path tests pass 131/131; lint, typecheck, audit, build, and diff check pass. No gameplay or current-release stock claim changed.

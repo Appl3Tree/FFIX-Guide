@@ -1411,7 +1411,7 @@ test("Memoria Tiamat item paths link its seven item-bearing boss slots and retai
     const path = itemAcquisitionPaths.find((entry) => entry.id === item.id);
     const lootTable = item.method === "steal" ? enemy?.steals : enemy?.drops;
     const slot = lootTable?.find((entry) => entry.itemId === item.itemId && entry.slot === item.slot);
-    const requiredSources = new Set([...(enemy?.sourceIds ?? []), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...(enemy?.sourceIds ?? []).filter((id) => id !== "opatil-steal-list" && id !== "opatil-drop-list"), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
 
     assert.ok(path, `${item.id} exists`);
     assert.ok(slot, `${item.id} maps to a real loot slot`);
@@ -1468,7 +1468,7 @@ test("Memoria Maliris item paths link all seven boss slots and preserve Masamune
     const path = itemAcquisitionPaths.find((entry) => entry.id === item.id);
     const lootTable = item.method === "steal" ? enemy?.steals : enemy?.drops;
     const slot = lootTable?.find((entry) => entry.itemId === item.itemId && entry.slot === item.slot);
-    const requiredSources = new Set([...(enemy?.sourceIds ?? []), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...(enemy?.sourceIds ?? []).filter((id) => id !== "opatil-steal-list" && id !== "opatil-drop-list"), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
 
     assert.ok(path, `${item.id} exists`);
     assert.ok(slot, `${item.id} maps to a real loot slot`);
@@ -1525,7 +1525,7 @@ test("Memoria Lich item paths link all seven boss slots and preserve Black Robe'
     const path = itemAcquisitionPaths.find((entry) => entry.id === item.id);
     const lootTable = item.method === "steal" ? enemy?.steals : enemy?.drops;
     const slot = lootTable?.find((entry) => entry.itemId === item.itemId && entry.slot === item.slot);
-    const requiredSources = new Set([...(enemy?.sourceIds ?? []), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...(enemy?.sourceIds ?? []).filter((id) => id !== "opatil-steal-list" && id !== "opatil-drop-list"), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
 
     assert.ok(path, `${item.id} exists`);
     assert.ok(slot, `${item.id} maps to a real loot slot`);
@@ -1582,7 +1582,7 @@ test("Memoria Deathguise item paths link all seven boss slots and preserve rate 
     const path = itemAcquisitionPaths.find((entry) => entry.id === item.id);
     const lootTable = item.method === "steal" ? enemy?.steals : enemy?.drops;
     const slot = lootTable?.find((entry) => entry.itemId === item.itemId && entry.slot === item.slot);
-    const requiredSources = new Set([...(enemy?.sourceIds ?? []), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...(enemy?.sourceIds ?? []).filter((id) => id !== "opatil-steal-list" && id !== "opatil-drop-list"), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
 
     assert.ok(path, `${item.id} exists`);
     assert.ok(slot, `${item.id} maps to a real loot slot`);
@@ -2458,7 +2458,7 @@ test("Pandemonium item paths link Silver Dragon, Garland, and Kuja loot to exact
     const encounter = enemyEncounters.find((entry) => entry.id === expectedPath.encounterId);
     const lootTable = expectedPath.method === "steal" ? enemy?.steals : enemy?.drops;
     const slot = lootTable?.find((entry) => entry.itemId === expectedPath.itemId && entry.slot === expectedPath.slot);
-    const requiredSources = new Set([...(enemy?.sourceIds ?? []), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...(enemy?.sourceIds ?? []).filter((id) => id !== "opatil-steal-list" && id !== "opatil-drop-list"), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
 
     assert.ok(path, `${expectedPath.id} exists`);
     assert.ok(enemy, `${expectedPath.enemyId} exists`);
@@ -5743,7 +5743,7 @@ test("Burmecia's three Mimic chests link their loot slots to separate optional e
         ?.find((entry) => entry.itemId === expected.itemId && entry.slot === expected.slot);
       const catalogItem = gameItems.find((entry) => entry.id === expected.itemId);
       const expectedSources = new Set([
-        ...(enemy?.sourceIds ?? []), ...(encounter?.sourceIds ?? []), ...(slotRecord?.sourceIds ?? []),
+        ...(enemy?.sourceIds ?? []).filter((id) => id !== "opatil-steal-list" && id !== "opatil-drop-list"), ...(encounter?.sourceIds ?? []), ...(slotRecord?.sourceIds ?? []),
         "drslice-mimic", ...(expected.method === "drop" ? ["opatil-drop-list"] : []),
       ]);
 
@@ -6980,7 +6980,7 @@ test("Kraken body and tentacle loot paths link to the one-time encounter and pre
     const lootTable = item.method === "steal" ? enemy?.steals : enemy?.drops;
     const slot = lootTable?.find((entry) => entry.slot === item.slot &&
       (entry.itemId === item.itemId || entry.itemId === item.alternateSlotItemId));
-    const requiredSources = new Set([...(enemy?.sourceIds ?? []), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...(enemy?.sourceIds ?? []).filter((id) => id !== "opatil-steal-list" && id !== "opatil-drop-list"), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
 
     assert.ok(path, `${item.id} exists`);
     assert.ok(slot, `${item.id} maps to a source-backed loot slot`);

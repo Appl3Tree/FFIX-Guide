@@ -1,3 +1,5 @@
+**Latest B04/B05 Opa-Til bestiary provenance reconciliation (2026-12-04):** Reconciled registered `opatil-steal-list` and `opatil-drop-list` provenance across 10 bestiary records (Pandemonium Kuja, Hades, Maliris, Tiamat, Kraken, Lich, Deathguise, Trance Kuja, Necron, and Mimic) covering 47 structured loot slots while keeping steal/drop tables strictly separated in `scripts/audit-data.ts` and `test/item-paths.test.mjs`. Full verification passes: 293/293 tests, `generate:reference-data`, lint, typecheck, 0-error audit (191 warnings; 802/802 slots), production build, and `git diff --check`.
+
 **Latest B01/B06 objective chapter completeness guard (2026-12-04):** Added repository-wide audit/regression coverage requiring all 1,038 objectives to link at least one registered guide chapter. Focused progress/achievement tests pass 24/24 with lint, typecheck, audit, build, and diff check.
 
 **Latest B05 synthesis catalog completeness guard (2026-12-04):** All 64 recipes are guarded for registered outputs/ingredients and at least one exact synthesis path; existing path-to-recipe checks provide the reverse invariant. Item-path tests pass 131/131 with lint, typecheck, 0-error audit, build, and diff check.
@@ -1297,6 +1299,7 @@ Alexandria North Street count review: added Kyokugen's Japanese town map, which 
 - **Dependencies:** B01 and B06.
 
 ### B04 — Build the enemy, encounter, and boss reference
+- **Latest milestone (2026-12-04):** Reconciled registered `opatil-steal-list` and `opatil-drop-list` provenance across 10 bestiary records (`enemy.kuja`, `enemy.hades`, `enemy.maliris`, `enemy.tiamat-memoria`, `enemy.kraken-memoria`, `enemy.lich-memoria`, `enemy.deathguise`, `enemy.trance-kuja`, `enemy.necron`, and `enemy.mimic`) covering 47 matching structured slots without cross-contaminating steal/drop item paths; regenerated `src/data/itemEnemyIndex.ts`. Full validation passes: 293/293 unit tests, lint, typecheck, 0-error audit (191 warnings; 802/802 slots), production build, and `git diff --check`.
 - **Latest milestone (2026-12-04):** Linked indexed RPGClassics item identities to all seven Kraken body loot slots while preserving GameFAQs tiers and separate tentacle conflicts; audit/test guards pass.
 - **Latest milestone (2026-12-04):** Reconciled 33 registered RPGClassics item identities plus Kraken Left Tentacle's Elixir, and corrected Ipsen's shared T–Z source leak so each enemy cites its matching alphabetic page; audit/test guards pass with 288/288 tests.
 - **Latest milestone (2026-12-04):** Linked RPGClassics item identities to all six Grand Dragon loot slots while preserving GameFAQs tier scope and existing encounter caveats; audit/test guards pass with 286/286 tests.
