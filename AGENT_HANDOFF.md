@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-04
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** B04 Disc II ordinary-enemy loot cross-check complete (72 slots upgraded; 597/802 item-bearing slots multi-source; 758 sources; 319/319 tests)
+- **Latest content/QA milestone:** B04 Disc II ordinary-enemy loot cross-check (69 agreeing slots upgraded; 593/802 item-bearing slots multi-source; 758 sources; 319/319 tests)
 
 ## Goal and constraints
 
@@ -18,9 +18,9 @@ The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.gi
 
 ## Latest completed content and verification work
 
-1. **Disc II ordinary-enemy loot:** Applied 14 existing Final Fantasy Wiki tables to Carrion Worm, Dragonfly, Core/Sand Golem, Zuu, Soldier [A], Type B, Crawler, Trick Sparrow, Gnoll, Ochu, Troll, Abomination, Dracozombie, and Stroper. All 72 formerly single-source item-bearing Disc II slots now carry independent page provenance.
-2. **Conflicts retained:** Soldier [A]'s Common Hi-Potion (GameFAQs) vs Potion (Final Fantasy Wiki) and Stroper's Rare Peridot vs Phoenix Pinion steal and Peridot vs Ether drop alternatives remain named on their single modeled slots. The Sand Golem record remains explicitly scoped to the separately published Core table, not the body profile.
-3. **Coverage:** Across 802 modeled item-bearing slots, 597 are multi-source and 205 remain single-source: Disc I 172, Disc III 26, Disc IV 7; Disc II 0. All boss slots remain multi-source.
+1. **Disc II ordinary-enemy loot:** Applied 14 existing Final Fantasy Wiki tables to Carrion Worm, Dragonfly, Core/Sand Golem, Zuu, Soldier [A], Type B, Crawler, Trick Sparrow, Gnoll, Ochu, Troll, Abomination, Dracozombie, and Stroper. Sixty-nine agreeing item-bearing slots now carry independent page provenance.
+2. **Conflicts retained with strict provenance:** Soldier [A]'s Common Hi-Potion (GameFAQs) vs Potion (Final Fantasy Wiki) and Stroper's Rare Peridot vs Phoenix Pinion steal and Peridot vs Ether drop alternatives remain named on their GameFAQs-modeled slots; the disagreeing wiki IDs are deliberately absent from those identities and their acquisition paths. The Sand Golem record remains scoped to the separately published Core table, not the body profile.
+3. **Coverage:** Across 802 modeled item-bearing slots, 593 are multi-source and 209 remain single-source: Disc I 172, Disc II 3 explicit identity conflicts, Disc III 27 explicit conflicts, Disc IV 7; all boss slots remain multi-source.
 4. **Verification:** Regenerated references. Full verification passes: 319/319 tests, lint, typecheck, 0-error audit (191 warnings; 758 sources; 802/802 loot slots), build, and diff check.
 
 ### Previous milestone

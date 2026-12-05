@@ -5189,7 +5189,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
       sourcedLoot("always", "game-item.phoenix-down", [enemyListSourceId, "ffwiki-iron-man"]),
       sourcedLoot("common", "game-item.sapphire", [enemyListSourceId, "ffwiki-iron-man"]),
       sourcedLoot("uncommon", "game-item.phoenix-down", [enemyListSourceId, "ffwiki-iron-man"]),
-      { ...sourcedLoot("rare", null, [enemyListSourceId, "ffwiki-iron-man"], "Nothing"), note: "GameFAQs lists Nothing; Final Fantasy Wiki lists Ether in this Rare slot. The guide preserves the disagreement without inventing a second simultaneous slot." },
+      { ...sourcedLoot("rare", null, [enemyListSourceId], "Nothing"), note: "GameFAQs lists Nothing; Final Fantasy Wiki lists Ether in this Rare slot. The guide preserves the disagreement without inventing a second simultaneous slot." },
     ],
     facts: [
       enemyFact("type", "Demon and Human"),
@@ -8381,7 +8381,7 @@ const forgottenContinentEnemyRecords: EnemyRecord[] = [
       { field: "EXP", value: 4685, sourceIds: ["gamefaqs-monster-list-20490"], verification: "disputed" },
     ],
     steals: [
-      { ...sourcedLoot("common", "game-item.echo-screen", [enemyListSourceId, "ffwiki-jabberwock"]), note: "Final Fantasy Wiki instead lists Ore in this Common slot; both identities remain source-scoped." },
+      { ...sourcedLoot("common", "game-item.echo-screen", [enemyListSourceId]), note: "Final Fantasy Wiki instead lists Ore in this Common slot; both identities remain source-scoped." },
       sourcedLoot("uncommon", "game-item.hi-potion", [enemyListSourceId, "ffwiki-jabberwock"]),
       sourcedLoot("semi-rare", null, [enemyListSourceId, "ffwiki-jabberwock"], "Nothing"),
       sourcedLoot("rare", null, [enemyListSourceId, "ffwiki-jabberwock"], "Nothing"),
@@ -9213,15 +9213,17 @@ const disc2LootCrossCheckSourceIds: Record<string, string> = {
   "enemy.zuu": "ffwiki-zuu",
 };
 
-function disc2LootConflictNote(enemyId: string, method: "steal" | "drop", slot: EnemyTableSlot, existingNote?: string): string | undefined {
-  const conflict = enemyId === "enemy.soldier-a" && method === "steal" && slot === "common"
-    ? "GameFAQs lists Hi-Potion; Final Fantasy Wiki lists Potion in this Common slot. Both source identities remain visible."
-    : enemyId === "enemy.stroper" && method === "steal" && slot === "rare"
-      ? "GameFAQs lists Peridot; Final Fantasy Wiki lists Phoenix Pinion in this Rare slot. Both source identities remain visible."
-      : enemyId === "enemy.stroper" && method === "drop" && slot === "rare"
-        ? "GameFAQs lists Peridot; Final Fantasy Wiki lists Ether in this Rare slot. Both source identities remain visible."
-        : undefined;
-  return [existingNote, conflict].filter(Boolean).join(" ") || undefined;
+function disc2LootConflict(enemyId: string, method: "steal" | "drop", slot: EnemyTableSlot): string | undefined {
+  if (enemyId === "enemy.soldier-a" && method === "steal" && slot === "common") {
+    return "GameFAQs lists Hi-Potion; Final Fantasy Wiki lists Potion in this Common slot. Both source identities remain visible.";
+  }
+  if (enemyId === "enemy.stroper" && method === "steal" && slot === "rare") {
+    return "GameFAQs lists Peridot; Final Fantasy Wiki lists Phoenix Pinion in this Rare slot. Both source identities remain visible.";
+  }
+  if (enemyId === "enemy.stroper" && method === "drop" && slot === "rare") {
+    return "GameFAQs lists Peridot; Final Fantasy Wiki lists Ether in this Rare slot. Both source identities remain visible.";
+  }
+  return undefined;
 }
 
 export const enemyRecords: EnemyRecord[] = allEnemyRecords.map((enemy) => {
@@ -9231,11 +9233,15 @@ export const enemyRecords: EnemyRecord[] = allEnemyRecords.map((enemy) => {
   const disc3MistEncounterIds = disc3MistContinentEncounterIdsByEnemy.get(enemy.id) ?? [];
   const additionalEncounterIds = [...disc12MistEncounterIds, ...disc3MistEncounterIds, ...disc4MistEncounterIds, ...disc4EncounterIds];
   const disc2LootSourceId = disc2LootCrossCheckSourceIds[enemy.id];
-  const crossCheckedLoot = (method: "steal" | "drop", slots: EnemyLootSlot[]) => slots.map((slot) => ({
-    ...slot,
-    sourceIds: [...new Set([...slot.sourceIds, ...(disc2LootSourceId ? [disc2LootSourceId] : [])])],
-    ...(disc2LootConflictNote(enemy.id, method, slot.slot, slot.note) ? { note: disc2LootConflictNote(enemy.id, method, slot.slot, slot.note) } : {}),
-  }));
+  const crossCheckedLoot = (method: "steal" | "drop", slots: EnemyLootSlot[]) => slots.map((slot) => {
+    const conflict = disc2LootConflict(enemy.id, method, slot.slot);
+    const note = [slot.note, conflict].filter(Boolean).join(" ") || undefined;
+    return {
+      ...slot,
+      sourceIds: [...new Set([...slot.sourceIds, ...(disc2LootSourceId && !conflict ? [disc2LootSourceId] : [])])],
+      ...(note ? { note } : {}),
+    };
+  });
   return {
     ...enemy,
     sourceIds: [...new Set(enemy.sourceIds)],

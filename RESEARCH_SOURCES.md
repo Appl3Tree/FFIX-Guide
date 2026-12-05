@@ -1,14 +1,14 @@
 ## Disc II ordinary-enemy loot Final Fantasy Wiki cross-check (2026-12-04)
 
-- Reused 14 registered Final Fantasy Wiki pages to cross-check Carrion Worm, Dragonfly, Core/Sand Golem, Zuu, Soldier [A], Type B, Crawler, Trick Sparrow, Gnoll, Ochu, Troll, Abomination, Dracozombie, and Stroper, upgrading all 72 formerly single-source item-bearing Disc II slots.
-- Preserved exact source boundaries: Soldier [A]'s Common Hi-Potion (GameFAQs) vs Potion (Final Fantasy Wiki); Stroper's Rare Peridot vs Phoenix Pinion steal and Peridot vs Ether drop; and Sand Golem's modeled loot/stats as the separate Core table rather than the body profile.
-- Disc II now has zero single-source item-bearing loot slots. No live gameplay or release-specific behavior was inferred.
+- Reused 14 registered Final Fantasy Wiki pages to cross-check Carrion Worm, Dragonfly, Core/Sand Golem, Zuu, Soldier [A], Type B, Crawler, Trick Sparrow, Gnoll, Ochu, Troll, Abomination, Dracozombie, and Stroper, upgrading 69 agreeing item-bearing Disc II slots.
+- Preserved exact source boundaries: Soldier [A]'s Common Hi-Potion (GameFAQs) vs Potion (Final Fantasy Wiki); Stroper's Rare Peridot vs Phoenix Pinion steal and Peridot vs Ether drop; and Sand Golem's modeled loot/stats as the separate Core table rather than the body profile. Disagreeing wiki IDs are not attached to those three GameFAQs-modeled identities or acquisition paths.
+- Disc II retains only these three single-source identity-conflict slots. No live gameplay or release-specific behavior was inferred.
 
 ## Disc III ordinary-enemy loot Final Fantasy Wiki cross-check (2026-12-04)
 
 - Registered [Armstrong](https://finalfantasy.fandom.com/wiki/Armstrong_(Final_Fantasy_IX)) and [Jabberwock](https://finalfantasy.fandom.com/wiki/Jabberwock_(Final_Fantasy_IX)) (`ffwiki-*`) and expanded the existing Catoblepas, Grenade, Vepal, Worm Hydra, Wraith, and Mover page roles (758 sources).
-- Upgraded 48 item-bearing slots: all modeled slots for Armstrong, Catoblepas, Grenade, Vepal (Red), Worm Hydra, both Wraith forms, and Mover Middle, plus Jabberwock's Uncommon steal and four drops.
-- Preserved source-form boundaries: Jabberwock's Common Echo Screen (GameFAQs) vs Ore (Final Fantasy Wiki); Grimlock's modeled physical red-top table vs the wiki's displayed magical blue-top table; Shell Dragon [B]'s GameFAQs table vs the wiki's different form table; and Mover Left/Right's GameFAQs loot vs the wiki's explicit no-loot tables. No gameplay or release-specific behavior was inferred.
+- Upgraded 48 agreeing item-bearing slots: all modeled slots for Armstrong, Catoblepas, Grenade, Vepal (Red), Worm Hydra, both Wraith forms, and Mover Middle, plus Jabberwock's Uncommon steal and four drops.
+- Preserved source-form boundaries with strict provenance: Jabberwock's Common Echo Screen (GameFAQs) vs Ore (Final Fantasy Wiki) keeps only GameFAQs on the modeled identity; Grimlock's modeled physical red-top table differs from the wiki's displayed magical blue-top table; Shell Dragon [B]'s GameFAQs table differs from the wiki form table; and Mover Left/Right's GameFAQs loot conflicts with the wiki's no-loot tables. No gameplay or release-specific behavior was inferred.
 
 ## Disc IV ordinary-enemy loot Final Fantasy Wiki cross-check (2026-12-04)
 

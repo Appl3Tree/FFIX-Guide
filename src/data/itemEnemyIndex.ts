@@ -2557,8 +2557,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891",
-          "ffwiki-soldier-ix"
+          "gamefaqs-enemy-list-71891"
         ],
         "note": "GameFAQs lists Hi-Potion; Final Fantasy Wiki lists Potion in this Common slot. Both source identities remain visible."
       },
@@ -7391,8 +7390,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.echo-screen",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891",
-          "ffwiki-jabberwock"
+          "gamefaqs-enemy-list-71891"
         ],
         "note": "Final Fantasy Wiki instead lists Ore in this Common slot; both identities remain source-scoped."
       },
@@ -9732,8 +9730,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "rare",
         "itemId": "game-item.peridot",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891",
-          "ffwiki-stroper-ix"
+          "gamefaqs-enemy-list-71891"
         ],
         "note": "GameFAQs lists Peridot; Final Fantasy Wiki lists Phoenix Pinion in this Rare slot. Both source identities remain visible."
       }
@@ -9768,8 +9765,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "rare",
         "itemId": "game-item.peridot",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891",
-          "ffwiki-stroper-ix"
+          "gamefaqs-enemy-list-71891"
         ],
         "note": "GameFAQs lists Peridot; Final Fantasy Wiki lists Ether in this Rare slot. Both source identities remain visible."
       }
@@ -13216,8 +13212,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891",
-          "ffwiki-iron-man"
+          "gamefaqs-enemy-list-71891"
         ],
         "note": "GameFAQs lists Nothing; Final Fantasy Wiki lists Ether in this Rare slot. The guide preserves the disagreement without inventing a second simultaneous slot."
       }

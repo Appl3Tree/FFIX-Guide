@@ -1658,7 +1658,8 @@ test("Disc IV ordinary-enemy loot cross-check preserves Behemoth and Iron Man co
 
   const ironManRare = enemyRecords.find((entry) => entry.id === "enemy.memoria-iron-man")?.drops.find((slot) => slot.slot === "rare");
   assert.equal(ironManRare?.itemId, null);
-  assert.ok(["gamefaqs-enemy-list-71891", "ffwiki-iron-man"].every((sourceId) => ironManRare?.sourceIds.includes(sourceId)));
+  assert.ok(ironManRare?.sourceIds.includes("gamefaqs-enemy-list-71891"));
+  assert.ok(!ironManRare?.sourceIds.includes("ffwiki-iron-man"));
   assert.match(ironManRare?.note ?? "", /Final Fantasy Wiki lists Ether/);
 });
 test("Disc III ordinary loot cross-check preserves form-specific conflicts", () => {
@@ -1674,30 +1675,44 @@ test("Disc III ordinary loot cross-check preserves form-specific conflicts", () 
     assert.ok(itemSlots.every((slot) => slot.sourceIds.includes(sourceId) && slot.sourceIds.length >= 2), enemyId);
   }
   const jabberwock = enemyRecords.find((entry) => entry.id === "enemy.jabberwock");
+  const jabberwockCommon = jabberwock?.steals.find((slot) => slot.slot === "common");
+  assert.ok(!jabberwockCommon?.sourceIds.includes("ffwiki-jabberwock"));
+  assert.match(jabberwockCommon?.note ?? "", /lists Ore/);
   assert.ok(jabberwock?.steals.find((slot) => slot.slot === "uncommon")?.sourceIds.includes("ffwiki-jabberwock"));
-  assert.match(jabberwock?.steals.find((slot) => slot.slot === "common")?.note ?? "", /lists Ore/);
+  assert.ok(jabberwock?.drops.filter((slot) => slot.itemId).every((slot) => slot.sourceIds.includes("ffwiki-jabberwock")));
   for (const id of ["enemy.mover-left", "enemy.mover-right"]) {
     assert.ok(enemyRecords.find((entry) => entry.id === id)?.notes.some((note) => note.includes("no loot for Left/Right")));
   }
 });
-test("Disc II ordinary loot tables are independently cross-checked without merging Core and body", () => {
-  const checks = [
+test("Disc II ordinary loot tables cross-check agreeing slots and keep conflicting identities single-source", () => {
+  const fullyCrossChecked = [
     ["enemy.abomination", "ffwiki-abomination"], ["enemy.dracozombie", "ffwiki-dracozombie"],
     ["enemy.carrion-worm", "ffwiki-carrion-worm"], ["enemy.dragonfly", "ffwiki-dragonfly"],
     ["enemy.sand-golem", "ffwiki-core-ix"], ["enemy.zuu", "ffwiki-zuu"],
-    ["enemy.soldier-a", "ffwiki-soldier-ix"], ["enemy.type-b", "ffwiki-type-b"],
-    ["enemy.trick-sparrow", "ffwiki-trick-sparrow"], ["enemy.crawler", "ffwiki-crawler-ix"],
-    ["enemy.gnoll", "ffwiki-gnoll"], ["enemy.ochu", "ffwiki-ochu-ix"],
-    ["enemy.troll", "ffwiki-troll-ix"], ["enemy.stroper", "ffwiki-stroper-ix"],
+    ["enemy.type-b", "ffwiki-type-b"], ["enemy.trick-sparrow", "ffwiki-trick-sparrow"],
+    ["enemy.crawler", "ffwiki-crawler-ix"], ["enemy.gnoll", "ffwiki-gnoll"],
+    ["enemy.ochu", "ffwiki-ochu-ix"], ["enemy.troll", "ffwiki-troll-ix"],
   ];
-  for (const [enemyId, sourceId] of checks) {
+  for (const [enemyId, sourceId] of fullyCrossChecked) {
     const enemy = enemyRecords.find((entry) => entry.id === enemyId);
-    assert.ok([...enemy.steals, ...enemy.drops].filter((slot) => slot.itemId).every((slot) => slot.sourceIds.includes(sourceId)), enemyId);
+    assert.ok([...enemy.steals, ...enemy.drops].filter((slot) => slot.itemId).every((slot) => slot.sourceIds.includes(sourceId) && slot.sourceIds.length >= 2), enemyId);
   }
   assert.ok(enemyRecords.find((entry) => entry.id === "enemy.sand-golem")?.notes.some((note) => note.includes("Core") && note.includes("body")));
-  assert.match(enemyRecords.find((entry) => entry.id === "enemy.soldier-a")?.steals.find((slot) => slot.slot === "common")?.note ?? "", /Final Fantasy Wiki lists Potion/);
-  assert.match(enemyRecords.find((entry) => entry.id === "enemy.stroper")?.steals.find((slot) => slot.slot === "rare")?.note ?? "", /Phoenix Pinion/);
-  assert.match(enemyRecords.find((entry) => entry.id === "enemy.stroper")?.drops.find((slot) => slot.slot === "rare")?.note ?? "", /Ether/);
+
+  const soldier = enemyRecords.find((entry) => entry.id === "enemy.soldier-a");
+  const soldierCommon = soldier?.steals.find((slot) => slot.slot === "common");
+  assert.ok(!soldierCommon?.sourceIds.includes("ffwiki-soldier-ix"));
+  assert.match(soldierCommon?.note ?? "", /Final Fantasy Wiki lists Potion/);
+  assert.ok([...soldier.steals.filter((s) => s.slot !== "common"), ...soldier.drops].filter((s) => s.itemId).every((s) => s.sourceIds.includes("ffwiki-soldier-ix")));
+
+  const stroper = enemyRecords.find((entry) => entry.id === "enemy.stroper");
+  const stroperRareSteal = stroper?.steals.find((slot) => slot.slot === "rare");
+  const stroperRareDrop = stroper?.drops.find((slot) => slot.slot === "rare");
+  assert.ok(!stroperRareSteal?.sourceIds.includes("ffwiki-stroper-ix"));
+  assert.ok(!stroperRareDrop?.sourceIds.includes("ffwiki-stroper-ix"));
+  assert.match(stroperRareSteal?.note ?? "", /Phoenix Pinion/);
+  assert.match(stroperRareDrop?.note ?? "", /Ether/);
+  assert.ok([...stroper.steals.filter((s) => s.slot !== "rare"), ...stroper.drops.filter((s) => s.slot !== "rare")].filter((s) => s.itemId).every((s) => s.sourceIds.includes("ffwiki-stroper-ix")));
 });
 test("remaining single-source boss stats stay single-source only where published tables omit the field", () => {
   const blackWaltz2 = enemyRecords.find((entry) => entry.id === "enemy.black-waltz-2");
