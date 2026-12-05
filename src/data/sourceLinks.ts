@@ -4751,6 +4751,12 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://finalfantasy.fandom.com/wiki/Yan_(Final_Fantasy_IX)"
   },
   {
+    "id": "jegged-bestiary-yan",
+    "title": "Final Fantasy IX Bestiary: Yan",
+    "publisher": "Jegged",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Bestiary/World-Map/Yan.html"
+  },
+  {
     "id": "ffwiki-ring-leader",
     "title": "Ring Leader",
     "publisher": "Final Fantasy Wiki",

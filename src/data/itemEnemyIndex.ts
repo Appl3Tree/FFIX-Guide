@@ -160,7 +160,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "name": "Yan (normal)",
     "sourceIds": [
       "gamefaqs-aerial-exploration-71891",
-      "ffwiki-yan"
+      "ffwiki-yan",
+      "jegged-bestiary-yan"
     ],
     "encounterIds": [
       "encounter.aerial-exploration.vile-island-yan-pool"

@@ -1,3 +1,5 @@
+**Latest B04 normal Yan core-stat cross-check (2026-12-05):** Cross-checked all five hostile-form core stats with Jegged while preserving formation AP, FFWiki-only Eat/loot, and Friendly Yan separation.
+
 **Latest B04 Armodullahan stat cross-check (2026-12-05):** Promoted four matching IGN/FFWiki fields while retaining the 0-versus-809 EXP conflict and FFWiki-only ordered steal slots.
 
 **Latest B04 Epitaph core-stat cross-check (2026-12-05):** Cross-checked all five modeled core fields with Jegged's Oeilvert bestiary while retaining FFWiki-only loot/Eat boundaries and the unresolved 2-AP/blank-field difference.

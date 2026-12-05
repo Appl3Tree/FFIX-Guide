@@ -1,3 +1,8 @@
+## Normal Yan core-stat cross-check (2026-12-05)
+
+- Jegged's Vile Island Yan profile independently matches Final Fantasy Wiki on Level 72, 19,465 HP, 3,378 MP, 42,673 EXP, and 2,218 Gil. Promoted those five hostile-form fields.
+- Did not convert the formation-dependent 2–4 AP range into a scalar. Auto-Life Eat and ordered steal/drop slots remain tied to their exact FFWiki evidence; Friendly Yan remains a distinct quest form.
+
 ## Armodullahan stat conflict cross-check (2026-12-05)
 
 - IGN's published profile matches Final Fantasy Wiki on Level 13, 818 HP, 4,598 MP, and 474 Gil; those four fields are now cross-checked.

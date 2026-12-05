@@ -6198,6 +6198,15 @@ export const sources = [
     notes: "Independent Vile Island page separating Normal Yan (Level 72, 19,465 HP, 3,378 MP, 42,673 EXP, 2,218 Gil, 2–4 AP by formation) from Friendly Yan (Level 61, 65,535 HP, 2,588 MP, 0 EXP, 0 Gil; 50 AP and Rosetta Ring are documented in the quest/battle prose). It lists Normal Yan Ore steal, Phoenix Down/Hi-Potion/Ether drops, and the Comet, Virus Powder, Aera, Float, and Snort mechanics; Friendly Yan's Diamond exchange and hostile KO route remain distinct.",
   },
   {
+    id: "jegged-bestiary-yan",
+    title: "Final Fantasy IX Bestiary: Yan",
+    publisher: "Jegged",
+    url: "https://jegged.com/Games/Final-Fantasy-IX/Bestiary/World-Map/Yan.html",
+    accessed: "2026-12-05",
+    notes: "Dedicated hostile Yan profile listing Level 72, 19,465 HP, 3,378 MP, 42,673 EXP, and 2,218 Gil. Used to corroborate those five core fields only; the distinct Friendly Yan quest form, formation-dependent AP, Eat result, and ordered loot retain their existing narrower provenance.",
+  },
+
+  {
     id: "ffwiki-ring-leader",
     title: "Ring Leader",
     publisher: "Final Fantasy Wiki",

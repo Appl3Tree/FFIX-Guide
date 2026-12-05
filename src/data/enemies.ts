@@ -9044,7 +9044,7 @@ const targetEnemyRecords: EnemyRecord[] = [
   }, forgottenContinentChapterId, ["gamefaqs-forgotten-continent-71891", "jegged-oeilvert", "jegged-bestiary-epitaph", "ffwiki-epitaph"]),
   chapterEnemy({
     id: "enemy.yan", name: "Yan (normal)", encounterIds: ["encounter.aerial-exploration.vile-island-yan-pool"],
-    stats: sourcedStats([["level", 72], ["HP", 19465], ["MP", 3378], ["EXP", 42673], ["Gil", 2218]], ["ffwiki-yan"]),
+    stats: crossCheckedStats([["level", 72], ["HP", 19465], ["MP", 3378], ["EXP", 42673], ["Gil", 2218]], ["ffwiki-yan", "jegged-bestiary-yan"]),
     steals: [sourcedLoot("common", "game-item.ore", ["ffwiki-yan"]), sourcedLoot("uncommon", null, ["ffwiki-yan"], "Nothing"), sourcedLoot("semi-rare", null, ["ffwiki-yan"], "Nothing"), sourcedLoot("rare", "game-item.elixir", ["ffwiki-yan"])],
     drops: [sourcedLoot("always", "game-item.phoenix-down", ["ffwiki-yan"]), sourcedLoot("common", "game-item.hi-potion", ["ffwiki-yan"]), sourcedLoot("uncommon", "game-item.ether", ["ffwiki-yan"]), sourcedLoot("rare", null, ["ffwiki-yan"], "Nothing")],
     facts: [
@@ -9057,8 +9057,8 @@ const targetEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "Auto-Life", command: "Eat", sourceIds: ["ffwiki-yan"], objectiveIds: ["disc-3.aerial-exploration.friendly-yan"] }],
     strategies: [{ title: "Put Yans to sleep before attacking", detail: "Quina's Night can sleep Yans, but the party should equip Insomniac. Sleep prevents counterattacks while instant-death or concentrated damage is attempted; normal groups can contain up to three Yans.", sourceIds: ["ffwiki-yan", "gamefaqs-aerial-exploration-71891"] }],
     routeObjectiveIds: [],
-    notes: ["Stats, Eat result, and ordered steal/drop slots are currently single-source from Final Fantasy Wiki; independent bestiary table corroboration remains open. Final Fantasy Wiki reports 2–4 AP across one-, two-, and three-Yan formations, so no scalar AP claim is modeled. This hostile form is distinct from Friendly Yan."],
-  }, aerialExplorationChapterId, ["gamefaqs-aerial-exploration-71891", "ffwiki-yan"]),
+    notes: ["Jegged independently corroborates Level 72, 19,465 HP, 3,378 MP, 42,673 EXP, and 2,218 Gil for hostile Yan. Eat result and ordered steal/drop slots remain FFWiki-only. Final Fantasy Wiki reports 2–4 AP across one-, two-, and three-Yan formations, so no scalar AP claim is modeled. This hostile form is distinct from Friendly Yan."],
+  }, aerialExplorationChapterId, ["gamefaqs-aerial-exploration-71891", "ffwiki-yan", "jegged-bestiary-yan"]),
   {
     ...chapterEnemy({
       id: "enemy.friendly-yan", name: "Friendly Yan", encounterIds: ["encounter.aerial-exploration.vile-island-friendly-yan"],
