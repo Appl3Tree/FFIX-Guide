@@ -16,6 +16,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` contains later unpushed source-research and QA commits. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
+## Latest B04 Ring Leader core-stat cross-check
+
+Registered Jegged's dedicated Terra Ring Leader bestiary page and cross-checked exactly Level 51 and 9,569 HP against Final Fantasy Wiki. MP, EXP, Gil, the AP range, ordered loot, facts, and Magic Hammer remain Wiki-only because the available Jegged publication evidence does not expose those fields. Encounter and loot semantics are unchanged.
+
 ## Latest B09 compact route-citation payload
 
 Extended the canonical generated `sourceLinks.ts` index with publisher labels and switched Route Map, Walkthrough, ATE, and Missables citation loading from the full 634.09-kB source register to the 141.95-kB raw / 24.33-kB gzip compact citation chunk. The full research notes remain available to data audits and are no longer a route-view runtime cost. Build and browser network evidence confirm Route Map requests `sourceLinks` but not `sources`, preserves publisher/title links, and has no overflow. The generator and audit now enforce exact ID/title/publisher/URL parity.

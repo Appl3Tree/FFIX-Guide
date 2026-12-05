@@ -249,6 +249,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "gamefaqs-portal-to-another-world-71891",
       "jegged-four-shrines-terra",
+      "jegged-bestiary-ring-leader",
       "ffwiki-ring-leader"
     ],
     "encounterIds": [

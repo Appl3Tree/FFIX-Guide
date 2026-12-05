@@ -1,3 +1,5 @@
+**Latest B04 Ring Leader core-stat cross-check (2026-12-05):** Ring Leader Level and HP now have exact two-source provenance; all other stats/loot/mechanics retain their narrower FFWiki boundary.
+
 **Latest B09 compact route-citation payload (2026-12-05):** Route-facing citations now use a generated publisher-aware compact index. Browser proof shows the 141.95-kB citation chunk, no 634.09-kB full source-register request, preserved labels, and no overflow.
 
 **Latest B04 Friendly Creature AP completion (2026-12-05):** All nine modeled Friendly Creature AP rewards are now structured and multi-source. The final five upgrades use RPGClassics only for request/reward values; single-source friendly HP fields and Wiki stat-box omissions remain intact.

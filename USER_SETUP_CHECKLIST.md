@@ -1,3 +1,5 @@
+**Latest B04 Ring Leader core-stat cross-check (2026-12-05):** No owner setup changed. Jegged now corroborates only Level 51 and 9,569 HP; unshown stats, loot, and mechanics remain FFWiki-only. No gameplay occurred.
+
 **Latest B09 compact route-citation payload (2026-12-05):** No owner setup changed. Route-facing views now defer a compact publisher-aware citation index instead of the full source research register; build/browser proof confirms the loading boundary and preserved links.
 
 **Latest B04 Friendly Creature AP completion (2026-12-05):** No owner setup changed. RPGClassics now cross-checks the last five exact friendly AP rewards; all nine modeled Friendly Creature rewards are multi-source without adding unsupported combat data. No gameplay occurred.

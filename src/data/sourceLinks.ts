@@ -4751,6 +4751,12 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://finalfantasy.fandom.com/wiki/Ring_Leader"
   },
   {
+    "id": "jegged-bestiary-ring-leader",
+    "title": "Final Fantasy IX Bestiary: Ring Leader",
+    "publisher": "Jegged",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Bestiary/Terra/Ring-Leader.html"
+  },
+  {
     "id": "ffwiki-armodullahan",
     "title": "Armodullahan (Final Fantasy IX)",
     "publisher": "Final Fantasy Wiki",

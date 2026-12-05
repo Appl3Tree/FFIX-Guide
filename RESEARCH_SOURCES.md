@@ -1,3 +1,8 @@
+## Ring Leader Level/HP cross-check (2026-12-05)
+
+- Jegged's dedicated Terra bestiary page lists Ring Leader at Level 51 with 9,569 HP, independently matching Final Fantasy Wiki.
+- Promoted only those two displayed values. The accessible evidence does not establish MP, EXP, Gil, AP, ordered loot, elemental/status facts, or Magic Hammer; those remain FFWiki-only and no scalar AP is inferred from its 2–3 range.
+
 ## Friendly Creature AP reward table completion (2026-12-05)
 
 - RPGClassics' original PlayStation Friendly Monsters table lists the request/reward pairs for Friendly Mu (Ore → 10 AP/Potion), Ghost (Ore → 10 AP/Hi-Potion), Ladybird (two Ores → 20 AP/Ether), Yeti (two Ores → 20 AP/Elixir), and Garuda (Lapis Lazuli → 40 AP/Diamond).

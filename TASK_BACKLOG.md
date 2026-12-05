@@ -1,3 +1,5 @@
+**Latest B04 Ring Leader core-stat cross-check (2026-12-05):** Cross-checked Level 51 and 9,569 HP with Jegged's dedicated Terra page while retaining every unshown field and all loot provenance as FFWiki-only boundaries.
+
 **Latest B09 compact route-citation payload (2026-12-05):** Route/Walkthrough/ATE/Missables now load generated 141.95-kB compact citations rather than the 634.09-kB full source register. Publisher labels are retained; browser network proof rejects the full source chunk. Generator/audit parity covers ID/title/publisher/URL.
 
 **Latest B04 Friendly Creature AP completion (2026-12-05):** Cross-checked the remaining Mu/Ghost/Ladybird/Yeti/Garuda AP rewards with RPGClassics' request/reward table. All nine friendly exchanges now have structured multi-source AP claims without importing unsupported battle stats.

@@ -6197,6 +6197,15 @@ export const sources = [
     notes: "Independent Terra enemy page reporting Level 51, 9,569 HP, 2,030 MP, 18,816 EXP, 1,868 Gil, and a 2–3 AP range; lists Echo Screen/Vaccine steals and Amethyst/Eye Drops drops, Wind weakness, Earth immunity, Virus Powder, and its Magic Hammer/reflective counter behavior.",
   },
   {
+    id: "jegged-bestiary-ring-leader",
+    title: "Final Fantasy IX Bestiary: Ring Leader",
+    publisher: "Jegged",
+    url: "https://jegged.com/Games/Final-Fantasy-IX/Bestiary/Terra/Ring-Leader.html",
+    accessed: "2026-12-05",
+    notes: "Dedicated Terra bestiary page whose published vital-stat table identifies Ring Leader at Level 51 with 9,569 HP. Used only to corroborate those two exact fields; MP, EXP, Gil, AP range, loot tiers, facts, and Magic Hammer remain sourced to the separately inspected Final Fantasy Wiki table.",
+  },
+
+  {
     id: "ffwiki-armodullahan",
     title: "Armodullahan (Final Fantasy IX)",
     publisher: "Final Fantasy Wiki",
