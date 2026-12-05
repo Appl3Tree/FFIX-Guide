@@ -1,3 +1,5 @@
+**Latest B05 Disc IV Burmecia Phoenix Down recovery cross-check (2026-12-05):** The conditional late Phoenix Down recovery now has two independent route sources; Ether and Tent remain the only two single-source item paths. Total sources: 869; audit: 0 errors, 191 warnings.
+
 **Latest B05 Beatrix Disc II equipment cross-check (2026-12-05):** All three remaining guest-equipment paths now have direct two-source provenance while retaining locked/transfer-unverified semantics. Three single-source item paths remain, all first-hand Disc IV Burmecia recovery claims. Total sources: 868; audit: 0 errors, 191 warnings.
 
 **Latest B05 Cinna/Blank guest headgear cross-check (2026-12-05):** Both conditional Leather Hat guest-equipment paths now have direct two-source provenance; six single-source item paths remain. Transferability and collectible inventory quantity were not widened. Total sources: 867; audit: 0 errors, 191 warnings.

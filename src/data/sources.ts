@@ -4059,6 +4059,14 @@ export const sources = [
     notes: "A first-hand Disc IV item-recovery route revisits Dali and Burmecia. Its Dali section directs the player to collect Aries behind the center of the windmill; the author says the accompanying Aries-location images are from story progression, so they are not visual proof of the Disc IV pickup state. The Burmecia route explicitly collects Cancer, two Soft items (Japanese 金の針, literally 'Gold Needle'), Ether, Phoenix Down, and Tent, and reports optional Mimic fights in three unopened chests along the route. The author says booster functions are used, but does not name the platform or build; this supports the described route and listed pickups/encounters, not every old chest or cross-release parity. The route does not mention the Perfect Game appendix's Potion, Mythril Spear, Lightning Staff, or Germinas Boots pickups, so Disc IV recovery for those exact copies is unconfirmed. Its sequence moves on from Dali to Treno, so it does not establish the Dali-to-Invincible rejoin.",
   },
   {
+    id: "land-island-ff9-ps-route",
+    title: "Final Fantasy IX (PS) completion and Excalibur II route",
+    publisher: "Land Island",
+    url: "https://land-island.com/?page_id=782",
+    accessed: "2026-12-05",
+    notes: "Original PlayStation completion/low-level/Excalibur II route. Its Disc IV Burmecia return explicitly collects Cancer, two Gold Needles (English Soft), Phoenix Down, and optional unopened Mimic chests. It does not list the bedroom Ether or Uptown Tent on this return, so it corroborates only the Phoenix Down recovery path among the three formerly single-source claims. Prior-opening state remains a prerequisite; it does not establish behavior on other releases.",
+  },
+  {
     id: "jegged-burmecia",
     title: "Burmecia — Disc I walkthrough",
     publisher: "Jegged",

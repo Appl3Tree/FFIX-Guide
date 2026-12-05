@@ -3143,6 +3143,12 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://megane-kangaroo.blog/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%8A%E3%83%AB%E3%83%95%E3%82%A1%E3%83%B3%E3%82%BF%E3%82%B8%E3%83%BC%EF%BC%99%E3%81%AE%E3%82%84%E3%82%8A%E3%81%93%E3%81%BF%E6%94%BB%E7%95%A5%EF%BD%9E%E3%82%B9%E3%83%AB/"
   },
   {
+    "id": "land-island-ff9-ps-route",
+    "title": "Final Fantasy IX (PS) completion and Excalibur II route",
+    "publisher": "Land Island",
+    "url": "https://land-island.com/?page_id=782"
+  },
+  {
     "id": "jegged-burmecia",
     "title": "Burmecia — Disc I walkthrough",
     "publisher": "Jegged",

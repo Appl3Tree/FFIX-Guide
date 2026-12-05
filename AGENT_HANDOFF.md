@@ -2,9 +2,9 @@
 
 - **As of:** 2026-12-05
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Beatrix Disc II equipment cross-check (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 868 sources)
+- **Latest content/QA milestone:** Disc IV Burmecia Phoenix Down recovery cross-check (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 869 sources)
 
-**Latest B05 Beatrix Disc II equipment cross-check (2026-12-05):** Majutsuko's original PlayStation Beatrix challenge status screen independently matches GameFAQs Items' Iron Helm, Mythril Gloves, and Desert Boots equipment entries. Iron Helm and Desert Boots remain locked; Mythril Gloves remains transfer-unverified. All three paths stay conditional and outside player inventory. Only three single-source item paths remain, all Megane Kangaroo's Disc IV Burmecia recovery claims. Focused item tests pass 135/135; audit: 0 errors, 191 warnings.
+**Latest B05 Disc IV Burmecia Phoenix Down recovery cross-check (2026-12-05):** Land Island's original PlayStation completion route independently matches Megane Kangaroo's late Phoenix Down recovery and explicitly treats the route as collecting previously left items. The path now requires the original chest remain unopened; no refill or cross-release behavior is claimed. Land Island omits the bedroom Ether and Uptown Tent, so those two remain single-source. Focused item tests pass 135/135; audit: 0 errors, 191 warnings.
 
 ## Goal and constraints
 

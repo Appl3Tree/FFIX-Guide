@@ -1,3 +1,9 @@
+## Disc IV Burmecia Phoenix Down recovery cross-check (2026-12-05)
+
+- Land Island's original PlayStation completion/low-level/Excalibur II route explicitly revisits Burmecia on Disc IV and collects Cancer, two Gold Needles (English Soft), Phoenix Down, and optional unopened Mimic chests.
+- This independently supports Megane Kangaroo's late Phoenix Down recovery only when the original chest was left unopened. It does not prove a refill or another release/build.
+- Land Island does not list Megane Kangaroo's bedroom Ether or Uptown Tent on the late return. Those two paths remain single-source rather than borrowing the route's general Burmecia coverage.
+
 ## Beatrix Disc II equipment cross-check (2026-12-05)
 
 - Majutsuko's original PlayStation Beatrix challenge FAQ prints a Disc II status/equipment display with Save the Queen, Iron Helm, Mythril Gloves, Chain Mail, and Desert Boots, independently matching GameFAQs Items.

@@ -18864,9 +18864,10 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     method: "chest",
     quantity: 1,
     availability: "single-use",
-    conditions: "On the Disc IV recovery route, collect the chest at the entrance of the map beyond Uptown.",
+    conditions: "On the Disc IV recovery route, collect the chest at the entrance of the map beyond Uptown if it was left unopened. Megane Kangaroo's first-hand route and Land Island's original PlayStation completion route independently report this late Phoenix Down recovery; neither proves an already-opened chest refills or verifies other releases.",
+    notes: "This is recovery of the original chest, not a new Disc IV spawn. Availability depends on its prior-opening state.",
     walkthroughObjectiveIds: ["disc-4.return-to-gaia.burmecia-pickup-sweep"],
-    sourceIds: ["megane-kangaroo-disc4-burmecia-recovery"],
+    sourceIds: ["megane-kangaroo-disc4-burmecia-recovery", "land-island-ff9-ps-route"],
   },
   {
     id: "item-path.disc-4.return-to-gaia.burmecia-tent-uptown",

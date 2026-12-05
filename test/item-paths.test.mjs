@@ -4500,10 +4500,9 @@ test("Chocograph rewards, Hot & Cold Ore, Venetia Shield chest, Kupo Nut ATE, an
   const singleSourceNonAchievementObjectives = objectives.filter((objective) => objective.category !== "achievement" && objective.sourceIds.length === 1);
   assert.deepEqual(singleSourceNonAchievementObjectives, []);
 });
-test("remaining single-source item paths are limited to explicit starting-equipment omissions, Disc IV FFMASTER-only candidates, and unsupported recovery claims", () => {
+test("remaining single-source item paths are limited to unsupported Disc IV Burmecia recovery claims", () => {
   const expected = [
     "item-path.disc-4.return-to-gaia.burmecia-ether-bedroom",
-    "item-path.disc-4.return-to-gaia.burmecia-phoenix-down-uptown",
     "item-path.disc-4.return-to-gaia.burmecia-tent-uptown",
   ].sort();
   const singleSourcePaths = itemAcquisitionPaths.filter((path) => path.sourceIds.length === 1);
@@ -4520,6 +4519,7 @@ test("remaining single-source item paths are limited to explicit starting-equipm
   assert.deepEqual(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.cleyra.beatrix-iron-helm-equipped")?.sourceIds, ["gamefaqs-items-71891", "gamefaqs-beatrix-challenge-36934"]);
   assert.deepEqual(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.cleyra.beatrix-mythril-gloves-equipped")?.sourceIds, ["gamefaqs-items-71891", "gamefaqs-beatrix-challenge-36934"]);
   assert.deepEqual(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-2.cleyra.beatrix-desert-boots-equipped")?.sourceIds, ["gamefaqs-items-71891", "gamefaqs-beatrix-challenge-36934"]);
+  assert.deepEqual(itemAcquisitionPaths.find((path) => path.id === "item-path.disc-4.return-to-gaia.burmecia-phoenix-down-uptown")?.sourceIds, ["megane-kangaroo-disc4-burmecia-recovery", "land-island-ff9-ps-route"]);
 });
 test("complete equipment inventory includes the nine formerly missing records with source-backed acquisition and ability routes", () => {
   const expectedItems = [
