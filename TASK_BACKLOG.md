@@ -1,3 +1,5 @@
+**Latest B01 Dali aerial return/rejoin cross-check (2026-12-05):** Added RPGClassics' original-PlayStation Disc III route to the modeled Hilda Garde III Dali optional return and airship rejoin. Scope remains exact: RPGClassics supports the Dali/airship route, while GameFAQs supplies Wrists and the Cotton Robe money loop. Focused route tests, audit, typecheck, and lint pass.
+
 **Latest B06/B09 Trident/Six Dragons conflict UI (2026-12-05):** Extended generated ability claim records with verification/conflict metadata and surfaced the Trident disagreement in both lazy Reference indexes. Search and expanded disclosures show Heavy Lance as the route-planning source while preserving Jegged's single-source claim. Production build/browser review and focused tests pass.
 
 **Latest B05 Disc IV Burmecia recovery boundary review (2026-12-05):** Preserved the final two single-source item paths after source-only review: Megane Kangaroo's bedroom Ether and Uptown Tent. Land Island omits both; Cour89/Opa-Til room tables have Disc I scope; no indexed Disc IV completion route supplied an exact match. Regression checks now require the unresolved labels.

@@ -1,3 +1,9 @@
+## Hilda Garde III Dali return/rejoin cross-check (2026-12-05)
+
+- RPGClassics' original-PlayStation Disc III walkthrough independently routes the player back to Dali and then explicitly back to the Hilda Garde III before continuing.
+- Use RPGClassics for the optional-return/rejoin topology only. GameFAQs remains the direct source for buying Wrists and synthesizing/selling Cotton Robes in this later free-flight window; Jegged's Dali evidence is from the earlier Treno branch or general Cotton Robe opportunities.
+- No gameplay, current-release access, or cross-version parity was verified.
+
 ## Trident and Six Dragons visible conflict handling (2026-12-05)
 
 - Jegged's Dragon table lists Six Dragons on Trident. GameFAQs, RPGClassics, Piggyback, and Final Fantasy Wiki instead list Six Dragons on Heavy Lance and Luna as Trident's only taught ability.

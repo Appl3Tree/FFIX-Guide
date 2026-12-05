@@ -1,3 +1,5 @@
+**Latest B01 Dali aerial return/rejoin cross-check (2026-12-05):** No owner setup changed. Added a published original-PlayStation route cross-check; no gameplay, FFIX, or CrossOver access occurred.
+
 **Latest B06/B09 Trident/Six Dragons conflict UI (2026-12-05):** No owner setup changed. Production-browser review used repository data only and changed no saved profile state; no gameplay, FFIX, or CrossOver access occurred.
 
 **Latest B05 Disc IV Burmecia recovery boundary review (2026-12-05):** No owner setup changed. Source-only review preserved two unresolved late-recovery claims with explicit caveats; no gameplay, FFIX, or CrossOver access occurred.

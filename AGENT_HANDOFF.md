@@ -2,9 +2,10 @@
 
 - **As of:** 2026-12-05
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Explicit Trident/Six Dragons conflict UI (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 869 sources)
+- **Latest content/QA milestone:** Independent RPGClassics Dali aerial rejoin cross-check (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 869 sources)
 
-**Latest B06/B09 Trident/Six Dragons conflict UI (2026-12-05):** Added structured `sourceConflict` metadata to the sole single-source equipment-ability claim. Both the item catalog and ability reference now visibly state that Jegged pairs Six Dragons with Trident while GameFAQs, RPGClassics, Piggyback, and Final Fantasy Wiki pair it with Heavy Lance and list Luna alone on Trident; route planning explicitly uses Heavy Lance. Production-browser review confirmed both disclosures render, remain searchable, and do not overflow. Item tests pass 135/135; ability tests and build/static checks pass; audit: 0 errors, 191 warnings.
+**Latest B01 Dali aerial return/rejoin cross-check (2026-12-05):** RPGClassics' original-PlayStation Disc III route independently tells the player to return to Dali and then rejoin the Hilda Garde III. The optional-return and rejoin edges now carry this second route source. GameFAQs remains the source for the Wrists/Cotton Robe Gil-loop details; no release parity is inferred. Route tests pass 28/28; audit: 0 errors, 191 warnings.
+
 
 ## Goal and constraints
 
