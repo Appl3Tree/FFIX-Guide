@@ -1,3 +1,5 @@
+**Latest B04 nested enemy claim source-array ownership guard (2026-12-04):** All 3,583 stat/loot/fact/Blue Magic/strategy source lists now own independent deduplicated arrays; shared preparation guidance remains intact. Audit/regression guards and regenerated references pass with 297/297 tests, lint, typecheck, 0-error audit (191 warnings), build, and diff check.
+
 **Latest B04 enemy encounter source-array ownership guard (2026-12-04):** Replaced 15 shared `sourceIds` alias groups spanning 141 encounters with independent arrays for all 245 records. Audit/regression guards reject shared mutable lists and duplicate IDs; reference data regenerated. Runtime identity check, 296/296 tests, lint, typecheck, 0-error audit (191 warnings), build, and diff check pass.
 
 **Latest B09 mobile drawer background inertness (2026-12-04):** Main content is now inert behind open mobile navigation; Escape/button/scrim closes restore focus after inertness clears. Persistent audit checks cover open/post-route states. Live Chromium at 320 px passes with zero axe violations/overflow; 295/295 tests, lint, typecheck, audit, build, and diff check pass.

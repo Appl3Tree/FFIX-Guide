@@ -1844,6 +1844,16 @@ for (const enemy of enemyRecords) {
   if (!areaIds.has(enemy.chapterId) || !walkthroughChapterIds.has(enemy.chapterId)) errors.push(`Enemy ${enemy.id} references a missing walkthrough chapter ${enemy.chapterId}.`);
   if (enemy.sourceIds.length === 0) errors.push(`Enemy ${enemy.id} has no source provenance.`);
   for (const sourceId of enemy.sourceIds) if (!sourceIds.has(sourceId)) errors.push(`Enemy ${enemy.id} references unknown source ${sourceId}.`);
+  const nestedEnemySourceLists = [
+    ...enemy.stats.map((entry) => entry.sourceIds),
+    ...enemy.steals.map((entry) => entry.sourceIds),
+    ...enemy.drops.map((entry) => entry.sourceIds),
+    ...enemy.facts.map((entry) => entry.sourceIds),
+    ...enemy.blueMagic.map((entry) => entry.sourceIds),
+    ...enemy.strategies.map((entry) => entry.sourceIds),
+  ];
+  if (new Set(nestedEnemySourceLists).size !== nestedEnemySourceLists.length) errors.push(`Enemy ${enemy.id} nested claims must not share mutable sourceIds array instances.`);
+  for (const nestedSourceIds of nestedEnemySourceLists) checkUnique(`enemy nested source link ${enemy.id}`, nestedSourceIds);
   for (const encounterId of enemy.encounterIds) {
     const encounter = enemyEncounters.find((candidate) => candidate.id === encounterId);
     if (!encounter) errors.push(`Enemy ${enemy.id} references unknown encounter ${encounterId}.`);

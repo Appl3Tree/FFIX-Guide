@@ -25,6 +25,19 @@ test("enemy records list each source once", () => {
     assert.equal(new Set(enemy.sourceIds).size, enemy.sourceIds.length, `${enemy.id} repeats a source link`);
   }
 });
+test("nested enemy claims own unique source lists and list each source once", () => {
+  const sourceLists = enemyRecords.flatMap((enemy) => [
+    ...enemy.stats.map((entry) => entry.sourceIds),
+    ...enemy.steals.map((entry) => entry.sourceIds),
+    ...enemy.drops.map((entry) => entry.sourceIds),
+    ...enemy.facts.map((entry) => entry.sourceIds),
+    ...enemy.blueMagic.map((entry) => entry.sourceIds),
+    ...enemy.strategies.map((entry) => entry.sourceIds),
+  ]);
+  assert.equal(new Set(sourceLists).size, sourceLists.length);
+  for (const sourceIds of sourceLists) assert.equal(new Set(sourceIds).size, sourceIds.length);
+});
+
 
 test("every boss has source-linked preparation guidance", () => {
   const bosses = enemyRecords.filter((enemy) => enemy.kind === "boss");

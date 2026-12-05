@@ -8808,9 +8808,18 @@ export const enemyRecords: EnemyRecord[] = allEnemyRecords.map((enemy) => {
   const disc4EncounterIds = disc4WorldMapEncounterIdsByEnemy.get(enemy.id) ?? [];
   const disc3MistEncounterIds = disc3MistContinentEncounterIdsByEnemy.get(enemy.id) ?? [];
   const additionalEncounterIds = [...disc12MistEncounterIds, ...disc3MistEncounterIds, ...disc4MistEncounterIds, ...disc4EncounterIds];
-  return additionalEncounterIds.length === 0
-    ? enemy
-    : { ...enemy, encounterIds: [...new Set([...enemy.encounterIds, ...additionalEncounterIds])] };
+  return {
+    ...enemy,
+    sourceIds: [...new Set(enemy.sourceIds)],
+    encounterIds: [...new Set([...enemy.encounterIds, ...additionalEncounterIds])],
+    stats: enemy.stats.map((claim) => ({ ...claim, sourceIds: [...new Set(claim.sourceIds)] })),
+    steals: enemy.steals.map((slot) => ({ ...slot, sourceIds: [...new Set(slot.sourceIds)] })),
+    drops: enemy.drops.map((slot) => ({ ...slot, sourceIds: [...new Set(slot.sourceIds)] })),
+    facts: enemy.facts.map((fact) => ({ ...fact, sourceIds: [...new Set(fact.sourceIds)] })),
+    blueMagic: enemy.blueMagic.map((skill) => ({ ...skill, sourceIds: [...new Set(skill.sourceIds)] })),
+    strategies: enemy.strategies.map((strategy) => ({ ...strategy, sourceIds: [...new Set(strategy.sourceIds)] })),
+    ...(enemy.preparationGuidance ? { preparationGuidance: enemy.preparationGuidance } : {}),
+  };
 });
 
 export const enemyCatalogCoverage = {
