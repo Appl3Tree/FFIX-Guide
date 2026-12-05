@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-04
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** B05 synthesis catalog completeness guard (64 recipes)
+- **Latest content/QA milestone:** B01/B06 objective chapter completeness guard (1,038/1,038)
 
 ## Goal and constraints
 
@@ -14,13 +14,13 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 ## Remote and local state
 
-The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `578db0f` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `edcf0bf` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
 ## Latest completed content and verification work
 
-1. **Synthesis integrity (`scripts/audit-data.ts`):** Every one of the 64 recipes must reference cataloged output and ingredient items and have at least one matching synthesis acquisition path.
-2. **Reverse integrity:** Existing item-path validation still requires each synthesis path to reference a known recipe and matching output, preventing silent divergence in either direction.
-3. **Regression:** `test/item-paths.test.mjs` independently enforces recipe count and output/ingredient/path completeness; 131/131 item-path tests pass. Lint, typecheck, 0-error audit (191 warnings), build, and diff check pass. No stock, price, or availability claim changed.
+1. **Objective route integrity:** All 1,038 objectives have at least one registered guide chapter pointer after deriving platform achievement chapters from direct/shared route mappings.
+2. **Audit guard:** `scripts/audit-data.ts` rejects any chapterless objective or unknown chapter ID.
+3. **Regression:** `test/progress.test.mjs` independently checks all 1,038 records; focused progress/achievement tests pass 24/24. Lint, typecheck, 0-error audit (191 warnings), build, and diff check pass. No route fact, cutoff, or release behavior changed.
 
 ## Checks already run
 

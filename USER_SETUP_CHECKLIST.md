@@ -1,3 +1,5 @@
+**Latest source-data QA checkpoint (2026-12-04):** No owner setup changed. Added repository-wide audit/regression guards requiring all 1,038 objectives to link at least one valid guide chapter. Focused tests pass 24/24; lint, typecheck, audit, build, and diff check pass. No gameplay or release claim changed.
+
 **Latest source-data QA checkpoint (2026-12-04):** No owner setup changed. Added bidirectional integrity guards for all 64 synthesis recipes, their cataloged outputs/ingredients, and matching acquisition paths. Item-path tests pass 131/131; lint, typecheck, audit, build, and diff check pass. No gameplay or current-release stock claim changed.
 
 **Latest source-only achievement checkpoint (2026-12-04):** No owner setup changed. All 356 platform achievement progress objectives now derive route chapters from direct catalog pointers and linked shared objectives; audit/regression guards pass with 16/16 focused tests. No gameplay or current-release unlock verification was inferred.

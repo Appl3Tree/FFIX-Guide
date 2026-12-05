@@ -1307,6 +1307,10 @@ const walkthroughChapterIds = new Set(walkthroughChapters.map((chapter) => chapt
 const gameRouteEdgesById = new Map(gameRouteEdges.map((edge) => [edge.id, edge]));
 const missablesById = new Map(missables.map((missable) => [missable.id, missable]));
 const objectivesById = new Map(objectives.map((objective) => [objective.id, objective]));
+for (const objective of objectives) {
+  if (!objective.chapterIds?.length) errors.push(`Objective ${objective.id} needs at least one guide chapter pointer.`);
+  else if (objective.chapterIds.some((chapterId) => !areaIds.has(chapterId))) errors.push(`Objective ${objective.id} references an unknown guide chapter.`);
+}
 const cutoffsById = new Map(gameRouteCutoffs.map((cutoff) => [cutoff.id, cutoff]));
 const ragtimeQuestionWindows = {
   "before-outer-continent": ragtimeMouseQuestions.filter((question) => question.conservativeWindow === "before-outer-continent"),

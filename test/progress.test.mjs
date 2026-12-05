@@ -2,10 +2,19 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { createDefaultLibrary, deleteProfile, isProfileNameAvailable, mergeMarks, normalizeLibrary, objectiveAppliesToProfile, parseProgressBackup, renameProfile, setMark, setWarningAcknowledgement } from "../src/domain/progress.ts";
 import { excalibur2Checkpoints, excalibur2StatPathBudgets, EXCALIBUR_II_CUTOFF_SECONDS, formatClock, parseClock } from "../src/data/excalibur2.ts";
-import { objectiveCategories } from "../src/data/guide.ts";
+import { guideAreas, objectiveCategories, objectives } from "../src/data/guide.ts";
 import { walkthroughChapters as disc1WalkthroughChapters } from "../src/data/walkthroughDisc1.ts";
 import { walkthroughChapters } from "../src/data/walkthroughDisc3.ts";
 import { walkthroughChapters as disc4WalkthroughChapters } from "../src/data/walkthroughDisc4.ts";
+
+test("every objective has at least one valid guide chapter pointer", () => {
+  const chapterIds = new Set(guideAreas.map((area) => area.id));
+  assert.equal(objectives.length, 1038);
+  for (const objective of objectives) {
+    assert.ok(objective.chapterIds?.length, objective.id);
+    assert.ok(objective.chapterIds.every((chapterId) => chapterIds.has(chapterId)), objective.id);
+  }
+});
 
 test("the initial profile has a stable ID independent of list position", () => {
   const profile = createDefaultLibrary(10).profiles[0];

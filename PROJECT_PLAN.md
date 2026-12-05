@@ -1,3 +1,5 @@
+**Latest B01/B06 objective chapter completeness guard (2026-12-04):** Added repository-wide integrity checks requiring all 1,038 objectives to reference at least one registered guide chapter, closing the chapterless-objective gap after achievement route propagation. Focused tests pass 24/24; lint, typecheck, 0-error audit (191 warnings), build, and diff check pass.
+
 **Latest B05 synthesis catalog completeness guard (2026-12-04):** Added bidirectional integrity coverage for all 64 recipes, requiring cataloged outputs/ingredients and at least one matching acquisition path while retaining path-to-recipe checks. Item-path tests pass 131/131; lint, typecheck, 0-error audit (191 warnings), build, and diff check pass.
 
 **Latest B06 achievement objective chapter propagation (2026-12-04):** Derived route chapters for all 356 platform-specific achievement progress objectives from direct catalog pointers and linked shared objectives, enabling chapter-aware filtering/navigation without changing criteria or platform applicability. Audit and regression checks pass with 16/16 focused tests, lint, typecheck, 0-error audit (191 warnings), build, and diff check.
