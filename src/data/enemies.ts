@@ -4720,7 +4720,7 @@ const firstIifaTreeEnemyRecords: EnemyRecord[] = [
       "encounter.iifa-tree.inner-roots-pool",
       "encounter.iifa-tree.fixed-dracozombie",
     ],
-    stats: enemyStats([["level", 24], ["HP", 2179], ["MP", 760], ["EXP", 3229], ["AP", 3], ["Gil", 941]]),
+    stats: crossCheckedStats([["level", 24], ["HP", 2179], ["MP", 760], ["EXP", 3229], ["AP", 3], ["Gil", 941]], [enemyListSourceId, "ffwiki-dracozombie"]),
     steals: [
       enemyLoot("common", "game-item.magic-tag"),
       enemyLoot("uncommon", "game-item.hi-potion"),
@@ -4746,13 +4746,13 @@ const firstIifaTreeEnemyRecords: EnemyRecord[] = [
       { title: "Use undead damage while watching for two status attacks", detail: "Life defeats Dracozombie outright, and curative magic or items damage it. Zombie Breath can inflict Zombie; LV5 Death targets party members whose levels are multiples of five. Quina can use Eat to learn LV5 Death if the skill is still needed.", sourceIds: firstIifaTreeEnemySources },
     ],
     routeObjectiveIds: [firstIifaTreeLv5DeathObjectiveId],
-    notes: ["GameFAQs lists Fire, Ice, and Holy as weaknesses. EliteGrindLab reports its field-data read as Fire, Thunder, and Holy, while its Caves of Narshe cross-check reports Fire and Ice; retain the disagreement pending direct verification."],
-  }, firstIifaTreeChapterId, [...firstIifaTreeEnemySources, "cavesofnarshe-enemies", "gamefaqs-abilities-71891"]),
+    notes: ["GameFAQs lists Fire, Ice, and Holy as weaknesses. EliteGrindLab reports its field-data read as Fire, Thunder, and Holy, while its Caves of Narshe cross-check reports Fire and Ice; retain the disagreement pending direct verification. Final Fantasy Wiki independently corroborates all six core stats."],
+  }, firstIifaTreeChapterId, [...firstIifaTreeEnemySources, "cavesofnarshe-enemies", "gamefaqs-abilities-71891", "ffwiki-dracozombie"]),
   chapterEnemy({
     id: "enemy.stroper",
     name: "Stroper",
     encounterIds: ["encounter.iifa-tree.tree-roots-pool", "encounter.iifa-tree.inner-roots-pool"],
-    stats: enemyStats([["level", 21], ["HP", 1840], ["MP", 697], ["EXP", 2346], ["AP", 2], ["Gil", 915]]),
+    stats: crossCheckedStats([["level", 21], ["HP", 1840], ["MP", 697], ["EXP", 2346], ["AP", 2], ["Gil", 915]], [enemyListSourceId, "ffwiki-stroper-ix"]),
     steals: [
       enemyLoot("common", "game-item.soft"),
       enemyLoot("uncommon", "game-item.peridot"),
@@ -4777,8 +4777,8 @@ const firstIifaTreeEnemyRecords: EnemyRecord[] = [
     blueMagic: [{ name: "LV5 Death", command: "Eat", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"], objectiveIds: [firstIifaTreeLv5DeathObjectiveId] }],
     strategies: [{ title: "Use Soft; Stona does not work", detail: "A Soft instantly defeats Stroper. Its other notable threats are Silence and Gradual Petrify. Quina can use Eat to learn LV5 Death if the skill is still needed.", sourceIds: firstIifaTreeEnemySources }],
     routeObjectiveIds: [firstIifaTreeLv5DeathObjectiveId],
-    notes: ["GameFAQs lists Stroper in both the Tree Roots and Inner Roots; the lower-root screen remains a later LV5 Death learning opportunity when Quina is available."],
-  }, firstIifaTreeChapterId, [...firstIifaTreeEnemySources, "gamefaqs-abilities-71891"]),
+    notes: ["GameFAQs lists Stroper in both the Tree Roots and Inner Roots; the lower-root screen remains a later LV5 Death learning opportunity when Quina is available. Final Fantasy Wiki independently corroborates all six core stats."],
+  }, firstIifaTreeChapterId, [...firstIifaTreeEnemySources, "gamefaqs-abilities-71891", "ffwiki-stroper-ix"]),
   chapterEnemy({
     id: "enemy.zombie",
     name: "Zombie",
@@ -4787,7 +4787,12 @@ const firstIifaTreeEnemyRecords: EnemyRecord[] = [
       "encounter.iifa-tree.inner-roots-pool",
       "encounter.iifa-tree.fixed-zombie-trio",
     ],
-    stats: enemyStats([["level", 19], ["HP", 973], ["MP", 603], ["EXP", 1445], ["AP", 2], ["Gil", 708]]),
+    stats: [
+      ...crossCheckedStats([["level", 19], ["HP", 973], ["MP", 603], ["EXP", 1445]], [enemyListSourceId, "ffwiki-zombie-ix"]),
+      { field: "AP", value: 2, sourceIds: [enemyListSourceId], verification: "disputed" },
+      { field: "AP", value: 1, sourceIds: ["ffwiki-zombie-ix"], verification: "disputed" },
+      ...crossCheckedStats([["Gil", 708]], [enemyListSourceId, "ffwiki-zombie-ix"]),
+    ],
     steals: [
       sourcedLoot("common", "game-item.magic-tag", [enemyListSourceId, "rpgclassics-bestiary-t-z", "opatil-steal-list"]),
       sourcedLoot("uncommon", "game-item.tent", [enemyListSourceId, "rpgclassics-bestiary-t-z", "opatil-steal-list"]),
@@ -4812,7 +4817,7 @@ const firstIifaTreeEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "End the fight quickly with undead damage", detail: "Life defeats Zombie outright, and curative magic or items damage it. Roulette can KO a random unit, while Melt can deal the Zombie's remaining HP as damage to a target.", sourceIds: firstIifaTreeEnemySources }],
     routeObjectiveIds: ["disc-3.on-the-high-seas.blue-magic"],
     notes: ["The GameFAQs enemy table lists Fire and Holy weaknesses. EliteGrindLab reports the same Fire/Holy read from its field data but says Caves of Narshe lists Holy alone; retain the disagreement pending direct verification.", "RPGClassics lists broad Iifa Tree and Gunitas Basin locations and also claims Daines-horse Basin; the PAL GameFAQs [Mst3] terrain tables place Zombie in Gunitas, Edgecry, Togull, Eleanor, and Zamo, but do not list it at Daines-horse. Exact encounter rates are not provided.", "Opa-Til reports 100% Magic Tag, 25% Tent, and 0.39% Ether steal rates, plus 37.5% Magic Tag and 12.5% Soft drop rates; these are source-reported values, not release-verified measurements."],
-  }, firstIifaTreeChapterId, [...firstIifaTreeEnemySources, "cavesofnarshe-enemies", "gamefaqs-abilities-71891", "rpgclassics-bestiary-t-z", "opatil-steal-list", "opatil-drop-list"]),
+  }, firstIifaTreeChapterId, [...firstIifaTreeEnemySources, "cavesofnarshe-enemies", "gamefaqs-abilities-71891", "rpgclassics-bestiary-t-z", "opatil-steal-list", "opatil-drop-list", "ffwiki-zombie-ix"]),
   chapterBoss({
     id: "enemy.soulcage",
     name: "Soulcage",
@@ -7750,10 +7755,7 @@ const lindblumAreaEnemyRecords: EnemyRecord[] = [
     id: "enemy.sahagin",
     name: "Sahagin",
     encounterIds: ["encounter.qus-marsh.outer-continent-disc-ii-pool"],
-    stats: [
-      ...crossCheckedStats([["HP", 1375]], [enemyListSourceId, "elitegrindlab-qus-marsh"]),
-      ...sourcedStats([["level", 18], ["MP", 585], ["EXP", 1368], ["AP", 2], ["Gil", 684]], [enemyListSourceId]),
-    ],
+    stats: crossCheckedStats([["level", 18], ["HP", 1375], ["MP", 585], ["EXP", 1368], ["AP", 2], ["Gil", 684]], [enemyListSourceId, "ffwiki-sahagin-ix"]),
     steals: [
       sourcedLoot("common", "game-item.hi-potion", [enemyListSourceId, "opatil-steal-list"]),
       enemyLoot("uncommon", null, "Nothing"),
@@ -7777,7 +7779,7 @@ const lindblumAreaEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Use Lightning and watch its shell", detail: "Sahagin is weak to Lightning and absorbs Water. Water-Gun can be dangerous at the party's first Outer Continent visit, and its shell stance can negate physical attacks; Quina can learn Aqua Breath with Eat if it is still missing.", sourceIds: [enemyListSourceId, "elitegrindlab-qus-marsh", "flactem-disc-2-fossil-roo-outer-continent"] }],
     routeObjectiveIds: [outerContinentMarshBlueMagicObjectiveId],
     notes: ["Sahagin is the Outer Continent Qu's Marsh teacher for Aqua Breath; Axolotl teaches the same spell in the first, Mist Continent marsh. The profile keeps the later area-specific form and HP cross-check separate."],
-  }, outerContinentMarshChapterId, [...outerContinentMarshSources, "opatil-steal-list", "opatil-drop-list"]),
+  }, outerContinentMarshChapterId, [...outerContinentMarshSources, "opatil-steal-list", "opatil-drop-list", "ffwiki-sahagin-ix"]),
   chapterEnemy({
     id: "enemy.gigan-toad-b",
     name: "Gigan Toad [B]",
@@ -8001,7 +8003,11 @@ const outerContinentEnemyRecords: EnemyRecord[] = [
     id: "enemy.myconid",
     name: "Myconid",
     encounterIds: ["encounter.magdalene-forest.dead-forest-pool", "encounter.iifa-tree.tree-roots-pool"],
-    stats: sourcedStats([["level", 20], ["HP", 1372], ["MP", 584], ["EXP", 1368], ["AP", 1], ["Gil", 726]], [enemyListSourceId]),
+    stats: [
+      ...crossCheckedStats([["level", 20], ["HP", 1372], ["MP", 584], ["EXP", 1368]], [enemyListSourceId, "ffwiki-myconid"]),
+      ...sourcedStats([["AP", 1]], [enemyListSourceId]),
+      ...crossCheckedStats([["Gil", 726]], [enemyListSourceId, "ffwiki-myconid"]),
+    ],
     steals: [
       sourcedLoot("common", "game-item.eye-drops", [enemyListSourceId, "rpgclassics-kraken-bestiary", "opatil-steal-list"]),
       sourcedLoot("uncommon", "game-item.tent", [enemyListSourceId, "rpgclassics-kraken-bestiary", "opatil-steal-list"]),
@@ -8027,12 +8033,12 @@ const outerContinentEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Use Fire and eat one for Mighty Guard", detail: "Myconid is weak to Fire and Wind, nullifies Earth, and Quina can learn Mighty Guard with Eat. Spore can inflict Darkness on the party.", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"] }],
     routeObjectiveIds: [outerContinentBlueMagicObjectiveId],
     notes: ["The Enemy List's Dead Forest table lists Eye Drops and Tent steals, Echo Screen and Ether drop slots, and Mighty Guard as its Eat result. RPGClassics confirms the item identities and lists Myconid in both the Dead Forest and Iifa Tree without assigning slot tiers. Opa-Til reports the same steals and Ether drop, but lists a Phoenix Down drop where the Enemy List says Common Echo Screen and Uncommon Nothing; preserve that disagreement. The Iifa Tree walkthrough also lists Myconid in its Tree Roots pool; this reuses the same enemy record rather than creating a duplicate."],
-  }, magdaleneForestChapterId, [...deadForestEnemySources, "gamefaqs-iifa-tree-71891", "jegged-iifa-tree", "rpgclassics-kraken-bestiary", "opatil-steal-list", "opatil-drop-list"]),
+  }, magdaleneForestChapterId, [...deadForestEnemySources, "gamefaqs-iifa-tree-71891", "jegged-iifa-tree", "rpgclassics-kraken-bestiary", "opatil-steal-list", "opatil-drop-list", "ffwiki-myconid"]),
   chapterEnemy({
     id: "enemy.zemzelett",
     name: "Zemzelett",
     encounterIds: ["encounter.magdalene-forest.dead-forest-pool"],
-    stats: sourcedStats([["level", 20], ["HP", 1571], ["MP", 625], ["EXP", 2093], ["AP", 2], ["Gil", 889]], [enemyListSourceId]),
+    stats: crossCheckedStats([["level", 20], ["HP", 1571], ["MP", 625], ["EXP", 2093], ["AP", 2], ["Gil", 889]], [enemyListSourceId, "ffwiki-zemzelett"]),
     steals: [
       sourcedLoot("common", "game-item.ore", [enemyListSourceId, "rpgclassics-bestiary-t-z"]),
       sourcedLoot("uncommon", "game-item.hi-potion", [enemyListSourceId, "rpgclassics-bestiary-t-z"]),
@@ -8059,7 +8065,7 @@ const outerContinentEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Use Wind and eat one for White Wind", detail: "Wind exploits Zemzelett's listed weakness. It can counter physical attacks with Psychokinesis and can heal itself with White Wind; Quina can learn the spell with Eat.", sourceIds: [enemyListSourceId, "gamefaqs-abilities-71891"] }],
     routeObjectiveIds: [outerContinentBlueMagicObjectiveId],
     notes: ["The Dead Forest table lists Ore, Hi-Potion, and Ether steals, Hi-Potion and Eye Drops drop slots, and White Wind as its Eat result. Its printed status list includes Silence among its vulnerabilities."],
-  }, magdaleneForestChapterId, [...deadForestEnemySources, "rpgclassics-bestiary-t-z"]),
+  }, magdaleneForestChapterId, [...deadForestEnemySources, "rpgclassics-bestiary-t-z", "ffwiki-zemzelett"]),
   chapterEnemy({
     id: "enemy.zaghnol-b",
     name: "Zaghnol [B] (regular world-map form)",
@@ -8357,7 +8363,11 @@ const mountainPathEnemyRecords: EnemyRecord[] = [
     id: "enemy.gnoll",
     name: "Gnoll",
     encounterIds: ["encounter.conde-petie-mountain-path.random-pool"],
-    stats: enemyStats([["level", 18], ["HP", 1375], ["MP", 586], ["EXP", 1368], ["AP", 1], ["Gil", 691]]),
+    stats: [
+      ...crossCheckedStats([["level", 18], ["HP", 1375], ["MP", 586], ["EXP", 1368]], [enemyListSourceId, "ffwiki-gnoll"]),
+      ...enemyStats([["AP", 1]]),
+      ...crossCheckedStats([["Gil", 691]], [enemyListSourceId, "ffwiki-gnoll"]),
+    ],
     steals: [
       enemyLoot("common", "game-item.hi-potion"), enemyLoot("uncommon", null, "Nothing"),
       enemyLoot("semi-rare", "game-item.phoenix-pinion"), enemyLoot("rare", "game-item.ether"),
@@ -8378,12 +8388,12 @@ const mountainPathEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Defeat it before it buffs itself", detail: "GameFAQs warns that Gnoll can use Vanish and Might on itself; Blizzara and Gnoll Attack are its direct damage options. Quina leaves before the path's encounters begin, so this is not an Eat opportunity on the first pass.", sourceIds: mountainPathEnemySources }],
     routeObjectiveIds: [],
     notes: ["The Enemy List gives the four steal and four drop slots shown here, including a Common Sapphire drop independently confirmed by EliteGrindLab. Vanish is also taught earlier by Hornet in Gizamaluke's Grotto; the Mountain Path re-entry window with Quina has not been established."],
-  }, mountainPathChapterId, [...mountainPathEnemySources, "elitegrindlab-conde-petie-mountain-path"]),
+  }, mountainPathChapterId, [...mountainPathEnemySources, "elitegrindlab-conde-petie-mountain-path", "ffwiki-gnoll"]),
   chapterEnemy({
     id: "enemy.ochu",
     name: "Ochu",
     encounterIds: ["encounter.conde-petie-mountain-path.random-pool"],
-    stats: enemyStats([["level", 16], ["HP", 3568], ["MP", 622], ["EXP", 2093], ["AP", 2], ["Gil", 845]]),
+    stats: crossCheckedStats([["level", 16], ["HP", 3568], ["MP", 622], ["EXP", 2093], ["AP", 2], ["Gil", 845]], [enemyListSourceId, "ffwiki-ochu-ix"]),
     steals: [
       enemyLoot("common", "game-item.hi-potion"), enemyLoot("uncommon", null, "Nothing"),
       enemyLoot("semi-rare", "game-item.phoenix-pinion"), enemyLoot("rare", "game-item.ether"),
@@ -8405,12 +8415,16 @@ const mountainPathEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Use Fire and watch for Slow", detail: "Ochu is weak to Fire. Thorn Whip and Blizzara deal damage, while Slow can reduce a character's turns. Quina leaves before the path's encounters begin, so this is not an Eat opportunity on the first pass.", sourceIds: mountainPathEnemySources }],
     routeObjectiveIds: [],
     notes: ["The Enemy List lists LV3 Def-less as Ochu's Eat result. Lamia in Gizamaluke's Grotto is an earlier teacher for this skill; the Mountain Path re-entry window with Quina has not been established."],
-  }, mountainPathChapterId, mountainPathEnemySources),
+  }, mountainPathChapterId, [...mountainPathEnemySources, "ffwiki-ochu-ix"]),
   chapterEnemy({
     id: "enemy.troll",
     name: "Troll",
     encounterIds: ["encounter.conde-petie-mountain-path.random-pool", "encounter.conde-petie-mountain-path.lucid-plains-pool", "encounter.journey-to-iifa-tree.pualei-plains-pool"],
-    stats: enemyStats([["level", 20], ["HP", 1469], ["MP", 623], ["EXP", 2093], ["AP", 1], ["Gil", 854]]),
+    stats: [
+      ...crossCheckedStats([["level", 20], ["HP", 1469], ["MP", 623], ["EXP", 2093]], [enemyListSourceId, "ffwiki-troll-ix"]),
+      ...enemyStats([["AP", 1]]),
+      ...crossCheckedStats([["Gil", 854]], [enemyListSourceId, "ffwiki-troll-ix"]),
+    ],
     steals: [
       enemyLoot("common", "game-item.ore"), enemyLoot("uncommon", "game-item.tent"),
       enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", null, "Nothing"),
@@ -8433,7 +8447,7 @@ const mountainPathEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Plan for its strong counterattacks", detail: "The source lists Spear, Blizzara, and Counter as damaging moves; Solution also inflicts Berserk. GameFAQs says Troll also appears around Madain Sari, including the Lucid Plains roster.", sourceIds: mountainPathEnemySources }],
     routeObjectiveIds: [],
     notes: ["Troll is listed in both the Mountain Path and Madain Sari/Lucid Plains encounter areas. It is also an alternate Vanish teacher, though Hornet is available earlier in Gizamaluke's Grotto."],
-  }, mountainPathChapterId, mountainPathEnemySources),
+  }, mountainPathChapterId, [...mountainPathEnemySources, "ffwiki-troll-ix"]),
   chapterEnemy({
     id: "enemy.blazer-beetle",
     name: "Blazer Beetle",

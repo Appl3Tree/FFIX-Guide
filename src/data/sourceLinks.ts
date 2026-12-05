@@ -1663,6 +1663,15 @@ export const sourceLinks: SourceLink[] = [
     "title": "Feather Circle",
     "url": "https://finalfantasy.fandom.com/wiki/Feather_Circle"
   },
+  { "id": "ffwiki-sahagin-ix", "title": "Sahagin (Final Fantasy IX)", "url": "https://finalfantasy.fandom.com/wiki/Sahagin_(Final_Fantasy_IX)" },
+  { "id": "ffwiki-myconid", "title": "Myconid (Final Fantasy IX)", "url": "https://finalfantasy.fandom.com/wiki/Myconid_(Final_Fantasy_IX)" },
+  { "id": "ffwiki-zemzelett", "title": "Zemzelett (Final Fantasy IX)", "url": "https://finalfantasy.fandom.com/wiki/Zemzelett_(Final_Fantasy_IX)" },
+  { "id": "ffwiki-gnoll", "title": "Gnoll", "url": "https://finalfantasy.fandom.com/wiki/Gnoll" },
+  { "id": "ffwiki-ochu-ix", "title": "Ochu (Final Fantasy IX)", "url": "https://finalfantasy.fandom.com/wiki/Ochu_(Final_Fantasy_IX)" },
+  { "id": "ffwiki-troll-ix", "title": "Troll (Final Fantasy IX)", "url": "https://finalfantasy.fandom.com/wiki/Troll_(Final_Fantasy_IX)" },
+  { "id": "ffwiki-dracozombie", "title": "Dracozombie", "url": "https://finalfantasy.fandom.com/wiki/Dracozombie" },
+  { "id": "ffwiki-stroper-ix", "title": "Stroper (Final Fantasy IX)", "url": "https://finalfantasy.fandom.com/wiki/Stroper_(Final_Fantasy_IX)" },
+  { "id": "ffwiki-zombie-ix", "title": "Zombie (Final Fantasy IX)", "url": "https://finalfantasy.fandom.com/wiki/Zombie_(Final_Fantasy_IX)" },
   {
     "id": "ffwiki-ralvurahva",
     "title": "Ralvurahva",

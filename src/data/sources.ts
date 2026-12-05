@@ -2648,6 +2648,51 @@ export const sources = [
     notes: "Independent page whose ordinary Enemy table reports Level 13, 619 HP, 448 MP, 629 EXP, 378 Gil, and a 2–3 AP range. Corroborates Level/HP/MP/EXP/Gil; GameFAQs' exact 2 AP claim remains single-source. Its Friendly table is not merged into the separate quest record in this stat slice.",
   },
   {
+    id: "ffwiki-sahagin-ix", title: "Sahagin (Final Fantasy IX)", publisher: "Final Fantasy Wiki",
+    url: "https://finalfantasy.fandom.com/wiki/Sahagin_(Final_Fantasy_IX)", accessed: "2026-12-04",
+    notes: "Independent page reporting Level 18, 1,375 HP, 585 MP, 1,368 EXP, 2 AP, and 684 Gil, corroborating all six core stats.",
+  },
+  {
+    id: "ffwiki-myconid", title: "Myconid (Final Fantasy IX)", publisher: "Final Fantasy Wiki",
+    url: "https://finalfantasy.fandom.com/wiki/Myconid_(Final_Fantasy_IX)", accessed: "2026-12-04",
+    notes: "Independent page reporting Level 20, 1,372 HP, 584 MP, 1,368 EXP, 726 Gil, and a 1–2 AP range. Corroborates five exact fields; GameFAQs' exact 1 AP remains single-source.",
+  },
+  {
+    id: "ffwiki-zemzelett", title: "Zemzelett (Final Fantasy IX)", publisher: "Final Fantasy Wiki",
+    url: "https://finalfantasy.fandom.com/wiki/Zemzelett_(Final_Fantasy_IX)", accessed: "2026-12-04",
+    notes: "Independent page reporting Level 20, 1,571 HP, 625 MP, 2,093 EXP, 2 AP, and 889 Gil, corroborating all six core stats.",
+  },
+  {
+    id: "ffwiki-gnoll", title: "Gnoll", publisher: "Final Fantasy Wiki",
+    url: "https://finalfantasy.fandom.com/wiki/Gnoll", accessed: "2026-12-04",
+    notes: "Independent page reporting Level 18, 1,375 HP, 586 MP, 1,368 EXP, 691 Gil, and a 1–2 AP range. Corroborates five exact fields; GameFAQs' exact 1 AP remains single-source.",
+  },
+  {
+    id: "ffwiki-ochu-ix", title: "Ochu (Final Fantasy IX)", publisher: "Final Fantasy Wiki",
+    url: "https://finalfantasy.fandom.com/wiki/Ochu_(Final_Fantasy_IX)", accessed: "2026-12-04",
+    notes: "Independent page reporting Level 16, 3,568 HP, 622 MP, 2,093 EXP, 2 AP, and 845 Gil, corroborating all six core stats.",
+  },
+  {
+    id: "ffwiki-troll-ix", title: "Troll (Final Fantasy IX)", publisher: "Final Fantasy Wiki",
+    url: "https://finalfantasy.fandom.com/wiki/Troll_(Final_Fantasy_IX)", accessed: "2026-12-04",
+    notes: "Independent page reporting Level 20, 1,469 HP, 623 MP, 2,093 EXP, 854 Gil, and a 1–2 AP range. Corroborates five exact fields; GameFAQs' exact 1 AP remains single-source.",
+  },
+  {
+    id: "ffwiki-dracozombie", title: "Dracozombie", publisher: "Final Fantasy Wiki",
+    url: "https://finalfantasy.fandom.com/wiki/Dracozombie", accessed: "2026-12-04",
+    notes: "Independent page reporting Level 24, 2,179 HP, 760 MP, 3,229 EXP, 3 AP, and 941 Gil, corroborating all six core stats.",
+  },
+  {
+    id: "ffwiki-stroper-ix", title: "Stroper (Final Fantasy IX)", publisher: "Final Fantasy Wiki",
+    url: "https://finalfantasy.fandom.com/wiki/Stroper_(Final_Fantasy_IX)", accessed: "2026-12-04",
+    notes: "Independent page reporting Level 21, 1,840 HP, 697 MP, 2,346 EXP, 2 AP, and 915 Gil, corroborating all six core stats.",
+  },
+  {
+    id: "ffwiki-zombie-ix", title: "Zombie (Final Fantasy IX)", publisher: "Final Fantasy Wiki",
+    url: "https://finalfantasy.fandom.com/wiki/Zombie_(Final_Fantasy_IX)", accessed: "2026-12-04",
+    notes: "Independent page reporting Level 19, 973 HP, 603 MP, 1,445 EXP, 1 AP, and 708 Gil. Corroborates five fields but conflicts with GameFAQs' 2 AP; both AP values remain disputed.",
+  },
+  {
     id: "ffwiki-ralvurahva",
     title: "Ralvurahva",
     publisher: "Final Fantasy Wiki",

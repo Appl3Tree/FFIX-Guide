@@ -5990,7 +5990,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "flactem-disc-2-fossil-roo-outer-continent",
       "gamefaqs-abilities-71891",
       "opatil-steal-list",
-      "opatil-drop-list"
+      "opatil-drop-list",
+      "ffwiki-sahagin-ix"
     ],
     "encounterIds": [
       "encounter.qus-marsh.outer-continent-disc-ii-pool"
@@ -6619,7 +6620,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-iifa-tree",
       "rpgclassics-kraken-bestiary",
       "opatil-steal-list",
-      "opatil-drop-list"
+      "opatil-drop-list",
+      "ffwiki-myconid"
     ],
     "encounterIds": [
       "encounter.magdalene-forest.dead-forest-pool",
@@ -6706,7 +6708,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-magdalene-forest-71891",
       "gamefaqs-abilities-71891",
-      "rpgclassics-bestiary-t-z"
+      "rpgclassics-bestiary-t-z",
+      "ffwiki-zemzelett"
     ],
     "encounterIds": [
       "encounter.magdalene-forest.dead-forest-pool"
@@ -7379,7 +7382,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-conde-petie-mountain-path-71891",
       "jegged-conde-petie-mountain-path",
       "gamefaqs-abilities-71891",
-      "elitegrindlab-conde-petie-mountain-path"
+      "elitegrindlab-conde-petie-mountain-path",
+      "ffwiki-gnoll"
     ],
     "encounterIds": [
       "encounter.conde-petie-mountain-path.random-pool"
@@ -7457,7 +7461,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-conde-petie-mountain-path-71891",
       "jegged-conde-petie-mountain-path",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-ochu-ix"
     ],
     "encounterIds": [
       "encounter.conde-petie-mountain-path.random-pool"
@@ -7533,7 +7538,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-conde-petie-mountain-path-71891",
       "jegged-conde-petie-mountain-path",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-troll-ix"
     ],
     "encounterIds": [
       "encounter.conde-petie-mountain-path.random-pool",
@@ -9437,7 +9443,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-iifa-tree",
       "elitegrindlab-iifa-tree",
       "cavesofnarshe-enemies",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-dracozombie"
     ],
     "encounterIds": [
       "encounter.iifa-tree.tree-roots-pool",
@@ -9535,7 +9542,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-iifa-tree-71891",
       "jegged-iifa-tree",
       "elitegrindlab-iifa-tree",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffwiki-stroper-ix"
     ],
     "encounterIds": [
       "encounter.iifa-tree.tree-roots-pool",
@@ -9615,7 +9623,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-bestiary-t-z",
       "opatil-steal-list",
-      "opatil-drop-list"
+      "opatil-drop-list",
+      "ffwiki-zombie-ix"
     ],
     "encounterIds": [
       "encounter.iifa-tree.tree-roots-pool",
