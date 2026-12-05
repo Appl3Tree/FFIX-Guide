@@ -351,12 +351,14 @@ function App() {
   }, []);
 
   const navigate = (nextView: View) => {
+    const focusMainAfterNavigation = mobileNavOpen;
     setView(nextView);
     setMobileNavOpen(false);
     setSearchOpen(false);
     if (window.location.hash !== `#${nextView}`) window.location.hash = nextView;
     const prefersReducedMotion = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+    if (focusMainAfterNavigation) requestAnimationFrame(() => document.getElementById("main-content")?.focus());
   };
 
   const openChapter = (chapterId: string) => {

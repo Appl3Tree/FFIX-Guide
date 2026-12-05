@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-04
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** B09 mobile drawer focus containment and Escape close regression
+- **Latest content/QA milestone:** B09 mobile drawer route focus handoff to main content
 
 ## Goal and constraints
 
@@ -14,13 +14,13 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 ## Remote and local state
 
-The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `1984ded` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `206f58f` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
 ## Latest completed content and verification work
 
-1. **Mobile focus containment:** Open mobile navigation now traps Tab/Shift+Tab within its Close button and seven route buttons; Escape closes the drawer and restores focus to Open navigation. This prevents keyboard focus from moving into obscured page controls behind the scrim.
-2. **Persistent regression:** `scripts/accessibility-audit.mjs` now checks backward/forward focus wrapping and Escape restoration in addition to skip-link, closed-drawer ordering, and open/close focus transfer at 320 px.
-3. **Verification:** Live Chromium production-preview proof observed Close navigation -> last route -> Close navigation wrapping, then Escape -> Open navigation with `aria-expanded=false`; zero WCAG A/AA axe violations and no overflow. Full tests pass 295/295; lint, typecheck, 0-error audit (191 warnings), build, and diff check pass. Manual screen-reader, true zoom, and physical-device review remain open.
+1. **Route focus handoff:** Activating a route from open mobile navigation now closes the drawer, updates the hash/view, and focuses `#main-content` after render rather than leaving focus on a hidden route button.
+2. **Persistent regression:** `scripts/accessibility-audit.mjs` now activates Walkthrough from the drawer and requires `#walkthrough`, the Walkthrough breadcrumb, `aria-expanded=false`, and focus on `#main-content`.
+3. **Verification:** Live Chromium production-preview proof observed Overview route button -> Walkthrough -> focused `main-content`, drawer closed, correct hash/breadcrumb, zero WCAG A/AA axe violations, and no overflow at 320 px. Full tests pass 295/295; lint, typecheck, 0-error audit (191 warnings), build, and diff check pass.
 
 ## Checks already run
 
@@ -29,9 +29,9 @@ The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.gi
 - `npm run typecheck` — passed.
 - `npm run lint` — passed.
 - Focused item-path tests — passed (132/132 tests, 0 failures); prior full suite remains 295/295.
-- `npm run build` — passed (main 1,043.60 kB / 255.06 kB gzip; CSS 108.73 kB / 19.51 kB gzip; existing large-chunk advisory remains).
+- `npm run build` — passed (main 1,043.69 kB / 255.10 kB gzip; CSS 108.73 kB / 19.51 kB gzip; existing large-chunk advisory remains).
 - `git diff --check` — passed.
-- Live Chromium focus-containment proof — passed at 320 px: Shift+Tab wraps Close navigation to the final route, Tab wraps back to Close navigation, Escape closes and restores Open navigation; zero WCAG A/AA axe violations and zero overflow.
+- Live Chromium mobile route proof — passed at 320 px: Walkthrough activation closes drawer, sets `#walkthrough`, renders Walkthrough breadcrumb, and focuses `#main-content`; zero axe violations/overflow.
 - B10 cloud schema/reconciliation tests — passed (14/14). `npm run test:rules` did not start because Java is unavailable; prior 5/5 Firestore emulator evidence is historical and production Rules remain unverified.
 
 Note: Direct outbound HTTP fetches to external FFIX guide domains fail with `ECONNRESET` in the current Linux environment; new external source cross-checks require reachable web access.
