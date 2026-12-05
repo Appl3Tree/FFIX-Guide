@@ -2944,7 +2944,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-gargan-roo",
       "elitegrindlab-gargan-roo",
       "rpgclassics-gargan-roo",
-      "gamerguides-gargan-roo"
+      "gamerguides-gargan-roo",
+      "ffwiki-ralvurahva"
     ],
     "encounterIds": [
       "encounter.gargan-roo.ralvurahva"
@@ -3047,7 +3048,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-return-to-alexandria-71891",
       "jegged-return-to-alexandria-castle",
       "gamerguides-alexandria-castle-2",
-      "gamefaqs-boss-guide-31490"
+      "gamefaqs-boss-guide-31490",
+      "ffwiki-zorn-boss"
     ],
     "encounterIds": [
       "encounter.return-to-alexandria.zorn-thorn"
@@ -3130,7 +3132,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-return-to-alexandria-71891",
       "jegged-return-to-alexandria-castle",
       "gamerguides-alexandria-castle-2",
-      "gamefaqs-boss-guide-31490"
+      "gamefaqs-boss-guide-31490",
+      "ffwiki-thorn-boss"
     ],
     "encounterIds": [
       "encounter.return-to-alexandria.zorn-thorn"
@@ -4526,7 +4529,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-summit-station",
       "gamerguides-summit-station",
       "strategywiki-summit-station",
-      "elitegrindlab-south-gate"
+      "elitegrindlab-south-gate",
+      "ffwiki-black-waltz-3"
     ],
     "encounterIds": [
       "encounter.summit-station.black-waltz-3-rematch"
@@ -8806,7 +8810,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "flactem-ipsens-castle",
       "elitegrindlab-ipsens-castle",
       "gamefaqs-abilities-71891",
-      "rpgclassics-bestiary-t-z"
+      "rpgclassics-bestiary-t-z",
+      "ffwiki-taharka"
     ],
     "encounterIds": [
       "encounter.ipsens-castle.taharka"
@@ -9081,7 +9086,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamerguides-fossil-roo",
       "rpgclassics-fossil-roo",
       "elitegrindlab-fossil-roo",
-      "gamefaqs-boss-guide-31490"
+      "gamefaqs-boss-guide-31490",
+      "ffwiki-lani-boss"
     ],
     "encounterIds": [
       "encounter.fossil-roo.lani"

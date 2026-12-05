@@ -225,7 +225,6 @@ const valiaPiraPreparationSources = [...desertPalaceBossSources, "gamefaqs-boss-
 const desertPalaceBossTableSources = ["gamefaqs-desert-palace-71891", "gamefaqs-monster-list-20490"];
 const ipsensCastleEnemySources = [enemyListSourceId, "gamefaqs-ipsens-castle-71891", "jegged-ipsens-castle", "flactem-ipsens-castle", "elitegrindlab-ipsens-castle", "gamefaqs-abilities-71891"];
 const ipsensCastleEncounterSources = [enemyListSourceId, "gamefaqs-ipsens-castle-71891", "jegged-ipsens-castle", "flactem-ipsens-castle"];
-const ipsensTaharkaTableSources = ["gamefaqs-ipsens-castle-71891", "rpgclassics-bestiary-t-z"];
 const pinnacleRocksEnemySources = [enemyListSourceId, "gamefaqs-pinnacle-rocks-71891", "jegged-pinnacle-rocks", "cavesofnarshe-pinnacle-rocks", "cavesofnarshe-enemies", "gamefaqs-item-locations-54996", "elitegrindlab-pinnacle-rocks", "gamefaqs-abilities-71891", "rpgclassics-bestiary-n-s", "opatil-steal-list", "opatil-drop-list"];
 const fossilRooEnemySources = [enemyListSourceId, "gamefaqs-journey-to-outer-continent-71891", "jegged-fossil-roo", "gamerguides-fossil-roo", "rpgclassics-fossil-roo", "elitegrindlab-fossil-roo", "gamefaqs-abilities-71891"];
 const fossilRooBossSources = ["gamefaqs-journey-to-outer-continent-71891", "jegged-fossil-roo", "gamerguides-fossil-roo", "rpgclassics-fossil-roo", "elitegrindlab-fossil-roo", "gamefaqs-boss-guide-31490"];
@@ -2817,12 +2816,7 @@ const ipsensCastleEnemyRecords: EnemyRecord[] = [
     name: "Taharka",
     encounterIds: ["encounter.ipsens-castle.taharka"],
     stats: [
-      { field: "level", value: 46, sourceIds: ipsensTaharkaTableSources, verification: "cross-checked" },
-      { field: "HP", value: 29186, sourceIds: ipsensTaharkaTableSources, verification: "cross-checked" },
-      { field: "MP", value: 1776, sourceIds: ipsensTaharkaTableSources, verification: "cross-checked" },
-      { field: "EXP", value: 0, sourceIds: ipsensTaharkaTableSources, verification: "cross-checked" },
-      { field: "AP", value: 11, sourceIds: ["gamefaqs-ipsens-castle-71891"], verification: "single-source" },
-      { field: "Gil", value: 8092, sourceIds: ipsensTaharkaTableSources, verification: "cross-checked" },
+      ...crossCheckedStats([["level", 46], ["HP", 29186], ["MP", 1776], ["EXP", 0], ["AP", 11], ["Gil", 8092]], ["gamefaqs-ipsens-castle-71891", "rpgclassics-bestiary-t-z", "ffwiki-taharka"]),
     ],
     steals: [
       sourcedLoot("common", "game-item.elixir", ["gamefaqs-ipsens-castle-71891", "rpgclassics-bestiary-t-z"]),
@@ -2859,7 +2853,7 @@ const ipsensCastleEnemyRecords: EnemyRecord[] = [
     },
     routeObjectiveIds: [ipsensCastleMirrorsObjectiveId, ipsensTaharkaStealsObjectiveId, ipsensTaharkaRamuhCardObjectiveId],
     notes: ["GameFAQs and RPGClassics agree on Level 46, 29,186 HP, 1,776 MP, 0 EXP, and 8,092 Gil; GameFAQs also lists 11 AP. GameFAQs names a Ramuh Card drop while RPGClassics records Ramuh in its card field. GameFAQs and RPGClassics label Orichalcon Semi-Rare, while Jegged calls it Rare and reports 6% per connected attempt; no rate is normalized. Published references inspected here do not support the generic HP-variance note previously attached to the Taharka steal warning."],
-  }, ipsensCastleChapterId, [...ipsensCastleEnemySources, "rpgclassics-bestiary-t-z"], [ipsensTaharkaStealsMissableId], [ipsensTaharkaStealsCutoffId]),
+  }, ipsensCastleChapterId, [...ipsensCastleEnemySources, "rpgclassics-bestiary-t-z", "ffwiki-taharka"], [ipsensTaharkaStealsMissableId], [ipsensTaharkaStealsCutoffId]),
 ];
 
 const earthGuardianEncounters: EnemyEncounter[] = [
@@ -3371,13 +3365,9 @@ const fossilRooEnemyRecords: EnemyRecord[] = [
     name: "Lani",
     encounterIds: ["encounter.fossil-roo.lani"],
     stats: [
-      { field: "level", value: 19, sourceIds: laniStatSources, verification: "cross-checked" },
+      ...crossCheckedStats([["level", 19], ["MP", 4802], ["EXP", 0], ["AP", 0], ["Gil", 0]], [...laniStatSources, "ffwiki-lani-boss"]),
       { field: "HP", value: 5709, sourceIds: ["gamefaqs-journey-to-outer-continent-71891"], verification: "disputed" },
-      { field: "HP", value: 5708, sourceIds: ["gamefaqs-boss-guide-31490"], verification: "disputed" },
-      { field: "MP", value: 4802, sourceIds: laniStatSources, verification: "cross-checked" },
-      { field: "EXP", value: 0, sourceIds: ["gamefaqs-journey-to-outer-continent-71891"], verification: "single-source" },
-      { field: "AP", value: 0, sourceIds: ["gamefaqs-journey-to-outer-continent-71891"], verification: "single-source" },
-      { field: "Gil", value: 0, sourceIds: ["gamefaqs-journey-to-outer-continent-71891"], verification: "single-source" },
+      { field: "HP", value: 5708, sourceIds: ["gamefaqs-boss-guide-31490", "ffwiki-lani-boss"], verification: "disputed" },
     ],
     steals: [
       sourcedLoot("common", "game-item.ether", fossilRooBossSources),
@@ -3408,7 +3398,7 @@ const fossilRooEnemyRecords: EnemyRecord[] = [
     preparationGuidance: laniPreparationGuidance,
     routeObjectiveIds: [laniStealsObjectiveId],
     notes: ["The GameFAQs walkthrough lists 5,709 HP; its older Boss Guide lists 5,708. Both list Level 19 and 4,802 MP. The four steal/drop slots and boss attacks are PlayStation guide data; remastered-release parity has not been audited."],
-  }, fossilRooChapterId, fossilRooBossSources, [laniStealsMissableId], [laniStealsCutoffId]),
+  }, fossilRooChapterId, [...fossilRooBossSources, "ffwiki-lani-boss"], [laniStealsMissableId], [laniStealsCutoffId]),
   chapterEnemy({
     id: "enemy.abomination",
     name: "Abomination",
@@ -7050,13 +7040,10 @@ const summitStationEnemyRecords: EnemyRecord[] = [
     name: "Black Waltz 3 (Summit Station rematch)",
     encounterIds: ["encounter.summit-station.black-waltz-3-rematch"],
     stats: [
-      { field: "level", value: 9, sourceIds: ["gamefaqs-journey-to-treno-71891", "jegged-summit-station"], verification: "cross-checked" },
-      { field: "HP", value: 1292, sourceIds: ["gamefaqs-journey-to-treno-71891", "jegged-summit-station"], verification: "disputed" },
+      { field: "level", value: 9, sourceIds: ["gamefaqs-journey-to-treno-71891", "jegged-summit-station", "ffwiki-black-waltz-3"], verification: "cross-checked" },
+      { field: "HP", value: 1292, sourceIds: ["gamefaqs-journey-to-treno-71891", "jegged-summit-station", "ffwiki-black-waltz-3"], verification: "disputed" },
       { field: "HP", value: 1300, sourceIds: ["strategywiki-summit-station"], verification: "disputed" },
-      { field: "MP", value: 344, sourceIds: ["gamefaqs-journey-to-treno-71891"], verification: "single-source" },
-      { field: "EXP", value: 0, sourceIds: ["gamefaqs-journey-to-treno-71891"], verification: "single-source" },
-      { field: "AP", value: 5, sourceIds: ["gamefaqs-journey-to-treno-71891", "elitegrindlab-south-gate"], verification: "cross-checked" },
-      { field: "Gil", value: 864, sourceIds: ["gamefaqs-journey-to-treno-71891", "elitegrindlab-south-gate"], verification: "cross-checked" },
+      ...crossCheckedStats([["MP", 344], ["EXP", 0], ["AP", 5], ["Gil", 864]], ["gamefaqs-journey-to-treno-71891", "ffwiki-black-waltz-3"]),
     ],
     steals: [
       sourcedLoot("common", "game-item.steepled-hat", ["gamefaqs-journey-to-treno-71891", "jegged-summit-station", "gamerguides-summit-station"]),
@@ -7091,7 +7078,7 @@ const summitStationEnemyRecords: EnemyRecord[] = [
       "GameFAQs places Flame Staff in the semi-rare steal slot; Jegged and Gamer Guides describe it as the rare steal. Exact rates and this slot-label difference are retained as source disagreements rather than normalized.",
       "The enemy and encounter are based on PlayStation walkthrough sources; parity with remastered releases has not been audited.",
     ],
-  }, summitStationChapterId, summitStationEnemySources, [summitStationBlackWaltzStealsMissableId], [summitStationBlackWaltzStealsCutoffId]),
+  }, summitStationChapterId, [...summitStationEnemySources, "ffwiki-black-waltz-3"], [summitStationBlackWaltzStealsMissableId], [summitStationBlackWaltzStealsCutoffId]),
   chapterEnemy({
     id: "enemy.trick-sparrow",
     name: "Trick Sparrow",
@@ -7177,14 +7164,11 @@ const garganRooEnemyRecords: EnemyRecord[] = [
     name: "Ralvurahva",
     encounterIds: ["encounter.gargan-roo.ralvurahva"],
     stats: [
-      { field: "level", value: 13, sourceIds: ["gamefaqs-treno-71891", "jegged-gargan-roo", "elitegrindlab-gargan-roo"], verification: "cross-checked" },
-      { field: "HP", value: 2296, sourceIds: ["gamefaqs-treno-71891", "jegged-gargan-roo", "elitegrindlab-gargan-roo"], verification: "disputed" },
+      { field: "level", value: 13, sourceIds: ["gamefaqs-treno-71891", "jegged-gargan-roo", "elitegrindlab-gargan-roo", "ffwiki-ralvurahva"], verification: "cross-checked" },
+      { field: "HP", value: 2296, sourceIds: ["gamefaqs-treno-71891", "jegged-gargan-roo", "elitegrindlab-gargan-roo", "ffwiki-ralvurahva"], verification: "disputed" },
       { field: "HP", value: 2200, sourceIds: ["elitegrindlab-gargan-roo"], verification: "disputed" },
       { field: "HP", value: 2500, sourceIds: ["elitegrindlab-gargan-roo"], verification: "disputed" },
-      { field: "MP", value: 3649, sourceIds: ["gamefaqs-treno-71891"], verification: "single-source" },
-      { field: "EXP", value: 0, sourceIds: ["gamefaqs-treno-71891", "elitegrindlab-gargan-roo"], verification: "cross-checked" },
-      { field: "AP", value: 0, sourceIds: ["gamefaqs-treno-71891", "elitegrindlab-gargan-roo"], verification: "cross-checked" },
-      { field: "Gil", value: 0, sourceIds: ["gamefaqs-treno-71891", "elitegrindlab-gargan-roo"], verification: "cross-checked" },
+      ...crossCheckedStats([["MP", 3649], ["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-treno-71891", "ffwiki-ralvurahva"]),
     ],
     steals: [
       sourcedLoot("common", "game-item.bone-wrist", garganRooBossSources),
@@ -7228,7 +7212,7 @@ const garganRooEnemyRecords: EnemyRecord[] = [
       "Ralvurahva escapes at 0 HP, so it grants no EXP, AP, Gil, or drops. The item steals are the only rewards from this encounter.",
       "The profile is based on PlayStation walkthrough sources; parity with remastered releases has not been audited.",
     ],
-  }, garganRooChapterId, garganRooBossSources, [garganRooRalvurahvaMissableId], [garganRooRalvurahvaCutoffId]),
+  }, garganRooChapterId, [...garganRooBossSources, "ffwiki-ralvurahva"], [garganRooRalvurahvaMissableId], [garganRooRalvurahvaCutoffId]),
 ];
 
 const lindblumEnemyRecords: EnemyRecord[] = [
@@ -8478,9 +8462,8 @@ const allEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.return-to-alexandria.zorn-thorn"],
     stats: [
       { field: "HP", value: 4897, sourceIds: ["gamefaqs-return-to-alexandria-71891"], verification: "disputed" },
-      { field: "HP", value: 4896, sourceIds: ["jegged-return-to-alexandria-castle", "gamefaqs-boss-guide-31490"], verification: "disputed" },
-      ...crossCheckedStats([["level", 16], ["MP", 9999]], ["gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamefaqs-boss-guide-31490"]),
-      ...sourcedStats([["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-return-to-alexandria-71891"]),
+      { field: "HP", value: 4896, sourceIds: ["jegged-return-to-alexandria-castle", "gamefaqs-boss-guide-31490", "ffwiki-zorn-boss"], verification: "disputed" },
+      ...crossCheckedStats([["level", 16], ["MP", 9999], ["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-return-to-alexandria-71891", "ffwiki-zorn-boss"]),
     ],
     steals: [
       sourcedLoot("common", "game-item.partisan", alexandriaZornThornSources),
@@ -8518,16 +8501,15 @@ const allEnemyRecords: EnemyRecord[] = [
       "GameFAQs' PlayStation boss table explicitly lists Nothing in all four Zorn drop slots; newer-release drop behavior is not verified.",
       "The profile is based on PlayStation sources; release-specific parity has not been audited.",
     ],
-  }, returnToAlexandriaChapterId, alexandriaZornThornPreparationSources, [alexandriaZornThornStealsMissableId], [alexandriaZornThornStealsCutoffId]),
+  }, returnToAlexandriaChapterId, [...alexandriaZornThornPreparationSources, "ffwiki-zorn-boss"], [alexandriaZornThornStealsMissableId], [alexandriaZornThornStealsCutoffId]),
   chapterBoss({
     id: "enemy.thorn",
     name: "Thorn",
     encounterIds: ["encounter.return-to-alexandria.zorn-thorn"],
     stats: [
       { field: "HP", value: 2985, sourceIds: ["gamefaqs-return-to-alexandria-71891"], verification: "disputed" },
-      { field: "HP", value: 2984, sourceIds: ["jegged-return-to-alexandria-castle", "gamefaqs-boss-guide-31490"], verification: "disputed" },
-      ...crossCheckedStats([["level", 16], ["MP", 9999]], ["gamefaqs-return-to-alexandria-71891", "jegged-return-to-alexandria-castle", "gamefaqs-boss-guide-31490"]),
-      ...sourcedStats([["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-return-to-alexandria-71891"]),
+      { field: "HP", value: 2984, sourceIds: ["jegged-return-to-alexandria-castle", "gamefaqs-boss-guide-31490", "ffwiki-thorn-boss"], verification: "disputed" },
+      ...crossCheckedStats([["level", 16], ["MP", 9999], ["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-return-to-alexandria-71891", "ffwiki-thorn-boss"]),
     ],
     steals: [
       sourcedLoot("common", "game-item.mythril-armor", alexandriaZornThornSources),
@@ -8565,7 +8547,7 @@ const allEnemyRecords: EnemyRecord[] = [
       "GameFAQs' PlayStation boss table explicitly lists Nothing in all four Thorn drop slots; newer-release drop behavior is not verified.",
       "The profile is based on PlayStation sources; release-specific parity has not been audited.",
     ],
-  }, returnToAlexandriaChapterId, alexandriaZornThornPreparationSources, [alexandriaZornThornStealsMissableId], [alexandriaZornThornStealsCutoffId]),
+  }, returnToAlexandriaChapterId, [...alexandriaZornThornPreparationSources, "ffwiki-thorn-boss"], [alexandriaZornThornStealsMissableId], [alexandriaZornThornStealsCutoffId]),
   chapterBoss({
     id: "enemy.beatrix-alexandria",
     name: "Beatrix (Alexandria)",

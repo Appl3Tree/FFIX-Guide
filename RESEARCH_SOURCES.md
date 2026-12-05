@@ -1,3 +1,9 @@
+## Ralvurahva, Zorn, Thorn, Black Waltz 3 rematch, Taharka, and Lani Final Fantasy Wiki stat cross-check (2026-12-04)
+
+- Registered Final Fantasy Wiki pages for [Ralvurahva](https://finalfantasy.fandom.com/wiki/Ralvurahva), [Zorn](https://finalfantasy.fandom.com/wiki/Zorn_(boss)), [Thorn](https://finalfantasy.fandom.com/wiki/Thorn_(Final_Fantasy_IX_boss)), [Black Waltz 3](https://finalfantasy.fandom.com/wiki/Black_Waltz_3), [Taharka](https://finalfantasy.fandom.com/wiki/Taharka), and [Lani](https://finalfantasy.fandom.com/wiki/Lani_(boss)).
+- Upgraded 28 core stats to `cross-checked`, including all previously single-source MP/EXP/AP/Gil claims on these six records. Added independent support to the existing Ralvurahva `2,296`, Zorn `4,896`, Thorn `2,984`, Black Waltz 3 rematch `1,292`, and Lani `5,708` HP claims while preserving every conflicting alternative.
+- Taharka's 11 AP now has independent support. New source IDs propagated through every exact linked item path required by the repository's provenance invariant. Loot table roles/rates were not changed, and no live gameplay or release-specific verification occurred.
+
 ## Early bosses Final Fantasy Wiki stat cross-check (2026-12-04)
 
 - Registered Final Fantasy Wiki pages for [Masked Man](https://finalfantasy.fandom.com/wiki/Masked_Man_(boss)), [Prison Cage](https://finalfantasy.fandom.com/wiki/Prison_Cage), [Plant Brain](https://finalfantasy.fandom.com/wiki/Plant_Brain), [Black Waltz 1](https://finalfantasy.fandom.com/wiki/Black_Waltz_1), [Sealion](https://finalfantasy.fandom.com/wiki/Sealion_(Final_Fantasy_IX)), and [Beatrix](https://finalfantasy.fandom.com/wiki/Beatrix_(Final_Fantasy_IX_boss)).

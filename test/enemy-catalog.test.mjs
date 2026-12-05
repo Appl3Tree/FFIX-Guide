@@ -1276,6 +1276,30 @@ test("Final Fantasy Wiki cross-checks early boss stats and preserves payout/HP s
   assert.ok(enemyRecords.find((entry) => entry.id === "enemy.sealion")?.stats.some((entry) => entry.field === "AP" && entry.value === 5 && entry.verification === "disputed"));
   assert.ok(enemyRecords.find((entry) => entry.id === "enemy.beatrix-alexandria")?.stats.some((entry) => entry.field === "HP" && entry.value === 5709 && entry.verification === "disputed"));
 });
+test("Final Fantasy Wiki cross-checks remaining boss stats and preserves HP alternatives", () => {
+  const checks = [
+    ["enemy.ralvurahva", "ffwiki-ralvurahva", [["level", 13], ["MP", 3649], ["EXP", 0], ["AP", 0], ["Gil", 0]], 2296],
+    ["enemy.zorn", "ffwiki-zorn-boss", [["level", 16], ["MP", 9999], ["EXP", 0], ["AP", 0], ["Gil", 0]], 4896],
+    ["enemy.thorn", "ffwiki-thorn-boss", [["level", 16], ["MP", 9999], ["EXP", 0], ["AP", 0], ["Gil", 0]], 2984],
+    ["enemy.black-waltz-3-rematch", "ffwiki-black-waltz-3", [["level", 9], ["MP", 344], ["EXP", 0], ["AP", 5], ["Gil", 864]], 1292],
+    ["enemy.taharka", "ffwiki-taharka", [["level", 46], ["HP", 29186], ["MP", 1776], ["EXP", 0], ["AP", 11], ["Gil", 8092]], null],
+    ["enemy.lani", "ffwiki-lani-boss", [["level", 19], ["MP", 4802], ["EXP", 0], ["AP", 0], ["Gil", 0]], 5708],
+  ];
+  for (const [enemyId, sourceId, stats, hp] of checks) {
+    const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    assert.ok(enemy?.sourceIds.includes(sourceId), `${enemyId} omits ${sourceId}`);
+    for (const [field, value] of stats) {
+      const claim = enemy?.stats.find((entry) => entry.field === field && entry.value === value);
+      assert.equal(claim?.verification, "cross-checked", `${enemyId} ${field}`);
+      assert.ok(claim?.sourceIds.includes(sourceId), `${enemyId} ${field} omits ${sourceId}`);
+    }
+    if (hp !== null) {
+      const claim = enemy?.stats.find((entry) => entry.field === "HP" && entry.value === hp);
+      assert.equal(claim?.verification, "disputed", `${enemyId} HP should remain disputed`);
+      assert.ok(claim?.sourceIds.includes(sourceId), `${enemyId} HP omits ${sourceId}`);
+    }
+  }
+});
 
 
 

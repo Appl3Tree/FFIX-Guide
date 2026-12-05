@@ -116,6 +116,7 @@ const ipsensTaharkaStealPathSources = [
   "gamefaqs-abilities-71891",
   "rpgclassics-bestiary-t-z",
   "gamefaqs-items-71891",
+  "ffwiki-taharka",
 ];
 const ipsensDisc3SupplyListedSlugs = new Set([
   "hi-potion", "phoenix-down", "magic-tag", "remedy", "vaccine", "annoyntment", "tent",
@@ -956,6 +957,7 @@ const ralvurahvaEncounterSources = [
   "elitegrindlab-gargan-roo",
   "rpgclassics-gargan-roo",
   "gamerguides-gargan-roo",
+  "ffwiki-ralvurahva",
 ];
 const hilgigarsStealSources = [
   "gamefaqs-conde-petie-mountain-path-71891",
@@ -1146,7 +1148,7 @@ const resolvedDisc4BlackCatRecipeSources = [
 const finalStockSources = ["gamefaqs-preparing-to-leave-71891", "gamefaqs-shops-71891"];
 const disc4ShopSources = ["gamefaqs-shops-71891", "gamefaqs-return-to-gaia-71891"];
 const cargoShipWaltzEncounterSources = ["gamefaqs-cargo-ship-71891", "jegged-cargo-ship", "rpgclassics-bestiary-a-c", "rpgclassics-cargo-ship-walkthrough", "cavesofnarshe-cargo-ship", "elitegrindlab-cargo-ship"];
-const summitStationWaltzEncounterSources = ["gamefaqs-journey-to-treno-71891", "jegged-summit-station", "gamerguides-summit-station", "strategywiki-summit-station", "elitegrindlab-south-gate"];
+const summitStationWaltzEncounterSources = ["gamefaqs-journey-to-treno-71891", "jegged-summit-station", "gamerguides-summit-station", "strategywiki-summit-station", "elitegrindlab-south-gate", "ffwiki-black-waltz-3"];
 const hilgigarsEncounterSources = ["gamefaqs-conde-petie-mountain-path-71891", "jegged-conde-petie-mountain-path", "gamerguides-conde-petie-mountain-path"];
 const zaghnolHuntEncounterSources = ["gamefaqs-hunt-minigame-71891", "gamefaqs-lindblum-71891", "jegged-lindblum", "gamerguides-lindblum", "cavesofnarshe-hunt-enemies", "cavesofnarshe-hunt-walkthrough"];
 const steepledHatSources = ["gamefaqs-items-71891", "gamefaqs-shops-71891", "cavesofnarshe-ff9-disc-2-map", "gamefaqs-abilities-71891", "gamefaqs-lindblum-71891", "gamefaqs-dali-71891", "gamefaqs-cargo-ship-71891", "gamefaqs-journey-to-treno-71891", "gamefaqs-burmecia-71891", "gamefaqs-return-to-gaia-71891", "jegged-mognet-central", "gamerguides-side-questing-4", "flactem-disc-2-cleyra", "icksmehl-hats"];
@@ -1154,7 +1156,7 @@ const prisonCageViviStealPathSources = ["gamefaqs-enemy-list-71891", "gamefaqs-e
 const blackWaltz2StealSources = ["gamefaqs-dali-71891", "gamefaqs-dali-79143", "jegged-dali", "cavesofnarshe-dali-enemies", "elitegrindlab-dali", "opatil-steal-list"];
 const blackWaltz2EncounterProvenanceSources = [...new Set([...blackWaltz2StealSources, "gamerguides-dali", "ffwiki-black-waltz-2", "kamigame-dali-black-waltz-2"])];
 const fossilRooSources = ["gamefaqs-journey-to-outer-continent-71891", "gamefaqs-items-71891", "gamefaqs-shops-71891", "jegged-fossil-roo", "gamerguides-fossil-roo", "rpgclassics-fossil-roo", "elitegrindlab-fossil-roo"];
-const laniBossStealPathSources = [...new Set([...fossilRooSources, "gamefaqs-boss-guide-31490"])];
+const laniBossStealPathSources = [...new Set([...fossilRooSources, "gamefaqs-boss-guide-31490", "ffwiki-lani-boss"])];
 const fossilRooShopWindowNote = "This shop is inside Fossil Roo's inner route, which the original PlayStation GameFAQs walkthrough and accepted re-entry answer describe as inaccessible after the final Gargant. Jegged's separate entrance-revisit note does not establish access to this shop; treat the purchase as limited to the Disc II visit. Newer-release behavior remains unverified.";
 const fossilRooShopAccessSourceIds = ["gamefaqs-fossil-roo-reentry-qa", "jegged-missables", "ffwiki-unrevisitable-locations"];
 const oeilvertSources = ["gamefaqs-forgotten-continent-71891", "gamefaqs-items-71891", "jegged-oeilvert", "elitegrindlab-oeilvert"];
@@ -6467,7 +6469,7 @@ const zornThornStealPaths: ItemAcquisitionPath[] = [
     enemyId: "enemy.zorn",
     enemyLootSlot: "common",
     encounterIds: ["encounter.return-to-alexandria.zorn-thorn"],
-    sourceIds: [...new Set(["gamefaqs-return-to-alexandria-71891", "gamefaqs-items-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "gamefaqs-boss-guide-31490"])],
+    sourceIds: [...new Set(["gamefaqs-return-to-alexandria-71891", "gamefaqs-items-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "gamefaqs-boss-guide-31490", "ffwiki-zorn-boss"])],
   },
   {
     id: "item-path.disc-2.return-to-alexandria.zorn-stardust-rod-steal",
@@ -6481,7 +6483,7 @@ const zornThornStealPaths: ItemAcquisitionPath[] = [
     enemyId: "enemy.zorn",
     enemyLootSlot: "uncommon",
     encounterIds: ["encounter.return-to-alexandria.zorn-thorn"],
-    sourceIds: [...new Set(["gamefaqs-return-to-alexandria-71891", "gamefaqs-items-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "gamefaqs-boss-guide-31490"])],
+    sourceIds: [...new Set(["gamefaqs-return-to-alexandria-71891", "gamefaqs-items-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "gamefaqs-boss-guide-31490", "ffwiki-zorn-boss"])],
   },
   {
     id: "item-path.disc-2.return-to-alexandria.thorn-mythril-armlet-steal",
@@ -6495,7 +6497,7 @@ const zornThornStealPaths: ItemAcquisitionPath[] = [
     enemyId: "enemy.thorn",
     enemyLootSlot: "uncommon",
     encounterIds: ["encounter.return-to-alexandria.zorn-thorn"],
-    sourceIds: [...new Set(["gamefaqs-return-to-alexandria-71891", "gamefaqs-items-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "gamefaqs-boss-guide-31490"])],
+    sourceIds: [...new Set(["gamefaqs-return-to-alexandria-71891", "gamefaqs-items-71891", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "gamefaqs-boss-guide-31490", "ffwiki-thorn-boss"])],
   },
   {
     id: "item-path.disc-2.pinnacle-rocks.mythril-armlet-chest",
@@ -15582,7 +15584,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.thorn",
     enemyLootSlot: "common",
     encounterIds: ["encounter.return-to-alexandria.zorn-thorn"],
-    sourceIds: [...new Set(["gamefaqs-return-to-alexandria-71891", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "rpgclassics-armor", "gamefaqs-boss-guide-31490"])],
+    sourceIds: [...new Set(["gamefaqs-return-to-alexandria-71891", "gamefaqs-items-71891", "gamefaqs-item-locations-54996", "jegged-return-to-alexandria-castle", "gamerguides-alexandria-castle-2", "rpgclassics-armor", "gamefaqs-boss-guide-31490", "ffwiki-thorn-boss"])],
   },
   {
     id: "item-path.disc-3.card-tournament.treno-mythril-armor-shop",

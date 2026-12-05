@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-04
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** B04/B05 early bosses Final Fantasy Wiki stat cross-check (676 sources; 304/304 tests)
+- **Latest content/QA milestone:** B04/B05 remaining bosses Final Fantasy Wiki stat cross-check (682 sources; 305/305 tests)
 
 ## Goal and constraints
 
@@ -14,13 +14,13 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 ## Remote and local state
 
-The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `97444d5` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `7b158ab` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
 ## Latest completed content and verification work
 
-1. **Six early-boss sources:** Registered and mirrored `ffwiki-masked-man`, `ffwiki-prison-cage`, `ffwiki-plant-brain`, `ffwiki-black-waltz-1`, `ffwiki-sealion`, and `ffwiki-beatrix-boss`. Upgraded 28 core stats to `cross-checked` while preserving HP conflicts for Masked Man, Prison Cage (Vivi), and Alexandria Beatrix.
-2. **New payout disputes:** Added explicit published-source differences instead of silently selecting values: Masked Man `0/805 Gil`, Black Waltz 1 `339/134 Gil`, Sealion `0/5 AP` and `0/205 Gil`, Alexandria Beatrix `3,352/5,709 HP`. Missing AP fields on Masked Man, Prison Cage (Vivi), and Plant Brain remain single-source.
-3. **Verification:** Propagated exact Prison Cage, Plant Brain, and Alexandria Beatrix item/objective/missable provenance, regenerated `itemEnemyIndex.ts`, and added regression coverage. Full verification passes: 304/304 tests, lint, typecheck, 0-error audit (191 warnings; 676 sources; 802/802 loot slots), build, and diff check.
+1. **Six remaining boss sources:** Registered and mirrored `ffwiki-ralvurahva`, `ffwiki-zorn-boss`, `ffwiki-thorn-boss`, `ffwiki-black-waltz-3`, `ffwiki-taharka`, and `ffwiki-lani-boss`. Upgraded 28 core stats to `cross-checked`, including every previously single-source claim on these six records.
+2. **Preserved HP disputes:** Added independent support to Ralvurahva `2,296`, Zorn `4,896`, Thorn `2,984`, Black Waltz 3 rematch `1,292`, and Lani `5,708`, retaining every alternate value rather than selecting a winner. Taharka's AP is now independently corroborated.
+3. **Verification:** Propagated all six source IDs through exact linked item paths, removed obsolete `ipsensTaharkaTableSources`, regenerated `itemEnemyIndex.ts`, and added regression coverage. Full verification passes: 305/305 tests, lint, typecheck, 0-error audit (191 warnings; 682 sources; 802/802 loot slots), build, and diff check.
 
 ## Checks already run
 
@@ -28,7 +28,7 @@ The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.gi
 - `npm run audit:data` — passed (0 errors, 191 coverage warnings; 802/802 enemy item slots linked).
 - `npm run typecheck` — passed.
 - `npm run lint` — passed.
-- `npm test` — passed (304/304 tests, 0 failures).
+- `npm test` — passed (305/305 tests, 0 failures).
 - `npm run build` — passed (main 1,043.91 kB / 255.17 kB gzip; existing large-chunk advisory remains).
 - `git diff --check` — passed.
 - Live Chromium background-inertness proof — passed at 320 px: main column inert while drawer open; inert removed and opener focus restored after Escape and scrim close; zero axe violations/overflow.
