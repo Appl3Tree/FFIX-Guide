@@ -1,3 +1,5 @@
+**Latest source-only QA checkpoint (2026-12-04):** No owner setup changed. Added RPGClassics identity evidence to all five Vepal Green item slots while preserving GameFAQs tiers and variant scope. Generation, audit (0 errors; 191 warnings), typecheck, lint, 285/285 tests, build, and diff check pass. FFIX remains uninstalled with no CrossOver access.
+
 **Latest source-only QA checkpoint (2026-12-04):** No owner setup changed. Reconciled matching Gigan Octopus loot identities and preserved the published Ether/Hi-Potion drop conflict without inferring tiers or release behavior. Generation, audit (0 errors; 191 warnings), typecheck, lint, 284/284 tests, build, and diff check pass. FFIX remains uninstalled with no CrossOver access.
 
 **Latest source-only QA checkpoint (2026-12-04):** No owner setup changed. Added RPGClassics identity evidence to Red Dragon's guaranteed Ether drop while preserving GameFAQs slot/route scope. Generation, audit (0 errors; 191 warnings), typecheck, lint, 283/283 tests, build, and diff check pass. FFIX remains uninstalled with no CrossOver access.

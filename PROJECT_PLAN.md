@@ -1,3 +1,5 @@
+**Latest B04/B05 Vepal Green loot identity reconciliation (2026-12-04):** Added RPGClassics provenance to all five item-bearing Vepal Green slots, retaining GameFAQs tier placement and the Green/Red variant boundary. No counts or availability changed. Generation, 0-error audit (191 warnings), typecheck, lint, 285/285 tests, build, and diff check pass.
+
 **Latest B04/B05 Gigan Octopus loot identity/conflict reconciliation (2026-12-04):** Added RPGClassics provenance to its three matching steals and Phoenix Down drop, while preserving the RPGClassics Ether versus GameFAQs Uncommon Hi-Potion conflict and GameFAQs tier placement. No counts or availability changed. Generation, 0-error audit (191 warnings), typecheck, lint, 284/284 tests, build, and diff check pass.
 
 **Latest B04/B05 Red Dragon guaranteed Ether identity reconciliation (2026-12-04):** Added RPGClassics item-identity provenance to Red Dragon's guaranteed Ether drop, retaining GameFAQs for its `Always` slot and fixed Mount Gulug route. No counts, availability, or inferred total yield changed. Generation, 0-error audit (191 warnings), typecheck, lint, 283/283 tests, build, and diff check pass.

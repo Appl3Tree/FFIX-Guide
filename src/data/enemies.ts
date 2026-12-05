@@ -4231,8 +4231,8 @@ const disc4WorldMapEnemyRecords: EnemyRecord[] = [
     name: "Vepal [Green]",
     encounterIds: [],
     stats: disc4WorldMapStats([["level", 34], ["HP", 4363], ["MP", 1188], ["EXP", 6434], ["AP", 2], ["Gil", 1270]], "rpgclassics-bestiary-t-z"),
-    steals: [enemyLoot("common", "game-item.hi-potion"), enemyLoot("uncommon", null, "Nothing"), enemyLoot("semi-rare", "game-item.phoenix-pinion"), enemyLoot("rare", "game-item.ether")],
-    drops: [enemyLoot("always", null, "Nothing"), enemyLoot("common", "game-item.hi-potion"), enemyLoot("uncommon", "game-item.echo-screen"), enemyLoot("rare", null, "Nothing")],
+    steals: [sourcedLoot("common", "game-item.hi-potion", [enemyListSourceId, "rpgclassics-bestiary-t-z"]), enemyLoot("uncommon", null, "Nothing"), sourcedLoot("semi-rare", "game-item.phoenix-pinion", [enemyListSourceId, "rpgclassics-bestiary-t-z"]), sourcedLoot("rare", "game-item.ether", [enemyListSourceId, "rpgclassics-bestiary-t-z"])],
+    drops: [enemyLoot("always", null, "Nothing"), sourcedLoot("common", "game-item.hi-potion", [enemyListSourceId, "rpgclassics-bestiary-t-z"]), sourcedLoot("uncommon", "game-item.echo-screen", [enemyListSourceId, "rpgclassics-bestiary-t-z"]), enemyLoot("rare", null, "Nothing")],
     facts: [
       enemyFact("type", "Aerial"),
       enemyFact("elemental-weakness", "Fire and Wind"),

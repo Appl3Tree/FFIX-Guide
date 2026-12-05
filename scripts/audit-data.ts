@@ -9967,6 +9967,12 @@ const vepalGreenLootPaths = itemAcquisitionPaths.filter((path) => path.enemyId =
 if (vepalGreenLootPaths.length !== 5 || vepalGreenLootPaths.some((path) => !path.sourceIds.includes("rpgclassics-bestiary-t-z"))) {
   errors.push("Vepal [Green]'s repeatable loot crosswalk must include exactly its five item-bearing slots and RPGClassics provenance.");
 }
+const vepalGreenRecord = enemyRecords.find((enemy) => enemy.id === "enemy.vepal-green");
+if ([...(vepalGreenRecord?.steals ?? []), ...(vepalGreenRecord?.drops ?? [])]
+  .filter((slot) => slot.itemId)
+  .some((slot) => !slot.sourceIds.includes("rpgclassics-bestiary-t-z") || !slot.sourceIds.includes("gamefaqs-enemy-list-71891"))) {
+  errors.push("Vepal [Green]'s five item-bearing slots must preserve RPGClassics identity provenance and GameFAQs tier provenance.");
+}
 const vepalRedLootPaths = itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.vepal-red");
 if (vepalRedLootPaths.length !== 5 || vepalRedLootPaths.some((path) =>
   !path.sourceIds.includes("gamefaqs-enemy-list-71891") || !path.notes?.includes("not a fixed formation") ||

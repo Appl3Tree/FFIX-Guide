@@ -1,3 +1,8 @@
+## Vepal Green loot identity cross-check (2026-12-04)
+
+- [RPGClassics' T–Z bestiary](https://shrines.rpgclassics.com/psx/ffix/enemies5.shtml) lists Vepal [Green]'s Hi-Potion, Phoenix Pinion, and Ether steals plus Hi-Potion and Echo Screen drops without slot tiers. Linked those identities to all five item-bearing structured slots.
+- GameFAQs remains the source for exact Common/Semi-Rare/Rare and Common/Uncommon positions. The green Disc IV Lost Continent form remains distinct from Red Vepal at Mount Gulug; no location, availability, or current-release claim changed.
+
 ## Gigan Octopus loot identity and drop conflict cross-check (2026-12-04)
 
 - [RPGClassics' C–G bestiary](https://shrines.rpgclassics.com/psx/ffix/enemies2.shtml) corroborates Gigan Octopus's Eye Drops, Phoenix Down, and Ether steals and its Phoenix Down drop without tiers. Linked those four matching identities to their structured slots; GameFAQs remains the tier source.

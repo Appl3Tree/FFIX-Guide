@@ -979,6 +979,16 @@ test("RPGClassics cross-checks only matching Gigan Octopus loot identities and p
   assert.ok(conflictingSlot?.sourceIds.includes("gamefaqs-enemy-list-71891"));
   assert.ok(!conflictingSlot?.sourceIds.includes("rpgclassics-bestiary-c-g"));
 });
+test("RPGClassics cross-checks all Vepal Green loot identities without supplying tiers", () => {
+  const enemy = enemyRecords.find((entry) => entry.id === "enemy.vepal-green");
+  const itemSlots = [...(enemy?.steals ?? []), ...(enemy?.drops ?? [])].filter((entry) => entry.itemId);
+  assert.equal(itemSlots.length, 5);
+  for (const slot of itemSlots) {
+    assert.ok(slot.sourceIds.includes("rpgclassics-bestiary-t-z"));
+    assert.ok(slot.sourceIds.includes("gamefaqs-enemy-list-71891"));
+  }
+});
+
 
 
 

@@ -11177,7 +11177,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-bestiary-t-z"
         ]
       },
       {
@@ -11192,14 +11193,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "semi-rare",
         "itemId": "game-item.phoenix-pinion",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-bestiary-t-z"
         ]
       },
       {
         "slot": "rare",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-bestiary-t-z"
         ]
       }
     ],
@@ -11216,14 +11219,16 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-bestiary-t-z"
         ]
       },
       {
         "slot": "uncommon",
         "itemId": "game-item.echo-screen",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891"
+          "gamefaqs-enemy-list-71891",
+          "rpgclassics-bestiary-t-z"
         ]
       },
       {

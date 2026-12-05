@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-04
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** B04/B05 Gigan Octopus loot identity/conflict reconciliation (284/284 tests passing)
+- **Latest content/QA milestone:** B04/B05 Vepal Green loot identity reconciliation (285/285 tests passing)
 
 ## Goal and constraints
 
@@ -14,13 +14,13 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 ## Remote and local state
 
-`origin/main` contains work through `3c9a5bb`; local `main` includes milestones through `cd20a7e` plus this milestone commit. Do not redo the remote merge, and do not push or run GitHub Actions unless requested.
+`origin/main` contains work through `3c9a5bb`; local `main` includes milestones through `106562a` plus this milestone commit. Do not redo the remote merge, and do not push or run GitHub Actions unless requested.
 
 ## Latest completed content and verification work
 
-1. **Gigan Octopus loot provenance (`src/data/enemies.ts`):** Added `rpgclassics-bestiary-c-g` to the three matching steal identities and Phoenix Down drop. GameFAQs remains the exact tier source.
-2. **Conflict preservation:** RPGClassics' unranked second drop is Ether, conflicting with GameFAQs' explicit Uncommon Hi-Potion slot. The Hi-Potion slot remains GameFAQs-only; audit and regression guards prevent accidental provenance merging.
-3. **Scope:** Existing paths already describe the conflict and carry both source records. Catalog totals, encounter scope, and availability did not change; no direct gameplay/current-release verification occurred.
+1. **Vepal Green loot provenance (`src/data/enemies.ts`):** Added `rpgclassics-bestiary-t-z` identity evidence to all five item-bearing steal/drop slots. GameFAQs remains the exact tier source.
+2. **Audit/test coverage:** Added source-role guards in `scripts/audit-data.ts` and `test/enemy-catalog.test.mjs`. Existing item paths already cited RPGClassics, so counts, availability, and encounter scope are unchanged.
+3. **Scope:** The green Disc IV Lost Continent profile remains separate from Red Vepal at Mount Gulug. This is published original-PlayStation evidence, not direct gameplay/current-release verification.
 
 ## Checks already run
 
@@ -28,7 +28,7 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 - `npm run audit:data` — passed with 0 errors and 191 coverage warnings (44 partial chapters, 144 missables, 1,038 objectives, 647 sources, 332 partial items, 2,404 acquisition paths, 170 partial enemies, 245 encounters, 802/802 item-bearing enemy slots linked).
 - `npm run typecheck` — passed.
 - `npm run lint` — passed.
-- `npm test` — passed (284/284 tests, 0 failures).
+- `npm test` — passed (285/285 tests, 0 failures).
 - `npm run build` — passed (`ReferenceView` 117.58 kB / 24.66 kB gzip; `TetraMasterReference` 7.32 kB / 2.74 kB gzip; main 1,237.44 kB / 265.41 kB gzip; items 1,789.02 kB / 244.49 kB gzip; Vite large-chunk advisory remains).
 - `git diff --check` — passed.
 - Browser/accessibility audit (`npm run test:a11y`; Playwright browsers not cached here), gameplay, and release checks were not run.
