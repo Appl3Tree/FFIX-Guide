@@ -36,8 +36,6 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
         "disc-3.forgotten-continent.blue-magic-recovery"
       ],
       "sourceIds": [
-        "gamefaqs-enemy-list-71891",
-        "gamefaqs-abilities-71891",
         "ffwiki-epitaph"
       ]
     },
@@ -176,8 +174,6 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
         "disc-3.aerial-exploration.friendly-yan"
       ],
       "sourceIds": [
-        "gamefaqs-enemy-list-71891",
-        "gamefaqs-abilities-71891",
         "ffwiki-yan"
       ]
     }
@@ -593,8 +589,6 @@ export const blueMagicTeachersByAbility: Record<string, BlueMagicTeacher[]> = {
         "disc-3.portal-to-another-world.pandemonium-blue-magic"
       ],
       "sourceIds": [
-        "gamefaqs-enemy-list-71891",
-        "gamefaqs-abilities-71891",
         "ffwiki-ring-leader"
       ]
     }

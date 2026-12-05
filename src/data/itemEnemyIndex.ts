@@ -9,7 +9,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "id": "enemy.type-c",
     "name": "Type C",
     "sourceIds": [
-      "gamefaqs-enemy-list-71891",
       "gamefaqs-return-to-alexandria-71891",
       "jegged-return-to-alexandria-castle",
       "ffwiki-type-c"
@@ -22,7 +21,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.potion",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891",
           "ffwiki-type-c"
         ]
       },
@@ -30,7 +28,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "uncommon",
         "itemId": "game-item.tent",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891",
           "ffwiki-type-c"
         ]
       },
@@ -39,7 +36,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891",
           "ffwiki-type-c"
         ]
       },
@@ -48,7 +44,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891",
           "ffwiki-type-c"
         ]
       }
@@ -59,7 +54,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891",
           "ffwiki-type-c"
         ]
       },
@@ -67,7 +61,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891",
           "ffwiki-type-c"
         ]
       },
@@ -75,7 +68,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "uncommon",
         "itemId": "game-item.echo-screen",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891",
           "ffwiki-type-c"
         ]
       },
@@ -83,7 +75,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "rare",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891",
           "ffwiki-type-c"
         ]
       }
@@ -93,10 +84,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "id": "enemy.epitaph",
     "name": "Epitaph",
     "sourceIds": [
-      "gamefaqs-enemy-list-71891",
       "gamefaqs-forgotten-continent-71891",
       "jegged-oeilvert",
-      "gamefaqs-abilities-71891",
       "ffwiki-epitaph"
     ],
     "encounterIds": [
@@ -107,7 +96,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891",
           "ffwiki-epitaph"
         ]
       },
@@ -115,7 +103,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "uncommon",
         "itemId": "game-item.soft",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891",
           "ffwiki-epitaph"
         ]
       },
@@ -124,7 +111,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891",
           "ffwiki-epitaph"
         ]
       },
@@ -133,7 +119,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891",
           "ffwiki-epitaph"
         ]
       }
@@ -143,7 +128,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "always",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891",
           "ffwiki-epitaph"
         ]
       },
@@ -151,7 +135,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.opal",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891",
           "ffwiki-epitaph"
         ]
       },
@@ -159,7 +142,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "uncommon",
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891",
           "ffwiki-epitaph"
         ]
       },
@@ -167,7 +149,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "rare",
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891",
           "ffwiki-epitaph"
         ]
       }
@@ -177,9 +158,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "id": "enemy.yan",
     "name": "Yan (normal)",
     "sourceIds": [
-      "gamefaqs-enemy-list-71891",
       "gamefaqs-aerial-exploration-71891",
-      "gamefaqs-abilities-71891",
       "ffwiki-yan"
     ],
     "encounterIds": [
@@ -190,7 +169,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.ore",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891",
           "ffwiki-yan"
         ]
       },
@@ -199,7 +177,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891",
           "ffwiki-yan"
         ]
       },
@@ -208,7 +185,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891",
           "ffwiki-yan"
         ]
       },
@@ -216,7 +192,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "rare",
         "itemId": "game-item.elixir",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891",
           "ffwiki-yan"
         ]
       }
@@ -226,7 +201,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "always",
         "itemId": "game-item.phoenix-down",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891",
           "ffwiki-yan"
         ]
       },
@@ -234,7 +208,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891",
           "ffwiki-yan"
         ]
       },
@@ -242,7 +215,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "uncommon",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891",
           "ffwiki-yan"
         ]
       },
@@ -251,7 +223,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891",
           "ffwiki-yan"
         ]
       }
@@ -276,10 +247,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "id": "enemy.ring-leader",
     "name": "Ring Leader",
     "sourceIds": [
-      "gamefaqs-enemy-list-71891",
       "gamefaqs-portal-to-another-world-71891",
       "jegged-four-shrines-terra",
-      "gamefaqs-abilities-71891",
       "ffwiki-ring-leader"
     ],
     "encounterIds": [
@@ -290,7 +259,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.echo-screen",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891",
           "ffwiki-ring-leader"
         ]
       },
@@ -298,7 +266,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "uncommon",
         "itemId": "game-item.vaccine",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891",
           "ffwiki-ring-leader"
         ]
       },
@@ -307,7 +274,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891",
           "ffwiki-ring-leader"
         ]
       },
@@ -316,7 +282,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891",
           "ffwiki-ring-leader"
         ]
       }
@@ -327,7 +292,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891",
           "ffwiki-ring-leader"
         ]
       },
@@ -335,7 +299,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.amethyst",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891",
           "ffwiki-ring-leader"
         ]
       },
@@ -343,7 +306,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "uncommon",
         "itemId": "game-item.eye-drops",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891",
           "ffwiki-ring-leader"
         ]
       },
@@ -352,7 +314,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-enemy-list-71891",
           "ffwiki-ring-leader"
         ]
       }
@@ -374,7 +335,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "common",
         "itemId": "game-item.ore",
         "sourceIds": [
-          "gamefaqs-journey-to-outer-continent-71891",
           "ffwiki-armodullahan"
         ]
       },
@@ -382,7 +342,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "uncommon",
         "itemId": "game-item.hi-potion",
         "sourceIds": [
-          "gamefaqs-journey-to-outer-continent-71891",
           "ffwiki-armodullahan"
         ]
       },
@@ -391,7 +350,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-journey-to-outer-continent-71891",
           "ffwiki-armodullahan"
         ]
       },
@@ -399,7 +357,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "slot": "rare",
         "itemId": "game-item.ether",
         "sourceIds": [
-          "gamefaqs-journey-to-outer-continent-71891",
           "ffwiki-armodullahan"
         ]
       }
@@ -410,7 +367,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-journey-to-outer-continent-71891",
           "ffwiki-armodullahan"
         ]
       },
@@ -419,7 +375,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-journey-to-outer-continent-71891",
           "ffwiki-armodullahan"
         ]
       },
@@ -428,7 +383,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-journey-to-outer-continent-71891",
           "ffwiki-armodullahan"
         ]
       },
@@ -437,7 +391,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
         "itemId": null,
         "itemName": "Nothing",
         "sourceIds": [
-          "gamefaqs-journey-to-outer-continent-71891",
           "ffwiki-armodullahan"
         ]
       }
@@ -21030,7 +20983,6 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
     "chapterId": "disc-2.return-to-alexandria",
     "location": "Alexandria Castle escape route after the rescue begins",
     "sourceIds": [
-      "gamefaqs-enemy-list-71891",
       "gamefaqs-return-to-alexandria-71891",
       "jegged-return-to-alexandria-castle",
       "ffwiki-type-c"
@@ -21047,7 +20999,6 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
     "chapterId": "disc-3.forgotten-continent",
     "location": "Oeilvert planetarium and interior rooms",
     "sourceIds": [
-      "gamefaqs-enemy-list-71891",
       "gamefaqs-forgotten-continent-71891",
       "jegged-oeilvert",
       "ffwiki-epitaph"
@@ -21064,7 +21015,6 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
     "chapterId": "disc-3.aerial-exploration",
     "location": "Vile Island forest and world-map terrain",
     "sourceIds": [
-      "gamefaqs-enemy-list-71891",
       "gamefaqs-aerial-exploration-71891",
       "ffwiki-yan"
     ],
@@ -21097,7 +21047,6 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
     "chapterId": "disc-3.portal-to-another-world",
     "location": "Terra route screens before Bran Bal",
     "sourceIds": [
-      "gamefaqs-enemy-list-71891",
       "gamefaqs-portal-to-another-world-71891",
       "jegged-four-shrines-terra",
       "ffwiki-ring-leader"

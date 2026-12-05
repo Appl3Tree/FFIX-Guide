@@ -11344,7 +11344,6 @@ const targetEnemyLootPathSpecs = [
 ] as const;
 const targetEnemyLootPaths: ItemAcquisitionPath[] = targetEnemyLootPathSpecs.flatMap(([enemyId, encounterId, chapterId, availability]) => {
   const enemy = enemyRecords.find((entry) => entry.id === enemyId)!;
-  const encounter = enemyEncounters.find((entry) => entry.id === encounterId)!;
   return [...enemy.steals.map((slot) => ({ method: "steal" as const, slot })), ...enemy.drops.map((slot) => ({ method: "drop" as const, slot }))]
     .filter(({ slot }) => slot.itemId !== null)
     .map(({ method, slot }) => {
@@ -11359,7 +11358,7 @@ const targetEnemyLootPaths: ItemAcquisitionPath[] = targetEnemyLootPathSpecs.fla
             : `After a normal KO victory against ${enemy.name}, its ${slot.slot} drop slot can award one ${item.name}; this slot is conditional.`,
         notes: `This path follows the source-scoped ${enemy.name} table. Formation quantity and release-specific rates are not inferred.`,
         enemyId, enemyLootSlot: slot.slot, encounterIds: [encounterId],
-        sourceIds: [...new Set([...enemy.sourceIds, ...encounter.sourceIds, ...slot.sourceIds])],
+        sourceIds: [...slot.sourceIds],
       };
     });
 });

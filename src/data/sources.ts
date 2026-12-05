@@ -6162,7 +6162,7 @@ export const sources = [
     publisher: "Final Fantasy Wiki",
     url: "https://finalfantasy.fandom.com/wiki/Epitaph_(Final_Fantasy_IX)",
     accessed: "2026-12-05",
-    notes: "Independent Oeilvert enemy page reporting Level 32, 3,732 HP, 300 MP, 0 EXP, 0 Gil, and no displayed AP; lists Phoenix Down/Soft steals and Hi-Potion/Opal/Phoenix Down drops, Soft defeat behavior, Mirror copies, and the 9,999 damage warning for a mirrored party character. AP and slot tiers remain scoped to the GameFAQs table.",
+    notes: "Independent Oeilvert enemy page reporting Level 32, 3,732 HP, 300 MP, 0 EXP, 0 Gil, and no displayed AP; lists Phoenix Down/Soft steals and Hi-Potion/Opal/Phoenix Down drops, Angel's Snack Eat result, Soft defeat behavior, Mirror copies, and the 9,999 damage warning for a mirrored party character. Independent bestiary table corroboration remains open.",
   },
   {
     id: "ffwiki-type-c",
@@ -6194,7 +6194,7 @@ export const sources = [
     publisher: "Final Fantasy Wiki",
     url: "https://finalfantasy.fandom.com/wiki/Armodullahan_(Final_Fantasy_IX)",
     accessed: "2026-12-05",
-    notes: "Independent Fossil Roo chase boss page reporting Level 13, 818 HP, 4,598 MP, 0 EXP, 474 Gil, and no AP/rewards; lists Ore/Hi-Potion/Ether steals and no drops, the always-back-attack chase, LV5 Death, and the Thundara or Silence strategy. The source describes temporary immobilization and the bridge-gap escape rather than a normal reward-bearing boss battle.",
+    notes: "Independent Fossil Roo chase boss page reporting Level 13, 818 HP, 4,598 MP, 809 EXP, and 474 Gil in its stat box while stating 'No rewards given' and omitting AP; lists Ore/Hi-Potion/Ether steals and no drops, Thunder/Holy weaknesses, halved Shadow, the always-back-attack chase, LV5 Death, and the Thundara or Silence strategy. The source describes temporary immobilization and the bridge-gap escape rather than a normal reward-bearing boss battle.",
   },
 ] as const;
 

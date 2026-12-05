@@ -2,7 +2,7 @@
 
 - **As of:** 2026-12-05
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** First missing-enemy catalog slice (Type C, Epitaph, normal/Friendly Yan, Ring Leader, Armodullahan; 176 enemies, 251 encounters, 825/825 loot slots; 326/326 tests)
+- **Latest content/QA milestone:** Strict provenance/factual correction for first missing-enemy slice (23 loot paths slot-scoped; Armodullahan 809 EXP stat-box value; 176 enemies, 251 encounters, 825/825 loot slots; 326/326 tests)
 
 ## Goal and constraints
 
@@ -15,6 +15,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 ## Remote and local state
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `e79f21f` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+
+## Latest strict-provenance correction
+
+Corrected the first missing-enemy slice against the exact Final Fantasy Wiki wikitext tables. The 23 new loot paths now cite only each loot slot's actual source instead of inheriting every enemy/encounter citation; route-only walkthrough evidence remains on encounters/records. Type C, Epitaph, normal Yan, Ring Leader, and Armodullahan stats/loot are explicitly single-source until an independent table is inspected. Fixed Armodullahan's stat-box EXP from 0 to 809 while preserving the source's separate “No rewards given” chase behavior, removed unsupported Earth-absorption claims from Yan and Armodullahan, and expanded elemental/status facts to match the source templates. Friendly Yan's 50 AP is cross-checked while its other combat stats remain single-source. Regenerated references; 326/326 tests, lint, typecheck, 0-error audit (191 warnings; 825/825 loot slots), build, and diff check pass.
 
 ## Latest missing-enemy milestone
 

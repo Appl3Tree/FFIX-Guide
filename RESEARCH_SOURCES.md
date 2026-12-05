@@ -1,3 +1,11 @@
+## Strict provenance/factual correction for first missing-enemy slice (2026-12-05)
+
+- Re-read the exact Final Fantasy Wiki wikitext templates for Type C, Epitaph, Yan, Ring Leader, and Armodullahan. The earlier implementation over-attributed GameFAQs/route citations to stat and loot claims that were only inspected on those wiki tables.
+- Reduced all 23 new item-bearing loot paths to their exact slot source. Encounter sources continue to support route/location presence, but no longer appear as evidence for steal/drop identities. Regression guards require the wiki-only boundary explicitly.
+- Corrected Armodullahan's stat box from 0 to 809 EXP while preserving the same page's separate “No rewards given” and temporary-immobilization behavior. Corrected Yan to Shadow weakness/Holy half damage, removed unsupported Earth absorption from Yan and Armodullahan, and aligned status summaries with the source templates.
+- Type C, Epitaph, normal Yan, Ring Leader, and Armodullahan core stats and loot remain single-source until another independently inspected bestiary table corroborates them. Friendly Yan's 50 AP quest reward is cross-checked; its other combat stats remain wiki-only.
+- Regenerated references; 326/326 tests, lint, typecheck, 0-error audit (191 warnings; 176 enemies; 251 encounters; 825/825 linked loot slots), build, and diff check pass. No gameplay or CrossOver access occurred.
+
 ## First missing-enemy catalog slice (2026-12-05)
 
 - Registered Final Fantasy Wiki profiles for Epitaph, Type C, Yan, Ring Leader, and Armodullahan, bringing the source register to 791.
