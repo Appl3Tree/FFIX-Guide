@@ -16,6 +16,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` contains later unpushed source-research and QA commits. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
+## Latest B10 Firestore Rules emulator verification
+
+Installed a user-local Temurin 21 runtime at `~/.local/lib/temurin-21` solely to satisfy the Firebase emulator prerequisite; no owner setup or FFIX access changed. With `JAVA_HOME`/`PATH` set for that runtime, `npm run test:rules` passed all 5 checks: owner create/read/revision advancement, unauthenticated/other-user denial, malformed-envelope/revision/profile-count rejection, and wrong-writer/schema/timestamp/guide-ID denial. Production Firebase credentials, authentication, deployed Rules, and multi-device behavior remain unverified.
+
 ## Latest B09 automated accessibility repair
 
 Installed the project-pinned Playwright Chromium and ran the full seven-route/five-width accessibility matrix. It exposed 42 320-px WCAG 2.2 `target-size` violations on Route Map source disclosures; summaries now have a 24-px minimum target height. The audit now follows lazy Ability and two-stage Tetra Master loading, current Amdusias wording, and the mobile drawer's focus behavior. The mobile drawer captures Tab/Escape within the sidebar and explicitly focuses its close control when opened; its backward/forward wrapping, Escape restoration, inert background, and route focus handoff pass. The full matrix passes with zero Axe violations and zero horizontal overflow. Direct browser smoke also verified the deferred Ability Reference boundary. Generation, typecheck, full unit suite (332/332), data audit (0 errors, 191 coverage warnings), production build, and whitespace checks pass.
