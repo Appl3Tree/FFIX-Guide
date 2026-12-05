@@ -1,3 +1,5 @@
+**Latest B02/B05 Disc IV Black Cat robe timing resolution (2026-12-05):** Five Icksmehl-positive robe routes now carry source-reported Disc IV `limited-window` status. Other detailed tables omit the rows or list alternate sellers, so displayed-stock checks remain. Cotton Robe remains `window-unverified`.
+
 **Latest B02/B05 Disc IV Tiger Fangs timing resolution (2026-12-05):** Caves of Narshe's positive Disc IV Daguerreo listing now has a source-reported `limited-window`. Conflicting pre-Terra/Disc III tables and both published prices remain visible; Disc III remains the safe purchase checkpoint.
 
 **Latest B02/B05 Disc IV Zorlin Shape timing resolution (2026-12-05):** The positive Caves of Narshe Disc IV Daguerreo listing now has a source-reported `limited-window`. Conflicting Disc III-only/omission tables and both published prices remain visible; the guide still requires displayed-stock confirmation.

@@ -16,6 +16,10 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` includes milestones through `e79f21f` plus this milestone commit. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
 
+## Latest Disc IV Black Cat robe timing milestone
+
+Reclassified five Icksmehl-listed Disc IV Black Cat robe routes—Silk, Magician, Glutton's, White, and Black Robes—from `window-unverified` to `limited-window`. Icksmehl's directly labeled table supports the opportunities, but English item/ingredient mappings are cross-source and numerous detailed tables omit these rows or list alternate sellers. Displayed stock and release/build parity remain unverified. Cotton Robe stays `window-unverified` because its evidence has different timing and ingredient-scope conflicts. FFIX remains uninstalled with no CrossOver or gameplay access.
+
 ## Latest Disc IV Tiger Fangs timing milestone
 
 Reclassified Caves of Narshe's 13,500-Gil Disc IV Daguerreo Tiger Fangs route from `window-unverified` to `limited-window`. Its directly labeled map supports a published Disc IV opportunity, while numerous sources date the sale to Disc III or omit it from changed Disc IV stock. GameFAQs also reports 8,000 Gil against the 13,500-Gil item/weapon-table price. The guide preserves seller and price conflicts, keeps Disc III as the safe purchase checkpoint, and requires a displayed-stock check. FFIX remains uninstalled with no CrossOver or gameplay access.

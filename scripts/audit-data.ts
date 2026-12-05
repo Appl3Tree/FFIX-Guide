@@ -12164,26 +12164,18 @@ if (
   !disc4BlackCatRobeItemLocationSource?.notes.includes("Direct inspection of its White Robe row lists Sea at Dusk and synthesis from Gaia Gear + Jade Armlet at Daguerreo") ||
   !disc4BlackCatRobeItemLocationSource.notes.includes("the Black Cat Magician Robe + Glass Armlet formula appears under the Light Robe row, not White Robe") ||
   !disc4BlackCatRobeItemLocationSource.notes.includes("Glutton's Robe row lists Daguerreo synthesis and Quale/Kraken steals") ||
-  !disc4BlackCatRobeStep?.detail.includes("Masvega's PlayStation GameFAQs guide separately labels a Disc 4 Black Mage Village Synthesis Shop table") ||
-  !disc4BlackCatRobeStep.detail.includes(gamefaqsBlackCatRobeShopTableEvidence) ||
-   !disc4BlackCatRobeStep.detail.includes("GameFAQs' PlayStation Equipment List's robe entries place Cotton and Silk at Black Mage Village on Discs II–III") ||
-  !disc4BlackCatRobeStep.detail.includes("Xenomic's directly opened PlayStation Item Location Guide lists the Black Cat Magician Robe + Glass Armlet formula under Light Robe, not White Robe") ||
   !disc4BlackCatRobeStep?.text.includes("Silk Robe (2,000 Gil), Magician Robe (3,000), Glutton's Robe (6,000), White Robe (8,000), or Black Robe (8,000)") ||
-  !disc4BlackCatRobeStep?.detail?.includes("both omit these five robes") ||
-  !disc4BlackCatRobeStep?.detail.includes("Final Fantasy Wiki's secondary synthesis table lists Black Robe, Glutton's Robe, and White Robe at Daguerreo") ||
-  !disc4BlackCatRobeStep?.detail.includes("Its location rows do not report the five as Disc IV Black Cat stock") ||
-  !disc4BlackCatRobeStep?.detail.includes("Gamers Wiki's synthesis table also lists Silk Robe at Black Mage Village on Discs II–III only") ||
-  !disc4BlackCatRobeStep?.detail.includes("Those table omissions are scoped counterevidence, not live-menu checks") ||
-  !disc4BlackCatRobeStep?.detail.includes("Caves of Narshe's Disc IV map lists all five robes at Daguerreo") ||
-  !disc4BlackCatRobeStep?.detail.includes("not a live-menu check") ||
-  !disc4BlackCatRobeStep?.detail.includes("Keep each Black Cat path window-unverified") ||
+  !disc4BlackCatRobeStep?.detail.includes("Icksmehl's directly labeled Disc IV Black Mage Village Schmiede table") ||
+  !disc4BlackCatRobeStep?.detail.includes("cross-source inferences") ||
+  !disc4BlackCatRobeStep?.detail.includes("source-reported limited Disc IV opportunity") ||
+  !disc4BlackCatRobeStep?.detail.includes("Active-menu and release/build parity remain unverified") ||
   !disc4BlackCatRobeStep?.objectiveIds.includes("disc-4.return-to-gaia.updated-shops") ||
   !disc4BlackCatRobeObjective?.sourceIds.includes("gamefaqs-item-locations-54996") ||
   !disc4BlackCatRobeSection?.sourceIds.includes("gamefaqs-item-locations-54996") ||
   !disc4BlackCatRobeObjective ||
   !disc4BlackCatRobeSection
 ) {
-  errors.push("The five Icksmehl Disc IV robe rows must remain documented as cross-language, source-conflicted Black Cat candidates with live stock unverified.");
+  errors.push("The five Icksmehl Disc IV robe rows must remain documented as cross-language, source-conflicted limited opportunities with active stock unverified.");
 }
 for (const spec of disc4BlackCatRobeSpecs) {
   const pathId = `item-path.disc-4.return-to-gaia.${spec.slug}-black-cat-synthesis`;
@@ -12199,21 +12191,15 @@ for (const spec of disc4BlackCatRobeSpecs) {
   if (
     !path || path.itemId !== spec.itemId || path.chapterId !== "disc-4.return-to-gaia" || path.method !== "synthesis" ||
     path.recipeId !== spec.recipeId || path.shopId !== "black-mage-village.synthesis-shop.disc-4" ||
-    path.availability !== "window-unverified" || path.cost?.amount !== spec.price ||
+    path.availability !== "limited-window" || path.cost?.amount !== spec.price ||
     !path.walkthroughObjectiveIds.includes("disc-4.return-to-gaia.updated-shops") ||
     !path.conditions?.includes(`lists ${spec.germanName} for`) ||
-    !path.conditions.includes(gamefaqsBlackCatRobeShopTableEvidence) ||
-    !path.conditions.includes("GameFAQs Shops and FFMASTER's enumerated Disc IV Black Cat tables omit") ||
-    !path.conditions.includes("does not prove that the live menu lacks it") ||
-    !path.conditions.includes(spec.ffwikiEvidence) ||
-     !path.conditions.includes(spec.gamefaqsEquipmentEvidence) ||
-    !path.conditions.includes(spec.gamersWikiEvidence) ||
-    (itemLocationEvidence !== undefined && !path.conditions.includes(itemLocationEvidence)) ||
-    !path.conditions.includes(`Masvega's PlayStation GameFAQs guide separately labels a Disc 4 Black Mage Village synthesis table, lists many recipes including Light Robe, but omits ${spec.name}; this table-only counterevidence does not prove the live menu lacks it.`) ||
+    !path.conditions.includes("cross-source inferences") ||
+    !path.conditions.includes("Preserve this source conflict") ||
+    !path.conditions.includes("limited Disc IV opportunity, not confirmed active stock") ||
+    !path.conditions.includes("release/build parity remains unverified") ||
     !path.sourceIds.includes("gamefaqs-boss-guide-37182") ||
-     !path.sourceIds.includes("gamefaqs-equipment-33383") ||
-    !path.conditions.includes("Caves of Narshe's Disc IV map lists this robe in Daguerreo's Disc IV synthesis stock at its matching price and omits it from its Black Mage Village synthesis list; this is table comparison, not live-menu verification.") ||
-    !path.conditions?.includes("cross-source inferences") ||
+    !path.sourceIds.includes("gamefaqs-equipment-33383") ||
     !requiredSources.every((sourceId) => path.sourceIds.includes(sourceId)) ||
     !item || !requiredSources.filter((sourceId) => sourceId !== "gamefaqs-shops-71891" && sourceId !== "ffmaster-synthesis").every((sourceId) => item.sourceIds.includes(sourceId)) ||
      !item.sourceIds.includes("gamefaqs-equipment-33383") ||
@@ -12244,7 +12230,7 @@ for (const spec of disc4BlackCatRobeSpecs) {
     !disc4BlackCatRobeSection.sourceIds.includes("gamefaqs-boss-guide-37182") ||
     !disc4BlackCatRobeSection.sourceIds.includes("cavesofnarshe-ff9-disc-4-map")
   ) {
-    errors.push(`${spec.itemId} must have its exact recipe and cost, source-linked Disc IV Black Cat route, and shared unverified-stock checkpoint.`);
+    errors.push(`${spec.itemId} must have its exact recipe and cost, source-linked limited Disc IV Black Cat route, and shared active-stock caveat.`);
   }
 }
 for (const spec of disc4BlackCatRobeDaguerreoRecoverySpecs) {

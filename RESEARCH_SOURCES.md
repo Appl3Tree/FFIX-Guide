@@ -1,3 +1,9 @@
+## Disc IV Black Cat robe timing resolution (2026-12-05)
+
+- Icksmehl's directly labeled Disc IV Black Mage Village table lists Silk Robe (2,000 Gil), Magician Robe (3,000), Glutton's Robe (6,000), White Robe (8,000), and Black Robe (8,000).
+- Reclassified those five paths as `limited-window`. English item and ingredient mappings remain cross-source; GameFAQs, FFMASTER, Final Fantasy Wiki, Gamers Wiki, Caves of Narshe, BradyGames, Masvega, and Xenomic rows omit them or list alternate sellers.
+- Retained displayed-stock and release/build caveats. Cotton Robe remains `window-unverified` because its positive/negative evidence and ingredient-timing claims differ. No gameplay or CrossOver access occurred.
+
 ## Disc IV Tiger Fangs timing resolution (2026-12-05)
 
 - Caves of Narshe's directly labeled Disc IV Daguerreo map lists Tiger Fangs for 13,500 Gil, supporting a published Disc IV opportunity; its claws page is same-publisher support.

@@ -2645,7 +2645,7 @@ test("Silk Robe has its frog reward, synthesis recovery, and sourced ingredients
 
   assert.equal(gameItems.find((item) => item.id === "game-item.silk-shirt")?.name, "Silk Shirt");
   assert.equal(silkRobePaths.length, 10);
-  assert.equal(blackCatCandidate?.availability, "window-unverified");
+  assert.equal(blackCatCandidate?.availability, "limited-window");
   assert.equal(blackCatCandidate?.cost?.amount, 2000);
   assert.ok(blackCatCandidate?.sourceIds.includes("icksmehl-shops-disc-4"));
   assert.ok(blackCatCandidate?.sourceIds.includes("gamefaqs-shops-71891"));
@@ -7134,7 +7134,7 @@ test("White Robe links the Sea at Dusk treasure, repeatable Daguerreo synthesis,
   assert.equal(synthesisPath?.availability, "repeatable");
   assert.equal(synthesisPath?.recipeId, "synthesis-recipe.white-robe");
   assert.equal(synthesisPath?.cost?.amount, 8000);
-  assert.equal(blackCatCandidate?.availability, "window-unverified");
+  assert.equal(blackCatCandidate?.availability, "limited-window");
   assert.equal(blackCatCandidate?.cost?.amount, 8000);
   assert.ok(blackCatCandidate?.sourceIds.includes("icksmehl-shops-disc-4"));
   assert.ok(blackCatCandidate?.sourceIds.includes("gamefaqs-shops-71891"));
@@ -7794,15 +7794,16 @@ test("Masvega's Disc IV Black Cat table adds scoped counterevidence to all six r
   assert.ok(objective?.sourceIds.includes("gamefaqs-boss-guide-37182"));
   assert.ok(section?.sourceIds.includes("gamefaqs-boss-guide-37182"));
   assert.match(cottonStep?.detail ?? "", /Masvega's PlayStation GameFAQs guide also labels a Disc 4 Black Mage Village synthesis table/);
-  assert.match(robeStep?.detail ?? "", /Masvega's PlayStation GameFAQs guide separately labels a Disc 4 Black Mage Village Synthesis Shop table/);
+  assert.match(robeStep?.detail ?? "", /Masvega.*omit these robes from detailed Disc IV Black Cat tables/);
 
   for (const [pathId, itemName] of candidates) {
     const path = itemAcquisitionPaths.find((entry) => entry.id === pathId);
-    assert.equal(path?.availability, "window-unverified", `${itemName} stays live-menu unverified`);
+    assert.equal(path?.availability, itemName === "Cotton Robe" ? "window-unverified" : "limited-window", `${itemName} preserves its strongest published timing classification`);
     assert.ok(path?.sourceIds.includes("gamefaqs-boss-guide-37182"), `${itemName} links the GameFAQs table`);
-    assert.ok(
-      path?.conditions.includes(`Masvega's PlayStation GameFAQs guide separately labels a Disc 4 Black Mage Village synthesis table, lists many recipes including Light Robe, but omits ${itemName}; this table-only counterevidence does not prove the live menu lacks it.`),
-      `${itemName} records its item-specific table omission`,
-    );
+    assert.match(path?.conditions ?? "", new RegExp(`Masvega.*omit(?:s)?(?: the Black Cat row| ${itemName})`), `${itemName} records Masvega's scoped table omission`);
+    if (itemName !== "Cotton Robe") {
+      assert.match(path?.notes ?? "", /directly labeled Disc IV Black Mage Village table supports a source-reported opportunity/);
+      assert.match(path?.notes ?? "", /active-menu and release\/build parity remain unverified/);
+    }
   }
 });
