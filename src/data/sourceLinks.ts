@@ -1392,7 +1392,7 @@ export const sourceLinks: SourceLink[] = [
   },
   {
     "id": "opatil-friendly-creature-stats",
-    "title": "Enemies List 6 — Friendly Creature stat list",
+    "title": "Enemies List 6 — Ragtime and Friendly Creature stat list",
     "publisher": "OpaTil FF9 Walkthrough and Strategy Guide",
     "url": "http://ff9.opatil.com/eng/data/mons06.html"
   },

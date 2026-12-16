@@ -3052,12 +3052,15 @@ test("Ragtime Mouse quiz profiles preserve answer-target and reward semantics", 
   assert.deepEqual(["level", "HP", "MP", "EXP", "Gil"].map((field) => mouse?.stats.find((stat) => stat.field === field)?.value), [31, 3584, 1045, 23852, 59630]);
   assert.deepEqual(["level", "HP", "MP", "EXP", "Gil"].map((field) => truth?.stats.find((stat) => stat.field === field)?.value), [11, 589, 377, 0, 0]);
   assert.deepEqual(["level", "HP", "MP", "EXP", "Gil"].map((field) => falsehood?.stats.find((stat) => stat.field === field)?.value), [11, 594, 376, 23852, 0]);
+  assert.deepEqual(truth?.stats.filter((stat) => stat.field === "MP").map((stat) => [stat.value, stat.verification]), [[377, "disputed"], [0, "disputed"]]);
   assert.deepEqual(falsehood?.stats.filter((stat) => stat.field === "EXP").map((stat) => [stat.value, stat.verification]), [[23852, "disputed"], [0, "disputed"]]);
   for (const [record, hp] of [[mouse, 3584], [truth, 589], [falsehood, 594]]) {
-    assert.deepEqual(record?.stats.filter((stat) => stat.field === "HP").map((stat) => [stat.value, stat.verification]), [[hp, "disputed"], [0, "disputed"]]);
+    assert.deepEqual(record?.stats.filter((stat) => stat.field === "HP").map((stat) => [stat.value, stat.verification]), [[hp, "disputed"], [60000, "disputed"], [0, "disputed"]]);
     assert.ok(record?.stats.find((stat) => stat.field === "HP" && stat.value === hp)?.sourceIds.includes("cavesofnarshe-ragtime-mouse"));
-    assert.equal(record?.stats.find((stat) => stat.field === "MP")?.verification, "cross-checked");
+    assert.ok(record?.stats.find((stat) => stat.field === "HP" && stat.value === 60000)?.sourceIds.includes("opatil-friendly-creature-stats"));
   }
+  assert.equal(mouse?.stats.find((stat) => stat.field === "MP")?.verification, "cross-checked");
+  assert.equal(falsehood?.stats.find((stat) => stat.field === "MP")?.verification, "cross-checked");
   assert.ok(falsehood?.stats.find((stat) => stat.field === "EXP" && stat.value === 23852)?.sourceIds.includes("cavesofnarshe-ragtime-mouse"));
   assert.ok(falsehood?.stats.find((stat) => stat.field === "EXP" && stat.value === 0)?.sourceIds.includes("jinsoku-ragtime-false"));
   assert.ok([mouse, truth, falsehood].every((record) => record?.steals.length === 0 && record.drops.length === 0));

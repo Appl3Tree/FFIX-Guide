@@ -1,3 +1,8 @@
+## OpaTil Ragtime Mouse, True, and False reconciliation (2026-12-16)
+
+- OpaTil's directly read Enemies List 6 places Ragtime Mouse, True, and False immediately before the Friendly Creature rows and reports 60,000 HP for all three; Mouse Level 31/1,045 MP/23,852 EXP/59,630 Gil; True Level 11/0 MP/0 EXP/Gil; and False Level 11/376 MP/0 EXP/Gil.
+- Added 60,000 as a disputed HP alternative for all three, 0 as True's disputed MP alternative beside 377, and OpaTil provenance to False's existing 0-EXP alternative. AP remains unmodeled because the reviewed templates do not provide a stable quiz-scalar boundary; Protect Ring/template drop rows remain excluded from ordinary loot.
+
 ## Six-boss Cour89 disputed scalar cross-check (2026-12-16)
 
 - Directly read six Cour89 boss tables: Masked Man (`001.php`: 188 HP, 0 Gil), Alexandria Beatrix (`076.php`: 5,709 HP), Scarlet Hair (`101.php`: 8,986 HP, 5,865 MP), Pandemonium Amdusias (`153.php`: Level 54, 10,926 HP), Memoria Tiamat (`183.php`: 59,494 HP, 8,820 Gil), and Memoria Kraken (`186.php`: 55,536 HP, 17,376 Gil).

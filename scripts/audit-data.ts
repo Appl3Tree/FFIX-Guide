@@ -20451,6 +20451,18 @@ if (!gameItems.some((item) => item.id === "game-item.rosetta-ring" &&
   !rosettaRingFinalPrepStep?.detail?.includes("Buy/Synth total 13")) {
   errors.push("Rosetta Ring must link its Mountain Crack, Stellazzio, Friendly Yan, and Disc IV synthesis routes, preserve the Friendly Yan drop/gift distinction, and record its targets, abilities, and walkthrough checkpoints.");
 }
+const ragtimeMouseAudit = enemyRecords.find((enemy) => enemy.id === "enemy.ragtime-mouse");
+const ragtimeTrueAudit = enemyRecords.find((enemy) => enemy.id === "enemy.ragtime-true");
+const ragtimeFalseAudit = enemyRecords.find((enemy) => enemy.id === "enemy.ragtime-false");
+if (!ragtimeMouseAudit || !ragtimeTrueAudit || !ragtimeFalseAudit ||
+  ![ragtimeMouseAudit, ragtimeTrueAudit, ragtimeFalseAudit].every((record) => hasDisputedStatValues(record, "HP", [record.id === "enemy.ragtime-mouse" ? 3584 : record.id === "enemy.ragtime-true" ? 589 : 594, 60000, 0])) ||
+  ![ragtimeMouseAudit, ragtimeTrueAudit, ragtimeFalseAudit].every((record) => record.stats.find((stat) => stat.field === "HP" && stat.value === 60000)?.sourceIds.includes("opatil-friendly-creature-stats")) ||
+  !hasDisputedStatValues(ragtimeTrueAudit, "MP", [377, 0]) ||
+  !ragtimeTrueAudit.stats.find((stat) => stat.field === "MP" && stat.value === 0)?.sourceIds.includes("opatil-friendly-creature-stats") ||
+  !ragtimeFalseAudit.stats.find((stat) => stat.field === "EXP" && stat.value === 0)?.sourceIds.includes("opatil-friendly-creature-stats") ||
+  [ragtimeMouseAudit, ragtimeTrueAudit, ragtimeFalseAudit].some((record) => record.steals.length !== 0 || record.drops.length !== 0)) {
+  errors.push("Ragtime Mouse, True, and False must preserve OpaTil's 60,000-HP alternatives, True's 377/0 MP conflict, False's 23,852/0 EXP conflict, and empty ordinary loot.");
+}
 const friendlyYan = enemyRecords.find((enemy) => enemy.id === "enemy.friendly-yan");
 if (!friendlyYan || friendlyYan.kind !== "friendly" ||
   !hasDisputedStatValues(friendlyYan, "HP", [65535, 13486, 0]) ||

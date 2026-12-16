@@ -2,6 +2,8 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** Registered the archived FFSKY/Etoh-21 route and surfaced its explicit optional-ATE skip instruction as route-specific compatibility evidence. Its goal is only the under-12-hour sword; do not treat it as a full-ATE incompatibility proof or an alternate stat-path schedule.
 
+**Latest B04 OpaTil Ragtime Mouse/True/False reconciliation (2026-12-16):** Added OpaTil's 60,000-HP quiz-entity alternatives, True's 0-MP conflict, and False's 0-EXP corroboration. Keep AP unmodeled and template Protect Ring/drop rows outside ordinary loot; source count remains 898.
+
 **Latest B04 Cour89 six-boss disputed stat cross-check (2026-12-16):** Registered six direct Cour89 boss pages (`001.php`, `076.php`, `101.php`, `153.php`, `183.php`, `186.php`) as stat-only corroboration for matching disputed boss claims (Masked Man 0 Gil/188 HP, Alexandria Beatrix 5,709 HP, Scarlet Hair 8,986 HP/5,865 MP, Pandemonium Amdusias 10,926 HP/Level 54, Tiamat 8,820 Gil/59,494 HP, Kraken 17,376 Gil/55,536 HP). Competing alternatives stay disputed and loot-tier provenance is unchanged. Total sources: 898.
 
 **Latest B04 Friendly Mu, Garuda, and Yan Drslice/MP reconciliation (2026-12-16):** Added Drslice's direct Friendly Mu/Garuda/Yan tables (corroborating Mu 78 HP and Garuda 6,583 HP; adding Yan 13,486 HP) and structured Mu's 186/265 Jinsoku MP conflict; template Win rows remain outside ordinary loot. Total sources: 892.

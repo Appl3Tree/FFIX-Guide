@@ -1849,11 +1849,11 @@ export const sources = [
   },
   {
     id: "opatil-friendly-creature-stats",
-    title: "Enemies List 6 — Friendly Creature stat list",
+    title: "Enemies List 6 — Ragtime and Friendly Creature stat list",
     publisher: "OpaTil FF9 Walkthrough and Strategy Guide",
     url: "http://ff9.opatil.com/eng/data/mons06.html",
     accessed: "2026-12-16",
-    notes: "Directly read form-specific rows for all nine Friendly Creatures. It reports 65,535 HP for Mu, Ghost, Ladybug, Yeti, Nymph, Jabberwock, Feather Circle, and Garuda (and Friendly Yan's distinct entry elsewhere), while matching the established non-HP values where modeled. These HP values conflict with the lower friendly-form tables and remain source-scoped counterevidence; the page's template drop rows are excluded from ordinary loot provenance.",
+    notes: "Directly read form-specific rows for Ragtime Mouse, True, False, and all nine Friendly Creatures. The Ragtime rows report 60,000 HP for all three quiz entities; Mouse Level 31/1,045 MP/23,852 EXP/59,630 Gil; True Level 11/0 MP/0 EXP/Gil; and False Level 11/376 MP/0 EXP/Gil. The Friendly Creature rows report 65,535 HP for all nine forms while matching their established non-HP values where modeled. Conflicting HP/MP/EXP figures remain source-scoped; template reward/drop rows are excluded from ordinary loot provenance.",
   },
   {
     id: "drslice-friendly-ladybug",

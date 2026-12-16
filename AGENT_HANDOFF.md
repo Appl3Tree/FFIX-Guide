@@ -2,7 +2,9 @@
 
 - **As of:** 2026-12-16
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Cour89 six-boss disputed scalar cross-check (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 898 sources)
+- **Latest content/QA milestone:** OpaTil Ragtime Mouse/True/False stat conflict boundary (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 898 sources)
+
+**Latest B04 OpaTil Ragtime Mouse/True/False reconciliation (2026-12-16):** The already registered OpaTil Enemies List 6 directly reports 60,000 HP for Ragtime Mouse, True, and False; True 0 MP; and False 0 EXP. Added these as disputed alternatives beside 3,584/589/594 and Jinsoku's 0 HP, True's 377 MP, and False's 23,852 EXP. Matching Mouse and False core fields gain OpaTil provenance; AP remains unmodeled and Protect Ring/template drops remain outside ordinary loot. No release parity or gameplay was inferred.
 
 **Latest B04 Cour89 six-boss disputed stat cross-check (2026-12-16):** Directly read six Cour89 boss pages (`001.php`, `076.php`, `101.php`, `153.php`, `183.php`, `186.php`) and linked them strictly as stat-only corroboration for previously single-source disputed boss alternatives: Masked Man 0 Gil (and 188 HP), Alexandria Beatrix 5,709 HP, Scarlet Hair 8,986 HP (and 5,865 MP), Pandemonium Amdusias 10,926 HP (and Level 54), Memoria Tiamat 8,820 Gil (and 59,494 HP), and Memoria Kraken 17,376 Gil (and 55,536 HP). Competing alternatives stay disputed; Cour89's ordered numeric loot tables do not replace GameFAQs' named rarity labels and no release parity or gameplay was inferred. Total sources: 898.
 
