@@ -11061,12 +11061,14 @@ if (!hasDisputedStatValues(outerCactuar, "level", [1, 30]) || !hasDisputedStatVa
 }
 const friendlyLadybird = enemyRecords.find((enemy) => enemy.id === "enemy.friendly-ladybird");
 if (!friendlyLadybird || friendlyLadybird.kind !== "friendly" ||
-  !friendlyLadybird.stats.some((stat) => stat.field === "HP" && stat.value === 244 && stat.verification === "single-source" && stat.sourceIds.length === 1 && stat.sourceIds[0] === "ffwiki-ladybug") ||
+  !hasDisputedStatValues(friendlyLadybird, "HP", [244, 65535]) ||
+  !friendlyLadybird.stats.find((stat) => stat.field === "HP" && stat.value === 244)?.sourceIds.includes("drslice-friendly-ladybug") ||
+  !friendlyLadybird.stats.find((stat) => stat.field === "HP" && stat.value === 65535)?.sourceIds.includes("opatil-friendly-creature-stats") ||
   friendlyLadybird.stats.some((stat) => stat.sourceIds.includes("gamefaqs-enemy-list-71891")) ||
   !friendlyLadybird.stats.some((stat) => stat.field === "AP" && stat.value === 20) || friendlyLadybird.steals.length !== 0 || friendlyLadybird.drops.length !== 0 ||
   !friendlyLadybird.routeObjectiveIds.includes("disc-2.outer-continent.friendly-ladybug") ||
   outerContinentPools.some((pool) => pool.formation.some((member) => member.enemyId === "enemy.ladybird"))) {
-  errors.push("Friendly Ladybird must remain a separate non-hostile record and must not inherit ordinary Ladybird combat loot or stats.");
+  errors.push("Friendly Ladybird must remain a separate non-hostile record and preserve its 244/65,535 HP source conflict without ordinary combat loot or stats.");
 }
 const mountainPathPoolExpectations = [
   { id: "encounter.conde-petie-mountain-path.random-pool", kind: "random-pool", roster: ["enemy.gnoll", "enemy.ochu", "enemy.troll"] },
@@ -11103,14 +11105,16 @@ const friendlyYeti = enemyRecords.find((enemy) => enemy.id === "enemy.friendly-y
 const ordinaryYeti = enemyRecords.find((enemy) => enemy.id === "enemy.yeti");
 const lucidPlainsPool = enemyEncounters.find((encounter) => encounter.id === "encounter.conde-petie-mountain-path.lucid-plains-pool");
 if (!friendlyYeti || friendlyYeti.kind !== "friendly" ||
-  !friendlyYeti.stats.some((stat) => stat.field === "HP" && stat.value === 246 && stat.verification === "single-source" && stat.sourceIds.length === 1 && stat.sourceIds[0] === "ffwiki-yeti") ||
+  !hasDisputedStatValues(friendlyYeti, "HP", [246, 65535]) ||
+  !friendlyYeti.stats.find((stat) => stat.field === "HP" && stat.value === 246)?.sourceIds.includes("drslice-friendly-yeti") ||
+  !friendlyYeti.stats.find((stat) => stat.field === "HP" && stat.value === 65535)?.sourceIds.includes("opatil-friendly-creature-stats") ||
   friendlyYeti.stats.some((stat) => stat.sourceIds.includes("gamefaqs-enemy-list-71891")) ||
   !friendlyYeti.stats.some((stat) => stat.field === "AP" && stat.value === 20) || friendlyYeti.steals.length !== 0 || friendlyYeti.drops.length !== 0 ||
   !friendlyYeti.routeObjectiveIds.includes("disc-2.conde-petie-mountain-path.friendly-yeti") ||
   !ordinaryYeti || ordinaryYeti.kind !== "ordinary" || ordinaryYeti.id === friendlyYeti.id ||
   lucidPlainsPool?.formation.some((member) => member.enemyId === "enemy.friendly-yeti") ||
   !lucidPlainsPool?.formation.some((member) => member.enemyId === "enemy.goblin-mage")) {
-  errors.push("Lucid Plains must keep Friendly Yeti separate from ordinary Yeti combat and preserve Goblin Mage's shared Outer Continent record.");
+  errors.push("Lucid Plains must keep Friendly Yeti separate from ordinary Yeti combat and preserve its 246/65,535 HP source conflict.");
 }
 const pinnacleRocksPools = enemyEncounters.filter((encounter) => encounter.chapterId === "disc-2.pinnacle-rocks");
 const pinnacleRocksPool = pinnacleRocksPools.find((encounter) => encounter.id === "encounter.pinnacle-rocks.random-pool");

@@ -1391,10 +1391,34 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://finalfantasy.fandom.com/wiki/Ghost_(Final_Fantasy_IX)"
   },
   {
-    "id": "opatil-friendly-ghost",
-    "title": "Enemies List 6 — Ghost Friendly",
+    "id": "opatil-friendly-creature-stats",
+    "title": "Enemies List 6 — Friendly Creature stat list",
     "publisher": "OpaTil FF9 Walkthrough and Strategy Guide",
     "url": "http://ff9.opatil.com/eng/data/mons06.html"
+  },
+  {
+    "id": "drslice-friendly-ladybug",
+    "title": "Ladybug (Friendly) — enemy data",
+    "publisher": "Drslice",
+    "url": "https://www.drslice.com/games/ff9/enemy/89"
+  },
+  {
+    "id": "drslice-friendly-yeti",
+    "title": "Yeti (Friendly) — enemy data",
+    "publisher": "Drslice",
+    "url": "https://www.drslice.com/games/ff9/enemy/179"
+  },
+  {
+    "id": "drslice-friendly-nymph",
+    "title": "Nymph (Friendly) — enemy data",
+    "publisher": "Drslice",
+    "url": "https://www.drslice.com/games/ff9/enemy/113"
+  },
+  {
+    "id": "drslice-friendly-ghost",
+    "title": "Ghost (Friendly) — enemy data",
+    "publisher": "Drslice",
+    "url": "https://www.drslice.com/games/ff9/enemy/62"
   },
   {
     "id": "ffwiki-skeleton",

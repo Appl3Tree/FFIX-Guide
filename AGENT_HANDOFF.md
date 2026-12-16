@@ -2,7 +2,9 @@
 
 - **As of:** 2026-12-16
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Crash Site Baku 160-HP boundary review (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 879 sources)
+- **Latest content/QA milestone:** Friendly Creature HP reconciliation (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 883 sources)
+
+**Latest B04 Friendly Creature HP reconciliation (2026-12-16):** Drslice independently corroborates the Friendly Ladybug/Yeti/Nymph/Ghost 244/246/463/347 HP alternatives, while OpaTil reports 65,535 HP for each distinct friendly form. All eight values remain disputed; no hostile-form stats or template reward rows were imported. Drslice’s Friendly Yeti 65 MP is recorded as an unmodeled source conflict. Total sources: 883.
 
 **Latest B04 Cour89 Crash Site Baku cross-check (2026-12-16):** Cour89’s distinct post-crash Baku table corroborates 2/202/1,285/0/0/0 for its modern-platform guide, while independent tables also report 202. No independently inspected source corroborates the older GameFAQs walkthrough’s approximate 160 HP for either Crash Site Baku or opening Masked Man; both source-scoped alternatives remain disputed. Cour89’s numeric loot ordering does not replace GameFAQs labels. Total sources: 879.
 

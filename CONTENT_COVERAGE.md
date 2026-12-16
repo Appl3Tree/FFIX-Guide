@@ -2,6 +2,8 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** The advanced-route view now distinguishes one published sword-only route's optional-ATE skip policy from a general Excalibur II requirement. Movie Critic and release-timer compatibility remain unresolved. Total sources: 873.
 
+**Latest B04 Friendly Creature HP reconciliation (2026-12-16):** The four remaining lower Friendly Creature HP values now have independent form-specific Drslice support and explicit OpaTil 65,535 alternatives. All are disputed; no loot, hostile form, or release claim changed. Total sources: 883.
+
 **Latest B04 Cour89 Crash Site Baku cross-check (2026-12-16):** Post-crash Baku's matching 2/202/1,285/0/0/0 core values now include a modern-platform Cour89 table. The 160-HP Masked Man/Baku walkthrough alternatives remain intentionally disputed and single-source. Total sources: 879.
 
 **Latest B04 Ragtime Mouse/True/False HP reconciliation (2026-12-16):** All three formerly Final Fantasy Wiki-only Ragtime HP claims now have Caves of Narshe corroboration but remain disputed against direct Jinsoku 0-HP reports. False's 23,852 EXP alternative also gains Caves support against Cour89/Jinsoku 0. Total sources: 878.

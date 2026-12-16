@@ -8500,7 +8500,8 @@ const outerContinentEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.outer-continent.grass-pool", "encounter.outer-continent.forest-pool", "encounter.magdalene-forest.outer-forest-pool"],
     stats: [
       ...crossCheckedStats([["level", 6]], ["gamefaqs-monster-list-20490", "ffwiki-ladybug"]),
-      ...sourcedStats([["HP", 244]], ["ffwiki-ladybug"]),
+      { field: "HP", value: 244, sourceIds: ["ffwiki-ladybug", "drslice-friendly-ladybug"], verification: "disputed" },
+      { field: "HP", value: 65535, sourceIds: ["opatil-friendly-creature-stats"], verification: "disputed" },
       ...crossCheckedStats([["MP", 267], ["EXP", 0]], ["gamefaqs-monster-list-20490", "ffwiki-ladybug"]),
       ...crossCheckedStats([["AP", 20]], ["gamefaqs-monster-list-20490", "rpgclassics-friendly-monsters"]),
       ...crossCheckedStats([["Gil", 0]], ["gamefaqs-monster-list-20490", "ffwiki-ladybug"]),
@@ -8513,11 +8514,11 @@ const outerContinentEnemyRecords: EnemyRecord[] = [
     routeObjectiveIds: [outerContinentFriendlyLadybugObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    sourceIds: [...outerContinentFriendlySources, "rpgclassics-friendly-monsters", "ffwiki-ladybug"],
+    sourceIds: [...outerContinentFriendlySources, "rpgclassics-friendly-monsters", "ffwiki-ladybug", "drslice-friendly-ladybug", "opatil-friendly-creature-stats"],
     coverage: "partial",
     notes: [
       "The Out1 terrain roster labels this form Ladybird (F). The older Monster List prints no HP, 0 EXP/Gil, and 20 AP; its extra item/card result rows are not mapped to ordinary steal/drop slots because their exact trigger is not established here.",
-      "Final Fantasy Wiki's Friendly Ladybug table corroborates Level, MP, EXP, and Gil and adds a single-source 244 HP figure; its stat box omits AP. The exact 20 AP/two-Ore reward is cross-checked by the older Monster List and RPGClassics' Friendly Monsters table.",
+      "HP is disputed: Final Fantasy Wiki and Drslice list 244 while OpaTil lists 65,535. The exact 20 AP/two-Ore reward is cross-checked by the older Monster List and RPGClassics' Friendly Monsters table; no ordinary loot is modeled.",
     ],
   },
 ];
@@ -8900,7 +8901,8 @@ const mountainPathEnemyRecords: EnemyRecord[] = [
       encounterIds: ["encounter.conde-petie-mountain-path.friendly-yeti"],
       stats: [
         ...crossCheckedStats([["level", 6]], ["gamefaqs-monster-list-20490", "ffwiki-yeti"]),
-        ...sourcedStats([["HP", 246]], ["ffwiki-yeti"]),
+        { field: "HP", value: 246, sourceIds: ["ffwiki-yeti", "drslice-friendly-yeti"], verification: "disputed" },
+        { field: "HP", value: 65535, sourceIds: ["opatil-friendly-creature-stats"], verification: "disputed" },
         ...crossCheckedStats([["MP", 265], ["EXP", 0]], ["gamefaqs-monster-list-20490", "ffwiki-yeti"]),
         ...crossCheckedStats([["AP", 20]], ["gamefaqs-monster-list-20490", "rpgclassics-friendly-monsters"]),
         ...crossCheckedStats([["Gil", 0]], ["gamefaqs-monster-list-20490", "ffwiki-yeti"]),
@@ -8913,9 +8915,9 @@ const mountainPathEnemyRecords: EnemyRecord[] = [
       routeObjectiveIds: [mountainPathFriendlyYetiObjectiveId],
       notes: [
         "The older PlayStation Monster List marks the friendly form as Lucid Plains, Level 6, 265 MP, 20 AP, and no HP value. Its reward is distinct from the normal Yeti's combat table.",
-        "Final Fantasy Wiki's Friendly Yeti table corroborates Level, MP, EXP, and Gil and adds a single-source 246 HP figure; its stat box omits AP. The exact 20 AP/two-Ore reward is cross-checked by the older Monster List and RPGClassics' Friendly Monsters table.",
+        "HP is disputed: Final Fantasy Wiki and Drslice list 246 while OpaTil lists 65,535. The exact 20 AP/two-Ore reward is cross-checked by the older Monster List and RPGClassics' Friendly Monsters table; Drslice's 65 MP is a separate unmodeled conflict with the existing 265-MP reports.",
       ],
-    }, mountainPathChapterId, [...friendlyYetiSources, "rpgclassics-friendly-monsters", "ffwiki-yeti"]),
+    }, mountainPathChapterId, [...friendlyYetiSources, "rpgclassics-friendly-monsters", "ffwiki-yeti", "drslice-friendly-yeti", "opatil-friendly-creature-stats"]),
     kind: "friendly" as const,
     versionScope: "Older PAL PlayStation Friendly Creature reference; release and region parity have not been audited.",
     missableIds: [],
@@ -8931,7 +8933,7 @@ const pualeiPlainsFriendlyEnemyRecords: EnemyRecord[] = [
       encounterIds: ["encounter.journey-to-iifa-tree.friendly-nymph"],
       stats: [
         ...crossCheckedStats([["level", 9], ["MP", 344], ["EXP", 0], ["Gil", 0]], ["ffwiki-nymph", "cour89-friendly-nymph"]),
-        ...sourcedStats([["HP", 463]], ["ffwiki-nymph"]),
+        { field: "HP", value: 463, sourceIds: ["ffwiki-nymph", "drslice-friendly-nymph"], verification: "disputed" }, { field: "HP", value: 65535, sourceIds: ["opatil-friendly-creature-stats"], verification: "disputed" },
         ...crossCheckedStats([["AP", 30]], pualeiFriendlyNymphSources),
       ],
       steals: [],
@@ -8942,9 +8944,9 @@ const pualeiPlainsFriendlyEnemyRecords: EnemyRecord[] = [
       routeObjectiveIds: [pualeiFriendlyNymphObjectiveId],
       notes: [
         "This forest-only non-hostile form is separate from the ordinary Nymph battle record. The route says greeting the Friendly Yeti changes the Nymph's dialogue but does not make that greeting a prerequisite.",
-        "Cour89 independently corroborates Friendly Nymph Level 9, 344 MP, 0 EXP, and 0 Gil but leaves HP blank. The modeled 463 HP remains FFWiki-only rather than being inferred from that omission. Its 30-AP reward remains cross-checked by the dedicated GameFAQs route/Friendly Creature references and Jegged's Friendly Monsters guide.",
+        "HP is disputed: Final Fantasy Wiki and Drslice list 463 while OpaTil lists 65,535; Cour89 leaves HP blank. Its 30-AP reward remains cross-checked by the dedicated GameFAQs route/Friendly Creature references and Jegged's Friendly Monsters guide.",
       ],
-    }, pualeiPlainsChapterId, [...pualeiFriendlyNymphSources, "cour89-friendly-nymph", "ffwiki-nymph"]),
+    }, pualeiPlainsChapterId, [...pualeiFriendlyNymphSources, "cour89-friendly-nymph", "ffwiki-nymph", "drslice-friendly-nymph", "opatil-friendly-creature-stats"]),
 
     kind: "friendly",
     versionScope: "PlayStation Friendly Creature route data; release and region parity have not been audited.",
@@ -9090,7 +9092,8 @@ const disc3MistContinentEnemyRecords: EnemyRecord[] = [
       encounterIds: ["encounter.bentini-heights.friendly-ghost"],
       stats: [
         ...crossCheckedStats([["level", 8]], ["gamefaqs-monster-list-20490", "ffwiki-ghost"]),
-        ...sourcedStats([["HP", 347]], ["ffwiki-ghost"]),
+        { field: "HP", value: 347, sourceIds: ["ffwiki-ghost", "drslice-friendly-ghost"], verification: "disputed" },
+        { field: "HP", value: 65535, sourceIds: ["opatil-friendly-creature-stats"], verification: "disputed" },
         ...crossCheckedStats([["MP", 293], ["EXP", 0]], ["gamefaqs-monster-list-20490", "ffwiki-ghost"]),
         ...crossCheckedStats([["AP", 10]], ["gamefaqs-monster-list-20490", "rpgclassics-friendly-monsters"]),
         ...crossCheckedStats([["Gil", 0]], ["gamefaqs-monster-list-20490", "ffwiki-ghost"]),
@@ -9103,9 +9106,9 @@ const disc3MistContinentEnemyRecords: EnemyRecord[] = [
       routeObjectiveIds: [friendlyCreatureObjectiveIdsByEnemyId["enemy.friendly-ghost"]],
       notes: [
         "The PAL Monster List gives Level 8, 293 MP, 10 AP, and no HP value. It lists the Friendly Ghost in Bentini Heights; the Disc III map also places it in Bohden Heights.",
-        "Final Fantasy Wiki's Friendly Ghost table corroborates Level, MP, EXP, and Gil and adds a single-source 347 HP figure; its stat box omits AP. OpaTil's indexed Friendly Ghost row instead prints 65,535 HP, so the guide preserves 347 as a disputed single-source value rather than merging incompatible figures. The exact 10 AP/Ore reward is cross-checked by the older Monster List and RPGClassics' Friendly Monsters table.",
+        "HP is disputed: Final Fantasy Wiki and Drslice list 347 while OpaTil lists 65,535. The exact 10 AP/Ore reward is cross-checked by the older Monster List and RPGClassics' Friendly Monsters table; no ordinary loot is modeled.",
       ],
-    }, summitStationChapterId, [...friendlyGhostSources, "rpgclassics-friendly-monsters", "opatil-friendly-ghost", "ffwiki-ghost"]),
+    }, summitStationChapterId, [...friendlyGhostSources, "rpgclassics-friendly-monsters", "opatil-friendly-creature-stats", "ffwiki-ghost", "drslice-friendly-ghost"]),
 
     kind: "friendly",
     versionScope: "Original PlayStation Friendly Creature route data; release and region parity have not been audited.",

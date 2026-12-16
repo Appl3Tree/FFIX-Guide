@@ -8683,7 +8683,9 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "flactem-friendly-monsters",
       "jegged-friendly-monsters",
       "rpgclassics-friendly-monsters",
-      "ffwiki-ladybug"
+      "ffwiki-ladybug",
+      "drslice-friendly-ladybug",
+      "opatil-friendly-creature-stats"
     ],
     "encounterIds": [
       "encounter.outer-continent.grass-pool",
@@ -9634,7 +9636,9 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-friendly-creatures-71891",
       "jegged-friendly-monsters",
       "rpgclassics-friendly-monsters",
-      "ffwiki-yeti"
+      "ffwiki-yeti",
+      "drslice-friendly-yeti",
+      "opatil-friendly-creature-stats"
     ],
     "encounterIds": [
       "encounter.conde-petie-mountain-path.friendly-yeti",
@@ -9655,7 +9659,9 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-friendly-creatures-71891",
       "jegged-friendly-monsters",
       "cour89-friendly-nymph",
-      "ffwiki-nymph"
+      "ffwiki-nymph",
+      "drslice-friendly-nymph",
+      "opatil-friendly-creature-stats"
     ],
     "encounterIds": [
       "encounter.journey-to-iifa-tree.friendly-nymph",
@@ -12665,8 +12671,9 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "flactem-friendly-monsters",
       "jegged-friendly-monsters",
       "rpgclassics-friendly-monsters",
-      "opatil-friendly-ghost",
-      "ffwiki-ghost"
+      "opatil-friendly-creature-stats",
+      "ffwiki-ghost",
+      "drslice-friendly-ghost"
     ],
     "encounterIds": [
       "encounter.bentini-heights.friendly-ghost",

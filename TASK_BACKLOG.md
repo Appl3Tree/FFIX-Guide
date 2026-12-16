@@ -2,6 +2,8 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** Registered the archived FFSKY/Etoh-21 route and surfaced its explicit optional-ATE skip instruction as route-specific compatibility evidence. Its goal is only the under-12-hour sword; do not treat it as a full-ATE incompatibility proof or an alternate stat-path schedule.
 
+**Latest B04 Friendly Creature HP reconciliation (2026-12-16):** Drslice supports Friendly Ladybug/Yeti/Nymph/Ghost 244/246/463/347 HP; OpaTil’s same-page friendly rows report 65,535 for all four. Keep each conflict explicit; exclude hostile forms and template reward rows. Friendly Yeti’s Drslice 65 MP remains unmodeled counterevidence.
+
 **Latest B04 Cour89 Crash Site Baku cross-check (2026-12-16):** Cour89 independently corroborates the later Baku 202-HP form and all matching core stats. No separate source supports the GameFAQs walkthrough’s approximate 160 HP for Crash Site Baku or opening Masked Man, so both remain disputed; Cour89’s 100%/High ordered items do not replace GameFAQs rarity labels.
 
 **Latest B04 Ragtime Mouse/True/False HP reconciliation (2026-12-16):** Added Caves of Narshe’s distinct 3,584/589/594 tables and Jinsoku’s 0-HP alternatives for the Mouse, True, and False. False EXP is now a 23,852 (FFWiki/Caves) vs. 0 (Cour89/Jinsoku) conflict. Do not move Protect Ring template rows into loot provenance.

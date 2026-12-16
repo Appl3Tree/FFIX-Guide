@@ -1511,11 +1511,10 @@ test("Final Fantasy Wiki cross-checks Nolrich, Dali, and Friendly Mu/Ghost stats
   assert.equal(friendlyMu?.stats.find((entry) => entry.field === "MP" && entry.value === 186)?.verification, "cross-checked");
   assert.match(friendlyMu?.notes.join(" ") ?? "", /HP 0 and MP 265/);
   const friendlyGhostHp = enemyRecords.find((entry) => entry.id === "enemy.friendly-ghost")?.stats.find((entry) => entry.field === "HP" && entry.value === 347);
-  assert.equal(friendlyGhostHp?.verification, "single-source");
-  assert.ok(friendlyGhostHp?.sourceIds.includes("ffwiki-ghost"));
-  assert.ok(enemyRecords.find((entry) => entry.id === "enemy.friendly-ghost")?.sourceIds.includes("opatil-friendly-ghost"));
-  assert.match(friendlyGhostHp?.sourceIds.join(" ") ?? "", /ffwiki-ghost/);
-  assert.match(enemyRecords.find((entry) => entry.id === "enemy.friendly-ghost")?.notes.join(" ") ?? "", /65,535 HP/);
+  assert.equal(friendlyGhostHp?.verification, "disputed");
+  assert.ok(friendlyGhostHp?.sourceIds.includes("ffwiki-ghost") && friendlyGhostHp.sourceIds.includes("drslice-friendly-ghost"));
+  assert.ok(enemyRecords.find((entry) => entry.id === "enemy.friendly-ghost")?.sourceIds.includes("opatil-friendly-creature-stats"));
+  assert.match(enemyRecords.find((entry) => entry.id === "enemy.friendly-ghost")?.notes.join(" ") ?? "", /65,535/);
 });
 test("Final Fantasy Wiki cross-checks Lindblum, Qu's Marsh, and Friendly Ladybird stats while preserving MP/payout conflicts and AP boundaries", () => {
   const checks = [
@@ -1555,8 +1554,8 @@ test("Final Fantasy Wiki cross-checks Lindblum, Qu's Marsh, and Friendly Ladybir
   assert.ok(giganToadB?.stats.some((entry) => entry.field === "Gil" && entry.value === 0 && entry.verification === "disputed"));
   assert.ok(giganToadB?.stats.some((entry) => entry.field === "Gil" && entry.value === 288 && entry.verification === "disputed" && entry.sourceIds.includes("ffwiki-gigan-toad")));
   const friendlyLadybirdHp = enemyRecords.find((entry) => entry.id === "enemy.friendly-ladybird")?.stats.find((entry) => entry.field === "HP" && entry.value === 244);
-  assert.equal(friendlyLadybirdHp?.verification, "single-source");
-  assert.ok(friendlyLadybirdHp?.sourceIds.includes("ffwiki-ladybug"));
+  assert.equal(friendlyLadybirdHp?.verification, "disputed");
+  assert.ok(friendlyLadybirdHp?.sourceIds.includes("ffwiki-ladybug") && friendlyLadybirdHp.sourceIds.includes("drslice-friendly-ladybug"));
 });
 test("Final Fantasy Wiki cross-checks Grotto, Burmecia, and Friendly Yeti/Nymph stats while preserving Magic Vice EXP conflict and AP boundaries", () => {
   const checks = [
@@ -1590,8 +1589,8 @@ test("Final Fantasy Wiki cross-checks Grotto, Burmecia, and Friendly Yeti/Nymph 
   assert.ok(magicVice?.stats.some((entry) => entry.field === "EXP" && entry.value === 212 && entry.verification === "disputed"));
   assert.ok(magicVice?.stats.some((entry) => entry.field === "EXP" && entry.value === 213 && entry.verification === "disputed" && entry.sourceIds.includes("ffwiki-magic-vice")));
   const friendlyYetiHp = enemyRecords.find((entry) => entry.id === "enemy.friendly-yeti")?.stats.find((entry) => entry.field === "HP" && entry.value === 246);
-  assert.equal(friendlyYetiHp?.verification, "single-source");
-  assert.ok(friendlyYetiHp?.sourceIds.includes("ffwiki-yeti"));
+  assert.equal(friendlyYetiHp?.verification, "disputed");
+  assert.ok(friendlyYetiHp?.sourceIds.includes("ffwiki-yeti") && friendlyYetiHp.sourceIds.includes("drslice-friendly-yeti"));
   const friendlyNymph = enemyRecords.find((entry) => entry.id === "enemy.friendly-nymph");
   assert.ok(friendlyNymph?.sourceIds.includes("ffwiki-nymph"));
   for (const [field, value] of [["level", 9], ["MP", 344], ["EXP", 0], ["Gil", 0]]) {
@@ -1600,8 +1599,8 @@ test("Final Fantasy Wiki cross-checks Grotto, Burmecia, and Friendly Yeti/Nymph 
     assert.deepEqual(claim?.sourceIds, ["ffwiki-nymph", "cour89-friendly-nymph"]);
   }
   const friendlyNymphHp = friendlyNymph?.stats.find((entry) => entry.field === "HP" && entry.value === 463);
-  assert.equal(friendlyNymphHp?.verification, "single-source");
-  assert.deepEqual(friendlyNymphHp?.sourceIds, ["ffwiki-nymph"]);
+  assert.equal(friendlyNymphHp?.verification, "disputed");
+  assert.deepEqual(friendlyNymphHp?.sourceIds, ["ffwiki-nymph", "drslice-friendly-nymph"]);
   const friendlyNymphAp = friendlyNymph?.stats.find((entry) => entry.field === "AP" && entry.value === 30);
   assert.equal(friendlyNymphAp?.verification, "cross-checked");
   assert.deepEqual(friendlyNymphAp?.sourceIds, ["gamefaqs-journey-to-iifa-tree-71891", "gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters"]);
@@ -1983,7 +1982,7 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
   const newWikiOnlyClaims = claims.filter(({ enemy }) => newlyAddedWikiOnlyEnemyIds.has(enemy.id));
   const grouped = Object.fromEntries(Object.entries(Object.groupBy(baselineClaims, ({ enemy }) => `${enemy.kind}:${enemy.chapterId.split(".")[0]}`))
     .map(([key, entries]) => [key, entries.length]));
-  assert.equal(baselineClaims.length, 47);
+  assert.equal(baselineClaims.length, 43);
   assert.equal(newWikiOnlyClaims.length, 5);
   assert.ok(newWikiOnlyClaims.every(({ stat }) => stat.sourceIds.length === 1 && stat.sourceIds[0].startsWith("ffwiki-")));
   const ringLeader = enemyRecords.find((entry) => entry.id === "enemy.ring-leader");
@@ -2046,7 +2045,6 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
     "ordinary:disc-1": 23,
     "ordinary:disc-2": 11,
     "friendly:disc-1": 1,
-    "friendly:disc-2": 4,
     "friendly:disc-3": 1,
     "ordinary:disc-3": 5,
     "ordinary:disc-4": 2,
@@ -2063,12 +2061,8 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
     assert.ok(claim?.sourceIds.includes("rpgclassics-friendly-monsters"), `${enemyId} AP omits RPGClassics`);
   }
   assert.deepEqual(baselineClaims.filter(({ stat }) => stat.field !== "AP").map(({ enemy, stat }) => `${enemy.id}:${stat.field}=${stat.value}`).sort(), [
-    "enemy.friendly-ghost:HP=347",
-    "enemy.friendly-ladybird:HP=244",
     "enemy.friendly-mu:HP=78",
-    "enemy.friendly-nymph:HP=463",
     "enemy.friendly-yan:HP=65535",
-    "enemy.friendly-yeti:HP=246",
   ]);
 });
 

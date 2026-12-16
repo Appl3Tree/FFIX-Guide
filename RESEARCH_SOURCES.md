@@ -1,3 +1,9 @@
+## Friendly Creature HP reconciliation (2026-12-16)
+
+- Drslice's directly read individual Friendly Ladybug, Yeti, Nymph, and Ghost records distinguish each from its hostile form and report 244/246/463/347 HP respectively.
+- OpaTil's directly read Friendly Creature stat list instead reports 65,535 HP for each same form. Its template reward rows are excluded from ordinary loot provenance. Drslice Friendly Yeti's 65 MP conflicts with the existing 265-MP sources and stays unmodeled.
+- All lower/65,535 HP pairs remain disputed publication claims. No form crossover, direct gameplay, or platform-release parity was inferred.
+
 ## Crash Site Baku and Masked Man 160-HP boundary review (2026-12-16)
 
 - Cour89's directly read Baku page identifies the Evil Forest/Prima Vista rescue fight and lists Level 2, 202 HP, 1,285 MP, 0 EXP/AP/Gil. It corroborates the post-crash Baku core values alongside GameFAQs, Jegged, RPGClassics, and VGKAMI.
