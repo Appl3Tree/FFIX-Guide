@@ -19156,6 +19156,29 @@ if (opatilLateBossConflictExpectations.some(([enemyId, field, value, existingSou
 }) || enemyRecords.find((enemy) => enemy.id === "enemy.valia-pira")?.stats.some((stat) => stat.field === "HP" && stat.value === 22119)) {
   errors.push("OpaTil Bosses List 2 must corroborate exact Silver Dragon/Kraken conflicts while keeping its uncorroborated Valia Pira 22,119 HP out of the model.");
 }
+const opatilEnemyListConflictExpectations = [
+  ["enemy.steiner-stage-rematch", "HP", 167, "ffwiki-steiner-stage-rematch", "opatil-enemies-list-1"],
+  ["enemy.steiner-stage-rematch", "Gil", 355, "ffwiki-steiner-stage-rematch", "opatil-enemies-list-1"],
+  ["enemy.haagen-stage", "HP", 33, "ffwiki-haagen-stage", "opatil-enemies-list-1"],
+  ["enemy.haagen-stage", "Gil", 72, "ffwiki-haagen-stage", "opatil-enemies-list-1"],
+  ["enemy.weimar-stage", "HP", 38, "ffwiki-weimar-stage", "opatil-enemies-list-1"],
+  ["enemy.weimar-stage", "Gil", 73, "ffwiki-weimar-stage", "opatil-enemies-list-1"],
+  ["enemy.prison-cage-vivi", "HP", 513, "jegged-evil-forest", "opatil-enemies-list-1"],
+  ["enemy.sand-golem", "HP", 342, "ffwiki-sand-golem", "opatil-enemies-list-3"],
+  ["enemy.armodullahan", "HP", 818, "ffwiki-armodullahan", "opatil-enemies-list-3"],
+  ["enemy.armodullahan", "EXP", 809, "ffwiki-armodullahan", "opatil-enemies-list-3"],
+  ["enemy.tonberry", "HP", 7886, "rpgclassics-bestiary-t-z", "opatil-enemies-list-5"],
+  ["enemy.mover-middle", "HP", 7352, "ffwiki-mover-ix", "opatil-enemies-list-5"],
+] as const;
+if (opatilEnemyListConflictExpectations.some(([enemyId, field, value, existingSourceId, opatilSourceId]) => {
+  const claim = enemyRecords.find((enemy) => enemy.id === enemyId)?.stats.find((stat) => stat.field === field && stat.value === value);
+  return claim?.verification !== "disputed" || !claim.sourceIds.includes(existingSourceId) || !claim.sourceIds.includes(opatilSourceId);
+}) ||
+  ["enemy.mover-left", "enemy.mover-right"].some((enemyId) =>
+    enemyRecords.find((enemy) => enemy.id === enemyId)?.stats.some((stat) => stat.sourceIds.includes("opatil-enemies-list-5"))) ||
+  enemyRecords.find((enemy) => enemy.id === "enemy.prison-cage-vivi")?.stats.some((stat) => (stat.field === "AP" || stat.field === "EXP") && stat.sourceIds.includes("opatil-enemies-list-1"))) {
+  errors.push("OpaTil Enemies Lists 1/3/5 must corroborate exact disputed scalars while keeping Middle Mover (2,064 MP) and Prison Cage 2nd AP/EXP boundaries strict.");
+}
 const cour89OrdinaryConflictExpectations = [
   ["enemy.carve-spider", "HP", 123, "ffwiki-carve-spider", "cour89-carve-spider"],
   ["enemy.gigan-toad-b", "EXP", 178, "ffwiki-gigan-toad", "cour89-gigan-toad-a"],

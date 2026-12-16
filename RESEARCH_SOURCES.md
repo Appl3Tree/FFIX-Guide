@@ -1,3 +1,9 @@
+## OpaTil Enemies Lists 1, 3, and 5 conflict cross-check (2026-12-16)
+
+- Directly read OpaTil's English Enemies Lists 1–5 (`mons01.html`–`mons05.html`). All 41 remaining baseline single-source AP claims appear as formation ranges (`1-2`, `2-3`, `3-4`) on OpaTil and are kept uncollapsed.
+- Registered Lists 1, 3, and 5 strictly for 11 previously single-source disputed scalar alternatives (plus Armodullahan 818 HP): Steiner 2nd 167 HP/355 Gil, Haagen 33 HP/72 Gil, Weimar 38 HP/73 Gil, Prison Cage 2nd 513 HP, Sand Golem 342 HP, Armodullahan 809 EXP (and 818 HP), Tonberry 7,886 HP, and Mover 7,352 HP (mapped exclusively to Middle Mover via 2,064 MP).
+- Excluded Prison Cage 2nd's apparent AP 0 / EXP 3 column swap from AP/EXP provenance, kept 0 AP unmodeled where Final Fantasy Wiki leaves AP blank, and left loot-tier provenance and release boundaries unchanged.
+
 ## OpaTil Bosses List 2 conflict cross-check (2026-12-16)
 
 - Directly read the late-boss table: Silver Dragon 34,055 HP and Memoria Kraken 59,496 HP/8,628 Gil exactly match existing EliteGrindLab/Jegged/Final Fantasy Wiki disputed alternatives and now corroborate them.

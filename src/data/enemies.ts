@@ -2833,7 +2833,7 @@ const ipsensCastleEnemyRecords: EnemyRecord[] = [
     stats: [
       { field: "level", value: 46, sourceIds: [enemyListSourceId, "rpgclassics-bestiary-t-z"], verification: "cross-checked" },
       { field: "HP", value: 7887, sourceIds: [enemyListSourceId, "cour89-monster-index"], verification: "disputed" },
-      { field: "HP", value: 7886, sourceIds: ["rpgclassics-bestiary-t-z"], verification: "disputed" },
+      { field: "HP", value: 7886, sourceIds: ["rpgclassics-bestiary-t-z", "opatil-enemies-list-5"], verification: "disputed" },
       { field: "MP", value: 1779, sourceIds: [enemyListSourceId, "rpgclassics-bestiary-t-z"], verification: "cross-checked" },
       { field: "EXP", value: 13297, sourceIds: [enemyListSourceId, "rpgclassics-bestiary-t-z"], verification: "cross-checked" },
       { field: "AP", value: 4, sourceIds: [enemyListSourceId, "cour89-monster-index"], verification: "cross-checked" },
@@ -2861,7 +2861,7 @@ const ipsensCastleEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [{ title: "Defeat Tonberry before it reaches the party", detail: "Use strong attacks against Tonberry while it advances. If it reaches a character, Knife can deal 9,999 damage or Everyone's Grudge can scale with the number of Tonberries defeated. The sources disagree on HP by 1 and on whether Ice is a weakness.", sourceIds: [enemyListSourceId, "rpgclassics-bestiary-t-z", "elitegrindlab-ipsens-castle"] }],
     routeObjectiveIds: [],
-    notes: ["GameFAQs and Cour89 report 7,887 HP and no elemental weakness; RPGClassics reports 7,886 HP and Ice weakness. Both HP readings are retained, while Cour89 independently matches GameFAQs' exact 4 AP. GameFAQs and RPGClassics list a Tonberry card drop; RPGClassics also lists Tonberry in Memoria, while this profile is scoped to its Ipsen encounter."],
+    notes: ["GameFAQs and Cour89 report 7,887 HP and no elemental weakness; RPGClassics and OpaTil report 7,886 HP (RPGClassics also lists Ice weakness). Both HP readings remain disputed, while Cour89 independently matches GameFAQs' exact 4 AP. GameFAQs and RPGClassics list a Tonberry card drop; RPGClassics also lists Tonberry in Memoria, while this profile is scoped to its Ipsen encounter."],
   }, ipsensCastleChapterId, [...ipsensCastleEnemySources, "rpgclassics-bestiary-t-z", "cour89-monster-index"]),
   chapterEnemy({
     id: "enemy.veteran",
@@ -4584,7 +4584,7 @@ function pandemoniumMover(id: string, name: string, hp: number, mp: number): Ene
       ? crossCheckedStats([["HP", hp]], [enemyListSourceId, "ffwiki-mover-ix"])
       : [
           { field: "HP" as const, value: hp, sourceIds: [enemyListSourceId, cour89ComponentSource], verification: "disputed" as const },
-          { field: "HP" as const, value: wikiHp, sourceIds: ["ffwiki-mover-ix"], verification: "disputed" as const },
+          { field: "HP" as const, value: wikiHp, sourceIds: ["ffwiki-mover-ix", ...(isMiddle ? ["opatil-enemies-list-5"] : [])], verification: "disputed" as const },
         ]),
     ...(isMiddle
       ? crossCheckedStats([["EXP", 23801], ["Gil", 2300]], [enemyListSourceId, "ffwiki-mover-ix"])
@@ -6096,27 +6096,27 @@ const kingLeoEnemyRecords: EnemyRecord[] = [
 const steinerStageRematchEnemyRecords: EnemyRecord[] = [
   chapterBoss({
     id: "enemy.steiner-stage-rematch", name: "Steiner (Prima Vista stage rematch)", encounterIds: ["encounter.alexandria.steiner-stage-rematch"],
-    stats: [...crossCheckedStats([["level", 1], ["MP", 620], ["EXP", 0]], ["ffwiki-steiner-stage-rematch", "cour89-steiner-stage-rematch"]), { field: "HP", value: 167, sourceIds: ["ffwiki-steiner-stage-rematch"], verification: "disputed" }, { field: "HP", value: 168, sourceIds: ["cour89-steiner-stage-rematch"], verification: "disputed" }, { field: "Gil", value: 355, sourceIds: ["ffwiki-steiner-stage-rematch"], verification: "disputed" }, { field: "Gil", value: 0, sourceIds: ["cour89-steiner-stage-rematch"], verification: "disputed" }],
+    stats: [...crossCheckedStats([["level", 1], ["MP", 620], ["EXP", 0]], ["ffwiki-steiner-stage-rematch", "cour89-steiner-stage-rematch"]), { field: "HP", value: 167, sourceIds: ["ffwiki-steiner-stage-rematch", "opatil-enemies-list-1"], verification: "disputed" }, { field: "HP", value: 168, sourceIds: ["cour89-steiner-stage-rematch"], verification: "disputed" }, { field: "Gil", value: 355, sourceIds: ["ffwiki-steiner-stage-rematch", "opatil-enemies-list-1"], verification: "disputed" }, { field: "Gil", value: 0, sourceIds: ["cour89-steiner-stage-rematch"], verification: "disputed" }],
     steals: [], drops: [], facts: [sourcedFact("type", "Humanoid and Heavy", ["ffwiki-steiner-stage-rematch"]), sourcedFact("elemental-resistance", "Healing is absorbed; all listed attack elements take normal damage", ["ffwiki-steiner-stage-rematch"])], blueMagic: [],
     strategies: [{ title: "Defeat the two Knights, then focus Steiner", detail: "Vivi and Garnet join this stage rematch. The source-modelled Haagen and Weimar flee after physical attacks; then use ordinary attacks or Fire against Steiner. No steal, drop, or AP claim is inferred from blank table fields.", sourceIds: ["ffwiki-steiner-stage-rematch", "ffwiki-haagen-stage", "ffwiki-weimar-stage"] }],
     preparationGuidance: { levelRationale: "This Steiner form's Level 1 is a stage-enemy stat, not a party-level recommendation. Vivi and Garnet join as part of the scripted scene.", optionalGrinding: "No reviewed source recommends grinding for this scripted stage rematch.", setupAdvice: "Use physical attacks to remove Haagen and Weimar, then attack Steiner; Fire is a documented route option. Do not expect steals, drops, or an AP reward from blank table fields.", confidence: "partial", sourceIds: ["ffwiki-steiner-stage-rematch", "ffwiki-haagen-stage", "ffwiki-weimar-stage"] },
-    routeObjectiveIds: [], notes: ["Final Fantasy Wiki (#6) and Cour89 corroborate Level 1, 620 MP, 0 EXP, and empty loot while disagreeing on HP (167 vs. 168) and Gil (355 vs. 0); both conflicts remain disputed. Cour89 lists 0 AP while Final Fantasy Wiki leaves AP blank, so no scalar AP is modeled."],
+    routeObjectiveIds: [], notes: ["Final Fantasy Wiki (#6) and Cour89 corroborate Level 1, 620 MP, 0 EXP, and empty loot while disagreeing on HP (167 on Final Fantasy Wiki/OpaTil vs. 168 on Cour89) and Gil (355 on Final Fantasy Wiki/OpaTil vs. 0 on Cour89); both conflicts remain disputed. Cour89 and OpaTil list 0 AP while Final Fantasy Wiki leaves AP blank, so no scalar AP is modeled."],
   }, alexandriaChapterId, ["ffwiki-steiner-stage-rematch", "cour89-steiner-stage-rematch", "ffwiki-haagen-stage", "ffwiki-weimar-stage"]),
   chapterBoss({
     id: "enemy.haagen-stage", name: "Haagen (Prima Vista stage)", encounterIds: ["encounter.alexandria.steiner-stage-rematch"],
-    stats: [...crossCheckedStats([["level", 1], ["MP", 673], ["EXP", 0]], ["ffwiki-haagen-stage", "cour89-haagen-stage"]), { field: "HP", value: 33, sourceIds: ["ffwiki-haagen-stage"], verification: "disputed" }, { field: "HP", value: 34, sourceIds: ["cour89-haagen-stage"], verification: "disputed" }, { field: "Gil", value: 72, sourceIds: ["ffwiki-haagen-stage"], verification: "disputed" }, { field: "Gil", value: 0, sourceIds: ["cour89-haagen-stage"], verification: "disputed" }],
+    stats: [...crossCheckedStats([["level", 1], ["MP", 673], ["EXP", 0]], ["ffwiki-haagen-stage", "cour89-haagen-stage"]), { field: "HP", value: 33, sourceIds: ["ffwiki-haagen-stage", "opatil-enemies-list-1"], verification: "disputed" }, { field: "HP", value: 34, sourceIds: ["cour89-haagen-stage"], verification: "disputed" }, { field: "Gil", value: 72, sourceIds: ["ffwiki-haagen-stage", "opatil-enemies-list-1"], verification: "disputed" }, { field: "Gil", value: 0, sourceIds: ["cour89-haagen-stage"], verification: "disputed" }],
     steals: [], drops: [], facts: [sourcedFact("type", "Humanoid and Heavy", ["ffwiki-haagen-stage"]), sourcedFact("elemental-resistance", "Healing is absorbed; all listed attack elements take normal damage", ["ffwiki-haagen-stage"])], blueMagic: [],
     strategies: [{ title: "One physical attack makes Haagen flee", detail: "Haagen is a component of the forced Steiner stage rematch. A physical attack makes him flee; no loot or AP is inferred from the table's blank AP field.", sourceIds: ["ffwiki-haagen-stage"] }],
     preparationGuidance: { levelRationale: "Haagen's Level 1 is a stage-enemy stat, not a party-level recommendation.", optionalGrinding: "No reviewed source recommends grinding for this scripted stage rematch.", setupAdvice: "Use a physical attack to make Haagen flee, then continue the required stage battle. Do not expect steal, drop, or AP rewards from blank table fields.", confidence: "partial", sourceIds: ["ffwiki-haagen-stage"] },
-    routeObjectiveIds: [], notes: ["Final Fantasy Wiki and Cour89 corroborate Level 1, 673 MP, 0 EXP, and empty loot while disagreeing on HP (33 vs. 34) and Gil (72 vs. 0); both conflicts remain disputed. Cour89 lists 0 AP while Final Fantasy Wiki leaves AP blank, so no scalar AP is modeled."],
+    routeObjectiveIds: [], notes: ["Final Fantasy Wiki and Cour89 corroborate Level 1, 673 MP, 0 EXP, and empty loot while disagreeing on HP (33 on Final Fantasy Wiki/OpaTil vs. 34 on Cour89) and Gil (72 on Final Fantasy Wiki/OpaTil vs. 0 on Cour89); both conflicts remain disputed. Cour89 and OpaTil list 0 AP while Final Fantasy Wiki leaves AP blank, so no scalar AP is modeled."],
   }, alexandriaChapterId, ["ffwiki-haagen-stage", "cour89-haagen-stage"]),
   chapterBoss({
     id: "enemy.weimar-stage", name: "Weimar (Prima Vista stage)", encounterIds: ["encounter.alexandria.steiner-stage-rematch"],
-    stats: [...crossCheckedStats([["level", 1], ["MP", 721], ["EXP", 0]], ["ffwiki-weimar-stage", "cour89-weimar-stage"]), { field: "HP", value: 38, sourceIds: ["ffwiki-weimar-stage"], verification: "disputed" }, { field: "HP", value: 39, sourceIds: ["cour89-weimar-stage"], verification: "disputed" }, { field: "Gil", value: 73, sourceIds: ["ffwiki-weimar-stage"], verification: "disputed" }, { field: "Gil", value: 0, sourceIds: ["cour89-weimar-stage"], verification: "disputed" }],
+    stats: [...crossCheckedStats([["level", 1], ["MP", 721], ["EXP", 0]], ["ffwiki-weimar-stage", "cour89-weimar-stage"]), { field: "HP", value: 38, sourceIds: ["ffwiki-weimar-stage", "opatil-enemies-list-1"], verification: "disputed" }, { field: "HP", value: 39, sourceIds: ["cour89-weimar-stage"], verification: "disputed" }, { field: "Gil", value: 73, sourceIds: ["ffwiki-weimar-stage", "opatil-enemies-list-1"], verification: "disputed" }, { field: "Gil", value: 0, sourceIds: ["cour89-weimar-stage"], verification: "disputed" }],
     steals: [], drops: [], facts: [sourcedFact("type", "Humanoid and Heavy", ["ffwiki-weimar-stage"]), sourcedFact("elemental-resistance", "Healing is absorbed; all listed attack elements take normal damage", ["ffwiki-weimar-stage"])], blueMagic: [],
     strategies: [{ title: "One physical attack normally makes Weimar flee", detail: "Weimar is a component of the forced Steiner stage rematch. A physical attack normally makes him flee; no loot or AP is inferred from the table's blank AP field.", sourceIds: ["ffwiki-weimar-stage"] }],
     preparationGuidance: { levelRationale: "Weimar's Level 1 is a stage-enemy stat, not a party-level recommendation.", optionalGrinding: "No reviewed source recommends grinding for this scripted stage rematch.", setupAdvice: "Use a physical attack to make Weimar flee, then continue the required stage battle. Do not expect steal, drop, or AP rewards from blank table fields.", confidence: "partial", sourceIds: ["ffwiki-weimar-stage"] },
-    routeObjectiveIds: [], notes: ["Final Fantasy Wiki and Cour89 corroborate Level 1, 721 MP, 0 EXP, and empty loot while disagreeing on HP (38 vs. 39) and Gil (73 vs. 0); both conflicts remain disputed. Cour89 lists 0 AP while Final Fantasy Wiki leaves AP blank, so no scalar AP is modeled."],
+    routeObjectiveIds: [], notes: ["Final Fantasy Wiki and Cour89 corroborate Level 1, 721 MP, 0 EXP, and empty loot while disagreeing on HP (38 on Final Fantasy Wiki/OpaTil vs. 39 on Cour89) and Gil (73 on Final Fantasy Wiki/OpaTil vs. 0 on Cour89); both conflicts remain disputed. Cour89 and OpaTil list 0 AP while Final Fantasy Wiki leaves AP blank, so no scalar AP is modeled."],
   }, alexandriaChapterId, ["ffwiki-weimar-stage", "cour89-weimar-stage"]),
 ];
 const remainingSteinerStageEnemyRecords: EnemyRecord[] = [
@@ -6192,7 +6192,7 @@ const evilForestEnemyRecords: EnemyRecord[] = [
     stats: [
       ...crossCheckedStats([["level", 2], ["MP", 1186], ["EXP", 0], ["Gil", 436]], ["gamefaqs-evil-forest-71891", "ffwiki-prison-cage"]),
       { field: "HP", value: 533, sourceIds: ["gamefaqs-evil-forest-71891", "ffwiki-prison-cage"], verification: "disputed" },
-      { field: "HP", value: 513, sourceIds: ["jegged-evil-forest"], verification: "disputed" },
+      { field: "HP", value: 513, sourceIds: ["jegged-evil-forest", "opatil-enemies-list-1"], verification: "disputed" },
       { field: "HP", value: 532, sourceIds: ["ffsky-etoh-excalibur-ii"], verification: "disputed" },
       { field: "AP", value: 3, sourceIds: ["gamefaqs-evil-forest-71891", "cour89-monster-index"], verification: "cross-checked" },
     ],
@@ -6217,7 +6217,7 @@ const evilForestEnemyRecords: EnemyRecord[] = [
     preparationGuidance: prisonCageSequencePreparationGuidance,
     routeObjectiveIds: ["disc-1.evil-forest.prison-cage-steals"],
     notes: [
-      "GameFAQs and Final Fantasy Wiki list 533 HP for the second form, Jegged repeats 513, and Etoh-21's archived route reports 532 for its second Prison Cage fight; all values remain disputed. Final Fantasy Wiki corroborates Level 2, 1,186 MP, 0 EXP, and 436 Gil but displays no AP value; Cour89's numbered index independently matches GameFAQs' exact 3 AP.",
+      "GameFAQs and Final Fantasy Wiki list 533 HP for the second form, Jegged and OpaTil repeat 513, and Etoh-21's archived route reports 532 for its second Prison Cage fight; all values remain disputed. Final Fantasy Wiki corroborates Level 2, 1,186 MP, 0 EXP, and 436 Gil but displays no AP value; Cour89's numbered index independently matches GameFAQs' exact 3 AP (OpaTil's apparent AP 0 / EXP 3 column swap is excluded from AP/EXP provenance).",
       "GameFAQs and enemy tables list Broadsword as Common and Leather Wrist as Uncommon. Jegged reports 70%/23% per connected attempt, while Opa-Til lists 100%/25%; these rates remain source-specific.",
     ],
   }, evilForestChapterId, [...prisonCageViviStealSources, "ffwiki-prison-cage", "cour89-monster-index"], ["missable.disc-1.evil-forest.prison-cage-steals"], ["cutoff.evil-forest.escape"]),
@@ -6944,7 +6944,7 @@ const cleyraEnemyRecords: EnemyRecord[] = [
     ],
     stats: [
       ...crossCheckedStats([["level", 11], ["MP", 376], ["EXP", 677], ["AP", 2], ["Gil", 589]], ["ffwiki-sand-golem", "cour89-sand-golem"]),
-      { field: "HP", value: 342, sourceIds: ["ffwiki-sand-golem"], verification: "disputed" },
+      { field: "HP", value: 342, sourceIds: ["ffwiki-sand-golem", "opatil-enemies-list-3"], verification: "disputed" },
       { field: "HP", value: 343, sourceIds: ["cour89-sand-golem"], verification: "disputed" },
     ],
     steals: [
@@ -6969,7 +6969,7 @@ const cleyraEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [{ title: "Immobilize the body, then destroy the Core", detail: "Reducing the body to zero HP only immobilizes it temporarily. Attack the separately targetable Core while the body is down; destroying the Core ends the battle.", sourceIds: ["ffwiki-sand-golem", "ffwiki-core-ix", "jegged-cleyra"] }],
     routeObjectiveIds: [],
-    notes: ["This record preserves the Sand Golem body's own stats, rewards, and loot separately from enemy.sand-golem-core. Final Fantasy Wiki and Cour89 corroborate Level 11, 376 MP, 677 EXP, 2 AP, 589 Gil, and all six body loot slots, while disagreeing on HP (342 vs. 343); both HP claims remain disputed. It is paired with enemy.sand-golem-core in every modeled encounter; the Core is not a separate random spawn."],
+    notes: ["This record preserves the Sand Golem body's own stats, rewards, and loot separately from enemy.sand-golem-core. Final Fantasy Wiki and Cour89 corroborate Level 11, 376 MP, 677 EXP, 2 AP, 589 Gil, and all six body loot slots, while disagreeing on HP (342 on Final Fantasy Wiki/OpaTil vs. 343 on Cour89); both HP claims remain disputed. It is paired with enemy.sand-golem-core in every modeled encounter; the Core is not a separate random spawn."],
   }, cleyraChapterId, [...cleyraEncounterSources, "ffwiki-sand-golem", "cour89-sand-golem", "ffwiki-core-ix"]),
   componentEnemy({
     id: "enemy.sand-golem-core",
@@ -9300,7 +9300,7 @@ const targetEnemyRecords: EnemyRecord[] = [
 
   chapterBoss({
     id: "enemy.armodullahan", name: "Armodullahan", encounterIds: ["encounter.fossil-roo.armodullahan-chase"],
-    stats: [...crossCheckedStats([["level", 13], ["MP", 4598], ["Gil", 474]], ["ffwiki-armodullahan", "ign-armodullahan", "cour89-armodullahan"]), { field: "HP", value: 818, sourceIds: ["ffwiki-armodullahan", "ign-armodullahan"], verification: "disputed" }, { field: "HP", value: 819, sourceIds: ["cour89-armodullahan"], verification: "disputed" }, { field: "EXP", value: 809, sourceIds: ["ffwiki-armodullahan"], verification: "disputed" }, { field: "EXP", value: 0, sourceIds: ["ign-armodullahan", "cour89-armodullahan"], verification: "disputed" }],
+    stats: [...crossCheckedStats([["level", 13], ["MP", 4598], ["Gil", 474]], ["ffwiki-armodullahan", "ign-armodullahan", "cour89-armodullahan"]), { field: "HP", value: 818, sourceIds: ["ffwiki-armodullahan", "ign-armodullahan", "opatil-enemies-list-3"], verification: "disputed" }, { field: "HP", value: 819, sourceIds: ["cour89-armodullahan"], verification: "disputed" }, { field: "EXP", value: 809, sourceIds: ["ffwiki-armodullahan", "opatil-enemies-list-3"], verification: "disputed" }, { field: "EXP", value: 0, sourceIds: ["ign-armodullahan", "cour89-armodullahan"], verification: "disputed" }],
     steals: [sourcedLoot("common", "game-item.ore", ["ffwiki-armodullahan", "cour89-armodullahan"]), sourcedLoot("uncommon", "game-item.hi-potion", ["ffwiki-armodullahan", "cour89-armodullahan"]), sourcedLoot("semi-rare", null, ["ffwiki-armodullahan", "cour89-armodullahan"], "Nothing"), sourcedLoot("rare", "game-item.ether", ["ffwiki-armodullahan", "cour89-armodullahan"])],
     drops: [sourcedLoot("always", null, ["ffwiki-armodullahan", "cour89-armodullahan"], "Nothing"), sourcedLoot("common", null, ["ffwiki-armodullahan", "cour89-armodullahan"], "Nothing"), sourcedLoot("uncommon", null, ["ffwiki-armodullahan", "cour89-armodullahan"], "Nothing"), sourcedLoot("rare", null, ["ffwiki-armodullahan", "cour89-armodullahan"], "Nothing")],
     facts: [
@@ -9314,7 +9314,7 @@ const targetEnemyRecords: EnemyRecord[] = [
     strategies: [{ title: "Outrun the chase or silence it", detail: "The party can remain ahead of Armodullahan and avoid the battle. If caught, Silence nullifies its Death spells and Thundara can defeat its low HP; the bridge gap ultimately ends the chase.", sourceIds: ["ffwiki-armodullahan", "jegged-fossil-roo"] }],
     preparationGuidance: { levelRationale: "Armodullahan's Level 13 is an enemy stat, not a party-level recommendation. The chase can be avoided and reviewed route sources publish no normal party-level target.", optionalGrinding: "No grinding is needed for an avoidable chase. If the party chooses to fight, the source-backed Silence and Thundara options matter more than a level benchmark.", setupAdvice: "Keep moving around the swinging axes. If caught, protect against LV5 Death where possible, silence Armodullahan, and use Thundara; its temporary immobilization is not a normal victory reward.", confidence: "partial", sourceIds: ["gamefaqs-journey-to-outer-continent-71891", "jegged-fossil-roo", "ffwiki-armodullahan"] },
     routeObjectiveIds: [],
-    notes: ["Final Fantasy Wiki, IGN, and Cour89 corroborate Level 13, 4,598 MP, and 474 Gil, and Final Fantasy Wiki and Cour89 corroborate all three ordered steals (Ore/Hi-Potion/Ether) and empty drops. HP is disputed (818 on Final Fantasy Wiki/IGN vs. 819 on Cour89) and EXP is disputed (809 in Final Fantasy Wiki's stat box vs. 0 on IGN/Cour89, while Final Fantasy Wiki prose separately states ‘No rewards given’); AP stays unmodeled because Final Fantasy Wiki omits AP. Route sources treat the avoidable chase as yielding no normal battle rewards; this chase is separate from the one-time Lani battle."],
+    notes: ["Final Fantasy Wiki, IGN, and Cour89 corroborate Level 13, 4,598 MP, and 474 Gil, and Final Fantasy Wiki and Cour89 corroborate all three ordered steals (Ore/Hi-Potion/Ether) and empty drops. HP is disputed (818 on Final Fantasy Wiki/IGN/OpaTil vs. 819 on Cour89) and EXP is disputed (809 on Final Fantasy Wiki/OpaTil vs. 0 on IGN/Cour89, while Final Fantasy Wiki prose separately states ‘No rewards given’); AP stays unmodeled because Final Fantasy Wiki omits AP. Route sources treat the avoidable chase as yielding no normal battle rewards; this chase is separate from the one-time Lani battle."],
   }, fossilRooChapterId, ["gamefaqs-journey-to-outer-continent-71891", "jegged-fossil-roo", "ffwiki-armodullahan", "ign-armodullahan", "cour89-armodullahan"]),
   ...targetMirrorEnemyRecords,
 ];

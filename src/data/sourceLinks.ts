@@ -2057,6 +2057,24 @@ export const sourceLinks: SourceLink[] = [
     "url": "http://ff9.opatil.com/eng/data/boss02.html"
   },
   {
+    "id": "opatil-enemies-list-1",
+    "title": "Enemies List 1 — opening stage and early enemy data",
+    "publisher": "OpaTil FF9 Walkthrough and Strategy Guide",
+    "url": "http://ff9.opatil.com/eng/data/mons01.html"
+  },
+  {
+    "id": "opatil-enemies-list-3",
+    "title": "Enemies List 3 — Cleyra and Fossil Roo enemy data",
+    "publisher": "OpaTil FF9 Walkthrough and Strategy Guide",
+    "url": "http://ff9.opatil.com/eng/data/mons03.html"
+  },
+  {
+    "id": "opatil-enemies-list-5",
+    "title": "Enemies List 5 — late-game and Pandemonium enemy data",
+    "publisher": "OpaTil FF9 Walkthrough and Strategy Guide",
+    "url": "http://ff9.opatil.com/eng/data/mons05.html"
+  },
+  {
     "id": "ffwiki-bomb-ix",
     "title": "Bomb (Final Fantasy IX)",
     "publisher": "Final Fantasy Wiki",

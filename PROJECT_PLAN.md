@@ -2,6 +2,8 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** An archived FFSKY publication explicitly skips optional ATEs for its sword-only 12-hour route. Added a source-scoped compatibility note; it does not generalize to every Excalibur II path, resolve Movie Critic compatibility, or establish PAL/remaster timer behavior. Total sources: 873.
 
+**Latest B04 OpaTil Enemies Lists 1/3/5 conflict cross-check (2026-12-16):** Registered Lists 1, 3, and 5 for 11 exact previously single-source disputed claims (Steiner rematch/Haagen/Weimar, Prison Cage Vivi, Sand Golem, Armodullahan, Tonberry, Middle Mover by 2,064 MP). Preserved blank-AP, AP-range, Mover-component, and Prison Cage 2nd AP/EXP boundaries. Total sources: 915.
+
 **Latest B04 OpaTil Bosses List 2 conflict cross-check (2026-12-16):** Added exact support for Silver Dragon 34,055 HP and Kraken 59,496 HP/8,628 Gil. Kept OpaTil's uncorroborated Valia Pira 22,119 HP out of the model. Total sources: 912.
 
 **Latest B04 OpaTil Ice Cavern lower-conflict cross-check (2026-12-16):** Linked the existing Bosses List 1 page to Black Waltz 1's 134 Gil and Sealion's 5 AP/205 Gil alternatives only. Competing GameFAQs/Cour89 values and loot-tier boundaries remain explicit; source count remains 911.

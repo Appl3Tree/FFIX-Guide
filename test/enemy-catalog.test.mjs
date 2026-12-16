@@ -1367,6 +1367,33 @@ test("OpaTil Bosses List 2 corroborates Silver Dragon and Kraken alternatives wi
   assert.ok(!enemyRecords.find((entry) => entry.id === "enemy.valia-pira")?.stats.some((entry) => entry.field === "HP" && entry.value === 22119));
 });
 
+test("OpaTil Enemies Lists 1, 3, and 5 corroborate 11 previously single-source disputed enemy stat claims without widening component or AP/EXP boundaries", () => {
+  for (const [enemyId, field, value, existingSourceId, opatilSourceId] of [
+    ["enemy.steiner-stage-rematch", "HP", 167, "ffwiki-steiner-stage-rematch", "opatil-enemies-list-1"],
+    ["enemy.steiner-stage-rematch", "Gil", 355, "ffwiki-steiner-stage-rematch", "opatil-enemies-list-1"],
+    ["enemy.haagen-stage", "HP", 33, "ffwiki-haagen-stage", "opatil-enemies-list-1"],
+    ["enemy.haagen-stage", "Gil", 72, "ffwiki-haagen-stage", "opatil-enemies-list-1"],
+    ["enemy.weimar-stage", "HP", 38, "ffwiki-weimar-stage", "opatil-enemies-list-1"],
+    ["enemy.weimar-stage", "Gil", 73, "ffwiki-weimar-stage", "opatil-enemies-list-1"],
+    ["enemy.prison-cage-vivi", "HP", 513, "jegged-evil-forest", "opatil-enemies-list-1"],
+    ["enemy.sand-golem", "HP", 342, "ffwiki-sand-golem", "opatil-enemies-list-3"],
+    ["enemy.armodullahan", "HP", 818, "ffwiki-armodullahan", "opatil-enemies-list-3"],
+    ["enemy.armodullahan", "EXP", 809, "ffwiki-armodullahan", "opatil-enemies-list-3"],
+    ["enemy.tonberry", "HP", 7886, "rpgclassics-bestiary-t-z", "opatil-enemies-list-5"],
+    ["enemy.mover-middle", "HP", 7352, "ffwiki-mover-ix", "opatil-enemies-list-5"],
+  ]) {
+    const claim = enemyRecords.find((entry) => entry.id === enemyId)?.stats.find((entry) => entry.field === field && entry.value === value);
+    assert.equal(claim?.verification, "disputed");
+    assert.ok(claim?.sourceIds.includes(existingSourceId));
+    assert.ok(claim?.sourceIds.includes(opatilSourceId));
+  }
+  for (const moverId of ["enemy.mover-left", "enemy.mover-right"]) {
+    assert.ok(!enemyRecords.find((entry) => entry.id === moverId)?.stats.some((entry) => entry.sourceIds.includes("opatil-enemies-list-5")));
+  }
+  const prisonCageVivi = enemyRecords.find((entry) => entry.id === "enemy.prison-cage-vivi");
+  assert.ok(!prisonCageVivi?.stats.some((entry) => (entry.field === "AP" || entry.field === "EXP") && entry.sourceIds.includes("opatil-enemies-list-1")));
+});
+
 test("Cour89 direct ordinary-enemy tables corroborate six disputed stat records without collapsing AP ranges or source-specific forms", () => {
   const expectations = [
     ["enemy.carve-spider", "HP", 123, "ffwiki-carve-spider", "cour89-carve-spider"],
