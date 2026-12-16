@@ -2,6 +2,8 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** No owner setup changed. Added an archived published source boundary only; no gameplay, FFIX, or CrossOver access occurred.
 
+**Latest B09/B10/B11 bundle-splitting, a11y, and sync-hardening milestone (2026-12-16):** Marked Task 2 (Enable GitHub Pages) Complete to match the live GitHub Actions Pages deployment (`https://appl3tree.github.io/FFIX-Guide/`). Owner-gated Tasks 3–8 (Firebase provisioning/Auth/Firestore Rules/GitHub Actions Variables/Live production acceptance/Optional App Check) and manual assistive-tech/true-zoom/physical-device/gameplay checks remain open. No FFIX, CrossOver, or gameplay access occurred.
+
 **Latest B04 FFSKY exact baseline AP & disputed-stat cross-check (2026-12-16):** No owner setup changed. Added directly read published FFSKY monster-encyclopedia evidence only; no FFIX, CrossOver, or gameplay access occurred.
 **Latest B04 Caves of Narshe/FFSKY disputed-stat cross-check (2026-12-16):** No owner setup changed. Added directly read published enemy-database evidence only; no FFIX, CrossOver, or gameplay access occurred.
 **Latest B04 Drslice disputed-stat cross-check (2026-12-16):** No owner setup changed. Added directly read published Drslice enemy-page evidence only; no FFIX, CrossOver, or gameplay access occurred.
@@ -953,8 +955,8 @@ The preceding B01 cutoff slice links all 133 missable warnings to 85 cutoff wind
 
 | Order | Task | Priority | Status | Dependency |
 | --- | --- | --- | --- | --- |
-| 1 | Verify the GitHub repository | Required | Complete | Public repository and configured `origin` verified at remote `main` commit `3c9a5bb` |
-| 2 | Enable GitHub Pages | Required | Ready for User | Repository exists; expected Pages URL currently returns HTTP 404 |
+| 1 | Verify the GitHub repository | Required | Complete | Public repository and configured `origin` verified on `Appl3Tree/FFIX-Guide` (`main`) |
+| 2 | Enable GitHub Pages | Required | Complete | GitHub Actions Pages deployment is live at `https://appl3tree.github.io/FFIX-Guide/` |
 | 3 | Create the Firebase project and web app | Required for cross-device sync | Ready for User | Core local Firebase initialization, schema, and synchronization checks pass |
 | 4 | Enable Google Authentication and authorized domains | Required for cross-device sync | Blocked | Task 3 and Codex's tested Google sign-in flow |
 | 5 | Create Firestore and apply reviewed rules | Required for cross-device sync | Blocked | Task 3 and Codex's emulator-tested `firestore.rules` |
@@ -979,8 +981,8 @@ The preceding B01 cutoff slice links all 133 missable warnings to 85 cutoff wind
 ## 2. Enable GitHub Pages
 
 **Priority:** Required for a live guide  
-**Status:** Ready for User
-**Purpose:** The repository includes a GitHub Actions workflow that validates the app and deploys the `main` branch to Pages. The expected Pages URL currently returns HTTP 404, so Pages is not live.
+**Status:** Complete
+**Purpose:** GitHub Pages is configured to build and deploy from GitHub Actions (`deploy.yml`) on `main`, and `https://appl3tree.github.io/FFIX-Guide/` serves the deployed guide.
 
 ### Exact instructions
 

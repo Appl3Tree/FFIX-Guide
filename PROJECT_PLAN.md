@@ -2,6 +2,8 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** An archived FFSKY publication explicitly skips optional ATEs for its sword-only 12-hour route. Added a source-scoped compatibility note; it does not generalize to every Excalibur II path, resolve Movie Critic compatibility, or establish PAL/remaster timer behavior. Total sources: 873.
 
+**Latest B09/B10/B11 bundle-splitting, a11y, and sync-hardening milestone (2026-12-16):** Split oversized runtime bundles so `npm run build` completes with zero >500 kB chunk warnings (`index` 113.13 kB, `AchievementsView` 14.23 kB, on-demand item path shards, split enemy/summon/chocograph indexes, extracted `missables.ts`). Fixed mobile-drawer focus race (`test:a11y` passes 7×5), hardened local progress normalization/backup bounds against malformed/non-finite/oversized inputs (`354/354` tests, `5/5` Firestore Rules tests), and reconciled stale B11 Pages status notes.
+
 **Latest B04 FFSKY exact baseline AP & disputed-stat cross-check (2026-12-16):** Registered 11 direct FFSKY letter pages to cross-check 23 exact baseline scalar AP claims (dropping baseline single-source stats from 41 to 18) and 6 disputed stage/Sand Golem/Veteran alternatives. Kept all 18 range-or-conflicting AP claims single-source. Total sources: 938.
 
 **Latest B04 Caves of Narshe/FFSKY disputed-stat cross-check (2026-12-16):** Registered seven direct database pages for 16 exact disputed Friendly Yan, Anemone, Drakan, Kraken-tentacle, Magic Vice, Mover-component, Hunt Trick Sparrow, Zaghnol, and Zombie claims. Preserved unrelated counterevidence and loot/release scope. Total sources: 927.

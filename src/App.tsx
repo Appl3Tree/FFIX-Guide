@@ -271,6 +271,7 @@ function App() {
   const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
   const mobileCloseButtonRef = useRef<HTMLButtonElement>(null);
   const mainColumnRef = useRef<HTMLDivElement>(null);
+  const mobileCloseFocusTargetRef = useRef<"menu" | "main" | null>(null);
   const sync = useCloudSync(library, setLibrary);
   const [view, setView] = useState<View>(() => readView());
   const [guideSources, setGuideSources] = useState<readonly SourceLink[] | null>(null);
@@ -341,6 +342,14 @@ function App() {
 
   useEffect(() => {
     if (mainColumnRef.current) mainColumnRef.current.inert = mobileNavOpen;
+    if (mobileNavOpen) {
+      mobileCloseButtonRef.current?.focus();
+      return;
+    }
+    const target = mobileCloseFocusTargetRef.current;
+    mobileCloseFocusTargetRef.current = null;
+    if (target === "menu") mobileMenuButtonRef.current?.focus();
+    else if (target === "main") document.getElementById("main-content")?.focus();
   }, [mobileNavOpen]);
 
   useEffect(() => {
@@ -357,14 +366,13 @@ function App() {
   }, []);
 
   const navigate = (nextView: View) => {
-    const focusMainAfterNavigation = mobileNavOpen;
+    if (mobileNavOpen) mobileCloseFocusTargetRef.current = "main";
     setView(nextView);
     setMobileNavOpen(false);
     setSearchOpen(false);
     if (window.location.hash !== `#${nextView}`) window.location.hash = nextView;
     const prefersReducedMotion = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
-    if (focusMainAfterNavigation) requestAnimationFrame(() => document.getElementById("main-content")?.focus());
   };
 
   const openChapter = (chapterId: string) => {
@@ -631,11 +639,11 @@ function App() {
         closeButtonRef={mobileCloseButtonRef}
         onNavigate={navigate}
         onClose={() => {
+          mobileCloseFocusTargetRef.current = "menu";
           setMobileNavOpen(false);
-          requestAnimationFrame(() => mobileMenuButtonRef.current?.focus());
         }}
       />
-      {mobileNavOpen && <button className="mobile-scrim" aria-label="Close navigation" onClick={() => { setMobileNavOpen(false); requestAnimationFrame(() => mobileMenuButtonRef.current?.focus()); }} />}
+      {mobileNavOpen && <button className="mobile-scrim" aria-label="Close navigation" onClick={() => { mobileCloseFocusTargetRef.current = "menu"; setMobileNavOpen(false); }} />}
       <div ref={mainColumnRef} className="main-column">
         <header className="topbar">
           <button
@@ -645,11 +653,11 @@ function App() {
             aria-expanded={mobileNavOpen}
             onClick={() => {
               if (mobileNavOpen) {
+                mobileCloseFocusTargetRef.current = "menu";
                 setMobileNavOpen(false);
                 return;
               }
               setMobileNavOpen(true);
-              requestAnimationFrame(() => mobileCloseButtonRef.current?.focus());
             }}
           >
             {mobileNavOpen ? <X size={19} /> : <Menu size={19} />}
@@ -830,7 +838,10 @@ function Sidebar({
     }
     if (event.key !== "Tab") return;
     const focusable = [...event.currentTarget.querySelectorAll<HTMLElement>("button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])")]
-      .filter((element) => element.offsetParent !== null);
+      .filter((element) => {
+        const style = getComputedStyle(element);
+        return style.display !== "none" && style.visibility !== "hidden";
+      });
     if (focusable.length === 0) return;
     const first = focusable[0];
     const last = focusable[focusable.length - 1];

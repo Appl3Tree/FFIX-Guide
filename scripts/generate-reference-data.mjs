@@ -1,8 +1,8 @@
 import { writeFile } from "node:fs/promises";
-import { enemyEncounters, enemyRecords } from "../src/data/enemies.ts";
+import { enemyCatalogCoverage, enemyEncounters, enemyRecords } from "../src/data/enemies.ts";
 import { actionAbilityMastery } from "../src/data/abilityMastery.ts";
 import { equipmentAbilityChapterIds } from "../src/data/equipmentAbilityChapters.ts";
-import { equipmentAbilityClaims, gameItems, itemAcquisitionPaths } from "../src/data/items.ts";
+import { equipmentAbilityClaims, gameItems, itemAcquisitionPaths, itemCategoryGuidance, sourceInventoryTargets } from "../src/data/items.ts";
 import { sources } from "../src/data/sources.ts";
 
 
@@ -108,6 +108,94 @@ for (const path of itemAcquisitionPaths) {
 
 const abilityEquipmentIndexSource = `// Generated from items.ts, abilityMastery.ts, and equipmentAbilityChapters.ts. Run npm run generate:reference-data after changing equipment ability claims, mastery, or item routes.\nimport type { EquipmentAbilityClaim, GameItem, ItemAcquisitionPath } from "./items.ts";\n\nexport type AbilityEquipmentClaim = Pick<EquipmentAbilityClaim, "itemId" | "abilityName" | "sourceIds" | "verification" | "sourceConflict">;\nexport type AbilityEquipmentItem = Pick<GameItem, "id" | "name">;\nexport type ActionAbilityRouteSummary = Pick<ItemAcquisitionPath, "itemId" | "chapterId" | "method" | "availability">;\n\nexport const abilityEquipmentClaims: AbilityEquipmentClaim[] = ${JSON.stringify(abilityEquipmentClaimRecords, null, 2)};\n\nexport const abilityEquipmentItems: AbilityEquipmentItem[] = ${JSON.stringify(abilityEquipmentItems, null, 2)};\n\nexport const abilityEquipmentChapterIds: Record<string, string[]> = ${JSON.stringify(abilityEquipmentChapters, null, 2)};\n\nexport const actionAbilityRouteSummaries: ActionAbilityRouteSummary[] = ${JSON.stringify(actionAbilityRouteSummaries, null, 2)};\n`;
 await writeFile(new URL("../src/data/abilityEquipmentIndex.ts", import.meta.url), abilityEquipmentIndexSource);
+const ITEM_PATH_SHARD_COUNT = 6;
+const itemPathsByItem = new Map();
+for (const path of itemAcquisitionPaths) {
+  const existing = itemPathsByItem.get(path.itemId);
+  if (existing) existing.push(path);
+  else itemPathsByItem.set(path.itemId, [path]);
+}
+const itemPathShardMaps = Array.from({ length: ITEM_PATH_SHARD_COUNT }, () => ({}));
+const itemPathShardWeights = Array.from({ length: ITEM_PATH_SHARD_COUNT }, () => 0);
+const itemPathShardByItemId = {};
+const itemPathCountByItemId = {};
+const weightedItemEntries = [...itemPathsByItem.entries()]
+  .map(([itemId, paths]) => ({ itemId, paths, weight: JSON.stringify(paths).length }))
+  .sort((left, right) => right.weight - left.weight || left.itemId.localeCompare(right.itemId));
+for (const { itemId, paths, weight } of weightedItemEntries) {
+  let targetShard = 0;
+  for (let index = 1; index < ITEM_PATH_SHARD_COUNT; index += 1) {
+    if (itemPathShardWeights[index] < itemPathShardWeights[targetShard]) targetShard = index;
+  }
+  itemPathShardMaps[targetShard][itemId] = paths;
+  itemPathShardWeights[targetShard] += weight;
+  itemPathShardByItemId[itemId] = targetShard;
+  itemPathCountByItemId[itemId] = paths.length;
+}
+for (const item of gameItems) {
+  if (!(item.id in itemPathCountByItemId)) itemPathCountByItemId[item.id] = 0;
+}
+const itemEnemyNames = Object.fromEntries(enemyRecords.map((enemy) => [enemy.id, enemy.name]));
+const itemCatalogIndexSource = `// Generated from items.ts and enemies.ts. Run npm run generate:reference-data after changing item or enemy records.\nimport type { EquipmentAbilityClaim, GameItem, ItemCategoryGuidance, ItemInventoryTarget } from "./items.ts";\n\nexport const gameItems: GameItem[] = ${JSON.stringify(gameItems)};\nexport const sourceInventoryTargets: ItemInventoryTarget[] = ${JSON.stringify(sourceInventoryTargets)};\nexport const itemCategoryGuidance: ItemCategoryGuidance[] = ${JSON.stringify(itemCategoryGuidance)};\nexport const equipmentAbilityClaims: EquipmentAbilityClaim[] = ${JSON.stringify(equipmentAbilityClaims)};\nexport const itemEnemyNames: Record<string, string> = ${JSON.stringify(itemEnemyNames)};\nexport const itemPathCountByItemId: Record<string, number> = ${JSON.stringify(itemPathCountByItemId)};\nexport const itemPathShardByItemId: Record<string, number> = ${JSON.stringify(itemPathShardByItemId)};\nexport const totalItemAcquisitionPaths = ${itemAcquisitionPaths.length};\n`;
+await writeFile(new URL("../src/data/itemCatalogIndex.ts", import.meta.url), itemCatalogIndexSource);
+for (let index = 0; index < ITEM_PATH_SHARD_COUNT; index += 1) {
+  const shardSource = `// Generated from items.ts. Run npm run generate:reference-data after changing item acquisition paths.\nimport type { ItemAcquisitionPath } from "./items.ts";\n\nexport const itemPathsByItemId: Record<string, ItemAcquisitionPath[]> = ${JSON.stringify(itemPathShardMaps[index])};\n`;
+  await writeFile(new URL(`../src/data/itemPathsShard${index}.ts`, import.meta.url), shardSource);
+}
+
+const ENEMY_PART_COUNT = 3;
+const enemyParts = Array.from({ length: ENEMY_PART_COUNT }, () => []);
+const totalEnemyWeight = enemyRecords.reduce((sum, enemy) => sum + JSON.stringify(enemy).length, 0);
+const targetEnemyPartWeight = totalEnemyWeight / ENEMY_PART_COUNT;
+let currentEnemyPart = 0;
+let currentEnemyWeight = 0;
+for (const enemy of enemyRecords) {
+  const weight = JSON.stringify(enemy).length;
+  if (currentEnemyPart < ENEMY_PART_COUNT - 1 && currentEnemyWeight > 0 && currentEnemyWeight + weight > targetEnemyPartWeight) {
+    currentEnemyPart += 1;
+    currentEnemyWeight = 0;
+  }
+  enemyParts[currentEnemyPart].push(enemy);
+  currentEnemyWeight += weight;
+}
+const enemyEncountersDataSource = `// Generated from enemies.ts. Run npm run generate:reference-data after changing bestiary records.\nimport type { EnemyEncounter, enemyCatalogCoverage as EnemyCatalogCoverageValue } from "./enemies.ts";\n\nexport const enemyCatalogCoverage: typeof EnemyCatalogCoverageValue = ${JSON.stringify(enemyCatalogCoverage)};\nexport const enemyEncounters: EnemyEncounter[] = ${JSON.stringify(enemyEncounters)};\n`;
+await writeFile(new URL("../src/data/enemyEncountersData.ts", import.meta.url), enemyEncountersDataSource);
+for (let index = 0; index < ENEMY_PART_COUNT; index += 1) {
+  const partNumber = index + 1;
+  const partSource = `// Generated from enemies.ts. Run npm run generate:reference-data after changing bestiary records.\nimport type { EnemyRecord } from "./enemies.ts";\n\nexport const enemyRecordsPart${partNumber}: EnemyRecord[] = ${JSON.stringify(enemyParts[index])};\n`;
+  await writeFile(new URL(`../src/data/enemyRecordsPart${partNumber}.ts`, import.meta.url), partSource);
+}
+const chocographRewardPaths = itemAcquisitionPaths.filter((path) =>
+  path.method === "chocograph" &&
+  path.itemId !== "game-item.chocograph-piece" &&
+  !path.itemId.startsWith("game-item.chocograph-"),
+);
+const chocographRewardItemIds = new Set(chocographRewardPaths.map((path) => path.itemId));
+const chocographRewardItems = gameItems
+  .filter((item) => chocographRewardItemIds.has(item.id))
+  .map(({ id, name }) => ({ id, name }));
+const chocographRewardsIndexSource = `// Generated from items.ts. Run npm run generate:reference-data after changing Chocograph item reward paths.\nimport type { GameItem, ItemAcquisitionPath } from "./items.ts";\n\nexport type ChocographRewardItem = Pick<GameItem, "id" | "name">;\nexport const chocographRewardItems: ChocographRewardItem[] = ${JSON.stringify(chocographRewardItems)};\nexport const chocographRewardPaths: ItemAcquisitionPath[] = ${JSON.stringify(chocographRewardPaths)};\n`;
+await writeFile(new URL("../src/data/chocographRewardsIndex.ts", import.meta.url), chocographRewardsIndexSource);
+
+const summonAbilityNames = new Set([
+  "Shiva", "Ifrit", "Ramuh", "Atomos", "Odin", "Leviathan", "Bahamut", "Ark",
+  "Carbuncle", "Fenrir", "Phoenix", "Madeen",
+]);
+const summonEquipmentNames = new Set(
+  actionAbilityMastery
+    .filter((entry) => summonAbilityNames.has(entry.abilityName))
+    .map((entry) => entry.equipmentNames[0])
+    .filter(Boolean),
+);
+const summonItems = gameItems.filter((item) => summonEquipmentNames.has(item.name));
+const summonItemIds = new Set(summonItems.map((item) => item.id));
+const summonItemPaths = itemAcquisitionPaths.filter((path) => summonItemIds.has(path.itemId));
+const summonEnemyIds = new Set(summonItemPaths.map((path) => path.enemyId).filter(Boolean));
+const summonEnemyNames = Object.fromEntries(
+  enemyRecords.filter((enemy) => summonEnemyIds.has(enemy.id)).map((enemy) => [enemy.id, enemy.name]),
+);
+const summonReferenceIndexSource = `// Generated from items.ts, enemies.ts, and abilityMastery.ts. Run npm run generate:reference-data after changing summon learning items or routes.\nimport type { GameItem, ItemAcquisitionPath } from "./items.ts";\n\nexport const summonItems: GameItem[] = ${JSON.stringify(summonItems)};\nexport const summonItemPaths: ItemAcquisitionPath[] = ${JSON.stringify(summonItemPaths)};\nexport const summonEnemyNames: Record<string, string> = ${JSON.stringify(summonEnemyNames)};\n`;
+await writeFile(new URL("../src/data/summonReferenceIndex.ts", import.meta.url), summonReferenceIndexSource);
 console.log(
   `Generated item enemy index (${itemEnemyRecords.length} enemies, ${itemEnemyEncounters.length} encounters), Blue Magic teacher index (${blueMagicTeachersByAbility.size} spells), and ability equipment index (${abilityEquipmentClaimRecords.length} claims, ${abilityEquipmentItems.length} items, ${actionAbilityRouteSummaries.length} route summaries).`,
 );

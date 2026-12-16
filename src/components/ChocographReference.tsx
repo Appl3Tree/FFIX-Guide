@@ -2,14 +2,14 @@ import { Check, ChevronDown, ExternalLink, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { chocographCatalogSourceIds, chocographMapObjectiveId, chocographMaps } from "../data/chocobo";
 import { guideAreas, objectives } from "../data/guide";
-import { gameItems, itemAcquisitionPaths } from "../data/items";
+import { chocographRewardItems, chocographRewardPaths } from "../data/chocographRewardsIndex";
 import { sourceLinks } from "../data/sourceLinks";
 import { tetraMasterCards } from "../data/tetraMasterCards";
 import { objectiveAppliesToProfile, type PlaythroughProfile } from "../domain/progress";
 
-const itemById = new Map(gameItems.map((item) => [item.id, item] as const));
+const itemById = new Map(chocographRewardItems.map((item) => [item.id, item] as const));
 
-function rewardMapNumber(path: (typeof itemAcquisitionPaths)[number]) {
+function rewardMapNumber(path: (typeof chocographRewardPaths)[number]) {
   const description = `${path.id} ${path.conditions ?? ""}`;
   const number = description.match(/chocograph\s*#?\s*(\d+)/i)?.[1];
   if (number) return Number(number);
@@ -17,11 +17,7 @@ function rewardMapNumber(path: (typeof itemAcquisitionPaths)[number]) {
   return chocographMaps.find((map) => lowerDescription.includes(map.slug))?.number;
 }
 
-const itemRewardPaths = itemAcquisitionPaths.filter((path) =>
-  path.method === "chocograph" &&
-  path.itemId !== "game-item.chocograph-piece" &&
-  !path.itemId.startsWith("game-item.chocograph-"),
-);
+const itemRewardPaths = chocographRewardPaths;
 
 const chocographRewardIndex = new Map(chocographMaps.map((map) => {
   const cards = tetraMasterCards.filter((card) => {

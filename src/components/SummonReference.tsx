@@ -2,8 +2,8 @@ import { useMemo, useState } from "react";
 import { ChevronDown, ExternalLink, Search } from "lucide-react";
 import { actionAbilityMastery, type ActionAbilityMastery } from "../data/abilityMastery";
 import { arcs, guideAreas } from "../data/guide";
-import { enemyRecords } from "../data/enemies";
-import { gameItems, itemAcquisitionPaths, type GameItem, type ItemAcquisitionPath } from "../data/items";
+import type { GameItem, ItemAcquisitionPath } from "../data/items";
+import { summonEnemyNames, summonItemPaths, summonItems } from "../data/summonReferenceIndex";
 import { sourceLinks } from "../data/sourceLinks";
 import type { PlaythroughProfile } from "../domain/progress";
 
@@ -12,11 +12,10 @@ const summonNames = new Set([
   "Carbuncle", "Fenrir", "Phoenix", "Madeen",
 ]);
 
-const itemByName = new Map<string, GameItem>(gameItems.map((item) => [item.name, item]));
+const itemByName = new Map<string, GameItem>(summonItems.map((item) => [item.name, item]));
 const sourceById = new Map<string, (typeof sourceLinks)[number]>(sourceLinks.map((source) => [source.id, source] as const));
 const chapterById = new Map(guideAreas.map((chapter) => [chapter.id, chapter] as const));
 const arcById = new Map(arcs.map((arc) => [arc.id, arc] as const));
-const enemyById = new Map(enemyRecords.map((enemy) => [enemy.id, enemy] as const));
 
 const methodLabels: Record<ItemAcquisitionPath["method"], string> = {
   "starting-inventory": "Starting inventory",
@@ -69,7 +68,7 @@ const summonRecords: SummonRecord[] = [...new Set(actionAbilityMastery
     .filter((entry) => entry.abilityName === name)
     .map((mastery) => {
       const item = itemByName.get(mastery.equipmentNames[0] ?? "");
-      const routes = item ? itemAcquisitionPaths.filter((path) => path.itemId === item.id) : [];
+      const routes = item ? summonItemPaths.filter((path) => path.itemId === item.id) : [];
       return { mastery, item, routes };
     });
   const searchText = [
@@ -84,7 +83,7 @@ const summonRecords: SummonRecord[] = [...new Set(actionAbilityMastery
       ...(item?.sourceIds.map((id) => sourceById.get(id)?.title ?? id) ?? []),
       ...routes.flatMap((path) => {
         const chapter = chapterById.get(path.chapterId);
-        const enemy = path.enemyId ? enemyById.get(path.enemyId) : undefined;
+        const enemyName = path.enemyId ? summonEnemyNames[path.enemyId] : undefined;
         return [
           methodLabels[path.method],
           availabilityLabels[path.availability],
@@ -92,7 +91,7 @@ const summonRecords: SummonRecord[] = [...new Set(actionAbilityMastery
           path.conditions ?? "",
           path.notes ?? "",
           chapter?.title ?? path.chapterId,
-          enemy?.name ?? "",
+          enemyName ?? "",
           ...path.sourceIds.map((id) => sourceById.get(id)?.title ?? id),
         ];
       }),
@@ -114,7 +113,7 @@ function SourceLinks({ sourceIds, label }: { sourceIds: string[]; label: string 
 
 function acquisitionTitle(path: ItemAcquisitionPath) {
   if (path.shopName) return path.shopName;
-  if (path.enemyId) return enemyById.get(path.enemyId)?.name ?? methodLabels[path.method];
+  if (path.enemyId) return summonEnemyNames[path.enemyId] ?? methodLabels[path.method];
   return methodLabels[path.method];
 }
 

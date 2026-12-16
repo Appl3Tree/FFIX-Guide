@@ -143,10 +143,48 @@ test("backup parsing rejects malformed or unsupported files before restoration",
   const profile = source.profiles[0];
   assert.equal(parseProgressBackup({}), null);
   assert.equal(parseProgressBackup({ ...source, profiles: [] }), null);
+  assert.equal(parseProgressBackup({ ...source, deviceId: "d".repeat(121) }), null);
   assert.equal(parseProgressBackup({ ...source, profiles: [{ id: profile.id, name: profile.name }] }), null);
   assert.equal(parseProgressBackup({ ...source, profiles: [profile, profile] }), null);
+  assert.equal(parseProgressBackup({
+    ...source,
+    profiles: Array.from({ length: 101 }, (_, index) => ({ ...profile, id: `profile-${index}`, name: `Run ${index}` })),
+    selectedProfileId: "profile-0",
+  }), null);
   assert.equal(parseProgressBackup({ ...source, selectedProfileId: "missing-profile" }), null);
   assert.equal(parseProgressBackup({ ...source, schemaVersion: source.schemaVersion + 1 }), null);
+});
+
+test("normalization strips non-finite marks, negative revisions, duplicate profiles, and oversized device IDs", () => {
+  const source = createDefaultLibrary(10);
+  const corrupted = {
+    ...source,
+    deviceId: "   ",
+    profiles: [
+      {
+        ...source.profiles[0],
+        playtimeSeconds: -50,
+        createdAt: Number.NaN,
+        marks: {
+          valid: { complete: true, updatedAt: 50, deviceId: "dev", revision: 2 },
+          negativeRev: { complete: false, updatedAt: 60, deviceId: "dev", revision: -3 },
+          nanTimestamp: { complete: true, updatedAt: Number.NaN, deviceId: "dev", revision: 1 },
+          oversizedDevice: { complete: true, updatedAt: 70, deviceId: "x".repeat(121), revision: 1 },
+        },
+      },
+      { ...source.profiles[0], name: "Duplicate ID" },
+      { ...source.profiles[0], id: "   ", name: "Blank ID" },
+    ],
+  };
+  const normalized = normalizeLibrary(corrupted);
+  assert.ok(normalized.deviceId.trim().length > 0 && normalized.deviceId.length <= 120);
+  assert.equal(normalized.profiles.length, 1);
+  assert.equal(normalized.profiles[0].playtimeSeconds, null);
+  assert.ok(Number.isFinite(normalized.profiles[0].createdAt));
+  assert.equal(normalized.profiles[0].marks.valid.revision, 2);
+  assert.equal(normalized.profiles[0].marks.negativeRev.revision, 0);
+  assert.equal("nanTimestamp" in normalized.profiles[0].marks, false);
+  assert.equal("oversizedDevice" in normalized.profiles[0].marks, false);
 });
 
 test("normalization preserves precise and legacy platform choices", () => {

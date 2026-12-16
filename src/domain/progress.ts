@@ -99,12 +99,16 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 function normalizeMark(value: unknown): ProgressMark | null {
   if (!isRecord(value) || typeof value.complete !== "boolean") return null;
-  if (typeof value.updatedAt !== "number" || typeof value.deviceId !== "string") return null;
+  if (typeof value.updatedAt !== "number" || !Number.isFinite(value.updatedAt)) return null;
+  if (typeof value.deviceId !== "string" || value.deviceId.length > 120) return null;
+  const revision = typeof value.revision === "number" && Number.isInteger(value.revision) && value.revision >= 0
+    ? value.revision
+    : 0;
   return {
     complete: value.complete,
     updatedAt: value.updatedAt,
     deviceId: value.deviceId,
-    revision: typeof value.revision === "number" ? value.revision : 0,
+    revision,
   };
 }
 
@@ -117,9 +121,15 @@ function normalizeCustomCategories(value: unknown): ObjectiveCategory[] {
 export function normalizeLibrary(value: unknown): ProgressLibrary {
   const fallback = createDefaultLibrary();
   if (!isRecord(value) || !Array.isArray(value.profiles)) return fallback;
-  const deviceId = typeof value.deviceId === "string" ? value.deviceId : fallback.deviceId;
+  const deviceId = typeof value.deviceId === "string" && value.deviceId.trim().length > 0 && value.deviceId.length <= 120
+    ? value.deviceId
+    : fallback.deviceId;
+  const seenProfileIds = new Set<string>();
   const profiles = value.profiles.filter(isRecord).flatMap((raw): PlaythroughProfile[] => {
-    if (typeof raw.id !== "string" || typeof raw.name !== "string") return [];
+    if (seenProfileIds.size >= 100) return [];
+    if (typeof raw.id !== "string" || raw.id.trim().length === 0 || raw.id.length > 180 || seenProfileIds.has(raw.id)) return [];
+    if (typeof raw.name !== "string" || raw.name.trim().length === 0 || raw.name.length > 80) return [];
+    seenProfileIds.add(raw.id);
     const marks = isRecord(raw.marks)
       ? Object.fromEntries(Object.entries(raw.marks).flatMap(([id, mark]) => {
           const normalized = normalizeMark(mark);
@@ -143,8 +153,8 @@ export function normalizeLibrary(value: unknown): ProgressLibrary {
             : [],
         ))
       : {};
-    const createdAt = typeof raw.createdAt === "number" ? raw.createdAt : Date.now();
-    const updatedAt = typeof raw.updatedAt === "number" ? raw.updatedAt : createdAt;
+    const createdAt = typeof raw.createdAt === "number" && Number.isFinite(raw.createdAt) ? raw.createdAt : Date.now();
+    const updatedAt = typeof raw.updatedAt === "number" && Number.isFinite(raw.updatedAt) ? raw.updatedAt : createdAt;
     return [{
       id: raw.id,
       name: raw.name,
@@ -153,7 +163,7 @@ export function normalizeLibrary(value: unknown): ProgressLibrary {
       route,
       platform,
       currentAreaId: typeof raw.currentAreaId === "string" ? raw.currentAreaId : null,
-      playtimeSeconds: typeof raw.playtimeSeconds === "number" ? raw.playtimeSeconds : null,
+      playtimeSeconds: typeof raw.playtimeSeconds === "number" && Number.isFinite(raw.playtimeSeconds) && raw.playtimeSeconds >= 0 ? raw.playtimeSeconds : null,
       routeCheckpointTimes,
       acknowledgedWarnings,
       marks,
@@ -176,15 +186,18 @@ export function parseProgressBackup(value: unknown): ProgressLibrary | null {
     || value.schemaVersion > LIBRARY_SCHEMA_VERSION
     || typeof value.deviceId !== "string"
     || !value.deviceId.trim()
+    || value.deviceId.length > 120
     || typeof value.selectedProfileId !== "string"
     || !Array.isArray(value.profiles)
-    || value.profiles.length === 0) return null;
+    || value.profiles.length === 0
+    || value.profiles.length > 100) return null;
 
   const profileIds = new Set<string>();
   for (const raw of value.profiles) {
     if (!isRecord(raw)
       || typeof raw.id !== "string"
       || !raw.id.trim()
+      || raw.id.length > 180
       || typeof raw.name !== "string"
       || !raw.name.trim()
       || raw.name.trim().length > 40

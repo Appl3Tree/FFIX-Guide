@@ -1,11 +1,17 @@
 import { useMemo, useState } from "react";
 import { Check, ChevronDown, ExternalLink, Search } from "lucide-react";
-import { enemyCatalogCoverage, enemyEncounters, enemyRecords, type EnemyFact, type EnemyRecord } from "../data/enemies";
+import type { EnemyFact, EnemyRecord } from "../data/enemies";
+import { enemyCatalogCoverage, enemyEncounters } from "../data/enemyEncountersData";
+import { enemyRecordsPart1 } from "../data/enemyRecordsPart1";
+import { enemyRecordsPart2 } from "../data/enemyRecordsPart2";
+import { enemyRecordsPart3 } from "../data/enemyRecordsPart3";
 import { arcs, guideAreas, missables, objectives, type MissableRecord } from "../data/guide";
 import { sourceLinks } from "../data/sourceLinks";
 import { enemyLootItemNames } from "../data/enemyLootNames";
 import { objectiveAppliesToProfile, type PlaythroughProfile } from "../domain/progress";
 import type { AppView } from "../domain/navigation";
+
+const enemyRecords: EnemyRecord[] = [...enemyRecordsPart1, ...enemyRecordsPart2, ...enemyRecordsPart3];
 
 function enemyChapterScope(areaId: string) {
   const area = guideAreas.find((chapter) => chapter.id === areaId);
