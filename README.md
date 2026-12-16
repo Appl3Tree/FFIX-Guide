@@ -107,7 +107,7 @@ For local development, copy the required values from your Firebase web app into 
 
 `.github/workflows/deploy.yml` validates pull requests and deploys the `main` branch to GitHub Pages. It runs lint, unit tests, data audit, and production build before uploading `dist/`; the committed Vite base path is `/FFIX-Guide/` and `postbuild` creates the SPA fallback.
 
-The public repository is at `https://github.com/Appl3Tree/FFIX-Guide` and the expected Pages URL is `https://appl3tree.github.io/FFIX-Guide/`. GitHub Actions is selected as the publishing source. The latest pre-fix run failed only because the ability-index regression test omitted the generated claim verification/conflict fields; the deployment workflow itself completed checkout, dependency installation, and lint. This repair restores the test’s canonical generated-record comparison; inspect the next `main` run for the final artifact/deployment result.
+The public repository is at `https://github.com/Appl3Tree/FFIX-Guide` and the deployed guide is available at `https://appl3tree.github.io/FFIX-Guide/`. GitHub Actions is selected as the publishing source. Workflow run [#49714641268](https://github.com/Appl3Tree/FFIX-Guide/actions/runs/49714641268) passed checkout, `npm ci`, lint, all 341 unit tests, production build, artifact upload, and `deploy-pages`; the deployed URL returned the guide’s Playthrough Setup surface. Production Firebase values, sign-in, and multi-device behavior remain separately unverified.
 
 ## Architecture
 

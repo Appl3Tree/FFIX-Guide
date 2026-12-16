@@ -1,4 +1,4 @@
-**Latest B11 GitHub Pages Actions repair (2026-12-16):** The workflow already follows GitHub Pages' custom Actions sequence. The latest remote run stopped at a stale generated-ability-index test before build/artifact/deploy. Its expectation now includes canonical `verification` and optional `sourceConflict` fields; next `main` run must establish successful remote deployment.
+**Latest B11 GitHub Pages Actions deployment (2026-12-16):** Verified remote workflow run `49714641268` on `dd584d995a`: checkout, install, lint, all 341 tests, build, Pages artifact upload, and deploy all passed. The public URL returned the Playthrough Setup surface. Production Firebase configuration/Auth and multi-device acceptance remain separate open work.
 
 **Latest B04 Cour89 Ice Cavern boss stat cross-check (2026-12-15):** Individual Cour89 pages independently match Black Waltz 1's 339-Gil and Sealion's 0-AP/0-Gil GameFAQs alternatives. Conflicting Final Fantasy Wiki values remain disputed; Cour89's numeric loot ordering is not mapped onto GameFAQs rarity labels or used to assert release parity. Total sources: 872.
 

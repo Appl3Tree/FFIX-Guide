@@ -1,4 +1,4 @@
-**Latest B11 GitHub Pages Actions repair (2026-12-16):** Investigated the failed `a2ba62e` deployment run through GitHub's public API: checkout, `npm ci`, and lint passed; `npm test` failed before build/upload/deploy because its ability-index expected obsolete three-field records. Updated the comparison to the generator's verification/conflict-aware shape. Push and inspect the resulting Pages run.
+**Latest B11 GitHub Pages Actions deployment (2026-12-16):** Pushed the test-contract repair and confirmed remote run `49714641268` succeeds through `deploy-pages`. GitHub Pages now serves the guide at `https://appl3tree.github.io/FFIX-Guide/`; the deployed root returned Playthrough Setup. No Firebase production configuration was asserted.
 
 **Latest B04 Cour89 Ice Cavern boss stat cross-check (2026-12-15):** Registered direct Cour89 Black Waltz 1 and Sealion boss tables and linked them only to matching scalar conflicts: 339 Gil; 0 AP/0 Gil. Preserved the Final Fantasy Wiki alternatives and GameFAQs loot-tier labels; no source role was widened.
 
