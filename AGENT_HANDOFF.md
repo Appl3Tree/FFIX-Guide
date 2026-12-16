@@ -2,7 +2,9 @@
 
 - **As of:** 2026-12-16
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** OpaTil Enemies Lists 1/3/5 disputed-stat cross-check (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 915 sources)
+- **Latest content/QA milestone:** Drslice five-enemy disputed-stat cross-check (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 920 sources)
+
+**Latest B04 Drslice disputed-stat cross-check (2026-12-16):** Directly read five Drslice enemy pages (`enemy/102`, `enemy/146`, `enemy/164`, `enemy/93`, `enemy/128`) and attached them strictly as stat-only corroboration for five previously single-source disputed claims: opening Masked Man 805 Gil, Steiner stage rematch 0 Gil (plus 167 HP), Valia Pira 12,119 HP, Kraken Left Tentacle 18,169 HP (plus 0 Gil), and Kraken Right Tentacle 18,168 HP (plus 0 Gil). Directly read `enemy/24` (Behemoth) explicitly notes Treno's arena Behemoth awards no EXP/AP/Gil/items/cards, so it was not attached to EliteGrindLab's 53,168-EXP arena claim. Drslice prints no AP field; loot and release boundaries are unchanged. Total sources: 920.
 
 **Latest B04 OpaTil Enemies Lists 1/3/5 conflict cross-check (2026-12-16):** Directly read OpaTil's Enemies Lists 1–5 (`mons01.html`–`mons05.html`) and registered Lists 1, 3, and 5 strictly for 11 previously single-source disputed claims (plus Armodullahan 818 HP): Steiner stage rematch 167 HP/355 Gil, Haagen 33 HP/72 Gil, Weimar 38 HP/73 Gil, Prison Cage (Vivi) 513 HP, Sand Golem 342 HP, Armodullahan 809 EXP (and 818 HP), Tonberry 7,886 HP, and Middle Mover 7,352 HP (uniquely matched via 2,064 MP). OpaTil's Prison Cage 2nd AP 0 / EXP 3 column swap, stage-rematch/Armodullahan 0 AP against blank wiki fields, formation AP ranges (1–2/2–3/3–4), and Left/Right Mover records remain untouched. Loot tiers and release boundaries are unchanged. Total sources: 915.
 

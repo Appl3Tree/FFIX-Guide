@@ -1451,6 +1451,36 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://www.drslice.com/games/ff9/enemy/177"
   },
   {
+    "id": "drslice-masked-man",
+    "title": "Masked Man — enemy data",
+    "publisher": "Drslice",
+    "url": "https://www.drslice.com/games/ff9/enemy/102"
+  },
+  {
+    "id": "drslice-steiner-stage-rematch",
+    "title": "Steiner (II) — enemy data",
+    "publisher": "Drslice",
+    "url": "https://www.drslice.com/games/ff9/enemy/146"
+  },
+  {
+    "id": "drslice-valia-pira",
+    "title": "Valia Pira — enemy data",
+    "publisher": "Drslice",
+    "url": "https://www.drslice.com/games/ff9/enemy/164"
+  },
+  {
+    "id": "drslice-kraken-left-tentacle",
+    "title": "Left Tentacle — enemy data",
+    "publisher": "Drslice",
+    "url": "https://www.drslice.com/games/ff9/enemy/93"
+  },
+  {
+    "id": "drslice-kraken-right-tentacle",
+    "title": "Right Tentacle — enemy data",
+    "publisher": "Drslice",
+    "url": "https://www.drslice.com/games/ff9/enemy/128"
+  },
+  {
     "id": "cour89-friendly-jabberwock",
     "title": "Jabberwock (Friendly) — monster data",
     "publisher": "Cour89 Final Fantasy IX Complete Guide",

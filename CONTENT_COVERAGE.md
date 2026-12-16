@@ -2,6 +2,8 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** The advanced-route view now distinguishes one published sword-only route's optional-ATE skip policy from a general Excalibur II requirement. Movie Critic and release-timer compatibility remain unresolved. Total sources: 873.
 
+**Latest B04 Drslice disputed-stat cross-check (2026-12-16):** Five directly read Drslice pages corroborate opening Masked Man 805 Gil, Steiner stage rematch 0 Gil (and 167 HP), Valia Pira 12,119 HP, and Kraken Left/Right Tentacle 18,169/18,168 HP (and 0 Gil). Treno arena Behemoth's no-EXP note keeps `enemy/24` out of the 53,168-EXP arena conflict. Total sources: 920.
+
 **Latest B04 OpaTil Enemies Lists 1/3/5 conflict cross-check (2026-12-16):** Eleven previously single-source disputed enemy claims (Steiner rematch/Haagen/Weimar HP & Gil, Prison Cage Vivi 513 HP, Sand Golem 342 HP, Armodullahan 809 EXP, Tonberry 7,886 HP, Middle Mover 7,352 HP) plus Armodullahan 818 HP gain direct OpaTil support. Formation AP ranges, Prison Cage 2nd's AP/EXP swap, and Left/Right Mover boundaries stay strict. Total sources: 915.
 
 **Latest B04 OpaTil Bosses List 2 conflict cross-check (2026-12-16):** Silver Dragon 34,055 HP and Kraken 59,496 HP/8,628 Gil alternatives gain direct support. Valia Pira 22,119 HP remains unmodeled counterevidence. Total sources: 912.

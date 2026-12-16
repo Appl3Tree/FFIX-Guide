@@ -19179,6 +19179,22 @@ if (opatilEnemyListConflictExpectations.some(([enemyId, field, value, existingSo
   enemyRecords.find((enemy) => enemy.id === "enemy.prison-cage-vivi")?.stats.some((stat) => (stat.field === "AP" || stat.field === "EXP") && stat.sourceIds.includes("opatil-enemies-list-1"))) {
   errors.push("OpaTil Enemies Lists 1/3/5 must corroborate exact disputed scalars while keeping Middle Mover (2,064 MP) and Prison Cage 2nd AP/EXP boundaries strict.");
 }
+const drsliceDisputedConflictExpectations = [
+  ["enemy.masked-man-opening", "Gil", 805, "ffwiki-masked-man", "drslice-masked-man"],
+  ["enemy.steiner-stage-rematch", "HP", 167, "ffwiki-steiner-stage-rematch", "drslice-steiner-stage-rematch"],
+  ["enemy.steiner-stage-rematch", "Gil", 0, "cour89-steiner-stage-rematch", "drslice-steiner-stage-rematch"],
+  ["enemy.valia-pira", "HP", 12119, "jegged-returning-desert-palace", "drslice-valia-pira"],
+  ["enemy.kraken-left-tentacle", "HP", 18169, "rpgclassics-kraken-bestiary", "drslice-kraken-left-tentacle"],
+  ["enemy.kraken-left-tentacle", "Gil", 0, "gamefaqs-monster-list-20490", "drslice-kraken-left-tentacle"],
+  ["enemy.kraken-right-tentacle", "HP", 18168, "rpgclassics-kraken-bestiary", "drslice-kraken-right-tentacle"],
+  ["enemy.kraken-right-tentacle", "Gil", 0, "gamefaqs-monster-list-20490", "drslice-kraken-right-tentacle"],
+] as const;
+if (drsliceDisputedConflictExpectations.some(([enemyId, field, value, existingSourceId, drsliceSourceId]) => {
+  const claim = enemyRecords.find((enemy) => enemy.id === enemyId)?.stats.find((stat) => stat.field === field && stat.value === value);
+  return claim?.verification !== "disputed" || !claim.sourceIds.includes(existingSourceId) || !claim.sourceIds.includes(drsliceSourceId);
+})) {
+  errors.push("Directly read Drslice enemy pages must corroborate exact disputed Masked Man, Steiner stage rematch, Valia Pira, and Kraken tentacle scalar claims without altering competing alternatives.");
+}
 const cour89OrdinaryConflictExpectations = [
   ["enemy.carve-spider", "HP", 123, "ffwiki-carve-spider", "cour89-carve-spider"],
   ["enemy.gigan-toad-b", "EXP", 178, "ffwiki-gigan-toad", "cour89-gigan-toad-a"],

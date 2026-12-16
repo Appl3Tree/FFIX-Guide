@@ -2603,7 +2603,7 @@ const desertPalaceEnemyRecords: EnemyRecord[] = [
     stats: [
       { field: "level", value: 36, sourceIds: [...desertPalaceBossTableSources, "jegged-returning-desert-palace"], verification: "cross-checked" },
       { field: "HP", value: 12120, sourceIds: desertPalaceBossTableSources, verification: "disputed" },
-      { field: "HP", value: 12119, sourceIds: ["jegged-returning-desert-palace"], verification: "disputed" },
+      { field: "HP", value: 12119, sourceIds: ["jegged-returning-desert-palace", "drslice-valia-pira"], verification: "disputed" },
       { field: "MP", value: 9999, sourceIds: desertPalaceBossTableSources, verification: "cross-checked" },
       { field: "EXP", value: 0, sourceIds: desertPalaceBossTableSources, verification: "cross-checked" },
       { field: "AP", value: 11, sourceIds: desertPalaceBossTableSources, verification: "cross-checked" },
@@ -2637,7 +2637,7 @@ const desertPalaceEnemyRecords: EnemyRecord[] = [
     ],
     preparationGuidance: valiaPiraPreparationGuidance,
     routeObjectiveIds: [valiaPiraObjectiveId],
-    notes: ["GameFAQs and the older PAL Monster List report 12,120 HP; Jegged reports 12,119, so both values remain disputed. OpaTil Bosses List 2 instead reports 22,119 HP; that single-publisher outlier remains documented but unmodeled pending independent corroboration. The GameFAQs walkthrough reports both Wind and Water weakness, while the older PAL Monster List reports Wind weakness and Water as normal. Steal rows are all Nothing; the boss has an Elixir always-drop slot and Ether in the three chance-based drop slots."],
+    notes: ["GameFAQs and the older PAL Monster List report 12,120 HP; Jegged and Drslice report 12,119, so both values remain disputed. OpaTil Bosses List 2 instead reports 22,119 HP; that single-publisher outlier remains documented but unmodeled pending independent corroboration. The GameFAQs walkthrough reports both Wind and Water weakness, while the older PAL Monster List reports Wind weakness and Water as normal. Steal rows are all Nothing; the boss has an Elixir always-drop slot and Ether in the three chance-based drop slots."],
   }, desertPalaceChapterId, valiaPiraPreparationSources),
 ];
 
@@ -5694,10 +5694,10 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     stats: [
       { field: "level", value: 71, sourceIds: ["gamefaqs-monster-list-20490", "ffwiki-kraken-left-tentacle"], verification: "cross-checked" },
       { field: "HP", value: 10001, sourceIds: ["gamefaqs-memoria-71891", "gamefaqs-monster-list-20490", "ffwiki-kraken-left-tentacle", "cour89-monster-index"], verification: "disputed" },
-      { field: "HP", value: 18169, sourceIds: ["rpgclassics-kraken-bestiary"], verification: "disputed" },
+      { field: "HP", value: 18169, sourceIds: ["rpgclassics-kraken-bestiary", "drslice-kraken-left-tentacle"], verification: "disputed" },
       ...crossCheckedStats([["MP", 3339], ["EXP", 0]], ["gamefaqs-monster-list-20490", "ffwiki-kraken-left-tentacle"]),
       { field: "AP", value: 0, sourceIds: ["gamefaqs-monster-list-20490", "cour89-monster-index"], verification: "cross-checked" },
-      { field: "Gil", value: 0, sourceIds: ["gamefaqs-monster-list-20490", "cour89-monster-index"], verification: "disputed" },
+      { field: "Gil", value: 0, sourceIds: ["gamefaqs-monster-list-20490", "cour89-monster-index", "drslice-kraken-left-tentacle"], verification: "disputed" },
       { field: "Gil", value: 4386, sourceIds: ["ffwiki-kraken-left-tentacle"], verification: "disputed" },
     ],
     steals: [
@@ -5723,7 +5723,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     strategies: [],
     routeObjectiveIds: [],
     notes: [
-      "GameFAQs, Final Fantasy Wiki, and Cour89 list 10,001 HP (Final Fantasy Wiki footnotes 18,169 programmed HP with an early AI-script KO), while RPGClassics lists 18,169 HP. Gil also conflicts between the Monster List/Cour89 value of 0 and Final Fantasy Wiki's 4,386. Cour89 independently matches GameFAQs' exact 0 AP. Preserve both HP and Gil values pending direct verification.",
+      "GameFAQs, Final Fantasy Wiki, and Cour89 list 10,001 HP (Final Fantasy Wiki footnotes 18,169 programmed HP with an early AI-script KO), while RPGClassics and Drslice list 18,169 HP. Gil also conflicts between the Monster List/Cour89/Drslice value of 0 and Final Fantasy Wiki's 4,386. Cour89 independently matches GameFAQs' exact 0 AP. Preserve both HP and Gil values pending direct verification.",
       "The older GameFAQs monster list and Opa-Til give the Left Tentacle a Common Elixir steal; Opa-Til lists a 100% table rate. The current GameFAQs walkthrough reports a Common Elixir steal with shared tentacle details but does not print side-specific tables. The PAL PlayStation Monster List shows all four item-drop tiers blank for this tentacle; modern-release behavior is not verified.",
     ],
   }, [...memoriaTentacleSources, "ffwiki-kraken-left-tentacle", "cour89-monster-index"]),
@@ -5734,10 +5734,10 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     stats: [
       { field: "level", value: 71, sourceIds: ["gamefaqs-monster-list-20490", "ffwiki-kraken-right-tentacle"], verification: "cross-checked" },
       { field: "HP", value: 10001, sourceIds: ["gamefaqs-memoria-71891", "gamefaqs-monster-list-20490", "ffwiki-kraken-right-tentacle", "cour89-monster-index"], verification: "disputed" },
-      { field: "HP", value: 18168, sourceIds: ["rpgclassics-kraken-bestiary"], verification: "disputed" },
+      { field: "HP", value: 18168, sourceIds: ["rpgclassics-kraken-bestiary", "drslice-kraken-right-tentacle"], verification: "disputed" },
       ...crossCheckedStats([["MP", 3338], ["EXP", 0]], ["gamefaqs-monster-list-20490", "ffwiki-kraken-right-tentacle"]),
       { field: "AP", value: 0, sourceIds: ["gamefaqs-monster-list-20490", "cour89-monster-index"], verification: "cross-checked" },
-      { field: "Gil", value: 0, sourceIds: ["gamefaqs-monster-list-20490", "cour89-monster-index"], verification: "disputed" },
+      { field: "Gil", value: 0, sourceIds: ["gamefaqs-monster-list-20490", "cour89-monster-index", "drslice-kraken-right-tentacle"], verification: "disputed" },
       { field: "Gil", value: 4362, sourceIds: ["ffwiki-kraken-right-tentacle"], verification: "disputed" },
     ],
     steals: [
@@ -5763,7 +5763,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     strategies: [],
     routeObjectiveIds: [],
     notes: [
-      "GameFAQs, Final Fantasy Wiki, and Cour89 list 10,001 HP (Final Fantasy Wiki footnotes 18,168 programmed HP with an early AI-script KO), while RPGClassics lists 18,168 HP. Gil also conflicts between the Monster List/Cour89 value of 0 and Final Fantasy Wiki's 4,362. Cour89 independently matches GameFAQs' exact 0 AP. Preserve both HP and Gil values pending direct verification.",
+      "GameFAQs, Final Fantasy Wiki, and Cour89 list 10,001 HP (Final Fantasy Wiki footnotes 18,168 programmed HP with an early AI-script KO), while RPGClassics and Drslice list 18,168 HP. Gil also conflicts between the Monster List/Cour89/Drslice value of 0 and Final Fantasy Wiki's 4,362. Cour89 independently matches GameFAQs' exact 0 AP. Preserve both HP and Gil values pending direct verification.",
       "The Right Tentacle's normalized Common steal is disputed: the GameFAQs Memoria walkthrough reports an Elixir steal alongside shared tentacle details but does not name a side; its older Monster List calls the Right Wing Edge slot Very Common, and RPGClassics/Opa-Til also list Wing Edge for Right. Opa-Til's 100% rate is a source-reported table value, not game-verified.",
       "The PAL PlayStation Monster List shows all four item-drop tiers blank for this tentacle; modern-release behavior is not verified.",
     ],
@@ -6007,7 +6007,7 @@ const alexandriaEnemyRecords: EnemyRecord[] = [
       ...crossCheckedStats([["MP", 223], ["EXP", 0]], ["gamefaqs-alexandria-71891", "ffwiki-masked-man"]),
       { field: "AP", value: 0, sourceIds: ["gamefaqs-alexandria-71891", "cour89-monster-index"], verification: "cross-checked" },
       { field: "Gil", value: 0, sourceIds: ["gamefaqs-alexandria-71891", "cour89-masked-man"], verification: "disputed" },
-      { field: "Gil", value: 805, sourceIds: ["ffwiki-masked-man"], verification: "disputed" },
+      { field: "Gil", value: 805, sourceIds: ["ffwiki-masked-man", "drslice-masked-man"], verification: "disputed" },
     ],
     steals: [
       sourcedLoot("common", "game-item.potion", ["gamefaqs-alexandria-71891", "ffwiki-masked-man"]),
@@ -6037,7 +6037,7 @@ const alexandriaEnemyRecords: EnemyRecord[] = [
     preparationGuidance: maskedManPreparationGuidance,
     routeObjectiveIds: ["disc-1.alexandria.masked-man-steals"],
     notes: [
-      "GameFAQs 71891, Jegged, and Final Fantasy Wiki list 188 HP, while GheddonLN's older FAQ lists 160 HP; both claims remain disputed. Final Fantasy Wiki corroborates Level 1, 223 MP, and 0 EXP but reports 805 Gil against GameFAQs' 0; AP remains unsupported by the wiki table.",
+      "GameFAQs 71891, Jegged, Final Fantasy Wiki, and Cour89 list 188 HP, while GheddonLN's older FAQ lists 160 HP; both claims remain disputed. Final Fantasy Wiki and Drslice report 805 Gil against GameFAQs/Cour89's 0; Final Fantasy Wiki corroborates Level 1, 223 MP, and 0 EXP, while AP remains unsupported by the wiki table.",
       "RPGClassics identifies the Masked Man as Baku after this encounter. Its later Crash Site fight has its own profile and different steal table.",
     ],
   }, alexandriaChapterId, [...maskedManSources, "ffwiki-masked-man", "cour89-monster-index"], ["missable.disc-1.alexandria.masked-man-steals"], ["cutoff.alexandria.masked-man-steals"]),
@@ -6096,11 +6096,11 @@ const kingLeoEnemyRecords: EnemyRecord[] = [
 const steinerStageRematchEnemyRecords: EnemyRecord[] = [
   chapterBoss({
     id: "enemy.steiner-stage-rematch", name: "Steiner (Prima Vista stage rematch)", encounterIds: ["encounter.alexandria.steiner-stage-rematch"],
-    stats: [...crossCheckedStats([["level", 1], ["MP", 620], ["EXP", 0]], ["ffwiki-steiner-stage-rematch", "cour89-steiner-stage-rematch"]), { field: "HP", value: 167, sourceIds: ["ffwiki-steiner-stage-rematch", "opatil-enemies-list-1"], verification: "disputed" }, { field: "HP", value: 168, sourceIds: ["cour89-steiner-stage-rematch"], verification: "disputed" }, { field: "Gil", value: 355, sourceIds: ["ffwiki-steiner-stage-rematch", "opatil-enemies-list-1"], verification: "disputed" }, { field: "Gil", value: 0, sourceIds: ["cour89-steiner-stage-rematch"], verification: "disputed" }],
+    stats: [...crossCheckedStats([["level", 1], ["MP", 620], ["EXP", 0]], ["ffwiki-steiner-stage-rematch", "cour89-steiner-stage-rematch"]), { field: "HP", value: 167, sourceIds: ["ffwiki-steiner-stage-rematch", "opatil-enemies-list-1", "drslice-steiner-stage-rematch"], verification: "disputed" }, { field: "HP", value: 168, sourceIds: ["cour89-steiner-stage-rematch"], verification: "disputed" }, { field: "Gil", value: 355, sourceIds: ["ffwiki-steiner-stage-rematch", "opatil-enemies-list-1"], verification: "disputed" }, { field: "Gil", value: 0, sourceIds: ["cour89-steiner-stage-rematch", "drslice-steiner-stage-rematch"], verification: "disputed" }],
     steals: [], drops: [], facts: [sourcedFact("type", "Humanoid and Heavy", ["ffwiki-steiner-stage-rematch"]), sourcedFact("elemental-resistance", "Healing is absorbed; all listed attack elements take normal damage", ["ffwiki-steiner-stage-rematch"])], blueMagic: [],
     strategies: [{ title: "Defeat the two Knights, then focus Steiner", detail: "Vivi and Garnet join this stage rematch. The source-modelled Haagen and Weimar flee after physical attacks; then use ordinary attacks or Fire against Steiner. No steal, drop, or AP claim is inferred from blank table fields.", sourceIds: ["ffwiki-steiner-stage-rematch", "ffwiki-haagen-stage", "ffwiki-weimar-stage"] }],
     preparationGuidance: { levelRationale: "This Steiner form's Level 1 is a stage-enemy stat, not a party-level recommendation. Vivi and Garnet join as part of the scripted scene.", optionalGrinding: "No reviewed source recommends grinding for this scripted stage rematch.", setupAdvice: "Use physical attacks to remove Haagen and Weimar, then attack Steiner; Fire is a documented route option. Do not expect steals, drops, or an AP reward from blank table fields.", confidence: "partial", sourceIds: ["ffwiki-steiner-stage-rematch", "ffwiki-haagen-stage", "ffwiki-weimar-stage"] },
-    routeObjectiveIds: [], notes: ["Final Fantasy Wiki (#6) and Cour89 corroborate Level 1, 620 MP, 0 EXP, and empty loot while disagreeing on HP (167 on Final Fantasy Wiki/OpaTil vs. 168 on Cour89) and Gil (355 on Final Fantasy Wiki/OpaTil vs. 0 on Cour89); both conflicts remain disputed. Cour89 and OpaTil list 0 AP while Final Fantasy Wiki leaves AP blank, so no scalar AP is modeled."],
+    routeObjectiveIds: [], notes: ["Final Fantasy Wiki (#6) and Cour89 corroborate Level 1, 620 MP, 0 EXP, and empty loot while disagreeing on HP (167 on Final Fantasy Wiki/OpaTil/Drslice vs. 168 on Cour89) and Gil (355 on Final Fantasy Wiki/OpaTil vs. 0 on Cour89/Drslice); both conflicts remain disputed. Cour89 and OpaTil list 0 AP while Final Fantasy Wiki leaves AP blank, so no scalar AP is modeled."],
   }, alexandriaChapterId, ["ffwiki-steiner-stage-rematch", "cour89-steiner-stage-rematch", "ffwiki-haagen-stage", "ffwiki-weimar-stage"]),
   chapterBoss({
     id: "enemy.haagen-stage", name: "Haagen (Prima Vista stage)", encounterIds: ["encounter.alexandria.steiner-stage-rematch"],

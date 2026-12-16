@@ -228,7 +228,7 @@ test("Valia Pira preparation is shared by the bestiary and Desert Palace boss ch
   assert.equal(valiaHp12120?.verification, "disputed");
   assert.equal(valiaHp12120?.sourceIds.includes("jegged-returning-desert-palace"), false);
   assert.equal(valiaHp12119?.verification, "disputed");
-  assert.deepEqual(valiaHp12119?.sourceIds, ["jegged-returning-desert-palace"]);
+  assert.deepEqual(valiaHp12119?.sourceIds, ["jegged-returning-desert-palace", "drslice-valia-pira"]);
   assert.match(valiaPira.preparationGuidance.optionalGrinding, /No reviewed route gives a party-level target/);
   assert.match(valiaPira.preparationGuidance.setupAdvice, /collect all six bloodstones/);
   assert.match(valiaPira.preparationGuidance.setupAdvice, /Reflect or Eiko's Carbuncle/);
@@ -1392,6 +1392,24 @@ test("OpaTil Enemies Lists 1, 3, and 5 corroborate 11 previously single-source d
   }
   const prisonCageVivi = enemyRecords.find((entry) => entry.id === "enemy.prison-cage-vivi");
   assert.ok(!prisonCageVivi?.stats.some((entry) => (entry.field === "AP" || entry.field === "EXP") && entry.sourceIds.includes("opatil-enemies-list-1")));
+});
+
+test("Drslice individual enemy pages corroborate five previously single-source disputed boss/component claims", () => {
+  for (const [enemyId, field, value, existingSourceId, drsliceSourceId] of [
+    ["enemy.masked-man-opening", "Gil", 805, "ffwiki-masked-man", "drslice-masked-man"],
+    ["enemy.steiner-stage-rematch", "HP", 167, "ffwiki-steiner-stage-rematch", "drslice-steiner-stage-rematch"],
+    ["enemy.steiner-stage-rematch", "Gil", 0, "cour89-steiner-stage-rematch", "drslice-steiner-stage-rematch"],
+    ["enemy.valia-pira", "HP", 12119, "jegged-returning-desert-palace", "drslice-valia-pira"],
+    ["enemy.kraken-left-tentacle", "HP", 18169, "rpgclassics-kraken-bestiary", "drslice-kraken-left-tentacle"],
+    ["enemy.kraken-left-tentacle", "Gil", 0, "gamefaqs-monster-list-20490", "drslice-kraken-left-tentacle"],
+    ["enemy.kraken-right-tentacle", "HP", 18168, "rpgclassics-kraken-bestiary", "drslice-kraken-right-tentacle"],
+    ["enemy.kraken-right-tentacle", "Gil", 0, "gamefaqs-monster-list-20490", "drslice-kraken-right-tentacle"],
+  ]) {
+    const claim = enemyRecords.find((entry) => entry.id === enemyId)?.stats.find((entry) => entry.field === field && entry.value === value);
+    assert.equal(claim?.verification, "disputed");
+    assert.ok(claim?.sourceIds.includes(existingSourceId));
+    assert.ok(claim?.sourceIds.includes(drsliceSourceId));
+  }
 });
 
 test("Cour89 direct ordinary-enemy tables corroborate six disputed stat records without collapsing AP ranges or source-specific forms", () => {

@@ -1,3 +1,9 @@
+## Drslice five-enemy disputed-stat cross-check (2026-12-16)
+
+- Directly read Drslice's enemy index and individual pages for Masked Man (`enemy/102`), Steiner (II) (`enemy/146`), Valia Pira (`enemy/164`), Left Tentacle (`enemy/93`), Right Tentacle (`enemy/128`), and Behemoth (`enemy/24`). Drslice omits AP fields, so the 41 baseline single-source AP claims remain untouched.
+- Attached the first five pages strictly to matching disputed scalar alternatives: opening Masked Man 805 Gil, Steiner stage rematch 0 Gil (and 167 HP), Valia Pira 12,119 HP, Left Tentacle 18,169 HP (and 0 Gil), and Right Tentacle 18,168 HP (and 0 Gil).
+- Confirmed `enemy/24` explicitly notes Treno's Disk 4 Behemoth yields no EXP, AP, Gil, items, or cards, so its Memoria 53,168-EXP header was not attached to Treno arena Behemoth. Loot provenance and release boundaries are unchanged.
+
 ## OpaTil Enemies Lists 1, 3, and 5 conflict cross-check (2026-12-16)
 
 - Directly read OpaTil's English Enemies Lists 1–5 (`mons01.html`–`mons05.html`). All 41 remaining baseline single-source AP claims appear as formation ranges (`1-2`, `2-3`, `3-4`) on OpaTil and are kept uncollapsed.

@@ -2,6 +2,8 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** Registered the archived FFSKY/Etoh-21 route and surfaced its explicit optional-ATE skip instruction as route-specific compatibility evidence. Its goal is only the under-12-hour sword; do not treat it as a full-ATE incompatibility proof or an alternate stat-path schedule.
 
+**Latest B04 Drslice disputed-stat cross-check (2026-12-16):** Registered five directly read Drslice pages for Masked Man 805 Gil, Steiner rematch 0 Gil (and 167 HP), Valia Pira 12,119 HP, and Kraken Left/Right Tentacle 18,169/18,168 HP (and 0 Gil). Kept `enemy/24` out of Treno Behemoth's 53,168-EXP claim because its note confirms zero arena rewards. Total sources: 920.
+
 **Latest B04 OpaTil Enemies Lists 1/3/5 conflict cross-check (2026-12-16):** Registered Lists 1, 3, and 5 for 11 exact previously single-source disputed claims (Steiner rematch/Haagen/Weimar HP & Gil, Prison Cage Vivi 513 HP, Sand Golem 342 HP, Armodullahan 809 EXP, Tonberry 7,886 HP, Middle Mover 7,352 HP via 2,064 MP) without collapsing formation AP ranges or importing Prison Cage 2nd's AP/EXP swap. Total sources: 915.
 
 **Latest B04 OpaTil Bosses List 2 conflict cross-check (2026-12-16):** Added exact support to Silver Dragon 34,055 HP and Kraken 59,496 HP/8,628 Gil; leave Valia Pira 22,119 HP as unmodeled single-publisher counterevidence. Total sources: 912.
