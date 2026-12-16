@@ -2147,6 +2147,12 @@ export const sourceLinks: SourceLink[] = [
     "url": "http://ff9.ffsky.cn/mon_h.htm"
   },
   {
+    "id": "ffsky-monster-encyclopedia-ij",
+    "title": "Monster Encyclopedia I&J — Final Fantasy IX",
+    "publisher": "FFSKY",
+    "url": "http://ff9.ffsky.cn/mon_ij.htm"
+  },
+  {
     "id": "ffsky-monster-encyclopedia-k",
     "title": "Monster Encyclopedia K — Final Fantasy IX",
     "publisher": "FFSKY",

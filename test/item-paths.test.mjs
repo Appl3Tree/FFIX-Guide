@@ -988,7 +988,7 @@ test("Hilgigars steals link exact boss slots and preserve the Fairy Flute label 
   for (const item of expected) {
     const path = itemAcquisitionPaths.find((entry) => entry.id === item.pathId);
     const slot = enemy?.steals.find((entry) => entry.itemId === item.itemId && entry.slot === item.slot);
-    const requiredSources = new Set([...(enemy?.sourceIds ?? []), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...(enemy?.sourceIds ?? []).filter((id) => !id.startsWith("ffsky-monster-encyclopedia-")), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
 
     assert.ok(path, `${item.pathId} exists`);
     assert.equal(path?.itemId, item.itemId);
@@ -1215,7 +1215,7 @@ test("Alexandria boss item paths link exact slots across the Zorn/Thorn, Beatrix
     const relatedEncounters = enemyEncounters.filter((entry) => item.encounterIds.includes(entry.id));
     const lootTable = item.method === "steal" ? enemy?.steals : enemy?.drops;
     const slot = lootTable?.find((entry) => entry.itemId === item.itemId && entry.slot === item.slot);
-    const requiredSources = new Set([...(enemy?.sourceIds ?? []), ...relatedEncounters.flatMap((entry) => entry.sourceIds), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...(enemy?.sourceIds ?? []).filter((id) => !id.startsWith("ffsky-monster-encyclopedia-")), ...relatedEncounters.flatMap((entry) => entry.sourceIds), ...(slot?.sourceIds ?? [])]);
 
     assert.ok(path, `${item.id} exists`);
     assert.ok(slot, `${item.id} maps to a real enemy-table slot`);
@@ -1270,7 +1270,7 @@ test("Ozma item paths link all four steals and four drops to the optional boss t
     const path = itemAcquisitionPaths.find((entry) => entry.id === item.id);
     const lootTable = item.method === "steal" ? enemy?.steals : enemy?.drops;
     const slot = lootTable?.find((entry) => entry.itemId === item.itemId && entry.slot === item.slot);
-    const requiredSources = new Set([...(enemy?.sourceIds ?? []), ...relatedEncounters.flatMap((entry) => entry.sourceIds), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...(enemy?.sourceIds ?? []).filter((id) => !id.startsWith("ffsky-monster-encyclopedia-")), ...relatedEncounters.flatMap((entry) => entry.sourceIds), ...(slot?.sourceIds ?? [])]);
 
     assert.ok(path, `${item.id} exists`);
     assert.ok(slot, `${item.id} maps to a real enemy-table slot`);
@@ -1316,7 +1316,7 @@ test("final-battle steal paths link Trance Kuja and Necron to their distinct loo
     const enemy = enemyRecords.find((entry) => entry.id === item.enemyId);
     const encounter = enemyEncounters.find((entry) => entry.id === item.encounterId);
     const slot = enemy?.steals.find((entry) => entry.itemId === item.itemId && entry.slot === item.slot);
-    const requiredSources = new Set([...(enemy?.sourceIds ?? []), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...(enemy?.sourceIds ?? []).filter((id) => !id.startsWith("ffsky-monster-encyclopedia-")), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
 
     assert.ok(path, `${item.id} exists`);
     assert.ok(slot, `${item.id} maps to a real steal slot`);
@@ -2310,7 +2310,7 @@ test("Crystal World Tiamat [B] has a separate source-scoped encounter and all ei
     const path = itemAcquisitionPaths.find((entry) => entry.id === expectedPath.id);
     const lootTable = expectedPath.method === "steal" ? enemy.steals : enemy.drops;
     const slot = lootTable.find((entry) => entry.itemId === expectedPath.itemId && entry.slot === expectedPath.slot);
-    const requiredSources = new Set([...(enemy.sourceIds ?? []), ...(encounter.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...(enemy.sourceIds ?? []).filter((id) => !id.startsWith("ffsky-monster-encyclopedia-")), ...(encounter.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
 
     assert.ok(path, `${expectedPath.id} exists`);
     assert.ok(slot, `${expectedPath.id} matches an enemy loot slot`);
@@ -2416,7 +2416,7 @@ test("Nova Dragon item paths link its Grand Armor steal and Always Wing Edge dro
     const path = itemAcquisitionPaths.find((entry) => entry.id === expectedPath.id);
     const lootTable = expectedPath.method === "steal" ? enemy.steals : enemy.drops;
     const slot = lootTable.find((entry) => entry.itemId === expectedPath.itemId && entry.slot === expectedPath.slot);
-    const requiredSources = new Set([...(enemy.sourceIds ?? []), ...(encounter.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...(enemy.sourceIds ?? []).filter((id) => !id.startsWith("ffsky-monster-encyclopedia-")), ...(encounter.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
 
     assert.ok(path, `${expectedPath.id} exists`);
     assert.ok(slot, `${expectedPath.id} matches an enemy slot`);
@@ -2471,7 +2471,7 @@ test("Pandemonium item paths link Silver Dragon, Garland, and Kuja loot to exact
     const encounter = enemyEncounters.find((entry) => entry.id === expectedPath.encounterId);
     const lootTable = expectedPath.method === "steal" ? enemy?.steals : enemy?.drops;
     const slot = lootTable?.find((entry) => entry.itemId === expectedPath.itemId && entry.slot === expectedPath.slot);
-    const requiredSources = new Set([...(enemy?.sourceIds ?? []).filter((id) => id !== "opatil-steal-list" && id !== "opatil-drop-list"), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...(enemy?.sourceIds ?? []).filter((id) => id !== "opatil-steal-list" && id !== "opatil-drop-list" && !id.startsWith("ffsky-monster-encyclopedia-")), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
 
     assert.ok(path, `${expectedPath.id} exists`);
     assert.ok(enemy, `${expectedPath.enemyId} exists`);
@@ -4953,7 +4953,7 @@ test("Taharka steals link all three items to their exact slots in the one-time I
     const path = itemAcquisitionPaths.find((entry) => entry.id === pathId);
     const slot = enemy?.steals.find((entry) => entry.itemId === itemId && entry.slot === slotName);
     const item = gameItems.find((entry) => entry.id === itemId);
-    const requiredSources = new Set([...(enemy?.sourceIds ?? []), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...(enemy?.sourceIds ?? []).filter((id) => !id.startsWith("ffsky-monster-encyclopedia-")), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
 
     assert.ok(path, `${pathId} exists`);
     assert.ok(slot, `${slotName} Taharka steal slot exists`);

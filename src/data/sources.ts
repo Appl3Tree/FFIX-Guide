@@ -2858,7 +2858,15 @@ export const sources = [
     publisher: "FFSKY",
     url: "http://ff9.ffsky.cn/mon_h.htm",
     accessed: "2026-12-16",
-    notes: "Directly read the letter-H encyclopedia. Hedgehog Pie and Hornet report exact 1 AP. Haagen reports 34 HP and 0 Gil, corroborating Cour89's disputed alternatives. Used only for those exact claims; unrelated differences remain source-scoped.",
+    notes: "Directly read the letter-H encyclopedia. Hedgehog Pie and Hornet report exact 1 AP; Haagen reports 34 HP and 0 Gil. Also corroborates exact type, elemental, status, and attack facts for Hades (excluding GameFAQs-only Body Temp/Heat-KO/miss/9,999-HP tips), Hecteyes, Hedgehog Pie, Hilgigars, and Hornet. Unrelated differences, loot tiers, and release boundaries remain source-scoped.",
+  },
+  {
+    id: "ffsky-monster-encyclopedia-ij",
+    title: "Monster Encyclopedia I&J — Final Fantasy IX",
+    publisher: "FFSKY",
+    url: "http://ff9.ffsky.cn/mon_ij.htm",
+    accessed: "2026-12-16",
+    notes: "Directly read the letter-I&J encyclopedia. Corroborates exact type, elemental, status, and attack facts for Ironite, Memoria Iron Man, and Jabberwock (excluding Jabberwock's Light/Heavy vs. Float naming difference). Loot tiers, stat conflicts, and release boundaries remain unchanged.",
   },
   {
     id: "ffsky-monster-encyclopedia-k",
@@ -2866,7 +2874,7 @@ export const sources = [
     publisher: "FFSKY",
     url: "http://ff9.ffsky.cn/mon_k.htm",
     accessed: "2026-12-16",
-    notes: "Directly read the letter-K monster encyclopedia. Kraken Left/Right Tentacle report 4,386/4,362 Gil, corroborating the Final Fantasy Wiki alternatives. Used only for those exact disputed scalar claims; the page's 10,001 HP already has multiple-source provenance, its AP 10 conflicts with the modeled AP 0 and remains unmodeled, and loot/release boundaries are unchanged.",
+    notes: "Directly read the letter-K monster encyclopedia. Kraken Left/Right Tentacle report 4,386/4,362 Gil (its 10 AP and Slow vulnerability remain unmodeled against GameFAQs). Also corroborates exact matching facts for King Leo (Taste Steel/Poly), Kuja, Kraken [B] (type/elements/statuses; excludes the boss-Leg swap note), and Kraken Left/Right Tentacle types and elemental affinities. Loot/release boundaries are unchanged.",
   },
   {
     id: "ffsky-monster-encyclopedia-l",
@@ -2890,7 +2898,7 @@ export const sources = [
     publisher: "FFSKY",
     url: "http://ff9.ffsky.cn/mon_n.htm",
     accessed: "2026-12-16",
-    notes: "Directly read the letter-N encyclopedia. Ordinary Nymph reports exact 1 AP matching the modeled scalar claim. No friendly-form, loot, or release claim is widened.",
+    notes: "Directly read the letter-N encyclopedia. Ordinary Nymph reports exact 1 AP; also corroborates exact matching facts for Necron, Nova Dragon (Shockwave and Counter; excludes unblockable Psychokinesis note), and ordinary Nymph. No friendly-form, loot, or release claim is widened.",
   },
   {
     id: "ffsky-monster-encyclopedia-o",
@@ -2898,7 +2906,7 @@ export const sources = [
     publisher: "FFSKY",
     url: "http://ff9.ffsky.cn/mon_o.htm",
     accessed: "2026-12-16",
-    notes: "Directly read the letter-O encyclopedia. The Desert Palace Ogre row reports exact 2 AP matching the modeled scalar claim. Its other scalar differences remain outside this AP cross-check; no loot or release claim is widened.",
+    notes: "Directly read the letter-O encyclopedia. Desert Palace Ogre reports exact 2 AP; also corroborates exact matching facts for Ochu, Ogre, and Ozma (excluding Flare Star miss and Meteor unblockable notes). Other scalar differences and loot/release boundaries remain untouched.",
   },
   {
     id: "ffsky-monster-encyclopedia-p",
@@ -2930,7 +2938,7 @@ export const sources = [
     publisher: "FFSKY",
     url: "http://ff9.ffsky.cn/mon_t.htm",
     accessed: "2026-12-16",
-    notes: "Directly read the letter-T monster encyclopedia. The Trick Sparrow row explicitly states that its Lindblum Festival of the Hunt form yields no EXP, AP, Gil, or battle items, corroborating the three modeled zero-payout alternatives. Used only for those event-specific scalar claims; ordinary Trick Sparrow values and loot provenance remain separate.",
+    notes: "Directly read the letter-T monster encyclopedia. Corroborates Festival Trick Sparrow's zero-payout claims, Troll and Type B exact 1 AP, and exact matching facts for Taharka, Tantarian, Thorn, Crystal World Tiamat [B], Tonberry (corroborates GameFAQs's None elemental weakness, not RPGClassics's Ice), Torama, Trance Kuja (Human, Aerial, Darkness/Slow only — preserves GameFAQs's None vs. FFSKY's Earth-null/Wind-weak elemental conflict), Trick Sparrow, Troll, Ragtime True, and Type A/B/C. Loot and release boundaries remain unchanged.",
   },
   {
     id: "ffsky-monster-encyclopedia-v",
@@ -2946,7 +2954,7 @@ export const sources = [
     publisher: "FFSKY",
     url: "http://ff9.ffsky.cn/mon_w.htm",
     accessed: "2026-12-16",
-    notes: "Directly read the letter-W encyclopedia. Weimar reports 38 HP and 0 Gil, corroborating the existing disputed alternatives. Other rows are outside this stat-only cross-check; no loot or release claim is widened.",
+    notes: "Directly read the letter-W encyclopedia. Weimar reports 38 HP and 0 Gil; also corroborates exact type, elemental, status, and attack facts for Whale Zombie, Worm Hydra, Wraith (Blue), Wraith (Red), and Wyerd. Loot and release boundaries remain unchanged.",
   },
   {
     id: "ffsky-monster-encyclopedia-y",

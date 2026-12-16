@@ -1,3 +1,8 @@
+## FFSKY H/IJ/K/N/O/T/W enemy-fact cross-check & Disc IV continent rosters (2026-12-16)
+
+- Directly read `http://ff9.ffsky.cn/monstersmap.htm` (`ffsky-world-map-monsters`) to corroborate the three Disc IV continent-level world-map rosters (Outer/Lost/Forgotten) without extrapolating numbered zones onto sub-region terrain tiles.
+- Directly read `http://ff9.ffsky.cn/mon_h.htm`, `mon_ij.htm` (registered as `ffsky-monster-encyclopedia-ij`), `mon_k.htm`, `mon_n.htm`, `mon_o.htm`, `mon_t.htm`, and `mon_w.htm` (942 total sources). Corroborated 168 exact type, elemental, status, and attack facts across 37 enemies (767 → 599 single-source facts) while preserving Trance Kuja's Earth-null/Wind-weak vs. GameFAQs `None` conflict, Tonberry's RPGClassics `Ice` conflict, Kraken [B]'s omitted `Leg` swap, Kraken Tentacles' `Slow` difference, and GameFAQs-only tactical tips/numbers on Hades, Ozma, Nova Dragon, and Jabberwock.
+
 ## FFSKY exact baseline AP and disputed-stat cross-check (2026-12-16)
 
 - Directly read eleven additional FFSKY monster-encyclopedia pages (`mon_c/g/h/l/n/o/p/s/v/w/y.htm`, plus `mon_b/f.htm` audited and excluded from registration because their target AP rows differed).

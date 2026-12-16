@@ -248,6 +248,32 @@ test("Kraken tentacle profiles preserve the PlayStation monster table's empty dr
   }
 });
 
+test("FFSKY H/IJ/K/N/O/T/W enemy fact corroboration preserves non-matching publisher boundaries", () => {
+  const ozma = enemyRecords.find((entry) => entry.id === "enemy.ozma");
+  assert.ok(ozma?.facts.find((fact) => fact.label === "Wind and Holy; Shadow after Friendly Creatures")?.sourceIds.includes("ffsky-monster-encyclopedia-o"));
+  assert.equal(ozma?.facts.find((fact) => fact.label === "Flare Star")?.sourceIds.includes("ffsky-monster-encyclopedia-o"), false);
+
+  const tranceKuja = enemyRecords.find((entry) => entry.id === "enemy.trance-kuja");
+  assert.ok(tranceKuja?.facts.find((fact) => fact.category === "status-vulnerability")?.sourceIds.includes("ffsky-monster-encyclopedia-t"));
+  assert.equal(tranceKuja?.facts.find((fact) => fact.category === "elemental-weakness")?.sourceIds.includes("ffsky-monster-encyclopedia-t"), false);
+  assert.equal(tranceKuja?.facts.find((fact) => fact.category === "elemental-resistance")?.sourceIds.includes("ffsky-monster-encyclopedia-t"), false);
+
+  const tonberry = enemyRecords.find((entry) => entry.id === "enemy.tonberry");
+  assert.ok(tonberry?.facts.find((fact) => fact.label === "None (GameFAQs and FFSKY listings)")?.sourceIds.includes("ffsky-monster-encyclopedia-t"));
+  assert.equal(tonberry?.facts.find((fact) => fact.label === "Ice (RPGClassics listing)")?.sourceIds.includes("ffsky-monster-encyclopedia-t"), false);
+
+  const hades = enemyRecords.find((entry) => entry.id === "enemy.hades");
+  assert.ok(hades?.facts.find((fact) => fact.label === "Powering Sword")?.sourceIds.includes("ffsky-monster-encyclopedia-h"));
+  assert.equal(hades?.facts.find((fact) => fact.label === "Doomsday")?.sourceIds.includes("ffsky-monster-encyclopedia-h"), false);
+
+  const ironite = enemyRecords.find((entry) => entry.id === "enemy.ironite");
+  assert.ok(ironite?.facts.every((fact) => fact.sourceIds.includes("ffsky-monster-encyclopedia-ij")));
+
+  const krakenB = enemyRecords.find((entry) => entry.id === "enemy.memoria-kraken-b");
+  assert.ok(krakenB?.facts.find((fact) => fact.category === "status-vulnerability")?.sourceIds.includes("ffsky-monster-encyclopedia-k"));
+  assert.equal(krakenB?.facts.find((fact) => fact.label.startsWith("Leg,"))?.sourceIds.includes("ffsky-monster-encyclopedia-k"), false);
+});
+
 test("Disc IV continent rosters match the source-listed member sets", () => {
   for (const encounterId of [
     "encounter.return-to-gaia.outer-continent-world-map",

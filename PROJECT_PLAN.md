@@ -2,6 +2,8 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** An archived FFSKY publication explicitly skips optional ATEs for its sword-only 12-hour route. Added a source-scoped compatibility note; it does not generalize to every Excalibur II path, resolve Movie Critic compatibility, or establish PAL/remaster timer behavior. Total sources: 873.
 
+**Latest B04 FFSKY H/IJ/K/N/O/T/W enemy-fact cross-check (2026-12-16):** Registered `ffsky-monster-encyclopedia-ij` (942 sources) and corroborated 168 exact enemy `facts` across 37 records (single-source facts 767 → 599) from directly read FFSKY H/IJ/K/N/O/T/W encyclopedia pages with explicit boundary guards in `audit-data.ts` and `enemy-catalog.test.mjs`.
+
 **Latest B04 FFSKY Disc IV continent-roster cross-check (2026-12-16):** Registered `ffsky-world-map-monsters` (941 sources) to cross-check the three previously single-source Disc IV continent-level world-map rosters (Outer/Lost/Forgotten), dropping single-source encounters from 111 to 108 without inferring sub-region tiles.
 
 **Latest B06 achievement trigger/missability & B04 strategy milestone (2026-12-16):** Completed source-linked trigger/missability guidance and >=2 guide-level citations across all 356/356 platform achievement records with audit and regression enforcement, linked PC booster caveats in `AchievementsView`, corroborated 4 single-source B04 strategies (Ozma, Ring Leader, Ragtime True/False), and explicitly classified remaining locally actionable B04/B05 depth vs. owner-gated external checks in `AGENT_HANDOFF.md`. Total sources: 940.

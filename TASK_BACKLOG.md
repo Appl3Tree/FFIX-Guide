@@ -2,6 +2,8 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** Registered the archived FFSKY/Etoh-21 route and surfaced its explicit optional-ATE skip instruction as route-specific compatibility evidence. Its goal is only the under-12-hour sword; do not treat it as a full-ATE incompatibility proof or an alternate stat-path schedule.
 
+**Latest B04 FFSKY H/IJ/K/N/O/T/W enemy-fact cross-check (2026-12-16):** Registered `ffsky-monster-encyclopedia-ij` (942 sources) and corroborated 168 exact single-source enemy `facts` across 37 records (767 → 599 remaining) from directly read `mon_h/ij/k/n/o/t/w.htm`, preserving Trance Kuja elemental, Tonberry RPGClassics Ice, Kraken [B] Leg, Hades tip/9,999-HP, and Ozma/Nova Dragon/Jabberwock publisher boundaries.
+
 **Latest B04 FFSKY Disc IV continent-roster cross-check (2026-12-16):** Registered `ffsky-world-map-monsters` (941 sources) to corroborate the three previously single-source Disc IV continent rosters (Outer, Lost, Forgotten; 111 → 108 single-source encounters) while keeping numbered zones off fine-grained sub-region terrain pools.
 
 **Latest B06 achievement trigger/missability & B04 strategy milestone (2026-12-16):** Completed trigger/missability `guideNote` and >=2 guide-level sources across all 356/356 platform achievements (`jegged-achievements` + `steam-all-achievements-guide`), enforced coverage in `audit-data.ts` and tests, linked PC booster guidance (`steamcommunity-boosters-665785611`), and corroborated 4 B04 strategies (Ozma, Ring Leader via `ffsky-monster-encyclopedia-r`, Ragtime True/False). Total sources: 940.
