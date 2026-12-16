@@ -13,7 +13,12 @@ export default defineConfig({
           }
           if (id.endsWith("/src/data/missables.ts")) return "missables-data";
           if (id.endsWith("/src/data/guide.ts")) return "guide-data";
-          if (id.endsWith("/src/data/progression.ts") || id.endsWith("/src/data/ates.ts") || id.endsWith("/src/data/excalibur2.ts")) {
+          if (
+            id.endsWith("/src/data/progression.ts") ||
+            id.endsWith("/src/data/ates.ts") ||
+            id.endsWith("/src/data/chocobo.ts") ||
+            id.endsWith("/src/data/excalibur2.ts")
+          ) {
             return "progression-data";
           }
           if (id.endsWith("/src/data/itemCatalogIndex.ts")) return "item-catalog";

@@ -1,7 +1,8 @@
 import { chromium } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
 import { createServer as createTcpServer } from "node:net";
-import { createServer } from "vite";
+import { createServer, preview } from "vite";
+import { existsSync } from "node:fs";
 
 const routes = ["overview", "route", "walkthrough", "ates", "missables", "achievements", "reference"];
 const routeLabels = {
@@ -1138,7 +1139,7 @@ try {
   const darkWalkthroughAxe = await new AxeBuilder({ page: darkAndPolishPage }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
   await darkAndPolishPage.locator(".walkthrough-chapter-nav .overview-continue-btn").click();
   await darkAndPolishPage.locator(".wt-chapter-title").getByText("Evil Forest", { exact: true }).waitFor({ state: "visible" });
-  const completeAndContinueWorked = true;
+  const advanceChapterWorked = true;
   await darkAndPolishPage.goto(`${baseUrl}#reference`, { waitUntil: "networkidle" });
   await darkAndPolishPage.locator(".collections-tracker").waitFor({ state: "visible" });
   const collectionTabCount = await darkAndPolishPage.locator(".collections-pill").count();
@@ -1149,7 +1150,7 @@ try {
   await darkAndPolishPage.getByRole("searchbox", { name: "Search across the entire FFIX guide" }).fill("m");
   await darkAndPolishPage.locator(".gsearch-result-row").first().waitFor({ state: "visible" });
   const darkSearchAxe = await new AxeBuilder({ page: darkAndPolishPage }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
-  const darkPolishPass = overviewGridAboveSetup && darkThemeApplied && completeAndContinueWorked && collectionTabCount === 5 && collectionFirstChecked &&
+  const darkPolishPass = overviewGridAboveSetup && darkThemeApplied && advanceChapterWorked && collectionTabCount === 5 && collectionFirstChecked &&
     darkOverviewAxe.violations.length === 0 && darkWalkthroughAxe.violations.length === 0 &&
     darkReferenceAxe.violations.length === 0 && darkSearchAxe.violations.length === 0;
   if (!darkPolishPass) failureCount += 1;
@@ -1158,7 +1159,7 @@ try {
     darkPolishPass,
     overviewGridAboveSetup,
     darkThemeApplied,
-    completeAndContinueWorked,
+    advanceChapterWorked,
     collectionTabCount,
     collectionFirstChecked,
     darkOverviewViolations: darkOverviewAxe.violations.map((v) => v.id),
@@ -1198,6 +1199,48 @@ try {
   console.log(JSON.stringify({ route: "player-facing-zero-meta-leaks", totalDomLeaks, routeLeaks }));
   await playerFacingPage.close();
 
+
+  // Production dist/ bundle smoke check (catches Rollup circular-chunk TDZ errors dev server hides)
+  if (existsSync("dist/index.html")) {
+    const previewPort = await new Promise((resolve, reject) => {
+      const probe = createTcpServer();
+      probe.once("error", reject);
+      probe.listen(0, "127.0.0.1", () => {
+        const address = probe.address();
+        probe.close((error) => error ? reject(error) : resolve(address.port));
+      });
+    });
+    const previewServer = await preview({ preview: { host: "127.0.0.1", port: previewPort, strictPort: true } });
+    const prodContext = await browser.newContext({ reducedMotion: "reduce" });
+    try {
+      const prodUrl = previewServer.resolvedUrls?.local?.[0];
+      const prodPage = await prodContext.newPage();
+      const prodErrors = [];
+      prodPage.on("pageerror", (err) => prodErrors.push(`pageerror: ${err.message}`));
+      prodPage.on("console", (msg) => {
+        if (msg.type() === "error") prodErrors.push(`console.error: ${msg.text()}`);
+      });
+      await prodPage.setViewportSize({ width: 1280, height: 900 });
+      await prodPage.goto(`${prodUrl}#overview`, { waitUntil: "networkidle" });
+      await prodPage.locator(".overview-continue-btn").waitFor({ state: "visible", timeout: 10_000 });
+      await prodPage.locator(".overview-continue-btn").click();
+      await prodPage.locator(".wt-boss-card").first().waitFor({ state: "visible", timeout: 10_000 });
+      await prodPage.locator(".wt-item-peek-btn").filter({ hasText: "Mage Masher" }).first().click();
+      await prodPage.locator(".qpeek-dialog").waitFor({ state: "visible", timeout: 10_000 });
+      await prodPage.locator(".qpeek-close").click();
+      await prodPage.locator(".searchbox-trigger").click();
+      await prodPage.getByRole("searchbox", { name: "Search across the entire FFIX guide" }).fill("ozma");
+      await prodPage.locator(".gsearch-result-row").first().waitFor({ state: "visible", timeout: 10_000 });
+      await prodPage.locator(".gsearch-result-row").first().click();
+      await prodPage.getByRole("searchbox", { name: "Search enemy records" }).waitFor({ state: "visible", timeout: 10_000 });
+      if (prodErrors.length > 0) failureCount += 1;
+      console.log(JSON.stringify({ route: "production-dist-smoke", passed: prodErrors.length === 0, errorCount: prodErrors.length, errors: prodErrors }));
+      await prodPage.close();
+    } finally {
+      await prodContext.close();
+      await previewServer.httpServer.close();
+    }
+  }
 
   await context.close();
   if (failureCount > 0) {

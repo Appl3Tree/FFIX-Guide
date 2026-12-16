@@ -766,7 +766,7 @@ function App() {
             onNavigate={navigate}
             onToggleObjective={toggleObjective}
             onSetCurrentArea={requestCurrentAreaChange}
-            onCompleteChapterAndContinue={(nextId) => requestCurrentAreaChange(nextId, { openOnAdvance: true })}
+            onAdvanceToNextChapter={(nextId) => requestCurrentAreaChange(nextId, { openOnAdvance: true })}
             onPeekItem={setQuickPeekItem}
             onAcknowledgeWarning={acknowledgeWarning}
           />}
@@ -1620,13 +1620,13 @@ function RouteMap({ profile, onOpenChapter, onSetCurrentArea }: {
   </>;
 }
 
-function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective, onSetCurrentArea, onCompleteChapterAndContinue, onPeekItem, onAcknowledgeWarning }: {
+function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective, onSetCurrentArea, onAdvanceToNextChapter, onPeekItem, onAcknowledgeWarning }: {
   profile: PlaythroughProfile;
   requestedChapter: { id: string; sectionId?: string; stepId?: string; nonce: number } | null;
   onNavigate: (view: View) => void;
   onToggleObjective: (id: string) => void;
   onSetCurrentArea: (areaId: string) => void;
-  onCompleteChapterAndContinue: (nextChapterId: string) => void;
+  onAdvanceToNextChapter: (nextChapterId: string) => void;
   onPeekItem: (itemName: string) => void;
   onAcknowledgeWarning: (warningId: string) => void;
 }) {
@@ -2096,9 +2096,13 @@ function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective,
                 {nextArea ? (
                   <div className="wt-next-actions">
                     <button type="button" className="secondary-button" onClick={() => jumpToChapter(nextArea.id)}>Preview {nextArea.title} →</button>
-                    <button type="button" className="overview-continue-btn" onClick={() => onCompleteChapterAndContinue(nextArea.id)}>
-                      <Check size={15} aria-hidden="true" />
-                      <span>Complete &amp; continue to {nextArea.title} →</span>
+                    <button
+                      type="button"
+                      className="overview-continue-btn"
+                      title="Move your active save to this chapter and open it"
+                      onClick={() => onAdvanceToNextChapter(nextArea.id)}
+                    >
+                      <span>Continue to {nextArea.title} →</span>
                     </button>
                   </div>
                 ) : <span />}
