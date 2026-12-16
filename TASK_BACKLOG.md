@@ -1,3 +1,5 @@
+**Latest B04/B08 Etoh-21 Prison Cage HP conflict boundary (2026-12-16):** Added the archived Etoh-21 route's ordered first/second Prison Cage 512/532 HP reports as distinct disputed form claims. The source is excluded from loot/captive provenance and does not resolve the pre-existing HP conflicts.
+
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** Registered the archived FFSKY/Etoh-21 route and surfaced its explicit optional-ATE skip instruction as route-specific compatibility evidence. Its goal is only the under-12-hour sword; do not treat it as a full-ATE incompatibility proof or an alternate stat-path schedule.
 
 **Latest B11 GitHub Pages Actions deployment (2026-12-16):** Pushed the test-contract repair and confirmed remote run `49714641268` succeeds through `deploy-pages`. GitHub Pages now serves the guide at `https://appl3tree.github.io/FFIX-Guide/`; the deployed root returned Playthrough Setup. No Firebase production configuration was asserted.

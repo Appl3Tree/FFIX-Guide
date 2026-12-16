@@ -6550,6 +6550,19 @@ if (prisonCageViviDropExpectations.some(({ slot, itemId, pathId, condition }) =>
 if (!broadswordWarning?.classification.includes("recoverable-later") || !broadswordWarning.recovery.includes("Dali") || !broadswordWarning.recovery.includes("Ipsen")) {
   errors.push("The Prison Cage steal warning must distinguish the one-time steal from Broadsword's Dali and Ipsen recovery routes.");
 }
+const prisonCageEtohHpExpectations = [
+  ["enemy.prison-cage-garnet", 512],
+  ["enemy.prison-cage-vivi", 532],
+] as const;
+if (
+  !sources.find((source) => source.id === "ffsky-etoh-excalibur-ii")?.notes.includes("512 HP for the first Prison Cage encounter and 532 HP for the second") ||
+  prisonCageEtohHpExpectations.some(([enemyId, value]) => {
+    const claim = enemyRecords.find((enemy) => enemy.id === enemyId)?.stats.find((stat) => stat.field === "HP" && stat.value === value);
+    return claim?.verification !== "disputed" || !claim.sourceIds.includes("ffsky-etoh-excalibur-ii");
+  })
+) {
+  errors.push("Etoh-21's ordered Prison Cage HP figures must remain source-scoped alternatives for the distinct Garnet and Vivi forms.");
+}
 const prisonCageGarnet = enemyRecords.find((enemy) => enemy.id === "enemy.prison-cage-garnet");
 const prisonCageGarnetPreparation = prisonCageGarnet?.preparationGuidance;
 const prisonCageViviPreparation = broadswordEnemy?.preparationGuidance;

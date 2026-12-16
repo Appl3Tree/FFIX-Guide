@@ -1,3 +1,9 @@
+## Etoh-21 Prison Cage HP conflict boundary (2026-12-16)
+
+- The archived FFSKY/Etoh-21 route reports 512 HP for its first Prison Cage fight and 532 HP for the second; its instructions identify the first captive as Garnet and the second as Vivi.
+- Added the ordered reports only to `enemy.prison-cage-garnet` and `enemy.prison-cage-vivi`. Existing 513 and 533/513 values remain disputed; the source supplies no loot-table, captive-stat, or live-game verification.
+- The route is PlayStation-era guidance without verified release parity.
+
 ## Etoh-21 Excalibur II optional-ATE policy (2026-12-16)
 
 - An archived FFSKY Chinese publication credits Etoh-21's historical GameFAQs route and says its sole objective is obtaining Excalibur II within 12 hours; it directs the player to skip optional ATEs.

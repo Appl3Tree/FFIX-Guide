@@ -1,3 +1,5 @@
+**Latest B04/B08 Etoh-21 Prison Cage HP conflict boundary (2026-12-16):** Attached the archived route's ordered 512/532 Prison Cage HP reports only to their matching first Garnet-captive and second Vivi-captive forms. They remain disputed beside 513 and 533/513 reports; no source role or release claim was widened.
+
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** An archived FFSKY publication explicitly skips optional ATEs for its sword-only 12-hour route. Added a source-scoped compatibility note; it does not generalize to every Excalibur II path, resolve Movie Critic compatibility, or establish PAL/remaster timer behavior. Total sources: 873.
 
 **Latest B11 GitHub Pages Actions deployment (2026-12-16):** Verified remote workflow run `49714641268` on `dd584d995a`: checkout, install, lint, all 341 tests, build, Pages artifact upload, and deploy all passed. The public URL returned the Playthrough Setup surface. Production Firebase configuration/Auth and multi-device acceptance remain separate open work.

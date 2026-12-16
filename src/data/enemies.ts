@@ -6151,7 +6151,8 @@ const evilForestEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.evil-forest.prison-cage-garnet"],
     stats: [
       ...crossCheckedStats([["level", 2], ["MP", 1083], ["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-evil-forest-71891", "ffwiki-prison-cage"]),
-      { field: "HP", value: 513, sourceIds: [...evilForestBossSources, "ffwiki-prison-cage"], verification: "cross-checked" },
+      { field: "HP", value: 513, sourceIds: [...evilForestBossSources, "ffwiki-prison-cage"], verification: "disputed" },
+      { field: "HP", value: 512, sourceIds: ["ffsky-etoh-excalibur-ii"], verification: "disputed" },
     ],
     steals: [
       evilForestLoot("common", null, "Nothing"), evilForestLoot("uncommon", null, "Nothing"),
@@ -6172,7 +6173,7 @@ const evilForestEnemyRecords: EnemyRecord[] = [
     ],
     preparationGuidance: prisonCageSequencePreparationGuidance,
     routeObjectiveIds: ["disc-1.evil-forest.getting-emotional"],
-    notes: ["The first scripted boss fight begins with Zidane in Trance and is the supported Steam Getting Emotional trigger."],
+    notes: ["GameFAQs and Final Fantasy Wiki list 513 HP for the first Garnet-captive form; Etoh-21's archived route reports 512 for its first Prison Cage fight. Both values remain source-reported disputes. The first scripted boss fight begins with Zidane in Trance and is the supported Steam Getting Emotional trigger."],
   }, evilForestChapterId, [...evilForestBossSources, "ffwiki-prison-cage", "steam-achievements"]),
   chapterBoss({
     id: "enemy.prison-cage-vivi",
@@ -6182,6 +6183,7 @@ const evilForestEnemyRecords: EnemyRecord[] = [
       ...crossCheckedStats([["level", 2], ["MP", 1186], ["EXP", 0], ["Gil", 436]], ["gamefaqs-evil-forest-71891", "ffwiki-prison-cage"]),
       { field: "HP", value: 533, sourceIds: ["gamefaqs-evil-forest-71891", "ffwiki-prison-cage"], verification: "disputed" },
       { field: "HP", value: 513, sourceIds: ["jegged-evil-forest"], verification: "disputed" },
+      { field: "HP", value: 532, sourceIds: ["ffsky-etoh-excalibur-ii"], verification: "disputed" },
       { field: "AP", value: 3, sourceIds: ["gamefaqs-evil-forest-71891", "cour89-monster-index"], verification: "cross-checked" },
     ],
     steals: [
@@ -6205,7 +6207,7 @@ const evilForestEnemyRecords: EnemyRecord[] = [
     preparationGuidance: prisonCageSequencePreparationGuidance,
     routeObjectiveIds: ["disc-1.evil-forest.prison-cage-steals"],
     notes: [
-      "GameFAQs and Final Fantasy Wiki list 533 HP for the second form, while Jegged repeats 513; both values remain disputed. Final Fantasy Wiki corroborates Level 2, 1,186 MP, 0 EXP, and 436 Gil but displays no AP value; Cour89's numbered index independently matches GameFAQs' exact 3 AP.",
+      "GameFAQs and Final Fantasy Wiki list 533 HP for the second form, Jegged repeats 513, and Etoh-21's archived route reports 532 for its second Prison Cage fight; all values remain disputed. Final Fantasy Wiki corroborates Level 2, 1,186 MP, 0 EXP, and 436 Gil but displays no AP value; Cour89's numbered index independently matches GameFAQs' exact 3 AP.",
       "GameFAQs and enemy tables list Broadsword as Common and Leather Wrist as Uncommon. Jegged reports 70%/23% per connected attempt, while Opa-Til lists 100%/25%; these rates remain source-specific.",
     ],
   }, evilForestChapterId, [...prisonCageViviStealSources, "ffwiki-prison-cage", "cour89-monster-index"], ["missable.disc-1.evil-forest.prison-cage-steals"], ["cutoff.evil-forest.escape"]),

@@ -37,7 +37,7 @@ export const sources = [
     publisher: "FFSKY",
     url: "https://web.archive.org/web/20220811195951/http://www.ffsky.com/article/bc5739_a592.aspx",
     accessed: "2026-12-16",
-    notes: "Archived FFSKY Chinese publication credits Etoh-21 and a historical GameFAQs source. Its stated objective is only to obtain Excalibur II before 12 hours; it says to skip optional ATEs, FMVs, and unnecessary encounters. It is a separate source-reported PlayStation-era route with section caps, not an independent validation of Atomos199's exact checkpoint schedule, a proof every Excalibur II route must skip ATEs, or evidence for PAL/remaster behavior.",
+    notes: "Archived FFSKY Chinese publication credits Etoh-21 and a historical GameFAQs source. Its stated objective is only to obtain Excalibur II before 12 hours; it says to skip optional ATEs, FMVs, and unnecessary encounters. It reports 512 HP for the first Prison Cage encounter and 532 HP for the second, used only as distinct source-reported alternatives to the Garnet- and Vivi-captive forms. It is a separate source-reported PlayStation-era route with section caps, not an independent validation of Atomos199's exact checkpoint schedule, a proof every Excalibur II route must skip ATEs, or evidence for PAL/remaster behavior.",
   },
   {
     id: "gamefaqs-memoria-71891",

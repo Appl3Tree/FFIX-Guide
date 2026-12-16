@@ -1389,7 +1389,7 @@ test("Final Fantasy Wiki cross-checks remaining major boss core stats without co
 test("Final Fantasy Wiki cross-checks early boss stats and preserves payout/HP source conflicts", () => {
   const checks = [
     ["enemy.masked-man-opening", "ffwiki-masked-man", [["level", 1], ["MP", 223], ["EXP", 0]]],
-    ["enemy.prison-cage-garnet", "ffwiki-prison-cage", [["level", 2], ["HP", 513], ["MP", 1083], ["EXP", 0], ["AP", 0], ["Gil", 0]]],
+    ["enemy.prison-cage-garnet", "ffwiki-prison-cage", [["level", 2], ["MP", 1083], ["EXP", 0], ["AP", 0], ["Gil", 0]]],
     ["enemy.prison-cage-vivi", "ffwiki-prison-cage", [["level", 2], ["MP", 1186], ["EXP", 0], ["Gil", 436]]],
     ["enemy.plant-brain", "ffwiki-plant-brain", [["level", 7], ["HP", 916], ["MP", 1431], ["EXP", 0], ["Gil", 468]]],
     ["enemy.black-waltz-1", "ffwiki-black-waltz-1", [["level", 2], ["HP", 229], ["MP", 9999], ["EXP", 0], ["AP", 5]]],
@@ -1406,10 +1406,21 @@ test("Final Fantasy Wiki cross-checks early boss stats and preserves payout/HP s
     }
   }
   assert.ok(enemyRecords.find((entry) => entry.id === "enemy.masked-man-opening")?.stats.some((entry) => entry.field === "Gil" && entry.value === 805 && entry.verification === "disputed"));
+  assert.ok(enemyRecords.find((entry) => entry.id === "enemy.prison-cage-garnet")?.stats.some((entry) => entry.field === "HP" && entry.value === 513 && entry.sourceIds.includes("ffwiki-prison-cage") && entry.verification === "disputed"));
   assert.ok(enemyRecords.find((entry) => entry.id === "enemy.prison-cage-vivi")?.stats.some((entry) => entry.field === "HP" && entry.value === 533 && entry.sourceIds.includes("ffwiki-prison-cage") && entry.verification === "disputed"));
   assert.ok(enemyRecords.find((entry) => entry.id === "enemy.sealion")?.stats.some((entry) => entry.field === "AP" && entry.value === 5 && entry.verification === "disputed"));
   assert.ok(enemyRecords.find((entry) => entry.id === "enemy.beatrix-alexandria")?.stats.some((entry) => entry.field === "HP" && entry.value === 5709 && entry.verification === "disputed"));
 });
+test("Etoh-21's ordered Prison Cage figures remain form-specific HP alternatives", () => {
+  for (const [enemyId, value] of [["enemy.prison-cage-garnet", 512], ["enemy.prison-cage-vivi", 532]]) {
+    const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    const claim = enemy?.stats.find((entry) => entry.field === "HP" && entry.value === value);
+    assert.equal(claim?.verification, "disputed", `${enemyId} source figure remains disputed`);
+    assert.deepEqual(claim?.sourceIds, ["ffsky-etoh-excalibur-ii"]);
+    assert.ok(!enemy?.sourceIds.includes("ffsky-etoh-excalibur-ii"), `${enemyId} keeps route-stat evidence out of loot provenance`);
+  }
+});
+
 test("Final Fantasy Wiki cross-checks remaining boss stats and preserves HP alternatives", () => {
   const checks = [
     ["enemy.ralvurahva", "ffwiki-ralvurahva", [["level", 13], ["MP", 3649], ["EXP", 0], ["AP", 0], ["Gil", 0]], 2296],
