@@ -40,6 +40,17 @@ import {
 } from "./data/progression";
 import { formatPlayerText, isInternalProvenanceNote } from "./lib/playerCopy";
 import {
+  ChapterFieldKitBar,
+  ChapterFieldKitDrawer,
+  SectionFieldKitPills,
+} from "./components/ChapterFieldKitDrawer";
+import {
+  findMatchingChapterEnemyId,
+  loadChapterFieldKitArc,
+  type FieldKitTab,
+} from "./lib/chapterFieldKit";
+import type { ChapterFieldKit } from "./data/chapterFieldKitTypes";
+import {
   arcs,
   guideAreas,
   missables,
@@ -1548,6 +1559,8 @@ function Walkthrough({ searchChapters, profile, search, requestedChapter, onClea
     setExpandedChapterId(area.id);
   }, [requestedChapter]);
   const [chaptersByArc, setChaptersByArc] = useState<Partial<Record<GuideArea["arcId"], WalkthroughChapter[]>>>({});
+  const [fieldKitsByArc, setFieldKitsByArc] = useState<Partial<Record<GuideArea["arcId"], Record<string, ChapterFieldKit>>>>({});
+  const [fieldKitDrawer, setFieldKitDrawer] = useState<{ chapterId: string; tab: FieldKitTab; focusEnemyId?: string | null } | null>(null);
   const [loadingArc, setLoadingArc] = useState<GuideArea["arcId"] | null>(null);
   const [loadErrorArc, setLoadErrorArc] = useState<GuideArea["arcId"] | null>(null);
   const arcTabRefs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -1570,6 +1583,29 @@ function Walkthrough({ searchChapters, profile, search, requestedChapter, onClea
     });
     return () => { current = false; };
   }, [activeArc, chaptersByArc]);
+  useEffect(() => {
+    if (fieldKitsByArc[activeArc]) return;
+    let current = true;
+    loadChapterFieldKitArc(activeArc).then((kits) => {
+      if (!current) return;
+      setFieldKitsByArc((loaded) => ({ ...loaded, [activeArc]: kits }));
+    }).catch(() => {
+      // Field kit checklists are progressive enhancement; walkthrough instructions remain usable.
+    });
+    return () => { current = false; };
+  }, [activeArc, fieldKitsByArc]);
+  useEffect(() => {
+    if (fieldKitDrawer && expandedChapterId !== fieldKitDrawer.chapterId) {
+      setFieldKitDrawer(null);
+    }
+  }, [expandedChapterId, fieldKitDrawer]);
+  const isFieldKitMarked = (markId: string) => profile.marks[markId]?.complete === true;
+  const openFieldKitTab = (chapterId: string, tab: FieldKitTab, focusEnemyId: string | null = null) => {
+    setFieldKitDrawer((current) => {
+      if (current && current.chapterId === chapterId && current.tab === tab && !focusEnemyId) return null;
+      return { chapterId, tab, focusEnemyId };
+    });
+  };
   const visibleAreas = useMemo(() => guideAreas.filter((area) => {
     if (area.arcId !== activeArc) return false;
     if (!query || area.title.toLowerCase().includes(query)) return true;
@@ -1610,7 +1646,7 @@ function Walkthrough({ searchChapters, profile, search, requestedChapter, onClea
   };
 
   return (
-    <>
+    <div className={fieldKitDrawer ? "walkthrough-view has-field-kit-open" : "walkthrough-view"}>
       <PageHeading eyebrow="STORY ROUTE" title="Walkthrough" lead="Step-by-step instructions across all 44 chapters of Discs I–IV with inline objectives, missable warnings, and boss preparation." />
       <div className="arc-tabs" role="tablist" aria-label="Story disc">
         {arcs.map((arc, index) => <button
@@ -1684,9 +1720,54 @@ function Walkthrough({ searchChapters, profile, search, requestedChapter, onClea
                 </div>
               </div>
               {profile.route !== "standard" && chapter.timedRouteNote && formatPlayerText(chapter.timedRouteNote) && <div className="chapter-route-note"><AlertTriangle size={16} aria-hidden="true" /><p>{formatPlayerText(chapter.timedRouteNote)}</p></div>}
+              <ChapterFieldKitBar
+                kit={fieldKitsByArc[area.arcId]?.[area.id]}
+                chapterTitle={area.title}
+                isDrawerOpen={fieldKitDrawer?.chapterId === area.id}
+                activeTab={fieldKitDrawer?.tab ?? "treasures"}
+                isMarked={isFieldKitMarked}
+                onOpenTab={(tab) => openFieldKitTab(area.id, tab)}
+              />
               <div className="walkthrough-sections">
-                {chapter.sections.map((section) => <section className="walkthrough-section" key={section.id} aria-labelledby={`section-${section.id}`}>
-                  <div className="walkthrough-section-heading"><h3 id={`section-${section.id}`}>{section.title}</h3>{section.summary && formatPlayerText(section.summary) && <p>{formatPlayerText(section.summary)}</p>}</div>
+                {(() => {
+                  const chapterKit = fieldKitsByArc[area.arcId]?.[area.id];
+                  const shownTabs = new Set<FieldKitTab>();
+                  return chapter.sections.map((section) => {
+                    const sectionBlob = `${section.title} ${section.summary ?? ""} ${section.steps.map((step) => step.text).join(" ")}`;
+                    const matchedEnemyId = findMatchingChapterEnemyId(chapterKit, sectionBlob);
+                    const sectionTabs: FieldKitTab[] = [];
+                    if (!shownTabs.has("treasures") && /\b(chest|treasure|pickup|pick up|search|sweep|hidden|gil|potion|steal|field item)\b/i.test(sectionBlob)) {
+                      sectionTabs.push("treasures");
+                      shownTabs.add("treasures");
+                    }
+                    if (section.preparationGuidance || matchedEnemyId || section.steps.some((step) => step.kind === "combat")) {
+                      sectionTabs.push("enemies");
+                      shownTabs.add("enemies");
+                    }
+                    if (!shownTabs.has("shops") && /\b(shop|merchant|mogshop|weapon|armor|item shop|buy|auction|stock|store)\b/i.test(sectionBlob)) {
+                      sectionTabs.push("shops");
+                      shownTabs.add("shops");
+                    }
+                    if (!shownTabs.has("synthesis") && /\b(synth|synthesiz|black cat)\b/i.test(sectionBlob)) {
+                      sectionTabs.push("synthesis");
+                      shownTabs.add("synthesis");
+                    }
+                    if (!shownTabs.has("ates") && /\b(ate|active time event|movie critic)\b/i.test(sectionBlob)) {
+                      sectionTabs.push("ates");
+                      shownTabs.add("ates");
+                    }
+                    return <section className="walkthrough-section" key={section.id} aria-labelledby={`section-${section.id}`}>
+                  <div className="walkthrough-section-heading">
+                    <h3 id={`section-${section.id}`}>{section.title}</h3>
+                    {section.summary && formatPlayerText(section.summary) && <p>{formatPlayerText(section.summary)}</p>}
+                    <SectionFieldKitPills
+                      kit={chapterKit}
+                      tabs={sectionTabs}
+                      focusEnemyId={matchedEnemyId}
+                      isMarked={isFieldKitMarked}
+                      onOpen={(tab, enemyId) => openFieldKitTab(area.id, tab, enemyId)}
+                    />
+                  </div>
                   {section.preparationGuidance && <div className="chapter-preparation-guidance enemy-preparation-guidance">
                     <h4>Preparation</h4>
                     {(section.preparationGuidance.suggestedLevelRange || formatPlayerText(section.preparationGuidance.levelRationale)) && <p>{section.preparationGuidance.suggestedLevelRange && <><strong>Suggested level:</strong> Lv. {section.preparationGuidance.suggestedLevelRange.min}–{section.preparationGuidance.suggestedLevelRange.max}{section.preparationGuidance.suggestedLevelSubject ? ` for ${section.preparationGuidance.suggestedLevelSubject}` : ""}. </>}{formatPlayerText(section.preparationGuidance.levelRationale) && <><strong>Party level:</strong> {formatPlayerText(section.preparationGuidance.levelRationale)}</>}</p>}
@@ -1734,7 +1815,9 @@ function Walkthrough({ searchChapters, profile, search, requestedChapter, onClea
                       </li>;
                     })}
                   </ol>
-                </section>)}
+                </section>;
+                  });
+                })()}
               </div>
               {(prevArea || nextArea) && <nav className="walkthrough-chapter-nav" aria-label="Adjacent walkthrough chapters">
                 {prevArea ? <button type="button" className="secondary-button" onClick={() => jumpToChapter(prevArea.id)}>← {prevArea.title}</button> : <span />}
@@ -1745,7 +1828,26 @@ function Walkthrough({ searchChapters, profile, search, requestedChapter, onClea
         })}
         {visibleAreas.length === 0 && <div className="empty-state">No chapter names or instructions match “{search}”. <button className="inline-link" onClick={onClearSearch}>Clear search</button></div>}
       </section>
-    </>
+      {fieldKitDrawer && (() => {
+        const drawerArea = guideAreas.find((candidate) => candidate.id === fieldKitDrawer.chapterId);
+        const drawerKit = drawerArea ? fieldKitsByArc[drawerArea.arcId]?.[drawerArea.id] : undefined;
+        const drawerArc = drawerArea ? arcs.find((arc) => arc.id === drawerArea.arcId) : undefined;
+        if (!drawerArea || !drawerKit) return null;
+        return (
+          <ChapterFieldKitDrawer
+            kit={drawerKit}
+            chapterTitle={drawerArea.title}
+            discLabel={drawerArc?.label ?? "Walkthrough"}
+            activeTab={fieldKitDrawer.tab}
+            focusEnemyId={fieldKitDrawer.focusEnemyId}
+            onSelectTab={(tab) => setFieldKitDrawer((current) => current ? { ...current, tab, focusEnemyId: null } : null)}
+            onClose={() => setFieldKitDrawer(null)}
+            isMarked={isFieldKitMarked}
+            onToggleMark={onToggleObjective}
+          />
+        );
+      })()}
+    </div>
   );
 }
 

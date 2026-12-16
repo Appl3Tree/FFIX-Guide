@@ -991,6 +991,34 @@ try {
   console.log(JSON.stringify({ route: "ux-filters-synthesis-shops-treasures-ragtime", width: 320, uxChecksPass, missableFilteredCount, topbarSearchAfterJump, expandedWalkthroughChapters, achFilteredCount, synthMatches, synthHasCottonRobe, shopGroupCount, treasureGroupCount, ragtimeMatches, ...uxLayout }));
   await uxPage.close();
 
+  const fieldKitPage = await context.newPage();
+  await fieldKitPage.setViewportSize({ width: 1280, height: 900 });
+  await fieldKitPage.goto(`${baseUrl}#walkthrough`, { waitUntil: "networkidle" });
+  await fieldKitPage.locator(".walkthrough-chapter:not([hidden]) .field-kit-sticky-bar").first().waitFor({ state: "visible" });
+  await fieldKitPage.locator(".field-kit-pill").filter({ hasText: "Enemies" }).first().click();
+  await fieldKitPage.locator(".field-kit-drawer").waitFor({ state: "visible" });
+  const maskedManRow = fieldKitPage.locator(".field-kit-enemy-row").filter({ hasText: "Masked Man" }).first();
+  await maskedManRow.locator(".field-kit-enemy-toggle").click();
+  const mageMasherSteal = maskedManRow.locator(".field-kit-steal-item").filter({ hasText: "Mage Masher" }).first();
+  await mageMasherSteal.click();
+  const stealChecked = await mageMasherSteal.locator("input[type='checkbox']").isChecked();
+  await fieldKitPage.locator(".field-kit-tab").filter({ hasText: "Treasures" }).click();
+  const firstTreasure = fieldKitPage.locator(".field-kit-drawer .field-kit-check-row").first();
+  await firstTreasure.click();
+  const treasureChecked = await firstTreasure.locator("input[type='checkbox']").isChecked();
+  const drawerAxe = await new AxeBuilder({ page: fieldKitPage }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+  const fieldKitDesktopLayout = await fieldKitPage.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
+  await fieldKitPage.setViewportSize({ width: 320, height: 900 });
+  await fieldKitPage.waitForTimeout(100);
+  const fieldKitMobileLayout = await fieldKitPage.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
+  await fieldKitPage.locator(".field-kit-close").click();
+  const drawerClosed = (await fieldKitPage.locator(".field-kit-drawer").count()) === 0;
+  const fieldKitPass = stealChecked && treasureChecked && drawerClosed && drawerAxe.violations.length === 0 &&
+    fieldKitDesktopLayout.document <= fieldKitDesktopLayout.viewport && fieldKitMobileLayout.document <= fieldKitMobileLayout.viewport;
+  if (!fieldKitPass) failureCount += 1;
+  console.log(JSON.stringify({ route: "walkthrough-field-kit-drawer", fieldKitPass, stealChecked, treasureChecked, drawerClosed, axeViolations: drawerAxe.violations.length, fieldKitDesktopLayout, fieldKitMobileLayout }));
+  await fieldKitPage.close();
+
   const playerFacingPage = await context.newPage();
   await playerFacingPage.setViewportSize({ width: 1280, height: 900 });
   const metaLeakPattern = /GameFAQs|Jegged|Final Fantasy Wiki|FFWiki|Caves of Narshe|Cour89|FFSKY|RPGClassics|FFDic|Flactem|Gamer Guides|Game8|Opa-?Til|FFOnline|PSNProfiles|TrueAchievements|Exophase|Piggyback|Atomos199|FFUniverse|EliteGrindLab|DrSlice|Icksmehl|source[- ]?(?:checked|linked|ordered|specific|backed|conflict(?:ed|s)?|scope|scoped|guide|reported|listed|target|status|provenance)|\b(?:research|researched|coverage|verified|unverified|untested|provenance|modeled|canonical|gameplay[- ]?tested|published guide|reviewed guide|cited table|cited guide|audit|audited|owner[- ]?gated|single[- ]?source|multi[- ]?source|disputed|evidence status)\b/gi;

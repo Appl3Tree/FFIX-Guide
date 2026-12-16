@@ -1,3 +1,7 @@
+## Walkthrough Chapter Field Kit & Actionable-Clause Preservation (2026-12-16)
+
+- No new external sources registered (total remains **974**). Generated 4 per-disc lazy Walkthrough Field Kit shards (`src/data/chapterFieldKitDisc1–4.ts`) from existing canonical `items.ts`, `enemies.ts`, `synthesis.ts`, `ates.ts`, and `progression.ts` with `isFirstAppearance` earliest-chapter flags and `PlaythroughProfile.marks` persistence; hardened `src/lib/playerCopy.ts` to preserve actionable clauses after semicolons / `, so ` alongside provenance wording (`365/365` tests, `totalDomLeaks: 0`).
+
 ## Player-Facing UI Overhaul — Internal Provenance Separation (2026-12-16)
 
 - All **974** registered sources and every `sourceIds` citation remain intact in `src/data/*.ts`, `scripts/audit-data.ts`, and repo tracking docs, while external citation links and internal verification/coverage meta-copy are now cleanly omitted from the player-facing browser UI (enforced by `test/player-copy.test.mjs` and the Playwright zero-meta-leak gate in `scripts/accessibility-audit.mjs`).

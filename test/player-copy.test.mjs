@@ -113,3 +113,23 @@ test("playerCopy strips all internal source/audit/publisher jargon without empty
 
   assert.deepEqual(leaks, []);
 });
+
+test("playerCopy preserves actionable player clauses when paired with provenance jargon in the same sentence", () => {
+  const safeCheckpointNote = "Newer-release behavior remains unverified, so the final ride is the safe checkpoint.";
+  assert.equal(isInternalProvenanceNote(safeCheckpointNote), false);
+  const formattedCheckpoint = formatPlayerText(safeCheckpointNote);
+  assert.match(formattedCheckpoint, /final ride is the safe checkpoint/i);
+  assert.equal(META_LEAK_RE.test(formattedCheckpoint), false);
+
+  const dragonsGateNote = "Use the first-visit Dragon's Gate stop before entering the Grotto as the safe checkpoint; the exact last physically reachable transaction and current-release menu behavior remain unverified.";
+  assert.equal(isInternalProvenanceNote(dragonsGateNote), false);
+  const formattedGate = formatPlayerText(dragonsGateNote);
+  assert.match(formattedGate, /first-visit Dragon's Gate stop before entering the Grotto as the safe checkpoint/i);
+  assert.equal(META_LEAK_RE.test(formattedGate), false);
+
+  const stockCheckNote = "This is a source-table cross-check, not direct menu verification; check displayed stock and price.";
+  assert.equal(isInternalProvenanceNote(stockCheckNote), false);
+  const formattedStock = formatPlayerText(stockCheckNote);
+  assert.match(formattedStock, /Check displayed stock and price/i);
+  assert.equal(META_LEAK_RE.test(formattedStock), false);
+});

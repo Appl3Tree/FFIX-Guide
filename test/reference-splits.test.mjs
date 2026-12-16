@@ -85,3 +85,32 @@ test("generated shopReferenceIndex and treasureReferenceIndex match every canoni
   assert.equal(indexedTreasureEntries.length, canonicalTreasurePaths.length);
   assert.ok(treasureReferenceGroups.length >= 20);
 });
+
+test("generated per-disc chapterFieldKit shards cover all 44 chapters with unique mark IDs and earliest-appearance flags", async () => {
+  const [{ chapterFieldKitsDisc1 }, { chapterFieldKitsDisc2 }, { chapterFieldKitsDisc3 }, { chapterFieldKitsDisc4 }] = await Promise.all([
+    import("../src/data/chapterFieldKitDisc1.ts"),
+    import("../src/data/chapterFieldKitDisc2.ts"),
+    import("../src/data/chapterFieldKitDisc3.ts"),
+    import("../src/data/chapterFieldKitDisc4.ts"),
+  ]);
+  const allKits = { ...chapterFieldKitsDisc1, ...chapterFieldKitsDisc2, ...chapterFieldKitsDisc3, ...chapterFieldKitsDisc4 };
+  assert.equal(Object.keys(allKits).length, 44);
+
+  const alexandria = allKits["disc-1.alexandria"];
+  assert.ok(alexandria);
+  assert.ok(alexandria.treasures.length >= 10);
+  const maskedMan = alexandria.enemies.find((enemy) => enemy.name.includes("Masked Man"));
+  assert.ok(maskedMan, "Alexandria field kit must include Masked Man");
+  assert.equal(maskedMan.category, "boss");
+  assert.equal(maskedMan.isFirstAppearance, true);
+  assert.ok(maskedMan.steals.length >= 3);
+  const dali = allKits["disc-1.village-of-dali"];
+  assert.ok(dali && dali.shops.length >= 1);
+  const lindblum = allKits["disc-1.lindblum"];
+  assert.ok(lindblum && lindblum.shops.length >= 2 && lindblum.synthesis.length >= 5);
+
+  const evilForest = allKits["disc-1.evil-forest"];
+  assert.ok(evilForest);
+  assert.ok(evilForest.ates.length >= 6);
+  assert.equal(evilForest.ates[0].markId.startsWith("ate.") || evilForest.ates[0].markId.startsWith("disc-1."), true);
+});

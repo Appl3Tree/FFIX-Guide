@@ -5,6 +5,7 @@ import { equipmentAbilityChapterIds } from "../src/data/equipmentAbilityChapters
 import { equipmentAbilityClaims, gameItems, itemAcquisitionPaths, itemCategoryGuidance, sourceInventoryTargets } from "../src/data/items.ts";
 import { synthesisRecipes } from "../src/data/synthesis.ts";
 import { guideChapterSequence } from "../src/data/progression.ts";
+import { activeTimeEvents } from "../src/data/ates.ts";
 import { sources } from "../src/data/sources.ts";
 
 
@@ -324,6 +325,192 @@ const treasureReferenceGroups = [...treasureGroupsByChapter.values()]
   .sort((left, right) => (chapterOrderIndex.get(left.chapterId) ?? 999) - (chapterOrderIndex.get(right.chapterId) ?? 999));
 const treasureReferenceIndexSource = `// Generated from items.ts and progression.ts. Run npm run generate:reference-data after changing chest or field pickup paths.\nimport type { ItemAcquisitionAvailability, ItemAcquisitionMethod } from "./items.ts";\n\nexport type TreasureReferenceEntry = {\n  pathId: string;\n  itemId: string;\n  itemName: string;\n  itemCategory: string;\n  method: ItemAcquisitionMethod;\n  availability: ItemAcquisitionAvailability;\n  quantity?: number;\n  location?: string;\n  conditions?: string;\n  notes?: string;\n  sourceIds: string[];\n};\n\nexport type TreasureReferenceGroup = {\n  chapterId: string;\n  entries: TreasureReferenceEntry[];\n};\n\nexport const treasureReferenceGroups: TreasureReferenceGroup[] = ${JSON.stringify(treasureReferenceGroups)};\n`;
 await writeFile(new URL("../src/data/treasureReferenceIndex.ts", import.meta.url), treasureReferenceIndexSource);
+
+const enemyById = new Map(enemyRecords.map((enemy) => [enemy.id, enemy]));
+const blueMagicByEnemyId = new Map();
+for (const [spellName, teachers] of blueMagicTeachersByAbility.entries()) {
+  for (const teacher of teachers) {
+    const list = blueMagicByEnemyId.get(teacher.enemyId) ?? [];
+    if (!list.includes(spellName)) list.push(spellName);
+    blueMagicByEnemyId.set(teacher.enemyId, list);
+  }
+}
+
+const firstChapterByEnemyId = new Map();
+for (const encounter of [...enemyEncounters].sort((a, b) => (chapterOrderIndex.get(a.chapterId) ?? 999) - (chapterOrderIndex.get(b.chapterId) ?? 999))) {
+  for (const member of encounter.formation) {
+    if (!firstChapterByEnemyId.has(member.enemyId)) firstChapterByEnemyId.set(member.enemyId, encounter.chapterId);
+  }
+}
+
+const firstChapterByShopItemId = new Map();
+for (const group of shopReferenceGroups) {
+  for (const entry of group.entries) {
+    if (!firstChapterByShopItemId.has(entry.itemId)) firstChapterByShopItemId.set(entry.itemId, group.chapterId);
+  }
+}
+
+const firstChapterBySynthRecipeId = new Map();
+for (const recipe of synthesisReferenceRecords) {
+  const orderedWindows = [...recipe.windows].sort((a, b) => (chapterOrderIndex.get(a.chapterId) ?? 999) - (chapterOrderIndex.get(b.chapterId) ?? 999));
+  if (orderedWindows[0]) firstChapterBySynthRecipeId.set(recipe.id, orderedWindows[0].chapterId);
+  else firstChapterBySynthRecipeId.set(recipe.id, recipe.earliestChapterId);
+}
+
+function statSummaryValue(enemy, field) {
+  const matches = enemy.stats.filter((entry) => entry.field === field);
+  if (matches.length === 0) return "";
+  const primary = matches.find((entry) => entry.status === "baseline") ?? matches[0];
+  return String(primary.value);
+}
+
+function formatCostSummary(cost) {
+  if (!cost) return "";
+  if (cost.currency === "gil") return `${cost.amount.toLocaleString("en-US")} Gil`;
+  return `${cost.amount.toLocaleString("en-US")} ${cost.currency}`;
+}
+
+const rolePriority = { boss: 0, friendly: 1, "event-battle": 2, ordinary: 3 };
+const chapterFieldKits = {};
+
+for (const chapterId of guideChapterSequence) {
+  const treasureGroup = treasureGroupsByChapter.get(chapterId);
+  const treasures = (treasureGroup?.entries ?? [])
+    .slice()
+    .sort((left, right) => left.itemName.localeCompare(right.itemName))
+    .map((entry) => ({
+      markId: `kit.treasure:${entry.pathId}`,
+      itemId: entry.itemId,
+      itemName: entry.itemName,
+      method: entry.method,
+      availability: entry.availability,
+      ...(entry.quantity !== undefined ? { quantity: entry.quantity } : {}),
+      ...(entry.location ? { location: entry.location } : {}),
+      ...(entry.conditions ? { conditions: entry.conditions } : {}),
+    }));
+
+  const chapterEnemyIds = new Set();
+  for (const encounter of enemyEncounters) {
+    if (encounter.chapterId !== chapterId) continue;
+    for (const member of encounter.formation) chapterEnemyIds.add(member.enemyId);
+  }
+  const enemies = [...chapterEnemyIds]
+    .map((enemyId) => enemyById.get(enemyId))
+    .filter(Boolean)
+    .sort((left, right) => {
+      const rankDiff = (rolePriority[left.kind] ?? 9) - (rolePriority[right.kind] ?? 9);
+      if (rankDiff !== 0) return rankDiff;
+      return left.name.localeCompare(right.name);
+    })
+    .map((enemy) => {
+      const weaknesses = enemy.facts
+        .filter((fact) => fact.category === "weakness" || fact.category === "status-vulnerability")
+        .map((fact) => fact.label)
+        .slice(0, 6);
+      const steals = enemy.steals
+        .filter((slot) => typeof slot.itemId === "string" && slot.itemId.length > 0)
+        .map((slot) => ({
+          markId: `kit.steal:${enemy.id}:${slot.slot}:${slot.itemId}`,
+          slot: slot.slot,
+          itemName: itemById.get(slot.itemId)?.name ?? slot.itemId,
+        }));
+      const drops = enemy.drops
+        .filter((slot) => typeof slot.itemId === "string" && slot.itemId.length > 0)
+        .map((slot) => ({
+          slot: slot.slot,
+          itemName: itemById.get(slot.itemId)?.name ?? slot.itemId,
+        }));
+      const blueMagic = (blueMagicByEnemyId.get(enemy.id) ?? []).slice().sort();
+      const tactics = enemy.strategies.slice(0, 2).map((strategy) => ({
+        title: strategy.title,
+        detail: strategy.detail,
+      }));
+      return {
+        enemyId: enemy.id,
+        markId: `kit.enemy:${enemy.id}`,
+        name: enemy.name,
+        category: enemy.kind,
+        isFirstAppearance: firstChapterByEnemyId.get(enemy.id) === chapterId,
+        level: statSummaryValue(enemy, "Level"),
+        hp: statSummaryValue(enemy, "HP"),
+        ap: statSummaryValue(enemy, "AP"),
+        gil: statSummaryValue(enemy, "Gil"),
+        exp: statSummaryValue(enemy, "EXP"),
+        weaknesses,
+        steals,
+        drops,
+        blueMagic,
+        tactics,
+      };
+    });
+
+  const shops = shopReferenceGroups
+    .filter((group) => group.chapterId === chapterId)
+    .map((group) => ({
+      id: group.id,
+      shopName: group.shopName,
+      kind: group.kind,
+      items: group.entries.map((entry) => ({
+        markId: `kit.shop:${entry.itemId}`,
+        pathId: entry.pathId,
+        itemId: entry.itemId,
+        itemName: entry.itemName,
+        price: formatCostSummary(entry.cost),
+        availability: entry.availability,
+        isFirstAppearance: firstChapterByShopItemId.get(entry.itemId) === chapterId,
+      })),
+    }));
+
+  const synthesis = synthesisReferenceRecords
+    .flatMap((recipe) => {
+      const matchingWindows = recipe.windows.filter((window) => window.chapterId === chapterId);
+      const chosenWindow = matchingWindows[0];
+      if (!chosenWindow && recipe.earliestChapterId !== chapterId) return [];
+      return [{
+        markId: `kit.synth:${recipe.id}`,
+        recipeId: recipe.id,
+        resultName: recipe.resultName,
+        shopName: chosenWindow?.shopName ?? recipe.earliestShopName,
+        price: formatCostSummary(chosenWindow?.cost ?? recipe.cost),
+        ingredients: recipe.ingredients.map((ingredient) => ingredient.quantity > 1 ? `${ingredient.name} ×${ingredient.quantity}` : ingredient.name).join(" + "),
+        isFirstAppearance: firstChapterBySynthRecipeId.get(recipe.id) === chapterId,
+      }];
+    })
+    .sort((left, right) => left.resultName.localeCompare(right.resultName));
+
+  const ates = activeTimeEvents
+    .filter((event) => event.chapterId === chapterId)
+    .map((event) => ({
+      markId: event.objectiveId,
+      id: event.id,
+      title: event.title,
+      location: event.location,
+      trigger: event.trigger,
+      triggerMode: event.triggerMode,
+      countsTowardMovieCritic: event.countsTowardMovieCritic,
+    }));
+
+  chapterFieldKits[chapterId] = {
+    chapterId,
+    treasures,
+    enemies,
+    shops,
+    synthesis,
+    ates,
+  };
+}
+
+const chapterFieldKitTypesSource = `// Generated from items.ts, enemies.ts, synthesis.ts, ates.ts, and progression.ts. Run npm run generate:reference-data after changing chapter items, enemies, shops, synthesis, or ATEs.\nexport type FieldKitTreasure = {\n  markId: string;\n  itemId: string;\n  itemName: string;\n  method: string;\n  availability: string;\n  quantity?: number;\n  location?: string;\n  conditions?: string;\n};\n\nexport type FieldKitEnemy = {\n  enemyId: string;\n  markId: string;\n  name: string;\n  category: string;\n  isFirstAppearance: boolean;\n  level: string;\n  hp: string;\n  ap: string;\n  gil: string;\n  exp: string;\n  weaknesses: string[];\n  steals: { markId: string; slot: string; itemName: string }[];\n  drops: { slot: string; itemName: string }[];\n  blueMagic: string[];\n  tactics: { title: string; detail: string }[];\n};\n\nexport type FieldKitShopItem = {\n  markId: string;\n  pathId: string;\n  itemId: string;\n  itemName: string;\n  price: string;\n  availability: string;\n  isFirstAppearance: boolean;\n};\n\nexport type FieldKitShop = {\n  id: string;\n  shopName: string;\n  kind: "shop" | "mogshop" | "auction";\n  items: FieldKitShopItem[];\n};\n\nexport type FieldKitSynthesis = {\n  markId: string;\n  recipeId: string;\n  resultName: string;\n  shopName: string;\n  price: string;\n  ingredients: string;\n  isFirstAppearance: boolean;\n};\n\nexport type FieldKitAte = {\n  markId: string;\n  id: string;\n  title: string;\n  location: string;\n  trigger: string;\n  triggerMode: string;\n  countsTowardMovieCritic: boolean;\n};\n\nexport type ChapterFieldKit = {\n  chapterId: string;\n  treasures: FieldKitTreasure[];\n  enemies: FieldKitEnemy[];\n  shops: FieldKitShop[];\n  synthesis: FieldKitSynthesis[];\n  ates: FieldKitAte[];\n};\n`;
+await writeFile(new URL("../src/data/chapterFieldKitTypes.ts", import.meta.url), chapterFieldKitTypesSource);
+
+for (const discNum of [1, 2, 3, 4]) {
+  const prefix = `disc-${discNum}.`;
+  const shard = Object.fromEntries(
+    Object.entries(chapterFieldKits).filter(([chapterId]) => chapterId.startsWith(prefix)),
+  );
+  const shardSource = `// Generated from items.ts, enemies.ts, synthesis.ts, ates.ts, and progression.ts. Run npm run generate:reference-data after changing chapter items, enemies, shops, synthesis, or ATEs.\nimport type { ChapterFieldKit } from "./chapterFieldKitTypes.ts";\n\nexport const chapterFieldKitsDisc${discNum}: Record<string, ChapterFieldKit> = ${JSON.stringify(shard)};\n`;
+  await writeFile(new URL(`../src/data/chapterFieldKitDisc${discNum}.ts`, import.meta.url), shardSource);
+}
 console.log(
   `Generated item enemy index (${itemEnemyRecords.length} enemies, ${itemEnemyEncounters.length} encounters), Blue Magic teacher index (${blueMagicTeachersByAbility.size} spells), and ability equipment index (${abilityEquipmentClaimRecords.length} claims, ${abilityEquipmentItems.length} items, ${actionAbilityRouteSummaries.length} route summaries).`,
 );
