@@ -1,3 +1,5 @@
+**Latest B01 Disc IV Mognet-chain cross-check (2026-12-15):** All seven named Disc IV Mognet transitions gained an independent archived route source, while the unsupported modeled Invincible rejoin remains GameFAQs-only. Total sources: 870; no release-parity claim added.
+
 **Dali aerial-route provenance correction (2026-12-15):** The Hilda Garde III Dali detour/rejoin remains single-source. Archived contiguous RPGClassics text does not support this later route; it places Dali in the prior Disc III Treno/Card Tournament branch. Total sources: 869; no coverage total was widened.
 
 **Latest B06/B09 Trident/Six Dragons conflict UI (2026-12-05):** All 422 equipment-ability claims now expose coverage in the Ability reference; the sole single-source conflict has an explicit visible warning and Heavy Lance route recommendation in both ability and item views. Browser review found no overflow. Total sources: 869; audit: 0 errors, 191 warnings.

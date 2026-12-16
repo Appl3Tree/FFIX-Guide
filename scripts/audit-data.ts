@@ -4038,6 +4038,25 @@ if (!burmeciaDisc4Return?.sourceIds.includes("ff9-kouryaku-disc4") ||
   !burmeciaDisc4Return.summary.includes("does not establish the availability of every old chest or release parity")) {
   errors.push("The Disc IV Burmecia return must link the documented pickup sweep and preserve its limited build scope.");
 }
+const flactemDisc4InvincibleSource = sources.find((source) => source.id === "flactem-disc-4-invincible");
+const flactemDisc4MognetRouteIds = [
+  "detour.return-to-gaia-alexandria-mognet",
+  "detour.alexandria-to-burmecia-mognet",
+  "detour.burmecia-to-black-mage-village-mognet",
+  "detour.black-mage-village-to-ipsen-mognet",
+  "detour.ipsen-to-fossil-roo-mognet",
+  "detour.fossil-roo-to-daguerreo-mognet",
+  "detour.daguerreo-to-alexandria-mognet",
+];
+if (
+  !flactemDisc4InvincibleSource?.url.endsWith("/disc-4/invincible-endgame-cleanup/") ||
+  !flactemDisc4InvincibleSource.notes.includes("eight-stage Mognet chain") ||
+  !flactemDisc4InvincibleSource.notes.includes("not for modeled Invincible rejoin edges") ||
+  flactemDisc4MognetRouteIds.some((id) => !gameRouteEdgesById.get(id)?.sourceIds.includes("flactem-disc-4-invincible")) ||
+  gameRouteEdgesById.get("detour.mognet-central-repair-rejoin-gaia")?.sourceIds.includes("flactem-disc-4-invincible")
+) {
+  errors.push("The Flactem Disc IV Invincible page must corroborate the Mognet stop sequence without overstating a modeled airship rejoin.");
+}
 const burmeciaDisc4PickupObjective = objectivesById.get("disc-4.return-to-gaia.burmecia-pickup-sweep");
 const burmeciaDisc4PickupSteps = walkthroughChapters
   .find((chapter) => chapter.areaId === "disc-4.return-to-gaia")

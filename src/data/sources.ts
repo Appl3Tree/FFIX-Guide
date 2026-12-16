@@ -3995,6 +3995,14 @@ export const sources = [
     notes: "Lists the Disc I Mois-to-Gumo letter separately from the Disc IV Kumool-to-Mois-to-Noggy exchange; its Disc IV route has Mois receive Kumool's letter and then send a different letter to Noggy, without saying the original Gumo letter can be recovered there. Also lists Mopli's Inn message as Ruby to Zidane and the attack letter from Mopli to Serino, delivered aboard the Red Rose. Compare with GameFAQs, which adds a second Inn check after Antlion and labels that message as from Monev. The guide also cross-checks the Disc III Kupo-to-Mogrich letter and the Mogki-to-Atla, Grimo-to-Nazna, and Mosh-to-Monty exchanges.",
   },
   {
+    id: "flactem-disc-4-invincible",
+    title: "The Invincible and Endgame Cleanup — Disc IV route",
+    publisher: "Flactem Guides",
+    url: "https://guides.flactem.com/final-fantasy-ix/disc-4/invincible-endgame-cleanup/",
+    accessed: "2026-12-15",
+    notes: "Archived guide page independently presents the Disc IV Invincible open-world cleanup and its eight-stage Mognet chain: Alexandria/Kupo, Burmecia/Atla, Black Mage Village/Mogryo, Ipsen's Castle/Kumool, Fossil Roo/Mois, Daguerreo/Noggy, Alexandria/Kupo and Ruby, then Mognet Central/Artemicion. It explicitly says the player may take the Invincible to Treno and separately route to the chain stops, but does not expressly describe reboarding after each stop; it is cited for the named chain topology, not for modeled Invincible rejoin edges or live-release behavior.",
+  },
+  {
     id: "elitegrindlab-gizamaluke",
     title: "Gizamaluke's Grotto — completionist route and source audit",
     publisher: "EliteGrindLab",

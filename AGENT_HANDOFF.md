@@ -2,11 +2,12 @@
 
 - **As of:** 2026-12-05
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Explicit Trident/Six Dragons conflict UI (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 869 sources)
+- **Latest content/QA milestone:** Flactem Disc IV Mognet chain cross-check (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 870 sources)
+
+**Latest B01 Disc IV Mognet-chain cross-check (2026-12-15):** Added Flactem's independently published eight-stage Invincible endgame-cleanup route to all seven named Disc IV Mognet transitions—from Alexandria/Kupo through Burmecia, Black Mage Village, Ipsen's Castle, Fossil Roo, Daguerreo, and back to Alexandria/Ruby. It is not cited for the modeled Mognet Central-to-Invincible rejoin because its guide does not expressly describe that boarding transition. Archived source review only; live-release behavior remains unverified.
 
 **Dali aerial-route provenance correction (2026-12-15):** Removed an unsupported RPGClassics attribution from the Hilda Garde III Dali return and rejoin. The archived contiguous text places Dali in the earlier Disc III Treno/Card Tournament branch; its later Hilda Garde III rejoin follows Alexandria Ruins. GameFAQs remains the sole source for this later Dali airship route and its Wrists/Cotton Robe details.
 
-**Latest B06/B09 Trident/Six Dragons conflict UI (2026-12-05):** Added structured `sourceConflict` metadata to the sole single-source equipment-ability claim. Both the item catalog and ability reference now visibly state that Jegged pairs Six Dragons with Trident while GameFAQs, RPGClassics, Piggyback, and Final Fantasy Wiki pair it with Heavy Lance and list Luna alone on Trident; route planning explicitly uses Heavy Lance. Production-browser review confirmed both disclosures render, remain searchable, and do not overflow. Item tests pass 135/135; ability tests and build/static checks pass; audit: 0 errors, 191 warnings.
 ## Goal and constraints
 
 Continue the full FFIX Interactive 100% Completion Guide described in the original pasted brief. This source-research and app project is still in progress; this handoff and the remote push do not complete the larger objective. Use `PROJECT_PLAN.md`, `TASK_BACKLOG.md`, `CONTENT_COVERAGE.md`, `RESEARCH_SOURCES.md`, and `USER_SETUP_CHECKLIST.md` as the detailed project record.

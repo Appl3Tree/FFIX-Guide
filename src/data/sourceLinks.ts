@@ -3095,6 +3095,12 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://guides.flactem.com/final-fantasy-ix/mognet/"
   },
   {
+    "id": "flactem-disc-4-invincible",
+    "title": "The Invincible and Endgame Cleanup — Disc IV route",
+    "publisher": "Flactem Guides",
+    "url": "https://guides.flactem.com/final-fantasy-ix/disc-4/invincible-endgame-cleanup/"
+  },
+  {
     "id": "elitegrindlab-gizamaluke",
     "title": "Gizamaluke's Grotto — completionist route and source audit",
     "publisher": "EliteGrindLab",

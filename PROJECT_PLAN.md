@@ -1,3 +1,5 @@
+**Latest B01 Disc IV Mognet-chain cross-check (2026-12-15):** Flactem's archived Invincible endgame-cleanup route independently corroborates all seven named Disc IV Mognet transitions. It is limited to the letter-chain topology; it does not expressly describe reboarding after a stop and is not cited for the final modeled Invincible rejoin. Total sources: 870.
+
 **Dali aerial-route provenance correction (2026-12-15):** Archived contiguous RPGClassics text places the Dali visit before the Alexandria sequence in the Disc III Treno/Card Tournament branch; its Hilda Garde III rejoin follows Alexandria Ruins. Removed the unsupported RPGClassics citation from the later Hilda Garde III Dali detour/rejoin. GameFAQs remains the sole later-route source.
 
 **Latest B06/B09 Trident/Six Dragons conflict UI (2026-12-05):** The catalog's sole single-source equipment-ability claim now carries structured conflict metadata rendered in both item and ability references. Jegged's Trident claim remains visible, but Heavy Lance is explicitly recommended from four matching tables. Production browser review passed with no overflow.

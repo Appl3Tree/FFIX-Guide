@@ -1,3 +1,9 @@
+## Disc IV Mognet-chain route cross-check (2026-12-15)
+
+- Flactem's archived “The Invincible and Endgame Cleanup” page lays out eight ordered Disc IV Mognet actions: Alexandria/Kupo; Burmecia/Atla; Black Mage Village/Mogryo; Ipsen's Castle/Kumool; Fossil Roo/Mois; Daguerreo/Noggy; Alexandria/Kupo and Ruby; then Mognet Central/Artemicion.
+- Added it to the first seven modeled named-location transitions. The guide directly supports their topology but does not expressly say the party reboards the Invincible after each stop, so it is deliberately not added to `detour.mognet-central-repair-rejoin-gaia`.
+- The archived page does not identify a verified release/build; no gameplay or current-release verification occurred.
+
 ## Hilda Garde III Dali return/rejoin provenance correction (2026-12-15)
 
 - The archived contiguous RPGClassics Disc III walkthrough places its “return to Dali” instruction in the Treno/Card Tournament sequence, followed by a return to the Treno card stadium.

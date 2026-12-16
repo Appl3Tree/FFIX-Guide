@@ -1000,7 +1000,7 @@ export const gameRouteEdges: GameRouteEdge[] = [
     toChapterId: "disc-1.alexandria",
     relationship: "optional-return",
     summary: "Start the Disc IV Mognet Central chain by visiting Kupo in Alexandria's Steeple and accepting her letter for Atla. This later city visit does not imply that every Disc I Alexandria pickup remains available.",
-    sourceIds: ["gamefaqs-return-to-gaia-71891", "jegged-mognet-central", "cour89-mognet-letters"],
+    sourceIds: ["gamefaqs-return-to-gaia-71891", "jegged-mognet-central", "cour89-mognet-letters", "flactem-disc-4-invincible"],
   },
   {
     id: "detour.alexandria-to-burmecia-mognet",
@@ -1008,7 +1008,7 @@ export const gameRouteEdges: GameRouteEdge[] = [
     toChapterId: "disc-1.burmecia",
     relationship: "optional-return",
     summary: "After collecting Kupo's letter, travel to Burmecia and follow the long, monster-occupied route through the former city to Atla in the Vault; deliver the letter for Mogryo. Atla's Mogshop remains open with Disc III stock, including Steepled Hat for 260 Gil. A first-hand Disc IV recovery run documents Cancer under the overturned cart, a Soft item in the left room, Ether across the balcony, a second Soft item behind the stairwell, and Phoenix Down plus Tent in Uptown before Atla. The six pickups are Cancer, two Soft items (Japanese 金の針, literally 'Gold Needle'), Ether, Phoenix Down, and Tent. The run uses booster functions but names no platform/build, and it does not establish the availability of every old chest or release parity.",
-    sourceIds: ["gamefaqs-return-to-gaia-71891", "jegged-mognet-central", "elitegrindlab-burmecia", "gamerguides-side-questing-4", "ff9-kouryaku-disc4", "megane-kangaroo-disc4-burmecia-recovery", "ffwiki-translations", "cour89-mognet-letters"],
+    sourceIds: ["gamefaqs-return-to-gaia-71891", "jegged-mognet-central", "elitegrindlab-burmecia", "gamerguides-side-questing-4", "ff9-kouryaku-disc4", "megane-kangaroo-disc4-burmecia-recovery", "ffwiki-translations", "cour89-mognet-letters", "flactem-disc-4-invincible"],
   },
   {
     id: "detour.burmecia-to-black-mage-village-mognet",
@@ -1016,7 +1016,7 @@ export const gameRouteEdges: GameRouteEdge[] = [
     toChapterId: "disc-2.magdalene-forest",
     relationship: "optional-return",
     summary: "After delivering letter #22 to Atla in Burmecia and receiving #23, travel to Black Mage Village's windmill and deliver it to Mogryo. He gives you letter #24 for Kumool at Ipsen's Castle. This is a specific Mognet route stop, not a claim that every old Burmecia pickup room is open.",
-    sourceIds: ["gamefaqs-return-to-gaia-71891", "jegged-mognet-central", "cour89-mognet-letters"],
+    sourceIds: ["gamefaqs-return-to-gaia-71891", "jegged-mognet-central", "cour89-mognet-letters", "flactem-disc-4-invincible"],
   },
   {
     id: "detour.black-mage-village-to-ipsen-mognet",
@@ -1024,7 +1024,7 @@ export const gameRouteEdges: GameRouteEdge[] = [
     toChapterId: "disc-3.ipsens-castle",
     relationship: "optional-return",
     summary: "Deliver Mogryo's letter #24 to Kumool in Ipsen's Castle's second room, then take letter #25 for Mois at the Qu's Marsh entrance to Fossil Roo.",
-    sourceIds: ["gamefaqs-return-to-gaia-71891", "jegged-mognet-central", "cour89-mognet-letters"],
+    sourceIds: ["gamefaqs-return-to-gaia-71891", "jegged-mognet-central", "cour89-mognet-letters", "flactem-disc-4-invincible"],
   },
   {
     id: "detour.ipsen-to-fossil-roo-mognet",
@@ -1032,7 +1032,7 @@ export const gameRouteEdges: GameRouteEdge[] = [
     toChapterId: "disc-2.journey-to-outer-continent",
     relationship: "optional-return",
     summary: "Bring letter #25 from Kumool to Mois at Fossil Roo's entrance in Qu's Marsh and collect #26 for Noggy at Daguerreo. Quina must be in the party to speak with Mois for this delivery.",
-    sourceIds: ["gamefaqs-return-to-gaia-71891", "jegged-mognet-central", "cour89-mognet-letters", "ffdic-mois"],
+    sourceIds: ["gamefaqs-return-to-gaia-71891", "jegged-mognet-central", "cour89-mognet-letters", "ffdic-mois", "flactem-disc-4-invincible"],
   },
   {
     id: "detour.fossil-roo-to-daguerreo-mognet",
@@ -1040,7 +1040,7 @@ export const gameRouteEdges: GameRouteEdge[] = [
     toChapterId: "disc-3.aerial-exploration",
     relationship: "optional-return",
     summary: "Deliver Mois's letter #26 to Noggy on Daguerreo's upper level. Noggy gives you the final chain letter, #27, for Kupo in Alexandria's Steeple.",
-    sourceIds: ["gamefaqs-return-to-gaia-71891", "jegged-mognet-central", "cour89-mognet-letters"],
+    sourceIds: ["gamefaqs-return-to-gaia-71891", "jegged-mognet-central", "cour89-mognet-letters", "flactem-disc-4-invincible"],
   },
   {
     id: "detour.daguerreo-to-alexandria-mognet",
@@ -1048,7 +1048,7 @@ export const gameRouteEdges: GameRouteEdge[] = [
     toChapterId: "disc-1.alexandria",
     relationship: "optional-return",
     summary: "Deliver letter #27 from Noggy to Kupo in Alexandria's Steeple, then speak to Ruby in the Mini-Theater to obtain Superslick. Return to the Mognet Central crack only after the letter chain has revealed Ruby's item.",
-    sourceIds: ["gamefaqs-return-to-gaia-71891", "jegged-mognet-central", "cour89-mognet-letters"],
+    sourceIds: ["gamefaqs-return-to-gaia-71891", "jegged-mognet-central", "cour89-mognet-letters", "flactem-disc-4-invincible"],
   },
   {
     id: "detour.mognet-central-repair-rejoin-gaia",

@@ -1,3 +1,5 @@
+**Latest B01 Disc IV Mognet-chain cross-check (2026-12-15):** No owner setup changed. Added an archived published route cross-check for the named letter-chain transitions; no gameplay, FFIX, or CrossOver access occurred.
+
 **Dali aerial-route provenance correction (2026-12-15):** No owner setup changed. Archived source inspection removed an unsupported route attribution; no gameplay, FFIX, or CrossOver access occurred.
 
 **Latest B06/B09 Trident/Six Dragons conflict UI (2026-12-05):** No owner setup changed. Production-browser review used repository data only and changed no saved profile state; no gameplay, FFIX, or CrossOver access occurred.

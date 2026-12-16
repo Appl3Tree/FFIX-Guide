@@ -643,11 +643,18 @@ test("Disc IV Mognet route graph follows letters 22–27 through each recipient"
     if (id !== "detour.mognet-central-repair-rejoin-gaia") {
       assert.ok(edge.sourceIds.includes("jegged-mognet-central"));
       assert.ok(edge.sourceIds.includes("cour89-mognet-letters"));
+      assert.ok(edge.sourceIds.includes("flactem-disc-4-invincible"));
+    } else {
+      assert.ok(!edge.sourceIds.includes("flactem-disc-4-invincible"));
     }
     for (const sourceId of edge.sourceIds) {
       assert.ok(sources.some((source) => source.id === sourceId), `${id} references unknown source ${sourceId}`);
     }
   }
+  const flactem = sources.find((source) => source.id === "flactem-disc-4-invincible");
+  assert.ok(flactem);
+  assert.match(flactem.notes, /eight-stage Mognet chain/);
+  assert.match(flactem.notes, /not for modeled Invincible rejoin edges/);
 });
 
 test("Dali keeps the Ice Cavern return open until the Cargo Ship departure", () => {
