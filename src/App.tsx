@@ -45,6 +45,7 @@ import {
   InlineBossBlock,
   InlineShopsAndSynthesisBlock,
   InlineTreasuresBlock,
+  WalkthroughStepAttachments,
 } from "./components/WalkthroughInlineBlocks";
 import { loadChapterInlineArc } from "./lib/chapterInline";
 import type { ChapterInlineBundle } from "./data/chapterInlineTypes";
@@ -1870,7 +1871,12 @@ function Walkthrough({ searchChapters, profile, search, requestedChapter, onClea
                       {section.steps.map((step) => {
                         const linkedObjectives = (step.objectiveIds ?? []).map((id) => objectives.find((objective) => objective.id === id)).filter((objective) => objective && objectiveAppliesToProfile(objective, profile));
                         const detailText = formatPlayerText(step.detail);
-                        return <li className={`walkthrough-step step-${step.kind}`} key={step.id}>
+                        const stepTreasures = sectionInline?.treasures.filter((entry) => entry.stepId === step.id) ?? [];
+                        const stepAtes = sectionInline?.ates.filter((entry) => entry.stepId === step.id) ?? [];
+                        const stepBosses = sectionInline?.bossEncounters.filter((entry) => entry.stepId === step.id) ?? [];
+                        const stepShops = sectionInline?.shops.filter((entry) => entry.stepId === step.id) ?? [];
+                        const stepSynth = sectionInline?.synthesis.filter((entry) => entry.stepId === step.id) ?? [];
+                        return <li className={`walkthrough-step step-${step.kind}`} key={step.id} id={`step-${step.id}`}>
                           <div className="walkthrough-step-top"><span className="step-kind">{walkthroughStepLabels[step.kind]}</span><p>{formatPlayerText(step.text)}</p></div>
                           {detailText && (step.detailSummary
                             ? <details className="walkthrough-step-detail-disclosure"><summary>{step.detailSummary}</summary><p className="walkthrough-step-detail">{detailText}</p></details>
@@ -1903,6 +1909,15 @@ function Walkthrough({ searchChapters, profile, search, requestedChapter, onClea
                               </small>
                             </div>;
                           })}
+                          <WalkthroughStepAttachments
+                            treasures={stepTreasures}
+                            ates={stepAtes}
+                            bossEncounters={stepBosses}
+                            shops={stepShops}
+                            synthesis={stepSynth}
+                            isMarked={isInlineMarked}
+                            onToggleMark={onToggleObjective}
+                          />
                         </li>;
                       })}
                     </ol>
@@ -1910,23 +1925,23 @@ function Walkthrough({ searchChapters, profile, search, requestedChapter, onClea
                     {sectionInline && (
                       <>
                         <InlineAtesBlock
-                          ates={sectionInline.ates}
+                          ates={sectionInline.ates.filter((entry) => !entry.stepId)}
                           isMarked={isInlineMarked}
                           onToggleMark={onToggleObjective}
                         />
                         <InlineTreasuresBlock
-                          treasures={sectionInline.treasures}
+                          treasures={sectionInline.treasures.filter((entry) => !entry.stepId)}
                           isMarked={isInlineMarked}
                           onToggleMark={onToggleObjective}
                         />
                         <InlineBossBlock
-                          encounters={sectionInline.bossEncounters}
+                          encounters={sectionInline.bossEncounters.filter((entry) => !entry.stepId)}
                           isMarked={isInlineMarked}
                           onToggleMark={onToggleObjective}
                         />
                         <InlineShopsAndSynthesisBlock
-                          shops={sectionInline.shops}
-                          synthesis={sectionInline.synthesis}
+                          shops={sectionInline.shops.filter((entry) => !entry.stepId)}
+                          synthesis={sectionInline.synthesis.filter((entry) => !entry.stepId)}
                           isMarked={isInlineMarked}
                           onToggleMark={onToggleObjective}
                         />

@@ -103,31 +103,35 @@ export function InlineAreaEnemiesBlock({ pools, isMarked, onToggleMark }: {
   );
 }
 
-export function InlineTreasuresBlock({ treasures, isMarked, onToggleMark }: {
+export function InlineTreasuresBlock({ treasures, isMarked, onToggleMark, compact = false }: {
   treasures: InlineTreasureEntry[];
   isMarked: (markId: string) => boolean;
   onToggleMark: (markId: string) => void;
+  compact?: boolean;
 }) {
   const [collapsed, setCollapsed] = useState(false);
   if (treasures.length === 0) return null;
   const doneCount = treasures.filter((entry) => isMarked(entry.markId)).length;
   const allDone = doneCount === treasures.length;
+  const isSingleOrPair = compact && treasures.length <= 2;
 
   return (
-    <div className={allDone ? "wt-inline-box wt-inline-treasures all-done" : "wt-inline-box wt-inline-treasures"}>
-      <div className="wt-inline-box-head">
-        <div className="wt-inline-box-title">
-          <span className="wt-inline-kicker">Treasures &amp; Pickups</span>
-          <span className={allDone ? "wt-inline-count complete" : "wt-inline-count"}>
-            {allDone ? `All ${treasures.length} collected` : `${doneCount} / ${treasures.length}`}
-          </span>
+    <div className={`${allDone ? "wt-inline-box wt-inline-treasures all-done" : "wt-inline-box wt-inline-treasures"}${compact ? " wt-step-attached" : ""}`}>
+      {!isSingleOrPair ? (
+        <div className="wt-inline-box-head">
+          <div className="wt-inline-box-title">
+            <span className="wt-inline-kicker">{compact ? "Pickups here" : "Treasures & Pickups"}</span>
+            <span className={allDone ? "wt-inline-count complete" : "wt-inline-count"}>
+              {allDone ? `All ${treasures.length} collected` : `${doneCount} / ${treasures.length}`}
+            </span>
+          </div>
+          <button className="wt-inline-toggle" type="button" onClick={() => setCollapsed((open) => !open)} aria-expanded={!collapsed}>
+            {collapsed ? "Show list" : "Collapse"}
+          </button>
         </div>
-        <button className="wt-inline-toggle" type="button" onClick={() => setCollapsed((open) => !open)} aria-expanded={!collapsed}>
-          {collapsed ? "Show list" : "Collapse"}
-        </button>
-      </div>
+      ) : null}
       {!collapsed ? (
-        <div className="wt-treasure-grid">
+        <div className={treasures.length === 1 ? "wt-treasure-grid wt-treasure-single" : "wt-treasure-grid"}>
           {treasures.map((entry) => {
             const done = isMarked(entry.markId);
             const locationText = formatPlayerText(entry.location ?? entry.conditions);
@@ -153,29 +157,33 @@ export function InlineTreasuresBlock({ treasures, isMarked, onToggleMark }: {
   );
 }
 
-export function InlineAtesBlock({ ates, isMarked, onToggleMark }: {
+export function InlineAtesBlock({ ates, isMarked, onToggleMark, compact = false }: {
   ates: InlineAteEntry[];
   isMarked: (markId: string) => boolean;
   onToggleMark: (markId: string) => void;
+  compact?: boolean;
 }) {
   const [collapsed, setCollapsed] = useState(false);
   if (ates.length === 0) return null;
   const doneCount = ates.filter((entry) => isMarked(entry.markId)).length;
   const allDone = doneCount === ates.length;
+  const isSingle = compact && ates.length === 1;
 
   return (
-    <div className={allDone ? "wt-inline-box wt-inline-ates all-done" : "wt-inline-box wt-inline-ates"}>
-      <div className="wt-inline-box-head">
-        <div className="wt-inline-box-title">
-          <span className="wt-inline-kicker">Active Time Events</span>
-          <span className={allDone ? "wt-inline-count complete" : "wt-inline-count"}>
-            {allDone ? `All ${ates.length} watched` : `${doneCount} / ${ates.length}`}
-          </span>
+    <div className={`${allDone ? "wt-inline-box wt-inline-ates all-done" : "wt-inline-box wt-inline-ates"}${compact ? " wt-step-attached" : ""}`}>
+      {!isSingle ? (
+        <div className="wt-inline-box-head">
+          <div className="wt-inline-box-title">
+            <span className="wt-inline-kicker">{compact ? "ATEs here" : "Active Time Events"}</span>
+            <span className={allDone ? "wt-inline-count complete" : "wt-inline-count"}>
+              {allDone ? `All ${ates.length} watched` : `${doneCount} / ${ates.length}`}
+            </span>
+          </div>
+          <button className="wt-inline-toggle" type="button" onClick={() => setCollapsed((open) => !open)} aria-expanded={!collapsed}>
+            {collapsed ? "Show ATEs" : "Collapse"}
+          </button>
         </div>
-        <button className="wt-inline-toggle" type="button" onClick={() => setCollapsed((open) => !open)} aria-expanded={!collapsed}>
-          {collapsed ? "Show ATEs" : "Collapse"}
-        </button>
-      </div>
+      ) : null}
       {!collapsed ? (
         <div className="wt-ate-list">
           {ates.map((ate) => {
@@ -186,6 +194,7 @@ export function InlineAtesBlock({ ates, isMarked, onToggleMark }: {
                 <input type="checkbox" checked={done} onChange={() => onToggleMark(ate.markId)} />
                 <span className="wt-ate-copy">
                   <span className="wt-ate-top">
+                    {isSingle ? <span className="wt-inline-kicker">ATE</span> : null}
                     <strong>{ate.title}</strong>
                     <span className="wt-badge">{ate.triggerMode === "automatic" ? "Automatic" : ate.triggerMode === "context-dependent" ? "Auto if skipped" : "Optional"}</span>
                     {ate.countsTowardMovieCritic ? <span className="wt-badge wt-badge-teal">Movie Critic</span> : null}
@@ -373,6 +382,42 @@ export function InlineShopsAndSynthesisBlock({ shops, synthesis, isMarked, onTog
           </details>
         );
       })}
+    </div>
+  );
+}
+
+export function WalkthroughStepAttachments({
+  treasures,
+  ates,
+  bossEncounters,
+  shops,
+  synthesis,
+  isMarked,
+  onToggleMark,
+}: {
+  treasures: InlineTreasureEntry[];
+  ates: InlineAteEntry[];
+  bossEncounters: InlineBossEncounter[];
+  shops: InlineShopGroup[];
+  synthesis: InlineSynthesisGroup[];
+  isMarked: (markId: string) => boolean;
+  onToggleMark: (markId: string) => void;
+}) {
+  if (
+    treasures.length === 0
+    && ates.length === 0
+    && bossEncounters.length === 0
+    && shops.length === 0
+    && synthesis.length === 0
+  ) {
+    return null;
+  }
+  return (
+    <div className="wt-step-attachments">
+      <InlineAtesBlock ates={ates} isMarked={isMarked} onToggleMark={onToggleMark} compact />
+      <InlineTreasuresBlock treasures={treasures} isMarked={isMarked} onToggleMark={onToggleMark} compact />
+      <InlineBossBlock encounters={bossEncounters} isMarked={isMarked} onToggleMark={onToggleMark} />
+      <InlineShopsAndSynthesisBlock shops={shops} synthesis={synthesis} isMarked={isMarked} onToggleMark={onToggleMark} />
     </div>
   );
 }

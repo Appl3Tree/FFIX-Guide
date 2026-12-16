@@ -443,6 +443,7 @@ for (const chapterId of guideChapterSequence) {
   const chapter = walkthroughChapterById.get(chapterId);
   if (!chapter) throw new Error(`Missing walkthrough chapter for ${chapterId}`);
   const validSectionIds = new Set(chapter.sections.map((section) => section.id));
+  const validStepIdsBySection = new Map(chapter.sections.map((section) => [section.id, new Set(section.steps.map((step) => step.id))]));
   const sections = {};
   for (const section of chapter.sections) {
     sections[section.id] = {
@@ -456,13 +457,20 @@ for (const chapterId of guideChapterSequence) {
     };
   }
 
+  function validateStepPlacement(placement, label) {
+    if (!placement || !validSectionIds.has(placement.sectionId)) {
+      throw new Error(`Invalid section mapping for ${label} in ${chapterId}`);
+    }
+    if (!placement.stepId || !validStepIdsBySection.get(placement.sectionId)?.has(placement.stepId)) {
+      throw new Error(`Invalid stepId mapping (${placement.stepId ?? "missing"}) for ${label} in ${chapterId}::${placement.sectionId}`);
+    }
+  }
+
   // 1. Treasures in canonical walking order
   const treasureGroup = treasureGroupsByChapter.get(chapterId);
   const placedTreasures = (treasureGroup?.entries ?? []).map((entry) => {
     const placement = treasureSectionMap[entry.pathId];
-    if (!placement || !validSectionIds.has(placement.sectionId)) {
-      throw new Error(`Invalid treasure section mapping for ${entry.pathId} in ${chapterId}`);
-    }
+    validateStepPlacement(placement, entry.pathId);
     return { entry, placement };
   }).sort((left, right) => left.placement.order - right.placement.order);
 
@@ -470,6 +478,7 @@ for (const chapterId of guideChapterSequence) {
     sections[placement.sectionId].treasures.push({
       markId: `kit.treasure:${entry.pathId}`,
       pathId: entry.pathId,
+      stepId: placement.stepId,
       itemId: entry.itemId,
       itemName: entry.itemName,
       method: entry.method,
@@ -504,9 +513,11 @@ for (const chapterId of guideChapterSequence) {
       if (enemy) formationEnemies.push(enemy);
     }
     if (encounter.kind === "boss" || encounter.kind === "fixed") {
+      validateStepPlacement(placement, encounter.id);
       bossCount += 1;
       sections[placement.sectionId].bossEncounters.push({
         encounterId: encounter.id,
+        stepId: placement.stepId,
         title: encounter.title,
         kind: encounter.kind,
         ...(encounter.location ? { location: encounter.location } : {}),
@@ -551,9 +562,7 @@ for (const chapterId of guideChapterSequence) {
   }
   const placedShops = [...mergedShops.values()].map((shop) => {
     const placement = shopSectionMap[shop.key];
-    if (!placement || !validSectionIds.has(placement.sectionId)) {
-      throw new Error(`Invalid shop section mapping for ${shop.key}`);
-    }
+    validateStepPlacement(placement, shop.key);
     return { shop, placement };
   }).sort((left, right) => left.placement.order - right.placement.order);
 
@@ -564,6 +573,7 @@ for (const chapterId of guideChapterSequence) {
     });
     sections[placement.sectionId].shops.push({
       id: shop.key,
+      stepId: placement.stepId,
       shopName: shop.shopName,
       kind: shop.kind,
       items: itemsList,
@@ -593,9 +603,7 @@ for (const chapterId of guideChapterSequence) {
   }
   const placedSynth = [...mergedSynth.values()].map((hub) => {
     const placement = synthesisSectionMap[hub.key];
-    if (!placement || !validSectionIds.has(placement.sectionId)) {
-      throw new Error(`Invalid synthesis section mapping for ${hub.key}`);
-    }
+    validateStepPlacement(placement, hub.key);
     return { hub, placement };
   }).sort((left, right) => left.placement.order - right.placement.order);
 
@@ -606,6 +614,7 @@ for (const chapterId of guideChapterSequence) {
     });
     sections[placement.sectionId].synthesis.push({
       id: hub.key,
+      stepId: placement.stepId,
       shopName: hub.shopName,
       recipes: recipesList,
     });
@@ -616,9 +625,7 @@ for (const chapterId of guideChapterSequence) {
     .filter((event) => event.chapterId === chapterId)
     .map((event) => {
       const placement = ateSectionMap[event.id];
-      if (!placement || !validSectionIds.has(placement.sectionId)) {
-        throw new Error(`Invalid ATE section mapping for ${event.id} in ${chapterId}`);
-      }
+      validateStepPlacement(placement, event.id);
       return { event, placement };
     })
     .sort((left, right) => left.placement.order - right.placement.order);
@@ -627,6 +634,7 @@ for (const chapterId of guideChapterSequence) {
     sections[placement.sectionId].ates.push({
       markId: event.objectiveId,
       id: event.id,
+      stepId: placement.stepId,
       title: event.title,
       location: event.location,
       trigger: event.trigger,
@@ -655,6 +663,7 @@ const chapterInlineTypesSource = `// Generated from walkthrough.ts, walkthroughS
 export type InlineTreasureEntry = {
   markId: string;
   pathId: string;
+  stepId?: string;
   itemId: string;
   itemName: string;
   method: string;
@@ -687,6 +696,7 @@ export type InlineEnemyEntry = {
 
 export type InlineBossEncounter = {
   encounterId: string;
+  stepId?: string;
   title: string;
   kind: "boss" | "fixed";
   location?: string;
@@ -702,6 +712,7 @@ export type InlineAreaEnemyPool = {
 
 export type InlineShopGroup = {
   id: string;
+  stepId?: string;
   shopName: string;
   kind: string;
   items: {
@@ -717,6 +728,7 @@ export type InlineShopGroup = {
 
 export type InlineSynthesisGroup = {
   id: string;
+  stepId?: string;
   shopName: string;
   recipes: {
     markId: string;
@@ -731,6 +743,7 @@ export type InlineSynthesisGroup = {
 export type InlineAteEntry = {
   markId: string;
   id: string;
+  stepId?: string;
   title: string;
   location: string;
   trigger: string;

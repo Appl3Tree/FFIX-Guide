@@ -1002,14 +1002,17 @@ try {
   const mageMasherPill = maskedManBox.locator(".wt-steal-pill").filter({ hasText: "Mage Masher" }).first();
   await mageMasherPill.click();
   const stealChecked = await mageMasherPill.locator("input[type='checkbox']").isChecked();
-  // Section 2 (Alexandria Town) has walking-order Treasures open by default
+  // Section 2 (Alexandria Town) interleaves each treasure directly beneath its room step (no section-end dump)
   const townSection = inlineWtPage.locator(".walkthrough-section").filter({ hasText: "Alexandria town" }).first();
-  const firstTownTreasure = townSection.locator(".wt-treasure-item").first();
-  await firstTownTreasure.waitFor({ state: "visible" });
-  const firstTownText = await firstTownTreasure.textContent() ?? "";
-  const walkingOrderFirst = /Main Street/i.test(firstTownText);
-  await firstTownTreasure.click();
-  const treasureChecked = await firstTownTreasure.locator("input[type='checkbox']").isChecked();
+  const step1Treasure = townSection.locator("#step-starting-street-potion .wt-treasure-item").first();
+  await step1Treasure.waitFor({ state: "visible" });
+  const firstTownText = await step1Treasure.textContent() ?? "";
+  const step2HasMemorial = await townSection.locator("#step-memorial-square .wt-treasure-item").filter({ hasText: /Memorial Square/i }).count() === 1;
+  const step7HasSquarePickups = await townSection.locator("#step-town-square-items .wt-treasure-item").count() === 3;
+  const step8NoTrailingDump = await townSection.locator("#step-ticket-booth .wt-treasure-item").count() === 0;
+  const walkingOrderFirst = /Main Street/i.test(firstTownText) && step2HasMemorial && step7HasSquarePickups && step8NoTrailingDump;
+  await step1Treasure.click();
+  const treasureChecked = await step1Treasure.locator("input[type='checkbox']").isChecked();
   // Switch to Evil Forest: verify inline ATE box + Area Enemies collapsible bar
   await inlineWtPage.locator(".wt-chapter-pill").filter({ hasText: "Evil Forest" }).click();
   await inlineWtPage.locator(".wt-inline-ates").first().waitFor({ state: "visible" });

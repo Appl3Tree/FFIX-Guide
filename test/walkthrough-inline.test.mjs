@@ -123,3 +123,65 @@ test("section-indexed inline bundles preserve exact room-by-room and encounter-o
   assert.equal(memoria.sections["memoria-gate-to-space-and-lich"].bossEncounters[0]?.encounterId, "encounter.memoria.lich");
   assert.equal(memoria.sections["memoria-crystal-world-and-deathguise"].bossEncounters[0]?.encounterId, "encounter.memoria.deathguise");
 });
+
+test("every treasure, boss/fixed encounter, shop, synthesis hub, and ATE binds to a real stepId inside its section", () => {
+  const chapterMap = new Map(walkthroughChapters.map((chapter) => [chapter.areaId, chapter]));
+  let treasureCount = 0;
+  let bossCount = 0;
+  let shopCount = 0;
+  let synthCount = 0;
+  let ateCount = 0;
+  for (const [chapterId, bundle] of Object.entries(allInlineBundles)) {
+    const chapter = chapterMap.get(chapterId);
+    assert.ok(chapter, `Missing chapter ${chapterId}`);
+    for (const section of chapter.sections) {
+      const validSteps = new Set(section.steps.map((step) => step.id));
+      const inline = bundle.sections[section.id];
+      for (const entry of inline.treasures) {
+        assert.ok(entry.stepId && validSteps.has(entry.stepId), `Treasure ${entry.pathId} missing valid stepId in ${chapterId}::${section.id}`);
+        treasureCount += 1;
+      }
+      for (const entry of inline.bossEncounters) {
+        assert.ok(entry.stepId && validSteps.has(entry.stepId), `Boss ${entry.encounterId} missing valid stepId in ${chapterId}::${section.id}`);
+        bossCount += 1;
+      }
+      for (const entry of inline.shops) {
+        assert.ok(entry.stepId && validSteps.has(entry.stepId), `Shop ${entry.id} missing valid stepId in ${chapterId}::${section.id}`);
+        shopCount += 1;
+      }
+      for (const entry of inline.synthesis) {
+        assert.ok(entry.stepId && validSteps.has(entry.stepId), `Synth ${entry.id} missing valid stepId in ${chapterId}::${section.id}`);
+        synthCount += 1;
+      }
+      for (const entry of inline.ates) {
+        assert.ok(entry.stepId && validSteps.has(entry.stepId), `ATE ${entry.id} missing valid stepId in ${chapterId}::${section.id}`);
+        ateCount += 1;
+      }
+    }
+  }
+  assert.equal(treasureCount, 269);
+  assert.equal(bossCount, 86);
+  assert.equal(shopCount, 65);
+  assert.equal(synthCount, 18);
+  assert.equal(ateCount, 83);
+
+  // Key step-level anti-backtracking checks
+  const alexTown = allInlineBundles["disc-1.alexandria"].sections["alexandria-town"].treasures;
+  assert.equal(alexTown.find((t) => t.pathId === "item-path.disc-1.alexandria.main-street-start-potion")?.stepId, "starting-street-potion");
+  assert.equal(alexTown.find((t) => t.pathId === "item-path.disc-1.alexandria.memorial-square-potion")?.stepId, "memorial-square");
+  assert.equal(alexTown.find((t) => t.pathId === "item-path.disc-1.alexandria.north-street-awning-potion")?.stepId, "north-walkway");
+  assert.equal(alexTown.find((t) => t.pathId === "item-path.disc-1.alexandria.sewing-residence-potion")?.stepId, "sewing-residence");
+  assert.equal(alexTown.find((t) => t.pathId === "item-path.disc-1.alexandria.morning-star-bar-potion")?.stepId, "tavern-street");
+  assert.equal(alexTown.find((t) => t.pathId === "item-path.disc-1.alexandria.synthesis-shop-ether")?.stepId, "town-square-items");
+
+  const efS1 = allInlineBundles["disc-1.evil-forest"].sections["crash-site-and-prison-cages"];
+  assert.equal(efS1.ates[0]?.stepId, "forest-keeper-ate");
+  assert.equal(efS1.treasures[0]?.stepId, "crash-site-phoenix-down");
+  assert.equal(efS1.bossEncounters.find((b) => b.encounterId === "encounter.evil-forest.prison-cage-garnet")?.stepId, "prison-cage-garnet");
+  assert.equal(efS1.bossEncounters.find((b) => b.encounterId === "encounter.evil-forest.prison-cage-vivi")?.stepId, "prison-cage-vivi");
+
+  const lindblumBiz = allInlineBundles["disc-1.lindblum"].sections["lindblum-business-district"];
+  assert.equal(lindblumBiz.shops[0]?.stepId, "lindblum-shop-square");
+  assert.equal(lindblumBiz.shops[0]?.items.length, 14);
+  assert.equal(lindblumBiz.synthesis[0]?.stepId, "lindblum-shop-square");
+});

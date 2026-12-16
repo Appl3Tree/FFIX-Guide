@@ -1459,7 +1459,13 @@ h1, h2, p { margin-top: 0; }
 .wt-badge-warn { border-color: #dec4a6; background: #faf0e2; color: #734416; }
 .wt-badge-teal { border-color: #b5cfd0; background: #e8f2f2; color: #1a4b4c; }
 
+.wt-step-attachments { margin: 10px 0 4px 108px; display: grid; gap: 8px; }
+.wt-step-attachments .wt-inline-box { margin: 0; padding: 10px 12px; }
+.wt-step-attachments .wt-inline-box.wt-step-attached { background: #fbfaf6; }
+.wt-step-attachments .wt-boss-stack, .wt-step-attachments .wt-shops-stack { margin: 0; }
+.wt-step-attachments .wt-inline-collapsible { margin: 0; }
 .wt-treasure-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.wt-treasure-grid.wt-treasure-single { grid-template-columns: minmax(0, 1fr); }
 .wt-treasure-item { display: flex; align-items: flex-start; gap: 8px; padding: 8px 9px; border: 1px solid #e3e1d9; border-radius: 6px; background: var(--surface); cursor: pointer; }
 .wt-treasure-item:hover { border-color: #c4c2b9; }
 .wt-treasure-item input[type="checkbox"], .wt-ate-row input[type="checkbox"], .wt-shop-item input[type="checkbox"], .wt-synth-item input[type="checkbox"], .wt-inline-check-label input[type="checkbox"], .wt-boss-done-toggle input[type="checkbox"], .wt-steal-pill input[type="checkbox"] { accent-color: var(--teal); flex-shrink: 0; }
@@ -1533,6 +1539,7 @@ h1, h2, p { margin-top: 0; }
 @media (max-width: 720px) {
   .wt-chapter-hero { padding: 14px; }
   .wt-chapter-title { font-size: 23px; }
+  .wt-step-attachments { margin-left: 0; }
   .wt-treasure-grid, .wt-shop-grid, .wt-synth-grid { grid-template-columns: minmax(0, 1fr); }
   .wt-enemy-row-loot { padding-left: 0; }
 }

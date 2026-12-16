@@ -4,6 +4,7 @@
 export type InlineTreasureEntry = {
   markId: string;
   pathId: string;
+  stepId?: string;
   itemId: string;
   itemName: string;
   method: string;
@@ -36,6 +37,7 @@ export type InlineEnemyEntry = {
 
 export type InlineBossEncounter = {
   encounterId: string;
+  stepId?: string;
   title: string;
   kind: "boss" | "fixed";
   location?: string;
@@ -51,6 +53,7 @@ export type InlineAreaEnemyPool = {
 
 export type InlineShopGroup = {
   id: string;
+  stepId?: string;
   shopName: string;
   kind: string;
   items: {
@@ -66,6 +69,7 @@ export type InlineShopGroup = {
 
 export type InlineSynthesisGroup = {
   id: string;
+  stepId?: string;
   shopName: string;
   recipes: {
     markId: string;
@@ -80,6 +84,7 @@ export type InlineSynthesisGroup = {
 export type InlineAteEntry = {
   markId: string;
   id: string;
+  stepId?: string;
   title: string;
   location: string;
   trigger: string;
