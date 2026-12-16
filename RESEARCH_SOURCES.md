@@ -1,3 +1,8 @@
+## OpaTil Ice Cavern lower-conflict cross-check (2026-12-16)
+
+- The directly read Bosses List 1 page reports Black Waltz 1 at 134 Gil and Sealion at 5 AP/205 Gil, independently matching the existing Final Fantasy Wiki alternatives.
+- Added OpaTil only to those exact disputed claims. GameFAQs/Cour89's Black Waltz 1 339 Gil and Sealion 0 AP/Gil alternatives remain disputed. OpaTil's numbered loot rows do not replace GameFAQs' rarity labels or establish release parity.
+
 ## OpaTil Prima Vista stage Bomb scalar cross-check (2026-12-16)
 
 - Directly read OpaTil's English and Japanese Bosses List 1 row for the scripted Bomb: Level 1, 38 HP, 823 MP, 0 AP/EXP/Gil, Ice/Water/Wind weaknesses, and no steals, drops, or card.

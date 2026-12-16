@@ -2045,8 +2045,8 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://finalfantasy.fandom.com/wiki/Axe_Beak_(Final_Fantasy_IX)"
   },
   {
-    "id": "opatil-bomb-prima-vista-stage",
-    "title": "Bosses List 1 — Prima Vista Bomb",
+    "id": "opatil-bosses-list-1",
+    "title": "Bosses List 1 — early boss data",
     "publisher": "OpaTil FF9 Walkthrough and Strategy Guide",
     "url": "http://ff9.opatil.com/eng/data/boss01.html"
   },

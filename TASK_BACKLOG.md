@@ -2,6 +2,8 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** Registered the archived FFSKY/Etoh-21 route and surfaced its explicit optional-ATE skip instruction as route-specific compatibility evidence. Its goal is only the under-12-hour sword; do not treat it as a full-ATE incompatibility proof or an alternate stat-path schedule.
 
+**Latest B04 OpaTil Ice Cavern lower-conflict cross-check (2026-12-16):** Reused the direct Bosses List 1 page for Black Waltz 1 134 Gil and Sealion 5 AP/205 Gil only. Preserve competing Cour89/GameFAQs values and loot-tier scope; source count remains 911.
+
 **Latest B04 OpaTil Prima Vista stage Bomb scalar cross-check (2026-12-16):** Registered OpaTil's direct Level 1/38 HP/823 MP/0 EXP/Gil and empty-loot row, clearing all five remaining FFWiki-only scalar claims. Keep OpaTil's 0 AP unmodeled against the wiki blank; preserve Cour89 behavior scope. Total sources: 911.
 
 **Latest B04 Cour89 second ordinary-enemy stat cross-check (2026-12-16):** Registered six direct pages for Mandragora/Cactuar/Ogre/Cerberus/Veteran/Mover alternatives. Keep Mover components mapped by MP and preserve AP ranges plus Ahriman/Veteran source labels. Total sources: 910.

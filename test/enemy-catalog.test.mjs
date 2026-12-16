@@ -128,8 +128,8 @@ test("remaining Steiner forms and stage Bomb keep form-specific loot and scripte
   assert.ok(stageBomb?.facts.find((fact) => fact.category === "attack" && fact.label === "Grow")?.sourceIds.includes("cour89-prima-vista"));
   assert.ok(stageBomb?.strategies[0]?.sourceIds.includes("cour89-steiner-final-stage"));
   assert.ok(stageBomb?.strategies[0]?.sourceIds.includes("cour89-prima-vista"));
-  assert.ok(stageBomb?.stats.every((claim) => claim.verification === "cross-checked" && claim.sourceIds.includes("ffwiki-bomb-ix") && claim.sourceIds.includes("opatil-bomb-prima-vista-stage")));
-  assert.ok(stageBomb?.sourceIds.includes("opatil-bomb-prima-vista-stage"));
+  assert.ok(stageBomb?.stats.every((claim) => claim.verification === "cross-checked" && claim.sourceIds.includes("ffwiki-bomb-ix") && claim.sourceIds.includes("opatil-bosses-list-1")));
+  assert.ok(stageBomb?.sourceIds.includes("opatil-bosses-list-1"));
   for (const pathId of ["item-path.disc-1.alexandria.steiner-pole-room-leather-hat-steal", "item-path.disc-1.alexandria.steiner-pole-room-silk-shirt-steal"]) assert.ok(itemAcquisitionPaths.some((path) => path.id === pathId));
 });
 test("Prison Cage captive components remain non-loot Game Over targets", () => {
@@ -1341,6 +1341,16 @@ test("Cour89 Ice Cavern boss tables corroborate exact disputed scalar values wit
     assert.ok(!enemy?.sourceIds.includes(sourceId), `${enemyId} retains Cour89 as stat-only evidence`);
     assert.match(sources.find((entry) => entry.id === sourceId)?.notes ?? "", /not used to replace GameFAQs' named loot-tier labels/);
   }
+  for (const [enemyId, field, value] of [
+    ["enemy.black-waltz-1", "Gil", 134],
+    ["enemy.sealion", "AP", 5],
+    ["enemy.sealion", "Gil", 205],
+  ]) {
+    const claim = enemyRecords.find((entry) => entry.id === enemyId)?.stats.find((entry) => entry.field === field && entry.value === value);
+    assert.equal(claim?.verification, "disputed");
+    assert.ok(claim?.sourceIds.includes("opatil-bosses-list-1"));
+  }
+
 });
 
 test("Cour89 direct ordinary-enemy tables corroborate six disputed stat records without collapsing AP ranges or source-specific forms", () => {

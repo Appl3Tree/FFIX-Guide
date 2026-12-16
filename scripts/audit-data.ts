@@ -19129,10 +19129,21 @@ const stageBombScalarClaims = enemyRecords.find((enemy) => enemy.id === "enemy.b
 if (!stageBombScalarClaims ||
   ![["level", 1], ["HP", 38], ["MP", 823], ["EXP", 0], ["Gil", 0]].every(([field, value]) =>
     stageBombScalarClaims.stats.some((stat) => stat.field === field && stat.value === value && stat.verification === "cross-checked" &&
-      ["ffwiki-bomb-ix", "opatil-bomb-prima-vista-stage"].every((sourceId) => stat.sourceIds.includes(sourceId)))) ||
+      ["ffwiki-bomb-ix", "opatil-bosses-list-1"].every((sourceId) => stat.sourceIds.includes(sourceId)))) ||
   stageBombScalarClaims.stats.some((stat) => stat.field === "AP") ||
   stageBombScalarClaims.steals.length !== 0 || stageBombScalarClaims.drops.length !== 0) {
   errors.push("Prima Vista stage Bomb must cross-check its five modeled scalars against OpaTil while keeping blank-AP, no-loot, and form boundaries explicit.");
+}
+const opatilIceCavernLowerExpectations = [
+  ["enemy.black-waltz-1", "Gil", 134, "ffwiki-black-waltz-1"],
+  ["enemy.sealion", "AP", 5, "ffwiki-sealion"],
+  ["enemy.sealion", "Gil", 205, "ffwiki-sealion"],
+] as const;
+if (opatilIceCavernLowerExpectations.some(([enemyId, field, value, existingSourceId]) => {
+  const claim = enemyRecords.find((enemy) => enemy.id === enemyId)?.stats.find((stat) => stat.field === field && stat.value === value);
+  return claim?.verification !== "disputed" || !claim.sourceIds.includes(existingSourceId) || !claim.sourceIds.includes("opatil-bosses-list-1");
+})) {
+  errors.push("OpaTil Bosses List 1 must corroborate Black Waltz 1's 134 Gil and Sealion's 5 AP/205 Gil without resolving their competing Cour89/GameFAQs claims.");
 }
 const cour89OrdinaryConflictExpectations = [
   ["enemy.carve-spider", "HP", 123, "ffwiki-carve-spider", "cour89-carve-spider"],

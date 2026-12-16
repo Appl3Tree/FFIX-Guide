@@ -2,6 +2,8 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** An archived FFSKY publication explicitly skips optional ATEs for its sword-only 12-hour route. Added a source-scoped compatibility note; it does not generalize to every Excalibur II path, resolve Movie Critic compatibility, or establish PAL/remaster timer behavior. Total sources: 873.
 
+**Latest B04 OpaTil Ice Cavern lower-conflict cross-check (2026-12-16):** Linked the existing Bosses List 1 page to Black Waltz 1's 134 Gil and Sealion's 5 AP/205 Gil alternatives only. Competing GameFAQs/Cour89 values and loot-tier boundaries remain explicit; source count remains 911.
+
 **Latest B04 OpaTil Prima Vista stage Bomb scalar cross-check (2026-12-16):** Registered the direct Bosses List 1 row to cross-check Level 1/38 HP/823 MP/0 EXP/Gil and empty loot. Its 0 AP remains unmodeled against FFWiki's blank; no ordinary-Bomb or release boundary changed. Total sources: 911.
 
 **Latest B04 Cour89 second ordinary-enemy stat cross-check (2026-12-16):** Added six direct pages only to matching Mandragora/Cactuar/Ogre/Cerberus/Veteran/Mover claims. Mover rows map by 2,062/2,064/2,065 MP; AP ranges and Ahriman/Veteran labels remain source-specific. Total sources: 910.

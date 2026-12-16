@@ -6139,12 +6139,12 @@ const remainingSteinerStageEnemyRecords: EnemyRecord[] = [
   }, alexandriaChapterId, ["ffwiki-steiner-stage-rematch", "ffwiki-bomb-ix", "ign-steiner-boss-faq", "cour89-steiner-final-stage"]),
   chapterBoss({
     id: "enemy.bomb-prima-vista-stage", name: "Bomb (Prima Vista stage)", encounterIds: ["encounter.alexandria.steiner-final-bomb"],
-    stats: crossCheckedStats([["level", 1], ["HP", 38], ["MP", 823], ["EXP", 0], ["Gil", 0]], ["ffwiki-bomb-ix", "opatil-bomb-prima-vista-stage"]),
+    stats: crossCheckedStats([["level", 1], ["HP", 38], ["MP", 823], ["EXP", 0], ["Gil", 0]], ["ffwiki-bomb-ix", "opatil-bosses-list-1"]),
     steals: [], drops: [], facts: [sourcedFact("type", "Heavy", ["ffwiki-bomb-ix"]), sourcedFact("elemental-weakness", "Ice, Water, and Wind", ["ffwiki-bomb-ix"]), sourcedFact("elemental-resistance", "Fire (absorbed), Earth (nullified), and Healing (absorbed)", ["ffwiki-bomb-ix"]), sourcedFact("attack", "Grow", ["ffwiki-bomb-ix", "cour89-steiner-final-stage", "cour89-prima-vista"])], blueMagic: [],
     strategies: [{ title: "Let the scripted Bomb detonate", detail: "This predetermined stage Bomb grows behind Steiner. The battle ends after Bomb uses Grow three times; Cour89 says the Bomb cannot be selected as a target. It is not the ordinary world-map Bomb form.", sourceIds: ["ffwiki-bomb-ix", "cour89-steiner-final-stage", "cour89-prima-vista"] }],
     preparationGuidance: { levelRationale: "The stage Bomb's Level 1 is a scripted enemy stat, not a party-level target.", optionalGrinding: "No reviewed source recommends grinding for this predetermined sequence.", setupAdvice: "Attack Steiner or defend while the untargetable stage Bomb uses Grow three times. Do not treat this as the ordinary Bomb Blue Magic or loot encounter.", confidence: "partial", sourceIds: ["ffwiki-bomb-ix", "cour89-steiner-final-stage", "cour89-prima-vista"] },
     routeObjectiveIds: [], notes: ["Final Fantasy Wiki and OpaTil independently corroborate this scripted form's Level 1, 38 HP, 823 MP, 0 EXP/Gil, weaknesses, and empty loot; Final Fantasy Wiki leaves AP blank while OpaTil reports 0, so no scalar AP is modeled. Cour89 independently identifies the third-Steiner partner as an untargetable Bomb that uses Grow three times before the battle ends. The 526-HP ordinary Bomb remains a separate enemy form."],
-  }, alexandriaChapterId, ["ffwiki-bomb-ix", "opatil-bomb-prima-vista-stage", "cour89-steiner-final-stage", "cour89-prima-vista"]),
+  }, alexandriaChapterId, ["ffwiki-bomb-ix", "opatil-bosses-list-1", "cour89-steiner-final-stage", "cour89-prima-vista"]),
 ];
 
 
@@ -6479,7 +6479,7 @@ const iceCavernEnemyRecords: EnemyRecord[] = [
     stats: [
       ...crossCheckedStats([["level", 2], ["HP", 229], ["MP", 9999], ["EXP", 0], ["AP", 5]], ["gamefaqs-ice-cavern-71891", "ffwiki-black-waltz-1"]),
       { field: "Gil", value: 339, sourceIds: ["gamefaqs-ice-cavern-71891", "cour89-black-waltz-1"], verification: "disputed" },
-      { field: "Gil", value: 134, sourceIds: ["ffwiki-black-waltz-1"], verification: "disputed" },
+      { field: "Gil", value: 134, sourceIds: ["ffwiki-black-waltz-1", "opatil-bosses-list-1"], verification: "disputed" },
     ],
     steals: [
       sourcedLoot("common", "game-item.remedy", ["gamefaqs-ice-cavern-71891", "jegged-ice-cavern"]),
@@ -6516,9 +6516,9 @@ const iceCavernEnemyRecords: EnemyRecord[] = [
     stats: [
       ...crossCheckedStats([["level", 3], ["HP", 472], ["MP", 9999], ["EXP", 0]], ["gamefaqs-ice-cavern-71891", "ffwiki-sealion"]),
       { field: "AP", value: 0, sourceIds: ["gamefaqs-ice-cavern-71891", "cour89-sealion"], verification: "disputed" },
-      { field: "AP", value: 5, sourceIds: ["ffwiki-sealion"], verification: "disputed" },
+      { field: "AP", value: 5, sourceIds: ["ffwiki-sealion", "opatil-bosses-list-1"], verification: "disputed" },
       { field: "Gil", value: 0, sourceIds: ["gamefaqs-ice-cavern-71891", "cour89-sealion"], verification: "disputed" },
-      { field: "Gil", value: 205, sourceIds: ["ffwiki-sealion"], verification: "disputed" },
+      { field: "Gil", value: 205, sourceIds: ["ffwiki-sealion", "opatil-bosses-list-1"], verification: "disputed" },
     ],
     steals: [
       sourcedLoot("common", "game-item.ether", ["gamefaqs-ice-cavern-71891", "jegged-ice-cavern"]),
