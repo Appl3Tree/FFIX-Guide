@@ -3,6 +3,7 @@ import { enemyCatalogCoverage, enemyEncounters, enemyRecords } from "../src/data
 import { actionAbilityMastery } from "../src/data/abilityMastery.ts";
 import { equipmentAbilityChapterIds } from "../src/data/equipmentAbilityChapters.ts";
 import { equipmentAbilityClaims, gameItems, itemAcquisitionPaths, itemCategoryGuidance, sourceInventoryTargets } from "../src/data/items.ts";
+import { synthesisRecipes } from "../src/data/synthesis.ts";
 import { sources } from "../src/data/sources.ts";
 
 
@@ -196,6 +197,47 @@ const summonEnemyNames = Object.fromEntries(
 );
 const summonReferenceIndexSource = `// Generated from items.ts, enemies.ts, and abilityMastery.ts. Run npm run generate:reference-data after changing summon learning items or routes.\nimport type { GameItem, ItemAcquisitionPath } from "./items.ts";\n\nexport const summonItems: GameItem[] = ${JSON.stringify(summonItems)};\nexport const summonItemPaths: ItemAcquisitionPath[] = ${JSON.stringify(summonItemPaths)};\nexport const summonEnemyNames: Record<string, string> = ${JSON.stringify(summonEnemyNames)};\n`;
 await writeFile(new URL("../src/data/summonReferenceIndex.ts", import.meta.url), summonReferenceIndexSource);
+
+const itemById = new Map(gameItems.map((item) => [item.id, item]));
+const synthesisPathsByItemId = new Map();
+for (const path of itemAcquisitionPaths) {
+  if (path.method !== "synthesis") continue;
+  const existing = synthesisPathsByItemId.get(path.itemId) ?? [];
+  existing.push(path);
+  synthesisPathsByItemId.set(path.itemId, existing);
+}
+const synthesisReferenceRecords = synthesisRecipes.map((recipe) => {
+  const resultItem = itemById.get(recipe.resultItemId);
+  const windows = (synthesisPathsByItemId.get(recipe.resultItemId) ?? []).map((path) => ({
+    pathId: path.id,
+    chapterId: path.chapterId,
+    shopName: path.shopName ?? recipe.shopName,
+    availability: path.availability,
+    ...(path.cost ? { cost: path.cost } : {}),
+    ...(path.conditions ? { conditions: path.conditions } : {}),
+    ...(path.notes ? { notes: path.notes } : {}),
+    sourceIds: path.sourceIds,
+  }));
+  return {
+    id: recipe.id,
+    resultItemId: recipe.resultItemId,
+    resultName: resultItem?.name ?? recipe.resultItemId,
+    resultCategory: resultItem?.category ?? "equipment",
+    ingredients: recipe.ingredients.map((ingredient) => ({
+      itemId: ingredient.itemId,
+      name: itemById.get(ingredient.itemId)?.name ?? ingredient.itemId,
+      quantity: ingredient.quantity,
+    })),
+    earliestChapterId: recipe.chapterId,
+    earliestShopName: recipe.shopName,
+    cost: recipe.cost,
+    windows,
+    ...(recipe.notes ? { notes: recipe.notes } : {}),
+    sourceIds: recipe.sourceIds,
+  };
+}).sort((left, right) => left.resultName.localeCompare(right.resultName));
+const synthesisReferenceIndexSource = `// Generated from synthesis.ts and items.ts. Run npm run generate:reference-data after changing synthesis recipes or paths.\nimport type { ItemAcquisitionAvailability, ItemCost } from "./items.ts";\n\nexport type SynthesisReferenceWindow = {\n  pathId: string;\n  chapterId: string;\n  shopName: string;\n  availability: ItemAcquisitionAvailability;\n  cost?: ItemCost;\n  conditions?: string;\n  notes?: string;\n  sourceIds: string[];\n};\n\nexport type SynthesisReferenceRecord = {\n  id: string;\n  resultItemId: string;\n  resultName: string;\n  resultCategory: string;\n  ingredients: { itemId: string; name: string; quantity: number }[];\n  earliestChapterId: string;\n  earliestShopName: string;\n  cost: ItemCost;\n  windows: SynthesisReferenceWindow[];\n  notes?: string;\n  sourceIds: string[];\n};\n\nexport const synthesisReferenceRecords: SynthesisReferenceRecord[] = ${JSON.stringify(synthesisReferenceRecords)};\n`;
+await writeFile(new URL("../src/data/synthesisReferenceIndex.ts", import.meta.url), synthesisReferenceIndexSource);
 console.log(
   `Generated item enemy index (${itemEnemyRecords.length} enemies, ${itemEnemyEncounters.length} encounters), Blue Magic teacher index (${blueMagicTeachersByAbility.size} spells), and ability equipment index (${abilityEquipmentClaimRecords.length} claims, ${abilityEquipmentItems.length} items, ${actionAbilityRouteSummaries.length} route summaries).`,
 );

@@ -15,6 +15,8 @@ import {
   totalItemAcquisitionPaths,
 } from "../src/data/itemCatalogIndex.ts";
 import { ITEM_PATH_SHARD_COUNT, loadAllItemPaths, loadItemPathsForItem } from "../src/data/itemPathLoaders.ts";
+import { synthesisRecipes } from "../src/data/synthesis.ts";
+import { synthesisReferenceRecords } from "../src/data/synthesisReferenceIndex.ts";
 
 test("split enemy reference shards preserve exact enemy record and encounter parity", () => {
   const combined = [...enemyRecordsPart1, ...enemyRecordsPart2, ...enemyRecordsPart3];
@@ -40,4 +42,26 @@ test("split item path shards preserve every item acquisition path and per-item l
   assert.ok(itemPathShardByItemId["game-item.power-wrist"] >= 0 && itemPathShardByItemId["game-item.power-wrist"] < ITEM_PATH_SHARD_COUNT);
 
   assert.deepEqual(await loadItemPathsForItem("game-item.nonexistent-id"), []);
+});
+
+test("generated synthesisReferenceIndex preserves all 64 synthesis recipes, ingredients, and synthesis windows", () => {
+  assert.equal(synthesisReferenceRecords.length, synthesisRecipes.length);
+  const recipeById = new Map(synthesisRecipes.map((recipe) => [recipe.id, recipe]));
+  const itemNameById = new Map(gameItems.map((item) => [item.id, item.name]));
+  const synthesisPathCountByItem = new Map();
+  for (const path of itemAcquisitionPaths) {
+    if (path.method !== "synthesis") continue;
+    synthesisPathCountByItem.set(path.itemId, (synthesisPathCountByItem.get(path.itemId) ?? 0) + 1);
+  }
+  for (const record of synthesisReferenceRecords) {
+    const recipe = recipeById.get(record.id);
+    assert.ok(recipe, `Missing source recipe ${record.id}`);
+    assert.equal(record.resultName, itemNameById.get(recipe.resultItemId));
+    assert.equal(record.ingredients.length, recipe.ingredients.length);
+    for (let index = 0; index < recipe.ingredients.length; index += 1) {
+      assert.equal(record.ingredients[index].name, itemNameById.get(recipe.ingredients[index].itemId));
+      assert.equal(record.ingredients[index].quantity, recipe.ingredients[index].quantity);
+    }
+    assert.equal(record.windows.length, synthesisPathCountByItem.get(recipe.resultItemId) ?? 0);
+  }
 });

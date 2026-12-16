@@ -720,8 +720,8 @@ h1, h2, p { margin-top: 0; }
 .enemy-blue-magic p { margin: 0; color: #56645d; font-size: 10px; line-height: 1.55; }
 .enemy-blue-magic strong { color: #476b5f; }
 .item-reference-index { margin: 4px 0 34px; padding-top: 18px; border-top: 1px solid var(--hairline); }
-.item-reference-index-heading h2 { margin: 6px 0 5px; color: #36433e; font: 500 23px var(--serif); }
-.item-reference-index-heading p { max-width: 760px; margin: 0; color: #676f69; font-size: 10px; line-height: 1.65; }
+.item-reference-index-heading h2, .enemy-reference-index-heading h2, .synthesis-reference-index-heading h2 { margin: 6px 0 5px; color: #36433e; font: 500 23px var(--serif); }
+.item-reference-index-heading p, .enemy-reference-index-heading p, .synthesis-reference-index-heading p { max-width: 760px; margin: 0; color: #676f69; font-size: 10px; line-height: 1.65; }
 .chocograph-reference-index { margin: 4px 0 34px; padding-top: 18px; border-top: 1px solid var(--hairline); }
 .chocograph-reference-index-heading h2, .chocograph-reference-heading h2 { margin: 6px 0 5px; color: #36433e; font: 500 23px var(--serif); }
 .chocograph-reference-index-heading p, .chocograph-reference-heading p { max-width: 760px; margin: 0; color: #676f69; font-size: 10px; line-height: 1.65; }
@@ -1138,6 +1138,59 @@ h1, h2, p { margin-top: 0; }
 .side-content-reference-note { max-width: 900px; margin: 10px 0 0; color: #5b645c; font-size: 10px; line-height: 1.6; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
+.run-progress-summary { margin: 14px 0 6px; padding: 12px 14px; border: 1px solid var(--hairline); border-radius: 5px; background: var(--paper); display: grid; gap: 8px; }
+.run-progress-topline { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+.run-progress-topline strong { font-size: 12px; font-weight: 600; color: var(--ink); }
+.run-progress-bar { height: 6px; width: 100%; border-radius: 99px; background: #e2e0d7; overflow: hidden; }
+.run-progress-bar > span { display: block; height: 100%; border-radius: 99px; background: var(--teal); transition: width .2s ease; }
+.run-progress-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.run-metric-chip { min-height: 44px; padding: 6px 9px; border: 1px solid var(--hairline); border-radius: 4px; background: #fff; text-align: left; cursor: pointer; display: grid; gap: 2px; transition: border-color .15s ease, background .15s ease; }
+.run-metric-chip:hover { border-color: #b7aa86; background: #fbfaf6; }
+.run-metric-chip span { color: #596566; font: 9px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.run-metric-chip strong { font-size: 12px; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+
+.chapter-row-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; }
+.chapter-row-copy .chapter-progress-badge { display: inline-flex; align-items: center; padding: 2px 8px; border: 1px solid #d5d4cc; border-radius: 99px; background: var(--paper-2); color: #364548; font: 10px var(--mono); line-height: 1.3; }
+.chapter-row-copy .chapter-progress-badge.is-complete { border-color: #9fbcae; background: #e6f0ea; color: #204637; }
+.walkthrough-chapter-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--hairline); }
+
+.missables-toolbar { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr)); gap: 10px; margin: 14px 0 12px; }
+.missables-search-label, .achievement-search-label, .synthesis-reference-search { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 11px; border: 1px solid #d2cfc5; border-radius: 4px; background: #fff; color: #526063; }
+.missables-search-label input, .achievement-search-label input, .synthesis-reference-search input { width: 100%; min-width: 0; border: 0; background: transparent; color: var(--ink); font-size: 13px; }
+.missables-search-label input:focus, .achievement-search-label input:focus, .synthesis-reference-search input:focus { outline: none; }
+.missables-search-label:focus-within, .achievement-search-label:focus-within, .synthesis-reference-search:focus-within { outline: 3px solid #a17f3d; outline-offset: 2px; }
+.missables-filter-select select, .achievement-filter-select select, .synthesis-reference-filter select { width: 100%; min-height: 40px; padding: 0 10px; border: 1px solid #d2cfc5; border-radius: 4px; background: #fff; color: var(--ink); font-size: 13px; }
+.filter-result-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 12px; color: #4f5d5f; font-size: 12px; }
+.missable-chapter-jump { min-height: 28px; display: inline-flex; align-items: center; }
+
+.achievement-filter-toolbar { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, .9fr); gap: 10px; margin: 0 0 12px; }
+
+.synthesis-reference { padding: 14px 0 4px; }
+.synthesis-reference-heading h2 { margin: 4px 0 6px; font: 22px var(--serif); }
+.synthesis-reference-heading p { margin: 0; color: #526063; font-size: 12px; line-height: 1.55; }
+.synthesis-reference-controls { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, .9fr); gap: 10px; margin: 14px 0 10px; }
+.synthesis-reference-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; color: #526063; font-size: 12px; }
+.synthesis-reference-meta p { margin: 0; }
+.synthesis-reference-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.synthesis-recipe-entry { border: 1px solid var(--hairline); border-radius: 5px; background: #fff; }
+.synthesis-recipe-entry > details > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 13px; cursor: pointer; min-height: 44px; }
+.synthesis-recipe-entry > details > summary::-webkit-details-marker { display: none; }
+.synthesis-recipe-name { display: grid; gap: 3px; min-width: 0; }
+.synthesis-recipe-name strong { font-size: 14px; color: var(--ink); }
+.synthesis-recipe-name small { font-size: 11px; color: #566365; overflow-wrap: anywhere; }
+.synthesis-recipe-body { padding: 0 13px 13px; border-top: 1px solid var(--hairline); display: grid; gap: 10px; font-size: 12px; line-height: 1.55; }
+.synthesis-recipe-formula { margin: 10px 0 0; }
+.synthesis-recipe-note { margin: 0; color: #4f5d5f; }
+.synthesis-recipe-windows h3 { margin: 0 0 6px; font: 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #596566; }
+.synthesis-recipe-windows ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.synthesis-recipe-windows li { padding: 8px 10px; border: 1px solid var(--hairline); border-radius: 4px; background: var(--paper); display: grid; gap: 4px; }
+.synthesis-window-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+.synthesis-window-meta { margin: 0; color: #566365; font: 11px var(--mono); }
+.synthesis-recipe-windows p { margin: 0; }
+.synthesis-recipe-sources { display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.synthesis-recipe-sources a { display: inline-flex; align-items: center; gap: 4px; min-height: 24px; color: var(--teal); font-size: 11px; text-decoration: none; overflow-wrap: anywhere; }
+.synthesis-recipe-sources a:hover { text-decoration: underline; }
+
 @media (max-width: 1100px) {
   .sidebar { width: 218px; }
   .main-column { margin-left: 218px; }
@@ -1333,8 +1386,11 @@ h1, h2, p { margin-top: 0; }
   .reference-row .status-label { font-size: 8px; }
   .data-principles { grid-template-columns: 1fr; }
   .inventory-strip { align-items: flex-start; flex-direction: column; gap: 5px; }
-  .side-content-reference-index-heading h2, .side-content-reference-heading h2 { font-size: 21px; }
+  .side-content-reference-index-heading h2, .side-content-reference-heading h2, .enemy-reference-index-heading h2, .synthesis-reference-index-heading h2 { font-size: 21px; }
   .side-content-list { grid-template-columns: 1fr; }
+  .run-progress-metrics { grid-template-columns: 1fr; }
+  .missables-toolbar, .achievement-filter-toolbar, .synthesis-reference-controls, .synthesis-reference-list { grid-template-columns: minmax(0, 1fr); }
+  .walkthrough-chapter-nav { flex-direction: column; align-items: stretch; }
 }
 
 @media (prefers-reduced-motion: reduce) {

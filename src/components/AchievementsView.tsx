@@ -1,4 +1,5 @@
-import { AlertTriangle, BookOpen, Check, Clapperboard, ExternalLink } from "lucide-react";
+import { useMemo, useState } from "react";
+import { AlertTriangle, BookOpen, Check, Clapperboard, ExternalLink, Search } from "lucide-react";
 import {
   androidAchievements,
   iosAchievements,
@@ -73,9 +74,25 @@ export function AchievementsView({ profile, platform, onPlatformChange, onToggle
         : platform === "ios"
           ? "The 83-entry iOS list is transcribed from a secondary Game Center catalog. Square Enix confirms Game Center achievement support; the list omits Backstabber and Movie Critic. Device sign-in and unlock behavior remain unverified."
           : "The 85-entry Android list is transcribed from a secondary Google Play catalog and matches Steam by criterion. Square Enix confirms Google Play achievement support; device compatibility, sign-in, and unlock behavior remain unverified.";
+  const [query, setQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState<"all" | "remaining" | "unlocked" | "missable">("all");
   const activeCompleted = activeCatalog?.records.filter((achievement) => profile.marks[achievement.objectiveId]?.complete === true).length ?? 0;
   const activeMapped = activeCatalog?.records.filter((achievement) => achievementGuideAreas(achievement).length > 0).length ?? 0;
   const catalogTitleId = activeCatalog ? `${activeCatalog.id}-catalog-title` : undefined;
+  const filteredRecords = useMemo(() => {
+    if (!activeCatalog) return [];
+    const normalizedQuery = query.trim().toLowerCase();
+    return activeCatalog.records.filter((achievement) => {
+      const done = profile.marks[achievement.objectiveId]?.complete === true;
+      if (statusFilter === "remaining" && done) return false;
+      if (statusFilter === "unlocked" && !done) return false;
+      if (statusFilter === "missable" && achievementGuideMissables(achievement).length === 0) return false;
+      if (!normalizedQuery) return true;
+      const hay = `${achievement.name} ${achievement.criteria} ${achievement.guideNote ?? ""}`.toLowerCase();
+      return hay.includes(normalizedQuery);
+    });
+  }, [activeCatalog, profile.marks, query, statusFilter]);
+  const hasFilters = query.trim().length > 0 || statusFilter !== "all";
 
   return (
     <>
@@ -88,13 +105,30 @@ export function AchievementsView({ profile, platform, onPlatformChange, onToggle
         <div className="achievement-source-row"><span className="platform-monogram">PS</span><div className="achievement-source-copy"><strong>PlayStation 4 / PS5 compatibility</strong><span>All {ps4.count} trophies are catalogued: 51 gameplay criteria shared with Xbox plus the automatic Heroes of Gaia Platinum, each with source-linked trigger and missability guidance. PS5 compatibility and live unlock behavior remain untested.</span></div><span className="status-label"><span className="state-dot partial" /> Guide-complete</span><a href={sourceById.get(ps4.sourceId)?.url} target="_blank" rel="noreferrer" aria-label="Open PlayStation trophy list"><ExternalLink size={15} /></a></div>
         <div className="achievement-source-row"><span className="platform-monogram">XB</span><div className="achievement-source-copy"><strong>Xbox One / Series X|S / Windows app</strong><span>All {xbox.count} criteria match the PS4 gameplay set and have source-linked trigger and missability guidance. Current Xbox/Windows unlock behavior remains untested.</span></div><span className="status-label"><span className="state-dot partial" /> Guide-complete</span><a href={sourceById.get(xbox.sourceId)?.url} target="_blank" rel="noreferrer" aria-label="Open Xbox achievement list"><ExternalLink size={15} /></a></div>
         <div className="achievement-source-row"><span className="platform-monogram">NS</span><div className="achievement-source-copy"><strong>Nintendo Switch</strong><span>The 2019 Switch review and <a href={sourceById.get("jegged-achievements")?.url} target="_blank" rel="noreferrer">Jegged's platform overview</a> report no platform-level trophy or achievement system. No Switch platform catalog is included; direct current-build verification remains open.</span></div><span className="status-label"><span className="state-dot partial" /> Source-reported</span><a href={sourceById.get("noisypixel-ffix-switch-review")?.url} target="_blank" rel="noreferrer" aria-label="Open Noisy Pixel Switch review"><ExternalLink size={15} /></a></div>
-        <div className="achievement-source-row"><span className="platform-monogram">iOS</span><div className="achievement-source-copy"><strong>iOS / iPadOS · Game Center</strong><span>{ios.count} criteria are catalogued; Square Enix confirms Game Center support. The list omits Backstabber and Movie Critic from the 85-entry Steam/Android sets. Unlock behavior remains unverified.</span></div><span className="status-label"><span className="state-dot partial" /> Catalogued</span><span className="achievement-source-links"><a href={sourceById.get(ios.sourceId)?.url} target="_blank" rel="noreferrer" aria-label="Open iOS achievement criteria list"><ExternalLink size={15} /></a><a href={sourceById.get(ios.serviceSourceId)?.url} target="_blank" rel="noreferrer" aria-label="Open official iOS Game Center listing"><ExternalLink size={15} /></a><a href={sourceById.get(ios.supportSourceId)?.url} target="_blank" rel="noreferrer" aria-label="Open Square Enix mobile achievement support FAQ"><ExternalLink size={15} /></a></span></div>
-        <div className="achievement-source-row"><span className="platform-monogram">AOS</span><div className="achievement-source-copy"><strong>Android · Google Play</strong><span>{android.count} criteria are catalogued and match Steam by criterion; Square Enix confirms Google Play achievement support. Current store notes cover Android compatibility; unlock behavior remains unverified.</span></div><span className="status-label"><span className="state-dot partial" /> Catalogued</span><span className="achievement-source-links"><a href={sourceById.get(android.sourceId)?.url} target="_blank" rel="noreferrer" aria-label="Open Android achievement criteria list"><ExternalLink size={15} /></a><a href={sourceById.get(android.serviceSourceId)?.url} target="_blank" rel="noreferrer" aria-label="Open official Google Play listing"><ExternalLink size={15} /></a><a href={sourceById.get(android.supportSourceId)?.url} target="_blank" rel="noreferrer" aria-label="Open Square Enix mobile achievement support FAQ"><ExternalLink size={15} /></a></span></div>
+        <div className="achievement-source-row"><span className="platform-monogram">iOS</span><div className="achievement-source-copy"><strong>iOS / iPadOS · Game Center</strong><span>All {ios.count} criteria have source-linked trigger, route, and missability guidance; Square Enix confirms Game Center support. The list omits Backstabber and Movie Critic from the 85-entry Steam/Android sets. Unlock behavior remains unverified.</span></div><span className="status-label"><span className="state-dot partial" /> Guide-complete</span><span className="achievement-source-links"><a href={sourceById.get(ios.sourceId)?.url} target="_blank" rel="noreferrer" aria-label="Open iOS achievement criteria list"><ExternalLink size={15} /></a><a href={sourceById.get(ios.serviceSourceId)?.url} target="_blank" rel="noreferrer" aria-label="Open official iOS Game Center listing"><ExternalLink size={15} /></a><a href={sourceById.get(ios.supportSourceId)?.url} target="_blank" rel="noreferrer" aria-label="Open Square Enix mobile achievement support FAQ"><ExternalLink size={15} /></a></span></div>
+        <div className="achievement-source-row"><span className="platform-monogram">AOS</span><div className="achievement-source-copy"><strong>Android · Google Play</strong><span>All {android.count} criteria match Steam by criterion and have source-linked trigger, route, and missability guidance; Square Enix confirms Google Play achievement support. Current store notes cover Android compatibility; unlock behavior remains unverified.</span></div><span className="status-label"><span className="state-dot partial" /> Guide-complete</span><span className="achievement-source-links"><a href={sourceById.get(android.sourceId)?.url} target="_blank" rel="noreferrer" aria-label="Open Android achievement criteria list"><ExternalLink size={15} /></a><a href={sourceById.get(android.serviceSourceId)?.url} target="_blank" rel="noreferrer" aria-label="Open official Google Play listing"><ExternalLink size={15} /></a><a href={sourceById.get(android.supportSourceId)?.url} target="_blank" rel="noreferrer" aria-label="Open Square Enix mobile achievement support FAQ"><ExternalLink size={15} /></a></span></div>
       </section>
       {activeCatalog && catalogTitleId ? <section className="achievement-catalog" aria-labelledby={catalogTitleId}>
         <div className="achievement-catalog-header"><div><div className="eyebrow">{activeCatalog.label.toUpperCase()} · MANUAL TRACKER</div><h2 id={catalogTitleId}>All {activeCatalog.records.length} {platform === "ps4" ? "trophies" : "achievements"}</h2><p>{activeCatalogDescription} All {activeMapped} entries link to walkthrough sections and include source-linked trigger and missability guidance; mark only unlocks observed on the selected platform.</p></div><span className="coverage-status">{activeCompleted} / {activeCatalog.records.length} marked unlocked</span></div>
+        <div className="achievement-filter-toolbar">
+          <label className="achievement-search-label">
+            <Search size={15} aria-hidden="true" />
+            <span className="sr-only">Search achievements by name, criteria, or guide note</span>
+            <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search achievement name, criteria, or guide note" />
+          </label>
+          <label className="achievement-filter-select">
+            <span className="sr-only">Filter achievements by unlock or missable status</span>
+            <select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value as typeof statusFilter)}>
+              <option value="all">All ({activeCatalog.records.length})</option>
+              <option value="remaining">Remaining ({activeCatalog.records.length - activeCompleted})</option>
+              <option value="unlocked">Unlocked ({activeCompleted})</option>
+              <option value="missable">Has missable cutoff</option>
+            </select>
+          </label>
+        </div>
+        {hasFilters && <div className="filter-result-bar"><span>Showing {filteredRecords.length} of {activeCatalog.records.length} {platform === "ps4" ? "trophies" : "achievements"}.</span><button type="button" className="inline-link" onClick={() => { setQuery(""); setStatusFilter("all"); }}>Reset filters</button></div>}
         <div className="achievement-catalog-list" aria-label={`${activeCatalog.label} achievement criteria`}>
-          {activeCatalog.records.map((achievement) => {
+          {filteredRecords.map((achievement) => {
             const done = profile.marks[achievement.objectiveId]?.complete === true;
             const linkedAreas = achievementGuideAreas(achievement);
             const linkedMissables = achievementGuideMissables(achievement);
@@ -142,6 +176,7 @@ export function AchievementsView({ profile, platform, onPlatformChange, onToggle
               </div>}
             </div>;
           })}
+          {filteredRecords.length === 0 && <div className="empty-state">No {platform === "ps4" ? "trophies" : "achievements"} match that filter.</div>}
         </div>
       </section> : <p className="method-note">Platform counts checked 3 Nov 2026. Square Enix confirms iOS Game Center and Android Google Play achievement support; the itemized mobile criteria come from secondary service catalogs. Google's current Android listing records a device-compatibility caveat despite adding latest-Android support; no device/build was tested. The Nintendo Switch release is reported to have no platform-level achievement/trophy system, but its current game build has not been checked directly.</p>}
     </>

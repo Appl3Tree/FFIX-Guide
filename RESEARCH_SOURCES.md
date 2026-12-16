@@ -1,3 +1,7 @@
+## Webapp UX, Synthesis Reference & Firebase Wiring Readiness (2026-12-16)
+
+- No new external sources registered (total remains **974**). Added generated `src/data/synthesisReferenceIndex.ts` indexing all 64 canonical `synthesisRecipes` and their exact synthesis `itemAcquisitionPaths` with existing multi-source citations preserved unchanged.
+
 ## Jegged Bestiary, Caves of Narshe, Final Fantasy Wiki & Cour89 deep enemy cross-check (2026-12-16)
 
 - Directly read Jegged's per-enemy Bestiary entries (registering 10 new sources: `jegged-bestiary-feather-circle`, `dendrobium`, `magic-vice`, `mimic`, `yeti`, `dragonfly`, `agares`, `veteran`, `mover`, `grand-dragon`), Final Fantasy Wiki MediaWiki wikitext/AI scripts (registering 3 new sources: `ffwiki-earth-guardian`, `ffwiki-grand-dragon`, `ffwiki-scarlet-hair` alongside already-registered `ffwiki-*` entries), Cour89 monster/boss guides (registering 5 new sources: `cour89-zenero-stage`, `cour89-plant-brain`, `cour89-grand-dragon`, `cour89-gimme-cat`, `cour89-ozma` alongside already-registered `cour89-*` entries), and Caves of Narshe's full 8-page enemy/boss/friendly/hunt bestiary (`cavesofnarshe-enemies`, `cavesofnarshe-hunt-enemies`) — bringing total registered sources from 956 → **974**.

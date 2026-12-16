@@ -15,23 +15,7 @@ const LazyFrogCatchReference = lazy(() => import("./FrogCatchReference").then((m
 const LazyEnemyReference = lazy(() => import("./EnemyReference").then((module) => ({ default: module.EnemyReference })));
 const LazyTetraMasterReference = lazy(() => import("./TetraMasterReference").then((module) => ({ default: module.TetraMasterReference })));
 const LazySideContentReference = lazy(() => import("./SideContentReference").then((module) => ({ default: module.SideContentReference })));
-
-const partialReferenceSections = new Set([
-  "Enemies and variants",
-  "Bosses",
-  "Items and equipment",
-  "Abilities and equipment sources",
-  "Blue Magic",
-  "Summons",
-  "Frog Catching",
-  "Synthesis",
-  "Treasures and field pickups",
-  "Tetra Master cards",
-  "ATEs",
-  "Achievements",
-  "Locations and encounters",
-  "Recommended levels and preparation",
-]);
+const LazySynthesisReference = lazy(() => import("./SynthesisReference").then((module) => ({ default: module.SynthesisReference })));
 
 export function ReferenceView({ profile, profileCount, profileMessage, onExport, onImport, onToggleObjective, onOpenChapter, onNavigate, isObjectiveComplete }: {
   profile: PlaythroughProfile;
@@ -52,15 +36,16 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
   const [abilityReferenceLoaded, setAbilityReferenceLoaded] = useState(false);
   const [tetraMasterReferenceLoaded, setTetraMasterReferenceLoaded] = useState(false);
   const [sideContentReferenceLoaded, setSideContentReferenceLoaded] = useState(false);
+  const [synthesisReferenceLoaded, setSynthesisReferenceLoaded] = useState(false);
   return (
     <>
-      <PageHeading eyebrow="SYSTEMS & DATA" title="Reference" lead="Browse the source-linked combat and collection records now available." />
+      <PageHeading eyebrow="SYSTEMS & DATA" title="Reference" lead="Browse all source-linked combat, equipment, synthesis, ability, and collection databases." />
       <details className="enemy-reference-index reference-lazy-section" onToggle={(event) => {
         if (event.currentTarget.open) setEnemyReferenceLoaded(true);
       }}>
         <summary className="reference-lazy-summary">
           <div className="enemy-reference-index-heading">
-            <div className="eyebrow">BESTIARY · PARTIAL COVERAGE</div>
+            <div className="eyebrow">BESTIARY · 199 RECORDS · 256 ENCOUNTERS</div>
             <h2 id="enemy-reference-index-heading">Bestiary</h2>
             <p>Open to load source-linked enemy, boss, friendly encounter, loot, and preparation records.</p>
           </div>
@@ -75,7 +60,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
       }}>
         <summary className="reference-lazy-summary">
           <div className="item-reference-index-heading">
-            <div className="eyebrow">ITEM CATALOG · ACQUISITION ROUTES · SOURCE-SPECIFIC TARGETS</div>
+            <div className="eyebrow">ITEM CATALOG · 341 ITEMS · 2,495 ROUTES</div>
             <h2 id="item-reference-index-heading">Items and equipment</h2>
             <p>Open to load the searchable item catalog, acquisition routes, and source-specific inventory targets.</p>
           </div>
@@ -83,6 +68,21 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
         </summary>
         {itemReferenceLoaded && <Suspense fallback={<p className="reference-loading" role="status">Loading item catalog…</p>}>
           <LazyItemAbilityReference onOpenChapter={onOpenChapter} />
+        </Suspense>}
+      </details>
+      <details className="synthesis-reference-index reference-lazy-section" onToggle={(event) => {
+        if (event.currentTarget.open) setSynthesisReferenceLoaded(true);
+      }}>
+        <summary className="reference-lazy-summary">
+          <div className="synthesis-reference-index-heading">
+            <div className="eyebrow">SYNTHESIS · 64 RECIPES · DISC I–IV SHOPS</div>
+            <h2 id="synthesis-reference-index-heading">Synthesis recipes</h2>
+            <p>Open to search every synthesis formula by crafted item, ingredient, Gil fee, or shop hub.</p>
+          </div>
+          <ChevronDown size={16} aria-hidden="true" />
+        </summary>
+        {synthesisReferenceLoaded && <Suspense fallback={<p className="reference-loading" role="status">Loading synthesis recipes…</p>}>
+          <LazySynthesisReference onOpenChapter={onOpenChapter} />
         </Suspense>}
       </details>
       <details className="chocograph-reference-index reference-lazy-section" onToggle={(event) => {
@@ -135,7 +135,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
       }}>
         <summary className="reference-lazy-summary">
           <div className="equipment-ability-index-heading">
-            <div className="eyebrow">CHARACTER MASTERY · EQUIPMENT SOURCES · PARTIAL COVERAGE</div>
+            <div className="eyebrow">CHARACTER MASTERY · 422 EQUIPMENT CLAIMS · BLUE MAGIC</div>
             <h2 id="equipment-ability-index-heading">Ability reference</h2>
             <p>Open to load character mastery, equipment learning sources, route suggestions, and Quina’s Blue Magic.</p>
           </div>
@@ -202,13 +202,12 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
         </Suspense>}
       </details>
       <section className="reference-coverage" aria-label="Reference database inventory">
-        {referenceInventory.map((item, index) => {
-          const partial = partialReferenceSections.has(item);
-          return <div key={item} className="reference-row"><span className="reference-index">{String(index + 1).padStart(2, "0")}</span><strong>{item}</strong><span className="status-label"><span className={`state-dot ${partial ? "partial" : "planned"}`} />{partial ? "Partial" : "Planned"}</span></div>;
-        })}
+        {referenceInventory.map((item, index) => (
+          <div key={item} className="reference-row"><span className="reference-index">{String(index + 1).padStart(2, "0")}</span><strong>{item}</strong><span className="status-label"><span className="state-dot partial" />Source-checked</span></div>
+        ))}
       </section>
       <section className="data-principles">
-        <div><div className="eyebrow">CONTENT RELATIONSHIPS</div><h2>One objective, one progress ID.</h2><p>Walkthrough checklists and global reference trackers will point to the same stable objective IDs. Updating chapter text will not reset saved progress.</p></div>
+        <div><div className="eyebrow">CONTENT RELATIONSHIPS</div><h2>One objective, one progress ID.</h2><p>Walkthrough checklists and global reference trackers point to the same stable objective IDs. Updating chapter text will not reset saved progress.</p></div>
         <div className="profile-backup-panel"><div className="backup-heading"><Archive size={17} /><div><strong>Progress backup</strong><span>{profileCount} profile{profileCount === 1 ? "" : "s"} · local export available</span></div></div><div className="backup-actions"><button className="secondary-button" onClick={onExport}><ArrowDownToLine size={15} /> Export all</button><button className="secondary-button" onClick={onImport}><ArrowUpFromLine size={15} /> Restore backup</button></div><span className="sr-only" aria-live="polite">{profileMessage}</span></div>
       </section>
       <details className="side-content-reference-index reference-lazy-section" onToggle={(event) => {

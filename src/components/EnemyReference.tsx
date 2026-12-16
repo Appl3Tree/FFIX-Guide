@@ -106,7 +106,7 @@ export function EnemyReference({ profile, onToggleObjective, onOpenChapter, onNa
       <section className="enemy-reference" aria-labelledby="enemy-reference-heading">
         <div className="enemy-reference-heading">
           <div>
-            <div className="eyebrow">BESTIARY · PARTIAL COVERAGE</div>
+            <div className="eyebrow">BESTIARY · 199 RECORDS · 256 ENCOUNTERS</div>
             <h2 id="enemy-reference-heading">Enemy, boss, and friendly encounters</h2>
             <p>{enemyRecords.length} enemy records · {enemyEncounters.length} encounter groups ({encounterKindCounts.fixed} fixed, {encounterKindCounts.boss} boss, {encounterKindCounts["random-pool"]} random pools).</p>
             <details className="enemy-reference-scope">

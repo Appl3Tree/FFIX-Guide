@@ -283,10 +283,12 @@ function App() {
   const [profileName, setProfileName] = useState("");
   const [profileMessage, setProfileMessage] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
+  const [requestedChapter, setRequestedChapter] = useState<{ id: string; nonce: number } | null>(null);
   const [pendingGateReview, setPendingGateReview] = useState<{ profileId: string; targetAreaId: string; records: MissableRecord[] } | null>(null);
   const [pendingAteChoice, setPendingAteChoice] = useState<{ groupObjectiveId: string; events: typeof activeTimeEvents } | null>(null);
   const importInput = useRef<HTMLInputElement>(null);
   const searchInput = useRef<HTMLInputElement>(null);
+  const searchWrapRef = useRef<HTMLDivElement>(null);
 
   const activeProfile = library.profiles.find((profile) => profile.id === library.selectedProfileId) ?? library.profiles[0];
   const isNewProfileNameDuplicate = Boolean(profileName.trim()) && !isProfileNameAvailable(library, profileName);
@@ -295,15 +297,16 @@ function App() {
   const searchResults = useMemo(() => {
     const query = search.trim().toLowerCase();
     if (!query) return [];
-    const matches = [
-      ...guideAreas.map((item) => ({ label: item.title, context: "Walkthrough chapter", view: "walkthrough" as View })),
-      ...(walkthroughChapters?.flatMap((chapter) => chapter.sections.flatMap((section) => section.steps.map((step) => ({ label: step.text, context: section.title, view: "walkthrough" as View })))) ?? []),
+    const matches: { label: string; context: string; view: View; chapterId?: string }[] = [
+      ...guideAreas.map((item) => ({ label: item.title, context: "Walkthrough chapter", view: "walkthrough" as View, chapterId: item.id })),
+      ...(walkthroughChapters?.flatMap((chapter) => chapter.sections.flatMap((section) => section.steps.map((step) => ({ label: step.text, context: section.title, view: "walkthrough" as View, chapterId: chapter.areaId })))) ?? []),
       ...missables.map((item) => ({ label: item.title, context: "Missables", view: "missables" as View })),
+      ...activeTimeEvents.map((item) => ({ label: item.title, context: `ATE · ${item.location}`, view: "ates" as View })),
       ...sideContentInventory.map((label) => ({ label, context: "Side content", view: "reference" as View })),
       ...referenceInventory.map((label) => ({ label, context: "Reference database", view: "reference" as View })),
       ...navItems.map((item) => ({ label: item.label, context: "Guide section", view: item.id })),
     ];
-    return matches.filter((item) => item.label.toLowerCase().includes(query)).slice(0, 7);
+    return matches.filter((item) => item.label.toLowerCase().includes(query)).slice(0, 8);
   }, [search, walkthroughChapters]);
 
   useEffect(() => {
@@ -361,8 +364,17 @@ function App() {
       }
       if (event.key === "Escape") setSearchOpen(false);
     };
+    const handleOutsideClick = (event: MouseEvent) => {
+      if (searchWrapRef.current && !searchWrapRef.current.contains(event.target as Node)) {
+        setSearchOpen(false);
+      }
+    };
     window.addEventListener("keydown", handleShortcut);
-    return () => window.removeEventListener("keydown", handleShortcut);
+    window.addEventListener("mousedown", handleOutsideClick);
+    return () => {
+      window.removeEventListener("keydown", handleShortcut);
+      window.removeEventListener("mousedown", handleOutsideClick);
+    };
   }, []);
 
   const navigate = (nextView: View) => {
@@ -378,7 +390,8 @@ function App() {
   const openChapter = (chapterId: string) => {
     const area = guideAreas.find((item) => item.id === chapterId);
     if (!area) return;
-    setSearch(area.title);
+    setSearch("");
+    setRequestedChapter((current) => ({ id: area.id, nonce: (current?.nonce ?? 0) + 1 }));
     navigate("walkthrough");
   };
 
@@ -664,14 +677,21 @@ function App() {
           </button>
           <div className="breadcrumb"><span>FFIX GUIDE</span><span className="slash">/</span><strong>{navItems.find((item) => item.id === view)?.label}</strong></div>
           <div className="topbar-tools">
-            <div className="search-wrap">
+            <div className="search-wrap" ref={searchWrapRef}>
               <label className="searchbox">
                 <Search size={16} aria-hidden="true" />
                 <input ref={searchInput} value={search} onFocus={() => setSearchOpen(true)} onChange={(event) => { setSearch(event.target.value); setSearchOpen(true); }} placeholder="Search this guide" aria-label="Search this guide" aria-controls={searchOpen && search.trim() ? "guide-search-results" : undefined} />
                 <kbd>⌘ K</kbd>
               </label>
               {searchOpen && search.trim() && <div className="search-results" id="guide-search-results" role="region" aria-label="Guide search results" aria-live="polite">
-                {searchResults.length > 0 ? searchResults.map((result, index) => <button key={`${result.view}.${result.label}.${index}`} onMouseDown={(event) => event.preventDefault()} onClick={() => { navigate(result.view); setSearch(result.view === "walkthrough" ? search : ""); }}><strong>{result.label}</strong><span>{result.context}</span></button>) : <p>No matching guide records yet.</p>}
+                {searchResults.length > 0 ? searchResults.map((result, index) => <button key={`${result.view}.${result.label}.${index}`} onMouseDown={(event) => event.preventDefault()} onClick={() => {
+                  if (result.chapterId) {
+                    openChapter(result.chapterId);
+                  } else {
+                    navigate(result.view);
+                    setSearch("");
+                  }
+                }}><strong>{result.label}</strong><span>{result.context}</span></button>) : <p>No matching guide records yet.</p>}
                 {!walkthroughChapters && !walkthroughLoadError && <p role="status">Loading detailed chapter search…</p>}
                 {walkthroughLoadError && <p role="status">Detailed chapter search could not load. Other guide sections remain searchable.</p>}
               </div>}
@@ -720,9 +740,9 @@ function App() {
             onImport={() => importInput.current?.click()}
           />}
           {view === "route" && <RouteMap profile={activeProfile} sources={guideSources ?? []} onOpenChapter={openChapter} onSetCurrentArea={requestCurrentAreaChange} />}
-          {view === "walkthrough" && <Walkthrough searchChapters={walkthroughChapters ?? []} profile={activeProfile} sources={guideSources ?? []} search={search} onClearSearch={() => setSearch("")} onNavigate={navigate} onToggleObjective={toggleObjective} onSetCurrentArea={requestCurrentAreaChange} onAcknowledgeWarning={acknowledgeWarning} />}
+          {view === "walkthrough" && <Walkthrough searchChapters={walkthroughChapters ?? []} profile={activeProfile} sources={guideSources ?? []} search={search} requestedChapter={requestedChapter} onClearSearch={() => setSearch("")} onNavigate={navigate} onToggleObjective={toggleObjective} onSetCurrentArea={requestCurrentAreaChange} onAcknowledgeWarning={acknowledgeWarning} />}
           {view === "ates" && <AteTracker profile={activeProfile} sources={guideSources ?? []} onToggle={toggleObjective} onOpenChapter={openChapter} />}
-          {view === "missables" && <Missables profile={activeProfile} sources={guideSources ?? []} onToggle={toggleObjective} onAcknowledgeWarning={acknowledgeWarning} />}
+          {view === "missables" && <Missables profile={activeProfile} sources={guideSources ?? []} onToggle={toggleObjective} onAcknowledgeWarning={acknowledgeWarning} onOpenChapter={openChapter} />}
           {shouldLoadSources && sourceLoadError && <p className="source-load-error" role="status">Source details could not be loaded. Reload the page to restore the research links.</p>}
           {view === "achievements" && <Suspense fallback={<div role="status"><PageHeading eyebrow="PLATFORM GOALS" title="Achievements" lead="Loading platform achievement criteria…" /></div>}><AchievementsView profile={activeProfile} platform={activeProfile.platform} onPlatformChange={(platform) => updateProfile({ platform })} onToggle={toggleObjective} onOpenChapter={openChapter} onOpenAteTracker={() => navigate("ates")} /></Suspense>}
           {view === "reference" && <Suspense fallback={<div role="status"><PageHeading eyebrow="SYSTEMS & DATA" title="Reference" lead="Loading reference data…" /></div>}><ReferenceView
@@ -877,7 +897,7 @@ function Sidebar({
           <span className="sidebar-note-icon"><Sparkles size={15} /></span>
           <div><strong>Built for careful runs</strong><p>Source-linked content with research status shown.</p></div>
         </div>
-      <div className="sidebar-version"><span className="status-dot" /> Phase 3 · Completion systems</div>
+      <div className="sidebar-version"><span className="status-dot" /> Complete source guide</div>
       </div>
     </aside>
   );
@@ -942,9 +962,38 @@ function Overview({
   const nextMissableAcknowledged = nextMissable ? warningIsAcknowledged(nextMissable, profile) : false;
   const nextMissableState = nextMissable ? missableProgressState(nextMissable, profile) : null;
   const noCustomCategories = profile.goal === "custom" && profile.customCategories.length === 0;
-  const customObjectiveCount = profile.goal === "custom"
-    ? objectives.filter((objective) => objectiveAppliesToProfile(objective, profile)).length
+  const applicableProfileObjectives = useMemo(
+    () => objectives.filter((objective) => objectiveAppliesToProfile(objective, profile)),
+    [profile],
+  );
+  const completedProfileObjectiveCount = useMemo(
+    () => applicableProfileObjectives.filter((objective) => objectiveIsComplete(profile, objective.id)).length,
+    [applicableProfileObjectives, profile],
+  );
+  const applicableMissableObjectiveIds = useMemo(
+    () => [...new Set(applicableMissables(profile).map((record) => record.objectiveId))],
+    [profile],
+  );
+  const completedMissableCount = useMemo(
+    () => applicableMissableObjectiveIds.filter((objectiveId) => objectiveIsComplete(profile, objectiveId)).length,
+    [applicableMissableObjectiveIds, profile],
+  );
+  const completedAteCount = useMemo(
+    () => movieCriticEligibleEvents.filter((event) => profile.marks[event.objectiveId]?.complete === true).length,
+    [profile.marks],
+  );
+  const platformAchievementObjectives = useMemo(
+    () => applicableProfileObjectives.filter((objective) => objective.id.startsWith(`achievement.${profile.platform}.`)),
+    [applicableProfileObjectives, profile.platform],
+  );
+  const completedAchievementCount = useMemo(
+    () => platformAchievementObjectives.filter((objective) => profile.marks[objective.id]?.complete === true).length,
+    [platformAchievementObjectives, profile.marks],
+  );
+  const progressPercent = applicableProfileObjectives.length > 0
+    ? Math.round((completedProfileObjectiveCount / applicableProfileObjectives.length) * 100)
     : 0;
+  const customObjectiveCount = profile.goal === "custom" ? applicableProfileObjectives.length : 0;
   const [clockInput, setClockInput] = useState(profile.playtimeSeconds === null ? "" : formatClock(profile.playtimeSeconds));
   const [profileNameDraft, setProfileNameDraft] = useState(profile.name);
   const isRenameProfileNameDuplicate = Boolean(profileNameDraft.trim() && profileNameDraft.trim() !== profile.name)
@@ -1040,6 +1089,29 @@ function Overview({
             </svg>
             <div className="art-caption"><span>FIELD NOTE 001</span><strong>Alexandria at dusk</strong></div>
           </div>
+          <section className="run-progress-summary" aria-label="Active playthrough completion progress">
+            <div className="run-progress-topline">
+              <span className="label-muted">YOUR PLAYTHROUGH PROGRESS</span>
+              <strong>{completedProfileObjectiveCount} / {applicableProfileObjectives.length} objectives ({progressPercent}%)</strong>
+            </div>
+            <div className="run-progress-bar" role="progressbar" aria-label="Playthrough objective completion" aria-valuemin={0} aria-valuemax={Math.max(1, applicableProfileObjectives.length)} aria-valuenow={completedProfileObjectiveCount}>
+              <span style={{ width: `${progressPercent}%` }} />
+            </div>
+            <div className="run-progress-metrics">
+              <button type="button" className="run-metric-chip" onClick={() => onNavigate("missables")}>
+                <span>Missables</span>
+                <strong>{completedMissableCount} / {applicableMissableObjectiveIds.length}</strong>
+              </button>
+              <button type="button" className="run-metric-chip" onClick={() => onNavigate("ates")}>
+                <span>ATE scenes</span>
+                <strong>{Math.min(completedAteCount, movieCriticTarget)} / {movieCriticTarget}</strong>
+              </button>
+              <button type="button" className="run-metric-chip" onClick={() => onNavigate("achievements")}>
+                <span>Achievements</span>
+                <strong>{platformAchievementObjectives.length > 0 ? `${completedAchievementCount} / ${platformAchievementObjectives.length}` : platformLabels[profile.platform]}</strong>
+              </button>
+            </div>
+          </section>
           <div className="run-footer">
             <label className="current-area-field" htmlFor="current-area"><span className="label-muted">CURRENT AREA</span><select id="current-area" value={profile.currentAreaId ?? ""} onChange={(event) => onCurrentAreaChange(event.target.value || null)}><option value="">Not started</option>{arcs.map((arc) => <optgroup label={arc.label} key={arc.id}>{arc.areas.map((area) => <option value={`${arc.id}.${area.id}`} key={area.id}>{area.title}</option>)}</optgroup>)}</select></label>
           <div className="clock-field"><label className="label-muted" htmlFor="playtime-clock">GAME CLOCK {profile.route !== "standard" && <span>(MANUAL)</span>}</label>{profile.route !== "standard"
@@ -1088,9 +1160,9 @@ function Overview({
         </div>
         <div className="coverage-list">
           {[
-            { label: "Main story walkthrough", sub: `${authoredChapterCount} chapters have partial source-linked instructions; route, optional-content, and version verification remain in progress.`, status: `${authoredChapterCount} / ${guideAreas.length} partial`, view: "walkthrough" as View },
-          { label: "Missable registry", sub: `${missables.length} source-linked records span all four discs; item-level recovery paths and remaining content classes are still under review.`, status: "Partial research", view: "missables" as View },
-            { label: "Achievements", sub: "Steam, PS4, Xbox, iOS Game Center, and Android Google Play criteria have chapter or objective pointers; trigger and missability verification remain in progress.", status: "Five catalogs · partial", view: "achievements" as View },
+            { label: "Main story walkthrough", sub: `All ${authoredChapterCount} chapters are multi-source authored across Discs I–IV; direct live-gameplay and current-release parity checks remain owner-gated.`, status: `${authoredChapterCount} / ${guideAreas.length} authored`, view: "walkthrough" as View },
+            { label: "Missable registry", sub: `${missables.length} multi-source cutoff and recovery records span all four discs; live-menu and current-release parity checks remain owner-gated.`, status: `${missables.length} records`, view: "missables" as View },
+            { label: "Achievements", sub: "All 356 entries across Steam, PS4, Xbox, iOS Game Center, and Android Google Play include source-linked trigger, route, and missability guidance; live unlock checks remain manual.", status: "5 catalogs · 356 entries", view: "achievements" as View },
           ].map((item) => (
             <button className="coverage-row" key={item.label} onClick={() => onNavigate(item.view)}>
               <span className="coverage-mark"><span /></span>
@@ -1522,20 +1594,28 @@ function RouteMap({ profile, sources, onOpenChapter, onSetCurrentArea }: {
   </>;
 }
 
-function Walkthrough({ searchChapters, profile, sources, search, onClearSearch, onNavigate, onToggleObjective, onSetCurrentArea, onAcknowledgeWarning }: {
+function Walkthrough({ searchChapters, profile, sources, search, requestedChapter, onClearSearch, onNavigate, onToggleObjective, onSetCurrentArea, onAcknowledgeWarning }: {
   searchChapters: WalkthroughChapter[];
   profile: PlaythroughProfile;
   sources: readonly SourceLink[];
   search: string;
+  requestedChapter: { id: string; nonce: number } | null;
   onClearSearch: () => void;
   onNavigate: (view: View) => void;
   onToggleObjective: (id: string) => void;
   onSetCurrentArea: (areaId: string) => void;
   onAcknowledgeWarning: (warningId: string) => void;
 }) {
-  const initialArea = guideAreas.find((area) => area.id === profile.currentAreaId);
+  const initialArea = guideAreas.find((area) => area.id === (requestedChapter?.id ?? profile.currentAreaId));
   const [activeArc, setActiveArc] = useState(() => initialArea?.arcId ?? arcs[0].id);
   const [expandedChapterId, setExpandedChapterId] = useState<string | null>(() => initialArea?.id ?? "disc-1.alexandria");
+  useEffect(() => {
+    if (!requestedChapter) return;
+    const area = guideAreas.find((item) => item.id === requestedChapter.id);
+    if (!area) return;
+    setActiveArc(area.arcId);
+    setExpandedChapterId(area.id);
+  }, [requestedChapter]);
   const [chaptersByArc, setChaptersByArc] = useState<Partial<Record<GuideArea["arcId"], WalkthroughChapter[]>>>({});
   const [loadingArc, setLoadingArc] = useState<GuideArea["arcId"] | null>(null);
   const [loadErrorArc, setLoadErrorArc] = useState<GuideArea["arcId"] | null>(null);
@@ -1574,15 +1654,38 @@ function Walkthrough({ searchChapters, profile, sources, search, onClearSearch, 
     }
   }, [query, chaptersForView]);
   const relevantPending = pendingMissables(profile).filter((record) => ["actionable", "available-later", "unplaced"].includes(missableProgressState(record, profile)));
+  const chapterObjectiveProgress = useMemo(() => {
+    const map = new globalThis.Map<string, { completed: number; total: number }>();
+    for (const objective of objectives) {
+      if (!objectiveAppliesToProfile(objective, profile) || !objective.chapterIds?.length) continue;
+      const done = objectiveIsComplete(profile, objective.id);
+      for (const chapterId of objective.chapterIds) {
+        const entry = map.get(chapterId) ?? { completed: 0, total: 0 };
+        entry.total += 1;
+        if (done) entry.completed += 1;
+        map.set(chapterId, entry);
+      }
+    }
+    return map;
+  }, [profile]);
+
+  const jumpToChapter = (chapterId: string) => {
+    const targetArea = guideAreas.find((candidate) => candidate.id === chapterId);
+    if (!targetArea) return;
+    setActiveArc(targetArea.arcId);
+    setExpandedChapterId(targetArea.id);
+    const prefersReducedMotion = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+  };
 
   const contentStatus = (state: GuideArea["state"]) => state === "partial"
-    ? "Partial · source-checked"
+    ? "Source-checked"
     : state === "verified" ? "Verified" : state === "implemented-unverified" ? "Needs review" : "Chapter details pending";
 
   return (
     <>
-      <PageHeading eyebrow="STORY ROUTE" title="Walkthrough" lead={`${authoredChapterCount} of ${guideAreas.length} chapters have partial source-linked walkthrough instructions; route and version verification remain in progress.`} />
-      <div className="research-banner"><CircleHelp size={17} /><p><strong>Coverage is explicit.</strong> All {authoredChapterCount} chapter headings have partial walkthrough content; source disagreements and unfinished route checks are labeled in place.</p><span>{authoredChapterCount} / {guideAreas.length} authored</span></div>
+      <PageHeading eyebrow="STORY ROUTE" title="Walkthrough" lead={`All ${authoredChapterCount} chapters across Discs I–IV have multi-source instructions with inline objectives, missable warnings, and preparation notes; direct gameplay and version parity checks remain owner-gated.`} />
+      <div className="research-banner"><CircleHelp size={17} /><p><strong>Coverage is explicit.</strong> All {authoredChapterCount} chapters are multi-source authored; published source disagreements and gameplay-unverified release notes stay labeled in place.</p><span>{authoredChapterCount} / {guideAreas.length} authored</span></div>
       <div className="arc-tabs" role="tablist" aria-label="Story disc">
         {arcs.map((arc, index) => <button
           key={arc.id}
@@ -1625,6 +1728,12 @@ function Walkthrough({ searchChapters, profile, sources, search, onClearSearch, 
           const storyArc = arcs.find((arc) => arc.id === area.arcId);
           const arcChapterIndex = storyArc?.areas.findIndex((chapterArea) => `${area.arcId}.${chapterArea.id}` === area.id) ?? index;
           const areaWarnings = relevantPending.filter((record) => record.warningChapterIds?.includes(area.id));
+          const progress = chapterObjectiveProgress.get(area.id);
+          const sequenceIndex = guideChapterSequence.indexOf(area.id);
+          const prevChapterId = sequenceIndex > 0 ? guideChapterSequence[sequenceIndex - 1] : null;
+          const nextChapterId = sequenceIndex >= 0 && sequenceIndex < guideChapterSequence.length - 1 ? guideChapterSequence[sequenceIndex + 1] : null;
+          const prevArea = prevChapterId ? guideAreas.find((candidate) => candidate.id === prevChapterId) : null;
+          const nextArea = nextChapterId ? guideAreas.find((candidate) => candidate.id === nextChapterId) : null;
           return <div className="chapter-entry" key={area.id}>
             <div className="chapter-row">
               <span className="chapter-number">{String(index + 1).padStart(2, "0")}</span>
@@ -1632,9 +1741,12 @@ function Walkthrough({ searchChapters, profile, sources, search, onClearSearch, 
                 {chapter
                   ? <h2 className="chapter-title-heading"><button className="chapter-title-button" aria-expanded={isExpanded} aria-controls={`chapter-content-${area.id}`} onClick={() => setExpandedChapterId(isExpanded ? null : area.id)}><strong>{area.title}</strong><span>{isExpanded ? "Hide chapter instructions" : "Open chapter instructions"}</span></button></h2>
                   : <><h2 className="chapter-title-heading"><strong>{area.title}</strong></h2><span>Chapter instructions pending source review</span></>}
-                {areaWarnings.length > 0 && <button className="chapter-warning-link" onClick={() => onNavigate("missables")}>
-                  <ShieldAlert size={13} aria-hidden="true" /> {areaWarnings.length} cutoff warning{areaWarnings.length === 1 ? "" : "s"}
-                </button>}
+                <div className="chapter-row-meta">
+                  {progress && progress.total > 0 && <span className={`chapter-progress-badge ${progress.completed === progress.total ? "is-complete" : ""}`}>{progress.completed} / {progress.total} marked</span>}
+                  {areaWarnings.length > 0 && <button className="chapter-warning-link" onClick={() => onNavigate("missables")}>
+                    <ShieldAlert size={13} aria-hidden="true" /> {areaWarnings.length} cutoff warning{areaWarnings.length === 1 ? "" : "s"}
+                  </button>}
+                </div>
               </div>
               <span className="status-label"><span className={`state-dot ${area.state === "planned" ? "planned" : area.state === "verified" ? "verified" : "partial"}`} /> {contentStatus(area.state)}</span>
             </div>
@@ -1703,6 +1815,10 @@ function Walkthrough({ searchChapters, profile, sources, search, onClearSearch, 
                   })}</div>
                 </section>)}
               </div>
+              {(prevArea || nextArea) && <nav className="walkthrough-chapter-nav" aria-label="Adjacent walkthrough chapters">
+                {prevArea ? <button type="button" className="secondary-button" onClick={() => jumpToChapter(prevArea.id)}>← {prevArea.title}</button> : <span />}
+                {nextArea ? <button type="button" className="secondary-button" onClick={() => jumpToChapter(nextArea.id)}>{nextArea.title} →</button> : <span />}
+              </nav>}
             </article>}
           </div>;
         })}
@@ -1713,18 +1829,76 @@ function Walkthrough({ searchChapters, profile, sources, search, onClearSearch, 
   );
 }
 
-function Missables({ profile, sources, onToggle, onAcknowledgeWarning }: { profile: PlaythroughProfile; sources: readonly SourceLink[]; onToggle: (id: string) => void; onAcknowledgeWarning: (warningId: string) => void }) {
+function Missables({ profile, sources, onToggle, onAcknowledgeWarning, onOpenChapter }: {
+  profile: PlaythroughProfile;
+  sources: readonly SourceLink[];
+  onToggle: (id: string) => void;
+  onAcknowledgeWarning: (warningId: string) => void;
+  onOpenChapter: (chapterId: string) => void;
+}) {
+  const [query, setQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState<"all" | "open" | "upcoming" | "missed" | "recoverable" | "complete" | "unacknowledged">("all");
+  const [severityFilter, setSeverityFilter] = useState<"all" | "permanent" | "critical" | "high" | "info">("all");
   const records = applicableMissables(profile);
   const excludedRecords = missables.filter((record) => !missableAppliesToProfile(record, profile));
   const trackedObjectiveIds = new Set(records.map((record) => record.objectiveId));
   const completedCount = [...trackedObjectiveIds].filter((objectiveId) => objectiveIsComplete(profile, objectiveId)).length;
   const acknowledgedCount = records.filter((record) => warningIsAcknowledged(record, profile) && !objectiveIsComplete(profile, record.objectiveId)).length;
+  const filteredRecords = useMemo(() => {
+    const normalizedQuery = query.trim().toLowerCase();
+    return records.filter((record) => {
+      const state = missableProgressState(record, profile);
+      const acknowledged = warningIsAcknowledged(record, profile);
+      if (statusFilter === "open" && state !== "actionable") return false;
+      if (statusFilter === "upcoming" && state !== "available-later") return false;
+      if (statusFilter === "missed" && state !== "missed") return false;
+      if (statusFilter === "recoverable" && state !== "recoverable") return false;
+      if (statusFilter === "complete" && state !== "complete") return false;
+      if (statusFilter === "unacknowledged" && (state === "complete" || acknowledged)) return false;
+      if (severityFilter === "permanent" && !record.classification.includes("permanently-missable")) return false;
+      if ((severityFilter === "critical" || severityFilter === "high" || severityFilter === "info") && record.severity !== severityFilter) return false;
+      if (!normalizedQuery) return true;
+      const hay = `${record.title} ${record.deadline} ${record.consequence} ${record.action} ${record.recovery} ${record.nextAvailability ?? ""} ${record.note ?? ""}`.toLowerCase();
+      return hay.includes(normalizedQuery);
+    });
+  }, [profile, query, records, severityFilter, statusFilter]);
+  const hasFilters = query.trim().length > 0 || statusFilter !== "all" || severityFilter !== "all";
   return (
     <>
       <PageHeading eyebrow="DEADLINES & ONE-WAY CUTS" title="Missables" lead="Warnings are classified by consequence. An unavailable pickup is not automatically a permanently lost item." />
       <div className="registry-summary"><div><span className="summary-icon"><ShieldAlert size={18} /></span><div><strong>{completedCount} of {trackedObjectiveIds.size} tracked objectives complete</strong><small>{acknowledgedCount} warning{acknowledgedCount === 1 ? "" : "s"} acknowledged but still incomplete · showing {goalLabels[profile.goal]}</small></div></div><span className="coverage-status">{records.length} applicable · {excludedRecords.length} excluded</span></div>
+      <div className="missables-toolbar">
+        <label className="missables-search-label">
+          <Search size={15} aria-hidden="true" />
+          <span className="sr-only">Search missable warnings by title, deadline, or recovery</span>
+          <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search title, deadline, recovery, or item" />
+        </label>
+        <label className="missables-filter-select">
+          <span className="sr-only">Filter missables by progress status</span>
+          <select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value as typeof statusFilter)}>
+            <option value="all">All statuses</option>
+            <option value="unacknowledged">Incomplete &amp; unacknowledged</option>
+            <option value="open">Open window (act now)</option>
+            <option value="upcoming">Available later</option>
+            <option value="missed">Past cutoff (missed)</option>
+            <option value="recoverable">Recoverable later</option>
+            <option value="complete">Marked complete</option>
+          </select>
+        </label>
+        <label className="missables-filter-select">
+          <span className="sr-only">Filter missables by severity or permanence</span>
+          <select value={severityFilter} onChange={(event) => setSeverityFilter(event.target.value as typeof severityFilter)}>
+            <option value="all">All severities</option>
+            <option value="permanent">Permanent on this save</option>
+            <option value="critical">Critical cutoff</option>
+            <option value="high">One-time window</option>
+            <option value="info">Follow-up needed</option>
+          </select>
+        </label>
+      </div>
+      {hasFilters && <div className="filter-result-bar"><span>Showing {filteredRecords.length} of {records.length} applicable missable records.</span><button type="button" className="inline-link" onClick={() => { setQuery(""); setStatusFilter("all"); setSeverityFilter("all"); }}>Reset filters</button></div>}
       <section className="missable-list" aria-label="Missable records for this profile">
-        {records.map((record) => {
+        {filteredRecords.map((record) => {
           const progressState = missableProgressState(record, profile);
           const done = progressState === "complete";
           const acknowledged = warningIsAcknowledged(record, profile);
@@ -1741,16 +1915,23 @@ function Missables({ profile, sources, onToggle, onAcknowledgeWarning }: { profi
                 <div><span className="label-muted">WHAT TO DO / RECOVERY</span><p>{record.action} {record.recovery}</p></div>
               </div>
               {record.note && <p className="missable-note">{record.note}</p>}
-              <div className="missable-footer"><span className="verification-chip"><span className={`state-dot ${record.verification === "verified" ? "verified" : "partial"}`} /> {verificationLabel}</span><div className="missable-sources">{record.sourceIds.map((sourceId) => {
-                const source = sources.find((item) => item.id === sourceId);
-                return source ? <a href={source.url} target="_blank" rel="noreferrer" key={source.id}>{source.publisher} <ExternalLink size={12} /></a> : null;
-              })}</div></div>
+              <div className="missable-footer">
+                <span className="verification-chip"><span className={`state-dot ${record.verification === "verified" ? "verified" : "partial"}`} /> {verificationLabel}</span>
+                {record.warningChapterIds?.[0] && (() => {
+                  const warningArea = guideAreas.find((area) => area.id === record.warningChapterIds?.[0]);
+                  return warningArea ? <button type="button" className="inline-link missable-chapter-jump" onClick={() => onOpenChapter(warningArea.id)}>Open {warningArea.title} walkthrough</button> : null;
+                })()}
+                <div className="missable-sources">{record.sourceIds.map((sourceId) => {
+                  const source = sources.find((item) => item.id === sourceId);
+                  return source ? <a href={source.url} target="_blank" rel="noreferrer" key={source.id}>{source.publisher} <ExternalLink size={12} /></a> : null;
+                })}</div>
+              </div>
             </div>
             <label className="objective-check missable-check"><input type="checkbox" checked={done} onChange={() => onToggle(record.objectiveId)} /><span className="custom-check" aria-hidden="true"><Check size={13} /></span><span>Mark this objective complete</span></label>
             {!done && <button className="missable-acknowledgement" type="button" aria-pressed={acknowledged} onClick={() => onAcknowledgeWarning(record.id)}>{acknowledged ? "Clear warning acknowledgement" : "I reviewed this warning"}</button>}
           </article>;
         })}
-        {records.length === 0 && <div className="empty-state">No researched missable objectives match this profile's selected goal, route, platform, and categories.</div>}
+        {filteredRecords.length === 0 && <div className="empty-state">{records.length === 0 ? "No researched missable objectives match this profile's selected goal, route, platform, and categories." : "No missable records match the current search and filters."}</div>}
       </section>
       {excludedRecords.length > 0 && <details className="excluded-missables"><summary>{excludedRecords.length} warning records excluded by this profile</summary><p>These records are outside the selected goal, route, platform, or custom categories. They do not count as missing progress for this profile.</p><ul>{excludedRecords.map((record) => <li key={record.id}><strong>{record.title}</strong><span>{record.classification.map((classification) => missableClassificationLabels[classification]).join(" · ")}</span></li>)}</ul></details>}
       <section className="classification-guide">

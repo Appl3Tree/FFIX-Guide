@@ -956,6 +956,41 @@ try {
   console.log(JSON.stringify({ route: "keyboard-bypass-and-mobile-drawer", width: 320, skipLinkPass, mobileDrawerPass, skipLinkBefore, skipLinkAfter, mobileClosedFocus, mobileOpenFocus, mobileLoopBackwardFocus, mobileLoopForwardFocus, mobileEscapeFocus, mobileRouteFocus, mobileCloseFocus }));
   await keyboardPage.close();
 
+  const uxPage = await context.newPage();
+  await uxPage.setViewportSize({ width: 320, height: 900 });
+  await uxPage.goto(`${baseUrl}#missables`, { waitUntil: "networkidle" });
+  const missableSearch = uxPage.getByRole("searchbox", { name: "Search missable warnings by title, deadline, or recovery" });
+  await missableSearch.waitFor({ state: "visible" });
+  await missableSearch.fill("Excalibur II");
+  const missableFilteredCount = await uxPage.locator(".missable-record").count();
+  const jumpButton = uxPage.locator(".missable-chapter-jump").first();
+  await jumpButton.click();
+  await uxPage.locator(".breadcrumb strong").getByText("Walkthrough", { exact: true }).waitFor({ state: "visible" });
+  const topbarSearchAfterJump = await uxPage.getByRole("textbox", { name: "Search this guide" }).inputValue();
+  const expandedWalkthroughChapters = await uxPage.locator(".walkthrough-chapter:not([hidden])").count();
+
+  await uxPage.goto(`${baseUrl}#achievements`, { waitUntil: "networkidle" });
+  await uxPage.locator("#achievement-platform").selectOption("steam");
+  const achSearch = uxPage.getByRole("searchbox", { name: "Search achievements by name, criteria, or guide note" });
+  await achSearch.waitFor({ state: "visible" });
+  await achSearch.fill("Jump Rope");
+  const achFilteredCount = await uxPage.locator(".achievement-entry").count();
+
+  await uxPage.goto(`${baseUrl}#reference`, { waitUntil: "networkidle" });
+  const synthSummary = uxPage.locator(".synthesis-reference-index.reference-lazy-section > summary");
+  await synthSummary.click();
+  const synthSearch = uxPage.getByRole("searchbox", { name: "Search synthesis recipes by output item, ingredient, or shop" });
+  await synthSearch.waitFor({ state: "visible" });
+  await synthSearch.fill("Cotton Robe");
+  const synthMatches = await uxPage.locator(".synthesis-recipe-entry").count();
+  const synthHasCottonRobe = await uxPage.locator(".synthesis-recipe-name strong").getByText("Cotton Robe", { exact: true }).count() === 1;
+  const uxLayout = await uxPage.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
+  const uxChecksPass = missableFilteredCount >= 1 && missableFilteredCount < 10 && topbarSearchAfterJump === "" && expandedWalkthroughChapters === 1 &&
+    achFilteredCount >= 1 && achFilteredCount <= 5 && synthMatches >= 1 && synthHasCottonRobe && uxLayout.document <= uxLayout.viewport;
+  if (!uxChecksPass) failureCount += 1;
+  console.log(JSON.stringify({ route: "ux-filters-synthesis-and-chapter-jump", width: 320, uxChecksPass, missableFilteredCount, topbarSearchAfterJump, expandedWalkthroughChapters, achFilteredCount, synthMatches, synthHasCottonRobe, ...uxLayout }));
+  await uxPage.close();
+
 
   await context.close();
   if (failureCount > 0) {
