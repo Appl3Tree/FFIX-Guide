@@ -19222,6 +19222,50 @@ if (cavesAndFfskyConflictExpectations.some(([enemyId, field, value, existingSour
     enemyRecords.find((enemy) => enemy.id === enemyId)?.stats.some((stat) => stat.field === "AP" && stat.sourceIds.includes("ffsky-monster-encyclopedia-k")))) {
   errors.push("Caves of Narshe Friendly Monsters and FFSKY encyclopedia pages must corroborate the 16 exact disputed claim rows without importing unrelated Drakan or Kraken-tentacle counterevidence.");
 }
+const ffskyExactApExpectations = [
+  ["enemy.axe-beak", 1, "ffsky-monster-encyclopedia-a"],
+  ["enemy.axolotl", 1, "ffsky-monster-encyclopedia-a"],
+  ["enemy.carve-spider", 1, "ffsky-monster-encyclopedia-c"],
+  ["enemy.cave-imp", 1, "ffsky-monster-encyclopedia-c"],
+  ["enemy.clipper", 1, "ffsky-monster-encyclopedia-c"],
+  ["enemy.crawler", 2, "ffsky-monster-encyclopedia-c"],
+  ["enemy.dragonfly", 1, "ffsky-monster-encyclopedia-d"],
+  ["enemy.gnoll", 1, "ffsky-monster-encyclopedia-g"],
+  ["enemy.hedgehog-pie", 1, "ffsky-monster-encyclopedia-h"],
+  ["enemy.hornet", 1, "ffsky-monster-encyclopedia-h"],
+  ["enemy.ladybird", 1, "ffsky-monster-encyclopedia-l"],
+  ["enemy.lizard-man", 1, "ffsky-monster-encyclopedia-l"],
+  ["enemy.mistodon-b", 2, "ffsky-monster-encyclopedia-m"],
+  ["enemy.mu", 1, "ffsky-monster-encyclopedia-m"],
+  ["enemy.myconid", 1, "ffsky-monster-encyclopedia-m"],
+  ["enemy.nymph", 1, "ffsky-monster-encyclopedia-n"],
+  ["enemy.ogre", 2, "ffsky-monster-encyclopedia-o"],
+  ["enemy.python", 1, "ffsky-monster-encyclopedia-p"],
+  ["enemy.troll", 1, "ffsky-monster-encyclopedia-t"],
+  ["enemy.type-b", 1, "ffsky-monster-encyclopedia-t"],
+  ["enemy.veteran", 3, "ffsky-monster-encyclopedia-v"],
+  ["enemy.vice", 1, "ffsky-monster-encyclopedia-v"],
+  ["enemy.yeti", 1, "ffsky-monster-encyclopedia-y"],
+] as const;
+const ffskySecondDisputedExpectations = [
+  ["enemy.haagen-stage", "HP", 34, "cour89-haagen-stage", "ffsky-monster-encyclopedia-h"],
+  ["enemy.haagen-stage", "Gil", 0, "cour89-haagen-stage", "ffsky-monster-encyclopedia-h"],
+  ["enemy.sand-golem", "HP", 343, "cour89-sand-golem", "ffsky-monster-encyclopedia-s"],
+  ["enemy.steiner-stage-rematch", "HP", 168, "cour89-steiner-stage-rematch", "ffsky-monster-encyclopedia-s"],
+  ["enemy.steiner-stage-rematch", "Gil", 0, "cour89-steiner-stage-rematch", "ffsky-monster-encyclopedia-s"],
+  ["enemy.veteran", "MP", 1672, "gamefaqs-enemy-list-71891", "ffsky-monster-encyclopedia-v"],
+  ["enemy.weimar-stage", "HP", 38, "ffwiki-weimar-stage", "ffsky-monster-encyclopedia-w"],
+  ["enemy.weimar-stage", "Gil", 0, "cour89-weimar-stage", "ffsky-monster-encyclopedia-w"],
+] as const;
+if (ffskyExactApExpectations.some(([enemyId, value, ffskySourceId]) => {
+  const claim = enemyRecords.find((enemy) => enemy.id === enemyId)?.stats.find((stat) => stat.field === "AP" && stat.value === value);
+  return claim?.verification !== "cross-checked" || !claim.sourceIds.includes("gamefaqs-enemy-list-71891") || !claim.sourceIds.includes(ffskySourceId);
+}) || ffskySecondDisputedExpectations.some(([enemyId, field, value, existingSourceId, ffskySourceId]) => {
+  const claim = enemyRecords.find((enemy) => enemy.id === enemyId)?.stats.find((stat) => stat.field === field && stat.value === value);
+  return claim?.verification !== "disputed" || !claim.sourceIds.includes(existingSourceId) || !claim.sourceIds.includes(ffskySourceId);
+})) {
+  errors.push("FFSKY monster encyclopedia pages must cross-check the 23 exact baseline AP claims and 6 disputed stage/Sand Golem/Veteran alternatives without collapsing formation ranges.");
+}
 const cour89OrdinaryConflictExpectations = [
   ["enemy.carve-spider", "HP", 123, "ffwiki-carve-spider", "cour89-carve-spider"],
   ["enemy.gigan-toad-b", "EXP", 178, "ffwiki-gigan-toad", "cour89-gigan-toad-a"],

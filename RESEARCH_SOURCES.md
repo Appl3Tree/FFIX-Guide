@@ -1,3 +1,10 @@
+## FFSKY exact baseline AP and disputed-stat cross-check (2026-12-16)
+
+- Directly read eleven additional FFSKY monster-encyclopedia pages (`mon_c/g/h/l/n/o/p/s/v/w/y.htm`, plus `mon_b/f.htm` audited and excluded from registration because their target AP rows differed).
+- Cross-checked 23 exact baseline AP claims (baseline single-source stats 41 → 18): Axe Beak, Axolotl, Carve Spider, Cave Imp, Clipper, Crawler (2 AP), Dragonfly, Gnoll, Hedgehog Pie, Hornet, Ladybird, Lizard Man, Mistodon [B] (2 AP), Mu, Myconid, Nymph, Ogre (2 AP), Python, Troll, Type B, Veteran (3 AP), Vice, and Yeti.
+- Corroborated 6 previously single-source disputed scalar claims: Haagen 34 HP/0 Gil, Sand Golem 343 HP, Steiner stage rematch 168 HP (and 0 Gil), Veteran 1,672 MP, and Weimar 0 Gil (and 38 HP).
+- Left the remaining 18 baseline AP claims single-source where FFSKY prints formation ranges (`1～2`/`2～3`) or differing scalar APs; loot provenance and release boundaries are unchanged.
+
 ## Caves of Narshe / FFSKY disputed-stat cross-check (2026-12-16)
 
 - Directly read Caves of Narshe's form-specific Friendly Monsters database and FFSKY's A/D/K/M/T/Z monster-encyclopedia pages. Linked them only to 16 exact existing disputed scalar claims: Friendly Yan 13,486 HP; Anemone 2 AP; Drakan 2 AP; Kraken Left/Right Tentacle 4,386/4,362 Gil; Magic Vice 212 EXP; Mover Left 23,801 EXP/2,300 Gil; Mover Right 3,268 HP/23,801 EXP/2,300 Gil; Festival Trick Sparrow 0 EXP/AP/Gil; Zaghnol [B] 3 AP; and Zombie 1 AP.

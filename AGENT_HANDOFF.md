@@ -2,7 +2,9 @@
 
 - **As of:** 2026-12-16
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Caves of Narshe/FFSKY 16-claim disputed-stat cross-check (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 927 sources)
+- **Latest content/QA milestone:** FFSKY exact baseline AP & disputed-stat cross-check (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 938 sources)
+
+**Latest B04 FFSKY exact baseline AP & disputed-stat cross-check (2026-12-16):** Directly read eleven more FFSKY monster-encyclopedia letter pages (`mon_c/g/h/l/n/o/p/s/v/w/y.htm`, plus previously read `a/d/m/t`). Cross-checked 23 of the 41 remaining baseline single-source AP claims (dropping baseline single-source stats from 41 → 18): Axe Beak, Axolotl, Carve Spider, Cave Imp, Clipper, Crawler, Dragonfly, Gnoll, Hedgehog Pie, Hornet, Ladybird, Lizard Man, Mistodon [B], Mu, Myconid, Nymph, Ogre, Python, Troll, Type B, Veteran, Vice, and Yeti. Also corroborated 6 previously single-source disputed claims: Haagen 34 HP/0 Gil, Sand Golem 343 HP, Steiner stage rematch 168 HP (and 0 Gil), Veteran 1,672 MP, and Weimar 0 Gil (and 38 HP). The remaining 18 baseline AP claims stay single-source where FFSKY prints formation ranges or conflicting values. No loot or release boundary changed. Total sources: 938.
 
 **Latest B04 Caves of Narshe/FFSKY disputed-stat cross-check (2026-12-16):** Registered Caves of Narshe's form-specific Friendly Monsters database plus six directly read FFSKY monster-encyclopedia letter pages. They corroborate 16 previously single-source disputed claims: Friendly Yan 13,486 HP; Anemone 2 AP; Drakan 2 AP; Kraken Left/Right Tentacle 4,386/4,362 Gil; Magic Vice 212 EXP; Mover Left 23,801 EXP/2,300 Gil; Mover Right 3,268 HP/23,801 EXP/2,300 Gil; Festival Trick Sparrow 0 EXP/AP/Gil; Zaghnol [B] 3 AP; and Zombie 1 AP. FFSKY's unrelated Drakan 5,674 EXP/1,018 Gil and Kraken-tentacle 10 AP counterevidence remain unmodeled; no loot or release boundary changed. Total sources: 927.
 

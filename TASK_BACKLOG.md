@@ -2,6 +2,8 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** Registered the archived FFSKY/Etoh-21 route and surfaced its explicit optional-ATE skip instruction as route-specific compatibility evidence. Its goal is only the under-12-hour sword; do not treat it as a full-ATE incompatibility proof or an alternate stat-path schedule.
 
+**Latest B04 FFSKY exact baseline AP & disputed-stat cross-check (2026-12-16):** Registered 11 more direct FFSKY pages (`c/g/h/l/n/o/p/s/v/w/y`), cross-checking 23 exact baseline AP claims (41 → 18 remaining) and 6 disputed Haagen/Sand Golem/Steiner-rematch/Veteran/Weimar alternatives while keeping range/conflicting AP rows single-source. Total sources: 938.
+
 **Latest B04 Caves of Narshe/FFSKY disputed-stat cross-check (2026-12-16):** Registered seven direct database pages for 16 exact existing disputed claims across Friendly Yan, Anemone, Drakan, Kraken tentacles, Magic Vice, Mover components, Festival Trick Sparrow, Zaghnol [B], and Zombie. Keep unrelated Drakan payout and Kraken-tentacle AP counterevidence unmodeled. Total sources: 927.
 
 **Latest B04 Drslice disputed-stat cross-check (2026-12-16):** Registered five directly read Drslice pages for Masked Man 805 Gil, Steiner rematch 0 Gil (and 167 HP), Valia Pira 12,119 HP, and Kraken Left/Right Tentacle 18,169/18,168 HP (and 0 Gil). Kept `enemy/24` out of Treno Behemoth's 53,168-EXP claim because its note confirms zero arena rewards. Total sources: 920.

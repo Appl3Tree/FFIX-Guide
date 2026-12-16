@@ -2534,7 +2534,7 @@ const desertPalaceEnemyRecords: EnemyRecord[] = [
       { field: "MP", value: 966, sourceIds: [enemyListSourceId], verification: "disputed" },
       { field: "MP", value: 996, sourceIds: ["ffwiki-ogre-ix", "cour89-ogre-desert-palace"], verification: "disputed" },
       ...crossCheckedStats([["EXP", 5151]], [enemyListSourceId, "ffwiki-ogre-ix"]),
-      ...sourcedStats([["AP", 2]], [enemyListSourceId]),
+      ...crossCheckedStats([["AP", 2]], [enemyListSourceId, "ffsky-monster-encyclopedia-o"]),
       ...crossCheckedStats([["Gil", 1281]], [enemyListSourceId, "ffwiki-ogre-ix"]),
     ],
     steals: [
@@ -2870,10 +2870,10 @@ const ipsensCastleEnemyRecords: EnemyRecord[] = [
     stats: [
       { field: "level", value: 44, sourceIds: [enemyListSourceId, "rpgclassics-bestiary-t-z"], verification: "cross-checked" },
       { field: "HP", value: 6972, sourceIds: [enemyListSourceId, "rpgclassics-bestiary-t-z"], verification: "cross-checked" },
-      { field: "MP", value: 1672, sourceIds: [enemyListSourceId], verification: "disputed" },
+      { field: "MP", value: 1672, sourceIds: [enemyListSourceId, "ffsky-monster-encyclopedia-v"], verification: "disputed" },
       { field: "MP", value: 1627, sourceIds: ["rpgclassics-bestiary-t-z", "cour89-ahriman-veteran"], verification: "disputed" },
       { field: "EXP", value: 15181, sourceIds: [enemyListSourceId, "rpgclassics-bestiary-t-z"], verification: "cross-checked" },
-      { field: "AP", value: 3, sourceIds: [enemyListSourceId], verification: "single-source" },
+      { field: "AP", value: 3, sourceIds: [enemyListSourceId, "ffsky-monster-encyclopedia-v"], verification: "cross-checked" },
       { field: "Gil", value: 1971, sourceIds: [enemyListSourceId, "rpgclassics-bestiary-t-z"], verification: "cross-checked" },
     ],
     steals: [
@@ -4448,7 +4448,7 @@ const disc4WorldMapEnemyRecords: EnemyRecord[] = [
     id: "enemy.mistodon-b",
     name: "Mistodon [B]",
     encounterIds: [],
-    stats: disc4WorldMapStats([["level", 56], ["HP", 11434], ["MP", 2301], ["EXP", 24276], ["AP", 2], ["Gil", 2023]], "rpgclassics-kraken-bestiary"),
+    stats: disc4WorldMapStats([["level", 56], ["HP", 11434], ["MP", 2301], ["EXP", 24276], ["AP", 2], ["Gil", 2023]], "rpgclassics-kraken-bestiary", "ffsky-monster-encyclopedia-m"),
     steals: [sourcedLoot("common", "game-item.ore", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), sourcedLoot("uncommon", "game-item.hi-potion", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", null, "Nothing")],
     drops: [enemyLoot("always", null, "Nothing"), sourcedLoot("common", "game-item.peridot", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), sourcedLoot("uncommon", "game-item.ether", [enemyListSourceId, "rpgclassics-kraken-bestiary"]), enemyLoot("rare", null, "Nothing")],
     facts: [
@@ -6096,7 +6096,7 @@ const kingLeoEnemyRecords: EnemyRecord[] = [
 const steinerStageRematchEnemyRecords: EnemyRecord[] = [
   chapterBoss({
     id: "enemy.steiner-stage-rematch", name: "Steiner (Prima Vista stage rematch)", encounterIds: ["encounter.alexandria.steiner-stage-rematch"],
-    stats: [...crossCheckedStats([["level", 1], ["MP", 620], ["EXP", 0]], ["ffwiki-steiner-stage-rematch", "cour89-steiner-stage-rematch"]), { field: "HP", value: 167, sourceIds: ["ffwiki-steiner-stage-rematch", "opatil-enemies-list-1", "drslice-steiner-stage-rematch"], verification: "disputed" }, { field: "HP", value: 168, sourceIds: ["cour89-steiner-stage-rematch"], verification: "disputed" }, { field: "Gil", value: 355, sourceIds: ["ffwiki-steiner-stage-rematch", "opatil-enemies-list-1"], verification: "disputed" }, { field: "Gil", value: 0, sourceIds: ["cour89-steiner-stage-rematch", "drslice-steiner-stage-rematch"], verification: "disputed" }],
+    stats: [...crossCheckedStats([["level", 1], ["MP", 620], ["EXP", 0]], ["ffwiki-steiner-stage-rematch", "cour89-steiner-stage-rematch"]), { field: "HP", value: 167, sourceIds: ["ffwiki-steiner-stage-rematch", "opatil-enemies-list-1", "drslice-steiner-stage-rematch"], verification: "disputed" }, { field: "HP", value: 168, sourceIds: ["cour89-steiner-stage-rematch", "ffsky-monster-encyclopedia-s"], verification: "disputed" }, { field: "Gil", value: 355, sourceIds: ["ffwiki-steiner-stage-rematch", "opatil-enemies-list-1"], verification: "disputed" }, { field: "Gil", value: 0, sourceIds: ["cour89-steiner-stage-rematch", "drslice-steiner-stage-rematch", "ffsky-monster-encyclopedia-s"], verification: "disputed" }],
     steals: [], drops: [], facts: [sourcedFact("type", "Humanoid and Heavy", ["ffwiki-steiner-stage-rematch"]), sourcedFact("elemental-resistance", "Healing is absorbed; all listed attack elements take normal damage", ["ffwiki-steiner-stage-rematch"])], blueMagic: [],
     strategies: [{ title: "Defeat the two Knights, then focus Steiner", detail: "Vivi and Garnet join this stage rematch. The source-modelled Haagen and Weimar flee after physical attacks; then use ordinary attacks or Fire against Steiner. No steal, drop, or AP claim is inferred from blank table fields.", sourceIds: ["ffwiki-steiner-stage-rematch", "ffwiki-haagen-stage", "ffwiki-weimar-stage"] }],
     preparationGuidance: { levelRationale: "This Steiner form's Level 1 is a stage-enemy stat, not a party-level recommendation. Vivi and Garnet join as part of the scripted scene.", optionalGrinding: "No reviewed source recommends grinding for this scripted stage rematch.", setupAdvice: "Use physical attacks to remove Haagen and Weimar, then attack Steiner; Fire is a documented route option. Do not expect steals, drops, or an AP reward from blank table fields.", confidence: "partial", sourceIds: ["ffwiki-steiner-stage-rematch", "ffwiki-haagen-stage", "ffwiki-weimar-stage"] },
@@ -6104,7 +6104,7 @@ const steinerStageRematchEnemyRecords: EnemyRecord[] = [
   }, alexandriaChapterId, ["ffwiki-steiner-stage-rematch", "cour89-steiner-stage-rematch", "ffwiki-haagen-stage", "ffwiki-weimar-stage"]),
   chapterBoss({
     id: "enemy.haagen-stage", name: "Haagen (Prima Vista stage)", encounterIds: ["encounter.alexandria.steiner-stage-rematch"],
-    stats: [...crossCheckedStats([["level", 1], ["MP", 673], ["EXP", 0]], ["ffwiki-haagen-stage", "cour89-haagen-stage"]), { field: "HP", value: 33, sourceIds: ["ffwiki-haagen-stage", "opatil-enemies-list-1"], verification: "disputed" }, { field: "HP", value: 34, sourceIds: ["cour89-haagen-stage"], verification: "disputed" }, { field: "Gil", value: 72, sourceIds: ["ffwiki-haagen-stage", "opatil-enemies-list-1"], verification: "disputed" }, { field: "Gil", value: 0, sourceIds: ["cour89-haagen-stage"], verification: "disputed" }],
+    stats: [...crossCheckedStats([["level", 1], ["MP", 673], ["EXP", 0]], ["ffwiki-haagen-stage", "cour89-haagen-stage"]), { field: "HP", value: 33, sourceIds: ["ffwiki-haagen-stage", "opatil-enemies-list-1"], verification: "disputed" }, { field: "HP", value: 34, sourceIds: ["cour89-haagen-stage", "ffsky-monster-encyclopedia-h"], verification: "disputed" }, { field: "Gil", value: 72, sourceIds: ["ffwiki-haagen-stage", "opatil-enemies-list-1"], verification: "disputed" }, { field: "Gil", value: 0, sourceIds: ["cour89-haagen-stage", "ffsky-monster-encyclopedia-h"], verification: "disputed" }],
     steals: [], drops: [], facts: [sourcedFact("type", "Humanoid and Heavy", ["ffwiki-haagen-stage"]), sourcedFact("elemental-resistance", "Healing is absorbed; all listed attack elements take normal damage", ["ffwiki-haagen-stage"])], blueMagic: [],
     strategies: [{ title: "One physical attack makes Haagen flee", detail: "Haagen is a component of the forced Steiner stage rematch. A physical attack makes him flee; no loot or AP is inferred from the table's blank AP field.", sourceIds: ["ffwiki-haagen-stage"] }],
     preparationGuidance: { levelRationale: "Haagen's Level 1 is a stage-enemy stat, not a party-level recommendation.", optionalGrinding: "No reviewed source recommends grinding for this scripted stage rematch.", setupAdvice: "Use a physical attack to make Haagen flee, then continue the required stage battle. Do not expect steal, drop, or AP rewards from blank table fields.", confidence: "partial", sourceIds: ["ffwiki-haagen-stage"] },
@@ -6112,7 +6112,7 @@ const steinerStageRematchEnemyRecords: EnemyRecord[] = [
   }, alexandriaChapterId, ["ffwiki-haagen-stage", "cour89-haagen-stage"]),
   chapterBoss({
     id: "enemy.weimar-stage", name: "Weimar (Prima Vista stage)", encounterIds: ["encounter.alexandria.steiner-stage-rematch"],
-    stats: [...crossCheckedStats([["level", 1], ["MP", 721], ["EXP", 0]], ["ffwiki-weimar-stage", "cour89-weimar-stage"]), { field: "HP", value: 38, sourceIds: ["ffwiki-weimar-stage", "opatil-enemies-list-1"], verification: "disputed" }, { field: "HP", value: 39, sourceIds: ["cour89-weimar-stage"], verification: "disputed" }, { field: "Gil", value: 73, sourceIds: ["ffwiki-weimar-stage", "opatil-enemies-list-1"], verification: "disputed" }, { field: "Gil", value: 0, sourceIds: ["cour89-weimar-stage"], verification: "disputed" }],
+    stats: [...crossCheckedStats([["level", 1], ["MP", 721], ["EXP", 0]], ["ffwiki-weimar-stage", "cour89-weimar-stage"]), { field: "HP", value: 38, sourceIds: ["ffwiki-weimar-stage", "opatil-enemies-list-1", "ffsky-monster-encyclopedia-w"], verification: "disputed" }, { field: "HP", value: 39, sourceIds: ["cour89-weimar-stage"], verification: "disputed" }, { field: "Gil", value: 73, sourceIds: ["ffwiki-weimar-stage", "opatil-enemies-list-1"], verification: "disputed" }, { field: "Gil", value: 0, sourceIds: ["cour89-weimar-stage", "ffsky-monster-encyclopedia-w"], verification: "disputed" }],
     steals: [], drops: [], facts: [sourcedFact("type", "Humanoid and Heavy", ["ffwiki-weimar-stage"]), sourcedFact("elemental-resistance", "Healing is absorbed; all listed attack elements take normal damage", ["ffwiki-weimar-stage"])], blueMagic: [],
     strategies: [{ title: "One physical attack normally makes Weimar flee", detail: "Weimar is a component of the forced Steiner stage rematch. A physical attack normally makes him flee; no loot or AP is inferred from the table's blank AP field.", sourceIds: ["ffwiki-weimar-stage"] }],
     preparationGuidance: { levelRationale: "Weimar's Level 1 is a stage-enemy stat, not a party-level recommendation.", optionalGrinding: "No reviewed source recommends grinding for this scripted stage rematch.", setupAdvice: "Use a physical attack to make Weimar flee, then continue the required stage battle. Do not expect steal, drop, or AP rewards from blank table fields.", confidence: "partial", sourceIds: ["ffwiki-weimar-stage"] },
@@ -6396,7 +6396,7 @@ const iceCavernEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.ice-cavern.mist-jet-pool"],
     stats: [
       ...crossCheckedStats([["level", 2], ["HP", 74], ["MP", 186], ["EXP", 35]], [enemyListSourceId, "ffwiki-cave-imp"]),
-      ...enemyStats([["AP", 1]]),
+      ...crossCheckedStats([["AP", 1]], [enemyListSourceId, "ffsky-monster-encyclopedia-c"]),
       ...crossCheckedStats([["Gil", 118]], [enemyListSourceId, "ffwiki-cave-imp"]),
     ],
     steals: [
@@ -6559,7 +6559,7 @@ const grottoEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.gizamaluke-grotto.random-pool"],
     stats: [
       ...crossCheckedStats([["level", 7], ["HP", 293], ["MP", 281], ["EXP", 89]], [enemyListSourceId, "ffwiki-hornet"]),
-      ...enemyStats([["AP", 1]]),
+      ...crossCheckedStats([["AP", 1]], [enemyListSourceId, "ffsky-monster-encyclopedia-h"]),
       ...crossCheckedStats([["Gil", 194]], [enemyListSourceId, "ffwiki-hornet"]),
     ],
     steals: [enemyLoot("common", "game-item.potion"), enemyLoot("uncommon", null, "Nothing"), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", null, "Nothing")],
@@ -6739,7 +6739,7 @@ const burmeciaEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.burmecia-region.world-map-pool"],
     stats: [
       ...crossCheckedStats([["level", 10], ["HP", 589], ["MP", 359], ["EXP", 173]], [enemyListSourceId, "ffwiki-lizard-man"]),
-      ...enemyStats([["AP", 1]]),
+      ...crossCheckedStats([["AP", 1]], [enemyListSourceId, "ffsky-monster-encyclopedia-l"]),
       ...crossCheckedStats([["Gil", 218]], [enemyListSourceId, "ffwiki-lizard-man"]),
     ],
     steals: [enemyLoot("common", "game-item.ore"), enemyLoot("uncommon", "game-item.tent"), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", null, "Nothing")],
@@ -6763,7 +6763,7 @@ const burmeciaEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.burmecia-region.world-map-pool"],
     stats: [
       ...crossCheckedStats([["level", 9], ["HP", 458], ["MP", 345], ["EXP", 329]], [enemyListSourceId, "ffwiki-nymph"]),
-      ...enemyStats([["AP", 1]]),
+      ...crossCheckedStats([["AP", 1]], [enemyListSourceId, "ffsky-monster-encyclopedia-n"]),
       ...crossCheckedStats([["Gil", 303]], [enemyListSourceId, "ffwiki-nymph"]),
     ],
     steals: [enemyLoot("common", "game-item.echo-screen"), enemyLoot("uncommon", "game-item.ore"), enemyLoot("semi-rare", "game-item.hi-potion"), enemyLoot("rare", "game-item.phoenix-pinion")],
@@ -6812,7 +6812,7 @@ const burmeciaEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.burmecia-region.world-map-pool"],
     stats: [
       ...crossCheckedStats([["level", 9], ["HP", 463], ["MP", 342], ["EXP", 133]], [enemyListSourceId, "ffwiki-yeti"]),
-      ...enemyStats([["AP", 1]]),
+      ...crossCheckedStats([["AP", 1]], [enemyListSourceId, "ffsky-monster-encyclopedia-y"]),
       ...crossCheckedStats([["Gil", 221]], [enemyListSourceId, "ffwiki-yeti"]),
     ],
     steals: [enemyLoot("common", "game-item.eye-drops"), enemyLoot("uncommon", "game-item.ore"), enemyLoot("semi-rare", "game-item.hi-potion"), enemyLoot("rare", null, "Nothing")],
@@ -6913,7 +6913,7 @@ const cleyraEnemyRecords: EnemyRecord[] = [
     ],
     stats: [
       ...crossCheckedStats([["level", 8], ["HP", 348], ["MP", 295], ["EXP", 249]], [enemyListSourceId, "ffwiki-dragonfly"]),
-      ...enemyStats([["AP", 1]]),
+      ...crossCheckedStats([["AP", 1]], [enemyListSourceId, "ffsky-monster-encyclopedia-d"]),
       ...crossCheckedStats([["Gil", 307]], [enemyListSourceId, "ffwiki-dragonfly"]),
     ],
     steals: [enemyLoot("common", "game-item.eye-drops"), enemyLoot("uncommon", "game-item.tent"), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", null, "Nothing")],
@@ -6945,7 +6945,7 @@ const cleyraEnemyRecords: EnemyRecord[] = [
     stats: [
       ...crossCheckedStats([["level", 11], ["MP", 376], ["EXP", 677], ["AP", 2], ["Gil", 589]], ["ffwiki-sand-golem", "cour89-sand-golem"]),
       { field: "HP", value: 342, sourceIds: ["ffwiki-sand-golem", "opatil-enemies-list-3"], verification: "disputed" },
-      { field: "HP", value: 343, sourceIds: ["cour89-sand-golem"], verification: "disputed" },
+      { field: "HP", value: 343, sourceIds: ["cour89-sand-golem", "ffsky-monster-encyclopedia-s"], verification: "disputed" },
     ],
     steals: [
       sourcedLoot("common", "game-item.hi-potion", ["ffwiki-sand-golem", "cour89-sand-golem"]),
@@ -7067,7 +7067,7 @@ const cleyraEnemyRecords: EnemyRecord[] = [
     ],
     stats: [
       ...crossCheckedStats([["level", 10], ["HP", 526], ["MP", 361], ["EXP", 373]], [enemyListSourceId, "ffwiki-type-b"]),
-      ...enemyStats([["AP", 1]]),
+      ...crossCheckedStats([["AP", 1]], [enemyListSourceId, "ffsky-monster-encyclopedia-t"]),
       ...crossCheckedStats([["Gil", 321]], [enemyListSourceId, "ffwiki-type-b"]),
     ],
     steals: [enemyLoot("common", "game-item.ore"), enemyLoot("uncommon", "game-item.hi-potion"), enemyLoot("semi-rare", "game-item.ether"), enemyLoot("rare", null, "Nothing")],
@@ -7180,7 +7180,7 @@ const earlyDaliEnemyRecords: EnemyRecord[] = [
       { field: "HP", value: 129, sourceIds: [enemyListSourceId], verification: "disputed" },
       { field: "HP", value: 123, sourceIds: ["ffwiki-carve-spider", "cour89-carve-spider"], verification: "disputed" },
       ...crossCheckedStats([["MP", 199], ["EXP", 48]], [enemyListSourceId, "ffwiki-carve-spider"]),
-      ...enemyStats([["AP", 1]]),
+      ...crossCheckedStats([["AP", 1]], [enemyListSourceId, "ffsky-monster-encyclopedia-c"]),
       ...crossCheckedStats([["Gil", 124]], [enemyListSourceId, "ffwiki-carve-spider"]),
     ],
     steals: [
@@ -7211,7 +7211,7 @@ const earlyDaliEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.nolrich-heights.world-map-pool", "encounter.gunitas-basin.world-map-pool", "encounter.bentini-heights.world-map-pool"],
     stats: [
       ...crossCheckedStats([["level", 2], ["HP", 77], ["MP", 183], ["EXP", 34]], [enemyListSourceId, "ffwiki-mu"]),
-      ...enemyStats([["AP", 1]]),
+      ...crossCheckedStats([["AP", 1]], [enemyListSourceId, "ffsky-monster-encyclopedia-m"]),
       ...crossCheckedStats([["Gil", 104]], [enemyListSourceId, "ffwiki-mu"]),
     ],
     steals: [
@@ -7241,7 +7241,7 @@ const earlyDaliEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.nolrich-heights.world-map-pool", "encounter.gunitas-basin.world-map-pool"],
     stats: [
       ...crossCheckedStats([["level", 2], ["HP", 75], ["MP", 184], ["EXP", 40]], [enemyListSourceId, "ffwiki-python"]),
-      ...enemyStats([["AP", 1]]),
+      ...crossCheckedStats([["AP", 1]], [enemyListSourceId, "ffsky-monster-encyclopedia-p"]),
       ...crossCheckedStats([["Gil", 106]], [enemyListSourceId, "ffwiki-python"]),
     ],
     steals: [
@@ -7304,7 +7304,7 @@ const earlyDaliEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.dali-underground.random-pool", "encounter.lindblum-area.lowlands-pool"],
     stats: [
       ...crossCheckedStats([["level", 4], ["HP", 129], ["MP", 209], ["EXP", 48]], [enemyListSourceId, "ffwiki-vice"]),
-      ...enemyStats([["AP", 1]]),
+      ...crossCheckedStats([["AP", 1]], [enemyListSourceId, "ffsky-monster-encyclopedia-v"]),
       ...crossCheckedStats([["Gil", 128]], [enemyListSourceId, "ffwiki-vice"]),
     ],
     steals: [
@@ -7698,7 +7698,7 @@ const garganRooEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.gargan-roo.random-pool"],
     stats: [
       ...crossCheckedStats([["level", 10], ["HP", 625], ["MP", 358], ["EXP", 480]], [enemyListSourceId, "ffwiki-crawler-ix"]),
-      ...enemyStats([["AP", 2]]),
+      ...crossCheckedStats([["AP", 2]], [enemyListSourceId, "ffsky-monster-encyclopedia-c"]),
       ...crossCheckedStats([["Gil", 323]], [enemyListSourceId, "ffwiki-crawler-ix"]),
     ],
     steals: [
@@ -7793,7 +7793,7 @@ const lindblumEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.lindblum-plateau.mountain-pool", "encounter.lindblum-plateau.forest-pool"],
     stats: [
       ...crossCheckedStats([["level", 6], ["HP", 241], ["MP", 267], ["EXP", 123]], [enemyListSourceId, "ffwiki-axe-beak"]),
-      ...enemyStats([["AP", 1]]),
+      ...crossCheckedStats([["AP", 1]], [enemyListSourceId, "ffsky-monster-encyclopedia-a"]),
       ...crossCheckedStats([["Gil", 224]], [enemyListSourceId, "ffwiki-axe-beak"]),
     ],
     steals: [enemyLoot("common", "game-item.ore"), enemyLoot("uncommon", "game-item.hi-potion"), enemyLoot("semi-rare", "game-item.ether"), enemyLoot("rare", null, "Nothing")],
@@ -7956,7 +7956,7 @@ const lindblumAreaEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.lindblum-area.lowlands-pool"],
     stats: [
       ...crossCheckedStats([["level", 7], ["HP", 294], ["MP", 278], ["EXP", 80]], [enemyListSourceId, "ffwiki-clipper"]),
-      ...enemyStats([["AP", 1]]),
+      ...crossCheckedStats([["AP", 1]], [enemyListSourceId, "ffsky-monster-encyclopedia-c"]),
       ...crossCheckedStats([["Gil", 190]], [enemyListSourceId, "ffwiki-clipper"]),
     ],
     steals: [enemyLoot("common", "game-item.ore"), enemyLoot("uncommon", "game-item.hi-potion"), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", null, "Nothing")],
@@ -7980,7 +7980,7 @@ const lindblumAreaEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.lindblum-area.lowlands-pool"],
     stats: [
       ...crossCheckedStats([["level", 7], ["HP", 295], ["MP", 281], ["EXP", 119]], [enemyListSourceId, "ffwiki-hedgehog-pie"]),
-      ...enemyStats([["AP", 1]]),
+      ...crossCheckedStats([["AP", 1]], [enemyListSourceId, "ffsky-monster-encyclopedia-h"]),
       ...crossCheckedStats([["Gil", 187]], [enemyListSourceId, "ffwiki-hedgehog-pie"]),
     ],
     steals: [enemyLoot("common", "game-item.ore"), enemyLoot("uncommon", "game-item.hi-potion"), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", "game-item.phoenix-pinion")],
@@ -8021,7 +8021,7 @@ const lindblumAreaEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.lindblum-area.lowlands-pool", "encounter.bentini-heights.world-map-pool"],
     stats: [
       ...crossCheckedStats([["level", 6], ["HP", 244], ["MP", 266], ["EXP", 89]], [enemyListSourceId, "ffwiki-ladybug"]),
-      ...enemyStats([["AP", 1]]),
+      ...crossCheckedStats([["AP", 1]], [enemyListSourceId, "ffsky-monster-encyclopedia-l"]),
       ...crossCheckedStats([["Gil", 193]], [enemyListSourceId, "ffwiki-ladybug"]),
     ],
     steals: [enemyLoot("common", "game-item.eye-drops"), enemyLoot("uncommon", "game-item.tent"), enemyLoot("semi-rare", "game-item.hi-potion"), enemyLoot("rare", "game-item.phoenix-pinion")],
@@ -8098,7 +8098,7 @@ const lindblumAreaEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.qus-marsh.disc-1-interior-pool"],
     stats: [
       ...crossCheckedStats([["level", 6], ["HP", 211], ["MP", 266], ["EXP", 106]], [enemyListSourceId, "ffwiki-axolotl"]),
-      ...enemyStats([["AP", 1]]),
+      ...crossCheckedStats([["AP", 1]], [enemyListSourceId, "ffsky-monster-encyclopedia-a"]),
       ...crossCheckedStats([["Gil", 236]], [enemyListSourceId, "ffwiki-axolotl"]),
     ],
     steals: [enemyLoot("common", "game-item.potion"), enemyLoot("uncommon", "game-item.hi-potion"), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", "game-item.phoenix-pinion")],
@@ -8396,7 +8396,7 @@ const outerContinentEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.magdalene-forest.dead-forest-pool", "encounter.iifa-tree.tree-roots-pool"],
     stats: [
       ...crossCheckedStats([["level", 20], ["HP", 1372], ["MP", 584], ["EXP", 1368]], [enemyListSourceId, "ffwiki-myconid"]),
-      ...sourcedStats([["AP", 1]], [enemyListSourceId]),
+      ...crossCheckedStats([["AP", 1]], [enemyListSourceId, "ffsky-monster-encyclopedia-m"]),
       ...crossCheckedStats([["Gil", 726]], [enemyListSourceId, "ffwiki-myconid"]),
     ],
     steals: [
@@ -8766,7 +8766,7 @@ const mountainPathEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.conde-petie-mountain-path.random-pool"],
     stats: [
       ...crossCheckedStats([["level", 18], ["HP", 1375], ["MP", 586], ["EXP", 1368]], [enemyListSourceId, "ffwiki-gnoll"]),
-      ...enemyStats([["AP", 1]]),
+      ...crossCheckedStats([["AP", 1]], [enemyListSourceId, "ffsky-monster-encyclopedia-g"]),
       ...crossCheckedStats([["Gil", 691]], [enemyListSourceId, "ffwiki-gnoll"]),
     ],
     steals: [
@@ -8823,7 +8823,7 @@ const mountainPathEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.conde-petie-mountain-path.random-pool", "encounter.conde-petie-mountain-path.lucid-plains-pool", "encounter.journey-to-iifa-tree.pualei-plains-pool"],
     stats: [
       ...crossCheckedStats([["level", 20], ["HP", 1469], ["MP", 623], ["EXP", 2093]], [enemyListSourceId, "ffwiki-troll-ix"]),
-      ...enemyStats([["AP", 1]]),
+      ...crossCheckedStats([["AP", 1]], [enemyListSourceId, "ffsky-monster-encyclopedia-t"]),
       ...crossCheckedStats([["Gil", 854]], [enemyListSourceId, "ffwiki-troll-ix"]),
     ],
     steals: [

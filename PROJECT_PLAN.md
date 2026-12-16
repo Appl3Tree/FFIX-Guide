@@ -2,6 +2,8 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** An archived FFSKY publication explicitly skips optional ATEs for its sword-only 12-hour route. Added a source-scoped compatibility note; it does not generalize to every Excalibur II path, resolve Movie Critic compatibility, or establish PAL/remaster timer behavior. Total sources: 873.
 
+**Latest B04 FFSKY exact baseline AP & disputed-stat cross-check (2026-12-16):** Registered 11 direct FFSKY letter pages to cross-check 23 exact baseline scalar AP claims (dropping baseline single-source stats from 41 to 18) and 6 disputed stage/Sand Golem/Veteran alternatives. Kept all 18 range-or-conflicting AP claims single-source. Total sources: 938.
+
 **Latest B04 Caves of Narshe/FFSKY disputed-stat cross-check (2026-12-16):** Registered seven direct database pages for 16 exact disputed Friendly Yan, Anemone, Drakan, Kraken-tentacle, Magic Vice, Mover-component, Hunt Trick Sparrow, Zaghnol, and Zombie claims. Preserved unrelated counterevidence and loot/release scope. Total sources: 927.
 
 **Latest B04 Drslice disputed-stat cross-check (2026-12-16):** Registered five directly read Drslice enemy pages for exact disputed scalar support on Masked Man (805 Gil), Steiner stage rematch (0 Gil / 167 HP), Valia Pira (12,119 HP), and Kraken Left/Right Tentacles (18,169/18,168 HP / 0 Gil). Left Treno arena Behemoth's 53,168-EXP claim untouched after confirming Drslice's zero-reward arena note. Total sources: 920.

@@ -2,6 +2,8 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** The advanced-route view now distinguishes one published sword-only route's optional-ATE skip policy from a general Excalibur II requirement. Movie Critic and release-timer compatibility remain unresolved. Total sources: 873.
 
+**Latest B04 FFSKY exact baseline AP & disputed-stat cross-check (2026-12-16):** Eleven additional direct FFSKY pages cross-check 23 exact baseline AP claims (41 → 18 remaining) plus 6 disputed Haagen/Sand Golem/Steiner-rematch/Veteran/Weimar alternatives. Formation AP ranges and conflicting AP values remain uncollapsed. Total sources: 938.
+
 **Latest B04 Caves of Narshe/FFSKY disputed-stat cross-check (2026-12-16):** Seven direct database pages corroborate 16 Friendly Yan/Anemone/Drakan/Kraken-tentacle/Magic Vice/Mover/Trick Sparrow/Zaghnol/Zombie alternatives. Unrelated Drakan payout and Kraken-tentacle AP counterevidence stays unmodeled. Total sources: 927.
 
 **Latest B04 Drslice disputed-stat cross-check (2026-12-16):** Five directly read Drslice pages corroborate opening Masked Man 805 Gil, Steiner stage rematch 0 Gil (and 167 HP), Valia Pira 12,119 HP, and Kraken Left/Right Tentacle 18,169/18,168 HP (and 0 Gil). Treno arena Behemoth's no-EXP note keeps `enemy/24` out of the 53,168-EXP arena conflict. Total sources: 920.

@@ -2117,10 +2117,28 @@ export const sourceLinks: SourceLink[] = [
     "url": "http://ff9.ffsky.cn/mon_a.htm"
   },
   {
+    "id": "ffsky-monster-encyclopedia-c",
+    "title": "Monster Encyclopedia C — Final Fantasy IX",
+    "publisher": "FFSKY",
+    "url": "http://ff9.ffsky.cn/mon_c.htm"
+  },
+  {
     "id": "ffsky-monster-encyclopedia-d",
     "title": "Monster Encyclopedia D — Final Fantasy IX",
     "publisher": "FFSKY",
     "url": "http://ff9.ffsky.cn/mon_d.htm"
+  },
+  {
+    "id": "ffsky-monster-encyclopedia-g",
+    "title": "Monster Encyclopedia G — Final Fantasy IX",
+    "publisher": "FFSKY",
+    "url": "http://ff9.ffsky.cn/mon_g.htm"
+  },
+  {
+    "id": "ffsky-monster-encyclopedia-h",
+    "title": "Monster Encyclopedia H — Final Fantasy IX",
+    "publisher": "FFSKY",
+    "url": "http://ff9.ffsky.cn/mon_h.htm"
   },
   {
     "id": "ffsky-monster-encyclopedia-k",
@@ -2129,16 +2147,64 @@ export const sourceLinks: SourceLink[] = [
     "url": "http://ff9.ffsky.cn/mon_k.htm"
   },
   {
+    "id": "ffsky-monster-encyclopedia-l",
+    "title": "Monster Encyclopedia L — Final Fantasy IX",
+    "publisher": "FFSKY",
+    "url": "http://ff9.ffsky.cn/mon_l.htm"
+  },
+  {
     "id": "ffsky-monster-encyclopedia-m",
     "title": "Monster Encyclopedia M — Final Fantasy IX",
     "publisher": "FFSKY",
     "url": "http://ff9.ffsky.cn/mon_m.htm"
   },
   {
+    "id": "ffsky-monster-encyclopedia-n",
+    "title": "Monster Encyclopedia N — Final Fantasy IX",
+    "publisher": "FFSKY",
+    "url": "http://ff9.ffsky.cn/mon_n.htm"
+  },
+  {
+    "id": "ffsky-monster-encyclopedia-o",
+    "title": "Monster Encyclopedia O — Final Fantasy IX",
+    "publisher": "FFSKY",
+    "url": "http://ff9.ffsky.cn/mon_o.htm"
+  },
+  {
+    "id": "ffsky-monster-encyclopedia-p",
+    "title": "Monster Encyclopedia P — Final Fantasy IX",
+    "publisher": "FFSKY",
+    "url": "http://ff9.ffsky.cn/mon_p.htm"
+  },
+  {
+    "id": "ffsky-monster-encyclopedia-s",
+    "title": "Monster Encyclopedia S — Final Fantasy IX",
+    "publisher": "FFSKY",
+    "url": "http://ff9.ffsky.cn/mon_s.htm"
+  },
+  {
     "id": "ffsky-monster-encyclopedia-t",
     "title": "Monster Encyclopedia T — Final Fantasy IX",
     "publisher": "FFSKY",
     "url": "http://ff9.ffsky.cn/mon_t.htm"
+  },
+  {
+    "id": "ffsky-monster-encyclopedia-v",
+    "title": "Monster Encyclopedia V — Final Fantasy IX",
+    "publisher": "FFSKY",
+    "url": "http://ff9.ffsky.cn/mon_v.htm"
+  },
+  {
+    "id": "ffsky-monster-encyclopedia-w",
+    "title": "Monster Encyclopedia W — Final Fantasy IX",
+    "publisher": "FFSKY",
+    "url": "http://ff9.ffsky.cn/mon_w.htm"
+  },
+  {
+    "id": "ffsky-monster-encyclopedia-y",
+    "title": "Monster Encyclopedia Y — Final Fantasy IX",
+    "publisher": "FFSKY",
+    "url": "http://ff9.ffsky.cn/mon_y.htm"
   },
   {
     "id": "ffsky-monster-encyclopedia-z",
