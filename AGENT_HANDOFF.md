@@ -1,6 +1,6 @@
 # FFIX Guide — Agent Handoff
 
-- **As of:** 2026-12-05
+- **As of:** 2026-12-16
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
 - **Latest content/QA milestone:** Verified GitHub Pages Actions deployment (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 872 sources)
 
@@ -24,7 +24,7 @@ The owner does not have FFIX installed on the Mac and explicitly does not want i
 
 ## Remote and local state
 
-The public `origin` is configured at `https://github.com/appl3tree/FFIX-Guide.git`; remote `main` remains at handoff commit `3c9a5bb`. Local `main` contains later unpushed source-research and QA commits. The expected Pages URL currently returns HTTP 404. Do not redo the remote merge, push, configure Pages, or run GitHub Actions unless requested.
+The public `origin` is configured at `https://github.com/Appl3Tree/FFIX-Guide.git`; local `main` tracks remote `main`. GitHub Pages is configured for Actions and serves the guide at `https://appl3tree.github.io/FFIX-Guide/`. Workflow run `49715114855` passed checkout, install, lint, tests, production build, artifact upload, and `deploy-pages`. Do not redo the remote merge, Pages configuration, or deployment unless a later change needs publishing.
 
 ## Latest B09 automated profile workflow accessibility coverage
 
@@ -296,17 +296,16 @@ Added the nine equipment identities that were genuinely absent from the catalog:
 
 ## Checks already run
 
-- `npm run generate:reference-data` — passed (170 enemies, 245 encounters, 24 Blue Magic spells).
-- `npm run audit:data` — passed (0 errors, 191 coverage warnings; 802/802 enemy item slots linked).
+- `npm run generate:reference-data` — passed (199 enemies, 256 encounters, 24 Blue Magic spells, 422 ability claims).
+- `npm run audit:data` — passed (0 errors, 191 coverage warnings).
 - `npm run typecheck` — passed.
 - `npm run lint` — passed.
-- `npm test` — passed (324/324 tests, 0 failures).
-- `npm run build` — passed (main 1,043.91 kB / 255.17 kB gzip; existing large-chunk advisory remains).
+- `npm test` — passed (341/341 tests).
+- `npm run build` — passed (main 1,044.96 kB / 255.36 kB gzip; existing large-chunk advisory remains).
 - `git diff --check` — passed.
+- GitHub Pages Actions run `49715114855` — passed checkout, `npm ci`, lint, 341 tests, build, `upload-pages-artifact`, and `deploy-pages`; the deployed URL returned Playthrough Setup.
 - Live Chromium accessibility review — keyboard-only primary navigation, skip link, Disc tab arrow navigation, 320px mobile drawer focus entry/trap/Escape/restoration, background inertness, and 200% root-text resize/reflow passed with no horizontal overflow across all seven primary views at 1280px and Overview/Walkthrough/Reference at 320px. No code defect found. CDP page scale confirmed 2× visual scaling but did not emulate browser layout zoom; true browser-UI zoom, screen-reader announcements, and physical-device behavior remain open.
-- B10 cloud schema/reconciliation tests — passed (14/14). `npm run test:rules` did not start because Java is unavailable; prior 5/5 Firestore emulator evidence is historical and production Rules remain unverified.
-
-Note: Direct outbound HTTP fetches to external FFIX guide domains fail with `ECONNRESET` in the current Linux environment; new external source cross-checks require reachable web access.
+- B10 cloud schema/reconciliation tests — passed (14/14); Firestore Rules emulator checks passed (5/5) with a user-local Temurin 21 runtime. Production Firebase authentication, deployed Rules, account isolation, and physical multi-device acceptance remain unverified.
 
 ## Immediate next work
 
@@ -314,6 +313,6 @@ Continue source-only B04/B05 enemy and loot reconciliation when a new source mat
 
 ## Larger work still open
 
-The current audit reports 191 coverage warnings. All 44 walkthrough chapters have authored content but remain partial. The item catalog has 332 partial item records; the bestiary has 170 partial enemy records across 245 encounter groups. Route/prerequisite coverage, exact missable and cutoff research, achievement trigger/missability and version differences, complete inventories and enemy coverage, and source disputes remain unfinished.
+The current audit reports 191 coverage warnings. All 44 walkthrough chapters have authored content but remain partial. The item catalog has 341 partial item records; the bestiary has 199 partial enemy records across 256 encounter groups. Route/prerequisite coverage, exact missable and cutoff research, achievement trigger/missability and version differences, complete inventories and enemy coverage, and source disputes remain unfinished.
 
-Manual screen-reader and true browser-UI zoom review, physical-device checks, production Firebase configuration/authentication, Pages enablement/deployment, publication of newer local commits, and owner acceptance remain open in the project records. Keyboard-only primary navigation/mobile drawer behavior and 200% text-resize reflow are now browser-verified; no defect was found. The public repository itself is verified. These are separate from the no-game-install constraint; do not treat it as permission to install anything.
+Manual screen-reader and true browser-UI zoom review, physical-device checks, production Firebase configuration/authentication and deployed Rules, multi-device acceptance, and owner acceptance remain open in the project records. Keyboard-only primary navigation/mobile drawer behavior and 200% text-resize reflow are browser-verified; Pages publishing and deployed-root behavior are verified. These are separate from the no-game-install constraint; do not treat it as permission to install anything.
