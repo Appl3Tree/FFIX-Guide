@@ -5321,6 +5321,42 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://cour89.com/ff9/monsters/185.php"
   },
   {
+    "id": "cour89-mandragora",
+    "title": "Mandragora — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/042.php"
+  },
+  {
+    "id": "cour89-cactuar",
+    "title": "Cactuar — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/087.php"
+  },
+  {
+    "id": "cour89-ogre-desert-palace",
+    "title": "Ogre (Desert Palace) — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/111.php"
+  },
+  {
+    "id": "cour89-cerberus",
+    "title": "Cerberus — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/144.php"
+  },
+  {
+    "id": "cour89-ahriman-veteran",
+    "title": "Ahriman (Veteran source-label crosswalk) — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/143.php"
+  },
+  {
+    "id": "cour89-mover-components",
+    "title": "Mover — three-component monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/152.php"
+  },
+  {
     "id": "cour89-masked-man",
     "title": "Masked Man (opening Baku) — monster data",
     "publisher": "Cour89 Final Fantasy IX Complete Guide",

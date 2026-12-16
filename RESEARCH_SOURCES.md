@@ -1,3 +1,8 @@
+## Cour89 second ordinary-enemy disputed scalar cross-check (2026-12-16)
+
+- Directly read Cour89 pages 042/087/111/144/143/152: Mandragora 344 MP, Cactuar Level 30, Desert Palace Ogre 996 MP, Cerberus 1,625 MP, Ahriman (matching the catalog's Veteran identity) 1,627 MP, and all three Mover component rows.
+- Cour89 explicitly orders Mover rows by menu position; MP maps them to the catalog as Middle 2,064 (7,353 HP/23,801 EXP/2,300 Gil), Right 2,065 (3,677 HP/0 EXP/Gil), and Left 2,062 (7,353 HP/0 EXP/Gil). Only matching disputed claims gained provenance. Formation AP ranges and Ahriman/Veteran labels remain source-specific; loot/release behavior is unchanged.
+
 ## Cour89 ordinary-enemy disputed scalar cross-check (2026-12-16)
 
 - Directly read Cour89 pages 027/044/056/113/129/185 and corroborated exact disputed alternatives: Carve Spider 123 HP; later Qu's Marsh Gigan Toad 178 EXP/288 Gil; Magic Vice 213 EXP; hostile Jabberwock 4,675 EXP; Drakan 5,675 EXP/1,118 Gil; and Memoria Stilva 2,780 Gil.

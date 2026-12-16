@@ -1365,6 +1365,32 @@ test("Cour89 direct ordinary-enemy tables corroborate six disputed stat records 
   assert.equal(enemyRecords.find((entry) => entry.id === "enemy.drakan")?.stats.some((entry) => entry.field === "AP" && entry.sourceIds.includes("cour89-drakan")), false);
 });
 
+test("Cour89 cross-checks Mandragora, Cactuar, Ogre, Cerberus, Veteran, and component-specific Mover alternatives", () => {
+  const expectations = [
+    ["enemy.mandragora", "MP", 344, "cour89-mandragora"],
+    ["enemy.cactuar", "level", 30, "cour89-cactuar"],
+    ["enemy.ogre", "MP", 996, "cour89-ogre-desert-palace"],
+    ["enemy.cerberus", "MP", 1625, "cour89-cerberus"],
+    ["enemy.veteran", "MP", 1627, "cour89-ahriman-veteran"],
+    ["enemy.mover-left", "EXP", 0, "cour89-mover-components"],
+    ["enemy.mover-left", "Gil", 0, "cour89-mover-components"],
+    ["enemy.mover-middle", "HP", 7353, "cour89-mover-components"],
+    ["enemy.mover-right", "HP", 3677, "cour89-mover-components"],
+    ["enemy.mover-right", "EXP", 0, "cour89-mover-components"],
+    ["enemy.mover-right", "Gil", 0, "cour89-mover-components"],
+  ];
+  for (const [enemyId, field, value, sourceId] of expectations) {
+    const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    const claim = enemy?.stats.find((entry) => entry.field === field && entry.value === value);
+    assert.equal(claim?.verification, "disputed", `${enemyId} ${field}=${value}`);
+    assert.ok(claim?.sourceIds.includes(sourceId));
+    assert.ok(!enemy?.sourceIds.includes(sourceId));
+  }
+  for (const enemyId of ["enemy.mandragora", "enemy.cactuar", "enemy.ogre", "enemy.veteran"]) {
+    assert.ok(!enemyRecords.find((entry) => entry.id === enemyId)?.stats.find((entry) => entry.field === "AP")?.sourceIds.some((sourceId) => sourceId.startsWith("cour89-")));
+  }
+});
+
 test("Cour89 direct boss tables corroborate six disputed HP, MP, Level, and Gil alternatives without replacing loot-tier provenance", () => {
   const expectations = [
     ["enemy.masked-man-opening", "HP", 188, "gamefaqs-alexandria-71891", "cour89-masked-man"],

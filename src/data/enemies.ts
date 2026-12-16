@@ -2532,7 +2532,7 @@ const desertPalaceEnemyRecords: EnemyRecord[] = [
     stats: [
       ...crossCheckedStats([["level", 29], ["HP", 3300]], [enemyListSourceId, "ffwiki-ogre-ix"]),
       { field: "MP", value: 966, sourceIds: [enemyListSourceId], verification: "disputed" },
-      { field: "MP", value: 996, sourceIds: ["ffwiki-ogre-ix"], verification: "disputed" },
+      { field: "MP", value: 996, sourceIds: ["ffwiki-ogre-ix", "cour89-ogre-desert-palace"], verification: "disputed" },
       ...crossCheckedStats([["EXP", 5151]], [enemyListSourceId, "ffwiki-ogre-ix"]),
       ...sourcedStats([["AP", 2]], [enemyListSourceId]),
       ...crossCheckedStats([["Gil", 1281]], [enemyListSourceId, "ffwiki-ogre-ix"]),
@@ -2768,7 +2768,7 @@ const ipsensCastleEnemyRecords: EnemyRecord[] = [
     stats: [
       ...crossCheckedStats([["level", 44], ["HP", 6977]], [enemyListSourceId, "ffwiki-cerberus-ix"]),
       { field: "MP", value: 1623, sourceIds: [enemyListSourceId], verification: "disputed" },
-      { field: "MP", value: 1625, sourceIds: ["ffwiki-cerberus-ix"], verification: "disputed" },
+      { field: "MP", value: 1625, sourceIds: ["ffwiki-cerberus-ix", "cour89-cerberus"], verification: "disputed" },
       ...crossCheckedStats([["EXP", 15181], ["AP", 3], ["Gil", 1984]], [enemyListSourceId, "ffwiki-cerberus-ix"]),
     ],
     steals: [
@@ -2871,7 +2871,7 @@ const ipsensCastleEnemyRecords: EnemyRecord[] = [
       { field: "level", value: 44, sourceIds: [enemyListSourceId, "rpgclassics-bestiary-t-z"], verification: "cross-checked" },
       { field: "HP", value: 6972, sourceIds: [enemyListSourceId, "rpgclassics-bestiary-t-z"], verification: "cross-checked" },
       { field: "MP", value: 1672, sourceIds: [enemyListSourceId], verification: "disputed" },
-      { field: "MP", value: 1627, sourceIds: ["rpgclassics-bestiary-t-z"], verification: "disputed" },
+      { field: "MP", value: 1627, sourceIds: ["rpgclassics-bestiary-t-z", "cour89-ahriman-veteran"], verification: "disputed" },
       { field: "EXP", value: 15181, sourceIds: [enemyListSourceId, "rpgclassics-bestiary-t-z"], verification: "cross-checked" },
       { field: "AP", value: 3, sourceIds: [enemyListSourceId], verification: "single-source" },
       { field: "Gil", value: 1971, sourceIds: [enemyListSourceId, "rpgclassics-bestiary-t-z"], verification: "cross-checked" },
@@ -4577,21 +4577,22 @@ function pandemoniumMover(id: string, name: string, hp: number, mp: number): Ene
   const isMiddle = id === "enemy.mover-middle";
   const isLeft = id === "enemy.mover-left";
   const wikiHp = isMiddle ? 7352 : isLeft ? 7353 : 3268;
+  const cour89ComponentSource = "cour89-mover-components";
   const stats = [
     ...crossCheckedStats([["level", 52], ["MP", mp], ["AP", 3]], [enemyListSourceId, "ffwiki-mover-ix"]),
     ...(hp === wikiHp
       ? crossCheckedStats([["HP", hp]], [enemyListSourceId, "ffwiki-mover-ix"])
       : [
-          { field: "HP" as const, value: hp, sourceIds: [enemyListSourceId], verification: "disputed" as const },
+          { field: "HP" as const, value: hp, sourceIds: [enemyListSourceId, cour89ComponentSource], verification: "disputed" as const },
           { field: "HP" as const, value: wikiHp, sourceIds: ["ffwiki-mover-ix"], verification: "disputed" as const },
         ]),
     ...(isMiddle
       ? crossCheckedStats([["EXP", 23801], ["Gil", 2300]], [enemyListSourceId, "ffwiki-mover-ix"])
       : [
           { field: "EXP" as const, value: 23801, sourceIds: [enemyListSourceId], verification: "disputed" as const },
-          { field: "EXP" as const, value: 0, sourceIds: ["ffwiki-mover-ix"], verification: "disputed" as const },
+          { field: "EXP" as const, value: 0, sourceIds: ["ffwiki-mover-ix", cour89ComponentSource], verification: "disputed" as const },
           { field: "Gil" as const, value: 2300, sourceIds: [enemyListSourceId], verification: "disputed" as const },
-          { field: "Gil" as const, value: 0, sourceIds: ["ffwiki-mover-ix"], verification: "disputed" as const },
+          { field: "Gil" as const, value: 0, sourceIds: ["ffwiki-mover-ix", cour89ComponentSource], verification: "disputed" as const },
         ]),
   ];
   return pandemoniumEnemy({
@@ -8045,7 +8046,7 @@ const lindblumAreaEnemyRecords: EnemyRecord[] = [
     stats: [
       ...crossCheckedStats([["level", 9], ["HP", 662]], [enemyListSourceId, "ffwiki-mandragora"]),
       { field: "MP", value: 342, sourceIds: [enemyListSourceId], verification: "disputed" },
-      { field: "MP", value: 344, sourceIds: ["ffwiki-mandragora"], verification: "disputed" },
+      { field: "MP", value: 344, sourceIds: ["ffwiki-mandragora", "cour89-mandragora"], verification: "disputed" },
       ...crossCheckedStats([["EXP", 307]], [enemyListSourceId, "ffwiki-mandragora"]),
       ...enemyStats([["AP", 1]]),
       ...crossCheckedStats([["Gil", 595]], [enemyListSourceId, "ffwiki-mandragora"]),
@@ -8282,7 +8283,7 @@ const outerContinentEnemyRecords: EnemyRecord[] = [
     ],
     stats: [
       { field: "level", value: 1, sourceIds: [enemyListSourceId], verification: "disputed" },
-      { field: "level", value: 30, sourceIds: ["gamefaqs-monster-list-20490", "jegged-world-map-cactuar"], verification: "disputed" },
+      { field: "level", value: 30, sourceIds: ["gamefaqs-monster-list-20490", "jegged-world-map-cactuar", "cour89-cactuar"], verification: "disputed" },
       { field: "HP", value: 1939, sourceIds: cactuarStatSources, verification: "cross-checked" },
       { field: "MP", value: 1018, sourceIds: cactuarStatSources, verification: "cross-checked" },
       { field: "EXP", value: 4208, sourceIds: cactuarStatSources, verification: "cross-checked" },

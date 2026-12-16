@@ -2,6 +2,7 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** No owner setup changed. Added an archived published source boundary only; no gameplay, FFIX, or CrossOver access occurred.
 
+**Latest B04 Cour89 second ordinary-enemy stat cross-check (2026-12-16):** No owner setup changed. Compared directly read published monster/component tables only; no FFIX, CrossOver, or gameplay access occurred.
 **Latest B04 Cour89 ordinary-enemy disputed stat cross-check (2026-12-16):** No owner setup changed. Compared directly read published monster tables only; no FFIX, CrossOver, or gameplay access occurred.
 **Latest B04 OpaTil Ragtime Mouse/True/False reconciliation (2026-12-16):** No owner setup changed. Added directly read published quiz-entity stat conflicts only; no FFIX, CrossOver, or gameplay access occurred.
 **Latest B04 Cour89 six-boss disputed stat cross-check (2026-12-16):** No owner setup changed. Compared directly read published boss tables only; no FFIX, CrossOver, or gameplay access occurred.

@@ -2,6 +2,8 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** Registered the archived FFSKY/Etoh-21 route and surfaced its explicit optional-ATE skip instruction as route-specific compatibility evidence. Its goal is only the under-12-hour sword; do not treat it as a full-ATE incompatibility proof or an alternate stat-path schedule.
 
+**Latest B04 Cour89 second ordinary-enemy stat cross-check (2026-12-16):** Registered six direct pages for Mandragora/Cactuar/Ogre/Cerberus/Veteran/Mover alternatives. Keep Mover components mapped by MP and preserve AP ranges plus Ahriman/Veteran source labels. Total sources: 910.
+
 **Latest B04 Cour89 ordinary-enemy disputed stat cross-check (2026-12-16):** Registered six direct pages as stat-only corroboration for exact Carve Spider/Gigan Toad/Magic Vice/Jabberwock/Drakan/Stilva alternatives. Preserve Gigan Toad A/B source labels, formation AP ranges, and loot provenance. Total sources: 904.
 
 **Latest B04 OpaTil Ragtime Mouse/True/False reconciliation (2026-12-16):** Added OpaTil's 60,000-HP quiz-entity alternatives, True's 0-MP conflict, and False's 0-EXP corroboration. Keep AP unmodeled and template Protect Ring/drop rows outside ordinary loot; source count remains 898.

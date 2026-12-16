@@ -2,7 +2,9 @@
 
 - **As of:** 2026-12-16
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Cour89 six ordinary-enemy disputed scalar cross-check (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 904 sources)
+- **Latest content/QA milestone:** Cour89 Mandragora/Cactuar/Ogre/Cerberus/Veteran/Mover scalar cross-check (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 910 sources)
+
+**Latest B04 Cour89 second ordinary-enemy stat cross-check (2026-12-16):** Directly read six more Cour89 pages (`042.php`, `087.php`, `111.php`, `144.php`, `143.php`, `152.php`), corroborating Mandragora 344 MP, Cactuar Level 30, Ogre 996 MP, Cerberus 1,625 MP, Veteran/Ahriman 1,627 MP, and component-specific Mover alternatives. Cour89's Mover menu rows crosswalk by MP: Left (2,062) supports 0 EXP/Gil, Middle (2,064) supports 7,353 HP, and Right (2,065) supports 3,677 HP and 0 EXP/Gil. AP ranges and Ahriman/Veteran labels remain source-specific; loot and release boundaries are unchanged. Total sources: 910.
 
 **Latest B04 Cour89 ordinary-enemy disputed stat cross-check (2026-12-16):** Directly read six Cour89 pages (`027.php`, `044.php`, `056.php`, `113.php`, `129.php`, `185.php`) and linked them strictly as stat-only corroboration for Carve Spider 123 HP, later Qu's Marsh Gigan Toad 178 EXP/288 Gil, Magic Vice 213 EXP, Jabberwock 4,675 EXP, Drakan 5,675 EXP/1,118 Gil, and Stilva 2,780 Gil. Cour89 calls the matching Gigan Toad form A while the catalog's source lineage calls it B; labels remain source-specific. Formation AP ranges remain uncollapsed, loot provenance is unchanged, and no release parity was inferred. Total sources: 904.
 

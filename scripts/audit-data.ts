@@ -19143,6 +19143,27 @@ if (cour89OrdinaryConflictExpectations.some(([enemyId, field, value, existingSou
 })) {
   errors.push("Direct Cour89 ordinary-enemy pages must corroborate only matching disputed scalar alternatives while preserving AP ranges, source-specific form labels, and loot provenance.");
 }
+const cour89SecondOrdinaryConflictExpectations = [
+  ["enemy.mandragora", "MP", 344, "ffwiki-mandragora", "cour89-mandragora"],
+  ["enemy.cactuar", "level", 30, "gamefaqs-monster-list-20490", "cour89-cactuar"],
+  ["enemy.ogre", "MP", 996, "ffwiki-ogre-ix", "cour89-ogre-desert-palace"],
+  ["enemy.cerberus", "MP", 1625, "ffwiki-cerberus-ix", "cour89-cerberus"],
+  ["enemy.veteran", "MP", 1627, "rpgclassics-bestiary-t-z", "cour89-ahriman-veteran"],
+  ["enemy.mover-left", "EXP", 0, "ffwiki-mover-ix", "cour89-mover-components"],
+  ["enemy.mover-left", "Gil", 0, "ffwiki-mover-ix", "cour89-mover-components"],
+  ["enemy.mover-middle", "HP", 7353, "gamefaqs-enemy-list-71891", "cour89-mover-components"],
+  ["enemy.mover-right", "HP", 3677, "gamefaqs-enemy-list-71891", "cour89-mover-components"],
+  ["enemy.mover-right", "EXP", 0, "ffwiki-mover-ix", "cour89-mover-components"],
+  ["enemy.mover-right", "Gil", 0, "ffwiki-mover-ix", "cour89-mover-components"],
+] as const;
+if (cour89SecondOrdinaryConflictExpectations.some(([enemyId, field, value, existingSourceId, cour89SourceId]) => {
+  const enemy = enemyRecords.find((record) => record.id === enemyId);
+  const claim = enemy?.stats.find((stat) => stat.field === field && stat.value === value);
+  return claim?.verification !== "disputed" || !claim.sourceIds.includes(existingSourceId) || !claim.sourceIds.includes(cour89SourceId) ||
+    enemy?.sourceIds.includes(cour89SourceId) || !sourceIds.has(cour89SourceId);
+})) {
+  errors.push("Cour89's second ordinary-enemy conflict batch must preserve exact scalar alternatives, Mover component row identity, AP ranges, and stat-only provenance.");
+}
 const cour89BossConflictExpectations = [
   ["enemy.masked-man-opening", "HP", 188, "gamefaqs-alexandria-71891", "cour89-masked-man"],
   ["enemy.masked-man-opening", "Gil", 0, "gamefaqs-alexandria-71891", "cour89-masked-man"],
