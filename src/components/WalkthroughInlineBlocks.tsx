@@ -1,0 +1,378 @@
+import { useState } from "react";
+import type {
+  InlineAreaEnemyPool,
+  InlineAteEntry,
+  InlineBossEncounter,
+  InlineShopGroup,
+  InlineSynthesisGroup,
+  InlineTreasureEntry,
+} from "../data/chapterInlineTypes";
+import { formatPlayerLabel, formatPlayerText } from "../lib/playerCopy";
+
+const treasureMethodLabels: Record<string, string> = {
+  chest: "Chest",
+  "fixed-pickup": "Pickup",
+  "hidden-pickup": "Hidden (!)",
+};
+
+const stealSlotLabels: Record<string, string> = {
+  common: "Common",
+  uncommon: "Uncommon",
+  "semi-rare": "Semi-rare",
+  rare: "Rare",
+};
+
+const shopKindLabels: Record<string, string> = {
+  shop: "Shop",
+  mogshop: "Mogshop",
+  auction: "Auction",
+};
+
+export function InlineAreaEnemiesBlock({ pools, isMarked, onToggleMark }: {
+  pools: InlineAreaEnemyPool[];
+  isMarked: (markId: string) => boolean;
+  onToggleMark: (markId: string) => void;
+}) {
+  if (pools.length === 0) return null;
+  const uniqueById = new Map<string, InlineAreaEnemyPool["enemies"][number]>();
+  for (const pool of pools) {
+    for (const enemy of pool.enemies) {
+      if (!uniqueById.has(enemy.enemyId)) uniqueById.set(enemy.enemyId, enemy);
+    }
+  }
+  const enemies = [...uniqueById.values()];
+  if (enemies.length === 0) return null;
+  const previewNames = enemies.slice(0, 6).map((enemy) => enemy.name).join(", ");
+  const extraCount = enemies.length > 6 ? ` +${enemies.length - 6} more` : "";
+  const markedCount = enemies.filter((enemy) => isMarked(enemy.markId)).length;
+
+  return (
+    <details className="wt-inline-collapsible wt-inline-enemies">
+      <summary className="wt-inline-collapsible-summary">
+        <span className="wt-inline-kicker">Area Enemies</span>
+        <span className="wt-inline-preview">{previewNames}{extraCount}</span>
+        <span className="wt-inline-count">{markedCount}/{enemies.length} seen</span>
+      </summary>
+      <div className="wt-inline-enemy-table" role="list" aria-label="Area random enemies">
+        {enemies.map((enemy) => {
+          const seen = isMarked(enemy.markId);
+          return (
+            <div className={seen ? "wt-enemy-row done" : "wt-enemy-row"} key={enemy.enemyId} role="listitem">
+              <div className="wt-enemy-row-main">
+                <label className="wt-inline-check-label">
+                  <input type="checkbox" checked={seen} onChange={() => onToggleMark(enemy.markId)} />
+                  <span className="wt-enemy-name">{enemy.name}</span>
+                </label>
+                <div className="wt-enemy-badges">
+                  {enemy.isFirstAppearance ? <span className="wt-badge wt-badge-new">First seen</span> : null}
+                  {enemy.level ? <span className="wt-stat-chip">Lv {enemy.level}</span> : null}
+                  {enemy.hp ? <span className="wt-stat-chip">HP {enemy.hp}</span> : null}
+                  {enemy.ap ? <span className="wt-stat-chip">AP {enemy.ap}</span> : null}
+                  {enemy.weaknesses.length > 0 ? <span className="wt-stat-chip wt-stat-weak">Weak: {enemy.weaknesses.slice(0, 3).join(", ")}</span> : null}
+                  {enemy.blueMagic.length > 0 ? <span className="wt-stat-chip wt-stat-blue">Eat: {enemy.blueMagic.join(", ")}</span> : null}
+                </div>
+              </div>
+              {enemy.steals.length > 0 || enemy.drops.length > 0 ? (
+                <div className="wt-enemy-row-loot">
+                  {enemy.steals.length > 0 ? (
+                    <div className="wt-inline-steals">
+                      <span className="wt-loot-label">Steal:</span>
+                      {enemy.steals.map((steal) => {
+                        const stolen = isMarked(steal.markId);
+                        return (
+                          <label className={stolen ? "wt-steal-pill done" : "wt-steal-pill"} key={steal.markId}>
+                            <input type="checkbox" checked={stolen} onChange={() => onToggleMark(steal.markId)} />
+                            <span>{steal.itemName}</span>
+                          </label>
+                        );
+                      })}
+                    </div>
+                  ) : null}
+                  {enemy.drops.length > 0 ? (
+                    <span className="wt-drop-line">
+                      <span className="wt-loot-label">Drop:</span> {enemy.drops.map((drop) => drop.itemName).join(", ")}
+                    </span>
+                  ) : null}
+                </div>
+              ) : null}
+            </div>
+          );
+        })}
+      </div>
+    </details>
+  );
+}
+
+export function InlineTreasuresBlock({ treasures, isMarked, onToggleMark }: {
+  treasures: InlineTreasureEntry[];
+  isMarked: (markId: string) => boolean;
+  onToggleMark: (markId: string) => void;
+}) {
+  const [collapsed, setCollapsed] = useState(false);
+  if (treasures.length === 0) return null;
+  const doneCount = treasures.filter((entry) => isMarked(entry.markId)).length;
+  const allDone = doneCount === treasures.length;
+
+  return (
+    <div className={allDone ? "wt-inline-box wt-inline-treasures all-done" : "wt-inline-box wt-inline-treasures"}>
+      <div className="wt-inline-box-head">
+        <div className="wt-inline-box-title">
+          <span className="wt-inline-kicker">Treasures &amp; Pickups</span>
+          <span className={allDone ? "wt-inline-count complete" : "wt-inline-count"}>
+            {allDone ? `All ${treasures.length} collected` : `${doneCount} / ${treasures.length}`}
+          </span>
+        </div>
+        <button className="wt-inline-toggle" type="button" onClick={() => setCollapsed((open) => !open)} aria-expanded={!collapsed}>
+          {collapsed ? "Show list" : "Collapse"}
+        </button>
+      </div>
+      {!collapsed ? (
+        <div className="wt-treasure-grid">
+          {treasures.map((entry) => {
+            const done = isMarked(entry.markId);
+            const locationText = formatPlayerText(entry.location ?? entry.conditions);
+            return (
+              <label className={done ? "wt-treasure-item done" : "wt-treasure-item"} key={entry.markId}>
+                <input type="checkbox" checked={done} onChange={() => onToggleMark(entry.markId)} />
+                <span className="wt-treasure-copy">
+                  <span className="wt-treasure-top">
+                    <strong>{entry.itemName}{entry.quantity && entry.quantity > 1 ? ` ×${entry.quantity}` : ""}</strong>
+                    <span className="wt-badge">{treasureMethodLabels[entry.method] ?? entry.method}</span>
+                    {entry.availability === "one-time" || entry.availability === "limited-window" ? (
+                      <span className="wt-badge wt-badge-warn">Missable</span>
+                    ) : null}
+                  </span>
+                  {locationText ? <span className="wt-treasure-loc">{locationText}</span> : null}
+                </span>
+              </label>
+            );
+          })}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+export function InlineAtesBlock({ ates, isMarked, onToggleMark }: {
+  ates: InlineAteEntry[];
+  isMarked: (markId: string) => boolean;
+  onToggleMark: (markId: string) => void;
+}) {
+  const [collapsed, setCollapsed] = useState(false);
+  if (ates.length === 0) return null;
+  const doneCount = ates.filter((entry) => isMarked(entry.markId)).length;
+  const allDone = doneCount === ates.length;
+
+  return (
+    <div className={allDone ? "wt-inline-box wt-inline-ates all-done" : "wt-inline-box wt-inline-ates"}>
+      <div className="wt-inline-box-head">
+        <div className="wt-inline-box-title">
+          <span className="wt-inline-kicker">Active Time Events</span>
+          <span className={allDone ? "wt-inline-count complete" : "wt-inline-count"}>
+            {allDone ? `All ${ates.length} watched` : `${doneCount} / ${ates.length}`}
+          </span>
+        </div>
+        <button className="wt-inline-toggle" type="button" onClick={() => setCollapsed((open) => !open)} aria-expanded={!collapsed}>
+          {collapsed ? "Show ATEs" : "Collapse"}
+        </button>
+      </div>
+      {!collapsed ? (
+        <div className="wt-ate-list">
+          {ates.map((ate) => {
+            const done = isMarked(ate.markId);
+            const triggerText = formatPlayerText(ate.trigger);
+            return (
+              <label className={done ? "wt-ate-row done" : "wt-ate-row"} key={ate.id}>
+                <input type="checkbox" checked={done} onChange={() => onToggleMark(ate.markId)} />
+                <span className="wt-ate-copy">
+                  <span className="wt-ate-top">
+                    <strong>{ate.title}</strong>
+                    <span className="wt-badge">{ate.triggerMode === "automatic" ? "Automatic" : ate.triggerMode === "context-dependent" ? "Auto if skipped" : "Optional"}</span>
+                    {ate.countsTowardMovieCritic ? <span className="wt-badge wt-badge-teal">Movie Critic</span> : null}
+                  </span>
+                  {triggerText ? <span className="wt-ate-trigger">{triggerText}</span> : null}
+                </span>
+              </label>
+            );
+          })}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+export function InlineBossBlock({ encounters, isMarked, onToggleMark }: {
+  encounters: InlineBossEncounter[];
+  isMarked: (markId: string) => boolean;
+  onToggleMark: (markId: string) => void;
+}) {
+  if (encounters.length === 0) return null;
+  return (
+    <div className="wt-boss-stack">
+      {encounters.map((encounter) => {
+        const allEnemiesDone = encounter.enemies.length > 0 && encounter.enemies.every((enemy) => isMarked(enemy.markId));
+        return (
+          <div className={allEnemiesDone ? "wt-inline-box wt-boss-card all-done" : "wt-inline-box wt-boss-card"} key={encounter.encounterId}>
+            <div className="wt-boss-card-head">
+              <div className="wt-inline-box-title">
+                <span className={encounter.kind === "boss" ? "wt-boss-tag" : "wt-fixed-tag"}>
+                  {encounter.kind === "boss" ? "Boss Battle" : "Fixed Battle"}
+                </span>
+                <h4 className="wt-boss-title">{formatPlayerLabel(encounter.title)}</h4>
+              </div>
+              {encounter.enemies.length === 1 ? (
+                <label className="wt-boss-done-toggle">
+                  <input
+                    type="checkbox"
+                    checked={isMarked(encounter.enemies[0].markId)}
+                    onChange={() => onToggleMark(encounter.enemies[0].markId)}
+                  />
+                  <span>Defeated</span>
+                </label>
+              ) : null}
+            </div>
+            <div className="wt-boss-enemies">
+              {encounter.enemies.map((enemy) => {
+                const defeated = isMarked(enemy.markId);
+                const stealsDone = enemy.steals.filter((steal) => isMarked(steal.markId)).length;
+                return (
+                  <div className={defeated ? "wt-boss-enemy done" : "wt-boss-enemy"} key={enemy.enemyId}>
+                    {encounter.enemies.length > 1 ? (
+                      <div className="wt-boss-subhead">
+                        <label className="wt-inline-check-label">
+                          <input type="checkbox" checked={defeated} onChange={() => onToggleMark(enemy.markId)} />
+                          <strong>{enemy.name}</strong>
+                        </label>
+                      </div>
+                    ) : null}
+                    <div className="wt-boss-stats">
+                      {enemy.level ? <span className="wt-stat-chip">Lv {enemy.level}</span> : null}
+                      {enemy.hp ? <span className="wt-stat-chip">HP {enemy.hp}</span> : null}
+                      {enemy.mp ? <span className="wt-stat-chip">MP {enemy.mp}</span> : null}
+                      {enemy.ap ? <span className="wt-stat-chip">AP {enemy.ap}</span> : null}
+                      {enemy.gil ? <span className="wt-stat-chip">Gil {enemy.gil}</span> : null}
+                      {enemy.exp ? <span className="wt-stat-chip">EXP {enemy.exp}</span> : null}
+                      {enemy.weaknesses.length > 0 ? <span className="wt-stat-chip wt-stat-weak">Weak: {enemy.weaknesses.join(", ")}</span> : null}
+                      {enemy.absorbs.length > 0 ? <span className="wt-stat-chip wt-stat-absorb">Absorbs: {enemy.absorbs.join(", ")}</span> : null}
+                      {enemy.immunities.length > 0 ? <span className="wt-stat-chip">Immune: {enemy.immunities.join(", ")}</span> : null}
+                      {enemy.blueMagic.length > 0 ? <span className="wt-stat-chip wt-stat-blue">Quina Eat: {enemy.blueMagic.join(", ")}</span> : null}
+                    </div>
+                    {enemy.steals.length > 0 ? (
+                      <div className="wt-boss-steals">
+                        <span className="wt-loot-label">Steals ({stealsDone}/{enemy.steals.length}):</span>
+                        <div className="wt-boss-steal-pills">
+                          {enemy.steals.map((steal) => {
+                            const stolen = isMarked(steal.markId);
+                            return (
+                              <label className={stolen ? "wt-steal-pill done" : "wt-steal-pill"} key={steal.markId}>
+                                <input type="checkbox" checked={stolen} onChange={() => onToggleMark(steal.markId)} />
+                                <span>{steal.itemName}</span>
+                                <small>{stealSlotLabels[steal.slot] ?? steal.slot}</small>
+                              </label>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    ) : null}
+                    {enemy.drops.length > 0 ? (
+                      <div className="wt-boss-drops">
+                        <span className="wt-loot-label">Drops:</span> {enemy.drops.map((drop) => drop.itemName).join(", ")}
+                      </div>
+                    ) : null}
+                    {enemy.tactics && enemy.tactics.length > 0 ? (
+                      <div className="wt-boss-tactics">
+                        {enemy.tactics.map((tactic) => {
+                          const detailText = formatPlayerText(tactic.detail);
+                          if (!detailText) return null;
+                          return (
+                            <p key={tactic.title}>
+                              <strong>{formatPlayerLabel(tactic.title)}:</strong> {detailText}
+                            </p>
+                          );
+                        })}
+                      </div>
+                    ) : null}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+export function InlineShopsAndSynthesisBlock({ shops, synthesis, isMarked, onToggleMark }: {
+  shops: InlineShopGroup[];
+  synthesis: InlineSynthesisGroup[];
+  isMarked: (markId: string) => boolean;
+  onToggleMark: (markId: string) => void;
+}) {
+  if (shops.length === 0 && synthesis.length === 0) return null;
+  return (
+    <div className="wt-shop-stack">
+      {shops.map((shop) => {
+        const newCount = shop.items.filter((item) => item.isFirstAppearance).length;
+        const checkedCount = shop.items.filter((item) => isMarked(item.markId)).length;
+        return (
+          <details className="wt-inline-collapsible wt-inline-shop" key={shop.id}>
+            <summary className="wt-inline-collapsible-summary">
+              <span className="wt-inline-kicker">{shopKindLabels[shop.kind] ?? "Shop"}</span>
+              <span className="wt-inline-preview">{formatPlayerLabel(shop.shopName)}</span>
+              <span className="wt-inline-count">
+                {shop.items.length} item{shop.items.length === 1 ? "" : "s"}{newCount > 0 ? ` · ${newCount} new` : ""}{checkedCount > 0 ? ` · ${checkedCount} checked` : ""}
+              </span>
+            </summary>
+            <div className="wt-shop-grid">
+              {shop.items.map((item) => {
+                const done = isMarked(item.markId);
+                return (
+                  <label className={done ? "wt-shop-item done" : "wt-shop-item"} key={item.pathId}>
+                    <input type="checkbox" checked={done} onChange={() => onToggleMark(item.markId)} />
+                    <span className="wt-shop-item-name">{item.itemName}</span>
+                    {item.isFirstAppearance ? <span className="wt-badge wt-badge-new">New</span> : null}
+                    {item.price ? <span className="wt-shop-price">{item.price}</span> : null}
+                  </label>
+                );
+              })}
+            </div>
+          </details>
+        );
+      })}
+      {synthesis.map((hub) => {
+        const newCount = hub.recipes.filter((recipe) => recipe.isFirstAppearance).length;
+        const checkedCount = hub.recipes.filter((recipe) => isMarked(recipe.markId)).length;
+        return (
+          <details className="wt-inline-collapsible wt-inline-synth" key={hub.id}>
+            <summary className="wt-inline-collapsible-summary">
+              <span className="wt-inline-kicker">Synthesis</span>
+              <span className="wt-inline-preview">{formatPlayerLabel(hub.shopName)}</span>
+              <span className="wt-inline-count">
+                {hub.recipes.length} recipe{hub.recipes.length === 1 ? "" : "s"}{newCount > 0 ? ` · ${newCount} new` : ""}{checkedCount > 0 ? ` · ${checkedCount} crafted` : ""}
+              </span>
+            </summary>
+            <div className="wt-synth-grid">
+              {hub.recipes.map((recipe) => {
+                const done = isMarked(recipe.markId);
+                return (
+                  <label className={done ? "wt-synth-item done" : "wt-synth-item"} key={recipe.recipeId}>
+                    <input type="checkbox" checked={done} onChange={() => onToggleMark(recipe.markId)} />
+                    <span className="wt-synth-copy">
+                      <span className="wt-synth-top">
+                        <strong>{recipe.resultName}</strong>
+                        {recipe.isFirstAppearance ? <span className="wt-badge wt-badge-new">New</span> : null}
+                        {recipe.price ? <span className="wt-shop-price">{recipe.price}</span> : null}
+                      </span>
+                      <span className="wt-synth-ing">{recipe.ingredients}</span>
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+          </details>
+        );
+      })}
+    </div>
+  );
+}

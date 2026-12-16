@@ -54,7 +54,7 @@ try {
 
       if (route === "walkthrough" && width === 320) {
         await page.getByRole("tab", { name: /Disc IV/ }).click();
-        await page.locator(".chapter-title-button").filter({ hasText: "The Final Battle" }).click();
+        await page.locator(".wt-chapter-pill").filter({ hasText: "The Final Battle" }).click();
         const finalCommitSection = page.locator(".walkthrough-section").filter({
           has: page.getByRole("heading", { name: /Crystal World.*commit to the ending/ }),
         });
@@ -72,7 +72,7 @@ try {
         console.log(JSON.stringify({ route, width, finalBattlePreparation }));
 
         await page.locator("#story-disc-tab-disc-1").click();
-        await page.locator(".chapter-title-button").filter({ hasText: "Journey to Burmecia" }).click();
+        await page.locator(".wt-chapter-pill").filter({ hasText: "Journey to Burmecia" }).click();
         const gizamalukeSection = page.locator(".walkthrough-section").filter({
           has: page.getByRole("heading", { name: /Sacred Room.*Gizamaluke/ }),
         });
@@ -89,7 +89,7 @@ try {
         if (!gizamalukePreparation.visible || !gizamalukePreparation.hasRouteCaveats || !gizamalukePreparation.hasPracticalSetup || gizamalukeLayout.document > gizamalukeLayout.viewport) failureCount += 1;
         console.log(JSON.stringify({ route, width, gizamalukePreparation }));
 
-        await page.locator(".chapter-title-button").filter({ hasText: "Evil Forest" }).click();
+        await page.locator(".wt-chapter-pill").filter({ hasText: "Evil Forest" }).click();
         const prisonCageSection = page.locator(".walkthrough-section").filter({
           has: page.getByRole("heading", { name: /Crash Site.*Prison Cages/ }),
         });
@@ -108,7 +108,7 @@ try {
         console.log(JSON.stringify({ route, width, prisonCagePreparation }));
 
         await page.locator("#story-disc-tab-disc-3").click();
-        await page.locator(".chapter-title-button").filter({ hasText: "Aerial Exploration" }).click();
+        await page.locator(".wt-chapter-pill").filter({ hasText: "Aerial Exploration" }).click();
         const amdusiasSection = page.locator(".walkthrough-section").filter({
           has: page.getByRole("heading", { name: /Treno Weapon Shop.*Amdusias arena challenge/ }),
         });
@@ -126,7 +126,7 @@ try {
         if (!amdusiasPreparation.visible || !amdusiasPreparation.hasArenaTactics || !amdusiasPreparation.hasSaveReminder || !amdusiasPreparation.noMetaLeak || amdusiasLayout.document > amdusiasLayout.viewport) failureCount += 1;
         console.log(JSON.stringify({ route, width, amdusiasPreparation }));
 
-        await page.locator(".chapter-title-button").filter({ hasText: "Preparing to Leave" }).click();
+        await page.locator(".wt-chapter-pill").filter({ hasText: "Preparing to Leave" }).click();
         const departureSection = page.locator(".walkthrough-section").filter({
           has: page.getByRole("heading", { name: /Save before travelling to Shimmering Island/ }),
         });
@@ -991,33 +991,65 @@ try {
   console.log(JSON.stringify({ route: "ux-filters-synthesis-shops-treasures-ragtime", width: 320, uxChecksPass, missableFilteredCount, topbarSearchAfterJump, expandedWalkthroughChapters, achFilteredCount, synthMatches, synthHasCottonRobe, shopGroupCount, treasureGroupCount, ragtimeMatches, ...uxLayout }));
   await uxPage.close();
 
-  const fieldKitPage = await context.newPage();
-  await fieldKitPage.setViewportSize({ width: 1280, height: 900 });
-  await fieldKitPage.goto(`${baseUrl}#walkthrough`, { waitUntil: "networkidle" });
-  await fieldKitPage.locator(".walkthrough-chapter:not([hidden]) .field-kit-sticky-bar").first().waitFor({ state: "visible" });
-  await fieldKitPage.locator(".field-kit-pill").filter({ hasText: "Enemies" }).first().click();
-  await fieldKitPage.locator(".field-kit-drawer").waitFor({ state: "visible" });
-  const maskedManRow = fieldKitPage.locator(".field-kit-enemy-row").filter({ hasText: "Masked Man" }).first();
-  await maskedManRow.locator(".field-kit-enemy-toggle").click();
-  const mageMasherSteal = maskedManRow.locator(".field-kit-steal-item").filter({ hasText: "Mage Masher" }).first();
-  await mageMasherSteal.click();
-  const stealChecked = await mageMasherSteal.locator("input[type='checkbox']").isChecked();
-  await fieldKitPage.locator(".field-kit-tab").filter({ hasText: "Treasures" }).click();
-  const firstTreasure = fieldKitPage.locator(".field-kit-drawer .field-kit-check-row").first();
-  await firstTreasure.click();
-  const treasureChecked = await firstTreasure.locator("input[type='checkbox']").isChecked();
-  const drawerAxe = await new AxeBuilder({ page: fieldKitPage }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
-  const fieldKitDesktopLayout = await fieldKitPage.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
-  await fieldKitPage.setViewportSize({ width: 320, height: 900 });
-  await fieldKitPage.waitForTimeout(100);
-  const fieldKitMobileLayout = await fieldKitPage.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
-  await fieldKitPage.locator(".field-kit-close").click();
-  const drawerClosed = (await fieldKitPage.locator(".field-kit-drawer").count()) === 0;
-  const fieldKitPass = stealChecked && treasureChecked && drawerClosed && drawerAxe.violations.length === 0 &&
-    fieldKitDesktopLayout.document <= fieldKitDesktopLayout.viewport && fieldKitMobileLayout.document <= fieldKitMobileLayout.viewport;
-  if (!fieldKitPass) failureCount += 1;
-  console.log(JSON.stringify({ route: "walkthrough-field-kit-drawer", fieldKitPass, stealChecked, treasureChecked, drawerClosed, axeViolations: drawerAxe.violations.length, fieldKitDesktopLayout, fieldKitMobileLayout }));
-  await fieldKitPage.close();
+  const inlineWtPage = await context.newPage();
+  await inlineWtPage.setViewportSize({ width: 1440, height: 900 });
+  await inlineWtPage.goto(`${baseUrl}#walkthrough`, { waitUntil: "networkidle" });
+  const noSideDrawer = (await inlineWtPage.locator(".field-kit-drawer").count()) === 0;
+  // Section 1 of Alexandria has Masked Man inline Boss Card open by default with checkable Mage Masher steal
+  const openingSection = inlineWtPage.locator(".walkthrough-section").first();
+  const maskedManBox = openingSection.locator(".wt-boss-card").filter({ hasText: "Masked Man" }).first();
+  await maskedManBox.waitFor({ state: "visible" });
+  const mageMasherPill = maskedManBox.locator(".wt-steal-pill").filter({ hasText: "Mage Masher" }).first();
+  await mageMasherPill.click();
+  const stealChecked = await mageMasherPill.locator("input[type='checkbox']").isChecked();
+  // Section 2 (Alexandria Town) has walking-order Treasures open by default
+  const townSection = inlineWtPage.locator(".walkthrough-section").filter({ hasText: "Alexandria town" }).first();
+  const firstTownTreasure = townSection.locator(".wt-treasure-item").first();
+  await firstTownTreasure.waitFor({ state: "visible" });
+  const firstTownText = await firstTownTreasure.textContent() ?? "";
+  const walkingOrderFirst = /Main Street/i.test(firstTownText);
+  await firstTownTreasure.click();
+  const treasureChecked = await firstTownTreasure.locator("input[type='checkbox']").isChecked();
+  // Switch to Evil Forest: verify inline ATE box + Area Enemies collapsible bar
+  await inlineWtPage.locator(".wt-chapter-pill").filter({ hasText: "Evil Forest" }).click();
+  await inlineWtPage.locator(".wt-inline-ates").first().waitFor({ state: "visible" });
+  const ateCount = await inlineWtPage.locator(".wt-inline-ates .wt-ate-row").count();
+  await inlineWtPage.locator(".wt-inline-enemies > summary").first().click();
+  const areaEnemyRows = await inlineWtPage.locator(".wt-inline-enemies .wt-enemy-row").count();
+  // Switch to Lindblum: verify single merged Dragoo's Weapon Shop + Torres' Synthesis Shop inline collapsibles
+  await inlineWtPage.locator(".wt-chapter-pill").filter({ hasText: /^06\s*Lindblum$/ }).click();
+  const businessSection = inlineWtPage.locator(".walkthrough-section").filter({ hasText: "Business District" }).first();
+  const dragooShop = businessSection.locator(".wt-inline-shop").filter({ hasText: "Dragoo's Weapon Shop" });
+  const dragooShopCount = await dragooShop.count();
+  await dragooShop.locator("summary").click();
+  const synthHub = businessSection.locator(".wt-inline-synth").filter({ hasText: "Torres' Synthesis Shop" });
+  const synthHubCount = await synthHub.count();
+  await synthHub.locator("summary").click();
+  const inlineAxe = await new AxeBuilder({ page: inlineWtPage }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+  const inlineDesktopLayout = await inlineWtPage.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
+  await inlineWtPage.setViewportSize({ width: 320, height: 900 });
+  await inlineWtPage.waitForTimeout(100);
+  const inlineMobileLayout = await inlineWtPage.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
+  const inlineWalkthroughPass = noSideDrawer && stealChecked && walkingOrderFirst && treasureChecked && ateCount >= 6 && areaEnemyRows >= 3 &&
+    dragooShopCount === 1 && synthHubCount === 1 && inlineAxe.violations.length === 0 &&
+    inlineDesktopLayout.document <= inlineDesktopLayout.viewport && inlineMobileLayout.document <= inlineMobileLayout.viewport;
+  if (!inlineWalkthroughPass) failureCount += 1;
+  console.log(JSON.stringify({
+    route: "walkthrough-inline-chronology",
+    inlineWalkthroughPass,
+    noSideDrawer,
+    stealChecked,
+    walkingOrderFirst,
+    treasureChecked,
+    ateCount,
+    areaEnemyRows,
+    dragooShopCount,
+    synthHubCount,
+    axeViolations: inlineAxe.violations.length,
+    inlineDesktopLayout,
+    inlineMobileLayout,
+  }));
+  await inlineWtPage.close();
 
   const playerFacingPage = await context.newPage();
   await playerFacingPage.setViewportSize({ width: 1280, height: 900 });

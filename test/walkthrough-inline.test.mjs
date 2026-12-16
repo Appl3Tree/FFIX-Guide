@@ -1,0 +1,125 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { walkthroughChapters } from "../src/data/walkthrough.ts";
+import { enemyEncounters } from "../src/data/enemies.ts";
+import { itemAcquisitionPaths } from "../src/data/items.ts";
+import { activeTimeEvents } from "../src/data/ates.ts";
+import { synthesisReferenceRecords } from "../src/data/synthesisReferenceIndex.ts";
+import { shopReferenceGroupsPart1 } from "../src/data/shopReferencePart1.ts";
+import { shopReferenceGroupsPart2 } from "../src/data/shopReferencePart2.ts";
+import {
+  ateSectionMap,
+  encounterSectionMap,
+  normalizeWalkthroughShopName,
+  shopSectionMap,
+  synthesisSectionMap,
+  treasureSectionMap,
+} from "../src/data/walkthroughSectionMap.ts";
+import { chapterInlineDisc1 } from "../src/data/chapterInlineDisc1.ts";
+import { chapterInlineDisc2 } from "../src/data/chapterInlineDisc2.ts";
+import { chapterInlineDisc3 } from "../src/data/chapterInlineDisc3.ts";
+import { chapterInlineDisc4 } from "../src/data/chapterInlineDisc4.ts";
+
+const allInlineBundles = {
+  ...chapterInlineDisc1,
+  ...chapterInlineDisc2,
+  ...chapterInlineDisc3,
+  ...chapterInlineDisc4,
+};
+
+test("every walkthrough treasure, encounter, shop, synthesis hub, and ATE maps exactly once to a real section in its chapter", () => {
+  assert.equal(Object.keys(allInlineBundles).length, 44);
+  const chapterMap = new Map(walkthroughChapters.map((chapter) => [chapter.areaId, chapter]));
+  const treasureMethods = new Set(["chest", "fixed-pickup", "hidden-pickup"]);
+
+  const treasures = itemAcquisitionPaths.filter((path) => treasureMethods.has(path.method));
+  assert.equal(Object.keys(treasureSectionMap).length, treasures.length);
+  for (const path of treasures) {
+    const placement = treasureSectionMap[path.id];
+    assert.ok(placement, `Missing treasure section placement for ${path.id}`);
+    const chapter = chapterMap.get(path.chapterId);
+    assert.ok(chapter?.sections.some((section) => section.id === placement.sectionId), `Invalid section ${placement.sectionId} for ${path.id}`);
+  }
+
+  assert.equal(Object.keys(encounterSectionMap).length, enemyEncounters.length);
+  for (const encounter of enemyEncounters) {
+    const placement = encounterSectionMap[encounter.id];
+    assert.ok(placement, `Missing encounter section placement for ${encounter.id}`);
+    const chapter = chapterMap.get(encounter.chapterId);
+    assert.ok(chapter?.sections.some((section) => section.id === placement.sectionId), `Invalid section ${placement.sectionId} for ${encounter.id}`);
+  }
+
+  const shopKeys = new Set(
+    [...shopReferenceGroupsPart1, ...shopReferenceGroupsPart2].map(
+      (group) => `${group.chapterId}::${normalizeWalkthroughShopName(group.shopName, group.kind, group.chapterId)}`,
+    ),
+  );
+  assert.equal(Object.keys(shopSectionMap).length, shopKeys.size);
+  for (const key of shopKeys) {
+    const placement = shopSectionMap[key];
+    assert.ok(placement, `Missing shop section placement for ${key}`);
+    const chapter = chapterMap.get(key.split("::")[0]);
+    assert.ok(chapter?.sections.some((section) => section.id === placement.sectionId), `Invalid section ${placement.sectionId} for ${key}`);
+  }
+
+  const synthKeys = new Set(
+    synthesisReferenceRecords.flatMap((recipe) =>
+      recipe.windows.map((window) => `${window.chapterId}::${normalizeWalkthroughShopName(window.shopName, "shop", window.chapterId)}`),
+    ),
+  );
+  assert.equal(Object.keys(synthesisSectionMap).length, synthKeys.size);
+  for (const key of synthKeys) {
+    const placement = synthesisSectionMap[key];
+    assert.ok(placement, `Missing synthesis section placement for ${key}`);
+    const chapter = chapterMap.get(key.split("::")[0]);
+    assert.ok(chapter?.sections.some((section) => section.id === placement.sectionId), `Invalid section ${placement.sectionId} for ${key}`);
+  }
+
+  assert.equal(Object.keys(ateSectionMap).length, activeTimeEvents.length);
+  for (const ate of activeTimeEvents) {
+    const placement = ateSectionMap[ate.id];
+    assert.ok(placement, `Missing ATE section placement for ${ate.id}`);
+    const chapter = chapterMap.get(ate.chapterId);
+    assert.ok(chapter?.sections.some((section) => section.id === placement.sectionId), `Invalid section ${placement.sectionId} for ${ate.id}`);
+  }
+});
+
+test("section-indexed inline bundles preserve exact room-by-room and encounter-order chronology on key chapters", () => {
+  // Alexandria: Masked Man in opening, town pickups in walking order, Steeple pickups in alley/steeple, King Leo in performance, Steiner in escape
+  const alex = allInlineBundles["disc-1.alexandria"];
+  assert.equal(alex.sections["tantalus-opening"].bossEncounters[0]?.encounterId, "encounter.alexandria.masked-man-opening");
+  assert.equal(alex.sections["alexandria-town"].treasures[0]?.pathId, "item-path.disc-1.alexandria.main-street-start-potion");
+  assert.equal(alex.sections["alexandria-town"].treasures[1]?.pathId, "item-path.disc-1.alexandria.memorial-square-potion");
+  assert.equal(alex.sections["alley-steeple-rooftops"].treasures.some((entry) => entry.pathId === "item-path.disc-1.alexandria.steeple-potion"), true);
+  assert.equal(alex.sections["performance"].bossEncounters[0]?.encounterId, "encounter.alexandria.king-leo-stage");
+  assert.equal(alex.sections["prima-vista-escape"].bossEncounters.length, 3);
+
+  // Evil Forest: Crash Site Phoenix Down + Prison Cages in S0, Baku + wreckage chests + 3 ATEs in S1, Cinna in S2, Plant Brain in S4
+  const ef = allInlineBundles["disc-1.evil-forest"];
+  assert.equal(ef.sections["crash-site-and-prison-cages"].treasures[0]?.itemName, "Phoenix Down");
+  assert.equal(ef.sections["crash-site-and-prison-cages"].bossEncounters.length, 2);
+  assert.equal(ef.sections["prima-vista-wreckage"].bossEncounters[0]?.encounterId, "encounter.evil-forest.baku-crash-site");
+  assert.equal(ef.sections["prima-vista-wreckage"].ates.length, 3);
+  assert.equal(ef.sections["wreckage-supplies-and-exit"].shops[0]?.shopName, "Cinna's Item Shop");
+  assert.equal(ef.sections["plant-brain"].bossEncounters[0]?.encounterId, "encounter.evil-forest.plant-brain");
+
+  // Lindblum: Guest room in S0, single unified Dragoo's Weapon Shop + Torres Synthesis in S1, Industrial pickups in S2, Zaghnol in S4, Dragon's Gate in S5
+  const lindblum = allInlineBundles["disc-1.lindblum"];
+  assert.equal(lindblum.sections["lindblum-castle-arrival"].treasures.length, 2);
+  assert.deepEqual(lindblum.sections["lindblum-business-district"].shops.map((shop) => shop.shopName), ["Dragoo's Weapon Shop"]);
+  assert.equal(lindblum.sections["lindblum-business-district"].synthesis[0]?.shopName, "Torres' Synthesis Shop");
+  assert.equal(lindblum.sections["lindblum-industrial-district"].treasures.length, 3);
+  assert.equal(lindblum.sections["lindblum-telescope-festival"].bossEncounters[0]?.encounterId, "encounter.lindblum.festival-zaghnol");
+  assert.equal(lindblum.sections["lindblum-after-festival-shops"].shops[0]?.shopName, "Dragon's Gate Merchant");
+
+  // Memoria: Maliris -> Tiamat -> Hades + Master Synthesist -> Kraken -> Lich -> Deathguise
+  const memoria = allInlineBundles["disc-4.memoria"];
+  assert.equal(memoria.sections["memoria-maliris"].bossEncounters[0]?.encounterId, "encounter.memoria.maliris");
+  assert.equal(memoria.sections["memoria-past-and-recollection"].treasures.some((entry) => entry.itemName === "The Tower"), true);
+  assert.equal(memoria.sections["memoria-time-interval-and-tiamat"].bossEncounters[0]?.encounterId, "encounter.memoria.tiamat");
+  assert.equal(memoria.sections["memoria-ruins-and-hades"].bossEncounters[0]?.encounterId, "encounter.memoria.hades");
+  assert.equal(memoria.sections["memoria-ruins-and-hades"].synthesis[0]?.shopName, "Hades's Master Synthesist Shop");
+  assert.equal(memoria.sections["memoria-kraken"].bossEncounters[0]?.encounterId, "encounter.memoria.kraken");
+  assert.equal(memoria.sections["memoria-gate-to-space-and-lich"].bossEncounters[0]?.encounterId, "encounter.memoria.lich");
+  assert.equal(memoria.sections["memoria-crystal-world-and-deathguise"].bossEncounters[0]?.encounterId, "encounter.memoria.deathguise");
+});

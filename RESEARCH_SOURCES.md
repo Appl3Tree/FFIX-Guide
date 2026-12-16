@@ -1,3 +1,7 @@
+## Linear Single-Chapter GameFAQs-Style Inline Walkthrough Overhaul (2026-12-16)
+
+- No new external sources registered (total remains **974**). Replaced the right-hand drawer with a single-column GameFAQs-style single-chapter Walkthrough backed by canonical chronological `src/data/walkthroughSectionMap.ts` and per-disc section-indexed `src/data/chapterInlineDisc1–4.ts` shards covering all 269 treasures, 256 encounters, 65 merged shops, 18 merged synthesis hubs, and 83 ATEs (`366/366` tests, `totalDomLeaks: 0`).
+
 ## Walkthrough Chapter Field Kit & Actionable-Clause Preservation (2026-12-16)
 
 - No new external sources registered (total remains **974**). Generated 4 per-disc lazy Walkthrough Field Kit shards (`src/data/chapterFieldKitDisc1–4.ts`) from existing canonical `items.ts`, `enemies.ts`, `synthesis.ts`, `ates.ts`, and `progression.ts` with `isFirstAppearance` earliest-chapter flags and `PlaythroughProfile.marks` persistence; hardened `src/lib/playerCopy.ts` to preserve actionable clauses after semicolons / `, so ` alongside provenance wording (`365/365` tests, `totalDomLeaks: 0`).

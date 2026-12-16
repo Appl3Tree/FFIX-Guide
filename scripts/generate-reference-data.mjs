@@ -7,6 +7,15 @@ import { synthesisRecipes } from "../src/data/synthesis.ts";
 import { guideChapterSequence } from "../src/data/progression.ts";
 import { activeTimeEvents } from "../src/data/ates.ts";
 import { sources } from "../src/data/sources.ts";
+import { walkthroughChapters } from "../src/data/walkthrough.ts";
+import {
+  ateSectionMap,
+  encounterSectionMap,
+  normalizeWalkthroughShopName,
+  shopSectionMap,
+  synthesisSectionMap,
+  treasureSectionMap,
+} from "../src/data/walkthroughSectionMap.ts";
 
 
 const itemEnemyRecords = enemyRecords.map(({ id, name, sourceIds, encounterIds, steals, drops }) => ({
@@ -370,16 +379,97 @@ function formatCostSummary(cost) {
   return `${cost.amount.toLocaleString("en-US")} ${cost.currency}`;
 }
 
-const rolePriority = { boss: 0, friendly: 1, "event-battle": 2, ordinary: 3 };
-const chapterFieldKits = {};
+const walkthroughChapterById = new Map(walkthroughChapters.map((chapter) => [chapter.areaId, chapter]));
+
+function buildInlineEnemy(enemy, chapterId, includeTactics) {
+  const isRealTrait = (label) => typeof label === "string" && label.trim().length > 0 && !/^(?:none|no\s)/i.test(label.trim());
+  const weaknesses = enemy.facts
+    .filter((fact) => (fact.category === "weakness" || fact.category === "status-vulnerability") && isRealTrait(fact.label))
+    .map((fact) => fact.label)
+    .slice(0, 6);
+  const absorbs = enemy.facts
+    .filter((fact) => fact.category === "absorb" && isRealTrait(fact.label))
+    .map((fact) => fact.label)
+    .slice(0, 4);
+  const immunities = enemy.facts
+    .filter((fact) => fact.category === "immunity" && isRealTrait(fact.label))
+    .map((fact) => fact.label)
+    .slice(0, 4);
+  const steals = enemy.steals
+    .filter((slot) => typeof slot.itemId === "string" && slot.itemId.length > 0)
+    .map((slot) => ({
+      markId: `kit.steal:${enemy.id}:${slot.slot}:${slot.itemId}`,
+      slot: slot.slot,
+      itemName: itemById.get(slot.itemId)?.name ?? slot.itemId,
+    }));
+  const drops = enemy.drops
+    .filter((slot) => typeof slot.itemId === "string" && slot.itemId.length > 0)
+    .map((slot) => ({
+      slot: slot.slot,
+      itemName: itemById.get(slot.itemId)?.name ?? slot.itemId,
+    }));
+  const blueMagic = (blueMagicByEnemyId.get(enemy.id) ?? []).slice().sort();
+  const base = {
+    enemyId: enemy.id,
+    markId: `kit.enemy:${enemy.id}`,
+    name: enemy.name,
+    category: enemy.kind,
+    isFirstAppearance: firstChapterByEnemyId.get(enemy.id) === chapterId,
+    level: statSummaryValue(enemy, "Level"),
+    hp: statSummaryValue(enemy, "HP"),
+    mp: statSummaryValue(enemy, "MP"),
+    ap: statSummaryValue(enemy, "AP"),
+    gil: statSummaryValue(enemy, "Gil"),
+    exp: statSummaryValue(enemy, "EXP"),
+    weaknesses,
+    absorbs,
+    immunities,
+    steals,
+    drops,
+    blueMagic,
+  };
+  if (includeTactics) {
+    base.tactics = enemy.strategies.slice(0, 2).map((strategy) => ({
+      title: strategy.title,
+      detail: strategy.detail,
+    }));
+  }
+  return base;
+}
+
+const chapterInlineBundles = {};
 
 for (const chapterId of guideChapterSequence) {
+  const chapter = walkthroughChapterById.get(chapterId);
+  if (!chapter) throw new Error(`Missing walkthrough chapter for ${chapterId}`);
+  const validSectionIds = new Set(chapter.sections.map((section) => section.id));
+  const sections = {};
+  for (const section of chapter.sections) {
+    sections[section.id] = {
+      sectionId: section.id,
+      treasures: [],
+      bossEncounters: [],
+      areaPools: [],
+      shops: [],
+      synthesis: [],
+      ates: [],
+    };
+  }
+
+  // 1. Treasures in canonical walking order
   const treasureGroup = treasureGroupsByChapter.get(chapterId);
-  const treasures = (treasureGroup?.entries ?? [])
-    .slice()
-    .sort((left, right) => left.itemName.localeCompare(right.itemName))
-    .map((entry) => ({
+  const placedTreasures = (treasureGroup?.entries ?? []).map((entry) => {
+    const placement = treasureSectionMap[entry.pathId];
+    if (!placement || !validSectionIds.has(placement.sectionId)) {
+      throw new Error(`Invalid treasure section mapping for ${entry.pathId} in ${chapterId}`);
+    }
+    return { entry, placement };
+  }).sort((left, right) => left.placement.order - right.placement.order);
+
+  for (const { entry, placement } of placedTreasures) {
+    sections[placement.sectionId].treasures.push({
       markId: `kit.treasure:${entry.pathId}`,
+      pathId: entry.pathId,
       itemId: entry.itemId,
       itemName: entry.itemName,
       method: entry.method,
@@ -387,100 +477,154 @@ for (const chapterId of guideChapterSequence) {
       ...(entry.quantity !== undefined ? { quantity: entry.quantity } : {}),
       ...(entry.location ? { location: entry.location } : {}),
       ...(entry.conditions ? { conditions: entry.conditions } : {}),
-    }));
-
-  const chapterEnemyIds = new Set();
-  for (const encounter of enemyEncounters) {
-    if (encounter.chapterId !== chapterId) continue;
-    for (const member of encounter.formation) chapterEnemyIds.add(member.enemyId);
-  }
-  const enemies = [...chapterEnemyIds]
-    .map((enemyId) => enemyById.get(enemyId))
-    .filter(Boolean)
-    .sort((left, right) => {
-      const rankDiff = (rolePriority[left.kind] ?? 9) - (rolePriority[right.kind] ?? 9);
-      if (rankDiff !== 0) return rankDiff;
-      return left.name.localeCompare(right.name);
-    })
-    .map((enemy) => {
-      const weaknesses = enemy.facts
-        .filter((fact) => fact.category === "weakness" || fact.category === "status-vulnerability")
-        .map((fact) => fact.label)
-        .slice(0, 6);
-      const steals = enemy.steals
-        .filter((slot) => typeof slot.itemId === "string" && slot.itemId.length > 0)
-        .map((slot) => ({
-          markId: `kit.steal:${enemy.id}:${slot.slot}:${slot.itemId}`,
-          slot: slot.slot,
-          itemName: itemById.get(slot.itemId)?.name ?? slot.itemId,
-        }));
-      const drops = enemy.drops
-        .filter((slot) => typeof slot.itemId === "string" && slot.itemId.length > 0)
-        .map((slot) => ({
-          slot: slot.slot,
-          itemName: itemById.get(slot.itemId)?.name ?? slot.itemId,
-        }));
-      const blueMagic = (blueMagicByEnemyId.get(enemy.id) ?? []).slice().sort();
-      const tactics = enemy.strategies.slice(0, 2).map((strategy) => ({
-        title: strategy.title,
-        detail: strategy.detail,
-      }));
-      return {
-        enemyId: enemy.id,
-        markId: `kit.enemy:${enemy.id}`,
-        name: enemy.name,
-        category: enemy.kind,
-        isFirstAppearance: firstChapterByEnemyId.get(enemy.id) === chapterId,
-        level: statSummaryValue(enemy, "Level"),
-        hp: statSummaryValue(enemy, "HP"),
-        ap: statSummaryValue(enemy, "AP"),
-        gil: statSummaryValue(enemy, "Gil"),
-        exp: statSummaryValue(enemy, "EXP"),
-        weaknesses,
-        steals,
-        drops,
-        blueMagic,
-        tactics,
-      };
     });
+  }
 
-  const shops = shopReferenceGroups
-    .filter((group) => group.chapterId === chapterId)
-    .map((group) => ({
-      id: group.id,
-      shopName: group.shopName,
-      kind: group.kind,
-      items: group.entries.map((entry) => ({
-        markId: `kit.shop:${entry.itemId}`,
-        pathId: entry.pathId,
-        itemId: entry.itemId,
-        itemName: entry.itemName,
-        price: formatCostSummary(entry.cost),
-        availability: entry.availability,
-        isFirstAppearance: firstChapterByShopItemId.get(entry.itemId) === chapterId,
-      })),
-    }));
-
-  const synthesis = synthesisReferenceRecords
-    .flatMap((recipe) => {
-      const matchingWindows = recipe.windows.filter((window) => window.chapterId === chapterId);
-      const chosenWindow = matchingWindows[0];
-      if (!chosenWindow && recipe.earliestChapterId !== chapterId) return [];
-      return [{
-        markId: `kit.synth:${recipe.id}`,
-        recipeId: recipe.id,
-        resultName: recipe.resultName,
-        shopName: chosenWindow?.shopName ?? recipe.earliestShopName,
-        price: formatCostSummary(chosenWindow?.cost ?? recipe.cost),
-        ingredients: recipe.ingredients.map((ingredient) => ingredient.quantity > 1 ? `${ingredient.name} ×${ingredient.quantity}` : ingredient.name).join(" + "),
-        isFirstAppearance: firstChapterBySynthRecipeId.get(recipe.id) === chapterId,
-      }];
+  // 2. Boss/fixed encounters & area random pools in canonical encounter order
+  const chapterEncounters = enemyEncounters
+    .filter((encounter) => encounter.chapterId === chapterId)
+    .map((encounter) => {
+      const placement = encounterSectionMap[encounter.id];
+      if (!placement || !validSectionIds.has(placement.sectionId)) {
+        throw new Error(`Invalid encounter section mapping for ${encounter.id} in ${chapterId}`);
+      }
+      return { encounter, placement };
     })
-    .sort((left, right) => left.resultName.localeCompare(right.resultName));
+    .sort((left, right) => left.placement.order - right.placement.order);
 
-  const ates = activeTimeEvents
+  const uniqueAreaEnemyIds = new Set();
+  let bossCount = 0;
+  for (const { encounter, placement } of chapterEncounters) {
+    const seenEnemyIds = new Set();
+    const formationEnemies = [];
+    for (const member of encounter.formation) {
+      if (seenEnemyIds.has(member.enemyId)) continue;
+      seenEnemyIds.add(member.enemyId);
+      const enemy = enemyById.get(member.enemyId);
+      if (enemy) formationEnemies.push(enemy);
+    }
+    if (encounter.kind === "boss" || encounter.kind === "fixed") {
+      bossCount += 1;
+      sections[placement.sectionId].bossEncounters.push({
+        encounterId: encounter.id,
+        title: encounter.title,
+        kind: encounter.kind,
+        ...(encounter.location ? { location: encounter.location } : {}),
+        enemies: formationEnemies.map((enemy) => buildInlineEnemy(enemy, chapterId, true)),
+      });
+    } else {
+      for (const enemy of formationEnemies) uniqueAreaEnemyIds.add(enemy.id);
+      sections[placement.sectionId].areaPools.push({
+        encounterId: encounter.id,
+        title: encounter.title,
+        ...(encounter.location ? { location: encounter.location } : {}),
+        enemies: formationEnemies.map((enemy) => buildInlineEnemy(enemy, chapterId, false)),
+      });
+    }
+  }
+
+  // 3. Normalized & deduplicated Shops / Mogshops / Auction
+  const mergedShops = new Map();
+  for (const group of shopReferenceGroups) {
+    if (group.chapterId !== chapterId) continue;
+    const normName = normalizeWalkthroughShopName(group.shopName, group.kind, chapterId);
+    const key = `${chapterId}::${normName}`;
+    if (!mergedShops.has(key)) {
+      mergedShops.set(key, { key, shopName: normName, kind: group.kind, itemsById: new Map() });
+    }
+    const target = mergedShops.get(key);
+    for (const entry of group.entries) {
+      const existing = target.itemsById.get(entry.itemId);
+      const priceText = formatCostSummary(entry.cost);
+      if (!existing || (!existing.price && priceText)) {
+        target.itemsById.set(entry.itemId, {
+          markId: `kit.shop:${entry.itemId}`,
+          pathId: entry.pathId,
+          itemId: entry.itemId,
+          itemName: entry.itemName,
+          price: priceText,
+          availability: entry.availability,
+          isFirstAppearance: firstChapterByShopItemId.get(entry.itemId) === chapterId,
+        });
+      }
+    }
+  }
+  const placedShops = [...mergedShops.values()].map((shop) => {
+    const placement = shopSectionMap[shop.key];
+    if (!placement || !validSectionIds.has(placement.sectionId)) {
+      throw new Error(`Invalid shop section mapping for ${shop.key}`);
+    }
+    return { shop, placement };
+  }).sort((left, right) => left.placement.order - right.placement.order);
+
+  for (const { shop, placement } of placedShops) {
+    const itemsList = [...shop.itemsById.values()].sort((left, right) => {
+      if (left.isFirstAppearance !== right.isFirstAppearance) return left.isFirstAppearance ? -1 : 1;
+      return left.itemName.localeCompare(right.itemName);
+    });
+    sections[placement.sectionId].shops.push({
+      id: shop.key,
+      shopName: shop.shopName,
+      kind: shop.kind,
+      items: itemsList,
+    });
+  }
+
+  // 4. Normalized & deduplicated Synthesis hubs
+  const mergedSynth = new Map();
+  for (const recipe of synthesisReferenceRecords) {
+    const matchingWindows = recipe.windows.filter((window) => window.chapterId === chapterId);
+    for (const window of matchingWindows) {
+      const normName = normalizeWalkthroughShopName(window.shopName, "shop", chapterId);
+      const key = `${chapterId}::${normName}`;
+      if (!mergedSynth.has(key)) mergedSynth.set(key, { key, shopName: normName, recipesById: new Map() });
+      const target = mergedSynth.get(key);
+      if (!target.recipesById.has(recipe.id)) {
+        target.recipesById.set(recipe.id, {
+          markId: `kit.synth:${recipe.id}`,
+          recipeId: recipe.id,
+          resultName: recipe.resultName,
+          price: formatCostSummary(window.cost ?? recipe.cost),
+          ingredients: recipe.ingredients.map((ingredient) => ingredient.quantity > 1 ? `${ingredient.name} ×${ingredient.quantity}` : ingredient.name).join(" + "),
+          isFirstAppearance: firstChapterBySynthRecipeId.get(recipe.id) === chapterId,
+        });
+      }
+    }
+  }
+  const placedSynth = [...mergedSynth.values()].map((hub) => {
+    const placement = synthesisSectionMap[hub.key];
+    if (!placement || !validSectionIds.has(placement.sectionId)) {
+      throw new Error(`Invalid synthesis section mapping for ${hub.key}`);
+    }
+    return { hub, placement };
+  }).sort((left, right) => left.placement.order - right.placement.order);
+
+  for (const { hub, placement } of placedSynth) {
+    const recipesList = [...hub.recipesById.values()].sort((left, right) => {
+      if (left.isFirstAppearance !== right.isFirstAppearance) return left.isFirstAppearance ? -1 : 1;
+      return left.resultName.localeCompare(right.resultName);
+    });
+    sections[placement.sectionId].synthesis.push({
+      id: hub.key,
+      shopName: hub.shopName,
+      recipes: recipesList,
+    });
+  }
+
+  // 5. ATEs in canonical viewing order
+  const placedAtes = activeTimeEvents
     .filter((event) => event.chapterId === chapterId)
-    .map((event) => ({
+    .map((event) => {
+      const placement = ateSectionMap[event.id];
+      if (!placement || !validSectionIds.has(placement.sectionId)) {
+        throw new Error(`Invalid ATE section mapping for ${event.id} in ${chapterId}`);
+      }
+      return { event, placement };
+    })
+    .sort((left, right) => left.placement.order - right.placement.order);
+
+  for (const { event, placement } of placedAtes) {
+    sections[placement.sectionId].ates.push({
       markId: event.objectiveId,
       id: event.id,
       title: event.title,
@@ -488,28 +632,145 @@ for (const chapterId of guideChapterSequence) {
       trigger: event.trigger,
       triggerMode: event.triggerMode,
       countsTowardMovieCritic: event.countsTowardMovieCritic,
-    }));
+    });
+  }
 
-  chapterFieldKits[chapterId] = {
+  chapterInlineBundles[chapterId] = {
     chapterId,
-    treasures,
-    enemies,
-    shops,
-    synthesis,
-    ates,
+    totals: {
+      treasures: placedTreasures.length,
+      bosses: bossCount,
+      areaEnemies: uniqueAreaEnemyIds.size,
+      shops: placedShops.length,
+      synthesis: placedSynth.length,
+      ates: placedAtes.length,
+    },
+    sections,
   };
 }
 
-const chapterFieldKitTypesSource = `// Generated from items.ts, enemies.ts, synthesis.ts, ates.ts, and progression.ts. Run npm run generate:reference-data after changing chapter items, enemies, shops, synthesis, or ATEs.\nexport type FieldKitTreasure = {\n  markId: string;\n  itemId: string;\n  itemName: string;\n  method: string;\n  availability: string;\n  quantity?: number;\n  location?: string;\n  conditions?: string;\n};\n\nexport type FieldKitEnemy = {\n  enemyId: string;\n  markId: string;\n  name: string;\n  category: string;\n  isFirstAppearance: boolean;\n  level: string;\n  hp: string;\n  ap: string;\n  gil: string;\n  exp: string;\n  weaknesses: string[];\n  steals: { markId: string; slot: string; itemName: string }[];\n  drops: { slot: string; itemName: string }[];\n  blueMagic: string[];\n  tactics: { title: string; detail: string }[];\n};\n\nexport type FieldKitShopItem = {\n  markId: string;\n  pathId: string;\n  itemId: string;\n  itemName: string;\n  price: string;\n  availability: string;\n  isFirstAppearance: boolean;\n};\n\nexport type FieldKitShop = {\n  id: string;\n  shopName: string;\n  kind: "shop" | "mogshop" | "auction";\n  items: FieldKitShopItem[];\n};\n\nexport type FieldKitSynthesis = {\n  markId: string;\n  recipeId: string;\n  resultName: string;\n  shopName: string;\n  price: string;\n  ingredients: string;\n  isFirstAppearance: boolean;\n};\n\nexport type FieldKitAte = {\n  markId: string;\n  id: string;\n  title: string;\n  location: string;\n  trigger: string;\n  triggerMode: string;\n  countsTowardMovieCritic: boolean;\n};\n\nexport type ChapterFieldKit = {\n  chapterId: string;\n  treasures: FieldKitTreasure[];\n  enemies: FieldKitEnemy[];\n  shops: FieldKitShop[];\n  synthesis: FieldKitSynthesis[];\n  ates: FieldKitAte[];\n};\n`;
-await writeFile(new URL("../src/data/chapterFieldKitTypes.ts", import.meta.url), chapterFieldKitTypesSource);
+const chapterInlineTypesSource = `// Generated from walkthrough.ts, walkthroughSectionMap.ts, items.ts, enemies.ts, synthesis.ts, and ates.ts.
+// Run npm run generate:reference-data after changing chapter items, enemies, shops, synthesis, ATEs, or section mappings.
+
+export type InlineTreasureEntry = {
+  markId: string;
+  pathId: string;
+  itemId: string;
+  itemName: string;
+  method: string;
+  availability: string;
+  quantity?: number;
+  location?: string;
+  conditions?: string;
+};
+
+export type InlineEnemyEntry = {
+  enemyId: string;
+  markId: string;
+  name: string;
+  category: string;
+  isFirstAppearance: boolean;
+  level: string;
+  hp: string;
+  mp: string;
+  ap: string;
+  gil: string;
+  exp: string;
+  weaknesses: string[];
+  absorbs: string[];
+  immunities: string[];
+  steals: { markId: string; slot: string; itemName: string }[];
+  drops: { slot: string; itemName: string }[];
+  blueMagic: string[];
+  tactics?: { title: string; detail: string }[];
+};
+
+export type InlineBossEncounter = {
+  encounterId: string;
+  title: string;
+  kind: "boss" | "fixed";
+  location?: string;
+  enemies: InlineEnemyEntry[];
+};
+
+export type InlineAreaEnemyPool = {
+  encounterId: string;
+  title: string;
+  location?: string;
+  enemies: InlineEnemyEntry[];
+};
+
+export type InlineShopGroup = {
+  id: string;
+  shopName: string;
+  kind: string;
+  items: {
+    markId: string;
+    pathId: string;
+    itemId: string;
+    itemName: string;
+    price: string;
+    availability: string;
+    isFirstAppearance: boolean;
+  }[];
+};
+
+export type InlineSynthesisGroup = {
+  id: string;
+  shopName: string;
+  recipes: {
+    markId: string;
+    recipeId: string;
+    resultName: string;
+    price: string;
+    ingredients: string;
+    isFirstAppearance: boolean;
+  }[];
+};
+
+export type InlineAteEntry = {
+  markId: string;
+  id: string;
+  title: string;
+  location: string;
+  trigger: string;
+  triggerMode: string;
+  countsTowardMovieCritic: boolean;
+};
+
+export type WalkthroughSectionInlineData = {
+  sectionId: string;
+  treasures: InlineTreasureEntry[];
+  bossEncounters: InlineBossEncounter[];
+  areaPools: InlineAreaEnemyPool[];
+  shops: InlineShopGroup[];
+  synthesis: InlineSynthesisGroup[];
+  ates: InlineAteEntry[];
+};
+
+export type ChapterInlineBundle = {
+  chapterId: string;
+  totals: {
+    treasures: number;
+    bosses: number;
+    areaEnemies: number;
+    shops: number;
+    synthesis: number;
+    ates: number;
+  };
+  sections: Record<string, WalkthroughSectionInlineData>;
+};
+`;
+
+await writeFile(new URL("../src/data/chapterInlineTypes.ts", import.meta.url), chapterInlineTypesSource);
 
 for (const discNum of [1, 2, 3, 4]) {
   const prefix = `disc-${discNum}.`;
   const shard = Object.fromEntries(
-    Object.entries(chapterFieldKits).filter(([chapterId]) => chapterId.startsWith(prefix)),
+    Object.entries(chapterInlineBundles).filter(([chapterId]) => chapterId.startsWith(prefix)),
   );
-  const shardSource = `// Generated from items.ts, enemies.ts, synthesis.ts, ates.ts, and progression.ts. Run npm run generate:reference-data after changing chapter items, enemies, shops, synthesis, or ATEs.\nimport type { ChapterFieldKit } from "./chapterFieldKitTypes.ts";\n\nexport const chapterFieldKitsDisc${discNum}: Record<string, ChapterFieldKit> = ${JSON.stringify(shard)};\n`;
-  await writeFile(new URL(`../src/data/chapterFieldKitDisc${discNum}.ts`, import.meta.url), shardSource);
+  const shardSource = `// Generated from walkthrough.ts, walkthroughSectionMap.ts, items.ts, enemies.ts, synthesis.ts, and ates.ts.\nimport type { ChapterInlineBundle } from "./chapterInlineTypes.ts";\n\nexport const chapterInlineDisc${discNum}: Record<string, ChapterInlineBundle> = ${JSON.stringify(shard)};\n`;
+  await writeFile(new URL(`../src/data/chapterInlineDisc${discNum}.ts`, import.meta.url), shardSource);
 }
 console.log(
   `Generated item enemy index (${itemEnemyRecords.length} enemies, ${itemEnemyEncounters.length} encounters), Blue Magic teacher index (${blueMagicTeachersByAbility.size} spells), and ability equipment index (${abilityEquipmentClaimRecords.length} claims, ${abilityEquipmentItems.length} items, ${actionAbilityRouteSummaries.length} route summaries).`,
