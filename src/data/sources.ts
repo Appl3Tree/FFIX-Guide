@@ -2449,7 +2449,15 @@ export const sources = [
     publisher: "Cour89 Final Fantasy IX Complete Guide",
     url: "https://cour89.com/ff9/monsters/009.php",
     accessed: "2026-12-05",
-    notes: "Directly read Japanese final-escape Steiner table listing Level 1, blank HP ('-' because he cannot be defeated before the Bomb explodes), 770 MP, 0 EXP, 0 AP, 0 Gil, and no steals or drops. Corroborates Level/MP/EXP/Gil while leaving 162 HP scoped to Final Fantasy Wiki and IGN.",
+    notes: "Directly read Japanese final-escape Steiner table listing Level 1, blank HP ('-' because he cannot be defeated before the Bomb explodes), 770 MP, 0 EXP, 0 AP, 0 Gil, and no steals or drops. Its strategy text separately confirms Queen Brahne's Bomb appears alongside third-battle Steiner, cannot be targeted, uses Grow three times, and then ends the battle. It corroborates only the stage Bomb's scripted identity/behavior; the displayed stats and no-loot table belong to Steiner, so Bomb's Level/HP/MP/EXP/Gil and reward fields remain Final Fantasy Wiki-only.",
+  },
+  {
+    id: "cour89-prima-vista",
+    title: "Prima Vista — area guide",
+    publisher: "Cour89 Final Fantasy IX Complete Guide",
+    url: "https://cour89.com/ff9/maps/theater_ship.php",
+    accessed: "2026-12-16",
+    notes: "Directly read Japanese multi-platform Prima Vista area guide. It lists the three sequential Steiner event battles, says the third appears alongside Bomb, instructs the player to endure until Bomb uses Grow three times, and places the resulting crash in the Evil Forest. It corroborates only the scripted third-battle Bomb identity and event sequence, not Bomb's Level/HP/MP/EXP/Gil, loot, or rewards.",
   },
   {
     id: "cour89-garnet-captive",

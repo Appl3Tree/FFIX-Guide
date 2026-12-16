@@ -1394,7 +1394,9 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "id": "enemy.bomb-prima-vista-stage",
     "name": "Bomb (Prima Vista stage)",
     "sourceIds": [
-      "ffwiki-bomb-ix"
+      "ffwiki-bomb-ix",
+      "cour89-steiner-final-stage",
+      "cour89-prima-vista"
     ],
     "encounterIds": [
       "encounter.alexandria.steiner-final-bomb"
@@ -16287,7 +16289,9 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
       "ffwiki-steiner-stage-rematch",
       "ffwiki-bomb-ix",
       "ign-steiner-boss-faq",
-      "gamefaqs-alexandria-71891"
+      "gamefaqs-alexandria-71891",
+      "cour89-steiner-final-stage",
+      "cour89-prima-vista"
     ],
     "formation": [
       {

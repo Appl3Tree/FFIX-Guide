@@ -2,7 +2,10 @@
 
 - **As of:** 2026-12-16
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Etoh-21 Prison Cage HP conflict boundary (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 873 sources)
+- **Latest content/QA milestone:** Cour89 Prima Vista stage Bomb behavior cross-check (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 874 sources)
+
+**Latest B04 Cour89 Prima Vista stage Bomb behavior cross-check (2026-12-16):** Cour89 independently identifies the third Steiner battle's concurrent Bomb as untargetable, confirms its three Grow actions end the sequence, and places the resulting Prima Vista crash in the Evil Forest. Final Fantasy Wiki remains the only source for the stage component's Level/HP/MP/EXP/Gil, no-AP, loot, and reward fields; no ordinary-Bomb, gameplay, or release claim was inferred. Total sources: 874.
+
 
 **Latest B04/B08 Etoh-21 Prison Cage HP conflict boundary (2026-12-16):** The archived route's first/second Prison Cage figures (512/532 HP) are now attached only to the matching Garnet/Vivi forms as disputed source reports. The established 513 first-form and 533/513 second-form claims remain intact; no loot, captive, release, or gameplay behavior was inferred.
 

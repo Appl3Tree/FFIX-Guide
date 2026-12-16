@@ -1,3 +1,9 @@
+## Cour89 Prima Vista stage Bomb behavior cross-check (2026-12-16)
+
+- Cour89's directly read third-Steiner page says Queen Brahne's Bomb appears with Steiner on the Prima Vista, cannot be selected as a target, uses Grow three times, and then ends the battle. Its displayed 1/blank-HP/770/0/0 no-loot table belongs to Steiner—not Bomb.
+- Cour89's directly read Prima Vista area guide independently lists the third Steiner battle as concurrent with Bomb, tells the player to endure until three Grow actions, and says the three-battle sequence crashes the Prima Vista into the Evil Forest.
+- Added both source roles only to the distinct stage Bomb's encounter, Grow fact, strategy, and preparation wording. Final Fantasy Wiki remains the only source for the stage Bomb's 1/38/823/0/0 stats, no-AP/no-loot/reward fields, and elemental data; no ordinary-Bomb, direct gameplay, or release-parity claim was added.
+
 ## Etoh-21 Prison Cage HP conflict boundary (2026-12-16)
 
 - The archived FFSKY/Etoh-21 route reports 512 HP for its first Prison Cage fight and 532 HP for the second; its instructions identify the first captive as Garnet and the second as Vivi.

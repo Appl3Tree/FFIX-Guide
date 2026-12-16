@@ -2,6 +2,9 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** Registered the archived FFSKY/Etoh-21 route and surfaced its explicit optional-ATE skip instruction as route-specific compatibility evidence. Its goal is only the under-12-hour sword; do not treat it as a full-ATE incompatibility proof or an alternate stat-path schedule.
 
+**Latest B04 Cour89 Prima Vista stage Bomb behavior cross-check (2026-12-16):** Added Cour89’s exact third-Steiner/Prima Vista event evidence: the distinct Bomb appears with Steiner, is untargetable, uses Grow three times, then ends the battle. Its table is Steiner-only, so Bomb’s 1/38/823/0/0 and no-loot/reward boundaries remain Final Fantasy Wiki-only.
+
+
 **Latest B11 GitHub Pages Actions deployment (2026-12-16):** Pushed the test-contract repair and confirmed remote run `49714641268` succeeds through `deploy-pages`. GitHub Pages now serves the guide at `https://appl3tree.github.io/FFIX-Guide/`; the deployed root returned Playthrough Setup. No Firebase production configuration was asserted.
 
 **Latest B04 Cour89 Ice Cavern boss stat cross-check (2026-12-15):** Registered direct Cour89 Black Waltz 1 and Sealion boss tables and linked them only to matching scalar conflicts: 339 Gil; 0 AP/0 Gil. Preserved the Final Fantasy Wiki alternatives and GameFAQs loot-tier labels; no source role was widened.

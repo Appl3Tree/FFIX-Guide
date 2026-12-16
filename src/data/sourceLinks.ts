@@ -1841,6 +1841,12 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://cour89.com/ff9/monsters/009.php"
   },
   {
+    "id": "cour89-prima-vista",
+    "title": "Prima Vista — area guide",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/maps/theater_ship.php"
+  },
+  {
     "id": "cour89-garnet-captive",
     "title": "Garnet (Prison Cage captive) — monster data",
     "publisher": "Cour89 Final Fantasy IX Complete Guide",

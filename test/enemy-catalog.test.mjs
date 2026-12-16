@@ -125,6 +125,10 @@ test("remaining Steiner forms and stage Bomb keep form-specific loot and scripte
   assert.equal(stageBomb?.stats.find((claim) => claim.field === "HP")?.value, 38);
   assert.equal(stageBomb?.stats.some((claim) => claim.field === "AP"), false);
   assert.match(stageBomb?.strategies[0]?.detail ?? "", /not the ordinary world-map Bomb/);
+  assert.ok(stageBomb?.facts.find((fact) => fact.category === "attack" && fact.label === "Grow")?.sourceIds.includes("cour89-prima-vista"));
+  assert.ok(stageBomb?.strategies[0]?.sourceIds.includes("cour89-steiner-final-stage"));
+  assert.ok(stageBomb?.strategies[0]?.sourceIds.includes("cour89-prima-vista"));
+  assert.ok(stageBomb?.stats.every((claim) => claim.sourceIds.length === 1 && claim.sourceIds[0] === "ffwiki-bomb-ix"));
   for (const pathId of ["item-path.disc-1.alexandria.steiner-pole-room-leather-hat-steal", "item-path.disc-1.alexandria.steiner-pole-room-silk-shirt-steal"]) assert.ok(itemAcquisitionPaths.some((path) => path.id === pathId));
 });
 test("Prison Cage captive components remain non-loot Game Over targets", () => {
