@@ -1,3 +1,5 @@
+**Latest B04 Cour89 Ice Cavern boss stat cross-check (2026-12-15):** No owner setup changed. Compared published source tables only; no gameplay, FFIX, or CrossOver access occurred.
+
 **Latest B04 Cour89 late-boss HP cross-check (2026-12-15):** No owner setup changed. Compared published source tables only; no gameplay, FFIX, or CrossOver access occurred.
 
 **Latest B04 Cour89 Zorn/Thorn HP cross-check (2026-12-15):** No owner setup changed. Compared published source tables only; no gameplay, FFIX, or CrossOver access occurred.

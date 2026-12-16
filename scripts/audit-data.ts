@@ -19068,6 +19068,21 @@ if (
 ) {
   errors.push("Cour89's exact higher HP rows must corroborate GameFAQs without resolving separate HP conflicts.");
 }
+const cour89IceCavernStatExpectations = [
+  ["enemy.black-waltz-1", "Gil", 339, "cour89-black-waltz-1"],
+  ["enemy.sealion", "AP", 0, "cour89-sealion"],
+  ["enemy.sealion", "Gil", 0, "cour89-sealion"],
+] as const;
+if (
+  !sources.find((source) => source.id === "cour89-black-waltz-1")?.notes.includes("higher disputed alternative") ||
+  !sources.find((source) => source.id === "cour89-sealion")?.notes.includes("0 AP/Gil values") ||
+  cour89IceCavernStatExpectations.some(([enemyId, field, value, cour89SourceId]) => {
+    const claim = enemyRecords.find((enemy) => enemy.id === enemyId)?.stats.find((stat) => stat.field === field && stat.value === value);
+    return claim?.verification !== "disputed" || !claim.sourceIds.includes("gamefaqs-ice-cavern-71891") || !claim.sourceIds.includes(cour89SourceId);
+  })
+) {
+  errors.push("Cour89 Ice Cavern boss tables must corroborate only their matching disputed scalar stats without changing loot-tier provenance.");
+}
 const silverDragonDropExpectations = [
   { id: "item-path.disc-3.portal-to-another-world.silver-dragon-elixir-common-drop", slot: "common" },
   { id: "item-path.disc-3.portal-to-another-world.silver-dragon-elixir-uncommon-drop", slot: "uncommon" },

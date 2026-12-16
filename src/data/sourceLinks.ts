@@ -5183,6 +5183,18 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://cour89.com/ff9/monsters/"
   },
   {
+    "id": "cour89-black-waltz-1",
+    "title": "Black Waltz No. 1 — boss data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/bosses/025.php"
+  },
+  {
+    "id": "cour89-sealion",
+    "title": "Sealion — boss data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/bosses/026.php"
+  },
+  {
     "id": "cour89-ragtime-mouse",
     "title": "Ragtime Mouse — monster data",
     "publisher": "Cour89 Final Fantasy IX Complete Guide",

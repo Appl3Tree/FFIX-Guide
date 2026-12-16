@@ -6466,7 +6466,7 @@ const iceCavernEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.ice-cavern.black-waltz-1-sealion"],
     stats: [
       ...crossCheckedStats([["level", 2], ["HP", 229], ["MP", 9999], ["EXP", 0], ["AP", 5]], ["gamefaqs-ice-cavern-71891", "ffwiki-black-waltz-1"]),
-      { field: "Gil", value: 339, sourceIds: ["gamefaqs-ice-cavern-71891"], verification: "disputed" },
+      { field: "Gil", value: 339, sourceIds: ["gamefaqs-ice-cavern-71891", "cour89-black-waltz-1"], verification: "disputed" },
       { field: "Gil", value: 134, sourceIds: ["ffwiki-black-waltz-1"], verification: "disputed" },
     ],
     steals: [
@@ -6503,9 +6503,9 @@ const iceCavernEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.ice-cavern.black-waltz-1-sealion"],
     stats: [
       ...crossCheckedStats([["level", 3], ["HP", 472], ["MP", 9999], ["EXP", 0]], ["gamefaqs-ice-cavern-71891", "ffwiki-sealion"]),
-      { field: "AP", value: 0, sourceIds: ["gamefaqs-ice-cavern-71891"], verification: "disputed" },
+      { field: "AP", value: 0, sourceIds: ["gamefaqs-ice-cavern-71891", "cour89-sealion"], verification: "disputed" },
       { field: "AP", value: 5, sourceIds: ["ffwiki-sealion"], verification: "disputed" },
-      { field: "Gil", value: 0, sourceIds: ["gamefaqs-ice-cavern-71891"], verification: "disputed" },
+      { field: "Gil", value: 0, sourceIds: ["gamefaqs-ice-cavern-71891", "cour89-sealion"], verification: "disputed" },
       { field: "Gil", value: 205, sourceIds: ["ffwiki-sealion"], verification: "disputed" },
     ],
     steals: [

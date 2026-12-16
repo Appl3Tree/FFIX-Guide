@@ -1,3 +1,5 @@
+**Latest B04 Cour89 Ice Cavern boss stat cross-check (2026-12-15):** Three formerly single-source Ice Cavern boss scalar alternatives now have direct Cour89 support. Loot tier, version, and gameplay boundaries remain explicit. Total sources: 872.
+
 **Latest B04 Cour89 late-boss HP cross-check (2026-12-15):** Three previously single-source higher boss HP alternatives now have exact Cour89 support. Their conflicts and cross-platform scope remain explicit; total sources remain 870.
 
 **Latest B04 Cour89 Zorn/Thorn HP cross-check (2026-12-15):** Two previously single-source higher Disc II boss HP alternatives now have exact Cour89 support. The conflict and cross-platform scope remain explicit; total sources remain 870.

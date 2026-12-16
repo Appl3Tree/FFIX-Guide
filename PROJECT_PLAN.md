@@ -1,3 +1,5 @@
+**Latest B04 Cour89 Ice Cavern boss stat cross-check (2026-12-15):** Individual Cour89 pages independently match Black Waltz 1's 339-Gil and Sealion's 0-AP/0-Gil GameFAQs alternatives. Conflicting Final Fantasy Wiki values remain disputed; Cour89's numeric loot ordering is not mapped onto GameFAQs rarity labels or used to assert release parity. Total sources: 872.
+
 **Latest B04 Cour89 late-boss HP cross-check (2026-12-15):** Cour89 independently matches the GameFAQs higher Lani 5,709, Nova Dragon 54,941, and Trance Kuja 55,536 HP alternatives. The competing lower reports remain disputed; Cour89's non-PlayStation scope does not establish release parity.
 
 **Latest B04 Cour89 Zorn/Thorn HP cross-check (2026-12-15):** Cour89 independently matches the GameFAQs higher Zorn 4,897 and Thorn 2,985 HP alternatives. Their one-point lower source reports remain disputed; Cour89's non-PlayStation scope does not establish release parity.

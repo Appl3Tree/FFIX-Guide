@@ -1321,6 +1321,23 @@ test("Cour89 corroborates GameFAQs' higher Lani, Nova Dragon, and Trance Kuja HP
   }
 });
 
+test("Cour89 Ice Cavern boss tables corroborate exact disputed scalar values without replacing loot-tier provenance", () => {
+  const expectations = [
+    ["enemy.black-waltz-1", "Gil", 339, "cour89-black-waltz-1"],
+    ["enemy.sealion", "AP", 0, "cour89-sealion"],
+    ["enemy.sealion", "Gil", 0, "cour89-sealion"],
+  ];
+  for (const [enemyId, field, value, sourceId] of expectations) {
+    const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    const claim = enemy?.stats.find((entry) => entry.field === field && entry.value === value);
+    assert.equal(claim?.verification, "disputed", `${enemyId} ${field} remains disputed`);
+    assert.ok(claim?.sourceIds.includes("gamefaqs-ice-cavern-71891"));
+    assert.ok(claim?.sourceIds.includes(sourceId));
+    assert.ok(!enemy?.sourceIds.includes(sourceId), `${enemyId} retains Cour89 as stat-only evidence`);
+    assert.match(sources.find((entry) => entry.id === sourceId)?.notes ?? "", /not used to replace GameFAQs' named loot-tier labels/);
+  }
+});
+
 test("Final Fantasy Wiki cross-checks Memoria and final-battle core stats while preserving HP/Gil disagreements and absent fields", () => {
   const crossChecks = [
     ["enemy.maliris", "ffwiki-maliris", [["level", 72], ["MP", 3381], ["EXP", 0], ["AP", 10], ["Gil", 8532]]],

@@ -1,3 +1,9 @@
+## Ice Cavern boss stat cross-check (2026-12-15)
+
+- Cour89's Black Waltz 1 page lists 339 Gil; its Sealion page lists 0 AP and 0 Gil. Each exactly matches the relevant GameFAQs source alternative.
+- Added Cour89 only to those matching scalar claims. Final Fantasy Wiki's Black Waltz 1 134 Gil and Sealion 5 AP/205 Gil alternatives remain disputed.
+- Cour89's tables express loot with numeric 100%/High/Low/Rare rows. They do not replace GameFAQs' named rarity labels, provide rate translation, or establish platform parity.
+
 ## Late-boss higher-HP conflict cross-check (2026-12-15)
 
 - Cour89's numbered index lists Lani 5,709 HP (#083), Nova Dragon 54,941 (#178), and Trance Kuja 55,536 (#196), exactly matching the respective GameFAQs higher alternatives.

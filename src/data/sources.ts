@@ -6786,6 +6786,22 @@ export const sources = [
     notes: "Directly read numbered monster index with Level/HP/EXP/AP/Gil columns. Used only where a form-specific row exactly matches the modeled scalar value. Boss AP matches: Masked Man 0 (#001), Prison Cage second form 3 (#014), Plant Brain 5 (#018), and Deathguise 0 (#195). Ordinary/component AP matches: Goblin 1 (#010), Fang 1 (#011), Dendrobium 2 (#017), Flan 2 (#022), Sand Golem Core 0 (#065), Bandersnatch 2 (#077), Whale Zombie 3 (#105), Grand Dragon 3 (#106), Land Worm 3 (#109), Disc III Antlion 1 (#110), Grimlock 2 (#112), Tonberry 4 (#147), Hecteyes 3 (#151), and both Kraken tentacles 0 (#187–188). The index also independently matches GameFAQs' 7,887 Tonberry HP, both tentacles' 10,001 HP/0 Gil alternatives, the disputed higher HP reports for Silver Dragon 24,056 (#159), Garland 40,729 (#160), Kuja 42,383 (#161), Zorn 4,897 (#074), Thorn 2,985 (#075), Lani 5,709 (#083), Nova Dragon 54,941 (#178), and Trance Kuja 55,536 (#196). Rows that print formation ranges (such as 1–2 or 2–4) do not corroborate narrower modeled scalar AP values. Its page labels current non-PlayStation platforms, so matching values remain source-reported and no cross-version gameplay parity is inferred. This source is stat evidence only, not loot provenance.",
   },
   {
+    id: "cour89-black-waltz-1",
+    title: "Black Waltz No. 1 — boss data",
+    publisher: "Cour89 Final Fantasy IX Complete Guide",
+    url: "https://cour89.com/ff9/bosses/025.php",
+    accessed: "2026-12-15",
+    notes: "Directly read current-platform table reports Level 2, HP 229, MP 9,999, 0 EXP, 5 AP, and 339 Gil. The 339-Gil row independently matches GameFAQs' higher disputed alternative; Final Fantasy Wiki's separate 134-Gil report remains in the record. Its ordered 100%/High/Low/Rare table is not used to replace GameFAQs' named loot-tier labels or as release-parity verification.",
+  },
+  {
+    id: "cour89-sealion",
+    title: "Sealion — boss data",
+    publisher: "Cour89 Final Fantasy IX Complete Guide",
+    url: "https://cour89.com/ff9/bosses/026.php",
+    accessed: "2026-12-15",
+    notes: "Directly read current-platform table reports Level 3, HP 472, MP 9,999, 0 EXP, 0 AP, and 0 Gil. The 0 AP/Gil values independently match GameFAQs' disputed alternatives; Final Fantasy Wiki's 5 AP/205-Gil alternatives remain in the record. Its ordered 100%/High/Low/Rare table is not used to replace GameFAQs' named loot-tier labels or as release-parity verification.",
+  },
+  {
     id: "cour89-ragtime-mouse",
     title: "Ragtime Mouse — monster data",
     publisher: "Cour89 Final Fantasy IX Complete Guide",
