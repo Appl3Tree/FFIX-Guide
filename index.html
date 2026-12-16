@@ -6,6 +6,17 @@
     <meta name="theme-color" content="#101c28" />
     <meta name="description" content="A research-led, interactive Final Fantasy IX completion guide." />
     <title>Final Fantasy IX — Completion Guide</title>
+    <script>
+      (function () {
+        try {
+          var pref = localStorage.getItem("ffix-guide-theme") || "system";
+          var dark = pref === "dark" || (pref === "system" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          var resolved = dark ? "dark" : "light";
+          document.documentElement.dataset.theme = resolved;
+          document.documentElement.style.colorScheme = resolved;
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

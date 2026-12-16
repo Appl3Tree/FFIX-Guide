@@ -12,12 +12,17 @@ import {
   Database,
   Menu,
   Map,
+  Monitor,
+  Moon,
   Search,
   ShieldAlert,
   Sparkles,
+  Sun,
   Trophy,
   X,
 } from "lucide-react";
+import { ItemQuickPeekModal } from "./components/ItemQuickPeekModal";
+import { applyThemePreference, nextThemePreference, readStoredTheme, type ThemePreference } from "./lib/theme";
 import {
   excalibur2Checkpoints,
   excalibur2CollectionCompatibility,
@@ -268,13 +273,15 @@ function App() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [profileName, setProfileName] = useState("");
   const [profileMessage, setProfileMessage] = useState("");
+  const [themePref, setThemePref] = useState<ThemePreference>(() => readStoredTheme());
   const [searchOpen, setSearchOpen] = useState(false);
+  const [quickPeekItem, setQuickPeekItem] = useState<string | null>(null);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [requestedChapter, setRequestedChapter] = useState<{ id: string; sectionId?: string; stepId?: string; nonce: number } | null>(null);
   const [referenceDeepLink, setReferenceDeepLink] = useState<ReferenceDeepLink | null>(null);
   const [missablesFilterRequest, setMissablesFilterRequest] = useState<{ query: string; nonce: number } | null>(null);
   const [achievementsFilterRequest, setAchievementsFilterRequest] = useState<{ query: string; nonce: number } | null>(null);
-  const [pendingGateReview, setPendingGateReview] = useState<{ profileId: string; targetAreaId: string; records: MissableRecord[] } | null>(null);
+  const [pendingGateReview, setPendingGateReview] = useState<{ profileId: string; targetAreaId: string; records: MissableRecord[]; openOnConfirm?: boolean } | null>(null);
   const [pendingAteChoice, setPendingAteChoice] = useState<{ groupObjectiveId: string; events: typeof activeTimeEvents } | null>(null);
   const importInput = useRef<HTMLInputElement>(null);
   const searchTriggerRef = useRef<HTMLButtonElement>(null);
@@ -289,6 +296,15 @@ function App() {
       // Keep the guide usable if browser storage is unavailable; export remains available.
     }
   }, [library]);
+
+  useEffect(() => {
+    applyThemePreference(themePref);
+    if (themePref !== "system" || typeof window.matchMedia !== "function") return;
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const onChange = () => applyThemePreference("system");
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, [themePref]);
 
   useEffect(() => {
     const handleHash = () => setView(readView());
@@ -416,16 +432,18 @@ function App() {
     }));
   };
 
-  const requestCurrentAreaChange = (targetAreaId: string | null) => {
+  const requestCurrentAreaChange = (targetAreaId: string | null, options?: { openOnAdvance?: boolean }) => {
     const currentAreaId = activeProfile.currentAreaId;
     if (!targetAreaId || !currentAreaId) {
       updateProfile({ currentAreaId: targetAreaId });
+      if (targetAreaId && options?.openOnAdvance) openChapter(targetAreaId);
       return;
     }
     const currentIndex = guideChapterSequence.indexOf(currentAreaId);
     const targetIndex = guideChapterSequence.indexOf(targetAreaId);
     if (targetIndex <= currentIndex || currentIndex < 0 || targetIndex < 0) {
       updateProfile({ currentAreaId: targetAreaId });
+      if (options?.openOnAdvance) openChapter(targetAreaId);
       return;
     }
     const gateRecords = cutoffWarningsForAdvance(
@@ -436,8 +454,12 @@ function App() {
       (objectiveId) => objectiveIsComplete(activeProfile, objectiveId),
       (warningId) => activeProfile.acknowledgedWarnings[warningId]?.complete === true,
     );
-    if (gateRecords.length > 0) setPendingGateReview({ profileId: activeProfile.id, targetAreaId, records: gateRecords });
-    else updateProfile({ currentAreaId: targetAreaId });
+    if (gateRecords.length > 0) {
+      setPendingGateReview({ profileId: activeProfile.id, targetAreaId, records: gateRecords, openOnConfirm: options?.openOnAdvance });
+    } else {
+      updateProfile({ currentAreaId: targetAreaId });
+      if (options?.openOnAdvance) openChapter(targetAreaId);
+    }
   };
 
   const acknowledgeWarning = (warningId: string) => {
@@ -451,7 +473,7 @@ function App() {
 
   const acknowledgeGateAndContinue = () => {
     if (!pendingGateReview) return;
-    const { profileId, targetAreaId, records } = pendingGateReview;
+    const { profileId, targetAreaId, records, openOnConfirm } = pendingGateReview;
     const now = Date.now();
     setLibrary((current) => ({
       ...current,
@@ -465,6 +487,7 @@ function App() {
       }),
     }));
     setPendingGateReview(null);
+    if (openOnConfirm) openChapter(targetAreaId);
   };
 
   const addProfile = () => {
@@ -692,6 +715,16 @@ function App() {
               </select>
               <ChevronDown size={15} aria-hidden="true" />
             </label>
+            <button
+              type="button"
+              className="theme-toggle-btn"
+              onClick={() => setThemePref((curr) => nextThemePreference(curr))}
+              aria-label={`Theme: ${themePref}. Switch to ${nextThemePreference(themePref)} theme`}
+              title={`Theme: ${themePref} (click for ${nextThemePreference(themePref)})`}
+            >
+              {themePref === "dark" ? <Moon size={15} aria-hidden="true" /> : themePref === "light" ? <Sun size={15} aria-hidden="true" /> : <Monitor size={15} aria-hidden="true" />}
+              <span className="theme-toggle-label">{themePref === "dark" ? "Dark" : themePref === "light" ? "Light" : "Auto"}</span>
+            </button>
             <CloudSyncControl sync={sync} />
           </div>
         </header>
@@ -727,7 +760,16 @@ function App() {
             onImport={() => importInput.current?.click()}
           />}
           {view === "route" && <RouteMap profile={activeProfile} onOpenChapter={openChapter} onSetCurrentArea={requestCurrentAreaChange} />}
-          {view === "walkthrough" && <Walkthrough profile={activeProfile} requestedChapter={requestedChapter} onNavigate={navigate} onToggleObjective={toggleObjective} onSetCurrentArea={requestCurrentAreaChange} onAcknowledgeWarning={acknowledgeWarning} />}
+          {view === "walkthrough" && <Walkthrough
+            profile={activeProfile}
+            requestedChapter={requestedChapter}
+            onNavigate={navigate}
+            onToggleObjective={toggleObjective}
+            onSetCurrentArea={requestCurrentAreaChange}
+            onCompleteChapterAndContinue={(nextId) => requestCurrentAreaChange(nextId, { openOnAdvance: true })}
+            onPeekItem={setQuickPeekItem}
+            onAcknowledgeWarning={acknowledgeWarning}
+          />}
           {view === "ates" && <AteTracker profile={activeProfile} onToggle={toggleObjective} onOpenChapter={openChapter} />}
           {view === "missables" && <Missables profile={activeProfile} initialQuery={missablesFilterRequest?.query} queryNonce={missablesFilterRequest?.nonce} onToggle={toggleObjective} onAcknowledgeWarning={acknowledgeWarning} onOpenChapter={openChapter} />}
           {view === "achievements" && <Suspense fallback={<div role="status"><PageHeading eyebrow="PLATFORM GOALS" title="Achievements" lead="Loading platform achievement criteria…" /></div>}><AchievementsView profile={activeProfile} platform={activeProfile.platform} onPlatformChange={(platform) => updateProfile({ platform })} onToggle={toggleObjective} onOpenChapter={openChapter} onOpenAteTracker={() => navigate("ates")} initialQuery={achievementsFilterRequest?.query} queryNonce={achievementsFilterRequest?.nonce} /></Suspense>}
@@ -767,6 +809,14 @@ function App() {
           requestAnimationFrame(() => searchTriggerRef.current?.focus());
         }}
         onSelectTarget={handleSelectSearchTarget}
+      />
+      <ItemQuickPeekModal
+        itemName={quickPeekItem}
+        onClose={() => setQuickPeekItem(null)}
+        onOpenInGlossary={(name) => {
+          setQuickPeekItem(null);
+          handleSelectSearchTarget({ view: "reference", refSection: "items", query: name });
+        }}
       />
       {showScrollTop && (
         <button
@@ -1023,56 +1073,15 @@ function Overview({
     <>
       <div className="page-heading page-heading-spread">
         <div>
-          <div className="eyebrow"><span className="eyebrow-line" /> PLAYTHROUGH SETUP</div>
+          <div className="eyebrow"><span className="eyebrow-line" /> ACTIVE PLAYTHROUGH</div>
           <h1>Your journey</h1>
-          <p className="page-lead">Choose a goal and version, then update your current area. The guide will show the cutoffs that still lie ahead.</p>
+          <p className="page-lead">Jump right back into the walkthrough, watch your next cutoff warning, and adjust run rules below whenever needed.</p>
         </div>
         <div className="overview-profile-tools">
           <label className="overview-profile-select"><span className="label-muted">ACTIVE PROFILE</span><select value={activeProfileId} onChange={(event) => onProfileChange(event.target.value)}>{profiles.map((item) => <option value={item.id} key={item.id}>{profileOptionLabel(item, profiles)}</option>)}</select></label>
           <div className="local-state"><span className="local-state-dot" /> Saved on this device</div>
         </div>
       </div>
-
-      <section className="setup-band" aria-labelledby="setup-title">
-        <div className="setup-copy">
-          <div className="setup-index">01 / RUN PROFILE</div>
-          <h2 id="setup-title">Set the rules for this save.</h2>
-          <p>Completion goals and route constraints stay with each playthrough profile.</p>
-        </div>
-        <div className="setup-controls">
-          <label className="field-label" htmlFor="goal-profile">Completion goal</label>
-          <select id="goal-profile" value={profile.goal} onChange={(event) => onGoalChange(event.target.value as GoalProfile)}>
-            {Object.entries(goalLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-          </select>
-          <label className="field-label" htmlFor="route-choice">Route</label>
-          <select id="route-choice" value={profile.route} onChange={(event) => onRouteChange(event.target.value as RouteChoice)}>
-            {Object.entries(routeLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-          </select>
-          <label className="field-label" htmlFor="platform-choice">Game version</label>
-          <select id="platform-choice" value={profile.platform} onChange={(event) => onPlatformChange(event.target.value as PlatformChoice)}>
-            {platformOptions(profile.platform).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-          </select>
-          {profile.goal === "custom" && <fieldset className="custom-goal-categories" aria-describedby="custom-goal-help custom-goal-count">
-            <legend>Categories included in this profile</legend>
-            <p id="custom-goal-help">Selected categories control this profile's checklist objectives and missable warnings. Walkthrough instructions remain available. Shared objectives stay included when any of their categories is selected. The count reflects all modeled objectives matching your selected categories across Discs I–IV.</p>
-            <div className="custom-category-grid">
-              {objectiveCategoryOptions.map((category) => <label className="custom-category-option" key={category.id}>
-                <input
-                  type="checkbox"
-                  checked={profile.customCategories.includes(category.id)}
-                  onChange={() => onToggleCustomCategory(category.id)}
-                />
-                <span><strong>{category.label}</strong><small>{category.description}</small></span>
-              </label>)}
-            </div>
-            <p id="custom-goal-count" className="custom-goal-count" aria-live="polite" aria-atomic="true">
-              {profile.customCategories.length} of {objectiveCategories.length} categories selected · {customObjectiveCount} objective{customObjectiveCount === 1 ? "" : "s"} included.
-            </p>
-            {profile.customCategories.includes("achievement") && profile.platform === "unselected" && <p className="custom-goal-platform-note" role="status">Choose a game version above to include platform-specific achievement criteria. Until then, those criteria and Movie Critic-only scene tracking are excluded. {profile.customCategories.includes("side-content") ? "ATE scenes remain included through Side Content." : "Select Side Content to track ATE scenes independently."}</p>}
-            {noCustomCategories && <p className="custom-goal-empty" role="status">No categories are selected, so this profile has no applicable checklist objectives or missable warnings.</p>}
-          </fieldset>}
-        </div>
-      </section>
 
       <div className="overview-grid">
         <section className="work-panel current-run" aria-labelledby="run-heading">
@@ -1179,6 +1188,47 @@ function Overview({
           {!noCustomCategories && <button className="risk-link" onClick={() => onNavigate("missables")}>Review {pendingMissableRecords.length} applicable missable objective{pendingMissableRecords.length === 1 ? "" : "s"} <span aria-hidden="true">→</span></button>}
         </aside>
       </div>
+
+      <section className="setup-band" aria-labelledby="setup-title">
+        <div className="setup-copy">
+          <div className="setup-index">RUN PROFILE SETTINGS</div>
+          <h2 id="setup-title">Rules for this save.</h2>
+          <p>Completion goals, route constraints, and game version stay saved with each playthrough profile.</p>
+        </div>
+        <div className="setup-controls">
+          <label className="field-label" htmlFor="goal-profile">Completion goal</label>
+          <select id="goal-profile" value={profile.goal} onChange={(event) => onGoalChange(event.target.value as GoalProfile)}>
+            {Object.entries(goalLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          </select>
+          <label className="field-label" htmlFor="route-choice">Route</label>
+          <select id="route-choice" value={profile.route} onChange={(event) => onRouteChange(event.target.value as RouteChoice)}>
+            {Object.entries(routeLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          </select>
+          <label className="field-label" htmlFor="platform-choice">Game version</label>
+          <select id="platform-choice" value={profile.platform} onChange={(event) => onPlatformChange(event.target.value as PlatformChoice)}>
+            {platformOptions(profile.platform).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          </select>
+          {profile.goal === "custom" && <fieldset className="custom-goal-categories" aria-describedby="custom-goal-help custom-goal-count">
+            <legend>Categories included in this profile</legend>
+            <p id="custom-goal-help">Selected categories control this profile's checklist objectives and missable warnings. Walkthrough instructions remain available. Shared objectives stay included when any of their categories is selected. The count reflects all matching objectives across Discs I–IV.</p>
+            <div className="custom-category-grid">
+              {objectiveCategoryOptions.map((category) => <label className="custom-category-option" key={category.id}>
+                <input
+                  type="checkbox"
+                  checked={profile.customCategories.includes(category.id)}
+                  onChange={() => onToggleCustomCategory(category.id)}
+                />
+                <span><strong>{category.label}</strong><small>{category.description}</small></span>
+              </label>)}
+            </div>
+            <p id="custom-goal-count" className="custom-goal-count" aria-live="polite" aria-atomic="true">
+              {profile.customCategories.length} of {objectiveCategories.length} categories selected · {customObjectiveCount} objective{customObjectiveCount === 1 ? "" : "s"} included.
+            </p>
+            {profile.customCategories.includes("achievement") && profile.platform === "unselected" && <p className="custom-goal-platform-note" role="status">Choose a game version above to include platform-specific achievement criteria. Until then, those criteria and Movie Critic-only scene tracking are excluded. {profile.customCategories.includes("side-content") ? "ATE scenes remain included through Side Content." : "Select Side Content to track ATE scenes independently."}</p>}
+            {noCustomCategories && <p className="custom-goal-empty" role="status">No categories are selected, so this profile has no applicable checklist objectives or missable warnings.</p>}
+          </fieldset>}
+        </div>
+      </section>
 
       <section className="profile-tools" aria-labelledby="profiles-title">
         <div className="profile-tools-copy"><div className="eyebrow">PLAYTHROUGH PROFILES</div><h2 id="profiles-title">Keep separate saves apart.</h2><p>{profileCount} profile{profileCount === 1 ? "" : "s"} on this device. Sign in from the header to sync across devices when Firebase is configured.</p></div>
@@ -1570,12 +1620,14 @@ function RouteMap({ profile, onOpenChapter, onSetCurrentArea }: {
   </>;
 }
 
-function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective, onSetCurrentArea, onAcknowledgeWarning }: {
+function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective, onSetCurrentArea, onCompleteChapterAndContinue, onPeekItem, onAcknowledgeWarning }: {
   profile: PlaythroughProfile;
   requestedChapter: { id: string; sectionId?: string; stepId?: string; nonce: number } | null;
   onNavigate: (view: View) => void;
   onToggleObjective: (id: string) => void;
   onSetCurrentArea: (areaId: string) => void;
+  onCompleteChapterAndContinue: (nextChapterId: string) => void;
+  onPeekItem: (itemName: string) => void;
   onAcknowledgeWarning: (warningId: string) => void;
 }) {
   const initialArea = guideAreas.find((area) => area.id === (requestedChapter?.id ?? profile.currentAreaId)) ?? guideAreas[0];
@@ -1690,6 +1742,19 @@ function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective,
     }
     return total > 0 ? { done, total } : null;
   }, [activeInline, profile.marks]);
+
+  const lastStepIdByObjective = useMemo(() => {
+    const map = new globalThis.Map<string, string>();
+    if (!activeChapter) return map;
+    for (const section of activeChapter.sections) {
+      for (const step of section.steps) {
+        for (const id of step.objectiveIds ?? []) {
+          map.set(id, step.id);
+        }
+      }
+    }
+    return map;
+  }, [activeChapter]);
 
   const jumpToChapter = (chapterId: string) => {
     const targetArea = guideAreas.find((candidate) => candidate.id === chapterId);
@@ -1892,31 +1957,44 @@ function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective,
                         pools={sectionInline.areaPools}
                         isMarked={isInlineMarked}
                         onToggleMark={onToggleObjective}
+                        onPeekItem={onPeekItem}
                       />
                     )}
 
                     {section.preparationGuidance && (
-                      <div className="chapter-preparation-guidance enemy-preparation-guidance">
-                        <h4>Preparation</h4>
-                        {(section.preparationGuidance.suggestedLevelRange || formatPlayerText(section.preparationGuidance.levelRationale)) && (
-                          <p>
-                            {section.preparationGuidance.suggestedLevelRange && (
-                              <><strong>Suggested level:</strong> Lv. {section.preparationGuidance.suggestedLevelRange.min}–{section.preparationGuidance.suggestedLevelRange.max}{section.preparationGuidance.suggestedLevelSubject ? ` for ${section.preparationGuidance.suggestedLevelSubject}` : ""}. </>
-                            )}
-                            {formatPlayerText(section.preparationGuidance.levelRationale) && (
-                              <><strong>Party level:</strong> {formatPlayerText(section.preparationGuidance.levelRationale)}</>
-                            )}
-                          </p>
-                        )}
-                        {formatPlayerText(section.preparationGuidance.difficultyAssessment) && <p><strong>Encounter profile:</strong> {formatPlayerText(section.preparationGuidance.difficultyAssessment)}</p>}
-                        {formatPlayerText(section.preparationGuidance.optionalGrinding) && <p><strong>Grinding:</strong> {formatPlayerText(section.preparationGuidance.optionalGrinding)}</p>}
-                        {formatPlayerText(section.preparationGuidance.setupAdvice) && <p><strong>Setup:</strong> {formatPlayerText(section.preparationGuidance.setupAdvice)}</p>}
-                      </div>
+                      <details className="wt-inline-collapsible wt-prep-disclosure">
+                        <summary className="wt-inline-collapsible-summary">
+                          <span className="wt-inline-kicker">Prep &amp; Level Tips</span>
+                          <span className="wt-inline-preview">
+                            {section.preparationGuidance.suggestedLevelRange
+                              ? `Suggested Lv. ${section.preparationGuidance.suggestedLevelRange.min}–${section.preparationGuidance.suggestedLevelRange.max}${section.preparationGuidance.suggestedLevelSubject ? ` (${section.preparationGuidance.suggestedLevelSubject})` : ""}`
+                              : "Party setup, encounter difficulty, and grinding notes"}
+                          </span>
+                        </summary>
+                        <div className="wt-prep-body">
+                          {(section.preparationGuidance.suggestedLevelRange || formatPlayerText(section.preparationGuidance.levelRationale)) && (
+                            <p>
+                              {section.preparationGuidance.suggestedLevelRange && (
+                                <><strong>Suggested level:</strong> Lv. {section.preparationGuidance.suggestedLevelRange.min}–{section.preparationGuidance.suggestedLevelRange.max}{section.preparationGuidance.suggestedLevelSubject ? ` for ${section.preparationGuidance.suggestedLevelSubject}` : ""}. </>
+                              )}
+                              {formatPlayerText(section.preparationGuidance.levelRationale) && (
+                                <><strong>Party level:</strong> {formatPlayerText(section.preparationGuidance.levelRationale)}</>
+                              )}
+                            </p>
+                          )}
+                          {formatPlayerText(section.preparationGuidance.difficultyAssessment) && <p><strong>Encounter profile:</strong> {formatPlayerText(section.preparationGuidance.difficultyAssessment)}</p>}
+                          {formatPlayerText(section.preparationGuidance.optionalGrinding) && <p><strong>Grinding:</strong> {formatPlayerText(section.preparationGuidance.optionalGrinding)}</p>}
+                          {formatPlayerText(section.preparationGuidance.setupAdvice) && <p><strong>Setup:</strong> {formatPlayerText(section.preparationGuidance.setupAdvice)}</p>}
+                        </div>
+                      </details>
                     )}
 
                     <ol className="walkthrough-steps">
                       {section.steps.map((step) => {
-                        const linkedObjectives = (step.objectiveIds ?? []).map((id) => objectives.find((objective) => objective.id === id)).filter((objective) => objective && objectiveAppliesToProfile(objective, profile));
+                        const linkedObjectives = (step.objectiveIds ?? [])
+                          .filter((id) => lastStepIdByObjective.get(id) === step.id)
+                          .map((id) => objectives.find((objective) => objective.id === id))
+                          .filter((objective) => objective && objectiveAppliesToProfile(objective, profile));
                         const detailText = formatPlayerText(step.detail);
                         const stepTreasures = sectionInline?.treasures.filter((entry) => entry.stepId === step.id) ?? [];
                         const stepAtes = sectionInline?.ates.filter((entry) => entry.stepId === step.id) ?? [];
@@ -1973,6 +2051,7 @@ function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective,
                             synthesis={stepSynth}
                             isMarked={isInlineMarked}
                             onToggleMark={onToggleObjective}
+                            onPeekItem={onPeekItem}
                           />
                         </li>;
                       })}
@@ -1989,17 +2068,20 @@ function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective,
                           treasures={sectionInline.treasures.filter((entry) => !entry.stepId)}
                           isMarked={isInlineMarked}
                           onToggleMark={onToggleObjective}
+                          onPeekItem={onPeekItem}
                         />
                         <InlineBossBlock
                           encounters={sectionInline.bossEncounters.filter((entry) => !entry.stepId)}
                           isMarked={isInlineMarked}
                           onToggleMark={onToggleObjective}
+                          onPeekItem={onPeekItem}
                         />
                         <InlineShopsAndSynthesisBlock
                           shops={sectionInline.shops.filter((entry) => !entry.stepId)}
                           synthesis={sectionInline.synthesis.filter((entry) => !entry.stepId)}
                           isMarked={isInlineMarked}
                           onToggleMark={onToggleObjective}
+                          onPeekItem={onPeekItem}
                         />
                       </>
                     )}
@@ -2011,7 +2093,15 @@ function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective,
             {(prevArea || nextArea) && (
               <nav className="walkthrough-chapter-nav" aria-label="Adjacent walkthrough chapters">
                 {prevArea ? <button type="button" className="secondary-button" onClick={() => jumpToChapter(prevArea.id)}>← {prevArea.title}</button> : <span />}
-                {nextArea ? <button type="button" className="secondary-button" onClick={() => jumpToChapter(nextArea.id)}>{nextArea.title} →</button> : <span />}
+                {nextArea ? (
+                  <div className="wt-next-actions">
+                    <button type="button" className="secondary-button" onClick={() => jumpToChapter(nextArea.id)}>Preview {nextArea.title} →</button>
+                    <button type="button" className="overview-continue-btn" onClick={() => onCompleteChapterAndContinue(nextArea.id)}>
+                      <Check size={15} aria-hidden="true" />
+                      <span>Complete &amp; continue to {nextArea.title} →</span>
+                    </button>
+                  </div>
+                ) : <span />}
               </nav>
             )}
           </article>

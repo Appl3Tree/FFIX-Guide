@@ -28,10 +28,27 @@ const shopKindLabels: Record<string, string> = {
   auction: "Auction",
 };
 
-export function InlineAreaEnemiesBlock({ pools, isMarked, onToggleMark }: {
+function ItemNameTrigger({ name, suffix, onPeekItem }: { name: string; suffix?: string; onPeekItem?: (itemName: string) => void }) {
+  if (!onPeekItem) {
+    return <span className="wt-item-label">{name}{suffix ?? ""}</span>;
+  }
+  return (
+    <button
+      type="button"
+      className="wt-item-peek-btn"
+      onClick={() => onPeekItem(name)}
+      title={`Quick-peek ${name}`}
+    >
+      {name}{suffix ?? ""}
+    </button>
+  );
+}
+
+export function InlineAreaEnemiesBlock({ pools, isMarked, onToggleMark, onPeekItem }: {
   pools: InlineAreaEnemyPool[];
   isMarked: (markId: string) => boolean;
   onToggleMark: (markId: string) => void;
+  onPeekItem?: (itemName: string) => void;
 }) {
   if (pools.length === 0) return null;
   const uniqueById = new Map<string, InlineAreaEnemyPool["enemies"][number]>();
@@ -80,17 +97,28 @@ export function InlineAreaEnemiesBlock({ pools, isMarked, onToggleMark }: {
                       {enemy.steals.map((steal) => {
                         const stolen = isMarked(steal.markId);
                         return (
-                          <label className={stolen ? "wt-steal-pill done" : "wt-steal-pill"} key={steal.markId}>
-                            <input type="checkbox" checked={stolen} onChange={() => onToggleMark(steal.markId)} />
-                            <span>{steal.itemName}</span>
-                          </label>
+                          <div className={stolen ? "wt-steal-pill done" : "wt-steal-pill"} key={steal.markId}>
+                            <input
+                              type="checkbox"
+                              checked={stolen}
+                              aria-label={`Mark ${steal.itemName} stolen from ${enemy.name}`}
+                              onChange={() => onToggleMark(steal.markId)}
+                            />
+                            <ItemNameTrigger name={steal.itemName} onPeekItem={onPeekItem} />
+                          </div>
                         );
                       })}
                     </div>
                   ) : null}
                   {enemy.drops.length > 0 ? (
                     <span className="wt-drop-line">
-                      <span className="wt-loot-label">Drop:</span> {enemy.drops.map((drop) => drop.itemName).join(", ")}
+                      <span className="wt-loot-label">Drop:</span>{" "}
+                      {enemy.drops.map((drop, idx) => (
+                        <span key={`${drop.itemName}-${idx}`}>
+                          {idx > 0 ? ", " : ""}
+                          <ItemNameTrigger name={drop.itemName} onPeekItem={onPeekItem} />
+                        </span>
+                      ))}
                     </span>
                   ) : null}
                 </div>
@@ -103,10 +131,11 @@ export function InlineAreaEnemiesBlock({ pools, isMarked, onToggleMark }: {
   );
 }
 
-export function InlineTreasuresBlock({ treasures, isMarked, onToggleMark, compact = false }: {
+export function InlineTreasuresBlock({ treasures, isMarked, onToggleMark, onPeekItem, compact = false }: {
   treasures: InlineTreasureEntry[];
   isMarked: (markId: string) => boolean;
   onToggleMark: (markId: string) => void;
+  onPeekItem?: (itemName: string) => void;
   compact?: boolean;
 }) {
   const [collapsed, setCollapsed] = useState(false);
@@ -135,12 +164,20 @@ export function InlineTreasuresBlock({ treasures, isMarked, onToggleMark, compac
           {treasures.map((entry) => {
             const done = isMarked(entry.markId);
             const locationText = formatPlayerText(entry.location ?? entry.conditions);
+            const qtySuffix = entry.quantity && entry.quantity > 1 ? ` ×${entry.quantity}` : "";
             return (
-              <label className={done ? "wt-treasure-item done" : "wt-treasure-item"} key={entry.markId}>
-                <input type="checkbox" checked={done} onChange={() => onToggleMark(entry.markId)} />
+              <div className={done ? "wt-treasure-item done" : "wt-treasure-item"} key={entry.markId}>
+                <input
+                  type="checkbox"
+                  checked={done}
+                  aria-label={`Mark ${entry.itemName}${qtySuffix} collected`}
+                  onChange={() => onToggleMark(entry.markId)}
+                />
                 <span className="wt-treasure-copy">
                   <span className="wt-treasure-top">
-                    <strong>{entry.itemName}{entry.quantity && entry.quantity > 1 ? ` ×${entry.quantity}` : ""}</strong>
+                    <strong className="wt-treasure-name">
+                      <ItemNameTrigger name={entry.itemName} suffix={qtySuffix} onPeekItem={onPeekItem} />
+                    </strong>
                     <span className="wt-badge">{treasureMethodLabels[entry.method] ?? entry.method}</span>
                     {entry.availability === "one-time" || entry.availability === "limited-window" ? (
                       <span className="wt-badge wt-badge-warn">Missable</span>
@@ -148,7 +185,7 @@ export function InlineTreasuresBlock({ treasures, isMarked, onToggleMark, compac
                   </span>
                   {locationText ? <span className="wt-treasure-loc">{locationText}</span> : null}
                 </span>
-              </label>
+              </div>
             );
           })}
         </div>
@@ -210,10 +247,11 @@ export function InlineAtesBlock({ ates, isMarked, onToggleMark, compact = false 
   );
 }
 
-export function InlineBossBlock({ encounters, isMarked, onToggleMark }: {
+export function InlineBossBlock({ encounters, isMarked, onToggleMark, onPeekItem }: {
   encounters: InlineBossEncounter[];
   isMarked: (markId: string) => boolean;
   onToggleMark: (markId: string) => void;
+  onPeekItem?: (itemName: string) => void;
 }) {
   if (encounters.length === 0) return null;
   return (
@@ -273,11 +311,16 @@ export function InlineBossBlock({ encounters, isMarked, onToggleMark }: {
                           {enemy.steals.map((steal) => {
                             const stolen = isMarked(steal.markId);
                             return (
-                              <label className={stolen ? "wt-steal-pill done" : "wt-steal-pill"} key={steal.markId}>
-                                <input type="checkbox" checked={stolen} onChange={() => onToggleMark(steal.markId)} />
-                                <span>{steal.itemName}</span>
+                              <div className={stolen ? "wt-steal-pill done" : "wt-steal-pill"} key={steal.markId}>
+                                <input
+                                  type="checkbox"
+                                  checked={stolen}
+                                  aria-label={`Mark ${steal.itemName} stolen from ${enemy.name}`}
+                                  onChange={() => onToggleMark(steal.markId)}
+                                />
+                                <ItemNameTrigger name={steal.itemName} onPeekItem={onPeekItem} />
                                 <small>{stealSlotLabels[steal.slot] ?? steal.slot}</small>
-                              </label>
+                              </div>
                             );
                           })}
                         </div>
@@ -285,7 +328,13 @@ export function InlineBossBlock({ encounters, isMarked, onToggleMark }: {
                     ) : null}
                     {enemy.drops.length > 0 ? (
                       <div className="wt-boss-drops">
-                        <span className="wt-loot-label">Drops:</span> {enemy.drops.map((drop) => drop.itemName).join(", ")}
+                        <span className="wt-loot-label">Drops:</span>{" "}
+                        {enemy.drops.map((drop, idx) => (
+                          <span key={`${drop.itemName}-${idx}`}>
+                            {idx > 0 ? ", " : ""}
+                            <ItemNameTrigger name={drop.itemName} onPeekItem={onPeekItem} />
+                          </span>
+                        ))}
                       </div>
                     ) : null}
                     {enemy.tactics && enemy.tactics.length > 0 ? (
@@ -312,11 +361,12 @@ export function InlineBossBlock({ encounters, isMarked, onToggleMark }: {
   );
 }
 
-export function InlineShopsAndSynthesisBlock({ shops, synthesis, isMarked, onToggleMark }: {
+export function InlineShopsAndSynthesisBlock({ shops, synthesis, isMarked, onToggleMark, onPeekItem }: {
   shops: InlineShopGroup[];
   synthesis: InlineSynthesisGroup[];
   isMarked: (markId: string) => boolean;
   onToggleMark: (markId: string) => void;
+  onPeekItem?: (itemName: string) => void;
 }) {
   if (shops.length === 0 && synthesis.length === 0) return null;
   return (
@@ -337,12 +387,19 @@ export function InlineShopsAndSynthesisBlock({ shops, synthesis, isMarked, onTog
               {shop.items.map((item) => {
                 const done = isMarked(item.markId);
                 return (
-                  <label className={done ? "wt-shop-item done" : "wt-shop-item"} key={item.pathId}>
-                    <input type="checkbox" checked={done} onChange={() => onToggleMark(item.markId)} />
-                    <span className="wt-shop-item-name">{item.itemName}</span>
+                  <div className={done ? "wt-shop-item done" : "wt-shop-item"} key={item.pathId}>
+                    <input
+                      type="checkbox"
+                      checked={done}
+                      aria-label={`Mark ${item.itemName} purchased`}
+                      onChange={() => onToggleMark(item.markId)}
+                    />
+                    <span className="wt-shop-item-name">
+                      <ItemNameTrigger name={item.itemName} onPeekItem={onPeekItem} />
+                    </span>
                     {item.isFirstAppearance ? <span className="wt-badge wt-badge-new">New</span> : null}
                     {item.price ? <span className="wt-shop-price">{item.price}</span> : null}
-                  </label>
+                  </div>
                 );
               })}
             </div>
@@ -365,17 +422,24 @@ export function InlineShopsAndSynthesisBlock({ shops, synthesis, isMarked, onTog
               {hub.recipes.map((recipe) => {
                 const done = isMarked(recipe.markId);
                 return (
-                  <label className={done ? "wt-synth-item done" : "wt-synth-item"} key={recipe.recipeId}>
-                    <input type="checkbox" checked={done} onChange={() => onToggleMark(recipe.markId)} />
+                  <div className={done ? "wt-synth-item done" : "wt-synth-item"} key={recipe.recipeId}>
+                    <input
+                      type="checkbox"
+                      checked={done}
+                      aria-label={`Mark ${recipe.resultName} synthesized`}
+                      onChange={() => onToggleMark(recipe.markId)}
+                    />
                     <span className="wt-synth-copy">
                       <span className="wt-synth-top">
-                        <strong>{recipe.resultName}</strong>
+                        <strong>
+                          <ItemNameTrigger name={recipe.resultName} onPeekItem={onPeekItem} />
+                        </strong>
                         {recipe.isFirstAppearance ? <span className="wt-badge wt-badge-new">New</span> : null}
                         {recipe.price ? <span className="wt-shop-price">{recipe.price}</span> : null}
                       </span>
                       <span className="wt-synth-ing">{recipe.ingredients}</span>
                     </span>
-                  </label>
+                  </div>
                 );
               })}
             </div>
@@ -394,6 +458,7 @@ export function WalkthroughStepAttachments({
   synthesis,
   isMarked,
   onToggleMark,
+  onPeekItem,
 }: {
   treasures: InlineTreasureEntry[];
   ates: InlineAteEntry[];
@@ -402,6 +467,7 @@ export function WalkthroughStepAttachments({
   synthesis: InlineSynthesisGroup[];
   isMarked: (markId: string) => boolean;
   onToggleMark: (markId: string) => void;
+  onPeekItem?: (itemName: string) => void;
 }) {
   if (
     treasures.length === 0
@@ -415,9 +481,9 @@ export function WalkthroughStepAttachments({
   return (
     <div className="wt-step-attachments">
       <InlineAtesBlock ates={ates} isMarked={isMarked} onToggleMark={onToggleMark} compact />
-      <InlineTreasuresBlock treasures={treasures} isMarked={isMarked} onToggleMark={onToggleMark} compact />
-      <InlineBossBlock encounters={bossEncounters} isMarked={isMarked} onToggleMark={onToggleMark} />
-      <InlineShopsAndSynthesisBlock shops={shops} synthesis={synthesis} isMarked={isMarked} onToggleMark={onToggleMark} />
+      <InlineTreasuresBlock treasures={treasures} isMarked={isMarked} onToggleMark={onToggleMark} onPeekItem={onPeekItem} compact />
+      <InlineBossBlock encounters={bossEncounters} isMarked={isMarked} onToggleMark={onToggleMark} onPeekItem={onPeekItem} />
+      <InlineShopsAndSynthesisBlock shops={shops} synthesis={synthesis} isMarked={isMarked} onToggleMark={onToggleMark} onPeekItem={onPeekItem} />
     </div>
   );
 }

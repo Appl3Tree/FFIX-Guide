@@ -58,9 +58,10 @@ try {
         const finalCommitSection = page.locator(".walkthrough-section").filter({
           has: page.getByRole("heading", { name: /Crystal World.*commit to the ending/ }),
         });
-        const finalCommitPanel = finalCommitSection.locator(".chapter-preparation-guidance");
-        await finalCommitPanel.waitFor({ state: "visible" });
-        const finalCommitText = await finalCommitPanel.textContent() ?? "";
+        const finalCommitPanel = finalCommitSection.locator(".wt-prep-disclosure");
+        await finalCommitPanel.locator(":scope > summary").click();
+        await finalCommitPanel.locator(".wt-prep-body").waitFor({ state: "visible" });
+        const finalCommitText = await finalCommitPanel.locator(".wt-prep-body").textContent() ?? "";
         const finalCommitLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
         const finalBattlePreparation = {
           visible: await finalCommitPanel.isVisible(),
@@ -76,9 +77,10 @@ try {
         const gizamalukeSection = page.locator(".walkthrough-section").filter({
           has: page.getByRole("heading", { name: /Sacred Room.*Gizamaluke/ }),
         });
-        const gizamalukePanel = gizamalukeSection.locator(".chapter-preparation-guidance");
-        await gizamalukePanel.waitFor({ state: "visible" });
-        const gizamalukeText = await gizamalukePanel.textContent() ?? "";
+        const gizamalukePanel = gizamalukeSection.locator(".wt-prep-disclosure");
+        await gizamalukePanel.locator(":scope > summary").click();
+        await gizamalukePanel.locator(".wt-prep-body").waitFor({ state: "visible" });
+        const gizamalukeText = await gizamalukePanel.locator(".wt-prep-body").textContent() ?? "";
         const gizamalukeLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
         const gizamalukePreparation = {
           visible: await gizamalukePanel.isVisible(),
@@ -93,9 +95,10 @@ try {
         const prisonCageSection = page.locator(".walkthrough-section").filter({
           has: page.getByRole("heading", { name: /Crash Site.*Prison Cages/ }),
         });
-        const prisonCagePanel = prisonCageSection.locator(".chapter-preparation-guidance");
-        await prisonCagePanel.waitFor({ state: "visible" });
-        const prisonCageText = await prisonCagePanel.textContent() ?? "";
+        const prisonCagePanel = prisonCageSection.locator(".wt-prep-disclosure");
+        await prisonCagePanel.locator(":scope > summary").click();
+        await prisonCagePanel.locator(".wt-prep-body").waitFor({ state: "visible" });
+        const prisonCageText = await prisonCagePanel.locator(".wt-prep-body").textContent() ?? "";
         const prisonCageLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
         const prisonCagePreparation = {
           visible: await prisonCagePanel.isVisible(),
@@ -112,9 +115,10 @@ try {
         const amdusiasSection = page.locator(".walkthrough-section").filter({
           has: page.getByRole("heading", { name: /Treno Weapon Shop.*Amdusias arena challenge/ }),
         });
-        const amdusiasPanel = amdusiasSection.locator(".chapter-preparation-guidance");
-        await amdusiasPanel.waitFor({ state: "visible" });
-        const amdusiasText = await amdusiasPanel.textContent() ?? "";
+        const amdusiasPanel = amdusiasSection.locator(".wt-prep-disclosure");
+        await amdusiasPanel.locator(":scope > summary").click();
+        await amdusiasPanel.locator(".wt-prep-body").waitFor({ state: "visible" });
+        const amdusiasText = await amdusiasPanel.locator(".wt-prep-body").textContent() ?? "";
         const amdusiasLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
         const amdusiasPreparation = {
           visible: await amdusiasPanel.isVisible(),
@@ -130,9 +134,10 @@ try {
         const departureSection = page.locator(".walkthrough-section").filter({
           has: page.getByRole("heading", { name: /Save before travelling to Shimmering Island/ }),
         });
-        const departurePanel = departureSection.locator(".chapter-preparation-guidance");
-        await departurePanel.waitFor({ state: "visible" });
-        const departureText = await departurePanel.textContent() ?? "";
+        const departurePanel = departureSection.locator(".wt-prep-disclosure");
+        await departurePanel.locator(":scope > summary").click();
+        await departurePanel.locator(".wt-prep-body").waitFor({ state: "visible" });
+        const departureText = await departurePanel.locator(".wt-prep-body").textContent() ?? "";
         const departureLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
         const departurePreparation = {
           visible: await departurePanel.isVisible(),
@@ -149,15 +154,14 @@ try {
         const itemPageRequests = [];
         itemIsolationPage.on("request", (request) => itemPageRequests.push(request.url()));
         await itemIsolationPage.goto(`${baseUrl}#reference`, { waitUntil: "networkidle" });
-        await itemIsolationPage.locator(".item-reference-index.reference-lazy-section > summary").click();
+        await itemIsolationPage.locator("#ref-tab-items").click();
         await itemIsolationPage.getByRole("textbox", { name: "Search items, routes, shops, enemies, or taught abilities" }).waitFor({ state: "visible" });
         await itemIsolationPage.waitForLoadState("networkidle");
         const itemRequestsBestiary = itemPageRequests.filter((url) =>
           url.includes("/src/data/enemies.ts") || /\/assets\/enemies-[^/]+\.js/.test(url),
         ).length;
         const itemRequestsComponent = itemPageRequests.filter((url) => url.includes("ItemAbilityReference")).length;
-        const abilitySummary = itemIsolationPage.locator(".equipment-ability-index.reference-lazy-section > summary");
-        await abilitySummary.click();
+        await itemIsolationPage.locator("#ref-tab-abilities").click();
         await itemIsolationPage.getByRole("textbox", { name: "Search ability, character, or equipment" }).waitFor({ state: "visible" });
         await itemIsolationPage.waitForLoadState("networkidle");
         const abilityRequestsComponent = itemPageRequests.filter((url) => url.includes("AbilityReference")).length;
@@ -181,7 +185,7 @@ try {
           if (request.url().includes("EnemyReference") || /\/assets\/enemies-[^/]+\.js/.test(request.url())) enemyReferenceModuleRequests += 1;
         });
         if (enemyReferenceModuleRequests !== 0) failureCount += 1;
-        await page.locator(".enemy-reference-index.reference-lazy-section > summary").click();
+        await page.locator("#ref-tab-enemies").click();
         const enemySearch = page.getByRole("searchbox", { name: "Search enemy records" });
         await enemySearch.waitFor({ state: "visible" });
         if (enemyReferenceModuleRequests === 0) failureCount += 1;
@@ -241,8 +245,9 @@ try {
         }
         console.log(JSON.stringify({ route, width, kieraTeacher }));
 
-        const summonIndex = page.locator(".summon-reference-index");
-        await summonIndex.locator(":scope > summary").click();
+        await page.locator("#ref-tab-abilities").click();
+        await page.locator(".ref-subtab-pill").filter({ hasText: "Summons" }).click();
+        const summonIndex = page.locator("#ref-panel-abilities");
         const summonSearch = page.getByRole("searchbox", { name: "Search summons by Eidolon, character, learning item, effect, or route" });
         await summonSearch.waitFor({ state: "visible" });
         await summonSearch.fill("Carbuncle");
@@ -287,7 +292,7 @@ try {
         console.log(JSON.stringify({ route, width, summonReference }));
 
         if (itemAbilityModuleRequests !== 0) failureCount += 1;
-        await page.locator(".item-reference-index.reference-lazy-section > summary").click();
+        await page.locator("#ref-tab-items").click();
         const itemSearch = page.getByRole("textbox", { name: "Search items, routes, shops, enemies, or taught abilities" });
         await itemSearch.waitFor({ state: "visible" });
         if (itemAbilityModuleRequests === 0) failureCount += 1;
@@ -336,7 +341,8 @@ try {
         }
         console.log(JSON.stringify({ route, width, categoryGuidance }));
 
-        await page.locator(".equipment-ability-index.reference-lazy-section > summary").click();
+        await page.locator("#ref-tab-abilities").click();
+        await page.locator(".ref-subtab-pill").filter({ hasText: "Support, Action" }).click();
         const abilitySearch = page.getByRole("textbox", { name: "Search ability, character, or equipment" });
         await abilitySearch.waitFor({ state: "visible" });
         await abilitySearch.fill("Zidane");
@@ -345,7 +351,8 @@ try {
         if (abilityEntries === 0 || abilityLayout.document > abilityLayout.viewport) failureCount += 1;
         console.log(JSON.stringify({ route, width, abilityEntries, ...abilityLayout }));
 
-        await page.locator(".tetra-master-card-index.reference-lazy-section > summary").click();
+        await page.locator("#ref-tab-minigames").click();
+        await page.locator(".ref-subtab-pill").filter({ hasText: "Tetra Master" }).click();
         await page.locator(".tetra-master-card-disclosure > summary").click();
         const cardSearch = page.getByRole("searchbox", { name: "Search Tetra Master card names, alternate names, numbers, routes, or opponents" });
         await cardSearch.waitFor({ state: "visible" });
@@ -965,21 +972,21 @@ try {
   const achFilteredCount = await uxPage.locator(".achievement-entry").count();
 
   await uxPage.goto(`${baseUrl}#reference`, { waitUntil: "networkidle" });
-  const synthSummary = uxPage.locator(".synthesis-reference-index.reference-lazy-section > summary");
-  await synthSummary.click();
+  await uxPage.locator("#ref-tab-shops").click();
+  await uxPage.locator(".ref-subtab-pill").filter({ hasText: "Synthesis Recipes" }).click();
   const synthSearch = uxPage.getByRole("searchbox", { name: "Search synthesis recipes by output item, ingredient, or shop" });
   await synthSearch.waitFor({ state: "visible" });
   await synthSearch.fill("Cotton Robe");
   const synthMatches = await uxPage.locator(".synthesis-recipe-entry").count();
   const synthHasCottonRobe = await uxPage.locator(".synthesis-recipe-name strong").getByText("Cotton Robe", { exact: true }).count() === 1;
-  await uxPage.locator(".shop-reference-index.reference-lazy-section > summary").click();
+  await uxPage.locator(".ref-subtab-pill").filter({ hasText: "Shops, Mogshops" }).click();
   await uxPage.getByRole("searchbox", { name: "Search shops, auction lots, or items for sale" }).waitFor({ state: "visible" });
-  await uxPage.locator(".shop-reference-index .synthesis-recipe-entry").first().waitFor({ state: "visible" });
-  const shopGroupCount = await uxPage.locator(".shop-reference-index .synthesis-recipe-entry").count();
-  await uxPage.locator(".treasure-reference-index.reference-lazy-section > summary").click();
+  await uxPage.locator("#ref-panel-shops .synthesis-recipe-entry").first().waitFor({ state: "visible" });
+  const shopGroupCount = await uxPage.locator("#ref-panel-shops .synthesis-recipe-entry").count();
+  await uxPage.locator("#ref-tab-treasures").click();
   await uxPage.getByRole("searchbox", { name: "Search chests and field pickups by item, location, or chapter" }).waitFor({ state: "visible" });
-  const treasureGroupCount = await uxPage.locator(".treasure-reference-index .synthesis-recipe-entry").count();
-  await uxPage.locator(".ragtime-reference-index.reference-lazy-section > summary").click();
+  const treasureGroupCount = await uxPage.locator("#ref-panel-treasures .synthesis-recipe-entry").count();
+  await uxPage.locator("#ref-tab-minigames").click();
   const ragtimeSearch = uxPage.getByRole("searchbox", { name: "Search Ragtime Mouse quiz statements" });
   await ragtimeSearch.waitFor({ state: "visible" });
   await ragtimeSearch.fill("Berkmea");
@@ -1000,8 +1007,17 @@ try {
   const maskedManBox = openingSection.locator(".wt-boss-card").filter({ hasText: "Masked Man" }).first();
   await maskedManBox.waitFor({ state: "visible" });
   const mageMasherPill = maskedManBox.locator(".wt-steal-pill").filter({ hasText: "Mage Masher" }).first();
-  await mageMasherPill.click();
+  await mageMasherPill.locator("input[type='checkbox']").click();
   const stealChecked = await mageMasherPill.locator("input[type='checkbox']").isChecked();
+  // Quick-Peek popover on clicking Mage Masher button (without affecting scroll or checkbox)
+  await mageMasherPill.locator(".wt-item-peek-btn").click();
+  await inlineWtPage.locator(".qpeek-ability-list").waitFor({ state: "visible" });
+  const quickPeekText = (await inlineWtPage.locator(".qpeek-dialog").textContent()) ?? "";
+  const quickPeekHasDetect = /Mage Masher/.test(quickPeekText) && /Detect/.test(quickPeekText);
+  await inlineWtPage.keyboard.press("Escape");
+  await inlineWtPage.locator(".qpeek-dialog").waitFor({ state: "hidden" });
+  // Deduplicated objective checkboxes in Alexandria (town-collectibles should appear only once, not 3x)
+  const townCollectiblesCheckCount = await inlineWtPage.locator(".chapter-objective").filter({ hasText: /Complete Alexandria's street, shop, and rooftop pickup sweep/i }).count();
   // Section 2 (Alexandria Town) interleaves each treasure directly beneath its room step (no section-end dump)
   const townSection = inlineWtPage.locator(".walkthrough-section").filter({ hasText: "Alexandria town" }).first();
   const step1Treasure = townSection.locator("#step-starting-street-potion .wt-treasure-item").first();
@@ -1010,8 +1026,8 @@ try {
   const step2HasMemorial = await townSection.locator("#step-memorial-square .wt-treasure-item").filter({ hasText: /Memorial Square/i }).count() === 1;
   const step7HasSquarePickups = await townSection.locator("#step-town-square-items .wt-treasure-item").count() === 3;
   const step8NoTrailingDump = await townSection.locator("#step-ticket-booth .wt-treasure-item").count() === 0;
-  const walkingOrderFirst = /Main Street/i.test(firstTownText) && step2HasMemorial && step7HasSquarePickups && step8NoTrailingDump;
-  await step1Treasure.click();
+  const walkingOrderFirst = /Main Street/i.test(firstTownText) && step2HasMemorial && step7HasSquarePickups && step8NoTrailingDump && quickPeekHasDetect && townCollectiblesCheckCount === 1;
+  await step1Treasure.locator("input[type='checkbox']").click();
   const treasureChecked = await step1Treasure.locator("input[type='checkbox']").isChecked();
   // Switch to Evil Forest: verify inline ATE box + Area Enemies collapsible bar
   await inlineWtPage.locator(".wt-chapter-pill").filter({ hasText: "Evil Forest" }).click();
@@ -1060,14 +1076,24 @@ try {
   await gsearchPage.locator(".searchbox-trigger").click();
   const gsearchInput = gsearchPage.getByRole("searchbox", { name: "Search across the entire FFIX guide" });
   await gsearchInput.waitFor({ state: "visible" });
+  // Verify category pills never squish even when 2,500+ results match a 1-letter query ("m")
+  await gsearchInput.fill("m");
+  await gsearchPage.locator(".gsearch-result-row").first().waitFor({ state: "visible" });
+  const searchTabsUnsquished = await gsearchPage.evaluate(`(() => {
+    const bar = document.querySelector(".gsearch-categories");
+    const pills = [...document.querySelectorAll(".gsearch-cat-pill")];
+    if (!bar || pills.length < 8) return false;
+    const barRect = bar.getBoundingClientRect();
+    return barRect.height >= 28 && pills.every((pill) => pill.getBoundingClientRect().height >= 22);
+  })()`);
   await gsearchInput.fill("Ozma");
   await gsearchPage.locator(".gsearch-result-row").first().waitFor({ state: "visible" });
   const ozmaFirstTitle = (await gsearchPage.locator(".gsearch-result-row strong").first().textContent()) ?? "";
   const modalAxe = await new AxeBuilder({ page: gsearchPage }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
   await gsearchPage.locator(".gsearch-result-row").first().click();
   await gsearchPage.locator(".breadcrumb strong").getByText("Reference", { exact: true }).waitFor({ state: "visible" });
-  await gsearchPage.locator(".enemy-reference-index[open]").waitFor({ state: "visible" });
-  const bestiarySearchInput = gsearchPage.locator(".enemy-reference-index input[type='search']").first();
+  await gsearchPage.locator("#ref-panel-enemies").waitFor({ state: "visible" });
+  const bestiarySearchInput = gsearchPage.locator("#ref-panel-enemies input[type='search']").first();
   await bestiarySearchInput.waitFor({ state: "visible" });
   const bestiaryPrefilled = await bestiarySearchInput.inputValue();
 
@@ -1081,11 +1107,12 @@ try {
   await gsearchPage.locator(".gsearch-result-row").first().click();
   await gsearchPage.locator(".breadcrumb strong").getByText("Walkthrough", { exact: true }).waitFor({ state: "visible" });
   const kainsLanceStepVisible = await gsearchPage.locator("#step-memoria-kains-lance-and-phantom").isVisible();
-  const gsearchPass = ozmaFirstTitle === "Ozma" && bestiaryPrefilled === "Ozma" && /TRUE \(O\)/.test(ragtimeResultText) && kainsLanceStepVisible && modalAxe.violations.length === 0;
+  const gsearchPass = searchTabsUnsquished && ozmaFirstTitle === "Ozma" && bestiaryPrefilled === "Ozma" && /TRUE \(O\)/.test(ragtimeResultText) && kainsLanceStepVisible && modalAxe.violations.length === 0;
   if (!gsearchPass) failureCount += 1;
   console.log(JSON.stringify({
     route: "global-search-command-palette",
     gsearchPass,
+    searchTabsUnsquished,
     ozmaFirstTitle,
     bestiaryPrefilled,
     ragtimeShowsTrue: /TRUE \(O\)/.test(ragtimeResultText),
@@ -1093,6 +1120,53 @@ try {
     axeViolations: modalAxe.violations.length,
   }));
   await gsearchPage.close();
+
+  // Dark mode + Overview hierarchy + Collections tracker + Complete-chapter-and-continue check
+  const darkAndPolishPage = await context.newPage();
+  await darkAndPolishPage.setViewportSize({ width: 1440, height: 900 });
+  await darkAndPolishPage.goto(`${baseUrl}#overview`, { waitUntil: "networkidle" });
+  const overviewGridAboveSetup = await darkAndPolishPage.evaluate(`(() => {
+    const grid = document.querySelector(".overview-grid")?.getBoundingClientRect();
+    const setup = document.querySelector(".setup-band")?.getBoundingClientRect();
+    return Boolean(grid && setup && grid.top < setup.top);
+  })()`);
+  await darkAndPolishPage.locator(".theme-toggle-btn").click(); // System -> Dark
+  const darkThemeApplied = await darkAndPolishPage.evaluate(`document.documentElement.dataset.theme === "dark"`);
+  const darkOverviewAxe = await new AxeBuilder({ page: darkAndPolishPage }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+  await darkAndPolishPage.locator(".overview-continue-btn").click();
+  await darkAndPolishPage.locator(".wt-boss-card").first().waitFor({ state: "visible" });
+  const darkWalkthroughAxe = await new AxeBuilder({ page: darkAndPolishPage }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+  await darkAndPolishPage.locator(".walkthrough-chapter-nav .overview-continue-btn").click();
+  await darkAndPolishPage.locator(".wt-chapter-title").getByText("Evil Forest", { exact: true }).waitFor({ state: "visible" });
+  const completeAndContinueWorked = true;
+  await darkAndPolishPage.goto(`${baseUrl}#reference`, { waitUntil: "networkidle" });
+  await darkAndPolishPage.locator(".collections-tracker").waitFor({ state: "visible" });
+  const collectionTabCount = await darkAndPolishPage.locator(".collections-pill").count();
+  await darkAndPolishPage.locator(".collections-row input[type='checkbox']").first().click({ force: true });
+  const collectionFirstChecked = await darkAndPolishPage.locator(".collections-row input[type='checkbox']").first().isChecked();
+  const darkReferenceAxe = await new AxeBuilder({ page: darkAndPolishPage }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+  await darkAndPolishPage.locator(".searchbox-trigger").click();
+  await darkAndPolishPage.getByRole("searchbox", { name: "Search across the entire FFIX guide" }).fill("m");
+  await darkAndPolishPage.locator(".gsearch-result-row").first().waitFor({ state: "visible" });
+  const darkSearchAxe = await new AxeBuilder({ page: darkAndPolishPage }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+  const darkPolishPass = overviewGridAboveSetup && darkThemeApplied && completeAndContinueWorked && collectionTabCount === 5 && collectionFirstChecked &&
+    darkOverviewAxe.violations.length === 0 && darkWalkthroughAxe.violations.length === 0 &&
+    darkReferenceAxe.violations.length === 0 && darkSearchAxe.violations.length === 0;
+  if (!darkPolishPass) failureCount += 1;
+  console.log(JSON.stringify({
+    route: "dark-mode-and-consumer-polish",
+    darkPolishPass,
+    overviewGridAboveSetup,
+    darkThemeApplied,
+    completeAndContinueWorked,
+    collectionTabCount,
+    collectionFirstChecked,
+    darkOverviewViolations: darkOverviewAxe.violations.map((v) => v.id),
+    darkWalkthroughViolations: darkWalkthroughAxe.violations.map((v) => v.id),
+    darkReferenceViolations: darkReferenceAxe.violations.map((v) => v.id),
+    darkSearchViolations: darkSearchAxe.violations.map((v) => v.id),
+  }));
+  await darkAndPolishPage.close();
 
   const playerFacingPage = await context.newPage();
   await playerFacingPage.setViewportSize({ width: 1280, height: 900 });
@@ -1105,10 +1179,15 @@ try {
       await playerFacingPage.locator("#achievement-platform").selectOption("steam");
     }
     if (route === "reference") {
-      for (const cls of [".enemy-reference-index", ".item-reference-index", ".synthesis-reference-index", ".shop-reference-index", ".treasure-reference-index", ".ragtime-reference-index", ".chocograph-reference-index", ".summon-reference-index", ".frog-catching-reference-index", ".equipment-ability-index", ".tetra-master-card-index", ".side-content-reference-index"]) {
-        await playerFacingPage.locator(`${cls} > summary`).click();
+      for (const tabId of ["#ref-tab-collections", "#ref-tab-enemies", "#ref-tab-items", "#ref-tab-abilities", "#ref-tab-shops", "#ref-tab-treasures", "#ref-tab-minigames"]) {
+        await playerFacingPage.locator(tabId).click();
+        await playerFacingPage.waitForTimeout(150);
+        const tabText = (await playerFacingPage.locator("main, aside").allInnerTexts()).join("\n");
+        const tabMatches = tabText.match(metaLeakPattern) ?? [];
+        routeLeaks[route] = (routeLeaks[route] ?? 0) + tabMatches.length;
+        totalDomLeaks += tabMatches.length;
       }
-      await playerFacingPage.waitForTimeout(600);
+      continue;
     }
     const visibleText = (await playerFacingPage.locator("main, aside").allInnerTexts()).join("\n");
     const matches = visibleText.match(metaLeakPattern) ?? [];

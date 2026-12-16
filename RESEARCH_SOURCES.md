@@ -1,3 +1,7 @@
+## Full Consumer-Readiness Suite — Search Tabs, Walkthrough Deduplication, Dark Mode, Tabbed Reference, Iconic Collection Trackers, Quick-Peek & Overview/Chapter Flow (2026-12-16)
+
+- No new external sources registered (total remains **974**). Built `CollectionsTracker.tsx` strictly from existing verified `sideContent.ts` + `guide.ts` objective records (Stellazzio, Friendly Creatures, Stiltzkin, Morrid's Coffees, Mognet Central) and sharded lazy `ItemQuickPeekModal` from `itemCatalogIndex.ts` + `itemPathLoaders.ts` + `abilityMastery.ts` (`369/369` tests, `totalDomLeaks: 0`, 0 Vite >500 kB chunk warnings).
+
 ## Step-Level Interleaving, Global `⌘K` Search & Consumer-Readiness Polish (2026-12-16)
 
 - No new external sources registered (total remains **974**). Added canonical `stepId` bindings across all 269 treasures, 86 boss/fixed encounters, 65 shops, 18 synthesis hubs, and 83 ATEs, plus lazy 4-shard `src/data/globalSearchPart1–4.ts` Command Palette indexing all 10 guide categories (`369/369` tests, `totalDomLeaks: 0`).
