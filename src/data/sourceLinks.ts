@@ -1433,6 +1433,24 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://www.drslice.com/games/ff9/enemy/54"
   },
   {
+    "id": "drslice-friendly-mu",
+    "title": "Mu (Friendly) — enemy data",
+    "publisher": "Drslice",
+    "url": "https://www.drslice.com/games/ff9/enemy/108"
+  },
+  {
+    "id": "drslice-friendly-garuda",
+    "title": "Garuda (Friendly) — enemy data",
+    "publisher": "Drslice",
+    "url": "https://www.drslice.com/games/ff9/enemy/60"
+  },
+  {
+    "id": "drslice-friendly-yan",
+    "title": "Yan (Friendly) — enemy data",
+    "publisher": "Drslice",
+    "url": "https://www.drslice.com/games/ff9/enemy/177"
+  },
+  {
     "id": "cour89-friendly-jabberwock",
     "title": "Jabberwock (Friendly) — monster data",
     "publisher": "Cour89 Final Fantasy IX Complete Guide",

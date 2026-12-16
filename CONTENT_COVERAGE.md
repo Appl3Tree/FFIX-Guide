@@ -2,6 +2,8 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** The advanced-route view now distinguishes one published sword-only route's optional-ATE skip policy from a general Excalibur II requirement. Movie Critic and release-timer compatibility remain unresolved. Total sources: 873.
 
+**Latest B04 Friendly Mu, Garuda, and Yan Drslice/MP reconciliation (2026-12-16):** Drslice now backs all nine Friendly Creature records: Mu's 78 HP and Garuda's 6,583 HP gain corroboration, Yan preserves its 65,535/13,486/0 HP conflict, and Mu models its 186/265 MP conflict against Jinsoku. Ordinary loot and release scope are unchanged. Total sources: 892.
+
 **Latest B04 Friendly Jabberwock and Friendly Feather Circle stat reconciliation (2026-12-16):** All nine Friendly Creatures now carry cross-checked Level/MP/EXP/Gil and explicit disputed HP alternatives: Jabberwock (31/1,042/0/0; 3,582/0/65,535 HP) and Feather Circle (29/994/0/0; 3,298/0/65,535 HP; Cour89 omits HP). Ordinary loot stays empty and release scope is unchanged. Total sources: 889.
 
 **Latest B04 Friendly Yan HP reconciliation (2026-12-16):** Friendly Yan's direct 65,535 (Final Fantasy Wiki/OpaTil) versus 0 (Jinsoku) HP conflict is now structured and disputed, leaving zero non-AP baseline single-source stats; Rosetta Ring gift provenance and release scope are unchanged.

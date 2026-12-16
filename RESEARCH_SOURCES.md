@@ -1,3 +1,8 @@
+## Friendly Mu, Garuda, and Yan Drslice and MP reconciliation (2026-12-16)
+
+- Directly read Drslice's remaining friendly-form pages: Friendly Mu (`enemy/108`: Level 2, 78 HP, 186 MP), Friendly Garuda (`enemy/60`: Level 42, 6,583 HP, 1,570 MP), and Friendly Yan (`enemy/177`: Level 61, 13,486 HP, 2,588 MP).
+- Corroborated Friendly Mu's 78 HP and Friendly Garuda's 6,583 HP, added Drslice's 13,486 HP as a third disputed Friendly Yan claim alongside 65,535 (Final Fantasy Wiki/OpaTil) and 0 (Jinsoku), and structured Friendly Mu's 186 vs. 265 (Jinsoku) MP conflict. Template Win rows stay excluded from ordinary loot; no hostile data or release parity is inferred.
+
 ## Friendly Jabberwock and Friendly Feather Circle stat reconciliation (2026-12-16)
 
 - Directly read Drslice (`enemy/83`, `enemy/54`), Cour89 (`171.php`, `172.php`), and Jinsoku (`191.html`, `192.html`) alongside Final Fantasy Wiki and OpaTil for both friendly forms.

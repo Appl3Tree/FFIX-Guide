@@ -1482,7 +1482,7 @@ test("Final Fantasy Wiki cross-checks Nolrich, Dali, and Friendly Mu/Ghost stats
     ["enemy.ghost", "ffwiki-ghost", [["level", 4], ["HP", 118], ["MP", 9999], ["EXP", 48], ["Gil", 126]], 1],
     ["enemy.vice", "ffwiki-vice", [["level", 4], ["HP", 129], ["MP", 209], ["EXP", 48], ["Gil", 128]], 1],
     ["enemy.skeleton", "ffwiki-skeleton", [["level", 8], ["HP", 400], ["MP", 293], ["EXP", 104], ["Gil", 209]], 1],
-    ["enemy.friendly-mu", "ffwiki-mu", [["level", 2], ["MP", 186], ["EXP", 0], ["Gil", 0]], null],
+    ["enemy.friendly-mu", "ffwiki-mu", [["level", 2], ["EXP", 0], ["Gil", 0]], null],
     ["enemy.friendly-ghost", "ffwiki-ghost", [["level", 8], ["MP", 293], ["EXP", 0], ["Gil", 0]], null],
   ];
   for (const [enemyId, sourceId, stats, singleAp] of checks) {
@@ -1504,11 +1504,12 @@ test("Final Fantasy Wiki cross-checks Nolrich, Dali, and Friendly Mu/Ghost stats
   assert.ok(carveSpider?.stats.some((entry) => entry.field === "HP" && entry.value === 123 && entry.verification === "disputed" && entry.sourceIds.includes("ffwiki-carve-spider")));
   const friendlyMuHp = enemyRecords.find((entry) => entry.id === "enemy.friendly-mu")?.stats.find((entry) => entry.field === "HP" && entry.value === 78);
   assert.equal(friendlyMuHp?.verification, "disputed");
-  assert.ok(friendlyMuHp?.sourceIds.includes("ffwiki-mu"));
+  assert.ok(friendlyMuHp?.sourceIds.includes("ffwiki-mu") && friendlyMuHp.sourceIds.includes("drslice-friendly-mu"));
   const friendlyMu = enemyRecords.find((entry) => entry.id === "enemy.friendly-mu");
   assert.ok(friendlyMu?.sourceIds.includes("cour89-friendly-mu"));
   assert.ok(friendlyMu?.sourceIds.includes("jinsoku-friendly-mu"));
-  assert.equal(friendlyMu?.stats.find((entry) => entry.field === "MP" && entry.value === 186)?.verification, "cross-checked");
+  assert.ok(friendlyMu?.sourceIds.includes("drslice-friendly-mu"));
+  assert.deepEqual(friendlyMu?.stats.filter((entry) => entry.field === "MP").map((entry) => [entry.value, entry.verification]), [[186, "disputed"], [265, "disputed"]]);
   assert.match(friendlyMu?.notes.join(" ") ?? "", /Jinsoku lists 0.*OpaTil lists 65,535/);
   const friendlyGhostHp = enemyRecords.find((entry) => entry.id === "enemy.friendly-ghost")?.stats.find((entry) => entry.field === "HP" && entry.value === 347);
   assert.equal(friendlyGhostHp?.verification, "disputed");
@@ -1724,6 +1725,7 @@ test("Final Fantasy Wiki cross-checks Late Disc III and Friendly Garuda stats wh
     }
   }
   assert.deepEqual(enemyRecords.find((entry) => entry.id === "enemy.friendly-garuda")?.stats.filter((entry) => entry.field === "HP").map((entry) => [entry.value, entry.verification]), [[6583, "disputed"], [65535, "disputed"]]);
+  assert.ok(enemyRecords.find((entry) => entry.id === "enemy.friendly-garuda")?.stats.find((entry) => entry.field === "HP" && entry.value === 6583)?.sourceIds.includes("drslice-friendly-garuda"));
   const wormHydra = enemyRecords.find((entry) => entry.id === "enemy.worm-hydra");
   assert.ok(wormHydra?.stats.some((entry) => entry.field === "HP" && entry.value === 4846 && entry.verification === "disputed" && entry.sourceIds.includes("ffwiki-worm-hydra")));
   assert.ok(wormHydra?.stats.some((entry) => entry.field === "HP" && entry.value === 4486 && entry.verification === "disputed"));
@@ -2032,6 +2034,7 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
   const friendlyYanHp = friendlyYan?.stats.find((entry) => entry.field === "HP" && entry.value === 65535);
   assert.equal(friendlyYanHp?.verification, "disputed");
   assert.deepEqual(friendlyYanHp?.sourceIds, ["ffwiki-yan", "opatil-friendly-creature-stats"]);
+  assert.ok(friendlyYan?.stats.some((entry) => entry.field === "HP" && entry.value === 13486 && entry.verification === "disputed" && entry.sourceIds.includes("drslice-friendly-yan")));
   assert.ok(friendlyYan?.stats.some((entry) => entry.field === "HP" && entry.value === 0 && entry.verification === "disputed" && entry.sourceIds.includes("jinsoku-friendly-yan")));
   assert.match(friendlyYan?.notes.join(" ") ?? "", /Jinsoku lists 0.*Cour89 leaves the field blank/s);
   const armodullahan = enemyRecords.find((entry) => entry.id === "enemy.armodullahan");

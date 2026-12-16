@@ -9083,8 +9083,8 @@ const disc3MistContinentEnemyRecords: EnemyRecord[] = [
       encounterIds: ["encounter.nolrich-heights.friendly-mu"],
       stats: [
         ...crossCheckedStats([["level", 2]], ["gamefaqs-monster-list-20490", "ffwiki-mu"]),
-        { field: "HP", value: 78, sourceIds: ["ffwiki-mu"], verification: "disputed" }, { field: "HP", value: 0, sourceIds: ["jinsoku-friendly-mu"], verification: "disputed" }, { field: "HP", value: 65535, sourceIds: ["opatil-friendly-creature-stats"], verification: "disputed" },
-        ...crossCheckedStats([["MP", 186], ["EXP", 0]], ["gamefaqs-monster-list-20490", "ffwiki-mu"]),
+        { field: "HP", value: 78, sourceIds: ["ffwiki-mu", "drslice-friendly-mu"], verification: "disputed" }, { field: "HP", value: 0, sourceIds: ["jinsoku-friendly-mu"], verification: "disputed" }, { field: "HP", value: 65535, sourceIds: ["opatil-friendly-creature-stats"], verification: "disputed" },
+        { field: "MP", value: 186, sourceIds: ["gamefaqs-monster-list-20490", "ffwiki-mu", "cour89-friendly-mu", "opatil-friendly-creature-stats", "drslice-friendly-mu"], verification: "disputed" }, { field: "MP", value: 265, sourceIds: ["jinsoku-friendly-mu"], verification: "disputed" }, ...crossCheckedStats([["EXP", 0]], ["gamefaqs-monster-list-20490", "ffwiki-mu"]),
         ...crossCheckedStats([["AP", 10]], ["gamefaqs-monster-list-20490", "rpgclassics-friendly-monsters"]),
         ...crossCheckedStats([["Gil", 0]], ["gamefaqs-monster-list-20490", "ffwiki-mu"]),
       ],
@@ -9096,9 +9096,9 @@ const disc3MistContinentEnemyRecords: EnemyRecord[] = [
       routeObjectiveIds: [friendlyCreatureObjectiveIdsByEnemyId["enemy.friendly-mu"]],
       notes: [
         "The PAL Monster List gives Level 2, 186 MP, 10 AP, and no HP value. It lists the Friendly Mu at Nolrich Heights on Disc III; the original route places the first optional meeting between the Ice Cavern and Dali.",
-        "HP is disputed: Final Fantasy Wiki lists 78, Jinsoku lists 0, and OpaTil lists 65,535; Cour89 leaves HP blank. The exact 10 AP/Ore reward is cross-checked by the older Monster List and RPGClassics' Friendly Monsters table.",
+        "HP is disputed: Final Fantasy Wiki and Drslice list 78, Jinsoku lists 0, and OpaTil lists 65,535; Cour89 leaves HP blank. MP is also disputed: GameFAQs Monster List, Final Fantasy Wiki, Cour89, OpaTil, and Drslice list 186 while Jinsoku lists 265. The exact 10 AP/Ore reward is cross-checked by the older Monster List and RPGClassics' Friendly Monsters table.",
       ],
-    }, iceCavernChapterId, [...friendlyMuSources, "rpgclassics-friendly-monsters", "cour89-friendly-mu", "jinsoku-friendly-mu", "opatil-friendly-creature-stats", "ffwiki-mu"]),
+    }, iceCavernChapterId, [...friendlyMuSources, "rpgclassics-friendly-monsters", "cour89-friendly-mu", "jinsoku-friendly-mu", "opatil-friendly-creature-stats", "drslice-friendly-mu", "ffwiki-mu"]),
 
     kind: "friendly",
     versionScope: "Original PlayStation Friendly Creature route data; release and region parity have not been audited.",
@@ -9139,7 +9139,7 @@ const disc3MistContinentEnemyRecords: EnemyRecord[] = [
       stats: [
         ...crossCheckedStats([["level", 42], ["MP", 1570], ["EXP", 0], ["Gil", 0]], ["gamefaqs-monster-list-20490", "ffwiki-garuda-ix"]),
         ...crossCheckedStats([["AP", 40]], ["gamefaqs-monster-list-20490", "rpgclassics-friendly-monsters"]),
-        { field: "HP", value: 6583, sourceIds: ["rpgclassics-bestiary-c-g", "ffwiki-garuda-ix"], verification: "disputed" }, { field: "HP", value: 65535, sourceIds: ["opatil-friendly-creature-stats"], verification: "disputed" },
+        { field: "HP", value: 6583, sourceIds: ["rpgclassics-bestiary-c-g", "ffwiki-garuda-ix", "drslice-friendly-garuda"], verification: "disputed" }, { field: "HP", value: 65535, sourceIds: ["opatil-friendly-creature-stats"], verification: "disputed" },
       ],
       steals: [],
       drops: [],
@@ -9147,8 +9147,8 @@ const disc3MistContinentEnemyRecords: EnemyRecord[] = [
       blueMagic: [],
       strategies: [{ title: "Give a Lapis Lazuli and keep the Diamond", detail: "Friendly Garuda rewards a Diamond and 40 AP for a Lapis Lazuli. Reserve the Diamond for Friendly Yan; do not confuse this exchange with the ordinary Garuda battle.", sourceIds: friendlyGarudaSources }],
       routeObjectiveIds: [friendlyCreatureObjectiveIdsByEnemyId["enemy.friendly-garuda"]],
-      notes: ["The PAL Monster List gives Level 42, 1,570 MP, and 40 AP but prints HP as blank. RPGClassics' friendly reward table independently corroborates the exact 40 AP/Lapis Lazuli exchange; its bestiary and Final Fantasy Wiki corroborate 6,583 HP, while OpaTil lists 65,535. Both HP claims remain disputed and no ordinary loot or release behavior is inferred."],
-    }, aerialExplorationChapterId, [...friendlyGarudaSources, "rpgclassics-friendly-monsters", "ffwiki-garuda-ix", "opatil-friendly-creature-stats"]),
+      notes: ["The PAL Monster List gives Level 42, 1,570 MP, and 40 AP but prints HP as blank. RPGClassics' friendly reward table independently corroborates the exact 40 AP/Lapis Lazuli exchange; RPGClassics' bestiary, Final Fantasy Wiki, and Drslice corroborate 6,583 HP, while OpaTil lists 65,535. Both HP claims remain disputed and no ordinary loot or release behavior is inferred."],
+    }, aerialExplorationChapterId, [...friendlyGarudaSources, "rpgclassics-friendly-monsters", "ffwiki-garuda-ix", "opatil-friendly-creature-stats", "drslice-friendly-garuda"]),
     kind: "friendly",
     versionScope: "Original PlayStation Friendly Creature route data; release and region parity have not been audited.",
   },
@@ -9259,7 +9259,7 @@ const targetEnemyRecords: EnemyRecord[] = [
       id: "enemy.friendly-yan", name: "Friendly Yan", encounterIds: ["encounter.aerial-exploration.vile-island-friendly-yan"],
       stats: [
         ...crossCheckedStats([["level", 61], ["MP", 2588], ["EXP", 0], ["Gil", 0]], ["ffwiki-yan", "cour89-friendly-yan", "jinsoku-friendly-yan"]),
-        { field: "HP", value: 65535, sourceIds: ["ffwiki-yan", "opatil-friendly-creature-stats"], verification: "disputed" }, { field: "HP", value: 0, sourceIds: ["jinsoku-friendly-yan"], verification: "disputed" },
+        { field: "HP", value: 65535, sourceIds: ["ffwiki-yan", "opatil-friendly-creature-stats"], verification: "disputed" }, { field: "HP", value: 13486, sourceIds: ["drslice-friendly-yan"], verification: "disputed" }, { field: "HP", value: 0, sourceIds: ["jinsoku-friendly-yan"], verification: "disputed" },
         ...crossCheckedStats([["AP", 50]], ["gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters", "ffwiki-yan"]),
       ],
       steals: [],
@@ -9273,8 +9273,8 @@ const targetEnemyRecords: EnemyRecord[] = [
       blueMagic: [],
       strategies: [{ title: "Give the Diamond for the Friendly Creatures reward", detail: "After the other eight Friendly Creatures, give Friendly Yan the Diamond on Vile Island for the documented Rosetta Ring and 50 AP reward. This quest exchange is separate from the optional hostile KO behavior described by the wiki.", sourceIds: ["gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters", "ffwiki-yan"] }],
       routeObjectiveIds: ["disc-3.aerial-exploration.friendly-yan"],
-      notes: ["Cour89 and Jinsoku independently corroborate Friendly Yan Level 61, 2,588 MP, 0 EXP, and 0 Gil. HP is disputed: Final Fantasy Wiki and OpaTil list 65,535, Jinsoku lists 0, and Cour89 leaves the field blank. Friendly Yan remains a non-hostile quest form with no hostile loot slots. The Rosetta Ring gift path is not conflated with a KO drop."],
-    }, aerialExplorationChapterId, ["gamefaqs-friendly-creatures-71891", "gamefaqs-aerial-exploration-71891", "jegged-friendly-monsters", "cour89-friendly-yan", "jinsoku-friendly-yan", "ffwiki-yan", "opatil-friendly-creature-stats"]),
+      notes: ["Cour89 and Jinsoku independently corroborate Friendly Yan Level 61, 2,588 MP, 0 EXP, and 0 Gil. HP is disputed: Final Fantasy Wiki and OpaTil list 65,535, Drslice lists 13,486, Jinsoku lists 0, and Cour89 leaves the field blank. Friendly Yan remains a non-hostile quest form with no hostile loot slots. The Rosetta Ring gift path is not conflated with a KO drop."],
+    }, aerialExplorationChapterId, ["gamefaqs-friendly-creatures-71891", "gamefaqs-aerial-exploration-71891", "jegged-friendly-monsters", "cour89-friendly-yan", "jinsoku-friendly-yan", "ffwiki-yan", "opatil-friendly-creature-stats", "drslice-friendly-yan"]),
 
     kind: "friendly",
     versionScope: "Original PlayStation Friendly Creature quest data; release and region parity have not been audited.",

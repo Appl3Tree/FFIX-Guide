@@ -14310,7 +14310,7 @@ if (
   || !friendlyGaruda
   || friendlyGaruda.kind !== "friendly"
   || !hasDisputedStatValues(friendlyGaruda, "HP", [6583, 65535])
-  || !friendlyGaruda.stats.some((claim) => claim.field === "HP" && claim.value === 6583 && ["rpgclassics-bestiary-c-g", "ffwiki-garuda-ix"].every((sourceId) => claim.sourceIds.includes(sourceId)))
+  || !friendlyGaruda.stats.some((claim) => claim.field === "HP" && claim.value === 6583 && ["rpgclassics-bestiary-c-g", "ffwiki-garuda-ix", "drslice-friendly-garuda"].every((sourceId) => claim.sourceIds.includes(sourceId)))
   || !friendlyGaruda.stats.some((claim) => claim.field === "HP" && claim.value === 65535 && claim.sourceIds.includes("opatil-friendly-creature-stats"))
   || !friendlyGaruda.routeObjectiveIds.includes("disc-3.aerial-exploration.garuda")
   || !sources.find((source) => source.id === "gamefaqs-monster-list-20490")?.notes.includes("[Mst2]")
@@ -20427,12 +20427,23 @@ if (!gameItems.some((item) => item.id === "game-item.rosetta-ring" &&
 }
 const friendlyYan = enemyRecords.find((enemy) => enemy.id === "enemy.friendly-yan");
 if (!friendlyYan || friendlyYan.kind !== "friendly" ||
-  !hasDisputedStatValues(friendlyYan, "HP", [65535, 0]) ||
+  !hasDisputedStatValues(friendlyYan, "HP", [65535, 13486, 0]) ||
   !friendlyYan.stats.find((stat) => stat.field === "HP" && stat.value === 65535)?.sourceIds.includes("opatil-friendly-creature-stats") ||
+  !friendlyYan.stats.find((stat) => stat.field === "HP" && stat.value === 13486)?.sourceIds.includes("drslice-friendly-yan") ||
   !friendlyYan.stats.find((stat) => stat.field === "HP" && stat.value === 0)?.sourceIds.includes("jinsoku-friendly-yan") ||
   friendlyYan.steals.length !== 0 || friendlyYan.drops.length !== 0 ||
   !friendlyYan.routeObjectiveIds.includes("disc-3.aerial-exploration.friendly-yan")) {
-  errors.push("Friendly Yan must preserve its 65,535/0 HP source conflict with OpaTil and Jinsoku provenance and remain separate from ordinary loot.");
+  errors.push("Friendly Yan must preserve its 65,535/13,486/0 HP source conflict with OpaTil, Drslice, and Jinsoku provenance and remain separate from ordinary loot.");
+}
+const friendlyMuAudit = enemyRecords.find((enemy) => enemy.id === "enemy.friendly-mu");
+if (!friendlyMuAudit || friendlyMuAudit.kind !== "friendly" ||
+  !hasDisputedStatValues(friendlyMuAudit, "HP", [78, 0, 65535]) ||
+  !friendlyMuAudit.stats.find((stat) => stat.field === "HP" && stat.value === 78)?.sourceIds.includes("drslice-friendly-mu") ||
+  !hasDisputedStatValues(friendlyMuAudit, "MP", [186, 265]) ||
+  !friendlyMuAudit.stats.find((stat) => stat.field === "MP" && stat.value === 186)?.sourceIds.includes("drslice-friendly-mu") ||
+  !friendlyMuAudit.stats.find((stat) => stat.field === "MP" && stat.value === 265)?.sourceIds.includes("jinsoku-friendly-mu") ||
+  friendlyMuAudit.steals.length !== 0 || friendlyMuAudit.drops.length !== 0) {
+  errors.push("Friendly Mu must preserve its 78/0/65,535 HP and 186/265 MP source conflicts with Drslice and Jinsoku provenance and remain separate from ordinary loot.");
 }
 const coralRingPaths = itemAcquisitionPaths.filter((path) => path.itemId === "game-item.coral-ring");
 const coralRingSynthesisPaths = coralRingPaths.filter((path) => path.method === "synthesis");

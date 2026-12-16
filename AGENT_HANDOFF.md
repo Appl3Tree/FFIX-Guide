@@ -2,7 +2,9 @@
 
 - **As of:** 2026-12-16
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Complete 9-creature Friendly Creature core-stat & HP-conflict coverage (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 889 sources)
+- **Latest content/QA milestone:** Complete Drslice/Jinsoku Friendly Mu, Garuda, and Yan conflict boundary (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 892 sources)
+
+**Latest B04 Friendly Mu, Garuda, and Yan Drslice/MP reconciliation (2026-12-16):** Directly read Drslice's final three friendly-form pages (`enemy/108`, `enemy/60`, `enemy/177`): Drslice corroborates Friendly Mu's 78 HP and 186 MP plus Friendly Garuda's 6,583 HP, and adds a disputed 13,486-HP alternative for Friendly Yan (beside 65,535 and 0). Modeled Friendly Mu's already-registered Jinsoku 265-MP conflict beside 186 MP. All template Win rows remain outside ordinary loot and no hostile data or release parity was inferred. Total sources: 892.
 
 **Latest B04 Friendly Jabberwock and Friendly Feather Circle stat reconciliation (2026-12-16):** Completed core stats for the last two AP-only Friendly Creatures using five directly read form-specific tables (Final Fantasy Wiki, Drslice, Cour89, Jinsoku, OpaTil). Cross-checked Level/MP/EXP/Gil (31/1,042/0/0 and 29/994/0/0) and preserved all three disputed HP reports for each (3,582/0/65,535 and 3,298/0/65,535; Cour89 leaves HP blank). Quest-reward AP and Moonstone/Lapis Lazuli exchanges remain separate from ordinary loot; no hostile-form data or release parity was inferred. Total sources: 889.
 

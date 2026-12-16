@@ -2,6 +2,8 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** Registered the archived FFSKY/Etoh-21 route and surfaced its explicit optional-ATE skip instruction as route-specific compatibility evidence. Its goal is only the under-12-hour sword; do not treat it as a full-ATE incompatibility proof or an alternate stat-path schedule.
 
+**Latest B04 Friendly Mu, Garuda, and Yan Drslice/MP reconciliation (2026-12-16):** Added Drslice's direct Friendly Mu/Garuda/Yan tables (corroborating Mu 78 HP and Garuda 6,583 HP; adding Yan 13,486 HP) and structured Mu's 186/265 Jinsoku MP conflict; template Win rows remain outside ordinary loot. Total sources: 892.
+
 **Latest B04 Friendly Jabberwock and Friendly Feather Circle stat reconciliation (2026-12-16):** Completed core stats for the final two AP-only Friendly Creatures across five direct sources (FFWiki, Drslice, Cour89, Jinsoku, OpaTil), keeping 3,582/0/65,535 and 3,298/0/65,535 HP disputed and excluding template drops from ordinary loot. Total sources: 889.
 
 **Latest B04 Friendly Yan HP reconciliation (2026-12-16):** Final Fantasy Wiki/OpaTil's 65,535 HP and Jinsoku's 0 HP are separate disputed Friendly Yan claims (Cour89 leaves HP blank), clearing the last non-AP baseline single-source stat; no loot, reward, or form scope changed.

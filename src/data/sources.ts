@@ -1904,6 +1904,30 @@ export const sources = [
     notes: "Directly read form-specific Friendly Feather Circle table: Level 29, 3,298 HP, 994 MP, 0 EXP/Gil, with a Moonstone → Lapis Lazuli/30-AP quest note. It identifies the friendly form separately from ordinary Feather Circle and corroborates Level/MP/EXP/Gil plus the 3,298-HP alternative; template Win rows do not supply ordinary loot provenance and no version parity is established.",
   },
   {
+    id: "drslice-friendly-mu",
+    title: "Mu (Friendly) — enemy data",
+    publisher: "Drslice",
+    url: "https://www.drslice.com/games/ff9/enemy/108",
+    accessed: "2026-12-16",
+    notes: "Directly read form-specific Friendly Mu table: Level 2, 78 HP, 186 MP, 0 EXP/Gil, with an Ore → 10-AP/Potion/Eye Drops quest note. It identifies the friendly form separately from ordinary Mu and corroborates the 78-HP and 186-MP alternatives; template Win rows do not supply ordinary loot provenance and no version parity is established.",
+  },
+  {
+    id: "drslice-friendly-garuda",
+    title: "Garuda (Friendly) — enemy data",
+    publisher: "Drslice",
+    url: "https://www.drslice.com/games/ff9/enemy/60",
+    accessed: "2026-12-16",
+    notes: "Directly read form-specific Friendly Garuda table: Level 42, 6,583 HP, 1,570 MP, 0 EXP/Gil, with a Lapis Lazuli → 40-AP/Diamond quest note. It identifies the friendly form separately from ordinary Garuda and corroborates the 6,583-HP alternative; template Win rows do not supply ordinary loot provenance and no version parity is established.",
+  },
+  {
+    id: "drslice-friendly-yan",
+    title: "Yan (Friendly) — enemy data",
+    publisher: "Drslice",
+    url: "https://www.drslice.com/games/ff9/enemy/177",
+    accessed: "2026-12-16",
+    notes: "Directly read form-specific Friendly Yan table: Level 61, 13,486 HP, 2,588 MP, 0 EXP/Gil, with a Diamond → 50-AP/Rosetta Ring quest note. It identifies the friendly form separately from hostile Yan and supplies the disputed 13,486-HP alternative; template Win rows do not supply ordinary loot provenance and no version parity is established.",
+  },
+  {
     id: "cour89-friendly-jabberwock",
     title: "Jabberwock (Friendly) — monster data",
     publisher: "Cour89 Final Fantasy IX Complete Guide",
@@ -2673,7 +2697,7 @@ export const sources = [
     publisher: "FF9 Strategy @ Jinsoku",
     url: "https://jinsoku.net/ff9/monster/detail/186.html",
     accessed: "2026-12-05",
-    notes: "Form-specific Friendly Mu table listing Level 2, HP 0, MP 265, 0 EXP, 0 Gil, and 10 AP. HP and MP conflict with Final Fantasy Wiki's 78/186 values and Cour89's matching 186 MP; those conflicting values are preserved as source-scoped counterevidence rather than merged into the model.",
+    notes: "Form-specific Friendly Mu table listing Level 2, HP 0, MP 265, 0 EXP, 0 Gil, and 10 AP. Its 0 HP and 265 MP conflict with Final Fantasy Wiki/Drslice's 78 HP and the 186-MP tables (GameFAQs Monster List, Final Fantasy Wiki, Cour89, OpaTil, Drslice); both conflicting values are modeled as disputed source-scoped claims.",
   },
 
   {

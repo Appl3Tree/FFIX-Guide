@@ -268,7 +268,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "cour89-friendly-yan",
       "jinsoku-friendly-yan",
       "ffwiki-yan",
-      "opatil-friendly-creature-stats"
+      "opatil-friendly-creature-stats",
+      "drslice-friendly-yan"
     ],
     "encounterIds": [
       "encounter.aerial-exploration.vile-island-friendly-yan"
@@ -12654,6 +12655,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "cour89-friendly-mu",
       "jinsoku-friendly-mu",
       "opatil-friendly-creature-stats",
+      "drslice-friendly-mu",
       "ffwiki-mu"
     ],
     "encounterIds": [
@@ -12711,7 +12713,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-friendly-monsters",
       "rpgclassics-friendly-monsters",
       "ffwiki-garuda-ix",
-      "opatil-friendly-creature-stats"
+      "opatil-friendly-creature-stats",
+      "drslice-friendly-garuda"
     ],
     "encounterIds": [
       "encounter.mist-continent-disc-1-2.popos-heights",
