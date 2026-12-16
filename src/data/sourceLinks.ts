@@ -5739,5 +5739,113 @@ export const sourceLinks: SourceLink[] = [
     "title": "Final Fantasy IX Bestiary — The Final Battle",
     "publisher": "Final Fantasy Online",
     "url": "https://www.ffonline.com/ff9/enemies/final-battle"
+  },
+  {
+    "id": "jegged-bestiary-feather-circle",
+    "title": "Final Fantasy IX Bestiary: Feather Circle",
+    "publisher": "Jegged.com",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Bestiary/Fossil-Roo-and-Qus-Marsh/Feather-Circle.html"
+  },
+  {
+    "id": "jegged-bestiary-dendrobium",
+    "title": "Final Fantasy IX Bestiary: Dendrobium",
+    "publisher": "Jegged.com",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Bestiary/Mist-Continent/Dendrobium.html"
+  },
+  {
+    "id": "jegged-bestiary-magic-vice",
+    "title": "Final Fantasy IX Bestiary: Magic Vice",
+    "publisher": "Jegged.com",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Bestiary/Gizamaluke-and-Burmecia/Magic-Vice.html"
+  },
+  {
+    "id": "jegged-bestiary-mimic",
+    "title": "Final Fantasy IX Bestiary: Mimic",
+    "publisher": "Jegged.com",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Bestiary/Gizamaluke-and-Burmecia/Mimic.html"
+  },
+  {
+    "id": "jegged-bestiary-yeti",
+    "title": "Final Fantasy IX Bestiary: Yeti",
+    "publisher": "Jegged.com",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Bestiary/World-Map/Yeti.html"
+  },
+  {
+    "id": "jegged-bestiary-dragonfly",
+    "title": "Final Fantasy IX Bestiary: Dragonfly",
+    "publisher": "Jegged.com",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Bestiary/Gizamaluke-and-Burmecia/Dragonfly.html"
+  },
+  {
+    "id": "jegged-bestiary-agares",
+    "title": "Final Fantasy IX Bestiary: Agares",
+    "publisher": "Jegged.com",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Bestiary/Forgotten-Continent/Agares.html"
+  },
+  {
+    "id": "jegged-bestiary-veteran",
+    "title": "Final Fantasy IX Bestiary: Veteran",
+    "publisher": "Jegged.com",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Bestiary/Forgotten-Continent/Veteran.html"
+  },
+  {
+    "id": "jegged-bestiary-mover",
+    "title": "Final Fantasy IX Bestiary: Mover",
+    "publisher": "Jegged.com",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Bestiary/Terra/Mover.html"
+  },
+  {
+    "id": "jegged-bestiary-grand-dragon",
+    "title": "Final Fantasy IX Bestiary: Grand Dragon",
+    "publisher": "Jegged.com",
+    "url": "https://jegged.com/Games/Final-Fantasy-IX/Bestiary/World-Map/Grand-Dragon.html"
+  },
+  {
+    "id": "ffwiki-earth-guardian",
+    "title": "Earth Guardian",
+    "publisher": "Final Fantasy Wiki",
+    "url": "https://finalfantasy.fandom.com/wiki/Earth_Guardian"
+  },
+  {
+    "id": "ffwiki-grand-dragon",
+    "title": "Grand Dragon",
+    "publisher": "Final Fantasy Wiki",
+    "url": "https://finalfantasy.fandom.com/wiki/Grand_Dragon"
+  },
+  {
+    "id": "ffwiki-scarlet-hair",
+    "title": "Scarlet Hair (boss)",
+    "publisher": "Final Fantasy Wiki",
+    "url": "https://finalfantasy.fandom.com/wiki/Scarlet_Hair_(boss)"
+  },
+  {
+    "id": "cour89-zenero-stage",
+    "title": "ゼネロ｜ファイナルファンタジー9/FF9 完全攻略",
+    "publisher": "Cour89",
+    "url": "https://cour89.com/ff9/monsters/003.php"
+  },
+  {
+    "id": "cour89-plant-brain",
+    "title": "プラントブレイン｜ファイナルファンタジー9/FF9 完全攻略",
+    "publisher": "Cour89",
+    "url": "https://cour89.com/ff9/bosses/018.php"
+  },
+  {
+    "id": "cour89-grand-dragon",
+    "title": "グランドドラゴン｜ファイナルファンタジー9/FF9 完全攻略",
+    "publisher": "Cour89",
+    "url": "https://cour89.com/ff9/monsters/106.php"
+  },
+  {
+    "id": "cour89-gimme-cat",
+    "title": "いただきキャット｜ファイナルファンタジー9/FF9 完全攻略",
+    "publisher": "Cour89",
+    "url": "https://cour89.com/ff9/monsters/107.php"
+  },
+  {
+    "id": "cour89-ozma",
+    "title": "オズマ｜ファイナルファンタジー9/FF9 完全攻略",
+    "publisher": "Cour89",
+    "url": "https://cour89.com/ff9/bosses/177.php"
   }
 ];

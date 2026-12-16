@@ -335,7 +335,8 @@ test("FFOnline, Caves of Narshe, Jegged, and OpaTil corroborate enemy strategies
 
   const ozma = enemyRecords.find((entry) => entry.id === "enemy.ozma");
   assert.ok(ozma?.strategies.find((entry) => entry.title === "Finish the selected steals before attacking")?.sourceIds.includes("cavesofnarshe-ozma"));
-  assert.equal(ozma?.strategies.find((entry) => entry.title === "Do not rely on Slow for extra turns")?.sourceIds.length, 1);
+  assert.ok(ozma?.strategies.find((entry) => entry.title === "Do not rely on Slow for extra turns")?.sourceIds.includes("ffwiki-ozma"));
+  assert.ok(ozma?.strategies.find((entry) => entry.title === "Do not rely on Slow for extra turns")?.sourceIds.includes("cour89-ozma"));
 
   const ragtime = enemyRecords.find((entry) => entry.id === "enemy.ragtime-mouse");
   const hp60k = ragtime?.stats.find((entry) => entry.field === "HP" && entry.value === 60000);
@@ -1646,7 +1647,12 @@ test("Cour89 cross-checks Mandragora, Cactuar, Ogre, Cerberus, Veteran, and comp
     const claim = enemy?.stats.find((entry) => entry.field === field && entry.value === value);
     assert.equal(claim?.verification, "disputed", `${enemyId} ${field}=${value}`);
     assert.ok(claim?.sourceIds.includes(sourceId));
-    assert.ok(!enemy?.sourceIds.includes(sourceId));
+    if (sourceId === "cour89-mover-components") {
+      assert.ok(!enemy?.steals.some((slot) => slot.sourceIds.includes(sourceId)));
+      assert.ok(!enemy?.drops.some((slot) => slot.sourceIds.includes(sourceId)));
+    } else {
+      assert.ok(!enemy?.sourceIds.includes(sourceId));
+    }
   }
   for (const enemyId of ["enemy.mandragora", "enemy.cactuar", "enemy.ogre", "enemy.veteran"]) {
     assert.ok(!enemyRecords.find((entry) => entry.id === enemyId)?.stats.find((entry) => entry.field === "AP")?.sourceIds.some((sourceId) => sourceId.startsWith("cour89-")));
@@ -2315,7 +2321,7 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
   const newWikiOnlyClaims = claims.filter(({ enemy }) => newlyAddedWikiOnlyEnemyIds.has(enemy.id));
   const grouped = Object.fromEntries(Object.entries(Object.groupBy(baselineClaims, ({ enemy }) => `${enemy.kind}:${enemy.chapterId.split(".")[0]}`))
     .map(([key, entries]) => [key, entries.length]));
-  assert.equal(baselineClaims.length, 18);
+  assert.equal(baselineClaims.length, 17);
   assert.equal(newWikiOnlyClaims.length, 0);
   assert.ok(newWikiOnlyClaims.every(({ stat }) => stat.sourceIds.length === 1 && stat.sourceIds[0].startsWith("ffwiki-")));
   const ringLeader = enemyRecords.find((entry) => entry.id === "enemy.ring-leader");
@@ -2377,7 +2383,7 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
   assert.ok(armodullahan?.steals.filter((slot) => slot.itemId).every((slot) => slot.sourceIds.includes("cour89-armodullahan")));
   assert.deepEqual(grouped, {
     "ordinary:disc-1": 9,
-    "ordinary:disc-2": 5,
+    "ordinary:disc-2": 4,
     "ordinary:disc-3": 3,
     "ordinary:disc-4": 1,
   });
@@ -3374,4 +3380,59 @@ test("Ragtime Mouse quiz profiles preserve answer-target and reward semantics", 
   assert.ok(itemAcquisitionPaths.some((path) => path.id === "item-path.disc-3.aerial-exploration.protect-ring-ragtime-reward" && path.method === "quest-reward"));
   assert.ok(encounter.cutoffIds.includes("cutoff.ragtime-mouse.first-quiz-window"));
   assert.ok(encounter.cutoffIds.includes("cutoff.ragtime-mouse.before-final-battle"));
+});
+
+test("Jegged Bestiary, Caves of Narshe, Final Fantasy Wiki, and Cour89 corroborate Feather Circle AP, four disputed boss/arena outliers, and remaining multi-source enemy facts and strategies", () => {
+  const featherCircle = enemyRecords.find((entry) => entry.id === "enemy.feather-circle");
+  const featherCircleAp = featherCircle?.stats.find((stat) => stat.field === "AP" && stat.value === 2);
+  assert.equal(featherCircleAp?.verification, "cross-checked");
+  assert.deepEqual(featherCircleAp?.sourceIds, ["gamefaqs-enemy-list-71891", "jegged-bestiary-feather-circle"]);
+  assert.ok(featherCircle?.facts.find((fact) => fact.category === "elemental-resistance")?.sourceIds.includes("jegged-bestiary-feather-circle"));
+  assert.ok(featherCircle?.facts.find((fact) => fact.label === "Trouble Tail")?.sourceIds.includes("jegged-bestiary-feather-circle"));
+
+  for (const [enemyId, field, value] of [
+    ["enemy.behemoth-treno-arena", "EXP", 53168],
+    ["enemy.scarlet-hair", "HP", 18985],
+    ["enemy.garland", "HP", 50728],
+    ["enemy.kuja", "HP", 52382],
+  ]) {
+    const claim = enemyRecords.find((entry) => entry.id === enemyId)?.stats.find((stat) => stat.field === field && stat.value === value);
+    assert.equal(claim?.verification, "disputed");
+    assert.ok(claim?.sourceIds.includes("cavesofnarshe-enemies"), `${enemyId} ${field}=${value}`);
+  }
+
+  for (const mirrorId of [
+    "enemy.zidane-mirror", "enemy.dagger-mirror", "enemy.vivi-mirror", "enemy.steiner-mirror",
+    "enemy.freya-mirror", "enemy.quina-mirror", "enemy.eiko-mirror", "enemy.amarant-mirror",
+  ]) {
+    const mirror = enemyRecords.find((entry) => entry.id === mirrorId);
+    assert.ok(mirror?.facts.find((fact) => fact.category === "status-vulnerability")?.sourceIds.includes("cavesofnarshe-enemies"), mirrorId);
+  }
+  const epitaph = enemyRecords.find((entry) => entry.id === "enemy.epitaph");
+  const epitaphStatus = epitaph?.facts.find((fact) => fact.category === "status-vulnerability");
+  assert.ok(epitaphStatus?.sourceIds.includes("cavesofnarshe-enemies"));
+  assert.ok(epitaphStatus?.sourceIds.includes("jegged-oeilvert"));
+
+  const ozma = enemyRecords.find((entry) => entry.id === "enemy.ozma");
+  assert.ok(ozma?.facts.find((fact) => fact.label === "Flare Star")?.sourceIds.includes("cour89-ozma"));
+  assert.ok(ozma?.facts.find((fact) => fact.label === "Meteor")?.sourceIds.includes("ffwiki-ozma"));
+  assert.ok(ozma?.strategies.find((strategy) => strategy.title === "Do not rely on Slow for extra turns")?.sourceIds.includes("ffwiki-ozma"));
+  assert.ok(ozma?.strategies.find((strategy) => strategy.title === "Do not rely on Slow for extra turns")?.sourceIds.includes("cour89-ozma"));
+
+  const grandDragon = enemyRecords.find((entry) => entry.id === "enemy.grand-dragon");
+  assert.ok(grandDragon?.strategies[0]?.sourceIds.includes("ffwiki-grand-dragon"));
+  assert.ok(grandDragon?.strategies[0]?.sourceIds.includes("cour89-grand-dragon"));
+
+  const gimmeCat = enemyRecords.find((entry) => entry.id === "enemy.gimme-cat");
+  assert.ok(gimmeCat?.strategies.find((strategy) => strategy.title === "Use non-elemental damage")?.sourceIds.includes("cour89-gimme-cat"));
+  assert.ok(gimmeCat?.strategies.find((strategy) => strategy.title === "Follow the attack-stance cue")?.sourceIds.includes("jegged-blue-narciss"));
+  assert.ok(gimmeCat?.strategies.find((strategy) => strategy.title === "Follow the attack-stance cue")?.sourceIds.includes("ffwiki-gimme-cat"));
+
+  const tranceKuja = enemyRecords.find((entry) => entry.id === "enemy.trance-kuja");
+  assert.ok(tranceKuja?.facts.find((fact) => fact.category === "elemental-weakness")?.sourceIds.includes("cavesofnarshe-enemies"));
+  assert.ok(tranceKuja?.facts.find((fact) => fact.category === "elemental-resistance")?.sourceIds.includes("cavesofnarshe-enemies"));
+
+  const kingLeo = enemyRecords.find((entry) => entry.id === "enemy.king-leo-stage");
+  assert.ok(kingLeo?.strategies[0]?.sourceIds.includes("jegged-alexandria"));
+  assert.ok(kingLeo?.strategies[0]?.sourceIds.includes("cour89-king-leo"));
 });

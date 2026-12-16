@@ -21390,6 +21390,22 @@ for (const path of itemAcquisitionPaths) {
   }
 }
 
+const featherCircleAp = enemyRecords.find((entry) => entry.id === "enemy.feather-circle")?.stats.find((stat) => stat.field === "AP" && stat.value === 2);
+if (featherCircleAp?.verification !== "cross-checked" || !featherCircleAp.sourceIds.includes("jegged-bestiary-feather-circle")) {
+  errors.push("Feather Circle's exact 2 AP claim must be cross-checked by Jegged Bestiary.");
+}
+for (const [enemyId, field, value] of [
+  ["enemy.behemoth-treno-arena", "EXP", 53168],
+  ["enemy.scarlet-hair", "HP", 18985],
+  ["enemy.garland", "HP", 50728],
+  ["enemy.kuja", "HP", 52382],
+] as const) {
+  const claim = enemyRecords.find((entry) => entry.id === enemyId)?.stats.find((stat) => stat.field === field && stat.value === value);
+  if (claim?.verification !== "disputed" || !claim.sourceIds.includes("cavesofnarshe-enemies")) {
+    errors.push(`${enemyId} disputed ${field} ${value} must retain Caves of Narshe corroboration without resolving the conflict.`);
+  }
+}
+
 const objectiveAccessDependencyCount = objectiveDependencies.filter((dependency) => dependency.kind === "objective-access").length;
 const questPrerequisiteDependencyCount = objectiveDependencies.filter((dependency) => dependency.kind === "quest-prerequisite").length;
 console.log(`FFIX data audit: ${errors.length} error(s), ${warnings.length} coverage warning(s).`);
