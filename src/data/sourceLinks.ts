@@ -5285,6 +5285,42 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://cour89.com/ff9/bosses/026.php"
   },
   {
+    "id": "cour89-masked-man",
+    "title": "Masked Man (opening Baku) — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/001.php"
+  },
+  {
+    "id": "cour89-beatrix-alexandria",
+    "title": "Beatrix (third battle — Alexandria Castle) — boss data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/bosses/076.php"
+  },
+  {
+    "id": "cour89-scarlet-hair",
+    "title": "Scarlet Hair — boss data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/bosses/101.php"
+  },
+  {
+    "id": "cour89-amdusias-pandemonium",
+    "title": "Amdusias (Pandemonium) — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/153.php"
+  },
+  {
+    "id": "cour89-tiamat",
+    "title": "Tiamat — boss data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/bosses/183.php"
+  },
+  {
+    "id": "cour89-kraken",
+    "title": "Kraken — boss data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/bosses/186.php"
+  },
+  {
     "id": "cour89-ragtime-mouse",
     "title": "Ragtime Mouse — monster data",
     "publisher": "Cour89 Final Fantasy IX Complete Guide",

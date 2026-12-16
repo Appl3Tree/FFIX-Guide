@@ -4685,9 +4685,9 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
     name: "Amdusias",
     encounterIds: ["encounter.pandemonium.fixed-amdusias"],
     stats: [
-      { field: "level", value: 54, sourceIds: ["gamefaqs-portal-to-another-world-71891", "ffwiki-amdusias"], verification: "disputed" },
+      { field: "level", value: 54, sourceIds: ["gamefaqs-portal-to-another-world-71891", "ffwiki-amdusias", "cour89-amdusias-pandemonium"], verification: "disputed" },
       { field: "level", value: 42, sourceIds: ["jegged-pandemonium"], verification: "disputed" },
-      { field: "HP", value: 10926, sourceIds: ["gamefaqs-portal-to-another-world-71891"], verification: "disputed" },
+      { field: "HP", value: 10926, sourceIds: ["gamefaqs-portal-to-another-world-71891", "cour89-amdusias-pandemonium"], verification: "disputed" },
       { field: "HP", value: 20926, sourceIds: ["jegged-pandemonium", "elitegrindlab-pandemonium", "ffwiki-amdusias"], verification: "disputed" },
       ...crossCheckedStats([["MP", 9282], ["EXP", 26376], ["AP", 3], ["Gil", 2316]], ["gamefaqs-portal-to-another-world-71891", "ffwiki-amdusias"]),
     ],
@@ -5135,9 +5135,9 @@ const returnMadainSariEnemyRecords: EnemyRecord[] = [
     stats: [
       ...crossCheckedStats([["level", 22], ["EXP", 0], ["Gil", 4790]], ["gamefaqs-return-to-madain-sari-71891", "rpgclassics-bestiary-n-s", "elitegrindlab-madain-sari-eidolon-wall"]),
       ...crossCheckedStats([["AP", 9]], ["gamefaqs-return-to-madain-sari-71891", "elitegrindlab-madain-sari-eidolon-wall"]),
-      { field: "MP", value: 5865, sourceIds: ["gamefaqs-return-to-madain-sari-71891", "elitegrindlab-madain-sari-eidolon-wall"], verification: "disputed" },
+      { field: "MP", value: 5865, sourceIds: ["gamefaqs-return-to-madain-sari-71891", "elitegrindlab-madain-sari-eidolon-wall", "cour89-scarlet-hair"], verification: "disputed" },
       { field: "HP", value: 8985, sourceIds: ["jegged-return-to-madain-sari", "rpgclassics-bestiary-n-s", "elitegrindlab-madain-sari-eidolon-wall"], verification: "disputed" },
-      { field: "HP", value: 8986, sourceIds: ["gamefaqs-return-to-madain-sari-71891"], verification: "disputed" },
+      { field: "HP", value: 8986, sourceIds: ["gamefaqs-return-to-madain-sari-71891", "cour89-scarlet-hair"], verification: "disputed" },
       { field: "HP", value: 18985, sourceIds: ["elitegrindlab-madain-sari-eidolon-wall"], verification: "disputed" },
       { field: "HP", value: 6800, sourceIds: ["elitegrindlab-madain-sari-eidolon-wall"], verification: "disputed" },
       { field: "MP", value: 5685, sourceIds: ["rpgclassics-bestiary-n-s"], verification: "disputed" },
@@ -5598,10 +5598,10 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     stats: [
       { field: "level", value: 72, sourceIds: [...memoriaEnemySources, "ffwiki-tiamat"], verification: "cross-checked" },
       { field: "HP", value: 56497, sourceIds: ["gamefaqs-memoria-71891"], verification: "disputed" },
-      { field: "HP", value: 59494, sourceIds: ["jegged-memoria-nova-dragon", "ffwiki-tiamat"], verification: "disputed" },
+      { field: "HP", value: 59494, sourceIds: ["jegged-memoria-nova-dragon", "ffwiki-tiamat", "cour89-tiamat"], verification: "disputed" },
       ...crossCheckedStats([["MP", 3381], ["EXP", 0], ["AP", 10]], ["gamefaqs-memoria-71891", "ffwiki-tiamat"]),
       { field: "Gil", value: 8532, sourceIds: ["gamefaqs-memoria-71891"], verification: "disputed" },
-      { field: "Gil", value: 8820, sourceIds: ["ffwiki-tiamat"], verification: "disputed" },
+      { field: "Gil", value: 8820, sourceIds: ["ffwiki-tiamat", "cour89-tiamat"], verification: "disputed" },
     ],
     steals: [
       sourcedLoot("common", "game-item.blood-sword", ["gamefaqs-memoria-71891", "rpgclassics-bestiary-t-z", "opatil-steal-list"]),
@@ -5645,10 +5645,10 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.memoria.kraken"],
     stats: [
       { field: "level", value: 72, sourceIds: [...memoriaEnemySources, "ffwiki-kraken"], verification: "cross-checked" },
-      { field: "HP", value: 55536, sourceIds: ["gamefaqs-memoria-71891", "ffwiki-kraken"], verification: "disputed" },
+      { field: "HP", value: 55536, sourceIds: ["gamefaqs-memoria-71891", "ffwiki-kraken", "cour89-kraken"], verification: "disputed" },
       { field: "HP", value: 59496, sourceIds: ["jegged-memoria-nova-dragon"], verification: "disputed" },
       ...crossCheckedStats([["MP", 3380], ["EXP", 0], ["AP", 10]], ["gamefaqs-memoria-71891", "ffwiki-kraken"]),
-      { field: "Gil", value: 17376, sourceIds: ["gamefaqs-memoria-71891"], verification: "disputed" },
+      { field: "Gil", value: 17376, sourceIds: ["gamefaqs-memoria-71891", "cour89-kraken"], verification: "disputed" },
       { field: "Gil", value: 8628, sourceIds: ["ffwiki-kraken"], verification: "disputed" },
     ],
     steals: [
@@ -6001,11 +6001,11 @@ const alexandriaEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.alexandria.masked-man-opening"],
     stats: [
       { field: "level", value: 1, sourceIds: ["gamefaqs-alexandria-71891", "jegged-prima-vista", "ffwiki-masked-man"], verification: "cross-checked" },
-      { field: "HP", value: 188, sourceIds: ["gamefaqs-alexandria-71891", "jegged-prima-vista", "ffwiki-masked-man"], verification: "disputed" },
+      { field: "HP", value: 188, sourceIds: ["gamefaqs-alexandria-71891", "jegged-prima-vista", "ffwiki-masked-man", "cour89-masked-man"], verification: "disputed" },
       { field: "HP", value: 160, sourceIds: ["gamefaqs-walkthrough-15690"], verification: "disputed" },
       ...crossCheckedStats([["MP", 223], ["EXP", 0]], ["gamefaqs-alexandria-71891", "ffwiki-masked-man"]),
       { field: "AP", value: 0, sourceIds: ["gamefaqs-alexandria-71891", "cour89-monster-index"], verification: "cross-checked" },
-      { field: "Gil", value: 0, sourceIds: ["gamefaqs-alexandria-71891"], verification: "disputed" },
+      { field: "Gil", value: 0, sourceIds: ["gamefaqs-alexandria-71891", "cour89-masked-man"], verification: "disputed" },
       { field: "Gil", value: 805, sourceIds: ["ffwiki-masked-man"], verification: "disputed" },
     ],
     steals: [
@@ -9486,7 +9486,7 @@ const allEnemyRecords: EnemyRecord[] = [
     stats: [
       ...crossCheckedStats([["MP", 4203], ["level", 19], ["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-return-to-alexandria-71891", "ffwiki-beatrix-boss"]),
       { field: "HP", value: 3352, sourceIds: ["gamefaqs-return-to-alexandria-71891"], verification: "disputed" },
-      { field: "HP", value: 5709, sourceIds: ["ffwiki-beatrix-boss"], verification: "disputed" },
+      { field: "HP", value: 5709, sourceIds: ["ffwiki-beatrix-boss", "cour89-beatrix-alexandria"], verification: "disputed" },
     ],
     steals: [
       sourcedLoot("common", "game-item.phoenix-down", alexandriaBeatrixBossSources),

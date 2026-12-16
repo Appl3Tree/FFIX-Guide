@@ -19125,6 +19125,32 @@ if (
 ) {
   errors.push("Cour89 Ice Cavern boss tables must corroborate only their matching disputed scalar stats without changing loot-tier provenance.");
 }
+const cour89BossConflictExpectations = [
+  ["enemy.masked-man-opening", "HP", 188, "gamefaqs-alexandria-71891", "cour89-masked-man"],
+  ["enemy.masked-man-opening", "Gil", 0, "gamefaqs-alexandria-71891", "cour89-masked-man"],
+  ["enemy.beatrix-alexandria", "HP", 5709, "ffwiki-beatrix-boss", "cour89-beatrix-alexandria"],
+  ["enemy.scarlet-hair", "HP", 8986, "gamefaqs-return-to-madain-sari-71891", "cour89-scarlet-hair"],
+  ["enemy.scarlet-hair", "MP", 5865, "gamefaqs-return-to-madain-sari-71891", "cour89-scarlet-hair"],
+  ["enemy.amdusias-fixed", "level", 54, "gamefaqs-portal-to-another-world-71891", "cour89-amdusias-pandemonium"],
+  ["enemy.amdusias-fixed", "HP", 10926, "gamefaqs-portal-to-another-world-71891", "cour89-amdusias-pandemonium"],
+  ["enemy.tiamat-memoria", "HP", 59494, "ffwiki-tiamat", "cour89-tiamat"],
+  ["enemy.tiamat-memoria", "Gil", 8820, "ffwiki-tiamat", "cour89-tiamat"],
+  ["enemy.kraken-memoria", "HP", 55536, "gamefaqs-memoria-71891", "cour89-kraken"],
+  ["enemy.kraken-memoria", "Gil", 17376, "gamefaqs-memoria-71891", "cour89-kraken"],
+] as const;
+if (
+  cour89BossConflictExpectations.some(([enemyId, field, value, existingSourceId, cour89SourceId]) => {
+    const enemy = enemyRecords.find((record) => record.id === enemyId);
+    const claim = enemy?.stats.find((stat) => stat.field === field && stat.value === value);
+    return !sources.find((source) => source.id === cour89SourceId)?.notes.includes("not used to replace GameFAQs' named loot-tier labels") ||
+      claim?.verification !== "disputed" ||
+      !claim.sourceIds.includes(existingSourceId) ||
+      !claim.sourceIds.includes(cour89SourceId) ||
+      enemy?.sourceIds.includes(cour89SourceId);
+  })
+) {
+  errors.push("Direct Cour89 boss pages must corroborate only their matching disputed scalar stats without replacing GameFAQs loot-tier provenance.");
+}
 const silverDragonDropExpectations = [
   { id: "item-path.disc-3.portal-to-another-world.silver-dragon-elixir-common-drop", slot: "common" },
   { id: "item-path.disc-3.portal-to-another-world.silver-dragon-elixir-uncommon-drop", slot: "uncommon" },

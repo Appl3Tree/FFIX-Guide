@@ -1,3 +1,8 @@
+## Six-boss Cour89 disputed scalar cross-check (2026-12-16)
+
+- Directly read six Cour89 boss tables: Masked Man (`001.php`: 188 HP, 0 Gil), Alexandria Beatrix (`076.php`: 5,709 HP), Scarlet Hair (`101.php`: 8,986 HP, 5,865 MP), Pandemonium Amdusias (`153.php`: Level 54, 10,926 HP), Memoria Tiamat (`183.php`: 59,494 HP, 8,820 Gil), and Memoria Kraken (`186.php`: 55,536 HP, 17,376 Gil).
+- Linked each source strictly to its matching disputed scalar claims without adding it to enemy-level or loot-slot provenance. Competing source claims stay disputed; Cour89's 100%/High/Low/Rare rows do not replace GameFAQs' named loot-tier labels and its modern-platform banner does not verify release parity.
+
 ## Friendly Mu, Garuda, and Yan Drslice and MP reconciliation (2026-12-16)
 
 - Directly read Drslice's remaining friendly-form pages: Friendly Mu (`enemy/108`: Level 2, 78 HP, 186 MP), Friendly Garuda (`enemy/60`: Level 42, 6,583 HP, 1,570 MP), and Friendly Yan (`enemy/177`: Level 61, 13,486 HP, 2,588 MP).

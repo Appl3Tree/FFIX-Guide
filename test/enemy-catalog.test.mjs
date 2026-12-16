@@ -1342,6 +1342,31 @@ test("Cour89 Ice Cavern boss tables corroborate exact disputed scalar values wit
   }
 });
 
+test("Cour89 direct boss tables corroborate six disputed HP, MP, Level, and Gil alternatives without replacing loot-tier provenance", () => {
+  const expectations = [
+    ["enemy.masked-man-opening", "HP", 188, "gamefaqs-alexandria-71891", "cour89-masked-man"],
+    ["enemy.masked-man-opening", "Gil", 0, "gamefaqs-alexandria-71891", "cour89-masked-man"],
+    ["enemy.beatrix-alexandria", "HP", 5709, "ffwiki-beatrix-boss", "cour89-beatrix-alexandria"],
+    ["enemy.scarlet-hair", "HP", 8986, "gamefaqs-return-to-madain-sari-71891", "cour89-scarlet-hair"],
+    ["enemy.scarlet-hair", "MP", 5865, "gamefaqs-return-to-madain-sari-71891", "cour89-scarlet-hair"],
+    ["enemy.amdusias-fixed", "level", 54, "gamefaqs-portal-to-another-world-71891", "cour89-amdusias-pandemonium"],
+    ["enemy.amdusias-fixed", "HP", 10926, "gamefaqs-portal-to-another-world-71891", "cour89-amdusias-pandemonium"],
+    ["enemy.tiamat-memoria", "HP", 59494, "ffwiki-tiamat", "cour89-tiamat"],
+    ["enemy.tiamat-memoria", "Gil", 8820, "ffwiki-tiamat", "cour89-tiamat"],
+    ["enemy.kraken-memoria", "HP", 55536, "gamefaqs-memoria-71891", "cour89-kraken"],
+    ["enemy.kraken-memoria", "Gil", 17376, "gamefaqs-memoria-71891", "cour89-kraken"],
+  ];
+  for (const [enemyId, field, value, existingSourceId, sourceId] of expectations) {
+    const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    const claim = enemy?.stats.find((entry) => entry.field === field && entry.value === value);
+    assert.equal(claim?.verification, "disputed", `${enemyId} ${field}=${value} remains disputed`);
+    assert.ok(claim?.sourceIds.includes(existingSourceId));
+    assert.ok(claim?.sourceIds.includes(sourceId));
+    assert.ok(!enemy?.sourceIds.includes(sourceId), `${enemyId} retains Cour89 as stat-only evidence`);
+    assert.match(sources.find((entry) => entry.id === sourceId)?.notes ?? "", /not used to replace GameFAQs' named loot-tier labels/);
+  }
+});
+
 test("Final Fantasy Wiki cross-checks Memoria and final-battle core stats while preserving HP/Gil disagreements and absent fields", () => {
   const crossChecks = [
     ["enemy.maliris", "ffwiki-maliris", [["level", 72], ["MP", 3381], ["EXP", 0], ["AP", 10], ["Gil", 8532]]],

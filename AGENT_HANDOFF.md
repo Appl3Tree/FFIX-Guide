@@ -2,7 +2,9 @@
 
 - **As of:** 2026-12-16
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Complete Drslice/Jinsoku Friendly Mu, Garuda, and Yan conflict boundary (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 892 sources)
+- **Latest content/QA milestone:** Cour89 six-boss disputed scalar cross-check (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 898 sources)
+
+**Latest B04 Cour89 six-boss disputed stat cross-check (2026-12-16):** Directly read six Cour89 boss pages (`001.php`, `076.php`, `101.php`, `153.php`, `183.php`, `186.php`) and linked them strictly as stat-only corroboration for previously single-source disputed boss alternatives: Masked Man 0 Gil (and 188 HP), Alexandria Beatrix 5,709 HP, Scarlet Hair 8,986 HP (and 5,865 MP), Pandemonium Amdusias 10,926 HP (and Level 54), Memoria Tiamat 8,820 Gil (and 59,494 HP), and Memoria Kraken 17,376 Gil (and 55,536 HP). Competing alternatives stay disputed; Cour89's ordered numeric loot tables do not replace GameFAQs' named rarity labels and no release parity or gameplay was inferred. Total sources: 898.
 
 **Latest B04 Friendly Mu, Garuda, and Yan Drslice/MP reconciliation (2026-12-16):** Directly read Drslice's final three friendly-form pages (`enemy/108`, `enemy/60`, `enemy/177`): Drslice corroborates Friendly Mu's 78 HP and 186 MP plus Friendly Garuda's 6,583 HP, and adds a disputed 13,486-HP alternative for Friendly Yan (beside 65,535 and 0). Modeled Friendly Mu's already-registered Jinsoku 265-MP conflict beside 186 MP. All template Win rows remain outside ordinary loot and no hostile data or release parity was inferred. Total sources: 892.
 
