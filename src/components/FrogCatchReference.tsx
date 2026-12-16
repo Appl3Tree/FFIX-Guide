@@ -1,10 +1,8 @@
-import { Check, ChevronDown, ExternalLink } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
 import { frogCatchingRewards } from "../data/frogCatching";
 import { guideAreas, objectives } from "../data/guide";
-import { sourceLinks } from "../data/sourceLinks";
 import { objectiveAppliesToProfile, type PlaythroughProfile } from "../domain/progress";
 
-const sourceById = new Map<string, (typeof sourceLinks)[number]>(sourceLinks.map((source) => [source.id, source] as const));
 const chapterById = new Map<string, (typeof guideAreas)[number]>(guideAreas.map((chapter) => [chapter.id, chapter] as const));
 
 export function FrogCatchReference({ profile, onToggleObjective, onOpenChapter, isObjectiveComplete }: {
@@ -34,21 +32,13 @@ export function FrogCatchReference({ profile, onToggleObjective, onOpenChapter, 
     </aside>
 
     <div className="frog-catching-pond-note">
-      <p>For future pond growth, leave at least one adult male and one adult female frog, plus the golden frog if one is present. Published route advice differs on clearing the pond; this guide follows the preservation recommendation.</p>
-      <div className="frog-catching-note-sources" aria-label="Sources for Frog Catching pond advice">
-        {["gamefaqs-frog-catching-71891", "jegged-catching-frogs"].map((sourceId) => {
-          const source = sourceById.get(sourceId);
-          return source ? <a href={source.url} key={sourceId} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={10} aria-hidden="true" /></a> : null;
-        })}
-      </div>
+      <p>For faster pond regrowth, leave at least one adult male, one adult female, and any golden frog in each pond rather than catching every frog.</p>
     </div>
 
     <ol className="frog-catching-reward-list">
       {profileRewards.map((reward) => {
         const complete = isObjectiveComplete(reward.objectiveId);
         const chapter = chapterById.get(reward.chapterId);
-        const rewardSources = [...new Set(reward.sourceIds)];
-
         return <li className="frog-catching-reward" key={reward.objectiveId}>
           <label className="frog-catching-reward-toggle">
             <input
@@ -66,21 +56,14 @@ export function FrogCatchReference({ profile, onToggleObjective, onOpenChapter, 
             </span>
           </label>
           <details className="frog-catching-reward-details">
-            <summary>Route and sources <ChevronDown size={14} aria-hidden="true" /></summary>
+            <summary>Details <ChevronDown size={14} aria-hidden="true" /></summary>
             <div className="frog-catching-reward-body">
               <p>{reward.detail}</p>
               {chapter && <button type="button" className="inline-link" onClick={() => onOpenChapter(chapter.id)}>Open {chapter.title} checklist</button>}
-              <div className="frog-catching-reward-sources" aria-label={`Sources for ${reward.itemName}`}>
-                {rewardSources.map((sourceId) => {
-                  const source = sourceById.get(sourceId);
-                  return source ? <a href={source.url} key={sourceId} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={10} aria-hidden="true" /></a> : null;
-                })}
-              </div>
             </div>
           </details>
         </li>;
       })}
     </ol>
-    <p className="frog-catching-reference-note">Rewards and trigger wording follow the cited guides. Release-specific menu behavior and the pond cycle have not been checked in-game.</p>
   </section>;
 }

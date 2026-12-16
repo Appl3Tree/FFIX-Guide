@@ -1,11 +1,11 @@
 import { useMemo, useState } from "react";
-import { ChevronDown, ExternalLink, Search } from "lucide-react";
+import { ChevronDown, Search } from "lucide-react";
 import { actionAbilityMastery, type ActionAbilityMastery } from "../data/abilityMastery";
 import { arcs, guideAreas } from "../data/guide";
 import type { GameItem, ItemAcquisitionPath } from "../data/items";
 import { summonEnemyNames, summonItemPaths, summonItems } from "../data/summonReferenceIndex";
-import { sourceLinks } from "../data/sourceLinks";
 import type { PlaythroughProfile } from "../domain/progress";
+import { formatPlayerLabel, formatPlayerText, isInternalProvenanceNote } from "../lib/playerCopy";
 
 const summonNames = new Set([
   "Shiva", "Ifrit", "Ramuh", "Atomos", "Odin", "Leviathan", "Bahamut", "Ark",
@@ -13,7 +13,6 @@ const summonNames = new Set([
 ]);
 
 const itemByName = new Map<string, GameItem>(summonItems.map((item) => [item.name, item]));
-const sourceById = new Map<string, (typeof sourceLinks)[number]>(sourceLinks.map((source) => [source.id, source] as const));
 const chapterById = new Map(guideAreas.map((chapter) => [chapter.id, chapter] as const));
 const arcById = new Map(arcs.map((arc) => [arc.id, arc] as const));
 
@@ -46,7 +45,7 @@ const availabilityLabels: Record<ItemAcquisitionPath["availability"], string> = 
   "limited-window": "limited window",
   conditional: "conditional source",
   repeatable: "repeatable source",
-  "window-unverified": "window unverified",
+  "window-unverified": "check shop stock",
 };
 
 type SummonCharacterEntry = {
@@ -76,11 +75,8 @@ const summonRecords: SummonRecord[] = [...new Set(actionAbilityMastery
     ...characters.flatMap(({ mastery, item, routes }) => [
       mastery.character,
       mastery.effect,
-      mastery.researchNote ?? "",
       mastery.equipmentNames.join(" "),
-      ...[...mastery.apSourceIds, ...mastery.detailSourceIds].map((id) => sourceById.get(id)?.title ?? id),
       item?.name ?? "",
-      ...(item?.sourceIds.map((id) => sourceById.get(id)?.title ?? id) ?? []),
       ...routes.flatMap((path) => {
         const chapter = chapterById.get(path.chapterId);
         const enemyName = path.enemyId ? summonEnemyNames[path.enemyId] : undefined;
@@ -89,10 +85,8 @@ const summonRecords: SummonRecord[] = [...new Set(actionAbilityMastery
           availabilityLabels[path.availability],
           path.shopName ?? "",
           path.conditions ?? "",
-          path.notes ?? "",
           chapter?.title ?? path.chapterId,
           enemyName ?? "",
-          ...path.sourceIds.map((id) => sourceById.get(id)?.title ?? id),
         ];
       }),
     ]),
@@ -101,18 +95,8 @@ const summonRecords: SummonRecord[] = [...new Set(actionAbilityMastery
   return { name, characters, searchText };
 });
 
-function SourceLinks({ sourceIds, label }: { sourceIds: string[]; label: string }) {
-  const uniqueIds = [...new Set(sourceIds)];
-  return <div className="summon-sources" aria-label={label}>
-    {uniqueIds.map((sourceId) => {
-      const source = sourceById.get(sourceId);
-      return source ? <a href={source.url} key={sourceId} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={10} aria-hidden="true" /></a> : null;
-    })}
-  </div>;
-}
-
 function acquisitionTitle(path: ItemAcquisitionPath) {
-  if (path.shopName) return path.shopName;
+  if (path.shopName) return formatPlayerLabel(path.shopName);
   if (path.enemyId) return summonEnemyNames[path.enemyId] ?? methodLabels[path.method];
   return methodLabels[path.method];
 }
@@ -125,13 +109,13 @@ function SummonLearningSource({ entry, profile, onToggleObjective, onOpenChapter
 }) {
   const { mastery, item, routes } = entry;
   const learned = profile.marks[mastery.id]?.complete === true;
-  const sources = [...mastery.apSourceIds, ...mastery.detailSourceIds];
+  const playerNote = mastery.researchNote && !isInternalProvenanceNote(mastery.researchNote) ? formatPlayerText(mastery.researchNote) : "";
 
   return <section className="summon-character-record" aria-label={`${mastery.character} ${mastery.abilityName} learning details`}>
     <div className="summon-character-heading">
       <div>
         <h3>{mastery.character}</h3>
-        <p>{mastery.apToMaster} AP to master · {mastery.mpCost ?? "No listed MP cost"} MP listed</p>
+        <p>{mastery.apToMaster} AP to master · {mastery.mpCost ?? "—"} MP</p>
       </div>
       <button
         type="button"
@@ -146,30 +130,27 @@ function SummonLearningSource({ entry, profile, onToggleObjective, onOpenChapter
       <div><dt>Learning item</dt><dd>{item?.name ?? mastery.equipmentNames.join(", ")}</dd></div>
       <div><dt>Effect</dt><dd>{mastery.effect}</dd></div>
     </dl>
-    {mastery.researchNote && <p className="summon-research-note">{mastery.researchNote}</p>}
-    <SourceLinks sourceIds={sources} label={`${mastery.abilityName} AP, effect, and learning-item sources`} />
+    {playerNote && <p className="summon-research-note">{playerNote}</p>}
 
     {item && <details className="summon-acquisition-details">
-      <summary>{item.name} · {routes.length} modeled acquisition {routes.length === 1 ? "route" : "routes"}<ChevronDown size={14} aria-hidden="true" /></summary>
-      <p className="summon-item-note">These routes track source-listed ways to obtain the learning item. Their coverage and availability are based on the cited references; current-build access has not been tested.</p>
+      <summary>{item.name} · {routes.length} acquisition {routes.length === 1 ? "route" : "routes"}<ChevronDown size={14} aria-hidden="true" /></summary>
       {routes.length > 0 ? <ul className="summon-route-list">
         {routes.map((path) => {
           const chapter = chapterById.get(path.chapterId);
           const arcLabel = chapter ? arcById.get(chapter.arcId)?.label : undefined;
-          const routeSources = path.sourceIds;
+          const conditionText = formatPlayerText(path.conditions);
+          const noteText = path.notes && !isInternalProvenanceNote(path.notes) ? formatPlayerText(path.notes) : "";
           return <li key={path.id}>
             <div className="summon-route-heading">
               <strong>{acquisitionTitle(path)}</strong>
               {chapter && <button type="button" className="inline-link" onClick={() => onOpenChapter(chapter.id)}>Open {chapter.title}</button>}
             </div>
             <p className="summon-route-meta">{arcLabel ? `${arcLabel} · ` : ""}{chapter?.title ?? path.chapterId} · {methodLabels[path.method]} · {availabilityLabels[path.availability]} · {path.quantity}×{path.cost ? ` · ${path.cost.amount.toLocaleString()} Gil` : ""}</p>
-            {path.conditions && <p>{path.conditions}</p>}
-            {path.notes && <p>{path.notes}</p>}
-            <SourceLinks sourceIds={routeSources} label={`Sources for ${item.name}: ${acquisitionTitle(path)}`} />
+            {conditionText && <p>{conditionText}</p>}
+            {noteText && <p>{noteText}</p>}
           </li>;
         })}
-      </ul> : <p>No acquisition route is currently modeled for this item.</p>}
-      <SourceLinks sourceIds={item.sourceIds} label={`${item.name} item-record sources`} />
+      </ul> : <p>No additional acquisition routes listed.</p>}
     </details>}
   </section>;
 }
@@ -191,16 +172,16 @@ export function SummonReference({ profile, onToggleObjective, onOpenChapter }: {
   return <section className="summon-reference" aria-labelledby="summon-reference-heading">
     <div className="summon-reference-heading">
       <div>
-        <div className="eyebrow">12 EIDOLONS · ITEM SOURCES · ACTION MASTERY</div>
+        <div className="eyebrow">12 EIDOLONS · LEARNING ITEMS · MASTERY</div>
         <h2 id="summon-reference-heading">Summon index</h2>
-        <p>{learnedCount} of {masteryCount} character-specific summon mastery entries marked learned. The learned buttons share their existing action mastery progress IDs with the ability reference.</p>
+        <p>{learnedCount} of {masteryCount} character summon entries marked learned. Progress syncs with the Ability reference.</p>
       </div>
     </div>
 
     <label className="summon-search">
       <Search size={15} aria-hidden="true" />
-      <span className="sr-only">Search summons by Eidolon, character, learning item, effect, route, or source</span>
-      <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search Eidolon, item, effect, route, or source" />
+      <span className="sr-only">Search summons by Eidolon, character, learning item, effect, or route</span>
+      <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search Eidolon, item, effect, or route" />
     </label>
     <p className="summon-result-count" role="status">Showing {filteredSummons.length} of {summonRecords.length} Eidolons.</p>
 

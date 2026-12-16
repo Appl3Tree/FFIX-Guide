@@ -12200,7 +12200,7 @@ if (
   !disc4BlackCatRobeItemLocationSource?.notes.includes("Direct inspection of its White Robe row lists Sea at Dusk and synthesis from Gaia Gear + Jade Armlet at Daguerreo") ||
   !disc4BlackCatRobeItemLocationSource.notes.includes("the Black Cat Magician Robe + Glass Armlet formula appears under the Light Robe row, not White Robe") ||
   !disc4BlackCatRobeItemLocationSource.notes.includes("Glutton's Robe row lists Daguerreo synthesis and Quale/Kraken steals") ||
-  !disc4BlackCatRobeStep?.text.includes("Silk Robe (2,000 Gil), Magician Robe (3,000), Glutton's Robe (6,000), White Robe (8,000), or Black Robe (8,000)") ||
+  !disc4BlackCatRobeStep?.text.includes("Silk Robe (2,000 Gil), Magician Robe (3,000), Glutton's Robe (6,000), White Robe (8,000), and Black Robe (8,000)") ||
   !disc4BlackCatRobeStep?.detail.includes("Icksmehl's directly labeled Disc IV Black Mage Village Schmiede table") ||
   !disc4BlackCatRobeStep?.detail.includes("cross-source inferences") ||
   !disc4BlackCatRobeStep?.detail.includes("source-reported limited Disc IV opportunity") ||
@@ -12341,7 +12341,7 @@ if (
   !cottonRobeRecipe?.sourceIds.includes("ffdic-cotton-robe") ||
   !cottonRobeDisc4Objective?.sourceIds.includes("ffdic-cotton-robe") ||
   !cottonRobeDisc4Section?.sourceIds.includes("ffdic-cotton-robe") ||
-  !cottonRobeMenuCheckStep?.text.includes("Cotton Robe's Disc IV Black Cat recipe remains source-disputed") ||
+  !cottonRobeMenuCheckStep?.text.includes("check Black Cat's menu if visiting Black Mage Village") ||
   !cottonRobeMenuCheckStep?.detail?.includes("Its Disc IV Steepled Hat listing at Atla is ingredient-source context, not a claim about the Black Cat recipe menu") ||
   !cottonRobeMenuCheckStep?.detail?.includes("Gamer Guides also calls the Cotton Robe money trick easiest before the Shimmering Island cutoff") ||
   !cottonRobeMenuCheckStep?.detail?.includes("not evidence that Black Cat lacks or retains the Cotton Robe formula") ||
@@ -12392,7 +12392,7 @@ if (
   }) ||
   !cottonRobeDisc4Objective?.sourceIds.includes("gamefaqs-item-ability-10332") ||
   !cottonRobeDisc4Section?.sourceIds.includes("gamefaqs-item-ability-10332") ||
-  !cottonRobeMenuCheckStep?.text.includes("Daguerreo, Lindblum, and Treno") ||
+  !cottonRobeMenuCheckStep?.text.includes("Daguerreo, Lindblum, or Treno") ||
   !cottonRobeMenuCheckStep?.detail?.includes("GameFAQs' Switch Item + Ability FAQ lists Disc IV synthesis at Daguerreo, Lindblum, and Treno")
 ) {
   errors.push("Cotton Robe's three Disc IV synthesis recovery routes must retain their exact sellers, Switch-scoped source evidence, price, and shared walkthrough objective.");

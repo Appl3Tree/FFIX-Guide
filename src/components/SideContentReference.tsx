@@ -1,15 +1,14 @@
-import { Check, ChevronDown, ExternalLink, Search } from "lucide-react";
+import { Check, ChevronDown, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { guideAreas, missables, objectives } from "../data/guide";
 import { sideContentRecords, type SideContentKind } from "../data/sideContent";
-import { sourceLinks } from "../data/sourceLinks";
 import type { AppView } from "../domain/navigation";
 import { objectiveAppliesToProfile, type PlaythroughProfile } from "../domain/progress";
+import { formatPlayerText } from "../lib/playerCopy";
 
 const chapterById = new Map(guideAreas.map((chapter) => [chapter.id, chapter] as const));
 const objectiveById = new Map(objectives.map((objective) => [objective.id, objective] as const));
 const missableById = new Map(missables.map((missable) => [missable.id, missable] as const));
-const sourceById = new Map<string, (typeof sourceLinks)[number]>(sourceLinks.map((source) => [source.id, source]));
 
 const kindLabels: Record<SideContentKind, string> = {
   minigame: "Minigame",
@@ -72,7 +71,7 @@ export function SideContentReference({ profile, onToggleObjective, onOpenChapter
       <div>
         <div className="eyebrow">SIDEQUESTS · MINIGAMES · OPTIONAL BOSSES</div>
         <h2 id="side-content-reference-heading">Side-content index ({sideContentRecords.length} activities)</h2>
-        <p>{totalTracked.completed} of {totalTracked.total} shared side-content objectives marked for this profile. Each activity links directly to its walkthrough chapters, missable warnings, and published citations.</p>
+        <p>{totalTracked.completed} of {totalTracked.total} side-content objectives marked for this profile. Expand any activity to jump to its walkthrough chapters, check missable cutoffs, or mark progress.</p>
       </div>
     </div>
 
@@ -107,8 +106,6 @@ export function SideContentReference({ profile, onToggleObjective, onOpenChapter
         const recordMissables = record.missableIds
           .map((missableId) => missableById.get(missableId))
           .filter((missable): missable is NonNullable<typeof missable> => missable !== undefined);
-        const recordSources = [...new Set(record.sourceIds)];
-
         return <li className="side-content-entry" key={record.id}>
           <details>
             <summary>
@@ -123,7 +120,7 @@ export function SideContentReference({ profile, onToggleObjective, onOpenChapter
             </summary>
             <div className="side-content-entry-body">
               <p className="side-content-window"><strong>Window:</strong> {record.window}</p>
-              <p className="side-content-summary">{record.summary}</p>
+              <p className="side-content-summary">{formatPlayerText(record.summary)}</p>
 
               {recordChapters.length > 0 && <div className="side-content-chapters" aria-label={`Walkthrough chapters for ${record.name}`}>
                 {recordChapters.map((chapter) => (
@@ -159,17 +156,10 @@ export function SideContentReference({ profile, onToggleObjective, onOpenChapter
                 </p>
               )}
 
-              <div className="side-content-sources" aria-label={`Sources for ${record.name}`}>
-                {recordSources.map((sourceId) => {
-                  const source = sourceById.get(sourceId);
-                  return source ? <a href={source.url} key={sourceId} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={10} aria-hidden="true" /></a> : null;
-                })}
-              </div>
             </div>
           </details>
         </li>;
       })}
     </ol>
-    <p className="side-content-reference-note">Side-content windows, missability notes, and rewards reflect cited published guides; current-release and in-game verification remain open.</p>
   </section>;
 }

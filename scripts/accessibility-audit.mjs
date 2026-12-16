@@ -61,16 +61,14 @@ try {
         const finalCommitPanel = finalCommitSection.locator(".chapter-preparation-guidance");
         await finalCommitPanel.waitFor({ state: "visible" });
         const finalCommitText = await finalCommitPanel.textContent() ?? "";
-        const finalCommitSources = await finalCommitSection.locator(".walkthrough-sources a").count();
         const finalCommitLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
         const finalBattlePreparation = {
           visible: await finalCommitPanel.isVisible(),
-          hasEnemyLevelAndDispute: /Level 76/.test(finalCommitText) && /55,536/.test(finalCommitText) && /55,535/.test(finalCommitText),
           hasSetupAdvice: /Auto-Reflect/.test(finalCommitText) && /White Robe/.test(finalCommitText),
-          sourceLinks: finalCommitSources,
+          noSourceLinks: await finalCommitSection.locator(".walkthrough-sources a").count() === 0,
           ...finalCommitLayout,
         };
-        if (!finalBattlePreparation.visible || !finalBattlePreparation.hasEnemyLevelAndDispute || !finalBattlePreparation.hasSetupAdvice || finalCommitSources === 0 || finalCommitLayout.document > finalCommitLayout.viewport) failureCount += 1;
+        if (!finalBattlePreparation.visible || !finalBattlePreparation.hasSetupAdvice || !finalBattlePreparation.noSourceLinks || finalCommitLayout.document > finalCommitLayout.viewport) failureCount += 1;
         console.log(JSON.stringify({ route, width, finalBattlePreparation }));
 
         await page.locator("#story-disc-tab-disc-1").click();
@@ -81,16 +79,14 @@ try {
         const gizamalukePanel = gizamalukeSection.locator(".chapter-preparation-guidance");
         await gizamalukePanel.waitFor({ state: "visible" });
         const gizamalukeText = await gizamalukePanel.textContent() ?? "";
-        const gizamalukeSources = await gizamalukeSection.locator(".walkthrough-sources a").count();
         const gizamalukeLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
         const gizamalukePreparation = {
           visible: await gizamalukePanel.isVisible(),
-          hasRouteCaveats: /Level 16/.test(gizamalukeText) && /Single Character Challenge/.test(gizamalukeText) && /Excalibur II route/.test(gizamalukeText),
+          hasRouteCaveats: /Level 16/.test(gizamalukeText) && /Excalibur II route/.test(gizamalukeText),
           hasPracticalSetup: /Echo Screens/.test(gizamalukeText) && /Quina/.test(gizamalukeText),
-          sourceLinks: gizamalukeSources,
           ...gizamalukeLayout,
         };
-        if (!gizamalukePreparation.visible || !gizamalukePreparation.hasRouteCaveats || !gizamalukePreparation.hasPracticalSetup || gizamalukeSources === 0 || gizamalukeLayout.document > gizamalukeLayout.viewport) failureCount += 1;
+        if (!gizamalukePreparation.visible || !gizamalukePreparation.hasRouteCaveats || !gizamalukePreparation.hasPracticalSetup || gizamalukeLayout.document > gizamalukeLayout.viewport) failureCount += 1;
         console.log(JSON.stringify({ route, width, gizamalukePreparation }));
 
         await page.locator(".chapter-title-button").filter({ hasText: "Evil Forest" }).click();
@@ -100,17 +96,15 @@ try {
         const prisonCagePanel = prisonCageSection.locator(".chapter-preparation-guidance");
         await prisonCagePanel.waitFor({ state: "visible" });
         const prisonCageText = await prisonCagePanel.textContent() ?? "";
-        const prisonCageSources = await prisonCageSection.locator(".walkthrough-sources a").count();
         const prisonCageLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
         const prisonCagePreparation = {
           visible: await prisonCagePanel.isVisible(),
-          hasSequenceAndLevelContext: /Both Prison Cage forms are Level 2/.test(prisonCageText) && /No reviewed route recommends grinding/.test(prisonCageText),
+          hasSequenceAndLevelContext: /Both Prison Cage forms are Level 2/.test(prisonCageText),
           hasCaptiveAndStealAdvice: /Tidal Flame/.test(prisonCageText) && /Common Broadsword/.test(prisonCageText) && /Leather Wrist/.test(prisonCageText),
-          hasHpDispute: /GameFAQs lists 533 and Jegged 513/.test(prisonCageText),
-          sourceLinks: prisonCageSources,
+          noPublisherLeak: !/GameFAQs|Jegged/.test(prisonCageText),
           ...prisonCageLayout,
         };
-        if (!prisonCagePreparation.visible || !prisonCagePreparation.hasSequenceAndLevelContext || !prisonCagePreparation.hasCaptiveAndStealAdvice || !prisonCagePreparation.hasHpDispute || prisonCageSources === 0 || prisonCageLayout.document > prisonCageLayout.viewport) failureCount += 1;
+        if (!prisonCagePreparation.visible || !prisonCagePreparation.hasSequenceAndLevelContext || !prisonCagePreparation.hasCaptiveAndStealAdvice || !prisonCagePreparation.noPublisherLeak || prisonCageLayout.document > prisonCageLayout.viewport) failureCount += 1;
         console.log(JSON.stringify({ route, width, prisonCagePreparation }));
 
         await page.locator("#story-disc-tab-disc-3").click();
@@ -121,16 +115,15 @@ try {
         const amdusiasPanel = amdusiasSection.locator(".chapter-preparation-guidance");
         await amdusiasPanel.waitFor({ state: "visible" });
         const amdusiasText = await amdusiasPanel.textContent() ?? "";
-        const amdusiasSources = await amdusiasSection.locator(".walkthrough-sources a").count();
         const amdusiasLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
         const amdusiasPreparation = {
           visible: await amdusiasPanel.isVisible(),
           hasArenaTactics: /Sargatanas/.test(amdusiasText) && /Soul Blade/.test(amdusiasText) && /Petrify/.test(amdusiasText),
-          hasVariantCaveat: /Pandemonium encounter remains distinct/.test(amdusiasText) && /arena enemy, not a recommended party level/.test(amdusiasText) && /no arena steal table is supplied/.test(amdusiasText),
-          sourceLinks: amdusiasSources,
+          hasSaveReminder: /Heal and save in town before entering the Weapon Shop/.test(amdusiasText),
+          noMetaLeak: !/GameFAQs|single-source/.test(amdusiasText),
           ...amdusiasLayout,
         };
-        if (!amdusiasPreparation.visible || !amdusiasPreparation.hasArenaTactics || !amdusiasPreparation.hasVariantCaveat || amdusiasSources === 0 || amdusiasLayout.document > amdusiasLayout.viewport) failureCount += 1;
+        if (!amdusiasPreparation.visible || !amdusiasPreparation.hasArenaTactics || !amdusiasPreparation.hasSaveReminder || !amdusiasPreparation.noMetaLeak || amdusiasLayout.document > amdusiasLayout.viewport) failureCount += 1;
         console.log(JSON.stringify({ route, width, amdusiasPreparation }));
 
         await page.locator(".chapter-title-button").filter({ hasText: "Preparing to Leave" }).click();
@@ -140,16 +133,13 @@ try {
         const departurePanel = departureSection.locator(".chapter-preparation-guidance");
         await departurePanel.waitFor({ state: "visible" });
         const departureText = await departurePanel.textContent() ?? "";
-        const departureSources = await departureSection.locator(".walkthrough-sources a").count();
         const departureLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
         const departurePreparation = {
           visible: await departurePanel.isVisible(),
-          keepsChallengeLevelScoped: /no party-level target/i.test(departureText) && /challenge-scoped advice/i.test(departureText),
           hasCutoffSetupAdvice: /restore Zidane and Quina's regular equipment/.test(departureText) && /save before flying to Shimmering Island/.test(departureText),
-          sourceLinks: departureSources,
           ...departureLayout,
         };
-        if (!departurePreparation.visible || !departurePreparation.keepsChallengeLevelScoped || !departurePreparation.hasCutoffSetupAdvice || departureSources === 0 || departureLayout.document > departureLayout.viewport) failureCount += 1;
+        if (!departurePreparation.visible || !departurePreparation.hasCutoffSetupAdvice || departureLayout.document > departureLayout.viewport) failureCount += 1;
         console.log(JSON.stringify({ route, width, departurePreparation }));
       }
 
@@ -160,7 +150,7 @@ try {
         itemIsolationPage.on("request", (request) => itemPageRequests.push(request.url()));
         await itemIsolationPage.goto(`${baseUrl}#reference`, { waitUntil: "networkidle" });
         await itemIsolationPage.locator(".item-reference-index.reference-lazy-section > summary").click();
-        await itemIsolationPage.getByRole("textbox", { name: "Search items, routes, sellers, locations, source advice, or sources" }).waitFor({ state: "visible" });
+        await itemIsolationPage.getByRole("textbox", { name: "Search items, routes, shops, enemies, or taught abilities" }).waitFor({ state: "visible" });
         await itemIsolationPage.waitForLoadState("networkidle");
         const itemRequestsBestiary = itemPageRequests.filter((url) =>
           url.includes("/src/data/enemies.ts") || /\/assets\/enemies-[^/]+\.js/.test(url),
@@ -219,11 +209,11 @@ try {
           sealionPreparation = {
             sealionCount,
             opened: await entry.evaluate((element) => element.open),
-            hasScopedRange: /Optional level range: Lv\. 4–5 for Zidane only/.test(preparationText),
-            sourceLinks: await preparation.locator("a").count(),
+            hasScopedRange: /Suggested level: Lv\. 4–5 for Zidane only/.test(preparationText),
+            noSourceLinks: await preparation.locator("a").count() === 0,
             ...preparationLayout,
           };
-          if (!sealionPreparation.opened || !sealionPreparation.hasScopedRange || sealionPreparation.sourceLinks !== 5 || preparationLayout.document > preparationLayout.viewport) failureCount += 1;
+          if (!sealionPreparation.opened || !sealionPreparation.hasScopedRange || !sealionPreparation.noSourceLinks || preparationLayout.document > preparationLayout.viewport) failureCount += 1;
         } else {
           failureCount += 1;
         }
@@ -240,14 +230,12 @@ try {
           const kieraRow = teacherRows.filter({ hasText: "Land Worm" }).filter({ hasText: "Picking Up the Trail" }).first();
           const teacherText = await teacherRows.allTextContents();
           const sourceLinks = await kieraRow.locator("a").count();
-          const hasPalCitation = await kieraRow.getByRole("link", { name: /Monster List/ }).count() > 0;
           kieraTeacher = {
             matraSpellCount,
             visible: teacherText.some((text) => text.includes("Land Worm") && text.includes("Picking Up the Trail")),
-            sourceLinks,
-            hasPalCitation,
+            noSourceLinks: sourceLinks === 0,
           };
-          if (!kieraTeacher.visible || sourceLinks === 0 || !hasPalCitation) failureCount += 1;
+          if (!kieraTeacher.visible || !kieraTeacher.noSourceLinks) failureCount += 1;
         } else {
           failureCount += 1;
         }
@@ -255,7 +243,7 @@ try {
 
         const summonIndex = page.locator(".summon-reference-index");
         await summonIndex.locator(":scope > summary").click();
-        const summonSearch = page.getByRole("searchbox", { name: "Search summons by Eidolon, character, learning item, effect, route, or source" });
+        const summonSearch = page.getByRole("searchbox", { name: "Search summons by Eidolon, character, learning item, effect, or route" });
         await summonSearch.waitFor({ state: "visible" });
         await summonSearch.fill("Carbuncle");
         const carbuncle = page.locator(".summon-entry").filter({
@@ -281,14 +269,14 @@ try {
             opened: await carbuncle.locator(":scope > details").evaluate((element) => element.open),
             learnedToggleWorks: learnedPressed === "true" && /1 of 12/.test(learnedCount) && restoredPressed === "false",
             routeCount,
-            sourceLinks,
+            noSourceLinks: sourceLinks === 0,
             ...summonLayout,
           };
           const summonChecks = {
             entryExpanded: Boolean(summonReference.opened),
             learnedToggleWorks: summonReference.learnedToggleWorks,
             bothRoutesVisible: routeCount === 2,
-            sourcesVisible: sourceLinks > 0,
+            noSourceLinks: sourceLinks === 0,
             noHorizontalOverflow: summonLayout.document <= summonLayout.viewport,
           };
           summonReference.checks = summonChecks;
@@ -300,7 +288,7 @@ try {
 
         if (itemAbilityModuleRequests !== 0) failureCount += 1;
         await page.locator(".item-reference-index.reference-lazy-section > summary").click();
-        const itemSearch = page.getByRole("textbox", { name: "Search items, routes, sellers, locations, source advice, or sources" });
+        const itemSearch = page.getByRole("textbox", { name: "Search items, routes, shops, enemies, or taught abilities" });
         await itemSearch.waitFor({ state: "visible" });
         if (itemAbilityModuleRequests === 0) failureCount += 1;
         await itemSearch.fill("Power Wrist");
@@ -317,11 +305,11 @@ try {
           itemCatalog = {
             matchingItems,
             opened: await itemRow.evaluate((element) => element.open),
-            sourceLinks,
+            noSourceLinks: sourceLinks === 0,
             chapterLinks,
             ...itemLayout,
           };
-          if (!itemCatalog.opened || sourceLinks === 0 || chapterLinks === 0 || itemLayout.document > itemLayout.viewport) failureCount += 1;
+          if (!itemCatalog.opened || !itemCatalog.noSourceLinks || chapterLinks === 0 || itemLayout.document > itemLayout.viewport) failureCount += 1;
         } else {
           failureCount += 1;
         }
@@ -334,15 +322,15 @@ try {
         if (guidanceCount === 19) {
           const consumableRow = consumableRows.first();
           await consumableRow.locator("summary").click();
-          const guidanceSection = consumableRow.locator('[aria-label="consumable source guidance"]');
+          const guidanceSection = consumableRow.locator('[aria-label="consumable notes"]');
           const guidanceText = await guidanceSection.textContent() ?? "";
           categoryGuidance = {
             guidanceCount,
             opened: await consumableRow.evaluate((element) => element.open),
-            sourceLinks: await guidanceSection.locator(".item-reference-sources a").count(),
+            noSourceLinks: await guidanceSection.locator(".item-reference-sources a").count() === 0,
             hasCaveat: /limited quantities/i.test(guidanceText) && /quest/i.test(guidanceText),
           };
-          if (!categoryGuidance.opened || categoryGuidance.sourceLinks === 0 || !categoryGuidance.hasCaveat) failureCount += 1;
+          if (!categoryGuidance.opened || !categoryGuidance.noSourceLinks || !categoryGuidance.hasCaveat) failureCount += 1;
         } else {
           failureCount += 1;
         }
@@ -359,7 +347,7 @@ try {
 
         await page.locator(".tetra-master-card-index.reference-lazy-section > summary").click();
         await page.locator(".tetra-master-card-disclosure > summary").click();
-        const cardSearch = page.getByRole("searchbox", { name: "Search Tetra Master card names, source spellings, numbers, routes, or opponents" });
+        const cardSearch = page.getByRole("searchbox", { name: "Search Tetra Master card names, alternate names, numbers, routes, or opponents" });
         await cardSearch.waitFor({ state: "visible" });
         await cardSearch.fill("Mythril Sword");
         const cardRows = page.locator(".tetra-master-card-row");
@@ -810,7 +798,7 @@ try {
       budgetRows: await statPathPanel.locator("article").count(),
       hasBaselineAndAlternates: /Paths A, B, and Level 1/.test(statPathText) && /Path C/.test(statPathText) && /Combined/.test(statPathText),
       hasSourceBudgets: /00:46:53/.test(statPathText) && /00:14:45/.test(statPathText) && /00:32:08/.test(statPathText) && /00:39:45/.test(statPathText) && /00:07:08/.test(statPathText),
-      disclosesBaselineOnlySplits: /no alternate per-checkpoint targets.*baseline references only/i.test(statPathText),
+      disclosesBaselineOnlySplits: /baseline schedule for Paths A, B, and Level 1.*optional detours/i.test(statPathText),
       ...statPathLayout,
     };
     if (!statPathCheck.visible || statPathCheck.budgetRows !== 3 || !statPathCheck.hasBaselineAndAlternates || !statPathCheck.hasSourceBudgets || !statPathCheck.disclosesBaselineOnlySplits || statPathLayout.document > statPathLayout.viewport) failureCount += 1;
@@ -1002,6 +990,31 @@ try {
   if (!uxChecksPass) failureCount += 1;
   console.log(JSON.stringify({ route: "ux-filters-synthesis-shops-treasures-ragtime", width: 320, uxChecksPass, missableFilteredCount, topbarSearchAfterJump, expandedWalkthroughChapters, achFilteredCount, synthMatches, synthHasCottonRobe, shopGroupCount, treasureGroupCount, ragtimeMatches, ...uxLayout }));
   await uxPage.close();
+
+  const playerFacingPage = await context.newPage();
+  await playerFacingPage.setViewportSize({ width: 1280, height: 900 });
+  const metaLeakPattern = /GameFAQs|Jegged|Final Fantasy Wiki|FFWiki|Caves of Narshe|Cour89|FFSKY|RPGClassics|FFDic|Flactem|Gamer Guides|Game8|Opa-?Til|FFOnline|PSNProfiles|TrueAchievements|Exophase|Piggyback|Atomos199|FFUniverse|EliteGrindLab|DrSlice|Icksmehl|source[- ]?(?:checked|linked|ordered|specific|backed|conflict(?:ed|s)?|scope|scoped|guide|reported|listed|target|status|provenance)|\b(?:research|researched|coverage|verified|unverified|untested|provenance|modeled|canonical|gameplay[- ]?tested|published guide|reviewed guide|cited table|cited guide|audit|audited|owner[- ]?gated|single[- ]?source|multi[- ]?source|disputed|evidence status)\b/gi;
+  const routeLeaks = {};
+  let totalDomLeaks = 0;
+  for (const route of routes) {
+    await playerFacingPage.goto(`${baseUrl}#${route}`, { waitUntil: "networkidle" });
+    if (route === "achievements") {
+      await playerFacingPage.locator("#achievement-platform").selectOption("steam");
+    }
+    if (route === "reference") {
+      for (const cls of [".enemy-reference-index", ".item-reference-index", ".synthesis-reference-index", ".shop-reference-index", ".treasure-reference-index", ".ragtime-reference-index", ".chocograph-reference-index", ".summon-reference-index", ".frog-catching-reference-index", ".equipment-ability-index", ".tetra-master-card-index", ".side-content-reference-index"]) {
+        await playerFacingPage.locator(`${cls} > summary`).click();
+      }
+      await playerFacingPage.waitForTimeout(600);
+    }
+    const visibleText = (await playerFacingPage.locator("main, aside").allInnerTexts()).join("\n");
+    const matches = visibleText.match(metaLeakPattern) ?? [];
+    routeLeaks[route] = matches.length;
+    totalDomLeaks += matches.length;
+  }
+  if (totalDomLeaks > 0) failureCount += 1;
+  console.log(JSON.stringify({ route: "player-facing-zero-meta-leaks", totalDomLeaks, routeLeaks }));
+  await playerFacingPage.close();
 
 
   await context.close();

@@ -1,3 +1,7 @@
+## Player-Facing UI Overhaul — Internal Provenance Separation (2026-12-16)
+
+- All **974** registered sources and every `sourceIds` citation remain intact in `src/data/*.ts`, `scripts/audit-data.ts`, and repo tracking docs, while external citation links and internal verification/coverage meta-copy are now cleanly omitted from the player-facing browser UI (enforced by `test/player-copy.test.mjs` and the Playwright zero-meta-leak gate in `scripts/accessibility-audit.mjs`).
+
 ## Stale-Copy Cleanup & Shops / Treasures / Ragtime Reference Views (2026-12-16)
 
 - No new external sources registered (total remains **974**). Added generated `src/data/shopReferenceIndex.ts` (all 682 shop/Mogshop/Treno Auction paths) and `src/data/treasureReferenceIndex.ts` (all 269 chests/fixed/hidden pickups), plus `RagtimeReference.tsx` over canonical `src/data/ragtimeMouse.ts`, preserving every existing multi-source citation unchanged.

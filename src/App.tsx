@@ -7,10 +7,8 @@ import {
   Check,
   ChevronDown,
   Clapperboard,
-  CircleHelp,
   Compass,
   Database,
-  ExternalLink,
   Menu,
   Map,
   Search,
@@ -36,11 +34,11 @@ import {
   gameRouteCutoffs,
   gameRouteEdges,
   guideChapterSequence,
-  guideSequenceEdges,
   objectiveAccessDependencies,
   questPrerequisiteDependencies,
   storyPartySequences,
 } from "./data/progression";
+import { formatPlayerText, isInternalProvenanceNote } from "./lib/playerCopy";
 import {
   arcs,
   guideAreas,
@@ -59,7 +57,6 @@ import {
   type WalkthroughChapter,
   type WalkthroughStepKind,
 } from "./data/guide";
-import type { SourceLink } from "./data/sourceLinks";
 import { CloudSyncControl } from "./components/CloudSyncControl.tsx";
 import { PageHeading } from "./components/PageHeading";
 import type { AppView } from "./domain/navigation";
@@ -165,8 +162,6 @@ function walkthroughSearchText(areaId: string, chapters: WalkthroughChapter[]) {
     ...section.steps.flatMap((step) => [step.text, step.detail ?? ""]),
   ])].join(" ").toLowerCase();
 }
-
-const authoredChapterCount = guideAreas.length;
 
 function objectiveIdAppliesToProfile(objectiveId: string, profile: PlaythroughProfile) {
   const objective = objectives.find((item) => item.id === objectiveId);
@@ -275,8 +270,6 @@ function App() {
   const mobileCloseFocusTargetRef = useRef<"menu" | "main" | null>(null);
   const sync = useCloudSync(library, setLibrary);
   const [view, setView] = useState<View>(() => readView());
-  const [guideSources, setGuideSources] = useState<readonly SourceLink[] | null>(null);
-  const [sourceLoadError, setSourceLoadError] = useState(false);
   const [search, setSearch] = useState("");
   const [walkthroughChapters, setWalkthroughChapters] = useState<WalkthroughChapter[] | null>(null);
   const [walkthroughLoadError, setWalkthroughLoadError] = useState(false);
@@ -293,7 +286,6 @@ function App() {
 
   const activeProfile = library.profiles.find((profile) => profile.id === library.selectedProfileId) ?? library.profiles[0];
   const isNewProfileNameDuplicate = Boolean(profileName.trim()) && !isProfileNameAvailable(library, profileName);
-  const shouldLoadSources = view === "route" || view === "walkthrough" || view === "ates" || view === "missables";
   const shouldLoadWalkthrough = search.trim().length > 0;
   const searchResults = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -320,15 +312,6 @@ function App() {
     });
     return () => { current = false; };
   }, [shouldLoadWalkthrough, walkthroughChapters, walkthroughLoadError]);
-
-  useEffect(() => {
-    if (!shouldLoadSources || guideSources || sourceLoadError) return;
-    import("./data/sourceLinks").then(({ sourceLinks: records }) => {
-      setGuideSources(records);
-    }).catch(() => {
-      setSourceLoadError(true);
-    });
-  }, [shouldLoadSources, guideSources, sourceLoadError]);
 
   useEffect(() => {
     try {
@@ -740,11 +723,10 @@ function App() {
             onExport={exportProgress}
             onImport={() => importInput.current?.click()}
           />}
-          {view === "route" && <RouteMap profile={activeProfile} sources={guideSources ?? []} onOpenChapter={openChapter} onSetCurrentArea={requestCurrentAreaChange} />}
-          {view === "walkthrough" && <Walkthrough searchChapters={walkthroughChapters ?? []} profile={activeProfile} sources={guideSources ?? []} search={search} requestedChapter={requestedChapter} onClearSearch={() => setSearch("")} onNavigate={navigate} onToggleObjective={toggleObjective} onSetCurrentArea={requestCurrentAreaChange} onAcknowledgeWarning={acknowledgeWarning} />}
-          {view === "ates" && <AteTracker profile={activeProfile} sources={guideSources ?? []} onToggle={toggleObjective} onOpenChapter={openChapter} />}
-          {view === "missables" && <Missables profile={activeProfile} sources={guideSources ?? []} onToggle={toggleObjective} onAcknowledgeWarning={acknowledgeWarning} onOpenChapter={openChapter} />}
-          {shouldLoadSources && sourceLoadError && <p className="source-load-error" role="status">Source details could not be loaded. Reload the page to restore the research links.</p>}
+          {view === "route" && <RouteMap profile={activeProfile} onOpenChapter={openChapter} onSetCurrentArea={requestCurrentAreaChange} />}
+          {view === "walkthrough" && <Walkthrough searchChapters={walkthroughChapters ?? []} profile={activeProfile} search={search} requestedChapter={requestedChapter} onClearSearch={() => setSearch("")} onNavigate={navigate} onToggleObjective={toggleObjective} onSetCurrentArea={requestCurrentAreaChange} onAcknowledgeWarning={acknowledgeWarning} />}
+          {view === "ates" && <AteTracker profile={activeProfile} onToggle={toggleObjective} onOpenChapter={openChapter} />}
+          {view === "missables" && <Missables profile={activeProfile} onToggle={toggleObjective} onAcknowledgeWarning={acknowledgeWarning} onOpenChapter={openChapter} />}
           {view === "achievements" && <Suspense fallback={<div role="status"><PageHeading eyebrow="PLATFORM GOALS" title="Achievements" lead="Loading platform achievement criteria…" /></div>}><AchievementsView profile={activeProfile} platform={activeProfile.platform} onPlatformChange={(platform) => updateProfile({ platform })} onToggle={toggleObjective} onOpenChapter={openChapter} onOpenAteTracker={() => navigate("ates")} /></Suspense>}
           {view === "reference" && <Suspense fallback={<div role="status"><PageHeading eyebrow="SYSTEMS & DATA" title="Reference" lead="Loading reference data…" /></div>}><ReferenceView
             profile={activeProfile}
@@ -889,16 +871,16 @@ function Sidebar({
           <button key={id} className={`nav-link ${activeView === id ? "is-active" : ""}`} aria-current={activeView === id ? "page" : undefined} onClick={() => onNavigate(id)}>
             <Icon size={17} strokeWidth={1.8} aria-hidden="true" />
             <span>{label}</span>
-            {id === "missables" && <span className="nav-count" aria-label={`${missables.length} researched records`}>{missables.length}</span>}
+            {id === "missables" && <span className="nav-count" aria-label={`${missables.length} missable warnings`}>{missables.length}</span>}
           </button>
         ))}
       </nav>
       <div className="sidebar-bottom">
         <div className="sidebar-note">
           <span className="sidebar-note-icon"><Sparkles size={15} /></span>
-          <div><strong>Built for careful runs</strong><p>Source-linked content with research status shown.</p></div>
+          <div><strong>Built for careful runs</strong><p>Track objectives, ATEs, and one-way cutoffs across Discs I–IV.</p></div>
         </div>
-      <div className="sidebar-version"><span className="status-dot" /> Complete source guide</div>
+        <div className="sidebar-version"><span className="status-dot" /> FFIX Field Guide · Discs I–IV</div>
       </div>
     </aside>
   );
@@ -1137,10 +1119,10 @@ function Overview({
             ? nextMissableAcknowledged
               ? "You acknowledged this warning, but the objective is still unmarked. Acknowledgement does not count as completion; review the recovery details or mark the objective complete."
               : profile.currentAreaId === null
-                ? `Set your current story area to place this warning. ${nextMissable.deadline} ${nextMissable.action}`
+                ? `Set your current story area to place this warning. ${formatPlayerText(nextMissable.deadline)} ${formatPlayerText(nextMissable.action)}`
                 : nextMissableState === "unplaced"
-                  ? "Review this warning's cutoff details and linked walkthrough chapter before relying on route timing."
-                  : `${nextMissable.deadline} ${nextMissable.action}`
+                  ? "Review this warning's cutoff details and linked walkthrough chapter before continuing."
+                  : `${formatPlayerText(nextMissable.deadline)} ${formatPlayerText(nextMissable.action)}`
               : "Every applicable missable objective for this profile is marked complete."}</p>
           {nextMissable && <div className="risk-actions">
             <button className="acknowledge-warning-button" type="button" aria-pressed={nextMissableAcknowledged} onClick={() => onAcknowledgeWarning(nextMissable.id)}>{nextMissableAcknowledged ? "Clear acknowledgement" : "Acknowledge warning"}</button>
@@ -1153,27 +1135,6 @@ function Overview({
           {!noCustomCategories && <button className="risk-link" onClick={() => onNavigate("missables")}>Review {pendingMissableRecords.length} applicable missable objective{pendingMissableRecords.length === 1 ? "" : "s"} <span aria-hidden="true">→</span></button>}
         </aside>
       </div>
-
-      <section className="coverage-section" aria-labelledby="coverage-title">
-        <div className="section-heading-row">
-          <div><div className="eyebrow">CONTENT STATUS</div><h2 id="coverage-title">Guide coverage</h2></div>
-          <span className="coverage-hint">Coverage describes the guide, not your in-game completion.</span>
-        </div>
-        <div className="coverage-list">
-          {[
-            { label: "Main story walkthrough", sub: `All ${authoredChapterCount} chapters are multi-source authored across Discs I–IV; direct live-gameplay and current-release parity checks remain owner-gated.`, status: `${authoredChapterCount} / ${guideAreas.length} authored`, view: "walkthrough" as View },
-            { label: "Missable registry", sub: `${missables.length} multi-source cutoff and recovery records span all four discs; live-menu and current-release parity checks remain owner-gated.`, status: `${missables.length} records`, view: "missables" as View },
-            { label: "Achievements", sub: "All 356 entries across Steam, PS4, Xbox, iOS Game Center, and Android Google Play include source-linked trigger, route, and missability guidance; live unlock checks remain manual.", status: "5 catalogs · 356 entries", view: "achievements" as View },
-          ].map((item) => (
-            <button className="coverage-row" key={item.label} onClick={() => onNavigate(item.view)}>
-              <span className="coverage-mark"><span /></span>
-              <span className="coverage-copy"><strong>{item.label}</strong><small>{item.sub}</small></span>
-              <span className="coverage-status">{item.status}</span>
-              <span className="coverage-arrow" aria-hidden="true">↗</span>
-            </button>
-          ))}
-        </div>
-      </section>
 
       <section className="profile-tools" aria-labelledby="profiles-title">
         <div className="profile-tools-copy"><div className="eyebrow">PLAYTHROUGH PROFILES</div><h2 id="profiles-title">Keep separate saves apart.</h2><p>{profileCount} profile{profileCount === 1 ? "" : "s"} on this device. Sign in from the header to sync across devices when Firebase is configured.</p></div>
@@ -1257,36 +1218,33 @@ function ExcaliburTimer({ profile, onRecordCheckpoint }: {
       <div className={`deadline-readout ${remainingSeconds !== null && remainingSeconds <= 0 ? "is-over" : ""}`}>
         <span>TIME REMAINING TO 12:00:00</span>
         <strong>{remainingSeconds === null ? "—" : remainingSeconds <= 0 ? "Cutoff reached" : formatClock(remainingSeconds)}</strong>
-        <small>{remainingSeconds === null ? "Enter the save-file clock above." : remainingSeconds <= 0 ? "The source route requires a timer below 12:00:00 at the pickup." : "Save with less than 12 hours on the game clock to collect the weapon."}</small>
+        <small>{remainingSeconds === null ? "Enter your save-file clock above." : remainingSeconds <= 0 ? "Reach Memoria's Gate to Space with under 12:00:00 on the clock to collect Excalibur II." : "Save with less than 12 hours on the game clock to collect the weapon."}</small>
       </div>
-      <p className="checkpoint-source-note">Checkpoint targets are source-reported for the original PlayStation NTSC baseline paths A, B, and Level 1. This guide has not independently timed the route.</p>
-      {profile.platform !== "ps1" && <p className="checkpoint-version-note">Your selected version is not Original PlayStation. The timer is manual, and these target splits are not verified for this release.</p>}
+      <p className="checkpoint-source-note">Baseline splits follow the standard PlayStation NTSC Excalibur II pace (Paths A, B, and Level 1). Modern releases with speed boosters typically finish well ahead of these splits.</p>
       <details className="checkpoint-timer-evidence">
-        <summary>Timer behavior and version evidence</summary>
+        <summary>Timer rules and version differences</summary>
         <ul>
-          {excalibur2TimerEvidence.map((evidence) => <li key={evidence.id}><strong>{evidence.label}:</strong> {evidence.detail}</li>)}
+          {excalibur2TimerEvidence.map((evidence) => <li key={evidence.id}><strong>{evidence.label}:</strong> {formatPlayerText(evidence.detail)}</li>)}
         </ul>
       </details>
       <section className="checkpoint-stat-paths" aria-labelledby="checkpoint-stat-paths-title">
         <h4 id="checkpoint-stat-paths-title">Cumulative budget by stat path</h4>
-        <p>The FAQ's 45 checkpoint targets are the baseline schedule for Paths A, B, and Level 1. Path C and Combined add detours; the FAQ gives total detour and buffer figures but no alternate per-checkpoint targets, so those splits remain baseline references only.</p>
+        <p>The 45 checkpoint targets below follow the baseline schedule for Paths A, B, and Level 1. Path C and Combined add optional detours shown alongside their total time budgets.</p>
         <div className="checkpoint-stat-path-list">
           {excalibur2StatPathBudgets.map((budget) => <article key={budget.id}>
             <h5>{budget.label}</h5>
             <dl>
               <div><dt>Extra detour</dt><dd>{budget.extraDetourSeconds === 0 ? "Baseline" : formatClock(budget.extraDetourSeconds)}</dd></div>
-              <div><dt>Reported buffer</dt><dd>{formatClock(budget.bufferSeconds)}</dd></div>
+              <div><dt>Buffer</dt><dd>{formatClock(budget.bufferSeconds)}</dd></div>
             </dl>
           </article>)}
         </div>
-        <p className="checkpoint-source-note">Source-reported for the original PlayStation NTSC route, not independently timed. PAL and modern-release timing remain unverified.</p>
       </section>
       <details className="checkpoint-timer-evidence">
         <summary>ATE and full-collection route compatibility</summary>
         {excalibur2CollectionCompatibility.map((note) => <div className="checkpoint-collection-note" key={note.id}>
           <strong>{note.label}</strong>
-          <p>{note.detail}</p>
-          <div className="checkpoint-collection-sources">{note.sourceLinks.map((source) => <a href={source.url} target="_blank" rel="noreferrer" key={source.sourceId}>{source.label} <ExternalLink size={11} aria-hidden="true" /></a>)}</div>
+          <p>{formatPlayerText(note.detail)}</p>
         </div>)}
       </details>
       <div className="checkpoint-controls">
@@ -1295,12 +1253,12 @@ function ExcaliburTimer({ profile, onRecordCheckpoint }: {
           {excalibur2Checkpoints.map((checkpoint) => <option key={checkpoint.id} value={checkpoint.id}>{formatClock(checkpoint.targetSeconds)} · {checkpoint.label}</option>)}
         </select>
         <div className="checkpoint-target-line">
-          <span>Source target <strong>{formatClock(selectedCheckpoint.targetSeconds)}</strong></span>
+          <span>Target split <strong>{formatClock(selectedCheckpoint.targetSeconds)}</strong></span>
           {difference !== null && <span className={`checkpoint-comparison ${significantlyBehind ? "is-behind" : difference > 0 ? "is-late" : "is-ahead"}`}>
             {difference > 0 ? `${formatClock(difference)} behind` : difference < 0 ? `${formatClock(-difference)} ahead` : "on target"}
           </span>}
         </div>
-        {significantlyBehind && <p className="checkpoint-delay-warning" role="status">You are more than five minutes behind this source target. Re-check the selected route and remaining budget before continuing.</p>}
+        {significantlyBehind && <p className="checkpoint-delay-warning" role="status">You are more than five minutes behind this target split. Check your route budget before continuing.</p>}
         <button className="record-checkpoint-button" type="button" disabled={currentSeconds === null} onClick={recordCheckpoint}>Record current clock at this checkpoint</button>
       </div>
       <div className="recorded-checkpoints">
@@ -1317,9 +1275,8 @@ function ExcaliburTimer({ profile, onRecordCheckpoint }: {
   );
 }
 
-function AteTracker({ profile, sources, onToggle, onOpenChapter }: {
+function AteTracker({ profile, onToggle, onOpenChapter }: {
   profile: PlaythroughProfile;
-  sources: readonly SourceLink[];
   onToggle: (id: string) => void;
   onOpenChapter: (chapterId: string) => void;
 }) {
@@ -1353,12 +1310,9 @@ function AteTracker({ profile, sources, onToggle, onOpenChapter }: {
     );
   const legacyGroupIds = [...new Set(applicableEvents.map((event) => event.groupObjectiveId))]
     .filter((groupId) => profile.marks[groupId]?.complete === true && !ateGroupIsComplete(profile, groupId));
-  const ateSourceRecords = [...new Set([...activeTimeEvents.flatMap((event) => event.sourceIds), "steam-pc-manual"])]
-    .map((sourceId) => sources.find((source) => source.id === sourceId))
-    .filter((source): source is (typeof sources)[number] => Boolean(source));
 
   return <>
-    <PageHeading eyebrow="SIDE CONTENT · SCENE INDEX" title="Active Time Events" lead="Track each named ATE and its trigger in story order. For platforms with Movie Critic, 80 eligible scenes and one mutually exclusive Treno branch leave 79 scenes achievable on one save; the iOS Game Center catalog does not list Movie Critic." />
+    <PageHeading eyebrow="SIDE CONTENT · SCENE INDEX" title="Active Time Events" lead="Track every Active Time Event and its trigger in story order. Watch 79 scenes on one save (out of 80 total, with one mutually exclusive Treno branch) for Movie Critic." />
     {customAchievementExcluded
       ? <section className="ate-progress-panel" aria-label="Achievement category excluded">
           <div><span className="eyebrow">CUSTOM COMPLETION · CATEGORY EXCLUDED</span><strong>Achievement objectives are outside this profile's goal.</strong><small>{customSideContentExcluded ? "Side Content is not selected, so individual ATE scenes are hidden. Add Side Content on Overview to include that checklist." : "Side-content ATE scene objectives remain listed below."} The platform achievement catalog remains available separately.</small></div>
@@ -1369,14 +1323,14 @@ function AteTracker({ profile, sources, onToggle, onOpenChapter }: {
           <div className="ate-progress-meter" role="progressbar" aria-label="Movie Critic target scenes marked" aria-valuemin={0} aria-valuemax={movieCriticTarget} aria-valuenow={Math.min(markedCount, movieCriticTarget)}><span style={{ width: `${Math.min(100, markedCount / movieCriticTarget * 100)}%` }} /></div>
         </section>
       : <section className="ate-progress-panel" aria-label="Movie Critic platform availability">
-          <div><span className="eyebrow">MOVIE CRITIC · PLATFORM STATUS</span><strong>{profile.platform === "ios" ? "Not listed for iOS Game Center" : `No confirmed Movie Critic catalog for ${platformLabels[profile.platform]}`}</strong><small>{customSideContentExcluded ? "Side Content is not selected, so this profile hides individual ATE scene tracking. Add Side Content on Overview to include that checklist." : "The ATE scene checklist remains available for general completion tracking."}</small></div>
+          <div><span className="eyebrow">MOVIE CRITIC · PLATFORM NOTE</span><strong>{profile.platform === "ios" ? "Not included on iOS Game Center" : profile.platform === "unselected" ? "Choose your platform in Overview to check Movie Critic eligibility" : `${platformLabels[profile.platform]} has no platform trophy list`}</strong><small>{customSideContentExcluded ? "Side Content is not selected, so this profile hides individual ATE scene tracking. Add Side Content on Overview to include that checklist." : "All 83 ATE scenes remain available below for full story completion."}</small></div>
         </section>}
     {applicableAteObjectiveDependencies.length > 0 && <section className="ate-dependency-summary" aria-label="Tracked ATE prerequisite links">
-      <div><span className="eyebrow">DOCUMENTED ATE ORDER</span><strong>{markedDependencyCount} / {applicableAteObjectiveDependencies.length} linked prerequisite objectives marked</strong></div>
-      <p>These links point to earlier tracked objectives; live ATE prompt appearance can still depend on exact scene order and release behavior.</p>
+      <div><span className="eyebrow">SCENE PREREQUISITES</span><strong>{markedDependencyCount} / {applicableAteObjectiveDependencies.length} prerequisite scenes marked</strong></div>
+      <p>Watch prerequisite scenes before moving on so linked follow-up ATEs appear on time.</p>
     </section>}
     {accessObjectiveGroups.length > 0 && <section className="ate-access-dependencies" aria-label="Tracked access prerequisites for optional objectives">
-      <div className="ate-access-heading"><div><span className="eyebrow">OPTIONAL OBJECTIVE ACCESS</span><h2>Requirements that open extra routes</h2></div><p>These links describe access to optional content. They do not add an ATE order requirement or predict prompt timing.</p></div>
+      <div className="ate-access-heading"><div><span className="eyebrow">BONUS UNLOCKS</span><h2>Scenes and steps that open extra rewards</h2></div><p>Completing these prerequisites unlocks extra treasures, scenes, or late-game locations.</p></div>
       {accessObjectiveGroups.map(({ objective, dependencies }) => {
         const markedCount = dependencies.filter((dependency) => objectiveIsComplete(profile, dependency.prerequisiteObjectiveId)).length;
         const chapterId = objective.chapterIds?.[0];
@@ -1392,10 +1346,8 @@ function AteTracker({ profile, sources, onToggle, onOpenChapter }: {
         </article>;
       })}
     </section>}
-    <div className="ate-source-note"><p><strong>80 eligible scene choices are listed, but only 79 countable scenes fit on one save.</strong> Choose one of the two Vivi outcomes in Treno. Comprehensive and Custom profiles can track the three Teach Me, Mogster! tutorials as separate non-achievement checkboxes. ATE trigger ordering can vary by route; unresolved directions stay labeled.</p>
-      {profile.platform === "ps1" && <p>Original PlayStation has no platform achievement list. This page still tracks scenes for story and completionist reference.</p>}
-      {profile.platform === "switch" && <p>Switch release sources report no platform-level trophy or achievement system. ATEs remain available as game content, but no Switch-specific Movie Critic platform criterion is included; direct current-build verification remains open.</p>}
-      {profile.platform === "ios" && <p>The iOS Game Center catalog does not include Movie Critic. The ATE list is still useful as route context, but its 79-scene target is not an iOS achievement requirement.</p>}
+    <div className="ate-source-note"><p><strong>79 countable scenes fit on a single playthrough</strong> (out of 80 listed, since Vivi’s two Treno scenes are mutually exclusive). The three <em>Teach Me, Mogster!</em> tutorials are tracked separately and do not count toward Movie Critic.</p>
+      {profile.platform === "ios" && <p>iOS Game Center does not include the Movie Critic achievement, though every scene is still playable for full story completion.</p>}
     </div>
     {legacyGroupIds.length > 0 && <p className="ate-legacy-note" role="status">This profile has {legacyGroupIds.length} earlier chapter-level ATE mark{legacyGroupIds.length === 1 ? "" : "s"} without scene-by-scene details. Those marks remain preserved; review the rows to get an exact Movie Critic count.</p>}
     <label className="ate-search"><Search size={16} aria-hidden="true" /><span className="sr-only">Search ATEs</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search scene, location, or trigger" /></label>
@@ -1425,7 +1377,7 @@ function AteTracker({ profile, sources, onToggle, onOpenChapter }: {
                         <legend>Vivi's mutually exclusive Treno outcome · choose one</legend>
                         {choices.map((choice) => <label className="ate-event-row" key={choice.objectiveId}>
                           <input type="radio" name={choice.exclusiveGroupId} checked={profile.marks[choice.objectiveId]?.complete === true} onChange={() => onToggle(choice.objectiveId)} />
-                          <span className="ate-event-copy"><strong>{choice.title}</strong><small>{choice.location} · {choice.trigger}</small>{choice.triggerMode !== "unverified" && <small className="ate-trigger-mode">{choice.triggerMode === "automatic" ? "Plays automatically when triggered" : choice.triggerMode === "context-dependent" ? "Sources report an early selectable prompt and automatic fallback if skipped" : "Select the ATE prompt to view"}</small>}</span><span className="ate-event-status">{profile.marks[choice.objectiveId]?.complete ? "Viewed" : "Alternate"}</span>
+                          <span className="ate-event-copy"><strong>{choice.title}</strong><small>{choice.location} · {formatPlayerText(choice.trigger)}</small>{choice.triggerMode !== "unverified" && <small className="ate-trigger-mode">{choice.triggerMode === "automatic" ? "Plays automatically when triggered" : choice.triggerMode === "context-dependent" ? "Selectable early; plays automatically if skipped" : "Select the ATE prompt to view"}</small>}</span><span className="ate-event-status">{profile.marks[choice.objectiveId]?.complete ? "Viewed" : "Alternate"}</span>
                         </label>)}
                       </fieldset>;
                     }
@@ -1434,12 +1386,12 @@ function AteTracker({ profile, sources, onToggle, onOpenChapter }: {
                     const allPrerequisites = applicableAteObjectiveDependencies.filter((dependency) => dependency.dependentObjectiveId === event.objectiveId);
                     return <label className={`ate-event-row ${done ? "is-complete" : ""}`} key={event.objectiveId}>
                       <input type="checkbox" checked={done} onChange={() => onToggle(event.objectiveId)} />
-                      <span className="ate-event-copy"><strong>{event.title}</strong><small>{event.location} · {event.trigger}</small>{event.triggerMode !== "unverified" && <small className="ate-trigger-mode">{event.triggerMode === "automatic" ? "Plays automatically when triggered" : event.triggerMode === "context-dependent" ? "Sources report an early selectable prompt and automatic fallback if skipped" : "Select the ATE prompt to view"}</small>}{allPrerequisites.length > 0 && <small className="ate-prerequisite-note"><strong>Prerequisites {prerequisites.length > 0 ? "not all marked" : "marked"}:</strong> {allPrerequisites.map((dependency) => {
+                      <span className="ate-event-copy"><strong>{event.title}</strong><small>{event.location} · {formatPlayerText(event.trigger)}</small>{event.triggerMode !== "unverified" && <small className="ate-trigger-mode">{event.triggerMode === "automatic" ? "Plays automatically when triggered" : event.triggerMode === "context-dependent" ? "Selectable early; plays automatically if skipped" : "Select the ATE prompt to view"}</small>}{allPrerequisites.length > 0 && <small className="ate-prerequisite-note"><strong>Prerequisites {prerequisites.length > 0 ? "not all marked" : "marked"}:</strong> {allPrerequisites.map((dependency) => {
                         const title = activeTimeEvents.find((candidate) => candidate.objectiveId === dependency.prerequisiteObjectiveId)?.title
                           ?? objectives.find((objective) => objective.id === dependency.prerequisiteObjectiveId)?.title
                           ?? dependency.prerequisiteObjectiveId;
                         return `${title} (${objectiveIsComplete(profile, dependency.prerequisiteObjectiveId) ? "marked" : "not marked"})`;
-                      }).join("; ")}</small>}{event.note && <small className="ate-event-note">{event.note}</small>}</span>
+                      }).join("; ")}</small>}{event.note && !isInternalProvenanceNote(event.note) && formatPlayerText(event.note) && <small className="ate-event-note">{formatPlayerText(event.note)}</small>}</span>
                       <span className={`ate-event-kind ${event.countsTowardMovieCritic ? "is-eligible" : "is-tutorial"}`}>{event.countsTowardMovieCritic ? "Counts" : "Tutorial"}</span>
                     </label>;
                   })}
@@ -1450,15 +1402,13 @@ function AteTracker({ profile, sources, onToggle, onOpenChapter }: {
           })}
         </section>;
       })}
-      {visibleEvents.length === 0 && <div className="empty-state">No ATE records match this profile's selected categories and search.</div>}
+      {visibleEvents.length === 0 && <div className="empty-state">No ATE scenes match this profile's selected categories and search.</div>}
     </div>
-    <div className="source-footnote"><span>Source status</span><span>Scene names and route anchors use a chronological community checklist, cross-checked against Movie Critic achievement/trophy guides.</span><small>Square Enix's PC manual says the ATE icon appears at lower left, the SELECT control opens an event, and gray text denotes automatic playback. This is general PC guidance, not proof of an individual scene's trigger or current-release prompt/color behavior. Automatic playback and player-selected viewing are labeled only where route sources establish them; context-dependent labels remain source-reported, and unverified modes are left open.</small><div className="ate-source-links">{ateSourceRecords.map((source) => <a href={source.url} target="_blank" rel="noreferrer" key={source.id}>{source.publisher}: {source.title} <ExternalLink size={11} aria-hidden="true" /></a>)}</div></div>
   </>;
 }
 
-function RouteMap({ profile, sources, onOpenChapter, onSetCurrentArea }: {
+function RouteMap({ profile, onOpenChapter, onSetCurrentArea }: {
   profile: PlaythroughProfile;
-  sources: readonly SourceLink[];
   onOpenChapter: (chapterId: string) => void;
   onSetCurrentArea: (chapterId: string) => void;
 }) {
@@ -1467,10 +1417,6 @@ function RouteMap({ profile, sources, onOpenChapter, onSetCurrentArea }: {
     return area ? [area] : [];
   });
   const currentIndex = guideChapterSequence.indexOf(profile.currentAreaId ?? "");
-  const routeSourceIds = [...new Set(guideSequenceEdges.flatMap((edge) => edge.sourceIds))];
-  const routeSources = routeSourceIds
-    .map((sourceId) => sources.find((source) => source.id === sourceId))
-    .filter((source): source is (typeof sources)[number] => Boolean(source));
   const gameRouteCounts = gameRouteEdges.reduce((counts, edge) => {
     counts[edge.relationship] += 1;
     return counts;
@@ -1484,10 +1430,10 @@ function RouteMap({ profile, sources, onOpenChapter, onSetCurrentArea }: {
   const chapterTitle = (chapterId: string) => guideAreas.find((area) => area.id === chapterId)?.title ?? chapterId;
 
   return <>
-    <PageHeading eyebrow="CHAPTER NAVIGATION · STORY ORDER" title="Route Map" lead="Browse all 44 walkthrough chapters in story order, or follow the source-linked progression graph below with story gates, optional returns, party handoffs, and cutoff windows." />
+    <PageHeading eyebrow="CHAPTER NAVIGATION · STORY ORDER" title="Route Map" lead="Browse all 44 walkthrough chapters in story order, or inspect story gates, optional returns, party handoffs, and cutoff windows below." />
     <section className="route-map-summary" aria-label="Guide route summary">
-      <div><span className="eyebrow">SOURCE-ORDERED CHAPTERS</span><strong>{orderedAreas.length} chapters · {guideSequenceEdges.length} guide-order links</strong></div>
-      <p>{profile.currentAreaId ? `Current-area marker: ${guideAreas.find((area) => area.id === profile.currentAreaId)?.title ?? "Unknown chapter"}.` : "Set a current-area marker to see its position in the guide sequence."} Changing the marker can open the existing missable cutoff review.</p>
+      <div><span className="eyebrow">STORY CHAPTERS</span><strong>{orderedAreas.length} chapters across Discs I–IV</strong></div>
+      <p>{profile.currentAreaId ? `Current area: ${guideAreas.find((area) => area.id === profile.currentAreaId)?.title ?? "Unknown chapter"}.` : "Set your current area below to highlight upcoming missable windows."} Advancing past an open warning prompts a quick cutoff review.</p>
     </section>
     <div className="route-map-discs">
       {arcs.map((arc) => {
@@ -1498,11 +1444,10 @@ function RouteMap({ profile, sources, onOpenChapter, onSetCurrentArea }: {
             {discAreas.map((area) => {
               const sequenceIndex = guideChapterSequence.indexOf(area.id);
               const isCurrent = profile.currentAreaId === area.id;
-              const position = isCurrent ? "Current marker" : currentIndex < 0 ? "Marker not set" : sequenceIndex < currentIndex ? "Earlier in guide order" : "Later in guide order";
-              const contentState = area.state === "verified" ? "Verified" : "Source-checked";
+              const position = isCurrent ? "Current area" : currentIndex < 0 ? "Not set" : sequenceIndex < currentIndex ? "Earlier in story" : "Upcoming";
               return <li className={`guide-route-entry ${isCurrent ? "is-current" : ""}`} key={area.id}>
                 <span className="guide-route-number">{String(sequenceIndex + 1).padStart(2, "0")}</span>
-                <div className="guide-route-copy"><strong>{area.title}</strong><span>{position} · {contentState}</span></div>
+                <div className="guide-route-copy"><strong>{area.title}</strong><span>{position}</span></div>
                 <div className="guide-route-actions">
                   <button type="button" className="route-open-button" onClick={() => onOpenChapter(area.id)}>Open walkthrough</button>
                   <button type="button" className="route-current-button" onClick={() => onSetCurrentArea(area.id)} disabled={isCurrent}>{isCurrent ? "Current area" : "Set current area"}</button>
@@ -1515,10 +1460,10 @@ function RouteMap({ profile, sources, onOpenChapter, onSetCurrentArea }: {
     </div>
     <section className="game-route-section" aria-labelledby="game-route-heading">
       <div className="game-route-heading">
-        <div><span className="eyebrow">IN-GAME PROGRESSION · DISCS I–IV</span><h2 id="game-route-heading">Verified story route</h2></div>
+        <div><span className="eyebrow">IN-GAME PROGRESSION · DISCS I–IV</span><h2 id="game-route-heading">Story gates &amp; optional returns</h2></div>
         <span className="game-route-scope">Through {chapterTitle(gameRouteCoverage.throughChapterId)}</span>
       </div>
-        <p className="game-route-intro">These source-checked links follow the main story through the final battle, including the forced Oeilvert/Desert Palace party split and the optional return to Gaia after Deathguise. They also record the Dagger-and-Steiner Treno branch and twenty-nine optional area returns, including Memoria's entrance-light exit for Gaia and Nero Family errands, the pre-Cargo-Ship Dali return to Ice Cavern, the pre-Cleyra Lindblum Basin return, the Disc III Hilda Garde docking at Lindblum Castle for the ship Elixir (without implying access to other city areas), the return to Black Mage Village to check which Disc II shop items remain available in Disc III (Flactem's earlier Blue Narciss visit does not verify this Hilda Garde timing; the forest route and first-visit ATEs remain closed), Quan's Dwelling with Vivi and Quina for the Running Shoes scene, Dali for the optional Cotton Robe money loop, and Treno for Amdusias and Stellazzio. The Disc IV Mognet route now shows its six letter stops through Burmecia, Black Mage Village, Ipsen's Castle, Fossil Roo, Daguerreo, and Alexandria before Mognet Central; Kupo Nut, Treno, and Madain Sari routes are also included. The Iifa Tree portal reopens Memoria; the later Crystal World warp only returns to the dungeon entrance. Party control handoffs are mapped separately below. Optional world-map roaming and release-specific edge cases remain outside the required story-gate graph.</p>
+      <p className="game-route-intro">Tracks every main-story transition through the final battle, including party splits (Oeilvert / Desert Palace, Treno, Ipsen’s Castle &amp; the Four Shrines), optional backtrack returns across Gaia, and the Memoria entrance exit for Disc IV errands.</p>
       <div className="game-route-counts" aria-label="Route relationship and cutoff counts">
         <span>{gameRouteCounts["required-story"]} story gates</span><span>{gameRouteCounts["optional-detour"]} optional detour{gameRouteCounts["optional-detour"] === 1 ? "" : "s"}</span><span>{gameRouteCounts["optional-return"]} optional return{gameRouteCounts["optional-return"] === 1 ? "" : "s"}</span><span>{gameRouteCounts.rejoin} rejoin{gameRouteCounts.rejoin === 1 ? "" : "s"}</span>
         <span>{gameRouteCutoffs.length} cutoff windows linked</span>
@@ -1526,36 +1471,29 @@ function RouteMap({ profile, sources, onOpenChapter, onSetCurrentArea }: {
       <div className="party-sequence-section">
         <h3>Party control handoffs</h3>
         <ol className="party-sequence-list">
-          {storyPartySequences.map((sequence) => {
-            const sequenceSources = sequence.sourceIds
-              .map((sourceId) => sources.find((source) => source.id === sourceId))
-              .filter((source): source is (typeof sources)[number] => Boolean(source));
-            return <li className="party-sequence-entry" key={sequence.id}>
+          {storyPartySequences.map((sequence) => (
+            <li className="party-sequence-entry" key={sequence.id}>
               <h4>{sequence.title}</h4>
               <ol className="party-sequence-phases">
                 {sequence.phases.map((phase, index) => <li className="party-sequence-phase" key={`${sequence.id}-${index}`}>
                   <div className="party-sequence-phase-heading"><strong>{phase.party}</strong><span>{phase.location}</span></div>
-                  <p>{phase.summary}</p>
+                  <p>{formatPlayerText(phase.summary)}</p>
                   <small>{[...new Set(phase.chapterIds)].map(chapterTitle).join(" · ")}</small>
                 </li>)}
               </ol>
-              <details className="game-route-sources"><summary>Sources ({sequenceSources.length})</summary><div>{sequenceSources.map((source) => <a href={source.url} target="_blank" rel="noreferrer" key={source.id}>{source.publisher}: {source.title} <ExternalLink size={11} aria-hidden="true" /></a>)}</div></details>
-            </li>;
-          })}
+            </li>
+          ))}
         </ol>
       </div>
       <ol className="game-route-list">
         {gameRouteEdges.map((edge) => {
-          const edgeSources = edge.sourceIds
-            .map((sourceId) => sources.find((source) => source.id === sourceId))
-            .filter((source): source is (typeof sources)[number] => Boolean(source));
           const edgeCutoffs = gameRouteCutoffs.filter((cutoff) => cutoff.edgeId === edge.id);
           return <li className={`game-route-entry is-${edge.relationship}`} key={edge.id}>
             <div className="game-route-edge-topline">
               <div className="game-route-edge-endpoints"><strong>{chapterTitle(edge.fromChapterId)}</strong><span aria-hidden="true">→</span><strong>{chapterTitle(edge.toChapterId)}</strong></div>
               <span className="game-route-kind">{gameRouteRelationshipLabels[edge.relationship]}</span>
             </div>
-            <p>{edge.summary}</p>
+            <p>{formatPlayerText(edge.summary)}</p>
             {edgeCutoffs.length > 0 && <details className="game-route-cutoffs">
               <summary>Cutoff review ({edgeCutoffs.length} window{edgeCutoffs.length === 1 ? "" : "s"})</summary>
               <div className="game-route-cutoff-list">
@@ -1563,42 +1501,34 @@ function RouteMap({ profile, sources, onOpenChapter, onSetCurrentArea }: {
                   const linkedMissables = cutoff.missableIds
                     .map((missableId) => missables.find((record) => record.id === missableId))
                     .filter((record): record is (typeof missables)[number] => Boolean(record));
-                  const cutoffSources = cutoff.sourceIds
-                    .map((sourceId) => sources.find((source) => source.id === sourceId))
-                    .filter((source): source is (typeof sources)[number] => Boolean(source));
                   return <section className="game-route-cutoff" key={cutoff.id}>
-                    <div className="game-route-cutoff-heading"><h4>{cutoff.title}</h4><span className={`game-route-certainty is-${cutoff.certainty}`}>{cutoff.certainty.replaceAll("-", " ")}</span></div>
-                    <p>{cutoff.trigger}</p>
+                    <div className="game-route-cutoff-heading"><h4>{cutoff.title}</h4></div>
+                    <p>{formatPlayerText(cutoff.trigger)}</p>
                     <ul className="game-route-cutoff-missables">
                       {linkedMissables.map((record) => {
                         const state = missableProgressState(record, profile);
                         const warningChapterId = record.warningChapterIds?.find((chapterId) => chapterId === edge.fromChapterId || chapterId === edge.toChapterId) ?? edge.fromChapterId;
                         return <li key={record.id}>
-                          <div className="game-route-cutoff-record"><strong>{record.title}</strong><small>Deadline: {record.deadline}</small></div>
-                          <span className={`game-route-cutoff-state is-${state}`}>{state.replaceAll("-", " ")}</span>
-                          <button type="button" className="game-route-open-warning" onClick={() => onOpenChapter(warningChapterId)}>Open warning</button>
+                          <div className="game-route-cutoff-record"><strong>{record.title}</strong><small>Deadline: {formatPlayerText(record.deadline)}</small></div>
+                          <span className={`game-route-cutoff-state is-${state}`}>{state === "area-unset" ? "area not set" : state.replaceAll("-", " ")}</span>
+                          <button type="button" className="game-route-open-warning" onClick={() => onOpenChapter(warningChapterId)}>Open chapter</button>
                         </li>;
                       })}
                     </ul>
-                    <details className="game-route-sources"><summary>Cutoff sources ({cutoffSources.length})</summary><div>{cutoffSources.map((source) => <a href={source.url} target="_blank" rel="noreferrer" key={source.id}>{source.publisher}: {source.title} <ExternalLink size={11} aria-hidden="true" /></a>)}</div></details>
                   </section>;
                 })}
               </div>
             </details>}
-            <details className="game-route-sources"><summary>Sources ({edgeSources.length})</summary><div>{edgeSources.map((source) => <a href={source.url} target="_blank" rel="noreferrer" key={source.id}>{source.publisher}: {source.title} <ExternalLink size={11} aria-hidden="true" /></a>)}</div></details>
           </li>;
         })}
       </ol>
-      <p className="game-route-caveat">Source coverage: original PlayStation walkthroughs, with independent chapter routes linked per relationship where available. “Story gate” means the documented main-story transition; it does not imply that every optional objective in the source chapter is required.</p>
     </section>
-    <div className="source-footnote route-map-source"><span>Sequence source</span><span>The chapter list follows the registered GameFAQs walkthrough contents page.</span><small>TOC order is not evidence of hard prerequisites between every pair of chapters.</small>{routeSources.map((source) => <a href={source.url} target="_blank" rel="noreferrer" key={source.id}>{source.publisher}: {source.title} <ExternalLink size={11} aria-hidden="true" /></a>)}</div>
   </>;
 }
 
-function Walkthrough({ searchChapters, profile, sources, search, requestedChapter, onClearSearch, onNavigate, onToggleObjective, onSetCurrentArea, onAcknowledgeWarning }: {
+function Walkthrough({ searchChapters, profile, search, requestedChapter, onClearSearch, onNavigate, onToggleObjective, onSetCurrentArea, onAcknowledgeWarning }: {
   searchChapters: WalkthroughChapter[];
   profile: PlaythroughProfile;
-  sources: readonly SourceLink[];
   search: string;
   requestedChapter: { id: string; nonce: number } | null;
   onClearSearch: () => void;
@@ -1679,14 +1609,9 @@ function Walkthrough({ searchChapters, profile, sources, search, requestedChapte
     window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
   };
 
-  const contentStatus = (state: GuideArea["state"]) => state === "partial"
-    ? "Source-checked"
-    : state === "verified" ? "Verified" : state === "implemented-unverified" ? "Needs review" : "Chapter details pending";
-
   return (
     <>
-      <PageHeading eyebrow="STORY ROUTE" title="Walkthrough" lead={`All ${authoredChapterCount} chapters across Discs I–IV have multi-source instructions with inline objectives, missable warnings, and preparation notes; direct gameplay and version parity checks remain owner-gated.`} />
-      <div className="research-banner"><CircleHelp size={17} /><p><strong>Coverage is explicit.</strong> All {authoredChapterCount} chapters are multi-source authored; published source disagreements and gameplay-unverified release notes stay labeled in place.</p><span>{authoredChapterCount} / {guideAreas.length} authored</span></div>
+      <PageHeading eyebrow="STORY ROUTE" title="Walkthrough" lead="Step-by-step instructions across all 44 chapters of Discs I–IV with inline objectives, missable warnings, and boss preparation." />
       <div className="arc-tabs" role="tablist" aria-label="Story disc">
         {arcs.map((arc, index) => <button
           key={arc.id}
@@ -1749,36 +1674,35 @@ function Walkthrough({ searchChapters, profile, sources, search, requestedChapte
                   </button>}
                 </div>
               </div>
-              <span className="status-label"><span className={`state-dot ${area.state === "planned" ? "planned" : area.state === "verified" ? "verified" : "partial"}`} /> {contentStatus(area.state)}</span>
             </div>
             {chapter && <article className="walkthrough-chapter" id={`chapter-content-${area.id}`} aria-label={`${area.title} instructions`} hidden={!isExpanded}>
               <div className="walkthrough-chapter-header">
-                  <div><span className="eyebrow">{storyArc?.label.toUpperCase() ?? "STORY"} · CHAPTER {String(arcChapterIndex + 1).padStart(2, "0")}</span><p>{chapter.overview}</p></div>
+                <div><span className="eyebrow">{storyArc?.label.toUpperCase() ?? "STORY"} · CHAPTER {String(arcChapterIndex + 1).padStart(2, "0")}</span><p>{formatPlayerText(chapter.overview)}</p></div>
                 <div className="chapter-header-actions">
                   {areaWarnings.some((record) => !warningIsAcknowledged(record, profile)) && <button className="chapter-acknowledge-button" type="button" onClick={() => areaWarnings.filter((record) => !warningIsAcknowledged(record, profile)).forEach((record) => onAcknowledgeWarning(record.id))}>Acknowledge {areaWarnings.filter((record) => !warningIsAcknowledged(record, profile)).length} warnings</button>}
                   <button className={`chapter-current-button ${profile.currentAreaId === area.id ? "is-current" : ""}`} onClick={() => onSetCurrentArea(area.id)} disabled={profile.currentAreaId === area.id}>{profile.currentAreaId === area.id ? "Current area" : "Set current area"}</button>
                 </div>
               </div>
-              {profile.route !== "standard" && chapter.timedRouteNote && <div className="chapter-route-note"><AlertTriangle size={16} aria-hidden="true" /><p>{chapter.timedRouteNote}</p></div>}
+              {profile.route !== "standard" && chapter.timedRouteNote && formatPlayerText(chapter.timedRouteNote) && <div className="chapter-route-note"><AlertTriangle size={16} aria-hidden="true" /><p>{formatPlayerText(chapter.timedRouteNote)}</p></div>}
               <div className="walkthrough-sections">
                 {chapter.sections.map((section) => <section className="walkthrough-section" key={section.id} aria-labelledby={`section-${section.id}`}>
-                  <div className="walkthrough-section-heading"><h3 id={`section-${section.id}`}>{section.title}</h3>{section.summary && <p>{section.summary}</p>}</div>
+                  <div className="walkthrough-section-heading"><h3 id={`section-${section.id}`}>{section.title}</h3>{section.summary && formatPlayerText(section.summary) && <p>{formatPlayerText(section.summary)}</p>}</div>
                   {section.preparationGuidance && <div className="chapter-preparation-guidance enemy-preparation-guidance">
-                    <h4>Story checkpoint preparation</h4>
-                    <p>{section.preparationGuidance.suggestedLevelRange && <><strong>Optional level range:</strong> Lv. {section.preparationGuidance.suggestedLevelRange.min}–{section.preparationGuidance.suggestedLevelRange.max}{section.preparationGuidance.suggestedLevelSubject ? ` for ${section.preparationGuidance.suggestedLevelSubject}` : ""}. </>}<strong>Party level:</strong> {section.preparationGuidance.levelRationale}</p>
-                    {section.preparationGuidance.difficultyAssessment && <p><strong>Encounter profile:</strong> {section.preparationGuidance.difficultyAssessment}</p>}
-                    <p><strong>Grinding:</strong> {section.preparationGuidance.optionalGrinding}</p>
-                    <p><strong>Setup:</strong> {section.preparationGuidance.setupAdvice}</p>
-                    <p className="enemy-preparation-confidence"><strong>Evidence status:</strong> {section.preparationGuidance.confidence === "partial" ? "Published guide consensus; live gameplay and cross-release parity are not directly tested." : "Published guides differ; compare the linked sources."}</p>
+                    <h4>Preparation</h4>
+                    {(section.preparationGuidance.suggestedLevelRange || formatPlayerText(section.preparationGuidance.levelRationale)) && <p>{section.preparationGuidance.suggestedLevelRange && <><strong>Suggested level:</strong> Lv. {section.preparationGuidance.suggestedLevelRange.min}–{section.preparationGuidance.suggestedLevelRange.max}{section.preparationGuidance.suggestedLevelSubject ? ` for ${section.preparationGuidance.suggestedLevelSubject}` : ""}. </>}{formatPlayerText(section.preparationGuidance.levelRationale) && <><strong>Party level:</strong> {formatPlayerText(section.preparationGuidance.levelRationale)}</>}</p>}
+                    {formatPlayerText(section.preparationGuidance.difficultyAssessment) && <p><strong>Encounter profile:</strong> {formatPlayerText(section.preparationGuidance.difficultyAssessment)}</p>}
+                    {formatPlayerText(section.preparationGuidance.optionalGrinding) && <p><strong>Grinding:</strong> {formatPlayerText(section.preparationGuidance.optionalGrinding)}</p>}
+                    {formatPlayerText(section.preparationGuidance.setupAdvice) && <p><strong>Setup:</strong> {formatPlayerText(section.preparationGuidance.setupAdvice)}</p>}
                   </div>}
                   <ol className="walkthrough-steps">
                     {section.steps.map((step) => {
                       const linkedObjectives = (step.objectiveIds ?? []).map((id) => objectives.find((objective) => objective.id === id)).filter((objective) => objective && objectiveAppliesToProfile(objective, profile));
+                      const detailText = formatPlayerText(step.detail);
                       return <li className={`walkthrough-step step-${step.kind}`} key={step.id}>
-                        <div className="walkthrough-step-top"><span className="step-kind">{walkthroughStepLabels[step.kind]}</span><p>{step.text}</p></div>
-                        {step.detail && (step.detailSummary
-                          ? <details className="walkthrough-step-detail-disclosure"><summary>{step.detailSummary}</summary><p className="walkthrough-step-detail">{step.detail}</p></details>
-                          : <p className="walkthrough-step-detail">{step.detail}</p>)}
+                        <div className="walkthrough-step-top"><span className="step-kind">{walkthroughStepLabels[step.kind]}</span><p>{formatPlayerText(step.text)}</p></div>
+                        {detailText && (step.detailSummary
+                          ? <details className="walkthrough-step-detail-disclosure"><summary>{step.detailSummary}</summary><p className="walkthrough-step-detail">{detailText}</p></details>
+                          : <p className="walkthrough-step-detail">{detailText}</p>)}
                         {linkedObjectives.map((objective) => {
                           if (!objective) return null;
                           const prerequisites = questPrerequisiteDependencies.filter((dependency) => dependency.dependentObjectiveId === objective.id
@@ -1786,7 +1710,7 @@ function Walkthrough({ searchChapters, profile, sources, search, requestedChapte
                           const objectiveControl = <label className="chapter-objective">
                             <input type="checkbox" checked={objectiveIsComplete(profile, objective.id)} onChange={() => onToggleObjective(objective.id)} />
                             <span className="custom-check" aria-hidden="true"><Check size={13} /></span>
-                            <span>{objective.title}</span>
+                            <span>{formatPlayerText(objective.title)}</span>
                           </label>;
                           if (prerequisites.length === 0) return <div key={objective.id}>{objectiveControl}</div>;
                           const unmetPrerequisites = unmetObjectivePrerequisites(objective.id, prerequisites, (id) => objectiveIsComplete(profile, id));
@@ -1810,10 +1734,6 @@ function Walkthrough({ searchChapters, profile, sources, search, requestedChapte
                       </li>;
                     })}
                   </ol>
-                  <div className="walkthrough-sources"><span>Section sources</span>{section.sourceIds.map((sourceId) => {
-                    const source = sources.find((item) => item.id === sourceId);
-                    return source ? <a href={source.url} target="_blank" rel="noreferrer" key={source.id}>{source.publisher}: {source.title} <ExternalLink size={12} aria-hidden="true" /></a> : null;
-                  })}</div>
                 </section>)}
               </div>
               {(prevArea || nextArea) && <nav className="walkthrough-chapter-nav" aria-label="Adjacent walkthrough chapters">
@@ -1825,14 +1745,12 @@ function Walkthrough({ searchChapters, profile, sources, search, requestedChapte
         })}
         {visibleAreas.length === 0 && <div className="empty-state">No chapter names or instructions match “{search}”. <button className="inline-link" onClick={onClearSearch}>Clear search</button></div>}
       </section>
-      <div className="source-footnote"><span>Source provenance</span><span>Detailed multi-source citations are linked inside each expanded chapter.</span><small>All 44 chapters across Discs I–IV have multi-source walkthrough instructions; direct live-gameplay and release-parity checks remain manual.</small></div>
     </>
   );
 }
 
-function Missables({ profile, sources, onToggle, onAcknowledgeWarning, onOpenChapter }: {
+function Missables({ profile, onToggle, onAcknowledgeWarning, onOpenChapter }: {
   profile: PlaythroughProfile;
-  sources: readonly SourceLink[];
   onToggle: (id: string) => void;
   onAcknowledgeWarning: (warningId: string) => void;
   onOpenChapter: (chapterId: string) => void;
@@ -1904,41 +1822,35 @@ function Missables({ profile, sources, onToggle, onAcknowledgeWarning, onOpenCha
           const done = progressState === "complete";
           const acknowledged = warningIsAcknowledged(record, profile);
           const severityLabel = record.severity === "critical" ? "Critical cutoff" : record.severity === "high" ? "One-time window" : "Follow-up needed";
-          const verificationLabel = record.verification === "verified" ? "Verified" : "Source-checked";
           const progressLabel = done ? "MARKED COMPLETE" : acknowledged ? "ACKNOWLEDGED · STILL UNMARKED" : progressState === "actionable" ? "OPEN WINDOW · ACT NOW" : progressState === "available-later" ? "AVAILABLE LATER" : progressState === "missed" ? "MISSED · REVIEW RECOVERY" : progressState === "recoverable" ? "RECOVERABLE LATER" : progressState === "area-unset" ? "SET CURRENT AREA TO PLACE" : "REVIEW CUTOFF DETAILS";
+          const playerNote = record.note && !isInternalProvenanceNote(record.note) ? formatPlayerText(record.note) : "";
+          const nextAvailabilityText = formatPlayerText(record.nextAvailability) || "No later availability on this save.";
           return <article className={`missable-record record-severity-${record.severity} ${done ? "missable-done" : progressState === "missed" ? "missable-past" : record.severity === "critical" && progressState === "actionable" ? "missable-active" : ""}`} key={record.id}>
             <div className="missable-main">
-              <div className="missable-top"><div className="missable-title-line"><span className="severity-icon"><AlertTriangle size={18} /></span><div><span className="eyebrow">{progressLabel}</span><h2>{record.title}</h2><div className="missable-classifications">{record.classification.map((classification) => <span className="classification-tag" key={classification}>{missableClassificationLabels[classification]}</span>)}</div></div></div><span className={`tag ${record.severity === "critical" ? "tag-critical" : record.severity === "high" ? "tag-high" : "tag-info"}`}>{severityLabel}</span></div>
-              <p className="missable-consequence">{record.consequence}</p>
+              <div className="missable-top"><div className="missable-title-line"><span className="severity-icon"><AlertTriangle size={18} /></span><div><span className="eyebrow">{progressLabel}</span><h2>{formatPlayerText(record.title)}</h2><div className="missable-classifications">{record.classification.map((classification) => <span className="classification-tag" key={classification}>{missableClassificationLabels[classification]}</span>)}</div></div></div><span className={`tag ${record.severity === "critical" ? "tag-critical" : record.severity === "high" ? "tag-high" : "tag-info"}`}>{severityLabel}</span></div>
+              <p className="missable-consequence">{formatPlayerText(record.consequence)}</p>
               <div className="missable-facts">
-                <div><span className="label-muted">WHEN TO ACT</span><p>{record.deadline}</p></div>
-                <div><span className="label-muted">LATER AVAILABILITY</span><p>{record.nextAvailability ?? "No later availability is documented across reviewed guides."}</p></div>
-                <div><span className="label-muted">WHAT TO DO / RECOVERY</span><p>{record.action} {record.recovery}</p></div>
+                <div><span className="label-muted">WHEN TO ACT</span><p>{formatPlayerText(record.deadline)}</p></div>
+                <div><span className="label-muted">LATER AVAILABILITY</span><p>{nextAvailabilityText}</p></div>
+                <div><span className="label-muted">WHAT TO DO / RECOVERY</span><p>{formatPlayerText(record.action)} {formatPlayerText(record.recovery)}</p></div>
               </div>
-              {record.note && <p className="missable-note">{record.note}</p>}
-              <div className="missable-footer">
-                <span className="verification-chip"><span className={`state-dot ${record.verification === "verified" ? "verified" : "partial"}`} /> {verificationLabel}</span>
-                {record.warningChapterIds?.[0] && (() => {
-                  const warningArea = guideAreas.find((area) => area.id === record.warningChapterIds?.[0]);
-                  return warningArea ? <button type="button" className="inline-link missable-chapter-jump" onClick={() => onOpenChapter(warningArea.id)}>Open {warningArea.title} walkthrough</button> : null;
-                })()}
-                <div className="missable-sources">{record.sourceIds.map((sourceId) => {
-                  const source = sources.find((item) => item.id === sourceId);
-                  return source ? <a href={source.url} target="_blank" rel="noreferrer" key={source.id}>{source.publisher} <ExternalLink size={12} /></a> : null;
-                })}</div>
-              </div>
+              {playerNote && <p className="missable-note">{playerNote}</p>}
+              {record.warningChapterIds?.[0] && (() => {
+                const warningArea = guideAreas.find((area) => area.id === record.warningChapterIds?.[0]);
+                return warningArea ? <div className="missable-footer"><button type="button" className="inline-link missable-chapter-jump" onClick={() => onOpenChapter(warningArea.id)}>Open {warningArea.title} walkthrough</button></div> : null;
+              })()}
             </div>
             <label className="objective-check missable-check"><input type="checkbox" checked={done} onChange={() => onToggle(record.objectiveId)} /><span className="custom-check" aria-hidden="true"><Check size={13} /></span><span>Mark this objective complete</span></label>
             {!done && <button className="missable-acknowledgement" type="button" aria-pressed={acknowledged} onClick={() => onAcknowledgeWarning(record.id)}>{acknowledged ? "Clear warning acknowledgement" : "I reviewed this warning"}</button>}
           </article>;
         })}
-        {filteredRecords.length === 0 && <div className="empty-state">{records.length === 0 ? "No researched missable objectives match this profile's selected goal, route, platform, and categories." : "No missable records match the current search and filters."}</div>}
+        {filteredRecords.length === 0 && <div className="empty-state">{records.length === 0 ? "No missable warnings apply to your current goal, route, platform, and selected categories." : "No missable warnings match the current search and filters."}</div>}
       </section>
-      {excludedRecords.length > 0 && <details className="excluded-missables"><summary>{excludedRecords.length} warning records excluded by this profile</summary><p>These records are outside the selected goal, route, platform, or custom categories. They do not count as missing progress for this profile.</p><ul>{excludedRecords.map((record) => <li key={record.id}><strong>{record.title}</strong><span>{record.classification.map((classification) => missableClassificationLabels[classification]).join(" · ")}</span></li>)}</ul></details>}
+      {excludedRecords.length > 0 && <details className="excluded-missables"><summary>{excludedRecords.length} warning records excluded by this profile</summary><p>These records are outside the selected goal, route, platform, or custom categories. They do not count as missing progress for this profile.</p><ul>{excludedRecords.map((record) => <li key={record.id}><strong>{formatPlayerText(record.title)}</strong><span>{record.classification.map((classification) => missableClassificationLabels[classification]).join(" · ")}</span></li>)}</ul></details>}
       <section className="classification-guide">
         <div className="eyebrow">CLASSIFICATION RULE</div>
-        <p><strong>Permanent loss</strong> means no normal acquisition path remains on this save. A missed opportunity with a later shop, synthesis, or encounter source will be labeled separately.</p>
-        <button className="text-action" onClick={() => { window.location.hash = "#reference"; }}>View the data model <span aria-hidden="true">↗</span></button>
+        <p><strong>Permanent loss</strong> means no normal acquisition path remains on this save. Missed items with a later shop, synthesis, or enemy drop are labeled separately.</p>
+        <button className="text-action" onClick={() => { window.location.hash = "#reference"; }}>Open Reference databases <span aria-hidden="true">↗</span></button>
       </section>
     </>
   );

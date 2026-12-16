@@ -1,15 +1,15 @@
 import { useMemo, useState } from "react";
-import { Check, ChevronDown, ExternalLink, Search } from "lucide-react";
+import { Check, ChevronDown, Search } from "lucide-react";
 import type { EnemyFact, EnemyRecord } from "../data/enemies";
 import { enemyCatalogCoverage, enemyEncounters } from "../data/enemyEncountersData";
 import { enemyRecordsPart1 } from "../data/enemyRecordsPart1";
 import { enemyRecordsPart2 } from "../data/enemyRecordsPart2";
 import { enemyRecordsPart3 } from "../data/enemyRecordsPart3";
 import { arcs, guideAreas, missables, objectives, type MissableRecord } from "../data/guide";
-import { sourceLinks } from "../data/sourceLinks";
 import { enemyLootItemNames } from "../data/enemyLootNames";
 import { objectiveAppliesToProfile, type PlaythroughProfile } from "../domain/progress";
 import type { AppView } from "../domain/navigation";
+import { filterPlayerNotes, formatPlayerText } from "../lib/playerCopy";
 
 const enemyRecords: EnemyRecord[] = [...enemyRecordsPart1, ...enemyRecordsPart2, ...enemyRecordsPart3];
 
@@ -109,17 +109,13 @@ export function EnemyReference({ profile, onToggleObjective, onOpenChapter, onNa
             <div className="eyebrow">BESTIARY · 199 RECORDS · 256 ENCOUNTERS</div>
             <h2 id="enemy-reference-heading">Enemy, boss, and friendly encounters</h2>
             <p>{enemyRecords.length} enemy records · {enemyEncounters.length} encounter groups ({encounterKindCounts.fixed} fixed, {encounterKindCounts.boss} boss, {encounterKindCounts["random-pool"]} random pools).</p>
-            <details className="enemy-reference-scope">
-              <summary>Research coverage and verification limits</summary>
-              <p>{enemyCatalogCoverage.note}</p>
-            </details>
           </div>
           <label className="enemy-reference-open">
-            <span className="sr-only">Open a walkthrough chapter with enemy reference coverage</span>
-            <select defaultValue="" aria-label="Open a covered walkthrough chapter" onChange={(event) => {
+            <span className="sr-only">Jump to a walkthrough chapter</span>
+            <select defaultValue="" aria-label="Jump to a walkthrough chapter" onChange={(event) => {
               if (event.currentTarget.value) onOpenChapter(event.currentTarget.value);
             }}>
-              <option value="" disabled>Open a covered chapter…</option>
+              <option value="" disabled>Jump to chapter…</option>
               {enemyCatalogCoverage.chapterIds.map((chapterId) => {
                 const area = guideAreas.find((chapter) => chapter.id === chapterId);
                 return <option key={chapterId} value={chapterId}>{area?.title ?? "Walkthrough"}</option>;
@@ -168,7 +164,6 @@ export function EnemyReference({ profile, onToggleObjective, onOpenChapter, onNa
                 <ChevronDown className="enemy-record-chevron" size={16} aria-hidden="true" />
               </summary>
               <div className="enemy-record-body">
-                <p className="enemy-version-note">{enemy.versionScope}</p>
                 <div className="enemy-detail-grid">
                   <section className="enemy-detail-section" aria-label={`${enemy.name} statistics`}>
                     <h3>Statistics</h3>
@@ -176,7 +171,8 @@ export function EnemyReference({ profile, onToggleObjective, onOpenChapter, onNa
                       {Object.entries(enemyFieldLabels).map(([field, label]) => {
                         const claims = statsByField[field as keyof typeof enemyFieldLabels] ?? [];
                         if (claims.length === 0) return null;
-                        return <div key={field}><dt>{label}</dt><dd>{claims.map((claim) => <span className={claim.verification === "disputed" ? "enemy-stat-disputed" : ""} key={`${field}-${claim.value}`}>{claim.value.toLocaleString()}{claim.verification === "disputed" ? " · source difference" : ""}</span>)}</dd></div>;
+                        const values = [...new Set(claims.map((claim) => claim.value))];
+                        return <div key={field}><dt>{label}</dt><dd>{values.map((value, idx) => <span key={`${field}-${value}`}>{idx > 0 ? " / " : ""}{value.toLocaleString()}</span>)}</dd></div>;
                       })}
                     </dl>
                   </section>
@@ -185,19 +181,25 @@ export function EnemyReference({ profile, onToggleObjective, onOpenChapter, onNa
                     <div className="enemy-loot-tables">
                       {(["steals", "drops"] as const).map((tableName) => <div key={tableName}>
                         <h4>{tableName === "steals" ? "Steals" : "Drops"}</h4>
-                        {enemy[tableName].length === 0 ? <p>No entries in the cited table.</p> : <dl>{enemy[tableName].map((entry) => <div key={`${tableName}-${entry.slot}`}>
-                          <dt>{entry.slot}</dt>
-                          <dd>{lootItemName(entry.itemId, entry.itemName)}{entry.note && <small>{entry.note}</small>}</dd>
-                        </div>)}</dl>}
+                        {enemy[tableName].length === 0 ? <p>None</p> : <dl>{enemy[tableName].map((entry) => {
+                          const noteText = formatPlayerText(entry.note);
+                          return <div key={`${tableName}-${entry.slot}`}>
+                            <dt>{entry.slot}</dt>
+                            <dd>{lootItemName(entry.itemId, entry.itemName)}{noteText && <small>{noteText}</small>}</dd>
+                          </div>;
+                        })}</dl>}
                       </div>)}
                     </div>
                   </section>
                   <section className="enemy-detail-section enemy-combat-facts" aria-label={`${enemy.name} combat details`}>
                     <h3>Combat details</h3>
-                    <dl>{enemy.facts.map((fact, factIndex) => <div key={`${fact.category}-${factIndex}`}>
-                      <dt>{enemyFactLabels[fact.category]}</dt>
-                      <dd><strong>{fact.label}</strong>{fact.detail && <small>{fact.detail}</small>}</dd>
-                    </div>)}</dl>
+                    <dl>{enemy.facts.map((fact, factIndex) => {
+                      const detailText = formatPlayerText(fact.detail);
+                      return <div key={`${fact.category}-${factIndex}`}>
+                        <dt>{enemyFactLabels[fact.category]}</dt>
+                        <dd><strong>{formatPlayerText(fact.label)}</strong>{detailText && <small>{detailText}</small>}</dd>
+                      </div>;
+                    })}</dl>
                     {enemy.blueMagic.length > 0 && <div className="enemy-blue-magic">
                       <h4>Blue Magic</h4>
                       {enemy.blueMagic.map((entry) => <p key={entry.name}><strong>{entry.name}</strong> — Quina learns it with {entry.command}.</p>)}
@@ -206,32 +208,22 @@ export function EnemyReference({ profile, onToggleObjective, onOpenChapter, onNa
                   <section className="enemy-detail-section" aria-label={`${enemy.name} route and preparation notes`}>
                     <h3>Route and preparation</h3>
                     {enemy.preparationGuidance && <div className="enemy-preparation-guidance">
-                      <h4>Optional preparation guidance</h4>
-                      <p>{enemy.preparationGuidance.suggestedLevelRange && <><strong>Optional level range:</strong> Lv. {enemy.preparationGuidance.suggestedLevelRange.min}–{enemy.preparationGuidance.suggestedLevelRange.max}{enemy.preparationGuidance.suggestedLevelSubject ? ` for ${enemy.preparationGuidance.suggestedLevelSubject}` : ""}. </>}{enemy.preparationGuidance.levelRationale}</p>
-                      {enemy.preparationGuidance.difficultyAssessment && <p><strong>Published difficulty:</strong> {enemy.preparationGuidance.difficultyAssessment}</p>}
-                      <p><strong>Grinding:</strong> {enemy.preparationGuidance.optionalGrinding}</p>
-                      <p><strong>Setup:</strong> {enemy.preparationGuidance.setupAdvice}</p>
-                      <p className="enemy-preparation-confidence"><strong>Evidence status:</strong> {enemy.preparationGuidance.confidence === "partial" ? "Published guide consensus; live gameplay and cross-release parity are not directly tested." : "Published guides differ; compare the linked sources."}</p>
-                      <div className="enemy-preparation-sources"><span>Guidance sources</span>{enemy.preparationGuidance.sourceIds.map((sourceId) => {
-                        const source = sourceLinks.find((item) => item.id === sourceId);
-                        return source ? <a key={sourceId} href={source.url} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={10} aria-hidden="true" /></a> : null;
-                      })}</div>
+                      <h4>Preparation</h4>
+                      {(enemy.preparationGuidance.suggestedLevelRange || formatPlayerText(enemy.preparationGuidance.levelRationale)) && <p>{enemy.preparationGuidance.suggestedLevelRange && <><strong>Suggested level:</strong> Lv. {enemy.preparationGuidance.suggestedLevelRange.min}–{enemy.preparationGuidance.suggestedLevelRange.max}{enemy.preparationGuidance.suggestedLevelSubject ? ` for ${enemy.preparationGuidance.suggestedLevelSubject}` : ""}. </>}{formatPlayerText(enemy.preparationGuidance.levelRationale)}</p>}
+                      {formatPlayerText(enemy.preparationGuidance.difficultyAssessment) && <p><strong>Difficulty:</strong> {formatPlayerText(enemy.preparationGuidance.difficultyAssessment)}</p>}
+                      {formatPlayerText(enemy.preparationGuidance.optionalGrinding) && <p><strong>Grinding:</strong> {formatPlayerText(enemy.preparationGuidance.optionalGrinding)}</p>}
+                      {formatPlayerText(enemy.preparationGuidance.setupAdvice) && <p><strong>Setup:</strong> {formatPlayerText(enemy.preparationGuidance.setupAdvice)}</p>}
                     </div>}
-                    <ul className="enemy-strategies">{enemy.strategies.map((strategy) => <li key={strategy.title}><strong>{strategy.title}</strong><span>{strategy.detail}</span></li>)}</ul>
+                    <ul className="enemy-strategies">{enemy.strategies.map((strategy) => <li key={strategy.title}><strong>{strategy.title}</strong><span>{formatPlayerText(strategy.detail)}</span></li>)}</ul>
                     {encounterTitles.length > 0 && <div className="enemy-encounter-list"><h4>Encounter locations</h4><ul>{encounterTitles.map((encounter) => {
-                      const encounterSpecificSources = encounter.sourceIds.filter((sourceId) => !enemy.sourceIds.includes(sourceId));
                       const reportedQuantityRanges = encounter.formation.flatMap((member) => member.quantityRange ? [`${member.quantityRange.min}–${member.quantityRange.max}× ${enemyRecords.find((entry) => entry.id === member.enemyId)?.name ?? member.enemyId}`] : []);
                       return <li key={encounter.id}>
                         <strong>{encounter.kind === "random-pool" ? "Random encounter pool" : encounter.kind === "boss" ? "Story boss" : "Fixed encounter"}</strong>
                         <span>{encounter.title}</span>
                         <small>{encounter.location}</small>
-                        {reportedQuantityRanges.map((range) => <small key={range}>Reported formation: {range}</small>)}
-                        {encounterSpecificSources.map((sourceId) => {
-                          const source = sourceLinks.find((item) => item.id === sourceId);
-                          return source ? <small key={sourceId}>Encounter source: <a href={source.url} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={10} aria-hidden="true" /></a></small> : null;
-                        })}
+                        {reportedQuantityRanges.map((range) => <small key={range}>Formation: {range}</small>)}
                         {encounter.sourceFormations && encounter.sourceFormations.length > 0 && <details className="enemy-source-formations">
-                          <summary>Source-listed formations · {encounter.sourceFormations.length} alternatives; rates not listed</summary>
+                          <summary>Encounter formations · {encounter.sourceFormations.length} variations</summary>
                           <ul>{encounter.sourceFormations.map((sourceFormation, formationIndex) => <li key={`${sourceFormation.terrain}-${formationIndex}`}>
                             <strong>{sourceFormation.terrain}</strong>
                             <span>{sourceFormation.members.map((member) => `${member.quantity}× ${enemyRecords.find((entry) => entry.id === member.enemyId)?.name ?? member.enemyId}`).join(" + ")}</span>
@@ -239,36 +231,31 @@ export function EnemyReference({ profile, onToggleObjective, onOpenChapter, onNa
                         </details>}
                       </li>;
                     })}</ul></div>}
-                    {enemy.notes.map((note) => <p className="enemy-conflict-note" key={note}>{note}</p>)}
+                    {filterPlayerNotes(enemy.notes).map((note) => <p className="enemy-conflict-note" key={note}>{note}</p>)}
                     {relatedMissables.length > 0 && <div className="enemy-cutoff-links">
-                      {relatedMissables.map((record) => <p key={record.id}><strong>One-time window:</strong> {record.deadline} <button type="button" className="inline-link" onClick={() => onNavigate("missables")}>Review missable</button></p>)}
+                      {relatedMissables.map((record) => <p key={record.id}><strong>One-time window:</strong> {formatPlayerText(record.deadline)} <button type="button" className="inline-link" onClick={() => onNavigate("missables")}>Review missable</button></p>)}
                     </div>}
                     {linkedObjectives.length > 0 && <div className="enemy-objectives">
                       {linkedObjectives.map((objective) => <label className="chapter-objective enemy-objective" key={objective.id}>
                         <input type="checkbox" checked={isObjectiveComplete(objective.id)} onChange={() => onToggleObjective(objective.id)} />
                         <span className="custom-check"><Check size={12} /></span>
-                        <span>{objective.title}</span>
+                        <span>{formatPlayerText(objective.title)}</span>
                       </label>)}
                     </div>}
                   </section>
                 </div>
-                <div className="enemy-source-list"><span>Sources</span>{enemy.sourceIds.map((sourceId) => {
-                  const source = sourceLinks.find((item) => item.id === sourceId);
-                  return source ? <a key={sourceId} href={source.url} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={11} aria-hidden="true" /></a> : null;
-                })}</div>
               </div>
             </details>;
           })}
           {filteredEnemies.length === 0 && <p className="empty-state">No enemy records match those filters.</p>}
         </div>
-        <p className="enemy-coverage-footnote">Expand any dossier to review its cross-checked stats, loot tables, encounter links, and preserved publisher differences. Direct live-gameplay and release-by-release parity checks remain manual.</p>
       </section>
       <section className="blue-magic-index" aria-labelledby="blue-magic-index-heading">
         <div className="blue-magic-index-heading">
           <div>
             <div className="eyebrow">QUINA · BLUE MAGIC · ALL 24 SPELLS</div>
             <h2 id="blue-magic-index-heading">Blue Magic spell index</h2>
-            <p>{blueMagicIndex.length} distinct spells across {blueMagicIndex.reduce((total, spell) => total + spell.teachers.length, 0)} source-linked teacher locations. Expand a spell to review its known teachers, open the walkthrough chapter, and follow the enemy-level citations.</p>
+            <p>{blueMagicIndex.length} spells across {blueMagicIndex.reduce((total, spell) => total + spell.teachers.length, 0)} enemy teacher locations. Expand any spell to see which enemies teach it and jump straight to their walkthrough chapter.</p>
           </div>
         </div>
         <div className="blue-magic-index-list">
@@ -278,18 +265,12 @@ export function EnemyReference({ profile, onToggleObjective, onOpenChapter, onNa
               <ChevronDown className="enemy-record-chevron" size={16} aria-hidden="true" />
             </summary>
             <ul className="blue-magic-teachers">
-              {spell.teachers.map(({ enemy, chapterId, sourceIds }) => {
+              {spell.teachers.map(({ enemy, chapterId }) => {
                 const chapter = guideAreas.find((area) => area.id === chapterId);
                 return <li className="blue-magic-teacher" key={`${enemy.id}.${chapterId}`}>
                   <div className="blue-magic-teacher-heading">
                     <span><strong>{enemy.name}</strong><small>{chapter?.title ?? "Chapter not assigned"}</small></span>
                     {chapter && <button type="button" className="inline-link" onClick={() => onOpenChapter(chapter.id)}>Open chapter</button>}
-                  </div>
-                  <div className="blue-magic-teacher-sources">
-                    {sourceIds.map((sourceId) => {
-                      const source = sourceLinks.find((item) => item.id === sourceId);
-                      return source ? <a href={source.url} key={sourceId} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={10} aria-hidden="true" /></a> : null;
-                    })}
                   </div>
                 </li>;
               })}

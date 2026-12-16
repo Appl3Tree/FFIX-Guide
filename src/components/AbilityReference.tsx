@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ChevronDown, ExternalLink, Search } from "lucide-react";
+import { ChevronDown, Search } from "lucide-react";
 import { actionAbilityMastery, supportAbilityMastery } from "../data/abilityMastery";
 import { blueMagicMastery } from "../data/blueMagicMastery";
 import {
@@ -12,10 +12,9 @@ import {
 } from "../data/abilityEquipmentIndex";
 import { gameRouteEdges, guideChapterSequence } from "../data/progression";
 import { guideAreas } from "../data/guide";
-import { sourceLinks } from "../data/sourceLinks";
 import type { PlaythroughProfile } from "../domain/progress";
+import { formatPlayerText, isInternalProvenanceNote } from "../lib/playerCopy";
 
-const sourceById = new globalThis.Map<string, (typeof sourceLinks)[number]>(sourceLinks.map((source) => [source.id, source] as const));
 const guideAreaById = new globalThis.Map(guideAreas.map((area) => [area.id, area] as const));
 
 const acquisitionMethodLabels: Record<string, string> = {
@@ -42,12 +41,12 @@ const acquisitionMethodLabels: Record<string, string> = {
 };
 
 const acquisitionAvailabilityLabels: Record<string, string> = {
-  "single-use": "single-use source",
+  "single-use": "single-use",
   "one-time-encounter": "one-time encounter",
   "limited-window": "limited window",
-  conditional: "conditional source",
-  repeatable: "repeatable source",
-  "window-unverified": "window unverified",
+  conditional: "conditional",
+  repeatable: "repeatable",
+  "window-unverified": "check shop stock",
 };
 
 type AbilityReferenceProps = {
@@ -272,24 +271,19 @@ export function AbilityReference({ profile, onToggleObjective, onOpenChapter }: 
     ).slice(0, 5);
   }, [currentGuideIndex, modeledRouteDistances, profile.marks]);
 
-  const renderSourceLinks = (sourceIds: string[]) => sourceIds.map((sourceId) => {
-    const source = sourceById.get(sourceId);
-    return source ? <a key={sourceId} href={source.url} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={10} aria-hidden="true" /></a> : null;
-  });
-
   return <>
-    <div className="equipment-ability-index-heading"><p>{abilityReferenceIndex.length} ability names, including {supportAbilityMastery.length} support mastery entries, {actionAbilityMastery.length} equipment-learned action entries across {new Set(actionAbilityMastery.map(({ character }) => character)).size} characters, and {blueMagicMastery.length} Quina Blue Magic entries. Learned marks save to the active profile. The item catalog links {abilityEquipmentClaims.length} source-checked equipment ability claims across {new Set(abilityEquipmentClaims.map((claim) => claim.itemId)).size} items.</p></div>
+    <div className="equipment-ability-index-heading"><p>{abilityReferenceIndex.length} abilities across {supportAbilityMastery.length} support entries, {actionAbilityMastery.length} action entries for {new Set(actionAbilityMastery.map(({ character }) => character)).size} characters, and {blueMagicMastery.length} Quina Blue Magic spells. Learned marks save to your active profile.</p></div>
     <label className="equipment-ability-search">
       <Search size={15} aria-hidden="true" />
       <span className="sr-only">Search ability, character, or equipment</span>
       <input value={abilityQuery} onChange={(event) => setAbilityQuery(event.target.value)} placeholder="Search ability, character, or equipment" />
     </label>
     <p className="equipment-ability-index-note equipment-ability-timeline-note">{profile.currentAreaId
-      ? `Learning chapters are compared with ${guideAreaById.get(profile.currentAreaId)?.title ?? "the current area"} using the progression route map and chapter order.`
-      : "Set a current-area marker from Overview or Route Map to compare learning chapters with your guide progress."} A route-linked label means a directed route exists in the modeled graph; guide-order labels alone do not establish game access. None of these labels confirms item ownership or release-specific availability.</p>
+      ? `Showing learning chapters relative to ${guideAreaById.get(profile.currentAreaId)?.title ?? "your current area"}.`
+      : "Set your current area in Overview or Route Map to see which unlearned abilities are coming up next."}</p>
     <section className="ability-next-sources" aria-labelledby="ability-next-sources-heading">
-      <div className="ability-next-sources-heading"><span className="eyebrow">UNLEARNED CHARACTER ABILITIES · ROUTE ORDER</span><h3 id="ability-next-sources-heading">Next learning routes</h3></div>
-      <p>Suggestions cover equipment-learned action abilities and Quina's listed Blue Magic teachers. They rank links from the current-area marker in the modeled route map, then use guide order when a link is not mapped. Acquisition labels reflect the item paths; party access, exact shop stock, inventory, and release behavior still require separate checking.</p>
+      <div className="ability-next-sources-heading"><span className="eyebrow">UPCOMING UNLEARNED ABILITIES</span><h3 id="ability-next-sources-heading">Next learning routes</h3></div>
+      <p>Highlights upcoming equipment-learned action abilities and Quina’s Blue Magic teachers based on your current story position.</p>
       {nextLearningRoutes.length > 0 ? <ol className="ability-next-source-list">
         {nextLearningRoutes.map(({ entryId, character, abilityName, learningKind, chapterId, chapterIndex, routeDistance, learningDetail, sourceSummary }) => {
           const chapter = guideAreaById.get(chapterId);
@@ -321,7 +315,6 @@ export function AbilityReference({ profile, onToggleObjective, onOpenChapter }: 
           {ability.mastery.length > 0 && <section className="equipment-ability-mastery" aria-label={`${ability.name} character mastery requirements`}>
             <div className="equipment-ability-subheading">
               <h3>Support mastery</h3>
-              {ability.mastery[0] && renderSourceLinks(ability.mastery[0].sourceIds)}
             </div>
             <table className="equipment-ability-mastery-table">
               <caption className="sr-only">Magic Stone and AP requirements and learned state for {ability.name} by character</caption>
@@ -346,7 +339,6 @@ export function AbilityReference({ profile, onToggleObjective, onOpenChapter }: 
           {ability.actionMastery.length > 0 && <section className="equipment-ability-mastery" aria-label={`${ability.name} action mastery requirements`}>
             <div className="equipment-ability-subheading">
               <h3>Action mastery</h3>
-              {renderSourceLinks([...new Set(ability.actionMastery.flatMap((entry) => [...entry.apSourceIds, ...entry.detailSourceIds]))])}
             </div>
             <table className="equipment-ability-mastery-table">
               <caption className="sr-only">AP, MP cost, and learned state for {ability.name}</caption>
@@ -369,17 +361,16 @@ export function AbilityReference({ profile, onToggleObjective, onOpenChapter }: 
             </table>
             {ability.actionMastery.map((entry) => <div className="equipment-ability-action-detail" key={`${entry.id}.detail`}>
               <p>{entry.effect}</p>
-              <p><strong>Listed learning equipment:</strong> {entry.equipmentNames.join(", ")}</p>
-              {entry.researchNote && <p className="equipment-ability-research-note">{entry.researchNote}</p>}
+              <p><strong>Learned from:</strong> {entry.equipmentNames.join(", ")}</p>
+              {entry.researchNote && !isInternalProvenanceNote(entry.researchNote) && <p className="equipment-ability-research-note">{formatPlayerText(entry.researchNote)}</p>}
             </div>)}
-            {actionEquipmentWithoutItemRecord.length > 0 && <p className="equipment-ability-index-note">Additional listed equipment without a separate catalog route: {actionEquipmentWithoutItemRecord.join(", ")}.</p>}
+            {actionEquipmentWithoutItemRecord.length > 0 && <p className="equipment-ability-index-note">Also learned from: {actionEquipmentWithoutItemRecord.join(", ")}.</p>}
           </section>}
           {ability.blueMagicMastery.length > 0 && <section className="equipment-ability-mastery" aria-label={`${ability.name} Quina Blue Magic progress`}>
             <div className="equipment-ability-subheading">
               <h3>Quina Blue Magic</h3>
-              {renderSourceLinks(ability.blueMagicMastery.flatMap((entry) => entry.sourceIds).filter((sourceId, index, all) => all.indexOf(sourceId) === index))}
             </div>
-            <p className="equipment-ability-index-note">Learn spells by using Eat when an enemy is at 25% HP or less; Trance Cook works at 50% HP or less. The teacher list links to encounters currently modeled in the guide.</p>
+            <p className="equipment-ability-index-note">Use Eat when an enemy is at 25% HP or less (or Trance Cook at 50% HP or less) to learn Blue Magic.</p>
             <table className="equipment-ability-mastery-table">
               <caption className="sr-only">MP cost and learned state for Quina's {ability.name} Blue Magic</caption>
               <thead><tr><th scope="col">Character</th><th scope="col">MP cost</th><th scope="col">Progress</th></tr></thead>
@@ -401,29 +392,24 @@ export function AbilityReference({ profile, onToggleObjective, onOpenChapter }: 
             {ability.blueMagicMastery.map((entry) => <div className="equipment-ability-action-detail" key={`${entry.id}.detail`}>
               <p>{entry.effect}</p>
               {entry.teachers.length > 0 && <div className="equipment-ability-chapters">
-                <span>Enemy teachers in the guide</span>
+                <span>Enemy teachers</span>
                 {entry.teachers.map((teacher) => {
                   const chapter = guideAreaById.get(teacher.chapterId);
                   return <div className="blue-magic-teacher" key={`${teacher.enemyName}.${teacher.chapterId}`}>
                     {chapter
                       ? <button type="button" className="inline-link" onClick={() => onOpenChapter(chapter.id)}>{teacher.enemyName} · {chapter.title}</button>
                       : <span>{teacher.enemyName}</span>}
-                    <div className="blue-magic-teacher-sources">
-                      {renderSourceLinks(teacher.sourceIds)}
-                    </div>
                   </div>;
                 })}
               </div>}
-              {entry.researchNote && <p className="equipment-ability-research-note">{entry.researchNote}</p>}
+              {entry.researchNote && !isInternalProvenanceNote(entry.researchNote) && <p className="equipment-ability-research-note">{formatPlayerText(entry.researchNote)}</p>}
             </div>)}
           </section>}
-          {ability.equipment.length > 0 ? <ul className="equipment-ability-items">
-            {ability.equipment.map(({ item, sourceIds, verification, sourceConflict, chapterIds }) => <li className="equipment-ability-item" key={item.id}>
+          {ability.equipment.length > 0 && <ul className="equipment-ability-items">
+            {ability.equipment.map(({ item, chapterIds }) => <li className="equipment-ability-item" key={item.id}>
               <strong>{item.name}</strong>
-              <small className="equipment-ability-coverage">Coverage: {verification}</small>
-              {sourceConflict && <p className="equipment-ability-research-note"><strong>Source conflict.</strong> {sourceConflict}</p>}
               {chapterIds.length > 0 && <div className="equipment-ability-chapters">
-                <span>Acquisition chapters</span>
+                <span>Where to find</span>
                 {chapterIds.map((chapterId) => {
                   const chapter = guideAreaById.get(chapterId);
                   return chapter ? <div className="equipment-ability-chapter-route" key={chapterId}>
@@ -432,16 +418,13 @@ export function AbilityReference({ profile, onToggleObjective, onOpenChapter }: 
                   </div> : null;
                 })}
               </div>}
-              <div className="equipment-ability-sources">
-                {renderSourceLinks(sourceIds)}
-              </div>
             </li>)}
-          </ul> : <p className="equipment-ability-index-note">No equipment learning source is represented in the current item catalog for this ability.</p>}
+          </ul>}
         </details>;
       })}
       {filteredEquipmentAbilityIndex.length === 0 && <p className="empty-state">No ability, character, or equipment name matches that search.</p>}
     </div>
-    <p className="equipment-ability-index-note">Support ability Magic Stone and AP values are transcribed from GameFAQs’ original PlayStation character tables. The action tracker covers all modeled abilities for the seven non-Quina characters alongside all 24 Quina Blue Magic spells. Dagger’s listed Summon MP costs are endgame figures that vary earlier; the Float equipment-source conflict remains visible. Item claims and acquisition chapters link directly to the item catalog. Learned marks are saved per profile and are player-reported; owning or equipping gear does not mark mastery. The next-route list uses the progression route graph and chapter order; live inventory ownership and release-specific availability remain up to the player to confirm.</p>
+    <p className="equipment-ability-index-note">Dagger’s Summon MP costs reflect her full-power late-game values and are higher during early story chapters. Mark abilities as learned once mastered in-game.</p>
   </>;
 }
 

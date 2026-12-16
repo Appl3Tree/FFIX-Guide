@@ -1,9 +1,8 @@
 import { Suspense, lazy, useState } from "react";
-import { Archive, ArrowDownToLine, ArrowUpFromLine, ChevronDown, ExternalLink } from "lucide-react";
+import { Archive, ArrowDownToLine, ArrowUpFromLine, ChevronDown } from "lucide-react";
 import { PageHeading } from "./PageHeading";
 import { characterCommandReference } from "../data/characterCommands";
-import { referenceInventory, sideContentInventory } from "../data/guide";
-import { sourceLinks } from "../data/sourceLinks";
+import { sideContentInventory } from "../data/guide";
 import type { PlaythroughProfile } from "../domain/progress";
 import type { AppView } from "../domain/navigation";
 
@@ -45,15 +44,15 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
   const [ragtimeReferenceLoaded, setRagtimeReferenceLoaded] = useState(false);
   return (
     <>
-      <PageHeading eyebrow="SYSTEMS & DATA" title="Reference" lead="Browse all source-linked combat, equipment, synthesis, ability, and collection databases." />
+      <PageHeading eyebrow="SYSTEMS & DATA" title="Reference" lead="Browse combat, equipment, synthesis, shop, treasure, ability, and side-content databases." />
       <details className="enemy-reference-index reference-lazy-section" onToggle={(event) => {
         if (event.currentTarget.open) setEnemyReferenceLoaded(true);
       }}>
         <summary className="reference-lazy-summary">
           <div className="enemy-reference-index-heading">
-            <div className="eyebrow">BESTIARY · 199 RECORDS · 256 ENCOUNTERS</div>
+            <div className="eyebrow">BESTIARY · 199 ENEMIES · 256 ENCOUNTERS</div>
             <h2 id="enemy-reference-index-heading">Bestiary</h2>
-            <p>Open to load source-linked enemy, boss, friendly encounter, loot, and preparation records.</p>
+            <p>Stats, weaknesses, steals, drops, Blue Magic teachers, and boss strategies across Discs I–IV.</p>
           </div>
           <ChevronDown size={16} aria-hidden="true" />
         </summary>
@@ -68,7 +67,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
           <div className="item-reference-index-heading">
             <div className="eyebrow">ITEM CATALOG · 341 ITEMS · 2,495 ROUTES</div>
             <h2 id="item-reference-index-heading">Items and equipment</h2>
-            <p>Open to load the searchable item catalog, acquisition routes, and source-specific inventory targets.</p>
+            <p>Search every weapon, armor, add-on, and consumable with acquisition routes, taught abilities, and recommended quantities.</p>
           </div>
           <ChevronDown size={16} aria-hidden="true" />
         </summary>
@@ -113,7 +112,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
           <div className="synthesis-reference-index-heading">
             <div className="eyebrow">TREASURES &amp; PICKUPS · STORY ORDER</div>
             <h2 id="treasure-reference-index-heading">Chests &amp; field pickups</h2>
-            <p>Open to browse every modeled chest, fixed pickup, and hidden exclamation-mark field item by chapter and disc.</p>
+            <p>Browse every treasure chest, visible pickup, and hidden exclamation-mark field item by chapter and disc.</p>
           </div>
           <ChevronDown size={16} aria-hidden="true" />
         </summary>
@@ -158,7 +157,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
           <div className="summon-reference-index-heading">
             <div className="eyebrow">DAGGER · EIKO · EIDOLON MASTERY</div>
             <h2 id="summon-reference-index-heading">Summons</h2>
-            <p>Open to search the 12 indexed Eidolons, their learning items, AP and MP requirements, effects, acquisition routes, and citations.</p>
+            <p>Search all 12 Eidolons, learning gems and equipment, AP and MP costs, effects, and where to find each item.</p>
           </div>
           <ChevronDown size={16} aria-hidden="true" />
         </summary>
@@ -186,9 +185,9 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
       }}>
         <summary className="reference-lazy-summary">
           <div className="equipment-ability-index-heading">
-            <div className="eyebrow">CHARACTER MASTERY · 422 EQUIPMENT CLAIMS · BLUE MAGIC</div>
+            <div className="eyebrow">CHARACTER MASTERY · SUPPORT, ACTION &amp; BLUE MAGIC</div>
             <h2 id="equipment-ability-index-heading">Ability reference</h2>
-            <p>Open to load character mastery, equipment learning sources, route suggestions, and Quina’s Blue Magic.</p>
+            <p>Track learned Support, Action, and Blue Magic abilities with AP costs, learning equipment, and upcoming routes.</p>
           </div>
           <ChevronDown size={16} aria-hidden="true" />
         </summary>
@@ -198,9 +197,9 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
       </details>
       <section className="character-command-index" aria-labelledby="character-command-index-heading">
         <div className="character-command-index-heading">
-          <div className="eyebrow">CHARACTER COMMANDS · TRANCE · PLAYSTATION REFERENCE</div>
+          <div className="eyebrow">PARTY COMMANDS · TRANCE &amp; DYNE</div>
           <h2 id="character-command-index-heading">Character commands and Trance</h2>
-          <p>{characterCommandReference.length} playable characters have their command sets and Trance behavior indexed. Zidane’s eight Dyne techniques also show their paired Skill, MP cost, and damage multiplier.</p>
+          <p>Battle commands and Trance effects for all {characterCommandReference.length} permanent party members, including Zidane’s eight Dyne techniques.</p>
         </div>
         <div className="character-command-index-list">
           {characterCommandReference.map((entry) => (
@@ -225,26 +224,19 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
                     <th scope="row">{technique.name}</th><td>{technique.requiresSkill}</td><td>{technique.mpCost}</td><td>{technique.effect}</td>
                   </tr>)}</tbody>
                 </table></div>}
-                <div className="character-command-sources">
-                  {entry.sourceIds.map((sourceId) => {
-                    const source = sourceLinks.find((item) => item.id === sourceId);
-                    return source ? <a href={source.url} key={sourceId} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={10} aria-hidden="true" /></a> : null;
-                  })}
-                </div>
               </div>
             </details>
           ))}
         </div>
-        <p className="equipment-ability-index-note">This index documents command assignment and Trance behavior from the original PlayStation guide; the Steal note preserves the guide’s three temporary users. See the Ability reference above for modeled action abilities, learning equipment, AP requirements, and Blue Magic; current-release and version-specific behavior remain unverified.</p>
       </section>
       <details className="tetra-master-card-index reference-lazy-section" onToggle={(event) => {
         if (event.currentTarget.open) setTetraMasterReferenceLoaded(true);
       }}>
         <summary className="reference-lazy-summary">
           <div className="tetra-master-card-heading">
-            <div className="eyebrow">TETRA MASTER · COLLECTION TRACKER</div>
+            <div className="eyebrow">TETRA MASTER · 100 CARD TYPES</div>
             <h2 id="tetra-master-card-index-heading">Tetra Master card collection</h2>
-            <p>Open to load the 100-card source route catalog, profile marks, and availability warnings.</p>
+            <p>Track all 100 card types with pickup locations, key opponents, and missable alerts.</p>
           </div>
           <ChevronDown size={16} aria-hidden="true" />
         </summary>
@@ -252,15 +244,6 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
           <LazyTetraMasterReference profile={profile} onToggleObjective={onToggleObjective} onOpenChapter={onOpenChapter} isObjectiveComplete={isObjectiveComplete} />
         </Suspense>}
       </details>
-      <section className="reference-coverage" aria-label="Reference database inventory">
-        {referenceInventory.map((item, index) => (
-          <div key={item} className="reference-row"><span className="reference-index">{String(index + 1).padStart(2, "0")}</span><strong>{item}</strong><span className="status-label"><span className="state-dot partial" />Source-checked</span></div>
-        ))}
-      </section>
-      <section className="data-principles">
-        <div><div className="eyebrow">CONTENT RELATIONSHIPS</div><h2>One objective, one progress ID.</h2><p>Walkthrough checklists and global reference trackers point to the same stable objective IDs. Updating chapter text will not reset saved progress.</p></div>
-        <div className="profile-backup-panel"><div className="backup-heading"><Archive size={17} /><div><strong>Progress backup</strong><span>{profileCount} profile{profileCount === 1 ? "" : "s"} · local export available</span></div></div><div className="backup-actions"><button className="secondary-button" onClick={onExport}><ArrowDownToLine size={15} /> Export all</button><button className="secondary-button" onClick={onImport}><ArrowUpFromLine size={15} /> Restore backup</button></div><span className="sr-only" aria-live="polite">{profileMessage}</span></div>
-      </section>
       <details className="side-content-reference-index reference-lazy-section" onToggle={(event) => {
         if (event.currentTarget.open) setSideContentReferenceLoaded(true);
       }}>
@@ -268,7 +251,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
           <div className="side-content-reference-index-heading">
             <div className="eyebrow">SIDEQUESTS · MINIGAMES · OPTIONAL BOSSES</div>
             <h2 id="side-content-reference-index-heading">Side-content index</h2>
-            <p>Open to browse all {sideContentInventory.length} source-linked sidequests, minigames, and optional bosses with live profile progress, chapter jumps, and cutoff links.</p>
+            <p>Browse all {sideContentInventory.length} sidequests, minigames, and optional bosses with live progress, chapter links, and cutoff warnings.</p>
           </div>
           <ChevronDown size={16} aria-hidden="true" />
         </summary>
@@ -276,6 +259,10 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
           <LazySideContentReference profile={profile} onToggleObjective={onToggleObjective} onOpenChapter={onOpenChapter} onNavigate={onNavigate} isObjectiveComplete={isObjectiveComplete} />
         </Suspense>}
       </details>
+      <section className="data-principles">
+        <div><div className="eyebrow">SAVE DATA</div><h2>Back up or move your progress.</h2><p>Walkthrough checklists and reference trackers share the same saved progress. Export a backup file any time to move saves between devices.</p></div>
+        <div className="profile-backup-panel"><div className="backup-heading"><Archive size={17} /><div><strong>Progress backup</strong><span>{profileCount} profile{profileCount === 1 ? "" : "s"} · local export available</span></div></div><div className="backup-actions"><button className="secondary-button" onClick={onExport}><ArrowDownToLine size={15} /> Export all</button><button className="secondary-button" onClick={onImport}><ArrowUpFromLine size={15} /> Restore backup</button></div><span className="sr-only" aria-live="polite">{profileMessage}</span></div>
+      </section>
     </>
   );
 }

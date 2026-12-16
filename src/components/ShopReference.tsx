@@ -1,10 +1,8 @@
-import { ChevronDown, ExternalLink, Search } from "lucide-react";
+import { ChevronDown, Search } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { arcs, guideAreas } from "../data/guide";
 import type { ShopReferenceGroup } from "../data/shopReferencePart1";
-import { sourceLinks } from "../data/sourceLinks";
-
-const sourceById = new globalThis.Map<string, (typeof sourceLinks)[number]>(sourceLinks.map((source) => [source.id, source] as const));
+import { formatPlayerLabel, formatPlayerText, isInternalProvenanceNote } from "../lib/playerCopy";
 const areaById = new globalThis.Map(guideAreas.map((area) => [area.id, area] as const));
 const arcById = new globalThis.Map(arcs.map((arc) => [arc.id, arc] as const));
 
@@ -14,7 +12,7 @@ const availabilityLabels: Record<string, string> = {
   "limited-window": "limited window",
   conditional: "conditional",
   repeatable: "repeatable",
-  "window-unverified": "window unverified",
+  "window-unverified": "check shop stock",
 };
 
 const sellerKindLabels: Record<string, string> = {
@@ -79,7 +77,7 @@ export function ShopReference({ onOpenChapter }: { onOpenChapter: (chapterId: st
         <div>
           <div className="eyebrow">SHOPS &amp; AUCTION · {loadedGroups.length} STOCK TABLES · {totalListings} LISTINGS</div>
           <h2 id="shop-reference-heading">Shops, Mogshops &amp; Treno Auction directory</h2>
-          <p>Browse every source-checked shop inventory, Moogle stock window, and Treno Auction lot across Discs I–IV by item, seller, or disc.</p>
+          <p>Browse every shop inventory, Moogle stock window, and Treno Auction lot across Discs I–IV by item, seller, or disc.</p>
         </div>
       </div>
 
@@ -123,7 +121,7 @@ export function ShopReference({ onOpenChapter }: { onOpenChapter: (chapterId: st
             <details>
               <summary>
                 <span className="synthesis-recipe-name">
-                  <strong>{group.shopName}</strong>
+                  <strong>{formatPlayerLabel(group.shopName)}</strong>
                   <small>{chapterScopeLabel(group.chapterId)} · {sellerKindLabels[group.kind]} · {group.entries.length} {group.entries.length === 1 ? "item" : "items"}</small>
                 </span>
                 <ChevronDown className="enemy-record-chevron" size={16} aria-hidden="true" />
@@ -135,23 +133,21 @@ export function ShopReference({ onOpenChapter }: { onOpenChapter: (chapterId: st
                   </button>
                 </div>
                 <ul className="directory-stock-list">
-                  {group.entries.map((entry) => (
-                    <li key={entry.pathId}>
-                      <div className="synthesis-window-top">
-                        <strong>{entry.itemName}</strong>
-                        <span className="directory-price">{entry.cost ? `${entry.cost.amount.toLocaleString()} ${entry.cost.currency === "gil" ? "Gil" : entry.cost.currency}` : "Variable bid"}</span>
-                      </div>
-                      <p className="synthesis-window-meta">{entry.itemCategory} · {availabilityLabels[entry.availability] ?? entry.availability}</p>
-                      {entry.conditions && <p>{entry.conditions}</p>}
-                      {entry.notes && <p className="directory-entry-note">{entry.notes}</p>}
-                      <div className="synthesis-recipe-sources">
-                        {entry.sourceIds.map((sourceId) => {
-                          const source = sourceById.get(sourceId);
-                          return source ? <a key={sourceId} href={source.url} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={10} aria-hidden="true" /></a> : null;
-                        })}
-                      </div>
-                    </li>
-                  ))}
+                  {group.entries.map((entry) => {
+                    const conditionText = formatPlayerText(entry.conditions);
+                    const noteText = entry.notes && !isInternalProvenanceNote(entry.notes) ? formatPlayerText(entry.notes) : "";
+                    return (
+                      <li key={entry.pathId}>
+                        <div className="synthesis-window-top">
+                          <strong>{entry.itemName}</strong>
+                          <span className="directory-price">{entry.cost ? `${entry.cost.amount.toLocaleString()} ${entry.cost.currency === "gil" ? "Gil" : entry.cost.currency}` : "Variable bid"}</span>
+                        </div>
+                        <p className="synthesis-window-meta">{entry.itemCategory} · {availabilityLabels[entry.availability] ?? entry.availability}</p>
+                        {conditionText && <p>{conditionText}</p>}
+                        {noteText && <p className="directory-entry-note">{noteText}</p>}
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             </details>

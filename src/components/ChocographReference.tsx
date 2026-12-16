@@ -1,11 +1,11 @@
-import { Check, ChevronDown, ExternalLink, Search } from "lucide-react";
+import { Check, ChevronDown, Search } from "lucide-react";
 import { useMemo, useState } from "react";
-import { chocographCatalogSourceIds, chocographMapObjectiveId, chocographMaps } from "../data/chocobo";
+import { chocographMapObjectiveId, chocographMaps } from "../data/chocobo";
 import { guideAreas, objectives } from "../data/guide";
 import { chocographRewardItems, chocographRewardPaths } from "../data/chocographRewardsIndex";
-import { sourceLinks } from "../data/sourceLinks";
 import { tetraMasterCards } from "../data/tetraMasterCards";
 import { objectiveAppliesToProfile, type PlaythroughProfile } from "../domain/progress";
+import { formatPlayerText } from "../lib/playerCopy";
 
 const itemById = new Map(chocographRewardItems.map((item) => [item.id, item] as const));
 
@@ -34,8 +34,6 @@ const chocographRewardIndex = new Map(chocographMaps.map((map) => {
     cards,
   }] as const;
 }));
-
-const sourceById = new Map(sourceLinks.map((source) => [source.id, source] as const));
 
 export function ChocographReference({ profile, onToggleObjective, onOpenChapter, isObjectiveComplete }: {
   profile: PlaythroughProfile;
@@ -111,7 +109,7 @@ export function ChocographReference({ profile, onToggleObjective, onOpenChapter,
                 <dl className="chocograph-route-facts">
                   <div><dt>Dig up at</dt><dd>{map.digSite}</dd></div>
                   <div><dt>Dig requirement</dt><dd>{map.digAbility === "None" ? "No special Choco ability" : map.digAbility}</dd></div>
-                  <div><dt>Treasure location</dt><dd>{map.treasureLocation}</dd></div>
+                  <div><dt>Treasure location</dt><dd>{formatPlayerText(map.treasureLocation)}</dd></div>
                   <div><dt>Treasure requirement</dt><dd>{map.treasureAbility}</dd></div>
                   <div><dt>Map clue</dt><dd>{map.mapClue}</dd></div>
                   <div><dt>Mene hint</dt><dd>{map.meneHint}</dd></div>
@@ -126,15 +124,9 @@ export function ChocographReference({ profile, onToggleObjective, onOpenChapter,
                   {rewards?.cards.length ? <div className="chocograph-reward-group"><h3>Card reward</h3><ul>{rewards.cards.map((card) => <li key={card.id}>{card.name} card</li>)}</ul><p>Use the Tetra Master tracker for card ownership progress.</p></div> : null}
                 </div>
 
-                <div className="chocograph-map-actions">
-                  {chapter && <button type="button" className="inline-link" onClick={() => onOpenChapter(chapter.id)}>Open {chapter.title} checklist</button>}
-                  <div className="chocograph-map-sources" aria-label={`Sources for Chocograph ${map.number}`}>
-                    {chocographCatalogSourceIds.map((sourceId) => {
-                      const source = sourceById.get(sourceId);
-                      return source ? <a href={source.url} key={sourceId} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={10} aria-hidden="true" /></a> : null;
-                    })}
-                  </div>
-                </div>
+                {chapter && <div className="chocograph-map-actions">
+                  <button type="button" className="inline-link" onClick={() => onOpenChapter(chapter.id)}>Open {chapter.title} checklist</button>
+                </div>}
               </div>
             </details>
           </div>
@@ -142,6 +134,5 @@ export function ChocographReference({ profile, onToggleObjective, onOpenChapter,
       })}
     </ol>
     {filteredMaps.length === 0 && <p className="empty-state">No Chocographs match that search.</p>}
-    <p className="chocograph-reference-note">Location wording follows published route landmarks; none of these records claims exact world-map coordinates or release-by-release menu verification.</p>
   </section>;
 }

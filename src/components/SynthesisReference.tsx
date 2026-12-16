@@ -1,10 +1,8 @@
-import { ChevronDown, ExternalLink, Search } from "lucide-react";
+import { ChevronDown, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { arcs, guideAreas } from "../data/guide";
-import { sourceLinks } from "../data/sourceLinks";
 import { synthesisReferenceRecords, type SynthesisReferenceRecord } from "../data/synthesisReferenceIndex";
-
-const sourceById = new globalThis.Map<string, (typeof sourceLinks)[number]>(sourceLinks.map((source) => [source.id, source] as const));
+import { formatPlayerLabel, formatPlayerText, isInternalProvenanceNote } from "../lib/playerCopy";
 const areaById = new globalThis.Map(guideAreas.map((area) => [area.id, area] as const));
 const arcById = new globalThis.Map(arcs.map((arc) => [arc.id, arc] as const));
 
@@ -14,7 +12,7 @@ const availabilityLabels: Record<string, string> = {
   "limited-window": "limited window",
   conditional: "conditional",
   repeatable: "repeatable",
-  "window-unverified": "window unverified",
+  "window-unverified": "check shop stock",
 };
 
 const shopHubOptions = [
@@ -71,9 +69,9 @@ export function SynthesisReference({ onOpenChapter }: { onOpenChapter: (chapterI
     <section className="synthesis-reference" aria-labelledby="synthesis-reference-heading">
       <div className="synthesis-reference-heading">
         <div>
-          <div className="eyebrow">SYNTHESIS · ALL {synthesisReferenceRecords.length} MODELED RECIPES</div>
+          <div className="eyebrow">SYNTHESIS · {synthesisReferenceRecords.length} RECIPES</div>
           <h2 id="synthesis-reference-heading">Synthesis recipe index</h2>
-          <p>Search by crafted item, required ingredient, or shop hub to inspect every source-checked formula, Gil fee, and shop window across Discs I–IV.</p>
+          <p>Search by crafted item, ingredient, or shop hub to check every formula, Gil fee, and shop window across Discs I–IV.</p>
         </div>
       </div>
 
@@ -116,32 +114,29 @@ export function SynthesisReference({ onOpenChapter }: { onOpenChapter: (chapterI
                 </summary>
                 <div className="synthesis-recipe-body">
                   <p className="synthesis-recipe-formula"><strong>Formula:</strong> {formula} + {record.cost.amount.toLocaleString()} Gil → <strong>{record.resultName}</strong> ({record.resultCategory})</p>
-                  {record.notes && <p className="synthesis-recipe-note">{record.notes}</p>}
+                  {record.notes && !isInternalProvenanceNote(record.notes) && <p className="synthesis-recipe-note">{formatPlayerText(record.notes)}</p>}
                   {record.windows.length > 0 && (
                     <div className="synthesis-recipe-windows">
                       <h3>Shop windows</h3>
                       <ul>
-                        {record.windows.map((window) => (
-                          <li key={window.pathId}>
-                            <div className="synthesis-window-top">
-                              <strong>{window.shopName}</strong>
-                              <button type="button" className="inline-link" onClick={() => onOpenChapter(window.chapterId)}>
-                                Open {chapterScopeLabel(window.chapterId)}
-                              </button>
-                            </div>
-                            <p className="synthesis-window-meta">{availabilityLabels[window.availability] ?? window.availability}{window.cost ? ` · ${window.cost.amount.toLocaleString()} Gil` : ""}</p>
-                            {window.conditions && <p>{window.conditions}</p>}
-                          </li>
-                        ))}
+                        {record.windows.map((window) => {
+                          const conditionText = formatPlayerText(window.conditions);
+                          return (
+                            <li key={window.pathId}>
+                              <div className="synthesis-window-top">
+                                <strong>{formatPlayerLabel(window.shopName)}</strong>
+                                <button type="button" className="inline-link" onClick={() => onOpenChapter(window.chapterId)}>
+                                  Open {chapterScopeLabel(window.chapterId)}
+                                </button>
+                              </div>
+                              <p className="synthesis-window-meta">{availabilityLabels[window.availability] ?? window.availability}{window.cost ? ` · ${window.cost.amount.toLocaleString()} Gil` : ""}</p>
+                              {conditionText && <p>{conditionText}</p>}
+                            </li>
+                          );
+                        })}
                       </ul>
                     </div>
                   )}
-                  <div className="synthesis-recipe-sources" aria-label={`Sources for ${record.resultName} recipe`}>
-                    {record.sourceIds.map((sourceId) => {
-                      const source = sourceById.get(sourceId);
-                      return source ? <a key={sourceId} href={source.url} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={10} aria-hidden="true" /></a> : null;
-                    })}
-                  </div>
                 </div>
               </details>
             </li>

@@ -1,9 +1,6 @@
-import { Check, ExternalLink, Search } from "lucide-react";
+import { Check, Search } from "lucide-react";
 import { useMemo, useState } from "react";
-import { ragtimeMouseFinalRewardObjectiveId, ragtimeMouseQuestions, ragtimeQuestionSourceIds, type RagtimeQuestionWindow } from "../data/ragtimeMouse";
-import { sourceLinks } from "../data/sourceLinks";
-
-const sourceById = new globalThis.Map<string, (typeof sourceLinks)[number]>(sourceLinks.map((source) => [source.id, source] as const));
+import { ragtimeMouseFinalRewardObjectiveId, ragtimeMouseQuestions, type RagtimeQuestionWindow } from "../data/ragtimeMouse";
 
 const windowLabels: Record<RagtimeQuestionWindow, string> = {
   "before-outer-continent": "Disc I+ (first 4 questions)",
@@ -101,12 +98,6 @@ export function RagtimeReference({ onToggleObjective, isObjectiveComplete }: {
         </label>
       </div>
 
-      <div className="synthesis-recipe-sources" aria-label="Ragtime Mouse quiz sources">
-        {ragtimeQuestionSourceIds.map((sourceId) => {
-          const source = sourceById.get(sourceId);
-          return source ? <a key={sourceId} href={source.url} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={10} aria-hidden="true" /></a> : null;
-        })}
-      </div>
     </section>
   );
 }

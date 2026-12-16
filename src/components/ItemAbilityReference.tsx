@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { ChevronDown, ExternalLink, Search } from "lucide-react";
+import { ChevronDown, Search } from "lucide-react";
 import type { EquipmentAbilityClaim, GameItem, ItemAbilityLearningNote, ItemAcquisitionPath, ItemCategoryGuidance, ItemInventoryTarget } from "../data/items";
 import {
   equipmentAbilityClaims,
@@ -13,8 +13,7 @@ import {
 import { loadAllItemPaths, loadItemPathsForItem } from "../data/itemPathLoaders";
 import { guideChapterSequence } from "../data/progression";
 import { arcs, guideAreas } from "../data/guide";
-import { sourceLinks } from "../data/sourceLinks";
-const sourceById = new globalThis.Map<string, (typeof sourceLinks)[number]>(sourceLinks.map((source) => [source.id, source] as const));
+import { formatPlayerLabel, formatPlayerText, isInternalProvenanceNote } from "../lib/playerCopy";
 const chapterOrder = new globalThis.Map(guideChapterSequence.map((chapterId, index) => [chapterId, index] as const));
 const sortByChapter = <T extends { chapterId: string }>(left: T, right: T) =>
   (chapterOrder.get(left.chapterId) ?? Number.MAX_SAFE_INTEGER) - (chapterOrder.get(right.chapterId) ?? Number.MAX_SAFE_INTEGER);
@@ -43,12 +42,12 @@ const acquisitionMethodLabels: Record<string, string> = {
 };
 
 const acquisitionAvailabilityLabels: Record<string, string> = {
-  "single-use": "single-use source",
+  "single-use": "single-use",
   "one-time-encounter": "one-time encounter",
   "limited-window": "limited window",
-  conditional: "conditional source",
-  repeatable: "repeatable source",
-  "window-unverified": "window unverified",
+  conditional: "conditional",
+  repeatable: "repeatable",
+  "window-unverified": "check shop stock",
 };
 
 function enemyChapterScope(areaId: string) {
@@ -68,7 +67,7 @@ const inventoryTargetBasisLabels: Record<ItemInventoryTarget["basis"], string> =
 
 const abilityLearningStatusLabels: Record<ItemAbilityLearningNote["status"], string> = {
   "not-equippable": "Not equippable; Throw ammunition",
-  "none-listed": "No abilities listed in cited item table",
+  "none-listed": "Teaches no abilities",
 };
 
 type ItemReferenceRecord = {
@@ -89,9 +88,7 @@ function routeSearchText(paths: ItemAcquisitionPath[]) {
     acquisitionMethodLabels[path.method],
     acquisitionAvailabilityLabels[path.availability],
     path.conditions,
-    path.notes,
     path.cost?.amount,
-    ...path.sourceIds.map((sourceId) => sourceById.get(sourceId)?.title ?? sourceId),
   ]).filter(Boolean).join(" ").toLowerCase();
 }
 
@@ -115,62 +112,54 @@ function ItemReferenceEntry({ entry, loadedPaths, onOpenChapter }: {
     };
   }, [entry.item.id, isOpen, resolvedPaths]);
 
-  const renderSourceLinks = (sourceIds: string[]) => sourceIds.map((sourceId) => {
-    const source = sourceById.get(sourceId);
-    return source ? <a key={sourceId} href={source.url} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={10} aria-hidden="true" /></a> : null;
-  });
-
   return <details className="item-reference-entry" onToggle={(event) => setIsOpen(event.currentTarget.open)}>
     <summary>
-      <span className="item-reference-name"><strong>{entry.item.name}</strong><small>{entry.item.category} · {entry.pathCount} acquisition {entry.pathCount === 1 ? "route" : "routes"} · {entry.targets.length} source targets{entry.abilities.length > 0 ? ` · ${entry.abilities.length} ability claims` : ""}</small></span>
+      <span className="item-reference-name"><strong>{entry.item.name}</strong><small>{entry.item.category} · {entry.pathCount} {entry.pathCount === 1 ? "route" : "routes"}{entry.targets.length > 0 ? ` · ${entry.targets.length} ${entry.targets.length === 1 ? "quantity target" : "quantity targets"}` : ""}{entry.abilities.length > 0 ? ` · teaches ${entry.abilities.length} ${entry.abilities.length === 1 ? "ability" : "abilities"}` : ""}</small></span>
       <ChevronDown size={15} aria-hidden="true" />
     </summary>
     {isOpen && resolvedPaths === null && <p className="reference-loading" role="status">Loading acquisition routes…</p>}
     {isOpen && resolvedPaths !== null && <div className="item-reference-detail">
-      {entry.targets.length > 0 && <section className="item-reference-group" aria-label={`${entry.item.name} source inventory targets`}>
-        <h3>Source inventory targets</h3>
+      {entry.targets.length > 0 && <section className="item-reference-group" aria-label={`${entry.item.name} recommended quantities`}>
+        <h3>Recommended quantities</h3>
         <ul className="item-reference-target-list">{entry.targets.map((target) => <li key={target.id}>
           <div className="item-reference-row-heading"><strong>{target.targetQuantity}× · {inventoryTargetBasisLabels[target.basis]}</strong><button type="button" className="inline-link" onClick={() => onOpenChapter(target.chapterId)}>Open {enemyChapterScope(target.chapterId)}</button></div>
-          <p>{target.interpretation}</p>
-          <div className="item-reference-sources">{renderSourceLinks(target.sourceIds)}</div>
+          {formatPlayerText(target.interpretation) && <p>{formatPlayerText(target.interpretation)}</p>}
         </li>)}</ul>
       </section>}
-      {entry.categoryGuidance.length > 0 && <section className="item-reference-group" aria-label={`${entry.item.category} source guidance`}>
-        <h3>Source category guidance</h3>
+      {entry.categoryGuidance.length > 0 && <section className="item-reference-group" aria-label={`${entry.item.category} notes`}>
+        <h3>Category notes</h3>
         <ul className="item-reference-target-list">{entry.categoryGuidance.map((guidance) => <li key={guidance.id}>
           <strong>{guidance.title}</strong>
-          <p>{guidance.interpretation}</p>
-          <div className="item-reference-sources">{renderSourceLinks(guidance.sourceIds)}</div>
+          {formatPlayerText(guidance.interpretation) && <p>{formatPlayerText(guidance.interpretation)}</p>}
         </li>)}</ul>
       </section>}
       {resolvedPaths.length > 0 && <section className="item-reference-group" aria-label={`${entry.item.name} acquisition routes`}>
-        <h3>Acquisition routes</h3>
-        <ul className="item-reference-path-list">{resolvedPaths.map((path) => <li key={path.id}>
-          <div className="item-reference-row-heading">
-            <strong>{path.shopName ?? (path.enemyId ? itemEnemyNames[path.enemyId] : undefined) ?? acquisitionMethodLabels[path.method]}</strong>
-            <button type="button" className="inline-link" onClick={() => onOpenChapter(path.chapterId)}>Open {enemyChapterScope(path.chapterId)}</button>
-          </div>
-          <p className="item-reference-route-meta">{acquisitionMethodLabels[path.method]} · {acquisitionAvailabilityLabels[path.availability]} · {path.quantity}×{path.cost ? ` · ${path.cost.amount.toLocaleString()} Gil` : ""}</p>
-          {path.conditions && <p>{path.conditions}</p>}
-          {path.notes && <p>{path.notes}</p>}
-          <div className="item-reference-sources">{renderSourceLinks(path.sourceIds)}</div>
-        </li>)}</ul>
+        <h3>Where to get it</h3>
+        <ul className="item-reference-path-list">{resolvedPaths.map((path) => {
+          const conditionText = formatPlayerText(path.conditions);
+          const noteText = path.notes && !isInternalProvenanceNote(path.notes) ? formatPlayerText(path.notes) : "";
+          return <li key={path.id}>
+            <div className="item-reference-row-heading">
+              <strong>{formatPlayerLabel(path.shopName) || (path.enemyId ? itemEnemyNames[path.enemyId] : undefined) || acquisitionMethodLabels[path.method]}</strong>
+              <button type="button" className="inline-link" onClick={() => onOpenChapter(path.chapterId)}>Open {enemyChapterScope(path.chapterId)}</button>
+            </div>
+            <p className="item-reference-route-meta">{acquisitionMethodLabels[path.method]} · {acquisitionAvailabilityLabels[path.availability]} · {path.quantity}×{path.cost ? ` · ${path.cost.amount.toLocaleString()} Gil` : ""}</p>
+            {conditionText && <p>{conditionText}</p>}
+            {noteText && <p>{noteText}</p>}
+          </li>;
+        })}</ul>
       </section>}
-      {entry.abilities.length > 0 && <section className="item-reference-group" aria-label={`${entry.item.name} ability claims`}>
-        <h3>Equipment ability claims</h3>
+      {entry.abilities.length > 0 && <section className="item-reference-group" aria-label={`${entry.item.name} taught abilities`}>
+        <h3>Teaches abilities</h3>
         <ul className="item-reference-target-list">{entry.abilities.map((claim) => <li key={claim.id}>
-          <strong>{claim.abilityName}</strong><p>Provenance: {claim.sourceConflict ? "Source conflict" : claim.sourceIds.length >= 2 ? "Multi-source" : "Single-source"}.</p>{claim.sourceConflict && <p className="equipment-ability-research-note"><strong>Source conflict.</strong> {claim.sourceConflict}</p>}<div className="item-reference-sources">{renderSourceLinks(claim.sourceIds)}</div>
+          <strong>{claim.abilityName}</strong>
         </li>)}</ul>
       </section>}
-      {entry.abilityLearningNote && <section className="item-reference-group" aria-label={`${entry.item.name} ability-learning status`}>
-        <h3>Ability-learning status</h3>
+      {entry.abilityLearningNote && <section className="item-reference-group" aria-label={`${entry.item.name} ability notes`}>
+        <h3>Ability notes</h3>
         <p><strong>{abilityLearningStatusLabels[entry.abilityLearningNote.status]}</strong></p>
-        <p>{entry.abilityLearningNote.interpretation}</p>
-        <div className="item-reference-sources">{renderSourceLinks(entry.abilityLearningNote.sourceIds)}</div>
+        {formatPlayerText(entry.abilityLearningNote.interpretation) && <p>{formatPlayerText(entry.abilityLearningNote.interpretation)}</p>}
       </section>}
-      <section className="item-reference-group" aria-label={`${entry.item.name} catalog sources`}>
-        <h3>Item record sources</h3><div className="item-reference-sources">{renderSourceLinks(entry.item.sourceIds)}</div>
-      </section>
     </div>}
   </details>;
 }
@@ -216,11 +205,10 @@ export function ItemAbilityReference({ onOpenChapter }: ItemAbilityReferenceProp
         item.name,
         item.id,
         item.category,
-        ...(abilityLearningNote ? [abilityLearningStatusLabels[abilityLearningNote.status], abilityLearningNote.interpretation, ...abilityLearningNote.sourceIds.map((sourceId) => sourceById.get(sourceId)?.title ?? sourceId)] : []),
-        ...item.sourceIds.map((sourceId) => sourceById.get(sourceId)?.title ?? sourceId),
-        ...targets.flatMap((target) => [target.targetQuantity, inventoryTargetBasisLabels[target.basis], target.interpretation, enemyChapterScope(target.chapterId), ...target.sourceIds.map((sourceId) => sourceById.get(sourceId)?.title ?? sourceId)]),
-        ...categoryGuidance.flatMap((guidance) => [guidance.title, guidance.interpretation, ...guidance.sourceIds.map((sourceId) => sourceById.get(sourceId)?.title ?? sourceId)]),
-        ...abilities.flatMap((claim) => [claim.abilityName, claim.verification, claim.sourceConflict, ...claim.sourceIds.map((sourceId) => sourceById.get(sourceId)?.title ?? sourceId)]),
+        ...(abilityLearningNote ? [abilityLearningStatusLabels[abilityLearningNote.status], abilityLearningNote.interpretation] : []),
+        ...targets.flatMap((target) => [target.targetQuantity, inventoryTargetBasisLabels[target.basis], target.interpretation, enemyChapterScope(target.chapterId)]),
+        ...categoryGuidance.flatMap((guidance) => [guidance.title, guidance.interpretation]),
+        ...abilities.flatMap((claim) => [claim.abilityName]),
       ].filter(Boolean).join(" ").toLowerCase();
       return { item, pathCount: itemPathCountByItemId[item.id] ?? 0, targets, categoryGuidance, abilities, abilityLearningNote, baseSearchText };
     }).sort((left, right) => left.item.name.localeCompare(right.item.name));
@@ -242,15 +230,14 @@ export function ItemAbilityReference({ onOpenChapter }: ItemAbilityReferenceProp
       )
     : itemReferenceIndex;
   return <>
-    <div className="item-reference-index-heading"><p>{gameItems.length} item records, {totalItemAcquisitionPaths.toLocaleString()} acquisition routes, {sourceInventoryTargets.length} source-specific inventory targets, and {equipmentAbilityClaims.length} equipment ability claims. Category-level source advice appears separately from numeric targets.</p></div>
+    <div className="item-reference-index-heading"><p>{gameItems.length} items, {totalItemAcquisitionPaths.toLocaleString()} acquisition routes, and {equipmentAbilityClaims.length} equipment-taught abilities across Discs I–IV.</p></div>
     <div className="item-reference-browser">
       <label className="item-reference-search">
         <Search size={15} aria-hidden="true" />
-        <span className="sr-only">Search items, routes, sellers, locations, source advice, or sources</span>
-        <input value={itemQuery} onChange={(event) => setItemQuery(event.target.value)} placeholder="Search items, routes, sellers, locations, or source advice" />
+        <span className="sr-only">Search items, routes, shops, enemies, or taught abilities</span>
+        <input value={itemQuery} onChange={(event) => setItemQuery(event.target.value)} placeholder="Search items, shops, drops, steals, or abilities" />
       </label>
-      <p className="item-reference-index-note">Inventory figures are transcribed from specific published guides and describe those sources' quantities or recommendations. They are reference data, not universal completion requirements or saved player progress. Current-build and release availability remain unverified.</p>
-      <p className="item-reference-result-count" aria-live="polite">Showing {filteredItemReferenceIndex.length} of {itemReferenceIndex.length} item records.</p>
+      <p className="item-reference-result-count" aria-live="polite">Showing {filteredItemReferenceIndex.length} of {itemReferenceIndex.length} items.</p>
       <div className="item-reference-list">
         {filteredItemReferenceIndex.map((entry) => <ItemReferenceEntry key={entry.item.id} entry={entry} loadedPaths={allPathsByItem?.[entry.item.id]} onOpenChapter={onOpenChapter} />)}
         {filteredItemReferenceIndex.length === 0 && <p className="empty-state">No item records match that search.</p>}

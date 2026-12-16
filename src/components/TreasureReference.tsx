@@ -1,10 +1,8 @@
-import { ChevronDown, ExternalLink, Search } from "lucide-react";
+import { ChevronDown, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { arcs, guideAreas } from "../data/guide";
-import { sourceLinks } from "../data/sourceLinks";
 import { treasureReferenceGroups } from "../data/treasureReferenceIndex";
-
-const sourceById = new globalThis.Map<string, (typeof sourceLinks)[number]>(sourceLinks.map((source) => [source.id, source] as const));
+import { formatPlayerText, isInternalProvenanceNote } from "../lib/playerCopy";
 const areaById = new globalThis.Map(guideAreas.map((area) => [area.id, area] as const));
 const arcById = new globalThis.Map(arcs.map((arc) => [arc.id, arc] as const));
 
@@ -20,7 +18,7 @@ const availabilityLabels: Record<string, string> = {
   conditional: "conditional",
   repeatable: "repeatable",
   "one-time-encounter": "one-time",
-  "window-unverified": "window unverified",
+  "window-unverified": "check availability",
 };
 
 function chapterScopeLabel(chapterId: string) {
@@ -65,7 +63,7 @@ export function TreasureReference({ onOpenChapter }: { onOpenChapter: (chapterId
         <div>
           <div className="eyebrow">TREASURES &amp; PICKUPS · {treasureReferenceGroups.length} CHAPTERS · {totalPickups} FIELD ITEMS</div>
           <h2 id="treasure-reference-heading">Chests &amp; field pickups by chapter</h2>
-          <p>Review every modeled treasure chest, visible pickup, and hidden exclamation-mark field item in story order across Discs I–IV. World-map Chocograph treasures are tracked separately in the Chocograph index.</p>
+          <p>Review every treasure chest, visible pickup, and hidden exclamation-mark field item in story order across Discs I–IV. World-map Chocograph treasures are tracked separately in the Chocograph index.</p>
         </div>
       </div>
 
@@ -121,24 +119,23 @@ export function TreasureReference({ onOpenChapter }: { onOpenChapter: (chapterId
                   </button>
                 </div>
                 <ul className="directory-stock-list">
-                  {group.entries.map((entry) => (
-                    <li key={entry.pathId}>
-                      <div className="synthesis-window-top">
-                        <strong>{entry.quantity && entry.quantity > 1 ? `${entry.quantity}× ` : ""}{entry.itemName}</strong>
-                        <span className="directory-price">{methodLabels[entry.method] ?? entry.method}</span>
-                      </div>
-                      <p className="synthesis-window-meta">{entry.itemCategory} · {availabilityLabels[entry.availability] ?? entry.availability}</p>
-                      {entry.location && <p>{entry.location}</p>}
-                      {entry.conditions && <p>{entry.conditions}</p>}
-                      {entry.notes && <p className="directory-entry-note">{entry.notes}</p>}
-                      <div className="synthesis-recipe-sources">
-                        {entry.sourceIds.map((sourceId) => {
-                          const source = sourceById.get(sourceId);
-                          return source ? <a key={sourceId} href={source.url} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={10} aria-hidden="true" /></a> : null;
-                        })}
-                      </div>
-                    </li>
-                  ))}
+                  {group.entries.map((entry) => {
+                    const locationText = formatPlayerText(entry.location);
+                    const conditionText = formatPlayerText(entry.conditions);
+                    const noteText = entry.notes && !isInternalProvenanceNote(entry.notes) ? formatPlayerText(entry.notes) : "";
+                    return (
+                      <li key={entry.pathId}>
+                        <div className="synthesis-window-top">
+                          <strong>{entry.quantity && entry.quantity > 1 ? `${entry.quantity}× ` : ""}{entry.itemName}</strong>
+                          <span className="directory-price">{methodLabels[entry.method] ?? entry.method}</span>
+                        </div>
+                        <p className="synthesis-window-meta">{entry.itemCategory} · {availabilityLabels[entry.availability] ?? entry.availability}</p>
+                        {locationText && <p>{locationText}</p>}
+                        {conditionText && <p>{conditionText}</p>}
+                        {noteText && <p className="directory-entry-note">{noteText}</p>}
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             </details>

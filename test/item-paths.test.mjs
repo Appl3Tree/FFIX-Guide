@@ -239,7 +239,7 @@ test("Rapla's armor table cross-checks Brigandine sellers and Linen Cuirass coun
   assert.match(step?.detail ?? "", /FFDic's indexed row and FFSKY's 2004 armor matrix also omit Alexandria/);
   assert.ok(section?.sourceIds.includes("gamefaqs-equipment-33383"));
   assert.match(step?.detail ?? "", /GameFAQs' older Equipment List's opened Linen Cuirass row also lists Lindblum \(Disc 1\), Summit Station \(Disc 2\), and Treno \(Discs 2–4\), but not Alexandria/);
-  assert.equal(step?.detailSummary, "Alexandria shop listings and source differences");
+  assert.equal(step?.detailSummary, "Alexandria shop stock & prices");
 });
 
 test("Conde Petie's Disc II–III tables link all Disc III shop recovery paths and preserve price conflicts", () => {
