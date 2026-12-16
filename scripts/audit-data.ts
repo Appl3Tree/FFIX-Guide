@@ -3203,7 +3203,7 @@ for (const expected of expectedLaniStealPaths) {
     path.encounterIds?.length !== 1 || path.encounterIds[0] !== "encounter.fossil-roo.lani" ||
     !path.walkthroughObjectiveIds?.includes(laniStealObjectiveId) ||
     !path.conditions?.includes("chance-based") || !path.conditions.includes("can fail") ||
-    !slot || [...new Set([...(laniRecord?.sourceIds ?? []), ...(laniEncounter?.sourceIds ?? []), ...slot.sourceIds])]
+    !slot || [...new Set([...(laniEncounter?.sourceIds ?? []), ...slot.sourceIds])]
       .some((sourceId) => !path.sourceIds.includes(sourceId))) {
     errors.push(`Lani's one-time-steal checklist must link ${expected.itemId} to its exact ${expected.slot} slot, encounter, and sources.`);
   }
@@ -3235,7 +3235,7 @@ for (const expected of arkLootExpectations) {
   if (!path || !slot || path.method !== expected.method || path.enemyId !== "enemy.ark" ||
     path.enemyLootSlot !== expected.slot || path.encounterIds?.length !== 1 || path.encounterIds[0] !== "encounter.oeilvert.ark" ||
     path.availability !== "one-time-encounter" ||
-    [...new Set([...(arkRecord?.sourceIds ?? []), ...(arkEncounter?.sourceIds ?? []), ...slot.sourceIds])]
+    [...new Set([...(arkEncounter?.sourceIds ?? []), ...slot.sourceIds])]
       .some((sourceId) => !path.sourceIds.includes(sourceId)) ||
     (expected.objectiveId && !path.walkthroughObjectiveIds?.includes(expected.objectiveId)) ||
     (expected.method === "steal" && (!path.conditions?.includes("chance-based") || !path.conditions.includes("can fail"))) ||
@@ -6286,7 +6286,6 @@ for (const expected of hilgigarsSteals) {
     continue;
   }
   const expectedSourceIds = new Set([
-    ...(hilgigarsLootEnemy?.sourceIds ?? []).filter((id) => !id.startsWith("ffsky-monster-encyclopedia-")),
     ...(hilgigarsLootEncounter?.sourceIds ?? []),
     ...(lootSlot?.sourceIds ?? []),
   ]);
@@ -6316,7 +6315,6 @@ for (const expected of hilgigarsDrops) {
     continue;
   }
   const expectedSourceIds = new Set([
-    ...(hilgigarsLootEnemy?.sourceIds ?? []).filter((id) => !id.startsWith("ffsky-monster-encyclopedia-")),
     ...(hilgigarsLootEncounter?.sourceIds ?? []),
     ...(lootSlot?.sourceIds ?? []),
   ]);
@@ -6446,7 +6444,7 @@ for (const expected of recoverableDiscTwoBossStealWarnings) {
       const enemy = enemyRecords.find((record) => record.id === expected.enemyId);
       const encounter = enemyEncounters.find((record) => record.id === expected.encounterId);
       const lootSlot = enemy?.steals.find((slot) => slot.itemId === item.itemId && slot.slot === item.slot);
-      const requiredSources = new Set([...(enemy?.sourceIds ?? []), ...(encounter?.sourceIds ?? []), ...(lootSlot?.sourceIds ?? [])]);
+      const requiredSources = new Set([...(encounter?.sourceIds ?? []), ...(lootSlot?.sourceIds ?? [])]);
       if (stealPath.enemyId !== expected.enemyId || stealPath.enemyLootSlot !== item.slot ||
         JSON.stringify(stealPath.encounterIds) !== JSON.stringify([expected.encounterId]) ||
         !stealPath.conditions?.includes("chance-based") || !stealPath.conditions.includes("can fail") ||
@@ -7077,7 +7075,7 @@ if (!blackWaltz2EtherObjective || !blackWaltz2Encounter?.objectiveIds.includes(b
   blackWaltz2EtherPaths.some(([slot, pathId, sourceIds]) => {
     const path = itemAcquisitionPaths.find((entry) => entry.id === pathId);
     const dropSlot = blackWaltz2Record?.drops.find((drop) => drop.slot === slot && drop.itemId === "game-item.ether");
-    const requiredProvenance = new Set([...(blackWaltz2Record?.sourceIds ?? []), ...(blackWaltz2Encounter?.sourceIds ?? []), ...(dropSlot?.sourceIds ?? [])]);
+    const requiredProvenance = new Set([...(blackWaltz2Encounter?.sourceIds ?? []), ...(dropSlot?.sourceIds ?? [])]);
     return !blackWaltz2Record?.drops.some((drop) => drop.slot === slot && drop.itemId === "game-item.ether") ||
       !path || path.itemId !== "game-item.ether" || path.chapterId !== "disc-1.village-of-dali" ||
       path.method !== "drop" || path.quantity !== 1 || path.availability !== "one-time-encounter" ||
@@ -7363,7 +7361,6 @@ if (lindblumKingdomLootEncounters.some((entry) => !entry) || lindblumKingdomLoot
   errors.push("Lindblum Plateau, lowland, and first Qu's Marsh loot coverage must include every listed slot and its chance-aware walkthrough guidance.");
 }
 for (const expected of lindblumKingdomLootExpected) {
-  const enemy = enemyRecords.find((entry) => entry.id === expected.enemyId);
   const path = lindblumKingdomLootPaths.find((entry) => entry.enemyId === expected.enemyId &&
     entry.method === expected.method && entry.enemyLootSlot === expected.slot.slot && entry.itemId === expected.slot.itemId);
   const relatedEncounters = lindblumKingdomLootEncounters.filter((entry) =>
@@ -7373,7 +7370,6 @@ for (const expected of lindblumKingdomLootExpected) {
     : new Set<string>();
   const requiredSources = [...new Set([
     ...expected.slot.sourceIds,
-    ...(enemy?.sourceIds ?? []),
     ...relatedEncounters.flatMap((entry) => entry?.sourceIds ?? []),
   ])].filter((sourceId) => !excludedDisagreeingSources.has(sourceId));
   if (!path || path.quantity !== 1 || path.availability !== "repeatable" ||
@@ -7423,7 +7419,6 @@ if (condePetieFieldLootEncounters.some(({ encounter }) => !encounter) || condePe
   errors.push("Conde Petie Mountain Path, Lucid Plains, and Pualei Plains must link each item-bearing enemy slot to its area path and chance-aware walkthrough step, including Gnoll's Sapphire drop.");
 }
 for (const expected of condePetieFieldLootExpected) {
-  const enemy = enemyRecords.find((entry) => entry.id === expected.enemyId);
   const encounter = enemyEncounters.find((entry) => entry.id === expected.pool.encounterId);
   const path = condePetieFieldLootPaths.find((entry) => entry.chapterId === expected.pool.chapterId &&
     entry.encounterIds?.length === 1 && entry.encounterIds[0] === expected.pool.encounterId &&
@@ -7431,7 +7426,6 @@ for (const expected of condePetieFieldLootExpected) {
     entry.enemyLootSlot === expected.slot.slot && entry.itemId === expected.slot.itemId);
   const requiredSources = [...new Set([
     ...expected.slot.sourceIds,
-    ...(enemy?.sourceIds ?? []),
     ...(encounter?.sourceIds ?? []),
   ])];
   if (!path || path.quantity !== 1 || path.availability !== "repeatable" ||
@@ -7491,7 +7485,6 @@ for (const [enemyId, method, slotName, itemId, pathSuffix] of daliUndergroundLoo
   const item = gameItems.find((entry) => entry.id === itemId);
   const path = itemAcquisitionPaths.find((entry) => entry.id === `item-path.disc-1.village-of-dali.underground-${pathSuffix}`);
   const requiredProvenance = [...new Set([
-    ...(enemy?.sourceIds ?? []),
     ...(daliUndergroundEncounter?.sourceIds ?? []),
     ...(lootSlot?.sourceIds ?? []),
   ])];
@@ -7682,7 +7675,7 @@ if (plantSpiderLootExpectations.some(([method, slotName, itemId, pathSuffix]) =>
   const lootSlot = slots?.find((entry) => entry.slot === slotName && entry.itemId === itemId);
   const item = gameItems.find((entry) => entry.id === itemId);
   const path = itemAcquisitionPaths.find((entry) => entry.id === `item-path.disc-1.evil-forest.${pathSuffix}`);
-  const requiredSources = new Set([...(plantSpiderRecord?.sourceIds ?? []), ...(plantSpiderEncounter?.sourceIds ?? []), ...(lootSlot?.sourceIds ?? [])]);
+  const requiredSources = new Set([...(plantSpiderEncounter?.sourceIds ?? []), ...(lootSlot?.sourceIds ?? [])]);
   return !lootSlot || !item || !item.sourceIds.includes("gamefaqs-enemy-list-71891") || !path ||
     path.itemId !== itemId || path.chapterId !== "disc-1.evil-forest" || path.method !== method ||
     path.quantity !== 3 || path.availability !== "one-time-encounter" || path.walkthroughObjectiveIds?.length ||
@@ -7781,7 +7774,6 @@ for (const [itemId, slot] of cargoShipWaltzSteals) {
   const lootSlot = cargoShipWaltzRecord?.steals.find((steal) => steal.itemId === itemId && steal.slot === slot);
   const path = itemAcquisitionPaths.find((candidate) => candidate.itemId === itemId && candidate.chapterId === "disc-1.cargo-ship" && candidate.method === "steal" && candidate.walkthroughObjectiveIds?.includes("disc-1.cargo-ship.black-waltz-3-steals"));
   const expectedSourceIds = new Set([
-    ...(cargoShipWaltzRecord?.sourceIds ?? []),
     ...(cargoShipWaltzEncounter?.sourceIds ?? []),
     ...(lootSlot?.sourceIds ?? []),
   ]);
@@ -7872,7 +7864,6 @@ for (const [enemyId, itemId, slot, chapterId, objectiveId] of [
   const lootSlot = enemy?.steals.find((steal) => steal.itemId === itemId && steal.slot === slot);
   const path = itemAcquisitionPaths.find((candidate) => candidate.itemId === itemId && candidate.chapterId === chapterId && candidate.method === "steal" && candidate.walkthroughObjectiveIds?.includes(objectiveId));
   const requiredSources = [...new Set([
-    ...(enemy?.sourceIds ?? []),
     ...(encounter?.sourceIds ?? []),
     ...(lootSlot?.sourceIds ?? []),
   ])];
@@ -7914,7 +7905,6 @@ for (const [itemId, slot] of summitStationWaltzSteals) {
   const lootSlot = summitStationWaltzRecord?.steals.find((steal) => steal.itemId === itemId && steal.slot === slot);
   const path = itemAcquisitionPaths.find((candidate) => candidate.itemId === itemId && candidate.chapterId === "disc-2.journey-to-treno" && candidate.method === "steal" && candidate.walkthroughObjectiveIds?.includes("disc-2.journey-to-treno.black-waltz-3-steals"));
   const expectedSourceIds = new Set([
-    ...(summitStationWaltzRecord?.sourceIds ?? []),
     ...(summitStationWaltzEncounter?.sourceIds ?? []),
     ...(lootSlot?.sourceIds ?? []),
   ]);
@@ -8223,7 +8213,7 @@ if (!wormHydraRecord || !wormHydraEncounter ||
 for (const expected of wormHydraLootExpectations) {
   const slot = wormHydraRecord?.steals.find((entry) => entry.slot === expected.slot && entry.itemId === expected.itemId);
   const path = itemAcquisitionPaths.find((entry) => entry.id === expected.pathId);
-  const requiredSources = new Set([...(wormHydraRecord?.sourceIds ?? []), ...(wormHydraEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+  const requiredSources = new Set([...(wormHydraEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
   if (!slot || !path || path.itemId !== expected.itemId || path.method !== expected.method ||
     path.chapterId !== "disc-3.lost-continent" || path.availability !== "repeatable" || path.quantity !== 1 ||
     path.enemyId !== "enemy.worm-hydra" || path.enemyLootSlot !== expected.slot ||
@@ -8255,7 +8245,7 @@ for (const expected of wraithBlueLootExpectations) {
   const lootTable = expected.method === "steal" ? wraithBlueRecord?.steals : wraithBlueRecord?.drops;
   const slot = lootTable?.find((entry) => entry.slot === expected.slot && entry.itemId === expected.itemId);
   const path = itemAcquisitionPaths.find((entry) => entry.id === expected.pathId);
-  const requiredSources = new Set([...(wraithBlueRecord?.sourceIds ?? []), ...(wraithBlueEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+  const requiredSources = new Set([...(wraithBlueEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
   if (!slot || !path || path.itemId !== expected.itemId || path.method !== expected.method ||
     path.chapterId !== "disc-3.lost-continent" || path.availability !== "repeatable" || path.quantity !== 1 ||
     path.enemyId !== "enemy.wraith-blue" || path.enemyLootSlot !== expected.slot ||
@@ -8323,7 +8313,6 @@ for (const expected of mistodonBLootExpectations) {
   const slot = slots?.find((entry) => entry.slot === expected.slot && entry.itemId === expected.itemId);
   const path = itemAcquisitionPaths.find((entry) => entry.id === expected.pathId);
   const requiredSources = new Set([
-    ...(mistodonBRecord?.sourceIds ?? []),
     ...mistodonBEncounterRows.flatMap((encounter) => encounter.sourceIds),
     ...(slot?.sourceIds ?? []),
   ]);
@@ -8373,7 +8362,6 @@ for (const expected of malboroLootExpectations) {
   const slot = slots?.find((entry) => entry.slot === expected.slot && entry.itemId === expected.itemId);
   const path = itemAcquisitionPaths.find((entry) => entry.id === expected.pathId);
   const requiredSources = new Set([
-    ...(malboroRecord?.sourceIds ?? []),
     ...malboroLootEncounterRows.flatMap((encounter) => encounter.sourceIds),
     ...(slot?.sourceIds ?? []),
   ]);
@@ -9402,7 +9390,7 @@ if (itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.ralvuimago" &&
   ralvuimagoEtherDropExpectations.some((expected) => {
     const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
     const slot = ralvuimagoRecord?.drops.find((entry) => entry.slot === expected.slot);
-    const requiredSources = new Set([...(ralvuimagoRecord?.sourceIds ?? []), ...(ralvuimagoEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...(ralvuimagoEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
     return !path || !slot || slot.itemId !== "game-item.ether" || path.itemId !== "game-item.ether" ||
       path.chapterId !== "disc-2.return-to-alexandria" || path.method !== "drop" || path.availability !== "one-time-encounter" ||
       path.enemyLootSlot !== expected.slot || path.enemyId !== "enemy.ralvuimago" ||
@@ -9503,7 +9491,6 @@ for (const [pathId, enemyId, itemId, method, slot] of outerMarshLootPaths) {
     JSON.stringify(path.encounterIds ?? []) !== JSON.stringify(outerMarshExpectedLootEncounterIds) ||
     !path.sourceIds.includes("gamefaqs-enemy-list-71891") ||
     !lootSlot ||
-    !enemy?.sourceIds.every((sourceId) => path.sourceIds.includes(sourceId)) ||
     !encounterSourceIds.every((sourceId) => path.sourceIds.includes(sourceId)) ||
     !lootSlot.sourceIds.every((sourceId) => path.sourceIds.includes(sourceId)) ||
     (method === "steal" && !path.conditions.includes("steal attempts can fail")) ||
@@ -10321,7 +10308,7 @@ for (const expected of gizamalukeBossLootPaths) {
   const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
   const slot = (expected.method === "steal" ? gizamalukeRecord?.steals : gizamalukeRecord?.drops)?.find((entry) => entry.slot === expected.slot);
   const objective = objectivesById.get(expected.objectiveId);
-  const requiredSources = new Set([...(gizamalukeRecord?.sourceIds ?? []), ...(gizamalukeEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? []), ...(objective?.sourceIds ?? [])]);
+  const requiredSources = new Set([...(gizamalukeEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? []), ...(objective?.sourceIds ?? [])]);
   if (
     !path ||
     !slot ||
@@ -10398,7 +10385,6 @@ for (const [enemyId, method, slotName, itemId, pathSuffix] of grottoRegularLootE
     const encounter = enemyEncounters.find((entry) => entry.id === encounterId);
     const expectedSources = new Set([
       ...grottoRegularLootSourceIds,
-      ...(enemy?.sourceIds ?? []),
       ...(encounter?.sourceIds ?? []),
       ...lootSlot.sourceIds,
     ]);
@@ -10583,7 +10569,7 @@ for (const chest of burmeciaMimicEncounterExpectations) {
     const item = gameItems.find((entry) => entry.id === expected.itemId);
     const path = itemAcquisitionPaths.find((entry) => entry.id === `${burmeciaMimicLootPathPrefix}${chest.slug}.${expected.id}`);
     const expectedSources = new Set([
-      ...(enemy?.sourceIds ?? []).filter((id) => id !== "opatil-steal-list" && id !== "opatil-drop-list"), ...(encounter?.sourceIds ?? []), ...(lootSlot?.sourceIds ?? []), "drslice-mimic",
+      ...(encounter?.sourceIds ?? []), ...(lootSlot?.sourceIds ?? []), "drslice-mimic",
       ...(expected.method === "drop" ? ["opatil-drop-list"] : []),
     ]);
     if (!encounter || encounter.kind !== "fixed" ||
@@ -10876,7 +10862,7 @@ if (itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.beatrix-burmec
 for (const expected of burmeciaBossSteals) {
   const path = itemAcquisitionPaths.find((candidate) => candidate.id === expected.pathId);
   const slot = burmeciaBoss?.steals.find((entry) => entry.itemId === expected.itemId && entry.slot === expected.slot);
-  const requiredSources = new Set([...(burmeciaBoss?.sourceIds ?? []), ...(burmeciaBossEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+  const requiredSources = new Set([...(burmeciaBossEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
   if (!slot ||
     !burmeciaBoss.routeObjectiveIds.includes("disc-1.burmecia.beatrix-steals") ||
     !burmeciaBoss.missableIds.includes("missable.disc-1.burmecia.beatrix-steals") ||
@@ -11571,7 +11557,7 @@ if (!qualeEncounter || qualeEncounter.kind !== "boss" ||
   !qualeGluttonsRobePath.conditions?.includes("whichever Qu's Marsh pond") ||
   !qualeGluttonsRobePath.conditions.includes("can happen earlier") ||
   !qualeGluttonsRobePath.conditions.includes("chance-based and can fail") ||
-  [...new Set([...(qualeRecord?.sourceIds ?? []), ...qualeEncounter.sourceIds,
+  [...new Set([...qualeEncounter.sourceIds,
     ...(qualeRecord?.steals.find((slot) => slot.itemId === "game-item.gluttons-robe" && slot.slot === "semi-rare")?.sourceIds ?? [])])]
     .some((sourceId) => !qualeGluttonsRobePath.sourceIds.includes(sourceId))) {
   errors.push("Quale must link the 99th-frog trigger at any pond and its Glutton's Robe steal to the exact enemy slot, encounter, planned timing, and sources.");
@@ -11592,7 +11578,6 @@ for (const loot of qualeLootExpectations) {
   const item = gameItems.find((entry) => entry.id === loot.itemId);
   const path = itemAcquisitionPaths.find((entry) => entry.id === loot.pathId);
   const requiredSources = new Set([
-    ...(qualeRecord?.sourceIds ?? []),
     ...(qualeEncounter?.sourceIds ?? []),
     ...(slot?.sourceIds ?? []),
   ]);
@@ -11687,7 +11672,6 @@ for (const { itemId, pathId, slot } of [
   const path = itemAcquisitionPaths.find((candidate) => candidate.id === pathId);
   const lootSlot = zaghnolHunt?.steals.find((steal) => steal.itemId === itemId && steal.slot === slot);
   const expectedSourceIds = new Set([
-    ...(zaghnolHunt?.sourceIds ?? []),
     ...(zaghnolHuntEncounter?.sourceIds ?? []),
     ...(lootSlot?.sourceIds ?? []),
   ]);
@@ -13088,7 +13072,7 @@ if (
     const expected = battleIifaMistodonDropPathExpectations[index];
     const encounter = enemyEncounters.find((candidate) => candidate.id === expected[3]);
     const lootSlot = battleIifaMistodon?.drops.find((slot) => slot.slot === expected[2] && slot.itemId === expected[1]);
-    const requiredSources = [...new Set([...(battleIifaMistodon?.sourceIds ?? []), ...(encounter?.sourceIds ?? []), ...(lootSlot?.sourceIds ?? [])])];
+    const requiredSources = [...new Set([...(encounter?.sourceIds ?? []), ...(lootSlot?.sourceIds ?? [])])];
     return path?.itemId !== expected[1] ||
       path?.method !== "drop" ||
       path?.enemyId !== "enemy.mistodon-a" ||
@@ -13197,7 +13181,7 @@ for (const expected of scarletHairLootPaths) {
   const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
   const lootTable = expected.method === "steal" ? scarletHair?.steals : scarletHair?.drops;
   const slot = lootTable?.find((entry) => entry.itemId === expected.itemId && entry.slot === expected.slot);
-  const requiredSources = new Set([...(scarletHair?.sourceIds ?? []), ...(scarletHairEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+  const requiredSources = new Set([...(scarletHairEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
   if (
     path?.itemId !== expected.itemId ||
     path.method !== expected.method ||
@@ -13250,7 +13234,7 @@ for (const expected of alexandriaBossLootPaths) {
   const encounters = enemyEncounters.filter((entry) => expected.encounterIds.includes(entry.id));
   const lootTable = expected.method === "steal" ? enemy?.steals : enemy?.drops;
   const slot = lootTable?.find((entry) => entry.itemId === expected.itemId && entry.slot === expected.slot);
-  const requiredSources = new Set([...(enemy?.sourceIds ?? []).filter((id) => !id.startsWith("ffsky-monster-encyclopedia-")), ...encounters.flatMap((entry) => entry.sourceIds), ...(slot?.sourceIds ?? [])]);
+  const requiredSources = new Set([...encounters.flatMap((entry) => entry.sourceIds), ...(slot?.sourceIds ?? [])]);
   if (
     !path ||
     !slot ||
@@ -13295,7 +13279,7 @@ for (const expected of ozmaLootPaths) {
   const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
   const lootTable = expected.method === "steal" ? ozmaEnemy?.steals : ozmaEnemy?.drops;
   const slot = lootTable?.find((entry) => entry.itemId === expected.itemId && entry.slot === expected.slot);
-  const requiredSources = new Set([...(ozmaEnemy?.sourceIds ?? []).filter((id) => !id.startsWith("ffsky-monster-encyclopedia-")), ...(ozmaEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+  const requiredSources = new Set([...(ozmaEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
   if (
     !path ||
     !slot ||
@@ -13335,7 +13319,7 @@ for (const expected of finalBattleStealPaths) {
   const enemy = enemyRecords.find((entry) => entry.id === expected.enemyId);
   const encounter = enemyEncounters.find((entry) => entry.id === expected.encounterId);
   const slot = enemy?.steals.find((entry) => entry.itemId === expected.itemId && entry.slot === expected.slot);
-  const requiredSources = new Set([...(enemy?.sourceIds ?? []).filter((id) => !id.startsWith("ffsky-monster-encyclopedia-")), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+  const requiredSources = new Set([...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
   if (
     !path ||
     !slot ||
@@ -13420,7 +13404,7 @@ for (const expected of tiamatBossLootPaths) {
   const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
   const lootTable = expected.method === "steal" ? tiamatEnemy?.steals : tiamatEnemy?.drops;
   const slot = lootTable?.find((entry) => entry.itemId === expected.itemId && entry.slot === expected.slot);
-  const requiredSources = new Set([...(tiamatEnemy?.sourceIds ?? []).filter((id) => id !== "opatil-steal-list" && id !== "opatil-drop-list"), ...(tiamatEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+  const requiredSources = new Set([...(tiamatEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
   if (
     !path ||
     !slot ||
@@ -13497,7 +13481,7 @@ for (const expected of crystalTiamatLootPaths) {
   const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
   const lootTable = expected.method === "steal" ? crystalTiamat?.steals : crystalTiamat?.drops;
   const slot = lootTable?.find((entry) => entry.itemId === expected.itemId && entry.slot === expected.slot);
-  const requiredSources = new Set([...(crystalTiamat?.sourceIds ?? []).filter((id) => !id.startsWith("ffsky-monster-encyclopedia-")), ...(crystalTiamatEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+  const requiredSources = new Set([...(crystalTiamatEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
   if (
     !path ||
     !slot ||
@@ -13583,7 +13567,7 @@ for (const expected of malirisBossLootPaths) {
   const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
   const lootTable = expected.method === "steal" ? malirisEnemy?.steals : malirisEnemy?.drops;
   const slot = lootTable?.find((entry) => entry.itemId === expected.itemId && entry.slot === expected.slot);
-  const requiredSources = new Set([...(malirisEnemy?.sourceIds ?? []).filter((id) => id !== "opatil-steal-list" && id !== "opatil-drop-list"), ...(malirisEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+  const requiredSources = new Set([...(malirisEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
   if (
     !path ||
     !slot ||
@@ -13625,7 +13609,7 @@ for (const expected of lichBossLootPaths) {
   const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
   const lootTable = expected.method === "steal" ? lichEnemy?.steals : lichEnemy?.drops;
   const slot = lootTable?.find((entry) => entry.itemId === expected.itemId && entry.slot === expected.slot);
-  const requiredSources = new Set([...(lichEnemy?.sourceIds ?? []).filter((id) => id !== "opatil-steal-list" && id !== "opatil-drop-list"), ...(lichEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+  const requiredSources = new Set([...(lichEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
   if (
     !path ||
     !slot ||
@@ -13868,7 +13852,6 @@ const ipsensTaharkaPathMismatch = ipsensTaharkaStealPaths.some(([pathId, itemId,
   const item = gameItems.find((candidate) => candidate.id === itemId);
   const lootSlot = ipsensTaharka?.steals.find((candidate) => candidate.itemId === itemId && candidate.slot === slotName);
   const requiredSources = new Set([
-    ...(ipsensTaharka?.sourceIds ?? []).filter((id) => !id.startsWith("ffsky-monster-encyclopedia-")),
     ...(ipsensTaharkaEncounter?.sourceIds ?? []),
     ...(lootSlot?.sourceIds ?? []),
   ]);
@@ -14675,7 +14658,6 @@ for (const [method, slotName, itemId, pathSuffix] of ogreLootExpectations) {
   const item = gameItems.find((entry) => entry.id === itemId);
   const path = itemAcquisitionPaths.find((entry) => entry.id === "item-path.disc-3.desert-palace.ogre-" + pathSuffix);
   const requiredProvenance = [...new Set([
-    ...(ogre?.sourceIds ?? []),
     ...ogreLootEncounters.flatMap((encounter) => encounter?.sourceIds ?? []),
     ...(lootSlot?.sourceIds ?? []),
   ])];
@@ -14763,7 +14745,7 @@ if (valiaPiraLootPaths.length !== valiaPiraLootExpectations.length || valiaPiraL
   const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
   const slot = valiaPira?.drops.find((entry) => entry.slot === expected.slot);
   const encounter = enemyEncounters.find((entry) => entry.id === "encounter.desert-palace.valia-pira");
-  const requiredSources = new Set([...(valiaPira?.sourceIds ?? []), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+  const requiredSources = new Set([...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
   return !path || !slot || slot.itemId !== expected.itemId || path.itemId !== expected.itemId || path.chapterId !== "disc-3.desert-palace" ||
     path.availability !== "one-time-encounter" || path.method !== "drop" || path.enemyLootSlot !== expected.slot ||
     path.enemyId !== "enemy.valia-pira" || JSON.stringify(path.encounterIds) !== JSON.stringify(["encounter.desert-palace.valia-pira"]) ||
@@ -18706,7 +18688,7 @@ for (const expected of novaDragonLootExpectations) {
   const lootTable = expected.method === "steal" ? novaDragonRecord?.steals : novaDragonRecord?.drops;
   const slot = lootTable?.find((entry) => entry.itemId === expected.itemId && entry.slot === expected.slot);
   const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
-  const requiredSources = new Set([...(novaDragonRecord?.sourceIds ?? []).filter((id) => !id.startsWith("ffsky-monster-encyclopedia-")), ...(novaDragonEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+  const requiredSources = new Set([...(novaDragonEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
   if (!slot || !path || path.itemId !== expected.itemId || path.chapterId !== "disc-4.second-battle-of-iifa-tree" ||
     path.method !== expected.method || path.quantity !== 1 || path.availability !== "one-time-encounter" ||
     path.enemyId !== "enemy.nova-dragon" || path.enemyLootSlot !== expected.slot ||
@@ -18742,7 +18724,7 @@ for (const expected of pandemoniumLootExpectations) {
   const lootTable = expected.method === "steal" ? enemy?.steals : enemy?.drops;
   const slot = lootTable?.find((entry) => entry.itemId === expected.itemId && entry.slot === expected.slot);
   const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
-  const requiredSources = new Set([...(enemy?.sourceIds ?? []).filter((id) => id !== "opatil-steal-list" && id !== "opatil-drop-list" && !id.startsWith("ffsky-monster-encyclopedia-")), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+  const requiredSources = new Set([...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
   if (!enemy || enemy.kind !== "boss" || !enemy.encounterIds.includes(expected.encounterId) || !encounter ||
     encounter.kind !== "boss" || !encounter.formation.some((member) => member.enemyId === expected.enemyId && member.quantity === 1) ||
     !encounter.objectiveIds.includes(expected.objectiveId) || !slot || !path || path.itemId !== expected.itemId ||
@@ -18906,7 +18888,7 @@ for (const expected of abadonBExpectedPaths) {
   const slot = (method === "steal" ? abadonBRecord?.steals : abadonBRecord?.drops)
     ?.find((entry) => entry.slot === expected.slot && entry.itemId === expected.itemId);
   const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
-  const requiredSources = new Set([...(abadonBRecord?.sourceIds ?? []), ...(abadonBEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+  const requiredSources = new Set([...(abadonBEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
   if (!slot || !path || path.itemId !== expected.itemId || path.chapterId !== "disc-3.portal-to-another-world" ||
     path.method !== method || path.availability !== "repeatable" || path.quantity !== 1 ||
     path.enemyId !== "enemy.abadon-b" || path.enemyLootSlot !== expected.slot ||
@@ -19261,6 +19243,98 @@ if (
 ) {
   errors.push("FFSKY H/IJ/K/N/O/T/W fact corroboration must keep exact verified facts multi-source while preserving Trance Kuja elemental, Tonberry RPGClassics Ice, and Kraken [B] Leg boundaries.");
 }
+const ffskyRemainingLettersFactExpectations = [
+  ["enemy.abadon-b", "attack", "Virus Fly", "ffsky-monster-encyclopedia-a"],
+  ["enemy.armstrong", "attack", "Matra Magic", "ffsky-monster-encyclopedia-a"],
+  ["enemy.black-waltz-3-cargo-ship", "status-vulnerability", "Darkness, Mini, and Slow", "ffsky-monster-encyclopedia-b"],
+  ["enemy.memoria-behemoth-b", "attack", "Physical attacks and Meteor Counter", "ffsky-monster-encyclopedia-b"],
+  ["enemy.cerberus", "attack", "Flame", "ffsky-monster-encyclopedia-c"],
+  ["enemy.drakan", "attack", "Bio, Freeze, Mustard Bomb, Reflect, and Vanish", "ffsky-monster-encyclopedia-d"],
+  ["enemy.earth-guardian", "status-vulnerability", "Darkness, Mini, Sleep, and Slow", "ffsky-monster-encyclopedia-e"],
+  ["enemy.zidane-mirror", "elemental-resistance", "Shadow (half damage)", "ffsky-monster-encyclopedia-e"],
+  ["enemy.ragtime-false", "elemental-resistance", "Earth (nullifies); all listed status effects are immune", "ffsky-monster-encyclopedia-f"],
+  ["enemy.gizamaluke", "status-vulnerability", "Darkness, Mini, Silence, Sleep, and Slow", "ffsky-monster-encyclopedia-g"],
+  ["enemy.grimlock", "elemental-weakness", "Fire, Ice, and Lightning", "ffsky-monster-encyclopedia-g"],
+  ["enemy.land-worm", "attack", "Sandstorm and Demi", "ffsky-monster-encyclopedia-l"],
+  ["enemy.meltigemini", "status-vulnerability", "Darkness, Mini, and Slow", "ffsky-monster-encyclopedia-m"],
+  ["enemy.mover-left", "elemental-resistance", "Earth nullified", "ffsky-monster-encyclopedia-m"],
+  ["enemy.plant-brain", "status-vulnerability", "Berserk, Darkness, Silence, Sleep, and Slow", "ffsky-monster-encyclopedia-p"],
+  ["enemy.quale", "attack", "Rolling Attack", "ffsky-monster-encyclopedia-q"],
+  ["enemy.red-dragon", "elemental-resistance", "Earth nullified; Fire damage halved", "ffsky-monster-encyclopedia-r"],
+  ["enemy.ring-leader", "attack", "Bio, Blind, Silence, Virus Powder, Osmose, and Reflect", "ffsky-monster-encyclopedia-r"],
+  ["enemy.sand-golem-core", "attack", "No independent attacks", "ffsky-monster-encyclopedia-s"],
+  ["enemy.silver-dragon", "status-vulnerability", "Darkness, Silence, Sleep, and Slow", "ffsky-monster-encyclopedia-s"],
+  ["enemy.valia-pira", "elemental-resistance", "All elements (nullifies while the Resist Elements bloodstone effect is active)", "ffsky-monster-encyclopedia-v"],
+  ["enemy.friendly-yan", "attack", "Give me an item, Escape, and BAAAHHH!!!", "ffsky-monster-encyclopedia-y"],
+  ["enemy.zuu", "attack", "White Wind counter", "ffsky-monster-encyclopedia-z"],
+] as const;
+const ffskyRemainingLettersExclusionChecks = [
+  ["enemy.agares", "type", "Demon", "ffsky-monster-encyclopedia-a"],
+  ["enemy.armstrong", "attack", "Cannon", "ffsky-monster-encyclopedia-a"],
+  ["enemy.black-waltz-3-cargo-ship", "attack", "Hit, Fira, Blizzard, and Thundara", "ffsky-monster-encyclopedia-b"],
+  ["enemy.memoria-chimera", "status-vulnerability", "Berserk, Confuse, Darkness, KO, Doom, Freeze, Heat, Mini, Petrify, Poison, Silence, Sleep, Slow, Stop, Trouble, and Venom", "ffsky-monster-encyclopedia-c"],
+  ["enemy.dendrobium", "elemental-weakness", "Wind", "ffsky-monster-encyclopedia-d"],
+  ["enemy.dragonfly", "status-vulnerability", "Berserk, Confuse, Darkness, KO, Doom, Freeze, Heat, Mini, Petrify, Poison, Silence, Sleep, Slow, Stop, Trouble, and Venom", "ffsky-monster-encyclopedia-d"],
+  ["enemy.gargoyle", "status-vulnerability", "Darkness, KO, Silence, Sleep, and Slow", "ffsky-monster-encyclopedia-g"],
+  ["enemy.gimme-cat", "attack", "Meow! I'm Mad!", "ffsky-monster-encyclopedia-g"],
+  ["enemy.grand-dragon", "attack", "Thundaga and Venom Breath", "ffsky-monster-encyclopedia-g"],
+  ["enemy.grenade", "attack", "Firaga, Flame, and Canon", "ffsky-monster-encyclopedia-g"],
+  ["enemy.memoria-lich-b", "status-vulnerability", "Berserk, Darkness, KO, Doom, Freeze, Heat, Mini, Petrify, Poison, Silence, Sleep, Slow, Stop, Trouble, and Venom", "ffsky-monster-encyclopedia-l"],
+  ["enemy.meltigemini", "attack", "Venom Breath", "ffsky-monster-encyclopedia-m"],
+  ["enemy.mimic", "attack", "Eat and Poison", "ffsky-monster-encyclopedia-m"],
+  ["enemy.mover-middle", "elemental-resistance", "Earth nullified", "ffsky-monster-encyclopedia-m"],
+  ["enemy.mover-right", "elemental-resistance", "Earth nullified", "ffsky-monster-encyclopedia-m"],
+  ["enemy.plant-brain", "attack", "Pollen", "ffsky-monster-encyclopedia-p"],
+  ["enemy.sand-golem", "status-vulnerability", "None listed", "ffsky-monster-encyclopedia-s"],
+  ["enemy.sealion", "type", "Aerial", "ffsky-monster-encyclopedia-s"],
+  ["enemy.veteran", "elemental-resistance", "Earth (nullifies); Lightning and Shadow damage halved", "ffsky-monster-encyclopedia-v"],
+  ["enemy.vepal-green", "elemental-resistance", "Ice damage halved; Earth nullified", "ffsky-monster-encyclopedia-v"],
+  ["enemy.yeti", "status-vulnerability", "Berserk, Confuse, Darkness, KO, Doom, Freeze, Heat, Mini, Petrify, Poison, Silence, Sleep, Slow, Stop, Trouble, and Venom", "ffsky-monster-encyclopedia-y"],
+  ["enemy.zaghnol-hunt", "status-vulnerability", "Berserk, Confuse, Darkness, Mini, Silence, Sleep, and Slow", "ffsky-monster-encyclopedia-z"],
+  ["enemy.zemzelett", "attack", "Rainbow Wind", "ffsky-monster-encyclopedia-z"],
+  ["enemy.zombie", "attack", "Melt", "ffsky-monster-encyclopedia-z"],
+] as const;
+if (
+  ffskyRemainingLettersFactExpectations.some(([enemyId, category, label, sourceId]) => {
+    const fact = enemyRecords.find((enemy) => enemy.id === enemyId)?.facts.find((entry) => entry.category === category && entry.label === label);
+    return !fact || fact.sourceIds.length < 2 || !fact.sourceIds.includes(sourceId);
+  }) ||
+  ffskyRemainingLettersExclusionChecks.some(([enemyId, category, label, sourceId]) => {
+    const fact = enemyRecords.find((enemy) => enemy.id === enemyId)?.facts.find((entry) => entry.category === category && entry.label === label);
+    return !fact || fact.sourceIds.includes(sourceId);
+  })
+) {
+  errors.push("FFSKY A/B/C/D/E/F/G/L/M/P/Q/R/S/V/Y/Z fact corroboration must keep exact verified facts multi-source while preserving every documented publisher conflict boundary.");
+}
+const multiSourceStrategyExpectations = [
+  ["enemy.hades", "Nullify or absorb Shadow", "cavesofnarshe-hades-guide"],
+  ["enemy.trance-kuja", "Keep the party healed near the end", "ffonline-final-battle"],
+  ["enemy.ozma", "Finish the selected steals before attacking", "cavesofnarshe-ozma"],
+  ["enemy.fang-a", "Use Fire or Beast Killer", "ffonline-enemies-c-f"],
+  ["enemy.hornet", "Use Lightning or Wind", "ffonline-enemies-g-j"],
+  ["enemy.lizard-man", "Use Ice or Lightning", "ffonline-enemies-k-o"],
+  ["enemy.sand-scorpion", "Use Ice and avoid Water", "ffonline-enemies-p-s"],
+  ["enemy.ladybird", "Exploit Wind and killer abilities", "ffonline-enemies-k-o"],
+  ["enemy.whale-zombie", "Use curative damage and learn LV5 Death", "ffonline-enemies-t-z"],
+  ["enemy.malboro-pandemonium", "Disable it or finish quickly", "ffonline-enemies-k-o"],
+] as const;
+if (
+  multiSourceStrategyExpectations.some(([enemyId, title, sourceId]) => {
+    const strategy = enemyRecords.find((enemy) => enemy.id === enemyId)?.strategies.find((entry) => entry.title === title);
+    return !strategy || strategy.sourceIds.length < 2 || !strategy.sourceIds.includes(sourceId);
+  }) ||
+  !enemyRecords.find((enemy) => enemy.id === "enemy.ragtime-mouse")?.stats.some((claim) =>
+    claim.field === "HP" && claim.value === 60000 && claim.verification === "disputed" &&
+    claim.sourceIds.includes("opatil-friendly-creature-stats") && claim.sourceIds.includes("ffonline-enemies-p-s")) ||
+  !enemyRecords.find((enemy) => enemy.id === "enemy.mu-b")?.facts.some((fact) =>
+    fact.category === "elemental-weakness" && fact.label === "Shadow" &&
+    fact.sourceIds.includes("cavesofnarshe-hunt-enemies") && fact.sourceIds.includes("opatil-enemies-list-2")) ||
+  !enemyRecords.find((enemy) => enemy.id === "enemy.prison-cage-garnet")?.facts.some((fact) =>
+    fact.category === "attack" && fact.label === "Tidal Flame" &&
+    fact.sourceIds.includes("gamefaqs-evil-forest-71891") && fact.sourceIds.includes("jegged-evil-forest"))
+) {
+  errors.push("FFOnline, Caves of Narshe, Jegged, and OpaTil strategy/fact/stat corroboration must remain intact.");
+}
 const ffskyExactApExpectations = [
   ["enemy.axe-beak", 1, "ffsky-monster-encyclopedia-a"],
   ["enemy.axolotl", 1, "ffsky-monster-encyclopedia-a"],
@@ -19379,7 +19453,7 @@ if (itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.silver-dragon"
   silverDragonDropExpectations.some((expected) => {
     const path = itemAcquisitionPaths.find((entry) => entry.id === expected.id);
     const slot = silverDragonRecord?.drops.find((entry) => entry.slot === expected.slot);
-    const requiredSources = new Set([...(silverDragonRecord?.sourceIds ?? []), ...(silverDragonEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...(silverDragonEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
     return !path || !slot || slot.itemId !== "game-item.elixir" || path.itemId !== "game-item.elixir" ||
       path.chapterId !== "disc-3.portal-to-another-world" || path.method !== "drop" || path.availability !== "one-time-encounter" ||
       path.enemyLootSlot !== expected.slot || path.enemyId !== "enemy.silver-dragon" ||
@@ -19637,7 +19711,7 @@ if (!trenoCatoblepasChallenge || trenoCatoblepasChallenge.stats.find((claim) => 
 for (const expected of earthGuardianStealExpectations) {
   const steal = earthGuardianRecord?.steals.find((slot) => slot.slot === expected.slot && slot.itemId === expected.itemId);
   const path = itemAcquisitionPaths.find((candidate) => candidate.id === expected.pathId);
-  const requiredSources = new Set([...(earthGuardianRecord?.sourceIds ?? []), ...(earthGuardianEncounter?.sourceIds ?? []), ...(steal?.sourceIds ?? [])]);
+  const requiredSources = new Set([...(earthGuardianEncounter?.sourceIds ?? []), ...(steal?.sourceIds ?? [])]);
   if (!steal || !path || path.itemId !== expected.itemId || path.method !== "steal" ||
     path.availability !== "one-time-encounter" ||
     path.enemyId !== "enemy.earth-guardian" ||
@@ -19658,7 +19732,7 @@ for (const expected of earthGuardianStealExpectations) {
 }
 const earthGuardianPinionSlot = earthGuardianRecord?.drops.find((slot) => slot.slot === "always" && slot.itemId === "game-item.phoenix-pinion");
 const earthGuardianPinionPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.breaking-the-seal.earth-guardian-phoenix-pinion-drop");
-const earthGuardianPinionSources = new Set([...(earthGuardianRecord?.sourceIds ?? []), ...(earthGuardianEncounter?.sourceIds ?? []), ...(earthGuardianPinionSlot?.sourceIds ?? [])]);
+const earthGuardianPinionSources = new Set([...(earthGuardianEncounter?.sourceIds ?? []), ...(earthGuardianPinionSlot?.sourceIds ?? [])]);
 if (!earthGuardianPinionSlot || !earthGuardianPinionPath ||
   earthGuardianPinionPath.itemId !== "game-item.phoenix-pinion" ||
   earthGuardianPinionPath.method !== "drop" ||
@@ -21299,6 +21373,22 @@ for (const record of sideContentRecords) {
   }
 }
 
+
+for (const path of itemAcquisitionPaths) {
+  if (!path.enemyId || !path.enemyLootSlot) continue;
+  const enemy = enemyRecords.find((entry) => entry.id === path.enemyId);
+  const matchingSlots = (path.method === "steal" ? enemy?.steals : enemy?.drops)
+    ?.filter((entry) => entry.slot === path.enemyLootSlot) ?? [];
+  const encounterSources = new Set(
+    (path.encounterIds ?? []).flatMap((encounterId) => enemyEncounters.find((entry) => entry.id === encounterId)?.sourceIds ?? []),
+  );
+  const slotSources = new Set(matchingSlots.flatMap((slot) => slot.sourceIds));
+  for (const sourceId of path.sourceIds) {
+    if (sourceId.startsWith("ffsky-monster-encyclopedia-") && !slotSources.has(sourceId) && !encounterSources.has(sourceId)) {
+      errors.push(`Loot path ${path.id} inherits non-loot source ${sourceId} without direct slot or encounter provenance.`);
+    }
+  }
+}
 
 const objectiveAccessDependencyCount = objectiveDependencies.filter((dependency) => dependency.kind === "objective-access").length;
 const questPrerequisiteDependencyCount = objectiveDependencies.filter((dependency) => dependency.kind === "quest-prerequisite").length;

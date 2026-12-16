@@ -384,18 +384,6 @@ const repeatableEnemyLootPathSources = (
   const encounterSourceIds = encounterIds.flatMap((id) => enemyEncounters.find((entry) => entry.id === id)?.sourceIds ?? []);
   return [...new Set([...routeSourceIds, ...encounterSourceIds, ...(lootSlot?.sourceIds ?? [])])];
 };
-const repeatableEnemyLootPathSourcesWithProfile = (
-  routeSourceIds: string[],
-  enemyId: string,
-  method: "steal" | "drop",
-  slotName: EnemyTableSlot,
-  encounterIds: string[],
-) => {
-  const enemy = enemyRecords.find((entry) => entry.id === enemyId);
-  const lootSlot = (method === "steal" ? enemy?.steals : enemy?.drops)?.find((entry) => entry.slot === slotName);
-  const encounterSourceIds = encounterIds.flatMap((id) => enemyEncounters.find((entry) => entry.id === id)?.sourceIds ?? []);
-  return [...new Set([...routeSourceIds, ...(enemy?.sourceIds ?? []), ...encounterSourceIds, ...(lootSlot?.sourceIds ?? [])])];
-};
 const battleIifaMistodonDropEncounterSpecs = [
   {
     slug: "upper-pair",
@@ -458,7 +446,7 @@ const battleIifaMistodonDropPaths: ItemAcquisitionPath[] = battleIifaMistodonDro
     enemyId: "enemy.mistodon-a",
     enemyLootSlot: drop.slot,
     encounterIds: [encounter.encounterId],
-    sourceIds: repeatableEnemyLootPathSourcesWithProfile(
+    sourceIds: repeatableEnemyLootPathSources(
       drop.itemId === "game-item.peridot" ? ["cavesofnarshe-peridot"] : [],
       "enemy.mistodon-a",
       "drop",
@@ -500,7 +488,7 @@ const ogreRepeatableLootPaths: ItemAcquisitionPath[] = ogreRepeatableLootSlots.m
   enemyId: "enemy.ogre",
   enemyLootSlot: entry.slot,
   encounterIds: ogreLootEncounterIds,
-  sourceIds: repeatableEnemyLootPathSourcesWithProfile(
+  sourceIds: repeatableEnemyLootPathSources(
     ogreLootSources,
     "enemy.ogre",
     entry.method,
@@ -548,7 +536,7 @@ const desertPalaceRepeatableLootPaths: ItemAcquisitionPath[] = desertPalaceLootP
     enemyId: profile.enemyId,
     enemyLootSlot: entry.slot,
     encounterIds,
-    sourceIds: repeatableEnemyLootPathSourcesWithProfile(
+    sourceIds: repeatableEnemyLootPathSources(
       ["gamefaqs-enemy-list-71891", profile.sourceId],
       profile.enemyId,
       entry.method,
@@ -616,7 +604,7 @@ const seekerBatRepeatableLootPaths: ItemAcquisitionPath[] = seekerBatRepeatableL
   enemyId: "enemy.seeker-bat",
   enemyLootSlot: entry.slot,
   encounterIds: seekerBatLootEncounterIds,
-  sourceIds: repeatableEnemyLootPathSourcesWithProfile(
+  sourceIds: repeatableEnemyLootPathSources(
     seekerBatLootSources,
     "enemy.seeker-bat",
     entry.method,
@@ -659,7 +647,7 @@ const gimmeCatRepeatableLootPaths: ItemAcquisitionPath[] = gimmeCatRepeatableLoo
   enemyId: "enemy.gimme-cat",
   enemyLootSlot: entry.slot,
   encounterIds: gimmeCatLootEncounterIds,
-  sourceIds: repeatableEnemyLootPathSourcesWithProfile(
+  sourceIds: repeatableEnemyLootPathSources(
     gimmeCatLootSources,
     "enemy.gimme-cat",
     entry.method,
@@ -908,7 +896,6 @@ const evilForestLootPathSources = (enemyId: string, method: "steal" | "drop", sl
   const slot = (method === "steal" ? enemy?.steals : enemy?.drops)?.find((entry) => entry.slot === slotName);
   return [...new Set([
     ...evilForestRegularLootSources,
-    ...(enemy?.sourceIds ?? []),
     ...(evilForestTrailEncounter?.sourceIds ?? []),
     ...(slot?.sourceIds ?? []),
   ])];
@@ -1000,7 +987,6 @@ const maskedManOpeningEncounter = enemyEncounters.find((encounter) => encounter.
 const maskedManOpeningEnemy = enemyRecords.find((enemy) => enemy.id === maskedManOpeningEnemyId);
 const maskedManOpeningLootSourceIds = [...new Set([
   ...(maskedManOpeningEncounter?.sourceIds ?? []),
-  ...(maskedManOpeningEnemy?.sourceIds ?? []),
   ...(maskedManOpeningEnemy?.steals.flatMap((slot) => slot.sourceIds) ?? []),
 ])];
 const bakuCrashSiteEncounterId = "encounter.evil-forest.baku-crash-site";
@@ -1009,7 +995,6 @@ const bakuCrashSiteEncounter = enemyEncounters.find((encounter) => encounter.id 
 const bakuCrashSiteEnemy = enemyRecords.find((enemy) => enemy.id === bakuCrashSiteEnemyId);
 const bakuCrashSiteLootSourceIds = [...new Set([
   ...(bakuCrashSiteEncounter?.sourceIds ?? []),
-  ...(bakuCrashSiteEnemy?.sourceIds ?? []),
   ...(bakuCrashSiteEnemy?.steals.flatMap((slot) => slot.sourceIds) ?? []),
 ])];
 const cottonRobeReferenceSources = [
@@ -1080,7 +1065,6 @@ const gizamalukeBossLootPathSources = (method: "steal" | "drop", slotName: Enemy
   const objective = objectives.find((entry) => entry.id === objectiveId);
   return [...new Set([
     ...pathSources,
-    ...(enemy?.sourceIds ?? []),
     ...(encounter?.sourceIds ?? []),
     ...(lootSlot?.sourceIds ?? []),
     ...(objective?.sourceIds ?? []),
@@ -1182,7 +1166,7 @@ const redDragonSapphireDropPaths: ItemAcquisitionPath[] = redDragonSapphireDropS
   enemyId: "enemy.red-dragon",
   enemyLootSlot: entry.slot,
   encounterIds: redDragonLootEncounterIds,
-  sourceIds: repeatableEnemyLootPathSourcesWithProfile(
+  sourceIds: repeatableEnemyLootPathSources(
     redDragonLootPathSources,
     "enemy.red-dragon",
     "drop",
@@ -1213,7 +1197,7 @@ const abadonBRepeatableLootPaths: ItemAcquisitionPath[] = abadonBLootSlots.map((
   enemyId: "enemy.abadon-b",
   enemyLootSlot: entry.slot,
   encounterIds: abadonBLootEncounterIds,
-  sourceIds: repeatableEnemyLootPathSourcesWithProfile(
+  sourceIds: repeatableEnemyLootPathSources(
     ["gamefaqs-enemy-list-71891", "rpgclassics-bestiary-a-c"],
     "enemy.abadon-b",
     entry.method,
@@ -7561,7 +7545,6 @@ const iceCavernRegularLootPaths: ItemAcquisitionPath[] = iceCavernRegularLootSlo
       encounterIds: [encounter.id],
       sourceIds: [...new Set([
         ...iceCavernRegularLootSources,
-        ...enemyRecord.sourceIds,
         ...encounter.sourceIds,
         ...lootSlot.sourceIds,
       ])],
@@ -8267,7 +8250,7 @@ const kieraDesertAntlionRepeatableLootPaths: ItemAcquisitionPath[] = kieraDesert
   enemyId: "enemy.antlion-kiera-desert",
   enemyLootSlot: entry.slot,
   encounterIds: kieraDesertAntlionLootEncounterIds,
-  sourceIds: repeatableEnemyLootPathSourcesWithProfile(
+  sourceIds: repeatableEnemyLootPathSources(
     ["gamefaqs-enemy-list-71891", "gamefaqs-picking-up-trail-71891", "gamefaqs-monster-list-20490", "rpgclassics-bestiary-a-c"],
     "enemy.antlion-kiera-desert",
     entry.method,
@@ -8387,12 +8370,10 @@ const daliUndergroundLootSlots = [
 const daliUndergroundLootEncounterIds = ["encounter.dali-underground.random-pool"];
 const daliUndergroundLootRouteSources = (enemyId: string) =>
   enemyId === "enemy.skeleton" ? [...daliUndergroundLootSources, "ffwiki-skeleton"] : daliUndergroundLootSources;
-const daliUndergroundPathSources = (enemyId: string, method: "steal" | "drop", slot: EnemyTableSlot) => [...new Set([
-  ...(enemyRecords.find((entry) => entry.id === enemyId)?.sourceIds ?? []),
-  ...repeatableEnemyLootPathSources(
+const daliUndergroundPathSources = (enemyId: string, method: "steal" | "drop", slot: EnemyTableSlot) =>
+  repeatableEnemyLootPathSources(
     daliUndergroundLootRouteSources(enemyId), enemyId, method, slot, daliUndergroundLootEncounterIds,
-  ),
-])];
+  );
 
 const daliUndergroundRegularLootPaths: ItemAcquisitionPath[] = daliUndergroundLootSlots.flatMap((enemy) => [
   ...enemy.steals.map((entry) => ({
@@ -8447,10 +8428,7 @@ const lindblumKingdomLootPaths: ItemAcquisitionPath[] = lindblumKingdomLootEnemy
     encounter.formation.some((member) => member.enemyId === enemyId));
   const locations = [...new Set(encounters.map((encounter) => encounter.location))];
   const encounterIds = encounters.map((encounter) => encounter.id);
-  const sourceIds = [...new Set([
-    ...enemy.sourceIds,
-    ...encounters.flatMap((encounter) => encounter.sourceIds),
-  ])];
+  const sourceIds = [...new Set(encounters.flatMap((encounter) => encounter.sourceIds))];
   const slotPaths = (method: "steal" | "drop", slots: EnemyLootSlot[]) => slots.flatMap((slot) => {
     if (!slot.itemId) return [];
 
@@ -8517,7 +8495,7 @@ const condePetieFieldLootPaths: ItemAcquisitionPath[] = condePetieFieldLootPools
     const enemy = enemyRecords.find((entry) => entry.id === enemyId);
     if (!enemy) return [];
 
-    const sourceIds = [...new Set([...enemy.sourceIds, ...encounter.sourceIds])];
+    const sourceIds = [...new Set(encounter.sourceIds)];
     const slotPaths = (method: "steal" | "drop", slots: EnemyLootSlot[]) => slots.flatMap((slot) => {
       if (!slot.itemId) return [];
 
@@ -8619,7 +8597,6 @@ const plantSpiderLootPaths: ItemAcquisitionPath[] = plantSpiderLootSlots.map((en
     enemyLootSlot: entry.slot,
     encounterIds: [plantSpiderEncounterId],
     sourceIds: [...new Set([
-      ...(plantSpiderRecord?.sourceIds ?? []),
       ...(plantSpiderEncounter?.sourceIds ?? []),
       ...(slot?.sourceIds ?? []),
     ])],
@@ -8766,7 +8743,6 @@ const grottoRegularLootPaths: ItemAcquisitionPath[] = grottoRegularLootSlots.fla
       encounterIds: [encounter.id],
       sourceIds: [...new Set([
         ...grottoRegularLootSources,
-        ...enemyRecord.sourceIds,
         ...encounter.sourceIds,
         ...lootSlot.sourceIds,
       ])],
@@ -9115,11 +9091,14 @@ const cleyraTrunkEncounterIdsFor = (enemySlug: string) => {
       encounter.formation.some((member) => member.enemyId === enemyId))
     .map((encounter) => encounter.id);
 };
-const cleyraTrunkLootPathSources = (enemySlug: string, method: "steal" | "drop", slotName: EnemyTableSlot) => {
-  const enemy = enemyRecords.find((entry) => entry.id === `enemy.${enemySlug}`);
-  const slot = (method === "steal" ? enemy?.steals : enemy?.drops)?.find((entry) => entry.slot === slotName);
-  return [...new Set([...cleyraTrunkLootSources, ...(enemy?.sourceIds ?? []), ...(slot?.sourceIds ?? [])])];
-};
+const cleyraTrunkLootPathSources = (enemySlug: string, method: "steal" | "drop", slotName: EnemyTableSlot) =>
+  repeatableEnemyLootPathSources(
+    cleyraTrunkLootSources,
+    `enemy.${enemySlug}`,
+    method,
+    slotName,
+    cleyraTrunkEncounterIdsFor(enemySlug),
+  );
 const cleyraTrunkLootPaths: ItemAcquisitionPath[] = cleyraTrunkLootSlots.flatMap((enemy) => [
   ...enemy.steals.map((entry) => ({
     id: `item-path.disc-2.cleyra.trunk-loot-${enemy.enemySlug}-${entry.itemId.replace("game-item.", "")}-${entry.slot}-steal`,
@@ -10775,7 +10754,7 @@ const mistodonBRepeatableLootPaths: ItemAcquisitionPath[] = mistodonBLootSlots.m
   enemyId: "enemy.mistodon-b",
   enemyLootSlot: entry.slot,
   encounterIds: mistodonBLootEncounterIds,
-  sourceIds: repeatableEnemyLootPathSourcesWithProfile(
+  sourceIds: repeatableEnemyLootPathSources(
     ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490"],
     "enemy.mistodon-b",
     entry.method,
@@ -10806,7 +10785,7 @@ const malboroRepeatableLootPaths: ItemAcquisitionPath[] = malboroLootSlots.map((
   enemyId: "enemy.malboro-pandemonium",
   enemyLootSlot: entry.slot,
   encounterIds: malboroLootEncounterIds,
-  sourceIds: repeatableEnemyLootPathSourcesWithProfile(
+  sourceIds: repeatableEnemyLootPathSources(
     ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "rpgclassics-kraken-bestiary"],
     "enemy.malboro-pandemonium",
     entry.method,
@@ -13049,7 +13028,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.griffin",
     enemyLootSlot: "always",
     encounterIds: griffinLootEncounterIds,
-    sourceIds: repeatableEnemyLootPathSourcesWithProfile(["opatil-drop-list", "cavesofnarshe-peridot"], "enemy.griffin", "drop", "always", griffinLootEncounterIds),
+    sourceIds: repeatableEnemyLootPathSources(["opatil-drop-list", "cavesofnarshe-peridot"], "enemy.griffin", "drop", "always", griffinLootEncounterIds),
   },
   {
     id: "item-path.disc-2.journey-to-outer-continent.griffin-ore-common-steal",
@@ -13063,7 +13042,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.griffin",
     enemyLootSlot: "common",
     encounterIds: griffinLootEncounterIds,
-    sourceIds: repeatableEnemyLootPathSourcesWithProfile(["opatil-steal-list"], "enemy.griffin", "steal", "common", griffinLootEncounterIds),
+    sourceIds: repeatableEnemyLootPathSources(["opatil-steal-list"], "enemy.griffin", "steal", "common", griffinLootEncounterIds),
   },
   {
     id: "item-path.disc-2.journey-to-outer-continent.griffin-hi-potion-uncommon-drop",
@@ -13077,7 +13056,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.griffin",
     enemyLootSlot: "uncommon",
     encounterIds: griffinLootEncounterIds,
-    sourceIds: repeatableEnemyLootPathSourcesWithProfile(["opatil-drop-list"], "enemy.griffin", "drop", "uncommon", griffinLootEncounterIds),
+    sourceIds: repeatableEnemyLootPathSources(["opatil-drop-list"], "enemy.griffin", "drop", "uncommon", griffinLootEncounterIds),
   },
   {
     id: "item-path.disc-2.journey-to-outer-continent.griffin-ether-rare-drop",
@@ -13091,7 +13070,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.griffin",
     enemyLootSlot: "rare",
     encounterIds: griffinLootEncounterIds,
-    sourceIds: repeatableEnemyLootPathSourcesWithProfile(["opatil-drop-list"], "enemy.griffin", "drop", "rare", griffinLootEncounterIds),
+    sourceIds: repeatableEnemyLootPathSources(["opatil-drop-list"], "enemy.griffin", "drop", "rare", griffinLootEncounterIds),
   },
   {
     id: "item-path.disc-4.return-to-gaia.bandersnatch-potion-common-steal",
@@ -13105,7 +13084,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.bandersnatch",
     enemyLootSlot: "common",
     encounterIds: bandersnatchLootEncounterIds,
-    sourceIds: repeatableEnemyLootPathSourcesWithProfile(["opatil-steal-list"], "enemy.bandersnatch", "steal", "common", bandersnatchLootEncounterIds),
+    sourceIds: repeatableEnemyLootPathSources(["opatil-steal-list"], "enemy.bandersnatch", "steal", "common", bandersnatchLootEncounterIds),
   },
   {
     id: "item-path.disc-4.return-to-gaia.bandersnatch-tent-uncommon-steal",
@@ -13119,7 +13098,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.bandersnatch",
     enemyLootSlot: "uncommon",
     encounterIds: bandersnatchLootEncounterIds,
-    sourceIds: repeatableEnemyLootPathSourcesWithProfile(["opatil-steal-list"], "enemy.bandersnatch", "steal", "uncommon", bandersnatchLootEncounterIds),
+    sourceIds: repeatableEnemyLootPathSources(["opatil-steal-list"], "enemy.bandersnatch", "steal", "uncommon", bandersnatchLootEncounterIds),
   },
   {
     id: "item-path.disc-4.return-to-gaia.bandersnatch-phoenix-down-always-drop",
@@ -13133,7 +13112,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.bandersnatch",
     enemyLootSlot: "always",
     encounterIds: bandersnatchLootEncounterIds,
-    sourceIds: repeatableEnemyLootPathSourcesWithProfile(["opatil-drop-list"], "enemy.bandersnatch", "drop", "always", bandersnatchLootEncounterIds),
+    sourceIds: repeatableEnemyLootPathSources(["opatil-drop-list"], "enemy.bandersnatch", "drop", "always", bandersnatchLootEncounterIds),
   },
   {
     id: "item-path.disc-4.return-to-gaia.bandersnatch-ore-common-drop",
@@ -13147,7 +13126,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.bandersnatch",
     enemyLootSlot: "common",
     encounterIds: bandersnatchLootEncounterIds,
-    sourceIds: repeatableEnemyLootPathSourcesWithProfile(["opatil-drop-list"], "enemy.bandersnatch", "drop", "common", bandersnatchLootEncounterIds),
+    sourceIds: repeatableEnemyLootPathSources(["opatil-drop-list"], "enemy.bandersnatch", "drop", "common", bandersnatchLootEncounterIds),
   },
   {
     id: "item-path.disc-2.magdalene-forest.myconid-eye-drops-common-steal",
@@ -13161,7 +13140,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.myconid",
     enemyLootSlot: "common",
     encounterIds: myconidLootEncounterIds,
-    sourceIds: repeatableEnemyLootPathSourcesWithProfile(["rpgclassics-kraken-bestiary", "opatil-steal-list"], "enemy.myconid", "steal", "common", myconidLootEncounterIds),
+    sourceIds: repeatableEnemyLootPathSources(["rpgclassics-kraken-bestiary", "opatil-steal-list"], "enemy.myconid", "steal", "common", myconidLootEncounterIds),
   },
   {
     id: "item-path.disc-2.magdalene-forest.myconid-tent-uncommon-steal",
@@ -13175,7 +13154,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.myconid",
     enemyLootSlot: "uncommon",
     encounterIds: myconidLootEncounterIds,
-    sourceIds: repeatableEnemyLootPathSourcesWithProfile(["rpgclassics-kraken-bestiary", "opatil-steal-list"], "enemy.myconid", "steal", "uncommon", myconidLootEncounterIds),
+    sourceIds: repeatableEnemyLootPathSources(["rpgclassics-kraken-bestiary", "opatil-steal-list"], "enemy.myconid", "steal", "uncommon", myconidLootEncounterIds),
   },
   {
     id: "item-path.disc-2.magdalene-forest.myconid-echo-screen-common-drop",
@@ -13189,7 +13168,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.myconid",
     enemyLootSlot: "common",
     encounterIds: myconidLootEncounterIds,
-    sourceIds: repeatableEnemyLootPathSourcesWithProfile(["rpgclassics-kraken-bestiary", "opatil-drop-list"], "enemy.myconid", "drop", "common", myconidLootEncounterIds),
+    sourceIds: repeatableEnemyLootPathSources(["rpgclassics-kraken-bestiary", "opatil-drop-list"], "enemy.myconid", "drop", "common", myconidLootEncounterIds),
   },
   {
     id: "item-path.disc-2.magdalene-forest.myconid-ether-rare-drop",
@@ -13203,7 +13182,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.myconid",
     enemyLootSlot: "rare",
     encounterIds: myconidLootEncounterIds,
-    sourceIds: repeatableEnemyLootPathSourcesWithProfile(["rpgclassics-kraken-bestiary", "opatil-drop-list"], "enemy.myconid", "drop", "rare", myconidLootEncounterIds),
+    sourceIds: repeatableEnemyLootPathSources(["rpgclassics-kraken-bestiary", "opatil-drop-list"], "enemy.myconid", "drop", "rare", myconidLootEncounterIds),
   },
   {
     id: "item-path.disc-2.journey-to-outer-continent.outer-marsh-sahagin-hi-potion-steal",
@@ -13217,7 +13196,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.sahagin",
     enemyLootSlot: "common",
     encounterIds: sahaginLootEncounterIds,
-    sourceIds: repeatableEnemyLootPathSourcesWithProfile(["opatil-steal-list"], "enemy.sahagin", "steal", "common", sahaginLootEncounterIds),
+    sourceIds: repeatableEnemyLootPathSources(["opatil-steal-list"], "enemy.sahagin", "steal", "common", sahaginLootEncounterIds),
   },
   {
     id: "item-path.disc-2.journey-to-outer-continent.outer-marsh-sahagin-ether-steal",
@@ -13231,7 +13210,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.sahagin",
     enemyLootSlot: "rare",
     encounterIds: sahaginLootEncounterIds,
-    sourceIds: repeatableEnemyLootPathSourcesWithProfile(["opatil-steal-list"], "enemy.sahagin", "steal", "rare", sahaginLootEncounterIds),
+    sourceIds: repeatableEnemyLootPathSources(["opatil-steal-list"], "enemy.sahagin", "steal", "rare", sahaginLootEncounterIds),
   },
   {
     id: "item-path.disc-2.journey-to-outer-continent.outer-marsh-sahagin-phoenix-down-drop",
@@ -13245,7 +13224,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.sahagin",
     enemyLootSlot: "uncommon",
     encounterIds: sahaginLootEncounterIds,
-    sourceIds: repeatableEnemyLootPathSourcesWithProfile(["opatil-drop-list"], "enemy.sahagin", "drop", "uncommon", sahaginLootEncounterIds),
+    sourceIds: repeatableEnemyLootPathSources(["opatil-drop-list"], "enemy.sahagin", "drop", "uncommon", sahaginLootEncounterIds),
   },
   {
     id: "item-path.disc-2.journey-to-outer-continent.outer-marsh-sahagin-ether-drop",
@@ -13259,7 +13238,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.sahagin",
     enemyLootSlot: "rare",
     encounterIds: sahaginLootEncounterIds,
-    sourceIds: repeatableEnemyLootPathSourcesWithProfile(["opatil-drop-list"], "enemy.sahagin", "drop", "rare", sahaginLootEncounterIds),
+    sourceIds: repeatableEnemyLootPathSources(["opatil-drop-list"], "enemy.sahagin", "drop", "rare", sahaginLootEncounterIds),
   },
   {
     id: "item-path.disc-2.journey-to-outer-continent.outer-marsh-gigan-toad-b-ore-steal",
@@ -13273,7 +13252,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.gigan-toad-b",
     enemyLootSlot: "common",
     encounterIds: giganToadBLootEncounterIds,
-    sourceIds: repeatableEnemyLootPathSourcesWithProfile(["flactem-disc-2-fossil-roo-outer-continent"], "enemy.gigan-toad-b", "steal", "common", giganToadBLootEncounterIds),
+    sourceIds: repeatableEnemyLootPathSources(["flactem-disc-2-fossil-roo-outer-continent"], "enemy.gigan-toad-b", "steal", "common", giganToadBLootEncounterIds),
   },
   {
     id: "item-path.disc-2.journey-to-outer-continent.outer-marsh-gigan-toad-b-potion-drop",
@@ -13287,7 +13266,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.gigan-toad-b",
     enemyLootSlot: "common",
     encounterIds: giganToadBLootEncounterIds,
-    sourceIds: repeatableEnemyLootPathSourcesWithProfile(["flactem-disc-2-fossil-roo-outer-continent"], "enemy.gigan-toad-b", "drop", "common", giganToadBLootEncounterIds),
+    sourceIds: repeatableEnemyLootPathSources(["flactem-disc-2-fossil-roo-outer-continent"], "enemy.gigan-toad-b", "drop", "common", giganToadBLootEncounterIds),
   },
   {
     id: "item-path.disc-2.journey-to-outer-continent.outer-marsh-gigan-toad-b-echo-screen-drop",
@@ -13301,7 +13280,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.gigan-toad-b",
     enemyLootSlot: "uncommon",
     encounterIds: giganToadBLootEncounterIds,
-    sourceIds: repeatableEnemyLootPathSourcesWithProfile(["flactem-disc-2-fossil-roo-outer-continent"], "enemy.gigan-toad-b", "drop", "uncommon", giganToadBLootEncounterIds),
+    sourceIds: repeatableEnemyLootPathSources(["flactem-disc-2-fossil-roo-outer-continent"], "enemy.gigan-toad-b", "drop", "uncommon", giganToadBLootEncounterIds),
   },
   {
     id: "item-path.disc-3.on-the-high-seas.lanar-anemone-ore-steal",
@@ -17746,7 +17725,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.worm-hydra",
     enemyLootSlot: "common",
     encounterIds: ["encounter.mount-gulug.building-pool"],
-    sourceIds: repeatableEnemyLootPathSourcesWithProfile(
+    sourceIds: repeatableEnemyLootPathSources(
       ["gamefaqs-enemy-list-71891", "gamefaqs-lost-continent-71891", "jegged-mount-gulug"],
       "enemy.worm-hydra",
       "steal",
@@ -17766,7 +17745,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.worm-hydra",
     enemyLootSlot: "uncommon",
     encounterIds: ["encounter.mount-gulug.building-pool"],
-    sourceIds: repeatableEnemyLootPathSourcesWithProfile(
+    sourceIds: repeatableEnemyLootPathSources(
       ["gamefaqs-enemy-list-71891", "gamefaqs-lost-continent-71891", "jegged-mount-gulug"],
       "enemy.worm-hydra",
       "steal",
@@ -17786,7 +17765,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.wraith-blue",
     enemyLootSlot: "common",
     encounterIds: ["encounter.mount-gulug.outside-pool"],
-    sourceIds: repeatableEnemyLootPathSourcesWithProfile(
+    sourceIds: repeatableEnemyLootPathSources(
       ["gamefaqs-enemy-list-71891", "gamefaqs-lost-continent-71891", "jegged-mount-gulug"],
       "enemy.wraith-blue",
       "steal",
@@ -17806,7 +17785,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.wraith-blue",
     enemyLootSlot: "always",
     encounterIds: ["encounter.mount-gulug.outside-pool"],
-    sourceIds: repeatableEnemyLootPathSourcesWithProfile(
+    sourceIds: repeatableEnemyLootPathSources(
       ["gamefaqs-enemy-list-71891", "gamefaqs-lost-continent-71891", "jegged-mount-gulug"],
       "enemy.wraith-blue",
       "drop",
@@ -17826,7 +17805,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.wraith-blue",
     enemyLootSlot: "uncommon",
     encounterIds: ["encounter.mount-gulug.outside-pool"],
-    sourceIds: repeatableEnemyLootPathSourcesWithProfile(
+    sourceIds: repeatableEnemyLootPathSources(
       ["gamefaqs-enemy-list-71891", "gamefaqs-lost-continent-71891", "jegged-mount-gulug"],
       "enemy.wraith-blue",
       "drop",
@@ -22375,7 +22354,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.zaghnol-b",
     enemyLootSlot: "common",
     encounterIds: zaghnolRepeatableLootEncounterIds,
-    sourceIds: repeatableEnemyLootPathSourcesWithProfile([...zaghnolLootSources, "opatil-steal-list"], "enemy.zaghnol-b", "steal", "common", zaghnolRepeatableLootEncounterIds),
+    sourceIds: repeatableEnemyLootPathSources([...zaghnolLootSources, "opatil-steal-list"], "enemy.zaghnol-b", "steal", "common", zaghnolRepeatableLootEncounterIds),
   },
   {
     id: "item-path.disc-2.pinnacle-rocks.zaghnol-tent-uncommon-steal",
@@ -22389,7 +22368,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.zaghnol-b",
     enemyLootSlot: "uncommon",
     encounterIds: zaghnolRepeatableLootEncounterIds,
-    sourceIds: repeatableEnemyLootPathSourcesWithProfile([...zaghnolLootSources, "opatil-steal-list"], "enemy.zaghnol-b", "steal", "uncommon", zaghnolRepeatableLootEncounterIds),
+    sourceIds: repeatableEnemyLootPathSources([...zaghnolLootSources, "opatil-steal-list"], "enemy.zaghnol-b", "steal", "uncommon", zaghnolRepeatableLootEncounterIds),
   },
   {
     id: "item-path.disc-2.pinnacle-rocks.zaghnol-ether-rare-steal",
@@ -22403,7 +22382,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.zaghnol-b",
     enemyLootSlot: "rare",
     encounterIds: zaghnolRepeatableLootEncounterIds,
-    sourceIds: repeatableEnemyLootPathSourcesWithProfile([...zaghnolLootSources, "opatil-steal-list"], "enemy.zaghnol-b", "steal", "rare", zaghnolRepeatableLootEncounterIds),
+    sourceIds: repeatableEnemyLootPathSources([...zaghnolLootSources, "opatil-steal-list"], "enemy.zaghnol-b", "steal", "rare", zaghnolRepeatableLootEncounterIds),
   },
   {
     id: "item-path.disc-2.pinnacle-rocks.zaghnol-eye-drops-common-drop",
@@ -22417,7 +22396,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.zaghnol-b",
     enemyLootSlot: "common",
     encounterIds: zaghnolRepeatableLootEncounterIds,
-    sourceIds: repeatableEnemyLootPathSourcesWithProfile([...zaghnolLootSources, "opatil-drop-list"], "enemy.zaghnol-b", "drop", "common", zaghnolRepeatableLootEncounterIds),
+    sourceIds: repeatableEnemyLootPathSources([...zaghnolLootSources, "opatil-drop-list"], "enemy.zaghnol-b", "drop", "common", zaghnolRepeatableLootEncounterIds),
   },
   {
     id: "item-path.disc-2.pinnacle-rocks.zaghnol-ether-uncommon-drop",
@@ -22431,7 +22410,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.zaghnol-b",
     enemyLootSlot: "uncommon",
     encounterIds: zaghnolRepeatableLootEncounterIds,
-    sourceIds: repeatableEnemyLootPathSourcesWithProfile([...zaghnolLootSources, "opatil-drop-list"], "enemy.zaghnol-b", "drop", "uncommon", zaghnolRepeatableLootEncounterIds),
+    sourceIds: repeatableEnemyLootPathSources([...zaghnolLootSources, "opatil-drop-list"], "enemy.zaghnol-b", "drop", "uncommon", zaghnolRepeatableLootEncounterIds),
   },
 ] as ItemAcquisitionPath[]).map((path) => {
   const isDiscIIDragonGatePath =

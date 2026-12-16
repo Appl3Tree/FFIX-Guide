@@ -99,7 +99,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-oeilvert",
       "jegged-bestiary-epitaph",
       "ffwiki-epitaph",
-      "cour89-epitaph"
+      "cour89-epitaph",
+      "ffsky-monster-encyclopedia-e"
     ],
     "encounterIds": [
       "encounter.oeilvert.epitaph-pool"
@@ -182,7 +183,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-aerial-exploration-71891",
       "ffwiki-yan",
       "jegged-bestiary-yan",
-      "cour89-yan"
+      "cour89-yan",
+      "ffsky-monster-encyclopedia-y"
     ],
     "encounterIds": [
       "encounter.aerial-exploration.vile-island-yan-pool"
@@ -270,7 +272,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jinsoku-friendly-yan",
       "ffwiki-yan",
       "opatil-friendly-creature-stats",
-      "drslice-friendly-yan"
+      "drslice-friendly-yan",
+      "ffsky-monster-encyclopedia-y"
     ],
     "encounterIds": [
       "encounter.aerial-exploration.vile-island-friendly-yan"
@@ -374,7 +377,9 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-fossil-roo",
       "ffwiki-armodullahan",
       "ign-armodullahan",
-      "cour89-armodullahan"
+      "cour89-armodullahan",
+      "ffsky-monster-encyclopedia-a",
+      "ffonline-bosses"
     ],
     "encounterIds": [
       "encounter.fossil-roo.armodullahan-chase"
@@ -459,7 +464,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "ffwiki-epitaph",
       "ffwiki-zidane-mirror",
-      "cour89-zidane-mirror"
+      "cour89-zidane-mirror",
+      "ffsky-monster-encyclopedia-e"
     ],
     "encounterIds": [
       "encounter.oeilvert.epitaph-pool"
@@ -541,7 +547,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "ffwiki-epitaph",
       "ffwiki-dagger-mirror",
-      "cour89-dagger-mirror"
+      "cour89-dagger-mirror",
+      "ffsky-monster-encyclopedia-e"
     ],
     "encounterIds": [
       "encounter.oeilvert.epitaph-pool"
@@ -625,7 +632,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "ffwiki-vivi-mirror",
       "cour89-vivi-mirror",
       "gamefaqs-enemy-list-71891",
-      "cavesofnarshe-peridot"
+      "cavesofnarshe-peridot",
+      "ffsky-monster-encyclopedia-e"
     ],
     "encounterIds": [
       "encounter.oeilvert.epitaph-pool"
@@ -710,7 +718,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "ffwiki-epitaph",
       "ffwiki-steiner-mirror",
-      "cour89-steiner-mirror"
+      "cour89-steiner-mirror",
+      "ffsky-monster-encyclopedia-e"
     ],
     "encounterIds": [
       "encounter.oeilvert.epitaph-pool"
@@ -793,7 +802,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "ffwiki-epitaph",
       "ffwiki-freya-mirror",
-      "cour89-freya-mirror"
+      "cour89-freya-mirror",
+      "ffsky-monster-encyclopedia-e"
     ],
     "encounterIds": [
       "encounter.oeilvert.epitaph-pool"
@@ -876,7 +886,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "ffwiki-quina-mirror",
       "cour89-quina-mirror",
       "gamefaqs-enemy-list-71891",
-      "cavesofnarshe-peridot"
+      "cavesofnarshe-peridot",
+      "ffsky-monster-encyclopedia-e"
     ],
     "encounterIds": [
       "encounter.oeilvert.epitaph-pool"
@@ -962,7 +973,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "ffwiki-epitaph",
       "ffwiki-eiko-mirror",
-      "cour89-eiko-mirror"
+      "cour89-eiko-mirror",
+      "ffsky-monster-encyclopedia-e"
     ],
     "encounterIds": [
       "encounter.oeilvert.epitaph-pool"
@@ -1044,7 +1056,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "ffwiki-epitaph",
       "ffwiki-amarant-mirror",
-      "cour89-amarant-mirror"
+      "cour89-amarant-mirror",
+      "ffsky-monster-encyclopedia-e"
     ],
     "encounterIds": [
       "encounter.oeilvert.epitaph-pool"
@@ -1132,7 +1145,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "cour89-ragtime-mouse",
       "cavesofnarshe-ragtime-mouse",
       "jinsoku-ragtime-mouse",
-      "opatil-friendly-creature-stats"
+      "opatil-friendly-creature-stats",
+      "ffsky-monster-encyclopedia-r"
     ],
     "encounterIds": [
       "encounter.ragtime-mouse.world-map-forest-quiz"
@@ -1171,7 +1185,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "cavesofnarshe-ragtime-mouse",
       "jinsoku-ragtime-false",
       "opatil-friendly-creature-stats",
-      "steam-all-achievements-guide"
+      "steam-all-achievements-guide",
+      "ffsky-monster-encyclopedia-f"
     ],
     "encounterIds": [
       "encounter.ragtime-mouse.world-map-forest-quiz"
@@ -1189,7 +1204,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "rpgclassics-primavista",
       "gamefaqs-walkthrough-15690",
       "ffwiki-masked-man",
-      "cour89-monster-index"
+      "cour89-monster-index",
+      "ffsky-monster-encyclopedia-m"
     ],
     "encounterIds": [
       "encounter.alexandria.masked-man-opening"
@@ -1351,7 +1367,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "ffwiki-steiner-stage-rematch",
       "ign-steiner-boss-faq",
-      "cour89-steiner-pole-room"
+      "cour89-steiner-pole-room",
+      "ffsky-monster-encyclopedia-s"
     ],
     "encounterIds": [
       "encounter.alexandria.steiner-pole-room"
@@ -1416,7 +1433,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "ffwiki-bomb-ix",
       "opatil-bosses-list-1",
       "cour89-steiner-final-stage",
-      "cour89-prima-vista"
+      "cour89-prima-vista",
+      "ffsky-monster-encyclopedia-b"
     ],
     "encounterIds": [
       "encounter.alexandria.steiner-final-bomb"
@@ -1606,7 +1624,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "vgkami-evil-forest",
       "gamefaqs-no-equipment-29826",
       "gamefaqs-perfect-game-41181",
-      "cour89-monster-index"
+      "cour89-monster-index",
+      "ffsky-monster-encyclopedia-p"
     ],
     "encounterIds": [
       "encounter.evil-forest.plant-brain"
@@ -1697,7 +1716,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "rpgclassics-bestiary-a-c",
       "vgkami-evil-forest",
       "gamefaqs-walkthrough-15690",
-      "cour89-baku-crash-site"
+      "cour89-baku-crash-site",
+      "ffsky-monster-encyclopedia-b"
     ],
     "encounterIds": [
       "encounter.evil-forest.baku-crash-site"
@@ -1782,7 +1802,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-evil-forest-71891",
       "jegged-evil-forest",
       "ffwiki-dendrobium",
-      "cour89-monster-index"
+      "cour89-monster-index",
+      "ffsky-monster-encyclopedia-d"
     ],
     "encounterIds": [
       "encounter.evil-forest.random-pool"
@@ -1866,7 +1887,9 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-evil-forest-71891",
       "jegged-evil-forest",
       "ffwiki-fang-enemy",
-      "cour89-monster-index"
+      "cour89-monster-index",
+      "ffsky-monster-encyclopedia-f",
+      "ffonline-enemies-c-f"
     ],
     "encounterIds": [
       "encounter.evil-forest.random-pool"
@@ -1951,7 +1974,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-evil-forest",
       "elitegrindlab-evil-forest",
       "ffwiki-goblin",
-      "cour89-monster-index"
+      "cour89-monster-index",
+      "ffsky-monster-encyclopedia-g"
     ],
     "encounterIds": [
       "encounter.evil-forest.random-pool",
@@ -2044,7 +2068,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-evil-forest-71891",
       "jegged-evil-forest",
-      "ffwiki-plant-spider"
+      "ffwiki-plant-spider",
+      "ffsky-monster-encyclopedia-p"
     ],
     "encounterIds": [
       "encounter.evil-forest.escape-plant-spiders"
@@ -2153,7 +2178,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-ice-cavern-71891",
       "jegged-ice-cavern",
-      "ffwiki-cave-imp"
+      "ffwiki-cave-imp",
+      "ffsky-monster-encyclopedia-c"
     ],
     "encounterIds": [
       "encounter.ice-cavern.mist-jet-pool"
@@ -2238,7 +2264,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-ice-cavern-71891",
       "jegged-ice-cavern",
       "ffwiki-flan-ix",
-      "cour89-monster-index"
+      "cour89-monster-index",
+      "ffsky-monster-encyclopedia-f"
     ],
     "encounterIds": [
       "encounter.ice-cavern.mist-jet-pool"
@@ -2411,7 +2438,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-ice-cavern-79143",
       "kamigame-ice-cavern-boss",
       "gamerguides-ice-cavern",
-      "ffwiki-black-waltz-1"
+      "ffwiki-black-waltz-1",
+      "ffsky-monster-encyclopedia-b"
     ],
     "encounterIds": [
       "encounter.ice-cavern.black-waltz-1-sealion"
@@ -2495,7 +2523,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "rpgclassics-ice-cavern",
       "gamefaqs-ice-cavern-79143",
       "kamigame-ice-cavern-boss",
-      "ffwiki-sealion"
+      "ffwiki-sealion",
+      "ffsky-monster-encyclopedia-s"
     ],
     "encounterIds": [
       "encounter.ice-cavern.black-waltz-1-sealion"
@@ -2581,7 +2610,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "rpgclassics-gizamaluke",
       "gamefaqs-abilities-71891",
       "ffwiki-hornet",
-      "ffsky-monster-encyclopedia-h"
+      "ffsky-monster-encyclopedia-h",
+      "ffonline-enemies-g-j"
     ],
     "encounterIds": [
       "encounter.gizamaluke-grotto.random-pool"
@@ -2670,7 +2700,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-grotto-south-gate-79143",
       "rpgclassics-gizamaluke",
       "gamefaqs-abilities-71891",
-      "ffwiki-lamia"
+      "ffwiki-lamia",
+      "ffsky-monster-encyclopedia-l"
     ],
     "encounterIds": [
       "encounter.gizamaluke-grotto.random-pool"
@@ -2856,7 +2887,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "ffonline-gizamaluke-boss",
       "gamefaqs-single-character-27398",
       "vgr-no-spoiler-walkthrough",
-      "gamefaqs-perfect-game-41181"
+      "gamefaqs-perfect-game-41181",
+      "ffsky-monster-encyclopedia-g"
     ],
     "encounterIds": [
       "encounter.gizamaluke-grotto.gizamaluke"
@@ -2919,7 +2951,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamerguides-burmecia",
       "elitegrindlab-burmecia",
       "gamefaqs-abilities-71891",
-      "ffwiki-basilisk"
+      "ffwiki-basilisk",
+      "ffsky-monster-encyclopedia-b"
     ],
     "encounterIds": [
       "encounter.burmecia.city-random-pool"
@@ -3005,7 +3038,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamerguides-burmecia",
       "elitegrindlab-burmecia",
       "gamefaqs-abilities-71891",
-      "ffwiki-magic-vice"
+      "ffwiki-magic-vice",
+      "ffsky-monster-encyclopedia-m"
     ],
     "encounterIds": [
       "encounter.burmecia.city-random-pool"
@@ -3094,7 +3128,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "elitegrindlab-burmecia",
       "megane-kangaroo-disc4-burmecia-recovery",
       "opatil-drop-list",
-      "ffwiki-mimic"
+      "ffwiki-mimic",
+      "ffsky-monster-encyclopedia-m"
     ],
     "encounterIds": [
       "encounter.burmecia.suburb.mimic-chest-1",
@@ -3189,7 +3224,9 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "cavesofnarshe-enemies",
       "elitegrindlab-burmecia",
       "gamefaqs-abilities-71891",
-      "ffwiki-lizard-man"
+      "ffwiki-lizard-man",
+      "ffsky-monster-encyclopedia-l",
+      "ffonline-enemies-k-o"
     ],
     "encounterIds": [
       "encounter.burmecia-region.world-map-pool",
@@ -3385,7 +3422,9 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamerguides-cleyra",
       "elitegrindlab-cleyra",
       "cavesofnarshe-cleyra-walkthrough",
-      "ffwiki-sand-scorpion"
+      "ffwiki-sand-scorpion",
+      "ffsky-monster-encyclopedia-s",
+      "ffonline-enemies-p-s"
     ],
     "encounterIds": [
       "encounter.burmecia-region.world-map-pool",
@@ -3480,7 +3519,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "cavesofnarshe-enemies",
       "elitegrindlab-burmecia",
       "gamefaqs-abilities-71891",
-      "ffwiki-yeti"
+      "ffwiki-yeti",
+      "ffsky-monster-encyclopedia-y"
     ],
     "encounterIds": [
       "encounter.burmecia-region.world-map-pool",
@@ -3568,7 +3608,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-burmecia",
       "gamerguides-burmecia",
       "cavesofnarshe-enemies",
-      "elitegrindlab-burmecia"
+      "elitegrindlab-burmecia",
+      "ffonline-bosses"
     ],
     "encounterIds": [
       "encounter.burmecia.beatrix"
@@ -3683,7 +3724,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "cavesofnarshe-enemies",
       "cavesofnarshe-cleyra-walkthrough",
       "gamefaqs-abilities-71891",
-      "ffwiki-carrion-worm"
+      "ffwiki-carrion-worm",
+      "ffsky-monster-encyclopedia-c"
     ],
     "encounterIds": [
       "encounter.cleyra-trunk.path-to-cleyra.random-pool",
@@ -3778,7 +3820,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "elitegrindlab-gargan-roo",
       "rpgclassics-gargan-roo",
       "gamerguides-gargan-roo",
-      "ffwiki-dragonfly"
+      "ffwiki-dragonfly",
+      "ffsky-monster-encyclopedia-d"
     ],
     "encounterIds": [
       "encounter.cleyra-trunk.bottom-sand-base.random-pool",
@@ -3874,7 +3917,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "cavesofnarshe-cleyra-walkthrough",
       "ffwiki-sand-golem",
       "cour89-sand-golem",
-      "ffwiki-core-ix"
+      "ffwiki-core-ix",
+      "ffsky-monster-encyclopedia-s"
     ],
     "encounterIds": [
       "encounter.cleyra-trunk.bottom-sand-base.random-pool",
@@ -3966,7 +4010,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-abilities-71891",
       "ffwiki-core-ix",
       "ffwiki-sand-golem",
-      "cour89-monster-index"
+      "cour89-monster-index",
+      "ffsky-monster-encyclopedia-s"
     ],
     "encounterIds": [
       "encounter.cleyra-trunk.bottom-sand-base.random-pool",
@@ -4057,7 +4102,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "cavesofnarshe-enemies",
       "cavesofnarshe-cleyra-walkthrough",
       "gamefaqs-abilities-71891",
-      "ffwiki-zuu"
+      "ffwiki-zuu",
+      "ffsky-monster-encyclopedia-z"
     ],
     "encounterIds": [
       "encounter.cleyra-trunk.bottom-sand-base.random-pool",
@@ -4144,7 +4190,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "cavesofnarshe-enemies",
       "cavesofnarshe-cleyra-walkthrough",
       "gamefaqs-abilities-71891",
-      "ffwiki-soldier-ix"
+      "ffwiki-soldier-ix",
+      "ffsky-monster-encyclopedia-s"
     ],
     "encounterIds": [
       "encounter.cleyra-trunk.return.whirlpool-soldiers",
@@ -4435,7 +4482,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamerguides-cleyra",
       "elitegrindlab-cleyra",
       "cavesofnarshe-enemies",
-      "gamefaqs-boss-guide-31490"
+      "gamefaqs-boss-guide-31490",
+      "ffsky-monster-encyclopedia-b"
     ],
     "encounterIds": [
       "encounter.cleyra.beatrix"
@@ -4548,7 +4596,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "elitegrindlab-gargan-roo",
       "rpgclassics-gargan-roo",
       "gamerguides-gargan-roo",
-      "ffwiki-crawler-ix"
+      "ffwiki-crawler-ix",
+      "ffsky-monster-encyclopedia-c"
     ],
     "encounterIds": [
       "encounter.gargan-roo.random-pool"
@@ -4633,7 +4682,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "elitegrindlab-gargan-roo",
       "rpgclassics-gargan-roo",
       "gamerguides-gargan-roo",
-      "ffwiki-ralvurahva"
+      "ffwiki-ralvurahva",
+      "ffsky-monster-encyclopedia-r"
     ],
     "encounterIds": [
       "encounter.gargan-roo.ralvurahva"
@@ -4737,7 +4787,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-return-to-alexandria-castle",
       "gamerguides-alexandria-castle-2",
       "gamefaqs-boss-guide-31490",
-      "ffwiki-zorn-boss"
+      "ffwiki-zorn-boss",
+      "ffsky-monster-encyclopedia-z"
     ],
     "encounterIds": [
       "encounter.return-to-alexandria.zorn-thorn"
@@ -4907,7 +4958,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamerguides-alexandria-castle-2",
       "elitegrindlab-missables",
       "gamefaqs-boss-guide-31490",
-      "ffwiki-beatrix-boss"
+      "ffwiki-beatrix-boss",
+      "ffsky-monster-encyclopedia-b"
     ],
     "encounterIds": [
       "encounter.return-to-alexandria.beatrix"
@@ -5015,7 +5067,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-boss-guide-31490",
       "kamigame-ralvuimago",
       "gamefaqs-treno-71891",
-      "ffwiki-ralvuimago"
+      "ffwiki-ralvuimago",
+      "ffsky-monster-encyclopedia-r"
     ],
     "encounterIds": [
       "encounter.return-to-alexandria.ralvuimago"
@@ -5221,7 +5274,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-ice-cavern-71891",
       "jegged-ice-cavern",
       "gamefaqs-abilities-71891",
-      "ffwiki-carve-spider"
+      "ffwiki-carve-spider",
+      "ffsky-monster-encyclopedia-c"
     ],
     "encounterIds": [
       "encounter.nolrich-heights.world-map-pool",
@@ -5324,7 +5378,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-abilities-71891",
       "gamefaqs-evil-forest-71891",
       "jegged-evil-forest",
-      "ffwiki-mu"
+      "ffwiki-mu",
+      "ffsky-monster-encyclopedia-m"
     ],
     "encounterIds": [
       "encounter.nolrich-heights.world-map-pool",
@@ -5421,7 +5476,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-abilities-71891",
       "gamefaqs-evil-forest-71891",
       "jegged-evil-forest",
-      "ffwiki-python"
+      "ffwiki-python",
+      "ffsky-monster-encyclopedia-p"
     ],
     "encounterIds": [
       "encounter.nolrich-heights.world-map-pool",
@@ -5522,7 +5578,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "cavesofnarshe-dali-walkthrough",
       "elitegrindlab-dali",
       "gamefaqs-abilities-71891",
-      "ffwiki-ghost"
+      "ffwiki-ghost",
+      "ffsky-monster-encyclopedia-g"
     ],
     "encounterIds": [
       "encounter.dali-underground.random-pool",
@@ -5614,7 +5671,9 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "cavesofnarshe-dali-walkthrough",
       "elitegrindlab-dali",
       "gamefaqs-abilities-71891",
-      "ffwiki-vice"
+      "ffwiki-vice",
+      "ffsky-monster-encyclopedia-v",
+      "ffonline-enemies-t-z"
     ],
     "encounterIds": [
       "encounter.dali-underground.random-pool",
@@ -5736,7 +5795,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-grotto-south-gate-79143",
       "rpgclassics-gizamaluke",
       "cavesofnarshe-enemies",
-      "elitegrindlab-burmecia"
+      "elitegrindlab-burmecia",
+      "ffsky-monster-encyclopedia-s"
     ],
     "encounterIds": [
       "encounter.dali-underground.random-pool",
@@ -5836,7 +5896,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "cavesofnarshe-dali-enemies",
       "ffwiki-black-waltz-2",
       "opatil-steal-list",
-      "kamigame-dali-black-waltz-2"
+      "kamigame-dali-black-waltz-2",
+      "ffsky-monster-encyclopedia-b"
     ],
     "encounterIds": [
       "encounter.dali.black-waltz-2"
@@ -5931,7 +5992,9 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "rpgclassics-bestiary-a-c",
       "rpgclassics-cargo-ship-walkthrough",
       "cavesofnarshe-cargo-ship",
-      "elitegrindlab-cargo-ship"
+      "elitegrindlab-cargo-ship",
+      "ffsky-monster-encyclopedia-b",
+      "ffonline-bosses"
     ],
     "encounterIds": [
       "encounter.cargo-ship.black-waltz-3"
@@ -6135,7 +6198,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "rpgclassics-treno-monsters",
       "gamefaqs-enemy-list-71891",
       "ffwiki-catoblepas",
-      "cour89-catoblepas"
+      "cour89-catoblepas",
+      "ffsky-monster-encyclopedia-c"
     ],
     "encounterIds": [
       "encounter.treno.catoblepas-challenge"
@@ -6280,7 +6344,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamerguides-summit-station",
       "strategywiki-summit-station",
       "elitegrindlab-south-gate",
-      "ffwiki-black-waltz-3"
+      "ffwiki-black-waltz-3",
+      "ffsky-monster-encyclopedia-b"
     ],
     "encounterIds": [
       "encounter.summit-station.black-waltz-3-rematch"
@@ -6461,7 +6526,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-exploring-lindblum-71891",
       "cavesofnarshe-lindblum-walkthrough",
       "ffwiki-lindblum",
-      "ffwiki-axe-beak"
+      "ffwiki-axe-beak",
+      "ffsky-monster-encyclopedia-a"
     ],
     "encounterIds": [
       "encounter.lindblum-plateau.mountain-pool",
@@ -6557,7 +6623,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-exploring-lindblum-71891",
       "cavesofnarshe-lindblum-walkthrough",
       "ffwiki-lindblum",
-      "ffwiki-bomb-ix"
+      "ffwiki-bomb-ix",
+      "ffsky-monster-encyclopedia-b"
     ],
     "encounterIds": [
       "encounter.lindblum-plateau.forest-pool",
@@ -6646,7 +6713,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-hunt-minigame-71891",
       "cavesofnarshe-hunt-enemies",
-      "cavesofnarshe-hunt-walkthrough"
+      "cavesofnarshe-hunt-walkthrough",
+      "ffsky-monster-encyclopedia-f"
     ],
     "encounterIds": [
       "encounter.lindblum.festival-random-pool"
@@ -6735,7 +6803,9 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-hunt-minigame-71891",
       "cavesofnarshe-hunt-enemies",
-      "cavesofnarshe-hunt-walkthrough"
+      "cavesofnarshe-hunt-walkthrough",
+      "ffsky-monster-encyclopedia-m",
+      "opatil-enemies-list-2"
     ],
     "encounterIds": [
       "encounter.lindblum.festival-random-pool"
@@ -6918,7 +6988,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-lindblum",
       "gamerguides-lindblum",
       "cavesofnarshe-hunt-enemies",
-      "cavesofnarshe-hunt-walkthrough"
+      "cavesofnarshe-hunt-walkthrough",
+      "ffsky-monster-encyclopedia-z"
     ],
     "encounterIds": [
       "encounter.lindblum.festival-zaghnol"
@@ -7007,7 +7078,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "cavesofnarshe-lindblum-walkthrough",
       "gamefaqs-exploring-lindblum-71891",
       "gamefaqs-abilities-71891",
-      "ffwiki-clipper"
+      "ffwiki-clipper",
+      "ffsky-monster-encyclopedia-c"
     ],
     "encounterIds": [
       "encounter.lindblum-area.lowlands-pool",
@@ -7101,7 +7173,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-exploring-lindblum-71891",
       "gamefaqs-abilities-71891",
       "ffwiki-hedgehog-pie",
-      "ffsky-monster-encyclopedia-h"
+      "ffsky-monster-encyclopedia-h",
+      "ffonline-enemies-g-j"
     ],
     "encounterIds": [
       "encounter.lindblum-area.lowlands-pool",
@@ -7314,7 +7387,9 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "cavesofnarshe-lindblum-walkthrough",
       "gamefaqs-exploring-lindblum-71891",
       "gamefaqs-abilities-71891",
-      "ffwiki-ladybug"
+      "ffwiki-ladybug",
+      "ffsky-monster-encyclopedia-l",
+      "ffonline-enemies-k-o"
     ],
     "encounterIds": [
       "encounter.lindblum-area.lowlands-pool",
@@ -7406,7 +7481,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "cavesofnarshe-lindblum-walkthrough",
       "gamefaqs-exploring-lindblum-71891",
       "gamefaqs-abilities-71891",
-      "ffwiki-mandragora"
+      "ffwiki-mandragora",
+      "ffsky-monster-encyclopedia-m"
     ],
     "encounterIds": [
       "encounter.lindblum-area.lowlands-pool",
@@ -7505,7 +7581,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "cavesofnarshe-lindblum-walkthrough",
       "gamefaqs-exploring-lindblum-71891",
       "gamefaqs-abilities-71891",
-      "ffwiki-serpion"
+      "ffwiki-serpion",
+      "ffsky-monster-encyclopedia-s"
     ],
     "encounterIds": [
       "encounter.lindblum-area.lowlands-pool",
@@ -7630,7 +7707,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-exploring-lindblum-71891",
       "elitegrindlab-qus-marsh",
       "gamefaqs-abilities-71891",
-      "ffwiki-axolotl"
+      "ffwiki-axolotl",
+      "ffsky-monster-encyclopedia-a"
     ],
     "encounterIds": [
       "encounter.qus-marsh.disc-1-interior-pool"
@@ -7717,7 +7795,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-exploring-lindblum-71891",
       "elitegrindlab-qus-marsh",
       "gamefaqs-abilities-71891",
-      "ffwiki-gigan-toad"
+      "ffwiki-gigan-toad",
+      "ffsky-monster-encyclopedia-g"
     ],
     "encounterIds": [
       "encounter.qus-marsh.disc-1-interior-pool"
@@ -7804,7 +7883,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-abilities-71891",
       "opatil-steal-list",
       "opatil-drop-list",
-      "ffwiki-sahagin-ix"
+      "ffwiki-sahagin-ix",
+      "ffsky-monster-encyclopedia-s"
     ],
     "encounterIds": [
       "encounter.qus-marsh.outer-continent-disc-ii-pool"
@@ -7889,7 +7969,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "flactem-disc-2-fossil-roo-outer-continent",
       "gamefaqs-abilities-71891",
       "rpgclassics-bestiary-c-g",
-      "ffwiki-gigan-toad"
+      "ffwiki-gigan-toad",
+      "ffsky-monster-encyclopedia-g"
     ],
     "encounterIds": [
       "encounter.qus-marsh.outer-continent-disc-ii-pool"
@@ -7969,7 +8050,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "gamefaqs-frog-catching-71891",
       "elitegrindlab-qus-marsh",
-      "rpgclassics-bestiary-n-s"
+      "rpgclassics-bestiary-n-s",
+      "ffsky-monster-encyclopedia-q"
     ],
     "encounterIds": [
       "encounter.qus-marsh.quale-99-frogs"
@@ -8065,7 +8147,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-forgotten-continent-71891",
       "gamefaqs-qus-marsh-60521",
       "gamefaqs-frog-catching-71891",
-      "rpgclassics-disc-3-walkthrough"
+      "rpgclassics-disc-3-walkthrough",
+      "ffsky-monster-encyclopedia-a"
     ],
     "encounterIds": [
       "encounter.lanar-island.qus-marsh.anemone-opportunity",
@@ -8150,7 +8233,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-conde-petie",
       "rpgclassics-outer-continent",
       "gamefaqs-abilities-71891",
-      "jegged-world-map-cactuar"
+      "jegged-world-map-cactuar",
+      "ffsky-monster-encyclopedia-c"
     ],
     "encounterIds": [
       "encounter.outer-continent.dirt-pool",
@@ -8241,7 +8325,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-conde-petie",
       "rpgclassics-outer-continent",
       "gamefaqs-abilities-71891",
-      "jegged-world-map-goblin-mage"
+      "jegged-world-map-goblin-mage",
+      "ffsky-monster-encyclopedia-g"
     ],
     "encounterIds": [
       "encounter.outer-continent.dirt-pool",
@@ -8336,7 +8421,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-fossil-roo",
       "rpgclassics-fossil-roo",
       "opatil-steal-list",
-      "opatil-drop-list"
+      "opatil-drop-list",
+      "ffsky-monster-encyclopedia-g"
     ],
     "encounterIds": [
       "encounter.outer-continent.dirt-pool",
@@ -8434,7 +8520,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "rpgclassics-kraken-bestiary",
       "opatil-steal-list",
       "opatil-drop-list",
-      "ffwiki-myconid"
+      "ffwiki-myconid",
+      "ffsky-monster-encyclopedia-m"
     ],
     "encounterIds": [
       "encounter.magdalene-forest.dead-forest-pool",
@@ -8522,7 +8609,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-magdalene-forest-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-bestiary-t-z",
-      "ffwiki-zemzelett"
+      "ffwiki-zemzelett",
+      "ffsky-monster-encyclopedia-z"
     ],
     "encounterIds": [
       "encounter.magdalene-forest.dead-forest-pool"
@@ -8610,7 +8698,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-cleyra-71891",
       "jegged-cleyra",
       "opatil-steal-list",
-      "opatil-drop-list"
+      "opatil-drop-list",
+      "ffsky-monster-encyclopedia-z"
     ],
     "encounterIds": [
       "encounter.outer-continent.dirt-pool",
@@ -8823,7 +8912,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-monster-list-20490",
       "gamefaqs-forgotten-continent-71891",
       "jegged-desert-palace",
-      "gamefaqs-abilities-71891"
+      "gamefaqs-abilities-71891",
+      "ffsky-monster-encyclopedia-a"
     ],
     "encounterIds": [
       "encounter.forgotten-continent.blairsurpass-marsh-pool",
@@ -8913,7 +9003,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-forgotten-continent-71891",
       "jegged-desert-palace",
       "gamefaqs-abilities-71891",
-      "ffwiki-armstrong"
+      "ffwiki-armstrong",
+      "ffsky-monster-encyclopedia-a"
     ],
     "encounterIds": [
       "encounter.forgotten-continent.yuanshao-peninsula-dirt-pool",
@@ -9022,7 +9113,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-forgotten-continent-71891",
       "jegged-desert-palace",
       "gamefaqs-abilities-71891",
-      "ffwiki-catoblepas"
+      "ffwiki-catoblepas",
+      "ffsky-monster-encyclopedia-c"
     ],
     "encounterIds": [
       "encounter.forgotten-continent.yuanshao-peninsula-dirt-pool",
@@ -9232,7 +9324,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-conde-petie-mountain-path",
       "gamefaqs-abilities-71891",
       "elitegrindlab-conde-petie-mountain-path",
-      "ffwiki-gnoll"
+      "ffwiki-gnoll",
+      "ffsky-monster-encyclopedia-g"
     ],
     "encounterIds": [
       "encounter.conde-petie-mountain-path.random-pool"
@@ -9498,7 +9591,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-conde-petie-mountain-path",
       "gamefaqs-abilities-71891",
       "gamefaqs-monster-list-20490",
-      "rpgclassics-bestiary-a-c"
+      "rpgclassics-bestiary-a-c",
+      "ffsky-monster-encyclopedia-b"
     ],
     "encounterIds": [
       "encounter.conde-petie-mountain-path.lucid-plains-pool",
@@ -9717,7 +9811,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-abilities-71891",
       "opatil-steal-list",
       "opatil-drop-list",
-      "ffwiki-gimme-cat"
+      "ffwiki-gimme-cat",
+      "ffsky-monster-encyclopedia-g"
     ],
     "encounterIds": [
       "encounter.on-the-high-seas.gimme-cat-island-grass",
@@ -9805,7 +9900,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-monster-list-20490",
       "rpgclassics-bestiary-a-c",
       "gamefaqs-abilities-71891",
-      "cour89-monster-index"
+      "cour89-monster-index",
+      "ffsky-monster-encyclopedia-a"
     ],
     "encounterIds": [
       "encounter.picking-up-trail.kiera-desert-sand-pool",
@@ -9890,7 +9986,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-monster-list-20490",
       "gamefaqs-abilities-71891",
       "rpgclassics-bestiary-c-g",
-      "ffwiki-drakan"
+      "ffwiki-drakan",
+      "ffsky-monster-encyclopedia-d"
     ],
     "encounterIds": [
       "encounter.desert-palace.random-pool"
@@ -9974,7 +10071,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-monster-list-20490",
       "gamefaqs-abilities-71891",
       "ffwiki-grimlock",
-      "cour89-monster-index"
+      "cour89-monster-index",
+      "ffsky-monster-encyclopedia-g"
     ],
     "encounterIds": [
       "encounter.desert-palace.random-pool"
@@ -10231,7 +10329,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "flactem-desert-palace",
       "elitegrindlab-desert-palace",
       "gamefaqs-monster-list-20490",
-      "gamefaqs-boss-guide-31490"
+      "gamefaqs-boss-guide-31490",
+      "ffsky-monster-encyclopedia-v"
     ],
     "encounterIds": [
       "encounter.desert-palace.valia-pira"
@@ -10320,7 +10419,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "elitegrindlab-ipsens-castle",
       "gamefaqs-abilities-71891",
       "rpgclassics-bestiary-a-c",
-      "ffwiki-agares"
+      "ffwiki-agares",
+      "ffsky-monster-encyclopedia-a"
     ],
     "encounterIds": [
       "encounter.ipsens-castle.initial-area-pool",
@@ -10408,7 +10508,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "elitegrindlab-ipsens-castle",
       "gamefaqs-abilities-71891",
       "rpgclassics-bestiary-c-g",
-      "ffwiki-cerberus-ix"
+      "ffwiki-cerberus-ix",
+      "ffsky-monster-encyclopedia-c"
     ],
     "encounterIds": [
       "encounter.ipsens-castle.initial-area-pool",
@@ -10495,7 +10596,9 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "elitegrindlab-ipsens-castle",
       "gamefaqs-abilities-71891",
       "rpgclassics-bestiary-c-g",
-      "ffwiki-gargoyle-ix"
+      "ffwiki-gargoyle-ix",
+      "ffsky-monster-encyclopedia-g",
+      "ffonline-enemies-g-j"
     ],
     "encounterIds": [
       "encounter.ipsens-castle.initial-area-pool",
@@ -10671,7 +10774,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "elitegrindlab-ipsens-castle",
       "gamefaqs-abilities-71891",
       "rpgclassics-bestiary-t-z",
-      "gamefaqs-memoria-71891"
+      "gamefaqs-memoria-71891",
+      "ffsky-monster-encyclopedia-v"
     ],
     "encounterIds": [
       "encounter.ipsens-castle.initial-area-pool",
@@ -10841,7 +10945,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "gamefaqs-breaking-the-seal-71891",
       "jegged-four-shrines-terra",
-      "cavesofnarshe-earth-guardian"
+      "cavesofnarshe-earth-guardian",
+      "ffsky-monster-encyclopedia-e"
     ],
     "encounterIds": [
       "encounter.breaking-the-seal.earth-guardian"
@@ -10942,7 +11047,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-bestiary-n-s",
       "opatil-steal-list",
-      "opatil-drop-list"
+      "opatil-drop-list",
+      "ffsky-monster-encyclopedia-s"
     ],
     "encounterIds": [
       "encounter.pinnacle-rocks.random-pool",
@@ -11037,7 +11143,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "rpgclassics-fossil-roo",
       "elitegrindlab-fossil-roo",
       "gamefaqs-boss-guide-31490",
-      "ffwiki-lani-boss"
+      "ffwiki-lani-boss",
+      "ffsky-monster-encyclopedia-l"
     ],
     "encounterIds": [
       "encounter.fossil-roo.lani"
@@ -11159,7 +11266,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "rpgclassics-fossil-roo",
       "elitegrindlab-fossil-roo",
       "gamefaqs-abilities-71891",
-      "ffwiki-abomination"
+      "ffwiki-abomination",
+      "ffsky-monster-encyclopedia-a"
     ],
     "encounterIds": [
       "encounter.fossil-roo.random-pool",
@@ -11251,7 +11359,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "cavesofnarshe-enemies",
       "rpgclassics-lost-continent",
       "rpgclassics-bestiary-c-g",
-      "ffwiki-feather-circle"
+      "ffwiki-feather-circle",
+      "ffsky-monster-encyclopedia-f"
     ],
     "encounterIds": [
       "encounter.fossil-roo.random-pool",
@@ -11358,7 +11467,9 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "elitegrindlab-iifa-tree",
       "cavesofnarshe-enemies",
       "gamefaqs-abilities-71891",
-      "ffwiki-dracozombie"
+      "ffwiki-dracozombie",
+      "ffsky-monster-encyclopedia-d",
+      "ffonline-enemies-c-f"
     ],
     "encounterIds": [
       "encounter.iifa-tree.tree-roots-pool",
@@ -11465,7 +11576,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-iifa-tree",
       "elitegrindlab-iifa-tree",
       "gamefaqs-abilities-71891",
-      "ffwiki-stroper-ix"
+      "ffwiki-stroper-ix",
+      "ffsky-monster-encyclopedia-s"
     ],
     "encounterIds": [
       "encounter.iifa-tree.tree-roots-pool",
@@ -11554,7 +11666,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "rpgclassics-bestiary-t-z",
       "opatil-steal-list",
       "opatil-drop-list",
-      "ffwiki-zombie-ix"
+      "ffwiki-zombie-ix",
+      "ffsky-monster-encyclopedia-z"
     ],
     "encounterIds": [
       "encounter.iifa-tree.tree-roots-pool",
@@ -11754,7 +11867,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamerguides-revisiting-madain-sari",
       "rpgclassics-bounty-hunters",
       "rpgclassics-bestiary-n-s",
-      "elitegrindlab-madain-sari-eidolon-wall"
+      "elitegrindlab-madain-sari-eidolon-wall",
+      "ffsky-monster-encyclopedia-s"
     ],
     "encounterIds": [
       "encounter.return-madain-sari.scarlet-hair"
@@ -11877,7 +11991,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "elitegrindlab-iifa-tree-revisited",
       "gamefaqs-abilities-71891",
       "gamefaqs-monster-list-20490",
-      "cour89-mistodon-disc-2-3"
+      "cour89-mistodon-disc-2-3",
+      "ffsky-monster-encyclopedia-m"
     ],
     "encounterIds": [
       "encounter.iifa-tree-return.mistodon-upper-pair",
@@ -11972,7 +12087,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "rpgclassics-bestiary-n-s",
       "gamefaqs-abilities-71891",
       "gamefaqs-memoria-71891",
-      "ffwiki-red-dragon-ix"
+      "ffwiki-red-dragon-ix",
+      "ffsky-monster-encyclopedia-r"
     ],
     "encounterIds": [
       "encounter.mount-gulug.red-dragon-return-pair",
@@ -12067,7 +12183,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-boss-guide-31490",
       "gamefaqs-walkthrough-gbness-26505",
       "kamigame-meltigemini",
-      "ffwiki-meltigemini"
+      "ffwiki-meltigemini",
+      "ffsky-monster-encyclopedia-m"
     ],
     "encounterIds": [
       "encounter.mount-gulug.meltigemini"
@@ -12155,7 +12272,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-lost-continent-71891",
       "jegged-mount-gulug",
       "gamefaqs-abilities-71891",
-      "ffwiki-grenade-ix"
+      "ffwiki-grenade-ix",
+      "ffsky-monster-encyclopedia-g"
     ],
     "encounterIds": [
       "encounter.mount-gulug.common-pool"
@@ -12239,7 +12357,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-lost-continent-71891",
       "jegged-mount-gulug",
       "gamefaqs-abilities-71891",
-      "ffwiki-vepal"
+      "ffwiki-vepal",
+      "ffsky-monster-encyclopedia-v"
     ],
     "encounterIds": [
       "encounter.mount-gulug.common-pool"
@@ -12767,7 +12886,9 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "rpgclassics-bestiary-a-c",
       "opatil-steal-list",
       "opatil-drop-list",
-      "cour89-monster-index"
+      "cour89-monster-index",
+      "ffsky-monster-encyclopedia-b",
+      "ffonline-enemies-a-b"
     ],
     "encounterIds": [
       "encounter.mist-continent-disc-3.edgecry-coast",
@@ -12858,7 +12979,9 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-bestiary-c-g",
-      "ffwiki-gigan-octopus"
+      "ffwiki-gigan-octopus",
+      "ffsky-monster-encyclopedia-g",
+      "ffonline-enemies-g-j"
     ],
     "encounterIds": [
       "encounter.outer-continent.disc-2-3-beach-pool",
@@ -12958,7 +13081,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-abilities-71891",
       "rpgclassics-bestiary-c-g",
-      "cour89-monster-index"
+      "cour89-monster-index",
+      "ffsky-monster-encyclopedia-g"
     ],
     "encounterIds": [
       "encounter.mist-continent-disc-1-2.popos-heights",
@@ -13045,7 +13169,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-bestiary-t-z",
       "cour89-monster-index",
-      "ffsky-monster-encyclopedia-w"
+      "ffsky-monster-encyclopedia-w",
+      "ffonline-enemies-t-z"
     ],
     "encounterIds": [
       "encounter.outer-continent.disc-2-3-beach-pool",
@@ -13141,7 +13266,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-kraken-bestiary",
       "cour89-monster-index",
-      "ffsky-monster-encyclopedia-h"
+      "ffsky-monster-encyclopedia-h",
+      "ffonline-enemies-g-j"
     ],
     "encounterIds": [
       "encounter.return-to-gaia.outer-continent-world-map",
@@ -13225,7 +13351,9 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-abilities-71891",
       "rpgclassics-kraken-bestiary",
       "gamefaqs-monster-list-20490",
-      "cour89-monster-index"
+      "cour89-monster-index",
+      "ffsky-monster-encyclopedia-l",
+      "ffonline-enemies-k-o"
     ],
     "encounterIds": [
       "encounter.picking-up-trail.kiera-desert-sand-pool",
@@ -13306,7 +13434,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-abilities-71891",
-      "rpgclassics-bestiary-t-z"
+      "rpgclassics-bestiary-t-z",
+      "ffsky-monster-encyclopedia-v"
     ],
     "encounterIds": [
       "encounter.return-to-gaia.lost-continent-world-map"
@@ -13386,7 +13515,9 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-abilities-71891",
-      "rpgclassics-kraken-bestiary"
+      "rpgclassics-kraken-bestiary",
+      "ffsky-monster-encyclopedia-m",
+      "ffonline-enemies-k-o"
     ],
     "encounterIds": [
       "encounter.mist-continent-disc-4.gunitas-basin",
@@ -13493,7 +13624,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "elitegrindlab-pandemonium",
       "flactem-pandemonium",
       "rpgclassics-bestiary-a-c",
-      "ffwiki-abadon"
+      "ffwiki-abadon",
+      "ffsky-monster-encyclopedia-a"
     ],
     "encounterIds": [
       "encounter.pandemonium.random-pool"
@@ -13578,7 +13710,9 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "elitegrindlab-pandemonium",
       "flactem-pandemonium",
       "rpgclassics-kraken-bestiary",
-      "ffwiki-malboro-ix"
+      "ffwiki-malboro-ix",
+      "ffsky-monster-encyclopedia-m",
+      "ffonline-enemies-k-o"
     ],
     "encounterIds": [
       "encounter.pandemonium.random-pool",
@@ -13685,7 +13819,9 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-pandemonium",
       "elitegrindlab-pandemonium",
       "flactem-pandemonium",
-      "ffwiki-shell-dragon"
+      "ffwiki-shell-dragon",
+      "ffsky-monster-encyclopedia-s",
+      "ffonline-enemies-p-s"
     ],
     "encounterIds": [
       "encounter.pandemonium.random-pool"
@@ -13762,7 +13898,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-pandemonium",
       "elitegrindlab-pandemonium",
       "flactem-pandemonium",
-      "ffwiki-mover-ix"
+      "ffwiki-mover-ix",
+      "ffsky-monster-encyclopedia-m"
     ],
     "encounterIds": [
       "encounter.pandemonium.mover-trio"
@@ -13839,7 +13976,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-pandemonium",
       "elitegrindlab-pandemonium",
       "flactem-pandemonium",
-      "ffwiki-mover-ix"
+      "ffwiki-mover-ix",
+      "ffsky-monster-encyclopedia-m"
     ],
     "encounterIds": [
       "encounter.pandemonium.mover-trio"
@@ -13924,7 +14062,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-pandemonium",
       "elitegrindlab-pandemonium",
       "flactem-pandemonium",
-      "ffwiki-mover-ix"
+      "ffwiki-mover-ix",
+      "ffsky-monster-encyclopedia-m"
     ],
     "encounterIds": [
       "encounter.pandemonium.mover-trio"
@@ -14001,7 +14140,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-pandemonium",
       "elitegrindlab-pandemonium",
       "flactem-pandemonium",
-      "ffwiki-amdusias"
+      "ffwiki-amdusias",
+      "ffsky-monster-encyclopedia-a"
     ],
     "encounterIds": [
       "encounter.pandemonium.fixed-amdusias"
@@ -14090,7 +14230,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-pandemonium",
       "elitegrindlab-pandemonium",
       "flactem-pandemonium",
-      "ffwiki-abadon"
+      "ffwiki-abadon",
+      "ffsky-monster-encyclopedia-a"
     ],
     "encounterIds": [
       "encounter.pandemonium.fixed-abadon"
@@ -14181,7 +14322,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "flactem-pandemonium",
       "gamefaqs-pandemonium-29957",
       "rpgclassics-bestiary-n-s",
-      "ffwiki-shell-dragon"
+      "ffwiki-shell-dragon",
+      "ffsky-monster-encyclopedia-s"
     ],
     "encounterIds": [
       "encounter.pandemonium.fixed-shell-dragon"
@@ -14271,7 +14413,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-pandemonium",
       "elitegrindlab-pandemonium",
       "flactem-pandemonium",
-      "ffwiki-silver-dragon"
+      "ffwiki-silver-dragon",
+      "ffsky-monster-encyclopedia-s"
     ],
     "encounterIds": [
       "encounter.pandemonium.silver-dragon"
@@ -14356,7 +14499,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-pandemonium",
       "elitegrindlab-pandemonium",
       "flactem-pandemonium",
-      "ffwiki-garland-boss"
+      "ffwiki-garland-boss",
+      "ffsky-monster-encyclopedia-g"
     ],
     "encounterIds": [
       "encounter.pandemonium.garland"
@@ -14700,7 +14844,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-abilities-71891",
       "gamefaqs-memoria-71891",
-      "ffwiki-ash"
+      "ffwiki-ash",
+      "ffsky-monster-encyclopedia-a"
     ],
     "encounterIds": [
       "encounter.memoria.main-and-late-enemy-pool"
@@ -14781,7 +14926,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-abilities-71891",
       "gamefaqs-memoria-71891",
-      "ffwiki-behemoth"
+      "ffwiki-behemoth",
+      "ffsky-monster-encyclopedia-b"
     ],
     "encounterIds": [
       "encounter.memoria.main-and-late-enemy-pool"
@@ -14855,7 +15001,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-abilities-71891",
       "gamefaqs-memoria-71891",
-      "ffwiki-chimera"
+      "ffwiki-chimera",
+      "ffsky-monster-encyclopedia-c"
     ],
     "encounterIds": [
       "encounter.memoria.main-and-late-enemy-pool"
@@ -15020,7 +15167,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-abilities-71891",
       "gamefaqs-memoria-71891",
-      "ffwiki-stilva"
+      "ffwiki-stilva",
+      "ffsky-monster-encyclopedia-s"
     ],
     "encounterIds": [
       "encounter.memoria.main-and-late-enemy-pool"
@@ -15183,7 +15331,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-enemy-list-71891",
       "gamefaqs-memoria-71891",
       "gamefaqs-abilities-71891",
-      "ffwiki-lich"
+      "ffwiki-lich",
+      "ffsky-monster-encyclopedia-l"
     ],
     "encounterIds": [
       "encounter.memoria.guardian-reanimation-pool"
@@ -15265,7 +15414,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-memoria-71891",
       "gamefaqs-abilities-71891",
       "ffwiki-maliris",
-      "cour89-maliris-crystal"
+      "cour89-maliris-crystal",
+      "ffsky-monster-encyclopedia-m"
     ],
     "encounterIds": [
       "encounter.memoria.guardian-reanimation-pool"
@@ -15358,7 +15508,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "ffonline-hades-optional-boss",
       "ffwiki-hades",
       "opatil-steal-list",
-      "ffsky-monster-encyclopedia-h"
+      "ffsky-monster-encyclopedia-h",
+      "cavesofnarshe-hades-guide"
     ],
     "encounterIds": [
       "encounter.memoria.hades"
@@ -16020,7 +16171,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "rpgclassics-memoria",
       "ffwiki-trance-kuja",
       "opatil-steal-list",
-      "ffsky-monster-encyclopedia-t"
+      "ffsky-monster-encyclopedia-t",
+      "ffonline-final-battle"
     ],
     "encounterIds": [
       "encounter.final-battle.trance-kuja"

@@ -908,7 +908,7 @@ test("Cargo Ship Black Waltz 3 steals link their exact one-time encounter slots"
   for (const item of expected) {
     const path = itemAcquisitionPaths.find((entry) => entry.id === item.pathId);
     const slot = enemy?.steals.find((entry) => entry.itemId === item.itemId && entry.slot === item.slot);
-    const requiredSources = new Set([...(enemy?.sourceIds ?? []), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
 
     assert.ok(path, `${item.pathId} exists`);
     assert.equal(path?.itemId, item.itemId);
@@ -947,7 +947,7 @@ test("Summit Station Black Waltz 3 steals link their separate rematch slots", ()
   for (const item of expected) {
     const path = itemAcquisitionPaths.find((entry) => entry.id === item.pathId);
     const slot = enemy?.steals.find((entry) => entry.itemId === item.itemId && entry.slot === item.slot);
-    const requiredSources = new Set([...(enemy?.sourceIds ?? []), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
 
     assert.ok(path, `${item.pathId} exists`);
     assert.equal(path?.itemId, item.itemId);
@@ -988,7 +988,7 @@ test("Hilgigars steals link exact boss slots and preserve the Fairy Flute label 
   for (const item of expected) {
     const path = itemAcquisitionPaths.find((entry) => entry.id === item.pathId);
     const slot = enemy?.steals.find((entry) => entry.itemId === item.itemId && entry.slot === item.slot);
-    const requiredSources = new Set([...(enemy?.sourceIds ?? []).filter((id) => !id.startsWith("ffsky-monster-encyclopedia-")), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
 
     assert.ok(path, `${item.pathId} exists`);
     assert.equal(path?.itemId, item.itemId);
@@ -1031,7 +1031,7 @@ test("Ralvurahva steals link exact slots and preserve chance-based recovery rout
   for (const item of expected) {
     const path = itemAcquisitionPaths.find((entry) => entry.id === item.pathId);
     const slot = enemy?.steals.find((entry) => entry.itemId === item.itemId && entry.slot === item.slot);
-    const requiredSources = new Set([...(enemy?.sourceIds ?? []), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
 
     assert.ok(path, `${item.pathId} exists`);
     assert.equal(path?.itemId, item.itemId);
@@ -1075,7 +1075,7 @@ test("Burmecia Beatrix steals link Common, Uncommon, and Rare slots to the one-t
   for (const item of expected) {
     const path = itemAcquisitionPaths.find((entry) => entry.id === item.pathId);
     const slot = enemy?.steals.find((entry) => entry.itemId === item.itemId && entry.slot === item.slot);
-    const requiredSources = new Set([...(enemy?.sourceIds ?? []), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
 
     assert.ok(path, `${item.pathId} exists`);
     assert.equal(path?.itemId, item.itemId);
@@ -1117,7 +1117,7 @@ test("Festival Zaghnol steals link the Hunt-only boss slots and source conflict"
   for (const item of expected) {
     const path = itemAcquisitionPaths.find((entry) => entry.id === item.pathId);
     const slot = enemy?.steals.find((entry) => entry.itemId === item.itemId && entry.slot === item.slot);
-    const requiredSources = new Set([...(enemy?.sourceIds ?? []), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
 
     assert.ok(path, `${item.pathId} exists`);
     assert.equal(path?.itemId, item.itemId);
@@ -1156,7 +1156,7 @@ test("Scarlet Hair item paths link exact solo-boss loot slots and distinguish st
     const path = itemAcquisitionPaths.find((entry) => entry.id === item.pathId);
     const lootTable = item.method === "steal" ? enemy?.steals : enemy?.drops;
     const slot = lootTable?.find((entry) => entry.itemId === item.itemId && entry.slot === item.slot);
-    const requiredSources = new Set([...(enemy?.sourceIds ?? []), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
 
     assert.ok(path, `${item.pathId} exists`);
     assert.equal(path?.itemId, item.itemId);
@@ -1215,7 +1215,7 @@ test("Alexandria boss item paths link exact slots across the Zorn/Thorn, Beatrix
     const relatedEncounters = enemyEncounters.filter((entry) => item.encounterIds.includes(entry.id));
     const lootTable = item.method === "steal" ? enemy?.steals : enemy?.drops;
     const slot = lootTable?.find((entry) => entry.itemId === item.itemId && entry.slot === item.slot);
-    const requiredSources = new Set([...(enemy?.sourceIds ?? []).filter((id) => !id.startsWith("ffsky-monster-encyclopedia-")), ...relatedEncounters.flatMap((entry) => entry.sourceIds), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...relatedEncounters.flatMap((entry) => entry.sourceIds), ...(slot?.sourceIds ?? [])]);
 
     assert.ok(path, `${item.id} exists`);
     assert.ok(slot, `${item.id} maps to a real enemy-table slot`);
@@ -1270,7 +1270,7 @@ test("Ozma item paths link all four steals and four drops to the optional boss t
     const path = itemAcquisitionPaths.find((entry) => entry.id === item.id);
     const lootTable = item.method === "steal" ? enemy?.steals : enemy?.drops;
     const slot = lootTable?.find((entry) => entry.itemId === item.itemId && entry.slot === item.slot);
-    const requiredSources = new Set([...(enemy?.sourceIds ?? []).filter((id) => !id.startsWith("ffsky-monster-encyclopedia-")), ...relatedEncounters.flatMap((entry) => entry.sourceIds), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...relatedEncounters.flatMap((entry) => entry.sourceIds), ...(slot?.sourceIds ?? [])]);
 
     assert.ok(path, `${item.id} exists`);
     assert.ok(slot, `${item.id} maps to a real enemy-table slot`);
@@ -1316,7 +1316,7 @@ test("final-battle steal paths link Trance Kuja and Necron to their distinct loo
     const enemy = enemyRecords.find((entry) => entry.id === item.enemyId);
     const encounter = enemyEncounters.find((entry) => entry.id === item.encounterId);
     const slot = enemy?.steals.find((entry) => entry.itemId === item.itemId && entry.slot === item.slot);
-    const requiredSources = new Set([...(enemy?.sourceIds ?? []).filter((id) => !id.startsWith("ffsky-monster-encyclopedia-")), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
 
     assert.ok(path, `${item.id} exists`);
     assert.ok(slot, `${item.id} maps to a real steal slot`);
@@ -1421,7 +1421,7 @@ test("Memoria Tiamat item paths link its seven item-bearing boss slots and retai
     const path = itemAcquisitionPaths.find((entry) => entry.id === item.id);
     const lootTable = item.method === "steal" ? enemy?.steals : enemy?.drops;
     const slot = lootTable?.find((entry) => entry.itemId === item.itemId && entry.slot === item.slot);
-    const requiredSources = new Set([...(enemy?.sourceIds ?? []).filter((id) => id !== "opatil-steal-list" && id !== "opatil-drop-list"), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
 
     assert.ok(path, `${item.id} exists`);
     assert.ok(slot, `${item.id} maps to a real loot slot`);
@@ -1478,7 +1478,7 @@ test("Memoria Maliris item paths link all seven boss slots and preserve Masamune
     const path = itemAcquisitionPaths.find((entry) => entry.id === item.id);
     const lootTable = item.method === "steal" ? enemy?.steals : enemy?.drops;
     const slot = lootTable?.find((entry) => entry.itemId === item.itemId && entry.slot === item.slot);
-    const requiredSources = new Set([...(enemy?.sourceIds ?? []).filter((id) => id !== "opatil-steal-list" && id !== "opatil-drop-list"), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
 
     assert.ok(path, `${item.id} exists`);
     assert.ok(slot, `${item.id} maps to a real loot slot`);
@@ -1535,7 +1535,7 @@ test("Memoria Lich item paths link all seven boss slots and preserve Black Robe'
     const path = itemAcquisitionPaths.find((entry) => entry.id === item.id);
     const lootTable = item.method === "steal" ? enemy?.steals : enemy?.drops;
     const slot = lootTable?.find((entry) => entry.itemId === item.itemId && entry.slot === item.slot);
-    const requiredSources = new Set([...(enemy?.sourceIds ?? []).filter((id) => id !== "opatil-steal-list" && id !== "opatil-drop-list"), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
 
     assert.ok(path, `${item.id} exists`);
     assert.ok(slot, `${item.id} maps to a real loot slot`);
@@ -2310,7 +2310,7 @@ test("Crystal World Tiamat [B] has a separate source-scoped encounter and all ei
     const path = itemAcquisitionPaths.find((entry) => entry.id === expectedPath.id);
     const lootTable = expectedPath.method === "steal" ? enemy.steals : enemy.drops;
     const slot = lootTable.find((entry) => entry.itemId === expectedPath.itemId && entry.slot === expectedPath.slot);
-    const requiredSources = new Set([...(enemy.sourceIds ?? []).filter((id) => !id.startsWith("ffsky-monster-encyclopedia-")), ...(encounter.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...(encounter.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
 
     assert.ok(path, `${expectedPath.id} exists`);
     assert.ok(slot, `${expectedPath.id} matches an enemy loot slot`);
@@ -2365,7 +2365,7 @@ test("Earth Guardian item paths link both conditional steals and its Always Phoe
     const path = itemAcquisitionPaths.find((entry) => entry.id === expectedPath.id);
     const lootTable = expectedPath.method === "steal" ? enemy.steals : enemy.drops;
     const slot = lootTable.find((entry) => entry.itemId === expectedPath.itemId && entry.slot === expectedPath.slot);
-    const requiredSources = new Set([...(enemy.sourceIds ?? []), ...(encounter.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...(encounter.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
 
     assert.ok(path, `${expectedPath.id} exists`);
     assert.ok(slot, `${expectedPath.id} matches an enemy loot slot`);
@@ -2416,7 +2416,7 @@ test("Nova Dragon item paths link its Grand Armor steal and Always Wing Edge dro
     const path = itemAcquisitionPaths.find((entry) => entry.id === expectedPath.id);
     const lootTable = expectedPath.method === "steal" ? enemy.steals : enemy.drops;
     const slot = lootTable.find((entry) => entry.itemId === expectedPath.itemId && entry.slot === expectedPath.slot);
-    const requiredSources = new Set([...(enemy.sourceIds ?? []).filter((id) => !id.startsWith("ffsky-monster-encyclopedia-")), ...(encounter.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...(encounter.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
 
     assert.ok(path, `${expectedPath.id} exists`);
     assert.ok(slot, `${expectedPath.id} matches an enemy slot`);
@@ -2471,7 +2471,7 @@ test("Pandemonium item paths link Silver Dragon, Garland, and Kuja loot to exact
     const encounter = enemyEncounters.find((entry) => entry.id === expectedPath.encounterId);
     const lootTable = expectedPath.method === "steal" ? enemy?.steals : enemy?.drops;
     const slot = lootTable?.find((entry) => entry.itemId === expectedPath.itemId && entry.slot === expectedPath.slot);
-    const requiredSources = new Set([...(enemy?.sourceIds ?? []).filter((id) => id !== "opatil-steal-list" && id !== "opatil-drop-list" && !id.startsWith("ffsky-monster-encyclopedia-")), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
 
     assert.ok(path, `${expectedPath.id} exists`);
     assert.ok(enemy, `${expectedPath.enemyId} exists`);
@@ -4705,7 +4705,7 @@ test("Black Waltz 2's guaranteed and chance-based Ether drops have separate sour
   for (const [slot, pathId, sourceIds] of expected) {
     const path = itemAcquisitionPaths.find((entry) => entry.id === pathId);
     const dropSlot = enemy?.drops.find((entry) => entry.slot === slot && entry.itemId === "game-item.ether");
-    const requiredProvenance = new Set([...(enemy?.sourceIds ?? []), ...(encounter?.sourceIds ?? []), ...(dropSlot?.sourceIds ?? [])]);
+    const requiredProvenance = new Set([...(encounter?.sourceIds ?? []), ...(dropSlot?.sourceIds ?? [])]);
     assert.ok(path, `${slot} Ether drop path is missing`);
     assert.equal(path.itemId, "game-item.ether");
     assert.equal(path.chapterId, "disc-1.village-of-dali");
@@ -4953,7 +4953,7 @@ test("Taharka steals link all three items to their exact slots in the one-time I
     const path = itemAcquisitionPaths.find((entry) => entry.id === pathId);
     const slot = enemy?.steals.find((entry) => entry.itemId === itemId && entry.slot === slotName);
     const item = gameItems.find((entry) => entry.id === itemId);
-    const requiredSources = new Set([...(enemy?.sourceIds ?? []).filter((id) => !id.startsWith("ffsky-monster-encyclopedia-")), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
 
     assert.ok(path, `${pathId} exists`);
     assert.ok(slot, `${slotName} Taharka steal slot exists`);
@@ -5109,7 +5109,7 @@ test("Gizamaluke item paths link all three steals and the guaranteed Tent to exa
     const lootTable = item.method === "steal" ? enemy?.steals : enemy?.drops;
     const slot = lootTable?.find((entry) => entry.slot === item.slot);
     const objective = objectives.find((entry) => entry.id === item.objectiveId);
-    const requiredSources = new Set([...(enemy?.sourceIds ?? []), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
 
     assert.ok(path, `${item.id} exists`);
     assert.ok(slot, `${item.id} maps to a source-backed loot slot`);
@@ -5551,7 +5551,7 @@ test("the forced three-Plant-Spider battle has one-time paths for every listed l
     assert.match(path?.notes ?? "", /not a guaranteed count/);
     assert.match(path?.notes ?? "", /do not add together/);
     if (method === "drop") assert.match(path?.conditions ?? "", /normal KO victories/);
-    const requiredSources = new Set([...(enemy?.sourceIds ?? []), ...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...(encounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
     assert.ok([...requiredSources].every((sourceId) => path?.sourceIds.includes(sourceId)));
     assert.ok(item?.sourceIds.includes("gamefaqs-enemy-list-71891"));
     assert.ok([...requiredSources].every((sourceId) => sources.some((source) => source.id === sourceId)));
@@ -5607,7 +5607,7 @@ test("Evil Forest Goblin loot has limited-window sourced steal/drop paths", () =
       assert.ok(section?.sourceIds.includes(sourceId), `Evil Forest walkthrough is missing ${sourceId}`);
       assert.ok(sources.some((source) => source.id === sourceId), `unknown source ${sourceId}`);
     }
-    for (const sourceId of new Set([...(goblin?.sourceIds ?? []), ...(encounter?.sourceIds ?? []), ...(lootSlot?.sourceIds ?? [])])) {
+    for (const sourceId of new Set([...(encounter?.sourceIds ?? []), ...(lootSlot?.sourceIds ?? [])])) {
       assert.ok(path.sourceIds.includes(sourceId), `Evil Forest Goblin path is missing exact slot provenance ${sourceId}`);
       assert.ok(sources.some((source) => source.id === sourceId), `unknown source ${sourceId}`);
     }
@@ -5712,7 +5712,6 @@ test("Gizamaluke's Grotto loot paths separate the random pool from fixed Type A 
       }
       for (const sourceId of new Set([
         ...sourceIds,
-        ...(enemy?.sourceIds ?? []),
         ...(encounter?.sourceIds ?? []),
         ...(lootSlot?.sourceIds ?? []),
       ])) {
@@ -5825,7 +5824,7 @@ test("Burmecia's three Mimic chests link their loot slots to separate optional e
         ?.find((entry) => entry.itemId === expected.itemId && entry.slot === expected.slot);
       const catalogItem = gameItems.find((entry) => entry.id === expected.itemId);
       const expectedSources = new Set([
-        ...(enemy?.sourceIds ?? []).filter((id) => id !== "opatil-steal-list" && id !== "opatil-drop-list"), ...(encounter?.sourceIds ?? []), ...(slotRecord?.sourceIds ?? []),
+        ...(encounter?.sourceIds ?? []), ...(slotRecord?.sourceIds ?? []),
         "drslice-mimic", ...(expected.method === "drop" ? ["opatil-drop-list"] : []),
       ]);
 
@@ -6649,7 +6648,7 @@ test("Lani, Ark, and Quale loot paths link to exact one-time boss slots", () => 
     assert.equal(path?.availability, "one-time-encounter");
     assert.ok(path?.walkthroughObjectiveIds?.includes("disc-2.journey-to-outer-continent.lani-steals"));
     assert.match(path?.conditions ?? "", /chance-based.*can fail/);
-    for (const sourceId of new Set([...(lani?.sourceIds ?? []), ...(laniEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])])) {
+    for (const sourceId of new Set([...(laniEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])])) {
       assert.ok(path?.sourceIds.includes(sourceId), item.pathId + " missing provenance " + sourceId);
       assert.ok(sources.some((source) => source.id === sourceId));
     }
@@ -6687,7 +6686,7 @@ test("Lani, Ark, and Quale loot paths link to exact one-time boss slots", () => 
       assert.ok(path?.walkthroughObjectiveIds?.includes("disc-3.forgotten-continent.pumice-piece"));
       assert.match(path?.conditions ?? "", /Always slot guarantees.*normal KO/);
     }
-    for (const sourceId of new Set([...(ark?.sourceIds ?? []), ...(arkEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])])) {
+    for (const sourceId of new Set([...(arkEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])])) {
       assert.ok(path?.sourceIds.includes(sourceId), item.pathId + " missing provenance " + sourceId);
       assert.ok(sources.some((source) => source.id === sourceId));
     }
@@ -6742,7 +6741,7 @@ test("Lani, Ark, and Quale loot paths link to exact one-time boss slots", () => 
         assert.match(path?.conditions ?? "", /does not publish an individual rate/);
       }
     }
-    const requiredSources = new Set([...(quale?.sourceIds ?? []), ...(qualeEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
+    const requiredSources = new Set([...(qualeEncounter?.sourceIds ?? []), ...(slot?.sourceIds ?? [])]);
     for (const sourceId of requiredSources) {
       assert.ok(path?.sourceIds.includes(sourceId), `${loot.pathId} missing provenance ${sourceId}`);
       assert.ok(item?.sourceIds.includes(sourceId), `${loot.itemId} missing provenance ${sourceId}`);
@@ -6988,7 +6987,7 @@ test("Conde Petie Mountain Path, Lucid Plains, and Pualei Plains enemy loot has 
     expected.map(({ pool, enemyId, method, slot }) => `${pool.encounterId}|${enemyId}|${method}|${slot.slot}|${slot.itemId}`).sort(),
   );
 
-  for (const { pool, enemy, enemyId, method, slot } of expected) {
+  for (const { pool, enemyId, method, slot } of expected) {
     const path = paths.find((entry) => entry.encounterIds?.[0] === pool.encounterId && entry.enemyId === enemyId &&
       entry.method === method && entry.enemyLootSlot === slot.slot && entry.itemId === slot.itemId);
     assert.ok(path, `${pool.encounterId} ${enemyId} ${method} ${slot.slot} path is missing`);
@@ -6997,7 +6996,6 @@ test("Conde Petie Mountain Path, Lucid Plains, and Pualei Plains enemy loot has 
     assert.equal(path.availability, "repeatable");
     assert.deepEqual(path.encounterIds, [pool.encounterId]);
     assert.ok(path.sourceIds.includes("gamefaqs-enemy-list-71891"));
-    assert.ok(enemy.sourceIds.every((sourceId) => path.sourceIds.includes(sourceId)));
     assert.ok(slot.sourceIds.every((sourceId) => path.sourceIds.includes(sourceId)));
     assert.ok(enemyEncounters.find((entry) => entry.id === pool.encounterId).sourceIds.every((sourceId) => path.sourceIds.includes(sourceId)));
     assert.ok(path.sourceIds.every((sourceId) => sources.some((source) => source.id === sourceId)));
@@ -7810,5 +7808,30 @@ test("Masvega's Disc IV Black Cat table adds scoped counterevidence to all six r
     assert.match(path?.conditions ?? "", new RegExp(`Masvega.*omit(?:s)?(?: the Black Cat row| ${itemName})`), `${itemName} records Masvega's scoped table omission`);
     assert.match(path?.notes ?? "", /source-reported (?:limited )?(?:Disc IV|opportunity|limited window)/);
     assert.match(path?.notes ?? "", /release\/build parity remain unverified|release\/build parity remains unverified/);
+  }
+});
+
+test("enemy loot paths derive provenance from exact slot and encounter sources without leaking fact/stat-only FFSKY pages", () => {
+  const enemyById = new Map(enemyRecords.map((enemy) => [enemy.id, enemy]));
+  const encounterById = new Map(enemyEncounters.map((encounter) => [encounter.id, encounter]));
+  const lootPaths = itemAcquisitionPaths.filter((path) => path.enemyId && path.enemyLootSlot);
+  assert.ok(lootPaths.length > 0);
+  for (const path of lootPaths) {
+    const enemy = enemyById.get(path.enemyId);
+    const matchingSlots = (path.method === "steal" ? enemy?.steals : enemy?.drops)
+      ?.filter((entry) => entry.slot === path.enemyLootSlot) ?? [];
+    assert.ok(matchingSlots.length > 0, `${path.id} links to an enemy loot slot`);
+    const directSources = new Set([
+      ...matchingSlots.flatMap((slot) => slot.sourceIds),
+      ...(path.encounterIds ?? []).flatMap((id) => encounterById.get(id)?.sourceIds ?? []),
+    ]);
+    for (const sourceId of path.sourceIds) {
+      if (sourceId.startsWith("ffsky-monster-encyclopedia-")) {
+        assert.ok(
+          directSources.has(sourceId),
+          `${path.id} must not inherit ${sourceId} unless it directly corroborates the loot slot or encounter`,
+        );
+      }
+    }
   }
 });

@@ -2123,6 +2123,12 @@ export const sourceLinks: SourceLink[] = [
     "url": "http://ff9.ffsky.cn/mon_a.htm"
   },
   {
+    "id": "ffsky-monster-encyclopedia-b",
+    "title": "Monster Encyclopedia B — Final Fantasy IX",
+    "publisher": "FFSKY",
+    "url": "http://ff9.ffsky.cn/mon_b.htm"
+  },
+  {
     "id": "ffsky-monster-encyclopedia-c",
     "title": "Monster Encyclopedia C — Final Fantasy IX",
     "publisher": "FFSKY",
@@ -2133,6 +2139,18 @@ export const sourceLinks: SourceLink[] = [
     "title": "Monster Encyclopedia D — Final Fantasy IX",
     "publisher": "FFSKY",
     "url": "http://ff9.ffsky.cn/mon_d.htm"
+  },
+  {
+    "id": "ffsky-monster-encyclopedia-e",
+    "title": "Monster Encyclopedia E — Final Fantasy IX",
+    "publisher": "FFSKY",
+    "url": "http://ff9.ffsky.cn/mon_e.htm"
+  },
+  {
+    "id": "ffsky-monster-encyclopedia-f",
+    "title": "Monster Encyclopedia F — Final Fantasy IX",
+    "publisher": "FFSKY",
+    "url": "http://ff9.ffsky.cn/mon_f.htm"
   },
   {
     "id": "ffsky-monster-encyclopedia-g",
@@ -2187,6 +2205,12 @@ export const sourceLinks: SourceLink[] = [
     "title": "Monster Encyclopedia P — Final Fantasy IX",
     "publisher": "FFSKY",
     "url": "http://ff9.ffsky.cn/mon_p.htm"
+  },
+  {
+    "id": "ffsky-monster-encyclopedia-q",
+    "title": "Monster Encyclopedia Q — Final Fantasy IX",
+    "publisher": "FFSKY",
+    "url": "http://ff9.ffsky.cn/mon_q.htm"
   },
   {
     "id": "ffsky-monster-encyclopedia-r",
@@ -5655,5 +5679,65 @@ export const sourceLinks: SourceLink[] = [
     "title": "Final Fantasy IX — Friendly Monsters",
     "publisher": "RPGClassics",
     "url": "https://shrines.rpgclassics.com/psx/ffix/friendly.shtml"
+  },
+  {
+    "id": "cavesofnarshe-hades-guide",
+    "title": "Final Fantasy IX Hades: Boss and Shopkeep",
+    "publisher": "Caves of Narshe",
+    "url": "https://www.cavesofnarshe.com/ff9/hades.php"
+  },
+  {
+    "id": "opatil-enemies-list-2",
+    "title": "Enemies List 2 — Final Fantasy IX",
+    "publisher": "OpaTil",
+    "url": "https://ff9.opatil.com/eng/data/mons02.html"
+  },
+  {
+    "id": "ffonline-enemies-a-b",
+    "title": "Final Fantasy IX Bestiary — Enemies A–B",
+    "publisher": "Final Fantasy Online",
+    "url": "https://www.ffonline.com/ff9/enemies/enemies-a-b"
+  },
+  {
+    "id": "ffonline-enemies-c-f",
+    "title": "Final Fantasy IX Bestiary — Enemies C–F",
+    "publisher": "Final Fantasy Online",
+    "url": "https://www.ffonline.com/ff9/enemies/enemies-c-f"
+  },
+  {
+    "id": "ffonline-enemies-g-j",
+    "title": "Final Fantasy IX Bestiary — Enemies G–J",
+    "publisher": "Final Fantasy Online",
+    "url": "https://www.ffonline.com/ff9/enemies/enemies-g-j"
+  },
+  {
+    "id": "ffonline-enemies-k-o",
+    "title": "Final Fantasy IX Bestiary — Enemies K–O",
+    "publisher": "Final Fantasy Online",
+    "url": "https://www.ffonline.com/ff9/enemies/enemies-k-o"
+  },
+  {
+    "id": "ffonline-enemies-p-s",
+    "title": "Final Fantasy IX Bestiary — Enemies P–S",
+    "publisher": "Final Fantasy Online",
+    "url": "https://www.ffonline.com/ff9/enemies/enemies-p-s"
+  },
+  {
+    "id": "ffonline-enemies-t-z",
+    "title": "Final Fantasy IX Bestiary — Enemies T–Z",
+    "publisher": "Final Fantasy Online",
+    "url": "https://www.ffonline.com/ff9/enemies/enemies-t-z"
+  },
+  {
+    "id": "ffonline-bosses",
+    "title": "Final Fantasy IX Bestiary — Bosses",
+    "publisher": "Final Fantasy Online",
+    "url": "https://www.ffonline.com/ff9/enemies/bosses"
+  },
+  {
+    "id": "ffonline-final-battle",
+    "title": "Final Fantasy IX Bestiary — The Final Battle",
+    "publisher": "Final Fantasy Online",
+    "url": "https://www.ffonline.com/ff9/enemies/final-battle"
   }
 ];

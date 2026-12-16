@@ -274,6 +274,85 @@ test("FFSKY H/IJ/K/N/O/T/W enemy fact corroboration preserves non-matching publi
   assert.equal(krakenB?.facts.find((fact) => fact.label.startsWith("Leg,"))?.sourceIds.includes("ffsky-monster-encyclopedia-k"), false);
 });
 
+test("FFSKY A–Z enemy fact corroboration preserves exact matches and publisher conflict boundaries", () => {
+  const mustInclude = [
+    ["enemy.armstrong", "attack", "Matra Magic", "ffsky-monster-encyclopedia-a"],
+    ["enemy.black-waltz-3-cargo-ship", "status-vulnerability", "Darkness, Mini, and Slow", "ffsky-monster-encyclopedia-b"],
+    ["enemy.cerberus", "attack", "Flame", "ffsky-monster-encyclopedia-c"],
+    ["enemy.drakan", "attack", "Mind Blast", "ffsky-monster-encyclopedia-d"],
+    ["enemy.earth-guardian", "attack", "Double Slash and Earthquake", "ffsky-monster-encyclopedia-e"],
+    ["enemy.eiko-mirror", "elemental-resistance", "Shadow (half damage)", "ffsky-monster-encyclopedia-e"],
+    ["enemy.ragtime-false", "elemental-weakness", "Wind", "ffsky-monster-encyclopedia-f"],
+    ["enemy.gizamaluke", "attack", "Crash", "ffsky-monster-encyclopedia-g"],
+    ["enemy.land-worm", "attack", "Maelstrom", "ffsky-monster-encyclopedia-l"],
+    ["enemy.mover-left", "elemental-resistance", "Earth nullified", "ffsky-monster-encyclopedia-m"],
+    ["enemy.plant-brain", "status-vulnerability", "Berserk, Darkness, Silence, Sleep, and Slow", "ffsky-monster-encyclopedia-p"],
+    ["enemy.quale", "attack", "Water and Aqua Breath", "ffsky-monster-encyclopedia-q"],
+    ["enemy.ring-leader", "attack", "Bio, Blind, Silence, Virus Powder, Osmose, and Reflect", "ffsky-monster-encyclopedia-r"],
+    ["enemy.sand-golem-core", "attack", "No independent attacks", "ffsky-monster-encyclopedia-s"],
+    ["enemy.valia-pira", "elemental-resistance", "All elements (nullifies while the Resist Elements bloodstone effect is active)", "ffsky-monster-encyclopedia-v"],
+    ["enemy.friendly-yan", "attack", "Give me an item, Escape, and BAAAHHH!!!", "ffsky-monster-encyclopedia-y"],
+    ["enemy.zuu", "attack", "Aera and Swallow", "ffsky-monster-encyclopedia-z"],
+  ];
+  for (const [enemyId, category, label, sourceId] of mustInclude) {
+    const fact = enemyRecords.find((entry) => entry.id === enemyId)?.facts.find((entry) => entry.category === category && entry.label === label);
+    assert.ok(fact?.sourceIds.includes(sourceId), `${enemyId} ${category} "${label}" should include ${sourceId}`);
+    assert.ok((fact?.sourceIds.length ?? 0) >= 2, `${enemyId} ${category} "${label}" should be multi-source`);
+  }
+
+  const mustExclude = [
+    ["enemy.agares", "type", "Demon", "ffsky-monster-encyclopedia-a"],
+    ["enemy.armstrong", "attack", "Cannon", "ffsky-monster-encyclopedia-a"],
+    ["enemy.black-waltz-3-cargo-ship", "attack", "Hit, Fira, Blizzard, and Thundara", "ffsky-monster-encyclopedia-b"],
+    ["enemy.dendrobium", "elemental-weakness", "Wind", "ffsky-monster-encyclopedia-d"],
+    ["enemy.gargoyle", "status-vulnerability", "Darkness, KO, Silence, Sleep, and Slow", "ffsky-monster-encyclopedia-g"],
+    ["enemy.gimme-cat", "attack", "Meow! I'm Mad!", "ffsky-monster-encyclopedia-g"],
+    ["enemy.grenade", "attack", "Firaga, Flame, and Canon", "ffsky-monster-encyclopedia-g"],
+    ["enemy.meltigemini", "attack", "Venom Breath", "ffsky-monster-encyclopedia-m"],
+    ["enemy.mimic", "attack", "Eat and Poison", "ffsky-monster-encyclopedia-m"],
+    ["enemy.mover-middle", "elemental-resistance", "Earth nullified", "ffsky-monster-encyclopedia-m"],
+    ["enemy.plant-brain", "attack", "Pollen", "ffsky-monster-encyclopedia-p"],
+    ["enemy.sealion", "type", "Aerial", "ffsky-monster-encyclopedia-s"],
+    ["enemy.veteran", "elemental-resistance", "Earth (nullifies); Lightning and Shadow damage halved", "ffsky-monster-encyclopedia-v"],
+    ["enemy.yeti", "status-vulnerability", "Berserk, Confuse, Darkness, KO, Doom, Freeze, Heat, Mini, Petrify, Poison, Silence, Sleep, Slow, Stop, Trouble, and Venom", "ffsky-monster-encyclopedia-y"],
+    ["enemy.zemzelett", "attack", "Rainbow Wind", "ffsky-monster-encyclopedia-z"],
+    ["enemy.zombie", "attack", "Melt", "ffsky-monster-encyclopedia-z"],
+  ];
+  for (const [enemyId, category, label, sourceId] of mustExclude) {
+    const fact = enemyRecords.find((entry) => entry.id === enemyId)?.facts.find((entry) => entry.category === category && entry.label === label);
+    assert.ok(fact, `${enemyId} ${category} "${label}" should remain modeled`);
+    assert.equal(fact.sourceIds.includes(sourceId), false, `${enemyId} ${category} "${label}" must not include ${sourceId}`);
+  }
+});
+
+test("FFOnline, Caves of Narshe, Jegged, and OpaTil corroborate enemy strategies, disputed facts, and Ragtime 60,000 HP", () => {
+  const hades = enemyRecords.find((entry) => entry.id === "enemy.hades");
+  assert.ok(hades?.strategies.find((entry) => entry.title === "Nullify or absorb Shadow")?.sourceIds.includes("cavesofnarshe-hades-guide"));
+  assert.equal(hades?.stats.find((entry) => entry.field === "HP" && entry.value === 65535)?.sourceIds.includes("cavesofnarshe-hades-guide"), false);
+
+  const tranceKuja = enemyRecords.find((entry) => entry.id === "enemy.trance-kuja");
+  assert.ok(tranceKuja?.strategies.find((entry) => entry.title === "Keep the party healed near the end")?.sourceIds.includes("ffonline-final-battle"));
+
+  const ozma = enemyRecords.find((entry) => entry.id === "enemy.ozma");
+  assert.ok(ozma?.strategies.find((entry) => entry.title === "Finish the selected steals before attacking")?.sourceIds.includes("cavesofnarshe-ozma"));
+  assert.equal(ozma?.strategies.find((entry) => entry.title === "Do not rely on Slow for extra turns")?.sourceIds.length, 1);
+
+  const ragtime = enemyRecords.find((entry) => entry.id === "enemy.ragtime-mouse");
+  const hp60k = ragtime?.stats.find((entry) => entry.field === "HP" && entry.value === 60000);
+  assert.equal(hp60k?.verification, "disputed");
+  assert.ok(hp60k?.sourceIds.includes("opatil-friendly-creature-stats"));
+  assert.ok(hp60k?.sourceIds.includes("ffonline-enemies-p-s"));
+
+  const muB = enemyRecords.find((entry) => entry.id === "enemy.mu-b");
+  assert.ok(muB?.facts.find((entry) => entry.label === "Shadow")?.sourceIds.includes("opatil-enemies-list-2"));
+
+  const prisonCageGarnet = enemyRecords.find((entry) => entry.id === "enemy.prison-cage-garnet");
+  assert.ok(prisonCageGarnet?.facts.find((entry) => entry.label === "Tidal Flame")?.sourceIds.includes("jegged-evil-forest"));
+
+  const gargoyle = enemyRecords.find((entry) => entry.id === "enemy.gargoyle");
+  assert.ok(gargoyle?.facts.find((entry) => entry.category === "status-vulnerability")?.sourceIds.includes("ffonline-enemies-g-j"));
+});
+
 test("Disc IV continent rosters match the source-listed member sets", () => {
   for (const encounterId of [
     "encounter.return-to-gaia.outer-continent-world-map",
