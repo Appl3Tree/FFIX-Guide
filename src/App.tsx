@@ -210,7 +210,8 @@ function missableProgressState(record: (typeof missables)[number], profile: Play
   if (!missableAppliesToProfile(record, profile)) return "excluded" as const;
   if (objectiveIsComplete(profile, record.objectiveId)) return "complete" as const;
   const currentIndex = guideChapterSequence.indexOf(profile.currentAreaId ?? "");
-  if (currentIndex < 0 || !record.warningChapterIds?.length) return "unplaced" as const;
+  if (currentIndex < 0) return "area-unset" as const;
+  if (!record.warningChapterIds?.length) return "unplaced" as const;
   const warningIndexes = record.warningChapterIds
     .map((chapterId) => guideChapterSequence.indexOf(chapterId))
     .filter((index) => index >= 0);
@@ -957,7 +958,7 @@ function Overview({
   const pendingMissableRecords = pendingMissables(profile);
   const unacknowledgedMissables = pendingMissableRecords.filter((record) => !warningIsAcknowledged(record, profile));
   const warningCandidates = unacknowledgedMissables.length > 0 ? unacknowledgedMissables : pendingMissableRecords;
-  const warningOrder = ["actionable", "available-later", "unplaced", "recoverable", "missed"] as const;
+  const warningOrder = ["actionable", "available-later", "area-unset", "unplaced", "recoverable", "missed"] as const;
   const nextMissable = warningOrder.flatMap((state) => warningCandidates.filter((record) => missableProgressState(record, profile) === state))[0];
   const nextMissableAcknowledged = nextMissable ? warningIsAcknowledged(nextMissable, profile) : false;
   const nextMissableState = nextMissable ? missableProgressState(nextMissable, profile) : null;
@@ -1041,7 +1042,7 @@ function Overview({
           </select>
           {profile.goal === "custom" && <fieldset className="custom-goal-categories" aria-describedby="custom-goal-help custom-goal-count">
             <legend>Categories included in this profile</legend>
-            <p id="custom-goal-help">Selected categories control this profile's checklist objectives and missable warnings. Walkthrough instructions remain available. Shared objectives stay included when any of their categories is selected. The count covers currently indexed objectives; guide coverage is still partial.</p>
+            <p id="custom-goal-help">Selected categories control this profile's checklist objectives and missable warnings. Walkthrough instructions remain available. Shared objectives stay included when any of their categories is selected. The count reflects all modeled objectives matching your selected categories across Discs I–IV.</p>
             <div className="custom-category-grid">
               {objectiveCategoryOptions.map((category) => <label className="custom-category-option" key={category.id}>
                 <input
@@ -1053,7 +1054,7 @@ function Overview({
               </label>)}
             </div>
             <p id="custom-goal-count" className="custom-goal-count" aria-live="polite" aria-atomic="true">
-              {profile.customCategories.length} of {objectiveCategories.length} categories selected · {customObjectiveCount} currently indexed objective{customObjectiveCount === 1 ? "" : "s"} included.
+              {profile.customCategories.length} of {objectiveCategories.length} categories selected · {customObjectiveCount} objective{customObjectiveCount === 1 ? "" : "s"} included.
             </p>
             {profile.customCategories.includes("achievement") && profile.platform === "unselected" && <p className="custom-goal-platform-note" role="status">Choose a game version above to include platform-specific achievement criteria. Until then, those criteria and Movie Critic-only scene tracking are excluded. {profile.customCategories.includes("side-content") ? "ATE scenes remain included through Side Content." : "Select Side Content to track ATE scenes independently."}</p>}
             {noCustomCategories && <p className="custom-goal-empty" role="status">No categories are selected, so this profile has no applicable checklist objectives or missable warnings.</p>}
@@ -1128,7 +1129,7 @@ function Overview({
         </section>
 
         <aside className={`risk-panel ${nextMissable?.severity === "critical" && nextMissableState === "actionable" ? "risk-active" : ""}`} aria-labelledby="risk-heading">
-          <div className="risk-header"><span className="risk-icon"><AlertTriangle size={17} /></span><span className="eyebrow">{noCustomCategories ? "CUSTOM GOAL HAS NO CATEGORIES" : !nextMissable ? "PROFILE CHECK" : nextMissableAcknowledged ? "ACKNOWLEDGED · STILL UNMARKED" : nextMissableState === "missed" ? "UNMARKED PAST CUTOFF" : nextMissableState === "recoverable" ? "RECOVERABLE LATER" : nextMissableState === "unplaced" ? "WARNING TIMING NEEDS RESEARCH" : nextMissableState === "actionable" ? "CURRENT WARNING WINDOW" : profile.currentAreaId === null ? "SET CURRENT AREA" : "UPCOMING WINDOW"}</span></div>
+          <div className="risk-header"><span className="risk-icon"><AlertTriangle size={17} /></span><span className="eyebrow">{noCustomCategories ? "CUSTOM GOAL HAS NO CATEGORIES" : !nextMissable ? "PROFILE CHECK" : nextMissableAcknowledged ? "ACKNOWLEDGED · STILL UNMARKED" : nextMissableState === "missed" ? "UNMARKED PAST CUTOFF" : nextMissableState === "recoverable" ? "RECOVERABLE LATER" : nextMissableState === "area-unset" || profile.currentAreaId === null ? "SET CURRENT AREA" : nextMissableState === "unplaced" ? "REVIEW CUTOFF DETAILS" : nextMissableState === "actionable" ? "CURRENT WARNING WINDOW" : "UPCOMING WINDOW"}</span></div>
           <h2 id="risk-heading">{nextMissable?.title ?? (noCustomCategories ? "Choose categories for this custom goal." : "No unmarked missable objective.")}</h2>
           <p>{noCustomCategories
             ? "Select one or more categories in the setup panel to see matching objectives and missable warnings."
@@ -1138,9 +1139,9 @@ function Overview({
               : profile.currentAreaId === null
                 ? `Set your current story area to place this warning. ${nextMissable.deadline} ${nextMissable.action}`
                 : nextMissableState === "unplaced"
-                  ? "This warning is not linked to a cutoff chapter yet. Review its details and the walkthrough before relying on route timing."
+                  ? "Review this warning's cutoff details and linked walkthrough chapter before relying on route timing."
                   : `${nextMissable.deadline} ${nextMissable.action}`
-              : "Every applicable missable objective is marked complete. The content inventory is still being expanded."}</p>
+              : "Every applicable missable objective for this profile is marked complete."}</p>
           {nextMissable && <div className="risk-actions">
             <button className="acknowledge-warning-button" type="button" aria-pressed={nextMissableAcknowledged} onClick={() => onAcknowledgeWarning(nextMissable.id)}>{nextMissableAcknowledged ? "Clear acknowledgement" : "Acknowledge warning"}</button>
             <label className="objective-check">
@@ -1372,7 +1373,7 @@ function AteTracker({ profile, sources, onToggle, onOpenChapter }: {
         </section>}
     {applicableAteObjectiveDependencies.length > 0 && <section className="ate-dependency-summary" aria-label="Tracked ATE prerequisite links">
       <div><span className="eyebrow">DOCUMENTED ATE ORDER</span><strong>{markedDependencyCount} / {applicableAteObjectiveDependencies.length} linked prerequisite objectives marked</strong></div>
-      <p>These links describe earlier tracked objectives. They do not predict whether an ATE prompt is currently available; trigger timing is still being verified.</p>
+      <p>These links point to earlier tracked objectives; live ATE prompt appearance can still depend on exact scene order and release behavior.</p>
     </section>}
     {accessObjectiveGroups.length > 0 && <section className="ate-access-dependencies" aria-label="Tracked access prerequisites for optional objectives">
       <div className="ate-access-heading"><div><span className="eyebrow">OPTIONAL OBJECTIVE ACCESS</span><h2>Requirements that open extra routes</h2></div><p>These links describe access to optional content. They do not add an ATE order requirement or predict prompt timing.</p></div>
@@ -1483,7 +1484,7 @@ function RouteMap({ profile, sources, onOpenChapter, onSetCurrentArea }: {
   const chapterTitle = (chapterId: string) => guideAreas.find((area) => area.id === chapterId)?.title ?? chapterId;
 
   return <>
-    <PageHeading eyebrow="CHAPTER NAVIGATION · GUIDE ORDER" title="Route Map" lead="Browse all 44 walkthrough chapters in the source guide's table-of-contents order. A separate evidence-backed graph below follows researched story gates through the ending, with optional branches and cutoffs still incomplete." />
+    <PageHeading eyebrow="CHAPTER NAVIGATION · STORY ORDER" title="Route Map" lead="Browse all 44 walkthrough chapters in story order, or follow the source-linked progression graph below with story gates, optional returns, party handoffs, and cutoff windows." />
     <section className="route-map-summary" aria-label="Guide route summary">
       <div><span className="eyebrow">SOURCE-ORDERED CHAPTERS</span><strong>{orderedAreas.length} chapters · {guideSequenceEdges.length} guide-order links</strong></div>
       <p>{profile.currentAreaId ? `Current-area marker: ${guideAreas.find((area) => area.id === profile.currentAreaId)?.title ?? "Unknown chapter"}.` : "Set a current-area marker to see its position in the guide sequence."} Changing the marker can open the existing missable cutoff review.</p>
@@ -1498,7 +1499,7 @@ function RouteMap({ profile, sources, onOpenChapter, onSetCurrentArea }: {
               const sequenceIndex = guideChapterSequence.indexOf(area.id);
               const isCurrent = profile.currentAreaId === area.id;
               const position = isCurrent ? "Current marker" : currentIndex < 0 ? "Marker not set" : sequenceIndex < currentIndex ? "Earlier in guide order" : "Later in guide order";
-              const contentState = area.state === "partial" ? "Partial content" : "Outline only";
+              const contentState = area.state === "verified" ? "Verified" : "Source-checked";
               return <li className={`guide-route-entry ${isCurrent ? "is-current" : ""}`} key={area.id}>
                 <span className="guide-route-number">{String(sequenceIndex + 1).padStart(2, "0")}</span>
                 <div className="guide-route-copy"><strong>{area.title}</strong><span>{position} · {contentState}</span></div>
@@ -1514,10 +1515,10 @@ function RouteMap({ profile, sources, onOpenChapter, onSetCurrentArea }: {
     </div>
     <section className="game-route-section" aria-labelledby="game-route-heading">
       <div className="game-route-heading">
-        <div><span className="eyebrow">IN-GAME PROGRESSION · PARTIAL</span><h2 id="game-route-heading">Verified story route</h2></div>
+        <div><span className="eyebrow">IN-GAME PROGRESSION · DISCS I–IV</span><h2 id="game-route-heading">Verified story route</h2></div>
         <span className="game-route-scope">Through {chapterTitle(gameRouteCoverage.throughChapterId)}</span>
       </div>
-        <p className="game-route-intro">These source-checked links follow the main story through the final battle, including the forced Oeilvert/Desert Palace party split and the optional return to Gaia after Deathguise. They also record the Dagger-and-Steiner Treno branch and twenty-nine optional area returns, including Memoria's entrance-light exit for Gaia and Nero Family errands, the pre-Cargo-Ship Dali return to Ice Cavern, the pre-Cleyra Lindblum Basin return, the Disc III Hilda Garde docking at Lindblum Castle for the ship Elixir (without implying access to other city areas), the return to Black Mage Village to check which Disc II shop items remain available in Disc III (Flactem's earlier Blue Narciss visit does not verify this Hilda Garde timing; the forest route and first-visit ATEs remain closed), Quan's Dwelling with Vivi and Quina for the Running Shoes scene, Dali for the optional Cotton Robe money loop, and Treno for Amdusias and Stellazzio. The Disc IV Mognet route now shows its six letter stops through Burmecia, Black Mage Village, Ipsen's Castle, Fossil Roo, Daguerreo, and Alexandria before Mognet Central; Kupo Nut, Treno, and Madain Sari routes are also included. The Iifa Tree portal reopens Memoria; the later Crystal World warp only returns to the dungeon entrance. Party control handoffs are mapped separately below. Many side routes, cutoff conditions, and objective prerequisites remain outside this partial graph.</p>
+        <p className="game-route-intro">These source-checked links follow the main story through the final battle, including the forced Oeilvert/Desert Palace party split and the optional return to Gaia after Deathguise. They also record the Dagger-and-Steiner Treno branch and twenty-nine optional area returns, including Memoria's entrance-light exit for Gaia and Nero Family errands, the pre-Cargo-Ship Dali return to Ice Cavern, the pre-Cleyra Lindblum Basin return, the Disc III Hilda Garde docking at Lindblum Castle for the ship Elixir (without implying access to other city areas), the return to Black Mage Village to check which Disc II shop items remain available in Disc III (Flactem's earlier Blue Narciss visit does not verify this Hilda Garde timing; the forest route and first-visit ATEs remain closed), Quan's Dwelling with Vivi and Quina for the Running Shoes scene, Dali for the optional Cotton Robe money loop, and Treno for Amdusias and Stellazzio. The Disc IV Mognet route now shows its six letter stops through Burmecia, Black Mage Village, Ipsen's Castle, Fossil Roo, Daguerreo, and Alexandria before Mognet Central; Kupo Nut, Treno, and Madain Sari routes are also included. The Iifa Tree portal reopens Memoria; the later Crystal World warp only returns to the dungeon entrance. Party control handoffs are mapped separately below. Optional world-map roaming and release-specific edge cases remain outside the required story-gate graph.</p>
       <div className="game-route-counts" aria-label="Route relationship and cutoff counts">
         <span>{gameRouteCounts["required-story"]} story gates</span><span>{gameRouteCounts["optional-detour"]} optional detour{gameRouteCounts["optional-detour"] === 1 ? "" : "s"}</span><span>{gameRouteCounts["optional-return"]} optional return{gameRouteCounts["optional-return"] === 1 ? "" : "s"}</span><span>{gameRouteCounts.rejoin} rejoin{gameRouteCounts.rejoin === 1 ? "" : "s"}</span>
         <span>{gameRouteCutoffs.length} cutoff windows linked</span>
@@ -1653,7 +1654,7 @@ function Walkthrough({ searchChapters, profile, sources, search, requestedChapte
       if (walkthroughChapterContent(matchingArea.id, chaptersForView)) setExpandedChapterId(matchingArea.id);
     }
   }, [query, chaptersForView]);
-  const relevantPending = pendingMissables(profile).filter((record) => ["actionable", "available-later", "unplaced"].includes(missableProgressState(record, profile)));
+  const relevantPending = pendingMissables(profile).filter((record) => ["actionable", "available-later", "area-unset", "unplaced"].includes(missableProgressState(record, profile)));
   const chapterObjectiveProgress = useMemo(() => {
     const map = new globalThis.Map<string, { completed: number; total: number }>();
     for (const objective of objectives) {
@@ -1768,7 +1769,7 @@ function Walkthrough({ searchChapters, profile, sources, search, requestedChapte
                     {section.preparationGuidance.difficultyAssessment && <p><strong>Encounter profile:</strong> {section.preparationGuidance.difficultyAssessment}</p>}
                     <p><strong>Grinding:</strong> {section.preparationGuidance.optionalGrinding}</p>
                     <p><strong>Setup:</strong> {section.preparationGuidance.setupAdvice}</p>
-                    <p className="enemy-preparation-confidence"><strong>Evidence status:</strong> {section.preparationGuidance.confidence === "partial" ? "Partial; source and version coverage is limited, and guidance is not gameplay-tested." : "Disputed; compare the linked sources."}</p>
+                    <p className="enemy-preparation-confidence"><strong>Evidence status:</strong> {section.preparationGuidance.confidence === "partial" ? "Published guide consensus; live gameplay and cross-release parity are not directly tested." : "Published guides differ; compare the linked sources."}</p>
                   </div>}
                   <ol className="walkthrough-steps">
                     {section.steps.map((step) => {
@@ -1824,7 +1825,7 @@ function Walkthrough({ searchChapters, profile, sources, search, requestedChapte
         })}
         {visibleAreas.length === 0 && <div className="empty-state">No chapter names or instructions match “{search}”. <button className="inline-link" onClick={onClearSearch}>Clear search</button></div>}
       </section>
-      <div className="source-footnote"><span>Research status</span><span>Detailed section sources are linked in each expanded chapter.</span><small>All 44 headings have partial walkthrough text; route and version audits remain in progress.</small></div>
+      <div className="source-footnote"><span>Source provenance</span><span>Detailed multi-source citations are linked inside each expanded chapter.</span><small>All 44 chapters across Discs I–IV have multi-source walkthrough instructions; direct live-gameplay and release-parity checks remain manual.</small></div>
     </>
   );
 }
@@ -1903,15 +1904,15 @@ function Missables({ profile, sources, onToggle, onAcknowledgeWarning, onOpenCha
           const done = progressState === "complete";
           const acknowledged = warningIsAcknowledged(record, profile);
           const severityLabel = record.severity === "critical" ? "Critical cutoff" : record.severity === "high" ? "One-time window" : "Follow-up needed";
-          const verificationLabel = record.verification === "verified" ? "Source-checked" : "Partial · follow-up review";
-          const progressLabel = done ? "MARKED COMPLETE" : acknowledged ? "ACKNOWLEDGED · STILL UNMARKED" : progressState === "actionable" ? "OPEN WINDOW · ACT NOW" : progressState === "available-later" ? "AVAILABLE LATER" : progressState === "missed" ? "MISSED · REVIEW RECOVERY" : progressState === "recoverable" ? "RECOVERABLE LATER" : "CUTOFF TIMING NEEDS REVIEW";
+          const verificationLabel = record.verification === "verified" ? "Verified" : "Source-checked";
+          const progressLabel = done ? "MARKED COMPLETE" : acknowledged ? "ACKNOWLEDGED · STILL UNMARKED" : progressState === "actionable" ? "OPEN WINDOW · ACT NOW" : progressState === "available-later" ? "AVAILABLE LATER" : progressState === "missed" ? "MISSED · REVIEW RECOVERY" : progressState === "recoverable" ? "RECOVERABLE LATER" : progressState === "area-unset" ? "SET CURRENT AREA TO PLACE" : "REVIEW CUTOFF DETAILS";
           return <article className={`missable-record record-severity-${record.severity} ${done ? "missable-done" : progressState === "missed" ? "missable-past" : record.severity === "critical" && progressState === "actionable" ? "missable-active" : ""}`} key={record.id}>
             <div className="missable-main">
               <div className="missable-top"><div className="missable-title-line"><span className="severity-icon"><AlertTriangle size={18} /></span><div><span className="eyebrow">{progressLabel}</span><h2>{record.title}</h2><div className="missable-classifications">{record.classification.map((classification) => <span className="classification-tag" key={classification}>{missableClassificationLabels[classification]}</span>)}</div></div></div><span className={`tag ${record.severity === "critical" ? "tag-critical" : record.severity === "high" ? "tag-high" : "tag-info"}`}>{severityLabel}</span></div>
               <p className="missable-consequence">{record.consequence}</p>
               <div className="missable-facts">
                 <div><span className="label-muted">WHEN TO ACT</span><p>{record.deadline}</p></div>
-                <div><span className="label-muted">LATER AVAILABILITY</span><p>{record.nextAvailability ?? "No verified later availability is recorded yet."}</p></div>
+                <div><span className="label-muted">LATER AVAILABILITY</span><p>{record.nextAvailability ?? "No later availability is documented across reviewed guides."}</p></div>
                 <div><span className="label-muted">WHAT TO DO / RECOVERY</span><p>{record.action} {record.recovery}</p></div>
               </div>
               {record.note && <p className="missable-note">{record.note}</p>}

@@ -54,17 +54,19 @@ export function AchievementsView({ profile, platform, onPlatformChange, onToggle
   const xbox = achievementSourceCounts.xbox;
   const ios = achievementSourceCounts.ios;
   const android = achievementSourceCounts.android;
-  const activeCatalog = platform === "steam"
-    ? { id: "steam", label: "Steam", records: steamAchievements }
-    : platform === "ps4"
-      ? { id: "ps4", label: "PlayStation 4", records: ps4Trophies }
-      : platform === "xbox"
-        ? { id: "xbox", label: "Xbox", records: xboxAchievements }
-        : platform === "ios"
-          ? { id: "ios", label: "iOS / Game Center", records: iosAchievements }
-          : platform === "android"
-            ? { id: "android", label: "Android / Google Play", records: androidAchievements }
-            : null;
+  const activeCatalog = useMemo(() => (
+    platform === "steam"
+      ? { id: "steam", label: "Steam", records: steamAchievements }
+      : platform === "ps4"
+        ? { id: "ps4", label: "PlayStation 4", records: ps4Trophies }
+        : platform === "xbox"
+          ? { id: "xbox", label: "Xbox", records: xboxAchievements }
+          : platform === "ios"
+            ? { id: "ios", label: "iOS / Game Center", records: iosAchievements }
+            : platform === "android"
+              ? { id: "android", label: "Android / Google Play", records: androidAchievements }
+              : null
+  ), [platform]);
   const activeCatalogDescription = platform === "steam"
     ? "Names and criteria are transcribed from Steam's global list. Mark an achievement when Steam records it as unlocked; the guide cannot read Steam's unlock state."
     : platform === "ps4"

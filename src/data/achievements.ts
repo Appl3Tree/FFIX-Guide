@@ -417,7 +417,7 @@ const steamAchievementGuideMap: Record<string, Pick<SteamAchievement, "guideObje
   },
   "a-pillar-of-support": {
     guideChapterIds: ["disc-4.final-preparations"],
-    guideNote: "Open the Reference view's Support Abilities tracker for 63 ability names and 252 character-specific learning entries. Use it to check who can learn each ability and which equipment teaches it, then confirm mastery in that character's Ability menu. Full item-source and release verification remains in progress.",
+    guideNote: "Open the Reference view's Support Abilities tracker for 63 ability names and 252 character-specific learning entries. Use it to check who can learn each ability and which equipment teaches it, then confirm mastery in that character's Ability menu. Direct current-release unlock verification remains manual.",
     guideSourceIds: ["steam-all-achievements-guide", "gamefaqs-abilities-71891"],
   },
   "a-clean-bill-of-health": {

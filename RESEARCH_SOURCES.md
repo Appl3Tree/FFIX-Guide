@@ -1,3 +1,7 @@
+## Stale-Copy Cleanup & Shops / Treasures / Ragtime Reference Views (2026-12-16)
+
+- No new external sources registered (total remains **974**). Added generated `src/data/shopReferenceIndex.ts` (all 682 shop/Mogshop/Treno Auction paths) and `src/data/treasureReferenceIndex.ts` (all 269 chests/fixed/hidden pickups), plus `RagtimeReference.tsx` over canonical `src/data/ragtimeMouse.ts`, preserving every existing multi-source citation unchanged.
+
 ## Webapp UX, Synthesis Reference & Firebase Wiring Readiness (2026-12-16)
 
 - No new external sources registered (total remains **974**). Added generated `src/data/synthesisReferenceIndex.ts` indexing all 64 canonical `synthesisRecipes` and their exact synthesis `itemAcquisitionPaths` with existing multi-source citations preserved unchanged.

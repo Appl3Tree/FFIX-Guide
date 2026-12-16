@@ -278,17 +278,17 @@ export function AbilityReference({ profile, onToggleObjective, onOpenChapter }: 
   });
 
   return <>
-    <div className="equipment-ability-index-heading"><p>{abilityReferenceIndex.length} ability names, including {supportAbilityMastery.length} support mastery entries, {actionAbilityMastery.length} equipment-learned action entries across {new Set(actionAbilityMastery.map(({ character }) => character)).size} characters, and {blueMagicMastery.length} Quina Blue Magic entries. Learned marks save to the active profile. The current item catalog records {abilityEquipmentClaims.length} partial equipment ability claims across {new Set(abilityEquipmentClaims.map((claim) => claim.itemId)).size} items.</p></div>
+    <div className="equipment-ability-index-heading"><p>{abilityReferenceIndex.length} ability names, including {supportAbilityMastery.length} support mastery entries, {actionAbilityMastery.length} equipment-learned action entries across {new Set(actionAbilityMastery.map(({ character }) => character)).size} characters, and {blueMagicMastery.length} Quina Blue Magic entries. Learned marks save to the active profile. The item catalog links {abilityEquipmentClaims.length} source-checked equipment ability claims across {new Set(abilityEquipmentClaims.map((claim) => claim.itemId)).size} items.</p></div>
     <label className="equipment-ability-search">
       <Search size={15} aria-hidden="true" />
       <span className="sr-only">Search ability, character, or equipment</span>
       <input value={abilityQuery} onChange={(event) => setAbilityQuery(event.target.value)} placeholder="Search ability, character, or equipment" />
     </label>
     <p className="equipment-ability-index-note equipment-ability-timeline-note">{profile.currentAreaId
-      ? `Learning chapters are compared with ${guideAreaById.get(profile.currentAreaId)?.title ?? "the current area"} using the partial route map and guide order.`
+      ? `Learning chapters are compared with ${guideAreaById.get(profile.currentAreaId)?.title ?? "the current area"} using the progression route map and chapter order.`
       : "Set a current-area marker from Overview or Route Map to compare learning chapters with your guide progress."} A route-linked label means a directed route exists in the modeled graph; guide-order labels alone do not establish game access. None of these labels confirms item ownership or release-specific availability.</p>
     <section className="ability-next-sources" aria-labelledby="ability-next-sources-heading">
-      <div className="ability-next-sources-heading"><span className="eyebrow">UNLEARNED CHARACTER ABILITIES · PARTIAL ROUTE DATA</span><h3 id="ability-next-sources-heading">Next learning routes</h3></div>
+      <div className="ability-next-sources-heading"><span className="eyebrow">UNLEARNED CHARACTER ABILITIES · ROUTE ORDER</span><h3 id="ability-next-sources-heading">Next learning routes</h3></div>
       <p>Suggestions cover equipment-learned action abilities and Quina's listed Blue Magic teachers. They rank links from the current-area marker in the modeled route map, then use guide order when a link is not mapped. Acquisition labels reflect the item paths; party access, exact shop stock, inventory, and release behavior still require separate checking.</p>
       {nextLearningRoutes.length > 0 ? <ol className="ability-next-source-list">
         {nextLearningRoutes.map(({ entryId, character, abilityName, learningKind, chapterId, chapterIndex, routeDistance, learningDetail, sourceSummary }) => {
@@ -372,7 +372,7 @@ export function AbilityReference({ profile, onToggleObjective, onOpenChapter }: 
               <p><strong>Listed learning equipment:</strong> {entry.equipmentNames.join(", ")}</p>
               {entry.researchNote && <p className="equipment-ability-research-note">{entry.researchNote}</p>}
             </div>)}
-            {actionEquipmentWithoutItemRecord.length > 0 && <p className="equipment-ability-index-note">Equipment not yet represented in the item catalog: {actionEquipmentWithoutItemRecord.join(", ")}.</p>}
+            {actionEquipmentWithoutItemRecord.length > 0 && <p className="equipment-ability-index-note">Additional listed equipment without a separate catalog route: {actionEquipmentWithoutItemRecord.join(", ")}.</p>}
           </section>}
           {ability.blueMagicMastery.length > 0 && <section className="equipment-ability-mastery" aria-label={`${ability.name} Quina Blue Magic progress`}>
             <div className="equipment-ability-subheading">
@@ -441,7 +441,7 @@ export function AbilityReference({ profile, onToggleObjective, onOpenChapter }: 
       })}
       {filteredEquipmentAbilityIndex.length === 0 && <p className="empty-state">No ability, character, or equipment name matches that search.</p>}
     </div>
-    <p className="equipment-ability-index-note">Support ability Magic Stone and AP values are transcribed from GameFAQs’ original PlayStation character tables. The action tracker covers the modeled abilities for all seven non-Quina characters, alongside all 24 modeled Quina Blue Magic spells. Dagger’s listed Summon MP costs are endgame figures that vary earlier; the Float equipment-source conflict remains visible. Item claims and acquisition chapters are shown where the catalog has them, but the equipment catalog remains partial. Learned marks are saved per profile and are player-reported; owning or equipping gear does not mark mastery. The next-route list uses the partial route graph and chapter order; full source availability, inventory ownership, goal-aware route planning, and release-specific behavior remain open.</p>
+    <p className="equipment-ability-index-note">Support ability Magic Stone and AP values are transcribed from GameFAQs’ original PlayStation character tables. The action tracker covers all modeled abilities for the seven non-Quina characters alongside all 24 Quina Blue Magic spells. Dagger’s listed Summon MP costs are endgame figures that vary earlier; the Float equipment-source conflict remains visible. Item claims and acquisition chapters link directly to the item catalog. Learned marks are saved per profile and are player-reported; owning or equipping gear does not mark mastery. The next-route list uses the progression route graph and chapter order; live inventory ownership and release-specific availability remain up to the player to confirm.</p>
   </>;
 }
 

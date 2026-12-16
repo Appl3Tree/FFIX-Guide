@@ -4,6 +4,7 @@ import { actionAbilityMastery } from "../src/data/abilityMastery.ts";
 import { equipmentAbilityChapterIds } from "../src/data/equipmentAbilityChapters.ts";
 import { equipmentAbilityClaims, gameItems, itemAcquisitionPaths, itemCategoryGuidance, sourceInventoryTargets } from "../src/data/items.ts";
 import { synthesisRecipes } from "../src/data/synthesis.ts";
+import { guideChapterSequence } from "../src/data/progression.ts";
 import { sources } from "../src/data/sources.ts";
 
 
@@ -238,6 +239,91 @@ const synthesisReferenceRecords = synthesisRecipes.map((recipe) => {
 }).sort((left, right) => left.resultName.localeCompare(right.resultName));
 const synthesisReferenceIndexSource = `// Generated from synthesis.ts and items.ts. Run npm run generate:reference-data after changing synthesis recipes or paths.\nimport type { ItemAcquisitionAvailability, ItemCost } from "./items.ts";\n\nexport type SynthesisReferenceWindow = {\n  pathId: string;\n  chapterId: string;\n  shopName: string;\n  availability: ItemAcquisitionAvailability;\n  cost?: ItemCost;\n  conditions?: string;\n  notes?: string;\n  sourceIds: string[];\n};\n\nexport type SynthesisReferenceRecord = {\n  id: string;\n  resultItemId: string;\n  resultName: string;\n  resultCategory: string;\n  ingredients: { itemId: string; name: string; quantity: number }[];\n  earliestChapterId: string;\n  earliestShopName: string;\n  cost: ItemCost;\n  windows: SynthesisReferenceWindow[];\n  notes?: string;\n  sourceIds: string[];\n};\n\nexport const synthesisReferenceRecords: SynthesisReferenceRecord[] = ${JSON.stringify(synthesisReferenceRecords)};\n`;
 await writeFile(new URL("../src/data/synthesisReferenceIndex.ts", import.meta.url), synthesisReferenceIndexSource);
+
+const chapterOrderIndex = new Map(guideChapterSequence.map((chapterId, index) => [chapterId, index]));
+const shopMethods = new Set(["shop", "shop-candidate", "mogshop", "moogle-shop", "auction"]);
+const shopGroupsByKey = new Map();
+for (const path of itemAcquisitionPaths) {
+  if (!shopMethods.has(path.method)) continue;
+  const shopName = path.shopName ?? (path.method === "auction" ? "Treno Auction House" : path.method === "mogshop" || path.method === "moogle-shop" ? "Moogle Shop" : "Shop");
+  const key = `${path.chapterId}::${shopName}`;
+  const group = shopGroupsByKey.get(key) ?? {
+    id: key,
+    chapterId: path.chapterId,
+    shopName,
+    kind: path.method === "auction" ? "auction" : path.method === "mogshop" || path.method === "moogle-shop" ? "mogshop" : "shop",
+    entries: [],
+  };
+  const item = itemById.get(path.itemId);
+  group.entries.push({
+    pathId: path.id,
+    itemId: path.itemId,
+    itemName: item?.name ?? path.itemId,
+    itemCategory: item?.category ?? "equipment",
+    method: path.method,
+    availability: path.availability,
+    ...(path.cost ? { cost: path.cost } : {}),
+    ...(path.conditions ? { conditions: path.conditions } : {}),
+    ...(path.notes ? { notes: path.notes } : {}),
+    sourceIds: path.sourceIds,
+  });
+  shopGroupsByKey.set(key, group);
+}
+const shopReferenceGroups = [...shopGroupsByKey.values()]
+  .map((group) => ({
+    ...group,
+    entries: group.entries.sort((left, right) => left.itemName.localeCompare(right.itemName)),
+  }))
+  .sort((left, right) => {
+    const orderDiff = (chapterOrderIndex.get(left.chapterId) ?? 999) - (chapterOrderIndex.get(right.chapterId) ?? 999);
+    if (orderDiff !== 0) return orderDiff;
+    return left.shopName.localeCompare(right.shopName);
+  });
+const shopSplitIndex = Math.ceil(shopReferenceGroups.length / 2);
+const shopReferenceGroupsPart1 = shopReferenceGroups.slice(0, shopSplitIndex);
+const shopReferenceGroupsPart2 = shopReferenceGroups.slice(shopSplitIndex);
+const shopTypesHeader = `// Generated from items.ts and progression.ts. Run npm run generate:reference-data after changing shop or auction paths.\nimport type { ItemAcquisitionAvailability, ItemAcquisitionMethod, ItemCost } from "./items.ts";\n\nexport type ShopReferenceEntry = {\n  pathId: string;\n  itemId: string;\n  itemName: string;\n  itemCategory: string;\n  method: ItemAcquisitionMethod;\n  availability: ItemAcquisitionAvailability;\n  cost?: ItemCost;\n  conditions?: string;\n  notes?: string;\n  sourceIds: string[];\n};\n\nexport type ShopReferenceGroup = {\n  id: string;\n  chapterId: string;\n  shopName: string;\n  kind: "shop" | "mogshop" | "auction";\n  entries: ShopReferenceEntry[];\n};\n`;
+await writeFile(
+  new URL("../src/data/shopReferencePart1.ts", import.meta.url),
+  `${shopTypesHeader}\nexport const shopReferenceGroupsPart1: ShopReferenceGroup[] = ${JSON.stringify(shopReferenceGroupsPart1)};\n`,
+);
+await writeFile(
+  new URL("../src/data/shopReferencePart2.ts", import.meta.url),
+  `// Generated from items.ts and progression.ts. Run npm run generate:reference-data after changing shop or auction paths.\nimport type { ShopReferenceGroup } from "./shopReferencePart1.ts";\n\nexport const shopReferenceGroupsPart2: ShopReferenceGroup[] = ${JSON.stringify(shopReferenceGroupsPart2)};\n`,
+);
+
+const treasureMethods = new Set(["chest", "fixed-pickup", "hidden-pickup"]);
+const treasureGroupsByChapter = new Map();
+for (const path of itemAcquisitionPaths) {
+  if (!treasureMethods.has(path.method)) continue;
+  const group = treasureGroupsByChapter.get(path.chapterId) ?? {
+    chapterId: path.chapterId,
+    entries: [],
+  };
+  const item = itemById.get(path.itemId);
+  group.entries.push({
+    pathId: path.id,
+    itemId: path.itemId,
+    itemName: item?.name ?? path.itemId,
+    itemCategory: item?.category ?? "equipment",
+    method: path.method,
+    availability: path.availability,
+    ...(path.quantity !== undefined ? { quantity: path.quantity } : {}),
+    ...(path.location ? { location: path.location } : {}),
+    ...(path.conditions ? { conditions: path.conditions } : {}),
+    ...(path.notes ? { notes: path.notes } : {}),
+    sourceIds: path.sourceIds,
+  });
+  treasureGroupsByChapter.set(path.chapterId, group);
+}
+const treasureReferenceGroups = [...treasureGroupsByChapter.values()]
+  .map((group) => ({
+    ...group,
+    entries: group.entries.sort((left, right) => left.itemName.localeCompare(right.itemName)),
+  }))
+  .sort((left, right) => (chapterOrderIndex.get(left.chapterId) ?? 999) - (chapterOrderIndex.get(right.chapterId) ?? 999));
+const treasureReferenceIndexSource = `// Generated from items.ts and progression.ts. Run npm run generate:reference-data after changing chest or field pickup paths.\nimport type { ItemAcquisitionAvailability, ItemAcquisitionMethod } from "./items.ts";\n\nexport type TreasureReferenceEntry = {\n  pathId: string;\n  itemId: string;\n  itemName: string;\n  itemCategory: string;\n  method: ItemAcquisitionMethod;\n  availability: ItemAcquisitionAvailability;\n  quantity?: number;\n  location?: string;\n  conditions?: string;\n  notes?: string;\n  sourceIds: string[];\n};\n\nexport type TreasureReferenceGroup = {\n  chapterId: string;\n  entries: TreasureReferenceEntry[];\n};\n\nexport const treasureReferenceGroups: TreasureReferenceGroup[] = ${JSON.stringify(treasureReferenceGroups)};\n`;
+await writeFile(new URL("../src/data/treasureReferenceIndex.ts", import.meta.url), treasureReferenceIndexSource);
 console.log(
   `Generated item enemy index (${itemEnemyRecords.length} enemies, ${itemEnemyEncounters.length} encounters), Blue Magic teacher index (${blueMagicTeachersByAbility.size} spells), and ability equipment index (${abilityEquipmentClaimRecords.length} claims, ${abilityEquipmentItems.length} items, ${actionAbilityRouteSummaries.length} route summaries).`,
 );

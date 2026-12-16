@@ -1,0 +1,165 @@
+import { ChevronDown, ExternalLink, Search } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { arcs, guideAreas } from "../data/guide";
+import type { ShopReferenceGroup } from "../data/shopReferencePart1";
+import { sourceLinks } from "../data/sourceLinks";
+
+const sourceById = new globalThis.Map<string, (typeof sourceLinks)[number]>(sourceLinks.map((source) => [source.id, source] as const));
+const areaById = new globalThis.Map(guideAreas.map((area) => [area.id, area] as const));
+const arcById = new globalThis.Map(arcs.map((arc) => [arc.id, arc] as const));
+
+const availabilityLabels: Record<string, string> = {
+  "single-use": "single-use",
+  "one-time-encounter": "one-time",
+  "limited-window": "limited window",
+  conditional: "conditional",
+  repeatable: "repeatable",
+  "window-unverified": "window unverified",
+};
+
+const sellerKindLabels: Record<string, string> = {
+  shop: "Town shop",
+  mogshop: "Mogshop",
+  auction: "Treno Auction",
+};
+
+function chapterScopeLabel(chapterId: string) {
+  const area = areaById.get(chapterId);
+  if (!area) return chapterId;
+  const arc = arcById.get(area.arcId);
+  return `${arc?.label ?? "Story"} · ${area.title}`;
+}
+
+export function ShopReference({ onOpenChapter }: { onOpenChapter: (chapterId: string) => void }) {
+  const [query, setQuery] = useState("");
+  const [discFilter, setDiscFilter] = useState<string>("all");
+  const [kindFilter, setKindFilter] = useState<"all" | "shop" | "mogshop" | "auction">("all");
+  const [shopReferenceGroups, setShopReferenceGroups] = useState<ShopReferenceGroup[] | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    void Promise.all([
+      import("../data/shopReferencePart1"),
+      import("../data/shopReferencePart2"),
+    ]).then(([part1, part2]) => {
+      if (active) setShopReferenceGroups([...part1.shopReferenceGroupsPart1, ...part2.shopReferenceGroupsPart2]);
+    });
+    return () => { active = false; };
+  }, []);
+
+  const loadedGroups = useMemo(() => shopReferenceGroups ?? [], [shopReferenceGroups]);
+  const totalListings = useMemo(() => loadedGroups.reduce((sum, group) => sum + group.entries.length, 0), [loadedGroups]);
+
+  const filteredGroups = useMemo(() => {
+    const normalizedQuery = query.trim().toLowerCase();
+    return loadedGroups
+      .filter((group) => {
+        if (discFilter !== "all" && areaById.get(group.chapterId)?.arcId !== discFilter) return false;
+        if (kindFilter !== "all" && group.kind !== kindFilter) return false;
+        return true;
+      })
+      .map((group) => {
+        if (!normalizedQuery) return group;
+        const groupHay = `${group.shopName} ${chapterScopeLabel(group.chapterId)}`.toLowerCase();
+        if (groupHay.includes(normalizedQuery)) return group;
+        const matchingEntries = group.entries.filter((entry) =>
+          `${entry.itemName} ${entry.itemCategory} ${entry.conditions ?? ""} ${entry.notes ?? ""}`.toLowerCase().includes(normalizedQuery),
+        );
+        return { ...group, entries: matchingEntries };
+      })
+      .filter((group) => group.entries.length > 0);
+  }, [discFilter, kindFilter, loadedGroups, query]);
+
+  const visibleListings = useMemo(() => filteredGroups.reduce((sum, group) => sum + group.entries.length, 0), [filteredGroups]);
+  const hasFilters = query.trim().length > 0 || discFilter !== "all" || kindFilter !== "all";
+
+  return (
+    <section className="synthesis-reference" aria-labelledby="shop-reference-heading">
+      <div className="synthesis-reference-heading">
+        <div>
+          <div className="eyebrow">SHOPS &amp; AUCTION · {loadedGroups.length} STOCK TABLES · {totalListings} LISTINGS</div>
+          <h2 id="shop-reference-heading">Shops, Mogshops &amp; Treno Auction directory</h2>
+          <p>Browse every source-checked shop inventory, Moogle stock window, and Treno Auction lot across Discs I–IV by item, seller, or disc.</p>
+        </div>
+      </div>
+
+      <div className="directory-controls">
+        <label className="synthesis-reference-search">
+          <Search size={15} aria-hidden="true" />
+          <span className="sr-only">Search shops, auction lots, or items for sale</span>
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search item, shop, or town (e.g. Lindblum, Wrist, Auction)"
+          />
+        </label>
+        <label className="synthesis-reference-filter">
+          <span className="sr-only">Filter shops by story disc</span>
+          <select value={discFilter} onChange={(event) => setDiscFilter(event.target.value)}>
+            <option value="all">All discs</option>
+            {arcs.map((arc) => <option key={arc.id} value={arc.id}>{arc.label}</option>)}
+          </select>
+        </label>
+        <label className="synthesis-reference-filter">
+          <span className="sr-only">Filter by seller type</span>
+          <select value={kindFilter} onChange={(event) => setKindFilter(event.target.value as typeof kindFilter)}>
+            <option value="all">All seller types</option>
+            <option value="shop">Town shops</option>
+            <option value="mogshop">Mogshops &amp; Moogle shops</option>
+            <option value="auction">Treno Auction House</option>
+          </select>
+        </label>
+      </div>
+
+      <div className="synthesis-reference-meta">
+        <p>{shopReferenceGroups === null ? "Loading shop & auction tables…" : `Showing ${filteredGroups.length} of ${loadedGroups.length} shop tables (${visibleListings} listings).`}</p>
+        {hasFilters && <button type="button" className="inline-link" onClick={() => { setQuery(""); setDiscFilter("all"); setKindFilter("all"); }}>Reset filters</button>}
+      </div>
+
+      <ol className="directory-group-list">
+        {filteredGroups.map((group) => (
+          <li className="synthesis-recipe-entry" key={group.id}>
+            <details>
+              <summary>
+                <span className="synthesis-recipe-name">
+                  <strong>{group.shopName}</strong>
+                  <small>{chapterScopeLabel(group.chapterId)} · {sellerKindLabels[group.kind]} · {group.entries.length} {group.entries.length === 1 ? "item" : "items"}</small>
+                </span>
+                <ChevronDown className="enemy-record-chevron" size={16} aria-hidden="true" />
+              </summary>
+              <div className="synthesis-recipe-body">
+                <div className="directory-group-actions">
+                  <button type="button" className="inline-link" onClick={() => onOpenChapter(group.chapterId)}>
+                    Open {chapterScopeLabel(group.chapterId)}
+                  </button>
+                </div>
+                <ul className="directory-stock-list">
+                  {group.entries.map((entry) => (
+                    <li key={entry.pathId}>
+                      <div className="synthesis-window-top">
+                        <strong>{entry.itemName}</strong>
+                        <span className="directory-price">{entry.cost ? `${entry.cost.amount.toLocaleString()} ${entry.cost.currency === "gil" ? "Gil" : entry.cost.currency}` : "Variable bid"}</span>
+                      </div>
+                      <p className="synthesis-window-meta">{entry.itemCategory} · {availabilityLabels[entry.availability] ?? entry.availability}</p>
+                      {entry.conditions && <p>{entry.conditions}</p>}
+                      {entry.notes && <p className="directory-entry-note">{entry.notes}</p>}
+                      <div className="synthesis-recipe-sources">
+                        {entry.sourceIds.map((sourceId) => {
+                          const source = sourceById.get(sourceId);
+                          return source ? <a key={sourceId} href={source.url} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={10} aria-hidden="true" /></a> : null;
+                        })}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </details>
+          </li>
+        ))}
+      </ol>
+
+      {shopReferenceGroups !== null && filteredGroups.length === 0 && <div className="empty-state">No shop tables or items match those filters.</div>}
+    </section>
+  );
+}

@@ -17,6 +17,9 @@ import {
 import { ITEM_PATH_SHARD_COUNT, loadAllItemPaths, loadItemPathsForItem } from "../src/data/itemPathLoaders.ts";
 import { synthesisRecipes } from "../src/data/synthesis.ts";
 import { synthesisReferenceRecords } from "../src/data/synthesisReferenceIndex.ts";
+import { shopReferenceGroupsPart1 } from "../src/data/shopReferencePart1.ts";
+import { shopReferenceGroupsPart2 } from "../src/data/shopReferencePart2.ts";
+import { treasureReferenceGroups } from "../src/data/treasureReferenceIndex.ts";
 
 test("split enemy reference shards preserve exact enemy record and encounter parity", () => {
   const combined = [...enemyRecordsPart1, ...enemyRecordsPart2, ...enemyRecordsPart3];
@@ -64,4 +67,21 @@ test("generated synthesisReferenceIndex preserves all 64 synthesis recipes, ingr
     }
     assert.equal(record.windows.length, synthesisPathCountByItem.get(recipe.resultItemId) ?? 0);
   }
+});
+
+test("generated shopReferenceIndex and treasureReferenceIndex match every canonical shop, auction, chest, and pickup path", () => {
+  const shopReferenceGroups = [...shopReferenceGroupsPart1, ...shopReferenceGroupsPart2];
+  const shopMethods = new Set(["shop", "shop-candidate", "mogshop", "moogle-shop", "auction"]);
+  const canonicalShopPaths = itemAcquisitionPaths.filter((path) => shopMethods.has(path.method));
+  const indexedShopEntries = shopReferenceGroups.flatMap((group) => group.entries);
+  assert.equal(indexedShopEntries.length, canonicalShopPaths.length);
+  assert.ok(shopReferenceGroups.some((group) => group.kind === "auction"));
+  assert.ok(shopReferenceGroups.some((group) => group.kind === "mogshop"));
+  assert.ok(shopReferenceGroups.some((group) => group.kind === "shop"));
+
+  const treasureMethods = new Set(["chest", "fixed-pickup", "hidden-pickup"]);
+  const canonicalTreasurePaths = itemAcquisitionPaths.filter((path) => treasureMethods.has(path.method));
+  const indexedTreasureEntries = treasureReferenceGroups.flatMap((group) => group.entries);
+  assert.equal(indexedTreasureEntries.length, canonicalTreasurePaths.length);
+  assert.ok(treasureReferenceGroups.length >= 20);
 });

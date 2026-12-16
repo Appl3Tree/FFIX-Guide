@@ -106,7 +106,7 @@ export function TetraMasterReference({ profile, onToggleObjective, onOpenChapter
           <li>Tetra Master is optional except for one story progression match. Keep a usable five-card hand before that section; the linked rules guides explain the board, battle order, and combo risk.</li>
         </ul>
       </details>
-      <p className="tetra-master-card-note">Mark a type only while you hold at least one copy. Cards can change owners in matches, so clear a mark if you lose the card. The first route listed is not always the earliest by disc; separately highlighted routes correct known ordering gaps, but the index is not yet an exhaustive route list and does not verify live opponent availability. This tracker covers card types, not randomized stats, arrow layouts, lifetime pickups, or Collector’s Rank. Modern-release behavior still needs review, and card-match achievements are tracked separately from this 100-type collection.</p>
+      <p className="tetra-master-card-note">Mark a type only while you hold at least one copy. Cards can change owners in matches, so clear a mark if you lose the card. The first route listed is not always the earliest by disc; separately highlighted routes correct known ordering gaps and cover key pickups and opponents across all 100 card types without enumerating every random player match or verifying live opponent availability. This tracker covers card types, not randomized stats, arrow layouts, lifetime pickups, or Collector’s Rank. Modern-release Collector’s Rank behavior has not been directly gameplay-tested, and card-match achievements are tracked separately from this 100-type collection.</p>
     </details>
   </section>;
 }

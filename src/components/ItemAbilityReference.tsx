@@ -159,7 +159,7 @@ function ItemReferenceEntry({ entry, loadedPaths, onOpenChapter }: {
       {entry.abilities.length > 0 && <section className="item-reference-group" aria-label={`${entry.item.name} ability claims`}>
         <h3>Equipment ability claims</h3>
         <ul className="item-reference-target-list">{entry.abilities.map((claim) => <li key={claim.id}>
-          <strong>{claim.abilityName}</strong><p>Coverage: {claim.verification}.</p>{claim.sourceConflict && <p className="equipment-ability-research-note"><strong>Source conflict.</strong> {claim.sourceConflict}</p>}<div className="item-reference-sources">{renderSourceLinks(claim.sourceIds)}</div>
+          <strong>{claim.abilityName}</strong><p>Provenance: {claim.sourceConflict ? "Source conflict" : claim.sourceIds.length >= 2 ? "Multi-source" : "Single-source"}.</p>{claim.sourceConflict && <p className="equipment-ability-research-note"><strong>Source conflict.</strong> {claim.sourceConflict}</p>}<div className="item-reference-sources">{renderSourceLinks(claim.sourceIds)}</div>
         </li>)}</ul>
       </section>}
       {entry.abilityLearningNote && <section className="item-reference-group" aria-label={`${entry.item.name} ability-learning status`}>

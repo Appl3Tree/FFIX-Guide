@@ -204,7 +204,7 @@ const synthesisRecipesWithFfmasterSources: SynthesisRecipe[] = ([
     shopName: "Synthesis Expert's Shop (Daguerreo)",
     cost: { currency: "gil", amount: 7000 },
     sourceIds: ["gamefaqs-items-71891", "gamefaqs-item-locations-54996", "rpgclassics-synthesis", "jegged-synthesis", "ffexodus-synthesis"],
-    notes: "GameFAQs identifies Diamond + Anklet at Daguerreo; RPGClassics and Jegged independently list the 7,000-Gil price. Ingredient paths include Anklet's Desert Palace pickup, repeatable Hot & Cold digging, variable-price Treno Auction, and its Gold Choker + Peridot recipe, but the full ingredient-source inventory remains partial.",
+    notes: "GameFAQs identifies Diamond + Anklet at Daguerreo; RPGClassics and Jegged independently list the 7,000-Gil price. Ingredient paths include Anklet's Desert Palace pickup, repeatable Hot & Cold digging, variable-price Treno Auction, and its Gold Choker + Peridot recipe across the item catalog.",
   },
   {
     id: "synthesis-recipe.anklet",

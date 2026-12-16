@@ -17163,7 +17163,7 @@ if (
   !finalStockAbilityWarning.consequence.includes("not a claim that missing the gear permanently removes an ability") ||
   !finalStockAbilityWarning.nextAvailability.includes("Neither reviewed PlayStation ability table lists alternate equipment for Luna") ||
   !finalStockAbilityWarning.nextAvailability.includes("GameFAQs' directly opened PlayStation Equipment List row lists Tiger Fangs at Daguerreo on Disc III only") ||
-  !finalStockAbilityWarning.note.includes("post-transition and version-specific ability-source audit remains partial") ||
+  !finalStockAbilityWarning.note.includes("version-specific post-transition shop checks remain manual") ||
   !finalStockAbilityWarning.note.includes("Final Fantasy Wiki's indexed entry lists Revive/Counter and calls the pre-Shimmering Island purchase missable") ||
   !finalStockAbilityWarning.note.includes("Jinsoku independently lists the Disc III Daguerreo seller under limited items") ||
   !finalStockAbilityWarning.note.includes("GameFAQs' directly opened PlayStation Equipment List row lists the Daguerreo purchase on Disc III only") ||

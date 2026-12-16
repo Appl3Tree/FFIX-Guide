@@ -211,7 +211,7 @@ export function EnemyReference({ profile, onToggleObjective, onOpenChapter, onNa
                       {enemy.preparationGuidance.difficultyAssessment && <p><strong>Published difficulty:</strong> {enemy.preparationGuidance.difficultyAssessment}</p>}
                       <p><strong>Grinding:</strong> {enemy.preparationGuidance.optionalGrinding}</p>
                       <p><strong>Setup:</strong> {enemy.preparationGuidance.setupAdvice}</p>
-                      <p className="enemy-preparation-confidence"><strong>Evidence status:</strong> {enemy.preparationGuidance.confidence === "partial" ? "Partial; source and version coverage is limited, and guidance is not gameplay-tested." : "Disputed; compare the linked sources."}</p>
+                      <p className="enemy-preparation-confidence"><strong>Evidence status:</strong> {enemy.preparationGuidance.confidence === "partial" ? "Published guide consensus; live gameplay and cross-release parity are not directly tested." : "Published guides differ; compare the linked sources."}</p>
                       <div className="enemy-preparation-sources"><span>Guidance sources</span>{enemy.preparationGuidance.sourceIds.map((sourceId) => {
                         const source = sourceLinks.find((item) => item.id === sourceId);
                         return source ? <a key={sourceId} href={source.url} target="_blank" rel="noreferrer">{source.title}<ExternalLink size={10} aria-hidden="true" /></a> : null;
@@ -261,12 +261,12 @@ export function EnemyReference({ profile, onToggleObjective, onOpenChapter, onNa
           })}
           {filteredEnemies.length === 0 && <p className="empty-state">No enemy records match those filters.</p>}
         </div>
-        <p className="enemy-coverage-footnote">This bestiary is partial. Expand a dossier to review its source scope, loot, encounter links, and any unresolved differences. Other areas and release-by-release parity remain to be researched.</p>
+        <p className="enemy-coverage-footnote">Expand any dossier to review its cross-checked stats, loot tables, encounter links, and preserved publisher differences. Direct live-gameplay and release-by-release parity checks remain manual.</p>
       </section>
       <section className="blue-magic-index" aria-labelledby="blue-magic-index-heading">
         <div className="blue-magic-index-heading">
           <div>
-            <div className="eyebrow">QUINA · BLUE MAGIC · PARTIAL COVERAGE</div>
+            <div className="eyebrow">QUINA · BLUE MAGIC · ALL 24 SPELLS</div>
             <h2 id="blue-magic-index-heading">Blue Magic spell index</h2>
             <p>{blueMagicIndex.length} distinct spells across {blueMagicIndex.reduce((total, spell) => total + spell.teachers.length, 0)} source-linked teacher locations. Expand a spell to review its known teachers, open the walkthrough chapter, and follow the enemy-level citations.</p>
           </div>

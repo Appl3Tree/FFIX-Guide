@@ -16,6 +16,9 @@ const LazyEnemyReference = lazy(() => import("./EnemyReference").then((module) =
 const LazyTetraMasterReference = lazy(() => import("./TetraMasterReference").then((module) => ({ default: module.TetraMasterReference })));
 const LazySideContentReference = lazy(() => import("./SideContentReference").then((module) => ({ default: module.SideContentReference })));
 const LazySynthesisReference = lazy(() => import("./SynthesisReference").then((module) => ({ default: module.SynthesisReference })));
+const LazyShopReference = lazy(() => import("./ShopReference").then((module) => ({ default: module.ShopReference })));
+const LazyTreasureReference = lazy(() => import("./TreasureReference").then((module) => ({ default: module.TreasureReference })));
+const LazyRagtimeReference = lazy(() => import("./RagtimeReference").then((module) => ({ default: module.RagtimeReference })));
 
 export function ReferenceView({ profile, profileCount, profileMessage, onExport, onImport, onToggleObjective, onOpenChapter, onNavigate, isObjectiveComplete }: {
   profile: PlaythroughProfile;
@@ -37,6 +40,9 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
   const [tetraMasterReferenceLoaded, setTetraMasterReferenceLoaded] = useState(false);
   const [sideContentReferenceLoaded, setSideContentReferenceLoaded] = useState(false);
   const [synthesisReferenceLoaded, setSynthesisReferenceLoaded] = useState(false);
+  const [shopReferenceLoaded, setShopReferenceLoaded] = useState(false);
+  const [treasureReferenceLoaded, setTreasureReferenceLoaded] = useState(false);
+  const [ragtimeReferenceLoaded, setRagtimeReferenceLoaded] = useState(false);
   return (
     <>
       <PageHeading eyebrow="SYSTEMS & DATA" title="Reference" lead="Browse all source-linked combat, equipment, synthesis, ability, and collection databases." />
@@ -83,6 +89,51 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
         </summary>
         {synthesisReferenceLoaded && <Suspense fallback={<p className="reference-loading" role="status">Loading synthesis recipes…</p>}>
           <LazySynthesisReference onOpenChapter={onOpenChapter} />
+        </Suspense>}
+      </details>
+      <details className="shop-reference-index reference-lazy-section" onToggle={(event) => {
+        if (event.currentTarget.open) setShopReferenceLoaded(true);
+      }}>
+        <summary className="reference-lazy-summary">
+          <div className="synthesis-reference-index-heading">
+            <div className="eyebrow">SHOPS &amp; AUCTION · DISC I–IV STOCK</div>
+            <h2 id="shop-reference-index-heading">Shops, Mogshops &amp; Treno Auction</h2>
+            <p>Open to browse every shop inventory, Moogle stock window, and Treno Auction lot with prices and disc cutoffs.</p>
+          </div>
+          <ChevronDown size={16} aria-hidden="true" />
+        </summary>
+        {shopReferenceLoaded && <Suspense fallback={<p className="reference-loading" role="status">Loading shop &amp; auction directory…</p>}>
+          <LazyShopReference onOpenChapter={onOpenChapter} />
+        </Suspense>}
+      </details>
+      <details className="treasure-reference-index reference-lazy-section" onToggle={(event) => {
+        if (event.currentTarget.open) setTreasureReferenceLoaded(true);
+      }}>
+        <summary className="reference-lazy-summary">
+          <div className="synthesis-reference-index-heading">
+            <div className="eyebrow">TREASURES &amp; PICKUPS · STORY ORDER</div>
+            <h2 id="treasure-reference-index-heading">Chests &amp; field pickups</h2>
+            <p>Open to browse every modeled chest, fixed pickup, and hidden exclamation-mark field item by chapter and disc.</p>
+          </div>
+          <ChevronDown size={16} aria-hidden="true" />
+        </summary>
+        {treasureReferenceLoaded && <Suspense fallback={<p className="reference-loading" role="status">Loading treasure &amp; pickup directory…</p>}>
+          <LazyTreasureReference onOpenChapter={onOpenChapter} />
+        </Suspense>}
+      </details>
+      <details className="ragtime-reference-index reference-lazy-section" onToggle={(event) => {
+        if (event.currentTarget.open) setRagtimeReferenceLoaded(true);
+      }}>
+        <summary className="reference-lazy-summary">
+          <div className="synthesis-reference-index-heading">
+            <div className="eyebrow">RAGTIME MOUSE · 16 STATEMENTS · LIVE KEY</div>
+            <h2 id="ragtime-reference-index-heading">Ragtime Mouse quiz answer key</h2>
+            <p>Open for instant True (O) / False (X) lookup and live profile tracking across all 16 quiz statements.</p>
+          </div>
+          <ChevronDown size={16} aria-hidden="true" />
+        </summary>
+        {ragtimeReferenceLoaded && <Suspense fallback={<p className="reference-loading" role="status">Loading Ragtime Mouse quiz key…</p>}>
+          <LazyRagtimeReference onToggleObjective={onToggleObjective} isObjectiveComplete={isObjectiveComplete} />
         </Suspense>}
       </details>
       <details className="chocograph-reference-index reference-lazy-section" onToggle={(event) => {

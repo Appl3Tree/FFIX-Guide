@@ -719,7 +719,7 @@ h1, h2, p { margin-top: 0; }
 .enemy-blue-magic { margin-top: 11px; padding-top: 10px; border-top: 1px solid #edebe4; }
 .enemy-blue-magic p { margin: 0; color: #56645d; font-size: 10px; line-height: 1.55; }
 .enemy-blue-magic strong { color: #476b5f; }
-.item-reference-index { margin: 4px 0 34px; padding-top: 18px; border-top: 1px solid var(--hairline); }
+.item-reference-index, .synthesis-reference-index, .shop-reference-index, .treasure-reference-index, .ragtime-reference-index { margin: 4px 0 34px; padding-top: 18px; border-top: 1px solid var(--hairline); }
 .item-reference-index-heading h2, .enemy-reference-index-heading h2, .synthesis-reference-index-heading h2 { margin: 6px 0 5px; color: #36433e; font: 500 23px var(--serif); }
 .item-reference-index-heading p, .enemy-reference-index-heading p, .synthesis-reference-index-heading p { max-width: 760px; margin: 0; color: #676f69; font-size: 10px; line-height: 1.65; }
 .chocograph-reference-index { margin: 4px 0 34px; padding-top: 18px; border-top: 1px solid var(--hairline); }
@@ -1191,6 +1191,26 @@ h1, h2, p { margin-top: 0; }
 .synthesis-recipe-sources a { display: inline-flex; align-items: center; gap: 4px; min-height: 24px; color: var(--teal); font-size: 11px; text-decoration: none; overflow-wrap: anywhere; }
 .synthesis-recipe-sources a:hover { text-decoration: underline; }
 
+.directory-controls { display: grid; grid-template-columns: minmax(0, 1fr) 150px 210px; gap: 10px; margin: 14px 0 10px; }
+.directory-group-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.directory-group-actions { margin: 10px 0 0; }
+.directory-stock-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.directory-stock-list li { padding: 9px 10px; border: 1px solid var(--hairline); border-radius: 4px; background: var(--paper); display: grid; gap: 4px; }
+.directory-stock-list li p { margin: 0; color: #455254; font-size: 12px; line-height: 1.5; }
+.directory-price { color: var(--teal); font: 600 11px var(--mono); white-space: nowrap; }
+.directory-entry-note { color: #566365; }
+.ragtime-quiz-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+.ragtime-quiz-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px solid var(--hairline); border-radius: 5px; background: #fff; }
+.ragtime-quiz-row.is-done { border-color: #9fbcae; background: #f2f7f4; }
+.ragtime-quiz-check { flex: 1; min-width: 0; }
+.ragtime-quiz-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ragtime-quiz-copy strong { color: var(--ink); font-size: 13px; font-weight: 500; }
+.ragtime-quiz-copy small { color: #566365; font-size: 11px; }
+.ragtime-answer-badge { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; min-width: 78px; padding: 4px 9px; border-radius: 99px; font: 700 11px var(--mono); letter-spacing: 0.04em; }
+.ragtime-answer-badge.is-true { border: 1px solid #d59d95; background: #faecea; color: #7e251c; }
+.ragtime-answer-badge.is-false { border: 1px solid #9db6d5; background: #eaf1fa; color: #1d426c; }
+.ragtime-final-reward { margin-bottom: 12px; padding: 11px 12px; border: 1px solid var(--hairline); border-radius: 5px; background: var(--paper); }
+
 @media (max-width: 1100px) {
   .sidebar { width: 218px; }
   .main-column { margin-left: 218px; }
@@ -1389,7 +1409,8 @@ h1, h2, p { margin-top: 0; }
   .side-content-reference-index-heading h2, .side-content-reference-heading h2, .enemy-reference-index-heading h2, .synthesis-reference-index-heading h2 { font-size: 21px; }
   .side-content-list { grid-template-columns: 1fr; }
   .run-progress-metrics { grid-template-columns: 1fr; }
-  .missables-toolbar, .achievement-filter-toolbar, .synthesis-reference-controls, .synthesis-reference-list { grid-template-columns: minmax(0, 1fr); }
+  .missables-toolbar, .achievement-filter-toolbar, .synthesis-reference-controls, .synthesis-reference-list, .directory-controls, .directory-stock-list { grid-template-columns: minmax(0, 1fr); }
+  .ragtime-quiz-row { flex-direction: column; align-items: flex-start; }
   .walkthrough-chapter-nav { flex-direction: column; align-items: stretch; }
 }
 

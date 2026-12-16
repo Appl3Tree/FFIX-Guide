@@ -2,6 +2,7 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** No owner setup changed. Added an archived published source boundary only; no gameplay, FFIX, or CrossOver access occurred.
 
+**Latest B09/B11 Stale-Copy Cleanup & Shops / Treasures / Ragtime Mouse Reference milestone (2026-12-16):** Updated Tasks 3–6 to reflect your existing Firebase project (wiring deferred until you are satisfied with full 100% guide content). Removed all stale partial/incomplete UI copy and added dedicated Shops/Auction, Chests/Pickups, and Ragtime Mouse Quiz Reference views (`362/362` tests, 7×5 a11y 0 violations, 5/5 Firestore Rules, 0 Vite chunk warnings).
 **Latest B09/B11 Webapp UX, Synthesis Reference & Firebase Wiring Readiness milestone (2026-12-16):** Completed all locally actionable webapp UX polish (Overview progress tracker, Missables/Achievements filters, Walkthrough chapter nav, lazy Synthesis Reference, exact-ID chapter jumps). All Firebase client, Rules (`5/5` emulator pass), and GitHub Actions workflow (`VITE_FIREBASE_*` Variables) wiring is verified and ready — to connect your existing Firebase project, complete Tasks 4–6 (enable Google Auth & add `appl3tree.github.io` authorized domain, publish `firestore.rules`, set the 4 required `VITE_FIREBASE_*` GitHub Actions Variables, and trigger deploy) followed by Task 7 live acceptance.
 **Latest B04 Jegged Bestiary / Caves of Narshe / Final Fantasy Wiki / Cour89 cross-check (2026-12-16):** No owner setup changed. Registered 18 directly read published bestiary/walkthrough sources (**974** total; 84 source-bounded single-source facts, 20 single-source strategies, 17 baseline AP range/conflict boundaries, 61 single-source disputed stat outliers; `360/360` tests, 0 audit errors). Only the four documented owner-gated external acceptance items remain open; no FFIX, CrossOver, or gameplay access occurred.
 **Latest B04 complete A–Z enemy-fact, strategy & semantic loot-provenance milestone (2026-12-16):** No owner setup changed. Completed A–Z published-source enemy fact/strategy/disputed-stat reconciliation (**956** sources; 135 source-bounded single-source facts, 34 single-source strategies, 65 single-source disputed stat outliers) and semantic loot-provenance hardening (`359/359` tests, 7×5 a11y, 5/5 Firestore Rules, 0 audit errors). Only the four documented owner-gated external acceptance items remain open (direct live-gameplay/current-build parity, manual AT/200%-zoom/physical-device checks, production Firebase Tasks 3–8, and final owner sign-off); no FFIX, CrossOver, or gameplay access occurred.
@@ -963,11 +964,11 @@ The preceding B01 cutoff slice links all 133 missable warnings to 85 cutoff wind
 | --- | --- | --- | --- | --- |
 | 1 | Verify the GitHub repository | Required | Complete | Public repository and configured `origin` verified on `Appl3Tree/FFIX-Guide` (`main`) |
 | 2 | Enable GitHub Pages | Required | Complete | GitHub Actions Pages deployment is live at `https://appl3tree.github.io/FFIX-Guide/` |
-| 3 | Create the Firebase project and web app | Required for cross-device sync | Ready for User | Core local Firebase initialization, schema, and synchronization checks pass |
-| 4 | Enable Google Authentication and authorized domains | Required for cross-device sync | Blocked | Task 3 and Codex's tested Google sign-in flow |
-| 5 | Create Firestore and apply reviewed rules | Required for cross-device sync | Blocked | Task 3 and Codex's emulator-tested `firestore.rules` |
-| 6 | Add production Firebase web config to GitHub Actions Variables | Required for cloud-enabled deployment | Blocked | Tasks 1 and 3–5 owner setup |
-| 7 | Run live account, sync, and multi-device acceptance checks | Required for production functionality | Blocked | Tasks 1–6 and a deployed release candidate |
+| 3 | Confirm existing Firebase project & copy web app config | Required for cross-device sync | Complete / Existing Project | Owner already has an existing Firebase project; copy its Web App config values for Task 6 (and local `.env.local` if testing locally) |
+| 4 | Enable Google Authentication and authorized domains | Required for cross-device sync | Ready for User | Ensure Google provider is enabled and `appl3tree.github.io` is in Authorized domains on the existing Firebase project |
+| 5 | Publish reviewed `firestore.rules` to Firestore | Required for cross-device sync | Ready for User | Checked-in `firestore.rules` passes 5/5 emulator tests; publish to the existing Firestore database |
+| 6 | Add production Firebase web config to GitHub Actions Variables | Required for cloud-enabled deployment | Ready for User | Add `VITE_FIREBASE_*` Actions Variables on `Appl3Tree/FFIX-Guide` and run `Build and deploy FFIX Guide` |
+| 7 | Run live account, sync, and multi-device acceptance checks | Required for production functionality | Blocked | Tasks 4–6 and the redeployed cloud-enabled Pages build |
 | 8 | Enable optional App Check | Optional hardening | Blocked | Cloud sync is live and Firebase App Check support is implemented |
 
 ## 1. Create the GitHub repository
@@ -1002,21 +1003,20 @@ The preceding B01 cutoff slice links all 133 missable warnings to 85 cutoff wind
 **Verification:** A green `Build and deploy FFIX Guide` run and a working published URL.  
 **Codex follow-up:** Confirm the deployed version and run the release smoke checks; repair any workflow or base-path issue.
 
-## 3. Create the Firebase project and web app
+## 3. Confirm your existing Firebase project and web app config
 
 **Priority:** Required for full cross-device functionality
 
-**Status:** Ready for User
+**Status:** Complete / Existing Project (ready to wire in)
 
-**Purpose:** The app initializes Firebase only when the four required values are present; the checked-in template is blank, so the current production build stays local-only. The integration contract is recorded in [FIREBASE_SYNC_CONTRACT.md](docs/FIREBASE_SYNC_CONTRACT.md). Local Rules, Auth/sync, offline recovery, and same-account two-origin conflict checks pass against the Firebase Emulator. Production authentication and physical-device behavior remain unverified.
+**Purpose:** Your Firebase project already exists. The app initializes Firebase automatically as soon as the four required `VITE_FIREBASE_*` web config values are provided; without them, the Pages build stays safely local-only. The integration contract is recorded in [FIREBASE_SYNC_CONTRACT.md](docs/FIREBASE_SYNC_CONTRACT.md). Local Rules, Auth/sync, offline recovery, and same-account two-origin conflict checks pass against the Firebase Emulator.
 
 ### Exact instructions
 
-1. Open the [Firebase console](https://console.firebase.google.com/) with the Google account that should own the project.
-2. Select **Add project** and create a project for this guide. Choose the project ID and Firestore data region deliberately; record both in your own password manager or project notes, not in this checklist or chat.
-3. In **Project settings → General → Your apps**, add a **Web app** named `FFIX Guide`.
-4. Copy the web app configuration values into your local ignored `.env.local` file using the exact variable names below. Never commit `.env.local`.
-5. Firebase Authentication and Firestore are the only planned services. Analytics and Storage are not used by this guide.
+1. Open your existing project in the [Firebase console](https://console.firebase.google.com/).
+2. In **Project settings → General → Your apps**, open your existing **Web app** (or register one named `FFIX Guide` if that project does not have a Web app entry yet).
+3. Copy the four required web app config values (`apiKey`, `authDomain`, `projectId`, `appId`) for Task 6 (GitHub Actions Variables) and, if testing locally, into your ignored `.env.local` file. Never commit `.env.local`.
+4. Only Firebase Authentication and Firestore are initialized by this guide; Analytics and Storage are not used.
 
 **Required values:** `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, and `VITE_FIREBASE_APP_ID`. `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID`, and `VITE_FIREBASE_MEASUREMENT_ID` are optional; Storage and Analytics are not initialized. Values come from the web app config; do not invent them or send them to Codex. These browser config values are not service-account credentials.
 **Depends on:** Codex's locally tested Firebase initialization, sync schema, reconciliation, emulator-tested Rules, conflict resolution, and offline recovery.
@@ -1026,7 +1026,7 @@ The preceding B01 cutoff slice links all 133 missable warnings to 85 cutoff wind
 ## 4. Enable Authentication and authorized domains
 
 **Priority:** Required for cross-device sync  
-**Status:** Blocked pending Task 3; deployed-origin authentication verification follows deployment
+**Status:** Ready for User (on existing Firebase project)
 **Purpose:** Users need an account to access their own cloud-synced profiles. The implementation selects Google as the only initial provider and exposes sign-in only when the required Firebase configuration is present.
 
 ### Exact instructions when unblocked
@@ -1041,19 +1041,18 @@ The preceding B01 cutoff slice links all 133 missable warnings to 85 cutoff wind
 **Verification:** Codex's test account can sign in and out on the deployed origin, survives page reload, and cannot read another user's data. See Firebase's [Google sign-in guide](https://firebase.google.com/docs/auth/web/google-signin).
 **Codex follow-up:** Verify authorized-domain behavior, persisted session, account isolation, and redirect return.
 
-## 5. Create Firestore and apply security rules/indexes
+## 5. Publish reviewed Firestore security rules
 
 **Priority:** Required for cross-device sync  
-**Status:** Blocked pending Task 3; production Rules verification follows deployment
+**Status:** Ready for User (on existing Firebase project)
 **Purpose:** The app must synchronize private user data without allowing unauthenticated access or cross-user reads and writes.
 
-### Exact instructions when unblocked
+### Exact instructions
 
-1. In Firebase Console, open **Firestore Database** and choose **Create database**.
-2. Select **Production mode** and choose the database location that best fits the intended users. Firestore's location cannot be changed after creation; record the selected region in your project notes. Do not start with open/test rules.
-3. Open **Firestore Database → Rules** and publish the exact reviewed contents of the repository's `firestore.rules`, or follow Codex's Firebase CLI command if deployment through the CLI is selected.
-4. The initial design uses a direct document read/write and needs no composite index.
-5. Do not add an Admin SDK service-account key to the browser app, repository, or chat. The web client must be protected by Authentication and Firestore Security Rules.
+1. In Firebase Console, open **Firestore Database** (if Firestore is not yet enabled on the existing project, enable it in **Production mode**).
+2. Open **Firestore Database → Rules** and publish the exact reviewed contents of the repository's `firestore.rules` (or run `firebase deploy --only firestore:rules` after `firebase login` and `firebase use <your-project-id>`).
+3. The initial design uses a direct document read/write and needs no composite index.
+4. Do not add an Admin SDK service-account key to the browser app, repository, or chat. The web client must be protected by Authentication and Firestore Security Rules.
 
 **Required values:** Select a Firestore location and publish the checked-in `firestore.rules` contents. The initial path is `users/{uid}/guides/FFIX-Guide`; no composite index is required. Never use `allow read, write: if true` in production.
 **Depends on:** Task 3 and Codex's tested `firestore.rules` and schema.
@@ -1062,8 +1061,8 @@ The preceding B01 cutoff slice links all 133 missable warnings to 85 cutoff wind
 
 ## 6. Configure production web-app values in GitHub Actions
 
-**Priority:** Required if the deployed cloud-enabled app reads Firebase config at build time  
-**Status:** Blocked pending the Firebase project, web app, and repository setup
+**Priority:** Required for cloud-enabled deployment
+**Status:** Ready for User (wire existing project's Web App config)
 **Purpose:** The Pages build needs the same Firebase web app config used in local development. These values are public client configuration, not private credentials.
 
 ### Exact instructions when unblocked

@@ -984,11 +984,23 @@ try {
   await synthSearch.fill("Cotton Robe");
   const synthMatches = await uxPage.locator(".synthesis-recipe-entry").count();
   const synthHasCottonRobe = await uxPage.locator(".synthesis-recipe-name strong").getByText("Cotton Robe", { exact: true }).count() === 1;
+  await uxPage.locator(".shop-reference-index.reference-lazy-section > summary").click();
+  await uxPage.getByRole("searchbox", { name: "Search shops, auction lots, or items for sale" }).waitFor({ state: "visible" });
+  await uxPage.locator(".shop-reference-index .synthesis-recipe-entry").first().waitFor({ state: "visible" });
+  const shopGroupCount = await uxPage.locator(".shop-reference-index .synthesis-recipe-entry").count();
+  await uxPage.locator(".treasure-reference-index.reference-lazy-section > summary").click();
+  await uxPage.getByRole("searchbox", { name: "Search chests and field pickups by item, location, or chapter" }).waitFor({ state: "visible" });
+  const treasureGroupCount = await uxPage.locator(".treasure-reference-index .synthesis-recipe-entry").count();
+  await uxPage.locator(".ragtime-reference-index.reference-lazy-section > summary").click();
+  const ragtimeSearch = uxPage.getByRole("searchbox", { name: "Search Ragtime Mouse quiz statements" });
+  await ragtimeSearch.waitFor({ state: "visible" });
+  await ragtimeSearch.fill("Berkmea");
+  const ragtimeMatches = await uxPage.locator(".ragtime-quiz-row").count();
   const uxLayout = await uxPage.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
   const uxChecksPass = missableFilteredCount >= 1 && missableFilteredCount < 10 && topbarSearchAfterJump === "" && expandedWalkthroughChapters === 1 &&
-    achFilteredCount >= 1 && achFilteredCount <= 5 && synthMatches >= 1 && synthHasCottonRobe && uxLayout.document <= uxLayout.viewport;
+    achFilteredCount >= 1 && achFilteredCount <= 5 && synthMatches >= 1 && synthHasCottonRobe && shopGroupCount >= 40 && treasureGroupCount >= 20 && ragtimeMatches === 1 && uxLayout.document <= uxLayout.viewport;
   if (!uxChecksPass) failureCount += 1;
-  console.log(JSON.stringify({ route: "ux-filters-synthesis-and-chapter-jump", width: 320, uxChecksPass, missableFilteredCount, topbarSearchAfterJump, expandedWalkthroughChapters, achFilteredCount, synthMatches, synthHasCottonRobe, ...uxLayout }));
+  console.log(JSON.stringify({ route: "ux-filters-synthesis-shops-treasures-ragtime", width: 320, uxChecksPass, missableFilteredCount, topbarSearchAfterJump, expandedWalkthroughChapters, achFilteredCount, synthMatches, synthHasCottonRobe, shopGroupCount, treasureGroupCount, ragtimeMatches, ...uxLayout }));
   await uxPage.close();
 
 

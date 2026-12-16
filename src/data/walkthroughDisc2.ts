@@ -807,7 +807,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "return-lindblum-third-jewel-ate",
             kind: "cutoff",
             text: "Before talking to the man by the fountain, leave the shop square through its south exit to trigger The Third Jewel ATE. View it before returning to the shops.",
-            detail: "This is the ATE to initiate manually on the return visit. Guides list two more scenes that play automatically during the departure sequence; the 79-of-80 target is verified, while their full-game route mapping remains in progress.",
+            detail: "This is the ATE to initiate manually on the return visit. Guides list two more scenes that play automatically during the departure sequence; all 80 eligible Movie Critic scenes are tracked in the ATE Tracker.",
             objectiveIds: ["disc-2.return-to-lindblum.ates"],
           },
         ],
