@@ -2,7 +2,9 @@
 
 - **As of:** 2026-12-16
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Friendly Mu and Garuda HP conflict boundary (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 883 sources)
+- **Latest content/QA milestone:** Friendly Yan HP conflict boundary (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 883 sources)
+
+**Latest B04 Friendly Yan HP reconciliation (2026-12-16):** Modeled Friendly Yan's direct 65,535 HP (Final Fantasy Wiki/OpaTil) versus 0 HP (Jinsoku) form-specific conflict while preserving Cour89's blank-HP note. Both values remain disputed, leaving 0 non-AP baseline single-source stats; no Rosetta Ring loot provenance, hostile Yan data, or release claim was added.
 
 **Latest B04 Friendly Yeti MP reconciliation (2026-12-16):** Modeled the already direct Drslice 65 MP versus GameFAQs/Final Fantasy Wiki/OpaTil 265 MP form-specific conflict. Both values remain disputed; no hostile data, reward provenance, or release claim was added.
 

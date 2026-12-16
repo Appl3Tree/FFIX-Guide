@@ -267,7 +267,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-friendly-monsters",
       "cour89-friendly-yan",
       "jinsoku-friendly-yan",
-      "ffwiki-yan"
+      "ffwiki-yan",
+      "opatil-friendly-creature-stats"
     ],
     "encounterIds": [
       "encounter.aerial-exploration.vile-island-friendly-yan"

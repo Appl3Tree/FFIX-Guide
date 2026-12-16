@@ -20414,6 +20414,15 @@ if (!gameItems.some((item) => item.id === "game-item.rosetta-ring" &&
   !rosettaRingFinalPrepStep?.detail?.includes("Buy/Synth total 13")) {
   errors.push("Rosetta Ring must link its Mountain Crack, Stellazzio, Friendly Yan, and Disc IV synthesis routes, preserve the Friendly Yan drop/gift distinction, and record its targets, abilities, and walkthrough checkpoints.");
 }
+const friendlyYan = enemyRecords.find((enemy) => enemy.id === "enemy.friendly-yan");
+if (!friendlyYan || friendlyYan.kind !== "friendly" ||
+  !hasDisputedStatValues(friendlyYan, "HP", [65535, 0]) ||
+  !friendlyYan.stats.find((stat) => stat.field === "HP" && stat.value === 65535)?.sourceIds.includes("opatil-friendly-creature-stats") ||
+  !friendlyYan.stats.find((stat) => stat.field === "HP" && stat.value === 0)?.sourceIds.includes("jinsoku-friendly-yan") ||
+  friendlyYan.steals.length !== 0 || friendlyYan.drops.length !== 0 ||
+  !friendlyYan.routeObjectiveIds.includes("disc-3.aerial-exploration.friendly-yan")) {
+  errors.push("Friendly Yan must preserve its 65,535/0 HP source conflict with OpaTil and Jinsoku provenance and remain separate from ordinary loot.");
+}
 const coralRingPaths = itemAcquisitionPaths.filter((path) => path.itemId === "game-item.coral-ring");
 const coralRingSynthesisPaths = coralRingPaths.filter((path) => path.method === "synthesis");
 const coralRingRecipe = synthesisRecipes.find((recipe) => recipe.id === "synthesis-recipe.coral-ring");

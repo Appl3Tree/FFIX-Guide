@@ -1984,7 +1984,7 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
   const newWikiOnlyClaims = claims.filter(({ enemy }) => newlyAddedWikiOnlyEnemyIds.has(enemy.id));
   const grouped = Object.fromEntries(Object.entries(Object.groupBy(baselineClaims, ({ enemy }) => `${enemy.kind}:${enemy.chapterId.split(".")[0]}`))
     .map(([key, entries]) => [key, entries.length]));
-  assert.equal(baselineClaims.length, 42);
+  assert.equal(baselineClaims.length, 41);
   assert.equal(newWikiOnlyClaims.length, 5);
   assert.ok(newWikiOnlyClaims.every(({ stat }) => stat.sourceIds.length === 1 && stat.sourceIds[0].startsWith("ffwiki-")));
   const ringLeader = enemyRecords.find((entry) => entry.id === "enemy.ring-leader");
@@ -2029,10 +2029,10 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
     assert.equal(claim?.verification, "cross-checked", `enemy.friendly-yan ${field}`);
     assert.deepEqual(claim?.sourceIds, ["ffwiki-yan", "cour89-friendly-yan", "jinsoku-friendly-yan"]);
   }
-  const friendlyYanHp = friendlyYan?.stats.find((entry) => entry.field === "HP");
-  assert.equal(friendlyYanHp?.value, 65535);
-  assert.equal(friendlyYanHp?.verification, "single-source");
-  assert.deepEqual(friendlyYanHp?.sourceIds, ["ffwiki-yan"]);
+  const friendlyYanHp = friendlyYan?.stats.find((entry) => entry.field === "HP" && entry.value === 65535);
+  assert.equal(friendlyYanHp?.verification, "disputed");
+  assert.deepEqual(friendlyYanHp?.sourceIds, ["ffwiki-yan", "opatil-friendly-creature-stats"]);
+  assert.ok(friendlyYan?.stats.some((entry) => entry.field === "HP" && entry.value === 0 && entry.verification === "disputed" && entry.sourceIds.includes("jinsoku-friendly-yan")));
   assert.match(friendlyYan?.notes.join(" ") ?? "", /Jinsoku lists 0.*Cour89 leaves the field blank/s);
   const armodullahan = enemyRecords.find((entry) => entry.id === "enemy.armodullahan");
   for (const [field, value] of [["level", 13], ["MP", 4598], ["Gil", 474]]) {
@@ -2046,7 +2046,6 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
   assert.deepEqual(grouped, {
     "ordinary:disc-1": 23,
     "ordinary:disc-2": 11,
-    "friendly:disc-3": 1,
     "ordinary:disc-3": 5,
     "ordinary:disc-4": 2,
   });
@@ -2061,9 +2060,7 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
     assert.equal(claim?.verification, "cross-checked", `${enemyId} AP`);
     assert.ok(claim?.sourceIds.includes("rpgclassics-friendly-monsters"), `${enemyId} AP omits RPGClassics`);
   }
-  assert.deepEqual(baselineClaims.filter(({ stat }) => stat.field !== "AP").map(({ enemy, stat }) => `${enemy.id}:${stat.field}=${stat.value}`).sort(), [
-    "enemy.friendly-yan:HP=65535",
-  ]);
+  assert.deepEqual(baselineClaims.filter(({ stat }) => stat.field !== "AP").map(({ enemy, stat }) => `${enemy.id}:${stat.field}=${stat.value}`).sort(), []);
 });
 
 

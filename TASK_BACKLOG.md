@@ -2,6 +2,8 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** Registered the archived FFSKY/Etoh-21 route and surfaced its explicit optional-ATE skip instruction as route-specific compatibility evidence. Its goal is only the under-12-hour sword; do not treat it as a full-ATE incompatibility proof or an alternate stat-path schedule.
 
+**Latest B04 Friendly Yan HP reconciliation (2026-12-16):** Final Fantasy Wiki/OpaTil's 65,535 HP and Jinsoku's 0 HP are separate disputed Friendly Yan claims (Cour89 leaves HP blank), clearing the last non-AP baseline single-source stat; no loot, reward, or form scope changed.
+
 **Latest B04 Friendly Yeti MP reconciliation (2026-12-16):** Drslice's 65 MP and GameFAQs/Final Fantasy Wiki/OpaTil's 265 MP are separate disputed Friendly Yeti claims; no loot or form scope changed.
 
 **Latest B04 Friendly Mu/Garuda HP reconciliation (2026-12-16):** Added OpaTil's 65,535-HP friendly-form alternatives only. Friendly Mu preserves 78/0/65,535; Friendly Garuda preserves 6,583/65,535. Do not import template drops or hostile data.

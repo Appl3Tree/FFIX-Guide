@@ -1,3 +1,7 @@
+## Friendly Yan HP reconciliation (2026-12-16)
+
+- OpaTil's directly read Friendly Creature stat list corroborates Final Fantasy Wiki's 65,535 HP for Friendly Yan, while Jinsoku reports 0 HP and Cour89 leaves HP blank. Both form-specific figures are modeled as disputed; no hostile-form, Rosetta Ring KO-drop, or release behavior is inferred.
+
 ## Friendly Yeti MP reconciliation (2026-12-16)
 
 - Drslice's direct Friendly Yeti table reports 65 MP, while GameFAQs, Final Fantasy Wiki, and OpaTil report 265. Both form-specific values are modeled as disputed; no hostile-form, reward, or release behavior is inferred.

@@ -2,6 +2,8 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** The advanced-route view now distinguishes one published sword-only route's optional-ATE skip policy from a general Excalibur II requirement. Movie Critic and release-timer compatibility remain unresolved. Total sources: 873.
 
+**Latest B04 Friendly Yan HP reconciliation (2026-12-16):** Friendly Yan's direct 65,535 (Final Fantasy Wiki/OpaTil) versus 0 (Jinsoku) HP conflict is now structured and disputed, leaving zero non-AP baseline single-source stats; Rosetta Ring gift provenance and release scope are unchanged.
+
 **Latest B04 Friendly Yeti MP reconciliation (2026-12-16):** The direct 265/65 Friendly Yeti MP conflict is now structured and disputed; no reward or release behavior changed.
 
 **Latest B04 Friendly Mu/Garuda HP reconciliation (2026-12-16):** Friendly Mu and Garuda now preserve OpaTil's 65,535-HP alternatives as disputed source claims beside their existing values. No loot or version claim changed.
