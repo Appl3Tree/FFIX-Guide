@@ -29,6 +29,12 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/79143/memoria-final-stretch"
   },
   {
+    "id": "ffsky-etoh-excalibur-ii",
+    "title": "Excalibur II acquisition complete route",
+    "publisher": "FFSKY",
+    "url": "https://web.archive.org/web/20220811195951/http://www.ffsky.com/article/bc5739_a592.aspx"
+  },
+  {
     "id": "gamefaqs-memoria-71891",
     "title": "Memoria — Disc IV walkthrough",
     "publisher": "GameFAQs",

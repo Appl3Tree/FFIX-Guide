@@ -4992,6 +4992,15 @@ if (!excaliburAteCompatibility
   || !excaliburAteCompatibility.sourceLinks.some((link) => link.sourceId === "gamefaqs-perfect-game-41181")) {
   errors.push("Excalibur II ATE compatibility must retain the source's unknown path mapping, mutually exclusive scenes, and source link.");
 }
+const etohAteSkipCompatibility = excalibur2CollectionCompatibility.find((note) => note.id === "etoh-ate-skip-policy");
+if (!etohAteSkipCompatibility
+  || !/sole objective is to obtain Excalibur II within 12 hours/i.test(etohAteSkipCompatibility.detail)
+  || !/skip optional ATEs/i.test(etohAteSkipCompatibility.detail)
+  || !/does not prove every Excalibur II route must skip optional ATEs/i.test(etohAteSkipCompatibility.detail)
+  || !etohAteSkipCompatibility.sourceIds.includes("ffsky-etoh-excalibur-ii")
+  || !etohAteSkipCompatibility.sourceLinks.some((link) => link.sourceId === "ffsky-etoh-excalibur-ii")) {
+  errors.push("The Etoh-21 Excalibur II compatibility note must scope its ATE-skip policy to that source route without generalizing it.");
+}
 for (const note of excalibur2CollectionCompatibility) {
   const linkedSourceIds = new Set(note.sourceLinks.map((link) => link.sourceId));
   if (note.sourceIds.some((sourceId) => !sources.some((source) => source.id === sourceId) || !linkedSourceIds.has(sourceId))) {

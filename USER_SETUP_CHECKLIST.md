@@ -1,3 +1,5 @@
+**Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** No owner setup changed. Added an archived published source boundary only; no gameplay, FFIX, or CrossOver access occurred.
+
 **Latest B11 GitHub Pages Actions deployment (2026-12-16):** GitHub Pages is publishing successfully from Actions. Run `49714641268` completed build/upload/deploy and the deployed URL returned the guide. No owner Firebase/Auth setup changed; production sync acceptance remains open.
 
 **Latest B04 Cour89 Ice Cavern boss stat cross-check (2026-12-15):** No owner setup changed. Compared published source tables only; no gameplay, FFIX, or CrossOver access occurred.

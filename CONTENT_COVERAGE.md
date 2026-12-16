@@ -1,3 +1,5 @@
+**Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** The advanced-route view now distinguishes one published sword-only route's optional-ATE skip policy from a general Excalibur II requirement. Movie Critic and release-timer compatibility remain unresolved. Total sources: 873.
+
 **Latest B11 GitHub Pages Actions deployment (2026-12-16):** GitHub Pages build, artifact upload, deployment, and deployed-root surface are verified for `dd584d995a` (run `49714641268`). Content coverage remains partial: 191 audit warnings; Firebase production behavior is separate. Total sources: 872.
 
 **Latest B04 Cour89 Ice Cavern boss stat cross-check (2026-12-15):** Three formerly single-source Ice Cavern boss scalar alternatives now have direct Cour89 support. Loot tier, version, and gameplay boundaries remain explicit. Total sources: 872.

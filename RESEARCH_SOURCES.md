@@ -1,3 +1,9 @@
+## Etoh-21 Excalibur II optional-ATE policy (2026-12-16)
+
+- An archived FFSKY Chinese publication credits Etoh-21's historical GameFAQs route and says its sole objective is obtaining Excalibur II within 12 hours; it directs the player to skip optional ATEs.
+- This supports only that route's goal and ATE policy. It is not independent validation of Atomos199's exact checkpoints, evidence that all Excalibur II runs must skip ATEs, or a mapping to Movie Critic/stat paths.
+- The source is PlayStation-era route guidance with no verified PAL, remaster, or live-game timer behavior.
+
 ## Ice Cavern boss stat cross-check (2026-12-15)
 
 - Cour89's Black Waltz 1 page lists 339 Gil; its Sealion page lists 0 AP and 0 Gil. Each exactly matches the relevant GameFAQs source alternative.

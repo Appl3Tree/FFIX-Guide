@@ -43,6 +43,17 @@ export const excalibur2CollectionCompatibility: ExcaliburCollectionCompatibility
     }],
   },
   {
+    id: "etoh-ate-skip-policy",
+    label: "Etoh-21 route's optional-ATE policy",
+    detail: "An archived FFSKY publication of Etoh-21's Excalibur II route states that its sole objective is to obtain Excalibur II within 12 hours and directs the player to skip optional ATEs. This establishes that source's route is not a Movie Critic or full-ATE itinerary; it does not prove every Excalibur II route must skip optional ATEs, identify a compatible stat path, or validate a release's timer behavior.",
+    sourceIds: ["ffsky-etoh-excalibur-ii"],
+    sourceLinks: [{
+      sourceId: "ffsky-etoh-excalibur-ii",
+      url: "https://web.archive.org/web/20220811195951/http://www.ffsky.com/article/bc5739_a592.aspx",
+      label: "FFSKY archive — Etoh-21 Excalibur II route",
+    }],
+  },
+  {
     id: "combined-jump-rope",
     label: "Combined timer budget and Jump Rope",
     detail: "The Combined route reports 7:08 of buffer, while the same FAQ budgets eight minutes for the 1,000-jump Disc I branch: adding it before Excalibur II would put that published margin 0:52 over the cutoff if the other targets are unchanged. The FAQ also budgets 1:30 for the 50-jump letter threshold and lists the King of Jump Rope as an endgame task; GameFAQs' Jump Rope page says the minigame returns on Disc III or later. For a Combined run that wants Kupo's letter, target 51 jumps on Disc I to satisfy the guide's disputed threshold sources, then pursue 1,000 jumps after Excalibur II. This preserves the letter and key item route but not a clean first-attempt 1,000-jump record; the source's alternative ranking plan uses three 1,000-jump results. The 0:52 comparison is arithmetic from published targets, not a live timing result or proof that no time can be recovered elsewhere.",

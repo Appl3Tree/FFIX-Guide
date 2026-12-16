@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createDefaultLibrary, deleteProfile, isProfileNameAvailable, mergeMarks, normalizeLibrary, objectiveAppliesToProfile, parseProgressBackup, renameProfile, setMark, setWarningAcknowledgement } from "../src/domain/progress.ts";
-import { excalibur2Checkpoints, excalibur2StatPathBudgets, EXCALIBUR_II_CUTOFF_SECONDS, formatClock, parseClock } from "../src/data/excalibur2.ts";
+import { excalibur2Checkpoints, excalibur2CollectionCompatibility, excalibur2StatPathBudgets, EXCALIBUR_II_CUTOFF_SECONDS, formatClock, parseClock } from "../src/data/excalibur2.ts";
 import { guideAreas, objectiveCategories, objectives } from "../src/data/guide.ts";
 import { walkthroughChapters as disc1WalkthroughChapters } from "../src/data/walkthroughDisc1.ts";
 import { walkthroughChapters } from "../src/data/walkthroughDisc3.ts";
@@ -215,6 +215,20 @@ test("Excalibur II stat-path budgets reconcile without inventing alternate split
     assert.equal(pickupTarget + budget.extraDetourSeconds + budget.bufferSeconds, EXCALIBUR_II_CUTOFF_SECONDS);
     if (budget.checkpointSchedule === "baseline-reference-only") assert.match(budget.note, /no per-checkpoint offsets/i);
   }
+});
+
+test("Etoh-21's Excalibur II route scopes optional ATE skipping to its own 12-hour plan", () => {
+  const note = excalibur2CollectionCompatibility.find((entry) => entry.id === "etoh-ate-skip-policy");
+  assert.ok(note);
+  assert.match(note.detail, /sole objective is to obtain Excalibur II within 12 hours/);
+  assert.match(note.detail, /skip optional ATEs/);
+  assert.match(note.detail, /does not prove every Excalibur II route must skip optional ATEs/);
+  assert.deepEqual(note.sourceIds, ["ffsky-etoh-excalibur-ii"]);
+  assert.deepEqual(note.sourceLinks, [{
+    sourceId: "ffsky-etoh-excalibur-ii",
+    url: "https://web.archive.org/web/20220811195951/http://www.ffsky.com/article/bc5739_a592.aspx",
+    label: "FFSKY archive — Etoh-21 Excalibur II route",
+  }]);
 });
 
 test("Excalibur II walkthrough gives sourced EXP recipients for stat-path branches", () => {

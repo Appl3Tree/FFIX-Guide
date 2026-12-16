@@ -2,11 +2,12 @@
 
 - **As of:** 2026-12-16
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Verified GitHub Pages Actions deployment (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 872 sources)
+- **Latest content/QA milestone:** Etoh-21 Excalibur II ATE-policy boundary (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 873 sources)
+
+**Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** Added an archived FFSKY publication of Etoh-21's PlayStation-era route. It explicitly targets only the under-12-hour sword and directs players to skip optional ATEs. The challenge view now identifies this as that source's policy—not proof every Excalibur II route must skip ATEs or a compatible Movie Critic/stat-path schedule. PAL/remaster timer behavior remains unverified.
 
 **Latest B11 GitHub Pages Actions deployment (2026-12-16):** Fixed the stale ability-index test expectation and pushed `dd584d995a`. GitHub Actions run `49714641268` passed checkout, `npm ci`, lint, all 341 unit tests, production build, `upload-pages-artifact`, and `deploy-pages`. The deployed URL returns the Playthrough Setup surface. The workflow’s public Firebase variables remain optional; production Firebase/Auth/multi-device behavior is outside this deployment verification.
 
-**Latest B11 GitHub Pages Actions repair (2026-12-16):** The Actions workflow is configured for GitHub Pages and has the required checkout, Node, install, lint, test, production-build, artifact-upload, and non-PR deploy sequence. Its `a2ba62e` run failed at `npm test` before build because the ability-index regression expected obsolete three-field records while the canonical generated index includes `verification` and optional `sourceConflict`. Updated the test to mirror the generator; next `main` run must confirm artifact upload and Pages deployment.
 
 
 

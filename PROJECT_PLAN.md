@@ -1,3 +1,5 @@
+**Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** An archived FFSKY publication explicitly skips optional ATEs for its sword-only 12-hour route. Added a source-scoped compatibility note; it does not generalize to every Excalibur II path, resolve Movie Critic compatibility, or establish PAL/remaster timer behavior. Total sources: 873.
+
 **Latest B11 GitHub Pages Actions deployment (2026-12-16):** Verified remote workflow run `49714641268` on `dd584d995a`: checkout, install, lint, all 341 tests, build, Pages artifact upload, and deploy all passed. The public URL returned the Playthrough Setup surface. Production Firebase configuration/Auth and multi-device acceptance remain separate open work.
 
 **Latest B04 Cour89 Ice Cavern boss stat cross-check (2026-12-15):** Individual Cour89 pages independently match Black Waltz 1's 339-Gil and Sealion's 0-AP/0-Gil GameFAQs alternatives. Conflicting Final Fantasy Wiki values remain disputed; Cour89's numeric loot ordering is not mapped onto GameFAQs rarity labels or used to assert release parity. Total sources: 872.
