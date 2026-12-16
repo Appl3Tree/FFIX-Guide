@@ -1,3 +1,5 @@
+**Latest B04 Cour89 late-boss HP cross-check (2026-12-15):** Cour89 independently matches the GameFAQs higher Lani 5,709, Nova Dragon 54,941, and Trance Kuja 55,536 HP alternatives. The competing lower reports remain disputed; Cour89's non-PlayStation scope does not establish release parity.
+
 **Latest B04 Cour89 Zorn/Thorn HP cross-check (2026-12-15):** Cour89 independently matches the GameFAQs higher Zorn 4,897 and Thorn 2,985 HP alternatives. Their one-point lower source reports remain disputed; Cour89's non-PlayStation scope does not establish release parity.
 
 **Latest B04 Cour89 Pandemonium HP cross-check (2026-12-15):** Cour89 independently matches the GameFAQs higher HP values—Silver Dragon 24,056, Garland 40,729, and Kuja 42,383—without resolving their competing source claims. Its current non-PlayStation platform label limits this to source-reported cross-platform evidence, not verified parity.

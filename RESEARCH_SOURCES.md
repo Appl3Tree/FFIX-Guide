@@ -1,3 +1,9 @@
+## Late-boss higher-HP conflict cross-check (2026-12-15)
+
+- Cour89's numbered index lists Lani 5,709 HP (#083), Nova Dragon 54,941 (#178), and Trance Kuja 55,536 (#196), exactly matching the respective GameFAQs higher alternatives.
+- Added Cour89 only to those matching alternatives. The competing 5,708/54,940/55,535 claims remain disputed and retain their own source links.
+- Cour89 labels PS4/Switch/Xbox One/Steam/iOS/Android coverage. This is published-source comparison only; no direct gameplay or release-parity validation occurred.
+
 ## Zorn and Thorn higher-HP conflict cross-check (2026-12-15)
 
 - Cour89's numbered index lists Zorn 4,897 HP (#074) and Thorn 2,985 HP (#075), exactly matching GameFAQs' higher alternatives.

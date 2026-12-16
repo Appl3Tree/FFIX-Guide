@@ -3458,7 +3458,7 @@ const fossilRooEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.fossil-roo.lani"],
     stats: [
       ...crossCheckedStats([["level", 19], ["MP", 4802], ["EXP", 0], ["AP", 0], ["Gil", 0]], [...laniStatSources, "ffwiki-lani-boss"]),
-      { field: "HP", value: 5709, sourceIds: ["gamefaqs-journey-to-outer-continent-71891"], verification: "disputed" },
+      { field: "HP", value: 5709, sourceIds: ["gamefaqs-journey-to-outer-continent-71891", "cour89-monster-index"], verification: "disputed" },
       { field: "HP", value: 5708, sourceIds: ["gamefaqs-boss-guide-31490", "ffwiki-lani-boss"], verification: "disputed" },
     ],
     steals: [
@@ -5172,7 +5172,7 @@ const iifaTreeEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.iifa-tree.nova-dragon"],
     stats: [
       ...crossCheckedStats([["level", 67], ["MP", 9999], ["EXP", 0], ["AP", 13], ["Gil", 9506]], ["gamefaqs-second-battle-iifa-tree-71891", "ffwiki-nova-dragon"]),
-      { field: "HP", value: 54941, sourceIds: ["gamefaqs-second-battle-iifa-tree-71891"], verification: "disputed" },
+      { field: "HP", value: 54941, sourceIds: ["gamefaqs-second-battle-iifa-tree-71891", "cour89-monster-index"], verification: "disputed" },
       { field: "HP", value: 54940, sourceIds: ["jegged-memoria-nova-dragon", "ffwiki-nova-dragon"], verification: "disputed" },
     ],
     steals: [
@@ -5857,7 +5857,7 @@ const finalBattleEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.final-battle.trance-kuja"],
     stats: [
       { field: "level", value: 76, sourceIds: [...finalBattleStatsSources, "ffwiki-trance-kuja"], verification: "cross-checked" },
-      { field: "HP", value: 55536, sourceIds: ["gamefaqs-the-final-battle-71891"], verification: "disputed" },
+      { field: "HP", value: 55536, sourceIds: ["gamefaqs-the-final-battle-71891", "cour89-monster-index"], verification: "disputed" },
       { field: "HP", value: 55535, sourceIds: ["jegged-kuja-necron-final-showdown", "ffwiki-trance-kuja"], verification: "disputed" },
       ...crossCheckedStats([["MP", 9999], ["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-the-final-battle-71891", "ffwiki-trance-kuja"]),
     ],

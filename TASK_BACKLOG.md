@@ -1,3 +1,5 @@
+**Latest B04 Cour89 late-boss HP cross-check (2026-12-15):** Added Cour89 numbered-index corroboration to GameFAQs' Lani 5,709, Nova Dragon 54,941, and Trance Kuja 55,536 HP alternatives. All retain `disputed` status alongside their lower alternatives, and the source stays stat-only rather than leaking into loot provenance.
+
 **Latest B04 Cour89 Zorn/Thorn HP cross-check (2026-12-15):** Added Cour89 numbered-index corroboration to GameFAQs' Zorn 4,897 and Thorn 2,985 HP alternatives. Both retain `disputed` status alongside the 4,896/2,984 alternatives, and the source stays stat-only rather than leaking into loot provenance.
 
 **Latest B04 Cour89 Pandemonium HP cross-check (2026-12-15):** Added Cour89 numbered-index corroboration to the three GameFAQs higher HP alternatives in Pandemonium: Silver Dragon 24,056, Garland 40,729, and Kuja 42,383. All remain `disputed`; no alternative HP report, platform scope, or strategy was collapsed.

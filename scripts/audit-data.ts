@@ -19054,9 +19054,13 @@ const cour89HigherHpExpectations = [
   ["enemy.kuja", 42383, "gamefaqs-portal-to-another-world-71891"],
   ["enemy.zorn", 4897, "gamefaqs-return-to-alexandria-71891"],
   ["enemy.thorn", 2985, "gamefaqs-return-to-alexandria-71891"],
+  ["enemy.lani", 5709, "gamefaqs-journey-to-outer-continent-71891"],
+  ["enemy.nova-dragon", 54941, "gamefaqs-second-battle-iifa-tree-71891"],
+  ["enemy.trance-kuja", 55536, "gamefaqs-the-final-battle-71891"],
 ] as const;
 if (
-  !sources.find((source) => source.id === "cour89-monster-index")?.notes.includes("higher Zorn 4,897 (#074) and Thorn 2,985 (#075) alternatives") ||
+  !sources.find((source) => source.id === "cour89-monster-index")?.notes.includes("Zorn 4,897 (#074), Thorn 2,985 (#075), Lani 5,709 (#083)") ||
+  !sources.find((source) => source.id === "cour89-monster-index")?.notes.includes("Lani 5,709 (#083), Nova Dragon 54,941 (#178), and Trance Kuja 55,536 (#196)") ||
   cour89HigherHpExpectations.some(([enemyId, value, gamefaqsSourceId]) => {
     const claim = enemyRecords.find((enemy) => enemy.id === enemyId)?.stats.find((stat) => stat.field === "HP" && stat.value === value);
     return claim?.verification !== "disputed" || !claim.sourceIds.includes(gamefaqsSourceId) || !claim.sourceIds.includes("cour89-monster-index");

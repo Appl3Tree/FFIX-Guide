@@ -1,3 +1,5 @@
+**Latest B04 Cour89 late-boss HP cross-check (2026-12-15):** Three previously single-source higher boss HP alternatives now have exact Cour89 support. Their conflicts and cross-platform scope remain explicit; total sources remain 870.
+
 **Latest B04 Cour89 Zorn/Thorn HP cross-check (2026-12-15):** Two previously single-source higher Disc II boss HP alternatives now have exact Cour89 support. The conflict and cross-platform scope remain explicit; total sources remain 870.
 
 **Latest B04 Cour89 Pandemonium HP cross-check (2026-12-15):** Three previously single-source higher Pandemonium HP alternatives now have exact Cour89 support. Conflicts remain explicit; total sources remain 870 and no direct gameplay or version-parity claim was added.

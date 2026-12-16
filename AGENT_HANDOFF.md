@@ -2,11 +2,12 @@
 
 - **As of:** 2026-12-05
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Cour89 Zorn/Thorn HP conflict cross-check (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 870 sources)
+- **Latest content/QA milestone:** Cour89 late-boss HP conflict cross-check (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 870 sources)
+
+**Latest B04 Cour89 late-boss HP cross-check (2026-12-15):** Cour89's numbered index independently matches the GameFAQs higher HP alternatives for Lani (5,709), Nova Dragon (54,941), and Trance Kuja (55,536). The competing 5,708/54,940/55,535 reports remain disputed. Cour89's current non-PlayStation platform label confines this to source comparison, not verified release parity or gameplay.
 
 **Latest B04 Cour89 Zorn/Thorn HP cross-check (2026-12-15):** Cour89's numbered index independently matches GameFAQs' higher Zorn (4,897) and Thorn (2,985) HP alternatives. The one-point lower Jegged/older GameFAQs Boss Guide/Final Fantasy Wiki reports remain disputed. Cour89's current non-PlayStation platform label confines this to source comparison, not verified release parity or gameplay.
 
-**Latest B04 Cour89 Pandemonium HP cross-check (2026-12-15):** Cour89's numbered index independently matches GameFAQs' disputed higher HP reports for Silver Dragon (24,056), Garland (40,729), and Kuja (42,383). The conflicting 24,055/40,728/42,382 and EliteGrindLab higher alternatives remain separate disputed claims. Cour89 labels current non-PlayStation platforms, so this is source-reported cross-platform comparison—not verified release parity or gameplay.
 
 
 

@@ -1305,6 +1305,22 @@ test("Cour89 corroborates GameFAQs' higher Zorn and Thorn HP alternatives withou
   }
 });
 
+test("Cour89 corroborates GameFAQs' higher Lani, Nova Dragon, and Trance Kuja HP alternatives", () => {
+  const expectations = [
+    ["enemy.lani", 5709, "gamefaqs-journey-to-outer-continent-71891"],
+    ["enemy.nova-dragon", 54941, "gamefaqs-second-battle-iifa-tree-71891"],
+    ["enemy.trance-kuja", 55536, "gamefaqs-the-final-battle-71891"],
+  ];
+  for (const [enemyId, value, gamefaqsSourceId] of expectations) {
+    const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    const claim = enemy?.stats.find((entry) => entry.field === "HP" && entry.value === value);
+    assert.equal(claim?.verification, "disputed", `${enemyId} higher HP remains disputed`);
+    assert.ok(claim?.sourceIds.includes(gamefaqsSourceId));
+    assert.ok(claim?.sourceIds.includes("cour89-monster-index"));
+    assert.ok(!enemy?.sourceIds.includes("cour89-monster-index"), `${enemyId} keeps stat-only Cour89 evidence out of loot provenance`);
+  }
+});
+
 test("Final Fantasy Wiki cross-checks Memoria and final-battle core stats while preserving HP/Gil disagreements and absent fields", () => {
   const crossChecks = [
     ["enemy.maliris", "ffwiki-maliris", [["level", 72], ["MP", 3381], ["EXP", 0], ["AP", 10], ["Gil", 8532]]],
