@@ -2725,6 +2725,14 @@ export const sources = [
     notes: "Independent ordinary-enemy page reporting Level 6, 241 HP, 267 MP, 123 EXP, and 224 Gil, with no displayed AP. Corroborates the five displayed core stats; the existing 1 AP claim remains single-source.",
   },
   {
+    id: "opatil-bomb-prima-vista-stage",
+    title: "Bosses List 1 — Prima Vista Bomb",
+    publisher: "OpaTil FF9 Walkthrough and Strategy Guide",
+    url: "http://ff9.opatil.com/eng/data/boss01.html",
+    accessed: "2026-12-16",
+    notes: "Directly read boss-list row for the scripted Prima Vista Bomb: Level 1, 38 HP, 823 MP, 0 AP/EXP/Gil, Ice/Water/Wind weaknesses, and empty steal/drop/card slots. Used to corroborate only the five already modeled scalars and no-loot boundary; the 0-AP row is preserved as source evidence but not modeled because the existing Final Fantasy Wiki stage table leaves AP blank. The row does not establish targetability, release parity, or ordinary Bomb behavior.",
+  },
+  {
     id: "ffwiki-bomb-ix",
     title: "Bomb (Final Fantasy IX)",
     publisher: "Final Fantasy Wiki",

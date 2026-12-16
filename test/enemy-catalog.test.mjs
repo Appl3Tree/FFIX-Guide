@@ -128,7 +128,8 @@ test("remaining Steiner forms and stage Bomb keep form-specific loot and scripte
   assert.ok(stageBomb?.facts.find((fact) => fact.category === "attack" && fact.label === "Grow")?.sourceIds.includes("cour89-prima-vista"));
   assert.ok(stageBomb?.strategies[0]?.sourceIds.includes("cour89-steiner-final-stage"));
   assert.ok(stageBomb?.strategies[0]?.sourceIds.includes("cour89-prima-vista"));
-  assert.ok(stageBomb?.stats.every((claim) => claim.sourceIds.length === 1 && claim.sourceIds[0] === "ffwiki-bomb-ix"));
+  assert.ok(stageBomb?.stats.every((claim) => claim.verification === "cross-checked" && claim.sourceIds.includes("ffwiki-bomb-ix") && claim.sourceIds.includes("opatil-bomb-prima-vista-stage")));
+  assert.ok(stageBomb?.sourceIds.includes("opatil-bomb-prima-vista-stage"));
   for (const pathId of ["item-path.disc-1.alexandria.steiner-pole-room-leather-hat-steal", "item-path.disc-1.alexandria.steiner-pole-room-silk-shirt-steal"]) assert.ok(itemAcquisitionPaths.some((path) => path.id === pathId));
 });
 test("Prison Cage captive components remain non-loot Game Over targets", () => {
@@ -2061,7 +2062,7 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
   const grouped = Object.fromEntries(Object.entries(Object.groupBy(baselineClaims, ({ enemy }) => `${enemy.kind}:${enemy.chapterId.split(".")[0]}`))
     .map(([key, entries]) => [key, entries.length]));
   assert.equal(baselineClaims.length, 41);
-  assert.equal(newWikiOnlyClaims.length, 5);
+  assert.equal(newWikiOnlyClaims.length, 0);
   assert.ok(newWikiOnlyClaims.every(({ stat }) => stat.sourceIds.length === 1 && stat.sourceIds[0].startsWith("ffwiki-")));
   const ringLeader = enemyRecords.find((entry) => entry.id === "enemy.ring-leader");
   for (const [field, value] of [["level", 51], ["HP", 9569]]) {

@@ -1,3 +1,8 @@
+## OpaTil Prima Vista stage Bomb scalar cross-check (2026-12-16)
+
+- Directly read OpaTil's English and Japanese Bosses List 1 row for the scripted Bomb: Level 1, 38 HP, 823 MP, 0 AP/EXP/Gil, Ice/Water/Wind weaknesses, and no steals, drops, or card.
+- Linked OpaTil to the five already modeled scalar claims and no-loot boundary, removing the final FFWiki-only single-source stat claims. OpaTil's 0 AP is not modeled because Final Fantasy Wiki leaves the field blank; targetability and the three-Grow sequence remain separately sourced to Cour89.
+
 ## Cour89 second ordinary-enemy disputed scalar cross-check (2026-12-16)
 
 - Directly read Cour89 pages 042/087/111/144/143/152: Mandragora 344 MP, Cactuar Level 30, Desert Palace Ogre 996 MP, Cerberus 1,625 MP, Ahriman (matching the catalog's Veteran identity) 1,627 MP, and all three Mover component rows.

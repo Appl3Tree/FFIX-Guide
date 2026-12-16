@@ -2,6 +2,8 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** The advanced-route view now distinguishes one published sword-only route's optional-ATE skip policy from a general Excalibur II requirement. Movie Critic and release-timer compatibility remain unresolved. Total sources: 873.
 
+**Latest B04 OpaTil Prima Vista stage Bomb scalar cross-check (2026-12-16):** OpaTil independently corroborates all five modeled stage-Bomb scalars and empty loot, clearing the final FFWiki-only single-source stat claims. AP stays unmodeled and Cour89 remains behavior-only. Total sources: 911.
+
 **Latest B04 Cour89 second ordinary-enemy stat cross-check (2026-12-16):** Six direct pages corroborate Mandragora/Cactuar/Ogre/Cerberus/Veteran and component-specific Mover alternatives. Mover rows are matched by MP; formation AP ranges and source-specific labels remain uncollapsed. Total sources: 910.
 
 **Latest B04 Cour89 ordinary-enemy disputed stat cross-check (2026-12-16):** Six directly read pages corroborate eight disputed Carve Spider/Gigan Toad/Magic Vice/Jabberwock/Drakan/Stilva scalar alternatives. AP ranges, Gigan Toad A/B labels, loot provenance, and release boundaries remain explicit. Total sources: 904.

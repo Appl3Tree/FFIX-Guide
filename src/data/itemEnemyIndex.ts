@@ -1406,6 +1406,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "name": "Bomb (Prima Vista stage)",
     "sourceIds": [
       "ffwiki-bomb-ix",
+      "opatil-bomb-prima-vista-stage",
       "cour89-steiner-final-stage",
       "cour89-prima-vista"
     ],

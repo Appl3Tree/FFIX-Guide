@@ -2,7 +2,9 @@
 
 - **As of:** 2026-12-16
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Cour89 Mandragora/Cactuar/Ogre/Cerberus/Veteran/Mover scalar cross-check (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 910 sources)
+- **Latest content/QA milestone:** Prima Vista stage Bomb scalar cross-check (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 911 sources)
+
+**Latest B04 OpaTil Prima Vista stage Bomb scalar cross-check (2026-12-16):** OpaTil's directly read Bosses List 1 independently corroborates the scripted Bomb's Level 1, 38 HP, 823 MP, 0 EXP/Gil, weaknesses, and empty loot table. All five modeled scalars are now cross-checked, eliminating the final five FFWiki-only single-source stat claims. OpaTil's 0 AP stays unmodeled because Final Fantasy Wiki leaves AP blank; Cour89 remains behavior-only evidence for untargetability/three Grow actions. No ordinary Bomb or release claim was inferred. Total sources: 911.
 
 **Latest B04 Cour89 second ordinary-enemy stat cross-check (2026-12-16):** Directly read six more Cour89 pages (`042.php`, `087.php`, `111.php`, `144.php`, `143.php`, `152.php`), corroborating Mandragora 344 MP, Cactuar Level 30, Ogre 996 MP, Cerberus 1,625 MP, Veteran/Ahriman 1,627 MP, and component-specific Mover alternatives. Cour89's Mover menu rows crosswalk by MP: Left (2,062) supports 0 EXP/Gil, Middle (2,064) supports 7,353 HP, and Right (2,065) supports 3,677 HP and 0 EXP/Gil. AP ranges and Ahriman/Veteran labels remain source-specific; loot and release boundaries are unchanged. Total sources: 910.
 

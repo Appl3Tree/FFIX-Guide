@@ -19125,6 +19125,15 @@ if (
 ) {
   errors.push("Cour89 Ice Cavern boss tables must corroborate only their matching disputed scalar stats without changing loot-tier provenance.");
 }
+const stageBombScalarClaims = enemyRecords.find((enemy) => enemy.id === "enemy.bomb-prima-vista-stage");
+if (!stageBombScalarClaims ||
+  ![["level", 1], ["HP", 38], ["MP", 823], ["EXP", 0], ["Gil", 0]].every(([field, value]) =>
+    stageBombScalarClaims.stats.some((stat) => stat.field === field && stat.value === value && stat.verification === "cross-checked" &&
+      ["ffwiki-bomb-ix", "opatil-bomb-prima-vista-stage"].every((sourceId) => stat.sourceIds.includes(sourceId)))) ||
+  stageBombScalarClaims.stats.some((stat) => stat.field === "AP") ||
+  stageBombScalarClaims.steals.length !== 0 || stageBombScalarClaims.drops.length !== 0) {
+  errors.push("Prima Vista stage Bomb must cross-check its five modeled scalars against OpaTil while keeping blank-AP, no-loot, and form boundaries explicit.");
+}
 const cour89OrdinaryConflictExpectations = [
   ["enemy.carve-spider", "HP", 123, "ffwiki-carve-spider", "cour89-carve-spider"],
   ["enemy.gigan-toad-b", "EXP", 178, "ffwiki-gigan-toad", "cour89-gigan-toad-a"],
