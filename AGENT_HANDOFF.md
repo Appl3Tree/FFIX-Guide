@@ -2,7 +2,9 @@
 
 - **As of:** 2026-12-16
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** OpaTil early-boss conflict cross-check (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 911 sources)
+- **Latest content/QA milestone:** OpaTil late-boss conflict cross-check (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 912 sources)
+
+**Latest B04 OpaTil Bosses List 2 conflict cross-check (2026-12-16):** Directly read the late-boss table and attached it only to matching disputed alternatives: Silver Dragon 34,055 HP, Kraken 59,496 HP, and Kraken 8,628 Gil. OpaTil's separate Valia Pira 22,119 HP matches neither modeled 12,120 nor 12,119 and remains documented but unmodeled without independent corroboration. Loot tiers and release boundaries are unchanged. Total sources: 912.
 
 **Latest B04 OpaTil Ice Cavern lower-conflict cross-check (2026-12-16):** Extended the already registered OpaTil Bosses List 1 page to its Black Waltz 1 and Sealion rows. It independently corroborates Black Waltz 1's 134 Gil and Sealion's 5 AP/205 Gil alternatives while Cour89 retains 339 Gil and 0 AP/Gil support. Every conflict stays disputed; OpaTil's numeric loot rows do not replace GameFAQs rarity labels. Source count remains 911.
 

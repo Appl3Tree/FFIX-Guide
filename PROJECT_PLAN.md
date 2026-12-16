@@ -2,6 +2,8 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** An archived FFSKY publication explicitly skips optional ATEs for its sword-only 12-hour route. Added a source-scoped compatibility note; it does not generalize to every Excalibur II path, resolve Movie Critic compatibility, or establish PAL/remaster timer behavior. Total sources: 873.
 
+**Latest B04 OpaTil Bosses List 2 conflict cross-check (2026-12-16):** Added exact support for Silver Dragon 34,055 HP and Kraken 59,496 HP/8,628 Gil. Kept OpaTil's uncorroborated Valia Pira 22,119 HP out of the model. Total sources: 912.
+
 **Latest B04 OpaTil Ice Cavern lower-conflict cross-check (2026-12-16):** Linked the existing Bosses List 1 page to Black Waltz 1's 134 Gil and Sealion's 5 AP/205 Gil alternatives only. Competing GameFAQs/Cour89 values and loot-tier boundaries remain explicit; source count remains 911.
 
 **Latest B04 OpaTil Prima Vista stage Bomb scalar cross-check (2026-12-16):** Registered the direct Bosses List 1 row to cross-check Level 1/38 HP/823 MP/0 EXP/Gil and empty loot. Its 0 AP remains unmodeled against FFWiki's blank; no ordinary-Bomb or release boundary changed. Total sources: 911.

@@ -1,3 +1,8 @@
+## OpaTil Bosses List 2 conflict cross-check (2026-12-16)
+
+- Directly read the late-boss table: Silver Dragon 34,055 HP and Memoria Kraken 59,496 HP/8,628 Gil exactly match existing EliteGrindLab/Jegged/Final Fantasy Wiki disputed alternatives and now corroborate them.
+- OpaTil's Valia Pira row reports 22,119 HP, while modeled sources report 12,120 or 12,119. It remains documented counterevidence but unmodeled without a second matching source. Numbered loot rows do not widen existing rarity provenance or establish release parity.
+
 ## OpaTil Ice Cavern lower-conflict cross-check (2026-12-16)
 
 - The directly read Bosses List 1 page reports Black Waltz 1 at 134 Gil and Sealion at 5 AP/205 Gil, independently matching the existing Final Fantasy Wiki alternatives.

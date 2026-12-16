@@ -2051,6 +2051,12 @@ export const sourceLinks: SourceLink[] = [
     "url": "http://ff9.opatil.com/eng/data/boss01.html"
   },
   {
+    "id": "opatil-bosses-list-2",
+    "title": "Bosses List 2 — late boss data",
+    "publisher": "OpaTil FF9 Walkthrough and Strategy Guide",
+    "url": "http://ff9.opatil.com/eng/data/boss02.html"
+  },
+  {
     "id": "ffwiki-bomb-ix",
     "title": "Bomb (Final Fantasy IX)",
     "publisher": "Final Fantasy Wiki",

@@ -1353,6 +1353,20 @@ test("Cour89 Ice Cavern boss tables corroborate exact disputed scalar values wit
 
 });
 
+test("OpaTil Bosses List 2 corroborates Silver Dragon and Kraken alternatives without importing the Valia Pira outlier", () => {
+  for (const [enemyId, field, value, existingSourceId] of [
+    ["enemy.silver-dragon", "HP", 34055, "elitegrindlab-pandemonium"],
+    ["enemy.kraken-memoria", "HP", 59496, "jegged-memoria-nova-dragon"],
+    ["enemy.kraken-memoria", "Gil", 8628, "ffwiki-kraken"],
+  ]) {
+    const claim = enemyRecords.find((entry) => entry.id === enemyId)?.stats.find((entry) => entry.field === field && entry.value === value);
+    assert.equal(claim?.verification, "disputed");
+    assert.ok(claim?.sourceIds.includes(existingSourceId));
+    assert.ok(claim?.sourceIds.includes("opatil-bosses-list-2"));
+  }
+  assert.ok(!enemyRecords.find((entry) => entry.id === "enemy.valia-pira")?.stats.some((entry) => entry.field === "HP" && entry.value === 22119));
+});
+
 test("Cour89 direct ordinary-enemy tables corroborate six disputed stat records without collapsing AP ranges or source-specific forms", () => {
   const expectations = [
     ["enemy.carve-spider", "HP", 123, "ffwiki-carve-spider", "cour89-carve-spider"],

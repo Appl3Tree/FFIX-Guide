@@ -2637,7 +2637,7 @@ const desertPalaceEnemyRecords: EnemyRecord[] = [
     ],
     preparationGuidance: valiaPiraPreparationGuidance,
     routeObjectiveIds: [valiaPiraObjectiveId],
-    notes: ["GameFAQs and the older PAL Monster List report 12,120 HP; Jegged reports 12,119, so the stat is marked disputed. The GameFAQs walkthrough reports both Wind and Water weakness, while the older PAL Monster List reports Wind weakness and Water as normal. Steal rows are all Nothing; the boss has an Elixir always-drop slot and Ether in the three chance-based drop slots."],
+    notes: ["GameFAQs and the older PAL Monster List report 12,120 HP; Jegged reports 12,119, so both values remain disputed. OpaTil Bosses List 2 instead reports 22,119 HP; that single-publisher outlier remains documented but unmodeled pending independent corroboration. The GameFAQs walkthrough reports both Wind and Water weakness, while the older PAL Monster List reports Wind weakness and Water as normal. Steal rows are all Nothing; the boss has an Elixir always-drop slot and Ether in the three chance-based drop slots."],
   }, desertPalaceChapterId, valiaPiraPreparationSources),
 ];
 
@@ -4816,7 +4816,7 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
       ...crossCheckedStats([["MP", 9999], ["EXP", 0], ["AP", 13], ["Gil", 5240]], ["gamefaqs-portal-to-another-world-71891", "ffwiki-silver-dragon"]),
       { field: "HP", value: 24056, sourceIds: ["gamefaqs-portal-to-another-world-71891", "cour89-monster-index"], verification: "disputed" },
       { field: "HP", value: 24055, sourceIds: ["jegged-pandemonium", "ffwiki-silver-dragon"], verification: "disputed" },
-      { field: "HP", value: 34055, sourceIds: ["elitegrindlab-pandemonium"], verification: "disputed" },
+      { field: "HP", value: 34055, sourceIds: ["elitegrindlab-pandemonium", "opatil-bosses-list-2"], verification: "disputed" },
     ],
     steals: [
       sourcedLoot("common", "game-item.elixir", ["gamefaqs-portal-to-another-world-71891", "ffwiki-silver-dragon"]),
@@ -5647,10 +5647,10 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     stats: [
       { field: "level", value: 72, sourceIds: [...memoriaEnemySources, "ffwiki-kraken"], verification: "cross-checked" },
       { field: "HP", value: 55536, sourceIds: ["gamefaqs-memoria-71891", "ffwiki-kraken", "cour89-kraken"], verification: "disputed" },
-      { field: "HP", value: 59496, sourceIds: ["jegged-memoria-nova-dragon"], verification: "disputed" },
+      { field: "HP", value: 59496, sourceIds: ["jegged-memoria-nova-dragon", "opatil-bosses-list-2"], verification: "disputed" },
       ...crossCheckedStats([["MP", 3380], ["EXP", 0], ["AP", 10]], ["gamefaqs-memoria-71891", "ffwiki-kraken"]),
       { field: "Gil", value: 17376, sourceIds: ["gamefaqs-memoria-71891", "cour89-kraken"], verification: "disputed" },
-      { field: "Gil", value: 8628, sourceIds: ["ffwiki-kraken"], verification: "disputed" },
+      { field: "Gil", value: 8628, sourceIds: ["ffwiki-kraken", "opatil-bosses-list-2"], verification: "disputed" },
     ],
     steals: [
       sourcedLoot("common", "game-item.genji-helmet", ["gamefaqs-memoria-71891", "rpgclassics-kraken-bestiary", "opatil-steal-list"]),

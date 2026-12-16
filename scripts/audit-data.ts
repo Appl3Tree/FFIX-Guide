@@ -19145,6 +19145,17 @@ if (opatilIceCavernLowerExpectations.some(([enemyId, field, value, existingSourc
 })) {
   errors.push("OpaTil Bosses List 1 must corroborate Black Waltz 1's 134 Gil and Sealion's 5 AP/205 Gil without resolving their competing Cour89/GameFAQs claims.");
 }
+const opatilLateBossConflictExpectations = [
+  ["enemy.silver-dragon", "HP", 34055, "elitegrindlab-pandemonium"],
+  ["enemy.kraken-memoria", "HP", 59496, "jegged-memoria-nova-dragon"],
+  ["enemy.kraken-memoria", "Gil", 8628, "ffwiki-kraken"],
+] as const;
+if (opatilLateBossConflictExpectations.some(([enemyId, field, value, existingSourceId]) => {
+  const claim = enemyRecords.find((enemy) => enemy.id === enemyId)?.stats.find((stat) => stat.field === field && stat.value === value);
+  return claim?.verification !== "disputed" || !claim.sourceIds.includes(existingSourceId) || !claim.sourceIds.includes("opatil-bosses-list-2");
+}) || enemyRecords.find((enemy) => enemy.id === "enemy.valia-pira")?.stats.some((stat) => stat.field === "HP" && stat.value === 22119)) {
+  errors.push("OpaTil Bosses List 2 must corroborate exact Silver Dragon/Kraken conflicts while keeping its uncorroborated Valia Pira 22,119 HP out of the model.");
+}
 const cour89OrdinaryConflictExpectations = [
   ["enemy.carve-spider", "HP", 123, "ffwiki-carve-spider", "cour89-carve-spider"],
   ["enemy.gigan-toad-b", "EXP", 178, "ffwiki-gigan-toad", "cour89-gigan-toad-a"],

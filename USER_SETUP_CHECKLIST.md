@@ -2,6 +2,7 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** No owner setup changed. Added an archived published source boundary only; no gameplay, FFIX, or CrossOver access occurred.
 
+**Latest B04 OpaTil Bosses List 2 conflict cross-check (2026-12-16):** No owner setup changed. Added directly read late-boss table evidence only; no FFIX, CrossOver, or gameplay access occurred.
 **Latest B04 OpaTil Ice Cavern lower-conflict cross-check (2026-12-16):** No owner setup changed. Reused directly read published boss-table evidence only; no FFIX, CrossOver, or gameplay access occurred.
 **Latest B04 OpaTil Prima Vista stage Bomb scalar cross-check (2026-12-16):** No owner setup changed. Added a directly read published boss-stat row only; no FFIX, CrossOver, or gameplay access occurred.
 **Latest B04 Cour89 second ordinary-enemy stat cross-check (2026-12-16):** No owner setup changed. Compared directly read published monster/component tables only; no FFIX, CrossOver, or gameplay access occurred.

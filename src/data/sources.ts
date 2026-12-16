@@ -2733,6 +2733,14 @@ export const sources = [
     notes: "Directly read early-boss rows. The scripted Prima Vista Bomb is Level 1, 38 HP, 823 MP, 0 AP/EXP/Gil with empty steal/drop/card slots; Black Waltz 1 reports 134 Gil; Sealion reports 5 AP and 205 Gil. Used only on matching scalar/no-loot claims. Bomb's 0 AP remains unmodeled because Final Fantasy Wiki leaves AP blank. The page does not replace GameFAQs loot tiers, establish targetability/release parity, or widen ordinary-form behavior.",
   },
   {
+    id: "opatil-bosses-list-2",
+    title: "Bosses List 2 — late boss data",
+    publisher: "OpaTil FF9 Walkthrough and Strategy Guide",
+    url: "http://ff9.opatil.com/eng/data/boss02.html",
+    accessed: "2026-12-16",
+    notes: "Directly read late-boss rows. Silver Dragon reports 34,055 HP; Memoria Kraken reports 59,496 HP and 8,628 Gil, matching existing disputed alternatives. Valia Pira reports 22,119 HP, which matches neither modeled 12,120 nor 12,119 and remains unmodeled counterevidence because no independent source corroborates it. Used only for exact scalar conflicts; numbered loot rows do not replace existing rarity provenance or establish release parity.",
+  },
+  {
     id: "ffwiki-bomb-ix",
     title: "Bomb (Final Fantasy IX)",
     publisher: "Final Fantasy Wiki",
