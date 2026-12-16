@@ -8,11 +8,18 @@ const windowLabels: Record<RagtimeQuestionWindow, string> = {
   "after-mount-gulug": "Disc III+ (after Mount Gulug)",
 };
 
-export function RagtimeReference({ onToggleObjective, isObjectiveComplete }: {
+export function RagtimeReference({ onToggleObjective, isObjectiveComplete, initialQuery, queryNonce }: {
   onToggleObjective: (id: string) => void;
   isObjectiveComplete: (objectiveId: string) => boolean;
+  initialQuery?: string;
+  queryNonce?: number;
 }) {
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(initialQuery ?? "");
+  const [prevNonce, setPrevNonce] = useState(queryNonce);
+  if (queryNonce && queryNonce !== prevNonce) {
+    setPrevNonce(queryNonce);
+    setQuery(initialQuery ?? "");
+  }
   const [windowFilter, setWindowFilter] = useState<"all" | RagtimeQuestionWindow>("all");
 
   const answeredCount = ragtimeMouseQuestions.filter((question) => isObjectiveComplete(question.objectiveId)).length;

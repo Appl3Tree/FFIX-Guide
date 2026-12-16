@@ -28,8 +28,17 @@ function chapterScopeLabel(chapterId: string) {
   return `${arc?.label ?? "Story"} · ${area.title}`;
 }
 
-export function TreasureReference({ onOpenChapter }: { onOpenChapter: (chapterId: string) => void }) {
-  const [query, setQuery] = useState("");
+export function TreasureReference({ onOpenChapter, initialQuery, queryNonce }: {
+  onOpenChapter: (chapterId: string) => void;
+  initialQuery?: string;
+  queryNonce?: number;
+}) {
+  const [query, setQuery] = useState(initialQuery ?? "");
+  const [prevNonce, setPrevNonce] = useState(queryNonce);
+  if (queryNonce && queryNonce !== prevNonce) {
+    setPrevNonce(queryNonce);
+    setQuery(initialQuery ?? "");
+  }
   const [discFilter, setDiscFilter] = useState<string>("all");
   const [methodFilter, setMethodFilter] = useState<"all" | "chest" | "fixed-pickup" | "hidden-pickup">("all");
 

@@ -167,10 +167,17 @@ function ItemReferenceEntry({ entry, loadedPaths, onOpenChapter }: {
 
 type ItemAbilityReferenceProps = {
   onOpenChapter: (id: string) => void;
+  initialQuery?: string;
+  queryNonce?: number;
 };
 
-export function ItemAbilityReference({ onOpenChapter }: ItemAbilityReferenceProps) {
-  const [itemQuery, setItemQuery] = useState("");
+export function ItemAbilityReference({ onOpenChapter, initialQuery, queryNonce }: ItemAbilityReferenceProps) {
+  const [itemQuery, setItemQuery] = useState(initialQuery ?? "");
+  const [prevNonce, setPrevNonce] = useState(queryNonce);
+  if (queryNonce && queryNonce !== prevNonce) {
+    setPrevNonce(queryNonce);
+    setItemQuery(initialQuery ?? "");
+  }
   const [allPathsByItem, setAllPathsByItem] = useState<Record<string, ItemAcquisitionPath[]> | null>(null);
   const normalizedItemQuery = itemQuery.trim().toLowerCase();
 

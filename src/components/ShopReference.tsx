@@ -28,8 +28,17 @@ function chapterScopeLabel(chapterId: string) {
   return `${arc?.label ?? "Story"} · ${area.title}`;
 }
 
-export function ShopReference({ onOpenChapter }: { onOpenChapter: (chapterId: string) => void }) {
-  const [query, setQuery] = useState("");
+export function ShopReference({ onOpenChapter, initialQuery, queryNonce }: {
+  onOpenChapter: (chapterId: string) => void;
+  initialQuery?: string;
+  queryNonce?: number;
+}) {
+  const [query, setQuery] = useState(initialQuery ?? "");
+  const [prevNonce, setPrevNonce] = useState(queryNonce);
+  if (queryNonce && queryNonce !== prevNonce) {
+    setPrevNonce(queryNonce);
+    setQuery(initialQuery ?? "");
+  }
   const [discFilter, setDiscFilter] = useState<string>("all");
   const [kindFilter, setKindFilter] = useState<"all" | "shop" | "mogshop" | "auction">("all");
   const [shopReferenceGroups, setShopReferenceGroups] = useState<ShopReferenceGroup[] | null>(null);

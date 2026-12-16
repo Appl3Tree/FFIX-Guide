@@ -41,8 +41,17 @@ function recipeMatchesHub(record: SynthesisReferenceRecord, hub: ShopHubFilter) 
   return haystacks.includes(hub);
 }
 
-export function SynthesisReference({ onOpenChapter }: { onOpenChapter: (chapterId: string) => void }) {
-  const [query, setQuery] = useState("");
+export function SynthesisReference({ onOpenChapter, initialQuery, queryNonce }: {
+  onOpenChapter: (chapterId: string) => void;
+  initialQuery?: string;
+  queryNonce?: number;
+}) {
+  const [query, setQuery] = useState(initialQuery ?? "");
+  const [prevNonce, setPrevNonce] = useState(queryNonce);
+  if (queryNonce && queryNonce !== prevNonce) {
+    setPrevNonce(queryNonce);
+    setQuery(initialQuery ?? "");
+  }
   const [shopHub, setShopHub] = useState<ShopHubFilter>("all");
 
   const filteredRecipes = useMemo(() => {

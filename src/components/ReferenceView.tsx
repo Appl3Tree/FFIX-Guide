@@ -1,10 +1,17 @@
-import { Suspense, lazy, useState } from "react";
+import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { Archive, ArrowDownToLine, ArrowUpFromLine, ChevronDown } from "lucide-react";
 import { PageHeading } from "./PageHeading";
 import { characterCommandReference } from "../data/characterCommands";
+import type { ReferenceSectionKey } from "../data/globalSearchTypes";
 import { sideContentInventory } from "../data/guide";
 import type { PlaythroughProfile } from "../domain/progress";
 import type { AppView } from "../domain/navigation";
+
+export type ReferenceDeepLink = {
+  section: ReferenceSectionKey;
+  query?: string;
+  nonce: number;
+};
 
 const LazyItemAbilityReference = lazy(() => import("./ItemAbilityReference"));
 const LazyAbilityReference = lazy(() => import("./AbilityReference"));
@@ -19,10 +26,11 @@ const LazyShopReference = lazy(() => import("./ShopReference").then((module) => 
 const LazyTreasureReference = lazy(() => import("./TreasureReference").then((module) => ({ default: module.TreasureReference })));
 const LazyRagtimeReference = lazy(() => import("./RagtimeReference").then((module) => ({ default: module.RagtimeReference })));
 
-export function ReferenceView({ profile, profileCount, profileMessage, onExport, onImport, onToggleObjective, onOpenChapter, onNavigate, isObjectiveComplete }: {
+export function ReferenceView({ profile, profileCount, profileMessage, deepLink, onExport, onImport, onToggleObjective, onOpenChapter, onNavigate, isObjectiveComplete }: {
   profile: PlaythroughProfile;
   profileCount: number;
   profileMessage: string;
+  deepLink?: ReferenceDeepLink | null;
   onExport: () => void;
   onImport: () => void;
   onToggleObjective: (id: string) => void;
@@ -30,22 +38,53 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
   onNavigate: (view: AppView) => void;
   isObjectiveComplete: (objectiveId: string) => boolean;
 }) {
-  const [enemyReferenceLoaded, setEnemyReferenceLoaded] = useState(false);
-  const [itemReferenceLoaded, setItemReferenceLoaded] = useState(false);
-  const [chocographReferenceLoaded, setChocographReferenceLoaded] = useState(false);
-  const [summonReferenceLoaded, setSummonReferenceLoaded] = useState(false);
-  const [frogCatchReferenceLoaded, setFrogCatchReferenceLoaded] = useState(false);
-  const [abilityReferenceLoaded, setAbilityReferenceLoaded] = useState(false);
-  const [tetraMasterReferenceLoaded, setTetraMasterReferenceLoaded] = useState(false);
-  const [sideContentReferenceLoaded, setSideContentReferenceLoaded] = useState(false);
-  const [synthesisReferenceLoaded, setSynthesisReferenceLoaded] = useState(false);
-  const [shopReferenceLoaded, setShopReferenceLoaded] = useState(false);
-  const [treasureReferenceLoaded, setTreasureReferenceLoaded] = useState(false);
-  const [ragtimeReferenceLoaded, setRagtimeReferenceLoaded] = useState(false);
+  const [enemyReferenceLoaded, setEnemyReferenceLoaded] = useState(deepLink?.section === "enemies");
+  const [itemReferenceLoaded, setItemReferenceLoaded] = useState(deepLink?.section === "items");
+  const [chocographReferenceLoaded, setChocographReferenceLoaded] = useState(deepLink?.section === "chocographs");
+  const [summonReferenceLoaded, setSummonReferenceLoaded] = useState(deepLink?.section === "summons");
+  const [frogCatchReferenceLoaded, setFrogCatchReferenceLoaded] = useState(deepLink?.section === "frogs");
+  const [abilityReferenceLoaded, setAbilityReferenceLoaded] = useState(deepLink?.section === "abilities");
+  const [tetraMasterReferenceLoaded, setTetraMasterReferenceLoaded] = useState(deepLink?.section === "cards");
+  const [sideContentReferenceLoaded, setSideContentReferenceLoaded] = useState(deepLink?.section === "sidecontent");
+  const [synthesisReferenceLoaded, setSynthesisReferenceLoaded] = useState(deepLink?.section === "synthesis");
+  const [shopReferenceLoaded, setShopReferenceLoaded] = useState(deepLink?.section === "shops");
+  const [treasureReferenceLoaded, setTreasureReferenceLoaded] = useState(deepLink?.section === "treasures");
+  const [ragtimeReferenceLoaded, setRagtimeReferenceLoaded] = useState(deepLink?.section === "ragtime");
+  const sectionRefs = useRef<Partial<Record<ReferenceSectionKey, HTMLElement | null>>>({});
+
+  useEffect(() => {
+    if (!deepLink) return;
+    const { section } = deepLink;
+    if (section === "enemies") setEnemyReferenceLoaded(true);
+    else if (section === "items") setItemReferenceLoaded(true);
+    else if (section === "synthesis") setSynthesisReferenceLoaded(true);
+    else if (section === "shops") setShopReferenceLoaded(true);
+    else if (section === "treasures") setTreasureReferenceLoaded(true);
+    else if (section === "ragtime") setRagtimeReferenceLoaded(true);
+    else if (section === "chocographs") setChocographReferenceLoaded(true);
+    else if (section === "summons") setSummonReferenceLoaded(true);
+    else if (section === "frogs") setFrogCatchReferenceLoaded(true);
+    else if (section === "abilities") setAbilityReferenceLoaded(true);
+    else if (section === "cards") setTetraMasterReferenceLoaded(true);
+    else if (section === "sidecontent") setSideContentReferenceLoaded(true);
+
+    const frame = requestAnimationFrame(() => {
+      const el = sectionRefs.current[section];
+      if (!el) return;
+      if (el instanceof HTMLDetailsElement) el.open = true;
+      const prefersReducedMotion = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [deepLink]);
+
+  const queryFor = (key: ReferenceSectionKey) => (deepLink?.section === key ? deepLink.query : undefined);
+  const nonceFor = (key: ReferenceSectionKey) => (deepLink?.section === key ? deepLink.nonce : undefined);
+
   return (
     <>
       <PageHeading eyebrow="SYSTEMS & DATA" title="Reference" lead="Browse combat, equipment, synthesis, shop, treasure, ability, and side-content databases." />
-      <details className="enemy-reference-index reference-lazy-section" onToggle={(event) => {
+      <details ref={(el) => { sectionRefs.current.enemies = el; }} open={deepLink?.section === "enemies" ? true : undefined} className="enemy-reference-index reference-lazy-section" onToggle={(event) => {
         if (event.currentTarget.open) setEnemyReferenceLoaded(true);
       }}>
         <summary className="reference-lazy-summary">
@@ -57,10 +96,10 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
           <ChevronDown size={16} aria-hidden="true" />
         </summary>
         {enemyReferenceLoaded && <Suspense fallback={<p className="reference-loading" role="status">Loading enemy and encounter records…</p>}>
-          <LazyEnemyReference profile={profile} onToggleObjective={onToggleObjective} onOpenChapter={onOpenChapter} onNavigate={onNavigate} isObjectiveComplete={isObjectiveComplete} />
+          <LazyEnemyReference profile={profile} onToggleObjective={onToggleObjective} onOpenChapter={onOpenChapter} onNavigate={onNavigate} isObjectiveComplete={isObjectiveComplete} initialQuery={queryFor("enemies")} queryNonce={nonceFor("enemies")} />
         </Suspense>}
       </details>
-      <details className="item-reference-index reference-lazy-section" onToggle={(event) => {
+      <details ref={(el) => { sectionRefs.current.items = el; }} open={deepLink?.section === "items" ? true : undefined} className="item-reference-index reference-lazy-section" onToggle={(event) => {
         if (event.currentTarget.open) setItemReferenceLoaded(true);
       }}>
         <summary className="reference-lazy-summary">
@@ -72,10 +111,10 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
           <ChevronDown size={16} aria-hidden="true" />
         </summary>
         {itemReferenceLoaded && <Suspense fallback={<p className="reference-loading" role="status">Loading item catalog…</p>}>
-          <LazyItemAbilityReference onOpenChapter={onOpenChapter} />
+          <LazyItemAbilityReference onOpenChapter={onOpenChapter} initialQuery={queryFor("items")} queryNonce={nonceFor("items")} />
         </Suspense>}
       </details>
-      <details className="synthesis-reference-index reference-lazy-section" onToggle={(event) => {
+      <details ref={(el) => { sectionRefs.current.synthesis = el; }} open={deepLink?.section === "synthesis" ? true : undefined} className="synthesis-reference-index reference-lazy-section" onToggle={(event) => {
         if (event.currentTarget.open) setSynthesisReferenceLoaded(true);
       }}>
         <summary className="reference-lazy-summary">
@@ -87,10 +126,10 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
           <ChevronDown size={16} aria-hidden="true" />
         </summary>
         {synthesisReferenceLoaded && <Suspense fallback={<p className="reference-loading" role="status">Loading synthesis recipes…</p>}>
-          <LazySynthesisReference onOpenChapter={onOpenChapter} />
+          <LazySynthesisReference onOpenChapter={onOpenChapter} initialQuery={queryFor("synthesis")} queryNonce={nonceFor("synthesis")} />
         </Suspense>}
       </details>
-      <details className="shop-reference-index reference-lazy-section" onToggle={(event) => {
+      <details ref={(el) => { sectionRefs.current.shops = el; }} open={deepLink?.section === "shops" ? true : undefined} className="shop-reference-index reference-lazy-section" onToggle={(event) => {
         if (event.currentTarget.open) setShopReferenceLoaded(true);
       }}>
         <summary className="reference-lazy-summary">
@@ -102,10 +141,10 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
           <ChevronDown size={16} aria-hidden="true" />
         </summary>
         {shopReferenceLoaded && <Suspense fallback={<p className="reference-loading" role="status">Loading shop &amp; auction directory…</p>}>
-          <LazyShopReference onOpenChapter={onOpenChapter} />
+          <LazyShopReference onOpenChapter={onOpenChapter} initialQuery={queryFor("shops")} queryNonce={nonceFor("shops")} />
         </Suspense>}
       </details>
-      <details className="treasure-reference-index reference-lazy-section" onToggle={(event) => {
+      <details ref={(el) => { sectionRefs.current.treasures = el; }} open={deepLink?.section === "treasures" ? true : undefined} className="treasure-reference-index reference-lazy-section" onToggle={(event) => {
         if (event.currentTarget.open) setTreasureReferenceLoaded(true);
       }}>
         <summary className="reference-lazy-summary">
@@ -117,10 +156,10 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
           <ChevronDown size={16} aria-hidden="true" />
         </summary>
         {treasureReferenceLoaded && <Suspense fallback={<p className="reference-loading" role="status">Loading treasure &amp; pickup directory…</p>}>
-          <LazyTreasureReference onOpenChapter={onOpenChapter} />
+          <LazyTreasureReference onOpenChapter={onOpenChapter} initialQuery={queryFor("treasures")} queryNonce={nonceFor("treasures")} />
         </Suspense>}
       </details>
-      <details className="ragtime-reference-index reference-lazy-section" onToggle={(event) => {
+      <details ref={(el) => { sectionRefs.current.ragtime = el; }} open={deepLink?.section === "ragtime" ? true : undefined} className="ragtime-reference-index reference-lazy-section" onToggle={(event) => {
         if (event.currentTarget.open) setRagtimeReferenceLoaded(true);
       }}>
         <summary className="reference-lazy-summary">
@@ -132,10 +171,10 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
           <ChevronDown size={16} aria-hidden="true" />
         </summary>
         {ragtimeReferenceLoaded && <Suspense fallback={<p className="reference-loading" role="status">Loading Ragtime Mouse quiz key…</p>}>
-          <LazyRagtimeReference onToggleObjective={onToggleObjective} isObjectiveComplete={isObjectiveComplete} />
+          <LazyRagtimeReference onToggleObjective={onToggleObjective} isObjectiveComplete={isObjectiveComplete} initialQuery={queryFor("ragtime")} queryNonce={nonceFor("ragtime")} />
         </Suspense>}
       </details>
-      <details className="chocograph-reference-index reference-lazy-section" onToggle={(event) => {
+      <details ref={(el) => { sectionRefs.current.chocographs = el; }} open={deepLink?.section === "chocographs" ? true : undefined} className="chocograph-reference-index reference-lazy-section" onToggle={(event) => {
         if (event.currentTarget.open) setChocographReferenceLoaded(true);
       }}>
         <summary className="reference-lazy-summary">
@@ -147,10 +186,10 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
           <ChevronDown size={16} aria-hidden="true" />
         </summary>
         {chocographReferenceLoaded && <Suspense fallback={<p className="reference-loading" role="status">Loading Chocograph routes…</p>}>
-          <LazyChocographReference profile={profile} onToggleObjective={onToggleObjective} onOpenChapter={onOpenChapter} isObjectiveComplete={isObjectiveComplete} />
+          <LazyChocographReference profile={profile} onToggleObjective={onToggleObjective} onOpenChapter={onOpenChapter} isObjectiveComplete={isObjectiveComplete} initialQuery={queryFor("chocographs")} queryNonce={nonceFor("chocographs")} />
         </Suspense>}
       </details>
-      <details className="summon-reference-index reference-lazy-section" onToggle={(event) => {
+      <details ref={(el) => { sectionRefs.current.summons = el; }} open={deepLink?.section === "summons" ? true : undefined} className="summon-reference-index reference-lazy-section" onToggle={(event) => {
         if (event.currentTarget.open) setSummonReferenceLoaded(true);
       }}>
         <summary className="reference-lazy-summary">
@@ -162,10 +201,10 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
           <ChevronDown size={16} aria-hidden="true" />
         </summary>
         {summonReferenceLoaded && <Suspense fallback={<p className="reference-loading" role="status">Loading summon index…</p>}>
-          <LazySummonReference profile={profile} onToggleObjective={onToggleObjective} onOpenChapter={onOpenChapter} />
+          <LazySummonReference profile={profile} onToggleObjective={onToggleObjective} onOpenChapter={onOpenChapter} initialQuery={queryFor("summons")} queryNonce={nonceFor("summons")} />
         </Suspense>}
       </details>
-      <details className="frog-catching-reference-index reference-lazy-section" onToggle={(event) => {
+      <details ref={(el) => { sectionRefs.current.frogs = el; }} open={deepLink?.section === "frogs" ? true : undefined} className="frog-catching-reference-index reference-lazy-section" onToggle={(event) => {
         if (event.currentTarget.open) setFrogCatchReferenceLoaded(true);
       }}>
         <summary className="reference-lazy-summary">
@@ -180,7 +219,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
           <LazyFrogCatchReference profile={profile} onToggleObjective={onToggleObjective} onOpenChapter={onOpenChapter} isObjectiveComplete={isObjectiveComplete} />
         </Suspense>}
       </details>
-      <details className="equipment-ability-index reference-lazy-section" onToggle={(event) => {
+      <details ref={(el) => { sectionRefs.current.abilities = el; }} open={deepLink?.section === "abilities" ? true : undefined} className="equipment-ability-index reference-lazy-section" onToggle={(event) => {
         if (event.currentTarget.open) setAbilityReferenceLoaded(true);
       }}>
         <summary className="reference-lazy-summary">
@@ -192,10 +231,10 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
           <ChevronDown size={16} aria-hidden="true" />
         </summary>
         {abilityReferenceLoaded && <Suspense fallback={<p className="reference-loading" role="status">Loading ability reference…</p>}>
-          <LazyAbilityReference profile={profile} onToggleObjective={onToggleObjective} onOpenChapter={onOpenChapter} />
+          <LazyAbilityReference profile={profile} onToggleObjective={onToggleObjective} onOpenChapter={onOpenChapter} initialQuery={queryFor("abilities")} queryNonce={nonceFor("abilities")} />
         </Suspense>}
       </details>
-      <section className="character-command-index" aria-labelledby="character-command-index-heading">
+      <section ref={(el) => { sectionRefs.current.commands = el; }} className="character-command-index" aria-labelledby="character-command-index-heading">
         <div className="character-command-index-heading">
           <div className="eyebrow">PARTY COMMANDS · TRANCE &amp; DYNE</div>
           <h2 id="character-command-index-heading">Character commands and Trance</h2>
@@ -229,7 +268,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
           ))}
         </div>
       </section>
-      <details className="tetra-master-card-index reference-lazy-section" onToggle={(event) => {
+      <details ref={(el) => { sectionRefs.current.cards = el; }} open={deepLink?.section === "cards" ? true : undefined} className="tetra-master-card-index reference-lazy-section" onToggle={(event) => {
         if (event.currentTarget.open) setTetraMasterReferenceLoaded(true);
       }}>
         <summary className="reference-lazy-summary">
@@ -241,10 +280,10 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
           <ChevronDown size={16} aria-hidden="true" />
         </summary>
         {tetraMasterReferenceLoaded && <Suspense fallback={<p className="reference-loading" role="status">Loading Tetra Master card routes…</p>}>
-          <LazyTetraMasterReference profile={profile} onToggleObjective={onToggleObjective} onOpenChapter={onOpenChapter} isObjectiveComplete={isObjectiveComplete} />
+          <LazyTetraMasterReference profile={profile} onToggleObjective={onToggleObjective} onOpenChapter={onOpenChapter} isObjectiveComplete={isObjectiveComplete} initialQuery={queryFor("cards")} queryNonce={nonceFor("cards")} />
         </Suspense>}
       </details>
-      <details className="side-content-reference-index reference-lazy-section" onToggle={(event) => {
+      <details ref={(el) => { sectionRefs.current.sidecontent = el; }} open={deepLink?.section === "sidecontent" ? true : undefined} className="side-content-reference-index reference-lazy-section" onToggle={(event) => {
         if (event.currentTarget.open) setSideContentReferenceLoaded(true);
       }}>
         <summary className="reference-lazy-summary">
@@ -256,7 +295,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, onExport,
           <ChevronDown size={16} aria-hidden="true" />
         </summary>
         {sideContentReferenceLoaded && <Suspense fallback={<p className="reference-loading" role="status">Loading side-content index…</p>}>
-          <LazySideContentReference profile={profile} onToggleObjective={onToggleObjective} onOpenChapter={onOpenChapter} onNavigate={onNavigate} isObjectiveComplete={isObjectiveComplete} />
+          <LazySideContentReference profile={profile} onToggleObjective={onToggleObjective} onOpenChapter={onOpenChapter} onNavigate={onNavigate} isObjectiveComplete={isObjectiveComplete} initialQuery={queryFor("sidecontent")} queryNonce={nonceFor("sidecontent")} />
         </Suspense>}
       </details>
       <section className="data-principles">

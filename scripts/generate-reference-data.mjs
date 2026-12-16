@@ -1,10 +1,18 @@
 import { writeFile } from "node:fs/promises";
 import { enemyCatalogCoverage, enemyEncounters, enemyRecords } from "../src/data/enemies.ts";
-import { actionAbilityMastery } from "../src/data/abilityMastery.ts";
+import { actionAbilityMastery, supportAbilityMastery } from "../src/data/abilityMastery.ts";
+import { chocographMaps } from "../src/data/chocobo.ts";
+import { characterCommandReference } from "../src/data/characterCommands.ts";
+import { missables } from "../src/data/missables.ts";
+import { ragtimeMouseQuestions } from "../src/data/ragtimeMouse.ts";
+import { sideContentRecords } from "../src/data/sideContent.ts";
+import { tetraMasterCardNames } from "../src/data/tetraMasterObjectives.ts";
+import { formatPlayerLabel, formatPlayerText } from "../src/lib/playerCopy.ts";
 import { equipmentAbilityChapterIds } from "../src/data/equipmentAbilityChapters.ts";
 import { equipmentAbilityClaims, gameItems, itemAcquisitionPaths, itemCategoryGuidance, sourceInventoryTargets } from "../src/data/items.ts";
 import { synthesisRecipes } from "../src/data/synthesis.ts";
 import { guideChapterSequence } from "../src/data/progression.ts";
+import { guideAreas } from "../src/data/guide.ts";
 import { activeTimeEvents } from "../src/data/ates.ts";
 import { sources } from "../src/data/sources.ts";
 import { walkthroughChapters } from "../src/data/walkthrough.ts";
@@ -784,6 +792,357 @@ for (const discNum of [1, 2, 3, 4]) {
   );
   const shardSource = `// Generated from walkthrough.ts, walkthroughSectionMap.ts, items.ts, enemies.ts, synthesis.ts, and ates.ts.\nimport type { ChapterInlineBundle } from "./chapterInlineTypes.ts";\n\nexport const chapterInlineDisc${discNum}: Record<string, ChapterInlineBundle> = ${JSON.stringify(shard)};\n`;
   await writeFile(new URL(`../src/data/chapterInlineDisc${discNum}.ts`, import.meta.url), shardSource);
+}
+
+// Build compact lazy-loaded Global Search Index across every walkthrough & reference database
+function compactSnippet(raw, maxLen = 130) {
+  const clean = formatPlayerText(raw).replace(/\s+/g, " ").trim();
+  if (clean.length <= maxLen) return clean;
+  return `${clean.slice(0, maxLen - 1).trimEnd()}…`;
+}
+
+const chapterTitleMap = new Map(guideAreas.map((area) => [area.id, area.title]));
+const itemNameById = new Map(gameItems.map((item) => [item.id, item.name]));
+const chapterDiscLabel = (chapterId) => {
+  if (chapterId.startsWith("disc-1.")) return "Disc I";
+  if (chapterId.startsWith("disc-2.")) return "Disc II";
+  if (chapterId.startsWith("disc-3.")) return "Disc III";
+  return "Disc IV";
+};
+const itemAbilitiesByItemId = new Map();
+for (const claim of equipmentAbilityClaims) {
+  const list = itemAbilitiesByItemId.get(claim.itemId) ?? [];
+  if (!list.includes(claim.abilityName)) list.push(claim.abilityName);
+  itemAbilitiesByItemId.set(claim.itemId, list);
+}
+const globalSearchEntries = [];
+
+// 1. Walkthrough Chapters, Sections, and Steps
+for (const chapter of walkthroughChapters) {
+  const chId = chapter.areaId;
+  const chTitle = chapterTitleMap.get(chId) ?? chId;
+  const discLabel = chapterDiscLabel(chId);
+  globalSearchEntries.push({
+    id: `gs.ch.${chId}`,
+    category: "walkthrough",
+    badge: "Chapter",
+    title: chTitle,
+    subtitle: `${discLabel} · ${compactSnippet(chapter.overview, 105)}`,
+    keywords: `${discLabel} ${chId}`.toLowerCase(),
+    target: { view: "walkthrough", chapterId: chId },
+  });
+  for (const section of chapter.sections) {
+    globalSearchEntries.push({
+      id: `gs.sec.${chId}.${section.id}`,
+      category: "walkthrough",
+      badge: "Section",
+      title: section.title,
+      subtitle: `${discLabel} · ${chTitle}${section.summary ? ` · ${compactSnippet(section.summary, 80)}` : ""}`,
+      keywords: `${chTitle} ${discLabel}`.toLowerCase(),
+      target: { view: "walkthrough", chapterId: chId, sectionId: section.id },
+    });
+    for (const step of section.steps) {
+      const snippet = compactSnippet(step.text, 120);
+      if (!snippet) continue;
+      globalSearchEntries.push({
+        id: `gs.step.${chId}.${step.id}`,
+        category: "walkthrough",
+        badge: "Step",
+        title: snippet,
+        subtitle: `${chTitle} · ${section.title}`,
+        keywords: `${chTitle} ${section.title} ${step.kind}`.toLowerCase(),
+        target: { view: "walkthrough", chapterId: chId, sectionId: section.id, stepId: step.id },
+      });
+    }
+  }
+}
+
+// 2. Enemies & Bosses (199)
+const encounterChapterById = new Map(enemyEncounters.map((enc) => [enc.id, enc.chapterId]));
+for (const enemy of enemyRecords) {
+  const enemyChapterIds = [...new Set((enemy.encounterIds ?? []).map((id) => encounterChapterById.get(id)).filter(Boolean))];
+  const hp = enemy.stats.find((stat) => stat.field === "HP")?.value;
+  const lv = enemy.stats.find((stat) => stat.field === "Level")?.value;
+  const stealNames = enemy.steals.map((slot) => itemNameById.get(slot.itemId)).filter(Boolean);
+  const dropNames = enemy.drops.map((slot) => itemNameById.get(slot.itemId)).filter(Boolean);
+  const firstCh = enemyChapterIds[0] ? (chapterTitleMap.get(enemyChapterIds[0]) ?? enemyChapterIds[0]) : "";
+  const categoryBadge = enemy.kind === "boss" ? "Boss" : enemy.kind === "friendly" ? "Friendly" : "Enemy";
+  const parts = [firstCh, lv !== undefined ? `Lv ${lv}` : "", hp !== undefined ? `HP ${hp}` : ""];
+  if (stealNames.length > 0) parts.push(`Steals: ${stealNames.slice(0, 3).join(", ")}`);
+  if (enemy.blueMagic.length > 0) parts.push(`Eat: ${enemy.blueMagic.join(", ")}`);
+  const weaknesses = enemy.facts?.filter((fact) => /weak/i.test(fact.label)).map((fact) => fact.value) ?? [];
+  globalSearchEntries.push({
+    id: `gs.enemy.${enemy.id}`,
+    category: "enemy",
+    badge: categoryBadge,
+    title: enemy.name,
+    subtitle: parts.filter(Boolean).join(" · "),
+    keywords: [
+      ...enemyChapterIds.map((id) => chapterTitleMap.get(id) ?? id),
+      ...stealNames,
+      ...dropNames,
+      ...enemy.blueMagic,
+      ...weaknesses,
+      ...(enemy.sourceAliases?.map((a) => a.name) ?? []),
+    ].join(" ").toLowerCase(),
+    target: { view: "reference", refSection: "enemies", query: enemy.name },
+  });
+}
+
+// 3. Items & Equipment (341)
+const firstPathChapterByItem = new Map();
+for (const path of itemAcquisitionPaths) {
+  if (!firstPathChapterByItem.has(path.itemId)) firstPathChapterByItem.set(path.itemId, path.chapterId);
+}
+for (const item of gameItems) {
+  const taught = itemAbilitiesByItemId.get(item.id) ?? [];
+  const firstCh = firstPathChapterByItem.get(item.id);
+  const firstChName = firstCh ? (chapterTitleMap.get(firstCh) ?? firstCh) : "";
+  const parts = [item.category, firstChName ? `First: ${firstChName}` : ""];
+  if (taught.length > 0) parts.push(`Teaches: ${taught.slice(0, 3).join(", ")}`);
+  globalSearchEntries.push({
+    id: `gs.item.${item.id}`,
+    category: "item",
+    badge: item.category.replace(/-/g, " "),
+    title: item.name,
+    subtitle: parts.filter(Boolean).join(" · "),
+    keywords: [item.category, ...taught, firstChName, ...(item.sourceAliases?.map((a) => a.name) ?? [])].join(" ").toLowerCase(),
+    target: { view: "reference", refSection: "items", query: item.name },
+  });
+}
+
+// 4. Support Abilities, Action Abilities, Blue Magic & Summons
+const supportUsersByName = new Map();
+for (const entry of supportAbilityMastery) {
+  const list = supportUsersByName.get(entry.abilityName) ?? [];
+  if (!list.includes(entry.character)) list.push(entry.character);
+  supportUsersByName.set(entry.abilityName, list);
+}
+const itemsByAbilityName = new Map();
+for (const claim of equipmentAbilityClaims) {
+  const name = itemNameById.get(claim.itemId);
+  if (!name) continue;
+  const list = itemsByAbilityName.get(claim.abilityName) ?? [];
+  if (!list.includes(name)) list.push(name);
+  itemsByAbilityName.set(claim.abilityName, list);
+}
+for (const [abilityName, users] of supportUsersByName.entries()) {
+  const teachingItems = itemsByAbilityName.get(abilityName) ?? [];
+  globalSearchEntries.push({
+    id: `gs.sup.${abilityName}`,
+    category: "ability",
+    badge: "Support",
+    title: abilityName,
+    subtitle: `Support ability${teachingItems.length > 0 ? ` · Learned from: ${teachingItems.slice(0, 3).join(", ")}` : ""}`,
+    keywords: [...users, ...teachingItems, "support ability"].join(" ").toLowerCase(),
+    target: { view: "reference", refSection: "abilities", query: abilityName },
+  });
+}
+const actionUsersByName = new Map();
+for (const entry of actionAbilityMastery) {
+  const list = actionUsersByName.get(entry.abilityName) ?? [];
+  if (!list.includes(entry.character)) list.push(entry.character);
+  actionUsersByName.set(entry.abilityName, list);
+}
+for (const [abilityName, users] of actionUsersByName.entries()) {
+  const teachingItems = itemsByAbilityName.get(abilityName) ?? [];
+  globalSearchEntries.push({
+    id: `gs.act.${abilityName}`,
+    category: "ability",
+    badge: "Action",
+    title: abilityName,
+    subtitle: `${users.join(", ")}${teachingItems.length > 0 ? ` · ${teachingItems.slice(0, 3).join(", ")}` : ""}`,
+    keywords: [...users, ...teachingItems, "action ability magic skill"].join(" ").toLowerCase(),
+    target: { view: "reference", refSection: "abilities", query: abilityName },
+  });
+}
+for (const [spellName, teachers] of blueMagicTeachersByAbility.entries()) {
+  const teacherNames = [...new Set(teachers.map((t) => t.enemyName))];
+  globalSearchEntries.push({
+    id: `gs.blue.${spellName}`,
+    category: "ability",
+    badge: "Blue Magic",
+    title: spellName,
+    subtitle: `Quina Blue Magic · Eat: ${teacherNames.slice(0, 4).join(", ")}`,
+    keywords: ["quina", "blue magic", "eat", ...teacherNames].join(" ").toLowerCase(),
+    target: { view: "reference", refSection: "abilities", query: spellName },
+  });
+}
+for (const entry of actionAbilityMastery.filter((row) => row.command === "Summon" || row.command === "Eidolon")) {
+  const teachingItems = itemsByAbilityName.get(entry.abilityName) ?? [];
+  globalSearchEntries.push({
+    id: `gs.sum.${entry.id}`,
+    category: "ability",
+    badge: "Summon",
+    title: `${entry.abilityName} (${entry.character})`,
+    subtitle: `Eidolon · ${teachingItems.length > 0 ? `Learned from ${teachingItems.join(", ")} · ` : ""}${entry.apToMaster} AP · ${entry.mpCost} MP`,
+    keywords: [entry.abilityName, entry.character, ...teachingItems, "eidolon", "summon"].join(" ").toLowerCase(),
+    target: { view: "reference", refSection: "summons", query: entry.abilityName },
+  });
+}
+
+// 5. Synthesis Recipes (64) & Merged Shops (65)
+for (const recipe of synthesisReferenceRecords) {
+  const ingText = recipe.ingredients.map((i) => (i.quantity > 1 ? `${i.name} ×${i.quantity}` : i.name)).join(" + ");
+  const shopNames = [...new Set(recipe.windows.map((w) => formatPlayerLabel(w.shopName)))];
+  globalSearchEntries.push({
+    id: `gs.synth.${recipe.id}`,
+    category: "shop",
+    badge: "Synthesis",
+    title: recipe.resultName,
+    subtitle: `${ingText}${recipe.cost ? ` · ${formatCostSummary(recipe.cost)}` : ""}`,
+    keywords: [ingText, ...shopNames, "synthesis", "craft"].join(" ").toLowerCase(),
+    target: { view: "reference", refSection: "synthesis", query: recipe.resultName },
+  });
+}
+for (const [chapterId, bundle] of Object.entries(chapterInlineBundles)) {
+  const chTitle = chapterTitleMap.get(chapterId) ?? chapterId;
+  for (const section of Object.values(bundle.sections)) {
+    for (const shop of section.shops) {
+      const cleanName = formatPlayerLabel(shop.shopName);
+      globalSearchEntries.push({
+        id: `gs.shop.${shop.id}`,
+        category: "shop",
+        badge: shop.kind === "auction" ? "Auction" : shop.kind === "mogshop" ? "Mogshop" : "Shop",
+        title: `${cleanName} — ${chTitle}`,
+        subtitle: `${chapterDiscLabel(chapterId)} · ${shop.items.length} item${shop.items.length === 1 ? "" : "s"}`,
+        keywords: [cleanName, chTitle, ...shop.items.slice(0, 12).map((i) => i.itemName)].join(" ").toLowerCase(),
+        target: { view: "reference", refSection: "shops", query: cleanName },
+      });
+    }
+  }
+}
+
+// 6. Treasures & Pickups (269) -> jump straight to exact Walkthrough step!
+for (const [chapterId, bundle] of Object.entries(chapterInlineBundles)) {
+  const chTitle = chapterTitleMap.get(chapterId) ?? chapterId;
+  for (const [sectionId, section] of Object.entries(bundle.sections)) {
+    for (const entry of section.treasures) {
+      const loc = compactSnippet(entry.location ?? entry.conditions ?? "", 95);
+      globalSearchEntries.push({
+        id: `gs.tr.${entry.pathId}`,
+        category: "treasure",
+        badge: entry.method === "chest" ? "Chest" : entry.method === "hidden-pickup" ? "Hidden (!)" : "Pickup",
+        title: `${entry.itemName}${entry.quantity && entry.quantity > 1 ? ` ×${entry.quantity}` : ""}`,
+        subtitle: `${chTitle}${loc ? ` · ${loc}` : ""}`,
+        keywords: `${entry.itemName} ${chTitle} ${loc} treasure chest pickup`.toLowerCase(),
+        target: { view: "walkthrough", chapterId, sectionId, ...(entry.stepId ? { stepId: entry.stepId } : {}) },
+      });
+    }
+  }
+}
+
+// 7. Missables (144)
+for (const record of missables) {
+  const firstWarningCh = record.warningChapterIds?.[0];
+  const chTitle = firstWarningCh ? (chapterTitleMap.get(firstWarningCh) ?? "") : "";
+  const deadlineText = compactSnippet(record.deadline, 90);
+  globalSearchEntries.push({
+    id: `gs.miss.${record.id}`,
+    category: "missable",
+    badge: "Missable",
+    title: formatPlayerLabel(record.title),
+    subtitle: [chTitle, deadlineText].filter(Boolean).join(" · "),
+    keywords: `${record.title} ${chTitle} ${record.severity ?? ""} ${record.classification ?? ""}`.toLowerCase(),
+    target: { view: "missables", query: formatPlayerLabel(record.title) },
+  });
+}
+
+// 8. ATEs (83) -> jump straight to exact Walkthrough step!
+for (const ate of activeTimeEvents) {
+  const chTitle = chapterTitleMap.get(ate.chapterId) ?? ate.chapterId;
+  const placement = ateSectionMap[ate.id];
+  globalSearchEntries.push({
+    id: `gs.ate.${ate.id}`,
+    category: "ate",
+    badge: ate.countsTowardMovieCritic ? "ATE · Movie Critic" : "ATE",
+    title: ate.title,
+    subtitle: `${chTitle} · ${compactSnippet(ate.trigger, 85)}`,
+    keywords: `${ate.title} ${chTitle} ${ate.location} active time event`.toLowerCase(),
+    target: placement
+      ? { view: "walkthrough", chapterId: ate.chapterId, sectionId: placement.sectionId, ...(placement.stepId ? { stepId: placement.stepId } : {}) }
+      : { view: "ates", query: ate.title },
+  });
+}
+
+// 9. Ragtime Quiz (16), Chocographs (24), Tetra Master Cards (100), Sidequests (23), Characters (8)
+for (const q of ragtimeMouseQuestions) {
+  const answerBadge = q.answer ? "TRUE (O)" : "FALSE (X)";
+  globalSearchEntries.push({
+    id: `gs.rag.${q.id}`,
+    category: "sidequest",
+    badge: "Ragtime Quiz",
+    title: q.statement,
+    subtitle: `Answer: ${answerBadge} · Ragtime Mouse quiz`,
+    keywords: `ragtime mouse quiz true false ${q.statement}`.toLowerCase(),
+    target: { view: "reference", refSection: "ragtime", query: q.statement.slice(0, 28) },
+  });
+}
+for (const map of chocographMaps) {
+  const mapObjId = `disc-3.aerial-exploration.chocograph-map-${String(map.number).padStart(2, "0")}`;
+  const rewards = [...new Set(
+    chocographRewardPaths
+      .filter((path) => path.objectiveIds?.includes(mapObjId) || path.conditions?.toLowerCase().includes(map.name.toLowerCase()))
+      .map((path) => itemNameById.get(path.itemId))
+      .filter(Boolean),
+  )];
+  const abilityLabel = map.rewardAbility ? `Unlocks ${map.rewardAbility} Choco` : map.digSite;
+  globalSearchEntries.push({
+    id: `gs.choco.${map.number}`,
+    category: "sidequest",
+    badge: `Chocograph #${map.number}`,
+    title: map.name,
+    subtitle: `${abilityLabel} · ${compactSnippet(map.treasureLocation, 70)}${rewards.length > 0 ? ` · ${rewards.slice(0, 3).join(", ")}` : ""}`,
+    keywords: `chocobo chocograph ${map.name} ${map.digSite} ${map.rewardAbility ?? ""} ${map.treasureLocation} ${rewards.join(" ")}`.toLowerCase(),
+    target: { view: "reference", refSection: "chocographs", query: map.name },
+  });
+}
+tetraMasterCardNames.forEach((name, idx) => {
+  const num = idx + 1;
+  globalSearchEntries.push({
+    id: `gs.card.${num}`,
+    category: "sidequest",
+    badge: `Card #${String(num).padStart(2, "0")}`,
+    title: `${name} Card`,
+    subtitle: `Tetra Master Card #${num} · Opponent & drop routes`,
+    keywords: `tetra master card ${name} #${num}`.toLowerCase(),
+    target: { view: "reference", refSection: "cards", query: name },
+  });
+});
+for (const side of sideContentRecords) {
+  globalSearchEntries.push({
+    id: `gs.side.${side.id}`,
+    category: "sidequest",
+    badge: "Sidequest",
+    title: side.name,
+    subtitle: `${side.window} · ${compactSnippet(side.summary, 80)}`,
+    keywords: `${side.name} ${side.kind} ${side.window}`.toLowerCase(),
+    target: { view: "reference", refSection: "sidecontent", query: side.name },
+  });
+}
+for (const char of characterCommandReference) {
+  const dyneNames = char.trance.techniques?.map((t) => t.name) ?? [];
+  globalSearchEntries.push({
+    id: `gs.char.${char.id}`,
+    category: "sidequest",
+    badge: "Character",
+    title: `${char.character} — Commands & Trance`,
+    subtitle: `${char.commands.join(" · ")} · Trance: ${char.trance.name}`,
+    keywords: `${char.character} ${char.commands.join(" ")} ${char.trance.name} ${dyneNames.join(" ")} trance dyne`.toLowerCase(),
+    target: { view: "reference", refSection: "commands" },
+  });
+}
+
+const walkthroughSearch = globalSearchEntries.filter((entry) => entry.category === "walkthrough");
+const searchPart1 = walkthroughSearch.slice(0, Math.ceil(walkthroughSearch.length / 2));
+const searchPart4 = walkthroughSearch.slice(Math.ceil(walkthroughSearch.length / 2));
+const searchPart2 = globalSearchEntries.filter((entry) => entry.category === "enemy" || entry.category === "item" || entry.category === "ability");
+const searchPart3 = globalSearchEntries.filter((entry) =>
+  entry.category !== "walkthrough" && entry.category !== "enemy" && entry.category !== "item" && entry.category !== "ability",
+);
+for (const [partNum, entries] of [[1, searchPart1], [2, searchPart2], [3, searchPart3], [4, searchPart4]]) {
+  const partSource = `// Generated from walkthrough, enemies, items, abilities, synthesis, shops, treasures, missables, ATEs, Ragtime, Chocographs, cards, and side content.\nimport type { GlobalSearchEntry } from "./globalSearchTypes.ts";\n\nexport const globalSearchPart${partNum}: GlobalSearchEntry[] = ${JSON.stringify(entries)};\n`;
+  await writeFile(new URL(`../src/data/globalSearchPart${partNum}.ts`, import.meta.url), partSource);
 }
 console.log(
   `Generated item enemy index (${itemEnemyRecords.length} enemies, ${itemEnemyEncounters.length} encounters), Blue Magic teacher index (${blueMagicTeachersByAbility.size} spells), and ability equipment index (${abilityEquipmentClaimRecords.length} claims, ${abilityEquipmentItems.length} items, ${actionAbilityRouteSummaries.length} route summaries).`,

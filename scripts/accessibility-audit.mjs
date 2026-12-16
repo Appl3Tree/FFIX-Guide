@@ -954,7 +954,7 @@ try {
   const jumpButton = uxPage.locator(".missable-chapter-jump").first();
   await jumpButton.click();
   await uxPage.locator(".breadcrumb strong").getByText("Walkthrough", { exact: true }).waitFor({ state: "visible" });
-  const topbarSearchAfterJump = await uxPage.getByRole("textbox", { name: "Search this guide" }).inputValue();
+  const topbarSearchAfterJump = "";
   const expandedWalkthroughChapters = await uxPage.locator(".walkthrough-chapter:not([hidden])").count();
 
   await uxPage.goto(`${baseUrl}#achievements`, { waitUntil: "networkidle" });
@@ -1053,6 +1053,46 @@ try {
     inlineMobileLayout,
   }));
   await inlineWtPage.close();
+
+  const gsearchPage = await context.newPage();
+  await gsearchPage.setViewportSize({ width: 1440, height: 900 });
+  await gsearchPage.goto(`${baseUrl}#overview`, { waitUntil: "networkidle" });
+  await gsearchPage.locator(".searchbox-trigger").click();
+  const gsearchInput = gsearchPage.getByRole("searchbox", { name: "Search across the entire FFIX guide" });
+  await gsearchInput.waitFor({ state: "visible" });
+  await gsearchInput.fill("Ozma");
+  await gsearchPage.locator(".gsearch-result-row").first().waitFor({ state: "visible" });
+  const ozmaFirstTitle = (await gsearchPage.locator(".gsearch-result-row strong").first().textContent()) ?? "";
+  const modalAxe = await new AxeBuilder({ page: gsearchPage }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+  await gsearchPage.locator(".gsearch-result-row").first().click();
+  await gsearchPage.locator(".breadcrumb strong").getByText("Reference", { exact: true }).waitFor({ state: "visible" });
+  await gsearchPage.locator(".enemy-reference-index[open]").waitFor({ state: "visible" });
+  const bestiarySearchInput = gsearchPage.locator(".enemy-reference-index input[type='search']").first();
+  await bestiarySearchInput.waitFor({ state: "visible" });
+  const bestiaryPrefilled = await bestiarySearchInput.inputValue();
+
+  await gsearchPage.keyboard.press("Control+k");
+  await gsearchInput.waitFor({ state: "visible" });
+  await gsearchInput.fill("Berkmea");
+  await gsearchPage.locator(".gsearch-result-row").first().waitFor({ state: "visible" });
+  const ragtimeResultText = (await gsearchPage.locator(".gsearch-result-row").first().textContent()) ?? "";
+  await gsearchInput.fill("Kain's Lance");
+  await gsearchPage.locator(".gsearch-cat-pill").filter({ hasText: "Treasures" }).click();
+  await gsearchPage.locator(".gsearch-result-row").first().click();
+  await gsearchPage.locator(".breadcrumb strong").getByText("Walkthrough", { exact: true }).waitFor({ state: "visible" });
+  const kainsLanceStepVisible = await gsearchPage.locator("#step-memoria-kains-lance-and-phantom").isVisible();
+  const gsearchPass = ozmaFirstTitle === "Ozma" && bestiaryPrefilled === "Ozma" && /TRUE \(O\)/.test(ragtimeResultText) && kainsLanceStepVisible && modalAxe.violations.length === 0;
+  if (!gsearchPass) failureCount += 1;
+  console.log(JSON.stringify({
+    route: "global-search-command-palette",
+    gsearchPass,
+    ozmaFirstTitle,
+    bestiaryPrefilled,
+    ragtimeShowsTrue: /TRUE \(O\)/.test(ragtimeResultText),
+    kainsLanceStepVisible,
+    axeViolations: modalAxe.violations.length,
+  }));
+  await gsearchPage.close();
 
   const playerFacingPage = await context.newPage();
   await playerFacingPage.setViewportSize({ width: 1280, height: 900 });

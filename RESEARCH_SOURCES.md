@@ -1,3 +1,7 @@
+## Step-Level Interleaving, Global `⌘K` Search & Consumer-Readiness Polish (2026-12-16)
+
+- No new external sources registered (total remains **974**). Added canonical `stepId` bindings across all 269 treasures, 86 boss/fixed encounters, 65 shops, 18 synthesis hubs, and 83 ATEs, plus lazy 4-shard `src/data/globalSearchPart1–4.ts` Command Palette indexing all 10 guide categories (`369/369` tests, `totalDomLeaks: 0`).
+
 ## Linear Single-Chapter GameFAQs-Style Inline Walkthrough Overhaul (2026-12-16)
 
 - No new external sources registered (total remains **974**). Replaced the right-hand drawer with a single-column GameFAQs-style single-chapter Walkthrough backed by canonical chronological `src/data/walkthroughSectionMap.ts` and per-disc section-indexed `src/data/chapterInlineDisc1–4.ts` shards covering all 269 treasures, 256 encounters, 65 merged shops, 18 merged synthesis hubs, and 83 ATEs (`366/366` tests, `totalDomLeaks: 0`).

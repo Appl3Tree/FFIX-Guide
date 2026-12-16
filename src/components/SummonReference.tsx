@@ -155,12 +155,19 @@ function SummonLearningSource({ entry, profile, onToggleObjective, onOpenChapter
   </section>;
 }
 
-export function SummonReference({ profile, onToggleObjective, onOpenChapter }: {
+export function SummonReference({ profile, onToggleObjective, onOpenChapter, initialQuery, queryNonce }: {
   profile: PlaythroughProfile;
   onToggleObjective: (id: string) => void;
   onOpenChapter: (id: string) => void;
+  initialQuery?: string;
+  queryNonce?: number;
 }) {
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(initialQuery ?? "");
+  const [prevNonce, setPrevNonce] = useState(queryNonce);
+  if (queryNonce && queryNonce !== prevNonce) {
+    setPrevNonce(queryNonce);
+    setQuery(initialQuery ?? "");
+  }
   const filteredSummons = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
     if (!normalizedQuery) return summonRecords;

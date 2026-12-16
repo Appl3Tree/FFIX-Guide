@@ -42,14 +42,21 @@ const enemyFactLabels: Record<EnemyFact["category"], string> = {
 };
 
 
-export function EnemyReference({ profile, onToggleObjective, onOpenChapter, onNavigate, isObjectiveComplete }: {
+export function EnemyReference({ profile, onToggleObjective, onOpenChapter, onNavigate, isObjectiveComplete, initialQuery, queryNonce }: {
   profile: PlaythroughProfile;
   onToggleObjective: (id: string) => void;
   onOpenChapter: (id: string) => void;
   onNavigate: (view: AppView) => void;
   isObjectiveComplete: (objectiveId: string) => boolean;
+  initialQuery?: string;
+  queryNonce?: number;
 }) {
-  const [enemyQuery, setEnemyQuery] = useState("");
+  const [enemyQuery, setEnemyQuery] = useState(initialQuery ?? "");
+  const [prevNonce, setPrevNonce] = useState(queryNonce);
+  if (queryNonce && queryNonce !== prevNonce) {
+    setPrevNonce(queryNonce);
+    setEnemyQuery(initialQuery ?? "");
+  }
   const [enemyKindFilter, setEnemyKindFilter] = useState<"all" | EnemyRecord["kind"]>("all");
   const encounterKindCounts = enemyEncounters.reduce((counts, encounter) => ({ ...counts, [encounter.kind]: counts[encounter.kind] + 1 }), { fixed: 0, boss: 0, "random-pool": 0 });
   const filteredEnemies = enemyRecords.filter((enemy) => {

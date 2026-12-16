@@ -116,7 +116,7 @@ export function InlineTreasuresBlock({ treasures, isMarked, onToggleMark, compac
   const isSingleOrPair = compact && treasures.length <= 2;
 
   return (
-    <div className={`${allDone ? "wt-inline-box wt-inline-treasures all-done" : "wt-inline-box wt-inline-treasures"}${compact ? " wt-step-attached" : ""}`}>
+    <div className={`${allDone ? "wt-inline-box wt-inline-treasures all-done" : "wt-inline-box wt-inline-treasures"}${compact ? " wt-step-attached" : ""}${isSingleOrPair ? " wt-step-bare" : ""}`}>
       {!isSingleOrPair ? (
         <div className="wt-inline-box-head">
           <div className="wt-inline-box-title">
@@ -170,7 +170,7 @@ export function InlineAtesBlock({ ates, isMarked, onToggleMark, compact = false 
   const isSingle = compact && ates.length === 1;
 
   return (
-    <div className={`${allDone ? "wt-inline-box wt-inline-ates all-done" : "wt-inline-box wt-inline-ates"}${compact ? " wt-step-attached" : ""}`}>
+    <div className={`${allDone ? "wt-inline-box wt-inline-ates all-done" : "wt-inline-box wt-inline-ates"}${compact ? " wt-step-attached" : ""}${isSingle ? " wt-step-bare" : ""}`}>
       {!isSingle ? (
         <div className="wt-inline-box-head">
           <div className="wt-inline-box-title">

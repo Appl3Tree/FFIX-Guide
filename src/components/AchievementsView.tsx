@@ -28,6 +28,8 @@ type AchievementsViewProps = {
   onToggle: (id: string) => void;
   onOpenChapter: (chapterId: string) => void;
   onOpenAteTracker: () => void;
+  initialQuery?: string;
+  queryNonce?: number;
 };
 
 function achievementGuideAreas(achievement: AchievementRecord) {
@@ -45,7 +47,7 @@ function achievementGuideMissables(achievement: AchievementRecord) {
   return missables.filter((record) => linkedObjectiveIds.has(record.objectiveId));
 }
 
-export function AchievementsView({ profile, platform, onPlatformChange, onToggle, onOpenChapter, onOpenAteTracker }: AchievementsViewProps) {
+export function AchievementsView({ profile, platform, onPlatformChange, onToggle, onOpenChapter, onOpenAteTracker, initialQuery, queryNonce }: AchievementsViewProps) {
   const activeCatalog = useMemo(() => (
     platform === "steam"
       ? { id: "steam", label: "Steam", records: steamAchievements }
@@ -73,7 +75,12 @@ export function AchievementsView({ profile, platform, onPlatformChange, onToggle
     : platform === "switch"
       ? "Nintendo Switch has no platform trophy or achievement system. Use the Walkthrough, Missables, and ATE Tracker to track 100% in-game completion."
       : "Choose your platform above to load its achievement or trophy checklist (Steam: 85 · PS4: 52 · Xbox: 51 · iOS: 83 · Android: 85; PS1 and Switch have no platform list).";
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(initialQuery ?? "");
+  const [prevNonce, setPrevNonce] = useState(queryNonce);
+  if (queryNonce && queryNonce !== prevNonce) {
+    setPrevNonce(queryNonce);
+    setQuery(initialQuery ?? "");
+  }
   const [statusFilter, setStatusFilter] = useState<"all" | "remaining" | "unlocked" | "missable">("all");
   const activeCompleted = activeCatalog?.records.filter((achievement) => profile.marks[achievement.objectiveId]?.complete === true).length ?? 0;
   const catalogTitleId = activeCatalog ? `${activeCatalog.id}-catalog-title` : undefined;

@@ -53,10 +53,17 @@ type AbilityReferenceProps = {
   profile: PlaythroughProfile;
   onToggleObjective: (id: string) => void;
   onOpenChapter: (id: string) => void;
+  initialQuery?: string;
+  queryNonce?: number;
 };
 
-export function AbilityReference({ profile, onToggleObjective, onOpenChapter }: AbilityReferenceProps) {
-  const [abilityQuery, setAbilityQuery] = useState("");
+export function AbilityReference({ profile, onToggleObjective, onOpenChapter, initialQuery, queryNonce }: AbilityReferenceProps) {
+  const [abilityQuery, setAbilityQuery] = useState(initialQuery ?? "");
+  const [prevNonce, setPrevNonce] = useState(queryNonce);
+  if (queryNonce && queryNonce !== prevNonce) {
+    setPrevNonce(queryNonce);
+    setAbilityQuery(initialQuery ?? "");
+  }
   const currentGuideIndex = guideChapterSequence.indexOf(profile.currentAreaId ?? "");
   const modeledRouteDistances = useMemo(() => {
     const distances = new globalThis.Map<string, number>();

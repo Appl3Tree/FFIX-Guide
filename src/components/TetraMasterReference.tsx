@@ -5,13 +5,20 @@ import { tetraMasterCards } from "../data/tetraMasterCards";
 import { objectiveAppliesToProfile, type PlaythroughProfile } from "../domain/progress";
 import { formatPlayerText, isInternalProvenanceNote } from "../lib/playerCopy";
 
-export function TetraMasterReference({ profile, onToggleObjective, onOpenChapter, isObjectiveComplete }: {
+export function TetraMasterReference({ profile, onToggleObjective, onOpenChapter, isObjectiveComplete, initialQuery, queryNonce }: {
   profile: PlaythroughProfile;
   onToggleObjective: (id: string) => void;
   onOpenChapter: (id: string) => void;
   isObjectiveComplete: (objectiveId: string) => boolean;
+  initialQuery?: string;
+  queryNonce?: number;
 }) {
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(initialQuery ?? "");
+  const [prevNonce, setPrevNonce] = useState(queryNonce);
+  if (queryNonce && queryNonce !== prevNonce) {
+    setPrevNonce(queryNonce);
+    setQuery(initialQuery ?? "");
+  }
   const cardsForProfile = tetraMasterCards.filter((card) => {
     const objective = objectives.find((entry) => entry.id === card.objectiveId);
     return objective ? objectiveAppliesToProfile(objective, profile) : false;

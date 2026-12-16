@@ -35,13 +35,20 @@ const chocographRewardIndex = new Map(chocographMaps.map((map) => {
   }] as const;
 }));
 
-export function ChocographReference({ profile, onToggleObjective, onOpenChapter, isObjectiveComplete }: {
+export function ChocographReference({ profile, onToggleObjective, onOpenChapter, isObjectiveComplete, initialQuery, queryNonce }: {
   profile: PlaythroughProfile;
   onToggleObjective: (id: string) => void;
   onOpenChapter: (id: string) => void;
   isObjectiveComplete: (objectiveId: string) => boolean;
+  initialQuery?: string;
+  queryNonce?: number;
 }) {
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(initialQuery ?? "");
+  const [prevNonce, setPrevNonce] = useState(queryNonce);
+  if (queryNonce && queryNonce !== prevNonce) {
+    setPrevNonce(queryNonce);
+    setQuery(initialQuery ?? "");
+  }
   const profileMaps = useMemo(() => chocographMaps.filter((map) => {
     const objective = objectives.find((entry) => entry.id === chocographMapObjectiveId(map.number));
     return objective ? objectiveAppliesToProfile(objective, profile) : false;

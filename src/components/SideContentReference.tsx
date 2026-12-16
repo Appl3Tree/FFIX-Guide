@@ -20,14 +20,21 @@ const kindLabels: Record<SideContentKind, string> = {
 
 const INLINE_OBJECTIVE_LIMIT = 12;
 
-export function SideContentReference({ profile, onToggleObjective, onOpenChapter, onNavigate, isObjectiveComplete }: {
+export function SideContentReference({ profile, onToggleObjective, onOpenChapter, onNavigate, isObjectiveComplete, initialQuery, queryNonce }: {
   profile: PlaythroughProfile;
   onToggleObjective: (id: string) => void;
   onOpenChapter: (id: string) => void;
   onNavigate: (view: AppView) => void;
   isObjectiveComplete: (objectiveId: string) => boolean;
+  initialQuery?: string;
+  queryNonce?: number;
 }) {
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(initialQuery ?? "");
+  const [prevNonce, setPrevNonce] = useState(queryNonce);
+  if (queryNonce && queryNonce !== prevNonce) {
+    setPrevNonce(queryNonce);
+    setQuery(initialQuery ?? "");
+  }
   const [kindFilter, setKindFilter] = useState<SideContentKind | "all">("all");
 
   const filteredRecords = useMemo(() => {
