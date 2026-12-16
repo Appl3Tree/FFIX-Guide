@@ -1125,7 +1125,9 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "rpgclassics-ragtime-mouse",
       "cour89-ragtime-quiz",
       "ffwiki-ragtime-mouse",
-      "cour89-ragtime-mouse"
+      "cour89-ragtime-mouse",
+      "cavesofnarshe-ragtime-mouse",
+      "jinsoku-ragtime-mouse"
     ],
     "encounterIds": [
       "encounter.ragtime-mouse.world-map-forest-quiz"
@@ -1139,7 +1141,9 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "ffwiki-ragtime-mouse",
       "ffwiki-ragtime-true",
-      "cour89-ragtime-true"
+      "cour89-ragtime-true",
+      "cavesofnarshe-ragtime-mouse",
+      "jinsoku-ragtime-true"
     ],
     "encounterIds": [
       "encounter.ragtime-mouse.world-map-forest-quiz"
@@ -1153,7 +1157,9 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     "sourceIds": [
       "ffwiki-ragtime-mouse",
       "ffwiki-ragtime-false",
-      "cour89-ragtime-false"
+      "cour89-ragtime-false",
+      "cavesofnarshe-ragtime-mouse",
+      "jinsoku-ragtime-false"
     ],
     "encounterIds": [
       "encounter.ragtime-mouse.world-map-forest-quiz"

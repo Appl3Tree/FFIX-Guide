@@ -9300,7 +9300,7 @@ const targetEnemyRecords: EnemyRecord[] = [
 const ragtimeMouseEnemyRecords: EnemyRecord[] = [
   chapterEnemy({
     id: "enemy.ragtime-mouse", name: "Ragtime Mouse (Ragtimer)", encounterIds: [ragtimeMouseEncounterId],
-    stats: [...crossCheckedStats([["level", 31], ["MP", 1045], ["EXP", 23852], ["Gil", 59630]], ["ffwiki-ragtime-mouse", "cour89-ragtime-mouse"]), { field: "HP", value: 3584, sourceIds: ["ffwiki-ragtime-mouse"], verification: "single-source" }],
+    stats: [...crossCheckedStats([["level", 31], ["MP", 1045], ["EXP", 23852], ["Gil", 59630]], ["ffwiki-ragtime-mouse", "cour89-ragtime-mouse", "cavesofnarshe-ragtime-mouse"]), { field: "HP", value: 3584, sourceIds: ["ffwiki-ragtime-mouse", "cavesofnarshe-ragtime-mouse"], verification: "disputed" }, { field: "HP", value: 0, sourceIds: ["jinsoku-ragtime-mouse"], verification: "disputed" }],
     steals: [], drops: [],
     facts: [
       sourcedFact("type", "Heavy special encounter", ["ffwiki-ragtime-mouse"]),
@@ -9311,12 +9311,12 @@ const ragtimeMouseEnemyRecords: EnemyRecord[] = [
     blueMagic: [],
     strategies: [{ title: "Attack only the correct answer target", detail: "Use the source-linked answer key and hit red True or blue False. Save first; do not hit Ragtime Mouse or use a group-cast. Published guides disagree on the exact consequence of striking the Mouse, so the conservative route avoids testing it.", sourceIds: ragtimeMouseSources }],
     routeObjectiveIds: [ragtimeMouseObjectiveId],
-    notes: ["Final Fantasy Wiki and Cour89 corroborate Level 31, 1,045 MP, 23,852 EXP, and 59,630 Gil; 3,584 HP stays single-source because Cour89 displays '-' (and AP stays unmodeled because Final Fantasy Wiki leaves AP blank). The source stat templates list Protect Ring, but the prose and independently cross-checked item path identify it as a quiz reward; no ordinary KO loot slot is modeled. The EXP and Gil fields are final-completion values, not promised on every quiz encounter."],
-  }, iceCavernChapterId, [...ragtimeMouseSources, "cour89-ragtime-mouse"]),
+    notes: ["Final Fantasy Wiki, Cour89, and Caves of Narshe corroborate Level 31, 1,045 MP, 23,852 EXP, and 59,630 Gil. HP is disputed: Final Fantasy Wiki/Caves of Narshe list 3,584 while Jinsoku lists 0; Cour89 displays '-'. AP stays unmodeled because Final Fantasy Wiki leaves AP blank. The source stat templates list Protect Ring, but the prose and independently cross-checked item path identify it as a quiz reward; no ordinary KO loot slot is modeled. The EXP and Gil fields are final-completion values, not promised on every quiz encounter."],
+  }, iceCavernChapterId, [...ragtimeMouseSources, "cour89-ragtime-mouse", "cavesofnarshe-ragtime-mouse", "jinsoku-ragtime-mouse"]),
   {
     ...chapterEnemy({
       id: "enemy.ragtime-true", name: "True (Ragtime answer target)", encounterIds: [ragtimeMouseEncounterId],
-      stats: [...crossCheckedStats([["level", 11], ["MP", 377], ["EXP", 0], ["Gil", 0]], ["ffwiki-ragtime-true", "cour89-ragtime-true"]), { field: "HP", value: 589, sourceIds: ["ffwiki-ragtime-true"], verification: "single-source" }],
+      stats: [...crossCheckedStats([["level", 11], ["MP", 377], ["EXP", 0], ["Gil", 0]], ["ffwiki-ragtime-true", "cour89-ragtime-true", "cavesofnarshe-ragtime-mouse"]), { field: "HP", value: 589, sourceIds: ["ffwiki-ragtime-true", "cavesofnarshe-ragtime-mouse"], verification: "disputed" }, { field: "HP", value: 0, sourceIds: ["jinsoku-ragtime-true"], verification: "disputed" }],
       steals: [], drops: [],
       facts: [
         sourcedFact("type", "Aerial and Heavy answer target", ["ffwiki-ragtime-true"]),
@@ -9327,13 +9327,13 @@ const ragtimeMouseEnemyRecords: EnemyRecord[] = [
       blueMagic: [],
       strategies: [{ title: "Attack only for a True answer", detail: "Strike this red-circle target only when the statement is True. It is a quiz control, not an enemy to defeat for HP, EXP, Gil, or loot.", sourceIds: ["ffwiki-ragtime-true"] }],
       routeObjectiveIds: [ragtimeMouseObjectiveId],
-      notes: ["Final Fantasy Wiki and Cour89 corroborate Level 11, 377 MP, 0 EXP, and 0 Gil; 589 HP stays single-source because Cour89 displays '-' (and AP stays unmodeled). The wiki template lists Protect Ring, but the quest awards one shared reward through Ragtime Mouse; no separate True-target drop is modeled."],
-    }, iceCavernChapterId, ["ffwiki-ragtime-mouse", "ffwiki-ragtime-true", "cour89-ragtime-true"]),
+      notes: ["Final Fantasy Wiki, Cour89, and Caves of Narshe corroborate Level 11, 377 MP, 0 EXP, and 0 Gil. HP is disputed: Final Fantasy Wiki/Caves of Narshe list 589 while Jinsoku lists 0; Cour89 displays '-'. AP stays unmodeled. Caves of Narshe and the wiki template list Protect Ring, but the quest awards one shared reward through Ragtime Mouse; no separate True-target drop is modeled."],
+    }, iceCavernChapterId, ["ffwiki-ragtime-mouse", "ffwiki-ragtime-true", "cour89-ragtime-true", "cavesofnarshe-ragtime-mouse", "jinsoku-ragtime-true"]),
   },
   {
     ...chapterEnemy({
       id: "enemy.ragtime-false", name: "False (Ragtime answer target)", encounterIds: [ragtimeMouseEncounterId],
-      stats: [...crossCheckedStats([["level", 11], ["MP", 376], ["Gil", 0]], ["ffwiki-ragtime-false", "cour89-ragtime-false"]), { field: "HP", value: 594, sourceIds: ["ffwiki-ragtime-false"], verification: "single-source" }, { field: "EXP", value: 23852, sourceIds: ["ffwiki-ragtime-false"], verification: "disputed" }, { field: "EXP", value: 0, sourceIds: ["cour89-ragtime-false"], verification: "disputed" }],
+      stats: [...crossCheckedStats([["level", 11], ["MP", 376], ["Gil", 0]], ["ffwiki-ragtime-false", "cour89-ragtime-false", "cavesofnarshe-ragtime-mouse"]), { field: "HP", value: 594, sourceIds: ["ffwiki-ragtime-false", "cavesofnarshe-ragtime-mouse"], verification: "disputed" }, { field: "HP", value: 0, sourceIds: ["jinsoku-ragtime-false"], verification: "disputed" }, { field: "EXP", value: 23852, sourceIds: ["ffwiki-ragtime-false", "cavesofnarshe-ragtime-mouse"], verification: "disputed" }, { field: "EXP", value: 0, sourceIds: ["cour89-ragtime-false", "jinsoku-ragtime-false"], verification: "disputed" }],
       steals: [], drops: [],
       facts: [
         sourcedFact("type", "Aerial and Heavy answer target", ["ffwiki-ragtime-false"]),
@@ -9344,8 +9344,8 @@ const ragtimeMouseEnemyRecords: EnemyRecord[] = [
       blueMagic: [],
       strategies: [{ title: "Attack only for a False answer", detail: "Strike this blue-cross target only when the statement is False. It is a quiz control, not an enemy to defeat for HP, EXP, Gil, or loot.", sourceIds: ["ffwiki-ragtime-false"] }],
       routeObjectiveIds: [ragtimeMouseObjectiveId],
-      notes: ["Final Fantasy Wiki and Cour89 corroborate Level 11, 376 MP, and 0 Gil; 594 HP stays single-source because Cour89 displays '-' (and AP stays unmodeled). EXP is disputed between Final Fantasy Wiki's 23,852 stat-box figure and Cour89's 0 EXP, and is not promised for selecting False in an ordinary quiz encounter."],
-    }, iceCavernChapterId, ["ffwiki-ragtime-mouse", "ffwiki-ragtime-false", "cour89-ragtime-false"]),
+      notes: ["Final Fantasy Wiki, Cour89, and Caves of Narshe corroborate Level 11, 376 MP, and 0 Gil. HP is disputed: Final Fantasy Wiki/Caves of Narshe list 594 while Jinsoku lists 0; Cour89 displays '-'. AP stays unmodeled. EXP is disputed between Final Fantasy Wiki/Caves of Narshe's 23,852 and Cour89/Jinsoku's 0, and is not promised for selecting False in an ordinary quiz encounter."],
+    }, iceCavernChapterId, ["ffwiki-ragtime-mouse", "ffwiki-ragtime-false", "cour89-ragtime-false", "cavesofnarshe-ragtime-mouse", "jinsoku-ragtime-false"]),
   },
 ];
 

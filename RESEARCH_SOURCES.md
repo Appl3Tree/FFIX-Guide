@@ -1,3 +1,9 @@
+## Ragtime Mouse, True, and False HP reconciliation (2026-12-16)
+
+- Caves of Narshe's directly read single page has separate tables for Ragtime Mouse (3,584 HP), True (589 HP), and False (594 HP), plus False's 23,852 EXP. These match the existing Final Fantasy Wiki claims. Its Protect Ring template rows conflict with its prose description of the quiz reward and are deliberately excluded from ordinary loot provenance.
+- Jinsoku's directly read Japanese records name the same Mouse/Maru/Batsu quiz entities and report 0 HP for each. Its False entry also reports 0 EXP, matching Cour89 against the 23,852 Final Fantasy Wiki/Caves alternative.
+- Model each published HP and False-EXP alternative as disputed. Do not infer that a source table's zero HP, a target's no-defeat prose, or a Protect Ring row establishes live behavior, ordinary drops, or release parity.
+
 ## Cour89 Prima Vista stage Bomb behavior cross-check (2026-12-16)
 
 - Cour89's directly read third-Steiner page says Queen Brahne's Bomb appears with Steiner on the Prima Vista, cannot be selected as a target, uses Grow three times, and then ends the battle. Its displayed 1/blank-HP/770/0/0 no-loot table belongs to Steiner—not Bomb.

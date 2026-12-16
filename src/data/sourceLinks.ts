@@ -5225,6 +5225,30 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://cour89.com/ff9/monsters/165.php"
   },
   {
+    "id": "cavesofnarshe-ragtime-mouse",
+    "title": "Ragtime Mouse's Quiz Show",
+    "publisher": "Caves of Narshe",
+    "url": "https://www.cavesofnarshe.com/ff9/ragtime-mouse.php"
+  },
+  {
+    "id": "jinsoku-ragtime-mouse",
+    "title": "Ragtime Mouse — monster details and drops",
+    "publisher": "FF9 Strategy @ Jinsoku",
+    "url": "https://jinsoku.net/ff9/monster/detail/183.html"
+  },
+  {
+    "id": "jinsoku-ragtime-true",
+    "title": "True (Maru) — monster details and drops",
+    "publisher": "FF9 Strategy @ Jinsoku",
+    "url": "https://jinsoku.net/ff9/monster/detail/184.html"
+  },
+  {
+    "id": "jinsoku-ragtime-false",
+    "title": "False (Batsu) — monster details and drops",
+    "publisher": "FF9 Strategy @ Jinsoku",
+    "url": "https://jinsoku.net/ff9/monster/detail/185.html"
+  },
+  {
     "id": "ffwiki-running-shoes",
     "title": "Running Shoes (Final Fantasy IX)",
     "publisher": "Final Fantasy Wiki",

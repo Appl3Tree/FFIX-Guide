@@ -1975,7 +1975,6 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
   const newlyAddedWikiOnlyEnemyIds = new Set([
     "enemy.type-c", "enemy.epitaph", "enemy.yan", "enemy.ring-leader",
     "enemy.bomb-prima-vista-stage",
-    "enemy.ragtime-mouse", "enemy.ragtime-true", "enemy.ragtime-false",
   ]);
   const claims = enemyRecords.flatMap((enemy) => enemy.stats
     .filter((stat) => stat.verification === "single-source")
@@ -1985,7 +1984,7 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
   const grouped = Object.fromEntries(Object.entries(Object.groupBy(baselineClaims, ({ enemy }) => `${enemy.kind}:${enemy.chapterId.split(".")[0]}`))
     .map(([key, entries]) => [key, entries.length]));
   assert.equal(baselineClaims.length, 47);
-  assert.equal(newWikiOnlyClaims.length, 8);
+  assert.equal(newWikiOnlyClaims.length, 5);
   assert.ok(newWikiOnlyClaims.every(({ stat }) => stat.sourceIds.length === 1 && stat.sourceIds[0].startsWith("ffwiki-")));
   const ringLeader = enemyRecords.find((entry) => entry.id === "enemy.ring-leader");
   for (const [field, value] of [["level", 51], ["HP", 9569]]) {
@@ -3018,10 +3017,13 @@ test("Ragtime Mouse quiz profiles preserve answer-target and reward semantics", 
   assert.deepEqual(["level", "HP", "MP", "EXP", "Gil"].map((field) => truth?.stats.find((stat) => stat.field === field)?.value), [11, 589, 377, 0, 0]);
   assert.deepEqual(["level", "HP", "MP", "EXP", "Gil"].map((field) => falsehood?.stats.find((stat) => stat.field === field)?.value), [11, 594, 376, 23852, 0]);
   assert.deepEqual(falsehood?.stats.filter((stat) => stat.field === "EXP").map((stat) => [stat.value, stat.verification]), [[23852, "disputed"], [0, "disputed"]]);
-  for (const record of [mouse, truth, falsehood]) {
-    assert.equal(record?.stats.find((stat) => stat.field === "HP")?.verification, "single-source");
+  for (const [record, hp] of [[mouse, 3584], [truth, 589], [falsehood, 594]]) {
+    assert.deepEqual(record?.stats.filter((stat) => stat.field === "HP").map((stat) => [stat.value, stat.verification]), [[hp, "disputed"], [0, "disputed"]]);
+    assert.ok(record?.stats.find((stat) => stat.field === "HP" && stat.value === hp)?.sourceIds.includes("cavesofnarshe-ragtime-mouse"));
     assert.equal(record?.stats.find((stat) => stat.field === "MP")?.verification, "cross-checked");
   }
+  assert.ok(falsehood?.stats.find((stat) => stat.field === "EXP" && stat.value === 23852)?.sourceIds.includes("cavesofnarshe-ragtime-mouse"));
+  assert.ok(falsehood?.stats.find((stat) => stat.field === "EXP" && stat.value === 0)?.sourceIds.includes("jinsoku-ragtime-false"));
   assert.ok([mouse, truth, falsehood].every((record) => record?.steals.length === 0 && record.drops.length === 0));
   assert.match(mouse?.notes.join(" ") ?? "", /quiz reward; no ordinary KO loot slot/);
   assert.match(truth?.notes.join(" ") ?? "", /no separate True-target drop/);

@@ -2,7 +2,9 @@
 
 - **As of:** 2026-12-16
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Cour89 Prima Vista stage Bomb behavior cross-check (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 874 sources)
+- **Latest content/QA milestone:** Ragtime Mouse/True/False HP reconciliation (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 878 sources)
+
+**Latest B04 Ragtime Mouse/True/False HP reconciliation (2026-12-16):** Caves of Narshe corroborates the distinct 3,584/589/594 HP values and False's 23,852 EXP; direct Jinsoku tables report 0 HP for each quiz entity (and 0 False EXP). Every alternative is now disputed and source-scoped. Protect Ring template rows remain excluded from ordinary loot, so no quiz reward or gameplay behavior was widened. Total sources: 878.
 
 **Latest B04 Cour89 Prima Vista stage Bomb behavior cross-check (2026-12-16):** Cour89 independently identifies the third Steiner battle's concurrent Bomb as untargetable, confirms its three Grow actions end the sequence, and places the resulting Prima Vista crash in the Evil Forest. Final Fantasy Wiki remains the only source for the stage component's Level/HP/MP/EXP/Gil, no-AP, loot, and reward fields; no ordinary-Bomb, gameplay, or release claim was inferred. Total sources: 874.
 

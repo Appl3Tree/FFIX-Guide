@@ -2,6 +2,8 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** The advanced-route view now distinguishes one published sword-only route's optional-ATE skip policy from a general Excalibur II requirement. Movie Critic and release-timer compatibility remain unresolved. Total sources: 873.
 
+**Latest B04 Ragtime Mouse/True/False HP reconciliation (2026-12-16):** All three formerly Final Fantasy Wiki-only Ragtime HP claims now have Caves of Narshe corroboration but remain disputed against direct Jinsoku 0-HP reports. False's 23,852 EXP alternative also gains Caves support against Cour89/Jinsoku 0. Total sources: 878.
+
 **Latest B04 Cour89 Prima Vista stage Bomb behavior cross-check (2026-12-16):** The stage Bomb's scripted identity, untargetable state, three Grow actions, and crash transition now have independent Cour89 support. Its scalar stats and no-loot/reward fields remain Final Fantasy Wiki-only; coverage is unchanged beyond this behavior corroboration. Total sources: 874.
 
 

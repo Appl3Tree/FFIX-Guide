@@ -2,6 +2,8 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** Registered the archived FFSKY/Etoh-21 route and surfaced its explicit optional-ATE skip instruction as route-specific compatibility evidence. Its goal is only the under-12-hour sword; do not treat it as a full-ATE incompatibility proof or an alternate stat-path schedule.
 
+**Latest B04 Ragtime Mouse/True/False HP reconciliation (2026-12-16):** Added Caves of Narshe’s distinct 3,584/589/594 tables and Jinsoku’s 0-HP alternatives for the Mouse, True, and False. False EXP is now a 23,852 (FFWiki/Caves) vs. 0 (Cour89/Jinsoku) conflict. Do not move Protect Ring template rows into loot provenance.
+
 **Latest B04 Cour89 Prima Vista stage Bomb behavior cross-check (2026-12-16):** Added Cour89’s exact third-Steiner/Prima Vista event evidence: the distinct Bomb appears with Steiner, is untargetable, uses Grow three times, then ends the battle. Its table is Steiner-only, so Bomb’s 1/38/823/0/0 and no-loot/reward boundaries remain Final Fantasy Wiki-only.
 
 
