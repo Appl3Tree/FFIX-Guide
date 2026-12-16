@@ -2460,11 +2460,11 @@ const desertPalaceEnemyRecords: EnemyRecord[] = [
     stats: [
       ...crossCheckedStats([["level", 30], ["HP", 3292], ["MP", 1018]], [enemyListSourceId, "ffwiki-drakan"]),
       { field: "EXP", value: 0, sourceIds: [enemyListSourceId], verification: "disputed" },
-      { field: "EXP", value: 5675, sourceIds: ["ffwiki-drakan"], verification: "disputed" },
+      { field: "EXP", value: 5675, sourceIds: ["ffwiki-drakan", "cour89-drakan"], verification: "disputed" },
       { field: "AP", value: 0, sourceIds: [enemyListSourceId], verification: "disputed" },
       { field: "AP", value: 2, sourceIds: ["ffwiki-drakan"], verification: "disputed" },
       { field: "Gil", value: 0, sourceIds: [enemyListSourceId], verification: "disputed" },
-      { field: "Gil", value: 1118, sourceIds: ["ffwiki-drakan"], verification: "disputed" },
+      { field: "Gil", value: 1118, sourceIds: ["ffwiki-drakan", "cour89-drakan"], verification: "disputed" },
     ],
     steals: [
       sourcedLoot("common", null, [enemyListSourceId], "Nothing"),
@@ -5380,7 +5380,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
     stats: [
       ...crossCheckedStats([["level", 67], ["HP", 21906], ["MP", 3053], ["EXP", 42785], ["AP", 4]], [enemyListSourceId, "ffwiki-stilva"]),
       { field: "Gil", value: 2785, sourceIds: [enemyListSourceId], verification: "disputed" },
-      { field: "Gil", value: 2780, sourceIds: ["ffwiki-stilva"], verification: "disputed" },
+      { field: "Gil", value: 2780, sourceIds: ["ffwiki-stilva", "cour89-stilva"], verification: "disputed" },
     ],
     steals: [
       sourcedLoot("common", "game-item.ether", [enemyListSourceId, "ffwiki-stilva"]),
@@ -6684,7 +6684,7 @@ const burmeciaEnemyRecords: EnemyRecord[] = [
     stats: [
       ...crossCheckedStats([["level", 7], ["HP", 297], ["MP", 278]], [enemyListSourceId, "ffwiki-magic-vice"]),
       { field: "EXP", value: 212, sourceIds: [enemyListSourceId], verification: "disputed" },
-      { field: "EXP", value: 213, sourceIds: ["ffwiki-magic-vice"], verification: "disputed" },
+      { field: "EXP", value: 213, sourceIds: ["ffwiki-magic-vice", "cour89-magic-vice"], verification: "disputed" },
       ...enemyStats([["AP", 1]]),
       ...crossCheckedStats([["Gil", 239]], [enemyListSourceId, "ffwiki-magic-vice"]),
     ],
@@ -7177,7 +7177,7 @@ const earlyDaliEnemyRecords: EnemyRecord[] = [
     stats: [
       ...crossCheckedStats([["level", 3]], [enemyListSourceId, "ffwiki-carve-spider"]),
       { field: "HP", value: 129, sourceIds: [enemyListSourceId], verification: "disputed" },
-      { field: "HP", value: 123, sourceIds: ["ffwiki-carve-spider"], verification: "disputed" },
+      { field: "HP", value: 123, sourceIds: ["ffwiki-carve-spider", "cour89-carve-spider"], verification: "disputed" },
       ...crossCheckedStats([["MP", 199], ["EXP", 48]], [enemyListSourceId, "ffwiki-carve-spider"]),
       ...enemyStats([["AP", 1]]),
       ...crossCheckedStats([["Gil", 124]], [enemyListSourceId, "ffwiki-carve-spider"]),
@@ -8178,10 +8178,10 @@ const lindblumAreaEnemyRecords: EnemyRecord[] = [
       ...crossCheckedStats([["level", 7], ["HP", 297]], [enemyListSourceId, "elitegrindlab-qus-marsh", "rpgclassics-bestiary-c-g", "ffwiki-gigan-toad"]),
       ...crossCheckedStats([["MP", 280]], [enemyListSourceId, "ffwiki-gigan-toad"]),
       { field: "EXP", value: 0, sourceIds: [enemyListSourceId], verification: "disputed" },
-      { field: "EXP", value: 178, sourceIds: ["ffwiki-gigan-toad"], verification: "disputed" },
+      { field: "EXP", value: 178, sourceIds: ["ffwiki-gigan-toad", "cour89-gigan-toad-a"], verification: "disputed" },
       ...sourcedStats([["AP", 0]], [enemyListSourceId]),
       { field: "Gil", value: 0, sourceIds: [enemyListSourceId], verification: "disputed" },
-      { field: "Gil", value: 288, sourceIds: ["ffwiki-gigan-toad"], verification: "disputed" },
+      { field: "Gil", value: 288, sourceIds: ["ffwiki-gigan-toad", "cour89-gigan-toad-a"], verification: "disputed" },
     ],
     steals: [sourcedLoot("common", "game-item.ore", [enemyListSourceId, "rpgclassics-bestiary-c-g"]), enemyLoot("uncommon", null, "Nothing"), enemyLoot("semi-rare", null, "Nothing"), enemyLoot("rare", null, "Nothing")],
     drops: [enemyLoot("always", null, "Nothing"), sourcedLoot("common", "game-item.potion", [enemyListSourceId, "rpgclassics-bestiary-c-g"]), sourcedLoot("uncommon", "game-item.echo-screen", [enemyListSourceId, "rpgclassics-bestiary-c-g"]), enemyLoot("rare", null, "Nothing")],
@@ -8699,7 +8699,7 @@ const forgottenContinentEnemyRecords: EnemyRecord[] = [
     ],
     stats: [
       ...crossCheckedStats([["level", 30], ["HP", 3442], ["MP", 1019], ["AP", 2], ["Gil", 1156]], [enemyListSourceId, "gamefaqs-monster-list-20490"]),
-      { field: "EXP", value: 4675, sourceIds: [enemyListSourceId], verification: "disputed" },
+      { field: "EXP", value: 4675, sourceIds: [enemyListSourceId, "cour89-jabberwock"], verification: "disputed" },
       { field: "EXP", value: 4685, sourceIds: ["gamefaqs-monster-list-20490"], verification: "disputed" },
     ],
     steals: [

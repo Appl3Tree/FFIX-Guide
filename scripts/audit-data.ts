@@ -19125,6 +19125,24 @@ if (
 ) {
   errors.push("Cour89 Ice Cavern boss tables must corroborate only their matching disputed scalar stats without changing loot-tier provenance.");
 }
+const cour89OrdinaryConflictExpectations = [
+  ["enemy.carve-spider", "HP", 123, "ffwiki-carve-spider", "cour89-carve-spider"],
+  ["enemy.gigan-toad-b", "EXP", 178, "ffwiki-gigan-toad", "cour89-gigan-toad-a"],
+  ["enemy.gigan-toad-b", "Gil", 288, "ffwiki-gigan-toad", "cour89-gigan-toad-a"],
+  ["enemy.magic-vice", "EXP", 213, "ffwiki-magic-vice", "cour89-magic-vice"],
+  ["enemy.jabberwock", "EXP", 4675, "gamefaqs-enemy-list-71891", "cour89-jabberwock"],
+  ["enemy.drakan", "EXP", 5675, "ffwiki-drakan", "cour89-drakan"],
+  ["enemy.drakan", "Gil", 1118, "ffwiki-drakan", "cour89-drakan"],
+  ["enemy.memoria-stilva", "Gil", 2780, "ffwiki-stilva", "cour89-stilva"],
+] as const;
+if (cour89OrdinaryConflictExpectations.some(([enemyId, field, value, existingSourceId, cour89SourceId]) => {
+  const enemy = enemyRecords.find((record) => record.id === enemyId);
+  const claim = enemy?.stats.find((stat) => stat.field === field && stat.value === value);
+  return claim?.verification !== "disputed" || !claim.sourceIds.includes(existingSourceId) || !claim.sourceIds.includes(cour89SourceId) ||
+    enemy?.sourceIds.includes(cour89SourceId) || !sourceIds.has(cour89SourceId);
+})) {
+  errors.push("Direct Cour89 ordinary-enemy pages must corroborate only matching disputed scalar alternatives while preserving AP ranges, source-specific form labels, and loot provenance.");
+}
 const cour89BossConflictExpectations = [
   ["enemy.masked-man-opening", "HP", 188, "gamefaqs-alexandria-71891", "cour89-masked-man"],
   ["enemy.masked-man-opening", "Gil", 0, "gamefaqs-alexandria-71891", "cour89-masked-man"],

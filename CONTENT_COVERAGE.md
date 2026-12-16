@@ -2,6 +2,8 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** The advanced-route view now distinguishes one published sword-only route's optional-ATE skip policy from a general Excalibur II requirement. Movie Critic and release-timer compatibility remain unresolved. Total sources: 873.
 
+**Latest B04 Cour89 ordinary-enemy disputed stat cross-check (2026-12-16):** Six directly read pages corroborate eight disputed Carve Spider/Gigan Toad/Magic Vice/Jabberwock/Drakan/Stilva scalar alternatives. AP ranges, Gigan Toad A/B labels, loot provenance, and release boundaries remain explicit. Total sources: 904.
+
 **Latest B04 OpaTil Ragtime Mouse/True/False reconciliation (2026-12-16):** OpaTil's direct quiz-entity table adds disputed 60,000-HP alternatives to all three Ragtime entities, a 0-MP alternative to True, and supports False's 0-EXP alternative. Protect Ring/template drops remain excluded from ordinary loot; source count remains 898.
 
 **Latest B04 Cour89 six-boss disputed stat cross-check (2026-12-16):** Six formerly single-source disputed boss alternatives (Masked Man 0 Gil, Alexandria Beatrix 5,709 HP, Scarlet Hair 8,986 HP, Pandemonium Amdusias 10,926 HP, Tiamat 8,820 Gil, Kraken 17,376 Gil) plus matching HP/MP/Level claims now have direct Cour89 stat-only support. All conflicts, loot-tier provenance, and release boundaries remain explicit. Total sources: 898.

@@ -2,7 +2,9 @@
 
 - **As of:** 2026-12-16
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** OpaTil Ragtime Mouse/True/False stat conflict boundary (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 898 sources)
+- **Latest content/QA milestone:** Cour89 six ordinary-enemy disputed scalar cross-check (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 904 sources)
+
+**Latest B04 Cour89 ordinary-enemy disputed stat cross-check (2026-12-16):** Directly read six Cour89 pages (`027.php`, `044.php`, `056.php`, `113.php`, `129.php`, `185.php`) and linked them strictly as stat-only corroboration for Carve Spider 123 HP, later Qu's Marsh Gigan Toad 178 EXP/288 Gil, Magic Vice 213 EXP, Jabberwock 4,675 EXP, Drakan 5,675 EXP/1,118 Gil, and Stilva 2,780 Gil. Cour89 calls the matching Gigan Toad form A while the catalog's source lineage calls it B; labels remain source-specific. Formation AP ranges remain uncollapsed, loot provenance is unchanged, and no release parity was inferred. Total sources: 904.
 
 **Latest B04 OpaTil Ragtime Mouse/True/False reconciliation (2026-12-16):** The already registered OpaTil Enemies List 6 directly reports 60,000 HP for Ragtime Mouse, True, and False; True 0 MP; and False 0 EXP. Added these as disputed alternatives beside 3,584/589/594 and Jinsoku's 0 HP, True's 377 MP, and False's 23,852 EXP. Matching Mouse and False core fields gain OpaTil provenance; AP remains unmodeled and Protect Ring/template drops remain outside ordinary loot. No release parity or gameplay was inferred.
 

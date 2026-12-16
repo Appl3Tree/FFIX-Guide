@@ -1342,6 +1342,29 @@ test("Cour89 Ice Cavern boss tables corroborate exact disputed scalar values wit
   }
 });
 
+test("Cour89 direct ordinary-enemy tables corroborate six disputed stat records without collapsing AP ranges or source-specific forms", () => {
+  const expectations = [
+    ["enemy.carve-spider", "HP", 123, "ffwiki-carve-spider", "cour89-carve-spider"],
+    ["enemy.gigan-toad-b", "EXP", 178, "ffwiki-gigan-toad", "cour89-gigan-toad-a"],
+    ["enemy.gigan-toad-b", "Gil", 288, "ffwiki-gigan-toad", "cour89-gigan-toad-a"],
+    ["enemy.magic-vice", "EXP", 213, "ffwiki-magic-vice", "cour89-magic-vice"],
+    ["enemy.jabberwock", "EXP", 4675, "gamefaqs-enemy-list-71891", "cour89-jabberwock"],
+    ["enemy.drakan", "EXP", 5675, "ffwiki-drakan", "cour89-drakan"],
+    ["enemy.drakan", "Gil", 1118, "ffwiki-drakan", "cour89-drakan"],
+    ["enemy.memoria-stilva", "Gil", 2780, "ffwiki-stilva", "cour89-stilva"],
+  ];
+  for (const [enemyId, field, value, existingSourceId, sourceId] of expectations) {
+    const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    const claim = enemy?.stats.find((entry) => entry.field === field && entry.value === value);
+    assert.equal(claim?.verification, "disputed", `${enemyId} ${field}=${value}`);
+    assert.ok(claim?.sourceIds.includes(existingSourceId));
+    assert.ok(claim?.sourceIds.includes(sourceId));
+    assert.ok(!enemy?.sourceIds.includes(sourceId), `${enemyId} retains Cour89 as stat-only evidence`);
+  }
+  assert.equal(enemyRecords.find((entry) => entry.id === "enemy.gigan-toad-b")?.stats.find((entry) => entry.field === "AP" && entry.value === 0)?.sourceIds.includes("cour89-gigan-toad-a"), false);
+  assert.equal(enemyRecords.find((entry) => entry.id === "enemy.drakan")?.stats.some((entry) => entry.field === "AP" && entry.sourceIds.includes("cour89-drakan")), false);
+});
+
 test("Cour89 direct boss tables corroborate six disputed HP, MP, Level, and Gil alternatives without replacing loot-tier provenance", () => {
   const expectations = [
     ["enemy.masked-man-opening", "HP", 188, "gamefaqs-alexandria-71891", "cour89-masked-man"],

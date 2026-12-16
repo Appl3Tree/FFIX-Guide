@@ -1,3 +1,8 @@
+## Cour89 ordinary-enemy disputed scalar cross-check (2026-12-16)
+
+- Directly read Cour89 pages 027/044/056/113/129/185 and corroborated exact disputed alternatives: Carve Spider 123 HP; later Qu's Marsh Gigan Toad 178 EXP/288 Gil; Magic Vice 213 EXP; hostile Jabberwock 4,675 EXP; Drakan 5,675 EXP/1,118 Gil; and Memoria Stilva 2,780 Gil.
+- Cour89 labels the matching Level 7/297-HP/280-MP Gigan Toad form A while the catalog's GameFAQs lineage labels it B; no form rename was inferred. Cour89's `1–2`/`2–3` AP ranges do not corroborate narrower scalar claims. Its ordered loot rows stay outside existing tier provenance and its platform banner does not establish release parity.
+
 ## OpaTil Ragtime Mouse, True, and False reconciliation (2026-12-16)
 
 - OpaTil's directly read Enemies List 6 places Ragtime Mouse, True, and False immediately before the Friendly Creature rows and reports 60,000 HP for all three; Mouse Level 31/1,045 MP/23,852 EXP/59,630 Gil; True Level 11/0 MP/0 EXP/Gil; and False Level 11/376 MP/0 EXP/Gil.

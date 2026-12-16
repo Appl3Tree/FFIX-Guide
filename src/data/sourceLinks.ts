@@ -5285,6 +5285,42 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://cour89.com/ff9/bosses/026.php"
   },
   {
+    "id": "cour89-carve-spider",
+    "title": "Carve Spider — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/027.php"
+  },
+  {
+    "id": "cour89-gigan-toad-a",
+    "title": "Gigan Toad (A) — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/044.php"
+  },
+  {
+    "id": "cour89-magic-vice",
+    "title": "Magic Vice — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/056.php"
+  },
+  {
+    "id": "cour89-jabberwock",
+    "title": "Jabberwock — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/113.php"
+  },
+  {
+    "id": "cour89-drakan",
+    "title": "Drakan (Squid Draken) — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/129.php"
+  },
+  {
+    "id": "cour89-stilva",
+    "title": "Stilva — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/185.php"
+  },
+  {
     "id": "cour89-masked-man",
     "title": "Masked Man (opening Baku) — monster data",
     "publisher": "Cour89 Final Fantasy IX Complete Guide",

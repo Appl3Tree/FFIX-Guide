@@ -2,6 +2,8 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** An archived FFSKY publication explicitly skips optional ATEs for its sword-only 12-hour route. Added a source-scoped compatibility note; it does not generalize to every Excalibur II path, resolve Movie Critic compatibility, or establish PAL/remaster timer behavior. Total sources: 873.
 
+**Latest B04 Cour89 ordinary-enemy disputed stat cross-check (2026-12-16):** Added six direct Cour89 pages only to exact disputed scalar alternatives for Carve Spider, the later Qu's Marsh Gigan Toad, Magic Vice, Jabberwock, Drakan, and Stilva. Formation AP ranges and source-specific Gigan Toad A/B labels remain explicit; total sources: 904.
+
 **Latest B04 OpaTil Ragtime Mouse/True/False reconciliation (2026-12-16):** Structured OpaTil's 60,000 HP reports for Mouse/True/False, True's 0 MP, and False's 0 EXP as disputed source alternatives. No quiz reward, ordinary loot, AP, or release boundary was widened; total sources remain 898.
 
 **Latest B04 Cour89 six-boss disputed stat cross-check (2026-12-16):** Added six directly read Cour89 boss pages (`001.php`, `076.php`, `101.php`, `153.php`, `183.php`, `186.php`) solely to matching disputed scalar claims for Masked Man, Alexandria Beatrix, Scarlet Hair, Pandemonium Amdusias, Tiamat, and Kraken. Competing values remain disputed and Cour89's ordered loot rows do not alter GameFAQs rarity labels or assert release parity. Total sources: 898.
