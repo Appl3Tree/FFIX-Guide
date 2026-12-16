@@ -12,9 +12,21 @@ import { tetraMasterCards } from "../src/data/tetraMasterCards.ts";
 import { sideContentRecords } from "../src/data/sideContent.ts";
 import { excalibur2TimerEvidence, excalibur2CollectionCompatibility } from "../src/data/excalibur2.ts";
 import { gameRouteEdges, gameRouteCutoffs, storyPartySequences } from "../src/data/progression.ts";
+import { chapterInlineDisc1 } from "../src/data/chapterInlineDisc1.ts";
+import { chapterInlineDisc2 } from "../src/data/chapterInlineDisc2.ts";
+import { chapterInlineDisc3 } from "../src/data/chapterInlineDisc3.ts";
+import { chapterInlineDisc4 } from "../src/data/chapterInlineDisc4.ts";
+import { globalSearchPart1 } from "../src/data/globalSearchPart1.ts";
+import { globalSearchPart2 } from "../src/data/globalSearchPart2.ts";
+import { globalSearchPart3 } from "../src/data/globalSearchPart3.ts";
+import { globalSearchPart4 } from "../src/data/globalSearchPart4.ts";
+import { shopReferenceGroupsPart1 } from "../src/data/shopReferencePart1.ts";
+import { shopReferenceGroupsPart2 } from "../src/data/shopReferencePart2.ts";
+import { treasureReferenceGroups } from "../src/data/treasureReferenceIndex.ts";
+import { synthesisReferenceRecords } from "../src/data/synthesisReferenceIndex.ts";
 import { filterPlayerNotes, formatPlayerLabel, formatPlayerText, isInternalProvenanceNote } from "../src/lib/playerCopy.ts";
 
-const META_LEAK_RE = /GameFAQs|Jegged|Final Fantasy Wiki|FFWiki|Caves of Narshe|Cour89|FFSKY|RPGClassics|FFDic|Flactem|Gamer Guides|Game8|Opa-?Til|FFOnline|PSNProfiles|TrueAchievements|Exophase|Piggyback|Atomos199|FFUniverse|EliteGrindLab|DrSlice|Icksmehl|FFMASTER|BradyGames|Masvega|Xenomic|source[- ]?(?:checked|linked|ordered|specific|backed|conflict(?:ed|s)?|scope|scoped|guide|reported|listed|target|status|provenance)|\b(?:research|researched|coverage|verified|unverified|untested|provenance|modeled|canonical|gameplay[- ]?tested|published guide|reviewed guide|cited table|cited guide|audit|audited|owner[- ]?gated|single[- ]?source|multi[- ]?source|disputed|evidence status)\b/i;
+const META_LEAK_RE = /(?:^|[^a-zA-Z0-9_])(GameFAQs|Jegged|Final Fantasy Wiki|FFWiki|Caves of Narshe|CavesOfNarshe|Cour89|FFSKY|RPGClassics|FFDic|Flactem|Gamer Guides|GamerGuides|Game8|Opa-?Til|FFOnline|PSNProfiles|TrueAchievements|TrueSteamAchievements|Exophase|Piggyback|Atomos199|FFUniverse|EliteGrindLab|DrSlice|Icksmehl|FFMASTER|BradyGames|Masvega|Xenomic|Kyokugen|Neoseeker|StrategyWiki|Kamigame|TozAnarkand|Rapla|Xiamut|Jinsoku|Syumimania|NYUSUKE|Papastew|VGKAMI|Kinkoma|Puki|Gbness|Blackestmage|Andrew_Testa|ATadeo_|Revival_Flame|VGR|Skasch|MIZUKEN|mikotomoki|Meristation|GameClue|GamerSky|GameRevolution|ArrPeeGeeZ|CouchPotato|LMagnuz|Magicxgame|Scizoreon|Sybillium|Ultima13|Vriske|YSF|bover_87|Nibelung|SaladFrog|TheSlacker|Lesieur|dammit9x|atwiki|wikiwiki|PlayStationTrophies|XboxAchievements|Hima Trophy|Gamers Wiki|Gorilla ?Wiki|Quest Compendium|Land Island|Balamb Garden|Seven Heavens|Trophies Hunter|Steam Community|Almar|Deis'? Discs|Megane Kangaroo|Game Dog|Noisy Pixel|RPG ?Site|X Buster|Red[_ ]Scarlet|PlayOnline|Kouryaku\.red|FF9Guide\.info|Final-Fantasy\.ch|FFDQ|FF9攻略情報サイト|FF9まとめ|FF用語辞典|攻略空間|極限攻略|彩りの大地|眼鏡カンガルー|天幻网|喵喵的家|Final Fantasy Exodus|Final Fantasy Extreme|Final Fantasy Online|Steam comment(?:er)?|Steam guide|Xbox achievement guide|trophy guide|perfect-save guide|guide author|route sources?|other guides?|older guide|published guides?|published tables?|published routes?|reviewed guides?|reviewed routes?|reviewed catalogs?|source[- ]?(?:checked|linked|ordered|specific|backed|conflict(?:ed|s)?|dispute|scope|scoped|guide|reported|listed|target|status|provenance)|research|researched|coverage|verified|unverified|untested|provenance|modeled|modelled|canonical|gameplay[- ]?tested|crosswalk|cross-checked|audit|audited|owner[- ]?gated|single[- ]?source|multi[- ]?source|disputed|evidence status|\.(?:com|net|org|jp|de|it|info|red|ch)\b)(?:$|[^a-zA-Z0-9_])/i;
 
 test("playerCopy strips all internal source/audit/publisher jargon without emptying walkthrough steps or core missable fields", () => {
   const leaks = [];
@@ -98,7 +110,10 @@ test("playerCopy strips all internal source/audit/publisher jargon without empty
   for (const recipe of synthesisRecipes) {
     if (recipe.notes && !isInternalProvenanceNote(recipe.notes)) check(`recipe.${recipe.id}`, recipe.notes);
   }
-  for (const map of chocographMaps) check(`choco.${map.number}`, map.treasureLocation);
+  for (const map of chocographMaps) {
+    check(`choco.${map.number}.loc`, map.treasureLocation);
+    check(`choco.${map.number}.ability`, map.treasureAbility, formatPlayerText);
+  }
   for (const card of tetraMasterCards) {
     check(`card.${card.number}.1`, card.firstListedOpportunity.summary);
     for (const opp of card.additionalOpportunities ?? []) check(`card.${card.number}.add`, opp.summary);
@@ -112,6 +127,42 @@ test("playerCopy strips all internal source/audit/publisher jargon without empty
   }
 
   assert.deepEqual(leaks, []);
+});
+
+test("generated UI shards (chapterInline, globalSearch, shops, treasures, synthesis) have zero publisher/author leaks or [object Object]", () => {
+  const shardLeaks = [];
+  const walk = (label, value) => {
+    if (!value) return;
+    if (typeof value === "string") {
+      if (value.includes("[object Object]")) shardLeaks.push(`${label}: [object Object] in "${value.slice(0, 120)}"`);
+      const match = value.match(META_LEAK_RE);
+      if (match) shardLeaks.push(`${label}: matched "${match[1]}" in "${value.slice(0, 140)}"`);
+      return;
+    }
+    if (Array.isArray(value)) {
+      value.forEach((item, idx) => walk(`${label}[${idx}]`, item));
+      return;
+    }
+    if (typeof value === "object") {
+      for (const [key, nested] of Object.entries(value)) {
+        if (/^(id|pathId|itemId|enemyId|chapterId|sectionId|stepId|markId|recipeId|encounterId|parityId|objectiveId|sourceIds|keywords|category|method|availability|kind|slot|triggerMode)$/.test(key)) continue;
+        walk(`${label}.${key}`, nested);
+      }
+    }
+  };
+  walk("inline1", chapterInlineDisc1);
+  walk("inline2", chapterInlineDisc2);
+  walk("inline3", chapterInlineDisc3);
+  walk("inline4", chapterInlineDisc4);
+  walk("search1", globalSearchPart1);
+  walk("search2", globalSearchPart2);
+  walk("search3", globalSearchPart3);
+  walk("search4", globalSearchPart4);
+  walk("shops1", shopReferenceGroupsPart1);
+  walk("shops2", shopReferenceGroupsPart2);
+  walk("treasures", treasureReferenceGroups);
+  walk("synthesis", synthesisReferenceRecords);
+  assert.deepEqual(shardLeaks, []);
 });
 
 test("playerCopy preserves actionable player clauses when paired with provenance jargon in the same sentence", () => {

@@ -92,6 +92,20 @@ export type InlineAteEntry = {
   countsTowardMovieCritic: boolean;
 };
 
+export type InlinePlatformAchievementInfo = {
+  objectiveId: string;
+  name: string;
+  criteria: string;
+};
+
+export type InlineChapterAchievement = {
+  parityId: string;
+  stepId?: string;
+  name: string;
+  criteria: string;
+  byPlatform: Partial<Record<"steam" | "ps4" | "xbox" | "ios" | "android", InlinePlatformAchievementInfo>>;
+};
+
 export type WalkthroughSectionInlineData = {
   sectionId: string;
   treasures: InlineTreasureEntry[];
@@ -100,6 +114,7 @@ export type WalkthroughSectionInlineData = {
   shops: InlineShopGroup[];
   synthesis: InlineSynthesisGroup[];
   ates: InlineAteEntry[];
+  achievements: InlineChapterAchievement[];
 };
 
 export type ChapterInlineBundle = {
@@ -112,5 +127,6 @@ export type ChapterInlineBundle = {
     synthesis: number;
     ates: number;
   };
+  chapterAchievements: InlineChapterAchievement[];
   sections: Record<string, WalkthroughSectionInlineData>;
 };

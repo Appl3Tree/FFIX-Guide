@@ -46,12 +46,15 @@ import {
 } from "./data/progression";
 import { formatPlayerText, isInternalProvenanceNote } from "./lib/playerCopy";
 import {
+  InlineAchievementsBlock,
   InlineAreaEnemiesBlock,
   InlineAtesBlock,
   InlineBossBlock,
+  InlineChapterAchievementsBlock,
   InlineShopsAndSynthesisBlock,
   InlineTreasuresBlock,
   WalkthroughStepAttachments,
+  type ActiveAchievementPlatform,
 } from "./components/WalkthroughInlineBlocks";
 import { loadChapterInlineArc } from "./lib/chapterInline";
 import type { ChapterInlineBundle } from "./data/chapterInlineTypes";
@@ -1743,6 +1746,31 @@ function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective,
     return total > 0 ? { done, total } : null;
   }, [activeInline, profile.marks]);
 
+  const activeAchievementPlatform: ActiveAchievementPlatform | null =
+    (profile.platform === "steam" || profile.platform === "ps4" || profile.platform === "xbox" || profile.platform === "ios" || profile.platform === "android")
+    && (profile.goal !== "custom" || profile.customCategories.includes("achievement"))
+      ? profile.platform
+      : null;
+
+  const chapterAchievementCounts = useMemo(() => {
+    if (!activeInline || !activeAchievementPlatform) return null;
+    const seen = new Set<string>();
+    let done = 0;
+    let total = 0;
+    const countEntry = (entry: { byPlatform: Partial<Record<ActiveAchievementPlatform, { objectiveId: string }>> }) => {
+      const info = entry.byPlatform[activeAchievementPlatform];
+      if (!info || seen.has(info.objectiveId)) return;
+      seen.add(info.objectiveId);
+      total += 1;
+      if (profile.marks[info.objectiveId]?.complete === true) done += 1;
+    };
+    for (const entry of activeInline.chapterAchievements ?? []) countEntry(entry);
+    for (const sectionData of Object.values(activeInline.sections)) {
+      for (const entry of sectionData.achievements ?? []) countEntry(entry);
+    }
+    return total > 0 ? { done, total } : null;
+  }, [activeInline, activeAchievementPlatform, profile.marks]);
+
   const lastStepIdByObjective = useMemo(() => {
     const map = new globalThis.Map<string, string>();
     if (!activeChapter) return map;
@@ -1903,6 +1931,11 @@ function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective,
                     ATEs {chapterAteCounts.done}/{chapterAteCounts.total}
                   </span>
                 )}
+                {chapterAchievementCounts && activeAchievementPlatform && (
+                  <span className={`chapter-progress-badge ${chapterAchievementCounts.done === chapterAchievementCounts.total ? "is-complete" : ""}`}>
+                    {activeAchievementPlatform === "ps4" ? "Trophies" : "Achievements"} {chapterAchievementCounts.done}/{chapterAchievementCounts.total}
+                  </span>
+                )}
                 {activeInline && activeInline.totals.bosses > 0 && (
                   <span className="chapter-progress-badge">{activeInline.totals.bosses} boss / fixed battle{activeInline.totals.bosses === 1 ? "" : "s"}</span>
                 )}
@@ -1939,6 +1972,15 @@ function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective,
 
             {profile.route !== "standard" && activeChapter.timedRouteNote && formatPlayerText(activeChapter.timedRouteNote) && (
               <div className="chapter-route-note"><AlertTriangle size={16} aria-hidden="true" /><p>{formatPlayerText(activeChapter.timedRouteNote)}</p></div>
+            )}
+
+            {activeInline && activeAchievementPlatform && (activeInline.chapterAchievements?.length ?? 0) > 0 && (
+              <InlineChapterAchievementsBlock
+                achievements={activeInline.chapterAchievements}
+                platform={activeAchievementPlatform}
+                isMarked={isInlineMarked}
+                onToggleMark={onToggleObjective}
+              />
             )}
 
             <div className="walkthrough-sections">
@@ -2001,11 +2043,18 @@ function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective,
                         const stepBosses = sectionInline?.bossEncounters.filter((entry) => entry.stepId === step.id) ?? [];
                         const stepShops = sectionInline?.shops.filter((entry) => entry.stepId === step.id) ?? [];
                         const stepSynth = sectionInline?.synthesis.filter((entry) => entry.stepId === step.id) ?? [];
+                        const stepAchievements = sectionInline?.achievements?.filter((entry) => entry.stepId === step.id) ?? [];
+                        const stepAchievementIds = activeAchievementPlatform
+                          ? stepAchievements
+                              .map((entry) => entry.byPlatform[activeAchievementPlatform]?.objectiveId)
+                              .filter((id): id is string => Boolean(id))
+                          : [];
                         const stepCheckableIds = [
                           ...linkedObjectives.map((objective) => objective!.id),
                           ...stepTreasures.map((entry) => entry.markId),
                           ...stepAtes.map((entry) => entry.markId),
                           ...stepBosses.flatMap((enc) => enc.enemies.map((enemy) => enemy.markId)),
+                          ...stepAchievementIds,
                         ];
                         const isStepComplete = stepCheckableIds.length > 0 && stepCheckableIds.every((id) => objectiveIsComplete(profile, id) || isInlineMarked(id));
                         if (hideCompletedSteps && isStepComplete) return null;
@@ -2049,6 +2098,8 @@ function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective,
                             bossEncounters={stepBosses}
                             shops={stepShops}
                             synthesis={stepSynth}
+                            achievements={stepAchievements}
+                            achievementPlatform={activeAchievementPlatform}
                             isMarked={isInlineMarked}
                             onToggleMark={onToggleObjective}
                             onPeekItem={onPeekItem}
@@ -2082,6 +2133,12 @@ function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective,
                           isMarked={isInlineMarked}
                           onToggleMark={onToggleObjective}
                           onPeekItem={onPeekItem}
+                        />
+                        <InlineAchievementsBlock
+                          achievements={(sectionInline.achievements ?? []).filter((entry) => !entry.stepId)}
+                          platform={activeAchievementPlatform}
+                          isMarked={isInlineMarked}
+                          onToggleMark={onToggleObjective}
                         />
                       </>
                     )}

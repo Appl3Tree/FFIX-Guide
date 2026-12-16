@@ -1985,7 +1985,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
       },
       {
         id: "aerial-daguerreo",
-        title: "Daguerreo — search the island, activate the lifts, and audit its shops",
+        title: "Daguerreo — search the island, activate the lifts, and browse its shops",
         summary: "Explore the optional library city south of the Forgotten Continent. Its weapon-shop window matters for a high-completion inventory and selected equipment abilities.",
         sourceIds: ["gamefaqs-aerial-exploration-71891", "jegged-lindblum-hilda-garde", "gamefaqs-daguerreo-71891", "jegged-daguerreo", "elitegrindlab-daguerreo", "gamefaqs-shops-71891", "gamefaqs-items-71891", "gamefaqs-equipment-33383", "gamefaqs-abilities-71891", "rpgclassics-abilities", "rpgclassics-shops", "jegged-treasure-hunter", "gamefaqs-chocobo-hot-cold-ysf-9771", "drslice-daguerreo-armory", "ffwiki-synthesis", "gamefaqs-item-locations-54996", "gamefaqs-synthesis-xiamut-38565", "gamefaqs-walkthrough-9801", "vgkami-synthesis", "vriske-synthesis", "ff9guide-eidolons", "meristation-ff9-daguerreo-985845699", "cour89-daguerreo-shops", "neoseeker-item-locations-182566", "kamigame-tiger-fangs", "kamigame-gold-choker", "jegged-fist-weapons", "ffdic-hamelin", "jinsoku-accessory-list", "ffuniverse-ff9-guide", "drslice-daguerreo-synthesis-disc3", "ffmaster-synthesis", "rapla-ff9-shops-disc3-4", "ffexodus-synthesis", "gamerswiki-synthesis", "rapla-ff9-weapons", "gamerguides-four-shrines-terra", "opatil-daguerreo-shops"],
         steps: [

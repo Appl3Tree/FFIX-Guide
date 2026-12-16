@@ -7,7 +7,14 @@ import { missables } from "../src/data/missables.ts";
 import { ragtimeMouseQuestions } from "../src/data/ragtimeMouse.ts";
 import { sideContentRecords } from "../src/data/sideContent.ts";
 import { tetraMasterCardNames } from "../src/data/tetraMasterObjectives.ts";
-import { formatPlayerLabel, formatPlayerText } from "../src/lib/playerCopy.ts";
+import { formatPlayerLabel, formatPlayerText, isInternalProvenanceNote } from "../src/lib/playerCopy.ts";
+import {
+  androidAchievements,
+  iosAchievements,
+  ps4Trophies,
+  steamAchievements,
+  xboxAchievements,
+} from "../src/data/achievements.ts";
 import { equipmentAbilityChapterIds } from "../src/data/equipmentAbilityChapters.ts";
 import { equipmentAbilityClaims, gameItems, itemAcquisitionPaths, itemCategoryGuidance, sourceInventoryTargets } from "../src/data/items.ts";
 import { synthesisRecipes } from "../src/data/synthesis.ts";
@@ -225,18 +232,34 @@ for (const path of itemAcquisitionPaths) {
   existing.push(path);
   synthesisPathsByItemId.set(path.itemId, existing);
 }
+const cleanOptionalText = (raw) => {
+  if (!raw || isInternalProvenanceNote(raw)) return undefined;
+  const cleaned = formatPlayerText(raw);
+  return cleaned || undefined;
+};
+const cleanConditionText = (raw) => {
+  if (!raw) return undefined;
+  const cleaned = formatPlayerText(raw);
+  return cleaned || undefined;
+};
+
 const synthesisReferenceRecords = synthesisRecipes.map((recipe) => {
   const resultItem = itemById.get(recipe.resultItemId);
-  const windows = (synthesisPathsByItemId.get(recipe.resultItemId) ?? []).map((path) => ({
-    pathId: path.id,
-    chapterId: path.chapterId,
-    shopName: path.shopName ?? recipe.shopName,
-    availability: path.availability,
-    ...(path.cost ? { cost: path.cost } : {}),
-    ...(path.conditions ? { conditions: path.conditions } : {}),
-    ...(path.notes ? { notes: path.notes } : {}),
-    sourceIds: path.sourceIds,
-  }));
+  const windows = (synthesisPathsByItemId.get(recipe.resultItemId) ?? []).map((path) => {
+    const cleanConditions = cleanConditionText(path.conditions);
+    const cleanNotes = cleanOptionalText(path.notes);
+    return {
+      pathId: path.id,
+      chapterId: path.chapterId,
+      shopName: formatPlayerLabel(path.shopName ?? recipe.shopName),
+      availability: path.availability,
+      ...(path.cost ? { cost: path.cost } : {}),
+      ...(cleanConditions ? { conditions: cleanConditions } : {}),
+      ...(cleanNotes ? { notes: cleanNotes } : {}),
+      sourceIds: path.sourceIds,
+    };
+  });
+  const cleanRecipeNotes = cleanOptionalText(recipe.notes);
   return {
     id: recipe.id,
     resultItemId: recipe.resultItemId,
@@ -248,10 +271,10 @@ const synthesisReferenceRecords = synthesisRecipes.map((recipe) => {
       quantity: ingredient.quantity,
     })),
     earliestChapterId: recipe.chapterId,
-    earliestShopName: recipe.shopName,
+    earliestShopName: formatPlayerLabel(recipe.shopName),
     cost: recipe.cost,
     windows,
-    ...(recipe.notes ? { notes: recipe.notes } : {}),
+    ...(cleanRecipeNotes ? { notes: cleanRecipeNotes } : {}),
     sourceIds: recipe.sourceIds,
   };
 }).sort((left, right) => left.resultName.localeCompare(right.resultName));
@@ -263,8 +286,9 @@ const shopMethods = new Set(["shop", "shop-candidate", "mogshop", "moogle-shop",
 const shopGroupsByKey = new Map();
 for (const path of itemAcquisitionPaths) {
   if (!shopMethods.has(path.method)) continue;
-  const shopName = path.shopName ?? (path.method === "auction" ? "Treno Auction House" : path.method === "mogshop" || path.method === "moogle-shop" ? "Moogle Shop" : "Shop");
-  const key = `${path.chapterId}::${shopName}`;
+  const rawShopName = path.shopName ?? (path.method === "auction" ? "Treno Auction House" : path.method === "mogshop" || path.method === "moogle-shop" ? "Moogle Shop" : "Shop");
+  const shopName = formatPlayerLabel(rawShopName) || rawShopName;
+  const key = `${path.chapterId}::${rawShopName}`;
   const group = shopGroupsByKey.get(key) ?? {
     id: key,
     chapterId: path.chapterId,
@@ -273,6 +297,8 @@ for (const path of itemAcquisitionPaths) {
     entries: [],
   };
   const item = itemById.get(path.itemId);
+  const cleanConditions = cleanConditionText(path.conditions);
+  const cleanNotes = cleanOptionalText(path.notes);
   group.entries.push({
     pathId: path.id,
     itemId: path.itemId,
@@ -281,8 +307,8 @@ for (const path of itemAcquisitionPaths) {
     method: path.method,
     availability: path.availability,
     ...(path.cost ? { cost: path.cost } : {}),
-    ...(path.conditions ? { conditions: path.conditions } : {}),
-    ...(path.notes ? { notes: path.notes } : {}),
+    ...(cleanConditions ? { conditions: cleanConditions } : {}),
+    ...(cleanNotes ? { notes: cleanNotes } : {}),
     sourceIds: path.sourceIds,
   });
   shopGroupsByKey.set(key, group);
@@ -319,6 +345,9 @@ for (const path of itemAcquisitionPaths) {
     entries: [],
   };
   const item = itemById.get(path.itemId);
+  const cleanLocation = cleanConditionText(path.location);
+  const cleanConditions = cleanConditionText(path.conditions);
+  const cleanNotes = cleanOptionalText(path.notes);
   group.entries.push({
     pathId: path.id,
     itemId: path.itemId,
@@ -327,9 +356,9 @@ for (const path of itemAcquisitionPaths) {
     method: path.method,
     availability: path.availability,
     ...(path.quantity !== undefined ? { quantity: path.quantity } : {}),
-    ...(path.location ? { location: path.location } : {}),
-    ...(path.conditions ? { conditions: path.conditions } : {}),
-    ...(path.notes ? { notes: path.notes } : {}),
+    ...(cleanLocation ? { location: cleanLocation } : {}),
+    ...(cleanConditions ? { conditions: cleanConditions } : {}),
+    ...(cleanNotes ? { notes: cleanNotes } : {}),
     sourceIds: path.sourceIds,
   });
   treasureGroupsByChapter.set(path.chapterId, group);
@@ -437,12 +466,105 @@ function buildInlineEnemy(enemy, chapterId, includeTactics) {
     blueMagic,
   };
   if (includeTactics) {
-    base.tactics = enemy.strategies.slice(0, 2).map((strategy) => ({
-      title: strategy.title,
-      detail: strategy.detail,
-    }));
+    base.tactics = enemy.strategies
+      .slice(0, 2)
+      .map((strategy) => ({
+        title: formatPlayerLabel(strategy.title),
+        detail: formatPlayerText(strategy.detail),
+      }))
+      .filter((tactic) => tactic.detail.length > 0);
   }
   return base;
+}
+
+// Build cross-platform achievement index keyed by parityId (Steam id)
+const achievementPlatformsByParityId = new Map();
+const addPlatformAch = (platform, record) => {
+  const parityId = "parityId" in record ? record.parityId : record.id;
+  const bucket = achievementPlatformsByParityId.get(parityId) ?? {
+    parityId,
+    name: record.name,
+    criteria: record.criteria,
+    guideObjectiveIds: record.guideObjectiveIds ?? [],
+    guideChapterIds: record.guideChapterIds ?? [],
+    byPlatform: {},
+  };
+  bucket.byPlatform[platform] = {
+    objectiveId: record.objectiveId,
+    name: record.name,
+    criteria: record.criteria,
+  };
+  if (bucket.guideObjectiveIds.length === 0 && record.guideObjectiveIds?.length) {
+    bucket.guideObjectiveIds = record.guideObjectiveIds;
+  }
+  if (bucket.guideChapterIds.length === 0 && record.guideChapterIds?.length) {
+    bucket.guideChapterIds = record.guideChapterIds;
+  }
+  achievementPlatformsByParityId.set(parityId, bucket);
+};
+for (const a of steamAchievements) addPlatformAch("steam", a);
+for (const a of ps4Trophies) addPlatformAch("ps4", a);
+for (const a of xboxAchievements) addPlatformAch("xbox", a);
+for (const a of iosAchievements) addPlatformAch("ios", a);
+for (const a of androidAchievements) addPlatformAch("android", a);
+
+// Map every objectiveId to its ordered walkthrough step locations in story order
+const walkthroughStepsByObjectiveId = new Map();
+for (const chapterId of guideChapterSequence) {
+  const chapter = walkthroughChapterById.get(chapterId);
+  if (!chapter) continue;
+  for (const section of chapter.sections) {
+    for (const step of section.steps) {
+      for (const objId of step.objectiveIds ?? []) {
+        const list = walkthroughStepsByObjectiveId.get(objId) ?? [];
+        list.push({ chapterId, sectionId: section.id, stepId: step.id });
+        walkthroughStepsByObjectiveId.set(objId, list);
+      }
+    }
+  }
+}
+
+// Place each achievement either on its exact Walkthrough completion step or on its chapter header
+const stepAchievementsByChapterSection = new Map();
+const chapterWideAchievementsByChapter = new Map();
+for (const entry of achievementPlatformsByParityId.values()) {
+  const matchedSteps = [];
+  for (const objId of entry.guideObjectiveIds) {
+    const locs = walkthroughStepsByObjectiveId.get(objId);
+    if (locs) matchedSteps.push(...locs);
+  }
+  if (matchedSteps.length > 0) {
+    // Single-objective achievements attach to their earliest unlock step (e.g. Disc I Alexandria Jump Rope);
+    // multi-objective cumulative achievements attach to their final completion step (e.g. Movie Critic, Stiltzkin).
+    matchedSteps.sort((a, b) => (chapterOrderIndex.get(a.chapterId) ?? 999) - (chapterOrderIndex.get(b.chapterId) ?? 999));
+    const target = entry.guideObjectiveIds.length > 1
+      ? matchedSteps[matchedSteps.length - 1]
+      : matchedSteps[0];
+    const key = `${target.chapterId}::${target.sectionId}`;
+    const list = stepAchievementsByChapterSection.get(key) ?? [];
+    list.push({
+      parityId: entry.parityId,
+      stepId: target.stepId,
+      name: entry.name,
+      criteria: entry.criteria,
+      byPlatform: entry.byPlatform,
+    });
+    stepAchievementsByChapterSection.set(key, list);
+  } else if (entry.guideChapterIds.length > 0) {
+    // Chapter-wide cumulative / milestone achievements (e.g. Auctioneer in Treno, Card wins in Tournament, endgame grinds)
+    const sortedChapters = [...entry.guideChapterIds].sort(
+      (a, b) => (chapterOrderIndex.get(a) ?? 999) - (chapterOrderIndex.get(b) ?? 999),
+    );
+    const targetChapter = sortedChapters[sortedChapters.length - 1];
+    const list = chapterWideAchievementsByChapter.get(targetChapter) ?? [];
+    list.push({
+      parityId: entry.parityId,
+      name: entry.name,
+      criteria: entry.criteria,
+      byPlatform: entry.byPlatform,
+    });
+    chapterWideAchievementsByChapter.set(targetChapter, list);
+  }
 }
 
 const chapterInlineBundles = {};
@@ -462,6 +584,7 @@ for (const chapterId of guideChapterSequence) {
       shops: [],
       synthesis: [],
       ates: [],
+      achievements: stepAchievementsByChapterSection.get(`${chapterId}::${section.id}`) ?? [],
     };
   }
 
@@ -526,17 +649,17 @@ for (const chapterId of guideChapterSequence) {
       sections[placement.sectionId].bossEncounters.push({
         encounterId: encounter.id,
         stepId: placement.stepId,
-        title: encounter.title,
+        title: formatPlayerLabel(encounter.title),
         kind: encounter.kind,
-        ...(encounter.location ? { location: encounter.location } : {}),
+        ...(encounter.location ? { location: formatPlayerText(encounter.location) } : {}),
         enemies: formationEnemies.map((enemy) => buildInlineEnemy(enemy, chapterId, true)),
       });
     } else {
       for (const enemy of formationEnemies) uniqueAreaEnemyIds.add(enemy.id);
       sections[placement.sectionId].areaPools.push({
         encounterId: encounter.id,
-        title: encounter.title,
-        ...(encounter.location ? { location: encounter.location } : {}),
+        title: formatPlayerLabel(encounter.title),
+        ...(encounter.location ? { location: formatPlayerText(encounter.location) } : {}),
         enemies: formationEnemies.map((enemy) => buildInlineEnemy(enemy, chapterId, false)),
       });
     }
@@ -644,8 +767,8 @@ for (const chapterId of guideChapterSequence) {
       id: event.id,
       stepId: placement.stepId,
       title: event.title,
-      location: event.location,
-      trigger: event.trigger,
+      location: formatPlayerLabel(event.location),
+      trigger: formatPlayerText(event.trigger),
       triggerMode: event.triggerMode,
       countsTowardMovieCritic: event.countsTowardMovieCritic,
     });
@@ -661,6 +784,7 @@ for (const chapterId of guideChapterSequence) {
       synthesis: placedSynth.length,
       ates: placedAtes.length,
     },
+    chapterAchievements: chapterWideAchievementsByChapter.get(chapterId) ?? [],
     sections,
   };
 }
@@ -759,6 +883,20 @@ export type InlineAteEntry = {
   countsTowardMovieCritic: boolean;
 };
 
+export type InlinePlatformAchievementInfo = {
+  objectiveId: string;
+  name: string;
+  criteria: string;
+};
+
+export type InlineChapterAchievement = {
+  parityId: string;
+  stepId?: string;
+  name: string;
+  criteria: string;
+  byPlatform: Partial<Record<"steam" | "ps4" | "xbox" | "ios" | "android", InlinePlatformAchievementInfo>>;
+};
+
 export type WalkthroughSectionInlineData = {
   sectionId: string;
   treasures: InlineTreasureEntry[];
@@ -767,6 +905,7 @@ export type WalkthroughSectionInlineData = {
   shops: InlineShopGroup[];
   synthesis: InlineSynthesisGroup[];
   ates: InlineAteEntry[];
+  achievements: InlineChapterAchievement[];
 };
 
 export type ChapterInlineBundle = {
@@ -779,6 +918,7 @@ export type ChapterInlineBundle = {
     synthesis: number;
     ates: number;
   };
+  chapterAchievements: InlineChapterAchievement[];
   sections: Record<string, WalkthroughSectionInlineData>;
 };
 `;
@@ -867,10 +1007,11 @@ for (const enemy of enemyRecords) {
   const dropNames = enemy.drops.map((slot) => itemNameById.get(slot.itemId)).filter(Boolean);
   const firstCh = enemyChapterIds[0] ? (chapterTitleMap.get(enemyChapterIds[0]) ?? enemyChapterIds[0]) : "";
   const categoryBadge = enemy.kind === "boss" ? "Boss" : enemy.kind === "friendly" ? "Friendly" : "Enemy";
+  const blueMagicNames = enemy.blueMagic.map((skill) => typeof skill === "string" ? skill : skill.name).filter(Boolean);
   const parts = [firstCh, lv !== undefined ? `Lv ${lv}` : "", hp !== undefined ? `HP ${hp}` : ""];
   if (stealNames.length > 0) parts.push(`Steals: ${stealNames.slice(0, 3).join(", ")}`);
-  if (enemy.blueMagic.length > 0) parts.push(`Eat: ${enemy.blueMagic.join(", ")}`);
-  const weaknesses = enemy.facts?.filter((fact) => /weak/i.test(fact.label)).map((fact) => fact.value) ?? [];
+  if (blueMagicNames.length > 0) parts.push(`Eat: ${blueMagicNames.join(", ")}`);
+  const weaknesses = enemy.facts?.filter((fact) => fact.category === "weakness").map((fact) => fact.label) ?? [];
   globalSearchEntries.push({
     id: `gs.enemy.${enemy.id}`,
     category: "enemy",
@@ -881,7 +1022,7 @@ for (const enemy of enemyRecords) {
       ...enemyChapterIds.map((id) => chapterTitleMap.get(id) ?? id),
       ...stealNames,
       ...dropNames,
-      ...enemy.blueMagic,
+      ...blueMagicNames,
       ...weaknesses,
       ...(enemy.sourceAliases?.map((a) => a.name) ?? []),
     ].join(" ").toLowerCase(),

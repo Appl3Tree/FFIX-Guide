@@ -274,6 +274,8 @@ h1, h2, p { margin-top: 0; }
 .objective-check { position: relative; display: inline-flex; align-items: center; gap: 9px; margin: 0 0 13px; color: #4e5b56; cursor: pointer; font-size: 10px; }
 .objective-check input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .custom-check { width: 17px; height: 17px; display: grid; place-items: center; color: transparent; border: 1px solid #9ca49a; border-radius: 3px; background: #fbfaf6; }
+.custom-check svg { opacity: 0; }
+input:checked + .custom-check svg { opacity: 1; }
 .objective-check input:checked + .custom-check { color: white; border-color: #50746b; background: #50746b; }
 .objective-check input:focus-visible + .custom-check { outline: 3px solid #a17f3d; outline-offset: 2px; }
 .coverage-section { margin-bottom: 32px; }
@@ -1464,6 +1466,20 @@ h1, h2, p { margin-top: 0; }
 .wt-badge-new { border-color: #b4d2c0; background: #e6f3eb; color: #1b4b38; }
 .wt-badge-warn { border-color: #dec4a6; background: #faf0e2; color: #734416; }
 .wt-badge-teal { border-color: #b5cfd0; background: #e8f2f2; color: #1a4b4c; }
+.wt-badge-gold { border-color: #d6bc82; background: #fbf3de; color: #694910; gap: 4px; }
+.wt-inline-achievements { border-color: #dfd0a8; background: #fdfaf1; }
+.wt-inline-achievements.all-done { border-color: #c5dacd; background: #f3f8f5; }
+.wt-inline-kicker svg { vertical-align: -2px; margin-right: 3px; }
+.wt-achievement-list { display: grid; gap: 7px; }
+.wt-chapter-achievement-body { padding: 10px 13px 12px; border-top: 1px solid var(--hairline); }
+.wt-achievement-row { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border: 1px solid #e4d8b8; border-radius: 6px; background: var(--surface); cursor: pointer; }
+.wt-achievement-row:hover { border-color: #c7b179; }
+.wt-achievement-row input[type="checkbox"] { accent-color: var(--teal); flex-shrink: 0; margin-top: 2px; }
+.wt-achievement-row.done { background: #f1f7f3; border-color: #cfe0d5; }
+.wt-achievement-row.done strong { text-decoration: line-through; color: #546861; }
+.wt-achievement-copy { display: grid; gap: 3px; min-width: 0; }
+.wt-achievement-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink); }
+.wt-achievement-criteria { color: #535d5f; font-size: 11.5px; line-height: 1.45; }
 
 .wt-step-attachments { margin: 10px 0 4px 108px; display: grid; gap: 8px; }
 .wt-step-attachments .wt-inline-box { margin: 0; padding: 10px 12px; }
@@ -1727,7 +1743,7 @@ h1, h2, p { margin-top: 0; }
 :root[data-theme="dark"] body { background: var(--paper); color: var(--ink); }
 :root[data-theme="dark"] .topbar { background: rgba(14, 23, 30, .94); border-bottom-color: var(--hairline); }
 :root[data-theme="dark"] .breadcrumb > span:first-child { color: #9eb0b9; }
-:root[data-theme="dark"] .breadcrumb .slash { color: #566b77; }
+:root[data-theme="dark"] .breadcrumb .slash { color: #8da2ae; }
 :root[data-theme="dark"] .breadcrumb strong,
 :root[data-theme="dark"] .page-heading h1,
 :root[data-theme="dark"] .work-panel h2,
@@ -1821,8 +1837,8 @@ h1, h2, p { margin-top: 0; }
 :root[data-theme="dark"] .profile-retention-note,
 :root[data-theme="dark"] small { color: var(--ink-muted); }
 :root[data-theme="dark"] .clock-field strong,
-:root[data-theme="dark"] .objective-check span,
-:root[data-theme="dark"] .chapter-objective span,
+:root[data-theme="dark"] .objective-check > span:not(.custom-check),
+:root[data-theme="dark"] .chapter-objective > span:not(.custom-check),
 :root[data-theme="dark"] .backup-heading strong { color: var(--ink); }
 :root[data-theme="dark"] .chapter-warning-link { background: #2e1e18; border-color: #784834; color: #f6bfa2; }
 :root[data-theme="dark"] .searchbox kbd { background: #111c24; border-color: var(--hairline-strong); color: var(--ink-muted); }
@@ -1889,7 +1905,8 @@ h1, h2, p { margin-top: 0; }
 :root[data-theme="dark"] .risk-link,
 :root[data-theme="dark"] .inline-link,
 :root[data-theme="dark"] .wt-item-peek-btn:hover { color: #7cd0c8; }
-:root[data-theme="dark"] .custom-check { background: var(--surface-soft); border-color: var(--hairline-strong); }
+:root[data-theme="dark"] .custom-check { background: var(--surface-soft); border-color: var(--hairline-strong); color: transparent; }
+:root[data-theme="dark"] input:checked + .custom-check { background: var(--teal); border-color: var(--teal); color: #ffffff; }
 :root[data-theme="dark"] table th,
 :root[data-theme="dark"] table td { border-color: var(--hairline); color: var(--ink); }
 :root[data-theme="dark"] table thead th { background: var(--surface-soft); color: var(--ink); }
@@ -1924,6 +1941,261 @@ h1, h2, p { margin-top: 0; }
 :root[data-theme="dark"] .new-profile-form input,
 :root[data-theme="dark"] .checkpoint-controls select,
 :root[data-theme="dark"] .clock-field input { background: var(--surface-soft); border-color: var(--hairline-strong); color: var(--ink); }
+
+/* Dark Mode: Inline Achievements, Overview, Route Map, ATEs, Missables, Achievements & All Reference Views */
+:root[data-theme="dark"] .wt-inline-achievements { background: #1f1c14; border-color: #57482a; }
+:root[data-theme="dark"] .wt-inline-achievements.all-done { background: #142721; border-color: #2c5c4a; }
+:root[data-theme="dark"] .wt-achievement-row { background: var(--surface-soft); border-color: #4b3f27; color: var(--ink); }
+:root[data-theme="dark"] .wt-achievement-row.done { background: #142721; border-color: #2c5c4a; }
+:root[data-theme="dark"] .wt-achievement-row.done strong { color: #8fc0aa; }
+:root[data-theme="dark"] .wt-achievement-criteria { color: var(--ink-muted); }
+:root[data-theme="dark"] .wt-badge-gold { background: #362c17; border-color: #705a2c; color: #f0d696; }
+
+:root[data-theme="dark"] .run-progress-bar { background: #263844; }
+:root[data-theme="dark"] .risk-icon { background: #342c1c; color: #e8cb88; }
+:root[data-theme="dark"] .risk-panel.risk-active { background: #261c17; border-color: #785038; }
+:root[data-theme="dark"] .risk-active .risk-icon { background: #42251d; color: #f4b6a4; }
+:root[data-theme="dark"] .ref-tab-btn.is-active .ref-tab-count { background: rgba(0, 0, 0, .32); color: #ffffff; }
+
+/* Dark Mode: Route Map */
+:root[data-theme="dark"] .route-map-summary strong,
+:root[data-theme="dark"] .route-map-disc h2,
+:root[data-theme="dark"] .guide-route-copy strong,
+:root[data-theme="dark"] .guide-route-row strong,
+:root[data-theme="dark"] .game-route-section h2,
+:root[data-theme="dark"] .game-route-section h3,
+:root[data-theme="dark"] .game-route-cutoff-heading h4,
+:root[data-theme="dark"] .game-route-edge-endpoints strong,
+:root[data-theme="dark"] .party-sequence-entry > h4,
+:root[data-theme="dark"] .party-sequence-phase-heading strong,
+:root[data-theme="dark"] .party-sequence-phase strong,
+:root[data-theme="dark"] .game-route-cutoff strong,
+:root[data-theme="dark"] .game-route-edge strong { color: var(--ink); }
+:root[data-theme="dark"] .route-map-summary p,
+:root[data-theme="dark"] .route-map-disc-heading span,
+:root[data-theme="dark"] .guide-route-copy span,
+:root[data-theme="dark"] .guide-route-row small,
+:root[data-theme="dark"] .guide-route-row > span,
+:root[data-theme="dark"] .game-route-scope,
+:root[data-theme="dark"] .game-route-section p,
+:root[data-theme="dark"] .game-route-cutoffs > summary,
+:root[data-theme="dark"] .party-sequence-phase-heading span,
+:root[data-theme="dark"] .party-sequence-phase p,
+:root[data-theme="dark"] .game-route-cutoff p,
+:root[data-theme="dark"] .game-route-edge p { color: var(--ink-muted); }
+:root[data-theme="dark"] .guide-route-number { color: var(--gold); }
+:root[data-theme="dark"] .guide-route-entry { border-top-color: var(--hairline); }
+:root[data-theme="dark"] .guide-route-entry.is-current { background: #162a26; }
+:root[data-theme="dark"] .route-current-button:disabled { background: #163329; border-color: #2f6b55; color: #9de0c3; }
+:root[data-theme="dark"] .party-sequence-phase,
+:root[data-theme="dark"] .game-route-cutoff,
+:root[data-theme="dark"] .game-route-edge { background: var(--surface-soft); border-color: var(--hairline); color: var(--ink); }
+:root[data-theme="dark"] .game-route-counts span,
+:root[data-theme="dark"] .game-route-kind,
+:root[data-theme="dark"] .game-route-entry.is-optional-detour .game-route-kind,
+:root[data-theme="dark"] .game-route-entry.is-optional-return .game-route-kind,
+:root[data-theme="dark"] .game-route-entry.is-rejoin .game-route-kind,
+:root[data-theme="dark"] .game-route-cutoff-state,
+:root[data-theme="dark"] .game-route-cutoff-state.is-area-unset,
+:root[data-theme="dark"] .game-route-cutoff-state.is-excluded,
+:root[data-theme="dark"] .game-route-open-warning,
+:root[data-theme="dark"] .party-sequence-party span { background: #1f303c; border-color: #364c5c; color: #d5e2ea; }
+
+/* Dark Mode: ATE Tracker */
+:root[data-theme="dark"] .ate-progress-meter { background: #263844; }
+:root[data-theme="dark"] .ate-progress-panel strong,
+:root[data-theme="dark"] .ate-dependency-summary strong,
+:root[data-theme="dark"] .ate-access-dependencies h2,
+:root[data-theme="dark"] .ate-access-objective strong,
+:root[data-theme="dark"] .ate-source-note strong,
+:root[data-theme="dark"] .ate-disc-heading h2,
+:root[data-theme="dark"] .ate-disc-group h2,
+:root[data-theme="dark"] .ate-chapter-heading h3,
+:root[data-theme="dark"] .ate-chapter-heading strong,
+:root[data-theme="dark"] .ate-event-copy strong,
+:root[data-theme="dark"] .ate-choice-card strong { color: var(--ink); }
+:root[data-theme="dark"] .ate-progress-panel p,
+:root[data-theme="dark"] .ate-dependency-summary p,
+:root[data-theme="dark"] .ate-access-dependencies p,
+:root[data-theme="dark"] .ate-access-objective-heading > span,
+:root[data-theme="dark"] .ate-access-objective li,
+:root[data-theme="dark"] .ate-access-objective li > span:last-child,
+:root[data-theme="dark"] .ate-chapter-heading span,
+:root[data-theme="dark"] .ate-source-note p,
+:root[data-theme="dark"] .ate-source-note em,
+:root[data-theme="dark"] .ate-event-copy small,
+:root[data-theme="dark"] .ate-group-state,
+:root[data-theme="dark"] .ate-choice-options legend,
+:root[data-theme="dark"] .ate-choice-options small,
+:root[data-theme="dark"] .ate-event-status { color: var(--ink-muted); }
+:root[data-theme="dark"] .ate-choice-card legend { color: var(--gold); }
+:root[data-theme="dark"] .ate-choice-options strong { color: var(--ink); }
+:root[data-theme="dark"] .ate-access-objective,
+:root[data-theme="dark"] .ate-chapter-heading,
+:root[data-theme="dark"] .ate-group-toggle,
+:root[data-theme="dark"] .ate-choice-card { background: var(--surface-soft); border-color: var(--hairline); color: var(--ink); }
+:root[data-theme="dark"] .ate-event-list,
+:root[data-theme="dark"] .ate-event-row,
+:root[data-theme="dark"] .ate-disc-heading { border-color: var(--hairline); }
+:root[data-theme="dark"] .ate-access-mark { color: var(--gold); }
+:root[data-theme="dark"] .ate-event-kind.is-eligible { background: #173229; border-color: #2f6853; color: #9de0c3; }
+:root[data-theme="dark"] .ate-event-kind.is-tutorial { background: #332919; border-color: #6b5430; color: #f0d29c; }
+
+/* Dark Mode: Missables & Achievements */
+:root[data-theme="dark"] .summary-icon { background: #1d3138; color: #8ad0ca; }
+:root[data-theme="dark"] .severity-icon { background: #3a231c; color: #f2b4a0; }
+:root[data-theme="dark"] .tag.tag-critical { background: #3d211b; border-color: #7d3f32; color: #f8bfb0; }
+:root[data-theme="dark"] .tag.tag-high { background: #362917; border-color: #70552c; color: #f2d299; }
+:root[data-theme="dark"] .tag.tag-info { background: #18302a; border-color: #2f6354; color: #9cdbc4; }
+:root[data-theme="dark"] .missable-acknowledgement { background: #2c2417; border-color: #635131; color: #edd4a2; }
+:root[data-theme="dark"] .missable-acknowledgement[aria-pressed="true"],
+:root[data-theme="dark"] .acknowledge-warning-button[aria-pressed="true"] { background: #173028; border-color: #2f6352; color: #a0dec3; }
+:root[data-theme="dark"] .missable-note { background: #1e2a33; border-left-color: #b99b60; color: #cfdce3; }
+:root[data-theme="dark"] .excluded-missables { background: var(--surface-soft); border-color: var(--hairline); color: var(--ink); }
+:root[data-theme="dark"] .excluded-missables summary,
+:root[data-theme="dark"] .excluded-missables li strong { color: var(--ink); }
+:root[data-theme="dark"] .excluded-missables > p,
+:root[data-theme="dark"] .excluded-missables ul,
+:root[data-theme="dark"] .excluded-missables li span { color: var(--ink-muted); }
+:root[data-theme="dark"] .classification-guide strong,
+:root[data-theme="dark"] .registry-summary strong,
+:root[data-theme="dark"] .achievement-catalog-header h2,
+:root[data-theme="dark"] .achievement-entry-copy strong,
+:root[data-theme="dark"] .achievement-card h3,
+:root[data-theme="dark"] .achievement-card strong,
+:root[data-theme="dark"] .achievement-status-group h4,
+:root[data-theme="dark"] .achievement-status-group li strong { color: var(--ink); }
+:root[data-theme="dark"] .classification-guide p,
+:root[data-theme="dark"] .achievement-status-group li small { color: var(--ink-muted); }
+:root[data-theme="dark"] .achievement-status-group li .achievement-status-note,
+:root[data-theme="dark"] .achievement-status-group li em { color: var(--gold); }
+:root[data-theme="dark"] .achievement-entry-done .achievement-entry-copy strong { color: #8fc0aa; }
+:root[data-theme="dark"] .achievement-guide-links,
+:root[data-theme="dark"] .achievement-guide-links > button,
+:root[data-theme="dark"] .achievement-guide-links > div > button,
+:root[data-theme="dark"] .achievement-guide-links summary,
+:root[data-theme="dark"] .achievement-status-checklist > summary { color: #7cd0c8; }
+:root[data-theme="dark"] .achievement-missable-note,
+:root[data-theme="dark"] .achievement-missable-note strong,
+:root[data-theme="dark"] .achievement-missable-list,
+:root[data-theme="dark"] .achievement-missable-list li strong { color: #f0ca86; }
+:root[data-theme="dark"] .field-label,
+:root[data-theme="dark"] .coverage-status,
+:root[data-theme="dark"] .method-note,
+:root[data-theme="dark"] .achievement-entry-copy small,
+:root[data-theme="dark"] .achievement-entry-state,
+:root[data-theme="dark"] .achievement-guide-context,
+:root[data-theme="dark"] .achievement-status-instructions,
+:root[data-theme="dark"] .achievement-card p,
+:root[data-theme="dark"] .achievement-card small,
+:root[data-theme="dark"] .filter-result-bar { color: var(--ink-muted); }
+
+/* Dark Mode: All Reference Search Inputs, Cards, Rows, Callouts & Typography */
+:root[data-theme="dark"] .side-content-search,
+:root[data-theme="dark"] .enemy-search-label,
+:root[data-theme="dark"] .item-reference-search,
+:root[data-theme="dark"] .equipment-ability-search,
+:root[data-theme="dark"] .summon-search,
+:root[data-theme="dark"] .synthesis-reference-search,
+:root[data-theme="dark"] .chocograph-search,
+:root[data-theme="dark"] .tetra-master-card-search,
+:root[data-theme="dark"] .achievement-search-label { background: var(--surface-soft); border-color: var(--hairline-strong); color: var(--ink); }
+:root[data-theme="dark"] .side-content-search input,
+:root[data-theme="dark"] .enemy-search-label input,
+:root[data-theme="dark"] .item-reference-search input,
+:root[data-theme="dark"] .equipment-ability-search input,
+:root[data-theme="dark"] .summon-search input,
+:root[data-theme="dark"] .synthesis-reference-search input,
+:root[data-theme="dark"] .chocograph-search input,
+:root[data-theme="dark"] .tetra-master-card-search input,
+:root[data-theme="dark"] .achievement-search-label input { background: transparent; color: var(--ink); }
+
+:root[data-theme="dark"] .synthesis-recipe-entry,
+:root[data-theme="dark"] .ragtime-quiz-row,
+:root[data-theme="dark"] .enemy-preparation-guidance,
+:root[data-theme="dark"] .enemy-source-formations,
+:root[data-theme="dark"] .equipment-ability-research-note,
+:root[data-theme="dark"] .equipment-ability-action-detail .equipment-ability-research-note,
+:root[data-theme="dark"] .ability-next-source-list li,
+:root[data-theme="dark"] .summon-research-note,
+:root[data-theme="dark"] .frog-catching-warning,
+:root[data-theme="dark"] .tetra-master-card-alert,
+:root[data-theme="dark"] .tetra-master-card-disclosure > summary { background: var(--surface-soft); border-color: var(--hairline); color: var(--ink); }
+:root[data-theme="dark"] .ragtime-quiz-row.is-done { background: #142721; border-color: #2c5c4a; }
+:root[data-theme="dark"] .ragtime-answer-badge.is-true { background: #3c1f1c; border-color: #824139; color: #f8beb6; }
+:root[data-theme="dark"] .ragtime-answer-badge.is-false { background: #182c42; border-color: #365f8c; color: #b5d6f8; }
+:root[data-theme="dark"] .tetra-master-card-alert { border-left-color: #c8a45c; }
+:root[data-theme="dark"] .tetra-master-card-alert-heading { color: var(--gold); }
+:root[data-theme="dark"] .tetra-master-card-alert-heading h3,
+:root[data-theme="dark"] .tetra-master-card-alert-deadline strong { color: var(--ink); }
+:root[data-theme="dark"] .tetra-master-card-alert > p,
+:root[data-theme="dark"] .tetra-master-card-alert > details > p { color: var(--ink-muted); }
+
+:root[data-theme="dark"] .ref-card-shell h2,
+:root[data-theme="dark"] .ref-card-shell h3,
+:root[data-theme="dark"] .ref-card-shell h4,
+:root[data-theme="dark"] .ref-card-shell summary,
+:root[data-theme="dark"] .ref-card-shell strong,
+:root[data-theme="dark"] .ref-card-shell dt,
+:root[data-theme="dark"] .ref-card-shell .synthesis-recipe-formula,
+:root[data-theme="dark"] .ref-card-shell .tetra-master-card-name,
+:root[data-theme="dark"] .ref-card-shell .side-content-objective-toggle span:not(.custom-check),
+:root[data-theme="dark"] .ref-card-shell .frog-catching-reward-name span,
+:root[data-theme="dark"] .ref-card-shell .enemy-record-name strong,
+:root[data-theme="dark"] .ref-card-shell .item-reference-name strong,
+:root[data-theme="dark"] .ref-card-shell .equipment-ability-name strong,
+:root[data-theme="dark"] .ref-card-shell .summon-name strong,
+:root[data-theme="dark"] .ref-card-shell .chocograph-map-name strong,
+:root[data-theme="dark"] .ref-card-shell .character-command-entry strong { color: var(--ink); }
+
+:root[data-theme="dark"] .ref-card-shell p,
+:root[data-theme="dark"] .ref-card-shell dd,
+:root[data-theme="dark"] .ref-card-shell small,
+:root[data-theme="dark"] .ref-card-shell .enemy-stat-row span,
+:root[data-theme="dark"] .ref-card-shell .enemy-record-scope,
+:root[data-theme="dark"] .ref-card-shell .enemy-strategies li,
+:root[data-theme="dark"] .ref-card-shell .enemy-encounter-list li,
+:root[data-theme="dark"] .ref-card-shell .enemy-source-formations > ul > li > span,
+:root[data-theme="dark"] .ref-card-shell .item-reference-route-meta,
+:root[data-theme="dark"] .ref-card-shell .summon-route-meta,
+:root[data-theme="dark"] .ref-card-shell .synthesis-window-meta,
+:root[data-theme="dark"] .ref-card-shell .directory-stock-list li p,
+:root[data-theme="dark"] .ref-card-shell .directory-entry-note,
+:root[data-theme="dark"] .ref-card-shell .ability-learning-toggle,
+:root[data-theme="dark"] .ref-card-shell .equipment-ability-index-note,
+:root[data-theme="dark"] .ref-card-shell .side-content-window,
+:root[data-theme="dark"] .ref-card-shell .side-content-summary,
+:root[data-theme="dark"] .ref-card-shell .side-content-bulk-note,
+:root[data-theme="dark"] .ref-card-shell .side-content-result-count,
+:root[data-theme="dark"] .ref-card-shell .item-reference-result-count,
+:root[data-theme="dark"] .ref-card-shell .summon-result-count,
+:root[data-theme="dark"] .ref-card-shell .chocograph-result-count,
+:root[data-theme="dark"] .ref-card-shell .chocograph-reward-group ul,
+:root[data-theme="dark"] .ref-card-shell .chocograph-reward-group li,
+:root[data-theme="dark"] .ref-card-shell .tetra-master-card-route,
+:root[data-theme="dark"] .ref-card-shell .tetra-master-card-rules ul,
+:root[data-theme="dark"] .ref-card-shell .character-command-entry span:not(.custom-check),
+:root[data-theme="dark"] .ref-card-shell .blue-magic-teachers span,
+:root[data-theme="dark"] .ref-card-shell .enemy-filter-label,
+:root[data-theme="dark"] .ref-card-shell .equipment-ability-chapters > span,
+:root[data-theme="dark"] .ref-card-shell .ability-next-source-list span,
+:root[data-theme="dark"] .ref-card-shell .ability-next-source-list .ability-source-position { color: var(--ink-muted); }
+
+:root[data-theme="dark"] .ref-card-shell .reference-index,
+:root[data-theme="dark"] .ref-card-shell .chocograph-map-number,
+:root[data-theme="dark"] .ref-card-shell .tetra-master-card-number,
+:root[data-theme="dark"] .ref-card-shell .frog-catching-reward-name strong,
+:root[data-theme="dark"] .ref-card-shell .tetra-master-card-alias { color: var(--gold); }
+:root[data-theme="dark"] .ref-card-shell .directory-price { color: #7cd0c8; }
+:root[data-theme="dark"] .ref-card-shell .enemy-conflict-note,
+:root[data-theme="dark"] .ref-card-shell .enemy-cutoff-links p { color: #e8c78a; }
+:root[data-theme="dark"] .ref-card-shell .enemy-objective { color: #9ad2c8; }
+:root[data-theme="dark"] .ref-card-shell .side-content-entry-body,
+:root[data-theme="dark"] .ref-card-shell .side-content-objectives,
+:root[data-theme="dark"] .ref-card-shell .enemy-encounter-list,
+:root[data-theme="dark"] .ref-card-shell .enemy-objectives,
+:root[data-theme="dark"] .ref-card-shell .tetra-master-card-row,
+:root[data-theme="dark"] .ref-card-shell .tetra-master-card-rules { border-color: var(--hairline); }
 
 @media (max-width: 720px) {
   .ref-card-shell { padding: 14px; }

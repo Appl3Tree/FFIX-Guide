@@ -1,13 +1,25 @@
 import { useState } from "react";
+import { Award } from "lucide-react";
 import type {
   InlineAreaEnemyPool,
   InlineAteEntry,
   InlineBossEncounter,
+  InlineChapterAchievement,
   InlineShopGroup,
   InlineSynthesisGroup,
   InlineTreasureEntry,
 } from "../data/chapterInlineTypes";
 import { formatPlayerLabel, formatPlayerText } from "../lib/playerCopy";
+
+export type ActiveAchievementPlatform = "steam" | "ps4" | "xbox" | "ios" | "android";
+
+const platformDisplayNames: Record<ActiveAchievementPlatform, string> = {
+  steam: "Steam",
+  ps4: "PS4",
+  xbox: "Xbox",
+  ios: "iOS",
+  android: "Android",
+};
 
 const treasureMethodLabels: Record<string, string> = {
   chest: "Chest",
@@ -450,12 +462,133 @@ export function InlineShopsAndSynthesisBlock({ shops, synthesis, isMarked, onTog
   );
 }
 
+export function InlineAchievementsBlock({
+  achievements,
+  platform,
+  isMarked,
+  onToggleMark,
+  compact = false,
+}: {
+  achievements: InlineChapterAchievement[];
+  platform: ActiveAchievementPlatform | null;
+  isMarked: (markId: string) => boolean;
+  onToggleMark: (markId: string) => void;
+  compact?: boolean;
+}) {
+  if (!platform || achievements.length === 0) return null;
+  const resolved = achievements
+    .map((entry) => {
+      const info = entry.byPlatform[platform];
+      return info ? { parityId: entry.parityId, ...info } : null;
+    })
+    .filter((entry): entry is NonNullable<typeof entry> => entry !== null);
+  if (resolved.length === 0) return null;
+
+  const isTrophy = platform === "ps4";
+  const nounSingular = isTrophy ? "Trophy" : "Achievement";
+  const nounPlural = isTrophy ? "Trophies" : "Achievements";
+  const doneCount = resolved.filter((entry) => isMarked(entry.objectiveId)).length;
+  const allDone = doneCount === resolved.length;
+
+  return (
+    <div className={`wt-inline-box wt-inline-achievements${allDone ? " all-done" : ""}${compact ? " wt-step-attached" : ""}`}>
+      {!compact && (
+        <div className="wt-inline-header">
+          <div className="wt-inline-heading-group">
+            <span className="wt-inline-kicker">
+              <Award size={12} aria-hidden="true" /> {platformDisplayNames[platform]} {resolved.length === 1 ? nounSingular : nounPlural}
+            </span>
+            <span className={`wt-inline-count${allDone ? " complete" : ""}`}>{doneCount}/{resolved.length}</span>
+          </div>
+        </div>
+      )}
+      <div className="wt-achievement-list" role="list" aria-label={`Step ${nounPlural.toLowerCase()}`}>
+        {resolved.map((entry) => {
+          const unlocked = isMarked(entry.objectiveId);
+          return (
+            <label className={`wt-achievement-row${unlocked ? " done" : ""}`} key={entry.objectiveId} role="listitem">
+              <input type="checkbox" checked={unlocked} onChange={() => onToggleMark(entry.objectiveId)} />
+              <span className="wt-achievement-copy">
+                <span className="wt-achievement-top">
+                  <span className="wt-badge wt-badge-gold">
+                    <Award size={10} aria-hidden="true" /> {platformDisplayNames[platform]} {nounSingular}
+                  </span>
+                  <strong>{entry.name}</strong>
+                </span>
+                <span className="wt-achievement-criteria">{entry.criteria}</span>
+              </span>
+            </label>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+export function InlineChapterAchievementsBlock({
+  achievements,
+  platform,
+  isMarked,
+  onToggleMark,
+}: {
+  achievements: InlineChapterAchievement[];
+  platform: ActiveAchievementPlatform | null;
+  isMarked: (markId: string) => boolean;
+  onToggleMark: (markId: string) => void;
+}) {
+  if (!platform || achievements.length === 0) return null;
+  const resolved = achievements
+    .map((entry) => {
+      const info = entry.byPlatform[platform];
+      return info ? { parityId: entry.parityId, ...info } : null;
+    })
+    .filter((entry): entry is NonNullable<typeof entry> => entry !== null);
+  if (resolved.length === 0) return null;
+
+  const isTrophy = platform === "ps4";
+  const nounPlural = isTrophy ? "Trophies" : "Achievements";
+  const doneCount = resolved.filter((entry) => isMarked(entry.objectiveId)).length;
+  const allDone = doneCount === resolved.length;
+  const previewNames = resolved.slice(0, 4).map((entry) => entry.name).join(", ");
+  const extraCount = resolved.length > 4 ? ` +${resolved.length - 4} more` : "";
+
+  return (
+    <details className={`wt-inline-collapsible wt-inline-chapter-achievements${allDone ? " all-done" : ""}`}>
+      <summary className="wt-inline-collapsible-summary">
+        <span className="wt-inline-kicker">
+          <Award size={12} aria-hidden="true" /> Chapter {platformDisplayNames[platform]} {nounPlural}
+        </span>
+        <span className="wt-inline-preview">{previewNames}{extraCount}</span>
+        <span className={`wt-inline-count${allDone ? " complete" : ""}`}>{doneCount}/{resolved.length}</span>
+      </summary>
+      <div className="wt-achievement-list wt-chapter-achievement-body" role="list" aria-label={`Chapter ${nounPlural.toLowerCase()}`}>
+        {resolved.map((entry) => {
+          const unlocked = isMarked(entry.objectiveId);
+          return (
+            <label className={`wt-achievement-row${unlocked ? " done" : ""}`} key={entry.objectiveId} role="listitem">
+              <input type="checkbox" checked={unlocked} onChange={() => onToggleMark(entry.objectiveId)} />
+              <span className="wt-achievement-copy">
+                <span className="wt-achievement-top">
+                  <strong>{entry.name}</strong>
+                </span>
+                <span className="wt-achievement-criteria">{entry.criteria}</span>
+              </span>
+            </label>
+          );
+        })}
+      </div>
+    </details>
+  );
+}
+
 export function WalkthroughStepAttachments({
   treasures,
   ates,
   bossEncounters,
   shops,
   synthesis,
+  achievements,
+  achievementPlatform,
   isMarked,
   onToggleMark,
   onPeekItem,
@@ -465,16 +598,23 @@ export function WalkthroughStepAttachments({
   bossEncounters: InlineBossEncounter[];
   shops: InlineShopGroup[];
   synthesis: InlineSynthesisGroup[];
+  achievements?: InlineChapterAchievement[];
+  achievementPlatform?: ActiveAchievementPlatform | null;
   isMarked: (markId: string) => boolean;
   onToggleMark: (markId: string) => void;
   onPeekItem?: (itemName: string) => void;
 }) {
+  const hasVisibleAchievements = Boolean(
+    achievementPlatform
+    && achievements?.some((entry) => Boolean(entry.byPlatform[achievementPlatform])),
+  );
   if (
     treasures.length === 0
     && ates.length === 0
     && bossEncounters.length === 0
     && shops.length === 0
     && synthesis.length === 0
+    && !hasVisibleAchievements
   ) {
     return null;
   }
@@ -484,6 +624,7 @@ export function WalkthroughStepAttachments({
       <InlineTreasuresBlock treasures={treasures} isMarked={isMarked} onToggleMark={onToggleMark} onPeekItem={onPeekItem} compact />
       <InlineBossBlock encounters={bossEncounters} isMarked={isMarked} onToggleMark={onToggleMark} onPeekItem={onPeekItem} />
       <InlineShopsAndSynthesisBlock shops={shops} synthesis={synthesis} isMarked={isMarked} onToggleMark={onToggleMark} onPeekItem={onPeekItem} />
+      <InlineAchievementsBlock achievements={achievements ?? []} platform={achievementPlatform ?? null} isMarked={isMarked} onToggleMark={onToggleMark} compact />
     </div>
   );
 }

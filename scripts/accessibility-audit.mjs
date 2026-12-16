@@ -1233,8 +1233,42 @@ try {
       await prodPage.locator(".gsearch-result-row").first().waitFor({ state: "visible", timeout: 10_000 });
       await prodPage.locator(".gsearch-result-row").first().click();
       await prodPage.getByRole("searchbox", { name: "Search enemy records" }).waitFor({ state: "visible", timeout: 10_000 });
-      if (prodErrors.length > 0) failureCount += 1;
-      console.log(JSON.stringify({ route: "production-dist-smoke", passed: prodErrors.length === 0, errorCount: prodErrors.length, errors: prodErrors }));
+      // Dark Mode + phantom-checkmark + inline Steam achievement sync check on built dist/
+      await prodPage.locator(".theme-toggle-btn").click();
+      await prodPage.locator(".sidebar .nav-link", { hasText: "Overview" }).click();
+      await prodPage.locator(".setup-controls select").nth(2).selectOption("steam");
+      await prodPage.locator(".sidebar .nav-link", { hasText: "Walkthrough" }).click();
+      await prodPage.locator(".wt-achievement-row").first().waitFor({ state: "visible", timeout: 10_000 });
+      const inlineAchCount = await prodPage.locator(".wt-achievement-row").count();
+      await prodPage.locator(".wt-achievement-row").first().locator("input[type=checkbox]").click();
+      await prodPage.locator(".sidebar .nav-link", { hasText: "Achievements" }).click();
+      await prodPage.locator(".achievement-entry").first().waitFor({ state: "visible", timeout: 10_000 });
+      const syncedAchCount = await prodPage.locator(".achievement-entry input[type=checkbox]:checked").count();
+      const darkCheck = await prodPage.evaluate(() => {
+        const phantomChecks = [];
+        for (const box of globalThis.document.querySelectorAll("input[type=checkbox]")) {
+          const sibling = box.nextElementSibling;
+          if (sibling && sibling.classList.contains("custom-check")) {
+            const svg = sibling.querySelector("svg");
+            if (svg) {
+              const op = parseFloat(globalThis.getComputedStyle(svg).opacity);
+              if (!box.checked && op > 0.05) phantomChecks.push(`unchecked:${op}`);
+              if (box.checked && op < 0.95) phantomChecks.push(`checked:${op}`);
+            }
+          }
+        }
+        return { phantomCount: phantomChecks.length };
+      });
+      if (prodErrors.length > 0 || inlineAchCount < 3 || syncedAchCount !== 1 || darkCheck.phantomCount > 0) failureCount += 1;
+      console.log(JSON.stringify({
+        route: "production-dist-smoke",
+        passed: prodErrors.length === 0 && inlineAchCount >= 3 && syncedAchCount === 1 && darkCheck.phantomCount === 0,
+        errorCount: prodErrors.length,
+        inlineAchCount,
+        syncedAchCount,
+        phantomCheckmarks: darkCheck.phantomCount,
+        errors: prodErrors,
+      }));
       await prodPage.close();
     } finally {
       await prodContext.close();

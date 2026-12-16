@@ -117,7 +117,7 @@ export function ChocographReference({ profile, onToggleObjective, onOpenChapter,
                   <div><dt>Dig up at</dt><dd>{map.digSite}</dd></div>
                   <div><dt>Dig requirement</dt><dd>{map.digAbility === "None" ? "No special Choco ability" : map.digAbility}</dd></div>
                   <div><dt>Treasure location</dt><dd>{formatPlayerText(map.treasureLocation)}</dd></div>
-                  <div><dt>Treasure requirement</dt><dd>{map.treasureAbility}</dd></div>
+                  <div><dt>Treasure requirement</dt><dd>{formatPlayerText(map.treasureAbility)}</dd></div>
                   <div><dt>Map clue</dt><dd>{map.mapClue}</dd></div>
                   <div><dt>Mene hint</dt><dd>{map.meneHint}</dd></div>
                   {map.rewardAbility && <div><dt>Choco ability reward</dt><dd>{map.rewardAbility}</dd></div>}

@@ -184,4 +184,24 @@ test("every treasure, boss/fixed encounter, shop, synthesis hub, and ATE binds t
   assert.equal(lindblumBiz.shops[0]?.stepId, "lindblum-shop-square");
   assert.equal(lindblumBiz.shops[0]?.items.length, 14);
   assert.equal(lindblumBiz.synthesis[0]?.stepId, "lindblum-shop-square");
+
+  // Platform-aware Walkthrough achievements: all 85 parity achievements mapped with valid stepIds
+  const seenAchievementParityIds = new Set();
+  for (const [chapterId, bundle] of Object.entries(allInlineBundles)) {
+    for (const ach of bundle.chapterAchievements ?? []) {
+      seenAchievementParityIds.add(ach.parityId);
+      assert.ok(Object.keys(ach.byPlatform).length > 0, `Chapter achievement ${ach.parityId} missing platform entries`);
+    }
+    const chapter = walkthroughChapters.find((entry) => entry.areaId === chapterId);
+    for (const [sectionId, inline] of Object.entries(bundle.sections)) {
+      const section = chapter?.sections.find((entry) => entry.id === sectionId);
+      const validSteps = new Set(section?.steps.map((step) => step.id) ?? []);
+      for (const ach of inline.achievements ?? []) {
+        seenAchievementParityIds.add(ach.parityId);
+        assert.ok(ach.stepId && validSteps.has(ach.stepId), `Achievement ${ach.parityId} missing valid stepId in ${chapterId}::${sectionId}`);
+        assert.ok(Object.keys(ach.byPlatform).length > 0, `Step achievement ${ach.parityId} missing platform entries`);
+      }
+    }
+  }
+  assert.equal(seenAchievementParityIds.size, 86);
 });

@@ -1,5 +1,6 @@
 import { Check, ChevronDown } from "lucide-react";
 import { frogCatchingRewards } from "../data/frogCatching";
+import { formatPlayerText } from "../lib/playerCopy";
 import { guideAreas, objectives } from "../data/guide";
 import { objectiveAppliesToProfile, type PlaythroughProfile } from "../domain/progress";
 
@@ -58,7 +59,7 @@ export function FrogCatchReference({ profile, onToggleObjective, onOpenChapter, 
           <details className="frog-catching-reward-details">
             <summary>Details <ChevronDown size={14} aria-hidden="true" /></summary>
             <div className="frog-catching-reward-body">
-              <p>{reward.detail}</p>
+              <p>{formatPlayerText(reward.detail)}</p>
               {chapter && <button type="button" className="inline-link" onClick={() => onOpenChapter(chapter.id)}>Open {chapter.title} checklist</button>}
             </div>
           </details>

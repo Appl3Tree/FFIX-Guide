@@ -1,3 +1,7 @@
+## Zero-Author-Leak Generated Shards, Full Dark Mode Audit, Phantom-Checkmark Fix & Platform-Aware Walkthrough Achievements (2026-12-16)
+
+- No new external sources registered (total remains **974**). Expanded `src/lib/playerCopy.ts` from the full `src/data/sources.ts` publisher/host inventory, sanitized all 12 generated UI shards at build time, fixed Dark Mode phantom checkmarks and all 21/21 route/sub-tab Dark Mode colors, and wired all 86 parity achievements into platform-aware inline Walkthrough step/chapter checklists (`370/370` tests, `totalDomLeaks: 0`, 52 chunks / 0 cycles).
+
 ## Full Consumer-Readiness Suite — Search Tabs, Walkthrough Deduplication, Dark Mode, Tabbed Reference, Iconic Collection Trackers, Quick-Peek & Overview/Chapter Flow (2026-12-16)
 
 - No new external sources registered (total remains **974**). Built `CollectionsTracker.tsx` strictly from existing verified `sideContent.ts` + `guide.ts` objective records (Stellazzio, Friendly Creatures, Stiltzkin, Morrid's Coffees, Mognet Central) and sharded lazy `ItemQuickPeekModal` from `itemCatalogIndex.ts` + `itemPathLoaders.ts` + `abilityMastery.ts` (`369/369` tests, `totalDomLeaks: 0`, 0 Vite >500 kB chunk warnings).
