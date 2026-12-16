@@ -1,3 +1,8 @@
+## Caves of Narshe / FFSKY disputed-stat cross-check (2026-12-16)
+
+- Directly read Caves of Narshe's form-specific Friendly Monsters database and FFSKY's A/D/K/M/T/Z monster-encyclopedia pages. Linked them only to 16 exact existing disputed scalar claims: Friendly Yan 13,486 HP; Anemone 2 AP; Drakan 2 AP; Kraken Left/Right Tentacle 4,386/4,362 Gil; Magic Vice 212 EXP; Mover Left 23,801 EXP/2,300 Gil; Mover Right 3,268 HP/23,801 EXP/2,300 Gil; Festival Trick Sparrow 0 EXP/AP/Gil; Zaghnol [B] 3 AP; and Zombie 1 AP.
+- FFSKY's Drakan row separately reports 5,674 EXP and 1,018 Gil, matching neither modeled payout profile, and its Kraken tentacle rows report AP 10 versus modeled AP 0. These remain documented counterevidence but unmodeled; no loot-tier or release-parity claim was widened.
+
 ## Drslice five-enemy disputed-stat cross-check (2026-12-16)
 
 - Directly read Drslice's enemy index and individual pages for Masked Man (`enemy/102`), Steiner (II) (`enemy/146`), Valia Pira (`enemy/164`), Left Tentacle (`enemy/93`), Right Tentacle (`enemy/128`), and Behemoth (`enemy/24`). Drslice omits AP fields, so the 41 baseline single-source AP claims remain untouched.
@@ -8,7 +13,7 @@
 
 - Directly read OpaTil's English Enemies Lists 1–5 (`mons01.html`–`mons05.html`). All 41 remaining baseline single-source AP claims appear as formation ranges (`1-2`, `2-3`, `3-4`) on OpaTil and are kept uncollapsed.
 - Registered Lists 1, 3, and 5 strictly for 11 previously single-source disputed scalar alternatives (plus Armodullahan 818 HP): Steiner 2nd 167 HP/355 Gil, Haagen 33 HP/72 Gil, Weimar 38 HP/73 Gil, Prison Cage 2nd 513 HP, Sand Golem 342 HP, Armodullahan 809 EXP (and 818 HP), Tonberry 7,886 HP, and Mover 7,352 HP (mapped exclusively to Middle Mover via 2,064 MP).
-- Excluded Prison Cage 2nd's apparent AP 0 / EXP 3 column swap from AP/EXP provenance, kept 0 AP unmodeled where Final Fantasy Wiki leaves AP blank, and left loot-tier provenance and release boundaries unchanged.
+- Did not import Prison Cage 2nd's printed AP 0 / EXP 3 values into modeled AP/EXP provenance, kept 0 AP unmodeled where Final Fantasy Wiki leaves AP blank, and left loot-tier provenance and release boundaries unchanged.
 
 ## OpaTil Bosses List 2 conflict cross-check (2026-12-16)
 

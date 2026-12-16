@@ -1412,6 +1412,36 @@ test("Drslice individual enemy pages corroborate five previously single-source d
   }
 });
 
+test("Caves of Narshe Friendly Monsters and FFSKY encyclopedia pages corroborate 16 disputed claims without widening conflicting fields", () => {
+  for (const [enemyId, field, value, existingSourceId, corroboratingSourceId] of [
+    ["enemy.friendly-yan", "HP", 13486, "drslice-friendly-yan", "cavesofnarshe-friendly-enemies"],
+    ["enemy.anemone", "AP", 2, "gamefaqs-enemy-list-71891", "ffsky-monster-encyclopedia-a"],
+    ["enemy.drakan", "AP", 2, "ffwiki-drakan", "ffsky-monster-encyclopedia-d"],
+    ["enemy.kraken-left-tentacle", "Gil", 4386, "ffwiki-kraken-left-tentacle", "ffsky-monster-encyclopedia-k"],
+    ["enemy.kraken-right-tentacle", "Gil", 4362, "ffwiki-kraken-right-tentacle", "ffsky-monster-encyclopedia-k"],
+    ["enemy.magic-vice", "EXP", 212, "gamefaqs-enemy-list-71891", "ffsky-monster-encyclopedia-m"],
+    ["enemy.mover-left", "EXP", 23801, "gamefaqs-enemy-list-71891", "ffsky-monster-encyclopedia-m"],
+    ["enemy.mover-left", "Gil", 2300, "gamefaqs-enemy-list-71891", "ffsky-monster-encyclopedia-m"],
+    ["enemy.mover-right", "HP", 3268, "ffwiki-mover-ix", "ffsky-monster-encyclopedia-m"],
+    ["enemy.mover-right", "EXP", 23801, "gamefaqs-enemy-list-71891", "ffsky-monster-encyclopedia-m"],
+    ["enemy.mover-right", "Gil", 2300, "gamefaqs-enemy-list-71891", "ffsky-monster-encyclopedia-m"],
+    ["enemy.trick-sparrow-hunt", "EXP", 0, "gamefaqs-hunt-minigame-71891", "ffsky-monster-encyclopedia-t"],
+    ["enemy.trick-sparrow-hunt", "AP", 0, "gamefaqs-hunt-minigame-71891", "ffsky-monster-encyclopedia-t"],
+    ["enemy.trick-sparrow-hunt", "Gil", 0, "gamefaqs-hunt-minigame-71891", "ffsky-monster-encyclopedia-t"],
+    ["enemy.zaghnol-b", "AP", 3, "jegged-world-map-zaghnol", "ffsky-monster-encyclopedia-z"],
+    ["enemy.zombie", "AP", 1, "ffwiki-zombie-ix", "ffsky-monster-encyclopedia-z"],
+  ]) {
+    const claim = enemyRecords.find((entry) => entry.id === enemyId)?.stats.find((entry) => entry.field === field && entry.value === value);
+    assert.equal(claim?.verification, "disputed");
+    assert.ok(claim?.sourceIds.includes(existingSourceId));
+    assert.ok(claim?.sourceIds.includes(corroboratingSourceId));
+  }
+  assert.ok(!enemyRecords.find((entry) => entry.id === "enemy.drakan")?.stats.some((entry) => entry.sourceIds.includes("ffsky-monster-encyclopedia-d") && !(entry.field === "AP" && entry.value === 2)));
+  for (const enemyId of ["enemy.kraken-left-tentacle", "enemy.kraken-right-tentacle"]) {
+    assert.ok(!enemyRecords.find((entry) => entry.id === enemyId)?.stats.some((entry) => entry.field === "AP" && entry.sourceIds.includes("ffsky-monster-encyclopedia-k")));
+  }
+});
+
 test("Cour89 direct ordinary-enemy tables corroborate six disputed stat records without collapsing AP ranges or source-specific forms", () => {
   const expectations = [
     ["enemy.carve-spider", "HP", 123, "ffwiki-carve-spider", "cour89-carve-spider"],

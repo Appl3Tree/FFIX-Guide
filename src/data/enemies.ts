@@ -2462,7 +2462,7 @@ const desertPalaceEnemyRecords: EnemyRecord[] = [
       { field: "EXP", value: 0, sourceIds: [enemyListSourceId], verification: "disputed" },
       { field: "EXP", value: 5675, sourceIds: ["ffwiki-drakan", "cour89-drakan"], verification: "disputed" },
       { field: "AP", value: 0, sourceIds: [enemyListSourceId], verification: "disputed" },
-      { field: "AP", value: 2, sourceIds: ["ffwiki-drakan"], verification: "disputed" },
+      { field: "AP", value: 2, sourceIds: ["ffwiki-drakan", "ffsky-monster-encyclopedia-d"], verification: "disputed" },
       { field: "Gil", value: 0, sourceIds: [enemyListSourceId], verification: "disputed" },
       { field: "Gil", value: 1118, sourceIds: ["ffwiki-drakan", "cour89-drakan"], verification: "disputed" },
     ],
@@ -2491,7 +2491,7 @@ const desertPalaceEnemyRecords: EnemyRecord[] = [
     routeObjectiveIds: [desertPalaceBlueMagicObjectiveId],
     notes: [
       "The GameFAQs Enemy List reports no EXP, AP, or Gil for Drakan. RPGClassics corroborates its Antidote steal and Sapphire, Phoenix Down, and Ether drops without assigning slot tiers; GameFAQs supplies those tiers. Its card drop is Stroper, outside this bestiary's item-loot fields.",
-      "Final Fantasy Wiki corroborates Level, HP, and MP but reports 5,675 EXP, 2 AP, and 1,118 Gil; both payout profiles remain disputed rather than merged.",
+      "Final Fantasy Wiki corroborates Level, HP, and MP but reports 5,675 EXP, 2 AP, and 1,118 Gil; FFSKY independently corroborates 2 AP but separately prints 5,674 EXP and 1,018 Gil, which match neither modeled payout alternative and remain unmodeled. The payout profiles remain disputed rather than merged.",
     ],
   }, desertPalaceChapterId, [...drakanEnemySources, "ffwiki-drakan"]),
   chapterEnemy({
@@ -4584,14 +4584,14 @@ function pandemoniumMover(id: string, name: string, hp: number, mp: number): Ene
       ? crossCheckedStats([["HP", hp]], [enemyListSourceId, "ffwiki-mover-ix"])
       : [
           { field: "HP" as const, value: hp, sourceIds: [enemyListSourceId, cour89ComponentSource], verification: "disputed" as const },
-          { field: "HP" as const, value: wikiHp, sourceIds: ["ffwiki-mover-ix", ...(isMiddle ? ["opatil-enemies-list-5"] : [])], verification: "disputed" as const },
+          { field: "HP" as const, value: wikiHp, sourceIds: ["ffwiki-mover-ix", ...(isMiddle ? ["opatil-enemies-list-5"] : []), ...(!isLeft ? ["ffsky-monster-encyclopedia-m"] : [])], verification: "disputed" as const },
         ]),
     ...(isMiddle
       ? crossCheckedStats([["EXP", 23801], ["Gil", 2300]], [enemyListSourceId, "ffwiki-mover-ix"])
       : [
-          { field: "EXP" as const, value: 23801, sourceIds: [enemyListSourceId], verification: "disputed" as const },
+          { field: "EXP" as const, value: 23801, sourceIds: [enemyListSourceId, "ffsky-monster-encyclopedia-m"], verification: "disputed" as const },
           { field: "EXP" as const, value: 0, sourceIds: ["ffwiki-mover-ix", cour89ComponentSource], verification: "disputed" as const },
-          { field: "Gil" as const, value: 2300, sourceIds: [enemyListSourceId], verification: "disputed" as const },
+          { field: "Gil" as const, value: 2300, sourceIds: [enemyListSourceId, "ffsky-monster-encyclopedia-m"], verification: "disputed" as const },
           { field: "Gil" as const, value: 0, sourceIds: ["ffwiki-mover-ix", cour89ComponentSource], verification: "disputed" as const },
         ]),
   ];
@@ -5017,7 +5017,7 @@ const firstIifaTreeEnemyRecords: EnemyRecord[] = [
     stats: [
       ...crossCheckedStats([["level", 19], ["HP", 973], ["MP", 603], ["EXP", 1445]], [enemyListSourceId, "ffwiki-zombie-ix"]),
       { field: "AP", value: 2, sourceIds: [enemyListSourceId], verification: "disputed" },
-      { field: "AP", value: 1, sourceIds: ["ffwiki-zombie-ix"], verification: "disputed" },
+      { field: "AP", value: 1, sourceIds: ["ffwiki-zombie-ix", "ffsky-monster-encyclopedia-z"], verification: "disputed" },
       ...crossCheckedStats([["Gil", 708]], [enemyListSourceId, "ffwiki-zombie-ix"]),
     ],
     steals: [
@@ -5698,7 +5698,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
       ...crossCheckedStats([["MP", 3339], ["EXP", 0]], ["gamefaqs-monster-list-20490", "ffwiki-kraken-left-tentacle"]),
       { field: "AP", value: 0, sourceIds: ["gamefaqs-monster-list-20490", "cour89-monster-index"], verification: "cross-checked" },
       { field: "Gil", value: 0, sourceIds: ["gamefaqs-monster-list-20490", "cour89-monster-index", "drslice-kraken-left-tentacle"], verification: "disputed" },
-      { field: "Gil", value: 4386, sourceIds: ["ffwiki-kraken-left-tentacle"], verification: "disputed" },
+      { field: "Gil", value: 4386, sourceIds: ["ffwiki-kraken-left-tentacle", "ffsky-monster-encyclopedia-k"], verification: "disputed" },
     ],
     steals: [
       {
@@ -5738,7 +5738,7 @@ const memoriaEnemyRecords: EnemyRecord[] = [
       ...crossCheckedStats([["MP", 3338], ["EXP", 0]], ["gamefaqs-monster-list-20490", "ffwiki-kraken-right-tentacle"]),
       { field: "AP", value: 0, sourceIds: ["gamefaqs-monster-list-20490", "cour89-monster-index"], verification: "cross-checked" },
       { field: "Gil", value: 0, sourceIds: ["gamefaqs-monster-list-20490", "cour89-monster-index", "drslice-kraken-right-tentacle"], verification: "disputed" },
-      { field: "Gil", value: 4362, sourceIds: ["ffwiki-kraken-right-tentacle"], verification: "disputed" },
+      { field: "Gil", value: 4362, sourceIds: ["ffwiki-kraken-right-tentacle", "ffsky-monster-encyclopedia-k"], verification: "disputed" },
     ],
     steals: [
       {
@@ -6217,7 +6217,7 @@ const evilForestEnemyRecords: EnemyRecord[] = [
     preparationGuidance: prisonCageSequencePreparationGuidance,
     routeObjectiveIds: ["disc-1.evil-forest.prison-cage-steals"],
     notes: [
-      "GameFAQs and Final Fantasy Wiki list 533 HP for the second form, Jegged and OpaTil repeat 513, and Etoh-21's archived route reports 532 for its second Prison Cage fight; all values remain disputed. Final Fantasy Wiki corroborates Level 2, 1,186 MP, 0 EXP, and 436 Gil but displays no AP value; Cour89's numbered index independently matches GameFAQs' exact 3 AP (OpaTil's apparent AP 0 / EXP 3 column swap is excluded from AP/EXP provenance).",
+      "GameFAQs and Final Fantasy Wiki list 533 HP for the second form, Jegged and OpaTil repeat 513, and Etoh-21's archived route reports 532 for its second Prison Cage fight; all values remain disputed. Final Fantasy Wiki corroborates Level 2, 1,186 MP, 0 EXP, and 436 Gil but displays no AP value; Cour89's numbered index independently matches GameFAQs' exact 3 AP (OpaTil's printed AP 0 and EXP 3 values were not imported into modeled AP/EXP provenance).",
       "GameFAQs and enemy tables list Broadsword as Common and Leather Wrist as Uncommon. Jegged reports 70%/23% per connected attempt, while Opa-Til lists 100%/25%; these rates remain source-specific.",
     ],
   }, evilForestChapterId, [...prisonCageViviStealSources, "ffwiki-prison-cage", "cour89-monster-index"], ["missable.disc-1.evil-forest.prison-cage-steals"], ["cutoff.evil-forest.escape"]),
@@ -6684,7 +6684,7 @@ const burmeciaEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.burmecia.city-random-pool"],
     stats: [
       ...crossCheckedStats([["level", 7], ["HP", 297], ["MP", 278]], [enemyListSourceId, "ffwiki-magic-vice"]),
-      { field: "EXP", value: 212, sourceIds: [enemyListSourceId], verification: "disputed" },
+      { field: "EXP", value: 212, sourceIds: [enemyListSourceId, "ffsky-monster-encyclopedia-m"], verification: "disputed" },
       { field: "EXP", value: 213, sourceIds: ["ffwiki-magic-vice", "cour89-magic-vice"], verification: "disputed" },
       ...enemyStats([["AP", 1]]),
       ...crossCheckedStats([["Gil", 239]], [enemyListSourceId, "ffwiki-magic-vice"]),
@@ -7890,11 +7890,11 @@ const lindblumEnemyRecords: EnemyRecord[] = [
     stats: [
       ...crossCheckedStats([["level", 5], ["HP", 191], ["MP", 250]], huntLootSources),
       { field: "EXP", value: 65, sourceIds: [enemyListSourceId, "cavesofnarshe-hunt-enemies"], verification: "disputed" },
-      { field: "EXP", value: 0, sourceIds: ["gamefaqs-hunt-minigame-71891"], verification: "disputed" },
+      { field: "EXP", value: 0, sourceIds: ["gamefaqs-hunt-minigame-71891", "ffsky-monster-encyclopedia-t"], verification: "disputed" },
       { field: "AP", value: 1, sourceIds: [enemyListSourceId, "cavesofnarshe-hunt-enemies"], verification: "disputed" },
-      { field: "AP", value: 0, sourceIds: ["gamefaqs-hunt-minigame-71891"], verification: "disputed" },
+      { field: "AP", value: 0, sourceIds: ["gamefaqs-hunt-minigame-71891", "ffsky-monster-encyclopedia-t"], verification: "disputed" },
       { field: "Gil", value: 198, sourceIds: [enemyListSourceId, "cavesofnarshe-hunt-enemies"], verification: "disputed" },
-      { field: "Gil", value: 0, sourceIds: ["gamefaqs-hunt-minigame-71891"], verification: "disputed" },
+      { field: "Gil", value: 0, sourceIds: ["gamefaqs-hunt-minigame-71891", "ffsky-monster-encyclopedia-t"], verification: "disputed" },
     ],
     steals: [
       { slot: "common", itemId: "game-item.ore", sourceIds: trickSparrowHuntStealSources, note: "GameFAQs' Enemy List carries over the ordinary Ore slot and EliteGrindLab reports one Ore steal; the GameFAQs Festival text says Hunt battles give no item rewards and Caves of Narshe lists no steals." },
@@ -8238,7 +8238,7 @@ const lanarMarshEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.lanar-island.qus-marsh.anemone-opportunity", "encounter.blairsurpass.qus-marsh.anemone-opportunity"],
     stats: [
       ...crossCheckedStats([["level", 31], ["HP", 3586], ["MP", 1045], ["EXP", 5080], ["Gil", 1137]], [enemyListSourceId, "gamefaqs-item-locations-54996"]),
-      { field: "AP", value: 2, sourceIds: [enemyListSourceId], verification: "disputed" },
+      { field: "AP", value: 2, sourceIds: [enemyListSourceId, "ffsky-monster-encyclopedia-a"], verification: "disputed" },
       { field: "AP", value: 3, sourceIds: ["gamefaqs-item-locations-54996"], verification: "disputed" },
     ],
     steals: [
@@ -8473,7 +8473,7 @@ const outerContinentEnemyRecords: EnemyRecord[] = [
       { field: "MP", value: 499, sourceIds: ["gamefaqs-monster-list-20490", "jegged-world-map-zaghnol"], verification: "disputed" },
       { field: "EXP", value: 1261, sourceIds: worldMapZaghnolStatSources, verification: "cross-checked" },
       { field: "AP", value: 2, sourceIds: [enemyListSourceId, "gamefaqs-monster-list-20490"], verification: "disputed" },
-      { field: "AP", value: 3, sourceIds: ["jegged-world-map-zaghnol"], verification: "disputed" },
+      { field: "AP", value: 3, sourceIds: ["jegged-world-map-zaghnol", "ffsky-monster-encyclopedia-z"], verification: "disputed" },
       { field: "Gil", value: 546, sourceIds: worldMapZaghnolStatSources, verification: "cross-checked" },
     ],
     steals: [
@@ -9260,7 +9260,7 @@ const targetEnemyRecords: EnemyRecord[] = [
       id: "enemy.friendly-yan", name: "Friendly Yan", encounterIds: ["encounter.aerial-exploration.vile-island-friendly-yan"],
       stats: [
         ...crossCheckedStats([["level", 61], ["MP", 2588], ["EXP", 0], ["Gil", 0]], ["ffwiki-yan", "cour89-friendly-yan", "jinsoku-friendly-yan"]),
-        { field: "HP", value: 65535, sourceIds: ["ffwiki-yan", "opatil-friendly-creature-stats"], verification: "disputed" }, { field: "HP", value: 13486, sourceIds: ["drslice-friendly-yan"], verification: "disputed" }, { field: "HP", value: 0, sourceIds: ["jinsoku-friendly-yan"], verification: "disputed" },
+        { field: "HP", value: 65535, sourceIds: ["ffwiki-yan", "opatil-friendly-creature-stats"], verification: "disputed" }, { field: "HP", value: 13486, sourceIds: ["drslice-friendly-yan", "cavesofnarshe-friendly-enemies"], verification: "disputed" }, { field: "HP", value: 0, sourceIds: ["jinsoku-friendly-yan"], verification: "disputed" },
         ...crossCheckedStats([["AP", 50]], ["gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters", "ffwiki-yan"]),
       ],
       steals: [],
@@ -9274,7 +9274,7 @@ const targetEnemyRecords: EnemyRecord[] = [
       blueMagic: [],
       strategies: [{ title: "Give the Diamond for the Friendly Creatures reward", detail: "After the other eight Friendly Creatures, give Friendly Yan the Diamond on Vile Island for the documented Rosetta Ring and 50 AP reward. This quest exchange is separate from the optional hostile KO behavior described by the wiki.", sourceIds: ["gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters", "ffwiki-yan"] }],
       routeObjectiveIds: ["disc-3.aerial-exploration.friendly-yan"],
-      notes: ["Cour89 and Jinsoku independently corroborate Friendly Yan Level 61, 2,588 MP, 0 EXP, and 0 Gil. HP is disputed: Final Fantasy Wiki and OpaTil list 65,535, Drslice lists 13,486, Jinsoku lists 0, and Cour89 leaves the field blank. Friendly Yan remains a non-hostile quest form with no hostile loot slots. The Rosetta Ring gift path is not conflated with a KO drop."],
+      notes: ["Cour89 and Jinsoku independently corroborate Friendly Yan Level 61, 2,588 MP, 0 EXP, and 0 Gil. HP is disputed: Final Fantasy Wiki and OpaTil list 65,535, Drslice and Caves of Narshe list 13,486, Jinsoku lists 0, and Cour89 leaves the field blank. Friendly Yan remains a non-hostile quest form with no hostile loot slots. The Rosetta Ring gift path is not conflated with a KO drop."],
     }, aerialExplorationChapterId, ["gamefaqs-friendly-creatures-71891", "gamefaqs-aerial-exploration-71891", "jegged-friendly-monsters", "cour89-friendly-yan", "jinsoku-friendly-yan", "ffwiki-yan", "opatil-friendly-creature-stats", "drslice-friendly-yan"]),
 
     kind: "friendly",

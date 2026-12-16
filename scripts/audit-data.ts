@@ -19195,6 +19195,33 @@ if (drsliceDisputedConflictExpectations.some(([enemyId, field, value, existingSo
 })) {
   errors.push("Directly read Drslice enemy pages must corroborate exact disputed Masked Man, Steiner stage rematch, Valia Pira, and Kraken tentacle scalar claims without altering competing alternatives.");
 }
+const cavesAndFfskyConflictExpectations = [
+  ["enemy.friendly-yan", "HP", 13486, "drslice-friendly-yan", "cavesofnarshe-friendly-enemies"],
+  ["enemy.anemone", "AP", 2, "gamefaqs-enemy-list-71891", "ffsky-monster-encyclopedia-a"],
+  ["enemy.drakan", "AP", 2, "ffwiki-drakan", "ffsky-monster-encyclopedia-d"],
+  ["enemy.kraken-left-tentacle", "Gil", 4386, "ffwiki-kraken-left-tentacle", "ffsky-monster-encyclopedia-k"],
+  ["enemy.kraken-right-tentacle", "Gil", 4362, "ffwiki-kraken-right-tentacle", "ffsky-monster-encyclopedia-k"],
+  ["enemy.magic-vice", "EXP", 212, "gamefaqs-enemy-list-71891", "ffsky-monster-encyclopedia-m"],
+  ["enemy.mover-left", "EXP", 23801, "gamefaqs-enemy-list-71891", "ffsky-monster-encyclopedia-m"],
+  ["enemy.mover-left", "Gil", 2300, "gamefaqs-enemy-list-71891", "ffsky-monster-encyclopedia-m"],
+  ["enemy.mover-right", "HP", 3268, "ffwiki-mover-ix", "ffsky-monster-encyclopedia-m"],
+  ["enemy.mover-right", "EXP", 23801, "gamefaqs-enemy-list-71891", "ffsky-monster-encyclopedia-m"],
+  ["enemy.mover-right", "Gil", 2300, "gamefaqs-enemy-list-71891", "ffsky-monster-encyclopedia-m"],
+  ["enemy.trick-sparrow-hunt", "EXP", 0, "gamefaqs-hunt-minigame-71891", "ffsky-monster-encyclopedia-t"],
+  ["enemy.trick-sparrow-hunt", "AP", 0, "gamefaqs-hunt-minigame-71891", "ffsky-monster-encyclopedia-t"],
+  ["enemy.trick-sparrow-hunt", "Gil", 0, "gamefaqs-hunt-minigame-71891", "ffsky-monster-encyclopedia-t"],
+  ["enemy.zaghnol-b", "AP", 3, "jegged-world-map-zaghnol", "ffsky-monster-encyclopedia-z"],
+  ["enemy.zombie", "AP", 1, "ffwiki-zombie-ix", "ffsky-monster-encyclopedia-z"],
+] as const;
+if (cavesAndFfskyConflictExpectations.some(([enemyId, field, value, existingSourceId, corroboratingSourceId]) => {
+  const claim = enemyRecords.find((enemy) => enemy.id === enemyId)?.stats.find((stat) => stat.field === field && stat.value === value);
+  return claim?.verification !== "disputed" || !claim.sourceIds.includes(existingSourceId) || !claim.sourceIds.includes(corroboratingSourceId);
+}) ||
+  enemyRecords.find((enemy) => enemy.id === "enemy.drakan")?.stats.some((stat) => stat.sourceIds.includes("ffsky-monster-encyclopedia-d") && !(stat.field === "AP" && stat.value === 2)) ||
+  ["enemy.kraken-left-tentacle", "enemy.kraken-right-tentacle"].some((enemyId) =>
+    enemyRecords.find((enemy) => enemy.id === enemyId)?.stats.some((stat) => stat.field === "AP" && stat.sourceIds.includes("ffsky-monster-encyclopedia-k")))) {
+  errors.push("Caves of Narshe Friendly Monsters and FFSKY encyclopedia pages must corroborate the 16 exact disputed claim rows without importing unrelated Drakan or Kraken-tentacle counterevidence.");
+}
 const cour89OrdinaryConflictExpectations = [
   ["enemy.carve-spider", "HP", 123, "ffwiki-carve-spider", "cour89-carve-spider"],
   ["enemy.gigan-toad-b", "EXP", 178, "ffwiki-gigan-toad", "cour89-gigan-toad-a"],

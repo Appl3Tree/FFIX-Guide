@@ -2105,6 +2105,48 @@ export const sourceLinks: SourceLink[] = [
     "url": "http://ff9.opatil.com/eng/data/mons05.html"
   },
   {
+    "id": "cavesofnarshe-friendly-enemies",
+    "title": "Final Fantasy IX Friendly Monsters — enemy database",
+    "publisher": "Caves of Narshe",
+    "url": "https://www.cavesofnarshe.com/ff9/enemies.php?type=friendly"
+  },
+  {
+    "id": "ffsky-monster-encyclopedia-a",
+    "title": "Monster Encyclopedia A — Final Fantasy IX",
+    "publisher": "FFSKY",
+    "url": "http://ff9.ffsky.cn/mon_a.htm"
+  },
+  {
+    "id": "ffsky-monster-encyclopedia-d",
+    "title": "Monster Encyclopedia D — Final Fantasy IX",
+    "publisher": "FFSKY",
+    "url": "http://ff9.ffsky.cn/mon_d.htm"
+  },
+  {
+    "id": "ffsky-monster-encyclopedia-k",
+    "title": "Monster Encyclopedia K — Final Fantasy IX",
+    "publisher": "FFSKY",
+    "url": "http://ff9.ffsky.cn/mon_k.htm"
+  },
+  {
+    "id": "ffsky-monster-encyclopedia-m",
+    "title": "Monster Encyclopedia M — Final Fantasy IX",
+    "publisher": "FFSKY",
+    "url": "http://ff9.ffsky.cn/mon_m.htm"
+  },
+  {
+    "id": "ffsky-monster-encyclopedia-t",
+    "title": "Monster Encyclopedia T — Final Fantasy IX",
+    "publisher": "FFSKY",
+    "url": "http://ff9.ffsky.cn/mon_t.htm"
+  },
+  {
+    "id": "ffsky-monster-encyclopedia-z",
+    "title": "Monster Encyclopedia Z — Final Fantasy IX",
+    "publisher": "FFSKY",
+    "url": "http://ff9.ffsky.cn/mon_z.htm"
+  },
+  {
     "id": "ffwiki-bomb-ix",
     "title": "Bomb (Final Fantasy IX)",
     "publisher": "Final Fantasy Wiki",

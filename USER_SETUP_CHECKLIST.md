@@ -2,6 +2,7 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** No owner setup changed. Added an archived published source boundary only; no gameplay, FFIX, or CrossOver access occurred.
 
+**Latest B04 Caves of Narshe/FFSKY disputed-stat cross-check (2026-12-16):** No owner setup changed. Added directly read published enemy-database evidence only; no FFIX, CrossOver, or gameplay access occurred.
 **Latest B04 Drslice disputed-stat cross-check (2026-12-16):** No owner setup changed. Added directly read published Drslice enemy-page evidence only; no FFIX, CrossOver, or gameplay access occurred.
 **Latest B04 OpaTil Enemies Lists 1/3/5 conflict cross-check (2026-12-16):** No owner setup changed. Added directly read published enemy-table evidence only; no FFIX, CrossOver, or gameplay access occurred.
 **Latest B04 OpaTil Bosses List 2 conflict cross-check (2026-12-16):** No owner setup changed. Added directly read late-boss table evidence only; no FFIX, CrossOver, or gameplay access occurred.
