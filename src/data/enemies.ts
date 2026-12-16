@@ -8903,7 +8903,7 @@ const mountainPathEnemyRecords: EnemyRecord[] = [
         ...crossCheckedStats([["level", 6]], ["gamefaqs-monster-list-20490", "ffwiki-yeti"]),
         { field: "HP", value: 246, sourceIds: ["ffwiki-yeti", "drslice-friendly-yeti"], verification: "disputed" },
         { field: "HP", value: 65535, sourceIds: ["opatil-friendly-creature-stats"], verification: "disputed" },
-        ...crossCheckedStats([["MP", 265], ["EXP", 0]], ["gamefaqs-monster-list-20490", "ffwiki-yeti"]),
+        { field: "MP", value: 265, sourceIds: ["gamefaqs-monster-list-20490", "ffwiki-yeti", "opatil-friendly-creature-stats"], verification: "disputed" }, { field: "MP", value: 65, sourceIds: ["drslice-friendly-yeti"], verification: "disputed" }, ...crossCheckedStats([["EXP", 0]], ["gamefaqs-monster-list-20490", "ffwiki-yeti"]),
         ...crossCheckedStats([["AP", 20]], ["gamefaqs-monster-list-20490", "rpgclassics-friendly-monsters"]),
         ...crossCheckedStats([["Gil", 0]], ["gamefaqs-monster-list-20490", "ffwiki-yeti"]),
       ],
@@ -8915,7 +8915,7 @@ const mountainPathEnemyRecords: EnemyRecord[] = [
       routeObjectiveIds: [mountainPathFriendlyYetiObjectiveId],
       notes: [
         "The older PlayStation Monster List marks the friendly form as Lucid Plains, Level 6, 265 MP, 20 AP, and no HP value. Its reward is distinct from the normal Yeti's combat table.",
-        "HP is disputed: Final Fantasy Wiki and Drslice list 246 while OpaTil lists 65,535. The exact 20 AP/two-Ore reward is cross-checked by the older Monster List and RPGClassics' Friendly Monsters table; Drslice's 65 MP is a separate unmodeled conflict with the existing 265-MP reports.",
+        "HP is disputed: Final Fantasy Wiki and Drslice list 246 while OpaTil lists 65,535. MP is also disputed: GameFAQs, Final Fantasy Wiki, and OpaTil list 265 while Drslice lists 65. The exact 20 AP/two-Ore reward is cross-checked by the older Monster List and RPGClassics' Friendly Monsters table.",
       ],
     }, mountainPathChapterId, [...friendlyYetiSources, "rpgclassics-friendly-monsters", "ffwiki-yeti", "drslice-friendly-yeti", "opatil-friendly-creature-stats"]),
     kind: "friendly" as const,

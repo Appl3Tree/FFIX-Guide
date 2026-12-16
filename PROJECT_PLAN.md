@@ -2,6 +2,8 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** An archived FFSKY publication explicitly skips optional ATEs for its sword-only 12-hour route. Added a source-scoped compatibility note; it does not generalize to every Excalibur II path, resolve Movie Critic compatibility, or establish PAL/remaster timer behavior. Total sources: 873.
 
+**Latest B04 Friendly Yeti MP reconciliation (2026-12-16):** Friendly Yeti now preserves the direct 265/65 MP publication conflict without altering its separate reward, hostile-form, or release boundaries.
+
 **Latest B04 Friendly Mu/Garuda HP reconciliation (2026-12-16):** OpaTil's form-specific Friendly Creature entries add disputed 65,535 HP alternatives to Mu (alongside 78/0) and Garuda (alongside 6,583). No loot, hostile form, or platform parity claim was widened.
 
 **Latest B04 Friendly Creature HP reconciliation (2026-12-16):** Added direct Drslice friendly-form tables and OpaTil’s 65,535-HP alternatives for Ladybug, Yeti, Nymph, and Ghost. Each lower/65,535 HP pair remains disputed; all loot/reward fields and version behavior retain prior source scope. Total sources: 883.

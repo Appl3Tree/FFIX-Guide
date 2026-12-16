@@ -4,6 +4,8 @@
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
 - **Latest content/QA milestone:** Friendly Mu and Garuda HP conflict boundary (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 883 sources)
 
+**Latest B04 Friendly Yeti MP reconciliation (2026-12-16):** Modeled the already direct Drslice 65 MP versus GameFAQs/Final Fantasy Wiki/OpaTil 265 MP form-specific conflict. Both values remain disputed; no hostile data, reward provenance, or release claim was added.
+
 **Latest B04 Friendly Mu/Garuda HP reconciliation (2026-12-16):** OpaTil’s previously registered Friendly Creature list adds 65,535-HP alternatives to Friendly Mu and Garuda. Mu now preserves 78/0/65,535 and Garuda 6,583/65,535 published claims; no template loot, hostile-form data, or release behavior was added.
 
 **Latest B04 Friendly Creature HP reconciliation (2026-12-16):** Drslice independently corroborates the Friendly Ladybug/Yeti/Nymph/Ghost 244/246/463/347 HP alternatives, while OpaTil reports 65,535 HP for each distinct friendly form. All eight values remain disputed; no hostile-form stats or template reward rows were imported. Drslice’s Friendly Yeti 65 MP is recorded as an unmodeled source conflict. Total sources: 883.

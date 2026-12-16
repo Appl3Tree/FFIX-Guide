@@ -1569,7 +1569,7 @@ test("Final Fantasy Wiki cross-checks Grotto, Burmecia, and Friendly Yeti/Nymph 
     ["enemy.nymph", "ffwiki-nymph", [["level", 9], ["HP", 458], ["MP", 345], ["EXP", 329], ["Gil", 303]], 1],
     ["enemy.sand-scorpion", "ffwiki-sand-scorpion", [["level", 10], ["HP", 526], ["MP", 360], ["EXP", 400], ["Gil", 315]], 1],
     ["enemy.yeti", "ffwiki-yeti", [["level", 9], ["HP", 463], ["MP", 342], ["EXP", 133], ["Gil", 221]], 1],
-    ["enemy.friendly-yeti", "ffwiki-yeti", [["level", 6], ["MP", 265], ["EXP", 0], ["Gil", 0]], null],
+    ["enemy.friendly-yeti", "ffwiki-yeti", [["level", 6], ["EXP", 0], ["Gil", 0]], null],
   ];
   for (const [enemyId, sourceId, stats, singleAp] of checks) {
     const enemy = enemyRecords.find((entry) => entry.id === enemyId);
@@ -1591,6 +1591,7 @@ test("Final Fantasy Wiki cross-checks Grotto, Burmecia, and Friendly Yeti/Nymph 
   const friendlyYetiHp = enemyRecords.find((entry) => entry.id === "enemy.friendly-yeti")?.stats.find((entry) => entry.field === "HP" && entry.value === 246);
   assert.equal(friendlyYetiHp?.verification, "disputed");
   assert.ok(friendlyYetiHp?.sourceIds.includes("ffwiki-yeti") && friendlyYetiHp.sourceIds.includes("drslice-friendly-yeti"));
+  assert.deepEqual(enemyRecords.find((entry) => entry.id === "enemy.friendly-yeti")?.stats.filter((entry) => entry.field === "MP").map((entry) => [entry.value, entry.verification]), [[265, "disputed"], [65, "disputed"]]);
   const friendlyNymph = enemyRecords.find((entry) => entry.id === "enemy.friendly-nymph");
   assert.ok(friendlyNymph?.sourceIds.includes("ffwiki-nymph"));
   for (const [field, value] of [["level", 9], ["MP", 344], ["EXP", 0], ["Gil", 0]]) {

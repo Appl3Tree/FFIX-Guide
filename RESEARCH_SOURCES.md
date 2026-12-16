@@ -1,3 +1,7 @@
+## Friendly Yeti MP reconciliation (2026-12-16)
+
+- Drslice's direct Friendly Yeti table reports 65 MP, while GameFAQs, Final Fantasy Wiki, and OpaTil report 265. Both form-specific values are modeled as disputed; no hostile-form, reward, or release behavior is inferred.
+
 ## Friendly Mu and Garuda HP reconciliation (2026-12-16)
 
 - OpaTil's directly read Friendly Creature stat list reports 65,535 HP for Friendly Mu and Friendly Garuda. Added these only as disputed alternatives to Mu's Final Fantasy Wiki 78/Jinsoku 0 and Garuda's RPGClassics/Final Fantasy Wiki 6,583.

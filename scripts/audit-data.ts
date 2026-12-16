@@ -11108,6 +11108,9 @@ if (!friendlyYeti || friendlyYeti.kind !== "friendly" ||
   !hasDisputedStatValues(friendlyYeti, "HP", [246, 65535]) ||
   !friendlyYeti.stats.find((stat) => stat.field === "HP" && stat.value === 246)?.sourceIds.includes("drslice-friendly-yeti") ||
   !friendlyYeti.stats.find((stat) => stat.field === "HP" && stat.value === 65535)?.sourceIds.includes("opatil-friendly-creature-stats") ||
+  !hasDisputedStatValues(friendlyYeti, "MP", [265, 65]) ||
+  !friendlyYeti.stats.find((stat) => stat.field === "MP" && stat.value === 265)?.sourceIds.includes("opatil-friendly-creature-stats") ||
+  !friendlyYeti.stats.find((stat) => stat.field === "MP" && stat.value === 65)?.sourceIds.includes("drslice-friendly-yeti") ||
   friendlyYeti.stats.some((stat) => stat.sourceIds.includes("gamefaqs-enemy-list-71891")) ||
   !friendlyYeti.stats.some((stat) => stat.field === "AP" && stat.value === 20) || friendlyYeti.steals.length !== 0 || friendlyYeti.drops.length !== 0 ||
   !friendlyYeti.routeObjectiveIds.includes("disc-2.conde-petie-mountain-path.friendly-yeti") ||

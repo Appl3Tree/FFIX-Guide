@@ -2,6 +2,8 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** No owner setup changed. Added an archived published source boundary only; no gameplay, FFIX, or CrossOver access occurred.
 
+**Latest B04 Friendly Yeti MP reconciliation (2026-12-16):** No owner setup changed. Structured direct published source conflict only; no FFIX, CrossOver, or gameplay access occurred.
+
 **Latest B04 Friendly Mu/Garuda HP reconciliation (2026-12-16):** No owner setup changed. Applied existing published friendly-form evidence only; no FFIX, CrossOver, or gameplay access occurred.
 
 **Latest B04 Friendly Creature HP reconciliation (2026-12-16):** No owner setup changed. Compared direct published friendly-form tables only; the owner did not install or launch FFIX or CrossOver, and no gameplay occurred.
