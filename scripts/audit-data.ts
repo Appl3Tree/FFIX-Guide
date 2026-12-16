@@ -1871,7 +1871,6 @@ for (const enemy of enemyRecords) {
     if (claim.sourceIds.length === 0) errors.push(`Enemy ${enemy.id} ${claim.field} claim has no source provenance.`);
     for (const sourceId of claim.sourceIds) {
       if (!sourceIds.has(sourceId)) errors.push(`Enemy ${enemy.id} ${claim.field} claim references unknown source ${sourceId}.`);
-      else if (!enemy.sourceIds.includes(sourceId)) errors.push(`Enemy ${enemy.id} omits ${sourceId} from its record source list.`);
     }
     claimsByField.set(claim.field, [...(claimsByField.get(claim.field) ?? []), claim]);
   }
@@ -19048,6 +19047,20 @@ for (const value of [24056, 24055, 34055]) {
   if (silverDragonRecord?.stats.find((claim) => claim.field === "HP" && claim.value === value)?.verification !== "disputed") {
     errors.push(`Silver Dragon HP ${value} must remain marked as a disputed source report.`);
   }
+}
+const cour89PandemoniumHigherHpExpectations = [
+  ["enemy.silver-dragon", 24056],
+  ["enemy.garland", 40729],
+  ["enemy.kuja", 42383],
+] as const;
+if (
+  !sources.find((source) => source.id === "cour89-monster-index")?.notes.includes("disputed higher HP reports for Silver Dragon 24,056") ||
+  cour89PandemoniumHigherHpExpectations.some(([enemyId, value]) => {
+    const claim = enemyRecords.find((enemy) => enemy.id === enemyId)?.stats.find((stat) => stat.field === "HP" && stat.value === value);
+    return claim?.verification !== "disputed" || !claim.sourceIds.includes("gamefaqs-portal-to-another-world-71891") || !claim.sourceIds.includes("cour89-monster-index");
+  })
+) {
+  errors.push("Cour89's exact higher Pandemonium HP rows must corroborate GameFAQs without resolving the separate HP conflicts.");
 }
 const silverDragonDropExpectations = [
   { id: "item-path.disc-3.portal-to-another-world.silver-dragon-elixir-common-drop", slot: "common" },

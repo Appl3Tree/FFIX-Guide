@@ -1284,6 +1284,15 @@ test("Final Fantasy Wiki cross-checks Pandemonium's Shell Dragon/Silver Dragon/G
       assert.ok(slot.sourceIds.includes(sourceId), `${enemyId} ${slot.slot} omits ${sourceId}`);
     }
   }
+  for (const [enemyId, value] of [["enemy.silver-dragon", 24056], ["enemy.garland", 40729], ["enemy.kuja", 42383]]) {
+    const claim = enemyRecords.find((entry) => entry.id === enemyId)?.stats.find((entry) => entry.field === "HP" && entry.value === value);
+    assert.equal(claim?.verification, "disputed", `${enemyId} higher HP remains disputed`);
+    assert.ok(claim?.sourceIds.includes("gamefaqs-portal-to-another-world-71891"));
+    assert.ok(claim?.sourceIds.includes("cour89-monster-index"));
+  }
+  for (const enemyId of ["enemy.silver-dragon", "enemy.garland", "enemy.kuja"]) {
+    assert.ok(!enemyRecords.find((entry) => entry.id === enemyId)?.sourceIds.includes("cour89-monster-index"), `${enemyId} does not present stat-only Cour89 evidence as loot provenance`);
+  }
 });
 test("Final Fantasy Wiki cross-checks Memoria and final-battle core stats while preserving HP/Gil disagreements and absent fields", () => {
   const crossChecks = [

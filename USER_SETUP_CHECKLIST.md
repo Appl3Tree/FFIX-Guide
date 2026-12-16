@@ -1,3 +1,5 @@
+**Latest B04 Cour89 Pandemonium HP cross-check (2026-12-15):** No owner setup changed. Compared published source tables only; no gameplay, FFIX, or CrossOver access occurred.
+
 **Latest B01 Disc IV Mognet-chain cross-check (2026-12-15):** No owner setup changed. Added an archived published route cross-check for the named letter-chain transitions; no gameplay, FFIX, or CrossOver access occurred.
 
 **Dali aerial-route provenance correction (2026-12-15):** No owner setup changed. Archived source inspection removed an unsupported route attribution; no gameplay, FFIX, or CrossOver access occurred.

@@ -4804,7 +4804,7 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
     stats: [
       { field: "level", value: 58, sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "ffwiki-silver-dragon"], verification: "cross-checked" },
       ...crossCheckedStats([["MP", 9999], ["EXP", 0], ["AP", 13], ["Gil", 5240]], ["gamefaqs-portal-to-another-world-71891", "ffwiki-silver-dragon"]),
-      { field: "HP", value: 24056, sourceIds: ["gamefaqs-portal-to-another-world-71891"], verification: "disputed" },
+      { field: "HP", value: 24056, sourceIds: ["gamefaqs-portal-to-another-world-71891", "cour89-monster-index"], verification: "disputed" },
       { field: "HP", value: 24055, sourceIds: ["jegged-pandemonium", "ffwiki-silver-dragon"], verification: "disputed" },
       { field: "HP", value: 34055, sourceIds: ["elitegrindlab-pandemonium"], verification: "disputed" },
     ],
@@ -4848,7 +4848,7 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
     stats: [
       { field: "level", value: 62, sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium", "ffwiki-garland-boss"], verification: "cross-checked" },
       ...crossCheckedStats([["MP", 9999], ["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-portal-to-another-world-71891", "ffwiki-garland-boss"]),
-      { field: "HP", value: 40729, sourceIds: ["gamefaqs-portal-to-another-world-71891"], verification: "disputed" },
+      { field: "HP", value: 40729, sourceIds: ["gamefaqs-portal-to-another-world-71891", "cour89-monster-index"], verification: "disputed" },
       { field: "HP", value: 40728, sourceIds: ["jegged-pandemonium", "elitegrindlab-pandemonium", "ffwiki-garland-boss"], verification: "disputed" },
       { field: "HP", value: 50728, sourceIds: ["elitegrindlab-pandemonium"], verification: "disputed" },
     ],
@@ -4890,7 +4890,7 @@ const pandemoniumEnemyRecords: EnemyRecord[] = [
     stats: [
       { field: "level", value: 64, sourceIds: ["gamefaqs-portal-to-another-world-71891", "jegged-pandemonium", "elitegrindlab-pandemonium", "ffwiki-kuja-boss"], verification: "cross-checked" },
       ...crossCheckedStats([["MP", 9999], ["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-portal-to-another-world-71891", "ffwiki-kuja-boss"]),
-      { field: "HP", value: 42383, sourceIds: ["gamefaqs-portal-to-another-world-71891"], verification: "disputed" },
+      { field: "HP", value: 42383, sourceIds: ["gamefaqs-portal-to-another-world-71891", "cour89-monster-index"], verification: "disputed" },
       { field: "HP", value: 42382, sourceIds: ["jegged-pandemonium", "elitegrindlab-pandemonium", "ffwiki-kuja-boss"], verification: "disputed" },
       { field: "HP", value: 52382, sourceIds: ["elitegrindlab-pandemonium"], verification: "disputed" },
     ],

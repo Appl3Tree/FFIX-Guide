@@ -1,3 +1,5 @@
+**Latest B04 Cour89 Pandemonium HP cross-check (2026-12-15):** Added Cour89 numbered-index corroboration to the three GameFAQs higher HP alternatives in Pandemonium: Silver Dragon 24,056, Garland 40,729, and Kuja 42,383. All remain `disputed`; no alternative HP report, platform scope, or strategy was collapsed.
+
 **Latest B01 Disc IV Mognet-chain cross-check (2026-12-15):** Added Flactem's archived eight-stage Invincible endgame-cleanup guide to the seven Disc IV Mognet letter-chain transitions. It independently routes Alexandria/Kupo → Burmecia/Atla → Black Mage Village/Mogryo → Ipsen/Kumool → Fossil Roo/Mois → Daguerreo/Noggy → Alexandria/Kupo/Ruby. The source is intentionally excluded from the modeled Mognet Central-to-Invincible rejoin.
 
 **Dali aerial-route provenance correction (2026-12-15):** Removed RPGClassics from the Hilda Garde III Dali detour/rejoin after archived contiguous text showed Dali belongs to the earlier Treno/Card Tournament branch and its airship rejoin follows Alexandria Ruins. GameFAQs remains the sole published source for the later Dali flight-window route and Gil-loop details.

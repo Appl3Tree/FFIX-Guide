@@ -1,3 +1,9 @@
+## Pandemonium higher-HP conflict cross-check (2026-12-15)
+
+- Cour89's numbered monster index lists Silver Dragon 24,056 HP (#159), Garland 40,729 (#160), and Kuja 42,383 (#161), exactly matching GameFAQs' higher alternatives.
+- Added Cour89 only to those matching alternatives. Jegged/Final Fantasy Wiki continue to report 24,055/40,728/42,382 and EliteGrindLab separately reports 34,055/50,728/52,382; all alternatives remain disputed.
+- Cour89 labels PS4/Switch/Xbox One/Steam/iOS/Android coverage. This comparison is published-source evidence, not direct gameplay or proof that those releases share every original-PlayStation value.
+
 ## Disc IV Mognet-chain route cross-check (2026-12-15)
 
 - Flactem's archived “The Invincible and Endgame Cleanup” page lays out eight ordered Disc IV Mognet actions: Alexandria/Kupo; Burmecia/Atla; Black Mage Village/Mogryo; Ipsen's Castle/Kumool; Fossil Roo/Mois; Daguerreo/Noggy; Alexandria/Kupo and Ruby; then Mognet Central/Artemicion.

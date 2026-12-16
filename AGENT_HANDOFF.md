@@ -2,11 +2,12 @@
 
 - **As of:** 2026-12-05
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Flactem Disc IV Mognet chain cross-check (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 870 sources)
+- **Latest content/QA milestone:** Cour89 Pandemonium HP conflict cross-check (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 870 sources)
+
+**Latest B04 Cour89 Pandemonium HP cross-check (2026-12-15):** Cour89's numbered index independently matches GameFAQs' disputed higher HP reports for Silver Dragon (24,056), Garland (40,729), and Kuja (42,383). The conflicting 24,055/40,728/42,382 and EliteGrindLab higher alternatives remain separate disputed claims. Cour89 labels current non-PlayStation platforms, so this is source-reported cross-platform comparison—not verified release parity or gameplay.
 
 **Latest B01 Disc IV Mognet-chain cross-check (2026-12-15):** Added Flactem's independently published eight-stage Invincible endgame-cleanup route to all seven named Disc IV Mognet transitions—from Alexandria/Kupo through Burmecia, Black Mage Village, Ipsen's Castle, Fossil Roo, Daguerreo, and back to Alexandria/Ruby. It is not cited for the modeled Mognet Central-to-Invincible rejoin because its guide does not expressly describe that boarding transition. Archived source review only; live-release behavior remains unverified.
 
-**Dali aerial-route provenance correction (2026-12-15):** Removed an unsupported RPGClassics attribution from the Hilda Garde III Dali return and rejoin. The archived contiguous text places Dali in the earlier Disc III Treno/Card Tournament branch; its later Hilda Garde III rejoin follows Alexandria Ruins. GameFAQs remains the sole source for this later Dali airship route and its Wrists/Cotton Robe details.
 
 ## Goal and constraints
 

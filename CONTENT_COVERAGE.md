@@ -1,3 +1,5 @@
+**Latest B04 Cour89 Pandemonium HP cross-check (2026-12-15):** Three previously single-source higher Pandemonium HP alternatives now have exact Cour89 support. Conflicts remain explicit; total sources remain 870 and no direct gameplay or version-parity claim was added.
+
 **Latest B01 Disc IV Mognet-chain cross-check (2026-12-15):** All seven named Disc IV Mognet transitions gained an independent archived route source, while the unsupported modeled Invincible rejoin remains GameFAQs-only. Total sources: 870; no release-parity claim added.
 
 **Dali aerial-route provenance correction (2026-12-15):** The Hilda Garde III Dali detour/rejoin remains single-source. Archived contiguous RPGClassics text does not support this later route; it places Dali in the prior Disc III Treno/Card Tournament branch. Total sources: 869; no coverage total was widened.
