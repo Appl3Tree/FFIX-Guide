@@ -12642,6 +12642,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "rpgclassics-friendly-monsters",
       "cour89-friendly-mu",
       "jinsoku-friendly-mu",
+      "opatil-friendly-creature-stats",
       "ffwiki-mu"
     ],
     "encounterIds": [
@@ -12698,7 +12699,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "flactem-friendly-monsters",
       "jegged-friendly-monsters",
       "rpgclassics-friendly-monsters",
-      "ffwiki-garuda-ix"
+      "ffwiki-garuda-ix",
+      "opatil-friendly-creature-stats"
     ],
     "encounterIds": [
       "encounter.mist-continent-disc-1-2.popos-heights",

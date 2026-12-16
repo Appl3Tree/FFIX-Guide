@@ -1,3 +1,8 @@
+## Friendly Mu and Garuda HP reconciliation (2026-12-16)
+
+- OpaTil's directly read Friendly Creature stat list reports 65,535 HP for Friendly Mu and Friendly Garuda. Added these only as disputed alternatives to Mu's Final Fantasy Wiki 78/Jinsoku 0 and Garuda's RPGClassics/Final Fantasy Wiki 6,583.
+- Its template reward rows do not supply ordinary loot provenance; no hostile-form, direct gameplay, or release-parity claim follows.
+
 ## Friendly Creature HP reconciliation (2026-12-16)
 
 - Drslice's directly read individual Friendly Ladybug, Yeti, Nymph, and Ghost records distinguish each from its hostile form and report 244/246/463/347 HP respectively.

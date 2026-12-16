@@ -9065,7 +9065,7 @@ const disc3MistContinentEnemyRecords: EnemyRecord[] = [
       encounterIds: ["encounter.nolrich-heights.friendly-mu"],
       stats: [
         ...crossCheckedStats([["level", 2]], ["gamefaqs-monster-list-20490", "ffwiki-mu"]),
-        ...sourcedStats([["HP", 78]], ["ffwiki-mu"]),
+        { field: "HP", value: 78, sourceIds: ["ffwiki-mu"], verification: "disputed" }, { field: "HP", value: 0, sourceIds: ["jinsoku-friendly-mu"], verification: "disputed" }, { field: "HP", value: 65535, sourceIds: ["opatil-friendly-creature-stats"], verification: "disputed" },
         ...crossCheckedStats([["MP", 186], ["EXP", 0]], ["gamefaqs-monster-list-20490", "ffwiki-mu"]),
         ...crossCheckedStats([["AP", 10]], ["gamefaqs-monster-list-20490", "rpgclassics-friendly-monsters"]),
         ...crossCheckedStats([["Gil", 0]], ["gamefaqs-monster-list-20490", "ffwiki-mu"]),
@@ -9078,9 +9078,9 @@ const disc3MistContinentEnemyRecords: EnemyRecord[] = [
       routeObjectiveIds: [friendlyCreatureObjectiveIdsByEnemyId["enemy.friendly-mu"]],
       notes: [
         "The PAL Monster List gives Level 2, 186 MP, 10 AP, and no HP value. It lists the Friendly Mu at Nolrich Heights on Disc III; the original route places the first optional meeting between the Ice Cavern and Dali.",
-        "Cour89 corroborates Level 2, 186 MP, 0 EXP, and 0 Gil but leaves HP blank. Final Fantasy Wiki's #166 table supplies 78 HP and matches the other four fields. Jinsoku instead prints HP 0 and MP 265, so 78 HP remains disputed single-source and 186 MP remains cross-checked without merging its contradictory row. The exact 10 AP/Ore reward is cross-checked by the older Monster List and RPGClassics' Friendly Monsters table.",
+        "HP is disputed: Final Fantasy Wiki lists 78, Jinsoku lists 0, and OpaTil lists 65,535; Cour89 leaves HP blank. The exact 10 AP/Ore reward is cross-checked by the older Monster List and RPGClassics' Friendly Monsters table.",
       ],
-    }, iceCavernChapterId, [...friendlyMuSources, "rpgclassics-friendly-monsters", "cour89-friendly-mu", "jinsoku-friendly-mu", "ffwiki-mu"]),
+    }, iceCavernChapterId, [...friendlyMuSources, "rpgclassics-friendly-monsters", "cour89-friendly-mu", "jinsoku-friendly-mu", "opatil-friendly-creature-stats", "ffwiki-mu"]),
 
     kind: "friendly",
     versionScope: "Original PlayStation Friendly Creature route data; release and region parity have not been audited.",
@@ -9121,7 +9121,7 @@ const disc3MistContinentEnemyRecords: EnemyRecord[] = [
       stats: [
         ...crossCheckedStats([["level", 42], ["MP", 1570], ["EXP", 0], ["Gil", 0]], ["gamefaqs-monster-list-20490", "ffwiki-garuda-ix"]),
         ...crossCheckedStats([["AP", 40]], ["gamefaqs-monster-list-20490", "rpgclassics-friendly-monsters"]),
-        ...crossCheckedStats([["HP", 6583]], ["rpgclassics-bestiary-c-g", "ffwiki-garuda-ix"]),
+        { field: "HP", value: 6583, sourceIds: ["rpgclassics-bestiary-c-g", "ffwiki-garuda-ix"], verification: "disputed" }, { field: "HP", value: 65535, sourceIds: ["opatil-friendly-creature-stats"], verification: "disputed" },
       ],
       steals: [],
       drops: [],
@@ -9129,8 +9129,8 @@ const disc3MistContinentEnemyRecords: EnemyRecord[] = [
       blueMagic: [],
       strategies: [{ title: "Give a Lapis Lazuli and keep the Diamond", detail: "Friendly Garuda rewards a Diamond and 40 AP for a Lapis Lazuli. Reserve the Diamond for Friendly Yan; do not confuse this exchange with the ordinary Garuda battle.", sourceIds: friendlyGarudaSources }],
       routeObjectiveIds: [friendlyCreatureObjectiveIdsByEnemyId["enemy.friendly-garuda"]],
-      notes: ["The PAL Monster List gives Level 42, 1,570 MP, and 40 AP but prints HP as blank. RPGClassics' friendly reward table independently corroborates the exact 40 AP/Lapis Lazuli exchange; its bestiary and Final Fantasy Wiki corroborate 6,583 HP, and the wiki also corroborates Level/MP/EXP/Gil while omitting AP from its stat box."],
-    }, aerialExplorationChapterId, [...friendlyGarudaSources, "rpgclassics-friendly-monsters", "ffwiki-garuda-ix"]),
+      notes: ["The PAL Monster List gives Level 42, 1,570 MP, and 40 AP but prints HP as blank. RPGClassics' friendly reward table independently corroborates the exact 40 AP/Lapis Lazuli exchange; its bestiary and Final Fantasy Wiki corroborate 6,583 HP, while OpaTil lists 65,535. Both HP claims remain disputed and no ordinary loot or release behavior is inferred."],
+    }, aerialExplorationChapterId, [...friendlyGarudaSources, "rpgclassics-friendly-monsters", "ffwiki-garuda-ix", "opatil-friendly-creature-stats"]),
     kind: "friendly",
     versionScope: "Original PlayStation Friendly Creature route data; release and region parity have not been audited.",
   },

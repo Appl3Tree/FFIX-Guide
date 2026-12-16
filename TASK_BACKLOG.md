@@ -2,6 +2,8 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** Registered the archived FFSKY/Etoh-21 route and surfaced its explicit optional-ATE skip instruction as route-specific compatibility evidence. Its goal is only the under-12-hour sword; do not treat it as a full-ATE incompatibility proof or an alternate stat-path schedule.
 
+**Latest B04 Friendly Mu/Garuda HP reconciliation (2026-12-16):** Added OpaTil's 65,535-HP friendly-form alternatives only. Friendly Mu preserves 78/0/65,535; Friendly Garuda preserves 6,583/65,535. Do not import template drops or hostile data.
+
 **Latest B04 Friendly Creature HP reconciliation (2026-12-16):** Drslice supports Friendly Ladybug/Yeti/Nymph/Ghost 244/246/463/347 HP; OpaTil’s same-page friendly rows report 65,535 for all four. Keep each conflict explicit; exclude hostile forms and template reward rows. Friendly Yeti’s Drslice 65 MP remains unmodeled counterevidence.
 
 **Latest B04 Cour89 Crash Site Baku cross-check (2026-12-16):** Cour89 independently corroborates the later Baku 202-HP form and all matching core stats. No separate source supports the GameFAQs walkthrough’s approximate 160 HP for Crash Site Baku or opening Masked Man, so both remain disputed; Cour89’s 100%/High ordered items do not replace GameFAQs rarity labels.

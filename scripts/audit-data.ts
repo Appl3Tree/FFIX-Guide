@@ -14295,7 +14295,9 @@ if (
   || !ordinaryGaruda.encounterIds.includes(disc3PoposPool?.id ?? "")
   || !friendlyGaruda
   || friendlyGaruda.kind !== "friendly"
-  || !friendlyGaruda.stats.some((claim) => claim.field === "HP" && claim.value === 6583 && claim.verification === "cross-checked" && ["rpgclassics-bestiary-c-g", "ffwiki-garuda-ix"].every((sourceId) => claim.sourceIds.includes(sourceId)))
+  || !hasDisputedStatValues(friendlyGaruda, "HP", [6583, 65535])
+  || !friendlyGaruda.stats.some((claim) => claim.field === "HP" && claim.value === 6583 && ["rpgclassics-bestiary-c-g", "ffwiki-garuda-ix"].every((sourceId) => claim.sourceIds.includes(sourceId)))
+  || !friendlyGaruda.stats.some((claim) => claim.field === "HP" && claim.value === 65535 && claim.sourceIds.includes("opatil-friendly-creature-stats"))
   || !friendlyGaruda.routeObjectiveIds.includes("disc-3.aerial-exploration.garuda")
   || !sources.find((source) => source.id === "gamefaqs-monster-list-20490")?.notes.includes("[Mst2]")
   || !sources.find((source) => source.id === "rpgclassics-bestiary-c-g")?.notes.includes("6,583 HP")
