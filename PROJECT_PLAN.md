@@ -1,4 +1,4 @@
-**Latest B01 Dali aerial return/rejoin cross-check (2026-12-05):** RPGClassics independently corroborates the original-PlayStation Hilda Garde III route from Dali back to the airship. The modeled optional return and rejoin now have two direct route sources; GameFAQs alone remains responsible for the Wrists/Cotton Robe Gil-loop details. Route tests pass 28/28; audit: 0 errors, 191 warnings.
+**Dali aerial-route provenance correction (2026-12-15):** Archived contiguous RPGClassics text places the Dali visit before the Alexandria sequence in the Disc III Treno/Card Tournament branch; its Hilda Garde III rejoin follows Alexandria Ruins. Removed the unsupported RPGClassics citation from the later Hilda Garde III Dali detour/rejoin. GameFAQs remains the sole later-route source.
 
 **Latest B06/B09 Trident/Six Dragons conflict UI (2026-12-05):** The catalog's sole single-source equipment-ability claim now carries structured conflict metadata rendered in both item and ability references. Jegged's Trident claim remains visible, but Heavy Lance is explicitly recommended from four matching tables. Production browser review passed with no overflow.
 

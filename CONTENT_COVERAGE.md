@@ -1,4 +1,4 @@
-**Latest B01 Dali aerial return/rejoin cross-check (2026-12-05):** The Hilda Garde III Dali detour and rejoin now have two direct original-PlayStation route sources. This closes the route provenance gap without widening the single-source Wrists/Cotton Robe strategy claim or asserting modern-release parity. Total sources: 869; audit: 0 errors, 191 warnings.
+**Dali aerial-route provenance correction (2026-12-15):** The Hilda Garde III Dali detour/rejoin remains single-source. Archived contiguous RPGClassics text does not support this later route; it places Dali in the prior Disc III Treno/Card Tournament branch. Total sources: 869; no coverage total was widened.
 
 **Latest B06/B09 Trident/Six Dragons conflict UI (2026-12-05):** All 422 equipment-ability claims now expose coverage in the Ability reference; the sole single-source conflict has an explicit visible warning and Heavy Lance route recommendation in both ability and item views. Browser review found no overflow. Total sources: 869; audit: 0 errors, 191 warnings.
 

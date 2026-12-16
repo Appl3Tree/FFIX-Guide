@@ -1,8 +1,8 @@
-## Hilda Garde III Dali return/rejoin cross-check (2026-12-05)
+## Hilda Garde III Dali return/rejoin provenance correction (2026-12-15)
 
-- RPGClassics' original-PlayStation Disc III walkthrough independently routes the player back to Dali and then explicitly back to the Hilda Garde III before continuing.
-- Use RPGClassics for the optional-return/rejoin topology only. GameFAQs remains the direct source for buying Wrists and synthesizing/selling Cotton Robes in this later free-flight window; Jegged's Dali evidence is from the earlier Treno branch or general Cotton Robe opportunities.
-- No gameplay, current-release access, or cross-version parity was verified.
+- The archived contiguous RPGClassics Disc III walkthrough places its “return to Dali” instruction in the Treno/Card Tournament sequence, followed by a return to the Treno card stadium.
+- Its later “return to the Hilda Garde 3” instruction follows the Alexandria Ruins rubble sweep and leads to Daguerreo. It cannot corroborate the later Hilda Garde III Dali return or rejoin.
+- Removed this source from both Dali aerial edges. GameFAQs remains the sole published source for the later free-flight Dali route and Wrists/Cotton Robe strategy; current-release behavior remains unverified.
 
 ## Trident and Six Dragons visible conflict handling (2026-12-05)
 

@@ -1,4 +1,4 @@
-**Latest B01 Dali aerial return/rejoin cross-check (2026-12-05):** Added RPGClassics' original-PlayStation Disc III route to the modeled Hilda Garde III Dali optional return and airship rejoin. Scope remains exact: RPGClassics supports the Dali/airship route, while GameFAQs supplies Wrists and the Cotton Robe money loop. Focused route tests, audit, typecheck, and lint pass.
+**Dali aerial-route provenance correction (2026-12-15):** Removed RPGClassics from the Hilda Garde III Dali detour/rejoin after archived contiguous text showed Dali belongs to the earlier Treno/Card Tournament branch and its airship rejoin follows Alexandria Ruins. GameFAQs remains the sole published source for the later Dali flight-window route and Gil-loop details.
 
 **Latest B06/B09 Trident/Six Dragons conflict UI (2026-12-05):** Extended generated ability claim records with verification/conflict metadata and surfaced the Trident disagreement in both lazy Reference indexes. Search and expanded disclosures show Heavy Lance as the route-planning source while preserving Jegged's single-source claim. Production build/browser review and focused tests pass.
 

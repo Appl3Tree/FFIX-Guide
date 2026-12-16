@@ -362,22 +362,6 @@ test("Alexandria's ruined-town sweep has two direct Blue Narciss rejoin sources"
   assert.ok(section.sourceIds.includes("gamerguides-side-questing-2"));
 });
 
-test("Dali's Hilda Garde III return and rejoin have an independent original-PlayStation route", () => {
-  const detour = gameRouteEdges.find((edge) => edge.id === "detour.aerial-dali-cotton-robe");
-  const rejoin = gameRouteEdges.find((edge) => edge.id === "detour.aerial-dali-rejoin");
-  const rpgClassics = sources.find((entry) => entry.id === "rpgclassics-disc-3-walkthrough");
-
-  assert.ok(detour);
-  assert.ok(rejoin);
-  assert.equal(detour.relationship, "optional-return");
-  assert.equal(rejoin.relationship, "rejoin");
-  assert.ok(detour.sourceIds.includes("rpgclassics-disc-3-walkthrough"));
-  assert.ok(rejoin.sourceIds.includes("rpgclassics-disc-3-walkthrough"));
-  assert.match(detour.summary, /does not describe this Gil loop or identify Wrists/);
-  assert.match(rejoin.summary, /independently document this airship rejoin/);
-  assert.match(rpgClassics.notes, /return to Dali and then return to the airship/);
-  assert.match(rpgClassics.notes, /not GameFAQs' Wrists\/Cotton Robe Gil-loop details/);
-});
 
 test("the Oeilvert and Desert Palace route preserves the sourced party split order", () => {
   const splitGate = gameRouteEdges.find((edge) => edge.id === "story.picking-up-the-trail-to-forgotten-continent");
