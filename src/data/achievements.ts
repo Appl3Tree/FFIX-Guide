@@ -114,6 +114,62 @@ const steamAchievementSource = [
   { id: "let-the-bodies-hit-the-floor-iii", name: "Let the Bodies Hit the Floor III", criteria: "Defeat 10000 enemies." },
 ] as const;
 
+const comprehensiveAchievementGuideSourceIds = ["jegged-achievements", "steam-all-achievements-guide"];
+
+const achievementTriggerNotes: Record<string, string> = {
+  "getting-emotional": "Zidane's forced Trance at the opening Prison Cage battle supplies the first guaranteed trigger; no grind or optional setup is required.",
+  "a-round-of-applause": "Score at least 80 impressed nobles during the opening sword fight for the achievement. Retry before leaving the performance; score 100 and speak to Brahne as Steiner if also preserving the first Moonstone route.",
+  "its-all-in-the-cards-i": "Win one Tetra Master match against any available player. This is cumulative account progress within the save and has no unique opponent requirement.",
+  "going-for-the-gold": "Catch one randomly spawned Golden Frog at any Qu's Marsh. Catching it slows later frog population recovery, so reload after the unlock or leave later Golden Frogs with one male and one female when optimizing Frog Wrangler.",
+  "bring-on-the-thunder": "Equip a Peridot to teach Dagger Ramuh, then summon Ramuh in battle. The Pinnacle Rocks story sequence provides the first routed Peridot opportunity.",
+  "peek-a-boo": "During Fossil Roo mining, strike the loose wall beside the miner to free Kuppo. Complete it before leaving the one-way Fossil Roo route.",
+  "take-to-the-skies": "This story achievement unlocks when the Hilda Garde III becomes controllable on Disc III; no optional action is required.",
+  "out-of-harms-way": "During Cleyra's evacuation choose Right, Left, Right, then Not Yet. The sequence is one-time and must be completed before the settlement is destroyed.",
+  "surfs-up": "Equip an Aquamarine to teach Dagger Leviathan, then summon Leviathan in battle. The Battle of the Iifa Tree story route supplies the gem.",
+  "putting-out-the-fire": "Defeat Maliris in Memoria. This is a required Disc IV boss trigger; steal its one-time equipment before winning if following the completion route.",
+  "gone-with-the-winds": "Defeat Tiamat in Memoria. This is a required Disc IV boss trigger; steal its one-time equipment before winning if following the completion route.",
+  "all-washed-up": "Defeat Kraken in Memoria. This is a required Disc IV boss trigger; steal its one-time equipment before winning if following the completion route.",
+  "hitting-rock-bottom": "Defeat Lich in Memoria. This is a required Disc IV boss trigger and precedes the Excalibur II pickup window.",
+  "its-all-in-the-cards-ii": "Accumulate 10 Tetra Master wins. Repeatable players count, so no tournament victory or unique opponent is required.",
+  "the-dim-mak": "Equip Dark Matter to teach Dagger Odin, then summon Odin in battle. The Treno auction route supplies Dark Matter.",
+  "alls-well-that-ends-well": "Defeat the final bosses and complete the ending sequence. This is the normal story-completion trigger.",
+  "auctioneer": "Win 10 auctions at Treno. Leaving and re-entering refreshes the offered lots; the criterion counts successful purchases, not ten distinct permanent inventory items.",
+  "the-ultimate-flute": "Collect the hidden Angel Flute in Memoria's Past Room near the ruined Alexandria image before leaving the final dungeon route.",
+  "the-ultimate-claws": "Collect the hidden Rune Claws in Memoria after Tiamat, searching left before advancing to the next screen.",
+  "wolf-in-mogs-clothing": "Equip Ribbon to teach Eiko Madeen, then summon Madeen in battle. The Lost Continent route supplies the first routed Ribbon learning opportunity.",
+  "the-ultimate-mace": "Collect the hidden Mace of Zeus on the platform immediately before Lich in Memoria.",
+  "skip-to-my-lou": "Complete 100 consecutive rope jumps. The minigame is available in opening Alexandria and returns at the bell tower after Alexandria's destruction.",
+  "end-of-the-road": "Raise any one character to level 99. This is a cumulative level target with no chapter cutoff; use repeatable late-game encounters if still needed.",
+  "diggin-it": "Excavate all 24 Chocograph world-map treasure locations. Finding the chart alone is insufficient; open each corresponding world-map treasure.",
+  "close-but-no-cigar": "Collect the hidden Tower at the end of Memoria's Recollection room before advancing beyond its pickup screen.",
+  "earning-the-queens-favor": "Turn in enough Stellazzio coins to receive Queen Stella's first ten rewards. Ophiuchus and the final Hammer exchange are later steps, not required for this ten-reward trigger.",
+  "kains-legacy": "Collect Kain's Lance from its hidden chest in the early section of Memoria.",
+  "whats-your-sign": "Return all thirteen Stellazzio, find Ophiuchus after the twelfth exchange, and return it to Queen Stella to receive the Hammer. Do not synthesize the Hammer into Tin Armor before confirming any ending goal that needs it.",
+  "sword-of-kings": "Buy the four Treno auction key items, resell them to their Treno buyers so Magical Fingertip can appear, win that auction item, then trade it to the old man in Daguerreo for Excalibur.",
+  "my-little-airship": "Collect Moccha, Kirman, and the one-window Burman Coffee, give all three to Morrid before the Disc III cutoff, then collect the miniature Prima Vista in the Tantalus hideout.",
+  "your-lucky-day": "Pay 10 Gil at Dali Inn's color-fortune machine until it gives a Very Good Omen. The result is random and repeatable while the machine remains accessible.",
+  "one-nag-too-many": "Use the Moogle Flute on the world map 15 times without performing a save or Tent action until Moguo loses patience.",
+  "hail-to-the-king": "Complete 1,000 consecutive rope jumps and receive King of Jump Rope. Opening Alexandria and the later bell-tower setup provide the playable windows; a failed streak restarts the count.",
+  "firin-mah-lazer": "Obtain Pumice, teach Dagger Ark, then summon Ark in battle. Pumice is distinct from Pumice Piece; the routed source is Hades synthesis after Ozma's two Pumice Pieces.",
+  "well-lubricated": "Complete the late Mognet letter chain, learn that Ruby has the Superslick, and collect it from her in Alexandria before returning to Mognet Central.",
+  "the-one-ring": "Mine Madain's Ring in Fossil Roo. Search each mining area repeatedly; the reward is random and the Fossil Roo route is one-way.",
+  "back-online": "Complete the late Mognet chain, obtain Superslick from Ruby, and deliver it at Mognet Central to repair Artemicion's machine.",
+  "a-hunting-we-will-go": "Make Vivi win the Festival of the Hunt by allowing Zidane and Freya to be KO'd against Zaghnol after it appears in the Business District. Reload afterward if you prefer Freya's Coral Ring prize.",
+  "taking-the-black": "After completing the game, enter the Blackjack minigame from the post-ending title/menu input and play at least one hand.",
+  "driving-the-hard-bargain": "Buy all eight Stiltzkin bundles across Burmecia, Cleyra, Fossil Roo, Conde Petie Mountain Path, Alexandria, Oeilvert, Bran Bal, and late Alexandria. Each visit is a limited story window; an item already at 99 can block its bundle purchase.",
+  "follow-your-nose": "Raise Choco's beak to level 99 by digging in Chocobo's Forest, Lagoon, and Air Garden. The target is cumulative and has no single-run timer.",
+  "to-ozma-and-back": "Reach Chocobo's Air Garden and defeat Ozma. Completing the Friendly Creatures route weakens Ozma but is not itself the unlock trigger.",
+  "cracking-the-code": "On Disc IV visit Madain Sari with Dagger so Lani flees, return without Dagger or Amarant and speak to Lani twice, then alternate clockwise/counterclockwise laps of Eidolon Wall for nine chimes and inspect the Ifrit mural inscription.",
+  "dragon-lady": "Defeat the Disc IV Treno weapon-shop Behemoth using Dagger alone. Odin can end the battle immediately; the winning active character must be Dagger.",
+  "femme-fatales": "Form an active party of Quina plus Dagger, Freya, and Eiko at a free party-change point. Quina is required by the displayed criterion despite the party title.",
+  "the-ultimate-sword": "Reach the Terrace in Memoria and inspect the right-side pillar after Lich before the in-game timer reaches 12:00:00. The route is time-sensitive; published booster/timer behavior is platform-specific.",
+  "beach-bum": "Complete the Chocobo treasure route, receive Fat Chocobo's beach ability, then visit all 21 beaches and press Cancel at each shoreline.",
+  "beating-the-ragtime-blues": "Answer all 16 Ragtime Mouse questions correctly and trigger the final follow-up encounter. Wrong answers/timeouts can forfeit the all-correct route on that save; use the ordered answer checklist.",
+  "found-in-the-shuffle": "During Disc III Alexandria identify the correct Nero brother nine consecutive times. The game is available only during that return visit; a wrong choice resets the streak.",
+  "its-all-in-the-cards-iii": "Accumulate 100 Tetra Master wins. Repeatable players and Memoria opponents count; tournament completion is not required.",
+  "movie-critic": "View 79 eligible ATEs in one playthrough. Tutorial ATEs do not count and one Treno pair is mutually exclusive; follow the ordered 79-scene route because many triggers close when you change screens or advance the story.",
+};
+
 const steamAchievementGuideMap: Record<string, Pick<SteamAchievement, "guideObjectiveIds" | "guideChapterIds" | "guideNote" | "guideSourceIds" | "guideChecklist">> = {
   "a-round-of-applause": { guideObjectiveIds: ["disc-1.alexandria.swordfight.applause"] },
   "getting-emotional": { guideObjectiveIds: ["disc-1.evil-forest.getting-emotional"] },
@@ -256,7 +312,7 @@ const steamAchievementGuideMap: Record<string, Pick<SteamAchievement, "guideObje
   },
   "coming-together-i": {
     guideChapterIds: ["disc-4.final-preparations"],
-    guideNote: "Synthesize at any synthesis shop and track the cumulative total. The guide's full synthesis database is still being built.",
+    guideNote: "Synthesize 10 items across any synthesis shop visits. Cumulative across the playthrough with no single-chapter cutoff; see the Reference catalog for modeled synthesis recipes.",
   },
   "that-old-black-magic": {
     guideChapterIds: ["disc-4.final-preparations"],
@@ -305,7 +361,7 @@ const steamAchievementGuideMap: Record<string, Pick<SteamAchievement, "guideObje
   "the-dim-mak": { guideObjectiveIds: ["disc-3.card-tournament.dark-matter"] },
   "coming-together-ii": {
     guideChapterIds: ["disc-4.final-preparations"],
-    guideNote: "Synthesize at any synthesis shop and track the cumulative total. The guide's full synthesis database is still being built.",
+    guideNote: "Synthesize 30 items across any synthesis shop visits. Cumulative across the playthrough with no single-chapter cutoff; see the Reference catalog for modeled synthesis recipes.",
   },
   "a-healing-touch": {
     guideChapterIds: ["disc-4.final-preparations"],
@@ -377,13 +433,18 @@ const steamAchievementGuideMap: Record<string, Pick<SteamAchievement, "guideObje
   },
 };
 
-export const steamAchievements: SteamAchievement[] = steamAchievementSource.map((achievement) => ({
-  ...achievement,
-  objectiveId: `achievement.steam.${achievement.id}`,
-  sourceId: "steam-achievements",
-  corroboratingSourceIds: ["ffwiki-achievements-trophies"],
-  ...steamAchievementGuideMap[achievement.id],
-}));
+export const steamAchievements: SteamAchievement[] = steamAchievementSource.map((achievement) => {
+  const guide = steamAchievementGuideMap[achievement.id];
+  return {
+    ...achievement,
+    objectiveId: `achievement.steam.${achievement.id}`,
+    sourceId: "steam-achievements",
+    corroboratingSourceIds: ["ffwiki-achievements-trophies"],
+    ...guide,
+    guideNote: guide?.guideNote ?? achievementTriggerNotes[achievement.id],
+    guideSourceIds: [...new Set([...comprehensiveAchievementGuideSourceIds, ...(guide?.guideSourceIds ?? [])])],
+  };
+});
 
 const iosExcludedAchievementIds = new Set(["backstabber", "movie-critic"]);
 
@@ -501,7 +562,7 @@ const ps4Platinum: PlatformAchievement = {
   criteria: "Collect all trophies.",
   guideChapterIds: ["disc-4.the-final-battle"],
   guideNote: "The Platinum trophy is awarded automatically after earning the other 51 PS4 trophies.",
-  guideSourceIds: ["playstationtrophies-FFIX-list", "gamefaqs-achievements-71891"],
+  guideSourceIds: ["jegged-achievements", "playstationtrophies-FFIX-list", "gamefaqs-achievements-71891"],
   corroboratingSourceIds: ["ffwiki-achievements-trophies"],
 };
 

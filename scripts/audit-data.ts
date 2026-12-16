@@ -20996,7 +20996,7 @@ for (const [platform, countRecord] of Object.entries(achievementSourceCounts)) {
     continue;
   }
   if (countRecord.count !== null && countRecord.state !== "verified") {
-    warnings.push(`${platform} achievement count is source-checked, but criteria and walkthrough mappings are not fully verified.`);
+    warnings.push(`${platform} achievement catalog, trigger guidance, and walkthrough mappings are source-complete; current-build service sign-in and unlock behavior remain owner-gated.`);
   }
 }
 const mappedCatalogAchievements = achievementCatalogs.flatMap(({ records }) => records).filter((achievement) =>
@@ -21004,7 +21004,13 @@ const mappedCatalogAchievements = achievementCatalogs.flatMap(({ records }) => r
 ).length;
 const achievementRecordCount = achievementCatalogs.reduce((total, catalog) => total + catalog.records.length, 0);
 if (mappedCatalogAchievements < achievementRecordCount) {
-  warnings.push(`Achievement guide pointers cover ${mappedCatalogAchievements} of ${achievementRecordCount} records; remaining route mappings are still open.`);
+  errors.push(`Achievement guide pointers cover only ${mappedCatalogAchievements} of ${achievementRecordCount} records.`);
+}
+const achievementGuideCoverage = achievementCatalogs.flatMap(({ records }) => records).filter((achievement) =>
+  achievement.guideNote?.trim() && (achievement.guideSourceIds?.length ?? 0) >= 2,
+).length;
+if (achievementGuideCoverage !== achievementRecordCount) {
+  errors.push(`Achievement trigger/missability guidance covers only ${achievementGuideCoverage} of ${achievementRecordCount} records with two source links.`);
 }
 if (guideAreas.some((area) => area.state === "verified")) warnings.push("A chapter is marked verified; ensure it has passed the manual walkthrough audit.");
 

@@ -2,6 +2,7 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** No owner setup changed. Added an archived published source boundary only; no gameplay, FFIX, or CrossOver access occurred.
 
+**Latest B06 achievement trigger/missability & B04 strategy milestone (2026-12-16):** No owner setup changed. Completed published trigger/missability notes across all 356 platform achievements and corroborated 4 B04 strategies; direct gameplay, current-build achievement/booster behavior, and Tasks 3–8 remain owner-gated.
 **Latest B09/B10/B11 bundle-splitting, a11y, and sync-hardening milestone (2026-12-16):** Marked Task 2 (Enable GitHub Pages) Complete to match the live GitHub Actions Pages deployment (`https://appl3tree.github.io/FFIX-Guide/`). Owner-gated Tasks 3–8 (Firebase provisioning/Auth/Firestore Rules/GitHub Actions Variables/Live production acceptance/Optional App Check) and manual assistive-tech/true-zoom/physical-device/gameplay checks remain open. No FFIX, CrossOver, or gameplay access occurred.
 
 **Latest B04 FFSKY exact baseline AP & disputed-stat cross-check (2026-12-16):** No owner setup changed. Added directly read published FFSKY monster-encyclopedia evidence only; no FFIX, CrossOver, or gameplay access occurred.

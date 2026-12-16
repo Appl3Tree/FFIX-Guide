@@ -5980,7 +5980,7 @@ const ozmaEnemyRecords: EnemyRecord[] = [
     ],
     blueMagic: [],
     strategies: [
-      { title: "Complete Friendly Creatures before the fight", detail: "Finishing the creature quest makes Ozma physically reachable and changes its Shadow affinity from absorbing Shadow to being weak to it. The sidequest makes the fight easier but is not required to reach the Air Garden.", sourceIds: ["gamefaqs-ultimate-monster-71891"] },
+      { title: "Complete Friendly Creatures before the fight", detail: "Finishing the creature quest makes Ozma physically reachable and changes its Shadow affinity from absorbing Shadow to being weak to it. The sidequest makes the fight easier but is not required to reach the Air Garden.", sourceIds: ["gamefaqs-ultimate-monster-71891", "ffwiki-ozma"] },
       { title: "Choose an elemental and level-multiple strategy", detail: "Protect against Shadow and Holy and cover Curse's status effects. Caves of Narshe recommends Shadow/Holy absorption for key party members; the GameFAQs AI analysis advises at least one character nullify rather than absorb each element so Ozma keeps those attacks in its move pool. Caves advises avoiding levels divisible by four or five, RPGClassics advises avoiding multiples of five, while the GameFAQs sidequest guide recommends at least one multiple of four and exactly one multiple of five to broaden Ozma's move pool. These are source-specific tradeoffs, not a universal party-level target.", sourceIds: ["gamefaqs-ultimate-monster-71891", "cavesofnarshe-ozma", "rpgclassics-ozma"] },
       { title: "Finish the selected steals before attacking", detail: "Ozma can fill its ATB and act before a command when it is idle. Delay attacks until Zidane completes the selected steals; Dark Matter and Pumice Piece occupy its rare slots.", sourceIds: ["gamefaqs-ultimate-monster-71891"] },
       { title: "Do not rely on Slow for extra turns", detail: "Slow is listed as a vulnerability, but the GameFAQs AI analysis says Ozma can fill its ATB and act before a command when idle, making Slow of little value. Where possible, fit actions into its spell animation instead of treating Slow as a safety window.", sourceIds: ["gamefaqs-ultimate-monster-71891"] },
@@ -9293,10 +9293,10 @@ const targetEnemyRecords: EnemyRecord[] = [
       sourcedFact("attack", "Bio, Blind, Silence, Virus Powder, Osmose, and Reflect", ["ffwiki-ring-leader"], "Its counter can cast Osmose against magical attackers; Reflect may be used at the start."),
     ],
     blueMagic: [{ name: "Magic Hammer", command: "Eat", sourceIds: ["ffwiki-ring-leader", "cour89-ring-leader"], objectiveIds: ["disc-3.portal-to-another-world.pandemonium-blue-magic"] }],
-    strategies: [{ title: "Prepare for Virus Powder and exploit Wind", detail: "Wind exploits Ring Leader's weakness while Earth is nullified. If Virus Powder inflicts Virus, the Vaccine in its Uncommon steal slot is the direct remedy; Quina can learn Magic Hammer with Eat.", sourceIds: ["ffwiki-ring-leader"] }],
+    strategies: [{ title: "Prepare for Virus Powder and exploit Wind", detail: "Wind exploits Ring Leader's weakness while Earth is nullified. If Virus Powder inflicts Virus, the Vaccine in its Uncommon steal slot is the direct remedy; Quina can learn Magic Hammer with Eat.", sourceIds: ["ffwiki-ring-leader", "ffsky-monster-encyclopedia-r"] }],
     routeObjectiveIds: ["disc-3.portal-to-another-world.pandemonium-blue-magic"],
     notes: ["Jegged, IGN, Final Fantasy Wiki, and Cour89 corroborate all five modeled core stats, and Final Fantasy Wiki and Cour89 corroborate Magic Hammer Eat, all eight ordered steal/drop slots, and the 2–3 AP range (not collapsed to a scalar). Terra screen formations and encounter rates remain unspecified."],
-  }, pandemoniumChapterId, ["gamefaqs-portal-to-another-world-71891", "jegged-four-shrines-terra", "jegged-bestiary-ring-leader", "ign-ring-leader", "ffwiki-ring-leader", "cour89-ring-leader"]),
+  }, pandemoniumChapterId, ["gamefaqs-portal-to-another-world-71891", "jegged-four-shrines-terra", "jegged-bestiary-ring-leader", "ign-ring-leader", "ffwiki-ring-leader", "cour89-ring-leader", "ffsky-monster-encyclopedia-r"]),
 
   chapterBoss({
     id: "enemy.armodullahan", name: "Armodullahan", encounterIds: ["encounter.fossil-roo.armodullahan-chase"],
@@ -9347,10 +9347,10 @@ const ragtimeMouseEnemyRecords: EnemyRecord[] = [
         sourcedFact("attack", "Selects True when attacked", ["ffwiki-ragtime-true"], "The selection registers even if the attack misses; group-casting invalidates the response."),
       ],
       blueMagic: [],
-      strategies: [{ title: "Attack only for a True answer", detail: "Strike this red-circle target only when the statement is True. It is a quiz control, not an enemy to defeat for HP, EXP, Gil, or loot.", sourceIds: ["ffwiki-ragtime-true"] }],
+      strategies: [{ title: "Attack only for a True answer", detail: "Strike this red-circle target only when the statement is True. It is a quiz control, not an enemy to defeat for HP, EXP, Gil, or loot.", sourceIds: ["ffwiki-ragtime-true", "cour89-ragtime-quiz", "steam-all-achievements-guide"] }],
       routeObjectiveIds: [ragtimeMouseObjectiveId],
       notes: ["Final Fantasy Wiki, Cour89, Caves of Narshe, and OpaTil corroborate Level 11, 0 EXP, and 0 Gil. MP is disputed: Final Fantasy Wiki/Cour89/Caves list 377 while OpaTil lists 0. HP is disputed: Final Fantasy Wiki/Caves list 589, OpaTil lists 60,000, and Jinsoku lists 0; Cour89 displays '-'. AP stays unmodeled. Caves of Narshe and the wiki template list Protect Ring, but the quest awards one shared reward through Ragtime Mouse; no separate True-target drop is modeled."],
-    }, iceCavernChapterId, ["ffwiki-ragtime-mouse", "ffwiki-ragtime-true", "cour89-ragtime-true", "cavesofnarshe-ragtime-mouse", "jinsoku-ragtime-true", "opatil-friendly-creature-stats"]),
+    }, iceCavernChapterId, ["ffwiki-ragtime-mouse", "ffwiki-ragtime-true", "cour89-ragtime-true", "cour89-ragtime-quiz", "cavesofnarshe-ragtime-mouse", "jinsoku-ragtime-true", "opatil-friendly-creature-stats", "steam-all-achievements-guide"]),
   },
   {
     ...chapterEnemy({
@@ -9364,10 +9364,10 @@ const ragtimeMouseEnemyRecords: EnemyRecord[] = [
         sourcedFact("attack", "Selects False when attacked", ["ffwiki-ragtime-false"], "The selection registers even if the attack misses; group-casting invalidates the response."),
       ],
       blueMagic: [],
-      strategies: [{ title: "Attack only for a False answer", detail: "Strike this blue-cross target only when the statement is False. It is a quiz control, not an enemy to defeat for HP, EXP, Gil, or loot.", sourceIds: ["ffwiki-ragtime-false"] }],
+      strategies: [{ title: "Attack only for a False answer", detail: "Strike this blue-cross target only when the statement is False. It is a quiz control, not an enemy to defeat for HP, EXP, Gil, or loot.", sourceIds: ["ffwiki-ragtime-false", "cour89-ragtime-quiz", "steam-all-achievements-guide"] }],
       routeObjectiveIds: [ragtimeMouseObjectiveId],
       notes: ["Final Fantasy Wiki, Cour89, Caves of Narshe, and OpaTil corroborate Level 11, 376 MP, and 0 Gil. HP is disputed: Final Fantasy Wiki/Caves list 594, OpaTil lists 60,000, and Jinsoku lists 0; Cour89 displays '-'. AP stays unmodeled. EXP is disputed between Final Fantasy Wiki/Caves of Narshe's 23,852 and Cour89/Jinsoku/OpaTil's 0, and is not promised for selecting False in an ordinary quiz encounter."],
-    }, iceCavernChapterId, ["ffwiki-ragtime-mouse", "ffwiki-ragtime-false", "cour89-ragtime-false", "cavesofnarshe-ragtime-mouse", "jinsoku-ragtime-false", "opatil-friendly-creature-stats"]),
+    }, iceCavernChapterId, ["ffwiki-ragtime-mouse", "ffwiki-ragtime-false", "cour89-ragtime-false", "cour89-ragtime-quiz", "cavesofnarshe-ragtime-mouse", "jinsoku-ragtime-false", "opatil-friendly-creature-stats", "steam-all-achievements-guide"]),
   },
 ];
 

@@ -53,6 +53,12 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://steamcommunity.com/stats/377840/achievements"
   },
   {
+    "id": "steamcommunity-boosters-665785611",
+    "title": "Booster/Cheat Information",
+    "publisher": "Steam Community",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=665785611"
+  },
+  {
     "id": "steam-all-achievements-guide",
     "title": "All Achievements Guide ★",
     "publisher": "Steam Community",
@@ -2175,6 +2181,12 @@ export const sourceLinks: SourceLink[] = [
     "title": "Monster Encyclopedia P — Final Fantasy IX",
     "publisher": "FFSKY",
     "url": "http://ff9.ffsky.cn/mon_p.htm"
+  },
+  {
+    "id": "ffsky-monster-encyclopedia-r",
+    "title": "Monster Encyclopedia R — Final Fantasy IX",
+    "publisher": "FFSKY",
+    "url": "http://ff9.ffsky.cn/mon_r.htm"
   },
   {
     "id": "ffsky-monster-encyclopedia-s",

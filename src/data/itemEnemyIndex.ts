@@ -286,7 +286,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-bestiary-ring-leader",
       "ign-ring-leader",
       "ffwiki-ring-leader",
-      "cour89-ring-leader"
+      "cour89-ring-leader",
+      "ffsky-monster-encyclopedia-r"
     ],
     "encounterIds": [
       "encounter.portal-to-another-world.ring-leader-pool"
@@ -1145,9 +1146,11 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "ffwiki-ragtime-mouse",
       "ffwiki-ragtime-true",
       "cour89-ragtime-true",
+      "cour89-ragtime-quiz",
       "cavesofnarshe-ragtime-mouse",
       "jinsoku-ragtime-true",
-      "opatil-friendly-creature-stats"
+      "opatil-friendly-creature-stats",
+      "steam-all-achievements-guide"
     ],
     "encounterIds": [
       "encounter.ragtime-mouse.world-map-forest-quiz"
@@ -1162,9 +1165,11 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "ffwiki-ragtime-mouse",
       "ffwiki-ragtime-false",
       "cour89-ragtime-false",
+      "cour89-ragtime-quiz",
       "cavesofnarshe-ragtime-mouse",
       "jinsoku-ragtime-false",
-      "opatil-friendly-creature-stats"
+      "opatil-friendly-creature-stats",
+      "steam-all-achievements-guide"
     ],
     "encounterIds": [
       "encounter.ragtime-mouse.world-map-forest-quiz"

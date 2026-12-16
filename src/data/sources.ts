@@ -64,12 +64,20 @@ export const sources = [
     notes: "The official global page was rechecked on 2026-10-30 and reports 85 achievements. It provides displayed names and descriptions, not the game's Steamworks API names; Valve documents these separately. Valve's GetSchemaForGame endpoint requires a Steamworks Web API user authentication key, so the public page alone cannot supply the native names. The catalog has 85 stable local checklist IDs, not verified Steam-native identifiers. The 51 console gameplay criteria are represented here; Steam adds 34 additional criteria and uses a distinct name for Bloodlust's 10,000-enemy trigger. Native IDs, route triggers, and full missability remain under review.",
   },
   {
+    id: "steamcommunity-boosters-665785611",
+    title: "Booster/Cheat Information",
+    publisher: "Steam Community",
+    url: "https://steamcommunity.com/sharedfiles/filedetails/?id=665785611",
+    accessed: "2026-12-16",
+    notes: "Directly read player-authored PC booster reference distinguishing toggleable gameplay boosters (High Speed, Battle Assistance, Max Damage, No Enemy Encounters) from permanent Config-menu boosters (Master All Abilities, Level/Magic Stones Max, Max Gil) and reporting that boosters do not disable Steam achievements. Steam now marks the guide removed/incompatible; retained text is historical PC guidance only and does not verify current-build Steam, console, or mobile booster/achievement behavior.",
+  },
+  {
     id: "steam-all-achievements-guide",
     title: "All Achievements Guide ★",
     publisher: "Steam Community",
     url: "https://steamcommunity.com/sharedfiles/filedetails/?id=666352580",
     accessed: "2026-11-05",
-    notes: "Player-authored achievement guide lists Wolf Insanity's Fenrir criterion and identifies Sapphire as the item that teaches Fenrir. Its A Pillar of Support section describes the equipment/ability menu and Magic Stone system and provides a support-ability/equipment list. It is supplementary route guidance, not evidence of current-release behavior.",
+    notes: "Directly read the complete player-authored 85-achievement guide. It supplies route and trigger detail for story, cumulative action, summon, weapon, Chocobo, Frog Catching, Tetra Master, Stiltzkin, Mognet, Stellazzio, status, ATE, party-composition, and Excalibur II criteria. It is used with Jegged as complete guide-level support for every Steam-derived achievement record. The page is now marked removed/incompatible by Steam; its retained text is historical route evidence, not proof of current-build unlock behavior.",
   },
   {
     id: "ios-game-center-achievements",
@@ -909,7 +917,7 @@ export const sources = [
     publisher: "Jegged",
     url: "https://jegged.com/Games/Final-Fantasy-IX/Achievements-and-Trophies/",
     accessed: "2026-10-23",
-    notes: "Lists the opening sword-fight thresholds, Vivi's Festival of the Hunt requirement, Cleyra's evacuation achievement, and Treasure Hunter rank criteria. Its platform overview says Xbox and Steam have achievements, PlayStation has trophies, and Nintendo versions have neither; this cross-checks the Switch-specific Noisy Pixel review without proving current-build behavior or hidden internal tracking.",
+    notes: "Directly read the full combined achievements/trophies page. It provides trigger and route guidance for all 52 PlayStation trophies plus 35 Steam-only achievements, including cumulative counts, story triggers, limited windows, Chocobo/sidequest requirements, all ultimate-equipment pickups, support/status routes, Movie Critic, and Excalibur II. Its platform overview says Xbox and Steam have achievements, PlayStation has trophies, and Nintendo versions have neither. Used as one of two complete guide-level sources for every modeled Steam-derived record; it does not prove current-build unlock behavior or cross-release timer/booster parity.",
   },
   {
     id: "jegged-treasure-hunter",
@@ -2899,6 +2907,14 @@ export const sources = [
     url: "http://ff9.ffsky.cn/mon_p.htm",
     accessed: "2026-12-16",
     notes: "Directly read the letter-P encyclopedia. Python reports exact 1 AP matching the modeled scalar claim. Plant Spider prints a conflicting 2 AP and remains outside this cross-check; no loot or release claim is widened.",
+  },
+  {
+    id: "ffsky-monster-encyclopedia-r",
+    title: "Monster Encyclopedia R — Final Fantasy IX",
+    publisher: "FFSKY",
+    url: "http://ff9.ffsky.cn/mon_r.htm",
+    accessed: "2026-12-16",
+    notes: "Directly read the letter-R monster encyclopedia. Ring Leader corroborates Earth nullification, Wind weakness, Virus Powder (50% Virus), Vaccine steal, and Magic Hammer Eat learning. Ragtime Mouse prints '-' for HP and is not used to alter the 60,000/0 HP conflict; no loot-tier or release boundary changed.",
   },
   {
     id: "ffsky-monster-encyclopedia-s",

@@ -46,6 +46,26 @@ test("equipment and Hippaul achievements map to their source-backed routes on ev
     }
   }
 });
+test("every Steam-derived achievement has complete guide-level trigger and source coverage", () => {
+  for (const achievement of steamAchievements) {
+    assert.ok(achievement.guideNote?.trim(), `${achievement.id} missing guide note`);
+    assert.ok(achievement.guideSourceIds?.includes("jegged-achievements"), `${achievement.id} omits Jegged guide`);
+    assert.ok(achievement.guideSourceIds?.includes("steam-all-achievements-guide"), `${achievement.id} omits Steam all-achievements guide`);
+  }
+  for (const achievement of [...iosAchievements, ...androidAchievements]) {
+    assert.ok(achievement.guideNote?.trim(), `${achievement.platform}:${achievement.id} missing inherited guide note`);
+    assert.ok(achievement.guideSourceIds?.includes("jegged-achievements"));
+    assert.ok(achievement.guideSourceIds?.includes("steam-all-achievements-guide"));
+  }
+  for (const achievement of [...ps4Trophies, ...xboxAchievements]) {
+    assert.ok(achievement.guideNote?.trim(), `${achievement.platform}:${achievement.id} missing inherited guide note`);
+    assert.ok(achievement.guideSourceIds?.includes("jegged-achievements"));
+    if (achievement.id !== "heroes-of-gaia") {
+      assert.ok(achievement.guideSourceIds?.includes("steam-all-achievements-guide"));
+    }
+  }
+});
+
 test("platform achievement catalogs preserve service sources and add Final Fantasy Wiki corroboration only where its tables agree", () => {
   for (const catalog of [steamAchievements, iosAchievements, ps4Trophies, xboxAchievements]) {
     assert.ok(catalog.every((record) => record.corroboratingSourceIds?.includes("ffwiki-achievements-trophies")));

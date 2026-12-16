@@ -2,6 +2,8 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** Registered the archived FFSKY/Etoh-21 route and surfaced its explicit optional-ATE skip instruction as route-specific compatibility evidence. Its goal is only the under-12-hour sword; do not treat it as a full-ATE incompatibility proof or an alternate stat-path schedule.
 
+**Latest B06 achievement trigger/missability & B04 strategy milestone (2026-12-16):** Completed trigger/missability `guideNote` and >=2 guide-level sources across all 356/356 platform achievements (`jegged-achievements` + `steam-all-achievements-guide`), enforced coverage in `audit-data.ts` and tests, linked PC booster guidance (`steamcommunity-boosters-665785611`), and corroborated 4 B04 strategies (Ozma, Ring Leader via `ffsky-monster-encyclopedia-r`, Ragtime True/False). Total sources: 940.
+
 **Latest B09/B10/B11 bundle-splitting, a11y, and sync-hardening milestone (2026-12-16):** Eliminated all Vite >500 kB chunk warnings (`index` 113.13 kB, `AchievementsView` 14.23 kB, sharded item/enemy/summon/chocograph data, extracted `missables.ts`), fixed mobile-drawer rAF focus race (`test:a11y` passes 7×5), hardened local normalization/backup validation (`354/354` unit tests, `5/5` Firestore Rules emulator tests), and updated stale B11 Pages status.
 
 **Latest B04 FFSKY exact baseline AP & disputed-stat cross-check (2026-12-16):** Registered 11 more direct FFSKY pages (`c/g/h/l/n/o/p/s/v/w/y`), cross-checking 23 exact baseline AP claims (41 → 18 remaining) and 6 disputed Haagen/Sand Golem/Steiner-rematch/Veteran/Weimar alternatives while keeping range/conflicting AP rows single-source. Total sources: 938.
