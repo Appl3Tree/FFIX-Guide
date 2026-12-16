@@ -2,11 +2,12 @@
 
 - **As of:** 2026-12-05
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Cour89 Ice Cavern boss stat cross-check (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 872 sources)
+- **Latest content/QA milestone:** GitHub Pages Actions test-contract repair (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 872 sources)
+
+**Latest B11 GitHub Pages Actions repair (2026-12-16):** The Actions workflow is configured for GitHub Pages and has the required checkout, Node, install, lint, test, production-build, artifact-upload, and non-PR deploy sequence. Its `a2ba62e` run failed at `npm test` before build because the ability-index regression expected obsolete three-field records while the canonical generated index includes `verification` and optional `sourceConflict`. Updated the test to mirror the generator; next `main` run must confirm artifact upload and Pages deployment.
 
 **Latest B04 Cour89 Ice Cavern boss stat cross-check (2026-12-15):** Added directly read Cour89 boss pages to the matching GameFAQs disputed scalar reports: Black Waltz 1's 339 Gil, and Sealion's 0 AP and 0 Gil. Final Fantasy Wiki's conflicting 134 Gil / 5 AP / 205 Gil alternatives remain distinct. Cour89's ordered numeric loot table does not replace GameFAQs' named rarity labels; no release parity or gameplay is claimed.
 
-**Latest B04 Cour89 late-boss HP cross-check (2026-12-15):** Cour89's numbered index independently matches the GameFAQs higher HP alternatives for Lani (5,709), Nova Dragon (54,941), and Trance Kuja (55,536). The competing 5,708/54,940/55,535 reports remain disputed. Cour89's current non-PlayStation platform label confines this to source comparison, not verified release parity or gameplay.
 
 
 

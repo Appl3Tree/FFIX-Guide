@@ -1,3 +1,5 @@
+**Latest B11 GitHub Pages Actions repair (2026-12-16):** Investigated the failed `a2ba62e` deployment run through GitHub's public API: checkout, `npm ci`, and lint passed; `npm test` failed before build/upload/deploy because its ability-index expected obsolete three-field records. Updated the comparison to the generator's verification/conflict-aware shape. Push and inspect the resulting Pages run.
+
 **Latest B04 Cour89 Ice Cavern boss stat cross-check (2026-12-15):** Registered direct Cour89 Black Waltz 1 and Sealion boss tables and linked them only to matching scalar conflicts: 339 Gil; 0 AP/0 Gil. Preserved the Final Fantasy Wiki alternatives and GameFAQs loot-tier labels; no source role was widened.
 
 **Latest B04 Cour89 late-boss HP cross-check (2026-12-15):** Added Cour89 numbered-index corroboration to GameFAQs' Lani 5,709, Nova Dragon 54,941, and Trance Kuja 55,536 HP alternatives. All retain `disputed` status alongside their lower alternatives, and the source stays stat-only rather than leaking into loot provenance.

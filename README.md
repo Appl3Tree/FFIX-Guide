@@ -105,9 +105,9 @@ For local development, copy the required values from your Firebase web app into 
 
 ## GitHub Pages deployment
 
-`.github/workflows/deploy.yml` validates pull requests and deploys the `main` branch to GitHub Pages. It runs lint, typecheck, unit tests, data audit, and production build before uploading `dist/`.
+`.github/workflows/deploy.yml` validates pull requests and deploys the `main` branch to GitHub Pages. It runs lint, unit tests, data audit, and production build before uploading `dist/`; the committed Vite base path is `/FFIX-Guide/` and `postbuild` creates the SPA fallback.
 
-The public repository exists at `https://github.com/Appl3Tree/FFIX-Guide`, and this checkout's `origin` points to it. Remote `main` is still at handoff commit `3c9a5bb`; newer reviewed local commits have not been pushed because no push or Actions run was requested. The expected Pages URL currently returns HTTP 404, so Pages configuration/deployment and release verification remain open. Follow [USER_SETUP_CHECKLIST.md](USER_SETUP_CHECKLIST.md) for the remaining owner-controlled Pages and Firebase steps.
+The public repository is at `https://github.com/Appl3Tree/FFIX-Guide` and the expected Pages URL is `https://appl3tree.github.io/FFIX-Guide/`. GitHub Actions is selected as the publishing source. The latest pre-fix run failed only because the ability-index regression test omitted the generated claim verification/conflict fields; the deployment workflow itself completed checkout, dependency installation, and lint. This repair restores the test’s canonical generated-record comparison; inspect the next `main` run for the final artifact/deployment result.
 
 ## Architecture
 

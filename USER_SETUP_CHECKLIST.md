@@ -1,3 +1,5 @@
+**Latest B11 GitHub Pages Actions repair (2026-12-16):** GitHub Pages is already configured to publish from Actions. No owner setup changed. The prior run failed at a local test-contract mismatch before deployment; the repair is ready to push and observe through the next `main` Actions run.
+
 **Latest B04 Cour89 Ice Cavern boss stat cross-check (2026-12-15):** No owner setup changed. Compared published source tables only; no gameplay, FFIX, or CrossOver access occurred.
 
 **Latest B04 Cour89 late-boss HP cross-check (2026-12-15):** No owner setup changed. Compared published source tables only; no gameplay, FFIX, or CrossOver access occurred.

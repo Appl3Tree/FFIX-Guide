@@ -1,3 +1,5 @@
+**Latest B11 GitHub Pages Actions repair (2026-12-16):** The workflow already follows GitHub Pages' custom Actions sequence. The latest remote run stopped at a stale generated-ability-index test before build/artifact/deploy. Its expectation now includes canonical `verification` and optional `sourceConflict` fields; next `main` run must establish successful remote deployment.
+
 **Latest B04 Cour89 Ice Cavern boss stat cross-check (2026-12-15):** Individual Cour89 pages independently match Black Waltz 1's 339-Gil and Sealion's 0-AP/0-Gil GameFAQs alternatives. Conflicting Final Fantasy Wiki values remain disputed; Cour89's numeric loot ordering is not mapped onto GameFAQs rarity labels or used to assert release parity. Total sources: 872.
 
 **Latest B04 Cour89 late-boss HP cross-check (2026-12-15):** Cour89 independently matches the GameFAQs higher Lani 5,709, Nova Dragon 54,941, and Trance Kuja 55,536 HP alternatives. The competing lower reports remain disputed; Cour89's non-PlayStation scope does not establish release parity.

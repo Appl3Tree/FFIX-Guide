@@ -13,7 +13,13 @@ import { equipmentAbilityClaims, gameItems, itemAcquisitionPaths } from "../src/
 test("generated abilityEquipmentIndex matches canonical claims, items, chapters, and action-ability route summaries", () => {
   assert.deepEqual(
     abilityEquipmentClaims,
-    equipmentAbilityClaims.map(({ itemId, abilityName, sourceIds }) => ({ itemId, abilityName, sourceIds })),
+    equipmentAbilityClaims.map(({ itemId, abilityName, sourceIds, verification, sourceConflict }) => ({
+      itemId,
+      abilityName,
+      sourceIds,
+      verification,
+      ...(sourceConflict ? { sourceConflict } : {}),
+    })),
   );
 
   const itemById = new Map(abilityEquipmentItems.map((item) => [item.id, item]));
