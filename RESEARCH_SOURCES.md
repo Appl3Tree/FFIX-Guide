@@ -1,3 +1,9 @@
+## Friendly Jabberwock and Friendly Feather Circle stat reconciliation (2026-12-16)
+
+- Directly read Drslice (`enemy/83`, `enemy/54`), Cour89 (`171.php`, `172.php`), and Jinsoku (`191.html`, `192.html`) alongside Final Fantasy Wiki and OpaTil for both friendly forms.
+- All five corroborate Friendly Jabberwock Level 31, 1,042 MP, 0 EXP, 0 Gil and Friendly Feather Circle Level 29, 994 MP, 0 EXP, 0 Gil.
+- HP remains disputed across published tables: Friendly Jabberwock 3,582 (Final Fantasy Wiki/Drslice) vs. 0 (Jinsoku) vs. 65,535 (OpaTil), and Friendly Feather Circle 3,298 (Final Fantasy Wiki/Drslice) vs. 0 (Jinsoku) vs. 65,535 (OpaTil), while Cour89 leaves HP blank for both. Template reward/drop rows stay excluded from ordinary loot; no hostile-form data or release parity is inferred.
+
 ## Friendly Yan HP reconciliation (2026-12-16)
 
 - OpaTil's directly read Friendly Creature stat list corroborates Final Fantasy Wiki's 65,535 HP for Friendly Yan, while Jinsoku reports 0 HP and Cour89 leaves HP blank. Both form-specific figures are modeled as disputed; no hostile-form, Rosetta Ring KO-drop, or release behavior is inferred.

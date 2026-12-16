@@ -1421,6 +1421,42 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://www.drslice.com/games/ff9/enemy/62"
   },
   {
+    "id": "drslice-friendly-jabberwock",
+    "title": "Jabberwock (Friendly) — enemy data",
+    "publisher": "Drslice",
+    "url": "https://www.drslice.com/games/ff9/enemy/83"
+  },
+  {
+    "id": "drslice-friendly-feather-circle",
+    "title": "Feather Circle (Friendly) — enemy data",
+    "publisher": "Drslice",
+    "url": "https://www.drslice.com/games/ff9/enemy/54"
+  },
+  {
+    "id": "cour89-friendly-jabberwock",
+    "title": "Jabberwock (Friendly) — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/171.php"
+  },
+  {
+    "id": "cour89-friendly-feather-circle",
+    "title": "Feather Circle (Friendly) — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/172.php"
+  },
+  {
+    "id": "jinsoku-friendly-jabberwock",
+    "title": "Jabberwock (Friendly) — monster details and drops",
+    "publisher": "FF9 Strategy @ Jinsoku",
+    "url": "https://jinsoku.net/ff9/monster/detail/191.html"
+  },
+  {
+    "id": "jinsoku-friendly-feather-circle",
+    "title": "Feather Circle (Friendly) — monster details and drops",
+    "publisher": "FF9 Strategy @ Jinsoku",
+    "url": "https://jinsoku.net/ff9/monster/detail/192.html"
+  },
+  {
     "id": "ffwiki-skeleton",
     "title": "Skeleton — Final Fantasy IX",
     "publisher": "Final Fantasy Wiki (Fandom)",

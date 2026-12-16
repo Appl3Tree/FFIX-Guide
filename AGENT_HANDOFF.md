@@ -2,7 +2,9 @@
 
 - **As of:** 2026-12-16
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Friendly Yan HP conflict boundary (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 883 sources)
+- **Latest content/QA milestone:** Complete 9-creature Friendly Creature core-stat & HP-conflict coverage (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 889 sources)
+
+**Latest B04 Friendly Jabberwock and Friendly Feather Circle stat reconciliation (2026-12-16):** Completed core stats for the last two AP-only Friendly Creatures using five directly read form-specific tables (Final Fantasy Wiki, Drslice, Cour89, Jinsoku, OpaTil). Cross-checked Level/MP/EXP/Gil (31/1,042/0/0 and 29/994/0/0) and preserved all three disputed HP reports for each (3,582/0/65,535 and 3,298/0/65,535; Cour89 leaves HP blank). Quest-reward AP and Moonstone/Lapis Lazuli exchanges remain separate from ordinary loot; no hostile-form data or release parity was inferred. Total sources: 889.
 
 **Latest B04 Friendly Yan HP reconciliation (2026-12-16):** Modeled Friendly Yan's direct 65,535 HP (Final Fantasy Wiki/OpaTil) versus 0 HP (Jinsoku) form-specific conflict while preserving Cour89's blank-HP note. Both values remain disputed, leaving 0 non-AP baseline single-source stats; no Rosetta Ring loot provenance, hostile Yan data, or release claim was added.
 

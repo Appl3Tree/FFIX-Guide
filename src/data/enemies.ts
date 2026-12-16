@@ -3565,7 +3565,13 @@ const fossilRooEnemyRecords: EnemyRecord[] = [
     chapterId: mountGulugChapterId,
     versionScope: "Original PlayStation Friendly Creature quest data; release and region parity have not been audited.",
     encounterIds: ["encounter.lost-continent.friendly-feather-circle"],
-    stats: crossCheckedStats([["AP", 30]], ["gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters"]),
+    stats: [
+      ...crossCheckedStats([["level", 29], ["MP", 994], ["EXP", 0], ["Gil", 0]], ["ffwiki-feather-circle", "drslice-friendly-feather-circle", "cour89-friendly-feather-circle", "jinsoku-friendly-feather-circle", "opatil-friendly-creature-stats"]),
+      { field: "HP", value: 3298, sourceIds: ["ffwiki-feather-circle", "drslice-friendly-feather-circle"], verification: "disputed" },
+      { field: "HP", value: 0, sourceIds: ["jinsoku-friendly-feather-circle"], verification: "disputed" },
+      { field: "HP", value: 65535, sourceIds: ["opatil-friendly-creature-stats"], verification: "disputed" },
+      ...crossCheckedStats([["AP", 30]], ["gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters"]),
+    ],
     steals: [],
     drops: [],
     facts: [],
@@ -3574,9 +3580,12 @@ const fossilRooEnemyRecords: EnemyRecord[] = [
     routeObjectiveIds: [friendlyFeatherCircleObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    sourceIds: friendlyFeatherCircleSources,
+    sourceIds: [...friendlyFeatherCircleSources, "ffwiki-feather-circle", "drslice-friendly-feather-circle", "cour89-friendly-feather-circle", "jinsoku-friendly-feather-circle", "opatil-friendly-creature-stats"],
     coverage: "partial",
-    notes: ["The hostile Feather Circle is a separate battle record with stats, steals, drops, and LV4 Holy. Friendly Feather Circle has no modeled HP or combat table; its Moonstone-for-Lapis-Lazuli-and-30-AP quest reward is cross-checked by GameFAQs and Jegged."],
+    notes: [
+      "The hostile Feather Circle is a separate battle record with stats, steals, drops, and LV4 Holy. Final Fantasy Wiki, Drslice, Cour89, Jinsoku, and OpaTil corroborate Level 29, 994 MP, 0 EXP, and 0 Gil for the friendly form.",
+      "HP is disputed across form-specific tables: Final Fantasy Wiki and Drslice list 3,298, Jinsoku lists 0, OpaTil lists 65,535, and Cour89 leaves HP blank. Its Moonstone-for-Lapis-Lazuli-and-30-AP quest reward is cross-checked by GameFAQs and Jegged and stays outside ordinary loot.",
+    ],
   },
 ];
 
@@ -8725,7 +8734,13 @@ const forgottenContinentEnemyRecords: EnemyRecord[] = [
     chapterId: forgottenContinentChapterId,
     versionScope: "PlayStation Friendly Creature route data; release and region parity have not been audited.",
     encounterIds: ["encounter.forgotten-continent.blairsurpass-forest-pool", "encounter.forgotten-continent.pilkiras-island-forest-pool", "encounter.forgotten-continent.seaways-sunrise-grass-pool", "encounter.forgotten-continent.seaways-forest-pool"],
-    stats: crossCheckedStats([["AP", 40]], ["gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters"]),
+    stats: [
+      ...crossCheckedStats([["level", 31], ["MP", 1042], ["EXP", 0], ["Gil", 0]], ["ffwiki-jabberwock", "drslice-friendly-jabberwock", "cour89-friendly-jabberwock", "jinsoku-friendly-jabberwock", "opatil-friendly-creature-stats"]),
+      { field: "HP", value: 3582, sourceIds: ["ffwiki-jabberwock", "drslice-friendly-jabberwock"], verification: "disputed" },
+      { field: "HP", value: 0, sourceIds: ["jinsoku-friendly-jabberwock"], verification: "disputed" },
+      { field: "HP", value: 65535, sourceIds: ["opatil-friendly-creature-stats"], verification: "disputed" },
+      ...crossCheckedStats([["AP", 40]], ["gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters"]),
+    ],
     steals: [],
     drops: [],
     facts: [],
@@ -8734,9 +8749,12 @@ const forgottenContinentEnemyRecords: EnemyRecord[] = [
     routeObjectiveIds: ["disc-3.forgotten-continent.jabberwock"],
     missableIds: [],
     cutoffIds: [],
-    sourceIds: forgottenContinentFriendlyJabberwockSources,
+    sourceIds: [...forgottenContinentFriendlyJabberwockSources, "ffwiki-jabberwock", "drslice-friendly-jabberwock", "cour89-friendly-jabberwock", "jinsoku-friendly-jabberwock", "opatil-friendly-creature-stats"],
     coverage: "partial",
-    notes: ["The Monster List marks the forest form as Jabberwock (F). This record models the non-hostile creature and quest reward only; it has no HP, steals, drops, or normal combat strategy. GameFAQs' Friendly Creatures table and Jegged independently cross-check the Emerald-for-40-AP-and-Moonstone exchange."],
+    notes: [
+      "The Monster List marks the forest form as Jabberwock (F). Final Fantasy Wiki, Drslice, Cour89, Jinsoku, and OpaTil corroborate Level 31, 1,042 MP, 0 EXP, and 0 Gil for this non-hostile form.",
+      "HP is disputed across form-specific tables: Final Fantasy Wiki and Drslice list 3,582, Jinsoku lists 0, OpaTil lists 65,535, and Cour89 leaves HP blank. GameFAQs' Friendly Creatures table and Jegged independently cross-check the Emerald-for-40-AP-and-Moonstone exchange, which stays separate from ordinary loot.",
+    ],
   },
 ];
 

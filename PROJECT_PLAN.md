@@ -2,6 +2,8 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** An archived FFSKY publication explicitly skips optional ATEs for its sword-only 12-hour route. Added a source-scoped compatibility note; it does not generalize to every Excalibur II path, resolve Movie Critic compatibility, or establish PAL/remaster timer behavior. Total sources: 873.
 
+**Latest B04 Friendly Jabberwock and Friendly Feather Circle stat reconciliation (2026-12-16):** Added six directly read Drslice/Cour89/Jinsoku friendly-form pages alongside Final Fantasy Wiki and OpaTil to complete core stats for Friendly Jabberwock and Friendly Feather Circle, preserving 3,582/0/65,535 and 3,298/0/65,535 HP disputes without importing template reward drops or widening release claims. Total sources: 889.
+
 **Latest B04 Friendly Yan HP reconciliation (2026-12-16):** Friendly Yan now preserves the direct 65,535 (Final Fantasy Wiki/OpaTil) versus 0 (Jinsoku) HP publication conflict alongside Cour89's blank-HP note, without altering its separate Rosetta Ring gift, hostile-form, or release boundaries.
 
 **Latest B04 Friendly Yeti MP reconciliation (2026-12-16):** Friendly Yeti now preserves the direct 265/65 MP publication conflict without altering its separate reward, hostile-form, or release boundaries.

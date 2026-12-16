@@ -11026,7 +11026,12 @@ const forgottenFieldWalkthrough = walkthroughChapters.find((chapter) => chapter.
 if (!forgottenJabberwock || forgottenJabberwock.kind !== "ordinary" ||
   !forgottenJabberwock.stats.some((stat) => stat.field === "EXP" && stat.value === 4675 && stat.verification === "disputed") ||
   !forgottenJabberwock.stats.some((stat) => stat.field === "EXP" && stat.value === 4685 && stat.verification === "disputed") ||
-  !friendlyJabberwock || friendlyJabberwock.kind !== "friendly" || friendlyJabberwock.stats.some((stat) => stat.field === "HP") ||
+  !friendlyJabberwock || friendlyJabberwock.kind !== "friendly" ||
+  ![["level", 31], ["MP", 1042], ["EXP", 0], ["Gil", 0]].every(([field, value]) => friendlyJabberwock.stats.some((stat) => stat.field === field && stat.value === value && stat.verification === "cross-checked")) ||
+  ![3582, 0, 65535].every((value) => friendlyJabberwock.stats.some((stat) => stat.field === "HP" && stat.value === value && stat.verification === "disputed")) ||
+  !friendlyJabberwock.stats.find((stat) => stat.field === "HP" && stat.value === 3582)?.sourceIds.includes("drslice-friendly-jabberwock") ||
+  !friendlyJabberwock.stats.find((stat) => stat.field === "HP" && stat.value === 0)?.sourceIds.includes("jinsoku-friendly-jabberwock") ||
+  !friendlyJabberwock.stats.find((stat) => stat.field === "HP" && stat.value === 65535)?.sourceIds.includes("opatil-friendly-creature-stats") ||
   !friendlyJabberwock.stats.some((stat) => stat.field === "AP" && stat.value === 40 && stat.verification === "cross-checked" && ["gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters"].every((sourceId) => stat.sourceIds.includes(sourceId))) || friendlyJabberwock.steals.length !== 0 || friendlyJabberwock.drops.length !== 0 ||
   !friendlyJabberwock.routeObjectiveIds.includes("disc-3.forgotten-continent.jabberwock") ||
   forgottenContinentPools.some((pool) => pool?.formation.some((entry) => entry.enemyId === "enemy.jabberwock" && pool.id.includes("forest"))) ||
@@ -11200,7 +11205,13 @@ if (fossilRooPools.length !== 3 || !fossilRooPool || fossilRooPool.kind !== "ran
   !lostContinentFeatherTeacher.notes.some((note) => note.includes("not a complete Lost Continent encounter roster")) ||
   !friendlyFeatherEncounter || !sameSortedValues(friendlyFeatherEncounter.formation.map((member) => member.enemyId), ["enemy.friendly-feather-circle"]) ||
   !friendlyFeatherEncounter.objectiveIds.includes("disc-3.lost-continent.feather-circle") ||
-  !friendlyFeather || friendlyFeather.kind !== "friendly" || friendlyFeather.stats.length !== 1 ||
+  !friendlyFeather || friendlyFeather.kind !== "friendly" ||
+  ![["level", 29], ["MP", 994], ["EXP", 0], ["Gil", 0]].every(([field, value]) => friendlyFeather.stats.some((stat) => stat.field === field && stat.value === value && stat.verification === "cross-checked")) ||
+  !hasDisputedStatValues(friendlyFeather, "HP", [3298, 0, 65535]) ||
+  !friendlyFeather.stats.find((stat) => stat.field === "HP" && stat.value === 3298)?.sourceIds.includes("drslice-friendly-feather-circle") ||
+  !friendlyFeather.stats.find((stat) => stat.field === "HP" && stat.value === 0)?.sourceIds.includes("jinsoku-friendly-feather-circle") ||
+  !friendlyFeather.stats.find((stat) => stat.field === "HP" && stat.value === 65535)?.sourceIds.includes("opatil-friendly-creature-stats") ||
+  friendlyFeather.steals.length !== 0 || friendlyFeather.drops.length !== 0 ||
   !friendlyFeather.stats.some((stat) => stat.field === "AP" && stat.value === 30 && stat.verification === "cross-checked" && ["gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters"].every((sourceId) => stat.sourceIds.includes(sourceId))) ||
   !friendlyFeather.routeObjectiveIds.includes("disc-3.lost-continent.feather-circle") ||
   !friendlyFeather.strategies.some((strategy) => strategy.detail.includes("Moonstone") && strategy.detail.includes("Lapis Lazuli") && strategy.detail.includes("30 AP")) ||

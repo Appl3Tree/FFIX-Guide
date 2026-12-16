@@ -2049,10 +2049,24 @@ test("catalog-wide single-source stat boundaries stay limited to documented AP, 
     "ordinary:disc-3": 5,
     "ordinary:disc-4": 2,
   });
-  const friendlyJabberwockAp = enemyRecords.find((entry) => entry.id === "enemy.friendly-jabberwock")?.stats.find((entry) => entry.field === "AP" && entry.value === 40);
+  const friendlyJabberwock = enemyRecords.find((entry) => entry.id === "enemy.friendly-jabberwock");
+  for (const [field, value] of [["level", 31], ["MP", 1042], ["EXP", 0], ["Gil", 0]]) {
+    const claim = friendlyJabberwock?.stats.find((entry) => entry.field === field && entry.value === value);
+    assert.equal(claim?.verification, "cross-checked", `enemy.friendly-jabberwock ${field}`);
+    assert.deepEqual(claim?.sourceIds, ["ffwiki-jabberwock", "drslice-friendly-jabberwock", "cour89-friendly-jabberwock", "jinsoku-friendly-jabberwock", "opatil-friendly-creature-stats"]);
+  }
+  assert.deepEqual(friendlyJabberwock?.stats.filter((entry) => entry.field === "HP").map((entry) => [entry.value, entry.verification]), [[3582, "disputed"], [0, "disputed"], [65535, "disputed"]]);
+  const friendlyJabberwockAp = friendlyJabberwock?.stats.find((entry) => entry.field === "AP" && entry.value === 40);
   assert.equal(friendlyJabberwockAp?.verification, "cross-checked");
   assert.deepEqual(friendlyJabberwockAp?.sourceIds, ["gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters"]);
-  const friendlyFeatherCircleAp = enemyRecords.find((entry) => entry.id === "enemy.friendly-feather-circle")?.stats.find((entry) => entry.field === "AP" && entry.value === 30);
+  const friendlyFeatherCircle = enemyRecords.find((entry) => entry.id === "enemy.friendly-feather-circle");
+  for (const [field, value] of [["level", 29], ["MP", 994], ["EXP", 0], ["Gil", 0]]) {
+    const claim = friendlyFeatherCircle?.stats.find((entry) => entry.field === field && entry.value === value);
+    assert.equal(claim?.verification, "cross-checked", `enemy.friendly-feather-circle ${field}`);
+    assert.deepEqual(claim?.sourceIds, ["ffwiki-feather-circle", "drslice-friendly-feather-circle", "cour89-friendly-feather-circle", "jinsoku-friendly-feather-circle", "opatil-friendly-creature-stats"]);
+  }
+  assert.deepEqual(friendlyFeatherCircle?.stats.filter((entry) => entry.field === "HP").map((entry) => [entry.value, entry.verification]), [[3298, "disputed"], [0, "disputed"], [65535, "disputed"]]);
+  const friendlyFeatherCircleAp = friendlyFeatherCircle?.stats.find((entry) => entry.field === "AP" && entry.value === 30);
   assert.equal(friendlyFeatherCircleAp?.verification, "cross-checked");
   assert.deepEqual(friendlyFeatherCircleAp?.sourceIds, ["gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters"]);
   for (const [enemyId, value] of [["enemy.friendly-ladybird", 20], ["enemy.friendly-yeti", 20], ["enemy.friendly-mu", 10], ["enemy.friendly-ghost", 10], ["enemy.friendly-garuda", 40]]) {

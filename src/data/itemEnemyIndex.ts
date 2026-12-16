@@ -9183,7 +9183,12 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "gamefaqs-monster-list-20490",
       "gamefaqs-friendly-creatures-71891",
       "gamefaqs-forgotten-continent-71891",
-      "jegged-friendly-monsters"
+      "jegged-friendly-monsters",
+      "ffwiki-jabberwock",
+      "drslice-friendly-jabberwock",
+      "cour89-friendly-jabberwock",
+      "jinsoku-friendly-jabberwock",
+      "opatil-friendly-creature-stats"
     ],
     "encounterIds": [
       "encounter.forgotten-continent.blairsurpass-forest-pool",
@@ -11299,7 +11304,12 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-friendly-monsters",
       "cavesofnarshe-friendly-creatures",
       "gamefaqs-lost-continent-71891",
-      "gamerguides-mount-gulug"
+      "gamerguides-mount-gulug",
+      "ffwiki-feather-circle",
+      "drslice-friendly-feather-circle",
+      "cour89-friendly-feather-circle",
+      "jinsoku-friendly-feather-circle",
+      "opatil-friendly-creature-stats"
     ],
     "encounterIds": [
       "encounter.lost-continent.friendly-feather-circle"
