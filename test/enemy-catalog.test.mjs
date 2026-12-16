@@ -2616,6 +2616,9 @@ test("Crash Site Baku preparation keeps the solo duel, level guidance, and steal
   assert.match(guidance.setupAdvice, /no Fire caster/);
   assert.ok(["gamefaqs-evil-forest-71891", "jegged-evil-forest", "gamefaqs-walkthrough-15690"]
     .every((id) => guidance.sourceIds.includes(id) && enemy.sourceIds.includes(id) && sources.some((source) => source.id === id)));
+  assert.ok(enemy.sourceIds.includes("cour89-baku-crash-site") && sources.some((source) => source.id === "cour89-baku-crash-site"));
+  for (const field of ["level", "HP", "MP", "EXP", "AP", "Gil"]) assert.ok(enemy.stats.find((entry) => entry.field === field && entry.value !== 160)?.sourceIds.includes("cour89-baku-crash-site"), `Baku ${field} omits Cour89`);
+  assert.deepEqual(enemy.stats.find((entry) => entry.field === "HP" && entry.value === 160)?.sourceIds, ["gamefaqs-walkthrough-15690"]);
   assert.match(gamefaqs?.notes ?? "", /solo Zidane/);
   assert.match(jegged?.notes ?? "", /Rare Iron Sword \(6%\) per connected steal attempt/);
   assert.match(fightStep?.text ?? "", /Zidane's solo fight and a one-time steal window/);

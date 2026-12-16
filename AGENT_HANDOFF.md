@@ -2,7 +2,9 @@
 
 - **As of:** 2026-12-16
 - **Repository:** `Appl3Tree/FFIX-Guide` (`main`; cloned locally)
-- **Latest content/QA milestone:** Ragtime Mouse/True/False HP reconciliation (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 878 sources)
+- **Latest content/QA milestone:** Crash Site Baku 160-HP boundary review (199 enemies, 256 encounters, 882/882 loot slots, 2,495 paths, 422 ability claims, 879 sources)
+
+**Latest B04 Cour89 Crash Site Baku cross-check (2026-12-16):** Cour89’s distinct post-crash Baku table corroborates 2/202/1,285/0/0/0 for its modern-platform guide, while independent tables also report 202. No independently inspected source corroborates the older GameFAQs walkthrough’s approximate 160 HP for either Crash Site Baku or opening Masked Man; both source-scoped alternatives remain disputed. Cour89’s numeric loot ordering does not replace GameFAQs labels. Total sources: 879.
 
 **Latest B04 Ragtime Mouse/True/False HP reconciliation (2026-12-16):** Caves of Narshe corroborates the distinct 3,584/589/594 HP values and False's 23,852 EXP; direct Jinsoku tables report 0 HP for each quiz entity (and 0 False EXP). Every alternative is now disputed and source-scoped. Protect Ring template rows remain excluded from ordinary loot, so no quiz reward or gameplay behavior was widened. Total sources: 878.
 

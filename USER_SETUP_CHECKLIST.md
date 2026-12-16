@@ -2,6 +2,8 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** No owner setup changed. Added an archived published source boundary only; no gameplay, FFIX, or CrossOver access occurred.
 
+**Latest B04 Cour89 Crash Site Baku cross-check (2026-12-16):** No owner setup changed. Added published form-specific stat evidence and preserved the unresolved source boundary; the owner did not install or launch FFIX or CrossOver, and no gameplay occurred.
+
 **Latest B04 Ragtime Mouse/True/False HP reconciliation (2026-12-16):** No owner setup changed. Compared direct published stat tables only; the owner did not install or launch FFIX or CrossOver, and no gameplay occurred.
 
 **Latest B04 Cour89 Prima Vista stage Bomb behavior cross-check (2026-12-16):** No owner setup changed. Added published scripted-event evidence only; the owner did not install or launch FFIX or CrossOver, and no gameplay occurred.

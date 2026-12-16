@@ -264,7 +264,7 @@ const prisonCageViviStealSources = [...evilForestBossSources, "opatil-steal-list
 const plantBrainEyeDropsStealSources = [enemyListSourceId, "gamefaqs-evil-forest-71891", "jegged-evil-forest", "gamerguides-evil-forest"];
 const plantBrainIronHelmStealSources = [enemyListSourceId, "gamefaqs-evil-forest-71891", "gamefaqs-evil-forest-79143", "gamerguides-evil-forest"];
 const maskedManSources = ["gamefaqs-alexandria-71891", "gamefaqs-alexandria-79143", "jegged-prima-vista", "rpgclassics-primavista", "gamefaqs-walkthrough-15690"];
-const crashSiteBakuSources = ["gamefaqs-evil-forest-71891", "jegged-evil-forest", "rpgclassics-bestiary-a-c", "vgkami-evil-forest", "gamefaqs-walkthrough-15690"];
+const crashSiteBakuSources = ["gamefaqs-evil-forest-71891", "jegged-evil-forest", "rpgclassics-bestiary-a-c", "vgkami-evil-forest", "gamefaqs-walkthrough-15690", "cour89-baku-crash-site"];
 const iceCavernEnemySources = [enemyListSourceId, "gamefaqs-ice-cavern-71891", "jegged-ice-cavern"];
 const iceCavernBossSources = ["gamefaqs-ice-cavern-71891", "jegged-ice-cavern", "rpgclassics-ice-cavern"];
 const iceCavernSealionSources = [...iceCavernBossSources, "gamefaqs-ice-cavern-79143", "kamigame-ice-cavern-boss"];
@@ -6251,8 +6251,8 @@ const evilForestEnemyRecords: EnemyRecord[] = [
     name: "Baku (Prima Vista Crash Site)",
     encounterIds: ["encounter.evil-forest.baku-crash-site"],
     stats: [
-      ...crossCheckedStats([["level", 2], ["MP", 1285], ["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-evil-forest-71891", "jegged-evil-forest", "rpgclassics-bestiary-a-c"]),
-      { field: "HP", value: 202, sourceIds: ["gamefaqs-evil-forest-71891", "jegged-evil-forest", "rpgclassics-bestiary-a-c", "vgkami-evil-forest"], verification: "disputed" },
+      ...crossCheckedStats([["level", 2], ["MP", 1285], ["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-evil-forest-71891", "jegged-evil-forest", "rpgclassics-bestiary-a-c", "cour89-baku-crash-site"]),
+      { field: "HP", value: 202, sourceIds: ["gamefaqs-evil-forest-71891", "jegged-evil-forest", "rpgclassics-bestiary-a-c", "vgkami-evil-forest", "cour89-baku-crash-site"], verification: "disputed" },
       { field: "HP", value: 160, sourceIds: ["gamefaqs-walkthrough-15690"], verification: "disputed" },
     ],
     steals: [
@@ -6284,7 +6284,7 @@ const evilForestEnemyRecords: EnemyRecord[] = [
     preparationGuidance: crashSiteBakuPreparationGuidance,
     routeObjectiveIds: ["disc-1.evil-forest.baku-steals"],
     notes: [
-      "GameFAQs, RPGClassics, and VGKAMI list 202 HP. GheddonLN's older FAQ estimates about 160 HP for this later fight; the old value is retained as a disputed claim.",
+      "GameFAQs, RPGClassics, VGKAMI, and Cour89 list 202 HP. GheddonLN's older FAQ estimates about 160 HP for this later fight; no independent form-specific source found corroborates that estimate, so it remains a disputed source claim.",
       "Jegged lists the Iron Sword as a Rare steal at 6% per connected attempt and the Hi-Potion as Common at 70%; GameFAQs, RPGClassics, and VGKAMI label the Iron Sword Uncommon. The guide preserves the conflicting slot/rate reports rather than combining them.",
       "This post-crash fight is a separate profile from the opening Masked Man, even though both encounters involve Baku.",
     ],

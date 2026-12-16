@@ -5249,6 +5249,12 @@ export const sourceLinks: SourceLink[] = [
     "url": "https://jinsoku.net/ff9/monster/detail/185.html"
   },
   {
+    "id": "cour89-baku-crash-site",
+    "title": "Baku — monster data",
+    "publisher": "Cour89 Final Fantasy IX Complete Guide",
+    "url": "https://cour89.com/ff9/monsters/016.php"
+  },
+  {
     "id": "ffwiki-running-shoes",
     "title": "Running Shoes (Final Fantasy IX)",
     "publisher": "Final Fantasy Wiki",

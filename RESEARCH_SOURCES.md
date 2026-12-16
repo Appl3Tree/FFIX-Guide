@@ -1,3 +1,9 @@
+## Crash Site Baku and Masked Man 160-HP boundary review (2026-12-16)
+
+- Cour89's directly read Baku page identifies the Evil Forest/Prima Vista rescue fight and lists Level 2, 202 HP, 1,285 MP, 0 EXP/AP/Gil. It corroborates the post-crash Baku core values alongside GameFAQs, Jegged, RPGClassics, and VGKAMI.
+- Final Fantasy Wiki/Jegged independently identify opening Masked Man/Baku at 188 HP; RPGClassics/Cour89 independently identify the later Crash Site Baku at 202 HP. No independently inspected source reproduces the older GheddonLN GameFAQs walkthrough's 160-HP report for either form.
+- Keep both distinct 160 claims disputed and source-scoped. Cour89's 100%/High loot rows add no named-rarity provenance, and no release parity or direct gameplay claim follows from the comparison.
+
 ## Ragtime Mouse, True, and False HP reconciliation (2026-12-16)
 
 - Caves of Narshe's directly read single page has separate tables for Ragtime Mouse (3,584 HP), True (589 HP), and False (594 HP), plus False's 23,852 EXP. These match the existing Final Fantasy Wiki claims. Its Protect Ring template rows conflict with its prose description of the quiz reward and are deliberately excluded from ordinary loot provenance.

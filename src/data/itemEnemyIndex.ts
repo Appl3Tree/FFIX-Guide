@@ -1682,7 +1682,8 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "jegged-evil-forest",
       "rpgclassics-bestiary-a-c",
       "vgkami-evil-forest",
-      "gamefaqs-walkthrough-15690"
+      "gamefaqs-walkthrough-15690",
+      "cour89-baku-crash-site"
     ],
     "encounterIds": [
       "encounter.evil-forest.baku-crash-site"
@@ -16387,7 +16388,8 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
       "jegged-evil-forest",
       "rpgclassics-bestiary-a-c",
       "vgkami-evil-forest",
-      "gamefaqs-walkthrough-15690"
+      "gamefaqs-walkthrough-15690",
+      "cour89-baku-crash-site"
     ],
     "formation": [
       {

@@ -2,6 +2,8 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** An archived FFSKY publication explicitly skips optional ATEs for its sword-only 12-hour route. Added a source-scoped compatibility note; it does not generalize to every Excalibur II path, resolve Movie Critic compatibility, or establish PAL/remaster timer behavior. Total sources: 873.
 
+**Latest B04 Cour89 Crash Site Baku cross-check (2026-12-16):** Added Cour89’s exact 2/202/1,285/0/0/0 post-crash Baku table to matching core stats only. Its modern-platform scope does not resolve the older PlayStation walkthrough’s 160-HP estimate; no independent 160-HP form match was found, and source-specific loot labels remain unchanged. Total sources: 879.
+
 **Latest B04 Ragtime Mouse/True/False HP reconciliation (2026-12-16):** Caves of Narshe’s separate records corroborate Ragtime Mouse/True/False 3,584/589/594 HP and False 23,852 EXP. Jinsoku directly reports 0 HP for all three and 0 False EXP, so each conflict remains visible; its no-defeat prose and source templates do not alter quiz rewards, loot, or release claims. Total sources: 878.
 
 **Latest B04 Cour89 Prima Vista stage Bomb behavior cross-check (2026-12-16):** Cour89's third-Steiner and Prima Vista pages independently corroborate only the scripted stage Bomb's identity: it appears beside Steiner, cannot be targeted, uses Grow three times, and ends the sequence. Its displayed table belongs to Steiner, so Final Fantasy Wiki remains the stage Bomb's sole stat/reward source; this adds no ordinary-form, gameplay, or release claim. Total sources: 874.

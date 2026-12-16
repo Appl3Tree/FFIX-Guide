@@ -6874,6 +6874,14 @@ export const sources = [
     notes: "Directly read Japanese False/Batsu answer-target table reporting Level 11, HP 0, 376 MP, 0 EXP/Gil/AP, no loot, and world-map presence. Its prose says attacking the target selects False and it cannot be defeated. The 0 HP conflicts with Final Fantasy Wiki/Caves of Narshe's 594; its 0 EXP matches Cour89 against the 23,852 Final Fantasy Wiki/Caves report. The conflicts remain source-scoped and do not establish live behavior or release parity.",
   },
   {
+    id: "cour89-baku-crash-site",
+    title: "Baku — monster data",
+    publisher: "Cour89 Final Fantasy IX Complete Guide",
+    url: "https://cour89.com/ff9/monsters/016.php",
+    accessed: "2026-12-16",
+    notes: "Directly read Japanese modern-platform Baku table for the Evil Forest / Prima Vista sequence: Level 2, 202 HP, 1,285 MP, 0 EXP/AP/Gil, plus Hi-Potion and Iron Sword in its 100%/High ordered steal rows. It corroborates only matching core stats for the distinct post-crash Baku record. The 100%/High labels do not replace GameFAQs' named loot-slot labels, and its 202 HP does not corroborate the older 160-HP GameFAQs walkthrough estimate.",
+  },
+  {
     id: "ffwiki-running-shoes",
     title: "Running Shoes (Final Fantasy IX)",
     publisher: "Final Fantasy Wiki",
