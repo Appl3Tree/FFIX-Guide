@@ -1,3 +1,7 @@
+## Full Semantic Content Validation & Side-by-Side GameFAQs Disc I–IV Walkthrough Audit (2026-12-16)
+
+- No new external sources registered (total remains **974**; directly cross-checked all 44 chapters side-by-side against already-registered `gamefaqs-*-71891` captures via Wayback Machine). Added `src/data/playerPreparationCopy.ts` (68 clean Prep & Level Tips), `src/data/playerCopyOverrides.ts` (1,915 semantically verified player-copy overrides), and fixed walking-order, missing-content, and 20 inline-placement bugs across Discs I–IV (`371/371` tests, 0 audit errors, 53 chunks / 0 cycles).
+
 ## Zero-Author-Leak Generated Shards, Full Dark Mode Audit, Phantom-Checkmark Fix & Platform-Aware Walkthrough Achievements (2026-12-16)
 
 - No new external sources registered (total remains **974**). Expanded `src/lib/playerCopy.ts` from the full `src/data/sources.ts` publisher/host inventory, sanitized all 12 generated UI shards at build time, fixed Dark Mode phantom checkmarks and all 21/21 route/sub-tab Dark Mode colors, and wired all 86 parity achievements into platform-aware inline Walkthrough step/chapter checklists (`370/370` tests, `totalDomLeaks: 0`, 52 chunks / 0 cycles).

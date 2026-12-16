@@ -25,6 +25,8 @@ import { shopReferenceGroupsPart2 } from "../src/data/shopReferencePart2.ts";
 import { treasureReferenceGroups } from "../src/data/treasureReferenceIndex.ts";
 import { synthesisReferenceRecords } from "../src/data/synthesisReferenceIndex.ts";
 import { filterPlayerNotes, formatPlayerLabel, formatPlayerText, isInternalProvenanceNote } from "../src/lib/playerCopy.ts";
+import { getEnemyPreparationCopy, getSectionPreparationCopy, PLAYER_PREPARATION_BY_ENEMY, PLAYER_PREPARATION_BY_SECTION } from "../src/data/playerPreparationCopy.ts";
+import { PLAYER_COPY_OVERRIDES } from "../src/data/playerCopyOverrides.ts";
 
 const META_LEAK_RE = /(?:^|[^a-zA-Z0-9_])(GameFAQs|Jegged|Final Fantasy Wiki|FFWiki|Caves of Narshe|CavesOfNarshe|Cour89|FFSKY|RPGClassics|FFDic|Flactem|Gamer Guides|GamerGuides|Game8|Opa-?Til|FFOnline|PSNProfiles|TrueAchievements|TrueSteamAchievements|Exophase|Piggyback|Atomos199|FFUniverse|EliteGrindLab|DrSlice|Icksmehl|FFMASTER|BradyGames|Masvega|Xenomic|Kyokugen|Neoseeker|StrategyWiki|Kamigame|TozAnarkand|Rapla|Xiamut|Jinsoku|Syumimania|NYUSUKE|Papastew|VGKAMI|Kinkoma|Puki|Gbness|Blackestmage|Andrew_Testa|ATadeo_|Revival_Flame|VGR|Skasch|MIZUKEN|mikotomoki|Meristation|GameClue|GamerSky|GameRevolution|ArrPeeGeeZ|CouchPotato|LMagnuz|Magicxgame|Scizoreon|Sybillium|Ultima13|Vriske|YSF|bover_87|Nibelung|SaladFrog|TheSlacker|Lesieur|dammit9x|atwiki|wikiwiki|PlayStationTrophies|XboxAchievements|Hima Trophy|Gamers Wiki|Gorilla ?Wiki|Quest Compendium|Land Island|Balamb Garden|Seven Heavens|Trophies Hunter|Steam Community|Almar|Deis'? Discs|Megane Kangaroo|Game Dog|Noisy Pixel|RPG ?Site|X Buster|Red[_ ]Scarlet|PlayOnline|Kouryaku\.red|FF9Guide\.info|Final-Fantasy\.ch|FFDQ|FF9攻略情報サイト|FF9まとめ|FF用語辞典|攻略空間|極限攻略|彩りの大地|眼鏡カンガルー|天幻网|喵喵的家|Final Fantasy Exodus|Final Fantasy Extreme|Final Fantasy Online|Steam comment(?:er)?|Steam guide|Xbox achievement guide|trophy guide|perfect-save guide|guide author|route sources?|other guides?|older guide|published guides?|published tables?|published routes?|reviewed guides?|reviewed routes?|reviewed catalogs?|source[- ]?(?:checked|linked|ordered|specific|backed|conflict(?:ed|s)?|dispute|scope|scoped|guide|reported|listed|target|status|provenance)|research|researched|coverage|verified|unverified|untested|provenance|modeled|modelled|canonical|gameplay[- ]?tested|crosswalk|cross-checked|audit|audited|owner[- ]?gated|single[- ]?source|multi[- ]?source|disputed|evidence status|\.(?:com|net|org|jp|de|it|info|red|ch)\b)(?:$|[^a-zA-Z0-9_])/i;
 
@@ -163,6 +165,43 @@ test("generated UI shards (chapterInline, globalSearch, shops, treasures, synthe
   walk("treasures", treasureReferenceGroups);
   walk("synthesis", synthesisReferenceRecords);
   assert.deepEqual(shardLeaks, []);
+});
+
+test("every walkthrough section and enemy preparationGuidance has clean hand-authored playerPreparationCopy with zero unnamed meta-references", () => {
+  const UNNAMED_META_RE = /\b(the\s+notes\b|no\s+notes\b|enemy\s+stat,\s+not\s+a\s+party|boss(?:'s)?\s+stat,\s+not\s+a\s+party|D[1-4]-\d\d|table\s+evidence|published-table|no\s+(?:source|rate|odds|frequency)\s+(?:is|are)\s+(?:inferred|asserted|verified|confirmed|established)|Goldnadel|みこしかつぎ|Südentor|Baumwollkleid|reviewed\s+(?:guides?|routes?|tables?|sources?|standard)|reports?\s+(?:differ|conflict)|preserve\s+both)\b/i;
+
+  for (const chapter of walkthroughChapters) {
+    for (const section of chapter.sections) {
+      if (!section.preparationGuidance) continue;
+      const copy = getSectionPreparationCopy(section.id);
+      assert.ok(copy && copy.setup.trim().length > 20, `Missing clean playerPreparationCopy for walkthrough section ${section.id}`);
+      for (const value of [copy.suggestedLevel, copy.profile, copy.grinding, copy.setup]) {
+        if (!value) continue;
+        assert.doesNotMatch(value, META_LEAK_RE, `Meta leak in section prep ${section.id}: ${value}`);
+        assert.doesNotMatch(value, UNNAMED_META_RE, `Unnamed meta leak in section prep ${section.id}: ${value}`);
+      }
+    }
+  }
+
+  for (const enemy of enemyRecords) {
+    if (!enemy.preparationGuidance) continue;
+    const copy = getEnemyPreparationCopy(enemy.id);
+    assert.ok(copy && copy.setup.trim().length > 20, `Missing clean playerPreparationCopy for enemy ${enemy.id}`);
+    for (const value of [copy.suggestedLevel, copy.profile, copy.grinding, copy.setup]) {
+      if (!value) continue;
+      assert.doesNotMatch(value, META_LEAK_RE, `Meta leak in enemy prep ${enemy.id}: ${value}`);
+      assert.doesNotMatch(value, UNNAMED_META_RE, `Unnamed meta leak in enemy prep ${enemy.id}: ${value}`);
+    }
+  }
+
+  assert.ok(Object.keys(PLAYER_PREPARATION_BY_SECTION).length >= 45);
+  assert.ok(Object.keys(PLAYER_PREPARATION_BY_ENEMY).length >= 23);
+
+  for (const [key, value] of Object.entries(PLAYER_COPY_OVERRIDES)) {
+    if (!value) continue;
+    assert.doesNotMatch(value, META_LEAK_RE, `Meta leak in playerCopyOverrides[${key}]: ${value.slice(0, 140)}`);
+    assert.doesNotMatch(value, UNNAMED_META_RE, `Unnamed meta leak in playerCopyOverrides[${key}]: ${value.slice(0, 140)}`);
+  }
 });
 
 test("playerCopy preserves actionable player clauses when paired with provenance jargon in the same sentence", () => {

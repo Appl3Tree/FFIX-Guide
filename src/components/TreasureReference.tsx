@@ -2,7 +2,7 @@ import { ChevronDown, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { arcs, guideAreas } from "../data/guide";
 import { treasureReferenceGroups } from "../data/treasureReferenceIndex";
-import { formatPlayerText, isInternalProvenanceNote } from "../lib/playerCopy";
+import { formatPlayerText } from "../lib/playerCopy";
 const areaById = new globalThis.Map(guideAreas.map((area) => [area.id, area] as const));
 const arcById = new globalThis.Map(arcs.map((arc) => [arc.id, arc] as const));
 
@@ -131,7 +131,6 @@ export function TreasureReference({ onOpenChapter, initialQuery, queryNonce }: {
                   {group.entries.map((entry) => {
                     const locationText = formatPlayerText(entry.location);
                     const conditionText = formatPlayerText(entry.conditions);
-                    const noteText = entry.notes && !isInternalProvenanceNote(entry.notes) ? formatPlayerText(entry.notes) : "";
                     return (
                       <li key={entry.pathId}>
                         <div className="synthesis-window-top">
@@ -141,9 +140,9 @@ export function TreasureReference({ onOpenChapter, initialQuery, queryNonce }: {
                         <p className="synthesis-window-meta">{entry.itemCategory} · {availabilityLabels[entry.availability] ?? entry.availability}</p>
                         {locationText && <p>{locationText}</p>}
                         {conditionText && <p>{conditionText}</p>}
-                        {noteText && <p className="directory-entry-note">{noteText}</p>}
                       </li>
                     );
+
                   })}
                 </ul>
               </div>

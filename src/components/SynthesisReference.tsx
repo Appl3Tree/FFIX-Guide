@@ -2,7 +2,13 @@ import { ChevronDown, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { arcs, guideAreas } from "../data/guide";
 import { synthesisReferenceRecords, type SynthesisReferenceRecord } from "../data/synthesisReferenceIndex";
-import { formatPlayerLabel, formatPlayerText, isInternalProvenanceNote } from "../lib/playerCopy";
+import { formatPlayerLabel, formatPlayerText } from "../lib/playerCopy";
+
+const PLAYER_SYNTHESIS_TIPS: Record<string, string> = {
+  "game-item.pumice": "Teaches Dagger her ultimate summon, Ark.",
+  "game-item.pumice-piece": "Warning: consumes Queen Stella's unique Hammer and Pumice — mutually exclusive with keeping Hammer for the bonus ending scene and Pumice for teaching Dagger Ark.",
+  "game-item.save-the-queen": "Creates a usable copy for Steiner (teaches no abilities, though keeping it unlocks an extra scene in the ending if Hammer is also kept).",
+};
 const areaById = new globalThis.Map(guideAreas.map((area) => [area.id, area] as const));
 const arcById = new globalThis.Map(arcs.map((arc) => [arc.id, arc] as const));
 
@@ -123,7 +129,7 @@ export function SynthesisReference({ onOpenChapter, initialQuery, queryNonce }: 
                 </summary>
                 <div className="synthesis-recipe-body">
                   <p className="synthesis-recipe-formula"><strong>Formula:</strong> {formula} + {record.cost.amount.toLocaleString()} Gil → <strong>{record.resultName}</strong> ({record.resultCategory})</p>
-                  {record.notes && !isInternalProvenanceNote(record.notes) && <p className="synthesis-recipe-note">{formatPlayerText(record.notes)}</p>}
+                  {PLAYER_SYNTHESIS_TIPS[record.resultItemId] && <p className="synthesis-recipe-note">{PLAYER_SYNTHESIS_TIPS[record.resultItemId]}</p>}
                   {record.windows.length > 0 && (
                     <div className="synthesis-recipe-windows">
                       <h3>Shop windows</h3>

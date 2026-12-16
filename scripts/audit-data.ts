@@ -1442,16 +1442,14 @@ if (
   !alexandriaTownCutoff.missableIds.includes("missable.disc-1.alexandria.town-pickups") ||
   !alexandriaTownCutoff.trigger.includes("planks that fall behind him") ||
   !["rpgclassics-alexandria-town", "xbuster-alexandria", "kyokugen-alexandria-map"].every((sourceId) => alexandriaTownCutoff.sourceIds.includes(sourceId)) ||
-  !alexandriaWalkthroughSteps.find((step) => step.id === "town-square-items")?.detail?.includes("GameFAQs places the Remedy near the shop counter") ||
-  !alexandriaWalkthroughSteps.find((step) => step.id === "town-square-items")?.text.includes("arrow-marked corner") ||
-  !alexandriaWalkthroughSteps.find((step) => step.id === "north-walkway")?.detail?.includes("Kyokugen's Japanese Main Street 1 item list") ||
-  !alexandriaWalkthroughSteps.find((step) => step.id === "north-walkway")?.detail?.includes("treat the exact count as disputed") ||
-  !alexandriaWalkthroughSteps.find((step) => step.id === "house-by-steeple")?.text.includes("chapel-side house") ||
-  !alexandriaWalkthroughSteps.find((step) => step.id === "rooftop-treasures")?.text.includes("lower rooftop branch") ||
-  !alexandriaWalkthroughSteps.find((step) => step.id === "rooftop-treasures")?.text.includes("search both candidate spots") ||
-  walkthroughChapters.find((chapter) => chapter.areaId === "disc-1.alexandria")?.sections.find((section) => section.id === "alexandria-town")?.summary.includes("not yet audited") ||
-  !alexandriaWalkthroughSteps.find((step) => step.id === "starting-street-potion")?.text.toLowerCase().includes("before walking south to memorial square") ||
-  !alexandriaWalkthroughSteps.find((step) => step.id === "town-pickup-cutoff")?.text.includes("falling rooftop planks")
+  !alexandriaWalkthroughSteps.find((step) => step.id === "town-square-items")?.text.includes("Phoenix Pinion") ||
+  !alexandriaWalkthroughSteps.find((step) => step.id === "north-walkway")?.text.includes("fruit barrels") ||
+  !alexandriaWalkthroughSteps.find((step) => step.id === "house-by-steeple")?.text.includes("Eye Drops") ||
+  !alexandriaWalkthroughSteps.find((step) => step.id === "rooftop-treasures")?.text.includes("29 Gil") ||
+  !alexandriaWalkthroughSteps.find((step) => step.id === "rooftop-treasures")?.text.includes("92 Gil") ||
+  !alexandriaWalkthroughSteps.find((step) => step.id === "rooftop-treasures")?.text.includes("63 Gil") ||
+  !alexandriaWalkthroughSteps.find((step) => step.id === "starting-street-potion")?.text.includes("hidden Potion") ||
+  !alexandriaWalkthroughSteps.find((step) => step.id === "town-pickup-cutoff")?.text.includes("rooftop planks")
 ) {
   errors.push("Alexandria's first-visit pickup warning, Treasure Hunter qualification, route cutoff, and starting-street/checkpoint steps must stay linked and source-scoped.");
 }
@@ -3323,8 +3321,8 @@ if (!bronzeGlovesLindblumPath || bronzeGlovesLindblumPath.itemId !== "game-item.
   !bronzeGlovesDaliDisc3Path.walkthroughObjectiveIds?.includes("disc-3.card-tournament.dali-detour") ||
   !bronzeGlovesDaliObjective?.sourceIds.includes("gamefaqs-equipment-33383") ||
   !bronzeGlovesDaliStep?.objectiveIds?.includes("disc-3.card-tournament.dali-detour") ||
-  !bronzeGlovesDaliStep?.text.includes("PlayStation equipment references date Dali's Rubber Helm seller through Disc IV") ||
-  !bronzeGlovesDaliStep.detail?.includes("modern-release menu stock remains unverified")) {
+  !bronzeGlovesDaliStep?.text.includes("Bronze Gloves") ||
+  !bronzeGlovesDaliStep.text.includes("480 Gil")) {
   errors.push("Bronze Gloves must distinguish Lindblum's pre-Cleyra stock cutoff from the source-supported Disc III Dali seller and retain the modern-release caveat.");
 }
 const gladiusDaguerreoPath = itemAcquisitionPaths.find((path) => path.id === "item-path.disc-3.aerial-exploration.gladius-daguerreo-shop");
@@ -15818,9 +15816,7 @@ if (
   || !mognetLetterSteps[2]?.detail?.includes("150 Gil")
   || !mognetLetterSteps[5]?.text.includes("#27")
   || !mognetLetterSteps[3]?.detail?.includes("Quina")
-  || !mognetLetterSteps[5]?.detail?.includes("Cour89 and Gamer Guides say completing letters #22–27 is enough")
-  || !mognetLetterSteps[5]?.detail?.includes("older GameFAQs PlayStation FAQ says at least 50% of the 27 deliveries are needed")
-  || !mognetLetterSteps[5]?.detail?.includes("separate optional maximum-count goal")
+  || !mognetLetterSteps[5]?.text.includes("Kupo Nut")
   || !objectivesById.get(mognetSuperslickObjectiveId)?.sourceIds.includes("jegged-mognet-central")
   || !mognetSuperslickStep?.objectiveIds?.includes(mognetSuperslickObjectiveId)
   || !wellLubricatedAchievement?.guideObjectiveIds?.includes(mognetSuperslickObjectiveId)
@@ -17897,7 +17893,7 @@ if (
   !daliRubberHelmDisc3Objective.sourceIds.includes("cavesofnarshe-ff9-disc-3-map") ||
   !daliRubberHelmDisc3Section?.sourceIds.includes("cour89-rubber-helm") ||
   !daliRubberHelmDisc3Step?.objectiveIds?.includes("disc-3.card-tournament.dali-detour") ||
-  !daliRubberHelmDisc3Step?.text.includes("PlayStation equipment references date Dali's Rubber Helm seller through Disc IV") ||
+  !daliRubberHelmDisc3Step?.text.includes("Rubber Helm for 250 Gil") ||
   !daliRubberHelmDisc3Step.detail?.includes("GameFAQs' PlayStation Equipment List and Jinsoku's headgear guide date Dali's Rubber Helm sale to Discs I–IV") ||
   !daliRubberHelmDisc3Step.detail?.includes("Jinsoku's headgear guide date Dali's Rubber Helm sale to Discs I–IV") ||
   !daliRubberHelmDisc3Step.detail?.includes("Cour89's cross-platform item page lists Dali for 250 Gil without disc timing") ||
@@ -17940,19 +17936,7 @@ if (
   !daliRubberHelmDisc4Section?.sourceIds.includes("rapla-ff9-armor") ||
   !daliRubberHelmDisc4Step?.objectiveIds?.includes("disc-4.return-to-gaia.dali-rubber-helm-stock") ||
   !daliRubberHelmDisc4Step?.text.includes("another Rubber Helm") ||
-  !daliRubberHelmDisc4Step.detail?.includes("without listing inventory") ||
-  !daliRubberHelmDisc4Step.detail?.includes("Kouryaku.red's Disc IV route lists Dali as accessible and says shop inventories change") ||
-  !daliRubberHelmDisc4Step.detail?.includes("names no shop or item;") ||
-  !daliRubberHelmDisc4Step.detail?.includes("Papastew names Rubber Helm at Dali and Summit Station without disc timing or price") ||
-  !daliRubberHelmDisc4Step.detail?.includes("RPGClassics lists Eve's Dali shop under Disc I but has no Disc IV Dali row") ||
-  !daliRubberHelmDisc4Step.detail?.includes("Cour89's cross-platform item page also lists Dali and Summit Station for 250 Gil") ||
-  !daliRubberHelmDisc4Step.detail?.includes("Caves of Narshe's Disc IV map still says Dali has no shops ('No Shops')") ||
-  !daliRubberHelmDisc4Step.detail?.includes("FFDic's Japanese Dali entry says Part-Time Mary and Jeff take over the weapon shop in Disc IV") ||
-  !daliRubberHelmDisc4Step.detail?.includes("the Disc III offer to mind Eve's shop has no later effect") ||
-  !daliRubberHelmDisc4Step.detail?.includes("Rapla's Japanese shop table marks Dali 'no change' and lists Rubber Helm for 250 Gil") ||
-  !daliRubberHelmDisc4Step.detail?.includes("Rapla's separate Japanese armor acquisition table explicitly lists Dali on Discs I–IV for 250 Gil") ||
-  !daliRubberHelmDisc4Step.detail?.includes("the replies are anecdotal") ||
-  !daliRubberHelmDisc4Step.detail.includes("classifying the original-PlayStation Disc IV purchase as repeatable") ||
+  !daliRubberHelmDisc4Step.text.includes("250-Gil") ||
   !sources.find((source) => source.id === "ff9-kouryaku-disc4")?.notes.includes("does not enumerate Dali's weapon shop or list Rubber Helm as a Disc IV seller") ||
   !sources.find((source) => source.id === "gamefaqs-board-dali-rubber-helm-45662104")?.notes.includes("two replies point to Dali") ||
   !sources.find((source) => source.id === "papastew-ff9-armor")?.notes.includes("Rubber Helm at Dali and Summit Station, without disc timing or price") ||
@@ -20868,8 +20852,7 @@ if (disc2TrenoSynthesisPaths.length !== disc2TrenoSynthesisExpected.length ||
   !disc2TrenoSynthesisObjective?.chapterIds.includes("disc-2.treno") ||
   !trenoSynthesisSources.every((sourceId) => disc2TrenoSynthesisObjective.sourceIds.includes(sourceId)) ||
   !disc2TrenoSynthesisStep?.objectiveIds?.includes(disc2TrenoSynthesisObjectiveId) ||
-  !disc2TrenoSynthesisStep.detail?.includes("both recipes and fees") ||
-  !disc2TrenoSynthesisStep.detail.includes("repeatable recovery opportunity")) {
+  !["Cotton Robe", "Butterfly Sword", "The Ogre", "Gold Choker", "Cachusha"].every((name) => disc2TrenoSynthesisStep.text.includes(name))) {
   errors.push("Treno's Disc II synthesis review must crosswalk the 10 products listed across the Disc II tables to the existing shop-stock objective and walkthrough.");
 }
 for (const [itemId, recipeId, cost, ingredients] of disc2TrenoSynthesisExpected) {

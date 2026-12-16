@@ -1,3 +1,5 @@
+import { hashPlayerCopyKey, PLAYER_COPY_OVERRIDES } from "../data/playerCopyOverrides.ts";
+
 const REGISTERED_PUBLISHERS = [
   // Full domains & Japanese/Chinese titles FIRST (longest-match prevents ".com" fragments)
   "PlayStationTrophies\\.org",
@@ -258,6 +260,11 @@ function cleanClause(raw: string): string {
 
 export function formatPlayerText(text: string | undefined | null): string {
   if (!text) return "";
+  const overrideKey = hashPlayerCopyKey(text);
+  if (Object.prototype.hasOwnProperty.call(PLAYER_COPY_OVERRIDES, overrideKey)) {
+    return PLAYER_COPY_OVERRIDES[overrideKey];
+  }
+
   const sentences = text.split(/(?<=[.!?])\s+/);
   const cleanedSentences: string[] = [];
 

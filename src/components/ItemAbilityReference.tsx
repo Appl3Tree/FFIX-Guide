@@ -13,7 +13,7 @@ import {
 import { loadAllItemPaths, loadItemPathsForItem } from "../data/itemPathLoaders";
 import { guideChapterSequence } from "../data/progression";
 import { arcs, guideAreas } from "../data/guide";
-import { formatPlayerLabel, formatPlayerText, isInternalProvenanceNote } from "../lib/playerCopy";
+import { formatPlayerLabel, formatPlayerText } from "../lib/playerCopy";
 const chapterOrder = new globalThis.Map(guideChapterSequence.map((chapterId, index) => [chapterId, index] as const));
 const sortByChapter = <T extends { chapterId: string }>(left: T, right: T) =>
   (chapterOrder.get(left.chapterId) ?? Number.MAX_SAFE_INTEGER) - (chapterOrder.get(right.chapterId) ?? Number.MAX_SAFE_INTEGER);
@@ -137,7 +137,6 @@ function ItemReferenceEntry({ entry, loadedPaths, onOpenChapter }: {
         <h3>Where to get it</h3>
         <ul className="item-reference-path-list">{resolvedPaths.map((path) => {
           const conditionText = formatPlayerText(path.conditions);
-          const noteText = path.notes && !isInternalProvenanceNote(path.notes) ? formatPlayerText(path.notes) : "";
           return <li key={path.id}>
             <div className="item-reference-row-heading">
               <strong>{formatPlayerLabel(path.shopName) || (path.enemyId ? itemEnemyNames[path.enemyId] : undefined) || acquisitionMethodLabels[path.method]}</strong>
@@ -145,8 +144,8 @@ function ItemReferenceEntry({ entry, loadedPaths, onOpenChapter }: {
             </div>
             <p className="item-reference-route-meta">{acquisitionMethodLabels[path.method]} · {acquisitionAvailabilityLabels[path.availability]} · {path.quantity}×{path.cost ? ` · ${path.cost.amount.toLocaleString()} Gil` : ""}</p>
             {conditionText && <p>{conditionText}</p>}
-            {noteText && <p>{noteText}</p>}
           </li>;
+
         })}</ul>
       </section>}
       {entry.abilities.length > 0 && <section className="item-reference-group" aria-label={`${entry.item.name} taught abilities`}>

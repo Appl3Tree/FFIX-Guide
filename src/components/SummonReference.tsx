@@ -5,7 +5,7 @@ import { arcs, guideAreas } from "../data/guide";
 import type { GameItem, ItemAcquisitionPath } from "../data/items";
 import { summonEnemyNames, summonItemPaths, summonItems } from "../data/summonReferenceIndex";
 import type { PlaythroughProfile } from "../domain/progress";
-import { formatPlayerLabel, formatPlayerText, isInternalProvenanceNote } from "../lib/playerCopy";
+import { formatPlayerLabel, formatPlayerText } from "../lib/playerCopy";
 
 const summonNames = new Set([
   "Shiva", "Ifrit", "Ramuh", "Atomos", "Odin", "Leviathan", "Bahamut", "Ark",
@@ -109,7 +109,6 @@ function SummonLearningSource({ entry, profile, onToggleObjective, onOpenChapter
 }) {
   const { mastery, item, routes } = entry;
   const learned = profile.marks[mastery.id]?.complete === true;
-  const playerNote = mastery.researchNote && !isInternalProvenanceNote(mastery.researchNote) ? formatPlayerText(mastery.researchNote) : "";
 
   return <section className="summon-character-record" aria-label={`${mastery.character} ${mastery.abilityName} learning details`}>
     <div className="summon-character-heading">
@@ -130,7 +129,6 @@ function SummonLearningSource({ entry, profile, onToggleObjective, onOpenChapter
       <div><dt>Learning item</dt><dd>{item?.name ?? mastery.equipmentNames.join(", ")}</dd></div>
       <div><dt>Effect</dt><dd>{mastery.effect}</dd></div>
     </dl>
-    {playerNote && <p className="summon-research-note">{playerNote}</p>}
 
     {item && <details className="summon-acquisition-details">
       <summary>{item.name} · {routes.length} acquisition {routes.length === 1 ? "route" : "routes"}<ChevronDown size={14} aria-hidden="true" /></summary>
@@ -139,7 +137,6 @@ function SummonLearningSource({ entry, profile, onToggleObjective, onOpenChapter
           const chapter = chapterById.get(path.chapterId);
           const arcLabel = chapter ? arcById.get(chapter.arcId)?.label : undefined;
           const conditionText = formatPlayerText(path.conditions);
-          const noteText = path.notes && !isInternalProvenanceNote(path.notes) ? formatPlayerText(path.notes) : "";
           return <li key={path.id}>
             <div className="summon-route-heading">
               <strong>{acquisitionTitle(path)}</strong>
@@ -147,8 +144,8 @@ function SummonLearningSource({ entry, profile, onToggleObjective, onOpenChapter
             </div>
             <p className="summon-route-meta">{arcLabel ? `${arcLabel} · ` : ""}{chapter?.title ?? path.chapterId} · {methodLabels[path.method]} · {availabilityLabels[path.availability]} · {path.quantity}×{path.cost ? ` · ${path.cost.amount.toLocaleString()} Gil` : ""}</p>
             {conditionText && <p>{conditionText}</p>}
-            {noteText && <p>{noteText}</p>}
           </li>;
+
         })}
       </ul> : <p>No additional acquisition routes listed.</p>}
     </details>}

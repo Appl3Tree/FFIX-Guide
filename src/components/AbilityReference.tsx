@@ -13,7 +13,6 @@ import {
 import { gameRouteEdges, guideChapterSequence } from "../data/progression";
 import { guideAreas } from "../data/guide";
 import type { PlaythroughProfile } from "../domain/progress";
-import { formatPlayerText, isInternalProvenanceNote } from "../lib/playerCopy";
 
 const guideAreaById = new globalThis.Map(guideAreas.map((area) => [area.id, area] as const));
 
@@ -369,7 +368,6 @@ export function AbilityReference({ profile, onToggleObjective, onOpenChapter, in
             {ability.actionMastery.map((entry) => <div className="equipment-ability-action-detail" key={`${entry.id}.detail`}>
               <p>{entry.effect}</p>
               <p><strong>Learned from:</strong> {entry.equipmentNames.join(", ")}</p>
-              {entry.researchNote && !isInternalProvenanceNote(entry.researchNote) && <p className="equipment-ability-research-note">{formatPlayerText(entry.researchNote)}</p>}
             </div>)}
             {actionEquipmentWithoutItemRecord.length > 0 && <p className="equipment-ability-index-note">Also learned from: {actionEquipmentWithoutItemRecord.join(", ")}.</p>}
           </section>}
@@ -409,7 +407,6 @@ export function AbilityReference({ profile, onToggleObjective, onOpenChapter, in
                   </div>;
                 })}
               </div>}
-              {entry.researchNote && !isInternalProvenanceNote(entry.researchNote) && <p className="equipment-ability-research-note">{formatPlayerText(entry.researchNote)}</p>}
             </div>)}
           </section>}
           {ability.equipment.length > 0 && <ul className="equipment-ability-items">

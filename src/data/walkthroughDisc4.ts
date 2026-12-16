@@ -211,8 +211,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "gaia-return-pisces",
             kind: "pickup",
-            text: "Search the Invincible's bridge for the Pisces Stellazzio chest, then take Pisces and any other pending coins to Queen Stella in Treno.",
-            detail: "Delivering the twelve standard coins completes the regular Queen Stella reward sequence and opens her request for one final coin. Keep collecting the pending rewards until she gives the Ophiucus lead.",
+            text: "Search the Invincible's bridge for the Pisces Stellazzio chest, then deliver Pisces (and any remaining ordinary coins) to Queen Stella in Treno to receive the 12th-coin Robe of Lords reward and trigger her request for the 13th coin.",
+            detail: "Keep talking to Queen Stella until you collect every reward through Robe of Lords and receive her clue to return to Quan's Dwelling for Ophiucus.",
             objectiveIds: ["disc-4.return-to-gaia.pisces-stellazzio", "disc-3.card-tournament.stellazzio-rewards"],
           },
           {
@@ -324,8 +324,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "gaia-return-mognet-letter-27",
             kind: "optional",
-            text: "Return to Kupo in Alexandria's Steeple and deliver Noggy's letter #27. Kupo tells you that Ruby has the item needed to repair Mognet Central.",
-            detail: "Cour89 and Gamer Guides say completing letters #22–27 is enough for the repair quest; an older GameFAQs PlayStation FAQ says at least 50% of the 27 deliveries are needed. The guide preserves this unresolved source conflict. Track all 27 numbered letters as a separate optional maximum-count goal.",
+            text: "Return to Kupo in Alexandria's Steeple and deliver Noggy's letter #27. Kupo points you to Ruby for the repair item — and remember that each Mognet delivery awards a Kupo Nut (keep the final Kupo Nut if you want one in your inventory).",
             objectiveIds: ["disc-4.return-to-gaia.mognet-letter-27"],
           },
           {

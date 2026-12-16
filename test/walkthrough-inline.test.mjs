@@ -115,7 +115,8 @@ test("section-indexed inline bundles preserve exact room-by-room and encounter-o
   // Memoria: Maliris -> Tiamat -> Hades + Master Synthesist -> Kraken -> Lich -> Deathguise
   const memoria = allInlineBundles["disc-4.memoria"];
   assert.equal(memoria.sections["memoria-maliris"].bossEncounters[0]?.encounterId, "encounter.memoria.maliris");
-  assert.equal(memoria.sections["memoria-past-and-recollection"].treasures.some((entry) => entry.itemName === "The Tower"), true);
+  assert.equal(memoria.sections["memoria-entrance-and-weapons"].treasures.some((entry) => entry.itemName === "The Tower"), true);
+  assert.equal(memoria.sections["memoria-past-and-recollection"].treasures.some((entry) => entry.itemName === "Rune Claws"), true);
   assert.equal(memoria.sections["memoria-time-interval-and-tiamat"].bossEncounters[0]?.encounterId, "encounter.memoria.tiamat");
   assert.equal(memoria.sections["memoria-ruins-and-hades"].bossEncounters[0]?.encounterId, "encounter.memoria.hades");
   assert.equal(memoria.sections["memoria-ruins-and-hades"].synthesis[0]?.shopName, "Hades's Master Synthesist Shop");

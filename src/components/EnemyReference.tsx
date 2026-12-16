@@ -9,7 +9,8 @@ import { arcs, guideAreas, missables, objectives, type MissableRecord } from "..
 import { enemyLootItemNames } from "../data/enemyLootNames";
 import { objectiveAppliesToProfile, type PlaythroughProfile } from "../domain/progress";
 import type { AppView } from "../domain/navigation";
-import { filterPlayerNotes, formatPlayerText } from "../lib/playerCopy";
+import { formatPlayerText } from "../lib/playerCopy";
+import { getEnemyPreparationCopy } from "../data/playerPreparationCopy";
 
 const enemyRecords: EnemyRecord[] = [...enemyRecordsPart1, ...enemyRecordsPart2, ...enemyRecordsPart3];
 
@@ -214,13 +215,22 @@ export function EnemyReference({ profile, onToggleObjective, onOpenChapter, onNa
                   </section>
                   <section className="enemy-detail-section" aria-label={`${enemy.name} route and preparation notes`}>
                     <h3>Route and preparation</h3>
-                    {enemy.preparationGuidance && <div className="enemy-preparation-guidance">
-                      <h4>Preparation</h4>
-                      {(enemy.preparationGuidance.suggestedLevelRange || formatPlayerText(enemy.preparationGuidance.levelRationale)) && <p>{enemy.preparationGuidance.suggestedLevelRange && <><strong>Suggested level:</strong> Lv. {enemy.preparationGuidance.suggestedLevelRange.min}–{enemy.preparationGuidance.suggestedLevelRange.max}{enemy.preparationGuidance.suggestedLevelSubject ? ` for ${enemy.preparationGuidance.suggestedLevelSubject}` : ""}. </>}{formatPlayerText(enemy.preparationGuidance.levelRationale)}</p>}
-                      {formatPlayerText(enemy.preparationGuidance.difficultyAssessment) && <p><strong>Difficulty:</strong> {formatPlayerText(enemy.preparationGuidance.difficultyAssessment)}</p>}
-                      {formatPlayerText(enemy.preparationGuidance.optionalGrinding) && <p><strong>Grinding:</strong> {formatPlayerText(enemy.preparationGuidance.optionalGrinding)}</p>}
-                      {formatPlayerText(enemy.preparationGuidance.setupAdvice) && <p><strong>Setup:</strong> {formatPlayerText(enemy.preparationGuidance.setupAdvice)}</p>}
-                    </div>}
+                    {enemy.preparationGuidance && (() => {
+                      const prepCopy = getEnemyPreparationCopy(enemy.id);
+                      const suggestedLevel = prepCopy?.suggestedLevel;
+                      const profileText = prepCopy ? prepCopy.profile : formatPlayerText(enemy.preparationGuidance.difficultyAssessment);
+                      const grindingText = prepCopy ? prepCopy.grinding : formatPlayerText(enemy.preparationGuidance.optionalGrinding);
+                      const setupText = prepCopy ? prepCopy.setup : formatPlayerText(enemy.preparationGuidance.setupAdvice);
+                      if (!suggestedLevel && !profileText && !grindingText && !setupText) return null;
+                      return <div className="enemy-preparation-guidance">
+                        <h4>Preparation</h4>
+                        {suggestedLevel && <p><strong>Suggested level:</strong> {suggestedLevel}</p>}
+                        {profileText && <p><strong>What to expect:</strong> {profileText}</p>}
+                        {grindingText && <p><strong>Leveling:</strong> {grindingText}</p>}
+                        {setupText && <p><strong>Setup:</strong> {setupText}</p>}
+                      </div>;
+                    })()}
+
                     <ul className="enemy-strategies">{enemy.strategies.map((strategy) => <li key={strategy.title}><strong>{strategy.title}</strong><span>{formatPlayerText(strategy.detail)}</span></li>)}</ul>
                     {encounterTitles.length > 0 && <div className="enemy-encounter-list"><h4>Encounter locations</h4><ul>{encounterTitles.map((encounter) => {
                       const reportedQuantityRanges = encounter.formation.flatMap((member) => member.quantityRange ? [`${member.quantityRange.min}–${member.quantityRange.max}× ${enemyRecords.find((entry) => entry.id === member.enemyId)?.name ?? member.enemyId}`] : []);
@@ -238,7 +248,6 @@ export function EnemyReference({ profile, onToggleObjective, onOpenChapter, onNa
                         </details>}
                       </li>;
                     })}</ul></div>}
-                    {filterPlayerNotes(enemy.notes).map((note) => <p className="enemy-conflict-note" key={note}>{note}</p>)}
                     {relatedMissables.length > 0 && <div className="enemy-cutoff-links">
                       {relatedMissables.map((record) => <p key={record.id}><strong>One-time window:</strong> {formatPlayerText(record.deadline)} <button type="button" className="inline-link" onClick={() => onNavigate("missables")}>Review missable</button></p>)}
                     </div>}

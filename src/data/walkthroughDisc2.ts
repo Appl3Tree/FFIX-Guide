@@ -183,8 +183,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "treno-king-house-pickup-and-queen",
             kind: "pickup",
-            text: "At the entrance fountain, toss 10 Gil 13 times to receive Gemini. In the slums, inspect behind the Item Shop for Taurus. Then search by the King's House/Auction House window for 2,225 Gil, follow the circular path past the Card Stadium to collect the riverbank Ether, and take your coins to Queen Stella.",
-            detail: "Walkthroughs describe the 2,225-Gil cache as left, right, or west of the Auction House window; sweep both sides of the building. Some item lists also report a second Ether in Queen Stella's house while others omit it, so search the room but do not count that disputed chest as confirmed in the current pickup objective. The Auction House first hosts a story scene; after the party reunites in Treno, return for its Disc II bidding offers before leaving town.",
+            text: "Head west outside the Auction House / King's House and sweep around the window for 2,225 Gil, then follow the south path past the Card Stadium to collect the riverbank Ether and deliver your Stellazzio coins to Queen Stella.",
+            detail: "Wait to do heavy equipment shopping until after the party reunites in Treno (and optionally restock Wrists in Dali for the Cotton Robe Gil trick). You can also keep tossing Gil into the entrance fountain after Gemini to upgrade the Fountain Thug's Tetra Master deck.",
             objectiveIds: ["disc-2.treno.first-visit-pickups", "disc-2.treno.stellazzio-rewards", "disc-2.treno.gemini-stellazzio", "disc-2.treno.taurus-stellazzio"],
           },
         ],
@@ -227,8 +227,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "treno-disc-ii-synthesis-recipes",
             kind: "optional",
-            text: "Before leaving Treno, use the Disc II synthesist for Butterfly Sword (Dagger + Mage Masher, 300 Gil) or The Ogre (two Mage Mashers, 700 Gil) if you want either item.",
-            detail: "GameFAQs Shops, RPGClassics, and Gorilla Wiki list both recipes and fees in their Disc II Treno tables. These items have other synthesis routes later; this is a repeatable recovery opportunity. Published tables do not confirm the live menu on newer releases, so check the displayed ingredients and fees.",
+            text: "After the party reunites, optionally walk back to Dali via South Gate to stock up to 99 Wrists for the Cotton Robe Trick (synthesize Wrist + Steepled Hat at Treno's Synthesis Shop for 1,000 Gil and sell each Cotton Robe for 2,000 Gil). Also synthesize Butterfly Sword (300 Gil), The Ogre (700 Gil), Gold Choker, and Cachusha (teaches Ability Up) as needed, and check Treno's Weapon Shop for Bone Wrists, Bandanas, Chain Plate, and Chain Mails.",
+            detail: "Refill Wrists in Dali afterward if you want extra synthesis profit later. Check the displayed ingredients and fees in the shop menu before synthesizing.",
             objectiveIds: ["disc-2.treno.shop-stock-window"],
           },
           {
@@ -1134,14 +1134,9 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         sourceIds: ["gamefaqs-outer-continent-71891", "gamefaqs-ragtime-mouse-71891", "rpgsite-ragtime-mouse", "rpgclassics-ragtime-mouse", "cour89-ragtime-quiz", "gamerguides-ragtime-blues", "gamerguides-dali", "gamefaqs-journey-to-outer-continent-71891", "flactem-disc-2-fossil-roo-outer-continent", "jegged-conde-petie", "flactem-friendly-monsters", "gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "rpgclassics-outer-continent", "rpgclassics-bestiary-c-g", "jegged-world-map-cactuar", "jegged-world-map-goblin-mage", "jegged-world-map-griffin", "jegged-world-map-zaghnol", "opatil-steal-list", "opatil-drop-list"],
         steps: [
           {
-            id: "outer-continent-loop-to-conde-petie",
-            kind: "required",
-            text: "From the Fossil Roo exit, follow the path north and loop around most of the plateau. Pass beneath the raised bridge, then climb up from the eastern side to reach Conde Petie. The bridge town is visible above the route you used to leave Fossil Roo.",
-          },
-          {
             id: "outer-continent-ragtime-window",
             kind: "optional",
-            text: "Before continuing to Conde Petie, detour through a world-map forest if you want to progress Ragtime Mouse. By the time Hilda Garde III becomes available, you can have encountered it up to ten times in total: the first four before the Outer Continent, then up to six more during this window.",
+            text: "Before looping up to Conde Petie, detour through a world-map forest if you want to progress Ragtime Mouse. By the time Hilda Garde III becomes available, you can encounter it up to ten times in total (four before the Outer Continent, plus six more in this window).",
             detail: "The quiz can be postponed until Hilda Garde III after Mount Gulug; GameFAQs and Flactem place the final six encounters in this later window. cour89.com instead places questions 1–15 after the Blue Narciss becomes available, so the earliest trigger remains source-conflicted. A wrong response or timeout does not repeat that prompt. Guides also conflict about whether attacking Ragtime Mouse advances permanently or repeats the same question; use the answer rows and hit only the matching O/X symbol. Wait at least 20 seconds after a battle or entering the world map before seeking the next encounter.",
             objectiveIds: ["disc-3.aerial-exploration.ragtime-mouse"],
           },
@@ -1190,8 +1185,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "outer-continent-friendly-ladybug",
             kind: "optional",
             text: "Walk the grass or forest near the marsh for Friendly Ladybug if your Friendly Creature sequence is ready. Give it 2 Ore to receive 20 AP and an Ether.",
-            detail: "This is the first documented Ladybug opportunity after Fossil Roo. Friendly creatures depend on the larger sequence; if Ladybug does not appear, continue the story and check the later Outer Continent route again.",
+            detail: "You can also wait until after shopping in Black Mage Village so the 20 AP goes toward brand-new equipment.",
             objectiveIds: ["disc-2.outer-continent.friendly-ladybug"],
+          },
+          {
+            id: "outer-continent-loop-to-conde-petie",
+            kind: "required",
+            text: "Once you've finished your Outer Continent world-map detours, follow the path north around the plateau, pass beneath the raised bridge, and climb up from the eastern side to reach Conde Petie.",
           },
         ],
       },
@@ -1410,37 +1410,36 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             detail: "GameFAQs lists these two repeatable recipes in Black Mage Village's Disc II–III synthesis stock. The sources also list Alexandria, later Treno/Lindblum, and Daguerreo as recovery shops. GameFAQs lists Bone Wrist, Stardust Rod, and Mythril Armlet in this Weapon Shop on Discs II–III, while its separate Disc IV weapon-shop table shows a changed final inventory without them; RPGClassics also lists Stardust Rod and Mythril Armlet in its Disc II village stock. Buy by Disc III to preserve these shop copies; Alexandria remains a later seller. The Stardust Rod price differs by source, so check the displayed menu in your release. Check your ability-learning needs and available components before spending Gil. Stiltzkin does not sell a bundle in this village; the next documented purchase is on Conde Petie Mountain Path for 666 Gil.",
             objectiveIds: ["disc-2.outer-continent.black-mage-village-bone-wrist-stock", "disc-2.reflect-ring", "disc-2.madain-ring"],
           },
-          {
-            id: "black-mage-village-virgo",
-            kind: "pickup",
-            text: "After resting at the Inn, search the right side of the bedroom near the bunk beds for the Virgo Stellazzio.",
-            objectiveIds: ["disc-2.magdalene-forest.virgo-stellazzio"],
-          },
-          {
-            id: "black-mage-village-stiltzkin-letter",
-            kind: "optional",
-            text: "After the mandatory Inn rest, return to Mogryo by the stables and check Mognet again; the walkthroughs report that he now holds a separate letter from Stiltzkin to read.",
-            detail: "This is a letter in Mogryo's inbox, not a Stiltzkin sale. Stiltzkin's next bundle is on Conde Petie Mountain Path.",
-            objectiveIds: ["disc-2.magdalene-forest.stiltzkin-letter"],
-          },
         ],
       },
       {
         id: "black-mage-village-story-exit",
-        title: "Rest and return to the mountain route",
-        summary: "Trigger the required story rest only after the ATE and optional first-visit checks are complete, then backtrack to Conde Petie.",
+        title: "Inn rest, morning pickups, and return to Conde Petie",
+        summary: "Trigger the required story rest only after all six ATEs and Mogryo's letter are complete, then grab Virgo and Mogryo's morning letter before heading back to Conde Petie.",
         sourceIds: ["gamefaqs-magdalene-forest-71891", "jegged-black-mage-village", "cavesofnarshe-black-mage-village"],
         steps: [
           {
             id: "black-mage-village-vivi-rest",
             kind: "required",
-            text: "When the six ATEs and selected village checks are complete, go to the Inn and approach Vivi near the bunk beds. Choose to rest when Dagger asks. Watch the story scenes; the next instruction points the party back through Conde Petie and on to the Mountain Path.",
+            text: "When the six ATEs and village checks are complete, go to the Inn and approach Vivi near the bunk beds. Choose to rest when Dagger asks and watch the overnight story scenes.",
+          },
+          {
+            id: "black-mage-village-virgo",
+            kind: "pickup",
+            text: "After waking up at the Inn, search the right side of the bedroom near the bunk beds for the Virgo Stellazzio.",
+            objectiveIds: ["disc-2.magdalene-forest.virgo-stellazzio"],
+          },
+          {
+            id: "black-mage-village-stiltzkin-letter",
+            kind: "optional",
+            text: "Return to Mogryo by the Chocobo Stable and check Mognet again to read Stiltzkin's new letter.",
+            detail: "This is a read-only letter in Mogryo's inbox; Stiltzkin's next supply bundle is on Conde Petie Mountain Path.",
+            objectiveIds: ["disc-2.magdalene-forest.stiltzkin-letter"],
           },
           {
             id: "black-mage-village-departure-check",
             kind: "cutoff",
-            text: "Before leaving the village, confirm all six first-visit ATEs, Mogryo's letter for Mocchi, the hidden pickups and Black Belt, Virgo, and Mogryo's post-rest letter if you want that Mognet entry. Then leave to the world map and return to Conde Petie for the next route.",
-            detail: "The Dead Forest itself is not classified as one-way because the reviewed guides do not establish that claim. The ATE and first-visit Mogryo letter deadlines are the supported local windows.",
+            text: "Before leaving the village, confirm all six first-visit ATEs, Mogryo's letter for Mocchi, the hidden pickups and Black Belt, Virgo, and Stiltzkin's morning letter. Then head out to the world map (optionally clearing the Outer Continent Qu's Marsh frog pond while Quina is still in the party) and return to Conde Petie.",
             objectiveIds: ["disc-2.magdalene-forest.accept-mogryo-letter"],
           },
         ],
@@ -1897,15 +1896,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "iifa-tree-blue-magic-lv5-death",
             kind: "optional",
-            text: "On a later pass with Quina in the party, use Eat on a weakened Stroper or Dracozombie to learn LV5 Death. The lower-root encounter screens remain reachable later even when the one-time chest descent has closed.",
-            detail: "Quina may not be available during this first visit because Eiko replaces them after Madain Sari. Treat this as a later Blue Magic opportunity, not a reason to miss the chest route; both enemy types are listed as LV5 Death sources.",
+            text: "Note for Disc III (Quina is not in the party on Disc II): once Quina rejoins in Disc III, return to the Iifa Tree or Whale Zombie beaches to Eat Stroper or Dracozombie for LV5 Death.",
             objectiveIds: ["disc-2.iifa-tree.lv5-death"],
           },
           {
             id: "iifa-tree-blue-magic-roulette",
             kind: "optional",
-            text: "When Quina is available on a later visit, use Eat on a weakened Zombie to learn Roulette if the spell is still missing.",
-            detail: "Quina is not part of the first Iifa Tree visit after Madain Sari, so this cannot be completed during the initial chest descent. Zombie appears in the repeatable Tree Roots and Inner Roots pools; the later Disc III and Disc IV routes provide additional opportunities.",
+            text: "Note for Disc III: once Quina rejoins, return here to Eat a weakened Zombie (use a Phoenix Down to drop its HP safely) for Roulette.",
             objectiveIds: ["disc-3.on-the-high-seas.blue-magic"],
           },
         ],
@@ -2070,7 +2067,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "return-madain-memory-earring",
             kind: "required",
-            text: "Return to the hidden room below the kitchen. Eiko gives Zidane the Memory Earring during the scene; it is a dialogue reward, not a chest pickup.",
+            text: "Before heading down, unequip any valuable Add-On or Robes you want to keep off Dagger. Return to the hidden room below the kitchen, where Eiko gives Zidane the Memory Earring during the scene.",
             objectiveIds: ["disc-2.return-to-madain-sari.memory-earring"],
           },
           {
@@ -2095,8 +2092,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "return-madain-prepare-iifa-tree",
             kind: "required",
-            text: "Before leaving, confirm the hidden-room chests, Eidolon Wall rewards, any Scarlet Hair steals you chose to pursue, and the Memory Earring. Then retrace the Mountain Path route toward the Iifa Tree for the next story sequence.",
-            detail: "If you plan to learn Quina's LV5 Death, include Quina in the party when available on the return to the tree and try it on a Dracozombie or Stroper. The enemy and ability details remain in the Iifa Tree chapter.",
+            text: "Before leaving, confirm the hidden-room chests, Eidolon Wall rewards, Scarlet Hair steals, and the Memory Earring, then retrace the Mountain Path back to the Iifa Tree.",
+            detail: "Quina is not available yet — you can return to the Iifa Tree for LV5 Death and Roulette once Quina rejoins in Disc III.",
             objectiveIds: ["disc-2.iifa-tree.lv5-death"],
           },
         ],
@@ -2157,10 +2154,10 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "battle-iifa-angel-snack-blue-magic",
             kind: "optional",
-            text: "If Quina is active and Angel's Snack is still missing, weaken a Mistodon [A] and use Eat before finishing the battle with Life or Phoenix Down.",
-            detail: "GameFAQs lists Mistodon [A] as an Angel's Snack teacher. Treat this as an optional Blue Magic opportunity; the source disagreement about repeating the story waves is not a permanent-loss claim.",
+            text: "Note for Disc III+: Quina is not in the party during this Disc II finale — learn Angel's Snack from Ironite, Epitaph, or Behemoth once Quina rejoins on Disc III.",
             objectiveIds: ["disc-2.battle-of-iifa-tree.angel-snack"],
           },
+
         ],
       },
       {

@@ -45,6 +45,7 @@ import {
   storyPartySequences,
 } from "./data/progression";
 import { formatPlayerText, isInternalProvenanceNote } from "./lib/playerCopy";
+import { getSectionPreparationCopy } from "./data/playerPreparationCopy";
 import {
   InlineAchievementsBlock,
   InlineAreaEnemiesBlock,
@@ -2003,33 +2004,31 @@ function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective,
                       />
                     )}
 
-                    {section.preparationGuidance && (
-                      <details className="wt-inline-collapsible wt-prep-disclosure">
-                        <summary className="wt-inline-collapsible-summary">
-                          <span className="wt-inline-kicker">Prep &amp; Level Tips</span>
-                          <span className="wt-inline-preview">
-                            {section.preparationGuidance.suggestedLevelRange
-                              ? `Suggested Lv. ${section.preparationGuidance.suggestedLevelRange.min}–${section.preparationGuidance.suggestedLevelRange.max}${section.preparationGuidance.suggestedLevelSubject ? ` (${section.preparationGuidance.suggestedLevelSubject})` : ""}`
-                              : "Party setup, encounter difficulty, and grinding notes"}
-                          </span>
-                        </summary>
-                        <div className="wt-prep-body">
-                          {(section.preparationGuidance.suggestedLevelRange || formatPlayerText(section.preparationGuidance.levelRationale)) && (
-                            <p>
-                              {section.preparationGuidance.suggestedLevelRange && (
-                                <><strong>Suggested level:</strong> Lv. {section.preparationGuidance.suggestedLevelRange.min}–{section.preparationGuidance.suggestedLevelRange.max}{section.preparationGuidance.suggestedLevelSubject ? ` for ${section.preparationGuidance.suggestedLevelSubject}` : ""}. </>
-                              )}
-                              {formatPlayerText(section.preparationGuidance.levelRationale) && (
-                                <><strong>Party level:</strong> {formatPlayerText(section.preparationGuidance.levelRationale)}</>
-                              )}
-                            </p>
-                          )}
-                          {formatPlayerText(section.preparationGuidance.difficultyAssessment) && <p><strong>Encounter profile:</strong> {formatPlayerText(section.preparationGuidance.difficultyAssessment)}</p>}
-                          {formatPlayerText(section.preparationGuidance.optionalGrinding) && <p><strong>Grinding:</strong> {formatPlayerText(section.preparationGuidance.optionalGrinding)}</p>}
-                          {formatPlayerText(section.preparationGuidance.setupAdvice) && <p><strong>Setup:</strong> {formatPlayerText(section.preparationGuidance.setupAdvice)}</p>}
-                        </div>
-                      </details>
-                    )}
+                    {section.preparationGuidance && (() => {
+                      const prepCopy = getSectionPreparationCopy(section.id);
+                      const suggestedLevel = prepCopy?.suggestedLevel;
+                      const profileText = prepCopy ? prepCopy.profile : formatPlayerText(section.preparationGuidance.difficultyAssessment);
+                      const grindingText = prepCopy ? prepCopy.grinding : formatPlayerText(section.preparationGuidance.optionalGrinding);
+                      const setupText = prepCopy ? prepCopy.setup : formatPlayerText(section.preparationGuidance.setupAdvice);
+                      if (!suggestedLevel && !profileText && !grindingText && !setupText) return null;
+                      return (
+                        <details className="wt-inline-collapsible wt-prep-disclosure">
+                          <summary className="wt-inline-collapsible-summary">
+                            <span className="wt-inline-kicker">Prep &amp; Level Tips</span>
+                            <span className="wt-inline-preview">
+                              {suggestedLevel ? `Suggested ${suggestedLevel}` : "Party setup and battle prep"}
+                            </span>
+                          </summary>
+                          <div className="wt-prep-body">
+                            {suggestedLevel && <p><strong>Suggested level:</strong> {suggestedLevel}</p>}
+                            {profileText && <p><strong>What to expect:</strong> {profileText}</p>}
+                            {grindingText && <p><strong>Leveling:</strong> {grindingText}</p>}
+                            {setupText && <p><strong>Setup:</strong> {setupText}</p>}
+                          </div>
+                        </details>
+                      );
+                    })()}
+
 
                     <ol className="walkthrough-steps">
                       {section.steps.map((step) => {

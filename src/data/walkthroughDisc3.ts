@@ -286,7 +286,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "card-tournament-dali-mayor-key",
             kind: "cutoff",
-            text: "Before leaving Dali, review the weapon-shop stock for Rubber Helm (250 Gil) if another copy would help and Bronze Gloves (480 Gil) if you missed Lindblum's earlier shop copy. The PlayStation equipment references date Dali's Rubber Helm seller through Disc IV, and the Disc III map lists both items; confirm the displayed menu if your release differs. In the Mayor's House, search the desk for Mini-Brahne. Search the desk again until the Mayor's son falls asleep, then inspect the heater for Mayor's Key. In the windmill, climb the ladder for Cachusha and Elixir, unlock the back room, and take 30,000 Gil from the chest beside the chocobo pen.",
+            text: "At Dali's Weapon Shop, restock up to 99 Wrists if you're using the Cotton Robe synthesis Gil trick (plus Rubber Helm for 250 Gil or Bronze Gloves for 480 Gil if needed). In the Mayor's House, search the desk for Mini-Brahne, keep inspecting the desk until the Mayor's son falls asleep, then examine the heater for the Mayor's Key. In the windmill, climb the ladder for Cachusha and Elixir, unlock the back room, and open the chest beside the chocobo pen for 30,000 Gil and Burman Coffee.",
             detail: "GameFAQs' PlayStation Equipment List and Jinsoku's headgear guide date Dali's Rubber Helm sale to Discs I–IV; Jinsoku explains its disc notation refers to the original PlayStation. Cour89's cross-platform item page lists Dali for 250 Gil without disc timing; it does not establish Disc III stock in modern releases. GameFAQs' list also dates Bronze Gloves to Discs I–IV. Caves of Narshe's search-indexed Disc III map independently lists both in Dali equipment stock, though direct page retrieval returned 403. GameFAQs Shops lists Dali's opening inventory but has no later Dali stock table; that omission does not contradict the disc-scoped equipment lists. These sources support the Disc III PlayStation purchases; modern-release menu stock remains unverified. GameFAQs routes this return after the tournament's second match. Inspect the 30,000-Gil chest a second time and choose to reach underneath it for Burman Coffee. GameFAQs' Morrid's Coffees guide says the coffee remains obtainable any time after collecting Mayor's Key; several other guides describe the pickup as tournament-only. Collect it now as the safe documented route, because later Dali access has not been independently verified.",
             objectiveIds: ["disc-3.card-tournament.dali-detour"],
           },
@@ -315,7 +315,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "card-tournament-treno-weapon-shop-stock",
             kind: "optional",
-            text: "If your inventory target needs another Ritual Hat, check the later Treno Weapon Shop; published Disc III–IV tables list it for 1,000 Gil.",
+            text: "Check Treno's updated Weapon & Armor Shop for newly added Disc III gear — including Coral Sword, Healing Rod, and Ritual Hat (1,000 Gil).",
             detail: "GameFAQs Items dates Treno's Ritual Hat sale to Discs III–IV, and GameFAQs Shops and RPGClassics list the same item and price in their later Treno weapon inventories. Confirm the displayed stock and price in your release.",
             objectiveIds: ["disc-3.card-tournament.treno-weapon-shop-stock"],
           },
@@ -748,14 +748,14 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "high-seas-iifa-zombie",
             kind: "optional",
-            text: "If Quina still needs Roulette, travel to the Iifa Tree by landing near Madain Sari and taking the land route through Conde Petie Mountain Path. Search around the tree roots for Zombie and use Eat to try for the skill.",
+            text: "If Quina still needs Roulette, travel to the Iifa Tree by landing near Madain Sari and taking the land route through Conde Petie Mountain Path. Search around the tree roots for Zombie, toss a Phoenix Down to drop its HP safely into Eat range, and use Eat to learn Roulette.",
             detail: "The shore does not provide a direct landing beside the tree, so this is an overland return. This is an optional collection detour; do not enter the tree's deeper story route for this encounter. The lower roots have separate Tree Roots and Inner Roots pools that include Zombie.",
             objectiveIds: ["disc-3.on-the-high-seas.blue-magic"],
           },
           {
             id: "high-seas-lost-continent-magic",
             kind: "optional",
-            text: "On the snowy Lost Continent, use Quina to learn LV5 Death from Whale Zombies on the beaches and LV4 Holy from Feather Circles in the Mitmakis Ice Field snowfields, if either skill is missing.",
+            text: "On the snowy Lost Continent, use Quina to learn LV5 Death from Whale Zombies on the beaches (a Phoenix Down drops their HP straight into Eat range) and LV4 Holy from Feather Circles on the Mitmakis Ice Field snowfields.",
             detail: "Whale Zombies also appear on some other beaches around the world. Quina must successfully use Eat; this guide does not promise a particular encounter count.",
             objectiveIds: ["disc-3.on-the-high-seas.blue-magic"],
           },

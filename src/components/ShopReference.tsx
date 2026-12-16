@@ -2,7 +2,7 @@ import { ChevronDown, Search } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { arcs, guideAreas } from "../data/guide";
 import type { ShopReferenceGroup } from "../data/shopReferencePart1";
-import { formatPlayerLabel, formatPlayerText, isInternalProvenanceNote } from "../lib/playerCopy";
+import { formatPlayerLabel, formatPlayerText } from "../lib/playerCopy";
 const areaById = new globalThis.Map(guideAreas.map((area) => [area.id, area] as const));
 const arcById = new globalThis.Map(arcs.map((arc) => [arc.id, arc] as const));
 
@@ -144,7 +144,6 @@ export function ShopReference({ onOpenChapter, initialQuery, queryNonce }: {
                 <ul className="directory-stock-list">
                   {group.entries.map((entry) => {
                     const conditionText = formatPlayerText(entry.conditions);
-                    const noteText = entry.notes && !isInternalProvenanceNote(entry.notes) ? formatPlayerText(entry.notes) : "";
                     return (
                       <li key={entry.pathId}>
                         <div className="synthesis-window-top">
@@ -153,9 +152,9 @@ export function ShopReference({ onOpenChapter, initialQuery, queryNonce }: {
                         </div>
                         <p className="synthesis-window-meta">{entry.itemCategory} · {availabilityLabels[entry.availability] ?? entry.availability}</p>
                         {conditionText && <p>{conditionText}</p>}
-                        {noteText && <p className="directory-entry-note">{noteText}</p>}
                       </li>
                     );
+
                   })}
                 </ul>
               </div>

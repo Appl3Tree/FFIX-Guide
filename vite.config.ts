@@ -11,6 +11,7 @@ export default defineConfig({
           if (id.includes("/node_modules/react/") || id.includes("/node_modules/react-dom/") || id.includes("/node_modules/scheduler/") || id.includes("/node_modules/lucide-react/")) {
             return "vendor";
           }
+          if (id.endsWith("/src/data/playerCopyOverrides.ts")) return "player-copy-overrides";
           if (id.endsWith("/src/data/missables.ts")) return "missables-data";
           if (id.endsWith("/src/data/guide.ts")) return "guide-data";
           if (

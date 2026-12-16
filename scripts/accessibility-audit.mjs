@@ -85,7 +85,7 @@ try {
         const gizamalukeLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
         const gizamalukePreparation = {
           visible: await gizamalukePanel.isVisible(),
-          hasRouteCaveats: /Level 16/.test(gizamalukeText) && /Excalibur II route/.test(gizamalukeText),
+          hasRouteCaveats: /Glass Armlets/.test(gizamalukeText) && /Water/.test(gizamalukeText),
           hasPracticalSetup: /Echo Screens/.test(gizamalukeText) && /Quina/.test(gizamalukeText),
           ...gizamalukeLayout,
         };
@@ -103,8 +103,8 @@ try {
         const prisonCageLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
         const prisonCagePreparation = {
           visible: await prisonCagePanel.isVisible(),
-          hasSequenceAndLevelContext: /Both Prison Cage forms are Level 2/.test(prisonCageText),
-          hasCaptiveAndStealAdvice: /Tidal Flame/.test(prisonCageText) && /Common Broadsword/.test(prisonCageText) && /Leather Wrist/.test(prisonCageText),
+          hasSequenceAndLevelContext: /Two back-to-back scripted rescue battles/.test(prisonCageText),
+          hasCaptiveAndStealAdvice: /Tidal Flame/.test(prisonCageText) && /Broadsword/.test(prisonCageText) && /Leather Wrist/.test(prisonCageText),
           noPublisherLeak: !/GameFAQs|Jegged/.test(prisonCageText),
           ...prisonCageLayout,
         };
@@ -123,8 +123,8 @@ try {
         const amdusiasLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
         const amdusiasPreparation = {
           visible: await amdusiasPanel.isVisible(),
-          hasArenaTactics: /Sargatanas/.test(amdusiasText) && /Soul Blade/.test(amdusiasText) && /Petrify/.test(amdusiasText),
-          hasSaveReminder: /Heal and save in town before entering the Weapon Shop/.test(amdusiasText),
+          hasArenaTactics: /Sargatanas/.test(amdusiasText) && /Soul Blade/.test(amdusiasText) && /Petrif/i.test(amdusiasText),
+          hasSaveReminder: /Heal and save in Treno before entering the Weapon Shop/.test(amdusiasText),
           noMetaLeak: !/GameFAQs|single-source/.test(amdusiasText),
           ...amdusiasLayout,
         };
@@ -142,7 +142,7 @@ try {
         const departureLayout = await page.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
         const departurePreparation = {
           visible: await departurePanel.isVisible(),
-          hasCutoffSetupAdvice: /restore Zidane and Quina's regular equipment/.test(departureText) && /save before flying to Shimmering Island/.test(departureText),
+          hasCutoffSetupAdvice: /Restore Zidane and Quina's normal gear/.test(departureText) && /save before approaching Shimmering Island/.test(departureText),
           ...departureLayout,
         };
         if (!departurePreparation.visible || !departurePreparation.hasCutoffSetupAdvice || departureLayout.document > departureLayout.viewport) failureCount += 1;
@@ -214,7 +214,7 @@ try {
           sealionPreparation = {
             sealionCount,
             opened: await entry.evaluate((element) => element.open),
-            hasScopedRange: /Suggested level: Lv\. 4–5 for Zidane only/.test(preparationText),
+            hasScopedRange: /Suggested level: Lv\. 4–5 \(Zidane\)/.test(preparationText),
             noSourceLinks: await preparation.locator("a").count() === 0,
             ...preparationLayout,
           };
@@ -334,7 +334,7 @@ try {
             guidanceCount,
             opened: await consumableRow.evaluate((element) => element.open),
             noSourceLinks: await guidanceSection.locator(".item-reference-sources a").count() === 0,
-            hasCaveat: /limited quantities/i.test(guidanceText) && /quest/i.test(guidanceText),
+            hasCaveat: /99 of each consumable/i.test(guidanceText) && /quests/i.test(guidanceText),
           };
           if (!categoryGuidance.opened || !categoryGuidance.noSourceLinks || !categoryGuidance.hasCaveat) failureCount += 1;
         } else {
@@ -1026,7 +1026,8 @@ try {
   const firstTownText = await step1Treasure.textContent() ?? "";
   const step2HasMemorial = await townSection.locator("#step-memorial-square .wt-treasure-item").filter({ hasText: /Memorial Square/i }).count() === 1;
   const step7HasSquarePickups = await townSection.locator("#step-town-square-items .wt-treasure-item").count() === 3;
-  const step8NoTrailingDump = await townSection.locator("#step-ticket-booth .wt-treasure-item").count() === 0;
+  const step8NoTrailingDump = await inlineWtPage.locator("#step-ticket-booth .wt-treasure-item").count() === 0;
+
   const walkingOrderFirst = /Main Street/i.test(firstTownText) && step2HasMemorial && step7HasSquarePickups && step8NoTrailingDump && quickPeekHasDetect && townCollectiblesCheckCount === 1;
   await step1Treasure.locator("input[type='checkbox']").click();
   const treasureChecked = await step1Treasure.locator("input[type='checkbox']").isChecked();
