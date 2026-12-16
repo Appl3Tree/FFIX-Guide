@@ -1,3 +1,9 @@
+## Zorn and Thorn higher-HP conflict cross-check (2026-12-15)
+
+- Cour89's numbered index lists Zorn 4,897 HP (#074) and Thorn 2,985 HP (#075), exactly matching GameFAQs' higher alternatives.
+- Added Cour89 to only those two matching alternatives. Jegged, the older GameFAQs Boss Guide, and Final Fantasy Wiki remain the sources for 4,896/2,984; neither claim is selected as verified gameplay.
+- Cour89 labels PS4/Switch/Xbox One/Steam/iOS/Android coverage. This is published-source comparison only; no direct gameplay or release-parity validation occurred.
+
 ## Pandemonium higher-HP conflict cross-check (2026-12-15)
 
 - Cour89's numbered monster index lists Silver Dragon 24,056 HP (#159), Garland 40,729 (#160), and Kuja 42,383 (#161), exactly matching GameFAQs' higher alternatives.

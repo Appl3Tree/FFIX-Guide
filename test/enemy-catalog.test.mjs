@@ -1294,6 +1294,17 @@ test("Final Fantasy Wiki cross-checks Pandemonium's Shell Dragon/Silver Dragon/G
     assert.ok(!enemyRecords.find((entry) => entry.id === enemyId)?.sourceIds.includes("cour89-monster-index"), `${enemyId} does not present stat-only Cour89 evidence as loot provenance`);
   }
 });
+test("Cour89 corroborates GameFAQs' higher Zorn and Thorn HP alternatives without resolving the conflict", () => {
+  for (const [enemyId, value] of [["enemy.zorn", 4897], ["enemy.thorn", 2985]]) {
+    const enemy = enemyRecords.find((entry) => entry.id === enemyId);
+    const claim = enemy?.stats.find((entry) => entry.field === "HP" && entry.value === value);
+    assert.equal(claim?.verification, "disputed", `${enemyId} higher HP remains disputed`);
+    assert.ok(claim?.sourceIds.includes("gamefaqs-return-to-alexandria-71891"));
+    assert.ok(claim?.sourceIds.includes("cour89-monster-index"));
+    assert.ok(!enemy?.sourceIds.includes("cour89-monster-index"), `${enemyId} keeps stat-only Cour89 evidence out of loot provenance`);
+  }
+});
+
 test("Final Fantasy Wiki cross-checks Memoria and final-battle core stats while preserving HP/Gil disagreements and absent fields", () => {
   const crossChecks = [
     ["enemy.maliris", "ffwiki-maliris", [["level", 72], ["MP", 3381], ["EXP", 0], ["AP", 10], ["Gil", 8532]]],

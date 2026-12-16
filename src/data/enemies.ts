@@ -9369,7 +9369,7 @@ const allEnemyRecords: EnemyRecord[] = [
     name: "Zorn",
     encounterIds: ["encounter.return-to-alexandria.zorn-thorn"],
     stats: [
-      { field: "HP", value: 4897, sourceIds: ["gamefaqs-return-to-alexandria-71891"], verification: "disputed" },
+      { field: "HP", value: 4897, sourceIds: ["gamefaqs-return-to-alexandria-71891", "cour89-monster-index"], verification: "disputed" },
       { field: "HP", value: 4896, sourceIds: ["jegged-return-to-alexandria-castle", "gamefaqs-boss-guide-31490", "ffwiki-zorn-boss"], verification: "disputed" },
       ...crossCheckedStats([["level", 16], ["MP", 9999], ["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-return-to-alexandria-71891", "ffwiki-zorn-boss"]),
     ],
@@ -9415,7 +9415,7 @@ const allEnemyRecords: EnemyRecord[] = [
     name: "Thorn",
     encounterIds: ["encounter.return-to-alexandria.zorn-thorn"],
     stats: [
-      { field: "HP", value: 2985, sourceIds: ["gamefaqs-return-to-alexandria-71891"], verification: "disputed" },
+      { field: "HP", value: 2985, sourceIds: ["gamefaqs-return-to-alexandria-71891", "cour89-monster-index"], verification: "disputed" },
       { field: "HP", value: 2984, sourceIds: ["jegged-return-to-alexandria-castle", "gamefaqs-boss-guide-31490", "ffwiki-thorn-boss"], verification: "disputed" },
       ...crossCheckedStats([["level", 16], ["MP", 9999], ["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-return-to-alexandria-71891", "ffwiki-thorn-boss"]),
     ],
