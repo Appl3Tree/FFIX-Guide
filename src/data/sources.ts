@@ -2957,6 +2957,14 @@ export const sources = [
     notes: "Directly read the letter-Y encyclopedia. Ordinary Yeti reports exact 1 AP matching the modeled scalar claim. Friendly-form fields and unrelated differences remain outside this AP cross-check; no loot or release claim is widened.",
   },
   {
+    id: "ffsky-world-map-monsters",
+    title: "World Map Monster Distribution — Final Fantasy IX",
+    publisher: "FFSKY",
+    url: "http://ff9.ffsky.cn/monstersmap.htm",
+    accessed: "2026-12-16",
+    notes: "Directly read the 25-zone world-map monster distribution table organized by Disc 1–4. Used only as continent-level Disc IV roster corroboration for Outer Continent (zones 12–15, 22–23), Lost Continent (zones 20–21, exact 8-hostile match), and Forgotten Continent (zones 16–19), plus Mist Continent (zones 1–11). Zone 12 also lists Adamantoise and zone 19 also lists Whale Zombie on Disc 4; those extra zone rows are noted as source-table differences without altering modeled rosters, and numbered zones are not extrapolated to fine-grained sub-region terrain tiles.",
+  },
+  {
     id: "ffsky-monster-encyclopedia-z",
     title: "Monster Encyclopedia Z — Final Fantasy IX",
     publisher: "FFSKY",

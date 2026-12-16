@@ -19222,6 +19222,16 @@ if (cavesAndFfskyConflictExpectations.some(([enemyId, field, value, existingSour
     enemyRecords.find((enemy) => enemy.id === enemyId)?.stats.some((stat) => stat.field === "AP" && stat.sourceIds.includes("ffsky-monster-encyclopedia-k")))) {
   errors.push("Caves of Narshe Friendly Monsters and FFSKY encyclopedia pages must corroborate the 16 exact disputed claim rows without importing unrelated Drakan or Kraken-tentacle counterevidence.");
 }
+for (const encounterId of [
+  "encounter.return-to-gaia.outer-continent-world-map",
+  "encounter.return-to-gaia.lost-continent-world-map",
+  "encounter.return-to-gaia.forgotten-continent-world-map",
+]) {
+  const encounter = enemyEncounters.find((entry) => entry.id === encounterId);
+  if (!encounter || !encounter.sourceIds.includes("gamefaqs-enemy-list-71891") || !encounter.sourceIds.includes("ffsky-world-map-monsters")) {
+    errors.push(`Disc IV continent roster ${encounterId} must carry both GameFAQs Enemy List and FFSKY world-map distribution provenance.`);
+  }
+}
 const ffskyExactApExpectations = [
   ["enemy.axe-beak", 1, "ffsky-monster-encyclopedia-a"],
   ["enemy.axolotl", 1, "ffsky-monster-encyclopedia-a"],

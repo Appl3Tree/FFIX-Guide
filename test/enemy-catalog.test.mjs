@@ -249,6 +249,15 @@ test("Kraken tentacle profiles preserve the PlayStation monster table's empty dr
 });
 
 test("Disc IV continent rosters match the source-listed member sets", () => {
+  for (const encounterId of [
+    "encounter.return-to-gaia.outer-continent-world-map",
+    "encounter.return-to-gaia.lost-continent-world-map",
+    "encounter.return-to-gaia.forgotten-continent-world-map",
+  ]) {
+    const encounter = enemyEncounters.find((entry) => entry.id === encounterId);
+    assert.ok(encounter?.sourceIds.includes("gamefaqs-enemy-list-71891"), encounterId);
+    assert.ok(encounter?.sourceIds.includes("ffsky-world-map-monsters"), encounterId);
+  }
   assert.equal(enemyCatalogCoverage.status, "partial");
 
   for (const [encounterId, expectedEnemyIds] of Object.entries(rosters)) {

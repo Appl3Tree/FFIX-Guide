@@ -10587,6 +10587,7 @@ const dracozombieLootPathSources = [
   "jegged-iifa-tree",
   "rpgclassics-bestiary-c-g",
   "ffwiki-dracozombie",
+  "ffsky-world-map-monsters",
 ];
 const zombieRepeatableLootEncounterIds = [
   "encounter.iifa-tree.tree-roots-pool",
@@ -10686,6 +10687,7 @@ const featherCircleLootPathSources = [
   "jegged-esto-gaza",
   "rpgclassics-lost-continent",
   "rpgclassics-bestiary-c-g",
+  "ffsky-world-map-monsters",
 ];
 const giganOctopusLootEncounterIds = [
   "encounter.outer-continent.disc-2-3-beach-pool",
@@ -10837,12 +10839,14 @@ const giganOctopusLootPathSources = [
   "rpgclassics-bestiary-c-g",
   "rpgclassics-bestiary-t-z",
   "ffwiki-gigan-octopus",
+  "ffsky-world-map-monsters",
 ];
 const whaleZombieLootPathSources = [
   "gamefaqs-enemy-list-71891",
   "gamefaqs-monster-list-20490",
   "rpgclassics-bestiary-c-g",
   "rpgclassics-bestiary-t-z",
+  "ffsky-world-map-monsters",
 ];
 
 const storyKeyItemPaths: ItemAcquisitionPath[] = [
@@ -21491,7 +21495,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.grand-dragon",
     enemyLootSlot: "common",
     encounterIds: ["encounter.mist-continent-disc-1-2.popos-heights", "encounter.mist-continent-disc-3.popos-heights", "encounter.mist-continent-disc-4.popos-heights", "encounter.return-to-gaia.mist-continent-world-map", "encounter.return-to-gaia.outer-continent-world-map", "encounter.return-to-gaia.forgotten-continent-world-map"],
-    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "rpgclassics-bestiary-c-g"],
+    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "rpgclassics-bestiary-c-g", "ffsky-world-map-monsters"],
   },
   {
     id: "item-path.disc-2.journey-to-treno.grand-dragon-ether-uncommon-steal",
@@ -21505,7 +21509,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.grand-dragon",
     enemyLootSlot: "uncommon",
     encounterIds: ["encounter.mist-continent-disc-1-2.popos-heights", "encounter.mist-continent-disc-3.popos-heights", "encounter.mist-continent-disc-4.popos-heights", "encounter.return-to-gaia.mist-continent-world-map", "encounter.return-to-gaia.outer-continent-world-map", "encounter.return-to-gaia.forgotten-continent-world-map"],
-    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "rpgclassics-bestiary-c-g"],
+    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "rpgclassics-bestiary-c-g", "ffsky-world-map-monsters"],
   },
   {
     id: "item-path.disc-2.journey-to-treno.grand-dragon-rising-sun-rare-steal",
@@ -21519,7 +21523,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.grand-dragon",
     enemyLootSlot: "rare",
     encounterIds: ["encounter.mist-continent-disc-1-2.popos-heights", "encounter.mist-continent-disc-3.popos-heights", "encounter.mist-continent-disc-4.popos-heights", "encounter.return-to-gaia.mist-continent-world-map", "encounter.return-to-gaia.outer-continent-world-map", "encounter.return-to-gaia.forgotten-continent-world-map"],
-    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "rpgclassics-bestiary-c-g"],
+    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "rpgclassics-bestiary-c-g", "ffsky-world-map-monsters"],
   },
   {
     id: "item-path.disc-2.journey-to-treno.grand-dragon-phoenix-down-common-drop",
@@ -21533,7 +21537,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.grand-dragon",
     enemyLootSlot: "common",
     encounterIds: ["encounter.mist-continent-disc-1-2.popos-heights", "encounter.mist-continent-disc-3.popos-heights", "encounter.mist-continent-disc-4.popos-heights", "encounter.return-to-gaia.mist-continent-world-map", "encounter.return-to-gaia.outer-continent-world-map", "encounter.return-to-gaia.forgotten-continent-world-map"],
-    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "rpgclassics-bestiary-c-g"],
+    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "rpgclassics-bestiary-c-g", "ffsky-world-map-monsters"],
   },
   {
     id: "item-path.disc-2.journey-to-treno.grand-dragon-ether-uncommon-drop",
@@ -21547,7 +21551,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.grand-dragon",
     enemyLootSlot: "uncommon",
     encounterIds: ["encounter.mist-continent-disc-1-2.popos-heights", "encounter.mist-continent-disc-3.popos-heights", "encounter.mist-continent-disc-4.popos-heights", "encounter.return-to-gaia.mist-continent-world-map", "encounter.return-to-gaia.outer-continent-world-map", "encounter.return-to-gaia.forgotten-continent-world-map"],
-    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "rpgclassics-bestiary-c-g"],
+    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "rpgclassics-bestiary-c-g", "ffsky-world-map-monsters"],
   },
   {
     id: "item-path.disc-2.journey-to-treno.grand-dragon-ether-rare-drop",
@@ -21561,7 +21565,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     enemyId: "enemy.grand-dragon",
     enemyLootSlot: "rare",
     encounterIds: ["encounter.mist-continent-disc-1-2.popos-heights", "encounter.mist-continent-disc-3.popos-heights", "encounter.mist-continent-disc-4.popos-heights", "encounter.return-to-gaia.mist-continent-world-map", "encounter.return-to-gaia.outer-continent-world-map", "encounter.return-to-gaia.forgotten-continent-world-map"],
-    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "rpgclassics-bestiary-c-g"],
+    sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "rpgclassics-bestiary-c-g", "ffsky-world-map-monsters"],
   },
   {
     id: "item-path.disc-2.iifa-tree.dracozombie-magic-tag-common-steal",

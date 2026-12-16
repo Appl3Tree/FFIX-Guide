@@ -21051,6 +21051,7 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
     "location": "Mist Continent world map; the source does not identify exact tiles",
     "sourceIds": [
       "gamefaqs-enemy-list-71891",
+      "ffsky-world-map-monsters",
       "gamefaqs-monster-list-20490"
     ],
     "formation": [
@@ -21212,7 +21213,8 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
     "chapterId": "disc-4.return-to-gaia",
     "location": "Outer Continent world map; the source does not identify exact tiles",
     "sourceIds": [
-      "gamefaqs-enemy-list-71891"
+      "gamefaqs-enemy-list-71891",
+      "ffsky-world-map-monsters"
     ],
     "formation": [
       {
@@ -21278,7 +21280,8 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
     "chapterId": "disc-4.return-to-gaia",
     "location": "Lost Continent world map; the source does not identify exact tiles",
     "sourceIds": [
-      "gamefaqs-enemy-list-71891"
+      "gamefaqs-enemy-list-71891",
+      "ffsky-world-map-monsters"
     ],
     "formation": [
       {
@@ -21320,7 +21323,8 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
     "chapterId": "disc-4.return-to-gaia",
     "location": "Forgotten Continent world map; the source does not identify exact tiles",
     "sourceIds": [
-      "gamefaqs-enemy-list-71891"
+      "gamefaqs-enemy-list-71891",
+      "ffsky-world-map-monsters"
     ],
     "formation": [
       {

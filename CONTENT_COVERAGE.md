@@ -2,6 +2,8 @@
 
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** The advanced-route view now distinguishes one published sword-only route's optional-ATE skip policy from a general Excalibur II requirement. Movie Critic and release-timer compatibility remain unresolved. Total sources: 873.
 
+**Latest B04 FFSKY Disc IV continent-roster cross-check (2026-12-16):** Directly read `monstersmap.htm` (`ffsky-world-map-monsters`, 941 sources) corroborates the three previously single-source Disc IV continent world-map rosters (Outer/Lost/Forgotten), reducing single-source encounters from 111 → 108 while preserving sub-region terrain boundaries.
+
 **Latest B06 achievement trigger/missability & B04 strategy milestone (2026-12-16):** Added source-linked trigger, route, and missability guidance plus >=2 directly read guide sources (`jegged-achievements`, `steam-all-achievements-guide`) to all 356/356 platform achievement records, registered `steamcommunity-boosters-665785611` and `ffsky-monster-encyclopedia-r` (940 sources), and corroborated 4 single-source B04 tactical strategies (Ozma, Ring Leader, Ragtime True/False).
 
 **Latest B09/B10/B11 bundle-splitting, a11y, and sync-hardening milestone (2026-12-16):** Eliminated all Vite >500 kB chunk warnings via generated item/enemy/summon/chocograph shards, `sourceLinks` in `AchievementsView`, and `missables.ts` extraction; fixed mobile-drawer rAF focus race; hardened local progress normalization/backup bounds to match Firestore rules. Coverage remains 44 chapters, 144 missables, 1,038 objectives, 938 sources (0 audit errors, 191 owner-gated verification warnings).

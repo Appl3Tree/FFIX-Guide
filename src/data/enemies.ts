@@ -210,7 +210,7 @@ const mountainPathEnemySources = [enemyListSourceId, "gamefaqs-conde-petie-mount
 const hilgigarsPreparationSources = ["gamefaqs-conde-petie-mountain-path-71891", "jegged-conde-petie-mountain-path", "gamefaqs-boss-guide-31490", "kamigame-hilgigars"];
 const lucidPlainsEnemySources = [...mountainPathEnemySources, "gamefaqs-monster-list-20490"];
 const banyanoShoresEnemySources = [enemyListSourceId, "rpgclassics-bestiary-a-c"];
-const disc4WorldMapEncounterSources = [enemyListSourceId];
+const disc4WorldMapEncounterSources = [enemyListSourceId, "ffsky-world-map-monsters"];
 const disc4WorldMapBlueMagicObjectiveId = "disc-4.return-to-gaia.island-blue-magic";
 const friendlyYetiSources = ["gamefaqs-monster-list-20490", "gamefaqs-conde-petie-mountain-path-71891", "jegged-conde-petie-mountain-path", "gamefaqs-friendly-creatures-71891", "jegged-friendly-monsters"];
 const pualeiPlainsEncounterSources = ["gamefaqs-journey-to-iifa-tree-71891", "gamefaqs-conde-petie-mountain-path-71891", enemyListSourceId, "gamefaqs-monster-list-20490"];
@@ -3280,7 +3280,7 @@ const disc4WorldMapEncounters: EnemyEncounter[] = [
     missableIds: [],
     cutoffIds: [],
     notes: [
-      "GameFAQs lists these 14 enemy identities under Outer Continent Enemies (Disc 4). This is a continent-level roster, not a fixed formation or claim that every member shares one tile; exact tiles, formations, and encounter rates are not given.",
+      "GameFAQs lists these 14 enemy identities under Outer Continent Enemies (Disc 4), and FFSKY's Disc 4 world-map zones 12–15 and 22–23 independently list all 14 identities (zone 12 also lists Adamantoise, preserved as a table difference). This is a continent-level roster, not a fixed formation or claim that every member shares one tile; exact tiles, formations, and encounter rates are not given.",
       "GameFAQs says the earlier-area enemies generally appear in their prior regions. RPGClassics' broad Disc IV enemy locations do not resolve this roster into exact tiles or formations.",
     ],
   },
@@ -3305,7 +3305,7 @@ const disc4WorldMapEncounters: EnemyEncounter[] = [
     missableIds: [],
     cutoffIds: [],
     notes: [
-      "GameFAQs lists these eight enemy identities under Lost Continent Enemies (Disc 4). This is a continent-level roster, not a fixed formation or claim that every member shares one tile; exact tiles, formations, and encounter rates are not given.",
+      "GameFAQs lists these eight enemy identities under Lost Continent Enemies (Disc 4), and FFSKY's Disc 4 world-map zones 20–21 independently match all eight hostile identities (separately listing Friendly Feather Circle). This is a continent-level roster, not a fixed formation or claim that every member shares one tile; exact tiles, formations, and encounter rates are not given.",
       "This Disc IV roster is separate from the Disc III Lost Continent field and Mount Gulug encounters; it does not establish that those earlier area pools persist after the world-map change.",
     ],
   },
@@ -3334,7 +3334,7 @@ const disc4WorldMapEncounters: EnemyEncounter[] = [
     missableIds: [],
     cutoffIds: [],
     notes: [
-      "GameFAQs lists these 12 enemy identities under Forgotten Continent Enemies (Disc 4). This is a continent-level roster, not a fixed formation or claim that every member shares one tile; exact tiles, formations, and encounter rates are not given.",
+      "GameFAQs lists these 12 enemy identities under Forgotten Continent Enemies (Disc 4), and FFSKY's Disc 4 world-map zones 16–19 independently list all 12 identities (zone 19 also lists Whale Zombie, preserved as a table difference). This is a continent-level roster, not a fixed formation or claim that every member shares one tile; exact tiles, formations, and encounter rates are not given.",
       "The continent roster includes Gimme Cat; the separate Sacrobless Island/Daguerreo record remains a more specific, independently sourced encounter opportunity and does not claim to be the whole Forgotten Continent pool.",
     ],
   },
