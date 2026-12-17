@@ -165,7 +165,30 @@ test("every treasure, boss/fixed encounter, shop, synthesis hub, and ATE binds t
       }
     }
   }
-  assert.equal(treasureCount, 269 + walkthroughFieldPickups.length);
+  assert.equal(treasureCount, 270 + walkthroughFieldPickups.length);
+
+  // Elemental weaknesses, absorbs, and immunities must derive from elemental-weakness / elemental-resistance (never status-vulnerability)
+  const bw3Rematch = chapterInlineDisc2["disc-2.journey-to-treno"].sections["journey-treno-black-waltz-3"].bossEncounters
+    .flatMap((enc) => enc.enemies)
+    .find((enemy) => enemy.enemyId === "enemy.black-waltz-3-rematch");
+  assert.deepEqual(bw3Rematch?.weaknesses, []);
+
+  const ralvurahva = chapterInlineDisc2["disc-2.journey-to-cleyra"].sections["ralvurahva-and-alexandria"].bossEncounters
+    .flatMap((enc) => enc.enemies)
+    .find((enemy) => enemy.enemyId === "enemy.ralvurahva");
+  assert.deepEqual(ralvurahva?.weaknesses, ["Ice"]);
+
+  const maliris = chapterInlineDisc4["disc-4.memoria"].sections["memoria-maliris"].bossEncounters
+    .flatMap((enc) => enc.enemies)
+    .find((enemy) => enemy.enemyId === "enemy.maliris");
+  assert.deepEqual(maliris?.weaknesses, ["Ice"]);
+  assert.deepEqual(maliris?.absorbs, ["Fire"]);
+
+  const necron = chapterInlineDisc4["disc-4.the-final-battle"].sections["final-battle-necron"].bossEncounters
+    .flatMap((enc) => enc.enemies)
+    .find((enemy) => enemy.enemyId === "enemy.necron");
+  assert.deepEqual(necron?.weaknesses, ["Wind and Holy"]);
+  assert.deepEqual(necron?.immunities, ["Earth"]);
   assert.equal(bossCount, 86);
   assert.equal(shopCount, 65);
   assert.equal(synthCount, 18);

@@ -18005,6 +18005,17 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     sourceIds: ["gamefaqs-dali-71891", "gamefaqs-stellazzio-71891", "gamerguides-stellazzios"],
   },
   {
+    id: "item-path.disc-2.journey-to-treno.dali-garden-elixir",
+    itemId: "game-item.elixir",
+    chapterId: "disc-2.journey-to-treno",
+    method: "chest",
+    quantity: 1,
+    availability: "single-use",
+    conditions: "During the Disc II Dali side trip from Alexandria Station, open the garden/pumpkin-patch chest previously blocked by the old woman.",
+    walkthroughObjectiveIds: ["disc-2.journey-to-treno.dali-elixir"],
+    sourceIds: ["gamefaqs-journey-to-treno-71891", "jegged-summit-station", "flactem-disc-2-south-gate-treno"],
+  },
+  {
     id: "item-path.disc-2.journey-to-treno.scorpio-stellazzio",
     itemId: "game-item.scorpio-stellazzio",
     chapterId: "disc-2.journey-to-treno",

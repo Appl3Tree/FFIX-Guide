@@ -1111,7 +1111,10 @@ try {
   await gsearchPage.locator(".gsearch-cat-pill").filter({ hasText: "Treasures" }).click();
   await gsearchPage.locator(".gsearch-result-row").first().click();
   await gsearchPage.locator(".breadcrumb strong").getByText("Walkthrough", { exact: true }).waitFor({ state: "visible" });
-  const kainsLanceStepVisible = await gsearchPage.locator("#step-memoria-kains-lance-and-phantom").isVisible();
+  const kainsLanceStepVisible = await gsearchPage
+    .locator("#step-memoria-kains-lance-and-phantom")
+    .waitFor({ state: "visible", timeout: 5000 })
+    .then(() => true, () => false);
   const gsearchPass = searchTabsUnsquished && ozmaFirstTitle === "Ozma" && bestiaryPrefilled === "Ozma" && /TRUE \(O\)/.test(ragtimeResultText) && kainsLanceStepVisible && modalAxe.violations.length === 0;
   if (!gsearchPass) failureCount += 1;
   console.log(JSON.stringify({

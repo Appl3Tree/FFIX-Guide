@@ -34,6 +34,20 @@ test("every linked walkthrough objective exists in canonical guide objectives", 
   }
 });
 
+test("every boss-steal objective is exhaustively mapped to inline kit.steal marks (39/39)", () => {
+  const mappedStealObjectiveIds = Object.entries(objectiveToInlineMarks)
+    .filter(([, marks]) => marks.some((mark) => mark.startsWith("kit.steal:")))
+    .map(([id]) => id)
+    .sort();
+  const canonicalStealNamedIds = objectives
+    .filter((o) => o.id.includes("steal") || /\bsteal\b/i.test(o.title))
+    .map((o) => o.id);
+  const mappedSet = new Set(mappedStealObjectiveIds);
+  const unmappedStealObjectives = canonicalStealNamedIds.filter((id) => !mappedSet.has(id));
+  assert.deepEqual(unmappedStealObjectives, [], "All steal objectives must map to inline kit.steal marks");
+  assert.equal(mappedStealObjectiveIds.length, 39);
+});
+
 test("checking all individual boss steals two-way syncs the boss steal objective", () => {
   let profile = { ...createDefaultLibrary(1).profiles[0], name: "Sync Test", platform: "steam" };
   const stealMarks = objectiveToInlineMarks["disc-1.alexandria.masked-man-steals"];

@@ -1445,8 +1445,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "journey-small-beach-chocograph",
             kind: "optional",
-            text: "After Choco gains Reef ability, dig Chocograph #11, Small Beach, in Chocobo's Forest if you have not already found it. Follow its clue to Lanshake Island, approach the beach at sea level, and open the treasure for an Oak Staff.",
-            detail: "Small Beach can be dug at the Forest without an ability, but its treasure requires Reef. The PlayStation Excalibur II Path C/Combined route uses this Forest return for a second Chocograph Piece only when Healing Shore and the first Piece were obtained in the earlier second game; that conditional sequence is separate from this map-and-treasure objective.",
+            text: "After Choco gains Reef ability, dig Chocograph #11, Small Beach (and optionally #10, Bird's-Eye Lagoon) in Chocobo's Forest if you have not already found them. Open #11 at Lanshake Island for an Oak Staff; if you also dug #10, cross the shallows to Tuhanda Shores (north-northeast of Lindblum, west of Qu's Marsh) for 8 Potions, 4 Phoenix Downs, 3 Ethers, and an early Magician Robe.",
+            detail: "Both Small Beach and Bird's-Eye Lagoon can be dug at the Forest without an ability, while their Mist Continent treasures require Reef. You can also collect #10 during the Disc III Chocobo sweep if you prefer not to detour now. The PlayStation Excalibur II Path C/Combined route uses this Forest return for a second Chocograph Piece only when Healing Shore and the first Piece were obtained in the earlier second game; that conditional sequence is separate from this map-and-treasure objective.",
             objectiveIds: [chocographMapObjectiveId(11)],
           },
           {

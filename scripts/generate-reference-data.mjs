@@ -419,20 +419,83 @@ function formatCostSummary(cost) {
 
 const walkthroughChapterById = new Map(walkthroughChapters.map((chapter) => [chapter.areaId, chapter]));
 
+const ELEMENT_LIST_RE = /\b(Fire|Ice|Lightning|Thunder|Water|Wind|Earth|Holy|Shadow|All elements)\b/gi;
+
+function cleanElementalWeakness(label) {
+  if (typeof label !== "string") return "";
+  const trimmed = label
+    .replace(/\s*\((?:RPGClassics listing|reported by [^)]+|GameFAQs[^)]*|FFSKY[^)]*|disputed[^)]*)\)/gi, "")
+    .replace(/\s+weakness reported$/i, "")
+    .trim();
+  if (!trimmed || /^(?:none|no\s)/i.test(trimmed)) return "";
+  return formatPlayerLabel(trimmed);
+}
+
+function parseElementalResistances(facts) {
+  const absorbs = [];
+  const immunities = [];
+  const seenAbsorb = new Set();
+  const seenImmune = new Set();
+  for (const fact of facts) {
+    if (fact.category !== "elemental-resistance" || typeof fact.label !== "string") continue;
+    const clauses = fact.label.split(";").map((c) => c.trim()).filter(Boolean);
+    for (const rawClause of clauses) {
+      const clause = rawClause.replace(/\s*\(disputed report\)/gi, "").trim();
+      if (/^healing\b/i.test(clause) || /^none\b/i.test(clause) || /status effects/i.test(clause)) continue;
+      if (/absorb/i.test(clause)) {
+        if (/shadow absorbed if friendly creatures/i.test(clause)) {
+          const tag = "Shadow (unless Friendly Creatures done)";
+          if (!seenAbsorb.has(tag)) { seenAbsorb.add(tag); absorbs.push(tag); }
+          continue;
+        }
+        // Handle mixed comma lists like "Fire (absorbed), Earth (nullified), and Healing (absorbed)"
+        const subparts = clause.includes("nullif") ? clause.split(/,\s*(?:and\s+)?/i) : [clause];
+        for (const part of subparts) {
+          if (/^healing\b/i.test(part.trim()) || !/absorb/i.test(part)) continue;
+          const elems = part.match(ELEMENT_LIST_RE);
+          if (elems) {
+            for (const el of elems) {
+              const norm = el.toLowerCase() === "all elements" ? "All elements" : el[0].toUpperCase() + el.slice(1).toLowerCase();
+              if (!seenAbsorb.has(norm)) { seenAbsorb.add(norm); absorbs.push(norm); }
+            }
+          }
+        }
+      }
+      if (/nullif/i.test(clause)) {
+        if (/resist elements bloodstone/i.test(clause)) {
+          const tag = "All elements (while bloodstone active)";
+          if (!seenImmune.has(tag)) { seenImmune.add(tag); immunities.push(tag); }
+          continue;
+        }
+        const subparts = clause.includes("absorb") ? clause.split(/,\s*(?:and\s+)?/i) : [clause];
+        for (const part of subparts) {
+          if (!/nullif/i.test(part)) continue;
+          const elems = part.match(ELEMENT_LIST_RE);
+          if (elems) {
+            for (const el of elems) {
+              const norm = el.toLowerCase() === "all elements" ? "All elements" : el[0].toUpperCase() + el.slice(1).toLowerCase();
+              if (!seenImmune.has(norm)) { seenImmune.add(norm); immunities.push(norm); }
+            }
+          }
+        }
+      }
+    }
+  }
+  return { absorbs: absorbs.slice(0, 4), immunities: immunities.slice(0, 4) };
+}
+
 function buildInlineEnemy(enemy, chapterId, includeTactics) {
-  const isRealTrait = (label) => typeof label === "string" && label.trim().length > 0 && !/^(?:none|no\s)/i.test(label.trim());
-  const weaknesses = enemy.facts
-    .filter((fact) => (fact.category === "weakness" || fact.category === "status-vulnerability") && isRealTrait(fact.label))
-    .map((fact) => fact.label)
-    .slice(0, 6);
-  const absorbs = enemy.facts
-    .filter((fact) => fact.category === "absorb" && isRealTrait(fact.label))
-    .map((fact) => fact.label)
-    .slice(0, 4);
-  const immunities = enemy.facts
-    .filter((fact) => fact.category === "immunity" && isRealTrait(fact.label))
-    .map((fact) => fact.label)
-    .slice(0, 4);
+  const weaknesses = [];
+  const seenWeak = new Set();
+  for (const fact of enemy.facts) {
+    if (fact.category !== "elemental-weakness") continue;
+    const cleaned = cleanElementalWeakness(fact.label);
+    if (cleaned && !seenWeak.has(cleaned.toLowerCase())) {
+      seenWeak.add(cleaned.toLowerCase());
+      weaknesses.push(cleaned);
+    }
+  }
+  const { absorbs, immunities } = parseElementalResistances(enemy.facts);
   const steals = enemy.steals
     .filter((slot) => typeof slot.itemId === "string" && slot.itemId.length > 0)
     .map((slot) => ({
@@ -1313,7 +1376,7 @@ for (const enemy of enemyRecords) {
   const parts = [firstCh, lv !== undefined ? `Lv ${lv}` : "", hp !== undefined ? `HP ${hp}` : ""];
   if (stealNames.length > 0) parts.push(`Steals: ${stealNames.slice(0, 3).join(", ")}`);
   if (blueMagicNames.length > 0) parts.push(`Eat: ${blueMagicNames.join(", ")}`);
-  const weaknesses = enemy.facts?.filter((fact) => fact.category === "weakness").map((fact) => fact.label) ?? [];
+  const weaknesses = enemy.facts?.filter((fact) => fact.category === "elemental-weakness").map((fact) => cleanElementalWeakness(fact.label)).filter(Boolean) ?? [];
   globalSearchEntries.push({
     id: `gs.enemy.${enemy.id}`,
     category: "enemy",

@@ -32,8 +32,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "home-front-jump-rope-recovery",
             kind: "optional",
-            text: "If you missed King of Jump Rope on Disc I, check the girls by the Ticket Booth. GameFAQs lists Jump Rope again on Disc III or later; if it is available, make the 1,000-jump attempt during this Alexandria return before leaving for Treno.",
-            detail: "The minigame source says Vivi or Eiko must be in the party and does not identify the exact later scene or cutoff. Confirm the King of Jump Rope key item before marking the shared objective complete; direct release behavior remains unverified.",
+            text: "If you missed King of Jump Rope on Disc I, check the girls by the Ticket Booth while Vivi is active (you can also return later after Alexandria is damaged, when the minigame moves to the Steeple bell tower for Vivi or Eiko).",
+            detail: "Confirm the King of Jump Rope key item at 1,000 jumps before marking the shared objective complete; Vivi or Eiko must be in the party to play.",
             objectiveIds: ["disc-1.alexandria.jump-rope-king"],
           },
           {
@@ -73,8 +73,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "home-front-mognet-and-kupo-nut",
             kind: "save",
-            text: "Save with Kupo, check Mognet, and read Mogrika's new letter. If you still carry a Kupo Nut, keep it in mind before delivering any held Kuppo-to-Kupo letter: the Kupo Nut chain only gives another Nut when the one-item inventory slot is empty.",
-            detail: "Jegged routes an available Kuppo letter delivery here; GameFAQs advises delaying it to preserve the later Kupo Nut sequence. For a perfect inventory, follow the separate Kupo Nut ledger and spend or keep the current Nut deliberately rather than delivering a second one by accident.",
+            text: "Save with Kupo, open Mognet, and read Mogrika's new letter. If you are carrying Kuppo's Fossil Roo letter and have no Kupo Nut in your inventory, deliver it now for a Kupo Nut; if you already hold a Kupo Nut, delay delivery until after you trade your current Nut to Gizamaluke's Grotto so the reward is not wasted.",
+            detail: "You can only hold one Kupo Nut at a time, so check your Key Items before confirming Kuppo's delivery.",
             objectiveIds: ["disc-3.the-home-front.mogrika-letter"],
           },
           {
@@ -847,7 +847,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "high-seas-alexandria-streets-letter",
             kind: "pickup",
-            text: "Search the flowerbed south of the Square for an Ether, the main street doorway opposite Ilia's grandmother's home for a Sapphire, and the ground just northeast of the Steeple entrance for a Tent. If Kuppo's Mognet letter is still in your inventory and you can carry a Kupo Nut, take it to Kupo at the Steeple to receive a Kupo Nut.",
+            text: "Search the flowerbed south of the Square for an Ether, the main street doorway opposite Ilia's grandmother's home for a Sapphire, and the ground just northeast of the Steeple entrance for a Tent. Inside the Steeple, deliver Kuppo's Mognet letter to Kupo if your Kupo Nut slot is empty—and if you still need Jump Rope rewards, the minigame has relocated inside the Steeple bell tower (playable with Vivi or Eiko in the party).",
             detail: "The Mognet exchange is conditional on still holding the letter and having room to receive the nut. If Mogki's earlier letter to Moodon is still pending, return to Lindblum's Inn and deliver it; skip that stop if the Aftermath route already completed it.",
             objectiveIds: ["disc-3.on-the-high-seas.alexandria-ruins", "disc-3.on-the-high-seas.kuppo-letter"],
           },
@@ -1173,7 +1173,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "oeilvert-save-before-entry",
             kind: "save",
             text: "Use a Tent and save outside before entering the ruins.",
-            detail: "The dungeon disables Black, White, Summon, and Blue Magic. Confirm the four-person party can win with physical attacks and learned abilities before committing to the route.",
+            detail: "The dungeon disables Black, White, Summon, Sword, and Blue Magic (physical attacks plus Swd Art, Dragon, Flair, and Dyne still work). Confirm your four-person party can win without magic before committing to the route.",
           },
         ],
       },
@@ -1783,8 +1783,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "aerial-ship-tent",
             kind: "pickup",
-            text: "In the lower hold, search the wall hatch beside the ramp and ladder for a Tent.",
-            detail: "This chest is available at any Hilda Garde parking location. The ship can land on grass, but not on bare ground or in forests.",
+            text: "On the Hilda Garde III deck/cabin, check beside the ladder and wall hatch for a Tent.",
+            detail: "Available at any Hilda Garde III parking location. The ship can land on grass, but not on bare ground or in forests.",
             objectiveIds: ["disc-3.aerial-exploration.airship-pickups"],
           },
           {
@@ -1948,7 +1948,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "aerial-optional-stops",
         title: "Quan's Dwelling — collect the post-Mount Gulug Running Shoes",
         summary: "Put Vivi and Quina in the active party before visiting the fishing dock.",
-        sourceIds: ["gamefaqs-aerial-exploration-71891", "gamefaqs-items-71891"],
+        sourceIds: ["gamefaqs-aerial-exploration-71891", "gamefaqs-items-71891", "jegged-lindblum-hilda-garde", "flactem-disc-3-hilda-garde-ragtime"],
         steps: [
           {
             id: "aerial-quan-running-shoes",
@@ -2046,7 +2046,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         id: "aerial-black-mage-village-shops",
         title: "Black Mage Village — revisit the Disc II shops",
         summary: "Check the reopened shops for equipment your inventory route needs before the late Disc III cutoff.",
-        sourceIds: ["gamefaqs-aerial-exploration-71891", "gamefaqs-shops-71891", "gamefaqs-items-71891"],
+        sourceIds: ["gamefaqs-aerial-exploration-71891", "gamefaqs-shops-71891", "gamefaqs-items-71891", "jegged-lindblum-hilda-garde", "flactem-disc-3-hilda-garde-ragtime"],
         steps: [
           {
             id: "aerial-bmv-inventory",

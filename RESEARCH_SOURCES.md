@@ -1,3 +1,7 @@
+## Six-Guide All-230-Sections Side-by-Side Walkthrough Audit (2026-12-17)
+
+- Compared all 44 chapters (230 sections) side-by-side against **Jegged** (45 pages), **Caves of Narshe** (Discs I–IV), **EliteGrindLab** (44 pages), **Flactem** (Discs I–IV), and **RPGClassics Shrine** (Discs I–IV) on top of the prior **GameFAQs `bover_87` (#71891)** full audit (total sources remains **974**; **230/230** sections now backed by ≥2 distinct publisher hosts). Fixed systemic `elemental-weakness` / `elemental-resistance` extraction in `scripts/generate-reference-data.mjs`, added the Disc II Dali garden `Elixir` chest to `src/data/items.ts` (2,496 paths / 270 canonical treasures), and applied all verified Disc I–III walkthrough refinements (`383/383` tests, 0 audit errors).
+
 ## Full Semantic Content Validation & Side-by-Side GameFAQs Disc I–IV Walkthrough Audit (2026-12-16)
 
 - No new external sources registered (total remains **974**; directly cross-checked all 44 chapters side-by-side against already-registered `gamefaqs-*-71891` captures via Wayback Machine). Added `src/data/playerPreparationCopy.ts` (68 clean Prep & Level Tips), `src/data/playerCopyOverrides.ts` (1,915 semantically verified player-copy overrides), and fixed walking-order, missing-content, and 20 inline-placement bugs across Discs I–IV (`371/371` tests, 0 audit errors, 53 chunks / 0 cycles).

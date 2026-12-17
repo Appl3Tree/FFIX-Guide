@@ -261,6 +261,7 @@ export const treasureSectionMap: Record<string, WalkthroughSectionPlacement> = {
   "item-path.disc-3.aerial-exploration.hilda-garde-tent": { sectionId: "aerial-lindblum-and-airship", stepId: "aerial-ship-tent", order: 2 },
   "item-path.disc-3.lost-continent.mount-gulug-solo-dragon-elixir": { sectionId: "lost-continent-gulug-mogtaka-and-dragon", stepId: "lost-continent-gulug-solo-dragon-elixir", order: 1 },
   "item-path.disc-1.village-of-dali.aries-stellazzio": { sectionId: "village-road-and-windmill", stepId: "dali-aries-stellazzio", order: 1 },
+  "item-path.disc-2.journey-to-treno.dali-garden-elixir": { sectionId: "journey-treno-south-gate-and-dali", stepId: "journey-treno-dali-garden-elixir", order: 1 },
   "item-path.disc-2.journey-to-treno.scorpio-stellazzio": { sectionId: "journey-treno-bentini-heights", stepId: "journey-treno-quans-dwelling", order: 1 },
   "item-path.disc-2.madain-sari.libra-stellazzio": { sectionId: "madain-sari-first-visit-ates", stepId: "madain-sari-libra-and-dagger-ate", order: 1 },
   "item-path.disc-3.the-aftermath.sagittarius-stellazzio": { sectionId: "aftermath-business-district", stepId: "aftermath-sagittarius-gon-chests", order: 1 },
