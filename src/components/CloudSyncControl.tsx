@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { AlertCircle, Check, Cloud, CloudOff, LoaderCircle, LogIn, LogOut, RefreshCw, X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { AlertCircle, Check, Cloud, CloudOff, LoaderCircle, LogIn, LogOut, Mail, RefreshCw, X } from "lucide-react";
 import { progressConflictKey, type ProgressConflictChoice, type ProgressSyncConflict } from "../domain/sync.ts";
 import { firebaseConfigIncomplete, firebaseEnabled } from "../lib/firebaseConfig.ts";
 import { useCloudSync } from "../hooks/useCloudSync.ts";
@@ -23,6 +23,14 @@ const statusLabels: Record<SyncController["status"], string> = {
 
 export function CloudSyncControl({ sync }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const authDialogRef = useRef<HTMLDialogElement>(null);
+  const [authOpen, setAuthOpen] = useState(false);
+  const [authMode, setAuthMode] = useState<"signin" | "create">("signin");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [authBusy, setAuthBusy] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
+  const [authNotice, setAuthNotice] = useState<string | null>(null);
   const [choices, setChoices] = useState<Record<string, ProgressConflictChoice>>({});
   const conflictId = useMemo(() => sync.conflict?.reconciliation.conflicts.map((conflict) => progressConflictKey(conflict.path)).join("|") ?? "", [sync.conflict]);
   const dialogOpen = Boolean(sync.initialSync || sync.conflict);
@@ -42,6 +50,78 @@ export function CloudSyncControl({ sync }: Props) {
     if (!dialogOpen && dialog.open) dialog.close();
   }, [dialogOpen]);
 
+  useEffect(() => {
+    const dialog = authDialogRef.current;
+    if (!dialog) return;
+    if (authOpen && !sync.user && !dialog.open) dialog.showModal();
+    if ((!authOpen || sync.user) && dialog.open) dialog.close();
+  }, [authOpen, sync.user]);
+
+  useEffect(() => {
+    if (sync.user) {
+      setAuthOpen(false);
+      setPassword("");
+      setAuthError(null);
+      setAuthNotice(null);
+    }
+  }, [sync.user]);
+
+  async function handleEmailSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setAuthError(null);
+    setAuthNotice(null);
+    if (!email.trim() || !password) {
+      setAuthError("Enter both your email and password.");
+      return;
+    }
+    setAuthBusy(true);
+    try {
+      if (authMode === "signin") {
+        await sync.signInWithEmail(email, password);
+      } else {
+        await sync.createAccountWithEmail(email, password);
+      }
+      setAuthOpen(false);
+      setPassword("");
+    } catch (error) {
+      setAuthError(error instanceof Error ? error.message : "Could not sign in.");
+    } finally {
+      setAuthBusy(false);
+    }
+  }
+
+  async function handleResetPassword() {
+    setAuthError(null);
+    setAuthNotice(null);
+    if (!email.trim()) {
+      setAuthError("Enter your email address first.");
+      return;
+    }
+    setAuthBusy(true);
+    try {
+      await sync.resetPassword(email);
+      setAuthNotice("Password reset email sent. Check your inbox.");
+    } catch (error) {
+      setAuthError(error instanceof Error ? error.message : "Could not send reset email.");
+    } finally {
+      setAuthBusy(false);
+    }
+  }
+
+  async function handleGoogleSignIn() {
+    setAuthError(null);
+    setAuthNotice(null);
+    setAuthBusy(true);
+    try {
+      await sync.signInWithGoogle();
+      setAuthOpen(false);
+    } catch (error) {
+      setAuthError(error instanceof Error ? error.message : "Google sign-in could not complete.");
+    } finally {
+      setAuthBusy(false);
+    }
+  }
+
   const icon = sync.status === "synced"
     ? <Check size={14} aria-hidden="true" />
     : sync.status === "offline" || sync.status === "local" || sync.status === "signed-out"
@@ -50,11 +130,15 @@ export function CloudSyncControl({ sync }: Props) {
         ? <AlertCircle size={14} aria-hidden="true" />
         : <Cloud size={14} aria-hidden="true" />;
 
+  const statusText = sync.user && sync.status === "synced" && sync.user.email
+    ? sync.user.email
+    : statusLabels[sync.status];
+
   return (
     <div className="cloud-sync-tools">
-      <span className={`cloud-sync-status sync-${sync.status}`} title={sync.message || statusLabels[sync.status]} aria-label={`${statusLabels[sync.status]}. ${sync.message}`} aria-live="polite">
+      <span className={`cloud-sync-status sync-${sync.status}`} title={sync.user?.email ? `${sync.user.email} · ${sync.message || statusLabels[sync.status]}` : (sync.message || statusLabels[sync.status])} aria-label={`${statusLabels[sync.status]}. ${sync.message}`} aria-live="polite">
         {busy ? <LoaderCircle className="sync-spinner" size={14} aria-hidden="true" /> : icon}
-        <span className="cloud-sync-label">{statusLabels[sync.status]}</span>
+        <span className="cloud-sync-label">{statusText}</span>
       </span>
       {sync.user ? <>
         <button className="cloud-sync-button" type="button" onClick={() => void sync.retry()} disabled={busy || dialogOpen} title="Sync progress now" aria-label="Sync progress now">
@@ -63,10 +147,57 @@ export function CloudSyncControl({ sync }: Props) {
         <button className="cloud-sync-button sync-icon-button" type="button" onClick={() => void sync.signOut()} title={`Sign out ${sync.user.email ?? "of this account"}`} aria-label={`Sign out ${sync.user.email ?? "of this account"}`}>
           <LogOut size={14} aria-hidden="true" /><span className="sr-only">Sign out</span>
         </button>
-      </> : firebaseEnabled ? <button className="cloud-sync-button" type="button" onClick={() => void sync.signIn()} disabled={!sync.authReady} title="Sign in with Google to sync progress" aria-label="Sign in with Google to sync progress">
+      </> : firebaseEnabled ? <button className="cloud-sync-button" type="button" onClick={() => { setAuthError(null); setAuthNotice(null); setAuthOpen(true); }} disabled={!sync.authReady} title="Sign in to sync progress across devices" aria-label="Sign in to sync progress across devices">
         <LogIn size={14} aria-hidden="true" /><span>Sign in</span>
       </button> : <span className="sr-only">{firebaseConfigIncomplete ? "Firebase configuration is incomplete. Progress is saved locally." : "Cloud sync is not configured. Progress is saved locally."}</span>}
       <span className="sr-only" aria-live="polite">{sync.message}</span>
+
+      <dialog ref={authDialogRef} className="sync-dialog auth-dialog" aria-labelledby="auth-dialog-title" onCancel={(event) => { event.preventDefault(); setAuthOpen(false); }}>
+        <div className="sync-dialog-head">
+          <div>
+            <div className="eyebrow"><span className="eyebrow-line" /> ACCOUNT SYNC</div>
+            <h2 id="auth-dialog-title">Sync your progress</h2>
+          </div>
+          <button className="sync-dialog-close" type="button" onClick={() => setAuthOpen(false)} aria-label="Close sign in dialog"><X size={17} /></button>
+        </div>
+        <p className="sync-dialog-lead">Sign in with the same FF Guides account to sync your playthroughs, checklists, treasures, enemies, ATEs, and achievements across devices.</p>
+        <form className="auth-form" onSubmit={(event) => void handleEmailSubmit(event)}>
+          <div className="auth-mode-tabs" role="tablist" aria-label="Account mode">
+            <button type="button" role="tab" aria-selected={authMode === "signin"} className={authMode === "signin" ? "active" : ""} onClick={() => { setAuthMode("signin"); setAuthError(null); setAuthNotice(null); }}>
+              Use existing
+            </button>
+            <button type="button" role="tab" aria-selected={authMode === "create"} className={authMode === "create" ? "active" : ""} onClick={() => { setAuthMode("create"); setAuthError(null); setAuthNotice(null); }}>
+              Create account
+            </button>
+          </div>
+          <label className="auth-field">
+            <span>Email</span>
+            <input type="email" value={email} onChange={(event) => setEmail(event.target.value)} required autoComplete="email" placeholder="you@example.com" />
+          </label>
+          <label className="auth-field">
+            <span>Password</span>
+            <input type="password" value={password} onChange={(event) => setPassword(event.target.value)} required minLength={6} autoComplete={authMode === "signin" ? "current-password" : "new-password"} placeholder="At least 6 characters" />
+          </label>
+          {authError && <div className="auth-alert auth-alert-error" role="alert"><AlertCircle size={14} aria-hidden="true" /><span>{authError}</span></div>}
+          {authNotice && <div className="auth-alert auth-alert-notice" role="status"><Check size={14} aria-hidden="true" /><span>{authNotice}</span></div>}
+          <div className="auth-actions">
+            <button type="submit" className="primary-button auth-submit-button" disabled={authBusy}>
+              {authBusy ? <LoaderCircle className="sync-spinner" size={14} aria-hidden="true" /> : <Mail size={14} aria-hidden="true" />}
+              <span>{authMode === "signin" ? "Sign in with email" : "Create account"}</span>
+            </button>
+            <button type="button" className="secondary-button auth-google-button" disabled={authBusy} onClick={() => void handleGoogleSignIn()}>
+              <LogIn size={14} aria-hidden="true" />
+              <span>Continue with Google</span>
+            </button>
+          </div>
+          <div className="auth-footer-links">
+            <button type="button" className="auth-text-link" disabled={authBusy} onClick={() => void handleResetPassword()}>
+              Reset password
+            </button>
+            <span className="auth-privacy-note">Stored privately under your account</span>
+          </div>
+        </form>
+      </dialog>
 
       <dialog ref={dialogRef} className="sync-dialog" aria-labelledby="sync-dialog-title" onCancel={(event) => { event.preventDefault(); sync.dismissChoice(); }}>
         <div className="sync-dialog-head">

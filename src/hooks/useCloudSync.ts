@@ -269,7 +269,7 @@ export function useCloudSync(library: ProgressLibrary, setLibrary: Dispatch<SetS
     return () => window.removeEventListener("online", retry);
   }, [runSync]);
 
-  const signIn = useCallback(async () => {
+  const signInWithGoogle = useCallback(async () => {
     setMessage("");
     try {
       const [{ firebaseAuth, googleProvider, persistFirebaseAuthSession }, { signInWithPopup, signInWithRedirect }] = await Promise.all([
@@ -293,7 +293,59 @@ export function useCloudSync(library: ProgressLibrary, setLibrary: Dispatch<SetS
         }
       }
     } catch (error) {
-      setMessage(errorText(error));
+      const friendly = errorText(error);
+      setMessage(friendly);
+      throw new Error(friendly);
+    }
+  }, []);
+
+  const signInWithEmail = useCallback(async (email: string, password: string) => {
+    setMessage("");
+    try {
+      const [{ firebaseAuth, persistFirebaseAuthSession }, { signInWithEmailAndPassword }] = await Promise.all([
+        import("../lib/firebase.ts"),
+        import("firebase/auth"),
+      ]);
+      if (!firebaseAuth) throw new Error("Firebase is not configured for this build.");
+      await persistFirebaseAuthSession();
+      await signInWithEmailAndPassword(firebaseAuth, email.trim(), password);
+    } catch (error) {
+      const friendly = errorText(error);
+      setMessage(friendly);
+      throw new Error(friendly);
+    }
+  }, []);
+
+  const createAccountWithEmail = useCallback(async (email: string, password: string) => {
+    setMessage("");
+    try {
+      const [{ firebaseAuth, persistFirebaseAuthSession }, { createUserWithEmailAndPassword }] = await Promise.all([
+        import("../lib/firebase.ts"),
+        import("firebase/auth"),
+      ]);
+      if (!firebaseAuth) throw new Error("Firebase is not configured for this build.");
+      await persistFirebaseAuthSession();
+      await createUserWithEmailAndPassword(firebaseAuth, email.trim(), password);
+    } catch (error) {
+      const friendly = errorText(error);
+      setMessage(friendly);
+      throw new Error(friendly);
+    }
+  }, []);
+
+  const resetPassword = useCallback(async (email: string) => {
+    setMessage("");
+    try {
+      const [{ firebaseAuth }, { sendPasswordResetEmail }] = await Promise.all([
+        import("../lib/firebase.ts"),
+        import("firebase/auth"),
+      ]);
+      if (!firebaseAuth) throw new Error("Firebase is not configured for this build.");
+      await sendPasswordResetEmail(firebaseAuth, email.trim());
+    } catch (error) {
+      const friendly = errorText(error);
+      setMessage(friendly);
+      throw new Error(friendly);
     }
   }, []);
 
@@ -456,7 +508,11 @@ export function useCloudSync(library: ProgressLibrary, setLibrary: Dispatch<SetS
     message,
     initialSync,
     conflict,
-    signIn,
+    signIn: signInWithGoogle,
+    signInWithGoogle,
+    signInWithEmail,
+    createAccountWithEmail,
+    resetPassword,
     signOut: signOutUser,
     chooseInitialSync,
     resolveConflicts,
@@ -533,7 +589,16 @@ function errorText(error: unknown) {
   if (error instanceof Error && "code" in error && typeof error.code === "string") {
     if (error.code === "auth/popup-closed-by-user") return "Google sign-in was canceled.";
     if (error.code === "auth/unauthorized-domain") return "This site is not enabled as an authorized Firebase sign-in domain.";
+    if (error.code === "auth/invalid-credential" || error.code === "auth/wrong-password" || error.code === "auth/user-not-found") {
+      return "Email or password did not match an existing account.";
+    }
+    if (error.code === "auth/email-already-in-use") return "An account with that email already exists. Switch to Use existing to sign in.";
+    if (error.code === "auth/weak-password") return "Password must be at least 6 characters.";
+    if (error.code === "auth/invalid-email") return "Enter a valid email address.";
+    if (error.code === "auth/too-many-requests") return "Too many attempts. Wait a moment and try again.";
     if (error.code === "permission-denied") return "Cloud access was denied. Check the deployed Firestore rules.";
   }
-  return error instanceof Error ? error.message : "Cloud sync could not complete.";
+  return error instanceof Error
+    ? error.message.replace(/^Firebase:\s*/i, "").replace(/\s*\(auth\/[^)]+\)\.?$/i, "").trim()
+    : "Cloud sync could not complete.";
 }

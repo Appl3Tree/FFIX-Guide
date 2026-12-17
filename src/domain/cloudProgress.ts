@@ -1,7 +1,7 @@
 import { doc, getDocFromServer, runTransaction, serverTimestamp, Timestamp } from "firebase/firestore";
 import { type ProgressLibrary } from "./progress.ts";
 import { firestore } from "../lib/firebase.ts";
-import { firebaseEnabled } from "../lib/firebaseConfig.ts";
+import { firebaseEnabled, GUIDE_SLUG } from "../lib/firebaseConfig.ts";
 import { CloudProgressError } from "./cloudErrors.ts";
 import { validateProgressLibrary } from "./cloudLibrary.ts";
 
@@ -10,7 +10,7 @@ export { validateProgressLibrary } from "./cloudLibrary.ts";
 
 export const CLOUD_SYNC_SCHEMA_VERSION = 1;
 export const CLOUD_DOCUMENT_SOFT_LIMIT_BYTES = 400 * 1024;
-export const CLOUD_GUIDE_ID = "FFIX-Guide";
+export const CLOUD_GUIDE_ID = GUIDE_SLUG;
 
 export type CloudProgressSnapshot = {
   revision: number;
@@ -33,10 +33,11 @@ function hasOnlyKeys(value: Record<string, unknown>, allowed: readonly string[])
 }
 
 export function parseCloudProgress(value: unknown): CloudProgressSnapshot {
-  if (!isRecord(value) || !hasOnlyKeys(value, ["syncSchemaVersion", "revision", "updatedAt", "writerDeviceId", "library"])) {
+  if (!isRecord(value) || !hasOnlyKeys(value, ["syncSchemaVersion", "guideSlug", "revision", "updatedAt", "writerDeviceId", "library"])) {
     throw new CloudProgressError("Cloud progress envelope is malformed.", "invalid-data");
   }
   if (value.syncSchemaVersion !== CLOUD_SYNC_SCHEMA_VERSION
+    || (value.guideSlug !== undefined && value.guideSlug !== CLOUD_GUIDE_ID)
     || typeof value.revision !== "number" || !Number.isSafeInteger(value.revision) || value.revision < 1
     || !(value.updatedAt instanceof Timestamp)
     || typeof value.writerDeviceId !== "string" || value.writerDeviceId.length === 0 || value.writerDeviceId.length > 120) {
@@ -52,6 +53,7 @@ export function parseCloudProgress(value: unknown): CloudProgressSnapshot {
 export function measureCloudProgressBytes(library: ProgressLibrary) {
   return new TextEncoder().encode(JSON.stringify({
     syncSchemaVersion: CLOUD_SYNC_SCHEMA_VERSION,
+    guideSlug: CLOUD_GUIDE_ID,
     revision: Number.MAX_SAFE_INTEGER,
     updatedAt: "server-timestamp",
     writerDeviceId: library.deviceId,
@@ -100,6 +102,7 @@ export async function writeCloudProgress(
       const next = { revision: (currentRevision ?? 0) + 1, library };
       transaction.set(ref, {
         syncSchemaVersion: CLOUD_SYNC_SCHEMA_VERSION,
+        guideSlug: CLOUD_GUIDE_ID,
         revision: next.revision,
         updatedAt: serverTimestamp(),
         writerDeviceId: library.deviceId,

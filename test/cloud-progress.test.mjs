@@ -6,7 +6,7 @@ import { CLOUD_DOCUMENT_SOFT_LIMIT_BYTES, measureCloudProgressBytes, parseCloudP
 import { evaluateFirebaseConfig, requiredFirebaseConfigKeys } from "../src/lib/firebaseConfig.ts";
 import { objectiveCategories } from "../src/data/guide.ts";
 
-test("Firebase config stays local-only when absent or partial and accepts the four required values", () => {
+test("Firebase config stays local-only when absent or partial, validates the guide slug, and accepts the four required values", () => {
   assert.deepEqual(evaluateFirebaseConfig({}), {
     missing: [...requiredFirebaseConfigKeys],
     anyPresent: false,
@@ -17,10 +17,13 @@ test("Firebase config stays local-only when absent or partial and accepts the fo
   assert.equal(partial.enabled, false);
   assert.equal(partial.incomplete, true);
   assert.equal(evaluateFirebaseConfig({ measurementId: "analytics-only" }).incomplete, true);
-  const complete = evaluateFirebaseConfig({ apiKey: "key", authDomain: "auth", projectId: "project", appId: "app" });
+  const complete = evaluateFirebaseConfig({ apiKey: "key", authDomain: "auth", projectId: "project", appId: "app", guideSlug: "ff9" });
   assert.equal(complete.enabled, true);
   assert.equal(complete.incomplete, false);
   assert.deepEqual(complete.missing, []);
+  const badSlug = evaluateFirebaseConfig({ apiKey: "key", authDomain: "auth", projectId: "project", appId: "app", guideSlug: "FFIX-Guide" });
+  assert.equal(badSlug.enabled, false);
+  assert.equal(badSlug.incomplete, true);
 });
 
 test("cloud library validation accepts the current profile schema", () => {

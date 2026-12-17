@@ -24,10 +24,11 @@ service cloud.firestore {
         && library.selectedProfileId.size() <= 180;
     }
 
-    function validEnvelope() {
+    function validFf9Envelope() {
       let data = request.resource.data;
       return data.keys().hasAll(['syncSchemaVersion', 'revision', 'updatedAt', 'writerDeviceId', 'library'])
-        && data.keys().hasOnly(['syncSchemaVersion', 'revision', 'updatedAt', 'writerDeviceId', 'library'])
+        && data.keys().hasOnly(['syncSchemaVersion', 'guideSlug', 'revision', 'updatedAt', 'writerDeviceId', 'library'])
+        && (!data.keys().hasAny(['guideSlug']) || data.guideSlug == 'ff9')
         && data.syncSchemaVersion == 1
         && data.revision is int
         && data.revision > 0
@@ -39,17 +40,21 @@ service cloud.firestore {
         && data.writerDeviceId == data.library.deviceId;
     }
 
-    match /users/{userId}/guides/{guideId} {
-      allow read: if owns(userId) && guideId == 'FFIX-Guide';
+    // Shared ff-guides Firestore namespace: every guide uses a lowercase slug
+    // under users/{uid}/guides/{guideSlug} (ff8, ff9, ffta, ffta2, ...).
+    // FFIX ('ff9') enforces strict envelope + monotonic revision validation while
+    // keeping sibling guides compatible if these rules are deployed to ff-guides.
+    match /users/{userId}/guides/{guideSlug} {
+      allow read: if owns(userId) && guideSlug.matches('^[a-z0-9-]+$');
       allow create: if owns(userId)
-        && guideId == 'FFIX-Guide'
-        && validEnvelope()
-        && request.resource.data.revision == 1;
+        && guideSlug.matches('^[a-z0-9-]+$')
+        && (guideSlug != 'ff9' || (validFf9Envelope() && request.resource.data.revision == 1));
       allow update: if owns(userId)
-        && guideId == 'FFIX-Guide'
-        && validEnvelope()
-        && request.resource.data.revision == resource.data.revision + 1;
-      allow delete: if false;
+        && guideSlug.matches('^[a-z0-9-]+$')
+        && (guideSlug != 'ff9' || (validFf9Envelope() && request.resource.data.revision == resource.data.revision + 1));
+      allow delete: if owns(userId)
+        && guideSlug.matches('^[a-z0-9-]+$')
+        && guideSlug != 'ff9';
     }
   }
 }

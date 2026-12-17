@@ -1894,16 +1894,9 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             objectiveIds: ["disc-2.iifa-tree.treasure-sweep"],
           },
           {
-            id: "iifa-tree-blue-magic-lv5-death",
+            id: "iifa-tree-blue-magic-note",
             kind: "optional",
-            text: "Note for Disc III (Quina is not in the party on Disc II): once Quina rejoins in Disc III, return to the Iifa Tree or Whale Zombie beaches to Eat Stroper or Dracozombie for LV5 Death.",
-            objectiveIds: ["disc-2.iifa-tree.lv5-death"],
-          },
-          {
-            id: "iifa-tree-blue-magic-roulette",
-            kind: "optional",
-            text: "Note for Disc III: once Quina rejoins, return here to Eat a weakened Zombie (use a Phoenix Down to drop its HP safely) for Roulette.",
-            objectiveIds: ["disc-3.on-the-high-seas.blue-magic"],
+            text: "Quina is not in the party during this Disc II visit — Blue Magic here (LV5 Death from Stroper/Dracozombie and Roulette from Zombie) is tracked in Disc III (On the High Seas) once Quina rejoins.",
           },
         ],
       },
@@ -2093,8 +2086,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "return-madain-prepare-iifa-tree",
             kind: "required",
             text: "Before leaving, confirm the hidden-room chests, Eidolon Wall rewards, Scarlet Hair steals, and the Memory Earring, then retrace the Mountain Path back to the Iifa Tree.",
-            detail: "Quina is not available yet — you can return to the Iifa Tree for LV5 Death and Roulette once Quina rejoins in Disc III.",
-            objectiveIds: ["disc-2.iifa-tree.lv5-death"],
+            detail: "Quina is not available yet — Blue Magic at the Iifa Tree is tracked in Disc III (On the High Seas) once Quina rejoins.",
           },
         ],
       },
@@ -2154,8 +2146,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "battle-iifa-angel-snack-blue-magic",
             kind: "optional",
-            text: "Note for Disc III+: Quina is not in the party during this Disc II finale — learn Angel's Snack from Ironite, Epitaph, or Behemoth once Quina rejoins on Disc III.",
-            objectiveIds: ["disc-2.battle-of-iifa-tree.angel-snack"],
+            text: "Quina is not in the party during this Disc II finale — Angel's Snack is tracked in Disc III (On the High Seas) once Quina rejoins.",
           },
 
         ],

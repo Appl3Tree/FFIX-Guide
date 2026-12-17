@@ -3,6 +3,7 @@
 **Latest B08 Etoh-21 Excalibur II ATE-policy boundary (2026-12-16):** No owner setup changed. Added an archived published source boundary only; no gameplay, FFIX, or CrossOver access occurred.
 
 **Latest Walkthrough Chapter Field Kit & Checklists milestone (2026-12-16):** Added per-disc lazy Walkthrough Chapter Field Kit checklists (sticky chapter bar, earliest-section chips, and non-blocking right-hand companion drawer for Treasures, Enemies/Steals/Weaknesses/Blue Magic/Tactics, Shops, Synthesis, and ATEs saved in your playthrough profile) plus `playerCopy.ts` actionable-clause preservation (`365/365` tests, 7×5 + Field Kit a11y 0 violations, `totalDomLeaks: 0`, 5/5 Firestore Rules, 0 Vite chunk warnings). Firebase wiring remains deferred until you are ready to connect your existing project.
+**Latest Shared `ff-guides` Firebase Integration & Disc II Blue Magic Chronology Alignment (2026-12-16):** Wired `FFIX-Guide` directly to the shared `ff-guides` Firebase project pattern used by `FFVIII-Guide` (`ff8`), `FFTA-Guide` (`ffta`), and `FFTA2-Guide` (`ffta2`): lowercase Firestore guide slug `users/{uid}/guides/ff9` (`VITE_GUIDE_SLUG=ff9`), full Email/Password (sign in, create account, password reset) + Google sign-in modal, `.github/workflows/deploy.yml` reading `${{ secrets.VITE_FIREBASE_* || vars.VITE_FIREBASE_* }}`, and shared-project-safe `firestore.rules` (`ff9` strict envelope + `^[a-z0-9-]+$` compatibility for `ff8`/`ffta`/`ffta2`). Only copying the existing `VITE_FIREBASE_*` Actions Secrets into `Appl3Tree/FFIX-Guide` and running the deploy workflow remains to enable live sign-in.
 **Latest Semantic Content Validation & Side-by-Side GameFAQs Disc I–IV Walkthrough Audit (2026-12-16):** No owner setup changed. Firebase wiring remains deferred until owner content review is complete; no FFIX, CrossOver, or gameplay access occurred.
 **Latest Zero-Author-Leak Shards, Dark Mode Fix, Phantom-Checkmark Fix & Walkthrough Achievements (2026-12-16):** No owner setup changed. Firebase wiring remains deferred until owner content review is complete; no FFIX, CrossOver, or gameplay access occurred.
 **Latest Consumer-Readiness Suite milestone (2026-12-16):** No owner setup changed. Firebase wiring remains deferred until owner content review is complete; no FFIX, CrossOver, or gameplay access occurred.
@@ -1011,79 +1012,45 @@ The preceding B01 cutoff slice links all 133 missable warnings to 85 cutoff wind
 **Verification:** A green `Build and deploy FFIX Guide` run and a working published URL.  
 **Codex follow-up:** Confirm the deployed version and run the release smoke checks; repair any workflow or base-path issue.
 
-## 3. Confirm your existing Firebase project and web app config
+## 3. Shared `ff-guides` Firebase project and web app config
 
-**Priority:** Required for full cross-device functionality
+**Priority:** Required for cross-device sync
+**Status:** Already Live (`ff-guides`, shared with `FFVIII-Guide`, `FFTA-Guide`, and `FFTA2-Guide`)
 
-**Status:** Complete / Existing Project (ready to wire in)
+`FFIX-Guide` uses the exact same `ff-guides` Firebase project (`ff-guides.firebaseapp.com`) and Firestore namespace (`users/{uid}/guides/ff9`, `VITE_GUIDE_SLUG=ff9`) as `FFVIII-Guide` (`ff8`), `FFTA-Guide` (`ffta`), and `FFTA2-Guide` (`ffta2`). No new Firebase project or web app is needed.
 
-**Purpose:** Your Firebase project already exists. The app initializes Firebase automatically as soon as the four required `VITE_FIREBASE_*` web config values are provided; without them, the Pages build stays safely local-only. The integration contract is recorded in [FIREBASE_SYNC_CONTRACT.md](docs/FIREBASE_SYNC_CONTRACT.md). Local Rules, Auth/sync, offline recovery, and same-account two-origin conflict checks pass against the Firebase Emulator.
+## 4. Authentication providers and authorized domain
 
-### Exact instructions
+**Priority:** Required for cross-device sync
+**Status:** Already Live on `ff-guides`
 
-1. Open your existing project in the [Firebase console](https://console.firebase.google.com/).
-2. In **Project settings → General → Your apps**, open your existing **Web app** (or register one named `FFIX Guide` if that project does not have a Web app entry yet).
-3. Copy the four required web app config values (`apiKey`, `authDomain`, `projectId`, `appId`) for Task 6 (GitHub Actions Variables) and, if testing locally, into your ignored `.env.local` file. Never commit `.env.local`.
-4. Only Firebase Authentication and Firestore are initialized by this guide; Analytics and Storage are not used.
+`FFIX-Guide` now supports **both Email/Password (Sign in, Create account, Reset password) and Google sign-in**, matching `FFVIII-Guide`, `FFTA-Guide`, and `FFTA2-Guide`, and `appl3tree.github.io` is already an authorized domain on `ff-guides`.
 
-**Required values:** `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, and `VITE_FIREBASE_APP_ID`. `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID`, and `VITE_FIREBASE_MEASUREMENT_ID` are optional; Storage and Analytics are not initialized. Values come from the web app config; do not invent them or send them to Codex. These browser config values are not service-account credentials.
-**Depends on:** Codex's locally tested Firebase initialization, sync schema, reconciliation, emulator-tested Rules, conflict resolution, and offline recovery.
-**Verification:** Codex confirms local development initializes the intended Firebase project and local plus emulator suites pass without exposing credentials.
-**Codex follow-up:** Local conflict-resolution and offline recovery checks are complete. After the owner creates the project and web app, verify the local config and continue through the dependent Authentication, Firestore, and deployment steps. The `.env.local` keys are documented above. Firebase setup guidance: [Add Firebase to a JavaScript project](https://firebase.google.com/docs/web/setup).
+## 5. Firestore security rules
 
-## 4. Enable Authentication and authorized domains
+**Priority:** Required for cross-device sync
+**Status:** Compatible Immediately (optional stricter `ff9` rule update in `firestore.rules`)
 
-**Priority:** Required for cross-device sync  
-**Status:** Ready for User (on existing Firebase project)
-**Purpose:** Users need an account to access their own cloud-synced profiles. The implementation selects Google as the only initial provider and exposes sign-in only when the required Firebase configuration is present.
+`FFIX-Guide` writes to `users/{uid}/guides/ff9`, which matches the already-deployed `ff-guides` rule (`guideSlug.matches('^[a-z0-9-]+$')`) without breaking `ff8`, `ffta`, or `ffta2`. Optionally, deploying `FFIX-Guide`'s checked-in `firestore.rules` adds strict envelope/revision validation for `ff9` while preserving full access for all sibling lowercase slugs (`ff8`, `ffta`, `ffta2`).
 
-### Exact instructions when unblocked
+## 6. Copy the shared `VITE_FIREBASE_*` GitHub Actions Secrets into `Appl3Tree/FFIX-Guide`
 
-1. In Firebase Console, open **Authentication → Sign-in method** (the console may label the section **Authentication → Providers**).
-2. Enable **Google** and save the provider settings. No email/password provider is used.
-3. Open **Authentication → Settings → Authorized domains** and add `appl3tree.github.io` for the deployed guide. Add `localhost` only if the local Firebase sign-in flow needs it; Firebase does not necessarily include localhost in new projects by default.
-4. Use the exact OAuth redirect URI shown by Firebase. Do not substitute a guessed Firebase project hostname.
-
-**Required values:** Deployed authorized domain `appl3tree.github.io`; local `localhost` only if needed for the tested flow. Do not put OAuth client secrets in Vite variables.
-**Depends on:** Task 3 and the tested Google popup/redirect sign-in flow.
-**Verification:** Codex's test account can sign in and out on the deployed origin, survives page reload, and cannot read another user's data. See Firebase's [Google sign-in guide](https://firebase.google.com/docs/auth/web/google-signin).
-**Codex follow-up:** Verify authorized-domain behavior, persisted session, account isolation, and redirect return.
-
-## 5. Publish reviewed Firestore security rules
-
-**Priority:** Required for cross-device sync  
-**Status:** Ready for User (on existing Firebase project)
-**Purpose:** The app must synchronize private user data without allowing unauthenticated access or cross-user reads and writes.
+**Priority:** Required to activate live sign-in on GitHub Pages
+**Status:** Ready for User (1-minute copy from `FFVIII-Guide` / `FFTA-Guide` / `FFTA2-Guide`)
 
 ### Exact instructions
 
-1. In Firebase Console, open **Firestore Database** (if Firestore is not yet enabled on the existing project, enable it in **Production mode**).
-2. Open **Firestore Database → Rules** and publish the exact reviewed contents of the repository's `firestore.rules` (or run `firebase deploy --only firestore:rules` after `firebase login` and `firebase use <your-project-id>`).
-3. The initial design uses a direct document read/write and needs no composite index.
-4. Do not add an Admin SDK service-account key to the browser app, repository, or chat. The web client must be protected by Authentication and Firestore Security Rules.
-
-**Required values:** Select a Firestore location and publish the checked-in `firestore.rules` contents. The initial path is `users/{uid}/guides/FFIX-Guide`; no composite index is required. Never use `allow read, write: if true` in production.
-**Depends on:** Task 3 and Codex's tested `firestore.rules` and schema.
-**Verification:** Emulator tests prove owner-only reads/writes, deny unauthenticated access, deny cross-user access, reject malformed envelopes, unknown fields, invalid revisions, and unsupported profile counts, and allow valid same-user sync. Client tests separately reject malformed nested profiles and progress above the 400 KiB cap. Codex then verifies a production smoke test. See Firebase's [Firestore Rules testing guide](https://firebase.google.com/docs/firestore/security/test-rules-emulator).
-**Codex follow-up:** Confirm deployed rules and indexes match the tested source, and check the Firebase console for errors.
-
-## 6. Configure production web-app values in GitHub Actions
-
-**Priority:** Required for cloud-enabled deployment
-**Status:** Ready for User (wire existing project's Web App config)
-**Purpose:** The Pages build needs the same Firebase web app config used in local development. These values are public client configuration, not private credentials.
-
-### Exact instructions when unblocked
-
-1. Open the repository's **Settings → Secrets and variables → Actions → Variables**.
-2. Add the exact `VITE_FIREBASE_*` variable names listed below and copy each corresponding value from **Firebase Console → Project settings → General → Your apps → Firebase SDK snippet → Config**.
-3. Do not create service-account secrets for this browser-only Firebase client.
-4. After adding the variables, run **Actions → Build and deploy FFIX Guide** and confirm it completes.
-
-**Required values:** `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, and `VITE_FIREBASE_APP_ID`. `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID`, and `VITE_FIREBASE_MEASUREMENT_ID` are optional. The checked-in workflow now reads these values from Actions Variables and passes them to the production build; no GitHub secrets or service-account key are required.
-**Depends on:** Tasks 1 and 3–5.
-**Verification:** The Pages build succeeds, initializes the expected Firebase project, and contains no private key or service-account data.  
-**Codex follow-up:** Inspect build logs, deployment, Auth callbacks, and Firestore connectivity.
+1. Open `Appl3Tree/FFIX-Guide` → **Settings → Secrets and variables → Actions → Secrets** (or **Variables** — `.github/workflows/deploy.yml` accepts either).
+2. Add the same `ff-guides` values already used by `FFVIII-Guide` / `FFTA-Guide` / `FFTA2-Guide`:
+   - `VITE_FIREBASE_API_KEY`
+   - `VITE_FIREBASE_AUTH_DOMAIN` (`ff-guides.firebaseapp.com`)
+   - `VITE_FIREBASE_PROJECT_ID` (`ff-guides`)
+   - `VITE_FIREBASE_STORAGE_BUCKET` (`ff-guides.firebasestorage.app`)
+   - `VITE_FIREBASE_MESSAGING_SENDER_ID` (`736170082397`)
+   - `VITE_FIREBASE_APP_ID` (`1:736170082397:web:5a00d42b04333e0f840db4`)
+   - `VITE_FIREBASE_MEASUREMENT_ID` (`G-WYX72601MC`)
+   *(Note: `VITE_GUIDE_SLUG=ff9` is already baked into `.github/workflows/deploy.yml`.)*
+3. Re-run **Actions → Build and deploy FFIX Guide** (`workflow_dispatch`). Once deployed, the top bar immediately switches from `Saved locally` to the **`Sign in`** button for your `ff-guides` account.
 
 ## 7. Perform live production acceptance checks
 

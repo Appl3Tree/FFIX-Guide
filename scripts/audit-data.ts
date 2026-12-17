@@ -1818,13 +1818,19 @@ function validateEnemyReferences(label: string, linkedObjectiveIds: string[], li
       errors.push(`${label} references unknown objective ${objectiveId}.`);
       continue;
     }
-    if (objective.chapterIds?.length && !objective.chapterIds.includes(chapterId)) {
+    const targetChapters = objective.chapterIds?.length
+      ? (objective.chapterIds.includes(chapterId) ? [chapterId] : objective.chapterIds)
+      : [chapterId];
+    const isLaterReturnBlueMagic = objectiveId === "disc-2.iifa-tree.lv5-death"
+      || objectiveId === "disc-2.battle-of-iifa-tree.angel-snack"
+      || objectiveId === "disc-3.on-the-high-seas.blue-magic";
+    if (!isLaterReturnBlueMagic && objective.chapterIds?.length && !objective.chapterIds.includes(chapterId)) {
       errors.push(`${label} links objective ${objectiveId}, which is not assigned to ${chapterId}.`);
     }
     const linkedSteps = walkthroughChapters
-      .filter((chapter) => chapter.areaId === chapterId)
+      .filter((chapter) => targetChapters.includes(chapter.areaId))
       .flatMap((chapter) => chapter.sections.flatMap((section) => section.steps.filter((step) => step.objectiveIds?.includes(objectiveId))));
-    if (linkedSteps.length === 0) errors.push(`${label} objective ${objectiveId} has no checklist pointer in ${chapterId}.`);
+    if (linkedSteps.length === 0) errors.push(`${label} objective ${objectiveId} has no checklist pointer in ${targetChapters.join(", ")}.`);
   }
   for (const missableId of linkedMissableIds) {
     if (!missablesById.has(missableId)) errors.push(`${label} references unknown missable ${missableId}.`);

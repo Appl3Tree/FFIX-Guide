@@ -11,6 +11,9 @@ if (firebaseEnabled) {
 export const firebaseAuth: Auth | null = app ? getAuth(app) : null;
 export const firestore: Firestore | null = app ? getFirestore(app) : null;
 export const googleProvider = app ? new GoogleAuthProvider() : null;
+if (googleProvider) {
+  googleProvider.setCustomParameters({ prompt: "select_account" });
+}
 
 if (firebaseEmulatorsEnabled && firebaseAuth && firestore) {
   connectAuthEmulator(firebaseAuth, "http://127.0.0.1:9099", { disableWarnings: true });
