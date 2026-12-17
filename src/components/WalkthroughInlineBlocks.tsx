@@ -25,6 +25,9 @@ const treasureMethodLabels: Record<string, string> = {
   chest: "Chest",
   "fixed-pickup": "Pickup",
   "hidden-pickup": "Hidden (!)",
+  gil: "Gil",
+  card: "Card",
+  reward: "Reward",
 };
 
 const stealSlotLabels: Record<string, string> = {
@@ -188,7 +191,7 @@ export function InlineTreasuresBlock({ treasures, isMarked, onToggleMark, onPeek
                 <span className="wt-treasure-copy">
                   <span className="wt-treasure-top">
                     <strong className="wt-treasure-name">
-                      <ItemNameTrigger name={entry.itemName} suffix={qtySuffix} onPeekItem={onPeekItem} />
+                      <ItemNameTrigger name={entry.itemName} suffix={qtySuffix} onPeekItem={entry.itemId ? onPeekItem : undefined} />
                     </strong>
                     <span className="wt-badge">{treasureMethodLabels[entry.method] ?? entry.method}</span>
                     {entry.availability === "one-time" || entry.availability === "limited-window" ? (

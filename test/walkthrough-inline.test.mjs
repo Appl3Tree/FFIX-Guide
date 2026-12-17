@@ -2,7 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { walkthroughChapters } from "../src/data/walkthrough.ts";
 import { enemyEncounters } from "../src/data/enemies.ts";
-import { itemAcquisitionPaths } from "../src/data/items.ts";
+import { gameItems, itemAcquisitionPaths } from "../src/data/items.ts";
+import { walkthroughFieldPickups } from "../src/data/walkthroughFieldPickups.ts";
 import { activeTimeEvents } from "../src/data/ates.ts";
 import { synthesisReferenceRecords } from "../src/data/synthesisReferenceIndex.ts";
 import { shopReferenceGroupsPart1 } from "../src/data/shopReferencePart1.ts";
@@ -88,8 +89,12 @@ test("section-indexed inline bundles preserve exact room-by-room and encounter-o
   // Alexandria: Masked Man in opening, town pickups in walking order, Steeple pickups in alley/steeple, King Leo in performance, Steiner in escape
   const alex = allInlineBundles["disc-1.alexandria"];
   assert.equal(alex.sections["tantalus-opening"].bossEncounters[0]?.encounterId, "encounter.alexandria.masked-man-opening");
-  assert.equal(alex.sections["alexandria-town"].treasures[0]?.pathId, "item-path.disc-1.alexandria.main-street-start-potion");
-  assert.equal(alex.sections["alexandria-town"].treasures[1]?.pathId, "item-path.disc-1.alexandria.memorial-square-potion");
+  assert.deepEqual(
+    alex.sections["tantalus-opening"].treasures.filter((entry) => entry.stepId === "name-zidane").map((entry) => entry.itemName),
+    ["47 Gil", "Potion"],
+  );
+  assert.equal(alex.sections["alexandria-town"].treasures.some((entry) => entry.pathId === "item-path.disc-1.alexandria.main-street-start-potion"), true);
+  assert.equal(alex.sections["alexandria-town"].treasures.some((entry) => entry.pathId === "item-path.disc-1.alexandria.memorial-square-potion"), true);
   assert.equal(alex.sections["alley-steeple-rooftops"].treasures.some((entry) => entry.pathId === "item-path.disc-1.alexandria.steeple-potion"), true);
   assert.equal(alex.sections["performance"].bossEncounters[0]?.encounterId, "encounter.alexandria.king-leo-stage");
   assert.equal(alex.sections["prima-vista-escape"].bossEncounters.length, 3);
@@ -108,7 +113,7 @@ test("section-indexed inline bundles preserve exact room-by-room and encounter-o
   assert.equal(lindblum.sections["lindblum-castle-arrival"].treasures.length, 2);
   assert.deepEqual(lindblum.sections["lindblum-business-district"].shops.map((shop) => shop.shopName), ["Dragoo's Weapon Shop"]);
   assert.equal(lindblum.sections["lindblum-business-district"].synthesis[0]?.shopName, "Torres' Synthesis Shop");
-  assert.equal(lindblum.sections["lindblum-industrial-district"].treasures.length, 3);
+  assert.equal(lindblum.sections["lindblum-industrial-district"].treasures.length, 4);
   assert.equal(lindblum.sections["lindblum-telescope-festival"].bossEncounters[0]?.encounterId, "encounter.lindblum.festival-zaghnol");
   assert.equal(lindblum.sections["lindblum-after-festival-shops"].shops[0]?.shopName, "Dragon's Gate Merchant");
 
@@ -160,7 +165,7 @@ test("every treasure, boss/fixed encounter, shop, synthesis hub, and ATE binds t
       }
     }
   }
-  assert.equal(treasureCount, 269);
+  assert.equal(treasureCount, 269 + walkthroughFieldPickups.length);
   assert.equal(bossCount, 86);
   assert.equal(shopCount, 65);
   assert.equal(synthCount, 18);
@@ -181,6 +186,81 @@ test("every treasure, boss/fixed encounter, shop, synthesis hub, and ATE binds t
   assert.equal(efS1.bossEncounters.find((b) => b.encounterId === "encounter.evil-forest.prison-cage-garnet")?.stepId, "prison-cage-garnet");
   assert.equal(efS1.bossEncounters.find((b) => b.encounterId === "encounter.evil-forest.prison-cage-vivi")?.stepId, "prison-cage-vivi");
 
+  // Verify previously misplaced chests now sit on their exact walking steps
+  assert.equal(
+    allInlineBundles["disc-1.ice-cavern"].sections["gunitas-north-gate-detour"].treasures.find((t) => t.pathId === "item-path.disc-1.ice-cavern.north-gate-potion-chest")?.stepId,
+    "north-gate-potion-chest",
+  );
+  assert.equal(
+    allInlineBundles["disc-1.ice-cavern"].sections["icicle-field-and-upper-path"].treasures.find((t) => t.pathId === "item-path.disc-1.ice-cavern.icicle-field-potion-chest")?.stepId,
+    "ice-icicle-field-potion",
+  );
+  assert.equal(
+    allInlineBundles["disc-1.journey-to-burmecia"].sections["journey-south-gate-steiner-dagger"].treasures.find((t) => t.pathId === "item-path.disc-1.journey-to-burmecia.bohden-gate-multina-racket")?.stepId,
+    "journey-south-gate-multina-racket",
+  );
+  assert.equal(
+    allInlineBundles["disc-3.forgotten-continent"].sections["oeilvert-first-room-and-moogle-room"].treasures.find((t) => t.pathId === "item-path.disc-3.forgotten-continent.oeilvert-elixir-chest")?.stepId,
+    "oeilvert-west-orb-elixir",
+  );
+  assert.equal(
+    allInlineBundles["disc-3.ipsens-castle"].sections["ipsens-post-boss-treasures"].treasures.find((t) => t.pathId === "item-path.disc-3.ipsens-castle.fork-chest")?.stepId,
+    "ipsens-chandelier-weapons",
+  );
+  assert.equal(
+    allInlineBundles["disc-4.return-to-gaia"].sections["gaia-return-invincible-and-stellazzio"].treasures.find((t) => t.pathId === "item-path.disc-4.return-to-gaia.black-mage-village-virgo-stellazzio")?.stepId,
+    "gaia-return-stellazzio-recovery-sweep",
+  );
+});
+
+test("every walkthroughFieldPickups entry is valid and every pickup step across all 44 chapters has a visible checkable control", () => {
+  const chapterMap = new Map(walkthroughChapters.map((chapter) => [chapter.areaId, chapter]));
+  const itemIds = new Set(gameItems.map((item) => item.id));
+  const seenPickupIds = new Set();
+
+  for (const pickup of walkthroughFieldPickups) {
+    assert.equal(seenPickupIds.has(pickup.id), false, `Duplicate field pickup id: ${pickup.id}`);
+    seenPickupIds.add(pickup.id);
+    const chapter = chapterMap.get(pickup.chapterId);
+    assert.ok(chapter, `Unknown chapter ${pickup.chapterId} on field pickup ${pickup.id}`);
+    const section = chapter.sections.find((candidate) => candidate.id === pickup.sectionId);
+    assert.ok(section, `Unknown section ${pickup.sectionId} on field pickup ${pickup.id}`);
+    assert.ok(section.steps.some((step) => step.id === pickup.stepId), `Unknown step ${pickup.stepId} on field pickup ${pickup.id}`);
+    if (pickup.itemId) {
+      assert.ok(itemIds.has(pickup.itemId), `Unknown itemId ${pickup.itemId} on field pickup ${pickup.id}`);
+    }
+    assert.ok(pickup.location.trim().length > 0, `Empty location on field pickup ${pickup.id}`);
+  }
+
+  const ROLLUP_OBJECTIVE_RE = /\.(?:treasure-sweep|pickups|first-visit-pickups|town-collectibles|ates|movie-critic-ates|blue-magic|quina-blue-magic|four-shrines|shop-stock|updated-shops|chocographs|level-ap-gil|party-and-gate|pandemonium-climax|north-gate-detour|south-gate-pickups|alexandria-ruins|daguerreo-stock|daguerreo-sweep|potions|moogle-letters|mognet-letters|mognet-mail|dragon-gate-shop-stock|moorock-shop-review|auction-house|mount-gulug-sweep|pandemonium-treasures|bran-bal-treasures|terra-treasures|airship-pickups|grotto-hidden-equipment|gizamaluke-bell-route|bloodstones|dali-detour|stellazzio-rewards)$/;
+  const deadPickupSteps = [];
+  for (const chapter of walkthroughChapters) {
+    const bundle = allInlineBundles[chapter.areaId];
+    const targetStepByObj = new Map();
+    for (const section of chapter.sections) {
+      for (const step of section.steps) {
+        for (const id of step.objectiveIds ?? []) {
+          if (ROLLUP_OBJECTIVE_RE.test(id)) targetStepByObj.set(id, step.id);
+          else if (!targetStepByObj.has(id)) targetStepByObj.set(id, step.id);
+        }
+      }
+    }
+    for (const section of chapter.sections) {
+      const inline = bundle.sections[section.id];
+      for (const step of section.steps) {
+        if (step.kind !== "pickup") continue;
+        const visibleObjectives = (step.objectiveIds ?? []).filter((id) => targetStepByObj.get(id) === step.id);
+        const stepTreasures = inline.treasures.filter((entry) => entry.stepId === step.id);
+        if (visibleObjectives.length === 0 && stepTreasures.length === 0) {
+          deadPickupSteps.push(`${chapter.areaId}::${section.id}::${step.id}`);
+        }
+      }
+    }
+  }
+  assert.deepEqual(deadPickupSteps, []);
+});
+
+test("Lindblum shop/synthesis step bindings and all 86 platform-aware walkthrough achievements bind cleanly", () => {
   const lindblumBiz = allInlineBundles["disc-1.lindblum"].sections["lindblum-business-district"];
   assert.equal(lindblumBiz.shops[0]?.stepId, "lindblum-shop-square");
   assert.equal(lindblumBiz.shops[0]?.items.length, 14);

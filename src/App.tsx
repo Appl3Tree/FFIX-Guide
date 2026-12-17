@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { ItemQuickPeekModal } from "./components/ItemQuickPeekModal";
 import { applyThemePreference, nextThemePreference, readStoredTheme, type ThemePreference } from "./lib/theme";
+import { getSearchShortcutDisplay } from "./lib/platformShortcut";
 import {
   excalibur2Checkpoints,
   excalibur2CollectionCompatibility,
@@ -289,6 +290,7 @@ function App() {
   const [pendingAteChoice, setPendingAteChoice] = useState<{ groupObjectiveId: string; events: typeof activeTimeEvents } | null>(null);
   const importInput = useRef<HTMLInputElement>(null);
   const searchTriggerRef = useRef<HTMLButtonElement>(null);
+  const searchShortcut = useMemo(() => getSearchShortcutDisplay(), []);
 
   const activeProfile = library.profiles.find((profile) => profile.id === library.selectedProfileId) ?? library.profiles[0];
   const isNewProfileNameDuplicate = Boolean(profileName.trim()) && !isProfileNameAvailable(library, profileName);
@@ -699,14 +701,14 @@ function App() {
                 ref={searchTriggerRef}
                 type="button"
                 className="searchbox searchbox-trigger"
-                aria-label="Search the entire FFIX guide (⌘K)"
+                aria-label={`Search the entire FFIX guide (${searchShortcut.ariaHint})`}
                 aria-haspopup="dialog"
                 aria-expanded={searchOpen}
                 onClick={() => setSearchOpen(true)}
               >
                 <Search size={16} aria-hidden="true" />
                 <span className="searchbox-placeholder">Search enemies, items, guide…</span>
-                <kbd>⌘ K</kbd>
+                <kbd>{searchShortcut.badge}</kbd>
               </button>
             </div>
             <label className="profile-select-label">
@@ -1772,13 +1774,22 @@ function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective,
     return total > 0 ? { done, total } : null;
   }, [activeInline, activeAchievementPlatform, profile.marks]);
 
-  const lastStepIdByObjective = useMemo(() => {
+  const targetStepIdByObjective = useMemo(() => {
     const map = new globalThis.Map<string, string>();
     if (!activeChapter) return map;
+    // Chapter-wide sweep / multi-step rollup objectives belong on the final step where
+    // the full sweep concludes; single-action objectives (Stiltzkin bundles, individual
+    // Mognet letters, boss steals, key-item handoffs) belong on the earliest step where
+    // the player actually performs them rather than a late cutoff reminder.
+    const ROLLUP_OBJECTIVE_RE = /\.(?:treasure-sweep|pickups|first-visit-pickups|town-collectibles|ates|movie-critic-ates|blue-magic|quina-blue-magic|four-shrines|shop-stock|updated-shops|chocographs|level-ap-gil|party-and-gate|pandemonium-climax|north-gate-detour|south-gate-pickups|alexandria-ruins|daguerreo-stock|daguerreo-sweep|potions|moogle-letters|mognet-letters|mognet-mail|dragon-gate-shop-stock|moorock-shop-review|auction-house|mount-gulug-sweep|pandemonium-treasures|bran-bal-treasures|terra-treasures|airship-pickups|grotto-hidden-equipment|gizamaluke-bell-route|bloodstones|dali-detour|stellazzio-rewards)$/;
     for (const section of activeChapter.sections) {
       for (const step of section.steps) {
         for (const id of step.objectiveIds ?? []) {
-          map.set(id, step.id);
+          if (ROLLUP_OBJECTIVE_RE.test(id)) {
+            map.set(id, step.id);
+          } else if (!map.has(id)) {
+            map.set(id, step.id);
+          }
         }
       }
     }
@@ -2033,7 +2044,7 @@ function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective,
                     <ol className="walkthrough-steps">
                       {section.steps.map((step) => {
                         const linkedObjectives = (step.objectiveIds ?? [])
-                          .filter((id) => lastStepIdByObjective.get(id) === step.id)
+                          .filter((id) => targetStepIdByObjective.get(id) === step.id)
                           .map((id) => objectives.find((objective) => objective.id === id))
                           .filter((objective) => objective && objectiveAppliesToProfile(objective, profile));
                         const detailText = formatPlayerText(step.detail);

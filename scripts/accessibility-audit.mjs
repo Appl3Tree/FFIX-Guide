@@ -1019,16 +1019,19 @@ try {
   await inlineWtPage.locator(".qpeek-dialog").waitFor({ state: "hidden" });
   // Deduplicated objective checkboxes in Alexandria (town-collectibles should appear only once, not 3x)
   const townCollectiblesCheckCount = await inlineWtPage.locator(".chapter-objective").filter({ hasText: /Complete Alexandria's street, shop, and rooftop pickup sweep/i }).count();
-  // Section 2 (Alexandria Town) interleaves each treasure directly beneath its room step (no section-end dump)
+  // Section 1 (Prima Vista opening) tracks both 47 Gil and Potion right under name-zidane
+  const openingPickups = await inlineWtPage.locator("#step-name-zidane .wt-treasure-item").allTextContents();
+  const openingHasGilAndPotion = openingPickups.some((text) => /47 Gil/i.test(text)) && openingPickups.some((text) => /Potion/i.test(text));
+  // Section 2 (Alexandria Town) interleaves each treasure (items, Gil, cards) directly beneath its room step
   const townSection = inlineWtPage.locator(".walkthrough-section").filter({ hasText: "Alexandria town" }).first();
   const step1Treasure = townSection.locator("#step-starting-street-potion .wt-treasure-item").first();
   await step1Treasure.waitFor({ state: "visible" });
   const firstTownText = await step1Treasure.textContent() ?? "";
-  const step2HasMemorial = await townSection.locator("#step-memorial-square .wt-treasure-item").filter({ hasText: /Memorial Square/i }).count() === 1;
+  const step2HasMemorial = await townSection.locator("#step-memorial-square .wt-treasure-item").filter({ hasText: /Memorial Square/i }).count() === 4;
   const step7HasSquarePickups = await townSection.locator("#step-town-square-items .wt-treasure-item").count() === 3;
-  const step8NoTrailingDump = await inlineWtPage.locator("#step-ticket-booth .wt-treasure-item").count() === 0;
+  const step8HasTicketCards = await inlineWtPage.locator("#step-ticket-booth .wt-treasure-item").count() === 1;
 
-  const walkingOrderFirst = /Main Street/i.test(firstTownText) && step2HasMemorial && step7HasSquarePickups && step8NoTrailingDump && quickPeekHasDetect && townCollectiblesCheckCount === 1;
+  const walkingOrderFirst = openingHasGilAndPotion && /Main Street/i.test(firstTownText) && step2HasMemorial && step7HasSquarePickups && step8HasTicketCards && quickPeekHasDetect && townCollectiblesCheckCount === 1;
   await step1Treasure.locator("input[type='checkbox']").click();
   const treasureChecked = await step1Treasure.locator("input[type='checkbox']").isChecked();
   // Switch to Evil Forest: verify inline ATE box + Area Enemies collapsible bar
@@ -1165,7 +1168,7 @@ try {
     collectionFirstChecked,
     darkOverviewViolations: darkOverviewAxe.violations.map((v) => v.id),
     darkWalkthroughViolations: darkWalkthroughAxe.violations.map((v) => v.id),
-    darkReferenceViolations: darkReferenceAxe.violations.map((v) => v.id),
+    darkReferenceViolations: darkReferenceAxe.violations.map((v) => ({ id: v.id, targets: v.nodes.map((n) => n.target) })),
     darkSearchViolations: darkSearchAxe.violations.map((v) => v.id),
   }));
   await darkAndPolishPage.close();

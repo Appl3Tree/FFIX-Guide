@@ -31,6 +31,7 @@ import {
   synthesisSectionMap,
   treasureSectionMap,
 } from "../src/data/walkthroughSectionMap.ts";
+import { walkthroughFieldPickups } from "../src/data/walkthroughFieldPickups.ts";
 
 
 const itemEnemyRecords = enemyRecords.map(({ id, name, sourceIds, encounterIds, steals, drops }) => ({
@@ -597,27 +598,54 @@ for (const chapterId of guideChapterSequence) {
     }
   }
 
-  // 1. Treasures in canonical walking order
+  // 1. Treasures & field pickups (item paths + Gil / field cards / missing chests) in canonical walking order
   const treasureGroup = treasureGroupsByChapter.get(chapterId);
-  const placedTreasures = (treasureGroup?.entries ?? []).map((entry) => {
-    const placement = treasureSectionMap[entry.pathId];
-    validateStepPlacement(placement, entry.pathId);
-    return { entry, placement };
-  }).sort((left, right) => left.placement.order - right.placement.order);
+  const chapterExtraPickups = walkthroughFieldPickups.filter((pickup) => pickup.chapterId === chapterId);
+  const placedTreasures = [
+    ...(treasureGroup?.entries ?? []).map((entry) => {
+      const placement = treasureSectionMap[entry.pathId];
+      validateStepPlacement(placement, entry.pathId);
+      return {
+        sectionId: placement.sectionId,
+        stepId: placement.stepId,
+        order: placement.order,
+        record: {
+          markId: `kit.treasure:${entry.pathId}`,
+          pathId: entry.pathId,
+          stepId: placement.stepId,
+          itemId: entry.itemId,
+          itemName: entry.itemName,
+          method: entry.method,
+          availability: entry.availability,
+          ...(entry.quantity !== undefined ? { quantity: entry.quantity } : {}),
+          ...(entry.location ? { location: entry.location } : {}),
+          ...(entry.conditions ? { conditions: entry.conditions } : {}),
+        },
+      };
+    }),
+    ...chapterExtraPickups.map((pickup) => {
+      validateStepPlacement({ sectionId: pickup.sectionId, stepId: pickup.stepId }, pickup.id);
+      return {
+        sectionId: pickup.sectionId,
+        stepId: pickup.stepId,
+        order: pickup.order,
+        record: {
+          markId: `kit.pickup:${pickup.id}`,
+          pathId: `field-pickup.${pickup.id}`,
+          stepId: pickup.stepId,
+          itemId: pickup.itemId ?? "",
+          itemName: pickup.itemName,
+          method: pickup.method,
+          availability: pickup.availability,
+          ...(pickup.quantity !== undefined ? { quantity: pickup.quantity } : {}),
+          location: pickup.location,
+        },
+      };
+    }),
+  ].sort((left, right) => left.order - right.order);
 
-  for (const { entry, placement } of placedTreasures) {
-    sections[placement.sectionId].treasures.push({
-      markId: `kit.treasure:${entry.pathId}`,
-      pathId: entry.pathId,
-      stepId: placement.stepId,
-      itemId: entry.itemId,
-      itemName: entry.itemName,
-      method: entry.method,
-      availability: entry.availability,
-      ...(entry.quantity !== undefined ? { quantity: entry.quantity } : {}),
-      ...(entry.location ? { location: entry.location } : {}),
-      ...(entry.conditions ? { conditions: entry.conditions } : {}),
-    });
+  for (const { sectionId, record } of placedTreasures) {
+    sections[sectionId].treasures.push(record);
   }
 
   // 2. Boss/fixed encounters & area random pools in canonical encounter order

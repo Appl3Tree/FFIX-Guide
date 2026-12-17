@@ -158,7 +158,7 @@ a { color: inherit; }
 .searchbox:focus-within { outline: 3px solid #a17f3d; outline-offset: 3px; }
 .searchbox input { min-width: 0; flex: 1; color: var(--ink); border: 0; outline: none; background: transparent; font-size: 11px; }
 .searchbox input::placeholder { color: #9a9e99; }
-.searchbox kbd { padding: 2px 4px; color: #6f716d; border: 1px solid #e2e0d7; border-radius: 3px; font: 9px var(--mono); }
+.searchbox kbd { flex-shrink: 0; white-space: nowrap; padding: 2px 5px; color: #6f716d; border: 1px solid #e2e0d7; border-radius: 3px; font: 9px var(--mono); }
 .search-results { position: absolute; z-index: 50; top: calc(100% + 7px); right: 0; width: min(320px, calc(100vw - 36px)); padding: 5px; border: 1px solid #dcdad0; border-radius: 4px; background: #fbfaf6; box-shadow: 0 14px 32px rgba(28,40,39,.14); }
 .search-results button { width: 100%; display: grid; gap: 4px; padding: 9px 10px; text-align: left; border: 0; border-radius: 3px; background: transparent; cursor: pointer; }
 .search-results button:hover, .search-results button:focus-visible { background: #efeee7; }
