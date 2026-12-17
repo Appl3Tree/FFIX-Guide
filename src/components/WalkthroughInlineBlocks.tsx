@@ -10,6 +10,10 @@ import type {
   InlineTreasureEntry,
 } from "../data/chapterInlineTypes";
 import { formatPlayerLabel, formatPlayerText } from "../lib/playerCopy";
+import {
+  consolidateStepBossEncounters,
+  isBossTacticRedundantWithStep,
+} from "../lib/walkthroughChecklistSync";
 
 export type ActiveAchievementPlatform = "steam" | "ps4" | "xbox" | "ios" | "android";
 
@@ -262,16 +266,18 @@ export function InlineAtesBlock({ ates, isMarked, onToggleMark, compact = false 
   );
 }
 
-export function InlineBossBlock({ encounters, isMarked, onToggleMark, onPeekItem }: {
+export function InlineBossBlock({ encounters, stepProse = "", isMarked, onToggleMark, onPeekItem }: {
   encounters: InlineBossEncounter[];
+  stepProse?: string;
   isMarked: (markId: string) => boolean;
   onToggleMark: (markId: string) => void;
   onPeekItem?: (itemName: string) => void;
 }) {
   if (encounters.length === 0) return null;
+  const consolidated = consolidateStepBossEncounters(encounters);
   return (
     <div className="wt-boss-stack">
-      {encounters.map((encounter) => {
+      {consolidated.map((encounter) => {
         const allEnemiesDone = encounter.enemies.length > 0 && encounter.enemies.every((enemy) => isMarked(enemy.markId));
         return (
           <div className={allEnemiesDone ? "wt-inline-box wt-boss-card all-done" : "wt-inline-box wt-boss-card"} key={encounter.encounterId}>
@@ -281,6 +287,9 @@ export function InlineBossBlock({ encounters, isMarked, onToggleMark, onPeekItem
                   {encounter.kind === "boss" ? "Boss Battle" : "Fixed Battle"}
                 </span>
                 <h4 className="wt-boss-title">{formatPlayerLabel(encounter.title)}</h4>
+                {encounter.waveCount && encounter.waveCount > 1 ? (
+                  <span className="wt-badge">{encounter.waveCount} {encounter.waveUnit ?? "waves"}</span>
+                ) : null}
               </div>
               {encounter.enemies.length === 1 ? (
                 <label className="wt-boss-done-toggle">
@@ -352,19 +361,29 @@ export function InlineBossBlock({ encounters, isMarked, onToggleMark, onPeekItem
                         ))}
                       </div>
                     ) : null}
-                    {enemy.tactics && enemy.tactics.length > 0 ? (
-                      <div className="wt-boss-tactics">
-                        {enemy.tactics.map((tactic) => {
-                          const detailText = formatPlayerText(tactic.detail);
-                          if (!detailText) return null;
-                          return (
+                    {(() => {
+                      const stealNames = enemy.steals.map((s) => s.itemName);
+                      const visibleTactics = (enemy.tactics ?? [])
+                        .map((tactic) => ({
+                          title: tactic.title,
+                          detail: formatPlayerText(tactic.detail),
+                        }))
+                        .filter(
+                          (tactic) =>
+                            tactic.detail.length > 0 &&
+                            !isBossTacticRedundantWithStep(tactic.title, tactic.detail, stepProse, stealNames),
+                        );
+                      if (visibleTactics.length === 0) return null;
+                      return (
+                        <div className="wt-boss-tactics">
+                          {visibleTactics.map((tactic) => (
                             <p key={tactic.title}>
-                              <strong>{formatPlayerLabel(tactic.title)}:</strong> {detailText}
+                              <strong>{formatPlayerLabel(tactic.title)}:</strong> {tactic.detail}
                             </p>
-                          );
-                        })}
-                      </div>
-                    ) : null}
+                          ))}
+                        </div>
+                      );
+                    })()}
                   </div>
                 );
               })}
@@ -592,6 +611,7 @@ export function WalkthroughStepAttachments({
   synthesis,
   achievements,
   achievementPlatform,
+  stepProse = "",
   isMarked,
   onToggleMark,
   onPeekItem,
@@ -603,6 +623,7 @@ export function WalkthroughStepAttachments({
   synthesis: InlineSynthesisGroup[];
   achievements?: InlineChapterAchievement[];
   achievementPlatform?: ActiveAchievementPlatform | null;
+  stepProse?: string;
   isMarked: (markId: string) => boolean;
   onToggleMark: (markId: string) => void;
   onPeekItem?: (itemName: string) => void;
@@ -625,7 +646,7 @@ export function WalkthroughStepAttachments({
     <div className="wt-step-attachments">
       <InlineAtesBlock ates={ates} isMarked={isMarked} onToggleMark={onToggleMark} compact />
       <InlineTreasuresBlock treasures={treasures} isMarked={isMarked} onToggleMark={onToggleMark} onPeekItem={onPeekItem} compact />
-      <InlineBossBlock encounters={bossEncounters} isMarked={isMarked} onToggleMark={onToggleMark} onPeekItem={onPeekItem} />
+      <InlineBossBlock encounters={bossEncounters} stepProse={stepProse} isMarked={isMarked} onToggleMark={onToggleMark} onPeekItem={onPeekItem} />
       <InlineShopsAndSynthesisBlock shops={shops} synthesis={synthesis} isMarked={isMarked} onToggleMark={onToggleMark} onPeekItem={onPeekItem} />
       <InlineAchievementsBlock achievements={achievements ?? []} platform={achievementPlatform ?? null} isMarked={isMarked} onToggleMark={onToggleMark} compact />
     </div>

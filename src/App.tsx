@@ -93,10 +93,13 @@ import {
   renameProfile,
   setMark,
   setWarningAcknowledgement,
-  toggleMark,
   type PlaythroughProfile,
   type ProgressLibrary,
 } from "./domain/progress";
+import {
+  applyLinkedMarkToggle,
+  isObjectiveCoveredOnWalkthroughStep,
+} from "./lib/walkthroughChecklistSync";
 import { unmetObjectivePrerequisites } from "./domain/progression";
 import { cutoffWarningsForAdvance } from "./domain/missableGate";
 import { useCloudSync } from "./hooks/useCloudSync.ts";
@@ -594,7 +597,7 @@ function App() {
           const allGroupEventsComplete = ateGroupIsComplete(nextProfile, event.groupObjectiveId);
           return setMark(nextProfile, event.groupObjectiveId, allGroupEventsComplete, current.deviceId, now);
         }
-        return toggleMark(profile, id, current.deviceId, now);
+        return applyLinkedMarkToggle(profile, id, current.deviceId, now);
       }),
     }));
   };
@@ -2041,13 +2044,24 @@ function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective,
                     })()}
 
 
+                    {(() => {
+                      const sectionBossMarkIds = new Set<string>(
+                        (sectionInline?.bossEncounters ?? []).flatMap((enc) =>
+                          enc.enemies.flatMap((enemy) => [
+                            enemy.markId,
+                            ...enemy.steals.map((steal) => steal.markId),
+                          ]),
+                        ),
+                      );
+                      const sectionStepsProse = section.steps.map((s) => ({
+                        id: s.id,
+                        prose: `${formatPlayerText(s.text)} ${formatPlayerText(s.detail)}`.trim(),
+                      }));
+                      return (
                     <ol className="walkthrough-steps">
                       {section.steps.map((step) => {
-                        const linkedObjectives = (step.objectiveIds ?? [])
-                          .filter((id) => targetStepIdByObjective.get(id) === step.id)
-                          .map((id) => objectives.find((objective) => objective.id === id))
-                          .filter((objective) => objective && objectiveAppliesToProfile(objective, profile));
                         const detailText = formatPlayerText(step.detail);
+                        const stepTextClean = formatPlayerText(step.text);
                         const stepTreasures = sectionInline?.treasures.filter((entry) => entry.stepId === step.id) ?? [];
                         const stepAtes = sectionInline?.ates.filter((entry) => entry.stepId === step.id) ?? [];
                         const stepBosses = sectionInline?.bossEncounters.filter((entry) => entry.stepId === step.id) ?? [];
@@ -2059,6 +2073,42 @@ function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective,
                               .map((entry) => entry.byPlatform[activeAchievementPlatform]?.objectiveId)
                               .filter((id): id is string => Boolean(id))
                           : [];
+                        const stepCoverage = {
+                          stepId: step.id,
+                          sectionBossMarkIds,
+                          stepTreasureMarkIds: new Set(stepTreasures.map((entry) => entry.markId)),
+                          stepAteMarkIds: new Set(stepAtes.map((entry) => entry.markId)),
+                          stepActiveAchievementParityIds: new Set(
+                            activeAchievementPlatform
+                              ? stepAchievements
+                                  .filter((entry) => Boolean(entry.byPlatform[activeAchievementPlatform]))
+                                  .map((entry) => entry.parityId)
+                              : [],
+                          ),
+                        };
+                        const linkedObjectives = (step.objectiveIds ?? [])
+                          .filter((id) => targetStepIdByObjective.get(id) === step.id)
+                          .filter((id) => !isObjectiveCoveredOnWalkthroughStep(id, stepCoverage))
+                          .map((id) => objectives.find((objective) => objective.id === id))
+                          .filter((objective) => objective && objectiveAppliesToProfile(objective, profile));
+                        // Combine this step's prose with any sibling step in the same section that names the same boss
+                        const bossProseContext = stepBosses.length > 0
+                          ? [
+                              `${stepTextClean} ${detailText}`.trim(),
+                              ...sectionStepsProse
+                                .filter((entry) => {
+                                  if (entry.id === step.id) return false;
+                                  const lower = entry.prose.toLowerCase();
+                                  return stepBosses.some((enc) =>
+                                    enc.enemies.some((enemy) => {
+                                      const baseName = enemy.name.split(" (")[0].split(" [")[0].trim().toLowerCase();
+                                      return baseName.length >= 4 && lower.includes(baseName);
+                                    }),
+                                  );
+                                })
+                                .map((entry) => entry.prose),
+                            ].join(" ")
+                          : "";
                         const stepCheckableIds = [
                           ...linkedObjectives.map((objective) => objective!.id),
                           ...stepTreasures.map((entry) => entry.markId),
@@ -2110,6 +2160,7 @@ function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective,
                             synthesis={stepSynth}
                             achievements={stepAchievements}
                             achievementPlatform={activeAchievementPlatform}
+                            stepProse={bossProseContext}
                             isMarked={isInlineMarked}
                             onToggleMark={onToggleObjective}
                             onPeekItem={onPeekItem}
@@ -2117,6 +2168,8 @@ function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective,
                         </li>;
                       })}
                     </ol>
+                      );
+                    })()}
 
                     {sectionInline && (
                       <>

@@ -962,6 +962,280 @@ for (const discNum of [1, 2, 3, 4]) {
   await writeFile(new URL(`../src/data/chapterInlineDisc${discNum}.ts`, import.meta.url), shardSource);
 }
 
+// Build exact 1:1 objective <-> inline checklist links so walkthrough steps never render
+// duplicate checkboxes (e.g., a standalone steal objective right above a Boss Card's steal pills)
+// while keeping Overview, Missables, ATE Tracker, Achievements, and Firestore progress 100% synced.
+const allInlineBossesByEncounterId = new Map();
+const allInlineTreasuresByStepId = new Map();
+const allInlineAtesByStepId = new Map();
+const allInlineAchievementsByParityId = new Map();
+
+for (const bundle of Object.values(chapterInlineBundles)) {
+  for (const ach of bundle.chapterAchievements ?? []) {
+    if (!allInlineAchievementsByParityId.has(ach.parityId)) allInlineAchievementsByParityId.set(ach.parityId, ach);
+  }
+  for (const sec of Object.values(bundle.sections)) {
+    for (const boss of sec.bossEncounters) {
+      allInlineBossesByEncounterId.set(boss.encounterId, boss);
+    }
+    for (const tr of sec.treasures) {
+      if (!tr.stepId) continue;
+      if (!allInlineTreasuresByStepId.has(tr.stepId)) allInlineTreasuresByStepId.set(tr.stepId, []);
+      allInlineTreasuresByStepId.get(tr.stepId).push(tr);
+    }
+    for (const ate of sec.ates) {
+      if (!ate.stepId) continue;
+      if (!allInlineAtesByStepId.has(ate.stepId)) allInlineAtesByStepId.set(ate.stepId, []);
+      allInlineAtesByStepId.get(ate.stepId).push(ate);
+    }
+    for (const ach of sec.achievements) {
+      if (!allInlineAchievementsByParityId.has(ach.parityId)) allInlineAchievementsByParityId.set(ach.parityId, ach);
+    }
+  }
+}
+
+const bossStealObjectiveToEncounterIds = {
+  "disc-1.alexandria.masked-man-steals": ["encounter.alexandria.masked-man-opening"],
+  "disc-1.evil-forest.prison-cage-steals": ["encounter.evil-forest.prison-cage-vivi"],
+  "disc-1.evil-forest.baku-steals": ["encounter.evil-forest.baku-crash-site"],
+  "disc-1.evil-forest.plant-brain-steals": ["encounter.evil-forest.plant-brain"],
+  "disc-1.ice-cavern.boss-steals": ["encounter.ice-cavern.black-waltz-1-sealion"],
+  "disc-1.village-of-dali.black-waltz-2-steals": ["encounter.dali.black-waltz-2"],
+  "disc-1.cargo-ship.black-waltz-3-steals": ["encounter.cargo-ship.black-waltz-3"],
+  "disc-1.lindblum.zaghnol-steals": ["encounter.lindblum.festival-zaghnol"],
+  "disc-1.journey-to-burmecia.gizamaluke-steals": ["encounter.gizamaluke-grotto.gizamaluke"],
+  "disc-1.burmecia.beatrix-steals": ["encounter.burmecia.beatrix"],
+  "disc-2.journey-to-treno.black-waltz-3-steals": ["encounter.summit-station.black-waltz-3-rematch"],
+  "disc-2.journey-to-cleyra.ralvurahva-steals": ["encounter.gargan-roo.ralvurahva"],
+  "disc-2.cleyra.antlion-steals": ["encounter.cleyra.antlion"],
+  "disc-2.cleyra.beatrix-steals": ["encounter.cleyra.beatrix"],
+  "disc-2.return-to-alexandria.zorn-thorn-steals": ["encounter.return-to-alexandria.zorn-thorn"],
+  "disc-2.return-to-alexandria.beatrix-steals": ["encounter.return-to-alexandria.beatrix"],
+  "disc-2.return-to-alexandria.ralvuimago-steals": ["encounter.return-to-alexandria.ralvuimago"],
+  "disc-2.journey-to-outer-continent.lani-steals": ["encounter.fossil-roo.lani"],
+  "disc-2.conde-petie-mountain-path.hilgigars-steals": ["encounter.conde-petie-mountain-path.hilgigars"],
+  "disc-2.iifa-tree.zombie-trio-loot": ["encounter.iifa-tree.fixed-zombie-trio"],
+  "disc-2.iifa-tree.dracozombie-fixed-loot": ["encounter.iifa-tree.fixed-dracozombie"],
+  "disc-2.iifa-tree.soulcage-steals": ["encounter.iifa-tree.soulcage"],
+  "disc-2.return-to-madain-sari.scarlet-hair-steals": ["encounter.return-madain-sari.scarlet-hair"],
+  "disc-2.battle-of-iifa-tree.mistodon-steals": ["encounter.iifa-tree-return.mistodon-kouryaku-midpoint"],
+  "disc-3.forgotten-continent.ark-steals": ["encounter.oeilvert.ark"],
+  "disc-3.lost-continent.meltigemini-steals": ["encounter.mount-gulug.meltigemini"],
+  "disc-3.ipsens-castle.taharka-steals": ["encounter.ipsens-castle.taharka"],
+  "disc-3.breaking-the-seal.earth-guardian-steals": ["encounter.breaking-the-seal.earth-guardian"],
+  "disc-3.portal-to-another-world.pandemonium-boss-steals": [
+    "encounter.pandemonium.silver-dragon",
+    "encounter.pandemonium.garland",
+    "encounter.pandemonium.kuja",
+  ],
+  "disc-4.second-battle-of-iifa-tree.nova-dragon-steals": ["encounter.iifa-tree.nova-dragon"],
+  "disc-4.memoria.maliris-steals": ["encounter.memoria.maliris"],
+  "disc-4.memoria.tiamat-steals": ["encounter.memoria.tiamat"],
+  "disc-4.memoria.hades-steals": ["encounter.memoria.hades"],
+  "disc-4.memoria.kraken-steals": ["encounter.memoria.kraken"],
+  "disc-4.memoria.lich-steals": ["encounter.memoria.lich"],
+  "disc-4.memoria.deathguise-steals": ["encounter.memoria.deathguise"],
+  "disc-4.final-preparations.ozma-steals": ["encounter.final-preparations.ozma"],
+  "disc-4.the-final-battle.trance-kuja-steals": ["encounter.final-battle.trance-kuja"],
+  "disc-4.the-final-battle.necron-steals": ["encounter.final-battle.necron"],
+};
+
+const bossDefeatObjectiveToEnemyId = {
+  "disc-2.treno.griffin-challenge": "enemy.griffin-treno-arena",
+  "disc-2.return-to-alexandria.tantarian": "enemy.tantarian",
+  "disc-3.card-tournament.catoblepas": "enemy.catoblepas-treno-arena",
+  "disc-3.desert-palace.valia-pira": "enemy.valia-pira",
+  "disc-4.return-to-gaia.frog-catching.reward-99-gastro-fork": "enemy.quale",
+  "disc-4.return-to-gaia.behemoth": "enemy.behemoth-treno-arena",
+  "disc-4.memoria.hades": "enemy.hades",
+  "disc-4.memoria.maliris-achievement": "enemy.maliris",
+  "disc-4.memoria.tiamat-achievement": "enemy.tiamat-memoria",
+  "disc-4.memoria.kraken-achievement": "enemy.kraken-memoria",
+  "disc-4.memoria.lich-achievement": "enemy.lich-memoria",
+  "disc-4.memoria.deathguise": "enemy.deathguise",
+  "disc-4.final-preparations.ozma-defeated": "enemy.ozma",
+  "disc-4.final-preparations.ozma-achievement": "enemy.ozma",
+  "disc-4.the-final-battle.trance-kuja": "enemy.trance-kuja",
+  "disc-4.the-final-battle.necron": "enemy.necron",
+  "disc-4.the-final-battle.complete-game": "enemy.necron",
+};
+
+// Exact 1:1 pickup objectives matched to inline treasure markIds on their canonical step.
+// Optional itemNames filter selects specific items when a step holds multiple pickups.
+const treasureObjectiveRules = [
+  { objectiveId: "disc-1.ice-cavern.observatory-pickups", stepId: "observatory-mountain" },
+  { objectiveId: "disc-1.village-of-dali.aries-stellazzio", stepId: "dali-aries-stellazzio", itemNames: ["Aries Stellazzio"] },
+  { objectiveId: "disc-1.lindblum.autograph-moogle-suit", stepId: "lindblum-lowell-autograph-moogle-suit", itemNames: ["Autograph", "Moogle Suit"] },
+  { objectiveId: "disc-1.exploring-lindblum-kingdom.pinnacle-rocks-pickups", stepId: "explore-pinnacle-rocks-early-treasure" },
+  { objectiveId: "disc-1.exploring-lindblum-kingdom.bohden-arch-ether", stepId: "explore-bohden-arch-pickups", itemNames: ["Ether"] },
+  { objectiveId: "disc-1.exploring-lindblum-kingdom.moccha-coffee", stepId: "explore-bohden-arch-pickups", itemNames: ["Moccha Coffee"] },
+  { objectiveId: "disc-1.journey-to-burmecia.burmecia-arch-pickups", stepId: "journey-burmecian-arch-pickups" },
+  { objectiveId: "disc-1.burmecia.cancer-stellazzio", stepId: "burmecia-cancer-blue-magic", itemNames: ["Cancer Stellazzio"] },
+  { objectiveId: "disc-1.burmecia.germinas-boots", stepId: "burmecia-germinas-boots-trap", itemNames: ["Germinas Boots"] },
+  { objectiveId: "disc-2.journey-to-treno.south-gate-gil", stepId: "journey-treno-south-gate-pickup", itemNames: ["1,610 Gil"] },
+  { objectiveId: "disc-2.journey-to-treno.scorpio-stellazzio", stepId: "journey-treno-quans-dwelling", itemNames: ["Scorpio Stellazzio"] },
+  { objectiveId: "disc-2.journey-to-treno.quans-dwelling", stepId: "journey-treno-quans-dwelling" },
+  { objectiveId: "disc-2.treno.power-belt", stepId: "treno-power-belt-intercept", itemNames: ["Power Belt"] },
+  { objectiveId: "disc-2.treno.gemini-stellazzio", stepId: "treno-gemini-and-slums", itemNames: ["Gemini Stellazzio"] },
+  { objectiveId: "disc-2.treno.taurus-stellazzio", stepId: "treno-gemini-and-slums", itemNames: ["Taurus Stellazzio"] },
+  { objectiveId: "disc-2.journey-to-cleyra.gargan-roo-chests", stepId: "journey-cleyra-gargan-roo-chests" },
+  { objectiveId: "disc-2.cleyra.rubbish-pit-chests", stepId: "cleyra-quina-rubbish-pit" },
+  { objectiveId: "disc-2.cleyra.emerald", stepId: "cleyra-post-antlion-rewards", itemNames: ["Emerald"] },
+  { objectiveId: "disc-2.return-to-alexandria.treasure-sweep", stepId: "return-alexandria-secret-passage-items" },
+  { objectiveId: "disc-2.outer-continent.conde-petie-treasure-sweep", stepId: "conde-petie-pickups" },
+  { objectiveId: "disc-2.magdalene-forest.treasure-sweep", stepId: "black-mage-village-pickup-sweep" },
+  { objectiveId: "disc-2.magdalene-forest.virgo-stellazzio", stepId: "black-mage-village-virgo", itemNames: ["Virgo Stellazzio"] },
+  { objectiveId: "disc-2.conde-petie-mountain-path.blue-stone", stepId: "mountain-path-remedy-blue-stone", itemNames: ["Blue Stone"] },
+  { objectiveId: "disc-2.conde-petie-mountain-path.red-stone", stepId: "mountain-path-tent-red-stone", itemNames: ["Red Stone"] },
+  { objectiveId: "disc-2.conde-petie-mountain-path.yellow-stone", stepId: "mountain-path-yellow-stone", itemNames: ["Yellow Stone"] },
+  { objectiveId: "disc-2.conde-petie-mountain-path.green-stone", stepId: "mountain-path-ether-green-stone", itemNames: ["Green Stone"] },
+  { objectiveId: "disc-2.madain-sari.libra-stellazzio", stepId: "madain-sari-libra-and-dagger-ate", itemNames: ["Libra Stellazzio"] },
+  { objectiveId: "disc-2.madain-sari.kirman-coffee", stepId: "madain-sari-kirman-coffee", itemNames: ["Kirman Coffee"] },
+  { objectiveId: "disc-2.return-to-madain-sari.hidden-room", stepId: "return-madain-open-hidden-room-chests" },
+  { objectiveId: "disc-2.return-to-madain-sari.wall-rewards", stepId: "return-madain-wall-rewards-and-heal" },
+  { objectiveId: "disc-3.the-home-front.steeple-cards", stepId: "home-front-steeple-cards" },
+  { objectiveId: "disc-3.the-home-front.leo-stellazzio", stepId: "home-front-castle-items", itemNames: ["Leo Stellazzio"] },
+  { objectiveId: "disc-3.card-tournament.chimera-armlet", stepId: "card-tournament-city-ates", itemNames: ["Chimera Armlet"] },
+  { objectiveId: "disc-3.the-aftermath.sagittarius", stepId: "aftermath-sagittarius-gon-chests", itemNames: ["Sagittarius Stellazzio"] },
+  { objectiveId: "disc-3.on-the-high-seas.tantalus-gil-chests", stepId: "high-seas-tantalus-gil" },
+  { objectiveId: "disc-3.desert-palace.fairy-earrings", stepId: "desert-palace-fairy-earrings", itemNames: ["Fairy Earrings"] },
+  { objectiveId: "disc-3.aerial-exploration.quan-running-shoes", stepId: "aerial-quan-running-shoes", itemNames: ["Running Shoes"] },
+  { objectiveId: "disc-3.aerial-exploration.capricorn-stellazzio", stepId: "aerial-daguerreo-arrival", itemNames: ["Capricorn Stellazzio"] },
+  { objectiveId: "disc-3.ipsens-castle.aquarius-stellazzio", stepId: "ipsens-foyer-pickups", itemNames: ["Aquarius Stellazzio"] },
+  { objectiveId: "disc-4.return-to-gaia.pisces-stellazzio", stepId: "gaia-return-pisces", itemNames: ["Pisces Stellazzio"] },
+  { objectiveId: "disc-4.return-to-gaia.ophiucus-stellazzio", stepId: "gaia-return-ophiucus-hammer", itemNames: ["Ophiucus Stellazzio"] },
+  { objectiveId: "disc-4.memoria.kains-lance", stepId: "memoria-kains-lance-and-phantom", itemNames: ["Kain's Lance"] },
+  { objectiveId: "disc-4.memoria.the-tower", stepId: "memoria-kains-lance-and-phantom", itemNames: ["The Tower"] },
+  { objectiveId: "disc-4.memoria.angel-flute", stepId: "memoria-angel-flute-checkpoint-04", itemNames: ["Angel's Flute"] },
+  { objectiveId: "disc-4.memoria.rune-claws", stepId: "memoria-rune-claws-checkpoint-07", itemNames: ["Rune Claws"] },
+  { objectiveId: "disc-4.memoria.mace-of-zeus", stepId: "memoria-mace-and-dark-phantom", itemNames: ["Mace of Zeus"] },
+  { objectiveId: "advanced.excalibur-ii.acquire", stepId: "memoria-lich-reward-checkpoints", itemNames: ["Excalibur II"] },
+  { objectiveId: "disc-4.final-preparations.ozma-rewards", stepId: "final-preparations-ozma-rewards" },
+];
+
+const ateObjectiveRules = [
+  { objectiveId: "disc-1.evil-forest.mogster-lesson-1", stepId: "camp-ate-and-key-items", titles: ["Teach Me, Mogster! Lesson 1"] },
+  { objectiveId: "disc-1.ice-cavern.mogster-lesson-2", stepId: "ice-mois-ate", titles: ["Teach Me, Mogster! Lesson 2"] },
+  { objectiveId: "disc-1.lindblum.mogster-lesson-3", stepId: "lindblum-inn-mognet-ate", titles: ["Teach Me, Mogster! My First Synthesis Lesson"] },
+  { objectiveId: "disc-2.cleyra.movie-critic-ates", stepId: "cleyra-four-ates" },
+  { objectiveId: "disc-2.return-to-alexandria.friendship-ate", stepId: "return-alexandria-friendship-ate" },
+  { objectiveId: "disc-2.conde-petie-mountain-path.nuptial-joy", stepId: "conde-petie-nuptial-joy-ate" },
+  { objectiveId: "disc-3.lost-continent.lindblum-ates", stepId: "lost-continent-lindblum-ates" },
+  { objectiveId: "disc-3.portal-to-another-world.bran-bal-ates", stepId: "portal-bran-bal-four-ates" },
+  { objectiveId: "disc-3.portal-to-another-world.elevator-ate", stepId: "portal-pandemonium-elevator-ate" },
+];
+
+const objectiveToAchievementParityId = {
+  "disc-1.alexandria.jump-rope-king": "hail-to-the-king",
+  "disc-1.alexandria.swordfight.applause": "a-round-of-applause",
+  "disc-1.evil-forest.getting-emotional": "getting-emotional",
+  "disc-1.evil-forest.one-nag-too-many": "one-nag-too-many",
+  "disc-1.village-of-dali.your-lucky-day": "your-lucky-day",
+  "disc-1.lindblum.festival-vivi-win": "a-hunting-we-will-go",
+  "disc-2.cleyra.out-of-harms-way": "out-of-harms-way",
+  "disc-2.journey-to-outer-continent.peek-a-boo": "peek-a-boo",
+  "disc-2.journey-to-outer-continent.one-ring": "the-one-ring",
+  "disc-2.conde-petie-mountain-path.fenrir-summon": "wolf-insanity",
+  "disc-3.the-home-front.hippaul-racing": "track-star",
+  "disc-3.the-home-front.found-in-the-shuffle": "found-in-the-shuffle",
+  "disc-3.aerial-exploration.take-to-the-skies": "take-to-the-skies",
+  "disc-3.aerial-exploration.all-chocograph-treasures": "diggin-it",
+  "disc-3.preparing-to-leave.morrid-coffees": "my-little-airship",
+  "disc-4.return-to-gaia.frog-catching": "frog-wrangler",
+  "disc-4.return-to-gaia.frog-catching.reward-99-gastro-fork": "the-ultimate-fork",
+  "disc-4.return-to-gaia.chocobo-beach": "beach-bum",
+  "disc-4.return-to-gaia.behemoth": "dragon-lady",
+  "disc-4.return-to-gaia.mognet-superslick": "well-lubricated",
+  "disc-4.return-to-gaia.mognet-central": "back-online",
+  "disc-4.return-to-gaia.eidolon-wall": "cracking-the-code",
+  "disc-4.return-to-gaia.magical-fingertip": "sword-of-kings",
+  "disc-4.memoria.kains-lance": "kains-legacy",
+  "disc-4.memoria.the-tower": "close-but-no-cigar",
+  "disc-4.memoria.angel-flute": "the-ultimate-flute",
+  "disc-4.memoria.rune-claws": "the-ultimate-claws",
+  "disc-4.memoria.mace-of-zeus": "the-ultimate-mace",
+  "advanced.excalibur-ii.acquire": "the-ultimate-sword",
+  "disc-4.memoria.maliris-achievement": "putting-out-the-fire",
+  "disc-4.memoria.tiamat-achievement": "gone-with-the-winds",
+  "disc-4.memoria.kraken-achievement": "all-washed-up",
+  "disc-4.memoria.lich-achievement": "hitting-rock-bottom",
+  "disc-4.final-preparations.ozma-achievement": "to-ozma-and-back",
+  "disc-4.the-final-battle.complete-game": "alls-well-that-ends-well",
+};
+
+const objectiveToInlineMarks = {};
+for (const [objectiveId, encounterIds] of Object.entries(bossStealObjectiveToEncounterIds)) {
+  const marks = [];
+  for (const encounterId of encounterIds) {
+    const boss = allInlineBossesByEncounterId.get(encounterId);
+    if (!boss) throw new Error(`Missing inline boss encounter for steal link: ${encounterId}`);
+    for (const enemy of boss.enemies) {
+      // Kraken's steal objective tracks Kraken's 3 main equipment steals, not tentacle Elixirs
+      if (objectiveId === "disc-4.memoria.kraken-steals" && enemy.enemyId !== "enemy.kraken-memoria") continue;
+      for (const steal of enemy.steals) {
+        if (!marks.includes(steal.markId)) marks.push(steal.markId);
+      }
+    }
+  }
+  if (marks.length === 0) throw new Error(`Zero steal marks resolved for ${objectiveId}`);
+  objectiveToInlineMarks[objectiveId] = marks;
+}
+
+const validInlineBossEnemyIds = new Set(
+  [...allInlineBossesByEncounterId.values()].flatMap((boss) => boss.enemies.map((e) => e.enemyId)),
+);
+for (const [objectiveId, enemyId] of Object.entries(bossDefeatObjectiveToEnemyId)) {
+  if (!validInlineBossEnemyIds.has(enemyId)) {
+    throw new Error(`Missing inline boss enemyId ${enemyId} for defeat link ${objectiveId}`);
+  }
+  const markId = `kit.enemy:${enemyId}`;
+  objectiveToInlineMarks[objectiveId] = [markId];
+}
+
+for (const rule of treasureObjectiveRules) {
+  const stepTreasures = allInlineTreasuresByStepId.get(rule.stepId) ?? [];
+  const matched = rule.itemNames
+    ? stepTreasures.filter((tr) => rule.itemNames.includes(tr.itemName))
+    : stepTreasures;
+  const marks = [...new Set(matched.map((tr) => tr.markId))];
+  if (marks.length === 0) {
+    throw new Error(`Zero inline treasure marks resolved for ${rule.objectiveId} on step ${rule.stepId}`);
+  }
+  objectiveToInlineMarks[rule.objectiveId] = marks;
+}
+
+for (const rule of ateObjectiveRules) {
+  const stepAtes = allInlineAtesByStepId.get(rule.stepId) ?? [];
+  const matched = rule.titles
+    ? stepAtes.filter((ate) => rule.titles.includes(ate.title))
+    : stepAtes;
+  const marks = [...new Set(matched.map((ate) => ate.markId))];
+  if (marks.length === 0) {
+    throw new Error(`Zero inline ATE marks resolved for ${rule.objectiveId} on step ${rule.stepId}`);
+  }
+  objectiveToInlineMarks[rule.objectiveId] = marks;
+}
+
+const objectiveToAchievementObjectiveIds = {};
+for (const [objectiveId, parityId] of Object.entries(objectiveToAchievementParityId)) {
+  const ach = allInlineAchievementsByParityId.get(parityId);
+  if (!ach) throw new Error(`Missing inline achievement parityId ${parityId} for ${objectiveId}`);
+  objectiveToAchievementObjectiveIds[objectiveId] = Object.values(ach.byPlatform).map((entry) => entry.objectiveId);
+}
+
+const walkthroughObjectiveLinksSource = `// Generated from walkthrough.ts, walkthroughSectionMap.ts, and chapterInlineDisc1-4.
+// Exact 1:1 links between walkthrough objectives and their inline checklist controls (Boss Steals,
+// Boss Defeated, Inline Treasures, Inline ATEs, and Platform Achievements) for two-way sync and
+// single-checkbox deduplication without losing data provenance or progress tracking.
+
+export const objectiveToInlineMarks: Record<string, readonly string[]> = ${JSON.stringify(objectiveToInlineMarks, null, 2)};
+
+export const objectiveToAchievementParityId: Record<string, string> = ${JSON.stringify(objectiveToAchievementParityId, null, 2)};
+
+export const objectiveToAchievementObjectiveIds: Record<string, readonly string[]> = ${JSON.stringify(objectiveToAchievementObjectiveIds, null, 2)};
+`;
+await writeFile(new URL("../src/data/walkthroughObjectiveLinks.ts", import.meta.url), walkthroughObjectiveLinksSource);
+
 // Build compact lazy-loaded Global Search Index across every walkthrough & reference database
 function compactSnippet(raw, maxLen = 130) {
   const clean = formatPlayerText(raw).replace(/\s+/g, " ").trim();

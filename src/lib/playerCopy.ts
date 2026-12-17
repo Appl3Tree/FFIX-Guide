@@ -247,6 +247,7 @@ function cleanClause(raw: string): string {
     !clause
     || clause.length < 4
     || /^[.,;:!?-]+$/.test(clause)
+    || /^no\s+stolen\s+items\.?$/i.test(clause)
     || DROP_CLAUSE_RE.test(clause)
     || PUBLISHER_NAME_RE.test(clause)
     || FINAL_LEAK_GUARD_RE.test(clause)
