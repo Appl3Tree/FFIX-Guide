@@ -973,11 +973,11 @@ The preceding B01 cutoff slice links all 133 missable warnings to 85 cutoff wind
 | --- | --- | --- | --- | --- |
 | 1 | Verify the GitHub repository | Required | Complete | Public repository and configured `origin` verified on `Appl3Tree/FFIX-Guide` (`main`) |
 | 2 | Enable GitHub Pages | Required | Complete | GitHub Actions Pages deployment is live at `https://appl3tree.github.io/FFIX-Guide/` |
-| 3 | Confirm existing Firebase project & copy web app config | Required for cross-device sync | Complete / Existing Project | Owner already has an existing Firebase project; copy its Web App config values for Task 6 (and local `.env.local` if testing locally) |
-| 4 | Enable Google Authentication and authorized domains | Required for cross-device sync | Ready for User | Ensure Google provider is enabled and `appl3tree.github.io` is in Authorized domains on the existing Firebase project |
-| 5 | Publish reviewed `firestore.rules` to Firestore | Required for cross-device sync | Ready for User | Checked-in `firestore.rules` passes 5/5 emulator tests; publish to the existing Firestore database |
-| 6 | Add production Firebase web config to GitHub Actions Variables | Required for cloud-enabled deployment | Ready for User | Add `VITE_FIREBASE_*` Actions Variables on `Appl3Tree/FFIX-Guide` and run `Build and deploy FFIX Guide` |
-| 7 | Run live account, sync, and multi-device acceptance checks | Required for production functionality | Blocked | Tasks 4–6 and the redeployed cloud-enabled Pages build |
+| 3 | Confirm existing `ff-guides` Firebase project & web app config | Required for cross-device sync | Complete | Shared `ff-guides` project (`ff-guides.firebaseapp.com`) reused across `FFVIII-Guide`, `FFIX-Guide`, `FFTA-Guide`, and `FFTA2-Guide` |
+| 4 | Enable Email/Password + Google Auth and authorized domains | Required for cross-device sync | Complete | Already live on `ff-guides` with `appl3tree.github.io` authorized |
+| 5 | Verify `ff-guides` Firestore rules compatibility | Required for cross-device sync | Complete | Existing `users/{userId}/guides/{guideSlug}` rule (`^[a-z0-9-]+$`) already permits `users/{uid}/guides/ff9`; no redeploy needed (checked-in `firestore.rules` also preserves `opsDashboard` + Dashboard v2 collections) |
+| 6 | Add `VITE_FIREBASE_*` Repository secrets on `Appl3Tree/FFIX-Guide` | Required for cloud-enabled deployment | Complete | Repository secrets added and `Build and deploy FFIX Guide` deployed with `VITE_GUIDE_SLUG=ff9` |
+| 7 | Run live account, sync, and multi-device acceptance checks | Required for production functionality | Ready for User | Redeployed cloud-enabled Pages build (`https://appl3tree.github.io/FFIX-Guide/`) |
 | 8 | Enable optional App Check | Optional hardening | Blocked | Cloud sync is live and Firebase App Check support is implemented |
 
 ## 1. Create the GitHub repository
@@ -1029,14 +1029,14 @@ The preceding B01 cutoff slice links all 133 missable warnings to 85 cutoff wind
 ## 5. Firestore security rules
 
 **Priority:** Required for cross-device sync
-**Status:** Compatible Immediately (optional stricter `ff9` rule update in `firestore.rules`)
+**Status:** Complete (compatible with live `ff-guides` ruleset; no redeploy required)
 
-`FFIX-Guide` writes to `users/{uid}/guides/ff9`, which matches the already-deployed `ff-guides` rule (`guideSlug.matches('^[a-z0-9-]+$')`) without breaking `ff8`, `ffta`, or `ffta2`. Optionally, deploying `FFIX-Guide`'s checked-in `firestore.rules` adds strict envelope/revision validation for `ff9` while preserving full access for all sibling lowercase slugs (`ff8`, `ffta`, `ffta2`).
+`FFIX-Guide` writes to `users/{uid}/guides/ff9`, which matches the live `ff-guides` rule (`match /users/{userId}/guides/{guideSlug}` with `guideSlug.matches('^[a-z0-9-]+$')`) immediately. The checked-in `firestore.rules` also preserves `opsDashboard` and Dashboard v2 collections (`goals`, `items`, `completions`, `targets`, `schedule`, `exceptions`, `fitnessLogs`, `settings`, `migrations`, `backups`) so deploying from this repo cannot break other apps sharing `ff-guides`.
 
-## 6. Copy the shared `VITE_FIREBASE_*` GitHub Actions Secrets into `Appl3Tree/FFIX-Guide`
+## 6. Copy the shared `VITE_FIREBASE_*` GitHub Actions Repository Secrets into `Appl3Tree/FFIX-Guide`
 
 **Priority:** Required to activate live sign-in on GitHub Pages
-**Status:** Ready for User (1-minute copy from `FFVIII-Guide` / `FFTA-Guide` / `FFTA2-Guide`)
+**Status:** Complete (Repository secrets added and Pages redeployed)
 
 ### Exact instructions
 

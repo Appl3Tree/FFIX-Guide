@@ -56,5 +56,19 @@ service cloud.firestore {
         && guideSlug.matches('^[a-z0-9-]+$')
         && guideSlug != 'ff9';
     }
+
+    // Preserve legacy dashboard access on the shared ff-guides project.
+    match /users/{userId}/opsDashboard/{documentId} {
+      allow read, write: if owns(userId);
+    }
+
+    // Preserve Dashboard v2 owner-private collections on the shared ff-guides project.
+    match /users/{userId}/{collectionName}/{documentId} {
+      allow read, write: if owns(userId)
+        && collectionName in [
+          'goals', 'items', 'completions', 'targets', 'schedule',
+          'exceptions', 'fitnessLogs', 'settings', 'migrations', 'backups'
+        ];
+    }
   }
 }
