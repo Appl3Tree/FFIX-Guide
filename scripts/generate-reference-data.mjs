@@ -31,6 +31,7 @@ import {
   synthesisSectionMap,
   treasureSectionMap,
   walkthroughAreaPoolSupplements,
+  walkthroughFixedEncounterSupplements,
 } from "../src/data/walkthroughSectionMap.ts";
 import { walkthroughFieldPickups } from "../src/data/walkthroughFieldPickups.ts";
 
@@ -772,6 +773,24 @@ for (const chapterId of guideChapterSequence) {
       title: formatPlayerLabel(supplement.title),
       location: formatPlayerText(supplement.location),
       enemies: supplementEnemies.map((enemy) => buildInlineEnemy(enemy, chapterId, false)),
+    });
+  }
+
+  for (const supplement of walkthroughFixedEncounterSupplements) {
+    if (supplement.chapterId !== chapterId) continue;
+    validateStepPlacement(supplement, supplement.encounterId);
+    const supplementEnemies = supplement.enemyIds
+      .map((id) => enemyById.get(id))
+      .filter(Boolean);
+    if (supplementEnemies.length === 0) continue;
+    bossCount += 1;
+    sections[supplement.sectionId].bossEncounters.push({
+      encounterId: supplement.encounterId,
+      stepId: supplement.stepId,
+      title: formatPlayerLabel(supplement.title),
+      kind: "fixed",
+      location: formatPlayerText(supplement.location),
+      enemies: supplementEnemies.map((enemy) => buildInlineEnemy(enemy, chapterId, true)),
     });
   }
 

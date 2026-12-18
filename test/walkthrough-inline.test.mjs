@@ -182,6 +182,31 @@ test("key Disc I–IV combat maps surface their area enemy pools on their entry 
   const memoriaEntrance = sectionEnemyIds("disc-4.memoria", "memoria-entrance-and-weapons");
   assert.ok(memoriaEntrance.has("enemy.memoria-ash") && memoriaEntrance.has("enemy.memoria-chimera") && memoriaEntrance.has("enemy.memoria-stilva"));
   assert.ok(sectionEnemyIds("disc-4.memoria", "memoria-crystal-world-and-deathguise").has("enemy.tiamat-crystal-world"));
+
+  // Scripted fixed-battle supplements (Disc III Alexandria Attack Mistodons, Disc II Iifa descent Mistodons, Disc II castle descent Bandersnatch)
+  const troubleDefense = allInlineBundles["disc-3.trouble-on-the-home-front"].sections["trouble-mistodon-defense"].bossEncounters;
+  assert.ok(troubleDefense.some((entry) => entry.stepId === "trouble-first-three-mistodon-fights" && entry.enemies.some((e) => e.enemyId === "enemy.mistodon-a")));
+  assert.ok(troubleDefense.some((entry) => entry.stepId === "trouble-final-mistodon-fights" && entry.enemies.some((e) => e.enemyId === "enemy.mistodon-a")));
+  assert.ok(allInlineBundles["disc-2.battle-of-iifa-tree"].sections["battle-iifa-descent-and-aquamarine"].bossEncounters.some((entry) => entry.enemies.some((e) => e.enemyId === "enemy.mistodon-a")));
+  assert.ok(allInlineBundles["disc-2.return-to-alexandria"].sections["return-alexandria-gargan-roo"].bossEncounters.some((entry) => entry.stepId === "return-alexandria-castle-descent" && entry.enemies.some((e) => e.enemyId === "enemy.bandersnatch")));
+});
+
+test("every walkthrough section with a combat step provides inline enemy context (boss/fixed card or area pool, except prep-only or follow-up dungeon sections)", () => {
+  const prepOrFollowUpAllowed = new Set([
+    "disc-2.battle-of-iifa-tree::battle-iifa-return-route", // prep step immediately before Mistodon section
+    "disc-3.forgotten-continent::oeilvert-planetarium-and-light-route", // interior Epitaph pool shown on preceding Oeilvert entrance section
+  ]);
+  for (const chapter of walkthroughChapters) {
+    const bundle = allInlineBundles[chapter.areaId];
+    for (const section of chapter.sections) {
+      const hasCombatStep = section.steps.some((step) => step.kind === "combat");
+      if (!hasCombatStep) continue;
+      if (prepOrFollowUpAllowed.has(`${chapter.areaId}::${section.id}`)) continue;
+      const inline = bundle.sections[section.id];
+      const hasEnemies = inline.bossEncounters.length > 0 || inline.areaPools.length > 0;
+      assert.ok(hasEnemies, `Combat section ${chapter.areaId}::${section.id} has no inline boss/fixed encounter card or area enemy pool`);
+    }
+  }
 });
 
 test("every treasure, boss/fixed encounter, shop, synthesis hub, and ATE binds to a real stepId inside its section", () => {
@@ -243,7 +268,7 @@ test("every treasure, boss/fixed encounter, shop, synthesis hub, and ATE binds t
     .find((enemy) => enemy.enemyId === "enemy.necron");
   assert.deepEqual(necron?.weaknesses, ["Wind and Holy"]);
   assert.deepEqual(necron?.immunities, ["Earth"]);
-  assert.equal(bossCount, 86);
+  assert.equal(bossCount, 90);
   assert.equal(shopCount, 65);
   assert.equal(synthCount, 18);
   assert.equal(ateCount, 83);

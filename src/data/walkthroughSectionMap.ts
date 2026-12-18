@@ -17,6 +17,57 @@ export type WalkthroughAreaPoolSupplement = {
   enemyIds: string[];
 };
 
+export type WalkthroughFixedEncounterSupplement = {
+  chapterId: string;
+  sectionId: string;
+  stepId: string;
+  encounterId: string;
+  title: string;
+  location: string;
+  enemyIds: string[];
+};
+
+// Scripted fixed battles whose enemy record already exists in src/data/enemies.ts
+// so players get full inline enemy stats, weaknesses, steals, and drops right on the combat step.
+export const walkthroughFixedEncounterSupplements: WalkthroughFixedEncounterSupplement[] = [
+  {
+    chapterId: "disc-2.return-to-alexandria",
+    sectionId: "return-alexandria-gargan-roo",
+    stepId: "return-alexandria-castle-descent",
+    encounterId: "walkthrough.return-to-alexandria.bandersnatch-descent",
+    title: "Bandersnatch — Freya & Beatrix hallway defense",
+    location: "Alexandria Castle hallway during the escape descent",
+    enemyIds: ["enemy.bandersnatch"],
+  },
+  {
+    chapterId: "disc-2.battle-of-iifa-tree",
+    sectionId: "battle-iifa-descent-and-aquamarine",
+    stepId: "battle-iifa-descend-mistodons",
+    encounterId: "walkthrough.battle-of-iifa-tree.downhill-mistodons",
+    title: "Mistodon [A] — downhill descent waves",
+    location: "Iifa Tree lower root path to the summoning mound",
+    enemyIds: ["enemy.mistodon-a"],
+  },
+  {
+    chapterId: "disc-3.trouble-on-the-home-front",
+    sectionId: "trouble-mistodon-defense",
+    stepId: "trouble-first-three-mistodon-fights",
+    encounterId: "walkthrough.trouble-on-the-home-front.mistodon-first-waves",
+    title: "Mistodon [A] — Alexandria street defense (waves 1–3)",
+    location: "Alexandria streets (Steiner & Beatrix — two singles, then a pair)",
+    enemyIds: ["enemy.mistodon-a"],
+  },
+  {
+    chapterId: "disc-3.trouble-on-the-home-front",
+    sectionId: "trouble-mistodon-defense",
+    stepId: "trouble-final-mistodon-fights",
+    encounterId: "walkthrough.trouble-on-the-home-front.mistodon-final-waves",
+    title: "Mistodon [A] — back-to-back final street waves (waves 4–7)",
+    location: "Alexandria Square (four consecutive waves ending with Trance Steiner)",
+    enemyIds: ["enemy.mistodon-a"],
+  },
+];
+
 // Verified regular enemies already in src/data/enemies.ts that supplement narrow dungeon/map pools
 // so players see the complete combat roster when entering each map in the Walkthrough.
 export const walkthroughAreaPoolSupplements: WalkthroughAreaPoolSupplement[] = [
