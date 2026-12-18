@@ -794,7 +794,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "dali-underground-preflight",
             kind: "cutoff",
             text: "Before opening the windmill hatch, restore HP and MP and carry healing items. The underground seals after the crate sequence; its eleven listed pickups and Kumop's letter cannot be recovered from this factory afterward.",
-            detail: "There is no source-supported party-level requirement. The standard route has no forced grind target, but an optional encounter table includes Skeleton (Level 8, 400 HP), which several widely used lists omit. Be ready to use Vivi's Fire if one appears.",
+            detail: "No specific party level or grinding is required here. Keep Cure and Vivi's Fire ready for optional Ghost and Vice encounters once you open the rear door.",
           },
           {
             id: "dali-factory-entrance-pickup",
@@ -825,13 +825,13 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "dali-production-room-and-hidden-room",
             kind: "pickup",
             text: "After Vivi rejoins, collect 95 Gil beside the large door. Open the rear door for the full pickup route: survive the two-Ghost ambush, take the Phoenix Down, then search behind the large machine for a Potion and Phoenix Pinion.",
-            detail: "Opening the door also enables random encounters as you move through the underground. Two formations are reported to include Skeleton with Vice; Skeleton has 400 HP and is weak to Fire, so use Vivi's Fire and keep the party healed. Cure can damage the undead Ghosts. If you skip the door, all three room pickups are lost when the factory seals.",
+            detail: "Opening the rear door enables optional Ghost and Vice random encounters while exploring the underground. Cure damages undead Ghosts, and Vivi's Fire clears both quickly. If you skip the door, all three room pickups are lost when the factory seals.",
           },
           {
             id: "dali-underground-optional-loot",
             kind: "optional",
             text: "If you want enemy loot, open the rear door and steal from Ghost or Vice encounters before the factory seals. Treat every listed enemy item as a chance-based route, not a required checklist reward.",
-            detail: "GameFAQs lists separate steal and drop slots for Ghost and Vice; its enemy table gives the conditional drop rates and says non-KO defeats award no drops. The fights repeat while the underground remains open, but this temporary window ends after the crate sequence. Dali Skeleton is source-disputed: Jegged and EliteGrindLab include it, while GameFAQs and Caves of Narshe omit it. Final Fantasy Wiki's search-indexed location list names Gizamaluke's Grotto and Vube Desert but not Dali; that omission does not prove absence. Skeleton's loot paths apply only if it appears in the current encounter pool.",
+            detail: "GameFAQs lists separate steal and drop slots for Ghost and Vice; its enemy table gives the conditional drop rates and says non-KO defeats award no drops. The fights repeat while the underground remains open, but this temporary window ends after the crate sequence.",
           },
           {
             id: "dali-factory-final-sweep",

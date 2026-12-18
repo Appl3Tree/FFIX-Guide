@@ -5906,7 +5906,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "ffsky-monster-encyclopedia-s"
     ],
     "encounterIds": [
-      "encounter.dali-underground.random-pool",
       "encounter.gizamaluke-grotto.random-pool",
       "encounter.burmecia-region.world-map-pool",
       "encounter.mist-continent-disc-1-2.daines-horse-basin",
@@ -8539,7 +8538,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "encounter.outer-continent.forest-pool",
       "encounter.outer-continent.beach-pool",
       "encounter.magdalene-forest.outer-forest-pool",
-      "encounter.magdalene-forest.dead-forest-pool",
       "encounter.fossil-roo.random-pool",
       "encounter.return-to-gaia.outer-continent-world-map"
     ],
@@ -8909,9 +8907,7 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
       "opatil-friendly-creature-stats"
     ],
     "encounterIds": [
-      "encounter.outer-continent.grass-pool",
-      "encounter.outer-continent.forest-pool",
-      "encounter.magdalene-forest.outer-forest-pool",
+      "encounter.outer-continent.friendly-ladybird",
       "encounter.mist-continent-disc-3.eunorus-plains",
       "encounter.mist-continent-disc-3.tuhandra-shores",
       "encounter.mist-continent-disc-3.nomarania-beach",
@@ -12928,7 +12924,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     ],
     "encounterIds": [
       "encounter.nolrich-heights.friendly-mu",
-      "encounter.mist-continent-disc-1-2.nolrich-heights",
       "encounter.mist-continent-disc-3.gunitas-basin",
       "encounter.mist-continent-disc-3.melda-plains",
       "encounter.mist-continent-disc-3.nolrich-heights",
@@ -12959,7 +12954,6 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     ],
     "encounterIds": [
       "encounter.bentini-heights.friendly-ghost",
-      "encounter.mist-continent-disc-1-2.bentini-heights",
       "encounter.mist-continent-disc-3.bentini-heights",
       "encounter.mist-continent-disc-3.bohden-heights",
       "encounter.mist-continent-disc-4.bentini-heights",
@@ -17609,8 +17603,7 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
       "gamerguides-dali",
       "cavesofnarshe-dali-walkthrough",
       "elitegrindlab-dali",
-      "gamefaqs-abilities-71891",
-      "ffwiki-skeleton"
+      "gamefaqs-abilities-71891"
     ],
     "formation": [
       {
@@ -17619,10 +17612,6 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
       },
       {
         "enemyId": "enemy.vice",
-        "quantity": null
-      },
-      {
-        "enemyId": "enemy.skeleton",
         "quantity": null
       }
     ]
@@ -18118,10 +18107,6 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
         "quantity": null
       },
       {
-        "enemyId": "enemy.friendly-ladybird",
-        "quantity": null
-      },
-      {
         "enemyId": "enemy.zaghnol-b",
         "quantity": null
       }
@@ -18155,10 +18140,6 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
     "formation": [
       {
         "enemyId": "enemy.griffin",
-        "quantity": null
-      },
-      {
-        "enemyId": "enemy.friendly-ladybird",
         "quantity": null
       },
       {
@@ -18206,6 +18187,20 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
     ]
   },
   {
+    "id": "encounter.outer-continent.friendly-ladybird",
+    "chapterId": "disc-2.outer-continent",
+    "location": "Forest and grass terrain at Donna Plains, Dyshnose Shores, Kognish Shores, Gegalrich Shores, and Magdalene Forest",
+    "sourceIds": [
+      "gamefaqs-monster-list-20490"
+    ],
+    "formation": [
+      {
+        "enemyId": "enemy.friendly-ladybird",
+        "quantity": null
+      }
+    ]
+  },
+  {
     "id": "encounter.magdalene-forest.outer-forest-pool",
     "chapterId": "disc-2.magdalene-forest",
     "location": "Forest terrain outside the Dead Forest field area",
@@ -18215,10 +18210,6 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
     "formation": [
       {
         "enemyId": "enemy.griffin",
-        "quantity": null
-      },
-      {
-        "enemyId": "enemy.friendly-ladybird",
         "quantity": null
       },
       {
@@ -19294,10 +19285,6 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
       {
         "enemyId": "enemy.python",
         "quantity": null
-      },
-      {
-        "enemyId": "enemy.friendly-mu",
-        "quantity": null
       }
     ]
   },
@@ -19643,10 +19630,6 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
       },
       {
         "enemyId": "enemy.trick-sparrow",
-        "quantity": null
-      },
-      {
-        "enemyId": "enemy.friendly-ghost",
         "quantity": null
       },
       {
@@ -21779,10 +21762,6 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
       "gamefaqs-enemy-list-71891"
     ],
     "formation": [
-      {
-        "enemyId": "enemy.griffin",
-        "quantity": null
-      },
       {
         "enemyId": "enemy.myconid",
         "quantity": null

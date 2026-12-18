@@ -569,6 +569,7 @@ export const encounterSectionMap: Record<string, WalkthroughSectionPlacement> = 
   "encounter.outer-continent.forest-pool": { sectionId: "outer-continent-world-map", order: 4 },
   "encounter.outer-continent.beach-pool": { sectionId: "outer-continent-world-map", order: 5 },
   "encounter.outer-continent.disc-2-3-beach-pool": { sectionId: "outer-continent-world-map", order: 6 },
+  "encounter.outer-continent.friendly-ladybird": { sectionId: "outer-continent-world-map", order: 8 },
   "encounter.magdalene-forest.outer-forest-pool": { sectionId: "magdalene-forest-and-dead-forest", order: 1 },
   "encounter.magdalene-forest.dead-forest-pool": { sectionId: "magdalene-forest-and-dead-forest", order: 2 },
   "encounter.forgotten-continent.yuanshao-peninsula-dirt-pool": { sectionId: "forgotten-continent-landing", order: 1 },

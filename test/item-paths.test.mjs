@@ -2123,7 +2123,7 @@ test("Rebirth Ring records its acquisition sources and synthesis ingredients", (
   assert.equal(blackCatPeridot?.availability, "repeatable");
   assert.ok(blackCatPeridot?.sourceIds.includes("gamefaqs-shops-71891"));
   assert.equal(peridotPaths.length, 33);
-  assert.equal(orePaths.length, 88);
+  assert.equal(orePaths.length, 87);
   for (const id of [
     "item-path.disc-2.battle-of-iifa-tree.mistodon-upper-pair-ore-common-steal",
     "item-path.disc-2.battle-of-iifa-tree.mistodon-after-dagger-ore-common-steal",
@@ -5266,7 +5266,7 @@ test("Nolrich Heights combat loot preserves the regional roster and friendly Mu 
   }
 });
 
-test("Dali underground enemy loot has temporary paths and preserves the Skeleton dispute", () => {
+test("Dali underground enemy loot has temporary paths", () => {
   const sourceIds = [
     "gamefaqs-enemy-list-71891",
     "gamefaqs-dali-71891",
@@ -5286,11 +5286,6 @@ test("Dali underground enemy loot has temporary paths and preserves the Skeleton
     ["enemy.vice", "drop", "common", "game-item.potion", "vice-potion-common-drop"],
     ["enemy.vice", "drop", "uncommon", "game-item.echo-screen", "vice-echo-screen-uncommon-drop"],
     ["enemy.vice", "drop", "rare", "game-item.phoenix-down", "vice-phoenix-down-rare-drop"],
-    ["enemy.skeleton", "steal", "common", "game-item.ore", "skeleton-ore-common-steal"],
-    ["enemy.skeleton", "steal", "uncommon", "game-item.hi-potion", "skeleton-hi-potion-uncommon-steal"],
-    ["enemy.skeleton", "steal", "rare", "game-item.ether", "skeleton-ether-rare-steal"],
-    ["enemy.skeleton", "drop", "common", "game-item.potion", "skeleton-potion-common-drop"],
-    ["enemy.skeleton", "drop", "uncommon", "game-item.phoenix-down", "skeleton-phoenix-down-uncommon-drop"],
   ];
   const encounter = enemyEncounters.find((entry) => entry.id === "encounter.dali-underground.random-pool");
   const section = walkthroughChapters
@@ -5298,14 +5293,9 @@ test("Dali underground enemy loot has temporary paths and preserves the Skeleton
     ?.sections.find((entry) => entry.id === "dali-underground-factory");
   const step = section?.steps.find((entry) => entry.id === "dali-underground-optional-loot");
 
-  assert.deepEqual(encounter?.formation.map((entry) => entry.enemyId), ["enemy.ghost", "enemy.vice", "enemy.skeleton"]);
-  assert.match(encounter?.notes.join(" ") ?? "", /Jegged and EliteGrindLab also include Skeleton/);
+  assert.deepEqual(encounter?.formation.map((entry) => entry.enemyId), ["enemy.ghost", "enemy.vice"]);
   assert.match(step?.text ?? "", /before the factory seals/);
-  assert.match(step?.detail ?? "", /Skeleton.*source-disputed|source-disputed.*Skeleton/i);
-  assert.ok(encounter?.sourceIds.includes("ffwiki-skeleton"));
-  assert.ok(section?.sourceIds.includes("ffwiki-skeleton"));
-  assert.ok(sources.some((source) => source.id === "ffwiki-skeleton"));
-  assert.equal(expected.length, 15);
+  assert.equal(expected.length, 10);
 
   for (const [enemyId, method, slotName, itemId, pathSuffix] of expected) {
     const enemy = enemyRecords.find((entry) => entry.id === enemyId);
@@ -5324,12 +5314,6 @@ test("Dali underground enemy loot has temporary paths and preserves the Skeleton
     if (method === "drop") {
       assert.match(path.conditions ?? "", /KO defeat/);
       assert.match(path.conditions ?? "", /conditional/);
-    }
-    if (enemyId === "enemy.skeleton") {
-      assert.match(path.notes ?? "", /source-disputed/i);
-      assert.match(path.notes ?? "", /Jegged and EliteGrindLab/);
-      assert.ok(path.sourceIds.includes("ffwiki-skeleton"));
-      assert.ok(enemy?.sourceIds.includes("ffwiki-skeleton"));
     }
     for (const sourceId of sourceIds) {
       assert.ok(path.sourceIds.includes(sourceId), pathSuffix + " is missing " + sourceId);

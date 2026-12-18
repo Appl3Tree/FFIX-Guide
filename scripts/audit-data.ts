@@ -7013,11 +7013,11 @@ if (!nolrichPool || nolrichPool.kind !== "random-pool" || nolrichPool.chapterId 
   errors.push("Nolrich Heights must remain a distinct world-map pool for Carve Spider, Mu, and Python.");
 }
 const daliUndergroundPool = enemyEncounters.find((encounter) => encounter.id === "encounter.dali-underground.random-pool");
-const daliUndergroundEnemyIds = ["enemy.ghost", "enemy.vice", "enemy.skeleton"];
+const daliUndergroundEnemyIds = ["enemy.ghost", "enemy.vice"];
 if (!daliUndergroundPool || daliUndergroundPool.kind !== "random-pool" || daliUndergroundPool.chapterId !== "disc-1.village-of-dali" ||
   daliUndergroundEnemyIds.some((enemyId) => !daliUndergroundPool.formation.some((entry) => entry.enemyId === enemyId)) ||
-  !daliUndergroundPool.notes.some((note) => note.includes("GameFAQs and Caves of Narshe list Ghost and Vice") && note.includes("Skeleton"))) {
-  errors.push("Dali's optional underground pool must retain Ghost, Vice, Skeleton, and the source disagreement about Skeleton.");
+  daliUndergroundPool.formation.some((entry) => entry.enemyId === "enemy.skeleton")) {
+  errors.push("Dali's optional underground pool must retain Ghost and Vice without Skeleton.");
 }
 const blackWaltz2Encounter = enemyEncounters.find((encounter) => encounter.id === "encounter.dali.black-waltz-2");
 const blackWaltz2Record = enemyRecords.find((enemy) => enemy.id === "enemy.black-waltz-2");
@@ -7452,11 +7452,6 @@ const daliUndergroundLootExpectations = [
   ["enemy.vice", "drop", "common", "game-item.potion", "vice-potion-common-drop"],
   ["enemy.vice", "drop", "uncommon", "game-item.echo-screen", "vice-echo-screen-uncommon-drop"],
   ["enemy.vice", "drop", "rare", "game-item.phoenix-down", "vice-phoenix-down-rare-drop"],
-  ["enemy.skeleton", "steal", "common", "game-item.ore", "skeleton-ore-common-steal"],
-  ["enemy.skeleton", "steal", "uncommon", "game-item.hi-potion", "skeleton-hi-potion-uncommon-steal"],
-  ["enemy.skeleton", "steal", "rare", "game-item.ether", "skeleton-ether-rare-steal"],
-  ["enemy.skeleton", "drop", "common", "game-item.potion", "skeleton-potion-common-drop"],
-  ["enemy.skeleton", "drop", "uncommon", "game-item.phoenix-down", "skeleton-phoenix-down-uncommon-drop"],
 ];
 const daliUndergroundLootSourceIds = [
   "gamefaqs-enemy-list-71891",
@@ -7471,16 +7466,13 @@ const daliUndergroundSection = walkthroughChapters.find((chapter) => chapter.are
   .find((section) => section.id === "dali-underground-factory");
 const daliUndergroundLootStep = daliUndergroundSection?.steps.find((step) => step.id === "dali-underground-optional-loot");
 if (!daliUndergroundEncounter || !daliUndergroundSection ||
-  !["enemy.ghost", "enemy.vice", "enemy.skeleton"].every((enemyId) =>
+  !["enemy.ghost", "enemy.vice"].every((enemyId) =>
     daliUndergroundEncounter.formation.some((entry) => entry.enemyId === enemyId)) ||
-  !daliUndergroundEncounter.notes.join(" ").includes("Jegged and EliteGrindLab also include Skeleton") ||
+  daliUndergroundEncounter.formation.some((entry) => entry.enemyId === "enemy.skeleton") ||
   !daliUndergroundLootStep?.text.includes("before the factory seals") ||
-  !daliUndergroundLootStep.detail?.includes("Skeleton is source-disputed") ||
   daliUndergroundLootSourceIds.some((sourceId) => !daliUndergroundEncounter.sourceIds.includes(sourceId) ||
-    !daliUndergroundSection.sourceIds.includes(sourceId)) ||
-  !daliUndergroundEncounter.sourceIds.includes("ffwiki-skeleton") ||
-  !daliUndergroundSection.sourceIds.includes("ffwiki-skeleton")) {
-  errors.push("Dali underground enemy-loot routes must preserve the temporary access window and Skeleton encounter disagreement.");
+    !daliUndergroundSection.sourceIds.includes(sourceId))) {
+  errors.push("Dali underground enemy-loot routes must preserve the temporary access window for Ghost and Vice without Skeleton.");
 }
 for (const [enemyId, method, slotName, itemId, pathSuffix] of daliUndergroundLootExpectations) {
   const enemy = enemyRecords.find((entry) => entry.id === enemyId);
@@ -7501,8 +7493,6 @@ for (const [enemyId, method, slotName, itemId, pathSuffix] of daliUndergroundLoo
     !path.conditions?.includes("rear door") || !path.conditions.includes("before the factory seals") ||
     !item?.sourceIds.includes("gamefaqs-enemy-list-71891") ||
     (method === "drop" && (!path.conditions.includes("KO defeat") || !path.conditions.includes("conditional"))) ||
-    (enemyId === "enemy.skeleton" && (!path.notes?.includes("source-disputed") || !path.notes.includes("Jegged and EliteGrindLab") ||
-      !path.sourceIds.includes("ffwiki-skeleton") || !enemy?.sourceIds.includes("ffwiki-skeleton"))) ||
     requiredProvenance.some((sourceId) => !path.sourceIds.includes(sourceId)) ||
     daliUndergroundLootSourceIds.some((sourceId) => !path.sourceIds.includes(sourceId) ||
       !enemy?.sourceIds.includes(sourceId) || !daliUndergroundEncounter?.sourceIds.includes(sourceId) ||
@@ -9547,7 +9537,6 @@ const griffinLootEncounterIds = [
   "encounter.outer-continent.forest-pool",
   "encounter.outer-continent.beach-pool",
   "encounter.magdalene-forest.outer-forest-pool",
-  "encounter.magdalene-forest.dead-forest-pool",
   "encounter.fossil-roo.random-pool",
   "encounter.return-to-gaia.outer-continent-world-map",
 ];
@@ -10944,13 +10933,14 @@ for (const teacher of cleyraBlueMagicTeachers) {
 }
 const outerContinentPoolExpectations = [
   { id: "encounter.outer-continent.dirt-pool", chapterId: "disc-2.outer-continent", roster: ["enemy.cactuar", "enemy.goblin-mage", "enemy.griffin", "enemy.zaghnol-b"] },
-  { id: "encounter.outer-continent.grass-pool", chapterId: "disc-2.outer-continent", roster: ["enemy.goblin-mage", "enemy.griffin", "enemy.friendly-ladybird", "enemy.zaghnol-b"] },
+  { id: "encounter.outer-continent.grass-pool", chapterId: "disc-2.outer-continent", roster: ["enemy.goblin-mage", "enemy.griffin", "enemy.zaghnol-b"] },
   { id: "encounter.outer-continent.marsh-pool", chapterId: "disc-2.outer-continent", roster: ["enemy.griffin", "enemy.zaghnol-b"] },
-  { id: "encounter.outer-continent.forest-pool", chapterId: "disc-2.outer-continent", roster: ["enemy.griffin", "enemy.friendly-ladybird", "enemy.zaghnol-b"] },
+  { id: "encounter.outer-continent.forest-pool", chapterId: "disc-2.outer-continent", roster: ["enemy.griffin", "enemy.zaghnol-b"] },
   { id: "encounter.outer-continent.beach-pool", chapterId: "disc-2.outer-continent", roster: ["enemy.griffin", "enemy.zaghnol-b"] },
   { id: "encounter.outer-continent.disc-2-3-beach-pool", chapterId: "disc-2.outer-continent", roster: ["enemy.gigan-octopus", "enemy.whale-zombie"] },
-  { id: "encounter.magdalene-forest.outer-forest-pool", chapterId: "disc-2.magdalene-forest", roster: ["enemy.griffin", "enemy.friendly-ladybird", "enemy.zaghnol-b"] },
-  { id: "encounter.magdalene-forest.dead-forest-pool", chapterId: "disc-2.magdalene-forest", roster: ["enemy.griffin", "enemy.myconid", "enemy.zemzelett"] },
+  { id: "encounter.outer-continent.friendly-ladybird", chapterId: "disc-2.outer-continent", roster: ["enemy.friendly-ladybird"] },
+  { id: "encounter.magdalene-forest.outer-forest-pool", chapterId: "disc-2.magdalene-forest", roster: ["enemy.griffin", "enemy.zaghnol-b"] },
+  { id: "encounter.magdalene-forest.dead-forest-pool", chapterId: "disc-2.magdalene-forest", roster: ["enemy.myconid", "enemy.zemzelett"] },
 ];
 const outerContinentPools = enemyEncounters.filter((encounter) => encounter.chapterId === "disc-2.outer-continent" || encounter.chapterId === "disc-2.magdalene-forest");
 if (outerContinentPools.length !== outerContinentPoolExpectations.length || outerContinentPoolExpectations.some(({ id, chapterId, roster }) => {
@@ -14249,13 +14239,13 @@ if (
     || encounter.sourceFormations.flatMap((formation) => formation.members).some((member) => member.quantity < 1 || member.enemyId.startsWith("enemy.friendly-") || !encounter.formation.some((entry) => entry.enemyId === member.enemyId)))
   || disc12MistPools.some((encounter) => encounter?.formation.some((entry) => !enemyRecords.find((enemy) => enemy.id === entry.enemyId)?.encounterIds.includes(encounter.id)))
   || disc12MistRoster("Gunitas Basin") !== "enemy.goblin,enemy.mu,enemy.python"
-  || disc12MistRoster("Nolrich Heights") !== "enemy.carve-spider,enemy.friendly-mu,enemy.python"
+  || disc12MistRoster("Nolrich Heights") !== "enemy.carve-spider,enemy.python"
   || disc12MistRoster("Eunorus Plains") !== "enemy.hedgehog-pie,enemy.ladybird,enemy.serpion,enemy.vice"
   || disc12MistRoster("Popos Heights") !== "enemy.friendly-garuda,enemy.garuda,enemy.grand-dragon"
   || disc12MistRoster("Daines-horse Basin") !== "enemy.lizard-man,enemy.skeleton,enemy.yeti"
   || disc12MistRoster("Vube Desert") !== "enemy.lizard-man,enemy.nymph,enemy.sand-scorpion,enemy.skeleton"
   || disc12MistRoster("Eesistern Coast") !== "enemy.lizard-man,enemy.nymph,enemy.sand-scorpion,enemy.skeleton"
-  || disc12MistRoster("Bentini Heights") !== "enemy.carve-spider,enemy.friendly-ghost,enemy.ghost,enemy.mandragora,enemy.trick-sparrow"
+  || disc12MistRoster("Bentini Heights") !== "enemy.carve-spider,enemy.ghost,enemy.mandragora,enemy.trick-sparrow"
   || disc12MistPools.some((encounter) => encounter?.formation.some((entry) => entry.enemyId === "enemy.friendly-ladybird"))
   || !sources.find((source) => source.id === "gamefaqs-monster-list-20490")?.notes.includes("[Mst1]")
 ) {

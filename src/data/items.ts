@@ -8352,28 +8352,12 @@ const daliUndergroundLootSlots = [
       { slot: "rare", itemId: "game-item.phoenix-down" },
     ],
   },
-  {
-    enemyId: "enemy.skeleton",
-    enemySlug: "skeleton",
-    enemyName: "Skeleton",
-    steals: [
-      { slot: "common", itemId: "game-item.ore" },
-      { slot: "uncommon", itemId: "game-item.hi-potion" },
-      { slot: "rare", itemId: "game-item.ether" },
-    ],
-    drops: [
-      { slot: "common", itemId: "game-item.potion" },
-      { slot: "uncommon", itemId: "game-item.phoenix-down" },
-    ],
-  },
 ] as const;
 
 const daliUndergroundLootEncounterIds = ["encounter.dali-underground.random-pool"];
-const daliUndergroundLootRouteSources = (enemyId: string) =>
-  enemyId === "enemy.skeleton" ? [...daliUndergroundLootSources, "ffwiki-skeleton"] : daliUndergroundLootSources;
 const daliUndergroundPathSources = (enemyId: string, method: "steal" | "drop", slot: EnemyTableSlot) =>
   repeatableEnemyLootPathSources(
-    daliUndergroundLootRouteSources(enemyId), enemyId, method, slot, daliUndergroundLootEncounterIds,
+    daliUndergroundLootSources, enemyId, method, slot, daliUndergroundLootEncounterIds,
   );
 
 const daliUndergroundRegularLootPaths: ItemAcquisitionPath[] = daliUndergroundLootSlots.flatMap((enemy) => [
@@ -8385,9 +8369,7 @@ const daliUndergroundRegularLootPaths: ItemAcquisitionPath[] = daliUndergroundLo
     quantity: 1,
     availability: "limited-window" as const,
     conditions: `${enemy.enemyName}'s ${entry.slot} steal slot lists this item. The rear door must be open, and the encounter can repeat only before the factory seals; steal success is not guaranteed.`,
-    notes: enemy.enemyId === "enemy.skeleton"
-      ? "Dali Skeleton encounters are source-disputed. Jegged and EliteGrindLab include Skeleton; GameFAQs, Caves of Narshe, and Final Fantasy Wiki omit it. The item slot is from the GameFAQs enemy table, so use this Dali route only if Skeleton appears in the current encounter pool."
-      : "GameFAQs lists this item in the enemy's Dali loot table. A successful Steal takes at most one item per attempt; slot odds are not modeled as guaranteed acquisitions.",
+    notes: "GameFAQs lists this item in the enemy's Dali loot table. A successful Steal takes at most one item per attempt; slot odds are not modeled as guaranteed acquisitions.",
     enemyId: enemy.enemyId,
     enemyLootSlot: entry.slot,
     encounterIds: daliUndergroundLootEncounterIds,
@@ -8401,9 +8383,7 @@ const daliUndergroundRegularLootPaths: ItemAcquisitionPath[] = daliUndergroundLo
     quantity: 1,
     availability: "limited-window" as const,
     conditions: `The rear door must be open. On a KO defeat, ${enemy.enemyName}'s ${entry.slot} drop slot can yield this item before the factory seals; this slot is conditional.`,
-    notes: enemy.enemyId === "enemy.skeleton"
-      ? "Dali Skeleton encounters are source-disputed. Jegged and EliteGrindLab include Skeleton; GameFAQs, Caves of Narshe, and Final Fantasy Wiki omit it. The item slot is from the GameFAQs enemy table, so use this Dali route only if Skeleton appears in the current encounter pool. GameFAQs says non-KO defeats do not award drops."
-      : "GameFAQs lists this item in the enemy's Dali loot table. Its drop slot is conditional, and non-KO defeats do not award drops.",
+    notes: "GameFAQs lists this item in the enemy's Dali loot table. Its drop slot is conditional, and non-KO defeats do not award drops.",
     enemyId: enemy.enemyId,
     enemyLootSlot: entry.slot,
     encounterIds: daliUndergroundLootEncounterIds,
@@ -10697,7 +10677,6 @@ const griffinLootEncounterIds = [
   "encounter.outer-continent.forest-pool",
   "encounter.outer-continent.beach-pool",
   "encounter.magdalene-forest.outer-forest-pool",
-  "encounter.magdalene-forest.dead-forest-pool",
   "encounter.fossil-roo.random-pool",
   "encounter.return-to-gaia.outer-continent-world-map",
 ];

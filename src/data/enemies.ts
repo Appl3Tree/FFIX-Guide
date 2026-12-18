@@ -1353,13 +1353,12 @@ const earlyDaliEncounters: EnemyEncounter[] = [
     formation: [
       { enemyId: "enemy.ghost", quantity: null },
       { enemyId: "enemy.vice", quantity: null },
-      { enemyId: "enemy.skeleton", quantity: null },
     ],
-    sourceIds: [...daliEnemySources, "ffwiki-skeleton"],
+    sourceIds: daliEnemySources,
     objectiveIds: ["disc-1.village-of-dali.underground-treasure-sweep"],
     missableIds: [],
     cutoffIds: [],
-    notes: ["Opening the rear door enables optional random encounters; keeping it shut preserves an encounter-free route. GameFAQs and Caves of Narshe list Ghost and Vice, while Jegged and EliteGrindLab also include Skeleton. Final Fantasy Wiki's search-indexed Skeleton page lists Gizamaluke's Grotto and Vube Desert but not Dali; that omission is conflict evidence, not proof of absence. EliteGrindLab reports formations of Skeleton + Vice or Ghost alone; rates are not modeled."],
+    notes: ["Opening the rear door enables optional random encounters; keeping it shut preserves an encounter-free route. GameFAQs and Caves of Narshe list Ghost and Vice in this optional underground pool; rates are not modeled."],
   },
   {
     id: "encounter.dali.black-waltz-2",
@@ -1719,14 +1718,13 @@ const outerContinentEncounters: EnemyEncounter[] = [
     formation: [
       { enemyId: "enemy.goblin-mage", quantity: null },
       { enemyId: "enemy.griffin", quantity: null },
-      { enemyId: "enemy.friendly-ladybird", quantity: null },
       { enemyId: "enemy.zaghnol-b", quantity: null },
     ],
     sourceIds: outerContinentEncounterSources,
-    objectiveIds: [outerContinentBlueMagicObjectiveId, outerContinentFriendlyLadybugObjectiveId],
+    objectiveIds: [outerContinentBlueMagicObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["Ladybird (F) is the special Friendly Ladybird encounter, not the ordinary Ladybird combat record. The terrain table lists Goblin Mage in one- and two-enemy formations; encounter rates are not modeled."],
+    notes: ["Hostile-only grass terrain pool; Friendly Ladybird is tracked in its own non-hostile encounter. The terrain table lists Goblin Mage in one- and two-enemy formations; encounter rates are not modeled."],
   },
   {
     id: "encounter.outer-continent.marsh-pool",
@@ -1752,14 +1750,13 @@ const outerContinentEncounters: EnemyEncounter[] = [
     kind: "random-pool",
     formation: [
       { enemyId: "enemy.griffin", quantity: null },
-      { enemyId: "enemy.friendly-ladybird", quantity: null },
       { enemyId: "enemy.zaghnol-b", quantity: null },
     ],
     sourceIds: outerContinentEncounterSources,
-    objectiveIds: [outerContinentBlueMagicObjectiveId, outerContinentFriendlyLadybugObjectiveId],
+    objectiveIds: [outerContinentBlueMagicObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["The terrain table lists Griffin, Ladybird (F), and Zaghnol in these world-map forests. The Dead Forest field area is a separate encounter location and is not included."],
+    notes: ["Hostile-only world-map forest pool; Friendly Ladybird is tracked in its own non-hostile encounter. The Dead Forest field area is a separate encounter location and is not included."],
   },
   {
     id: "encounter.outer-continent.beach-pool",
@@ -1794,6 +1791,19 @@ const outerContinentEncounters: EnemyEncounter[] = [
     notes: ["The GameFAQs Monster List [Out1] (Disc II/III) lists Gigan Octopus and Whale Zombie separately at the beach terrain of all three named shores. This is a scoped area roster, not a claim that they appear together in one formation; encounter rates are not published."],
   },
   {
+    id: "encounter.outer-continent.friendly-ladybird",
+    title: "Friendly Ladybird — Outer Continent quest encounter",
+    chapterId: outerContinentChapterId,
+    location: "Forest and grass terrain at Donna Plains, Dyshnose Shores, Kognish Shores, Gegalrich Shores, and Magdalene Forest",
+    kind: "random-pool",
+    formation: [{ enemyId: "enemy.friendly-ladybird", quantity: null }],
+    sourceIds: [...outerContinentEncounterSources],
+    objectiveIds: [outerContinentFriendlyLadybugObjectiveId],
+    missableIds: [],
+    cutoffIds: [],
+    notes: ["Dedicated non-hostile Friendly Creature encounter; give 2 Ore for 20 AP and an Ether."],
+  },
+  {
     id: "encounter.magdalene-forest.outer-forest-pool",
     title: "Magdalene Forest — world-map forest encounters",
     chapterId: magdaleneForestChapterId,
@@ -1801,14 +1811,13 @@ const outerContinentEncounters: EnemyEncounter[] = [
     kind: "random-pool",
     formation: [
       { enemyId: "enemy.griffin", quantity: null },
-      { enemyId: "enemy.friendly-ladybird", quantity: null },
       { enemyId: "enemy.zaghnol-b", quantity: null },
     ],
     sourceIds: outerContinentEncounterSources,
-    objectiveIds: [outerContinentBlueMagicObjectiveId, outerContinentFriendlyLadybugObjectiveId],
+    objectiveIds: [outerContinentBlueMagicObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["This is the Outer Continent world-map forest table for Magdalene Forest. The similarly named Dead Forest is an interior field area with a different roster."],
+    notes: ["Hostile-only Outer Continent world-map forest table for Magdalene Forest; Friendly Ladybird is tracked in its own non-hostile encounter. The similarly named Dead Forest is an interior field area with a different roster."],
   },
 ];
 
@@ -3103,7 +3112,7 @@ const blairsurpassMarshEncounters: EnemyEncounter[] = [
 const disc12MistContinentEncounters: EnemyEncounter[] = [
   disc12MistContinentEncounter({ area: "Gunitas Basin", terrain: "grass and forest", enemyIds: ["enemy.goblin", "enemy.mu", "enemy.python"], chapterId: daliChapterId }),
   disc12MistContinentEncounter({ area: "Melda Plains", terrain: "grass", enemyIds: ["enemy.goblin", "enemy.mu", "enemy.python"], chapterId: daliChapterId }),
-  disc12MistContinentEncounter({ area: "Nolrich Heights", terrain: "mountain and forest", enemyIds: ["enemy.carve-spider", "enemy.python", "enemy.friendly-mu"], chapterId: iceCavernChapterId }),
+  disc12MistContinentEncounter({ area: "Nolrich Heights", terrain: "mountain and forest", enemyIds: ["enemy.carve-spider", "enemy.python"], chapterId: iceCavernChapterId }),
   disc12MistContinentEncounter({ area: "Lindblum Plateau", terrain: "mountain and forest", enemyIds: ["enemy.axe-beak", "enemy.carve-spider", "enemy.bomb"], chapterId: exploringLindblumChapterId }),
   disc12MistContinentEncounter({ area: "Eunorus Plains", terrain: "grass and forest", enemyIds: ["enemy.hedgehog-pie", "enemy.ladybird", "enemy.serpion", "enemy.vice"], chapterId: journeyToBurmeciaChapterId }),
   disc12MistContinentEncounter({ area: "Tuhandra Shores", terrain: "beach and grass", enemyIds: ["enemy.hedgehog-pie", "enemy.ladybird", "enemy.serpion", "enemy.vice"], chapterId: journeyToBurmeciaChapterId }),
@@ -3118,7 +3127,7 @@ const disc12MistContinentEncounters: EnemyEncounter[] = [
   disc12MistContinentEncounter({ area: "Daines-horse Basin", terrain: "grass and dirt", enemyIds: ["enemy.lizard-man", "enemy.skeleton", "enemy.yeti"], chapterId: burmeciaChapterId }),
   disc12MistContinentEncounter({ area: "Vube Desert", terrain: "grass, dirt, and sand", enemyIds: ["enemy.lizard-man", "enemy.nymph", "enemy.skeleton", "enemy.sand-scorpion"], chapterId: journeyToBurmeciaChapterId }),
   disc12MistContinentEncounter({ area: "Eesistern Coast", terrain: "beach and grass", enemyIds: ["enemy.sand-scorpion", "enemy.skeleton", "enemy.lizard-man", "enemy.nymph"], chapterId: summitStationChapterId }),
-  disc12MistContinentEncounter({ area: "Bentini Heights", terrain: "grass, forest, and mountain", enemyIds: ["enemy.carve-spider", "enemy.trick-sparrow", "enemy.friendly-ghost", "enemy.ghost", "enemy.mandragora"], chapterId: summitStationChapterId, specialNote: "The source lists Friendly Ghost across the terrains and ordinary Ghost in the mountain roster; the friendly visitor remains non-hostile." }),
+  disc12MistContinentEncounter({ area: "Bentini Heights", terrain: "grass, forest, and mountain", enemyIds: ["enemy.carve-spider", "enemy.trick-sparrow", "enemy.ghost", "enemy.mandragora"], chapterId: summitStationChapterId, specialNote: "Ordinary Ghost appears in the mountain roster; Friendly Ghost is tracked separately as a non-hostile encounter." }),
 ];
 
 const disc3MistContinentEncounters: EnemyEncounter[] = [
@@ -3593,7 +3602,6 @@ const deadForestEncounters: EnemyEncounter[] = [
     location: "Dead Forest field area on the route to Black Mage Village",
     kind: "random-pool",
     formation: [
-      { enemyId: "enemy.griffin", quantity: null },
       { enemyId: "enemy.myconid", quantity: null },
       { enemyId: "enemy.zemzelett", quantity: null },
     ],
@@ -3601,7 +3609,7 @@ const deadForestEncounters: EnemyEncounter[] = [
     objectiveIds: [outerContinentBlueMagicObjectiveId],
     missableIds: [],
     cutoffIds: [],
-    notes: ["GameFAQs lists Griffin, Myconid, and Zemzelett for the Dead Forest field area, separately from its Magdalene Forest world-map table. No fixed party counts or encounter rates are inferred."],
+    notes: ["GameFAQs lists Myconid and Zemzelett for the Dead Forest field area, separately from its Magdalene Forest world-map table. No fixed party counts or encounter rates are inferred."],
   },
 ];
 
@@ -7390,7 +7398,7 @@ const earlyDaliEnemyRecords: EnemyRecord[] = [
   chapterEnemy({
     id: "enemy.skeleton",
     name: "Skeleton",
-    encounterIds: ["encounter.dali-underground.random-pool", "encounter.gizamaluke-grotto.random-pool", "encounter.burmecia-region.world-map-pool"],
+    encounterIds: ["encounter.gizamaluke-grotto.random-pool", "encounter.burmecia-region.world-map-pool"],
     stats: [
       ...crossCheckedStats([["level", 8], ["HP", 400], ["MP", 293], ["EXP", 104]], [enemyListSourceId, "ffwiki-skeleton"]),
       ...enemyStats([["AP", 1]]),
@@ -8435,7 +8443,7 @@ const outerContinentEnemyRecords: EnemyRecord[] = [
       "encounter.outer-continent.dirt-pool", "encounter.outer-continent.grass-pool",
       "encounter.outer-continent.marsh-pool", "encounter.outer-continent.forest-pool",
       "encounter.outer-continent.beach-pool", "encounter.magdalene-forest.outer-forest-pool",
-      "encounter.magdalene-forest.dead-forest-pool", "encounter.fossil-roo.random-pool",
+      "encounter.fossil-roo.random-pool",
     ],
     stats: crossCheckedStats([["level", 16], ["HP", 1470], ["MP", 602], ["EXP", 1858], ["AP", 2], ["Gil", 602]], griffinStatSources),
     steals: [
@@ -8579,7 +8587,7 @@ const outerContinentEnemyRecords: EnemyRecord[] = [
     kind: "friendly",
     chapterId: outerContinentChapterId,
     versionScope: "PlayStation walkthrough data; the Friendly Creature label and name vary by version. Remastered parity has not been audited.",
-    encounterIds: ["encounter.outer-continent.grass-pool", "encounter.outer-continent.forest-pool", "encounter.magdalene-forest.outer-forest-pool"],
+    encounterIds: ["encounter.outer-continent.friendly-ladybird"],
     stats: [
       ...crossCheckedStats([["level", 6]], ["gamefaqs-monster-list-20490", "ffwiki-ladybug"]),
       { field: "HP", value: 244, sourceIds: ["ffwiki-ladybug", "drslice-friendly-ladybug"], verification: "disputed" },

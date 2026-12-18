@@ -147,8 +147,8 @@ test("key Disc I–IV combat maps surface their area enemy pools on their entry 
   const gunitas = sectionEnemyIds("disc-1.ice-cavern", "gunitas-north-gate-detour");
   assert.ok(gunitas.has("enemy.goblin") && gunitas.has("enemy.mu") && gunitas.has("enemy.python"));
   assert.ok(sectionEnemyIds("disc-1.ice-cavern", "ice-cavern-lower-path").has("enemy.cave-imp"));
-  assert.ok(sectionEnemyIds("disc-1.village-of-dali", "dali-underground-factory").has("enemy.ghost"));
-  assert.ok(!sectionEnemyIds("disc-1.village-of-dali", "dali-underground-factory").has("enemy.mu"));
+  const daliUnderground = sectionEnemyIds("disc-1.village-of-dali", "dali-underground-factory");
+  assert.ok(daliUnderground.has("enemy.ghost") && daliUnderground.has("enemy.vice") && !daliUnderground.has("enemy.skeleton") && !daliUnderground.has("enemy.mu"));
   assert.ok(sectionEnemyIds("disc-1.journey-to-burmecia", "journey-grotto-bells").has("enemy.lamia"));
   assert.ok(sectionEnemyIds("disc-1.journey-to-burmecia", "journey-daines-horse-basin-detours").has("enemy.ironite"));
   assert.ok(sectionEnemyIds("disc-1.burmecia", "burmecia-lower-streets").has("enemy.basilisk"));
@@ -161,6 +161,19 @@ test("key Disc I–IV combat maps surface their area enemy pools on their entry 
   assert.ok(sectionEnemyIds("disc-2.pinnacle-rocks", "pinnacle-rocks-arrival-and-monty").has("enemy.sand-scorpion"));
   assert.ok(sectionEnemyIds("disc-2.journey-to-outer-continent", "fossil-roo-entrance-and-lani").has("enemy.abomination"));
   assert.ok(sectionEnemyIds("disc-2.conde-petie-mountain-path", "conde-petie-mountain-path-first-climb").has("enemy.gnoll"));
+  const outerContinentWorldMap = allInlineBundles["disc-2.outer-continent"].sections["outer-continent-world-map"];
+  assert.ok(outerContinentWorldMap.areaPools.some((pool) => pool.encounterId === "encounter.outer-continent.friendly-ladybird"));
+  for (const poolId of ["encounter.outer-continent.grass-pool", "encounter.outer-continent.forest-pool"]) {
+    const pool = outerContinentWorldMap.areaPools.find((entry) => entry.encounterId === poolId);
+    assert.ok(pool && !pool.enemies.some((enemy) => enemy.enemyId === "enemy.friendly-ladybird"), `${poolId} should not contain enemy.friendly-ladybird`);
+  }
+  const deadForestPool = allInlineBundles["disc-2.magdalene-forest"].sections["magdalene-forest-and-dead-forest"].areaPools.find(
+    (entry) => entry.encounterId === "encounter.magdalene-forest.dead-forest-pool",
+  );
+  assert.ok(deadForestPool);
+  assert.ok(deadForestPool.enemies.some((enemy) => enemy.enemyId === "enemy.myconid"));
+  assert.ok(deadForestPool.enemies.some((enemy) => enemy.enemyId === "enemy.zemzelett"));
+  assert.ok(!deadForestPool.enemies.some((enemy) => enemy.enemyId === "enemy.griffin"));
   const lucidPlains = sectionEnemyIds("disc-2.madain-sari", "madain-sari-arrival");
   assert.ok(lucidPlains.has("enemy.blazer-beetle") && lucidPlains.has("enemy.goblin-mage") && lucidPlains.has("enemy.troll") && lucidPlains.has("enemy.friendly-yeti"));
   assert.ok(sectionEnemyIds("disc-2.iifa-tree", "iifa-tree-outer-seal").has("enemy.zombie"));
