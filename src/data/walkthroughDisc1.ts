@@ -346,7 +346,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
 
           {
             id: "blank-medicine-and-cinna-shop",
-            kind: "pickup",
+            kind: "required",
             text: "Before exiting the wreck, speak with Blank to receive Blank's Medicine. Speak to Cinna and buy supplies if needed: Potions, Phoenix Downs, Antidotes, Eye Drops, and Tents. Cinna's Phoenix Downs are an immediate replacement for the fixed crash-site pickup.",
             detail: "Cinna's five stock items and prices (50, 150, 50, 50, and 800 Gil) are modeled separately from the one-time pickups. Later Dali and other routes preserve the item types after Prima Vista closes. The rank formula awards one point per qualifying opened chest or searched hidden field icon; Rank S requires 340 points (about 75% of all treasures), so a full sweep is not required. It does not separately classify the fixed crash-site pickup or bunk Gil, so those are not counted as confirmed rank points.",
             objectiveIds: ["disc-1.evil-forest.treasure-sweep"],
@@ -411,7 +411,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           },
           {
             id: "plant-brain-drops",
-            kind: "pickup",
+            kind: "required",
             text: "Defeat Plant Brain to receive its guaranteed Phoenix Down. Its Common, Uncommon, and Rare slots list extra Potions, but those drops are chance-based.",
             detail: "GameFAQs lists three Potion slots; Jegged gives three conditional rates (37.5%, 12.5%, and 0.4%) with different rarity labels. The checklist target is only the guaranteed Phoenix Down, and exact slot mapping remains unresolved.",
             objectiveIds: ["disc-1.evil-forest.plant-brain-drops"],
@@ -631,7 +631,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           },
           {
             id: "ice-boss-guaranteed-drops",
-            kind: "pickup",
+            kind: "required",
             text: "Defeat Black Waltz 1, then Sealion, to receive their guaranteed Hi-Potion and Phoenix Down drops.",
             detail: "GameFAQs and Jegged list one guaranteed drop from each enemy. These are separate from the four stealable items and the Phoenix Down chest earlier in the cavern.",
             objectiveIds: ["disc-1.ice-cavern.boss-drops"],
@@ -871,7 +871,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           },
           {
             id: "dali-black-waltz-2-ether-drop",
-            kind: "pickup",
+            kind: "required",
             text: "Defeat Black Waltz 2 to receive its guaranteed Ether drop. Its Common, Uncommon, and Rare slots list three additional Ether copies, but each is chance-based.",
             detail: "GameFAQs and enemy tables list one Always Ether plus three chance-based slots; Caves of Narshe summarizes the reward as Ether ×4, while Jegged lists a single Ether. This checklist target is only the guaranteed copy, and exact extra-drop rates are not established here.",
             objectiveIds: ["disc-1.village-of-dali.black-waltz-2-ether-drop"],
@@ -1394,7 +1394,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           },
           {
             id: "journey-gizamaluke-guaranteed-drop",
-            kind: "pickup",
+            kind: "required",
             text: "After defeating Gizamaluke, collect its guaranteed Tent drop.",
             detail: "The boss's Tent reward is separate from a Tent used to try for Darkness, Silence, or Poison during the fight.",
             objectiveIds: ["disc-1.journey-to-burmecia.gizamaluke-drops"],

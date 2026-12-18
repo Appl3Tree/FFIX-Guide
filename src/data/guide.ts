@@ -153,6 +153,8 @@ export type GameObjective = {
   category: ObjectiveCategory;
   additionalCategories?: ObjectiveCategory[];
   additionalCategoryPlatforms?: Partial<Record<ObjectiveCategory, PlatformChoice[]>>;
+  /** True for mandatory linear story progression or automatic/guaranteed story rewards that belong in walkthrough prose rather than player checkboxes. */
+  mandatoryStory?: boolean;
   sourceIds: string[];
   chapterIds?: string[];
   achievementPlatforms?: PlatformChoice[];
@@ -4142,12 +4144,28 @@ const objectiveRecordsWithAchievementChapters = objectiveRecords.map((objective)
     objectiveRecords.find((record) => record.id === objectiveId)?.chapterIds ?? []);
   return { ...objective, chapterIds: [...new Set([...(achievement.guideChapterIds ?? []), ...sharedObjectiveChapterIds])] };
 });
-export const objectives = objectiveRecordsWithAchievementChapters.map((objective) => ({
-  ...(activeTimeEventGroupIds.has(objective.id) && objective.category !== "side-content"
-    ? { ...objective, additionalCategories: [...new Set<ObjectiveCategory>([...(objective.additionalCategories ?? []), "side-content"])] }
-    : objective),
-  sourceIds: [...new Set(objective.sourceIds)],
-}));
+/** Non-story objectives that are automatic or 100%-guaranteed linear story rewards rather than optional/missable player checkboxes. */
+const mandatoryAutomaticObjectiveIds: Record<string, true> = {
+  "disc-1.evil-forest.plant-brain-drops": true,
+  "disc-1.ice-cavern.boss-drops": true,
+  "disc-1.village-of-dali.black-waltz-2-ether-drop": true,
+  "disc-1.lindblum.kupo-nut": true,
+  "disc-1.lindblum.master-hunter": true,
+  "disc-1.journey-to-burmecia.gizamaluke-drops": true,
+  "disc-2.battle-of-iifa-tree.aquamarine": true,
+  "disc-3.the-home-front.garnet-eidolons": true,
+};
+
+export const objectives = objectiveRecordsWithAchievementChapters.map((objective) => {
+  const isMandatoryStory = objective.category === "story" || mandatoryAutomaticObjectiveIds[objective.id] === true;
+  return {
+    ...(activeTimeEventGroupIds.has(objective.id) && objective.category !== "side-content"
+      ? { ...objective, additionalCategories: [...new Set<ObjectiveCategory>([...(objective.additionalCategories ?? []), "side-content"])] }
+      : objective),
+    ...(isMandatoryStory ? { mandatoryStory: true } : {}),
+    sourceIds: [...new Set(objective.sourceIds)],
+  };
+});
 
 export { missables } from "./missables.ts";
 

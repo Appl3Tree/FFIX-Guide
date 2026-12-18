@@ -138,7 +138,8 @@ const objectiveCategoryDetails: Record<ObjectiveCategory, { label: string; descr
   advanced: { label: "Advanced challenges", description: "Excalibur II and perfect-save objectives." },
 };
 
-const objectiveCategoryOptions = objectiveCategories.map((id) => ({ id, ...objectiveCategoryDetails[id] }));
+const selectableObjectiveCategories = objectiveCategories.filter((id) => id !== "story");
+const objectiveCategoryOptions = selectableObjectiveCategories.map((id) => ({ id, ...objectiveCategoryDetails[id] }));
 
 const routeLabels: Record<RouteChoice, string> = {
   standard: "Standard route",
@@ -1087,7 +1088,8 @@ function Overview({
   )[0];
   const nextMissableAcknowledged = nextMissable ? warningIsAcknowledged(nextMissable, profile) : false;
   const nextMissableState = nextMissable ? missableProgressState(nextMissable, profile) : null;
-  const noCustomCategories = profile.goal === "custom" && profile.customCategories.length === 0;
+  const selectedCustomCategoryCount = selectableObjectiveCategories.filter((id) => profile.customCategories.includes(id)).length;
+  const noCustomCategories = profile.goal === "custom" && selectedCustomCategoryCount === 0;
   const applicableProfileObjectives = useMemo(
     () => objectives.filter((objective) => objectiveAppliesToProfile(objective, profile)),
     [profile],
@@ -1288,7 +1290,7 @@ function Overview({
               </label>)}
             </div>
             <p id="custom-goal-count" className="custom-goal-count" aria-live="polite" aria-atomic="true">
-              {profile.customCategories.length} of {objectiveCategories.length} categories selected · {customObjectiveCount} objective{customObjectiveCount === 1 ? "" : "s"} included.
+              {selectedCustomCategoryCount} of {selectableObjectiveCategories.length} categories selected · {customObjectiveCount} objective{customObjectiveCount === 1 ? "" : "s"} included.
             </p>
             {profile.customCategories.includes("achievement") && profile.platform === "unselected" && <p className="custom-goal-platform-note" role="status">Choose a game version above to include platform-specific achievement criteria. Until then, those criteria and Movie Critic-only scene tracking are excluded. {profile.customCategories.includes("side-content") ? "ATE scenes remain included through Side Content." : "Select Side Content to track ATE scenes independently."}</p>}
             {noCustomCategories && <p className="custom-goal-empty" role="status">No categories are selected, so this profile has no applicable checklist objectives or missable warnings.</p>}

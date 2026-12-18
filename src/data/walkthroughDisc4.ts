@@ -458,7 +458,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           },
           {
             id: "second-iifa-nova-reward",
-            kind: "pickup",
+            kind: "required",
             text: "After the steals are complete, defeat Nova Dragon for its guaranteed Wing Edge (Always) drop. A normal KO may also yield Ether (Common) or Elixir (Uncommon).",
             detail: "The boss encounter does not repeat after victory. Ether and Elixir are conditional drops; no drop rates are inferred. This closes the steal table and the battle-specific chance at Dragon Wrist and Grand Armor.",
             objectiveIds: ["disc-4.second-battle-of-iifa-tree.nova-dragon-steals", "disc-4.second-battle-of-iifa-tree.memoria-entry"],

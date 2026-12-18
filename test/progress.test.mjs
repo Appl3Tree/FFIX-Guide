@@ -53,6 +53,21 @@ test("custom completion categories filter custom goals and leave other goal prof
   assert.equal(objectiveAppliesToProfile(storyObjective, custom), false);
   assert.equal(objectiveAppliesToProfile(excludedGoalObjective, custom), false);
   assert.equal(objectiveAppliesToProfile(storyObjective, { ...custom, goal: "comprehensive" }), true);
+
+  // Mandatory linear story objectives and automatic story rewards never render as checkboxes
+  const mandatoryTicket = objectives.find((entry) => entry.id === "disc-1.alexandria.ticket-booth");
+  assert.equal(mandatoryTicket?.mandatoryStory, true);
+  for (const goal of ["comprehensive", "achievements", "excalibur-ii", "perfect", "custom"]) {
+    assert.equal(objectiveAppliesToProfile(mandatoryTicket, { ...custom, goal }), false);
+  }
+  for (const objective of objectives.filter((entry) => entry.category === "story")) {
+    assert.equal(objective.mandatoryStory, true, `${objective.id} should be marked mandatoryStory`);
+    assert.equal(objectiveAppliesToProfile(objective, { ...custom, goal: "comprehensive" }), false);
+  }
+  // Optional/missable Alexandria objectives remain trackable
+  const optionalTownSweep = objectives.find((entry) => entry.id === "disc-1.alexandria.town-collectibles");
+  assert.equal(optionalTownSweep?.mandatoryStory, undefined);
+  assert.equal(objectiveAppliesToProfile(optionalTownSweep, { ...custom, goal: "comprehensive" }), true);
 });
 
 test("category normalization migrates legacy profiles and preserves selected or empty subsets", () => {

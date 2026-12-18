@@ -1039,9 +1039,10 @@ try {
   const firstTownText = await step1Treasure.textContent() ?? "";
   const step2HasMemorial = await townSection.locator("#step-memorial-square .wt-treasure-item").filter({ hasText: /Memorial Square/i }).count() === 4;
   const step7HasSquarePickups = await townSection.locator("#step-town-square-items .wt-treasure-item").count() === 3;
-  const step8HasTicketCards = await inlineWtPage.locator("#step-ticket-booth .wt-treasure-item").count() === 1;
+  const ticketBoothIsProseOnly = (await inlineWtPage.locator("#step-ticket-booth input[type='checkbox']").count()) === 0
+    && /Ticket Booth/i.test((await inlineWtPage.locator("#step-ticket-booth").textContent()) ?? "");
 
-  const walkingOrderFirst = openingHasGilAndPotion && /Main Street/i.test(firstTownText) && step2HasMemorial && step7HasSquarePickups && step8HasTicketCards && quickPeekHasDetect && townCollectiblesCheckCount === 1;
+  const walkingOrderFirst = openingHasGilAndPotion && /Main Street/i.test(firstTownText) && step2HasMemorial && step7HasSquarePickups && ticketBoothIsProseOnly && quickPeekHasDetect && townCollectiblesCheckCount === 1;
   // Whole-card clickability + Quick-Peek button isolation on inline treasure cards
   const openingGilCard = inlineWtPage.locator("#step-name-zidane .wt-treasure-item").filter({ hasText: /47 Gil/i }).first();
   await openingGilCard.locator(".wt-treasure-loc").click();

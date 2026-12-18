@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { objectives } from "../src/data/guide.ts";
 import { walkthroughChapters } from "../src/data/walkthrough.ts";
 import { enemyEncounters } from "../src/data/enemies.ts";
 import { gameItems, itemAcquisitionPaths } from "../src/data/items.ts";
@@ -273,7 +274,7 @@ test("every treasure, boss/fixed encounter, shop, synthesis hub, and ATE binds t
       }
     }
   }
-  assert.equal(treasureCount, 270 + walkthroughFieldPickups.length);
+  assert.equal(treasureCount, 263 + walkthroughFieldPickups.length);
 
   // Elemental weaknesses, absorbs, and immunities must derive from elemental-weakness / elemental-resistance (never status-vulnerability)
   const bw3Rematch = chapterInlineDisc2["disc-2.journey-to-treno"].sections["journey-treno-black-waltz-3"].bossEncounters
@@ -364,6 +365,7 @@ test("every walkthroughFieldPickups entry is valid and every pickup step across 
   }
 
   const ROLLUP_OBJECTIVE_RE = /\.(?:treasure-sweep|pickups|first-visit-pickups|town-collectibles|ates|movie-critic-ates|blue-magic|quina-blue-magic|four-shrines|shop-stock|updated-shops|chocographs|level-ap-gil|party-and-gate|pandemonium-climax|north-gate-detour|south-gate-pickups|alexandria-ruins|daguerreo-stock|daguerreo-sweep|potions|moogle-letters|mognet-letters|mognet-mail|dragon-gate-shop-stock|moorock-shop-review|auction-house|mount-gulug-sweep|pandemonium-treasures|bran-bal-treasures|terra-treasures|airship-pickups|grotto-hidden-equipment|gizamaluke-bell-route|bloodstones|dali-detour|stellazzio-rewards)$/;
+  const objectiveById = new Map(objectives.map((objective) => [objective.id, objective]));
   const deadPickupSteps = [];
   for (const chapter of walkthroughChapters) {
     const bundle = allInlineBundles[chapter.areaId];
@@ -371,6 +373,7 @@ test("every walkthroughFieldPickups entry is valid and every pickup step across 
     for (const section of chapter.sections) {
       for (const step of section.steps) {
         for (const id of step.objectiveIds ?? []) {
+          if (objectiveById.get(id)?.mandatoryStory) continue;
           if (ROLLUP_OBJECTIVE_RE.test(id)) targetStepByObj.set(id, step.id);
           else if (!targetStepByObj.has(id)) targetStepByObj.set(id, step.id);
         }
@@ -380,7 +383,7 @@ test("every walkthroughFieldPickups entry is valid and every pickup step across 
       const inline = bundle.sections[section.id];
       for (const step of section.steps) {
         if (step.kind !== "pickup") continue;
-        const visibleObjectives = (step.objectiveIds ?? []).filter((id) => targetStepByObj.get(id) === step.id);
+        const visibleObjectives = (step.objectiveIds ?? []).filter((id) => !objectiveById.get(id)?.mandatoryStory && targetStepByObj.get(id) === step.id);
         const stepTreasures = inline.treasures.filter((entry) => entry.stepId === step.id);
         if (visibleObjectives.length === 0 && stepTreasures.length === 0) {
           deadPickupSteps.push(`${chapter.areaId}::${section.id}::${step.id}`);

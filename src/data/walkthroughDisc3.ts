@@ -595,7 +595,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           },
           {
             id: "aftermath-beautiful-potion",
-            kind: "pickup",
+            kind: "required",
             text: "Speak with Alice in the shop plaza and ask about the Beautiful Potion. Check the rebuilt weapon, item, and synthesis shops for upgrades while you are here.",
             detail: "Buying supplies can help reduce your Gil for the later ATE. Keep the three Tantalus hideout Gil chests closed until Give Me My Money has triggered aboard the ship, then make the final under-50-Gil budget before returning the potions to Cid.",
             objectiveIds: ["disc-3.the-aftermath.potions"],
@@ -617,7 +617,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           },
           {
             id: "aftermath-unusual-potion-gil",
-            kind: "pickup",
+            kind: "required",
             text: "Go down the stairs toward the Tantalus Hideout and speak with Cinna to receive the Unusual Potion. Leave the three Gil chests closed until Give Me My Money has triggered aboard the Blue Narciss; return afterward for 1,273 Gil, 970 Gil, and 4,826 Gil.",
             detail: "The three chests contain 7,069 Gil in total, so opening them before the ATE can undo the under-50-Gil setup. GameFAQs explicitly places their collection after the ATE; a return to the hideout remains available during the ship's open-world chapter.",
             objectiveIds: ["disc-3.the-aftermath.potions"],

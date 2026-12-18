@@ -663,11 +663,23 @@ for (const chapterId of guideChapterSequence) {
     }
   }
 
+  // Mandatory linear story Key Items that remain in the item catalog / Reference → Treasures
+  // for lookup, but should not render as optional pickup checkboxes in the Walkthrough.
+  const MANDATORY_STORY_INLINE_TREASURE_PATH_IDS = {
+    "item-path.burmecia.protection-bell": true,
+    "item-path.disc-3.the-aftermath.strange-potion-michaels-studio": true,
+    "item-path.disc-3.forgotten-continent.gulug-stone-oeilvert": true,
+    "item-path.disc-3.ipsens-castle.fire-mirror": true,
+    "item-path.disc-3.ipsens-castle.wind-mirror": true,
+    "item-path.disc-3.ipsens-castle.earth-mirror": true,
+    "item-path.disc-3.ipsens-castle.water-mirror": true,
+  };
+
   // 1. Treasures & field pickups (item paths + Gil / field cards / missing chests) in canonical walking order
   const treasureGroup = treasureGroupsByChapter.get(chapterId);
   const chapterExtraPickups = walkthroughFieldPickups.filter((pickup) => pickup.chapterId === chapterId);
   const placedTreasures = [
-    ...(treasureGroup?.entries ?? []).map((entry) => {
+    ...(treasureGroup?.entries ?? []).filter((entry) => !MANDATORY_STORY_INLINE_TREASURE_PATH_IDS[entry.pathId]).map((entry) => {
       const placement = treasureSectionMap[entry.pathId];
       validateStepPlacement(placement, entry.pathId);
       return {

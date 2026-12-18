@@ -209,17 +209,6 @@ export const walkthroughFieldPickups: WalkthroughFieldPickup[] = [
     location: "Climb the Steeple ladder and pull the bell rope (Hippaul's hidden cards).",
   },
   {
-    id: "disc-1.alexandria.ticket-booth-consolation-cards",
-    chapterId: "disc-1.alexandria",
-    sectionId: "alley-steeple-rooftops",
-    stepId: "ticket-booth",
-    order: 1,
-    itemName: "Goblin, Fang & Skeleton Cards",
-    method: "card",
-    availability: "one-time",
-    location: "Consolation cards given at the Square Ticket Booth when Vivi shows his fake ticket.",
-  },
-  {
     id: "disc-1.alexandria.rooftops-29-gil",
     chapterId: "disc-1.alexandria",
     sectionId: "alley-steeple-rooftops",
@@ -300,18 +289,6 @@ export const walkthroughFieldPickups: WalkthroughFieldPickup[] = [
     method: "gil",
     availability: "one-time",
     location: "Top bunk in Vivi's cabin aboard the Prima Vista wreckage.",
-  },
-  {
-    id: "disc-1.evil-forest.blanks-medicine",
-    chapterId: "disc-1.evil-forest",
-    sectionId: "wreckage-supplies-and-exit",
-    stepId: "blank-medicine-and-cinna-shop",
-    order: 1,
-    itemName: "Blank's Medicine",
-    itemId: "game-item.blanks-medicine",
-    method: "reward",
-    availability: "one-time",
-    location: "Speak with Blank before leaving the Prima Vista wreckage.",
   },
 
   // ── Disc I · Ice Cavern / Observatory Mountain ───────────────────────────
@@ -996,32 +973,6 @@ export const walkthroughFieldPickups: WalkthroughFieldPickup[] = [
     method: "reward",
     availability: "one-time",
     location: "Best reward from Beatrix for assigning all four Knights of Pluto pairs correctly.",
-  },
-
-  // ── Disc III · The Aftermath ─────────────────────────────────────────────
-  {
-    id: "disc-3.the-aftermath.alice-beautiful-potion",
-    chapterId: "disc-3.the-aftermath",
-    sectionId: "aftermath-business-district",
-    stepId: "aftermath-beautiful-potion",
-    order: 1,
-    itemName: "Beautiful Potion",
-    itemId: "game-item.beautiful-potion",
-    method: "reward",
-    availability: "one-time",
-    location: "Speak with Alice in Lindblum's shop plaza.",
-  },
-  {
-    id: "disc-3.the-aftermath.cinna-unusual-potion",
-    chapterId: "disc-3.the-aftermath",
-    sectionId: "aftermath-theater-district",
-    stepId: "aftermath-unusual-potion-gil",
-    order: 1,
-    itemName: "Unusual Potion",
-    itemId: "game-item.unusual-potion",
-    method: "reward",
-    availability: "one-time",
-    location: "Speak with Cinna down the stairs toward Tantalus's Hideout.",
   },
 
   // ── Disc III · On the High Seas ──────────────────────────────────────────
