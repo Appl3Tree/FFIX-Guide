@@ -1656,7 +1656,7 @@ input:checked + .custom-check svg { opacity: 1; }
 .wt-inline-preview { color: var(--ink); font: 500 12.5px var(--sans); flex: 1; min-width: 120px; overflow-wrap: anywhere; }
 
 .wt-inline-enemy-table { display: grid; gap: 6px; padding: 10px 12px 12px; border-top: 1px solid var(--hairline); }
-.wt-enemy-row { display: grid; gap: 5px; padding: 7px 9px; border: 1px solid #e5e3db; border-radius: 6px; background: #fcfbf8; }
+.wt-enemy-row { display: grid; gap: 5px; padding: 7px 9px; border: 1px solid #e5e3db; border-radius: 6px; background: #fcfbf8; cursor: pointer; }
 .wt-enemy-row.done { background: #f2f7f4; border-color: #cfe0d5; }
 .wt-enemy-row.done .wt-enemy-name { text-decoration: line-through; color: #546861; }
 .wt-enemy-row-main { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }

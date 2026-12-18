@@ -2,10 +2,73 @@
 // Verified across all 44 chapters (230 sections) and enforced by test/walkthrough-inline.test.mjs.
 
 export type WalkthroughSectionPlacement = {
+  chapterId?: string;
   sectionId: string;
   stepId?: string;
   order: number;
 };
+
+export type WalkthroughAreaPoolSupplement = {
+  chapterId: string;
+  sectionId: string;
+  encounterId: string;
+  title: string;
+  location: string;
+  enemyIds: string[];
+};
+
+// Verified regular enemies already in src/data/enemies.ts that supplement narrow dungeon/map pools
+// so players see the complete combat roster when entering each map in the Walkthrough.
+export const walkthroughAreaPoolSupplements: WalkthroughAreaPoolSupplement[] = [
+  {
+    chapterId: "disc-2.cleyra",
+    sectionId: "cleyra-trunk",
+    encounterId: "walkthrough.cleyra-trunk.crawler-supplement",
+    title: "Cleyra's Trunk — additional interior encounter",
+    location: "Cleyra's Trunk interior branches",
+    enemyIds: ["enemy.crawler"],
+  },
+  {
+    chapterId: "disc-2.return-to-alexandria",
+    sectionId: "return-alexandria-cage-and-timer",
+    encounterId: "walkthrough.return-to-alexandria.castle-guard-supplement",
+    title: "Alexandria Castle — guard and hound patrols",
+    location: "Alexandria Castle hallways during the timed rescue",
+    enemyIds: ["enemy.bandersnatch"],
+  },
+  {
+    chapterId: "disc-3.on-the-high-seas",
+    sectionId: "high-seas-lanar-island",
+    encounterId: "walkthrough.lanar-island.qus-marsh-toad-supplement",
+    title: "Lanar Island Qu's Marsh — marsh encounters",
+    location: "Qu's Marsh on Lanar Island",
+    enemyIds: ["enemy.gigan-toad-b"],
+  },
+  {
+    chapterId: "disc-3.forgotten-continent",
+    sectionId: "forgotten-continent-landing",
+    encounterId: "walkthrough.blairsurpass.qus-marsh-toad-supplement",
+    title: "Blairsurpass Qu's Marsh — marsh encounters",
+    location: "Qu's Marsh on the Forgotten Continent",
+    enemyIds: ["enemy.gigan-toad-b"],
+  },
+  {
+    chapterId: "disc-3.lost-continent",
+    sectionId: "lost-continent-party-and-field",
+    encounterId: "walkthrough.lost-continent.world-map-supplement",
+    title: "Lost Continent — Mitmakis Ice Field & Gulug Mountains",
+    location: "Snowfields and mountain roads between Mitmakis Ice Field and Esto Gaza",
+    enemyIds: ["enemy.blazer-beetle", "enemy.vepal-green", "enemy.garuda", "enemy.feather-circle"],
+  },
+  {
+    chapterId: "disc-3.portal-to-another-world",
+    sectionId: "portal-terra-route",
+    encounterId: "walkthrough.terra.route-supplement",
+    title: "Terra — path to Bran Bal encounters",
+    location: "Terra bridges, web ladders, and spiral paths before Bran Bal",
+    enemyIds: ["enemy.hecteyes", "enemy.mover-left"],
+  },
+];
 
 export function normalizeWalkthroughShopName(raw: string | undefined, method: string = "shop", chapterId: string = ""): string {
   if (!raw) return method === "auction" ? "Treno Auction House" : method === "mogshop" ? "Mogshop" : "Shop";
@@ -339,7 +402,7 @@ export const encounterSectionMap: Record<string, WalkthroughSectionPlacement> = 
   "encounter.burmecia.type-a-pair": { sectionId: "burmecia-lower-streets", stepId: "burmecia-type-a-pair-loot", order: 2 },
   "encounter.burmecia.suburb.mimic-chest-1": { sectionId: "burmecia-lower-streets", stepId: "burmecia-lower-room-pickups", order: 3 },
   "encounter.burmecia.suburb.mimic-chest-2": { sectionId: "burmecia-lower-streets", stepId: "burmecia-mimic-chest-loot", order: 4 },
-  "encounter.mist-continent-disc-1-2.daines-horse-basin": { sectionId: "burmecia-lower-streets", order: 5 },
+  "encounter.mist-continent-disc-1-2.daines-horse-basin": { chapterId: "disc-1.journey-to-burmecia", sectionId: "journey-daines-horse-basin-detours", order: 12 },
   "encounter.burmecia-region.world-map-pool": { sectionId: "journey-daines-horse-basin-detours", order: 1 },
   "encounter.mist-continent-disc-1-2.eunorus-plains": { sectionId: "journey-daines-horse-basin-detours", order: 2 },
   "encounter.mist-continent-disc-1-2.tuhandra-shores": { sectionId: "journey-daines-horse-basin-detours", order: 3 },
@@ -375,16 +438,16 @@ export const encounterSectionMap: Record<string, WalkthroughSectionPlacement> = 
   "encounter.return-to-alexandria.zorn-thorn": { sectionId: "return-alexandria-zorn-thorn-and-beatrix", stepId: "return-alexandria-zorn-thorn-steals", order: 1 },
   "encounter.return-to-alexandria.beatrix": { sectionId: "return-alexandria-zorn-thorn-and-beatrix", stepId: "return-alexandria-beatrix-steals", order: 2 },
   "encounter.return-to-alexandria.ralvuimago": { sectionId: "return-alexandria-gargan-roo", stepId: "return-alexandria-ralvuimago-steals", order: 1 },
-  "encounter.return-to-alexandria.type-c-escape": { sectionId: "return-alexandria-gargan-roo", order: 2 },
+  "encounter.return-to-alexandria.type-c-escape": { sectionId: "return-alexandria-cage-and-timer", order: 1 },
   "encounter.tantarian.disc-2-library": { sectionId: "return-alexandria-cage-and-timer", stepId: "return-alexandria-tantarian", order: 1 },
   "encounter.tantarian.disc-3-library": { sectionId: "trouble-library-tantarian", stepId: "trouble-tantarian-final-chance", order: 1 },
   "encounter.nolrich-heights.world-map-pool": { sectionId: "exit-and-nolrich-heights", order: 1 },
   "encounter.nolrich-heights.friendly-mu": { sectionId: "exit-and-nolrich-heights", order: 2 },
   "encounter.mist-continent-disc-1-2.nolrich-heights": { sectionId: "exit-and-nolrich-heights", order: 3 },
   "encounter.dali-underground.random-pool": { sectionId: "dali-underground-factory", order: 1 },
-  "encounter.gunitas-basin.world-map-pool": { sectionId: "dali-underground-factory", order: 2 },
-  "encounter.mist-continent-disc-1-2.gunitas-basin": { sectionId: "dali-underground-factory", order: 3 },
-  "encounter.mist-continent-disc-1-2.melda-plains": { sectionId: "dali-underground-factory", order: 4 },
+  "encounter.gunitas-basin.world-map-pool": { chapterId: "disc-1.ice-cavern", sectionId: "gunitas-north-gate-detour", order: 1 },
+  "encounter.mist-continent-disc-1-2.gunitas-basin": { chapterId: "disc-1.ice-cavern", sectionId: "gunitas-north-gate-detour", order: 2 },
+  "encounter.mist-continent-disc-1-2.melda-plains": { chapterId: "disc-1.ice-cavern", sectionId: "gunitas-north-gate-detour", order: 3 },
   "encounter.dali.black-waltz-2": { sectionId: "observatory-and-black-waltz-2", stepId: "dali-black-waltz-2-steals", order: 1 },
   "encounter.cargo-ship.black-waltz-3": { sectionId: "black-waltz-3", stepId: "cargo-ship-black-waltz-3-steals", order: 1 },
   "encounter.treno.griffin-challenge": { sectionId: "treno-griffin-preparation", stepId: "treno-griffin-arena", order: 1 },
@@ -405,7 +468,7 @@ export const encounterSectionMap: Record<string, WalkthroughSectionPlacement> = 
   "encounter.lindblum.festival-random-pool": { sectionId: "lindblum-telescope-festival", order: 1 },
   "encounter.lindblum.festival-zaghnol": { sectionId: "lindblum-telescope-festival", stepId: "lindblum-festival-zaghnol", order: 2 },
   "encounter.qus-marsh.disc-1-interior-pool": { sectionId: "explore-qs-marsh", order: 1 },
-  "encounter.qus-marsh.outer-continent-disc-ii-pool": { sectionId: "fossil-roo-point-of-no-return", order: 1 },
+  "encounter.qus-marsh.outer-continent-disc-ii-pool": { chapterId: "disc-2.outer-continent", sectionId: "outer-continent-world-map", order: 7 },
   "encounter.qus-marsh.quale-99-frogs": { sectionId: "gaia-return-world-map-sidequests", stepId: "gaia-return-frog-catching", order: 1 },
   "encounter.mist-continent-disc-4.gunitas-basin": { sectionId: "gaia-return-world-map-sidequests", order: 2 },
   "encounter.mist-continent-disc-4.melda-plains": { sectionId: "gaia-return-world-map-sidequests", order: 3 },
@@ -475,21 +538,21 @@ export const encounterSectionMap: Record<string, WalkthroughSectionPlacement> = 
   "encounter.forgotten-continent.seaways-forest-pool": { sectionId: "forgotten-continent-landing", order: 25 },
   "encounter.blairsurpass.qus-marsh.anemone-opportunity": { sectionId: "forgotten-continent-landing", order: 26 },
   "encounter.oeilvert.ark": { sectionId: "oeilvert-ark-preparation", stepId: "oeilvert-ark-battle", order: 1 },
-  "encounter.conde-petie-mountain-path.random-pool": { sectionId: "mountain-path-hilgigars-and-stones", order: 1 },
-  "encounter.conde-petie-mountain-path.hilgigars": { sectionId: "mountain-path-hilgigars-and-stones", stepId: "mountain-path-hilgigars-boss", order: 2 },
-  "encounter.conde-petie-mountain-path.lucid-plains-pool": { sectionId: "mountain-path-hilgigars-and-stones", order: 3 },
-  "encounter.conde-petie-mountain-path.friendly-yeti": { sectionId: "mountain-path-hilgigars-and-stones", order: 4 },
+  "encounter.conde-petie-mountain-path.random-pool": { sectionId: "conde-petie-mountain-path-first-climb", order: 1 },
+  "encounter.conde-petie-mountain-path.hilgigars": { sectionId: "mountain-path-hilgigars-and-stones", stepId: "mountain-path-hilgigars-boss", order: 1 },
+  "encounter.conde-petie-mountain-path.lucid-plains-pool": { chapterId: "disc-2.madain-sari", sectionId: "madain-sari-arrival", order: 1 },
+  "encounter.conde-petie-mountain-path.friendly-yeti": { chapterId: "disc-2.madain-sari", sectionId: "madain-sari-arrival", order: 2 },
   "encounter.journey-to-iifa-tree.pualei-plains-pool": { sectionId: "journey-iifa-mountain-path-return", order: 1 },
   "encounter.journey-to-iifa-tree.friendly-nymph": { sectionId: "journey-iifa-mountain-path-return", order: 2 },
-  "encounter.madain-sari.banyano-shores-pool": { sectionId: "madain-sari-arrival", order: 1 },
-  "encounter.picking-up-trail.kiera-desert-sand-pool": { sectionId: "trail-black-mage-village", order: 1 },
-  "encounter.picking-up-trail.antlion-wrong-sandpit": { sectionId: "trail-sinkhole-and-party-split", stepId: "trail-enter-correct-sinkhole", order: 1 },
+  "encounter.madain-sari.banyano-shores-pool": { sectionId: "madain-sari-arrival", order: 3 },
+  "encounter.picking-up-trail.kiera-desert-sand-pool": { sectionId: "trail-sinkhole-and-party-split", order: 1 },
+  "encounter.picking-up-trail.antlion-wrong-sandpit": { sectionId: "trail-sinkhole-and-party-split", stepId: "trail-enter-correct-sinkhole", order: 2 },
   "encounter.desert-palace.random-pool": { sectionId: "desert-palace-cid-and-mogshop", order: 1 },
   "encounter.desert-palace.valia-pira": { sectionId: "desert-palace-valia-pira-and-exit", stepId: "desert-palace-valia-pira-battle", order: 1 },
-  "encounter.ipsens-castle.initial-area-pool": { sectionId: "ipsens-enemies-and-blue-magic", order: 1 },
-  "encounter.ipsens-castle.stairwell-lift-pool": { sectionId: "ipsens-enemies-and-blue-magic", order: 2 },
-  "encounter.ipsens-castle.mural-room-pool": { sectionId: "ipsens-enemies-and-blue-magic", order: 3 },
-  "encounter.ipsens-castle.treasure-hunting-pool": { sectionId: "ipsens-enemies-and-blue-magic", order: 4 },
+  "encounter.ipsens-castle.initial-area-pool": { sectionId: "ipsens-entrance-and-kumool", order: 1 },
+  "encounter.ipsens-castle.stairwell-lift-pool": { sectionId: "ipsens-stairwell-and-fresco", order: 1 },
+  "encounter.ipsens-castle.mural-room-pool": { sectionId: "ipsens-mirrors-and-taharka", order: 1 },
+  "encounter.ipsens-castle.treasure-hunting-pool": { sectionId: "ipsens-post-boss-treasures", order: 1 },
   "encounter.ipsens-castle.taharka": { sectionId: "ipsens-mirrors-and-taharka", stepId: "ipsens-taharka", order: 1 },
   "encounter.breaking-the-seal.earth-guardian": { sectionId: "breaking-seal-earth-guardian", stepId: "breaking-seal-earth-guardian-steals", order: 1 },
   "encounter.pinnacle-rocks.random-pool": { sectionId: "pinnacle-rocks-arrival-and-monty", order: 1 },
@@ -540,7 +603,7 @@ export const encounterSectionMap: Record<string, WalkthroughSectionPlacement> = 
   "encounter.pandemonium.fixed-abadon": { sectionId: "portal-pandemonium-mind-control", stepId: "portal-pandemonium-abadon", order: 2 },
   "encounter.pandemonium.fixed-shell-dragon": { sectionId: "portal-pandemonium-mind-control", stepId: "portal-pandemonium-shell-dragon", order: 3 },
   "encounter.pandemonium.mover-trio": { sectionId: "portal-pandemonium-mind-control", order: 4 },
-  "encounter.pandemonium.random-pool": { sectionId: "portal-pandemonium-maze-treasures", order: 1 },
+  "encounter.pandemonium.random-pool": { sectionId: "portal-pandemonium-orbs-elevator", order: 1 },
   "encounter.pandemonium.silver-dragon": { sectionId: "portal-pandemonium-final-bosses", stepId: "portal-pandemonium-silver-dragon", order: 1 },
   "encounter.pandemonium.garland": { sectionId: "portal-pandemonium-final-bosses", stepId: "portal-pandemonium-garland", order: 2 },
   "encounter.pandemonium.kuja": { sectionId: "portal-pandemonium-final-bosses", stepId: "portal-pandemonium-kuja", order: 3 },
@@ -562,13 +625,13 @@ export const encounterSectionMap: Record<string, WalkthroughSectionPlacement> = 
   "encounter.memoria.tiamat-crystal-world": { sectionId: "memoria-crystal-world-and-deathguise", order: 1 },
   "encounter.memoria.guardian-reanimation-pool": { sectionId: "memoria-crystal-world-and-deathguise", order: 2 },
   "encounter.memoria.deathguise": { sectionId: "memoria-crystal-world-and-deathguise", stepId: "memoria-deathguise-steals", order: 3 },
-  "encounter.memoria.main-and-late-enemy-pool": { sectionId: "memoria-gate-to-space-and-lich", order: 1 },
+  "encounter.memoria.main-and-late-enemy-pool": { sectionId: "memoria-entrance-and-weapons", order: 1 },
   "encounter.memoria.lich": { sectionId: "memoria-gate-to-space-and-lich", stepId: "memoria-lich-steals", order: 2 },
   "encounter.memoria.kraken": { sectionId: "memoria-kraken", stepId: "memoria-kraken-steals", order: 1 },
   "encounter.final-preparations.ozma": { sectionId: "final-preparations-ozma", stepId: "final-preparations-ozma-battle", order: 1 },
   "encounter.final-battle.trance-kuja": { sectionId: "final-battle-trance-kuja", stepId: "final-battle-kuja-steals", order: 1 },
   "encounter.final-battle.necron": { sectionId: "final-battle-necron", stepId: "final-battle-necron-strategy", order: 1 },
-  "encounter.oeilvert.epitaph-pool": { sectionId: "oeilvert-planetarium-and-light-route", order: 1 },
+  "encounter.oeilvert.epitaph-pool": { sectionId: "oeilvert-first-room-and-moogle-room", order: 1 },
   "encounter.aerial-exploration.vile-island-yan-pool": { sectionId: "aerial-friendly-yan", order: 1 },
   "encounter.aerial-exploration.vile-island-friendly-yan": { sectionId: "aerial-friendly-yan", stepId: "aerial-yan-prerequisite", order: 2 },
   "encounter.portal-to-another-world.ring-leader-pool": { sectionId: "portal-terra-route", order: 1 },

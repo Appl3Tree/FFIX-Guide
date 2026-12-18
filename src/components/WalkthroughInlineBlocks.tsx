@@ -79,7 +79,6 @@ export function InlineAreaEnemiesBlock({ pools, isMarked, onToggleMark, onPeekIt
   onToggleMark: (markId: string) => void;
   onPeekItem?: (itemName: string) => void;
 }) {
-  if (pools.length === 0) return null;
   const uniqueById = new Map<string, InlineAreaEnemyPool["enemies"][number]>();
   for (const pool of pools) {
     for (const enemy of pool.enemies) {
@@ -87,13 +86,20 @@ export function InlineAreaEnemiesBlock({ pools, isMarked, onToggleMark, onPeekIt
     }
   }
   const enemies = [...uniqueById.values()];
+  // Open by default for focused dungeon/route enemy lists so players immediately see what they'll fight
+  // upon entering a new map; keep massive multi-region world-map rosters (>12 enemies) collapsible.
+  const [isOpen, setIsOpen] = useState(() => enemies.length <= 12);
   if (enemies.length === 0) return null;
   const previewNames = enemies.slice(0, 6).map((enemy) => enemy.name).join(", ");
   const extraCount = enemies.length > 6 ? ` +${enemies.length - 6} more` : "";
   const markedCount = enemies.filter((enemy) => isMarked(enemy.markId)).length;
 
   return (
-    <details className="wt-inline-collapsible wt-inline-enemies">
+    <details
+      className="wt-inline-collapsible wt-inline-enemies"
+      open={isOpen}
+      onToggle={(event) => setIsOpen(event.currentTarget.open)}
+    >
       <summary className="wt-inline-collapsible-summary">
         <span className="wt-inline-kicker">Area Enemies</span>
         <span className="wt-inline-preview">{previewNames}{extraCount}</span>
@@ -103,7 +109,12 @@ export function InlineAreaEnemiesBlock({ pools, isMarked, onToggleMark, onPeekIt
         {enemies.map((enemy) => {
           const seen = isMarked(enemy.markId);
           return (
-            <div className={seen ? "wt-enemy-row done" : "wt-enemy-row"} key={enemy.enemyId} role="listitem">
+            <div
+              className={seen ? "wt-enemy-row done" : "wt-enemy-row"}
+              key={enemy.enemyId}
+              role="listitem"
+              onClick={(event) => handleChecklistCardClick(event, enemy.markId, onToggleMark)}
+            >
               <div className="wt-enemy-row-main">
                 <label className="wt-inline-check-label">
                   <input type="checkbox" checked={seen} onChange={() => onToggleMark(enemy.markId)} />
@@ -115,6 +126,8 @@ export function InlineAreaEnemiesBlock({ pools, isMarked, onToggleMark, onPeekIt
                   {enemy.hp ? <span className="wt-stat-chip">HP {enemy.hp}</span> : null}
                   {enemy.ap ? <span className="wt-stat-chip">AP {enemy.ap}</span> : null}
                   {enemy.weaknesses.length > 0 ? <span className="wt-stat-chip wt-stat-weak">Weak: {enemy.weaknesses.slice(0, 3).join(", ")}</span> : null}
+                  {enemy.absorbs && enemy.absorbs.length > 0 ? <span className="wt-stat-chip wt-stat-absorb">Absorbs: {enemy.absorbs.join(", ")}</span> : null}
+                  {enemy.immunities && enemy.immunities.length > 0 ? <span className="wt-stat-chip wt-stat-absorb">Null: {enemy.immunities.join(", ")}</span> : null}
                   {enemy.blueMagic.length > 0 ? <span className="wt-stat-chip wt-stat-blue">Eat: {enemy.blueMagic.join(", ")}</span> : null}
                 </div>
               </div>

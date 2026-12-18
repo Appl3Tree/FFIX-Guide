@@ -46,8 +46,9 @@ test("every walkthrough treasure, encounter, shop, synthesis hub, and ATE maps e
   for (const encounter of enemyEncounters) {
     const placement = encounterSectionMap[encounter.id];
     assert.ok(placement, `Missing encounter section placement for ${encounter.id}`);
-    const chapter = chapterMap.get(encounter.chapterId);
-    assert.ok(chapter?.sections.some((section) => section.id === placement.sectionId), `Invalid section ${placement.sectionId} for ${encounter.id}`);
+    const targetChapterId = placement.chapterId ?? encounter.chapterId;
+    const chapter = chapterMap.get(targetChapterId);
+    assert.ok(chapter?.sections.some((section) => section.id === placement.sectionId), `Invalid section ${placement.sectionId} in ${targetChapterId} for ${encounter.id}`);
   }
 
   const shopKeys = new Set(
@@ -119,6 +120,10 @@ test("section-indexed inline bundles preserve exact room-by-room and encounter-o
 
   // Memoria: Maliris -> Tiamat -> Hades + Master Synthesist -> Kraken -> Lich -> Deathguise
   const memoria = allInlineBundles["disc-4.memoria"];
+  assert.ok(
+    memoria.sections["memoria-entrance-and-weapons"].areaPools.some((pool) => pool.encounterId === "encounter.memoria.main-and-late-enemy-pool"),
+    "Memoria main enemy pool must appear on Part 1 Entrance",
+  );
   assert.equal(memoria.sections["memoria-maliris"].bossEncounters[0]?.encounterId, "encounter.memoria.maliris");
   assert.equal(memoria.sections["memoria-entrance-and-weapons"].treasures.some((entry) => entry.itemName === "The Tower"), true);
   assert.equal(memoria.sections["memoria-past-and-recollection"].treasures.some((entry) => entry.itemName === "Rune Claws"), true);
@@ -128,6 +133,55 @@ test("section-indexed inline bundles preserve exact room-by-room and encounter-o
   assert.equal(memoria.sections["memoria-kraken"].bossEncounters[0]?.encounterId, "encounter.memoria.kraken");
   assert.equal(memoria.sections["memoria-gate-to-space-and-lich"].bossEncounters[0]?.encounterId, "encounter.memoria.lich");
   assert.equal(memoria.sections["memoria-crystal-world-and-deathguise"].bossEncounters[0]?.encounterId, "encounter.memoria.deathguise");
+});
+
+test("every combat map and dungeon surfaces its area enemy pool on its entry section", () => {
+  const sectionEnemyIds = (chapterId, sectionId) => {
+    const bundle = allInlineBundles[chapterId]?.sections?.[sectionId];
+    assert.ok(bundle, `Missing section bundle ${chapterId}::${sectionId}`);
+    return new Set(bundle.areaPools.flatMap((pool) => pool.enemies.map((enemy) => enemy.enemyId)));
+  };
+
+  // Disc I
+  assert.ok(sectionEnemyIds("disc-1.evil-forest", "forest-path-monty").has("enemy.goblin"));
+  const gunitas = sectionEnemyIds("disc-1.ice-cavern", "gunitas-north-gate-detour");
+  assert.ok(gunitas.has("enemy.goblin") && gunitas.has("enemy.mu") && gunitas.has("enemy.python"));
+  assert.ok(sectionEnemyIds("disc-1.ice-cavern", "ice-cavern-lower-path").has("enemy.cave-imp"));
+  assert.ok(sectionEnemyIds("disc-1.village-of-dali", "dali-underground-factory").has("enemy.ghost"));
+  assert.ok(!sectionEnemyIds("disc-1.village-of-dali", "dali-underground-factory").has("enemy.mu"));
+  assert.ok(sectionEnemyIds("disc-1.journey-to-burmecia", "journey-grotto-bells").has("enemy.lamia"));
+  assert.ok(sectionEnemyIds("disc-1.journey-to-burmecia", "journey-daines-horse-basin-detours").has("enemy.ironite"));
+  assert.ok(sectionEnemyIds("disc-1.burmecia", "burmecia-lower-streets").has("enemy.basilisk"));
+
+  // Disc II
+  const cleyraTrunk = sectionEnemyIds("disc-2.cleyra", "cleyra-trunk");
+  assert.ok(cleyraTrunk.has("enemy.dragonfly") && cleyraTrunk.has("enemy.crawler"));
+  const alexRescue = sectionEnemyIds("disc-2.return-to-alexandria", "return-alexandria-cage-and-timer");
+  assert.ok(alexRescue.has("enemy.type-c") && alexRescue.has("enemy.bandersnatch"));
+  assert.ok(sectionEnemyIds("disc-2.pinnacle-rocks", "pinnacle-rocks-arrival-and-monty").has("enemy.sand-scorpion"));
+  assert.ok(sectionEnemyIds("disc-2.journey-to-outer-continent", "fossil-roo-entrance-and-lani").has("enemy.abomination"));
+  assert.ok(sectionEnemyIds("disc-2.conde-petie-mountain-path", "conde-petie-mountain-path-first-climb").has("enemy.gnoll"));
+  const lucidPlains = sectionEnemyIds("disc-2.madain-sari", "madain-sari-arrival");
+  assert.ok(lucidPlains.has("enemy.blazer-beetle") && lucidPlains.has("enemy.goblin-mage") && lucidPlains.has("enemy.troll") && lucidPlains.has("enemy.friendly-yeti"));
+  assert.ok(sectionEnemyIds("disc-2.iifa-tree", "iifa-tree-outer-seal").has("enemy.zombie"));
+
+  // Disc III
+  assert.ok(sectionEnemyIds("disc-3.picking-up-the-trail", "trail-sinkhole-and-party-split").has("enemy.land-worm"));
+  assert.ok(sectionEnemyIds("disc-3.forgotten-continent", "oeilvert-first-room-and-moogle-room").has("enemy.epitaph"));
+  assert.ok(sectionEnemyIds("disc-3.desert-palace", "desert-palace-cid-and-mogshop").has("enemy.torama"));
+  const lostContinent = sectionEnemyIds("disc-3.lost-continent", "lost-continent-party-and-field");
+  assert.ok(lostContinent.has("enemy.feather-circle") && lostContinent.has("enemy.blazer-beetle") && lostContinent.has("enemy.vepal-green") && lostContinent.has("enemy.garuda"));
+  assert.ok(sectionEnemyIds("disc-3.lost-continent", "lost-continent-gulug-upper-level").has("enemy.grenade"));
+  assert.ok(sectionEnemyIds("disc-3.ipsens-castle", "ipsens-entrance-and-kumool").has("enemy.agares"));
+  assert.ok(sectionEnemyIds("disc-3.ipsens-castle", "ipsens-stairwell-and-fresco").has("enemy.tonberry"));
+  const terra = sectionEnemyIds("disc-3.portal-to-another-world", "portal-terra-route");
+  assert.ok(terra.has("enemy.ring-leader") && terra.has("enemy.hecteyes") && terra.has("enemy.mover-left"));
+  assert.ok(sectionEnemyIds("disc-3.portal-to-another-world", "portal-pandemonium-orbs-elevator").has("enemy.malboro-pandemonium"));
+
+  // Disc IV
+  const memoriaEntrance = sectionEnemyIds("disc-4.memoria", "memoria-entrance-and-weapons");
+  assert.ok(memoriaEntrance.has("enemy.memoria-ash") && memoriaEntrance.has("enemy.memoria-chimera") && memoriaEntrance.has("enemy.memoria-stilva"));
+  assert.ok(sectionEnemyIds("disc-4.memoria", "memoria-crystal-world-and-deathguise").has("enemy.tiamat-crystal-world"));
 });
 
 test("every treasure, boss/fixed encounter, shop, synthesis hub, and ATE binds to a real stepId inside its section", () => {

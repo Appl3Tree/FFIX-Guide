@@ -30,6 +30,7 @@ import {
   shopSectionMap,
   synthesisSectionMap,
   treasureSectionMap,
+  walkthroughAreaPoolSupplements,
 } from "../src/data/walkthroughSectionMap.ts";
 import { walkthroughFieldPickups } from "../src/data/walkthroughFieldPickups.ts";
 
@@ -713,7 +714,7 @@ for (const chapterId of guideChapterSequence) {
 
   // 2. Boss/fixed encounters & area random pools in canonical encounter order
   const chapterEncounters = enemyEncounters
-    .filter((encounter) => encounter.chapterId === chapterId)
+    .filter((encounter) => (encounterSectionMap[encounter.id]?.chapterId ?? encounter.chapterId) === chapterId)
     .map((encounter) => {
       const placement = encounterSectionMap[encounter.id];
       if (!placement || !validSectionIds.has(placement.sectionId)) {
@@ -754,6 +755,24 @@ for (const chapterId of guideChapterSequence) {
         enemies: formationEnemies.map((enemy) => buildInlineEnemy(enemy, chapterId, false)),
       });
     }
+  }
+
+  for (const supplement of walkthroughAreaPoolSupplements) {
+    if (supplement.chapterId !== chapterId) continue;
+    if (!validSectionIds.has(supplement.sectionId)) {
+      throw new Error(`Invalid area pool supplement section ${supplement.sectionId} in ${chapterId}`);
+    }
+    const supplementEnemies = supplement.enemyIds
+      .map((id) => enemyById.get(id))
+      .filter(Boolean);
+    if (supplementEnemies.length === 0) continue;
+    for (const enemy of supplementEnemies) uniqueAreaEnemyIds.add(enemy.id);
+    sections[supplement.sectionId].areaPools.push({
+      encounterId: supplement.encounterId,
+      title: formatPlayerLabel(supplement.title),
+      location: formatPlayerText(supplement.location),
+      enemies: supplementEnemies.map((enemy) => buildInlineEnemy(enemy, chapterId, false)),
+    });
   }
 
   // 3. Normalized & deduplicated Shops / Mogshops / Auction

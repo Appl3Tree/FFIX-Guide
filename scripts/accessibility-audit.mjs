@@ -1044,12 +1044,12 @@ try {
   await inlineWtPage.locator(".qpeek-dialog").waitFor({ state: "hidden" });
   await step1Treasure.locator(".wt-treasure-loc").click();
   const treasureChecked = wholeCardChecked && peekDidNotToggleCard && (await step1Treasure.locator("input[type='checkbox']").isChecked());
-  // Switch to Evil Forest: verify inline ATE box + Area Enemies collapsible bar
+  // Switch to Evil Forest: verify inline ATE box + Area Enemies already open by default on map entry
   await inlineWtPage.locator(".wt-chapter-pill").filter({ hasText: "Evil Forest" }).click();
   await inlineWtPage.locator(".wt-inline-ates").first().waitFor({ state: "visible" });
   const ateCount = await inlineWtPage.locator(".wt-inline-ates .wt-ate-row").count();
-  await inlineWtPage.locator(".wt-inline-enemies > summary").first().click();
-  const areaEnemyRows = await inlineWtPage.locator(".wt-inline-enemies .wt-enemy-row").count();
+  await inlineWtPage.locator(".wt-inline-enemies[open] .wt-enemy-row").first().waitFor({ state: "visible" });
+  const areaEnemyRows = await inlineWtPage.locator(".wt-inline-enemies[open] .wt-enemy-row").count();
   // Switch to Lindblum: verify single merged Dragoo's Weapon Shop + Torres' Synthesis Shop inline collapsibles
   await inlineWtPage.locator(".wt-chapter-pill").filter({ hasText: /^06\s*Lindblum$/ }).click();
   const businessSection = inlineWtPage.locator(".walkthrough-section").filter({ hasText: "Business District" }).first();
