@@ -138,7 +138,7 @@ export const PLAYER_PREPARATION_BY_SECTION: Record<string, PlayerPreparationCopy
     suggestedLevel: "Lv. 35+",
     profile: "Meltigemini bombards the party with Poison, Venom, and Viral Smoke (which inflicts Virus and blocks EXP/AP).",
     grinding: "Around Lv. 35+ is a comfortable cushion if Mount Gulug feels rough, though status preparation is the main factor.",
-    setup: "Pick your three companions alongside forced Eiko (Vivi steps out). Equip Antibody to block Poison and Venom, and carry Vaccines for Virus. Keep Eiko ready to heal (or Quina's White Wind), add Shell or Regen, and slot Devil Killer on physical attackers. Mini drastically reduces Meltigemini's damage if it lands. Stick to Holy or non-elemental damage, and steal the Golden Hairpin while the party is stable.",
+    setup: "Pick your three companions alongside forced Eiko (Vivi steps out). Equip Antibody to block Poison and Venom, and carry Vaccines for Virus. Keep Eiko ready to heal (or Quina's White Wind), add Shell or Regen, and slot Devil Killer on physical attackers. Mini drastically reduces Meltigemini's damage if it lands. Stick to Holy or non-elemental damage; Zidane can steal Vaccine, Golden Hairpin, and Demon's Vest while the party is stable.",
   },
   "aerial-treno-amdusias-preparation": {
     profile: "An optional one-time Disc III Weapon Shop arena duel that closes permanently once you fly to Shimmering Island.",

@@ -365,8 +365,13 @@ function App() {
     };
   }, []);
 
-  const navigate = (nextView: View) => {
+  const navigate = (nextView: View, query?: string) => {
     if (mobileNavOpen) mobileCloseFocusTargetRef.current = "main";
+    if (nextView === "missables" && query) {
+      setMissablesFilterRequest((current) => ({ query, nonce: (current?.nonce ?? 0) + 1 }));
+    } else if (nextView === "achievements" && query) {
+      setAchievementsFilterRequest((current) => ({ query, nonce: (current?.nonce ?? 0) + 1 }));
+    }
     setView(nextView);
     setMobileNavOpen(false);
     setSearchOpen(false);

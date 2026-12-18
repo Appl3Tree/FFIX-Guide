@@ -40,7 +40,15 @@ export function FrogCatchReference({ profile, onToggleObjective, onOpenChapter, 
       {profileRewards.map((reward) => {
         const complete = isObjectiveComplete(reward.objectiveId);
         const chapter = chapterById.get(reward.chapterId);
-        return <li className="frog-catching-reward" key={reward.objectiveId}>
+        return <li
+          className="frog-catching-reward"
+          key={reward.objectiveId}
+          onClick={(event) => {
+            if (event.target instanceof Element && event.target.closest("button, a, input, label, summary, .frog-catching-reward-details")) return;
+            if (window.getSelection()?.toString()) return;
+            onToggleObjective(reward.objectiveId);
+          }}
+        >
           <label className="frog-catching-reward-toggle">
             <input
               type="checkbox"

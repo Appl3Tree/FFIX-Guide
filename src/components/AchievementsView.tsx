@@ -134,13 +134,21 @@ export function AchievementsView({ profile, platform, onPlatformChange, onToggle
             const ateMarkedCount = isMovieCritic ? movieCriticEligibleEvents.filter((event) => profile.marks[event.objectiveId]?.complete === true).length : 0;
             const controlId = `${activeCatalog.id}-achievement-${achievement.id}`;
             const chapterLink = (area: GuideArea) => <button type="button" key={area.id} onClick={() => onOpenChapter(area.id)} aria-label={`Open ${area.title} walkthrough`}><BookOpen size={12} aria-hidden="true" /> {area.title}</button>;
-            return <div className={`achievement-entry ${done ? "achievement-entry-done" : ""}`} key={achievement.id}>
+            return <div
+              className={`achievement-entry ${done ? "achievement-entry-done" : ""}`}
+              key={achievement.id}
+              onClick={(event) => {
+                if (event.target instanceof Element && event.target.closest("button, a, input, label, summary, .achievement-guide-links, .achievement-guide-context")) return;
+                if (window.getSelection()?.toString()) return;
+                onToggle(achievement.objectiveId);
+              }}
+            >
               <label className="achievement-entry-control" htmlFor={controlId}>
                 <input id={controlId} type="checkbox" checked={done} onChange={() => onToggle(achievement.objectiveId)} aria-label={`${done ? "Unmark" : "Mark"} ${achievement.name} unlocked`} />
                 <span className="custom-check" aria-hidden="true"><Check size={12} /></span>
               </label>
               <label className="achievement-entry-copy" htmlFor={controlId}><strong>{achievement.name}</strong><small>{achievement.criteria}</small></label>
-              <span className="achievement-entry-state">{done ? "Unlocked" : "Not marked"}</span>
+              <label className="achievement-entry-state" htmlFor={controlId}>{done ? "Unlocked" : "Not marked"}</label>
               {linkedAreas.length === 1 && <div className="achievement-guide-links">{chapterLink(linkedAreas[0])}</div>}
               {linkedAreas.length > 1 && <details className="achievement-guide-links"><summary>Guide sections · {linkedAreas.length}</summary><div>{linkedAreas.map(chapterLink)}</div></details>}
               {(achievement.guideNote || linkedMissables.length > 0 || isMovieCritic || statusChecklist.length > 0) && <div className="achievement-guide-context">

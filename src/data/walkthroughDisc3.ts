@@ -39,7 +39,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "home-front-hippaul-race",
             kind: "cutoff",
-            text: "Before entering the mini-theater or agreeing to see Ruby's play, speak to Hippolady on Main Street and race Hippaul until he reaches level 80. The prizes arrive every ten levels: seven cards from levels 10–70, then the Athlete Queen Key Item at level 80.",
+            text: "Before entering the mini-theater or agreeing to see Ruby's play, speak to Hippolady on Main Street and race Hippaul to level 80. Rewards arrive every 10 levels: Lv. 10 Wyerd Card, 20 Carrion Worm Card, 30 Tantarian Card, 40 Armstrong Card, 50 Ribbon Card, 60 Nova Dragon Card, 70 Genji Card, and 80 Athlete Queen Key Item.",
             detail: "Alternate the two run buttons as fast as your platform controls allow; remapped controls differ by device. Losing costs no Gil and does not lower your progress, but reaching level 80 can take many races. Athlete Queen has no other known source and is required for the supported Track Star achievement/trophy.",
             objectiveIds: ["disc-3.the-home-front.hippaul-racing"],
           },
@@ -1706,7 +1706,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "lost-continent-meltigemini-steals",
             kind: "optional",
-            text: "If you want extra copies, Zidane can try to steal Golden Hairpin and Demon's Vest during Meltigemini. Victory guarantees one Vaccine even if you skip its steal; avoid repeated attempts if the party needs to focus on survival.",
+            text: "If you want extra copies, Zidane can steal Vaccine, Golden Hairpin, and Demon's Vest from Meltigemini. Victory also guarantees one Vaccine drop; avoid repeated attempts if the party needs to focus on survival.",
             detail: "GameFAQs lists Vaccine in the Always drop slot and in all three chance-based drop slots, so one is guaranteed and up to three more may drop. Golden Hairpin is also in a Mount Gulug chest and the Disc IV Daguerreo shop. Demon's Vest is in the Terra chest after this fight, Moorock's Bran Bal Mogshop, and Disc IV Daguerreo. One steal reference labels the armor Demon's Mail; the cross-check favors Demon's Vest, separate from the earlier Mount Gulug Demon's Mail chest. No steal odds are published here.",
             objectiveIds: ["disc-3.lost-continent.meltigemini-steals"],
           },
@@ -1897,8 +1897,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "aerial-chocobo-air-garden",
             kind: "optional",
-            text: "Read the Chocograph Pieces for Air Garden clues, then search the candidate regions for the large moving shadow. Fly over it and use a Dead Pepper to enter. Dig the Garden's Chocographs #21, #23, and #24, then find the corresponding world-map treasures, including #22: Outer Island 2. Before marking the global Chocograph objective complete, confirm the earlier treasures are collected too.",
-            detail: "Treasure directions: #20 is off the northeastern Mist Continent coast near the small islands; #21 is on Korua Island off the northeastern Outer Continent; #22 is on a small island along the northern Outer Continent shore; #23 is on Vile Island; #24 is on the northern Forgotten Continent island near Qu's Marsh. Rewards for #21–24 are Genji Armor/Ragnarok, Pumice Piece/Circlet, Holy Miter, and Ribbon/Rebirth Ring respectively. Sources disagree whether the Air Garden has five or six candidate locations. The moving shadow is the reliable sign, and the three Garden Chocographs are dug up on land rather than the clouds. For Excalibur II Path C/Combined, the PS1 FAQ calls for two Disc III Pieces and as many Dead Peppers as possible; it specifies three Dead Peppers for Pandemonium and also requires a pepper to enter the Air Garden. Combined also targets 10,000 Hot & Cold points for a Robe of Lords; its source estimates 8–10 games scoring at least 1,000 points each, depending on the balance already earned and limit bonuses. Chocobo's Paradise has a later 99-Pepper refill, but only after its own Dead Pepper entrance, so it does not remove the earlier entry requirement.",
+            text: "Read the Chocograph Pieces for Air Garden clues, then search the five moving-shadow regions: Salvage Archipelago, Kuentis Peninsula on the Outer Continent, Alexandria Plains on the Mist Continent, the central Gaia ocean, and Seaways Canyon on the Forgotten Continent. Fly over the shadow and use a Dead Pepper to enter. Dig the Garden's Chocographs #21, #23, and #24, then find the corresponding world-map treasures, including #22: Outer Island 2. Before marking the global Chocograph objective complete, confirm the earlier treasures are collected too.",
+            detail: "Treasure routes and rewards: #20 Mist Ocean (off the northeastern Mist Continent coast); #21 Outer Island (Korua Island, northeast Outer Continent) — 21 Amethysts, 16 Garnets, Genji Armor, Ragnarok Card; #22 Outer Island 2 (small island off northern Outer Continent) — 11 Sapphires, Circlet, Pumice Piece, Hilda Garde 3 Card; #23 Fairy Island (Vile Island) — 33 Potions, 15 Annoyntments, Holy Miter, Dark Matter Card; #24 Forgotten Island (northern Forgotten Continent island near Qu's Marsh) — Ribbon, Rebirth Ring, 13 Amethysts, Ark Card. The moving shadow is the reliable sign, and the three Garden Chocographs are dug up on land rather than in the clouds.",
             objectiveIds: [
               "disc-3.aerial-exploration.air-garden-treasures",
               "disc-3.aerial-exploration.all-chocograph-treasures",

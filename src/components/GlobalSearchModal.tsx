@@ -27,6 +27,7 @@ export function GlobalSearchModal({
   const [category, setCategory] = useState<"all" | GlobalSearchCategory>("all");
   const [baseEntries, setBaseEntries] = useState<GlobalSearchEntry[] | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
 
@@ -66,6 +67,22 @@ export function GlobalSearchModal({
       if (event.key === "Escape") {
         event.preventDefault();
         onClose();
+      } else if (event.key === "Tab" && dialogRef.current) {
+        const focusable = [...dialogRef.current.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        )];
+        if (focusable.length > 0) {
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          const active = document.activeElement;
+          if (event.shiftKey && (active === first || !dialogRef.current.contains(active))) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && (active === last || !dialogRef.current.contains(active))) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
       } else if (event.key === "ArrowDown") {
         event.preventDefault();
         setActiveIndex((idx) => (results.length === 0 ? 0 : (idx + 1) % results.length));
@@ -100,6 +117,7 @@ export function GlobalSearchModal({
       }}
     >
       <div
+        ref={dialogRef}
         className="gsearch-dialog"
         role="dialog"
         aria-modal="true"

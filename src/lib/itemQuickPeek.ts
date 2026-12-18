@@ -117,7 +117,12 @@ async function loadCatalogContext(): Promise<CatalogContext> {
         abilityNames.map((name) => {
           const action = actionLearnersByAbility.get(name);
           if (action) return { name, kind: "Action", learners: action.learners, effect: action.effect };
-          return { name, kind: "Support", learners: supportLearnersByAbility.get(name) ?? [] };
+          return {
+            name,
+            kind: "Support",
+            learners: supportLearnersByAbility.get(name) ?? [],
+            effect: masteryMod.supportAbilityEffects[name],
+          };
         }),
       );
     }

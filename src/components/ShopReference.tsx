@@ -42,17 +42,26 @@ export function ShopReference({ onOpenChapter, initialQuery, queryNonce }: {
   const [discFilter, setDiscFilter] = useState<string>("all");
   const [kindFilter, setKindFilter] = useState<"all" | "shop" | "mogshop" | "auction">("all");
   const [shopReferenceGroups, setShopReferenceGroups] = useState<ShopReferenceGroup[] | null>(null);
+  const [loadError, setLoadError] = useState(false);
+  const [loadAttempt, setLoadAttempt] = useState(0);
 
   useEffect(() => {
     let active = true;
     void Promise.all([
       import("../data/shopReferencePart1"),
       import("../data/shopReferencePart2"),
-    ]).then(([part1, part2]) => {
-      if (active) setShopReferenceGroups([...part1.shopReferenceGroupsPart1, ...part2.shopReferenceGroupsPart2]);
-    });
+    ])
+      .then(([part1, part2]) => {
+        if (active) {
+          setShopReferenceGroups([...part1.shopReferenceGroupsPart1, ...part2.shopReferenceGroupsPart2]);
+          setLoadError(false);
+        }
+      })
+      .catch(() => {
+        if (active) setLoadError(true);
+      });
     return () => { active = false; };
-  }, []);
+  }, [loadAttempt]);
 
   const loadedGroups = useMemo(() => shopReferenceGroups ?? [], [shopReferenceGroups]);
   const totalListings = useMemo(() => loadedGroups.reduce((sum, group) => sum + group.entries.length, 0), [loadedGroups]);
@@ -120,7 +129,18 @@ export function ShopReference({ onOpenChapter, initialQuery, queryNonce }: {
       </div>
 
       <div className="synthesis-reference-meta">
-        <p>{shopReferenceGroups === null ? "Loading shop & auction tables…" : `Showing ${filteredGroups.length} of ${loadedGroups.length} shop tables (${visibleListings} listings).`}</p>
+        <p>
+          {loadError
+            ? "Could not load shop & auction tables."
+            : shopReferenceGroups === null
+              ? "Loading shop & auction tables…"
+              : `Showing ${filteredGroups.length} of ${loadedGroups.length} shop tables (${visibleListings} listings).`}
+        </p>
+        {loadError && (
+          <button type="button" className="inline-link" onClick={() => { setLoadError(false); setLoadAttempt((n) => n + 1); }}>
+            Retry loading
+          </button>
+        )}
         {hasFilters && <button type="button" className="inline-link" onClick={() => { setQuery(""); setDiscFilter("all"); setKindFilter("all"); }}>Reset filters</button>}
       </div>
 

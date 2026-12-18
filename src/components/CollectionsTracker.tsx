@@ -1,4 +1,4 @@
-import { useMemo, useState, type KeyboardEvent } from "react";
+import { useMemo, useState, type KeyboardEvent, type MouseEvent } from "react";
 import { AlertTriangle, BookOpen, Check } from "lucide-react";
 import { guideAreas, missables, objectives } from "../data/guide";
 import { sideContentRecords } from "../data/sideContent";
@@ -44,6 +44,53 @@ const COLLECTION_TABS: Array<{
     shortNote: "Every Moogle letter handoff across Discs I–IV and the Disc IV Superslick repair chain.",
   },
 ];
+
+const COLLECTION_QUICK_HINTS: Record<string, string> = {
+  // Stellazzio Coins & milestones
+  "disc-1.village-of-dali.aries-stellazzio": "1st coin · 1 coin → 1,000 Gil",
+  "disc-1.burmecia.cancer-stellazzio": "2nd coin · 2 coins → Phoenix Pinion",
+  "disc-2.journey-to-treno.scorpio-stellazzio": "3rd coin · 3 coins → 2,000 Gil",
+  "disc-2.treno.gemini-stellazzio": "4th coin · 4 coins → Blood Sword",
+  "disc-2.treno.taurus-stellazzio": "5th coin · 5 coins → 5,000 Gil",
+  "disc-2.treno.stellazzio-rewards": "Milestones: 1k · Phoenix Pinion · 2k · Blood Sword · 5k · Elixir · 10k · Black Belt · 20k · Rosetta Ring · 30k · Robe of Lords",
+  "disc-2.magdalene-forest.virgo-stellazzio": "6th coin · 6 coins → Elixir",
+  "disc-2.madain-sari.libra-stellazzio": "7th coin · 7 coins → 10,000 Gil",
+  "disc-3.the-home-front.leo-stellazzio": "8th coin · 8 coins → Black Belt",
+  "disc-3.the-aftermath.sagittarius": "9th coin · 9 coins → 20,000 Gil",
+  "disc-3.aerial-exploration.rosetta-ring-stellazzio": "10 coins → Rosetta Ring (Reflectx2, Level Up, Concentrate)",
+  "disc-3.aerial-exploration.capricorn-stellazzio": "10th coin · 10 coins → Rosetta Ring",
+  "disc-3.ipsens-castle.aquarius-stellazzio": "11th coin · 11 coins → 30,000 Gil",
+  "disc-4.return-to-gaia.pisces-stellazzio": "12th coin · 12 coins → Robe of Lords",
+  "disc-4.return-to-gaia.ophiucus-stellazzio": "13th coin · Quan's Dwelling (Scorpio's old spot)",
+  "disc-4.return-to-gaia.hammer-reward": "13 coins → Unique Hammer (Tin Armor synth OR bonus ending scene)",
+  "disc-4.final-preparations.hammer-ending": "Keep Hammer in inventory through final battle for extra scene",
+  // Friendly Creatures (exact gift + AP + item reward)
+  "disc-1.ice-cavern.mu-friendly-monster": "Give 1 Ore → 10 AP + Potion",
+  "disc-2.journey-to-treno.friendly-ghost": "Give 1 Ore → 10 AP + Hi-Potion",
+  "disc-2.outer-continent.friendly-ladybug": "Give 2 Ore → 20 AP + Ether",
+  "disc-2.conde-petie-mountain-path.friendly-yeti": "Give 2 Ore → 20 AP + Elixir",
+  "disc-2.journey-to-iifa-tree.nymph": "Give 3 Ore → 30 AP + Emerald (save for Jabberwock)",
+  "disc-3.forgotten-continent.jabberwock": "Give 1 Emerald → 40 AP + Moonstone (save for Feather Circle)",
+  "disc-3.lost-continent.feather-circle": "Give 1 Moonstone → 30 AP + Lapis Lazuli (save for Garuda)",
+  "disc-3.aerial-exploration.garuda": "Give 1 Lapis Lazuli → 40 AP + Diamond (save for Yan)",
+  "disc-3.aerial-exploration.friendly-yan": "Give 1 Diamond → 50 AP + Rosetta Ring + weakens Ozma",
+  // Stiltzkin's 8 bundles
+  "disc-1.burmecia.stiltzkin-1": "333 Gil · Soft, Hi-Potion, Ether",
+  "disc-2.cleyra.stiltzkin-2": "444 Gil · Hi-Potion, Ether, Phoenix Pinion",
+  "disc-2.fossil-roo.stiltzkin-3": "555 Gil · Phoenix Pinion, Remedy, Ether",
+  "disc-2.conde-petie-mountain-path.stiltzkin-4": "666 Gil · Magic Tag, Tent, Ether",
+  "disc-3.the-home-front.stiltzkin-5": "777 Gil · Phoenix Pinion, Hi-Potion, Elixir",
+  "disc-3.forgotten-continent.stiltzkin-6": "888 Gil · Hi-Potion, Emerald, Elixir",
+  "disc-3.portal-to-another-world.stiltzkin-7": "2,222 Gil · Diamond, Ether, Elixir",
+  "disc-4.return-to-gaia.stiltzkin-eighth-bundle": "5,555 Gil · Moonstone, Ruby, Elixir (Alexandria Steeple)",
+  "disc-4.return-to-gaia.stiltzkin-ribbon": "Talk to Stiltzkin again after bundle #8 → Ribbon",
+  // Morrid's Coffees
+  "disc-1.ice-cavern.morrid-coffee-start": "Observatory Mountain shack outside Dali",
+  "disc-1.exploring-lindblum-kingdom.moccha-coffee": "Spring beside Bohden Arch (South Gate)",
+  "disc-2.madain-sari.kirman-coffee": "Corner of Eiko's kitchen",
+  "disc-3.card-tournament.dali-detour": "Mayor's House (Key) → Windmill chest (Burman Coffee)",
+  "disc-3.preparing-to-leave.morrid-coffees": "Reward: Mini Prima-Vista (deliver before Shimmering Island)",
+};
 
 const chapterTitleById = new Map(guideAreas.map((area) => [area.id, area.title]));
 const objectiveById = new Map(objectives.map((objective) => [objective.id, objective]));
@@ -156,8 +203,14 @@ export function CollectionsTracker({
             const firstChapterId = objective.chapterIds?.[0];
             const firstChapterTitle = firstChapterId ? chapterTitleById.get(firstChapterId) : undefined;
             const laterChapters = (objective.chapterIds ?? []).slice(1).map((id) => chapterTitleById.get(id)).filter(Boolean);
+            const quickHint = COLLECTION_QUICK_HINTS[objectiveId];
+            const handleRowClick = (event: MouseEvent<HTMLLIElement>) => {
+              if (event.target instanceof Element && event.target.closest("button, a, input, label, summary")) return;
+              if (window.getSelection()?.toString()) return;
+              onToggleObjective(objectiveId);
+            };
             return (
-              <li key={objectiveId} className={`collections-row${done ? " is-complete" : ""}`}>
+              <li key={objectiveId} className={`collections-row${done ? " is-complete" : ""}`} onClick={handleRowClick}>
                 <label className="collections-check">
                   <input type="checkbox" checked={done} onChange={() => onToggleObjective(objectiveId)} />
                   <span className="custom-check" aria-hidden="true"><Check size={13} /></span>
@@ -171,6 +224,7 @@ export function CollectionsTracker({
                         </span>
                       ) : null}
                     </span>
+                    {quickHint ? <small className="collections-row-hint">{quickHint}</small> : null}
                     <small className="collections-row-meta">
                       {firstChapterTitle ? `Chapter: ${firstChapterTitle}` : "World map / multi-chapter"}
                       {laterChapters.length > 0 ? ` · Also reachable: ${laterChapters.join(", ")}` : ""}

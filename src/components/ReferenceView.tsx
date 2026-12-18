@@ -79,7 +79,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, deepLink,
   onImport: () => void;
   onToggleObjective: (id: string) => void;
   onOpenChapter: (id: string) => void;
-  onNavigate: (view: AppView) => void;
+  onNavigate: (view: AppView, query?: string) => void;
   isObjectiveComplete: (objectiveId: string) => boolean;
 }) {
   const [activeTab, setActiveTab] = useState<ReferenceTabId>(() => tabForDeepLink(deepLink?.section));

@@ -1032,8 +1032,18 @@ try {
   const step8HasTicketCards = await inlineWtPage.locator("#step-ticket-booth .wt-treasure-item").count() === 1;
 
   const walkingOrderFirst = openingHasGilAndPotion && /Main Street/i.test(firstTownText) && step2HasMemorial && step7HasSquarePickups && step8HasTicketCards && quickPeekHasDetect && townCollectiblesCheckCount === 1;
-  await step1Treasure.locator("input[type='checkbox']").click();
-  const treasureChecked = await step1Treasure.locator("input[type='checkbox']").isChecked();
+  // Whole-card clickability + Quick-Peek button isolation on inline treasure cards
+  const openingGilCard = inlineWtPage.locator("#step-name-zidane .wt-treasure-item").filter({ hasText: /47 Gil/i }).first();
+  await openingGilCard.locator(".wt-treasure-loc").click();
+  const wholeCardChecked = await openingGilCard.locator("input[type='checkbox']").isChecked();
+  const openingPotionCard = inlineWtPage.locator("#step-name-zidane .wt-treasure-item").filter({ hasText: /Potion/i }).first();
+  await openingPotionCard.locator(".wt-item-peek-btn").click();
+  await inlineWtPage.locator(".qpeek-dialog").waitFor({ state: "visible" });
+  const peekDidNotToggleCard = !(await openingPotionCard.locator("input[type='checkbox']").isChecked());
+  await inlineWtPage.keyboard.press("Escape");
+  await inlineWtPage.locator(".qpeek-dialog").waitFor({ state: "hidden" });
+  await step1Treasure.locator(".wt-treasure-loc").click();
+  const treasureChecked = wholeCardChecked && peekDidNotToggleCard && (await step1Treasure.locator("input[type='checkbox']").isChecked());
   // Switch to Evil Forest: verify inline ATE box + Area Enemies collapsible bar
   await inlineWtPage.locator(".wt-chapter-pill").filter({ hasText: "Evil Forest" }).click();
   await inlineWtPage.locator(".wt-inline-ates").first().waitFor({ state: "visible" });

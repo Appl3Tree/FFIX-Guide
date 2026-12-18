@@ -566,7 +566,17 @@ input:checked + .custom-check svg { opacity: 1; }
 .walkthrough-sources a { min-height: 24px; display: inline-flex; align-items: center; gap: 4px; padding-block: 4px; color: #58756b; font-size: 10px; line-height: 1.5; text-decoration: none; }
 .walkthrough-sources a:hover { text-decoration: underline; }
 .empty-state { padding: 28px 10px; color: #838d88; font-size: 11px; }
-.inline-link { padding: 0; color: #56776e; border: 0; background: transparent; cursor: pointer; font-size: inherit; text-decoration: underline; }
+.inline-link { padding: 2px 1px; color: #56776e; border: 0; background: transparent; cursor: pointer; font-size: inherit; text-decoration: underline; }
+@media (max-width: 640px) {
+  .inline-link { display: inline-flex; align-items: center; padding: 6px 4px; min-height: 36px; }
+}
+.ability-effect-note { margin: 0 0 8px; font-size: 12.5px; line-height: 1.5; color: var(--ink-muted); }
+.collections-row { cursor: pointer; }
+.collections-row-hint { display: block; font-size: 11.5px; line-height: 1.4; font-weight: 600; color: var(--teal); }
+.achievement-entry { cursor: pointer; }
+.achievement-entry-state { cursor: pointer; }
+.chocograph-entry-heading { cursor: pointer; }
+.frog-catching-reward { cursor: pointer; }
 .registry-summary { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 20px; padding: 14px 16px; border: 1px solid var(--hairline); background: #eeeee8; }
 .registry-summary > div { display: flex; align-items: center; gap: 11px; }
 .summary-icon { width: 32px; height: 32px; display: grid; place-items: center; color: #667b71; border-radius: 50%; background: #dfe4db; }

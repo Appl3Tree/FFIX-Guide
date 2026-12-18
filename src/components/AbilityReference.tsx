@@ -322,6 +322,7 @@ export function AbilityReference({ profile, onToggleObjective, onOpenChapter, in
             <div className="equipment-ability-subheading">
               <h3>Support mastery</h3>
             </div>
+            {ability.mastery[0]?.effect && <p className="ability-effect-note">{ability.mastery[0].effect}</p>}
             <table className="equipment-ability-mastery-table">
               <caption className="sr-only">Magic Stone and AP requirements and learned state for {ability.name} by character</caption>
               <thead><tr><th scope="col">Character</th><th scope="col">Magic Stones</th><th scope="col">AP to master</th><th scope="col">Progress</th></tr></thead>

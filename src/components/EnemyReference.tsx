@@ -47,7 +47,7 @@ export function EnemyReference({ profile, onToggleObjective, onOpenChapter, onNa
   profile: PlaythroughProfile;
   onToggleObjective: (id: string) => void;
   onOpenChapter: (id: string) => void;
-  onNavigate: (view: AppView) => void;
+  onNavigate: (view: AppView, query?: string) => void;
   isObjectiveComplete: (objectiveId: string) => boolean;
   initialQuery?: string;
   queryNonce?: number;
@@ -242,8 +242,8 @@ export function EnemyReference({ profile, onToggleObjective, onOpenChapter, onNa
                       const reportedQuantityRanges = encounter.formation.flatMap((member) => member.quantityRange ? [`${member.quantityRange.min}–${member.quantityRange.max}× ${enemyRecords.find((entry) => entry.id === member.enemyId)?.name ?? member.enemyId}`] : []);
                       return <li key={encounter.id}>
                         <strong>{encounter.kind === "random-pool" ? "Random encounter pool" : encounter.kind === "boss" ? "Story boss" : "Fixed encounter"}</strong>
-                        <span>{encounter.title}</span>
-                        <small>{encounter.location}</small>
+                        <span>{formatPlayerText(encounter.title)}</span>
+                        <small>{formatPlayerText(encounter.location)}</small>
                         {reportedQuantityRanges.map((range) => <small key={range}>Formation: {range}</small>)}
                         {encounter.sourceFormations && encounter.sourceFormations.length > 0 && <details className="enemy-source-formations">
                           <summary>Encounter formations · {encounter.sourceFormations.length} variations</summary>
@@ -255,7 +255,7 @@ export function EnemyReference({ profile, onToggleObjective, onOpenChapter, onNa
                       </li>;
                     })}</ul></div>}
                     {relatedMissables.length > 0 && <div className="enemy-cutoff-links">
-                      {relatedMissables.map((record) => <p key={record.id}><strong>One-time window:</strong> {formatPlayerText(record.deadline)} <button type="button" className="inline-link" onClick={() => onNavigate("missables")}>Review missable</button></p>)}
+                      {relatedMissables.map((record) => <p key={record.id}><strong>One-time window:</strong> {formatPlayerText(record.deadline)} <button type="button" className="inline-link" onClick={() => onNavigate("missables", record.title)}>Review missable</button></p>)}
                     </div>}
                     {linkedObjectives.length > 0 && <div className="enemy-objectives">
                       {linkedObjectives.map((objective) => <label className="chapter-objective enemy-objective" key={objective.id}>

@@ -24,7 +24,7 @@ export function SideContentReference({ profile, onToggleObjective, onOpenChapter
   profile: PlaythroughProfile;
   onToggleObjective: (id: string) => void;
   onOpenChapter: (id: string) => void;
-  onNavigate: (view: AppView) => void;
+  onNavigate: (view: AppView, query?: string) => void;
   isObjectiveComplete: (objectiveId: string) => boolean;
   initialQuery?: string;
   queryNonce?: number;
@@ -126,7 +126,7 @@ export function SideContentReference({ profile, onToggleObjective, onOpenChapter
               <ChevronDown className="enemy-record-chevron" size={16} aria-hidden="true" />
             </summary>
             <div className="side-content-entry-body">
-              <p className="side-content-window"><strong>Window:</strong> {record.window}</p>
+              <p className="side-content-window"><strong>Window:</strong> {formatPlayerText(record.window)}</p>
               <p className="side-content-summary">{formatPlayerText(record.summary)}</p>
 
               {recordChapters.length > 0 && <div className="side-content-chapters" aria-label={`Walkthrough chapters for ${record.name}`}>
@@ -136,7 +136,11 @@ export function SideContentReference({ profile, onToggleObjective, onOpenChapter
                   </button>
                 ))}
                 {recordMissables.length > 0 && (
-                  <button type="button" className="inline-link" onClick={() => onNavigate("missables")}>
+                  <button
+                    type="button"
+                    className="inline-link"
+                    onClick={() => onNavigate("missables", recordMissables.length === 1 ? recordMissables[0].title : record.name)}
+                  >
                     Review {recordMissables.length} missable warning{recordMissables.length === 1 ? "" : "s"}
                   </button>
                 )}
@@ -150,7 +154,7 @@ export function SideContentReference({ profile, onToggleObjective, onOpenChapter
                       <label className="side-content-objective-toggle">
                         <input type="checkbox" checked={checked} onChange={() => onToggleObjective(objective.id)} />
                         <span className="custom-check"><Check size={12} /></span>
-                        <span>{objective.title}</span>
+                        <span>{formatPlayerText(objective.title)}</span>
                       </label>
                     </li>;
                   })}

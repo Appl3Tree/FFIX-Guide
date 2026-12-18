@@ -1431,10 +1431,14 @@ for (const item of gameItems) {
 
 // 4. Support Abilities, Action Abilities, Blue Magic & Summons
 const supportUsersByName = new Map();
+const supportEffectByName = new Map();
 for (const entry of supportAbilityMastery) {
   const list = supportUsersByName.get(entry.abilityName) ?? [];
   if (!list.includes(entry.character)) list.push(entry.character);
   supportUsersByName.set(entry.abilityName, list);
+  if (entry.effect && !supportEffectByName.has(entry.abilityName)) {
+    supportEffectByName.set(entry.abilityName, entry.effect);
+  }
 }
 const itemsByAbilityName = new Map();
 for (const claim of equipmentAbilityClaims) {
@@ -1446,13 +1450,14 @@ for (const claim of equipmentAbilityClaims) {
 }
 for (const [abilityName, users] of supportUsersByName.entries()) {
   const teachingItems = itemsByAbilityName.get(abilityName) ?? [];
+  const effect = supportEffectByName.get(abilityName) ?? "";
   globalSearchEntries.push({
     id: `gs.sup.${abilityName}`,
     category: "ability",
     badge: "Support",
     title: abilityName,
-    subtitle: `Support ability${teachingItems.length > 0 ? ` · Learned from: ${teachingItems.slice(0, 3).join(", ")}` : ""}`,
-    keywords: [...users, ...teachingItems, "support ability"].join(" ").toLowerCase(),
+    subtitle: `${effect ? `${effect}` : "Support ability"}${teachingItems.length > 0 ? ` · Learned from: ${teachingItems.slice(0, 3).join(", ")}` : ""}`,
+    keywords: [...users, ...teachingItems, effect, "support ability"].filter(Boolean).join(" ").toLowerCase(),
     target: { view: "reference", refSection: "abilities", query: abilityName },
   });
 }

@@ -175,7 +175,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "swordfight-score",
             kind: "cutoff",
-            text: "In the Zidane-and-Blank sword fight, follow the randomized button prompts accurately and quickly. Retry with the encore option until the final score is at least 80 for A Round of Applause; reach 100/100 if pursuing Moonstone #1.",
+            text: "In the Zidane-and-Blank sword fight, follow the randomized button prompts accurately and quickly. Retry with the encore option until at least 80 nobles are impressed for A Round of Applause; for Moonstone #1, finish with all 100 nobles impressed, then collect the prize from Queen Brahne during Steiner's castle segment.",
             detail: "The sequence has 49 prompts. A miss or timeout costs 10 nobles, and the game's final recorded attempt is the one that counts. You may retry while this scene remains open. At 100, the reward is Moonstone; 80–99 gives Silk Shirt, 50–79 Elixir, and below 50 Ether. The Gil bonus is 10,000 at 100 on most versions; the original Japanese PS1 version differs.",
             objectiveIds: ["disc-1.alexandria.swordfight.applause"],
           },
@@ -302,7 +302,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "wreckage-ates",
             kind: "optional",
             text: "After the scenes, view Time to Escape first; it unlocks My Little Baby. Walk between the crash site, hallway, and bridge to trigger My Little Baby and Girl Who Was Left Behind while on the wreck.",
-            detail: "These are three of the local ATEs. The complete Crash Site/Evil Forest set also includes Forest Keeper, Orchestra in the Forest, Do As I Say, Not As I Do, and Teach Me, Mogster! Lesson 1 at the campsite. Lesson 2 occurs later in Ice Cavern after freeing Mois.",
+            detail: "The six Movie Critic ATEs in this chapter are Forest Keeper, Time to Escape, My Little Baby, Girl Who Was Left Behind, Orchestra in the Forest, and Do As I Say, Not As I Do. Teach Me, Mogster! Lesson 1 at the campsite is a separate tutorial and does not count toward Movie Critic; Lesson 2 occurs later in Ice Cavern after freeing Mois.",
           },
           {
             id: "bridge-and-cabin-pickups",

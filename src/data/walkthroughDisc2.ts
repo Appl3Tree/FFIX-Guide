@@ -764,8 +764,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "pinnacle-rocks-ramuh-story-order",
             kind: "optional",
-            text: "At the exit, speak with Ramuh and assemble the Hero's Story in this order: Beginning, Cooperation, Silence, then either Human or Hero. The unused final piece is the one that does not belong in the version you choose. Receive the Peridot and equip it to Dagger if you want her to learn Ramuh.",
-            detail: "The choice between Human and Hero changes the story's final passage but not the reward. Peridot can be acquired elsewhere, so this is an optional story and summon opportunity rather than a permanent-loss item gate.",
+            text: "At the exit, speak with Ramuh and assemble the canonical Hero's Story in this order: Beginning, Cooperation, Silence, then Hero. Leave Human unused. Receive the Peridot and equip it to Dagger if you want her to learn Ramuh.",
+            detail: "Hero is the safe answer printed by the walkthrough sources. Peridot can be acquired elsewhere, so this remains an optional summon opportunity rather than a permanent-loss item gate.",
             objectiveIds: ["disc-2.pinnacle-rocks.ramuh"],
           },
           {

@@ -4,12 +4,79 @@ export type SupportAbilityMastery = {
   abilityName: string;
   magicStones: number;
   apToMaster: number;
+  effect: string;
   sourceIds: string[];
 };
 
 type MasteryRow = [abilityName: string, magicStones: number, apToMaster: number];
 
 const sourceId = "gamefaqs-characters-71891";
+
+export const supportAbilityEffects: Record<string, string> = {
+  "Ability Up": "Doubles AP earned after battle, speeding up equipment ability mastery.",
+  "Absorb MP": "Restores MP when an enemy spell consumes MP to target this character.",
+  "Accuracy+": "Raises the hit rate of the Attack command.",
+  "Add Status": "Allows the Attack command to inflict the status carried by the equipped weapon.",
+  "Alert": "Prevents back attacks against the party.",
+  "Antibody": "Prevents Poison and Venom.",
+  "Auto-Float": "Keeps the character under Float throughout battle.",
+  "Auto-Haste": "Keeps the character under Haste throughout battle.",
+  "Auto-Life": "Automatically revives the character once after they are KO'd.",
+  "Auto-Potion": "Automatically uses a restorative potion when the character takes damage.",
+  "Auto-Reflect": "Keeps the character under Reflect throughout battle.",
+  "Auto-Regen": "Keeps the character under Regen throughout battle.",
+  "Bandit": "Improves Zidane's chance of stealing an item.",
+  "Beast Killer": "Raises physical damage against Beast enemies.",
+  "Bird Killer": "Raises physical damage against Flying enemies.",
+  "Body Temp": "Prevents Heat and Freeze.",
+  "Boost": "Boosts summon power by using the Eidolon's full animation.",
+  "Bright Eyes": "Prevents Darkness.",
+  "Bug Killer": "Raises physical damage against Insect enemies.",
+  "Chemist": "Doubles the HP and MP restored by recovery items.",
+  "Clear Headed": "Prevents Confuse.",
+  "Concentrate": "Raises the power of magic spells.",
+  "Counter": "May answer a physical enemy attack with the Attack command.",
+  "Cover": "Takes physical attacks in place of allies at low HP.",
+  "Devil Killer": "Raises physical damage against Demon enemies.",
+  "Distract": "Reduces enemies' chance to hit this character with physical attacks.",
+  "Dragon Killer": "Raises physical damage against Dragon enemies.",
+  "Eye 4 Eye": "Raises the activation rate of Counter.",
+  "Flee-Gil": "Awards Gil when the party successfully escapes battle.",
+  "Gamble Defense": "Randomly varies Defense each time the character is attacked.",
+  "Guardian Mog": "Lets Mog remove status ailments from Eiko after battle.",
+  "HP+10%": "Raises maximum HP by 10%.",
+  "HP+20%": "Raises maximum HP by 20%.",
+  "Half MP": "Halves the MP cost of spells and abilities.",
+  "Healer": "Makes the Attack command restore HP instead of dealing damage.",
+  "High Jump": "Increases the damage of Freya's Jump command.",
+  "High Tide": "Fills the Trance gauge faster when taking damage.",
+  "Initiative": "Improves the chance of beginning battle with a preemptive attack.",
+  "Insomniac": "Prevents Sleep.",
+  "Jelly": "Prevents Petrify and Gradual Petrify.",
+  "Level Up": "Increases EXP earned after battle by 50%.",
+  "Locomotion": "Prevents Stop.",
+  "Long Reach": "Removes the back-row damage penalty from physical attacks.",
+  "Loudmouth": "Prevents Silence.",
+  "MP Attack": "Consumes MP to increase the power of the Attack command.",
+  "MP+10%": "Raises maximum MP by 10%.",
+  "MP+20%": "Raises maximum MP by 20%.",
+  "Mag Elem Null": "Removes elemental properties from the character's magic attacks.",
+  "Man Eater": "Raises physical damage against Human enemies.",
+  "Master Thief": "Improves the quality of items Zidane steals.",
+  "Millionaire": "Increases Gil earned after battle by 50%.",
+  "Mug": "Adds physical damage to Zidane's Steal command.",
+  "Odin's Sword": "Allows Odin to deal damage when Zantetsuken does not instantly defeat its target.",
+  "Power Throw": "Increases the damage of Amarant's Throw command.",
+  "Power Up": "Increases the HP and MP restored by Amarant's Chakra.",
+  "Protect Girls": "Makes Zidane take physical attacks in place of female allies at low HP.",
+  "Reflect-Null": "Allows the character's spells to pass through Reflect.",
+  "Reflectx2": "Doubles the damage of magic reflected onto an enemy.",
+  "Restore HP": "Restores HP when the character survives an enemy attack at low health.",
+  "Return Magic": "Automatically answers enemy magic with the same spell when possible.",
+  "Steal Gil": "Adds a Gil reward to successful Steal attempts.",
+  "Stone Killer": "Raises physical damage against Stone enemies.",
+  "Undead Killer": "Raises physical damage against Undead enemies.",
+};
 
 const characterSupportTables: { character: string; rows: MasteryRow[] }[] = [
   {
@@ -150,7 +217,7 @@ const characterSupportTables: { character: string; rows: MasteryRow[] }[] = [
       ["Insomniac", 5, 25], ["Antibody", 4, 20],
       ["Loudmouth", 4, 15], ["Jelly", 4, 35],
       ["Auto-Potion", 3, 30], ["Locomotion", 4, 15],
-      ["Clear Headed", 4, 15], ["Boost", 12, 150],
+      ["Clear Headed", 5, 15], ["Boost", 12, 150],
     ],
   },
   {
@@ -187,6 +254,7 @@ export const supportAbilityMastery: SupportAbilityMastery[] = characterSupportTa
     abilityName,
     magicStones,
     apToMaster,
+    effect: supportAbilityEffects[abilityName],
     sourceIds: [sourceId],
   })),
 );

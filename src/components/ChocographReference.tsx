@@ -104,7 +104,14 @@ export function ChocographReference({ profile, onToggleObjective, onOpenChapter,
         const complete = isObjectiveComplete(objectiveId);
 
         return <li className="chocograph-entry" key={map.number}>
-          <div className="chocograph-entry-heading">
+          <div
+            className="chocograph-entry-heading"
+            onClick={(event) => {
+              if (event.target instanceof Element && event.target.closest("button, a, input, label, summary, .chocograph-map-details")) return;
+              if (window.getSelection()?.toString()) return;
+              onToggleObjective(objectiveId);
+            }}
+          >
             <label className="chocograph-map-toggle">
               <input type="checkbox" checked={complete} onChange={() => onToggleObjective(objectiveId)} aria-label={`${complete ? "Mark map not found" : "Mark map found"}: Chocograph #${map.number}, ${map.name}`} />
               <span className="custom-check"><Check size={12} /></span>
