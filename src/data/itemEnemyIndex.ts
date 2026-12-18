@@ -4299,6 +4299,86 @@ export const itemEnemyRecords: ItemEnemyRecord[] = [
     ]
   },
   {
+    "id": "enemy.soldier-b",
+    "name": "Soldier [B]",
+    "sourceIds": [
+      "gamefaqs-enemy-list-71891",
+      "ffwiki-soldier-ix",
+      "gamefaqs-return-to-alexandria-71891"
+    ],
+    "encounterIds": [
+      "encounter.return-to-alexandria.soldier-b-patrol"
+    ],
+    "steals": [
+      {
+        "slot": "common",
+        "itemId": "game-item.potion",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-soldier-ix"
+        ]
+      },
+      {
+        "slot": "uncommon",
+        "itemId": "game-item.phoenix-down",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-soldier-ix"
+        ]
+      },
+      {
+        "slot": "semi-rare",
+        "itemId": "game-item.hi-potion",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-soldier-ix"
+        ]
+      },
+      {
+        "slot": "rare",
+        "itemId": "game-item.phoenix-pinion",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-soldier-ix"
+        ]
+      }
+    ],
+    "drops": [
+      {
+        "slot": "always",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891"
+        ]
+      },
+      {
+        "slot": "common",
+        "itemId": "game-item.potion",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-soldier-ix"
+        ]
+      },
+      {
+        "slot": "uncommon",
+        "itemId": "game-item.hi-potion",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891",
+          "ffwiki-soldier-ix"
+        ]
+      },
+      {
+        "slot": "rare",
+        "itemId": null,
+        "itemName": "Nothing",
+        "sourceIds": [
+          "gamefaqs-enemy-list-71891"
+        ]
+      }
+    ]
+  },
+  {
     "id": "enemy.type-b",
     "name": "Type B",
     "sourceIds": [
@@ -22465,6 +22545,22 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
     "formation": [
       {
         "enemyId": "enemy.type-c",
+        "quantity": null
+      }
+    ]
+  },
+  {
+    "id": "encounter.return-to-alexandria.soldier-b-patrol",
+    "chapterId": "disc-2.return-to-alexandria",
+    "location": "Alexandria Castle hallways during the rescue and escape sequence",
+    "sourceIds": [
+      "gamefaqs-return-to-alexandria-71891",
+      "jegged-return-to-alexandria-castle",
+      "ffwiki-soldier-ix"
+    ],
+    "formation": [
+      {
+        "enemyId": "enemy.soldier-b",
         "quantity": null
       }
     ]

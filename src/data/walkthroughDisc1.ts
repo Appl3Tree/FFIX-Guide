@@ -915,7 +915,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
 {
     areaId: "disc-1.cargo-ship",
     overview: "Explore the cargo ship's scene beats, check the empty rooms, and prepare Zidane, Vivi, and Steiner for Black Waltz 3. Secure its three steals if desired, survive its airborne magic, then follow the chase to Lindblum.",
-    timedRouteNote: "The source continues from 01:14:22 at Dali Storage to 01:35:48 when Zidane reaches the Lindblum inn. It opens the three Mist-room chests, flees the door encounter, defeats Black Waltz 2, departs promptly, then follows the scripted Black Waltz 3 fight and reads Ruby's letter. The ship itself has no treasure or service stop; all splits are source targets, not tested timing.",
+    timedRouteNote: "The source continues from 01:14:22 at Dali Storage to 01:35:48 when Zidane reaches the Lindblum inn. It departs promptly after the Black Waltz 2 sequence at the loading field, then follows the scripted Black Waltz 3 fight and reads Ruby's letter. The ship itself has no treasure or service stop; all splits are source targets, not tested timing.",
     sections: [
       {
         id: "cargo-ship-interior",

@@ -5955,6 +5955,7 @@ export const abilityEquipmentChapterIds: Record<string, string[]> = {
     "disc-2.treno",
     "disc-2.journey-to-cleyra",
     "disc-2.cleyra",
+    "disc-2.return-to-alexandria",
     "disc-2.return-to-lindblum",
     "disc-2.journey-to-outer-continent",
     "disc-2.outer-continent",
@@ -6641,6 +6642,12 @@ export const abilityEquipmentChapterIds: Record<string, string[]> = {
 };
 
 export const actionAbilityRouteSummaries: ActionAbilityRouteSummary[] = [
+  {
+    "itemId": "game-item.phoenix-pinion",
+    "chapterId": "disc-2.return-to-alexandria",
+    "method": "steal",
+    "availability": "limited-window"
+  },
   {
     "itemId": "game-item.opal",
     "chapterId": "disc-3.forgotten-continent",

@@ -1,5 +1,5 @@
 import { useState, type MouseEvent } from "react";
-import { Award } from "lucide-react";
+import { Award, Search } from "lucide-react";
 import type {
   InlineAreaEnemyPool,
   InlineAteEntry,
@@ -73,26 +73,141 @@ function ItemNameTrigger({ name, suffix, onPeekItem }: { name: string; suffix?: 
   );
 }
 
+const FRIENDLY_GIFT_HINTS: Record<string, string> = {
+  "enemy.friendly-mu": "Give 1 Ore → 10 AP + Potion",
+  "enemy.friendly-ghost": "Give 1 Ore → 10 AP + Hi-Potion",
+  "enemy.friendly-ladybird": "Give 2 Ore → 20 AP + Ether",
+  "enemy.friendly-yeti": "Give 2 Ore → 20 AP + Elixir",
+  "enemy.friendly-nymph": "Give 3 Ore → 30 AP + Emerald",
+  "enemy.friendly-jabberwock": "Give 1 Emerald → 40 AP + Moonstone",
+  "enemy.friendly-feather-circle": "Give 1 Moonstone → 30 AP + Lapis Lazuli",
+  "enemy.friendly-garuda": "Give 1 Lapis Lazuli → 40 AP + Diamond",
+  "enemy.friendly-yan": "Give 1 Diamond → 50 AP + Rosetta Ring",
+};
+
+function deduplicatePoolEnemies(entries: InlineAreaEnemyPool["enemies"]) {
+  const seenIds = new Set<string>();
+  const unique: InlineAreaEnemyPool["enemies"] = [];
+  for (const enemy of entries) {
+    if (seenIds.has(enemy.enemyId)) continue;
+    seenIds.add(enemy.enemyId);
+    unique.push(enemy);
+  }
+  return unique;
+}
+
 export function InlineAreaEnemiesBlock({ pools, isMarked, onToggleMark, onPeekItem }: {
   pools: InlineAreaEnemyPool[];
   isMarked: (markId: string) => boolean;
   onToggleMark: (markId: string) => void;
   onPeekItem?: (itemName: string) => void;
 }) {
+  const activePools = pools
+    .map((pool) => ({ ...pool, enemies: deduplicatePoolEnemies(pool.enemies) }))
+    .filter((pool) => pool.enemies.length > 0);
   const uniqueById = new Map<string, InlineAreaEnemyPool["enemies"][number]>();
-  for (const pool of pools) {
+  for (const pool of activePools) {
     for (const enemy of pool.enemies) {
       if (!uniqueById.has(enemy.enemyId)) uniqueById.set(enemy.enemyId, enemy);
     }
   }
-  const enemies = [...uniqueById.values()];
+  const uniqueEnemies = [...uniqueById.values()];
   // Open by default for focused dungeon/route enemy lists so players immediately see what they'll fight
   // upon entering a new map; keep massive multi-region world-map rosters (>12 enemies) collapsible.
-  const [isOpen, setIsOpen] = useState(() => enemies.length <= 12);
-  if (enemies.length === 0) return null;
-  const previewNames = enemies.slice(0, 6).map((enemy) => enemy.name).join(", ");
-  const extraCount = enemies.length > 6 ? ` +${enemies.length - 6} more` : "";
-  const markedCount = enemies.filter((enemy) => isMarked(enemy.markId)).length;
+  const [isOpen, setIsOpen] = useState(() => uniqueEnemies.length <= 12);
+  const [poolQuery, setPoolQuery] = useState("");
+  if (uniqueEnemies.length === 0) return null;
+
+  const previewNames = uniqueEnemies.slice(0, 6).map((enemy) => enemy.name).join(", ");
+  const extraCount = uniqueEnemies.length > 6 ? ` +${uniqueEnemies.length - 6} more` : "";
+  const markedCount = uniqueEnemies.filter((enemy) => isMarked(enemy.markId)).length;
+  const normalizedQuery = poolQuery.trim().toLowerCase();
+
+  const filteredPools = activePools.length > 1 && normalizedQuery
+    ? activePools.filter((pool) => {
+        if (pool.title.toLowerCase().includes(normalizedQuery)) return true;
+        if (pool.location?.toLowerCase().includes(normalizedQuery)) return true;
+        return pool.enemies.some((enemy) => {
+          if (enemy.name.toLowerCase().includes(normalizedQuery)) return true;
+          if (enemy.blueMagic.some((spell) => spell.toLowerCase().includes(normalizedQuery))) return true;
+          if (enemy.weaknesses.some((weak) => weak.toLowerCase().includes(normalizedQuery))) return true;
+          return enemy.steals.some((steal) => steal.itemName.toLowerCase().includes(normalizedQuery));
+        });
+      })
+    : activePools;
+
+  const renderEnemyRow = (enemy: InlineAreaEnemyPool["enemies"][number], keyPrefix: string) => {
+    const seen = isMarked(enemy.markId);
+    const isFriendly = enemy.enemyId.startsWith("enemy.friendly-") || enemy.enemyId in FRIENDLY_GIFT_HINTS;
+    return (
+      <div
+        className={seen ? "wt-enemy-row done" : "wt-enemy-row"}
+        key={`${keyPrefix}:${enemy.enemyId}`}
+        role="listitem"
+        onClick={(event) => handleChecklistCardClick(event, enemy.markId, onToggleMark)}
+      >
+        <div className="wt-enemy-row-main">
+          <label className="wt-inline-check-label">
+            <input type="checkbox" checked={seen} onChange={() => onToggleMark(enemy.markId)} />
+            <span className="wt-enemy-name">{enemy.name}</span>
+          </label>
+          <div className="wt-enemy-badges">
+            {isFriendly ? (
+              <span className="wt-badge wt-badge-friendly">
+                Friendly · {FRIENDLY_GIFT_HINTS[enemy.enemyId] ?? "Non-hostile"}
+              </span>
+            ) : null}
+            {enemy.isFirstAppearance ? <span className="wt-badge wt-badge-new">First seen</span> : null}
+            {enemy.level ? <span className="wt-stat-chip">Lv {enemy.level}</span> : null}
+            {enemy.hp ? <span className="wt-stat-chip">HP {enemy.hp}</span> : null}
+            {enemy.ap ? <span className="wt-stat-chip">AP {enemy.ap}</span> : null}
+            {enemy.weaknesses.length > 0 ? <span className="wt-stat-chip wt-stat-weak">Weak: {enemy.weaknesses.slice(0, 3).join(", ")}</span> : null}
+            {enemy.absorbs && enemy.absorbs.length > 0 ? <span className="wt-stat-chip wt-stat-absorb">Absorbs: {enemy.absorbs.join(", ")}</span> : null}
+            {enemy.immunities && enemy.immunities.length > 0 ? <span className="wt-stat-chip wt-stat-absorb">Null: {enemy.immunities.join(", ")}</span> : null}
+            {enemy.blueMagic.length > 0 ? <span className="wt-stat-chip wt-stat-blue">Eat: {enemy.blueMagic.join(", ")}</span> : null}
+          </div>
+        </div>
+        {enemy.steals.length > 0 || enemy.drops.length > 0 ? (
+          <div className="wt-enemy-row-loot">
+            {enemy.steals.length > 0 ? (
+              <div className="wt-inline-steals">
+                <span className="wt-loot-label">Steal:</span>
+                {enemy.steals.map((steal) => {
+                  const stolen = isMarked(steal.markId);
+                  return (
+                    <div
+                      className={stolen ? "wt-steal-pill done" : "wt-steal-pill"}
+                      key={steal.markId}
+                      onClick={(event) => handleChecklistCardClick(event, steal.markId, onToggleMark)}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={stolen}
+                        aria-label={`Mark ${steal.itemName} stolen from ${enemy.name}`}
+                        onChange={() => onToggleMark(steal.markId)}
+                      />
+                      <ItemNameTrigger name={steal.itemName} onPeekItem={onPeekItem} />
+                    </div>
+                  );
+                })}
+              </div>
+            ) : null}
+            {enemy.drops.length > 0 ? (
+              <span className="wt-drop-line">
+                <span className="wt-loot-label">Drop:</span>{" "}
+                {enemy.drops.map((drop, idx) => (
+                  <span key={`${drop.itemName}-${idx}`}>
+                    {idx > 0 ? ", " : ""}
+                    <ItemNameTrigger name={drop.itemName} onPeekItem={onPeekItem} />
+                  </span>
+                ))}
+              </span>
+            ) : null}
+          </div>
+        ) : null}
+      </div>
+    );
+  };
 
   return (
     <details
@@ -102,77 +217,48 @@ export function InlineAreaEnemiesBlock({ pools, isMarked, onToggleMark, onPeekIt
     >
       <summary className="wt-inline-collapsible-summary">
         <span className="wt-inline-kicker">Area Enemies</span>
-        <span className="wt-inline-preview">{previewNames}{extraCount}</span>
-        <span className="wt-inline-count">{markedCount}/{enemies.length} seen</span>
+        {activePools.length > 2 ? (
+          <span className="wt-inline-preview">{activePools.length} zones · {uniqueEnemies.length} unique enemies</span>
+        ) : (
+          <span className="wt-inline-preview">{previewNames}{extraCount}</span>
+        )}
+        <span className="wt-inline-count">{markedCount}/{uniqueEnemies.length} seen</span>
       </summary>
-      <div className="wt-inline-enemy-table" role="list" aria-label="Area random enemies">
-        {enemies.map((enemy) => {
-          const seen = isMarked(enemy.markId);
-          return (
-            <div
-              className={seen ? "wt-enemy-row done" : "wt-enemy-row"}
-              key={enemy.enemyId}
-              role="listitem"
-              onClick={(event) => handleChecklistCardClick(event, enemy.markId, onToggleMark)}
-            >
-              <div className="wt-enemy-row-main">
-                <label className="wt-inline-check-label">
-                  <input type="checkbox" checked={seen} onChange={() => onToggleMark(enemy.markId)} />
-                  <span className="wt-enemy-name">{enemy.name}</span>
-                </label>
-                <div className="wt-enemy-badges">
-                  {enemy.isFirstAppearance ? <span className="wt-badge wt-badge-new">First seen</span> : null}
-                  {enemy.level ? <span className="wt-stat-chip">Lv {enemy.level}</span> : null}
-                  {enemy.hp ? <span className="wt-stat-chip">HP {enemy.hp}</span> : null}
-                  {enemy.ap ? <span className="wt-stat-chip">AP {enemy.ap}</span> : null}
-                  {enemy.weaknesses.length > 0 ? <span className="wt-stat-chip wt-stat-weak">Weak: {enemy.weaknesses.slice(0, 3).join(", ")}</span> : null}
-                  {enemy.absorbs && enemy.absorbs.length > 0 ? <span className="wt-stat-chip wt-stat-absorb">Absorbs: {enemy.absorbs.join(", ")}</span> : null}
-                  {enemy.immunities && enemy.immunities.length > 0 ? <span className="wt-stat-chip wt-stat-absorb">Null: {enemy.immunities.join(", ")}</span> : null}
-                  {enemy.blueMagic.length > 0 ? <span className="wt-stat-chip wt-stat-blue">Eat: {enemy.blueMagic.join(", ")}</span> : null}
+      {activePools.length === 1 ? (
+        <div className="wt-inline-enemy-table" role="list" aria-label="Area random enemies">
+          {activePools[0].enemies.map((enemy) => renderEnemyRow(enemy, activePools[0].encounterId))}
+        </div>
+      ) : (
+        <div className="wt-enemy-pool-list">
+          {activePools.length >= 4 ? (
+            <label className="wt-enemy-pool-filter">
+              <Search size={14} aria-hidden="true" />
+              <span className="sr-only">Filter by zone or enemy name</span>
+              <input
+                type="search"
+                value={poolQuery}
+                onChange={(event) => setPoolQuery(event.target.value)}
+                placeholder="Filter by zone or enemy name…"
+              />
+            </label>
+          ) : null}
+          {filteredPools.length === 0 ? (
+            <p className="wt-enemy-pool-empty">No matching zones or enemies.</p>
+          ) : (
+            filteredPools.map((pool) => (
+              <div className="wt-enemy-pool-group" key={pool.encounterId}>
+                <div className="wt-enemy-pool-head">
+                  <strong>{pool.title}</strong>
+                  {pool.location ? <small>{pool.location}</small> : null}
+                </div>
+                <div className="wt-inline-enemy-table" role="list" aria-label={pool.title}>
+                  {pool.enemies.map((enemy) => renderEnemyRow(enemy, pool.encounterId))}
                 </div>
               </div>
-              {enemy.steals.length > 0 || enemy.drops.length > 0 ? (
-                <div className="wt-enemy-row-loot">
-                  {enemy.steals.length > 0 ? (
-                    <div className="wt-inline-steals">
-                      <span className="wt-loot-label">Steal:</span>
-                      {enemy.steals.map((steal) => {
-                        const stolen = isMarked(steal.markId);
-                        return (
-                          <div
-                            className={stolen ? "wt-steal-pill done" : "wt-steal-pill"}
-                            key={steal.markId}
-                            onClick={(event) => handleChecklistCardClick(event, steal.markId, onToggleMark)}
-                          >
-                            <input
-                              type="checkbox"
-                              checked={stolen}
-                              aria-label={`Mark ${steal.itemName} stolen from ${enemy.name}`}
-                              onChange={() => onToggleMark(steal.markId)}
-                            />
-                            <ItemNameTrigger name={steal.itemName} onPeekItem={onPeekItem} />
-                          </div>
-                        );
-                      })}
-                    </div>
-                  ) : null}
-                  {enemy.drops.length > 0 ? (
-                    <span className="wt-drop-line">
-                      <span className="wt-loot-label">Drop:</span>{" "}
-                      {enemy.drops.map((drop, idx) => (
-                        <span key={`${drop.itemName}-${idx}`}>
-                          {idx > 0 ? ", " : ""}
-                          <ItemNameTrigger name={drop.itemName} onPeekItem={onPeekItem} />
-                        </span>
-                      ))}
-                    </span>
-                  ) : null}
-                </div>
-              ) : null}
-            </div>
-          );
-        })}
-      </div>
+            ))
+          )}
+        </div>
+      )}
     </details>
   );
 }

@@ -11343,6 +11343,7 @@ const singleSourcePathCorroborationByItemId: Readonly<Partial<Record<string, str
 
 const targetEnemyLootPathSpecs: ReadonlyArray<readonly [enemyId: string, encounterId: string, chapterId: string, availability: ItemAcquisitionAvailability]> = [
   ["enemy.type-c", "encounter.return-to-alexandria.type-c-escape", "disc-2.return-to-alexandria", "limited-window"],
+  ["enemy.soldier-b", "encounter.return-to-alexandria.soldier-b-patrol", "disc-2.return-to-alexandria", "limited-window"],
   ["enemy.epitaph", "encounter.oeilvert.epitaph-pool", "disc-3.forgotten-continent", "limited-window"],
   ["enemy.yan", "encounter.aerial-exploration.vile-island-yan-pool", "disc-3.aerial-exploration", "repeatable"],
   ["enemy.ring-leader", "encounter.portal-to-another-world.ring-leader-pool", "disc-3.portal-to-another-world", "repeatable"],

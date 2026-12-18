@@ -725,6 +725,7 @@ for (const chapterId of guideChapterSequence) {
     })
     .sort((left, right) => left.placement.order - right.placement.order);
 
+  const INLINE_COMPONENT_ONLY_ENEMY_IDS = new Set(["enemy.sand-golem-core"]);
   const uniqueAreaEnemyIds = new Set();
   let bossCount = 0;
   for (const { encounter, placement } of chapterEncounters) {
@@ -748,12 +749,13 @@ for (const chapterId of guideChapterSequence) {
         enemies: formationEnemies.map((enemy) => buildInlineEnemy(enemy, chapterId, true)),
       });
     } else {
-      for (const enemy of formationEnemies) uniqueAreaEnemyIds.add(enemy.id);
+      const areaPoolEnemies = formationEnemies.filter((enemy) => !INLINE_COMPONENT_ONLY_ENEMY_IDS.has(enemy.id));
+      for (const enemy of areaPoolEnemies) uniqueAreaEnemyIds.add(enemy.id);
       sections[placement.sectionId].areaPools.push({
         encounterId: encounter.id,
         title: formatPlayerLabel(encounter.title),
         ...(encounter.location ? { location: formatPlayerText(encounter.location) } : {}),
-        enemies: formationEnemies.map((enemy) => buildInlineEnemy(enemy, chapterId, false)),
+        enemies: areaPoolEnemies.map((enemy) => buildInlineEnemy(enemy, chapterId, false)),
       });
     }
   }

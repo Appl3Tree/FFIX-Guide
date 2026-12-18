@@ -2703,7 +2703,7 @@ test("Phoenix Pinion and Gysahl Greens have source-backed acquisition and recipe
   const cavesItems = sources.find((source) => source.id === "cavesofnarshe-ff9-items");
   const cavesChocobo = sources.find((source) => source.id === "cavesofnarshe-ff9-chocobo-guide");
 
-  assert.equal(pinionPaths.length, 74);
+  assert.equal(pinionPaths.length, 75);
   assert.equal(pinionsById.get("item-path.disc-3.card-tournament.treno-catoblepas-phoenix-pinion-semi-rare-steal")?.availability, "one-time-encounter");
   for (const id of [
     "item-path.disc-4.memoria.behemoth-b.phoenix-pinion-common-steal",

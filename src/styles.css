@@ -1519,6 +1519,7 @@ input:checked + .custom-check svg { opacity: 1; }
 .wt-badge-new { border-color: #b4d2c0; background: #e6f3eb; color: #1b4b38; }
 .wt-badge-warn { border-color: #dec4a6; background: #faf0e2; color: #734416; }
 .wt-badge-teal { border-color: #b5cfd0; background: #e8f2f2; color: #1a4b4c; }
+.wt-badge-friendly { border-color: #7eb8a6; background: #dff4ed; color: #0f4739; text-transform: none; }
 .wt-badge-gold { border-color: #d6bc82; background: #fbf3de; color: #694910; gap: 4px; }
 .wt-inline-achievements { border-color: #dfd0a8; background: #fdfaf1; }
 .wt-inline-achievements.all-done { border-color: #c5dacd; background: #f3f8f5; }
@@ -1656,6 +1657,17 @@ input:checked + .custom-check svg { opacity: 1; }
 .wt-inline-preview { color: var(--ink); font: 500 12.5px var(--sans); flex: 1; min-width: 120px; overflow-wrap: anywhere; }
 
 .wt-inline-enemy-table { display: grid; gap: 6px; padding: 10px 12px 12px; border-top: 1px solid var(--hairline); }
+.wt-enemy-pool-list { display: grid; gap: 10px; padding: 10px 12px 12px; border-top: 1px solid var(--hairline); }
+.wt-enemy-pool-filter { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid var(--hairline-strong); border-radius: 6px; background: var(--surface); color: var(--ink-muted); }
+.wt-enemy-pool-filter:focus-within { border-color: var(--teal); outline: 2px solid rgba(36, 92, 88, .22); }
+.wt-enemy-pool-filter input { width: 100%; min-width: 0; border: 0; outline: none; background: transparent; color: var(--ink); font-size: 12.5px; }
+.wt-enemy-pool-filter input::placeholder { color: var(--ink-muted); }
+.wt-enemy-pool-group { border: 1px solid #dedcd4; border-radius: 6px; background: var(--surface); overflow: hidden; }
+.wt-enemy-pool-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; padding: 7px 10px; background: #f4f2ec; }
+.wt-enemy-pool-head strong { font-size: 12px; font-weight: 700; color: var(--ink); }
+.wt-enemy-pool-head small { font-size: 11px; color: var(--ink-muted); }
+.wt-enemy-pool-group .wt-inline-enemy-table { padding: 8px; }
+.wt-enemy-pool-empty { margin: 2px 0; padding: 12px; border: 1px dashed var(--hairline-strong); border-radius: 6px; text-align: center; font-size: 12.5px; color: var(--ink-muted); }
 .wt-enemy-row { display: grid; gap: 5px; padding: 7px 9px; border: 1px solid #e5e3db; border-radius: 6px; background: #fcfbf8; cursor: pointer; }
 .wt-enemy-row.done { background: #f2f7f4; border-color: #cfe0d5; }
 .wt-enemy-row.done .wt-enemy-name { text-decoration: line-through; color: #546861; }
@@ -1961,6 +1973,16 @@ input:checked + .custom-check svg { opacity: 1; }
 :root[data-theme="dark"] .wt-stat-weak { background: #362219; border-color: #70432d; color: #f6c2a2; }
 :root[data-theme="dark"] .wt-badge-teal,
 :root[data-theme="dark"] .wt-stat-blue { background: #172e3a; border-color: #2f6078; color: #9fd8f2; }
+:root[data-theme="dark"] .wt-badge-friendly { background: #12362d; border-color: #2d7a66; color: #9ee8d2; }
+:root[data-theme="dark"] .wt-enemy-pool-filter { background: var(--surface-soft); border-color: var(--hairline-strong); color: var(--ink-muted); }
+:root[data-theme="dark"] .wt-enemy-pool-filter:focus-within { border-color: #7cd0c8; outline-color: rgba(124, 208, 200, .28); }
+:root[data-theme="dark"] .wt-enemy-pool-filter input[type="search"] { background: transparent; color: var(--ink); }
+:root[data-theme="dark"] .wt-enemy-pool-filter input::placeholder { color: var(--ink-muted); }
+:root[data-theme="dark"] .wt-enemy-pool-group { background: var(--surface); border-color: var(--hairline); }
+:root[data-theme="dark"] .wt-enemy-pool-head { background: var(--paper-2); }
+:root[data-theme="dark"] .wt-enemy-pool-head strong { color: var(--ink); }
+:root[data-theme="dark"] .wt-enemy-pool-head small,
+:root[data-theme="dark"] .wt-enemy-pool-empty { color: var(--ink-muted); }
 :root[data-theme="dark"] .gsearch-badge { background: #20313d; border-color: #384e5e; color: #d7e3ea; }
 :root[data-theme="dark"] .gsearch-result-row:hover,
 :root[data-theme="dark"] .gsearch-result-row.active { background: #1c313b; border-color: #37646c; }

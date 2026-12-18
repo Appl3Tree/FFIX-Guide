@@ -155,9 +155,9 @@ test("key Disc I–IV combat maps surface their area enemy pools on their entry 
 
   // Disc II
   const cleyraTrunk = sectionEnemyIds("disc-2.cleyra", "cleyra-trunk");
-  assert.ok(cleyraTrunk.has("enemy.dragonfly") && cleyraTrunk.has("enemy.crawler"));
+  assert.ok(cleyraTrunk.has("enemy.dragonfly") && cleyraTrunk.has("enemy.crawler") && !cleyraTrunk.has("enemy.sand-golem-core"));
   const alexRescue = sectionEnemyIds("disc-2.return-to-alexandria", "return-alexandria-cage-and-timer");
-  assert.ok(alexRescue.has("enemy.type-c") && alexRescue.has("enemy.bandersnatch"));
+  assert.ok(alexRescue.has("enemy.type-c") && alexRescue.has("enemy.bandersnatch") && alexRescue.has("enemy.soldier-b"));
   assert.ok(sectionEnemyIds("disc-2.pinnacle-rocks", "pinnacle-rocks-arrival-and-monty").has("enemy.sand-scorpion"));
   assert.ok(sectionEnemyIds("disc-2.journey-to-outer-continent", "fossil-roo-entrance-and-lani").has("enemy.abomination"));
   assert.ok(sectionEnemyIds("disc-2.conde-petie-mountain-path", "conde-petie-mountain-path-first-climb").has("enemy.gnoll"));
@@ -174,8 +174,24 @@ test("key Disc I–IV combat maps surface their area enemy pools on their entry 
   assert.ok(sectionEnemyIds("disc-3.lost-continent", "lost-continent-gulug-upper-level").has("enemy.grenade"));
   assert.ok(sectionEnemyIds("disc-3.ipsens-castle", "ipsens-entrance-and-kumool").has("enemy.agares"));
   assert.ok(sectionEnemyIds("disc-3.ipsens-castle", "ipsens-stairwell-and-fresco").has("enemy.tonberry"));
+  const aerialRagtime = allInlineBundles["disc-3.aerial-exploration"].sections["aerial-ragtime-mouse"];
+  assert.deepEqual(aerialRagtime.areaPools, []);
+  assert.ok(allInlineBundles["disc-1.ice-cavern"].sections["ice-ragtime-mouse-early-window"].bossEncounters.some((entry) => entry.encounterId === "encounter.ragtime-mouse.world-map-forest-quiz"));
+  const aerialGrotto = allInlineBundles["disc-3.aerial-exploration"].sections["aerial-grotto-and-ponds"];
+  assert.ok(aerialGrotto.areaPools.length >= 20);
   const terra = sectionEnemyIds("disc-3.portal-to-another-world", "portal-terra-route");
-  assert.ok(terra.has("enemy.ring-leader") && terra.has("enemy.hecteyes") && !terra.has("enemy.mover-left"));
+  assert.ok(
+    terra.has("enemy.ring-leader")
+    && terra.has("enemy.hecteyes")
+    && terra.has("enemy.mover-left")
+    && terra.has("enemy.mover-middle")
+    && terra.has("enemy.mover-right"),
+  );
+  const pandemoniumMindControl = allInlineBundles["disc-3.portal-to-another-world"].sections["portal-pandemonium-mind-control"];
+  assert.ok(!pandemoniumMindControl.areaPools.some((pool) => pool.encounterId === "encounter.pandemonium.mover-trio"));
+  const pandemoniumOrbs = allInlineBundles["disc-3.portal-to-another-world"].sections["portal-pandemonium-orbs-elevator"];
+  assert.ok(pandemoniumOrbs.areaPools.some((pool) => pool.encounterId === "encounter.pandemonium.random-pool"));
+  assert.ok(pandemoniumOrbs.areaPools.some((pool) => pool.encounterId === "encounter.pandemonium.mover-trio"));
   assert.ok(sectionEnemyIds("disc-3.portal-to-another-world", "portal-pandemonium-orbs-elevator").has("enemy.malboro-pandemonium"));
 
   // Disc IV
