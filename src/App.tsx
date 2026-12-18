@@ -766,12 +766,10 @@ function App() {
             profile={activeProfile}
             profileCount={library.profiles.length}
             profiles={library.profiles}
-            activeProfileId={activeProfile.id}
             profileName={profileName}
             profileMessage={profileMessage}
             isNewProfileNameDuplicate={isNewProfileNameDuplicate}
             onNameChange={setProfileName}
-            onProfileChange={(selectedProfileId) => setLibrary((current) => ({ ...current, selectedProfileId }))}
             onAddProfile={addProfile}
             onRenameProfile={renameActiveProfile}
             onDeleteProfile={deleteActiveProfile}
@@ -802,7 +800,7 @@ function App() {
             onPeekItem={setQuickPeekItem}
             onAcknowledgeWarning={acknowledgeWarning}
           />}
-          {view === "ates" && <AteTracker profile={activeProfile} onToggle={toggleObjective} onOpenChapter={openChapter} />}
+          {view === "ates" && <AteTracker profile={activeProfile} onPlatformChange={(platform) => updateProfile({ platform })} onToggle={toggleObjective} onOpenChapter={openChapter} />}
           {view === "missables" && <Missables profile={activeProfile} initialQuery={missablesFilterRequest?.query} queryNonce={missablesFilterRequest?.nonce} onToggle={toggleObjective} onAcknowledgeWarning={acknowledgeWarning} onOpenChapter={openChapter} />}
           {view === "achievements" && <Suspense fallback={<div role="status"><PageHeading eyebrow="PLATFORM GOALS" title="Achievements" lead="Loading platform achievement criteria…" /></div>}><AchievementsView profile={activeProfile} platform={activeProfile.platform} onPlatformChange={(platform) => updateProfile({ platform })} onToggle={toggleObjective} onOpenChapter={openChapter} onOpenAteTracker={() => navigate("ates")} initialQuery={achievementsFilterRequest?.query} queryNonce={achievementsFilterRequest?.nonce} /></Suspense>}
           {view === "reference" && <Suspense fallback={<div role="status"><PageHeading eyebrow="SYSTEMS & DATA" title="Reference" lead="Loading reference data…" /></div>}><ReferenceView
@@ -1006,12 +1004,10 @@ function Overview({
   profile,
   profileCount,
   profiles,
-  activeProfileId,
   profileName,
   profileMessage,
   isNewProfileNameDuplicate,
   onNameChange,
-  onProfileChange,
   onAddProfile,
   onRenameProfile,
   onDeleteProfile,
@@ -1032,12 +1028,10 @@ function Overview({
   profile: PlaythroughProfile;
   profileCount: number;
   profiles: PlaythroughProfile[];
-  activeProfileId: string;
   profileName: string;
   profileMessage: string;
   isNewProfileNameDuplicate: boolean;
   onNameChange: (value: string) => void;
-  onProfileChange: (id: string) => void;
   onAddProfile: () => void;
   onRenameProfile: (name: string) => void;
   onDeleteProfile: () => void;
@@ -1121,7 +1115,6 @@ function Overview({
           <p className="page-lead">Jump right back into the walkthrough, watch your next cutoff warning, and adjust run rules below whenever needed.</p>
         </div>
         <div className="overview-profile-tools">
-          <label className="overview-profile-select"><span className="label-muted">ACTIVE PROFILE</span><select value={activeProfileId} onChange={(event) => onProfileChange(event.target.value)}>{profiles.map((item) => <option value={item.id} key={item.id}>{profileOptionLabel(item, profiles)}</option>)}</select></label>
           <div className="local-state"><span className="local-state-dot" /> Saved on this device</div>
         </div>
       </div>
@@ -1416,8 +1409,9 @@ function ExcaliburTimer({ profile, onRecordCheckpoint }: {
   );
 }
 
-function AteTracker({ profile, onToggle, onOpenChapter }: {
+function AteTracker({ profile, onPlatformChange, onToggle, onOpenChapter }: {
   profile: PlaythroughProfile;
+  onPlatformChange: (platform: PlatformChoice) => void;
   onToggle: (id: string) => void;
   onOpenChapter: (chapterId: string) => void;
 }) {
@@ -1464,29 +1458,52 @@ function AteTracker({ profile, onToggle, onOpenChapter }: {
           <div className="ate-progress-meter" role="progressbar" aria-label="Movie Critic target scenes marked" aria-valuemin={0} aria-valuemax={movieCriticTarget} aria-valuenow={Math.min(markedCount, movieCriticTarget)}><span style={{ width: `${Math.min(100, markedCount / movieCriticTarget * 100)}%` }} /></div>
         </section>
       : <section className="ate-progress-panel" aria-label="Movie Critic platform availability">
-          <div><span className="eyebrow">MOVIE CRITIC · PLATFORM NOTE</span><strong>{profile.platform === "ios" ? "Not included on iOS Game Center" : profile.platform === "unselected" ? "Choose your platform in Overview to check Movie Critic eligibility" : `${platformLabels[profile.platform]} has no platform trophy list`}</strong><small>{customSideContentExcluded ? "Side Content is not selected, so this profile hides individual ATE scene tracking. Add Side Content on Overview to include that checklist." : "All 83 ATE scenes remain available below for full story completion."}</small></div>
+          <div><span className="eyebrow">MOVIE CRITIC · PLATFORM NOTE</span><strong>{profile.platform === "ios" ? "Not included on iOS Game Center" : profile.platform === "unselected" ? "Choose your platform to check Movie Critic eligibility" : `${platformLabels[profile.platform]} has no platform trophy list`}</strong><small>{customSideContentExcluded ? "Side Content is not selected, so this profile hides individual ATE scene tracking. Add Side Content on Overview to include that checklist." : "All 83 ATE scenes remain available below for full story completion."}</small></div>
+          {profile.platform === "unselected" && (
+            <label className="ate-inline-platform">
+              <span>Platform</span>
+              <select value={profile.platform} onChange={(event) => onPlatformChange(event.target.value as PlatformChoice)}>
+                {platformOptions(profile.platform).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+              </select>
+            </label>
+          )}
         </section>}
-    {applicableAteObjectiveDependencies.length > 0 && <section className="ate-dependency-summary" aria-label="Tracked ATE prerequisite links">
-      <div><span className="eyebrow">SCENE PREREQUISITES</span><strong>{markedDependencyCount} / {applicableAteObjectiveDependencies.length} prerequisite scenes marked</strong></div>
-      <p>Watch prerequisite scenes before moving on so linked follow-up ATEs appear on time.</p>
-    </section>}
-    {accessObjectiveGroups.length > 0 && <section className="ate-access-dependencies" aria-label="Tracked access prerequisites for optional objectives">
-      <div className="ate-access-heading"><div><span className="eyebrow">BONUS UNLOCKS</span><h2>Scenes and steps that open extra rewards</h2></div><p>Completing these prerequisites unlocks extra treasures, scenes, or late-game locations.</p></div>
-      {accessObjectiveGroups.map(({ objective, dependencies }) => {
-        const markedCount = dependencies.filter((dependency) => objectiveIsComplete(profile, dependency.prerequisiteObjectiveId)).length;
-        const chapterId = objective.chapterIds?.[0];
-        return <article className="ate-access-objective" key={objective.id}>
-          <div className="ate-access-objective-heading"><strong>{objective.title}</strong><span>{markedCount} / {dependencies.length} linked requirements marked</span></div>
-          <ul>{dependencies.map((dependency) => {
-            const event = activeTimeEvents.find((candidate) => candidate.objectiveId === dependency.prerequisiteObjectiveId);
-            const prerequisite = objectives.find((candidate) => candidate.id === dependency.prerequisiteObjectiveId);
-            const done = objectiveIsComplete(profile, dependency.prerequisiteObjectiveId);
-            return <li className={done ? "is-complete" : ""} key={dependency.prerequisiteObjectiveId}><span className="ate-access-mark" aria-hidden="true">{done ? "✓" : "·"}</span><span>{event?.title ?? prerequisite?.title ?? dependency.prerequisiteObjectiveId}</span><span>{done ? "Marked" : "Not marked"}</span></li>;
-          })}</ul>
-          {chapterId && <button type="button" className="text-action" onClick={() => onOpenChapter(chapterId)}>Open {chapterId === "disc-2.cleyra" ? "Cleyra walkthrough" : "related walkthrough"} <span aria-hidden="true">↗</span></button>}
-        </article>;
-      })}
-    </section>}
+    {(applicableAteObjectiveDependencies.length > 0 || accessObjectiveGroups.length > 0) && (
+      <details className="ate-access-disclosure">
+        <summary className="ate-access-disclosure-summary">
+          <div className="ate-access-disclosure-copy">
+            <span className="eyebrow">BONUS UNLOCKS &amp; PREREQUISITES</span>
+            <strong>{markedDependencyCount} / {applicableAteObjectiveDependencies.length} prerequisite scenes marked · {accessObjectiveGroups.length} bonus unlock chain{accessObjectiveGroups.length === 1 ? "" : "s"}</strong>
+          </div>
+          <span className="ate-access-disclosure-cue">
+            <span className="ate-access-cue-closed">Show details</span>
+            <span className="ate-access-cue-open">Hide details</span>
+          </span>
+        </summary>
+        <div className="ate-access-disclosure-body">
+          {applicableAteObjectiveDependencies.length > 0 && (
+            <p className="ate-dependency-note">Watch prerequisite scenes before moving on so linked follow-up ATEs appear on time.</p>
+          )}
+          {accessObjectiveGroups.length > 0 && <section className="ate-access-dependencies" aria-label="Tracked access prerequisites for optional objectives">
+            <div className="ate-access-heading"><div><span className="eyebrow">BONUS UNLOCKS</span><h2>Scenes and steps that open extra rewards</h2></div><p>Completing these prerequisites unlocks extra treasures, scenes, or late-game locations.</p></div>
+            {accessObjectiveGroups.map(({ objective, dependencies }) => {
+              const groupMarkedCount = dependencies.filter((dependency) => objectiveIsComplete(profile, dependency.prerequisiteObjectiveId)).length;
+              const chapterId = objective.chapterIds?.[0];
+              return <article className="ate-access-objective" key={objective.id}>
+                <div className="ate-access-objective-heading"><strong>{objective.title}</strong><span>{groupMarkedCount} / {dependencies.length} linked requirements marked</span></div>
+                <ul>{dependencies.map((dependency) => {
+                  const event = activeTimeEvents.find((candidate) => candidate.objectiveId === dependency.prerequisiteObjectiveId);
+                  const prerequisite = objectives.find((candidate) => candidate.id === dependency.prerequisiteObjectiveId);
+                  const done = objectiveIsComplete(profile, dependency.prerequisiteObjectiveId);
+                  return <li className={done ? "is-complete" : ""} key={dependency.prerequisiteObjectiveId}><span className="ate-access-mark" aria-hidden="true">{done ? "✓" : "·"}</span><span>{event?.title ?? prerequisite?.title ?? dependency.prerequisiteObjectiveId}</span><span>{done ? "Marked" : "Not marked"}</span></li>;
+                })}</ul>
+                {chapterId && <button type="button" className="text-action" onClick={() => onOpenChapter(chapterId)}>Open {chapterId === "disc-2.cleyra" ? "Cleyra walkthrough" : "related walkthrough"} <span aria-hidden="true">↗</span></button>}
+              </article>;
+            })}
+          </section>}
+        </div>
+      </details>
+    )}
     <div className="ate-source-note"><p><strong>79 countable scenes fit on a single playthrough</strong> (out of 80 listed, since Vivi’s two Treno scenes are mutually exclusive). The three <em>Teach Me, Mogster!</em> tutorials are tracked separately and do not count toward Movie Critic.</p>
       {profile.platform === "ios" && <p>iOS Game Center does not include the Movie Critic achievement, though every scene is still playable for full story completion.</p>}
     </div>
@@ -2006,27 +2023,28 @@ function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective,
                   </button>
                 )}
               </div>
-              <div className="wt-toc-toolbar">
-                {activeChapter.sections.length > 1 && (
-                  <nav className="wt-section-toc" aria-label="Jump to section in this chapter">
-                    <span className="wt-section-toc-label">Jump to:</span>
-                    <ol>
-                      {activeChapter.sections.map((section, idx) => (
-                        <li key={section.id}>
-                          <button type="button" className="wt-section-toc-link" onClick={() => scrollToSection(section.id)}>
-                            <span>{String(idx + 1).padStart(2, "0")}</span> {section.title.split(" — ")[0]}
-                          </button>
-                        </li>
-                      ))}
-                    </ol>
-                  </nav>
-                )}
-                <label className="wt-hide-done-toggle">
-                  <input type="checkbox" checked={hideCompletedSteps} onChange={(event) => setHideCompletedSteps(event.target.checked)} />
-                  <span>Hide completed steps</span>
-                </label>
-              </div>
             </header>
+
+            <div className="wt-toc-toolbar">
+              {activeChapter.sections.length > 1 && (
+                <nav className="wt-section-toc" aria-label="Jump to section in this chapter">
+                  <span className="wt-section-toc-label">Jump to:</span>
+                  <ol>
+                    {activeChapter.sections.map((section, idx) => (
+                      <li key={section.id}>
+                        <button type="button" className="wt-section-toc-link" onClick={() => scrollToSection(section.id)}>
+                          <span>{String(idx + 1).padStart(2, "0")}</span> {section.title.split(" — ")[0]}
+                        </button>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+              )}
+              <label className="wt-hide-done-toggle">
+                <input type="checkbox" checked={hideCompletedSteps} onChange={(event) => setHideCompletedSteps(event.target.checked)} />
+                <span>Hide completed steps</span>
+              </label>
+            </div>
 
             {profile.route !== "standard" && activeChapter.timedRouteNote && formatPlayerText(activeChapter.timedRouteNote) && (
               <div className="chapter-route-note"><AlertTriangle size={16} aria-hidden="true" /><p>{formatPlayerText(activeChapter.timedRouteNote)}</p></div>
@@ -2379,6 +2397,9 @@ function Missables({ profile, initialQuery, queryNonce, onToggle, onAcknowledgeW
           const progressLabel = done ? "MARKED COMPLETE" : acknowledged ? "ACKNOWLEDGED · STILL UNMARKED" : progressState === "actionable" ? "OPEN WINDOW · ACT NOW" : progressState === "available-later" ? "AVAILABLE LATER" : progressState === "missed" ? "MISSED · REVIEW RECOVERY" : progressState === "recoverable" ? "RECOVERABLE LATER" : progressState === "area-unset" ? "SET CURRENT AREA TO PLACE" : "REVIEW CUTOFF DETAILS";
           const playerNote = record.note && !isInternalProvenanceNote(record.note) ? formatPlayerText(record.note) : "";
           const nextAvailabilityText = formatPlayerText(record.nextAvailability) || "No later availability on this save.";
+          const warningArea = record.warningChapterIds?.[0]
+            ? guideAreas.find((area) => area.id === record.warningChapterIds?.[0])
+            : undefined;
           return <article className={`missable-record record-severity-${record.severity} ${done ? "missable-done" : progressState === "missed" ? "missable-past" : record.severity === "critical" && progressState === "actionable" ? "missable-active" : ""}`} key={record.id}>
             <div className="missable-main">
               <div className="missable-top"><div className="missable-title-line"><span className="severity-icon"><AlertTriangle size={18} /></span><div><span className="eyebrow">{progressLabel}</span><h2>{formatPlayerText(record.title)}</h2><div className="missable-classifications">{record.classification.map((classification) => <span className="classification-tag" key={classification}>{missableClassificationLabels[classification]}</span>)}</div></div></div><span className={`tag ${record.severity === "critical" ? "tag-critical" : record.severity === "high" ? "tag-high" : "tag-info"}`}>{severityLabel}</span></div>
@@ -2389,13 +2410,14 @@ function Missables({ profile, initialQuery, queryNonce, onToggle, onAcknowledgeW
                 <div><span className="label-muted">WHAT TO DO / RECOVERY</span><p>{formatPlayerText(record.action)} {formatPlayerText(record.recovery)}</p></div>
               </div>
               {playerNote && <p className="missable-note">{playerNote}</p>}
-              {record.warningChapterIds?.[0] && (() => {
-                const warningArea = guideAreas.find((area) => area.id === record.warningChapterIds?.[0]);
-                return warningArea ? <div className="missable-footer"><button type="button" className="inline-link missable-chapter-jump" onClick={() => onOpenChapter(warningArea.id)}>Open {warningArea.title} walkthrough</button></div> : null;
-              })()}
             </div>
-            <label className="objective-check missable-check"><input type="checkbox" checked={done} onChange={() => onToggle(record.objectiveId)} /><span className="custom-check" aria-hidden="true"><Check size={13} /></span><span>Mark this objective complete</span></label>
-            {!done && <button className="missable-acknowledgement" type="button" aria-pressed={acknowledged} onClick={() => onAcknowledgeWarning(record.id)}>{acknowledged ? "Clear warning acknowledgement" : "I reviewed this warning"}</button>}
+            <div className="missable-action-bar">
+              <label className="objective-check missable-check"><input type="checkbox" checked={done} onChange={() => onToggle(record.objectiveId)} /><span className="custom-check" aria-hidden="true"><Check size={13} /></span><span>Mark this objective complete</span></label>
+              <div className="missable-action-buttons">
+                {!done && <button className="missable-acknowledgement" type="button" aria-pressed={acknowledged} onClick={() => onAcknowledgeWarning(record.id)}>{acknowledged ? "Clear warning acknowledgement" : "I reviewed this warning"}</button>}
+                {warningArea && <button type="button" className="missable-chapter-jump" onClick={() => onOpenChapter(warningArea.id)}>Open {warningArea.title} walkthrough <span aria-hidden="true">↗</span></button>}
+              </div>
+            </div>
           </article>;
         })}
         {filteredRecords.length === 0 && <div className="empty-state">{records.length === 0 ? "No missable warnings apply to your current goal, route, platform, and selected categories." : "No missable warnings match the current search and filters."}</div>}

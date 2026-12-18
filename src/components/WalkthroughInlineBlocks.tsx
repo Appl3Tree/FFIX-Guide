@@ -96,6 +96,102 @@ function deduplicatePoolEnemies(entries: InlineAreaEnemyPool["enemies"]) {
   return unique;
 }
 
+export type CoalescedEnemyPool = {
+  key: string;
+  title: string;
+  location?: string;
+  enemies: InlineAreaEnemyPool["enemies"];
+};
+
+const WORLD_MAP_ENCOUNTERS_SUFFIX_RE = / world-map encounters(?: \((?:Disc [^)]+)\))?$/;
+
+function coalesceIdenticalPools(pools: InlineAreaEnemyPool[]): CoalescedEnemyPool[] {
+  type PoolGroup = {
+    pools: { pool: InlineAreaEnemyPool; enemies: InlineAreaEnemyPool["enemies"] }[];
+  };
+
+  const groups = new Map<string, PoolGroup>();
+  for (const pool of pools) {
+    const dedupedEnemies = deduplicatePoolEnemies(pool.enemies);
+    if (dedupedEnemies.length === 0) continue;
+    const rosterKey = [...new Set(dedupedEnemies.map((enemy) => enemy.enemyId))].sort().join("|");
+    let group = groups.get(rosterKey);
+    if (!group) {
+      group = { pools: [] };
+      groups.set(rosterKey, group);
+    }
+    group.pools.push({ pool, enemies: dedupedEnemies });
+  }
+
+  const result: CoalescedEnemyPool[] = [];
+  for (const group of groups.values()) {
+    if (group.pools.length === 1) {
+      const { pool, enemies } = group.pools[0];
+      result.push({
+        key: pool.encounterId,
+        title: pool.title,
+        location: pool.location,
+        enemies,
+      });
+      continue;
+    }
+
+    const dedupedTitles: string[] = [];
+    for (const { pool } of group.pools) {
+      const title = pool.title.trim();
+      if (title && !dedupedTitles.includes(title)) {
+        dedupedTitles.push(title);
+      }
+    }
+
+    const allWorldMap = group.pools.every(({ pool }) =>
+      WORLD_MAP_ENCOUNTERS_SUFFIX_RE.test(pool.title.trim()),
+    );
+
+    let mergedTitle: string;
+    if (allWorldMap) {
+      const uniqueZones: string[] = [];
+      for (const { pool } of group.pools) {
+        const zone = pool.title.trim().replace(WORLD_MAP_ENCOUNTERS_SUFFIX_RE, "").trim();
+        if (zone && !uniqueZones.includes(zone)) {
+          uniqueZones.push(zone);
+        }
+      }
+      mergedTitle = uniqueZones.length > 0
+        ? `${uniqueZones.join(" · ")} — world-map encounters`
+        : dedupedTitles.join(" · ");
+    } else {
+      mergedTitle = dedupedTitles.join(" · ");
+    }
+
+    const uniqueLocations: string[] = [];
+    for (const { pool } of group.pools) {
+      const loc = pool.location?.trim();
+      if (loc && !uniqueLocations.includes(loc)) {
+        uniqueLocations.push(loc);
+      }
+    }
+
+    const mergedEnemiesById = new Map<string, InlineAreaEnemyPool["enemies"][number]>();
+    for (const { enemies } of group.pools) {
+      for (const enemy of enemies) {
+        if (!mergedEnemiesById.has(enemy.enemyId)) {
+          mergedEnemiesById.set(enemy.enemyId, enemy);
+        }
+      }
+    }
+
+    result.push({
+      key: group.pools.map(({ pool }) => pool.encounterId).join("|"),
+      title: mergedTitle,
+      location: uniqueLocations.length > 0 ? uniqueLocations.join(" · ") : undefined,
+      enemies: [...mergedEnemiesById.values()],
+    });
+  }
+
+  return result;
+}
+
 export function InlineAreaEnemiesBlock({ pools, isMarked, onToggleMark, onPeekItem }: {
   pools: InlineAreaEnemyPool[];
   isMarked: (markId: string) => boolean;
@@ -118,6 +214,7 @@ export function InlineAreaEnemiesBlock({ pools, isMarked, onToggleMark, onPeekIt
   const [poolQuery, setPoolQuery] = useState("");
   if (uniqueEnemies.length === 0) return null;
 
+  const coalescedAllPools = coalesceIdenticalPools(activePools);
   const previewNames = uniqueEnemies.slice(0, 6).map((enemy) => enemy.name).join(", ");
   const extraCount = uniqueEnemies.length > 6 ? ` +${uniqueEnemies.length - 6} more` : "";
   const markedCount = uniqueEnemies.filter((enemy) => isMarked(enemy.markId)).length;
@@ -135,6 +232,9 @@ export function InlineAreaEnemiesBlock({ pools, isMarked, onToggleMark, onPeekIt
         });
       })
     : activePools;
+  const coalescedPools = activePools.length > 1 && normalizedQuery
+    ? coalesceIdenticalPools(filteredPools)
+    : coalescedAllPools;
 
   const renderEnemyRow = (enemy: InlineAreaEnemyPool["enemies"][number], keyPrefix: string) => {
     const seen = isMarked(enemy.markId);
@@ -217,16 +317,16 @@ export function InlineAreaEnemiesBlock({ pools, isMarked, onToggleMark, onPeekIt
     >
       <summary className="wt-inline-collapsible-summary">
         <span className="wt-inline-kicker">Area Enemies</span>
-        {activePools.length > 2 ? (
+        {coalescedAllPools.length > 2 ? (
           <span className="wt-inline-preview">{activePools.length} zones · {uniqueEnemies.length} unique enemies</span>
         ) : (
           <span className="wt-inline-preview">{previewNames}{extraCount}</span>
         )}
         <span className="wt-inline-count">{markedCount}/{uniqueEnemies.length} seen</span>
       </summary>
-      {activePools.length === 1 ? (
+      {coalescedPools.length === 1 && activePools.length === 1 ? (
         <div className="wt-inline-enemy-table" role="list" aria-label="Area random enemies">
-          {activePools[0].enemies.map((enemy) => renderEnemyRow(enemy, activePools[0].encounterId))}
+          {coalescedPools[0].enemies.map((enemy) => renderEnemyRow(enemy, coalescedPools[0].key))}
         </div>
       ) : (
         <div className="wt-enemy-pool-list">
@@ -242,17 +342,17 @@ export function InlineAreaEnemiesBlock({ pools, isMarked, onToggleMark, onPeekIt
               />
             </label>
           ) : null}
-          {filteredPools.length === 0 ? (
+          {coalescedPools.length === 0 ? (
             <p className="wt-enemy-pool-empty">No matching zones or enemies.</p>
           ) : (
-            filteredPools.map((pool) => (
-              <div className="wt-enemy-pool-group" key={pool.encounterId}>
+            coalescedPools.map((pool) => (
+              <div className="wt-enemy-pool-group" key={pool.key}>
                 <div className="wt-enemy-pool-head">
                   <strong>{pool.title}</strong>
                   {pool.location ? <small>{pool.location}</small> : null}
                 </div>
                 <div className="wt-inline-enemy-table" role="list" aria-label={pool.title}>
-                  {pool.enemies.map((enemy) => renderEnemyRow(enemy, pool.encounterId))}
+                  {pool.enemies.map((enemy) => renderEnemyRow(enemy, pool.key))}
                 </div>
               </div>
             ))

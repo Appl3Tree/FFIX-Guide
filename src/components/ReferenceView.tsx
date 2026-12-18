@@ -5,6 +5,7 @@ import { CollectionsTracker } from "./CollectionsTracker";
 import { characterCommandReference } from "../data/characterCommands";
 import type { ReferenceSectionKey } from "../data/globalSearchTypes";
 import { sideContentInventory } from "../data/guide";
+import { REFERENCE_COUNTS } from "../data/referenceCounts";
 import type { PlaythroughProfile } from "../domain/progress";
 import type { AppView } from "../domain/navigation";
 
@@ -30,11 +31,11 @@ type MinigamesSubTab = "ragtime" | "chocographs" | "frogs" | "cards";
 
 const REFERENCE_TABS: Array<{ id: ReferenceTabId; label: string; count: string }> = [
   { id: "collections", label: "Quests & Collections", count: "5" },
-  { id: "enemies", label: "Bestiary", count: "199" },
-  { id: "items", label: "Items & Gear", count: "341" },
+  { id: "enemies", label: "Bestiary", count: String(REFERENCE_COUNTS.enemies) },
+  { id: "items", label: "Items & Gear", count: String(REFERENCE_COUNTS.items) },
   { id: "abilities", label: "Abilities", count: "99+" },
-  { id: "shops", label: "Shops & Synth", count: "64" },
-  { id: "treasures", label: "Treasures", count: "269" },
+  { id: "shops", label: "Shops & Synth", count: String(REFERENCE_COUNTS.synthesis) },
+  { id: "treasures", label: "Treasures", count: String(REFERENCE_COUNTS.treasures) },
   { id: "minigames", label: "Minigames & Cards", count: "4" },
 ];
 
@@ -177,7 +178,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, deepLink,
         {activeTab === "items" && (
           <div className="ref-card-shell">
             <div className="ref-panel-head">
-              <div className="eyebrow">ITEM GLOSSARY · 341 ITEMS · 2,495 ROUTES</div>
+              <div className="eyebrow">ITEM GLOSSARY · {REFERENCE_COUNTS.items.toLocaleString()} ITEMS · {REFERENCE_COUNTS.itemRoutes.toLocaleString()} ROUTES</div>
               <h2 id="item-reference-index-heading">Items &amp; Equipment</h2>
               <p>Search every weapon, armor, accessory, and consumable with acquisition routes, taught abilities, and recommended quantities.</p>
             </div>

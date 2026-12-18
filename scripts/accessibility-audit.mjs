@@ -747,6 +747,15 @@ try {
         console.log(JSON.stringify({ route, width, goblinRoutes }));
       }
 
+      if (route === "ates" && width === 1440) {
+        const ateAccessDisclosure = await page.evaluate(`(() => {
+          const el = document.querySelector(".ate-access-disclosure");
+          return { exists: Boolean(el), closedByDefault: Boolean(el && !el.open) };
+        })()`);
+        if (!ateAccessDisclosure.exists || !ateAccessDisclosure.closedByDefault) failureCount += 1;
+        console.log(JSON.stringify({ route, width, ateAccessDisclosure }));
+      }
+
       if (route === "walkthrough" && width === 1440) {
         const tabs = page.getByRole("tablist", { name: "Story disc" }).getByRole("tab");
         await tabs.nth(3).waitFor({ state: "visible" });
@@ -1050,6 +1059,20 @@ try {
   const ateCount = await inlineWtPage.locator(".wt-inline-ates .wt-ate-row").count();
   await inlineWtPage.locator(".wt-inline-enemies[open] .wt-enemy-row").first().waitFor({ state: "visible" });
   const areaEnemyRows = await inlineWtPage.locator(".wt-inline-enemies[open] .wt-enemy-row").count();
+  // Switch to Ice Cavern: verify identical world-map enemy pools coalesce in Part 01 while preserving zone labels
+  await inlineWtPage.locator(".wt-chapter-pill").filter({ hasText: "Ice Cavern" }).click();
+  await inlineWtPage.locator("#section-gunitas-north-gate-detour").waitFor({ state: "visible" });
+  const northGateSection = inlineWtPage.locator(".walkthrough-section").filter({
+    has: inlineWtPage.locator("#section-gunitas-north-gate-detour"),
+  });
+  await northGateSection.locator(".wt-inline-enemies[open] .wt-enemy-row").first().waitFor({ state: "visible" });
+  const northGatePoolGroups = await northGateSection.locator(".wt-inline-enemies[open] .wt-enemy-pool-group").count();
+  const northGateEnemyRows = await northGateSection.locator(".wt-inline-enemies[open] .wt-enemy-row").count();
+  const northGateHeadText = (await northGateSection.locator(".wt-inline-enemies[open] .wt-enemy-pool-head").allTextContents()).join(" ");
+  const northGateCoalesced = northGatePoolGroups === 1 &&
+    northGateEnemyRows === 3 &&
+    /Gunitas Basin/i.test(northGateHeadText) &&
+    /Melda Plains/i.test(northGateHeadText);
   // Switch to Lindblum: verify single merged Dragoo's Weapon Shop + Torres' Synthesis Shop inline collapsibles
   await inlineWtPage.locator(".wt-chapter-pill").filter({ hasText: /^06\s*Lindblum$/ }).click();
   const businessSection = inlineWtPage.locator(".walkthrough-section").filter({ hasText: "Business District" }).first();
@@ -1065,7 +1088,7 @@ try {
   await inlineWtPage.waitForTimeout(100);
   const inlineMobileLayout = await inlineWtPage.evaluate("({ document: document.documentElement.scrollWidth, viewport: window.innerWidth })");
   const inlineWalkthroughPass = noSideDrawer && stealChecked && walkingOrderFirst && treasureChecked && ateCount >= 6 && areaEnemyRows >= 3 &&
-    dragooShopCount === 1 && synthHubCount === 1 && inlineAxe.violations.length === 0 &&
+    northGateCoalesced && dragooShopCount === 1 && synthHubCount === 1 && inlineAxe.violations.length === 0 &&
     inlineDesktopLayout.document <= inlineDesktopLayout.viewport && inlineMobileLayout.document <= inlineMobileLayout.viewport;
   if (!inlineWalkthroughPass) failureCount += 1;
   console.log(JSON.stringify({
@@ -1077,6 +1100,9 @@ try {
     treasureChecked,
     ateCount,
     areaEnemyRows,
+    northGateCoalesced,
+    northGatePoolGroups,
+    northGateEnemyRows,
     dragooShopCount,
     synthHubCount,
     axeViolations: inlineAxe.violations.length,
@@ -1161,6 +1187,14 @@ try {
   const advanceChapterWorked = true;
   await darkAndPolishPage.goto(`${baseUrl}#reference`, { waitUntil: "networkidle" });
   await darkAndPolishPage.locator(".collections-tracker").waitFor({ state: "visible" });
+  const bestiaryCountText = (await darkAndPolishPage.locator("#ref-tab-enemies .ref-tab-count").textContent())?.trim() ?? "";
+  const bestiaryCountIs200 = bestiaryCountText === "200";
+  const refTabBarSingleRow = await darkAndPolishPage.evaluate(`(() => {
+    const buttons = [...document.querySelectorAll(".ref-tab-bar .ref-tab-btn")];
+    if (buttons.length !== 7) return false;
+    const tops = buttons.map((btn) => Math.round(btn.getBoundingClientRect().top));
+    return new Set(tops).size === 1;
+  })()`);
   const collectionTabCount = await darkAndPolishPage.locator(".collections-pill").count();
   await darkAndPolishPage.locator(".collections-row input[type='checkbox']").first().click({ force: true });
   const collectionFirstChecked = await darkAndPolishPage.locator(".collections-row input[type='checkbox']").first().isChecked();
@@ -1169,7 +1203,8 @@ try {
   await darkAndPolishPage.getByRole("searchbox", { name: "Search across the entire FFIX guide" }).fill("m");
   await darkAndPolishPage.locator(".gsearch-result-row").first().waitFor({ state: "visible" });
   const darkSearchAxe = await new AxeBuilder({ page: darkAndPolishPage }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
-  const darkPolishPass = overviewGridAboveSetup && darkThemeApplied && advanceChapterWorked && collectionTabCount === 5 && collectionFirstChecked &&
+  const darkPolishPass = overviewGridAboveSetup && darkThemeApplied && advanceChapterWorked && bestiaryCountIs200 && refTabBarSingleRow &&
+    collectionTabCount === 5 && collectionFirstChecked &&
     darkOverviewAxe.violations.length === 0 && darkWalkthroughAxe.violations.length === 0 &&
     darkReferenceAxe.violations.length === 0 && darkSearchAxe.violations.length === 0;
   if (!darkPolishPass) failureCount += 1;
@@ -1179,6 +1214,8 @@ try {
     overviewGridAboveSetup,
     darkThemeApplied,
     advanceChapterWorked,
+    bestiaryCountIs200,
+    refTabBarSingleRow,
     collectionTabCount,
     collectionFirstChecked,
     darkOverviewViolations: darkOverviewAxe.violations.map((v) => v.id),
