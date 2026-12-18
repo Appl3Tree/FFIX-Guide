@@ -694,6 +694,9 @@ function App() {
         activeView={view}
         mobileOpen={mobileNavOpen}
         missableCount={new Set(pendingMissables(activeProfile).map((record) => record.objectiveId)).size}
+        profiles={library.profiles}
+        activeProfileId={activeProfile.id}
+        onProfileChange={(id) => setLibrary((current) => ({ ...current, selectedProfileId: id }))}
         closeButtonRef={mobileCloseButtonRef}
         onNavigate={navigate}
         onClose={() => {
@@ -769,6 +772,7 @@ function App() {
             profileName={profileName}
             profileMessage={profileMessage}
             isNewProfileNameDuplicate={isNewProfileNameDuplicate}
+            onProfileChange={(id) => setLibrary((current) => ({ ...current, selectedProfileId: id }))}
             onNameChange={setProfileName}
             onAddProfile={addProfile}
             onRenameProfile={renameActiveProfile}
@@ -935,6 +939,9 @@ function Sidebar({
   activeView,
   mobileOpen,
   missableCount,
+  profiles,
+  activeProfileId,
+  onProfileChange,
   onNavigate,
   onClose,
   closeButtonRef,
@@ -942,6 +949,9 @@ function Sidebar({
   activeView: View;
   mobileOpen: boolean;
   missableCount: number;
+  profiles: PlaythroughProfile[];
+  activeProfileId: string;
+  onProfileChange: (profileId: string) => void;
   onNavigate: (view: View) => void;
   onClose: () => void;
   closeButtonRef: { current: HTMLButtonElement | null };
@@ -979,6 +989,20 @@ function Sidebar({
         <div className="brand-crest" aria-hidden="true"><span>IX</span><i /></div>
         <div><strong>FFIX</strong><span>FIELD GUIDE</span></div>
       </div>
+      <div className="sidebar-profile-switch">
+        <label htmlFor="sidebar-profile-select">
+          <span>ACTIVE PLAYTHROUGH</span>
+          <select
+            id="sidebar-profile-select"
+            value={activeProfileId}
+            onChange={(event) => onProfileChange(event.target.value)}
+          >
+            {profiles.map((item) => (
+              <option value={item.id} key={item.id}>{profileOptionLabel(item, profiles)}</option>
+            ))}
+          </select>
+        </label>
+      </div>
       <div className="nav-kicker">YOUR JOURNEY</div>
       <nav className="primary-nav">
         {navItems.map(({ id, label, icon: Icon }) => (
@@ -1007,6 +1031,7 @@ function Overview({
   profileName,
   profileMessage,
   isNewProfileNameDuplicate,
+  onProfileChange,
   onNameChange,
   onAddProfile,
   onRenameProfile,
@@ -1031,6 +1056,7 @@ function Overview({
   profileName: string;
   profileMessage: string;
   isNewProfileNameDuplicate: boolean;
+  onProfileChange: (profileId: string) => void;
   onNameChange: (value: string) => void;
   onAddProfile: () => void;
   onRenameProfile: (name: string) => void;
@@ -1273,6 +1299,20 @@ function Overview({
       <section className="profile-tools" aria-labelledby="profiles-title">
         <div className="profile-tools-copy"><div className="eyebrow">PLAYTHROUGH PROFILES</div><h2 id="profiles-title">Keep separate saves apart.</h2><p>{profileCount} profile{profileCount === 1 ? "" : "s"} on this device. Sign in from the header to sync across devices when Firebase is configured.</p></div>
         <div className="profile-tools-actions">
+          {profiles.length > 1 && (
+            <label className="setup-profile-switch" htmlFor="setup-profile-select">
+              <span>Active playthrough</span>
+              <select
+                id="setup-profile-select"
+                value={profile.id}
+                onChange={(event) => onProfileChange(event.target.value)}
+              >
+                {profiles.map((item) => (
+                  <option value={item.id} key={item.id}>{profileOptionLabel(item, profiles)}</option>
+                ))}
+              </select>
+            </label>
+          )}
           <div className="profile-maintenance">
             <form className="rename-profile-form" onSubmit={(event) => { event.preventDefault(); onRenameProfile(profileNameDraft); }}>
               <label className="sr-only" htmlFor="active-profile-name">Active profile name</label>

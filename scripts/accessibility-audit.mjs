@@ -931,9 +931,10 @@ try {
   await keyboardPage.keyboard.press("Enter");
   await keyboardPage.locator(".sidebar.is-open").waitFor({ state: "visible", timeout: 10_000 });
   await keyboardPage.focus(".mobile-close");
-  await keyboardPage.keyboard.press("Tab");
-  await keyboardPage.keyboard.press("Tab");
-  await keyboardPage.keyboard.press("Tab");
+  await keyboardPage.keyboard.press("Tab"); // profile selector
+  await keyboardPage.keyboard.press("Tab"); // Overview
+  await keyboardPage.keyboard.press("Tab"); // Route Map
+  await keyboardPage.keyboard.press("Tab"); // Walkthrough
   await keyboardPage.keyboard.press("Enter");
   await keyboardPage.locator(".breadcrumb strong").getByText("Walkthrough", { exact: true }).waitFor({ state: "visible", timeout: 10_000 });
   const mobileRouteFocus = await keyboardPage.evaluate(`({
@@ -1255,6 +1256,109 @@ try {
   console.log(JSON.stringify({ route: "player-facing-zero-meta-leaks", totalDomLeaks, routeLeaks }));
   await playerFacingPage.close();
 
+  // Mobile phone QA regression checks (390x844, light + dark mode)
+  const mobileQaContext = await browser.newContext({ reducedMotion: "reduce" });
+  try {
+    const mobileQaPage = await mobileQaContext.newPage();
+    await mobileQaPage.setViewportSize({ width: 390, height: 844 });
+    await mobileQaPage.goto(`${baseUrl}#walkthrough`, { waitUntil: "networkidle" });
+    await mobileQaPage.locator(".wt-toc-toolbar").waitFor({ state: "visible", timeout: 10_000 });
+    await mobileQaPage.evaluate("document.fonts.ready");
+
+    const wtToolbarPosition = await mobileQaPage.evaluate(() => {
+      const el = globalThis.document.querySelector(".wt-toc-toolbar");
+      return el ? globalThis.getComputedStyle(el).position : null;
+    });
+    const toolbarStaticPass = wtToolbarPosition === "static";
+
+    const topbarMetrics = await mobileQaPage.evaluate(() => {
+      const selectors = [".mobile-menu", ".searchbox-trigger", ".theme-toggle-btn", ".cloud-sync-button"];
+      const buttons = {};
+      for (const selector of selectors) {
+        const el = globalThis.document.querySelector(selector);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          buttons[selector] = { width: Math.round(rect.width * 10) / 10, height: Math.round(rect.height * 10) / 10 };
+        } else {
+          buttons[selector] = null;
+        }
+      }
+      return {
+        buttons,
+        scrollWidth: globalThis.document.documentElement.scrollWidth,
+        clientWidth: globalThis.document.documentElement.clientWidth,
+      };
+    });
+    const requiredTopbarButtons = [".mobile-menu", ".searchbox-trigger", ".theme-toggle-btn"];
+    const topbarButtonsPass = requiredTopbarButtons.every((sel) => {
+      const box = topbarMetrics.buttons[sel];
+      return Boolean(box && box.width >= 36 && box.height >= 36);
+    }) && (!topbarMetrics.buttons[".cloud-sync-button"] || (topbarMetrics.buttons[".cloud-sync-button"].width >= 36 && topbarMetrics.buttons[".cloud-sync-button"].height >= 36));
+    const mobileNoOverflowPass = topbarMetrics.scrollWidth <= topbarMetrics.clientWidth;
+
+    await mobileQaPage.locator(".mobile-menu").click();
+    await mobileQaPage.locator(".sidebar.is-open").waitFor({ state: "visible", timeout: 10_000 });
+    await mobileQaPage.locator("#sidebar-profile-select").waitFor({ state: "visible", timeout: 10_000 });
+    const sidebarProfileBox = await mobileQaPage.locator("#sidebar-profile-select").boundingBox();
+    const drawerProfilePass = Boolean(sidebarProfileBox && sidebarProfileBox.height >= 36 && sidebarProfileBox.width > 0);
+    await mobileQaPage.locator(".mobile-close").click();
+    const drawerClosedPass = await mobileQaPage.locator(".sidebar.is-open").waitFor({ state: "hidden", timeout: 10_000 }).then(() => true, () => false) &&
+      await mobileQaPage.evaluate(() => {
+        const sidebar = globalThis.document.querySelector(".sidebar");
+        const menuBtn = globalThis.document.querySelector(".mobile-menu");
+        return Boolean(sidebar && !sidebar.classList.contains("is-open") && menuBtn?.getAttribute("aria-expanded") === "false");
+      });
+
+    await mobileQaPage.locator(".searchbox-trigger").click();
+    await mobileQaPage.locator(".gsearch-dialog").waitFor({ state: "visible", timeout: 10_000 });
+    const mobileSearchMetrics = await mobileQaPage.evaluate(() => {
+      const input = globalThis.document.querySelector(".gsearch-input");
+      const cats = globalThis.document.querySelector(".gsearch-categories");
+      return {
+        inputFontSize: input ? parseFloat(globalThis.getComputedStyle(input).fontSize) : 0,
+        categoriesOverflowX: cats ? globalThis.getComputedStyle(cats).overflowX : null,
+      };
+    });
+    const mobileSearchMetricsPass = mobileSearchMetrics.inputFontSize >= 16 && mobileSearchMetrics.categoriesOverflowX === "auto";
+    await mobileQaPage.keyboard.press("Escape");
+    const mobileSearchClosedPass = await mobileQaPage.locator(".gsearch-dialog").waitFor({ state: "hidden", timeout: 10_000 }).then(() => true, () => false);
+
+    await mobileQaPage.locator(".theme-toggle-btn").click();
+    const darkModeActive = await mobileQaPage.evaluate(() => globalThis.document.documentElement.dataset.theme === "dark");
+    await mobileQaPage.getByRole("button", { name: /Continue to Evil Forest/ }).click();
+    await mobileQaPage.locator("dialog.gate-review-dialog[open]").waitFor({ state: "visible", timeout: 10_000 });
+    const darkGateReviewAxe = await new AxeBuilder({ page: mobileQaPage })
+      .include("dialog.gate-review-dialog[open]")
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .analyze();
+    const darkGateReviewPass = darkModeActive && darkGateReviewAxe.violations.length === 0;
+
+    const mobileQaPass = toolbarStaticPass && topbarButtonsPass && mobileNoOverflowPass &&
+      drawerProfilePass && drawerClosedPass && mobileSearchMetricsPass && mobileSearchClosedPass && darkGateReviewPass;
+    if (!mobileQaPass) failureCount += 1;
+    console.log(JSON.stringify({
+      route: "mobile-phone-qa",
+      width: 390,
+      mobileQaPass,
+      toolbarStaticPass,
+      wtToolbarPosition,
+      topbarButtonsPass,
+      mobileNoOverflowPass,
+      topbarMetrics,
+      drawerProfilePass,
+      sidebarProfileBox,
+      drawerClosedPass,
+      mobileSearchMetricsPass,
+      mobileSearchMetrics,
+      mobileSearchClosedPass,
+      darkModeActive,
+      darkGateReviewPass,
+      darkGateReviewViolations: darkGateReviewAxe.violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.map((n) => n.target) })),
+    }));
+    await mobileQaPage.close();
+  } finally {
+    await mobileQaContext.close();
+  }
 
   // Production dist/ bundle smoke check (catches Rollup circular-chunk TDZ errors dev server hides)
   if (existsSync("dist/index.html")) {
