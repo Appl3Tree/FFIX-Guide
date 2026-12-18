@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 import { Award } from "lucide-react";
 import type {
   InlineAreaEnemyPool,
@@ -46,6 +46,16 @@ const shopKindLabels: Record<string, string> = {
   mogshop: "Mogshop",
   auction: "Auction",
 };
+
+function handleChecklistCardClick(
+  event: MouseEvent<HTMLElement>,
+  markId: string,
+  onToggleMark: (id: string) => void,
+) {
+  if (event.target instanceof Element && event.target.closest("input, button, a, label, summary")) return;
+  if (window.getSelection()?.toString()) return;
+  onToggleMark(markId);
+}
 
 function ItemNameTrigger({ name, suffix, onPeekItem }: { name: string; suffix?: string; onPeekItem?: (itemName: string) => void }) {
   if (!onPeekItem) {
@@ -116,7 +126,11 @@ export function InlineAreaEnemiesBlock({ pools, isMarked, onToggleMark, onPeekIt
                       {enemy.steals.map((steal) => {
                         const stolen = isMarked(steal.markId);
                         return (
-                          <div className={stolen ? "wt-steal-pill done" : "wt-steal-pill"} key={steal.markId}>
+                          <div
+                            className={stolen ? "wt-steal-pill done" : "wt-steal-pill"}
+                            key={steal.markId}
+                            onClick={(event) => handleChecklistCardClick(event, steal.markId, onToggleMark)}
+                          >
                             <input
                               type="checkbox"
                               checked={stolen}
@@ -185,7 +199,11 @@ export function InlineTreasuresBlock({ treasures, isMarked, onToggleMark, onPeek
             const locationText = formatPlayerText(entry.location ?? entry.conditions);
             const qtySuffix = entry.quantity && entry.quantity > 1 ? ` ×${entry.quantity}` : "";
             return (
-              <div className={done ? "wt-treasure-item done" : "wt-treasure-item"} key={entry.markId}>
+              <div
+                className={done ? "wt-treasure-item done" : "wt-treasure-item"}
+                key={entry.markId}
+                onClick={(event) => handleChecklistCardClick(event, entry.markId, onToggleMark)}
+              >
                 <input
                   type="checkbox"
                   checked={done}
@@ -345,7 +363,11 @@ export function InlineBossBlock({ encounters, stepProse = "", isMarked, onToggle
                           {enemy.steals.map((steal) => {
                             const stolen = isMarked(steal.markId);
                             return (
-                              <div className={stolen ? "wt-steal-pill done" : "wt-steal-pill"} key={steal.markId}>
+                              <div
+                                className={stolen ? "wt-steal-pill done" : "wt-steal-pill"}
+                                key={steal.markId}
+                                onClick={(event) => handleChecklistCardClick(event, steal.markId, onToggleMark)}
+                              >
                                 <input
                                   type="checkbox"
                                   checked={stolen}
@@ -431,7 +453,11 @@ export function InlineShopsAndSynthesisBlock({ shops, synthesis, isMarked, onTog
               {shop.items.map((item) => {
                 const done = isMarked(item.markId);
                 return (
-                  <div className={done ? "wt-shop-item done" : "wt-shop-item"} key={item.pathId}>
+                  <div
+                    className={done ? "wt-shop-item done" : "wt-shop-item"}
+                    key={item.pathId}
+                    onClick={(event) => handleChecklistCardClick(event, item.markId, onToggleMark)}
+                  >
                     <input
                       type="checkbox"
                       checked={done}
@@ -466,7 +492,11 @@ export function InlineShopsAndSynthesisBlock({ shops, synthesis, isMarked, onTog
               {hub.recipes.map((recipe) => {
                 const done = isMarked(recipe.markId);
                 return (
-                  <div className={done ? "wt-synth-item done" : "wt-synth-item"} key={recipe.recipeId}>
+                  <div
+                    className={done ? "wt-synth-item done" : "wt-synth-item"}
+                    key={recipe.recipeId}
+                    onClick={(event) => handleChecklistCardClick(event, recipe.markId, onToggleMark)}
+                  >
                     <input
                       type="checkbox"
                       checked={done}
