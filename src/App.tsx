@@ -852,7 +852,7 @@ function App() {
           handleSelectSearchTarget({ view: "reference", refSection: "items", query: name });
         }}
       />
-      {showScrollTop && (
+      {showScrollTop && !mobileNavOpen && (
         <button
           type="button"
           className="scroll-top-fab"
