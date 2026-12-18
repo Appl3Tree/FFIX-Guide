@@ -187,6 +187,17 @@ export const walkthroughFieldPickups: WalkthroughFieldPickup[] = [
     location: "Climb the Steeple ladder and pull the bell rope (Hippaul's hidden cards).",
   },
   {
+    id: "disc-1.alexandria.toms-bomb-card",
+    chapterId: "disc-1.alexandria",
+    sectionId: "alley-steeple-rooftops",
+    stepId: "toms-kitten",
+    order: 1,
+    itemName: "Bomb Card",
+    method: "card",
+    availability: "limited-window",
+    location: "Find Tom's kitten Mittens at the entrance statue plaza and report back to Tom on the dock plank.",
+  },
+  {
     id: "disc-1.alexandria.steeple-goblin-card",
     chapterId: "disc-1.alexandria",
     sectionId: "alley-steeple-rooftops",

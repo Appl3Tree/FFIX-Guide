@@ -118,6 +118,29 @@ test("overlapping partial and full treasure objectives sync independently withou
     }
   }
   assert.equal(profile.marks["disc-2.journey-to-treno.quans-dwelling"]?.complete, true);
+
+  // Multi-step rollup: Alexandria optional-town-cards syncs from Tom's Bomb Card + Hippaul's 3 Steeple cards (4 exact marks)
+  const townCardMarks = objectiveToInlineMarks["disc-1.alexandria.optional-town-cards"];
+  assert.equal(townCardMarks.length, 4);
+  for (const markId of townCardMarks) {
+    profile = applyLinkedMarkToggle(profile, markId, "test", 300);
+  }
+  assert.equal(profile.marks["disc-1.alexandria.optional-town-cards"]?.complete, true);
+
+  // Mutually exclusive ATE branch: Card Tournament ATE rollup completes with the 8 shared ATEs + either Vivi branch
+  const cardTournamentAteMarks = objectiveToInlineMarks["disc-3.card-tournament.ates"];
+  assert.equal(cardTournamentAteMarks.length, 10);
+  for (const markId of cardTournamentAteMarks) {
+    if (markId === "ate.treno-home-sweet-home") continue;
+    profile = applyLinkedMarkToggle(profile, markId, "test", 400);
+  }
+  assert.equal(profile.marks["disc-3.card-tournament.ates"]?.complete, true);
+
+  // Parent -> child objective rollup: Chocograph #1 & #2 auto-complete first-chocographs
+  profile = applyLinkedMarkToggle(profile, "disc-3.aerial-exploration.chocograph-map-1", "test", 500);
+  assert.equal(profile.marks["disc-1.exploring-lindblum-kingdom.first-chocographs"]?.complete, false);
+  profile = applyLinkedMarkToggle(profile, "disc-3.aerial-exploration.chocograph-map-2", "test", 501);
+  assert.equal(profile.marks["disc-1.exploring-lindblum-kingdom.first-chocographs"]?.complete, true);
 });
 
 test("walkthrough step deduplication hides 1:1 inline duplicates and out-of-chapter leaks without hiding real actions", () => {

@@ -99,6 +99,7 @@ import {
 import {
   applyLinkedMarkToggle,
   isObjectiveCoveredOnWalkthroughStep,
+  objectiveCanonicalChapter,
 } from "./lib/walkthroughChecklistSync";
 import { unmetObjectivePrerequisites } from "./domain/progression";
 import { cutoffWarningsForAdvance } from "./domain/missableGate";
@@ -1859,6 +1860,26 @@ function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective,
     return total > 0 ? { done, total } : null;
   }, [activeInline, profile.marks]);
 
+  const chapterInlineCoverage = useMemo(() => {
+    const chapterBossMarkIds = new Set<string>();
+    const chapterTreasureMarkIds = new Set<string>();
+    const chapterAteMarkIds = new Set<string>();
+    if (activeInline) {
+      for (const sectionData of Object.values(activeInline.sections)) {
+        for (const enc of sectionData.bossEncounters) {
+          for (const enemy of enc.enemies) {
+            if (enc.optional) chapterBossMarkIds.add(enemy.markId);
+            for (const steal of enemy.steals) chapterBossMarkIds.add(steal.markId);
+          }
+        }
+        for (const entry of sectionData.treasures) chapterTreasureMarkIds.add(entry.markId);
+        for (const entry of sectionData.ates) chapterAteMarkIds.add(entry.markId);
+      }
+    }
+    return { chapterBossMarkIds, chapterTreasureMarkIds, chapterAteMarkIds };
+  }, [activeInline]);
+
+
   const activeAchievementPlatform: ActiveAchievementPlatform | null =
     (profile.platform === "steam" || profile.platform === "ps4" || profile.platform === "xbox" || profile.platform === "ios" || profile.platform === "android")
     && (profile.goal !== "custom" || profile.customCategories.includes("achievement"))
@@ -2159,7 +2180,7 @@ function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective,
                       const sectionBossMarkIds = new Set<string>(
                         (sectionInline?.bossEncounters ?? []).flatMap((enc) =>
                           enc.enemies.flatMap((enemy) => [
-                            enemy.markId,
+                            ...(enc.optional ? [enemy.markId] : []),
                             ...enemy.steals.map((steal) => steal.markId),
                           ]),
                         ),
@@ -2189,6 +2210,9 @@ function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective,
                           sectionBossMarkIds,
                           stepTreasureMarkIds: new Set(stepTreasures.map((entry) => entry.markId)),
                           stepAteMarkIds: new Set(stepAtes.map((entry) => entry.markId)),
+                          chapterBossMarkIds: chapterInlineCoverage.chapterBossMarkIds,
+                          chapterTreasureMarkIds: chapterInlineCoverage.chapterTreasureMarkIds,
+                          chapterAteMarkIds: chapterInlineCoverage.chapterAteMarkIds,
                           stepActiveAchievementParityIds: new Set(
                             activeAchievementPlatform
                               ? stepAchievements
@@ -2198,6 +2222,7 @@ function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective,
                           ),
                         };
                         const linkedObjectives = (step.objectiveIds ?? [])
+                          .filter((id) => !objectiveCanonicalChapter[id] || objectiveCanonicalChapter[id] === activeChapter.areaId)
                           .filter((id) => targetStepIdByObjective.get(id) === step.id)
                           .filter((id) => !isObjectiveCoveredOnWalkthroughStep(id, stepCoverage))
                           .map((id) => objectives.find((objective) => objective.id === id))

@@ -1028,8 +1028,10 @@ try {
   const quickPeekHasDetect = /Mage Masher/.test(quickPeekText) && /Detect/.test(quickPeekText);
   await inlineWtPage.keyboard.press("Escape");
   await inlineWtPage.locator(".qpeek-dialog").waitFor({ state: "hidden" });
-  // Deduplicated objective checkboxes in Alexandria (town-collectibles should appear only once, not 3x)
+  // Alexandria town-collectibles & optional-town-cards rollups are covered by individual inline PICKUPS HERE checkboxes (0 duplicate rollup checkboxes)
   const townCollectiblesCheckCount = await inlineWtPage.locator(".chapter-objective").filter({ hasText: /Complete Alexandria's street, shop, and rooftop pickup sweep/i }).count();
+  const optionalTownCardsCheckCount = await inlineWtPage.locator(".chapter-objective").filter({ hasText: /Collect Hippaul's three cards and Tom's Bomb Card/i }).count();
+  const tomsBombCardInlineCount = await inlineWtPage.locator("#step-toms-kitten .wt-treasure-item").filter({ hasText: /Bomb Card/i }).count();
   // Section 1 (Prima Vista opening) tracks both 47 Gil and Potion right under name-zidane
   const openingPickups = await inlineWtPage.locator("#step-name-zidane .wt-treasure-item").allTextContents();
   const openingHasGilAndPotion = openingPickups.some((text) => /47 Gil/i.test(text)) && openingPickups.some((text) => /Potion/i.test(text));
@@ -1043,7 +1045,7 @@ try {
   const ticketBoothIsProseOnly = (await inlineWtPage.locator("#step-ticket-booth input[type='checkbox']").count()) === 0
     && /Ticket Booth/i.test((await inlineWtPage.locator("#step-ticket-booth").textContent()) ?? "");
 
-  const walkingOrderFirst = openingHasGilAndPotion && /Main Street/i.test(firstTownText) && step2HasMemorial && step7HasSquarePickups && ticketBoothIsProseOnly && quickPeekHasDetect && townCollectiblesCheckCount === 1;
+  const walkingOrderFirst = openingHasGilAndPotion && /Main Street/i.test(firstTownText) && step2HasMemorial && step7HasSquarePickups && ticketBoothIsProseOnly && quickPeekHasDetect && townCollectiblesCheckCount === 0 && optionalTownCardsCheckCount === 0 && tomsBombCardInlineCount === 1;
   // Whole-card clickability + Quick-Peek button isolation on inline treasure cards
   const openingGilCard = inlineWtPage.locator("#step-name-zidane .wt-treasure-item").filter({ hasText: /47 Gil/i }).first();
   await openingGilCard.locator(".wt-treasure-loc").click();

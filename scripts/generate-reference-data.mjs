@@ -1109,10 +1109,16 @@ for (const discNum of [1, 2, 3, 4]) {
 // while keeping Overview, Missables, ATE Tracker, Achievements, and Firestore progress 100% synced.
 const allInlineBossesByEncounterId = new Map();
 const allInlineTreasuresByStepId = new Map();
+const allInlineTreasuresByChapterId = new Map();
 const allInlineAtesByStepId = new Map();
+const allInlineAtesByChapterId = new Map();
 const allInlineAchievementsByParityId = new Map();
 
 for (const bundle of Object.values(chapterInlineBundles)) {
+  const chTreasures = [];
+  const chAtes = [];
+  allInlineTreasuresByChapterId.set(bundle.chapterId, chTreasures);
+  allInlineAtesByChapterId.set(bundle.chapterId, chAtes);
   for (const ach of bundle.chapterAchievements ?? []) {
     if (!allInlineAchievementsByParityId.has(ach.parityId)) allInlineAchievementsByParityId.set(ach.parityId, ach);
   }
@@ -1121,11 +1127,13 @@ for (const bundle of Object.values(chapterInlineBundles)) {
       allInlineBossesByEncounterId.set(boss.encounterId, boss);
     }
     for (const tr of sec.treasures) {
+      chTreasures.push(tr);
       if (!tr.stepId) continue;
       if (!allInlineTreasuresByStepId.has(tr.stepId)) allInlineTreasuresByStepId.set(tr.stepId, []);
       allInlineTreasuresByStepId.get(tr.stepId).push(tr);
     }
     for (const ate of sec.ates) {
+      chAtes.push(ate);
       if (!ate.stepId) continue;
       if (!allInlineAtesByStepId.has(ate.stepId)) allInlineAtesByStepId.set(ate.stepId, []);
       allInlineAtesByStepId.get(ate.stepId).push(ate);
@@ -1202,10 +1210,49 @@ const bossDefeatObjectiveToEnemyId = {
   "disc-4.the-final-battle.complete-game": "enemy.necron",
 };
 
-// Exact 1:1 pickup objectives matched to inline treasure markIds on their canonical step.
-// Optional itemNames filter selects specific items when a step holds multiple pickups.
+// Exact pickup objectives (single-step, multi-step, or chapter-wide sweeps) matched to their
+// inline treasure markIds so walkthrough steps never duplicate inline PICKUPS HERE checkboxes
+// while keeping Overview, Missables, and chapter totals two-way synced.
 const treasureObjectiveRules = [
+  { objectiveId: "disc-1.alexandria.optional-town-cards", stepIds: ["toms-kitten", "steeple-pickups"], itemNames: ["Bomb Card", "Ironite Card", "Goblin Card", "Fang Card"] },
+  { objectiveId: "disc-1.alexandria.town-collectibles", chapterId: "disc-1.alexandria", excludeStepIds: ["name-zidane", "toms-kitten", "guardhouse-pickup-mognet"] },
+  { objectiveId: "disc-1.evil-forest.treasure-sweep", chapterId: "disc-1.evil-forest" },
+  { objectiveId: "disc-1.ice-cavern.north-gate-detour", stepIds: ["north-gate-eye-drops", "north-gate-potion-chest"] },
+  { objectiveId: "disc-1.ice-cavern.treasure-sweep", chapterId: "disc-1.ice-cavern", excludeStepIds: ["north-gate-eye-drops", "north-gate-potion-chest", "observatory-mountain"] },
   { objectiveId: "disc-1.ice-cavern.observatory-pickups", stepId: "observatory-mountain" },
+  { objectiveId: "disc-1.village-of-dali.first-visit-pickups", stepIds: ["dali-inn-bedroom-items", "dali-cat-eye-and-road-gil"] },
+  { objectiveId: "disc-1.village-of-dali.underground-treasure-sweep", chapterId: "disc-1.village-of-dali", excludeStepIds: ["dali-inn-bedroom-items", "dali-aries-stellazzio", "dali-cat-eye-and-road-gil"] },
+  { objectiveId: "disc-1.lindblum.first-visit-pickups", chapterId: "disc-1.lindblum" },
+  { objectiveId: "disc-1.journey-to-burmecia.grotto-hidden-equipment", stepIds: ["journey-grotto-type-a-and-bronze-vest", "journey-grotto-mythril-magus-hat"] },
+  { objectiveId: "disc-1.journey-to-burmecia.south-gate-pickups", stepIds: ["journey-south-gate-multina-racket", "journey-south-gate-station"] },
+  { objectiveId: "disc-1.burmecia.treasure-sweep", chapterId: "disc-1.burmecia" },
+  { objectiveId: "disc-2.journey-to-treno.dali-elixir", stepId: "journey-treno-dali-garden-elixir", itemNames: ["Elixir"] },
+  { objectiveId: "disc-2.treno.first-visit-pickups", chapterId: "disc-2.treno" },
+  { objectiveId: "disc-2.cleyra.treasure-sweep", chapterId: "disc-2.cleyra" },
+  { objectiveId: "disc-2.pinnacle-rocks.treasure-sweep", chapterId: "disc-2.pinnacle-rocks" },
+  { objectiveId: "disc-2.return-to-lindblum.treasure-sweep", chapterId: "disc-2.return-to-lindblum" },
+  { objectiveId: "disc-2.journey-to-outer-continent.treasure-sweep", chapterId: "disc-2.journey-to-outer-continent" },
+  { objectiveId: "disc-2.conde-petie-mountain-path.treasure-sweep", stepIds: ["mountain-path-remedy-blue-stone", "mountain-path-tent-red-stone", "mountain-path-ether-green-stone"], itemNames: ["Remedy", "Tent", "Ether"] },
+  { objectiveId: "disc-2.madain-sari.treasure-sweep", stepIds: ["madain-sari-libra-and-dagger-ate", "madain-sari-tent-and-moco-scene", "madain-sari-resting-room-items"] },
+  { objectiveId: "disc-2.iifa-tree.treasure-sweep", chapterId: "disc-2.iifa-tree" },
+  { objectiveId: "disc-3.the-home-front.alexandria-pickups", chapterId: "disc-3.the-home-front", excludeStepIds: ["home-front-steeple-cards"] },
+  { objectiveId: "disc-3.card-tournament.dali-detour", stepId: "card-tournament-dali-mayor-key" },
+  { objectiveId: "disc-3.the-aftermath.pickups", chapterId: "disc-3.the-aftermath" },
+  { objectiveId: "disc-3.on-the-high-seas.alexandria-ruins", stepIds: ["high-seas-alexandria-harbor", "high-seas-alexandria-square", "high-seas-alexandria-streets-letter"] },
+  { objectiveId: "disc-3.on-the-high-seas.dive-spots", stepIds: ["high-seas-dive-spots", "gaia-return-dive-spot-five"] },
+  { objectiveId: "disc-3.on-the-high-seas.south-gates", stepId: "high-seas-south-gates" },
+  { objectiveId: "disc-3.forgotten-continent.oeilvert-treasures", chapterId: "disc-3.forgotten-continent", excludeStepIds: ["forgotten-continent-mountain-cracks"] },
+  { objectiveId: "disc-3.lost-continent.mount-gulug-sweep", chapterId: "disc-3.lost-continent", excludeStepIds: ["lost-continent-esto-gaza-wing-edge"] },
+  { objectiveId: "disc-3.aerial-exploration.airship-pickups", stepIds: ["aerial-ship-elixir", "aerial-ship-tent"] },
+  { objectiveId: "disc-3.aerial-exploration.daguerreo-sweep", stepIds: ["aerial-daguerreo-arrival", "aerial-daguerreo-library-items"] },
+  { objectiveId: "disc-3.ipsens-castle.fresco-puzzle", stepId: "ipsens-fresco-and-barette", itemNames: ["Barette"] },
+  { objectiveId: "disc-3.ipsens-castle.pickups", stepIds: ["ipsens-foyer-pickups", "ipsens-cat-claws", "ipsens-ladder-weapons", "ipsens-fresco-and-barette"] },
+  { objectiveId: "disc-3.ipsens-castle.treasure-sweep", stepIds: ["ipsens-maiden-prayer", "ipsens-air-racket-and-pots", "ipsens-chandelier-weapons"] },
+  { objectiveId: "disc-3.portal-to-another-world.terra-treasures", stepIds: ["portal-terra-first-fork", "portal-terra-web-ladders", "portal-terra-spiral-minerva"] },
+  { objectiveId: "disc-3.portal-to-another-world.bran-bal-treasures", stepIds: ["portal-bran-bal-flash-hat", "portal-bran-bal-laboratory-elixir", "portal-bran-bal-inn-elixir", "portal-bran-bal-angel-earrings", "portal-bran-bal-wing-edge-moorock"] },
+  { objectiveId: "disc-3.portal-to-another-world.pandemonium-treasures", stepIds: ["portal-pandemonium-moorock-holy-miter", "portal-pandemonium-heading-three", "portal-pandemonium-maze-entry", "portal-pandemonium-battle-boots"] },
+  { objectiveId: "disc-4.return-to-gaia.burmecia-pickup-sweep", stepId: "gaia-return-burmecia-old-pickups" },
+  { objectiveId: "disc-4.memoria.fixed-weapons", stepIds: ["memoria-kains-lance-and-phantom", "memoria-angel-flute-checkpoint-04", "memoria-rune-claws-checkpoint-07", "memoria-mace-and-dark-phantom"] },
   { objectiveId: "disc-1.village-of-dali.aries-stellazzio", stepId: "dali-aries-stellazzio", itemNames: ["Aries Stellazzio"] },
   { objectiveId: "disc-1.lindblum.autograph-moogle-suit", stepId: "lindblum-lowell-autograph-moogle-suit", itemNames: ["Autograph", "Moogle Suit"] },
   { objectiveId: "disc-1.exploring-lindblum-kingdom.pinnacle-rocks-pickups", stepId: "explore-pinnacle-rocks-early-treasure" },
@@ -1257,11 +1304,22 @@ const treasureObjectiveRules = [
 
 const ateObjectiveRules = [
   { objectiveId: "disc-1.evil-forest.mogster-lesson-1", stepId: "camp-ate-and-key-items", titles: ["Teach Me, Mogster! Lesson 1"] },
+  { objectiveId: "disc-1.evil-forest.movie-critic-ates", chapterId: "disc-1.evil-forest", movieCriticOnly: true },
   { objectiveId: "disc-1.ice-cavern.mogster-lesson-2", stepId: "ice-mois-ate", titles: ["Teach Me, Mogster! Lesson 2"] },
+  { objectiveId: "disc-1.village-of-dali.movie-critic-ates", chapterId: "disc-1.village-of-dali", movieCriticOnly: true },
   { objectiveId: "disc-1.lindblum.mogster-lesson-3", stepId: "lindblum-inn-mognet-ate", titles: ["Teach Me, Mogster! My First Synthesis Lesson"] },
+  { objectiveId: "disc-1.lindblum.movie-critic-ates", chapterId: "disc-1.lindblum", movieCriticOnly: true },
+  { objectiveId: "disc-2.treno.ates", chapterId: "disc-2.treno", movieCriticOnly: true },
   { objectiveId: "disc-2.cleyra.movie-critic-ates", stepId: "cleyra-four-ates" },
   { objectiveId: "disc-2.return-to-alexandria.friendship-ate", stepId: "return-alexandria-friendship-ate" },
+  { objectiveId: "disc-2.return-to-lindblum.ates", chapterId: "disc-2.return-to-lindblum", movieCriticOnly: true },
+  { objectiveId: "disc-2.outer-continent.conde-petie-ates", chapterId: "disc-2.outer-continent", movieCriticOnly: true },
+  { objectiveId: "disc-2.magdalene-forest.ates", chapterId: "disc-2.magdalene-forest", movieCriticOnly: true },
   { objectiveId: "disc-2.conde-petie-mountain-path.nuptial-joy", stepId: "conde-petie-nuptial-joy-ate" },
+  { objectiveId: "disc-2.madain-sari.ates", chapterId: "disc-2.madain-sari", movieCriticOnly: true },
+  { objectiveId: "disc-3.the-home-front.ates", chapterId: "disc-3.the-home-front", movieCriticOnly: true },
+  { objectiveId: "disc-3.card-tournament.ates", chapterId: "disc-3.card-tournament", movieCriticOnly: true },
+  { objectiveId: "disc-3.the-aftermath.ates", chapterId: "disc-3.the-aftermath", movieCriticOnly: true },
   { objectiveId: "disc-3.lost-continent.lindblum-ates", stepId: "lost-continent-lindblum-ates" },
   { objectiveId: "disc-3.portal-to-another-world.bran-bal-ates", stepId: "portal-bran-bal-four-ates" },
   { objectiveId: "disc-3.portal-to-another-world.elevator-ate", stepId: "portal-pandemonium-elevator-ate" },
@@ -1335,25 +1393,40 @@ for (const [objectiveId, enemyId] of Object.entries(bossDefeatObjectiveToEnemyId
 }
 
 for (const rule of treasureObjectiveRules) {
-  const stepTreasures = allInlineTreasuresByStepId.get(rule.stepId) ?? [];
+  let pool = [];
+  if (rule.chapterId) {
+    pool = allInlineTreasuresByChapterId.get(rule.chapterId) ?? [];
+    if (rule.excludeStepIds) {
+      pool = pool.filter((tr) => !rule.excludeStepIds.includes(tr.stepId));
+    }
+  } else if (rule.stepIds) {
+    pool = rule.stepIds.flatMap((sid) => allInlineTreasuresByStepId.get(sid) ?? []);
+  } else {
+    pool = allInlineTreasuresByStepId.get(rule.stepId) ?? [];
+  }
   const matched = rule.itemNames
-    ? stepTreasures.filter((tr) => rule.itemNames.includes(tr.itemName))
-    : stepTreasures;
+    ? pool.filter((tr) => rule.itemNames.includes(tr.itemName))
+    : pool;
   const marks = [...new Set(matched.map((tr) => tr.markId))];
   if (marks.length === 0) {
-    throw new Error(`Zero inline treasure marks resolved for ${rule.objectiveId} on step ${rule.stepId}`);
+    throw new Error(`Zero inline treasure marks resolved for ${rule.objectiveId}`);
   }
   objectiveToInlineMarks[rule.objectiveId] = marks;
 }
 
 for (const rule of ateObjectiveRules) {
-  const stepAtes = allInlineAtesByStepId.get(rule.stepId) ?? [];
+  let pool = rule.chapterId
+    ? (allInlineAtesByChapterId.get(rule.chapterId) ?? [])
+    : (allInlineAtesByStepId.get(rule.stepId) ?? []);
+  if (rule.movieCriticOnly) {
+    pool = pool.filter((ate) => ate.countsTowardMovieCritic);
+  }
   const matched = rule.titles
-    ? stepAtes.filter((ate) => rule.titles.includes(ate.title))
-    : stepAtes;
+    ? pool.filter((ate) => rule.titles.includes(ate.title))
+    : pool;
   const marks = [...new Set(matched.map((ate) => ate.markId))];
   if (marks.length === 0) {
-    throw new Error(`Zero inline ATE marks resolved for ${rule.objectiveId} on step ${rule.stepId}`);
+    throw new Error(`Zero inline ATE marks resolved for ${rule.objectiveId}`);
   }
   objectiveToInlineMarks[rule.objectiveId] = marks;
 }
@@ -1363,6 +1436,30 @@ for (const [objectiveId, parityId] of Object.entries(objectiveToAchievementParit
   const ach = allInlineAchievementsByParityId.get(parityId);
   if (!ach) throw new Error(`Missing inline achievement parityId ${parityId} for ${objectiveId}`);
   objectiveToAchievementObjectiveIds[objectiveId] = Object.values(ach.byPlatform).map((entry) => entry.objectiveId);
+}
+
+// Compute each objective's canonical walkthrough chapter (first story-order appearance,
+// with explicit overrides where the actual completion action occurs in a later chapter).
+const canonicalChapterOverrides = {
+  "disc-1.village-of-dali.mois-letter-delivery": "disc-1.village-of-dali",
+  "disc-2.return-to-alexandria.mognet-handoff": "disc-2.return-to-alexandria",
+  "disc-3.on-the-high-seas.blue-magic": "disc-3.on-the-high-seas",
+  "disc-3.forgotten-continent.blue-magic-recovery": "disc-3.forgotten-continent",
+  "disc-3.desert-palace.blue-magic": "disc-3.desert-palace",
+  "disc-3.aerial-exploration.ragtime-mouse": "disc-3.aerial-exploration",
+  "disc-4.return-to-gaia.nero-family-checkpoints": "disc-4.memoria",
+};
+const objectiveCanonicalChapter = { ...canonicalChapterOverrides };
+for (const chapter of walkthroughChapters) {
+  for (const section of chapter.sections) {
+    for (const step of section.steps) {
+      for (const id of step.objectiveIds ?? []) {
+        if (!objectiveCanonicalChapter[id]) {
+          objectiveCanonicalChapter[id] = chapter.areaId;
+        }
+      }
+    }
+  }
 }
 
 const walkthroughObjectiveLinksSource = `// Generated from walkthrough.ts, walkthroughSectionMap.ts, and chapterInlineDisc1-4.
@@ -1375,6 +1472,8 @@ export const objectiveToInlineMarks: Record<string, readonly string[]> = ${JSON.
 export const objectiveToAchievementParityId: Record<string, string> = ${JSON.stringify(objectiveToAchievementParityId, null, 2)};
 
 export const objectiveToAchievementObjectiveIds: Record<string, readonly string[]> = ${JSON.stringify(objectiveToAchievementObjectiveIds, null, 2)};
+
+export const objectiveCanonicalChapter: Record<string, string> = ${JSON.stringify(objectiveCanonicalChapter, null, 2)};
 `;
 await writeFile(new URL("../src/data/walkthroughObjectiveLinks.ts", import.meta.url), walkthroughObjectiveLinksSource);
 

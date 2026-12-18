@@ -122,7 +122,6 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "toms-kitten",
             kind: "optional",
             text: "Before entering the church, walk up the dock plank and speak to Tom; agree to find his kitten Mittens. After sweeping the church below, return south to the entrance statue plaza to find Mittens, then bring the news back to Tom for a Bomb Card.",
-            detail: "This card objective also tracks the three cards Hippaul hid in the Steeple bell tower.",
             objectiveIds: ["disc-1.alexandria.optional-town-cards"],
           },
           {

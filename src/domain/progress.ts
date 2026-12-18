@@ -285,10 +285,10 @@ export function isObjectiveCategory(value: unknown): value is ObjectiveCategory 
 }
 
 export function objectiveAppliesToProfile(
-  objective: Pick<GameObjective, "category" | "additionalCategories" | "additionalCategoryPlatforms" | "mandatoryStory" | "profileIds" | "achievementPlatforms">,
+  objective: Pick<GameObjective, "category" | "additionalCategories" | "additionalCategoryPlatforms" | "mandatoryStory" | "proseOnly" | "profileIds" | "achievementPlatforms">,
   profile: Pick<PlaythroughProfile, "goal" | "platform" | "customCategories">,
 ) {
-  if (objective.mandatoryStory) return false;
+  if (objective.mandatoryStory || objective.proseOnly) return false;
   const goalApplies = !objective.profileIds || objective.profileIds.includes(profile.goal);
   const objectiveCategoryIds = [objective.category, ...(objective.additionalCategories ?? [])];
   const categoryApplies = profile.goal !== "custom" || objectiveCategoryIds.some((category) => {

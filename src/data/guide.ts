@@ -155,6 +155,8 @@ export type GameObjective = {
   additionalCategoryPlatforms?: Partial<Record<ObjectiveCategory, PlatformChoice[]>>;
   /** True for mandatory linear story progression or automatic/guaranteed story rewards that belong in walkthrough prose rather than player checkboxes. */
   mandatoryStory?: boolean;
+  /** True for non-actionable shop-review reminders, disputed-source verification notes, or vague progress advice that belong in walkthrough prose rather than player checkboxes. */
+  proseOnly?: boolean;
   sourceIds: string[];
   chapterIds?: string[];
   achievementPlatforms?: PlatformChoice[];
@@ -4155,17 +4157,73 @@ const mandatoryAutomaticObjectiveIds: Record<string, true> = {
   "disc-1.lindblum.mogster-lesson-3": true,
   "disc-1.lindblum.master-hunter": true,
   "disc-1.journey-to-burmecia.gizamaluke-drops": true,
+  "disc-2.pinnacle-rocks.ramuh": true,
+  "disc-2.iifa-tree.carbuncle-ruby": true,
   "disc-2.battle-of-iifa-tree.aquamarine": true,
   "disc-3.the-home-front.garnet-eidolons": true,
 };
 
+/**
+ * Non-actionable shop-stock reviews (already represented by inline Shop/Synthesis cards),
+ * disputed-source verification checks, and vague progress/prep reminders with no missable gate.
+ * Their guidance remains in walkthrough prose; they do not render as checkboxes.
+ */
+const proseOnlyObjectiveIds: Record<string, true> = {
+  "disc-1.lindblum.bronze-gloves-shop": true,
+  "disc-1.lindblum.initial-synthesis": true,
+  "disc-1.lindblum.pre-cleyra-stock": true,
+  "disc-1.lindblum.dragon-gate-shop-stock": true,
+  "disc-1.exploring-lindblum-kingdom.frog-catching": true,
+  "disc-1.burmecia.atla-mogshop-stock": true,
+  "disc-2.journey-to-treno.station-shop-stock": true,
+  "disc-2.journey-to-treno.dali-rubber-helm-stock": true,
+  "disc-2.treno.item-shop-stock": true,
+  "disc-2.treno.fairy-earrings-auction": true,
+  "disc-2.reflect-ring": true,
+  "disc-2.madain-ring": true,
+  "disc-2.journey-to-cleyra.atla-mogshop-stock": true,
+  "disc-2.return-to-lindblum.arm-gear-stock": true,
+  "disc-2.return-to-lindblum.cleyra-recovery-shops": true,
+  "disc-2.journey-to-outer-continent.frog-catching": true,
+  "disc-2.outer-continent.frog-catching": true,
+  "disc-2.outer-continent.conde-petie-shop-stock": true,
+  "disc-2.outer-continent.black-mage-village-bone-wrist-stock": true,
+  "disc-2.conde-petie-mountain-path.diamond-recovery": true,
+  "disc-2.madain-sari.morrison-stock-review": true,
+  "disc-3.the-home-front.alexandria-weapon-shop-stock": true,
+  "disc-3.card-tournament.treno-item-shop-stock": true,
+  "disc-3.card-tournament.treno-weapon-shop-stock": true,
+  "disc-3.card-tournament.glass-armlet-treno-stock-check": true,
+  "disc-3.card-tournament.gold-choker-stock-check": true,
+  "disc-3.card-tournament.linen-cuirass-stock-check": true,
+  "disc-3.card-tournament.rune-tooth-stock-check": true,
+  "disc-3.card-tournament.treno-later-synthesis-review": true,
+  "disc-3.magic-racket": true,
+  "disc-3.on-the-high-seas.lindblum-synthesis": true,
+  "disc-3.on-the-high-seas.auction-house": true,
+  "disc-3.on-the-high-seas.chocographs": true,
+  "disc-3.lost-continent.esto-gaza-stock": true,
+  "disc-3.aerial-exploration.glass-armlet-lindblum-stock-check": true,
+  "disc-3.aerial-exploration.south-gate-equipment-candidate-check": true,
+  "disc-3.aerial-exploration.black-mage-village-stock": true,
+  "disc-3.ipsens-castle.coronet-mogshop-check": true,
+  "disc-3.breaking-the-seal.optional-prep": true,
+  "disc-3.preparing-to-leave.cutoff-review": true,
+  "disc-4.return-to-gaia.updated-shops": true,
+  "disc-4.return-to-gaia.dali-rubber-helm-stock": true,
+  "disc-4.return-to-gaia.grand-armor-synthesis": true,
+  "disc-4.final-preparations.level-ap-gil": true,
+};
+
 export const objectives = objectiveRecordsWithAchievementChapters.map((objective) => {
   const isMandatoryStory = objective.category === "story" || mandatoryAutomaticObjectiveIds[objective.id] === true;
+  const isProseOnly = proseOnlyObjectiveIds[objective.id] === true;
   return {
     ...(activeTimeEventGroupIds.has(objective.id) && objective.category !== "side-content"
       ? { ...objective, additionalCategories: [...new Set<ObjectiveCategory>([...(objective.additionalCategories ?? []), "side-content"])] }
       : objective),
     ...(isMandatoryStory ? { mandatoryStory: true } : {}),
+    ...(isProseOnly ? { proseOnly: true } : {}),
     sourceIds: [...new Set(objective.sourceIds)],
   };
 });

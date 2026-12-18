@@ -1,4 +1,5 @@
 import {
+  objectiveCanonicalChapter,
   objectiveToAchievementObjectiveIds,
   objectiveToAchievementParityId,
   objectiveToInlineMarks,
@@ -44,7 +45,104 @@ export const suppressedStepObjectives: Record<string, readonly string[]> = {
   "final-battle-kuja-steals": ["disc-3.card-tournament.rebirth-ring", "disc-3.white-robe"],
   // Disc IV Final Preparations Ragtime step keeps the single 16/16 reward check rather than repeating all 16 rows.
   "final-preparations-ragtime-mouse": RAGTIME_QUESTION_OBJECTIVE_IDS,
+  // Recovery and split-chapter steps that already render inline PICKUPS HERE checkboxes for the exact items.
+  "high-seas-dive-spots": ["disc-3.on-the-high-seas.dive-spots"],
+  "gaia-return-dive-spot-five": ["disc-3.on-the-high-seas.dive-spots"],
+  "desert-palace-namingway-card": ["disc-3.card-tournament.namingway-card"],
+  "gaia-return-dali-aries-stellazzio": ["disc-1.village-of-dali.aries-stellazzio"],
+  "final-preparations-memoria-return": ["disc-4.memoria.fixed-weapons"],
+  "gaia-return-stellazzio-recovery-sweep": [
+    "disc-1.burmecia.cancer-stellazzio",
+    "disc-2.journey-to-treno.scorpio-stellazzio",
+    "disc-2.treno.gemini-stellazzio",
+    "disc-2.treno.taurus-stellazzio",
+    "disc-2.magdalene-forest.virgo-stellazzio",
+    "disc-2.madain-sari.libra-stellazzio",
+    "disc-3.the-home-front.leo-stellazzio",
+    "disc-3.the-aftermath.sagittarius",
+    "disc-3.aerial-exploration.capricorn-stellazzio",
+    "disc-3.ipsens-castle.aquarius-stellazzio",
+    "disc-4.return-to-gaia.pisces-stellazzio",
+  ],
 };
+
+/**
+ * Parent rollup objectives whose completion is derived 1:1 from child objectives already tracked
+ * individually in the walkthrough and Reference views. Hidden as redundant parent checkboxes when
+ * their children are present, while remaining two-way synced for Overview, Missables, and Achievements.
+ */
+export const objectiveToChildObjectives: Record<string, readonly string[]> = {
+  "disc-1.exploring-lindblum-kingdom.first-chocographs": [
+    "disc-3.aerial-exploration.chocograph-map-1",
+    "disc-3.aerial-exploration.chocograph-map-2",
+  ],
+  "disc-1.journey-to-burmecia.chocograph-four": [
+    "disc-3.aerial-exploration.chocograph-map-4",
+  ],
+  "disc-2.conde-petie-mountain-path.oglop-card-type": [
+    "disc-2.conde-petie-mountain-path.oglop-card",
+  ],
+  "disc-3.on-the-high-seas.ocean-ability": [
+    "disc-3.aerial-exploration.chocograph-map-14",
+  ],
+  "disc-3.forgotten-continent.chocographs-15-16": [
+    "disc-3.aerial-exploration.chocograph-map-15",
+    "disc-3.aerial-exploration.chocograph-map-16",
+  ],
+  "disc-3.aerial-exploration.sky-chocobo": [
+    "disc-3.aerial-exploration.chocograph-map-20",
+  ],
+  "disc-3.aerial-exploration.all-chocograph-treasures": Array.from(
+    { length: 24 },
+    (_, idx) => `disc-3.aerial-exploration.chocograph-map-${idx + 1}`,
+  ),
+  "disc-3.aerial-exploration.air-garden-treasures": [
+    "disc-3.aerial-exploration.chocograph-map-20",
+    "disc-3.aerial-exploration.chocograph-map-21",
+    "disc-3.aerial-exploration.chocograph-map-22",
+    "disc-3.aerial-exploration.chocograph-map-23",
+    "disc-3.aerial-exploration.chocograph-map-24",
+  ],
+  "disc-4.return-to-gaia.chocobo-beach": [
+    "disc-4.return-to-gaia.chocobo-beach.makiki-beach",
+    "disc-4.return-to-gaia.chocobo-beach.metalark-shores",
+    "disc-4.return-to-gaia.chocobo-beach.nomarania-beach",
+    "disc-4.return-to-gaia.chocobo-beach.tuhanda-shores",
+    "disc-4.return-to-gaia.chocobo-beach.eesistern-coast",
+    "disc-4.return-to-gaia.chocobo-beach.togull-beach",
+    "disc-4.return-to-gaia.chocobo-beach.derek-beach",
+    "disc-4.return-to-gaia.chocobo-beach.banyano-shores",
+    "disc-4.return-to-gaia.chocobo-beach.kognish-shores",
+    "disc-4.return-to-gaia.chocobo-beach.gegalrish-shores",
+    "disc-4.return-to-gaia.chocobo-beach.falstead-coast",
+    "disc-4.return-to-gaia.chocobo-beach.shengalasta-shores",
+    "disc-4.return-to-gaia.chocobo-beach.dyshnose-shores",
+    "disc-4.return-to-gaia.chocobo-beach.lost-continent-northwest",
+    "disc-4.return-to-gaia.chocobo-beach.lost-continent-north",
+    "disc-4.return-to-gaia.chocobo-beach.lanshake-island",
+    "disc-4.return-to-gaia.chocobo-beach.commure-shores",
+    "disc-4.return-to-gaia.chocobo-beach.everlang-island",
+    "disc-4.return-to-gaia.chocobo-beach.lanar-island",
+    "disc-4.return-to-gaia.chocobo-beach.salvage-archipelago",
+    "disc-4.return-to-gaia.chocobo-beach.palmnell-island",
+  ],
+};
+
+export { objectiveCanonicalChapter };
+
+// Mutually exclusive ATE branches within a chapter ATE rollup (only one scene can be viewed per save).
+const EXCLUSIVE_MARK_BRANCHES: Record<string, readonly (readonly string[])[]> = {
+  "disc-3.card-tournament.ates": [["ate.treno-hippos-prize", "ate.treno-home-sweet-home"]],
+};
+
+const childObjectiveToParents = new Map<string, string[]>();
+for (const [parentId, childIds] of Object.entries(objectiveToChildObjectives)) {
+  for (const childId of childIds) {
+    const list = childObjectiveToParents.get(childId) ?? [];
+    list.push(parentId);
+    childObjectiveToParents.set(childId, list);
+  }
+}
 
 // Reverse indexes computed once at module load for O(1) two-way sync.
 const inlineMarkToObjectives = new Map<string, string[]>();
@@ -70,6 +168,9 @@ export type StepInlineCoverage = {
   sectionBossMarkIds: ReadonlySet<string>;
   stepTreasureMarkIds: ReadonlySet<string>;
   stepAteMarkIds: ReadonlySet<string>;
+  chapterBossMarkIds?: ReadonlySet<string>;
+  chapterTreasureMarkIds?: ReadonlySet<string>;
+  chapterAteMarkIds?: ReadonlySet<string>;
   stepActiveAchievementParityIds: ReadonlySet<string>;
 };
 
@@ -85,6 +186,11 @@ export function isObjectiveCoveredOnWalkthroughStep(
   const stepSuppressed = suppressedStepObjectives[coverage.stepId];
   if (stepSuppressed?.includes(objectiveId)) return true;
 
+  // Parent rollups derived from individual child objectives already tracked in walkthrough/reference.
+  if (objectiveToChildObjectives[objectiveId]) {
+    return true;
+  }
+
   const achParityId = objectiveToAchievementParityId[objectiveId];
   if (achParityId && coverage.stepActiveAchievementParityIds.has(achParityId)) {
     return true;
@@ -93,16 +199,19 @@ export function isObjectiveCoveredOnWalkthroughStep(
   const inlineMarks = objectiveToInlineMarks[objectiveId];
   if (!inlineMarks || inlineMarks.length === 0) return false;
 
-  // Boss steals / boss defeated: covered if every linked mark appears in this section's inline boss cards.
-  if (inlineMarks.every((markId) => coverage.sectionBossMarkIds.has(markId))) {
+  // Boss steals / optional boss defeated: covered if every linked mark appears in this section or chapter's inline boss cards.
+  const bossMarks = coverage.chapterBossMarkIds ?? coverage.sectionBossMarkIds;
+  if (inlineMarks.every((markId) => coverage.sectionBossMarkIds.has(markId) || bossMarks.has(markId))) {
     return true;
   }
-  // 1:1 step treasures: covered if every linked treasure mark is rendered on this step.
-  if (inlineMarks.every((markId) => coverage.stepTreasureMarkIds.has(markId))) {
+  // Step or same-chapter pickup rollups: covered if every linked treasure mark is rendered in this step or chapter.
+  const treasureMarks = coverage.chapterTreasureMarkIds ?? coverage.stepTreasureMarkIds;
+  if (inlineMarks.every((markId) => coverage.stepTreasureMarkIds.has(markId) || treasureMarks.has(markId))) {
     return true;
   }
-  // 1:1 step ATEs: covered if every linked ATE mark is rendered on this step.
-  if (inlineMarks.every((markId) => coverage.stepAteMarkIds.has(markId))) {
+  // Step or same-chapter ATE rollups: covered if every linked ATE mark is rendered in this step or chapter.
+  const ateMarks = coverage.chapterAteMarkIds ?? coverage.stepAteMarkIds;
+  if (inlineMarks.every((markId) => coverage.stepAteMarkIds.has(markId) || ateMarks.has(markId))) {
     return true;
   }
   return false;
@@ -151,13 +260,47 @@ export function applyLinkedMarkToggle(
   if (objectiveToInlineMarks[id] || objectiveToAchievementObjectiveIds[id]) {
     syncWalkthroughObjectiveDownstream(id, nextComplete, id);
   }
+  const directChildren = objectiveToChildObjectives[id];
+  if (directChildren) {
+    for (const childId of directChildren) {
+      if (childId !== id) {
+        next = setMark(next, childId, nextComplete, deviceId, now);
+      }
+    }
+  }
 
   // Case 2: Toggled an inline mark (boss steal, boss defeated, treasure, or ATE)
   const parentObjectives = inlineMarkToObjectives.get(id);
   if (parentObjectives) {
     for (const parentObjId of parentObjectives) {
       const requiredMarks = objectiveToInlineMarks[parentObjId] ?? [];
-      const allComplete = requiredMarks.length > 0 && requiredMarks.every((markId) => next.marks[markId]?.complete === true);
+      const exclusiveGroups = EXCLUSIVE_MARK_BRANCHES[parentObjId] ?? [];
+      const exclusiveMemberIds = new Set(exclusiveGroups.flat());
+      const nonExclusiveComplete = requiredMarks
+        .filter((markId) => !exclusiveMemberIds.has(markId))
+        .every((markId) => next.marks[markId]?.complete === true);
+      const exclusiveComplete = exclusiveGroups.every((group) => group.some((markId) => next.marks[markId]?.complete === true));
+      const allComplete = requiredMarks.length > 0 && nonExclusiveComplete && exclusiveComplete;
+      next = setMark(next, parentObjId, allComplete, deviceId, now);
+      if (platformAchPrefix) {
+        const achIds = objectiveToAchievementObjectiveIds[parentObjId];
+        if (achIds) {
+          for (const achId of achIds) {
+            if (achId !== id && achId.startsWith(platformAchPrefix)) {
+              next = setMark(next, achId, allComplete, deviceId, now);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // Case 2b: Toggled a child objective that rolls up into one or more parent objectives (e.g. Chocographs, Beaches)
+  const parentFromChild = childObjectiveToParents.get(id);
+  if (parentFromChild) {
+    for (const parentObjId of parentFromChild) {
+      const childIds = objectiveToChildObjectives[parentObjId] ?? [];
+      const allComplete = childIds.length > 0 && childIds.every((childId) => next.marks[childId]?.complete === true);
       next = setMark(next, parentObjId, allComplete, deviceId, now);
       if (platformAchPrefix) {
         const achIds = objectiveToAchievementObjectiveIds[parentObjId];
