@@ -9979,12 +9979,12 @@ const repeatableEnemyLootPaths = [
   { id: "item-path.disc-3.lost-continent.vepal-red-ether-steal", itemId: "game-item.ether", enemyId: "enemy.vepal-red", method: "steal", slot: "rare", chapterId: "disc-3.lost-continent", encounterIds: vepalRedLootEncounterIds },
   { id: "item-path.disc-3.lost-continent.vepal-red-topaz-drop", itemId: "game-item.topaz", enemyId: "enemy.vepal-red", method: "drop", slot: "common", chapterId: "disc-3.lost-continent", encounterIds: vepalRedLootEncounterIds },
   { id: "item-path.disc-3.lost-continent.vepal-red-phoenix-down-drop", itemId: "game-item.phoenix-down", enemyId: "enemy.vepal-red", method: "drop", slot: "uncommon", chapterId: "disc-3.lost-continent", encounterIds: vepalRedLootEncounterIds },
-  { id: "item-path.disc-2.journey-to-treno.grand-dragon-tent-common-steal", itemId: "game-item.tent", enemyId: "enemy.grand-dragon", method: "steal", slot: "common", chapterId: "disc-2.journey-to-treno", encounterIds: grandDragonLootEncounterIds },
-  { id: "item-path.disc-2.journey-to-treno.grand-dragon-ether-uncommon-steal", itemId: "game-item.ether", enemyId: "enemy.grand-dragon", method: "steal", slot: "uncommon", chapterId: "disc-2.journey-to-treno", encounterIds: grandDragonLootEncounterIds },
-  { id: "item-path.disc-2.journey-to-treno.grand-dragon-rising-sun-rare-steal", itemId: "game-item.rising-sun", enemyId: "enemy.grand-dragon", method: "steal", slot: "rare", chapterId: "disc-2.journey-to-treno", encounterIds: grandDragonLootEncounterIds },
-  { id: "item-path.disc-2.journey-to-treno.grand-dragon-phoenix-down-common-drop", itemId: "game-item.phoenix-down", enemyId: "enemy.grand-dragon", method: "drop", slot: "common", chapterId: "disc-2.journey-to-treno", encounterIds: grandDragonLootEncounterIds },
-  { id: "item-path.disc-2.journey-to-treno.grand-dragon-ether-uncommon-drop", itemId: "game-item.ether", enemyId: "enemy.grand-dragon", method: "drop", slot: "uncommon", chapterId: "disc-2.journey-to-treno", encounterIds: grandDragonLootEncounterIds },
-  { id: "item-path.disc-2.journey-to-treno.grand-dragon-ether-rare-drop", itemId: "game-item.ether", enemyId: "enemy.grand-dragon", method: "drop", slot: "rare", chapterId: "disc-2.journey-to-treno", encounterIds: grandDragonLootEncounterIds },
+  { id: "item-path.disc-1.journey-to-burmecia.grand-dragon-tent-common-steal", itemId: "game-item.tent", enemyId: "enemy.grand-dragon", method: "steal", slot: "common", chapterId: "disc-1.journey-to-burmecia", encounterIds: grandDragonLootEncounterIds },
+  { id: "item-path.disc-1.journey-to-burmecia.grand-dragon-ether-uncommon-steal", itemId: "game-item.ether", enemyId: "enemy.grand-dragon", method: "steal", slot: "uncommon", chapterId: "disc-1.journey-to-burmecia", encounterIds: grandDragonLootEncounterIds },
+  { id: "item-path.disc-1.journey-to-burmecia.grand-dragon-rising-sun-rare-steal", itemId: "game-item.rising-sun", enemyId: "enemy.grand-dragon", method: "steal", slot: "rare", chapterId: "disc-1.journey-to-burmecia", encounterIds: grandDragonLootEncounterIds },
+  { id: "item-path.disc-1.journey-to-burmecia.grand-dragon-phoenix-down-common-drop", itemId: "game-item.phoenix-down", enemyId: "enemy.grand-dragon", method: "drop", slot: "common", chapterId: "disc-1.journey-to-burmecia", encounterIds: grandDragonLootEncounterIds },
+  { id: "item-path.disc-1.journey-to-burmecia.grand-dragon-ether-uncommon-drop", itemId: "game-item.ether", enemyId: "enemy.grand-dragon", method: "drop", slot: "uncommon", chapterId: "disc-1.journey-to-burmecia", encounterIds: grandDragonLootEncounterIds },
+  { id: "item-path.disc-1.journey-to-burmecia.grand-dragon-ether-rare-drop", itemId: "game-item.ether", enemyId: "enemy.grand-dragon", method: "drop", slot: "rare", chapterId: "disc-1.journey-to-burmecia", encounterIds: grandDragonLootEncounterIds },
   { id: "item-path.disc-2.iifa-tree.dracozombie-magic-tag-common-steal", itemId: "game-item.magic-tag", enemyId: "enemy.dracozombie", method: "steal", slot: "common", chapterId: "disc-2.iifa-tree", encounterIds: dracozombieRepeatableLootEncounterIds },
   { id: "item-path.disc-2.iifa-tree.dracozombie-hi-potion-uncommon-steal", itemId: "game-item.hi-potion", enemyId: "enemy.dracozombie", method: "steal", slot: "uncommon", chapterId: "disc-2.iifa-tree", encounterIds: dracozombieRepeatableLootEncounterIds },
   { id: "item-path.disc-2.iifa-tree.dracozombie-ether-rare-steal", itemId: "game-item.ether", enemyId: "enemy.dracozombie", method: "steal", slot: "rare", chapterId: "disc-2.iifa-tree", encounterIds: dracozombieRepeatableLootEncounterIds },
@@ -10095,7 +10095,10 @@ if (vepalRedLootPaths.length !== 5 || vepalRedLootPaths.some((path) =>
   errors.push("Vepal (Red)'s repeatable loot crosswalk must link all five item-bearing slots to the Mount Gulug pool, exact slot data, KO/steal window, and source provenance.");
 }
 const grandDragonLootPaths = itemAcquisitionPaths.filter((path) => path.enemyId === "enemy.grand-dragon");
-if (grandDragonLootPaths.length !== 6 || grandDragonLootPaths.some((path) =>
+const grandDragonPoposEncounter = enemyEncounters.find((encounter) => encounter.id === "encounter.mist-continent-disc-1-2.popos-heights");
+if (grandDragonPoposEncounter?.chapterId !== "disc-1.journey-to-burmecia" ||
+  grandDragonLootPaths.length !== 6 || grandDragonLootPaths.some((path) =>
+  path.chapterId !== "disc-1.journey-to-burmecia" ||
   !path.sourceIds.includes("rpgclassics-bestiary-c-g") ||
   !path.notes?.includes("without slot tiers") ||
   (path.method === "steal" ? !path.conditions?.includes("Before Grand Dragon is defeated") : !path.conditions?.includes("normal KO victory")))) {
@@ -15849,7 +15852,7 @@ const disc4DaguerreoStellazzioRejoinEdge = gameRouteEdgesById.get("detour.daguer
 const disc4LocationListSource = sources.find((source) => source.id === "ff9-kouryaku-disc4");
 if (
   !disc4TrenoReturnEdge?.summary.includes("Quan's Dwelling") ||
-  !disc4TrenoReturnEdge.summary.includes("Ophiucus") ||
+  !disc4TrenoReturnEdge.summary.includes("Ophiuchus") ||
   !disc4TrenoReturnEdge.sourceIds.includes("ff9-kouryaku-disc4") ||
   !disc4TrenoReturnEdge.sourceIds.includes("gamefaqs-return-to-gaia-71891") ||
   !disc4LocationListSource?.notes.includes("lists Treno, Burmecia, and Dali among accessible locations") ||

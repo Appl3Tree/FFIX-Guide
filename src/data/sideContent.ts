@@ -293,7 +293,7 @@ export const sideContentRecords: SideContentRecord[] = [
     name: "Stellazzio",
     kind: "collection",
     window: "Discs I–IV (all 12 ordinary coins documented as recoverable on Disc IV in PlayStation guides; Hammer ending cutoff before final battle)",
-    summary: "Collect the twelve Zodiac Stellazzio coins across Gaia, turn them in to Queen Stella in Treno for milestone rewards (including Rosetta Ring at 10), then recover the thirteenth coin Ophiucus in Quan's Dwelling to receive the unique Hammer.",
+    summary: "Collect the twelve Zodiac Stellazzio coins across Gaia, turn them in to Queen Stella in Treno for milestone rewards (including Rosetta Ring at 10), then recover the thirteenth coin Ophiuchus in Quan's Dwelling to receive the unique Hammer.",
     chapterIds: ["disc-1.village-of-dali", "disc-1.burmecia", "disc-2.journey-to-treno", "disc-2.treno", "disc-2.magdalene-forest", "disc-2.madain-sari", "disc-3.the-home-front", "disc-3.the-aftermath", "disc-3.aerial-exploration", "disc-3.ipsens-castle", "disc-4.return-to-gaia", "disc-4.final-preparations"],
     objectiveIds: [
       "disc-1.village-of-dali.aries-stellazzio",

@@ -236,6 +236,15 @@ function pendingMissables(profile: PlaythroughProfile) {
   return applicableMissables(profile).filter((record) => missableProgressState(record, profile) !== "complete");
 }
 
+type MissableProgressState = "actionable" | "available-later" | "area-unset" | "unplaced" | "recoverable" | "missed" | "complete" | "excluded";
+
+function earliestWarningChapterIndex(record: MissableRecord) {
+  const indices = (record.warningChapterIds ?? [])
+    .map((id) => guideChapterSequence.indexOf(id))
+    .filter((index) => index >= 0);
+  return indices.length > 0 ? Math.min(...indices) : Number.MAX_SAFE_INTEGER;
+}
+
 function warningIsAcknowledged(record: MissableRecord, profile: PlaythroughProfile) {
   return profile.acknowledgedWarnings[record.id]?.complete === true;
 }
@@ -442,14 +451,22 @@ function App() {
   };
 
   const requestCurrentAreaChange = (targetAreaId: string | null, options?: { openOnAdvance?: boolean }) => {
-    const currentAreaId = activeProfile.currentAreaId;
-    if (!targetAreaId || !currentAreaId) {
-      updateProfile({ currentAreaId: targetAreaId });
-      if (targetAreaId && options?.openOnAdvance) openChapter(targetAreaId);
+    if (!targetAreaId) {
+      updateProfile({ currentAreaId: null });
       return;
     }
-    const currentIndex = guideChapterSequence.indexOf(currentAreaId);
     const targetIndex = guideChapterSequence.indexOf(targetAreaId);
+    const currentAreaId = activeProfile.currentAreaId;
+    // If the player has not set a current area yet and advances past Chapter 1
+    // (e.g., clicking "Start Walkthrough: Alexandria" then "Continue to Evil Forest"),
+    // treat Chapter 1 as the starting area so Alexandria's one-way cutoff warnings still fire.
+    const effectiveCurrentAreaId = currentAreaId ?? (targetIndex > 0 ? guideChapterSequence[0] : null);
+    if (!effectiveCurrentAreaId) {
+      updateProfile({ currentAreaId: targetAreaId });
+      if (options?.openOnAdvance) openChapter(targetAreaId);
+      return;
+    }
+    const currentIndex = guideChapterSequence.indexOf(effectiveCurrentAreaId);
     if (targetIndex <= currentIndex || currentIndex < 0 || targetIndex < 0) {
       updateProfile({ currentAreaId: targetAreaId });
       if (options?.openOnAdvance) openChapter(targetAreaId);
@@ -457,7 +474,7 @@ function App() {
     }
     const gateRecords = cutoffWarningsForAdvance(
       applicableMissables(activeProfile),
-      currentAreaId,
+      effectiveCurrentAreaId,
       targetAreaId,
       guideChapterSequence,
       (objectiveId) => objectiveIsComplete(activeProfile, objectiveId),
@@ -671,6 +688,7 @@ function App() {
       <Sidebar
         activeView={view}
         mobileOpen={mobileNavOpen}
+        missableCount={new Set(pendingMissables(activeProfile).map((record) => record.objectiveId)).size}
         closeButtonRef={mobileCloseButtonRef}
         onNavigate={navigate}
         onClose={() => {
@@ -858,10 +876,12 @@ function GateReviewDialog({ targetAreaId, records, onCancel, onAcknowledgeAndCon
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     if (!dialog.open) dialog.showModal();
     stayButtonRef.current?.focus();
     return () => {
       if (dialog.open) dialog.close();
+      if (previousFocus && previousFocus.isConnected) previousFocus.focus({ preventScroll: true });
     };
   }, []);
 
@@ -874,7 +894,7 @@ function GateReviewDialog({ targetAreaId, records, onCancel, onAcknowledgeAndCon
   >
     <div className="gate-review-heading"><span className="gate-review-icon"><AlertTriangle size={18} aria-hidden="true" /></span><div><span className="eyebrow">ONE-WAY GATE REVIEW</span><h2 id="gate-review-title">Review cutoff warnings before moving on</h2></div></div>
     <p id="gate-review-description">Moving your current area to <strong>{targetArea?.title ?? "the selected chapter"}</strong> passes one or more open warning windows. Acknowledging them records that you reviewed the route; it does not mark their objectives complete.</p>
-    <ul className="gate-warning-list">{records.map((record) => <li key={record.id}><strong>{record.title}</strong><span>{record.deadline} {record.action}</span></li>)}</ul>
+    <ul className="gate-warning-list">{records.map((record) => <li key={record.id}><strong>{formatPlayerText(record.title)}</strong><span>{formatPlayerText(record.deadline)} {formatPlayerText(record.action)}</span></li>)}</ul>
     <div className="gate-review-actions"><button ref={stayButtonRef} className="secondary-button" type="button" onClick={onCancel}>Stay in current area</button><button className="record-checkpoint-button" type="button" onClick={onAcknowledgeAndContinue}>Acknowledge warnings and continue</button></div>
   </dialog>;
 }
@@ -891,10 +911,12 @@ function AteBranchChoiceDialog({ events, onCancel, onConfirm }: {
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     if (!dialog.open) dialog.showModal();
     confirmButtonRef.current?.focus();
     return () => {
       if (dialog.open) dialog.close();
+      if (previousFocus && previousFocus.isConnected) previousFocus.focus({ preventScroll: true });
     };
   }, []);
 
@@ -909,12 +931,14 @@ function AteBranchChoiceDialog({ events, onCancel, onConfirm }: {
 function Sidebar({
   activeView,
   mobileOpen,
+  missableCount,
   onNavigate,
   onClose,
   closeButtonRef,
 }: {
   activeView: View;
   mobileOpen: boolean;
+  missableCount: number;
   onNavigate: (view: View) => void;
   onClose: () => void;
   closeButtonRef: { current: HTMLButtonElement | null };
@@ -958,7 +982,7 @@ function Sidebar({
           <button key={id} className={`nav-link ${activeView === id ? "is-active" : ""}`} aria-current={activeView === id ? "page" : undefined} onClick={() => onNavigate(id)}>
             <Icon size={17} strokeWidth={1.8} aria-hidden="true" />
             <span>{label}</span>
-            {id === "missables" && <span className="nav-count" aria-label={`${missables.length} missable warnings`}>{missables.length}</span>}
+            {id === "missables" && missableCount > 0 && <span className="nav-count" aria-label={`${missableCount} remaining missable objectives`}>{missableCount}</span>}
           </button>
         ))}
       </nav>
@@ -1027,10 +1051,15 @@ function Overview({
   onImport: () => void;
 }) {
   const pendingMissableRecords = pendingMissables(profile);
+  const remainingMissableObjectiveCount = new Set(pendingMissableRecords.map((record) => record.objectiveId)).size;
   const unacknowledgedMissables = pendingMissableRecords.filter((record) => !warningIsAcknowledged(record, profile));
   const warningCandidates = unacknowledgedMissables.length > 0 ? unacknowledgedMissables : pendingMissableRecords;
   const warningOrder = ["actionable", "available-later", "area-unset", "unplaced", "recoverable", "missed"] as const;
-  const nextMissable = warningOrder.flatMap((state) => warningCandidates.filter((record) => missableProgressState(record, profile) === state))[0];
+  const nextMissable = warningOrder.flatMap((state) =>
+    warningCandidates
+      .filter((record) => missableProgressState(record, profile) === state)
+      .sort((a, b) => earliestWarningChapterIndex(a) - earliestWarningChapterIndex(b)),
+  )[0];
   const nextMissableAcknowledged = nextMissable ? warningIsAcknowledged(nextMissable, profile) : false;
   const nextMissableState = nextMissable ? missableProgressState(nextMissable, profile) : null;
   const noCustomCategories = profile.goal === "custom" && profile.customCategories.length === 0;
@@ -1055,8 +1084,8 @@ function Overview({
     [profile.marks],
   );
   const platformAchievementObjectives = useMemo(
-    () => applicableProfileObjectives.filter((objective) => objective.id.startsWith(`achievement.${profile.platform}.`)),
-    [applicableProfileObjectives, profile.platform],
+    () => objectives.filter((objective) => objective.id.startsWith(`achievement.${profile.platform}.`)),
+    [profile.platform],
   );
   const completedAchievementCount = useMemo(
     () => platformAchievementObjectives.filter((objective) => profile.marks[objective.id]?.complete === true).length,
@@ -1146,7 +1175,11 @@ function Overview({
               <button
                 type="button"
                 className="overview-continue-btn"
-                onClick={() => onOpenChapter(profile.currentAreaId ?? guideAreas[0].id)}
+                onClick={() => {
+                  const targetChapter = profile.currentAreaId ?? guideAreas[0].id;
+                  if (!profile.currentAreaId) onCurrentAreaChange(targetChapter);
+                  onOpenChapter(targetChapter);
+                }}
               >
                 <BookOpen size={15} aria-hidden="true" />
                 <span>
@@ -1174,7 +1207,7 @@ function Overview({
 
         <aside className={`risk-panel ${nextMissable?.severity === "critical" && nextMissableState === "actionable" ? "risk-active" : ""}`} aria-labelledby="risk-heading">
           <div className="risk-header"><span className="risk-icon"><AlertTriangle size={17} /></span><span className="eyebrow">{noCustomCategories ? "CUSTOM GOAL HAS NO CATEGORIES" : !nextMissable ? "PROFILE CHECK" : nextMissableAcknowledged ? "ACKNOWLEDGED · STILL UNMARKED" : nextMissableState === "missed" ? "UNMARKED PAST CUTOFF" : nextMissableState === "recoverable" ? "RECOVERABLE LATER" : nextMissableState === "area-unset" || profile.currentAreaId === null ? "SET CURRENT AREA" : nextMissableState === "unplaced" ? "REVIEW CUTOFF DETAILS" : nextMissableState === "actionable" ? "CURRENT WARNING WINDOW" : "UPCOMING WINDOW"}</span></div>
-          <h2 id="risk-heading">{nextMissable?.title ?? (noCustomCategories ? "Choose categories for this custom goal." : "No unmarked missable objective.")}</h2>
+          <h2 id="risk-heading">{nextMissable ? formatPlayerText(nextMissable.title) : (noCustomCategories ? "Choose categories for this custom goal." : "No unmarked missable objective.")}</h2>
           <p>{noCustomCategories
             ? "Select one or more categories in the setup panel to see matching objectives and missable warnings."
             : nextMissable
@@ -1194,7 +1227,7 @@ function Overview({
             <span>Mark this objective complete</span>
             </label>
           </div>}
-          {!noCustomCategories && <button className="risk-link" onClick={() => onNavigate("missables")}>Review {pendingMissableRecords.length} applicable missable objective{pendingMissableRecords.length === 1 ? "" : "s"} <span aria-hidden="true">→</span></button>}
+          {!noCustomCategories && <button className="risk-link" onClick={() => onNavigate("missables")}>Review {remainingMissableObjectiveCount} remaining missable objective{remainingMissableObjectiveCount === 1 ? "" : "s"} <span aria-hidden="true">→</span></button>}
         </aside>
       </div>
 
@@ -1541,8 +1574,10 @@ function RouteMap({ profile, onOpenChapter, onSetCurrentArea }: {
     <div className="route-map-discs">
       {arcs.map((arc) => {
         const discAreas = orderedAreas.filter((area) => area.arcId === arc.id);
+        const firstIdx = discAreas[0] ? guideChapterSequence.indexOf(discAreas[0].id) + 1 : 1;
+        const lastIdx = discAreas.at(-1) ? guideChapterSequence.indexOf(discAreas.at(-1)!.id) + 1 : discAreas.length;
         return <section className="route-map-disc" key={arc.id} aria-labelledby={`route-${arc.id}`}>
-          <div className="route-map-disc-heading"><div><span className="eyebrow">{arc.label.toUpperCase()}</span><h2 id={`route-${arc.id}`}>{arc.label}</h2></div><span>{discAreas.length} chapters</span></div>
+          <div className="route-map-disc-heading"><div><span className="eyebrow">CHAPTERS {String(firstIdx).padStart(2, "0")}–{String(lastIdx).padStart(2, "0")}</span><h2 id={`route-${arc.id}`}>{arc.label}</h2></div><span>{discAreas.length} chapters</span></div>
           <ol className="guide-route-list">
             {discAreas.map((area) => {
               const sequenceIndex = guideChapterSequence.indexOf(area.id);
@@ -1815,7 +1850,10 @@ function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective,
       : requestedChapter.sectionId
         ? `section-${requestedChapter.sectionId}`
         : null;
-    if (!domId) return;
+    if (!domId) {
+      window.scrollTo({ top: 0, behavior: "auto" });
+      return;
+    }
     let clearTimer: number | undefined;
     const frame = requestAnimationFrame(() => {
       const target = document.getElementById(domId);
@@ -1911,15 +1949,6 @@ function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective,
                   <h2 className="wt-chapter-title">{activeArea.title}</h2>
                 </div>
                 <div className="chapter-header-actions">
-                  {activeAreaWarnings.some((record) => !warningIsAcknowledged(record, profile)) && (
-                    <button
-                      className="chapter-acknowledge-button"
-                      type="button"
-                      onClick={() => activeAreaWarnings.filter((record) => !warningIsAcknowledged(record, profile)).forEach((record) => onAcknowledgeWarning(record.id))}
-                    >
-                      Acknowledge {activeAreaWarnings.filter((record) => !warningIsAcknowledged(record, profile)).length} warnings
-                    </button>
-                  )}
                   <button
                     className={`chapter-current-button ${profile.currentAreaId === activeArea.id ? "is-current" : ""}`}
                     onClick={() => onSetCurrentArea(activeArea.id)}
@@ -1935,31 +1964,40 @@ function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective,
                   <span className={`chapter-progress-badge ${activeProgress.completed === activeProgress.total ? "is-complete" : ""}`}>
                     Objectives {activeProgress.completed}/{activeProgress.total}
                   </span>
-                )}
+                )}{" "}
                 {chapterTreasureCounts && (
                   <span className={`chapter-progress-badge ${chapterTreasureCounts.done === chapterTreasureCounts.total ? "is-complete" : ""}`}>
                     Treasures {chapterTreasureCounts.done}/{chapterTreasureCounts.total}
                   </span>
-                )}
+                )}{" "}
                 {chapterAteCounts && (
                   <span className={`chapter-progress-badge ${chapterAteCounts.done === chapterAteCounts.total ? "is-complete" : ""}`}>
                     ATEs {chapterAteCounts.done}/{chapterAteCounts.total}
                   </span>
-                )}
+                )}{" "}
                 {chapterAchievementCounts && activeAchievementPlatform && (
                   <span className={`chapter-progress-badge ${chapterAchievementCounts.done === chapterAchievementCounts.total ? "is-complete" : ""}`}>
                     {activeAchievementPlatform === "ps4" ? "Trophies" : "Achievements"} {chapterAchievementCounts.done}/{chapterAchievementCounts.total}
                   </span>
-                )}
+                )}{" "}
                 {activeInline && activeInline.totals.bosses > 0 && (
                   <span className="chapter-progress-badge">{activeInline.totals.bosses} boss / fixed battle{activeInline.totals.bosses === 1 ? "" : "s"}</span>
-                )}
+                )}{" "}
                 {activeInline && activeInline.totals.shops + activeInline.totals.synthesis > 0 && (
                   <span className="chapter-progress-badge">{activeInline.totals.shops + activeInline.totals.synthesis} shop{activeInline.totals.shops + activeInline.totals.synthesis === 1 ? "" : "s"}</span>
-                )}
+                )}{" "}
                 {activeAreaWarnings.length > 0 && (
                   <button className="chapter-warning-link" type="button" onClick={() => onNavigate("missables")}>
                     <ShieldAlert size={13} aria-hidden="true" /> {activeAreaWarnings.length} cutoff warning{activeAreaWarnings.length === 1 ? "" : "s"}
+                  </button>
+                )}{" "}
+                {activeAreaWarnings.some((record) => !warningIsAcknowledged(record, profile)) && (
+                  <button
+                    className="chapter-acknowledge-button"
+                    type="button"
+                    onClick={() => activeAreaWarnings.filter((record) => !warningIsAcknowledged(record, profile)).forEach((record) => onAcknowledgeWarning(record.id))}
+                  >
+                    Mark {activeAreaWarnings.filter((record) => !warningIsAcknowledged(record, profile)).length} reviewed
                   </button>
                 )}
               </div>
@@ -2259,21 +2297,38 @@ function Missables({ profile, initialQuery, queryNonce, onToggle, onAcknowledgeW
   const acknowledgedCount = records.filter((record) => warningIsAcknowledged(record, profile) && !objectiveIsComplete(profile, record.objectiveId)).length;
   const filteredRecords = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
-    return records.filter((record) => {
-      const state = missableProgressState(record, profile);
-      const acknowledged = warningIsAcknowledged(record, profile);
-      if (statusFilter === "open" && state !== "actionable") return false;
-      if (statusFilter === "upcoming" && state !== "available-later") return false;
-      if (statusFilter === "missed" && state !== "missed") return false;
-      if (statusFilter === "recoverable" && state !== "recoverable") return false;
-      if (statusFilter === "complete" && state !== "complete") return false;
-      if (statusFilter === "unacknowledged" && (state === "complete" || acknowledged)) return false;
-      if (severityFilter === "permanent" && !record.classification.includes("permanently-missable")) return false;
-      if ((severityFilter === "critical" || severityFilter === "high" || severityFilter === "info") && record.severity !== severityFilter) return false;
-      if (!normalizedQuery) return true;
-      const hay = `${record.title} ${record.deadline} ${record.consequence} ${record.action} ${record.recovery} ${record.nextAvailability ?? ""} ${record.note ?? ""}`.toLowerCase();
-      return hay.includes(normalizedQuery);
-    });
+    const statePriority: Record<MissableProgressState, number> = {
+      actionable: 0,
+      missed: 1,
+      recoverable: 2,
+      "available-later": 3,
+      "area-unset": 4,
+      unplaced: 5,
+      complete: 6,
+      excluded: 7,
+    };
+    return records
+      .filter((record) => {
+        const state = missableProgressState(record, profile);
+        const acknowledged = warningIsAcknowledged(record, profile);
+        if (statusFilter === "open" && state !== "actionable") return false;
+        if (statusFilter === "upcoming" && state !== "available-later") return false;
+        if (statusFilter === "missed" && state !== "missed") return false;
+        if (statusFilter === "recoverable" && state !== "recoverable") return false;
+        if (statusFilter === "complete" && state !== "complete") return false;
+        if (statusFilter === "unacknowledged" && (state === "complete" || acknowledged)) return false;
+        if (severityFilter === "permanent" && !record.classification.includes("permanently-missable")) return false;
+        if ((severityFilter === "critical" || severityFilter === "high" || severityFilter === "info") && record.severity !== severityFilter) return false;
+        if (!normalizedQuery) return true;
+        const hay = `${record.title} ${record.deadline} ${record.consequence} ${record.action} ${record.recovery} ${record.nextAvailability ?? ""} ${record.note ?? ""}`.toLowerCase();
+        return hay.includes(normalizedQuery);
+      })
+      .sort((a, b) => {
+        const pa = statePriority[missableProgressState(a, profile)];
+        const pb = statePriority[missableProgressState(b, profile)];
+        if (pa !== pb) return pa - pb;
+        return earliestWarningChapterIndex(a) - earliestWarningChapterIndex(b);
+      });
   }, [profile, query, records, severityFilter, statusFilter]);
   const hasFilters = query.trim().length > 0 || statusFilter !== "all" || severityFilter !== "all";
   return (

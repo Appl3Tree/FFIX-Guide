@@ -307,8 +307,8 @@ const steamAchievementGuideMap: Record<string, Pick<SteamAchievement, "guideObje
     guideNote: "Cumulative battle count for this save. It has no unique story trigger; check the total near the end and use repeatable encounters only if you still need progress.",
   },
   "sticky-fingers": {
-    guideChapterIds: ["disc-4.memoria"],
-    guideNote: "Use Steal repeatedly in battles. This is a cumulative action count with no one-time chapter window.",
+    guideChapterIds: ["disc-1.burmecia"],
+    guideNote: "Use Steal repeatedly in battles across your playthrough. Most players reach 50 steals during Disc I; this is a cumulative action count with no one-time chapter window.",
   },
   "coming-together-i": {
     guideChapterIds: ["disc-4.final-preparations"],

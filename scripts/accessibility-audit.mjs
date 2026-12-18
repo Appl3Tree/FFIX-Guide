@@ -440,7 +440,7 @@ try {
           saveQueenRoutes = {
             saveQueenRows,
             routeCount: routeTexts.length,
-            hasNoCardsNote: /\[no cards\]/i.test(allRoutes),
+            hasNoCardsNote: /hold no cards|\[no cards\]/i.test(allRoutes),
             hasLaterOpponent: /Old Woman.*Alexandria/i.test(allRoutes) && /Weapon Master Hunt.*Disc 4/i.test(allRoutes),
             ...saveQueenLayout,
           };
@@ -633,7 +633,7 @@ try {
           ochuRoutes = {
             ochuRows,
             routeCount: routeTexts.length,
-            hasNoCardsNote: /\[no cards\]/i.test(allRoutes),
+            hasNoCardsNote: /hold no cards|\[no cards\]/i.test(allRoutes),
             hasSourceDrop: /32\/256.*Ochu.*Disc 2-3/i.test(allRoutes),
             ...ochuLayout,
           };
@@ -653,7 +653,7 @@ try {
           cactuarRoutes = {
             cactuarRows,
             routeCount: routeTexts.length,
-            hasNoCardsNote: /\[no cards\]/i.test(allRoutes),
+            hasNoCardsNote: /hold no cards|\[no cards\]/i.test(allRoutes),
             hasSourceDrop: /32\/256.*Cactuar.*Disc 2-4/i.test(allRoutes),
             ...cactuarLayout,
           };
@@ -1145,6 +1145,8 @@ try {
   await darkAndPolishPage.locator(".wt-boss-card").first().waitFor({ state: "visible" });
   const darkWalkthroughAxe = await new AxeBuilder({ page: darkAndPolishPage }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
   await darkAndPolishPage.locator(".walkthrough-chapter-nav .overview-continue-btn").click();
+  await darkAndPolishPage.locator("dialog.gate-review-dialog[open]").waitFor({ state: "visible" });
+  await darkAndPolishPage.getByRole("button", { name: "Acknowledge warnings and continue" }).click();
   await darkAndPolishPage.locator(".wt-chapter-title").getByText("Evil Forest", { exact: true }).waitFor({ state: "visible" });
   const advanceChapterWorked = true;
   await darkAndPolishPage.goto(`${baseUrl}#reference`, { waitUntil: "networkidle" });

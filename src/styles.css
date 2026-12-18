@@ -1459,7 +1459,30 @@ input:checked + .custom-check svg { opacity: 1; }
 .wt-chapter-hero-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .wt-chapter-title { margin: 4px 0 0; color: var(--ink); font: 500 28px/1.15 var(--serif); }
 .wt-chapter-overview { margin: 0; color: #3c4648; font-size: 13.5px; line-height: 1.65; }
-.wt-chapter-glance { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.wt-chapter-glance { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.wt-chapter-glance .chapter-progress-badge { padding: 3px 8px; border: 1px solid var(--hairline); border-radius: 5px; background: var(--surface-soft); font-size: 12px; line-height: 1.3; }
+@media (max-width: 640px) {
+  .wt-chapter-picker,
+  .ref-tab-bar,
+  .ref-subtab-bar,
+  .collections-pill-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    padding-bottom: 8px;
+  }
+  .wt-chapter-picker > *,
+  .ref-tab-bar > *,
+  .ref-subtab-bar > *,
+  .collections-pill-bar > * {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  .wt-chapter-hero { padding: 14px 14px; gap: 9px; }
+  .wt-chapter-title { font-size: 22px; }
+  .ref-card-shell { padding: 14px 14px; gap: 12px; }
+}
 .wt-section-toc { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; padding-top: 10px; border-top: 1px solid var(--hairline); }
 .wt-section-toc-label { color: #545e60; font: 600 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; flex-shrink: 0; }
 .wt-section-toc ol { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; padding: 0; list-style: none; }

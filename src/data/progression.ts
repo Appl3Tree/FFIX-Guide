@@ -1079,7 +1079,7 @@ export const gameRouteEdges: GameRouteEdge[] = [
     fromChapterId: "disc-4.return-to-gaia",
     toChapterId: "disc-2.treno",
     relationship: "optional-return",
-    summary: "On Disc IV's open Gaia map, visit Treno's Weapon Shop for the Behemoth challenge and its Circlet reward; Dragon Lady is a supported-newer-version variant. The same optional outing can include Quan's Dwelling, another listed Disc IV destination, for the Ophiucus search tied to Queen Stella's Hammer reward. Both stops are optional while the world map is open; this return is separate from the earlier Griffin, Catoblepas, and Amdusias arena visits.",
+    summary: "On Disc IV's open Gaia map, visit Treno's Weapon Shop for the Behemoth challenge and its Circlet reward; Dragon Lady is a supported-newer-version variant. The same optional outing can include Quan's Dwelling, another listed Disc IV destination, for the Ophiuchus search tied to Queen Stella's Hammer reward. Both stops are optional while the world map is open; this return is separate from the earlier Griffin, Catoblepas, and Amdusias arena visits.",
     sourceIds: ["gamefaqs-return-to-gaia-71891", "gamefaqs-weapon-shop-monsters-71891", "ff9-kouryaku-disc4", "gamefaqs-aerial-exploration-71891", "gamefaqs-items-71891", "steam-achievements", "xboxachievements-final-fantasy-ix"],
   },
   {

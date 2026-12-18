@@ -67,4 +67,8 @@ test("global search ranks enemies, items, abilities, synthesis, Ragtime answers,
 
   const namingway = searchGlobalEntries(entries, "Namingway", "sidequest");
   assert.ok(namingway.results.some((r) => r.title === "Namingway Card"));
+
+  const grandDragon = searchGlobalEntries(entries, "Grand Dragon");
+  const grandDragonEnemy = grandDragon.results.find((entry) => entry.category === "enemy" && entry.title === "Grand Dragon");
+  assert.match(grandDragonEnemy?.subtitle ?? "", /^Journey to Burmecia · Lv 60 · HP 13206/);
 });

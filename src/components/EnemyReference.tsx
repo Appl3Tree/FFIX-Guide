@@ -124,10 +124,16 @@ export function EnemyReference({ profile, onToggleObjective, onOpenChapter, onNa
               if (event.currentTarget.value) onOpenChapter(event.currentTarget.value);
             }}>
               <option value="" disabled>Jump to chapter…</option>
-              {enemyCatalogCoverage.chapterIds.map((chapterId) => {
-                const area = guideAreas.find((chapter) => chapter.id === chapterId);
-                return <option key={chapterId} value={chapterId}>{area?.title ?? "Walkthrough"}</option>;
-              })}
+              {[...enemyCatalogCoverage.chapterIds]
+                .sort((a, b) => {
+                  const ai = guideAreas.findIndex((chapter) => chapter.id === a);
+                  const bi = guideAreas.findIndex((chapter) => chapter.id === b);
+                  return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi);
+                })
+                .map((chapterId) => {
+                  const area = guideAreas.find((chapter) => chapter.id === chapterId);
+                  return <option key={chapterId} value={chapterId}>{area?.title ?? "Walkthrough"}</option>;
+                })}
             </select>
           </label>
         </div>

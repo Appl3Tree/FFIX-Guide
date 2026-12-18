@@ -278,7 +278,9 @@ export function InlineBossBlock({ encounters, stepProse = "", isMarked, onToggle
   return (
     <div className="wt-boss-stack">
       {consolidated.map((encounter) => {
-        const allEnemiesDone = encounter.enemies.length > 0 && encounter.enemies.every((enemy) => isMarked(enemy.markId));
+        const isCaptiveAlly = (name: string) => /\(Prison Cage captive\)/i.test(name);
+        const defeatableEnemies = encounter.enemies.filter((enemy) => !isCaptiveAlly(enemy.name));
+        const allEnemiesDone = defeatableEnemies.length > 0 && defeatableEnemies.every((enemy) => isMarked(enemy.markId));
         return (
           <div className={allEnemiesDone ? "wt-inline-box wt-boss-card all-done" : "wt-inline-box wt-boss-card"} key={encounter.encounterId}>
             <div className="wt-boss-card-head">
@@ -291,12 +293,12 @@ export function InlineBossBlock({ encounters, stepProse = "", isMarked, onToggle
                   <span className="wt-badge">{encounter.waveCount} {encounter.waveUnit ?? "waves"}</span>
                 ) : null}
               </div>
-              {encounter.enemies.length === 1 ? (
+              {defeatableEnemies.length === 1 && encounter.enemies.length === 1 ? (
                 <label className="wt-boss-done-toggle">
                   <input
                     type="checkbox"
-                    checked={isMarked(encounter.enemies[0].markId)}
-                    onChange={() => onToggleMark(encounter.enemies[0].markId)}
+                    checked={isMarked(defeatableEnemies[0].markId)}
+                    onChange={() => onToggleMark(defeatableEnemies[0].markId)}
                   />
                   <span>Defeated</span>
                 </label>
@@ -304,16 +306,24 @@ export function InlineBossBlock({ encounters, stepProse = "", isMarked, onToggle
             </div>
             <div className="wt-boss-enemies">
               {encounter.enemies.map((enemy) => {
-                const defeated = isMarked(enemy.markId);
+                const captive = isCaptiveAlly(enemy.name);
+                const defeated = !captive && isMarked(enemy.markId);
                 const stealsDone = enemy.steals.filter((steal) => isMarked(steal.markId)).length;
                 return (
                   <div className={defeated ? "wt-boss-enemy done" : "wt-boss-enemy"} key={enemy.enemyId}>
                     {encounter.enemies.length > 1 ? (
                       <div className="wt-boss-subhead">
-                        <label className="wt-inline-check-label">
-                          <input type="checkbox" checked={defeated} onChange={() => onToggleMark(enemy.markId)} />
-                          <strong>{enemy.name}</strong>
-                        </label>
+                        {captive ? (
+                          <span className="wt-inline-check-label">
+                            <strong>{enemy.name}</strong>
+                            <span className="wt-badge">Captive ally</span>
+                          </span>
+                        ) : (
+                          <label className="wt-inline-check-label">
+                            <input type="checkbox" checked={defeated} onChange={() => onToggleMark(enemy.markId)} />
+                            <strong>{enemy.name}</strong>
+                          </label>
+                        )}
                       </div>
                     ) : null}
                     <div className="wt-boss-stats">

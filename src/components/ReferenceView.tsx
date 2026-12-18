@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useState } from "react";
+import { Suspense, lazy, useEffect, useState, type KeyboardEvent } from "react";
 import { Archive, ArrowDownToLine, ArrowUpFromLine, ChevronDown } from "lucide-react";
 import { PageHeading } from "./PageHeading";
 import { CollectionsTracker } from "./CollectionsTracker";
@@ -111,11 +111,37 @@ export function ReferenceView({ profile, profileCount, profileMessage, deepLink,
   const queryFor = (key: ReferenceSectionKey) => (deepLink?.section === key ? deepLink.query : undefined);
   const nonceFor = (key: ReferenceSectionKey) => (deepLink?.section === key ? deepLink.nonce : undefined);
 
+  const handleTablistKeyDown = <T extends string>(
+    event: KeyboardEvent<HTMLElement>,
+    items: readonly T[],
+    current: T,
+    onSelect: (next: T) => void,
+  ) => {
+    const idx = items.indexOf(current);
+    const nextIdx = event.key === "ArrowRight" || event.key === "ArrowDown"
+      ? (idx + 1) % items.length
+      : event.key === "ArrowLeft" || event.key === "ArrowUp"
+        ? (idx - 1 + items.length) % items.length
+        : event.key === "Home" ? 0
+          : event.key === "End" ? items.length - 1
+            : null;
+    if (nextIdx === null) return;
+    event.preventDefault();
+    onSelect(items[nextIdx]);
+    const tabs = event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+    tabs[nextIdx]?.focus();
+  };
+
   return (
     <>
       <PageHeading eyebrow="GLOSSARY & DATABASES" title="Reference" lead="Searchable bestiary, item glossary, abilities, shops, synthesis, treasures, iconic sidequest trackers, and minigame guides." />
 
-      <div className="ref-tab-bar" role="tablist" aria-label="Reference databases">
+      <div
+        className="ref-tab-bar"
+        role="tablist"
+        aria-label="Reference databases"
+        onKeyDown={(event) => handleTablistKeyDown(event, REFERENCE_TABS.map((t) => t.id), activeTab, setActiveTab)}
+      >
         {REFERENCE_TABS.map((tab) => (
           <button
             key={tab.id}
@@ -124,6 +150,7 @@ export function ReferenceView({ profile, profileCount, profileMessage, deepLink,
             role="tab"
             aria-selected={activeTab === tab.id}
             aria-controls={`ref-panel-${tab.id}`}
+            tabIndex={activeTab === tab.id ? 0 : -1}
             className={`ref-tab-btn${activeTab === tab.id ? " is-active" : ""}`}
             onClick={() => setActiveTab(tab.id)}
           >
@@ -141,11 +168,6 @@ export function ReferenceView({ profile, profileCount, profileMessage, deepLink,
       >
         {activeTab === "enemies" && (
           <div className="ref-card-shell">
-            <div className="ref-panel-head">
-              <div className="eyebrow">BESTIARY · 199 ENEMIES · 256 ENCOUNTERS</div>
-              <h2 id="enemy-reference-index-heading">Bestiary</h2>
-              <p>Stats, weaknesses, steals, drops, Blue Magic teachers, and boss strategies across Discs I–IV.</p>
-            </div>
             <Suspense fallback={<p className="reference-loading" role="status">Loading enemy and encounter records…</p>}>
               <LazyEnemyReference profile={profile} onToggleObjective={onToggleObjective} onOpenChapter={onOpenChapter} onNavigate={onNavigate} isObjectiveComplete={isObjectiveComplete} initialQuery={queryFor("enemies")} queryNonce={nonceFor("enemies")} />
             </Suspense>
@@ -167,10 +189,15 @@ export function ReferenceView({ profile, profileCount, profileMessage, deepLink,
 
         {activeTab === "abilities" && (
           <div className="ref-card-shell">
-            <div className="ref-subtab-bar" role="tablist" aria-label="Ability sub-databases">
-              <button type="button" role="tab" aria-selected={abilitiesSub === "abilities"} className={`ref-subtab-pill${abilitiesSub === "abilities" ? " is-active" : ""}`} onClick={() => setAbilitiesSub("abilities")}>Support, Action &amp; Blue Magic</button>
-              <button type="button" role="tab" aria-selected={abilitiesSub === "summons"} className={`ref-subtab-pill${abilitiesSub === "summons" ? " is-active" : ""}`} onClick={() => setAbilitiesSub("summons")}>Summons / Eidolons (12)</button>
-              <button type="button" role="tab" aria-selected={abilitiesSub === "commands"} className={`ref-subtab-pill${abilitiesSub === "commands" ? " is-active" : ""}`} onClick={() => setAbilitiesSub("commands")}>Character Commands &amp; Trance (8)</button>
+            <div
+              className="ref-subtab-bar"
+              role="tablist"
+              aria-label="Ability sub-databases"
+              onKeyDown={(event) => handleTablistKeyDown(event, ["abilities", "summons", "commands"] as const, abilitiesSub, setAbilitiesSub)}
+            >
+              <button type="button" role="tab" aria-selected={abilitiesSub === "abilities"} tabIndex={abilitiesSub === "abilities" ? 0 : -1} className={`ref-subtab-pill${abilitiesSub === "abilities" ? " is-active" : ""}`} onClick={() => setAbilitiesSub("abilities")}>Support, Action &amp; Blue Magic</button>
+              <button type="button" role="tab" aria-selected={abilitiesSub === "summons"} tabIndex={abilitiesSub === "summons" ? 0 : -1} className={`ref-subtab-pill${abilitiesSub === "summons" ? " is-active" : ""}`} onClick={() => setAbilitiesSub("summons")}>Summons / Eidolons (12)</button>
+              <button type="button" role="tab" aria-selected={abilitiesSub === "commands"} tabIndex={abilitiesSub === "commands" ? 0 : -1} className={`ref-subtab-pill${abilitiesSub === "commands" ? " is-active" : ""}`} onClick={() => setAbilitiesSub("commands")}>Character Commands &amp; Trance (8)</button>
             </div>
 
             {abilitiesSub === "abilities" && (
@@ -240,9 +267,14 @@ export function ReferenceView({ profile, profileCount, profileMessage, deepLink,
 
         {activeTab === "shops" && (
           <div className="ref-card-shell">
-            <div className="ref-subtab-bar" role="tablist" aria-label="Shop and synthesis sub-databases">
-              <button type="button" role="tab" aria-selected={shopsSub === "shops"} className={`ref-subtab-pill${shopsSub === "shops" ? " is-active" : ""}`} onClick={() => setShopsSub("shops")}>Shops, Mogshops &amp; Auction</button>
-              <button type="button" role="tab" aria-selected={shopsSub === "synthesis"} className={`ref-subtab-pill${shopsSub === "synthesis" ? " is-active" : ""}`} onClick={() => setShopsSub("synthesis")}>Synthesis Recipes (64)</button>
+            <div
+              className="ref-subtab-bar"
+              role="tablist"
+              aria-label="Shop and synthesis sub-databases"
+              onKeyDown={(event) => handleTablistKeyDown(event, ["shops", "synthesis"] as const, shopsSub, setShopsSub)}
+            >
+              <button type="button" role="tab" aria-selected={shopsSub === "shops"} tabIndex={shopsSub === "shops" ? 0 : -1} className={`ref-subtab-pill${shopsSub === "shops" ? " is-active" : ""}`} onClick={() => setShopsSub("shops")}>Shops, Mogshops &amp; Auction</button>
+              <button type="button" role="tab" aria-selected={shopsSub === "synthesis"} tabIndex={shopsSub === "synthesis" ? 0 : -1} className={`ref-subtab-pill${shopsSub === "synthesis" ? " is-active" : ""}`} onClick={() => setShopsSub("synthesis")}>Synthesis Recipes (64)</button>
             </div>
 
             {shopsSub === "shops" && (
@@ -288,9 +320,14 @@ export function ReferenceView({ profile, profileCount, profileMessage, deepLink,
 
         {activeTab === "collections" && (
           <div className="ref-card-shell">
-            <div className="ref-subtab-bar" role="tablist" aria-label="Quests and collections views">
-              <button type="button" role="tab" aria-selected={collectionsSub === "trackers"} className={`ref-subtab-pill${collectionsSub === "trackers" ? " is-active" : ""}`} onClick={() => setCollectionsSub("trackers")}>Iconic Quest Trackers (5)</button>
-              <button type="button" role="tab" aria-selected={collectionsSub === "sidecontent"} className={`ref-subtab-pill${collectionsSub === "sidecontent" ? " is-active" : ""}`} onClick={() => setCollectionsSub("sidecontent")}>Full Side-Content Index ({sideContentInventory.length})</button>
+            <div
+              className="ref-subtab-bar"
+              role="tablist"
+              aria-label="Quests and collections views"
+              onKeyDown={(event) => handleTablistKeyDown(event, ["trackers", "sidecontent"] as const, collectionsSub, setCollectionsSub)}
+            >
+              <button type="button" role="tab" aria-selected={collectionsSub === "trackers"} tabIndex={collectionsSub === "trackers" ? 0 : -1} className={`ref-subtab-pill${collectionsSub === "trackers" ? " is-active" : ""}`} onClick={() => setCollectionsSub("trackers")}>Iconic Quest Trackers (5)</button>
+              <button type="button" role="tab" aria-selected={collectionsSub === "sidecontent"} tabIndex={collectionsSub === "sidecontent" ? 0 : -1} className={`ref-subtab-pill${collectionsSub === "sidecontent" ? " is-active" : ""}`} onClick={() => setCollectionsSub("sidecontent")}>Full Side-Content Index ({sideContentInventory.length})</button>
             </div>
 
             {collectionsSub === "trackers" && (
@@ -328,11 +365,16 @@ export function ReferenceView({ profile, profileCount, profileMessage, deepLink,
 
         {activeTab === "minigames" && (
           <div className="ref-card-shell">
-            <div className="ref-subtab-bar" role="tablist" aria-label="Minigames and card databases">
-              <button type="button" role="tab" aria-selected={minigamesSub === "ragtime"} className={`ref-subtab-pill${minigamesSub === "ragtime" ? " is-active" : ""}`} onClick={() => setMinigamesSub("ragtime")}>Ragtime Quiz (16)</button>
-              <button type="button" role="tab" aria-selected={minigamesSub === "chocographs"} className={`ref-subtab-pill${minigamesSub === "chocographs" ? " is-active" : ""}`} onClick={() => setMinigamesSub("chocographs")}>Chocographs (24)</button>
-              <button type="button" role="tab" aria-selected={minigamesSub === "frogs"} className={`ref-subtab-pill${minigamesSub === "frogs" ? " is-active" : ""}`} onClick={() => setMinigamesSub("frogs")}>Frog Catching</button>
-              <button type="button" role="tab" aria-selected={minigamesSub === "cards"} className={`ref-subtab-pill${minigamesSub === "cards" ? " is-active" : ""}`} onClick={() => setMinigamesSub("cards")}>Tetra Master (100)</button>
+            <div
+              className="ref-subtab-bar"
+              role="tablist"
+              aria-label="Minigames and card databases"
+              onKeyDown={(event) => handleTablistKeyDown(event, ["ragtime", "chocographs", "frogs", "cards"] as const, minigamesSub, setMinigamesSub)}
+            >
+              <button type="button" role="tab" aria-selected={minigamesSub === "ragtime"} tabIndex={minigamesSub === "ragtime" ? 0 : -1} className={`ref-subtab-pill${minigamesSub === "ragtime" ? " is-active" : ""}`} onClick={() => setMinigamesSub("ragtime")}>Ragtime Quiz (16)</button>
+              <button type="button" role="tab" aria-selected={minigamesSub === "chocographs"} tabIndex={minigamesSub === "chocographs" ? 0 : -1} className={`ref-subtab-pill${minigamesSub === "chocographs" ? " is-active" : ""}`} onClick={() => setMinigamesSub("chocographs")}>Chocographs (24)</button>
+              <button type="button" role="tab" aria-selected={minigamesSub === "frogs"} tabIndex={minigamesSub === "frogs" ? 0 : -1} className={`ref-subtab-pill${minigamesSub === "frogs" ? " is-active" : ""}`} onClick={() => setMinigamesSub("frogs")}>Frog Catching</button>
+              <button type="button" role="tab" aria-selected={minigamesSub === "cards"} tabIndex={minigamesSub === "cards" ? 0 : -1} className={`ref-subtab-pill${minigamesSub === "cards" ? " is-active" : ""}`} onClick={() => setMinigamesSub("cards")}>Tetra Master (100)</button>
             </div>
 
             {minigamesSub === "ragtime" && (

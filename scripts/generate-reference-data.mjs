@@ -516,7 +516,7 @@ function buildInlineEnemy(enemy, chapterId, includeTactics) {
     name: enemy.name,
     category: enemy.kind,
     isFirstAppearance: firstChapterByEnemyId.get(enemy.id) === chapterId,
-    level: statSummaryValue(enemy, "Level"),
+    level: statSummaryValue(enemy, "level") || statSummaryValue(enemy, "Level"),
     hp: statSummaryValue(enemy, "HP"),
     mp: statSummaryValue(enemy, "MP"),
     ap: statSummaryValue(enemy, "AP"),
@@ -1166,7 +1166,7 @@ const treasureObjectiveRules = [
   { objectiveId: "disc-3.aerial-exploration.capricorn-stellazzio", stepId: "aerial-daguerreo-arrival", itemNames: ["Capricorn Stellazzio"] },
   { objectiveId: "disc-3.ipsens-castle.aquarius-stellazzio", stepId: "ipsens-foyer-pickups", itemNames: ["Aquarius Stellazzio"] },
   { objectiveId: "disc-4.return-to-gaia.pisces-stellazzio", stepId: "gaia-return-pisces", itemNames: ["Pisces Stellazzio"] },
-  { objectiveId: "disc-4.return-to-gaia.ophiucus-stellazzio", stepId: "gaia-return-ophiucus-hammer", itemNames: ["Ophiucus Stellazzio"] },
+  { objectiveId: "disc-4.return-to-gaia.ophiucus-stellazzio", stepId: "gaia-return-ophiucus-hammer", itemNames: ["Ophiuchus Stellazzio"] },
   { objectiveId: "disc-4.memoria.kains-lance", stepId: "memoria-kains-lance-and-phantom", itemNames: ["Kain's Lance"] },
   { objectiveId: "disc-4.memoria.the-tower", stepId: "memoria-kains-lance-and-phantom", itemNames: ["The Tower"] },
   { objectiveId: "disc-4.memoria.angel-flute", stepId: "memoria-angel-flute-checkpoint-04", itemNames: ["Angel's Flute"] },
@@ -1365,9 +1365,10 @@ for (const chapter of walkthroughChapters) {
 // 2. Enemies & Bosses (199)
 const encounterChapterById = new Map(enemyEncounters.map((enc) => [enc.id, enc.chapterId]));
 for (const enemy of enemyRecords) {
-  const enemyChapterIds = [...new Set((enemy.encounterIds ?? []).map((id) => encounterChapterById.get(id)).filter(Boolean))];
+  const enemyChapterIds = [...new Set((enemy.encounterIds ?? []).map((id) => encounterChapterById.get(id)).filter(Boolean))]
+    .sort((a, b) => (chapterOrderIndex.get(a) ?? 999) - (chapterOrderIndex.get(b) ?? 999));
   const hp = enemy.stats.find((stat) => stat.field === "HP")?.value;
-  const lv = enemy.stats.find((stat) => stat.field === "Level")?.value;
+  const lv = (enemy.stats.find((stat) => stat.field === "level") ?? enemy.stats.find((stat) => stat.field === "Level"))?.value;
   const stealNames = enemy.steals.map((slot) => itemNameById.get(slot.itemId)).filter(Boolean);
   const dropNames = enemy.drops.map((slot) => itemNameById.get(slot.itemId)).filter(Boolean);
   const firstCh = enemyChapterIds[0] ? (chapterTitleMap.get(enemyChapterIds[0]) ?? enemyChapterIds[0]) : "";
@@ -1396,7 +1397,18 @@ for (const enemy of enemyRecords) {
 }
 
 // 3. Items & Equipment (341)
+const isLockedGuestEquipment = (path) =>
+  path.method === "starting-equipment" && /cannot be unequipped|not a copy available/i.test(path.conditions ?? "");
 const firstPathChapterByItem = new Map();
+for (const path of itemAcquisitionPaths) {
+  if (isLockedGuestEquipment(path)) continue;
+  const existing = firstPathChapterByItem.get(path.itemId);
+  const pathOrder = chapterOrderIndex.get(path.chapterId) ?? 999;
+  const existingOrder = existing ? (chapterOrderIndex.get(existing) ?? 999) : 999;
+  if (!existing || pathOrder < existingOrder) {
+    firstPathChapterByItem.set(path.itemId, path.chapterId);
+  }
+}
 for (const path of itemAcquisitionPaths) {
   if (!firstPathChapterByItem.has(path.itemId)) firstPathChapterByItem.set(path.itemId, path.chapterId);
 }

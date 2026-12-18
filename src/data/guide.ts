@@ -3280,7 +3280,7 @@ const objectiveRecords: GameObjective[] = [
   },
   {
     id: "disc-3.card-tournament.stellazzio-rewards",
-    title: "Collect the Stellazzio rewards, including the final Ophiucus and Hammer",
+    title: "Collect the Stellazzio rewards, including the final Ophiuchus and Hammer",
     category: "side-content",
     sourceIds: ["gamefaqs-card-tournament-71891", "rpgclassics-treno-tournament", "jegged-stellazzio", "gamefaqs-stellazzio-71891", "gamerguides-stellazzios", "elitegrindlab-treno-tournament", "gamefaqs-return-to-gaia-71891"],
     chapterIds: ["disc-3.card-tournament", "disc-4.return-to-gaia"],
@@ -3563,7 +3563,7 @@ const objectiveRecords: GameObjective[] = [
   },
   {
     id: "disc-4.return-to-gaia.ophiucus-stellazzio",
-    title: "Recover Ophiucus from Quan's Dwelling after turning in the twelve ordinary coins",
+    title: "Recover Ophiuchus from Quan's Dwelling after turning in the twelve ordinary coins",
     category: "collection",
     sourceIds: ["gamefaqs-stellazzio-71891", "gamerguides-stellazzios", "gamefaqs-return-to-gaia-71891", "rpgclassics-disc-4-walkthrough"],
     chapterIds: ["disc-4.return-to-gaia"],
@@ -3572,7 +3572,7 @@ const objectiveRecords: GameObjective[] = [
   },
   {
     id: "disc-4.return-to-gaia.hammer-reward",
-    title: "Exchange Ophiucus with Queen Stella for the unique Hammer",
+    title: "Exchange Ophiuchus with Queen Stella for the unique Hammer",
     category: "collection",
     sourceIds: ["gamefaqs-stellazzio-71891", "gamerguides-stellazzios", "gamefaqs-return-to-gaia-71891", "jegged-stellazzio", "rpgclassics-disc-4-walkthrough"],
     chapterIds: ["disc-4.return-to-gaia"],

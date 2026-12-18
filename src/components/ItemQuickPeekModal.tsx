@@ -13,6 +13,7 @@ export function ItemQuickPeekModal({
 }) {
   const [item, setItem] = useState<QuickPeekItem | null>(null);
   const [loading, setLoading] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -20,6 +21,7 @@ export function ItemQuickPeekModal({
       setItem(null);
       return;
     }
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     let active = true;
     setLoading(true);
     void lookupQuickPeekItem(itemName).then((found) => {
@@ -32,6 +34,26 @@ export function ItemQuickPeekModal({
       if (event.key === "Escape") {
         event.preventDefault();
         onClose();
+        return;
+      }
+      if (event.key !== "Tab" || !dialogRef.current) return;
+      const focusable = [
+        ...dialogRef.current.querySelectorAll<HTMLElement>(
+          "button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])",
+        ),
+      ].filter((el) => {
+        const style = getComputedStyle(el);
+        return style.display !== "none" && style.visibility !== "hidden";
+      });
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !dialogRef.current.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !dialogRef.current.contains(document.activeElement))) {
+        event.preventDefault();
+        first.focus();
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -39,6 +61,7 @@ export function ItemQuickPeekModal({
       active = false;
       cancelAnimationFrame(frame);
       window.removeEventListener("keydown", onKeyDown);
+      if (previousFocus && previousFocus.isConnected) previousFocus.focus();
     };
   }, [itemName, onClose]);
 
@@ -52,7 +75,7 @@ export function ItemQuickPeekModal({
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className="qpeek-dialog" role="dialog" aria-modal="true" aria-labelledby="qpeek-title">
+      <div ref={dialogRef} className="qpeek-dialog" role="dialog" aria-modal="true" aria-labelledby="qpeek-title">
         <div className="qpeek-head">
           <div>
             <span className="eyebrow">{item ? `${item.categoryLabel.toUpperCase()}${item.earliestChapter ? ` · FIRST: ${item.earliestChapter.toUpperCase()}` : ""}` : "ITEM QUICK-PEEK"}</span>

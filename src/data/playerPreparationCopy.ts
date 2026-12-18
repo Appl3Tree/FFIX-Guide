@@ -31,7 +31,7 @@ export const PLAYER_PREPARATION_BY_SECTION: Record<string, PlayerPreparationCopy
     suggestedLevel: "Lv. 4–5 (Zidane)",
     profile: "Zidane fights both bosses alone. Black Waltz 1 can heal or resummon Sealion while alive, and Sealion's glowing orb telegraphs stronger attacks.",
     grinding: "No grinding is required, though a couple of quick Ice Cavern battles give Zidane a comfortable HP cushion before the waterfall.",
-    setup: "Save with Mois, heal Zidane fully (use a Tent if needed), equip his strongest gear, and stock Potions. Steal Black Waltz 1's Remedy and Silk Shirt, then Sealion's Ether and Mythril Dagger (essential for teaching Zidane Bandit). Defeat Black Waltz 1 first so it can't heal or resummon Sealion, then finish Sealion while keeping Zidane topped off. Save Tidal Flame for after your steals if Trance triggers. A Silk Shirt softens Sealion's Wing attack, though it makes Zidane weak to Black Waltz 1's Fire.",
+    setup: "Save with Mois, heal Zidane fully (use a Tent if needed), equip his strongest gear, and stock Potions. Steal Black Waltz 1's Remedy and Silk Shirt, then Sealion's Ether and Mythril Dagger (essential for teaching Zidane Bandit). Defeat Black Waltz 1 first so it can't heal or resummon Sealion, then finish Sealion while keeping Zidane topped off. Save Tidal Flame for after your steals if Trance triggers. Avoid equipping Silk Shirt here—it halves Thunder, not Sealion's Wing, and makes Zidane weak to Black Waltz 1's Fire.",
   },
   "observatory-and-black-waltz-2": {
     suggestedLevel: "Lv. 5–6",
@@ -47,7 +47,7 @@ export const PLAYER_PREPARATION_BY_SECTION: Record<string, PlayerPreparationCopy
   "lindblum-telescope-festival": {
     profile: "A 12-minute timed city hunt culminating in the Zaghnol fight at the Business District plaza. Save beforehand so you control which winner prize you claim.",
     grinding: "Skip unrelated battles during the 12-minute clock — every fight burns timer and shifts the final score.",
-    setup: "Equip Zidane with Bandit and Beast Killer if learned and keep healing items handy. Zaghnol spawns in the Business District shop plaza with about 4:30 remaining (leave and re-enter the screen if you were already standing there). Try for the Mythril Gloves and Needle Fork steals while Freya Jumps or heals. Zaghnol is weak to Water and halves Lightning; watch for Heave and Thunder. For Freya's Coral Ring prize, weaken Zaghnol and KO Zidane so Freya lands the finishing blow. For Vivi's Theater Ship Card prize, KO Zidane so Vivi wins.",
+    setup: "Equip Zidane with Bandit and Beast Killer if learned and keep healing items handy. Zaghnol spawns in the Business District shop plaza with about 4:30 remaining (leave and re-enter the screen if you were already standing there). Try for the Mythril Gloves and Needle Fork steals while Freya Jumps or heals. Zaghnol is weak to Water and halves Lightning; watch for Heave and Thunder. For Freya's Coral Ring prize, weaken Zaghnol and KO Zidane so Freya lands the finishing blow. For Vivi's Theater Ship Card prize, KO both Zidane and Freya so Vivi wins.",
   },
   "journey-grotto-boss": {
     profile: "Dagger is absent, so you'll rely on items (or Quina's support) for healing while dealing with Water attacks and Silent Voice.",

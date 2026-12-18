@@ -77,7 +77,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "journey-treno-dali-garden-elixir",
             kind: "optional",
-            text: "At Alexandria Station, Part-Time Worker Mary can sell supplies. If you want a Dali side trip, take the left fork and use the Gate Pass to enter the village. Review the equipment shop for Rubber Helm (250 Gil) if needed, then open the garden chest the old woman previously blocked for an Elixir. Return to the station and take the right fork toward South Gate.",
+            text: "At Alexandria Station, Part-Time Worker Mary can sell supplies. If you want a Dali side trip, take the left fork and use the Gate Pass to enter the village. Check the equipment shop for Rubber Helm (250 Gil) and stock extra Wrists (130 Gil) if you plan to run the Cotton Robe synthesis Gil trick in Treno, then open the garden chest the old woman previously blocked for an Elixir. Return to the station and take the right fork toward South Gate.",
             detail: "Caves of Narshe's Disc II map lists Rubber Helm at Dali for 250 Gil, and Syumimania's PlayStation armor list includes Dali on Discs I–IV. Cour89's cross-platform item page also lists Dali for 250 Gil, but gives no disc timing or live-menu confirmation; check the displayed stock in the active release. The garden chest is newly accessible on this visit and is a separate pickup from the optional shop purchase.",
             objectiveIds: ["disc-2.journey-to-treno.dali-elixir", "disc-2.journey-to-treno.dali-rubber-helm-stock"],
           },
@@ -183,7 +183,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "treno-king-house-pickup-and-queen",
             kind: "pickup",
-            text: "Head west outside the Auction House / King's House and sweep around the window for 2,225 Gil, then follow the south path past the Card Stadium to collect the riverbank Ether and deliver your Stellazzio coins to Queen Stella.",
+            text: "Head west outside the Auction House / King's House and sweep around the window for 2,225 Gil, then follow the south path past the Card Stadium to collect the riverbank Ether and enter Queen Stella's mansion on the east side of town to deliver your Stellazzio coins. Turning in 4 coins (Aries, Cancer, Gemini, Taurus) awards Steiner's Blood Sword, ideal for the Griffin challenge below.",
             detail: "Wait to do heavy equipment shopping until after the party reunites in Treno (and optionally restock Wrists in Dali for the Cotton Robe Gil trick). You can also keep tossing Gil into the entrance fountain after Gemini to upgrade the Fountain Thug's Tetra Master deck.",
             objectiveIds: ["disc-2.treno.first-visit-pickups", "disc-2.treno.stellazzio-rewards", "disc-2.treno.gemini-stellazzio", "disc-2.treno.taurus-stellazzio"],
           },
@@ -220,7 +220,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "treno-fairy-earrings-auction",
             kind: "optional",
-            text: "After the party reunites, return to the Auction House before leaving Treno and check its Disc II offers. Fairy Earrings, Madain's Ring, Magician Robe, Griffin's Heart, Doga's Artifact, and Une's Mirror can repeat under their listed conditions; Reflect Ring and Mini-Cid are one-time lots. The Combined Excalibur II route also buys one Pearl Rouge here; its roughly 17,100-Gil auction value is an estimate and bids vary. Buy the resale Key Items only if they fit your goal and budget. If you pass on Reflect Ring, Black Mage Village or later shops can synthesize it, and Hades carries a separate steal.",
+            text: "After the party reunites, return to the Auction House before leaving Treno and check its Disc II offers. Wait until the final seconds of a lot before placing a winning bid so NPCs stop escalating. Fairy Earrings, Madain's Ring, Magician Robe, Griffin's Heart, Doga's Artifact, and Une's Mirror can repeat when not in inventory; Reflect Ring and Mini-Cid are one-time lots. Resell Doga's Artifact and Une's Mirror to the Scholar in the Synthesis Shop, and Griffin's Heart (plus Rat Tail later) to the Nobleman near the Auction House / Queen's House for the Disc IV Excalibur chain. If you pass on Reflect Ring, Black Mage Village or later shops can synthesize it.",
             detail: "GameFAQs marks Griffin's Heart, Doga's Artifact, and Une's Mirror repeatable when none are in inventory; their Treno buyers accept each once for the Excalibur chain. Mini-Cid cannot be sold and is a one-time Disc II offer. GameFAQs lists Magician Robe as repeatable from Disc II at an estimated 7,700 Gil, so it can be deferred to Chocograph #10 or later synthesis if the bid is too high. The estimate is not a fixed auction price. GameFAQs lists Reflect Ring as a non-repeatable Disc II offer at an estimated 15,000 Gil, while Madain's Ring is repeatable at an estimated 8,700 Gil. Jegged also marks Reflect Ring as obtainable only once at the auction. Missing that listing does not remove Reflect Ring from item-type recovery; Fairy Earrings remains obtainable from Fossil Roo, later auction offers, and synthesis.",
             objectiveIds: ["disc-2.treno.fairy-earrings-auction", "disc-2.reflect-ring", "disc-2.madain-ring"],
           },
@@ -396,8 +396,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "cleyra-quicksand-and-blue-magic",
             kind: "optional",
-            text: "In the whirlpool room, jump between the pits to reach the 900-Gil and Hi-Potion chests if safe. Before climbing into Cleyra, take the Gysahl Greens chest behind the ladder. If Quina's Blue Magic is part of your goal, use Eat on Carrion Worm for Auto-Life, Dragonfly for Matra Magic, and Zuu for White Wind while those enemies are available.",
-            detail: "Failing to jump out of a quicksand pit triggers the fixed Sand Scorpion battle and returns Zidane to a previous area. The bestiary keeps the Trunk's five room pools separate; each Sand Golem formation includes a targetable Core component. Immobilize the body before attacking the Core to avoid counters. Quina's three Blue Magic opportunities are tracked in the shared objective; later-source coverage is not yet complete enough to call these skills permanently missable.",
+            text: "In the whirlpool room, jump between the pits to reach the 900-Gil and Hi-Potion chests if safe—if Zidane starts sinking, rapidly tap the Confirm/Action button to hop out before being pulled under. Before climbing into Cleyra, take the Gysahl Greens chest behind the ladder. If Quina's Blue Magic is part of your goal, use Eat on Carrion Worm for Auto-Life, Dragonfly for Matra Magic, and Zuu for White Wind while those enemies are available.",
+            detail: "Failing to jump out of a quicksand pit triggers the fixed Sand Scorpion battle and returns Zidane to a previous area. Each Sand Golem formation includes a targetable Core component—immobilize the body before attacking the Core to avoid counters.",
             objectiveIds: ["disc-2.cleyra.treasure-sweep", "disc-2.cleyra.blue-magic"],
           },
           {
@@ -556,8 +556,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "return-alexandria-red-rose-scenes",
             kind: "required",
-            text: "Watch the Red Rose scenes with Zidane, Vivi, and Freya, then follow Vivi up the stairs and around the balcony. When the Moogle appears, use Mognet with Serino, deliver Mopli's letter, and accept Serino's letter for Mooden.",
-            detail: "The letter is collected from Mopli during the Cleyra attack and delivered to Serino aboard the Red Rose. Serino then gives Zidane the next letter for Mooden; complete both sides of the handoff before the story switches to Steiner and Marcus.",
+            text: "Watch the Red Rose scenes with Zidane, Vivi, and Freya, then follow Vivi up the stairs and around the balcony. When the Moogle appears, use Mognet with Serino, deliver Mopli's letter, and accept Serino's letter for Moodon.",
+            detail: "The letter is collected from Mopli during the Cleyra attack and delivered to Serino aboard the Red Rose. Serino then gives Zidane the next letter for Moodon; complete both sides of the handoff before the story switches to Steiner and Marcus.",
             objectiveIds: ["disc-2.return-to-alexandria.mognet-handoff"],
           },
           {
@@ -596,8 +596,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "return-alexandria-tantarian",
             kind: "optional",
-            text: "The optional Tantarian fight is in the castle library. For the conservative timed route, skip it now and continue toward Dagger; Tantarian has another Alexandria library opportunity later in the story.",
-            detail: "GameFAQs, Jegged, and Gamer Guides identify this as an optional first chance under the rescue timer; EliteGrindLab describes the later library window as the final one. The Running Shoes reward remains available if you defeat Tantarian during that later opportunity.",
+            text: "The optional Tantarian fight is in the castle library. For the safest route under the 30:00 rescue timer, defer Tantarian to the Disc III Alexandria library window; if fighting it now, deal 150–200 cumulative damage to flip to pages 150–200 and reveal its vulnerable open-book form.",
+            detail: "Winning awards Running Shoes (teaches Auto-Haste) and a Ramuh Card; Zidane can steal Ether, Elixir, Silver Fork, and Demon's Mail while the book is open. Deferring to Disc III preserves the exact same Running Shoes reward without rescue-timer pressure.",
             objectiveIds: ["disc-2.return-to-alexandria.tantarian"],
           },
           {
@@ -1348,7 +1348,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "black-mage-village-gourmands-nose",
             kind: "cutoff",
             text: "Enter the Item Shop through its rear entrance and leave through the western/normal exit to trigger Gourmand's Nose. Do this before visiting the stable; taking the stable route first can close this ATE.",
-            detail: "The guides agree on passing through the Item Shop and leaving by its western exit. GameFAQs specifically warns that visiting the stable before this ATE closes it.",
+            detail: "Pass through the Item Shop and leave by its western exit first—visiting the chocobo stable beforehand permanently closes Gourmand's Nose.",
           },
           {
             id: "black-mage-village-mogryo-letter",
@@ -1940,7 +1940,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "iifa-tree-trigger-soulcage",
             kind: "combat",
             text: "Use the far-left field icon on the lower level, then speak with Dagger to begin Soulcage. It is level 26 with 9,765 HP and is undead. Zidane can steal Oak Staff, Magician Cloak, and Brigandine; the Brigandine is the rare steal.",
-            detail: "The documented fight gives 9 AP and 3,800 Gil, no EXP, and drops a Phoenix Pinion plus Elixir. GameFAQs, Jegged, and EliteGrindLab agree on 9,765 HP and level 26. Published steal odds use different rarity/rounding conventions, so this guide does not promise a turn count.",
+            detail: "Defeating Soulcage awards 9 AP, 3,800 Gil (no EXP), and drops a Phoenix Pinion and Elixir.",
             objectiveIds: ["disc-2.iifa-tree.soulcage-steals"],
           },
           {

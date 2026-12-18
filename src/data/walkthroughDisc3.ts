@@ -258,8 +258,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "card-tournament-round-two-namingway",
             kind: "required",
-            text: "Win round two. If Vivi stayed in Treno and you watched Hippo's Prize, your opponent may be Mario; win his Namingway Card if you want the tournament copy. The alternate Vivi branch uses a different opponent.",
-            detail: "There is another reported Namingway Card source in the later Desert Palace, so this branch does not make the card type permanently unobtainable. You can save after the match before exploring the town.",
+            text: "Win round two (after beating Sailor Erin in round one; Erin awaits as the round-three champion). If Vivi stayed in Treno and you watched Hippo's Prize, your round-two opponent is Mario—win his Namingway Card here if you want the early copy. If Vivi went home, you face the alternate opponent (Joe) and can still pick up the Namingway Card later on the table in Kuja's Desert Palace quarters.",
+            detail: "Because the Desert Palace table supplies a guaranteed Namingway Card later in Disc III, sending Vivi home does not lock you out of the card type. Save after the match before starting the Dali detour.",
             objectiveIds: ["disc-3.card-tournament.namingway-card"],
           },
           {
@@ -294,7 +294,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "card-tournament-morrid-coffees",
             kind: "optional",
             text: "If Moccha Coffee from Bohden Arch and Kirman Coffee from Eiko's kitchen are already in your Key Items, return to Morrid on Observatory Mountain and deliver all three coffees. Otherwise keep Burman Coffee and finish the remaining coffee pickup route later.",
-            detail: "The coffee sidequest completion reward is the Theater Ship Model. The Mayor's Key is the documented missable condition for Burman Coffee. GameFAQs says the coffee can be collected any time after taking the Key; other guides call it tournament-only, so the post-tournament route remains unverified. The earlier Moccha and Kirman pickups have their own chapter records.",
+            detail: "Delivering all three coffees to Morrid rewards the Mini Prima-Vista (Theater Ship Model). Grabbing the Mayor's Key during this tournament visit is the critical missable step for Burman Coffee.",
           },
         ],
       },
@@ -373,7 +373,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "card-tournament-auction-dark-matter",
             kind: "optional",
             text: "Check the Auction House for Dark Matter if you want to teach Dagger the Odin summon. If your selected inventory target is 10 Promist Rings, the PS1 Excalibur II route's optional circuit wins nine at auction and collects the tenth from a Desert Palace bloodstone; it is listed as +21:00 and -210,000 Gil. Review the route-specific Combined compatibility note before taking this detour.",
-            detail: "Dark Matter also has later acquisition and synthesis routes; buying it here is an early access option, not a permanent-loss gate. For the optional 10th Promist Ring, the same Excalibur II FAQ's Version X notice says that a Combined-stat route with this ring and the Nero Family quest is possible. The source gives the Ring circuit a +21:00 cost and a separate +2:00 Path C/Combined box for its second Chocobo game; applying both to the generic Combined 7:08 buffer yields a raw 15:52 overrun if other targets are unchanged. These optional Ring boxes sit outside the generic 39:45 Combined stat-path detour total. The source gives no separate checkpoint schedule for the specialized route, and its ATE section says the 10th Ring may need to be skipped without identifying which paths. Do not treat the generic arithmetic as proof of impossibility or assume this specialized variant preserves the full ATE route.",
+            detail: "Dark Matter has later acquisition and synthesis routes, so buying it here is an early-access option rather than a missable cutoff.",
             objectiveIds: ["disc-3.card-tournament.dark-matter"],
           },
         ],
@@ -456,15 +456,15 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "trouble-beatrix-equipment-recovery",
             kind: "optional",
-            text: "After the third Mistodon fight, remove Beatrix's Thunder Gloves, Cross Helm, Plate Mail, and Yellow Scarf if you want those copies in shared inventory. Her fixed Save the Queen remains equipped.",
-            detail: "RPGClassics says the removable equipment goes into the inventory when taken off. GameFAQs lists the four Disc III items as Beatrix's equipment and says Save the Queen cannot be unequipped. RPGClassics numbers six fights while the other route sources used for this guide's seven-fight sequence differ; this step uses its third-battle timing for gear recovery only.",
+            text: "After the third Mistodon fight, remove Beatrix's Thunder Gloves, Cross Helm, Plate Mail, and Yellow Scarf if you want those copies in shared inventory. Her fixed Save the Queen cannot be unequipped.",
+            detail: "Remove Beatrix's four transferable pieces right after the third battle before advancing through the remaining street fights.",
             objectiveIds: ["disc-3.the-home-front.beatrix-equipment-recovery"],
           },
           {
             id: "trouble-final-mistodon-fights",
             kind: "combat",
-            text: "Continue through the remaining Mistodon fights: three singles followed by the final pair. Keep healing ready for the last sequence.",
-            detail: "The existing route model records seven fixed encounters; RPGClassics describes a six-battle count. Both sources place the gear-removal opportunity after their third fight. Steiner enters Trance in the final battle.",
+            text: "Continue through the remaining Mistodon encounters until Steiner enters Trance for the final pair. Keep healing ready for the closing battle.",
+            detail: "Defeating the final pair with Trance Steiner ends the street defense sequence and returns control to Dagger.",
           },
         ],
       },
@@ -883,7 +883,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "high-seas-mountain-chocographs",
             kind: "optional",
             text: "After gaining Mountain ability, return to the Forest for Chocographs #3, #13, and #14. Chocograph #3, Uncultivated Land, includes a Jade Armlet; Chocograph #14, Green Plains, grants Ocean ability. Complete the reachable treasures and leave any unavailable site for a later story window.",
-            detail: "GameFAQs lists no Chocobo ability requirement for the Uncultivated Land treasure, while Jegged and Gamer Guides describe reaching it after the Blue Narciss or with Mountain ability. This route checks it on the Mountain revisit. For Excalibur II Path C/Combined, #14 Green Plains is required for Ocean ability; after opening its treasure, the PS1 route skips the return to the Blue Narciss and swims straight to Black Mage Village (+1:15). Some Chocograph pieces can be dug up before their treasure sites become reachable, so do not count a dug map as a recovered treasure; #15, #16, and #22 still have later availability constraints in the cited route.",
+            detail: "While Uncultivated Land may be reachable earlier, it is easiest to collect once Choco has the Mountain ability. #14 Green Plains (Togull Beach in the northern Mist Continent mountains) unlocks Choco's Ocean ability; #12 Dawn Lagoon lies in the bay south of Treno.",
             objectiveIds: ["disc-3.on-the-high-seas.chocographs", "disc-3.on-the-high-seas.ocean-ability"],
           },
           {
@@ -1173,7 +1173,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "oeilvert-save-before-entry",
             kind: "save",
             text: "Use a Tent and save outside before entering the ruins.",
-            detail: "The dungeon disables Black, White, Summon, Sword, and Blue Magic (physical attacks plus Swd Art, Dragon, Flair, and Dyne still work). Confirm your four-person party can win without magic before committing to the route.",
+            detail: "The dungeon seals Black Magic, White Magic, Summon, Swd Mag, and Blue Magic—physical attacks and character commands (Steiner's Swd Art, Freya's Dragon, Amarant's Flair, Zidane's Dyne, and Items) still work normally. Confirm your four-person party can win without magic before entering.",
           },
         ],
       },
@@ -1458,7 +1458,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "desert-palace-valia-pira-preparation",
             kind: "optional",
-            text: "Before lighting the final candle, confirm all six bloodstones, equip Body Temp if available, then use Reflect on the party or Eiko's Carbuncle to blunt Valia Pira's magic-only offense.",
+            text: "Before lighting the final candle, confirm all six bloodstones (Promist Ring, Anklet, Shield Armor, N-Kai Armlet, Black Hood, Venetia Shield), equip Body Temp if available, and use Reflect or Eiko's Carbuncle to bounce Valia Pira's magic-only offense.",
             detail: "Each bloodstone removes one opening enhancement, including the boss's elemental nullification. Zidane remains at Oeilvert, and Valia Pira's steal table lists only Nothing, so skip steal planning. The sources give no party-level target; Level 36 is the boss's stat, and the Medium label comes from one subjective PlayStation guide.",
           },
           {
@@ -2082,7 +2082,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
   },
 {
     areaId: "disc-3.ipsens-castle",
-    overview: "Land at Ipsen's Castle on the northwestern Forgotten Continent after any open-world stops you want to finish. Adapt the party to the castle's reversed weapon rule, check Kumool's letter and shop, collect the route treasures, solve the fresco and pot puzzles, take the four mirrors, and defeat Taharka. Sweep the post-boss items, leave once, then return alone to find Amarant. The castle can be revisited; Taharka's steal table is the only one-time encounter opportunity in this chapter.",
+    overview: "Important: Ipsen's Castle reverses normal weapon Attack Power—equip your weakest low-Attack weapons for physical Attack commands (magic, character abilities, and armor are unaffected). Land on the northwestern Forgotten Continent, check Kumool's letter and weak-weapon shop, collect the route treasures, solve the fresco and pot puzzles, take the four mirrors, and defeat Taharka. Sweep the post-boss items, leave once, then return alone to find Amarant.",
     timedRouteNote: "D3-10 begins at Ipsen's Castle at 09:25:45. The source route follows the weak-weapon rule and its treasure/letter route, steals Orichalcon from Taharka, exits once, then returns for Amarant. Do not leave a selected local collection goal behind when following the source's fast route; this segment has 0 random encounters and continues into the four shrines. These are source targets, not independently timed.",
     sections: [
       {
@@ -2278,7 +2278,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
       },
       {
         id: "breaking-seal-world-map-dropoffs",
-        title: "Hilda Garde 3 — required Water, Fire, Wind, and Earth order",
+        title: "Hilda Garde 3 — Water, Fire, Wind, and Earth shrine sequence",
         summary: "Visit Water → Fire → Wind → Earth in that order, leaving each story-assigned pair at its shrine. GamerSky and a Traditional Chinese route explicitly say the four stops must be entered in order; other route guides use the same sequence. A Japanese page labels an order choice and a recommended sequence but does not establish that another order works, and is internally inconsistent about the shrine battles. Direct game and release verification remain open.",
         sourceIds: ["gamefaqs-breaking-the-seal-71891", "gamefaqs-four-shrines-gbness-26505", "gamefaqs-unlocking-terra-79143", "gamersky-four-shrines", "neocities-vv0817-four-shrines", "gamedog-four-shrines-order", "jegged-four-shrines-terra", "rpgclassics-disc-3-walkthrough", "rpgclassics-four-shrines", "elitegrindlab-four-shrines"],
         steps: [

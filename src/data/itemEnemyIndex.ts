@@ -19455,7 +19455,7 @@ export const itemEnemyEncounters: ItemEnemyEncounter[] = [
   },
   {
     "id": "encounter.mist-continent-disc-1-2.popos-heights",
-    "chapterId": "disc-2.journey-to-treno",
+    "chapterId": "disc-1.journey-to-burmecia",
     "location": "Popos Heights — mountain and forest terrain",
     "sourceIds": [
       "gamefaqs-monster-list-20490"

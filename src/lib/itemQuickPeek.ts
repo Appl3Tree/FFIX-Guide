@@ -150,7 +150,10 @@ export async function lookupQuickPeekItem(itemNameOrId: string): Promise<QuickPe
   const rawPaths = [...(await ctx.loadItemPathsForItem(item.id))].sort(
     (a, b) => (chapterOrderById.get(a.chapterId) ?? 999) - (chapterOrderById.get(b.chapterId) ?? 999),
   );
-  const earliestChapter = rawPaths[0] ? chapterTitleById.get(rawPaths[0].chapterId) : undefined;
+  const earliestObtainable = rawPaths.find(
+    (path) => !(path.method === "starting-equipment" && /cannot be unequipped|not a copy available/i.test(path.conditions ?? "")),
+  ) ?? rawPaths[0];
+  const earliestChapter = earliestObtainable ? chapterTitleById.get(earliestObtainable.chapterId) : undefined;
 
   const seenSummaries = new Set<string>();
   const paths: QuickPeekPath[] = [];

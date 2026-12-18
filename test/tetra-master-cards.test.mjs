@@ -171,7 +171,7 @@ test("the PlayStation card FAQ opportunities for cards 71–79 are fully crosswa
   }
 
   const expectedByNumber = new Map([
-    [71, { name: "Excalibur II", routes: [] }],
+    [71, { name: "Excalibur II", routes: [] }], // Source lists only firstListedOpportunity: Weapon Master Hunt; Master Phantom does not carry #71.
     [72, { name: "Ultima Weapon", routes: [
       ["Win from Straight Shooter Shak at Treno/Card Stadium", "Disc 4"],
       ["Win from Weapon Master Hunt at Treno/Card Stadium", "Disc 4"],
@@ -221,6 +221,10 @@ test("the PlayStation card FAQ opportunities for cards 71–79 are fully crosswa
       ["Win from Rare Phantom at Memoria/Time Warp", "Disc 4"],
     ] }],
   ]);
+
+  const excaliburIICard = tetraMasterCards.find((entry) => entry.number === 71);
+  assert.equal(excaliburIICard?.firstListedOpportunity.summary, "Win from Weapon Master Hunt at Treno/Card Stadium");
+  assert.ok(!(excaliburIICard?.additionalOpportunities ?? []).some((entry) => entry.summary.includes("Master Phantom")));
 
   for (const [number, expected] of expectedByNumber) {
     const card = tetraMasterCards.find((entry) => entry.number === number);

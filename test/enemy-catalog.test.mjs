@@ -412,6 +412,7 @@ test("Disc I/II Mist Continent records all 18 Mst1 areas, formations, and Friend
   assert.deepEqual(rosterFor("Eunorus Plains"), ["enemy.hedgehog-pie", "enemy.ladybird", "enemy.serpion", "enemy.vice"]);
   assert.equal(rosterFor("Togull Beach"), undefined, "Togull Beach first appears in the source's [Mst2] Disc III table");
   assert.deepEqual(rosterFor("Popos Heights"), ["enemy.friendly-garuda", "enemy.garuda", "enemy.grand-dragon"]);
+  assert.equal(pools.find((pool) => pool.location.startsWith("Popos Heights"))?.chapterId, "disc-1.journey-to-burmecia");
   assert.deepEqual(rosterFor("Daines-horse Basin"), ["enemy.lizard-man", "enemy.skeleton", "enemy.yeti"]);
   assert.deepEqual(rosterFor("Vube Desert"), ["enemy.lizard-man", "enemy.nymph", "enemy.sand-scorpion", "enemy.skeleton"]);
   assert.deepEqual(rosterFor("Eesistern Coast"), ["enemy.lizard-man", "enemy.nymph", "enemy.sand-scorpion", "enemy.skeleton"]);

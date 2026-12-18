@@ -54,6 +54,7 @@ export type GameItem = {
   id: string;
   name: string;
   category: GameItemCategory;
+  sourceAliases?: Array<{ name: string; sourceId: string }>;
   sourceIds: string[];
   verification: CoverageState;
   abilityLearningNote?: ItemAbilityLearningNote;
@@ -4736,7 +4737,7 @@ export const gameItems: GameItem[] = ([
   { id: "game-item.capricorn-stellazzio", name: "Capricorn Stellazzio", category: "key-item", sourceIds: [...stellazzioReferenceSources, "gamefaqs-aerial-exploration-71891", "jegged-lindblum-hilda-garde"], verification: "partial" },
   { id: "game-item.aquarius-stellazzio", name: "Aquarius Stellazzio", category: "key-item", sourceIds: [...stellazzioReferenceSources, "gamefaqs-ipsens-castle-71891", "jegged-ipsens-castle"], verification: "partial" },
   { id: "game-item.pisces-stellazzio", name: "Pisces Stellazzio", category: "key-item", sourceIds: [...stellazzioReferenceSources, "gamefaqs-return-to-gaia-71891", "rpgclassics-disc-4-walkthrough"], verification: "partial" },
-  { id: "game-item.ophiucus-stellazzio", name: "Ophiucus Stellazzio", category: "key-item", sourceIds: [...stellazzioReferenceSources, "gamefaqs-return-to-gaia-71891", "rpgclassics-disc-4-walkthrough"], verification: "partial" },
+  { id: "game-item.ophiucus-stellazzio", name: "Ophiuchus Stellazzio", category: "key-item", sourceAliases: [{ name: "Ophiucus Stellazzio", sourceId: "gamefaqs-return-to-gaia-71891" }], sourceIds: [...stellazzioReferenceSources, "gamefaqs-return-to-gaia-71891", "rpgclassics-disc-4-walkthrough"], verification: "partial" },
   { id: "game-item.hammer", name: "Hammer", category: "key-item", sourceIds: [...stellazzioReferenceSources, "gamefaqs-items-71891", "gamefaqs-return-to-gaia-71891", "jegged-stellazzio", "rpgclassics-disc-4-walkthrough", "gamefaqs-master-synthesist-71891", "rpgclassics-synthesis", "elitegrindlab-synthesis"], verification: "partial" },
   { id: "game-item.potion", name: "Potion", category: "consumable", sourceIds: [...earlyChocographTreasureSources, ...burmeciaSources, "ffwiki-type-a", ...daliFirstVisitPickupSources, ...southGateDisc1Sources, ...evilForestPickupSources, ...gunitasNorthGateShopSources, "gamefaqs-item-locations-54996", "gamefaqs-enemy-list-71891", ...ipsensMogshopReentrySources, "gamefaqs-items-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "icksmehl-shops-disc-1", "rpgclassics-shops", "cavesofnarshe-ff9-disc-2-map", "gamefaqs-synthesis-xiamut-38565", "neoseeker-item-locations-182566", "neoseeker-fossil-roo"], verification: "partial" },
   { id: "game-item.antidote", name: "Antidote", category: "consumable", sourceIds: [...daliFirstVisitPickupSources, ...evilForestPickupSources, ...ipsensMogshopReentrySources, "gamefaqs-items-71891", "gamefaqs-enemy-list-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-lindblum-71891", "icksmehl-shops-disc-1", "rpgclassics-shops", "cavesofnarshe-ff9-disc-2-map", "gamefaqs-synthesis-xiamut-38565", "neoseeker-item-locations-182566", "neoseeker-fossil-roo"], verification: "partial" },
@@ -18782,7 +18783,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     method: "hidden-pickup",
     quantity: 1,
     availability: "conditional",
-    conditions: "After handing all twelve ordinary Stellazzio to Queen Stella, revisit Quan's Dwelling and search the lower cave at Scorpio's former pickup spot for Ophiucus.",
+    conditions: "After handing all twelve ordinary Stellazzio to Queen Stella, revisit Quan's Dwelling and search the lower cave at Scorpio's former pickup spot for Ophiuchus.",
     walkthroughObjectiveIds: ["disc-4.return-to-gaia.ophiucus-stellazzio"],
     sourceIds: [...stellazzioReferenceSources, "gamefaqs-return-to-gaia-71891", "rpgclassics-disc-4-walkthrough"],
   },
@@ -18793,7 +18794,7 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     method: "quest-reward",
     quantity: 1,
     availability: "conditional",
-    conditions: "Give Ophiucus to Queen Stella after completing her twelve ordinary Stellazzio rewards to receive the unique Hammer.",
+    conditions: "Give Ophiuchus to Queen Stella after completing her twelve ordinary Stellazzio rewards to receive the unique Hammer.",
     walkthroughObjectiveIds: ["disc-4.return-to-gaia.hammer-reward"],
     sourceIds: [...stellazzioReferenceSources, "gamefaqs-return-to-gaia-71891", "jegged-stellazzio", "rpgclassics-disc-4-walkthrough"],
   },
@@ -21474,9 +21475,9 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     sourceIds: ["gamefaqs-items-71891", "gamefaqs-memoria-71891", "rpgclassics-excalibur"],
   },
   {
-    id: "item-path.disc-2.journey-to-treno.grand-dragon-tent-common-steal",
+    id: "item-path.disc-1.journey-to-burmecia.grand-dragon-tent-common-steal",
     itemId: "game-item.tent",
-    chapterId: "disc-2.journey-to-treno",
+    chapterId: "disc-1.journey-to-burmecia",
     method: "steal",
     quantity: 1,
     availability: "repeatable",
@@ -21488,9 +21489,9 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "rpgclassics-bestiary-c-g", "ffsky-world-map-monsters"],
   },
   {
-    id: "item-path.disc-2.journey-to-treno.grand-dragon-ether-uncommon-steal",
+    id: "item-path.disc-1.journey-to-burmecia.grand-dragon-ether-uncommon-steal",
     itemId: "game-item.ether",
-    chapterId: "disc-2.journey-to-treno",
+    chapterId: "disc-1.journey-to-burmecia",
     method: "steal",
     quantity: 1,
     availability: "repeatable",
@@ -21502,9 +21503,9 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "rpgclassics-bestiary-c-g", "ffsky-world-map-monsters"],
   },
   {
-    id: "item-path.disc-2.journey-to-treno.grand-dragon-rising-sun-rare-steal",
+    id: "item-path.disc-1.journey-to-burmecia.grand-dragon-rising-sun-rare-steal",
     itemId: "game-item.rising-sun",
-    chapterId: "disc-2.journey-to-treno",
+    chapterId: "disc-1.journey-to-burmecia",
     method: "steal",
     quantity: 1,
     availability: "repeatable",
@@ -21516,9 +21517,9 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "rpgclassics-bestiary-c-g", "ffsky-world-map-monsters"],
   },
   {
-    id: "item-path.disc-2.journey-to-treno.grand-dragon-phoenix-down-common-drop",
+    id: "item-path.disc-1.journey-to-burmecia.grand-dragon-phoenix-down-common-drop",
     itemId: "game-item.phoenix-down",
-    chapterId: "disc-2.journey-to-treno",
+    chapterId: "disc-1.journey-to-burmecia",
     method: "drop",
     quantity: 1,
     availability: "repeatable",
@@ -21530,9 +21531,9 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "rpgclassics-bestiary-c-g", "ffsky-world-map-monsters"],
   },
   {
-    id: "item-path.disc-2.journey-to-treno.grand-dragon-ether-uncommon-drop",
+    id: "item-path.disc-1.journey-to-burmecia.grand-dragon-ether-uncommon-drop",
     itemId: "game-item.ether",
-    chapterId: "disc-2.journey-to-treno",
+    chapterId: "disc-1.journey-to-burmecia",
     method: "drop",
     quantity: 1,
     availability: "repeatable",
@@ -21544,9 +21545,9 @@ export const itemAcquisitionPaths: ItemAcquisitionPath[] = ([
     sourceIds: ["gamefaqs-enemy-list-71891", "gamefaqs-monster-list-20490", "rpgclassics-bestiary-c-g", "ffsky-world-map-monsters"],
   },
   {
-    id: "item-path.disc-2.journey-to-treno.grand-dragon-ether-rare-drop",
+    id: "item-path.disc-1.journey-to-burmecia.grand-dragon-ether-rare-drop",
     itemId: "game-item.ether",
-    chapterId: "disc-2.journey-to-treno",
+    chapterId: "disc-1.journey-to-burmecia",
     method: "drop",
     quantity: 1,
     availability: "repeatable",

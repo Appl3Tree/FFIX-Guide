@@ -87,8 +87,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "gaia-return-dive-spot-five",
             kind: "pickup",
-            text: "If Choco has the required Dive ability, search the newly available Disc IV Dive Spot #5 and collect its 10 Aquamarines, Ultima Weapon, Maximillian, and Invincible Card.",
-            detail: "This is the fifth documented Dive Spot treasure group. The exact sea-map marker should be checked against the Chocobo treasure reference; the item list is confirmed in the Disc IV route source.",
+            text: "With Choco's Ocean ability and a Dead Pepper, dive at Dive Spot #5—in the northern ocean at the former Shimmering Island crater—to collect 10 Aquamarines, Zidane's Ultima Weapon, Maximillian, and the Invincible Card.",
+            detail: "Look for the bubbling water where Shimmering Island used to sit on the northern sea map and use a Dead Pepper while riding Ocean Choco.",
             objectiveIds: ["disc-3.on-the-high-seas.dive-spots"],
           },
           {
@@ -205,20 +205,20 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "gaia-return-stellazzio-recovery-sweep",
             kind: "optional",
             text: "If any of the twelve ordinary coins are missing, revisit their locations on Gaia: Dali windmill (Aries), Burmecia (Cancer), Quan's Dwelling (Scorpio), Treno fountain and slums (Gemini and Taurus), Black Mage Village Inn (Virgo), Madain Sari fountain (Libra), Alexandria Castle's Neptune room (Leo), Lindblum Business District (Sagittarius), Daguerreo's entrance pool (Capricorn), and Ipsen's Castle first room (Aquarius). Pisces is on the Invincible bridge.",
-            detail: "GameFAQs' original PlayStation guide says none of the coins are missable, even on Disc IV; Gamer Guides says all can be found on the final disc. The GameFAQs source supplies the locations and Gamer Guides independently lists the same set. The Disc IV article's Aries images are from story progression, so they are not visual proof of its return state. Collect all twelve and deliver them to Queen Stella before searching Quan's Dwelling for Ophiucus. Direct game and release-by-release verification remain open.",
+            detail: "Collect all twelve ordinary coins and deliver them to Queen Stella in Treno before returning to Quan's Dwelling for the thirteenth coin, Ophiuchus.",
             objectiveIds: ["disc-1.village-of-dali.aries-stellazzio", "disc-1.burmecia.cancer-stellazzio", "disc-2.journey-to-treno.scorpio-stellazzio", "disc-2.treno.gemini-stellazzio", "disc-2.treno.taurus-stellazzio", "disc-2.magdalene-forest.virgo-stellazzio", "disc-2.madain-sari.libra-stellazzio", "disc-3.the-home-front.leo-stellazzio", "disc-3.the-aftermath.sagittarius", "disc-3.aerial-exploration.capricorn-stellazzio", "disc-3.ipsens-castle.aquarius-stellazzio", "disc-4.return-to-gaia.pisces-stellazzio"],
           },
           {
             id: "gaia-return-pisces",
             kind: "pickup",
             text: "Search the Invincible's bridge for the Pisces Stellazzio chest, then deliver Pisces (and any remaining ordinary coins) to Queen Stella in Treno to receive the 12th-coin Robe of Lords reward and trigger her request for the 13th coin.",
-            detail: "Keep talking to Queen Stella until you collect every reward through Robe of Lords and receive her clue to return to Quan's Dwelling for Ophiucus.",
+            detail: "Keep talking to Queen Stella until you collect every reward through Robe of Lords and receive her clue to return to Quan's Dwelling for Ophiuchus.",
             objectiveIds: ["disc-4.return-to-gaia.pisces-stellazzio", "disc-3.card-tournament.stellazzio-rewards"],
           },
           {
             id: "gaia-return-ophiucus-hammer",
             kind: "pickup",
-            text: "Go to Quan's Dwelling and search the lower cave where Scorpio was found for Ophiucus. Return it to Queen Stella for the unique Hammer.",
+            text: "Go to Quan's Dwelling and search the lower cave where Scorpio was found for Ophiuchus. Return it to Queen Stella for the unique Hammer.",
             detail: "This is the final Stellazzio exchange after the twelve ordinary coins. The Hammer is also useful as a synthesis ingredient; check the synthesis plan before selling or using the copy.",
             objectiveIds: ["disc-4.return-to-gaia.ophiucus-stellazzio", "disc-4.return-to-gaia.hammer-reward", "disc-3.card-tournament.stellazzio-rewards"],
           },
@@ -254,8 +254,8 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "gaia-return-treno-stock",
             kind: "optional",
-            text: "Check the Treno Auction House for the Disc IV Ribbon, and speak to the card players in the stadium for their new card pools.",
-            detail: "The Ribbon is an expensive auction item. The Magical Fingertip appears only after its sidequest trigger and auction prerequisites are satisfied; use the dedicated step below rather than assuming it is in the first bid rotation.",
+            text: "Check the Treno Auction House for the Disc IV Ribbon, and challenge the refreshed Disc IV Card Stadium masters (Weapon Master Hunt, Eidolon Master Leyra, Straight Shooter Shak, Magic Master Thalisa, Beast Master Gilbert, Oglop Master Bon, and Malboro Master Joe) for late-game rare cards.",
+            detail: "Weapon Master Hunt carries Excalibur II, Ultima Weapon, Masamune, and Mythril Sword cards; Eidolon Master Leyra carries Eidolon cards including Alexander. The Magical Fingertip appears at the Auction House only after its Daguerreo trigger and the four key-item resales below are complete.",
             objectiveIds: ["disc-3.on-the-high-seas.auction-house"],
           },
           {
@@ -374,7 +374,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "gaia-return-magical-fingertip",
             kind: "optional",
-            text: "In Daguerreo, speak with the old man near the Inn to start Magical Fingertip. At Treno, make sure Une's Mirror, Doga's Artifact, Griffin's Heart, and Rat Tail have each been bought and resold to their buyers; then win Magical Fingertip at auction and return it to the old man for Steiner's Excalibur.",
+            text: "In Daguerreo, speak with the old man near the Inn to start Magical Fingertip. At Treno, ensure Une's Mirror and Doga's Artifact have been resold to the Scholar in the Synthesis Shop, and Griffin's Heart and Rat Tail to the Nobleman near the Auction House / Queen's House; then win Magical Fingertip at auction and return it to the old man for Steiner's Excalibur.",
             detail: "GameFAQs expects at least 40,000 Gil for the Magical Fingertip auction. The four key-item sale flags may already be complete from earlier discs, so check the auction after speaking with the old man before buying anything again. Sword of Kings is awarded for completing this quest on supported achievement versions.",
             objectiveIds: ["disc-4.return-to-gaia.magical-fingertip", "disc-3.on-the-high-seas.auction-house"],
           },

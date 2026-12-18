@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type KeyboardEvent } from "react";
 import { AlertTriangle, BookOpen, Check } from "lucide-react";
 import { guideAreas, missables, objectives } from "../data/guide";
 import { sideContentRecords } from "../data/sideContent";
@@ -74,7 +74,7 @@ export function CollectionsTracker({
     else if (q.includes("stiltzkin")) setActiveKey("stiltzkin");
     else if (q.includes("coffee") || q.includes("morrid") || q.includes("burman")) setActiveKey("coffees");
     else if (q.includes("mognet") || q.includes("superslick")) setActiveKey("mognet");
-    else if (q.includes("stellazzio") || q.includes("ophiucus") || q.includes("hammer")) setActiveKey("stellazzio");
+    else if (q.includes("stellazzio") || q.includes("ophiuchus") || q.includes("ophiucus") || q.includes("hammer")) setActiveKey("stellazzio");
   }
 
   const summaries = useMemo(() => {
@@ -93,20 +93,37 @@ export function CollectionsTracker({
     return active.ids.filter((id) => !hideCompleted || !isObjectiveComplete(id));
   }, [active.ids, hideCompleted, isObjectiveComplete]);
 
+  const handlePillKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const keys = summaries.map((item) => item.key);
+    const idx = keys.indexOf(activeKey);
+    const nextIdx = event.key === "ArrowRight" || event.key === "ArrowDown"
+      ? (idx + 1) % keys.length
+      : event.key === "ArrowLeft" || event.key === "ArrowUp"
+        ? (idx - 1 + keys.length) % keys.length
+        : event.key === "Home" ? 0
+          : event.key === "End" ? keys.length - 1
+            : null;
+    if (nextIdx === null) return;
+    event.preventDefault();
+    setActiveKey(keys[nextIdx]);
+    event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')[nextIdx]?.focus();
+  };
+
   return (
     <section className="collections-tracker" aria-label="Iconic FFIX sidequest and collection trackers">
-      <div className="collections-pill-bar" role="tablist" aria-label="Select a collection tracker">
+      <div className="collections-pill-bar" role="tablist" aria-label="Select a collection tracker" onKeyDown={handlePillKeyDown}>
         {summaries.map((item) => (
           <button
             key={item.key}
             type="button"
             role="tab"
             aria-selected={activeKey === item.key}
+            tabIndex={activeKey === item.key ? 0 : -1}
             className={`collections-pill${activeKey === item.key ? " is-active" : ""}${item.done === item.total && item.total > 0 ? " is-complete" : ""}`}
             onClick={() => setActiveKey(item.key)}
           >
             <span>{item.label}</span>
-            <span className="collections-pill-count">{item.done}/{item.total}</span>
+            <span className="collections-pill-count" title="Total quest checklist steps (pickups + milestone turn-ins)">{item.done}/{item.total}</span>
           </button>
         ))}
       </div>
@@ -119,7 +136,7 @@ export function CollectionsTracker({
             <p>{active.record ? formatPlayerText(active.record.summary) : active.shortNote}</p>
           </div>
           <div className="collections-meter-box">
-            <strong>{active.done} / {active.total} ({percent}%)</strong>
+            <strong>{active.done} / {active.total} steps ({percent}%)</strong>
             <div className="collections-meter" role="progressbar" aria-label={`${active.label} progress`} aria-valuemin={0} aria-valuemax={Math.max(1, active.total)} aria-valuenow={active.done}>
               <span style={{ width: `${percent}%` }} />
             </div>

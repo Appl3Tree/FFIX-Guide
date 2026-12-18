@@ -301,7 +301,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "wreckage-ates",
             kind: "optional",
-            text: "After the scenes, view Time to Escape first; it unlocks My Little Baby. Also view Girl Who Was Left Behind while on the wreck. Change screens between scenes if no additional ATE is offered.",
+            text: "After the scenes, view Time to Escape first; it unlocks My Little Baby. Walk between the crash site, hallway, and bridge to trigger My Little Baby and Girl Who Was Left Behind while on the wreck.",
             detail: "These are three of the local ATEs. The complete Crash Site/Evil Forest set also includes Forest Keeper, Orchestra in the Forest, Do As I Say, Not As I Do, and Teach Me, Mogster! Lesson 1 at the campsite. Lesson 2 occurs later in Ice Cavern after freeing Mois.",
           },
           {
@@ -766,7 +766,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
           {
             id: "dali-equipment-prep",
             kind: "optional",
-            text: "After the ATE route, use the Weapon Shop across from the inn and the medicine counter in the pub to cover current equipment and healing needs. Its stock includes Dagger (320 Gil), Bronze Helm (330), and Bronze Armor (650); Steiner starts with one Bronze Helm and Bronze Armor, so buy extras only if your goal needs them. Feather Hat is the notable new headgear; check learned abilities before replacing a learning source.",
+            text: "After the ATE route, use the Weapon Shop across from the inn and the medicine counter in the pub to cover current equipment and healing needs. Key stock includes Wrist (130 Gil—useful for the Lindblum Cotton Robe synthesis trick), Feather Hat (200), Steepled Hat (260), Rod (260), Leather Shirt (270), Dagger (320), Bronze Helm (330), and Bronze Armor (650). Steiner starts with one Bronze Helm and Bronze Armor; check learned abilities before replacing a learning source.",
             detail: "GameFAQs' PlayStation shop table lists Dali's equipment stock and prices; its item table identifies Steiner's starting Bronze Helm and Bronze Armor, their Bug Killer/Bird Killer abilities, and optional end-inventory counts. Walkthroughs suggest different Wrist stockpiles for a later Cotton Robe Gil trick, from roughly 20–30 spares to buying up to the 99-item cap. This is optional and not required for Dali or story completion. Buy Tents and healing items if your inventory is low; the factory can surprise an underprepared party with an encounter.",
           },
           {
@@ -1222,7 +1222,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "explore-blue-magic-plateau",
             kind: "optional",
             text: "From Lindblum, leave through the Business District Hunter's Gate. With Quina active, use Eat on weakened enemies to learn Mustard Bomb from Bomb, Limit Glove from Axe Beak or Mandragora, and LV3 Def-less from Carve Spider. In the Lindblum basin, the other listed sources are Serpion for Mighty Guard, Ironite for Angel's Snack, Vice for Vanish, and Hedgehog Pie or Ladybird for Pumpkin Head.",
-            detail: "Ladybird is called Ladybug in non-PAL releases. Eat works only after the target is sufficiently weakened; these are optional ability pickups, not required battle targets. Verify the learned list for all nine current-area skills before checking the collection objective.",
+            detail: "Ladybird is called Ladybug in non-PAL releases. Eat works only after the target is sufficiently weakened; you can also pick up Goblin Punch from Goblins on the surrounding Mist Continent plains if sweeping early Blue Magic. Verify the learned list for all nine current-area skills before checking the collection objective.",
             objectiveIds: ["disc-1.exploring-lindblum-kingdom.blue-magic"],
           },
           {
@@ -1373,6 +1373,12 @@ export const walkthroughChapters: WalkthroughChapter[] = [
         preparationGuidance: gizamalukePreparationGuidance,
         steps: [
           {
+            id: "journey-popos-heights-warning",
+            kind: "optional",
+            text: "In the moogle room, the rear vine beside Moguta climbs to Popos Heights. Grand Dragon appears on the mountain terrain here as early as Disc I (Level 60, 13,206 HP), so do not climb on a normal first playthrough unless you are deliberately using a prepared leveling or Blue Magic strategy. Ordinary and Friendly Garuda appear in the forest terrain.",
+            detail: "If you intentionally fight Grand Dragon, prepare for Thundaga and party-wide Venom; it is weak to Ice, and Quina's LV5 Death defeats it because its level is divisible by five. Its steals are Tent, Ether, and Rising Sun, and Quina can Eat it for LV3 Def-less after weakening it. Save with Mogmi before attempting the climb.",
+          },
+          {
             id: "journey-gizamaluke-preparation",
             kind: "save",
             text: "Save with Mogmi and use a Tent before the boss. Equip available Glass Armlets to reduce Water damage, bring Echo Screens for Silence, and keep Potions or Hi-Potions ready. Use the Holy Bell on the left door from the great-bell room to enter the Sacred Room.",
@@ -1446,7 +1452,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "journey-small-beach-chocograph",
             kind: "optional",
             text: "After Choco gains Reef ability, dig Chocograph #11, Small Beach (and optionally #10, Bird's-Eye Lagoon) in Chocobo's Forest if you have not already found them. Open #11 at Lanshake Island for an Oak Staff; if you also dug #10, cross the shallows to Tuhanda Shores (north-northeast of Lindblum, west of Qu's Marsh) for 8 Potions, 4 Phoenix Downs, 3 Ethers, and an early Magician Robe.",
-            detail: "Both Small Beach and Bird's-Eye Lagoon can be dug at the Forest without an ability, while their Mist Continent treasures require Reef. You can also collect #10 during the Disc III Chocobo sweep if you prefer not to detour now. The PlayStation Excalibur II Path C/Combined route uses this Forest return for a second Chocograph Piece only when Healing Shore and the first Piece were obtained in the earlier second game; that conditional sequence is separate from this map-and-treasure objective.",
+            detail: "Both Small Beach and Bird's-Eye Lagoon can be dug at the Forest without an ability, while their Mist Continent treasures require Reef. You can also collect #10 during the Disc III Chocobo sweep if you prefer not to detour now.",
             objectiveIds: [chocographMapObjectiveId(11)],
           },
           {
@@ -1542,7 +1548,7 @@ export const walkthroughChapters: WalkthroughChapter[] = [
             id: "burmecia-protection-bell-ether",
             kind: "pickup",
             text: "Use the lower doorway and stair route to cross the collapsed floor. In the next bedroom, speak with the wounded soldier, then walk around to the far side of the bed to collect the Protection Bell. Search behind the shelf on the opposite side of the room for the hidden Ether, then retrace your route to the locked balcony door and use the Protection Bell.",
-            detail: "Several lists omit the Protection Bell from the item inventory even though the room route describes it under the bed. Search the far side of the bed and the bedroom corner for both pickups before unlocking the door.",
+            detail: "Search the far side of the bed for the Protection Bell and behind the shelf in the opposite corner for the hidden Ether before unlocking the balcony door.",
             objectiveIds: ["disc-1.burmecia.treasure-sweep"],
           },
         ],
