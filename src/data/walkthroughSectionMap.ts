@@ -66,7 +66,7 @@ export const walkthroughAreaPoolSupplements: WalkthroughAreaPoolSupplement[] = [
     encounterId: "walkthrough.terra.route-supplement",
     title: "Terra — path to Bran Bal encounters",
     location: "Terra bridges, web ladders, and spiral paths before Bran Bal",
-    enemyIds: ["enemy.hecteyes", "enemy.mover-left"],
+    enemyIds: ["enemy.hecteyes"],
   },
 ];
 

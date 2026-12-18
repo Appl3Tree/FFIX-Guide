@@ -135,7 +135,7 @@ test("section-indexed inline bundles preserve exact room-by-room and encounter-o
   assert.equal(memoria.sections["memoria-crystal-world-and-deathguise"].bossEncounters[0]?.encounterId, "encounter.memoria.deathguise");
 });
 
-test("every combat map and dungeon surfaces its area enemy pool on its entry section", () => {
+test("key Disc I–IV combat maps surface their area enemy pools on their entry sections", () => {
   const sectionEnemyIds = (chapterId, sectionId) => {
     const bundle = allInlineBundles[chapterId]?.sections?.[sectionId];
     assert.ok(bundle, `Missing section bundle ${chapterId}::${sectionId}`);
@@ -175,7 +175,7 @@ test("every combat map and dungeon surfaces its area enemy pool on its entry sec
   assert.ok(sectionEnemyIds("disc-3.ipsens-castle", "ipsens-entrance-and-kumool").has("enemy.agares"));
   assert.ok(sectionEnemyIds("disc-3.ipsens-castle", "ipsens-stairwell-and-fresco").has("enemy.tonberry"));
   const terra = sectionEnemyIds("disc-3.portal-to-another-world", "portal-terra-route");
-  assert.ok(terra.has("enemy.ring-leader") && terra.has("enemy.hecteyes") && terra.has("enemy.mover-left"));
+  assert.ok(terra.has("enemy.ring-leader") && terra.has("enemy.hecteyes") && !terra.has("enemy.mover-left"));
   assert.ok(sectionEnemyIds("disc-3.portal-to-another-world", "portal-pandemonium-orbs-elevator").has("enemy.malboro-pandemonium"));
 
   // Disc IV
