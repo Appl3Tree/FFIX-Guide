@@ -13,6 +13,7 @@
     "test:a11y": "node scripts/accessibility-audit.mjs",
     "test:mobile:controls": "node scripts/mobile-control-audit.mjs",
     "test:mobile:visual": "node scripts/mobile-visual-sweep.mjs",
+    "test:mobile:webkit": "node scripts/webkit-mobile-smoke.mjs",
     "test:rules": "firebase emulators:exec --only firestore --project demo-ffix-guide \"node --experimental-strip-types --test test/firestore.rules.mjs\"",
     "audit:data": "node --experimental-strip-types scripts/audit-data.ts",
     "generate:reference-data": "node --experimental-strip-types scripts/generate-reference-data.mjs",

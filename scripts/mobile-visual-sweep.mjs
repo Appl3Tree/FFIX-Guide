@@ -1,6 +1,7 @@
 import { chromium } from "playwright";
-import { createServer } from "vite";
+import { createServer, preview } from "vite";
 import { createServer as createTcpServer } from "node:net";
+import { existsSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 
 const widths = [390, 360];
@@ -512,7 +513,8 @@ async function observeState(page, width, state, screenshotBudget) {
     const viewportContainedOverlay = state.category === "global-search"
       || state.category === "quick-peek"
       || state.category === "mobile-drawer"
-      || state.category === "dark-dialog";
+      || state.category === "dark-dialog"
+      || (state.category === "cloud-sync" && await page.locator("dialog.auth-dialog[open]").count() > 0);
     if (viewportContainedOverlay) break;
 
     const scrollLocked = guard > 0 && scrollY === previousScrollY;
@@ -557,15 +559,27 @@ async function addState(page, width, states, screenshotBudget, id, category, rou
 const allStates = [];
 const screenshotBudget = { used: 0, skipped: 0 };
 let browser;
-let viteServer;
+let closeServer = async () => {};
 let baseUrl = process.env.MOBILE_QA_BASE_URL?.trim().replace(/\/$/, "");
 try {
   if (!baseUrl) {
     const port = await freePort();
-    viteServer = await createServer({ server: { host: "127.0.0.1", port, strictPort: true } });
-    await viteServer.listen();
-    baseUrl = viteServer.resolvedUrls?.local?.[0]?.replace(/\/$/, "");
-    if (!baseUrl) throw new Error("Vite did not provide a local URL.");
+    if (existsSync("dist/index.html")) {
+      const previewServer = await preview({ preview: { host: "127.0.0.1", port, strictPort: true } });
+      baseUrl = previewServer.resolvedUrls?.local?.[0]?.replace(/\/$/, "");
+      if (!baseUrl) throw new Error("Vite preview did not provide a local URL.");
+      closeServer = async () => {
+        await new Promise((resolve) => previewServer.httpServer.close(resolve));
+      };
+    } else {
+      const viteServer = await createServer({ server: { host: "127.0.0.1", port, strictPort: true } });
+      await viteServer.listen();
+      baseUrl = viteServer.resolvedUrls?.local?.[0]?.replace(/\/$/, "");
+      if (!baseUrl) throw new Error("Vite did not provide a local URL.");
+      closeServer = async () => {
+        await viteServer.close();
+      };
+    }
   }
   await mkdir(outputRoot, { recursive: true });
   browser = await chromium.launch({ headless: true });
@@ -833,5 +847,5 @@ try {
   process.exitCode = 1;
 } finally {
   if (browser) await browser.close();
-  if (viteServer) await viteServer.close();
+  await closeServer();
 }

@@ -950,6 +950,16 @@ async function runAudit() {
                 return true;
               }
             }
+            if (state.name !== "cloud-sync-dialog" && afterSnap.dialogs > beforeSnap.dialogs) {
+              const authDialog = page.locator("dialog.auth-dialog[open]");
+              if (await authDialog.isVisible().catch(() => false)) {
+                await authDialog.locator(".sync-dialog-close, button[aria-label*='Close' i]").first().click().catch(async () => {
+                  await page.keyboard.press("Escape");
+                });
+                await authDialog.waitFor({ state: "hidden", timeout: 2_000 }).catch(() => {});
+                return true;
+              }
+            }
             if (state.name !== "mobile-drawer" && afterSnap.drawerOpen && !beforeSnap.drawerOpen) {
               await page.locator(".mobile-close").click().catch(() => {});
               await page.locator(".sidebar.is-open").waitFor({ state: "hidden", timeout: 2_000 }).catch(() => {});

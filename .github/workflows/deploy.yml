@@ -38,6 +38,16 @@ jobs:
           VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID || vars.VITE_FIREBASE_APP_ID }}
           VITE_FIREBASE_MEASUREMENT_ID: ${{ secrets.VITE_FIREBASE_MEASUREMENT_ID || vars.VITE_FIREBASE_MEASUREMENT_ID }}
           VITE_GUIDE_SLUG: ff9
+      - name: Install Playwright browsers (Chromium + WebKit)
+        run: npx playwright install --with-deps chromium webkit
+      - name: Run accessibility & phone QA audit
+        run: npm run test:a11y
+      - name: Run exhaustive mobile control census
+        run: npm run test:mobile:controls
+      - name: Run exhaustive mobile visual sweep
+        run: npm run test:mobile:visual
+      - name: Run WebKit (Safari engine) mobile smoke check
+        run: npm run test:mobile:webkit
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
