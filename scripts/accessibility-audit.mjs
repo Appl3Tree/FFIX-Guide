@@ -1017,9 +1017,10 @@ try {
   const openingSection = inlineWtPage.locator(".walkthrough-section").first();
   const maskedManBox = openingSection.locator(".wt-boss-card").filter({ hasText: "Masked Man" }).first();
   await maskedManBox.waitFor({ state: "visible" });
+  const mandatoryBossHasNoDefeatCheck = (await maskedManBox.locator(".wt-boss-done-toggle").count()) === 0;
   const mageMasherPill = maskedManBox.locator(".wt-steal-pill").filter({ hasText: "Mage Masher" }).first();
   await mageMasherPill.locator("input[type='checkbox']").click();
-  const stealChecked = await mageMasherPill.locator("input[type='checkbox']").isChecked();
+  const stealChecked = mandatoryBossHasNoDefeatCheck && (await mageMasherPill.locator("input[type='checkbox']").isChecked());
   // Quick-Peek popover on clicking Mage Masher button (without affecting scroll or checkbox)
   await mageMasherPill.locator(".wt-item-peek-btn").click();
   await inlineWtPage.locator(".qpeek-ability-list").waitFor({ state: "visible" });

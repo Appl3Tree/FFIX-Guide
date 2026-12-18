@@ -40,6 +40,8 @@ export type InlineBossEncounter = {
   stepId?: string;
   title: string;
   kind: "boss" | "fixed";
+  /** True when the player can skip or avoid this encounter. */
+  optional?: boolean;
   location?: string;
   enemies: InlineEnemyEntry[];
 };

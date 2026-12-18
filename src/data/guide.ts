@@ -4147,9 +4147,12 @@ const objectiveRecordsWithAchievementChapters = objectiveRecords.map((objective)
 /** Non-story objectives that are automatic or 100%-guaranteed linear story rewards rather than optional/missable player checkboxes. */
 const mandatoryAutomaticObjectiveIds: Record<string, true> = {
   "disc-1.evil-forest.plant-brain-drops": true,
+  "disc-1.evil-forest.mogster-lesson-1": true,
   "disc-1.ice-cavern.boss-drops": true,
+  "disc-1.ice-cavern.mogster-lesson-2": true,
   "disc-1.village-of-dali.black-waltz-2-ether-drop": true,
   "disc-1.lindblum.kupo-nut": true,
+  "disc-1.lindblum.mogster-lesson-3": true,
   "disc-1.lindblum.master-hunter": true,
   "disc-1.journey-to-burmecia.gizamaluke-drops": true,
   "disc-2.battle-of-iifa-tree.aquamarine": true,

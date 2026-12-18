@@ -438,8 +438,9 @@ export function InlineAtesBlock({ ates, isMarked, onToggleMark, compact = false 
 }) {
   const [collapsed, setCollapsed] = useState(false);
   if (ates.length === 0) return null;
-  const doneCount = ates.filter((entry) => isMarked(entry.markId)).length;
-  const allDone = doneCount === ates.length;
+  const trackableAtes = ates.filter((entry) => !(entry.triggerMode === "automatic" && !entry.countsTowardMovieCritic));
+  const doneCount = trackableAtes.filter((entry) => isMarked(entry.markId)).length;
+  const allDone = trackableAtes.length > 0 && doneCount === trackableAtes.length;
   const isSingle = compact && ates.length === 1;
 
   return (
@@ -448,9 +449,11 @@ export function InlineAtesBlock({ ates, isMarked, onToggleMark, compact = false 
         <div className="wt-inline-box-head">
           <div className="wt-inline-box-title">
             <span className="wt-inline-kicker">{compact ? "ATEs here" : "Active Time Events"}</span>
-            <span className={allDone ? "wt-inline-count complete" : "wt-inline-count"}>
-              {allDone ? `All ${ates.length} watched` : `${doneCount} / ${ates.length}`}
-            </span>
+            {trackableAtes.length > 0 ? (
+              <span className={allDone ? "wt-inline-count complete" : "wt-inline-count"}>
+                {allDone ? `All ${trackableAtes.length} watched` : `${doneCount} / ${trackableAtes.length}`}
+              </span>
+            ) : null}
           </div>
           <button className="wt-inline-toggle" type="button" onClick={() => setCollapsed((open) => !open)} aria-expanded={!collapsed}>
             {collapsed ? "Show ATEs" : "Collapse"}
@@ -460,20 +463,27 @@ export function InlineAtesBlock({ ates, isMarked, onToggleMark, compact = false 
       {!collapsed ? (
         <div className="wt-ate-list">
           {ates.map((ate) => {
-            const done = isMarked(ate.markId);
+            const forcedTutorial = ate.triggerMode === "automatic" && !ate.countsTowardMovieCritic;
+            const done = !forcedTutorial && isMarked(ate.markId);
             const triggerText = formatPlayerText(ate.trigger);
+            const content = (
+              <span className="wt-ate-copy">
+                <span className="wt-ate-top">
+                  {isSingle ? <span className="wt-inline-kicker">ATE</span> : null}
+                  <strong>{ate.title}</strong>
+                  <span className="wt-badge">{forcedTutorial ? "Automatic tutorial" : ate.triggerMode === "automatic" ? "Automatic" : ate.triggerMode === "context-dependent" ? "Auto if skipped" : "Optional"}</span>
+                  {ate.countsTowardMovieCritic ? <span className="wt-badge wt-badge-teal">Movie Critic</span> : null}
+                </span>
+                {triggerText ? <span className="wt-ate-trigger">{triggerText}</span> : null}
+              </span>
+            );
+            if (forcedTutorial) {
+              return <div className="wt-ate-row wt-ate-info" key={ate.id}>{content}</div>;
+            }
             return (
               <label className={done ? "wt-ate-row done" : "wt-ate-row"} key={ate.id}>
                 <input type="checkbox" checked={done} onChange={() => onToggleMark(ate.markId)} />
-                <span className="wt-ate-copy">
-                  <span className="wt-ate-top">
-                    {isSingle ? <span className="wt-inline-kicker">ATE</span> : null}
-                    <strong>{ate.title}</strong>
-                    <span className="wt-badge">{ate.triggerMode === "automatic" ? "Automatic" : ate.triggerMode === "context-dependent" ? "Auto if skipped" : "Optional"}</span>
-                    {ate.countsTowardMovieCritic ? <span className="wt-badge wt-badge-teal">Movie Critic</span> : null}
-                  </span>
-                  {triggerText ? <span className="wt-ate-trigger">{triggerText}</span> : null}
-                </span>
+                {content}
               </label>
             );
           })}
@@ -495,22 +505,25 @@ export function InlineBossBlock({ encounters, stepProse = "", isMarked, onToggle
   return (
     <div className="wt-boss-stack">
       {consolidated.map((encounter) => {
+        const isOptionalEncounter = encounter.optional === true;
         const isCaptiveAlly = (name: string) => /\(Prison Cage captive\)/i.test(name);
         const defeatableEnemies = encounter.enemies.filter((enemy) => !isCaptiveAlly(enemy.name));
-        const allEnemiesDone = defeatableEnemies.length > 0 && defeatableEnemies.every((enemy) => isMarked(enemy.markId));
+        const allEnemiesDone = isOptionalEncounter
+          && defeatableEnemies.length > 0
+          && defeatableEnemies.every((enemy) => isMarked(enemy.markId));
         return (
           <div className={allEnemiesDone ? "wt-inline-box wt-boss-card all-done" : "wt-inline-box wt-boss-card"} key={encounter.encounterId}>
             <div className="wt-boss-card-head">
               <div className="wt-inline-box-title">
                 <span className={encounter.kind === "boss" ? "wt-boss-tag" : "wt-fixed-tag"}>
-                  {encounter.kind === "boss" ? "Boss Battle" : "Fixed Battle"}
+                  {encounter.kind === "boss" ? (isOptionalEncounter ? "Optional Boss" : "Boss Battle") : (isOptionalEncounter ? "Optional Battle" : "Fixed Battle")}
                 </span>
                 <h4 className="wt-boss-title">{formatPlayerLabel(encounter.title)}</h4>
                 {encounter.waveCount && encounter.waveCount > 1 ? (
                   <span className="wt-badge">{encounter.waveCount} {encounter.waveUnit ?? "waves"}</span>
                 ) : null}
               </div>
-              {defeatableEnemies.length === 1 && encounter.enemies.length === 1 ? (
+              {isOptionalEncounter && defeatableEnemies.length === 1 && encounter.enemies.length === 1 ? (
                 <label className="wt-boss-done-toggle">
                   <input
                     type="checkbox"
@@ -524,7 +537,7 @@ export function InlineBossBlock({ encounters, stepProse = "", isMarked, onToggle
             <div className="wt-boss-enemies">
               {encounter.enemies.map((enemy) => {
                 const captive = isCaptiveAlly(enemy.name);
-                const defeated = !captive && isMarked(enemy.markId);
+                const defeated = isOptionalEncounter && !captive && isMarked(enemy.markId);
                 const stealsDone = enemy.steals.filter((steal) => isMarked(steal.markId)).length;
                 return (
                   <div className={defeated ? "wt-boss-enemy done" : "wt-boss-enemy"} key={enemy.enemyId}>
@@ -535,11 +548,15 @@ export function InlineBossBlock({ encounters, stepProse = "", isMarked, onToggle
                             <strong>{enemy.name}</strong>
                             <span className="wt-badge">Captive ally</span>
                           </span>
-                        ) : (
+                        ) : isOptionalEncounter ? (
                           <label className="wt-inline-check-label">
                             <input type="checkbox" checked={defeated} onChange={() => onToggleMark(enemy.markId)} />
                             <strong>{enemy.name}</strong>
                           </label>
+                        ) : (
+                          <span className="wt-inline-check-label">
+                            <strong>{enemy.name}</strong>
+                          </span>
                         )}
                       </div>
                     ) : null}

@@ -1581,11 +1581,11 @@ function AteTracker({ profile, onPlatformChange, onToggle, onOpenChapter }: {
                         </label>)}
                       </fieldset>;
                     }
-                    const done = profile.marks[event.objectiveId]?.complete === true;
+                    const isForcedTutorial = event.triggerMode === "automatic" && !event.countsTowardMovieCritic;
+                    const done = !isForcedTutorial && profile.marks[event.objectiveId]?.complete === true;
                     const prerequisites = unmetObjectivePrerequisites(event.objectiveId, applicableAteObjectiveDependencies, (id) => objectiveIsComplete(profile, id));
                     const allPrerequisites = applicableAteObjectiveDependencies.filter((dependency) => dependency.dependentObjectiveId === event.objectiveId);
-                    return <label className={`ate-event-row ${done ? "is-complete" : ""}`} key={event.objectiveId}>
-                      <input type="checkbox" checked={done} onChange={() => onToggle(event.objectiveId)} />
+                    const rowCopy = <>
                       <span className="ate-event-copy"><strong>{event.title}</strong><small>{event.location} · {formatPlayerText(event.trigger)}</small>{event.triggerMode !== "unverified" && <small className="ate-trigger-mode">{event.triggerMode === "automatic" ? "Plays automatically when triggered" : event.triggerMode === "context-dependent" ? "Selectable early; plays automatically if skipped" : "Select the ATE prompt to view"}</small>}{allPrerequisites.length > 0 && <small className="ate-prerequisite-note"><strong>Prerequisites {prerequisites.length > 0 ? "not all marked" : "marked"}:</strong> {allPrerequisites.map((dependency) => {
                         const title = activeTimeEvents.find((candidate) => candidate.objectiveId === dependency.prerequisiteObjectiveId)?.title
                           ?? objectives.find((objective) => objective.id === dependency.prerequisiteObjectiveId)?.title
@@ -1593,6 +1593,13 @@ function AteTracker({ profile, onPlatformChange, onToggle, onOpenChapter }: {
                         return `${title} (${objectiveIsComplete(profile, dependency.prerequisiteObjectiveId) ? "marked" : "not marked"})`;
                       }).join("; ")}</small>}{event.note && !isInternalProvenanceNote(event.note) && formatPlayerText(event.note) && <small className="ate-event-note">{formatPlayerText(event.note)}</small>}</span>
                       <span className={`ate-event-kind ${event.countsTowardMovieCritic ? "is-eligible" : "is-tutorial"}`}>{event.countsTowardMovieCritic ? "Counts" : "Tutorial"}</span>
+                    </>;
+                    if (isForcedTutorial) {
+                      return <div className="ate-event-row is-tutorial-only" key={event.objectiveId}>{rowCopy}</div>;
+                    }
+                    return <label className={`ate-event-row ${done ? "is-complete" : ""}`} key={event.objectiveId}>
+                      <input type="checkbox" checked={done} onChange={() => onToggle(event.objectiveId)} />
+                      {rowCopy}
                     </label>;
                   })}
                   <div className="ate-group-state"><span>{objectiveIsComplete(profile, groupObjectiveId) ? "Chapter checklist complete" : "Chapter checklist open"}</span><button type="button" className="ate-group-toggle" onClick={() => onToggle(groupObjectiveId)}>{objectiveIsComplete(profile, groupObjectiveId) ? "Clear chapter checklist" : "Mark chapter checklist complete"}</button></div>
@@ -1845,8 +1852,9 @@ function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective,
     let done = 0;
     let total = 0;
     for (const sectionData of Object.values(activeInline.sections)) {
-      total += sectionData.ates.length;
-      done += sectionData.ates.filter((entry) => profile.marks[entry.markId]?.complete === true).length;
+      const trackable = sectionData.ates.filter((entry) => !(entry.triggerMode === "automatic" && !entry.countsTowardMovieCritic));
+      total += trackable.length;
+      done += trackable.filter((entry) => profile.marks[entry.markId]?.complete === true).length;
     }
     return total > 0 ? { done, total } : null;
   }, [activeInline, profile.marks]);
@@ -2215,8 +2223,13 @@ function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective,
                         const stepCheckableIds = [
                           ...linkedObjectives.map((objective) => objective!.id),
                           ...stepTreasures.map((entry) => entry.markId),
-                          ...stepAtes.map((entry) => entry.markId),
-                          ...stepBosses.flatMap((enc) => enc.enemies.map((enemy) => enemy.markId)),
+                          ...stepAtes
+                            .filter((entry) => !(entry.triggerMode === "automatic" && !entry.countsTowardMovieCritic))
+                            .map((entry) => entry.markId),
+                          ...stepBosses.flatMap((enc) => [
+                            ...(enc.optional ? enc.enemies.map((enemy) => enemy.markId) : []),
+                            ...enc.enemies.flatMap((enemy) => enemy.steals.map((steal) => steal.markId)),
+                          ]),
                           ...stepAchievementIds,
                         ];
                         const isStepComplete = stepCheckableIds.length > 0 && stepCheckableIds.every((id) => objectiveIsComplete(profile, id) || isInlineMarked(id));

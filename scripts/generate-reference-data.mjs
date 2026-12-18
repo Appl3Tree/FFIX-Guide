@@ -737,6 +737,30 @@ for (const chapterId of guideChapterSequence) {
     })
     .sort((left, right) => left.placement.order - right.placement.order);
 
+  // Only genuinely optional / avoidable bosses and fixed ambushes show a Defeated checkbox in the
+  // Walkthrough. Mandatory linear story battles keep their stats, tactics, and optional Steal
+  // checkboxes without requiring players to check off unavoidable story fights.
+  const OPTIONAL_INLINE_BOSS_ENCOUNTER_IDS = {
+    "encounter.ragtime-mouse.world-map-forest-quiz": true,
+    "encounter.burmecia.suburb.mimic-chest-1": true,
+    "encounter.burmecia.suburb.mimic-chest-2": true,
+    "encounter.burmecia.uptown.mimic-chest": true,
+    "encounter.treno.griffin-challenge": true,
+    "encounter.tantarian.disc-2-library": true,
+    "encounter.treno.catoblepas-challenge": true,
+    "encounter.tantarian.disc-3-library": true,
+    "encounter.picking-up-trail.antlion-wrong-sandpit": true,
+    "encounter.mount-gulug.red-dragon-mineshaft": true,
+    "encounter.aerial-exploration.vile-island-friendly-yan": true,
+    "encounter.treno.amdusias-challenge": true,
+    "encounter.qus-marsh.quale-99-frogs": true,
+    "encounter.treno.behemoth-challenge": true,
+    "encounter.disc4.burmecia.suburb.mimic-chest-1": true,
+    "encounter.disc4.burmecia.suburb.mimic-chest-2": true,
+    "encounter.disc4.burmecia.uptown.mimic-chest": true,
+    "encounter.memoria.hades": true,
+    "encounter.final-preparations.ozma": true,
+  };
   const INLINE_COMPONENT_ONLY_ENEMY_IDS = new Set(["enemy.sand-golem-core"]);
   const uniqueAreaEnemyIds = new Set();
   let bossCount = 0;
@@ -757,6 +781,7 @@ for (const chapterId of guideChapterSequence) {
         stepId: placement.stepId,
         title: formatPlayerLabel(encounter.title),
         kind: encounter.kind,
+        ...(OPTIONAL_INLINE_BOSS_ENCOUNTER_IDS[encounter.id] ? { optional: true } : {}),
         ...(encounter.location ? { location: formatPlayerText(encounter.location) } : {}),
         enemies: formationEnemies.map((enemy) => buildInlineEnemy(enemy, chapterId, true)),
       });
@@ -974,6 +999,8 @@ export type InlineBossEncounter = {
   stepId?: string;
   title: string;
   kind: "boss" | "fixed";
+  /** True when the player can skip or avoid this encounter. */
+  optional?: boolean;
   location?: string;
   enemies: InlineEnemyEntry[];
 };

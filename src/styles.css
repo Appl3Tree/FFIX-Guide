@@ -395,6 +395,7 @@ input:checked + .custom-check svg { opacity: 1; }
 .ate-chapter-heading .text-action { flex: 0 0 auto; }
 .ate-event-list { padding: 2px 13px; border-bottom: 1px solid #e8e6df; }
 .ate-event-row { min-height: 53px; display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; align-items: start; gap: 10px; padding: 10px 0; border-bottom: 1px solid #eeece5; cursor: pointer; }
+.ate-event-row.is-tutorial-only { grid-template-columns: minmax(0, 1fr) auto; cursor: default; }
 .ate-event-row:last-child { border-bottom: 0; }
 .ate-event-row input { width: 15px; height: 15px; margin: 2px 0 0; accent-color: #58796f; }
 .ate-event-copy { display: grid; gap: 3px; }
@@ -1369,7 +1370,9 @@ input:checked + .custom-check svg { opacity: 1; }
   .ate-access-objective-heading { align-items: flex-start; flex-direction: column; gap: 4px; }
   .ate-chapter-heading { align-items: flex-start; flex-direction: column; gap: 8px; }
   .ate-event-row { grid-template-columns: 18px minmax(0, 1fr); }
+  .ate-event-row.is-tutorial-only { grid-template-columns: minmax(0, 1fr); }
   .ate-event-status, .ate-event-kind { grid-column: 2; justify-self: start; margin-top: -4px; }
+  .ate-event-row.is-tutorial-only .ate-event-kind { grid-column: 1; }
   .ate-group-state { align-items: flex-start; flex-direction: column; }
   .page-lead { font-size: 11px; }
   .local-state { padding: 6px 8px; }
@@ -1634,6 +1637,7 @@ input:checked + .custom-check svg { opacity: 1; }
 .wt-inline-ates { border-left: 3px solid var(--teal); }
 .wt-ate-list { display: grid; gap: 6px; }
 .wt-ate-row { display: flex; align-items: flex-start; gap: 8px; padding: 7px 9px; border: 1px solid #e3e1d9; border-radius: 6px; background: var(--surface); cursor: pointer; }
+.wt-ate-row.wt-ate-info { cursor: default; }
 .wt-ate-row.done { background: #f1f7f3; border-color: #cfe0d5; }
 .wt-ate-row.done strong { text-decoration: line-through; color: #546861; }
 

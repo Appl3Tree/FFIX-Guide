@@ -299,6 +299,16 @@ test("every treasure, boss/fixed encounter, shop, synthesis hub, and ATE binds t
   assert.deepEqual(necron?.weaknesses, ["Wind and Holy"]);
   assert.deepEqual(necron?.immunities, ["Earth"]);
   assert.equal(bossCount, 90);
+  const optionalBossEncounters = Object.values(allInlineBundles)
+    .flatMap((bundle) => Object.values(bundle.sections).flatMap((section) => section.bossEncounters))
+    .filter((encounter) => encounter.optional === true);
+  assert.equal(optionalBossEncounters.length, 19);
+  const maskedManInline = allInlineBundles["disc-1.alexandria"].sections["tantalus-opening"].bossEncounters
+    .find((encounter) => encounter.encounterId === "encounter.alexandria.masked-man-opening");
+  assert.equal(maskedManInline?.optional, undefined);
+  const ozmaInline = allInlineBundles["disc-4.final-preparations"].sections["final-preparations-ozma"].bossEncounters
+    .find((encounter) => encounter.encounterId === "encounter.final-preparations.ozma");
+  assert.equal(ozmaInline?.optional, true);
   assert.equal(shopCount, 65);
   assert.equal(synthCount, 18);
   assert.equal(ateCount, 83);
