@@ -5,6 +5,7 @@ import {
   steamAchievements,
   xboxAchievements,
 } from "../data/achievements.ts";
+import { activeTimeEvents, type ActiveTimeEvent } from "../data/ates.ts";
 import type { ChapterInlineBundle, InlineRecoveryStatus } from "../data/chapterInlineTypes.ts";
 import {
   arcs,
@@ -16,10 +17,10 @@ import {
   type PlatformChoice,
 } from "../data/guide.ts";
 import { guideChapterSequence } from "../data/progression.ts";
-import { objectiveAppliesToProfile, type PlaythroughProfile } from "./progress.ts";
+import { objectiveAppliesToProfile, setMark, type PlaythroughProfile } from "./progress.ts";
 import type { PlaystyleMode } from "../lib/companionStore.ts";
 import { formatPlayerText } from "../lib/playerCopy.ts";
-import { objectiveCanonicalChapter } from "../lib/walkthroughChecklistSync.ts";
+import { applyLinkedMarkToggle, objectiveCanonicalChapter } from "../lib/walkthroughChecklistSync.ts";
 
 export type PlaystyleOption = {
   id: PlaystyleMode;
@@ -133,6 +134,120 @@ const chapterIndexById = new Map<string, number>(
 const areaById = new Map(guideAreas.map((area) => [area.id, area]));
 const arcLabelById = new Map(arcs.map((arc) => [arc.id, arc.label]));
 
+const ateByObjectiveId = new Map<string, ActiveTimeEvent>(
+  activeTimeEvents.map((event) => [event.objectiveId, event]),
+);
+const ateExclusiveSiblingsByGroupId = new Map<string, ActiveTimeEvent[]>();
+for (const event of activeTimeEvents) {
+  if (!event.exclusiveGroupId) continue;
+  const list = ateExclusiveSiblingsByGroupId.get(event.exclusiveGroupId) ?? [];
+  list.push(event);
+  ateExclusiveSiblingsByGroupId.set(event.exclusiveGroupId, list);
+}
+
+/**
+ * Returns true if `objectiveId` is marked complete directly, or if it belongs to a mutually
+ * exclusive ATE branch (`exclusiveGroupId`) where any sibling branch is marked on this save.
+ */
+export function isObjectiveOrExclusiveAteSatisfied(
+  objectiveId: string,
+  isComplete: (id: string) => boolean,
+): boolean {
+  if (isComplete(objectiveId)) return true;
+  const ate = ateByObjectiveId.get(objectiveId);
+  if (!ate?.exclusiveGroupId) return false;
+  const siblings = ateExclusiveSiblingsByGroupId.get(ate.exclusiveGroupId) ?? [];
+  return siblings.some((sibling) => isComplete(sibling.objectiveId));
+}
+
+function isAteGroupSatisfied(
+  profile: PlaythroughProfile,
+  groupObjectiveId: string,
+): boolean {
+  const groupedEvents = activeTimeEvents.filter((event) => {
+    if (event.groupObjectiveId !== groupObjectiveId) return false;
+    const objective = objectives.find((item) => item.id === event.objectiveId);
+    return !objective || objectiveAppliesToProfile(objective, profile);
+  });
+  if (groupedEvents.length === 0) return false;
+  const checkedExclusiveGroups = new Set<string>();
+  return groupedEvents.every((event) => {
+    if (!event.exclusiveGroupId) return profile.marks[event.objectiveId]?.complete === true;
+    if (checkedExclusiveGroups.has(event.exclusiveGroupId)) return true;
+    checkedExclusiveGroups.add(event.exclusiveGroupId);
+    return groupedEvents.some(
+      (candidate) =>
+        candidate.exclusiveGroupId === event.exclusiveGroupId &&
+        profile.marks[candidate.objectiveId]?.complete === true,
+    );
+  });
+}
+
+function defaultObjectiveComplete(profile: PlaythroughProfile, objectiveId: string): boolean {
+  if (isAteGroupSatisfied(profile, objectiveId)) return true;
+  return profile.marks[objectiveId]?.complete === true;
+}
+
+/**
+ * Atomically applies a batch of unchecked step marks onto `profile` (used by Focus Mode's
+ * "Complete Step & Advance" and final-step chapter advancement so cutoff gate evaluation
+ * sees the newly completed objectives synchronously).
+ */
+export function applyStepMarksToProfile(
+  profile: PlaythroughProfile,
+  markIds: readonly string[],
+  deviceId: string,
+  now = Date.now(),
+): PlaythroughProfile {
+  const uniqueIds = [...new Set(markIds)];
+  if (uniqueIds.length === 0) return profile;
+  let nextProfile = profile;
+  for (const id of uniqueIds) {
+    const alreadyDone =
+      nextProfile.marks[id]?.complete === true ||
+      isAteGroupSatisfied(nextProfile, id) ||
+      isObjectiveOrExclusiveAteSatisfied(id, (candidateId) => nextProfile.marks[candidateId]?.complete === true);
+    if (alreadyDone) continue;
+
+    // Handle chapter ATE group rollup objectives without marking both mutually exclusive branches.
+    const groupedEvents = activeTimeEvents.filter((event) => event.groupObjectiveId === id);
+    if (groupedEvents.length > 0) {
+      const handledExclusiveGroups = new Set<string>();
+      for (const groupedEvent of groupedEvents) {
+        if (groupedEvent.exclusiveGroupId) {
+          if (handledExclusiveGroups.has(groupedEvent.exclusiveGroupId)) continue;
+          handledExclusiveGroups.add(groupedEvent.exclusiveGroupId);
+          const siblings = groupedEvents.filter((c) => c.exclusiveGroupId === groupedEvent.exclusiveGroupId);
+          const existingChoice = siblings.find((c) => nextProfile.marks[c.objectiveId]?.complete === true);
+          if (!existingChoice && siblings[0]) {
+            nextProfile = setMark(nextProfile, siblings[0].objectiveId, true, deviceId, now);
+          }
+        } else if (nextProfile.marks[groupedEvent.objectiveId]?.complete !== true) {
+          nextProfile = setMark(nextProfile, groupedEvent.objectiveId, true, deviceId, now);
+        }
+      }
+      nextProfile = setMark(nextProfile, id, true, deviceId, now);
+      continue;
+    }
+
+    const ateEvent = ateByObjectiveId.get(id);
+    if (ateEvent) {
+      if (ateEvent.exclusiveGroupId) {
+        const siblings = ateExclusiveSiblingsByGroupId.get(ateEvent.exclusiveGroupId) ?? [];
+        if (siblings.some((candidate) => nextProfile.marks[candidate.objectiveId]?.complete === true)) {
+          continue;
+        }
+      }
+      nextProfile = setMark(nextProfile, id, true, deviceId, now);
+      const allGroupEventsComplete = isAteGroupSatisfied(nextProfile, ateEvent.groupObjectiveId);
+      nextProfile = setMark(nextProfile, ateEvent.groupObjectiveId, allGroupEventsComplete, deviceId, now);
+    } else {
+      nextProfile = applyLinkedMarkToggle(nextProfile, id, deviceId, now);
+    }
+  }
+  return nextProfile;
+}
+
 export function objectiveAppliesToPlaystyle(
   objective: GameObjective,
   playstyle: PlaystyleMode,
@@ -204,12 +319,26 @@ export type PlaystyleProgressSummary = {
 export function computePlaystyleProgress(
   profile: PlaythroughProfile,
   playstyle: PlaystyleMode,
-  isObjectiveComplete: (objectiveId: string) => boolean = (id) => profile.marks[id]?.complete === true,
+  isObjectiveComplete: (objectiveId: string) => boolean = (id) => defaultObjectiveComplete(profile, id),
 ): PlaystyleProgressSummary {
   const platinumPlatform = resolvePlatinumPlatform(profile.platform);
   const matching = objectives.filter((objective) => objectiveAppliesToPlaystyle(objective, playstyle, profile));
+  const seenExclusiveGroups = new Set<string>();
+  let total = 0;
   let completed = 0;
   for (const objective of matching) {
+    const ate = ateByObjectiveId.get(objective.id);
+    if (ate?.exclusiveGroupId) {
+      if (seenExclusiveGroups.has(ate.exclusiveGroupId)) continue;
+      seenExclusiveGroups.add(ate.exclusiveGroupId);
+      total += 1;
+      const siblings = ateExclusiveSiblingsByGroupId.get(ate.exclusiveGroupId) ?? [ate];
+      if (siblings.some((sibling) => isObjectiveComplete(sibling.objectiveId))) {
+        completed += 1;
+      }
+      continue;
+    }
+    total += 1;
     if (isObjectiveComplete(objective.id)) completed += 1;
   }
   const applicableProtectedIds = new Set<string>();
@@ -220,9 +349,10 @@ export function computePlaystyleProgress(
   }
   let permanentMissablesCompleted = 0;
   for (const objectiveId of applicableProtectedIds) {
-    if (isObjectiveComplete(objectiveId)) permanentMissablesCompleted += 1;
+    if (isObjectiveOrExclusiveAteSatisfied(objectiveId, isObjectiveComplete)) {
+      permanentMissablesCompleted += 1;
+    }
   }
-  const total = matching.length;
   const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
   return {
     playstyle,
@@ -249,7 +379,7 @@ export type NextMissableCutoffInfo = {
 export function findNextMissableCutoff(
   profile: PlaythroughProfile,
   referenceChapterId: string | null = profile.currentAreaId,
-  isObjectiveComplete: (objectiveId: string) => boolean = (id) => profile.marks[id]?.complete === true,
+  isObjectiveComplete: (objectiveId: string) => boolean = (id) => defaultObjectiveComplete(profile, id),
 ): NextMissableCutoffInfo | null {
   const refIndex = referenceChapterId ? (chapterIndexById.get(referenceChapterId) ?? -1) : -1;
 
@@ -385,7 +515,7 @@ export function computeChapterCutoffGate({
   profile,
   playstyle,
   inlineBundle,
-  isObjectiveComplete = (id) => profile.marks[id]?.complete === true,
+  isObjectiveComplete = (id) => defaultObjectiveComplete(profile, id),
   isInlineMarked = (markId) => profile.marks[markId]?.complete === true,
 }: {
   chapterId: string;
@@ -460,6 +590,30 @@ export function computeChapterCutoffGate({
         for (const ate of sectionData.ates) {
           const isForcedTutorial = ate.triggerMode === "automatic" && !ate.countsTowardMovieCritic;
           if (isForcedTutorial) continue;
+          const ateRecord = ateByObjectiveId.get(ate.markId);
+          if (ateRecord?.exclusiveGroupId) {
+            const siblings = ateExclusiveSiblingsByGroupId.get(ateRecord.exclusiveGroupId) ?? [ateRecord];
+            if (siblings.some((sibling) => seenIds.has(sibling.objectiveId))) continue;
+            const chosenSibling = siblings.find(
+              (sibling) => isInlineMarked(sibling.objectiveId) || isObjectiveComplete(sibling.objectiveId),
+            );
+            const branchNames = siblings.map((sibling) => sibling.title).join(" or ");
+            const targetId = chosenSibling?.objectiveId ?? ate.markId;
+            addItem({
+              id: targetId,
+              label: `ATE Branch (choose 1): ${branchNames}`,
+              kind: "ate",
+              completed: Boolean(chosenSibling),
+              recoveryStatus: "permanent",
+              sectionId,
+              stepId: ate.stepId,
+              detail: chosenSibling
+                ? `Recorded branch: ${chosenSibling.title}`
+                : "Mutually exclusive single-save ATE branch — mark whichever scene you watch.",
+            });
+            for (const sibling of siblings) seenIds.add(sibling.objectiveId);
+            continue;
+          }
           addItem({
             id: ate.markId,
             label: `ATE: ${ate.title}`,
@@ -501,7 +655,27 @@ export function computeChapterCutoffGate({
     if (!objectiveAppliesToPlaystyle(objective, playstyle, profile)) continue;
     if (seenIds.has(objective.id)) continue;
 
-    // Avoid duplicating individual ATE scene objectives already added via inline ATEs
+    const ateRecord = ateByObjectiveId.get(objective.id);
+    if (ateRecord?.exclusiveGroupId) {
+      const siblings = ateExclusiveSiblingsByGroupId.get(ateRecord.exclusiveGroupId) ?? [ateRecord];
+      if (siblings.some((sibling) => seenIds.has(sibling.objectiveId))) continue;
+      const chosenSibling = siblings.find(
+        (sibling) => isInlineMarked(sibling.objectiveId) || isObjectiveComplete(sibling.objectiveId),
+      );
+      addItem({
+        id: chosenSibling?.objectiveId ?? objective.id,
+        label: `ATE Branch (choose 1): ${siblings.map((sibling) => sibling.title).join(" or ")}`,
+        kind: "ate",
+        completed: Boolean(chosenSibling),
+        recoveryStatus: "permanent",
+        detail: chosenSibling
+          ? `Recorded branch: ${chosenSibling.title}`
+          : "Mutually exclusive single-save ATE branch — mark whichever scene you watch.",
+      });
+      for (const sibling of siblings) seenIds.add(sibling.objectiveId);
+      continue;
+    }
+
     const linkedMissables = missableRecordsByObjectiveId.get(objective.id) ?? [];
     const recoveryStatus: InlineRecoveryStatus = linkedMissables.some(
       (record) => missableRecoveryStatus(record) === "permanent",

@@ -20,6 +20,10 @@ function cspHtmlPlugin(isDev: boolean, isEmulator: boolean, authDomain?: string)
     ...(isDev ? ["'unsafe-inline'"] : []),
     "https://apis.google.com",
   ].join(" ");
+  const styleSrc = [
+    "'self'",
+    ...(isDev ? ["'unsafe-inline'"] : []),
+  ].join(" ");
   const connectSrc = [
     "'self'",
     ...(isDev ? ["ws://localhost:*", "ws://127.0.0.1:*"] : []),
@@ -34,7 +38,7 @@ function cspHtmlPlugin(isDev: boolean, isEmulator: boolean, authDomain?: string)
   const csp = [
     "default-src 'self'",
     `script-src ${scriptSrc}`,
-    "style-src 'self'",
+    `style-src ${styleSrc}`,
     "font-src 'self'",
     "img-src 'self' data:",
     `connect-src ${connectSrc}`,

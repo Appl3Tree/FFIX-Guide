@@ -8,9 +8,11 @@ import {
   parseCompanionState,
 } from "../src/lib/companionStore.ts";
 import {
+  applyStepMarksToProfile,
   computeChapterCutoffGate,
   computePlaystyleProgress,
   findNextMissableCutoff,
+  isObjectiveOrExclusiveAteSatisfied,
   isProtectedCutoffRecord,
   objectiveAppliesToPlaystyle,
 } from "../src/domain/companion.ts";
@@ -347,6 +349,150 @@ test("Beatrix #3 (5,709 HP) / Ralvuimago (3,352 HP), Boss Quick-Cards, Final Sho
   assert.equal(tinArmor?.recoveryStatus, "permanent");
   assert.equal(saveTheQueen?.isSynthLocked, true);
   assert.equal(saveTheQueen?.recoveryStatus, "permanent");
+
+  // Gil & non-Namingway card field pickups must be recoverable; Namingway Card stays permanent
+  const alexPickups = Object.values(chapterInlineDisc1["disc-1.alexandria"].sections).flatMap((s) => s.treasures);
+  const gil47 = alexPickups.find((entry) => entry.itemName === "47 Gil");
+  const zombieCard = alexPickups.find((entry) => entry.itemName === "Zombie Card");
+  assert.equal(gil47?.recoveryStatus, "recoverable", "Gil pickups are infinitely farmable and must not show Permanent");
+  assert.equal(zombieCard?.recoveryStatus, "recoverable", "Non-Namingway cards remain winnable on Disc IV");
+
+  const desertPickups = Object.values(chapterInlineDisc3["disc-3.desert-palace"].sections).flatMap((s) => s.treasures);
+  const namingwayCard = desertPickups.find((entry) => entry.itemName === "Namingway Card");
+  assert.equal(namingwayCard?.recoveryStatus, "permanent", "Namingway Card must remain Permanent — Gone Forever");
+
+  // Permanently missable synth-base items & recipes requiring them must stay permanent
+  const lindblumShops = Object.values(chapterInlineDisc1["disc-1.lindblum"].sections).flatMap((s) => s.shops);
+  const javelinShop = lindblumShops.flatMap((s) => s.items).find((item) => item.itemId === "game-item.javelin");
+  assert.equal(javelinShop?.recoveryStatus, "permanent");
+  const trenoShops = Object.values(chapterInlineDisc2["disc-2.treno"].sections).flatMap((s) => s.shops);
+  const airRacketShop = trenoShops.flatMap((s) => s.items).find((item) => item.itemId === "game-item.air-racket");
+  assert.equal(airRacketShop?.recoveryStatus, "permanent");
+  const returnLindblumShops = Object.values(chapterInlineDisc2["disc-2.return-to-lindblum"].sections).flatMap((s) => s.shops);
+  const chainMailShop = returnLindblumShops.flatMap((s) => s.items).find((item) => item.itemId === "game-item.chain-mail");
+  assert.equal(chainMailShop?.recoveryStatus, "permanent");
+
+  // Black Mage Village Disc III final stock in disc-3.picking-up-the-trail must label Pre-Shimmering Island
+  const bmvDisc3Shops = Object.values(chapterInlineDisc3["disc-3.picking-up-the-trail"].sections).flatMap((s) => s.shops);
+  const bmvItems = bmvDisc3Shops.flatMap((s) => s.items);
+  for (const itemId of ["game-item.bandana", "game-item.chain-plate", "game-item.leather-plate"]) {
+    const entry = bmvItems.find((item) => item.itemId === itemId);
+    assert.equal(entry?.isFinalShop, true, `${itemId} must be flagged isFinalShop in disc-3.picking-up-the-trail`);
+    assert.equal(entry?.cutoffLabel, "Pre-Shimmering Island");
+    assert.equal(entry?.recoveryStatus, "permanent");
+  }
+});
+
+test("mutually exclusive Vivi Treno ATEs fold into a single slot for gate release, Focus Mode, and 100% completion", () => {
+  const lib = createDefaultLibrary(100);
+  let profile = { ...lib.profiles[0], platform: "steam", currentAreaId: "disc-3.card-tournament" };
+  const tournamentInline = chapterInlineDisc3["disc-3.card-tournament"];
+
+  const initialGate = computeChapterCutoffGate({
+    chapterId: "disc-3.card-tournament",
+    profile,
+    playstyle: "100%",
+    inlineBundle: tournamentInline,
+  });
+
+  // Both exclusive siblings must fold into exactly ONE ATE Branch slot in the gate
+  const viviBranchItems = initialGate.remainingItems.filter(
+    (item) => item.id === "ate.treno-hippos-prize" || item.id === "ate.treno-home-sweet-home",
+  );
+  assert.equal(viviBranchItems.length, 1, "mutually exclusive Vivi ATEs must fold into one gate slot");
+
+  // Complete every chapter gate item using ONLY ate.treno-hippos-prize (never ate.treno-home-sweet-home)
+  for (const item of initialGate.remainingItems) {
+    if (item.id === "ate.treno-home-sweet-home") {
+      profile = applyStepMarksToProfile(profile, ["ate.treno-hippos-prize"], lib.deviceId, 200);
+    } else {
+      profile = applyStepMarksToProfile(profile, [item.id], lib.deviceId, 200);
+    }
+  }
+  assert.equal(profile.marks["ate.treno-hippos-prize"]?.complete, true);
+  assert.notEqual(profile.marks["ate.treno-home-sweet-home"]?.complete, true);
+
+  // Unchosen sibling step must register as satisfied and never overwrite the chosen branch
+  assert.equal(
+    isObjectiveOrExclusiveAteSatisfied("ate.treno-home-sweet-home", (id) => profile.marks[id]?.complete === true),
+    true,
+  );
+  const afterUnchosenAttempt = applyStepMarksToProfile(profile, ["ate.treno-home-sweet-home"], lib.deviceId, 250);
+  assert.notEqual(afterUnchosenAttempt.marks["ate.treno-home-sweet-home"]?.complete, true);
+
+  // Card Tournament Pre-Cutoff Gate MUST reach Safe to Advance (0 Remaining) on a single save!
+  const clearedTournamentGate = computeChapterCutoffGate({
+    chapterId: "disc-3.card-tournament",
+    profile,
+    playstyle: "100%",
+    inlineBundle: tournamentInline,
+  });
+  assert.equal(clearedTournamentGate.safeToAdvance, true);
+  assert.equal(clearedTournamentGate.remainingItems.length, 0);
+
+  // Single-save completion across story, platinum, and 100% must reach 100% with only one Vivi branch marked
+  let fullProfile = { ...lib.profiles[0], platform: "steam" };
+  for (const objective of objectives) {
+    if (objective.mandatoryStory || objective.proseOnly) continue;
+    if (objective.id === "ate.treno-home-sweet-home") continue;
+    fullProfile = setMark(fullProfile, objective.id, true, lib.deviceId, 300);
+  }
+  for (const mode of ["story", "platinum", "100%"]) {
+    const summary = computePlaystyleProgress(fullProfile, mode);
+    assert.equal(summary.completed, summary.total, `Expected single-save ${mode} completion to reach total (${summary.completed}/${summary.total})`);
+    assert.equal(summary.percent, 100, `Expected single-save ${mode} completion to reach 100%`);
+  }
+});
+
+test("applying final-step marks synchronously clears cutoffWarningsForAdvance on chapter transition", () => {
+  const lib = createDefaultLibrary(100);
+  let profile = { ...lib.profiles[0], currentAreaId: "disc-3.preparing-to-leave" };
+  // Complete every Shimmering Island cutoff EXCEPT Octagon Rod & Hamelin (simulated as remaining on the final step)
+  const initialWarnings = cutoffWarningsForAdvance(
+    missables,
+    "disc-3.preparing-to-leave",
+    "disc-3.portal-to-another-world",
+    guideChapterSequence,
+    (id) => profile.marks[id]?.complete === true,
+    () => false,
+  );
+  for (const record of initialWarnings) {
+    if (
+      record.objectiveId === "disc-3.lost-continent.octagon-rod" ||
+      record.objectiveId === "disc-3.lost-continent.hamelin-jewel"
+    ) {
+      continue;
+    }
+    profile = setMark(profile, record.objectiveId, true, lib.deviceId, 200);
+  }
+
+  // Before applying final step marks, both warnings are still open
+  const beforeFinalStep = cutoffWarningsForAdvance(
+    missables,
+    "disc-3.preparing-to-leave",
+    "disc-3.portal-to-another-world",
+    guideChapterSequence,
+    (id) => profile.marks[id]?.complete === true,
+    () => false,
+  );
+  assert.equal(beforeFinalStep.length, 2);
+
+  // Applying final-step marks synchronously produces a postProfile with 0 gate warnings
+  const postProfile = applyStepMarksToProfile(
+    profile,
+    ["disc-3.lost-continent.octagon-rod", "disc-3.lost-continent.hamelin-jewel"],
+    lib.deviceId,
+    400,
+  );
+  const afterFinalStep = cutoffWarningsForAdvance(
+    missables,
+    "disc-3.preparing-to-leave",
+    "disc-3.portal-to-another-world",
+    guideChapterSequence,
+    (id) => postProfile.marks[id]?.complete === true,
+    () => false,
+  );
+  assert.equal(afterFinalStep.length, 0);
 });
 
 test("index.html and public/theme-init.js enforce strict CSP with zero inline scripts or style mutations", () => {

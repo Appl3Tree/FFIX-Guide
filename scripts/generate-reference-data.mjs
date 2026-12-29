@@ -402,11 +402,24 @@ for (const group of shopReferenceGroups) {
 const confirmedShopMethods = new Set(["shop", "mogshop", "moogle-shop", "auction"]);
 const confirmedLastShopChapterByItemId = new Map();
 const hasDisc4RecoveryPathByItemId = new Set();
+const disc4SynthResultItemIds = new Set();
 const nonSynthConfirmedItemIds = new Set();
 for (const path of itemAcquisitionPaths) {
   if (path.method === "shop-candidate") continue;
-  if (path.method !== "synthesis") nonSynthConfirmedItemIds.add(path.itemId);
-  if (path.chapterId.startsWith("disc-4.") || path.availability === "permanent" || path.availability === "repeatable") {
+  if (path.method === "synthesis") {
+    if (path.chapterId.startsWith("disc-4.")) {
+      disc4SynthResultItemIds.add(path.itemId);
+    }
+    continue;
+  }
+  nonSynthConfirmedItemIds.add(path.itemId);
+  // True Disc IV recoverability: direct Disc IV acquisition paths, Chocographs (all 24 stay open
+  // on Disc IV), or persistent Treno Auction House listings (never pre-Disc-4 repeatable dungeon loot).
+  const openOnDisc4 =
+    path.chapterId.startsWith("disc-4.") ||
+    path.method === "chocograph" ||
+    (path.method === "auction" && path.availability !== "limited-window" && path.availability !== "one-time");
+  if (openOnDisc4) {
     hasDisc4RecoveryPathByItemId.add(path.itemId);
   }
   if (confirmedShopMethods.has(path.method)) {
@@ -414,6 +427,24 @@ for (const path of itemAcquisitionPaths) {
     const prev = confirmedLastShopChapterByItemId.get(path.itemId);
     if (!prev || idx > prev.idx) {
       confirmedLastShopChapterByItemId.set(path.itemId, { idx, chapterId: path.chapterId });
+    }
+  }
+}
+// Iterative fixed-point for Disc IV synthesis: a synthesis result is only recoverable on Disc IV
+// if a Disc IV synthesis hub offers it AND every required ingredient is itself recoverable on Disc IV
+// (excluding the unique one-copy Hammer).
+let recoveryFixedPointChanged = true;
+while (recoveryFixedPointChanged) {
+  recoveryFixedPointChanged = false;
+  for (const recipe of synthesisRecipes) {
+    if (hasDisc4RecoveryPathByItemId.has(recipe.resultItemId)) continue;
+    if (!disc4SynthResultItemIds.has(recipe.resultItemId) && !recipe.chapterId.startsWith("disc-4.")) continue;
+    const allIngredientsRecoverable = recipe.ingredients.every(
+      (ingredient) => ingredient.itemId !== "game-item.hammer" && hasDisc4RecoveryPathByItemId.has(ingredient.itemId),
+    );
+    if (allIngredientsRecoverable) {
+      hasDisc4RecoveryPathByItemId.add(recipe.resultItemId);
+      recoveryFixedPointChanged = true;
     }
   }
 }
@@ -470,13 +501,17 @@ const SHOP_CUTOFF_LABELS_BY_CHAPTER = {
   "disc-2.treno": "Before Gargan Roo",
   "disc-2.cleyra": "Before Cleyra falls",
   "disc-2.return-to-lindblum": "Before Outer Continent",
+  "disc-2.journey-to-outer-continent": "Before exiting Fossil Roo",
   "disc-2.outer-continent": "Pre-Shimmering Island",
+  "disc-3.the-home-front": "Before Bahamut attacks",
   "disc-3.on-the-high-seas": "Pre-Desert Palace",
+  "disc-3.picking-up-the-trail": "Pre-Shimmering Island",
   "disc-3.forgotten-continent": "Before Gulug Stone",
   "disc-3.desert-palace": "Pre-Shimmering Island",
   "disc-3.lost-continent": "Pre-Shimmering Island",
   "disc-3.aerial-exploration": "Pre-Shimmering Island",
   "disc-3.portal-to-another-world": "Leaving Terra",
+  "disc-4.return-to-gaia": "Before Final Battle",
 };
 
 const firstChapterBySynthRecipeId = new Map();
@@ -848,7 +883,18 @@ for (const chapterId of guideChapterSequence) {
           method: pickup.method,
           availability: pickup.availability,
           ...(pickup.availability === "one-time" || pickup.availability === "limited-window"
-            ? { recoveryStatus: pickup.itemId && hasDisc4RecoveryPathByItemId.has(pickup.itemId) ? "recoverable" : "permanent" }
+            ? {
+                recoveryStatus:
+                  pickup.method === "gil"
+                    ? "recoverable"
+                    : pickup.method === "card"
+                      ? (pickup.itemId === "game-item.namingway-card" || /namingway/i.test(pickup.itemName)
+                          ? "permanent"
+                          : "recoverable")
+                      : (pickup.itemId && hasDisc4RecoveryPathByItemId.has(pickup.itemId)
+                          ? "recoverable"
+                          : "permanent"),
+              }
             : {}),
           ...(pickup.quantity !== undefined ? { quantity: pickup.quantity } : {}),
           location: pickup.location,

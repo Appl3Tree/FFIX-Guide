@@ -108,10 +108,12 @@ import { useCloudSync } from "./hooks/useCloudSync.ts";
 import { useCompanion } from "./hooks/useCompanion.ts";
 import { useWakeLock, type WakeLockResult } from "./hooks/useWakeLock.ts";
 import {
+  applyStepMarksToProfile,
   computeChapterCutoffGate,
   computePlaystyleProgress,
   findNextMissableCutoff,
   formatCompanionChapterLabel,
+  isObjectiveOrExclusiveAteSatisfied,
   missableRecoveryStatus,
   type NextMissableCutoffInfo,
   type PlaystyleProgressSummary,
@@ -513,40 +515,72 @@ function App() {
     }));
   };
 
-  const requestCurrentAreaChange = (targetAreaId: string | null, options?: { openOnAdvance?: boolean }) => {
+  const requestCurrentAreaChange = (
+    targetAreaId: string | null,
+    options?: { openOnAdvance?: boolean; preCompleteMarkIds?: readonly string[] },
+  ) => {
+    const preCompleteMarkIds = options?.preCompleteMarkIds ?? [];
+    const now = Date.now();
+    const postProfile = preCompleteMarkIds.length > 0
+      ? applyStepMarksToProfile(activeProfile, preCompleteMarkIds, library.deviceId, now)
+      : activeProfile;
+
+    const commitProfileWithArea = (nextAreaId: string | null) => {
+      setLibrary((current) => ({
+        ...current,
+        profiles: current.profiles.map((profile) => {
+          if (profile.id !== activeProfile.id) return profile;
+          const marked = preCompleteMarkIds.length > 0
+            ? applyStepMarksToProfile(profile, preCompleteMarkIds, current.deviceId, now)
+            : profile;
+          return { ...marked, currentAreaId: nextAreaId, updatedAt: now };
+        }),
+      }));
+    };
+
     if (!targetAreaId) {
-      updateProfile({ currentAreaId: null });
+      commitProfileWithArea(null);
       return;
     }
     const targetIndex = guideChapterSequence.indexOf(targetAreaId);
-    const currentAreaId = activeProfile.currentAreaId;
+    const currentAreaId = postProfile.currentAreaId;
     // If the player has not set a current area yet and advances past Chapter 1
     // (e.g., clicking "Start Walkthrough: Alexandria" then "Continue to Evil Forest"),
     // treat Chapter 1 as the starting area so Alexandria's one-way cutoff warnings still fire.
     const effectiveCurrentAreaId = currentAreaId ?? (targetIndex > 0 ? guideChapterSequence[0] : null);
     if (!effectiveCurrentAreaId) {
-      updateProfile({ currentAreaId: targetAreaId });
+      commitProfileWithArea(targetAreaId);
       if (options?.openOnAdvance) openChapter(targetAreaId);
       return;
     }
     const currentIndex = guideChapterSequence.indexOf(effectiveCurrentAreaId);
     if (targetIndex <= currentIndex || currentIndex < 0 || targetIndex < 0) {
-      updateProfile({ currentAreaId: targetAreaId });
+      commitProfileWithArea(targetAreaId);
       if (options?.openOnAdvance) openChapter(targetAreaId);
       return;
     }
     const gateRecords = cutoffWarningsForAdvance(
-      applicableMissables(activeProfile),
+      applicableMissables(postProfile),
       effectiveCurrentAreaId,
       targetAreaId,
       guideChapterSequence,
-      (objectiveId) => objectiveIsComplete(activeProfile, objectiveId),
-      (warningId) => activeProfile.acknowledgedWarnings[warningId]?.complete === true,
+      (objectiveId) => objectiveIsComplete(postProfile, objectiveId),
+      (warningId) => postProfile.acknowledgedWarnings[warningId]?.complete === true,
     );
     if (gateRecords.length > 0) {
+      if (preCompleteMarkIds.length > 0) {
+        setLibrary((current) => ({
+          ...current,
+          profiles: current.profiles.map((profile) => (
+            profile.id === activeProfile.id
+              ? applyStepMarksToProfile(profile, preCompleteMarkIds, current.deviceId, now)
+              : profile
+          )),
+        }));
+      }
       setPendingGateReview({ profileId: activeProfile.id, targetAreaId, records: gateRecords, openOnConfirm: options?.openOnAdvance });
     } else {
-      updateProfile({ currentAreaId: targetAreaId });
+      commitProfileWithArea(targetAreaId);
       if (options?.openOnAdvance) openChapter(targetAreaId);
     }
   };
@@ -683,33 +717,15 @@ function App() {
   };
 
   const completeStepMarks = (markIds: string[]) => {
-    const uniqueIds = [...new Set(markIds)];
-    if (uniqueIds.length === 0) return;
+    if (markIds.length === 0) return;
+    const now = Date.now();
     setLibrary((current) => ({
       ...current,
-      profiles: current.profiles.map((profile) => {
-        if (profile.id !== activeProfile.id) return profile;
-        const now = Date.now();
-        let nextProfile = profile;
-        for (const id of uniqueIds) {
-          if (objectiveIsComplete(nextProfile, id) || nextProfile.marks[id]?.complete === true) continue;
-          const ateEvent = activeTimeEvents.find((item) => item.objectiveId === id);
-          if (ateEvent) {
-            if (ateEvent.exclusiveGroupId) {
-              const hasBranchSelected = activeTimeEvents.some(
-                (candidate) => candidate.exclusiveGroupId === ateEvent.exclusiveGroupId && nextProfile.marks[candidate.objectiveId]?.complete === true,
-              );
-              if (hasBranchSelected) continue;
-            }
-            nextProfile = setMark(nextProfile, id, true, current.deviceId, now);
-            const allGroupEventsComplete = ateGroupIsComplete(nextProfile, ateEvent.groupObjectiveId);
-            nextProfile = setMark(nextProfile, ateEvent.groupObjectiveId, allGroupEventsComplete, current.deviceId, now);
-          } else {
-            nextProfile = applyLinkedMarkToggle(nextProfile, id, current.deviceId, now);
-          }
-        }
-        return nextProfile;
-      }),
+      profiles: current.profiles.map((profile) => (
+        profile.id === activeProfile.id
+          ? applyStepMarksToProfile(profile, markIds, current.deviceId, now)
+          : profile
+      )),
     }));
   };
 
@@ -909,7 +925,9 @@ function App() {
             onToggleObjective={toggleObjective}
             onCompleteStepMarks={completeStepMarks}
             onSetCurrentArea={requestCurrentAreaChange}
-            onAdvanceToNextChapter={(nextId) => requestCurrentAreaChange(nextId, { openOnAdvance: true })}
+            onAdvanceToNextChapter={(nextId, preCompleteMarkIds) =>
+              requestCurrentAreaChange(nextId, { openOnAdvance: true, preCompleteMarkIds })
+            }
             onPeekItem={setQuickPeekItem}
             onAcknowledgeWarning={acknowledgeWarning}
           />}
@@ -1892,7 +1910,7 @@ function Walkthrough({
   onToggleObjective: (id: string) => void;
   onCompleteStepMarks: (markIds: string[]) => void;
   onSetCurrentArea: (areaId: string) => void;
-  onAdvanceToNextChapter: (nextChapterId: string) => void;
+  onAdvanceToNextChapter: (nextChapterId: string, preCompleteMarkIds?: readonly string[]) => void;
   onPeekItem: (itemName: string) => void;
   onAcknowledgeWarning: (warningId: string) => void;
 }) {
@@ -2006,10 +2024,23 @@ function Walkthrough({
     if (!activeInline) return null;
     let done = 0;
     let total = 0;
+    const seenExclusiveGroups = new Set<string>();
     for (const sectionData of Object.values(activeInline.sections)) {
       const trackable = sectionData.ates.filter((entry) => !(entry.triggerMode === "automatic" && !entry.countsTowardMovieCritic));
-      total += trackable.length;
-      done += trackable.filter((entry) => profile.marks[entry.markId]?.complete === true).length;
+      for (const entry of trackable) {
+        const ateRecord = activeTimeEvents.find((item) => item.objectiveId === entry.markId);
+        if (ateRecord?.exclusiveGroupId) {
+          if (seenExclusiveGroups.has(ateRecord.exclusiveGroupId)) continue;
+          seenExclusiveGroups.add(ateRecord.exclusiveGroupId);
+          total += 1;
+          if (isObjectiveOrExclusiveAteSatisfied(entry.markId, (id) => profile.marks[id]?.complete === true)) {
+            done += 1;
+          }
+          continue;
+        }
+        total += 1;
+        if (profile.marks[entry.markId]?.complete === true) done += 1;
+      }
     }
     return total > 0 ? { done, total } : null;
   }, [activeInline, profile.marks]);
@@ -2221,7 +2252,12 @@ function Walkthrough({
       ]),
       ...stepAchievementIds,
     ];
-    const isStepComplete = stepCheckableIds.length > 0 && stepCheckableIds.every((id) => objectiveIsComplete(profile, id) || isInlineMarked(id));
+    const isMarkSatisfied = (id: string) =>
+      isObjectiveOrExclusiveAteSatisfied(
+        id,
+        (candidateId) => objectiveIsComplete(profile, candidateId) || isInlineMarked(candidateId),
+      );
+    const isStepComplete = stepCheckableIds.length > 0 && stepCheckableIds.every(isMarkSatisfied);
     return {
       detailText,
       stepTreasures,
@@ -2253,7 +2289,12 @@ function Walkthrough({
         ...stepTreasures.map((entry) => entry.markId),
         ...stepAtes.map((entry) => entry.markId),
       ];
-      return ids.length > 0 && ids.some((id) => !objectiveIsComplete(profile, id) && profile.marks[id]?.complete !== true);
+      return ids.length > 0 && ids.some(
+        (id) => !isObjectiveOrExclusiveAteSatisfied(
+          id,
+          (candidateId) => objectiveIsComplete(profile, candidateId) || profile.marks[candidateId]?.complete === true,
+        ),
+      );
     });
     return firstOpen >= 0 ? firstOpen : 0;
   }, [flattenedChapterSteps, focusedStepId, activeInline, targetStepIdByObjective, profile]);
@@ -2511,14 +2552,19 @@ function Walkthrough({
               };
               const handleCompleteAndAdvance = () => {
                 const unchecked = meta.stepCheckableIds.filter(
-                  (id) => !objectiveIsComplete(profile, id) && !isInlineMarked(id),
+                  (id) => !isObjectiveOrExclusiveAteSatisfied(
+                    id,
+                    (candidateId) => objectiveIsComplete(profile, candidateId) || isInlineMarked(candidateId),
+                  ),
                 );
-                if (unchecked.length > 0) onCompleteStepMarks(unchecked);
                 if (hasNextStep) {
+                  if (unchecked.length > 0) onCompleteStepMarks(unchecked);
                   setFocusedStepId(flattenedChapterSteps[resolvedFocusIndex + 1].step.id);
                 } else if (nextArea) {
                   setFocusedStepId(null);
-                  onAdvanceToNextChapter(nextArea.id);
+                  onAdvanceToNextChapter(nextArea.id, unchecked);
+                } else if (unchecked.length > 0) {
+                  onCompleteStepMarks(unchecked);
                 }
               };
               return (
@@ -2748,7 +2794,12 @@ function Walkthrough({
                           ]),
                           ...stepAchievementIds,
                         ];
-                        const isStepComplete = stepCheckableIds.length > 0 && stepCheckableIds.every((id) => objectiveIsComplete(profile, id) || isInlineMarked(id));
+                        const isStepComplete = stepCheckableIds.length > 0 && stepCheckableIds.every(
+                          (id) => isObjectiveOrExclusiveAteSatisfied(
+                            id,
+                            (candidateId) => objectiveIsComplete(profile, candidateId) || isInlineMarked(candidateId),
+                          ),
+                        );
                         if (hideCompletedSteps && isStepComplete) return null;
                         const isHighlighted = highlightedTargetId === `step-${step.id}`;
                         return <li className={`walkthrough-step step-${step.kind}${isHighlighted ? " wt-jump-highlight" : ""}`} key={step.id} id={`step-${step.id}`}>
