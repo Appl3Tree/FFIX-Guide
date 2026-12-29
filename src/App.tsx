@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import {
   AlertTriangle,
   ArrowDownToLine,
@@ -390,11 +390,22 @@ function App() {
     return () => window.removeEventListener("hashchange", handleHash);
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (mainColumnRef.current) mainColumnRef.current.inert = mobileNavOpen;
     if (mobileNavOpen) {
-      mobileCloseButtonRef.current?.focus();
-      return;
+      const closeButton = mobileCloseButtonRef.current;
+      if (closeButton) {
+        void closeButton.offsetWidth;
+        closeButton.focus();
+      }
+      const handleDrawerEscape = (event: KeyboardEvent) => {
+        if (event.key !== "Escape") return;
+        event.preventDefault();
+        mobileCloseFocusTargetRef.current = "menu";
+        setMobileNavOpen(false);
+      };
+      window.addEventListener("keydown", handleDrawerEscape);
+      return () => window.removeEventListener("keydown", handleDrawerEscape);
     }
     const target = mobileCloseFocusTargetRef.current;
     mobileCloseFocusTargetRef.current = null;
