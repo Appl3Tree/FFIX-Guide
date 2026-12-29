@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ChangeEvent 
 import {
   AlertTriangle,
   ArrowDownToLine,
+  ArrowLeft,
   ArrowUp,
   ArrowUpFromLine,
   BookOpen,
@@ -725,7 +726,13 @@ function App() {
           >
             {mobileNavOpen ? <X size={19} /> : <Menu size={19} />}
           </button>
-          <div className="breadcrumb"><span>FFIX GUIDE</span><span className="slash">/</span><strong>{navItems.find((item) => item.id === view)?.label}</strong></div>
+          <div className="topbar-location">
+            <a className="all-guides-link" href="https://appl3tree.github.io/FF-Guides/">
+              <ArrowLeft size={14} aria-hidden="true" />
+              All Guides
+            </a>
+            <div className="breadcrumb"><span>FFIX GUIDE</span><span className="slash">/</span><strong>{navItems.find((item) => item.id === view)?.label}</strong></div>
+          </div>
           <div className="topbar-tools">
             <div className="search-wrap">
               <button
