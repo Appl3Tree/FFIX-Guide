@@ -105,6 +105,23 @@ import {
 import { unmetObjectivePrerequisites } from "./domain/progression";
 import { cutoffWarningsForAdvance } from "./domain/missableGate";
 import { useCloudSync } from "./hooks/useCloudSync.ts";
+import { useCompanion } from "./hooks/useCompanion.ts";
+import { useWakeLock, type WakeLockResult } from "./hooks/useWakeLock.ts";
+import {
+  computeChapterCutoffGate,
+  computePlaystyleProgress,
+  findNextMissableCutoff,
+  formatCompanionChapterLabel,
+  missableRecoveryStatus,
+  type NextMissableCutoffInfo,
+  type PlaystyleProgressSummary,
+} from "./domain/companion.ts";
+import type { PlaystyleMode } from "./lib/companionStore.ts";
+import {
+  PlaystyleModeBar,
+  PreCutoffGateBanner,
+  WalkthroughCompanionStrip,
+} from "./components/WalkthroughCompanion.tsx";
 import { platformLabels, platformOptions } from "./domain/platform";
 import { loadWalkthroughArc } from "./data/walkthroughLoaders.ts";
 
@@ -289,6 +306,15 @@ function App() {
   const mainColumnRef = useRef<HTMLDivElement>(null);
   const mobileCloseFocusTargetRef = useRef<"menu" | "main" | null>(null);
   const sync = useCloudSync(library, setLibrary);
+  const {
+    state: companionState,
+    setPlaystyle,
+    toggleFocusMode,
+    publishTelemetry,
+  } = useCompanion();
+  const [wakeLockEnabled, setWakeLockEnabled] = useState(false);
+  const wakeLock = useWakeLock(wakeLockEnabled);
+  const [activeWalkthroughLocation, setActiveWalkthroughLocation] = useState<{ chapterId: string; sectionTitle?: string } | null>(null);
   const [view, setView] = useState<View>(() => readView());
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [profileName, setProfileName] = useState("");
@@ -309,6 +335,35 @@ function App() {
 
   const activeProfile = library.profiles.find((profile) => profile.id === library.selectedProfileId) ?? library.profiles[0];
   const isNewProfileNameDuplicate = Boolean(profileName.trim()) && !isProfileNameAvailable(library, profileName);
+
+  const playstyleProgress = useMemo(
+    () => computePlaystyleProgress(activeProfile, companionState.playstyle, (id) => objectiveIsComplete(activeProfile, id)),
+    [activeProfile, companionState.playstyle],
+  );
+  const telemetryChapterId = view === "walkthrough"
+    ? (activeWalkthroughLocation?.chapterId ?? activeProfile.currentAreaId ?? guideAreas[0].id)
+    : (activeProfile.currentAreaId ?? activeWalkthroughLocation?.chapterId ?? guideAreas[0].id);
+  const nextCutoffInfo = useMemo(
+    () => findNextMissableCutoff(activeProfile, telemetryChapterId, (id) => objectiveIsComplete(activeProfile, id)),
+    [activeProfile, telemetryChapterId],
+  );
+
+  useEffect(() => {
+    const currentLabel = formatCompanionChapterLabel(
+      telemetryChapterId,
+      view === "walkthrough" ? activeWalkthroughLocation?.sectionTitle : undefined,
+    );
+    publishTelemetry({
+      currentLabel,
+      nextCutoff: nextCutoffInfo?.telemetryLabel ?? null,
+    });
+  }, [
+    publishTelemetry,
+    telemetryChapterId,
+    activeWalkthroughLocation?.sectionTitle,
+    view,
+    nextCutoffInfo?.telemetryLabel,
+  ]);
 
   useEffect(() => {
     try {
@@ -627,6 +682,37 @@ function App() {
     }));
   };
 
+  const completeStepMarks = (markIds: string[]) => {
+    const uniqueIds = [...new Set(markIds)];
+    if (uniqueIds.length === 0) return;
+    setLibrary((current) => ({
+      ...current,
+      profiles: current.profiles.map((profile) => {
+        if (profile.id !== activeProfile.id) return profile;
+        const now = Date.now();
+        let nextProfile = profile;
+        for (const id of uniqueIds) {
+          if (objectiveIsComplete(nextProfile, id) || nextProfile.marks[id]?.complete === true) continue;
+          const ateEvent = activeTimeEvents.find((item) => item.objectiveId === id);
+          if (ateEvent) {
+            if (ateEvent.exclusiveGroupId) {
+              const hasBranchSelected = activeTimeEvents.some(
+                (candidate) => candidate.exclusiveGroupId === ateEvent.exclusiveGroupId && nextProfile.marks[candidate.objectiveId]?.complete === true,
+              );
+              if (hasBranchSelected) continue;
+            }
+            nextProfile = setMark(nextProfile, id, true, current.deviceId, now);
+            const allGroupEventsComplete = ateGroupIsComplete(nextProfile, ateEvent.groupObjectiveId);
+            nextProfile = setMark(nextProfile, ateEvent.groupObjectiveId, allGroupEventsComplete, current.deviceId, now);
+          } else {
+            nextProfile = applyLinkedMarkToggle(nextProfile, id, current.deviceId, now);
+          }
+        }
+        return nextProfile;
+      }),
+    }));
+  };
+
   const completeAteGroup = (groupObjectiveId: string, selectedBranchObjectiveId: string) => {
     const groupEvents = activeTimeEvents.filter((event) => event.groupObjectiveId === groupObjectiveId);
     const branchGroupId = groupEvents.find((event) => event.objectiveId === selectedBranchObjectiveId)?.exclusiveGroupId;
@@ -781,6 +867,9 @@ function App() {
             profileName={profileName}
             profileMessage={profileMessage}
             isNewProfileNameDuplicate={isNewProfileNameDuplicate}
+            playstyle={companionState.playstyle}
+            playstyleProgress={playstyleProgress}
+            onSelectPlaystyle={setPlaystyle}
             onProfileChange={(id) => setLibrary((current) => ({ ...current, selectedProfileId: id }))}
             onNameChange={setProfileName}
             onAddProfile={addProfile}
@@ -806,8 +895,19 @@ function App() {
           {view === "walkthrough" && <Walkthrough
             profile={activeProfile}
             requestedChapter={requestedChapter}
+            playstyle={companionState.playstyle}
+            playstyleProgress={playstyleProgress}
+            focusMode={companionState.focusMode}
+            wakeLockEnabled={wakeLockEnabled}
+            wakeLock={wakeLock}
+            nextCutoff={nextCutoffInfo}
+            onSelectPlaystyle={setPlaystyle}
+            onToggleFocusMode={toggleFocusMode}
+            onToggleWakeLock={() => setWakeLockEnabled((enabled) => !enabled)}
+            onActiveLocationChange={setActiveWalkthroughLocation}
             onNavigate={navigate}
             onToggleObjective={toggleObjective}
+            onCompleteStepMarks={completeStepMarks}
             onSetCurrentArea={requestCurrentAreaChange}
             onAdvanceToNextChapter={(nextId) => requestCurrentAreaChange(nextId, { openOnAdvance: true })}
             onPeekItem={setQuickPeekItem}
@@ -1040,6 +1140,9 @@ function Overview({
   profileName,
   profileMessage,
   isNewProfileNameDuplicate,
+  playstyle,
+  playstyleProgress,
+  onSelectPlaystyle,
   onProfileChange,
   onNameChange,
   onAddProfile,
@@ -1065,6 +1168,9 @@ function Overview({
   profileName: string;
   profileMessage: string;
   isNewProfileNameDuplicate: boolean;
+  playstyle: PlaystyleMode;
+  playstyleProgress: PlaystyleProgressSummary;
+  onSelectPlaystyle: (mode: PlaystyleMode) => void;
   onProfileChange: (profileId: string) => void;
   onNameChange: (value: string) => void;
   onAddProfile: () => void;
@@ -1102,10 +1208,6 @@ function Overview({
     () => objectives.filter((objective) => objectiveAppliesToProfile(objective, profile)),
     [profile],
   );
-  const completedProfileObjectiveCount = useMemo(
-    () => applicableProfileObjectives.filter((objective) => objectiveIsComplete(profile, objective.id)).length,
-    [applicableProfileObjectives, profile],
-  );
   const applicableMissableObjectiveIds = useMemo(
     () => [...new Set(applicableMissables(profile).map((record) => record.objectiveId))],
     [profile],
@@ -1126,9 +1228,6 @@ function Overview({
     () => platformAchievementObjectives.filter((objective) => profile.marks[objective.id]?.complete === true).length,
     [platformAchievementObjectives, profile.marks],
   );
-  const progressPercent = applicableProfileObjectives.length > 0
-    ? Math.round((completedProfileObjectiveCount / applicableProfileObjectives.length) * 100)
-    : 0;
   const customObjectiveCount = profile.goal === "custom" ? applicableProfileObjectives.length : 0;
   const [clockInput, setClockInput] = useState(profile.playtimeSeconds === null ? "" : formatClock(profile.playtimeSeconds));
   const [profileNameDraft, setProfileNameDraft] = useState(profile.name);
@@ -1184,13 +1283,21 @@ function Overview({
             <div className="art-caption"><span>FIELD NOTE 001</span><strong>Alexandria at dusk</strong></div>
           </div>
           <section className="run-progress-summary" aria-label="Active playthrough completion progress">
+            <PlaystyleModeBar
+              playstyle={playstyle}
+              progress={playstyleProgress}
+              onSelectPlaystyle={onSelectPlaystyle}
+            />
             <div className="run-progress-topline">
               <span className="label-muted">YOUR PLAYTHROUGH PROGRESS</span>
-              <strong>{completedProfileObjectiveCount} / {applicableProfileObjectives.length} objectives ({progressPercent}%)</strong>
+              <strong>{playstyleProgress.completed} / {playstyleProgress.total} objectives ({playstyleProgress.percent}%)</strong>
             </div>
-            <div className="run-progress-bar" role="progressbar" aria-label="Playthrough objective completion" aria-valuemin={0} aria-valuemax={Math.max(1, applicableProfileObjectives.length)} aria-valuenow={completedProfileObjectiveCount}>
-              <span style={{ width: `${progressPercent}%` }} />
-            </div>
+            <progress
+              className="run-progress-bar"
+              aria-label="Playthrough objective completion"
+              max={Math.max(1, playstyleProgress.total)}
+              value={playstyleProgress.completed}
+            />
             <div className="run-progress-metrics">
               <button type="button" className="run-metric-chip" onClick={() => onNavigate("missables")}>
                 <span>Missables</span>
@@ -1505,7 +1612,12 @@ function AteTracker({ profile, onPlatformChange, onToggle, onOpenChapter }: {
       : hasMovieCriticAchievement
       ? <section className="ate-progress-panel" aria-label="Movie Critic event progress">
           <div><span className="eyebrow">MOVIE CRITIC · STEAM / PS4 / XBOX / ANDROID</span><strong>{markedCount} / {movieCriticTarget} target scenes marked</strong><small>{markedCount >= movieCriticTarget ? "The single-save target is reached." : `${Math.max(0, movieCriticTarget - markedCount)} more eligible scene${movieCriticTarget - markedCount === 1 ? "" : "s"} to reach the target.`}</small></div>
-          <div className="ate-progress-meter" role="progressbar" aria-label="Movie Critic target scenes marked" aria-valuemin={0} aria-valuemax={movieCriticTarget} aria-valuenow={Math.min(markedCount, movieCriticTarget)}><span style={{ width: `${Math.min(100, markedCount / movieCriticTarget * 100)}%` }} /></div>
+          <progress
+            className="ate-progress-meter"
+            aria-label="Movie Critic target scenes marked"
+            max={movieCriticTarget}
+            value={Math.min(markedCount, movieCriticTarget)}
+          />
         </section>
       : <section className="ate-progress-panel" aria-label="Movie Critic platform availability">
           <div><span className="eyebrow">MOVIE CRITIC · PLATFORM NOTE</span><strong>{profile.platform === "ios" ? "Not included on iOS Game Center" : profile.platform === "unselected" ? "Choose your platform to check Movie Critic eligibility" : `${platformLabels[profile.platform]} has no platform trophy list`}</strong><small>{customSideContentExcluded ? "Side Content is not selected, so this profile hides individual ATE scene tracking. Add Side Content on Overview to include that checklist." : "All 83 ATE scenes remain available below for full story completion."}</small></div>
@@ -1743,11 +1855,42 @@ function RouteMap({ profile, onOpenChapter, onSetCurrentArea }: {
   </>;
 }
 
-function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective, onSetCurrentArea, onAdvanceToNextChapter, onPeekItem, onAcknowledgeWarning }: {
+function Walkthrough({
+  profile,
+  requestedChapter,
+  playstyle,
+  playstyleProgress,
+  focusMode,
+  wakeLockEnabled,
+  wakeLock,
+  nextCutoff,
+  onSelectPlaystyle,
+  onToggleFocusMode,
+  onToggleWakeLock,
+  onActiveLocationChange,
+  onNavigate,
+  onToggleObjective,
+  onCompleteStepMarks,
+  onSetCurrentArea,
+  onAdvanceToNextChapter,
+  onPeekItem,
+  onAcknowledgeWarning,
+}: {
   profile: PlaythroughProfile;
   requestedChapter: { id: string; sectionId?: string; stepId?: string; nonce: number } | null;
+  playstyle: PlaystyleMode;
+  playstyleProgress: PlaystyleProgressSummary;
+  focusMode: boolean;
+  wakeLockEnabled: boolean;
+  wakeLock: WakeLockResult;
+  nextCutoff: NextMissableCutoffInfo | null;
+  onSelectPlaystyle: (mode: PlaystyleMode) => void;
+  onToggleFocusMode: () => void;
+  onToggleWakeLock: () => void;
+  onActiveLocationChange: (loc: { chapterId: string; sectionTitle?: string } | null) => void;
   onNavigate: (view: View) => void;
   onToggleObjective: (id: string) => void;
+  onCompleteStepMarks: (markIds: string[]) => void;
   onSetCurrentArea: (areaId: string) => void;
   onAdvanceToNextChapter: (nextChapterId: string) => void;
   onPeekItem: (itemName: string) => void;
@@ -1758,6 +1901,7 @@ function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective,
   const [activeChapterId, setActiveChapterId] = useState<string>(() => initialArea.id);
   const [hideCompletedSteps, setHideCompletedSteps] = useState(false);
   const [highlightedTargetId, setHighlightedTargetId] = useState<string | null>(null);
+  const [focusedStepId, setFocusedStepId] = useState<string | null>(null);
   useEffect(() => {
     if (!requestedChapter) return;
     const area = guideAreas.find((item) => item.id === requestedChapter.id);
@@ -1765,6 +1909,7 @@ function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective,
     setActiveArc(area.arcId);
     setActiveChapterId(area.id);
     setHideCompletedSteps(false);
+    setFocusedStepId(requestedChapter.stepId ?? null);
   }, [requestedChapter]);
   const [chaptersByArc, setChaptersByArc] = useState<Partial<Record<GuideArea["arcId"], WalkthroughChapter[]>>>({});
   const [inlineByArc, setInlineByArc] = useState<Partial<Record<GuideArea["arcId"], Record<string, ChapterInlineBundle>>>>({});
@@ -1778,7 +1923,9 @@ function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective,
     const arcAreas = guideAreas.filter((area) => area.arcId === nextArc);
     const currentOnDisc = arcAreas.find((area) => area.id === profile.currentAreaId);
     const alreadyOnDisc = arcAreas.find((area) => area.id === activeChapterId);
-    setActiveChapterId((alreadyOnDisc ?? currentOnDisc ?? arcAreas[0])?.id ?? activeChapterId);
+    const nextChapter = (alreadyOnDisc ?? currentOnDisc ?? arcAreas[0])?.id ?? activeChapterId;
+    if (nextChapter !== activeChapterId) setFocusedStepId(null);
+    setActiveChapterId(nextChapter);
   };
 
   useEffect(() => {
@@ -1939,6 +2086,7 @@ function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective,
     if (!targetArea) return;
     setActiveArc(targetArea.arcId);
     setActiveChapterId(targetArea.id);
+    setFocusedStepId(null);
     const prefersReducedMotion = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
   };
@@ -1969,6 +2117,157 @@ function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective,
     };
   }, [requestedChapter, activeChapter]);
 
+  const chapterCutoffGate = useMemo(() => {
+    if (!activeArea) return null;
+    return computeChapterCutoffGate({
+      chapterId: activeArea.id,
+      profile,
+      playstyle,
+      inlineBundle: activeInline,
+      isObjectiveComplete: (id) => objectiveIsComplete(profile, id),
+      isInlineMarked: (markId) => profile.marks[markId]?.complete === true,
+    });
+  }, [activeArea, profile, playstyle, activeInline]);
+
+  const flattenedChapterSteps = useMemo(() => {
+    if (!activeChapter) return [];
+    const list: { section: WalkthroughChapter["sections"][number]; sectionIdx: number; step: WalkthroughChapter["sections"][number]["steps"][number] }[] = [];
+    activeChapter.sections.forEach((section, sectionIdx) => {
+      section.steps.forEach((step) => {
+        list.push({ section, sectionIdx, step });
+      });
+    });
+    return list;
+  }, [activeChapter]);
+
+  const getStepRenderMeta = (
+    section: WalkthroughChapter["sections"][number],
+    step: WalkthroughChapter["sections"][number]["steps"][number],
+  ) => {
+    const sectionInline = activeInline?.sections[section.id];
+    const sectionBossMarkIds = new Set<string>(
+      (sectionInline?.bossEncounters ?? []).flatMap((enc) =>
+        enc.enemies.flatMap((enemy) => [
+          ...(enc.optional ? [enemy.markId] : []),
+          ...enemy.steals.map((steal) => steal.markId),
+        ]),
+      ),
+    );
+    const detailText = formatPlayerText(step.detail);
+    const stepTextClean = formatPlayerText(step.text);
+    const stepTreasures = sectionInline?.treasures.filter((entry) => entry.stepId === step.id) ?? [];
+    const stepAtes = sectionInline?.ates.filter((entry) => entry.stepId === step.id) ?? [];
+    const stepBosses = sectionInline?.bossEncounters.filter((entry) => entry.stepId === step.id) ?? [];
+    const stepShops = sectionInline?.shops.filter((entry) => entry.stepId === step.id) ?? [];
+    const stepSynth = sectionInline?.synthesis.filter((entry) => entry.stepId === step.id) ?? [];
+    const stepAchievements = sectionInline?.achievements?.filter((entry) => entry.stepId === step.id) ?? [];
+    const stepAchievementIds = activeAchievementPlatform
+      ? stepAchievements
+          .map((entry) => entry.byPlatform[activeAchievementPlatform]?.objectiveId)
+          .filter((id): id is string => Boolean(id))
+      : [];
+    const stepCoverage = {
+      stepId: step.id,
+      sectionBossMarkIds,
+      stepTreasureMarkIds: new Set(stepTreasures.map((entry) => entry.markId)),
+      stepAteMarkIds: new Set(stepAtes.map((entry) => entry.markId)),
+      chapterBossMarkIds: chapterInlineCoverage.chapterBossMarkIds,
+      chapterTreasureMarkIds: chapterInlineCoverage.chapterTreasureMarkIds,
+      chapterAteMarkIds: chapterInlineCoverage.chapterAteMarkIds,
+      stepActiveAchievementParityIds: new Set(
+        activeAchievementPlatform
+          ? stepAchievements
+              .filter((entry) => Boolean(entry.byPlatform[activeAchievementPlatform]))
+              .map((entry) => entry.parityId)
+          : [],
+      ),
+    };
+    const linkedObjectives = (step.objectiveIds ?? [])
+      .filter((id) => !objectiveCanonicalChapter[id] || objectiveCanonicalChapter[id] === activeChapter?.areaId)
+      .filter((id) => targetStepIdByObjective.get(id) === step.id)
+      .filter((id) => !isObjectiveCoveredOnWalkthroughStep(id, stepCoverage))
+      .map((id) => objectives.find((objective) => objective.id === id))
+      .filter((objective) => objective && objectiveAppliesToProfile(objective, profile));
+    const sectionStepsProse = section.steps.map((s) => ({
+      id: s.id,
+      prose: `${formatPlayerText(s.text)} ${formatPlayerText(s.detail)}`.trim(),
+    }));
+    const bossProseContext = stepBosses.length > 0
+      ? [
+          `${stepTextClean} ${detailText}`.trim(),
+          ...sectionStepsProse
+            .filter((entry) => {
+              if (entry.id === step.id) return false;
+              const lower = entry.prose.toLowerCase();
+              return stepBosses.some((enc) =>
+                enc.enemies.some((enemy) => {
+                  const baseName = enemy.name.split(" (")[0].split(" [")[0].trim().toLowerCase();
+                  return baseName.length >= 4 && lower.includes(baseName);
+                }),
+              );
+            })
+            .map((entry) => entry.prose),
+        ].join(" ")
+      : "";
+    const stepCheckableIds = [
+      ...linkedObjectives.map((objective) => objective!.id),
+      ...stepTreasures.map((entry) => entry.markId),
+      ...stepAtes
+        .filter((entry) => !(entry.triggerMode === "automatic" && !entry.countsTowardMovieCritic))
+        .map((entry) => entry.markId),
+      ...stepBosses.flatMap((enc) => [
+        ...(enc.optional ? enc.enemies.map((enemy) => enemy.markId) : []),
+        ...enc.enemies.flatMap((enemy) => enemy.steals.map((steal) => steal.markId)),
+      ]),
+      ...stepAchievementIds,
+    ];
+    const isStepComplete = stepCheckableIds.length > 0 && stepCheckableIds.every((id) => objectiveIsComplete(profile, id) || isInlineMarked(id));
+    return {
+      detailText,
+      stepTreasures,
+      stepAtes,
+      stepBosses,
+      stepShops,
+      stepSynth,
+      stepAchievements,
+      linkedObjectives,
+      bossProseContext,
+      stepCheckableIds,
+      isStepComplete,
+    };
+  };
+
+  const resolvedFocusIndex = useMemo(() => {
+    if (flattenedChapterSteps.length === 0) return 0;
+    if (focusedStepId) {
+      const exact = flattenedChapterSteps.findIndex((entry) => entry.step.id === focusedStepId);
+      if (exact >= 0) return exact;
+    }
+    const firstOpen = flattenedChapterSteps.findIndex(({ section, step }) => {
+      const sectionInline = activeInline?.sections[section.id];
+      const stepTreasures = sectionInline?.treasures.filter((entry) => entry.stepId === step.id) ?? [];
+      const stepAtes = (sectionInline?.ates.filter((entry) => entry.stepId === step.id) ?? [])
+        .filter((entry) => !(entry.triggerMode === "automatic" && !entry.countsTowardMovieCritic));
+      const ids = [
+        ...(step.objectiveIds ?? []).filter((id) => targetStepIdByObjective.get(id) === step.id),
+        ...stepTreasures.map((entry) => entry.markId),
+        ...stepAtes.map((entry) => entry.markId),
+      ];
+      return ids.length > 0 && ids.some((id) => !objectiveIsComplete(profile, id) && profile.marks[id]?.complete !== true);
+    });
+    return firstOpen >= 0 ? firstOpen : 0;
+  }, [flattenedChapterSteps, focusedStepId, activeInline, targetStepIdByObjective, profile]);
+
+  const focusedEntry = flattenedChapterSteps[resolvedFocusIndex] ?? null;
+
+  useEffect(() => {
+    if (!activeArea) return;
+    onActiveLocationChange({
+      chapterId: activeArea.id,
+      sectionTitle: focusMode ? focusedEntry?.section.title : activeChapter?.sections[0]?.title,
+    });
+  }, [activeArea, focusMode, focusedEntry?.section.title, activeChapter, onActiveLocationChange]);
+
   const scrollToSection = (sectionId: string) => {
     const target = document.getElementById(`section-${sectionId}`);
     if (!target) return;
@@ -1976,9 +2275,53 @@ function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective,
     target.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
   };
 
+  const jumpToStep = (stepId: string) => {
+    if (focusMode) {
+      setFocusedStepId(stepId);
+      const prefersReducedMotion = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.getElementById("wt-focus-card")?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
+      return;
+    }
+    setHideCompletedSteps(false);
+    requestAnimationFrame(() => {
+      const domId = `step-${stepId}`;
+      const target = document.getElementById(domId);
+      if (!target) return;
+      const prefersReducedMotion = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      target.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "center" });
+      setHighlightedTargetId(domId);
+      window.setTimeout(() => setHighlightedTargetId((curr) => (curr === domId ? null : curr)), 2200);
+    });
+  };
+
+  const handleJumpToCutoff = (chapterId: string) => {
+    if (activeArea?.id === chapterId) {
+      const gateEl = document.getElementById(`chapter-cutoff-gate-${chapterId}`);
+      if (gateEl) {
+        const prefersReducedMotion = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        gateEl.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
+        return;
+      }
+    }
+    setFocusedStepId(null);
+    jumpToChapter(chapterId);
+  };
+
   return (
     <div className="walkthrough-view">
       <PageHeading eyebrow="STORY ROUTE" title="Walkthrough" lead="Linear start-to-finish guide across all 44 chapters with inline treasures, ATEs, bosses, area enemies, shops, and synthesis." />
+      <WalkthroughCompanionStrip
+        playstyle={playstyle}
+        progress={playstyleProgress}
+        focusMode={focusMode}
+        wakeLockEnabled={wakeLockEnabled}
+        wakeLock={wakeLock}
+        nextCutoff={nextCutoff}
+        onSelectPlaystyle={onSelectPlaystyle}
+        onToggleFocusMode={onToggleFocusMode}
+        onToggleWakeLock={onToggleWakeLock}
+        onJumpToCutoff={handleJumpToCutoff}
+      />
       <div className="arc-tabs" role="tablist" aria-label="Story disc">
         {arcs.map((arc, index) => <button
           key={arc.id}
@@ -2026,7 +2369,10 @@ function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective,
                   type="button"
                   className={`wt-chapter-pill ${isSelected ? "is-active" : ""} ${isCurrentSave ? "is-current" : ""} ${isComplete ? "is-complete" : ""}`}
                   aria-current={isSelected ? "true" : undefined}
-                  onClick={() => setActiveChapterId(area.id)}
+                  onClick={() => {
+                    if (area.id !== activeChapterId) setFocusedStepId(null);
+                    setActiveChapterId(area.id);
+                  }}
                 >
                   <span className="wt-chapter-pill-num">{String(index + 1).padStart(2, "0")}</span>
                   <span className="wt-chapter-pill-title">{area.title}</span>
@@ -2103,26 +2449,28 @@ function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective,
               </div>
             </header>
 
-            <div className="wt-toc-toolbar">
-              {activeChapter.sections.length > 1 && (
-                <nav className="wt-section-toc" aria-label="Jump to section in this chapter">
-                  <span className="wt-section-toc-label">Jump to:</span>
-                  <ol>
-                    {activeChapter.sections.map((section, idx) => (
-                      <li key={section.id}>
-                        <button type="button" className="wt-section-toc-link" onClick={() => scrollToSection(section.id)}>
-                          <span>{String(idx + 1).padStart(2, "0")}</span> {section.title.split(" — ")[0]}
-                        </button>
-                      </li>
-                    ))}
-                  </ol>
-                </nav>
-              )}
-              <label className="wt-hide-done-toggle">
-                <input type="checkbox" checked={hideCompletedSteps} onChange={(event) => setHideCompletedSteps(event.target.checked)} />
-                <span>Hide completed steps</span>
-              </label>
-            </div>
+            {!focusMode && (
+              <div className="wt-toc-toolbar">
+                {activeChapter.sections.length > 1 && (
+                  <nav className="wt-section-toc" aria-label="Jump to section in this chapter">
+                    <span className="wt-section-toc-label">Jump to:</span>
+                    <ol>
+                      {activeChapter.sections.map((section, idx) => (
+                        <li key={section.id}>
+                          <button type="button" className="wt-section-toc-link" onClick={() => scrollToSection(section.id)}>
+                            <span>{String(idx + 1).padStart(2, "0")}</span> {section.title.split(" — ")[0]}
+                          </button>
+                        </li>
+                      ))}
+                    </ol>
+                  </nav>
+                )}
+                <label className="wt-hide-done-toggle">
+                  <input type="checkbox" checked={hideCompletedSteps} onChange={(event) => setHideCompletedSteps(event.target.checked)} />
+                  <span>Hide completed steps</span>
+                </label>
+              </div>
+            )}
 
             {profile.route !== "standard" && activeChapter.timedRouteNote && formatPlayerText(activeChapter.timedRouteNote) && (
               <div className="chapter-route-note"><AlertTriangle size={16} aria-hidden="true" /><p>{formatPlayerText(activeChapter.timedRouteNote)}</p></div>
@@ -2137,7 +2485,143 @@ function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective,
               />
             )}
 
-            <div className="walkthrough-sections">
+            {chapterCutoffGate && (
+              <PreCutoffGateBanner
+                gate={chapterCutoffGate}
+                playstyle={playstyle}
+                onToggleItem={onToggleObjective}
+                onJumpToStep={jumpToStep}
+              />
+            )}
+
+            {focusMode && focusedEntry ? (() => {
+              const { section, sectionIdx, step } = focusedEntry;
+              const meta = getStepRenderMeta(section, step);
+              const totalSteps = flattenedChapterSteps.length;
+              const hasPrevStep = resolvedFocusIndex > 0;
+              const hasNextStep = resolvedFocusIndex < totalSteps - 1;
+              const sectionInline = activeInline?.sections[section.id];
+              const handlePrev = () => {
+                if (hasPrevStep) {
+                  setFocusedStepId(flattenedChapterSteps[resolvedFocusIndex - 1].step.id);
+                } else if (prevArea) {
+                  setFocusedStepId(null);
+                  jumpToChapter(prevArea.id);
+                }
+              };
+              const handleCompleteAndAdvance = () => {
+                const unchecked = meta.stepCheckableIds.filter(
+                  (id) => !objectiveIsComplete(profile, id) && !isInlineMarked(id),
+                );
+                if (unchecked.length > 0) onCompleteStepMarks(unchecked);
+                if (hasNextStep) {
+                  setFocusedStepId(flattenedChapterSteps[resolvedFocusIndex + 1].step.id);
+                } else if (nextArea) {
+                  setFocusedStepId(null);
+                  onAdvanceToNextChapter(nextArea.id);
+                }
+              };
+              return (
+                <section id="wt-focus-card" className="wt-focus-card" aria-label="Focused current walkthrough step">
+                  <div className="wt-focus-card-head">
+                    <div className="wt-focus-card-meta">
+                      <span className="wt-section-num">PART {String(sectionIdx + 1).padStart(2, "0")} · STEP {resolvedFocusIndex + 1} OF {totalSteps}</span>
+                      <h3>{section.title}</h3>
+                    </div>
+                    <div className="wt-focus-card-tools">
+                      <label className="wt-focus-jump-label">
+                        <span className="sr-only">Jump to step in {activeArea.title}</span>
+                        <select
+                          value={step.id}
+                          onChange={(event) => setFocusedStepId(event.target.value)}
+                        >
+                          {flattenedChapterSteps.map((candidate, idx) => (
+                            <option key={candidate.step.id} value={candidate.step.id}>
+                              {String(idx + 1).padStart(2, "0")}. {formatPlayerText(candidate.step.text).slice(0, 62)}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                      <button type="button" className="secondary-button" onClick={onToggleFocusMode}>
+                        Show full chapter
+                      </button>
+                    </div>
+                  </div>
+                  <progress
+                    className="wt-focus-progress"
+                    aria-label="Chapter step progress"
+                    max={Math.max(1, totalSteps)}
+                    value={resolvedFocusIndex + 1}
+                  />
+                  {sectionInline && sectionInline.areaPools.length > 0 && (
+                    <InlineAreaEnemiesBlock
+                      pools={sectionInline.areaPools}
+                      isMarked={isInlineMarked}
+                      onToggleMark={onToggleObjective}
+                      onPeekItem={onPeekItem}
+                    />
+                  )}
+                  <div className={`walkthrough-step wt-focus-step-body step-${step.kind}`}>
+                    <div className="walkthrough-step-top">
+                      <span className="step-kind">{walkthroughStepLabels[step.kind]}</span>
+                      <p>{formatPlayerText(step.text)}</p>
+                    </div>
+                    {meta.detailText && (step.detailSummary
+                      ? <details className="walkthrough-step-detail-disclosure" open><summary>{step.detailSummary}</summary><p className="walkthrough-step-detail">{meta.detailText}</p></details>
+                      : <p className="walkthrough-step-detail">{meta.detailText}</p>)}
+                    {meta.linkedObjectives.map((objective) => {
+                      if (!objective) return null;
+                      return (
+                        <div key={objective.id}>
+                          <label className="chapter-objective">
+                            <input type="checkbox" checked={objectiveIsComplete(profile, objective.id)} onChange={() => onToggleObjective(objective.id)} />
+                            <span className="custom-check" aria-hidden="true"><Check size={13} /></span>
+                            <span>{formatPlayerText(objective.title)}</span>
+                          </label>
+                        </div>
+                      );
+                    })}
+                    <WalkthroughStepAttachments
+                      treasures={meta.stepTreasures}
+                      ates={meta.stepAtes}
+                      bossEncounters={meta.stepBosses}
+                      shops={meta.stepShops}
+                      synthesis={meta.stepSynth}
+                      achievements={meta.stepAchievements}
+                      achievementPlatform={activeAchievementPlatform}
+                      stepProse={meta.bossProseContext}
+                      isMarked={isInlineMarked}
+                      onToggleMark={onToggleObjective}
+                      onPeekItem={onPeekItem}
+                    />
+                  </div>
+                  <div className="wt-focus-controls" role="group" aria-label="Companion step navigation">
+                    <button
+                      type="button"
+                      className="wt-focus-prev-btn"
+                      disabled={!hasPrevStep && !prevArea}
+                      onClick={handlePrev}
+                    >
+                      {hasPrevStep ? "← Prev" : prevArea ? `← ${prevArea.title}` : "← Prev"}
+                    </button>
+                    <button
+                      type="button"
+                      className="wt-focus-advance-btn"
+                      disabled={!hasNextStep && !nextArea && meta.isStepComplete}
+                      onClick={handleCompleteAndAdvance}
+                    >
+                      {hasNextStep
+                        ? "Complete Step & Advance →"
+                        : nextArea
+                          ? `Complete & Continue to ${nextArea.title} →`
+                          : "Complete Final Step ✓"}
+                    </button>
+                  </div>
+                </section>
+              );
+            })() : null}
+
+            {!focusMode && <div className="walkthrough-sections">
               {activeChapter.sections.map((section, sectionIdx) => {
                 const sectionInline = activeInline?.sections[section.id];
                 return (
@@ -2356,7 +2840,7 @@ function Walkthrough({ profile, requestedChapter, onNavigate, onToggleObjective,
                   </section>
                 );
               })}
-            </div>
+            </div>}
 
             {(prevArea || nextArea) && (
               <nav className="walkthrough-chapter-nav" aria-label="Adjacent walkthrough chapters">
@@ -2489,7 +2973,7 @@ function Missables({ profile, initialQuery, queryNonce, onToggle, onAcknowledgeW
             : undefined;
           return <article className={`missable-record record-severity-${record.severity} ${done ? "missable-done" : progressState === "missed" ? "missable-past" : record.severity === "critical" && progressState === "actionable" ? "missable-active" : ""}`} key={record.id}>
             <div className="missable-main">
-              <div className="missable-top"><div className="missable-title-line"><span className="severity-icon"><AlertTriangle size={18} /></span><div><span className="eyebrow">{progressLabel}</span><h2>{formatPlayerText(record.title)}</h2><div className="missable-classifications">{record.classification.map((classification) => <span className="classification-tag" key={classification}>{missableClassificationLabels[classification]}</span>)}</div></div></div><span className={`tag ${record.severity === "critical" ? "tag-critical" : record.severity === "high" ? "tag-high" : "tag-info"}`}>{severityLabel}</span></div>
+              <div className="missable-top"><div className="missable-title-line"><span className="severity-icon"><AlertTriangle size={18} /></span><div><span className="eyebrow">{progressLabel}</span><h2>{formatPlayerText(record.title)}</h2><div className="missable-classifications"><span className={`wt-badge ${missableRecoveryStatus(record) === "permanent" ? "wt-badge-permanent" : "wt-badge-recoverable"}`}>{missableRecoveryStatus(record) === "permanent" ? "Permanent — Gone Forever" : "Disc 4 / Recoverable Later"}</span>{record.classification.map((classification) => <span className="classification-tag" key={classification}>{missableClassificationLabels[classification]}</span>)}</div></div></div><span className={`tag ${record.severity === "critical" ? "tag-critical" : record.severity === "high" ? "tag-high" : "tag-info"}`}>{severityLabel}</span></div>
               <p className="missable-consequence">{formatPlayerText(record.consequence)}</p>
               <div className="missable-facts">
                 <div><span className="label-muted">WHEN TO ACT</span><p>{formatPlayerText(record.deadline)}</p></div>

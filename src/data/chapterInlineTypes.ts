@@ -1,6 +1,8 @@
 // Generated from walkthrough.ts, walkthroughSectionMap.ts, items.ts, enemies.ts, synthesis.ts, and ates.ts.
 // Run npm run generate:reference-data after changing chapter items, enemies, shops, synthesis, ATEs, or section mappings.
 
+export type InlineRecoveryStatus = "permanent" | "recoverable";
+
 export type InlineTreasureEntry = {
   markId: string;
   pathId: string;
@@ -9,6 +11,7 @@ export type InlineTreasureEntry = {
   itemName: string;
   method: string;
   availability: string;
+  recoveryStatus?: InlineRecoveryStatus;
   quantity?: number;
   location?: string;
   conditions?: string;
@@ -32,6 +35,8 @@ export type InlineEnemyEntry = {
   steals: { markId: string; slot: string; itemName: string }[];
   drops: { slot: string; itemName: string }[];
   blueMagic: string[];
+  statusVulnerabilities?: string[];
+  killMoves?: { name: string; note?: string }[];
   tactics?: { title: string; detail: string }[];
 };
 
@@ -66,6 +71,11 @@ export type InlineShopGroup = {
     price: string;
     availability: string;
     isFirstAppearance: boolean;
+    isFinalShop?: boolean;
+    cutoffLabel?: string;
+    teachesUnique?: string[];
+    synthUsedIn?: string[];
+    recoveryStatus?: InlineRecoveryStatus;
   }[];
 };
 
@@ -80,6 +90,9 @@ export type InlineSynthesisGroup = {
     price: string;
     ingredients: string;
     isFirstAppearance: boolean;
+    isSynthLocked?: boolean;
+    synthLockNote?: string;
+    recoveryStatus?: InlineRecoveryStatus;
   }[];
 };
 

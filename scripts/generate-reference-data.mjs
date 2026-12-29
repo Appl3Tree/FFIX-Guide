@@ -399,6 +399,86 @@ for (const group of shopReferenceGroups) {
   }
 }
 
+const confirmedShopMethods = new Set(["shop", "mogshop", "moogle-shop", "auction"]);
+const confirmedLastShopChapterByItemId = new Map();
+const hasDisc4RecoveryPathByItemId = new Set();
+const nonSynthConfirmedItemIds = new Set();
+for (const path of itemAcquisitionPaths) {
+  if (path.method === "shop-candidate") continue;
+  if (path.method !== "synthesis") nonSynthConfirmedItemIds.add(path.itemId);
+  if (path.chapterId.startsWith("disc-4.") || path.availability === "permanent" || path.availability === "repeatable") {
+    hasDisc4RecoveryPathByItemId.add(path.itemId);
+  }
+  if (confirmedShopMethods.has(path.method)) {
+    const idx = chapterOrderIndex.get(path.chapterId) ?? -1;
+    const prev = confirmedLastShopChapterByItemId.get(path.itemId);
+    if (!prev || idx > prev.idx) {
+      confirmedLastShopChapterByItemId.set(path.itemId, { idx, chapterId: path.chapterId });
+    }
+  }
+}
+
+const uniqueAbilityItemSetsByName = new Map();
+for (const claim of equipmentAbilityClaims) {
+  if (claim.sourceConflict) continue;
+  const set = uniqueAbilityItemSetsByName.get(claim.abilityName) ?? new Set();
+  set.add(claim.itemId);
+  uniqueAbilityItemSetsByName.set(claim.abilityName, set);
+}
+const uniqueAbilitiesByItemId = new Map();
+for (const [abilityName, itemSet] of uniqueAbilityItemSetsByName.entries()) {
+  if (itemSet.size !== 1) continue;
+  const [onlyItemId] = itemSet;
+  const list = uniqueAbilitiesByItemId.get(onlyItemId) ?? [];
+  if (!list.includes(abilityName)) list.push(abilityName);
+  uniqueAbilitiesByItemId.set(onlyItemId, list);
+}
+
+const LIMITED_SYNTH_INGREDIENT_IDS = new Set([
+  "game-item.hammer",
+  "game-item.javelin",
+  "game-item.silver-gloves",
+  "game-item.mythril-sword",
+  "game-item.chain-mail",
+  "game-item.air-racket",
+  "game-item.bandana",
+  "game-item.mythril-vest",
+  "game-item.pumice-piece",
+  "game-item.dark-matter",
+  "game-item.octagon-rod",
+  "game-item.rod",
+  "game-item.zorlin-shape",
+  "game-item.sargatanas",
+]);
+const NOTABLE_SHOP_SYNTH_BASE_IDS = new Set([
+  ...LIMITED_SYNTH_INGREDIENT_IDS,
+  "game-item.wrist",
+  "game-item.steepled-hat",
+]);
+const synthRecipesUsingItemId = new Map();
+for (const recipe of synthesisReferenceRecords) {
+  for (const ingredient of recipe.ingredients) {
+    const list = synthRecipesUsingItemId.get(ingredient.itemId) ?? [];
+    if (!list.includes(recipe.resultName)) list.push(recipe.resultName);
+    synthRecipesUsingItemId.set(ingredient.itemId, list);
+  }
+}
+
+const SHOP_CUTOFF_LABELS_BY_CHAPTER = {
+  "disc-1.lindblum": "Before Gizamaluke's Grotto",
+  "disc-2.journey-to-treno": "Leaving Summit Station",
+  "disc-2.treno": "Before Gargan Roo",
+  "disc-2.cleyra": "Before Cleyra falls",
+  "disc-2.return-to-lindblum": "Before Outer Continent",
+  "disc-2.outer-continent": "Pre-Shimmering Island",
+  "disc-3.on-the-high-seas": "Pre-Desert Palace",
+  "disc-3.forgotten-continent": "Before Gulug Stone",
+  "disc-3.desert-palace": "Pre-Shimmering Island",
+  "disc-3.lost-continent": "Pre-Shimmering Island",
+  "disc-3.aerial-exploration": "Pre-Shimmering Island",
+  "disc-3.portal-to-another-world": "Leaving Terra",
+};
+
 const firstChapterBySynthRecipeId = new Map();
 for (const recipe of synthesisReferenceRecords) {
   const orderedWindows = [...recipe.windows].sort((a, b) => (chapterOrderIndex.get(a.chapterId) ?? 999) - (chapterOrderIndex.get(b.chapterId) ?? 999));
@@ -486,6 +566,52 @@ function parseElementalResistances(facts) {
   return { absorbs: absorbs.slice(0, 4), immunities: immunities.slice(0, 4) };
 }
 
+function parseStatusVulnerabilities(facts) {
+  const result = [];
+  const seen = new Set();
+  for (const fact of facts) {
+    if (fact.category !== "status-vulnerability" || typeof fact.label !== "string") continue;
+    const raw = formatPlayerLabel(
+      fact.label
+        .replace(/\s*\((?:disputed[^)]*|reported[^)]*|RPGClassics[^)]*|GameFAQs[^)]*|FFSKY[^)]*)\)/gi, "")
+        .trim(),
+    );
+    if (!raw || /^(?:none|no\s|immune)/i.test(raw)) continue;
+    const parts = raw
+      .split(/,\s*(?:and\s+)?|\s+and\s+/i)
+      .map((token) => token.trim().replace(/\.$/, ""))
+      .filter((token) => token.length > 0 && !/^(?:none|no\s|only\s)/i.test(token));
+    for (const part of parts) {
+      const key = part.toLowerCase();
+      if (!seen.has(key)) {
+        seen.add(key);
+        result.push(part);
+      }
+    }
+  }
+  return result.slice(0, 8);
+}
+
+function parseKillMoves(facts) {
+  const moves = [];
+  const seen = new Set();
+  for (const fact of facts) {
+    if (fact.category !== "attack" || typeof fact.label !== "string") continue;
+    const name = formatPlayerLabel(fact.label).trim();
+    if (!name || /^same attacks as\b/i.test(name)) continue;
+    const key = name.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const cleanedDetail = fact.detail && !isInternalProvenanceNote(fact.detail) ? formatPlayerText(fact.detail) : "";
+    const note = cleanedDetail.length > 150
+      ? `${cleanedDetail.slice(0, 147).replace(/\s+\S*$/, "")}…`
+      : cleanedDetail;
+    moves.push(note ? { name, note } : { name });
+    if (moves.length >= 4) break;
+  }
+  return moves;
+}
+
 function buildInlineEnemy(enemy, chapterId, includeTactics) {
   const weaknesses = [];
   const seenWeak = new Set();
@@ -532,6 +658,10 @@ function buildInlineEnemy(enemy, chapterId, includeTactics) {
     blueMagic,
   };
   if (includeTactics) {
+    const statusVulnerabilities = parseStatusVulnerabilities(enemy.facts);
+    if (statusVulnerabilities.length > 0) base.statusVulnerabilities = statusVulnerabilities;
+    const killMoves = parseKillMoves(enemy.facts);
+    if (killMoves.length > 0) base.killMoves = killMoves;
     base.tactics = enemy.strategies
       .slice(0, 2)
       .map((strategy) => ({
@@ -694,6 +824,9 @@ for (const chapterId of guideChapterSequence) {
           itemName: entry.itemName,
           method: entry.method,
           availability: entry.availability,
+          ...(entry.availability === "one-time" || entry.availability === "limited-window"
+            ? { recoveryStatus: hasDisc4RecoveryPathByItemId.has(entry.itemId) ? "recoverable" : "permanent" }
+            : {}),
           ...(entry.quantity !== undefined ? { quantity: entry.quantity } : {}),
           ...(entry.location ? { location: entry.location } : {}),
           ...(entry.conditions ? { conditions: entry.conditions } : {}),
@@ -714,6 +847,9 @@ for (const chapterId of guideChapterSequence) {
           itemName: pickup.itemName,
           method: pickup.method,
           availability: pickup.availability,
+          ...(pickup.availability === "one-time" || pickup.availability === "limited-window"
+            ? { recoveryStatus: pickup.itemId && hasDisc4RecoveryPathByItemId.has(pickup.itemId) ? "recoverable" : "permanent" }
+            : {}),
           ...(pickup.quantity !== undefined ? { quantity: pickup.quantity } : {}),
           location: pickup.location,
         },
@@ -847,6 +983,23 @@ for (const chapterId of guideChapterSequence) {
       const existing = target.itemsById.get(entry.itemId);
       const priceText = formatCostSummary(entry.cost);
       if (!existing || (!existing.price && priceText)) {
+        const isLimited = entry.availability === "limited-window" || entry.availability === "one-time";
+        const lastConfirmed = confirmedLastShopChapterByItemId.get(entry.itemId)?.chapterId;
+        const hasDisc4Recovery = hasDisc4RecoveryPathByItemId.has(entry.itemId);
+        const isSharedShimmeringCutoff =
+          !hasDisc4Recovery &&
+          chapterId === "disc-3.lost-continent" &&
+          lastConfirmed === "disc-3.aerial-exploration" &&
+          (entry.itemId === "game-item.octagon-rod" || entry.itemId === "game-item.hamelin");
+        const isFinalShop = entry.method !== "shop-candidate" && isLimited && (lastConfirmed === chapterId || isSharedShimmeringCutoff);
+        const cutoffLabel = isFinalShop ? (SHOP_CUTOFF_LABELS_BY_CHAPTER[chapterId] ?? "Limited window") : undefined;
+        const teachesUnique = uniqueAbilitiesByItemId.get(entry.itemId);
+        const synthUsedIn = NOTABLE_SHOP_SYNTH_BASE_IDS.has(entry.itemId)
+          ? (synthRecipesUsingItemId.get(entry.itemId) ?? []).slice(0, 2)
+          : undefined;
+        const recoveryStatus = isFinalShop || isLimited
+          ? (hasDisc4Recovery ? "recoverable" : "permanent")
+          : undefined;
         target.itemsById.set(entry.itemId, {
           markId: `kit.shop:${entry.itemId}`,
           pathId: entry.pathId,
@@ -855,6 +1008,11 @@ for (const chapterId of guideChapterSequence) {
           price: priceText,
           availability: entry.availability,
           isFirstAppearance: firstChapterByShopItemId.get(entry.itemId) === chapterId,
+          ...(isFinalShop ? { isFinalShop: true } : {}),
+          ...(cutoffLabel ? { cutoffLabel } : {}),
+          ...(teachesUnique && teachesUnique.length > 0 ? { teachesUnique } : {}),
+          ...(synthUsedIn && synthUsedIn.length > 0 ? { synthUsedIn } : {}),
+          ...(recoveryStatus ? { recoveryStatus } : {}),
         });
       }
     }
@@ -889,6 +1047,23 @@ for (const chapterId of guideChapterSequence) {
       if (!mergedSynth.has(key)) mergedSynth.set(key, { key, shopName: normName, recipesById: new Map() });
       const target = mergedSynth.get(key);
       if (!target.recipesById.has(recipe.id)) {
+        const isSynthExclusive = !nonSynthConfirmedItemIds.has(recipe.resultItemId);
+        const limitedIngredients = recipe.ingredients.filter((ingredient) => LIMITED_SYNTH_INGREDIENT_IDS.has(ingredient.itemId));
+        const hasUniqueHammer = recipe.ingredients.some((ingredient) => ingredient.itemId === "game-item.hammer");
+        const isSynthLocked = isSynthExclusive || limitedIngredients.length > 0;
+        const synthLockNote = hasUniqueHammer
+          ? "Consumes unique Hammer (ending tradeoff)"
+          : limitedIngredients.length > 0
+            ? `Limited base: ${limitedIngredients.map((ingredient) => ingredient.name).join(", ")}`
+            : isSynthExclusive
+              ? "Synth-exclusive"
+              : undefined;
+        const hasPermanentBaseRisk = hasUniqueHammer || limitedIngredients.some((ingredient) => !hasDisc4RecoveryPathByItemId.has(ingredient.itemId));
+        const recoveryStatus = hasPermanentBaseRisk
+          ? "permanent"
+          : isSynthLocked
+            ? (hasDisc4RecoveryPathByItemId.has(recipe.resultItemId) ? "recoverable" : "permanent")
+            : undefined;
         target.recipesById.set(recipe.id, {
           markId: `kit.synth:${recipe.id}`,
           recipeId: recipe.id,
@@ -896,6 +1071,9 @@ for (const chapterId of guideChapterSequence) {
           price: formatCostSummary(window.cost ?? recipe.cost),
           ingredients: recipe.ingredients.map((ingredient) => ingredient.quantity > 1 ? `${ingredient.name} ×${ingredient.quantity}` : ingredient.name).join(" + "),
           isFirstAppearance: firstChapterBySynthRecipeId.get(recipe.id) === chapterId,
+          ...(isSynthLocked ? { isSynthLocked: true } : {}),
+          ...(synthLockNote ? { synthLockNote } : {}),
+          ...(recoveryStatus ? { recoveryStatus } : {}),
         });
       }
     }
@@ -960,6 +1138,8 @@ for (const chapterId of guideChapterSequence) {
 const chapterInlineTypesSource = `// Generated from walkthrough.ts, walkthroughSectionMap.ts, items.ts, enemies.ts, synthesis.ts, and ates.ts.
 // Run npm run generate:reference-data after changing chapter items, enemies, shops, synthesis, ATEs, or section mappings.
 
+export type InlineRecoveryStatus = "permanent" | "recoverable";
+
 export type InlineTreasureEntry = {
   markId: string;
   pathId: string;
@@ -968,6 +1148,7 @@ export type InlineTreasureEntry = {
   itemName: string;
   method: string;
   availability: string;
+  recoveryStatus?: InlineRecoveryStatus;
   quantity?: number;
   location?: string;
   conditions?: string;
@@ -991,6 +1172,8 @@ export type InlineEnemyEntry = {
   steals: { markId: string; slot: string; itemName: string }[];
   drops: { slot: string; itemName: string }[];
   blueMagic: string[];
+  statusVulnerabilities?: string[];
+  killMoves?: { name: string; note?: string }[];
   tactics?: { title: string; detail: string }[];
 };
 
@@ -1025,6 +1208,11 @@ export type InlineShopGroup = {
     price: string;
     availability: string;
     isFirstAppearance: boolean;
+    isFinalShop?: boolean;
+    cutoffLabel?: string;
+    teachesUnique?: string[];
+    synthUsedIn?: string[];
+    recoveryStatus?: InlineRecoveryStatus;
   }[];
 };
 
@@ -1039,6 +1227,9 @@ export type InlineSynthesisGroup = {
     price: string;
     ingredients: string;
     isFirstAppearance: boolean;
+    isSynthLocked?: boolean;
+    synthLockNote?: string;
+    recoveryStatus?: InlineRecoveryStatus;
   }[];
 };
 

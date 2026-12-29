@@ -26,7 +26,6 @@ export function applyThemePreference(preference: ThemePreference): ResolvedTheme
   const resolved = resolveTheme(preference);
   if (typeof document !== "undefined") {
     document.documentElement.dataset.theme = resolved;
-    document.documentElement.style.colorScheme = resolved;
     const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
     if (meta) meta.content = resolved === "dark" ? "#0d171e" : "#13232d";
   }

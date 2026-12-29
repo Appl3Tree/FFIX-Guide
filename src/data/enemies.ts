@@ -9566,8 +9566,8 @@ const allEnemyRecords: EnemyRecord[] = [
     encounterIds: ["encounter.return-to-alexandria.beatrix"],
     stats: [
       ...crossCheckedStats([["MP", 4203], ["level", 19], ["EXP", 0], ["AP", 0], ["Gil", 0]], ["gamefaqs-return-to-alexandria-71891", "ffwiki-beatrix-boss"]),
-      { field: "HP", value: 3352, sourceIds: ["gamefaqs-return-to-alexandria-71891"], verification: "disputed" },
       { field: "HP", value: 5709, sourceIds: ["ffwiki-beatrix-boss", "cour89-beatrix-alexandria"], verification: "disputed" },
+      { field: "HP", value: 3352, sourceIds: ["gamefaqs-return-to-alexandria-71891"], verification: "disputed" },
     ],
     steals: [
       sourcedLoot("common", "game-item.phoenix-down", alexandriaBeatrixBossSources),

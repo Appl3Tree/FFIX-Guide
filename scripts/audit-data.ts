@@ -17293,7 +17293,7 @@ const octagonRodWalkthroughSteps = [
   };
 });
 if (
-  !octagonRodWarning || octagonRodWarning.severity !== "info" ||
+  !octagonRodWarning || octagonRodWarning.severity !== "critical" ||
   !octagonRodWarning.consequence.includes("only equipment source for these spells") ||
   !octagonRodWarning.recovery.includes("no later learning route is documented") ||
   !octagonRodWarning.note.includes("direct modern-release behavior remains unverified") ||
@@ -17338,7 +17338,7 @@ const hamelinWalkthroughSteps = [
   };
 });
 if (
-  !hamelinJewelWarning || hamelinJewelWarning.severity !== "info" ||
+  !hamelinJewelWarning || hamelinJewelWarning.severity !== "critical" ||
   !hamelinJewelWarning.consequence.includes("only equipment source") ||
   !hamelinJewelWarning.nextAvailability.includes("neither ability catalog lists an alternate Jewel source") ||
   !hamelinJewelWarning.action.includes("two-copy target is an inventory-planning count") ||

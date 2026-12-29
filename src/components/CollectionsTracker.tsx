@@ -184,9 +184,12 @@ export function CollectionsTracker({
           </div>
           <div className="collections-meter-box">
             <strong>{active.done} / {active.total} steps ({percent}%)</strong>
-            <div className="collections-meter" role="progressbar" aria-label={`${active.label} progress`} aria-valuemin={0} aria-valuemax={Math.max(1, active.total)} aria-valuenow={active.done}>
-              <span style={{ width: `${percent}%` }} />
-            </div>
+            <progress
+              className="collections-meter"
+              aria-label={`${active.label} progress`}
+              max={Math.max(1, active.total)}
+              value={active.done}
+            />
             <label className="wt-hide-done-toggle">
               <input type="checkbox" checked={hideCompleted} onChange={(event) => setHideCompleted(event.target.checked)} />
               <span>Hide completed</span>

@@ -34,11 +34,19 @@ const treasureMethodLabels: Record<string, string> = {
   reward: "Reward",
 };
 
-const stealSlotLabels: Record<string, string> = {
-  common: "Common",
-  uncommon: "Uncommon",
-  "semi-rare": "Semi-rare",
-  rare: "Rare",
+const stealSlotRates: Record<string, { label: string; rate: string; masterThiefRate?: string }> = {
+  common: { label: "Common", rate: "100%" },
+  uncommon: { label: "Uncommon", rate: "25%" },
+  "semi-rare": { label: "Semi-rare", rate: "6.25%", masterThiefRate: "12.5%" },
+  rare: { label: "Rare", rate: "0.39%", masterThiefRate: "12.5%" },
+};
+
+const SUPPLEMENTAL_BOSS_KILL_MOVES: Record<string, readonly { name: string; note?: string }[]> = {
+  "enemy.beatrix-alexandria": [
+    { name: "Shock", note: "Heavy single-target sword art; keep HP topped up." },
+    { name: "Thunder Slash", note: "Lightning-elemental hit; Silk Shirt or Coral Ring mitigates." },
+    { name: "Climhazzard", note: "Scripted 1-HP finisher ending the fight at 0 HP or turn 10." },
+  ],
 };
 
 const shopKindLabels: Record<string, string> = {
@@ -416,7 +424,9 @@ export function InlineTreasuresBlock({ treasures, isMarked, onToggleMark, onPeek
                     </strong>
                     <span className="wt-badge">{treasureMethodLabels[entry.method] ?? entry.method}</span>
                     {entry.availability === "one-time" || entry.availability === "limited-window" ? (
-                      <span className="wt-badge wt-badge-warn">Missable</span>
+                      <span className={`wt-badge ${entry.recoveryStatus === "recoverable" ? "wt-badge-recoverable" : "wt-badge-permanent"}`}>
+                        {entry.recoveryStatus === "recoverable" ? "Disc 4 / Recoverable Later" : "Permanent — Gone Forever"}
+                      </span>
                     ) : null}
                   </span>
                   {locationText ? <span className="wt-treasure-loc">{locationText}</span> : null}
@@ -539,6 +549,19 @@ export function InlineBossBlock({ encounters, stepProse = "", isMarked, onToggle
                 const captive = isCaptiveAlly(enemy.name);
                 const defeated = isOptionalEncounter && !captive && isMarked(enemy.markId);
                 const stealsDone = enemy.steals.filter((steal) => isMarked(steal.markId)).length;
+                const killMoves = (enemy.killMoves && enemy.killMoves.length > 0)
+                  ? enemy.killMoves
+                  : (SUPPLEMENTAL_BOSS_KILL_MOVES[enemy.enemyId] ?? []);
+                const statusVulns = enemy.statusVulnerabilities ?? [];
+                const hasRareSteal = enemy.steals.some((steal) => steal.slot === "semi-rare" || steal.slot === "rare");
+                const showQuickCard = !captive && (
+                  encounter.kind === "boss"
+                  || statusVulns.length > 0
+                  || killMoves.length > 0
+                  || enemy.weaknesses.length > 0
+                  || enemy.absorbs.length > 0
+                  || enemy.immunities.length > 0
+                );
                 return (
                   <div className={defeated ? "wt-boss-enemy done" : "wt-boss-enemy"} key={enemy.enemyId}>
                     {encounter.enemies.length > 1 ? (
@@ -567,17 +590,60 @@ export function InlineBossBlock({ encounters, stepProse = "", isMarked, onToggle
                       {enemy.ap ? <span className="wt-stat-chip">AP {enemy.ap}</span> : null}
                       {enemy.gil ? <span className="wt-stat-chip">Gil {enemy.gil}</span> : null}
                       {enemy.exp ? <span className="wt-stat-chip">EXP {enemy.exp}</span> : null}
-                      {enemy.weaknesses.length > 0 ? <span className="wt-stat-chip wt-stat-weak">Weak: {enemy.weaknesses.join(", ")}</span> : null}
-                      {enemy.absorbs.length > 0 ? <span className="wt-stat-chip wt-stat-absorb">Absorbs: {enemy.absorbs.join(", ")}</span> : null}
-                      {enemy.immunities.length > 0 ? <span className="wt-stat-chip">Immune: {enemy.immunities.join(", ")}</span> : null}
                       {enemy.blueMagic.length > 0 ? <span className="wt-stat-chip wt-stat-blue">Quina Eat: {enemy.blueMagic.join(", ")}</span> : null}
                     </div>
+                    {showQuickCard ? (
+                      <div className="wt-boss-quickcard" aria-label={`${enemy.name} mid-combat quick-card`}>
+                        <div className="wt-boss-qc-row">
+                          <span className="wt-boss-qc-label">Elements</span>
+                          <div className="wt-boss-qc-chips">
+                            {enemy.weaknesses.length > 0 ? (
+                              <span className="wt-stat-chip wt-stat-weak">Weak: {enemy.weaknesses.join(", ")}</span>
+                            ) : (
+                              <span className="wt-stat-chip">No weakness</span>
+                            )}
+                            {enemy.absorbs.length > 0 ? <span className="wt-stat-chip wt-stat-absorb">Absorbs: {enemy.absorbs.join(", ")}</span> : null}
+                            {enemy.immunities.length > 0 ? <span className="wt-stat-chip wt-stat-immune">Immune: {enemy.immunities.join(", ")}</span> : null}
+                          </div>
+                        </div>
+                        {statusVulns.length > 0 ? (
+                          <div className="wt-boss-qc-row">
+                            <span className="wt-boss-qc-label">Status</span>
+                            <span className="wt-boss-qc-text">{statusVulns.join(" · ")}</span>
+                          </div>
+                        ) : null}
+                        {killMoves.length > 0 ? (
+                          <div className="wt-boss-qc-row wt-boss-qc-threats">
+                            <span className="wt-boss-qc-label">Threats</span>
+                            <ul className="wt-boss-qc-threat-list">
+                              {killMoves.map((move) => (
+                                <li key={move.name}>
+                                  <strong>{move.name}</strong>
+                                  {move.note ? <span> — {move.note}</span> : null}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ) : null}
+                      </div>
+                    ) : null}
                     {enemy.steals.length > 0 ? (
                       <div className="wt-boss-steals">
-                        <span className="wt-loot-label">Steals ({stealsDone}/{enemy.steals.length}):</span>
+                        <div className="wt-boss-steals-head">
+                          <span className="wt-loot-label">Must-Steal ({stealsDone}/{enemy.steals.length}):</span>
+                          {hasRareSteal ? (
+                            <span className="wt-master-thief-note">
+                              Master Thief → 12.5% (32/256) on Semi-Rare/Rare · Bandit = 100% hit
+                            </span>
+                          ) : null}
+                        </div>
                         <div className="wt-boss-steal-pills">
                           {enemy.steals.map((steal) => {
                             const stolen = isMarked(steal.markId);
+                            const slotMeta = stealSlotRates[steal.slot];
+                            const slotBadge = slotMeta
+                              ? `${slotMeta.label} ${slotMeta.rate}${slotMeta.masterThiefRate ? ` · MT ${slotMeta.masterThiefRate}` : ""}`
+                              : steal.slot;
                             return (
                               <div
                                 className={stolen ? "wt-steal-pill done" : "wt-steal-pill"}
@@ -591,7 +657,7 @@ export function InlineBossBlock({ encounters, stepProse = "", isMarked, onToggle
                                   onChange={() => onToggleMark(steal.markId)}
                                 />
                                 <ItemNameTrigger name={steal.itemName} onPeekItem={onPeekItem} />
-                                <small>{stealSlotLabels[steal.slot] ?? steal.slot}</small>
+                                <small>{slotBadge}</small>
                               </div>
                             );
                           })}
@@ -655,6 +721,7 @@ export function InlineShopsAndSynthesisBlock({ shops, synthesis, isMarked, onTog
     <div className="wt-shop-stack">
       {shops.map((shop) => {
         const newCount = shop.items.filter((item) => item.isFirstAppearance).length;
+        const cutoffCount = shop.items.filter((item) => item.isFinalShop).length;
         const checkedCount = shop.items.filter((item) => isMarked(item.markId)).length;
         return (
           <details className="wt-inline-collapsible wt-inline-shop" key={shop.id}>
@@ -662,7 +729,10 @@ export function InlineShopsAndSynthesisBlock({ shops, synthesis, isMarked, onTog
               <span className="wt-inline-kicker">{shopKindLabels[shop.kind] ?? "Shop"}</span>
               <span className="wt-inline-preview">{formatPlayerLabel(shop.shopName)}</span>
               <span className="wt-inline-count">
-                {shop.items.length} item{shop.items.length === 1 ? "" : "s"}{newCount > 0 ? ` · ${newCount} new` : ""}{checkedCount > 0 ? ` · ${checkedCount} checked` : ""}
+                {shop.items.length} item{shop.items.length === 1 ? "" : "s"}
+                {cutoffCount > 0 ? ` · ${cutoffCount} final cutoff` : ""}
+                {newCount > 0 ? ` · ${newCount} new` : ""}
+                {checkedCount > 0 ? ` · ${checkedCount} checked` : ""}
               </span>
             </summary>
             <div className="wt-shop-grid">
@@ -670,7 +740,7 @@ export function InlineShopsAndSynthesisBlock({ shops, synthesis, isMarked, onTog
                 const done = isMarked(item.markId);
                 return (
                   <div
-                    className={done ? "wt-shop-item done" : "wt-shop-item"}
+                    className={`${done ? "wt-shop-item done" : "wt-shop-item"}${item.isFinalShop ? " is-cutoff" : ""}`}
                     key={item.pathId}
                     onClick={(event) => handleChecklistCardClick(event, item.markId, onToggleMark)}
                   >
@@ -680,11 +750,35 @@ export function InlineShopsAndSynthesisBlock({ shops, synthesis, isMarked, onTog
                       aria-label={`Mark ${item.itemName} purchased`}
                       onChange={() => onToggleMark(item.markId)}
                     />
-                    <span className="wt-shop-item-name">
-                      <ItemNameTrigger name={item.itemName} onPeekItem={onPeekItem} />
+                    <span className="wt-shop-item-copy">
+                      <span className="wt-shop-item-top">
+                        <span className="wt-shop-item-name">
+                          <ItemNameTrigger name={item.itemName} onPeekItem={onPeekItem} />
+                        </span>
+                        {item.price ? <span className="wt-shop-price">{item.price}</span> : null}
+                      </span>
+                      {(item.isFinalShop || item.isFirstAppearance || item.teachesUnique?.length || item.synthUsedIn?.length || item.recoveryStatus) ? (
+                        <span className="wt-shop-badges">
+                          {item.isFinalShop ? (
+                            <span className="wt-badge wt-badge-cutoff">
+                              Final Shop{item.cutoffLabel ? ` · ${item.cutoffLabel}` : ""}
+                            </span>
+                          ) : null}
+                          {item.recoveryStatus && (item.isFinalShop || item.recoveryStatus === "permanent") ? (
+                            <span className={`wt-badge ${item.recoveryStatus === "permanent" ? "wt-badge-permanent" : "wt-badge-recoverable"}`}>
+                              {item.recoveryStatus === "permanent" ? "Permanent — Gone Forever" : "Disc 4 / Recoverable Later"}
+                            </span>
+                          ) : null}
+                          {item.teachesUnique && item.teachesUnique.length > 0 ? (
+                            <span className="wt-badge wt-badge-unique">Unique: {item.teachesUnique.join(", ")}</span>
+                          ) : null}
+                          {item.synthUsedIn && item.synthUsedIn.length > 0 ? (
+                            <span className="wt-badge wt-badge-synth-lock">Synth Base → {item.synthUsedIn.join(", ")}</span>
+                          ) : null}
+                          {item.isFirstAppearance ? <span className="wt-badge wt-badge-new">New</span> : null}
+                        </span>
+                      ) : null}
                     </span>
-                    {item.isFirstAppearance ? <span className="wt-badge wt-badge-new">New</span> : null}
-                    {item.price ? <span className="wt-shop-price">{item.price}</span> : null}
                   </div>
                 );
               })}
@@ -694,6 +788,7 @@ export function InlineShopsAndSynthesisBlock({ shops, synthesis, isMarked, onTog
       })}
       {synthesis.map((hub) => {
         const newCount = hub.recipes.filter((recipe) => recipe.isFirstAppearance).length;
+        const synthLockedCount = hub.recipes.filter((recipe) => recipe.isSynthLocked).length;
         const checkedCount = hub.recipes.filter((recipe) => isMarked(recipe.markId)).length;
         return (
           <details className="wt-inline-collapsible wt-inline-synth" key={hub.id}>
@@ -701,7 +796,10 @@ export function InlineShopsAndSynthesisBlock({ shops, synthesis, isMarked, onTog
               <span className="wt-inline-kicker">Synthesis</span>
               <span className="wt-inline-preview">{formatPlayerLabel(hub.shopName)}</span>
               <span className="wt-inline-count">
-                {hub.recipes.length} recipe{hub.recipes.length === 1 ? "" : "s"}{newCount > 0 ? ` · ${newCount} new` : ""}{checkedCount > 0 ? ` · ${checkedCount} crafted` : ""}
+                {hub.recipes.length} recipe{hub.recipes.length === 1 ? "" : "s"}
+                {synthLockedCount > 0 ? ` · ${synthLockedCount} synth-locked` : ""}
+                {newCount > 0 ? ` · ${newCount} new` : ""}
+                {checkedCount > 0 ? ` · ${checkedCount} crafted` : ""}
               </span>
             </summary>
             <div className="wt-synth-grid">
@@ -709,7 +807,7 @@ export function InlineShopsAndSynthesisBlock({ shops, synthesis, isMarked, onTog
                 const done = isMarked(recipe.markId);
                 return (
                   <div
-                    className={done ? "wt-synth-item done" : "wt-synth-item"}
+                    className={`${done ? "wt-synth-item done" : "wt-synth-item"}${recipe.isSynthLocked ? " is-synth-locked" : ""}`}
                     key={recipe.recipeId}
                     onClick={(event) => handleChecklistCardClick(event, recipe.markId, onToggleMark)}
                   >
@@ -724,6 +822,16 @@ export function InlineShopsAndSynthesisBlock({ shops, synthesis, isMarked, onTog
                         <strong>
                           <ItemNameTrigger name={recipe.resultName} onPeekItem={onPeekItem} />
                         </strong>
+                        {recipe.isSynthLocked ? (
+                          <span className="wt-badge wt-badge-synth-lock">
+                            Synth-Locked{recipe.synthLockNote && recipe.synthLockNote !== "Synth-exclusive" ? ` · ${recipe.synthLockNote}` : ""}
+                          </span>
+                        ) : null}
+                        {recipe.recoveryStatus ? (
+                          <span className={`wt-badge ${recipe.recoveryStatus === "permanent" ? "wt-badge-permanent" : "wt-badge-recoverable"}`}>
+                            {recipe.recoveryStatus === "permanent" ? "Permanent — Gone Forever" : "Disc 4 / Recoverable Later"}
+                          </span>
+                        ) : null}
                         {recipe.isFirstAppearance ? <span className="wt-badge wt-badge-new">New</span> : null}
                         {recipe.price ? <span className="wt-shop-price">{recipe.price}</span> : null}
                       </span>

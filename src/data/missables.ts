@@ -1365,7 +1365,7 @@ export const missables: MissableRecord[] = [
     note: "GameFAQs and RPGClassics independently list Firaga, Blizzaga, and Thundaga only on Octagon Rod. Jegged's Daguerreo reminder that Rune Blade and Obelisk teach abilities unavailable elsewhere names those two weapons and does not claim an alternate Octagon Rod source. GameFAQs lists Esto Gaza and Daguerreo shops and a two-copy inventory target; that count is optional inventory planning, not a minimum to learn the spells. The source-based original PlayStation cutoff is clear, while direct modern-release behavior remains unverified.",
     sourceIds: ["gamefaqs-lost-continent-71891", "jegged-esto-gaza", "gamefaqs-preparing-to-leave-71891", "gamefaqs-daguerreo-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "jegged-daguerreo", "gamerguides-mount-gulug", "elitegrindlab-missables"],
     verification: "partial",
-    severity: "info",
+    severity: "critical",
   },
   {
     id: "missable.disc-3.lost-continent.hamelin-jewel",
@@ -1381,7 +1381,7 @@ export const missables: MissableRecord[] = [
     note: "GameFAQs' item and pre-departure references and FFDic's search-indexed Hamelin entry list the post-abduction Esto Gaza and Disc III Daguerreo shops; FFDic explicitly says no Disc IV purchase is available. The GameFAQs and RPGClassics Eiko ability tables both list Hamelin as Jewel's only equipment source. FFDic's indexed caution says Eiko may have only Cura through Terra if both shops are missed; direct page retrieval failed during this review, and the claim does not establish permanent loss across other releases. Jegged confirms the Disc III shop listings but does not make a contrary claim about Jewel. The warning records the last documented purchase/learning window; direct gameplay and cross-release verification remain manual.",
     sourceIds: ["gamefaqs-preparing-to-leave-71891", "gamefaqs-items-71891", "gamefaqs-abilities-71891", "rpgclassics-abilities", "gamefaqs-lost-continent-71891", "gamefaqs-daguerreo-71891", "gamefaqs-shops-71891", "gamefaqs-return-to-gaia-71891", "jegged-esto-gaza", "jegged-daguerreo", "ffdic-hamelin"],
     verification: "partial",
-    severity: "info",
+    severity: "critical",
   },
   {
     id: "missable.disc-3.desert-palace.black-hood-death",
