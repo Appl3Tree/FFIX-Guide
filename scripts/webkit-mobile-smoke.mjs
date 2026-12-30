@@ -55,12 +55,14 @@ try {
     for (const route of ROUTES) {
       await page.goto(`${baseUrl}#${route}`, { waitUntil: "domcontentloaded" });
       await page.locator("main").waitFor({ state: "visible" });
+      await page.waitForFunction(() => !document.querySelector(".auth-session-loading"), { timeout: 15_000 });
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
       if (overflow) failures.push(`${vp.width}x${vp.height} #${route}: horizontal overflow`);
     }
 
     // 2. Dark mode + mobile drawer + full-block treasure tap + scroll-top FAB hidden in drawer
     await page.goto(`${baseUrl}#overview`, { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => !document.querySelector(".auth-session-loading"), { timeout: 15_000 });
     await page.locator(".theme-toggle-btn").tap();
     const darkActive = await page.evaluate(() => document.documentElement.getAttribute("data-theme") === "dark");
     if (!darkActive) failures.push(`${vp.width}x${vp.height}: dark mode toggle failed`);

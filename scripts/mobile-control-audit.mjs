@@ -152,11 +152,12 @@ async function startServer() {
 async function waitForApp(page, expectedRoute) {
   await page.locator("#root").waitFor({ state: "attached", timeout: 10_000 });
   await page.locator(".topbar").waitFor({ state: "visible", timeout: 10_000 });
+  await page.waitForFunction(() => !document.querySelector(".auth-session-loading"), { timeout: 10_000 });
   if (expectedRoute && ROUTE_LABELS[expectedRoute]) {
     await page.locator(".breadcrumb strong").getByText(ROUTE_LABELS[expectedRoute], { exact: true }).waitFor({ state: "visible", timeout: 10_000 });
   }
   if (expectedRoute === "achievements") {
-    await page.locator(".achievement-entry, .achievements-list").first().waitFor({ state: "visible", timeout: 10_000 }).catch(() => {});
+    await page.locator(".achievement-entry, .achievements-list, #achievement-platform").first().waitFor({ state: "visible", timeout: 10_000 }).catch(() => {});
   } else if (expectedRoute === "reference") {
     await page.waitForFunction(() => !document.querySelector(".reference-loading"), { timeout: 10_000 }).catch(() => {});
   } else if (expectedRoute === "walkthrough") {
@@ -996,7 +997,7 @@ async function runAudit() {
               await locator.selectOption(nextValue);
               const afterHash = await page.evaluate(() => window.location.hash);
               const afterDialogs = await page.locator('dialog[open], [role="dialog"][aria-modal="true"]').count();
-              if (afterHash !== before.hash || afterDialogs !== before.dialogs) {
+              if (afterHash !== before.hash || afterDialogs !== before.dialogs || (await locator.count()) === 0) {
                 if (allowRestore) await state.restore();
                 return { ok: true };
               }

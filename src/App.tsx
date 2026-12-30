@@ -936,7 +936,7 @@ function App() {
             </div>
           )}
           {!canUseLocalSave ? (
-            <section className="panel" role="status" aria-live="polite">
+            <section className="panel auth-session-loading" role="status" aria-live="polite">
               <p>Checking account session and loading your saved playthrough…</p>
             </section>
           ) : <>

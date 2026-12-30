@@ -184,6 +184,7 @@ async function openRoute(page, baseUrl, route) {
   await dismissOpenOverlays(page);
   await page.goto(routeUrl(baseUrl, route), { waitUntil: "domcontentloaded" });
   await page.locator("main").waitFor({ state: "visible", timeout: 15000 });
+  await page.waitForFunction(() => !document.querySelector(".auth-session-loading"), { timeout: 15000 });
   await page.locator(".breadcrumb strong").getByText(routeLabels[route], { exact: true }).waitFor({ state: "visible", timeout: 15000 });
   if (route === "walkthrough") {
     await page.locator(".wt-chapter-title").waitFor({ state: "visible", timeout: 15000 });
